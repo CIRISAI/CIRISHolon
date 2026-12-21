@@ -1,0 +1,116 @@
+// t_twin.mjs: a JS twin of every rd_ export that computes, written in the contract's stated order
+// (SPEC_READER draft, sections 3 to 6 and Appendix R), against the scratch prototype. Prints differing bytes.
+// The twin takes nothing from kernel memory: trig is the contract's cis.
+import { readFileSync } from 'node:fs';
+import * as R from '/tmp/claude-0/s/139123152730/scratchpad/explore/tier-reader/fdref.mjs';
+const W = '/tmp/claude-0/s/139123152730/scratchpad/work/tier-and-stake';
+const e = (await WebAssembly.instantiate(readFileSync(process.argv[2] ?? `${W}/kernel_reader_simd.wasm`), {})).instance.exports;
+
+const TAU = 6.283185307179586, INV = 0.19245008972987526;
+const nearest = (x) => { const t = Math.trunc(x); if (Math.abs(x - t) === 0.5) return 2 * Math.round(x / 2); return Math.round(x); };
+function cis(x) {
+  const n = nearest(x * 0.63661977236758134308);
+  const r = (x - n * 1.57079632673412561417) - n * 6.07710050650619224932e-11;
+  const q = (n | 0) & 3, u = r * r; let c = 1, s = 1;
+  for (let k = 12; k >= 1; k--) { const d = 2 * k; c = 1 - (u * c) / (d * (d - 1)); s = 1 - (u * s) / (d * (d + 1)); }
+  let v = [c, r * s]; if (q & 1) v = [v[1] * -1, v[0]]; if (q & 2) v = [-v[0], -v[1]]; return v;
+}
+const rotc = (alpha) => { let [c, s] = cis(alpha), sign = 1; if (c < 0) { c = -c; s = -s; sign = -1; } return [s / (1 + c), s, sign]; };
+const cmul = (a, b) => [a[0] * b[0] + (-a[1]) * b[1], a[1] * b[0] + a[0] * b[1]];
+const sq = (re, im) => re * re + im * im;
+
+// the twin's state: fields[j] (12 doubles a site), views[j] (24 doubles a record), clocks, origins
+function Twin(side, tiers, encmask, schedule, theta, q, mix) {
+  const T = { tiers, encmask, schedule, beats: 0, tw: [1, 0, 1, 0, 1, 0], rot: [...rotc(theta * q), ...rotc(theta * mix)], t: [] };
+  let l = side, p = 1;
+  for (let j = 0; j < tiers; j++) { T.t.push({ side: l, hop: 0, sub: 0, period: p, o: [0, 0, 0], f: new Float64Array(12 * l ** 3), v: j ? new Float64Array(24 * l ** 3) : null }); l /= 3; p *= 3; }
+  T.P = () => ({ schedule: T.schedule, rot: T.rot, tw: T.tw });
+  T.twist = (a, b, c) => { T.tw = [...cis(a), ...cis(b), ...cis(c)]; };
+  T.reduce = (j) => {
+    const t = T.t[j], lc = t.side, lf = 3 * lc, fine = j === 1, src = fine ? T.t[0].f : T.t[j - 1].v, st = fine ? 12 : 24, out = t.v; let I = 0;
+    for (let bz = 0; bz < lc; bz++) for (let by = 0; by < lc; by++) for (let bx = 0; bx < lc; bx++) {
+      for (let c = 0; c < 6; c++) {
+        let sr = 0, si = 0, total = 0;
+        for (let dz = 0; dz < 3; dz++) { let z = 3 * bz + t.o[2] + dz; const wz = z >= lf; if (wz) z -= lf;
+          for (let dy = 0; dy < 3; dy++) { let y = 3 * by + t.o[1] + dy; const wy = y >= lf; if (wy) y -= lf;
+            for (let dx = 0; dx < 3; dx++) { let x = 3 * bx + t.o[0] + dx; const wx = x >= lf; if (wx) x -= lf;
+              const p = st * (x + lf * (y + lf * z)); let v = [src[p + 2 * c], src[p + 2 * c + 1]];
+              total = total + (fine ? sq(v[0], v[1]) : src[p + 12 + c]);
+              if (wx) v = cmul(v, [T.tw[0], T.tw[1]]); if (wy) v = cmul(v, [T.tw[2], T.tw[3]]); if (wz) v = cmul(v, [T.tw[4], T.tw[5]]);
+              sr = sr + v[0]; si = si + v[1]; } } }
+        const ar = sr * INV, ai = si * INV;
+        out[24 * I + 2 * c] = ar; out[24 * I + 2 * c + 1] = ai; out[24 * I + 12 + c] = total; out[24 * I + 18 + c] = total - sq(ar, ai);
+      }
+      I++;
+    }
+  };
+  T.views = () => { for (let j = 1; j < tiers; j++) T.reduce(j); };
+  T.sync = () => { T.views(); for (let j = 1; j < tiers; j++) { const t = T.t[j]; for (let I = 0; I < t.side ** 3; I++) for (let k = 0; k < 12; k++) t.f[12 * I + k] = t.v[24 * I + k]; t.hop = 0; t.sub = 0; } };
+  T.step = (j) => { const t = T.t[j], [a, w] = R.HOPS[t.hop]; let g = R.shift(t.f, t.side, a, w, T.tw, false); if (((T.encmask >> j) & 1) && R.fdHit(T.schedule, t.hop)) R.encounter(g, T.rot, false); t.f = g; t.hop++; if (t.hop === 15) { t.hop = 0; if (j === 0) T.beats++; } };
+  T.unstep = (j) => { const t = T.t[j]; if (t.hop === 0) { t.hop = 14; if (j === 0) T.beats--; } else t.hop--; const g = Float64Array.from(t.f); if (((T.encmask >> j) & 1) && R.fdHit(T.schedule, t.hop)) R.encounter(g, T.rot, true); const [a, w] = R.HOPS[t.hop]; t.f = R.shift(g, t.side, a, w, T.tw, true); };
+  T.hop = (n) => { for (let k = 0; k < n; k++) for (let j = 0; j < tiers; j++) { const t = T.t[j], s = t.sub + 1; if (s === t.period) { t.sub = 0; T.step(j); } else t.sub = s; } };
+  T.hopInv = (n) => { for (let k = 0; k < n; k++) for (let j = tiers - 1; j >= 0; j--) { const t = T.t[j]; if (t.sub === 0) { t.sub = t.period - 1; T.unstep(j); } else t.sub--; } };
+  T.defect = (j) => { T.views(); const t = T.t[j]; let d0 = 0, d1 = 0, d2 = 0, d3 = 0;
+    for (let I = 0; I < t.side ** 3; I++) for (let c = 0; c < 6; c++) { const ar = t.v[24 * I + 2 * c], ai = t.v[24 * I + 2 * c + 1], fr = t.f[12 * I + 2 * c], fi = t.f[12 * I + 2 * c + 1];
+      d0 = d0 + sq(ar - fr, ai - fi); d1 = d1 + sq(ar, ai); d2 = d2 + t.v[24 * I + 12 + c]; d3 = d3 + sq(fr, fi); }
+    return [d0, d1, d2, d3]; };
+  const wrap = (m, l) => ((m % l) + l) % l;
+  T.mode = (j, mx, my, mz, axis) => { const t = T.t[j], l = t.side, f = t.f, step = TAU / l, tab = []; for (let i = 0; i < l; i++) tab.push(cis(i * step + 0));
+    mx = wrap(mx, l); my = wrap(my, l); mz = wrap(mz, l); let r0 = 0, r1 = 0, r2 = 0, r3 = 0, p = 0;
+    for (let z = 0; z < l; z++) for (let y = 0; y < l; y++) for (let x = 0; x < l; x++, p += 12) { const ph = tab[(mx * x + my * y + mz * z) % l];
+      const cw = (k) => sq(f[p + 2 * k], f[p + 2 * k + 1]) + sq(f[p + 6 + 2 * k], f[p + 7 + 2 * k]);
+      const c0 = cw(0), c1 = cw(1), c2 = cw(2), rho = c0 + (c1 + c2); let s = 0;
+      for (let k = 0; k < 3; k++) { const ur = f[p + 2 * k], ui = f[p + 2 * k + 1], dr = f[p + 6 + 2 * k], di = f[p + 7 + 2 * k];
+        const term = axis === 0 ? 2 * (ur * dr + ui * di) : axis === 1 ? 2 * ((-ui) * dr + ur * di) : sq(ur, ui) - sq(dr, di); s = s + term; }
+      r0 = r0 + rho * ph[0]; r1 = r1 - rho * ph[1]; r2 = r2 + s * ph[0]; r3 = r3 - s * ph[1]; }
+    return [r0, r1, r2, r3]; };
+  T.kick = (j, axis, mx, my, mz, s, chi) => { const t = T.t[j], l = t.side, f = t.f, step = TAU / l, tab = []; for (let i = 0; i < l; i++) tab.push(cis(s * cis(i * step + chi)[0]));
+    mx = wrap(mx, l); my = wrap(my, l); mz = wrap(mz, l); let p = 0;
+    for (let z = 0; z < l; z++) for (let y = 0; y < l; y++) for (let x = 0; x < l; x++, p += 12) { const [co, si] = tab[(mx * x + my * y + mz * z) % l];
+      for (let k = 0; k < 3; k++) { const ur = f[p + 2 * k], ui = f[p + 2 * k + 1], dr = f[p + 6 + 2 * k], di = f[p + 7 + 2 * k]; let nu, nd;
+        if (axis === 0) { nu = [ur * co + (-di) * si, ui * co + dr * si]; nd = [(-ui) * si + dr * co, ur * si + di * co]; }
+        else if (axis === 1) { nu = [ur * co + dr * si, ui * co + di * si]; nd = [dr * co - ur * si, di * co - ui * si]; }
+        else { nu = cmul([ur, ui], [co, si]); nd = cmul([dr, di], [co, -si]); }
+        f[p + 2 * k] = nu[0]; f[p + 2 * k + 1] = nu[1]; f[p + 6 + 2 * k] = nd[0]; f[p + 7 + 2 * k] = nd[1]; } } };
+  T.read = (j, nx, ny, nz, angle) => { const t = T.t[j], f = t.f, r = Math.sqrt((nx * nx + ny * ny) + nz * nz), ax = nx / r, ay = ny / r, az = nz / r, [co, si] = cis(angle);
+    for (let p = 0; p < f.length; p += 12) for (let k = 0; k < 3; k++) { const u = [f[p + 2 * k], f[p + 2 * k + 1]], d = [f[p + 6 + 2 * k], f[p + 7 + 2 * k]];
+      const du = cmul(d, [ax, -ay]), ud = cmul(u, [ax, ay]), au = [u[0] * az + du[0], u[1] * az + du[1]], ad = [ud[0] - d[0] * az, ud[1] - d[1] * az];
+      f[p + 2 * k] = u[0] * co - (-au[1]) * si; f[p + 2 * k + 1] = u[1] * co - au[0] * si; f[p + 6 + 2 * k] = d[0] * co - (-ad[1]) * si; f[p + 7 + 2 * k] = d[1] * co - ad[0] * si; } };
+  return T;
+}
+
+const bytes = (f) => new Uint8Array(f.buffer, f.byteOffset, f.byteLength);
+const diff = (a, b) => { let d = 0; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) d++; return d; };
+const kf = (j, n) => new Uint8Array(e.memory.buffer, e.rd_field_ptr(j), 96 * n);
+const kv = (j, n) => new Uint8Array(e.memory.buffer, e.rd_view_ptr(j), 192 * n);
+const kres = () => new Uint8Array(e.memory.buffer, e.rd_header_ptr() + 32, 32);
+const hdr = () => new DataView(e.memory.buffer, e.rd_header_ptr(), 256);
+function randomState(L, seed) { const g = R.rng(seed), f = new Float64Array(12 * L ** 3); for (let i = 0; i < f.length; i++) f[i] = g() - 0.5; return R.normalize(f); }
+
+const tally = { view: 0, sync: 0, hop: 0, hopInv: 0, clock: 0, defect: 0, mode: 0, kick: 0, read: 0, tables: 0 }; let cases = 0;
+const TH = Math.PI / 24, Q = -1 / 3, MIX = 0.25;
+for (const [side, tiers, mask, sched, tw, org] of [[18, 3, 5, 1, [0.3, -0.7, 1.1], [[1, 2, 0], [2, 0, 1]]], [18, 3, 7, 0, [0, 0, 0], [[0, 0, 0], [0, 0, 0]]], [12, 2, 1, 2, [1.9, 0.4, -2.2], [[2, 2, 2]]], [54, 4, 0, 1, [0.05, 0.02, -0.03], [[1, 0, 2], [0, 1, 1], [2, 2, 0]]]]) {
+  if (e.rd_init(side, tiers, mask, sched, TH, Q, MIX)) throw new Error('rd_init');
+  const T = Twin(side, tiers, mask, sched, TH, Q, MIX);
+  e.fd_set_twist(tw[0], tw[1], tw[2]); T.twist(tw[0], tw[1], tw[2]);
+  tally.tables += diff(new Uint8Array(e.memory.buffer, 0x2e8000, 48), bytes(new Float64Array(T.tw)));
+  { const k = new Float64Array(e.memory.buffer, 0x2e8040, 8); tally.tables += diff(bytes(new Float64Array([k[0], k[1], k[2], k[4], k[5], k[6]])), bytes(new Float64Array(T.rot))); }
+  org.forEach((o, i) => { e.rd_set_origin(i + 1, o[0], o[1], o[2]); T.t[i + 1].o = o; });
+  const f = randomState(side, 4000 + cases); new Float64Array(e.memory.buffer, e.rd_field_ptr(0), f.length).set(f); T.t[0].f.set(f);
+  const cmpF = (key) => { for (let j = 0; j < tiers; j++) tally[key] += diff(kf(j, T.t[j].side ** 3), bytes(T.t[j].f)); };
+  const cmpV = () => { for (let j = 1; j < tiers; j++) tally.view += diff(kv(j, T.t[j].side ** 3), bytes(T.t[j].v)); };
+  const cmpC = () => { const h = hdr(); for (let j = 0; j < tiers; j++) { if (h.getUint32(64 + 48 * j + 4, true) !== T.t[j].hop || h.getUint32(64 + 48 * j + 8, true) !== T.t[j].sub) tally.clock++; } if (h.getInt32(8, true) !== T.beats) tally.clock++; };
+  e.rd_view(); T.views(); cmpV();
+  e.rd_sync(); T.sync(); cmpF('sync'); cmpV();
+  const nh = side === 54 ? 9 : 22;
+  e.rd_hop(nh); T.hop(nh); cmpF('hop'); cmpC();
+  for (let j = 1; j < tiers; j++) { e.rd_defect(j); tally.defect += diff(kres(), bytes(new Float64Array(T.defect(j)))); } cmpV();
+  for (let j = 0; j < tiers; j++) for (const [m, a] of [[[0, 0, 0], 0], [[1, -2, 3], 1], [[0, 1, 0], 2], [[-5, 7, 40], 0]]) { e.rd_mode(j, m[0], m[1], m[2], a); tally.mode += diff(kres(), bytes(new Float64Array(T.mode(j, m[0], m[1], m[2], a)))); }
+  for (let j = 0; j < Math.min(tiers, 2); j++) for (let a = 0; a < 3; a++) { e.rd_kick(j, a, 1, -2, 3, 0.37 - 0.1 * a, 0.2 * a); T.kick(j, a, 1, -2, 3, 0.37 - 0.1 * a, 0.2 * a); } cmpF('kick');
+  e.rd_read(0, 0.3, -1.1, 0.7, 0.37); T.read(0, 0.3, -1.1, 0.7, 0.37); if (tiers > 1) { e.rd_read(1, 1, 1, 1, -0.05); T.read(1, 1, 1, 1, -0.05); } cmpF('read');
+  const nb = side === 54 ? 5 : 31;
+  e.rd_hop_inv(nb); T.hopInv(nb); cmpF('hopInv'); cmpC();
+  cases++;
+}
+console.log(`twin of the rd_ exports, ${cases} stacks (18x3 twisted with origins, 18x3 every tier pulsed, 12x2 schedule 2, 54x4): differing bytes ` + Object.entries(tally).map(([k, v]) => `${k} ${v}`).join(', '));
+process.exit(Object.values(tally).every((v) => v === 0) ? 0 : 1);

@@ -1,0 +1,24 @@
+control (unplanted): every check GREEN
+P-RD0 (a bulk-memory instruction in rd_init) -> G-RD0: CAUGHT build exit 1:     0: bulk memory support is not enabled (at offset 0x2241)
+P-RD1 (the family's field pointer given back wrong) -> G-RD1: CAUGHT 181883 5
+P-RD2 (the schedule one sub-step early) -> G-RD2: CAUGHT 10755248 10719429 23665660 0
+P-RD2b (the forward pulse in the backward hop) -> G-RD2: CAUGHT 0 16392581 0 0
+P-RD3 (the view divided by root 27 in place of multiplied by its reciprocal (a last-bit change)) -> G-RD3: CAUGHT 6082647
+P-RD4 (a bare hop always of weight 1) -> G-RD4: CAUGHT 1.501e+0 24743093577327.0508
+P-RD5 (the coarse reader begins at its second frame) -> G-RD5: CAUGHT 5.329e-1 3210892323505.7710
+P-RD6 (a higher tier's fine norm taken from what the tier below kept) -> G-RD6: CAUGHT 0 9.641e-1 9.630e-1 0 3.54
+P-RD6b (the twist turned the wrong way on a child past the x edge) -> G-RD6: CAUGHT 0 1.565e-14 6.939e-18 3044 3.54
+P-RD7 (the kick about z turns up and down the same way) -> G-RD7: CAUGHT 5.28 2.88 9.992e-16 4.552e-15 3.688e-1 2.609e-15
+P-RD7b (the mode read with the phase unconjugated in the density) -> G-RD7: CAUGHT 5.28 2.90 9.992e-16 1.000e+0 4.330e-15 2.609e-15
+P-RD8 (the lightest ranked first) -> G-RD8: CAUGHT 3688 0 0 0 0
+P-RD8b (the kind left to the family's style table) -> G-RD8: CAUGHT 3688 0 0 0 0
+P-RD9 (the defect written over the beat count) -> G-RD9: CAUGHT 3 differ
+P-RD10 (the backward clock wraps to hop 13) -> G-RD10: CAUGHT 691 1.416e+0 2.057e-2 wrong
+P-RD11 (a side of 56 accepted) -> G-RD11: CAUGHT memory access out of bounds
+P-RD12 (a wasted pulse out and back in every step) -> G-RD12: CAUGHT 1.739 0.86
+P-RD8c (the count of lit sites stops at the cap) -> G-RD8: CAUGHT 0 11 0 0 0
+P-RD11b (the hop table answers for a sixteenth hop) -> G-RD11: CAUGHT 1 ok [1,1,1,2,2,2,3,4,5,5,0] [1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,2,0,0,0,1,2,2,2,2,2,0,9,-1]
+P-RD13 (the read's axis with y unconjugated on the upper row (not Hermitian)) -> G-RD13: CAUGHT 73792 0 1993030870634852.00 752821983313681.38 5463416804855242.00 1.42e-1
+P-RD8d (the marks call closes the buffer at the count of lit sites) -> G-RD8: CAUGHT 0 0 0 0 5
+P-RD8e (the lighter sphere taken one mark early) -> G-RD8: CAUGHT 512 0 0 0 0
+every plant caught

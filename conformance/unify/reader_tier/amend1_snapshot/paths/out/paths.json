@@ -1,0 +1,2791 @@
+{
+ "lean": {
+  "beat": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "pairA": [
+   1,
+   4
+  ],
+  "pairB": [
+   2,
+   3
+  ],
+  "schedA": [
+   1,
+   4,
+   6,
+   9,
+   11,
+   14
+  ],
+  "schedB": [
+   2,
+   3,
+   7,
+   8,
+   12,
+   13
+  ],
+  "checks": [
+   [
+    "frame_in_cell r=0",
+    "[0,1,2,2,1,0]",
+    true
+   ],
+   [
+    "frame_in_cell r=1",
+    "[0,1,2,2,1,0]",
+    true
+   ],
+   [
+    "frame_in_cell r=2",
+    "[0,1,2,2,1,0]",
+    true
+   ],
+   [
+    "beat_three_cells pos 15",
+    "[6,6,6]",
+    true
+   ],
+   [
+    "six_pulse_geometry schedule pairA",
+    "[1,4,6,9,11,14]",
+    true
+   ],
+   [
+    "six_pulse_geometry schedule pairB",
+    "[2,3,7,8,12,13]",
+    true
+   ],
+   [
+    "interior_strata r=0",
+    "pairA [1,1] pairB [2,2]",
+    true
+   ],
+   [
+    "interior_exhaustive r=0",
+    "odd=1 at [1,4], odd=2 at [2,3]",
+    true
+   ],
+   [
+    "interior_strata r=1",
+    "pairA [1,1] pairB [2,2]",
+    true
+   ],
+   [
+    "interior_exhaustive r=1",
+    "odd=1 at [1,4], odd=2 at [2,3]",
+    true
+   ],
+   [
+    "interior_strata r=2",
+    "pairA [1,1] pairB [2,2]",
+    true
+   ],
+   [
+    "interior_exhaustive r=2",
+    "odd=1 at [1,4], odd=2 at [2,3]",
+    true
+   ]
+  ]
+ },
+ "bytes": {
+  "relational": {
+   "sha256": "9bbe340a49d157726bc330b8048853184c7800e49d3f0d778b4538d0f39d6cdd",
+   "size": 10870
+  },
+  "contact": {
+   "sha256": "a426bb25c184e72cb7ef8ba1d5461177dbea5c932bc476deb026c683f5ebb3f1",
+   "size": 13807
+  },
+  "walkers": {
+   "sha256": "474fa987e25e1bdf9dc4681726a558501db76f5f5ab8bd3e8732deedd6841583",
+   "size": 15279
+  },
+  "collective": {
+   "sha256": "5c09dbb3b1619957961a4ea5439a5c115852f98f960de0141b0e3d492efb4bdd",
+   "size": 1430
+  },
+  "ladder": {
+   "sha256": "0bb99e4df80025860a5d20ae223fe1804576dd967f3baa24f102b94c2968762e",
+   "size": 14699
+  },
+  "reader": {
+   "sha256": "f0658d0d011637152c122e763d02efa593190ece98805bf3c3187a4846db076a",
+   "size": 18362
+  },
+  "docsRelational": {
+   "sha256": "9bbe340a49d157726bc330b8048853184c7800e49d3f0d778b4538d0f39d6cdd",
+   "size": 10870
+  },
+  "docsReader": {
+   "sha256": "f0658d0d011637152c122e763d02efa593190ece98805bf3c3187a4846db076a",
+   "size": 18362
+  }
+ },
+ "hopcodes": {
+  "cubeEqualLean": 16,
+  "readerEqualLean": 15,
+  "ladderEqualLean": 16,
+  "fdrefEqualLean": 15
+ },
+ "builds": {
+  "relational": {
+   "sha256": "9bbe340a49d157726bc330b8048853184c7800e49d3f0d778b4538d0f39d6cdd",
+   "size": 10870
+  },
+  "contact": {
+   "sha256": "a426bb25c184e72cb7ef8ba1d5461177dbea5c932bc476deb026c683f5ebb3f1",
+   "size": 13807
+  },
+  "walkers": {
+   "sha256": "474fa987e25e1bdf9dc4681726a558501db76f5f5ab8bd3e8732deedd6841583",
+   "size": 15279
+  },
+  "reader": {
+   "sha256": "f0658d0d011637152c122e763d02efa593190ece98805bf3c3187a4846db076a",
+   "size": 18362
+  },
+  "relational_instr": {
+   "sha256": "e1f00d413559733f183f271abaa08c0889162bd5a501f6c28cbcfb26e9590aec",
+   "size": 11043
+  },
+  "contact_instr": {
+   "sha256": "82aa105713a90a32fe356462a0e6028ac5d2cb83cdf136705d7defc1669ba620",
+   "size": 14009
+  },
+  "reader_instr": {
+   "sha256": "6969cf85faa614dc7e7e3e23f266f5888e276b4efa95871fe6e6e20f08186eac",
+   "size": 18541
+  },
+  "relational_a": {
+   "sha256": "c6195249a74e9d5a015b1837699f9e89bf76a647cb8d125647cbe3707d022aa4",
+   "size": 10873
+  },
+  "contact_a": {
+   "sha256": "26966504a62faf486788de648bb19aa145920b11e4be2e14b46d5f2742fe77df",
+   "size": 13813
+  },
+  "walkers_a": {
+   "sha256": "40908bcdb86fd179636f23b6d7d721f62f225104c64c478dae768202aecb63a8",
+   "size": 15285
+  },
+  "reader_a": {
+   "sha256": "15ff71522b1cd04a8d9b4a5cba68b568059f0f580c74017ea0777867d22dd9bf",
+   "size": 18365
+  },
+  "relational_a_instr": {
+   "sha256": "b299eb97161af1002c594c1177cb9151e0e331113e499156ed821179e42ace4c",
+   "size": 11046
+  },
+  "contact_a_instr": {
+   "sha256": "3148ec4d96219e9c7f9520423423f777c8c8248ddb2d228b032d404794d6eecc",
+   "size": 14015
+  },
+  "reader_a_instr": {
+   "sha256": "2b7253486fa87bce64bb8a24bfaa8f771f53f7acc37d1b423eabbb5c0d37435b",
+   "size": 18544
+  },
+  "relational_b": {
+   "sha256": "67bc4ea7ac2c96c6f108de09a19ee791459d6aedaffc59fb9f16a41198ffd490",
+   "size": 10870
+  },
+  "contact_b": {
+   "sha256": "b19fa5be84a16dc3a293207fa4cc9f47cf9d02c19dbe427496c6152b3a79e684",
+   "size": 13807
+  },
+  "reader_b": {
+   "sha256": "9248d966ada71218720891a44d0e9ea09a7d1c9c0781d2430d16f769dd9244b9",
+   "size": 18362
+  },
+  "relational_b_instr": {
+   "sha256": "cc16df2458fb32979f28d3d9cab8e9dc6b5198a6a782e4eca67d0472458d17c2",
+   "size": 11043
+  },
+  "contact_b_instr": {
+   "sha256": "c494305fded326b14fd898778abe1b29add646e7977fde70bf0cefa7a6815020",
+   "size": 14009
+  },
+  "reader_b_instr": {
+   "sha256": "fab2635b169898f4a6b86c45cc80510d85bc6ab2067a7b6ac37ba2a573501989",
+   "size": 18541
+  },
+  "reader_prd2_old": {
+   "sha256": "584ca6d08549b62e7e9d18853209b4f543c1015659561a0a2107a2aaad5a9661",
+   "size": 18365
+  },
+  "reader_prd2_old_instr": {
+   "sha256": "833dd6e000c1e2cf89b12cff5876bf89beac78664a2bcd368527a8ad24bd3236",
+   "size": 18544
+  },
+  "reader_a_prd2": {
+   "sha256": "64ed6dc93574a63f00a43b10ba9dda223166f8e48ce0cb5476794a1f27dd3bd4",
+   "size": 18368
+  },
+  "reader_a_prd2_instr": {
+   "sha256": "8a33eb831ca00b1537ceca543333d40d3e6299956b7f86e335f1f0966c687410",
+   "size": 18547
+  },
+  "reader_a_late": {
+   "sha256": "9da4f00bccc569a38cd561cde6411b7f0669d798f57f7abf2813a6ca6fef4f24",
+   "size": 18368
+  },
+  "reader_a_late_instr": {
+   "sha256": "0bd961bed3cfd7d345f04ca674681a454dc5beddbde5665f061157613b5913ce",
+   "size": 18547
+  }
+ },
+ "fd": {
+  "0": {
+   "ns": [
+    2,
+    5,
+    7,
+    10,
+    12,
+    15
+   ],
+   "inv": [
+    15,
+    12,
+    10,
+    7,
+    5,
+    2
+   ],
+   "n": [
+    2,
+    5,
+    7,
+    10,
+    12,
+    15
+   ],
+   "frames": [
+    "2,5",
+    "2,5",
+    "2,5"
+   ],
+   "placesPerFrame": "2,5",
+   "oddCounts": [
+    0,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "corner",
+    "face middle",
+    "corner",
+    "face middle",
+    "corner"
+   ],
+   "verdict": "DIFFERS from Lean",
+   "blackBox": {
+    "lateDiff": 0,
+    "leanDiff": 2592,
+    "lateInvDiff": 0,
+    "leanInvDiff": 2592,
+    "leanMaxAbs": 0.12735726318668625
+   },
+   "roundTripMaxAbs": 4.163336342344337e-16,
+   "neutral": 0
+  },
+  "1": {
+   "ns": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "inv": [
+    14,
+    13,
+    9,
+    8,
+    4,
+    3
+   ],
+   "n": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "frames": [
+    "3,4",
+    "3,4",
+    "3,4"
+   ],
+   "placesPerFrame": "3,4",
+   "oddCounts": [
+    1,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle"
+   ],
+   "verdict": "DIFFERS from Lean",
+   "blackBox": {
+    "lateDiff": 0,
+    "leanDiff": 2592,
+    "lateInvDiff": 0,
+    "leanInvDiff": 2592,
+    "leanMaxAbs": 0.12009709009924285
+   },
+   "roundTripMaxAbs": 3.885780586188048e-16,
+   "neutral": 0
+  },
+  "2": {
+   "ns": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "inv": [
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "n": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "frames": [
+    "1,2,3,4,5",
+    "1,2,3,4,5",
+    "1,2,3,4,5"
+   ],
+   "placesPerFrame": "1,2,3,4,5",
+   "oddCounts": [
+    0,
+    1,
+    2
+   ],
+   "kinds": [
+    "edge middle",
+    "face middle",
+    "face middle",
+    "edge middle",
+    "corner",
+    "edge middle",
+    "face middle",
+    "face middle",
+    "edge middle",
+    "corner",
+    "edge middle",
+    "face middle",
+    "face middle",
+    "edge middle",
+    "corner"
+   ],
+   "verdict": "every sub-step n=1..15",
+   "blackBox": {
+    "lateDiff": 0,
+    "leanDiff": 0,
+    "lateInvDiff": 0,
+    "leanInvDiff": 0,
+    "leanMaxAbs": 0
+   },
+   "roundTripMaxAbs": 6.106226635438361e-16,
+   "neutral": 0
+  }
+ },
+ "reader": {},
+ "liveLabels": [
+  [
+   1,
+   "PAIR_B (face middles)"
+  ],
+  [
+   0,
+   "PAIR_A (edge middles)"
+  ],
+  [
+   2,
+   "STEP (all 15 hops)"
+  ]
+ ],
+ "amend": {
+  "fd": {
+   "0": {
+    "a": {
+     "ns": [
+      1,
+      4,
+      6,
+      9,
+      11,
+      14
+     ],
+     "inv": [
+      14,
+      11,
+      9,
+      6,
+      4,
+      1
+     ],
+     "n": [
+      1,
+      4,
+      6,
+      9,
+      11,
+      14
+     ],
+     "frames": [
+      "1,4",
+      "1,4",
+      "1,4"
+     ],
+     "placesPerFrame": "1,4",
+     "oddCounts": [
+      1
+     ],
+     "kinds": [
+      "edge middle",
+      "edge middle",
+      "edge middle",
+      "edge middle",
+      "edge middle",
+      "edge middle"
+     ],
+     "leanDiff": 0,
+     "committedDiff": 2592
+    },
+    "b": {
+     "ns": [
+      1,
+      4,
+      6,
+      9,
+      11,
+      14
+     ],
+     "abDiff": 0,
+     "abInvDiff": 0,
+     "ownDiff": 0
+    },
+    "roundTrip": {
+     "committed": 4.163336342344337e-16,
+     "a": 4.440892098500626e-16,
+     "b": 4.440892098500626e-16
+    }
+   },
+   "1": {
+    "a": {
+     "ns": [
+      2,
+      3,
+      7,
+      8,
+      12,
+      13
+     ],
+     "inv": [
+      13,
+      12,
+      8,
+      7,
+      3,
+      2
+     ],
+     "n": [
+      2,
+      3,
+      7,
+      8,
+      12,
+      13
+     ],
+     "frames": [
+      "2,3",
+      "2,3",
+      "2,3"
+     ],
+     "placesPerFrame": "2,3",
+     "oddCounts": [
+      2
+     ],
+     "kinds": [
+      "face middle",
+      "face middle",
+      "face middle",
+      "face middle",
+      "face middle",
+      "face middle"
+     ],
+     "leanDiff": 0,
+     "committedDiff": 2592
+    },
+    "b": {
+     "ns": [
+      2,
+      3,
+      7,
+      8,
+      12,
+      13
+     ],
+     "abDiff": 0,
+     "abInvDiff": 0,
+     "ownDiff": 0
+    },
+    "roundTrip": {
+     "committed": 3.885780586188048e-16,
+     "a": 5.273559366969494e-16,
+     "b": 5.273559366969494e-16
+    }
+   },
+   "2": {
+    "a": {
+     "ns": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "inv": [
+      15,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+     ],
+     "n": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "frames": [
+      "1,2,3,4,5",
+      "1,2,3,4,5",
+      "1,2,3,4,5"
+     ],
+     "placesPerFrame": "1,2,3,4,5",
+     "oddCounts": [
+      0,
+      1,
+      2
+     ],
+     "kinds": [
+      "edge middle",
+      "face middle",
+      "face middle",
+      "edge middle",
+      "corner",
+      "edge middle",
+      "face middle",
+      "face middle",
+      "edge middle",
+      "corner",
+      "edge middle",
+      "face middle",
+      "face middle",
+      "edge middle",
+      "corner"
+     ],
+     "leanDiff": 0,
+     "committedDiff": 0
+    },
+    "b": {
+     "ns": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "abDiff": 2592,
+     "abInvDiff": 2370,
+     "ownDiff": 0
+    },
+    "roundTrip": {
+     "committed": 6.106226635438361e-16,
+     "a": 6.106226635438361e-16,
+     "b": 4.996003610813204e-16
+    }
+   }
+  },
+  "reader": {
+   "0": {
+    "a": [
+     1,
+     4,
+     6,
+     9,
+     11,
+     14
+    ],
+    "aInv": [
+     14,
+     11,
+     9,
+     6,
+     4,
+     1
+    ],
+    "tier1": [
+     1,
+     4,
+     6,
+     9,
+     11,
+     14
+    ],
+    "b": [
+     1,
+     4,
+     6,
+     9,
+     11,
+     14
+    ],
+    "prd2Old": [
+     1,
+     4,
+     6,
+     9,
+     11,
+     14
+    ],
+    "prd2New": [
+     3,
+     5,
+     8,
+     10,
+     13
+    ],
+    "late": [
+     2,
+     5,
+     7,
+     10,
+     12,
+     15
+    ],
+    "grd2": {
+     "committed": 0,
+     "a": 0,
+     "b": 0,
+     "prd2Old": 2592,
+     "prd2New": 2592,
+     "late": 2592
+    }
+   },
+   "1": {
+    "a": [
+     2,
+     3,
+     7,
+     8,
+     12,
+     13
+    ],
+    "aInv": [
+     13,
+     12,
+     8,
+     7,
+     3,
+     2
+    ],
+    "tier1": [
+     2,
+     3,
+     7,
+     8,
+     12,
+     13
+    ],
+    "b": [
+     2,
+     3,
+     7,
+     8,
+     12,
+     13
+    ],
+    "prd2Old": [
+     2,
+     3,
+     7,
+     8,
+     12,
+     13
+    ],
+    "prd2New": [
+     1,
+     2,
+     6,
+     7,
+     11,
+     12
+    ],
+    "late": [
+     3,
+     4,
+     8,
+     9,
+     13,
+     14
+    ],
+    "grd2": {
+     "committed": 0,
+     "a": 0,
+     "b": 0,
+     "prd2Old": 2592,
+     "prd2New": 2592,
+     "late": 2592
+    }
+   }
+  },
+  "contact": {
+   "relative": {
+    "ns": [
+     2,
+     3,
+     7,
+     8,
+     12,
+     13
+    ],
+    "inv": [
+     13,
+     12,
+     8,
+     7,
+     3,
+     2
+    ],
+    "n": [
+     2,
+     3,
+     7,
+     8,
+     12,
+     13
+    ],
+    "frames": [
+     "2,3",
+     "2,3",
+     "2,3"
+    ],
+    "placesPerFrame": "2,3",
+    "oddCounts": [
+     2
+    ],
+    "kinds": [
+     "face middle",
+     "face middle",
+     "face middle",
+     "face middle",
+     "face middle",
+     "face middle"
+    ],
+    "verdict": "MATCHES Lean",
+    "abDiff": 0
+   },
+   "full": {
+    "ns": [
+     2,
+     3,
+     7,
+     8,
+     12,
+     13
+    ],
+    "inv": [
+     13,
+     12,
+     8,
+     7,
+     3,
+     2
+    ],
+    "n": [
+     2,
+     3,
+     7,
+     8,
+     12,
+     13
+    ],
+    "frames": [
+     "2,3",
+     "2,3",
+     "2,3"
+    ],
+    "placesPerFrame": "2,3",
+    "oddCounts": [
+     2
+    ],
+    "kinds": [
+     "face middle",
+     "face middle",
+     "face middle",
+     "face middle",
+     "face middle",
+     "face middle"
+    ],
+    "verdict": "MATCHES Lean",
+    "abDiff": 0
+   },
+   "ports0": {
+    "ns": [
+     2,
+     3,
+     7,
+     8,
+     12,
+     13
+    ],
+    "verdict": "MATCHES Lean"
+   },
+   "ports1": {
+    "ns": [
+     2,
+     3,
+     7,
+     8,
+     12,
+     13
+    ],
+    "verdict": "MATCHES Lean"
+   }
+  },
+  "hosts": {
+   "walkers": {
+    "ns": [
+     2,
+     3,
+     7,
+     8,
+     12,
+     13
+    ],
+    "inv": [
+     13,
+     12,
+     8,
+     7,
+     3,
+     2
+    ],
+    "n": [
+     2,
+     3,
+     7,
+     8,
+     12,
+     13
+    ],
+    "frames": [
+     "2,3",
+     "2,3",
+     "2,3"
+    ],
+    "placesPerFrame": "2,3",
+    "oddCounts": [
+     2
+    ],
+    "kinds": [
+     "face middle",
+     "face middle",
+     "face middle",
+     "face middle",
+     "face middle",
+     "face middle"
+    ],
+    "verdict": "MATCHES Lean",
+    "hitArgs": [
+     2,
+     3,
+     7,
+     8,
+     12,
+     13
+    ]
+   },
+   "clusters": {
+    "ns": [
+     2,
+     3,
+     7,
+     8,
+     12,
+     13
+    ],
+    "n": [
+     2,
+     3,
+     7,
+     8,
+     12,
+     13
+    ],
+    "frames": [
+     "2,3",
+     "2,3",
+     "2,3"
+    ],
+    "placesPerFrame": "2,3",
+    "oddCounts": [
+     2
+    ],
+    "kinds": [
+     "face middle",
+     "face middle",
+     "face middle",
+     "face middle",
+     "face middle",
+     "face middle"
+    ],
+    "verdict": "MATCHES Lean"
+   },
+   "collective": {
+    "collective": {
+     "ns": [
+      2,
+      3,
+      7,
+      8,
+      12,
+      13
+     ],
+     "n": [
+      2,
+      3,
+      7,
+      8,
+      12,
+      13
+     ],
+     "frames": [
+      "2,3",
+      "2,3",
+      "2,3"
+     ],
+     "placesPerFrame": "2,3",
+     "oddCounts": [
+      2
+     ],
+     "kinds": [
+      "face middle",
+      "face middle",
+      "face middle",
+      "face middle",
+      "face middle",
+      "face middle"
+     ],
+     "verdict": "MATCHES Lean"
+    },
+    "pairReturn": {
+     "ns": [
+      2,
+      3,
+      7,
+      8,
+      12,
+      13
+     ],
+     "n": [
+      2,
+      3,
+      7,
+      8,
+      12,
+      13
+     ],
+     "frames": [
+      "2,3",
+      "2,3",
+      "2,3"
+     ],
+     "placesPerFrame": "2,3",
+     "oddCounts": [
+      2
+     ],
+     "kinds": [
+      "face middle",
+      "face middle",
+      "face middle",
+      "face middle",
+      "face middle",
+      "face middle"
+     ],
+     "verdict": "MATCHES Lean"
+    },
+    "transverseReturn": {
+     "ns": [
+      2,
+      3,
+      7,
+      8,
+      12,
+      13
+     ],
+     "n": [
+      2,
+      3,
+      7,
+      8,
+      12,
+      13
+     ],
+     "frames": [
+      "2,3",
+      "2,3",
+      "2,3"
+     ],
+     "placesPerFrame": "2,3",
+     "oddCounts": [
+      2
+     ],
+     "kinds": [
+      "face middle",
+      "face middle",
+      "face middle",
+      "face middle",
+      "face middle",
+      "face middle"
+     ],
+     "verdict": "MATCHES Lean"
+    }
+   }
+  }
+ },
+ "sources": {
+  "20_a": {
+   "file": "/home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel/engine/kernel/src_relational_simd/20_encounter_simd.wat",
+   "before": "a9a15fa32324b5ff606a79086b8ec6f9ff3ffb3baee04c138a2b2520af14e1f0",
+   "after": "4b7f40b5d0e4429334f4b76150555f64ba3a3e37a8a4bcf792060758e7eb603f",
+   "diffLines": 2
+  },
+  "20_b": {
+   "file": "/home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel/engine/kernel/src_relational_simd/20_encounter_simd.wat",
+   "before": "a9a15fa32324b5ff606a79086b8ec6f9ff3ffb3baee04c138a2b2520af14e1f0",
+   "after": "93b69470c67ec5d56590f2de401f9ad45480080894f0b07747f63979173d9a31",
+   "diffLines": 8
+  },
+  "contact_a": {
+   "file": "/home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel/engine/kernel/src_contact_simd/contact.wat",
+   "before": "78b22f31887d6fe250fbdf00d7b0c67e63ee1b0c386722b2a43411e3be3bc61c",
+   "after": "0fa565e7b93f77281c6787ca9e612625340310f2a764c2561c7f231122909eb9",
+   "diffLines": 2
+  },
+  "contact_b": {
+   "file": "/home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel/engine/kernel/src_contact_simd/contact.wat",
+   "before": "78b22f31887d6fe250fbdf00d7b0c67e63ee1b0c386722b2a43411e3be3bc61c",
+   "after": "a359af8ec2af4cc8f1dd38d4704517d0c6083b9d31333dcf4cb83a0576312e3f",
+   "diffLines": 6
+  },
+  "60_b": {
+   "file": "/tmp/claude-0/s/139123152730/scratchpad/work/tier-and-stake/src_reader_simd/60_reader_simd.wat",
+   "before": "772f56fd9a9d6ce5ba904e03fba24b8ff117a5b4dce17ee4c8ff0bcafb0ea42b",
+   "after": "b2d697880552569c625269301b7ec3abc7989b2b41ab312a80121b0a430ef321",
+   "diffLines": 20
+  }
+ },
+ "box": {
+  "committed (late)": [
+   {
+    "t": 1,
+    "remaining": [
+     5,
+     5,
+     4
+    ],
+    "support": [
+     6,
+     6,
+     5
+    ],
+    "minEvenBox": 12
+   },
+   {
+    "t": 2,
+    "remaining": [
+     11,
+     11,
+     10
+    ],
+    "support": [
+     12,
+     12,
+     11
+    ],
+    "minEvenBox": 24
+   },
+   {
+    "t": 3,
+    "remaining": [
+     17,
+     17,
+     16
+    ],
+    "support": [
+     18,
+     18,
+     17
+    ],
+    "minEvenBox": 36
+   },
+   {
+    "t": 4,
+    "remaining": [
+     23,
+     23,
+     22
+    ],
+    "support": [
+     24,
+     24,
+     23
+    ],
+    "minEvenBox": 48
+   }
+  ],
+  "Lean (amended)": [
+   {
+    "t": 1,
+    "remaining": [
+     5,
+     5,
+     6
+    ],
+    "support": [
+     6,
+     6,
+     7
+    ],
+    "minEvenBox": 14
+   },
+   {
+    "t": 2,
+    "remaining": [
+     11,
+     11,
+     12
+    ],
+    "support": [
+     12,
+     12,
+     13
+    ],
+    "minEvenBox": 26
+   },
+   {
+    "t": 3,
+    "remaining": [
+     17,
+     17,
+     18
+    ],
+    "support": [
+     18,
+     18,
+     19
+    ],
+    "minEvenBox": 38
+   },
+   {
+    "t": 4,
+    "remaining": [
+     23,
+     23,
+     24
+    ],
+    "support": [
+     24,
+     24,
+     25
+    ],
+    "minEvenBox": 50
+   }
+  ]
+ },
+ "paths": {
+  "rs_step pair 0": {
+   "ns": [
+    1,
+    4,
+    6,
+    9,
+    11,
+    14
+   ],
+   "n": [
+    1,
+    4,
+    6,
+    9,
+    11,
+    14
+   ],
+   "frames": [
+    "1,4",
+    "1,4",
+    "1,4"
+   ],
+   "placesPerFrame": "1,4",
+   "oddCounts": [
+    1
+   ],
+   "kinds": [
+    "edge middle",
+    "edge middle",
+    "edge middle",
+    "edge middle",
+    "edge middle",
+    "edge middle"
+   ],
+   "verdict": "MATCHES Lean"
+  },
+  "HITS pair 0": {
+   "ns": [
+    1,
+    4,
+    6,
+    9,
+    11,
+    14
+   ],
+   "n": [
+    1,
+    4,
+    6,
+    9,
+    11,
+    14
+   ],
+   "frames": [
+    "1,4",
+    "1,4",
+    "1,4"
+   ],
+   "placesPerFrame": "1,4",
+   "oddCounts": [
+    1
+   ],
+   "kinds": [
+    "edge middle",
+    "edge middle",
+    "edge middle",
+    "edge middle",
+    "edge middle",
+    "edge middle"
+   ],
+   "verdict": "MATCHES Lean"
+  },
+  "rs_prefix_pulses pair 0": {
+   "ns": [
+    1,
+    4,
+    6,
+    9,
+    11,
+    14
+   ],
+   "n": [
+    1,
+    4,
+    6,
+    9,
+    11,
+    14
+   ],
+   "frames": [
+    "1,4",
+    "1,4",
+    "1,4"
+   ],
+   "placesPerFrame": "1,4",
+   "oddCounts": [
+    1
+   ],
+   "kinds": [
+    "edge middle",
+    "edge middle",
+    "edge middle",
+    "edge middle",
+    "edge middle",
+    "edge middle"
+   ],
+   "verdict": "MATCHES Lean"
+  },
+  "rs_step pair 1": {
+   "ns": [
+    2,
+    3,
+    7,
+    8,
+    12,
+    13
+   ],
+   "n": [
+    2,
+    3,
+    7,
+    8,
+    12,
+    13
+   ],
+   "frames": [
+    "2,3",
+    "2,3",
+    "2,3"
+   ],
+   "placesPerFrame": "2,3",
+   "oddCounts": [
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "face middle",
+    "face middle",
+    "face middle",
+    "face middle",
+    "face middle"
+   ],
+   "verdict": "MATCHES Lean"
+  },
+  "HITS pair 1": {
+   "ns": [
+    2,
+    3,
+    7,
+    8,
+    12,
+    13
+   ],
+   "n": [
+    2,
+    3,
+    7,
+    8,
+    12,
+    13
+   ],
+   "frames": [
+    "2,3",
+    "2,3",
+    "2,3"
+   ],
+   "placesPerFrame": "2,3",
+   "oddCounts": [
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "face middle",
+    "face middle",
+    "face middle",
+    "face middle",
+    "face middle"
+   ],
+   "verdict": "MATCHES Lean"
+  },
+  "rs_prefix_pulses pair 1": {
+   "ns": [
+    2,
+    3,
+    7,
+    8,
+    12,
+    13
+   ],
+   "n": [
+    2,
+    3,
+    7,
+    8,
+    12,
+    13
+   ],
+   "frames": [
+    "2,3",
+    "2,3",
+    "2,3"
+   ],
+   "placesPerFrame": "2,3",
+   "oddCounts": [
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "face middle",
+    "face middle",
+    "face middle",
+    "face middle",
+    "face middle"
+   ],
+   "verdict": "MATCHES Lean"
+  },
+  "ladder scene 14 pair 0": {
+   "ns": [
+    1,
+    4,
+    6,
+    9,
+    11,
+    14
+   ],
+   "n": [
+    1,
+    4,
+    6,
+    9,
+    11,
+    14
+   ],
+   "frames": [
+    "1,4",
+    "1,4",
+    "1,4"
+   ],
+   "placesPerFrame": "1,4",
+   "oddCounts": [
+    1
+   ],
+   "kinds": [
+    "edge middle",
+    "edge middle",
+    "edge middle",
+    "edge middle",
+    "edge middle",
+    "edge middle"
+   ],
+   "verdict": "MATCHES Lean",
+   "prefix": [
+    1,
+    4,
+    6,
+    9,
+    11,
+    14
+   ]
+  },
+  "ladder scene 14 pair 1": {
+   "ns": [
+    2,
+    3,
+    7,
+    8,
+    12,
+    13
+   ],
+   "n": [
+    2,
+    3,
+    7,
+    8,
+    12,
+    13
+   ],
+   "frames": [
+    "2,3",
+    "2,3",
+    "2,3"
+   ],
+   "placesPerFrame": "2,3",
+   "oddCounts": [
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "face middle",
+    "face middle",
+    "face middle",
+    "face middle",
+    "face middle"
+   ],
+   "verdict": "MATCHES Lean",
+   "prefix": [
+    2,
+    3,
+    7,
+    8,
+    12,
+    13
+   ]
+  },
+  "fd_beat schedule 0": {
+   "ns": [
+    2,
+    5,
+    7,
+    10,
+    12,
+    15
+   ],
+   "inv": [
+    15,
+    12,
+    10,
+    7,
+    5,
+    2
+   ],
+   "n": [
+    2,
+    5,
+    7,
+    10,
+    12,
+    15
+   ],
+   "frames": [
+    "2,5",
+    "2,5",
+    "2,5"
+   ],
+   "placesPerFrame": "2,5",
+   "oddCounts": [
+    0,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "corner",
+    "face middle",
+    "corner",
+    "face middle",
+    "corner"
+   ],
+   "verdict": "DIFFERS from Lean",
+   "blackBox": {
+    "lateDiff": 0,
+    "leanDiff": 2592,
+    "lateInvDiff": 0,
+    "leanInvDiff": 2592,
+    "leanMaxAbs": 0.12735726318668625
+   },
+   "roundTripMaxAbs": 4.163336342344337e-16,
+   "neutral": 0
+  },
+  "fd_beat schedule 1": {
+   "ns": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "inv": [
+    14,
+    13,
+    9,
+    8,
+    4,
+    3
+   ],
+   "n": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "frames": [
+    "3,4",
+    "3,4",
+    "3,4"
+   ],
+   "placesPerFrame": "3,4",
+   "oddCounts": [
+    1,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle"
+   ],
+   "verdict": "DIFFERS from Lean",
+   "blackBox": {
+    "lateDiff": 0,
+    "leanDiff": 2592,
+    "lateInvDiff": 0,
+    "leanInvDiff": 2592,
+    "leanMaxAbs": 0.12009709009924285
+   },
+   "roundTripMaxAbs": 3.885780586188048e-16,
+   "neutral": 0
+  },
+  "fd_beat schedule 2": {
+   "ns": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "inv": [
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "n": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "frames": [
+    "1,2,3,4,5",
+    "1,2,3,4,5",
+    "1,2,3,4,5"
+   ],
+   "placesPerFrame": "1,2,3,4,5",
+   "oddCounts": [
+    0,
+    1,
+    2
+   ],
+   "kinds": [
+    "edge middle",
+    "face middle",
+    "face middle",
+    "edge middle",
+    "corner",
+    "edge middle",
+    "face middle",
+    "face middle",
+    "edge middle",
+    "corner",
+    "edge middle",
+    "face middle",
+    "face middle",
+    "edge middle",
+    "corner"
+   ],
+   "verdict": "every sub-step n=1..15",
+   "blackBox": {
+    "lateDiff": 0,
+    "leanDiff": 0,
+    "lateInvDiff": 0,
+    "leanInvDiff": 0,
+    "leanMaxAbs": 0
+   },
+   "roundTripMaxAbs": 6.106226635438361e-16,
+   "neutral": 0
+  },
+  "rd_hop schedule 0": {
+   "ns": [
+    2,
+    5,
+    7,
+    10,
+    12,
+    15
+   ],
+   "inv": [
+    15,
+    12,
+    10,
+    7,
+    5,
+    2
+   ],
+   "n": [
+    2,
+    5,
+    7,
+    10,
+    12,
+    15
+   ],
+   "frames": [
+    "2,5",
+    "2,5",
+    "2,5"
+   ],
+   "placesPerFrame": "2,5",
+   "oddCounts": [
+    0,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "corner",
+    "face middle",
+    "corner",
+    "face middle",
+    "corner"
+   ],
+   "verdict": "DIFFERS from Lean"
+  },
+  "rd_hop tier 1 schedule 0": {
+   "ns": [
+    2,
+    5,
+    7,
+    10,
+    12,
+    15
+   ],
+   "inv": [
+    15,
+    12,
+    10,
+    7,
+    5,
+    2
+   ],
+   "n": [
+    2,
+    5,
+    7,
+    10,
+    12,
+    15
+   ],
+   "frames": [
+    "2,5",
+    "2,5",
+    "2,5"
+   ],
+   "placesPerFrame": "2,5",
+   "oddCounts": [
+    0,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "corner",
+    "face middle",
+    "corner",
+    "face middle",
+    "corner"
+   ],
+   "verdict": "DIFFERS from Lean"
+  },
+  "rd_hop schedule 1": {
+   "ns": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "inv": [
+    14,
+    13,
+    9,
+    8,
+    4,
+    3
+   ],
+   "n": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "frames": [
+    "3,4",
+    "3,4",
+    "3,4"
+   ],
+   "placesPerFrame": "3,4",
+   "oddCounts": [
+    1,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle"
+   ],
+   "verdict": "DIFFERS from Lean"
+  },
+  "rd_hop tier 1 schedule 1": {
+   "ns": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "inv": [
+    14,
+    13,
+    9,
+    8,
+    4,
+    3
+   ],
+   "n": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "frames": [
+    "3,4",
+    "3,4",
+    "3,4"
+   ],
+   "placesPerFrame": "3,4",
+   "oddCounts": [
+    1,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle"
+   ],
+   "verdict": "DIFFERS from Lean"
+  },
+  "cube.mjs rd_init encmask 0": {
+   "ns": [],
+   "verdict": "no pulse",
+   "shifts": 60,
+   "encounters": 0
+  },
+  "pair_beat relative": {
+   "ns": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "inv": [
+    14,
+    13,
+    9,
+    8,
+    4,
+    3
+   ],
+   "n": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "frames": [
+    "3,4",
+    "3,4",
+    "3,4"
+   ],
+   "placesPerFrame": "3,4",
+   "oddCounts": [
+    1,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle"
+   ],
+   "verdict": "DIFFERS from Lean",
+   "neutral": 0
+  },
+  "pair_beat full": {
+   "ns": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "inv": [
+    14,
+    13,
+    9,
+    8,
+    4,
+    3
+   ],
+   "n": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "frames": [
+    "3,4",
+    "3,4",
+    "3,4"
+   ],
+   "placesPerFrame": "3,4",
+   "oddCounts": [
+    1,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle"
+   ],
+   "verdict": "DIFFERS from Lean",
+   "neutral": 0
+  },
+  "pair_ports(0)": {
+   "ns": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "n": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "frames": [
+    "3,4",
+    "3,4",
+    "3,4"
+   ],
+   "placesPerFrame": "3,4",
+   "oddCounts": [
+    1,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle"
+   ],
+   "verdict": "DIFFERS from Lean"
+  },
+  "pair_ports(1)": {
+   "ns": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "n": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "frames": [
+    "3,4",
+    "3,4",
+    "3,4"
+   ],
+   "placesPerFrame": "3,4",
+   "oddCounts": [
+    1,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle"
+   ],
+   "verdict": "DIFFERS from Lean"
+  },
+  "walkers.mjs beat": {
+   "ns": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "inv": [
+    14,
+    13,
+    9,
+    8,
+    4,
+    3
+   ],
+   "n": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "frames": [
+    "3,4",
+    "3,4",
+    "3,4"
+   ],
+   "placesPerFrame": "3,4",
+   "oddCounts": [
+    1,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle"
+   ],
+   "verdict": "DIFFERS from Lean",
+   "hitArgs": [
+    2,
+    3,
+    7,
+    8,
+    12,
+    13
+   ]
+  },
+  "clusters.mjs sample": {
+   "ns": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "n": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "frames": [
+    "3,4",
+    "3,4",
+    "3,4"
+   ],
+   "placesPerFrame": "3,4",
+   "oddCounts": [
+    1,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle"
+   ],
+   "verdict": "DIFFERS from Lean"
+  },
+  "collective.mjs collective": {
+   "ns": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "n": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "frames": [
+    "3,4",
+    "3,4",
+    "3,4"
+   ],
+   "placesPerFrame": "3,4",
+   "oddCounts": [
+    1,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle"
+   ],
+   "verdict": "DIFFERS from Lean"
+  },
+  "collective.mjs pairReturn": {
+   "ns": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "n": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "frames": [
+    "3,4",
+    "3,4",
+    "3,4"
+   ],
+   "placesPerFrame": "3,4",
+   "oddCounts": [
+    1,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle"
+   ],
+   "verdict": "DIFFERS from Lean"
+  },
+  "collective.mjs transverseReturn": {
+   "ns": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "n": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "frames": [
+    "3,4",
+    "3,4",
+    "3,4"
+   ],
+   "placesPerFrame": "3,4",
+   "oddCounts": [
+    1,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle"
+   ],
+   "verdict": "DIFFERS from Lean"
+  },
+  "tri.mjs host A": {
+   "ns": [
+    2,
+    5,
+    7,
+    10,
+    12,
+    15
+   ],
+   "inv": [
+    15,
+    12,
+    10,
+    7,
+    5,
+    2
+   ],
+   "n": [
+    2,
+    5,
+    7,
+    10,
+    12,
+    15
+   ],
+   "frames": [
+    "2,5",
+    "2,5",
+    "2,5"
+   ],
+   "placesPerFrame": "2,5",
+   "oddCounts": [
+    0,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "corner",
+    "face middle",
+    "corner",
+    "face middle",
+    "corner"
+   ],
+   "verdict": "DIFFERS from Lean"
+  },
+  "tri.mjs host B": {
+   "ns": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "inv": [
+    14,
+    13,
+    9,
+    8,
+    4,
+    3
+   ],
+   "n": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "frames": [
+    "3,4",
+    "3,4",
+    "3,4"
+   ],
+   "placesPerFrame": "3,4",
+   "oddCounts": [
+    1,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle"
+   ],
+   "verdict": "DIFFERS from Lean"
+  },
+  "tri.mjs host S": {
+   "ns": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "inv": [
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "n": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "frames": [
+    "1,2,3,4,5",
+    "1,2,3,4,5",
+    "1,2,3,4,5"
+   ],
+   "placesPerFrame": "1,2,3,4,5",
+   "oddCounts": [
+    0,
+    1,
+    2
+   ],
+   "kinds": [
+    "edge middle",
+    "face middle",
+    "face middle",
+    "edge middle",
+    "corner",
+    "edge middle",
+    "face middle",
+    "face middle",
+    "edge middle",
+    "corner",
+    "edge middle",
+    "face middle",
+    "face middle",
+    "edge middle",
+    "corner"
+   ],
+   "verdict": "every sub-step"
+  },
+  "contactSequence": {
+   "ns": [],
+   "verdict": "no hop",
+   "contracts": 72,
+   "travels": 0
+  },
+  "legacy.mjs chain": {
+   "ns": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "n": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "frames": [
+    "3,4",
+    "3,4",
+    "3,4"
+   ],
+   "placesPerFrame": "3,4",
+   "oddCounts": [
+    1,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle"
+   ],
+   "verdict": "DIFFERS from Lean",
+   "text": true
+  },
+  "fdref.mjs beat schedule 0": {
+   "ns": [
+    2,
+    5,
+    7,
+    10,
+    12,
+    15
+   ],
+   "n": [
+    2,
+    5,
+    7,
+    10,
+    12,
+    15
+   ],
+   "frames": [
+    "2,5",
+    "2,5",
+    "2,5"
+   ],
+   "placesPerFrame": "2,5",
+   "oddCounts": [
+    0,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "corner",
+    "face middle",
+    "corner",
+    "face middle",
+    "corner"
+   ],
+   "verdict": "DIFFERS from Lean",
+   "diff": 0
+  },
+  "fdref.mjs beat schedule 1": {
+   "ns": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "n": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "frames": [
+    "3,4",
+    "3,4",
+    "3,4"
+   ],
+   "placesPerFrame": "3,4",
+   "oddCounts": [
+    1,
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle",
+    "face middle",
+    "edge middle"
+   ],
+   "verdict": "DIFFERS from Lean",
+   "diff": 0
+  },
+  "kinetic walk.mjs PULSE": {
+   "ns": [
+    3,
+    4,
+    8,
+    9,
+    13,
+    14
+   ],
+   "verdict": "declared, used nowhere",
+   "uses": 0
+  },
+  "encounter.rs PAIR_A": {
+   "ns": [
+    1,
+    4,
+    6,
+    9,
+    11,
+    14
+   ],
+   "n": [
+    1,
+    4,
+    6,
+    9,
+    11,
+    14
+   ],
+   "frames": [
+    "1,4",
+    "1,4",
+    "1,4"
+   ],
+   "placesPerFrame": "1,4",
+   "oddCounts": [
+    1
+   ],
+   "kinds": [
+    "edge middle",
+    "edge middle",
+    "edge middle",
+    "edge middle",
+    "edge middle",
+    "edge middle"
+   ],
+   "verdict": "MATCHES Lean"
+  },
+  "encounter.rs PAIR_B": {
+   "ns": [
+    2,
+    3,
+    7,
+    8,
+    12,
+    13
+   ],
+   "n": [
+    2,
+    3,
+    7,
+    8,
+    12,
+    13
+   ],
+   "frames": [
+    "2,3",
+    "2,3",
+    "2,3"
+   ],
+   "placesPerFrame": "2,3",
+   "oddCounts": [
+    2
+   ],
+   "kinds": [
+    "face middle",
+    "face middle",
+    "face middle",
+    "face middle",
+    "face middle",
+    "face middle"
+   ],
+   "verdict": "MATCHES Lean"
+  }
+ }
+}

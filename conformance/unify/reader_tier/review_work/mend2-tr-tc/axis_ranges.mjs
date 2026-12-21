@@ -1,0 +1,12 @@
+const th=Math.PI/24, c2=Math.cos(th/2)**2;
+const keep=q=>c2/3+(2/3)*(c2*Math.cos(2*th*q)+0.5*Math.sin(th)*Math.sin(2*th*q));
+const kp=c2*Math.cos(2*th*(-1/3))+0.5*Math.sin(th)*Math.sin(2*th*(-1/3));
+const g8=64*8.79615370829812e-4, X0=g8-6*(1-keep(-1/3));
+const nK=6*(1-c2), nB=6*(1-keep(-1/3)), nA=6*(1-kp);
+const eKB=0.675208, eBA=1.210776;
+console.log('X0',X0.toExponential(5));
+console.log('KEPT holds for X_n <',(eKB*g8-nK).toExponential(5),'=',((eKB*g8-nK)/-X0).toFixed(3),'|X0|');
+console.log('BLIND holds for X_n in [',(eKB*g8-nB).toExponential(5),',',(eBA*g8-nB).toExponential(5),') =',((eKB*g8-nB)/-X0).toFixed(3),((eBA*g8-nB)/-X0).toFixed(3),'|X0|');
+console.log('ACROSS holds for X_n >=',(eBA*g8-nA).toExponential(5),'=',((eBA*g8-nA)/-X0).toFixed(3),'|X0|');
+console.log('KEPT with X_n=-X0',((nK-X0)/g8).toFixed(6),' BLIND with X_n=-X0',((nB-X0)/g8).toFixed(6),' ACROSS with X_n=-X0',((nA-X0)/g8).toFixed(6));
+console.log('0.063574/10',0.063574/10, ' 6(1-keep)/10', (6*(1-keep(-1/3))/10).toPrecision(8));

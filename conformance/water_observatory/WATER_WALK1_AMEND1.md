@@ -96,3 +96,9 @@ stake's law values with their truncation bounds.
 This amendment gets an independent read, and the research lead rules on the changed criterion. G2 is then rerun with
 the same binary and outputs under this criterion. The other gates (G1, G3 to G7) do not depend on G2's criterion and
 are run meanwhile. No staked read is taken until G2 reads GREEN.
+
+## Ruling
+
+Accepted by the research lead on 2026-12-21, after the independent read ACCEPT (`WATER_WALK1_AMEND1_READ.md`, commit
+`0579bf1dc`). G2 is rerun under this criterion with the same binary and the same outputs; no staked read is taken until
+every gate reads GREEN.

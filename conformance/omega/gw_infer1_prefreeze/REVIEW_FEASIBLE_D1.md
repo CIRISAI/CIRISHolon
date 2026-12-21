@@ -1,0 +1,101 @@
+GW-INFER-1, review of draft 1, lens feasible, a reader on model family sonnet who had not seen the plan
+
+Scope: `conformance/omega/GW_INFER1_STAKE.md` (867 lines) and `GW_INFER1_SHEET.md` (274 lines), read in full; checked against the files they cite (SPEC_GOLDWORM sections 3, 4, 8, 9; the referee examples; RATCHET's `trace.rs`, `lib.rs` exports, kindscope `lib.rs`; the Read returns; PROCESS.md). Checked on this container: the tool and registry reach, the referee examples' argument lists, whether the rten fork commit exists (`git ls-remote` answers HEAD 753d1fdb; `codeload` answers 403). No engine was run, nothing was timed, nothing was fetched into the worktree. Numerical checks below are arithmetic off the staked points.
+
+## Holes, in order of weight
+
+### 1. H-R cannot produce rule 1's 27 cores x 7 sequences with anything the stake names (blocks the freeze)
+Where: stake line 145 (H-R row: "example `gategw_ref` (and `pingw` for the pins)"), line 236-244 (rule 1), line 440 (builds).
+What: `gategw_ref.rs` is a gate program (GW-SM, GW2, GWP counts), not a producer. `pingw.rs` loops over the fixed `CORES` constant (four cores) and the fixed `sequences()` (T1 to T4), and `.expect("a finite run")` aborts on a refusal. `gwcore.rs` writes the four pinned cores plus the overflow core, T1 to T3, and takes one argument (an output directory). None of the three takes a core file, `q`, `atoms`, a sequence file or a reset file, and none handles T5 to T7, the 23 new cores or a refusing run (HOT). The referee has no producer for rule 1 outside the pins. Rule 1's every-pair claim, G5 "on every producer" and the EQ-NEW-NOT-READ branch "a producer could not be built or run here" all rest on one that does not exist.
+Fix: add to the build list a new referee example (for example `gwrun.rs`: `gwrun <core> <q> <atoms> <seq> [<reset>] <out>`, using `Gw::core`, `step`, `reset`, `why`, writing the refusal step) as referee code under `holon-kernel-ref/examples/`; say that H-R on the new cores is this example and that `gategw_ref` and `pingw` are used for G2 only; add it to G1's list of named bytes. The stake already allows Rust as referee (CLAUDE.md "Kernel and referee"), so this is a text fix plus one more thing to build (a few lines; the `Gw` API is there).
+
+### 2. G10's plant and the band cannot be graded before the reads, which the plan promises (blocks the freeze)
+Where: stake lines 396-401 (G10, P10a), 313-324 (band from the same sessions' nulls), 74 (run.sh "runs the gates first and stops on a red gate"), 405 ff.
+What: P10a is green only if "that cell reads separated with |ln(r/2)| at or below the band L", and L is the maximum over the nulls of the 168 timed draws of the three sessions. Those nulls exist only after parts A to D of all three sessions are read. So G10 cannot be green before a read and "a red gate means no read" holds only as a label applied after the data is taken. PROCESS.md step 6 and CLAUDE.md "Gates before reads" ask for the order the other way.
+Fix: split G10. G10a (before any timed read of a session, each session): digests and step counts equal the equality file on the 12 warm-up passes of every arm; P10a/P10b run on a gate block with its own 12 null pairs and its own band, and must read separated at about 2 (and P10b's resolution is printed). G10b (after): the session band, the statistics equal to the blind author's, the table printed. State which of the two decides NOT-READ.
+
+### 3. The cold-start trial may hit V8's in-process compiled-module cache; G9 does not test it (blocks the freeze)
+Where: stake lines 289-298 (rule 7), 392-395 (G9, P9), 522-523.
+What: "fresh context for each trial, HTTP cache disabled, unique URLs" does not say the renderer process or V8 wasm engine is fresh. Contexts in one Chromium can reuse a renderer process; V8 shares a native-module cache keyed on the module bytes within the process, so the second and later trials of K-S, KS and ORT can skip compilation. That is a cache kind M-CACHE-KIND names, and it moves the kernel (5.5 KB, compiles in microseconds) against ORT (14.8 MB, compile in tens to hundreds of ms) in the direction the stake expects (COLD-KERNEL-LEAST) without being a property of the arms. P9 loads one arm twice in one context with the HTTP cache on, which tests the HTTP cache only. P9 also does not name the arm: for the kernel arm the saving (a 4.8 MB local fetch, seen 34 to 42 ms) may sit inside the cold spread (seen IQR/median 0.0635 fresh, 0.0257 Chromium warm), so G9 could go red on an arm that is correctly measured and make rule 7 COLD-NOT-READ for a reason that is not in the arms.
+Fix: print the renderer pid per trial and require it differs between consecutive trials, or launch a fresh browser per trial (about 1 s each on this machine; 216 trials at most, so under 4 min per session); add a plant that loads the same arm in a second context of the same browser (the V8 cache) and must read faster; name the arm of P9 (ORT, the largest) and say what the kernel arm's plant reads. State the fresh-browser choice in the stake block's `runs:` line.
+
+### 4. The sheet does not let a writer produce `gen.mjs` without guessing, and the timing statistic has an open float ordering (blocks the freeze for the first and the last item below)
+Where: sheet lines 23-24, 116-129, 223-235, 236-243, 245-267, 270-274; stake G3 (line 359), G10 (line 396), section 9 (lines 409-419).
+Each place where the writer must guess, with the repair:
+1. `gen.mjs` has no command line (output directory, whether to take the skeleton and how, what to do about the six K cores before the skeleton exists). The skeleton is "handed to you at gate time", after the scripts are written, so a `gen.mjs` that must write all 27 cores cannot be finished from the sheet. Fix: `node gen.mjs --out <dir> [--skeleton <file>]`; without the flag the 21 non-K cores and the 7 sequences; with it the six K cores; name the files exactly (`S1.seq` ... `S7.seq`, `S4.reset`, `S7.reset`, `<name>.core`).
+2. `gen.sha256` and `SCRIPTS.sha256`: format not given (name and digest order, one or two spaces, path). Fix: "the `sha256sum` format, `<hex>  <file name>`".
+3. The counts the sheet asks to print (sheet lines 116-118: C.core's subnormal products at step 0 of S1 in block 0; Z.core's counts of `+0.0` and `-0.0`): `eval.mjs`'s command has no flag for them and the quantity is not defined (over all 768 units and all `j`? the products inside `DOT(zc, hq, q)` only? products of magnitude below 2^-126 after the `fround`?). Fix: define the count exactly, name the flag (`--count-subnormal-products`), or move it to the operator's side.
+4. `cmp.mjs logits`: `bytes_compared` (one file or the sum), `logits_compared` (bytes/4 of one file), `a_hex` and `b_hex` (8 lowercase hex digits, with or without `0x`), `per_step.step` and `cells.index` bases (0), `cells` of an all-inverted pair (65,536 entries; allowed). Fix: one sentence each.
+5. `cmp.mjs timing`: "that cell is void in that session" — the pair or the whole cell (all three pairs)? Does a void null leave the cell's real pair readable? `--group` repeated or joined? What is `sign` when not separated (null)? What is `median_A` in a void session (null or omitted)? What if fewer than three sessions are present (separated false, or error)? "mean of the middle two" in double precision: `(a+b)/2` or `a+(b-a)/2` gives different last bits and G10 asks the two statistics to be EXACT-equal; likewise `Math.log(a/b)` against `Math.log(a)-Math.log(b)`. Fix: write the formulas (`m = (x[k-1] + x[k]) / 2`, `lnr = Math.log(medA / medB)`), the void scope, the null for `sign`, and the behaviour for a missing session.
+6. A refused core: "A core with any entry not finite is refused before any step" — what do `written`, `refused`, `first_refused` hold (all steps? empty?). No core in the 27 is non-finite, so it is unreachable, but a writer must still choose. Fix: one line.
+7. `eval.mjs --states <step>` on a step that was refused or a step after a reset: unstated. Fix: "refused step: no file".
+8. `eval.mjs` `seconds`: the whole run including the core read, or the steps only? Fix: say it, and say it is not compared.
+
+### 5. The sheet states the rule under test, against the stake's own claim and PROCESS.md rule 2 (blocks the freeze on wording)
+Where: sheet lines 245-267; stake lines 414-416 ("it does not state any rule under test or name any engine being checked").
+What: sheet section 9 gives the null design (`real`, `nullA`, `nullB`, the A-against-A arms), the band `L = max |ln r|` over nulls, the three-session same-sign separation rule and `bound = 6/((M+1)(M+2)(M+3))`: that is rules 3 to 7's decision procedure and the stake's derived false-separation chance, verbatim. The sheet's section 0 also names the model ("GoldWorm", "kindscope") and the repositories, and the seeds are the ASCII of the names (`0x474F4C44574F524D` is "GOLDWORM", `0x4757494E46455231` "GWINFER1", `0x47575F5445585433` "GW_TEXT3", `0x4757494E46534535` "GWINFSE5", `0x47575A45524F5331` "GWZEROS1"); the sheet's title carries "GW-INFER-1". The author is told not to look, so the leak is of the weakest kind, but the stake's sentence is false as written.
+Fix: either (a) keep the statistic in the sheet and change stake section 9 to say that the sheet defines the timing statistics as arithmetic over named lines (the author's code computes them, the answer words, the expected answers, the cell lists and the sessions' design are not given), or (b) strip "separated", `L` and the bound from the sheet and ask only for medians, `ln r`, the group maximum and `M`, leaving the decision to the instrument. Drop "GW-INFER-1" from the sheet's title. The seeds must stay (G3 needs them); say in the stake that they decode to names.
+
+### 6. Rule 1 and rules 4 to 7 do not tie every gate and precondition that serves them (blocks the freeze, trivial)
+Where: stake lines 239 (rule 1's NOT-READ list: G1, G2, G3, G4, G7, G11), 366-371 (G5, G6), 257 (rule 3 only has the equality precondition), 277-297.
+What: G5 (reset equality, the gate that decides T4 and T7 on every new core) is in no rule's NOT-READ condition, so a red G5 reads nowhere. Rule 3 has an equality precondition (EQ-NEW and EQ-PAGE ALL-EQUAL on the cores timed); rules 4 to 7 time K-S/C and read its pass digest through G10 but name no equality precondition; rule 3's "G8 for the arm" is empty (both arms are bit class). G11 is in rule 1 and 2 only, not in the speed rules.
+Fix: add G5 to rule 1; add G11 and "EQ-PAGE ALL-EQUAL on the cores timed" to rules 4 to 7; delete "G8 for the arm" from rule 3.
+
+### 7. Order after the freeze: G3 and G7 are not ordered, and a red G3 has no remedy written (fix in the mend)
+Where: stake lines 70, 359-360, 372-376, 598-606.
+What: section 18 commits the instrument's digests, then runs the gates, then the blind author's instrument. G7 runs B-JS on named cores and G3 compares generators; neither says which generator's files B-JS reads, and G7 comes before or with G3 in the text. If G3 is red (the sheet was ambiguous or the instrument is wrong) the committed digest list is wrong after the fact. No engine reads the 23 new cores before the digest commit (only the four pinned ones are read by G2, and their digests are in `pinsgw.json`), so the commit order is sound; only the remedy is missing.
+Fix: order G3 before G7 and before session 3; say that a red G3 is an amendment (independent read, commit alone) that happens before any engine reads the cores in question, and that the amendment decides by the sheet's text, not by either generator's output.
+
+### 8. Run outputs are not sized: committing every logits file is about 1.2 GB (fix in the mend)
+Where: stake lines 536, 603 (`conformance/omega/gw_infer1_runs/`), 432-435.
+What: one run is up to 256 x 1,024 B = 262 KB; 189 runs is about 49 MB per producer per session; eight producer-hosts (K-S, K-J, H-R, R-N, R-W, and the three page hosts) is about 400 MB a session, about 1.2 GB for three. The disk has 41 GB free and the house rule keeps 30 GB; the repository does not take that.
+Fix: commit digests, step counts, refusal steps, every differing cell and the raw timing files; keep the logits files in the scratch of the run, named by digest in the committed record.
+
+### 9. Rule 7 and the ORT/RT graphs: which graph, and how the ONNX bytes are written, is unstated (fix in the mend)
+Where: stake lines 174-181, 289-298.
+What: rule 7's trial ends at "the first logits of the first byte"; for ORT and RT it does not say whether that is the batch graph on a window of 1 or the with-past graph, nor whether KS runs `forward` with T = 1. Section 3 says the graphs are "written by a Node generator" without the encoder (the Read return finds two ways: hand-encoded protobuf from nine message types, or protobufjs from `onnx.proto`; no `onnx` package is installed and Python stays out of the repository). Both are feasible here (the registry answers), but the stake names neither, and the G8 plants (a)-(d) require parameters in the generator that the stake does not list.
+Fix: say "batch graph at T = 1" (or the with-past graph) for rule 7; say the encoder (hand-written, no packages, verified by a decode round trip in Node) and its digest rule; list the generator's flags for the plants.
+
+### 10. rten: obtainable, but the stake does not say how, and the host wording reads as a Rust instrument (fix in the mend)
+Where: stake lines 160, 600-601, 440.
+What: the fork at `753d1fdb` is the remote's HEAD and `git ls-remote` answers here; `codeload` and github.com pages are refused, so only `git clone` works; a clone must be taken outside the worktree and the commit checked. `make wasm` needs the wasm-bindgen CLI pinned at 0.2.105 (crates.io answers; a CLI build is several minutes on 4 threads, inside the 1 h of builds) and whatever else its Makefile calls (not read: if it calls `wasm-opt` or binaryen, that is not on this machine). Whether the fork's `wasm_api` `Model` accepts the with-past graph's several named f32 inputs and outputs and an INT64-as-Int32 position input is read as "INT64 maps to Int32" only; an unsupported with-past graph leaves rule 6's "step" cells unread, which the rule already allows. "rten's host as its own small Rust project" reads as new Rust instrument code, which CLAUDE.md "How a campaign runs" 3 forbids ("Rust is the referee, not the instrument"); it should be a build of the fork and a JavaScript host.
+Fix: say `git clone` into scratch and check the commit; list the tools the Makefile needs and the version of each; say the host is JavaScript and the Rust project is only the fork's build.
+
+### 11. Cost estimate: what is honest, what is missing (fix in the mend)
+Where: stake lines 75, 432-442.
+Honest and consistent: the arithmetic of the timing parts (42 pairs a cell at 1.55 s about 65 s; rule 4 about 44 s; 16 cells at 122 s about 33 min; rule 7 72 trials x 2.5 s; 56 min a session) is built from the seen 3.3 ms a byte and the 135 ms forward, and agrees with the stake's own pass counts (84 passes a cell). Three problems: (i) "B-JS on its 20 gate runs under 5 min" has no seen number behind it; by arithmetic (36,864 BigInt hashes and about 5 million rounded multiply-adds a step in JavaScript at q = 64) the run is plausibly 10 minutes or more, and the sheet's BigInt hashing makes the generator slower still, though under 2 min for the 27 cores. (ii) G8 is run every session ("the floor is measured in the same session") on 3 arms x 5 cores x 2 sequences x about 7 graph variants x 2 regimes, and G9's P9 and G7's 20 runs are in no line of the estimate except "about 1 h of builds and gates"; ORT's and rten's per-run time is "not on the record" (stake line 438), so no figure for G8 can be given from the record. (iii) The stop-before-read rule (lines 338-342) covers parts C and D only; part B (Chromium rule 3, rule 4, rule 7) and part A are bounded by the seen rates, but S64 costs about 1.7 times S32 (arithmetic: the MLP's q-linear part is about 7,700 q multiply-adds a block against a fixed 150,000), so the average of 1.55 s a pair is not stated for S64 cells.
+Fix: add a line for G8 (state it is unestimated, and that it stops and returns on a recomputed hour as C and D do), mark B-JS's time as unseen and give it the same stop, extend the stop rule to parts A and B.
+
+### 12. Pinning of the page host and driver is unstated (low)
+Where: stake lines 331-336.
+What: "Node under `taskset -c 3`; Chromium under `taskset -c 2,3`". Playwright with no launch options starts the browser from the Node driver: for the browser to inherit the mask the whole Node driver (and the local file server) is under `taskset -c 2,3` too, so server and driver share the two processors with the renderer, the GPU-less compositor and the network service. Between passes they are idle; during rule 7's trials the server is busy exactly when the time is being taken.
+Fix: say where the server and the driver run (for example `taskset -c 0,1`, and set the browser's mask with `taskset -a -p` after launch), and print it.
+
+### 13. Smaller points
+- Stake line 441, "In all about 5 h": sums to 3 x (20 + 56) + 60 min = 288 min, 4.8 h. Fine; state it as the arithmetic.
+- Sheet line 8-12 (what not to open) omits public reimplementations of the same arithmetic (a byte-level GPT in JavaScript); the author is allowed those, which is correct for a blind author; no change.
+- Rule 3's "in one process or page": both arms' wasm modules share one process, as the design intends.
+- Sheet line 273-274 tells the author that an evaluator it writes will be compared and the first differing state will be reported; this is G7's protocol and consistent with the stake.
+- Stake line 595: the Python `onnx.checker` cross-check kept in scratch is outside the repository; the lead decides.
+- Stake line 592: whether the V6Q cores (v6 skeleton with a drawn object) fall under RATCHET's HOLD of 2026-12-08 is the lead's; the `model.safetensors` bytes are on disk in the RATCHET checkout (`vendor/goldworm-v6/`, `docs/kindscope/workbench/`).
+
+## Checked and sound for this machine
+- Obtainable here: `gw.wasm` and `kernel.wasm` (committed; rebuilt byte-equal); R-N and R-W (built here, digests equal the lane's step 2); KS engine bytes (rebuilt equal, with `+simd128`); onnxruntime-web 1.31.1 (tarball on disk, registry answers); the v6 skeleton (on disk); wasm-tools 1.263.0 (on disk); Chromium 158 with Playwright 1.63 (WebAssembly, SIMD, shared memory under COOP/COEP; no WebGPU needed); rten by `git clone` (see 10).
+- Every NOT-READ branch is reachable: EQ-NEW and EQ-PAGE by a red gate or an unbuildable producer (hole 1 makes the first real); speed rules by a red gate or no cell read (an arm that does not load a graph); COLD by G9 or G8. Each says what it means for its rule, with the gaps in hole 6.
+- The sheet's definitions agree with SPEC_GOLDWORM sections 3, 4, 8 and 9 on every point read: EXP, TANH, GELU, LN, the attention order, the `SC` run-time form, CODE's key and first-term rule, the draw rule, the seven sequences, the 27 cores (4 + 10 + 3 + 4 + 3 + 3), the reset sites 100 and 173. The 76-tensor layout and the KS dense-form tensor count (53 = 6 x 8 + 5) agree.
+- Needs nothing this container lacks: no GPU, no Lean, no second browser, no dataset, no Python in the repository.
+- Repository rules: no Python campaign scripts (the one Python mention is scratch); Rust only as referee and as the compared engines; every gate has a plant (G4's four pairs are its plant); nothing pushed or posted; no sealed byte range is read.
+
+## What is missing
+- A referee producer for arbitrary cores and sequences (hole 1).
+- Where G10 is graded and by what band before the read (hole 2).
+- A fresh-renderer condition for cold trials and a plant for it (hole 3).
+- The sheet's command lines, file formats and formulas listed in hole 4.
+- The commit policy for run outputs (hole 8).
+- The graph used in rule 7, the ONNX encoder and the plants' generator flags (hole 9).
+- The fork's fetch and build line (hole 10).
+- Which arm is `A` in every timing cell (the kernel, so that `A slower` means kernel slower), stated once in the stake, because the sheet's sign is by arm letter.
+- A stop-and-return rule for parts A and B and G8 (hole 11).
+
+## Verdict
+fix first

@@ -10,7 +10,9 @@ the freeze. No code was written into the repository for it, no instrument exists
 Every number in sections 3 and 5 was derived for this draft on paper and by exact or double-precision arithmetic on
 the carrier's own linear map (section 3, "How the numbers were derived"). Those programs were the author's scratch and
 are not banked; gate G2 is the banked recomputation, by a different author, from the definitions of section 4 alone.
-The Lean statements cited are taken as generated at `c1ad14270`; none was rebuilt for this draft.
+The Lean statements cited are taken as generated at `c1ad14270`; none was rebuilt for this draft. Item 7 of section 2
+and the sentences that cite it in 3h and line A were added the same day at the team lead's word, before any review: a
+measured fact about the solver WW-B replaces. No bar, region, rule, plant or gate changed with them.
 
 ## WHY THIS WORK
 
@@ -96,6 +98,14 @@ carrier is the walk's travel and read, and section 10 says where they part.
    tier `1,454` times slower than WebAssembly per frame, serial).
 6. **The spine** (section 9) and the paper `papers/one_walk/one_walk.tex` (Definitions 1.1 to 1.14, Theorems 2.10,
    2.28 to 2.30 and 4.5, read where named).
+7. **The cube's water is not conserved.** Measured 2026-12-20 by the WebGPU port of the cube on branch
+   `water-cube/webgpu` (its first commit `dce3a2818`, since rewritten as `ec3f15f8c`; the check
+   `docs/holon-draw/checks/fluid3d_parity.mjs --stats`; the record conformance/water_observatory/CUBE_WEBGPU_2026-12-20.md
+   at `3964d74fc`, not on main and not in this tree, read there): water plus ice falls 32.4 % in 1,000 steps, from
+   131,231 to 88,766 on WebGL and to 88,703 on WebGPU, the two within 0.09 % of each other. With the liquid-level rule
+   switched off it falls 30.4 %; with 32-bit storage in place of 16-bit it falls 12.7 %, so the 16-bit storage causes
+   most of the loss. `README.md` on main calls the cube's surface "mass-conserving"; that branch takes the word off.
+   Relayed by the team lead; read at its source before use.
 
 **The prior-art search, scoped** (M-SCREEN-SCOPE-UNSTATED): `PRIOR_ART.md` was searched for Frisch, Hasslacher,
 Pomeau, d'Humières, Lallemand, McNamara, Zanetti, Higuera, Jiménez, Qian, Succi, Benzi, Meyer, Madelung, lattice
@@ -230,7 +240,8 @@ not a derivation of gravity.
 The walk's own conserved current (Theorem 4.5, `WalkCurrent.local_law`, `beat_local_law`, `normSq_total_beat`) is the
 coherent walk's norm density. The carrier's mass is kept by two things of its own: the travel moves values without
 changing them, and the read's equilibrium sums to the site's mass (the read keeps the count, `Read.count_kept`'s form).
-Trace preserving: yes, by construction; line A reads the arithmetic.
+Trace preserving: yes, by construction; line A reads the arithmetic. The solver WW-B replaces does not keep its water
+(section 2, item 7): its losses come from its storage and its rules, and WW-B's travel and read have neither.
 
 ### How the numbers were derived
 
@@ -272,7 +283,10 @@ thresholds. The tables and regions are in the `prereview` block at the end, chec
 **Line A, mass.** Quantity: the largest, over the staked runs, of `|M_T - M_0| / (M_0 T)`, `M` the total mass as a
 compensated sum, `T` the run's beats. The carrier's bound: the read and travel round at most `2^11` times a site a beat
 (G4), so `|dM|/(M T) <= 2^11 2^-53 = 2^-42`. A-KEPT in `[0, 2^-42 + 2^-49]`; A-LEAK above. Hypotheses: KEPT (the read
-keeps the count) against DROPPED (a read keeping `1 - 2^-30` of each site's count a beat, landing at `2^-30`).
+keeps the count) against DROPPED (a read keeping `1 - 2^-30` of each site's count a beat, landing at `2^-30`). The
+contrast: the generic solver WW-B replaces loses about a third of its water and ice in 1,000 steps (section 2, item 7),
+while line A reads WW-B's total to rounding, as the walk's own conserved current keeps the coherent walk's total
+exactly (Theorem 4.5, `WalkCurrent.normSq_total_beat`).
 
 **Line B, momentum at the read** (the water is a set). Quantity: the largest, over sites, beats and components, of
 `|sum_c f_c c_i - j_i| / (rho u0)` for the occupation the read leaves, `u0 = 2^-10` cells a beat the staked amplitude.
@@ -448,7 +462,8 @@ M-PROVENANCE-OVERREACH, M-NAMED-POINT-SHIFTED
 
 Judged not to apply: M-GAUGE-LAUNDER, M-LOOP-BLIND, M-BARE-CHARGE (no gauge field, holonomy or charge); M-COND-PROBE
 (the read is in the step, not applied after it); M-EMPTY-SECTOR (every start is a named nonzero wave);
-M-TRUNCATION-AS-ERRORBAR (no variational truncation); M-KILL-DISSOLVED (no amendment).
+M-TRUNCATION-AS-ERRORBAR (no variational truncation); M-KILL-DISSOLVED (no amendment); M-PARITY-PROTECT (the word
+is the name of the cube's backend check, `fluid3d_parity.mjs`; no parity sector is read).
 
 ## 12. Credits, each a convergent finding
 

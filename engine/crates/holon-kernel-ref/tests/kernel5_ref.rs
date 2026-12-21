@@ -8,14 +8,19 @@
 //! cargo test -p holon-kernel-ref --test kernel5_ref -- --nocapture --test-threads=1
 //! ```
 //!
-//! M0 (a) is read in the release run only (Amendment 2 item 3); M0 (b) is `cargo test -p holon-render --test tip3p`
-//! under both profiles. M0 (c) to (f) share one lockstep run of `Mirror` and `WaterMd` (the quench from SCENE0, the
-//! 2,500-step NVE run from SCENE1, and the 2,000-step run with the default bath), made once per test binary.
-//! CONST5, SCENE0 and SCENE1 are read from `kernel/src_s5/9a_table5.wat`, the bytes the kernel reads.
+//! M0 (a) is read in the release run only (Amendment 2 item 3), by bytes (Amendment 7 item 5); M0 (b) is
+//! `cargo test -p holon-render --test tip3p` under both profiles. M0 (c) to (f) share one lockstep run of `Mirror`
+//! and `WaterMd` (the quench from SCENE0, the 2,500-step NVE run from SCENE1, and the 2,000-step run with the default
+//! bath), made once per test binary. CONST5, SCENE0 and SCENE1 are read from `kernel/src_s5/9a_table5.wat`, the bytes
+//! the kernel reads.
 //!
-//! `WaterMd`'s force array is private and `tip3p.rs` has no accessor at HEAD (Amendment 2 item 4 names one; it is not
-//! in the tree), so `f` is compared through the next kick: every step's `v` is compared, and after the last step of
-//! each run one more step is taken on copies of both and compared.
+//! Branch (b) (Amendment 6): CONST5's `x6` and `x12` are the release profile's. Under release the lockstep runs
+//! `Mirror` on CONST5. Under debug M0 (c) to (f) are read on `Mirror` on the table rebuilt with the debug build's own
+//! `x6` and `x12`; the debug lockstep on CONST5 is printed and gates nothing, and `Mirror` on CONST5 regenerating the
+//! record is asserted under both profiles.
+//!
+//! `f` is compared by bits through `WaterMd::site_forces` (Amendment 2 item 4, Amendment 7 item 6) after each init
+//! and after every step; after the last step of each run one more step is also taken on copies of both and compared.
 
 use holon_kernel_ref::water5::*;
 use holon_render::tip3p::{WaterMd, ACCEL, DT, HOH_DEG, MASS, OH, RC, SIGMA, SLAB};
@@ -163,6 +168,11 @@ fn first_diff3(a: &[[f64; 3]], b: &[[f64; 3]]) -> Option<(usize, usize, f64, f64
 
 /// `r`, `v`, `epot` (and optionally `ekin`) of `Mirror` against `WaterMd`: the first difference as text.
 fn cmp_state(m: &Mirror, w: &WaterMd, with_ekin: bool) -> Option<String> {
+    cmp_state_f(m, w, with_ekin, true)
+}
+
+/// As [`cmp_state`]; `with_f` false leaves the force array out (after the swap, which moves `r` and `v` only).
+fn cmp_state_f(m: &Mirror, w: &WaterMd, with_ekin: bool, with_f: bool) -> Option<String> {
     if m.r5().len() != w.r.len() {
         return Some(format!("site count {} against {}", m.r5().len(), w.r.len()));
     }
@@ -177,6 +187,11 @@ fn cmp_state(m: &Mirror, w: &WaterMd, with_ekin: bool) -> Option<String> {
     }
     if with_ekin && m.m_e_kin().to_bits() != w.ekin().to_bits() {
         return Some(format!("ekin {:e} against {:e}", m.m_e_kin(), w.ekin()));
+    }
+    if with_f {
+        if let Some((s, c, a, b)) = first_diff3(m.f5(), w.site_forces()) {
+            return Some(format!("f[{s}][{c}] {a:e} (0x{:016x}) against {b:e} (0x{:016x})", a.to_bits(), b.to_bits()));
+        }
     }
     None
 }
@@ -343,8 +358,18 @@ fn ties(n_side: f64, floor: f64, ceil: f64, temp: f64, rows: &[[f64; 15]]) -> (V
     (out, count)
 }
 
-fn lockstep_run() -> Lockstep {
-    lockstep_on(table())
+/// The table M0 (c) to (f) are read on (Amendment 6): CONST5's with `x6` and `x12` as this build evaluates
+/// `tip3p.rs:308`'s expressions. Under release these are CONST5's bits and the table is CONST5's.
+fn own_table() -> Table5 {
+    let t = table();
+    let mut v = t.values();
+    v.x6 = (SIGMA / RC).powi(6);
+    v.x12 = (SIGMA / RC).powi(12);
+    Table5::build(&v)
+}
+
+fn own_is_const5() -> bool {
+    own_table() == table()
 }
 
 /// The three lockstep runs with `Mirror` on the table `t`.
@@ -380,7 +405,7 @@ fn lockstep_on(t: Table5) -> Lockstep {
     probe(&mut q, &m, &w, 0.0025, Some((300.0, 0.5)));
     m.m_swap_top();
     swap_top(&mut w);
-    let swap_diff = cmp_state(&m, &w, false);
+    let swap_diff = cmp_state_f(&m, &w, false, false);
     q.report = m.report().clone();
     let rows_m: Vec<[f64; 15]> = (0..144).map(|i| m.m_rigid(i)).collect();
     let rows_w: Vec<[f64; 15]> = (0..144)
@@ -480,12 +505,34 @@ fn lockstep_on(t: Table5) -> Lockstep {
     Lockstep { consts, quench: q, nve, bath, swap_diff, m3_mirror, m3_water, ties_mirror, ties_water, values_checked }
 }
 
+/// The lockstep M0 (c) to (f) are read on: `Mirror` on this build's own `x6` and `x12` against this build's `WaterMd`.
 fn lockstep() -> &'static Lockstep {
     static L: OnceLock<Lockstep> = OnceLock::new();
     L.get_or_init(|| {
         let clock = std::time::Instant::now();
-        let l = big(lockstep_run);
-        println!("[{}] the lockstep runs took {:.1} s", profile(), clock.elapsed().as_secs_f64());
+        let l = big(|| lockstep_on(own_table()));
+        println!(
+            "[{}] the lockstep runs ({}) took {:.1} s",
+            profile(),
+            if own_is_const5() { "Mirror on CONST5: this build's x6 and x12 are CONST5's" } else { "Mirror on this build's own x6 and x12, Amendment 6" },
+            clock.elapsed().as_secs_f64()
+        );
+        print_lockstep(&l);
+        l
+    })
+}
+
+/// The lockstep of `Mirror` on CONST5 against this build's `WaterMd`: [`lockstep`] itself under release; under debug a
+/// second run, printed, whose `Mirror` regenerates the record (Amendment 6 items 3 and 4).
+fn lockstep_const5() -> &'static Lockstep {
+    if own_is_const5() {
+        return lockstep();
+    }
+    static L: OnceLock<Lockstep> = OnceLock::new();
+    L.get_or_init(|| {
+        let clock = std::time::Instant::now();
+        let l = big(|| lockstep_on(table()));
+        println!("[{}] the lockstep runs (Mirror on CONST5 against this build's WaterMd, printed) took {:.1} s", profile(), clock.elapsed().as_secs_f64());
         print_lockstep(&l);
         l
     })
@@ -627,14 +674,23 @@ fn m0_a_the_exporters_statements_reprint_the_record() {
     let want: Vec<&str> = SLAB.lines().collect();
     assert_eq!(want.len(), 146, "data/water_slab.txt has 146 lines");
     let bad: Vec<usize> = (0..want.len().max(got.len())).filter(|&k| got.get(k) != want.get(k)).map(|k| k + 1).collect();
+    let first_byte = text.bytes().zip(SLAB.bytes()).position(|(a, b)| a != b);
     println!(
-        "[{}] M0 (a): {} lines regenerated, {} differ from data/water_slab.txt{}",
+        "[{}] M0 (a): {} bytes regenerated against the record's {}, {}; {} lines, {} differ from data/water_slab.txt{}",
         profile(),
+        text.len(),
+        SLAB.len(),
+        if text.as_bytes() == SLAB.as_bytes() {
+            "equal byte for byte".to_string()
+        } else {
+            format!("first differing byte {:?}", first_byte.or(Some(text.len().min(SLAB.len()))))
+        },
         got.len(),
         bad.len(),
         bad.first().map(|k| format!(", first line {k}: {:?} against {:?}", got.get(k - 1), want.get(k - 1))).unwrap_or_default()
     );
     assert!(bad.is_empty(), "M0 (a) red: lines {bad:?} differ");
+    assert!(text.as_bytes() == SLAB.as_bytes(), "M0 (a) red: the regenerated text is not the record byte for byte (Amendment 7 item 5)");
 }
 
 // ------------------------------------------------------------------ M0 (c) to (f)
@@ -648,52 +704,35 @@ fn m0_c_mirror_equals_watermd_after_every_step() {
     println!(
         "[{}] M0 (c): quench {}; NVE {}",
         profile(),
-        q.as_deref().unwrap_or("GREEN (r, v, epot, ekin by bits at every step, f through the next kick)"),
+        q.as_deref().unwrap_or("GREEN (r, v, epot, ekin, f by bits at every step, and through one more step)"),
         n.as_deref().unwrap_or("GREEN")
     );
     assert!(q.is_none() && n.is_none(), "M0 (c) red: quench {q:?}; NVE {n:?}");
     assert!(l.swap_diff.is_none(), "after m_swap_top: {:?}", l.swap_diff);
 }
 
-/// Branch (b)'s question, reported and not a gate: `Mirror` on CONST5 rebuilt with this build's own `x6` and `x12`
-/// (`tip3p.rs:308`'s expressions; `sinh` and `cosh` are equal in both profiles) against this build's `WaterMd`, the
-/// lockstep's three runs again. Under release this build's constants are CONST5's and the lockstep is this reading.
+/// Amendment 6 item 3, printed and not a gate: `Mirror` on CONST5 against this build's `WaterMd`. Under release that
+/// is the lockstep M0 (c) reads; under debug it differs from the debug `WaterMd` where the two profiles' `x6` and `x12`
+/// differ, and the first differing step and the count are printed.
 #[test]
-fn m0_c_on_this_builds_own_constants_reported() {
-    let t = table();
-    let mut v = t.values();
-    let (x6, x12) = ((SIGMA / RC).powi(6), (SIGMA / RC).powi(12));
-    if (x6.to_bits(), x12.to_bits()) == (v.x6.to_bits(), v.x12.to_bits()) {
-        println!("[{}] on this build's own x6 and x12: they are CONST5's, and the lockstep is this reading", profile());
+fn m0_c_mirror_on_const5_against_this_builds_watermd_reported() {
+    if own_is_const5() {
+        println!("[{}] Mirror on CONST5: this build's x6 and x12 are CONST5's, and the lockstep is this reading", profile());
         return;
     }
-    v.x6 = x6;
-    v.x12 = x12;
-    let own = Table5::build(&v);
-    let l = big(move || lockstep_on(own));
+    let l = lockstep_const5();
     for (n, c) in [("quench", &l.quench), ("NVE", &l.nve), ("bath", &l.bath)] {
         println!(
-            "[{}] Mirror on this build's own x6 0x{:016x} and x12 0x{:016x} against this build's WaterMd, {n}: {} steps; init {}; steps {}; probe {}{}",
+            "[{}] Mirror on CONST5 against this build's WaterMd (printed, Amendment 6), {n}: {} steps; init {}; steps {}",
             profile(),
-            x6.to_bits(),
-            x12.to_bits(),
             c.steps,
             c.init_diff.as_deref().unwrap_or("equal"),
             match &c.first_diff {
                 None => "equal at every step".to_string(),
                 Some(d) => format!("{} of {} differ, first at {d}", c.diff_steps, c.steps),
-            },
-            c.probe_diff.as_deref().unwrap_or("equal"),
-            c.etest_diff.as_deref().map(|d| format!("; etest {d}")).unwrap_or_default()
+            }
         );
     }
-    println!(
-        "[{}]   after the swap: {}; M3 read on this Mirror: {} lines differ from data/water_slab.txt{}",
-        profile(),
-        l.swap_diff.as_deref().unwrap_or("r and v equal"),
-        l.m3_mirror.len(),
-        l.m3_mirror.first().map(|d| format!(", first {d}")).unwrap_or_default()
-    );
 }
 
 #[test]
@@ -702,39 +741,53 @@ fn m0_d_the_init_rows_give_the_records_state() {
     println!(
         "[{}] M0 (d): SCENE0 against WaterMd::lattice: {}; SCENE1 against from_text: {}",
         profile(),
-        l.quench.init_diff.as_deref().unwrap_or("r, v, epot equal"),
-        l.nve.init_diff.as_deref().unwrap_or("r, v, epot equal")
+        l.quench.init_diff.as_deref().unwrap_or("r, v, epot, f equal"),
+        l.nve.init_diff.as_deref().unwrap_or("r, v, epot, f equal")
     );
     assert!(l.quench.init_diff.is_none() && l.nve.init_diff.is_none(), "M0 (d) red");
 }
 
+/// M0 (e) as Amendment 4 item 1 reads it: the neighbour list complete at every force pass of the slab scripts; the
+/// passes past a wall counted and printed for each run, `Mirror`'s count equal to `WaterMd`'s.
 #[test]
-fn m0_e_the_list_is_complete_and_the_walls_are_idle() {
+fn m0_e_the_list_is_complete_and_the_wall_passes_are_counted() {
     let l = lockstep();
     let runs = [("quench", &l.quench), ("NVE", &l.nve), ("bath", &l.bath)];
     let missing: usize = runs.iter().map(|(_, c)| c.list_missing).sum();
+    let shadow_differ: usize = runs.iter().map(|(_, c)| c.shadow_differ).sum();
+    let shadow_compared: usize = runs.iter().map(|(_, c)| c.shadow_compared).sum();
+    let passes: usize = runs.iter().map(|(_, c)| c.passes).sum();
     let walls: usize = runs.iter().map(|(_, c)| c.wall_passes).sum();
     let mirror_walls: u64 = runs.iter().map(|(_, c)| c.report.wall_passes).sum();
+    let mirror_misses: u64 = runs.iter().map(|(_, c)| c.report.list_misses).sum();
     println!(
-        "[{}] M0 (e): WaterMd's three runs: {} force passes, {} pairs missing from pair_list(), {} passes past a wall; Mirror's: walls pushed at {} passes, the shadow list complete at every pass",
+        "[{}] M0 (e): WaterMd's three runs: {} force passes, {} pairs missing from pair_list(), {} passes past a wall; Mirror's: walls pushed at {} passes, {} pairs missing from the shadow list, the shadow list equal to pair_list() at {} of {} passes",
         profile(),
-        runs.iter().map(|(_, c)| c.passes).sum::<usize>(),
+        passes,
         missing,
         walls,
-        mirror_walls
+        mirror_walls,
+        mirror_misses,
+        shadow_compared - shadow_differ,
+        shadow_compared
     );
     for (n, c) in &runs {
         println!(
-            "[{}]   {n}: {} of {} passes past a wall, first {}",
+            "[{}]   {n}: {} of {} passes past a wall ({} below the floor, {} above the ceiling; deepest {:.6} A), first {}",
             profile(),
             c.wall_passes,
             c.passes,
+            c.floor_passes,
+            c.ceil_passes,
+            c.deepest,
             c.first_wall.as_deref().unwrap_or("none")
         );
     }
     assert_eq!(missing, 0, "M0 (e) red: the neighbour list misses pairs");
-    assert_eq!(walls, 0, "M0 (e) red: a wall pushed in a WaterMd run");
-    assert_eq!(mirror_walls, 0, "M0 (e) red: a wall pushed in Mirror's runs");
+    assert_eq!(mirror_misses, 0, "M0 (e) red: Mirror's shadow list misses pairs");
+    assert_eq!(shadow_compared, passes, "M0 (e) red: the shadow list was not compared at every pass");
+    assert_eq!(shadow_differ, 0, "M0 (e) red: Mirror's shadow list differs from pair_list()");
+    assert_eq!(mirror_walls as usize, walls, "M0 (e) red: Mirror's count of passes past a wall is not WaterMd's");
 }
 
 #[test]
@@ -753,7 +806,7 @@ fn m0_f_no_printed_value_is_a_decimal_tie() {
 
 #[test]
 fn m3_read_on_mirror_regenerates_the_record() {
-    let l = lockstep();
+    let l = lockstep_const5();
     // reported with M0: M3 is the gate's, on the kernel; on Mirror it holds whenever M0 (a) and (c) hold
     if !l.m3_mirror.is_empty() {
         println!("[{}] M3 on Mirror: {:?}", profile(), &l.m3_mirror[..l.m3_mirror.len().min(4)]);

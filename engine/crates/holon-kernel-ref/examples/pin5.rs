@@ -207,6 +207,7 @@ fn run(table_only: bool) {
     let wallb = run_wall5(&t, Some(&rows5));
     let fence = run_fence5(&t);
     println!("all scripts: {:.1} s", clock.elapsed().as_secs_f64());
+    println!("framed5: ledger_count {}, E {} (steps at whose refresh the transition counter changed)", framed.ledger_count, framed.report.trans_steps);
 
     let mut json = String::with_capacity(1 << 20);
     json.push('{');
@@ -238,6 +239,7 @@ fn run(table_only: bool) {
             .collect(),
     );
     let _ = write!(json, "\"regions\":[{}],", regions);
+    let _ = write!(json, "\"scene0\":{},", hex_bytes(&t.scene0));
     let _ = write!(json, "\"tables\":{{\"rows5\":{}", hex_bytes(&rows5));
     for (name, b) in &m2t {
         let _ = write!(json, ",\"{}\":{}", name, hex_bytes(b));
@@ -284,6 +286,7 @@ fn run(table_only: bool) {
         h(framed.bsum),
         hd(framed.f5)
     );
+    let _ = write!(json, "\"m4\":{{\"E\":{}}},", framed.report.trans_steps);
     let _ = write!(json, "\"wall5\":{},\"wall5b\":{},", wall_json(&wall), wall_json(&wallb));
     let _ = write!(
         json,

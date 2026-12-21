@@ -14,6 +14,7 @@ separators. Arrays keep the order given. `pin5` runs under `--release` only and 
   "const5_report": { "sinh": {"dd": H}, "cosh": {"dd": H},
                      "x6": {"dd": H, "chain": H}, "x12": {"dd": H, "chain": H} },        // SPEC_S5 §1: reported, not asserted
   "regions": [ {"tier": "S0", "name": "HEAD0", "base": int, "end": int}, … ],           // S0 to S5 and SCR5, base ascending
+  "scene0": hex,                           // SCENE0's 17,312 bytes (Amendment 7 item 3)
   "tables": { "rows5": hex, "m2_cutoffs": hex, "m2_two_coulomb": hex, "m2_no_bath": hex }, // CONST5 [64, 704), 640 bytes each
   "m2": { "scenes": [ M x 6 ], "tables": [ M x 3 ] },
   "quench5": { "init_ret": int, "f5_init": H,
@@ -22,6 +23,7 @@ separators. Arrays keep the order given. `pin5` runs under `--release` only and 
   "slab5_0": S, "slab5_1": S, "rows5": S,
   "framed5": { "init_ret": [int, int], "f5_init": [H, H], "cz": H, "frames": [ R x 32 ],
                "end": { "ledger_count": int, "ledger": hex, "asum": H, "bsum": H, "f5": H } },
+  "m4": { "E": int },                      // Amendment 7 item 1
   "wall5": W, "wall5b": W,
   "fence5": [ F x 9 ], "fence5_end": { "ledger": hex, "f5": H },
   "report": { … }                          // the referee's own counts, not compared by the gate (below)
@@ -42,6 +44,11 @@ separators. Arrays keep the order given. `pin5` runs under `--release` only and 
   (row 3) zeroed (`m2_no_bath`). `rows5`: O charge `−0.8`, H `0.4`; COULOMB_SF `(1389.354576, 5.5)`; LJ_SF O-O
   `(3.0, 0.7, 5.5, x6, x12)` with `x6`, `x12` `(3.0/5.5).powi(6)`, `.powi(12)` on constant operands in the
   `--release` build; WALL `30.0`; BATH `(280.0, 0.3)`; every row DECLARED.
+- `scene0`: SCENE0 as the referee builds it from `WaterMd::lattice`'s start, a 32-byte header and 144 rows of 120
+  bytes; gate M2 compares the module's SCENE0 with it, header and row by row (SPEC_S5 Amendment 7 item 3).
+- `m4.E`: the number of `framed5` steps at whose refresh the transition counter changed, counted by `Mirror`
+  (`Report::trans_steps`); gate M4 reads `ledger_count ≤ 2·E` (SPEC_S5 Amendment 7 item 1). Gate M6 reads every
+  dir-3 quantity of `fence5_end.ledger` and `framed5.end.ledger` by bits (Amendment 7 item 2).
 - `m2`: `M = {"ret": int, "init_refusals": int}`. `scenes`: one fresh instance, `m_boot`, then `m_init(2, 1)`,
   `m_init(3, 1)`, `m_init(0, fnv0)`, `m_init(1, fnv1)`, `m_init(2, 0)`, `m_init(3, 0)`. `tables`: per table (in the
   order of `tables`, `rows5` excluded) a fresh instance, the 640 bytes written at CONST5 `+64`, `m_boot`,
@@ -114,4 +121,5 @@ SPEC_S5 §9 (`m_set_frame` returns nothing and is not recorded). `ret` is the ca
 all 200 sweeps), `round_ties` (`$m_round` arguments whose fraction is exactly ±0.5), `ledger_peak` (per script, the
 largest `ledger_count`), `list_misses` (0: the shadow list was complete at every force pass), `list_rebuilds`,
 `moved_peak2` (H: the largest squared oxygen displacement from its listing at a pass that kept the list),
-`wall_passes` and `force_passes` (per script), `max_calls`, `ekmean_sums`.
+`wall_passes` and `force_passes` (per script), `max_calls`, `ekmean_sums`. `Report::trans_steps` is not in `report`;
+`framed5`'s is `m4.E`.

@@ -5,6 +5,8 @@
 // joined kernel, the fork-base check) is gate5_m9.sh.
 // A fresh module instance before every script (SPEC_S5 section 9), so no table rewritten for wall5b or rows5 persists.
 // The gate computes no table value: rows5's and M2's tables are pins5.json's bytes (Amendment 2 item 5).
+// Amendment 4 item 2 and Amendment 7: M4's momentum residual is read less the walls' impulse and ledger_count against
+// 2 E (pins5.json's m4.E); M6 reads every dir-3 quantity against the pinned ledger by bits; M2 reads SCENE0's rows.
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -78,7 +80,7 @@ function rustRound(x) {
 const CONST5 = 0x1E60000, SPECIES5_OFF = 64, ROWS_BYTES = 640, SCENE0 = 0x1E61000, SCENE1 = 0x1E66000, SCENE_BYTES = 17312;
 const R5 = 0x1E70000, V5 = 0x1E73000, F5 = 0x1E76000, MOL5 = 0x1E7C000, ELEM5 = 0x1E7E000, MARKS5 = 0x1E87000;
 const LEDGER = 0x10000, REC = 52, PAGES = 489, MEM_END = 0x1E90000;
-const MASS = [15.9994, 1.008, 1.008], OH = 0.9572, ACCEL = 100.0, DT = 0.0025;
+const MASS = [15.9994, 1.008, 1.008], OH = 0.9572, ACCEL = 100.0, DT = 0.0025, K_WALL = 40.0;
 const MT = (MASS[0] + MASS[1]) + MASS[2];
 // SPEC_S5 section 2 and Amendment 2 item 2: the S5 bases by name, and the per-pair scratch of Amendment 1 item 1.
 const BASES = { HEAD0: 0, CONST5: 0x1E60000, SPECIES5: 0x1E60040, TERM5: 0x1E600C0, SCENE0: 0x1E61000, SCENE1: 0x1E66000,
@@ -243,9 +245,30 @@ function slab(which) {
   let t = 0.0;
   const hist = new Array(80).fill(0);
   let hb = 0.0;
+  // Amendment 7 item 4: the total momentum from V5, and the walls' summed z force from R5 (the pass a step's kick uses)
+  const momentum = () => {
+    const P = [0.0, 0.0, 0.0];
+    for (let st = 0; st < 3 * X.m_n(); st++) for (let c = 0; c < 3; c++) P[c] = P[c] + (MASS[st % 3] * f64(d, V5 + 24 * st + 8 * c));
+    return P;
+  };
+  const fl5 = f64(d, 656), ce5 = f64(d, 664);
+  const wallPush = () => {
+    let push = 0.0, past = 0;
+    for (let m = 0; m < X.m_n(); m++) {
+      const z = (((MASS[0] * f64(d, R5 + 24 * (3 * m) + 16)) + (MASS[1] * f64(d, R5 + 24 * (3 * m + 1) + 16))) + (MASS[2] * f64(d, R5 + 24 * (3 * m + 2) + 16))) / MT;
+      if (z < fl5) { push = push + (K_WALL * (fl5 - z)); past++; } else if (z > ce5) { push = push + (-K_WALL * (z - ce5)); past++; }
+    }
+    return [push, past];
+  };
+  const P0 = which === 0 ? momentum() : null;
+  let pushSum = 0.0, wallPasses = 0;
+  let usSteps = 0.0;
   const t0 = performance.now();
   for (let k = 1; k <= N; k++) {
+    if (which === 0) { const [push, past] = wallPush(); pushSum = pushSum + push; if (past) wallPasses++; }
+    const ta = performance.now();
     X.m_advance(1);
+    usSteps += performance.now() - ta;
     steps.push({ ekin: f64hex(X.m_e_kin()), epot: f64hex(X.m_e_pot()), etest: f64hex(X.m_e_test()), elf: f64hex(X.m_energy()) });
     etr.push(X.m_e_test());
     if (k % 50 === 0) states.push(hex64(X.m_state_digest()));
@@ -282,7 +305,15 @@ function slab(which) {
   }
   const usPerStep = ((performance.now() - t0) * 1000) / N;
   const end = { wander: f64hex(X.m_wander()), mom_peak: f64hex(X.m_mom_peak()), mom_bound: f64hex(X.m_mom_bound()), f5: f5digest(s), ledger_count: ledgerCount(d) };
-  const R = { ke: X.m_e_kin(), momPeak: X.m_mom_peak(), momBound: X.m_mom_bound(), usPerStep, t, hist, hb };
+  const R = { ke: X.m_e_kin(), momPeak: X.m_mom_peak(), momBound: X.m_mom_bound(), usPerStep, usAdvance: (usSteps * 1000) / N, t, hist, hb };
+  if (which === 0) {
+    const P1 = momentum();
+    const impulse = (ACCEL * DT) * pushSum;
+    R.dP = [P1[0] - P0[0], P1[1] - P0[1], P1[2] - P0[2]];
+    R.impulse = impulse;
+    R.resid = [R.dP[0], R.dP[1], R.dP[2] - impulse];
+    R.wallPasses = wallPasses;
+  }
   if (which === 0) {   // tests/tip3p.rs's bonds, from R5 at the end
     let worst = 0.0;
     for (let m = 0; m < X.m_n(); m++) {
@@ -523,8 +554,19 @@ read('M1', pins ? `${M1_SCRIPTS.length - Object.keys(m1diff).length} of ${M1_SCR
   const c5 = { sinh: f64hex(f64(d, CONST5)), cosh: f64hex(f64(d, CONST5 + 8)), x6: f64hex(f64(d, CONST5 + 16)), x12: f64hex(f64(d, CONST5 + 24)), fnv0: hex64(stored0), fnv1: hex64(stored1) };
   const tableFnv = hex64(fnvOver(new Uint8Array(mem, CONST5, 4096)));
   read('M2', `CONST5 sinh ${c5.sinh} cosh ${c5.cosh} x6 ${c5.x6} x12 ${c5.x12}; fnv0 ${c5.fnv0} fnv1 ${c5.fnv1}; SCENE0 hashes to ${hex64(scene0)}, SCENE1 to ${hex64(scene1)}; CONST5's FNV ${tableFnv}`);
-  if (!pins) fail('M2', `${NOPINS}: CONST5's four f64, fnv0, fnv1, the table's FNV and M2's three refused tables are not read`);
+  if (!pins) fail('M2', `${NOPINS}: CONST5's four f64, fnv0, fnv1, the table's FNV, SCENE0's rows and M2's three refused tables are not read`);
   else {
+    // Amendment 7 item 3: SCENE0's header and 144 rows against the referee's lattice rows
+    if (typeof pins.scene0 !== 'string' || pins.scene0.length !== 2 * SCENE_BYTES) fail('M2', `pins5.json carries no scene0 of ${SCENE_BYTES} bytes: SCENE0's rows are not read`);
+    else {
+      const want = fromHex(pins.scene0), have = new Uint8Array(mem, SCENE0, SCENE_BYTES);
+      const eq = (a, n) => { for (let k = a; k < a + n; k++) if (want[k] !== have[k]) return false; return true; };
+      const head0 = eq(0, 32);
+      let rows0 = 0, firstRow = null;
+      for (let m = 0; m < 144; m++) { if (eq(32 + 120 * m, 120)) rows0++; else firstRow ??= m; }
+      if (!head0 || rows0 !== 144) fail('M2', `SCENE0 against the referee's lattice rows: header ${head0 ? 'equal' : 'differs'}, ${rows0} of 144 rows equal${firstRow === null ? '' : `, first differing row ${firstRow}`}`);
+      read('M2', `SCENE0: header ${head0 ? 'equal' : 'differs'} and ${rows0} of 144 rows equal the referee's lattice rows`);
+    }
     for (const k of Object.keys(c5)) if (lc(c5[k]) !== lc(pins.const5[k])) fail('M2', `CONST5 ${k} ${c5[k]}, pinned ${pins.const5[k]}`);
     if (lc(tableFnv) !== lc(pins.table_fnv)) fail('M2', `CONST5's FNV ${tableFnv}, pinned ${pins.table_fnv}`);
     if (m2got) {
@@ -565,8 +607,10 @@ if (slabReads[0]) {
   if (!(wander < 0.05 * R.ke)) fail('M4', `slab5(0): wander ${e6(wander)} kJ/mol, not under 0.05 x ke = ${e6(0.05 * R.ke)}`);
   if (!(Math.abs(last - first) < 0.003 * R.ke)) fail('M4', `slab5(0): drift ${e6(last - first)} kJ/mol, not under 0.003 x ke = ${e6(0.003 * R.ke)}`);
   if (!(R.ohWorst < 1e-6)) fail('M4', `slab5(0): an O-H distance ${e6(R.ohWorst)} A from 0.9572`);
-  if (!(R.momPeak <= R.momBound)) fail('M4', `slab5(0): momentum residual m_mom_peak ${e6(R.momPeak)} > m_mom_bound ${e6(R.momBound)} amu A/ps`);
-  read('M4', `slab5(0): wander ${e6(wander)} against 0.05 x ke ${e6(0.05 * R.ke)}; drift ${e6(last - first)} against 0.003 x ke ${e6(0.003 * R.ke)}; largest O-H deviation ${e6(R.ohWorst)}; m_mom_peak ${e6(R.momPeak)} against m_mom_bound ${e6(R.momBound)}`);
+  // Amendment 4 item 2: the change in total momentum less the walls' impulse, per axis, at most mom_bound5
+  const residOk = R.resid.every((q) => Math.abs(q) <= R.momBound);
+  if (!residOk) fail('M4', `slab5(0): momentum residual less the walls' impulse x ${e6(R.resid[0])}, y ${e6(R.resid[1])}, z ${e6(R.resid[2])} amu A/ps, not within m_mom_bound ${e6(R.momBound)}`);
+  read('M4', `slab5(0): wander ${e6(wander)} against 0.05 x ke ${e6(0.05 * R.ke)}; drift ${e6(last - first)} against 0.003 x ke ${e6(0.003 * R.ke)}; largest O-H deviation ${e6(R.ohWorst)}; momentum change x ${e6(R.dP[0])}, y ${e6(R.dP[1])}, z ${e6(R.dP[2])}, the walls' impulse in z ${e6(R.impulse)} (walls pressed at ${R.wallPasses} of 2500 kicked passes), residual x ${e6(R.resid[0])}, y ${e6(R.resid[1])}, z ${e6(R.resid[2])} against m_mom_bound ${e6(R.momBound)}; m_mom_peak ${e6(R.momPeak)} (pinned by M1)`);
 }
 if (slabReads[1]) {
   const R = slabReads[1];
@@ -589,10 +633,13 @@ if (framedReads.per.length === 32) {
     if (!(P[f].dev <= bound)) fail('M4', `framed5 frame ${f + 1}: |(elf - work) - l0| ${e6(P[f].dev)} over the bound ${e6(bound)}`);
     if (P[f].dev / bound > worstRatio) { worstRatio = P[f].dev / bound; worstAt = f + 1; devMax = P[f].dev; boundAt = bound; }
   }
-  // ledger_count <= 2 E: E counts the steps at which the pinned transition counter changed. pins5.json carries the
-  // counter after every frame (framed5.frames[].transitions) and the refresh runs at every framed step, so E is not read.
-  const framesChanged = P.slice(16).filter((p, k) => p.trans !== (k === 0 ? 0 : P[15 + k].trans)).length;
-  fail('M4', `framed5: ledger_count ${P[31].count} <= 2 E not read: E counts steps at which the pinned transition counter changed, and pins5.json carries it per frame (${framesChanged} of 16 framed frames changed it)`);
+  // ledger_count <= 2 E (Amendment 7 item 1): E is pins5.json's m4.E, the framed5 steps at whose refresh the
+  // transition counter changed, counted by Mirror; M1 holds the kernel's ledger and counters to Mirror's by bits.
+  const E = pins ? pins.m4?.E : undefined;
+  if (!pins) fail('M4', `${NOPINS}: framed5's ledger_count ${P[31].count} <= 2 E not read`);
+  else if (!Number.isInteger(E)) fail('M4', `pins5.json carries no m4.E: framed5's ledger_count ${P[31].count} <= 2 E not read`);
+  else if (!(P[31].count <= 2 * E)) fail('M4', `framed5: ledger_count ${P[31].count} > 2 E = ${2 * E}`);
+  read('M4', `framed5: ledger_count ${P[31].count} against 2 E = ${Number.isInteger(E) ? 2 * E : 'not read'}`);
   read('M4', `framed5: work equals the ledger's left-to-right sum at ${workEq} of 32 frames; largest |(elf - work) - l0| ${e6(devMax)} at frame ${worstAt} against its bound ${e6(boundAt)} (W_u ${e6(Wu)}, ke_u ${e6(keU)}, sum |q| ${e6(P[31].sa)}); framed wander ${e6(P[31].wander)}; ledger_count ${P[31].count}; transitions ${P[31].trans}`);
 }
 
@@ -618,6 +665,25 @@ if (got.fence5) {
     if (!(q1 < 0)) fail('M6', `q1 ${q1}, want < 0`);
     if (!(Math.abs(q1 + q2) <= fenceBound.bound)) fail('M6', `|q1 + q2| ${e6(Math.abs(q1 + q2))} over the closure bound ${e6(fenceBound.bound)}`);
     read('M6', `q1 ${L[0].q.toFixed(13)}, -U ${L[1].q.toFixed(13)}, q2 ${L[2].q.toFixed(13)}, +U' ${L[3].q.toFixed(13)}; |q1 + q2| ${e6(Math.abs(q1 + q2))} against ${e6(fenceBound.bound)} (sum m|v|_1 ${e6(fenceBound.smv)}, x_max ${fenceBound.xmax.toFixed(6)})`);
+  }
+  // Amendment 5 item 1 and Amendment 7 item 2: every dir-3 quantity of fence5 and framed5 against the pinned ledger
+  if (!pins) fail('M6', `${NOPINS}: the dir-3 quantities (-U, +U') are not read against the pinned ledger`);
+  else {
+    const dir3 = (name, gotHex, pinHex) => {
+      if (typeof gotHex !== 'string' || typeof pinHex !== 'string') { fail('M6', `${name}: no ledger to read the dir-3 quantities from`); return 'not read'; }
+      const rowsOf = (hex) => { const b = Buffer.from(hex, 'hex'), out = []; for (let o = 0; o + 32 <= b.length; o += 32) out.push({ k: o / 32, dir: b.readInt32LE(o + 12), q: b.readBigUInt64LE(o + 16) }); return out; };
+      const g = rowsOf(gotHex).filter((r) => r.dir === 3), w = rowsOf(pinHex).filter((r) => r.dir === 3);
+      let same = 0, first = null;
+      for (let k = 0; k < Math.max(g.length, w.length); k++) {
+        if (g[k] && w[k] && g[k].k === w[k].k && g[k].q === w[k].q) same++;
+        else first ??= `${name}: dir-3 row ${k} ${g[k] ? `at ledger row ${g[k].k} quantity ${hex64(g[k].q)}` : 'absent'}, pinned ${w[k] ? `at row ${w[k].k} ${hex64(w[k].q)}` : 'absent'}`;
+      }
+      if (first || g.length !== w.length) fail('M6', first ?? `${name}: ${g.length} dir-3 rows, pinned ${w.length}`);
+      return `${same} of ${w.length} dir-3 quantities equal the pinned ledger's by bits`;
+    };
+    const a = dir3('fence5', got.fence5.end.ledger, pins.fence5_end?.ledger);
+    const b = got.framed5 ? dir3('framed5', got.framed5.end.ledger, pins.framed5?.end?.ledger) : (fail('M6', 'framed5 not run: its dir-3 quantities are not read'), 'not run');
+    read('M6', `fence5 ${a}; framed5 ${b}`);
   }
   read('M6', `init_refusals ${gi.join(',')}; refusals ${gr.join(',')}; fine ${f.slice(3).map((r) => r.fine).join(',')}; skip ${f.slice(3).map((r) => r.skip).join(',')}; transitions ${f.slice(3).map((r) => r.transitions).join(',')}; across ${f.slice(3).map((r) => r.across).join(',')}; live ${f.slice(3).map((r) => r.live).join(',')}; ledger rows ${L.length}; m_frame returns ${f.slice(3).map((r) => r.ret).join(',')}`);
 }
@@ -770,7 +836,7 @@ for (const l of lines) console.log(l);
   const added = bytes.length - FORK_BASE_BYTES;
   const us0 = slabReads[0] ? slabReads[0].usPerStep.toFixed(1) : '?';
   const uh = framedReads.usHalf.map((u) => u.toFixed(1));
-  console.log(`M10 cost: wasm_bytes=${bytes.length} added=${added} over the fork base's ${FORK_BASE_BYTES} (S5 data segments ${s5data}, S5 code bodies ${s5code}, the rest ${added - s5data - s5code}); scene 1 us_per_step unframed=${uh[0] ?? '?'} framed=${uh[1] ?? '?'} (framed5's two halves, 128 steps each, closes and marks included; slab5(0) m_advance ${us0}); quench5_ms=${(ms.quench5 ?? 0).toFixed(0)} framed5_ms=${(ms.framed5 ?? 0).toFixed(0)}`);
+  console.log(`M10 cost: wasm_bytes=${bytes.length} added=${added} over the fork base's ${FORK_BASE_BYTES} (S5 data segments ${s5data}, S5 code bodies ${s5code}, the rest ${added - s5data - s5code}); scene 1 us_per_step unframed=${uh[0] ?? '?'} framed=${uh[1] ?? '?'} (framed5's two halves, 128 steps each, closes and marks included; slab5(0) m_advance alone ${slabReads[0] ? slabReads[0].usAdvance.toFixed(1) : '?'}, with the gate's reads ${us0}); quench5_ms=${(ms.quench5 ?? 0).toFixed(0)} framed5_ms=${(ms.framed5 ?? 0).toFixed(0)}`);
 }
 console.log(`S5a kernel gates: ${pass}/${GATES.length}`);
 process.exit(pass === GATES.length ? 0 : 1);

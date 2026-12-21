@@ -707,6 +707,8 @@ pub struct Report {
     pub ekmean_sums: u64,
     /// Force passes at which a wall pushed.
     pub wall_passes: u64,
+    /// Steps at whose refresh the transition counter changed (`E` of gate M4, SPEC_S5 Amendment 7 item 1).
+    pub trans_steps: u64,
 }
 
 impl Report {
@@ -726,6 +728,7 @@ impl Report {
         self.moved_peak2 = self.moved_peak2.max(o.moved_peak2);
         self.ekmean_sums += o.ekmean_sums;
         self.wall_passes += o.wall_passes;
+        self.trans_steps += o.trans_steps;
     }
 }
 
@@ -1323,6 +1326,7 @@ impl Mirror {
             let de = (self.ekin5 + self.epot5) - before;
             self.work5 = self.work5 + de;
             self.trans5 += tc + tf;
+            self.report.trans_steps += 1;
             let dir = if tf == 0 {
                 1
             } else if tc == 0 {

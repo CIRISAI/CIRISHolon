@@ -5,7 +5,8 @@
 //
 // (a) every number on either page is a number that appears in FRAME.md, PREDICTIONS.md or one of the
 //     cited records (the list SOURCES below); commit and digest tokens in `.hash` are checked apart;
-// (b) every GitHub link on the pages points at a path that exists in the tree, and the three
+// (b) every GitHub link on the pages points at a path that exists in the tree, the scientists page's
+//     other links off the repository are the paper's archive (ARCHIVE below), and the three
 //     declaration digests on the scientists page are the files' SHA-256 and the prefixes HOLONS.md lists;
 // (c) all sixteen predictions are on both pages;
 // (d) the plain page: no sentence over 15 words, no digit, symbol or unit outside the small number
@@ -37,6 +38,15 @@ const SOURCES = [
   "conformance/unify/LORENTZ1_RESULTS.md", "PRIOR_ART.md", "conformance/unify/GROUP1_RESULTS.md", "conformance/unify/GENERATIONS1_RESULTS.md", "conformance/unify/LINKS1_RESULTS.md", "conformance/unify/MASSES1_RESULTS.md", "conformance/unify/SPECTRUM1_RESULTS.md", "conformance/unify/TRIPLET1_RESULTS.md", "conformance/rank/STABFID45_RESULTS.md",
   "engine/kernel/S0_RESULTS.md", "engine/kernel/S1_RESULTS.md", "engine/kernel/S2_RESULTS.md", "engine/kernel/S3_RESULTS.md", "engine/kernel/S4_RESULTS.md",
   "CAMPAIGNS.md", "conformance/omega/FRAME_JOIN1_STAKE.md", "engine/crates/holon-closure/src/frame.rs", "conformance/unify/LORENTZ2_RESULTS.md", "conformance/unify/LORENTZ3C_ROUTE_R.md", "conformance/BENCHMARKS.md", "conformance/rank/WITNESS_EQUIVALENCE.md",
+  "papers/one_walk/one_walk.tex", "conformance/omega/NU_GAPS1_STAKE.md", "conformance/sources/SOURCES3.md",
+];
+// The paper's archive, the only links off the repository besides the stabrank board: its two DOIs, its
+// Zenodo record, the author's ORCID iD as the record gives it, and the archived tag. The identifiers in
+// these links are numbers the scientists page shows.
+const ARCHIVE = [
+  "https://doi.org/10.5281/zenodo.25430562", "https://doi.org/10.5281/zenodo.25430729",
+  "https://zenodo.org/records/25430729", "https://orcid.org/0009-0005-2860-3676",
+  "https://github.com/CIRISAI/CIRISHolon/tree/one-walk",
 ];
 const NUM = /(?<![A-Za-z_\d])\d[\d,]*(?:\.\d+)?(?:e[+-]?\d+)?(?![A-Za-z_])/g;
 const norm = t => t.replace(/,/g, "");
@@ -47,6 +57,7 @@ const exchangePercent = (100 * Math.sin(6 * Math.PI / 48) ** 2).toFixed(2);
 known.add(exchangePercent);
 let allSrc = "";
 for (const s of SOURCES) { const t = rd(s); allSrc += t + "\n"; for (const m of t.matchAll(NUM)) known.add(norm(m[0])); }
+for (const u of ARCHIVE) for (const m of u.matchAll(NUM)) known.add(norm(m[0]));
 say(`sources (${SOURCES.length}): ${SOURCES.join(", ")}`);
 
 const PAGES = { plain: "docs/ladder/predictions.html", sci: "docs/ladder/scientists.html" };
@@ -83,7 +94,7 @@ for (const [k, h] of Object.entries(html)) {
   const gh = links.filter(l => l.startsWith(GH));
   let missing = gh.filter(l => !fs.existsSync(path.join(root, decodeURI(l.slice(GH.length).split("#")[0]))));
   ok(missing.length === 0, `(b) ${k}: GitHub paths missing from the tree: ${missing.join(" ")}`);
-  const other = links.filter(l => !l.startsWith(GH) && !l.startsWith("#") && !/^[a-z]+\.html$/.test(l) && l !== "../frame/" && !l.startsWith("https://github.com/unitaryfoundation/stabrank"));
+  const other = links.filter(l => !l.startsWith(GH) && !l.startsWith("#") && !/^[a-z]+\.html$/.test(l) && l !== "../frame/" && !l.startsWith("https://github.com/unitaryfoundation/stabrank") && !(k === "sci" && ARCHIVE.includes(l)));
   ok(other.length === 0, `(b) ${k}: unexpected links: ${other.join(" ")}`);
   say(`(b) ${k}: ${gh.length} GitHub links (${new Set(gh).size} distinct), all paths exist: ${missing.length === 0}`);
 }

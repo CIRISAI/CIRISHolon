@@ -11,11 +11,34 @@ session, so the snapshot is a branch. The session's scratch work is committed as
 `conformance/water_observatory/cube_port/` and `conformance/unify/reader_tier/`, each with a README
 that lists every file and every item not copied.
 
+## Where it stopped (2026-12-21, 23:13 UTC)
+
+The work branch ends at the commit that adds this section. The page files below are on the bank branch.
+
+**Rulings given and committed, each amendment alone:**
+- SPEC_S5 Amendment 3 (`a7492a91`): each plant list gains the gates its own gate rows turn red; the rule stands; `:549` names M1 first. Ask 1 below is ruled.
+- SPEC_S5 Amendment 4 (`0c0fe062`): the stake accommodates its target, the record. The walls are S5a's own z springs, not the 1 km cube's; the record's run presses them at 8,044 of 23,503 force passes. M0 (e) reads the list's completeness and prints the wall passes; M4 subtracts the walls' impulse (1.187e-8 against 2.316137e-5).
+- SPEC_S5 Amendment 5 (`5e4b7f01`): M6 reads `−U` and `+U'` against the pinned ledger (the session's choice, left to it by the lead); five plants' lists gain the gates the check saw red. `plants5.mjs` carries Amendments 3 and 5 (`fd1a83e6`); all 35 plants build.
+- SPEC_READER Amendment 1 (`baa0639e`), its code (`b2787189`) and its reruns (`ee833066`): the independent check reads STANDS.
+
+**S5a** (`54235f50`, not certified; `engine/kernel/S5_RESULTS.md`): 3 of 8 gates. Branch (b) fires (M0 (c) red under the debug profile only; CONST5 already holds release's bits); branch (d)'s wall clause is answered by Amendment 4. Owed before `pins5.json`, in order: branch (b)'s amendment; the `site_forces` accessor of Amendment 2 item 4, committed alone; `gate5.mjs` reading `−U` and `+U'` (M6), `E` pinned for M4's `ledger_count ≤ 2·E`, SCENE0's rows for M2, M0 (a) by bytes; `pins5.json`; the gates; the plants; two runs; `S5_RESULTS.md` rewritten. The step is 1.2 to 2.1 ms on the kernel against 0.59 ms in Rust, and a tier ships only when it beats its referee. The run's proposed texts for SCAFFOLD §8, §15.2 and §15.4, CAMPAIGNS:1833 and GANTT are shown before they are written.
+
+**SPEC_READER Amendment 1's consequences** (`conformance/unify/reader_tier/AMEND1_REPORT.md`):
+- RCA-GAUGE-CONE-1 reads red at Lean's places: its PAIR_A plant lands at 8.085e-3 under its 1e-2 bar; the equal-copy pair sits π/144 off both old cuts; the zero at `k_y = π/288` stands. Its amendment 3, committed alone, decides it.
+- A5's window moves to side 14; its amendment and a DSTAR read at side 14 are owed.
+- TRIPLE-CELL-1: D goes from +2.771e-4 to −2.4502e-5 and m reads 2.739 to 4.827, in SAME's region (draft 3 forecast MIRROR). TAGGED-RETURN-1's R(q0) moves 1.378e-5. Both go into mend 3.
+- The contact tier's spin minor goes from 0.0218073 to 0.0146087 (`papers/IV.md:101`; `A9A_LOCAL_STATE_STAKE.md` lines 383 and 411).
+- Eighteen root-document lines have proposed text in the report's section 7; `CLAUDE.md` does not move.
+
+**Held for the lead's word (on the bank branch, uncommitted):** `docs/ladder/kernel_relational_simd.wasm` (`c6195249`, end_smoke 101 of 101), `docs/holon-draw/kernel_reader_simd.wasm` (`15ff7152`), `docs/water-cube/cube.mjs` and `smoke.mjs` (the cube's pin `7d533471` refuses both families; W-03, W-13 and W-14 red).
+
+**Asks now open:** 2 to 13 below; the page files above; RCA-GAUGE-CONE-1's amendment 3 and A5's window amendment, drafted for the word; the eighteen root-document lines, shown.
+
 ## The asks of the research lead
 
 Each waits on the word given. The first blocks a run.
 
-1. **S5a's plant lists (`engine/kernel/SPEC_S5.md`, Amendment 2, item 7, lines 462 to 503).**
+1. **Ruled (Amendment 3).** **S5a's plant lists (`engine/kernel/SPEC_S5.md`, Amendment 2, item 7, lines 462 to 503).**
    The rule of `engine/SCAFFOLD.md:525` is that each plant turns its first-named gate red and no
    gate outside its list. The gate rows turn more gates red than the lists name: M1 reads every
    pinned value of the eight scripts and the marks digests of `framed5` and `fence5`; M11 reads

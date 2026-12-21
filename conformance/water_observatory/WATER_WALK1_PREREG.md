@@ -1,4 +1,4 @@
-# WATER-WALK-1 stake: the water cube's water computed by the walk, read as a lattice Boltzmann fluid. DRAFT 1 with MENDS 1 to 3, not frozen
+# WATER-WALK-1 stake: the water cube's water computed by the walk, read as a lattice Boltzmann fluid. FROZEN 2026-12-20 under the research lead's standing approval (the text is draft 1 with mends 1 to 3)
 
 DRAFT 1 with MENDS 1 to 3, 2026-12-20, branch `water/walk-water-1` (worktree from `origin/main` at `c1ad14270`). Draft 1
 (`50e78a2e1`, with the seen-before fact of `7095a5031`) was written by an agent of the CIRISHolon session at the research
@@ -37,8 +37,9 @@ WATER-WALK-2.
 ```
 task: WATER-WALK-1 (the water cube; not on GANTT.md's route to M4)
 experiment: water.walk1 (a lattice Boltzmann reading of the walk's frames on the cube's 64^3 grid)
-status: DRAFT 1 with MENDS 1 to 3 (the review's 14 findings and 3 notes, section 16; the read of mend 1, section 17;
-  the read of mend 2, section 18), not frozen
+status: FROZEN 2026-12-20 under the research lead's standing approval of 2026-12-19 (the text is draft 1 with mends 1 to 3;
+  read FREEZE by the independent reader of mend 3, `WATER_WALK1_MEND3_READ.md`, commit c9f4299f8). No rule, answer, bar, region,
+  plant or gate changed at the freeze.
 carrier: WW-B, the beat-step reading (section 4): the travel of the beat's three frames, then one read a beat by the
   site reader shared by the site's occupants, which keeps the site's mass and momentum and writes the rest
 arms: IND (the frames' places taken independently, read whole at the beat's end, keep 0); COH (the coherent beat, the

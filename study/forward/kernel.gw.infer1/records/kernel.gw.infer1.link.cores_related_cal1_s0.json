@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.gw.infer1.link.cores_related_cal1_s0",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.gw.infer1.choice.cores"
+ },
+ "relation": "related",
+ "to": {
+  "record": "kindscope.cal1.s0"
+ },
+ "because": "The new record draws 'three cores of GoldWorm v6's trained skeleton from RATCHET's model.safetensors with a drawn object'; the older says the CAL-1 port of those weights 'gives outer-val bpb 1.007349038 against the published 1.007349040'. The older ties the skeleton's weights to the published model; the plan reads no quality figure and borrows only the skeleton."
+}

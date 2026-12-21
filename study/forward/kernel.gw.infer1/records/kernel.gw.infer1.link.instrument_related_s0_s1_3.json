@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.gw.infer1.link.instrument_related_s0_s1_3",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.gw.infer1.choice.instrument"
+ },
+ "relation": "related",
+ "to": {
+  "record": "engine.kernel.s0.s1_3"
+ },
+ "because": "The new record says 'the Rust referee example gwrun.rs is a producer for equality, never timed'; the older timed the kernel against its compiled referee: 'the hand-written kernel is 5,188 bytes and takes 7.2 µs per frame. The compiled referee is 100,976 bytes and takes 8.5 µs per frame'. The older set kernel against referee in time on the S0 walk; the plan keeps the referee to equality and times the kernel against other programs only."
+}

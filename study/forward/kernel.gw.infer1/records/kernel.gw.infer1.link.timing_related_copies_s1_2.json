@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.gw.infer1.link.timing_related_copies_s1_2",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.gw.infer1.choice.timing"
+ },
+ "relation": "related",
+ "to": {
+  "record": "engine.kernel.copies.s1_2"
+ },
+ "because": "The new record times 'one pass ... in six rounds of three interleaved blocks' with a band L from null ratios; the older timed a kernel tier against other programs: 'kernel median 9,968 against 5,261 microseconds a frame, 1.89 times their time', at load average 8 to 23 with absolute times moving up to 2 times between runs. Both set a hand-written kernel's time beside other programs on one machine; the older is a drawing scene, not GoldWorm, and its load spread is among what the plan saw before its load rule."
+}

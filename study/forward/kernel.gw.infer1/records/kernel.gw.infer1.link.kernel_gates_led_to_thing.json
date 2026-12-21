@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.gw.infer1.link.kernel_gates_led_to_thing",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "land.all_2026_12_18.join.kernel_gates"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.gw.infer1.thing"
+ },
+ "because": "The older record says 'On the joined kernel ce5ead1d ... GW4 and gategw are EXACT ... plantsgw catches every plant' (Apple M4, 2026-12-18, not reviewed); the new record takes that module as arm K-J: 'engine/kernel/kernel.wasm (279,697 bytes, sha256 ce5ead1d...57d8, 1786 pages)'. The landing put this module in the tree the plan studies; the plan takes no bar from it and reruns the lane's pins in gate G2 on this container."
+}

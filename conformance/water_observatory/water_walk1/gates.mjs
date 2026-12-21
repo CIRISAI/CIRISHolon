@@ -5,9 +5,11 @@
 // usage (from anywhere; WW_TARGET names the cargo target directory holding ww_ref and ww_g2, WW_KERNEL the kernel):
 //   node gates.mjs g1                     exact places of both builders, against section 3a and 3c; plant: a half-cell middle hop
 //   node gates.mjs g2                     the independent derivation (ww_g2) against sections 3 and 5; plant: face share 3/16
+//   node gates.mjs g2amend1               G2 under amendment 1, on g2's outputs (only after the amendment is read and ruled)
 //   node gates.mjs g3 <L> kernel|referee|gpu [part/parts]   16 beats from each staked start on L^3 (G3; G6 and G4 ride the kernel pass)
 //   node gates.mjs g3cmp <L>              the three passes compared byte for byte (by sha256), and G6 from the kernel pass
 //   node gates.mjs g3plants               plants (a), (b) on 64^3 and 128^3, (c) on 128^3
+//   node gates.mjs g3chrome               the device check: the same shader in headless Chrome; plant (c) there
 //   node gates.mjs g4                     occupations' sign over the staked runs and the column's 2^15 beats; depth; plant 2^0
 //   node gates.mjs g5                     the D3Q19 control's shear rate; plant: edge share doubled
 //   node gates.mjs g6plant                one site of a 64^3 start moved by one unit in the last place
@@ -194,13 +196,71 @@ function g2() {
     { ...meta0(), g2_binary: W.binId(G2BIN), g2_values_sha256: W.sha256(text), g2_plant_sha256: W.sha256(plantText), seconds: (ms / 1000).toFixed(1) });
 }
 
+// G2 under amendment 1 (WATER_WALK1_AMEND1.md), run only after its independent read and the research lead's ruling: a
+// value printed to nine or more decimals within 1e-9; a shorter one to its printed digits; a bound as a bound; line D2's
+// law by its value at each staked wavevector inside line D2's staked cell (the block's IND and COHERENT intervals),
+// its coefficients and misses printed; the column's decay on the force-free map.
+const D2_CELLS = {
+  'ind.law.k64': [1.000050571951718, 1.0000508450038186], 'ind.law.k128': [1.0000030784827392, 1.000003078956788],
+  'coh.law.k64': [1.2942251500738384, 1.2942251675387564], 'coh.law.k128': [1.2942183591223115, 1.2942183591526326],
+};
+const PRINTED_ONLY = new Set(['ind.law.A', 'ind.law.B', 'coh.law.A', 'coh.law.B', 'ind.law.miss96', 'coh.law.miss96']);
+function g2amend1() {
+  const text = readFileSync(join(OUT, 'g2_values.tsv'), 'utf8'), plantText = readFileSync(join(OUT, 'g2_values_plant.tsv'), 'utf8');
+  const judge = (t) => {
+    const v = Object.fromEntries(t.trim().split('\n').map((l) => l.split('\t')).map(([k, x]) => [k, Number(x)]));
+    const rows = [];
+    let ok = true;
+    for (const [name, st, where] of G2_VALUES) {
+      const key = name === 'column.ind.decay' ? 'column.ind.decay_noforce' : name;
+      let got = v[key]; if (name.endsWith('miss96')) got = Math.abs(got);
+      const d = Math.abs(got - Number(st));
+      let rule, met;
+      if (PRINTED_ONLY.has(name)) { rule = 'printed, not graded'; met = true; }
+      else if (D2_CELLS[name]) { const [lo, hi] = D2_CELLS[name]; rule = `in line D2's cell [${W.f17(lo)}, ${W.f17(hi)}]`; met = got >= lo && got <= hi; }
+      else { const tol = Math.max(1e-9, halfUnit(st)); rule = `within ${W.f17(tol)}`; met = d <= tol; }
+      ok &&= met;
+      rows.push([key, st, got, d, rule, met ? 'MET' : 'NOT MET', where]);
+    }
+    rows.push(['column.ind.decay_force', '0.998645563', v['column.ind.decay_force'], Math.abs(v['column.ind.decay_force'] - 0.998645563), 'printed beside, the forced map', 'MET', 'line E']);
+    for (const [name, st] of G2_BOUNDS) {
+      const got = v[name];
+      const met = name === 'carry.cond_max' ? Math.abs(got - Number(st)) <= halfUnit(st) : got <= Number(st);
+      ok &&= met;
+      rows.push([name, st, got, got - Number(st), name === 'carry.cond_max' ? 'to its printed digits' : 'at most', met ? 'MET' : 'NOT MET', 'the condition numbers']);
+    }
+    return { rows, ok };
+  };
+  const a = judge(text), p = judge(plantText);
+  const rows = [...a.rows];
+  rows.push(['G2', '', '', '', 'amendment 1', a.ok ? 'GREEN' : 'RED', '']);
+  rows.push(['G2.plant', 'face share 3/16, corner raised', '', '', 'amendment 1', !p.ok ? 'CONVICTED' : 'NOT CONVICTED', `${p.rows.filter((r) => r[5] !== 'MET').length} values off`]);
+  write('g2_amend1.tsv', ['name', 'stake', 'independent', 'abs_diff', 'rule', 'verdict', 'where'], rows,
+    { ...meta0(), amendment: 'WATER_WALK1_AMEND1.md', g2_values_sha256: W.sha256(text), g2_plant_sha256: W.sha256(plantText) });
+}
+
 // ------------------------------------------------------------------------------------------- G3 passes (G6, G4, G7 ride the kernel pass)
+/** G6 in lockstep: K (the full box) and K2 (the reduced box) loaded; compares the tiled reduced state with the full
+ *  state at beat 0 and after each of `beats` beats. Returns 'EQUAL at beats 0 to n' or the first beat that differs. */
+function g6Compare(K, K2, nv, rbox, fbox, beats) {
+  let first = -1;
+  for (let b = 0; b <= beats; b++) {
+    if (b > 0) { K.run(1); K2.run(1); }
+    if (first < 0) {
+      const t = W.tile(K2.stateView(), nv, rbox, fbox), f = K.stateView();
+      for (let i = 0; i < f.length; i++) if (!Object.is(t[i], f[i])) { first = b; break; }
+    }
+  }
+  return first < 0 ? `EQUAL at beats 0 to ${beats}` : `DIFFERENT from beat ${first}`;
+}
+
 async function g3Pass(L, impl, partSpec = '1/1') {
   const [part, parts] = partSpec.split('/').map(Number);
   const T = W.loadTables();
   const starts = W.stakedStarts(L).filter((_, i) => i % parts === part - 1);
   const rows = [];
   const K = impl === 'kernel' ? new W.Kernel() : null;
+  const K2 = impl === 'kernel' ? new W.Kernel() : null;
   const G = impl === 'gpu' ? await import('../../../engine/kernel/wgsl/ww_gpu.mjs') : null;
   for (const s of starts) {
     const arm = T[s.arm];
@@ -209,24 +269,24 @@ async function g3Pass(L, impl, partSpec = '1/1') {
     const N = s.fbox[0] * s.fbox[1] * s.fbox[2];
     const t0 = performance.now();
     if (impl === 'kernel') {
+      // G3's bytes after 16 beats, and G6 in lockstep: the reduced box on a second kernel instance, tiled onto the full
+      // box and compared with it at every beat from the start (beat 0) to beat 16 ("bit for bit for 16 beats")
       const pagesBefore = K.pages();
       const code = K.setup(arm, s.fbox, { walls: s.walls, force: s.force });
       if (code) throw new Error(`${s.id}: refused ${code}`);
-      K.load(start); K.run(W.BEATS_GATE);
+      K.load(start);
+      const same = s.rbox.join() === s.fbox.join();
+      let g6 = 'same box', rst = null;
+      if (!same) {
+        K2.setup(arm, s.rbox, { walls: s.walls, force: s.force });
+        K2.load(W.startOf(T, s, s.rbox));
+        g6 = g6Compare(K, K2, arm.nv, s.rbox, s.fbox, W.BEATS_GATE);
+        rst = K2.stats();
+      } else K.run(W.BEATS_GATE);
       const fin = K.stateBytes(); const st = K.stats();
       const ms = performance.now() - t0;
-      // G6: the reduced box's 16 beats, tiled onto the full box
-      let g6 = 'same box', g6sha = '';
-      if (s.rbox.join() !== s.fbox.join()) {
-        K.setup(arm, s.rbox, { walls: s.walls, force: s.force });
-        K.load(W.startOf(T, s, s.rbox)); K.run(W.BEATS_GATE);
-        const rst = K.stats();
-        const tiled = W.bytesOf(W.tile(K.state(), arm.nv, s.rbox, s.fbox));
-        g6sha = W.sha256(tiled);
-        g6 = W.equalBytes(tiled, fin) ? 'EQUAL' : 'DIFFERENT';
-        rows.push([s.id + '.reduced', s.rbox.join('x'), '', g6sha, rst.sitebeats, rst.gmin, '', '', '', '', '']);
-      }
-      rows.push([s.id, s.fbox.join('x'), startSha, W.sha256(fin), st.sitebeats, st.gmin, g6, g6sha, ms, pagesBefore, K.pages()]);
+      if (rst) rows.push([s.id + '.reduced', s.rbox.join('x'), '', '', rst.sitebeats, rst.gmin, '', '', '', '', '']);
+      rows.push([s.id, s.fbox.join('x'), startSha, W.sha256(fin), st.sitebeats, st.gmin, g6, '', ms, pagesBefore, K.pages()]);
     } else if (impl === 'referee') {
       const r = await W.refRun(arm, s.fbox, start, W.BEATS_GATE, { walls: s.walls, force: s.force, threads: 2 });
       rows.push([s.id, s.fbox.join('x'), startSha, W.sha256(r.bytes), N * W.BEATS_GATE, r.gmin, '', '', performance.now() - t0, '', '']);
@@ -238,7 +298,7 @@ async function g3Pass(L, impl, partSpec = '1/1') {
     console.log(impl, L, s.id, (performance.now() - t0).toFixed(0), 'ms');
   }
   const extra = impl === 'gpu' ? { shader_sha256: G.shader().sha256, source_gate: G.sourceGate(G.shader()), device: (await (await import('../../../engine/kernel/wgsl/host.mjs')).device()).info } : {};
-  write(`g3_L${L}_${impl}${parts > 1 ? `_${part}of${parts}` : ''}.tsv`, ['start', 'box', 'start_sha256', 'state16_sha256', 'sitebeats', 'gmin', 'g6_reduced_vs_full', 'g6_tiled_sha256', 'ms', 'pages_before', 'pages_after'], rows,
+  write(`g3_L${L}_${impl}${parts > 1 ? `_${part}of${parts}` : ''}.tsv`, ['start', 'box', 'start_sha256', 'state16_sha256', 'sitebeats', 'gmin', 'g6_reduced_vs_full', 'unused', 'ms', 'pages_before', 'pages_after'], rows,
     { ...meta0(), tables_sha256: T.sha256, beats: W.BEATS_GATE, ...extra });
 }
 const readRecord = (name) => {
@@ -258,14 +318,14 @@ function g3cmp(L) {
     const ok = !!(a && b && c) && a.start_sha256 === b.start_sha256 && b.start_sha256 === c.start_sha256 && a.state16_sha256 === b.state16_sha256 && b.state16_sha256 === c.state16_sha256;
     all &&= ok; n++;
     rows.push([s.id, a?.state16_sha256 ?? 'missing', b?.state16_sha256 ?? 'missing', c?.state16_sha256 ?? 'missing', a?.sitebeats ?? 0, ok ? 'EQUAL' : 'DIFFERENT']);
-    const g6ok = a && (a.g6_reduced_vs_full === 'EQUAL' || a.g6_reduced_vs_full === 'same box');
+    const g6ok = a && (a.g6_reduced_vs_full.startsWith('EQUAL at beats 0 to 16') || a.g6_reduced_vs_full === 'same box');
     g6all &&= !!g6ok;
-    g6rows.push([s.id, s.rbox.join('x'), s.fbox.join('x'), a?.g6_tiled_sha256 ?? '', a?.state16_sha256 ?? '', a?.g6_reduced_vs_full ?? 'missing']);
+    g6rows.push([s.id, s.rbox.join('x'), s.fbox.join('x'), a?.state16_sha256 ?? '', a?.g6_reduced_vs_full ?? 'missing']);
   }
   rows.push(['G3', `${n} starts on ${L}^3`, '', '', '', all ? 'GREEN' : 'RED']);
-  g6rows.push(['G6', `${n} starts on ${L}^3`, '', '', '', g6all ? 'GREEN' : 'RED']);
+  g6rows.push(['G6', `${n} starts on ${L}^3`, '', '', g6all ? 'GREEN' : 'RED']);
   write(`g3_L${L}.tsv`, ['start', 'kernel_sha256', 'referee_sha256', 'gpu_sha256', 'sitebeats', 'verdict'], rows, meta0());
-  write(`g6_L${L}.tsv`, ['start', 'reduced_box', 'full_box', 'reduced_tiled_sha256', 'full_sha256', 'verdict'], g6rows, meta0());
+  write(`g6_L${L}.tsv`, ['start', 'reduced_box', 'full_box', 'full_state16_sha256', 'verdict'], g6rows, { ...meta0(), comparison: 'the reduced box tiled onto the full box, at every beat from 0 to 16' });
 }
 
 // ------------------------------------------------------------------------------------------- G3's plants
@@ -302,6 +362,40 @@ async function g3plants() {
   write('g3_plants.tsv', ['plant', 'start', 'kernel_sha256', 'planted_sha256', 'verdict'], rows, { ...meta0(), shader_plant_c: G.PLANT_C });
 }
 
+// ------------------------------------------------------------------------------------------- G3's device check in Chrome
+// The identical shader text in headless Chrome on staked starts of both boxes and every arm: each final state's
+// SHA-256 against the Node pass's (g3_L64_gpu, g3_L128_gpu). Plant: Chrome given plant (c)'s shader on 128^3 along x.
+async function g3chrome() {
+  const T = W.loadTables();
+  const G = await import('../../../engine/kernel/wgsl/ww_gpu.mjs');
+  const C = await import('../../../engine/kernel/wgsl/ww_chrome.mjs');
+  const ids = ['IND.xyz.n1.rho.L64', 'COH.xyz.n2.jx.L64', 'D3Q19.xyz.n1.jz.L64', 'CARRY.x.n1.pxy.L64', 'IND.column.L64', 'IND.xyz.n1.rho.L128', 'COH.xyz.n1.jy.L128'];
+  const node = Object.fromEntries([...passRows(64, 'gpu'), ...passRows(128, 'gpu')].map((r) => [r.start, r.state16_sha256]));
+  const all = [...W.stakedStarts(64), ...W.stakedStarts(128)];
+  const job = (s) => {
+    const arm = T[s.arm];
+    const tw = W.gpuTable(arm, s.force);
+    return { id: s.id, box: s.fbox, nv: arm.nv, np: arm.places.length, flags: (s.walls ? 1 : 0) | (s.force ? 2 : 0) | (arm.carry ? 8 : 0), beats: W.BEATS_GATE,
+      table: new Uint8Array(tw.buffer, tw.byteOffset, tw.byteLength), start: W.bytesOf(W.startOf(T, s, s.fbox)) };
+  };
+  const prof = join(process.env.WW_PROFILES || join(W.TARGET, 'chrome-profiles'), 'ww');
+  const sh = G.shader();
+  const r = await C.runChrome(sh.code, ids.map((id) => job(all.find((s) => s.id === id))), prof);
+  if (r.error) throw new Error('Chrome: ' + r.error);
+  const rows = [];
+  let ok = r.shader_sha256 === sh.sha256;
+  for (const j of r.jobs) { const eq = node[j.id] === j.sha256; ok &&= eq; rows.push([j.id, node[j.id] ?? 'missing', j.sha256, j.ms, eq ? 'EQUAL' : 'DIFFERENT']); }
+  // the plant: plant (c)'s shader in Chrome on 128^3 along x
+  const px = all.find((s) => s.id === 'IND.x.n1.rho.L128');
+  const pr = await C.runChrome(G.shader('c').code, [job(px)], prof + '-plant');
+  if (pr.error) throw new Error('Chrome plant: ' + pr.error);
+  const conv = pr.jobs[0].sha256 !== node[px.id];
+  rows.push(['plant (c) in Chrome: ' + px.id, node[px.id], pr.jobs[0].sha256, pr.jobs[0].ms, conv ? 'CONVICTED' : 'NOT CONVICTED']);
+  rows.push(['G3 device check', '', '', r.ms, ok ? 'GREEN' : 'RED']);
+  write('g3_chrome.tsv', ['start', 'node_sha256', 'chrome_sha256', 'ms', 'verdict'], rows,
+    { ...meta0(), chrome: C.chromeVersion(), adapter: r.adapter, shader_sha256_in_page: r.shader_sha256, shader_sha256_node: sh.sha256, shader_equal: r.shader_sha256 === sh.sha256 });
+}
+
 // ------------------------------------------------------------------------------------------- G4
 function g4() {
   const T = W.loadTables();
@@ -323,7 +417,8 @@ function g4() {
       ok &&= met;
       rows.push([`staked runs L=${L}`, arm, m, '>= 0', met ? 'MET' : 'NOT MET']);
     }
-    if (byArm.IND !== undefined) rows.push([`staked runs L=${L}`, 'IND', byArm.IND, `>= 1 - 12a/7 = ${W.f17(1 - 12 * a / 7)}`, byArm.IND >= 1 - 12 * a / 7 ? 'MET' : 'NOT MET']);
+    // printed beside the gate: the stake's illustration, f_c/W_c >= 1 - 12a/7 > 0.998 on IND
+    if (byArm.IND !== undefined) rows.push([`staked runs L=${L} (the stake's illustration, not the gate)`, 'IND', byArm.IND, `> 0.998 (1 - 12a/7 = ${W.f17(1 - 12 * a / 7)})`, byArm.IND > 0.998 ? 'MET' : 'NOT MET']);
   }
   // (ii) line E's column, its staked run of 2^15 beats (IND), at rest with the walls and the force
   for (const name of ['IND']) {
@@ -333,6 +428,7 @@ function g4() {
     const st = K.stats();
     const met = st.gmin >= 0; ok &&= met;
     rows.push(['column 2^15 beats', name, st.gmin, '>= 0', met ? 'MET' : 'NOT MET']);
+    rows.push(['column 2^15 beats: site-beats', name, st.sitebeats, '> 0', st.sitebeats > 0 ? 'MET' : 'NOT MET']);
   }
   // (iii) the longest rounding chain of a site's beat, from the referee's operation list
   for (const [name, extra] of [['IND', []], ['COH', []], ['CARRY', []], ['D3Q19', []], ['IND', ['--walls', '--force-exp', '-13']]]) {
@@ -356,13 +452,15 @@ function g4() {
 /** The control's transfer at x, n = 1 on 64 x 1 x 1 (four starts, one beat each, the kernel), its shear rates. */
 function controlShear(K, arm) {
   const box = [64, 1, 1], comps = ['rho', 'jx', 'jy', 'jz'];
+  let sitebeats = 0;
   const cols = comps.map((comp) => {
     K.setup(arm, box, {}); K.load(W.makeStart({ nv: 4, box, L: 64, dir: 'x', n: 1, comp })); K.run(1);
+    sitebeats += K.stats().sitebeats;
     return K.state();
   });
   const k = E.kmag(64, 'x', 1);
   const H = E.transfer(cols, [0, 1, 2, 3], [0, 1, 2, 3], 4, box, 64, 'x', 1, 2 ** W.AMP_EXP);
-  return E.flowModes(H, k);
+  return { ...E.flowModes(H, k), sitebeats };
 }
 function g5() {
   const T = W.loadTables();
@@ -377,23 +475,24 @@ function g5() {
   m.shear.forEach((r, i) => rows.push(['D3Q19', `shear ${i}`, r, closed, Math.abs(r - closed), Math.abs(r - closed) <= tol ? 'MET' : 'NOT MET']));
   const conv = !p.shear.every((r) => Math.abs(r - closed) <= tol);
   p.shear.forEach((r, i) => rows.push(['plant: edge share doubled, home lowered', `shear ${i}`, r, closed, Math.abs(r - closed), conv ? 'CONVICTED' : 'NOT CONVICTED']));
-  rows.push(['G5', 'sitebeats', 4 * 64, '', '', met ? 'GREEN' : 'RED']);
+  rows.push(['G5', 'sitebeats', m.sitebeats, '', '', met && m.sitebeats > 0 ? 'GREEN' : 'RED']);
   write('g5.tsv', ['arm', 'quantity', 'value', 'closed_form', 'abs_diff', 'verdict'], rows, { ...meta0(), tolerance: '2^-22', closed_form: '-ln((2 + cos k)/3)/k^2, k = 2 pi/64' });
 }
 
 // ------------------------------------------------------------------------------------------- G6's plant
 function g6plant() {
   const T = W.loadTables();
-  const K = new W.Kernel();
+  const K = new W.Kernel(), K2 = new W.Kernel();
   const s = W.stakedStarts(64).find((x) => x.id === 'IND.x.n1.rho.L64');
   const site = 64 * 64 * 32 + 64 * 17 + 5;
-  K.setup(T.IND, s.fbox, {}); K.load(W.startOf(T, s, s.fbox, { ulpSite: site })); K.run(W.BEATS_GATE);
-  const planted = W.sha256(K.stateBytes());
-  K.setup(T.IND, s.rbox, {}); K.load(W.startOf(T, s, s.rbox)); K.run(W.BEATS_GATE);
-  const tiled = W.sha256(W.bytesOf(W.tile(K.state(), 4, s.rbox, s.fbox)));
-  const conv = planted !== tiled;
-  write('g6_plant.tsv', ['plant', 'start', 'site', 'full_sha256', 'reduced_tiled_sha256', 'verdict'],
-    [['one site of the 64^3 start one unit in the last place up', s.id, site, planted, tiled, conv ? 'CONVICTED' : 'NOT CONVICTED']], meta0());
+  K.setup(T.IND, s.fbox, {}); K.load(W.startOf(T, s, s.fbox, { ulpSite: site }));
+  K2.setup(T.IND, s.rbox, {}); K2.load(W.startOf(T, s, s.rbox));
+  const lock = g6Compare(K, K2, 4, s.rbox, s.fbox, W.BEATS_GATE);
+  const planted = W.sha256(K.stateBytes()), tiled = W.sha256(W.bytesOf(W.tile(K2.state(), 4, s.rbox, s.fbox)));
+  const conv = !lock.startsWith('EQUAL');
+  write('g6_plant.tsv', ['plant', 'start', 'site', 'lockstep', 'full_state16_sha256', 'reduced_tiled_state16_sha256', 'verdict'],
+    [['one site of the 64^3 start one unit in the last place up (its rho)', s.id, site, lock, planted, tiled, conv ? 'CONVICTED' : 'NOT CONVICTED']],
+    { ...meta0(), note: 'after 16 beats alone the two states are ' + (planted === tiled ? 'equal: the one-unit change is rounded away within the 16 beats' : 'different') });
 }
 
 // ------------------------------------------------------------------------------------------- G7
@@ -423,8 +522,17 @@ function summary() {
   const rows = [];
   const add = (gate, file, verdictKey, plantText) => rows.push([gate, file, verdictKey, plantText]);
   if (existsSync(join(OUT, 'g1.tsv'))) { const rs = readRecord('g1.tsv'); add('G1', 'g1.tsv', rs.find((r) => r.builder === 'G1').got, rs.find((r) => r.builder === 'G1.plant').got); }
-  if (existsSync(join(OUT, 'g2.tsv'))) { const rs = readRecord('g2.tsv'); add('G2', 'g2.tsv', rs.find((r) => r.kind === 'G2').independent, rs.find((r) => r.kind === 'G2.plant').independent); }
+  if (existsSync(join(OUT, 'g2.tsv'))) {
+    const rs = readRecord('g2.tsv');
+    const asWritten = [rs.find((r) => r.kind === 'G2').stake, rs.find((r) => r.kind === 'G2.plant').stake];
+    if (existsSync(join(OUT, 'g2_amend1.tsv'))) { // amendment 1, once read and ruled, decides G2
+      const ra = readRecord('g2_amend1.tsv');
+      add('G2', 'g2_amend1.tsv', ra.find((r) => r.name === 'G2').verdict, ra.find((r) => r.name === 'G2.plant').verdict);
+      add('G2 as written', 'g2.tsv', ...asWritten);
+    } else add('G2', 'g2.tsv', ...asWritten);
+  }
   for (const L of [64, 128]) if (existsSync(join(OUT, `g3_L${L}.tsv`))) add(`G3 L=${L}`, `g3_L${L}.tsv`, last(`g3_L${L}.tsv`).verdict, existsSync(join(OUT, 'g3_plants.tsv')) ? last('g3_plants.tsv').verdict : 'not run');
+  if (existsSync(join(OUT, 'g3_chrome.tsv'))) { const rs = readRecord('g3_chrome.tsv'); add('G3 device check', 'g3_chrome.tsv', rs[rs.length - 1].verdict, rs.find((r) => r.start.startsWith('plant')).verdict); }
   if (existsSync(join(OUT, 'g4.tsv'))) { const rs = readRecord('g4.tsv'); add('G4', 'g4.tsv', rs[rs.length - 1].verdict, rs.find((r) => r.check.startsWith('plant')).verdict); }
   if (existsSync(join(OUT, 'g5.tsv'))) { const rs = readRecord('g5.tsv'); add('G5', 'g5.tsv', rs[rs.length - 1].verdict, rs.find((r) => r.arm.startsWith('plant')).verdict); }
   for (const L of [64, 128]) if (existsSync(join(OUT, `g6_L${L}.tsv`))) add(`G6 L=${L}`, `g6_L${L}.tsv`, last(`g6_L${L}.tsv`).verdict, existsSync(join(OUT, 'g6_plant.tsv')) ? last('g6_plant.tsv').verdict : 'not run');
@@ -433,7 +541,7 @@ function summary() {
   for (const r of rows) console.log(r.join('\t'));
 }
 
-const run = { g1, g2, g3: () => g3Pass(Number(rest[0]), rest[1], rest[2]), g3cmp: () => g3cmp(Number(rest[0])), g3plants, g4, g5, g6plant, g7, summary }[cmd];
+const run = { g1, g2, g2amend1, g3: () => g3Pass(Number(rest[0]), rest[1], rest[2]), g3cmp: () => g3cmp(Number(rest[0])), g3plants, g3chrome, g4, g5, g6plant, g7, summary }[cmd];
 if (!run) { console.error('usage: node gates.mjs g1|g2|g3 L impl [part/parts]|g3cmp L|g3plants|g4|g5|g6plant|g7|summary'); process.exit(2); }
 await run();
 process.exit(0);

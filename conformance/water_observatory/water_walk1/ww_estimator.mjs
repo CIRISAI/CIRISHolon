@@ -98,14 +98,25 @@ export function eig(A) {
   const eps = 2 ** -52;
   while (hi >= 0) {
     if (hi === 0) { ev.push(H[0][0]); hi--; continue; }
-    // deflate where a subdiagonal is negligible
+    // deflate where a subdiagonal is negligible: below one unit of its diagonal neighbours, or, after 30 steps without
+    // progress (a cluster of nearly equal eigenvalues stalls the shifted step), below 1e-12 of them
     let l = hi;
+    const tol = iter > 30 ? 1e-12 : eps;
     while (l > 0) {
       const sub = cabs(H[l][l - 1]);
-      if (sub <= eps * (cabs(H[l][l]) + cabs(H[l - 1][l - 1]))) { H[l][l - 1] = [0, 0]; break; }
+      if (sub <= tol * (cabs(H[l][l]) + cabs(H[l - 1][l - 1]))) { H[l][l - 1] = [0, 0]; break; }
       l--;
     }
     if (l === hi) { ev.push(H[hi][hi]); hi--; iter = 0; continue; }
+    // an active block of two: its eigenvalues in closed form, (a + d)/2 +- sqrt(((a - d)/2)^2 + b c). A degenerate pair
+    // split by rounding leaves the shifted step without progress there, so the block is solved and deflated whole.
+    if (l === hi - 1) {
+      const a2 = H[l][l], b2 = H[l][hi], c2 = H[hi][l], d2 = H[hi][hi];
+      const m = [(a2[0] + d2[0]) / 2, (a2[1] + d2[1]) / 2], p = [(a2[0] - d2[0]) / 2, (a2[1] - d2[1]) / 2];
+      const r = csqrt(cadd(cmul(p, p), cmul(b2, c2)));
+      ev.push(cadd(m, r), csub(m, r));
+      hi -= 2; iter = 0; continue;
+    }
     if (++iter > 200) throw new Error('QR did not converge');
     // Wilkinson's shift from the trailing 2x2 of the active block l..hi
     const a = H[hi - 1][hi - 1], b = H[hi - 1][hi], c = H[hi][hi - 1], d = H[hi][hi];

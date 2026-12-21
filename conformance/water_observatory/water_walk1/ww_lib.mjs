@@ -22,7 +22,7 @@ export const KERNEL = process.env.WW_KERNEL || join(kdir, 'kernel_ww.wasm');
 
 export const sha256 = (b) => createHash('sha256').update(b).digest('hex');
 /** 17 significant digits (M-FORMAT-FLOOR). */
-export const f17 = (x) => (typeof x === 'number' ? (Number.isFinite(x) ? x.toPrecision(17) : String(x)) : String(x));
+export const f17 = (x) => (typeof x === 'number' ? (Number.isSafeInteger(x) ? String(x) : Number.isFinite(x) ? x.toPrecision(17) : String(x)) : String(x));
 export const tsvRow = (cells) => cells.map((c) => (typeof c === 'number' ? f17(c) : String(c))).join('\t');
 
 const dv8 = new DataView(new ArrayBuffer(8));

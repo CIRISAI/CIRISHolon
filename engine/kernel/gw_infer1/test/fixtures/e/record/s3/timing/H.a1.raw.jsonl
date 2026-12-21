@@ -1,0 +1,12 @@
+{"session": 3, "cell": "COLDSTART/ORT", "pair": "real", "arm": "A", "block": 0, "pass": 0, "warmup": false, "ms": 1.0, "digest_ok": true}
+{"session": 3, "cell": "COLDSTART/ORT", "pair": "real", "arm": "B", "block": 0, "pass": 0, "warmup": false, "ms": 1.0, "digest_ok": true}
+{"session": 3, "cell": "COLDSTART/ORT", "pair": "nullA", "arm": "A", "block": 0, "pass": 0, "warmup": false, "ms": 1.0, "digest_ok": true}
+{"session": 3, "cell": "COLDSTART/ORT", "pair": "nullA", "arm": "A2", "block": 0, "pass": 0, "warmup": false, "ms": 1.0, "digest_ok": true}
+{"session": 3, "cell": "COLDSTART/ORT", "pair": "nullB", "arm": "B", "block": 0, "pass": 0, "warmup": false, "ms": 1.0, "digest_ok": true}
+{"session": 3, "cell": "COLDSTART/ORT", "pair": "nullB", "arm": "B2", "block": 0, "pass": 0, "warmup": false, "ms": 1.0, "digest_ok": true}
+{"session": 3, "cell": "COLDSTART/RT", "pair": "real", "arm": "A", "block": 0, "pass": 0, "warmup": false, "ms": 1.0, "digest_ok": true}
+{"session": 3, "cell": "COLDSTART/RT", "pair": "real", "arm": "B", "block": 0, "pass": 0, "warmup": false, "ms": 1.0, "digest_ok": true}
+{"session": 3, "cell": "COLDSTART/RT", "pair": "nullA", "arm": "A", "block": 0, "pass": 0, "warmup": false, "ms": 1.0, "digest_ok": true}
+{"session": 3, "cell": "COLDSTART/RT", "pair": "nullA", "arm": "A2", "block": 0, "pass": 0, "warmup": false, "ms": 1.0, "digest_ok": true}
+{"session": 3, "cell": "COLDSTART/RT", "pair": "nullB", "arm": "B", "block": 0, "pass": 0, "warmup": false, "ms": 1.0, "digest_ok": true}
+{"session": 3, "cell": "COLDSTART/RT", "pair": "nullB", "arm": "B2", "block": 0, "pass": 0, "warmup": false, "ms": 1.0, "digest_ok": true}

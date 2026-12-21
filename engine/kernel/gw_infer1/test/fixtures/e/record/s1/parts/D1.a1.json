@@ -1,0 +1,9 @@
+{"part": "D1", "session": 1, "attempt": 1, "program": "fixture", "status": "complete",
+ "cells": [
+    {"cell": "RT/score/S16", "loaded": true},
+    {"cell": "RT/score/S32", "loaded": true},
+    {"cell": "RT/score/S64", "loaded": true},
+    {"cell": "RT/score/S32P", "loaded": true},
+    {"cell": "RT/score/COLD", "loaded": true},
+    {"cell": "RT/score/V6Q32", "loaded": true}
+ ]}

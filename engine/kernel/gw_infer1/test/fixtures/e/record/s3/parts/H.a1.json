@@ -1,0 +1,7 @@
+{"part": "H", "session": 3, "attempt": 1, "program": "fixture", "status": "complete",
+ "cells": [
+    {"cell": "COLDSTART/KS", "loaded": true},
+    {"cell": "COLDSTART/ORT", "loaded": true},
+    {"cell": "COLDSTART/RT", "loaded": true},
+    {"cell": "COLDSTART/RW", "loaded": true}
+ ]}

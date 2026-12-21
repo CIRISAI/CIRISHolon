@@ -1,0 +1,9 @@
+{"part": "C2", "session": 2, "attempt": 1, "program": "fixture", "status": "complete",
+ "cells": [
+    {"cell": "ORT/step/S16", "loaded": true},
+    {"cell": "ORT/step/S32", "loaded": true},
+    {"cell": "ORT/step/S64", "loaded": true},
+    {"cell": "ORT/step/S32P", "loaded": true},
+    {"cell": "ORT/step/COLD", "loaded": true},
+    {"cell": "ORT/step/V6Q32", "loaded": true}
+ ]}

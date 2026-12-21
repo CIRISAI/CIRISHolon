@@ -1,0 +1,17 @@
+{"gate": "G8", "session": 2, "part": "F2",
+ "entries": [
+  {"arm": "RT", "core": "S16", "graph": "batch", "green": true},
+  {"arm": "RT", "core": "S16", "graph": "past", "green": true},
+  {"arm": "RT", "core": "S32", "graph": "batch", "green": true},
+  {"arm": "RT", "core": "S32", "graph": "past", "green": true},
+  {"arm": "RT", "core": "S64", "graph": "batch", "green": true},
+  {"arm": "RT", "core": "S64", "graph": "past", "green": true},
+  {"arm": "RT", "core": "S32P", "graph": "batch", "green": true},
+  {"arm": "RT", "core": "S32P", "graph": "past", "green": true},
+  {"arm": "RT", "core": "COLD", "graph": "batch", "green": true},
+  {"arm": "RT", "core": "COLD", "graph": "past", "green": true},
+  {"arm": "RT", "core": "V6Q32", "graph": "batch", "green": true},
+  {"arm": "RT", "core": "V6Q32", "graph": "past", "green": true},
+  {"arm": "RT", "core": "S32Z", "graph": "batch", "green": true},
+  {"arm": "RT", "core": "S32Z", "graph": "past", "green": true}
+ ]}

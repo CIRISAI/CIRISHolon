@@ -1,0 +1,9 @@
+{"part": "D2", "session": 3, "attempt": 1, "program": "fixture", "status": "complete",
+ "cells": [
+    {"cell": "RT/step/S16", "loaded": true},
+    {"cell": "RT/step/S32", "loaded": true},
+    {"cell": "RT/step/S64", "loaded": true},
+    {"cell": "RT/step/S32P", "loaded": true},
+    {"cell": "RT/step/COLD", "loaded": true},
+    {"cell": "RT/step/V6Q32", "loaded": true}
+ ]}

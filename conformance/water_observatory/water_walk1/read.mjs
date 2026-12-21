@@ -28,7 +28,8 @@ function gatesGreen() {
   const need = ['G1', 'G2', 'G3 L=64', 'G3 L=128', 'G3 device check', 'G4', 'G5', 'G6 L=64', 'G6 L=128', 'G7'];
   const missing = need.filter((g) => !rows.some((r) => r[0] === g));
   if (missing.length) return { ok: false, why: `gates missing: ${missing.join(', ')}` };
-  const bad = rows.filter((r) => r[2] !== 'GREEN' || !/CONVICTED/.test(r[3]) || /NOT/.test(r[3]));
+  // the gates read decides on: G2 is amendment 1's record once it exists (the summary keeps 'G2 as written' beside it)
+  const bad = rows.filter((r) => need.includes(r[0])).filter((r) => r[2] !== 'GREEN' || !/CONVICTED/.test(r[3]) || /NOT/.test(r[3]));
   return bad.length ? { ok: false, why: `not green or plant not convicted: ${bad.map((r) => r[0]).join(', ')}` } : { ok: true };
 }
 

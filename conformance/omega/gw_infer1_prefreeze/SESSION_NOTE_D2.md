@@ -1,0 +1,19 @@
+GW-INFER-1, note on draft 2 from the session that wrote the design and will operate the run. Not an independent read: this reader has seen the plan. Each point is to be checked like any reader's and answered in the mend table.
+
+Read: the mend table of draft 2 (section 20, 54 rows), `READ_OF_MEND_1_A.md` holes 1 to 3 and its verdict, the headings of `READ_OF_MEND_1_B.md`. Probes run (resource probes only: no model loaded, no engine run on any core, nothing timed between engines): the rten fork's build, below.
+
+## S1. Reader A's hole 3 (the sheet states the rule under test): take the reader's second course; no ruling is asked
+
+`PROCESS.md` section 5 rule 2 reads plainly, and the second course needs no ruling: the sheet asks the blind author's `cmp.mjs timing` only for each pair's medians and `ln r`, each named group's `M` and the maximum of `|ln r|` over its null pairs, and the void flags; the words "separated", the three-session same-sign condition and the bound leave the sheet. The instrument decides. G10b compares what both compute (medians, `ln r`, `M`, the group maximum), EXACT. The session will not put this to the research lead as a question; it stays listed in section 17 as a choice made.
+
+## S2. The rten arm builds here (for section 3's rten lines and section 10's cost; decides nothing)
+
+- `git clone` of the fork answers; checkout at `753d1fdbd810983fb86d2283fee50eb009a8ae43`.
+- `RUSTFLAGS="-C target-feature=+simd128" cargo +1.95.0 build --locked --features=wasm_api --release --target wasm32-unknown-unknown`: finished in 53 s on this machine; `rten.wasm` 4,136,142 bytes, sha256 `1564fc5f726a62e190f7716fc817e50feec3aeeaa5c6c1c947f0fc2eab511939`.
+- `wasm-bindgen` 0.2.105 (`cargo install wasm-bindgen-cli --version 0.2.105 --locked`, the version the fork's `Cargo.lock:888-889` pins) with `--target web --weak-refs`: `rten_bg.wasm` 3,783,915 bytes, sha256 `f1a6b0f84bd879d9405979bfae3f531faf2702455585f2470d0c74e146b8d594`; `rten.js` 19,771 bytes, sha256 `e006a329623ddb11501c57b073870fdcfc88da83f80f7ef0a0d2e96a9d7047a7`.
+- `wasm-opt` is not on this machine; the fork's `tools/optimize-wasm.sh` skips its step when `wasm-opt` is absent (its own lines 13 to 16), so the arm is the `wasm-bindgen` output as written. Say so where the stake names the build.
+- The glue's interface (`rten.d.ts`): `new Model(Uint8Array)`, `findNode(name)`, `inputIds()`, `outputIds()`, `run(input_ids, Tensor[], output_ids)`, `Tensor.floatTensor(shape, Float32Array)`, `Tensor.intTensor(shape, Int32Array)`, `floatData()`, `intData()`. Several named inputs and outputs go through `run` by node id, so the with-past graph has an interface to load through; whether the fork's loader accepts the graph is read at G8, as the stake has it.
+
+## S3. The seal has to be something the operator can keep (readers A hole 2 and B point B1)
+
+A seal that the session's own terminal breaks is no seal. What keeps it, in the instrument's own terms: (1) every sealed cell's raw timing lines are written by the harness to files under one folder named `sealed/` in the run's scratch and to nothing else (not standard output, not a log, not the hour-bound line: for a sealed part the bound prints only "within the bound" or "stopped"); (2) one command packs that folder and prints only the pack's sha256 and byte count; the pack goes to the bank ref, the sha256 to the committed record; (3) gates that read sealed cells (the digest tie of each pass, G10b's comparison of the two statistics) print EXACT or the count of rows that differ, never a time, a median or a ratio; (4) rule 4's answer and the sealed cells' share of rule 7 are computed by a separate scoring command that the run does not call; it is run on the research lead's word, and until then the results give rule 4 as read and sealed, with the pack's sha256. State in the rule's answer list what the results print for a sealed rule before it is opened, so that exactly one line still stands for the rule.

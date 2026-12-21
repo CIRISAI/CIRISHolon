@@ -199,7 +199,8 @@ f32 each, and a `poisoned` flag. A **reset** sets `p = 0`, clears both caches an
 `d_i = fround(x_i - m)`; `V = +0.0; V = fround(V + fround(d_i * d_i))` in `i` order; `var = fround(V / 192.0)`;
 `r = fround(1.0 / fround(sqrt(fround(var + EPS))))`; `out_i = fround(fround(fround(d_i * r) * w_i) + b_i)`.
 
-**CODE(pool, l, side, n)** returns `q` values: for `j = 0 .. 3`: `key = (l << 40) | (side << 32) | (n << 8) | j`;
+**CODE(pool, l, side, n)** returns `q` values (the index `idx` and the sign of each term depend only on `l`, `side`,
+`n`, `j` and `atoms`, so computing them once per run and keeping them gives the same values): for `j = 0 .. 3`: `key = (l << 40) | (side << 32) | (n << 8) | j`;
 `h = at(key, 1)`; `idx = h mod atoms` (unsigned 64-bit remainder); the term is row `idx` of `pool` (`q` entries), each
 negated when `h >> 63 = 1`. The first term (`j = 0`) is taken as it stands (a `-0.0` stays `-0.0`); each later term is
 added entry by entry: `out_i = fround(out_i + term_i)`.
@@ -273,31 +274,33 @@ Command: `node cmp.mjs timing <file.jsonl> [<file.jsonl> ...] --out <file.json>`
 "block": <int>, "pass": <int>, "warmup": <bool>, "ms": <number>, "digest_ok": <bool>}`. In a `real` pair the arms are
 `A` and `B`; in `nullA` they are `A` and `A2`; in `nullB`, `B` and `B2`; in a `plant:<name>` pair, `P` and `A`.
 
-For each session, cell and pair, over the lines with `warmup` false: the pair is **void** in that session when any of
-its lines has `digest_ok` false or when either of its two arms has no line; report every void pair. Otherwise take the
-median of `ms` of each of the pair's two arms: sort the values ascending into `x[0 .. n-1]`; for odd `n` the median is
-`x[(n-1)/2]`; for even `n` it is `(x[n/2 - 1] + x[n/2]) / 2`, in double precision. The ratio is `first arm over second
-arm` (`A/B`, `A/A2`, `B/B2`, `P/A`): `r = med_first / med_second`, and `ln_r = Math.log(med_first / med_second)` (one
-division, then one logarithm, in that order). A session with no lines for a cell counts as void for every pair of that
-cell.
+A **pair** of a cell in a session is **absent** when it has no line (with `warmup` false) for either of its two arms; a
+cell can have no `real` pair at all. Over the lines with `warmup` false, for each session, cell and pair that is not
+absent: the pair is **void** in that session when any of its lines has `digest_ok` false or when one of its two arms has
+lines and the other has none. A **cell** is void in a session when any of its pairs that is not absent is void, or when
+the cell has no line in that session; then every pair of that cell is reported void (not absent) in that session. The
+pairs of a cell are those that have a line in any session. Report every void pair.
+
+For a pair that is not void and not absent, take the median of `ms` of each of its two arms: sort the values ascending
+into `x[0 .. n-1]`; for odd `n` the median is `x[(n-1)/2]`; for even `n` it is `(x[n/2 - 1] + x[n/2]) / 2`, in double
+precision. The ratio is `first arm over second arm` (`A/B`, `A/A2`, `B/B2`, `P/A`): `r = med_first / med_second`, and
+`ln_r = Math.log(med_first / med_second)` (one division, then one logarithm, in that order).
 
 Over a named group of cells (given on the command line as `--group <name>=<cell>,<cell>,...`; each group is computed
 alone):
 
-- `M`: the number of null ratios (`nullA` and `nullB`, every cell of the group, every session) that are not void.
-- `L = max |ln r|` over those null ratios.
-- For each cell: it is **separated** when its `real` pair is not void in any of the three sessions and `|ln r| > L` in
-  all three sessions with the same sign of `ln r`; its `sign` is `"A slower"` when that sign is positive, `"A faster"`
-  when negative, and `null` when the cell is not separated. Its `own_L` is the largest `|ln r|` over its own non-void
-  null ratios (`null` when it has none).
-- Each `plant:<name>` pair is reported the same way (its `ln_r` per session, `separated` and `sign` against the group's
-  `L`); plant pairs do not enter `M` or `L`.
-- `bound = 6 / ((M+1)(M+2)(M+3))`.
+- `M`: the number of null ratios (`nullA` and `nullB`, every cell of the group, every session) that are not void and not
+  absent.
+- `L = max |ln_r|` over those null ratios; `null` when `M` is 0.
+- For each cell, `own_L`: the largest `|ln_r|` over its own null ratios that are not void and not absent (`null` when it
+  has none).
+- Each `plant:<name>` pair is reported with its `ln_r` per session; plant pairs do not enter `M` or `L`.
 
-Write `{"groups": [{"name", "M", "L", "bound", "cells": [{"cell", "own_L", "sessions": [{"session", "median_A",
-"median_B", "ln_r", "void"}], "separated", "sign", "plants": [{"name", "sessions": [{"session", "median_P", "median_A",
-"ln_r", "void"}], "separated", "sign"}]}]}]}`, every number as a JSON number in full double precision (`median_A` and
-`median_B` are the medians of the pair's first and second arm). When `M` is 0, `L` is `null` and no cell is separated.
+Write `{"groups": [{"name", "M", "L", "cells": [{"cell", "own_L", "pairs": [{"pair", "sessions": [{"session",
+"median_first", "median_second", "ln_r", "void", "absent"}]}]}]}]}`, pairs in the order `real`, `nullA`, `nullB`, then
+plant pairs by name in byte order, sessions in the order 1, 2, 3; every number as a JSON number in full double precision
+(`median_first` and `median_second` are the medians of the pair's first and second arm; for a void or absent pair they
+and `ln_r` are `null`).
 
 ## 10. What you send back
 

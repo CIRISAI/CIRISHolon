@@ -1,6 +1,10 @@
 # GW-INFER-1: the instrument's interface
 
-This file is the seam between the eight authors of the instrument of GW-INFER-1. The specification is the frozen stake
+This file is the seam between the authors of the instrument of GW-INFER-1, each named by a code in section 1: the
+shared libraries' author L, who writes `lib/names.mjs`, `lib/sha.mjs`, `lib/paths.mjs`, `lib/guard.mjs`,
+`lib/gate.mjs`, `lib/plant.mjs`, `lib/procfs.mjs` and `test/lib.mjs` before any package starts (the package section 1
+names as a file's owner keeps the file from then on); the nine packages A1, A2, B, C1, C1w, C2, D1, D2 and E; and the
+integrator I, who writes `test/chain.mjs` after them. The specification is the frozen stake
 `conformance/omega/GW_INFER1_STAKE.md` (frozen 2026-12-21, commit `a028d0a7e`) and its sheet
 `conformance/omega/GW_INFER1_SHEET.md`. Where this file and the stake differ, the stake holds and the difference is a
 fault in this file: report it, do not repair it in code. "Stake §n" names a section of the stake; "sheet §n" a section
@@ -15,13 +19,23 @@ of the sheet. Section 14 lists every choice this file makes that the stake does 
 - `$R` is a session's record directory under `conformance/omega/gw_infer1_runs/` (the `--out` argument). `$RUN` is
   `$S/runs/s<n>` for session `n`.
 - Node v22.23.5, built-in modules only. Playwright is required only by `page/driver.mjs`. No npm install into the
-  repository. No Python. Shell deletions with variables use `"${VAR:?}"`.
+  repository. No Python in the repository (the ONNX project's checker, a development check of package C1w, runs from
+  scratch: section 12). Shell deletions with variables use `"${VAR:?}"`.
 - Files importable in a page (marked **U**, universal, in section 1) use only ECMAScript and Web APIs available in both
   Node 22 and Chromium 158 (`globalThis.crypto.subtle`, `globalThis.performance`, `WebAssembly`, `TextDecoder`,
   `fetch` only where stated). They import no `node:` module.
 - Every program that runs an engine calls `lib/guard.mjs` before it opens a core (section 12).
+- A program with a command line is a thin wrapper over exported functions that take their lists as arguments
+  (producers, cores, sequences, cells, parts, directories). Each such program exports `async function main(opts) ->
+  int` (its exit code): `opts` holds its flags as camelCase keys and two directories, `runDir` (for `$RUN`) and `out`
+  (for `$R`), and the program builds every path under `$RUN` from `runDir` (`lib/paths.mjs`'s `at`, section 2.7). The
+  command line passes the staked lists of `lib/names.mjs`, `paths.run(session)` as `runDir` and `--out` as `out`; the
+  development tests and `test/chain.mjs` call `main` and the other exports with directories under `$S/dev/` and on
+  what the development rule allows (section 12). The staked command line is never run before the instrument commit:
+  the guard stops it.
 - Every program: exit 0 when done and green, 1 when a gate is red or a part stopped, 2 on an error of its own. Part
   programs add 3 (EQ DIFFERS found: stop and return to the research lead, stake §11) and 4 (stopped by the hour bound).
+  `gates/g9.mjs` adds 5 (a fault in the gate's own row, sections 9.1 and 9.13).
 - Times are never printed by a program that holds a sealed line (section 8).
 - Numbers in printed rows: integers in full; f32 values in hex (8 lowercase digits) beside decimal to 9 significant
   digits (stake §14, M-FORMAT-FLOOR); times in raw files at the timer's resolution as JSON numbers.
@@ -83,7 +97,10 @@ page. Files marked *added* are not named by the stake; each closes a seam named 
 | `gates/g10.mjs` | D1 | | G10a and G10b, plants P2-doubled, P14, P10b, P10c |
 | `timing/cold.mjs` | D2 | | part H |
 | `gates/g9.mjs` | D2 | | G9 with P9, P9b |
-| `test/a1.mjs`, `a2.mjs`, `b.mjs`, `c1.mjs`, `c2.mjs`, `d1.mjs`, `d2.mjs`, `e.mjs` | each package its own | | *added*: development tests (section 12) |
+| `test/a1.mjs`, `a2.mjs`, `a2g.mjs`, `b.mjs`, `c1.mjs`, `c2.mjs`, `d1.mjs`, `d2.mjs`, `e.mjs` | each package its own (A2 has two: `a2.mjs` for the comparer, the normaliser, the equality part and G4, G5, G12; `a2g.mjs` for G2, G3, G7) | | *added*: development tests (section 12) |
+| `test/chain.mjs` | the integrator | | *added*: the programs' exported functions called in a session's order, each reading what the one before it wrote, on what the development rule allows (section 12) |
+| `test/lib.mjs` | L (the shared libraries' author) | | *added*: the test of the shared files that are written first, before any package: `lib/names.mjs`, `lib/sha.mjs`, `lib/paths.mjs`, `lib/guard.mjs`, `lib/gate.mjs`, `lib/plant.mjs`, `lib/procfs.mjs` (the tables' counts and cross-references, the guard's refusals, the gate and plant forms) |
+| `test/onnx_walk.mjs`, `test/c1w.mjs` | C1w | | *added*: a second ONNX decoder and node walker, by another author than `onnx_gen.mjs`'s, and its test: the TRUE graphs of the pinned cores held to the pin files by bits (section 12; Amendment 1, item 5). C1w writes from section 4's graph interface, the operator list of stake §3, SPEC_GOLDWORM's arithmetic and the ONNX protobuf schema (`$S/dl/onnxproto/`), and reads neither `onnx_gen.mjs` nor `test/c1.mjs` |
 
 Outside the instrument, written by the session lead: `conformance/omega/gw_infer1_blind/` (the blind author's six
 returned files, `gen.mjs`, `eval.mjs`, `cmp.mjs`, `gen.sha256`, `SCRIPTS.sha256`, `LOG.md`, byte for byte as returned;
@@ -280,13 +297,14 @@ Every shared file's exports, with argument and return types. Types: `str`, `int`
 |---|---|
 | `CORES` | `{name, sheet, family, q, atoms, floats, bytes, gated: bool, pinned: bool, rule: str, row: int}` (`row` 1 to 27, section 2.1) |
 | `SEQS` | `{name, sheet, steps, reset: int?, rule: str}` (section 2.2) |
-| `PRODUCERS` | `{id, dir, klass: 'bit', host: 'node'|'chromium'|'native'|'blind', engineKey, hasReset: bool, refusalBy: 'why'|'nonfinite'|'record'}` (section 2.3) |
+| `PRODUCERS` | `{id, dir, klass: 'bit', host: 'node'\|'chromium'\|'native'\|'blind', engineKey, hasReset: bool, refusalBy: 'why'\|'nonfinite'\|'record'}` (section 2.3) |
 | `EQ_ORDER` | `{1: [ids], 2: [ids], 3: [ids]}` for Node and `EQ_ORDER_PAGE` the same for the page (section 2.3) |
-| `ENGINE_KEYS` | `{key, file, where: 'repo'|'scratch'|'blind', sha256: hex?, bytes: int?}` (section 2.4; `sha256` null when taken at the build) |
-| `ARMS` | `{id, adapter, host, regimes: [str], klass: 'bit'|'tol'}` (section 2.5) |
-| `CELLS` | `{name, group, part, rule: int|'G10', a: {arm, core, regime}, b: {arm, core, regime}?, sealed: bool, kind: 'cell'|'gate'|'cold'}` (section 2.6; `b` null for GATE cells) |
-| `GROUPS` | `{name, rule: int|'G10', host, cells: [names], sealed: bool}`; `sealed` true for KS and COLD |
-| `PARTS` | `{name, sessions: [int]|'once'|'final', process: 'shell'|'node'|'browser'|'browser-per-trial', cells: [names], gates: [str], deps: [{part?, gate?, scope: 'session'|'s1'}]}` in run order (section 2.6) |
+| `ENGINE_KEYS` | `{key, file, where: 'repo'\|'scratch'\|'blind', sha256: hex?, bytes: int?}` (section 2.4; `sha256` null when taken at the build) |
+| `ARMS` | `{id, adapter, host, regimes: [str], klass: 'bit'\|'tol'}` (section 2.5) |
+| `COLD_ARMS` | `{id, dir, files: [str]}` for K-S/C, R-W/C, KS, ORT and RT: `files` the arm's files of section 9.13, row (i) (section 2.4), `dir` the id with `/` written `_` |
+| `CELLS` | `{name, group, part, rule: int\|'G10', a: {arm, core, regime}, b: {arm, core, regime}?, sealed: bool, kind: 'cell'\|'gate'\|'cold'}` (section 2.6; `b` null for GATE cells) |
+| `GROUPS` | `{name, rule: int\|'G10', host, cells: [names], sealed: bool}`; `sealed` true for KS and COLD |
+| `PARTS` | `{name, sessions: [int]\|'once'\|'final', process: 'shell'\|'node'\|'browser'\|'browser-per-trial', cells: [names], gates: [str], deps: [{part?, gate?, scope: 'session'\|'s1'}]}` in run order (section 2.6) |
 | `GATE_CORES_G7` | the ten core names of G7 |
 | `GRAPH_CORES`, `DENSE_CORES` | the seven graph cores and the four dense cores |
 | `SHEET_MAP` | `{<instrument name>: <sheet name>}` for cores and sequences |
@@ -302,7 +320,11 @@ Functions: `layout(q: int, atoms: int) -> [{k, name, block, rows, cols, offset, 
 root, from `git rev-parse --show-toplevel`); `rel(p: str) -> str` (`$S/...` or a repository-relative path; throws on any
 other absolute path); `eqFile(session, producerDir, core, seq, ext) -> str`; `g8File(session, arm, core, graph, name)
 -> str`; `timingFile(session, part, attempt, kind: 'raw'|'side', sealed: bool) -> str`; `partFile(out, part, attempt,
-who: 'program'|'run') -> str`; `gateFile(out, gate, part?, when?) -> str`.
+who: 'program'|'run') -> str`; `gateFile(out, gate, part?, when?) -> str`; `at(runDir: str) -> {root(),
+sealed(), eqFile(producerDir, core, seq, ext), g8File(arm, core, graph, name), timingFile(part, attempt, kind,
+sealed)}`, the same path functions over another root, `root()` being `runDir` itself. The session forms are
+`at(run(session))`'s, and a program builds every path under `$RUN` from `at(opts.runDir)`: a path for which `at`
+names no function is `join(at(runDir).root(), ...)`.
 
 A page imports, of the shared files, only `lib/sha.mjs`, `lib/names.mjs` and `timing/core.mjs`.
 
@@ -310,18 +332,44 @@ A page imports, of the shared files, only `lib/sha.mjs`, `lib/names.mjs` and `ti
 commit: str?, coresListed: bool, reason: str}`; `timedRecord() -> bool` (true only when open; producers write `seconds`
 only then, section 3.3). `spec` in section 12.
 
-**`lib/gate.mjs`** (E): `gate({name: str, session: int, part: str?, when: str?, out: str}) -> g` with `g.row(id: str, ok:
-bool, what: str) -> void` (prints `G<n> row:` or `G<n> RED row:` and keeps the row); `g.sector(plant: str, what: str,
-count: int) -> void`; `g.plant(plant: str, convicted: bool, extra?: object) -> void`; `g.entry(obj) -> void` (G8's
-per-(arm, core, graph) entries, kept under `entries`); `g.set(key: str, value) -> void` (extra top-level keys, such as
-G0's `commit`); `g.error(e: Error) -> never` (writes the JSON with `error`, exit 2); `g.finish() -> never` (writes the
-JSON of section 9.0, prints the last line, exits 0 or 1). `g.quiet(true)` makes `row` keep but not print (G9 and G10b
-over sealed lines print only the counts `finish` adds).
+**`lib/gate.mjs`** (E): `gate({name: str, session: int, part: str?, when: str?, out: str, sealed: bool = false, runDir:
+str?, errorFile: str?}) -> g` (`sealed`, `runDir` and `errorFile` for a gate over sealed lines: section 8, "Errors";
+the gate's program passes as `errorFile` the absolute path that paragraph names for the run, built from
+`at(runDir).root()`) with `g.row(id: str, ok: bool,
+what: str) -> void` (prints `G<n> row:` or `G<n> RED row:` and keeps the row); `g.sector(plant: str, what: str,
+count: int) -> void`; `g.plant(plant: str, convicted: bool | null, extra?: object) -> void` (`null`: a plant not read, allowed
+only in a gate that makes a `g.fault` call, which `finish` checks; section 9.13); `g.plantRow(plant: str, id: str,
+ok: bool, what: str) -> void` (a row of a plant's own run: prints `G<n> plant <P> <id>: <what>: green` or `...: red`
+whatever `quiet` is, keeps it under that plant's entry as `rows`, and never counts it in `red_rows`: it is the plant's
+evidence, not a row of the gate); `g.note(line: str) -> void` (prints the line as given whatever `quiet` is, keeps it
+under `notes`, decides nothing); `g.entry(obj) -> void` (G8's per-(arm, core, graph) entries, kept under `entries`);
+`g.set(key: str, value) -> void` (extra top-level keys, such as G0's `commit`); `g.fault(line: str) -> void` (prints
+`G<n> fault: <line>`, keeps the line under `faults` and sets `gate_fault: true`; G9 only, section 9.13); `g.error(e:
+Error) -> never` (writes the JSON with `error`, exit 2; with `sealed: true` the error's message and stack are written to
+`errorFile` and nowhere else, `.<j>` added before `.txt` when that file exists, `j` the first free number from 1, and
+the JSON's `error` and the printed line carry only `e.name` and `e.file`, the path of the file being read as `rel()`
+gives it, which a gate over sealed lines sets on every error its reading throws: section 8, "Errors"); `g.finish() -> never` (writes the JSON of section 9.0, prints
+the last line, exits 5 when a fault is set, else 0 or 1). `finish` reads the plants from the `g.plant` calls: a plant
+is unconvicted when its call gave `convicted: false`, and its sector is 0 when the last `g.sector` call for its label
+gave 0; a plant whose call gave `null` is not read, needs no sector and counts neither way; a plant with no
+`g.sector` call is kept with `sector: null`, and no sector rule reads it; a label given to
+`g.sector` or `g.plantRow` and to no `g.plant` call, or a `null` in a gate that makes no `g.fault` call, is an error of
+the gate (exit 2). A replacement keeps its plant's label (P7's C2 form, section 9.8; P9's replacement, section 9.13),
+and a sector line that no `g.sector` call takes (P10b's, which no rule convicts, section 9.14; P7b's four counts,
+section 9.8) is printed through `g.note`. `lib/gate.mjs` writes the JSON and, beside it, `<record>.out`, every line it
+printed, once, at `finish` or at `error`, never before; a gate prints only through it (but `gates/g8.mjs`, which as
+the program of parts F1 and F2 prints the part's lines of section 7.8 itself, section 3.7), and `run.sh` does not
+capture a gate's output. `g.quiet(true)` makes `row` keep but not print (G9 and G10b over sealed lines print, of their
+rows over sealed lines, only count lines, through `g.note`: G9's per cell, section 9.13; G10b's per sealed group,
+section 9.14). `plant` is the label printed: a gate whose plant runs on
+several arms passes the arm with it (`'P9 K-S_C'`), and every call for that plant, `g.plantRow` among them, gives the
+same label.
 
 **`lib/plant.mjs`** (E): `copy({plant: str, session: int, files: [str] | 'tree', edits: [{file: str, find: str,
-replace: str}]}) -> Promise<str>` (the absolute copy root `$RUN/plants/<plant>/`; `files` are paths relative to
+replace: str}], root?: str}) -> Promise<str>` (the absolute copy root `<root>/plants/<plant>/`, `root` being
+`run(session)` unless given; `files` are paths relative to
 `engine/kernel/gw_infer1/`, or `'tree'` for the whole directory; throws, and the caller exits 2, when a `find` matches no
-place or more than one); `copyFile({plant, session, src: str, name: str}) -> Promise<str>` (a data file such as a core,
+place or more than one); `copyFile({plant, session, src: str, name: str, root?: str}) -> Promise<str>` (a data file such as a core,
 returned path); `flipBit(path: str, byte: int, bit: int) -> Promise<void>`.
 
 **`lib/tie.mjs`** (D1, Node only: `digest_ok` is decided in Node): `expected({session: int, core, seq, variant: 'pass'|'P2-doubled'|'P14'|'P10b',
@@ -345,8 +393,8 @@ whether a digest voided it is known only as the group's count. `readCount` is th
 sealed group of the rule, `open - void`; a rule has "no cell read" exactly when `readCount` is 0. `gates/g10.mjs b`
 calls it with `withSealedCounts: false` to learn which sealed cells are open to a read, then writes the counts.
 
-**`timing/seal.mjs`**: `openLines({session: int, part: str, attempt: int}) -> {write(raw: object, side: object) ->
-void, close() -> Promise<void>}`. `raw` and `side` are plain objects (section 3.6), serialised by the writer as one JSON
+**`timing/seal.mjs`**: `openLines({session: int, part: str, attempt: int, runDir: str, out: str}) -> {write(raw:
+object, side: object) -> void, close() -> Promise<void>}`. `raw` and `side` are plain objects (section 3.6), serialised by the writer as one JSON
 line each; the writer routes by `cell(raw.cell).sealed`: a sealed cell's lines go to `$RUN/sealed/timing/`; an unsealed
 cell's raw line goes to `$R/timing/` and its side line to `$R/timing/` with the fields section 8 strips in parts B and H,
 the whole side line also to `$RUN/sealed/timing/`.
@@ -476,14 +524,20 @@ therefore keeps its page logs, its start and end times and KS's first-run time u
 
 ### 3.7 Gate output
 
-`$R/gates/<gate>[.<part>][.<when>].json` (section 9.0) and the gate's standard output saved as `.out` beside it. No gate
-output of parts F1, B and H holds a clock reading or a duration.
+`$R/gates/<gate>[.<part>][.<when>].json` (section 9.0) and beside it `.out`, every line the gate printed, which
+`lib/gate.mjs` writes (section 2.7). No gate output of parts F1, B and H, wherever in the committed record
+it is written (`$R/gates/`, `$R/g8/` or elsewhere), holds a clock reading or a duration, but one: G9's P9 second-load
+lines in `$R/timing/beside.jsonl` (stake §8, G9: "printed beside, deciding nothing"; section 9.13). The unsealed
+cells' raw lines of parts B and H, which hold their passes' `ms`, are no gate's output (section 3.6), and neither are
+the first-run lines of ORT (F1) and RT (F2) that `gates/g8.mjs` prints as the program of parts F1 and F2 and writes to
+the part record (section 7.8): it prints them itself, not through `lib/gate.mjs`, and no gate's record or `.out` holds
+them.
 
 ### 3.8 The committed lists — `provenance.mjs`, under `conformance/omega/gw_infer1_runs/lists/`
 
 | file | written by | committed | content |
 |---|---|---|---|
-| `cores.sha256` | `provenance.mjs --cores` | alone, after the freeze, before any engine reads a core outside the four pinned (stake §4) | `$S/data/cores.sha256` copied |
+| `cores.sha256` | `provenance.mjs --cores` | alone, after the freeze, before any engine reads a core outside the four pinned (stake §4); the session lead commits it by its path and reads no line of it before G3 has run (Amendment 1, item 6, point 4) | `$S/data/cores.sha256` copied |
 | `cores.tsv` | same | same commit | `name sheet family q atoms floats bytes sha256` and the ZEROS counts |
 | `build.tsv` | `provenance.mjs --build` | after the build, before session 1 | `kind key file bytes sha256 note`; `kind` in `engine glue binary graph dense blind`; `file` relative to `$S` or the repository |
 | `tools.tsv` | same | same | `tool version command`: node, chromium (from `browser.version()`), rustc `+1.95.0`, cargo, wasm-tools, wasm-bindgen, wasm-opt, npm `binaryen`, onnxruntime-web, onnxruntime-node, playwright, tar |
@@ -607,8 +661,10 @@ in that order. Record (section 3.3, `refused` null, `why` null) plus
 `"processes": [{"argv": [...relative...], "steps": <n>, "stderr": "<trace's line>"}]` and
 `"split": {"reset_step": 173, "tail_sha256": "<hex>", "tail_equals_seq_from_reset": true}` (G5's R-N rows). The time
 `trace` prints on standard error is kept in `processes[].stderr` (R-N's time, reported beside, stake §3) only while the
-guard is open; while it is closed `rn.mjs` discards that line, writes `"stderr": null` and `"seconds": null`, and prints
-no time.
+guard is open. `rn.mjs` always takes `trace`'s standard error through a pipe, never inherited; while the guard is
+closed it drains that pipe and drops the line unread (no byte of it is decoded, kept or written), writes `"stderr":
+null` and `"seconds": null`, and prints no time. Before the instrument commit `trace` is started by `rn.mjs` only: the
+time reaches no reader and no file, so the instrument takes, prints and logs no time of it (Amendment 1, item 5).
 
 ### 5.3 `gwrun` (H-R), `engine/crates/holon-kernel-ref/examples/gwrun.rs`
 
@@ -654,9 +710,18 @@ taskset -c 0,1 nice -n 19 node page/server.mjs --root engine/kernel/gw_infer1 --
      --store <dir> --log <fetch.jsonl> --putlog <put.jsonl> [--port 0]
 ```
 
-`--store` is always `$RUN` (the session's run directory), so a PUT path names the file where every reader looks for it
-(section 6.4). `--log` and `--putlog` are `$RUN/page/<part>.a<k>.fetch.jsonl` and `.put.jsonl`, except in parts F1, B
-and H, where they are `$RUN/sealed/page/<part>.a<k>.fetch.jsonl` and `.put.jsonl`: the fetch log's `t_ms` and the
+For a part's server `--store` is always `$RUN` (the session's run directory), so a PUT path names the file where
+every reader looks for it (section 6.4). `--log` and `--putlog` are `$RUN/page/<part>.a<k>.fetch.jsonl` and
+`.put.jsonl`, except in parts F1, B and H, where they are `$RUN/sealed/page/<part>.a<k>.fetch.jsonl` and `.put.jsonl`.
+The servers of G9's plant runs, which `g9.mjs` starts in part H, take a store and logs of their own, named by the
+attempt `a<k>` of part H (section 9.13: `--store $RUN/plants/<plant dir>/store.a<k>`, logs under
+`$RUN/sealed/plants/<plant dir>/`). So do P6's server in part E (`--store $RUN/plants/P6/store.a<k>`, logs
+`$RUN/page/E.a<k>.P6.{fetch,put}.jsonl`), so that its equality run writes over no staked file and no line of the put
+log G6's rows read, and P10c's in part GC (`--store $RUN/plants/P10c/store.a<k>`, logs
+`$RUN/page/GC.a<k>.P10c.{fetch,put}.jsonl`). A server appends to
+its logs. Part H's logs are written by the one server `timing/cold.mjs` starts for the attempt, and each plant run's
+by a server of its own, so that in every log G9 reads `n` counts one server's requests; no reader of another part's
+logs orders lines across servers. In the sealed parts the fetch log's `t_ms` and the
 `/steal` requests that bracket every pass and trial hold the sealed times to within the overhead, and in F1 the gaps
 between a KS run's fetch and its PUT hold KS's window time (stake §7, "The seal", point 1). A program that needs a
 fact from a sealed log (G6 does not: it reads part E's; G9 reads part H's; G1 reads the digests of the files F1
@@ -670,15 +735,23 @@ First line on standard output: `{"port": <n>}`. Routes:
 | `GET /page/*`, `/arms/*`, `/lib/*`, `/timing/core.mjs`, `/kernel_host.mjs` | the instrument's **U** files from `--root`; any other path under the root is 404 |
 | `GET /f/<key>` | the file `routes.json` maps `<key>` to (section 2.4's keys; e.g. `/f/gw.wasm`, `/f/core/S32Z`, `/f/graph/S32.batch`, `/f/dense/S32Z`, `/f/ort/ort-wasm-simd-threaded.mjs`) |
 | `GET /steal` | `{"steal": <field 8 of /proc/stat's cpu line, integer>, "proc_stat_line": "<the line>"}` |
+| `GET /mark?k=<trial key>&at=open\|close` | `204`, no body; the mark's log line is written before the `204` is sent. Sent by the driver from Node, never by a page: `open` before a cold trial's browser is launched or its page or context opened, `close` after that page, context or browser has closed. `<trial key>` is unique to a trial in the log (section 9.13 gives its form for every kind of trial). G9 counts a fetch to a trial by its place between the trial's two marks |
 | `PUT /put?path=<relative path>` | writes the body to `--store/<path>` (refuses `..` and absolute paths); answers `{"sha256", "bytes"}` |
 
 Every response carries `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Embedder-Policy: require-corp`,
 `Cross-Origin-Resource-Policy: same-origin`, `Cache-Control: no-store`, and the content type by extension
 (`application/wasm`, `text/javascript` for `.js` and `.mjs`, `text/html`, `application/json`, else
-`application/octet-stream`). The query string is ignored when resolving a path.
+`application/octet-stream`). The query string is ignored when resolving a path. No response carries `ETag` or
+`Last-Modified`, and a `GET /f/<key>` is answered whole with status 200, never with 304 or 206: a browser that holds
+no stored copy fetches the file whole, and one that holds a fresh stored copy sends no request.
 
-Fetch log, one JSON line per request: `{"n", "t_ms", "method", "path", "query", "trial", "inst", "status", "bytes"}`
-(`trial` and `inst` from the query's `t=` and `i=`; `t_ms` is the server's `performance.now()`). Put log, one line per
+Fetch log, one JSON line per request:
+`{"n", "t_ms", "method", "path", "query", "trial", "inst", "mark", "status", "bytes"}` (`n` counts the requests from
+0 in the order they arrive and is assigned at arrival; `trial` and `inst` from the query's `t=` and `i=`; `mark` is
+`{"k", "at"}` on a `/mark` line and null on every other; `t_ms` is the server's `performance.now()` at arrival). A
+line is written when its response ends or its connection closes (`status` is then the status sent, null when none
+was, and `bytes` the body bytes sent), a `/mark` line before its `204` is sent; so the file's order can differ from
+the order of `n`, and every reader sorts by `n`. Put log, one line per
 PUT: `{"n", "path", "bytes", "page_sha256", "host_sha256"}`; `page_sha256` is the request header `X-Page-SHA256`,
 `host_sha256` the server's digest of the bytes it received, taken before it writes them.
 
@@ -691,14 +764,20 @@ line that hands a buffer to the PUT after the page has taken its digest (section
 ```js
 export async function startServer({routes, store, log, putlog, serverFile = 'page/server.mjs'}) -> {url, port, stop()}
 export async function launch({mode = 'persistent' | 'contexts', profileDir, cacheDisabled = true, cpus = '2,3'})
-       -> sess = {browser|context, page, cdp, profileDir}
+       -> sess = {mode, browser, context, page, cdp, profileDir}
+export async function newPage(sess, {cacheDisabled = true} = {}) -> tab = {page, cdp}             // mode 'persistent' only: one more page of sess's context (plant P9)
+export async function closePage(tab) -> void                                                     // closes that page only; the context and the browser stay open
+export async function newTrialContext(sess, {cacheDisabled = true} = {}) -> tab = {context, page, cdp}   // mode 'contexts' only: a new context of sess's browser with one page (plant P9b)
+export async function closeContext(tab) -> void                                                  // closes that context only; the browser stays open
+export async function open(target, url) -> void                    // target: sess or a tab; page.goto(url), then waits until window.GW is there
 export async function tree(sess) -> [{pid, start, comm, type: 'browser'|'renderer'|'gpu'|'utility'|'zygote'|'other', allowed}]
 export async function place(sess, cpus = '2,3') -> {ok, rows}     // taskset -a -p -c 2,3 <pid> for every pid of the tree
 export async function check(sess, cpus = '2,3') -> {ok, rows}     // reads Cpus_allowed_list of every pid; re-places any off 2,3 and reports it
 export async function rendererProcessor(sess) -> {pid, start, processor}   // field 39 of /proc/<pid>/stat
-export async function keys(sess) -> {browser: [pid, start], renderers: [[pid, start], ...]}
-export async function call(sess, cmd) -> result                    // page.evaluate((c) => window.GW.run(c), cmd)
-export async function close(sess)                                  // closes and deletes profileDir ("${dir:?}")
+export async function keys(sess) -> {browser: [pid, start], renderers: [[pid, start], ...]}   // the whole tree at the call
+export async function call(target, cmd) -> result                  // target: sess or a tab; page.evaluate((c) => window.GW.run(c), cmd)
+export async function close(sess)                                  // closes the context and the browser; deletes profileDir where there is one ("${dir:?}")
+export async function mark(url, k, at) -> void                      // Node's own GET <url>/mark?k=<k>&at=open|close; throws unless the answer is 204
 export function routesFor(names, lists, extra = {}) -> routes.json object
 export async function writeRegime(out) -> void                      // the CLI mode below
 ```
@@ -716,11 +795,22 @@ and `pid_max`. `run.sh` runs it in `pre`, before G11.
 - The tree is every descendant of the driver's own process whose command is the browser's; `type` from the command
   line's `--type=` (none: `browser`). A process key is `[pid, start]`, `start` = field 22 of `/proc/<pid>/stat`.
 - `mode: 'persistent'`: `chromium.launchPersistentContext(profileDir, {headless: true})` on a new empty directory
-  `$RUN/profiles/<id>`, one page. `mode: 'contexts'`: `chromium.launch()`, one context per call of `newTrialContext()`
-  (plant P9b only).
-- `cacheDisabled`: a CDP session on the page, `Network.enable`, then `Network.setCacheDisabled({cacheDisabled: true})`,
-  before the first navigation.
+  `$RUN/profiles/<id>`; `sess.page` is its one page, and `newPage` opens one more page of the same context (plant P9
+  only). `mode: 'contexts'`: `chromium.launch()`; `sess.context`, `sess.page`, `sess.cdp` and `sess.profileDir` are
+  null, and each `newTrialContext` makes a context with one page (plant P9b only).
+- `cacheDisabled: true`: a CDP session on the page (the page of `launch`, of `newPage` or of `newTrialContext`),
+  `Network.enable`, then `Network.setCacheDisabled({cacheDisabled: true})`, before that page's first navigation.
+  `cacheDisabled: false`: no CDP call touches that page's cache.
+- `launch`, `newPage` and `newTrialContext` navigate nowhere: the caller then calls `open` with the URL of section
+  6.3, and sends commands with `call` once `open` has returned.
+- `keys(sess)` reads the whole tree at the call: the browser's key and every renderer's. A caller takes a trial's keys
+  while the trial's page is open.
 - `place` runs once after launch; `check` runs at every block start (timed parts) and every trial start (part H).
+- `mark` is sent from the driver's own process, never through the browser, and each call is awaited: `open` before
+  `launch` (a trial of part H, one browser a trial), before `newPage` (P9, two pages of one context) or before
+  `newTrialContext` (P9b, two contexts of one browser); `close` after `close(sess)`, `closePage(tab)` or
+  `closeContext(tab)`. The server's log then holds a trial's fetches between its two marks, whatever their URLs
+  (section 9.13, which gives the call sequence of each plant run). The marks are outside every timed window.
 - The driver never launches with arguments beyond Playwright's defaults.
 - Playwright is the machine's own install, loaded from an ES module by `createRequire(import.meta.url)('playwright')`
   with `NODE_PATH` holding the global modules directory (`run.sh` exports `NODE_PATH=${NODE_PATH:-/usr/local/lib/
@@ -853,7 +943,9 @@ files, every glue import, `create`, and `first(0x41)` with the copy of its 1,024
 browser launch, the page's own load and the import of every arm's adapter module (all five: `arms/kernel.mjs` with
 `kernel_host.mjs`, `arms/rw.mjs`, `arms/ks.mjs`, `arms/ort.mjs`, `arms/rt.mjs`, in that order, whatever the trial's
 arm) are before `t0`, so the part outside the window is the same bytes for every arm. `cold.mjs` sends the trial's
-`cold` command only after the page reports the five adapters loaded.
+`cold` command only after the page reports the five adapters loaded. It sends the trial's `open` mark before it
+launches the trial's browser and the `close` mark after that browser has closed (sections 6.2 and 9.13); the probe
+trials are marked the same way.
 
 ### 7.5 What a part writes
 
@@ -901,9 +993,9 @@ standard output or in any log it keeps outside `sealed/`.
 | pass | `digest_ok` is true when |
 |---|---|
 | bit-class `pass` (K-S, R-W, K-S/C, R-W/C) | `written == norm_steps` and `sha256(out) == norm_sha256` of `E` |
-| `P2-doubled` | 512 steps and the sha256 of `E || E` |
-| `P14` | 358 steps and the sha256 of `E || E[steps 0 .. 101]` |
-| `P10b` | 264 steps and the sha256 of `E || E[steps 0 .. 7]` |
+| `P2-doubled` | 512 steps and the sha256 of `E \|\| E` |
+| `P14` | 358 steps and the sha256 of `E \|\| E[steps 0 .. 101]` |
+| `P10b` | 264 steps and the sha256 of `E \|\| E[steps 0 .. 7]` |
 | KS `window`, ORT and RT `score`/`step` | that arm's TRUE logits for that core, graph and sequence from G8 of this session (`$RUN/g8/<ARM>/<CORE>/<graph>/tie.json`): when its twice-run distance `t1` is 0, the sha256 equals the TRUE sha256; otherwise 256 steps and `d(pass, TRUE1) <= t1` (the distance written to `tie_distance`) |
 | cold K-S/C, R-W/C | sha256 of the 1,024 bytes equals the sha256 of the first 1,024 bytes of `E(S32Z, T2)` |
 | cold KS, ORT, RT | within that arm's one-byte twice-run distance of its one-byte TRUE run (`$RUN/g8/<ARM>/S32Z/onebyte.json`); at distance 0, equal sha256 |
@@ -940,7 +1032,8 @@ Before phase R each part computes its estimate:
   most (9 tries of (a) and (b), (c), (d), the ladder, two TRUE runs, both sequences); in F1 KS's first-run time is
   taken in the page and written only to `$RUN/sealed/hour/F1.json`;
 - H: one probe trial per arm before the reads (whole wall time, launch to close; its times are not raw lines; K-S/C,
-  KS and R-W/C probe times go only to `sealed/hour/H.json`), times 72 trials per cell plus 8 plant trials.
+  KS and R-W/C probe times go only to `sealed/hour/H.json`), times 72 trials per cell plus 12 plant trials (P9: two
+  runs of two trials on each of two arms; P9b: two trials on each of two arms).
 
 Before the bound's line, every part prints its arms' measured pass times (stake §7, "Sessions and parts"), except the
 sealed arms' times: a warm part prints one line per unsealed instance, `warm-up: <cell> <inst> median <ms> ms` (the
@@ -961,8 +1054,12 @@ unread with the reason "stopped by the hour bound"; `run.sh` returns to the rese
 
 ORT with `threads: 2` on the isolated page, batch graph on S32, 12 passes on T2 and T5; onnxruntime-node 1.31.1
 (`node/ortnode.mjs`, `--core S32 --graph batch --seq T2|T5 --passes 12`) in a Node child under `taskset -c 2,3`. Lines
-go to `$R/timing/beside.jsonl` (`{"session", "what", "arm", "core", "seq", "threads", "pass", "ms", "distance_from_TRUE"}`),
-never to a raw file a comparer reads.
+go to `$R/timing/beside.jsonl` (`{"session", "part", "attempt", "what", "arm", "core", "seq", "threads", "pass",
+"ms", "distance_from_TRUE", "run"}`; `run` is null except on G9's `what: "P9 second load"` lines, where it is `worded`
+or `replacement`, section 9.13), never to a raw file a comparer reads. `gates/g9.mjs` (part H) and
+`timing/beside.mjs` (part C1) both append to the file and never truncate it; `part` and `attempt` tell a restarted
+attempt's lines apart, and a reader takes, of each part, the lines of the attempt whose `.run.json` reads `status:
+"complete"`.
 
 ## 8. The seal
 
@@ -971,7 +1068,8 @@ never to a raw file a comparer reads.
 (warm-up medians, hour estimates, settling ratios, either comparer's output for groups KS and COLD) is written only
 under `$RUN/sealed/` and to nothing else. So is every absolute clock of parts F1, B and H (section 3.6, section 7.5),
 since the gaps between unsealed readings hold the sealed times, and the page server's fetch and put logs of those
-three parts (section 6.1), and KS's first-run times in F1 (section 7.8).
+three parts (section 6.1), the logs of G9's plant servers in part H among them (section 9.13), KS's first-run
+times in F1 (section 7.8), and the text of every error of a program that touches a sealed line ("Errors", below).
 
 | path | written by |
 |---|---|
@@ -979,12 +1077,18 @@ three parts (section 6.1), and KS's first-run times in F1 (section 7.8).
 | `$RUN/sealed/hour/<part>.json` | the same programs, and `gates/g8.mjs` (F1: KS's first-run times and the part's estimate) |
 | `$RUN/sealed/page/<part>.a<k>.{fetch,put}.jsonl` | `page/server.mjs`, started by `gates/g8.mjs` (F1), `timing/page.mjs` (B) and `timing/cold.mjs` (H) with these log paths |
 | `$RUN/sealed/run/<part>.a<k>.json` | `run.sh`: `start_iso` and `end_iso` of parts F1, B and H |
+| `$RUN/sealed/plants/<plant dir>/<arm dir>.a<k>.{fetch,put}.jsonl` | the plant servers `gates/g9.mjs` starts in attempt `a<k>` of part H (section 9.13) |
+| `$RUN/sealed/g9/rows.a<k>.json`, `plant_keys.a<k>.json` | `gates/g9.mjs`: the part's per-trial rows (a reread first moves those it replaces to `rows.a<k>.fault.<j>.json`); every plant trial's process keys |
+| `$RUN/sealed/errors/<program>.<part>.a<k>.txt` | every program of the second table below that meets an error ("Errors", below) |
+| `$RUN/sealed/run/<part>.a<k>.<program>.stderr` | `run.sh`: the standard error of every program it starts in parts F1, B and H, and of `g10.mjs b` in `final` (under session 3's `sealed/final/run/`) |
 | `$RUN/sealed/cmp/<group>.{inst,blind}.json`, `$RUN/sealed/g10b/` | `gates/g10.mjs` (in `final`, under session 3's `sealed/final/`) |
 
 `timing/seal.mjs`:
 
 ```js
-export function openLines({session, part, attempt}) -> {write(raw, side), close()}   // section 2.7; routes by cell(name).sealed
+export function openLines({session, part, attempt, runDir, out}) -> {write(raw, side), close()}   // section 2.7; routes by cell(name).sealed
+export async function pack({session, runDir, out, tag = null, tar = null}) -> {sha256, bytes}   // tar: $S/runs/seal-s<n>[-<tag>].tar unless given
+export async function bank({session, date, tag = null, tar = null}) -> {ref, commit}
 ```
 ```
 node timing/seal.mjs pack --session <n> --out <$R>     # prints exactly one line: "<sha256>  <bytes>"
@@ -999,11 +1103,31 @@ of stake §7 without touching a branch, the index or a working tree:
 blob=$(git hash-object -w "$S/runs/seal-s<n>.tar")
 tree=$(printf '100644 blob %s\tseal-s<n>.tar\n' "$blob" | git mktree)
 commit=$(git commit-tree "$tree" -m "GW-INFER-1 seal, session <n>")
-git update-ref refs/bank/<date>/kernel.gw.infer1/seal-s<n> "$commit"
+git update-ref refs/bank/<date>/kernel.gw.infer1/seal-s<n> "$commit" ""
 ```
 
-`run.sh` calls `pack` at the end of sessions 1 and 2 and at the end of `final` for session 3; the session lead runs
-`bank`. Nothing from a pack enters a committed file, a log or a message before the research lead's word.
+The empty old value makes git refuse when the ref exists, and `bank` then exits 2; a tagged pack's ref and the logits
+ref (section 11) are written the same way.
+
+`run.sh` calls `pack` at the end of sessions 1 and 2, and `run.sh --final` calls it for session 3 at the end of
+`final` with `out` set to `conformance/omega/gw_infer1_runs/s3`; the session lead runs `bank`. Nothing from a pack
+enters a committed file, a log or a message before the research lead's word. `pack` and `bank` take an optional
+`--tag <word>`: the pack is then `seal-s<n>-<tag>.tar`, its record `$R/seal.<tag>.json` and its ref `seal-s<n>-<tag>`.
+Tags are used for rereads only: after the `j`-th reread of G9 on a session's stored logs (section 9.1), `--tag g9`
+(`j = 1`) or `--tag g9.<j>` (`j >= 2`) makes a further pack of the session over the whole `sealed/` folder as it then
+stands, its record `$R/seal.g9[.<j>].json` and its ref `seal-s<n>-g9[.<j>]`; `pack` refuses (exit 2) to write over a
+pack or a record that exists. The session lead gives `bank` the date of the session (stake §7: "date of the
+session"), for a tagged pack as for the first. `bank` refuses (exit 2) to write a ref that exists.
+`score_sealed.mjs` reads the pack of a session's last reread, when it has one, in place of its first (section 10.4).
+
+**A void session's seal** (section 9.1). Its packs keep their names and move from `$S/runs/` to `$S/runs/void/<k>/`,
+beside its run directory; a void session that has no pack (session 3, whose pack is `final`'s) is first packed by
+`pack` with `out` its record directory, before the move. Its record moves to `void/<k>/s<n>/` with its `seal.json`
+and every `seal.g9[.<j>].json` unchanged, and they name its packs by their kept names. Every ref the session lead
+banked for it (`seal-s<n>`, every `seal-s<n>-g9[.<j>]`, `logits-s<n>`) moves under `refs/bank/<date>/kernel.gw.infer1/void<k>/` with its name
+and date kept (`git update-ref <new> <commit>`, then `git update-ref -d <old>`), and a pack of it that has no ref is
+banked before its file moves, its ref then moved the same way. The rerun's packs and refs then take the plain names. No record that
+`score_sealed.mjs` reads holds a void pack's sha256 (section 10.4).
 
 **Every program that touches a sealed line, and what it prints:**
 
@@ -1012,14 +1136,29 @@ git update-ref refs/bank/<date>/kernel.gw.infer1/seal-s<n> "$commit"
 | `gates/g8.mjs` (part F1) | takes KS's first-run times; its page logs hold KS's run gaps | G8's rows (distances, digests, counts; no time of KS); ORT's first-run lines; the hour verdict only |
 | `timing/page.mjs` (part B) | writes KS lines | per sealed cell: `written`, the count of lines; over the part's sealed lines `digest tie (sealed lines): EXACT` or the count of lines whose `digest_ok` is false; the hour verdict only |
 | `timing/cold.mjs` (part H) | writes COLDSTART/KS and /RW lines, every trial's process keys (under `sealed/` only) | per cell the count of trials done; over the part's sealed lines `digest tie (sealed lines): EXACT` or the count; per part `keys distinct: EXACT` or the count of trials whose keys repeat; the hour verdict only |
-| `gates/g9.mjs` | reads the sealed fetch log and every trial's keys under `sealed/` | per cell and plant: `fetch once: EXACT` or the count of trials that differ, `keys distinct: EXACT` or the count; never a key, a `t_ms` or a time |
+| `gates/g9.mjs` | reads part H's sealed fetch log and every trial's keys under `sealed/`; starts the plant servers, whose logs lie under `sealed/plants/`, and writes the plant trials' keys under `sealed/g9/` | per cell: `fetch once: EXACT` or the count of trials that differ, `keys distinct: EXACT` or the count, `other files: EXACT` or the count; per plant run and arm: the sector (counts of files, fetches and missing fetches) and each trial's two rows, `red` or `green`; the fault lines of section 9.13; per cell `not read: <count>` when a trial of it has no row read; never a process key, a `t_ms` or a time, and of an error its class and file only |
 | `gates/g10.mjs` (G10b) | reads sealed raw and side lines; runs both comparers on groups KS and COLD with `--out` under `sealed/` | per sealed group: `EXACT` or the count of differing rows (the digest ties; the two comparers' outputs), and two counts, the sealed cells open to a read and those of them void in some session; the same counts in `final/g10b.sealed.json` (committed); which cell is void stays under `sealed/` |
-| `cmp.mjs timing`, the blind `cmp.mjs timing` | run by `g10.mjs` on sealed files | their output only to the file under `sealed/`; their standard output captured to a file under `sealed/` |
+| `cmp.mjs timing`, the blind `cmp.mjs timing` | run by `g10.mjs` on sealed files | their output only to the file under `sealed/`; their standard output and standard error captured to files under `sealed/` ("Errors", below) |
 | `lib/readcells.mjs` | reads `final/g10b.sealed.json` only (two counts a sealed group) | nothing |
 | `timing/seal.mjs pack` | the folder | the pack's sha256 and byte count |
 | `score.mjs` | never opens `sealed/` | for rule 4 and rule 7 "read and sealed" or the NOT-READ answer with its reason (section 10.4) |
 | `score_sealed.mjs` | the packs | everything, on the research lead's word only |
-| `run.sh` | writes `start_iso`, `end_iso` of parts F1, B and H under `sealed/run/` | the hour verdict of parts F1, B and H; no clock and no duration of those parts |
+| `run.sh` | writes `start_iso`, `end_iso` of parts F1, B and H under `sealed/run/`, and there the standard error of every program it starts in those parts and of `g10.mjs b` | the hour verdict of parts F1, B and H and each such program's exit code; no clock and no duration of those parts |
+
+**Errors.** A program of this table, but the two comparers, that meets an error writes its message and stack only
+to `$RUN/sealed/errors/<program>.<part>.a<k>.txt` (`<program>` the file's name without `.mjs`, as `g9` or `cold`;
+`--stored` adds `.stored` before `.txt`; in `final`, `sealed/final/errors/<program>.txt` under session 3's run
+directory; when that file exists, `.<j>` is added before `.txt`, `j` the first free number from 1), and prints of it,
+and writes of it into any file outside `sealed/`, only its class and the path of the file it was reading as `rel()`
+gives it (section 2.7): a parse error quotes the start of the line it failed on, and a sealed line holds a time (a
+fetch log's `t_ms`, a raw line's `ms`). Its gates, G8 in part F1, G9 and G10b, pass `sealed: true`, `runDir` and that
+path as `errorFile` to `lib/gate.mjs` (section 2.7). The two comparers are not changed for it: `g10.mjs b` starts each
+as a child process with its standard output and its standard error written to files under session 3's
+`sealed/final/cmp/`, prints of a comparer that fails only its exit code, and takes that exit as an error of its own,
+written as above with the comparer's name as its class and, as its file, the file under `sealed/final/cmp/` that
+holds that comparer's standard error, as `rel()` gives it. `run.sh` sends the standard error of every program it starts in parts
+F1, B and H, and of `g10.mjs b` in `final`, under `sealed/run/` (the paths table above), and prints of such a program
+only its exit code.
 
 ## 9. Gates
 
@@ -1031,12 +1170,15 @@ and a last line `G<n>: GREEN` or `G<n>: RED (<k> red rows)`. It writes `$R/gates
 
 ```
 {"gate": "G5", "session": 1, "part": "E", "green": true, "error": null,
- "plants": [{"plant": "P5", "sector": {"what": "...", "count": 21248}, "convicted": true}],
- "rows": [{"id": "...", "ok": true, "what": "..."}], "red_rows": 0}
+ "plants": [{"plant": "P5", "sector": {"what": "...", "count": 21248}, "convicted": true, "rows": []}],
+ "rows": [{"id": "...", "ok": true, "what": "..."}], "red_rows": 0, "gate_fault": false, "faults": [], "notes": []}
 ```
 
-Exit 0 green, 1 red (any red row, any unconvicted plant, a plant whose sector count is 0 and has no replacement), 2 an
-error of its own. A plant is a change to a copy: `lib/plant.mjs copy({plant, files, edits: [{file, find, replace}]})`
+Exit 0 green, 1 red (any red row, any unconvicted plant, a plant whose sector count is 0 and has no replacement, the
+plants as `finish` reads them from the `g.plant` calls, section 2.7), 2 an error of its own, 5 a fault in the gate's own rows (`g.fault`; G9 only, section 9.13). With `gate_fault: true` the
+record's `green` decides nothing until the mend (section 9.1). A row of a plant's own run (`g.plantRow`) is printed
+as `G<n> plant <P> <id>: <what>: green` or `...: red` and kept under the plant's entry; it is the plant's evidence and
+no row of the gate. A line of `g.note` is printed as given, kept under `notes`, and decides nothing. A plant is a change to a copy: `lib/plant.mjs copy({plant, files, edits: [{file, find, replace}]})`
 copies `engine/kernel/gw_infer1/` (or the named file) to `$RUN/plants/<plant>/` and applies each edit; it exits 2 when a
 `find` text matches no place or more than one. Plant markers in committed files are comments only:
 `kernel_host.mjs`: `// PLANT-P5` (the `gw_reset` call before a reset step), `// PLANT-P12` (the loop bound);
@@ -1057,6 +1199,7 @@ GATE/Chromium). `A`, `B`, `H` (G9 inside), `C1`, `C2`, `D1`, `D2`. After session
 | G10a GATE/Node | part A does not run |
 | G10a GATE/Chromium | parts B, H, C1, C2, D1, D2 do not run |
 | G9 | nothing stops; rule 7 NOT-READ |
+| G9 gate fault (`g9.mjs` exit 5, section 9.13: a trial whose pair of marks is broken; a trial whose arm's files are fetched with another query between its marks, or with its own query outside them; a P9 run with `m >= 1` whose row (i) is green on both trials) | the gate's own instrument is at fault, and no verdict is changed by it. `run.sh` writes part H's `.run.json` with `status: "complete"` and `exit: 5`, runs the session's remaining parts, packs the session at the end of session 1 or 2 as any other, prints the fault lines last and exits 1. While a session's `gates/g9.json` holds `gate_fault: true` its `green` decides nothing, and `run.sh --session <m>` for a later session, `run.sh --final`, `score.mjs` and `score_sealed.mjs` refuse to start (exit 1), each reading the flag in `s1/` to `s3/` only, never in `void/`. The mend is an amendment committed alone with what had been seen (stake §18 item 4), its commit carrying `INSTRUMENT.sha256` rewritten by `provenance.mjs --instrument`, reported to the research lead. A mend that touches a timed-path file (section 1; `timing/cold.mjs` and `page/*` are such files) voids the sessions already taken (stake §18 item 4: such a change "voids the sessions already taken"), and they are run again. A broken pair of marks, or a fetch of one of the arm's files whose query does not agree with its place between the marks, is treated as lying in the stored log, whatever its cause, and no reread clears it: whatever file its mend touches, the sessions already taken are void and are run again, as for a mend of the timed path (the session's reading where the stake names no step: Amendment 1, item 1, point 6). A void session's committed directory `s<n>/` and its run directory `$RUN` are moved by the session lead, in a commit of their own after the mend's, to `void/<k>/s<n>/` and `$S/runs/void/<k>/s<n>/` (`k` the first free number from 1), its packs and bank refs as section 8 has them ("A void session's seal"); the same commit adds `void/<k>/void.json`, `{"sessions": [<n>, ...], "mend": "<the mend's commit>", "why": ["<each G9 fault line, or each timed-path file the mend touches>"]}`. The void sessions are then run again from `pre`, in their order from session 1. The other fault (`m >= 1` with row (i) green on both trials) lies in the gate's reading, not in the log: after a mend of it that touches no timed-path file (`gates/g9.mjs`, `lib/gate.mjs`) the session lead runs `gates/g9.mjs --stored` for the faulted session (section 11.1: it rereads the stored logs and keys, runs no plant and is no attempt of part H), then, for session 1 or 2, `timing/seal.mjs pack` and `bank` with the reread's tag (`--tag g9` at the session's first reread, `--tag g9.<j>` at its `j`-th, section 8); for session 3 the pack is `final`'s, made after the reread, and no tagged pack is made. Sessions run after a mend name its commit in `GW_INFER1_INSTRUMENT_COMMIT`; when the record then holds more than one instrument commit, `score.mjs` prints them and stops for the research lead's word (section 10.1) |
 | G10b | the answers say NOT-READ for the rules of that host |
 
 ### 9.2 G0 instrument — `gates/g0.mjs` (E)
@@ -1087,7 +1230,11 @@ nothing. Plant P11 (in `pre`): `gw.wasm` printed, one `(import "x" "y" (func))` 
 part): every `inputs` entry of every record the part wrote (producer records, the `load` and `cold` results stored in
 side files and part records) equal to the list's digest for its key. Plant P1 (in `pre`): a copy of `gw.wasm` with bit
 0 of byte 100 flipped, run as `node node/produce.mjs --arm K-S --wasm <copy> --cores S32 --seqs T1`; its record's
-module digest must be refused; sector "1 bit of the module". Serves every rule.
+module digest must be refused; sector "1 bit of the module". The row for `pingw` names its binary by the sha256 of
+its bytes as run and its source `engine/crates/holon-kernel-ref/examples/pingw.rs` by the sha256 it has at the
+instrument commit, and prints `pingw opens no core file and no sequence file` (Amendment 1, item 4): the binary's
+digest is held to `lists/build.tsv` as every engine's is, and the source's digest and the statement are printed in the
+row and decide nothing. Serves every rule.
 
 ### 9.5 G2 pins — `gates/g2.mjs` (A2)
 
@@ -1188,7 +1335,16 @@ C2 fallback, its count printed and the fallback chosen; both before any of the 2
 runs of B-JS: cores S16, S32P, GI_1_1, GI_7_61, GI_64_192, HOT, COLD, ZEROS, S32Z, V6Q16 on T1 and T7, each normalised
 and compared with K-S's normalised file (refusal steps, then bytes); (4) plant P7 (or the fallback) on S32/T1 against
 K-S's S32/T1 file: G7 FAILS when no logit differs; (5) plant P7b on COLD/T1: FAILS when no logit differs. A step (2)
-whose both counts are 0 makes G7 red without running (3) to (5). A recipe text that matches no place or
+whose both counts are 0 makes G7 red without running (3) to (5). Labels (section 2.7): P7 and its C2 fallback carry
+one label, `P7`. Step (2) calls `g.sector('P7', ...)` with C3's count and, when that is 0, again with C2's; step (4)
+calls `g.plant('P7', convicted)`; when both counts are 0, `g7.mjs` calls `g.plant('P7', false, {standing: 'none'})`, prints `G7 plant P7
+stands: none` and `G7 plant P7b: not run` through `g.note`, makes no call for P7b and runs none of steps (3) to (5)
+(section 14, item 40). P7b's label is `P7b`: step (1) prints the four counts, P7b's sector by the stake's "Nonzero in" ("section
+4's counts"), through `g.note` and makes no `g.sector` call for P7b: the head of stake §8 has a plant whose count is
+zero replaced and names no replacement of P7b, and the stake's misfit row M-EMPTY-SECTOR names what a zero count
+means, "a zero count is a surprise (section 11) and COLD is then reported as a core without travelling subnormal
+values"; so a zero count does not make G7 red by itself, and G7 FAILS on P7b when no logit differs, the stake's
+sentence (section 14, item 39); step (5) calls `g.plant('P7b', convicted)`. A recipe text that matches no place or
 more than one is an error (exit 2). On a differing run, `node gates/g7.mjs --exchange --core <c> --seq <s>` runs
 `eval.mjs --states <step>` and `node/produce.mjs --arm K-S --states <step>` at the first differing step and prints only
 `exchange: step <s>, state <w>`; the session lead logs each exchange in `$R/gates/g7.exchanges.jsonl` (`{round, core,
@@ -1240,7 +1396,9 @@ rules 1 to 8.
 Rows: every put-log line of part E, `page_sha256 == host_sha256`. Plant P6 (stake G6: "the page host changes one byte
 of one returned buffer in transit"): a copy of the instrument tree whose `page/host.js` flips byte 0 of the first
 buffer it PUTs, after its digest is taken and before the send (`// PLANT-P6`); the committed server serves that copy
-(`--root $RUN/plants/P6`) for one equality run of K-S/C on S32/T1; sector "1 byte", printed first; G6 FAILS when the
+(`--root $RUN/plants/P6`, `--store $RUN/plants/P6/store.a<k>`, logs `$RUN/page/E.a<k>.P6.{fetch,put}.jsonl`, section
+6.1) for one equality run of K-S/C
+on S32/T1, whose put line the plant's row reads; sector "1 byte", printed first; G6 FAILS when the
 two digests agree. Serves rules 2 to 7.
 
 ### 9.12 G12 work count — `gates/g12.mjs` (A2)
@@ -1256,43 +1414,205 @@ stays green. Serves rules 1 to 8.
 
 ### 9.13 G9 cold start — `gates/g9.mjs` (D2, inside part H)
 
-Rows per trial: (i) the fetch log shows every file of the arm (section 2.4: K-S/C `gw.wasm`, `core/S32Z`; R-W/C
-`trace_engine.wasm`, `core/S32Z`; KS `ks/engine.js`, `ks/engine.wasm`, `dense/S32Z`; ORT `ort/ort.wasm.min.mjs`,
-`ort/ort-wasm-simd-threaded.mjs`, `ort/ort-wasm-simd-threaded.wasm`, `graph/S32Z.batch`; RT `rt/rten.js`,
-`rt/rten_bg.wasm`, `graph/S32Z.batch`) fetched exactly once with that trial's `t=`, and no other `/f/` file; (ii) the
-trial's browser and renderer keys differ from every earlier trial's of part H in this session. G9 reads the fetch log
-and the keys under `$RUN/sealed/` (sections 6.1 and 8) and prints, per cell and per plant, `fetch once: EXACT` or the
-count of trials that differ and `keys distinct: EXACT` or the count; it prints no key, no `t_ms` and no time, and keeps
-its per-trial rows in its JSON under `sealed/` (`g.quiet`), the committed `g9.json` holding the counts. Plants, each on
-ORT and on K-S/C, each run by `g9.mjs` itself after the part's trials:
+**The marks.** A trial's fetches are the fetch-log lines between its two marks (`GET /mark?k=<trial key>&at=open` and
+`&at=close`, section 6.1; `timing/cold.mjs` and `g9.mjs` send them through the driver's `mark`). The stake's row (i)
+reads "fetched exactly once in that trial"; the marks are how the log shows which trial a fetch is in, whatever its
+URL. Lines are taken in the order of `n`. A trial's pair is its `open` line and the next mark line after it, which is
+the `close` of the same key; the trial's fetches are the `GET /f/` lines whose `n` lies between the two. A pair is
+broken when the trial's `open` or its `close` is absent or present more than once, or when the next mark line after
+its `open` is not its own `close`.
 
-- **P9** (Amendment 1, item 1). One browser process (`mode: 'persistent'`, one context, kept open), the cache switch
-  not set (`cacheDisabled: false`), served by a copy of the server whose `// PLANT-P9` line sends `Cache-Control:
-  max-age=3600` in place of `no-store`; two trials one after the other, each a new page of that context, the first
-  page closed before the second opens, both with the same URLs (the same `t=`). Sector, printed before the plant's log
-  is read: `G9 plant P9 sector: <k> files of the arm, <2k> fetches expected in two trials` (K-S/C: 2 and 4; ORT: 4 and
-  8). Its row (i) counts, over the plant's fetch log, the fetches of the arm's files: P9 is convicted when the log is
-  short by at least one (`missing fetches: <m>`, `m >= 1`). Row (ii) is printed for P9 and is red by the plant's
-  construction (one process); it is not what convicts P9.
-- **P9b**. One `chromium.launch()`, two trials as two contexts with unique URLs and the committed server. Sector: `G9
-  plant P9b sector: 1 browser process for 2 trials`. P9b is convicted when its row (ii) is red (the browser's key
-  repeats); its row (i) is printed.
+Trial keys: a trial of part H has its trial id, `H.a<k>.<its ordinal in the attempt, four digits>`, which is also its
+URLs' `t=`, its side lines' `trial` and the name of its stored file (section 6.4); a probe trial, `probe-<arm dir>`; a
+P9 trial, `P9-<run>-<arm dir>.<1|2>`; a P9b trial, `P9b-<arm dir>.<1|2>`. `<arm dir>` is the arm's id with `/` written
+`_` (`K-S_C`, `ORT`), here and in every plant path. A probe's segment is read by no row and counted in no cell.
 
-G9 FAILS when a plant is not convicted on either arm. The second trial's time of P9 (warm second load; deciding
-nothing) is written beside, to `$R/timing/beside.jsonl` with `what: "P9 second load"`; G9 does not print it, since G9
-reads sealed lines and prints no time (stake §7, "The seal", point 3). The plant trials' server copies log under
-`$RUN/plants/<plant>/`.
+**Rows per trial.**
+
+- (i) Among the trial's fetches every file of the arm (section 2.4: K-S/C `gw.wasm`, `core/S32Z`; R-W/C
+  `trace_engine.wasm`, `core/S32Z`; KS `ks/engine.js`, `ks/engine.wasm`, `dense/S32Z`; ORT `ort/ort.wasm.min.mjs`,
+  `ort/ort-wasm-simd-threaded.mjs`, `ort/ort-wasm-simd-threaded.wasm`, `graph/S32Z.batch`; RT `rt/rten.js`,
+  `rt/rten_bg.wasm`, `graph/S32Z.batch`) has exactly one line among the trial's fetches, and that line's status is
+  200. On a trial whose URLs carry a query of
+  its own (every trial of the part, and P9b's two), a line of one of the arm's files between the marks whose `t=` is
+  not the trial's, or a line of one of the arm's files outside every pair whose `t=` is the trial's, shows a trial not
+  built as the stake builds it ("every URL carries a unique query"): it is a fault of the gate, as a broken pair is,
+  and no row is read on that trial (below). P9's two trials share their URLs by the stake's construction, so on them
+  the marks alone place a fetch and no query is read. The count
+  of `/f/` lines for files outside the arm's list among the trial's fetches is kept with the row and printed per cell
+  as `other files: EXACT` or the count of trials that have one; it decides nothing (section 14, item 21).
+- (ii) The trial's process keys (the driver's `keys(sess)`, taken while the trial's page is open: the browser's key
+  and every renderer's) differ from those of every earlier trial of part H in this session. For a plant trial: from
+  those of every trial of the part and of every earlier plant trial of this session, the first trial of its own run
+  included.
+
+G9 reads part H's fetch log and its trials' keys under `$RUN/sealed/` (sections 6.1 and 8), and the plant runs' logs
+and keys under `$RUN/sealed/plants/` and `$RUN/sealed/g9/plant_keys.a<k>.json`, all of attempt `a<k>` of part H. It prints, per cell, `fetch once: EXACT` or
+the count of trials that differ, `keys distinct: EXACT` or the count, and `other files: EXACT` or the count; per plant
+run and arm, the sector and each trial's two rows. It prints no key, no `t_ms` and no time. The part's per-trial rows
+go through `g.row` under `g.quiet` and are kept in `$RUN/sealed/g9/rows.a<k>.json`, the committed `g9.json` holding the
+counts. A plant trial's two rows go through `g.plantRow` (section 2.7) with the label of that arm's `g.plant` call (`P9
+<arm dir>` or `P9b <arm dir>`) and `<id>` as `<run> trial <1|2> row (i)` or `row (ii)` (`<run>` is `worded` or
+`replacement`; P9b's ids are `trial <1|2> row (i)` or `row (ii)`): they are the plant's evidence and no rows of the
+gate, so `red_rows` counts the part's trials only. The per-run sector lines and the `stands` lines go through
+`g.note`.
+
+**Order** (stake §8, head: a plant's count is "printed before the gate that reads it first runs", and a plant whose
+count is zero "is replaced before that gate runs"). After the part's trials `g9.mjs` first makes every plant run
+(both runs of P9, and P9b, each on ORT and on K-S/C: ORT first, then K-S/C, and on each arm P9 `worded`, P9
+`replacement`, then P9b), writing each run's fetch log and every plant trial's keys; then
+it prints every plant's sector and the plant that stands on each arm; only then does it read a row, of the part's
+trials or of a plant. Everything after the plant runs is done from the stored files alone, and `g9.mjs --stored`
+(section 11.1) does that part again with no browser; both do it through `readStored`, which keeps this order (below).
+
+- **P9** (the stake's words in their order, with the session's choice at the two places where the stake orders a step
+  and names none: Amendment 1, item 1, points 1 to 7. The amendment's rulings (a) and (b), of which (b) changes what
+  convicts P9, are before the research lead and are not in force). Two runs on each arm, `worded` and `replacement`.
+  Each run is two trials one after the other in one browser process and one context: `launch({mode: 'persistent',
+  cacheDisabled: false})`; then for trial 1 and for trial 2 in turn `mark(open)`, `newPage(sess, {cacheDisabled:
+  false})`, `open(tab, url)`, the `cold` command on that page, `keys(sess)`, `closePage(tab)`, `mark(close)`; then
+  `close(sess)`. The launch's own blank page stays open and belongs to no trial. The cache switch is never set, and
+  both trials carry the same URLs (`t=P9-<run>-<arm dir>`). The page host fetches with the default cache mode (no
+  `cache` option) in every run, staked or planted.
+  - `worded`: served by the committed server (`no-store`); plant directory `P9-worded`.
+  - `replacement`: served by a copy of the server whose `// PLANT-P9` line sends `Cache-Control: max-age=3600` in
+    place of `no-store` (`lib/plant.mjs`); plant directory `P9-replacement`. It is run in every session, whatever
+    the worded run shows.
+
+  For each run and arm `g9.mjs` prints, through `g.note`, `G9 plant P9 <run> <arm dir> sector: <k> files of the arm, <2k> fetches by two
+  trials with no cache, missing fetches: <m>` (K-S/C: 2 and 4; ORT: 4 and 8). `m` is the count of pairs of a trial and
+  a file, over the run's two trials and the arm's `k` files, with no line of status 200 for that file among that
+  trial's fetches. The plant that stands on an arm is `worded` when its `m >= 1`, else `replacement` when its `m >= 1`
+  (stake §8: "a plant whose count is zero is replaced before that gate runs"), else none: `g9.mjs` prints, through `g.note`, `G9 plant P9
+  <arm dir> stands: worded`, `replacement` or `none`, and gives `g.sector('P9 <arm dir>', ...)` the standing form's
+  `m`, 0 when none stands. A run not read (a trial of it holds finding 1, below) prints `G9 plant P9 <run> <arm dir>
+  sector: not read (marks)` in place of its sector line; its arm then prints `G9 plant P9 <arm dir> stands: not read`
+  and makes no `g.sector` call for P9. Then come rows (i) and (ii) of each run's two trials. P9 is convicted on an arm when a
+  plant stands there and G9 is red on its run, on row (i) or on row (ii) of either trial (the stake's "G9 FAILS if it
+  stays green"): `g.plant('P9 <arm dir>', convicted)`. With no plant standing on an arm G9 is red there, the sector's
+  count being 0 with no further replacement (the session's reading where the stake names no outcome: Amendment 1,
+  item 1, point 5); `p9Verdict` then gives `standing: 'none'` and `convicted: false`.
+- **P9b**. One browser process and two trials as two contexts with unique URLs, on the committed server; plant
+  directory `P9b`: `launch({mode: 'contexts'})`; then for each trial in turn `mark(open)`, `newTrialContext(sess)`,
+  `open(tab, url)`, the `cold` command, `keys(sess)`, `closeContext(tab)`, `mark(close)`; then `close(sess)`. The cache
+  switch is set as on a trial of the part, and the trials carry `t=P9b-<arm dir>.1` and `.2`. Sector:
+  `g.sector('P9b <arm dir>', 'trials after the first in one browser process', 1)`, the run's trials less its
+  launches. P9b is convicted on an arm when G9 is red on its run, on row (i) or on row (ii) of either trial (the
+  stake's sentence, as for P9); the row that shows its sector is (ii), red on the second trial, whose browser key
+  repeats. `g9.mjs` calls `g.plant('P9b <arm dir>', convicted)`, with `null` when a trial of its run holds finding 1
+  or 2 (below). P9b's `g.sector` call is made with P9's sector lines, before any row is read: its count is the run's
+  construction and is read from no log.
+
+Every plant run has a server of its own, which `g9.mjs` starts in attempt `a<k>` of part H with `--store
+$RUN/plants/<plant dir>/store.a<k>`, `--log $RUN/sealed/plants/<plant dir>/<arm dir>.a<k>.fetch.jsonl` and `--putlog
+$RUN/sealed/plants/<plant dir>/<arm dir>.a<k>.put.jsonl`: no plant PUT lands in `$RUN/cold/`, no plant line lies in
+part H's log, and a restarted attempt writes and reads files of its own. A plant trial is tied to
+no digest; a `cold` result that carries an error is an error of `g9.mjs` (exit 2). Every plant trial's keys are
+written to `$RUN/sealed/g9/plant_keys.a<k>.json` (`{"<trial key>": {"browser": [pid, start], "renderers": [[pid, start],
+...]}}`).
+
+**Faults of the gate's own rows.** Three findings show that the gate does not read its rows, and none is a verdict:
+
+1. a broken pair of marks on any trial, staked or planted: the log does not show which fetches are in that trial, so
+   no row is read on it;
+2. on a trial whose URLs carry a query of its own, a line of one of the arm's files between its marks with another
+   `t=`, or a line of one of the arm's files outside every pair with its `t=`: the trial was not built as the stake
+   builds it, so no row is read on it;
+3. a P9 run, standing or not, with `m >= 1` and row (i) green on both trials: row (i) and `m` read one log split by
+   the same marks, so a run with `m >= 1` has row (i) red on the trial that lacks the fetch. The standing plant's
+   verdict stays the stake's sentence.
+
+From a plant run that holds a trial of finding 1 or 2 no `m`, row or conviction is taken: `p9Verdict` receives that
+run as `null` and gives `standing: null` and `convicted: null`, and `g9.mjs` calls `g.plant('P9 <arm dir>', null,
+{undecided: 'marks'})`, or `g.plant('P9b <arm dir>', null, {undecided: 'marks'})` or `{undecided: 'query'}` for P9b.
+A trial of the part with no row read gets no `g.row` call and counts in none of its cell's three counts, and its
+cell's line adds `not read: <count>`; a plant trial with no row read gets no `g.plantRow` call. A trial with no row
+read still enters, by its keys, row (ii) of every later trial of the part and of every plant trial, as the stake's
+"every earlier trial" has it; only its own rows are not read.
+For each finding `g9.mjs` calls `g.fault` (`G9 fault: marks of trial <key>: <what is broken>`; `G9 fault: query of
+trial <key>: <file>: <what is found>`; `G9 fault: row (i) does not show the missing fetch of P9 <run> on <arm
+dir>`), writes its record with `gate_fault: true` and exits 5 (section 9.1). Findings 1 and 2 are treated as lying in the stored log, whatever
+their cause, and no reread clears them; finding 3 lies in the gate's reading (section 9.1).
+
+`g9.mjs` exports three pure functions its reading is made of and `readStored`, which reads the stored files and calls
+them; D2's test calls the three on hand-made lines:
+
+```js
+export function splitMarks(lines) -> {trials: Map<key, {open: int, close: int, fetches: [line]}>, broken: [{k, why}], outside: [line]}
+export function rowI(trial, {files: [str], t: str | null, outside: [line]}) -> {ok: bool | null, missing: [str], doubled: [str], other: int, query: [str]}
+export function p9Verdict({worded: {m: int, rowI: [bool, bool], rowII: [bool, bool]} | null, replacement: {m, rowI, rowII} | null})
+       -> {standing: 'worded' | 'replacement' | 'none' | null, convicted: bool | null, faults: [{run: 'worded' | 'replacement', why: 'marks' | 'row (i)'}]}
+export async function readStored({runDir, session, attempt, arms: [{id, dir, files: [str]}], cells: [str], plantArms: [str], onSectors, fns = {rowI}})
+       -> {cells, trials, plants, p9, p9b, faults}
+```
+
+`lines` are parsed fetch-log lines in any order; `outside` holds the `/f/` lines that lie between no pair; `files` are
+the arm's keys; `t` is the trial's own `t=`, null on P9's trials, where no query is read. `rowI`'s `query` lists the
+arm's files that have a line between the marks whose `t=` is not `t`, or a line in `outside` whose `t=` is `t`
+(finding 2); when it is not empty, `ok` is `null`. In `p9Verdict`'s input `true` is green, and a run is `null` when
+a trial of it holds finding 1 (its fault then reads `why: 'marks'`); either run `null` gives `standing: null` and
+`convicted: null`, and both runs read with neither `m >= 1` give `standing: 'none'` and `convicted: false` (point 5).
+
+`readStored` reads, under `runDir`, part H's log and keys and every plant run's log and keys of attempt `attempt`, in
+the order given under **Order** above: it splits every log by its marks, computes every plant run's `m` and the plant
+that stands on each arm (from the two `m` alone, as `p9Verdict` gives it: `worded` when its `m >= 1`, else
+`replacement` when its `m >= 1`, else `none`, and `null` when a run is not read), and calls `onSectors({p9: {<arm dir>: {worded: m | null, replacement: m | null,
+standing}}})`; only after `onSectors` returns does it call `rowI` on any trial, as `fns.rowI` (the export by default,
+so that D2's test can pass one that throws when called before `onSectors` has returned). It writes and prints nothing
+itself.
+`arms` are every arm of part H's trials and of the plant runs with its files (section 2.4), `cells` part H's cells (a
+trial's cell and arm are read from its side line), and `plantArms` the arms the plant runs were made on, in their
+order: the command line passes `arms: COLD_ARMS`, `cells` the names of the `CELLS` whose part is H, and `plantArms:
+['ORT', 'K-S/C']`, all from `lib/names.mjs`, and `main(opts)` takes `arms`, `cells` and `plantArms` and passes them to
+the plant runs and to `readStored`; D2's test
+passes the arms and cells of its own cold trials, K-S/C with the files `gw.wasm` and `core/S32` among them, and
+`plantArms: ['K-S/C']`. `main`'s `onSectors` prints the per-run sector lines and the `stands` lines through `g.note`
+and makes the `g.sector` calls, P9b's among them; `main` then makes, from the return, the `g.row` calls, the cell
+lines (through `g.note`, `G9 cell <cell>: fetch once: EXACT|<n>, keys distinct: EXACT|<n>, other files: EXACT|<n>`,
+with `, not read: <n>` when a trial of it has no row read, and `g.set('cells', {<cell>: {fetch_once, keys_distinct,
+other_files, not_read}})`), then the `g.plantRow`, `g.plant` and `g.fault` calls, in that order, writes `$RUN/sealed/g9/rows.a<k>.json` and calls `g.finish`. The first
+run calls `readStored` after the plant runs, `--stored` calls it alone, and D2's test calls it twice on one
+development record, with an `onSectors` that keeps its argument, and compares the two returns and the two arguments,
+and the `standing` each argument holds with `p9Verdict`'s.
+
+`g9.json` holds, beside the common form of section 9.0 with its `gate_fault` and `faults`: per cell the three counts;
+`p9`, `{"<arm dir>": {worded: {m, row_i: [bool, bool], row_ii: [bool, bool]}, replacement: {m, row_i, row_ii},
+standing, convicted, faults}}`; `p9b`, `{"<arm dir>": {row_i, row_ii, convicted}}`. A run not read is `null`, and its
+arm's `convicted` is then `null`. In `plants`, P9's entry on an arm
+carries the standing form's `m` as its `sector.count`. A record written by `--stored` adds `reread: {commit,
+g9_sha256}` (the instrument commit named in the environment and the sha256 of `gates/g9.mjs` as run).
+
+G9 FAILS when P9 is not convicted on ORT, or not convicted on K-S/C, or P9b is not convicted on ORT, or not convicted
+on K-S/C. The second trial's time of each P9 run (warm second load; deciding nothing) is appended beside, to
+`$R/timing/beside.jsonl` with `what: "P9 second load"` and the run's name in `run` (section 7.9); G9 does not print
+it, since G9 reads sealed lines and prints no time (stake §7, "The seal", point 3). It is no sealed quantity: it is
+the time of a plant trial, which belongs to no cell, and the stake orders it printed beside. No other time of a plant
+trial is kept: `g9.mjs` writes the `ms` of every other plant trial's `cold` result nowhere and prints it nowhere. Part H's probe of K-S/C
+is sealed (section 14, item 25) because it is a trial of the part's own cells, K-S/C being arm A of the two sealed
+ones; the plant runs' logs lie under `sealed/` for the same care, a plant's first trial on K-S/C being a cold load of
+that arm.
 Serves rule 7.
 
 ### 9.14 G10 timing — `gates/g10.mjs` (D1)
 
-`node gates/g10.mjs a --session <n> --part G|GC --out $R`: from that part's raw and side lines: `L_G` = largest `|ln n|`
+`node gates/g10.mjs a --session <n> --part G|GC --attempt <k> --out $R`: from that part's raw and side lines: `L_G` = largest `|ln n|`
 over the session's 8 null ratios (4 cores x `nullA`, `nullB`); per core `ln r_P2-doubled > L_G` and `ln r_P14 > L_G`
 (plant slower); every timed pass `digest_ok`; regime rows EXACT: placement (every side line `placement_ok`, every Node
 `processor` in {2, 3}); GC only: `crossOriginIsolated` true and `tick_ms <= 0.005`. Printed: `ln r_P10b`, every null.
 Before it reads any plant pass, `g10.mjs a` prints each plant's sector, each checked against `variantSteps` (section
 7.2): `G10 plant P2-doubled sector: extra steps a pass: 256`, `G10 plant P14 sector: extra steps a pass: 102`, `G10
-plant P10b sector: extra steps a pass: 8` (stake §8, G10, "Nonzero in"). Plant P10c (GC): `timing/page.mjs --probe-regime --server <copy without COEP>`; sector "every page response: 1 header";
+plant P10b sector: extra steps a pass: 8` (stake §8, G10, "Nonzero in"). P2-doubled's and P14's lines are `g.sector`
+calls under their labels, each with its `g.plant` call, convicted when its row above holds on every core of the
+group, `ln r_P > L_G` with the plant slower (stake G10a: "Green when, on every core,"); P10b's line goes through
+`g.note`, with no `g.sector` or `g.plant` call: the stake convicts P10b by no rule, and `ln r_P10b` is printed. Plant
+P10c (GC): `timing/page.mjs
+--probe-regime --server <copy without COEP> --session <n> --attempt <k> --out $R`, its server's logs
+`$RUN/page/GC.a<k>.P10c.{fetch,put}.jsonl` and its store `$RUN/plants/P10c/store.a<k>` (section 6.1); its sector, a
+`g.sector('P10c', 'every page response: headers omitted', 1)` call printed `G10 plant P10c sector: every page
+response: headers omitted: 1` before the probe runs, whose count is the copy's construction, as P9b's is (section
+9.13), and is read from no log: `lib/plant.mjs` makes the copy by an edit of the one line marked `// PLANT-P10c`, the
+line that sets the COEP header, or exits 2 (section 9.0); with `g.plant('P10c', convicted)`, convicted when its
+regime row is red;
 G10a FAILS when its regime row stays green.
 
 `node gates/g10.mjs b --out conformance/omega/gw_infer1_runs` (in `final`), per GATE group over three sessions (M = 24):
@@ -1313,8 +1633,15 @@ rules 3 to 8 by host.
 ### 10.1 `score.mjs`
 
 `node score.mjs --record conformance/omega/gw_infer1_runs --out conformance/omega/GW_INFER1_RESULTS.md`. It reads only
-committed files. It requires the three sessions' G0 to name one instrument commit; otherwise it prints the commits and
-stops (exit 1), and the research lead decides (stake §18 item 4).
+committed files. It requires the commits that the three sessions' `gates/g0.json` name, with every `reread.commit` of
+their `gates/g9.json`, to be one instrument commit; otherwise it prints the commits and stops (exit 1), and the
+research lead decides (section 9.1). On the research lead's word, `score.mjs --commits <id>,<id>` runs when that set of
+commits equals the set given, and prints the set in the head of the results. It refuses (exit 1) while any session's
+`gates/g9.json` holds `gate_fault: true` (section 9.1). Where a session holds records `gates/g9.fault.<j>.json`, the
+records of a G9 since read again on stored logs, it prints every one's fault lines with rule 7's answer. It reads its
+rows, cells, gates and answers from `s1/`, `s2/`, `s3/` and `final/` only. Of `void/` it reads only each
+`void/<k>/void.json` and each void session's `gates/g0.json` and `seal.json`, and it lists in the head of the results
+every void session with its instrument commit, its pack's sha256, and the mend and the lines of its `void.json`.
 
 ### 10.2 One answer per rule, the first that applies
 
@@ -1326,7 +1653,7 @@ stops (exit 1), and the research lead decides (stake §18 item 4).
 | 4 SPEED-KS | as rule 3 with GATE/Chromium only; rule 2 not ALL-EQUAL; no cell read (`readCount` 0: from parts, G8, load, hour, and G10b's two counts for group KS) | "SPEED-KS: read and sealed", the packs' sha256, G10b's EXACT row for group KS |
 | 5 SPEED-ORT | as rule 4 | the speed form over ORT/score and ORT/step |
 | 6 SPEED-RT | as rule 4; RT built with digests equal or a "Skipping" line (`rten_build.txt`); rten loaded neither graph | the speed form over RT/score and RT/step; a graph rten did not load: its cells listed |
-| 7 COLD | G0, G1, G2, G5, G9, G10a or G10b on GATE/Chromium, G11, G12 red; rule 2 not ALL-EQUAL; no cell read | "COLD: read and sealed", the packs' sha256, G10b's EXACT row for group COLD, and the ORT and RT cells whole (per session medians, `ln r`, own bands) from the group `COLD-OPEN` (section 10.3), never group COLD's `M`, `L`, `exp(L)` or bound |
+| 7 COLD | G0, G1, G2, G5, G9, G10a or G10b on GATE/Chromium, G11, G12 red; rule 2 not ALL-EQUAL; no cell read | "COLD: read and sealed", the packs' sha256, G10b's EXACT row for group COLD, and the ORT and RT cells whole (per session medians, `ln r`, own bands) from the group `COLD-OPEN` (section 10.3), never group COLD's `M`, `L`, `exp(L)` or bound; with them G9's P9 lines of each session (both runs' `m` and rows, the plant that stands, every `G9 fault` line of every `gates/g9.fault.<j>.json`) and the line `amendment 1 item 1 is before the research lead` |
 | 8 VALUES | as rule 3 with GATE/Node only; rule 1 not ALL-EQUAL; no cell read | MOVE: at least one cell separated (printed with sign and ratio); FREE otherwise |
 
 ### 10.3 The speed form (rules 3, 5, 6, 8 by `score.mjs`; 4, 7 by `score_sealed.mjs`)
@@ -1340,8 +1667,8 @@ its reason. For a sealed cell the void by digest is not listed by cell: `score.m
 
 **Rule 7's open cells.** `score.mjs` runs both comparers on the committed raw files of the two unsealed cold cells alone,
 `cmp.mjs timing <files> --group COLD-OPEN=COLDSTART/ORT,COLDSTART/RT`, requires them equal, and prints from that output
-only each cell's per-session medians, `ln r` and `own_L`. It never prints that group's `M` or `L`, and never calls
-them group COLD's; group COLD exists only in `score_sealed.mjs`. Outputs go to `final/cmp/COLD-OPEN.{inst,blind}.json`.
+only each cell's per-session medians, `ln r` and `own_L`. It never prints that group's `M` or `L`, never calls them
+group COLD's, and names no cell against a band; group COLD exists only in `score_sealed.mjs`. Outputs go to `final/cmp/COLD-OPEN.{inst,blind}.json`.
 
 For each group, over its cells read: run both comparers (`cmp.mjs timing <raw files of the three sessions' read
 attempts> --group <name>=<cells read> --out ...`) and require them equal (G10b). From the comparer output:
@@ -1353,16 +1680,21 @@ FREE otherwise.
 
 Printed with every answer, per group: `M`, `L`, `exp(L)`, the bound `6 / ((M+1)(M+2)(M+3))` a cell and that times the
 count of cells read, stated as conditional on exchangeability and independence; per cell its `own_L` beside `L`, its
-own-null figure `6 / ((m+1)(m+2)(m+3))` with `m` its own count of nulls (`1.19e-2` at `m = 6`), and the cell named when
-its `own_L` equals `L`; per cell and session the three ratios `r`, `n_A`, `n_B`; per arm the settling ratio (median of
+own-null figure `6 / ((m+1)(m+2)(m+3))` with `m` its own count of nulls (`1.19e-2` at `m = 6`), and, in the groups
+whose band is printed (every group but KS and COLD), the cell named when its `own_L` equals `L` (for groups KS and
+COLD that naming is written only by `score_sealed.mjs`: Amendment 1, item 3); per cell and session the three ratios `r`, `n_A`, `n_B`; per arm the settling ratio (median of
 rounds 1 to 3 over rounds 4 to 6, from the side lines' `round` and `inst`); each arm's threads, SIMD flag and pages; the
 full set of the cell in the result line (arms, host, runtime, core, regime, sessions).
 
 ### 10.4 Sealed rules
 
 `score.mjs` prints for rules 4 and 7 either the NOT-READ answer at once with its reason (when its condition holds
-without any sealed time) or the one line of 10.2. `score_sealed.mjs --packs <seal-s1.tar> <seal-s2.tar> <seal-s3.tar>
---record conformance/omega/gw_infer1_runs --out <file>` unpacks to `$S/score_sealed/`, recomputes the KS and COLD groups
+without any sealed time) or the one line of 10.2. `score_sealed.mjs` refuses (exit 1) while any session's
+`gates/g9.json` holds `gate_fault: true` (in `s1/` to `s3/`; it reads nothing of `void/`). `score_sealed.mjs --packs
+<seal-s1.tar> <seal-s2.tar> <seal-s3.tar> --record conformance/omega/gw_infer1_runs --out <file>` (the pack of a
+session's last reread, `seal-s<n>-g9[.<j>].tar` with the largest `j`, in place of its first pack when it has one; a
+void session's pack, under `$S/runs/void/`, matches no record it reads) holds each pack to the sha256 in the session's
+committed record of that pack, `seal.g9[.<j>].json`, or `seal.json` when there is none, and refuses (exit 1) on a difference; it unpacks to `$S/score_sealed/`, recomputes the KS and COLD groups
 from the sealed raw lines and the unsealed ORT and RT cold lines, and prints exactly one of rule 4's and one of rule
 7's answers with `M`, `L`, `exp(L)`, the bound and, for MIXED, the count of cells each way; rule 7 by its own form:
 NOT-LEAST when some arm read is separated with `ln r > 0` (the kernel slower than that arm), LEAST when every arm read
@@ -1370,16 +1702,23 @@ is separated with `ln r < 0`, NOT-SEPARATED otherwise.
 
 ### 10.5 The results document (`conformance/omega/GW_INFER1_RESULTS.md`)
 
-1. Head: registration, stake commit, instrument commit, list commits, session dates, the regime line (the clock
-   frequency cannot be read in this guest).
+1. Head: registration, stake commit, instrument commit (or, on the research lead's word, the set of section 10.1),
+   list commits, session dates, every void session with its instrument commit, pack sha256 and `void.json` (section
+   10.1), the regime line (the clock frequency cannot be read in this guest).
 2. The eight answers, one line each.
 3. Rules 1 to 8, each: its answer, the conditions read, the tables, the unread cells with reasons, the group figures.
-4. Gates: gate by session, green or red, every plant with its sector count and convicted or not.
+4. Gates: gate by session, green or red, every plant with its sector count (P7b's, the four counts G7 prints) and
+   convicted or not, `not read` (section 9.13), or, for P7 with no nonzero form, `none` with P7b `not run` (section
+   14, item 40).
 5. The seal: each pack's sha256 and bytes, the bank ref names.
 6. Reported beside: R-N's times, ORT at two threads, onnxruntime-node, `process.cpuUsage()`, sizes, pages, the
-   pairwise distances, the G8 ladders, the EXP bound, settling ratios of unsealed cells.
+   pairwise distances, the G8 ladders, the EXP bound, settling ratios of unsealed cells, P9's second loads (each run
+   and arm).
 7. Seen during development: every row of `conformance/omega/gw_infer1_runs/DEV_SEEN.tsv` (stake §18 item 5).
-8. Surprises (stake §11): each condition, true or false.
+8. Surprises (stake §11): each condition, true or false; "COLD's subnormal counts at zero, or P7b not convicted" is
+   printed `true (P7b not run)` when P7b did not run (section 14, item 40); with COLD's subnormal counts at zero, COLD
+   reported as a core without travelling subnormal values (the stake's misfit row M-EMPTY-SECTOR; section 14, item
+   39).
 9. Files: the committed record's paths.
 
 ## 11. Output layout and the rerun line
@@ -1393,8 +1732,10 @@ $S/build/ks/ ort/ rten-dist/ rten-opt/      $S/target/ (gwrun, pingw, ratchet)  
 $S/runs/s<n>/eq/<PRODUCER_DIR>/<CORE>/<SEQ>.{logits,json,norm.logits,norm.json,states.<s>,states}
              eq-rerun/ g2/ g8/ cmp/ cold/ plants/ profiles/ rn_tail/ guard/
              page/<part>.a<k>.{fetch,put}.jsonl                 (parts E, F1, F2, GC, C1, C2, D1, D2)
-             sealed/{timing,hour,page,run,cmp,g10b,g9,final}/  (page/ and run/ for parts B and H)
-$S/runs/seal-s<n>.tar
+             page/E.a<k>.P6.{fetch,put}.jsonl  page/GC.a<k>.P10c.{fetch,put}.jsonl   (the servers of plants P6 and P10c)
+             sealed/{timing,hour,page,run,errors,cmp,g10b,g9,plants,final}/  (page/ and run/ for parts F1, B and H; plants/ for G9's plant runs; errors/ section 8)
+$S/runs/seal-s<n>.tar  seal-s<n>-g9[.<j>].tar
+$S/runs/void/<k>/s<n>/  $S/runs/void/<k>/seal-s<n>[-g9[.<j>]].tar   a void session's run directory and packs, moved whole (sections 8, 9.1)
 ```
 
 Committed, `conformance/omega/gw_infer1_runs/`:
@@ -1404,11 +1745,12 @@ lists/                      section 3.8
 DEV_SEEN.tsv                date package program quantity cell value where-printed
 s<n>/regime.json            node, chromium, rustc, CPU model, processors, steal at start, pid_max (page/driver.mjs --regime, in pre)
 s<n>/parts/<part>.a<k>.json  <part>.a<k>.run.json      (section 7.5)
-s<n>/gates/<gate>[.<part>][.<when>].{json,out}   g7.counts.json
+s<n>/gates/<gate>[.<part>][.<when>].{json,out}   g7.counts.json   g9.fault.<j>.{json,out}
 s<n>/eq/records.tsv rule1.tsv rule2.tsv differs.tsv counts.tsv [rerun.tsv]
 s<n>/g8/<ARM>/<CORE>/<graph>/tie.json  onebyte.json      (digests and distances; no logits; written by g8.mjs)
 s<n>/timing/<part>.a<k>.{raw,side}.jsonl                 (unsealed cells only; B and H stripped, section 3.6)  beside.jsonl
-s<n>/seal.json
+s<n>/seal.json  [seal.g9[.<j>].json]
+void/<k>/s<n>/  void/<k>/void.json   a void session's record, moved whole, and why it is void (section 9.1); read by no scorer but for the head of the results (section 10.1)
 final/sessions.tsv  final/cmp/<group>.{inst,blind}.json (unsealed groups and COLD-OPEN)  final/g10b.sealed.json  final/gates/g10b.{json,out}
 ```
 
@@ -1422,6 +1764,7 @@ lead saw outside the tests added by hand (the blind author's own counts in its `
 
 The logits stay in scratch and in the bank ref `refs/bank/<date>/kernel.gw.infer1/logits-s<n>` (the session lead
 writes it as section 8's `bank`, over a tar of `$RUN/eq` and `$RUN/g8` without `.norm.logits`, about 450 MB a session).
+A void session's logits ref moves under `void<k>/` as its seal's refs do (section 8, "A void session's seal").
 
 Rerun lines (stake block):
 
@@ -1447,7 +1790,8 @@ alone; commit the rest of `lists/`; the blind returns and `g7.recipe.json` commi
 Every program below reads `GW_INFER1_SCRATCH` (required) and, when it runs an engine, `GW_INFER1_INSTRUMENT_COMMIT`
 through the guard. `run.sh` passes `--session <n>`, `--part <name>`, `--attempt <k>` (the `a<k>` of its files) and
 `--out $R` wherever a row names them. Exit codes as the conventions: 0 done and green, 1 red or stopped, 2 an error of
-its own, 3 a DIFFERS found, 4 stopped by the hour bound. Optional flags in brackets.
+its own, 3 a DIFFERS found, 4 stopped by the hour bound, 5 a fault in G9's own rows (`gates/g9.mjs` only). Optional
+flags in brackets.
 
 | program | command line | called by | reads | writes |
 |---|---|---|---|---|
@@ -1465,13 +1809,13 @@ its own, 3 a DIFFERS found, 4 stopped by the hour bound. Optional flags in brack
 | `equality.mjs` | `node equality.mjs --session <n> --part E\|J1\|J2\|J3 --attempt <k> --out $R [--first-run-only]`; `node equality.mjs --rerun --session <n> --out $R`; `node equality.mjs --sessions --out conformance/omega/gw_infer1_runs` (final) | `run.sh` | cores, sequences, engine files | `$RUN/eq/`, `$RUN/cmp/`, `$R/eq/`, the part record; `final/sessions.tsv` |
 | `equality_page.mjs` | `node equality_page.mjs --session <n> --part E --attempt <k> --out $R [--first-run-only] [--rerun]` | `run.sh` | as the page producers | `$RUN/eq/<page dirs>/`, `$RUN/page/E.a<k>.*`, its part record lines |
 | `gates/g4.mjs`, `g5.mjs`, `g12.mjs` | `node gates/g<N>.mjs --session <n> --part E\|J1\|J2\|J3 --out $R` | `run.sh` | `$R/eq/*.tsv`, the records and normalised files | `$R/gates/g<N>.<part>.json` |
-| `gates/g6.mjs` | `node gates/g6.mjs --session <n> --attempt <k> --out $R` | `run.sh` (E) | `$RUN/page/E.a<k>.put.jsonl` | `$R/gates/g6.E.json` |
+| `gates/g6.mjs` | `node gates/g6.mjs --session <n> --attempt <k> --out $R` | `run.sh` (E) | `$RUN/page/E.a<k>.put.jsonl` and, for P6's row, `$RUN/page/E.a<k>.P6.put.jsonl` | `$R/gates/g6.E.json` |
 | `gates/g8.mjs` | `node gates/g8.mjs --session <n> --part F1\|F2 --attempt <k> --out $R [--first-run-only]` | `run.sh` | graphs, dense files, `E` | `$RUN/g8/`, `$R/g8/`, `$R/gates/g8.<part>.json`, the part record |
 | `timing/node.mjs` | `taskset -c 2,3 nice -n 19 node timing/node.mjs --session <n> --part G\|A --attempt <k> --out $R` | `run.sh` | cores, `E` | raw and side files, the part record |
-| `timing/page.mjs` | `node timing/page.mjs --session <n> --part GC\|B\|C1\|C2\|D1\|D2 --attempt <k> --out $R`; `node timing/page.mjs --probe-regime --server <file> --session <n> --out $R` (P10c) | `run.sh`; `g10.mjs` (P10c) | as `node.mjs`, graphs, dense files, `$RUN/g8/` | as `node.mjs`; sealed lines through `seal.mjs` |
-| `timing/beside.mjs` | `node timing/beside.mjs --session <n> --out $R` | `run.sh` (C1, after its read) | S32's batch graph, `$RUN/g8/` | `$R/timing/beside.jsonl` |
+| `timing/page.mjs` | `node timing/page.mjs --session <n> --part GC\|B\|C1\|C2\|D1\|D2 --attempt <k> --out $R`; `node timing/page.mjs --probe-regime --server <file> --session <n> --attempt <k> --out $R` (P10c) | `run.sh`; `g10.mjs` (P10c) | as `node.mjs`, graphs, dense files, `$RUN/g8/` | as `node.mjs`; sealed lines through `seal.mjs` |
+| `timing/beside.mjs` | `node timing/beside.mjs --session <n> --part C1 --attempt <k> --out $R` (its lines carry `part: "C1"` and that `attempt`) | `run.sh` (C1, after its read) | S32's batch graph, `$RUN/g8/` | `$R/timing/beside.jsonl` (appended) |
 | `timing/cold.mjs` | `node timing/cold.mjs --session <n> --part H --attempt <k> --out $R` | `run.sh` | as `page.mjs` | raw and side files (sealed through `seal.mjs`), `$RUN/cold/`, the part record |
-| `gates/g9.mjs` | `node gates/g9.mjs --session <n> --attempt <k> --out $R` (it runs P9 and P9b itself) | `run.sh` (H, after `cold.mjs`) | `$RUN/sealed/page/H.a<k>.fetch.jsonl`, the sealed side lines' keys | `$R/gates/g9.json` (counts), `$RUN/sealed/g9/` (rows) |
+| `gates/g9.mjs` | `node gates/g9.mjs --session <n> --attempt <k> --out $R` (it makes P9's two runs and P9b itself, then reads every row from the stored files; exit 5 on a gate fault, section 9.13); `node gates/g9.mjs --stored --session <n> --attempt <k> --out $R` (no server, no browser, no plant run: it first calls `readStored` on attempt `k`'s stored files; only when that call returns does it move `$R/gates/g9.json` and `g9.out` to `g9.fault.<j>.json` and `g9.fault.<j>.out`, and `$RUN/sealed/g9/rows.a<k>.json` to `rows.a<k>.fault.<j>.json`, `j` the first free number from 1, then write a new record, its `g9.out` (section 3.7) and its rows; on a throw it writes the error as section 8's "Errors" has it, calls no `g.error`, moves nothing and exits 2; refused, exit 2, when `g9.json` holds no `gate_fault: true`) | `run.sh` (H, after `cold.mjs`); the session lead (`--stored`, after a gate fault's mend, section 9.1) | `$RUN/sealed/page/H.a<k>.fetch.jsonl`, the sealed side lines' cells, arms and keys, and the plant runs' logs and `plant_keys.a<k>.json` of attempt `a<k>` | `$R/gates/g9.json` and `g9.out` (counts; plant sectors and rows), `$RUN/sealed/g9/rows.a<k>.json` and `plant_keys.a<k>.json`, `$RUN/sealed/plants/<plant dir>/` (the plant runs' fetch and put logs, `.a<k>` in their names), `$RUN/plants/<plant dir>/` (the server copy and the plant store `store.a<k>`), `$R/timing/beside.jsonl` (P9's second loads, appended; not in `--stored`) |
 | `gates/g10.mjs` | section 9.14 | `run.sh` (G, GC; final) | raw and side files | `$R/gates/g10a.<part>.json`; `final/` |
 | `timing/seal.mjs` | section 8 | `run.sh` (`pack`); the session lead (`bank`) | `$RUN/sealed/` | the pack, `$R/seal.json` |
 | `score.mjs`, `score_sealed.mjs` | sections 10.1, 10.4 | `run.sh --final` (`score.mjs` only); the research lead's word (`score_sealed.mjs`) | the committed record; the packs | the results document |
@@ -1516,34 +1860,42 @@ When open, the guard allows every staked run, the KS arm (RATCHET's page engine,
 
 **Closed** (every development run, stake §18 items 2 and 3). The guard allows only:
 
-- cores whose sha256 is one of `pinsgw.json`'s four, and, for ORT, RT and KS, graph or dense bytes whose
-  `source_core` is one of those four (a plant copy of a core, a plant graph or a plant dense file is refused);
+- cores whose sha256 is one of `pinsgw.json`'s four (a plant copy of a core is refused);
 - sequences T1, T2, T3 and T4 by sha256 (T4 with its reset at 100);
-- no `KS` engine (it is never run before the instrument commit);
+- no engine `ORT`, `RT` or `KS`: a tolerance arm is not started before the instrument commit (Amendment 1, item 5), so
+  `load`, `run`, `first`, `equality`, `warmup`, `block` and `cold` on one are refused, in Node and in a page;
+- the engine `WALK` (the node walker of `test/onnx_walk.mjs`, which works a graph's nodes and so computes logits) only
+  with `cores` holding one core, the graph's source core, among the four pinned, and every `modules` key of the form
+  `graph/<C>.batch` or `graph/<C>.past` with `<C>` that core's name: a graph of another core and a planted graph (key
+  `plant/<sha256>`) are refused. `WALK` is a development test and is refused while the guard is open;
 - timing (`timing` or `cold` set) only of the engine `NEUTRAL`, or of the K-S module (`gw.wasm`, sha256 `319939cf...`)
-  with `a` and `b` equal in module and core bytes (A against A'). Every other module timed is refused, whatever the
-  other instance of the call. So two separate calls (two cold trials, or two Node timing calls in one harness) cannot
+  with `a` and `b` equal in module and core bytes (A against A'). A cold trial, a plant trial among them, times one
+  arm and passes `timing: null, cold: true` with that arm's module and core in `modules` and `cores`; while closed it
+  is allowed when that module is `NEUTRAL`'s or `gw.wasm` on a pinned core. Every other module timed is refused,
+  whatever the other instance of the call. So two separate calls (two cold trials, or two Node timing calls in one harness) cannot
   together time two different engines;
 - `recorded_time: false` for every producer: while closed, `produce.mjs` and `rn.mjs` write `"seconds": null`, `rn.mjs`
-  discards `trace`'s time line, and `--first-run-only` (of `produce.mjs`, `rn.mjs`, `equality.mjs`, `g8.mjs`) is
-  refused (section 3.3).
+  drops `trace`'s time line unread (section 5.2), and `--first-run-only` (of `produce.mjs`, `rn.mjs`,
+  `equality.mjs`, `g8.mjs`) is refused (section 3.3).
 
 It throws `Error('guard: <reason>')` and the program exits 2. In a page the driver applies the guard to every `load`,
 `run`, `first` and `cold` command before sending it. Development test E runs `g0.mjs` against a scratch commit with
 `--out` under `$S/dev/`, which the guard never reads, so that commit cannot open it.
 
 Stake §18 item 2 lets an engine run "only the lane's four pinned cores on T1 to T4 for equality". A tolerance arm has
-no equality in bits: its check on a pinned core is its distance from the pin file. C1's function checks below (ORT and
-RT on the pinned cores' TRUE graphs, T1 and T3 only, distances only, no time) are read as inside that item, and they
-are kept off G8's staked sequences (T2, T5; T4 opens with T2's first 100 bytes); every quantity they print goes into
-`DEV_SEEN.tsv` under stake §18 item 5 (section 14, item 35).
+no equality in bits to show, only a distance from the pin file, so ORT, RT and KS are not started before the
+instrument commit: no session is created, no graph or file is loaded, no step is run (Amendment 1, item 5; section 14,
+item 35). Their first run is G8's. Their adapters are exercised against stand-in runtimes the tests write, their wasm
+modules are compiled and their imports and exports listed, and the ONNX writer is checked without a runtime (its own
+decoder, the second decoder and node walker of `test/onnx_walk.mjs`, the ONNX project's checker).
 
 **Development runs that need a staked input** use stand-ins named here: timing schedules take `seqs` from T1 to T4
 (`schedule({..., seqs: ['T2', 'T3']})`, section 7.2); ties take `lib/tie.mjs`'s `dev: {dir}`, the pin logits files A1's
 test writes under `$S/dev/pins/<core>/<seq>.logits` and holds to `pinsgw.json` (section 7.6); the cold tie uses S32's
-pin file on T2. `gates/g8.mjs --dev --core S32` (C2's and the integrator's test of G8's page flow) runs ORT's and
-RT's TRUE graphs of one pinned core on T1 and T3 in place of T2 and T5, with the pin files as the kernel's logits,
-and runs no plant; its output goes under `$S/dev/g8/`. Every `--dev` flag and every `dev:` option is refused while the
+pin file on T2. `gates/g8.mjs --dev --core S32` (C2's and the integrator's test of G8's page flow) runs the kernel's
+page arm K-S/C where the tolerance arm goes, on one pinned core, on T1 and T3 in place of T2 and T5, with the pin
+files as the kernel's logits, and runs no plant: every distance it prints is zero, or the run is a fault. Its output
+goes under `$S/dev/g8/`. Every `--dev` flag and every `dev:` option is refused while the
 guard is open, and a program run without it while the guard is closed stops at the guard: a staked session cannot
 take a stand-in, and a development run cannot take a staked input.
 
@@ -1552,14 +1904,16 @@ prints goes into `DEV_SEEN.tsv`, section 11):
 
 | package | runs | limited to |
 |---|---|---|
-| A1 | `cores.mjs` writes all 27 cores and 7 sequences (a generator, no engine); the four pinned cores and T1 to T3 equal `pinsgw.json` and `gwcores.sha256`; `produce.mjs` K-S, K-J, R-W, `rn.mjs`, `gwrun` on the 16 pins, each equal to `pinsgw.json`, every record with `seconds: null`, written to `$S/dev/pins/`; `--states 0` on S32/T2 against `pinsgw.json`'s `gw-state` picks; `--states-all` on S32/T1 | S16, S32, S64, S32P; T1 to T4; no time recorded |
+| A1 | `cores.mjs --out $S/dev/a1/data` writes all 27 cores and 7 sequences (a generator, no engine; the test prints no digest of a core or sequence outside the four pinned cores and T1 to T4, and no count over its values: the session lead reads none before G3, Amendment 1, item 6, point 4); the four pinned cores and T1 to T3 equal `pinsgw.json` and `gwcores.sha256`; `produce.mjs` K-S, K-J, R-W, `rn.mjs`, `gwrun` on the 16 pins, each equal to `pinsgw.json`, every record with `seconds: null`, written to `$S/dev/pins/`; `--states 0` on S32/T2 against `pinsgw.json`'s `gw-state` picks; `--states-all` on S32/T1 | S16, S32, S64, S32P; T1 to T4; no time recorded |
 | A2 | `cmp.mjs logits` on pin files and planted copies of those files (a comparer reads them; no engine runs on them); `cmp.mjs timing` on hand-written raw files and on the neutral module's lines; `normalise.mjs` on pin files and on hand-made files with planted non-finite steps (no engine); `g2.mjs` without plant P2 (P2's planted core is not a pinned core; P2 runs first in session 1's `pre`), and P2's sector arithmetic on `--states-all` output; `g4.mjs` (a); `g5.mjs` and `g12.mjs` on the pins' T4; `g3.mjs` with P3 on `cores.mjs` output against itself; `g7.mjs`'s recipe machinery on a stand-in evaluator over pinned runs | pinned cores, T1 to T4 |
 | B | the server's headers, logs, `/steal`, PUT; the driver's launch, placement, tree, keys, CDP switch, `--regime`; the page host's `load`, `equality` and `first` for K-S/C, K-J/C, R-W/C against Node; G6 with P6; `warmup` and `block` on the neutral module and on K-S/C A against A2 | pinned cores, T1 to T4; neutral module |
-| C1 | `onnx_gen.mjs` on S32 (both graphs, round trip, plants a to d written and decoded, counts; a generator, no engine); ORT and RT `create` and `pass` on the TRUE graphs of S16 to S32P on T1 and T3 only, as a function check against the pin files (distances only, no time; T2 and T4 are left out, since G8's staked distances are read on T2 and T4 opens with T2's first 100 bytes); the reset of the step regime checked by running T1 twice in one instance; zero-length past tensors accepted by both (section 14, item 12); `first(byte)` on T1's first byte; `fetch_ort.sh`, `build_rten.sh` whole | pinned cores' TRUE graphs, T1 and T3; no planted graph is run; no time taken |
+| C1 | `onnx_gen.mjs` on S16 to S32P (both graphs, round trip) and on S32 with plants a to d written and decoded, counts (a generator, no engine); `arms/ort.mjs` and `arms/rt.mjs` against stand-in runtimes the test writes (objects with the functions of `ort.wasm.min.mjs` and of `rten.js`, by the names and argument order of their type files: onnxruntime-web 1.31.1's `types.d.ts` with onnxruntime-common's `dist/esm/inference-session.d.ts` and `tensor.d.ts` as `fetch_ort.sh` unpacks them, and the build's `rten.d.ts`; returning fixed rows), so that `create`, `pass`, `step`, `first`, the reset of the step regime, the zero-length past at position 0, the release of tensors and `dispose` are exercised with no runtime; `ort-wasm-simd-threaded.wasm` and `rten_bg.wasm` only compiled and their imports and exports listed, never instantiated; `fetch_ort.sh`, `build_rten.sh` whole | no tolerance arm is started (no session, no `new Model`); no planted graph is run; no time taken |
+| C1w | `test/c1w.mjs` first writes the TRUE graphs (batch and with-past) of S16 to S32P with `node onnx_gen.mjs --core $S/dev/a1/data/cores/<CORE>.core --q <q> --atoms <a> --graph batch\|past --out $S/dev/c1w/graphs/<CORE>.<batch\|past>.onnx` (the cores as A1's test wrote them). `test/onnx_walk.mjs`: its own decoder reads those files, and its walker works them node by node in f32, each sum in ascending order, the softmax and GELU as `engine/kernel/SPEC_GOLDWORM.md` works them, on T1 to T4 (T4 with its reset; the with-past graph from zero-length past tensors). Before every graph and sequence it calls `assertAllowed({engines: ['WALK'], modules: [{key: 'graph/<CORE>.<batch\|past>', sha256: <the graph file's>}], cores: [{name: '<CORE>', sha256: <the core file's>, file: <its path>}], seqs: [{name, sha256}], timing: null, cold: false, recorded_time: false, pageEngine: false})`. Its logits are compared with `$S/dev/pins/<CORE>/<T>.logits` by bits, one line a core, graph and sequence, `C1w <CORE> <graph> <T> steps <n> differing bits <count>`; a difference is traced to its node and mended, in the writer or in the walker, before the instrument commit (a difference left open stops that commit). The ONNX project's checker (`onnx.checker.check_model`, full check) reads the same files as a child process, `python3 -I $S/scripts/onnx_check.py $S/tools/pyonnx <files>`, which prints one JSON object, `{"onnx": <version>, "files": [{"file", "bytes", "sha256", "ir_version", "opsets", "nodes", "op_types", "inputs", "outputs", "check": "ok" \| "FAIL", "error"}]}` (`error` only on a FAIL), and exits 0 only when every file's `check` is `ok`; `test/c1w.mjs` reads its exit code and its JSON; the session lead supplies that script, the `onnx` package under `$S/tools/pyonnx/` and the ONNX protobuf schema under `$S/dl/onnxproto/`, all in scratch and none a file of the repository; `test/c1w.mjs` writes the package's version and the script's sha256 to its `DEV_SEEN` lines. Exit 0 when every count is 0 and the checker passes every file, else 1 | pinned cores, T1 to T4; a test and no arm; no ONNX runtime is started; no time taken |
 | C2 | `ks_write.mjs` on S16Z to S32PZ (a writer; the files read back with its own reader, header names and shapes against `model.safetensors`'s header, plants a to c written, counts); `fetch_ks.sh`; `arms/ks.mjs` against a mock glue the test writes (an object with the functions `engine.js` exports, by their names and argument order as read from RATCHET's `engine.js` source, returning fixed rows), so that `create`, `pass`, `first`, `info` and `dispose` are exercised with no engine; `engine.wasm` only compiled and its imports and exports listed (`WebAssembly.compile`, `Module.imports`, `Module.exports`), never instantiated; G8's arithmetic (distances, VOID, the ladder's bookkeeping) on hand-made logits arrays | the KS engine never runs (no `createEngine`, no instantiation); no planted graph or file is run; G8's plants run first in session 1's F1 and F2 |
 | D1 | `timing/core.mjs`'s schedule (pure); `node.mjs` and `page.mjs` on the neutral module (cells and GATE design) and on K-S or K-S/C A against A2; `seal.mjs` writer, `pack`; `g10.mjs a` on neutral-module lines | neutral module; one module (`gw.wasm`) A against A2 on pinned cores, T1 to T4 |
-| D2 | `cold.mjs` trials on the neutral module and on K-S/C A against A2 on S32; G9 with P9 and P9b on the neutral module and K-S/C | as D1 |
+| D2 | `cold.mjs` trials on the neutral module and on K-S/C A against A2 on S32, each between its marks; G9 with P9 (both runs) and P9b on K-S/C with the pinned S32 in place of S32Z (the arm's files `gw.wasm` and `core/S32`; the guard refuses S32Z before the instrument commit): the worded run reads `m = 0` with row (i) green on both trials, the replacement run reads `m = 2` with row (i) red on its second trial (a replacement that reads `m = 0` here is reported before the instrument commit), and row (ii) is red on the second trial of every plant run; `readStored` called twice on those stored files, with an `onSectors` that keeps its argument, gives the same return and the same argument, and its `standing` agrees with `p9Verdict`'s; `readStored` with a `fns.rowI` that throws when called before `onSectors` has returned completes; each plant's `g.sector`, `g.plantRow` and `g.plant` calls give one label per arm, the label of that arm's `g.plant` call, every `g.note` line of a plant names that arm, and `finish` reads the plants as section 2.7 has it; `splitMarks`, `rowI` and `p9Verdict` on hand-made lines: a mark absent, a mark doubled and a mark of another trial between a pair (each in `broken`, and, through `g.fault` and `g.finish`, the line `G9 fault: marks of trial <key>: ...`, no `g.row` call for that trial, `not read: 1` on its cell's line, and exit 5), a file fetched twice (row (i) red), a file of another arm among the fetches (`other` 1, the row green), a line of one of the arm's files that carries another trial's `t=` (in `query`, `ok` null; through `g.fault` and `g.finish` the line `G9 fault: query of trial <key>: ...` and exit 5), a line of one of the arm's files outside every pair that carries a trial's own `t=` (the same), a line of a file outside the arm's list that carries another trial's `t=` (`other` 1, the row green, no fault), `p9Verdict` with `m: 2` and row (i) green on both trials (the fault; through `g.fault` and `g.finish` the fault line and exit 5), `p9Verdict` with both runs read at `m: 0` (`standing: 'none'`, `convicted: false`), and `p9Verdict` with one run `null` (`standing: null`, `convicted: null`, the run in `faults` with `why: 'marks'`; through `main` on a hand-made record (`main` with `stored: true` under `$S/dev/d2/`, on hand-made logs and keys of one attempt and a `gates/g9.json` that holds `gate_fault: true`; the cases above that reach `g.fault` and `g.finish` run the same way), the lines `G9 plant P9 <run> K-S_C sector: not read (marks)` and `G9 plant P9 K-S_C stands: not read`, and no `g.sector` call for P9); every program of the row called through its `main` with `runDir` and `out` under `$S/dev/d2/` | as D1 |
 | E | `run.sh --dry-run`; `g0.mjs` against a scratch commit of a test branch tree (no push), `--out` under `$S/dev/`; `g11.mjs`; `provenance.mjs --instrument`; `score.mjs` on a hand-written fixture record (values written by hand, no engine) | no engine |
+| chain | `test/chain.mjs` (the integrator): the generator; the Node and native producers; rule 1's tables with both comparers (a copy of `cmp.mjs` standing for the blind one); the page producers and rule 2's pairs; G4 (a), G5, G12, G6 on those files; `g8.mjs --dev`; the timing hosts and G10 a; the cold trials and G9 with P9's two runs and P9b on K-S/C; the seal's pack; `readcells` and `score.mjs` over the development record; under `$S/dev/chain/` (each program's `main` called with `runDir` and `out` there), laid out as section 11 lays out `$RUN` and `$R` | pinned cores, T1 to T4; the neutral module; `gw.wasm` A against A'; no tolerance arm; no plant run on an engine but those the rows above allow |
 
 ## 13. Read against the stake
 
@@ -1618,7 +1972,7 @@ prints goes into `DEV_SEEN.tsv`, section 11):
 | §8 | G6, P6 | `gates/g6.mjs`, `page/host.js` marker |
 | §8 | G7: P7 count over S32/T1 and the C2 fallback chosen before the 20 runs; 20 runs; P7; P7b on COLD/T1; exchanges capped at three, states after exchange named | `gates/g7.mjs`, `g7.recipe.json` |
 | §8 | G8: terms, floor, plants a to d, VOID and 8 replacements, (i), (ii) printed, EXP bound, ladder, one-byte runs, P8 with sectors, red per core | `gates/g8.mjs`, `onnx_gen.mjs`, `ks_write.mjs` |
-| §8 | G9: new process and profile, one context and page, cache disabled, no-store, unique URLs, fetch once, process keys; P9, P9b; warm second load printed | `gates/g9.mjs`, `timing/cold.mjs`, `page/driver.mjs`, `page/server.mjs` |
+| §8 | G9: new process and profile, one context and page, cache disabled, no-store, unique URLs, fetch once in the trial (its fetches read between its marks), process keys; P9 (as worded, and its replacement), P9b; warm second load written beside and reported in the results | `gates/g9.mjs`, `timing/cold.mjs`, `page/driver.mjs`, `page/server.mjs` |
 | §8 | G10a: GATE groups, A A' A'' and three plants with their sectors printed first, `L_G`, P2-doubled and P14 separated, digests, regime rows, isolation and tick; P10c; red stops the host's parts | `timing/node.mjs`, `timing/page.mjs`, `gates/g10.mjs`, `run.sh` |
 | §8 | G10b: M = 24, digests, separations, median rule, both comparers EXACT (sealed groups inside the seal) | `gates/g10.mjs` |
 | §8 | G11, P11 | `gates/g11.mjs` |
@@ -1657,13 +2011,14 @@ prints goes into `DEV_SEEN.tsv`, section 11):
 10. In part H rounds are outermost and cells inside; in warm parts cells run one after the other.
 11. ORT and RT instances import their glue under distinct URLs, since each glue holds one wasm instance per module
     record; otherwise "two instances of the same bytes" is one runtime.
-12. The with-past graph starts from zero-length past tensors; the input and output names are fixed in section 4. Whether
-    ORT and rten accept a zero-length dimension is read in C1's development test on S32/T1. If a runtime refuses it,
-    the generator also writes, for that runtime's use at a reset only, the same nodes without the past inputs
-    (`<CORE>.past0.onnx`: inputs `token`, `pos`; outputs `logits`, `present_k_<l>`, `present_v_<l>` of one row), the
-    adapter runs it at position 0 and the with-past graph from position 1, and G8 gates the pair as the with-past
-    graph. The form is settled by the session lead before the instrument commit, which is where a graph's form
-    belongs (stake §18 item 3); a graph a runtime still does not load leaves its cells unread, as stake rule 6 states.
+12. The with-past graph starts from zero-length past tensors (`P = 0` at a reset), the stake's "256 runs of the
+    with-past graph"; the input and output names are fixed in section 4. No run before the instrument commit reads
+    whether a runtime takes a zero-length dimension (section 12): rten's `concat` takes empty inputs by its own tests
+    (`src/ops/concat.rs`), and ONNX Runtime's tensors carry a zero dimension. A runtime that refuses it at G8 turns
+    G8 red for that graph, and the stake's "A red G8 leaves that arm's cells on that core (and regime) unread and
+    listed" covers ORT and RT alike; for rten rule 6 adds that "what would be tried is recorded in the results" (a
+    first-step graph without the past inputs, through the function gate again, by amendment). No second graph form is
+    built.
 13. P7 is run on S32/T1, where its sector is counted; S32 is not a G7 gate core. Its count, and the C2 fallback when
     the count is 0, come before G7's 20 runs.
 14. P5 runs on S32/T7; P12 on T3 of every core; P1 flips bit 0 of byte 100 of `gw.wasm`; G4's planted pairs come from
@@ -1680,7 +2035,10 @@ prints goes into `DEV_SEEN.tsv`, section 11):
     other rule's precondition needs rule 1. A red G6 makes rules 2 to 7 NOT-READ but not rules 1 and 8, so `run.sh`
     skips the page parts and still runs J, G and A. A DIFFERS is run again in order on the same bytes and compared, then
     the session stops and returns (stake §11).
-21. A G9 trial that fetches an `/f/` file outside the arm's list is red: such a file is not named in G1's list.
+21. A G9 trial that fetches an `/f/` file outside the arm's list: the stake's row (i) counts the arm's files and names
+    no other. The count of such fetches is printed per cell (`other files: EXACT` or the count) and decides nothing;
+    row (i) is the stake's (section 9.13). Their queries are not read either: the query fault of item 37 reads the
+    arm's files only.
 22. Rule 4's and rule 7's NOT-READ answers are "printed at once" when their condition "holds without any sealed time"
     (stake §6), and "no cell read" is one of the conditions; a sealed cell is unread when a pass's digest voids it.
     Stake §7's point 3 lets a gate over sealed lines print "EXACT or the count of rows that differ". So G10b gives two
@@ -1696,7 +2054,8 @@ prints goes into `DEV_SEEN.tsv`, section 11):
     counters, the part's start and end times, the page server's logs) goes only under `sealed/`: the gaps between
     unsealed readings would give the sealed times by subtraction. The committed side lines there carry `steal_delta`.
     Part H prints only ORT's and RT's probe times; K-S/C's probe goes to the seal with KS's and R-W/C's, since K-S/C
-    is arm A of the two sealed cold cells. Rule 7's ORT and RT cells are printed whole from a comparer run on those two
+    is arm A of the two sealed cold cells. The logs of G9's plant servers lie under `sealed/plants/` for the same
+    care: a plant's first trial on K-S/C is a cold load of that arm (section 9.13). Rule 7's ORT and RT cells are printed whole from a comparer run on those two
     cells alone (group `COLD-OPEN`), so no figure of group COLD leaves the seal.
 26. The logits bank ref is named `refs/bank/<date>/kernel.gw.infer1/logits-s<n>`; the stake names only the seal's.
 27. Every page is cross-origin isolated and `host.js` refuses otherwise, except the P10c probe.
@@ -1707,30 +2066,77 @@ prints goes into `DEV_SEEN.tsv`, section 11):
 
 29. G9's plant P9 ("the HTTP cache on and the same URL") cannot show "a missing fetch" while the server sends
     `Cache-Control: no-store`, which G9 itself requires: a no-store response is never stored, so the second trial
-    fetches again. P9 is built as Amendment 1 states (`conformance/omega/GW_INFER1_AMEND1.md`): the plant's
-    server copy sends `Cache-Control: max-age=3600`, the cache switch is off, both trials use the same URLs in one
-    browser process, and the plant's row is the fetch log's (row (i)).
-30. "A cell whose own nulls exceed `L` is named" (stake §7): `L` is the largest `|ln n|` over every null of the group,
+    fetches again and the plant's count in its own sector is zero. Stake §8 has a plant whose count is zero replaced
+    before its gate runs, and names no replacement for P9. `g9.mjs` runs P9 as worded and a replacement with the
+    server's header off as well, and convicts the plant that stands by the stake's own sentence (section 9.13;
+    Amendment 1, item 1, points 1 to 7). The amendment's rulings (a) and (b) ask that the replacement be P9 from the
+    start and that row (i) alone convict it; (b) changes a criterion; both are before the research lead and are not
+    in force.
+30. The stake's "a cell whose own nulls exceed `L` is named" (stake §7): `L` is the largest `|ln n|` over every null of the group,
     the cell's own included, so `own_L <= L` always. `score.mjs` names the cells whose `own_L` equals `L` (the cells
-    that set the band); the literal condition never fires (Amendment 1, item 3).
+    that set the band) in the groups whose band is printed; for groups KS and COLD the naming stays in the seal and is
+    written by `score_sealed.mjs`; the literal condition never fires (Amendment 1, item 3).
 31. Every plant is a change to a copy (stake §8). P6 is a marker edit in a copy of `page/host.js`, the page host the
     stake names, served by the committed server from the plant tree; P10c and P9 are marker edits in a copy of
     `page/server.mjs`. No committed file carries plant code.
 32. COLD's subnormal counts are "printed before any gate reads COLD" (stake §4); G3 reads COLD's bytes (its digest)
     before any evaluator is allowed to read a new core (stake G3: "before any engine reads a core outside the four pinned"), and
     the counts need an evaluator. Both orders cannot hold. The counts are printed in `pre` right after G3, before part
-    E, so before every gate that reads COLD's logits (G4, G5, G7, G12): Amendment 1, item 2.
+    E, so before every gate that reads a value or a logit of COLD (G7 reads COLD among its gate cores; G8 reads it on
+    ORT and RT); G1 and G3 read COLD's bytes for digests only: Amendment 1, item 2.
 33. G2's "H-R through `pingw`": `pingw` writes its cores from the referee, not from the core files; G2 holds its 16
     files to `pinsgw.json` as staked, and G1 cannot name the cores `pingw` used by digest of opened files (it opens
-    none).
+    none): G1's row names `pingw`'s binary and its source `pingw.rs` by sha256 and states that it opens no core file
+    and no sequence file (Amendment 1, item 4).
 34. `$S/target/release/examples` holds `gategw_ref`, `gwcore` and `pingw` (checked in the mend); `gwrun` is not there.
     `build_ratchet.sh` builds `gwrun` by name, and `pingw` by name again so that G1 names the binary as built for the
     run.
-35. Stake §18 item 2 lets an engine run the four pinned cores on T1 to T4 "for equality". C1's development test runs
-    ORT and RT on the pinned cores' TRUE graphs on T1 and T3 and prints their distance from the pin files, with no
-    time taken: a tolerance arm's check of equality is a distance. It is kept off T2 and T4, so no distance G8 stakes
-    (T2, T5) is seen before the gates. Every quantity it prints goes into `DEV_SEEN.tsv` (stake §18 item 5), and the
-    reading is reported to the research lead with the results.
+35. Stake §18 item 2 lets an engine run the four pinned cores on T1 to T4 "for equality". A tolerance arm has no
+    equality in bits to show, so ORT, RT and KS are not started before the instrument commit (Amendment 1, item 5):
+    their adapters run against stand-in runtimes, their modules are compiled and listed, and the ONNX writer is
+    checked by its own decoder, by the second decoder and node walker of `test/onnx_walk.mjs` held to the pin files
+    by bits, and by the ONNX project's checker run from the session's scratch. Their first run is G8's. Every
+    quantity a development run prints goes into `DEV_SEEN.tsv` (stake §18 item 5).
+36. G9's row (i) reads "fetched exactly once in that trial" (stake §8), and the stake does not say how the server's
+    log shows which trial a fetch is in. The unique query does it for the part's trials and cannot for P9's, whose two
+    trials share their URLs by the stake's own construction. The driver therefore sends the server a mark before and
+    after every cold trial, staked or planted, and a trial's fetches are the log lines between its marks (sections 6.1,
+    6.2 and 9.13). On a trial whose URLs carry a query of its own the marks place a fetch, and a line of one of the
+    arm's files whose query does not agree with its place is a fault of the gate (item 37), not a red row: the
+    stake's rows do not read the query, which is how the stake builds a trial. This file's first design counted a fetch to a trial by its query alone; Amendment 1's second read found that such a
+    row cannot tell P9's two trials apart.
+37. Three findings are faults in G9's own rows and no verdict: a trial whose pair of marks is broken; a trial whose
+    arm's files are fetched with another query between its marks or with its own query outside them; and a P9 run
+    whose count is `1` or more with row (i) green on both trials. The stake names no step for any; the campaign's
+    procedure does (a fault in a gate is mended by an amendment committed alone before the rerun): `g9.mjs` exits 5,
+    the session's remaining parts run, and no later session, no `final` and no scoring step starts before the mend.
+    The first two are treated as lying in the stored log, whatever their cause, so no reread clears them: whatever
+    file the mend touches, the sessions already taken are void and are run again, in their order from session 1, a
+    reading of the session's beyond stake §18 item 4 where the stake names no step (Amendment 1, item 1, point 6). A
+    mend that touches a timed-path file voids them too (stake §18 item 4), and they are run again. After a mend of the third that touches no timed-path file, G9 is read again from the
+    stored logs (`g9.mjs --stored`), and in sessions 1 and 2 the session's seal gets a further, tagged pack at each
+    reread (sections 8, 9.1 and 9.13; Amendment 1, item 1, point 6).
+38. P9b is convicted by the stake's sentence as P9 is (G9 red on its run, on either row); the row that shows its
+    sector is (ii). Its two trials carry unique URLs, so the query fault is read on them, as on a trial of the part
+    (section 9.13).
+39. P7b's sector is COLD's four subnormal counts (stake G7, "Nonzero in": "section 4's counts"), printed in `pre` and
+    in G7's step (1) through `g.note`. The head of stake §8 has a plant whose count is zero replaced and names no
+    replacement of P7b; the stake's misfit row M-EMPTY-SECTOR names what a zero count means: "a zero count is a
+    surprise (section 11) and COLD is then reported as a core without travelling subnormal values". The instrument
+    follows that row: a zero count does not make G7 red by itself; G7 FAILS on P7b when no logit differs, the stake's
+    sentence; and the results print the surprise and report COLD as the row says (section 10.5, item 8). Amendment 1,
+    item 1, point 5 reads P9's two zero counts otherwise, since for P9 the stake names no outcome. G7's record keeps
+    P7b with `sector: null` (section 2.7). Two readers of Amendment 1 differed on this case; it is reported to the
+    research lead with that amendment's item 1, point 5.
+40. P7's two counts at 0 (C3, then the C2 fallback): the head of stake §8 has the plant replaced again, and the stake
+    names no further replacement. A count of 0 means that no EXP output of the planted S32/T1 run differs from the
+    counting copy's, so the plant changes no logit of that run, and a logit there that differs from K-S's S32/T1
+    file would be B-JS's own difference, not the plant's. The session's reading, as Amendment 1, item 1, point 5
+    reads P9 with no nonzero form: G7 is red, and the case is reported to the research lead with that point.
+    `g7.mjs` records it without running steps (3) to (5): `g.plant('P7', false, {standing: 'none'})`, the lines
+    `G7 plant P7 stands: none` and `G7 plant P7b: not run`, and no call for P7b; the results print P7 as "no nonzero
+    form" and the surprise "COLD's subnormal counts at zero, or P7b not convicted" as `true (P7b not run)` (section
+    10.5, items 4 and 8).
 
 ## 15. Review and mend
 
@@ -1782,13 +2188,109 @@ made to this file after the mend:
 | S2 | G3 compares the instrument's files with the blind generator's output made here with `--skeleton` (the returned `gen.sha256` has no K core), takes every digest itself, and holds the returned list to this run | §1, §9.6 |
 | S3 | G7's recipe is a list of text operations (`replace`, `clone`, `append`) written by the session lead; the mend's form could not count a plant on a constant defined outside EXP | §9.8 |
 | S4 | parts B and H print over their sealed lines only EXACT or a count for the digest tie (stake §7, "The seal", point 3), not a line a trial | §8 |
-| S5 | the development function check of ORT and RT is on T1 and T3 only, off G8's staked sequences; `g8.mjs --dev` takes T1 and T3; the KS adapter is tested on a mock glue and `engine.wasm` is never instantiated before the instrument commit | §12, §14 item 35 |
+| S5 | the development function check of ORT and RT is on T1 and T3 only, off G8's staked sequences; `g8.mjs --dev` takes T1 and T3; the KS adapter is tested on a mock glue and `engine.wasm` is never instantiated before the instrument commit (replaced after the amendment's read: row R3) | §12, §14 item 35 |
 | S6 | G10b gives two counts a sealed group in place of a per-cell void flag; "no cell read" is decided from the counts | §2.7, §8, §9.14, §10.2, §10.3, §14 item 22 |
-| S7 | a runtime that refuses a zero-length past is answered by a position-0 graph from the same generator, settled before the instrument commit | §14 item 12 |
-| S8 | plant P9 as Amendment 1 states | §9.13, §14 item 29 |
+| S7 | a runtime that refuses a zero-length past is answered by a position-0 graph from the same generator, settled before the instrument commit (replaced after the amendment's read: row R4) | §14 item 12 |
+| S8 | plant P9 as Amendment 1 states (replaced after the amendment's read: row R1) | §9.13, §14 item 29 |
 | S9 | Playwright loaded through `createRequire`; `DEV_SEEN` rows written per package | §6.2, §11 |
 
 Kept from the mend after a second look: every cold trial imports all five adapters before `t0`, so the part outside
 the window is the same bytes for every arm and the window opens at the arm's first file (stake rule 7: "from the start
 of the first fetch to the first logits"; the files of an arm are its module, its glue and its core, graph or dense
 file, section 9.13); part H keeps K-S/C's probe time in the seal with KS's and R-W/C's.
+
+**After Amendment 1's independent read** (`conformance/omega/GW_INFER1_AMEND1_REVIEW.md`). Each row is a change made to
+this file with the amendment's mend, before any code:
+
+| id | what | where |
+|---|---|---|
+| R1 | plant P9 runs by the stake's words in their order: the run as worded, the replacement a zero count calls for, conviction by the stake's sentence; Amendment 1 item 1 changes a criterion, is before the research lead and is not in force | §9.13, §10.2, §14 item 29 |
+| R2 | the cells that set a band are named only in the groups whose band is printed; for groups KS and COLD the naming stays in the seal | §10.3, §14 item 30 |
+| R3 | ORT, RT and KS are not started before the instrument commit; adapters against stand-in runtimes; a second decoder and node walker held to the pin files by bits (package C1w); the ONNX project's checker from scratch; `g8.mjs --dev` on K-S/C | §1, §12, §14 item 35 |
+| R4 | zero-length past tensors only; no first-step graph is built | §14 item 12 |
+| R5 | `trace`'s time line is taken through a pipe and dropped; before the instrument commit `trace` is started by `rn.mjs` only | §5.2, §12 |
+| R6 | COLD's counts come after the gates that read COLD's bytes for digests (G1, G3) and before every gate that reads a value or a logit of COLD | §14 item 32 |
+| R7 | G1's row for `pingw` names its binary and `pingw.rs` by sha256 | §9.4, §14 item 33 |
+
+**After the second read of the amendment as mended** (the same review file). Each row is a change made to this file
+with that read's findings, before any code:
+
+| id | what | where |
+|---|---|---|
+| T1 | G9's row (i) reads a trial's fetches between the trial's two marks; the first design counted a fetch to a trial by its query, which P9's two trials share, and could not tell them apart | §6.1, §6.2, §7.4, §9.13, §13, §14 item 36 |
+| T2 | P9's count `m` is taken per trial and file; `g9.mjs` makes every plant run and prints every sector and the standing plant before it reads a row; the plant runs' logs are named, apart from part H's sealed log | §9.13, §11.1 |
+| T3 | a fault in G9's own row (a count of `1` or more with row (i) green) exits 5; later sessions and `final` wait for the mend; the verdict stays the stake's sentence | the conventions, §9.1, §9.13, §14 item 37 |
+| T4 | part H's hour bound counts 12 plant trials | §7.8 |
+| T5 | the node walker calls the guard as engine `WALK`: TRUE graphs of the pinned cores only | §12 |
+| T6 | nine authors; what C1w writes from; a difference the walker finds is mended before the instrument commit; the checker's version and its script's digest recorded; "No Python in the repository" | head, §1, §12 |
+| T7 | P9's second loads listed under "reported beside"; why they are no sealed quantity | §9.13, §10.5, §13 |
+| T8 | a refused zero-length past: G8's own sentence for ORT and RT, rule 6's for rten | §14 item 12 |
+| T9 | the ONNX Runtime type files named | §12 |
+| T10 | G1's row for `pingw`: the binary's digest held as every engine's, the source's digest and the statement printed | §9.4 |
+
+**After the third read of the amendment and of this file as mended twice** (the same review file). Each row is a
+change made to this file with that read's findings, before any code:
+
+| id | what | where |
+|---|---|---|
+| U1 | the driver opens and closes a second page of one context and a context of one browser (`newPage`, `closePage`, `newTrialContext`, `closeContext`, `open`); the call sequence of each plant run | §6.2, §9.13 |
+| U2 | a plant trial's rows are the plant's evidence and no rows of the gate (`g.plantRow`); `g.fault`, `gate_fault` and exit 5 in the gate library | §2.7, §9.0, §9.13 |
+| U3 | `g9.mjs --stored` reads G9 again from the stored logs and keys; the plant trials' keys are stored; a tagged second pack | §8, §9.1, §9.13, §11.1 |
+| U4 | a broken pair of marks is a fault of the gate on any trial, and no red row; lines are taken in the order of `n`, assigned at arrival | §6.1, §9.1, §9.13, §14 item 37 |
+| U5 | a mend that touches a timed-path file voids the sessions taken; `score.mjs` and `score_sealed.mjs` refuse while a fault stands; sessions after a mend name its commit | §9.1, §10.1, §10.4 |
+| U6 | the plant servers' logs lie under `sealed/plants/`, with a store and a put log of their own; the plant trials' keys and URLs are named; `<arm dir>` | §6.1, §8, §9.13, §11, §14 item 25 |
+| U7 | row (i) is the stake's: a fetch of a file outside the arm's list is counted and printed and decides nothing | §9.13, §14 item 21 |
+| U8 | row (ii) on a plant trial reads against the part's trials and the earlier plant trials; P9b is convicted by the stake's sentence | §9.13, §14 item 38 |
+| U9 | the server sends no validator and answers a file whole | §6.1 |
+| U10 | C1w's row: the graph files, the guard call, the pin files, the checker's command and who supplies it, the printed line and the exit; `WALK` holds a graph to its own source core | §12 |
+| U11 | every author named by a code, the shared libraries' author L and the integrator I among them; `trace`'s time line dropped unread; the `run` field of a line written beside; the digests list committed unread | head, §1, §3.8, §5.2, §7.9 |
+| U12 | the program form (a command line over exported functions); the integrator's chain test; package A2's second test file | conventions, §1, §12 |
+
+**After the fourth read of the amendment and of this file as mended three times** (the same review file). Each row is
+a change made to this file with that read's findings, before any code:
+
+| id | what | where |
+|---|---|---|
+| V1 | a plant trial's rows, its run's sector line and its `stands` line carry the label of its arm's `g.plant` call (`P9 <arm dir>`, `P9b <arm dir>`); `g.note`; `finish` reads the plants from the `g.plant` calls, and a label with no `g.plant` call is an error of the gate | §2.7, §9.0, §9.13 |
+| V2 | a line of one of the arm's files whose query does not agree with its place between the marks is a fault of the gate, as a broken pair is, and no red row; a file outside the arm's list is read for no query | §9.1, §9.13, §12, §14 items 21 and 36 to 38 |
+| V3 | a broken pair or a query fault lies in the stored log: whatever the mend touches, the sessions taken are void and run again; a void session's record and run directory move under `void/<k>/` and its pack is banked with `--tag void<k>`; the reread on stored logs serves the fault of the reading only | §8, §9.1, §11, §14 item 37 |
+| V4 | `readStored`, called by the first run, by `--stored` and twice by D2's test; `p9Verdict` and `g.plant` take a run not read as `null` | §2.7, §9.13, §11.1, §12 |
+| V5 | every program exports `main(opts)` with `runDir` and `out`; `paths.at`; `copy`'s `root`; `openLines`, `pack` and `bank` as functions | conventions, §2.7, §8, §12 |
+| V6 | a second fault's record kept as `g9.fault.<k>.json`; `score.mjs --commits` on the research lead's word; `score_sealed.mjs` holds each pack to its committed sha256 and reads a session's `g9` pack in place of its first | §10.1, §10.2, §10.4, §11, §11.1 |
+| V7 | a faulted session packed as any other at the end of session 1 or 2; in session 3 the pack is `final`'s; the bank's date for a tagged pack | §8, §9.1 |
+| V8 | `beside.jsonl` appended by its two writers, with `part` and `attempt`; no other time of a plant trial kept; G9's one duration outside `gates/` | §3.7, §7.9, §9.13, §11.1 |
+| V9 | `lib/gate.mjs` writes `.out`; the order of the plant runs; a cold trial's call to the guard; A1's output directory and what its test does not print; the checker's output and exit; the pipes in nine table rows escaped, so that every table renders whole | §2.7, §3.7, §7.6, §9.13, §12 |
+
+**After the fifth read of the amendment and of this file as mended four times** (the same review file). Each row is a
+change made to this file with that read's findings, before any code:
+
+| id | what | where |
+|---|---|---|
+| W1 | `readStored` keeps the order of Amendment 1, item 1, point 2: it splits every log by its marks, computes every plant run's `m` and the plant that stands, and calls `onSectors` before it reads any row; `main`'s calls in their order; `readStored` takes its arms, cells and plant arms as arguments, so that D2's development record is read with its own lists | §9.13, §11.1, §12 |
+| W2 | a void session's packs and refs keep their names and move under `void/<k>/` and `void<k>/`; `bank` refuses a ref that exists; `void/<k>/void.json`; the void sessions run again in their order from session 1; one tag, `g9`; `score.mjs` lists the void sessions; `run.sh` and both scorers read the fault flag in `s1/` to `s3/` only; session 3's pack recorded in `s3/` | §8, §9.1, §10.1, §10.4, §10.5, §11 |
+| W3 | an error of a program that touches a sealed line: its text only under `$RUN/sealed/errors/`, its class and file elsewhere; `gate({sealed: true, runDir})`; the standard error of parts F1, B and H and of G10b under `sealed/run/`; a gate's record and `.out` written once, at `finish` or at `error`; `--stored` moves nothing on a throw | §2.7, §8, §11, §11.1 |
+| W4 | the labels of G7 (`P7` for P7 and its C2 form; `P7b`, whose four counts go through `g.note`) and of G10a (P10b's sector line through `g.note`); a replacement keeps its label; `finish` and a `null` plant; `standing: 'none'`; a run not read prints `not read`; a trial with no row read has no `g.row` or `g.plantRow` call; P9b's `g.sector` and `g.plant` calls | §2.7, §9.8, §9.13, §9.14 |
+| W5 | G9's plant logs, keys, rows and stores per attempt of part H; a server appends, and each log G9 reads has one server; P6's and P10c's servers log apart from their parts; `beside.mjs`, `g10.mjs a` and the P10c probe take `--attempt`, and a reader takes a part's beside lines of its complete attempt | §6.1, §7.9, §8, §9.11, §9.13, §9.14, §11, §11.1 |
+| W6 | the query fault in its full form in every back-reference and in D2's test; "treated as lying in the stored log, whatever its cause", and the void named the session's reading; §3.7's bar over every committed gate output; `at().root()`; `g9.fault.<j>`; `--commits` as a set with the rereads' commits; the left-over sentence on `g9.mjs`'s exports; row V1's wording: a plant's `g.sector`, `g.plantRow` and `g.plant` calls carry its label, and the per-run sector line and the `stands` line go through `g.note` | §2.7, §3.7, §9.1, §9.13, §10.1, §11, §12, §14 item 37 |
+
+**After the sixth read of the amendment and of this file as mended five times** (the same review file). Each row is a
+change made to this file with that read's findings, before any code:
+
+| id | what | where |
+|---|---|---|
+| X1 | an error of a gate over sealed lines: `gate()`'s `errorFile`, the path section 8 names, built by the gate's program; `.<j>` when the file exists; `e.file` as `rel()` gives it; the two comparers outside the rule, their standard output and standard error captured by `g10.mjs b` | §2.7, §8 |
+| X2 | a tagged pack at each reread of a session (`g9`, then `g9.<j>`); `pack` refuses to write over a pack or record, `bank` refuses an existing ref through `git update-ref`'s empty old value; the void seal holds every reread's record and ref, and a pack with no ref is banked before its file moves; `score_sealed.mjs` reads the last reread's pack | §8, §9.1, §10.4, §11, §14 item 37 |
+| X3 | G7: P7b's zero count read by the stake's misfit row M-EMPTY-SECTOR; P7 with no nonzero form red, the session's reading as for P9; a plant with no `g.sector` call kept with `sector: null`; the results' gate and surprise lines | §2.7, §9.8, §10.5, §14 items 39 and 40 |
+| X4 | G9: `COLD_ARMS` in `lib/names.mjs`, and `main`'s `arms`, `cells` and `plantArms`; the cell lines and `g.set('cells', ...)`; a trial with no row read still in later trials' row (ii); `standing` from the two `m`, checked against `p9Verdict`; `readStored`'s `fns`; D2's order test and its hand-made record | §2.7, §9.13, §12 |
+| X5 | P6's and P10c's stores apart from the part's; G6 reads P6's put log for P6's row | §6.1, §9.11, §9.14, §11.1 |
+| X6 | the first-run lines `gates/g8.mjs` prints as the program of parts F1 and F2 are the part's output, not a gate's; G10a: P2-doubled and P14 convicted on every core, P10c's `g.sector` and `g.plant` calls; the count lines of G9 and G10b through `g.note` | §2.7, §3.7, §9.14 |
+
+**After the seventh read of the amendment and of this file as mended six times** (the same review file). Each row is a
+change made to this file with that read's findings, before any code:
+
+| id | what | where |
+|---|---|---|
+| Y1 | the surprise "COLD's subnormal counts at zero, or P7b not convicted" printed `true (P7b not run)` when P7b did not run; P7b's zero count, on which two readers differed, reported to the research lead with Amendment 1, item 1, point 5 | §10.5, §14 items 39 and 40 |
+| Y2 | G10a: P2-doubled and P14 convicted by their rows' own test, `ln r_P > L_G` with the plant slower, on every core; `ln r_P10b` printed | §9.14 |
+| Y3 | P10c's sector line, its count the copy's construction as P9b's is, printed before the probe runs | §9.14 |
+| Y4 | a comparer's failed exit written as an error of `g10.mjs b` with the comparer's captured standard error as its file | §8 |

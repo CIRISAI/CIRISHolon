@@ -161,8 +161,9 @@ const FLAT: f64 = std::f64::consts::FRAC_PI_2;
 /// blocks, from the frozen RIPPLES-1 and RIPPLES-2), has no section in `FRAME.md` either; it is
 /// numbered last and told second, between one cell and the counted gap ([`TOLD`]). Scenes 14 and 15
 /// are `FRAME.md`'s "Three copies" and "One read, shared", told after scene 4 ([`TOLD`]). Scene 17,
-/// why light keeps one speed, is told between scene 4 and scene 14.
-pub static SCENES: [StoryScene; 19] = [
+/// why light keeps one speed, is told between scene 4 and scene 14. Scene 20, a read takes two (the
+/// research lead's, 2026-12-20), is told between scene 18 and scene 4.
+pub static SCENES: [StoryScene; 20] = [
     StoryScene {
         n: 1,
         name: "space and time come in pieces",
@@ -561,14 +562,38 @@ pub static SCENES: [StoryScene; 19] = [
         ],
         home: (crate::scenes::frame::ENCOUNTER_HOME, -FLAT, 0.66),
     },
+    StoryScene {
+        n: 20,
+        name: "a read takes two",
+        built: true,
+        sentences: &[
+            "A read takes two: a thing and its reader.",
+            "Steps turn the thing; only reads turn the needles.",
+            "After three frames they point opposite ways: one whole bit.",
+            "A new reader each frame never gets there.",
+            "The bit is in neither the thing nor the reader.",
+            "It is in how they line up, like depth for two eyes.",
+        ],
+        chips: &[Chip::Measured, Chip::OthersFirst],
+        credit: "von Neumann and Rau",
+        control: None,
+        fine: &[
+            "PROVED (lean/CIRISHolon/ReadWidth.lean; papers/one_walk/one_walk.tex, Definition 1.8 and Proposition 1.9). The thing meets a reader bit in |0> through a turn theta about A x sigma_x, A^2 = 1. On the value a = +1 or -1 of A the reader is left at (cos theta, -i a sin theta); the two records overlap by cos 2 theta (record_overlap), and one bit is written whole exactly when that overlap is 0 (one_bit_iff), at a quarter turn (quarter_turn). Each needle is the reader's spin on one value, (0, -a sin 2 theta, cos 2 theta), straight up before any read and drawn as thick as its value's weight: a half each here, the thing's spin along +x and the read along z.",
+            "PROVED (lean/CIRISHolon/ReadStack.lean; one_walk.tex, Definition 1.10 and Theorem 2.6). One reader kept across the beat is turned further by each frame's read (turn_step): after frames 1, 2 and 3 theta is pi/12, pi/6 and pi/4, each needle 30, 60 and 90 degrees from blank, the two in opposite senses, and the overlap 0.866, 0.5 and 0 (kept_stack, kept_three_thirds): one whole bit at the beat's end, the needles opposite. A new reader each frame opens to 30 degrees and stops; the joint overlap is the product (fresh_two), 0.866, 0.75 and 3 sqrt 3 / 8 = 0.6495 after three frames, never 0 (fresh_three_thirds).",
+            "THE THING. A word at a corner of the zone with two pi's, k = (pi, pi, 0) per cell. There every frame is +1 (conformance/unify/lorentz3c_runs/geometry/NODES.md; WordCost.two_frames_return), so the thing is given back at each frame's end and the reads made there stack on one kept reader. A hop of n half-cells along axis a turns its spin by exp(-i n q_a sigma_a), q = k/2: the stick turns during the hops and comes back, and the needles move only at the reads. The stick is the thing's own spin with its readers let go, Tr(rho sigma), and its length is the overlap: on the kept pair it is gone at the beat's end, and the reader alone holds an even mix of its two needles. The bit is in how the two line up.",
+            "COMPUTED AS YOU WATCH. The scene steps the thing's spinor hop by hop and turns each value's reader by each frame's read (ReadStack.turnBy), and draws those states (holon-draw-ladder, scenes/frame/takes_two.rs); its tests hold every needle and overlap at each frame's end to the closed forms above. The read is made once a frame, as ReadStack has it; the engine's own reader is turned after every hop by pi/60, fifteen turns making the same quarter turn (Definition 1.11; HandNineReader.kept_fifteen).",
+            "WHOSE RESULTS THESE ARE. Two records, one for each value a read can find, written by one reversible coupling of a thing and its reader, are von Neumann's measurement (Mathematische Grundlagen der Quantenmechanik, 1932, chapter VI), the step later called premeasurement; the reader is Stinespring's dilation, and the read with the reader let go is Kraus's form; a new reader each frame is the collision model of Rau (1963) and of Scarani, Ziman, Stelmachovic, Gisin and Buzek (2002). The walk's own: three frames' reads stack to one whole bit on one kept reader, and a fresh reader each frame never makes it whole (Theorem 2.6).",
+        ],
+        home: (crate::scenes::frame::mesh::TWO_HOME, crate::scenes::frame::takes_two::POSE.0, crate::scenes::frame::takes_two::POSE.1),
+    },
 ];
 
 /// The encounter (19) opens the story. Return to the mesh and the land in the cell's own
-/// band (space and time 1, a check once every frame 3, a read along one line 18, what mass is 4, why light keeps one speed 17, three
-/// copies 14, one read shared 15); the counted gap (2); the rest by number; and last the first frame
-/// (13) and its shake (16), the story's one jump back down the zoom, to the cell, under "the
-/// smallest and the biggest are tied together".
-pub const TOLD: [u8; 19] = [19, 1, 3, 18, 4, 17, 14, 15, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16];
+/// band (space and time 1, a check once every frame 3, a read along one line 18, a read takes two 20,
+/// what mass is 4, why light keeps one speed 17, three copies 14, one read shared 15); the counted gap
+/// (2); the rest by number; and last the first frame (13) and its shake (16), the story's one jump
+/// back down the zoom, to the cell, under "the smallest and the biggest are tied together".
+pub const TOLD: [u8; 20] = [19, 1, 3, 18, 20, 4, 17, 14, 15, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16];
 
 /// Where scene `n` stands in [`TOLD`].
 pub fn told_rank(n: u8) -> usize {
@@ -624,7 +649,7 @@ pub const END_SENTENCE: &str = "So the smallest thing, one frame, and the bigges
 /// The end panel's three controls, in words: two links to pages and one to start again.
 pub const END_LABELS: [&str; 3] = ["Predictions", "For scientists", "Start again"];
 
-/// The scene numbered `n` (1 to 17).
+/// The scene numbered `n` (1 to 20).
 pub fn scene(n: u8) -> &'static StoryScene {
     &SCENES[(n as usize).clamp(1, SCENES.len()) - 1]
 }

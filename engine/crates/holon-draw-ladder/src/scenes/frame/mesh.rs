@@ -1,8 +1,8 @@
-//! Scenes 1, 3, 18 and 4, the opening of the story, on the mesh: the walk in its own three
+//! Scenes 1, 3, 18, 20 and 4, the opening of the story, on the mesh: the walk in its own three
 //! directions, drawn by the kernel's tier COPIES (`engine/kernel/SPEC_COPIES.md`, `kernel_copies.wasm`,
 //! slot 5 of the tier bus), as scene 14 is, and scenes 3 and 18 by its fork, the tier LINE
-//! (`engine/kernel/SPEC_LINE.md`, `kernel_line.wasm`, slot 7). One rung tells the four; the story on
-//! rails says which.
+//! (`engine/kernel/SPEC_LINE.md`, `kernel_line.wasm`, slot 7); scene 20 by its own module, no kernel
+//! (`takes_two`). One rung tells the five; the story on rails says which.
 //!
 //! Scene 1, space and time come in pieces: one thing starts in one cell; each frame it moves one cell
 //! along each of the three directions; three frames make a beat; its front is light's, one cell a
@@ -18,6 +18,11 @@
 //! (`Read.read_mixture` on an empty mirror), and the part that turns is its mirror, drawn in white.
 //! Two bars hold the kernel's own numbers at the read.
 //!
+//! Scene 20, a read takes two (`takes_two`): a thing and its reader, the reader's two needles turned
+//! only by the reads, a third of the quarter turn a frame, until on one kept reader they point
+//! opposite ways at the beat's end (`ReadStack.kept_three_thirds`); beside it the same thing with a
+//! new reader each frame, which never gets there (`ReadStack.fresh_three_thirds`).
+//!
 //! Scene 4, what mass is: the three copies side by side, the read on copy one only
 //! (`OneClass.one_class_read`). The two the read does not touch spread at light's pace; the read one
 //! keeps its front at one cell a frame while most of it falls behind (the copies' spread,
@@ -29,6 +34,7 @@
 use super::kscene::{Player, Script, Seg};
 use super::kwalk::beat_start;
 use super::meet::label_at;
+use super::takes_two::{self, TakesTwo};
 use crate::story::{self, Chip, Readout};
 use crate::tier::{Call, Source, COPIES_SLOT, LINE_SLOT};
 use crate::view::View;
@@ -45,6 +51,7 @@ pub const MESH_UNIT: i32 = -37;
 pub const ONE_HOME: f64 = -37.95;
 pub const READ_HOME: f64 = -37.8;
 pub const LINE_HOME: f64 = -37.75;
+pub const TWO_HOME: f64 = takes_two::HOME;
 pub const MASS_HOME: f64 = -37.7;
 /// The pose: the 3D view of scene 14.
 pub const POSE: (f64, f64) = (-std::f64::consts::FRAC_PI_4, 0.45);
@@ -82,12 +89,13 @@ const BONE: [u8; 3] = [237, 233, 223];
 const BOX_FADE: f64 = 45.0;
 const MIRROR_FADE: f64 = 45.0;
 
-/// Which of the four scenes the rung is telling.
+/// Which of the five scenes the rung is telling.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Mode {
     One,
     Check,
     Line,
+    Two,
     Mass,
 }
 
@@ -97,14 +105,18 @@ impl Mode {
             Mode::One => 1,
             Mode::Check => 3,
             Mode::Line => 18,
+            Mode::Two => 20,
             Mode::Mass => 4,
         }
     }
+    /// The kernel player of a mode. Scene 20 runs no kernel: every method of the rung hands it to
+    /// `takes_two` before it would reach a player, and its index here is the LINE player's only so
+    /// that none can fail.
     fn index(self) -> usize {
         match self {
             Mode::One => 0,
             Mode::Check => 1,
-            Mode::Line => 2,
+            Mode::Line | Mode::Two => 2,
             Mode::Mass => 3,
         }
     }
@@ -196,9 +208,11 @@ pub fn along_across(o: &[f64]) -> (f64, f64) {
     (o[46] / n, o[44].hypot(o[45]) / n)
 }
 
-/// The opening's rung: scenes 1, 3, 18 and 4.
+/// The opening's rung: scenes 1, 3, 18, 20 and 4.
 pub struct Mesh {
     pub players: [Player; 4],
+    /// Scene 20's two pairs, a thing and its reader.
+    pub two: TakesTwo,
     pub mode: Mode,
 }
 
@@ -215,8 +229,10 @@ pub fn mode_at(z: f64) -> Mode {
         Mode::One
     } else if z < 0.5 * (READ_HOME + LINE_HOME) {
         Mode::Check
-    } else if z < 0.5 * (LINE_HOME + MASS_HOME) {
+    } else if z < 0.5 * (LINE_HOME + TWO_HOME) {
         Mode::Line
+    } else if z < 0.5 * (TWO_HOME + MASS_HOME) {
+        Mode::Two
     } else {
         Mode::Mass
     }
@@ -231,6 +247,7 @@ impl Mesh {
                 Player::new(0x0320, LINE_SLOT, script(Mode::Line)),
                 Player::new(0x0310, COPIES_SLOT, script(Mode::Mass)),
             ],
+            two: TakesTwo::new(),
             mode: Mode::One,
         }
     }
@@ -241,6 +258,9 @@ impl Mesh {
         &mut self.players[self.mode.index()]
     }
     pub fn beat(&self) -> usize {
+        if self.mode == Mode::Two {
+            return self.two.beat();
+        }
         let n = self.mode.scene();
         story::beat_at(n, self.player().t, story::reading_hold(n))
     }
@@ -286,6 +306,9 @@ impl Mesh {
         self.player().source()
     }
     pub fn line_text(&self) -> String {
+        if self.mode == Mode::Two {
+            return self.two.line_text();
+        }
         let f = self.frame();
         let src = self.source_now().words();
         match self.mode {
@@ -299,6 +322,7 @@ impl Mesh {
                 None => format!("frame {f} · before the read · {src}"),
             },
             Mode::Mass => format!("frame {f} · spread: light {:.2}, matter {:.2} cells · {src}", self.spread(1), self.spread(0)),
+            Mode::Two => String::new(),
         }
     }
     /// Scene 3: the checks made so far, and the seconds since the last.
@@ -314,7 +338,7 @@ impl Mesh {
     /// its turned part; in scene 4 the three side by side, across the screen.
     fn origin(&self, r: usize) -> [f64; 3] {
         match self.mode {
-            Mode::One => [0.0; 3],
+            Mode::One | Mode::Two => [0.0; 3],
             Mode::Check | Mode::Line => [-SPLIT, -SPLIT, 0.0],
             Mode::Mass => {
                 let o = (r as f64 - 1.0) * APART;
@@ -361,7 +385,7 @@ impl Scene for Mesh {
         Status::Simulated
     }
     fn source(&self) -> &'static str {
-        "The walk in its own three directions on the kernel's tier COPIES (kernel_copies.wasm): one thing from one cell on the cycled beat, one cell a frame along each direction (S1P's walk in every bit); the read at the beat's two ends turns part of it into its mirror (MirrorCarrier.lean); a copy the read does not sit on runs on exactly as it was (OneClass.lean). Scene 3's read is the tier LINE's (kernel_line.wasm), about one line: along it kept whole, across it faded by the read's keep (Read.lean, read_mixture)."
+        "The walk in its own three directions on the kernel's tier COPIES (kernel_copies.wasm): one thing from one cell on the cycled beat, one cell a frame along each direction (S1P's walk in every bit); the read at the beat's two ends turns part of it into its mirror (MirrorCarrier.lean); a copy the read does not sit on runs on exactly as it was (OneClass.lean). Scene 3's read is the tier LINE's (kernel_line.wasm), about one line: along it kept whole, across it faded by the read's keep (Read.lean, read_mixture). Scene 20's two pairs, a thing and its reader, are drawn from the read's closed forms (ReadWidth.lean, ReadStack.lean): the thing's spin stepped hop by hop at k = (pi, pi, 0), each value's reader turned by each frame's read, one reader kept across the beat beside a new reader each frame."
     }
     fn span(&self) -> (f64, f64) {
         (MESH_LO, MESH_HI)
@@ -373,23 +397,33 @@ impl Scene for Mesh {
         true
     }
     fn advance(&mut self, dt: f64) {
+        if self.mode == Mode::Two {
+            self.two.advance(dt);
+            return;
+        }
         self.player_mut().advance(dt);
     }
     fn begin(&mut self, n: u8) {
         self.mode = match n {
             3 => Mode::Check,
             18 => Mode::Line,
+            20 => Mode::Two,
             4 => Mode::Mass,
             _ => Mode::One,
         };
+        if self.mode == Mode::Two {
+            self.two.begin();
+            return;
+        }
         self.player_mut().begin();
     }
     fn story(&self) -> &'static [u8] {
-        &[1, 3, 18, 4]
+        &[1, 3, 18, 20, 4]
     }
     fn spotlight(&self, _z: f64, view: &View, beat: usize) -> Option<[f32; 3]> {
         // the exact thing each sentence names
         match self.mode {
+            Mode::Two => self.two.spotlight(view, beat),
             Mode::One => (beat == 0).then(|| self.circle(view, [0.0; 3])).flatten(),
             Mode::Check => {
                 if beat == 2 {
@@ -417,11 +451,19 @@ impl Scene for Mesh {
     fn story_at(&self, z: f64) -> Option<u8> {
         Some(mode_at(z).scene())
     }
+    fn say_at(&self, _z: f64, view: &View, beat: usize) -> Option<[f32; 2]> {
+        // scene 20's sentence stands above its two pairs; the kernel scenes' beside their rings
+        (self.mode == Mode::Two).then(|| self.two.say_at(view, beat)).flatten()
+    }
     fn chips(&self, _z: f64) -> Vec<Chip> {
         story::scene(self.mode.scene()).chips.to_vec()
     }
     fn readouts(&self, z: f64, width_px: f64) -> Vec<Readout> {
         let mut r = story::view_readouts(z, width_px);
+        if self.mode == Mode::Two {
+            r.extend(self.two.readouts());
+            return r;
+        }
         r.extend([
             Readout { label: "the frame the walk is on", value: self.frame() as f64, unit: "frames", engine_fn: "kernel tier COPIES, cp_t" },
             Readout { label: "how far the front has gone", value: self.reach(0), unit: "cells", engine_fn: "kernel tier COPIES, cp_out(32)" },
@@ -439,14 +481,24 @@ impl Scene for Mesh {
         Some(self.line_text())
     }
     fn tier_source(&self) -> Option<u32> {
+        if self.mode == Mode::Two {
+            return None;
+        }
         Some(self.source_now().code())
     }
     fn zoom_at(&self, t: f64) -> Option<f64> {
         // the rail's time for the scene being told; held at that scene's own home
+        if self.mode == Mode::Two {
+            self.two.rail.set(Some(t));
+            return None;
+        }
         self.player().rail.set(Some(t));
         None
     }
     fn overlay(&self, _z: f64, view: &View) -> Overlay {
+        if self.mode == Mode::Two {
+            return self.two.overlay(view);
+        }
         let b = self.beat();
         let mut labels = Vec::new();
         let mut put = |p: [f64; 3], o: [f64; 3], text: &str, dy: f32, c: [u8; 3]| {
@@ -488,6 +540,7 @@ impl Scene for Mesh {
                     return Overlay { marks, labels };
                 }
             }
+            Mode::Two => {}
             Mode::Mass => {
                 for r in 0..3usize {
                     let o = self.origin(r);
@@ -504,10 +557,21 @@ impl Scene for Mesh {
         }
         Overlay { marks: Vec::new(), labels }
     }
+    fn tiles_in(&mut self, z: f64, clock: f64, alpha: f64, view: &View) -> Vec<Tile> {
+        // scene 20 fits its two pairs to the window; the kernel scenes draw about their origin
+        if mode_at(z) == Mode::Two {
+            self.mode = Mode::Two;
+            return self.two.tiles(Some(view), alpha);
+        }
+        self.tiles(z, clock, alpha)
+    }
     fn tiles(&mut self, z: f64, _clock: f64, alpha: f64) -> Vec<Tile> {
         // the scene told at this zoom; on rails it is the one begun
         if mode_at(z) != self.mode {
             self.mode = mode_at(z);
+        }
+        if self.mode == Mode::Two {
+            return self.two.tiles(None, alpha);
         }
         let mode = self.mode;
         let origins: Vec<[f64; 3]> = (0..3).map(|r| self.origin(r)).collect();

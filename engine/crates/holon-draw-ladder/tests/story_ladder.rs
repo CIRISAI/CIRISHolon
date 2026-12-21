@@ -114,12 +114,13 @@ fn every_scene_has_a_sentence_a_standing_and_named_readouts() {
         }
         seen.push(n);
     }
-    // the order told: the opening on the mesh and the land (space and time 1, what a read does 3, what
-    // mass is 4, why light keeps one speed 17, three copies 14, one read shared 15), the gap (2),
+    // the order told: the opening on the mesh and the land (space and time 1, what a read does 3, a read
+    // along one line 18, a read takes two 20, what mass is 4, why light keeps one speed 17, three copies
+    // 14, one read shared 15), the gap (2),
     // something not nothing (5), the three-phase beat (6), atoms and molecules (9), the tiers between
     // (10), the record (11), the smallest and the biggest (12), and last the first frame (13) and its
     // shake (16)
-    assert_eq!(seen, [19, 1, 3, 18, 4, 17, 14, 15, 2, 5, 6, 9, 10, 11, 12, 13, 16]);
+    assert_eq!(seen, [19, 1, 3, 18, 20, 4, 17, 14, 15, 2, 5, 6, 9, 10, 11, 12, 13, 16]);
     // Zoom in from the encounter to the cell, and from the horizon to the first frame.
     let homes: Vec<f64> = (0..l.story_len()).map(|i| l.story_home(i).1).collect();
     let down: Vec<usize> = (1..homes.len()).filter(|&k| homes[k] <= homes[k - 1]).collect();

@@ -59,11 +59,13 @@ const SUPPLEMENT: &[(&str, &str)] = &[
     ("electron", "scene 17: 'Read once a beat, light and electron slow differently' (HAND-6's read)"),
     ("fade", "FRAME.md scene 3: 'What lies across it fades a little'"),
     ("pattern", "scene 19: the two meeting walks"),
+    ("opposite", "scene 20: 'they point opposite ways', the research lead's words for the needles at the beat's end"),
+    ("depth", "scene 20: 'like depth for two eyes', the research lead's image: depth is in neither eye alone"),
 ];
 
 /// Names a chip may credit (the people whose result it is). Proper nouns, not words.
 const NAMES: &[&str] = &[
-    "Weyl", "Yang", "Mills", "Harrison", "Zel'dovich", "Friedmann", "Bekenstein", "Gibbons", "Hawking", "Feynman", "Coleman", "Mandelstam", "Mori", "Zwanzig", "Zeno effect", "Kraus", "Stinespring", "Zurek", "Jacobson", "Schulman", "D'Ariano", "Perinotti", "Harari", "Haut", "Weyers",
+    "Weyl", "Yang", "Mills", "Harrison", "Zel'dovich", "Friedmann", "Bekenstein", "Gibbons", "Hawking", "Feynman", "Coleman", "Mandelstam", "Mori", "Zwanzig", "Zeno effect", "Kraus", "Stinespring", "Zurek", "Jacobson", "Schulman", "D'Ariano", "Perinotti", "Harari", "Haut", "Weyers", "von Neumann", "Rau",
 ];
 
 fn list() -> HashSet<String> {

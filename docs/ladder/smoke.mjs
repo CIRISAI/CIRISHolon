@@ -211,6 +211,13 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
       check("scene 18: the read keeps 1.000 along the line and 0.879 across it, and turns 0.061 of the thing", m.some((x) => x && x[2] === "1.000" && x[3] === "0.879" && x[4] === "0.061"), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
       check("scene 18: the picture names the thing read and its turned part in white", ["a thing, read", "turned around, in white"].every((x) => named.has(x)), JSON.stringify([...named]));
     }
+    if (n === 20) {
+      // a read takes two: one kept reader beside a new reader each frame, the needles turned only by the reads
+      const m = lines.map((x) => x.match(/^(start of the beat|frame [123] · (?:steps|read)|end of the beat) · kept: needles (\d+)° each, overlap ([0-9.]+) · fresh: overlap ([0-9.]+)$/));
+      check("scene 20: the line gives the frame, each kept needle's turn from blank and both overlaps", m.every(Boolean), lines.find((x, k) => !m[k]));
+      check("scene 20: kept, the needles stand at 30, 60 and 90 degrees and the overlap reads 0.8660, 0.5000 and 0.0000; fresh, 0.8660, 0.7500 and 0.6495, never 0", [["30", "0.8660", "0.8660"], ["60", "0.5000", "0.7500"], ["90", "0.0000", "0.6495"]].every(([d, k, f]) => m.some((x) => x && x[2] === d && x[3] === k && x[4] === f)) && m.every((x) => !x || Number(x[4]) >= 0.6495), JSON.stringify(lines.filter((x, k) => k % 8 === 0)));
+      check("scene 20: the picture names the thing, its two values, the kept reader, the new readers, the whole bit and the bit never whole", ["a thing", "up", "down", "one reader, kept all beat", "the same thing", "a new reader each frame", "one whole bit · overlap 0.0000", "never a whole bit · overlap 0.6495"].every((x) => named.has(x)), JSON.stringify([...named]));
+    }
     if (n === 4) {
       const m = lines.map((x) => x.match(/^frame (\d+) · spread: light ([0-9.]+), matter ([0-9.]+) cells · /));
       check("scene 4: the line gives light's and matter's spread, from the tier COPIES", m.every(Boolean), lines.find((x, k) => !m[k]));
@@ -360,7 +367,7 @@ const CELL = 4 * Math.sqrt(Math.LN2) / 3; // the cell in Planck lengths (ClosedG
 }
 
 // ---- 3 and 4. the engine's own caption (a host's): every scene told, its sentences, its counts
-check("the encounter opens the walk, followed by the cell, the horizon and the return to the first frame and its shake", JSON.stringify(told) === "[19,1,3,18,4,17,14,15,2,5,6,9,10,11,12,13,16]", JSON.stringify(told));
+check("the encounter opens the walk, followed by the cell, the horizon and the return to the first frame and its shake", JSON.stringify(told) === "[19,1,3,18,20,4,17,14,15,2,5,6,9,10,11,12,13,16]", JSON.stringify(told));
 for (let i = 0; i < told.length; i++) {
   const [z, yaw, pitch] = [0, 1, 2].map((k) => w.hl_story_home(i, k));
   view(z, yaw, pitch);

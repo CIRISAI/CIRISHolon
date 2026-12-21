@@ -1683,6 +1683,14 @@ about any sample of material.
   section 6); the driven and cross-system campaigns of `TIERS.md` section 1.5; the nucleus as a derived quantity.
   Deliverable: one preregistered measurement each. Records so far: the scaffold's S3 nucleus is declared on ten
   measured rows (`engine/kernel/S3_RESULTS.md`); the swap to a derived table is the nucleus path.
+- **WATER-WALK-2. The water cube's water, read every N beats.** WATER-WALK-1 (closed below) read the walk's
+  beat-step carrier WW-B once a beat: mass, momentum, sound and weight kept, and a shear viscosity at the forced
+  reader's floor (`0.9116` cells squared a beat, about `1.6e4` m squared a second at the cube's scale) that is anisotropic
+  (`0.597` on the face diagonal). Deliverable: a stake for the carrier read every `N` beats, whose fourth moments tend to
+  the isotropic Gaussian's (D3Q27), with what in the walk sets `N` and the viscosity, the force, the free surface and
+  walls on all sides; then the cube's step on WebGPU (`docs/holon-draw/README.md`, the step contract). Reads stay in
+  the record's class, keep 0 to 1 (the research lead's ruling of 2026-12-20). Records so far:
+  `conformance/water_observatory/WATER_WALK1_RESULTS.md`; the instrument is tier W0 (`engine/kernel/src/w0_waterwalk.wat`).
 
 ### The stabilizer-rank board and the QVM
 
@@ -1924,3 +1932,4 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
 | L1, amendment 1 | The kernel's photon takes `e^{i w}` from the product of cosines, bit for bit with the referee | `engine/kernel/L1_AMEND1_RESULTS.md` |
 | 137 | The reading of the sixteen, forced by the walk: colour from the corners of the eight nodes (6 of 96), the second weak bit the beat against the quasi-energy (1 of 65,536), the parity an identity of the walk | `conformance/omega/SIXTEEN_FORCED1_RESULTS.md` |
 | 138 | Antileptons take the other order: derived from CPT within a frame (Lean `antiparticle_frame`) and run with the bath explicit, reproducing the two-sector walk to `1.6e-9` | `conformance/omega/ANTIPARTICLE_FRAME1_NOTE.md`, `ANTIPARTICLE_FRAME1_RUN.md` |
+| WATER-WALK-1 | The water cube's water computed by the walk, read as a lattice Boltzmann fluid: mass and momentum kept to rounding, sound and weight as derived, the viscosity at the forced reader's floor and anisotropic at one read a beat (C-ANISO), which kills the claim that the beat-step carrier computes water's viscous stress | `conformance/water_observatory/WATER_WALK1_RESULTS.md` |

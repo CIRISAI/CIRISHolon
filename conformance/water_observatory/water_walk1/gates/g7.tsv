@@ -1,0 +1,22 @@
+# g7.tsv
+# machine: {"node":"v26.3.0","os":"Darwin 25.5.0 arm64","cpu":"Apple M4","git":"324228b2dd0bc090a7623767462fedd9a4ccf84d"}
+# referee: ww_ref 1f8e857c540b83aa4bfe720ea84f54d08c49d352d6a17794ff4e37f1c3210e9f
+# kernel: kernel_ww.wasm 8cc8d599c31150e9801218a0593216405d9e6bf37deef983a22328c66b8b1f4e
+gate	what	sitebeats	verdict
+G1	exact places and shares, no beat run	not a run	MET
+G2	the walled column of the derivation, ind: 64 sites x its beats	67108864	MET
+G2	the walled column of the derivation, coh: 64 sites x its beats	67108864	MET
+G2	the walled column of the derivation, ind2g: 64 sites x its beats	67108864	MET
+G3, G6	g3_L128_gpu.tsv: 112 runs, 0 of zero	3758096384	MET
+G3, G6	g3_L128_kernel_1of2.tsv: 104 runs, 0 of zero	1885388800	MET
+G3, G6	g3_L128_kernel_2of2.tsv: 104 runs, 0 of zero	1885388800	MET
+G3, G6	g3_L128_referee.tsv: 112 runs, 0 of zero	3758096384	MET
+G3, G6	g3_L64_gpu.tsv: 177 runs, 0 of zero	742391808	MET
+G3, G6	g3_L64_kernel_1of2.tsv: 166 runs, 0 of zero	375694336	MET
+G3, G6	g3_L64_kernel_2of2.tsv: 164 runs, 0 of zero	371499008	MET
+G3, G6	g3_L64_referee.tsv: 177 runs, 0 of zero	742391808	MET
+G4	the column of 2^15 beats	2097152	MET
+G5	the four one-beat runs of the control	256	MET
+G6 plant	the lockstep runs	4195328	MET
+plant	a line run for zero beats	0	CONVICTED
+G7			GREEN

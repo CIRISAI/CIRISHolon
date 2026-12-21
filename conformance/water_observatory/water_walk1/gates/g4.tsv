@@ -1,0 +1,28 @@
+# g4.tsv
+# machine: {"node":"v26.3.0","os":"Darwin 25.5.0 arm64","cpu":"Apple M4","git":"324228b2dd0bc090a7623767462fedd9a4ccf84d"}
+# referee: ww_ref 1f8e857c540b83aa4bfe720ea84f54d08c49d352d6a17794ff4e37f1c3210e9f
+# kernel: kernel_ww.wasm 8cc8d599c31150e9801218a0593216405d9e6bf37deef983a22328c66b8b1f4e
+check	arm	value	bar	verdict
+G3's 16-beat runs L=64	IND	0.99671562618129550	>= 0	MET
+G3's 16-beat runs L=64	COH	0.99654622324698516	>= 0	MET
+G3's 16-beat runs L=64	D3Q19	0.99701349259634120	>= 0	MET
+G3's 16-beat runs L=64	CARRY	0.99820904672930610	>= 0	MET
+G3's 16-beat runs L=128	IND	0.99645721066335857	>= 0	MET
+G3's 16-beat runs L=128	COH	0.99625479389973182	>= 0	MET
+the reads' one beat L=64	IND	0.99832589285714290	>= 0	MET
+the reads' one beat L=64	COH	0.99765625000000002	>= 0	MET
+the reads' one beat L=64	D3Q19	0.99707031250000000	>= 0	MET
+the reads' one beat L=64	CARRY	0.99820904672930610	>= 0	MET
+the reads' one beat L=64 (the stake's parenthetical)	IND	0.99832589285714290	> 0.998 (1 - 12a/7 = 0.99832589285714290)	MET
+the reads' one beat L=128	IND	0.99832589285714290	>= 0	MET
+the reads' one beat L=128	COH	0.99765625000000002	>= 0	MET
+the reads' one beat L=128 (the stake's parenthetical)	IND	0.99832589285714290	> 0.998 (1 - 12a/7 = 0.99832589285714290)	MET
+column 2^15 beats	IND	0.99538809453385801	>= 0	MET
+column 2^15 beats: site-beats	IND	2097152	> 0	MET
+rounding chain depth	IND	348	<= 512	MET
+rounding chain depth	COH	341	<= 512	MET
+rounding chain depth	CARRY	354	<= 512	MET
+rounding chain depth	D3Q19	23	<= 512	MET
+rounding chain depth	IND column	350	<= 512	MET
+plant: amplitude 2^0 in j_x on IND	IND	-0.71428571428571419	< 0 (1 - 12/7 = -5/7)	CONVICTED
+G4				GREEN

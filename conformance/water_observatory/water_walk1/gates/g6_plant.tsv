@@ -1,0 +1,7 @@
+# g6_plant.tsv
+# machine: {"node":"v26.3.0","os":"Darwin 25.5.0 arm64","cpu":"Apple M4","git":"324228b2dd0bc090a7623767462fedd9a4ccf84d"}
+# referee: ww_ref 1f8e857c540b83aa4bfe720ea84f54d08c49d352d6a17794ff4e37f1c3210e9f
+# kernel: kernel_ww.wasm 8cc8d599c31150e9801218a0593216405d9e6bf37deef983a22328c66b8b1f4e
+# note: after 16 beats alone the two states are equal: the one-unit change is rounded away within the 16 beats
+plant	start	site	lockstep	full_state16_sha256	reduced_tiled_state16_sha256	sitebeats	verdict
+one site of the 64^3 start one unit in the last place up (its rho)	IND.x.n1.rho.L64	132165	DIFFERENT from beat 0	41477b42341c9819e046457a426e567703e16e3bff0dcb86e43b61fb7222b99a	41477b42341c9819e046457a426e567703e16e3bff0dcb86e43b61fb7222b99a	4195328	CONVICTED

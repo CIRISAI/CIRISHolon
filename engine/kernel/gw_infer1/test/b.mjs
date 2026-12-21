@@ -608,6 +608,245 @@ function regimeTests() {
   check('driver CLI without --regime exits 2', bad.status === 2);
 }
 
+// ===== 8. Part E in the page and G6 (README 6.6, 9.11, 11.1, 12 row B; package B2) =====
+// equality_page.mjs drives K-S/C, K-J/C and R-W/C on the four pinned cores and T1 to T4 against the pin files and
+// against the Node producers' normalised files (node/produce.mjs and normalise.mjs, run here in equality.mjs's place);
+// rule 2's pairs by both comparers, a copy of cmp.mjs standing for the blind one (README 12, row chain); DIFFERS and
+// --rerun on a planted Node-side file, which no engine reads; --first-run-only refused by the closed guard;
+// gates/g6.mjs on that run's put log, and plant P6 on S32/T1 with the engine unchanged. Every main is called with
+// runDir and out under $S/dev/b2/; figures go to $S/dev/seen/b2.tsv, truncated here.
+
+const B2 = join(S, 'dev', 'b2');
+const SEEN_B2 = join(S, 'dev', 'seen', 'b2.tsv');
+
+// README 11: DEV_SEEN lines of package B2, also written to $S/dev/seen/b2.tsv without their first field.
+function seenB2(program, quantity, cell, value) {
+  const row = [DATE, 'B2', program, quantity, cell, String(value).replace(/\t/g, ' '), 'test/b.mjs standard output'].join('\t');
+  console.log(`DEV_SEEN\t${row}`);
+  appendFileSync(SEEN_B2, row + '\n');
+}
+
+// The lines equality_page.mjs prints (per run, per pair) carry engine figures: each becomes a DEV_SEEN line.
+const printB2 = (line) => seenB2('equality_page.mjs', 'printed line', '-', line);
+
+const readTsvB2 = (f) => {
+  const [head, ...rows] = readFileSync(f, 'utf8').split('\n').filter((l) => l !== '').map((l) => l.split('\t'));
+  return rows.map((r) => Object.fromEntries(r.map((v, i) => [head[i], v])));
+};
+const lineCount = (f) => (existsSync(f) ? readFileSync(f, 'utf8').split('\n').filter((l) => l !== '').length : 0);
+
+async function pageEqualityTests() {
+  const eqPage = await import('../equality_page.mjs');
+  const g6 = await import('../gates/g6.mjs');
+  const { normaliseRun } = await import('../normalise.mjs');
+  rmSync(B2, { recursive: true, force: true });
+  writeFileSync(SEEN_B2, '');
+  const PRODS = ['K-S/C', 'K-J/C', 'R-W/C'];
+  const NODE = { 'K-S/C': 'K-S', 'K-J/C': 'K-J', 'R-W/C': 'R-W' };
+
+  // Inputs: the pinned cores and T1 to T4 copied from A1's development data, so that this section reads its own copy.
+  const data = join(B2, 'data');
+  mkdirSync(join(data, 'cores'), { recursive: true });
+  mkdirSync(join(data, 'seq'), { recursive: true });
+  for (const c of PINNED) writeFileSync(join(data, 'cores', `${c}.core`), readFileSync(join(S, 'dev', 'a1', 'data', 'cores', `${c}.core`)));
+  for (const f of [...PIN_SEQS.map((t) => `${t}.seq`), 'T4.reset']) writeFileSync(join(data, 'seq', f), readFileSync(join(S, 'dev', 'a1', 'data', 'seq', f)));
+  const routes = {
+    'gw.wasm': ROUTES['gw.wasm'], 'kernel.wasm': ROUTES['kernel.wasm'], 'trace_engine.wasm': ROUTES['trace_engine.wasm'],
+    ...Object.fromEntries(PINNED.map((c) => [`core/${c}`, `$S/dev/b2/data/cores/${c}.core`])),
+    ...Object.fromEntries(PIN_SEQS.map((t) => [`seq/${t}`, `$S/dev/b2/data/seq/${t}.seq`])),
+    'reset/T4': '$S/dev/b2/data/seq/T4.reset',
+  };
+  // The blind comparer's stand-in: a copy of cmp.mjs with the two library files it imports (README 12, row chain).
+  const blind = join(B2, 'blind', 'cmp.mjs');
+  mkdirSync(join(B2, 'blind', 'lib'), { recursive: true });
+  writeFileSync(blind, readFileSync(join(PKG, 'cmp.mjs')));
+  for (const f of ['names.mjs', 'paths.mjs']) writeFileSync(join(B2, 'blind', 'lib', f), readFileSync(join(PKG, 'lib', f)));
+
+  // The Node producers of rule 2's pairs, as equality.mjs launches them (README 5.5), and their normalised files.
+  const run = join(B2, 'run');
+  const rec = join(B2, 'rec');
+  let nodeOk = true;
+  for (const arm of ['K-S', 'K-J', 'R-W']) {
+    const r = spawnSync(process.execPath, [join(PKG, 'node', 'produce.mjs'), '--arm', arm, '--session', '1', '--out', join(run, 'eq', arm),
+      '--cores', PINNED.join(','), '--seqs', PIN_SEQS.join(','), '--data', data], { encoding: 'utf8', cwd: WT });
+    nodeOk = nodeOk && r.status === 0;
+    for (const c of PINNED) for (const t of PIN_SEQS) await normaliseRun({ runDir: run, producer: arm, core: c, seq: t, session: 1 });
+  }
+  check('rule 2 setup: the Node producers K-S, K-J, R-W ran and were normalised', nodeOk);
+  check('rule 2 setup: the Node normalised files equal the pins', ['K-S', 'K-J', 'R-W'].every((a) => PINNED.every((c) => PIN_SEQS.every((t) =>
+    sha(readFileSync(join(run, 'eq', a, c, `${t}.norm.logits`))) === pinSha(c, t)))));
+
+  // --- the page equality functions on S16, S32, S64, S32P and T1 to T4 ---
+  const code = await eqPage.main({ session: 1, part: 'E', attempt: 1, out: rec, runDir: run, cores: PINNED, seqs: PIN_SEQS,
+    routes, blindCmp: blind, print: printB2 });
+  check('equality_page main: exit 0, every rule 2 pair EQUAL', code === 0, `exit ${code}`);
+  for (const p of PRODS) {
+    const dir = names.producer(p).dir;
+    for (const c of PINNED) {
+      for (const t of PIN_SEQS) {
+        const pre = join(run, 'eq', dir, c, t);
+        const f = `${pre}.logits`;
+        const ok = existsSync(f) && sha(readFileSync(f)) === pinSha(c, t);
+        const r = ok ? JSON.parse(readFileSync(`${pre}.json`, 'utf8')) : null;
+        check(`page ${p} ${c} ${t}: the stored file equals the pin by sha256`, ok);
+        check(`page ${p} ${c} ${t}: record (README 3.3) keys in order, chromium, page_sha256 = logits_sha256, seconds null`, r != null
+          && Object.keys(r).join(',') === 'producer,core,seq,session,steps,reset_step,written,refused,why,first_refused,logits_sha256,logits_bytes,inputs,host,page_sha256,seconds'
+          && r.producer === p && r.host === 'chromium' && r.page_sha256 === r.logits_sha256 && r.logits_sha256 === pinSha(c, t)
+          && r.seconds === null && r.reset_step === (t === 'T4' ? 100 : null)
+          && (p === 'R-W/C' ? r.refused === null && r.why === null : Array.isArray(r.refused) && r.refused.length === 0)
+          && r.inputs.map((i) => `${i.role}:${i.key}`).join(',') === [`module:${names.producer(p).engineKey}`, `core:core/${c}`, `seq:seq/${t}`,
+            ...(t === 'T4' ? ['reset:reset/T4'] : [])].join(','));
+        const nj = existsSync(`${pre}.norm.json`) ? JSON.parse(readFileSync(`${pre}.norm.json`, 'utf8')) : null;
+        check(`page ${p} ${c} ${t}: normalised file written, equal to the pin`, nj != null && nj.norm_sha256 === pinSha(c, t)
+          && sha(readFileSync(`${pre}.norm.logits`)) === pinSha(c, t) && nj.session === 1);
+      }
+    }
+  }
+  const r2 = readTsvB2(join(rec, 'eq', 'rule2.tsv'));
+  check('rule2.tsv: 48 rows, one per pair, core and sequence', r2.length === 48
+    && PRODS.every((p) => PINNED.every((c) => PIN_SEQS.every((t) => r2.filter((x) => x.a === p && x.b === NODE[p] && x.core === c && x.seq === t).length === 1))));
+  check('rule2.tsv: every pair EQUAL by both comparers (EXACT, 0 logits, 0 bits)', r2.every((x) => x.verdict === 'EQUAL' && x.comparers === 'EXACT'
+    && x.inst_logits === '0' && x.inst_bits === '0' && x.blind_logits === '0' && x.blind_bits === '0' && x.sha_a === x.sha_b && x.refusal_a === x.refusal_b));
+  check('cmp outputs under $RUN/cmp/rule2/<core>/<seq>/', PINNED.every((c) => PIN_SEQS.every((t) => PRODS.every((p) =>
+    ['inst', 'blind'].every((w) => existsSync(join(run, 'cmp', 'rule2', c, t, `${names.producer(p).dir}__${NODE[p]}.${w}.json`)))))));
+  const rr = readTsvB2(join(rec, 'eq', 'records.tsv'));
+  check('records.tsv: the page producers\' 48 rows', rr.length === 48 && rr.every((x) => PRODS.includes(x.producer) && x.norm_steps === String(names.seq(x.seq).steps)
+    && x.refusals === (x.seq === 'T4' ? 'seg0:-,seg1:-' : 'seg0:-') && x.anomalies === '-'));
+  const cn = readTsvB2(join(rec, 'eq', 'counts.tsv'));
+  check('counts.tsv: 12 rule 2 rows, 0 logits and 0 bits', cn.length === 12 && cn.every((x) => x.rule === '2' && x.logits === '0' && x.bits === '0'));
+  check('differs.tsv: no rule 2 row', readTsvB2(join(rec, 'eq', 'differs.tsv')).length === 0);
+  const part = JSON.parse(readFileSync(paths.partFile(rec, 'E', 1, 'program'), 'utf8'));
+  check('part record E.a1: 48 runs ok, 3 producers ran, the browser\'s regime', part.runs.length === 48 && part.runs.every((x) => x.ok && x.record.startsWith('$S/'))
+    && part.producers.length === 3 && part.producers.every((x) => x.ran) && typeof part.regime.chromium === 'string'
+    && part.regime.crossOriginIsolated === true && part.status === 'complete' && part.program === 'equality_page.mjs');
+  const putlog = join(run, 'page', 'E.a1.put.jsonl');
+  const pl = readLog(putlog);
+  check('part E put log: 48 lines, page_sha256 = host_sha256', pl.length === 48 && pl.every((l) => l.page_sha256 === l.host_sha256));
+  check('the browser profile of part E is removed', !existsSync(join(run, 'page', 'E.a1.profile')));
+
+  // --- g6 on that run's put log, and plant P6 ---
+  const hostJs = sha(readFileSync(join(PKG, 'page', 'host.js')));
+  const before = lineCount(putlog);
+  const gc = await g6.main({ session: 1, attempt: 1, out: rec, runDir: run, routes });
+  const gj = JSON.parse(readFileSync(paths.gateFile(rec, 'G6', 'E'), 'utf8'));
+  const gout = readFileSync(paths.gateFile(rec, 'G6', 'E').replace(/\.json$/, '.out'), 'utf8').split('\n');
+  check('g6: exit 0, GREEN, 48 rows green', gc === 0 && gj.green === true && gj.rows.length === 48 && gj.rows.every((x) => x.ok), `exit ${gc}`);
+  check('g6: plant P6 convicted, sector "1 byte" printed first', gj.plants.length === 1 && gj.plants[0].plant === 'P6' && gj.plants[0].convicted === true
+    && gj.plants[0].sector.what === '1 byte' && gout[0] === 'G6 plant P6 sector: 1 byte: 1');
+  const p6log = join(run, 'page', 'E.a1.P6.put.jsonl');
+  const p6 = readLog(p6log);
+  check('P6: one put line in its own log, page_sha256 the pin\'s, host_sha256 another', p6.length === 1 && p6[0].path === 'eq/K-S_C/S32/T1.logits'
+    && p6[0].page_sha256 === pinSha('S32', 'T1') && p6[0].host_sha256 !== p6[0].page_sha256);
+  const stored = readFileSync(join(run, 'plants', 'P6', 'store.a1', 'eq', 'K-S_C', 'S32', 'T1.logits'));
+  const pin = readFileSync(pinFile('S32', 'T1'));
+  let nDiff = 0;
+  for (let i = 0; i < pin.length; i++) if (stored[i] !== pin[i]) nDiff++;
+  check('P6: the unchanged engine; the stored copy differs from the pin in byte 0 alone', stored.length === pin.length && nDiff === 1 && stored[0] !== pin[0]);
+  check('P6: the part\'s put log holds no line of the plant run', lineCount(putlog) === before && readLog(putlog).every((l) => l.path.startsWith('eq/')
+    && pl.some((x) => x.n === l.n && x.host_sha256 === l.host_sha256)));
+  check('P6: the plant run wrote over no staked file', sha(readFileSync(join(run, 'eq', 'K-S_C', 'S32', 'T1.logits'))) === pinSha('S32', 'T1'));
+  check('P6: the committed host.js unchanged; the copy carries the marker edit', sha(readFileSync(join(PKG, 'page', 'host.js'))) === hostJs
+    && readFileSync(join(run, 'plants', 'P6', 'page', 'host.js'), 'utf8').includes(g6.P6_REPLACE)
+    && JSON.parse(readFileSync(join(run, 'plants', 'P6', 'plant.json'), 'utf8')).gate === 'G6');
+  check('P6: its browser profile removed', !existsSync(join(run, 'page', 'E.a1.P6.profile')));
+
+  // A put log with one line whose digests differ: G6 RED on that row, P6 still convicted.
+  const runRed = join(B2, 'runred');
+  mkdirSync(join(runRed, 'page'), { recursive: true });
+  writeFileSync(join(runRed, 'page', 'E.a1.put.jsonl'), [{ ...pl[0] }, { ...pl[1], host_sha256: '0'.repeat(64) }].map((l) => JSON.stringify(l)).join('\n') + '\n');
+  const recRed = join(B2, 'recred');
+  const gr = await g6.main({ session: 1, attempt: 1, out: recRed, runDir: runRed, routes });
+  const grj = JSON.parse(readFileSync(paths.gateFile(recRed, 'G6', 'E'), 'utf8'));
+  check('g6 on a put line whose digests differ: exit 1, RED with one red row, P6 convicted', gr === 1 && grj.green === false && grj.red_rows === 1
+    && grj.plants[0].convicted === true, `exit ${gr}`);
+
+  // --- DIFFERS (exit 3) and --rerun, on planted Node-side files (compared, never run on an engine) ---
+  const runD = join(B2, 'rund');
+  const recD = join(B2, 'recd');
+  for (const a of ['K-S', 'K-J', 'R-W']) {
+    mkdirSync(join(runD, 'eq', a, 'S32'), { recursive: true });
+    for (const e of ['logits', 'json', 'norm.logits', 'norm.json']) writeFileSync(join(runD, 'eq', a, 'S32', `T1.${e}`), readFileSync(join(run, 'eq', a, 'S32', `T1.${e}`)));
+  }
+  const ksNorm = join(runD, 'eq', 'K-S', 'S32', 'T1.norm.logits');
+  const kb = readFileSync(ksNorm);
+  kb[5 * 1024 + 8] ^= 1; // record 5, logit 2, bit 0
+  writeFileSync(ksNorm, kb);
+  const kjJson = join(runD, 'eq', 'K-J', 'S32', 'T1.norm.json');
+  const kj = JSON.parse(readFileSync(kjJson, 'utf8'));
+  kj.segments[0].refusal = 100;
+  writeFileSync(kjJson, JSON.stringify(kj) + '\n');
+  const dc = await eqPage.main({ session: 1, part: 'E', attempt: 1, out: recD, runDir: runD, cores: ['S32'], seqs: ['T1'], routes, blindCmp: blind, print: printB2 });
+  check('equality_page main on a planted Node file: exit 3 (DIFFERS)', dc === 3, `exit ${dc}`);
+  const d2 = readTsvB2(join(recD, 'eq', 'rule2.tsv'));
+  const row = (a) => d2.find((x) => x.a === a) ?? {};
+  check('rule2.tsv: K-S/C:K-S DIFFERS by 1 logit and 1 bit, both comparers EXACT', row('K-S/C').verdict === 'DIFFERS' && row('K-S/C').comparers === 'EXACT'
+    && row('K-S/C').inst_logits === '1' && row('K-S/C').inst_bits === '1' && row('K-S/C').blind_logits === '1');
+  check('rule2.tsv: K-J/C:K-J DIFFERS-REFUSAL (seg0:- against seg0:100); R-W/C:R-W EQUAL', row('K-J/C').verdict === 'DIFFERS-REFUSAL'
+    && row('K-J/C').refusal_a === 'seg0:-' && row('K-J/C').refusal_b === 'seg0:100' && row('R-W/C').verdict === 'EQUAL');
+  const dd = readTsvB2(join(recD, 'eq', 'differs.tsv'));
+  check('differs.tsv: the differing logit at step 5 index 2, and the refusal row at step 100', dd.length === 2
+    && dd.some((x) => x.rule === '2' && x.a === 'K-S/C' && x.step === '5' && x.index === '2' && x.a_hex !== x.b_hex)
+    && dd.some((x) => x.a === 'K-J/C' && x.step === '100' && x.index === '-' && x.a_hex === '-'));
+  check('counts.tsv: K-S/C:K-S 1 logit 1 bit on S32', readTsvB2(join(recD, 'eq', 'counts.tsv')).some((x) => x.a === 'K-S/C' && x.core === 'S32' && x.logits === '1' && x.bits === '1'));
+  const dPut = join(runD, 'page', 'E.a1.put.jsonl');
+  const dBefore = lineCount(dPut);
+  const rc = await eqPage.main({ session: 1, part: 'E', attempt: 1, out: recD, runDir: runD, cores: ['S32'], seqs: ['T1'], routes, blindCmp: blind,
+    rerun: true, print: printB2 });
+  check('--rerun: exit 3, the differing cells repeat', rc === 3, `exit ${rc}`);
+  const rt = readTsvB2(join(recD, 'eq', 'rerun.tsv'));
+  check('rerun.tsv: K-S/C and K-J/C, rerun equal to the first byte for byte, repeating', rt.length === 2
+    && ['K-S/C', 'K-J/C'].every((p) => rt.some((x) => x.rule === '2' && x.producer === p && x.core === 'S32' && x.seq === 'T1'
+      && x.norm_sha_first === x.norm_sha_rerun && x.norm_sha_first === pinSha('S32', 'T1') && x.bytes_equal === 'true' && x.repeats === 'true')));
+  check('--rerun: files under $RUN/eq-rerun/, its own put log, the part\'s put log unchanged', existsSync(join(runD, 'eq-rerun', 'K-S_C', 'S32', 'T1.norm.logits'))
+    && existsSync(join(runD, 'eq-rerun', 'K-J_C', 'S32', 'T1.json')) && !existsSync(join(runD, 'eq-rerun', 'R-W_C'))
+    && lineCount(join(runD, 'page', 'E.a1.rerun.put.jsonl')) === 2 && lineCount(dPut) === dBefore);
+
+  // --- --first-run-only records a time: refused by the closed guard, before any browser or server starts ---
+  const errs = [];
+  const origWrite = process.stderr.write.bind(process.stderr);
+  process.stderr.write = (s) => { errs.push(String(s)); return true; };
+  let fc;
+  try {
+    fc = await eqPage.main({ session: 1, part: 'E', attempt: 1, out: recD, runDir: runD, cores: ['S32'], seqs: ['T1'], routes, blindCmp: blind,
+      firstRunOnly: true, print: printB2 });
+  } finally { process.stderr.write = origWrite; }
+  check('--first-run-only: exit 2, refused by the guard, nothing started', fc === 2 && errs.join('').includes('guard:')
+    && !existsSync(join(runD, 'page', 'E.a1.first.fetch.jsonl')), errs.join(''));
+
+  // --- comparePair: unequal lengths (BOTH-REFUSE) and a comparer that disagrees (DIFFER) ---
+  const u = join(B2, 'unit');
+  mkdirSync(u, { recursive: true });
+  const pre = join(run, 'eq', 'K-S_C', 'S32', 'T1');
+  writeFileSync(join(u, 'short.norm.logits'), readFileSync(`${pre}.norm.logits`).subarray(0, 100 * 1024));
+  const sj = JSON.parse(readFileSync(`${pre}.norm.json`, 'utf8'));
+  writeFileSync(join(u, 'short.norm.json'), JSON.stringify({ ...sj, producer: 'K-S', segments: [{ start: 0, end: 256, refusal: 100 }], norm_steps: 100 }) + '\n');
+  const bs = eqPage.comparePair({ session: 1, core: 'S32', seq: 'T1', a: 'K-S/C', b: 'K-S', prefixA: pre, prefixB: join(u, 'short'), cmpDir: join(u, 'cmp1'), blindCmp: blind });
+  check('comparePair on unequal lengths: BOTH-REFUSE, DIFFERS-REFUSAL at step 100', bs.verdict === 'DIFFERS-REFUSAL' && bs.row[15] === 'BOTH-REFUSE'
+    && bs.differs.length === 1 && bs.differs[0][6] === 100);
+  const liar = join(u, 'liar.mjs');
+  writeFileSync(liar, "import { writeFileSync } from 'node:fs';\nconst a = process.argv;\nwriteFileSync(a[a.indexOf('--out') + 1], "
+    + "JSON.stringify({ bytes_compared: 0, logits_compared: 0, differing_logits: 7, differing_bits: 7, per_step: [], cells: [] }) + '\\n');\n");
+  const lp = eqPage.comparePair({ session: 1, core: 'S32', seq: 'T1', a: 'K-S/C', b: 'K-S', prefixA: pre, prefixB: join(run, 'eq', 'K-S', 'S32', 'T1'),
+    cmpDir: join(u, 'cmp2'), blindCmp: liar });
+  check('comparePair with a comparer that disagrees: DIFFER, the verdict EQUAL from the bytes', lp.row[15] === 'DIFFER' && lp.verdict === 'EQUAL');
+  check('whyCounts: per code, by code', eqPage.whyCounts({ 131: 5, 132: 4, 133: 4 }) === '4:2,5:1' && eqPage.whyCounts(null) === '-' && eqPage.whyCounts({}) === '-');
+
+  // --- the command line ---
+  const po = eqPage.parse(['--session', '2', '--part', 'E', '--attempt', '3', '--out', 'x', '--rerun']);
+  check('equality_page parse: the flags as camelCase keys', po.session === 2 && po.part === 'E' && po.attempt === 3 && po.out === 'x' && po.rerun === true
+    && po.firstRunOnly === false);
+  let bad = false;
+  try { eqPage.parse(['--session', '1', '--bogus']); } catch { bad = true; }
+  check('equality_page parse: an unknown flag throws', bad);
+  process.stderr.write = () => true;
+  let pc;
+  try { pc = await eqPage.main({ session: 1, part: 'F1', attempt: 1, out: recD, runDir: runD, cores: ['S32'], seqs: ['T1'], routes, blindCmp: blind }); }
+  finally { process.stderr.write = origWrite; }
+  check('equality_page main: --part other than E exits 2', pc === 2);
+  const cli = spawnSync(process.execPath, [join(PKG, 'gates', 'g6.mjs'), '--session', '1'], { encoding: 'utf8' });
+  check('g6 CLI without --attempt and --out exits 2', cli.status === 2);
+}
+
 // ----- run -----
 
 const leftover = () => procfs.descendants(process.pid).filter((d) => !/^taskset|^ps\b/.test(d.comm));
@@ -619,6 +858,7 @@ try {
   await coldTests();
   await isolationTests();
   regimeTests();
+  await pageEqualityTests();
 } catch (e) {
   check('the test ran to its end', false, e.stack);
 }

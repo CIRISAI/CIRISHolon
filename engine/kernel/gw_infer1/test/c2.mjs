@@ -656,5 +656,359 @@ check('arms/ks.mjs meta: id KS, klass tol, regimes [window], refuses false',
   check('guard: the KS arm on S32Z is refused while the guard is closed', /^guard: /.test(msg), msg);
 }
 
+// ===============================================================================================================
+// Sections 11 to 16 (package C2b): gates/g8.mjs, G8 (README 9.9, 11.1, 12; stake section 8, G8; Amendment 1, item 5).
+// Section 11 to 15 run G8's arithmetic, bookkeeping and records on logits arrays this test writes by hand, with a
+// stand-in runner in place of the page: no engine runs there. Section 16 is the development page flow of README 12:
+// `gates/g8.mjs --dev --core S32`, the kernel's page arm K-S/C where the tolerance arm goes, on T1 and T3, the pin
+// files as the kernel's logits, no plant: every distance it prints is zero. It launches one browser, so this test runs
+// under `flock $S/browser.lock` (README 12, the machine's one-browser rule). Its output goes under $S/dev/g8/.
+// ===============================================================================================================
+const g8 = await import('../gates/g8.mjs');
+const tie = await import('../lib/tie.mjs');
+const { gate } = await import('../lib/gate.mjs');
+const fsMod = await import('node:fs');
+const { syncBuiltinESMExports } = await import('node:module');
+const { readdirSync, rmSync: rmG8 } = fsMod;
+const G8DEV = join(S, 'dev', 'g8');
+
+// Runs fn with every line written to standard output or standard error held (lib/gate.mjs prints through
+// fs.writeSync(1, ...)); the held lines are returned beside fn's value and nothing of them is printed by this test.
+async function held(fn) {
+  const lines = [];
+  const realWrite = fsMod.default.writeSync;
+  const out = process.stdout.write;
+  const err = process.stderr.write;
+  const log = console.log;
+  const errLog = console.error;
+  const keep = (s) => { lines.push(...String(s).split('\n').filter((l) => l !== '')); return true; };
+  fsMod.default.writeSync = (fd, s, ...rest) => {
+    if (fd === 1 || fd === 2) { keep(s); return Buffer.byteLength(String(s)); }
+    return realWrite(fd, s, ...rest);
+  };
+  syncBuiltinESMExports();
+  process.stdout.write = keep;
+  process.stderr.write = keep;
+  console.log = (...a) => keep(a.join(' '));
+  console.error = (...a) => keep(a.join(' '));
+  try {
+    return { value: await fn(), lines };
+  } finally {
+    fsMod.default.writeSync = realWrite;
+    syncBuiltinESMExports();
+    process.stdout.write = out;
+    process.stderr.write = err;
+    console.log = log;
+    console.error = errLog;
+  }
+}
+
+// Hand-made logits: `steps` steps of 256 f32 values, value(i) at flat index i.
+const logits = (steps, value) => {
+  const f = new Float32Array(steps * 256);
+  for (let i = 0; i < f.length; i++) f[i] = value(i);
+  return new Uint8Array(f.buffer);
+};
+const withAt = (b, flat, v) => {
+  const c = new Uint8Array(b);
+  new DataView(c.buffer).setFloat32(flat * 4, v, true);
+  return c;
+};
+const SEQ2 = ['T2', 'T5'];
+const base = (i) => (i % 97) / 64;
+
+// 11. d(X, Y), its place and hex; the floor; VOID (README 9.9).
+{
+  const x = { T2: logits(2, base), T5: logits(2, base) };
+  const y = { T2: x.T2, T5: withAt(x.T5, 256 + 7, base(256 + 7) - 0.25) };
+  const r = g8.distance(x, y, SEQ2);
+  check('d(X, Y): the largest absolute difference, its sequence, step, index and both logits in hex',
+    r.d === 0.25 && r.seq === 'T5' && r.step === 1 && r.index === 7 && r.a === g8.f32hex(base(263)) && r.b === g8.f32hex(base(263) - 0.25),
+    JSON.stringify(r));
+  check('d(X, Y) printed: decimal to 9 figures, hex, place', g8.dText(r) === `2.50000000e-1 (3e800000) at T5 step 1 index 7 (${r.a} against ${r.b})`,
+    g8.dText(r));
+  check('d(X, X) = 0, printed 0 (00000000)', g8.distance(x, x, SEQ2).d === 0 && g8.num(0) === '0' && g8.f32hex(0) === '00000000');
+  const two = { T2: withAt(withAt(x.T2, 3, base(3) + 0.5), 300, base(300) + 0.5), T5: x.T5 };
+  const r2 = g8.distance(x, two, SEQ2);
+  check('d(X, Y): of two equal largest differences the first place is named', r2.d === 0.5 && r2.seq === 'T2' && r2.step === 0 && r2.index === 3);
+  const nan = g8.distance(x, { T2: withAt(x.T2, 5, NaN), T5: x.T5 }, SEQ2);
+  check('d(X, Y): a NaN counts as infinity at its first place, printed inf', nan.d === Infinity && nan.index === 5 && g8.num(nan.d) === 'inf');
+  let threw = false;
+  try { g8.distance(x, { T2: x.T2.subarray(0, 1024), T5: x.T5 }, SEQ2); } catch { threw = true; }
+  check('d(X, Y): runs of unequal length are refused', threw);
+  check('floor = max(t1, t2, t3); t2 not read (KS) does not enter', g8.floorOf(1e-6, 3e-6, 2e-6) === 3e-6 && g8.floorOf(1e-6, null, 2e-6) === 2e-6);
+  check('VOID at or below ten times the floor, non-void above', g8.isVoid(1.25, 0.125) && !g8.isVoid(1.2500001, 0.125) && g8.isVoid(0, 0) && !g8.isVoid(1e-30, 0));
+  check('condition (ii): every non-void plant has d(plant, kernel) > t3',
+    g8.conditionII([{ void: false, d_kernel: 2 }, { void: true, d_kernel: 0 }], 1) && !g8.conditionII([{ void: false, d_kernel: 1 }], 1));
+  check('condition (i): one non-void (a) and one non-void (b)',
+    g8.conditionI([{ plant: 'a', void: false }, { plant: 'b', void: false }]) && !g8.conditionI([{ plant: 'a', void: false }, { plant: 'b', void: true }]));
+}
+
+// 12. One entry: the replacement of a VOID plant up to 8 times, the green condition, the ladder, a refusal.
+// The stand-in plant run: a plant's logits are TRUE's plus `lift` at index 0 of T2's step 0.
+{
+  const K = { T2: logits(2, base), T5: logits(2, base) };
+  const tr = { T2: withAt(K.T2, 9, base(9) + 1 / 1024), T5: K.T5 };
+  const tr2 = { T2: withAt(K.T2, 9, base(9) + 1 / 512), T5: K.T5 };
+  const other = { T2: withAt(K.T2, 9, base(9) + 3 / 1024), T5: K.T5 };
+  const run = (l) => ({ logits: l });
+  const lifted = (lift) => ({ T2: withAt(tr.T2, 0, base(0) + lift), T5: tr.T5 });
+  // t1 = d(tr, tr2) = 1/1024, t3 = d(tr, K) = 1/1024, t2 = d(tr, other) = 1/512: floor 1/512, VOID at or below 10/512.
+  const entryOf = async (plantLift, opts = {}) => {
+    const asked = [];
+    const r = await g8.evaluateEntry({ arm: 'ORT', core: 'S32', graph: 'batch', seqs: SEQ2, kernel: K,
+      trueRuns: { ok: true, runs: [run(tr), run(tr2)] }, other1: run(other), hasOther: true,
+      plantRun: async (spec) => { asked.push(spec); const lift = plantLift(spec); return lift == null ? { ok: false, stage: 'load', message: 'refused', file_sha256: 'f'.repeat(64) } : { ok: true, logits: lifted(lift), file_sha256: 'e'.repeat(64) }; },
+      kinds: ['a', 'b', 'c', 'd'], ladder: opts.ladder ?? false, mode: 'gate' });
+    return { ...r, asked };
+  };
+  const big = 1;
+  const small = 1 / 1024;
+  const A = await entryOf((p) => (p.units != null ? (p.units >= 8 ? big : small) : p.kind === 'a' ? (p.unit >= 4 ? big : small) : p.kind === 'c' ? small : big), { ladder: true });
+  const e = A.entry;
+  check('entry: t1, t2 (batch against with-past), t3 and the floor', e.t1 === 1 / 1024 && e.t2 === 1 / 512 && e.t3 === 1 / 1024 && e.floor === 1 / 512,
+    JSON.stringify([e.t1, e.t2, e.t3, e.floor]));
+  const pa = e.plants.filter((p) => p.plant === 'a');
+  check('plant (a): VOID at units 0 to 3, replaced, non-void at unit 4, no try after it',
+    pa.length === 5 && pa.map((p) => p.unit).join() === '0,1,2,3,4' && pa.slice(0, 4).every((p) => p.void) && !pa[4].void);
+  check('plant (b) non-void at unit 0; (c) VOID; (d) non-void; one try each', e.plants.filter((p) => p.plant === 'b').length === 1
+    && !e.plants.find((p) => p.plant === 'b').void && e.plants.find((p) => p.plant === 'c').void && !e.plants.find((p) => p.plant === 'd').void
+    && e.plants.find((p) => p.plant === 'c').unit === null);
+  check('the entry is green: (i) and (ii) hold', e.green === true && A.rows.find((r) => r.id.endsWith('(i)')).ok && A.rows.find((r) => r.id.endsWith('(ii)')).ok);
+  check('a plant record holds plant, unit, d_true, d_kernel, void, file_sha256', Object.keys(pa[4]).join() === 'plant,unit,d_true,d_kernel,void,file_sha256'
+    && pa[4].d_true === Math.fround(base(0) + big) - base(0) && pa[4].file_sha256 === 'e'.repeat(64));
+  check('the ladder: units 2^k for k 1 .. 8, smallest non-void rung k 3, printed beside',
+    e.ladder.map((r) => r.units).join() === '2,4,8,16,32,64,128,256' && e.ladder_smallest === 3
+    && A.notes.some((n) => n === 'G8 beside: ORT S32 batch ladder: smallest non-void rung k 3'));
+  const B = await entryOf((p) => (p.kind === 'a' ? small : big));
+  const pb = B.entry.plants.filter((p) => p.plant === 'a');
+  check('plant (a) VOID in all nine tries (units 0 .. 8): red by (i), and no tenth try', pb.length === 9 && pb.every((p) => p.void)
+    && !B.asked.some((s) => s.kind === 'a' && s.unit === 9) && B.entry.green === false && !B.rows.find((r) => r.id.endsWith('(i)')).ok);
+  const C = await entryOf((p) => (p.kind === 'b' ? (p.unit === 8 ? big : small) : big));
+  check('plant (b) non-void at the ninth try (unit 8): green', C.entry.green === true && C.entry.plants.filter((p) => p.plant === 'b').length === 9);
+  const Dn = await entryOf((p) => (p.kind === 'a' && p.unit === 0 ? null : big));
+  const pd = Dn.entry.plants.filter((p) => p.plant === 'a');
+  check('a plant file the runtime refuses is VOID and replaced by the next unit; the refusal listed',
+    pd.length === 2 && pd[0].void && pd[0].refused === 'load' && !pd[1].void && Dn.entry.green && Dn.refusals.length === 1);
+  const R = await g8.evaluateEntry({ arm: 'ORT', core: 'S32', graph: 'batch', seqs: SEQ2, kernel: K,
+    trueRuns: { ok: false, stage: 'load', message: 'zero-length past' }, hasOther: true, kinds: ['a', 'b'], mode: 'gate' });
+  check('a graph the runtime refuses: the entry red, no plant run, the refusal listed (README 14 item 12)',
+    R.entry.green === false && R.entry.plants.length === 0 && R.rows.length === 1 && !R.rows[0].ok && R.refusals[0].stage === 'load');
+  const T2u = await g8.evaluateEntry({ arm: 'ORT', core: 'S32', graph: 'past', seqs: SEQ2, kernel: K,
+    trueRuns: { ok: true, runs: [run(tr), run(tr)] }, other1: null, hasOther: true, plantRun: async () => ({ ok: true, logits: lifted(big) }),
+    kinds: ['a', 'b'], mode: 'gate' });
+  check('the other graph refused: t2 not read, its row red', T2u.entry.t2 === null && T2u.rows.some((r) => r.id.endsWith(' t2') && !r.ok) && !T2u.rows.every((r) => r.ok));
+  check('unread cells of a red entry: ORT S32 batch, ORT S32Z batch, ORT S32 past, KS S32Z window',
+    g8.cellsOf('ORT', 'S32', 'batch').join() === 'ORT/score/S32' && g8.cellsOf('ORT', 'S32Z', 'batch').join() === 'COLDSTART/ORT'
+    && g8.cellsOf('ORT', 'S32', 'past').join() === 'ORT/step/S32' && g8.cellsOf('KS', 'S32Z', 'window').join() === 'KS/S32Z,COLDSTART/KS');
+  const Dv = await g8.evaluateEntry({ arm: 'K-S/C', core: 'S32', graph: 'batch', seqs: ['T1', 'T3'], kernel: { T1: K.T2, T3: K.T5 },
+    trueRuns: { ok: true, runs: [run({ T1: K.T2, T3: K.T5 }), run({ T1: K.T2, T3: K.T5 })] }, other1: run({ T1: K.T2, T3: K.T5 }), hasOther: true, mode: 'dev' });
+  check('development form: every distance zero, every row green, no plant run', Dv.entry.green && Dv.rows.every((r) => r.ok) && Dv.entry.plants.length === 0
+    && Dv.entry.t1 === 0 && Dv.entry.t2 === 0 && Dv.entry.t3 === 0 && Dv.entry.floor === 0);
+  const Dz = await g8.evaluateEntry({ arm: 'K-S/C', core: 'S32', graph: 'batch', seqs: ['T1', 'T3'], kernel: { T1: tr.T2, T3: K.T5 },
+    trueRuns: { ok: true, runs: [run({ T1: K.T2, T3: K.T5 }), run({ T1: K.T2, T3: K.T5 })] }, other1: null, hasOther: false, mode: 'dev' });
+  check('development form: a distance not zero is a red row', !Dz.entry.green && Dz.rows.some((r) => r.id.endsWith(' t3') && !r.ok));
+}
+
+// 13. The hour bound and the run count G8 plans at most (README 7.8).
+{
+  const per = (kinds) => 2 + 2 * 9 + (kinds - 2) + 8;
+  const ortBatch = 2 * (6 * per(4) + per(3)) + 2 + 2 * (2 + 18 + 1);
+  const ortPast = 2 * (6 * per(4) + per(3)) + 2 * (2 + 18 + 1);
+  const ksWin = 2 * 4 * per(3) + 2 + 2 * (2 + 18 + 1);
+  const rtBatch = ortBatch + 2;
+  const plan1 = g8.planOf('F1');
+  check('maxRuns: ORT batch, ORT past, KS window, RT batch (TRUE twice, nine tries of (a) and (b), (c), (d), the ladder, one-byte, P8, unoptimised)',
+    g8.maxRuns({ arm: 'ORT', graph: 'batch', cores: plan1[0].cores }) === ortBatch
+    && g8.maxRuns({ arm: 'ORT', graph: 'past', cores: plan1[0].cores }) === ortPast
+    && g8.maxRuns({ arm: 'KS', graph: 'window', cores: plan1[1].cores }) === ksWin
+    && g8.maxRuns({ arm: 'RT', graph: 'batch', cores: g8.planOf('F2')[0].cores }) === rtBatch,
+    [ortBatch, ortPast, ksWin].join());
+  const firsts = [{ arm: 'ORT', graph: 'batch', what: 'ORT S16 batch', seconds: 0.5 }, { arm: 'ORT', graph: 'past', what: 'ORT S16 past', seconds: 0.25 },
+    { arm: 'KS', graph: 'window', what: 'KS S16Z window', seconds: 0.125 }];
+  const est = g8.hourEstimate(firsts, plan1);
+  check('hour estimate: the first runs times the run counts', est === 0.5 * ortBatch + 0.25 * ortPast + 0.125 * ksWin);
+  const h1 = g8.hourReport({ part: 'F1', firstRuns: firsts, estimate: est });
+  check('F1 prints ORT\'s first runs and the bound\'s verdict with no estimate; KS\'s first run and the estimate only sealed',
+    h1.printed.join('|') === 'first run: ORT S16 batch 0.5 s|first run: ORT S16 past 0.25 s|hour bound: part F1: within the bound'
+    && h1.record.hour.estimate_s === null && h1.sealed.estimate_s === est && h1.sealed.first_run.length === 1 && h1.sealed.first_run[0].what === 'KS S16Z window'
+    && !JSON.stringify(h1.record).includes('KS') && !h1.stopped);
+  const h2 = g8.hourReport({ part: 'F2', firstRuns: [{ arm: 'RT', graph: 'batch', what: 'RT S16 batch', seconds: 2 }], estimate: 4000 });
+  check('F2 prints its estimate; past 3,600 s the part stops', h2.printed.at(-1) === 'hour bound: part F2 estimate 4000 s: stopped by the hour bound'
+    && h2.stopped && h2.sealed === null && h2.record.hour.estimate_s === 4000);
+}
+
+// 14. G8's flow on a stand-in runner with lib/gate.mjs: entries, tie.json and onebyte.json in both places, read back by
+// lib/tie.mjs; P8's sectors first, convicted and not convicted. Under $S/dev/g8/arith.
+{
+  const ARITH = join(G8DEV, 'arith');
+  rmG8(ARITH, { recursive: true, force: true });
+  const flow = async (tag, p8Lift) => {
+    const runDir = join(ARITH, tag, 'run');
+    const out = join(ARITH, tag, 'rec');
+    const K = (core) => ({ T2: logits(2, (i) => base(i) + core.length), T5: logits(2, (i) => base(i) - core.length) });
+    const put = (arm, core, graph, name, bytes) => {
+      const f = graph == null ? join(runDir, 'g8', arm, core, `${name}.logits`) : join(runDir, 'g8', arm, core, graph, `${name}.logits`);
+      mkdirSync(dirname(f), { recursive: true });
+      writeFileSync(f, bytes);
+      return f;
+    };
+    const runOf = (arm, core, graph, tag2, l) => {
+      const r = { logits: l, sha256: {}, steps: {}, files: {} };
+      for (const s of SEQ2) { r.files[s] = put(arm, core, graph, `${s}.${tag2}`, l[s]); r.sha256[s] = sha(l[s]); r.steps[s] = l[s].byteLength / 1024; }
+      return r;
+    };
+    const lift = (l, v) => ({ T2: withAt(l.T2, 0, new DataView(l.T2.buffer).getFloat32(0, true) + v), T5: l.T5 });
+    const runner = {
+      trueRuns: async ({ arm, core, graph, firsts }) => {
+        const k = K(core);
+        // ORT S32 batch runs twice to a distance 2^-10; every other TRUE twice to the same bits.
+        const two = arm === 'ORT' && core === 'S32' && graph === 'batch' ? lift(k, 1 / 1024) : k;
+        const fs = [];
+        for (let j = 1; j <= firsts; j++) {
+          const b = withAt(k.T2.slice(0, 1024), 1, arm === 'KS' && j === 2 ? 3 : 2);
+          fs.push({ bytes: b, sha256: sha(b), file: put(arm, core, null, `onebyte.${j}`, b) });
+        }
+        return { ok: true, runs: [runOf(arm, core, graph, 'true1', k), runOf(arm, core, graph, 'true2', two)], firsts: fs };
+      },
+      plantRun: async ({ core, plant }) => ({ ok: true, logits: lift(K(core), plant.kind === 'c' ? 1 / 2048 : 1), file_sha256: 'a'.repeat(64) }),
+      p8True: async ({ arm, core, graph }) => ({ ok: true, runs: [runOf(arm, core, graph, 'p8.true1', lift(K(core), p8Lift)), runOf(arm, core, graph, 'p8.true2', lift(K(core), p8Lift))] }),
+    };
+    const plan = [{ arm: 'ORT', cores: ['S32', 'S32Z'], graphs: ['batch', 'past'] }, { arm: 'KS', cores: ['S32Z'], graphs: ['window'] }];
+    const p8 = [g8.p8GraphSector('ORT', 32, 192, 0), { label: 'P8 KS', arm: 'KS', core: 'S32Z', kind: 'c', sector: { what: 'entries differing between wpe rows 0 and 1', count: 189 } }];
+    const g = gate({ name: 'G8', session: 1, part: 'F1', out, sealed: true, runDir, errorFile: join(runDir, 'sealed', 'errors', 'g8.F1.a1.txt'), exit: false });
+    const h = await held(async () => {
+      const res = await g8.g8Flow({ g, part: 'F1', runDir, out, plan, seqs: SEQ2, kernelOf: async (c) => K(c), runner, mode: 'gate', p8 });
+      return { res, code: g.finish() };
+    });
+    return { ...h.value, lines: h.lines, runDir, out, rec: JSON.parse(readFileSync(paths.gateFile(out, 'G8', 'F1'), 'utf8')) };
+  };
+  const A = await flow('convict', 4);
+  check('P8\'s sectors are printed first: S32\'s s and s2 entries less those exactly 0, then wpe rows 0 and 1',
+    A.lines[0] === `G8 plant P8 ORT sector: s and s2 entries of S32 read as zero by plant (d), of ${6 * 2 * 32 * 192}, less 0 exactly 0 (onnx_gen.mjs --count): ${6 * 2 * 32 * 192}`
+    && A.lines[1] === 'G8 plant P8 KS sector: entries differing between wpe rows 0 and 1: 189', A.lines.slice(0, 2).join(' | '));
+  check('G8 green with P8 convicted (every graph with TRUE replaced is red), exit 0', A.code === 0 && A.rec.green === true
+    && A.rec.plants.length === 2 && A.rec.plants.every((p) => p.convicted === true && p.entries.every((x) => x.green === false)), A.lines.filter((l) => /RED/.test(l)).join(' | '));
+  const ents = A.rec.entries;
+  check('entries: one per (arm, core, graph), keys arm, core, graph, green, t1, t2, t3, floor, plants (and the ladder beside)',
+    ents.length === 5 && ents.map((x) => `${x.arm} ${x.core} ${x.graph}`).join() === 'ORT S32 batch,ORT S32 past,ORT S32Z batch,ORT S32Z past,KS S32Z window'
+    && ents.every((x) => ['arm', 'core', 'graph', 'green', 't1', 't2', 't3', 'floor', 'plants'].every((k) => k in x) && x.ladder.length === 8));
+  check('entries: plants (d) on the gated core only, none for KS or S32Z', ents[0].plants.some((p) => p.plant === 'd') && !ents[2].plants.some((p) => p.plant === 'd')
+    && !ents[4].plants.some((p) => p.plant === 'd') && ents[4].t2 === null);
+  const T = (where, arm, core, graph) => JSON.parse(readFileSync(join(where, 'g8', arm, core, graph, 'tie.json'), 'utf8'));
+  const tRun = T(A.runDir, 'ORT', 'S32', 'batch');
+  const tRec = T(paths.record(A.out), 'ORT', 'S32', 'batch');
+  check('tie.json under $RUN/g8: T2 and T5 with sha256, steps, t1 and the TRUE file', SEQ2.every((s) => /^[0-9a-f]{64}$/.test(tRun[s].sha256) && tRun[s].steps === 2
+    && tRun[s].t1 === 1 / 1024 && tRun[s].file.startsWith('$S/dev/g8/arith/convict/run/g8/ORT/S32/batch/')));
+  check('tie.json under $R/g8: the same digests, steps and t1, no file', SEQ2.every((s) => tRec[s].sha256 === tRun[s].sha256 && tRec[s].steps === 2
+    && tRec[s].t1 === tRun[s].t1 && !('file' in tRec[s])));
+  const exD = await tie.expected({ session: 1, core: 'S32', seq: 'T2', arm: 'ORT', regime: 'score', runDir: A.runDir });
+  const exB = await tie.expected({ session: 1, core: 'S32', seq: 'T5', arm: 'ORT', regime: 'step', runDir: A.runDir });
+  const exK = await tie.expected({ session: 1, core: 'S32Z', seq: 'T2', arm: 'KS', regime: 'window', runDir: A.runDir });
+  check('lib/tie.mjs reads them: TRUE-distance with t1 and the file for ORT S32 batch, TRUE-bits elsewhere',
+    exD.kind === 'TRUE-distance' && exD.t1 === 1 / 1024 && existsSync(exD.trueFile) && sha(readFileSync(exD.trueFile)) === tRun.T2.sha256
+    && exB.kind === 'TRUE-bits' && exB.steps === 2 && exK.kind === 'TRUE-bits');
+  const ob = (where, arm) => JSON.parse(readFileSync(join(where, 'g8', arm, 'S32Z', 'onebyte.json'), 'utf8'));
+  const oO = ob(A.runDir, 'ORT');
+  const oK = ob(A.runDir, 'KS');
+  const rK = ob(paths.record(A.out), 'KS');
+  check('onebyte.json under $RUN/g8: sha256_run1, sha256_run2, distance, logits1', oO.distance === 0 && oO.sha256_run1 === oO.sha256_run2
+    && oK.distance === 1 && oK.sha256_run1 !== oK.sha256_run2 && oK.logits1.endsWith('/g8/KS/S32Z/onebyte.1.logits'));
+  check('onebyte.json under $R/g8: digests and distance, no logits', rK.sha256_run1 === oK.sha256_run1 && rK.distance === 1 && !('logits1' in rK));
+  const cO = await tie.cold({ session: 1, arm: 'ORT', runDir: A.runDir });
+  const cK = await tie.cold({ session: 1, arm: 'KS', runDir: A.runDir });
+  check('lib/tie.mjs cold reads them: ORT by its digest, KS by its logits file and distance', cO.kind === 'TRUE-onebyte' && cO.trueFile === null
+    && cK.trueFile != null && cK.t1 === 1 && sha(readFileSync(cK.trueFile)) === oK.sha256_run1);
+  check('the one-byte row printed with its distance and both digests', A.lines.some((l) => l.startsWith('G8 row: KS S32Z window one byte 0x41 (T = 1) twice: distance 1.00000000e+0 (3f800000)')));
+  check('the EXP bound printed beside', A.lines.includes('G8 beside: the kernel\'s EXP polynomial, relative error at most 7.3e-9 a call'));
+  const B = await flow('stays', 0);
+  check('P8 not convicted when the core stays green with TRUE replaced: G8 red, exit 1', B.code === 1 && B.rec.green === false
+    && B.lines.includes('G8 RED plant P8 ORT: not convicted') && B.lines.includes('G8 RED plant P8 KS: not convicted'));
+}
+
+// 15. main: the guard, the refusals, the sealed routing of F1's errors (README 8 "Errors", 12).
+{
+  const base15 = join(G8DEV, 'main');
+  rmG8(base15, { recursive: true, force: true });
+  const call = (o) => held(() => g8.main(o));
+  const staked = await call({ session: 1, part: 'F1', attempt: 1, runDir: join(base15, 's', 'run'), out: join(base15, 's', 'rec') });
+  const sj = JSON.parse(readFileSync(paths.gateFile(join(base15, 's', 'rec'), 'G8', 'F1'), 'utf8'));
+  const sealedErr = join(base15, 's', 'run', 'sealed', 'errors', 'g8.F1.a1.txt');
+  check('a staked F1 run while the guard is closed stops at the guard: exit 2, the text only under sealed/errors',
+    staked.value === 2 && sj.error.name === 'Error' && sj.error.file === null && !('message' in sj.error)
+    && staked.lines.includes('G8 error: Error: -') && /^Error: guard: engine ORT: a tolerance arm/.test(readFileSync(sealedErr, 'utf8')), staked.lines.join(' | '));
+  const again = await call({ session: 1, part: 'F1', attempt: 1, runDir: join(base15, 's', 'run'), out: join(base15, 's', 'rec') });
+  check('a second error of the same attempt goes to g8.F1.a1.1.txt', again.value === 2 && existsSync(sealedErr.replace(/\.txt$/, '.1.txt')));
+  const f2 = await call({ session: 1, part: 'F2', attempt: 1, runDir: join(base15, 's2', 'run'), out: join(base15, 's2', 'rec') });
+  const f2j = JSON.parse(readFileSync(paths.gateFile(join(base15, 's2', 'rec'), 'G8', 'F2'), 'utf8'));
+  check('a staked F2 run while the guard is closed stops at the guard, its message in the record (F2 holds no sealed arm)',
+    f2.value === 2 && /^guard: engine RT: a tolerance arm/.test(f2j.error.message) && !existsSync(join(base15, 's2', 'run', 'sealed')));
+  const fro = await call({ dev: true, core: 'S32', firstRunOnly: true, runDir: join(base15, 'fro', 'run'), out: join(base15, 'fro', 'rec') });
+  check('--first-run-only with --dev is refused (no time in the development form): exit 2', fro.value === 2);
+  const z = await call({ dev: true, core: 'S32Z', part: 'F2', runDir: join(base15, 'z', 'run'), out: join(base15, 'z', 'rec') });
+  const zj = JSON.parse(readFileSync(paths.gateFile(join(base15, 'z', 'rec'), 'G8', 'F2'), 'utf8'));
+  check('--dev on a core outside the four pinned is refused: exit 2', z.value === 2 && /one of the four pinned cores/.test(zj.error.message));
+  const miss = await call({ dev: true, core: 'S32', part: 'F1', data: join(base15, 'no-data'), runDir: join(base15, 'miss', 'run'), out: join(base15, 'miss', 'rec') });
+  const mj = JSON.parse(readFileSync(paths.gateFile(join(base15, 'miss', 'rec'), 'G8', 'F1'), 'utf8'));
+  check('an F1 error names its class and file (rel) outside sealed/, its text inside', miss.value === 2 && mj.error.file === '$S/dev/g8/main/no-data/seq/T1.seq'
+    && miss.lines.includes('G8 error: Error: $S/dev/g8/main/no-data/seq/T1.seq') && /ENOENT/.test(readFileSync(join(base15, 'miss', 'run', 'sealed', 'errors', 'g8.F1.a1.txt'), 'utf8')));
+  let pe = '';
+  try { g8.parse(['--dev', '--bogus']); } catch (e) { pe = e.message; }
+  const po = g8.parse(['--dev', '--core', 'S32', '--part', 'F2']);
+  check('the command line: --dev --core S32 --part F2 parsed, an unknown flag refused', po.dev === true && po.core === 'S32' && po.part === 'F2' && /^usage/.test(pe));
+}
+
+// 16. The development page flow (README 12): gates/g8.mjs --dev --core S32, parts F1 and F2, on T1 and T3, the pin
+// files as E, no plant. Every distance printed is zero. One browser at a time (run under flock $S/browser.lock).
+for (const part of ['F1', 'F2']) {
+  const dir = join(G8DEV, part);
+  rmG8(dir, { recursive: true, force: true });
+  const runDir = join(dir, 'run');
+  const out = join(dir, 'rec');
+  const h = await held(() => g8.main({ dev: true, core: 'S32', part, data: join(S, 'dev', 'a1', 'data'), runDir, out }));
+  const gf = paths.gateFile(out, 'G8', part);
+  const rec = existsSync(gf) ? JSON.parse(readFileSync(gf, 'utf8')) : null;
+  check(`${part} --dev --core S32: exit 0, G8 green, no fault`, h.value === 0 && rec?.green === true && rec.faults.length === 0,
+    rec?.error ? JSON.stringify(rec.error) : h.lines.filter((l) => /RED|fault|error/.test(l)).join(' | '));
+  if (rec == null) continue;
+  const ents = rec.entries ?? [];
+  check(`${part}: one entry for each graph (batch, past) of K-S/C on S32`, ents.map((e) => `${e.arm} ${e.core} ${e.graph}`).join() === 'K-S/C S32 batch,K-S/C S32 past');
+  for (const e of ents) {
+    for (const q of ['t1', 't2', 't3', 'floor']) seen('gates/g8.mjs --dev', `G8 ${q} (K-S/C in the tolerance arm's place)`, `${part} K-S/C S32 ${e.graph} T1,T3`, e[q], `$S/dev/g8/${part}/rec/gates/g8.${part}.out`);
+  }
+  check(`${part}: every distance printed is zero (t1, t2, t3, floor of both graphs; the one-byte distance)`,
+    ents.every((e) => e.t1 === 0 && e.t2 === 0 && e.t3 === 0 && e.floor === 0 && e.plants.length === 0 && e.green)
+    && rec.rows.every((r) => r.ok) && rec.rows.filter((r) => / (t1|t2|t3|floor) = /.test(r.what)).every((r) => / = 0 \(00000000\)| = max\(t1, t2, t3\) = 0 \(00000000\)/.test(r.what))
+    && rec.rows.filter((r) => / (t1|t2|t3|floor) = /.test(r.what)).length === 8);
+  const pin = (s) => readFileSync(join(S, 'dev', 'pins', 'S32', `${s}.logits`));
+  const tR = (g) => JSON.parse(readFileSync(join(runDir, 'g8', 'K-S_C', 'S32', g, 'tie.json'), 'utf8'));
+  const tC = (g) => JSON.parse(readFileSync(join(out, 'g8', 'K-S_C', 'S32', g, 'tie.json'), 'utf8'));
+  check(`${part}: tie.json in both places; the TRUE files equal the pins by sha256; t1 0`,
+    ['batch', 'past'].every((g) => ['T1', 'T3'].every((s) => tR(g)[s].sha256 === sha(pin(s)) && tR(g)[s].steps === 256 && tR(g)[s].t1 === 0
+      && sha(readFileSync(join(S, tR(g)[s].file.slice(3)))) === sha(pin(s)) && tC(g)[s].sha256 === sha(pin(s)) && !('file' in tC(g)[s]))));
+  const obR = JSON.parse(readFileSync(join(runDir, 'g8', 'K-S_C', 'S32', 'onebyte.json'), 'utf8'));
+  const obC = JSON.parse(readFileSync(join(out, 'g8', 'K-S_C', 'S32', 'onebyte.json'), 'utf8'));
+  const pin0 = sha(pin('T2').subarray(0, 1024));
+  seen('gates/g8.mjs --dev', 'G8 one-byte twice-run distance (K-S/C in the tolerance arm\'s place)', `${part} K-S/C S32 0x41`, obR.distance, `$S/dev/g8/${part}/rec/gates/g8.${part}.out`);
+  check(`${part}: onebyte.json in both places; byte 0x41 twice, both equal to the pin's first step on T2, distance 0`,
+    obR.sha256_run1 === pin0 && obR.sha256_run2 === pin0 && obR.distance === 0 && obR.steps === 1 && typeof obR.logits1 === 'string'
+    && obC.sha256_run1 === pin0 && obC.distance === 0 && !('logits1' in obC));
+  const logDir = part === 'F1' ? join(runDir, 'sealed', 'page') : join(runDir, 'page');
+  const other = part === 'F1' ? join(runDir, 'page') : join(runDir, 'sealed', 'page');
+  const putlog = join(logDir, `${part}.a1.put.jsonl`);
+  check(`${part}: the page logs under ${part === 'F1' ? '$RUN/sealed/page/' : '$RUN/page/'} only`, existsSync(join(logDir, `${part}.a1.fetch.jsonl`)) && existsSync(putlog) && !existsSync(other));
+  const pl = existsSync(putlog) ? readFileSync(putlog, 'utf8').trim().split('\n').map((l) => JSON.parse(l)) : [];
+  check(`${part}: every PUT's page_sha256 equals its host_sha256 (2 graphs x 2 runs x 2 sequences + 2 one-byte runs)`,
+    pl.length === 10 && pl.every((l) => l.page_sha256 === l.host_sha256), `${pl.length} lines`);
+  const pr = JSON.parse(readFileSync(paths.partFile(out, part, 1, 'program'), 'utf8'));
+  check(`${part}: the part record (README 7.5): no time taken, warmup_medians null, regime with the placement`,
+    pr.part === part && pr.program === 'gates/g8.mjs' && pr.status === 'complete' && pr.first_run === null && pr.hour.estimate_s === null
+    && pr.warmup_medians === null && pr.regime.server_cpus === '0,1' && pr.regime.placement.length > 0 && pr.regime.placement.every((r) => !('pid' in r) && !('start' in r))
+    && pr.runs.length === 10 && pr.runs.every((r) => r.ok) && pr.arms.length === 2);
+  const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((x) => (x.isDirectory() ? walk(join(d, x.name)) : [join(d, x.name)]));
+  check(`${part}: no clock under $R (no t_ms, no seconds)`, walk(out).every((f) => !/t_ms|"seconds"/.test(readFileSync(f, 'utf8'))));
+  check(`${part}: no browser profile left`, !existsSync(join(runDir, 'profiles', `g8.${part}.a1`)));
+}
+
 console.log(`c2: ${nOk} ok, ${nFail} FAIL`);
 process.exitCode = nFail === 0 ? 0 : 1;

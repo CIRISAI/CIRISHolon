@@ -4,9 +4,11 @@
 // macOS's Google Chrome) on a throwaway profile, serving docs/ on 127.0.0.1, and prints its bars:
 // BAR 1, after reset() every stored number of the two backends is equal; BAR 2, after one step every
 // stored number is within 2 f16 ulps at its field's scale and at most 1 in 10,000 differ, in ten
-// scenarios (fluid3d_parity.html says why). Exit 0 when both hold, 1 when either fails.
-// --plant runs the WebGPU step with 23 Jacobi sweeps, and BAR 2 must fail. --stats adds the 1,000-step
-// table, the backends beside the one-ulp control, and the total water and ice of both.
+// scenarios (fluid3d_parity.html says why); BAR 3, a step written against the step contract alone
+// (cube_step_example.js) plugs in and the cube draws its ice and its cloud. Exit 0 when all hold, 1 when
+// one fails. --plant runs the WebGPU step with 23 Jacobi sweeps and the example step without its swap,
+// and BAR 2 and BAR 3 must fail. --stats adds the 1,000-step table, the backends beside the one-ulp
+// control, and the total water and ice of both.
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { mkdtempSync, readFileSync, rmSync, existsSync, statSync } from 'node:fs';
@@ -66,6 +68,7 @@ console.log('scenario      after reset: numbers differing | after one step: diff
 for (const b of R.bars) {
   console.log(`${b.scenario.padEnd(13)} ${String(b.startDiffer).padStart(28)} | ${String(b.step1Differ).padStart(30)} ${String(b.step1WorstUlps).padStart(9)} ${(b.worstField || '').padEnd(14)} | ${b.bar1 ? 'holds' : 'FAILS'} | ${b.bar2 ? 'holds' : 'FAILS'}`);
 }
+console.log(`BAR 3, the example step through createStep: the probe's ice ${R.bar3.ice.toFixed(4)}, cloud ${R.bar3.cloud.toFixed(4)} | ${R.bar3.holds ? 'holds' : 'FAILS'}`);
 if (R.errors.length) console.log('WebGPU errors: ' + R.errors.join(' | '));
 if (R.stats) {
   const f = (v) => v === 0 ? '0' : (Math.abs(v) >= 0.01 && Math.abs(v) < 1000 ? v.toFixed(4) : v.toExponential(2));

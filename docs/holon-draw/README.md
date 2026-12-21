@@ -27,20 +27,30 @@ before/after pair with a pixel-difference summary.
 
 ## The water cube on WebGPU
 
-`fluid3d.js` (WebGL2) runs the water cube's 64³ fluid and draws it with a raymarcher.
-`fluid3d-webgpu.js` is its WebGPU sibling: `createFluid3DWebGPU(device, { context, format })`, with
-the same methods (`reset`, `seedIce`, `addSlosh`, `step`, `render`, `measureDropCost`,
-`measureAllDropCosts`, `readStats`) and the same meaning. Its passes are WGSL compute passes, one per
-GLSL pass, in the same order with the same constants and walls; its fields are 3D `rgba16float`
-textures, the precision `fluid3d.js` stores. Its header lists what WebGPU changes: no atlas, compute
-dispatches, readbacks that return Promises, the y of the fragment position, and four reversed-edge
-`smoothstep` calls written out.
+`fluid3d.js` (WebGL2) runs the water cube's 64³ fluid and draws it with a raymarcher. Its WebGPU
+sibling is in parts, so that the step can be replaced (by a step driven by the walk) and the rest
+stays:
+
+| file | what | outlives the solver |
+|---|---|---|
+| `webgpu-canvas.js` | `openWebGPUCanvas(canvas)`: the device and the configured canvas context, or null where the browser gives no adapter | yes |
+| `cube-fields-webgpu.js` | the 64³ fields: 3D `rgba16float` textures in pairs, their layout, `fetch3D`/`sample3D` in WGSL, readback | yes |
+| `cube-raymarch-webgpu.js` | the raymarcher (a port of fluid3d.js's) that draws the fields `phase` and `air`, and the Rule 18 probe | yes |
+| `fluid3d-step-webgpu.js` | the step: a 64³ Navier-Stokes solver, the WGSL port of fluid3d.js's passes, in the same order with the same constants and walls | replaceable |
+| `fluid3d-webgpu.js` | `createFluid3DWebGPU(device, { context, format, createStep })`: the three joined, with fluid3d.js's methods and meaning | yes |
+| `draw-webgpu.js` | the drawer for the molecule view (above) | yes |
+
+The step contract is in `fluid3d-webgpu.js`'s header: `advance(dt, params)` is the one call that
+advances the fields, and it leaves the drawn fields `phase` (water, ice, damage, temperature) and `air`
+(vapour, cumulus, cirrus) current; `time`, `reset`, and the page's buttons complete it.
+`cube-fields-webgpu.js` says what each channel holds and where the voxels sit in the world;
+`cube-raymarch-webgpu.js` lists the uniforms the raymarcher reads. `checks/cube_step_example.js` is the
+smallest step that meets the contract.
 
 The page `docs/water-cube/` runs WebGL2 by default and with `?gpu=0`. With `?gpu=1` it runs the fluid
-and the drawer on WebGPU (`fluid3d-webgpu.js`, `draw-webgpu.js`), and where the browser gives no
-WebGPU adapter it stops and says so.
+and the drawer on WebGPU, and where the browser gives no WebGPU adapter it stops and says so.
 
-The check, `node checks/fluid3d_parity.mjs [--plant] [--stats]`, drives both solvers with the same
+The check, `node checks/fluid3d_parity.mjs [--plant] [--stats]`, drives both backends with the same
 calls in headless Chrome (`fluid3d_parity.html`, which reads `fluid3d.js` from its own bytes and adds
 one readback in memory):
 
@@ -49,7 +59,10 @@ one readback in memory):
   within 2 f16 ulps at its field's scale and at most 1 in 10,000 differ. On the Apple M4 (Chrome 159),
   five scenarios are equal bit for bit, the others differ in 3 to 110 of 3,145,728 numbers, by at most
   1.5 ulps.
-- `--plant` runs 23 Jacobi sweeps in place of 24; BAR 2 fails in all ten (31.5 to 61 ulps).
+- BAR 3: the example step goes in through `createStep`, and the probe sees its ice and its cloud.
+- `--plant` runs 23 Jacobi sweeps in place of 24, made in the step module alone and handed over through
+  `createStep`, and the example step without its swap; BAR 2 fails in all ten scenarios (31.5 to 61
+  ulps) and BAR 3 fails.
 - `--stats` runs 1,000 steps of two scenarios and prints each field's difference between the
   backends beside a control, WebGL against itself with one water fraction moved by one f16 ulp at the
   start. The solver amplifies a one-ulp difference; the backends' difference at 50, 200 and 1,000

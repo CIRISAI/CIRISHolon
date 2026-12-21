@@ -23,7 +23,12 @@
 //   vapour, the vapour boiled off a surface one ulp (0.25 K) warmer; the most numbers differing, 110 of
 //   3,145,728, also boiling's. Both thresholds were set after that first run, above those two numbers;
 //   the plant lands at 31.5 to 61 ulps (in the pressure) with 19 to 26 % of the numbers different.
-// PLANT (?plant=1). The WebGPU step runs 23 Jacobi sweeps in place of 24. BAR 2 must fail.
+// BAR 3 (the step contract). The step of cube_step_example.js, written against fluid3d-webgpu.js's step
+//   contract alone, goes in through options.createStep; after 30 steps the Rule 18 probe, from the page's
+//   camera, sees both its ice and its cloud (each sector's drop moves the picture by more than zero).
+// PLANT (?plant=1). The WebGPU step runs 23 Jacobi sweeps in place of 24, and the example step writes
+//   `b` without swapping. BAR 2 and BAR 3 must fail. The Jacobi plant is made in fluid3d-step-webgpu.js
+//   alone and handed to createFluid3DWebGPU as options.createStep, the way a replacement step is.
 // STATISTICS (?stats=1). Two runs of 1,000 steps (the page's opening state with its Slosh button, and
 //   freezing from a seed): per field, the mean and largest difference between the backends at 50, 200
 //   and 1,000 steps, beside the CONTROL, WebGL against WebGL with the water fraction at one interface
@@ -62,13 +67,15 @@ const hook = `
 `;
 const { createFluid3D } = await asModule(glSrc.replace(anchor, hook + anchor).replace('    readStats,\n  };', '    readStats,\n    readField,\n    poke,\n  };'));
 
-let gpuSrc = await (await fetch('../fluid3d-webgpu.js')).text();
+const { createFluid3DWebGPU } = await import('../fluid3d-webgpu.js');
+let createStep = null;
 if (PLANT) {
-  const sweep = 'for (let it = 0; it < 24; ++it)';
-  if (!gpuSrc.includes(sweep)) throw new Error('the plant does not apply');
-  gpuSrc = gpuSrc.replace(sweep, 'for (let it = 0; it < 23; ++it)');
+  const fieldsImport = "from './cube-fields-webgpu.js'", sweep = 'for (let it = 0; it < 24; ++it)';
+  let src = await (await fetch('../fluid3d-step-webgpu.js')).text();
+  if (!src.includes(sweep) || !src.includes(fieldsImport)) throw new Error('the plant does not apply');
+  src = src.replace(sweep, 'for (let it = 0; it < 23; ++it)').replace(fieldsImport, `from '${new URL('../cube-fields-webgpu.js', location.href)}'`);
+  createStep = (await asModule(src)).createNavierStokesStep;
 }
-const { createFluid3DWebGPU } = await asModule(gpuSrc);
 
 const gl = document.getElementById('gl').getContext('webgl2', { antialias: true });
 const adapter = await navigator.gpu?.requestAdapter();
@@ -76,7 +83,7 @@ if (!adapter) throw new Error('no WebGPU adapter');
 const device = await adapter.requestDevice();
 const errors = [];
 device.addEventListener('uncapturederror', (e) => errors.push(e.error.message));
-const glF = createFluid3D(gl), glF2 = createFluid3D(gl), gpuF = await createFluid3DWebGPU(device, {});
+const glF = createFluid3D(gl), glF2 = createFluid3D(gl), gpuF = await createFluid3DWebGPU(device, createStep ? { createStep } : {});
 
 const FIELDS = { vel: ['u', 'v', 'w', 'rho'], press: ['p'], phase: ['water', 'ice', 'damage', 'T'], air: ['vapour', 'cumulus', 'cirrus'] };
 const BASE = { gravG: 1, tiltXDeg: 0, tiltYDeg: 0, rhoIce: 0.917, targetT: 300, meltT: 273.16, boilT: 373.15, solidOrder: 0.6, supercrit: false, subId: 0, liquidLevel: 1.0, steam: 0.0 };
@@ -131,6 +138,36 @@ for (const [name, s] of Object.entries(SCENARIOS)) {
     bar1: start.differ === 0, bar2: one.worstUlps <= 2 && one.differ <= 1e-4 * one.total });
 }
 
+// BAR 3: a step written against the contract alone plugs in and draws
+const camera = (aspect) => {
+  // the page's camera at its opening view (yaw 0.72, pitch 0.44, zoom 0.18), and the inverse of its matrix
+  const yaw = 0.72, pitch = 0.44, dist = 26 * Math.pow(0.32, 0.18 / 0.65), cz = 5.0;
+  const ex = dist * Math.cos(pitch) * Math.cos(yaw), ey = dist * Math.cos(pitch) * Math.sin(yaw), ez = cz + dist * Math.sin(pitch);
+  let fx = -ex, fy = -ey, fz = cz - ez; const fl = Math.hypot(fx, fy, fz); fx /= fl; fy /= fl; fz /= fl;
+  let rx = fy, ry = -fx; const rl = Math.hypot(rx, ry); rx /= rl; ry /= rl;
+  const ux = ry * fz, uy = -rx * fz, uz = rx * fy - ry * fx;
+  const f = 1 / Math.tan(21 * Math.PI / 180), near = 0.2, far = 200, nf = 1 / (near - far);
+  const view = [rx, ux, -fx, 0, ry, uy, -fy, 0, 0, uz, -fz, 0, -(rx * ex + ry * ey), -(ux * ex + uy * ey + uz * ez), fx * ex + fy * ey + fz * ez, 1];
+  const proj = [f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0];
+  const vp = []; for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let x = 0; for (let k = 0; k < 4; k++) x += proj[k * 4 + r] * view[c * 4 + k]; vp[c * 4 + r] = x; }
+  const M = [0, 1, 2, 3].map((r) => [0, 1, 2, 3].map((c) => vp[c * 4 + r]).concat([0, 1, 2, 3].map((c) => (r === c ? 1 : 0))));
+  for (let c = 0; c < 4; c++) {
+    let piv = c; for (let r = c + 1; r < 4; r++) if (Math.abs(M[r][c]) > Math.abs(M[piv][c])) piv = r;
+    [M[c], M[piv]] = [M[piv], M[c]];
+    const d = M[c][c]; for (let k = 0; k < 8; k++) M[c][k] /= d;
+    for (let r = 0; r < 4; r++) if (r !== c) { const q = M[r][c]; for (let k = 0; k < 8; k++) M[r][k] -= q * M[c][k]; }
+  }
+  const inv = new Float32Array(16); for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) inv[c * 4 + r] = M[r][4 + c];
+  return { inv, eye: [ex, ey, ez] };
+};
+const { makeWaveStep } = await import('./cube_step_example.js');
+const waveF = await createFluid3DWebGPU(device, { createStep: makeWaveStep({ swap: !PLANT }) });
+for (let k = 0; k < 30; k++) waveF.step(DT, {});
+const cam = camera(1280 / 800);
+const drop = await waveF.measureAllDropCosts(cam.inv, cam.eye, { rhoIce: 0.917, boilT: 373.15, supercrit: false, subId: 0 });
+const bar3 = { ice: drop.ice.rmsPx, cloud: drop.cloud.rmsPx, holds: drop.ice.rmsPx > 0 && drop.cloud.rmsPx > 0 };
+waveF.destroy();
+
 let stats = null;
 if (STATS) {
   stats = {};
@@ -162,8 +199,8 @@ if (STATS) {
   }
 }
 
-const ok = bars.every((b) => b.bar1 && b.bar2) && errors.length === 0;
-window.RESULT = { ok, plant: PLANT, bars, stats, errors, adapter: adapter.info ? { vendor: adapter.info.vendor, architecture: adapter.info.architecture } : null };
+const ok = bars.every((b) => b.bar1 && b.bar2) && bar3.holds && errors.length === 0;
+window.RESULT = { ok, plant: PLANT, bars, bar3, stats, errors, adapter: adapter.info ? { vendor: adapter.info.vendor, architecture: adapter.info.architecture } : null };
 document.getElementById('out').textContent = JSON.stringify(window.RESULT, null, 1);
 </script>
 </body>

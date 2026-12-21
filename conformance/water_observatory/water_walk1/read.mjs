@@ -261,11 +261,21 @@ async function main() {
     C2: region(lines.C2, R.C2), D: region(lines.D, R.D), E: region(lines.E, R.E),
     D2I1: region(lines.D2I1, R.D2_64), D2I2: region(lines.D2I2, R.D2_128), D2C1: region(lines.D2C1, R.D2_64), D2C2: region(lines.D2C2, R.D2_128),
   };
+  // each line's count of site-beats (G7): the runs of the carrier of record that feed it, from runs.tsv's ids
+  const sb = (pred) => recRuns.filter((r) => pred(String(r[0]))).reduce((t, r) => t + r[12], 0);
+  const cnt = {
+    A: sb(() => true), B: sb(() => true),
+    V: sb((id) => /^IND\.x\.n1\.(rho|jx|jy|jz)\.L64$/.test(id)), D: sb((id) => /^IND\.x\.n1\.(rho|jx|jy|jz)\.L64$/.test(id)),
+    C: sb((id) => /^IND\.[a-z]+\.n1\.(rho|jx|jy|jz)\.L64$/.test(id)), CH: sb((id) => /^COH\.[a-z]+\.n1\.(rho|jx|jy|jz)\.L64$/.test(id)),
+    C2: sb((id) => /^CARRY\.x\.n1\./.test(id) || /^IND\.x\.n1\.(rho|jx|jy|jz)\.L64$/.test(id)),
+    D2: sb((id) => /^(IND|COH)\.[a-z]+\.n[12]\.(rho|jx|jy|jz)\.L(64|128)$/.test(id)), E: sb((id) => id === 'IND.column.L64'),
+  };
   const ans = [];
-  for (const L of ['A', 'B', 'V', 'C', 'CH', 'C2', 'D']) ans.push([L, lines[L], regOf[L], answer(L, true, plantOk[L] ?? true, regOf[L])]);
+  for (const L of ['A', 'B', 'V', 'C', 'CH', 'C2', 'D']) ans.push([L, lines[L], regOf[L], answer(L, true, plantOk[L] ?? true, regOf[L]), cnt[L]]);
   ans.push(['D2', `${W.f17(lines.D2I1)} ${W.f17(lines.D2I2)} ${W.f17(lines.D2C1)} ${W.f17(lines.D2C2)}`, `${regOf.D2I1} ${regOf.D2I2} ${regOf.D2C1} ${regOf.D2C2}`,
-    answer('D2', true, plantOk.D2 ?? true, [regOf.D2I1, regOf.D2I2, regOf.D2C1, regOf.D2C2])]);
-  ans.push(['E', lines.E, regOf.E, answer('E', true, plantOk.E ?? true, regOf.E)]);
+    answer('D2', true, plantOk.D2 ?? true, [regOf.D2I1, regOf.D2I2, regOf.D2C1, regOf.D2C2]), cnt.D2]);
+  ans.push(['E', lines.E, regOf.E, answer('E', true, plantOk.E ?? true, regOf.E), cnt.E]);
+  if (ans.some((r) => !(r[4] > 0))) throw new Error('G7: a line with a count of zero');
 
   const meta = [`# machine: ${JSON.stringify(W.machine())}`, `# referee: ${W.binId(W.REF)}`, `# kernel: ${W.binId(W.KERNEL)}`, `# tables_sha256: ${T.sha256}`,
     `# kernel pages before and after: ${pagesBefore} ${K.pages()}`, `# seconds: ${(ms / 1000).toFixed(1)}`];
@@ -274,7 +284,7 @@ async function main() {
   put('transfer.tsv', ['arm', 'L', 'dir', 'n', 'shear_lo', 'shear_hi', 'sound', 'sound_pair_0', 'sound_pair_1', 'eigenvalues_re_im', '...'], tr);
   put('quantities.tsv', ['quantity', 'value'], [...Object.entries(q).sort(), ...Object.entries(lw).map(([k, v]) => [`${k}.lw`, v.map(W.f17).join(' ')])]);
   put('plants.tsv', ['plant', 'line', 'lands', 'must', 'verdict'], plantRows);
-  put('lines.tsv', ['line', 'quantity', 'region', 'answer'], ans);
+  put('lines.tsv', ['line', 'quantity', 'region', 'answer', 'sitebeats'], ans);
   for (const r of ans) console.log(r.map((x) => (typeof x === 'number' ? W.f17(x) : x)).join('\t'));
 }
 // run only as a program; the functions above are exported for the off-stake checks of the estimator

@@ -1,12 +1,15 @@
-# WATER-WALK-1 stake: the water cube's water computed by the walk, read as a lattice Boltzmann fluid. DRAFT 1 with MEND 1, not frozen
+# WATER-WALK-1 stake: the water cube's water computed by the walk, read as a lattice Boltzmann fluid. DRAFT 1 with MENDS 1 and 2, not frozen
 
-DRAFT 1 with MEND 1, 2026-12-20, branch `water/walk-water-1` (worktree from `origin/main` at `c1ad14270`). Draft 1
+DRAFT 1 with MENDS 1 and 2, 2026-12-20, branch `water/walk-water-1` (worktree from `origin/main` at `c1ad14270`). Draft 1
 (`50e78a2e1`, with the seen-before fact of `7095a5031`) was written by an agent of the CIRISHolon session at the research
 lead's choice of that day: the 1 km water cube's water computed by the walk itself, in place of the generic
 Navier-Stokes solver it runs today. One adversarial review by a reader who did not write it
 (`conformance/water_observatory/WATER_WALK1_REVIEW.md`, `65f9f7c9e`) returned FREEZE AFTER MEND: three blockers, eleven
 mends, three notes. This text applies every one of them in one pass (section 16 maps each to its change) and records the
-research lead's ruling of 2026-12-20 on the read's class (3f). The freeze is the next step, by others. No code was
+research lead's ruling of 2026-12-20 on the read's class (3f). The reviewer's read of mend 1
+(`WATER_WALK1_MEND1_READ.md`, `ffc33ff19`) found every finding resolved and asked for two changes of wording and one note;
+mend 2 makes them (section 17), with line D2's bar taken from the arms' long-wave law at the team lead's decision,
+under the research lead's standing approval to draft and freeze. The freeze is the next step, by others. No code was
 written into the repository for it, no instrument exists, and no run was made on any kernel.
 
 Every number in sections 3 and 5 was derived for this draft: moments and shares in exact rational arithmetic; rates,
@@ -32,7 +35,8 @@ WATER-WALK-2.
 ```
 task: WATER-WALK-1 (the water cube; not on GANTT.md's route to M4)
 experiment: water.walk1 (a lattice Boltzmann reading of the walk's frames on the cube's 64^3 grid)
-status: DRAFT 1 with MEND 1 (the review's 14 findings and 3 notes, section 16), not frozen
+status: DRAFT 1 with MENDS 1 and 2 (the review's 14 findings and 3 notes, section 16; the read of mend 1, section 17),
+  not frozen
 carrier: WW-B, the beat-step reading (section 4): the travel of the beat's three frames, then one read a beat by the
   site reader shared by the site's occupants, which keeps the site's mass and momentum and writes the rest
 arms: IND (the frames' places taken independently, read whole at the beat's end, keep 0); COH (the coherent beat, the
@@ -41,7 +45,7 @@ arms: IND (the frames' places taken independently, read whole at the beat's end,
 control: the D3Q19 lattice on the same instrument (G5, plants P-C, P-CH)
 units: lattice units, the cell and the beat; the cube's mapping printed beside every read and deciding nothing
 lines: A mass audit, B momentum audit, V the forced viscosity, C and CH isotropy of the shear viscosity (IND, COH),
-  C2 the stress carry, D sound, D2 sound alike in every direction on IND and COH, E weight
+  C2 the stress carry, D sound, D2 sound alike in every direction on IND and COH at two wavevectors, E weight
 rule.A.answers: A-VOID | A-KEPT | A-LEAK
 rule.B.answers: B-VOID | B-KEPT | B-LOST
 rule.V.answers: V-VOID | V-MET | V-MISS
@@ -117,6 +121,8 @@ one walker's linear map (section 10): -1 reads what that map gives, and what a s
    branch takes the word off.
 8. **The review of draft 1** (`WATER_WALK1_REVIEW.md`, read whole) and its derived numbers, recomputed off the staked
    point.
+9. **The read of mend 1** (`WATER_WALK1_MEND1_READ.md`, read whole): every finding resolved and every changed number
+   reproduced; its verdict asked for line D2's bar and the DOI wording, with a note on CARRY's stability sample.
 
 **The prior-art search, scoped** (M-SCREEN-SCOPE-UNSTATED): `PRIOR_ART.md` was searched for Frisch, Hasslacher,
 Pomeau, d'Humières, Lallemand, McNamara, Zanetti, Higuera, Jiménez, Qian, Succi, Benzi, Meyer, Madelung, Yepez, lattice
@@ -124,7 +130,8 @@ Boltzmann, lattice gas, BGK, Bhatnagar, Chapman, Enskog, Latt, Chopard, Guo and 
 `archive/` for lattice Boltzmann, lattice gas, BGK and Madelung. Found: Meyer (1996) and Dellar, Lapitski, Palpacelli
 and Succi (2011, whose reading campaign 114 owes) in `PRIOR_ART.md`; the mesh tier's credits (item 4). Nothing in the
 tree reads the walk's frames as a lattice Boltzmann velocity set. The search covered this tree and the credits of
-section 12, each checked against its DOI on Crossref on 2026-12-20.
+section 12; each entry that has a DOI was checked against it on Crossref on 2026-12-20, and the four without one
+(Chapman and Cowling, Braginskii, Airy, Lamb) were read in the editions and at the pages section 12 gives.
 
 ## 3. Derived for this draft
 
@@ -190,11 +197,10 @@ walk's frames. G2 recomputes the growth from section 4.
 
 ### 3e. The beat-step reading: what it keeps, and the size of its anisotropy
 
-Read once a beat, IND and COH are stable: over 2,196 points of a 13^3 grid of the zone's octant and 400 random
-wavevectors, the largest `|lambda|` away from `k = 0` is `0.96221` (IND) and `0.96676` (COH), both at the grid's
-smallest `k`; it tends to one as `k -> 0`, where the conserved modes sit. CARRY: below one at each of 90 sampled
-wavevectors (largest `0.80868`). Rates are per `|k|^2` a beat; speeds are cells a beat; each row names its
-wavevector:
+Read once a beat, the three arms are stable: over the octant grid of the 2,196 points `(pi/12)(i, j, k)`,
+`0 <= i, j, k <= 12`, origin excluded, the largest `|lambda|` is `0.96221` (IND), `0.96676` (COH) and `0.89152` (CARRY),
+each at the grid's smallest `k`, and it tends to one as `k -> 0`, where the conserved modes sit. Rates are per `|k|^2` a
+beat; speeds are cells a beat; each row names its wavevector:
 
 | quantity, wavevector | IND | COH | D3Q19 control |
 |---|---|---|---|
@@ -215,6 +221,15 @@ direction: IND `1.3228694186` on the axes, `1.3228413623` on the face diagonals,
 COH from `1.1180330157` (z) to `1.4469864525` (y). CARRY at `k = (2 pi/64)(1, 0, 0)`: shear rates `4.6606742290` and
 `4.6639659189`, the polarisation mean `4.6623200740`, `5.1142290282` times IND's `0.9116369346`; gap from `n = 1` to
 `n = 2`, 32.8 %: CARRY is not hydrodynamic on the cube's grid.
+
+**The law of line D2.** The direction ratio of each arm, the largest over the smallest of the seven long-wave speeds at
+base wavevector `k`, departs from its long-wave limit as `k^4`. On IND the limit is `1` and the departure, taken by
+least squares at long waves only (box sizes 192 to 768, away from both staked wavevectors), is
+`0.525062878 k^4 + 2.15772569 k^6`; on COH the limit is `sqrt(67/40) = 1.2942179106` (its tensor's `sqrt(S_yy/S_zz)`)
+and the departure is `0.0770070225 k^4 + 0.105616585 k^6`. Sound is alike in every direction at long waves on IND, with
+the lattice's `k^4` term, and not on COH. The law misses the departure at box size 96, which neither fit nor stake uses,
+by `2.37e-9` (IND) and `1.51e-10` (COH); carried toward `k = 2 pi/64` as `k^10` and toward `k = 2 pi/128` as `k^8`, that
+miss bounds the law's truncation at the staked wavevectors: IND `1.365e-7` and `2.37e-10`, COH `8.73e-9` and `1.52e-11`.
 
 At long waves IND has sound `sqrt(7)/2 = 1.322876` cells a beat, alike in every direction; shear viscosity along an axis
 `(51/16)/(7/4)/2 = 51/56 = 0.9107` cells squared a beat; along the face diagonal the slower polarisation has
@@ -339,18 +354,20 @@ by `a`, by compensated sums. Its eigenvalues (QR) give the rates and the sound. 
 `Pi_xy` give the closed sector `(j_y, Pi_xy)` the same way, and `j_z`, `Pi_xz` the other. Each direction is read at
 `n = 1` and `n = 2` (wavevector `n (2 pi/64)` times the direction) on the box `64 x 1 x 1` (x), `1 x 64 x 1` (y),
 `1 x 1 x 64` (z), `64 x 64 x 1` (`(1,1,0)`), `1 x 64 x 64` (`(0,1,1)`), `64 x 1 x 64` (`(1,0,1)`) and `64^3`
-(`(1,1,1)`), each tied to `64^3` bit for bit by G6. Line E runs the `1 x 1 x 64` column for `2^15` beats. Lines A and B
-read on every run.
+(`(1,1,1)`), each tied to `64^3` bit for bit by G6. Line D2 also reads its seven directions at the base wavevector
+`2 pi/128` (`n = 1, 2`) on boxes of 128 cells, from `128 x 1 x 1` to `128^3`, each tied to `128^3` by G6. Line E runs
+the `1 x 1 x 64` column for `2^15` beats. Lines A and B read on every run.
 
 **The margins, derived.** After one beat a site's `j` carries at most `3 gamma_512 rho` of rounding (`|c_i| <= 3`,
 occupations nonnegative, G4), so an entry of the measured `H` is off by at most `eps_H = 6 gamma_512/a = 3.4925e-10`
 (the factor 2 from the projection); an eigenvalue moves by at most its condition number times `4 eps_H` (Bauer and Fike,
 the condition numbers of section 3). Divided through: a rate per `|k|^2` by at most `1.46e-7`, `R` by at most `1.76e-7`
 (IND), `1.16e-7` (COH), `7.27e-7` (D3Q19), CARRY's ratio by `9.29e-7`, the sound by `1.49e-8`, the long-wave ratio by
-`2.70e-8` (IND) and `4.57e-8` (COH). Line E: the column's fixed point holds rounding of at most `gamma_512` a beat
-against a contraction of `0.998645563` a beat, `4.2e-11` in `ln rho`, so its least-squares slope over the window moves by
-at most `2.15e-8` in units of `g`. Each margin is its bound rounded up to a power of two; each cell is the derived value
-with its own uncertainty (`1e-9` for the eigenvalue values, `2.15e-8` for E).
+`2.70e-8` (IND) and `4.57e-8` (COH) at `2 pi/64` and by `5.32e-8` and `9.07e-8` at `2 pi/128`. Line E: the column's
+fixed point holds rounding of at most `gamma_512` a beat against a contraction of `0.998645563` a beat, `4.2e-11` in
+`ln rho`, so its least-squares slope over the window moves by at most `2.15e-8` in units of `g`. Each margin is its
+bound rounded up to a power of two; each cell is the derived value with its own uncertainty (`1e-9` for the eigenvalue
+values, `2.15e-8` for E, the law's truncation bound for D2).
 
 **Line A, mass audit.** Quantity: the largest, over the runs, of `|M_T - M_0| / (M_0 T)`, `M` the total mass as a
 compensated sum, `T` the run's beats. Bound: `gamma_512` a beat. A-KEPT within `gamma_512 + 2^-50`; A-LEAK above.
@@ -383,11 +400,19 @@ viscosities.
 D-MET at `1.3241152366`; D-MISS else. Rivals: COHERENT `1.1307080444`, STANDARD `0.5774276588` (D3Q19), LIGHT `3` (the
 walk's front along an axis).
 
-**Line D2, sound alike in every direction, and the cost of independence** (IND and COH). Quantity, on each arm: the
-largest over the smallest of the long-wave sound speeds of the seven directions of line C (3e). ALIKE from `1` to
-`1.0001` widened by the margin (an isotropic carrier's remainder at these wavevectors: IND `5.08e-5`, D3Q19 `4.2e-6`);
-UNEVEN at `1.2942251545`. D2-COST: IND ALIKE and COH UNEVEN; D2-NOCOST: both ALIKE; D2-OTHER-C: IND ALIKE, COH
-between; D2-OTHER-I: IND not ALIKE. D2-COST says taking each frame's places independently is what makes the sound alike.
+**Line D2, sound alike in every direction, and the cost of independence** (IND and COH). Quantity, on each arm at each
+base wavevector `k = 2 pi/64` and `k = 2 pi/128`: the largest over the smallest of the long-wave sound speeds
+`(4 c(k d) - c(2 k d))/3` of the seven directions `d` of line C. Each arm is staked on its own law (3e), not on a value
+read at a staked point: IND `1 + 0.525062878 k^4 + 2.15772569 k^6`, `1.0000507085` at `2 pi/64` and `1.0000030787` at
+`2 pi/128`; COH `sqrt(67/40) + 0.0770070225 k^4 + 0.105616585 k^6`, `1.2942251588` and `1.2942183591`. Each cell is
+the law's value with its truncation bound (3e); the margin is the ratio's rounding bound (section 5) rounded up,
+`2^-24` at `2 pi/64` and `2^-23` at `2 pi/128`; the edges are rounded outward at the twelfth decimal. The regions, as
+in the block: at `2 pi/64`, ALIKE `[1.000050512347, 1.000050904609]` and UNEVEN `[1.294225090469, 1.294225227144]`;
+at `2 pi/128`, ALIKE `[1.000002959273, 1.000003198167]` and UNEVEN `[1.294218239913, 1.294218478362]`. IND is ALIKE
+when both its reads land in ALIKE and NOT-ALIKE otherwise: ALIKE says the sound is alike in every direction in the
+long-wave limit, with the lattice's known `k^4` term. The answer is the first that applies: D2-COST, IND ALIKE and
+both of COH's reads in UNEVEN; D2-NOCOST, both arms ALIKE at both wavevectors; D2-OTHER-C, IND ALIKE and COH neither;
+D2-OTHER-I, IND NOT-ALIKE. D2-COST says taking each frame's places independently is what makes the sound alike.
 
 **Line E, weight** (IND, the walled column). Quantity: the least-squares slope of `-ln rho(z)` over `z` in `[8, 55]` at
 beat `2^15`, over `g = 2^-13`. E-MET at `0.5714286349`; E-MISS else. The cell is `4/7 = 1/cs2` plus the wall layer's
@@ -415,16 +440,17 @@ met or its plant is not convicted. Each plant is nonzero in the sector its gate 
 | G3 bit for bit | the WebAssembly kernel, the Rust referee and the WGSL layout give identical bytes of the state on `64^3` after 16 beats from each staked start, on every arm; EXACT | (a) a fused multiply-add in the sum over places; (b) one site's places summed in reverse order | (a) and (b): the lowest bits of a site's sums |
 | G4 regime | every occupation stays at or above zero in every staked run (`f_c/W_c >= 1 - 12 a/7 > 0.998` at `a = 2^-10` on IND), and the longest rounding chain of a site's beat is at most 512 deep | a start of amplitude `2^0` in `j_x` on IND, where the smallest `f_c/W_c` is `1 - 12/7 = -5/7` | the occupations' sign |
 | G5 control | D3Q19, one step a beat, keep 0: the shear rate per `k^2` at `k = (2 pi/64)(1, 0, 0)` equals `-ln((2 + cos k)/3)/k^2 = 0.1666666380`, both polarisations, within `2^-22` | D3Q19 with its edge share doubled and its rest share lowered to keep the sum 1 | the edge shares |
-| G6 reduced boxes | each reduced box's runs equal the `64^3` runs of the same starts bit for bit for 16 beats; EXACT | one site of a `64^3` start moved by one unit in the last place | that site's value |
+| G6 reduced boxes | each reduced box's runs equal the `64^3` runs (for D2's second wavevector, the `128^3` runs) of the same starts bit for bit for 16 beats; EXACT | one site of a `64^3` start moved by one unit in the last place | that site's value |
 | G7 counts | every gate and line prints its count of site-beats computed, and a count of zero is red (M-VACUOUS-SUCCESS) | a line run for zero beats | the count |
 
 The plants of the lines, each on the carrier of record with one change (M-PLANT-OBS): P-A, the read keeping `1 - 2^-30`
 of each count a beat (lands `9.313e-10`); P-B, a read dropping the momentum across `(1, 1, 1)/sqrt 3` (lands `2/3`);
 P-V, CARRY's keep on IND (lands `4.6623200740`); P-C and P-CH, the D3Q19 control in place of the arm (land
 `0.9991953023`, in the ISO regions); P-C2, CARRY with keep 0 (lands `1`); P-D, COH's shares in IND's place (lands
-`1.1307080444`); P-D2I, COH's shares in IND's place (lands `1.2942251545`); P-D2C, IND's shares in COH's place (lands
-`1.0000507801`); P-E1, the weight doubled (lands `1.1428572753`); P-E2, COH's shares in the column (lands
-`0.8000002165`). A line's plant that does not land where its row says fails its line, and that line reads VOID.
+`1.1307080444`); P-D2I1 and P-D2I2, COH's shares in IND's place (land `1.2942251545` and `1.2942183591`, in UNEVEN);
+P-D2C1 and P-D2C2, IND's shares in COH's place (land `1.0000507801` and `1.0000030789`, in ALIKE); P-E1, the weight
+doubled (lands `1.1428572753`); P-E2, COH's shares in the column (lands `0.8000002165`). A line's plant that does not
+land where its row says fails its line, and that line reads VOID.
 
 ## 7. What would kill it
 
@@ -543,9 +569,9 @@ M-PROVENANCE-OVERREACH, M-NAMED-POINT-SHIFTED, M-SECTOR-VALUE-AS-WHOLE
 | M-CAUSE-WITHOUT-ITS-CONTROL | a cause needs the run that removes it | blaming the walk's shares for the anisotropy with no control; draft 1's cause for the frame-step instability (review note 16) | the D3Q19 control on the same instrument (G5, P-C, P-CH); 3d states the growth and not a cause |
 | M-NO-HEAD-TO-HEAD, M-LABEL-WITHOUT-MECHANISM, M-PINNED-AT-A-CLAMP | no "better than" without a head-to-head; no label switched without its mechanism; every probe prints its realised state | comparing WW-B's mass audit with the cube's solver (review finding 14) | item 2.7 is a fact about the cube only; no comparison with `fluid3d.js` is made; every run prints its realised `rho`, `j` and amplitude |
 | M-CONTROL-CANNOT-FAIL | every control has a failing outcome, reachable | a control that passes by construction | each gate's FAILS condition (section 6); P-C, P-CH, P-C2 and P-D2C land in the rival regions, so their lines read either way |
-| M-BAR-FROM-THE-READ | no bar from the read it grades | margins typed from "the window choice" (review finding 7) | every margin derived from the estimator's rounding and the eigenvalues' condition numbers (section 5) |
+| M-BAR-FROM-THE-READ | no bar from the read it grades | margins typed from "the window choice" (review finding 7); D2's ALIKE edge set at IND's own value (the read of mend 1, N1) | every margin derived from the estimator's rounding and the eigenvalues' condition numbers (section 5); line D2 staked on each arm's long-wave law, found away from both staked wavevectors |
 | M-RETRODICTION-AS-PREDICTION | a value derived before the run is not a prediction about nature | calling C-ANISO a discovery about water | the lines confirm derivations on the certified kernel; the physical findings are the derivations, named as derived |
-| M-SCREEN-SCOPE-UNSTATED, M-REDISCOVERY-UNCREDITED | a search states its scope; a rediscovery is credited | "new" for lattice Boltzmann | section 2's scope; section 12 credits each convergent finding, each checked against its DOI |
+| M-SCREEN-SCOPE-UNSTATED, M-REDISCOVERY-UNCREDITED | a search states its scope; a rediscovery is credited | "new" for lattice Boltzmann | section 2's scope; section 12 credits each convergent finding; each entry with a DOI checked against it, the four without one read at the edition and page given |
 | M-SPINE-UNREAD, M-BOUND-HYPOTHESIS-UNMET | read the spine; say which hypotheses are constructed | testing the frame's shares, which `frame_shares` proves | section 9 |
 | M-VACUOUS-SUCCESS, M-VERDICT-DROPS-A-STAKE, M-VERDICT-IS-A-LITERAL | counts asserted; every line reported; verdicts computed | a headline on line C only | G7; the results list all nine lines; each answer is a condition on a printed number |
 | M-FLOOR-UNSTAKED, M-FORMAT-FLOOR | every graded quantity has a floor; full precision | a rounding count read as an operation count (review finding 9) | the depth of the longest rounding chain bounds every audit; outputs at 17 significant digits |
@@ -560,8 +586,9 @@ the cube's backend check, `fluid3d_parity.mjs`).
 
 ## 12. Credits, each a convergent finding
 
-Arriving at lattice Boltzmann from the walk is a convergent finding, credited by name. Each entry was checked against
-its DOI on Crossref on 2026-12-20.
+Arriving at lattice Boltzmann from the walk is a convergent finding, credited by name. Each entry that has a DOI was
+checked against it on Crossref on 2026-12-20; the four without one were read in the edition and at the page given
+(Braginskii's page also in the reference lists of two citing papers on Crossref).
 
 - Frisch, Hasslacher and Pomeau, Phys. Rev. Lett. 56, 1505 (1986), doi:10.1103/PhysRevLett.56.1505: the lattice gas
   and its fourth-order isotropy; Wolfram, J. Stat. Phys. 45, 471 (1986), doi:10.1007/BF01021083: the tensor conditions;
@@ -572,10 +599,11 @@ its DOI on Crossref on 2026-12-20.
 - McNamara and Zanetti, Phys. Rev. Lett. 61, 2332 (1988), doi:10.1103/PhysRevLett.61.2332; Higuera and Jiménez,
   Europhys. Lett. 9, 663 (1989), doi:10.1209/0295-5075/9/7/009: lattice Boltzmann; Qian, d'Humières and Lallemand,
   Europhys. Lett. 17, 479 (1992), doi:10.1209/0295-5075/17/6/001: the relaxation on D3Q15 and D3Q19, the control of G5;
-  Bhatnagar, Gross and Krook, Phys. Rev. 94, 511 (1954), doi:10.1103/PhysRev.94.511: the relaxation
-  `Read.read_mixture` has the form of; Chapman and Cowling, The Mathematical Theory of Non-uniform Gases (1939): the
-  expansion of 3e; Latt and Chopard, Math. Comput. Simul. 72, 165 (2006), doi:10.1016/j.matcom.2006.05.017: the
-  regularized carry of CARRY.
+  Bhatnagar, Gross and Krook, Phys. Rev. 94, 511 (1954), doi:10.1103/PhysRev.94.511: the relaxation `Read.read_mixture`
+  has the form of; Chapman and Cowling, The Mathematical Theory of Non-uniform Gases (Cambridge University Press, 1939;
+  second edition 1952, the 1939 text with notes added), chapter 7, "The non-uniform state for a simple gas", from p. 107
+  (read in the 1952 printing): the expansion of 3e; Latt and Chopard, Math. Comput. Simul. 72, 165 (2006),
+  doi:10.1016/j.matcom.2006.05.017: the regularized carry of CARRY.
 - He and Luo, Phys. Rev. E 56, 6811 (1997), doi:10.1103/PhysRevE.56.6811; Shan, Yuan and Chen, J. Fluid Mech. 550, 413
   (2006), doi:10.1017/S0022112005008153: lattice weights as a quadrature of the Maxwellian, the central-limit route of
   3e.
@@ -595,15 +623,20 @@ its DOI on Crossref on 2026-12-20.
   Rev. Lett. 88, 097905 (2002), doi:10.1103/PhysRevLett.88.097905: the fresh reader as a collision model (the paper's
   credit).
 - Avron, Seiler and Zograf, Phys. Rev. Lett. 75, 697 (1995), doi:10.1103/PhysRevLett.75.697; Avron, J. Stat. Phys. 92,
-  543 (1998), doi:10.1023/A:1023084404080; Braginskii, Rev. Plasma Phys. 1, 205 (1965): odd viscosity, the form of the
-  frame-step reading's turn about colour's axis (3d).
-- Airy (1845) and Lamb, Hydrodynamics (1932): waves at finite depth and their weak viscous damping, `2 nu k^2` (3f).
+  543 (1998), doi:10.1023/A:1023084404080; Braginskii, "Transport processes in a plasma", in Reviews of Plasma Physics,
+  vol. 1, ed. M. A. Leontovich (Consultants Bureau, New York, 1965), p. 205: odd viscosity, the form of the frame-step
+  reading's turn about colour's axis (3d).
+- Airy, "Tides and Waves", Encyclopaedia Metropolitana, Mixed Sciences vol. 3 (London, 1845), pp. 241-396; Lamb,
+  Hydrodynamics, sixth edition (Cambridge University Press, 1932; read in the Dover printing of 1945, the same pages),
+  Art. 228, p. 364 (`sigma^2 = g k tanh kh`), and Art. 348, pp. 623-624 (the decay `2 nu k^2` of waves on deep water):
+  waves at finite depth and their weak viscous damping (3f).
 - Named for WATER-WALK-2, not used here: Guo, Zheng and Shi, Phys. Rev. E 65, 046308 (2002),
   doi:10.1103/PhysRevE.65.046308, forcing; Körner, Thies, Hofmann, Thürey and Rüde, J. Stat. Phys. 121, 179 (2005),
   doi:10.1007/s10955-005-8879-8, the free surface; Appert and Zaleski, Phys. Rev. Lett. 64, 1 (1990),
   doi:10.1103/PhysRevLett.64.1, and Rothman and Keller, J. Stat. Phys. 52, 1119 (1988), doi:10.1007/BF01019743, as the
-  mesh tier's EDGE-0 credits them; Salmon, J. Mar. Res. 57, 503 (1999), doi:10.1357/002224099764805174, and Zhou (2004),
-  shallow water on a lattice.
+  mesh tier's EDGE-0 credits them; Salmon, J. Mar. Res. 57, 503 (1999), doi:10.1357/002224099764805174, and Zhou,
+  Lattice Boltzmann Methods for Shallow Water Flows (Springer, Berlin, 2004), doi:10.1007/978-3-662-08276-8, chapters 2
+  and 3, pp. 7-33: shallow water on a lattice.
 
 ## 13. What it does not claim
 
@@ -644,7 +677,7 @@ in section 4, and its keep is the lumped product of three fresh overlaps. (iv) E
 QR with its condition number, and G2 recomputes it from section 4. (v) **Ruled by the research lead on 2026-12-20:
 reads stay in the record's class, keep 0 to 1, as `Read.lean` holds them; a read past the quarter turn is not admitted.**
 `51/56` is the forced reader's value and line V stakes it; the route to a lower and isotropic viscosity is
-WATER-WALK-2's (reading every `N` beats; what sets `N` and the viscosity). After this mend: `Audit/prereview_check.py`
+WATER-WALK-2's (reading every `N` beats; what sets `N` and the viscosity). After mend 2: `Audit/prereview_check.py`
 and `Audit/prereg_audit.py`, then the freeze, committed alone.
 
 ## 16. Mend 1, finding by finding
@@ -665,9 +698,17 @@ and `Audit/prereg_audit.py`, then the freeze, committed alone.
 | 12 | M-JOINT-NOT-MEASURED cited a proof the record does not hold | section 10: Theorem 2.30 cited; the carrier discards the three-occupant parity by its definition; measured by nobody here, owed |
 | 13 | Lamb's weak-damping law out of its regime; `0.3 %` | 3f: damping parameter `1.87`, viscous layer `27.9` cells, overdamped; `0.32 %`; `g = 0.043` for a parameter of `0.1` |
 | 14 | line A's contrast set unlike objects head to head | the contrast deleted from line A and from 3h; item 2.7 kept as a fact about the cube, read at `3964d74fc` |
-| note 15 | two credits missing; nine not confirmed | Yepez (2001) and Succi, Fillion-Gourdeau and Palpacelli (2015) added; every credit checked against its DOI on Crossref (section 12); the disclosure sentence removed |
+| note 15 | two credits missing; nine not confirmed | Yepez (2001) and Succi, Fillion-Gourdeau and Palpacelli (2015) added; every credit with a DOI checked against it on Crossref (section 12; mend 2 gives the four without one by edition and page); the disclosure sentence removed |
 | note 16 | an unsupported cause and an unsupported stability number | 3d states the growth without a cause; 3e states the largest `|lambda|` over the samples and its limit at `k -> 0` |
 | note 17 | the floor's question to the lead | ruled 2026-12-20 and recorded in 3f and 15 (v); line V stakes the forced reader's viscosity |
+
+## 17. Mend 2, the read of mend 1
+
+| item | what was wrong | what changed, and where |
+|---|---|---|
+| N1 | line D2's ALIKE edge was IND's own derived value, so IND's ALIKE held by the edge's definition; the prose said `1` to `1.0001`, which was not the block's edge | line D2 staked on each arm's long-wave law, found by least squares at box sizes 192 to 768 away from both staked wavevectors and read at `k = 2 pi/64` and `k = 2 pi/128`: IND `1 + 0.525062878 k^4 + 2.15772569 k^6`, COH `sqrt(67/40) + 0.0770070225 k^4 + 0.105616585 k^6`; each cell the law's value with its truncation bound, each margin from rounding; the region edges written in the prose as in the block; COH's UNEVEN bar the same way (3e, 5, 6, the block) |
+| N2 | sections 2, 11 and 12 said each entry was checked against its DOI, and five carried none | sections 2, 11 and 12 now say each entry that has a DOI; Chapman and Cowling, Braginskii, Airy and Lamb cited by edition and page as read; Zhou (2004) has a Springer DOI, 10.1007/978-3-662-08276-8, now cited with its pages |
+| note | CARRY's stability figure came from a sample the stake did not give | 3e: CARRY's largest `|lambda|` over the same octant grid as IND and COH, 2,196 points `(pi/12)(i, j, k)` with the origin excluded, `0.89152` at `(pi/12)(1, 0, 0)`, and its limit at `k -> 0`; the random points dropped from IND's and COH's sentence, whose maxima are grid points |
 
 ```prereview
 [
@@ -685,10 +726,14 @@ and `Audit/prereg_audit.py`, then the freeze, committed alone.
  {"kind": "plant", "id": "P-C2", "stake": "C2", "lands": 1.0, "must": "NEUTRAL"},
  {"kind": "stake", "id": "D", "quantity": "sound: phase speed, cells a beat, of the density wave at k = (2 pi/64)(1,0,0), IND", "margin": 1.4901161193847656e-08, "margin_reason": "the sound eigenvalue's phase moves by at most cond 4 eps_H/|lambda|, the speed by 1.49e-8 (section 5); 2^-26 = 1.49012e-8", "regions": [{"name": "MET", "lo": 1.3241152206988387, "hi": 1.3241152525011612}], "separates": [["BEAT", "COHERENT"], ["BEAT", "STANDARD"], ["BEAT", "LIGHT"]], "table": [{"hypothesis": "BEAT", "label": "cs2 = 7/4 from the beat's alike axes, at this k", "reads": [1.3241152355999999, 1.3241152376], "expect": "MET"}, {"hypothesis": "COHERENT", "label": "the coherent beat's shares (S_xx = 327/256)", "reads": 1.1307080444, "expect": "BETWEEN"}, {"hypothesis": "STANDARD", "label": "cs2 = 1/3, D3Q19", "reads": 0.5774276588, "expect": "BETWEEN"}, {"hypothesis": "LIGHT", "label": "the walk's front, three cells a beat", "reads": 3.0, "expect": "BETWEEN"}]},
  {"kind": "plant", "id": "P-D", "stake": "D", "lands": 1.1307080444, "must": {"lo": 1.0, "hi": 1.25}},
- {"kind": "stake", "id": "D2I", "quantity": "the largest over the smallest of the long-wave sound speeds (4 c(n=1) - c(n=2))/3 of the seven directions, on IND", "margin": 5.960464477539063e-08, "margin_reason": "the ratio moves by at most 2.70e-8 (IND) and 4.57e-8 (COH) from the speeds' bounds (section 5); 2^-24 = 5.96e-8", "regions": [{"name": "ALIKE", "lo": 0.9999999403953552, "hi": 1.000050840704645}, {"name": "UNEVEN", "lo": 1.2942250938953552, "hi": 1.294225215104645}], "separates": [["IND", "COHERENT"]], "table": [{"hypothesis": "IND", "label": "IND: the frames' places independent", "reads": [1.0000507791, 1.0000507811000001], "expect": "ALIKE"}, {"hypothesis": "COHERENT", "label": "the frames' coherence kept (COH's value)", "reads": [1.2942251535, 1.2942251555000002], "expect": "UNEVEN"}]},
- {"kind": "plant", "id": "P-D2I", "stake": "D2I", "lands": 1.2942251545, "must": "UNEVEN"},
- {"kind": "stake", "id": "D2C", "quantity": "the largest over the smallest of the long-wave sound speeds (4 c(n=1) - c(n=2))/3 of the seven directions, on COH", "margin": 5.960464477539063e-08, "margin_reason": "the ratio moves by at most 2.70e-8 (IND) and 4.57e-8 (COH) from the speeds' bounds (section 5); 2^-24 = 5.96e-8", "regions": [{"name": "ALIKE", "lo": 0.9999999403953552, "hi": 1.000050840704645}, {"name": "UNEVEN", "lo": 1.2942250938953552, "hi": 1.294225215104645}], "separates": [["COH", "NOCOST"]], "table": [{"hypothesis": "COH", "label": "COH: the coherent beat, S = diag(327/256, 67/32, 5/4)", "reads": [1.2942251535, 1.2942251555000002], "expect": "UNEVEN"}, {"hypothesis": "NOCOST", "label": "COH's long-wave sound alike: at most an isotropic carrier's remainder (IND 5.08e-5, D3Q19 4.2e-6)", "reads": [1.0, 1.0000507811000001], "expect": "ALIKE"}]},
- {"kind": "plant", "id": "P-D2C", "stake": "D2C", "lands": 1.0000507801, "must": "ALIKE"},
+ {"kind": "stake", "id": "D2I1", "quantity": "the largest over the smallest of the long-wave sound speeds (4 c(k d) - c(2 k d))/3 of the seven directions d, k = 2 pi/64, on IND", "margin": 5.960464477539063e-08, "margin_reason": "the ratio's rounding at this wavevector: 2.7e-08 (IND), 4.57e-08 (COH) from the speeds' bounds (section 5); 2^-24 = 5.96e-8", "regions": [{"name": "ALIKE", "lo": 1.000050512347, "hi": 1.000050904609}, {"name": "UNEVEN", "lo": 1.294225090469, "hi": 1.294225227144}], "separates": [["IND", "COHERENT"]], "table": [{"hypothesis": "IND", "label": "IND's law 1 + A k^4 + B k^6 at k = 2 pi/64, with its truncation bound", "reads": [1.000050571951718, 1.0000508450038186], "expect": "ALIKE"}, {"hypothesis": "COHERENT", "label": "COH's law sqrt(67/40) + A' k^4 + B' k^6 at k = 2 pi/64", "reads": [1.2942251500738384, 1.2942251675387564], "expect": "UNEVEN"}]},
+ {"kind": "plant", "id": "P-D2I1", "stake": "D2I1", "lands": 1.2942251545437335, "must": "UNEVEN"},
+ {"kind": "stake", "id": "D2C1", "quantity": "the largest over the smallest of the long-wave sound speeds (4 c(k d) - c(2 k d))/3 of the seven directions d, k = 2 pi/64, on COH", "margin": 5.960464477539063e-08, "margin_reason": "the ratio's rounding at this wavevector: 2.7e-08 (IND), 4.57e-08 (COH) from the speeds' bounds (section 5); 2^-24 = 5.96e-8", "regions": [{"name": "ALIKE", "lo": 1.000050512347, "hi": 1.000050904609}, {"name": "UNEVEN", "lo": 1.294225090469, "hi": 1.294225227144}], "separates": [["COH", "NOCOST"]], "table": [{"hypothesis": "COH", "label": "COH's law sqrt(67/40) + A' k^4 + B' k^6 at k = 2 pi/64, with its truncation bound", "reads": [1.2942251500738384, 1.2942251675387564], "expect": "UNEVEN"}, {"hypothesis": "NOCOST", "label": "COH alike: IND's law at k = 2 pi/64", "reads": [1.000050571951718, 1.0000508450038186], "expect": "ALIKE"}]},
+ {"kind": "plant", "id": "P-D2C1", "stake": "D2C1", "lands": 1.0000507801424139, "must": "ALIKE"},
+ {"kind": "stake", "id": "D2I2", "quantity": "the largest over the smallest of the long-wave sound speeds (4 c(k d) - c(2 k d))/3 of the seven directions d, k = 2 pi/128, on IND", "margin": 1.1920928955078125e-07, "margin_reason": "the ratio's rounding at this wavevector: 5.32e-08 (IND), 9.07e-08 (COH) from the speeds' bounds (section 5); 2^-23 = 1.19e-7", "regions": [{"name": "ALIKE", "lo": 1.000002959273, "hi": 1.000003198167}, {"name": "UNEVEN", "lo": 1.294218239913, "hi": 1.294218478362}], "separates": [["IND", "COHERENT"]], "table": [{"hypothesis": "IND", "label": "IND's law 1 + A k^4 + B k^6 at k = 2 pi/128, with its truncation bound", "reads": [1.0000030784827392, 1.000003078956788], "expect": "ALIKE"}, {"hypothesis": "COHERENT", "label": "COH's law sqrt(67/40) + A' k^4 + B' k^6 at k = 2 pi/128", "reads": [1.2942183591223115, 1.2942183591526326], "expect": "UNEVEN"}]},
+ {"kind": "plant", "id": "P-D2I2", "stake": "D2I2", "lands": 1.2942183591245042, "must": "UNEVEN"},
+ {"kind": "stake", "id": "D2C2", "quantity": "the largest over the smallest of the long-wave sound speeds (4 c(k d) - c(2 k d))/3 of the seven directions d, k = 2 pi/128, on COH", "margin": 1.1920928955078125e-07, "margin_reason": "the ratio's rounding at this wavevector: 5.32e-08 (IND), 9.07e-08 (COH) from the speeds' bounds (section 5); 2^-23 = 1.19e-7", "regions": [{"name": "ALIKE", "lo": 1.000002959273, "hi": 1.000003198167}, {"name": "UNEVEN", "lo": 1.294218239913, "hi": 1.294218478362}], "separates": [["COH", "NOCOST"]], "table": [{"hypothesis": "COH", "label": "COH's law sqrt(67/40) + A' k^4 + B' k^6 at k = 2 pi/128, with its truncation bound", "reads": [1.2942183591223115, 1.2942183591526326], "expect": "UNEVEN"}, {"hypothesis": "NOCOST", "label": "COH alike: IND's law at k = 2 pi/128", "reads": [1.0000030784827392, 1.000003078956788], "expect": "ALIKE"}]},
+ {"kind": "plant", "id": "P-D2C2", "stake": "D2C2", "lands": 1.0000030789040995, "must": "ALIKE"},
  {"kind": "stake", "id": "E", "quantity": "weight: least-squares slope of -ln rho(z) over z in [8, 55] at beat 2^15, over g = 2^-13, IND's walled column", "margin": 2.9802322387695312e-08, "margin_reason": "the column's fixed point holds at most gamma_512 of rounding a beat against a contraction of 0.998645563 a beat, 4.2e-11 in ln rho, 2.15e-8 in the slope over g; 2^-25 = 2.98e-8", "regions": [{"name": "MET", "lo": 0.5714285835976776, "hi": 0.5714286862023223}], "separates": [["BEAT", "COHERENT"], ["BEAT", "STANDARD"]], "table": [{"hypothesis": "BEAT", "label": "cs2 = 7/4 with the wall layer's remnant +6.35e-8 in the window", "reads": [0.5714286134, 0.5714286564], "expect": "MET"}, {"hypothesis": "COHERENT", "label": "the coherent beat's z variance, 5/4", "reads": [0.8000001864999999, 0.8000002465], "expect": "BETWEEN"}, {"hypothesis": "STANDARD", "label": "cs2 = 1/3", "reads": 3.0, "expect": "BETWEEN"}]},
  {"kind": "plant", "id": "P-E1", "stake": "E", "lands": 1.1428572753, "must": {"lo": 1.0, "hi": 1.3}},
  {"kind": "plant", "id": "P-E2", "stake": "E", "lands": 0.8000002165, "must": {"lo": 0.7, "hi": 0.9}},
@@ -699,7 +744,7 @@ and `Audit/prereg_audit.py`, then the freeze, committed alone.
  {"kind": "branches", "outcomes": {"gate": ["pass", "fail"], "CH": ["ANISO", "ISO", "BETWEEN"]}, "branches": [{"id": "CH-VOID", "when": {"gate": ["fail"]}}, {"id": "CH-ANISO", "when": {"gate": ["pass"], "CH": ["ANISO"]}}, {"id": "CH-ISO", "when": {"gate": ["pass"], "CH": ["ISO"]}}, {"id": "CH-OTHER", "when": {"gate": ["pass"], "CH": ["BETWEEN"]}}]},
  {"kind": "branches", "outcomes": {"gate": ["pass", "fail"], "C2": ["MATTERS", "NEUTRAL", "BETWEEN"]}, "branches": [{"id": "C2-VOID", "when": {"gate": ["fail"]}}, {"id": "C2-MATTERS", "when": {"gate": ["pass"], "C2": ["MATTERS"]}}, {"id": "C2-NEUTRAL", "when": {"gate": ["pass"], "C2": ["NEUTRAL"]}}, {"id": "C2-OTHER", "when": {"gate": ["pass"], "C2": ["BETWEEN"]}}]},
  {"kind": "branches", "outcomes": {"gate": ["pass", "fail"], "D": ["MET", "BETWEEN"]}, "branches": [{"id": "D-VOID", "when": {"gate": ["fail"]}}, {"id": "D-MET", "when": {"gate": ["pass"], "D": ["MET"]}}, {"id": "D-MISS", "when": {"gate": ["pass"], "D": ["BETWEEN"]}}]},
- {"kind": "branches", "outcomes": {"gate": ["pass", "fail"], "D2I": ["ALIKE", "UNEVEN", "BETWEEN"], "D2C": ["ALIKE", "UNEVEN", "BETWEEN"]}, "branches": [{"id": "D2-VOID", "when": {"gate": ["fail"]}}, {"id": "D2-COST", "when": {"gate": ["pass"], "D2I": ["ALIKE"], "D2C": ["UNEVEN"]}}, {"id": "D2-NOCOST", "when": {"gate": ["pass"], "D2I": ["ALIKE"], "D2C": ["ALIKE"]}}, {"id": "D2-OTHER-C", "when": {"gate": ["pass"], "D2I": ["ALIKE"], "D2C": ["BETWEEN"]}}, {"id": "D2-OTHER-I", "when": {"gate": ["pass"], "D2I": ["UNEVEN", "BETWEEN"]}}]},
+ {"kind": "branches", "first_match": true, "outcomes": {"gate": ["pass", "fail"], "D2I1": ["ALIKE", "UNEVEN", "BETWEEN"], "D2I2": ["ALIKE", "UNEVEN", "BETWEEN"], "D2C1": ["ALIKE", "UNEVEN", "BETWEEN"], "D2C2": ["ALIKE", "UNEVEN", "BETWEEN"]}, "branches": [{"id": "D2-VOID", "when": {"gate": ["fail"]}}, {"id": "D2-COST", "when": {"gate": ["pass"], "D2I1": ["ALIKE"], "D2I2": ["ALIKE"], "D2C1": ["UNEVEN"], "D2C2": ["UNEVEN"]}}, {"id": "D2-NOCOST", "when": {"gate": ["pass"], "D2I1": ["ALIKE"], "D2I2": ["ALIKE"], "D2C1": ["ALIKE"], "D2C2": ["ALIKE"]}}, {"id": "D2-OTHER-C", "when": {"gate": ["pass"], "D2I1": ["ALIKE"], "D2I2": ["ALIKE"]}}, {"id": "D2-OTHER-I", "when": {"gate": ["pass"]}}]},
  {"kind": "branches", "outcomes": {"gate": ["pass", "fail"], "E": ["MET", "BETWEEN"]}, "branches": [{"id": "E-VOID", "when": {"gate": ["fail"]}}, {"id": "E-MET", "when": {"gate": ["pass"], "E": ["MET"]}}, {"id": "E-MISS", "when": {"gate": ["pass"], "E": ["BETWEEN"]}}]},
  {"kind": "numbers", "cited": [{"value": "28.56", "source": "engine/crates/holon-render/tests/km_referees.rs"}, {"value": "0.0014 %", "source": "STANCE.md"}, {"value": "3.90625", "source": "engine/crates/holon-render/src/km_world.rs"}, {"value": "1,454", "source": "engine/kernel/WGSL_RESULTS.md"}, {"value": "33 %", "source": "conformance/mesh/FLUID0_RESULTS.md"}, {"value": "1480 m/s", "source": "textbook: water's speed of sound near 20 C, about 1480 m/s (Kinsler, Frey, Coppens and Sanders, Fundamentals of Acoustics)"}, {"value": "0.3065 %", "source": "derived: IND, the x shear rate per k^2 from n = 1 to n = 2 of 2 pi/64, section 3e"}, {"value": "0.31 %", "source": "derived: the same, rounded"}, {"value": "0.0848 %", "source": "derived: COH, the same, section 3e"}, {"value": "0.00026 %", "source": "derived: D3Q19, the same, from its closed form, section 3e"}, {"value": "32.8 %", "source": "derived: CARRY, the same, section 3e"}, {"value": "0.32 %", "source": "derived: 9.81 m/s^2 times (0.013966 s)^2 over 15.625 m against 2^-13, section 3f"}, {"value": "0.3 %", "source": "derived: draft 1's rounding of the same, corrected in mend 1"}, {"value": "119 %", "source": "derived: exp(0.043 times 32 over 7/4), the density rise over the depth at g = 0.043, section 3f"}]},
  {"kind": "new_files", "paths": ["engine/kernel/src/w0_waterwalk.wat", "engine/crates/holon-kernel-ref/src/water_walk.rs", "engine/crates/holon-kernel-ref/src/water_walk_fourier.rs", "engine/kernel/wgsl/water_walk_main.wgsl", "conformance/water_observatory/water_walk1/gates.mjs", "conformance/water_observatory/water_walk1/read.mjs"]}

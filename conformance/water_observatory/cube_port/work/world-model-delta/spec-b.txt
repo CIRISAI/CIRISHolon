@@ -1,0 +1,217 @@
+# Part B of world-model.md
+
+@@ sizes B | A size on the rail is not a tier of the register: the 52 and the 61.16, in both senses
+where: B.1, after the landmarks and the two horizon positions
+reason: The rail marks no matter (line 213 stands). The O-H bond and its stretch fall at different tiers of the paper's sense, and at no tier of the register's; a later marker of matter carries both numbers. This takes check fault F12 (61.16, not 61.17) and the answer's section 8, item 3.
+source: `conformance/omega/FRAME_SUMMARY.txt:27-28`; `engine/crates/holon-chem/tests/water.rs:15`; `conformance/water_observatory/CENSUS_PREREG.md:111-113`; `conformance/water_observatory/RUNG2_RESULTS_A2.md:121-122`; `engine/SCAFFOLD.md:498`; `TIERS.md:74`; `standard/registry/tiers.fluid_element.json:211`; `conformance/water_observatory/RESPONSE1_PREREG.md:79`; `conformance/unify/reader_explore/kinetic/REPORT.md:9, 109`; `conformance/unify/reader_explore/tier-reader/REPORT.md:12`; `docs/water-cube/cube.mjs:171`; the arithmetic `/tmp/claude-0/s/139123152730/scratchpad/work/world-model-delta/units.mjs`; check F12
+form: after 225
+---new
+
+**A size on the rail is not a tier of the register.** The rail counts the paper's tier, a width of `3^j` cells and a frame of `3^j` frames together (A.1a). A size and a time of matter fall at different places on it, so a marker of matter on a later rail carries both numbers, and no number on the rail counts a closed view of the register (B.1a). The O-H bond and its stretch, in both senses (computed from the record's numbers with the cell and the frame of `conformance/omega/FRAME_SUMMARY.txt:27-28`, by the kit's `tierOfLength` and `tierOfTime`, C.3):
+
+| what | the record's number | the paper's sense: its tier | the register's sense |
+|---|---|---|---|
+| the O-H bond, by length | `0.957` Å (`engine/crates/holon-chem/tests/water.rs:15`: "labelled context and nothing is scored against them") | `51.8255`: `5.3340e24` cells; `3^52` cells is `1.15922e-10` m and `3^51` cells `3.86407e-11` m. The water cube's `52` is this, rounded (`docs/water-cube/cube.mjs:171`) | no tier: the register counts closed views carried, and no count of them gives 52, nor three (B.1a) |
+| the O-H stretch, by time | `9.12` fs (`conformance/water_observatory/CENSUS_PREREG.md:111`) | `61.1646`: `1.52389e29` frames; `3^61` frames is `7.61092e-15` s and `3^62` frames `2.28328e-14` s | no tier: "a period belongs to the coupling that measured it, never to nature and never to the engine" (`conformance/water_observatory/RUNG2_RESULTS_A2.md:121-122`) |
+
+The two do not meet in one reader. A reader one bond wide (tier `51.83`) has a frame of `3.19221e-19` s, and the stretch is `28,569.6` of its frames. A reader whose frame is one stretch (tier `61.16`) is `2.7341e-6` m wide. The two tiers are `9.3391` apart. Water's other times sit from tier `59.9866` (the 2.5 fs step of S5, `engine/SCAFFOLD.md:498`) through `61.9195` (the bend, 20.9 fs) and `64.8710` (the free rotation at 300 K, 535 fs; both `CENSUS_PREREG.md:112-113`), `65.2751` and `65.3381` (the census's 834 fs and the 893.8 fs held, `TIERS.md:74`), to `65.4403` (1 ps, `standard/registry/tiers.fluid_element.json:211`). Water's sound, `1,497` m/s (`conformance/water_observatory/RESPONSE1_PREREG.md:79`), is `2.00262e5` under one cell a frame, `11.1116` tiers; at 20 °C, `1,482` m/s (`conformance/unify/reader_explore/kinetic/REPORT.md:109`), `11.1208` tiers. The kinetic explorer says the same of its walker gas: "No tier reads both water's `nu` and water's sound" (`REPORT.md:9`). And the free walk at tier 52 is the walk (`conformance/unify/reader_explore/tier-reader/REPORT.md:12`): a reader there reads the walk at `1.16` Å, not a molecule.
+@@end
+
+@@ window B | The window: side 54 in the contract, and the mesh's rule at a re-seat
+where: B.1, "The window and the base"
+reason: The frozen contract takes side 54 with four tiers; no station uses it, and the gap law over three maps is owed (O5). A re-seat carries no certificate across it, by the mesh's rule; this is the ground of R3.
+source: `engine/kernel/SPEC_READER.md` 3.3, G-RD3, G-RD11; `engine/MESH_DESIGN.md:61-67`; `tiers-and-water.md` section 8, item 7
+form: sub 227
+<<<
+side 6 holds `b`, `b+1` (6, 2).
+===
+side 6 holds `b`, `b+1` (6, 2); side 54 holds `b` to `b+3` (54, 18, 6, 2), in the frozen contract (`rd_init` 3.3) and used by no station (O5).
+>>>
+<<<
+that is the refusal in R3, and its run owed is O5.
+===
+that is the refusal in R3, and its run owed is O5. A re-seat carries no price and no gap across it, by the mesh's rule: "a certificate earned on one side of a re-root states nothing on the other" (`engine/MESH_DESIGN.md:61-63`; its Lean witness `GrainFloor.lean` is not in this worktree's `lean/CIRISHolon/`). The page reads the gap and the kept share again after every re-seat.
+>>>
+@@end
+
+@@ b1a B | New section B.1a: the second ladder, beside the rail; and B.2 retitled
+where: between B.1 and B.2; the heading of B.2
+reason: The register's tiers are a second ladder, of matter, with its own rule on every row. The page lists them beside the rail and draws none. Water's place is counted each way the check lists, and the verdict is the check's. This takes check faults F1, F2 and F7 and the check's first table. B.2 is retitled with the situation language's word.
+source: `standard/registry/tiers.*.json` and `standard/registry/sectors.hbond_network.json` (each standing at line 7); `standard/HOLON-DECL.md:176, 190-192, 212, 215`; `TIERS.md:71-76, 94-96`; `engine/kernel/SPEC.md:126`; `engine/kernel/SPEC_S3.md:48`; `engine/kernel/SPEC_S4.md:133`; `engine/kernel/SPEC_S5.md:76, 115`; `engine/SCAFFOLD.md:229-232, 504`; `conformance/water_observatory/OBSERVATORY_BRIEF.md:44-54`; `conformance/water_observatory/WORKBENCH_FSD.md:644-653`; `engine/FSD_WORLD_MODEL.md:98-112`; `docs/water-cube/index.html:614, 688`; `standard/registry/ladder.*.json`; check F1, F2, F7 and "The three checks the task names", 1
+form: old 231
+---new
+### B.1a The second ladder: the register's tiers, beside the rail
+
+The rail is one rule, the walk, read by wider and wider readers (A.1a). The register keeps a second ladder: rows of matter, each with its own rule, joined by declared links. The page lists it beside the rail, in a folded panel, and draws nothing of it. The rows, as the register declares them (`standard/registry/`, each file's standing at its line 7):
+
+| row | standing | below it, by | what the link means |
+|---|---|---|---|
+| `tiers.fold` | `recorded` | nothing | |
+| `tiers.nucleus` | `input`, "taken from outside the ladder" (`standard/HOLON-DECL.md:176`) | the fold, `context` | "nothing here is derived from the one below" (`standard/HOLON-DECL.md:215`) |
+| `tiers.chemistry` | `recorded` | the nucleus, `context` | the same |
+| `tiers.molecule` | `recorded` | chemistry, `function` | "this holon's reading is a function of the one below" (`standard/HOLON-DECL.md:212`) |
+| `tiers.fluid_element` | `tier`, the register's only one (`standard/HOLON-DECL.md:190-192`) | the molecule, `function` | the same |
+| `tiers.continuum` | `recorded` | the fluid element, `context` | as for the nucleus |
+| `sectors.hbond_network` | `sector` | the molecule, `function` | the same; and the network "is a closed sector, not a level" (`TIERS.md:94-96`) |
+
+What the tier above inherits, by these links: the molecule inherits chemistry's reading through one `function` link, and the fluid element, the one certified tier, inherits the molecule's, as the hydrogen-bond sector does. Nothing is inherited across the links from the fold to the nucleus and from the nucleus to chemistry. `TIERS.md` gives each row in its own words: the fold, "MEASURED on 1+1D only" (`TIERS.md:71`); the nucleus, "all declared inputs" and "DECLARED" (`:72`); atom to chemistry, "MEASURED; derived, not fitted" (`:73`); the molecule, "MEASURED on three all-atom walks (`MOLSEARCH1_RESULTS.md`); certified strict on the 12-atom scene (893.8 fs against 834, 0/111 controls; `CENSUS_RESULTS.md`)" (`:74`); the fluid element, "IN THE ENGINE", its driven shear rent "`η = 4.4 × 10⁻⁴` Pa s equal to the equilibrium read", its window `(0.0033, 0.039)` (`:75`), both read on "the same derived model of water (not water)" (`standard/registry/tiers.fluid_element.json:147`), "a minimal-basis liquid at imposed density" (`conformance/water_observatory/RESPONSE1_PREREG.md:78`); the continuum, "MEASURED once (`RESPONSE1_RESULTS.md`, R3); the cube's dynamics FENCED" (`:76`).
+
+**Water's place, counted each way the record counts it.**
+
+| counted by | water is | source |
+|---|---|---|
+| `TIERS.md`'s rows, from the fold | the molecule 3, the fluid element 4, the continuum 5 | `TIERS.md:71-76` |
+| the register's links | no count of closed views carried gives three: the fold, the nucleus and chemistry are joined by `context`, the nucleus is an `input`, taken from outside the ladder, and one row is a `tier` | the table above; `standard/HOLON-DECL.md:190-192, 212-215` |
+| the kernel's ledger, from the walk at tier 0 | the nucleus 3, the atom 4, water 5 | `engine/kernel/SPEC.md:126`; `engine/kernel/SPEC_S3.md:48`; `engine/kernel/SPEC_S4.md:133`; `engine/kernel/SPEC_S5.md:76, 115` |
+| the kernel's rungs, from S2 | S5 is three rungs up | `engine/SCAFFOLD.md:229-232` |
+| the observatory, from T0 | "nuclear classical dynamics on T2" is T3 | `conformance/water_observatory/OBSERVATORY_BRIEF.md:44-54` |
+| the workbench's bands | molecular is three above the fold | `conformance/water_observatory/WORKBENCH_FSD.md:644-653` |
+| the engine's world model | the molecule three rungs above "the fold, vacuum" | `engine/FSD_WORLD_MODEL.md:98-112` |
+| the committed cube page's source comments, from the top | "TIER 3: LIVE 3D mW H₂O MOLECULES", a render layer under "TIER 1+2", the Navier-Stokes cube | `docs/water-cube/index.html:614, 688` |
+| the drawn ladder | `ladder.water` is 14 rungs above `ladder.one_cell`, and no link between them is a `function` | `standard/registry/ladder.*.json`, their links below |
+| the paper's reader tier | the O-H bond at `51.83` by length; water's times at `59.99` to `65.44` by time | B.1, "A size on the rail is not a tier of the register" |
+
+"Three" holds from the fold in `TIERS.md`'s rows, from S2 on the kernel, from T0 in the observatory, in the workbench's bands, in the engine's world model, and as the cube page's layer label. It does not hold by the register's links. Counted from the walk on the kernel's ledger water is 5, and that is a count of staked rungs, not a derivation: S3 is DECLARED (`engine/SCAFFOLD.md:230`), and S5's law is "DECLARED law, derived coarse law" (`:504`). No record derives water from the walk.
+
+**On the page.** Under the rail, the folded panel `#ladders` (C.4), with four captions in this order: "The rail is one rule, the walk, seen by wider and wider readers." · "The rows below are different rules, one for each kind of matter." · "No record builds water from the walk." · "Each record counts water's place its own way." Then the two tables above, in HTML. The data is `LADDER2` in `docs/reader/stations.mjs`: each row with its file, its standing, the row below and the link; each count with its file, its line and its words. Gate G-W18 reads every row against its file (C.9). Nothing in the panel is drawn on the canvas, and no row is a station.
+
+### B.2 The phase axis: the reader's position in the beat
+@@end
+
+@@ hsl B | The place named as the situation language's position, and the two places of a reader
+where: B.2, after the paragraph on the ring
+reason: The phase is named with the situation language's `position { cycle, at }` on the 15-place beat; the width enters as the budget, since the language has no tier field and no word "acuity". The frozen contract makes the place where the readers begin part of the law.
+source: `standard/HSL-DRAFT.md:270, 419, 430-433`; `standard/HOLON-DECL.md:237`; `engine/kernel/SPEC_READER.md:7`, section 2, 4.4, G-RD6(d), G-RD10; `conformance/unify/reader_explore/tier-reader/REPORT.md:230`; `tiers-and-water.md` section 8, item 4
+form: after 233
+---new
+
+**The place is the situation language's position.** A place `p` of the kernel is a `position { cycle, at }` of `standard/HSL-DRAFT.md` on the beat: "On the walk the beat is a cycle of 15 places" (`:430-433`), with `at = p` for `p` from `1` to `14` and `at = 15` for `p = 0` after a whole beat ("A place is a whole number from 1 to the cycle's `length`", `:270`). "A position is a time in the cycle. It is not a cell" (`:433`): the place is the reader's phase, and the width is not part of it. The situation language has no tier field and no word "acuity". The width enters through the reader's budget, `{ quantity, bound, unit }` (`:419`); a renderer's budget is in `px` or `level` (`standard/HOLON-DECL.md:237`), and the tier `j` is what that budget resolves (B.1, "From the budget to the tier"). A reader has two places. It begins at one: "The readers begin ... A reader's phase is tier 0's `hop` at the call" (`engine/kernel/SPEC_READER.md` 4.4; and `:7`, "A reader has a place inside the beat (its phase) and a width it reads at (its tier)"). It looks at another: the tier's `hop` word, "the tier's place in its own beat, 0 to 14: the hop it takes next" (section 2), on the clock of G-RD10. The tier-reader explorer counts the phase on the tier map as "three numbers: the hop inside its frame (only hop 0 of 5 is closed), the frame index mod 3 (section 2b), and the block origin (27 places; one run, section 2d)" (`conformance/unify/reader_explore/tier-reader/REPORT.md:230`); the frozen contract gates an origin as a translation (G-RD6(d)), and the page keeps it at `(0, 0, 0)` (O4). The readers begin at place 0 with the seed. The button "Begin here" (C.7) calls `rd_sync` at the place shown, and the gap chip then reads the law of that begin place (A.2).
+@@end
+
+@@ chip B | The gap chip names the order in words
+where: B.2, the first of the two things that hold at every station
+reason: The frozen contract's law has three orders: third begun at a face, second begun between faces, and first looked at between frame ends. The chip names which one it shows.
+source: `engine/kernel/SPEC_READER.md` section 10, "It states", item 3; G-RD5; `conformance/unify/reader_explore/tier-reader/REPORT.md:14`
+form: old 239
+---new
+- A tier's readers begun at a face (places 0, 5, 10) agree with the view at the tier's frame ends to third order, and begun between faces to second order; looked at between its frame ends, a tier's own walk is first order from the view (A.2). The gap chip says which, in words, beside its number: "third order: begun at a frame's edge", "second order: begun inside a frame", "first order: looked at inside a frame". It is green for the third and amber for the others.
+@@end
+
+@@ free B | Every scene on one instance of the tier
+where: B.3, the line before station I
+reason: The page's walk is the tier's free walk on one instance; `fd_init` starts the family's own field, not the reader's tier 0.
+source: `engine/kernel/SPEC_READER.md` section 2, 3.3; `docs/water-cube/cube.mjs:270`
+form: old 250
+---new
+Every scene uses the free walk on one instance of the tier, `rd_init(L, tiersFor(L), 0, 1, 0, -1/3, 0)`: no tier takes the pulse and theta is 0 (A.4). The walk's reader, where a station carries one, is K1's: `rd_read` on two instances.
+@@end
+
+@@ st1 B | Station I: one instance, the seed written, unit moves by `rd_shift`
+where: B.3, station I, "Kernel scene"
+reason: The stack is one instance; the seed is a host write; `rd_half` was cut and `rd_shift` is the unit move; the box's lines are host records.
+source: `engine/kernel/SPEC_READER.md` 3.3, 3.5, 4.4, section 6 rule 9, the table of cuts
+form: sub 258
+<<<
+A stack of three instances (tiers `b`, `b+1`, `b+2`) on side 18.
+===
+One instance holding three tiers (`b`, `b+1`, `b+2`) on side 18, `rd_init(18, 3, 0, 1, 0, -1/3, 0)`.
+>>>
+<<<
+Seed: one site lit at `(8, 8, 8)`,
+===
+Seed, written at `rd_field_ptr(0)` before `rd_sync`: one site lit at `(8, 8, 8)`,
+>>>
+<<<
+Play: unit moves (`rd_half`), six to a frame,
+===
+Play: unit moves (`rd_shift` with `w = 1`, K3), six to a frame,
+>>>
+<<<
+Marks: `mode` slot colour with the box. The cell lines of the box are drawn by the kernel's box lines only;
+===
+Marks: `paint` `'copy'` with the box. The cell lines of the box are drawn by the box's twelve lines only;
+>>>
+@@end
+
+@@ norm B | Station I: the norm read from tier 0
+where: B.3, station I, "Reads shown"
+reason: `fd_norm2` reads the family's field; tier 0's norm is `res0` of `rd_mode` at wave zero.
+source: `engine/kernel/SPEC_READER.md` 5.2; `docs/water-cube/cube.mjs:332`
+form: sub 260
+<<<
+the norm (`fd_norm2`, 1 to `1e-15` a step:
+===
+the norm (`res0` of `rd_mode(0, 0, 0, 0, 0)`, 1 to `1e-15` a step:
+>>>
+@@end
+
+@@ prop14 B | Station I: the check of Proposition 1.4 named in the contract's calls
+where: B.3, station I, the check of "two steps along one direction are one longer step"
+reason: The unit step and the double step are both `rd_shift` calls.
+source: `engine/kernel/SPEC_READER.md` 3.5
+form: sub 262
+<<<
+the kernel's unit step taken twice against its double step.
+===
+the kernel's unit step taken twice against its double step (`rd_shift(0, a, 1, 0)` twice against `rd_shift(0, a, 2, 0)`, G-W4).
+>>>
+@@end
+
+@@ unit B | Station II: unit moves on the contract, not run here
+where: B.3, station II, the run in whole steps
+reason: Unit moves are in the frozen contract; the fallback to whole steps is withdrawn.
+source: `engine/kernel/SPEC_READER.md` 3.5 and the table of cuts
+form: sub 290
+<<<
+The unit-move run needs K3 and has not been run; without K3 the page plays whole steps and the record panel says the centre is the middle of the double step.
+===
+On the frozen contract the unit moves are `rd_shift(0, a, 1, 0)` (A.4, K3); this page has not run them (O9).
+>>>
+@@end
+
+@@ mirror B | Station V: the mirror as the host's byte rule
+where: B.3, station V, run 3
+reason: `rd_conj` was cut; the mirror is the host's byte rule at `rd_field_ptr(0)` and the twist negated.
+source: `engine/kernel/SPEC_READER.md` section 10, the table of cuts, the row of `rd_conj`
+form: sub 380
+<<<
+(`rd_conj` three times on each branch, since `rd_conj` twice is a change of overall sign;
+===
+(K2's byte rule three times on each branch, with the twist negated, since the rule taken twice is a change of overall sign;
+>>>
+<<<
+then the mirror (`rd_conj` once on each branch, the branches exchanged).
+===
+then the mirror (K2's byte rule once on each branch, `fd_set_twist` negated, the branches exchanged).
+>>>
+@@end
+
+@@ st6 B | Station VI, part two: G-RD4's calls, and the seed's place in its block
+where: B.3, station VI, "Kernel scene, part two"
+reason: The step of three is G-RD4's pair of `rd_shift` calls on one instance with two tiers; the scene no longer waits behind R7. The seed `(9, 9, 9)` is the first site of block `(3, 3, 3)` at origin 0, not its middle site, which is `(10, 10, 10)`; G-RD6(c) lights the same site.
+source: `engine/kernel/SPEC_READER.md` 3.5, 4.3, G-RD4, G-RD6(c); `conformance/unify/reader_explore/tier-reader/REPORT.md:11`; the bar evaluated by `units.mjs`
+form: old 413
+---new
+**Kernel scene, part two: a step of three cells.** One instance with two tiers on side 18 (`rd_init(18, 2, 0, 1, 0, -1/3, 0)`). Seed: one site lit at `(9, 9, 9)`, the first site of its block of 27 (block `(3, 3, 3)` at origin 0, whose middle site is `(10, 10, 10)`); G-RD6(c) lights the same site. The readers begin (`rd_sync`) at the start of each frame, and each step of the frame is G-RD4's pair of calls, `rd_shift(0, a_h, 3 w_h, 0)` on tier 0 and `rd_shift(1, a_h, w_h, 0)` on tier 1 (A.4, K4), so every frame is one case of G-RD4. `rd_shift` moves no clock: the place shown is the kit's count. The driven walk moves the seed by whole blocks, so every piece of it stays on the seed's class of sites, and the reader one tier up is shown a walk of its own that keeps `1/27` of every piece. The gap chip reads `rd_defect(1)` at every step; at each frame's end it is within G-RD4's bar `(95 kappa + 41) u` with `kappa = sqrt(res2 / res1)`, which is `sqrt(27)` for this seed, so the bar is `5.9356e-14`. The tier-reader explorer's reference program found this map closed to `4.4e-17` to `7.9e-17` for the driven frame (`conformance/unify/reader_explore/tier-reader/REPORT.md:11`); on the frozen contract it is gate G-RD4 (largest `4.417e-16` over 18 cases on the prototype); on this page it is run O6.
+@@end
+
+@@ retained B | Station VIII: the retained view from two instances
+where: B.3, station VIII, "Drawn"
+reason: `rd_aux_ptr` and the mode bit were cut with the allocator; the host's `allocate` reads both branches' view records.
+source: `engine/kernel/SPEC_READER.md` section 10, the table of cuts, first row
+form: old 469
+---new
+Drawn: the retained view (both branches: `allocate` with `also`, the minus branch, C.3) and the needle.
+@@end
+
+@@ st9 B | Station IX: which clock the page draws
+where: B.3, station IX, "Place"
+reason: The first frame's rung counts another clock with the same word; the page names the one it draws.
+source: `papers/one_walk/one_walk.tex:881-882`; `standard/registry/ladder.the_first_frame.json:5, 33`; `tiers-and-water.md` section 8, item 6
+form: sub 507
+<<<
+The ring shows the reader's place and, inside it, the place of the tier below.
+===
+The ring shows the reader's place and, inside it, the place of the tier below. This is the paper's clock, a frame of tier `j` being `3^j` frames; the first frame's rung counts another clock under the same word, "tier j closes at frame j" (`standard/registry/ladder.the_first_frame.json:5, 33`). The page draws Ruling 2.37 (d)'s clock and not the first frame's.
+>>>
+@@end

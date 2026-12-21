@@ -1,0 +1,11 @@
+dt 0.0005 t   0.001 ps  T  293.4 K  Epot    4794.3 kJ/mol
+dt 0.0005 t   1.000 ps  T  301.9 K  Epot   -4515.7 kJ/mol
+dt 0.0005 t   2.000 ps  T  302.9 K  Epot   -4465.5 kJ/mol
+dt 0.001 t   3.001 ps  T  300.9 K  Epot   -4437.4 kJ/mol
+dt 0.001 t   5.001 ps  T  288.0 K  Epot   -4428.3 kJ/mol
+dt 0.001 t   7.001 ps  T  301.1 K  Epot   -4420.9 kJ/mol
+dt 0.0025 t   8.003 ps  T  315.1 K  Epot   -4549.2 kJ/mol
+dt 0.0025 t  13.003 ps  T  294.2 K  Epot   -4426.8 kJ/mol
+dt 0.0025 t  18.003 ps  T  315.1 K  Epot   -4503.3 kJ/mol
+dt 0.0025 t  23.003 ps  T  304.2 K  Epot   -4443.9 kJ/mol
+wrote /tmp/claude-0/s/139123152730/scratchpad/design/m0a/engine/crates/holon-render/data/water_slab.txt: T 301.4 K

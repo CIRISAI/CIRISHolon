@@ -1,0 +1,26 @@
+**Marks.**
+
+```js
+export function marks(K, { cap, j, eps, mode, rhoRef, pxSite, px })
+// -> { count, info } | refusal
+```
+Calls `rd_marks(cap, j, eps, mode, rhoRef, pxSite, px)`. A negative return becomes a refusal: `-2` is R3, any other is R7 with the name `rd_marks` and the code. Then `K.k.refusal()`: when it is not null the result is R12 with its `index` and `why`. `info` is the 64-byte record of K6 decoded: `{ kept, dropped, rest, whole, count, coarse, cut, splits, tier, top, under, records }`.
+
+```js
+export function batches(K, params)
+// -> [{ kind, count, bytes, coarse, variant, offset: [0, 0, 0], screen: false, params }]
+```
+One batch for each run of records with one kind (the byte at `+48`), one coarse bit (bit 1 of the byte at `+50`) and one variant byte (`+51`), in the kernel's order. `bytes` is a view over the kernel's memory from `K.k.marks()`, no copy, valid until the next `rd_marks` of that instance. It is `tile()` of `kernel.js` with a run also ending where the coarse bit or the variant changes. The page passes `PARAMS_NEUTRAL` of `draw.js` as `params`; this module does not import `draw.js`. A page that asked for bubbles (K6 bit 4) sets `blend: 'add'` and `castShadow: false` on the batches whose `variant` is `0x30`.
+
+**The reader, the scale, the refusals.**
+
+```js
+export const CELL_M = 1.794161e-35, FRAME_S = 5.984677e-44;   // conformance/omega/FRAME_SUMMARY.txt:27-28 (B.1); the water cube's two constants, defined once here
+export function scale(j)                  // -> { cells: 3**j, metres, seconds, beatSeconds }
+export function window(L)                 // -> T: the largest t with L % 3**t === 0 and L / 3**t >= 2 (18 -> 2; 24, 12, 6 -> 1). The gate compares it with rd_tiers().
+export function resolved(jAsked, b, L, boxPx, px)   // the larger of jAsked and the smallest tier whose site is at least px wide
+export function parseState(search), formatState(state)   // C.8
+export const REFUSALS = { R1: {...}, ..., R12: {...} };   // code, text, lifts: the table of A.3, word for word; the water cube adds its own codes
+export function refuse(code, vars)        // -> { code, text, lifts }
+```
+

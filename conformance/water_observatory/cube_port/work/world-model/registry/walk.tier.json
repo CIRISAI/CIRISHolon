@@ -1,0 +1,93 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "walk.tier",
+  "name": "the walk with a cell three times as wide",
+  "plain": "The same walk run on sites three times as wide, one step for every three of the finer walk. At the end of its own frame it agrees with the finer walk's view up to the third power of the wave number.",
+  "status": "simulated",
+  "standing": "rung",
+  "carrier": {
+    "state": "twelve real numbers a site on the coarser box, stepped once for every three steps of the finer walk"
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_relational_simd.wasm"
+  },
+  "below": [
+    {
+      "id": "walk.view",
+      "relation": "function",
+      "basis": {
+        "path": "papers/one_walk/one_walk.tex",
+        "quote": "a frame of tier $j$ is $3^j$ frames"
+      }
+    }
+  ],
+  "source": [
+    {
+      "path": "papers/one_walk/one_walk.tex",
+      "quote": "a frame of tier $j$ is $3^j$ frames"
+    }
+  ],
+  "views": [
+    {
+      "id": "own_next_state",
+      "reads": "the coarser walk's own state at the end of its frame"
+    }
+  ],
+  "reads": [
+    {
+      "id": "own_next_state/law",
+      "readers": [
+        {
+          "id": "law",
+          "kind": "law",
+          "budget": {
+            "quantity": "the distance between the finer walk's view and the coarser walk's own state at the coarser frame's end, over the view's size, for a plane wave of wave number r a site",
+            "bound": 0.0001,
+            "unit": "relative"
+          },
+          "reads": [
+            "own_next_state"
+          ],
+          "stated": {
+            "path": "papers/one_walk/one_walk.tex",
+            "quote": "a frame of tier $j$ is $3^j$ frames, so a beat of tier $j$ is $3^{j+1}$ frames"
+          }
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "kind": "closure",
+      "for": {
+        "read": "own_next_state/law",
+        "of": "reader",
+        "reader": "law"
+      },
+      "bound": {
+        "value": 0.0001,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "gate": "end pages: every declaration digest, number and link on them resolves"
+        }
+      ]
+    }
+  ],
+  "draw": {
+    "marks": [
+      "line",
+      "sphere"
+    ],
+    "join_below": "fade",
+    "join_above": "cut",
+    "label": "simulated live"
+  },
+  "regime": "The free walk on boxes of 18, 6 and 2 half-cell sites a side with one boundary twist; a plane wave of wave number r a site, r from 0.0125 to 0.05; read at the end of the coarser walk's frame. Along a direction of the grid the distance is zero to rounding."
+}

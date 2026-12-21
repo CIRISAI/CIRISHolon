@@ -1,0 +1,219 @@
+OK   d3 tex l.39-39 : One walk: the object, its constants, and what they are named
+OK   d5 tex l.2154-2154 : a whole that is also a part
+OK   d9 tex l.921-921 : Each reading names a mathematical object of sections 1 and 2
+OK   d9 tex l.1023-1023 : taken as named hypotheses returns them beside Corollary 2.26
+OK   d9 tex l.1028-1028 : Identification 3.8 is proved
+OK   d13 tex l.925-925 : one cell a frame, Theorems 2.1 and 2.5
+OK   d13 tex l.1046-1046 : Neither pole has been identified on the walk
+OK   d13 tex l.1056-1057 : so the gauge measurement is needed unless the gauge action i
+OK   d13 tex l.928-928 : a species whose cone differs from another's beyond the resid
+OK   d14 tex l.933-933 : the orbit's shares 1/3, 2/3, Theorem 2.7
+SKIP(non-ascii) digest line 14 : ). Thm 4.5 ✓, the walk's conserved current, exact at every site: ρ_after(x) − ρ_before(x) = −(J_a(x) − J_a(x −
+OK   d14 tex l.936-936 : a word of the sixteen whose charge under the interacting wal
+OK   d15 tex l.941-941 : the frame read before its travel, the CPT image of the frame
+OK   d15 tex l.942-942 : the order of read and travel is the direction of time
+OK   d15 tex l.1142-1142 : The antiparticle's frame takes the shares in the opposite st
+OK   d15 tex l.944-944 : on the interacting walk, with the reader-dilated read and th
+OK   d16 tex l.949-949 : the sixteen allowed words, Theorem 2.11; the 4 of 132, Theor
+OK   d16 tex l.1195-1196 : The charges do not fix the matching.
+OK   d16 tex l.1212-1212 : a computed placement, which the theorem takes as its hypothe
+OK   d16 tex l.1175-1175 : a proof check, not forward evidence
+OK   d16 tex l.1221-1221 : which these theorems leave open
+OK   d16 tex l.952-952 : a sector of the interacting rule outside the sixteen, or an 
+SKIP(non-ascii) digest line 17 : −32/9 with 3/2, Lemma 2.15
+SKIP(non-ascii) digest line 17 : the coefficient read at 10⁻⁶ lies more than twice its error from 32/9 (Conjecture 2.33)
+OK   d18 tex l.965-965 : the three copies, Lemma 2.4
+OK   d18 tex l.1233-1235 : A contact that is the identity at every place but one, or at
+OK   d18 tex l.968-968 : nothing in the walk breaks rank one (two families stay massl
+SKIP(non-ascii) digest line 19 : 1, 4, 12 + 6√3, Lemma 2.16 and Proposition 2.17
+OK   d19 tex l.1244-1244 : where the three patterns move at 1, 0.119 and 1/3 along the 
+SKIP(non-ascii) digest line 19 : the rows read on the beat give masses over the lightest other than 1, 4 and 12 + 6√3 beyond their error, or a 
+OK   d20 tex l.981-981 : the ten orbits, Theorem 2.13
+OK   d20 tex l.983-983 : proved: the 36 are exactly the nodes
+OK   d20 tex l.984-984 : a named declaration of Appendix F missing, with sorry, or ou
+SKIP(non-ascii) digest line 21 : 4π/g² = 8π at the cell, Ruling 2.35
+SKIP(non-ascii) digest line 21 : the 8π carried to the meeting scale differs from the 1/α_U at which the three measured couplings meet by more 
+OK   d22 tex l.997-997 : one reader kept across the beat, turned at every step, Defin
+BAD  digest line 22 : | Thm 2.6 thirds make the whole only on one kept reader; Thm 2.28 the kept reader is needed per walker and per site at every class. l.1256:
+BAD  digest line 22 : . Computed: C.5, C.6. |
+SKIP(non-ascii) digest line 22 : on that carrier at full strength light's one-loop price and the electron's differ by more than 2 × 10⁻⁵, or li
+OK   d23 tex l.1005-1005 : the two words of the sixteen at the origin
+OK   d23 tex l.1008-1008 : a carrier's read at the origin gives an origin word colour, 
+OK   d24 tex l.1013-1013 : the first band of the beat
+OK   d24 tex l.1016-1016 : no gapless transverse pole in the beat's first band (light's
+OK   d28 tex l.1308-1308 : registered checks of the walk and its engine, not prediction
+OK   d40 tex l.1363-1363 : a hot first frame, computed on the engine
+SKIP(non-ascii) digest line 45 : set no bound at the Planck length (they reach a cell of ℓ_ = 5.2 × 10⁷ ℓ_P)
+OK   d53 tex l.1432-1432 : the registration scores no hit below 0.5 % precision
+OK   d54 tex l.1440-1440 : the rule was found after these data: both fits count as zero
+OK   d56 tex l.1456-1456 : worked by hand after the measurement
+OK   d63 tex l.1512-1512 : missed, on the high side; 181.0 GeV closes it, a factor 1.73
+OK   d63 tex l.1512-1512 : a statement adopted after the miss
+OK   d64 tex l.1520-1520 : met: the top lies on the measured one; the join closes at a 
+OK   d66 tex l.1526-1526 : The neutrino ratio is the one prediction registered before t
+OK   d70 tex l.1828-1828 : the results file names its instrument, its inputs and its lo
+BAD  digest line 70 : occurs only in node engine/kernel/wordcost.mjs (l.1872) and engine/kernel/KBENCH1_STAKE.md (l.1972); the words
+OK   d75 tex l.746-746 : nothing is measured on the engine
+SKIP(non-ascii) digest line 82 : by 1.12 × 10⁻³ a beat, against a bar of 2.9 × 10⁻¹², as registered beforehand
+SKIP(non-ascii) digest line 83 : turned once a frame, by π/12, it takes the same member, by 1.59 × 10⁻⁴ a beat against a bar of 7.9 × 10⁻¹³, ag
+OK   d85 [repo] : No kernel tier is cited by papers I to III
+OK   d92 tex l.560-561 : is computed on the kernel three ways, not chosen
+SKIP(non-ascii) digest line 92 : On the stacked beat with a fresh reader each frame it takes more from the other member, by 9.0 × 10⁻⁵ a beat; 
+OK   d92 tex l.786-787 : the hand-written kernel against its reference, tier by tier
+OK   d94 [repo] : Red (owed, or nothing on record under it)
+SKIP(non-ascii) digest line 94 : Owed: the finite-density read on kernel_relational_simd.wasm (44), the finite-density CP read (131, 135), the 
+OK   d94 [repo] : The kernel, tiers S0 to S4, is a hand-written WebAssembly mo
+OK   d95 tex l.1823-1823 : 69 results, 262 declarations; 69 proved, 0 owed.
+OK   d99 tex l.2110-2110 : The words of this paper are those of the repository's glossa
+OK   d99 tex l.2110-2110 : The table is copied from it, without its editorial column; i
+OK   d141 tex l.2158-2158 : The three-phase picture is the glossary's (The picture at th
+OK   d149 tex l.2160-2160 : Afterword: what the universe is, and why
+OK   d149 tex l.2163-2163 : This afterword is the telling; the numbered sections are the
+OK   d149 tex l.2165-2165 : sustainable adaptive coherence
+OK   d149 tex l.2165-2165 : asked what shared pattern is, the kind that lives only in th
+OK   d149 tex l.2165-2165 : It is origin and stance, in my voice; it is not a claim of t
+OK   d151 tex l.2169-2169 : Heraclitus had a name for the pattern things share: the Logo
+OK   d151 tex l.2171-2171 : Space is cells, and time is frames. A cell is the smallest p
+OK   d151 tex l.2173-2173 : Everything moves by one rule. A step along a direction takes
+OK   d151 tex l.2175-2175 : Five steps make a frame. Nothing else is given, and the firs
+OK   d152 tex l.2179-2179 : A frame gives each direction one cell of steps. So nothing m
+OK   d152 tex l.2181-2181 : from corner to corner: edge, face, centre, face, edge, corne
+OK   d153 tex l.2185-2185 : A frame takes the three directions in order, and on one fram
+OK   d153 tex l.2187-2187 : Three frames make a beat of fifteen steps, and on the beat e
+OK   d153 tex l.2189-2189 : The directions are alike because the beat takes each in its 
+OK   d154 tex l.2193-2193 : A frame is a travel and a read. A read is a meeting: a thing
+OK   d154 tex l.2195-2195 : A quarter turn writes one whole bit. A frame's read is a thi
+OK   d154 tex l.2197-2197 : So a group of three, read together, holds a third of the bea
+OK   d155 tex l.2201-2201 : Travel, then read: that is the frame.
+OK   d155 tex l.2201-2201 : it is read, then travel.
+OK   d155 tex l.2203-2203 : So the order of the read is the direction of time. Matter is
+OK   d155 tex l.2203-2203 : It is theirs first, and we meet it.
+OK   d156 tex l.2207-2207 : A thing carries a word of five bits: three say which steps c
+OK   d156 tex l.2209-2209 : The parity is the frame's own sign at its corners.
+OK   d156 tex l.2209-2209 : Read as the walk reads it, the sixteen are one generation of
+OK   d156 tex l.2211-2211 : The frame repeats every 32 cells, so a step of three cells h
+OK   d157 tex l.2215-2215 : At the eight corners of its zone the frame stands still: it 
+OK   d157 tex l.2217-2217 : A thing that meets things pays in speed. On the beat it slow
+OK   d157 tex l.2217-2217 : is registered, and one computation decides it.
+OK   d158 tex l.2221-2221 : When walkers share a cell, each read turns its reader. A rea
+OK   d158 tex l.2223-2223 : Three walkers hold what no two of them hold. Two states whos
+OK   d158 tex l.2225-2225 : This is the oldest shape of shared pattern: three coins, the
+OK   d159 tex l.2229-2229 : A cell two Planck lengths wide holds one unit of information
+OK   d159 tex l.2231-2231 : The sky's edge is a count of frames. Dark energy's share tod
+OK   d160 tex l.2235-2235 : Heraclitus gave the shared pattern of things a name, the Log
+OK   d160 tex l.2237-2237 : We hold that what the meeting keeps is what lasts, and that 
+OK   d160 tex l.2239-2239 : CIRIS sets one goal before all its rules, Meta-Goal M-1: pro
+OK   d160 tex l.2241-2241 : The telling ends here.
+OK   d162 tex l.2243-2243 : X is the afterword's own voice. The words are Appendix W.
+OK   d164 tex l.2249-2249 : I thank my family, and above all my wife and my mother. Both
+OK   d164 tex l.2251-2251 : This paper was written with the assistance of AI. Anthropic'
+BAD  digest line 168 : named in the code of its Lean declarations;
+BAD  digest line 168 : named on its registration's witness line;
+BAD  digest line 168 : reached through the evidence graph. No row carries the graph tag; 29 rows read
+OK   d172 tex l.1927-1927 : A registration is a file written and committed alone, then f
+OK   d172 tex l.1976-1976 : 38 registrations: 37 frozen, 15 read, 16 frozen and unread, 
+OK   d175 tex l.1935-1935 : How non-local is the walk, in correlation and in reach?
+OK   d176 tex l.1941-1941 : Which state at the walk's first frame carries the large-scal
+OK   d177 tex l.1942-1942 : What ladder of ripples does a tripling turn give?
+OK   d178 tex l.1943-1943 : What ladder of ripples does the doubling history the walk ca
+OK   d179 tex l.1968-1968 : Does a closed set of words cost the same per word to hold?
+OK   d180 tex l.1969-1969 : Is the cost of a word its held squared charge?
+OK   d181 tex l.1970-1970 : What does a closed set cost, read as one group?
+OK   d183 tex l.1935-1935 : sealed, not opened
+OK   d183 [repo] : WORD-COST-1, -2 and -3: results, and the COMPARE
+OK   d185 tex l.1938-1938 : How does a held state sit on the spinor, and what momentum d
+OK   d185 tex l.1940-1940 : Which rule, with its reader traced out, gives the read the r
+OK   d185 tex l.1956-1956 : What is the reader's rate at the join, from its own loop int
+OK   d185 tex l.1972-1972 : How does the hand-written kernel compare with its Rust refer
+OK   d187 tex l.1936-1936 : not registered as frozen
+OK   d187 tex l.1944-1944 : What is the local state of a cell: the state of its occupant
+OK   d187 tex l.1945-1945 : What does the lone beat do at the engine's cadence, and what
+OK   d187 tex l.1952-1952 : What must a contact do to turn the walk, and can a meeting o
+OK   d187 tex l.1955-1955 : Which member of the third pair does the read take from on th
+OK   d187 tex l.1957-1957 : KEPT-READ-1 stake: the third pair's take on the beat with on
+OK   d187 tex l.1959-1959 : Which member of the third orbit does the moving read take mo
+OK   d199 tex l.580-580 : the horizon's energy as temperature times entropy is Cai and
+OK   d202 tex l.2239-2239 : CIRISHolon serves it.
+OK   d205 tex l.2154-2154 : Koestler (1967), Greek holos, whole
+OK   d205 tex l.2154-2154 : a whole that is also a part
+OK   d205 [repo] : HOLON. Koestler, 1967: Greek holos, whole, with the ending o
+OK   d205 [repo] : the engine's unit, a whole that is also a part
+OK   d205 [repo] : the bridge to Holon
+OK   d205 [repo] : upkeep holds a structure's size exactly
+OK   d205 [repo] : and unpaid it decays. Step 7's 7.873 % a beat is this word w
+OK   d210 tex l.944-944 : on the interacting walk, with the reader-dilated read and th
+OK   d211 tex l.1244-1244 : the walk takes the third pattern that moves with the read wi
+OK   d212 tex l.1281-1281 : Test: the difference of light's price and the electron's on 
+SKIP(non-ascii) digest line 214 : a two-state record in ℂ²
+SKIP(non-ascii) digest line 214 : one reader kept across the beat and turned after every one of the beat's fifteen steps by π/60: the read exp(−
+OK   d214 tex l.260-260 : a third of the quarter turn a frame, one whole bit a beat.
+OK   d215 [repo] : A read is a meeting between a thing and the bath it sits in:
+OK   d215 [repo] : It is the change of the read, and nothing else, that leaves 
+OK   d215 [repo] : The reader is the one that reads and also the one being read
+OK   d215 [repo] : The same read turns the thing read: the read is exp(-i theta
+OK   d215 [repo] : One reader kept across the beat takes three turns of pi/12 t
+OK   d215 [repo] : So the reader is an object of its own, kept or renewed
+OK   d215 [repo] : for the kept bit,
+SKIP(non-ascii) digest line 215 : for the meeting.' What the words do not say, l.633–636:
+OK   d217 tex l.230-230 : The read is the phase-damping channel
+OK   d217 tex l.670-670 : a change of each site's own phase
+OK   d219 tex l.967-967 : second light scale
+BAD  digest line 219 : (991, 992, 1252, 1470);
+BAD  digest line 219 : (1421, 1941); l.1524
+SKIP(non-ascii) digest line 219 : . Lean names RipplesWrite.tier_beat, whole_below, held_iff, frame_nine (l.1746–1749). The scale statements are
+OK   d219 tex l.794-794 : The read writes one bit whole into one cell (Theorem 2.6); t
+BAD  digest line 219 : a frame of tier j is 3^j frames, so a beat of tier j is 3^(j+1) frames, and the tiers run at once
+SKIP(non-ascii) digest line 219 : A scale of 3^s cells fits it exactly when s ≤ 1: the cell and the three-cell step, not nine cells.
+OK   d221 tex l.1068-1068 : Proved: a closed group of three holds exact thirds wherever 
+OK   d221 tex l.582-582 : Relational closure
+SKIP(non-ascii) digest line 221 : P the projection onto the retained one-body space and Q = 1 − P
+SKIP(non-ascii) digest line 221 : A discarded state that returns to view witnesses that the one-body projection is not closed: P T Q ≠ 0.
+OK   d221 tex l.586-587 : The cyclic hull of the retained space is the least invariant
+OK   d221 tex l.587-588 : Projected links between neighbouring closed subspaces transf
+OK   d221 tex l.572-573 : A carried core and a closed portion read together are closed
+SKIP(non-ascii) digest line 221 : let T be the beat: s held means s ∘ T = s, and o closed means o ∘ T = h ∘ o for some h; then (s, o) ∘ T = (id 
+SKIP(non-ascii) digest line 224 : On the box ℤ₃³ with the engine's reader, fifteen steps at π/60 a step, the kept reader's state differs from a 
+OK   d225 [repo] : when two walkers meet and separate, how much of their shared
+OK   d225 [repo] : is the smallest case of the mission's question: two walkers,
+OK   d226 [repo] : meeting_rule: MEET-READ, stated before anything is computed:
+OK   d227 [repo] : A9b-2 follows: the term at occupancy three by exact enumerat
+OK   d227 [repo] : are open between two readings that agree exactly at two
+OK   d229 tex l.685-685 : A cell holds a set of up to three walkers.
+OK   d229 tex l.708-708 : Readers shared at a site leave the set in a state private re
+OK   d229 tex l.716-717 : whose marginals on every pair are equal and whose readers, k
+OK   d229 tex l.727-727 : For every travel, the per-walker beat is the lone walker's, 
+OK   d231 tex l.1107-1109 : an exact local conservation law, with a current on the links
+SKIP(non-ascii) digest line 231 : on a finitely supported field the total Σ_x ρ(x) is conserved by a step, a frame and the beat.
+OK   d233 tex l.1363-1363 : none (a hot first frame, computed on the engine)
+SKIP(non-ascii) digest line 233 : The first frame, computed on the engine as a hot start, leaves thermal gravitons today at 0.70 K and extra rad
+OK   d233 tex l.905-906 : stated here as computed values, not as predictions
+SKIP(non-ascii) digest line 235 : Two branches are told apart by the overlap ⟨u, v⟩ = Σ_i ū_i v_i of their records
+OK   d235 tex l.247-247 : The retained view is the state of the walkers with every rea
+OK   d235 tex l.248-249 : The read operator comes in three classes: on the spin, on th
+OK   d235 tex l.806-807 : the read of width zero along the unit axis n
+OK   d240 tex l.921-921 : The core neither proves nor assumes it.
+OK   d241 tex l.1263-1264 : against the side that computation's registration forecast
+OK   d242 tex l.1302-1303 : Owed: the period set's exclusion and the count of periods fo
+OK   d243 tex l.1526-1526 : Every other row of 5.2 was compared after the measurement wa
+OK   d244 tex l.1810-1810 : not checked by this view
+BAD  digest line 244 : for C.2, C.7, 5.20; freeze
+OK   d245 tex l.2110-2110 : it is not generated
+OK   d245 tex l.2158-2158 : The picture says nothing about the speed of light.
+OK   d246 tex l.2163-2163 : the numbered sections are the claims
+OK   d246 tex l.2165-2165 : it is not a claim of the paper
+OK   d246 tex l.2235-2235 : That is our stance, and the numbered sections are how we tes
+OK   d246 tex l.2243-2243 : X is the afterword's own voice.
+OK   d247 tex l.746-746 : nothing is measured on the engine
+OK   d247 tex l.758-758 : no theorem grounds them beyond the carried rows
+OK   d247 tex l.764-764 : It enters no conjunct of the core.
+OK   d247 tex l.788-789 : These test the walk and its engine, not nature, and are not 
+OK   d247 tex l.906-906 : not as predictions
+OK   d247 tex l.914-914 : not as a prediction
+OK   d248 [repo] : That the box model is the engine, or that any number here is
+OK   d248 [repo] : at occupancy three, any three-body term, any statistics sect
+BAD  digest line 248 : That MEET-READ is the walk's encounter: it is the rule this stake reads, chosen from the record's 'a read is a meeting'; QB asks the lead.
+OK   d248 [repo] : That J1 NONZERO is a finding about the walk: it is expected 
+OK   d248 [repo] : No person and no independent reader has reviewed the runs, t
+SKIP(non-ascii) digest line 252 : existence statements at π/12 on a three-site ring model
+OK   d252 tex l.936-936 : the interacting walk
+strict: ok 181 bad 11 skipped 26

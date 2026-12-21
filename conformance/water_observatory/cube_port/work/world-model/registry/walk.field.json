@@ -1,0 +1,100 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "walk.field",
+  "name": "the walk on a box",
+  "plain": "The walk of One walk on a box of half-cell sites: one rule, five steps to a frame, three frames to a beat, run by the hand-written kernel.",
+  "status": "simulated",
+  "standing": "rung",
+  "carrier": {
+    "state": "twelve real numbers a site: two spin states by three slots, on a box of half-cell sites with a boundary twist; a second copy of the field when the reader is carried"
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_relational_simd.wasm"
+  },
+  "below": [],
+  "source": [
+    {
+      "path": "papers/one_walk/one_walk.tex",
+      "quote": "Five steps make a frame. Nothing else is given, and the first truths hold with no hypothesis."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the walk's field: what the walk's own reader turns at every site, and what the page draws as one mark a site or block of sites at its reader's tier"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/reader_then_page",
+      "cut": "walk.kept_beat",
+      "readers": [
+        {
+          "id": "own_reader",
+          "kind": "law",
+          "acts": "shown",
+          "budget": {
+            "quantity": "the turn one read gives the reader: a sixtieth of a half turn with every step, a quarter turn over the beat",
+            "bound": 0.7853981633974483,
+            "unit": "absolute"
+          },
+          "reads": [
+            "state"
+          ],
+          "position": {
+            "cycle": "beat",
+            "at": 15
+          },
+          "stated": {
+            "path": "papers/one_walk/one_walk.tex",
+            "quote": "The engine's reader is one reader kept across the beat and turned after"
+          }
+        },
+        {
+          "id": "page",
+          "kind": "renderer",
+          "budget": {
+            "quantity": "the smallest block the page draws, in device pixels: a block under it is not split",
+            "bound": 6.0,
+            "unit": "px"
+          },
+          "reads": [
+            "state"
+          ],
+          "position": {
+            "cycle": "beat",
+            "at": 15
+          }
+        }
+      ],
+      "order": {
+        "among": "sequence",
+        "sequence": [
+          "own_reader",
+          "page"
+        ],
+        "step": "after_step"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
+  "draw": {
+    "marks": [
+      "line",
+      "rod",
+      "sphere"
+    ],
+    "join_below": "none",
+    "join_above": "fade",
+    "label": "simulated live"
+  },
+  "regime": "A box of 6 to 24 half-cell sites a side with a boundary twist; the free walk, or the walk with the paper's read on one kept or let-go reader."
+}

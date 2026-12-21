@@ -1,0 +1,11 @@
+PLANT norm_reassociated: K1 red as expected
+PLANT travel_two: K2 red as expected
+PLANT coarse_wrong_coin: K3 red as expected
+PLANT ledger_unposted: K4 red as expected
+PLANT bank_not_restored: K4 red as expected
+PLANT skip_tagged: K5 red as expected
+PLANT math_import: K6 red (imports=1)
+PLANT v128: K7 red (validate rejected the module)
+PLANT exact_swapped: X2 red as expected
+PLANT exact_unwidened: X1 red as expected
+plants: all red as named

@@ -1,0 +1,286 @@
+# Front matter and part A of world-model.md
+
+@@ sib H | The sibling design: what D.1 now says
+where: the front matter, the line on the water cube's design
+reason: D.1 is rewritten (change {{d1}}): it no longer lists eighteen differences with one choice each; it says the two pages share one reader kit and what each keeps.
+source: change {{d1}}; `docs/water-cube/cube.mjs` (untracked, read only)
+form: sub 6
+<<<
+D.1 lists every place where the two designs name one thing differently, with one choice for each.
+===
+D.1 says what the two pages share, one reader kit, and what each keeps.
+>>>
+@@end
+
+@@ rev H | The revision, named in the front matter
+where: after the line on the sibling design
+reason: A reader of the revised design sees what it was revised against.
+source: `engine/kernel/SPEC_READER.md` (FROZEN 2026-12-21, commit `9c0d833d`); `tiers-and-water.check.md` (STANDS-WITH-FIXES)
+form: after 6
+---new
+Revised on 2026-12-21 against the frozen reader contract `engine/kernel/SPEC_READER.md` ("The kernel, tier READER", FROZEN 2026-12-21, committed at `9c0d833d`, sha256 `e1f4275235c08531016ec6f44429b3e98fc6372867ccd0b77aff098a9e1eb62a`), against `/tmp/claude-0/s/139123152730/scratchpad/design/tiers-and-water.md` with its check (STANDS-WITH-FIXES, 16 faults, every fix taken), and against the paper's lines on the tier (`papers/one_walk/one_walk.tex:787, 881-893, 1972`). The changes are listed in `/tmp/claude-0/s/139123152730/scratchpad/design/world-model-delta.md`.
+@@end
+
+@@ place H | The place: the kernel's hop word and the situation language's position
+where: the words used with one meaning, "place"
+reason: The frozen contract has no `rd_phase`; a tier's place is the `hop` word of its record, and `rd_hop` returns tier 0's. A reader has two places, where it began and where it looks. The situation language's position is named with its rule for `at`.
+source: `engine/kernel/SPEC_READER.md` section 2 (the tier record, offset 4), 3.4, 4.4; `standard/HSL-DRAFT.md:270, 430-433`
+form: old 14
+---new
+- **place**: a position in the beat, `0` to `14` in the kernel (a tier's `hop` word, "the tier's place in its own beat, 0 to 14: the hop it takes next", `engine/kernel/SPEC_READER.md` section 2; `rd_hop` and `rd_hop_inv` return tier 0's), `1` to `15` in a declaration's `position.at` (`at = p` for `p` from `1` to `14`, and `at = 15` for `p = 0` after a whole beat; "A place is a whole number from 1 to the cycle's `length`", `standard/HSL-DRAFT.md:270`). Place `p` means "after `p` completed steps". The faces of the beat are places `0`, `5`, `10`. A reader has two places: the place at which it began, tier 0's `hop` when `rd_sync` is called (`SPEC_READER.md` 4.4), and the place at which it looks (B.2).
+@@end
+
+@@ tierdef H | The tier: the frame and the width each from its own line
+where: the words used with one meaning, "tier `j`"
+reason: Ruling 2.37 (d) at lines 881-882 gives the frame only. The width comes from part (e) and the steps (lines 884-885, 891), and RIPPLES-1 states both. This is check fault F11. The register's sense is defined apart (A.1a).
+source: `papers/one_walk/one_walk.tex:881-885, 891`; `conformance/omega/RIPPLES1_STAKE.md:47-48`; check F11
+form: old 15
+---new
+- **tier `j`**: a reader whose cell is `3^j` cells and whose frame is `3^j` frames. The frame is Ruling 2.37 (d): "a frame of tier $j$ is $3^j$ frames" (`papers/one_walk/one_walk.tex:881-882`). The width is in part (e), a named hypothesis on the first frame's horizon, "A scale of $3^s$ cells fits it exactly when $s \le 1$: the cell and the three-cell step, not nine cells" (`:884-885`), and in the steps, "tier one, the three-cell step" (`:891`). RIPPLES-1 states the two together: "C6's tiers, which run `3^j` frames over blocks `3^j` cells wide, so every tier keeps one tier-cell per tier-frame" (`conformance/omega/RIPPLES1_STAKE.md:47-48`). This is the paper's sense of the word, and the only one the page shows. The register's sense, and where the two meet, are in A.1a.
+@@end
+
+@@ a1para A | The model in one paragraph: the place where the reader began
+where: A.1, the one paragraph
+reason: The frozen contract's law depends on where a reader began (`rd_sync`), not only on where it looks.
+source: `engine/kernel/SPEC_READER.md` 4.4 and section 10, "It states", item 3
+form: sub 28
+<<<
+a place in the beat at which it looks, and a budget it states.
+===
+a place in the beat at which it began to read, a place at which it looks, and a budget it states.
+>>>
+@@end
+
+@@ a1a A | New section A.1a: two senses of tier, and where they meet
+where: after A.1, before "### A.2 The law, exact"
+reason: The lead's question, "The walk defines what is inherited by the tier above", is answered by the stacking theorem. The paper's tier and the register's tier are two things; they meet where the wider walk is the walk again, which is closure, measured, and a priced `tier` owed. This takes check faults F5, F6, F7 and F11.
+source: `papers/one_walk/one_walk.tex:787, 881-893, 1972`; `conformance/omega/RIPPLES1_STAKE.md:47-48, 275-276`; `conformance/omega/RIPPLES1_AMEND1.md:83-86`; `OBJECT.md:29`; `TIERS.md:26-30, 57-58, 94`; `standard/HOLON-DECL.md:173, 190-192`; `lean/CIRISHolon/Tier.lean:38-40`; `lean/CIRISHolon/Tiers.lean:4-11`; `conformance/unify/reader_explore/tier-reader/REPORT.md:11-13, 16, 187`; `engine/kernel/SPEC_READER.md` 4.5, section 8 (G-RD4), section 10; check F5, F6, F7, F11
+form: after 28
+---new
+
+### A.1a Two senses of tier, and where they meet
+
+The record uses the word "tier" in two senses. They meet at one place, and the page says which sense it shows.
+
+**The paper's tier.** A reader whose frame is `3^j` frames: "a frame of tier $j$ is $3^j$ frames, so a beat of tier $j$ is $3^{j+1}$ frames, and the tiers run at once: by the end of tier $m$'s beat every tier below has ended its own" (Ruling 2.37 (d), `papers/one_walk/one_walk.tex:881-882`). Its width is `3^j` cells: part (e), a named hypothesis on the first frame's horizon, says "A scale of $3^s$ cells fits it exactly when $s \le 1$: the cell and the three-cell step, not nine cells" (`:884-885`), and the steps name "tier one, the three-cell step" (`:891`). RIPPLES-1 states the width and the frame together, "C6's tiers, which run `3^j` frames over blocks `3^j` cells wide, so every tier keeps one tier-cell per tier-frame" (`conformance/omega/RIPPLES1_STAKE.md:47-48`), and the factor is three because an isotropic tier needs a whole number of beats, "and `3` is the smallest" (`conformance/omega/RIPPLES1_AMEND1.md:83-86`). The paper's prose has the word at three places: Ruling 2.37 (`:881-893`), and "tier by tier" of the hand-written kernel against its reference (`:787`, `:1972`), which is the kernel's sense in the table below.
+
+**The register's tier.** "A tier is a Closed view of the tier below that its consumer carries" (`OBJECT.md:29`). Closed and carried are both measured (`TIERS.md:26-30`). The `tier` standing owes "TWO things: a closure certificate, and a `price` that reads carried for the consumer named in `carried_by`" (`standard/HOLON-DECL.md:173`), and one row of the register holds it, the fluid element (`:190-192`). "What is shared across tiers is the procedure, not the law" (`TIERS.md:57`).
+
+**Where they meet: what the tier above inherits.** The stacking theorem: "a tier over a tier is a tier — the coarse tier's fine step must be the fine tier's coarse update, and the composite certificate is `closed_comp`" (`lean/CIRISHolon/Tier.lean:38-40`). The tier above inherits the tier below's coarse update as its own step. On the free walk that update is the walk itself at three times the cell. The 27-to-1 view of a frame driven by whole steps of three is the frame one tier up, "measured `4.4e-17` to `7.9e-17` on random states, L = 6, 12, 18" (`conformance/unify/reader_explore/tier-reader/REPORT.md:11`); on the frozen contract this is gate G-RD4, `ForcedThree.tripled_is_driven` on the kernel (`engine/kernel/SPEC_READER.md` section 8; the prototype's largest distance `4.417e-16` over 18 cases, `0.0073` of its bar). Over the beat, "the coarse reader's walk is the same walk at three times the cell, and nothing else" (`REPORT.md:12`). So the paper's tier above is **a closed view whose law is the paper's walk again; a `rung` in the register until its price is measured (O8).** The closure is measured and the price is not: "the discarded norm is a bound, not the price" (`REPORT.md:13`), and the price "takes both tiers run side by side to read it" (`REPORT.md:187`). The frozen contract holds the instrument, `rd_defect(j)`: `sqrt(res0 / res1)` "is the distance between what the tier sees of the fine walk and what its own walk made of what it saw, per unit of kept norm" (`SPEC_READER.md` 4.5). In the limit the price is one number for every tier: "`eps_j -> eps_infinity + O(3^-j)` for any massless walk: the ladder of closed views has a fixed point, and every tier pays the same closure price in the limit. **Equal price per tier is forced.**" (`RIPPLES1_STAKE.md:275-276`).
+
+**Where they part.** With the kernel's encounter on, the tier map does not close as the encounter stands: "The fd_* encounter does not scale with the tier as it stands" (`REPORT.md:16`). The price over one fine beat, side 18 to 6, is `0.2207` with the coarse pulse at the same angle and `1.203e-2` with it tripled at mix `0.25`; at mix 0 tripled the uniform state closes (`8.167e-16`) and a plane wave pays at first order off the y axis, `d / r` `1.0906` along `(0.36, 0.48, 0.8)` and `0.2957` along x at `r = 0.0125` (`SPEC_READER.md` section 10, "It does not state", item 2: "what law a coarse tier's pulse obeys is campaign work, not this contract"). On the register's ladder of matter the law is different on every tier (`TIERS.md:57-58`). That ladder is listed beside the rail (B.1a) and not drawn on it.
+
+**Other things the record calls a tier.** The page writes "tier" in the paper's sense only, with the width beside it ("Tier {j}: your cell is {cells} cells wide"), because the record uses the word for these as well:
+
+| where | a tier is | source |
+|---|---|---|
+| the kernel's ledger | the rung's index, S0 to S8: tier 0 the walk on one axis, tier 3 the nucleus, tier 5 water | `engine/kernel/SPEC.md:62, 126`; `engine/kernel/SPEC_S3.md:48`; `engine/kernel/SPEC_S5.md:76, 115` |
+| the kernel's builds | a built extension: "the kernel's tier COPIES"; "The kernel, tier READER" | `standard/registry/ladder.one_cell.json:5`; `engine/kernel/SPEC_READER.md:1` |
+| Lean | "The eight-tier ladder is `stack` applied seven times" | `lean/CIRISHolon/Tier.lean:40`; `lean/CIRISHolon/Tiers.lean:4-11` |
+| `TIERS.md` | a row of six, one of them DECLARED: "The ladder is six tiers" | `TIERS.md:71-76, 94` |
+| the first frame's rung | "tier j closes at frame j", a clock other than Ruling 2.37 (d)'s | `standard/registry/ladder.the_first_frame.json:5, 33` |
+| the observatory | T0 to T6, "each rung = one commuting square, certified" | `conformance/water_observatory/OBSERVATORY_BRIEF.md:44-54` |
+| the situation language | a standing word, with one debt added; `tier_above` is a reader kind | `standard/HSL-DRAFT.md:382-387, 414` |
+| the sandbox | one of eight scales, Gauge to Cosmic; its tier 3 is "Sandbox" | `engine/crates/holon-sandbox/src/tier.rs:80-88`; `standard/HOLON-DECL.md:435-436` |
+| the mesh | "Single tier": one grain floor for every shard | `engine/MESH_DESIGN.md:61-67` |
+| the cube page | a render layer, counted from the top: "TIER 1+2" the Navier-Stokes cube, "TIER 3: LIVE 3D mW H₂O MOLECULES" | `docs/water-cube/index.html:614, 688` |
+
+"Tier 3" names four things: the nucleus on the kernel's ledger, the reader 27 cells wide on this page (`4.84423e-34` m), the cube page's mW molecules, and the sandbox's "Sandbox".
+@@end
+
+@@ rho A | The reader's tuple gains the begin place
+where: A.2, "The reader"
+reason: The begin place `p0` is part of the page's reader: it decides which law the gap shows (A.2) and changes no byte of tier 0's walk.
+source: `engine/kernel/SPEC_READER.md` 4.4; section 10, "It states", item 3
+form: sub 32
+<<<
+`rho = (j, p, keep, order)`
+===
+`rho = (j, p0, p, keep, order)`
+>>>
+@@end
+
+@@ p0row A | A row for the begin place
+where: A.2, the table of the reader's parts, after the row of `p`
+reason: As for the tuple.
+source: `engine/kernel/SPEC_READER.md` 4.4; G-RD5
+form: after 37
+---new
+| `p0` begin place | `0` to `14`: tier 0's place when the readers began (`rd_sync`) | the page's reader | which law the gap shows: third order begun at a face, second order begun between faces (A.2); it moves no byte and no clock of tier 0 |
+@@end
+
+@@ cap A | The budget's largest value, on the frozen contract
+where: A.2, the row of `cap`
+reason: `rd_marks_cap()` is not in the frozen contract. `rd_marks` clips its cap to 2,048, the family's buffer; the box's twelve lines are host records in the same buffer. The water cube's largest budget is the same number.
+source: `engine/kernel/SPEC_READER.md` section 6, rules 1 and 9; `docs/water-cube/cube.mjs:63`
+form: sub 40
+<<<
+`1` to the kernel's `rd_marks_cap() - 12` (`2036` on the family's buffer of 2048 records, the box's twelve lines taken off)
+===
+`1` to `2036`: the family's buffer holds 2,048 records (`rd_marks` clips its cap to 2,048, `engine/kernel/SPEC_READER.md` section 6, rule 1), less the box's twelve lines; the water cube's largest budget is the same `2036` (`docs/water-cube/cube.mjs:63`)
+>>>
+@@end
+
+@@ frame A | The reader's frame includes the begin place
+where: A.2, the sentence after the table
+reason: As for the tuple.
+source: `OBJECT.md:303`
+form: sub 44
+<<<
+`j` and `p` and the budget are the reader's frame
+===
+`j`, `p0`, `p` and the budget are the reader's frame
+>>>
+@@end
+
+@@ clock A | The clock, as the kernel keeps it
+where: A.2, "The clock"
+reason: The kernel keeps every tier's clock in its record and the gate checks it on bits; the coarse tiers start their own clock when the readers begin (`rd_sync`).
+source: `engine/kernel/SPEC_READER.md` section 2 (tier record), 3.4, 4.4; G-RD10; `papers/one_walk/one_walk.tex:881-882`
+form: old 46
+---new
+**The clock.** Let `n` be the count of steps of the finest walk since the seed, and `n0` the step at which the readers began (`rd_sync`, `engine/kernel/SPEC_READER.md` 4.4; `n0 = 0` unless the reader presses "Begin here", C.7). Tier 0 has completed `n` steps; its place is `n mod 15` and its whole beats `floor(n / 15)` (header word 8). Tier `t >= 1` has completed `floor((n - n0) / 3^t)` steps of its own beat, its place is `floor((n - n0) / 3^t) mod 15`, and its frame index is `floor((n - n0) / (5 * 3^t)) mod 3`. Tier `t` takes one step of its own walk exactly when `n - n0` becomes a multiple of `3^t`: "tier `j` takes one hop of its own beat for every `3^j` fine hops, on the fine hop that completes the count" (`SPEC_READER.md` 3.4). The kernel keeps these clocks in each tier's record (`hop`, `sub`, `period`), and gate G-RD10 checks them on bits with the readers begun at `n = 0`: `hop_j = floor(n / 3^j) mod 15`, `sub_j = n mod 3^j`, `beats = floor(n / 15)`. This is Ruling 2.37 (d) in steps: "a frame of tier $j$ is $3^j$ frames, so a beat of tier $j$ is $3^{j+1}$ frames, and the tiers run at once".
+@@end
+
+@@ dline A | The dropped share is not clamped
+where: A.2, "The view", the line of `D_c`
+reason: The frozen contract does not clamp `D_c`: the identity holds on bits, and a clamp is the host's where it draws.
+source: `engine/kernel/SPEC_READER.md` 4.1 and the table of cuts ("a clamp on `D`")
+form: old 53
+---new
+D_c(X,Y,Z) = W_c - |a_c|^2                                                            (the rounded difference, not clamped: D_c = W_c - sq(a_c) holds on bits, SPEC_READER 4.1; a block that drops nothing can read a rounding below 0, and the host clamps where it draws)
+@@end
+
+@@ stacked A | The block origin and the whole norm, on the frozen contract
+where: A.2, "Stacked"
+reason: The contract adds `rd_set_origin` and gates an origin as a translation; `fd_norm2` reads the family's own field, which is not the reader's tier 0.
+source: `engine/kernel/SPEC_READER.md` section 2 ("The family's field globals ... are the `fd_` field's alone"), 4.3, 4.5, 5.2; G-RD6(d)
+<<<
+Block origin `(0,0,0)`;
+===
+Block origin `(0,0,0)`, the kernel's own after `rd_init` (`rd_set_origin(j, ox, oy, oz)` moves tier `j`'s blocks by 0 to 2 sites of the tier below, and an origin is a translation, G-RD6(d); the page keeps origin 0, O4);
+>>>
+<<<
+`whole = sum W = fd_norm2()`
+===
+`whole = sum W` (`res2` of `rd_defect(j)`, or `res0` of `rd_mode(0, 0, 0, 0, 0)`, the density at wave vector zero; the family's `fd_norm2()` reads the family's own field, which is not the reader's tier 0)
+>>>
+form: sub 56
+@@end
+
+@@ object A | The object: the allocator is the host's until an amendment
+where: A.2, the lead-in to the allocator
+reason: The frozen contract cut the mixed-tier allocator from the kernel and names the host as its place until an amendment brings it back as `rd_scene`.
+source: `engine/kernel/SPEC_READER.md` section 10, the table of cuts, first row
+form: sub 58
+<<<
+is the list of marks the kernel writes from the view at tiers `j` to `T` (`T` the highest tier the box holds), by this allocator (the kernel's `rd_marks`, A.4):
+===
+is the list of marks written from the view at tiers `j` to `T` (`T` the highest tier the box holds, header word 4 less one), by this allocator. The frozen contract cut the mixed-tier allocator from the kernel ("it is the pages' own law, and it has not been run in WebAssembly", `engine/kernel/SPEC_READER.md` section 10, the table of cuts); until the amendment that brings it back as `rd_scene`, the host's `allocate()` runs it over the kernel's view records and writes each record into the kernel's mark buffer through the family's `rs_put52` (A.4, K6; C.3):
+>>>
+@@end
+
+@@ law A | The law: the free walk's, with the place where the reader began
+where: A.2, the sentence that states the gap law
+reason: The frozen contract states the free walk's law by the place where the reader began: third order begun at a face, second order begun between faces (G-RD5, which syncs at all fifteen places). Looked at between its own frame ends, a tier's walk is first order from the view. The limit is RIPPLES-1's, for any massless walk, and it is stated as such, not as the walk's (check F6).
+source: `engine/kernel/SPEC_READER.md` 4.4, section 8 (G-RD5), section 10, "It states", item 3; `conformance/unify/reader_explore/tier-reader/REPORT.md:7, 14`; `conformance/omega/RIPPLES1_STAKE.md:275-276`; check F6
+form: sub 85
+<<<
+So the law the page states is: **a tier's own walk agrees with its view at the ends of the tier's own frames, to the third power of the wave number, and exactly along a direction of the grid; between frame ends the view is still exact as a view, and the tier's own walk does not describe it.**
+===
+So the law the page states is the free walk's (theta 0: "the encounter is the identity", `conformance/unify/reader_explore/tier-reader/REPORT.md:7`), in two parts. **Where the reader began.** A tier's readers begin at `rd_sync` ("The readers begin ... A reader's phase is tier 0's `hop` at the call", `engine/kernel/SPEC_READER.md` 4.4). **Begun at a face of the beat (place 0, 5 or 10), a tier's own walk agrees with its view at the end of its own frame to the third power of the wave number, and exactly along a direction of the grid; begun between faces, to the second power** (`SPEC_READER.md` section 10, "It states", item 3; gate G-RD5; regime: side 18 to 6, plane waves, `r` from `0.0125` to `0.4` radians a site). G-RD5's pins at `r = 0.0125`: `d / r^3` begun at place 0 is `0.0000` along `(1,0,0)`, `27.1913` along `(1,1,0)`, `31.2935` along `(1,1,1)`, `23.7702` along `(2,1,-1)` and `30.9561` along `(0.36, 0.48, 0.8)`; along `(0.36, 0.48, 0.8)`, `d / r^2` begun at places 1 to 14 is `3.7683`, `5.8666`, `5.6707`, `4.3053`, `0.3873`, `5.3620`, `4.3558`, `3.7106`, `4.7467`, `0.3858`, `5.6817`, `4.7814`, `5.3219`, `5.8464`, and the two small values at the faces 5 and 10 are `d / r^3` of `30.98` and `30.86`. Its order note, log2 of `d(2r) / d(r)` at `r = 0.0125` and `0.00625`: begun at place 0, `2.998` and `3.000`; at 5, `3.000` and `3.000`; at 10, `2.994` and `2.998`; at 1, `1.903` and `1.951`; at 2, `2.030` and `2.014`; at 7, `2.105` and `2.055`. **Where the reader looks.** Between the ends of its own frames the view is still exact as a view, and the tier's own walk does not describe it: first order, `0.72 r` to `1.31 r` (`REPORT.md:14`), and the table above shows `0.36 r` to `1.8227 r`. **In the limit, for any massless walk,** equal price per tier is forced: "`eps_j -> eps_infinity + O(3^-j)` for any massless walk" (`conformance/omega/RIPPLES1_STAKE.md:275-276`). The page states this law for the free walk and no law for the walk with its encounter (below).
+>>>
+@@end
+
+@@ enc A | The encounter's numbers, with the contract's words
+where: A.2, the paragraph on the gap with the read or an encounter on
+reason: The frozen contract lists the encounter's tier map among what it does not state, with the mix-0 numbers beside the two the paragraph gives.
+source: `engine/kernel/SPEC_READER.md` section 10, "It does not state", item 2; `conformance/unify/reader_explore/tier-reader/REPORT.md:16`
+form: sub 87
+<<<
+(`0.2207` at the same angle, `1.203e-2` with the angle tripled at mix `0.25`)
+===
+(`0.2207` at the same angle, `1.203e-2` with the angle tripled at mix `0.25`; at mix 0 tripled, `8.167e-16` on the uniform state and a first-order price off the y axis, `d / r` `1.0906` along `(0.36, 0.48, 0.8)` and `0.2957` along x at `r = 0.0125`; the frozen contract states none of it as a law: "what law a coarse tier's pulse obeys is campaign work, not this contract", `engine/kernel/SPEC_READER.md` section 10, "It does not state", item 2)
+>>>
+@@end
+
+@@ same A | What stays the same, with the begin place
+where: A.2, "What stays the same"
+reason: `rd_sync` moves no byte of tier 0's field.
+source: `engine/kernel/SPEC_READER.md` 4.4
+form: sub 89
+<<<
+`(j, p, cap, eps, px)`
+===
+`(j, p0, p, cap, eps, px)`
+>>>
+@@end
+
+@@ r3 A | R3's lifts: the kernel half is in the contract; the mesh's rule is its ground
+where: A.3, the row of R3, its last cell
+reason: Side 54 with four tiers is in the frozen contract and gated. What is owed is the gap law over three maps. The refusal rests on the mesh's rule that a certificate does not cross a re-root.
+source: `engine/kernel/SPEC_READER.md` 3.3, G-RD3, G-RD11; `engine/MESH_DESIGN.md:61-67`; `tiers-and-water.md` section 8, item 7
+form: sub 99
+<<<
+| a box of side 54 with four tiers, and the stacked gap law over three maps (run owed, F.3 O5) |
+===
+| the stacked gap law over three maps (run owed, F.3 O5); the kernel half, side 54 with four tiers, is in the frozen contract (`rd_init` 3.3, run by G-RD3 and G-RD11). The ground of the refusal: "a certificate earned on one side of a re-root states nothing on the other" (`engine/MESH_DESIGN.md:61-63`) |
+>>>
+@@end
+
+@@ r5 A | R5's lifts, with the measured reason
+where: A.3, the row of R5, its last cell
+reason: The encounter's tier map is measured open; the numbers stand beside the refusal.
+source: `conformance/unify/reader_explore/tier-reader/REPORT.md:16`; `engine/kernel/SPEC_READER.md` section 10, "It does not state", item 2; `tiers-and-water.md` section 8, item 5
+form: sub 101
+<<<
+| the read under the tier map (run owed, F.3 O1) |
+===
+| the read under the tier map (run owed, F.3 O1). The measured reason for the encounter: one fine beat under the tier map leaves `0.2207` with the coarse pulse at the same angle and `1.203e-2` with it tripled at mix `0.25` (`conformance/unify/reader_explore/tier-reader/REPORT.md:16`; `engine/kernel/SPEC_READER.md` section 10, "It does not state", item 2) |
+>>>
+@@end
+
+@@ r7 A | R7 fires at boot, on the one ABI
+where: A.3, the row of R7
+reason: Every station calls names of one `ABI`, which the kit checks whole at boot (the water cube's `missingExport`). A kernel that lacks one name runs nothing. The census of the tier is its gate G-RD0.
+source: `docs/water-cube/cube.mjs:185-192, 217-218`; `engine/kernel/SPEC_READER.md` section 7, G-RD0
+form: old 103
+---new
+| R7 `no-export` | at boot: the pinned kernel lacks a name of the kit's `ABI`, or a name there takes another count of arguments (C.3). Every station calls the one `ABI`, so R7 stops the page, not one station | "The kernel on this page does not have {name}. Nothing is run." | the kernel tier's census, G-RD0: 59 exports in the order of `engine/kernel/SPEC_READER.md` section 7 |
+@@end
+
+@@ r9 A | R9's lifts: the one pin
+where: A.3, the row of R9, its last cell
+reason: The kit holds one pin for both pages (D.1).
+source: change {{d1}}; `engine/kernel/SPEC_READER.md` G-RD0
+form: sub 105
+<<<
+| the served copy made equal to `engine/kernel/kernel_reader_simd.wasm` (G-W0) |
+===
+| the served copy and the kit's one pin made equal (G-W0); when the tier ships, both are `engine/kernel/kernel_reader_simd.wasm`'s |
+>>>
+@@end
+
+@@ rnames A | The cube host's refusal names
+where: A.3, the paragraph under the table
+reason: The kit's `Refusal` is the water cube host's, with its three names.
+source: `docs/water-cube/cube.mjs:179-181`
+form: sub 110
+<<<
+because what stays on the page differs (there a table of water's rows, here the paper's record and the reads).
+===
+because what stays on the page differs (there a table of water's rows, here the paper's record and the reads). The kit's `Refusal` carries the cube host's three names, 'digest', 'simd' and 'export' (`docs/water-cube/cube.mjs:179-181`), which this page shows as R9, R10 and R7.
+>>>
+@@end
+
+@@ gaprow A | The gap's row names the place where the readers began
+where: A.2, the table of the price's three numbers, the row of the gap
+reason: The frozen contract's law has the order at the tier's frame ends depend on the place where the readers began: third begun at a face, second begun between faces. The row said third order at every frame end.
+source: `engine/kernel/SPEC_READER.md` section 10, "It states", item 3; G-RD5
+form: sub 73
+<<<
+At the tier's own frame ends it is third order in the wave number; at every other place it is first order (numbers below).
+===
+At the tier's own frame ends it is third order in the wave number when the readers began at a face (places 0, 5, 10) and second order when they began between faces; at every other place it is first order (numbers below).
+>>>
+@@end

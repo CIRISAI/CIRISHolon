@@ -1,4 +1,4 @@
-# GW-INFER-1 stake: the kernel's GoldWorm lane beside other ways of running the same function, on weights it was never pinned on, in Node and in a browser page
+# GW-INFER-1 stake: the kernel's GoldWorm lane beside other ways of running the same function, on weights it was never pinned on, in Node and in a browser page. FROZEN 2026-12-21 under the research lead's standing approval (the text is draft 5)
 
 DRAFT 5, not frozen. Written 2026-12-21 on branch `forward/gw-infer1` (worktree from `main` at `b0759443`), as step 3
 (Stake) and step 4 (Mend) of a forward study run by `PROCESS.md`. Draft history, by commit: draft 1 is
@@ -63,7 +63,7 @@ browser option we can use. Use the study repo approach enhanced with the holon r
 task: none on GANTT.md (no row holds lane GW; the nearest is F8, "Prove implementation equivalence", as background or limit only; open for the research lead)
 experiment: kernel.gw.infer1
 registration: GW-INFER-1
-status: DRAFT 5, not frozen
+status: FROZEN 2026-12-21 under the research lead's standing approval of 2026-12-19 ("You have the approval to autonomously freeze and run the program from here"); the text is draft 5 (8f12a942c372ff11fdc86d20889eac0b64f39494), read "freeze" by both independent readers of mend 4 (`conformance/omega/gw_infer1_prefreeze/READ_OF_MEND_4_A.md`, model family sonnet, and `READ_OF_MEND_4_B.md`, model family opus; commit 5e879f3f82f9030e9a01b7e34f0e8900b5d64de3); the audit admits it and the pre-review check passes; unreviewed by a person; no rule, answer, bar, region, plant or gate changed at the freeze
 kind: ENGINE (equality of outputs in bits within one class of arithmetic; time and size reported beside other engines; no quality)
 kernel tier: lane GW, hand-written WebAssembly: engine/kernel/gw.wasm (sha256 319939cf...a9c6) and engine/kernel/kernel.wasm (sha256 ce5ead1d...57d8); no device tier
 regime: one cloud container, a virtual machine (x86-64, Xeon 2.10 GHz, 4 processor threads each listing only itself as a sibling, no cpufreq, nonzero steal; 15 GiB, no GPU), Node v22.23.5, headless Chromium 158.0.8127.88 through Playwright 1.63.0, rustc 1.95.0, wasm-tools 1.263.0, wasm-bindgen 0.2.105 and wasm-opt version 132 (npm binaryen 132.0.0) for the RT arm's build, every page cross-origin isolated, one thread per arm, timed processes on processors 2 and 3, server and driver on 0 and 1, wall time by performance.now() on both hosts, every byte run named by sha256; the clock's frequency cannot be read in this guest
@@ -118,7 +118,7 @@ second instrument: B-JS and the blind author's generator and comparer, written i
 sealed until the research lead rules (section 7, "The seal"): every time of rule 4's cells and of rule 7's KS and R-W cells in any form (raw timing lines, warm-up and hour-bound prints, both comparers' group outputs, medians, ratios, signs); they are written only under a folder sealed/ in the run's scratch, packed by one command that prints only the pack's sha256 and byte count, the pack kept in the bank ref refs/bank/<date>/kernel.gw.infer1/seal-s<n> and its sha256 committed; rule 4's and rule 7's answers are computed by a separate scoring command that the run does not call, run on the research lead's word; until then the results give each of those two rules that was read the one line "read and sealed" with the packs' sha256 (rule 7 also prints its ORT and RT cells whole; groups KS's and COLD's M, L, exp(L) and bound stay in the seal). "read and sealed" is a status of the read, not an answer: exactly one listed answer follows from score_sealed.mjs. A rule 4 or rule 7 whose NOT-READ condition holds without any sealed time (a red gate, a failed precondition, no cell read) prints that NOT-READ at once with its reason
 rerun: bash engine/kernel/gw_infer1/run.sh --session <1|2|3> --out conformance/omega/gw_infer1_runs/s<n> (written after the freeze, before any read; it runs the gates first and stops on a red gate)
 cost: estimated by arithmetic in section 10, nothing timed for it: builds and first gate runs about 1 h; each session about 3.5 to 4.2 h in twelve parts, none over one hour; session 3 adds B-JS's 189 runs (unseen, 8 to 117 min by arithmetic with its code hashing carried, split by cores into three parts of at most about 40 min); in all about 11.5 to 15.5 h. A part whose recomputed estimate passes one hour stops before its read (section 7)
-frozen at: at freeze
+frozen at: 2026-12-21, by the commit that carries this line (its parent is dca9d66bfcdc7b35788c896c5e89a7e3f148e1a5); the text frozen is draft 5's (8f12a942c372ff11fdc86d20889eac0b64f39494) and the sheet's sha256 is d9a81a94949353bf08878d42426240d43901ba3c8a2ab7a56be854dd4d99e2bb
 ```
 
 ## 1. The question, and its edges

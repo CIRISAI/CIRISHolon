@@ -1,0 +1,28 @@
+{"name":"collective N=3 L=6 beats=2 rank=2","error":1.1368683772161603e-13,"dim":2970,"mass":[0.9897980061078617,0.006821680310394072,0.0033803135817434293],"record":{"error":1.1368683772161603e-13,"dim":2970,"mass0":0.9897266267489815}}
+{"name":"pairReturn N=3 L=12 depth=1","delta":0.000002141122735110912,"dim":2600,"MiB":3.25,"norms":[0.12998738111876146,0.24104390703632605],"maxBound":0.03586125324480974,"record":{"delta":0.0000032025316158978967,"dim":2600,"MiB":3.25,"norm0":0.12998738111876146}}
+{"name":"transverseReturn N=2 L=6","second":[-1.000545897450454,0.0014144247353213945],"tangentNorm2":1.0005458974504624,"normHessian":1.687538997430238e-14,"record":1.0008368192282722,"diff":-0.0002909217778097606,"ms":57.256308999999874}
+{"name":"transverseReturn N=2 L=12","second":[-13.92759709062404,0.0003573203420217351],"tangentNorm2":13.927597090624312,"normHessian":5.435651928564766e-13,"record":13.927636838109775,"diff":-0.00003974748546298201,"ms":430.161971}
+{"name":"transverseReturn N=2 L=18","second":[-23.80787745769888,0.00007166375185275987],"tangentNorm2":23.807877457696613,"normHessian":-4.533262654149439e-12,"record":23.80793370774066,"diff":-0.00005625004404663514,"ms":1271.4027699999997}
+{"name":"transverseReturn N=2 L=24","second":[-28.580100475257158,0.00002071601984907797],"tangentNorm2":28.58010047525829,"normHessian":2.2666313270747196e-12,"record":28.58014124283725,"diff":-0.00004076757895887795,"ms":3347.0226209999996}
+{"name":"addedReturn/transverseReturn vs channels, N=2 L=4 beats=2","linkError":3.4659775050016606e-15,"additionError":2.853273173286652e-14,"addedReturn":[-0.4449831477535539,0.0130842981254624],"record":{"linkError":9.783840404509192e-16,"additionError":2.731148640577885e-14}}
+{"name":"cluster L=6 N=3 order=3","ok":true,"tail":0,"maxBound":2.842170943040401e-14,"estimate":[-0.0015427539282313947,0.0016061036494779987,0.9996750561779021,0.032195831390372034,11.994016560974517,-0.019110886203182454,0.0707815807953815,-0.234118212030791,-143.92407149935772],"record":{"z":0.9996334997395512,"d1":11.992524510463012,"d2":-143.89904851662976}}
+{"name":"addition N=2 L=4 k=0 beats=2","series":[[0.9994058357484141,0.0027174994986084696],[0.9976368578052882,0.005370021961710943]],"record":[[0.9994601014048744,0.0027178032107502375],[0.9978508830675852,0.005384800258866374]]}
+{"name":"current N=2 L=4 axis=0 transverse=1","first":[-3.3409605241846094e-16,-5.545948222147531e-19],"second":[-3.990563162667959,0.0015915138140869447],"tangentNorm2":3.990563162667987,"normHessian":5.595524044110789e-14,"survival":0.9994130590436244,"record":3.9973086987878768,"diff":-0.006745536119889817}
+{"name":"current N=2 L=4 axis=1 transverse=2","first":[-3.1010934990164003e-18,-2.742375045854204e-18],"second":[-4.0184779069931285,-0.000043555777247682406],"tangentNorm2":4.018477906993134,"normHessian":1.0658141036401503e-14,"survival":0.9994130590436244,"record":4.014111093577957,"diff":0.004366813415177084}
+{"name":"current N=2 L=4 axis=2 transverse=0","first":[1.9100592960584473e-19,-2.891080150074169e-16],"second":[-4.000475499744609,0.00005396714570327193],"tangentNorm2":4.000475499744605,"normHessian":-8.881784197001252e-15,"survival":0.9994130590436244,"record":4.00015553072989,"diff":0.0003199690147148715}
+{"name":"boxes 1/72","L":6,"N":3,"rank":0,"side":6,"sampled":3,"maxDim":6,"maxMiB":0.0625,"tail":0,"maxBound":2.951470512479803,"ok":false,"z":null}
+{"name":"boxes 1/72","L":12,"N":24,"rank":0,"side":12,"sampled":20,"maxDim":40,"maxMiB":0.0625,"tail":1.0503411833860653e-15,"maxBound":6.855286479841282,"ok":false,"z":null}
+{"name":"boxes 1/72","L":18,"N":81,"rank":0,"side":14,"sampled":20,"maxDim":40,"maxMiB":0.0625,"tail":2.771513828634024e-8,"maxBound":8.14036670921332,"ok":false,"z":null}
+{"name":"boxes 1/72","L":24,"N":192,"rank":0,"side":14,"sampled":20,"maxDim":40,"maxMiB":0.0625,"tail":8.198462870880995e-8,"maxBound":8.230045753660253,"ok":false,"z":null}
+{"name":"boxes batch","rank":0,"ms":82.83716400000048}
+{"name":"boxes 1/72","L":6,"N":3,"rank":1,"side":6,"sampled":3,"maxDim":214,"maxMiB":0.3125,"tail":0,"maxBound":0.06470634126914973,"ok":false,"z":null}
+{"name":"boxes 1/72","L":12,"N":24,"rank":1,"side":12,"sampled":20,"maxDim":16380,"maxMiB":28.4375,"tail":1.0503411833860653e-15,"maxBound":1.108605421478679,"ok":false,"z":null}
+{"name":"boxes 1/72","L":18,"N":81,"rank":1,"side":14,"sampled":20,"maxDim":26032,"maxMiB":45.125,"tail":2.771513828634024e-8,"maxBound":1.786174651434693,"ok":false,"z":null}
+{"name":"boxes 1/72","L":24,"N":192,"rank":1,"side":14,"sampled":20,"maxDim":26032,"maxMiB":45.125,"tail":8.198462870880995e-8,"maxBound":1.8334678318398896,"ok":false,"z":null}
+{"name":"boxes batch","rank":1,"ms":12545.333097}
+{"name":"boxes 1/72","L":6,"N":3,"depth":1,"side":6,"sampled":3,"maxDim":318,"maxMiB":0.4375,"tail":0,"maxBound":0.03242222810091557,"ok":false,"z":null}
+{"name":"boxes 1/72","L":12,"N":24,"depth":1,"side":12,"sampled":20,"maxDim":32112,"maxMiB":32.6875,"tail":1.0503411833860653e-15,"maxBound":0.11093807338102779,"ok":false,"z":null}
+{"name":"boxes 1/72","L":18,"N":81,"depth":1,"side":14,"sampled":20,"maxDim":50656,"maxMiB":51.6875,"tail":2.771513828634024e-8,"maxBound":0.12018261014428547,"ok":false,"z":null}
+{"name":"boxes 1/72","L":24,"N":192,"depth":1,"side":14,"sampled":20,"maxDim":50656,"maxMiB":51.6875,"tail":8.198462870880995e-8,"maxBound":0.1229974836497222,"ok":false,"z":null}
+{"name":"boxes batch","depth":1,"ms":34617.762198}
+{"name":"done","totalMs":55788.285964999995}

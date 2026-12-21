@@ -1,0 +1,20 @@
+{"L":18,"N":2,"side":12,"error":0.000014352278496249093,"plant":0.08162194022828642}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(error<1e-10 && plant>1e-10)
+
+    at file:///home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel/conformance/unify/rca_gauge_cone1/causal.mjs:17:3
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

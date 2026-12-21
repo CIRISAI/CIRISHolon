@@ -1,0 +1,513 @@
+$ RUSTC_WRAPPER= CARGO_TARGET_DIR=$CARGO_TARGET_DIR CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0 nice -n 19 cargo test -p holon-kernel-ref --test kernel5_ref -- --nocapture --test-threads=1
+# from engine/, 2026-12-21T19:57:50Z, exit 101, 444 s wall
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel/engine/vendor/trace_engine/Cargo.toml
+workspace: /home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel/engine/Cargo.toml
+warning: unused variable: `r`
+   --> crates/holon-closure/src/drift2/line.rs:324:30
+    |
+324 |     pub fn build(kind: Kind, r: usize, n: usize, x0: usize, x1: usize, w: usize, hermitian: bool) -> Mask {
+    |                              ^ help: if this is intentional, prefix it with an underscore: `_r`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `ph` is never read
+   --> crates/holon-closure/src/drift2/line.rs:416:5
+    |
+397 | pub struct Line {
+    |            ---- field in this struct
+...
+416 |     ph: Vec<C>,
+    |     ^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `holon-closure` (lib) generated 2 warnings (run `cargo fix --lib -p holon-closure` to apply 1 suggestion)
+warning: unused variable: `d`
+   --> crates/holon/src/cyclo.rs:180:13
+    |
+180 |         let d = self.c.len();
+    |             ^ help: if this is intentional, prefix it with an underscore: `_d`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `holon` (lib) generated 1 warning (run `cargo fix --lib -p holon` to apply 1 suggestion)
+warning: value assigned to `last_delta` is never read
+   --> crates/holon-chem/src/density_embed.rs:254:26
+    |
+254 |     let mut last_delta = f64::INFINITY;
+    |                          ^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `theta` is never read
+   --> crates/holon-chem/src/heitler_london.rs:695:10
+    |
+695 |     let (mut theta, mut x, mut res) = (0.0f64, vec![0.0f64; n], f64::INFINITY);
+    |          ^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `x` is never read
+   --> crates/holon-chem/src/heitler_london.rs:695:21
+    |
+695 |     let (mut theta, mut x, mut res) = (0.0f64, vec![0.0f64; n], f64::INFINITY);
+    |                     ^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `res` is never read
+   --> crates/holon-chem/src/heitler_london.rs:695:28
+    |
+695 |     let (mut theta, mut x, mut res) = (0.0f64, vec![0.0f64; n], f64::INFINITY);
+    |                            ^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `last_delta` is never read
+  --> crates/holon-chem/src/seam.rs:55:26
+   |
+55 |     let mut last_delta = f64::INFINITY;
+   |                          ^^^^^^^^^^^^^
+   |
+   = help: maybe it is overwritten before being read?
+
+warning: value assigned to `monomers` is never read
+  --> crates/holon-chem/src/seam.rs:56:24
+   |
+56 |     let mut monomers = Vec::new();
+   |                        ^^^^^^^^^^
+   |
+   = help: maybe it is overwritten before being read?
+
+warning: variable `cA` should have a snake case name
+   --> crates/holon-chem/src/heitler_london.rs:853:13
+    |
+853 |         let cA = st.sa.sol.vector[ja * spa.strides[0] + ka * spa.strides[1]];
+    |             ^^ help: convert the identifier to snake case: `c_a`
+    |
+    = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: variable `cB` should have a snake case name
+   --> crates/holon-chem/src/heitler_london.rs:854:13
+    |
+854 |         let cB = st.sb.sol.vector[jb * spb.strides[0] + kb * spb.strides[1]];
+    |             ^^ help: convert the identifier to snake case: `c_b`
+
+warning: function pointer comparisons do not produce meaningful results since their addresses are not guaranteed to be unique
+   --> crates/holon-chem/src/tower.rs:357:5
+    |
+355 | #[derive(Clone, Debug, PartialEq)]
+    |                        --------- in this derive macro expansion
+356 | pub struct ClassicalPotentialOp {
+357 |     pub pair_energy_fn: Option<fn(r: f64) -> f64>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: the address of the same function can vary between different codegen units
+    = note: furthermore, different functions could have the same address after being merged together
+    = note: for more information visit <https://doc.rust-lang.org/nightly/core/ptr/fn.fn_addr_eq.html>
+    = note: `#[warn(unpredictable_function_pointer_comparisons)]` on by default
+
+warning: function pointer comparisons do not produce meaningful results since their addresses are not guaranteed to be unique
+   --> crates/holon-chem/src/tower.rs:480:5
+    |
+478 | #[derive(Clone, Debug, PartialEq)]
+    |                        --------- in this derive macro expansion
+479 | pub struct RingPolymerOp {
+480 |     pub pair_energy_fn: Option<fn(r: f64) -> f64>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: the address of the same function can vary between different codegen units
+    = note: furthermore, different functions could have the same address after being merged together
+    = note: for more information visit <https://doc.rust-lang.org/nightly/core/ptr/fn.fn_addr_eq.html>
+
+   Compiling holon-ts-closure-frozen v0.1.0 (/home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel/engine/kernel/frozen/two_sector1/closure)
+warning: `holon-chem` (lib) generated 10 warnings
+warning: constant `R_GAS_SI` is never used
+  --> crates/holon-render/src/km_world.rs:48:7
+   |
+48 | const R_GAS_SI: f64 = 8.314_462_618; // J / (mol * K)
+   |       ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `P_ATM_PA` is never used
+  --> crates/holon-render/src/km_world.rs:49:7
+   |
+49 | const P_ATM_PA: f64 = 101_325.0; // Pa / atm
+   |       ^^^^^^^^
+
+   Compiling holon-gauge4 v0.1.0 (/home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel/engine/crates/holon-gauge4)
+   Compiling trace_engine v0.0.1 (/home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel/engine/vendor/trace_engine)
+warning: `holon-render` (lib) generated 2 warnings
+   Compiling holon-draw-atoms v0.1.0 (/home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel/engine/crates/holon-draw-atoms)
+   Compiling holon-unify v0.1.0 (/home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel/engine/crates/holon-unify)
+   Compiling holon-ts-baryo-frozen v0.1.0 (/home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel/engine/kernel/frozen/two_sector1/baryo)
+   Compiling holon-draw-ladder v0.1.0 (/home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel/engine/crates/holon-draw-ladder)
+   Compiling holon-walkw-frozen v0.1.0 (/home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel/engine/kernel/frozen/baryo_walk1)
+   Compiling holon-ts-spans-frozen v0.1.0 (/home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel/engine/kernel/frozen/two_sector1/spans)
+warning: unused import: `holon_baryo::walk::*`
+ --> kernel/frozen/two_sector1/spans/src/x_dilated.rs:2:5
+  |
+2 | use holon_baryo::walk::*;
+  |     ^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `holon_baryo::walk::*`
+ --> kernel/frozen/two_sector1/spans/src/x_sixteen.rs:2:5
+  |
+2 | use holon_baryo::walk::*;
+  |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `holon_baryo::walk::*`
+ --> kernel/frozen/two_sector1/spans/src/x_words.rs:2:5
+  |
+2 | use holon_baryo::walk::*;
+  |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: `holon-ts-spans-frozen` (lib) generated 3 warnings (run `cargo fix --lib -p holon-ts-spans-frozen` to apply 3 suggestions)
+   Compiling holon-drift1-frozen v0.1.0 (/home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel/engine/kernel/frozen/drift1)
+warning: unused import: `L`
+  --> crates/holon-draw-ladder/src/scenes/frame/grid.rs:48:38
+   |
+48 | use holon_closure::walk3::{Walk3, C, L, N};
+   |                                      ^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `pl`
+   --> crates/holon-unify/src/lorentz.rs:962:9
+    |
+962 |     let pl = add3(p, l);
+    |         ^^ help: if this is intentional, prefix it with an underscore: `_pl`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling holon-qasm v0.1.0 (/home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel/engine/crates/holon-qasm)
+warning: variable does not need to be mutable
+   --> crates/holon-unify/src/masses.rs:181:9
+    |
+181 |     let mut seg = |a: &mut f64, lm: &mut f64, from: f64, to: f64, nf: f64| {
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unreachable pattern
+   --> crates/holon-unify/src/boundary.rs:484:13
+    |
+484 |             Err(e) => Err(e),
+    |             ^^^^^^ no value can reach this
+    |
+note: multiple earlier patterns match some of the same values
+   --> crates/holon-unify/src/boundary.rs:484:13
+    |
+480 |             Err(Refuse::OutOfRange(_)) => Ok(1.0),
+    |             -------------------------- matches some of the same values
+...
+483 |             Err(Refuse::NotFinite(_)) => Ok(1.0),
+    |             ------------------------- matches some of the same values
+484 |             Err(e) => Err(e),
+    |             ^^^^^^ collectively making this unreachable
+    = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling holon-moving-read1-frozen v0.1.0 (/home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel/engine/kernel/frozen/moving_read1)
+warning: variable does not need to be mutable
+   --> crates/holon-draw-ladder/src/scenes/horizon.rs:518:13
+    |
+518 |         let mut say = |o: &mut Overlay, text: &str, x: f32, y: f32, align: i8, style: u8, colour: [u8; 4]| {
+    |             ----^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> crates/holon-draw-ladder/src/lib.rs:363:13
+    |
+363 |         let mut try_at = |k: i32, l: &Label, text: &mut dyn holon_draw::ui::Text| {
+    |             ----^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: function `eq_to_ecl` is never used
+   --> crates/holon-draw-ladder/src/scenes/cosmos.rs:452:4
+    |
+452 | fn eq_to_ecl(ra: f64, dec: f64) -> V3 {
+    |    ^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `smoothstep` is never used
+   --> crates/holon-draw-ladder/src/scenes/frame/beat.rs:571:15
+    |
+571 | pub(super) fn smoothstep(t: f32) -> f32 {
+    |               ^^^^^^^^^^
+
+warning: constant `GAP_MARK_CAP` is never used
+  --> crates/holon-draw-ladder/src/scenes/frame/grid.rs:79:7
+   |
+79 | const GAP_MARK_CAP: usize = 3600;
+   |       ^^^^^^^^^^^^
+
+warning: function `push_ring_k` is never used
+   --> crates/holon-draw-ladder/src/scenes/frame/grid.rs:568:4
+    |
+568 | fn push_ring_k(out: &mut Vec<Instance>, center: [f32; 3], radius: f32, width: f32, rgba: [u8; 4], segs: usize) {
+    |    ^^^^^^^^^^^
+
+warning: method `since_check` is never used
+   --> crates/holon-draw-ladder/src/scenes/frame/mesh.rs:309:8
+    |
+225 | impl Mesh {
+    | --------- method in this implementation
+...
+309 |     fn since_check(&self) -> Option<f64> {
+    |        ^^^^^^^^^^^
+
+warning: method `met` is never used
+   --> crates/holon-draw-ladder/src/scenes/frame/meet.rs:106:8
+    |
+ 82 | impl Meet {
+    | --------- method in this implementation
+...
+106 |     fn met(&self) -> bool {
+    |        ^^^
+
+warning: constant `E_SEA` is never used
+  --> crates/holon-draw-ladder/src/scenes/micro/hadron.rs:47:11
+   |
+47 | pub const E_SEA: f64 = -24.539_116_685_962_6;
+   |           ^^^^^
+
+warning: constant `E_BARYON` is never used
+  --> crates/holon-draw-ladder/src/scenes/micro/hadron.rs:48:11
+   |
+48 | pub const E_BARYON: f64 = -17.584_776_187_572_345;
+   |           ^^^^^^^^
+
+warning: constant `BARYON_MASS` is never used
+  --> crates/holon-draw-ladder/src/scenes/micro/hadron.rs:49:11
+   |
+49 | pub const BARYON_MASS: f64 = 1.738_585_124_597_563_9;
+   |           ^^^^^^^^^^^
+
+warning: constant `SEA_LINKS` is never used
+  --> crates/holon-draw-ladder/src/scenes/micro/hadron.rs:51:11
+   |
+51 | pub const SEA_LINKS: [f64; 3] = [0.940_297_219, 0.313_827_909, 0.940_297_219];
+   |           ^^^^^^^^^
+
+warning: constant `BARYON_LINKS` is never used
+  --> crates/holon-draw-ladder/src/scenes/micro/hadron.rs:52:11
+   |
+52 | pub const BARYON_LINKS: [f64; 3] = [0.401_744_135, 0.913_737_198, 0.401_744_135];
+   |           ^^^^^^^^^^^^
+
+warning: constant `FIRST_GAP` is never used
+  --> crates/holon-draw-ladder/src/scenes/micro/hadron.rs:55:11
+   |
+55 | pub const FIRST_GAP: f64 = 3.480_168;
+   |           ^^^^^^^^^
+
+warning: constant `OH` is never used
+  --> crates/holon-draw-ladder/src/scenes/micro/water.rs:11:11
+   |
+11 | pub const OH: f32 = 0.9572;
+   |           ^^
+
+warning: constant `HOH_DEG` is never used
+  --> crates/holon-draw-ladder/src/scenes/micro/water.rs:12:11
+   |
+12 | pub const HOH_DEG: f32 = 104.52;
+   |           ^^^^^^^
+
+warning: constant `DENSITY` is never used
+  --> crates/holon-draw-ladder/src/scenes/micro/water.rs:14:11
+   |
+14 | pub const DENSITY: f64 = 0.0334;
+   |           ^^^^^^^
+
+warning: `holon-draw-ladder` (lib) generated 18 warnings (run `cargo fix --lib -p holon-draw-ladder` to apply 3 suggestions)
+   Compiling holon-kernel-ref v0.1.0 (/home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel/engine/crates/holon-kernel-ref)
+warning: unnecessary parentheses around assigned value
+   --> crates/holon-kernel-ref/src/loop1.rs:457:17
+    |
+457 |         let q = ((((sa[0] + sa[1]) + sa[2]) - (((sa[0] * sa[1]) + (sa[0] * sa[2])) + (sa[1] * sa[2]))) + ((sa[0] * sa[1]) * sa[2]));
+    |                 ^                                                                                                                 ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+457 -         let q = ((((sa[0] + sa[1]) + sa[2]) - (((sa[0] * sa[1]) + (sa[0] * sa[2])) + (sa[1] * sa[2]))) + ((sa[0] * sa[1]) * sa[2]));
+457 +         let q = (((sa[0] + sa[1]) + sa[2]) - (((sa[0] * sa[1]) + (sa[0] * sa[2])) + (sa[1] * sa[2]))) + ((sa[0] * sa[1]) * sa[2]);
+    |
+
+warning: unnecessary parentheses around assigned value
+   --> crates/holon-kernel-ref/src/loop1.rs:581:29
+    |
+581 |                     let w = (((((k.gw[i] * k.gw[j]) * k.gw[kk]) * h[0]) * h[1]) * h[2]);
+    |                             ^                                                         ^
+    |
+help: remove these parentheses
+    |
+581 -                     let w = (((((k.gw[i] * k.gw[j]) * k.gw[kk]) * h[0]) * h[1]) * h[2]);
+581 +                     let w = ((((k.gw[i] * k.gw[j]) * k.gw[kk]) * h[0]) * h[1]) * h[2];
+    |
+
+warning: unused import: `beat_from_n`
+ --> crates/holon-kernel-ref/src/walkr/record.rs:5:13
+  |
+5 | use super::{beat_from_n, block_vec, clear_refused, take_refused, Block, Channel, Mode, C};
+  |             ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `holon-unify` (lib) generated 3 warnings (run `cargo fix --lib -p holon-unify` to apply 2 suggestions)
+warning: unused import: `WordsEngine`
+ --> crates/holon-kernel-ref/src/words_pins_a2.rs:9:74
+  |
+9 | use crate::words_pins::{flav_bytes, fnv, hd, hx, rent_bytes, state_json, WordsEngine, FNV0};
+  |                                                                          ^^^^^^^^^^^
+
+warning: variable does not need to be mutable
+   --> crates/holon-kernel-ref/src/walkw_scripts.rs:305:9
+    |
+305 |     let mut run = |w: &mut W, c: &mut Vec<Call>, call: Call, cur: &mut [Option<Rc<Table>>; 3], tables: &mut dyn FnMut(&str) -> Rc<T...
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> crates/holon-kernel-ref/src/words_pins_a2.rs:154:13
+    |
+154 | ...   let mut m3 = |nx: &mut dyn FnMut() -> f64| -> M3 { let mut b = [[0.0; 3]; 3]; for r in b.iter_mut() { for x in r.iter_mut() {...
+    |           ----^^
+    |           |
+    |           help: remove this `mut`
+
+warning: fields `invpio2`, `pio2_1`, `pio2_1t`, `s`, and `c` are never read
+  --> crates/holon-kernel-ref/src/loop1.rs:49:5
+   |
+48 | struct K {
+   |        - fields in this struct
+49 |     invpio2: f64,
+   |     ^^^^^^^
+50 |     pio2_1: f64,
+   |     ^^^^^^
+51 |     pio2_1t: f64,
+   |     ^^^^^^^
+52 |     s: [f64; 6],
+   |     ^
+53 |     c: [f64; 6],
+   |     ^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `pu` and `pl` are never read
+   --> crates/holon-kernel-ref/src/ps.rs:119:5
+    |
+116 | pub struct PrepY {
+    |            ----- fields in this struct
+...
+119 |     pu: [M2; 2],
+    |     ^^
+120 |     pl: [M2; 2],
+    |     ^^
+
+warning: `holon-kernel-ref` (lib) generated 8 warnings (run `cargo fix --lib -p holon-kernel-ref` to apply 5 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.19s
+     Running tests/kernel5_ref.rs ($CARGO_TARGET_DIR/debug/deps/kernel5_ref-752acc3060cc5f82)
+
+running 11 tests
+test decimal_tie_check_convicts_ties ... ok
+test every_script_holds_the_specs_assertions ... [debug] the eight scripts and M2 on Mirror: 86.2 s
+[debug]   quench5   SHAKE max 52 sweeps, 0 at 200; round ties 0; ledger peak 0; list rebuilds 426, largest kept move 0.79996 A, misses 0; walls pushed at 7328 of 19001 passes; ekmean sums 19000
+[debug]   slab5(0)  SHAKE max 52 sweeps, 0 at 200; round ties 0; ledger peak 0; list rebuilds 95, largest kept move 0.79962 A, misses 0; walls pushed at 351 of 2501 passes; ekmean sums 2500
+[debug]   slab5(1)  SHAKE max 52 sweeps, 0 at 200; round ties 0; ledger peak 0; list rebuilds 78, largest kept move 0.79980 A, misses 0; walls pushed at 365 of 2001 passes; ekmean sums 2000
+[debug]   rows5     SHAKE max 51 sweeps, 0 at 200; round ties 0; ledger peak 0; list rebuilds 3, largest kept move 0.78380 A, misses 0; walls pushed at 0 of 65 passes; ekmean sums 64
+[debug]   framed5   SHAKE max 51 sweeps, 0 at 200; round ties 0; ledger peak 76; list rebuilds 11, largest kept move 0.79494 A, misses 0; walls pushed at 0 of 258 passes; ekmean sums 256
+[debug]   wall5     SHAKE max 1 sweeps, 0 at 200; round ties 0; ledger peak 0; list rebuilds 1, largest kept move 0.02307 A, misses 0; walls pushed at 9 of 9 passes; ekmean sums 8
+[debug]   wall5b    SHAKE max 1 sweeps, 0 at 200; round ties 0; ledger peak 0; list rebuilds 1, largest kept move 0.01734 A, misses 0; walls pushed at 9 of 9 passes; ekmean sums 8
+[debug]   fence5    SHAKE max 42 sweeps, 0 at 200; round ties 0; ledger peak 4; list rebuilds 1, largest kept move 0.12328 A, misses 0; walls pushed at 0 of 57 passes; ekmean sums 56
+[debug]   M0 (e) on Mirror's slab scripts, passes at which a wall pushed: quench5 7328 of 19001, slab5(0) 351 of 2501, slab5(1) 365 of 2001, rows5 0 of 65, framed5 0 of 258
+[debug]   quench5 end: T 301.4336 K, state 0x83fe3948c3cbfc1b; M2 scenes [(0, 1), (0, 2), (1, 2), (1, 2), (1, 2), (1, 2)], tables [(0, 1), (0, 1), (0, 1)]
+[debug]   slab5(0): wander 5.138637e1, mom peak 1.816e3 against bound 2.316e-5, O-H peak deviation 2.811e-13; slab5(1) ledger 0; rows5 end etest -3550.226581
+[debug]   framed5: ledger 76 rows, transitions 282, refusals 1072, across 29, live 24, maxdeg 66, fine 331443, skip 94265, wander 59.8741
+[debug]   fence5: init refusals [1, 2, 2, 2, 2, 2, 2, 2, 2]; refusals [8, 8, 16, 16, 24, 24] (hand 8, 8, 16, 16, 24, 24); across 1 (1); live 1 (1); transitions 4 (4); fine 48 (48); skip 8 (8)
+[debug]     ledger row t 32 tier 5 dir 1 quantity -1.1417063050265 price 2
+[debug]     ledger row t 33 tier 5 dir 3 quantity -2.4455984369995 price 1
+[debug]     ledger row t 40 tier 5 dir 2 quantity 1.1417063050265 price 2
+[debug]     ledger row t 41 tier 5 dir 3 quantity 2.4170721277440 price 1
+[debug]   wall5: epot0 6.369507529843 (centres of mass z 12.465563, -11.134437; floor -10.815491, ceiling 12.0); after 8 steps oxygen vz -2.037400, 1.395776
+[debug]   wall5b: epot0 4.777130647382 (centres of mass z 12.465563, -11.134437; floor -10.815491, ceiling 12.0); after 8 steps oxygen vz -1.533657, 1.050673
+ok
+test m0_a_the_exporters_statements_reprint_the_record ... ignored
+test m0_c_mirror_equals_watermd_after_every_step ... [debug] the lockstep runs took 175.2 s
+[debug] CONST5 sinh 0x3fe94e3447de6488; this profile 0x3fe94e3447de6488 (equal); correctly rounded 0x3fe94e3447de6488 (0.218 ulp from a midpoint)
+[debug] CONST5 cosh 0x3fe39627438cdd40; this profile 0x3fe39627438cdd40 (equal); correctly rounded 0x3fe39627438cdd40 (0.003 ulp from a midpoint)
+[debug] CONST5 x6   0x3f9577699dd496be; this profile 0x3f9577699dd496bd (DIFFERS); correctly rounded 0x3f9577699dd496be (0.265 ulp from a midpoint); chain 0x3f9577699dd496bd (differs)
+[debug] CONST5 x12  0x3f3cccf07412f390; this profile 0x3f3cccf07412f38e (DIFFERS); correctly rounded 0x3f3cccf07412f390 (0.040 ulp from a midpoint); chain 0x3f3cccf07412f38e (differs)
+[debug] shadow-list limits: (R_MOL + SKIN)^2 powi 0x4056a1860f4e26aa mul 0x4056a1860f4e26aa; (SKIN/2)^2 powi 0x3fe47ae147ae147c mul 0x3fe47ae147ae147c
+[debug] quench: 19000 steps; init equal; steps 18297 of 19000 differ, first at step 18: epot 1.1188474973571678e2 (0x405bf89fbd5b0316) against 1.1188474973571667e2 (0x405bf89fbd5b030e); probe r[0][0] 6.393657830500401e0 (0x4019931b09cf410f) against -1.143838561389867e1 (0xc026e0741445769e); Mirror 3.891 ms/step, WaterMd 2.981 ms/step
+[debug]   M0 (e) on WaterMd: 19001 passes, 63867119 pairs inside R_MOL in all, 0 missing from the list, 7795 passes past a wall (5724 below the floor, 2071 above the ceiling; deepest 0.645293 A, largest wall energy of a pass 9.473092e0 kJ/mol); shadow list equal to pair_list() at 18 of 18 passes compared
+[debug]   first wall push: the pass after step 347: molecule 114's centre of mass at z = -10.816224 against floor -10.815491 and ceiling 12.000000, wall energy 1.072866e-5 kJ/mol
+[debug]   Mirror: SHAKE 2736144 calls, max 52 sweeps, 0 at 200; round ties 0 of 391268592; list rebuilds 426, largest kept move 0.79996 A; ledger peak 0; walls pushed at 7328 passes
+[debug] NVE: 2500 steps; init equal; steps 2361 of 2500 differ, first at step 140: r[327][0] 3.19720153072366e-2 (0x3fa05ea2d0437a51) against 3.197201530723661e-2 (0x3fa05ea2d0437a53); probe r[0][0] 4.830033001450928e0 (0x401351f42bcf546f) against 6.971695866676486e0 (0x401be3043dc422b2); Mirror 3.712 ms/step, WaterMd 2.877 ms/step
+[debug]   M0 (e) on WaterMd: 2501 passes, 8187521 pairs inside R_MOL in all, 0 missing from the list, 636 passes past a wall (0 below the floor, 636 above the ceiling; deepest 0.655483 A, largest wall energy of a pass 1.185622e1 kJ/mol); shadow list equal to pair_list() at 140 of 140 passes compared
+[debug]   first wall push: the pass after step 838: molecule 68's centre of mass at z = 12.003788 against floor -10.815491 and ceiling 12.000000, wall energy 2.196739e-3 kJ/mol
+[debug]   momentum: WaterMd's momentum at the end less at the start (amu A/ps): x 7.662493e-9, y -1.473369e-8, z -1.727146e3; the walls' impulse ACCEL·dt·(summed push of the 2,500 kicked passes) -1.727146e3, z less it 4.557e-9; Mirror's m_mom_peak 1.815566e3 against m_mom_bound 2.316137e-5
+[debug]   Mirror: SHAKE 360144 calls, max 52 sweeps, 0 at 200; round ties 0 of 51500592; list rebuilds 95, largest kept move 0.79962 A; ledger peak 0; walls pushed at 351 passes
+[debug]   etest: step 141: etest -3.374613813902216e3 against the record's -3.374613813902214e3
+[debug] bath: 2000 steps; init equal; steps 1923 of 2000 differ, first at step 18: epot -4.5729930551866255e3 (0xc0b1dcfe38dd5dae) against -4.572993055186627e3 (0xc0b1dcfe38dd5db0); probe r[0][0] 3.788835592549155e0 (0x400e4f8908ff5aef) against 2.066862134375398e0 (0x400088ef03c3dd5f); Mirror 3.999 ms/step, WaterMd 3.075 ms/step
+[debug]   M0 (e) on WaterMd: 2001 passes, 6636178 pairs inside R_MOL in all, 0 missing from the list, 242 passes past a wall (0 below the floor, 242 above the ceiling; deepest 0.599259 A, largest wall energy of a pass 8.446918e0 kJ/mol); shadow list equal to pair_list() at 18 of 18 passes compared
+[debug]   first wall push: the pass after step 1398: molecule 39's centre of mass at z = 12.005161 against floor -10.815491 and ceiling 12.000000, wall energy 5.326176e-4 kJ/mol
+[debug]   Mirror: SHAKE 288144 calls, max 52 sweeps, 0 at 200; round ties 0 of 41204592; list rebuilds 78, largest kept move 0.79980 A; ledger peak 0; walls pushed at 365 passes
+[debug] after the swap: r[0][0] 5.046742377049144e0 (0x40142fdd3bd30db2) against -3.2178854160014896e0 (0xc009be3ab5800397)
+[debug] M3 read on Mirror: 146 lines equal to data/water_slab.txt; on WaterMd: 145 lines differ, first line 1: "# TIP3P slab, 144 molecules, box 18.6310 A across, rigid (SHAKE), 2.5 fs, shifted force at 6 A, 300 K bath tau 0.5 ps; 6 ps of quench and 25 ps of equilibration from a seeded lattice (examples/export_water.rs); T 288.1 K" against Some("# TIP3P slab, 144 molecules, box 18.6310 A across, rigid (SHAKE), 2.5 fs, shifted force at 6 A, 300 K bath tau 0.5 ps; 6 ps of quench and 25 ps of equilibration from a seeded lattice (examples/export_water.rs); T 301.4 K")
+[debug] M0 (f): 2165 printed values; ties on Mirror's record 0, on WaterMd's 0
+[debug] M0 (c): quench step 18: epot 1.1188474973571678e2 (0x405bf89fbd5b0316) against 1.1188474973571667e2 (0x405bf89fbd5b030e); NVE step 140: r[327][0] 3.19720153072366e-2 (0x3fa05ea2d0437a51) against 3.197201530723661e-2 (0x3fa05ea2d0437a53)
+
+thread 'm0_c_mirror_equals_watermd_after_every_step' (10365) panicked at crates/holon-kernel-ref/tests/kernel5_ref.rs:654:5:
+M0 (c) red: quench Some("step 18: epot 1.1188474973571678e2 (0x405bf89fbd5b0316) against 1.1188474973571667e2 (0x405bf89fbd5b030e)"); NVE Some("step 140: r[327][0] 3.19720153072366e-2 (0x3fa05ea2d0437a51) against 3.197201530723661e-2 (0x3fa05ea2d0437a53)")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test m0_c_on_this_builds_own_constants_reported ... [debug] Mirror on this build's own x6 0x3f9577699dd496bd and x12 0x3f3cccf07412f38e against this build's WaterMd, quench: 19000 steps; init equal; steps equal at every step; probe equal
+[debug] Mirror on this build's own x6 0x3f9577699dd496bd and x12 0x3f3cccf07412f38e against this build's WaterMd, NVE: 2500 steps; init equal; steps equal at every step; probe equal
+[debug] Mirror on this build's own x6 0x3f9577699dd496bd and x12 0x3f3cccf07412f38e against this build's WaterMd, bath: 2000 steps; init equal; steps equal at every step; probe equal
+[debug]   after the swap: r and v equal; M3 read on this Mirror: 145 lines differ from data/water_slab.txt, first line 1: "# TIP3P slab, 144 molecules, box 18.6310 A across, rigid (SHAKE), 2.5 fs, shifted force at 6 A, 300 K bath tau 0.5 ps; 6 ps of quench and 25 ps of equilibration from a seeded lattice (examples/export_water.rs); T 288.1 K" against Some("# TIP3P slab, 144 molecules, box 18.6310 A across, rigid (SHAKE), 2.5 fs, shifted force at 6 A, 300 K bath tau 0.5 ps; 6 ps of quench and 25 ps of equilibration from a seeded lattice (examples/export_water.rs); T 301.4 K")
+ok
+test m0_d_the_init_rows_give_the_records_state ... [debug] M0 (d): SCENE0 against WaterMd::lattice: r, v, epot equal; SCENE1 against from_text: r, v, epot equal
+ok
+test m0_e_the_list_is_complete_and_the_walls_are_idle ... [debug] M0 (e): WaterMd's three runs: 23503 force passes, 0 pairs missing from pair_list(), 8673 passes past a wall; Mirror's: walls pushed at 8044 passes, the shadow list complete at every pass
+[debug]   quench: 7795 of 19001 passes past a wall, first the pass after step 347: molecule 114's centre of mass at z = -10.816224 against floor -10.815491 and ceiling 12.000000, wall energy 1.072866e-5 kJ/mol
+[debug]   NVE: 636 of 2501 passes past a wall, first the pass after step 838: molecule 68's centre of mass at z = 12.003788 against floor -10.815491 and ceiling 12.000000, wall energy 2.196739e-3 kJ/mol
+[debug]   bath: 242 of 2001 passes past a wall, first the pass after step 1398: molecule 39's centre of mass at z = 12.005161 against floor -10.815491 and ceiling 12.000000, wall energy 5.326176e-4 kJ/mol
+
+thread 'm0_e_the_list_is_complete_and_the_walls_are_idle' (11470) panicked at crates/holon-kernel-ref/tests/kernel5_ref.rs:736:5:
+assertion `left == right` failed: M0 (e) red: a wall pushed in a WaterMd run
+  left: 8673
+ right: 0
+FAILED
+test m0_f_no_printed_value_is_a_decimal_tie ... [debug] M0 (f): 2165 values of the regenerated record; ties [] (Mirror), [] (WaterMd, reported)
+ok
+test m3_read_on_mirror_regenerates_the_record ... ok
+test m9_every_region_is_disjoint_and_inside_page_488 ... [debug] M9 region row: 53 regions of S0 to S5 and SCR5, pairwise disjoint, the last ending at 0x1E8F890
+ok
+test the_table_reads_back_and_regenerates ... [debug] the table: SCENE0 regenerated here equal, SCENE1 equal, CONST5 equal; fnv0 0x12273c013bac4157, fnv1 0x339195416623ebe1
+ok
+
+failures:
+
+failures:
+    m0_c_mirror_equals_watermd_after_every_step
+    m0_e_the_list_is_complete_and_the_walls_are_idle
+
+test result: FAILED. 8 passed; 2 failed; 1 ignored; 0 measured; 0 filtered out; finished in 433.03s
+
+error: test failed, to rerun pass `-p holon-kernel-ref --test kernel5_ref`

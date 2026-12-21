@@ -1154,7 +1154,7 @@
         (i32.shr_u
           (select (global.get $MASK_B) (global.get $MASK_A)
             (i32.eq (global.get $SCHEDULE) (i32.const 1)))
-          (local.get $h))
+          (i32.add (local.get $h) (i32.const 1)))
         (i32.const 1)))))
 
 (func (export "fd_beat") (param $steps i32)

@@ -568,3 +568,30 @@ for the record.
 Branch (b) (M0 (c) red under debug only, CONST5 already holding release's bits) is the stake's
 first match and stands; its amendment, the check's five fixes and the rulings on plants `:553`,
 `:554` and the five plants red outside their lists are owed before `pins5.json`.
+
+## Amendment 5, the research lead's rulings on the remaining plant faults (2026-12-21)
+
+The independent check of the first S5a build (`S5_RESULTS.md`) found two faults in the plants
+under Amendment 3. The research lead ruled on both.
+
+1. **Plants `:553` and `:554` and M6** (the research lead left the choice to the session; this is
+   the choice made). M6 reads the dir-3 quantities its stake row names (`SCAFFOLD.md:519`): `−U`
+   and `+U'` of every dir-3 row of `fence5` and `framed5`, against the pinned ledger by bits. The
+   lists stay as staked, M6 first. Already seen: under `:553` `−U` reads 0.0000000000000, under
+   `:554` `−U` reads +2.4455984369995 and `+U'` −2.4170721277440, against the stake's −2.4456
+   and +2.4171; M4 convicts both as well (4.043407e2 against 4.589199e1 at frame 20 under `:553`).
+2. **Five plants turn gates red outside Amendment 3's lists; each list gains them** (the same
+   principle as Amendment 3):
+
+| plant (`SCAFFOLD.md` line) | list |
+|---|---|
+| `$m_round` as `f64.trunc` (`:529`) | M1; also M3, M4, M11, M7 (`framed5` traps) |
+| SHAKE's stop at `1e-9` (`:530`) | M1; also M3, M11, M4 (wander 5.170854e1 against 5.100721e1) |
+| SHAKE's second correction over `MASS[a]` (`:531`) | M1; also M3, M4, M11, M6, M7 |
+| the wall's spring sign reversed (`:536`) | M11; also M1, M3, M4 |
+| the H charge from the O row (`:538`) | M11; also M1, M3, M4, M6, M7 |
+
+`plants5.mjs` carries these lists in a commit of its own. Owed before `pins5.json`: branch (b)'s
+amendment (debug only; CONST5 already holds release's bits), M6's reading of `−U` and `+U'` in
+`gate5.mjs`, `E` pinned so M4's `ledger_count ≤ 2·E` is read, the `site_forces` accessor of
+Amendment 2 item 4, SCENE0's rows pinned for M2, and M0 (a) compared by bytes.

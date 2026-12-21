@@ -49,8 +49,10 @@ other source of these functions. These rules hold throughout:
 - **Matrices** are `D x D` with `D = 192`, row-major `Float64Array`: entry `(i, j)` at `i*D + j`.
 - **Products.** `MUL(A, B)[i][j] = sum over k = 0..D-1 of A[i][k] * B[k][j]`; `MULTN(A, B)[i][j] = sum over k of
   A[k][i] * B[k][j]` (that is `A^T B`); `MULNT(A, B)[i][j] = sum over k of A[i][k] * B[j][k]` (that is `A B^T`). Each
-  entry is its own sum over `k` ascending. Every product of matrices in this sheet is one of these three, dense, with
-  every term formed, zeros included.
+  entry is its own sum over `k` ascending. Every product of matrices in this sheet is one of these three, dense. A term
+  of a product's sum whose factor is exactly zero is skipped or added, at the instrument's choice: the accumulator starts at `+0.0`, adding a zero
+  product to it changes no bit, and it never holds `-0.0`, so the result is the same in every bit. Likewise an entry
+  `(j, i)` of `MULTN(A, A)` is computed or copied from entry `(i, j)`: its terms are the same products in the same order.
 - **Flat sums.** `<A, B> = sum over the flat index i = 0 .. D*D-1 of A[i] * B[i]`. `||A||_F = Math.sqrt(sum over the flat
   index of A[i] * A[i])`. `tr A = sum over i ascending of A[i][i]`.
 - **Median** of `n` values: sort them ascending into `x[0 .. n-1]`; for odd `n` the median is `x[(n-1)/2]`; for even
@@ -75,6 +77,8 @@ Constants used below:
 | `C_U` | `3ca0000000000000` | `2^-53` |
 | `C_MAD` | `3ff7b8bac710cb29` | 1.4826 |
 | `C_TWOPI` | `401921fb54442d18` | `2 pi` |
+| `C_PI` | `400921fb54442d18` | `pi` |
+| `C_LN2` | `3fe62e42fefa39ef` | `ln 2` |
 
 ## 2. Generators (64-bit unsigned integers, wrapping)
 
@@ -175,6 +179,13 @@ A carrier adds to every state `x_(j,t)` of one state file the vector `a r v_(j,t
   `v_(j,t) = B_t v_(j,0)`.
 - `a` is the amplitude, a parameter.
 
+**The shaped carrier** (when `--shape` is given) adds `a E v_(j,t)` in place of `a r v_(j,t)`. Per coordinate
+`c = 0..191`: `SSc[c] = sum over t = 1..255 ascending, j ascending of (x_(j,t)[c] - mu_t[c])^2`, each square as
+`e * e`; `sg[c] = Math.sqrt(SSc[c] / (255 * N))`. `ord` is the list `0..191` sorted by `sg` descending, the lower
+index first on equal values. For `b = 0..63`, with `g_i = sg[ord[3b + i]]`: `sb = Math.sqrt(((g_0 * g_0 + g_1 * g_1) +
+g_2 * g_2) / 3)`, each product formed first; `E[ord[3b + i]][3b + i] = sb` for `i = 0..2`, every other entry `+0.0`.
+The shaped carrier reads `Bs_t = MUL(E, B_t)` wherever `B_t` is written below and `c1 = a` in place of `a * r`.
+
 The carrier is never added to a state. Its quarter-fit cross-covariance at position `t` and lag `l` is defined by the
 formula below, from the fit of 4.2 on the unchanged states and these sums over the quarter's windows `j` ascending:
 `w_j = v_(j,0) - vbar` with `vbar[c] = (sum over the quarter's j ascending of v_(j,0)[c]) / Nq`;
@@ -194,17 +205,19 @@ script with a non-zero exit status and a message naming the key; it is an error,
 
 ### 5.1 Inversion: `INV(X)`
 
-Form `W`, `D` rows of `2D` columns: `W[i][j] = X[i][j]`, `W[i][D + j] = 1` when `i == j`, else `+0.0`. For `c = 0..D-1`:
+In place, on a copy `A` of `X` (`D x D`), with a list `piv_row[0 .. D-1]`. For `c = 0..D-1`:
 
 1. The pivot row `p`: start with `p = c`; for `r = c+1 .. D-1` ascending, set `p = r` when
-   `Math.abs(W[r][c]) > Math.abs(W[p][c])` (strictly greater: the first largest wins).
-2. If `p != c`, exchange rows `c` and `p` (all `2D` columns) and count one exchange.
-3. `piv = W[c][c]`. If `piv == 0`, the key is **refused**, cause `pivot`. Count `piv < 0`.
-4. For `r = 0 .. D-1` ascending, `r != c`: `f = W[r][c] / piv`; for `j = c+1 .. 2D-1` ascending:
-   `W[r][j] = W[r][j] - f * W[c][j]`; then `W[r][c] = +0.0`.
+   `Math.abs(A[r][c]) > Math.abs(A[p][c])` (strictly greater: the first largest wins). `piv_row[c] = p`.
+2. If `p != c`, exchange rows `c` and `p` of `A` (all `D` columns) and count one exchange.
+3. `piv = A[c][c]`. If `piv == 0`, the key is **refused**, cause `pivot`. Count `piv < 0`.
+4. `pinv = 1 / piv`; `A[c][c] = 1`; for `j = 0 .. D-1` ascending: `A[c][j] = A[c][j] * pinv`.
+5. For `r = 0 .. D-1` ascending, `r != c`: `f = A[r][c]`; `A[r][c] = +0.0`; for `j = 0 .. D-1` ascending:
+   `A[r][j] = A[r][j] - f * A[c][j]`.
 
-The inverse: `Xi[i][j] = W[i][D + j] / W[i][i]`. **The sign of `det X`** is `+1` times `-1` for each exchange and `-1`
-for each negative pivot.
+Then for `c = D-1` down to `0`: if `piv_row[c] != c`, exchange columns `c` and `piv_row[c]` of `A` (all `D` rows). The
+inverse is `Xi = A`. Each inversion makes `D^3` multiply-adds and `D` divisions. **The sign of `det X`** is `+1` times
+`-1` for each exchange and `-1` for each negative pivot.
 
 ### 5.2 Scaled Newton iteration
 
@@ -230,14 +243,15 @@ for each negative pivot.
 7. If `Math.sqrt(ch) <= C_EXIT * Math.sqrt(nn)`: the **final step**: one more inversion `Xi = INV(X)` and
    `R[i][j] = 0.5 * (X[i][j] + Xi[j][i])`. `R` is the polar factor. Stop.
 
-`inversions` counts every inversion, the final one included. If step 19 ends without the exit of item 7, throw (so a
-key takes at most 20 inversions). A refusal at any inversion or at item 2 ends the route for that key: it has no `R` and no quantity of section 6.
+`inversions` counts every inversion, the final one included. If step 9 ends without the exit of item 7, the key is
+**refused**, cause `newton` (so a key takes at most 10 inversions). A refusal at any inversion, at item 2 or at step 9
+ends the route for that key: it has no `R` and no quantity of section 6.
 
 ### 5.3 Checks, printed for every key that is not refused
 
 On the polar factor `R` (before 5.4):
 
-- `T1 = MULTN(R, R)`; `orth = Math.sqrt(sum over i, j (row-major order) of (T1[i][j] - I[i][j])^2)`, each square as
+- `T1 = MULTN(R, R)` (its entries `(j, i)`, `j > i`, copied from `(i, j)`, section 1); `orth = Math.sqrt(sum over i, j (row-major order) of (T1[i][j] - I[i][j])^2)`, each square as
   `e * e` with `e = T1[i][j] - I[i][j]`.
 - `T2 = MULTN(R, M)`; `sk = Math.sqrt(sum over i, j (row-major) of e * e)` with `e = 0.5 * (T2[i][j] - T2[j][i])`;
   `skew_ratio = sk / normM`.
@@ -265,7 +279,8 @@ every key; each command prints the count of keys with `det = -1`.
 - **Digest.** `key_sha256`: sha256 of `K`'s `D*D` f64 values, little-endian, row-major.
 - **Scale** (a key with `Sigma` and `Vb`): `ta = tr Sigma`; `tb = sum over i ascending of Vb[i]`;
   `scale = Math.sqrt(tb) / Math.sqrt(ta)`.
-- **Powers.** `Pw_1 = K`; `Pw_(p+1) = MUL(Pw_p, K)`, for `p` up to 33.
+- **Powers.** `Pw_1 = K`; `Pw_(p+1) = MUL(Pw_p, K)`, for `p` up to 33. A lag key of section 9 with `k >= 2` takes
+  `Pw_1` only: its lists below hold the one entry `p = 1`.
 - **Traces.** `tr_p = tr Pw_p`, `p = 1..33`. Weighted: `ws_p = sum over i ascending, then k ascending (one
   accumulator) of Pw_p[i][k] * Sigma[k][i]`; `wt_p = ws_p / ta`.
 - **Deficits.** `def_p = 192 - tr_p`; `defw_p = 192 * (1 - wt_p)`.
@@ -330,16 +345,21 @@ carrier is given, `M` is replaced by `M'` of 4.4 at lag `l = 1`, one key per amp
 `dip(t, p)` is false. `repeat(t, p)` is `not unequal(t, p)` or `dip(t, p)`. Per `p`: `n_p = 255 - p - tlo` positions,
 the counts `n_unequal(p)`, `n_dip(p)`, `n_repeat(p)` and the share `S(p) = n_repeat(p) / n_p`.
 
-**Spectral counts**, with a list of shifts `s`, one comparator shift `c` with `2c <= 33`, and the parameter `F`:
-`E = max over t in tlo .. 254 - 2c of Math.abs(eps_t(2c) - eps_t(c))`; for each `s` in the list,
-`V(s) = the count of t in tlo .. 254 - c with eps_t(s) - eps_t(c) > F * E`, and
-`vmax(s) = max over the same t of (eps_t(s) - eps_t(c))`.
+**Running median.** With an odd window `Wd` (the parameter `--dwin`), a series `y_0 .. y_(n-1)` with `n >= Wd` gives
+`DT(y)`: for each `i`, `s0 = Math.min(Math.max(i - (Wd - 1) / 2, 0), n - Wd)`, `mi` the median (section 1) of
+`y_(s0) .. y_(s0 + Wd - 1)`, and `DT(y)_i = y_i - mi`. Without `--dwin`, `DT(y) = y`.
 
-**Shape distances**, with the shift `s`, the comparator `c` and `Kg`: for `k = 1..Kg` and `t` with `t + k <= 254`,
+**Spectral counts**, with a list of shifts `s`, one comparator shift `c` with `2c <= 33`, and the parameter `F`:
+`b_t = eps_t(2c) - eps_t(c)` for `t` in `tlo .. 254 - 2c` ascending, `bb = DT(b)`, `E = max of Math.abs(bb)`; for each
+`s` in the list, `a_t = eps_t(s) - eps_t(c)` for `t` in `tlo .. 254 - c` ascending, `aa = DT(a)`,
+`V(s) = the count of entries of aa above F * E`, and `vmax(s) = max of aa`.
+
+**Shape distances**, with a list of shifts `s`, the comparator `c` and `Kg`, for each `s` in the list: for `k = 1..Kg` and `t` with `t + k <= 254`,
 `Gd_t(k) = (sum over q = 0..3 ascending, q' = 0..3 ascending, q' != q of m(K_t^q, K_(t+k)^(q'))) / 12`. For `k = 1..Kg`
-and `t` in `tlo .. 254 - c - k`: `om_t(k) = Gd_(t+s)(k) - Gd_t(k)`, `omc_t(k) = Gd_(t+c)(k) - Gd_t(k)`.
-`H = max over all those (t, k) of Math.abs(omc_t(k))`; `Vg = the count of (t, k) with Math.abs(om_t(k)) > F * H`;
-`gmax = max of Math.abs(om_t(k))`.
+and `t` in `tlo .. 254 - c - k` ascending: `om_t(k) = Gd_(t+s)(k) - Gd_t(k)`, `omc_t(k) = Gd_(t+c)(k) - Gd_t(k)`;
+per `k`, the series `om(k)` and `omc(k)` over `t` are replaced by `DT(om(k))` and `DT(omc(k))`.
+`H = max over all those (t, k) of Math.abs(omc_t(k))`; `Vg(s) = the count of (t, k) with Math.abs(om_t(k)) > F * H`;
+`gmax(s) = max of Math.abs(om_t(k))`; the count of pairs `(t, k)`.
 
 **Twin print**, at a list of positions `t`: the quarter twins of 4.3 at those positions, keys by section 5;
 `mt` = the median, over the listed positions and the six quarter pairs `q < q'`, of `m(twin K_t^q, twin K_t^(q'))`;
@@ -383,7 +403,7 @@ for lag pairs, at most `255 - k`.
 
 **Lag keys.** On one state file, for each lag `k = 1 .. kmax`: the 16 group fits and the full fit (4.2) of the lag-`k`
 pairs at `T`; seventeen keys by section 5 with every quantity of section 6. Per fit `f` (the full fit and each group):
-`r_f(k) = tr_1 / 192` of its lag-`k` key, and for `k = 2 .. kmax - 1`:
+`r_f(k) = tr_1 / 192` of its lag-`k` key, with `def_1` and `defw_1` of that key (its own `Sigma`), and for `k = 2 .. kmax - 1`:
 `h_f(k) = r_f(k) - Math.max(r_f(k - 1), r_f(k + 1))`.
 
 **Keys between files.** Files `F_1 .. F_W`, in the operator's order; key `w = 1 .. W-1` is `F_w -> F_(w+1)` at `T`,
@@ -413,10 +433,24 @@ For `p = 2..33` and each `c`: with `ang_t = (C_TWOPI * t) / p`, `re = sum over t
 `im = sum over t ascending of w[t][c] * Math.sin(ang_t)`; `pw_c = re * re + im * im`. `Tp(p) = (sum over c ascending of
 pw_c) / (R * En)`, the denominator `R * En` formed first.
 
-**Row permutations.** With a seed and a count `nperm`: one SplitMix64 state; for `r = 1 .. nperm` in turn, the row list
-`0 .. R-1` is permuted by section 2 (each permutation starts from the identity list, the state carries on), and the
-table `w` with its rows in that order (`w_r[t] = w[a[t]]`, not centred again; `En` not formed again) gives `Tp_r(p)`.
-Per `p`: `Tp(p)`, `maxperm(p) = max over r of Tp_r(p)`, and `nge(p) = the count of r with Tp_r(p) >= Tp(p)`.
+**The taper.** `h_t = Math.sin((C_PI * (t + 0.5)) / R)`, squared as `h_t * h_t`. With the flag `--taper`, `Tp` is
+formed on `wh[t][c] = w[t][c] * (h_t * h_t)` in place of `w` (`En` stays the untapered sum above).
+
+**Smoothed-spectrum surrogates.** With a seed, a count `nsurr` and an odd window `Ws` (`R` even): per column `c`, for
+`k = 1 .. R/2 - 1`: `ak = sum over t ascending of w[t][c] * Math.cos((C_TWOPI * (k * t)) / R)`, `bk` the same with
+`Math.sin`, `Pk[k] = ak * ak + bk * bk` (the product `k * t` an exact integer); `aN = sum over t ascending of w[t][c] *
+cs_t` with `cs_t = 1` for even `t` and `-1` for odd `t`. `Sm[k]`: the median (section 1) of `Pk[k0 .. k0 + Ws - 1]` with
+`k0 = Math.min(Math.max(k - (Ws - 1) / 2, 1), R/2 - Ws)`, divided by `C_LN2`. One Gaussian stream (section 2). For
+`r = 1 .. nsurr` in turn: for `k = 1 .. R/2 - 1` ascending, then `c` ascending, two values `g1`, `g2` of the stream;
+`sd = Math.sqrt(Sm[k] / 2)` (of column `c`); `A1 = 2 * (sd * g1)`, `A2 = 2 * (sd * g2)`; the surrogate column
+`ws[t][c] = ((sum over k ascending of (A1 * Math.cos((C_TWOPI * (k * t)) / R) - A2 * Math.sin((C_TWOPI * (k * t)) / R)))
++ aN * cs_t) / R`. Each surrogate table gives `Tp_r(p)` by the rule above (with the same `--taper`, `En` of the real
+table). Per `p`: `Tp(p)`, `maxs(p) = max over r of Tp_r(p)`, and `nge(p) = the count of r with Tp_r(p) >= Tp(p)`.
+
+**Row permutations** (with `--nperm` in place of `--nsurr`): one SplitMix64 state; for `r = 1 .. nperm` in turn, the
+row list `0 .. R-1` is permuted by section 2 (each permutation starts from the identity list, the state carries on),
+and the table `w` with its rows in that order (`w_r[t] = w[a[t]]`, not centred again; `En` not formed again) gives
+`Tp_r(p)`; per `p` the same three values.
 
 ### 10.2 Byte agreement at lags
 
@@ -460,16 +494,16 @@ each line are those the sections name, in the order the section names them, plus
   `8000000000000000`).
 - **A list of reals** (phases, traces over `p`) is `{"d": [...], "x": [...]}`, element by element as above.
 - **Integers** (positions, counts, `det`, `inversions`) are plain JSON integers; booleans are `true` or `false`.
-- **A key line** carries: `refused` (`null` or the cause `pivot`, `kappa`, `cholesky`), and when not refused `det`,
+- **A key line** carries: `refused` (`null` or the cause `pivot`, `kappa`, `newton`, `cholesky`), and when not refused `det`,
   `kabsch_lambda` (or `null` when `det = +1`), `kappa_est`, `normM`, `normMinv`, `inversions`, `orth`, `skew_ratio`,
   `chol`, `e_R`, `key_sha256`, `theta`, and for keys of section 9 also `scale`, `ta`, `tr`, `wt`, `def`, `defw`, `z`,
-  `sc` (each a list over `p = 1..33`).
+  `sc` (each a list over `p = 1..33`, or the one entry `p = 1` for a lag key with `k >= 2`).
 - **A stats line** carries the statistics of its section: per `t` the lists `delta_t(0..)` and `eps_t(0..)` as far as
-  defined; `s_m`, `s_d`; per `p` the counts and `S(p)`; `E`, `V(s)`, `vmax(s)`; `H`, `Vg`, `gmax`; the twin print; for
+  defined; `s_m`, `s_d`; per `p` the counts and `S(p)`; `E`, `V(s)`, `vmax(s)`; `H`, `Vg(s)`, `gmax(s)`, the pair count; the twin print; for
   section 8 per `t` the lists `e_t^m`, `beta_m`, `e_t`, `beta_t` and the printed pair, then `dE`, `rho`, `uE`, `dB`,
   `rhoB`, `uB`; for section 9 the `h_f(k)`, `l_g`, `Tst`, `Tdip`, `aAA_g`.
 - **The last line** of every file is the `summary`: the command line as given, the sha256 of every input file, the count
-  of keys, of refused keys by cause, of keys with `det = -1`, the largest `inversions`, and the seconds from start to end
+  of keys, of refused keys by cause, of keys with `det = -1`, the count of keys at each value of `inversions`, and the seconds from start to end
   (wall time, a JSON number; informational).
 
 With `--keys <dir>`, every key `K` is also written to `<dir>/<label>_<kind>_<t or k or w>_<q or fit>[_<carrier>_<amp
@@ -481,17 +515,18 @@ Every real parameter is 16 hexadecimal digits (f64 bits); every seed 16 hexadeci
 
 ```
 node fit.mjs position --x <state> --label <s> --tlo <t> --out <prefix>
-    [--carrier <X.sched> --vseed <seed> --amps <a,a,...>]
-    [--Zu <real> --Zd <real>] [--vshifts <s,s,...> --cmp <c> --F <real>] [--gshift <s> --Kg <n>]
+    [--carrier <X.sched> --vseed <seed> --amps <a,a,...> [--shape]]
+    [--Zu <real> --Zd <real>] [--vshifts <s,s,...> --cmp <c> --F <real>] [--gshift <s,s,...> --Kg <n>] [--dwin <n>]
     [--twins <t,t,...>] [--perm-seed <seed>] [--keys <dir>]
 node fit.mjs compose --x <state> --label <s> --tlo <t> --len <L> [--reverse]
-    [--carrier <X.sched> --vseed <seed> --amps <a>] --out <prefix>
+    [--carrier <X.sched> --vseed <seed> --amps <a> [--shape]] --out <prefix>
 node fit.mjs lags --x <state> --label <s> --tlo <t> --tstep <n> --tend <t> --kmax <k> [--twins] [--keys <dir>]
     --out <prefix>
 node fit.mjs between --files <f1,f2,...,fW> --label <s> --tlo <t> --tstep <n> --tend <t> --pmax <n> [--twins]
     [--keys <dir>] --out <prefix>
 node fit.mjs rms --x <state> --out <prefix>
-node tab.mjs power --table <file> --rows <R> --cols <C> --nperm <n> --seed <seed> --out <prefix>
+node tab.mjs power --table <file> --rows <R> --cols <C> (--nsurr <n> --swin <n> | --nperm <n>) --seed <seed>
+    [--taper] --out <prefix>
 node tab.mjs agree --windows <file> --out <prefix>
 node haar.mjs --seed <seed> --ndraw <n> --pmax <p> --out <prefix>
 ```
@@ -499,7 +534,7 @@ node haar.mjs --seed <seed> --ndraw <n> --pmax <p> --out <prefix>
 `position` writes a key line for every position key (every carrier amplitude, every twin) and one stats line per
 amplitude (and one more per amplitude with `"perm": true` when a permutation seed is given); without `--Zu`, `--vshifts`
 or `--gshift` it writes the statistics those parameters feed as absent. `compose` writes one stats line per `t` and one
-for the units. `rms` writes `r` of 4.4. Each command exits with an error (non-zero status, message on standard error)
+for the units. `rms` writes `r` and the 192 values `sg[c]` of 4.4. Each command exits with an error (non-zero status, message on standard error)
 when an input file's size does not fit its layout, when a schedule file has fewer steps than the read needs, or when a
 parameter is missing or out of its range.
 

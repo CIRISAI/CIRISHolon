@@ -501,3 +501,42 @@ ruling.
 
    `plants5.mjs` is written after the research lead rules, in a commit of its own, whether each
    list gains the gates above or the rule changes, and which gate `:549` names first.
+
+## Amendment 3, the research lead's ruling on the plant lists (2026-12-21)
+
+The research lead ruled on Amendment 2 item 7: **each list gains the gates its own gate rows turn
+red, and the rule stands.** A plant turns its first-named gate red and no gate outside its list.
+Plant `:549` names M1 first.
+
+What was already seen when this was written: `plants5.mjs` had been written and run once before
+the ruling, on the staked lists (`s5_runs/plants5_run1.log`, with `pins5.json` absent and the
+control red on M1, M2, M4, M9 and M11: 1 of 35 caught), and `s5_runs/plants5_framed5_cmp.log`
+shows `framed5` under the `K_WALL` plant equal to the control's in all 32 frames. Neither is a
+verdict; the plant runs that count are made with `pins5.json` and the control green.
+
+The lists, superseding `SCAFFOLD.md` §15.4's for `plants5.mjs` (first-named gate first; "may"
+entries stay in their lists). Only the rows that change are given; every other row is as staked.
+
+| plant (`SCAFFOLD.md` line) | list |
+|---|---|
+| `$m_round` as `f64.trunc` (`:529`) | M1; also M3, M4, M11 |
+| SHAKE's stop at `1e-9` (`:530`) | M1; also M3, M11 |
+| SHAKE's second correction over `MASS[a]` (`:531`) | M1; also M3, M4, M11 |
+| SCENE1's row 143 `om_z` (`:533`) | M2; also M1, M4, M11 |
+| Coulomb's `1.0/RC` dropped (`:534`) | M1; also M3, M11; M4 may |
+| `flj_c` from `x6` alone (`:535`) | M1; also M3, M11 |
+| the bath's `lambda` (`:537`) | M1; also M3, M11 |
+| the H charge from the O row (`:538`) | M11; also M1, M3, M4, M6 |
+| `SIGMA` from its literal (`:539`) | M11; also M1 |
+| `EPSILON` from its literal (`:540`) | M11; also M1 |
+| `T0` from its literal (`:540`) | M11; also M1 |
+| `K_WALL` from its literal (`:541`) | M11; also M1 |
+| the kick `f·(a·dt)` (`:542`) | M1; also M3, M11 |
+| the cell edge `L/4.0` (`:545`) | M1; also M6; M7 may |
+| `RELV` to the mirror member (`:549`) | **M1**; also M6 |
+| the layer posts every step (`:558`) | M4; also M1, M6 |
+| the DECLARED bit cleared (`:559`) | M7; also M1 |
+| `MOL5` over `VB5` (`:562`) | M9; also M1, M3, M4, M6, M7, M11 |
+
+Owed, shown to the research lead before it is written: `SCAFFOLD.md` §15.4's table carrying these
+lists. `plants5.mjs` carries them in a commit of its own.

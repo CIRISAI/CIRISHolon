@@ -2,7 +2,7 @@
 // by build.sh, gate5.mjs is run on it, and the red set is checked: the FIRST-named gate must be red, and no gate outside
 // the list may be. A gate line that says "(not run" is a consequence of a missing instance, not a reading, and is not
 // counted red. Every edit must match exactly once.
-// The lists are SPEC_S5.md Amendment 3's, the research lead's ruling of 2026-12-21: each plant's list is SCAFFOLD.md's
+// The lists are SPEC_S5.md Amendments 3 and 5's, the research lead's ruling of 2026-12-21: each plant's list is SCAFFOLD.md's
 // as staked (an "M4 may" or "M7 may" is in the list) together with the gates its own gate rows turn red (Amendment 2
 // item 7, the `item7` column), the rule standing, and plant :549 naming M1 first.
 // The control: gate5.mjs on the unplanted kernel_s5.wasm runs first, and under each plant the gate lines and read lines
@@ -64,17 +64,17 @@ const MATH = '(import "Math" "exp" (func $plant_exp (param f64) (result f64)))\n
 
 // [name, SCAFFOLD.md line, the staked list (first-named first), Amendment 2 item 7's reds outside it, edits]
 const plants = [
-  ['m_round_as_trunc', 529, ['M1', 'M3', 'M4'], ['M11'], [[W, re('(if (result f64) (f64.ge (f64.abs (local.get $fr)) (f64.const 0.5)) (then (f64.add (local.get $t) (f64.copysign (f64.const 1.0) (local.get $x)))) (else (local.get $t))))', '(local.get $t))')]]],
-  ['shake_stop_1e-9', 530, ['M1', 'M3'], ['M11'], [[W, sub('(f64.const 0x1.19799812dea11p-40)', '(f64.const 1e-9)')]]],
-  ['shake_second_over_mass_a', 531, ['M1', 'M3', 'M4'], ['M11'], ['rx', 'ry', 'rz'].map((r) =>
+  ['m_round_as_trunc', 529, ['M1', 'M3', 'M4'], ['M11', 'M7'], [[W, re('(if (result f64) (f64.ge (f64.abs (local.get $fr)) (f64.const 0.5)) (then (f64.add (local.get $t) (f64.copysign (f64.const 1.0) (local.get $x)))) (else (local.get $t))))', '(local.get $t))')]]],
+  ['shake_stop_1e-9', 530, ['M1', 'M3'], ['M11', 'M4'], [[W, sub('(f64.const 0x1.19799812dea11p-40)', '(f64.const 1e-9)')]]],
+  ['shake_second_over_mass_a', 531, ['M1', 'M3', 'M4'], ['M11', 'M6', 'M7'], ['rx', 'ry', 'rz'].map((r) =>
     [W, sub(`(f64.div (f64.mul (local.get $g) (local.get $${r})) (local.get $mb))`, `(f64.div (f64.mul (local.get $g) (local.get $${r})) (local.get $ma))`)])],
   ['x6_last_bit', 532, ['M2', 'M1', 'M3'], [], [[T, flipData('0x1E60000', 16)]]],
   ['scene1_row143_om_z_last_bit', 533, ['M2', 'M1', 'M4'], ['M11'], [[T, flipData('0x1E66000', 32 + 120 * 143 + 8 * 14)]]],
   ['coulomb_without_inv_rc', 534, ['M1', 'M3', 'M4'], ['M11'], [[W, re('(f64.sub (local.get $inv) (f64.div (f64.const 1.0) (local.get $rc)))', '(local.get $inv)')]]],
   ['flj_c_from_x6_alone', 535, ['M1', 'M3'], ['M11'], [[W, re('(f64.sub (f64.mul (f64.const 2.0) (local.get $s12c)) (local.get $s6c))', '(f64.neg (local.get $s6c))')]]],
-  ['wall_spring_sign_reversed', 536, ['M11', 'M1'], [], [[W, re('(f64.add (f64.load offset=16 (local.get $pf)) (f64.div (f64.mul (local.get $push)', '(f64.sub (f64.load offset=16 (local.get $pf)) (f64.div (f64.mul (local.get $push)')]]],
+  ['wall_spring_sign_reversed', 536, ['M11', 'M1'], ['M3', 'M4'], [[W, re('(f64.add (f64.load offset=16 (local.get $pf)) (f64.div (f64.mul (local.get $push)', '(f64.sub (f64.load offset=16 (local.get $pf)) (f64.div (f64.mul (local.get $push)')]]],
   ['bath_lambda_t0_minus_t_over_t', 537, ['M1', 'M3'], ['M11'], [[W, sub('(f64.sub (f64.div (f64.load offset=736 (global.get $HEAD0)) (local.get $t)) (f64.const 1.0))', '(f64.div (f64.sub (f64.load offset=736 (global.get $HEAD0)) (local.get $t)) (local.get $t))')]]],
-  ['h_charge_from_o_row', 538, ['M11', 'M1', 'M3'], ['M4', 'M6'], [[W, sub('(f64.load offset=0 (i32.add (global.get $SPECIES5) (i32.shl (local.get $sp) (i32.const 4))))', '(f64.load offset=0 (global.get $SPECIES5))')]]],
+  ['h_charge_from_o_row', 538, ['M11', 'M1', 'M3'], ['M4', 'M6', 'M7'], [[W, sub('(f64.load offset=0 (i32.add (global.get $SPECIES5) (i32.shl (local.get $sp) (i32.const 4))))', '(f64.load offset=0 (global.get $SPECIES5))')]]],
   ['sigma_literal', 539, ['M11'], ['M1'], [[W, sub('(local.set $sig (f64.load offset=16 (local.get $lrow)))', '(local.set $sig (f64.const 3.15061))')]]],
   ['epsilon_literal', 540, ['M11'], ['M1'], [[W, sub('(local.set $eps (f64.load offset=24 (local.get $lrow)))', '(local.set $eps (f64.const 0.6364))')]]],
   ['t0_literal', 540, ['M11'], ['M1'], [[W, sub('(f64.store offset=736 (global.get $HEAD0) (f64.load offset=16 (local.get $brow)))', '(f64.store offset=736 (global.get $HEAD0) (f64.const 300.0))')]]],

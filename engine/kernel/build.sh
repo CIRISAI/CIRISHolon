@@ -18,8 +18,12 @@ frags=("$SRC"/*.wat)
 [ "${#frags[@]}" -gt 0 ] || { echo "build.sh: no .wat fragments in $SRC" >&2; exit 2; }
 # SPEC_GOLDWORM section 5: 00_memory_gw.wat is the standalone gw.wasm's memory fragment; where 00_memory.wat is present
 # (the joined kernel) it is left out, so the joined module is the same text it was before the file existed.
+# WATER-WALK-1 section 8: tier W0 is forked onto pages of its own, its page map 00_memory_ww.wat and its fragment
+# w0_waterwalk.wat built alone by build_ww.sh; the joined kernel leaves both out, so it is the text it was.
 if [ -f "$SRC/00_memory.wat" ]; then
-  kept=(); for f in "${frags[@]}"; do [ "$(basename "$f")" = 00_memory_gw.wat ] || kept+=("$f"); done; frags=("${kept[@]}")
+  kept=(); for f in "${frags[@]}"; do
+    case "$(basename "$f")" in 00_memory_gw.wat|00_memory_ww.wat|w0_waterwalk.wat) ;; *) kept+=("$f");; esac
+  done; frags=("${kept[@]}")
 fi
 
 {

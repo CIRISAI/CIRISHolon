@@ -1,4 +1,4 @@
-# GW-INFER-1: the blind author's sheet
+# The blind author's sheet
 
 This sheet is the whole of what you are given. Write three Node scripts from it. Nothing here tells you what result
 to expect, and nothing here says what your scripts will be compared with. Do not guess; compute what the sheet defines.
@@ -21,11 +21,17 @@ answer.
 as `fs`, `path`, `crypto`, `process`):
 
 1. `gen.mjs`: writes every core and every sequence of sections 3 to 5, and a file `gen.sha256` with the sha256 of each.
+   Command: `node gen.mjs --out <dir> [--skeleton <file>]`. Without `--skeleton` it writes every file of sections 4 and 5
+   except the six `K` cores; with it, all of them. File names are exactly those of sections 4 and 5, in `<dir>`.
 2. `eval.mjs`: evaluates the function of section 6 on one core and one sequence and writes the outputs of section 7.
 3. `cmp.mjs`: compares two logits files (section 8) and computes the timing statistics of section 9 from raw timing
    files.
 
 and `LOG.md`, and a file `SCRIPTS.sha256` with the sha256 of each of the three scripts as returned.
+
+**Digest files** (`gen.sha256`, `SCRIPTS.sha256`) are in the format of the `sha256sum` tool: one line per file, the 64
+lowercase hexadecimal digits, two spaces, the bare file name, a line feed; lines sorted by file name in byte order;
+`gen.sha256` lists every core, sequence and `.reset` file written.
 
 ## 1. Arithmetic
 
@@ -89,13 +95,13 @@ for blocks `l = 0 .. 5`.
 ## 4. The cores to write
 
 **The draw rule `DRAW(SEED, q, atoms)`.** For tensor `k` and element index `i` within the tensor (counting from 0 in
-raveled order): `m = at(SEED, (k << 32) | i) >> 40` (an integer below `2^24`); `v = fround(m * 2^-23) - 1.0` (both exact);
+raveled order): `m = at(SEED, (k << 32) | i) >> 40` (an integer below `2^24`); `u = fround(m * 2^-23) - 1.0` (both exact);
 the entry is:
 
-- `v * 2^-2` for `wte`, `wpe`, `az`, `ay`;
-- `v * 2^-3` for `qkv`, `proj`, `ut`, `v`;
-- `v * 2^-5` for `s`, `s2`, `lnf_b`, `ln1_b`, `ln2_b`;
-- `fround(1.0 + v * 2^-3)` for `lnf_w`, `ln1_w`, `ln2_w` (the product is exact; one rounding at the add).
+- `u * 2^-2` for `wte`, `wpe`, `az`, `ay`;
+- `u * 2^-3` for `qkv`, `proj`, `ut`, `v`;
+- `u * 2^-5` for `s`, `s2`, `lnf_b`, `ln1_b`, `ln2_b`;
+- `fround(1.0 + u * 2^-3)` for `lnf_w`, `ln1_w`, `ln2_w` (the product is exact; one rounding at the add).
 
 Two seeds: `SA = 0x474F4C44574F524D` and `SB = 0x4757494E46455231`.
 
@@ -107,15 +113,22 @@ Two seeds: `SA = 0x474F4C44574F524D` and `SB = 0x4757494E46455231`.
 | `A32P.core` | `DRAW(SA, 32, 61)` |
 | `B_<q>_<atoms>.core` for `(q, atoms)` in (1,1), (1,192), (64,1), (2,3), (7,61), (31,127), (33,129), (48,100), (63,191), (64,192) | `DRAW(SB, q, atoms)` |
 | `H.core` | `DRAW(SB, 32, 192)`, then every entry of `wpe` row 131 (elements `131*192 .. 131*192 + 191`) set to the f32 bits `0x7F61B1E6` |
-| `C.core` | `DRAW(SB, 32, 192)`, then every entry of `ut`, `v`, `az`, `ay` in every block multiplied by `2^-64` |
+| `C.core` | `DRAW(SB, 32, 192)`, then in every block every entry of `ut` and of `az` multiplied by `2^-64` and every entry of `v` multiplied by `2^120`; `ay`, `s`, `s2` unchanged |
 | `Z.core` | `DRAW(SB, 32, 192)`, then for every tensor `k` and element `i`: `z = at(0x47575A45524F5331, (k << 32) | i)`; where `z >> 60 = 0` the entry is set to `+0.0`; where `z >> 60 = 1` it is set to `-0.0`; otherwise unchanged |
 | `A16U.core`, `A32U.core`, `A64U.core`, `A32PU.core` | the four `A` cores with every entry of `s` and `s2` in every block set to `+0.0` |
 | `K16.core`, `K32.core`, `K64.core` | built from the skeleton file (below) at `q = 16, 32, 64`, `atoms = 192` |
 | `K16U.core`, `K32U.core`, `K64U.core` | the three `K` cores with every entry of `s` and `s2` set to `+0.0` |
 
-27 cores. Print, for `C.core`, the count of products `zc[i] * hq[i]` with magnitude below `2^-126` and above zero at
-step 0 of sequence `S1` in block 0 (your evaluator computes it; report it in `LOG.md`), and for `Z.core` the counts of
-entries set to `+0.0` and to `-0.0`.
+27 cores. A value is **subnormal** when it is not zero and its magnitude is below `2^-126` (its exponent field is 0 and
+its fraction is not). Two counts are reported:
+
+- for `Z.core`, by `gen.mjs`, in a file `gen.counts.json`: `{"Z_set_pos_zero": <count of (k, i) where z >> 60 = 0>,
+  "Z_set_neg_zero": <count of (k, i) where z >> 60 = 1>}`, counted over every tensor and element whatever the entry was
+  before;
+- for `C.core`, by `eval.mjs --count-subnormal <step>` (section 7), in block 0 at that step: the subnormal values among
+  the rounded products `fround(zc[i] * hq[i])` (every `n` and `i`), among the values `a`, among the rounded products
+  `fround(a * yc[j])` (every `n` and `j`), and among the entries of `e`. Report the four counts for `S1`'s step 0 in
+  `LOG.md`.
 
 **The skeleton file** is handed to you by the operator at gate time, with its sha256. It is in the safetensors format: an
 unsigned 64-bit little-endian integer `N`, then `N` bytes of JSON mapping each tensor name to
@@ -223,15 +236,21 @@ sequence's `.reset` file.
 ## 7. What `eval.mjs` writes
 
 Command: `node eval.mjs --core <file> --q <q> --atoms <atoms> --seq <file> [--reset <file>] --out <prefix>
-[--states <step>]`.
+[--states <step>] [--count-subnormal <step>]`. Every step index is the index of the byte in the sequence file, from 0,
+counted straight through a reset.
 
 - `<prefix>.logits`: for every step that was not refused, in step order, its 256 logits, f32 little-endian. Nothing for
   a refused step.
 - `<prefix>.json`: `{"core_sha256", "seq_sha256", "steps": <number of steps in the sequence>, "written": <steps whose
   logits were written>, "refused": [<every refused step index>], "first_refused": <index or null>,
-  "logits_sha256": <sha256 of the .logits file>, "seconds": <wall time of the run>}`.
+  "logits_sha256": <sha256 of the .logits file>, "seconds": <wall time in seconds from the start of the first step to
+  the end of the last, as a JSON number; informational>}`. A refused core (section 6) writes an empty `.logits` file and
+  `"written": 0`, every step in `"refused"`, `"first_refused": 0`.
 - With `--states <step>`: `<prefix>.states`: the 13 states of that step (state 0 to state 12, 192 f32 each,
-  little-endian, in that order).
+  little-endian, in that order). When that step is refused or not computed, no `.states` file is written and the `.json`
+  carries `"states_written": false`.
+- With `--count-subnormal <step>`: `<prefix>.sub.json`: `{"step", "zc_hq", "a", "a_yc", "e"}`, the four counts of
+  section 4 (0 for each when the step is refused).
 
 ## 8. What `cmp.mjs` writes for two logits files
 
@@ -240,35 +259,49 @@ status, message on standard error) when either file is empty, when their lengths
 multiple of 1,024 bytes. Otherwise it writes `{"bytes_compared", "logits_compared", "differing_logits",
 "differing_bits", "per_step": [{"step", "differing_logits"} for every step with at least one], "cells": [{"step",
 "index", "a_hex", "b_hex"} for every differing logit]}`. A logit differs when its 32 bits differ (so `+0.0` and `-0.0`
-differ). `differing_bits` counts every differing bit over the whole file.
+differ). `differing_bits` counts every differing bit over the whole file. The fields: `bytes_compared` is the length
+of each file in bytes; `logits_compared` is that length over 4; for a logit at byte offset `o`, `step` is
+`floor(o / 1024)` (the count of 256-logit records before it in the file, from 0; it is a record number, not a sequence
+step) and `index` is `(o / 4) mod 256`; `a_hex` and `b_hex` are its 32 bits as 8 lowercase hexadecimal digits, most
+significant first (so `1.0` is `3f800000`). Two empty files, or files of unequal lengths, are an error as stated, never a
+count.
 
 ## 9. What `cmp.mjs` computes from raw timing files
 
 Command: `node cmp.mjs timing <file.jsonl> [<file.jsonl> ...] --out <file.json>`. Each input line is one JSON object:
-`{"session": <1|2|3>, "cell": <string>, "pair": <"real"|"nullA"|"nullB">, "arm": <"A"|"B"|"A2"|"B2">, "block": <int>,
-"pass": <int>, "warmup": <bool>, "ms": <number>, "digest_ok": <bool>}`. In a `real` pair the arms are `A` and `B`; in
-`nullA` they are `A` and `A2`; in `nullB`, `B` and `B2`.
+`{"session": <1|2|3>, "cell": <string>, "pair": <"real"|"nullA"|"nullB"|"plant:<name>">, "arm": <"A"|"B"|"A2"|"B2"|"P">,
+"block": <int>, "pass": <int>, "warmup": <bool>, "ms": <number>, "digest_ok": <bool>}`. In a `real` pair the arms are
+`A` and `B`; in `nullA` they are `A` and `A2`; in `nullB`, `B` and `B2`; in a `plant:<name>` pair, `P` and `A`.
 
-For each session, cell and pair, over the lines with `warmup` false: if any line has `digest_ok` false, that cell is
-void in that session (report it). Otherwise take the median of `ms` of each of the pair's two arms (the median of an even
-count is the mean of the middle two, computed in double precision), and the ratio `first arm over second arm` (`A/B`,
-`A/A2`, `B/B2`), and its natural logarithm `ln r`.
+For each session, cell and pair, over the lines with `warmup` false: the pair is **void** in that session when any of
+its lines has `digest_ok` false or when either of its two arms has no line; report every void pair. Otherwise take the
+median of `ms` of each of the pair's two arms: sort the values ascending into `x[0 .. n-1]`; for odd `n` the median is
+`x[(n-1)/2]`; for even `n` it is `(x[n/2 - 1] + x[n/2]) / 2`, in double precision. The ratio is `first arm over second
+arm` (`A/B`, `A/A2`, `B/B2`, `P/A`): `r = med_first / med_second`, and `ln_r = Math.log(med_first / med_second)` (one
+division, then one logarithm, in that order). A session with no lines for a cell counts as void for every pair of that
+cell.
 
 Over a named group of cells (given on the command line as `--group <name>=<cell>,<cell>,...`; each group is computed
 alone):
 
 - `M`: the number of null ratios (`nullA` and `nullB`, every cell of the group, every session) that are not void.
 - `L = max |ln r|` over those null ratios.
-- For each cell: it is **separated** when its `real` pair is not void in any session and `|ln r| > L` in all three
-  sessions with the same sign of `ln r`; report the sign (`A slower` when `ln r > 0`).
+- For each cell: it is **separated** when its `real` pair is not void in any of the three sessions and `|ln r| > L` in
+  all three sessions with the same sign of `ln r`; its `sign` is `"A slower"` when that sign is positive, `"A faster"`
+  when negative, and `null` when the cell is not separated. Its `own_L` is the largest `|ln r|` over its own non-void
+  null ratios (`null` when it has none).
+- Each `plant:<name>` pair is reported the same way (its `ln_r` per session, `separated` and `sign` against the group's
+  `L`); plant pairs do not enter `M` or `L`.
 - `bound = 6 / ((M+1)(M+2)(M+3))`.
 
-Write `{"groups": [{"name", "M", "L", "bound", "cells": [{"cell", "sessions": [{"session", "median_A", "median_B",
-"ln_r", "void"}], "separated", "sign"}]}]}`, every number as a JSON number in full double precision.
+Write `{"groups": [{"name", "M", "L", "bound", "cells": [{"cell", "own_L", "sessions": [{"session", "median_A",
+"median_B", "ln_r", "void"}], "separated", "sign", "plants": [{"name", "sessions": [{"session", "median_P", "median_A",
+"ln_r", "void"}], "separated", "sign"}]}]}]}`, every number as a JSON number in full double precision (`median_A` and
+`median_B` are the medians of the pair's first and second arm). When `M` is 0, `L` is `null` and no cell is separated.
 
 ## 10. What you send back
 
 `gen.mjs`, `eval.mjs`, `cmp.mjs`, `gen.sha256`, `SCRIPTS.sha256`, `LOG.md`. Say in `LOG.md` where the sheet was not
 enough to decide something and what you chose. If the operator later tells you that your evaluator differs, you will be
-told only the step and the first of the 13 states (section 7) that differs, never anyone else's code or values; record
-each such message and what you changed.
+told only the step and the first of the 13 states (section 7) that differs, never anyone else's code or values, at most
+three times; record each such message, what you changed, and the sha256 of `eval.mjs` before and after each change.

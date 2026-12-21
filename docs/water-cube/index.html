@@ -169,14 +169,51 @@
     const canvas = $("c");
     const fail = (msg) => { $("err").style.display = "grid"; $("err").textContent = msg; };
 
-    const gl = canvas.getContext("webgl2", { antialias: true }) || canvas.getContext("webgl", { antialias: true });
-    if (!gl) { fail("WebGL is not available in this browser."); throw new Error("No WebGL"); }
+    // The backend: ?gpu=1 runs the fluid (fluid3d-webgpu.js) and the drawer (draw-webgpu.js) on
+    // WebGPU and stops with a message where the browser gives no WebGPU adapter. ?gpu=0 and no
+    // flag run WebGL2 (fluid3d.js, draw.js).
+    const useWebGPU = new URLSearchParams(location.search).get("gpu") === "1";
+    let gl = null, gpu = null;
+    if (useWebGPU) {
+      let adapter = null;
+      try { adapter = navigator.gpu ? await navigator.gpu.requestAdapter() : null; } catch (e) { adapter = null; }
+      if (!adapter) {
+        fail("This page was opened with ?gpu=1, and this browser gives it no WebGPU adapter. Open it without ?gpu=1 to draw with WebGL.");
+        throw new Error("No WebGPU adapter");
+      }
+      const device = await adapter.requestDevice();
+      device.lost.then((info) => { if (info.reason !== "destroyed") fail("The WebGPU device was lost: " + info.message); });
+      const context = canvas.getContext("webgpu");
+      const format = navigator.gpu.getPreferredCanvasFormat();
+      context.configure({ device, format, alphaMode: "opaque" });
+      gpu = { device, context, format };
+      document.title = document.title.replace("WebGL2", "WebGPU");
+    } else {
+      gl = canvas.getContext("webgl2", { antialias: true }) || canvas.getContext("webgl", { antialias: true });
+      if (!gl) { fail("WebGL is not available in this browser."); throw new Error("No WebGL"); }
+    }
 
     const DPR = Math.min(2, window.devicePixelRatio || 1);
-    const drawer = createDrawer(gl, {});
-    const isWebGL2 = (typeof WebGL2RenderingContext !== "undefined") && (gl instanceof WebGL2RenderingContext);
-    const fluid3d = isWebGL2 ? createFluid3D(gl) : null;
+    let drawer, fluid3d;
+    if (gpu) {
+      const [{ createDrawerWebGPU }, { createFluid3DWebGPU }] = await Promise.all([
+        import("../holon-draw/draw-webgpu.js"),
+        import("../holon-draw/fluid3d-webgpu.js"),
+      ]);
+      drawer = await createDrawerWebGPU(gpu.device, { format: gpu.format, sampleCount: 4 });
+      fluid3d = await createFluid3DWebGPU(gpu.device, { context: gpu.context, format: gpu.format });
+    } else {
+      drawer = createDrawer(gl, {});
+      const isWebGL2 = (typeof WebGL2RenderingContext !== "undefined") && (gl instanceof WebGL2RenderingContext);
+      fluid3d = isWebGL2 ? createFluid3D(gl) : null;
+    }
     if (fluid3d) window.__holonFluid3D = fluid3d;
+    // One draw of holon-draw batches into the canvas: WebGL clears before it is called; WebGPU
+    // clears in the drawer's own pass.
+    const CLEAR = [0.045, 0.075, 0.105, 1];
+    const drawBatches = (opts) => gpu
+      ? drawer.draw(batches, vp, { ...opts, target: gpu.context.getCurrentTexture(), clear: CLEAR })
+      : drawer.draw(batches, vp, opts);
 
     // Load our shared SIMD128 holon_render.wasm (zero duplicate binaries!)
     const wasmResp = await fetch("../workbench/holon_render.wasm");
@@ -511,6 +548,20 @@
     $("b-zerog").addEventListener("click", () => {
       setGrav(state.gravG < 0.05 ? 1.0 : 0.0);
     });
+    // The Rule 18 probe's numbers, into the HUD's state. WebGL measures at once; WebGPU reads its
+    // pixels back asynchronously, so its measurement is a Promise and lands when it is read.
+    const takeDropCosts = ({ ice: cIce, cloud: cCld }) => {
+      state.dropIceRms = cIce.rmsPx;
+      state.dropCloudRms = cCld.rmsPx;
+      state.dropSectorLabel = cIce.rmsPx >= cCld.rmsPx ? "ice" : "cld";
+      return { ice: cIce, cloud: cCld };
+    };
+    const measureDropCosts = (rParams) => {
+      const costs = fluid3d.measureAllDropCosts(invVP, camPos, rParams);
+      return (costs && typeof costs.then === "function")
+        ? costs.then(takeDropCosts, (e) => { console.error(e); return null; })
+        : takeDropCosts(costs);
+    };
     const runFrameDropTest = () => {
       if (!fluid3d || state.inMolecules) return null;
       const rhoRel = w.holon_km_rho_rel();
@@ -518,11 +569,7 @@
       const livePNow = w.holon_km_live_pressure_atm();
       const isSupercrit = w.holon_km_dense_fluid() === 1; // the Rust world decides (T and p above water's critical point)
       const rParams = { rhoIce: rhoRel, boilT: tBoil, supercrit: isSupercrit, subId: state.subId };
-      const { ice: cIce, cloud: cCld } = fluid3d.measureAllDropCosts(invVP, camPos, rParams);
-      state.dropIceRms = cIce.rmsPx;
-      state.dropCloudRms = cCld.rmsPx;
-      state.dropSectorLabel = cIce.rmsPx >= cCld.rmsPx ? "ice" : "cld";
-      return { ice: cIce, cloud: cCld };
+      return measureDropCosts(rParams);
     };
     window.__runFrameDropTest = runFrameDropTest;
     window.__holonWasm = w;
@@ -619,19 +666,16 @@
           invertMat4(vp, invVP);
           const rParams = { rhoIce: rhoRel, boilT: tBoil, supercrit: isSupercrit, subId: state.subId };
           // Periodic Rule 18 realised frame cost check every 90 frames (single baseline 64×64 offscreen probe)
-          if (frameIdx % 90 === 15) {
-            const { ice: cIce, cloud: cCld } = fluid3d.measureAllDropCosts(invVP, camPos, rParams);
-            state.dropIceRms = cIce.rmsPx;
-            state.dropCloudRms = cCld.rmsPx;
-            state.dropSectorLabel = cIce.rmsPx >= cCld.rmsPx ? "ice" : "cld";
-          }
+          if (frameIdx % 90 === 15) measureDropCosts(rParams);
           fluid3d.render(W, H, invVP, camPos, rParams);
         } else {
-          gl.viewport(0, 0, W, H);
-          gl.clearColor(0.045, 0.075, 0.105, 1);
-          gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+          if (gl) {
+            gl.viewport(0, 0, W, H);
+            gl.clearColor(0.045, 0.075, 0.105, 1);
+            gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+          }
           collectWasmBatches(w.holon_draw_pack_km());
-          drawer.draw(batches, vp, drawOpts);
+          drawBatches(drawOpts);
         }
 
         const tMean = w.holon_km_mean_temp();
@@ -686,16 +730,18 @@
         $("s-cert").innerHTML = `Uniq(GPU) <b>Δpx=${uniqPx.toFixed(3)}</b>(${state.dropSectorLabel}) · Redund(WASM) Gauss <b>${gaussErr.toExponential(1)} Mt</b> · ${eosTag} · Rem(WASM) <b>${maxDefM.toFixed(2)}m</b> (<b>${certShards}/64</b> coarse)`;
       } else {
         // ---- TIER 3: LIVE 3D mW H₂O MOLECULES (zero-copy Rust holon-draw, up to 12,288 lit spheres!) ----
-        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-        gl.viewport(0, 0, W, H);
-        gl.clearColor(0.045, 0.075, 0.105, 1);
-        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        if (gl) {
+          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+          gl.viewport(0, 0, W, H);
+          gl.clearColor(0.045, 0.075, 0.105, 1);
+          gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        }
         const n = w.holon_mw_count();
         const zoomFrac = (state.zoom - 0.65) / 0.35;
         const dist = 22 * Math.pow(0.42, zoomFrac);
         buildVP(state.yaw, state.pitch, dist, 0, 0, 5.0, W / H, 0, 0);
         collectWasmBatches(w.holon_draw_pack_mw());
-        drawer.draw(batches, vp, drawOpts);
+        drawBatches(drawOpts);
 
         const pc = w.holon_phase_call();
         const tMw = w.holon_mw_temp();

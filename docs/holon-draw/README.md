@@ -1,16 +1,19 @@
 # docs/holon-draw: the engine the ported pages draw with
 
-`draw.js` and `text.js` here are **byte copies** of holon-draw's browser backend and text
-provider, taken from `engine/crates/holon-draw/web/` at commit **f206a4f** (2026-11-23):
+`draw.js`, `draw-webgpu.js` and `text.js` here are **byte copies** of holon-draw's browser
+backends (WebGL and WebGPU, one contract) and text provider, taken from
+`engine/crates/holon-draw/web/` at commit **f206a4f** (2026-11-23):
 
 | file | sha256 | source |
 |---|---|---|
 | draw.js | f2bc0c7ed460cfa21634ff10140ea1803ca9a617d65c961f82547ff86cde4bca | engine/crates/holon-draw/web/draw.js @ f206a4f |
+| draw-webgpu.js | aea8f6cbbec77bd9020b9589ed74b51bf7f35d95835ab4d4cccff7be2dd8b143 | engine/crates/holon-draw/web/draw-webgpu.js @ f206a4f |
 | text.js | 9ec85f6db6f36613432d07a477eff59338ff52bca46ff2e84523381fc4dcda40 | engine/crates/holon-draw/web/text.js @ f206a4f (last changed 22b2a2e) |
 
 They are vendored, not copied at deploy time (as docs/atoms-draw and docs/ladder are), so a
-page that imports them draws with the engine it was checked against. To move them forward,
-copy both files again, update this table, and rerun the checks.
+page that imports them draws with the engine it was checked against. `draw-webgpu.js` imports
+`./draw.js`, so the two move together. To move them forward, copy the files again, update this
+table, and rerun the checks.
 
 `screen.js` is **not** engine code. It is the pages' own helper. It packs holon-draw screen
 records (lines, discs, quads, text runs) in CSS pixels and hands them to `draw.js` in paint
@@ -21,6 +24,36 @@ round caps, circle strokes, and radial gradients as stacked discs.
 real GPU Chrome). Each states its pass conditions in its header. It compares the page with
 its Canvas-2D version at a named commit, renders both in the same seeded state, and saves a
 before/after pair with a pixel-difference summary.
+
+## The water cube on WebGPU
+
+`fluid3d.js` (WebGL2) runs the water cube's 64³ fluid and draws it with a raymarcher.
+`fluid3d-webgpu.js` is its WebGPU sibling: `createFluid3DWebGPU(device, { context, format })`, with
+the same methods (`reset`, `seedIce`, `addSlosh`, `step`, `render`, `measureDropCost`,
+`measureAllDropCosts`, `readStats`) and the same meaning. Its passes are WGSL compute passes, one per
+GLSL pass, in the same order with the same constants and walls; its fields are 3D `rgba16float`
+textures, the precision `fluid3d.js` stores. Its header lists what WebGPU changes: no atlas, compute
+dispatches, readbacks that return Promises, the y of the fragment position, and four reversed-edge
+`smoothstep` calls written out.
+
+The page `docs/water-cube/` runs WebGL2 by default and with `?gpu=0`. With `?gpu=1` it runs the fluid
+and the drawer on WebGPU (`fluid3d-webgpu.js`, `draw-webgpu.js`), and where the browser gives no
+WebGPU adapter it stops and says so.
+
+The check, `node checks/fluid3d_parity.mjs [--plant] [--stats]`, drives both solvers with the same
+calls in headless Chrome (`fluid3d_parity.html`, which reads `fluid3d.js` from its own bytes and adds
+one readback in memory):
+
+- BAR 1: after `reset()` every stored number of the four fields is equal on both backends.
+- BAR 2: after one step, in ten scenarios that take every branch of the passes, every stored number is
+  within 2 f16 ulps at its field's scale and at most 1 in 10,000 differ. On the Apple M4 (Chrome 159),
+  five scenarios are equal bit for bit, the others differ in 3 to 110 of 3,145,728 numbers, by at most
+  1.5 ulps.
+- `--plant` runs 23 Jacobi sweeps in place of 24; BAR 2 fails in all ten (31.5 to 61 ulps).
+- `--stats` runs 1,000 steps of two scenarios and prints each field's difference between the
+  backends beside a control, WebGL against itself with one water fraction moved by one f16 ulp at the
+  start. The solver amplifies a one-ulp difference; the backends' difference at 50, 200 and 1,000
+  steps is the size the control's is.
 
 ## Marks from the kernel
 

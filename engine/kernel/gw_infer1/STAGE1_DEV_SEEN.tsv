@@ -1,0 +1,177 @@
+2026-12-21	A1	build_ratchet.sh	bytes	R-N trace	518736	test/a1.mjs standard output
+2026-12-21	A1	build_ratchet.sh	bytes	R-W trace_engine.wasm	43659	test/a1.mjs standard output
+2026-12-21	A1	build_ratchet.sh	bytes	gwrun	161508312	test/a1.mjs standard output
+2026-12-21	A1	build_ratchet.sh	bytes	pingw	162582744	test/a1.mjs standard output
+2026-12-21	A1	build_ratchet.sh	sha256	R-N trace	91bb06583976946b058b50dbcfb814b551b3c54080d0bd7acd9bdd19fb879374	test/a1.mjs standard output
+2026-12-21	A1	build_ratchet.sh	sha256	R-W trace_engine.wasm	8ef7581efb34448c6cc2b79368cabb5ed4e2253876ea5108e2954a88c7a55e4f	test/a1.mjs standard output
+2026-12-21	A1	build_ratchet.sh	sha256	gwrun	dc231ab30deab74cc1153924237e457828efe2e301432eb24a982c0e39e33a56	test/a1.mjs standard output
+2026-12-21	A1	build_ratchet.sh	sha256	pingw	97ec7a7699b63f22f27fa20a69c96d5250964a5cb815e4f5833b80034bdc4d1b	test/a1.mjs standard output
+2026-12-21	A1	cores.mjs	core sha256	S16	cded2338b57afb0d029f89e3e643fd77d5b4d2d9edb3dd26e6bdf56d7b22643c	test/a1.mjs standard output
+2026-12-21	A1	cores.mjs	core sha256	S32	3068d47c9243e4250246270486f2707410cb6752ab4a8868443915012ad8a755	test/a1.mjs standard output
+2026-12-21	A1	cores.mjs	core sha256	S32P	f70749124a835ab72ffc6f912ec30ad24d19a64c53df0bf566fb7b224a08b144	test/a1.mjs standard output
+2026-12-21	A1	cores.mjs	core sha256	S64	58874f3a784ec410687b77ef0870df0efa599ee8b722a254b4c421e850ba75e9	test/a1.mjs standard output
+2026-12-21	A1	cores.mjs	sequence sha256	T1	40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880	test/a1.mjs standard output
+2026-12-21	A1	cores.mjs	sequence sha256	T2	79fda864b037c833ef88f32097e0739845e5ff2afe1699f3de2904ea6fd75edf	test/a1.mjs standard output
+2026-12-21	A1	cores.mjs	sequence sha256	T3	e936cbec6dfc003b025c7a7c0a802f4d60356092dcee1c2660604e4c0b63e27b	test/a1.mjs standard output
+2026-12-21	A1	cores.mjs	sequence sha256	T4	f4b8344e39c961fbbb36dc6954f70b5d090bebc966f6448caf46a4e9d5cc317f	test/a1.mjs standard output
+2026-12-21	A1	gwrun	run line	H-R/S16/T1	steps 256 written 256 refused - sha256 bd09dfeac1a2d23f73d4a1dfc1bd79383dc07195531fc4799c2923c513310053	test/a1.mjs standard output
+2026-12-21	A1	gwrun	run line	H-R/S16/T2	steps 256 written 256 refused - sha256 a2ed1c8ff6db13e6715ec4234840f7e17f8b19c53174ba4cd5a898616740ca43	test/a1.mjs standard output
+2026-12-21	A1	gwrun	run line	H-R/S16/T3	steps 256 written 256 refused - sha256 611b51b9b2bceff6f74cad5dd4ce87c72d614f251a544cbb3e952887cbde8fa0	test/a1.mjs standard output
+2026-12-21	A1	gwrun	run line	H-R/S16/T4	steps 200 written 200 refused - sha256 cc2e88201bd84f09b166c7f532dfedb6ee60654ee5ad1981478d29b66a85ff97	test/a1.mjs standard output
+2026-12-21	A1	gwrun	run line	H-R/S32/T1	steps 256 written 0 refused 256 from 0 sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	test/a1.mjs standard output
+2026-12-21	A1	gwrun	run line	H-R/S32/T1	steps 256 written 256 refused - sha256 0d516a674984b866f7dd803a4d29fcfda4af0fdb529f62823cded51b09570836	test/a1.mjs standard output
+2026-12-21	A1	gwrun	run line	H-R/S32/T2	steps 256 written 256 refused - sha256 be3b9838cefe0f21565f5bb796a945d22c75852e61275a9c3f80f7b895cb3c41	test/a1.mjs standard output
+2026-12-21	A1	gwrun	run line	H-R/S32/T3	steps 256 written 256 refused - sha256 5c3e5bc353984efdf7e3e9298d7e3c50115486831bb7ea4ca45a0fda5aecc279	test/a1.mjs standard output
+2026-12-21	A1	gwrun	run line	H-R/S32/T4	steps 200 written 200 refused - sha256 3f519cf2aaebdc432ea6724329602ead90c9c2d3b6059490cb0e97a4ba6a4204	test/a1.mjs standard output
+2026-12-21	A1	gwrun	run line	H-R/S32P/T1	steps 256 written 256 refused - sha256 54afbb8f59fc31980a32aea811d4caa420d8af9a3843f9873f25a3b908dc622d	test/a1.mjs standard output
+2026-12-21	A1	gwrun	run line	H-R/S32P/T2	steps 256 written 256 refused - sha256 d84e28d30dd816df7f54e0f6b78e8f9c68f1f72d32e3cb5c45197f5221670ea8	test/a1.mjs standard output
+2026-12-21	A1	gwrun	run line	H-R/S32P/T3	steps 256 written 256 refused - sha256 6ff602f8c680e34f4c50cc700762cdcc95f9f214ac48f3f4f1ea79e28554e47e	test/a1.mjs standard output
+2026-12-21	A1	gwrun	run line	H-R/S32P/T4	steps 200 written 200 refused - sha256 c3b784fd2cc8417a3520815ff9bf1b287257c4c867cdff3078bcc0515336e743	test/a1.mjs standard output
+2026-12-21	A1	gwrun	run line	H-R/S64/T1	steps 256 written 256 refused - sha256 74586116f549e3eeca510b7217d32cdc1ee4b1cbbf359205e85d96a1ab436bc5	test/a1.mjs standard output
+2026-12-21	A1	gwrun	run line	H-R/S64/T2	steps 256 written 256 refused - sha256 127cc265d65361da23420a0e4dd91006f8f0fde6dc658ab2f8b3720372538742	test/a1.mjs standard output
+2026-12-21	A1	gwrun	run line	H-R/S64/T3	steps 256 written 256 refused - sha256 151fc5436120bcca7206f635368f12246e6cc0c5545cc015a085d98b707394e4	test/a1.mjs standard output
+2026-12-21	A1	gwrun	run line	H-R/S64/T4	steps 200 written 200 refused - sha256 d724ebfcdcdc870387c92291e856e55b569a0e0674b981237fe5e3e35dc764c6	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	gw-state sha256	K-S/S32/T2	11304518df740b2cc76b168808ce9eada08c310eb23d45fee483a041f6fcaa9f	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-J/S16/T1	steps 256 written 256 refused - sha256 bd09dfeac1a2d23f73d4a1dfc1bd79383dc07195531fc4799c2923c513310053	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-J/S16/T2	steps 256 written 256 refused - sha256 a2ed1c8ff6db13e6715ec4234840f7e17f8b19c53174ba4cd5a898616740ca43	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-J/S16/T3	steps 256 written 256 refused - sha256 611b51b9b2bceff6f74cad5dd4ce87c72d614f251a544cbb3e952887cbde8fa0	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-J/S16/T4	steps 200 written 200 refused - sha256 cc2e88201bd84f09b166c7f532dfedb6ee60654ee5ad1981478d29b66a85ff97	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-J/S32/T1	steps 256 written 256 refused - sha256 0d516a674984b866f7dd803a4d29fcfda4af0fdb529f62823cded51b09570836	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-J/S32/T2	steps 256 written 256 refused - sha256 be3b9838cefe0f21565f5bb796a945d22c75852e61275a9c3f80f7b895cb3c41	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-J/S32/T3	steps 256 written 256 refused - sha256 5c3e5bc353984efdf7e3e9298d7e3c50115486831bb7ea4ca45a0fda5aecc279	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-J/S32/T4	steps 200 written 200 refused - sha256 3f519cf2aaebdc432ea6724329602ead90c9c2d3b6059490cb0e97a4ba6a4204	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-J/S32P/T1	steps 256 written 256 refused - sha256 54afbb8f59fc31980a32aea811d4caa420d8af9a3843f9873f25a3b908dc622d	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-J/S32P/T2	steps 256 written 256 refused - sha256 d84e28d30dd816df7f54e0f6b78e8f9c68f1f72d32e3cb5c45197f5221670ea8	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-J/S32P/T3	steps 256 written 256 refused - sha256 6ff602f8c680e34f4c50cc700762cdcc95f9f214ac48f3f4f1ea79e28554e47e	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-J/S32P/T4	steps 200 written 200 refused - sha256 c3b784fd2cc8417a3520815ff9bf1b287257c4c867cdff3078bcc0515336e743	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-J/S64/T1	steps 256 written 256 refused - sha256 74586116f549e3eeca510b7217d32cdc1ee4b1cbbf359205e85d96a1ab436bc5	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-J/S64/T2	steps 256 written 256 refused - sha256 127cc265d65361da23420a0e4dd91006f8f0fde6dc658ab2f8b3720372538742	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-J/S64/T3	steps 256 written 256 refused - sha256 151fc5436120bcca7206f635368f12246e6cc0c5545cc015a085d98b707394e4	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-J/S64/T4	steps 200 written 200 refused - sha256 d724ebfcdcdc870387c92291e856e55b569a0e0674b981237fe5e3e35dc764c6	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-S/S16/T1	steps 256 written 256 refused - sha256 bd09dfeac1a2d23f73d4a1dfc1bd79383dc07195531fc4799c2923c513310053	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-S/S16/T2	steps 256 written 256 refused - sha256 a2ed1c8ff6db13e6715ec4234840f7e17f8b19c53174ba4cd5a898616740ca43	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-S/S16/T3	steps 256 written 256 refused - sha256 611b51b9b2bceff6f74cad5dd4ce87c72d614f251a544cbb3e952887cbde8fa0	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-S/S16/T4	steps 200 written 200 refused - sha256 cc2e88201bd84f09b166c7f532dfedb6ee60654ee5ad1981478d29b66a85ff97	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-S/S32/T1	steps 256 written 256 refused - sha256 0d516a674984b866f7dd803a4d29fcfda4af0fdb529f62823cded51b09570836	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-S/S32/T2	steps 256 written 256 refused - sha256 be3b9838cefe0f21565f5bb796a945d22c75852e61275a9c3f80f7b895cb3c41	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-S/S32/T3	steps 256 written 256 refused - sha256 5c3e5bc353984efdf7e3e9298d7e3c50115486831bb7ea4ca45a0fda5aecc279	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-S/S32/T4	steps 200 written 200 refused - sha256 3f519cf2aaebdc432ea6724329602ead90c9c2d3b6059490cb0e97a4ba6a4204	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-S/S32P/T1	steps 256 written 256 refused - sha256 54afbb8f59fc31980a32aea811d4caa420d8af9a3843f9873f25a3b908dc622d	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-S/S32P/T2	steps 256 written 256 refused - sha256 d84e28d30dd816df7f54e0f6b78e8f9c68f1f72d32e3cb5c45197f5221670ea8	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-S/S32P/T3	steps 256 written 256 refused - sha256 6ff602f8c680e34f4c50cc700762cdcc95f9f214ac48f3f4f1ea79e28554e47e	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-S/S32P/T4	steps 200 written 200 refused - sha256 c3b784fd2cc8417a3520815ff9bf1b287257c4c867cdff3078bcc0515336e743	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-S/S64/T1	steps 256 written 256 refused - sha256 74586116f549e3eeca510b7217d32cdc1ee4b1cbbf359205e85d96a1ab436bc5	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-S/S64/T2	steps 256 written 256 refused - sha256 127cc265d65361da23420a0e4dd91006f8f0fde6dc658ab2f8b3720372538742	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-S/S64/T3	steps 256 written 256 refused - sha256 151fc5436120bcca7206f635368f12246e6cc0c5545cc015a085d98b707394e4	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	K-S/S64/T4	steps 200 written 200 refused - sha256 d724ebfcdcdc870387c92291e856e55b569a0e0674b981237fe5e3e35dc764c6	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	R-W/S16/T1	steps 256 written 256 refused - sha256 bd09dfeac1a2d23f73d4a1dfc1bd79383dc07195531fc4799c2923c513310053	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	R-W/S16/T2	steps 256 written 256 refused - sha256 a2ed1c8ff6db13e6715ec4234840f7e17f8b19c53174ba4cd5a898616740ca43	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	R-W/S16/T3	steps 256 written 256 refused - sha256 611b51b9b2bceff6f74cad5dd4ce87c72d614f251a544cbb3e952887cbde8fa0	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	R-W/S16/T4	steps 200 written 200 refused - sha256 cc2e88201bd84f09b166c7f532dfedb6ee60654ee5ad1981478d29b66a85ff97	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	R-W/S32/T1	steps 256 written 256 refused - sha256 0d516a674984b866f7dd803a4d29fcfda4af0fdb529f62823cded51b09570836	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	R-W/S32/T2	steps 256 written 256 refused - sha256 be3b9838cefe0f21565f5bb796a945d22c75852e61275a9c3f80f7b895cb3c41	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	R-W/S32/T3	steps 256 written 256 refused - sha256 5c3e5bc353984efdf7e3e9298d7e3c50115486831bb7ea4ca45a0fda5aecc279	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	R-W/S32/T4	steps 200 written 200 refused - sha256 3f519cf2aaebdc432ea6724329602ead90c9c2d3b6059490cb0e97a4ba6a4204	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	R-W/S32P/T1	steps 256 written 256 refused - sha256 54afbb8f59fc31980a32aea811d4caa420d8af9a3843f9873f25a3b908dc622d	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	R-W/S32P/T2	steps 256 written 256 refused - sha256 d84e28d30dd816df7f54e0f6b78e8f9c68f1f72d32e3cb5c45197f5221670ea8	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	R-W/S32P/T3	steps 256 written 256 refused - sha256 6ff602f8c680e34f4c50cc700762cdcc95f9f214ac48f3f4f1ea79e28554e47e	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	R-W/S32P/T4	steps 200 written 200 refused - sha256 c3b784fd2cc8417a3520815ff9bf1b287257c4c867cdff3078bcc0515336e743	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	R-W/S64/T1	steps 256 written 256 refused - sha256 74586116f549e3eeca510b7217d32cdc1ee4b1cbbf359205e85d96a1ab436bc5	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	R-W/S64/T2	steps 256 written 256 refused - sha256 127cc265d65361da23420a0e4dd91006f8f0fde6dc658ab2f8b3720372538742	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	R-W/S64/T3	steps 256 written 256 refused - sha256 151fc5436120bcca7206f635368f12246e6cc0c5545cc015a085d98b707394e4	test/a1.mjs standard output
+2026-12-21	A1	node/produce.mjs	run line	R-W/S64/T4	steps 200 written 200 refused - sha256 d724ebfcdcdc870387c92291e856e55b569a0e0674b981237fe5e3e35dc764c6	test/a1.mjs standard output
+2026-12-21	A1	node/rn.mjs	run line	R-N/S16/T1	steps 256 written 256 refused - sha256 bd09dfeac1a2d23f73d4a1dfc1bd79383dc07195531fc4799c2923c513310053	test/a1.mjs standard output
+2026-12-21	A1	node/rn.mjs	run line	R-N/S16/T2	steps 256 written 256 refused - sha256 a2ed1c8ff6db13e6715ec4234840f7e17f8b19c53174ba4cd5a898616740ca43	test/a1.mjs standard output
+2026-12-21	A1	node/rn.mjs	run line	R-N/S16/T3	steps 256 written 256 refused - sha256 611b51b9b2bceff6f74cad5dd4ce87c72d614f251a544cbb3e952887cbde8fa0	test/a1.mjs standard output
+2026-12-21	A1	node/rn.mjs	run line	R-N/S16/T4	steps 200 written 200 refused - sha256 cc2e88201bd84f09b166c7f532dfedb6ee60654ee5ad1981478d29b66a85ff97	test/a1.mjs standard output
+2026-12-21	A1	node/rn.mjs	run line	R-N/S32/T1	steps 256 written 256 refused - sha256 0d516a674984b866f7dd803a4d29fcfda4af0fdb529f62823cded51b09570836	test/a1.mjs standard output
+2026-12-21	A1	node/rn.mjs	run line	R-N/S32/T2	steps 256 written 256 refused - sha256 be3b9838cefe0f21565f5bb796a945d22c75852e61275a9c3f80f7b895cb3c41	test/a1.mjs standard output
+2026-12-21	A1	node/rn.mjs	run line	R-N/S32/T3	steps 256 written 256 refused - sha256 5c3e5bc353984efdf7e3e9298d7e3c50115486831bb7ea4ca45a0fda5aecc279	test/a1.mjs standard output
+2026-12-21	A1	node/rn.mjs	run line	R-N/S32/T4	steps 200 written 200 refused - sha256 3f519cf2aaebdc432ea6724329602ead90c9c2d3b6059490cb0e97a4ba6a4204	test/a1.mjs standard output
+2026-12-21	A1	node/rn.mjs	run line	R-N/S32P/T1	steps 256 written 256 refused - sha256 54afbb8f59fc31980a32aea811d4caa420d8af9a3843f9873f25a3b908dc622d	test/a1.mjs standard output
+2026-12-21	A1	node/rn.mjs	run line	R-N/S32P/T2	steps 256 written 256 refused - sha256 d84e28d30dd816df7f54e0f6b78e8f9c68f1f72d32e3cb5c45197f5221670ea8	test/a1.mjs standard output
+2026-12-21	A1	node/rn.mjs	run line	R-N/S32P/T3	steps 256 written 256 refused - sha256 6ff602f8c680e34f4c50cc700762cdcc95f9f214ac48f3f4f1ea79e28554e47e	test/a1.mjs standard output
+2026-12-21	A1	node/rn.mjs	run line	R-N/S32P/T4	steps 200 written 200 refused - sha256 c3b784fd2cc8417a3520815ff9bf1b287257c4c867cdff3078bcc0515336e743	test/a1.mjs standard output
+2026-12-21	A1	node/rn.mjs	run line	R-N/S64/T1	steps 256 written 256 refused - sha256 74586116f549e3eeca510b7217d32cdc1ee4b1cbbf359205e85d96a1ab436bc5	test/a1.mjs standard output
+2026-12-21	A1	node/rn.mjs	run line	R-N/S64/T2	steps 256 written 256 refused - sha256 127cc265d65361da23420a0e4dd91006f8f0fde6dc658ab2f8b3720372538742	test/a1.mjs standard output
+2026-12-21	A1	node/rn.mjs	run line	R-N/S64/T3	steps 256 written 256 refused - sha256 151fc5436120bcca7206f635368f12246e6cc0c5545cc015a085d98b707394e4	test/a1.mjs standard output
+2026-12-21	A1	node/rn.mjs	run line	R-N/S64/T4	steps 200 written 200 refused - sha256 d724ebfcdcdc870387c92291e856e55b569a0e0674b981237fe5e3e35dc764c6	test/a1.mjs standard output
+2026-12-21	A2	cmp.mjs logits	differing bits, 16 pin files	pin:H-R	0	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs logits	differing bits, 16 pin files	pin:K-J	0	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs logits	differing bits, 16 pin files	pin:K-S	0	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs logits	differing bits, 16 pin files	pin:R-N	0	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs logits	differing bits, 16 pin files	pin:R-W	0	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs logits	differing logits, 16 normalised pin files	K-S:H-R	0	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs logits	differing logits, 16 normalised pin files	K-S:K-J	0	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs logits	differing logits, 16 normalised pin files	K-S:R-N	0	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs logits	differing logits, 16 normalised pin files	K-S:R-W	0	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs logits	differing logits, 16 pin files	pin:H-R	0	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs logits	differing logits, 16 pin files	pin:K-J	0	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs logits	differing logits, 16 pin files	pin:K-S	0	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs logits	differing logits, 16 pin files	pin:R-N	0	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs logits	differing logits, 16 pin files	pin:R-W	0	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs timing	L (neutral module, A A2 B B2 all neutral)	DEV/NEUTRAL	0.0038579089862316083	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs timing	L (neutral module, A A2 B B2 all neutral)	DEV/NEUTRAL	0.00550160578367329	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs timing	M	DEV/NEUTRAL	2	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs timing	ln_r nullA session 1 (neutral module)	DEV/NEUTRAL	-0.001719687115938335	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs timing	ln_r nullA session 1 (neutral module)	DEV/NEUTRAL	-0.0038579089862316083	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs timing	ln_r nullB session 1 (neutral module)	DEV/NEUTRAL	-0.00042140410422369115	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs timing	ln_r nullB session 1 (neutral module)	DEV/NEUTRAL	-0.00550160578367329	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs timing	ln_r real session 1 (neutral module)	DEV/NEUTRAL	-0.00570807996255696	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs timing	ln_r real session 1 (neutral module)	DEV/NEUTRAL	0.002351513675779617	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs timing	own_L	DEV/NEUTRAL	0.0038579089862316083	test/a2.mjs standard output
+2026-12-21	A2	cmp.mjs timing	own_L	DEV/NEUTRAL	0.00550160578367329	test/a2.mjs standard output
+2026-12-21	B	page/driver.mjs --regime	chromium	regime.json	158.0.8127.88	test/b.mjs standard output
+2026-12-21	B	page/driver.mjs --regime	tick_ms	regime.json	0.004999998956918716	test/b.mjs standard output
+2026-12-21	B	page/host.js block	median over blocks of (A2 sum / A sum)	K-S/C/S32 nullA T2,T3	1.0002	test/b.mjs standard output
+2026-12-21	B	page/host.js block	median over blocks of (A2 sum / A sum)	K-S/C/S32 nullA T2,T3	1.0112	test/b.mjs standard output
+2026-12-21	B	page/host.js block	pass ms median A (12 passes)	K-S/C/S32 nullA T2,T3	656.567	test/b.mjs standard output
+2026-12-21	B	page/host.js block	pass ms median A (12 passes)	K-S/C/S32 nullA T2,T3	656.900	test/b.mjs standard output
+2026-12-21	B	page/host.js block	pass ms median A2 (12 passes)	K-S/C/S32 nullA T2,T3	636.735	test/b.mjs standard output
+2026-12-21	B	page/host.js block	pass ms median A2 (12 passes)	K-S/C/S32 nullA T2,T3	671.878	test/b.mjs standard output
+2026-12-21	B	page/host.js config	tick_ms	page	0.004999998956918716	test/b.mjs standard output
+2026-12-21	B	page/host.js config (P10c probe)	tick_ms	page without COEP	0.09999999962747097	test/b.mjs standard output
+2026-12-21	B	page/host.js warmup+block	pass ms median A (5 passes)	NEUTRAL/T1	106.390	test/b.mjs standard output
+2026-12-21	B	page/host.js warmup+block	pass ms median A (5 passes)	NEUTRAL/T1	109.070	test/b.mjs standard output
+2026-12-21	B	page/host.js warmup+block	pass ms median A2 (5 passes)	NEUTRAL/T1	106.385	test/b.mjs standard output
+2026-12-21	B	page/host.js warmup+block	pass ms median A2 (5 passes)	NEUTRAL/T1	106.505	test/b.mjs standard output
+2026-12-21	C1	build_rten.sh	sha256 of rt-unopt/rten_bg.wasm	RT	f1a6b0f84bd879d9405979bfae3f531faf2702455585f2470d0c74e146b8d594	test/c1.mjs standard output
+2026-12-21	C1	build_rten.sh	sha256 of rt/rten_bg.wasm	RT	860c955dba0612bfcfcceb15682c8b828ba1f2a88bc51cb79d0d78e1ff1dd1ae	test/c1.mjs standard output
+2026-12-21	C1	onnx_gen.mjs	sector count (--count), plant a	S32/batch	32	test/c1.mjs standard output
+2026-12-21	C1	onnx_gen.mjs	sector count (--count), plant a	S32/past	32	test/c1.mjs standard output
+2026-12-21	C1	onnx_gen.mjs	sector count (--count), plant a.block2	S32/batch	32	test/c1.mjs standard output
+2026-12-21	C1	onnx_gen.mjs	sector count (--count), plant a.block2	S32/past	32	test/c1.mjs standard output
+2026-12-21	C1	onnx_gen.mjs	sector count (--count), plant a.side1.unit5	S32/batch	32	test/c1.mjs standard output
+2026-12-21	C1	onnx_gen.mjs	sector count (--count), plant a.side1.unit5	S32/past	32	test/c1.mjs standard output
+2026-12-21	C1	onnx_gen.mjs	sector count (--count), plant b	S32/batch	32	test/c1.mjs standard output
+2026-12-21	C1	onnx_gen.mjs	sector count (--count), plant b	S32/past	32	test/c1.mjs standard output
+2026-12-21	C1	onnx_gen.mjs	sector count (--count), plant c	S32/batch	32640	test/c1.mjs standard output
+2026-12-21	C1	onnx_gen.mjs	sector count (--count), plant c	S32/past	255	test/c1.mjs standard output
+2026-12-21	C1	onnx_gen.mjs	sector count (--count), plant d	S32/batch	0	test/c1.mjs standard output
+2026-12-21	C1	onnx_gen.mjs	sector count (--count), plant d	S32/past	0	test/c1.mjs standard output
+2026-12-21	C1	onnx_gen.mjs	sector count (--count), plant units4	S32/batch	128	test/c1.mjs standard output
+2026-12-21	C1	onnx_gen.mjs	sector count (--count), plant units4	S32/past	128	test/c1.mjs standard output
+2026-12-21	C2	ks_write.mjs --all --count	plant (c) sector: entries differing between wpe rows 0 and 1	G8 KS S16Z	192	test/c2.mjs standard output
+2026-12-21	C2	ks_write.mjs --all --count	plant (c) sector: entries differing between wpe rows 0 and 1	G8 KS S32PZ	192	test/c2.mjs standard output
+2026-12-21	C2	ks_write.mjs --all --count	plant (c) sector: entries differing between wpe rows 0 and 1	G8 KS S32Z	192	test/c2.mjs standard output
+2026-12-21	C2	ks_write.mjs --all --count	plant (c) sector: entries differing between wpe rows 0 and 1	G8 KS S64Z	192	test/c2.mjs standard output
+2026-12-21	C2	ks_write.mjs --plant c --count	plant (c) sector: entries differing between wpe rows 0 and 1	G8 KS S32Z P8	192	test/c2.mjs standard output
+2026-12-21	E	gates/g0.mjs	plant P0 sector	-	1	$S/dev/e/g0/green1/gates/g0.out
+2026-12-21	E	gates/g11.mjs	beside	-	G11 beside: ks/engine.wasm: absent	$S/dev/e/g11/green/gates/g11.pre.before.out
+2026-12-21	E	gates/g11.mjs	beside	-	G11 beside: ort/ort-wasm-simd-threaded.wasm: absent	$S/dev/e/g11/green/gates/g11.pre.before.out
+2026-12-21	E	gates/g11.mjs	beside	-	G11 beside: ort/ort-wasm-simd-threaded.wasm: imports 102 (a.b a.c a.d a.e a.f a.g a.h a.i a.j a.k a.l a.m a.n a.o a.p a.q a.r a.s a.t a.u a.v a.w a.x a.y a.z a.A a.B a.C a.D a.E a.F a.G a.H a.I a.J a.K a.L a.M a.N a.O a.P a.Q a.R a.S a.T a.U a.V a.W a.X a.Y a.Z a._ a.$ a.aa a.ba a.ca a.da a.ea a.fa a.ga a.ha a.ia a.ja a.ka a.la a.ma a.na a.oa a.pa a.qa a.ra a.sa a.ta a.ua a.va a.wa a.xa a.ya a.za a.Aa a.Ba a.Ca a.Da a.Ea a.Fa a.Ga a.Ha a.Ia a.Ja a.Ka a.La a.Ma a.Na a.Oa a.Pa a.Qa a.Ra a.Sa a.Ta a.Ua a.Va a.a), memory 256 65536	$S/dev/e/g11/green/gates/g11.pre.before.out
+2026-12-21	E	gates/g11.mjs	beside	-	G11 beside: rt-unopt/rten_bg.wasm: imports 5 (wbg.__wbg_tensor_new wbg.__wbg_tensor_unwrap wbg.__wbg___wbindgen_throw_b855445ff6a94295 wbg.__wbindgen_init_externref_table wbg.__wbindgen_cast_2241b6af4c4b2941), memory 19	$S/dev/e/g11/green/gates/g11.pre.before.out
+2026-12-21	E	gates/g11.mjs	beside	-	G11 beside: rt/rten_bg.wasm: imports 5 (wbg.__wbg_tensor_new wbg.__wbg_tensor_unwrap wbg.__wbg___wbindgen_throw_b855445ff6a94295 wbg.__wbindgen_init_externref_table wbg.__wbindgen_cast_2241b6af4c4b2941), memory 19	$S/dev/e/g11/green/gates/g11.pre.before.out
+2026-12-21	E	gates/g11.mjs	beside	-	G11 beside: trace_engine.wasm: imports 0, memory 17	$S/dev/e/g11/green/gates/g11.pre.before.out
+2026-12-21	E	gates/g11.mjs	chromium	-	chromium 158.0.8127.88 ($S/dev/e/g11/green/regime.json)	$S/dev/e/g11/green/gates/g11.pre.before.out
+2026-12-21	E	gates/g11.mjs	gw.wasm imports	-	gw.wasm imports 0, sha256 319939cf24901a455ad4d87ce4cda6444ae80c9194be1417806e786475e2a9c6	$S/dev/e/g11/green/gates/g11.pre.before.out
+2026-12-21	E	gates/g11.mjs	gw.wasm memory	-	gw.wasm memory 126 126	$S/dev/e/g11/green/gates/g11.pre.before.out
+2026-12-21	E	gates/g11.mjs	gw.wasm memory.grow	-	gw.wasm memory.grow 0	$S/dev/e/g11/green/gates/g11.pre.before.out
+2026-12-21	E	gates/g11.mjs	kernel.wasm imports	-	kernel.wasm imports 0, sha256 ce5ead1d0b121d3c5351a825c99e1a3970541ad2377969e153b81969bdf657d8	$S/dev/e/g11/green/gates/g11.pre.before.out
+2026-12-21	E	gates/g11.mjs	kernel.wasm memory	-	kernel.wasm memory 1786 1786	$S/dev/e/g11/green/gates/g11.pre.before.out
+2026-12-21	E	gates/g11.mjs	kernel.wasm memory.grow	-	kernel.wasm memory.grow 0	$S/dev/e/g11/green/gates/g11.pre.before.out
+2026-12-21	E	gates/g11.mjs	node	-	node v22.23.5	$S/dev/e/g11/green/gates/g11.pre.before.out
+2026-12-21	E	gates/g11.mjs	plant P11 sector	-	1	$S/dev/e/g11/green/gates/g11.pre.before.out
+2026-12-21	E	gates/g11.mjs	rustc	-	rustc rustc 1.95.0 (59807616e 2026-04-14)	$S/dev/e/g11/green/gates/g11.pre.before.out
+2026-12-21	E	gates/g11.mjs	wasm-tools	-	wasm-tools wasm-tools 1.263.0 (7a2fa422c 2026-10-30)	$S/dev/e/g11/green/gates/g11.pre.before.out
+2026-12-21	E	provenance.mjs	chromium version	-	158.0.8127.88	test/e.mjs standard output

@@ -202,7 +202,7 @@
   (if (local.get $inv) (then (call $temporal (i32.const 1))))
   (loop $hops
     (local.set $h (select (i32.sub (i32.const 14) (local.get $i)) (local.get $i) (local.get $inv)))
-    (local.set $hit (call $hit (i32.const 1) (local.get $h)))
+    (local.set $hit (call $hit (i32.const 1) (i32.add (local.get $h) (i32.const 1))))
     (local.set $a (i32.shr_u (call $hopcode (local.get $h)) (i32.const 2)))
     (local.set $w (i32.and (call $hopcode (local.get $h)) (i32.const 3)))
     (if (i32.and (local.get $inv) (local.get $hit)) (then (call $contact (i32.const 1))))

@@ -117,8 +117,8 @@ export async function cluster({L,populations,order=3,beats=1,tolerance=1e-6,work
   if(!Number.isInteger(L)||L<2||L%2||L>65535||!Number.isSafeInteger(beats)||beats<1)
     throw new RangeError('invalid even box or beat count');
   // At the first pulse the state is still spatially constant. Each axis
-  // has at most 6t-1 remaining units (PAIR_B starts after X1 Y1 Z2).
-  const kernelL=causal?Math.min(L,12*beats):L;
+  // has at most 6t remaining units (PAIR_B starts after X1 Y1).
+  const kernelL=causal?Math.min(L,12*beats+2):L;
   const p=(kernelL/L)**3/8;
   const {pages}=layout(limit,kernelL,true,{relative:true,jet,memoryMiB});
   const samples=[];

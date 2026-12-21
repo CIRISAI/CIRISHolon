@@ -687,3 +687,44 @@ passed, 1 failed (`m0_e`, 8,044 passes past a wall), and `build_s5.sh` gives the
 
 `PINS5_SHAPE.md` carries `m4` and `scene0`. `pins5.sha256` holds the digests of `pins5.json`,
 `src_s5/9a_table5.wat` and `kernel_s5.wasm`, as `pins4.sha256` does for S4.
+
+## Amendment 8, ten plants red outside their lists on the pinned gates (2026-12-21)
+
+Written after the first plant run with `pins5.json` and the control green, and before the rerun.
+It applies the research lead's ruled principle (Amendment 3, and Amendment 5 item 2): each list
+gains the gates its own gate rows turn red, and the rule stands. The application is the
+session's and is shown to the research lead.
+
+What was already seen when this was written (`s5_runs/plants5_run2.log`): the control 8 of 8;
+35 of 35 plants turn their first-named gate red; 25 of 35 turn no gate outside their list; ten
+turn M6 or M4 red outside it. Two gate rows cause it, both read for the first time in this run:
+
+- **M6's dir-3 quantities by bits** (Amendment 5 item 1, Amendment 7 item 2). A plant that moves
+  `framed5`'s or `fence5`'s trajectory moves the energies its dir-3 rows carry, so M6 goes red
+  with M1. Nine plants: under `:529` `framed5` traps and its rows are not read; under `:533`
+  `framed5` starts from a refused init and posts no row; under the other seven the first dir-3
+  quantity of `framed5` differs from the pin (`:530` `0x40640e502f28af35`, `:534`
+  `0xc06435acd83481fb`, `:535` `0x4064096ff590e2bd`, `:542` `0x40640e502eda6de9`, `:544`
+  `0x404246f3e7225bee`, `:546` `0x40640e994d8634ed`, `:547` `0x40640e373be84ff0`, against the
+  pinned `0x40640e502eda6ee2`).
+- **M4's `ledger_count ≤ 2·E`** with `E` the pinned count, 38 (`SCAFFOLD.md` §15.4's M4 row,
+  Amendment 7 item 1). A plant that changes how many steps carry a transition changes
+  `ledger_count` against the pinned `2·E` = 76: `:535` reads 80 and `:556` reads 112.
+
+The lists, superseding Amendments 3 and 5 for these ten rows (first-named gate first; every other
+row stands):
+
+| plant (`SCAFFOLD.md` line) | list |
+|---|---|
+| `$m_round` as `f64.trunc` (`:529`) | M1; also M3, M4, M11, M7, M6 |
+| SHAKE's stop at `1e-9` (`:530`) | M1; also M3, M11, M4, M6 |
+| SCENE1's row 143 `om_z` (`:533`) | M2; also M1, M4, M11, M6 |
+| Coulomb's `1.0/RC` dropped (`:534`) | M1; also M3, M11, M6; M4 may |
+| `flj_c` from `x6` alone (`:535`) | M1; also M3, M11, M4, M6 |
+| the kick `f·(a·dt)` (`:542`) | M1; also M3, M11, M6 |
+| the cell's `f64.floor` as `f64.trunc` (`:544`) | M1; also M6; M7 may |
+| the group kick over the first molecule's mass (`:546`) | M1; also M6; M4 may |
+| the element's `dv` from the first member's `F` (`:547`) | M1; also M6; M4 may |
+| dwell of 2 (`:556`) | M6; also M1, M4 |
+
+`plants5.mjs` carries these lists in a commit of its own, and the plants are run again on them.

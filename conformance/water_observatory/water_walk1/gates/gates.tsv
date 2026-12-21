@@ -1,0 +1,15 @@
+# gates.tsv
+# machine: {"node":"v26.3.0","os":"Darwin 25.5.0 arm64","cpu":"Apple M4","git":"324228b2dd0bc090a7623767462fedd9a4ccf84d"}
+# referee: ww_ref 1f8e857c540b83aa4bfe720ea84f54d08c49d352d6a17794ff4e37f1c3210e9f
+# kernel: kernel_ww.wasm 8cc8d599c31150e9801218a0593216405d9e6bf37deef983a22328c66b8b1f4e
+gate	record	verdict	plant
+G1	g1.tsv	GREEN	CONVICTED
+G2	g2.tsv	RED	CONVICTED
+G3 L=64	g3_L64.tsv	GREEN	ALL CONVICTED
+G3 L=128	g3_L128.tsv	GREEN	ALL CONVICTED
+G3 device check	g3_chrome.tsv	GREEN	CONVICTED
+G4	g4.tsv	GREEN	CONVICTED
+G5	g5.tsv	GREEN	CONVICTED
+G6 L=64	g6_L64.tsv	GREEN	CONVICTED
+G6 L=128	g6_L128.tsv	GREEN	CONVICTED
+G7	g7.tsv	GREEN	CONVICTED

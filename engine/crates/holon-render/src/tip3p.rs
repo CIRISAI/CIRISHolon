@@ -499,3 +499,11 @@ impl Splitmix {
         (-2.0 * a.ln()).sqrt() * (std::f64::consts::TAU * b).cos()
     }
 }
+
+impl WaterMd {
+    /// The force on every site after the latest force pass (kJ/mol/Å), read only: the referee of
+    /// the kernel's S5 tier compares it by bits (`engine/kernel/SPEC_S5.md`, Amendment 2 item 4).
+    pub fn site_forces(&self) -> &[[f64; 3]] {
+        &self.f
+    }
+}

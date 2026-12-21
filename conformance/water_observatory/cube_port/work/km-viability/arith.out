@@ -1,0 +1,57 @@
+molecules in 1 km^3 (number density)                 3.3400e+37
+molecules in 1 km^3 (mass route 1e12 kg/0.018015*NA) 3.3428e+37
+FSD-W1 ~3e31 low by                                  1.1133e+6
+side of cube holding 3e31 molecules (m)              9.6485
+molecules in page body 1x1x0.5 km                    1.6700e+37
+page body mass (kg) at 1000 kg/m^3                   5.0000e+11
+1 km^3 / S5a molecules                               2.3194e+35
+1 km / S5a edge                                      5.3674e+11
+  decades                                            11.730
+  decades past one arena (9.63)                      2.0998
+  decades past dense 3D arena (6.42)                 5.3098
+S5a element edge L/3 (A)                             6.2103
+molecules per element cell at bulk density           8.0000
+S5a elements in 1 km^3                               4.1750e+36
+S5a elements in page body                            2.0875e+36
+1 km / element edge, decades                         12.207
+S5a footprints on 1 km x 1 km                        2.8809e+23
+  molecules at 144 each                              4.1485e+25
+S5a film, equivalent liquid thickness (nm)           1.2421
+steps per simulated second                           4.0000e+14
+wall s for 1 km^3, 1 s, linear in N                  4.6389e+46
+  in years                                           1.4700e+39
+box of 8000: edge nm, kmin nm^-1, x144               6.210  1.0117  55.6
+box of 35000: edge nm, kmin nm^-1, x144              10.157  0.6186  243.1
+box of 67000: edge nm, kmin nm^-1, x144              12.612  0.4982  465.3
+S5a k1 (1/A)                                         0.33724
+1 km wave k (1/A)                                    6.2832e-13
+k1 / k(1 km)                                         5.3674e+11
+record reads k=0.27, 0.40 1/A in nm^-1               2.7, 4.0 (crossover Q = 1-4 nm^-1)
+water 1.002e-3 / model 4.4e-4                        2.2773
+water 0.89e-3 (25 C) / model 4.4e-4                  2.0227
+model nu = eta/rho (m^2/s)                           4.4000e-7
+U=0.01 m/s: Re, Kolmogorov m, in S5a edges           9.97e+6  0.00564  3.03e+6
+U=1 m/s: Re, Kolmogorov m, in S5a edges              9.97e+8  0.000178  9.57e+4
+viscous time L^2/nu (s)                              9.9701e+11
+  in years                                           31593
+shallow-water wave speed sqrt(g*500) m/s             70.036
+sound crossing 1 km at 1482 m/s (s)                  0.67476
+hydrostatic pressure at 500 m (Pa)                   4.9050e+6
+1 km in cells                                        5.5736e+37
+  log3                                               79.112
+S5a edge in cells                                    1.0384e+26
+  log3                                               54.528
+1 km over S5a edge, log3                             24.584
+2.5 fs in frames                                     4.1773e+28
+  log3                                               59.987
+1 s in frames, log3                                  90.591
+frame of the 1 km paper tier (s) = 3^j frames        0.0000033356
+S5a steps per simulated second in frames per step    4.1773e+28
+432-water box edge (A)                               23.490
+fluid element cell = L/8 (A)                         2.9363
+1 km / fluid-element cell                            3.4057e+12
+  decades                                            12.532
+  paper tiers (log3)                                 26.266
+1 km / S5a element edge, paper tiers (log3)          25.584
+432-water box k_min (1/A)                            0.26748
+432 waters at 33.4/nm^3 -> edge (nm)                 2.3474

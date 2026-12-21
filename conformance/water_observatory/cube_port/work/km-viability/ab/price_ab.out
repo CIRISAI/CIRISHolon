@@ -1,0 +1,16 @@
+1000 px (1.000 m a pixel), tier 74: mark 1.819e+0 m = 1.819 px, cell 3.638e+0 m; tier frame 1.213e-8 s; 1.374e+6 tier frames a 60-Hz drawn frame
+   wavelength 1.00e+3 m: r 3.809e-3 a site below; one tier frame begun at a face 1.711e-6; begun inside 5.385e-5 to 8.514e-5; looked at mid-frame 2.743e-3 to 4.990e-3; eigenphase over one drawn frame of real time 6.337e-1 rad
+   wavelength 1.00e+2 m: r 3.809e-2 a site below; one tier frame begun at a face 1.711e-3; begun inside 5.385e-3 to 8.514e-3; looked at mid-frame 2.743e-2 to 4.990e-2; eigenphase over one drawn frame of real time 6.337e+2 rad
+   wavelength 1.00e+1 m: r 3.809e-1 a site below; one tier frame begun at a face 1.711e+0; begun inside 5.385e-1 to 8.514e-1; looked at mid-frame 2.743e-1 to 4.990e-1; eigenphase over one drawn frame of real time 6.337e+5 rad
+1000 px (1.000 m a pixel), tier 73: mark 6.063e-1 m = 0.606 px, cell 1.213e+0 m; tier frame 4.045e-9 s; 4.121e+6 tier frames a 60-Hz drawn frame
+   wavelength 1.00e+3 m: r 1.270e-3 a site below; one tier frame begun at a face 6.338e-8; begun inside 5.983e-6 to 9.460e-6; looked at mid-frame 9.143e-4 to 1.663e-3; eigenphase over one drawn frame of real time 7.041e-2 rad
+   wavelength 1.00e+2 m: r 1.270e-2 a site below; one tier frame begun at a face 6.338e-5; begun inside 5.983e-4 to 9.460e-4; looked at mid-frame 9.143e-3 to 1.663e-2; eigenphase over one drawn frame of real time 7.041e+1 rad
+   wavelength 1.00e+1 m: r 1.270e-1 a site below; one tier frame begun at a face 6.338e-2; begun inside 5.983e-2 to 9.460e-2; looked at mid-frame 9.143e-2 to 1.663e-1; eigenphase over one drawn frame of real time 7.041e+4 rad
+4000 px (0.250 m a pixel), tier 73: mark 6.063e-1 m = 2.425 px, cell 1.213e+0 m; tier frame 4.045e-9 s; 4.121e+6 tier frames a 60-Hz drawn frame
+   wavelength 1.00e+3 m: r 1.270e-3 a site below; one tier frame begun at a face 6.338e-8; begun inside 5.983e-6 to 9.460e-6; looked at mid-frame 9.143e-4 to 1.663e-3; eigenphase over one drawn frame of real time 7.041e-2 rad
+   wavelength 2.50e+1 m: r 5.079e-2 a site below; one tier frame begun at a face 4.056e-3; begun inside 9.573e-3 to 1.514e-2; looked at mid-frame 3.657e-2 to 6.654e-2; eigenphase over one drawn frame of real time 4.506e+3 rad
+   wavelength 2.50e+0 m: r 5.079e-1 a site below; one tier frame begun at a face 4.056e+0; begun inside 9.573e-1 to 1.514e+0; looked at mid-frame 3.657e-1 to 6.654e-1; eigenphase over one drawn frame of real time 4.506e+6 rad
+4000 px (0.250 m a pixel), tier 72: mark 2.021e-1 m = 0.808 px, cell 4.042e-1 m; tier frame 1.348e-9 s; 1.236e+7 tier frames a 60-Hz drawn frame
+   wavelength 1.00e+3 m: r 4.233e-4 a site below; one tier frame begun at a face 2.348e-9; begun inside 6.648e-7 to 1.051e-6; looked at mid-frame 3.048e-4 to 5.545e-4; eigenphase over one drawn frame of real time 7.823e-3 rad
+   wavelength 2.50e+1 m: r 1.693e-2 a site below; one tier frame begun at a face 1.502e-4; begun inside 1.064e-3 to 1.682e-3; looked at mid-frame 1.219e-2 to 2.218e-2; eigenphase over one drawn frame of real time 5.007e+2 rad
+   wavelength 2.50e+0 m: r 1.693e-1 a site below; one tier frame begun at a face 1.502e-1; begun inside 1.064e-1 to 1.682e-1; looked at mid-frame 1.219e-1 to 2.218e-1; eigenphase over one drawn frame of real time 5.007e+5 rad

@@ -1,0 +1,18 @@
+S(0.36,0.48,0.8) = 0.26026; 32 S = 8.3283; 36 S = 9.3694; run's rate 8.3455
+prototype rate 2.4302e+7 site-hops/s
+1000 px (1.000 m a pixel), tier 73: site 6.0629e-1 m = 0.606 px; cell 1.2126e+0 m; frame 4.0448e-9 s
+   sites a side over 1 km 1649.4 (30.54 times side 54); face one site thick 2.7204e+6 sites, 5.2232e+8 B; cube 4.4869e+9 sites, 8.6149e+11 B
+   one tier frame (5 hops) at the prototype rate: face 5.5971e-1 s, cube 9.2317e+2 s; tier frames in a 60-Hz drawn frame 4.1206e+6; one drawn frame of real time: face 2.3063e+6 s (2.6694e+1 days), cube 3.8040e+9 s (1.2054e+2 years)
+   drift over one drawn frame, 1 km wave: against the view one tier below 7.0410e-2 rad, against the walk itself 7.9048e-2 rad; 1 rad reached at wavelength 412.9 m (below), 429.2 m (walk)
+1000 px (1.000 m a pixel), tier 74: site 1.8189e+0 m = 1.819 px; cell 3.6378e+0 m; frame 1.2134e-8 s
+   sites a side over 1 km 549.8 (10.18 times side 54); face one site thick 3.0227e+5 sites, 5.8035e+7 B; cube 1.6618e+8 sites, 3.1907e+10 B
+   one tier frame (5 hops) at the prototype rate: face 6.2190e-2 s, cube 3.4192e+1 s; tier frames in a 60-Hz drawn frame 1.3735e+6; one drawn frame of real time: face 8.5420e+4 s (9.8865e-1 days), cube 4.6963e+7 s (1.4882e+0 years)
+   drift over one drawn frame, 1 km wave: against the view one tier below 6.3369e-1 rad, against the walk itself 7.1143e-1 rad; 1 rad reached at wavelength 858.9 m (below), 892.7 m (walk)
+4000 px (0.250 m a pixel), tier 72: site 2.0210e-1 m = 0.808 px; cell 4.0420e-1 m; frame 1.3483e-9 s
+   sites a side over 1 km 4948.1 (91.63 times side 54); face one site thick 2.4484e+7 sites, 4.7009e+9 B; cube 1.2115e+11 sites, 2.3260e+13 B
+   one tier frame (5 hops) at the prototype rate: face 5.0374e+0 s, cube 2.4926e+4 s; tier frames in a 60-Hz drawn frame 1.2362e+7; one drawn frame of real time: face 6.2271e+7 s (7.2073e+2 days), cube 3.0812e+11 s (9.7638e+3 years)
+   drift over one drawn frame, 1 km wave: against the view one tier below 7.8233e-3 rad, against the walk itself 8.7831e-3 rad; 1 rad reached at wavelength 198.5 m (below), 206.3 m (walk)
+4000 px (0.250 m a pixel), tier 73: site 6.0629e-1 m = 2.425 px; cell 1.2126e+0 m; frame 4.0448e-9 s
+   sites a side over 1 km 1649.4 (30.54 times side 54); face one site thick 2.7204e+6 sites, 5.2232e+8 B; cube 4.4869e+9 sites, 8.6149e+11 B
+   one tier frame (5 hops) at the prototype rate: face 5.5971e-1 s, cube 9.2317e+2 s; tier frames in a 60-Hz drawn frame 4.1206e+6; one drawn frame of real time: face 2.3063e+6 s (2.6694e+1 days), cube 3.8040e+9 s (1.2054e+2 years)
+   drift over one drawn frame, 1 km wave: against the view one tier below 7.0410e-2 rad, against the walk itself 7.9048e-2 rad; 1 rad reached at wavelength 412.9 m (below), 429.2 m (walk)

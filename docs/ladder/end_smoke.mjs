@@ -5,7 +5,8 @@
 //
 // (a) every number on either page is a number that appears in FRAME.md, PREDICTIONS.md or one of the
 //     cited records (the list SOURCES below); commit and digest tokens in `.hash` are checked apart;
-// (b) every GitHub link on the pages points at a path that exists in the tree, the scientists page's
+// (b) every GitHub link on the pages points at a path that exists in the tree, or, pinned to a commit,
+//     at a path that commit holds in this history; the scientists page's
 //     other links off the repository are the paper's archive (ARCHIVE below), and the three
 //     declaration digests on the scientists page are the files' SHA-256 and the prefixes HOLONS.md lists;
 // (c) all sixteen predictions are on both pages;
@@ -89,12 +90,25 @@ for (const [k, h] of Object.entries(html)) {
 }
 
 // (b) links
+// A link pinned to a commit (a registration record as it was frozen) names a commit in this branch's
+// history and a path that commit holds.
+const PIN = /^https:\/\/github\.com\/CIRISAI\/CIRISHolon\/blob\/([0-9a-f]{7,40})\/([^#]+)/;
+const pinHolds = l => {
+  const [, rev, p] = l.match(PIN);
+  try {
+    execFileSync("git", ["-C", root, "merge-base", "--is-ancestor", rev, "HEAD"], { stdio: "ignore" });
+    execFileSync("git", ["-C", root, "cat-file", "-e", `${rev}:${decodeURI(p)}`], { stdio: "ignore" });
+    return true;
+  } catch { return false; }
+};
 for (const [k, h] of Object.entries(html)) {
   const links = [...h.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
   const gh = links.filter(l => l.startsWith(GH));
   let missing = gh.filter(l => !fs.existsSync(path.join(root, decodeURI(l.slice(GH.length).split("#")[0]))));
   ok(missing.length === 0, `(b) ${k}: GitHub paths missing from the tree: ${missing.join(" ")}`);
-  const other = links.filter(l => !l.startsWith(GH) && !l.startsWith("#") && !/^[a-z]+\.html$/.test(l) && l !== "../frame/" && !l.startsWith("https://github.com/unitaryfoundation/stabrank") && !(k === "sci" && ARCHIVE.includes(l)));
+  const badPins = links.filter(l => PIN.test(l) && !pinHolds(l));
+  ok(badPins.length === 0, `(b) ${k}: links pinned to a commit outside this history, or to a path it does not hold: ${badPins.join(" ")}`);
+  const other = links.filter(l => !l.startsWith(GH) && !PIN.test(l) && !l.startsWith("#") && !/^[a-z]+\.html$/.test(l) && l !== "../frame/" && !l.startsWith("https://github.com/unitaryfoundation/stabrank") && !(k === "sci" && ARCHIVE.includes(l)));
   ok(other.length === 0, `(b) ${k}: unexpected links: ${other.join(" ")}`);
   say(`(b) ${k}: ${gh.length} GitHub links (${new Set(gh).size} distinct), all paths exist: ${missing.length === 0}`);
 }

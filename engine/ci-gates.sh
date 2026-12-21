@@ -201,7 +201,9 @@ reg_ids=$(grep -oE '\*\*(M-[A-Z0-9-]+)\*\*' ../conformance/gravity/MISFITS.md | 
 #   M-MISALIGNED: a reviewer's outcome label in review_ledger/texts/conformance_KEYSTONE1_0_KEYSTONE1_REVIEW.md.
 #   M-1: CIRIS's Meta-Goal M-1, the goal every study serves, quoted in conformance/unify/A9B_ENCOUNTER1_RESULTS.md
 #     and conformance/omega/DE_NU1_STAKE_B.md (2026-12-19). It names no misfit.
-MISFIT_LABEL_ALLOW=" M-ABOVE M-BELOW M-BETWEEN M-CELL38 M-ONE M-F1 M-F5 M-F6 M-MISALIGNED M-1 "
+#   M-SCREEN: a reader's shorthand for the registered M-SCREEN-SCOPE-UNSTATED ("the M-SCREEN row") in
+#     conformance/water_observatory/WATER_WALK1_MEND1_READ.md (2026-12-21, PR 524). It names no misfit of its own.
+MISFIT_LABEL_ALLOW=" M-ABOVE M-BELOW M-BETWEEN M-CELL38 M-ONE M-F1 M-F5 M-F6 M-MISALIGNED M-1 M-SCREEN "
 for id in $(grep -rhoE '\bM-[A-Z0-9-]+\b' ../conformance/ ../Audit/ 2>/dev/null | sort -u); do
   case "$MISFIT_LABEL_ALLOW" in *" $id "*) continue;; esac
   echo "$reg_ids" | grep -qx "$id" || { reg_fail=1; echo "  ghost misfit citation: $id"; }

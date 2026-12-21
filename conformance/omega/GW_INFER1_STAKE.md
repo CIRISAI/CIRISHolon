@@ -1,6 +1,6 @@
 # GW-INFER-1 stake: the kernel's GoldWorm lane beside other ways of running the same function, on weights it was never pinned on, in Node and in a browser page
 
-DRAFT 4, not frozen. Written 2026-12-21 on branch `forward/gw-infer1` (worktree from `main` at `b0759443`), as step 3
+DRAFT 5, not frozen. Written 2026-12-21 on branch `forward/gw-infer1` (worktree from `main` at `b0759443`), as step 3
 (Stake) and step 4 (Mend) of a forward study run by `PROCESS.md`. Draft history, by commit: draft 1 is
 `165954b0ba38dcb9d066cc458525c4e7e6474e59`; the four readings of draft 1 (holes, relational, bars, feasibility) and the
 session's own note are `8a84941917765b041fd41ecb5b3b8ac9d697ea8b` (`conformance/omega/gw_infer1_prefreeze/`); draft 2
@@ -10,10 +10,13 @@ session that wrote the design (`SESSION_NOTE_D2.md`) is `d2f423aca885ec467151dc9
 `b792ca0cbc5060cf055bc571435acd2e889a52c5`; the correction of that note made after draft 3 (`wasm-opt` can be fetched;
 the RT arm is the fork's optimised build) is `b582fa78837a4155dc36bb7ed8c659bb41a79c76`; the two independent reads of
 draft 3 (`READ_OF_MEND_2_A.md`, `READ_OF_MEND_2_B.md`, both "fix first") are
-`2c5a9a9edce390add8bfee0f502bd4a38e51dcb1`; draft 4 is the commit that carries this line. Draft 2 answers the readers of
+`2c5a9a9edce390add8bfee0f502bd4a38e51dcb1`; draft 4 is `3ff880a34ee13be1f8af5d9905a41eff303caec3`; the two independent
+reads of draft 4 (`READ_OF_MEND_3_A.md`, "freeze", and `READ_OF_MEND_3_B.md`, "fix first") are
+`028bb305ff785afff90592a115abb2f12f8d6cae`; draft 5 is the commit that carries this line. Draft 2 answers the readers of
 draft 1 row by row in section 20 ("Mend 1"); draft 3 answers the two reads of draft 2 and the session's note ("Mend 2");
 draft 4 answers every hole and every missing item of the two reads of draft 3 and the note's correction, row by row, in
-section 20 ("Mend 3: every hole and its fix"). What follows before any freeze: an independent read of this mend on a
+section 20 ("Mend 3: every hole and its fix"); draft 5 answers every hole and every missing item of the two reads of
+draft 4, row by row, in section 20 ("Mend 4: every hole and its fix"). What follows before any freeze: an independent read of this mend on a
 different model, the audit, then a freeze commit that changes only the status lines. **Nothing in this file has been written, built, timed or run.** No engine was run on any
 weights for it, no time was taken, no two engines' outputs were compared, and no dataset was downloaded. No sealed record
 was opened. The mends' own arithmetic (counts of steps, the chance bounds, the cost, the sensitivity of the EXP
@@ -60,10 +63,10 @@ browser option we can use. Use the study repo approach enhanced with the holon r
 task: none on GANTT.md (no row holds lane GW; the nearest is F8, "Prove implementation equivalence", as background or limit only; open for the research lead)
 experiment: kernel.gw.infer1
 registration: GW-INFER-1
-status: DRAFT 4, not frozen
+status: DRAFT 5, not frozen
 kind: ENGINE (equality of outputs in bits within one class of arithmetic; time and size reported beside other engines; no quality)
 kernel tier: lane GW, hand-written WebAssembly: engine/kernel/gw.wasm (sha256 319939cf...a9c6) and engine/kernel/kernel.wasm (sha256 ce5ead1d...57d8); no device tier
-regime: one cloud container, a virtual machine (x86-64, Xeon 2.10 GHz, 4 processor threads each listing only itself as a sibling, no cpufreq, nonzero steal; 15 GiB, no GPU), Node v22.23.5, headless Chromium 158.0.8127.88 through Playwright 1.63.0, rustc 1.95.0, wasm-tools 1.263.0, every page cross-origin isolated, one thread per arm, timed processes on processors 2 and 3, server and driver on 0 and 1, wall time by performance.now() on both hosts, every byte run named by sha256; the clock's frequency cannot be read in this guest
+regime: one cloud container, a virtual machine (x86-64, Xeon 2.10 GHz, 4 processor threads each listing only itself as a sibling, no cpufreq, nonzero steal; 15 GiB, no GPU), Node v22.23.5, headless Chromium 158.0.8127.88 through Playwright 1.63.0, rustc 1.95.0, wasm-tools 1.263.0, wasm-bindgen 0.2.105 and wasm-opt version 132 (npm binaryen 132.0.0) for the RT arm's build, every page cross-origin isolated, one thread per arm, timed processes on processors 2 and 3, server and driver on 0 and 1, wall time by performance.now() on both hosts, every byte run named by sha256; the clock's frequency cannot be read in this guest
 rule.EQ-NEW.answers: EQ-NEW-NOT-READ | EQ-NEW-DIFFERS | EQ-NEW-ALL-EQUAL
 rule.EQ-PAGE.answers: EQ-PAGE-NOT-READ | EQ-PAGE-DIFFERS | EQ-PAGE-ALL-EQUAL
 rule.SPEED-TRACE.answers: SPEED-TRACE-NOT-READ | SPEED-TRACE-KERNEL-SLOWER | SPEED-TRACE-KERNEL-FASTER | SPEED-TRACE-NOT-SEPARATED | SPEED-TRACE-MIXED
@@ -201,7 +204,7 @@ is not timed. `gwrun` is a referee example, not an instrument; its own gate is G
 |---|---|---|
 | KS | RATCHET's page engine as committed (docs/kindscope/workbench/engine.wasm in RATCHET, 77,911 bytes, sha256 `84e8f9557a20023118f063b45f46b9188167623444776b0aa31d7540fc86b34d`, rebuilt here equal), through its own `engine.js` calls (`createEngine`, `setBytes`, `forward`, `logits`), with no change to either file | the dense form of an ungated core (below) |
 | ORT | onnxruntime-web 1.31.1, wasm backend, `ort-wasm-simd-threaded.wasm` (14,848,852 bytes, sha256 `4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d`), SIMD on, `numThreads = 1`, `proxy = false`, served from the page's own origin | two ONNX graphs of the traced function per core, written by a Node generator: a batch graph (a window of any length up to 256 in one run) and a with-past graph (keys and values kept as inputs and outputs, so the runtime has its cache) |
-| RT | rten (the lead's fork emooreatx/rten at `753d1fdbd810983fb86d2283fee50eb009a8ae43`, the 0.25.0 line), fetched with `git clone` into scratch and checked out at that commit (the tarball endpoint refuses here), built by its Makefile's `wasm` target followed whole: `cargo` for `wasm32-unknown-unknown` with `+simd128` and feature `wasm_api`; `wasm-bindgen` 0.2.105 (the version the fork's `Cargo.lock` pins) with `--target web --weak-refs`; then the fork's tools/optimize-wasm.sh with `wasm-opt` version 132 on the path, from npm `binaryen` 132.0.0 fetched into the run's scratch (the script's own flags, `--enable-simd --enable-reference-types -O2`, as the session's note read them, taken as generated). The arm is the optimised `rten_bg.wasm` that script writes, named by sha256 at the build (G1), the fork's release build (M-BASELINE-STARVED). G1's list names both files (the `wasm-bindgen` output and the optimised file), each tool's version and the script's command line as run. The unoptimised file is not timed: G8 runs its TRUE batch graph once on S32 and prints its largest logit distance from the optimised build, deciding nothing. A tool that cannot be fetched here (cargo's target, `wasm-bindgen` 0.2.105 or `binaryen` 132.0.0) leaves RT NOT-READ with the reason; the arm is never the unoptimised file. The host is JavaScript (a page and a Node `.mjs`), loading the same `.onnx` files through the build's `Model` class; the Rust project is only the fork's own build, outside the workspace | the same graphs |
+| RT | rten (the lead's fork emooreatx/rten at `753d1fdbd810983fb86d2283fee50eb009a8ae43`, the 0.25.0 line), fetched with `git clone` into scratch and checked out at that commit (the tarball endpoint refuses here), built by its Makefile's `wasm` target followed whole: `cargo` for `wasm32-unknown-unknown` with `+simd128` and feature `wasm_api`; `wasm-bindgen` 0.2.105 (the version the fork's `Cargo.lock` pins) with `--target web --weak-refs`; then the fork's tools/optimize-wasm.sh with `wasm-opt` version 132 on the path, from npm `binaryen` 132.0.0 fetched into the run's scratch (the script's own flags, `--enable-simd --enable-reference-types -O2`, as the session's note read them, taken as generated). The arm is the optimised `rten_bg.wasm` that script writes, named by sha256 at the build (G1), the fork's release build (M-BASELINE-STARVED). The script overwrites its input in place and exits 0 when it skips (no `wasm-opt` on the path, or `SKIP_WASM_OPT` set), so the build copies the `wasm-bindgen` output aside before the script runs, runs it with `SKIP_WASM_OPT` unset, and prints both files' sha256 and the script's output; RT is NOT-READ, with the reason, when the two digests are equal or the script printed a "Skipping" line. G1's list names both files (the `wasm-bindgen` output and the optimised file), each tool's version and the script's command line as run. The unoptimised file is not timed: G8 runs its TRUE batch graph once on S32 and prints its largest logit distance from the optimised build, deciding nothing. A tool that cannot be fetched here (cargo's target, `wasm-bindgen` 0.2.105 or `binaryen` 132.0.0) leaves RT NOT-READ with the reason; the arm is never the unoptimised file. The host is JavaScript (a page and a Node `.mjs`), loading the same `.onnx` files through the build's `Model` class; the Rust project is only the fork's own build, outside the workspace | the same graphs |
 
 **The dense form for KS (the bridge).** With `s` and `s2` all `+0.0`, each block's MLP is exactly
 `x += P GELU(F xh)` with `F = Zc Ut` (768 by 192) and `P = V Yc^T` (192 by 768), `Zc` and `Yc` the 768 by `q` matrices
@@ -339,8 +342,11 @@ voided twice by load; its part stopped by the hour bound; or its arm did not loa
 - NOT-READ: a gate of the rule (G0, G1, G2, G5, G10a, G10b, G11, G12, where G10a and G10b are read on the GATE group of
   each host the rule times: GATE/Node for rule 8, GATE/Chromium for rules 4 to 7, both for rule 3) is red; or the rule's
   equality precondition is not met (rule 3: EQ-NEW-ALL-EQUAL and EQ-PAGE-ALL-EQUAL both, for both hosts' cells, so that
-  rule 3 is NOT-READ when either is not met and is never answered over one host's cells alone; rule 8:
-  EQ-NEW-ALL-EQUAL; rules 4 to 7: EQ-PAGE-ALL-EQUAL, which holds K-S/C to K-S in bits on every core it is timed on); or no
+  rule 3 is NOT-READ when either is not met and is never answered over one host's cells alone on account of its
+  precondition; a cell unread for another reason (G8, a digest void, load, the hour bound, an arm that did not load) is
+  listed and rule 3 is answered over the cells read, as every speed rule is; rule 8:
+  EQ-NEW-ALL-EQUAL; rules 4 to 7: EQ-PAGE-ALL-EQUAL, rule 2's answer over every core and sequence, which holds K-S/C to K-S in bits on every
+  core it is timed on, among the rest; the same whole answer for rule 7, never its comparisons on S32Z alone); or no
   cell is read (the reason printed: gates, function gates, load, or "stopped by the hour bound").
 - KERNEL-SLOWER: every cell read is separated with the kernel slower.
 - KERNEL-FASTER: every cell read is separated with the kernel faster.
@@ -393,8 +399,8 @@ work"): a K-S/C or R-W/C trial is read only when the sha256 of its 1,024 bytes o
 1,024 bytes of the S32Z/T2 equality file (step 0); a KS, ORT or RT trial is read only when its 256 logits lie within that
 arm's one-byte twice-run distance of its one-byte TRUE run (G8 makes that run twice on S32Z, a window of T2's first byte,
 and prints the distance; at a distance of 0 the bits must be equal).
-- COLD-NOT-READ: G0, G1, G9, G10a or G10b on GATE/Chromium, G11 or G12 red; EQ-PAGE not EQ-PAGE-ALL-EQUAL on S32Z; or no
-  cell read (reason printed, including "stopped by the hour bound").
+- COLD-NOT-READ: G0, G1, G2, G5, G9, G10a or G10b on GATE/Chromium, G11 or G12 red; EQ-PAGE not EQ-PAGE-ALL-EQUAL
+  (rule 2's whole answer, over every core, as section 6 states for rules 4 to 7); or no cell read (reason printed, including "stopped by the hour bound").
 - COLD-KERNEL-NOT-LEAST: some arm read is separated below the kernel.
 - COLD-KERNEL-LEAST: every arm read is separated above the kernel.
 - COLD-NOT-SEPARATED: otherwise.
@@ -437,7 +443,8 @@ bytes) and B, B'. Warm-up: 3 passes of each instance, discarded, their times kep
 rotated round by round; 12 timed passes of each instance in each pair. Each block's passes run on one sequence; the
 blocks alternate T2 and T5 (session 3: T5 and T2), so each arm's passes are checked against two digests. Per cell and
 session: three ratios of medians, `r = med(A) / med(B)`, `n_A = med(A) / med(A')`, `n_B = med(B) / med(B')`. For
-rule 7 the same design over trials, every trial its own browser: 12 timed trials of each arm in each of the pairs
+rule 7 the same design over trials, with no warm-up (a cold trial has none by its definition; no trial is discarded),
+every trial its own browser: 12 timed trials of each arm in each of the pairs
 `real`, `nullA` and `nullB` (A's trials of `real` and of `nullA` are separate trials, not shared), so 72 trials a cell. For each arm in a cell, the ratio
 of the median of its first three rounds over its last three is printed (the warm-up's settling), deciding nothing.
 
@@ -616,7 +623,9 @@ GATE/Chromium in part GC), the timed parts, G9 inside part H, G10b after the las
   graph resolves the sign of one unit's code and one atom index at ten times its own measured distance from the kernel.
   A red G8 leaves that arm's cells on that core (and regime) unread and listed; it does not make another core's cells
   unread. Printed beside, deciding nothing: the bound of the kernel's own EXP polynomial, relative `7.3e-9` a call; and a
-  ladder of plant (a) over units `0 .. 2^k - 1` for `k = 1 .. 8`, with the smallest rung that is non-void. Each ONNX graph
+  ladder of plant (a) over units `0 .. 2^k - 1` for `k = 1 .. 8`, with the smallest rung that is non-void; and for RT,
+  the TRUE batch graph run once on S32 on the unoptimised `wasm-bindgen` output, with its largest logit distance from the
+  optimised build (section 3). Each ONNX graph
   is gated against the kernel on its own (the batch-against-with-past term enters the floor and is not a gate). Plant P8:
   for ORT and RT, the TRUE graph replaced by planted graph (d) on S32; for KS, the TRUE file replaced by plant (c)'s file
   on S32Z; G8 FAILS if that core stays green. Nonzero in: for (d), every logit after the first MLP (the gates' entries
@@ -638,8 +647,8 @@ GATE/Chromium in part GC), the timed parts, G9 inside part H, G10b after the las
   cross-origin isolated Chromium page, part GC, the same page host and driver as parts B, H, C and D), each on S16, S32,
   S64, S32P. **G10a, before the host's timed parts.** In each group, instances A, A', A'' and three planted instances in
   the interleaved design of section 7: P2-doubled (each pass run twice, each with its own reset, timed as one: doubled
-  work), P14 (256 steps, a reset, then 102 more: 358 steps) and P10b (256 steps, a reset, then 8 more: 264 steps, 3.1 %
-  more steps); the raw lines carry section 7's labels (`nullA`, `nullB` with A'' as `B2`, `plant:<name>`). `L_G` is the
+  work), P14 (256 steps, a reset, then the same sequence's first 102 bytes: 358 steps) and P10b (256 steps, a reset,
+  then the same sequence's first 8 bytes: 264 steps, 3.1 % more steps; section 7, "What ties a plant pass to its work"); the raw lines carry section 7's labels (`nullA`, `nullB` with A'' as `B2`, `plant:<name>`). `L_G` is the
   largest `|ln n|` over the session's 8 null ratios of the group (A/A', A/A'' on each core). Green when, on every core,
   `|ln r_P2-doubled| > L_G` and `|ln r_P14| > L_G` with `r_P = med(P) / med(A)` and the plant slower; and every timed
   pass's digest and step count is checked as in section 7; and the regime rows are EXACT: placement (every timed process
@@ -719,8 +728,8 @@ about 7 min for COLD; rule 8, about 4.5 min and about 11 min for its COLD cells:
 about 14 min, rule 4 about 3 min: about 17 min. Part H: 4 cells x 72 trials (12 of each arm in each of
 three pairs, section 7) at up to 4 s (launch time unseen), 1,152 s, and the plants P9 and P9b (8 trials): about 20 min.
 Parts C1, C2, D1, D2: 6 cells each at up to 1.43 s a pass, with COLD's cell about 7.4 min: about 18 min each. A session,
-the parts summed (E 20, F1 and F2 14 to 29 each, G 10, GC 10, A 30, B 17, H 20, C1 to D2 72, G7 1 to 12): 208 to 249
-min, about 3.5 to 4.2 h. The B-JS step cost, by arithmetic, unseen: 10 to 50 ms for about 3 million
+the parts summed (E 20, F1 and F2 14 to 29 each, G 10, GC 10, A 30, B 17, H 20, C1 to D2 72, G7 1 to 12; E's 20 min is the equality
+producers alone, so G7's runs, which part E also holds, are counted once, here): 208 to 249 min, about 3.5 to 4.2 h. The B-JS step cost, by arithmetic, unseen: 10 to 50 ms for about 3 million
 rounded operations, plus the codes' hashing if the author does not keep the codes across steps: 6 blocks x 2 sides x
 768 units x 4 terms = 36,864 BigInt hashes a step, at a few microseconds each about 0.1 s (reader A of draft 2's
 estimate); so 0.01 to 0.15 s a step. Session 3's parts J1 to J3: 189 runs, 27 x 1,736 = 46,872 steps (HOT fewer), 8 to
@@ -947,6 +956,15 @@ GW (`SOUNDNESS.tsv`, "missing"); this stake cites the lane's own files. Nothing 
 - A choice made in mend 3, listed and not asked: rule 3 is NOT-READ when either half of its precondition is not met,
   rather than answered over one host's cells; the other course (answer over the host whose half holds, the other host's
   cells listed unread) is the lead's to take by amendment.
+- A choice made in mend 4, listed and not asked: a cell of rule 3 unread for a reason other than its precondition (G8, a
+  digest void, load, the hour bound) is listed and rule 3 is answered over the cells read, as every speed rule is, even
+  when every cell of one host is unread; the other course (rule 3 NOT-READ whenever one host has no cell read) is the
+  lead's to take by amendment.
+- A choice made in mend 4, listed and not asked: rule 7's equality precondition is EQ-PAGE-ALL-EQUAL whole, over every
+  core, as for rules 4 to 6, not EQ-PAGE's comparisons on S32Z alone.
+- Mend 3 narrowed G9 (ii) to the trials of the same part and session; reader B of draft 4 notes that the process key
+  already answers a wrapped id and that a scope over the whole session costs nothing. Kept as staked; widening it is the
+  lead's.
 - Mend 3: the seal keeps groups KS's and COLD's `M`, `L`, `exp(L)` and bound (they hold the sealed arms' nulls); reader B
   of draft 3 judged that printing them breaks no seal. Opening them is the lead's.
 - Mend 2: G10b's rule that the median of `|ln r_P2-doubled - ln 2|` sits within the group's band assumes a doubled pass
@@ -1205,6 +1223,34 @@ number. An independent read of this mend on a different model comes next.
 | B: the optimised rten build as the RT arm, and a mend row for the note's correction | row M3-1 |
 | B: rule 3's answer when one host's equality precondition fails and the other's holds | row M3-3 |
 | B: the scope and key of G9's process-id comparison | row M3-4 |
+
+### Mend 4: every hole and its fix
+
+Draft 4 (`3ff880a34ee13be1f8af5d9905a41eff303caec3`) was read by two readers who had not seen the plan, each reading the
+whole mend: `conformance/omega/gw_infer1_prefreeze/READ_OF_MEND_3_A.md` (lens A, model family sonnet, "freeze", six
+holes, none blocking) and `READ_OF_MEND_3_B.md` (lens B, model family opus, "fix first", two holes blocking and four
+not), committed `028bb305ff785afff90592a115abb2f12f8d6cae`. Neither said "do not run" or "redraft". Every claim was
+checked against the files before it was applied (`PROCESS.md` rule 6); one (B's hole 6) was not a hole. No criterion was
+widened and no bar moved toward a seen number. An independent read of this mend on a different model comes next.
+
+| # | lens | the hole, in a few words | checked how | action: fixed where, or kept why |
+|---|---|---|---|---|
+| M4-1 | B (blocks) | rule 3's clause "never answered over one host's cells alone" contradicts the speed rules' unread-cell rule: with part A voided twice by load and part B read, no answer fires | draft 4 section 6, the speed rules' NOT-READ, against the same section's unread-cell list and "Over the cells read"; section 17's mend 3 line shows the clause was meant for the precondition | fixed: section 6, the clause is limited to the precondition; a cell unread for another reason (G8, a digest void, load, the hour bound, an arm that did not load) is listed and rule 3 is answered over the cells read. The stricter course is put to the lead (section 17) |
+| M4-2 | B (blocks); A (no block) | rule 7's equality precondition is EQ-PAGE-ALL-EQUAL (every core) in section 6 and "EQ-PAGE not EQ-PAGE-ALL-EQUAL on S32Z" in rule 7: on a difference on S64 alone two answers can fire | draft 4 section 6 ("rules 4 to 7: EQ-PAGE-ALL-EQUAL") and rule 7's COLD-NOT-READ; rule 2's EQ-PAGE-ALL-EQUAL is one answer over every core and sequence | fixed: the wider scope, which weakens nothing: section 6 says rule 2's whole answer, the same for rule 7, never its S32Z comparisons alone; rule 7's COLD-NOT-READ reads "EQ-PAGE not EQ-PAGE-ALL-EQUAL (rule 2's whole answer, over every core)". Listed for the lead (section 17) |
+| M4-3 | B | G9 (ii)'s scope narrowed to one part and session without need | the key (process id, start time) answers a wrapped id; no cache fault escapes, since part H launches fresh browsers and G9 (i)'s fetch log stands | kept as staked: no criterion turns on it; widening the scope is the lead's (section 17) |
+| M4-4 | B | rule 7's gate list leaves out G2 and G5, which section 6 lists for rules 4 to 7 | draft 4 rule 7's COLD-NOT-READ against section 6; both give the same answer (a red G2 or G5 makes EQ-NEW, then EQ-PAGE, NOT-READ) | fixed: G2 and G5 added to rule 7's list |
+| M4-5 | A, B | rule 7's "the same design over trials" reads as including section 7's 3 warm-up passes, which the 72 trials and part H's cost do not count | draft 4 section 7, the within-session paragraph; section 10's part H (4 x 72 x 4 s) | fixed: section 7 says rule 7 has no warm-up and no trial is discarded |
+| M4-6 | B | G7's 20 runs counted twice in a session's cost (in part E's 20 min and as "G7 1 to 12") | section 10: part E's 20 min is built as K-S, K-J and R-W about 3 min each in Node and in the page (18) and H-R and R-N about 1 min each (2), with no B-JS run in it | not a hole: G7 is counted once. Section 10's sum now says that E's 20 min is the equality producers alone; the totals (208 to 249 min a session, 11.5 to 15.5 h) stand |
+| M4-7 | A | the fork's optimiser script exits 0 and skips when `wasm-opt` is absent or `SKIP_WASM_OPT` is set, so the build could leave the unoptimised file as the arm | the fork's tools/optimize-wasm.sh at `753d1fdb` (scratch checkout): it prints a "Skipping" line and `exit`s 0 in both cases, and on success writes `<file>.optimized` and moves it over its input | fixed: section 3's RT row: the build copies the `wasm-bindgen` output aside before the script, runs it with `SKIP_WASM_OPT` unset, prints both sha256 and the script's output, and leaves RT NOT-READ when the two digests are equal or a "Skipping" line was printed |
+| M4-8 | A | the one G8 TRUE run of the unoptimised RT build is stated only in section 3 | draft 4 section 3's RT row against G8's printed-beside list | fixed: G8's printed-beside list carries it |
+| M4-9 | A | G10a's plant descriptions do not say the steps after the reset are the same sequence's first 102 (P14) or 8 (P10b) bytes | draft 4 G10a against section 7, "What ties a plant pass to its work" | fixed: G10a names the sequence's first 102 and first 8 bytes and points to section 7 |
+| M4-10 | A | the regime line omits `wasm-bindgen` 0.2.105 and `wasm-opt` 132 that G1 names | the stake block's regime line against G1 and section 3 | fixed: the regime line names both, with npm `binaryen` 132.0.0 |
+
+| missing item, as the readers listed it | answered by |
+|---|---|
+| A: nothing that changes a criterion | rows M4-5, M4-7 to M4-10 |
+| B: rule 3's answer when its precondition holds and every cell of one host is unread for another reason | row M4-1 |
+| B: one scope for rule 7's equality precondition, shared by section 6 and rule 7 | row M4-2 |
 
 ## Appendix: the Read returns' "seen" lists, gathered by code
 

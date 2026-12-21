@@ -344,7 +344,7 @@ void main() {
   fragColor = vec4(uNew, v.w);
 }`;
 
-// 7. STRICTLY MASS-CONSERVING 3D FINITE-VOLUME VOF ADVECTION + OLSSON-KREISS INTERFACE COMPRESSION
+// 7. 3D FINITE-VOLUME VOF ADVECTION + OLSSON-KREISS INTERFACE COMPRESSION
 //    + Enthalpy-Porosity Water<->Ice + Fracture/Slurry + Boiling/Sublimation + Supercritical Expansion!
 //    Uses exact telescoping interior-face fluxes (zero flux at all 6 glass walls), so total 3D water+ice
 //    volume NEVER inflates or drifts while keeping the water-air meniscus razor-sharp!
@@ -367,7 +367,7 @@ uniform float uTime;
 uniform float uLiquidLevel;
 out vec4 fragColor;
 
-// Strictly antisymmetric face flux F(a -> b) = -F(b -> a) for exact 3D mass conservation!
+// Antisymmetric face flux F(a -> b) = -F(b -> a): what leaves one voxel enters its neighbour.
 // Includes conservative Olsson-Kreiss interface compression (anti-diffusion) when subcritical,
 // or conservative turbulent diffusion when supercritical (meniscus vanishes!).
 vec2 faceFlux(vec3 pA, vec3 pB, int axis, vec2 phiA, vec2 phiB, vec3 uA, vec3 uB) {

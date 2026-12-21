@@ -32,7 +32,9 @@ runs on the GPU and writes the same 52-byte records into a storage buffer. That 
   kernel.
 - The ladder's Rust physics. It is not a kernel tier. It moves only if it becomes one, by its own stake.
 - `text.js`.
-- `fluid3d.js`, an f32 visual with no certified bits.
+- `fluid3d.js`, an f32 visual with no certified bits. It has a WebGPU sibling behind the water cube's `?gpu=1`
+  (`docs/holon-draw/fluid3d-webgpu.js` and its parts), checked against it by statistics, not by bits
+  (`docs/holon-draw/README.md`; `conformance/water_observatory/CUBE_WEBGPU_2026-12-20.md`).
 
 ## 3. The precision each part needs
 

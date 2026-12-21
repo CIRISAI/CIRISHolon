@@ -280,8 +280,8 @@ node docs/workbench/smoke.mjs
 
 - **The workbench** (`docs/workbench/`): the certified molecular scene and the bands below
   it, each labelled with what is measured and what is declared.
-- **The water cube** (`docs/water-cube/`): a 64³ GPU fluid with a mass-conserving
-  volume-of-fluid interface, drawn by `holon-draw` on WebGL2. It is an engineering artifact,
+- **The water cube** (`docs/water-cube/`): a 64³ GPU fluid with a volume-of-fluid interface,
+  drawn by `holon-draw` on WebGL2, and on WebGPU with `?gpu=1`. It is an engineering artifact,
   not a certified tier. Its molecular level simulates water (the mW model), refereed
   against the model's published values; other materials (silicon, silver, gold, copper) are
   in progress. The melting and boiling points it uses are calibrations to the mW model, not measurements.

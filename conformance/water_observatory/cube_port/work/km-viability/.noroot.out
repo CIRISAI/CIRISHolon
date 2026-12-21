@@ -1,0 +1,697 @@
+
+=== 0. Anchors: each constant is printed where its comment says
+(no worktree at /nonexistent-root: anchors skipped)
+
+=== A. Units: the cell, the frame, the site
+A.K | the cell in Planck lengths = 1.1100728
+    4 sqrt(ln 2) / 3  [ClosedGroup.lean:342-369]
+A.cell | the cell, m = 1.794161e-35
+    K x 1.616255e-35 m  [frame.rs:39-40]
+CHECK PASS the cell against FRAME_SUMMARY cell_own: 1.7941607e-35 against 1.7941610e-35 (tolerance 5.0e-42)  [conformance/omega/FRAME_SUMMARY.txt:27]
+A.frame | the frame, s: the cell over c (used here); K Planck times (the record's); their ratio less 1 = 5.9846760e-44; 5.9846767e-44; 1.2e-7
+    CODATA rounds lP and tP separately  [StraightLine.lean step 1; FRAME_SUMMARY.txt:26, :28]
+CHECK PASS the cell over c against frame_own, within lP's rounding (K x 5e-42 m / c): 5.9846760e-44 against 5.9846770e-44 (tolerance 1.9e-50)  [FRAME_SUMMARY.txt:28]
+CHECK PASS K Planck times against frame_own: 5.9846767e-44 against 5.9846770e-44 (tolerance 5.0e-51)  [frame.rs:41-42; FRAME_SUMMARY.txt:28]
+A.site | the site (a reader mark), m = 8.9708e-36
+    cell / 2  [SPEC_READER.md:148]
+A.eng | the engine unit below the cell, tiers = 0.09505
+    log3 K: frame.rs counts in the Planck length  [frame.rs:39-42]
+A.fps | frames in one second = 1.6709e43
+    1 s / frame
+
+=== B. Tiers: the paper's tier j is 3^j cells wide and 3^j frames long
+B.len.km | 1 km: m; cells; tier by cell (by mark) = 1000.00 m; 5.5736e37 cells; tier 79.1123 (79.7432)
+B.len.m | 1 m (1 km across 1,000 px): m; cells; tier by cell (by mark) = 1.00000 m; 5.5736e34 cells; tier 72.8245 (73.4555)
+B.len.acu | 3.3333 m (1 km x 3/900, the sandbox acuity): m; cells; tier by cell (by mark) = 3.33333 m; 1.8579e35 cells; tier 73.9204 (74.5514)
+    [tier.rs:380-383, :692]
+B.len.qm | 0.25 m (1 km across 4,000 px): m; cells; tier by cell (by mark) = 0.250000 m; 1.3934e34 cells; tier 71.5627 (72.1936)
+B.len.mm | 1 mm: m; cells; tier by cell (by mark) = 0.00100000 m; 5.5736e31 cells; tier 66.5368 (67.1678)
+B.len.L | S5a's slab L = 18.630983 Å: m; cells; tier by cell (by mark) = 1.86310e-9 m; 1.0384e26 cells; tier 54.5278 (55.1587)
+    [SPEC_S5.md:27]
+B.len.E | the fluid element E = L/3 = 6.2103 Å: m; cells; tier by cell (by mark) = 6.21033e-10 m; 3.4614e25 cells; tier 53.5278 (54.1587)
+    [SPEC_S5.md:192-196]
+B.len.a | the lattice spacing a = 3.1052 Å: m; cells; tier by cell (by mark) = 3.10516e-10 m; 1.7307e25 cells; tier 52.8969 (53.5278)
+    [tip3p.rs:52-55]
+B.len.r1 | RESPONSE-1's cell, 2.9363 Å: m; cells; tier by cell (by mark) = 2.93627e-10 m; 1.6366e25 cells; tier 52.8460 (53.4769)
+    [RESPONSE1_PREREG.md:27]
+B.len.OH | the O-H bond 0.9572 Å: m; cells; tier by cell (by mark) = 9.57200e-11 m; 5.3351e24 cells; tier 51.8257 (52.4566)
+    [SPEC_S5.md:42]
+B.len.OH957 | the O-H bond 0.957 Å: m; cells; tier by cell (by mark) = 9.57000e-11 m; 5.3340e24 cells; tier 51.8255 (52.4564)
+    [holon-chem/tests/water.rs:15]
+B.len.box54 | the reader's widest box, 54 sites = 27 cells: m; cells; tier by cell (by mark) = 4.84423e-34 m; 27.000 cells; tier 3.00000 (3.63093)
+    [SPEC_READER.md:160-161, :429]
+B.time.step | S5a's step, 2.5 fs: s; frames; tier by time = 2.50000e-15 s; 4.1773e28 frames; tier 59.9866
+    [SPEC_S5.md:210 (DT 0.0025 ps); tip3p.rs:46]
+B.time.stretch | water's O-H stretch, 9.12 fs (3657 cm^-1): s; frames; tier by time = 9.12000e-15 s; 1.5239e29 frames; tier 61.1646
+    [CENSUS_PREREG.md:111]
+B.time.check | a check of 8 steps, 20 fs: s; frames; tier by time = 2.00000e-14 s; 3.3419e29 frames; tier 61.8794
+    [cube-on-s5.md:921, :963]
+B.time.ps | 1 ps: s; frames; tier by time = 1.00000e-12 s; 1.6709e31 frames; tier 65.4403
+    [tiers.fluid_element.json:211]
+B.time.light | light across 1 km: s; frames; tier by time = 3.33564e-6 s; 5.5736e37 frames; tier 79.1123
+B.time.drawn | a 60 Hz drawn frame: s; frames; tier by time = 0.0166667 s; 2.7849e41 frames; tier 86.8643
+B.time.s | 1 s: s; frames; tier by time = 1.00000 s; 1.6709e43 frames; tier 90.5911
+CHECK PASS the O-H bond 0.9572 Å by length, to two places, against the paper-sense 51.83: 51.830000 against 51.830000 (tolerance 1.0e-9)  [cube-on-s5.md:996, :1169; CUBE_PORT_HANDOFF.md:98]
+CHECK PASS the O-H bond 0.957 Å by length against 51.8255: 51.825506 against 51.825500 (tolerance 5.0e-5)  [world-model-delta.md:444]
+CHECK PASS cells in 0.957 Å against 5.3340e24: 5.3339703e24 against 5.3340000e24 (tolerance 5.0e19)  [world-model-delta.md:444]
+CHECK PASS 3^52 cells against 1.15922e-10 m: 1.1592219e-10 against 1.1592200e-10 (tolerance 5.0e-16)  [world-model-delta.md:444]
+CHECK PASS 3^51 cells against 3.86407e-11 m: 3.8640731e-11 against 3.8640700e-11 (tolerance 5.0e-17)  [world-model-delta.md:444]
+CHECK PASS the stretch 9.12 fs by time, to two places, against 61.16: 61.160000 against 61.160000 (tolerance 1.0e-9)  [cube-on-s5.md:998, :1169; tiers-and-water.check.md:191 (F12)]
+CHECK PASS the stretch by time against 61.1646: 61.164649 against 61.164600 (tolerance 5.0e-5)  [world-model-delta.md:445]
+CHECK PASS frames in 9.12 fs against 1.52389e29: 1.5238920e29 against 1.5238900e29 (tolerance 5.0e23)  [world-model-delta.md:445]
+CHECK PASS 3^61 frames against 7.61092e-15 s: 7.6109205e-15 against 7.6109200e-15 (tolerance 5.0e-21)  [world-model-delta.md:445]
+CHECK PASS 3^62 frames against 2.28328e-14 s: 2.2832761e-14 against 2.2832800e-14 (tolerance 5.0e-20)  [world-model-delta.md:445]
+CHECK PASS the frame of a reader one bond wide against 3.19221e-19 s: 3.1922084e-19 against 3.1922100e-19 (tolerance 5.0e-25)  [world-model-delta.md:447]
+CHECK PASS the stretch in those frames against 28,569.6: 28569.563 against 28569.600 (tolerance 0.050)  [world-model-delta.md:447]
+CHECK PASS the width of a reader whose frame is one stretch against 2.7341e-6 m: 2.7341072e-6 against 2.7341000e-6 (tolerance 5.0e-11)  [world-model-delta.md:447]
+CHECK PASS the two tiers apart against 9.3391: 9.3391430 against 9.3391000 (tolerance 5.0e-5)  [world-model-delta.md:447]
+CHECK PASS S5's 2.5 fs step by time against 59.9866: 59.986637 against 59.986600 (tolerance 5.0e-5)  [world-model-delta.md:447]
+CHECK PASS a check of 20 fs, to two places, against 61.88: 61.880000 against 61.880000 (tolerance 1.0e-9)  [cube-on-s5.md:1169]
+CHECK PASS 1 ps against 65.4403: 65.440303 against 65.440300 (tolerance 5.0e-5)  [world-model-delta.md:447]
+CHECK PASS water sound 1,497 m/s under one cell a frame against 2.00262e5: 200262.16 against 200262.00 (tolerance 0.50)  [world-model-delta.md:447]
+CHECK PASS the same in tiers against 11.1116: 11.111638 against 11.111600 (tolerance 5.0e-5)  [world-model-delta.md:447]
+CHECK PASS 1,482 m/s in tiers against 11.1208: 11.120805 against 11.120800 (tolerance 5.0e-5)  [world-model-delta.md:447]
+
+=== C. Sense (a): the walk run cell by cell over a 1 km face and a 1 km cube
+CHECK PASS the reader module's bytes against 35,979,264: 3.5979264e7 against 3.5979264e7 (tolerance 0)  [SPEC_READER.md:79]
+a.N | cells across 1 km = 5.5736e37
+    1000 m / cell
+a.face | cells in the 1 km x 1 km face, one cell thick = 3.1065e75
+    N^2
+a.cube | cells in the 1 km cube = 1.7315e113
+    N^3
+a.faceSites | sites in the face (8 a cell) = 2.4852e76
+    a site is half a cell on each axis  [SPEC_READER.md:148]
+a.cubeSites | sites in the cube = 1.3852e114
+a.faceCF | cell-frames in one second of the face = 5.1908e118
+a.cubeCF | cell-frames in one second of the cube = 2.8932e156
+a.faceHops | cell-hops in one second of the face, five hops a frame = 2.5954e119
+    [StraightLine.lean:156-162; CubeWalk.lean:80-99]
+a.cubeHops | cell-hops in one second of the cube = 1.4466e157
+a.faceB | bytes for the face, 192 B a site = 4.7716e78
+    [SPEC_READER.md:81]
+a.cubeB | bytes for the cube = 2.6595e116
+a.faceMods | the face's bytes over the reader module's = 1.3262e71
+a.box | the reader's widest box: 54 sites, 27 cells, m = 4.8442e-34
+    [SPEC_READER.md:160-161, :429]
+a.boxes | 1 km in such boxes = 2.0643e36
+a.rate | prototype rate, site-hops a second (side 54, four tiers, 98.4 ms for 15 hops) = 2.430e7
+    (54^3 x 15 + 18^3 x 5 + 6^3) / 0.0984 s  [gates_final.txt:15]
+a.faceFrameS | one frame of the face, hop by hop at that rate, s = 5.1132e69
+CHECK PASS n_own against c/H0 in cells (relative): -7.2381641e-6 against 0 (tolerance 1.0e-5)  [FRAME_SUMMARY.txt:24, :29]
+CHECK PASS age_own in Gyr against age_gyr 13.79634: 13.796334 against 13.796340 (tolerance 5.0e-5)  [FRAME_SUMMARY.txt:24, :31]
+a.age | the walk's age: frames; s; Gyr = 7.274900e60 frames; 4.3538e17 s; 13.7963 Gyr
+    [FRAME_SUMMARY.txt:31]
+a.hor | the horizon n_own in frames of light-travel, s (not the age) = 4.5782e17
+    [FRAME_SUMMARY.txt:29]
+a.faceFrameAges | one face frame in walk ages (age_own) = 1.1744e52
+a.faceFrameHor | the same over n_own frames (the basis reader 1 used) = 1.1169e52
+a.faceSecond | one second of the face, hop by hop, s = 8.5438e112
+a.beatsWord | the beats word at its largest (i32): beats; frames; s = 2,147,483,647 beats; 6.4425e9 frames; 3.8556e-34 s
+    [SPEC_READER.md:91]
+a.secBeats | beats in one second = 5.5698e42
+a.hopCall | one rd_hop(n) call at its largest (n i32): frames; s = 4.2950e8 frames; 2.5704e-35 s
+    [SPEC_READER.md:168-178]
+a.jmax | largest tier whose period 3^j fits the i32 period word (unsigned) = 19 (20)
+    3^19 = 1,162,261,467  [SPEC_READER.md:105]
+a.cpp1000 | cells a pixel, 1 km across 1,000 px = 5.5736e34
+    S0 allocates fine only at cpp <= 1  [engine/kernel/SPEC.md:123]
+a.cpp4000 | cells a pixel, 1 km across 4,000 px = 1.3934e34
+
+=== D. Sense (b): the reader tier at the acuity that shows 1 km
+b.tier1000 | tier showing 1 km across 1,000 px, one cell (one mark) a pixel; above the reader's top tier 3 = 72.825 (73.455); 69.825 (70.455)
+    log3(1 m / cell)
+b.tier4000 | tier showing 1 km across 4,000 px, one cell (one mark) a pixel; above the reader's top tier 3 = 71.563 (72.194); 68.563 (69.194)
+    log3(0.25 m / cell)
+b.limits | the frozen reader tier's limits = tiers 0 to 3 (at most 4); side even, 2 to 54, divisible by 3^(tiers-1); period word i32, j <= 19; sides above 54 are "a tier of its own"
+    [SPEC_READER.md:105, :160-161, :429]
+b.S | S of (0.36,0.48,0.8); 32 S, the eigenphase rate a tier frame = 0.260260; 8.32831
+    S = n1^2 n2^2 + n1^2 n3^2 + n2^2 n3^2  [one_walk.tex:1402; FRAME_ORIENT1_STAKE.md:27; tier-reader/REPORT.md:64]
+b.J72.size | tier 72: cell; mark (site); in px at 1,000 and 4,000 px = 0.40420 m; 0.20210 m; cell 0.404 and 1.62 px, mark 0.202 and 0.808 px
+b.J72.field | tier 72: sites across 1 km (over side 54); face sites, B; cube sites, B = 4948.1 (91.63); 2.4484e7, 4.7009e9 B; 1.2115e11, 2.3260e13 B
+    [SPEC_READER.md:81]
+b.J72.time | tier 72: tier frame, s; tier frames a drawn frame (a second) = 1.3483e-9 s; 1.2362e7 (7.4170e8)
+b.J72.hop | tier 72 hop by hop at the prototype's rate: face, cube a tier frame; a drawn frame; a second = 5.037 s, 2.493e4 s; face 6.2270e7 s = 720.7 days, cube 3.0812e11 s = 9764 years; face 3.7362e9 s = 118 years, cube 1.8487e13 s = 5.858e5 years
+b.J72.price | tier 72: r on the 1 km wave; one tier frame begun at a face; inside a frame; mid-frame = r 4.2327e-4; 2.3475e-9; 6.648e-7 to 1.051e-6; 3.048e-4 to 5.545e-4
+    30.9561 r^3; 3.7106 to 5.8666 r^2; 0.72 to 1.31 r  [gates_final.txt:6; tier-reader/REPORT.md:14]
+b.J72.drift | tier 72: drift on the 1 km wave against the walk a drawn frame (a second); against the view below; wavelength of 1 rad a drawn frame (against the view below) = 0.008783 rad (0.5270); 0.007807 rad; 206.3 m (198.4 m)
+    (S/6)(k cell_J)^3 and 32 S r^3 a tier frame  [one_walk.tex:1402; tier-reader/REPORT.md:64]
+b.J73.size | tier 73: cell; mark (site); in px at 1,000 and 4,000 px = 1.2126 m; 0.60629 m; cell 1.21 and 4.85 px, mark 0.606 and 2.43 px
+b.J73.field | tier 73: sites across 1 km (over side 54); face sites, B; cube sites, B = 1649.4 (30.54); 2.7204e6, 5.2232e8 B; 4.4869e9, 8.6149e11 B
+    [SPEC_READER.md:81]
+b.J73.time | tier 73: tier frame, s; tier frames a drawn frame (a second) = 4.0448e-9 s; 4.1206e6 (2.4723e8)
+b.J73.hop | tier 73 hop by hop at the prototype's rate: face, cube a tier frame; a drawn frame; a second = 0.5597 s, 923.2 s; face 2.3063e6 s = 26.69 days, cube 3.8039e9 s = 120.5 years; face 1.3838e8 s = 4.38 years, cube 2.2824e11 s = 7232 years
+b.J73.price | tier 73: r on the 1 km wave; one tier frame begun at a face; inside a frame; mid-frame = r 0.0012698; 6.3383e-8; 5.983e-6 to 9.460e-6; 9.143e-4 to 0.001663
+    30.9561 r^3; 3.7106 to 5.8666 r^2; 0.72 to 1.31 r  [gates_final.txt:6; tier-reader/REPORT.md:14]
+b.J73.drift | tier 73: drift on the 1 km wave against the walk a drawn frame (a second); against the view below; wavelength of 1 rad a drawn frame (against the view below) = 0.07905 rad (4.743); 0.07026 rad; 429.2 m (412.6 m)
+    (S/6)(k cell_J)^3 and 32 S r^3 a tier frame  [one_walk.tex:1402; tier-reader/REPORT.md:64]
+b.J74.size | tier 74: cell; mark (site); in px at 1,000 and 4,000 px = 3.6378 m; 1.8189 m; cell 3.64 and 14.6 px, mark 1.82 and 7.28 px
+b.J74.field | tier 74: sites across 1 km (over side 54); face sites, B; cube sites, B = 549.79 (10.18); 3.0227e5, 5.8035e7 B; 1.6618e8, 3.1907e10 B
+    [SPEC_READER.md:81]
+b.J74.time | tier 74: tier frame, s; tier frames a drawn frame (a second) = 1.2134e-8 s; 1.3735e6 (8.2411e7)
+b.J74.hop | tier 74 hop by hop at the prototype's rate: face, cube a tier frame; a drawn frame; a second = 0.06219 s, 34.19 s; face 85418 s = 0.9886 days, cube 4.6962e7 s = 1.488 years; face 5.1251e6 s = 0.162 years, cube 2.8177e9 s = 89.29 years
+b.J74.price | tier 74: r on the 1 km wave; one tier frame begun at a face; inside a frame; mid-frame = r 0.0038095; 1.7113e-6; 5.385e-5 to 8.514e-5; 0.002743 to 0.004990
+    30.9561 r^3; 3.7106 to 5.8666 r^2; 0.72 to 1.31 r  [gates_final.txt:6; tier-reader/REPORT.md:14]
+b.J74.drift | tier 74: drift on the 1 km wave against the walk a drawn frame (a second); against the view below; wavelength of 1 rad a drawn frame (against the view below) = 0.7114 rad (42.69); 0.6324 rad; 892.7 m (858.3 m)
+    (S/6)(k cell_J)^3 and 32 S r^3 a tier frame  [one_walk.tex:1402; tier-reader/REPORT.md:64]
+CHECK PASS the drift against the view below is 8/9 of the drift against the walk: 0.88888889 against 0.88888889 (tolerance 1.0e-12)  [r = k cell_J / 6, so 32 S r^3 = (8/9)(S/6)(k cell_J)^3]
+b.perTier | price per own site: tier 1 (30.9561/27); tier 2 (855.44/729); ratio = 1.1465; 1.1734; 1.0235
+    [gates_final.txt:6-7; RIPPLES1_STAKE.md:268-278]
+b.rem73 | RIPPLES-1's remainder at tier 73, 3^-73 = 1.4796e-35
+    [RIPPLES1_STAKE.md:268-278]
+b.enc | with the encounter on, one tier frame on a uniform state (side 18 -> 6) = 0.2207 per unit kept norm (schedules 0 and 1); 0.543 (schedule 2); 1.203e-2 with the angle tripled at mix 0.25; at mix 0 tripled 8.167e-16, a plane wave d/r 1.0906 along (0.36,0.48,0.8)
+    a record number, not computed here  [SPEC_READER.md:409]
+b.wm1000 | world-model draft on 1,000 px (px 6): first tier (face blocks); face at cap 2036 / 512; cube at cap 2036 / 512 = 76 (3,732); face 77 (415) / 77 (415); cube 78 (313) / 78 (313)
+    [world-model.md:40, :42, :63, :171, :853, :947]
+b.wm4000 | world-model draft on 4,000 px (px 6): first tier (face blocks); face at cap 2036 / 512; cube at cap 2036 / 512 = 74 (302,268); face 77 (415) / 77 (415); cube 78 (313) / 78 (313)
+    [world-model.md:40, :42, :63, :171, :853, :947]
+b.base | base at which side 18 (9 cells) spans 1 km; side 54 (27 cells) = 77.112; 76.112
+b.c77 | base 77: the box's cell; the box (9 cells); tier 79's and 80's cell = 98.220 m; 883.98 m; 883.98 m, 2651.9 m
+b.f77 | base 77: frame; hop; light across the box (9 frames, 45 hops); wall s at 60 hops a second = 3.276e-7 s; 6.553e-8 s; 2.949e-6 s; 0.750 s
+b.f77sec | one second of the base-77 walk: hops; kernel s at 0.211 ms a hop; wall days at 60 hops a second = 1.526e7; 3220 s; 2.944 days
+    [cube-port.md:26, :125]
+b.reseat | base-77 box (884 m): its own walk against the walk on its lowest modes; 12 frames a wall second at 60 hops = (1,0,0): |q| 0.6981, drift 0 rad a frame (third order 0), 0 rad a wall second, speed 1.0000 c; (1,1,0): |q| 0.9873, drift 0.04364 rad a frame (third order 0.04010), 0.5237 rad a wall second, speed 0.95580 c; (1,1,1): |q| 1.209, drift 0.1046 rad a frame (third order 0.09822), 1.256 rad a wall second, speed 0.91346 c; (2,1,0): |q| 1.561, drift 0.1237 rad a frame (third order 0.1014), 1.484 rad a wall second, speed 0.92077 c
+    w(q) = arccos(cos q1 cos q2 cos q3)  [StraightLine.lean:1263-1267]
+b.reseat3 | third order along (0.36,0.48,0.8) at k cell_77 = 2 pi/9 = 0.014759
+    (S/6)(2 pi/9)^3  [one_walk.tex:1402]
+b.mesh | the mesh design's visible-surface claim at any domain, 1 km included: leaves across; nodes; B at 144 B = 512; 1.049e6; 1.510e8 B
+    three faces, octree x 4/3  [MESH_DESIGN.md:16-30, :207-217]
+b.meshPx | the same claim at one leaf a pixel (reader 1's scaling): 1,000 px; 4,000 px = 4.00e6 nodes, 5.760e8 B; 6.40e7 nodes, 9.216e9 B
+
+=== E. Sense (c): water on the walk at 1 km
+c.rho | density used = 0.0334 a cubic Å = 33.4 a cubic nm = 3.340e28 a cubic m; 999.17 kg/m^3 at mt 18.0154 amu
+    [tip3p.rs:52; ladder.water.json:5; SPEC_S5.md:81]
+c.a | lattice spacing a, Å = 3.105164
+    cbrt(1/0.0334)  [tip3p.rs:53-55]
+CHECK PASS 6a against L: 18.630983 against 18.630983 (tolerance 5.0e-6)  [tip3p.rs:53-55; SPEC_S5.md:27]
+c.E | element edge E = L/3 = 2a, Å; molecules it holds at the density = 6.2103277; 8.00000
+    [SPEC_S5.md:192-196]
+c.liq | liquid in one slab, Å (144 / (L^2 rho) = 4a) = 12.4207
+    [SPEC_S5.md:27]
+c.gap | wall gap, Å; 144 molecules between the walls, a cubic Å; over the liquid count = 22.815491; 0.01818; 0.5444
+    [SPEC_S5.md:27]
+c.mCube | molecules in the 1 km cube = 3.3400e37
+    1e9 m^3 x 3.34e28
+c.mCubeKg | its mass, kg = 9.9917e11
+c.mBody | molecules in the old page's water body, 1 km x 1 km x 500 m = 1.6700e37
+    [km_world.rs:46]
+c.mFaceL | molecules in the 1 km x 1 km face one slab thick, read as L = 18.631 Å of liquid = 6.2227e25
+c.mFaceFilm | molecules in the face tiled by S5a's slab (footprint L x L, 144 each) = 4.1485e25
+c.slabsCube | S5a slabs in the cube: by molecule count; L-cubes; wall boxes (L x L x 22.815 Å) = 2.3194e35; 1.5463e35; 1.2627e35
+c.slabsFace | S5a slabs over the face: by footprint; by molecule count of L of liquid = 2.8809e23; 4.3214e23
+c.elCube | fluid elements in the cube = 4.1750e36
+c.elFace | fluid elements in the face one slab thick (L = 3E): L of liquid; 36 cells a slab over the footprints = 7.7784e24; 1.0371e25
+CHECK PASS one arena, decades, to two places, against 9.63: 9.6300000 against 9.6300000 (tolerance 1.0e-9)  [tier.rs:9-11; SCAFFOLD.md:25]
+CHECK PASS a dense 3D arena, decades, to two places, against 6.42: 6.4200000 against 6.4200000 (tolerance 1.0e-9)  [tier.rs:9-11; SCAFFOLD.md:25]
+c.elAxis | elements on a 1 km axis; over the dense-3D limit 2.642e6; cube elements over 2^64 = 1.6102e12; 6.094e5; 2.263e17
+c.up.E | 1 km over the element E (6.2103 Å): ratio; factor-of-3 coarsenings; decades; past one arena; past a dense 3D arena = 1.6102e12; 25.5845; 12.207; 2.57; 5.78
+c.up.L | 1 km over S5a's slab L (18.631 Å): ratio; factor-of-3 coarsenings; decades; past one arena; past a dense 3D arena = 5.3674e11; 24.5845; 11.730; 2.10; 5.31
+c.up.r1 | 1 km over RESPONSE-1's cell (2.9363 Å): ratio; factor-of-3 coarsenings; decades; past one arena; past a dense 3D arena = 3.4057e12; 26.2663; 12.532; 2.90; 6.11
+c.up.a | 1 km over the spacing a (3.1052 Å): ratio; factor-of-3 coarsenings; decades; past one arena; past a dense 3D arena = 3.2204e12; 26.2154; 12.508; 2.87; 6.09
+c.up.OH | 1 km over the O-H bond (0.95720 Å): ratio; factor-of-3 coarsenings; decades; past one arena; past a dense 3D arena = 1.0447e13; 27.2866; 13.019; 3.39; 6.60
+c.E25 | E x 3^25 and E x 3^26, m = 526.19; 1578.6
+c.step | S5a step: Rust measured; kernel estimate; JS mirror; Rust a molecule-step = 0.58947 ms; 0.500 ms; 1.2632 ms; 4.094 us
+    [s5-build.md:440-447; SCAFFOLD.md:508]
+c.own | one simulated second of S5a's own 144 molecules at the Rust step: s; years = 2.3579e11 s; 7471.7 years
+    4e14 steps
+c.cost.cube | the 1 km cube: one 2.5 fs step, s (years); one simulated second at 0.5895 ms, 0.5 ms and 1.263 ms a slab-step, s (years at 0.5895) = 1.367e32 (4.333e24); 5.469e46, 4.639e46, 1.172e47 (1.733e39)
+    molecules / 144 x the step, x 4e14
+c.cost.faceL | the face, L of liquid: one 2.5 fs step, s (years); one simulated second at 0.5895 ms, 0.5 ms and 1.263 ms a slab-step, s (years at 0.5895) = 2.547e20 (8.072e12); 1.019e35, 8.643e34, 2.183e35 (3.229e27)
+    molecules / 144 x the step, x 4e14
+c.cost.faceFilm | the face tiled by S5a's slab: one 2.5 fs step, s (years); one simulated second at 0.5895 ms, 0.5 ms and 1.263 ms a slab-step, s (years at 0.5895) = 1.698e20 (5.381e12); 6.793e34, 5.762e34, 1.456e35 (2.153e27)
+    molecules / 144 x the step, x 4e14
+c.pairs | pair tests a step as one box: 144; the face (L of liquid); the cube; the face as one box at 57.25 ns a test, s a step = 10,296; 1.936e51; 5.578e74; 1.108e44
+    the whole measured step charged to 10,296 tests  [SPEC_S5.md:82-85]
+CHECK PASS S5a's regions against 99,064 B: 99064.000 against 99064.000 (tolerance 0)  [SCAFFOLD.md:508; SPEC_S5.md:59-70]
+c.mem | S5a memory: B a molecule; fixed B; regions; module pages, B = 448; 34,552; 99,064; 489, 32,047,104
+    [SPEC_S5.md:3-8, :44, :59-70]
+c.memCube | S5a state for the 1 km cube: B; over one wasm32 memory (2^32 B) = 1.496e40; 3.484e30
+c.memFace | S5a state for the face (L of liquid): B; as one 489-page module a slab, B = 2.788e28; 1.385e31
+c.cap | molecules one wasm32 memory holds above S0-S4 at 448 B; a cube of them, nm; a face one L thick, nm a side; that face over the 1 km face = 9,515,808; 65.801; 391.05; 1.529e-19
+c.eta | water's eta over R3's at 20 C and 25 C; the model's nu at 1000 kg/m^3 = 2.277; 2.023; 4.40e-7 m^2/s
+    [RESPONSE1_RESULTS.md:17, :155-156; ladder.drop.json:5]
+c.k | S5a's k1 = 2 pi/L; 2 k1; the 1 km wave; their ratio (per Å) = 0.3372439; 0.6744878; 6.283e-13; 5.367e11
+    [S5A_SHEAR1_STAKE.md:17-31]
+c.decay | shear decay 1/(nu k^2) at water nu: k1 mode fs (steps); 1 km mode s (years, steps); ratio = 87.66 fs (35.06); 2.5255e10 s (800.3 years, 1.010e25); 2.8809e23
+c.check140 | the record's ~140 fs at water's eta on the 432-water box (k = 2 pi/23.49 Å) = 139.4
+    fs  [RESPONSE1_PREREG.md:20-21]
+c.L2nu | L^2/nu over 1 km, s (years); over 1/(nu k^2), the factor (2 pi)^2 = 9.970e11 (3.159e4); 39.478
+c.m5b | framed5's 16 frames; M5b's 128 frames; the 1 km decay over M5b = 320.0 fs; 2.560 ps; 9.865e21
+    [SCAFFOLD.md:590-591]
+c.re1 | a 1 km flow at 1 m/s: Re; Kolmogorov length L Re^-3/4, m; in S5a widths; in elements; Kolmogorov cells in the cube = 9.970e8; 1.782e-4; 9.566e4; 2.870e5; 1.766e20
+    [kinetic/REPORT.md:109]
+c.re0.01 | a 1 km flow at 0.01 m/s: Re; Kolmogorov length L Re^-3/4, m; in S5a widths; in elements; Kolmogorov cells in the cube = 9.970e6; 0.005636; 3.025e6; 9.075e6; 5.586e15
+    [kinetic/REPORT.md:109]
+c.boxes | boxes for eta(k -> 0) at 33.4 a cubic nm = 8,000: 6.210 nm, k_min 1.012 per nm, 55.56 x 144; 35,000: 10.16 nm, k_min 0.6186 per nm, 243.1 x 144; 67,000: 12.61 nm, k_min 0.4982 per nm, 465.3 x 144
+    [SEAM_NS0_REVIEW.md:83-85; RESPONSE1_PREREG.md:22-23]
+c.8nm | waters in an 8 nm cube; the cube that holds 35,000 = 17,101; 10.16 nm
+    the record pairs "L >~ 8 nm" with "~35,000 waters"  [RESPONSE1_PREREG.md:22-23]
+c.r1 | RESPONSE-1's box: L in Å; its cell; k_min per Å; its density = 23.490; 2.9363; 0.2675; 0.03333 a cubic Å
+    [RESPONSE1_PREREG.md:27]
+c.shear1 | S5A-SHEAR-1 walk of 2,319,600 steps at 0.5 ms, 0.5895 ms, 1.26 ms = 1159.8 s; 1367.3 s; 2922.7 s
+    [S5A_SHEAR1_STAKE.md:17-31]
+c.kw | km_world: gravity-wave speed; slosh 2 L/c; dt_cfl; sound across 1 km (1482 m/s); columns = 70.036 m/s; 28.56 s; 0.01673 s against 0.018; 0.6748 s; 65,536
+    [km_world.rs:24, :44-47, :84, :1070]
+c.rhogh | rho g h: 1000 kg/m^3, 9.81, 500 m; 998.2, 9.80665, 1 km (atm); at the slab count 999.17 kg/m^3, 9.80665, 1 km = 4.905e6 Pa; 9.789e6 Pa (96.61 atm); 9.799e6 Pa
+    FSD-W1 says ~9.8 MPa at 1 km, about 97 atm  [WORKBENCH_FSD.md:79-86; km_world.rs:46-47]
+
+=== F. Sense (d): the page, memory and frame time
+d.mem | page memory: the reader's 549 pages and S5a's 489 (B; MiB; of a 4 GiB wasm32 memory); two reader instances = 68,026,368; 64.875; 1.58 %; 71,958,528
+    [cube-on-s5.md:972; SPEC_READER.md:79; SPEC_S5.md:3-8]
+d.hop | ms a hop: side 18; side 24; side 54 by count, G-RD12 four tiers, run one free tier, run four tiers = 0.211; 0.505; 5.697, 6.560, 5.733, 7.327
+    [cube-port.md:26, :524-528; gates_final.txt:15]
+d.walkLoad | walk kernel ms a wall second at 1, 5, 15, 60 hops a second: side 18; side 54 four tiers (run) = 0.2110, 1.055, 3.165, 12.66; 7.327, 36.63, 109.9, 439.6
+    [cube-port.md:125]
+d.waterLoad | water kernel ms a wall second at 1, 8, 64, 240 steps a second: Rust step; estimate; JS = 0.5895, 4.716, 37.73, 141.5; 0.5000, 4.000, 32.00, 120.0; 1.263, 10.11, 80.84, 303.2
+    [cube-on-s5.md:921, :963-973]
+d.top | ms of kernel a wall second at the top desktop rates (240 steps, 60 hops): side 18; side 54 four tiers; at 64 steps and 60 hops, Rust step and estimate = 154.1; 581.1; 50.39, 44.66
+d.worst | worst drawn frame at those rates: one check (8 steps) plus one hop, side 18; side 54 four tiers; a 60 Hz frame = 4.927 ms; 12.04 ms; 16.67 ms
+    240 steps a second at 60 Hz is half a check a drawn frame; 60 hops a second is one hop
+d.r3model | reader 3's model, a check and a 5-hop frame every drawn frame: side 18; side 54 by count; the rates it implies at 60 Hz = 5.771 ms; 33.20 ms; 480 steps and 300 hops a second against the page's 240 and 60
+d.phone | 6x emulation: ms a hop side 18; side 54 one tier, four tiers (hops a second at most); ms a step and a check, estimate and Rust step; ms a wall second at 64 steps and 60 hops (estimate) = 1.266; 34.40, 43.96 (22.75); 3.00 and 24.0, 3.537 and 28.29; 268.0
+    the phone is under 720 px: no 30 checks a second  [ATOMS_BEFORE_AFTER.md:52; cube-on-s5.md:931-940]
+d.span | decades from the cell to 1 km; in arenas (dense 3D); the page's live span: the walk (1 to 27 cells) and the water (0.957 to 18.631 Å) = 37.746; 3.918 (5.878); 2.721 = 1.431 + 1.289
+    [SCAFFOLD.md:25; docs/water-cube/cube.mjs:77]
+d.presets | the water presets' half-widths, Å: default 1.5 a; one box a = +inf; 4.6577; 3.1052; 0
+    [cube-on-s5.md:583-592]
+d.slabFrac | 1 km cube of S5a state over one wasm32 memory; the 1 km view resolves 3.333 m, the slab is smaller by; tiers below = 3.484e30; 1.789e9; 19.39
+
+=== G. The old page's numbers
+g.vox | voxel, m; 1 G, m/s^2 and g; at 9.80665 m/s^2 the voxel and the cube, m; slosh speed-up = 15.625; 343.75, 35.05; 0.4458, 28.53; 5.921
+    [fluid3d.js:17, :133, :1107]
+g.nu | viscosity: nu dt, voxel^2 a step; nu at 60 and 30 frames a second, m^2/s; over water at 293 K = 0.00250; 36.62, 18.31; 3.650e7 (water 1.0034e-6)
+    0.015 (mean of six - u) = (0.015/6) lap u  [fluid3d.js:266-273, :1101]
+g.zoom | the cube band ends at zoom 0.64, m; decades from there and from 50 m to 4 nm = 52.36; 10.12, 10.10 (ratio 1.25e10)
+    [index.html:194, :345]
+g.mW | mW boxes at 33.4 a cubic nm: 512, 1,000, 2,000, 4,096 molecules, nm = 2.484, 3.105, 3.912, 4.968
+    [index.html:153-158]
+g.fsd | FSD-W1's ~3e31: the cube it fills, m; the cross-section of a 1 km column that holds it, m^2; a 1 km x 1 m^2 column; 1 km^3 over 3e31 = 9.648; 0.8982; 3.340e31; 1.113e6
+    the sentence sits under the 1 km x 1 km cube  [WORKBENCH_FSD.md:366-368]
+g.ratio | 1 km over 3 Å = 3.3333e12
+    [WORKBENCH_FSD.md:420-428]
+
+=== H. The register (standard/registry/tiers.*.json), read now
+(no worktree at /nonexistent-root: the register is not read)
+
+=== I. The four readers' figures against this script
+R1 | cell, m | stated 1.7942e-35 | script 1.79416e-35 | agrees
+R1 | frame, s | stated 5.9847e-44 | script 5.98468e-44 | agrees
+R1 | site, m | stated 8.9708e-36 | script 8.97080e-36 | agrees
+R1 | 1 km in cells | stated 5.5736e37 | script 5.57364e37 | agrees
+R1 | 1 km, tier by cell | stated 79.112 | script 79.1123 | agrees
+R1 | 1 km, tier by mark | stated 79.743 | script 79.7432 | agrees
+R1 | 1 km, tier in the engine's unit | stated 79.207 | script 79.2073 | agrees
+R1 | engine unit to the cell, tiers | stated 0.0951 | script 0.0950523 | agrees
+R1 | 1 m by cell | stated 72.825 | script 72.8245 | agrees
+R1 | 1 m by mark | stated 73.455 | script 73.4555 | agrees
+R1 | 0.25 m by cell | stated 71.563 | script 71.5627 | agrees
+R1 | 0.25 m by mark | stated 72.194 | script 72.1936 | agrees
+R1 | 1 mm by cell | stated 66.537 | script 66.5368 | agrees
+R1 | 1 mm by mark | stated 67.168 | script 67.1678 | agrees
+R1 | tier 73 cell, m | stated 1.2126 | script 1.21259 | agrees
+R1 | tier 74 mark, m | stated 1.8189 | script 1.81888 | agrees
+R1 | tier 72 cell, m | stated 0.4042 | script 0.404196 | agrees
+R1 | sandbox acuity, tier by cell | stated 73.920 | script 73.9204 | agrees
+R1 | sandbox acuity, tier by mark | stated 74.551 | script 74.5514 | agrees
+R1 | frames in 1 s | stated 1.6709e43 | script 1.67093e43 | agrees
+R1 | 1 s, tier | stated 90.591 | script 90.5911 | agrees
+R1 | frames in 1/60 s | stated 2.7849e41 | script 2.78489e41 | agrees
+R1 | 1/60 s, tier | stated 86.864 | script 86.8643 | agrees
+R1 | light across 1 km, s | stated 3.3356e-6 | script 3.33564e-6 | agrees
+R1 | crossings a drawn frame | stated 4996.5 | script 4996.54 | agrees
+R1 | at 0.255122 | stated 1274.7 | script 1274.73 | agrees
+R1 | tiers, 1 km to a drawn frame | stated 7.752 | script 7.75205 | agrees
+R1 | tiers, 1 km to a second | stated 11.479 | script 11.4789 | agrees
+R1 | tiers, tier 73's frame to a drawn frame | stated 13.864 | script 13.8643 | agrees
+R1 | face cells | stated 3.1065e75 | script 3.10654e75 | agrees
+R1 | cube cells | stated 1.7315e113 | script 1.73147e113 | agrees
+R1 | face cell-frames a second | stated 5.1908e118 | script 5.19083e118 | agrees
+R1 | cube cell-frames a second | stated 2.8932e156 | script 2.89318e156 | agrees
+R1 | face hops a second | stated 2.5954e119 | script 2.59541e119 | agrees
+R1 | cube hops a second | stated 1.4466e157 | script 1.44659e157 | agrees
+R1 | face bytes | stated 4.7716e78 | script 4.77165e78 | agrees
+R1 | cube bytes | stated 2.6595e116 | script 2.65954e116 | agrees
+R1 | face over the module | stated 1.3262e71 | script 1.32622e71 | agrees
+R1 | box 54, m | stated 4.8442e-34 | script 4.84423e-34 | agrees
+R1 | 1 km in boxes | stated 2.0643e36 | script 2.06431e36 | agrees
+R1 | prototype rate | stated 2.430e7 | script 2.43022e7 | agrees
+R1 | rate, four tiers with pulses (109.9 ms) | stated 2.176e7 | script 2.17592e7 | agrees
+R1 | rate, one free tier (86.0 ms) | stated 2.747e7 | script 2.74647e7 | last digit
+R1 | face frame hop by hop, s | stated 5.1137e69 | script 5.11319e69 | small (0.010 %) | the reader divided by the rounded 2.430e7; the gate file gives 2.43022e7
+R1 | the walk's age, s (reader: 7.650e60 frames) | stated 4.5783e17 | script 4.35379e17 | DIFFERS (x 0.9510) | record: age_own 7.274900e60 frames (FRAME_SUMMARY.txt:31); 7.650e60 is n_own, the horizon in cells
+R1 | face frame in walk ages | stated 1.1169e52 | script 1.17442e52 | DIFFERS (x 1.052) | on the age_own basis; on n_own it is 1.1169e52
+R1 | face second hop by hop, s | stated 8.5438e112 | script 8.54380e112 | agrees
+R1 | beats word, s | stated 3.8556e-34 | script 3.85560e-34 | agrees
+R1 | beats in a second | stated 5.5698e42 | script 5.56978e42 | agrees
+R1 | rd_hop call, frames | stated 4.2950e8 | script 4.29497e8 | agrees
+R1 | rd_hop call, s | stated 2.5704e-35 | script 2.57040e-35 | agrees
+R1 | largest j, signed | stated 19 | script 19.0000 | agrees
+R1 | largest j, unsigned | stated 20 | script 20.0000 | agrees
+R1 | tiers above tier 3, 1,000 px by cell | stated 69.825 | script 69.8245 | agrees
+R1 | tiers above tier 3, 4,000 px by mark | stated 69.194 | script 69.1936 | agrees
+R1 | tier 73 sites across | stated 1649.4 | script 1649.37 | agrees
+R1 | tier 73 over side 54 | stated 30.54 | script 30.5438 | agrees
+R1 | tier 73 face sites | stated 2.7204e6 | script 2.72041e6 | agrees
+R1 | tier 73 face B | stated 5.2232e8 | script 5.22318e8 | agrees
+R1 | tier 73 cube sites | stated 4.4869e9 | script 4.48695e9 | agrees
+R1 | tier 73 cube B | stated 8.6149e11 | script 8.61494e11 | agrees
+R1 | tier 74 sites across | stated 549.8 | script 549.789 | agrees
+R1 | tier 74 face B | stated 5.8035e7 | script 5.80354e7 | agrees
+R1 | tier 74 cube B | stated 3.1907e10 | script 3.19072e10 | agrees
+R1 | tier 72 sites across | stated 4948.1 | script 4948.10 | agrees
+R1 | tier 72 face B | stated 4.7009e9 | script 4.70087e9 | agrees
+R1 | tier 72 cube B | stated 2.3260e13 | script 2.32603e13 | agrees
+R1 | tier 72 frames a drawn frame | stated 1.2362e7 | script 1.23617e7 | agrees
+R1 | tier 73 frames a drawn frame | stated 4.1206e6 | script 4.12056e6 | agrees
+R1 | tier 74 frames a drawn frame | stated 1.3735e6 | script 1.37352e6 | agrees
+R1 | tier 79 frames a drawn frame | stated 5652.3 | script 5652.35 | agrees
+R1 | tier 73 frames a second | stated 2.4723e8 | script 2.47234e8 | agrees
+R1 | tier 73 face, s a tier frame | stated 0.560 | script 0.559704 | agrees
+R1 | tier 73 cube, s a tier frame | stated 923 | script 923.157 | agrees
+R1 | tier 73 face, s a drawn frame | stated 2.3063e6 | script 2.30630e6 | agrees
+R1 | tier 73 face, days a drawn frame | stated 26.7 | script 26.6932 | agrees
+R1 | tier 73 cube, s a drawn frame | stated 3.8040e9 | script 3.80393e9 | last digit
+R1 | tier 73 cube, years a drawn frame | stated 120.5 | script 120.539 | agrees
+R1 | tier 73 face, years a second | stated 4.39 | script 4.38493 | last digit
+R1 | tier 73 cube, years a second | stated 7232 | script 7232.35 | agrees
+R1 | tier 74 face, s a drawn frame | stated 8.5420e4 | script 85418.4 | small (0.0019 %)
+R1 | tier 74 cube, s a drawn frame | stated 4.6963e7 | script 4.69621e7 | last digit
+R1 | tier 72 face, s a drawn frame | stated 6.2271e7 | script 6.22700e7 | last digit
+R1 | tier 73, r on the 1 km wave | stated 1.270e-3 | script 0.00126982 | agrees
+R1 | tier 73 price, pin x r^3 at the exact r | stated 6.3412e-8 | script 6.33827e-8 | small (0.046 %) | the run read d/r^3 30.956 to 30.960 at r rounded to 1.270e-3: pin x 1.270e-3^3 = 6.3410e-8
+R1 | tier 72 price | stated 2.3479e-9 | script 2.34751e-9 | small (0.017 %) | the run's d/r^3 at a rounded r, against the pin at the exact r
+R1 | tier 74 price | stated 1.7109e-6 | script 1.71133e-6 | small (0.025 %) | the same
+R1 | tier 73 inside a frame, low | stated 5.983e-6 | script 5.98311e-6 | agrees
+R1 | tier 73 inside a frame, high | stated 9.460e-6 | script 9.45953e-6 | agrees
+R1 | tier 73 mid-frame, low | stated 9.143e-4 | script 9.14269e-4 | agrees
+R1 | tier 73 mid-frame, high | stated 1.663e-3 | script 0.00166346 | agrees
+R1 | S | stated 0.26026 | script 0.260260 | agrees
+R1 | 32 S | stated 8.3283 | script 8.32831 | agrees
+R1 | drift tier 73 a drawn frame | stated 0.0790 | script 0.0790480 | agrees
+R1 | drift tier 72 | stated 0.00878 | script 0.00878311 | agrees
+R1 | drift tier 74 | stated 0.711 | script 0.711432 | agrees
+R1 | drift tier 73 a second | stated 4.74 | script 4.74288 | agrees
+R1 | against the view below, tier 73 | stated 0.0704 | script 0.0702649 | last digit | the reader used the measured 8.345 r^3; 32 S = 8.3283 gives this
+R1 | 1 rad wavelength, tier 73, m | stated 429.2 | script 429.171 | agrees
+R1 | 1 rad wavelength, tier 74, m | stated 892.7 | script 892.711 | agrees
+R1 | 1 rad wavelength, tier 72, m | stated 206.3 | script 206.324 | agrees
+R1 | price per own site, tier 1 | stated 1.1465 | script 1.14652 | agrees
+R1 | tier 2 | stated 1.1734 | script 1.17344 | agrees
+R1 | their ratio | stated 1.0235 | script 1.02348 | agrees
+R1 | 3^-73 | stated 1.480e-35 | script 1.47961e-35 | agrees
+R1 | cells a pixel, 1,000 px | stated 5.5736e34 | script 5.57364e34 | agrees
+R1 | cells a pixel, 4,000 px | stated 1.3934e34 | script 1.39341e34 | agrees
+R1 | world-model tier, 1,000 px | stated 76 | script 76.0000 | agrees
+R1 | world-model tier, 4,000 px | stated 74 | script 74.0000 | agrees
+R1 | tier 76 sites across | stated 61.1 | script 61.0876 | agrees
+R1 | tier 76 face blocks | stated 3732 | script 3731.70 | agrees
+R1 | face at the cap (512 and 2036 alike) | stated 77 | script 77.0000 | agrees
+R1 | its blocks | stated 415 | script 414.633 | agrees
+R1 | cube at the cap | stated 78 | script 78.0000 | agrees
+R1 | its blocks | stated 313 | script 312.703 | agrees
+R1 | mesh at one leaf a pixel, 1,000 px, nodes | stated 4e6 | script 4.00000e6 | agrees
+R1 | its bytes | stated 5.76e8 | script 5.76000e8 | agrees
+R2 | molecules in 1 km^3 | stated 3.34e37 | script 3.34000e37 | agrees
+R2 | by mass (1e12 kg) | stated 3.343e37 | script 3.34277e37 | agrees
+R2 | the page's water body | stated 1.67e37 | script 1.67000e37 | agrees
+R2 | 1 km^3 over 3e31 | stated 1.11e6 | script 1.11333e6 | agrees
+R2 | the cube 3e31 fills, m | stated 9.65 | script 9.64847 | agrees
+R2 | 1 km over L | stated 5.367e11 | script 5.36740e11 | agrees
+R2 | its decades | stated 11.73 | script 11.7298 | agrees
+R2 | its paper tiers | stated 24.58 | script 24.5845 | agrees
+R2 | decades past one arena | stated 2.10 | script 2.09680 | agrees
+R2 | past a dense 3D arena | stated 5.31 | script 5.30779 | agrees
+R2 | 1 km^3 over 144 | stated 2.32e35 | script 2.31944e35 | agrees
+R2 | footprints over the face | stated 2.881e23 | script 2.88090e23 | agrees
+R2 | their molecules | stated 4.15e25 | script 4.14850e25 | agrees
+R2 | a film as liquid, nm | stated 1.242 | script 1.24207 | agrees
+R2 | an element holds | stated 8.0 | script 8.00000 | agrees
+R2 | elements in 1 km^3 | stated 4.175e36 | script 4.17500e36 | agrees
+R2 | in the water body | stated 2.09e36 | script 2.08750e36 | agrees
+R2 | decades above E | stated 12.21 | script 12.2069 | agrees
+R2 | paper tiers above E | stated 25.58 | script 25.5845 | agrees
+R2 | RESPONSE-1's cell, Å | stated 2.936 | script 2.93627 | agrees
+R2 | 1 km in those cells | stated 3.41e12 | script 3.40568e12 | agrees
+R2 | their decades | stated 12.53 | script 12.5322 | agrees
+R2 | their tiers | stated 26.27 | script 26.2663 | agrees
+R2 | the box k_min, per Å | stated 0.2675 | script 0.267481 | agrees
+R2 | 1 s of 1 km^3 at 0.5 ms, s | stated 4.6e46 | script 4.63889e46 | agrees
+R2 | in years | stated 1.47e39 | script 1.46998e39 | agrees
+R2 | 8,000 waters, nm | stated 6.21 | script 6.21033 | agrees
+R2 | k_min, per nm | stated 1.01 | script 1.01173 | agrees
+R2 | 35,000 waters, nm | stated 10.16 | script 10.1572 | agrees
+R2 | k_min | stated 0.62 | script 0.618594 | agrees
+R2 | 67,000 waters, nm | stated 12.61 | script 12.6118 | agrees
+R2 | k_min | stated 0.498 | script 0.498200 | agrees
+R2 | 8,000 over 144 | stated 55.6 | script 55.5556 | agrees
+R2 | 67,000 over 144 | stated 465 | script 465.278 | agrees
+R2 | k1, per Å | stated 0.33724 | script 0.337244 | agrees
+R2 | the 1 km wave, per Å | stated 6.283e-13 | script 6.28319e-13 | agrees
+R2 | their ratio | stated 5.37e11 | script 5.36740e11 | agrees
+R2 | water's eta over R3's, 20 C | stated 2.28 | script 2.27727 | agrees
+R2 | 25 C | stated 2.02 | script 2.02273 | agrees
+R2 | the model's nu | stated 4.4e-7 | script 4.40000e-7 | agrees
+R2 | Re at 1 m/s | stated 1.0e9 | script 9.97009e8 | agrees
+R2 | Re at 1 cm/s | stated 1.0e7 | script 9.97009e6 | agrees
+R2 | Kolmogorov at 1 m/s, mm | stated 0.18 | script 0.178228 | agrees
+R2 | at 1 cm/s, mm | stated 5.6 | script 5.63606 | agrees
+R2 | in S5a widths, 1 m/s | stated 9.6e4 | script 95662.1 | agrees
+R2 | 1 cm/s | stated 3.0e6 | script 3.02510e6 | agrees
+R2 | L^2/nu, s | stated 1.0e12 | script 9.97009e11 | agrees
+R2 | L^2/nu, years | stated 3.16e4 | script 31593.3 | agrees | printed as 31,600
+R2 | gravity-wave speed, m/s | stated 70.0 | script 70.0357 | agrees
+R2 | sound across 1 km, s | stated 0.675 | script 0.674764 | agrees
+R2 | rho g h at 500 m, Pa | stated 4.905e6 | script 4.90500e6 | agrees
+R2 | 1 km in cells | stated 5.574e37 | script 5.57364e37 | agrees
+R2 | the film in cells | stated 1.038e26 | script 1.03842e26 | agrees
+R2 | its tier | stated 54.53 | script 54.5278 | agrees
+R2 | 2.5 fs in frames | stated 4.177e28 | script 4.17734e28 | agrees
+R2 | its tier | stated 59.99 | script 59.9866 | agrees
+R2 | 1 s, tier | stated 90.59 | script 90.5911 | agrees
+R2 | frame of the 1 km tier, us | stated 3.34 | script 3.33564 | agrees
+R2 | self-diffusion over water | stated 0.28 | script 0.282609 | agrees | 2.3e-9 m^2/s is the reader's typed literature value
+R3 | a, Å | stated 3.105164 | script 3.10516 | agrees
+R3 | E, Å | stated 6.2103277 | script 6.21033 | agrees
+R3 | E holds | stated 8.00000 | script 8.00000 | agrees
+R3 | liquid, Å | stated 12.4207 | script 12.4207 | agrees
+R3 | wall gap, Å | stated 22.815491 | script 22.8155 | agrees
+R3 | mass density, kg/m^3 | stated 999.17 | script 999.170 | agrees
+R3 | molecules in the cube | stated 3.340e37 | script 3.34000e37 | agrees
+R3 | its mass, kg | stated 9.992e11 | script 9.99170e11 | agrees
+R3 | km_world's 500 m | stated 1.670e37 | script 1.67000e37 | agrees
+R3 | face one slab thick (L of liquid) | stated 6.223e25 | script 6.22275e25 | agrees
+R3 | footprints | stated 2.881e23 | script 2.88090e23 | agrees
+R3 | their molecules | stated 4.148e25 | script 4.14850e25 | agrees
+R3 | slabs by molecule count, face | stated 4.321e23 | script 4.32135e23 | agrees
+R3 | slabs by molecule count, cube | stated 2.319e35 | script 2.31944e35 | agrees
+R3 | L-cubes | stated 1.546e35 | script 1.54630e35 | agrees
+R3 | wall boxes | stated 1.263e35 | script 1.26270e35 | agrees
+R3 | elements, cube | stated 4.175e36 | script 4.17500e36 | agrees
+R3 | elements, face | stated 7.778e24 | script 7.77843e24 | agrees
+R3 | 36 a slab over the face | stated 1.037e25 | script 1.03712e25 | agrees
+R3 | coarsenings from E | stated 25.5845 | script 25.5845 | agrees
+R3 | E 3^25, m | stated 526.19 | script 526.194 | agrees
+R3 | E 3^26, m | stated 1578.6 | script 1578.58 | agrees
+R3 | coarsenings from L | stated 24.5845 | script 24.5845 | agrees
+R3 | decades from E | stated 12.207 | script 12.2069 | agrees
+R3 | from a | stated 12.508 | script 12.5079 | agrees
+R3 | from the O-H bond | stated 13.019 | script 13.0190 | agrees
+R3 | elements an axis | stated 1.6102e12 | script 1.61022e12 | agrees
+R3 | over the dense-3D limit | stated 6.095e5 | script 609414 | last digit
+R3 | cube elements over 2^64 | stated 2.263e17 | script 2.26327e17 | agrees
+R3 | decades past one arena, from E | stated 2.58 | script 2.57393 | last digit | from the rounded 12.21 - 9.63
+R3 | tier of the O-H bond | stated 51.826 | script 51.8257 | agrees
+R3 | of a | stated 52.897 | script 52.8969 | agrees
+R3 | of E | stated 53.528 | script 53.5278 | agrees
+R3 | of L | stated 54.528 | script 54.5278 | agrees
+R3 | of 1 km | stated 79.112 | script 79.1123 | agrees
+R3 | 27 cells, m | stated 4.84423e-34 | script 4.84423e-34 | agrees
+R3 | 2.5 fs tier | stated 59.987 | script 59.9866 | agrees
+R3 | 1 s tier | stated 90.591 | script 90.5911 | agrees
+R3 | step, ms | stated 0.5895 | script 0.589474 | agrees
+R3 | JS step, ms | stated 1.263 | script 1.26316 | agrees
+R3 | a molecule-step, us | stated 4.094 | script 4.09357 | agrees
+R3 | 1 s of S5a's own, s | stated 2.358e11 | script 2.35789e11 | agrees
+R3 | in years | stated 7472 | script 7471.72 | agrees
+R3 | face step, s | stated 2.547e20 | script 2.54732e20 | agrees
+R3 | in years | stated 8.072e12 | script 8.07198e12 | agrees
+R3 | face step by footprint, s | stated 1.698e20 | script 1.69822e20 | agrees
+R3 | cube step, s | stated 1.367e32 | script 1.36725e32 | agrees
+R3 | in years | stated 4.333e24 | script 4.33256e24 | agrees
+R3 | 1 s of the face, s | stated 1.019e35 | script 1.01893e35 | agrees
+R3 | 1 s of the cube, s | stated 5.469e46 | script 5.46901e46 | agrees
+R3 | pairs, face | stated 1.936e51 | script 1.93613e51 | agrees
+R3 | pairs, cube | stated 5.578e74 | script 5.57780e74 | agrees
+R3 | the face as one box, s a step | stated 1.108e44 | script 1.10849e44 | agrees
+R3 | B a molecule | stated 448 | script 448.000 | agrees
+R3 | state B a molecule | stated 392 | script 392.000 | agrees
+R3 | all regions a molecule | stated 687.944 | script 687.944 | agrees
+R3 | fixed B | stated 34552 | script 34552.0 | agrees
+R3 | regions B | stated 99064 | script 99064.0 | agrees
+R3 | face B | stated 2.788e28 | script 2.78779e28 | agrees
+R3 | cube B | stated 1.496e40 | script 1.49632e40 | agrees
+R3 | face as modules, B | stated 1.385e31 | script 1.38487e31 | agrees
+R3 | at 3 pages a slab, B | stated 8.496e28 | script 8.49613e28 | agrees
+R3 | one memory holds, molecules | stated 9515808 | script 9.51581e6 | agrees
+R3 | a cube of them, nm | stated 65.80 | script 65.8011 | agrees
+R3 | a face L thick, nm | stated 391.0 | script 391.049 | agrees
+R3 | of the 1 km face | stated 1.529e-19 | script 1.52920e-19 | agrees
+R3 | the face over it | stated 6.539e18 | script 6.53938e18 | agrees
+R3 | 1 km decay, s | stated 2.5255e10 | script 2.52545e10 | agrees
+R3 | in years | stated 800.3 | script 800.268 | agrees
+R3 | in steps | stated 1.010e25 | script 1.01018e25 | agrees
+R3 | k1 decay, fs | stated 87.66 | script 87.6619 | agrees
+R3 | in steps | stated 35.06 | script 35.0648 | agrees
+R3 | their ratio | stated 2.8809e23 | script 2.88090e23 | agrees
+R3 | framed5's 16 frames, fs | stated 320 | script 320.000 | agrees
+R3 | M5b's 128, ps | stated 2.56 | script 2.56000 | agrees
+R3 | 1 km decay over M5b | stated 9.865e21 | script 9.86505e21 | agrees
+R3 | Re | stated 9.970e8 | script 9.97009e8 | agrees
+R3 | Kolmogorov, m | stated 1.782e-4 | script 1.78228e-4 | agrees
+R3 | in elements | stated 2.870e5 | script 286986 | agrees
+R3 | Kolmogorov cells in the cube | stated 1.766e20 | script 1.76633e20 | agrees
+R3 | a check, Rust, ms | stated 4.716 | script 4.71579 | agrees
+R3 | a check, JS, ms | stated 10.11 | script 10.1053 | agrees
+R3 | 8 checks a second, ms | stated 37.73 | script 37.7263 | agrees
+R3 | 30 checks a second, ms | stated 141.5 | script 141.474 | agrees
+R3 | 60 checks a second, ms | stated 282.9 | script 282.947 | agrees
+R3 | water a wall second at 60 checks, ps | stated 1.200 | script 1.20000 | agrees
+R3 | desktop frame, L = 18, ms | stated 5.771 | script 5.77079 | agrees | its own load model: a check and 5 hops every drawn frame
+R3 | desktop frame, side 54, ms | stated 33.22 | script 33.2008 | small (0.058 %) | same model; the reader took the rounded 5.70 ms a hop, 27 x 0.211 = 5.697
+R3 | page memory, B | stated 68026368 | script 6.80264e7 | agrees
+R3 | in MiB | stated 64.875 | script 64.8750 | agrees
+R4 | molecules in 1 km^3 at 998.2 kg/m^3 | stated 3.337e37 | script 3.33678e37 | agrees
+R4 | a cubic metre | stated 3.3368e28 | script 3.33678e28 | agrees
+R4 | the half cube | stated 1.668e37 | script 1.66839e37 | agrees
+R4 | its Mt | stated 499 | script 499.100 | agrees
+R4 | 3e31 fills, m^3 | stated 899 | script 899.071 | agrees
+R4 | a 1 km x 1 m^2 column | stated 3.34e31 | script 3.33678e31 | agrees
+R4 | 1 km^3 over 3e31 | stated 1.11e6 | script 1.11226e6 | agrees
+R4 | 1 km in cells | stated 5.574e37 | script 5.57364e37 | agrees
+R4 | in sites | stated 1.115e38 | script 1.11473e38 | agrees
+R4 | 1 km tier | stated 79.11 | script 79.1123 | agrees
+R4 | tier 79's cell, m | stated 884.0 | script 883.976 | agrees
+R4 | tier 80's, m | stated 2651.9 | script 2651.93 | agrees
+R4 | the frame at 1 km, us | stated 3.336 | script 3.33564 | agrees
+R4 | base for side 18 | stated 77.11 | script 77.1123 | agrees
+R4 | base-77 cell, m | stated 98.22 | script 98.2196 | agrees
+R4 | the box, m | stated 884.0 | script 883.976 | agrees
+R4 | base-77 frame, s | stated 3.276e-7 | script 3.27625e-7 | agrees
+R4 | hop, s | stated 6.553e-8 | script 6.55250e-8 | agrees
+R4 | light across the box, us | stated 2.949 | script 2.94863 | agrees
+R4 | wall s at 60 hops a second | stated 0.75 | script 0.750000 | agrees
+R4 | hops in a base-77 second | stated 1.526e7 | script 1.52613e7 | agrees
+R4 | kernel s at 0.211 ms | stated 3220 | script 3220.14 | agrees
+R4 | wall days at 60 hops a second | stated 2.94 | script 2.94393 | agrees
+R4 | acuity at 1 km, m | stated 3.333 | script 3.33333 | agrees
+R4 | its tier | stated 73.92 | script 73.9204 | agrees
+R4 | the slab smaller by | stated 1.789e9 | script 1.78913e9 | agrees
+R4 | tiers below | stated 19.39 | script 19.3926 | agrees
+R4 | slab tier | stated 54.53 | script 54.5278 | agrees
+R4 | tiers to 1 km | stated 24.58 | script 24.5845 | agrees
+R4 | decades | stated 11.73 | script 11.7298 | agrees
+R4 | slabs a side | stated 5.367e11 | script 5.36740e11 | agrees
+R4 | slabs by count at 998.2 | stated 2.317e35 | script 2.31721e35 | agrees
+R4 | elements a side | stated 1.610e12 | script 1.61022e12 | agrees
+R4 | elements in all | stated 4.175e36 | script 4.17500e36 | agrees
+R4 | 1 km^3 of state, B | stated 1.495e40 | script 1.49488e40 | agrees
+R4 | wasm32 memories | stated 3.48e30 | script 3.48053e30 | agrees
+R4 | at 3 pages a slab, B | stated 4.556e40 | script 4.55582e40 | agrees
+R4 | one memory holds (all 489 pages off) | stated 9.515e6 | script 9.51545e6 | agrees
+R4 | a cube of them, nm | stated 65.82 | script 65.8214 | agrees
+R4 | 1 km over that cube | stated 1.519e10 | script 1.51926e10 | agrees
+R4 | page memory, % of 4 GiB | stated 1.58 | script 1.58386 | agrees
+R4 | two readers, B | stated 71958528 | script 7.19585e7 | agrees
+R4 | slab density, a cubic Å | stated 0.01818 | script 0.0181828 | agrees
+R4 | over liquid at 293 K | stated 0.545 | script 0.544921 | agrees
+R4 | liquid at 293 K, a cubic Å | stated 0.03337 | script 0.0333678 | agrees
+R4 | 1 s of S5a, years at 0.5 ms | stated 6338 | script 6337.62 | agrees
+R4 | at 0.59 ms | stated 7478 | script 7478.39 | agrees
+R4 | wall years at 64 steps a second | stated 198051 | script 198051 | agrees
+R4 | load at the defaults, ms a wall second | stated 44.66 | script 44.6600 | agrees | 60 hops at 0.211 ms and 64 steps at the 0.5 ms estimate
+R4 | water at 240 steps, ms | stated 120 | script 120.000 | agrees
+R4 | side 54 one tier, ms a hop | stated 5.733 | script 5.73333 | agrees
+R4 | four tiers | stated 7.327 | script 7.32667 | agrees
+R4 | at 60 hops, ms a second | stated 440 | script 439.600 | agrees
+R4 | 6x: side 18, ms a hop | stated 1.27 | script 1.26600 | agrees
+R4 | 6x: side 54 one tier | stated 34.4 | script 34.4000 | agrees
+R4 | 6x: four tiers | stated 44.0 | script 43.9600 | agrees
+R4 | 6x: hops a second at most | stated 22.75 | script 22.7480 | agrees
+R4 | 6x: ms a step (estimate) | stated 3 | script 3.00000 | agrees
+R4 | 6x: ms a check | stated 24 | script 24.0000 | agrees
+R4 | 6x: defaults, ms a second | stated 268 | script 267.960 | agrees
+R4 | decades, cell to 1 km | stated 37.75 | script 37.7461 | agrees
+R4 | arenas | stated 3.92 | script 3.91844 | agrees
+R4 | dense arenas | stated 5.88 | script 5.87765 | agrees
+R4 | 1 km over 3 Å, decades | stated 12.52 | script 12.5229 | agrees
+R4 | live span, decades | stated 2.72 | script 2.72069 | agrees
+R4 | the walk | stated 1.43 | script 1.43136 | agrees
+R4 | the water | stated 1.29 | script 1.28932 | agrees
+R4 | voxel, m | stated 15.625 | script 15.6250 | agrees
+R4 | 1 G, m/s^2 | stated 343.75 | script 343.750 | agrees
+R4 | in g | stated 35.05 | script 35.0527 | agrees
+R4 | voxel at 9.807 m/s^2, m | stated 0.4458 | script 0.445757 | agrees
+R4 | the cube, m | stated 28.53 | script 28.5284 | agrees
+R4 | slosh speed-up | stated 5.92 | script 5.92054 | agrees
+R4 | nu dt, voxel^2 a step | stated 0.0025 | script 0.00250000 | agrees
+R4 | nu at 60 frames a second, m^2/s | stated 36.6 | script 36.6211 | agrees
+R4 | over water | stated 3.65e7 | script 3.64968e7 | agrees
+R4 | water nu at 293 K | stated 1.0034e-6 | script 1.00341e-6 | agrees
+R4 | nu at 30 frames a second | stated 18.3 | script 18.3105 | agrees
+R4 | km_world c, m/s | stated 70.04 | script 70.0357 | agrees
+R4 | dt_cfl, s | stated 0.01673 | script 0.0167325 | agrees
+R4 | slosh, s | stated 28.56 | script 28.5569 | agrees
+R4 | the cube band ends, m | stated 52.4 | script 52.3583 | agrees
+R4 | 50 m / 4 nm | stated 1.25e10 | script 1.25000e10 | agrees
+R4 | decades | stated 10.10 | script 10.0969 | agrees
+R4 | mW 1,000 at 33.368 a cubic nm, nm | stated 3.11 | script 3.10616 | agrees
+R4 | mW 4,096, nm | stated 4.97 | script 4.96986 | agrees
+R4 | rho g h at 1 km, MPa | stated 9.789 | script 9.78900 | agrees
+R4 | in atm | stated 96.61 | script 96.6099 | agrees
+
+claims: 354; agrees 338, last 8, small 6, DIFFERS 2
+rows that do not agree:
+  R1 | rate, one free tier (86.0 ms) | stated 2.747e7 | script 2.74647e7 | last digit
+  R1 | face frame hop by hop, s | stated 5.1137e69 | script 5.11319e69 | small (0.010 %) | the reader divided by the rounded 2.430e7; the gate file gives 2.43022e7
+  R1 | the walk's age, s (reader: 7.650e60 frames) | stated 4.5783e17 | script 4.35379e17 | DIFFERS (x 0.9510) | record: age_own 7.274900e60 frames (FRAME_SUMMARY.txt:31); 7.650e60 is n_own, the horizon in cells
+  R1 | face frame in walk ages | stated 1.1169e52 | script 1.17442e52 | DIFFERS (x 1.052) | on the age_own basis; on n_own it is 1.1169e52
+  R1 | tier 73 cube, s a drawn frame | stated 3.8040e9 | script 3.80393e9 | last digit
+  R1 | tier 73 face, years a second | stated 4.39 | script 4.38493 | last digit
+  R1 | tier 74 face, s a drawn frame | stated 8.5420e4 | script 85418.4 | small (0.0019 %)
+  R1 | tier 74 cube, s a drawn frame | stated 4.6963e7 | script 4.69621e7 | last digit
+  R1 | tier 72 face, s a drawn frame | stated 6.2271e7 | script 6.22700e7 | last digit
+  R1 | tier 73 price, pin x r^3 at the exact r | stated 6.3412e-8 | script 6.33827e-8 | small (0.046 %) | the run read d/r^3 30.956 to 30.960 at r rounded to 1.270e-3: pin x 1.270e-3^3 = 6.3410e-8
+  R1 | tier 72 price | stated 2.3479e-9 | script 2.34751e-9 | small (0.017 %) | the run's d/r^3 at a rounded r, against the pin at the exact r
+  R1 | tier 74 price | stated 1.7109e-6 | script 1.71133e-6 | small (0.025 %) | the same
+  R1 | against the view below, tier 73 | stated 0.0704 | script 0.0702649 | last digit | the reader used the measured 8.345 r^3; 32 S = 8.3283 gives this
+  R3 | over the dense-3D limit | stated 6.095e5 | script 609414 | last digit
+  R3 | decades past one arena, from E | stated 2.58 | script 2.57393 | last digit | from the rounded 12.21 - 9.63
+  R3 | desktop frame, side 54, ms | stated 33.22 | script 33.2008 | small (0.058 %) | same model; the reader took the rounded 5.70 ms a hop, 27 x 0.211 = 5.697
+
+=== J. Headline numbers, by sense
+(a) 1 km is 5.5736e37 cells: the face 3.1065e75 cells, the cube 1.7315e113; a second is 1.6709e43 frames. One face frame hop by hop at the prototype's 2.430e7 site-hops a second takes 5.113e69 s, 1.174e52 walk ages; the face needs 4.772e78 B against the reader's 35,979,264 B.
+(b) The tier that shows 1 km: 72.825 by cell on 1,000 px, 71.563 on 4,000 px, against the frozen reader's tiers 0 to 3, side <= 54 and period word j <= 19. Tier 73 is 1649.4 sites across (30.54 x side 54); hop by hop a drawn frame of its face takes 26.7 days. One tier frame on the 1 km wave costs 6.338e-8 (free walk, begun at a face); the tier's own walk drifts 0.0790 rad a drawn frame; with the encounter on the map is open at 0.2207. A tier-0 box re-seated at base 77 (884.0 m) moves its lowest (1,1,0) and (1,1,1) modes at 0.9558 c and 0.9135 c.
+(c) 1 km^3 holds 3.340e37 molecules at 33.4 a cubic nm: 2.319e35 S5a slabs, 4.175e36 fluid elements, 25.5845 factor-of-3 coarsenings above the element (12.21 decades against one arena's 9.63). One simulated second at the measured 0.5895 ms a slab-step: 5.469e46 s for the cube, 1.019e35 s for the face one slab thick. A 1 km shear mode decays in 800.3 years at water's nu; S5a's k1 mode in 87.66 fs.
+(d) The page holds 68,026,368 B (1.58 % of 4 GiB) on a phone and a desktop. At the top desktop rates (240 steps, 60 hops a second) the kernel takes 154.1 ms a wall second at side 18 and 581.1 ms at side 54 (four tiers, run); the worst drawn frame is 4.93 to 12.04 ms against 16.67. Under the record's 6x emulation a check of 8 steps takes 24.0 to 28.3 ms. The 1 km cube of S5a state is 3.48e30 wasm32 memories.
+
+=== K. Where the readers part, with this script's numbers
+K1 the walk's age (reader 1). Reader 1 takes 7.650e60 frames, n_own, as the age (4.5783e17 s). n_own is the horizon c/H0 in cells (FRAME_SUMMARY.txt:29; OBJECT.md:75); the age is age_own = 7.274900e60 frames = 4.3538e17 s = 13.796 Gyr (FRAME_SUMMARY.txt:31). One frame of the face hop by hop is 1.1744e52 walk ages, not 1.1169e52.
+K2 rho g h (readers 2 and 4). FSD-W3 holds the cube's hydrostatic readout LIVE as rho g h with no number (WORKBENCH_FSD.md:646). Reader 2 evaluates it at km_world's 500 m: 4.905e6 Pa (1000 kg/m^3, 9.81); reader 4 at 1 km: 9.789e6 Pa = 96.61 atm (998.2, 9.80665, 1 km), which is the FSD's own "~9.8 MPa at 1 km, about 97 atmospheres" (WORKBENCH_FSD.md:85-86). At the slab's count it is 9.799e6 Pa.
+K3 frame time (reader 3 against the page's rates). Reader 3 charges a check of 8 steps and a 5-hop frame to every 60 Hz frame: 5.771 ms at L = 18 and 33.20 ms at side 54 by count, which is 480 steps and 300 hops a second. The page offers at most 240 steps a second (desktop only) and 60 hops (cube-on-s5.md:921; cube-port.md:125). At those rates the kernel takes 154.1 ms a wall second at side 18 and 581.1 ms at side 54 (four tiers, run); the worst drawn frame, one check and one hop, is 4.927 ms and 12.04 ms against 16.67 ms. Reader 3 calls the slab page VIABLE at 5.77 ms a drawn frame and gives side 54 33.2 ms, past a 16.67 ms frame; reader 4 calls the designed page viable on the desktop, side 54 included. At the page's own rates side 54 fits: 12.04 ms the worst drawn frame, 581.1 ms of kernel a wall second.
+K4 side 54 a hop. The record's count: 5.697 ms (27 x 0.211, "not a run", cube-port.md:528); the record's G-RD12 at four tiers: 6.560 ms (gates_final.txt:15); reader 1's run in this workflow: 5.733 ms on one free tier and 7.327 ms on four tiers with pulses. Reader 4 says the run "confirms the count's 5.70 ms a hop": on one free tier it is 1.006 times the count, on four tiers 1.286 times. Reader 3 states the count only.
+K5 kernel_s5.wasm. Reader 3: "kernel_s5.wasm is not built at 69fe3b5e"; reader 4: "(159,451 bytes) is untracked; it was built at 19:03 by engine/kernel/build_s5.sh". In the worktree now: no worktree, untracked (sha256 6a762bbefb63... at 19:03:31Z as well, so the later write is byte-identical). 69fe3b5e was committed at 2026-12-21T19:01:08Z and holds no wasm: reader 3 is right of the commit, reader 4 of the disk. M10's time a step on it is on no record.
+K6 the design drafts. Reader 1 calls the world-model draft "untracked, not staked"; the drafts under conformance/water_observatory/cube_port/design/ are tracked (commit b98b9690) and are design drafts, not staked (git, not computed here).
+K7 the world model's cap. Reader 1 raises the tier past 512 blocks; the draft's cap defaults to 2036 (world-model.md:40, :947) and 512 is where blocks turn to the lighter sphere (:171). Both give face 77 (415 blocks) and cube 78 (313 blocks) on 1,000 and 4,000 px.
+K8 which fluid element. Reader 2's fluid element is the register's, read on RESPONSE-1's cell, 2.9363 Å (1 km is 3.4057e12 cells, 12.532 decades, 26.266 tiers), and it gives S5a's E apart (12.21 decades, 25.58 tiers); readers 3 and 4 call S5a's E the fluid element, 6.2103 Å (1.6102e12, 12.207 decades, 25.5845 tiers). The register's one tier rests on RESPONSE-1's face chart (D 0.180, SE 0.058) on 8 cells of the 432-water box; S5a's element carries the cell chart, OPEN under drive (0.622 against a floor of 0.492) (RESPONSE1_RESULTS.md:12-13; standard/registry/tiers.fluid_element.json).
+K9 "a face one slab thick". As L of liquid: 6.2227e25 molecules, 4.3214e23 slab-counts, 2.547e20 s a step (reader 3). As S5a's slab tiled: 4.1485e25 molecules in 2.8809e23 slabs, 1.698e20 s a step (reader 2; reader 3's footprint row). The ratio is L / 4a = 1.500. Reader 4's "0.0182 a cubic Å between the walls, 0.545 of liquid water at 293 K" and reader 3's 12.42 Å of liquid inside 22.815 Å are the same 144 molecules: 0.01818 a cubic Å, 0.5449 of 33.368 a cubic nm.
+K10 density. Readers 2 and 3 use 33.4 a cubic nm (tip3p.rs:52); reader 4 uses 998.2 kg/m^3 at 293 K, 33.368 a cubic nm. The cube holds 3.340e37 against 3.337e37, 0.097 % apart.
+K11 viscous time over 1 km. Reader 2: L^2/nu = 9.970e11 s (3.159e4 years). Reader 3: 1/(nu k^2) at k = 2 pi / 1 km = 2.5255e10 s (800.3 years). The factor is (2 pi)^2 = 39.48. The record's own form is the decay rate eta k^2 / rho (RESPONSE1_PREREG.md:20), which gives 139.4 fs on the 432-water box against the record's "~140 fs": reader 3's form.
+K12 FSD-W1's "~3e31". Reader 2: a defect, low by 1.113e6 for 1 km^3 (3e31 fills a 9.648 m cube). Reader 4: the count of a 1 km x 1 m^2 column (3.340e31 at 33.4 a cubic nm). 3e31 is a 1 km column of 0.8982 m^2, and the sentence sits under "THE HERO DEMO: the 1 km × 1 km water cube" (WORKBENCH_FSD.md:366-367).
+K13 the record's "L >~ 8 nm, ~35,000 waters" (RESPONSE1_PREREG.md:22-23). An 8 nm cube holds 17,101 waters at 33.4 a cubic nm, and 35,000 waters fill 10.16 nm. Reader 2 quotes the pairing in a finding and gives 10.16 nm for 35,000 in its numbers.
+K14 one simulated second of 1 km^3. Reader 2: 4.639e46 s at the 0.5 ms kernel estimate (SCAFFOLD.md:508). Reader 3: 5.469e46 s at the measured 0.5895 ms, which is the Rust referee path (19,000 steps at 0.5, 1 and 2.5 fs, s5-build.md:440-447, on WaterMd's Verlet list, s5-build.md:496), not the kernel. Ratio 1.179. Reader 4 takes 0.59 ms (7478 years for S5a's own second) where reader 3 takes 0.5895 ms (7472 years).
+K15 the re-seat at base 77 (reader 4, "viable as the free walk; not a water cube") against reader 1 ("the frozen contract and the kernel do not represent the tier"). The base-77 box is tier 0's bytes with cells relabelled 98.22 m (9 cells, 884.0 m; the base is the world-model draft's rail, not SPEC_READER's). Its own walk moves its lowest (1,1,0) and (1,1,1) modes at 0.9558 c and 0.9135 c, a drift of 0.0436 and 0.1046 rad a frame (0.524 and 1.256 rad a wall second at 60 hops), where the walk at its own cell moves the same waves (625.1 m and 510.4 m) short of c by (S/6)(k cell)^2 = 1.36e-75 and 2.71e-75 (one_walk.tex:1402). Reader 1's tiers 72 to 74 sit at the screen's acuity, 1649.4 sites across at tier 73; reader 4's box is 9 cells across.
+K16 the mesh claim at 1 km. The mesh design's own rule (acuity = domain x 3/900) gives 512 leaves across at any domain, so its visible-surface claim at 1 km is the 0.6 m scene's 1.049e6 nodes, 1.510e8 B (reader 4 quotes those). Reader 1 scales at one leaf a pixel: 4.0e6 nodes and 5.76e8 B on 1,000 px.
+K17 rounding only. Reader 1's 0.0704 rad against the view below uses the measured 8.345 r^3; 32 S = 8.3283 gives 0.07026. Reader 1's 5.1137e69 s divides by the rounded 2.430e7 (5.1132e69 s at 2.43022e7). Reader 1's prices are the run's at r rounded to 4 digits; the pin at the exact r gives 6.3383e-8 at tier 73. Reader 3's 33.22 ms uses 5.70 ms a hop (33.20 at 27 x 0.211). Reader 3's "2.58 decades past one arena" is 2.57 from unrounded logs. Reader 2 counts the arena excess from the film (2.10 and 5.31 decades), reader 3 from the element (2.57 and 5.78).
+K18 the phone. Under the record's 6x emulation (ATOMS_BEFORE_AFTER.md:52) a check of 8 steps takes 24.0 ms (0.5 ms estimate) to 28.3 ms (0.5895 ms measured), longer than one 60 Hz frame; side 54 with four tiers allows 22.75 hops a second. Reader 4 gives the 24 ms; reader 3 gives no emulated figure. Reader 3 names the phone's frame time owed as S8's; reader 4 as S8's and O7's.
+
+checks and anchors: 31, failed 0

@@ -1,0 +1,15 @@
+tier 72 = r (per site of tier 71) 0.0004233; k cell_J 0.002540 = 6.000 r; price 30.9561 r^3 2.348e-9; against the walk (S/6)(k cell_J)^3 = 36 S r^3: 7.105e-10 a tier frame, 0.008783 rad a drawn frame; against the view below 32 S r^3: 0.007807 rad a drawn frame; the view below against the walk 4 S r^3: 0.0009759 rad
+tier 73 = r (per site of tier 72) 0.001270; k cell_J 0.007619 = 6.000 r; price 30.9561 r^3 6.338e-8; against the walk (S/6)(k cell_J)^3 = 36 S r^3: 1.918e-8 a tier frame, 0.07905 rad a drawn frame; against the view below 32 S r^3: 0.07026 rad a drawn frame; the view below against the walk 4 S r^3: 0.008783 rad
+tier 74 = r (per site of tier 73) 0.003809; k cell_J 0.02286 = 6.000 r; price 30.9561 r^3 0.000001711; against the walk (S/6)(k cell_J)^3 = 36 S r^3: 5.180e-7 a tier frame, 0.7114 rad a drawn frame; against the view below 32 S r^3: 0.6324 rad a drawn frame; the view below against the walk 4 S r^3: 0.07905 rad
+S; 36 S; 32 S; 4 S = 0.260260; 9.36935; 8.32831; 1.04104
+    fine tier over a tier frame: 3 x (S/6)(2r)^3 = 4 S r^3; 36 S - 4 S = 32 S
+side 54 ms a hop = one tier free 5.733; four tiers, pulses on tier 0: run 7.327, G-RD12 6.560 (rd_init(54, 4, 1, ...): encmask 1)
+tiers 1 to 3 site-hops over tier 0 in 15 fine hops at side 54 = 29376 / 2361960 = 1.24 %
+kernel ms a wall second at 60 hops = side 18 12.66; side 54 one free tier 344.0; four tiers, pulses on tier 0 439.6
+6x emulation, side 54 = one free tier 34.40 ms a hop, at most 29.07 hops a second; four tiers, pulses on tier 0 43.96 ms, at most 22.75
+    ATOMS_BEFORE_AFTER.md:52
+the referee step = 0.5895 ms (11.2 s / 19,000); one simulated second of S5a, 4e14 steps: 2.36e+11 s = 7.47e+3 years
+M10 gate5_run1.log:25 (20:10:36Z) = step 1.334 framed to 1.641 ms unframed; over the referee 2.263 to 2.784; a check of 8 steps 10.67 to 13.13 ms; at 64 steps a second 85.36 to 105.0 ms; at 240 320.1 to 393.9 ms; 6x emulation a check 64.02 to 78.77 ms; one simulated second of S5a 16905 to 20801 years
+M10 plants5_run1.log:26 (control, 20:26:02Z) = step 1.023 framed to 1.290 ms unframed; over the referee 1.735 to 2.188; a check of 8 steps 8.182 to 10.32 ms; at 64 steps a second 65.45 to 82.53 ms; at 240 245.4 to 309.5 ms; 6x emulation a check 49.09 to 61.90 ms; one simulated second of S5a 12963 to 16346 years
+one memory = (2^32 - 486 pages (31850496 B, S0 to S4) - 34552 B (ELEM5 1,152 + ROW5 120 + MARKS5 33,280)) / 448 B = 9515808
+cell chart, pooled 36 cycles = 50 m/s, three longitudinal seeds: D 0.622 against floor 0.492 (branch (b), OPEN); 200 m/s control: D 0.310 against floor 0.342 (AT FLOOR)

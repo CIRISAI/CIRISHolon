@@ -10,6 +10,7 @@
 // usage: node read.mjs            (refuses unless the gates are GREEN)
 import { writeFileSync, readFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import * as W from './ww_lib.mjs';
 import * as E from './ww_estimator.mjs';
 
@@ -275,5 +276,6 @@ async function main() {
   put('lines.tsv', ['line', 'quantity', 'region', 'answer'], ans);
   for (const r of ans) console.log(r.map((x) => (typeof x === 'number' ? W.f17(x) : x)).join('\t'));
 }
-await main();
-process.exit(0);
+// run only as a program; the functions above are exported for the off-stake checks of the estimator
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) { await main(); process.exit(0); }
+export { momentumAudit, massOf, readRun, flowTransfer, carrySectors, column, region, answer, runs, R };

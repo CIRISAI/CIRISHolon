@@ -343,8 +343,8 @@ async function g3plants() {
     const kern = W.sha256(K.stateBytes());
     const N = L ** 3;
     const site = Math.floor(N / 2) + 17;
-    const pa = await W.refRun(arm, s.fbox, start, W.BEATS_GATE, { threads: 4, plantFma: true });
-    const pb = await W.refRun(arm, s.fbox, start, W.BEATS_GATE, { threads: 4, plantRev: site });
+    const pa = await W.refRun(arm, s.fbox, start, W.BEATS_GATE, { threads: 2, plantFma: true });
+    const pb = await W.refRun(arm, s.fbox, start, W.BEATS_GATE, { threads: 2, plantRev: site });
     rows.push([`(a) fused multiply-add in the momentum's sum over places, referee`, s.id, kern, W.sha256(pa.bytes), kern !== W.sha256(pa.bytes) ? 'CONVICTED' : 'NOT CONVICTED']);
     rows.push([`(b) site ${site}'s places summed in reverse order, referee`, s.id, kern, W.sha256(pb.bytes), kern !== W.sha256(pb.bytes) ? 'CONVICTED' : 'NOT CONVICTED']);
     if (L === 128) {
@@ -415,10 +415,22 @@ function g4() {
     for (const [arm, m] of Object.entries(byArm)) {
       const met = m >= 0;
       ok &&= met;
-      rows.push([`staked runs L=${L}`, arm, m, '>= 0', met ? 'MET' : 'NOT MET']);
+      rows.push([`G3's 16-beat runs L=${L}`, arm, m, '>= 0', met ? 'MET' : 'NOT MET']);
     }
-    // printed beside the gate: the stake's illustration, f_c/W_c >= 1 - 12a/7 > 0.998 on IND
-    if (byArm.IND !== undefined) rows.push([`staked runs L=${L} (the stake's illustration, not the gate)`, 'IND', byArm.IND, `> 0.998 (1 - 12a/7 = ${W.f17(1 - 12 * a / 7)})`, byArm.IND > 0.998 ? 'MET' : 'NOT MET']);
+  }
+  // (i b) the reads of section 5: each start's one read on its reduced box (the kernel's least f_c / W_c over that read),
+  // where the stake's parenthetical (f_c/W_c >= 1 - 12a/7 > 0.998 on IND) is stated
+  for (const L of [64, 128]) {
+    const byArm = {};
+    for (const s of W.stakedStarts(L).filter((x) => x.wave)) {
+      K.setup(T[s.arm], s.rbox, {}); K.load(W.startOf(T, s, s.rbox)); K.run(1);
+      byArm[s.arm] = Math.min(byArm[s.arm] ?? Infinity, K.stats().gmin);
+    }
+    for (const [arm, m] of Object.entries(byArm)) {
+      const met = m >= 0; ok &&= met;
+      rows.push([`the reads' one beat L=${L}`, arm, m, '>= 0', met ? 'MET' : 'NOT MET']);
+    }
+    rows.push([`the reads' one beat L=${L} (the stake's parenthetical)`, 'IND', byArm.IND, `> 0.998 (1 - 12a/7 = ${W.f17(1 - 12 * a / 7)})`, byArm.IND > 0.998 ? 'MET' : 'NOT MET']);
   }
   // (ii) line E's column, its staked run of 2^15 beats (IND), at rest with the walls and the force
   for (const name of ['IND']) {
@@ -490,8 +502,8 @@ function g6plant() {
   const lock = g6Compare(K, K2, 4, s.rbox, s.fbox, W.BEATS_GATE);
   const planted = W.sha256(K.stateBytes()), tiled = W.sha256(W.bytesOf(W.tile(K2.state(), 4, s.rbox, s.fbox)));
   const conv = !lock.startsWith('EQUAL');
-  write('g6_plant.tsv', ['plant', 'start', 'site', 'lockstep', 'full_state16_sha256', 'reduced_tiled_state16_sha256', 'verdict'],
-    [['one site of the 64^3 start one unit in the last place up (its rho)', s.id, site, lock, planted, tiled, conv ? 'CONVICTED' : 'NOT CONVICTED']],
+  write('g6_plant.tsv', ['plant', 'start', 'site', 'lockstep', 'full_state16_sha256', 'reduced_tiled_state16_sha256', 'sitebeats', 'verdict'],
+    [['one site of the 64^3 start one unit in the last place up (its rho)', s.id, site, lock, planted, tiled, K.stats().sitebeats + K2.stats().sitebeats, conv ? 'CONVICTED' : 'NOT CONVICTED']],
     { ...meta0(), note: 'after 16 beats alone the two states are ' + (planted === tiled ? 'equal: the one-unit change is rounded away within the 16 beats' : 'different') });
 }
 
@@ -499,21 +511,30 @@ function g6plant() {
 function g7() {
   const rows = [];
   let ok = true;
-  for (const f of readdirSync(OUT).filter((x) => /^g3_L\d+_(kernel|referee|gpu)/.test(x))) {
+  const count = (gate, what, n) => { const met = Number(n) > 0; ok &&= met; rows.push([gate, what, n, met ? 'MET' : 'NOT MET']); };
+  rows.push(['G1', 'exact places and shares, no beat run', 'not a run', 'MET']);
+  if (existsSync(join(OUT, 'g2_values.tsv'))) {
+    const v = Object.fromEntries(readFileSync(join(OUT, 'g2_values.tsv'), 'utf8').trim().split('\n').map((l) => l.split('\t')));
+    for (const arm of ['ind', 'coh', 'ind2g']) count('G2', `the walled column of the derivation, ${arm}: 64 sites x its beats`, 64 * Number(v[`column.${arm}.beats`]));
+  }
+  for (const f of readdirSync(OUT).filter((x) => /^g3_L\d+_(kernel|referee|gpu)/.test(x)).sort()) {
     const rs = readRecord(f);
     const zero = rs.filter((r) => r.sitebeats !== '' && Number(r.sitebeats) === 0).length;
     const total = rs.reduce((t, r) => t + (Number(r.sitebeats) || 0), 0);
-    ok &&= zero === 0 && rs.length > 0;
-    rows.push([f, rs.length, total, zero, zero === 0 && rs.length ? 'MET' : 'NOT MET']);
+    const met = zero === 0 && rs.length > 0; ok &&= met;
+    rows.push(['G3, G6', `${f}: ${rs.length} runs, ${zero} of zero`, total, met ? 'MET' : 'NOT MET']);
   }
-  // the plant: a line run for zero beats is counted and refused
+  if (existsSync(join(OUT, 'g4.tsv'))) count('G4', 'the column of 2^15 beats', readRecord('g4.tsv').find((r) => r.check.startsWith('column 2^15 beats: site-beats')).value);
+  if (existsSync(join(OUT, 'g5.tsv'))) count('G5', 'the four one-beat runs of the control', readRecord('g5.tsv').find((r) => r.arm === 'G5').value);
+  if (existsSync(join(OUT, 'g6_plant.tsv'))) count('G6 plant', 'the lockstep runs', readRecord('g6_plant.tsv')[0].sitebeats);
+  // the plant: a line run for zero beats is counted, and the count is zero
   const T = W.loadTables();
   const K = new W.Kernel();
   K.setup(T.IND, [64, 1, 1], {}); K.load(W.makeStart({ nv: 4, box: [64, 1, 1], L: 64, dir: 'x', n: 1, comp: 'rho' })); K.run(0);
   const c = K.stats().sitebeats;
-  rows.push(['plant: a line run for zero beats', 1, c, c === 0 ? 1 : 0, c === 0 ? 'CONVICTED' : 'NOT CONVICTED']);
-  rows.push(['G7', '', '', '', ok ? 'GREEN' : 'RED']);
-  write('g7.tsv', ['record', 'runs', 'sitebeats', 'runs_with_zero', 'verdict'], rows, meta0());
+  rows.push(['plant', 'a line run for zero beats', c, c === 0 ? 'CONVICTED' : 'NOT CONVICTED']);
+  rows.push(['G7', '', '', ok ? 'GREEN' : 'RED']);
+  write('g7.tsv', ['gate', 'what', 'sitebeats', 'verdict'], rows, meta0());
 }
 
 // ------------------------------------------------------------------------------------------- summary
@@ -536,7 +557,7 @@ function summary() {
   if (existsSync(join(OUT, 'g4.tsv'))) { const rs = readRecord('g4.tsv'); add('G4', 'g4.tsv', rs[rs.length - 1].verdict, rs.find((r) => r.check.startsWith('plant')).verdict); }
   if (existsSync(join(OUT, 'g5.tsv'))) { const rs = readRecord('g5.tsv'); add('G5', 'g5.tsv', rs[rs.length - 1].verdict, rs.find((r) => r.arm.startsWith('plant')).verdict); }
   for (const L of [64, 128]) if (existsSync(join(OUT, `g6_L${L}.tsv`))) add(`G6 L=${L}`, `g6_L${L}.tsv`, last(`g6_L${L}.tsv`).verdict, existsSync(join(OUT, 'g6_plant.tsv')) ? last('g6_plant.tsv').verdict : 'not run');
-  if (existsSync(join(OUT, 'g7.tsv'))) { const rs = readRecord('g7.tsv'); add('G7', 'g7.tsv', rs[rs.length - 1].verdict, rs.find((r) => r.record.startsWith('plant')).verdict); }
+  if (existsSync(join(OUT, 'g7.tsv'))) { const rs = readRecord('g7.tsv'); add('G7', 'g7.tsv', rs[rs.length - 1].verdict, rs.find((r) => r.gate === 'plant').verdict); }
   write('gates.tsv', ['gate', 'record', 'verdict', 'plant'], rows, meta0());
   for (const r of rows) console.log(r.join('\t'));
 }

@@ -1,0 +1,141 @@
+{
+ "answer": "(1) Same traced function in lib.rs:122-172, SPEC_GOLDWORM section 4 and g0_goldworm.wat:211-458. (2) THE UNGATED IDENTITY HOLDS. When s and s2 are all +0.0, hq_j = DOT(ut_j,xh)*1.0 exactly, so a_n = GELU(z_n.(Ut xh)). That gives F = Zc Ut (768x192) and P = V Yc^T (192x768), the same real function as the kernel. The kindscope page engine computes it too when fed a v6-shaped file with the core's wte, wpe, norms, qkv and proj, and with F in blocks.l.mlp.fc.weight [768,192], P in blocks.l.mlp.proj.weight [192,768], and head.weight = wte. Matching: v6 and the engine have no linear biases; GELU is the tanh form in all three (the f32 constant is the same 0x3F4C422A); LN is two-pass with divisor 192 and eps 1e-5; positions use wpe[p]. The one difference in real arithmetic is the kernel's EXP: its degree-7 polynomial has relative error at most 7.3e-9, below f32 half-ulp 5.96e-8. In bits, the embedding, LN, the qkv/proj/head matvecs and the attention weighted sum use the kernel's order. These parts differ: the attention q.k dot (8 accumulators), the softmax exp (libm expf), GELU's tanh (libm tanhf), and the MLP, which is factored and rounded differently. (3) The committed engine.wasm has no imports and runs from Node or a page through engine.js with no rebuild. Each ks_forward(T) call scores a whole window of at most 256 bytes again. It has no cache across calls and runs on one thread; the 12 threads in cal_result.json are native std::thread in examples/cal.rs. (4) A standard-operator ONNX graph gives the kernel's real function. Matching its bits needs three things: EXP written as Floor/Mul/Add/Sub/Cast with Gather from an exact table of powers of two (ONNX has no bitcast), ordered sums built with Scan instead of MatMul/ReduceSum, and runtime graph optimisations off. (5) SPEC sections 3-9 state enough for a JS evaluator to reproduce the logits bit for bit. It uses Math.fround after each op (exact for + - * / sqrt, since 53 >= 2*24+2), BigInt for SplitMix64, and DataView for 2^k. The sheet definitions are listed under spec sufficiency. (6) To build a core from v6, abg_export.py:58-67 copies wte, wpe, ln_f, and per block ln1, qkv [576,192], proj [192,192] and ln2 as stored, with no transpose. The object tensors follow: ut = U.T [q,192], s, s2 [q,192], v [192,q], az, ay [atoms,q]. The core is raveled row-major in little-endian f32, and head.weight is not used.",
+ "findings": [
+  {
+   "topic": "traced function: embedding",
+   "finding": "x[i] = wte[b*192+i] + wpe[p*192+i], p the position (0..255). Same in lib.rs, the spec and the wat.",
+   "ref": "/home/user/cirisai/ratchet/experiments/trace_engine/src/lib.rs:126; engine/kernel/SPEC_GOLDWORM.md:273; engine/kernel/src/g0_goldworm.wat:424-432",
+   "standing": "read"
+  },
+  {
+   "topic": "traced function: LN",
+   "finding": "Two passes, all in f32. m = (sum x_i from +0.0, in index order) / 192.0. var = (sum (x_i-m)*(x_i-m) from +0.0) / 192.0. r = 1.0/sqrt(var + EPS), EPS 0x3727C5AC. out_i = (((x_i-m)*r)*w_i)+b_i, so the weight multiplies after the rescale and the bias is added last. lib.rs words it 'm /= D; var /= D; (x[i]-m)*r*w[i]+b[i]'. The spec and the wat compute m as a read: s = DOT(ONES,x), aa = DOT(ONES,ONES) = 192.0, d = s/aa, across_i = x_i - 1*d. The bits are the same: 1*x_i = x_i exactly and 192.0 is exact (spec:207-215).",
+   "ref": "lib.rs:55-64; SPEC_GOLDWORM.md:207-220; g0_goldworm.wat:36-51,160-180",
+   "standing": "read"
+  },
+  {
+   "topic": "traced function: attention",
+   "finding": "qkv[o] = DOT(qkv_w[o*192..], h, 192) for o = 0..575. Rows 0-191 are q, 192-383 k, 384-575 v. There is no bias. Head hh takes slice [48hh, 48hh+48). k and v are appended to the cache at position p. s_t = DOT(q_hh, k_t,hh, 48) * SC with SC = 1.0/sqrt(48.0) = 0x3E13CD3A, for t = 0..p; the loop bound is the causal mask and no mask value is used. mx starts at -inf and updates on strict >, in t order. S_t = EXP(s_t - mx). z is summed from +0.0 in t order. Each S_t is divided by z first, then o[48hh+i] = sum_t (S_t/z)*v[t][48hh+i] from +0.0 in t order. lib.rs words it 'acc += s[t] / z * v'. The step ends x[i] += DOT(proj[i*192..], o, 192).",
+   "ref": "lib.rs:129-151; SPEC_GOLDWORM.md:276-283; g0_goldworm.wat:211-323",
+   "standing": "read"
+  },
+  {
+   "topic": "traced function: MLP (the object)",
+   "finding": "xh = LN(x, ln2). hq_j = DOT(ut_j, xh, 192) * (1.0 + DOT(s_j, xh, 192)). c = +0.0. For each n = 0..767 in order: zc = CODE(Az, l, 0, n); a = GELU(DOT(zc, hq, q)); yc = CODE(Ay, l, 1, n); c_j = c_j + a*yc_j. Then e_j = c_j * (1.0 + DOT(s2_j, xh, 192)) and x_i += DOT(v[i*q..], e, q). The lib.rs comment reads 'u = U^T x, s = 1 + S x, h = u*s; a_n = gelu(z_n . h); c = sum_n a_n y_n; out = V (c * (1 + S' x))'.",
+   "ref": "lib.rs:152-166; SPEC_GOLDWORM.md:284-289; g0_goldworm.wat:325-407",
+   "standing": "read"
+  },
+  {
+   "topic": "traced function: unit code rule",
+   "finding": "For j = 0..3, h = splitmix((l<<40)|(side<<32)|(n<<8)|j), where splitmix(x) = mix(x + 0x9E3779B97F4A7C15). mix multiplies by 0xBF58476D1CE4E5B9 after a 30-bit shift-xor and by 0x94D049BB133111EB after a 27-bit shift-xor, then does a 31-bit shift-xor, with wrapping u64 arithmetic. The row is pool[(h mod atoms)*q ..][..q], an unsigned 64-bit remainder. The row is negated when h>>63 = 1. The sum is ((t0+t1)+t2)+t3, and t0 is stored as it stands, so -0.0 survives. The spec gives the same hash as $sm64_at(key,1). The wat folds j into the key with i64.or. phone_engine gw.rs:90-101 writes it as out -= row, which gives the same bits.",
+   "ref": "lib.rs:47-53,109-120; SPEC_GOLDWORM.md:230-232,428-442; g0_goldworm.wat:97-116,182-196; src/01_splitmix.wat:4-10",
+   "standing": "read"
+  },
+  {
+   "topic": "EXP, TANH, GELU forms",
+   "finding": "EXP: x < -87.3 (0xC2AE999A) gives 0. x > 88.7 (0x42B16666) gives +inf. Otherwise k = floor(x*0x3FB8AA3B + 0.5) and r = (x - k*0x3F317200) - k*0x35BFBE8E. Horner gives p = 1 + r*(1 + r*(0.5 + r*(C3 + r*(C4 + r*(C5 + r*(C6 + r*C7)))))) with C3..C7 = 0x3E2AAAAB, 0x3D2AAAAB, 0x3C088889, 0x3AB60B61, 0x39500D01. Then ki = i32(k) and the result is p*bits((ki+127)<<23); the ki < -126 branch is unreachable for x >= XLO. TANH(y) = 1 - 2/(EXP(2y)+1). GELU(a) = (0.5*a)*(1 + TANH(0x3F4C422A*(a + ((0x3D372713*a)*a)*a))). Where the wordings differ: lib.rs writes literals such as 1.442_695_04_f32, the wat writes hex floats such as 0x1.715476p+0, and the spec gives bits. The wat adds a NaN early return before i32.trunc_f32_s (spec:225-227).",
+   "ref": "lib.rs:66-89; SPEC_GOLDWORM.md:221-254; g0_goldworm.wat:53-95",
+   "standing": "read"
+  },
+  {
+   "topic": "final norm and output table",
+   "finding": "hn = LN(x, lnf_w, lnf_b) and logit[c] = DOT(wte[c*192..], hn, 192). The output table is tied: the core has no head tensor.",
+   "ref": "lib.rs:169-170; SPEC_GOLDWORM.md:291; g0_goldworm.wat:442-457",
+   "standing": "read"
+  },
+  {
+   "topic": "ungated identity",
+   "finding": "When every entry of s and s2 is +0.0 and xh is finite, each product in DOT(s_j,xh) is +-0. The sum from +0.0 is then +0.0 (+0 + -0 = +0), 1.0 + 0 = 1.0, and the multiplication by 1.0 is exact. The kernel's MLP is therefore exactly the ungated rank-q map, in floats as well as in reals. In reals, pre_n = z_n.(Ut xh) = (Zc Ut xh)_n and out = V Yc^T GELU(pre), so F = Zc Ut [768x192] and P = V Yc^T [192x768]. The claim is confirmed. abg_export.py's dense reference has the same orientation: gelu(xh @ fc.T) @ mp.T.",
+   "ref": "lib.rs:156-166; g0_goldworm.wat:348-362,383-395; abg_export.py:89-93,105",
+   "standing": "read; algebra checked here"
+  },
+  {
+   "topic": "page engine vs kernel: same real function, item by item",
+   "finding": "Embedding: same; w[0][tok]+w[1][p] at lib.rs(ks):363. LN: same formula and association; (x-mu)*r, then n*w+b at ks:196-213. qkv and proj: same; there are no bias tensors in tensor_shape (ks:23-36) or in v6's header, so a missing bias key cannot arise, because the engine has no slot for one. Head split and scale: same; qo, ko and vo offsets at ks:385-409 and scale 1/sqrt(48) at ks:368. Mask: same; the loop runs s in 0..=p. GELU: tanh form in the engine (ks:233-238, GC = 0x3F4C422A after f32 rounding), in goldworm.py (approximate='tanh', :64) and in path1.py (:53-54); none uses erf. MLP keys are blocks.l.mlp.fc.weight [768,192] (= F, out by in) and blocks.l.mlp.proj.weight [192,768] (= P). Final norm: same. Output table: the engine reads head.weight (id 52) separately, so it needs a key equal to wte. v6's upstream README says the file stores the tied embedding twice, cloned (taken as generated). Positions: wpe[p] for p < 256, same. The real functions differ only by the kernel EXP's polynomial error, relative at most 7.3e-9.",
+   "ref": "/home/user/cirisai/ratchet/experiments/kindscope/wasm/src/lib.rs:23-36,196-213,233-238,358-457; vendor/goldworm-v6/upstream/README.md:50-59; vendor/goldworm-v6/goldworm.py:41-42,64-67",
+   "standing": "read"
+  },
+  {
+   "topic": "page engine vs kernel: what cannot be equal in bits",
+   "finding": "(a) The attention q.k dot uses 8 lane accumulators combined as (a0+a4)+(a1+a5)+(a2+a6)+(a3+a7) (ks:95-111); the kernel sums sequentially. (b) The softmax uses (x).exp(), which links compiler_builtins libm expf ($expf, 14 calls in engine.wasm). (c) GELU uses f32 tanh, linked as libm tanhf ($tanhf, 4 calls). (d) The dense MLP's F and P are the rounded f32 products of the factorisations. Its sums run over 192 inputs, then 768 units, against the kernel's q, then 768 units, then q, so even with an exact EXP and tanh the MLP output differs in bits. Every other part matches the kernel's order: matvec (ks:296-303) is an axpy per input, so each output sums x_j*W[i,j] from 0.0 in j order; the attention weighted sum is an axpy over s in order of (att/sum)*v. engine.wasm is built with +simd128 (build_site.py:15) and has 1,055 v128 lines and no relaxed-simd or FMA. Vectorising across outputs keeps those orders.",
+   "ref": "ks lib.rs:95-111,296-303,396-412; experiments/kindscope/wasm/build_site.py:15; wasm-tools print of docs/kindscope/workbench/engine.wasm",
+   "standing": "read; engine.wasm read as text, not run"
+  },
+  {
+   "topic": "page engine interface",
+   "finding": "Exports: memory, ks_init (returns NT = 53), ks_weight_ptr/len(id), ks_sync(id, or -1 for all), ks_tokens_ptr, ks_forward(t), ks_logits_ptr (CTX x 256, row p = logits after byte p), ks_writes_ptr, ks_states_ptr, ks_att_ptr, ks_logp, ks_op/ops_clear, ks_vecs_ptr/len, ks_target/targets_clear/backward, ks_grad_ptr, ks_gwrites_ptr, ks_replay_last, ks_replay_batch. The module has no imports; memory starts at 17 pages and grows through dlmalloc. Weights are copied into engine-owned buffers per tensor id, then ks_sync(-1) builds the transposes. ks_forward recomputes every position 0..t-1 with t clamped to [1,256]; there is no key/value cache across calls (replay_last recomputes only the last position). It runs on one thread in wasm. Minimal sequence, in Node or a page: import createEngine from engine.js; createEngine(wasmBytes, modelArrayBuffer), which checks ks_init() == 53, looks up the 53 names, accepts F32 only and checks only lengths; then setBytes(u8[<=256]), forward(), and logits(p). app.js adds a sha256 check against hsl.json (app.js:390-394). A new host that calls engine.js directly bypasses it, so a new weight file needs no rebuild.",
+   "ref": "docs/kindscope/workbench/engine.js:4-93; app.js:388-396; ks lib.rs:802-925; experiments/kindscope/wasm/README.md",
+   "standing": "read"
+  },
+  {
+   "topic": "cal_result.json 12 threads",
+   "finding": "Native: examples/cal.rs spawns std::thread workers over 16-position window blocks (cal.rs:49-72). It is not wasm and has no web workers.",
+   "ref": "experiments/kindscope/wasm/examples/cal.rs:2-3,51-60; wasm/cal_result.json",
+   "standing": "read"
+  },
+  {
+   "topic": "ONNX graph",
+   "finding": "Operators by stage. Embedding: Gather (opset 13) of wte by byte and of wpe by position, then Add. LN: LayerNormalization (opset 17, axis -1, epsilon 1e-5), or decomposed ReduceMean/Sub/Mul/Add/Sqrt/Div (opset 13; ReduceMean takes axes as an input from opset 18). Attention: MatMul, Split (13, or 18), Reshape, Transpose, Mul by SC, causal mask by Where (16) or Trilu (14) with -inf, then Softmax (13), MatMul and the proj MatMul. Code tables: either constants Zc and Yc [768,q], or Gather(Az, idx[768,4]) * sign[768,4] summed with three Adds in j order; that keeps the pool and the index and generates the codes. The SplitMix hash itself needs u64 BitShift (11), BitwiseXor (18) and wrapping Mul, and ONNX leaves u64 Mul overflow undefined, so idx and sign are best given as int64/f32 initialisers computed by the host. MLP: MatMul, Mul, Add, Gelu (opset 20, approximate='tanh') or an elementwise tanh form. Output: LN, then MatMul with wte^T. Batch form: input ids [1,T]. With-past form: input byte [1,1], position, and per layer past_k and past_v [NH,P,48]; Concat (13) along the sequence produces present_k and present_v, with no mask needed. Where the function differs unless care is taken: Exp/Tanh/Gelu/Softmax are the runtime's, so they carry the kernel forms' own approximation error. EXP can be written with Floor (13), Mul, Add, Sub, Less/Greater with Where, Cast to int32 and Gather from a 255-entry table of exact powers of two (ONNX has no bitcast); TANH and GELU follow from it with elementwise Mul/Add/Div/Sub. The GELU constants are f32 initialisers with bits 0x3F4C422A and 0x3D372713. Sum order in MatMul, ReduceSum and Softmax is the runtime's (MLAS blocking and FMA), so bit equality needs Scan (16) loops of elementwise Mul and Add over k, and the runtime's graph optimisations off (Gelu and LayerNorm fusion).",
+   "ref": "design from the forms at lib.rs:55-89,122-172 and SPEC_GOLDWORM.md:217-232",
+   "standing": "designed here, nothing built"
+  },
+  {
+   "topic": "JS bit-for-bit evaluator",
+   "finding": "f32 operations: fround(a op b) for + - * / and fround(Math.sqrt(a)) are exact f32 results, because double precision (53 bits) is at least 2*24+2. Math.floor of an f32 value is exact. JS never fuses an FMA. Subnormals and signed zero carry through fround, and +0 + -0 = +0 as in IEEE. Order matters in: every DOT (left to right from +0.0); LN's two sums and the association ((x-m)*r)*w+b; EXP's r = (x - k*LN2HI) - k*LN2LO and its Horner nest; TANH 1-(2/(e+1)); GELU's (((A*a)*a)*a), then K*(a+that), then (0.5*a)*(1+tanh); the softmax (max, exp, z in t order, divide first, then the weighted sum in t order); CODE's ((t0+t1)+t2)+t3; c_j += a*yc_j in n order; hq and e; and each residual add. Integer and bit operations: SplitMix64 needs BigInt with asUintN(64) after each add and multiply; the key needs BigInt shifts and ors; idx = Number(h % BigInt(atoms)); sign = h >> 63n; 2^k = getFloat32 of setUint32((ki+127)<<23) on a DataView; i32(k) = k, since k is integral. There is no operation JS cannot reproduce by rounding a double. Constants must be built from their bits, not typed as decimals.",
+   "ref": "SPEC_GOLDWORM.md:217-254,270-296,428-442",
+   "standing": "read; the double-rounding bound is a known IEEE result, taken as generated"
+  },
+  {
+   "topic": "spec sufficiency",
+   "finding": "SPEC_GOLDWORM sections 3-9 state the whole forward pass: forms, association, constant bits, sum order, key layout, index and sign rule, the hash, and the core layout. A writer needs lib.rs or the wat only for small definitions, which go on the sheet: (1) negation is an IEEE sign flip, including on +-0; (2) pool rows are row-major [atoms][q] and every matrix is row-major with one output per row; ut_j and s_j are rows of length 192, and v rows have length q; (3) i32(k) truncates an already-integral k; (4) the cache semantics: KC and VC append per position, and reset clears them; (5) 'rem_u' is an unsigned 64-bit remainder; (6) the first code term is stored as it stands; (7) the core file is f32 little-endian in layout(q, atoms) order with no header.",
+   "ref": "SPEC_GOLDWORM.md:183-296,444-503",
+   "standing": "read"
+  },
+  {
+   "topic": "v6 skeleton mapping into a core",
+   "finding": "abg_export.py --core builds parts = [WTE (wte.weight [256,192]), WPE (wpe.weight [256,192]), ln_f.weight, ln_f.bias], then per block l: ln1.weight, ln1.bias, attn.qkv.weight [576,192] as stored, attn.proj.weight [192,192] as stored, ln2.weight, ln2.bias, ut = U.T [q,192], s = S [q,192], s2 = S2 [q,192], v = V [192,q], az [atoms,q], ay [atoms,q]. Each part is raveled C-order and written as <f4 with no header. Nothing from the skeleton is transposed; only U is. head.weight is not used: the kernel ties the output table to wte. U is [192,q], because objf computes u = xh @ U and out = (...) @ V.T.",
+   "ref": "experiments/kindscope/abg_export.py:58-67,89-93; path1.py:34-43",
+   "standing": "read"
+  },
+  {
+   "topic": "phone_engine gw.rs arms",
+   "finding": "The dense arm runs mv(fc) (a dot with 8 lane accumulators summed by iter().sum), then GELU with f32 tanh, then an axpy over units into mpt. The Obj arm with atoms > 0 runs the trace rule live (trace_code) with the same hash. A static object skips S and S2 and uses zeros. The output is mv(wte), tied. Attention uses the 8-lane dot and f32 exp. gw.rs's 8-lane sum order (acc.iter().sum()) is not the page engine's ((a0+a4)+...).",
+   "ref": "experiments/phone_engine/src/gw.rs:26-41,145-247",
+   "standing": "read"
+  }
+ ],
+ "seen": [
+  "v6 model.safetensors header: 53 keys, all F32, header length 4,656 bytes; per block attn.proj [192,192], attn.qkv [576,192], ln1/ln2 weight and bias [192], mlp.fc [768,192], mlp.proj [192,768]; head.weight [256,192], ln_f [192] x2, wpe [256,192], wte [256,192]; no bias key for any linear (header read by code, experiments/kindscope/vendor/goldworm-v6/model.safetensors)",
+  "sha256 31729a9d...b3753521 for both vendor/goldworm-v6/model.safetensors and docs/kindscope/workbench/model.safetensors (equal files); docs/kindscope/workbench/engine.wasm sha256 84e8f955...6b34d, 77,911 bytes",
+  "engine.wasm: no imports, memory 17 pages (growable), 1,055 v128 lines, 0 relaxed/madd, $expf with 14 call sites, $tanhf with 4 (wasm-tools 1.263.0 print, read as text)",
+  "upstream config.json tie_embeddings true; upstream README.md:51 'model.safetensors stores the tied embedding twice' (taken as generated)",
+  "kindscope wasm README: 1.007349096130 bpb vs model card 1.007349040026, diff 5.6e-8, CAL-1 windowing, 129,429 positions (cal_result.json, native, 12 threads, 110.9 s wall)",
+  "parity_result.txt: page engine vs NumPy float64, worst logit diff 1.5064e-5, writes 3.48e-6, 10 cases (T 53 to 204); forward 256 bytes 124 ms, backward 204 ms, node, RATCHET's machine",
+  "wasm README: 135 ms for a 256-byte forward in node (read once, RATCHET's machine)",
+  "GELU constant: sqrt(2/pi) as f64 0.7978845608028654 rounds to f32 0x3F4C422A, the same as lib.rs's 0.797_884_6_f32 and the kernel's GELU_K; 0.044715 rounds to 0x3D372713 (python struct, constants only)",
+  "kernel EXP truncation bound: degree-7 Taylor on |r| <= ln2/2 gives relative error <= r^8 e^r / 8! = 7.30e-9 against f32 half-ulp 5.96e-8 (arithmetic off every staked point)",
+  "SPEC_GOLDWORM:322-325: core at q=32, atoms=192 is 1,209,216 floats; q=64 is 1,430,400",
+  "SPEC_GOLDWORM:170-173 (taken as generated): RATCHET's wasm vs native trace_engine, 65,536 logits, 0 differing bits",
+  "vendored engine/vendor/trace_engine/src/lib.rs is byte-identical to RATCHET HEAD experiments/trace_engine/src/lib.rs (diff, this read)"
+ ],
+ "gaps": [
+  "Whether ECMA-262 requires Math.sqrt to be correctly rounded was not read here; the blind sheet should name the assumption and a gate leaf (gw_leaf-style sqrt pins) catches a deviation.",
+  "head.weight == wte.weight in v6 bytes was not compared (header-only rule); it is taken from upstream README.md:51. For the ungated bridge file the host writes head.weight = the core's wte, so the question does not bind.",
+  "onnxruntime's LayerNormalization and Softmax kernels (one-pass vs two-pass variance, exp implementation) were not read; the graph design assumes nothing of them and uses decomposed forms where bits matter.",
+  "How compiler_builtins' expf and tanhf are built (musl-derived; f64 inside or not) was not read; only their presence in engine.wasm.",
+  "Open for the stake: an ungated bridge needs a core with s = s2 = +0.0. The synthetic cores (S32 and the others) have nonzero s and s2, so the bridge core is a new pinned core (for example S32 with s and s2 zeroed), off every RATCHET staked point.",
+  "The page engine allocates its buffers at ks_init through dlmalloc; how far memory grows (pages) was not read."
+ ],
+ "serves": "It fixes the exact function the kernel hosts and how far another engine (the page engine, an ONNX graph, a JS evaluator) can compute the same function on the same weights. That bounds what GW-INFER-1 can claim as equal in bits and what it can claim as equal in real arithmetic.",
+ "tools_run": [
+  "cat/sed/grep of the named sources",
+  "python3 header-only read of two model.safetensors files",
+  "sha256sum",
+  "wasm-tools print engine.wasm (text only)",
+  "python3 struct check of f32 constant bits and the EXP truncation bound"
+ ],
+ "files_written": [
+  "/tmp/claude-0/s/198441886345/scratchpad/study-fwd/kernel.gw.infer1/read/gap-bridge.json",
+  "/tmp/claude-0/s/198441886345/scratchpad/study-fwd/kernel.gw.infer1/read/engine_wasm.wat"
+ ]
+}

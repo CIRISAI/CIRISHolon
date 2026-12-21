@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "kernel.gw.infer1.use.kernel_gates",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "land.all_2026_12_18.join.kernel_gates"
+ },
+ "task": "none on GANTT.md (no row holds lane GW; the nearest is F8, \"Prove implementation equivalence\", as background or limit only; open for the research lead)",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "background",
+ "why": "The joined kernel ce5ead1d, arm K-J's module, landed with GW4 and gategw EXACT and every GoldWorm plant caught on an Apple M4, unreviewed; the stake lists it among what was seen before it was written (section 12 item 3, the appendix) and takes no bar from it. Gate G2 reruns the lane's pins on this toolchain. Taken as generated."
+}

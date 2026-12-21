@@ -1,0 +1,33 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.gw.infer1.choice.reading",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "choice",
+ "found": "2026-12-21",
+ "says": "The plan reads the research lead's words as: \"the goldworm kernel adapter\" is lane GW (gw.wasm, kernel.wasm, host gategw.mjs), since no file in CIRISHolon, RATCHET, CIRISKernel or CIRISHarness puts \"adapter\" with GoldWorm; \"different sets of weights\" is traced cores written by rule, with the weights' values a timing axis of their own (rule 8), nothing fitted; \"other inference options\" is other programs computing the same function, in bits (the trace engine, the referee) and to a tolerance (ONNX Runtime Web, rten, RATCHET's page engine); \"a repo for evaluating another in browser option\" is RATCHET, with the fork emooreatx/rten covered by arm RT; \"the study repo approach enhanced with the holon repo forward tooling\" is CIRISStudy's eleven steps and ciris/study/0 records run by CIRISHolon's PROCESS.md, forward store and tools. The lead has not confirmed this reading and can overrule any line.",
+ "about": {
+  "what": "method",
+  "name": "GW-INFER-1 draft 5: the reading of the research lead's words"
+ },
+ "when": "Written 2026-12-21 from draft 5 of the stake GW_INFER1_STAKE.md at commit 8f12a942 (stake sha256 c38bab45..., local, not pushed, not frozen), after 5 rounds of review, before the freeze; reviewers were other Claude models (families opus and sonnet), not another maker's. The two reads of draft 5 (one sonnet, one opus) both give the verdict freeze; their files are in the worktree, not committed. Nothing in the plan has been built, timed or run.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8f12a942c372ff11fdc86d20889eac0b64f39494",
+     "path": "conformance/omega/GW_INFER1_STAKE.md",
+     "at": "section \"The reading taken of the research lead's words\"; section 17, first item"
+    }
+   },
+   "how": "read in this step; the commit is local, not pushed"
+  }
+ ],
+ "native": {
+  "id": "GW-INFER-1",
+  "label": "draft 5 (mend 4), not frozen"
+ }
+}

@@ -1,0 +1,369 @@
+{
+ "serves": "This part lists the registered lessons, the relational rows, the stake form the audit enforces, the honest task tie and every speed ruling, so that a GW-INFER-1 stake comparing the kernel-hosted GoldWorm forward pass with other inference options can be written to repeat none of the programme's recorded faults and be admitted by the repository's own audit.",
+ "lessons": [
+  {
+   "id": "M-PLANT-OBS",
+   "where": "conformance/gravity/MISFITS.md:12 (also ratchet experiments/kindscope/MISFITS.md:6, adopted there)",
+   "what_went_wrong": "A plant amplitude calibrated on a synthetic carrier read +0.046 against a 0.05 bar on the real one (ORDER-1); eight occurrences in all, incl. SEAM-NS-0's P2 failing on paper (0.14, 0.25 against 0.3).",
+   "how_this_plan_would_repeat_it": "Plants for an equality or quality gate built and checked on SPEC_GOLDWORM's synthetic cores S32/S16/S64/S32P (hash-generated, 'fitted to nothing', SPEC_GOLDWORM.md:446-447) and then trusted on a real set of weights (FIT32, or another engine's dense weights), where a one-ulp or one-byte fault may land differently; or a plant on an engine whose float output is compared within a tolerance, sized on one core and read on another.",
+   "stopping_rule": "Every plant re-fired on each set of weights it guards (the carrier of record), its count of changed values printed before the gate first reads it (SPEC_GOLDWORM.md:23-25 form); a plant's landing value stated on paper beside its bar (Audit/prereview_check.py check b)."
+  },
+  {
+   "id": "M-PLANT-SECTOR",
+   "where": "conformance/gravity/MISFITS.md:15",
+   "what_went_wrong": "BRIDGE-6: a plant's carrier was nonzero overall but zero in the sector the plant acted on.",
+   "how_this_plan_would_repeat_it": "A plant that perturbs a weight the forward pass never reads on the chosen sequence (e.g. a position row past the sequence length, an atom no unit draws on S32P, attention weights on a 1-byte prompt), so the logits cannot change and the gate's green says nothing.",
+   "stopping_rule": "Each plant names the weights/pins it acts on and where its carrier is nonzero ('nonzero in ...'); prereg_audit.py:286-291 refuses a stake with plants and no carrier-sector statement."
+  },
+  {
+   "id": "M-CONTROL-CANNOT-FAIL",
+   "where": "conformance/gravity/MISFITS.md:73",
+   "what_went_wrong": "ACD-1/ACD-2/BARYO-0/water cube: controls whose input made the pass automatic (zero-variance candidates, a flat state), with no outcome named that would count as failing.",
+   "how_this_plan_would_repeat_it": "A control that compares an engine with itself (same binary, same weights) and calls 'bit-equal' a control; a quality null on a model whose bits-per-byte cannot leave the band; a 'quiet machine' check whose baseline was taken loaded.",
+   "stopping_rule": "Beside each control and plant, the outcome that counts as its FAILING, with a number, shown reachable on the input (prereg_audit.py:207-210 text check FAIL_STATEMENT); SPEC_GOLDWORM's rule: a plant whose count is zero is replaced before its gate runs (SPEC_GOLDWORM.md:23-25)."
+  },
+  {
+   "id": "M-DEVICE-CLASS",
+   "where": "conformance/gravity/MISFITS.md:45 (and ratchet experiments/kindscope/MISFITS.md:11)",
+   "what_went_wrong": "SATURATION-3: GPU sigma agreed with the CPU to 3.033e-15 relative and differed bitwise on 188,363 of 207,025 entries (91.0%); 'two fp32 runtimes disagree as much as 4-bit quantisation does -- compare only within one runtime'.",
+   "how_this_plan_would_repeat_it": "Comparing logits of engines built on different arithmetic (onnxruntime, llama.cpp, rten, a WebGPU path, browser vs Node JIT, FMA vs no-FMA) by bit equality, or quoting one engine's quality on one device as the artifact's; mixing native and wasm or Node and Chromium in one equality claim.",
+   "stopping_rule": "The device class, runtime, dtype and build named as part of each producer; bit equality staked only within a class the contract fixes (SPEC_GOLDWORM regime: f32, no fused multiply-add, every sum in stated order, SPEC_GOLDWORM.md:668 'regime' field), and across classes a derived tolerance or 'not equal' as an answer; ratchet's rule: every record carries device, GPU model and dtype."
+  },
+  {
+   "id": "M-PROVENANCE-OVERREACH",
+   "where": "conformance/gravity/MISFITS.md:49",
+   "what_went_wrong": "A launch header printed a true sha256 beside 'repo HEAD = 4e6f85d' after a failed build; the bytes were an earlier build.",
+   "how_this_plan_would_repeat_it": "Naming gw.wasm / kernel.wasm / a browser engine.wasm or RATCHET's model.safetensors by the commit that should have built it rather than by the sha256 of the bytes run; the worktree's gw.wasm (5,518 bytes) and kernel.wasm (279,697 bytes) are not built here (rust-toolchain pins 1.95.0 with wasm32; only 1.97.0 x86_64 here), so a rebuild would not be the certified bytes.",
+   "stopping_rule": "Every file run named by path, commit and sha256 of the bytes as run, the build's exit status recorded; any inferred field labelled inferred (SPEC_GOLDWORM.md:27 'Every RATCHET file is named by commit, blob and sha256, never by which build ran')."
+  },
+  {
+   "id": "M-FIRST-VIOLATION-ONLY",
+   "where": "conformance/gravity/MISFITS.md:57",
+   "what_went_wrong": "CT-1's boundedness gate returned at the first (mildest) violation and hid a 159-hartree abyss in another class.",
+   "how_this_plan_would_repeat_it": "An equality harness that stops at the first differing logit or the first failing (weights, sequence) cell and reports one row, hiding that another engine/weights cell differs everywhere.",
+   "stopping_rule": "Every gate prints every red row (all producers x all weights x all sequences), the worst value beside the first (SPEC_GOLDWORM.md:28)."
+  },
+  {
+   "id": "M-IDLE-CALIBRATED-TIMEOUT",
+   "where": "conformance/gravity/MISFITS.md:46",
+   "what_went_wrong": "A constant measured idle and applied loaded reaped 1115 live workers; a baseline measured loaded certified a saturated box as quiet (0.055 s vs 0.052 s at loadavg 46). 'TAKE THE BASELINE IN THE REGIME YOU WILL COMPARE AGAINST, OR STATE WHICH REGIME IT CAME FROM.'",
+   "how_this_plan_would_repeat_it": "Speed or 'quiet machine' judged against timings taken in another regime: STEP2/STEP3 per-byte timings (R-N 1.11 ms, R-W 1.71 ms, H-W 2.64 ms, node v20, on the lane's machine) or RATCHET's browser figures compared with timings taken here (4 threads, shared container, node v22.23.5, Chromium under Playwright); a harness timeout sized on an idle run.",
+   "stopping_rule": "Every timing carries loadavg at start and end, core class, runtime version and machine; KBENCH1's KG3 form (two runs agree to 10% or no read; KBENCH1_STAKE.md:39-40) with its baseline taken in the same session; a timeout is a per-job limit, never a sensor (SPEC_GOLDWORM.md:31)."
+  },
+  {
+   "id": "M-BAR-FROM-THE-READ",
+   "where": "conformance/gravity/MISFITS.md:13",
+   "what_went_wrong": "ACUITY-2, ORDER-1 and REPLACE-1 amendment 1 set bars from the reading they graded or from its rounded quotation.",
+   "how_this_plan_would_repeat_it": "A speed bar ('within 2x of onnxruntime') or quality bar (bits per byte) set from the STEP2/STEP3 speed lines, KBENCH1 run 2's 0.25 ratio, RATCHET's published GoldWorm numbers or a pilot run here.",
+   "stopping_rule": "Every bar derived (rounding analysis, a prior stake, a plant on the carrier), with file:line, or listed as underived for the research lead; the stake's 'Seen before this was written' lists every number already seen (L2_LESSONS.md:30-33: a bar from a printed value uses that value's own digits)."
+  },
+  {
+   "id": "M-INSTRUMENT-NOT-THE-STATEMENT",
+   "where": "conformance/gravity/MISFITS.md:88",
+   "what_went_wrong": "c and A_max were measured on a ladder with a fixed number of frames per e-fold while the statement named a fixed-duration frame.",
+   "how_this_plan_would_repeat_it": "The kernel lane computes RATCHET's TRACED GoldWorm (unit codes generated by SplitMix64, 'Nothing about a unit is stored', SPEC_GOLDWORM.md:44-56), not dense GoldWorm v6 (model.safetensors, 11,231,288 bytes); a plan that loads 'GoldWorm v6 weights' into gw.wasm, or compares the kernel on traced cores with another engine on dense v6, measures a different object from the one named. Likewise 'speed' counted per token vs per byte, warm vs cold.",
+   "stopping_rule": "The stake names, for each producer, the object it computes (traced core of shape q/atoms, or dense) and the unit of each quantity (per byte, warm, one thread as SPEC_GOLDWORM.md:574), and an equality line is staked only between producers of the same object."
+  },
+  {
+   "id": "M-CHEAPER-THAN-ITS-PRICE",
+   "where": "conformance/gravity/MISFITS.md:51",
+   "what_went_wrong": "A 'table' arrived 65x faster than the campaign's own cost model allowed; it was a hand-shaped function.",
+   "how_this_plan_would_repeat_it": "A browser or alternative engine that reports a per-byte time far below the known cost (e.g. below the 1.11 ms/byte native R-N figure for S32 on the lane's machine, STEP2_RECORD.md:47) because it skipped work (cached logits, an empty loop, a short sequence, a different q).",
+   "stopping_rule": "Each speed line divided against a work count the engine itself reports (bytes stepped, logits digested, digest equal to the pin) before it is printed; a time with no equal digest is not read."
+  },
+  {
+   "id": "M-VERDICT-DROPS-A-STAKE",
+   "where": "conformance/gravity/MISFITS.md:75",
+   "what_went_wrong": "ACD-2 pooled results and dropped a failed sub-stake (0.569 against 0.60) from the headline; BARYO-0 replaced a kill in code.",
+   "how_this_plan_would_repeat_it": "A results file that reports the engines and weight sets where the kernel compares well and leaves out a weight set, a window or an engine that failed or was not run.",
+   "stopping_rule": "The results list every rule and every (engine, weights) cell with its answer, NOT-READ included (prereg_audit.py results_omissions, :229-246; note it only runs on a *_RESULTS.md whose sibling is *_PREREG.md, prereg_audit.py:316-318)."
+  },
+  {
+   "id": "M-REGIME",
+   "where": "conformance/gravity/MISFITS.md:95",
+   "what_went_wrong": "WORD-COST-4: a constant quoted without the regime it was taken in was read as holding everywhere.",
+   "how_this_plan_would_repeat_it": "Quoting '2.64 ms per byte' or 'bit-equal' without the core (S32), sequence (T2), thread count, runtime (node v20), machine, toolchain (rustc 1.95.0) and step range (at most 256 bytes, finite logits, q 1 to 6).",
+   "stopping_rule": "Every number carries its regime (CLAUDE.md:178); the stake names the regime of each constant it contacts."
+  },
+  {
+   "id": "M-NORMALISATION-OPEN",
+   "where": "conformance/gravity/MISFITS.md:92",
+   "what_went_wrong": "A per-decay normalisation c/n vs c/2n left open between documents moved n by 2x and flipped a residual's sign.",
+   "how_this_plan_would_repeat_it": "Quality across engines with different normalisations left open: bits per byte vs nats per token, log-softmax over 256 bytes vs a tokenizer's vocabulary, temperature or logit scaling applied by one host and not another, 'logits' vs 'log-probs'.",
+   "stopping_rule": "Any factor stated differently by two engines or documents entered as OPEN with both values and the quantity it moves, closed only by a test that reads it from the code (a byte-level scorer read from the logits file)."
+  },
+  {
+   "id": "M-REVIEW-AFTER-THE-MERGE",
+   "where": "conformance/gravity/MISFITS.md:93",
+   "what_went_wrong": "The matter-excess statement was merged and declared before the reviews that found three misfits in it.",
+   "how_this_plan_would_repeat_it": "Writing 'the kernel runs GoldWorm as fast/as well as X' into a README, the HSL registry entry (kernel.goldworm_traced, not yet registered) or a Study record before an independent read.",
+   "stopping_rule": "No result enters a root document, declaration or record before the post-run independent read (PROCESS.md rule 6; CHECKLIST.md:58-59)."
+  },
+  {
+   "id": "M-SPINE-UNREAD",
+   "where": "conformance/gravity/MISFITS.md:94",
+   "what_went_wrong": "Word-cost stakes read each word alone where StraightLine.lean already proved the group read.",
+   "how_this_plan_would_repeat_it": "Staking 'the kernel's read equals RATCHET's' as a finding where the read's algebra is proved (Read.lean read_axis, read_across, read_read, read_order, SPEC_GOLDWORM.md:33-40) and where equality is a gate of the contract already met on the pins.",
+   "stopping_rule": "The witness: line names the spine theorems (SPEC_GOLDWORM's witness: read in Read.lean at width 3; the width-192 form owed by lean/read-any-dimension) and states what the run measures that they do not prove (speed, size, quality across engines are not Lean claims)."
+  },
+  {
+   "id": "M-STALE-STANDING-VIEW",
+   "where": "conformance/gravity/MISFITS.md:70",
+   "what_went_wrong": "GANTT3.md carried passed dates for two months and hid two dead arms.",
+   "how_this_plan_would_repeat_it": "Reading SPEC_GOLDWORM's section 15 as if registered and GOLDWORM_RESULTS.md as if written: the lane log's last entry is step 3 on 2026-12-09 (GOLDWORM_LANE_LOG.md tail); step 4 (device), the letter, GOLDWORM_RESULTS.md and standard/registry/kernel.goldworm_traced.json are not in the worktree; FIT32 and gw-fit are 'pending, digest to come'.",
+   "stopping_rule": "The stake dates each standing it relies on and says which are owed (the letter of SPEC_GOLDWORM section 13 not read; FIT32 not written); unarmed in the audit by design (MISFITS.md:70)."
+  },
+  {
+   "id": "M-LONE-READ-FOR-A-JOINT",
+   "where": "conformance/gravity/MISFITS.md:96",
+   "what_went_wrong": "One-body read schedules were searched for what only a set can hold; three campaigns (131, 135, 118) retired.",
+   "how_this_plan_would_repeat_it": "Treating equality, speed or quality as a property of gw.wasm alone: equality is held only by a pair of producers on one input; speed only by engine+host+machine+runtime; quality only by weights+engine (and the scorer).",
+   "stopping_rule": "Stake the set: each line names the producers, weights, sequence set, host and machine it is a property of (see relational_rows)."
+  },
+  {
+   "id": "M-READER-LEFT-OUT",
+   "where": "conformance/gravity/MISFITS.md:97",
+   "what_went_wrong": "Fresh readers each hop lost what a kept reader carries (ReadStack.lean kept_three_thirds vs fresh_three_thirds).",
+   "how_this_plan_would_repeat_it": "Leaving the host (gategw.mjs digest, a Node or Chromium timer, a bits-per-byte scorer) outside the system; resetting the KV cache between bytes on one engine and not another; timing a cold page on one engine and a warm JIT on another.",
+   "stopping_rule": "Name each reader, kept or fresh, across what (step, sequence via gw_reset, run, page load), and what is dropped with its record."
+  },
+  {
+   "id": "M-JOINT-NOT-MEASURED",
+   "where": "conformance/gravity/MISFITS.md:98",
+   "what_went_wrong": "Of 57 registry reads 55 had a single reader and the joint of the other two was not_measured; pairwise agreement does not answer a three-way joint.",
+   "how_this_plan_would_repeat_it": "Pairwise 'A close to B' and 'B close to C' read as all three agree under a float tolerance (not transitive), or equality, speed and size read each alone and a joint 'better' asserted; SPEC_GOLDWORM's fourth read already says joint not_measured.",
+   "stopping_rule": "Take three reads (three producers, or one producer under three orders/settings) and measure the joint, or prove fewer suffice (bit-equal sha256 digests are transitive); where nobody measured it, not_claimed says so."
+  },
+  {
+   "id": "M-PLACEMENT-LOTTERY",
+   "where": "conformance/gravity/MISFITS.md:50",
+   "what_went_wrong": "A d=101 head-to-head flipped with core placement (0.822 unpinned, 1.201 on a P-core, 0.989 on an E-core); the minimum over repetitions recovered the luckiest placement.",
+   "how_this_plan_would_repeat_it": "Timing engines on this 4-thread shared container with min-of-n and no spread, or one engine in Node and the other in a Chromium page with different thread pools.",
+   "stopping_rule": "Report n and the spread on every speed row; alternate engines and both orders (KBENCH1_STAKE.md:18-19 'one after the other and then in the reverse order'); contact keywords 'wall clock', 'core class', 'taskset' (prereg_audit.py:103-104)."
+  },
+  {
+   "id": "M-NO-HEAD-TO-HEAD",
+   "where": "conformance/gravity/MISFITS.md:83",
+   "what_went_wrong": "A new refinement rule was called better without running both at equal cost; it tied once and lost twice.",
+   "how_this_plan_would_repeat_it": "Concluding the kernel is better or worse than another inference option from numbers taken in separate sessions or from RATCHET's or a browser project's published figures.",
+   "stopping_rule": "A 'better than' sentence cites a side-by-side run on the same machine, same weights, same sequences, cost parity stated."
+  },
+  {
+   "id": "M-BASELINE-STARVED",
+   "where": "conformance/gravity/MISFITS.md:72",
+   "what_went_wrong": "ACD-1's baseline was denied its history; giving it two previous steps erased the 86.9% headline.",
+   "how_this_plan_would_repeat_it": "Comparing the kernel's KV-cached stepping with another engine run without its cache (recomputing the whole prefix each byte), or without its threads/SIMD, or a browser engine with its wasm SIMD off.",
+   "stopping_rule": "The stake states for each comparator the history (KV cache across steps) and features it is allowed; prereg_audit.py:211-214 refuses a 'baseline' with no history statement."
+  },
+  {
+   "id": "M-STALE-INSTRUMENT",
+   "where": "conformance/gravity/MISFITS.md:27",
+   "what_went_wrong": "Three verdicts claimed on main while the runnable files were working-tree-only; a committed path keyed to a session died with it.",
+   "how_this_plan_would_repeat_it": "Results citing scratch paths under /tmp/claude-0/... or a browser harness that never lands in the tree.",
+   "stopping_rule": "Instruments committed before the read; no session-keyed path in a committed file; prereview_check.py check d."
+  },
+  {
+   "id": "M-VACUOUS-SUCCESS",
+   "where": "conformance/gravity/MISFITS.md:43",
+   "what_went_wrong": "Zero checks under an 'ALL CHECKS PASSED' banner.",
+   "how_this_plan_would_repeat_it": "An equality harness that compares zero files (wrong directory, missing weights) and prints green.",
+   "stopping_rule": "Every gate states its work count (pins compared, logits compared) and a zero count is red."
+  },
+  {
+   "id": "KS-EXACT-ZERO-ACROSS-BATCH",
+   "where": "/home/user/cirisai/ratchet/experiments/kindscope/MISFITS.md:23 (registered, RATCHET's register)",
+   "what_went_wrong": "MLP0-2: an 'exactly 0' bar across arms run in different batch shapes read summation-order noise (~1e-9).",
+   "how_this_plan_would_repeat_it": "Staking bit equality between an engine that batches or reorders sums (onnxruntime, BLAS, WebGPU reductions) and the kernel's ordered sum.",
+   "stopping_rule": "Exact bars only between producers whose sum order is fixed and the same; otherwise 'within the self-floor' measured on the same instrument."
+  },
+  {
+   "id": "G-SMALLEST-PASSING-STEP",
+   "where": "/home/user/cirisai/ratchet/experiments/kindscope/MISFITS.md:18",
+   "what_went_wrong": "The smallest change passing a float gate did not survive 4-bit quantisation.",
+   "how_this_plan_would_repeat_it": "Comparing an f32 kernel with a quantised inference option (llama.cpp q4/q8) and reading quality at float.",
+   "stopping_rule": "Each weight set is named with its dtype and quantisation as run; quality read on the artifact as it is run."
+  },
+  {
+   "id": "LESSONS-19-PROXY",
+   "where": "LESSONS.md:171-181 (rule 19)",
+   "what_went_wrong": "MESH-0 coded 'the phone is on' as 'the person is awake'.",
+   "how_this_plan_would_repeat_it": "Tokens per second or page-load time as the proxy for 'inference speed' the consumer reads.",
+   "stopping_rule": "Name the consumer and the quantity it reads before the freeze; label a proxy as one."
+  },
+  {
+   "id": "study:what-the-number-counts",
+   "where": "/home/user/cirisai/cirisstudy/harness/lessons.json:56-61",
+   "what_went_wrong": "Right number, wrong count (4 of 13 where the report counts 14).",
+   "how_this_plan_would_repeat_it": "'16 of 16 pins equal' told as all weights tested, when the pins are four synthetic cores on four sequences.",
+   "stopping_rule": "For every number say what is counted and out of how many."
+  },
+  {
+   "id": "study:silence-told-as-absence",
+   "where": "/home/user/cirisai/cirisstudy/harness/lessons.json:50-55",
+   "what_went_wrong": "A report's silence told as 'never done'.",
+   "how_this_plan_would_repeat_it": "Saying RATCHET has no ABG-1 result because the shallow clone's file list lacks it.",
+   "stopping_rule": "Say 'not in the files read (scope)'; date every standing."
+  }
+ ],
+ "relational_rows": {
+  "lone_or_set": "One thing or the set. For THIS subject no staked quantity is held by one engine alone. (i) Equality of outputs is a pair quantity: SPEC_GOLDWORM section 15 writes each verifier read with an 'agrees_with' party and an 'over' set (cores S32, S16, S64, S32P on T1-T4, every step), e.g. 'agrees_with': 'RATCHET trace_engine at d60123e7' (engine/kernel/SPEC_GOLDWORM.md:686-699, 692); the certificate is 'of equality, not quality' (SPEC_GOLDWORM.md:16-17). An equality across engines is held by the set {producer A, producer B, weights, sequences, toolchain/runtime}. (ii) Quality (bits per byte etc.) is held by weights+engine+scorer; SPEC_GOLDWORM gives no quality to the kernel and names it ABG-1's, RATCHET's (SPEC_GOLDWORM.md:874, 899-900). (iii) Speed is held by engine+host+runtime+machine (device class, core class, load): M-DEVICE-CLASS, M-PLACEMENT-LOTTERY, KBENCH1's 'one headless Chrome... same machine' (KBENCH1_STAKE.md:18-19). (iv) Size is held by the wasm plus its glue plus the weight file (KBENCH1 M1 counts 'the wasm and its glue script', KBENCH1_STAKE.md:27). Also: the kernel computes the traced object; dense GoldWorm v6 is a different object, so 'different sets of weights' for gw.wasm means traced cores (q, atoms) (SPEC_GOLDWORM.md:44-56, 451-457). What the record gives: the pairwise equality measurements on the pins (lane log step 2 and 3). What it does not: any cross-engine quantity beyond RATCHET's own trace_engine.",
+  "reader": "Which reader, kept or fresh. Readers of the logits on record: the host gategw.mjs, which digests files by sha256 and 'does no arithmetic on a logit or a state' (SPEC_GOLDWORM.md:58-59); the three verifier readers of section 15 (ratchet_trace_engine on logits, gw_step_states on states, ratchet_trace_rule on unit codes), each 'acts': 'none' (SPEC_GOLDWORM.md:686-760). The engine's own state is KEPT across steps of a sequence (the key/value cache, SPEC_GOLDWORM.md:44-45) and made FRESH per sequence by gw_reset; T4 measures it: steps 100-199 after gw_reset equal T1's steps 0-99 bit for bit, held on every producer and core (SPEC_GOLDWORM.md:466-467; lane log step 2 'T4 tail equals T1 head'). A quality scorer would be a new reader that does arithmetic on logits (outside the lane by section 0); a timer (Node or Chromium) is a reader fresh per run while the JIT/page/cache state it reads is kept across frames or steps ('warm', SPEC_GOLDWORM.md:574; KBENCH1's 60 warm-up frames, KBENCH1_STAKE.md:29). Section 15's fourth read: the three verifiers together, 'order': {'among': 'not_stated'}, 'readers_not_read_together' (SPEC_GOLDWORM.md:749-780, 892). For the stake: name the reader of each line, kept or fresh across step/sequence/run/page, and what is dropped (e.g. a fresh page drops the JIT warmup; a recompute-the-prefix engine drops the cache).",
+  "joint": "The joint. What the producers hold together that none holds alone: agreement across three or more producers on the same weights and inputs, and the triple (logits, states, unit codes) read together. SPEC_GOLDWORM section 15: each single verifier's 'joint': {'is': 'single'} and the fourth read 'the three verifiers together' has 'joint': {'is': 'not_measured'} (SPEC_GOLDWORM.md:701-703, 722-724, 743-745 (single), 748-780 (fourth read), 892). For bit equality a proof suffices for producers: sha256-equal files are equal, and equality is transitive, so six producers equal pairwise to one pin are jointly equal (lane log step 2/3: 16 of 16 pins equal across R-N, R-W, H-R, H-W, H-S); the device H-G was not run (step 4 owed). For engines compared within a float tolerance (onnxruntime, llama.cpp, rten, a browser engine) closeness is not transitive and the joint must be measured (three reads, order or setting changed, M-JOINT-NOT-MEASURED). Nobody has measured a joint of equality, speed and quality for the kernel against another inference option; KBENCH-1 measured a joint scene+picture+timing gate set for the ladder, not GoldWorm (KBENCH1_RUN2.md:50-51)."
+ },
+ "stake_form": {
+  "block_text": "task: C-DE-NU (paper section 5 Predict; not on GANTT.md's route to M4; campaigns 142 and 118 beside it)\nexperiment: de_nu1 (a read of published numbers; numbers file conformance/omega/de_nu1_numbers.tsv committed with the freeze; gate script de_nu1_gates.mjs, instrument de_nu1_read.mjs and second program de_nu1_read2.mjs written after the freeze, before any read)\nstatus: FROZEN 2026-12-19 (the text is draft 6; read FREEZE by the independent reader of mend 3)\nkind: NATURE (decided by a survey release)\nreference release: DESI's first cosmology paper whose BAO sample goes past DR2 (DR3 or later), arXiv v1 submitted after the freeze commit, with DESI companion papers on the same data release posted within 365 days of that v1 (section 4); none ever posted: every line NOT-READ, and that stands\nread window: 365 days from the reference paper's arXiv v1 submission timestamp (UTC)\nfrozen point: w = -1, P0 = (w0, wa) = (-1, 0); sum 61.37 +- 0.41 meV given the link; not updated by the release\nnumbers pin: sha256 4d890fe1135957c78f0fe2bad2e3b4786ac15b8b9ba0fbd8cf6c76c4546cbf8c of conformance/omega/de_nu1_numbers.tsv (added in this commit)\nrule.W.answers: W-NOT-READ | W-KILLED | W-LEANS-AWAY | W-ELSEWHERE | W-HIT | W-NOT-SEPARATED\nrule.SUM.answers: SUM-NOT-READ | SUM-KILLED | SUM-LEANS-AWAY | SUM-HIT | SUM-CONSISTENT\nrule.FLOOR.answers: FLOOR-NOT-READ | FLOOR-PRESSED | FLOOR-CLEAR   (reported; moves nothing)\nrule.JOINT.answers: JOINT-NOT-READ | JOINT-BOTH-STAY | JOINT-SPLIT | JOINT-BOTH-GO | JOINT-OTHER\nrule.JOINT3.answers: JOINT3-NOT-READ | JOINT3-EXCLUDED | JOINT3-ALLOWED   (reported; ends nothing by itself)\nexpected: W-NOT-SEPARATED or W-HIT; SUM-CONSISTENT; FLOOR-CLEAR; JOINT-NOT-READ; JOINT3-NOT-READ\nchance.W-NOT-READ: missing: depends on whether and when DESI publishes, not on the frame\nchance.W-KILLED: <= 5.7e-7 per combination under the frame (5 sigma, two-sided, the collaboration's convention for a two-parameter Dchi2 turned into sigma; the frame's 1 + w is under 3.6e-5)\nchance.W-LEANS-AWAY: <= 0.0037 per combination with D_c >= 5.361 under the frame (Phi(-D_c/2) at D_c = 5.361); <= 0.0037 k over k such combinations\nchance.W-ELSEWHERE: <= 0.028 per combination with D_c >= 5.361 under the frame (exp(-D_c^2/8) = exp(-28.74/8) = 0.0275, chi-square with 2 degrees of freedom outside the disc of radius D_c/2 about P0)\nchance.W-HIT: missing as a whole: needs the release's (w0, wa) covariance, not on the record; given 2 or more independent combinations with D_c >= 5.361 read, >= 1 - k (0.0275 + 0.0037) over the k combinations with D_c >= 5.361\nchance.W-NOT-SEPARATED: missing: as W-HIT\nchance.SUM-NOT-READ: missing: depends on what DESI publishes\nchance.SUM-KILLED: per combination under the frame given the link, marginal over the frame's 0.41 meV: <= 2.5e-6 at sigma(sum) = 0.370 meV, rising to 0.067 as sigma(sum) -> 0 (the chance that the frame's own sum, 61.37 +- 0.41, lies outside 60.6-62.1); at today's width near 29 meV, <= 5.7e-7; reachable by profile minimisation of the release's likelihood, or by the chain estimator only where its bound lies wholly above the bar (section 4); otherwise NOT-READ\nchance.SUM-LEANS-AWAY: per combination under the frame given the link, marginal: <= 0.0024 at sigma(sum) = 0.370 meV, rising to 0.067 as sigma(sum) -> 0; read only where sigma(sum) <= 0.370\nchance.SUM-HIT: missing: needs sigma(sum) <= 0.370 meV; the record holds no forecast of the release's width (today near 29 meV, 78 times too coarse)\nchance.SUM-CONSISTENT: missing: as SUM-HIT\nchance.FLOOR-*: missing: needs the release's width and prior on the sum; printed with the read\nchance.JOINT-NOT-READ: missing as a number; near 1 for the next release, since its sum side needs sigma(sum) <= 0.370 meV\nchance.JOINT-BOTH-STAY: <= 0.0037 per combination read, under the frame (bounded by its w side)\nchance.JOINT-SPLIT: <= 0.0037 + 0.0011 = 0.0048 per combination read at sigma(sum) = 0.370; the sum term rises to 0.030 as sigma(sum) -> 0\nchance.JOINT-BOTH-GO: >= 1 - k (0.0275 + 0.0037 + 0.0024) = 1 - 0.0336 k at sigma(sum) = 0.370 over k combinations read; the sum term rises to 0.067 as sigma(sum) -> 0\nchance.JOINT-OTHER: <= k (0.0275 + 0.0024) = 0.0299 k at sigma(sum) = 0.370; as above\nchance.JOINT3-NOT-READ: missing as a number; expected, because a gaps-held fit with w0, wa and the sum free together, with chains or likelihood, has not been published for DR1 or DR2 in the sources on record (SOURCES1.md)\nchance.JOINT3-EXCLUDED: <= 5.7e-7 per combination under the frame where the frame's sum lies in 60.6-62.1 (k = 3); marginal over the 0.41 meV, rising to 0.067 as sigma(sum) -> 0, as SUM-KILLED; reachable as SUM-KILLED is\nchance.JOINT3-ALLOWED: missing: as W-HIT\nruns: 1 read of one release; two readers transcribe (G4); two instruments written separately, each from its own transcription, compute every Dchi2, D_c and side (G5, G6); the second reader reads the combinations in reverse order\nrerun: node conformance/omega/de_nu1_gates.mjs --release <arXiv id> && node conformance/omega/de_nu1_read.mjs --release <arXiv id> --numbers conformance/omega/de_nu1_numbers.tsv --transcript conformance/omega/de_nu1_release_A.tsv  (the three programs written after the freeze, before any read, section 11)\nfrozen at: at freeze",
+  "block_keys": [
+   "task:",
+   "experiment:",
+   "status:",
+   "kind: (DE-NU-1) / campaign: (A9a)",
+   "rule.NAME.answers: (every rule, every answer, a NOT-READ / instrument-could-not-answer answer)",
+   "rule.NAME.quantity: (A9a form)",
+   "expected:",
+   "chance.ANSWER: (a number, or 'missing: <reason>'; for this lane workflow default: 'missing: the research lead rules no chances on this lane', study-forward.js:246)",
+   "runs:",
+   "varied: (A9a)",
+   "rerun:",
+   "cost: (A9a)",
+   "frozen at: / frozen_at: ('at freeze')"
+  ],
+  "audit_requires": [
+   "prereg_audit.py:255-260: at least one 'witness: NAME' line; each NAME (last dotted part) must resolve to a theorem|lemma|def|abbrev|structure in lean/CIRISHolon/**/*.lean, or be 'none' (justified on the same line by convention). Lean is not installed here; resolution is a grep, so it runs.",
+   "prereg_audit.py:261-264: every M-... id written anywhere in the text must exist in MISFITS.md (KS-/G-/H- ids of RATCHET's register are not M- ids and are not checked; an M- id from RATCHET's register that Holon lacks would be refused).",
+   "prereg_audit.py:265-266: a 'misfits:' line must exist (case-insensitive).",
+   "prereg_audit.py:67-162, 269-279: every CONTACT keyword present (case-insensitive substring) must have its misfit id cited, unless the freeze's 'Frozen YYYY-MM-DD' date is on or before the misfit's registration date. Keywords this subject will hit: plant, sector, gpu, cuda, bitwise, device class, accelerator, sha256, launch header, timeout, quiet machine, loadavg, wall clock, core class, taskset, loop, local (M-HOMOG; also matches 'locally'), parity, Markov/memoryless, results document, significant digits, printed precision, monotonicity, non-increasing, first violation, every class, cost model, not on the record, no prior art, inside T (matches 'inside the').",
+   "prereg_audit.py:280-283: every line matching ^\\s*-\\s*\\*\\*(G|R|B|S)\\d* is a gate row and must carry a digit or the word EXACT (so a bold bullet beginning with R, S, B or G, e.g. '- **Rust:**', counts as a gate row).",
+   "prereg_audit.py:284-285, 202-220 (only when 'Frozen YYYY-MM-DD' is after 2026-11-29, or --survey): plants/controls named => some sentence states the failing outcome (FAIL_STATEMENT regex: 'fails if/when', 'would fail', 'counts as fail', 'FAILS', ...); 'baseline' named => a history statement (lags, history, previous steps); 'theorem|lemma|proposition' named => the words 'hypothes...' and 'construct...' both appear.",
+   "prereg_audit.py:286-291: if 'plant' appears, the text must contain 'nonzero in' or 'sector the plant acts on'.",
+   "prereg_audit.py:63-66: the freeze date is read from the first 'Frozen YYYY-MM-DD' / 'frozen YYYY-MM-DD'; undated freezes get the strict keyword treatment and skip the text checks.",
+   "prereg_audit.py:316-325: a *RESULTS.md argument is audited against the sibling with _RESULTS.md replaced by _PREREG.md (results_omissions: every '- **G1**'-style stake row of the prereg must appear in the results on a line with a verdict word); a *_STAKE.md sibling is NOT found, so for a STAKE/RESULTS pair M-VERDICT-DROPS-A-STAKE is not checked by the tool.",
+   "CI (engine/ci-gates.sh:839-848) audits only ../conformance/*/*_PREREG.md and ../conformance/*/*AMENDMENT*.md: a *_STAKE.md (anywhere) and anything under engine/ is not audited by CI; the audit must be run by hand (PROCESS.md step 4.5, CHECKLIST.md:39).",
+   "prereview_check.py:506-527: refuses any draft without a ```prereview fenced JSON block; with blocks: (a) each stake has a table under >= 2 hypotheses, margin and margin_reason, bars at least the margin from every cell, every region reached, 'separates' pairs not sharing a region; (b) every stake has a plant whose paper 'lands' value is inside its 'must' region by at least the margin; (c) every outcome of the declared space enters exactly one branch (or first_match); (d) every backticked path exists in the tree or is in new_files, every cited number occurs verbatim in its cited file; (e) reserve/points consistency. Not wired into CI (Audit/PREREVIEW.md:78-102).",
+   "CHECKLIST.md:10-21 and PROCESS.md:41-43 (not machine-checked by the audit): the stake block (task, experiment, status, rule.NAME.answers, expected, chance per answer, runs, rerun, frozen at); every answer a branch, one fires per rule, bars on table-cell edges; every bar derived and none from the read; the three relational rows answered with a proof or measurement; every touched lesson cited with its stopping gate/plant (a 'LESSONS REGISTERED' section, study-forward.js:247-251, a table: misfit | the lesson | how this plan would have repeated it | what in this stake stops it, ending with misfits judged not to apply); a 'Seen before this was written' list; plants that fail by an error, never a timeout (PROCESS.md rule 4).",
+   "runs.mjs:18-26 (evidence tool): a results file is *RESULTS*.md under conformance/ or engine/ (not in pre-freeze, draft, review or archive folders); its stake is the first *STAKE*.md named in its first 15 lines; frozen when the stake's first 15 lines say FROZEN in capitals or the block says 'status: Frozen'; task from the block's 'task:' line or 'GANTT task X' in the first 15 lines; gates from a 'gate(s)' section table with green/yes/red/no/not run/void/fail cells, else a GATES* file the results name; answers from rule.NAME.answers words in a rule table. predictions.mjs:13 reads *STAKE*.md under conformance/ or engine/.",
+   "Footer form seen in admitted stakes: a 'misfits:' line listing ids then one bullet per id saying how it stands (SPEC_GOLDWORM.md:20-31, TRACE_FRAME1_STAKE.md:72-123), and 'witness:' lines, e.g. 'witness: `read` (`lean/CIRISHolon/Read.lean` ...)' or 'witness: none (a kernel contract: its gates compare bits...; no Lean statement is cited or needed)' (SPEC_S1X_AMEND1.md:17-18)."
+  ],
+  "examples": [
+   "conformance/omega/DE_NU1_STAKE.md:33-71 (the fenced stake block the process names, PROCESS_FORWARD.md:50-51); misfits line :749-752; witness lines :754-758; LESSONS REGISTERED :598",
+   "conformance/unify/A9A_LOCAL_STATE_STAKE_2.md:42-79 (block with rule.NAME.quantity/answers/expected/chance, runs, varied, rerun, cost); LESSONS REGISTERED :753",
+   "engine/kernel/KBENCH1_STAKE.md (2026-12-04; the one benchmark stake of the kernel; no block, no misfits:, no witness:; REFUSED by today's audit)",
+   "conformance/omega/TRACE_FRAME1_STAKE.md (DRAFT 2026-12-09 on lane GW; no fenced block; witness lines :37-51, misfits :72-123; ADMITTED)",
+   "engine/kernel/SPEC_GOLDWORM.md:20-40 (misfits and witness footer of the lane's contract; ADMITTED)"
+  ],
+  "where_it_goes": "Two homes are on record. (1) engine/kernel beside SPEC_GOLDWORM.md, as KBENCH1_STAKE.md (with KBENCH1_AMEND1/2.md and KBENCH1_RUN1/2.md) sits beside the ladder's specs: the kernel's own benchmark stakes live there. (2) conformance/omega beside TRACE_FRAME1_STAKE.md and GOLDWORM_RULING1.md: the reads taken on lane GW's object (TRACE-FRAME-1) and the lane's ruling live there, and SPEC_GOLDWORM section 14 calls its reads 'candidates for a later stake'. Recommendation from the read: conformance/omega/GW_INFER1_STAKE.md, because this experiment reads the certified lane against other engines rather than building or certifying a tier, and its nearest registration on the same object is TRACE_FRAME1_STAKE.md; the research lead decides. Names the tools find: the stake must have STAKE in its name (runs.mjs, predictions.mjs: *STAKE*.md under conformance/ or engine/), results *RESULTS*.md whose first 15 lines name the stake's path, amendments named <stem>_AMEND<n>.md (runs.mjs 'independent' reads amendments whose name starts with the stake's stem and holds AMEND), gate tables in the results or a GATES* file named by them. CI's audit glob sees only conformance/*/*_PREREG.md and *AMENDMENT*.md, so neither a *_STAKE.md nor a file in engine/kernel is audited by CI, and prereg_audit's results check looks for *_PREREG.md; whether to name it *_STAKE.md (the process and tools) or *_PREREG.md (CI) is open."
+ },
+ "task_tie": {
+  "tie": "Nothing on the plan yet; the nearest honest tie is GANTT F8 in role 'background' or 'limit', not as evidence for it. GANTT.md has no row for lane GW, GoldWorm, language models or inference (grep of GANTT.md and CAMPAIGNS.md for goldworm, language model, inference, browser, ratchet, NL_BRIDGE, ciris-nl, llama: no hit but an unrelated 'coherence-ratchet' at CAMPAIGNS.md:283). F8 (GANTT.md:230) is 'Prove implementation equivalence: for each kernel tier an M4 number passes through...' and says 'The bit-for-bit checks on record ... each run one kernel text, not a second implementation'; GoldWorm carries no M4 number, so a use to F8 is a limit/background tie at most, as kernel.wgsl.step1 tied its records ('CIRISHolon GANTT.md F8: Prove implementation equivalence', role 'limit', study/forward/kernel.wgsl.step1/records/kernel.wgsl.step1.use.f8.scope.json) and kernel.a5.omitted_bound tied its own task ('A5', role 'background'). The kernel lane of GANTT (GANTT.md:31 'Kernel | 8 | A4a, A5, A1, A2, A3') and CAMPAIGNS.md's kernel section (:13-34, campaigns 5, 6, 7, 26, 29, 30, 31; 107, 126, 127 on tiers) carry no GoldWorm row. tools/evidence/config.json:7 task_pattern '(?:^|GANTT(?:\\.md)?\\s+)([A-G]\\d+[a-z]?)\\b' accepts only A-G ids; a tie to a kernel tier's row or to SPEC_GOLDWORM is not a task the tool resolves. Honest choice: no use record now (or F8 as 'limit'), and a GANTT row or campaign for the lane is the research lead's to add.",
+  "why": "A use ties a statement to a task as where to read, not a finding (study/forward/README.md 'A tie is where to read'); tying to a task the experiment does not serve would overstate it. The task_pattern only resolves A-G ids from GANTT.md.",
+  "study_field": "Models ('What happens inside a language model?', cirisstudy HARVEST.md:22; RATCHET's records are under fields/models/ratchet, 174 records, 54 naming GoldWorm, none carrying a task). The records would still be kept in CIRISHolon's forward store (study/forward/kernel.gw.infer1/) as Holon's own work; Nature (HARVEST.md:20) is Holon's field for physics, and the equality certificate is an engine fact rather than one about the physical world. Which field the research lead assigns is open."
+ },
+ "tools": [
+  {
+   "tool": "prereg_audit.py",
+   "command": "python3 -B /home/user/cirisholon/.claude/wt-gw-infer/Audit/prereg_audit.py conformance/omega/TRACE_FRAME1_STAKE.md engine/kernel/KBENCH1_STAKE.md",
+   "ran": true,
+   "result": "rc=1. note: 78 of 110 registered misfits have NO contact keyword. ADMITTED TRACE_FRAME1_STAKE.md. REFUSED KBENCH1_STAKE.md: no witness: lines; no misfits: line; keyword contact 'plant' -> M-PLANT-OBS; 'inside T' -> M-COND-PROBE (false contact: the lowercased keyword 'inside t' matches 'inside the engine'); 'gpu' -> M-DEVICE-CLASS; 'quiet machine' -> M-IDLE-CALIBRATED-TIMEOUT; gate row with no numeric criterion: '- **Rust:** ...' (the gate regex \\s*-\\s*\\*\\*(G|R|B|S)\\d* matches any bold bullet starting R, S, B or G); M-CONTROL-CANNOT-FAIL text check; plants with no carrier-sector statement."
+  },
+  {
+   "tool": "prereg_audit.py (extra, read-only)",
+   "command": "python3 -B Audit/prereg_audit.py conformance/omega/DE_NU1_STAKE.md conformance/unify/A9A_LOCAL_STATE_STAKE_2.md conformance/omega/GOLDWORM_RULING1.md engine/kernel/SPEC_GOLDWORM.md",
+   "ran": true,
+   "result": "ADMITTED all four."
+  },
+  {
+   "tool": "prereview_check.py",
+   "command": "python3 -B /home/user/cirisholon/.claude/wt-gw-infer/Audit/prereview_check.py conformance/omega/TRACE_FRAME1_STAKE.md (and KBENCH1_STAKE.md)",
+   "ran": true,
+   "result": "rc=1 each: REFUSED ... (1 reason(s); not ready for a reviewer) - the draft carries no ```prereview block. Files carrying a block: A5_OMITTED_BOUND_STAKE.md, OVERSHOOT1_PREREG.md, STABFID6B_PREREG.md, STAB_ALIGN_AMENDMENT_2.md, two *_PREREG_DRAFT.md, Audit fixtures."
+  },
+  {
+   "tool": "study.py check",
+   "command": "python3 /home/user/cirisai/cirisstudy/format/study.py check /home/user/cirisholon/.claude/wt-gw-infer/study/forward/kernel.wgsl.step1/records",
+   "ran": true,
+   "result": "59 records: 27 hold, 32 pending, 0 fail (pending reasons file_not_held, record_not_held, no_method_yet). On the whole folder (records/ + cited/): 61 records: 29 hold, 32 pending, 0 fail. kernel.a5.omitted_bound folder: 113 records: 60 hold, 52 pending, 1 fail (steelman.l56.larger_against_smaller: rests_on_something_weaker)."
+  },
+  {
+   "tool": "study.py folder reading",
+   "command": "read study.py load() and check(), lines 66-87 and 192-213",
+   "ran": true,
+   "result": "load() takes Path(folder).rglob('*'): every file under the folder, records/, cited/ and evidence/ alike; every file's sha256 goes into 'held'; every .json is parsed as a record (schema-checked, id unique). check(): a ref with a file digest not among held files gives pending file_not_held; a ref to a record not loaded gives record_not_held; a use whose method is missing gives no_method_yet. So checking the experiment folder (not records/) lets cited/ copies resolve rests_on and evidence/ files resolve digests."
+  },
+  {
+   "tool": "evidence test.mjs",
+   "command": "TMPDIR=/tmp/claude-0/s/198441886345/scratchpad/study-fwd/kernel.gw.infer1/tmp node /home/user/cirisholon/.claude/wt-gw-infer/tools/evidence/test.mjs",
+   "ran": true,
+   "result": "# tests 81 # pass 81 # fail 0 # duration_ms 2098.6"
+  },
+  {
+   "tool": "graph.mjs --help",
+   "command": "node tools/evidence/graph.mjs --help",
+   "ran": true,
+   "result": "views listed: --task, --record, --file, --digest, --theorem, --falls, --orphans, --since, --path (default), --milestone, --against-compare, --milestones, --tree, --goals, --papers/--paper, --stage, --appendix, --owed."
+  },
+  {
+   "tool": "graph.mjs --file",
+   "command": "node tools/evidence/graph.mjs --file engine/kernel/SPEC_GOLDWORM.md --tree W --store .../fields/nature/holon --forward W/study/forward --no-write",
+   "ran": true,
+   "result": "FILE engine/kernel/SPEC_GOLDWORM.md; a2fb6a5bf1d1e64d at engine/kernel/SPEC_GOLDWORM.md: bytes match (in the tree); Named by: 0 (none)"
+  },
+  {
+   "tool": "graph.mjs --record",
+   "command": "node tools/evidence/graph.mjs --record kernel.wgsl.step1.scope (same options, --no-write)",
+   "ran": true,
+   "result": "Rests on 2 (kernel.wgsl.step1.det, .unit); Rested on by 1 (kernel.wgsl.step1.holon_draw_plan); Linked 0; Other grounds: run sha-256:3e4c1186...; Tasks it serves: F8 (limit)"
+  },
+  {
+   "tool": "graph.mjs --orphans",
+   "command": "node tools/evidence/graph.mjs --orphans (same options, --no-write)",
+   "ran": true,
+   "result": "Statements tied to no task (holon 3541, holon-documents 47, forward 1146): 4734; Tasks with no statement: 28 of 123 (B18, B20, B27, C11, C13, C22, C26, C27, C5, C6, C7, D1, D2, D4, E12-E15, E2-E6, E8, F11, G6, G7, G9); Records whose rests_on names a record no store holds: 0 (none)"
+  },
+  {
+   "tool": "git status",
+   "command": "git -C W status --short after every run",
+   "ran": true,
+   "result": "empty: nothing written in the worktree"
+  }
+ ],
+ "gaps": [
+  "KBENCH1_STAKE.md and its amendments carry no misfits: line (and no witness:); the task named 'the misfits line of KBENCH1_STAKE.md', which does not exist. Today's audit REFUSES it; it predates the 2026-12-07 ruling and the misfit dates for most of its contacts.",
+  "Whether the research lead's 2026-12-07 ruling ('forget performance targets') covers KBENCH-1's speed bars is not stated anywhere read; the ruling is applied by name to S1X, L2, WC, LANDSCAPE, TS and GoldWorm, while CLAUDE.md:182 still says 'A kernel tier ships only when it matches the referee and beats it on the staked benchmark'. Whether speed may decide anything in GW-INFER-1 is the research lead's.",
+  "Lane GW stands at step 3 (2026-12-09): step 4 (device H-G), the letter of section 13, GOLDWORM_RESULTS.md (cited as evidence in section 15) and standard/registry/kernel.goldworm_traced.json are not in the worktree; FIT32 and the gw-fit pin are 'pending, digest to come'. Whether that is still the standing on other branches was not checked.",
+  "The kernel computes the traced GoldWorm, not dense v6; which 'different sets of weights' the research lead means (synthetic traced cores S16/S32/S64/S32P, a fitted traced core FIT32 from GEN-1, or dense v6 run by other engines only) is open. A fitted traced core needs GEN-1's fit, which reads the sealed text region in RATCHET; none is in RATCHET's file list.",
+  "Whether the stake should be named *_STAKE.md (PROCESS, runs.mjs, predictions.mjs) or *_PREREG.md (the only names CI's audit glob and prereg_audit's results check see), and whether it goes in engine/kernel or conformance/omega.",
+  "Which Study field: Models (RATCHET's, 'what happens inside a language model') or kept as Nature/Holon; and whether a GANTT row or campaign should be added for the lane before records are tied.",
+  "The 'other in-browser option' repository named by the research lead was not identified in this part.",
+  "audit_requires note: prereg_audit's keyword 'inside T' (M-COND-PROBE) fires on the ordinary phrase 'inside the'; its gate-row regex fires on any bold bullet starting R/S/B/G. A stake text must avoid or cite; whether to report these as audit defects is the lead's.",
+  "RATCHET's PATH1_RESULTS.md and the ratchet kindscope MISFITS' sources were not read beyond the lines quoted; all marked unreviewed."
+ ],
+ "seen": [
+  "KBENCH1 run 2 (2026-12-04, kernel fb9b25a2, scene 1, headless Chrome, three windows): kernel/Rust mean frame 0.257, 0.254, 0.264 (bar at most 0.5), branch Clears -- engine/kernel/KBENCH1_RUN2.md:53-63",
+  "KBENCH1 run 1 (2026-12-04, kernel 49c85c45, load near 20): KG3 RED on all three windows (Rust 19.3/6.5/27.6 %, kernel 11.4/12.9/11.0 %), no branch taken; kernel/Rust mean 1.01, 1.12, 0.87 -- engine/kernel/KBENCH1_RUN1.md:10-26",
+  "Lane GW step 2 speed, decides nothing: S32 on T2, one thread, R-N 0.285 s for 256 bytes (1.11 ms per byte), R-W 437 ms (1.71 ms per byte, node v20); the printed line had taken S32/T1's 0.288 s under the S32/T2 label -- engine/kernel/gate_gw/STEP2_RECORD.md:45-48",
+  "Lane GW step 3 speed, decides nothing: S32 on T2, one thread, node v20: H-W 2.64 ms per byte, H-S 2.68 ms per byte -- engine/kernel/gate_gw/STEP3_RECORD.md:47-49",
+  "Lane GW step 2 equality: GW3 on R-N, R-W, H-R EXACT, 16 of 16 gw-logits pins equal by sha256 (3,817,472 logits); RATCHET wasm_vs_native bit_differences 0 on 20 of 20 runs; RATCHET's posted S32/T2 digest be3b9838...3c41 equal -- engine/kernel/GOLDWORM_LANE_LOG.md (2026-12-09 step 2 entry) and gate_gw/RATCHET_NATIVE_S32_T2.md:7",
+  "Lane GW step 3 (65953260): GW1 EXACT on H-W and H-S (61 rows each, 0 red); GW3 on H-W, H-S 16 of 16 pins equal; GW5 34 of 34 refuse rows; plants GWP1, GWP2, GWP3, GWP3b, GWP4, GWP7a, GWP7b, GWP9, GWP12 caught -- engine/kernel/GOLDWORM_LANE_LOG.md tail; regime: synthetic cores S32/S16/S64/S32P, sequences T1-T4, rustc 1.95.0, node v20",
+  "SPEC_GOLDWORM's planned HSL evidence line 'GW: 10 gates EXACT; 17 of 17 plants caught; letter (a)' is a template printed line for step 6, not a recorded result (GOLDWORM_RESULTS.md not in the tree) -- engine/kernel/SPEC_GOLDWORM.md:858",
+  "L2 tier speed, single thread on L2G2(b)'s points: instrument 172 us, literal port 305 us, build 190 us, with V8 wasm inlining 140 us -- engine/kernel/L2_LESSONS.md:41-44",
+  "S1X XG5 under thermal flag: 5.30 (device 1.067e8 vs instrument 2.014e7 beats/s, 16 threads); one wasm thread vs one instrument thread 0.99 -- engine/kernel/SPEC_S1X_AMEND1.md:34-43",
+  "RATCHET PATH-1 on GoldWorm v6, processor only: oracle path width median 0.2 (bar 0.25), random 1.0; predicted path reads 0.81 of full bytes (bar 0.6); 'It does not pay on GoldWorm' -- quoted in engine/kernel/SPEC_GOLDWORM.md:624-633 (RATCHET's PATH1_RESULTS.md, not read here)",
+  "KS-PRICE-NOT-COST on GoldWorm (PARALLAX-H): removing the probe at mlp0 costs +0.0001 nats; removing the writing direction +0.006 to +0.058 nats; price-cost rank correlation 0.14-0.61 per layer -- ratchet experiments/kindscope/MISFITS.md:30 and LESSONS.md:154-170",
+  "KS-PARTIAL-WORSE-THAN-COLLAPSE on GoldWorm: collapsing the stream after attn2 to its mean +2.99 nats vs keeping 8 directions +3.02 / +3.37 -- ratchet experiments/kindscope/MISFITS.md:31",
+  "M-DEVICE-CLASS: GPU vs CPU agree to 3.033e-15 relative, differ bitwise on 188,363 of 207,025 entries (91.0%) -- conformance/gravity/MISFITS.md:45",
+  "Synthetic core sizes (floats): S32 1,209,216; S16 1,098,624; S64 1,430,400; S32P 1,158,912; FIT32 pending -- engine/kernel/SPEC_GOLDWORM.md:451-457",
+  "prereg_audit.py here: SPEC_GOLDWORM.md, GOLDWORM_RULING1.md, DE_NU1_STAKE.md, A9A_LOCAL_STATE_STAKE_2.md, TRACE_FRAME1_STAKE.md ADMITTED; KBENCH1_STAKE.md REFUSED (9 reasons) -- run 2026-12-21 in this stage",
+  "TRACE-FRAME-1 is a DRAFT (revision 2, 2026-12-09), not frozen, 'Nothing in this file has been written, built or run'; its quantities are counted by the kernel, never timed -- conformance/omega/TRACE_FRAME1_STAKE.md:3-6, 21-22"
+ ],
+ "speed_rulings": [
+  "The research lead's ruling, 2026-12-07: 'all holds lifted, forget performance targets' -- engine/kernel/SPEC_S1X_AMEND1.md:22; applied there: 'XG5, its saturation read and its plant XP21 are run when the machine allows and reported as they read. They decide no letter.' (:28-29).",
+  "Same day, in L2: '(2) \"Forget performance targets those were arbitrary.\"' -- engine/kernel/SPEC_L2_AMEND2.md:10; '(b) Speed. ... By ruling (2), the speed gates and LP13 no longer decide whether a campaign runs. They are run when the machine is quiet and reported as they read' -- :32-34.",
+  "SPEC_WC: 'WCG8 speed, reported. ... By the research lead's ruling of 2026-12-07 (\"Forget performance targets\"), this is reported and decides nothing.' -- engine/kernel/SPEC_WC.md:250-252; 'WCG8 is reported in every outcome.' -- :278.",
+  "SPEC_LANDSCAPE: 'The speed gates were lifted on 2026-12-07 (\"All holds lifted, forget performance targets\"): there is no staked benchmark for this tier to beat, and none is staked here.' -- engine/kernel/SPEC_LANDSCAPE.md:43-44.",
+  "TS_RESULTS: 'Under the research lead's ruling of 2026-12-07 (\"forget performance targets\"; SPEC_WC.md line 251 on main), a speed line is reported and decides nothing.' -- engine/kernel/TS_RESULTS.md:70-71.",
+  "SPEC_GOLDWORM: 'Speed is reported for every producer (ns per byte, S32 on T2, warm, one thread) and decides nothing (the ruling of 2026-12-07; SPEC_S1X amendment 1).' -- engine/kernel/SPEC_GOLDWORM.md:574-575; not_claimed 'Any claim about speed.' -- :878; 'Whether the traced object stands in for GoldWorm's MLPs (bits per byte, distinct reads, time per byte) is ABG-1's question, RATCHET's.' -- :874; 'Nothing here says the traced object is as good as GoldWorm, reads fewer weights, or runs faster.' -- :899. Lane records head their timings 'Speed (decides nothing)' -- gate_gw/STEP2_RECORD.md:45, STEP3_RECORD.md:47.",
+  "KBENCH-1 (frozen 2026-12-04, before the ruling): 'Work on better resolution for a tier ... does not start until the kernel has cleared the bar below on that tier.' -- engine/kernel/KBENCH1_STAKE.md:8-9; bars B1-B5 :44-50; 'The factor of two in B1 and B3 is this stake's working reading of \"significantly\"; it is not a derived number.' -- :52-53; KG3 quiet machine 'M3 medians of the two runs agree to 10 % ... Otherwise the run is repeated on a quieter machine.' -- :39-40; run 1 'KG3 is red on every window, so by the stake no branch is taken' -- KBENCH1_RUN1.md:16.",
+  "CLAUDE.md tier rule: 'A kernel tier ships only when it matches the referee and beats it on the staked benchmark.' -- CLAUDE.md:182; 'Instrument. On the kernel: every campaign names its kernel tier, hand-written WebAssembly, native on the GPU and bit for bit with the referee. Rust is the referee, not the instrument.' -- CLAUDE.md:172; 'a constant is a price in a regime. State the regime with every number.' -- CLAUDE.md:178.",
+  "TRACE-FRAME-1 (draft on lane GW): costs 'counted by the kernel, never timed' -- conformance/omega/TRACE_FRAME1_STAKE.md:21-22.",
+  "L2_LESSONS: the speed figures were 'Measured single thread on L2G2(b)'s points before L2G5 was read ... L2G5 reads the staked ratio' -- engine/kernel/L2_LESSONS.md:41-44 (L2G5 later made non-deciding by SPEC_L2_AMEND2)."
+ ]
+}

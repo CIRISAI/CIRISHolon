@@ -1,0 +1,389 @@
+{
+ "serves": "It lists every way RATCHET (master 8e3ae80b) runs GoldWorm, every set of weights it names and whether the Holon kernel's gw_core can load each, and what RATCHET's frozen ABG-1 already reserves, so that GW-INFER-1 can compare the kernel's hosted inference against other engines without taking a staked read or a sealed text.",
+ "answer": "Runs in a browser today: one engine only, RATCHET's kindscope-engine (experiments/kindscope/wasm/src/lib.rs, built with RUSTFLAGS -C target-feature=+simd128 by build_site.py:64-67) served as docs/kindscope/workbench/engine.wasm (77,911 bytes, sha256 84e8f955...b34d) with engine.js and app.js, on ONE set of weights: dense GoldWorm v6 (docs/kindscope/workbench/model.safetensors, 11,231,288 bytes, sha256 31729a9d...3521, the same bytes as experiments/kindscope/vendor/goldworm-v6/model.safetensors); app.js:388-393 fetches both and checks the model's sha256 against hsl.json. Its page check is tests/check_page.py (Playwright Chromium, software GL). No browser timing is recorded; its only timings are in Node (README.md:46 '135 ms for a 256-byte forward pass'; parity_result.txt:12 'forward 256 bytes 124 ms'). RATCHET's trace engine (experiments/trace_engine, the source the Holon lane vendors) builds to WebAssembly with no imports, but it has only been run in Node (tests/wasm_vs_native.mjs), never in a page: HOLD.md:14 'kindscope page engine swap | not started; asked of Eric whether to wait for ABG-1'. It takes only a traced core; the only cores that exist are the synthetic S16/S32/S64/S32P (fitted to nothing). Every fitted object (live_q, static_q, traced_q, router) and FIT32 does not exist yet: GEN-1's staked fit has not run (HOLD.md:9-10), and no results file for GEN-1 or ABG-1 is in RATCHET's file list. What ABG-1 (PREREG_ABG1.md, frozen 2026-12-08, sha256 6eaa27a4...ebcc, amendment 1) already stakes on the dense-vs-traced comparison: on 200 sequences of 256 bytes from TinyStories-train bytes 88,000,000-89,999,999 (never read), with one Rust decoder (phone_engine gw.rs) whose arms differ only in the MLP: Q1 some object/traced/router arm within 0.05 bits per byte of dense at <= 0.6 of its distinct entries read; Q2 'some traced arm is within 0.10 bits per byte of dense while reading at most 0.4 of its distinct entries'; S1 the fastest Q1 arm cold <= 0.8 of dense's cold time per byte; S2 'traced_32 is no slower than dense cold'; L live beats static at equal bytes for 2 of 3 sizes; W the trace engine's native build matches the NumPy reference for traced_32 within 1e-3; gate G4 the trace engine's WebAssembly and native builds bit-identical on the first 4,096 bytes of the scoring text (traced_32) (PREREG_ABG1.md:50-70). So GW-INFER-1 must not, before ABG-1 is scored: read bytes 86M-90M (GEN-1's and ABG-1's scoring texts) or 84M-86M (PATH-2's, frozen, rerun owed); fit GEN-1's objects with the staked recipe (--fitwin 200 --steps 3000 --save) or publish a FIT32 digest (RATCHET names it, SPEC_GOLDWORM.md:461); measure bits per byte of any traced/live/static object against dense, or time traced_32 against dense cold or warm per byte on GoldWorm, in a way that answers Q1, Q2, S1, S2, L or W. What remains open to it without taking that read: engine-against-engine comparisons on the same weights (dense v6 in kindscope-engine in a browser, in Node and native; synthetic S-cores in the Holon kernel, RATCHET's trace engine native and in Node), on texts no stake reserves, and checks of agreement and determinism. The kernel's gw_core cannot load dense v6 at all (its layout has no fc/proj: experiments/trace_engine/src/lib.rs:22-31), so any comparison of 'the kernel' against 'dense GoldWorm' in another engine is a comparison of a traced object against dense, which is ABG-1's question.",
+ "options": [
+  {
+   "name": "kindscope-engine, WebAssembly in a browser (the Kindscope page)",
+   "engine": "kindscope-engine (experiments/kindscope/wasm/src/lib.rs, 925 lines, f32, no dependency, forward + 13 writes + interventions + reverse pass); page side docs/kindscope/workbench/engine.js (createEngine, ks_* exports) and app.js",
+   "weights_form": "dense GoldWorm v6 safetensors F32 (all 51 tensors read by name, head.weight included), copied into the module's memory per tensor (engine.js:27-40)",
+   "where": "RATCHET 8e3ae80b35cd036cf9808e4339863af2457f97e8: docs/kindscope/workbench/{engine.wasm,engine.js,app.js,model.safetensors}, docs/kindscope/index.html:219 loads workbench/app.js",
+   "in_browser": true,
+   "runs_in": "WebAssembly in a browser (wasm32-unknown-unknown, built with +simd128, build_site.py:64)",
+   "how_to_run": "serve docs/ over HTTP and open /kindscope/; headless check: python3 experiments/kindscope/wasm/tests/check_page.py (README.md:38); rebuild: python3 build_site.py (README.md:34, needs wasm32-unknown-unknown target)",
+   "needs": "a browser (here: Playwright 1.63.0 Chromium under /opt/pw-browsers); engine.wasm and model.safetensors are committed in this checkout; rebuilding needs the wasm32-unknown-unknown target, which this machine's rustc 1.97.0 lacks",
+   "on_record": "page check 'ok' (model starts and its hash is checked, presets, trace, cell actions, weight change, 21 stakes, fold pictures, closed block set) (experiments/kindscope/wasm/README.md:26); no speed or quality measured in a browser"
+  },
+  {
+   "name": "kindscope-engine, WebAssembly in Node",
+   "engine": "kindscope-engine, same engine.wasm, via docs/kindscope/workbench/engine.js",
+   "weights_form": "dense GoldWorm v6 safetensors F32",
+   "where": "RATCHET 8e3ae80b: experiments/kindscope/wasm/tests/parity.mjs, tests/ref.py",
+   "in_browser": false,
+   "runs_in": "WebAssembly in Node",
+   "how_to_run": "python3 tests/ref.py ../vendor/goldworm-v6/model.safetensors /tmp/ref.json; node tests/parity.mjs ../../../docs/kindscope/workbench/engine.wasm ../vendor/goldworm-v6/model.safetensors /tmp/ref.json (README.md:35-36)",
+   "needs": "node (v22.23.5 here); tests/ref.py needs safetensors.numpy (not installed here) and numpy",
+   "on_record": "10 cases against an independent NumPy float64 forward: logits within 1.5e-5, writes within 3.5e-6, gradients within 0.4% (parity_result.txt:11; README.md:24-25); 'forward 256 bytes 124 ms, backward 204 ms; forward 64 bytes 27 ms' (parity_result.txt:12, node, RATCHET's machine); README.md:46 '135 ms for a 256-byte forward pass, 229 ms for the reverse pass' (node, read once)"
+  },
+  {
+   "name": "kindscope-engine, native (cdylib via Python ctypes, and examples/cal.rs)",
+   "engine": "kindscope-engine native build",
+   "weights_form": "dense GoldWorm v6 safetensors F32",
+   "where": "RATCHET 8e3ae80b: experiments/kindscope/wasm/{native.py,examples/cal.rs,tests/gate_read.py}",
+   "in_browser": false,
+   "runs_in": "native x86-64 (shared library called from Python by ctypes; cal example multi-threaded)",
+   "how_to_run": "cargo build --release (then native.Engine() loads target/release/libkindscope_engine.so, native.py:13,31-33); cargo run --release --example cal -- ../vendor/goldworm-v6/model.safetensors <TinyStories-valid.txt> 12 (README.md:37)",
+   "needs": "cargo (here 1.97.0 native target only, fine); the cal example needs TinyStories-valid.txt (19,447,282 bytes, sha256 94e43181...b38b4), not in the repository (README.md:28-29)",
+   "on_record": "published score reproduced: bpb 1.007349096130 against target 1.007349040026, abs diff 5.61e-8, 129,429 positions, 12 threads, wall 110.9 s (cal_result.json:1; README.md:23); gate_read.py 8 gates on the read and replay (README.md:15)"
+  },
+  {
+   "name": "trace_engine, native (the trace binary)",
+   "engine": "trace_engine (experiments/trace_engine/src/lib.rs, 194 lines, sha256 ce888a5e...8eb0 = ABG1_AMENDMENT_1.md:7 digest): scalar f32, no SIMD, no FMA, index-order sums, own exp_/tanh_/gelu; MLPs traced from atom pools",
+   "weights_form": "traced object as one flat little-endian f32 core in layout(q, atoms) order (lib.rs:22-31): wte, wpe, lnf, then per block ln1, qkv, proj, ln2, ut, s, s2, v, az, ay; wte doubles as output table (lib.rs:170)",
+   "where": "RATCHET 8e3ae80b: experiments/trace_engine/{src/lib.rs,src/bin/trace.rs,Cargo.toml}; vendored in Holon at engine/vendor/trace_engine (binding d60123e7)",
+   "in_browser": false,
+   "runs_in": "native",
+   "how_to_run": "trace <core.f32> <q> <atoms> <text> <nbytes> <out.f32> (src/bin/trace.rs:1); e.g. Holon's record: 'trace S32 32 192 T2 256 out' (engine/kernel/gate_gw/RATCHET_NATIVE_S32_T2.md:7); ABG-1 line W via python3 kindscope/trace_check.py <trace binary> <core.f32> <q> <atoms> <ref.safetensors> <name> <out.json> (trace_check.py:4)",
+   "needs": "cargo (native target present here); a core file: synthetic S-cores generated by tests/gw_s32_from_spec.py (numpy) or Holon's gwcore.rs; fitted cores only after GEN-1's staked fit and abg_export.py --core (not yet run)",
+   "on_record": "smoke core: 'the trace engine matched NumPy within 1.7e-5' (PREREG_ABG1.md:83, smoke, exploration); S32/T2 native logits sha256 be3b9838...3c41 (HOLD.md:13; RATCHET_NATIVE_S32_T2.md:7); Holon record: 'R-N 256 bytes in 0.285 s (1.11 ms per byte)' S32 on T2, one thread (engine/kernel/gate_gw/STEP2_RECORD.md:47, Holon machine, not RATCHET's)"
+  },
+  {
+   "name": "trace_engine, WebAssembly in Node",
+   "engine": "trace_engine cdylib built for wasm32 (exports core_buf, init, reset, step; lib.rs:175-194)",
+   "weights_form": "same flat f32 traced core, written into memory returned by core_buf",
+   "where": "RATCHET 8e3ae80b: experiments/trace_engine/tests/wasm_vs_native.mjs",
+   "in_browser": false,
+   "runs_in": "WebAssembly in Node (no page loads it: HOLD.md:14)",
+   "how_to_run": "node tests/wasm_vs_native.mjs <engine.wasm> <core.f32> <q> <atoms> <text> <nbytes> <native_out.f32> (wasm_vs_native.mjs:1); the wasm build command is not written in RATCHET's files",
+   "needs": "node; the wasm32-unknown-unknown target to build (absent here; engine/rust-toolchain.toml pins 1.95.0 with wasm32 targets); a core",
+   "on_record": "smoke core: 'its two builds agreed on 65,536 logits bit for bit' (PREREG_ABG1.md:83-84); after amendment 1, 'all 65,536 logits, 0 bit differences' (ABG1_AMENDMENT_1.md:8-9); Holon record: R-W 437 ms for 256 bytes, 1.71 ms per byte, node v20, S32/T2 (engine/kernel/gate_gw/STEP2_RECORD.md:47)"
+  },
+  {
+   "name": "phone_engine GoldWorm decoder, arm Dense",
+   "engine": "phone_engine gw.rs (272 lines, sha256 46e967b2...32f3, frozen by PREREG_ABG1.sha256), runner src/bin/abg.rs; 8-lane chunked dot (gw.rs:27-41), std tanh/exp, KV cache, counts matrix entries read",
+   "weights_form": "dense GoldWorm v6 safetensors (Gw::load reads blocks.*, wte, wpe, ln_f; output = wte, gw.rs:122-139,219)",
+   "where": "RATCHET 8e3ae80b: experiments/phone_engine/src/{gw.rs,bin/abg.rs}",
+   "in_browser": false,
+   "runs_in": "native x86-64",
+   "how_to_run": "abg <goldworm.safetensors> <objects.safetensors> <text> <out.json> [--seqs N] [--cold N] [--ref ref.safetensors] (abg.rs:4); abg loads all arms, so it needs an objects file to run even the Dense arm (abg.rs:13,17-28)",
+   "needs": "cargo + serde_json crate (Cargo.toml:9, from crates.io); an objects.safetensors from abg_export.py (does not exist yet); a text",
+   "on_record": "ABG-1 smoke only: dense read 1.08 bits per byte on the validation file with under-fitted objects; time ratios given relative to dense (PREREG_ABG1.md:80-84); no ABG-1 result"
+  },
+  {
+   "name": "phone_engine GoldWorm decoder, arm Obj live_q / static_q (q = 16, 32, 64; static q' = 19, 38, 77) and plant",
+   "engine": "phone_engine gw.rs obj_mlp (gw.rs:223-247)",
+   "weights_form": "dense attention/embeddings/norms from v6 plus per block ut, s, s2, v and per-unit codes z, y [768][q] (load_obj gw.rs:249-263); plant = live_32 codes permuted",
+   "where": "RATCHET 8e3ae80b: experiments/phone_engine/src/gw.rs; objects from experiments/kindscope/abg_export.py",
+   "in_browser": false,
+   "runs_in": "native x86-64",
+   "how_to_run": "as Dense (one abg run evaluates every arm, interleaved per sequence)",
+   "needs": "the GEN-1 staked objects (npz) exported by abg_export.py: not existing",
+   "on_record": "smoke objects: 'every object and traced arm matched NumPy within 2.4e-5'; plant 6.66 bits per byte against 1.08; 'every object arm was 0.1-5 bits per byte worse than dense'; 'cold, live_32 took 0.66 of dense's time per byte' (PREREG_ABG1.md:80-84, under-fitted, validation file, exploration)"
+  },
+  {
+   "name": "phone_engine GoldWorm decoder, arm Obj traced_q (q = 16, 32, 64)",
+   "engine": "phone_engine gw.rs obj_mlp with trace_code (gw.rs:88-102,229-237): the same trace rule as trace_engine, but phone_engine's dot and std tanh",
+   "weights_form": "per block ut, s, s2, v and atom pools az, ay [192][q] (objects.safetensors keys traced_q.l.*)",
+   "where": "RATCHET 8e3ae80b: experiments/phone_engine/src/gw.rs",
+   "in_browser": false,
+   "runs_in": "native x86-64",
+   "how_to_run": "as Dense; traced arms load only if traced_q.0.ut is present (abg.rs:21-23)",
+   "needs": "GEN-1 staked objects exported by abg_export.py: not existing",
+   "on_record": "smoke: 'cold ... traced_32 1.17' of dense's time per byte (PREREG_ABG1.md:83); matched NumPy within 2.4e-5 (PREREG_ABG1.md:81)"
+  },
+  {
+   "name": "phone_engine GoldWorm decoder, arms Skip skip_0.6 and skipmean_0.6",
+   "engine": "phone_engine gw.rs Arm::Skip (gw.rs:185-211)",
+   "weights_form": "dense v6 plus PATH-1's router refitted in GEN-1 (skip.l.at [32][193], bm [32][768], pnorm, mu, mpmu)",
+   "where": "RATCHET 8e3ae80b: experiments/phone_engine/src/gw.rs",
+   "in_browser": false,
+   "runs_in": "native x86-64",
+   "how_to_run": "as Dense",
+   "needs": "router and unit means from GEN-1's --save, exported by abg_export.py: not existing",
+   "on_record": "smoke: router arms matched NumPy within 0.25 (PREREG_ABG1.md:81; G2 bar 0.5)"
+  },
+  {
+   "name": "NumPy GoldWorm forward (path1.py / gen1.py / abg_export.py)",
+   "engine": "path1.full and last_pos (NumPy f32), gen1.Obj.fwd, abg_export.run",
+   "weights_form": "dense v6 read from vendor/goldworm-v6/model.safetensors via wasm/native.read_safetensors (pure Python, path1.py:35-43); objects as numpy arrays",
+   "where": "RATCHET 8e3ae80b: experiments/kindscope/{path1.py,gen1.py,abg_export.py}",
+   "in_browser": false,
+   "runs_in": "Python (NumPy)",
+   "how_to_run": "python3 abg_export.py <gen1 objects.npz> <ref_text> <out_objects.safetensors> <out_ref.safetensors> [--windows 6] [--core DIR] (abg_export.py:4) writes the reference logits every Rust arm must reproduce",
+   "needs": "numpy (2.5.3 here); importing native needs no build until Engine() is constructed",
+   "on_record": "PATH-1 gate: forward against the engine 1.4e-5 (PATH1_RESULTS.md:5)"
+  },
+  {
+   "name": "goldworm.py (kindscope torch port)",
+   "engine": "PyTorch port written from the tensor layout",
+   "weights_form": "dense v6 safetensors",
+   "where": "RATCHET 8e3ae80b: experiments/kindscope/vendor/goldworm-v6/goldworm.py",
+   "in_browser": false,
+   "runs_in": "Python (torch, CPU)",
+   "how_to_run": "python goldworm.py check | score FILE | generate \"Once upon a time\" --n 200 --temp 0.8 (vendor README.md:33-35)",
+   "needs": "torch and safetensors (neither installed here)",
+   "on_record": "identical logits to edit1.py's port on a test string, max difference 0.0 (vendor README.md:48-49)"
+  },
+  {
+   "name": "cal1.py (CAL-1 torch port)",
+   "engine": "PyTorch port, tanh and erf GELU",
+   "weights_form": "dense v6 safetensors",
+   "where": "RATCHET 8e3ae80b: experiments/kindscope/cal1.py",
+   "in_browser": false,
+   "runs_in": "Python (torch 2.15.0+cpu at the run)",
+   "how_to_run": "python cal1.py <model.safetensors> <TinyStories-valid.txt> <out.json> [--gelu erf|tanh] (cal1.py:3)",
+   "needs": "torch (absent here), TinyStories-valid.txt (not in repository)",
+   "on_record": "C1 1.007349038 bits per byte, diff 1.7e-9 from 1.007349040 (tanh); erf 1.007342959 (CAL1_RESULTS.md:9)"
+  },
+  {
+   "name": "phone_engine Qwen3.5-0.8B referee lane (CAL-Q1)",
+   "engine": "phone_engine src/lib.rs (405 lines, sha256 6511b0a6...1959): f32 values, index-order sums accumulated in f64, one token at a time (recurrent Gated DeltaNet), bf16 weights kept as stored",
+   "weights_form": "Qwen/Qwen3.5-0.8B model.safetensors (BF16), text model only (lib.rs:177-178 reads model.language_model.*)",
+   "where": "RATCHET 8e3ae80b: experiments/phone_engine/{src/lib.rs,src/bin/cal.rs,PREREG_CALQ1.md,CALQ1_RESULTS.md,reference/}",
+   "in_browser": false,
+   "runs_in": "native x86-64",
+   "how_to_run": "cargo run --release --bin cal -- <weights> <reference_dir> <out.json> [--fault no_rope_k] (PREREG_CALQ1.md:25; cal.rs:2)",
+   "needs": "Qwen weights revision 2fc06364..., sha256 04b1c301...4696 (download from Hugging Face; not in this checkout); the reference directory from CI run 48089694359 (reference/make_reference.py needs torch + transformers 5.27.0); serde_json crate",
+   "on_record": "CAL-Q1 all five lines and both gates hold over 215 positions of six texts: top-1 215/215, largest logit difference 5.9e-5, largest KL 3.7e-11, layer state 1.7e-6, cached decode 2.3e-5; 154 s for both runs on one x86 machine (CALQ1_RESULTS.md:5-24); 'about 0.36 s per token (computed: 154 s for two runs of 215 positions)' (OBJECT_DESIGN.md:324-325)"
+  }
+ ],
+ "weight_sets": [
+  {
+   "name": "GoldWorm v6 dense",
+   "form": "safetensors, 53 F32 tensors, no __metadata__ (wte, wpe, 8 per block x 6, ln_f weight and bias, head; head.weight a byte-identical copy of wte.weight, checked here by comparing the two tensors' bytes), 2,757,504 unique parameters",
+   "where": "/home/user/cirisai/ratchet/experiments/kindscope/vendor/goldworm-v6/model.safetensors and /home/user/cirisai/ratchet/docs/kindscope/workbench/model.safetensors (same sha256)",
+   "available_here": true,
+   "bytes": "11,231,288",
+   "sha256": "31729a9deb9160b045d399e2775c18972ab7ed7465eb8411b05eb801b3753521",
+   "how_obtained": "committed in RATCHET (vendored from Hugging Face Uuuuuuniiiiiii/goldworm-v6 revision 878be4a1..., vendor README.md:11-12); MIT licence (vendor LICENSE)",
+   "loadable_by_kernel": "no: gw_core's layout has no MLP fc/proj; the MLP must be a traced object (trace_engine lib.rs:22-31; SPEC_GOLDWORM.md:540-541 checks q 1..64, atoms 1..192). abg_export.py --core writes only traced_* objects (abg_export.py:58-67)"
+  },
+  {
+   "name": "live_q objects (q = 16, 32, 64), GEN-1",
+   "form": "npz keys live_q.l.{U,Z,Y,V,S,S2} (gen1.py:233-242); exported as safetensors live_q.l.{ut,s,s2,v,z,y} (abg_export.py:45-47)",
+   "where": "written to the path given by gen1.py --save, then abg_export.py's out_objects.safetensors; nowhere yet",
+   "available_here": false,
+   "bytes": "not written",
+   "how_obtained": "python3 gen1.py <FIT = TinyStories-train bytes 0-16,000,000> <score text> <out.json> --fitwin 200 --steps 3000 --save <objects.npz> (PREREG_ABG1.md:30-31; staked GEN-1 still to be preregistered with score slice 86-88M, HOLD.md:9); numpy only, under nice -n 19 OPENBLAS_NUM_THREADS=2; the exploring run (--n 100) ran 10,869 s and was stopped (rc -15) before traced_64 finished, peak 2.42 GB (git show HEAD:experiments/kindscope/gen1_exploring_partial.txt:10-19)",
+   "loadable_by_kernel": "no: per-unit codes z, y are stored, the kernel generates codes from atom pools only"
+  },
+  {
+   "name": "static_q objects (q' = 19, 38, 77 at the bytes of live 16, 32, 64)",
+   "form": "npz static_q.l.{U,Z,Y,V,S=0,S2=0}; exported static_q.l.{ut,s,s2,v,z,y}",
+   "where": "as live_q; nowhere yet",
+   "available_here": false,
+   "bytes": "not written",
+   "how_obtained": "the same gen1.py --save run (gen1.py:24,227-231)",
+   "loadable_by_kernel": "no: per-unit codes"
+  },
+  {
+   "name": "traced_q objects (q = 16, 32, 64; 192 atoms per side per block)",
+   "form": "npz traced_q.l.{U,V,S,S2,Az,Ay}; exported traced_q.l.{ut,s,s2,v,az,ay}; with --core DIR also DIR/traced_q.core.f32, one flat <f4 core in trace_engine::layout() order (abg_export.py:58-67)",
+   "where": "nowhere yet; core files at <DIR>/traced_16.core.f32, traced_32.core.f32, traced_64.core.f32",
+   "available_here": false,
+   "bytes": "core floats: traced_16 1,098,624; traced_32 1,209,216; traced_64 1,430,400 (SPEC_GOLDWORM.md section 9 table, the S16/S32/S64 shapes)",
+   "how_obtained": "gen1.py staked fit with --save, then python3 abg_export.py <objects.npz> <ref_text> <out_objects.safetensors> <out_ref.safetensors> --core <DIR>",
+   "loadable_by_kernel": "yes, after abg_export.py --core (q <= 64, atoms 192 = the kernel's limits)"
+  },
+  {
+   "name": "FIT32",
+   "form": "flat f32 core, q 32, atoms 192 = traced_32.core.f32",
+   "where": "pending; RATCHET names file and sha256 (SPEC_GOLDWORM.md:461; HOLD.md:13 'FIT32 digest after GEN-1's staked fit')",
+   "available_here": false,
+   "bytes": "1,209,216 f32 = 4,836,864 bytes",
+   "how_obtained": "GEN-1's staked fit then abg_export.py --core; not run",
+   "loadable_by_kernel": "yes, after abg_export.py --core; it is the lane's gw-fit pin (SPEC_GOLDWORM.md:480)"
+  },
+  {
+   "name": "plant (live_32 with codes permuted)",
+   "form": "exported plant.l.{ut,s,s2,v,z,y} with z, y rows permuted by perm.l.z / perm.l.y (abg_export.py:42-43)",
+   "where": "nowhere yet",
+   "available_here": false,
+   "how_obtained": "from the GEN-1 npz by abg_export.py",
+   "loadable_by_kernel": "no"
+  },
+  {
+   "name": "router and unit means (skip arms)",
+   "form": "npz router.l [193][768], mu.l [768]; exported skip.l.{at,bm,pnorm,mu,mpmu} (rank-32 SVD of the router, abg_export.py:48-56)",
+   "where": "nowhere yet",
+   "available_here": false,
+   "how_obtained": "gen1.py --save (refits PATH-1's router on 2,000 FIT windows, gen1.py:206-217)",
+   "loadable_by_kernel": "no"
+  },
+  {
+   "name": "ABG-1 smoke objects (and the 'smoke core')",
+   "form": "GEN-1 objects fitted 200 steps on 20 FIT windows; one traced_32 smoke core",
+   "where": "not in RATCHET's file list; not in git",
+   "available_here": false,
+   "how_obtained": "exploration before the freeze (PREREG_ABG1.md:80-84; ABG1_AMENDMENT_1.md:7-8); the exact command and text are not recorded beyond 'on the validation file'",
+   "loadable_by_kernel": "the traced smoke core would be (q 32, atoms 192), but its bytes are not available"
+  },
+  {
+   "name": "S32, S16, S64, S32P synthetic cores",
+   "form": "flat f32 cores, values drawn by SplitMix from SEED 0x474F4C44574F524D, scaled per tensor kind (trace_engine/tests/gw_s32_from_spec.py:57-69)",
+   "where": "generated, not committed: python3 experiments/trace_engine/tests/gw_s32_from_spec.py <q> <atoms> <out> (RATCHET) or Holon's gwcore.rs",
+   "available_here": false,
+   "bytes": "S32 1,209,216 f32; S16 1,098,624; S64 1,430,400; S32P (atoms 61) 1,158,912 (SPEC_GOLDWORM.md section 9)",
+   "sha256": "S32 3068d47c9243e4250246270486f2707410cb6752ab4a8868443915012ad8a755 (RATCHET_NATIVE_S32_T2.md:5); S16 cded2338...643c, S64 58874f3a...75e9, S32P f7074912...b144 (STEP2_RECORD.md:27-28)",
+   "how_obtained": "numpy only, seconds; 'The synthetic cores are fitted to nothing' (SPEC_GOLDWORM.md section 9)",
+   "loadable_by_kernel": "yes, directly (q 16..64, atoms 61..192)"
+  },
+  {
+   "name": "Qwen3.5-0.8B",
+   "form": "safetensors BF16, revision 2fc06364715b967f1860aea9cf38778875588b17",
+   "where": "Hugging Face Qwen/Qwen3.5-0.8B; not in this checkout",
+   "available_here": false,
+   "sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+   "how_obtained": "download (PREREG_CALQ1.md:14-16)",
+   "loadable_by_kernel": "no (another architecture; OBJECT_DESIGN.md:156-160)"
+  },
+  {
+   "name": "GoldWorm v6 harnesses (27 fine-tunes)",
+   "form": "Hugging Face repo Uuuuuuniiiiiii/goldworm-v6-harnesses, ~400-step fine-tunes of v6",
+   "where": "not vendored (vendor README.md:58)",
+   "available_here": false,
+   "how_obtained": "download; MIT base, some data GFDL 1.2 (GOAL.md:39-43)",
+   "loadable_by_kernel": "no (dense)"
+  },
+  {
+   "name": "Gemma-4-E2B-it",
+   "form": "safetensors, revision 4adf1574...",
+   "where": "not in checkout",
+   "available_here": false,
+   "sha256": "2db5482b20d746879bb3ef79b5203e9075a2e2b98f54ec7c2f281c1477ddc550",
+   "how_obtained": "download; CAL-G ran it on an RTX 4090 Laptop GPU (PREREG_CALG.md:22-26)",
+   "loadable_by_kernel": "no"
+  }
+ ],
+ "sealed": [
+  "TinyStories-train.txt bytes 88,000,000-89,999,999 (revision f54c09fd...), sha256 71ad38b5c51d7b7190d4cb72cfe95aa1da35d2a0f257584d52e1a2cb4b8f7826: ABG-1 SCORE, 'never read' (PREREG_ABG1.md:88-89)",
+  "TinyStories-train.txt bytes 86,000,000-87,999,999, sha256 5dde56cc...b500: GEN-1's scoring slice, named by frozen ABG-1 (PREREG_ABG1.md:89-90; HOLD.md:9); GEN-1 itself is not yet preregistered",
+  "TinyStories-train.txt bytes 84,000,000-85,999,999, sha256 32748999a60be84784e43ca20273a5171913daf52c725aa51049985a4b5f75e4: PATH-2 SCORE, frozen (PREREG_PATH2.md:39-41); its staked run stopped at 30 of 120 windows, nothing scored, rerun owed unchanged (PATH2_AMENDMENT_1.md:3-9; HOLD.md:8)",
+  "ABG-1's reads themselves: the 200 sequences at seeded offsets (abg.rs seed 20261212, abg.rs:56-58) and G4's first 4,096 bytes of the scoring text, all inside bytes 88-90M",
+  "GEN-1's staked fit outputs (objects.npz, FIT32 and its digest) and ABG-1's outputs: not yet produced; FIT32's digest is RATCHET's to name (SPEC_GOLDWORM.md:461)"
+ ],
+ "prior": [
+  {
+   "ref": "ratchet 8e3ae80b experiments/kindscope/CAL1_RESULTS.md:9-16",
+   "says": "'PASS. The port written from the tensor layout is the published model: with tanh GELU it reproduces the authors' number to nine digits' (1.007349038 vs 1.007349040)",
+   "role": "premise",
+   "standing": "measured; PREREG_CAL1.md frozen at RATCHET 87d8e38 before any run (CAL1_RESULTS.md:3); torch 2.15.0+cpu"
+  },
+  {
+   "ref": "ratchet 8e3ae80b experiments/kindscope/wasm/cal_result.json:1 and wasm/README.md:23",
+   "says": "kindscope-engine reproduces the published score: 1.007349096130 against 1.007349040026, difference 5.6e-8, 129,429 positions",
+   "role": "premise",
+   "standing": "measured, an engine check, not a preregistered stake; RATCHET's machine, 12 threads"
+  },
+  {
+   "ref": "ratchet 8e3ae80b experiments/kindscope/wasm/parity_result.txt:11-12",
+   "says": "WASM engine against NumPy float64: 0 failing of 10, worst logit 1.5e-5; forward 256 bytes 124 ms in node",
+   "role": "background",
+   "standing": "measured, unstaked engine check; one timing, one machine"
+  },
+  {
+   "ref": "ratchet 8e3ae80b experiments/kindscope/PATH1_RESULTS.md:3-25",
+   "says": "'Four of seven held'; oracle MLP path median width 0.2, predicted 0.3, A1 bytes read 0.81 of full (bar 0.6) fails; 'It does not pay on GoldWorm'",
+   "role": "background",
+   "standing": "measured, preregistered (frozen at ffe486c5), scored 2026-12-08 on train bytes 82-84M"
+  },
+  {
+   "ref": "ratchet 8e3ae80b experiments/phone_engine/CALQ1_RESULTS.md:7-24",
+   "says": "'All five lines hold and both gates hold. The lane is calibrated on these six texts (215 positions)'; 'What this does not show: long contexts..., Qwen's published benchmark scores... or any speed'",
+   "role": "background",
+   "standing": "measured, preregistered (PREREG_CALQ1.md frozen at 695dd352)"
+  },
+  {
+   "ref": "ratchet 8e3ae80b experiments/kindscope/CALG_RESULTS.md:10-21",
+   "says": "CAL-G PASS on Gemma-4-E2B-it (float32, GPU): frame closure 1.4e-7, logits rebuilt 2.7e-4",
+   "role": "background",
+   "standing": "measured, preregistered; a different model and device class, not a GoldWorm engine"
+  },
+  {
+   "ref": "ratchet 8e3ae80b experiments/kindscope/PREREG_ABG1.md:78-84",
+   "says": "smoke looks: objects and traced arms matched NumPy within 2.4e-5, router arms 0.25; plant 6.66 vs 1.08 bits per byte; object arms 0.1-5 bits per byte worse than dense; cold live_32 0.66, traced_32 1.17 of dense's time per byte; trace engine matched NumPy within 1.7e-5, builds agreed on 65,536 logits bit for bit",
+   "role": "limit",
+   "standing": "exploration on under-fitted smoke objects (200 steps, 20 windows), validation file; recorded before the freeze; not a result"
+  },
+  {
+   "ref": "ratchet 8e3ae80b experiments/kindscope/PREREG_ABG1.md:1-96 with ABG1_AMENDMENT_1.md:1-14",
+   "says": "frozen A/B of dense against live/static/traced objects and router arms, quality, distinct reads and cold/warm time per byte; lines Q1 Q2 S1 S2 L W with odds 0.25 0.10 0.45 0.30 0.35 0.95",
+   "role": "limit",
+   "standing": "frozen 2026-12-08, digests in PREREG_ABG1.sha256 all equal at HEAD (checked here with sha256sum; lib.rs equals amendment's ce888a5e); NOT scored: no ABG-1 results file in RATCHET's file list; waits for GEN-1 (HOLD.md:10)"
+  },
+  {
+   "ref": "ratchet 8e3ae80b HOLD.md:9 and git show HEAD:experiments/kindscope/gen1_exploring_partial.txt:11-19",
+   "says": "GEN-1 'not preregistered; exploring run ... stopped after about 3 h mid-fit ... (exploration, not a result)'; per-block fit relative errors for live/static/traced 16, 32 and live/static 64",
+   "role": "limit",
+   "standing": "exploration on already-read text; not a result; GEN-1 not scored; no PREREG_GEN1.md exists"
+  },
+  {
+   "ref": "ratchet 8e3ae80b experiments/kindscope/HOLD.md:1-14",
+   "says": "'hold here on any goldworm/object work ... let's hold for market 4'; trace engine at d60123e7 WebAssembly bit-identical to native; kindscope page engine swap not started",
+   "role": "limit",
+   "standing": "the research lead's hold of 2026-12-08 on RATCHET object work; RATCHET head is now a Market 4 commit"
+  },
+  {
+   "ref": "ratchet 8e3ae80b experiments/kindscope/OBJECT_DESIGN.md:153-167",
+   "says": "'Can it host the object? At GoldWorm scale, yes, as a referee lane... At Qwen scale, no'; 'What transfers is the method'",
+   "role": "background",
+   "standing": "design study, 'Nothing in it is new measurement' (OBJECT_DESIGN.md:3); the Qwen limits are a wager (line 160)"
+  },
+  {
+   "ref": "ratchet 8e3ae80b experiments/kindscope/vendor/goldworm-v6/upstream/eval_results.json:105 and upstream/README.md:42,91",
+   "says": "full_bpc 1.007349040026128 on 129,429 outer-val positions of TinyStories-valid; 'All numbers are self-reported'",
+   "role": "premise",
+   "standing": "self-reported upstream, reproduced by CAL-1 and the kindscope engine; note train_core is TinyStories-valid bytes 0-17,502,553 (eval_results.json:12-15)"
+  }
+ ],
+ "seen": [
+  "GoldWorm v6 published full bpc 1.007349040026128, 129,429 positions, two passes 129.35 s and 135.66 s, threads 4, upstream machine (upstream/eval_results.json:105-127,49)",
+  "upstream inner-val selection bpc 1.0511870494423836 (eval_results.json:67); unigram 4.437245907592765, bigram 3.3168704976747163 bpc (eval_results.json:51-52)",
+  "upstream plumbing self-check: exact-context bpc 1.0002055, windowed 1.0342079 over 512 compared positions (eval_results.json:147-154)",
+  "upstream card: GPT-2 124M BYTE_BPC 1.142985 on the same windowed metric, and 1.1203 on a 256 KB slice, self-reported, not reproduced (upstream/README.md:85)",
+  "GoldWorm 2,757,504 unique parameters; safetensors tensors sum 2,806,656 (upstream/README.md:51); file 11,231,288 bytes (vendor README.md:21)",
+  "GoldWorm on ciris-website stories 3.70 bits per byte against 0.93 on its own kind (vendor README.md:56-57; regime not stated)",
+  "CAL-1: 1.007349038 bpb tanh GELU (diff 1.7e-9), erf 1.007342959 (diff 6.1e-6); C4 2.3e-5 (CAL1_RESULTS.md:9-12; torch 2.15.0+cpu)",
+  "kindscope-engine native: bpb 1.007349096130, abs diff 5.61e-8, 129,429 positions, 12 threads, wall 110.9 s (wasm/cal_result.json:1)",
+  "kindscope-engine WASM vs NumPy float64: worst logit 1.506e-5, write 3.48e-6, objective 6.14e-6, grad(write) 3.81e-3, grad(weight) 2.34e-4, 10 cases, 1516 ms (wasm/parity_result.txt:1-11, node)",
+  "kindscope-engine WASM in node: forward 256 bytes 124 ms, backward 204 ms, forward 64 bytes 27 ms (wasm/parity_result.txt:12); README says 135 ms forward, 229 ms reverse, read once (wasm/README.md:46)",
+  "kindscope engine.wasm 77,911 bytes, sha256 84e8f955...b34d ('78 KB', wasm/README.md:4; docs/kindscope/index.html:194)",
+  "ABG-1 smoke (under-fitted, validation file): object/traced arms vs NumPy within 2.4e-5, router arms within 0.25; plant 6.66 bpb vs dense 1.08; object arms 0.1-5 bpb worse than dense; cold live_32 0.66 and traced_32 1.17 of dense time per byte; trace engine vs NumPy 1.7e-5; 65,536 logits bit-identical wasm vs native (PREREG_ABG1.md:80-84)",
+  "ABG-1: dense distinct entries read per byte 2.70 M (PREREG_ABG1.md:43); by abg_report.py's formula (abg_report.py:10-19), computed here as arithmetic, not measured: distinct-read share of dense for traced_16 0.386, traced_32 0.427, traced_64 0.509 (so only traced_16 is under Q2's 0.4 bar)",
+  "ABG-1 odds Q1 0.25, Q2 0.10, S1 0.45, S2 0.30, L 0.35, W 0.95 (PREREG_ABG1.md:74-76)",
+  "ABG1 amendment: smoke core native logits over 256 bytes byte-identical before and after; wasm vs native 65,536 logits, 0 bit differences (ABG1_AMENDMENT_1.md:7-9)",
+  "GEN-1 exploring run (train FIT, validation score, --n 100 --fitwin 200 --steps 3000): per-block fit relative error live16 [0.4142,0.4834,0.6611,0.6684,0.6183,0.2887], static16 [0.3724,0.4462,0.6169,0.6357,0.5824,0.263], traced16 [0.425,0.5121,0.6919,0.7096,0.6646,0.3168], live32 [0.2454,0.2812,0.4629,0.4682,0.4139,0.1401], static32 [0.2021,0.2308,0.4035,0.4107,0.3655,0.122], traced32 [0.2552,0.3223,0.5257,0.5426,0.5036,0.1972], live64 [0.0898,0.1027,0.227,0.2303,0.192,0.0463], static64 [0.0599,0.07,0.1696,0.1726,0.1413,0.0328]; stopped rc -15 after 10,869 s, memory peak 2.42 GB (git show HEAD:experiments/kindscope/gen1_exploring_partial.txt:11-19; exploration)",
+  "PATH-1: oracle width median 0.2, random 1.0, q75 0.3 vs q25 0.02, heads 13 of 24, predicted 0.3, recall 0.578, bytes read 0.81; forward vs engine 1.4e-5 (PATH1_RESULTS.md:5-18; train bytes 82-84M, 400 windows)",
+  "PATH-2 progress lines seen before stop: oracle KL at fractions 0.05 and 0.2 of windows 29 and 30: 0.763, 0.138; 0.447, 0.092 (PATH2_AMENDMENT_1.md:5-6; Qwen, sealed slice 84-86M)",
+  "CAL-Q1: top-1 215/215, logit diff max 5.9e-5, KL max 3.7e-11, layer state 1.7e-6, cached decode 2.3e-5; plant moved logits 4.08, top-1 changed 1 of 36, layer states 13%; reference self-agreement 3.5e-5; 154 s for both runs (CALQ1_RESULTS.md:5-28; x86 processor); calq1_plant.json: logit_maxabs 4.0798, kl_max 0.0315, top1 35/36 (calq1_plant.json)",
+  "Qwen referee lane about 0.36 s per token, computed from 154 s / two runs of 215 positions (OBJECT_DESIGN.md:324-325)",
+  "OBJECT_DESIGN computed figures: Qwen 752.3 M weights read per token, 423.2 MB at int4; attention plus table 274.6 MB; dense int4 decode 26 tokens/s at a given 11 GB/s (OBJECT_DESIGN.md:60-72); GoldWorm attention 0.885 M (0.33), MLP 1.77 M (0.66), table 0.05 M (0.02) (OBJECT_DESIGN.md:77-81); 6.2 object 0.54 of full, ~0.65 M multiply-adds vs 3.5 M dense MLP (OBJECT_DESIGN.md:263-265)",
+  "CAL-G: Gemma NLL 4.2518 nats on 64 stories; closure 1.4e-7; 0.5 s per item at ~21.7k tokens, peak GPU 12.0 GB (CALG_RESULTS.md:14-25,54; RTX 4090 Laptop, float32)",
+  "Holon side (read while checking existence, not RATCHET's record): S32 on T2 one thread, R-N 0.285 s for 256 bytes (1.11 ms per byte), R-W 437 ms (1.71 ms per byte, node v20) (engine/kernel/gate_gw/STEP2_RECORD.md:47); H-W 2.64 and H-S 2.68 ms per byte (engine/kernel/gate_gw/STEP3_RECORD.md:49); S32/T2 logits sha256 be3b9838...3c41 equal across producers (STEP2_RECORD.md:14)",
+  "weight check run here: GoldWorm v6 head.weight bytes equal wte.weight bytes (True) - tensor comparison only, no inference"
+ ],
+ "gaps": [
+  "Which repository the research lead means by 'a repo for evaluating another in browser option': RATCHET's only browser engine is kindscope-engine on dense v6 (docs/kindscope/workbench); if another repository is meant, it is not in this checkout.",
+  "ABG-1 gate G4 asks the trace engine's builds to agree 'on the first 4,096 bytes of the scoring text' (PREREG_ABG1.md:57-58), but trace_engine has CTX 256 and wpe 256 rows (lib.rs:18,125-126) and neither trace.rs nor wasm_vs_native.mjs resets; stepping past byte 256 indexes wpe out of range. How G4 is meant to run (16 windows with reset?) is not written. My reading, unreviewed.",
+  "abg.rs defaults --cold to 20 (abg.rs:16) while PREREG_ABG1.md:46-47 says cold on sequences 1-40 and warm on 41-200; the staked command line for abg is not written in RATCHET's files.",
+  "abg_export.py's <ref_text> (the 6 reference windows of 128 bytes for G1/G2/W, abg_export.py:69-70) is not named by PREREG_ABG1.md; whether it is FIT text or a sealed slice is open.",
+  "The trace_engine WebAssembly build command and its target flags are not written in RATCHET's files; Holon's STEP2 record built R-W from git archive of d60123e7 (STEP2_RECORD.md:9,30).",
+  "The smoke objects and smoke core of ABG-1 are not in git; their exact fit command and text are not recorded beyond 'on the validation file'.",
+  "No browser timing of any GoldWorm engine is on RATCHET's record; all its timings are native or Node.",
+  "The kindscope engine uses simd128 and Rust's own float functions; whether its logits are bit-identical across browsers is not measured (its checks are tolerance checks against NumPy).",
+  "GoldWorm v6 was trained on TinyStories-valid bytes 0-17,502,553 (eval_results.json:12-15); TinyStories-train slices are out of its training text; the FIT text (train bytes 0-16M) overlaps FRESH-1 (train first 20 MiB, PREREG_PARALLAX2.md:18-21), whose unread story ranges are drafted for later stakes (DRAFT_EDITK.md:6) but reserved by no frozen stake I read.",
+  "OBJECT_DESIGN.md:384-385 suggested bytes 84-86M for GEN-1's score; ABG-1 and HOLD name 86-88M for GEN-1 and PATH-2 froze 84-86M; I take 84-90M as reserved.",
+  "Whether RATCHET (or the research lead) consents to a Holon experiment fitting objects with gen1.py at all while HOLD.md's hold stands; and whether any object fitted outside GEN-1's stake could be used without spending GEN-1/ABG-1's read.",
+  "kindscope ks/engine.py and other paths outside the sparse checkout were not read."
+ ],
+ "tools_run": [
+  "ls, wc, sed, cat, grep over the RATCHET checkout and file list",
+  "git -C ratchet show HEAD:experiments/kindscope/gen1_exploring_partial.txt (and HEAD:...kindscope.stake.* search, none found)",
+  "sha256sum of the files PREREG_ABG1.sha256 freezes, of model.safetensors (both copies) and engine.wasm",
+  "python3 -I reading the GoldWorm safetensors header and comparing head.weight bytes with wte.weight bytes (no inference)",
+  "python3 -I reading docs/kindscope/workbench/hsl.json files digests",
+  "grep in the Holon worktree for 3068d47c, be3b9838, FIT32, d60123e7 and the STEP2/STEP3 timing lines"
+ ],
+ "lessons": [
+  "The kernel's gw_core takes only traced cores, so 'the kernel adapter with different sets of weights' today means S16/S32/S64/S32P (fitted to nothing); fitted cores need GEN-1's staked fit, which ABG-1 waits on."
+ ]
+}

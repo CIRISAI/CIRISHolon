@@ -1,0 +1,65 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.gw.infer1.choice.timing",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "choice",
+ "found": "2026-12-21",
+ "says": "The plan times one pass (a reset and 256 bytes, or one window call) by performance.now() in Node and in the page, both arms in one process or page on processors 2 and 3, after 3 discarded warm-up passes an instance, in six rounds of three interleaved blocks (real A B B A, null A A' A' A, null B B' B' B), 12 timed passes of each instance in each pair, blocks alternating T2 and T5, every pass tied to its logits digest and step count. A cell's quantity is r = med(A)/med(B), kernel over the other arm. Each rule and host (and regime) is one group whose band is L = max |ln n| over every non-void null ratio of the group in all three sessions; a cell is separated when |ln r| > L in all three sessions with the same sign. The false-separation chance is at most 6/((M+1)(M+2)(M+3)) when the draws are exchangeable and the sessions independent, which one container does not give by construction, so each cell's own-null figure (1.19e-2 at M = 6) is printed beside it. Rule 4's times and rule 7's KS and R-W times are sealed until the research lead rules. Rule 7 uses 72 fresh-browser trials a cell with no warm-up.",
+ "about": {
+  "what": "method",
+  "name": "GW-INFER-1 draft 5: the timing design and its separation rule"
+ },
+ "when": "Written 2026-12-21 from draft 5 of the stake GW_INFER1_STAKE.md at commit 8f12a942 (stake sha256 c38bab45..., local, not pushed, not frozen), after 5 rounds of review, before the freeze; reviewers were other Claude models (families opus and sonnet), not another maker's. The two reads of draft 5 (one sonnet, one opus) both give the verdict freeze; their files are in the worktree, not committed. Nothing in the plan has been built, timed or run.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8f12a942c372ff11fdc86d20889eac0b64f39494",
+     "path": "conformance/omega/GW_INFER1_STAKE.md",
+     "at": "the stake block (false separation, sealed until the research lead rules); section 6, \"The speed rules (3 to 6) share one form\", rules 3 to 8; section 7; section 8, G9 and G10"
+    }
+   },
+   "how": "read in this step; the commit is local, not pushed"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "false-separation bound a cell, group TRACE/Node or TRACE/Chromium (M = 42)",
+   "value": "0.0000705",
+   "unit": "chance"
+  },
+  {
+   "name": "false-separation bound a cell, groups ORT, RT, VALUES (M = 36)",
+   "value": "0.000109",
+   "unit": "chance"
+  },
+  {
+   "name": "false-separation bound a cell, groups KS and COLD (M = 24)",
+   "value": "0.000342",
+   "unit": "chance"
+  },
+  {
+   "name": "own-null figure a cell (M = 6)",
+   "value": "0.0119",
+   "unit": "chance"
+  },
+  {
+   "name": "timed passes of each instance in each pair",
+   "value": "12",
+   "unit": "passes"
+  },
+  {
+   "name": "trials a cell in rule 7",
+   "value": "72",
+   "unit": "trials"
+  }
+ ],
+ "native": {
+  "id": "GW-INFER-1",
+  "label": "draft 5 (mend 4), not frozen"
+ }
+}

@@ -1,0 +1,494 @@
+{
+ "answer": "(1) Credit. PRIOR_ART.md has no row on in-browser or WebAssembly inference, ONNX, rten, key/value caching, GELU, layer norm, attention, safetensors, TinyStories or GoldWorm. The rows that bear: :422 ReproBLAS (bit-identical floats, OCCUPIED), :425/:427/:429 float non-reproducibility and the VACANT reproducibility standard, :430 'One engine WASM->cluster' OPEN, :453-454 QUDA/Feltor bit-reproducibility, :90 Amdahl, :41-50 Stapleton's engine comparison. The stake must state that search scope (M-SCREEN-SCOPE-UNSTATED) and list its credits as TRACE_FRAME1_STAKE.md:514-536 does. Owed by name from files: GoldWorm v6, Gold Lab, MIT, Copyright (c) 2026 GoldWorm / Andrew (GoldSnnail) Project, DOI 10.57967/hf/10547; RATCHET (AGPL-3.0) for both engines; SplitMix64, Steele, Lea and Flood 2014; HashedNets/SeedLM/QTIP via RATCHET OBJECT_DESIGN.md:113-115. From own knowledge, unverified here: TinyStories (Eldan and Li), GELU (Hendrycks and Gimpel), layer norm (Ba, Kiros, Hinton), attention (Vaswani et al.), ONNX/ONNX Runtime, rten (Robert Knight), safetensors, WebAssembly (Haas et al. 2017), Jangda et al. 2019, Barrett et al. 2017 on warm-up. (2) Reserve. TinyStories-train 0-80M is read and scored, 80-84M scored (ORIGIN-1, PATH-1), 84-86M PATH-2, 86-88M GEN-1, 88-90M ABG-1 are sealed. A draft that reads no dataset must carry NO reserve block and must not write 'stay unread', 'reserved region' or 'unread region'. Tested: that passes check e. A reserve block with no points is refused. RATCHET paths in backticks fail check d. (3) Lessons. 28 misfits are mapped to this design. New holes: EQ-NEW names only the first difference (M-FIRST-VIOLATION-ONLY). The function gate has no floor of its own (M-FLOOR-UNSTAKED). The plants on COLD or ZEROS cores can be zero in their sector. COLD needs the code cache and timer tick probed (M-CACHE-KIND, M-BIN-OVER-TOLERANCE). Thread clamps must be printed (M-PINNED-AT-A-CLAMP). (4) Audit. 86 keywords map to 32 misfits, matched as substrings. The design hits parity, loop, plant, local, 'inside T' (any 'inside t...'), gpu, sha256 and timeout. Citing M-BASELINE-STARVED trips the baseline text check, which needs 'previous steps' or 'history'. Any '- **R/G/B/S...' line is a gate row. The first 'frozen YYYY-MM-DD' anywhere becomes the freeze date. (5) Timing. KBENCH-1's KG3 (a hand-set 10 % repeat agreement) went red at load near 20. It was never amended. Run 2 was a rerun on a faster kernel. XG5, L2G5 and G-C7 use interleaved or alternating runs with a ratio of medians. P-C7 is the precedent for an added-work plant. No stake on record derives its noise bar from an A-against-A null.",
+ "findings": [
+  {
+   "topic": "credit: PRIOR_ART scope",
+   "finding": "PRIOR_ART.md (607 lines) has NO row on in-browser or WebAssembly model inference, ONNX, rten, key/value caching, GELU, layer normalisation, attention, safetensors, TinyStories or GoldWorm; a content grep for webassembly|wasm|browser|onnx|rten|gelu|layer norm|attention|safetensors|tinystor|goldworm|splitmix|key.?value returned only the rows below. The stake must state this search scope (M-SCREEN-SCOPE-UNSTATED, MISFITS.md:69) and propose rows, as TRACE-FRAME-1 did.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/PRIOR_ART.md (grep, 2026-12-21)",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "credit: PRIOR_ART row, WASM engine",
+   "finding": "'| One engine WASM->cluster | **OPEN, product not research** | QuEST spans laptop->HPC (no browser); Qrack browser->GPU (no cluster); Maestro orchestrates engines rather than being one |'",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/PRIOR_ART.md:430",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "credit: PRIOR_ART row, bit-identical floats",
+   "finding": "'| Bit-identical shard invariance | **OCCUPIED as a property** | ReproBLAS (Demmel-Nguyen-Ahrens, TOMS 2020) states it verbatim for floats -- the HARD version. For exact arithmetic it is a free corollary; we say \"exactness buys it\", never \"we achieved it\" |'. The kernel's bit rule (ordered sums, no FMA, own exp/tanh) is the float case ReproBLAS owns: cite, never claim.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/PRIOR_ART.md:422",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "credit: PRIOR_ART row, bit-reproducibility",
+   "finding": "'| **Bit-reproducible DMRG in tensor networks** | **UNCLAIMED** | ... Prior stake exists IN LATTICE QCD: QUDA `QUDA_DETERMINISTIC_REDUCE`, Kate Clark Lattice 2023; Feltor (arXiv:1807.01971) for bitwise-reproducible fluid codes -- credit all three, claim TN only |' and line 454 'Determinism-is-cheap ... Bit-determinism costs <=1.4x'.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/PRIOR_ART.md:453-454",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "credit: PRIOR_ART rows, float non-reproducibility",
+   "finding": "Line 425: 'Aer extended_stabilizer (OpenMP -- see its issue #1932, a real non-reproducibility bug in exactly this path)'; line 427: 'BOINC (whose redundancy exists BECAUSE floats aren't reproducible ...)'; line 429: 'Certificate-carrying reproducibility standard | **VACANT, standards-shaped** | ... No bit-reproducible or certificate-carrying simulation standard exists.' (quantum simulation scope).",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/PRIOR_ART.md:425,427,429",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "credit: PRIOR_ART, engine comparison response",
+   "finding": "'Public responses to Holon': Stapleton's external audit 'covers 4e0f4b42: 1,257 declarations, 32 kernel gates, sensitivity of FRAME-JOIN-1 and two platform discrepancies. The engine comparison compares implementations ... Read scope: audit and physics response in part, benchmark excerpt.' The nearest record of an outside engine comparison and of platform discrepancies; not read for this design.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/PRIOR_ART.md:41-50",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "credit: PRIOR_ART, timing law",
+   "finding": "C59: '(1 + c (m - 1)) / m = c + (1 - c) / m is Amdahl's law' credited to Amdahl (1967) and Gustafson (1988): the only timing credit row; bears on a fixed per-pass cost (instantiate, reset) beside per-byte cost.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/PRIOR_ART.md:90",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "credit: in-tree precedent for attention/softmax credits",
+   "finding": "TRACE-FRAME-1 section 14 'Credits and prior art': 'Searched in PRIOR_ART.md (2026-12-09): no row on attention, softmax ... Cited here, each \"not read\"': Bahdanau, Cho and Bengio arXiv:1409.0473; Vaswani et al. arXiv:1706.03762; Milakov and Gimelshein arXiv:1805.02867; Dao et al. FlashAttention arXiv:2205.14135; Shazeer arXiv:1911.02150; Ainslie et al. arXiv:2305.13245; Higham 2002 section 3.1; Sterbenz 1974. The form to copy.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/omega/TRACE_FRAME1_STAKE.md:514-536",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "credit: hashed and low-rank MLPs",
+   "finding": "RATCHET's OBJECT_DESIGN.md credits static generation from seeds or hashes: HashedNets (Chen et al., ICML 2015, arXiv 1504.04788), SeedLM (Shafipour et al., ICLR 2025, arXiv 2410.10714), NOLA (Koohpayegani et al., ICLR 2024, arXiv 2310.02556), QTIP (Tseng et al., NeurIPS 2024, arXiv 2406.11235), low-rank/recursive (Bae et al., ICLR 2025, arXiv 2410.20672). The traced object's codes from SplitMix over atom pools are this class.",
+   "ref": "/home/user/cirisai/ratchet/experiments/kindscope/OBJECT_DESIGN.md:113-115 (git show HEAD)",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "credit: GoldWorm v6",
+   "finding": "Owed by name as RATCHET's vendor README gives it: 'Licence: MIT, Copyright (c) 2026 GoldWorm / Andrew (GoldSnnail) Project'; source 'Hugging Face Uuuuuuniiiiiii/goldworm-v6, revision 878be4a13a66dd299c4ea82db088b41ecf630897'; 'Trained by its authors on TinyStories'. The model card's citation: '@misc{goldworm_v6_2026, title = {GoldWorm v6: a 2.76M-parameter byte-level language model}, author = {Gold Lab}, year = {2026}, doi = {10.57967/hf/10547}}'. LICENSE line 3 equals the README's copyright line.",
+   "ref": "/home/user/cirisai/ratchet/experiments/kindscope/vendor/goldworm-v6/README.md:10-15; upstream/README.md:110-118; LICENSE:1-3",
+   "standing": "read here in files; the DOI not looked up (no web)"
+  },
+  {
+   "topic": "credit: RATCHET's engines",
+   "finding": "kindscope-engine (docs/kindscope/workbench/engine.wasm): 'One Rust file, no dependency, built for wasm32-unknown-unknown (78 KB)'; built with RUSTFLAGS '-C target-feature=+simd128' (build_site.py:15), opt-level 3, lto. RATCHET is AGPL-3.0 (README.md:474-476). The trace engine (experiments/trace_engine) is RATCHET's, 'written by Holon's method' (SPEC_GOLDWORM.md:16-17). Both are credited to RATCHET by commit and sha256.",
+   "ref": "/home/user/cirisai/ratchet/experiments/kindscope/wasm/README.md:1-4; wasm/build_site.py:15; wasm/Cargo.toml:12-13; README.md:474-476",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "credit: SplitMix64",
+   "finding": "SPEC_GOLDWORM credits 'SplitMix64 (Steele, Lea and Flood, 2014)' with its published vector 0xE220A8397B1DCDAF, 0x6E789E6AA1B965F4. Title and venue ('Fast splittable pseudorandom number generators', OOPSLA 2014) from own knowledge: unverified here.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/engine/kernel/SPEC_GOLDWORM.md:430,441,966",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "credit: owed, from own knowledge (unverified here)",
+   "finding": "TinyStories: Eldan and Li, arXiv:2305.07759 (2023), dataset roneneldan/TinyStories. GELU: Hendrycks and Gimpel, arXiv:1606.08415 (2016), the tanh form used by lib.rs. Layer normalisation: Ba, Kiros and Hinton, arXiv:1607.06450 (2016). Attention: Vaswani et al., arXiv:1706.03762 (in tree at TRACE_FRAME1_STAKE.md:518). Key/value cache in autoregressive decoding: no single origin found in the tree; Pope et al., 'Efficiently Scaling Transformer Inference', arXiv:2211.05102 (2022) is a citable treatment. ONNX (the open format, LF AI and Data) and ONNX Runtime (Microsoft, MIT licence), onnxruntime-web's wasm backend. rten: Robert Knight's Rust inference engine (github robertknight/rten), the lead's fork emooreatx/rten. safetensors: Hugging Face's tensor file format. WebAssembly: Haas et al., 'Bringing the web up to speed with WebAssembly', PLDI 2017, and the W3C WebAssembly Core Specification. IEEE 754 binary32 for the f32 rounding B-JS reproduces (Math.fround). Playwright (Microsoft), Chromium and V8 as instruments used.",
+   "ref": "own knowledge; no web search in this stage",
+   "standing": "unverified here"
+  },
+  {
+   "topic": "credit: closest prior art on the comparison itself, unverified here",
+   "finding": "WebAssembly against native: Jangda, Powers, Berger and Guha, 'Not So Fast: Analyzing the Performance of WebAssembly vs. Native Code', USENIX ATC 2019 (bears on SPEED-TRACE's R-N beside R-W). In-browser deep learning: Ma et al., 'Moving deep learning into web browsers: how far can we go?', WWW 2019; TensorFlow.js, Smilkov et al., arXiv:1901.05350 (2019); WebLLM, Ruan et al., arXiv:2412.15803 (2024). Warm-up: Barrett, Bolz-Tereick, Killick, Mount and Tratt, 'Virtual machine warmup blows hot and cold', OOPSLA 2017 (a VM often never reaches a steady state, which bears on G's fixed warm-up); Kalibera and Jones, 'Rigorous benchmarking in reasonable time', ISMM 2013; Georges, Buytaert and Eeckhout, OOPSLA 2007; Chen and Revels, arXiv:1608.04295 (2016). None is in PRIOR_ART.md; each to be proposed as a row, marked not read.",
+   "ref": "own knowledge; no web search in this stage",
+   "standing": "unverified here"
+  },
+  {
+   "topic": "credit: convergent precedent inside the registry",
+   "finding": "M-DEVICE-CLASS carries 'Convergent precedent: two fp32 runtimes disagree as much as 4-bit quantisation does -- compare only within one runtime' (unattributed there). The design's split into a bit class and a tolerance class is this rule.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:45",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "reserve: ABG-1",
+   "finding": "SCORE bytes 88,000,000 to 89,999,999 of TinyStories-train.txt (revision f54c09fd), sha256 71ad38b5...7826, 'never read'; FIT bytes 0-16M (line 31). Frozen 2026-12-08 (line 3); not scored (HOLD.md:10 'waits for GEN-1's staked objects'). SEALED.",
+   "ref": "/home/user/cirisai/ratchet/experiments/kindscope/PREREG_ABG1.md:3,31,88-89; HOLD.md:10",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "reserve: GEN-1",
+   "finding": "Scores on bytes 86-88M, sha256 5dde56cc...b500; not preregistered; exploring run on already-read text stopped mid-fit. SEALED.",
+   "ref": "/home/user/cirisai/ratchet/experiments/kindscope/PREREG_ABG1.md:89-90; HOLD.md:9",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "reserve: PATH-2",
+   "finding": "FIT bytes 0-4,000,000 (read); SCORE bytes 84,000,000 to 85,999,999, sha256 32748999...75e4, 120 windows seed 20261210. Frozen 2026-12-08; 'staked run stopped at 30 of 120 windows, nothing scored (PATH2_AMENDMENT_1.md)'. SEALED.",
+   "ref": "/home/user/cirisai/ratchet/experiments/kindscope/PREREG_PATH2.md:3,39-41; HOLD.md:8",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "reserve: PATH-1",
+   "finding": "FIT 0-16,000,000 (already read); SCORE 82,000,000 to 83,999,999, sha256 9d118290...ff10, 400 windows seed 20261209. Frozen 2026-12-08; scored (PATH1_RESULTS.md exists).",
+   "ref": "/home/user/cirisai/ratchet/experiments/kindscope/PREREG_PATH1.md:3,44-46",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "reserve: ORIGIN-1",
+   "finding": "Scoring text bytes 80,000,000 to 81,999,999, sha256 325732e6...7144, 400 windows seed 20261208; training text TinyStories-valid.txt. Frozen 2026-12-08; scored (HOLD.md:11).",
+   "ref": "/home/user/cirisai/ratchet/experiments/kindscope/PREREG_ORIGIN1.md:3,39,65-68",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "reserve: FOLD-2 and FOLD-2B",
+   "finding": "FOLD-2: bytes 16,000,000 to 48,000,000 (sha256 1969cb9e...5d01), FIT the first 16M, SCORE the second; pairs mined from the first 16M (line 30). FOLD-2B: bytes 48,000,000 to 80,000,000 (sha256 744731b2...c076), FIT/SCORE halves. Both frozen 2026-12-08, both scored (FOLD2_RESULTS.md, FOLD2B_RESULTS.md).",
+   "ref": "/home/user/cirisai/ratchet/experiments/kindscope/PREREG_FOLD2.md:3,30,75-79; PREREG_FOLD2B.md:3,86-88",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "reserve: READ-1 and FRESH-1",
+   "finding": "READ-1: first 16,000,000 bytes (sha256 1319e3bf...05fb), FIT 0-8M, SCORE 8-16M, frozen 2026-12-07, scored. FRESH-1: first 20 MiB (bytes 0-20971519, sha256 3232df12...ee8a), PARALLAX-2, CAL-G stories 8,000-8,063, MLP0-3, MLP0-4; frozen 2026-11-12.",
+   "ref": "/home/user/cirisai/ratchet/experiments/kindscope/PREREG_READ1.md:3,41-46; PREREG_PARALLAX2.md:18-21; PREREG_CALG.md:27; PREREG_MLP0_3.md:12; PREREG_MLP0_4.md:12",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "reserve: TinyStories-valid",
+   "finding": "GoldWorm v6's own training text: train_core = TinyStories-valid.txt[0, 17502553) (EDIT-1); CAL-1's outer_val [17764697, 19447282), 129,429 positions; VOCAB-1 the same outer_val. Any figure on this file is on the model's own text or its validation region.",
+   "ref": "/home/user/cirisai/ratchet/experiments/kindscope/PREREG_EDIT1.md:25; PREREG_CAL1.md:14-19; PREREG_VOCAB1.md:19",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "reserve: non-text sealed sets",
+   "finding": "EXIT-G: reserve af8b9c94...c46305 (300 items) 'stays sealed'; CAL-G-LONG: 'confirm.jsonl and reserve.jsonl are not opened'.",
+   "ref": "/home/user/cirisai/ratchet/experiments/kindscope/PREREG_EXITG.md:12-16; PREREG_CALG_LONG.md:14-17",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "reserve: what is free",
+   "finding": "Every byte of TinyStories-train.txt from 0 to 89,999,999 is named by some RATCHET stake (0-80M read and scored; 80-84M scored; 84-90M sealed). Beyond 90,000,000 no stake names a range; the file's length was not read. This design reads no text at all, so it needs none.",
+   "ref": "the PREREG rows above",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "reserve: the block a no-dataset draft needs",
+   "finding": "Audit/prereview_check.py check e fires only when the draft declares a reserve block or its prose (outside prereview blocks) contains one of RESERVE_WORDS = ('stay unread', 'reserved region', 'unread region') (lines 105, 448-458). A draft that reads no dataset carries NO reserve block and must not use those three phrases: then check e passes. Tested on scratch drafts: (A) no reserve block, prose 'sealed and never read' -> PASSED; (B) same with 'stay unread' -> REFUSED '[M-RESERVE-BREACHED]'; (C) a reserve block over train bytes 84,000,000-89,999,999 with an empty points block -> REFUSED ('no points block declares what the campaign ... will compute'). A reserve block is admitted only with a non-empty points block whose points carry the region's parameter, so declaring the sealed range as a reserve is not available to a campaign that has no text points. The draft must still carry at least one prereview block (stake, plant, branches), or it is refused (line 518). Backticked paths ending .md .py .rs .json .jsonl .log .txt .tsv .sh .lean .toml must exist in CIRISHolon's tree or be in new_files (PATH_TOKEN, line 103; check d): RATCHET paths in backticks (PREREG_ABG1.md, abg_export.py, parity_result.txt, HOLON_KERNEL_CHECK.md) are refused unless written without backticks or cited in a numbers block as 'literature: RATCHET <commit>:<path>'.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/Audit/prereview_check.py:51-82,103-105,361-368,448-503,512-518; Audit/PREREVIEW.md:55",
+   "standing": "run here on scratch drafts"
+  },
+  {
+   "topic": "reserve: SPEC_GOLDWORM's own statement",
+   "finding": "'No RATCHET staked point. The pins use no byte of ABG-1's scoring text (bytes 88,000,000 to 89,999,999 of TinyStories-train.txt) or of GEN-1's (86 to 88 M). The synthetic cores are fitted to nothing.' The stake can repeat this form and add PATH-2's 84-86M.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/engine/kernel/SPEC_GOLDWORM.md:444-447",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-RESERVE-BREACHED",
+   "finding": "FIRST TIME: ANOMALY-1 reserved every massive point for rung IV while its own stakes sat inside the reserve after the staggered-mass shift; the rule was honour-only. | HOW THIS DESIGN WOULD REPEAT IT: No text is read, so the design does not breach a reserve; it repeats the shape only if (a) a sequence or core is drawn from text, (b) the trained-skeleton cores are used to read any quality, or (c) the prose uses 'stay unread'/'reserved region'/'unread region' (prereview check e and audit keyword both refuse). | WHAT STOPS IT: Sequences and cores by rule only; the provenance gate lists every input file by sha256 and none is a text file; the sealed ranges (84-90M) named as 'sealed, never read'; no reserve block (row e passes); K's 'no quality figure'.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:66",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-FLOOR-UNSTAKED",
+   "finding": "FIRST TIME: SEAM-1 read a monotonicity of a ratio whose numerator had no staked floor; the kill fired on roundoff. | HOW THIS DESIGN WOULD REPEAT IT: The function gate reads 'the TRUE graph nearer than each PLANTED graph' and the speed rules read a ratio; neither distance has a measured floor of its own in the design (the A-against-A band is a floor for timing only). | WHAT STOPS IT: Measure each arm's own floor in the process that holds the unrounded values: for the function gate, the arm's distance to the kernel on the TRUE graph run twice and in two graph orders (batch against with-past); a plant whose distance is under ten times that floor is VOID for that gate and replaced. For timing, the A-against-A band is the floor; a cell inside it is NOT-SEPARATED by the rule.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:53",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-PROBE-THE-RESOURCE",
+   "finding": "FIRST TIME: During a disk-full window every process probe said healthy while nothing could write. | HOW THIS DESIGN WOULD REPEAT IT: A page run can 'pass' while the module never ran (a cached module, a failed fetch caught by glue, a timer clamped to 100 microseconds without cross-origin isolation). | WHAT STOPS IT: Probe the operation: the timed pass's own logits digest and step count equal the equality file (design G); the page records crossOriginIsolated and the measured timer tick (KBENCH's kbench.js:35,41 does both; 5 microseconds isolated, 100 without, KBENCH_NOTES.md:15-16); the realised thread count of ORT and RT is read back, not set.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:47",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-TRUNCATION-AS-ERRORBAR",
+   "finding": "FIRST TIME: E7 read a solver's own discarded weight as an error bar; it drifted four orders where the ansatz failed. | HOW THIS DESIGN WOULD REPEAT IT: Taking a runtime's agreement with itself (ORT batch against ORT with-past, or kindscope's 'logits within 1.6e-5' of NumPy, parity_result.txt) as the tolerance for a cross-engine comparison is a self-consistency reading. | WHAT STOPS IT: No hand-set tolerance (design H): the referee for the tolerance class is the kernel plus planted graphs; the measured distance is reported as measured, never as an error bar; B-JS, not any arm's self-agreement, is the independent leg.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:52",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-PARITY-PROTECT",
+   "finding": "FIRST TIME: BRIDGE-1: observables inside a protected parity sector read constants. | HOW THIS DESIGN WOULD REPEAT IT: Only by keyword: the design cites RATCHET's parity_result.txt, and 'parity' is armed (prereg_audit.py:69). | WHAT STOPS IT: Cite it with a contact line, as SPEC_GOLDWORM cites M-LOOP-BLIND: 'Contacted by the file name parity_result.txt; no parity sector is read.' Or write the file's name without the word.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:10",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-PLACEMENT-LOTTERY",
+   "finding": "FIRST TIME: bigqvm's d=221 head-to-head flipped with core placement (0.822, 1.201, 0.989); the minimum over repetitions recovered the luckiest placement; contention is a bias with a sign. | HOW THIS DESIGN WOULD REPEAT IT: Four vCPUs of an unknown host: SMT siblings and steal time are not controlled; Chromium runs the page in a renderer process the harness does not place; a Node arm and a page arm are compared across processes. | WHAT STOPS IT: Pin every timed process (Node with taskset -c k; the browser launched under the same taskset so the renderer inherits it), the same k for A and B; report n and the spread (IQR) on every row; record clock (scaling_cur_freq if the VM exposes it) and steal from /proc/stat; ratio of medians, never minima; read CPU time beside wall; the doubled-work plant is the impossible-ordering check (it must read near 2). Cite the keywords 'taskset', 'core class', 'wall clock' (all armed).",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:50",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-IDLE-CALIBRATED-TIMEOUT",
+   "finding": "FIRST TIME: A reaper calibrated idle reaped 1,115 live workers; a quiet-window gate calibrated loaded certified a loaded box; remedy: take the baseline in the regime compared, launch header with loadavg at start and end, core class and clock. | HOW THIS DESIGN WOULD REPEAT IT: The machine reader's jitter (Node warm IQR/median 0.0036, fresh processes 0.0635, Chromium warm 0.0257) is on a neutral add-and-xor loop, not on any engine: a band taken from it would be a constant measured in another regime. Also 'timeout' appears in H ('never by a timeout'). | WHAT STOPS IT: The band is the A-against-A null in the same sessions on the same engines (design G); loadavg at start and end of every session and refusal of a session whose two readings disagree past a stated ratio; the warm-up length taken from each arm's own completed passes (until two successive pass times are inside the band), not from the neutral loop. Cite: 'timeout', 'loadavg' are armed.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:46",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-BASELINE-STARVED",
+   "finding": "FIRST TIME: ACD-1's baseline was denied its own history; giving it two previous steps erased the headline 86.9 % defect cut. | HOW THIS DESIGN WOULD REPEAT IT: SPEED-ORT 'step' and SPEED-RT: a runtime stepped byte by byte without its key/value past would be starved; KS's forward pass is whole-window only (no cache), so SPEED-KS times a window, as the design says. rten: the design does not say whether its graph keeps a past. | WHAT STOPS IT: The with-past graph for ORT and for RT (or RT's step regime NOT-READ if rten cannot load it); the stake states, per arm, its history: 'the runtime keeps every previous step's keys and values'. The audit's text check (prereg_audit.py:211-214) fires on '\\bbaselines?\\b' anywhere, including inside the citation 'M-BASELINE-STARVED' itself, and needs a HISTORY_STATEMENT match ('lags', 'history', 'previous steps', 'prior steps', line 197-199).",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:72",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-CHEAPER-THAN-ITS-PRICE",
+   "finding": "FIRST TIME: A 'table' arrived 65 times faster than its banked cost model allowed; it was a hand-shaped function. | HOW THIS DESIGN WOULD REPEAT IT: A timed pass that returns far under its price (a cached result, a no-op pass, a skipped step) would read as the kernel or an arm being fast. | WHAT STOPS IT: The banked price: H-W 2.64 ms a byte (S32/T2, node v20, STEP3_RECORD.md:47-49) and 3.3 ms a byte here (sibling's container); a pass under a stated fraction of its arm's priced time is refused; and the digest tie of G. 'cost model' and 'core-hour' are armed keywords; the session estimate ('no session over an hour') is the price the run is checked against.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:51",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-VACUOUS-SUCCESS",
+   "finding": "FIRST TIME: Zero checks under an 'ALL CHECKS PASSED' banner, three times. | HOW THIS DESIGN WOULD REPEAT IT: ALL-EQUAL over a comparison that compared nothing (an empty logits file, a refused run on every core). | WHAT STOPS IT: Every comparer prints its work count (logits compared, steps, cores; the sibling printed 3,817,472 logits); a comparison over zero bytes is red (design H); the expected count is computed in the stake (cores x sequences x steps x 256).",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:43",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-DEVICE-CLASS",
+   "finding": "FIRST TIME: SATURATION-3: GPU and CPU agree to 3.0e-15 and differ bitwise on 91 % of entries. | HOW THIS DESIGN WOULD REPEAT IT: EQ-PAGE compares two different V8s (Node v22.23.5's and Chromium 158's): a different JIT is a different arithmetic route only if a tier uses fused or relaxed operations; the bit class is a claim about the module's text, and the stake must say the module bytes are the same and the class is 'core f32 instructions, no FMA, no relaxed SIMD'. The tolerance class (KS with simd128, ORT, RT) is never compared in bits. | WHAT STOPS IT: Cite M-DEVICE-CLASS (the design does); add 'WebGPU' to its contact (substring 'gpu' is armed, prereg_audit.py:82); state the device class as part of every artifact (Node or page, x86-64).",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:45",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-PLANT-OBS and M-PLANT-SECTOR",
+   "finding": "FIRST TIME: Plants calibrated on one carrier failed on another; a plant whose carrier is zero in the sector it acts on cannot fire. | HOW THIS DESIGN WOULD REPEAT IT: The function gate's plants on COLD cores (products subnormal) or ZEROS cores: 'one unit's code sign flipped' changes nothing where that unit's code or activation is +0.0 or underflows; 'gates dropped' changes nothing on an ungated core. | WHAT STOPS IT: Each plant names the cores it is read on and the terms where it is nonzero (SPEC_GOLDWORM.md:22-25 form), with the count of changed logits printed before the gate runs; the audit requires the phrase 'nonzero in' or 'sector the plant acts on' (prereg_audit.py:289).",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:12",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-CONTROL-CANNOT-FAIL",
+   "finding": "FIRST TIME: Controls whose input made the pass automatic (ACD-1, ACD-2, the water cube, BARYO-0). | HOW THIS DESIGN WOULD REPEAT IT: The A-against-A null cannot fail if both arms share one instance (the same compiled code, the same cache); the reset gate cannot fail on a sequence with one constant byte. | WHAT STOPS IT: Beside each plant and null, the outcome that counts as it failing, with a number (audit FAIL_STATEMENT, prereg_audit.py:193-196, 207-210): e.g. 'the doubled-work plant fails if its ratio lies inside the band'. The A arm and its null twin are two instantiations of the same bytes.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:73",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-FIRST-VIOLATION-ONLY",
+   "finding": "FIRST TIME: CT-1's gate returned at its first violation and named the mildest. | HOW THIS DESIGN WOULD REPEAT IT: EQ-NEW's DIFFERS answer names 'the first differing core, sequence, step and logit'. | WHAT STOPS IT: Name the first AND print every differing cell (count per core and sequence), as SPEC_GOLDWORM's 'Every gate prints every red row' (SPEC_GOLDWORM.md:26).",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:57",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-BAR-FROM-THE-READ",
+   "finding": "FIRST TIME: Bars set from the reading they grade. | HOW THIS DESIGN WOULD REPEAT IT: The expected answers (KERNEL-SLOWER from 3.3 against 2.3 ms a byte; KS 124-135 ms a window) are seen numbers; a band or factor set from them would grade the seen read. | WHAT STOPS IT: The band comes from the A-against-A null in the staked sessions only; seen numbers are listed as seen and set no edge.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:13",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-CACHE-KIND",
+   "finding": "FIRST TIME: Record kinds sharing a cache key let existence stand in for certification. | HOW THIS DESIGN WOULD REPEAT IT: COLD's 'nothing cached': Chromium keeps an HTTP cache and a compiled-WebAssembly code cache keyed by URL and bytes; a fresh Playwright context isolates storage but the stake must show the module was compiled in the trial. The with-past graph's cache must not carry across cores or sequences. | WHAT STOPS IT: Each COLD trial: a fresh context, cache disabled (KBENCH M2 used Network.setCacheDisabled, KBENCH_NOTES.md:53), a URL query unique to the trial, and the compile time read separately; the runtime's past reset and the first-step digest checked on every pass. Not armed by the audit; cite by hand.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:44",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-BIN-OVER-TOLERANCE",
+   "finding": "FIRST TIME: A frequency read off a transform coarser than its tolerance. | HOW THIS DESIGN WOULD REPEAT IT: Chromium's performance.now() is 100 microseconds without cross-origin isolation and 5 with it (KBENCH_NOTES.md:15-16); COLD's first-logits time and any per-byte time near that tick read a bin. | WHAT STOPS IT: Serve COOP/COEP; record the measured tick per page (kbench.js:41 method); state the tick beside every time and refuse a cell whose difference is under ten ticks.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:76",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-PINNED-AT-A-CLAMP",
+   "finding": "FIRST TIME: A probe pinned at a silent clamp read as the system. | HOW THIS DESIGN WOULD REPEAT IT: onnxruntime-web clamps numThreads to 1 without cross-origin isolation, and the design asks one thread; a wasm memory maximum (126 pages for gw.wasm) silently bounds a core. | WHAT STOPS IT: Print the realised thread count, SIMD use and memory pages of every arm beside its time.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:79",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-FORMAT-FLOOR",
+   "finding": "FIRST TIME: A floor measured through a rounded record read the rounding. | HOW THIS DESIGN WOULD REPEAT IT: Distances for the function gate computed from logits printed as decimal JSON. | WHAT STOPS IT: Compare raw little-endian f32 bytes; any printed figure at 9 significant digits for f32 (round-trip).",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:54",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-LEGS-SHARE-A-FOOT",
+   "finding": "FIRST TIME: Two instruments sharing a transcription are one leg. | HOW THIS DESIGN WOULD REPEAT IT: R-N, R-W and H-R descend from lib.rs d60123e7; the kernel's WAT was written to equal it; KS is RATCHET's too. Only B-JS (from the sheet) and RATCHET's by-hand S32 generator (gw_s32_from_spec.py, sha256 3068d47c..., HOLD.md:13) do not share that source. | WHAT STOPS IT: Name what each leg shares (source, author, toolchain) and credit EQ-NEW only for what it does not share; B-JS is the independent leg.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:80",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-SPREAD-OF-A-DETERMINISTIC-SERIES",
+   "finding": "FIRST TIME: A significance divided by the spread of a deterministic oscillation. | HOW THIS DESIGN WOULD REPEAT IT: Within one pass the time per byte grows with position (attention reads p earlier states): its spread is deterministic. | WHAT STOPS IT: The unit is the whole pass (design G); per-byte spread within a pass is never used as noise.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:77",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-NAMED-POINT-SHIFTED",
+   "finding": "FIRST TIME: A point named by its bare value was elsewhere in the instrument's form. | HOW THIS DESIGN WOULD REPEAT IT: 'Ungated' (s, s2 = +0.0) named as dense: in f32 h = u * (1 + 0.0 x) = u exactly only while every x is finite (0 * inf = NaN); F = Zc Ut is a reassociation, so the dense form is the same function in real arithmetic and another in f32. | WHAT STOPS IT: State the identity with its condition (finite x) and keep KS in the tolerance class (the design does).",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:65",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-NO-HEAD-TO-HEAD",
+   "finding": "FIRST TIME: 'Better than' with no side-by-side run at equal cost. | HOW THIS DESIGN WOULD REPEAT IT: Comparing the kernel's time to RATCHET's README (135 ms) or to the sibling's 2.3 ms. | WHAT STOPS IT: Speed sentences only from the staked same-session runs; seen numbers stay in 'seen'.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:83",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-BUDGET-LAUNDER",
+   "finding": "FIRST TIME: Budget exhaustion fell back to a scorable verdict. | HOW THIS DESIGN WOULD REPEAT IT: 'No session over an hour': a session cut short must not score from its partial passes. | WHAT STOPS IT: A session over its budget is VOID and named; the rule reads NOT-READ.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:39",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-PROVENANCE-OVERREACH",
+   "finding": "FIRST TIME: A header printed a true sha256 beside a HEAD the bytes were not built from. | HOW THIS DESIGN WOULD REPEAT IT: 'sha256' is armed; the rebuilt gw.wasm/kernel.wasm/trace_engine.wasm named as 'the lane's' without the build's exit status. | WHAT STOPS IT: Name every module by sha256 of the bytes as run and the build's exit status; cite M-PROVENANCE-OVERREACH.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:49",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-STALE-INSTRUMENT",
+   "finding": "FIRST TIME: Results without the instrument's commit. | HOW THIS DESIGN WOULD REPEAT IT: Instrument under engine/kernel/gw_infer1/ uncommitted at the score. | WHAT STOPS IT: Results cite the instrument's commit; 'results document' is armed.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:27",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-REGIME",
+   "finding": "FIRST TIME: Numbers without their regime. | HOW THIS DESIGN WOULD REPEAT IT: Every seen number (2.639, 1.71, 3.3, 2.3 ms a byte; 124, 135 ms) comes from a different machine or Node version. | WHAT STOPS IT: Each number with machine, runtime version, core, sequence and threads.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:95",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "lesson: M-HOMOG, M-LOOP-BLIND, M-COND-PROBE",
+   "finding": "FIRST TIME: Keyword-only contacts in this design. | HOW THIS DESIGN WOULD REPEAT IT: 'local server' hits 'local' (M-HOMOG); 'neutral loop' and 'loops' hit 'loop' (M-LOOP-BLIND); 'inside this class' and 'inside the band' hit the keyword 'inside T' lower-cased, i.e. any 'inside t...' (M-COND-PROBE); 'addressed' would hit 'dressed' (M-BARE-CHARGE). | WHAT STOPS IT: Cite each with a one-line contact statement (SPEC_GOLDWORM.md:29-30 form) or reword.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/conformance/gravity/MISFITS.md:17",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "audit: keyword table",
+   "finding": "86 keywords map to 32 misfits (printed by code from Audit/prereg_audit.py CONTACT, lines 67-162; full table in gap-priorart/scan.out). Matching is lower-cased SUBSTRING (line 269-270), so 'gpu' fires on 'WebGPU', 'local' on 'local server', 'loop' on 'loops', 'inside T' on 'inside the'/'inside this', 'dressed' on 'addressed', 'sector' on any 'sector', 'plant' on 'planted'. 78 of 110 registered ids have no keyword (M-BASELINE-STARVED, M-VACUOUS-SUCCESS, M-CACHE-KIND, M-CONTROL-CANNOT-FAIL, M-REGIME, M-LEGS-SHARE-A-FOOT among them): cite those by hand.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/Audit/prereg_audit.py:67-162,269-279",
+   "standing": "run here"
+  },
+  {
+   "topic": "audit: this design's hits",
+   "finding": "Run by code on the design text (A to M): parity->M-PARITY-PROTECT; loop->M-LOOP-BLIND; plant->M-PLANT-OBS; local->M-HOMOG; inside T->M-COND-PROBE ('inside this class'); gpu->M-DEVICE-CLASS (cited); sha256->M-PROVENANCE-OVERREACH; timeout->M-IDLE-CALIBRATED-TIMEOUT. Words the drafter will add that are armed: taskset, core class, wall clock (M-PLACEMENT-LOTTERY); loadavg, quiet machine, grace period (M-IDLE-CALIBRATED-TIMEOUT); cost model, core-hour (M-CHEAPER-THAN-ITS-PRICE); results document (M-STALE-INSTRUMENT); device class, bitwise, accelerator, cuda (M-DEVICE-CLASS); launch header, provenance line (M-PROVENANCE-OVERREACH); expected to hold (M-EMPTY-SECTOR); every class, first violation (M-FIRST-VIOLATION-ONLY); significant digits, printed precision (M-FORMAT-FLOOR); monotonicity, non-increasing, resolution floor (M-FLOOR-UNSTAKED); health check, heartbeat (M-PROBE-THE-RESOURCE); no prior art, not on the record, nobody has computed (M-SCREEN-SCOPE-UNSTATED). Not armed (no refusal, cite by hand): timing, warm, warm-up, cold, cache, jitter, toolchain, baseline (as a keyword), tolerance, load average, reserve, key/value.",
+   "ref": "gap-priorart/scan.py on gap-priorart/design.txt",
+   "standing": "run here"
+  },
+  {
+   "topic": "audit: the design text as audited today",
+   "finding": "audit_text(design, all_dates) refuses: no witness: line; no misfits: line; 7 uncited contacts (parity, loop, plant, local, inside T, sha256, timeout); M-BASELINE-STARVED text check (a baseline named, no history statement); plants present with no carrier-sector statement.",
+   "ref": "gap-priorart/scan.out",
+   "standing": "run here"
+  },
+  {
+   "topic": "audit: gate-row pattern",
+   "finding": "Any line matching r'\\s*-\\s*\\*\\*(G|R|B|S)\\d*' is a gate row and must carry a digit or the word EXACT (lines 280-283). The pattern needs no digit after the letter: '- **Rust:**', '- **Reset**', '- **Rules**', '- **Blind ...**', '- **Sessions**', '- **Speed ...**', '- **Generators**' are all gate rows. KBENCH-1's '- **Rust:** holon_draw_ladder.wasm ...' is refused for this today. The stake ID rows for results (STAKE_ROW, line 223) need a digit: (G|R|B|S)\\d+.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/Audit/prereg_audit.py:223,280-283",
+   "standing": "run here on KBENCH1_STAKE.md"
+  },
+  {
+   "topic": "audit: plant sentence rule",
+   "finding": "If 'plant' occurs anywhere, the text must contain 'nonzero in' or 'sector the plant acts on' (lines 286-291); and, for a freeze dated after 2026-11-29, if 'plant(s)' or 'control(s)' occurs, some sentence must match FAIL_STATEMENT: 'fails if/when/unless/means/is', 'failing is/means/outcome/reads/if', 'would fail', 'counts as (a) fail', 'failure is/means/reads/if', 'FAILS', 'the outcome that fails' (lines 193-196, 207-210).",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/Audit/prereg_audit.py:193-210,286-291",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "audit: baseline rule",
+   "finding": "After 2026-11-29: if r'\\bbaselines?\\b' matches the lower-cased text, HISTORY_STATEMENT must match: 'lag(s)', 'history', 'look-back', 'previous (time) step(s)', 'prior step(s)', 'memory depth', 'time steps of its own' (lines 197-199, 211-214). Citing M-BASELINE-STARVED by name trips it ('-' then 'baseline' is a word boundary).",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/Audit/prereg_audit.py:197-199,211-214",
+   "standing": "run here"
+  },
+  {
+   "topic": "audit: theorem rule",
+   "finding": "After 2026-11-29: if 'theorem', 'lemma' or 'proposition' occurs, the text must contain 'hypothes' and some word with 'construct' (lines 215-219). SPEC_GOLDWORM's witness paragraph discharges it ('The hypothesis those theorems carry, hn : dot n n = 1, is constructed by the unnormalised-axis form').",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/Audit/prereg_audit.py:215-219; engine/kernel/SPEC_GOLDWORM.md:33-40",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "audit: freeze-date rule",
+   "finding": "freeze_date takes the FIRST match of r'[Ff]rozen\\s+(20\\d\\d-\\d\\d-\\d\\d)' (lines 63-66). A misfit is enforced when the freeze date is strictly after its registration date (first date in its row, lines 23-57, 276); an undated draft gets every contact strictly. Pitfall: text such as 'ABG-1 (frozen 2026-12-08)' placed before the stake's own 'Frozen YYYY-MM-DD' line becomes the freeze date (tested: returns 2026-12-08), exempting M-REGIME (2026-12-11), M-LONE-READ-FOR-A-JOINT (2026-12-15), M-READER-LEFT-OUT and M-JOINT-NOT-MEASURED (2026-12-16). 'FROZEN 2026-12-08' in capitals does not match. Text checks run only when the freeze date is after 2026-11-29 (line 284).",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/Audit/prereg_audit.py:23-66,276,284",
+   "standing": "run here"
+  },
+  {
+   "topic": "audit: witness rule",
+   "finding": "Every 'witness: <name>' must resolve as theorem|lemma|def|abbrev|structure <name> in lean/CIRISHolon/**/*.lean (last dotted component), or be 'none' with its reason on the same line (lines 174-181, 255-260); at least one witness line is required. SPEC_GOLDWORM's precedent: 'witness: `read` (lean/CIRISHolon/Read.lean ...)'. A comparison of engines proves nothing in Lean: 'witness: none (the stake compares programs' outputs in bits and times; no Lean claim is made)' is the form, with CLAUDE.md step 0's spine read stated (M-SPINE-UNREAD).",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/Audit/prereg_audit.py:174-181,255-260; engine/kernel/SPEC_GOLDWORM.md:33",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "audit: misfits line",
+   "finding": "A 'misfits:' line is required (line 265); every M- id written anywhere must be in MISFITS.md (lines 261-264), so names like M-DEVICE-CLASS must be spelled exactly; ids listed under 'Names that are not misfits' (M-ADD, M-ORDER ...) also count as registered.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/Audit/prereg_audit.py:261-266",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "timing: KBENCH-1 stake",
+   "finding": "Frozen 2026-12-04. Both engines 'in one headless Chrome, in one page load each, on the same machine, one after the other and then in the reverse order' (line 18-19). M2 'navigation start to the first frame presented, median of 9 loads'; M3 'median of 600 frames after 60 warm-up frames' (line 28-29). KG3 'quiet machine. The timing run is repeated once; M3 medians of the two runs agree to 10 % for each engine. Otherwise the run is repeated on a quieter machine.' (lines 39-40). Bar B1 a factor 2, 'this stake's working reading of \"significantly\"; it is not a derived number' (lines 52-53). Plants: one mark fewer, one colour byte, an empty frame for one engine (lines 63-67): all bit/picture plants, none of the timing.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/engine/kernel/KBENCH1_STAKE.md:3,18-19,28-29,39-40,46-53,63-67",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "timing: KBENCH-1 amendment 1",
+   "finding": "Before any timing: M3 changed from the median to the MEAN over 600 frames because 'A median over frames is the cost of a frame that takes no step, and hides the step'; M3a median and M3b step-frame mean reported beside; KG3 compares the means.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/engine/kernel/KBENCH1_AMEND1.md:3-13",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "timing: KBENCH-1 run 1, KG3 red",
+   "finding": "'NOT READ, the machine was not quiet': KG3 RED on all three windows (Rust 19.3 %, kernel 11.4 %; 6.5 % / 12.9 %; 27.6 % / 11.0 %) against the 10 % bar; 'by the stake no branch is taken. Other sessions held the load near 20 throughout.' Before the run 'the driver's wait limit was raised (a first attempt gave up after 100 s with no frame measured)'. KG3 was NOT amended: run 2 repeated the staked run on a faster kernel (fb9b25a2, 'no output bit changed') and KG3 read green (repeat spread at most 8.8 %).",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/engine/kernel/KBENCH1_RUN1.md:1-5,49-55; KBENCH1_RUN2.md:1-10",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "timing: what KBENCH-1 teaches this design",
+   "finding": "(1) KG3's 10 % was hand-set and was compared on a loaded box; the design's A-against-A band replaces it with a null measured in the same sessions. (2) Run 1's red gate stopped the read, correctly; run 2 changed the kernel, so its green is not a rerun of run 1. (3) KBENCH's harness: COOP/COEP for a 5-microsecond tick, crossOriginIsolated recorded, a fresh profile per timed load, Network.setCacheDisabled for M2, first frame in the warm-up, M1 counting the wasm plus its engine-specific glue raw and zlib -9. (4) KBENCH-1 as written would be refused by today's audit (no witness, no misfits line, 'inside T', 'gpu', 'quiet machine', '- **Rust:**' gate row, no failing statement for its plants, no carrier sector).",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/engine/kernel/kbench/KBENCH_NOTES.md:13-17,49-55",
+   "standing": "run here (audit)"
+  },
+  {
+   "topic": "timing: SPEC_GOLDWORM speed line",
+   "finding": "'Speed is reported for every producer (ns per byte, S32 on T2, warm, one thread) and decides nothing (the ruling of 2026-12-07; SPEC_S1X amendment 1).' Section 16: 'Nothing here says the traced object ... runs faster.' 'A new toolchain reruns GW3.'",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/engine/kernel/SPEC_GOLDWORM.md:574-575,899,904-905",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "timing: the ruling",
+   "finding": "SPEC_S1X amendment 1: 'The research lead's ruling, 2026-12-07: \"all holds lifted, forget performance targets\"' ... 'XG5, its saturation read and its plant XP21 are run when the machine allows and reported as they read. They decide no letter.'",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/engine/kernel/SPEC_S1X_AMEND1.md:20-30",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "timing: staked timing forms that held",
+   "finding": "SPEC_S1X XG5: 'five alternations, each pass at least ten seconds, ratio of medians', grace-sched status and nvidia-smi printed at start and end, an operation-count expectation (12 to 43) and a staked bar (at least 10); read RED at ratio 5.30 (S1X_RESULTS.md:166) and then ruled decides-nothing. SPEC_L2 L2G5: 'alternating kernel and instrument five times on the same core (both pinned with taskset -c <k>, the same k), and the ratio of the medians is read; no lane slice runs during an L2G5 job; grace-sched status at the start and end'. SPEC_COPIES G-C7 (after review M4 found a bar on a recorded best-of-five): 'The kernel and S1P run in one Node process, interleaved, five runs each ... each side's number is the median of its five runs'; its plant P-C7 '10^8 integer adds in cp_frame' read 33,008 us against 2,856: an added-work timing plant, the precedent for the design's doubled-work plant.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/engine/kernel/SPEC_S1X.md:446-466; S1X_RESULTS.md:166; SPEC_L2.md:427-430; SPEC_COPIES.md:440-442; copies_prefreeze/REVIEW.md:85-92; COPIES_RESULTS.md:31,91",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "timing: other in-tree interleaving",
+   "finding": "FAST_NOTES: 'measured in Node (V8), not in Chrome, on a shared machine (load 8 to 20) ... the \"interleaved\" figures time the older and the newer kernel in the same process, alternating, and are the ones to trust.' holon-draw README: three arms interleaved, 'each run in a fresh page, 5 runs each, 3 s to settle and 6 s measured'.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/engine/kernel/FAST_NOTES.md:7-8; engine/crates/holon-draw/README.md:262-266",
+   "standing": "read here, taken as generated"
+  },
+  {
+   "topic": "timing: no stake on record has an A-against-A null band",
+   "finding": "None of KBENCH-1, XG5, L2G5, G-C7 derives its noise bar from a same-design null; KBENCH-1's 10 % and XG5's factors are hand-set; G-C7 reads medians with no band. The design's A-against-A band and its count-of-null-draws false-separation chance are new to the record here (searched: engine/kernel and conformance for 'ratio of medians', 'interleav', 'alternations').",
+   "ref": "grep over engine, conformance, PROCESS.md, study",
+   "standing": "searched here, scope stated"
+  }
+ ],
+ "seen": [
+  "H-W 2.64 ms per byte, H-S 2.68 ms per byte, R-N 1.11, R-W 1.71 (S32 on T2, one thread, node v20, the lead's machine) (engine/kernel/gate_gw/STEP3_RECORD.md:47-49; STEP2_RECORD.md:45-48: R-N 256 bytes in 0.285 s, R-W 437 ms)",
+  "kindscope-engine: 135 ms for a 256-byte forward pass, 229 ms reverse, in node on RATCHET's machine (ratchet experiments/kindscope/wasm/README.md:46); parity_result.txt: forward 256 bytes 124 ms, backward 204 ms, forward 64 bytes 27 ms; worst logit difference 1.5064e-5 against NumPy float64 over 10 cases, 0 failing (ratchet experiments/kindscope/wasm/parity_result.txt:11-12); README: logits within 1.6e-5, writes within 3.5e-6 (wasm/README.md:22)",
+  "kindscope-engine built with RUSTFLAGS -C target-feature=+simd128, opt-level 3, lto (ratchet experiments/kindscope/wasm/build_site.py:15; Cargo.toml:12-13); 78 KB (wasm/README.md:3)",
+  "KBENCH-1 run 1: KG3 repeat spread Rust 19.3 / kernel 11.4 %, 6.5 / 12.9 %, 27.6 / 11.0 % against a 10 % bar, load near 20 (engine/kernel/KBENCH1_RUN1.md:51-55); run 2: spread at most 8.8 %, kernel/Rust mean 0.257, 0.254, 0.264 (KBENCH1_RUN2.md:89-95)",
+  "KBENCH: Chromium performance.now tick 5 microseconds with COOP/COEP, 100 microseconds without (engine/kernel/kbench/KBENCH_NOTES.md:15-16)",
+  "XG5 ratio 5.30 against a staked 10 (engine/kernel/S1X_RESULTS.md:166)",
+  "G-C7: kernel 9,968 us a frame (runs 9,775 to 10,108), three S1P 5,261 (5,147 to 5,413), referee native 17,290; plant P-C7 33,008 against 2,856 (engine/kernel/COPIES_RESULTS.md:31,91)",
+  "WGSL S0: kernel.wasm V8 one thread 0.0041 ms a frame against GPU one window 5.975 ms (engine/kernel/WGSL_RESULTS.md:89-96)",
+  "L2 native over port 3.00 and 3.11 (engine/kernel/L2GPU_NATIVE_RESULTS.md:30-36)",
+  "M-PLACEMENT-LOTTERY: d=101 verdict 0.822 unpinned, 1.201 P-core, 0.989 E-core; d=221 0.754 / 0.895 / 1.005; pinning cut spread from 15-29 % to 1.1-1.7 % (conformance/gravity/MISFITS.md:50, another machine)",
+  "M-DEVICE-CLASS: GPU and CPU agree to 3.033e-15 relative, differ bitwise on 188,363 of 207,025 entries (conformance/gravity/MISFITS.md:45)",
+  "Audit keyword table: 86 keywords, 32 misfits; 78 of 110 registry ids unarmed (Audit/prereg_audit.py, run 2026-12-21)",
+  "Design text audit: 8 keyword hits (parity, loop, plant, local, inside T, gpu, sha256, timeout), 7 uncited; baseline and plant-sector text checks fire (gap-priorart/scan.out)",
+  "prereview_check on scratch drafts: no reserve block PASSED; 'stay unread' REFUSED; reserve block with empty points REFUSED (gap-priorart/t/)",
+  "TinyStories-train ranges named by RATCHET stakes: 0-80M read and scored (FOLD-2, FOLD-2B, READ-1, FRESH-1, FIT), 80-82M ORIGIN-1 scored, 82-84M PATH-1 scored, 84-86M PATH-2 sealed (30 of 120 windows run, nothing scored), 86-88M GEN-1 sealed, 88-90M ABG-1 sealed (ratchet PREREG files and HOLD.md:8-11)",
+  "GoldWorm v6 model.safetensors 11,231,288 bytes sha256 31729a9d...3521, 2,757,504 parameters, MIT (ratchet experiments/kindscope/vendor/goldworm-v6/README.md:7-21)"
+ ],
+ "gaps": [
+  "No web search: every credit marked 'own knowledge' (TinyStories, GELU, layer norm, KV-cache treatment, ONNX/ONNX Runtime, rten's author, safetensors, WebAssembly PLDI 2017, Jangda et al., Barrett et al., WebLLM, TensorFlow.js, benchmarking papers, SplitMix64's title) is unverified here; the GoldWorm DOI 10.57967/hf/10547 not looked up.",
+  "PRIOR_ART.md has no row for any of these; proposing rows is a root-document change and the research lead's (CLAUDE.md 'Show first').",
+  "Whether a fresh Playwright browser context starts with an empty compiled-WebAssembly code cache in Chromium 158 was not checked (no engine runs in this stage); COLD needs a probe for it.",
+  "onnxruntime-web 1.31.1's thread clamp without cross-origin isolation and rten's support for a with-past graph were not read in their sources.",
+  "TinyStories-train.txt's length and any range past 90,000,000 not read; not needed by this design.",
+  "The function gate's floor (each tolerance arm's distance to the kernel on the TRUE graph) has no derivation before a run; the stake must stake it as measured, with its plants' landing on paper (M-PLANT-OBS) given as a computed count, not a distance.",
+  "KBENCH-1 was frozen without the prereg audit (its file name is not *_PREREG.md); whether the lead wants this stake named *_PREREG.md (so CI audits it) or kept as a STAKE file is open."
+ ],
+ "serves": "It gives the stake its credits by name with the search scope stated, the sealed text ranges and the exact prereview and audit forms a no-dataset timing stake must meet, and the timing lessons on record, so the drafted GW-INFER-1 answers the lead's comparison without breaching another registration or repeating a known timing fault.",
+ "files_written": [
+  "/tmp/claude-0/s/198441886345/scratchpad/study-fwd/kernel.gw.infer1/read/gap-priorart.json",
+  "/tmp/claude-0/s/198441886345/scratchpad/study-fwd/kernel.gw.infer1/gap-priorart/design.txt",
+  "/tmp/claude-0/s/198441886345/scratchpad/study-fwd/kernel.gw.infer1/gap-priorart/scan.py",
+  "/tmp/claude-0/s/198441886345/scratchpad/study-fwd/kernel.gw.infer1/gap-priorart/scan.out",
+  "/tmp/claude-0/s/198441886345/scratchpad/study-fwd/kernel.gw.infer1/gap-priorart/t/A.md",
+  "/tmp/claude-0/s/198441886345/scratchpad/study-fwd/kernel.gw.infer1/gap-priorart/t/B.md",
+  "/tmp/claude-0/s/198441886345/scratchpad/study-fwd/kernel.gw.infer1/gap-priorart/t/C.md"
+ ],
+ "tools_run": [
+  "grep/sed over PRIOR_ART.md, MISFITS.md, SPEC_GOLDWORM.md, KBENCH1_*, SPEC_S1X*, SPEC_L2.md, SPEC_COPIES.md, COPIES_RESULTS.md, WGSL_RESULTS.md, KBENCH_NOTES.md",
+  "grep over RATCHET PREREG_*.md, HOLD.md, vendor/goldworm-v6 README/LICENSE/upstream README, wasm/README.md, parity_result.txt, build_site.py",
+  "git -C ratchet show HEAD:experiments/kindscope/OBJECT_DESIGN.md",
+  "python3 -B gap-priorart/scan.py design.txt (imports Audit/prereg_audit.py)",
+  "python3 Audit/prereview_check.py on three scratch drafts",
+  "python3 -B Audit/prereg_audit.py engine/kernel/SPEC_GOLDWORM.md engine/kernel/KBENCH1_STAKE.md"
+ ]
+}

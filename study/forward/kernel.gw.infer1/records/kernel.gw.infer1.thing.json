@@ -1,0 +1,137 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.gw.infer1.thing",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "definition",
+ "found": "2026-12-21",
+ "says": "The thing studied is lane GW's two committed modules, engine/kernel/gw.wasm (5,518 bytes, sha256 319939cf...a9c6, 126 pages) and engine/kernel/kernel.wasm (279,697 bytes, sha256 ce5ead1d...57d8, 1786 pages), each computing the traced forward pass of SPEC_GOLDWORM section 4 on a core and a byte sequence. A set of weights is a traced core of 76 f32 tensors: 27 cores written by rule (4 pinned, 10 sweep, HOT, COLD, ZEROS, 4 ungated, 3 v6-skeleton with a drawn object and their 3 ungated twins) and 7 sequences written by rule. The producers in the bit class (same f32 operations in the same order) are K-S, K-J (Node), K-S/C, K-J/C (Chromium), H-R (the Rust referee), R-N, R-W, R-W/C (RATCHET's trace engine) and B-JS; the tolerance class (another order of f32 operations, never compared in bits) is KS (RATCHET's page engine), ORT (onnxruntime-web 1.31.1) and RT (rten, the fork emooreatx/rten at 753d1fdb, optimised release build). The regime: one container (x86-64 Xeon 2.10 GHz, 4 threads, 15 GiB, no GPU), Node v22.23.5, Chromium 158.0.8127.88 through Playwright 1.63.0, one thread an arm, every byte named by sha256.",
+ "about": {
+  "what": "instrument",
+  "name": "GW-INFER-1: lane GW (gw.wasm 319939cf, kernel.wasm ce5ead1d), its cores, sequences, producers and regime"
+ },
+ "when": "Written 2026-12-21 from draft 5 of the stake GW_INFER1_STAKE.md at commit 8f12a942 (stake sha256 c38bab45..., local, not pushed, not frozen), after 5 rounds of review, before the freeze; reviewers were other Claude models (families opus and sonnet), not another maker's. The two reads of draft 5 (one sonnet, one opus) both give the verdict freeze; their files are in the worktree, not committed. Nothing in the plan has been built, timed or run. Edges. In: the 256 logits after every byte; the refusal step on a core that overflows; the time of a warm pass of 256 bytes on one thread; the time from first fetch to first logits in a fresh browser; the bytes of each engine, glue and weights file. Out: quality of any kind; the lane's other views; the device tier and WebGPU (no GPU, no adapter in this Chromium); other browsers and machines; equality between the bit class and the tolerance class. The stake stands on no theorem for its quantities: its witness line is none (lean/CIRISHolon/Paid2.lean:15-17, the rounding bounds \"do not bind the kernel's bytes\"); its three arguments (equality transitive on sha256-equal files, G8 condition (ii) from the VOID rule as a metric inequality, the false-separation bound 6/((M+1)(M+2)(M+3)) under exchangeable draws and independent sessions) are stated in sections 14, 8 and 7, and no proof record is written for them.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8f12a942c372ff11fdc86d20889eac0b64f39494",
+     "path": "conformance/omega/GW_INFER1_STAKE.md",
+     "at": "the stake block (kernel tier, regime, cores, sequences, work count); section 1, \"The thing studied\", \"The two classes\"; section 3; sections 4 and 5"
+    }
+   },
+   "how": "read in this step; the commit is local, not pushed"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "319939cf24901a455ad4d87ce4cda6444ae80c9194be1417806e786475e2a9c6"
+    },
+    "at": "CIRISAI/CIRISHolon ee8e3fba2ff0a0015fed4f93c706249f07d20762 engine/kernel/gw.wasm"
+   },
+   "how": "the standalone module, digest computed from the bytes in the worktree"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ce5ead1d0b121d3c5351a825c99e1a3970541ad2377969e153b81969bdf657d8"
+    },
+    "at": "CIRISAI/CIRISHolon 53e4facad989892d6e49d772721882c22780d152 engine/kernel/kernel.wasm"
+   },
+   "how": "the joined module, digest computed from the bytes in the worktree"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a2fb6a5bf1d1e64dd5aa65cf9e60e3cafbd45492d883e33af070c1ba979cf2ff"
+    },
+    "at": "CIRISAI/CIRISHolon 7e69974d67fe9a4812bf94264ab06c99b6007f51 engine/kernel/SPEC_GOLDWORM.md"
+   },
+   "how": "the function (section 4) and the draw rule (section 9), FROZEN 2026-12-08; taken as generated"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "535272f93a4fd3d8ac264a4572384222e2a319e63fda17ef94072601d54866a8"
+    },
+    "at": "CIRISAI/CIRISHolon ee8e3fba2ff0a0015fed4f93c706249f07d20762 engine/kernel/pinsgw.json"
+   },
+   "how": "the lane's 16 pins, rerun in gate G2; taken as generated"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ce888a5e3c1f2939e1a1ed9d43fc83eceb6009ab89d1fe8c77b140f2731c8eb0"
+    },
+    "at": "CIRISAI/RATCHET 8e3ae80b35cd036cf9808e4339863af2457f97e8 experiments/trace_engine/src/lib.rs"
+   },
+   "how": "the trace engine (R-N, R-W, and H-R through the referee's Gw); taken as generated"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "84e8f9557a20023118f063b45f46b9188167623444776b0aa31d7540fc86b34d"
+    },
+    "at": "CIRISAI/RATCHET 8e3ae80b35cd036cf9808e4339863af2457f97e8 docs/kindscope/workbench/engine.wasm"
+   },
+   "how": "the page engine (arm KS); taken as generated"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "81ac4a0e14ac9a4e6e9f2ef730f9692daf02cb25b89eafe01356a1524a55beac"
+    },
+    "at": "study/forward/kernel.gw.infer1/SOUNDNESS.tsv (worktree forward/gw-infer1, not committed)"
+   },
+   "how": "the Read step's soundness table: 24 items checked by code, none unsound; one missing (CIRISStudy holds no harvested record of lane GW)"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "cores",
+   "value": "27",
+   "unit": "cores"
+  },
+  {
+   "name": "sequences",
+   "value": "7",
+   "unit": "sequences"
+  },
+  {
+   "name": "written steps a core other than HOT, every producer",
+   "value": "1736",
+   "unit": "steps"
+  },
+  {
+   "name": "logits over the 26 cores other than HOT, every producer",
+   "value": "11554816",
+   "unit": "logits"
+  },
+  {
+   "name": "written steps on HOT, expected",
+   "value": "1069",
+   "unit": "steps"
+  }
+ ],
+ "native": {
+  "id": "GW-INFER-1",
+  "label": "draft 5 (mend 4), not frozen"
+ }
+}

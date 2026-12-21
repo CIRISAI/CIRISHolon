@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "kernel.gw.infer1.use.cal1_s0",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "kindscope.cal1.s0"
+ },
+ "task": "none on GANTT.md (no row holds lane GW; the nearest is F8, \"Prove implementation equivalence\", as background or limit only; open for the research lead)",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "background",
+ "why": "RATCHET's CAL-1 port of GoldWorm v6, seen in passing by the Read step (the stake's appendix): it ties the v6 weights the V6Q skeleton cores borrow to the published model. The stake reads no quality figure and takes no bar from it. Taken as generated."
+}

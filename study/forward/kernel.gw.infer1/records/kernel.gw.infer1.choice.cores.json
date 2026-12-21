@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.gw.infer1.choice.cores",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "choice",
+ "found": "2026-12-21",
+ "says": "The plan draws its sets of weights by rule, with no dataset and nothing fitted: SPEC_GOLDWORM section 9's draw rule with a seed as parameter (SEED_GW 0x474F4C44574F524D for the four pinned cores, SEED_GI 0x4757494E46455231 for the rest); ten sweep cores GI_q_atoms over the edges and inside of q in [1, 64] and atoms in [1, 192]; HOT (wpe row 131 at 3e38, so every IEEE f32 producer refuses at the step at position 131); COLD (ut and az times 2^-64, v times 2^120, so subnormal values reach the logits); ZEROS (about one entry in eight set to a signed zero); four ungated cores (s and s2 at +0.0, the bridge to the dense page engine); and three cores of GoldWorm v6's trained skeleton from RATCHET's model.safetensors with a drawn object, with their ungated twins. Seven sequences: the lane's T1 to T4, and T5 (hashed bytes), T6 (256 bytes of 0xFF) and T7 (a reset at step 173). The cores' digests are committed alone after the freeze and before any engine reads a core outside the four pinned.",
+ "about": {
+  "what": "method",
+  "name": "GW-INFER-1 draft 5: the cores and sequences written by rule"
+ },
+ "when": "Written 2026-12-21 from draft 5 of the stake GW_INFER1_STAKE.md at commit 8f12a942 (stake sha256 c38bab45..., local, not pushed, not frozen), after 5 rounds of review, before the freeze; reviewers were other Claude models (families opus and sonnet), not another maker's. The two reads of draft 5 (one sonnet, one opus) both give the verdict freeze; their files are in the worktree, not committed. Nothing in the plan has been built, timed or run.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8f12a942c372ff11fdc86d20889eac0b64f39494",
+     "path": "conformance/omega/GW_INFER1_STAKE.md",
+     "at": "the stake block (cores, sequences); section 4; section 5; section 10's table of underived numbers (HOT's row 131, COLD's 2^-64 and 2^120, ZEROS's one in eight)"
+    }
+   },
+   "how": "read in this step; the commit is local, not pushed"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "cores",
+   "value": "27",
+   "unit": "cores"
+  },
+  {
+   "name": "sequences",
+   "value": "7",
+   "unit": "sequences"
+  }
+ ],
+ "native": {
+  "id": "GW-INFER-1",
+  "label": "draft 5 (mend 4), not frozen"
+ }
+}

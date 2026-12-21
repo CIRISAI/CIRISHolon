@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.gw.infer1.choice.runs",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "choice",
+ "found": "2026-12-21",
+ "says": "The plan makes 3 sessions, each from fresh processes and fresh browsers: session 1 in A B B A order with timed blocks alternating T2 then T5; session 2 reverses the arm order (B A A B) and the order of the equality producers; session 3 returns to A B B A, starts the alternation with T5, and adds the blind evaluator B-JS as a sixth producer of rule 1 on all 27 x 7 runs. The equality read is taken in every session and the three sessions' normalised logits files are compared byte for byte. Each session is twelve parts in fresh processes, none over one hour by the stake's arithmetic; a part whose recomputed estimate passes one hour stops before its read. Cost by arithmetic, nothing timed for it: about 11.5 to 15.5 h in all.",
+ "about": {
+  "what": "method",
+  "name": "GW-INFER-1 draft 5: the runs and what is varied"
+ },
+ "when": "Written 2026-12-21 from draft 5 of the stake GW_INFER1_STAKE.md at commit 8f12a942 (stake sha256 c38bab45..., local, not pushed, not frozen), after 5 rounds of review, before the freeze; reviewers were other Claude models (families opus and sonnet), not another maker's. The two reads of draft 5 (one sonnet, one opus) both give the verdict freeze; their files are in the worktree, not committed. Nothing in the plan has been built, timed or run.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8f12a942c372ff11fdc86d20889eac0b64f39494",
+     "path": "conformance/omega/GW_INFER1_STAKE.md",
+     "at": "the stake block (runs, cost); section 7, \"Sessions and parts\"; section 10"
+    }
+   },
+   "how": "read in this step; the commit is local, not pushed"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "sessions",
+   "value": "3",
+   "unit": "sessions"
+  },
+  {
+   "name": "parts a session",
+   "value": "12",
+   "unit": "parts"
+  },
+  {
+   "name": "cost estimate, low",
+   "value": "11.5",
+   "unit": "hours"
+  },
+  {
+   "name": "cost estimate, high",
+   "value": "15.5",
+   "unit": "hours"
+  }
+ ],
+ "native": {
+  "id": "GW-INFER-1",
+  "label": "draft 5 (mend 4), not frozen"
+ }
+}

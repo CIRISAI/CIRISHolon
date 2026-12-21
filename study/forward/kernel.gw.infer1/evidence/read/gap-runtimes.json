@@ -1,0 +1,179 @@
+{
+ "answer": "Read only, no engine run, 2026-12-21. (1) onnxruntime-web 1.31.1 ships only SIMD+threaded wasm; the CPU build is ort-wasm-simd-threaded.wasm, 14,848,852 B, sha256 4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d. A page imports dist/ort.wasm.min.mjs, sets env.wasm.wasmPaths to its own origin (or wasmBinary), numThreads=1 (no worker), proxy=false, simd default, and creates the session with executionProviders ['wasm']. More than one thread needs SharedArrayBuffer, i.e. a crossOriginIsolated page (COOP+COEP); otherwise ORT falls back to 1. The wasm always imports shared memory. int64 inputs work as BigInt64Array. Opset-24 op names are in the binary. session.run is a Promise, timed with performance.now() around await. Every run copies each input into the wasm heap and each output out, so a with-past loop copies the KV cache in and out per token: 2 x L x 2 x T x d x 4 bytes. onnxruntime-node 1.31.1 bundles a linux/x64 CPUExecutionProvider build; its postinstall fetches CUDA 12 unless ONNXRUNTIME_NODE_INSTALL=skip. (2) The rten fork 753d1fdb is the 0.25.0 line (crates.io at 0.28.0) and rten is not on npm: make wasm builds wasm32-unknown-unknown with +simd128 and wasm_api, then wasm-bindgen --target web, CLI pinned 0.2.105 by Cargo.lock. new Model(bytes) detects ONNX by content, so .onnx loads directly in a page. All 30 listed ops plus Sigmoid are registered; INT64 maps to Int32 and JS passes Int32Array. No atomics in the build: one thread. NL_BRIDGE.md records rten measured natively only, never in a browser (lines 530-531), and a GatherBlockQuantized rebase patch kept in a scratchpad (814-827). (3) An ONNX file can be hand-encoded from Node (nine message types, raw_data field 9, little-endian), or written with protobufjs 8.8.1 from onnx.proto 1.24.0. onnx-proto 8.0.1 is ONNX 1.10.2/IR 8. The committed check is a protobuf decode round trip in Node; the onnx wheel's checker needs numpy, protobuf and ml_dtypes and stays a scratchpad cross-check. (4) safetensors is a u64 LE header length, then a JSON header, then raw LE tensors. goldworm-v6 confirms this: header 4,656 B, 53 F32 tensors, file 11,231,288 B. (5) Recommendation: one extra arm, tract 0.23.12, a pure-Rust ONNX interpreter with wasm simd128 kernels, on the same .onnx behind a small wasm-bindgen host; otherwise none.",
+ "findings": [
+  {
+   "topic": "ORT-web dist",
+   "finding": "onnxruntime-web 1.31.1 dist holds only SIMD+threaded wasm builds: ort-wasm-simd-threaded.wasm 14,848,852 B (CPU/wasm EP, sha256 4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d), .jsep.wasm 29,520,971 B (5ab83617...1ff8f), .asyncify.wasm 28,747,738 B (ca319e95...944ec), .jspi.wasm 17,920,659 B (b89a3efc...a07fd5). Loader for the wasm-only EP: dist/ort.wasm.min.mjs 53,725 B. Tarball sha256 bdccdb9fbb9ab537247c0c734e9b1d2b1b338b4f2a09faa58f0dc1cfa27c312c.",
+   "ref": "ls -la dl/ortweb/x/package/dist; sha256sum dl/ortweb/x/package/dist/*.wasm",
+   "standing": "read"
+  },
+  {
+   "topic": "ORT-web one thread, no CDN",
+   "finding": "env.wasm flags: numThreads (1 = no worker spawned), simd (true|'fixed'|'relaxed'|false), wasmPaths (URL prefix string or {wasm, mjs} absolute paths), wasmBinary (bytes; overrides wasmPaths), proxy (default false; true moves execution into a worker), initTimeout. Serving ort-wasm-simd-threaded.{wasm,mjs} from the page's own origin and setting wasmPaths to that prefix, or passing wasmBinary, keeps the CDN out.",
+   "ref": "dl/ortcommon/x/package/dist/esm/env.d.ts:11-88",
+   "standing": "read"
+  },
+  {
+   "topic": "ORT-web threads and isolation",
+   "finding": "numThreads>1 without multithread support warns 'will not work unless you enable crossOriginIsolated mode' and falls back to 1; isMultiThreadSupported needs SharedArrayBuffer and a postMessage of one; with numThreads unset or 0 the backend sets 1 on a non-isolated page and min(4, ceil(logicalCores/2)) on an isolated one. More than one thread therefore needs COOP: same-origin and COEP: require-corp headers on the page and the wasm.",
+   "ref": "dl/ortweb/x/package/dist/ort.wasm.mjs:1595-1612, 1784-1795, 3844-3849",
+   "standing": "read"
+  },
+  {
+   "topic": "ORT-web shared memory",
+   "finding": "The CPU wasm imports a shared memory (import a.a, 256..65536 pages, shared) and the .mjs creates WebAssembly.Memory({shared:true}) in every case, also at numThreads=1. That this instantiates on a non-isolated Chromium 158 page is a load check for the gate, not read here.",
+   "ref": "wasm-tools print ort-wasm-simd-threaded.wasm | grep memory; grep shared: ort-wasm-simd-threaded.mjs",
+   "standing": "read; open for the gate"
+  },
+  {
+   "topic": "ORT-web int64 and opsets",
+   "finding": "Tensor type 'int64' is BigInt64Array (constructor new Tensor('int64', BigInt64Array|bigint[], dims)); the wasm EP takes it as a CPU tensor. The 1.31.1 CPU wasm carries op names RMSNormalization (opset 23) and TensorScatter (opset 24), LayerNormalization, Gelu, Trilu; an opset-17 or 18 graph sits well inside it.",
+   "ref": "dl/ortcommon/x/package/dist/esm/tensor.d.ts:71,191,255; strings ort-wasm-simd-threaded.wasm",
+   "standing": "read"
+  },
+  {
+   "topic": "ORT-web run timing and copies",
+   "finding": "session.run returns a Promise; a page times it with performance.now() before and after await (SessionOptions also offers enableProfiling and env.trace). On the CPU path each input is _malloc'ed and copied with HEAPU8.set (ort.wasm.mjs:3007-3013) and each output is copied into a new typed array from HEAPU8.subarray (3336-3340); gpu-buffer/ml-tensor output locations exist only with WebGPU/WebNN. A with-past decode loop therefore copies past K/V in and present K/V out every step: 2 x L x 2 x T x d x 4 bytes at position T, plus logits; the alternative, a full-sequence run per token, recomputes O(T^2).",
+   "ref": "dl/ortweb/x/package/dist/ort.wasm.mjs:2929-3016, 3173, 3330-3341",
+   "standing": "read"
+  },
+  {
+   "topic": "ORT-node",
+   "finding": "onnxruntime-node 1.31.1 bundles bin/napi-v6/linux/x64/libonnxruntime.so.1 (47,552,704 B, sha256 f19a4da48c4c65e0cdccff82354482f657fa91a3455b66174195b94ca55b0e6f) and onnxruntime_binding.node (519,712 B, e3a10880...e231); provider CPUExecutionProvider is built in. install-metadata requires 'cuda12' for linux/x64, so the postinstall downloads CUDA EP binaries unless ONNXRUNTIME_NODE_INSTALL=skip or --onnxruntime-node-install=skip. Tarball sha256 d7a3de2b...2d22.",
+   "ref": "dl/ortnode/x/package/script/install-metadata.js:10-17; script/install.js:31-79",
+   "standing": "read"
+  },
+  {
+   "topic": "rten fork line",
+   "finding": "Fork emooreatx/rten at 753d1fdb (merge of upstream PR #1446, 2026-08-21, Robert Knight) declares version 0.25.0, edition 2024; crates.io max is 0.28.0 (2026-11-08). rten is not on npm (npm view rten: E404); package.json in the repo is name 'rten' 1.0.0 with files dist/* and index.js, so the wasm is built locally. The clone is depth 1.",
+   "ref": "git -C peek/emooreatx_rten show HEAD:Cargo.toml (lines 50-52); npm view rten; crates.io api rten",
+   "standing": "read"
+  },
+  {
+   "topic": "rten wasm build",
+   "finding": "make wasm = RUSTFLAGS='-C target-feature=+simd128' (RELAXED=y adds relaxed-simd) cargo build --features=wasm_api --release --target wasm32-unknown-unknown; wasm-bindgen ... --target web --weak-refs into dist/; wasm-opt -O2 if present. wasm-nosimd builds rten-nosimd_bg.wasm. Cargo.toml requires wasm-bindgen 0.2.100 for wasm32; Cargo.lock pins 0.2.105, so the wasm-bindgen CLI must be 0.2.105. wasm_api is a non-default feature; default features are contrib, onnx_format, rten_format.",
+   "ref": "peek/emooreatx_rten Makefile:47-66; Cargo.toml:95-116; Cargo.lock:888-889; tools/optimize-wasm.sh",
+   "standing": "read"
+  },
+  {
+   "topic": "rten loads .onnx directly",
+   "finding": "wasm_api Model::new(Vec<u8>) calls model::Model::load, which uses ModelOptions::with_all_ops().load and FileType::from_buffer: 'RTEN' magic, else a protobuf probe is_onnx_model, else v1 flatbuffer. A page can pass .onnx bytes with no rten-convert. The JS example fetches mobilenet.onnx and does new Model(modelData). NL_BRIDGE.md recorded the same for native Model::load_file.",
+   "ref": "peek/emooreatx_rten src/wasm_api.rs:21-26; src/model.rs:321-323,788-805; src/model/file_type.rs:32-60; js-examples/image-classification/classify-web.js:49-57",
+   "standing": "read"
+  },
+  {
+   "topic": "rten operator coverage",
+   "finding": "All 30 named ops are registered in the ONNX registry: Gather 168, MatMul 195, Gemm 172, Add 129, Sub 260, Mul 202, Div 156, Sqrt 257, ReduceMean 226, ReduceMax 225, ReduceSum 229, Exp 163, Tanh 264, Softmax 253, Concat 144, Slice 252, Where 271, Trilu 268, Cast 140, Unsqueeze 269, Squeeze 258, Reshape 232, Transpose 267, Pow 211, Erf 162, Gelu 171, LayerNormalization 186, Expand 164, Shape 246, Range 219; also Sigmoid 247.",
+   "ref": "git show HEAD:src/op_registry/onnx_registry.rs (lines as listed)",
+   "standing": "read"
+  },
+  {
+   "topic": "rten dtypes",
+   "finding": "rten has no i64 or bool tensors: the ONNX loader maps INT64 and BOOL to Int32. The JS API offers only Tensor.floatTensor(shape, Float32Array) and Tensor.intTensor(shape, Int32Array); 0.25.0 validates input types and shapes against model metadata.",
+   "ref": "src/model/onnx_loader.rs:332-339; src/wasm_api.rs:144-160; CHANGELOG.md 0.25.0 breaking changes",
+   "standing": "read"
+  },
+  {
+   "topic": "rten threads and SIMD in wasm",
+   "finding": "README: CPU only, WebAssembly SIMD supported, multithreaded by default natively (RTEN_NUM_THREADS). The wasm build sets only +simd128 (no +atomics, no bulk-memory threading, no wasm-bindgen-rayon), so in a page it runs on one thread. index.js binaryName() picks rten_bg.wasm when an i8x16.popcnt probe validates, else rten-nosimd_bg.wasm.",
+   "ref": "README.md:31-33,137-146; Makefile:47-56; index.js; src/threading.rs:66-91",
+   "standing": "read"
+  },
+  {
+   "topic": "rten JS calling sequence",
+   "finding": "import {init, Model, Tensor, binaryName} from rten/index.js; await init(fetch(dist/<binaryName()>)) (or initSync(bytes) in Node); model = new Model(u8); ids = model.inputIds(), model.outputIds(), model.nodeInfo(id).name()/shape(); outs = model.run(inIds, [Tensor...], outIds) synchronously; outs[i].floatData()/intData()/shape(); .free() releases (wasm-gemm.js frees each output). run allocates new output tensors each call and has no KV binding, so a with-past loop also round-trips the cache through JS arrays.",
+   "ref": "js-examples/image-classification/classify-web.js:1,49-57; image-classifier.js:47,74-80,108-124; tools/benchmarks/wasm-gemm.js:15-22,59-74; src/wasm_api.rs:74-98,166-182",
+   "standing": "read"
+  },
+  {
+   "topic": "NL_BRIDGE on rten in a browser",
+   "finding": "NL_BRIDGE.md picks rten 0.25 + rten-generate for wasm (1.69 MB wasm, WASM SIMD works) at line 16; records two loaders, ONNX direct with 7 contrib ops vs .rten with 0 (171-186); wasm_api non-default and contrib must stay on (120-126); rten cannot rewind a KV cache (498); the 'browser' backend timings (min 319.6, p50 336.7 ms) were taken natively and 'has never executed in a browser' (504-507, 530-531). The patch: a rebase of upstream branch gather-block-quantized (41b811b4) onto main, one file +22/-20, 507/507 tests, 63/63 bit-exact against ONNX Runtime, wasm32 builds, held in a session scratchpad and not sent upstream (814-827). MatMulNBits rejects zero_points (424-427). None of this touches fp32 Gather/MatMul graphs.",
+   "ref": "/home/user/cirisholon/.claude/wt-gw-infer/engine/NL_BRIDGE.md:16,120-126,171-186,424-427,498,504-507,530-531,814-827",
+   "standing": "taken as generated"
+  },
+  {
+   "topic": "ONNX from Node",
+   "finding": "Fields needed for a hand encoder (onnx 1.24.0 onnx.proto): ModelProto ir_version=1, producer_name=2, graph=7, opset_import=8; OperatorSetIdProto domain=1, version=2; GraphProto node=1, name=2, initializer=5, input=11, output=12, value_info=13; NodeProto input=1, output=2, name=3, op_type=4, attribute=5, domain=7; AttributeProto name=1, f=2, i=3, s=4, t=5, floats=7, ints=8, type=20 (FLOAT=1, INT=2, STRING=3, TENSOR=4, FLOATS=6, INTS=7); TensorProto dims=1, data_type=2 (FLOAT=1, INT32=6, INT64=7), name=8, raw_data=9 (fixed-width little-endian); ValueInfoProto name=1, type=2; TypeProto tensor_type=1; TypeProto.Tensor elem_type=1, shape=2; TensorShapeProto dim=1; Dimension dim_value=1, dim_param=2. IR_VERSION is 0x0E. About 6 MB of raw_data inline is far under the 2 GB protobuf limit. onnx-proto 8.0.1 (npm, sha256 b7df80b8...9ee4) bundles ONNX v1.10.2 (IR 8) on protobufjs ^6.11.2; protobufjs is at 8.8.1 and can load onnx.proto directly. onnxruntime-web also ships lib/onnxjs/ort-schema/protobuf/onnx.js.",
+   "ref": "scratchpad .../kernel.gw.infer1/onnx-1.24.0.proto:129,138-204,205-240,450-490,565-590,608-766,835-953 (unzipped from the wheel); dl/onnxproto/x/package/package.json",
+   "standing": "read"
+  },
+  {
+   "topic": "Validating an ONNX file without inference",
+   "finding": "Three routes, none an inference: (a) decode the written bytes back with protobufjs against onnx.proto and compare every field and the raw_data sha256 (Node, fits the house rule); (b) onnx.checker.check_model(full_check=True) with shape inference from the onnx 1.24.0 wheel (sha256 da67a0d1...6c78), which needs numpy>=1.26, protobuf>=6.31.1 and ml_dtypes>=0.5.4 installed beside it; (c) InferenceSession.create / new Model(bytes) load, which validates the graph and is an engine load, so it belongs after the freeze as a gate. A Python checker run from the scratchpad and never committed is not a 'Python campaign script in the repository', but a gate the record depends on must be reproducible from the repository, so (a) is the committed gate and (b) a cross-check whose output is recorded as a read.",
+   "ref": "unzip -p onnx-1.24.0...whl onnx-1.24.0.dist-info/METADATA; CLAUDE.md 'How a campaign runs' step 3",
+   "standing": "read; the rule's fit is a judgement for the research lead"
+  },
+  {
+   "topic": "safetensors",
+   "finding": "Format: 8-byte little-endian u64 N, then N bytes of UTF-8 JSON {name: {dtype, shape, data_offsets:[begin,end]}} plus optional __metadata__ string map, then the byte buffer, offsets relative to its start, tensors row-major little-endian. goldworm-v6/model.safetensors: N=4,656, data starts at 4,664 (8-aligned), 53 F32 tensors, no __metadata__, offsets contiguous in sorted-name order from 0 to 11,226,624, file 11,231,288 B = 8+4,656+11,226,624. Its tensors are a plain GPT (wte/wpe 256x192, six blocks of qkv 576x192, proj 192x192, mlp.fc 768x192, mlp.proj 192x768, ln1/ln2, ln_f, head 256x192), not the gated low-rank cores of lane GW, which sit on disk as raw f32 (4,394,496 to 5,721,600 B).",
+   "ref": "python3 -I header read of /home/user/cirisai/ratchet/experiments/kindscope/vendor/goldworm-v6/model.safetensors; ls data/cores",
+   "standing": "read"
+  },
+  {
+   "topic": "Other in-browser engines",
+   "finding": "transformers.js (@huggingface/transformers 4.3.2, 9.99 MB unpacked): wraps onnxruntime-web 1.31.0-dev; runs ONNX, wasm or WebGPU; a custom architecture needs a model_type it knows, and running the graph raw is ORT itself: no separate arm. wllama (@wllama/wllama 4.1.0, 11.66 MB): llama.cpp in wasm, GGUF only; a gated low-rank MLP is not a llama.cpp architecture: needs a converter plus C++ graph code: no. web-llm (@mlc-ai/web-llm 0.2.89, 14.42 MB): TVM-compiled model libraries, WebGPU required; this Chromium has no WebGPU adapter and a custom model needs MLC compilation: no. candle (candle-core 0.11.1, crate): wasm32, safetensors; a custom model is new Rust forward-pass code (a second implementation of the model, not a converter); candle-onnx is an interpreter of narrower coverage. tract (tract-onnx 0.23.12, crate, 2026-12-18): pure-Rust ONNX interpreter, tract-linalg has wasm32 simd128 f32 GEMM/GEMV, softmax, exp, act kernels; loads the same .onnx file; no current JS package (tractjs 0.4.0 dates from 2022), so a small wasm-bindgen host is written. burn (burn 0.23.0-pre.3, burn-onnx/burn-import): ONNX is turned into Rust source at build time, a code generator, ndarray or wgpu backend: a converter in effect: no.",
+   "ref": "npm view <pkg> version dist.unpackedSize dependencies; crates.io api; dl/tractlinalg/x/tract-linalg-0.23.12/src/wasm/ (mmm_f32_gemm.rs, mmm_f32_gemv.rs, softmax_rows.rs), src/lib.rs:92-93",
+   "standing": "read"
+  },
+  {
+   "topic": "Recommendation",
+   "finding": "At most one arm beyond ORT and rten: tract 0.23.12 in wasm32+simd128, loading the identical .onnx file, one thread, behind a wasm-bindgen host of a few functions (load bytes, run, read output). It adds a third independent ONNX implementation with its own wasm SIMD kernels at no converter cost. If the host is judged out of scope, none.",
+   "ref": "this return, findings 'Other in-browser engines'",
+   "standing": "recommendation"
+  }
+ ],
+ "seen": [
+  "onnxruntime-web 1.31.1 ort-wasm-simd-threaded.wasm: 14,848,852 B, sha256 4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d (npm tarball, dist/)",
+  "onnxruntime-web 1.31.1 ort-wasm-simd-threaded.jsep.wasm 29,520,971 B sha256 5ab8361783822d02a57d1e97cf2514bceb451a628f2b29ae0d7b6e618201ff8f; .asyncify.wasm 28,747,738 B sha256 ca319e9539cd0f1e291cf56074760121eaf39650f5dbf84b6e52c07f4b2944ec; .jspi.wasm 17,920,659 B sha256 b89a3efceeb6df2ba29a66fef59f48fd7b7c22a62af54c3cfe05e63863a07fd5",
+  "onnxruntime-web 1.31.1 ort-wasm-simd-threaded.mjs 24,738 B sha256 30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3; ort.wasm.min.mjs 53,725 B sha256 c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234",
+  "onnxruntime-web-1.31.1.tgz sha256 bdccdb9fbb9ab537247c0c734e9b1d2b1b338b4f2a09faa58f0dc1cfa27c312c, 34,586,352 B; unpacked 150,622,959 B (npm view)",
+  "ORT-web default threads on an isolated page: min(4, ceil(logicalCores/2)); on a non-isolated page 1 (ort.wasm.mjs:3844-3849). On this 4-thread machine an isolated page would pick 2.",
+  "ORT-web CPU wasm imports shared memory 256..65536 pages (wasm-tools print) even at numThreads=1",
+  "ORT-web per-run copies: inputs HEAPU8.set into _malloc (ort.wasm.mjs:3007-3013), outputs copied from HEAPU8.subarray into new typed arrays (3336-3340)",
+  "onnxruntime-node 1.31.1 linux/x64 libonnxruntime.so.1 47,552,704 B sha256 f19a4da48c4c65e0cdccff82354482f657fa91a3455b66174195b94ca55b0e6f; onnxruntime_binding.node 519,712 B sha256 e3a108803b8bd33c8e9691b52921c37bede7a6886251aa41219f053d268ee231; tarball 115,391,311 B sha256 d7a3de2b1bba92614abc74af909cc0ba4f4dd5347735418794edeb58cfef2d22",
+  "onnxruntime-node linux/x64 postinstall requirement: ['cuda12'] (script/install-metadata.js:13); skip with ONNXRUNTIME_NODE_INSTALL=skip",
+  "onnxruntime-common-1.31.1.tgz sha256 967acac0c2a22122461e526aeda07305da7289d94f276920d8a6919483f07bfc",
+  "rten fork 753d1fdb: version 0.25.0 (Cargo.toml), wasm-bindgen pinned 0.2.105 (Cargo.lock:888-889), requirement 0.2.100 (Cargo.toml:116); crates.io rten max 0.28.0 (2026-11-08); wasm-bindgen crate max 0.2.130",
+  "npm rten: E404, not published (npm view rten, 2026-12-21T04:16Z)",
+  "rten ONNX registry: 30 of 30 listed ops registered, plus Sigmoid (src/op_registry/onnx_registry.rs, 2,929 lines)",
+  "rten INT64 and BOOL mapped to Int32 (src/model/onnx_loader.rs:332-339)",
+  "NL_BRIDGE.md:16 rten 0.25 wasm 1.69 MB, WASM SIMD works (native build record)",
+  "NL_BRIDGE.md:504-507 'browser' backend min 319.6 ms, p50 336.7 ms, max 451.9 ms, measured natively; :530-531 never executed in a browser",
+  "NL_BRIDGE.md:822 rebased GatherBlockQuantized patch: 507/507 tests, 63/63 bit-exact against ONNX Runtime, wasm32 builds (taken as generated)",
+  "onnx-proto 8.0.1: ONNX v1.10.2, IR_VERSION 8, protobufjs ^6.11.2; tarball sha256 b7df80b870fb52a6161c2da4648d34bcf6d133310ce30e0b0db30d3c132d9ee4, 36,715 B",
+  "protobufjs latest 8.8.1 (npm view)",
+  "onnx 1.24.0 wheel sha256 da67a0d13099bcaf833890bc173e1a5b69687259188e8f56f7e497e2a2156c78; IR_VERSION 0x0E (onnx.proto:129); Requires numpy>=1.26, protobuf>=6.31.1, ml_dtypes>=0.5.4; not installed in python3 here (import onnx fails)",
+  "goldworm-v6 model.safetensors: header 4,656 B, data start 4,664, 53 F32 tensors, data 11,226,624 B, file 11,231,288 B; d=192, vocab 256, ctx 256, 6 blocks, mlp 768 (header read only)",
+  "lane GW cores on disk (raw f32, no header): S16 4,394,496 B; S32P 4,635,648 B; S32 and S32_OVERFLOW 4,836,864 B each; S64 5,721,600 B (data/cores, ls)",
+  "@huggingface/transformers 4.3.2, unpacked 9,990,867 B, depends on onnxruntime-web 1.31.0-dev.20260914-8d85527a0",
+  "@wllama/wllama 4.1.0, unpacked 11,655,032 B",
+  "@mlc-ai/web-llm 0.2.89, unpacked 14,423,473 B, WebGPU",
+  "tractjs 0.4.0 (2022-05-22), unpacked 32,643,839 B; tract-onnx 0.23.12 (2026-12-18); tract-linalg-0.23.12 crate sha256 4a005c6646c170ecee8dd1669f8e4ebddffd0d4f13dc9f0a7109a8a89b331bc8 with src/wasm/ simd128 kernels",
+  "candle-core 0.11.1 (2026-10-31); burn 0.23.0-pre.3, burn-onnx 0.23.0-pre.3, burn-import 0.22.0 (crates.io)"
+ ],
+ "gaps": [
+  "Whether the ORT-web CPU wasm, which always imports shared memory, instantiates on a non-isolated Chromium 158 page at numThreads=1 is not read; it is a load gate after the freeze (or serve the page cross-origin isolated in every arm so the regime is one).",
+  "Chromium coarsens performance.now() (to about 100 microseconds on a non-isolated page, about 5 microseconds when isolated): this is general Chromium behaviour, not read in a file here; the stake should time over enough runs or serve all arms isolated.",
+  "rten wasm build not made here (no engine work in this stage); wasm-bindgen-cli 0.2.105 has to be installed from crates.io, and wasm-opt is optional; its wasm size and sha256 are owed to the build step.",
+  "rten in a browser has no run on record anywhere (NL_BRIDGE.md:530-531); rayon on wasm32-unknown-unknown without atomics is read as one thread from the build flags, not observed.",
+  "tract's JS host is not written; its wasm size and op coverage for Trilu/LayerNormalization/Gelu at the chosen opset are not checked here (tract-onnx source not read).",
+  "The onnx Python checker cannot run from the wheel alone: numpy, protobuf>=6.31.1 and ml_dtypes are needed; whether a scratchpad-only Python cross-check is acceptable under 'No Python campaign scripts in the repository' is for the research lead.",
+  "The exact layer count and widths of the lane GW cores were not read in this part; the with-past copy cost is stated as a formula, not evaluated at the staked point."
+ ],
+ "serves": "It names, with sizes, digests and calling sequences, the general runtimes (ONNX Runtime web and node, rten, and one optional tract arm) that can run the same weights in the same Chromium page beside the GoldWorm kernel adapter, and what a Node-written ONNX or safetensors file needs, so GW-INFER-1 can stake those arms without a converter or a fresh read.",
+ "files_written": [
+  "/tmp/claude-0/s/198441886345/scratchpad/study-fwd/kernel.gw.infer1/read/gap-runtimes.json",
+  "/tmp/claude-0/s/198441886345/scratchpad/study-fwd/kernel.gw.infer1/onnx-1.24.0.proto",
+  "/tmp/claude-0/s/198441886345/scratchpad/study-fwd/kernel.gw.infer1/rten_onnx_registry.rs"
+ ],
+ "tools_run": [
+  "npm pack onnxruntime-web@1.31.1, onnxruntime-node@1.31.1, onnxruntime-common@1.31.1, onnx-proto into dl/ subfolders; tar -x; ls; sha256sum",
+  "npm view rten (E404), @huggingface/transformers, @wllama/wllama, @mlc-ai/web-llm, tractjs, protobufjs",
+  "curl crates.io API for rten, wasm-bindgen, candle-core, tract-onnx, burn, burn-import, burn-onnx; tract-linalg 0.23.12 crate download into dl/tractlinalg",
+  "git -C peek/emooreatx_rten show HEAD:<path> for README.md, Makefile, Cargo.toml, Cargo.lock, package.json, index.js, src/wasm_api.rs, src/model.rs, src/model/file_type.rs, src/model/onnx_loader.rs, src/op_registry/onnx_registry.rs, src/threading.rs, js-examples/image-classification/*, tools/benchmarks/wasm-gemm.js, docs/model-formats.md, CHANGELOG.md",
+  "grep/sed of ort.wasm.mjs, env.d.ts, tensor.d.ts, inference-session.d.ts; strings and wasm-tools print of ort-wasm-simd-threaded.wasm",
+  "unzip -p of the onnx 1.24.0 wheel (onnx.proto, METADATA)",
+  "python3 -I header-only read of goldworm-v6 model.safetensors",
+  "Grep/sed of engine/NL_BRIDGE.md"
+ ]
+}

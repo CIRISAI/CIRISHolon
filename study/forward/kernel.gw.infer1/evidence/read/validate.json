@@ -1,0 +1,510 @@
+{
+ "checked": [
+  {
+   "ref": "engine/kernel/SPEC_GOLDWORM.md",
+   "what": "instrument",
+   "checks": [
+    {
+     "check": "unchanged since freeze 7e69974d",
+     "by": "code",
+     "result": "no diff to HEAD 0aa4577b; 7e69974d is the only commit on the file"
+    },
+    {
+     "check": "freeze before every lane run",
+     "by": "code",
+     "result": "7e69974d ancestor of fe0e288c, 32329c37, 2cae9599, 0c986002, 65953260"
+    },
+    {
+     "check": "prereg_audit",
+     "by": "code",
+     "result": "ADMITTED"
+    }
+   ],
+   "standing": "sound with a limit",
+   "why": "frozen contract, unchanged, admitted, ahead of every run",
+   "limit": "OMEGA.md:149-151 S4, N1, N2 NEEDS AN AMENDMENT; no letter given (LANDING_INVENTORY.md:107); equality only, not quality or speed (:873-879, :897-908)"
+  },
+  {
+   "ref": "engine/kernel/gate_gw/STEP1_RECORD.md, conformance/omega/GOLDWORM_RULING1.md",
+   "what": "result",
+   "checks": [
+    {
+     "check": "ruling before rerun",
+     "by": "code",
+     "result": "32329c37 ancestor of 2cae9599"
+    },
+    {
+     "check": "log",
+     "by": "code",
+     "result": "gw0_ruling1.log 1 EXACT line"
+    }
+   ],
+   "standing": "sound",
+   "why": "ruling committed alone before GW0's rerun",
+   "limit": "the research lead may overrule the ruling"
+  },
+  {
+   "ref": "engine/kernel/gate_gw/STEP2_RECORD.md, pinsgw.json, pinsgw.sha256",
+   "what": "result",
+   "checks": [
+    {
+     "check": "pins self-consistent",
+     "by": "code",
+     "result": "19 of 19 file digests in pinsgw.json equal pinsgw.sha256"
+    },
+    {
+     "check": "pinned files in tree",
+     "by": "code",
+     "result": "0 of 19 (generated outputs)"
+    },
+    {
+     "check": "FIT32",
+     "by": "code",
+     "result": "pinsgw.json:5 'pending, digest to come'"
+    }
+   ],
+   "standing": "sound with a limit",
+   "why": "pins agree with themselves",
+   "limit": "pinned logit files must be regenerated to compare; no fitted core exists"
+  },
+  {
+   "ref": "engine/kernel/gate_gw/STEP3_RECORD.md:20",
+   "what": "result",
+   "checks": [
+    {
+     "check": "gw.wasm digest",
+     "by": "code",
+     "result": "319939cf...a9c6, 5,518 B equal"
+    },
+    {
+     "check": "kernel.wasm at 65953260",
+     "by": "code",
+     "result": "56f255de...5c89 equal"
+    },
+    {
+     "check": "gate logs",
+     "by": "code",
+     "result": "EXACT in gw4_gw, gw4_kernel, gategw_hw, gategw_hs; plantsgw.log 9 CAUGHT, 'every plant caught'"
+    },
+    {
+     "check": "certified copies",
+     "by": "code",
+     "result": "56f255de, ce5ead1d, 319939cf absent from engine/kernel/certified/"
+    }
+   ],
+   "standing": "sound with a limit",
+   "why": "the record's digests match the step-3 bytes",
+   "limit": "kernel.wasm in the tree is now ce5ead1d (279,697 B, 1,786 pages); no certified copy of any GW module"
+  },
+  {
+   "ref": "study/forward/land.all_2026_12_18.join/records/land.all_2026_12_18.join.kernel_gates.json",
+   "what": "study record",
+   "checks": [
+    {
+     "check": "checker",
+     "by": "code",
+     "result": "holds"
+    },
+    {
+     "check": "ground digest",
+     "by": "code",
+     "result": "landing_gates_summary.txt ba1ec0ff equal"
+    },
+    {
+     "check": "kernel digest",
+     "by": "code",
+     "result": "kernel.wasm today ce5ead1d = summary:2"
+    },
+    {
+     "check": "lane changes since step 3",
+     "by": "code",
+     "result": "only gategw.mjs and plantsgw.mjs, page count 1206 to 1786"
+    }
+   ],
+   "standing": "sound with a limit",
+   "why": "GW gates re-run EXACT on today's kernel per the record",
+   "limit": "'Not reviewed ... no second reader'; Apple M4 2026-12-18; full logs not in tree"
+  },
+  {
+   "ref": "engine/vendor/trace_engine/src/lib.rs, Cargo.toml",
+   "what": "instrument",
+   "checks": [
+    {
+     "check": "sha256 vs SPEC_GOLDWORM.md:159-160",
+     "by": "code",
+     "result": "ce888a5e, 1bc5d4ae equal"
+    }
+   ],
+   "standing": "sound",
+   "why": "vendored bytes are the bound bytes"
+  },
+  {
+   "ref": "synthetic cores S32 S16 S64 S32P S32_OVERFLOW, texts T1-T3",
+   "what": "evidence file",
+   "checks": [
+    {
+     "check": "regenerated digests vs gate_gw/logs/gwcore.log:1-8",
+     "by": "code",
+     "result": "8 of 8 equal"
+    }
+   ],
+   "standing": "sound",
+   "why": "the machine reader's regenerated cores are the pinned ones",
+   "limit": "synthetic, fitted to nothing"
+  },
+  {
+   "ref": "engine/kernel/KBENCH1_STAKE.md with AMEND1, AMEND2, RUN1, RUN2",
+   "what": "result",
+   "checks": [
+    {
+     "check": "stake and amendments before runs",
+     "by": "code",
+     "result": "3c0b45f2b, 7ac241e43, 7a79b388d ancestors of b18d21ba8; stake ancestor of ba44d9de0"
+    },
+    {
+     "check": "stake unchanged",
+     "by": "code",
+     "result": "yes"
+    },
+    {
+     "check": "run logs",
+     "by": "code",
+     "result": "kbench/runs run1/run2 present"
+    },
+    {
+     "check": "kernel since",
+     "by": "code",
+     "result": "kernel.wasm changed since fb9b25a2"
+    },
+    {
+     "check": "prereg_audit",
+     "by": "code",
+     "result": "REFUSED: no witness: line, no misfits: line, M-CONTROL-CANNOT-FAIL, no carrier-sector statement"
+    }
+   ],
+   "standing": "sound with a limit",
+   "why": "frozen before the read; RUN2 'Branch: Clears' at 0.257, 0.254, 0.264 (kernel/Rust mean frame, drawing scene)",
+   "limit": "a drawing scene, not GoldWorm; today's audit refuses it; kernel has moved"
+  },
+  {
+   "ref": "conformance/omega/TRACE_FRAME1_STAKE.md",
+   "what": "instrument",
+   "checks": [
+    {
+     "check": "prereg_audit",
+     "by": "code",
+     "result": "ADMITTED"
+    }
+   ],
+   "standing": "taken as generated",
+   "why": "draft, not frozen, BLOCKED on four questions"
+  },
+  {
+   "ref": "lean/CIRISHolon/Read.lean:67,73,79,94,118,126",
+   "what": "proof",
+   "checks": [
+    {
+     "check": "names at lines",
+     "by": "code",
+     "result": "6 of 6"
+    },
+    {
+     "check": "hypotheses",
+     "by": "reading",
+     "result": "read_axis hn : dot n n = 1; read_across h : dot n v = 0"
+    },
+    {
+     "check": "import, sorry",
+     "by": "code",
+     "result": "import line 46; 0 sorry; 0 axiom"
+    }
+   ],
+   "standing": "sound with a limit",
+   "why": "exist as cited",
+   "limit": "Lean not run here; width 3 exact reals"
+  },
+  {
+   "ref": "lean/CIRISHolon/ReadAny.lean:345,349,369,375,397,406,419,432",
+   "what": "proof",
+   "checks": [
+    {
+     "check": "names at lines",
+     "by": "code",
+     "result": "8 of 8"
+    },
+    {
+     "check": "hypotheses",
+     "by": "reading",
+     "result": "readMat_unnormalised ha : a \u2260 0; read_unnormalised none"
+    },
+    {
+     "check": "import, sorry",
+     "by": "code",
+     "result": "line 47; 0 sorry; 0 axiom"
+    }
+   ],
+   "standing": "sound with a limit",
+   "why": "the owed unnormalised-axis lemma exists",
+   "limit": "exact reals; nothing about float rounding or kernel bytes"
+  },
+  {
+   "ref": "lean/CIRISHolon/Paid2.lean:61,143,178,215,254",
+   "what": "proof",
+   "checks": [
+    {
+     "check": "names at lines",
+     "by": "code",
+     "result": "5 of 5"
+    },
+    {
+     "check": "hypotheses",
+     "by": "reading",
+     "result": "read_tier_error: ha, he0, he1, hd, h1-h4"
+    },
+    {
+     "check": "import, sorry",
+     "by": "code",
+     "result": "line 163; 0 sorry"
+    }
+   ],
+   "standing": "sound with a limit",
+   "why": "exist as cited",
+   "limit": "'these theorems do not bind the kernel's bytes' (Paid2.lean:15-17)"
+  },
+  {
+   "ref": "lean/CIRISHolon/Object.lean, Tier.lean, StraightLine.lean, ReadStack.lean",
+   "what": "proof",
+   "checks": [
+    {
+     "check": "names at lines, import, sorry",
+     "by": "code",
+     "result": "all present, imported, 0 sorry"
+    }
+   ],
+   "standing": "taken as generated",
+   "why": "background only"
+  },
+  {
+   "ref": "RATCHET 8e3ae80b experiments/trace_engine (lib.rs, Cargo.toml, trace.rs, wasm_vs_native.mjs)",
+   "what": "instrument",
+   "checks": [
+    {
+     "check": "sha256 vs SPEC_GOLDWORM.md:159-162",
+     "by": "code",
+     "result": "4 of 4 equal"
+    },
+    {
+     "check": "bound commit d60123e7 present",
+     "by": "code",
+     "result": "absent from the shallow clone"
+    }
+   ],
+   "standing": "sound with a limit",
+   "why": "HEAD bytes equal the bound bytes",
+   "limit": "d60123e7 itself not checkable here"
+  },
+  {
+   "ref": "RATCHET experiments/kindscope/PREREG_ABG1.md + .sha256 + ABG1_AMENDMENT_1.md",
+   "what": "instrument",
+   "checks": [
+    {
+     "check": "sha256sum -c",
+     "by": "code",
+     "result": "10 of 11 OK; trace_engine/src/lib.rs FAILED vs frozen fb03659e"
+    },
+    {
+     "check": "amendment records the move",
+     "by": "code",
+     "result": "ABG1_AMENDMENT_1.md:7 fb03659e to ce888a5e"
+    }
+   ],
+   "standing": "sound with a limit",
+   "why": "the one failed digest is the amended one",
+   "limit": "not scored: no ABG1 results file; waits on GEN-1"
+  },
+  {
+   "ref": "RATCHET experiments/phone_engine/PREREG_CALQ1.md",
+   "what": "result",
+   "checks": [
+    {
+     "check": "sha256sum -c",
+     "by": "code",
+     "result": "OK"
+    }
+   ],
+   "standing": "sound with a limit",
+   "why": "freeze file intact",
+   "limit": "freeze commit 695dd352 absent from clone"
+  },
+  {
+   "ref": "RATCHET experiments/kindscope/PREREG_CAL1.md, CAL1_RESULTS.md",
+   "what": "result",
+   "checks": [
+    {
+     "check": "sha256sum -c",
+     "by": "code",
+     "result": "OK"
+    },
+    {
+     "check": "results present",
+     "by": "code",
+     "result": "yes"
+    }
+   ],
+   "standing": "sound with a limit",
+   "why": "freeze file intact",
+   "limit": "freeze commit 87d8e38 absent from clone; torch run not re-run"
+  },
+  {
+   "ref": "RATCHET kindscope/wasm/cal_result.json, parity_result.txt",
+   "what": "result",
+   "checks": [
+    {
+     "check": "present",
+     "by": "code",
+     "result": "yes"
+    },
+    {
+     "check": "content",
+     "by": "reading",
+     "result": "bpb 1.007349096130 vs 1.007349040026, abs_diff 5.610e-8, 129,429 positions, 12 threads"
+    }
+   ],
+   "standing": "taken as generated",
+   "why": "engine check, not preregistered"
+  },
+  {
+   "ref": "RATCHET goldworm-v6 model.safetensors (vendor and workbench)",
+   "what": "evidence file",
+   "checks": [
+    {
+     "check": "sha256",
+     "by": "code",
+     "result": "both 31729a9d..., 11,231,288 B"
+    },
+    {
+     "check": "stated digest",
+     "by": "code",
+     "result": "vendor README.md:21, goldworm.py:24, wasm/build_site.py:10 each name it; upstream/ files name none"
+    }
+   ],
+   "standing": "sound with a limit",
+   "why": "the dense weights are the pinned ones",
+   "limit": "the pin is RATCHET's, not upstream's; upstream numbers self-reported"
+  },
+  {
+   "ref": "RATCHET kindscope/abg_export.py, HOLD.md, gen1_exploring_partial.txt",
+   "what": "evidence file",
+   "checks": [
+    {
+     "check": "abg_export.py digest",
+     "by": "code",
+     "result": "OK in PREREG_ABG1.sha256"
+    },
+    {
+     "check": "HOLD.md present",
+     "by": "code",
+     "result": "yes"
+    }
+   ],
+   "standing": "taken as generated",
+   "why": "the path to a fitted core exists only as code; the lead's hold of 2026-12-08 stands in RATCHET"
+  },
+  {
+   "ref": "CIRISStudy fields/models/ratchet/store",
+   "what": "study record",
+   "checks": [
+    {
+     "check": "study.py check",
+     "by": "code",
+     "result": "188 records, 174 hold, 14 fail; cal1, calq1, path1 statement records hold; their 3 experiments/*.json fail 'shape'"
+    }
+   ],
+   "standing": "sound with a limit",
+   "why": "the statement records hold",
+   "limit": "experiment files fail shape"
+  },
+  {
+   "ref": "CIRISStudy fields/nature/holon/store",
+   "what": "study record",
+   "checks": [
+    {
+     "check": "study.py check",
+     "by": "code",
+     "result": "6,351 records: 4,675 hold, 1,387 pending, 289 fail"
+    },
+    {
+     "check": "records naming GoldWorm",
+     "by": "code",
+     "result": "0"
+    }
+   ],
+   "standing": "missing",
+   "why": "no harvested record of lane GW"
+  },
+  {
+   "ref": "engine/NL_BRIDGE.md, engine/kernel/WGSL_RESULTS.md",
+   "what": "result",
+   "checks": [
+    {
+     "check": "exist at cited lines",
+     "by": "reading",
+     "result": "read by the options reader"
+    }
+   ],
+   "standing": "taken as generated",
+   "why": "lessons, not GoldWorm records"
+  },
+  {
+   "ref": "worktree history",
+   "what": "instrument",
+   "checks": [
+    {
+     "check": "shallow",
+     "by": "code",
+     "result": "true; 3 boundary commits incl. ee8e3fba2; ee8e3fba2's commit object names parent 65953260; rev-list --count HEAD 6,500"
+    }
+   ],
+   "standing": "sound with a limit",
+   "why": "ancestry to lane commits must go through the commit object",
+   "limit": "the task's '6,512 commits, whole history' does not match: 6,500 and shallow"
+  }
+ ],
+ "could_not_check": [
+  "Lean: not installed; theorems located, imports and sorry counted, not elaborated",
+  "RATCHET freeze-before-read for CAL1 (87d8e38), CALQ1 (695dd352), PATH1 (ffe486c5) and the bound commit d60123e7: absent from the 29-commit shallow clone",
+  "pinsgw.sha256's 19 logit/state/draw files: not in the tree; comparing them needs a referee or kernel run, which this step forbids",
+  "STEP3 and join gate logs re-run: not re-run (no engine runs in the read step); the join's full logs are not in the tree",
+  "KBENCH1 run JSON contents and the fb9b25a2 kernel's digest: not opened",
+  "Whether the research lead overruled GOLDWORM_RULING1: no overruling found by grep; not searched further"
+ ],
+ "tools_run": [
+  "git log / diff / merge-base --is-ancestor / cat-file / show in the worktree and RATCHET",
+  "sha256sum and sha256sum -c",
+  "python3 -B Audit/prereg_audit.py (SPEC_GOLDWORM.md, KBENCH1_STAKE.md, TRACE_FRAME1_STAKE.md)",
+  "python3 cirisstudy/format/study.py check (join folder, ratchet store, holon store)",
+  "grep/sed on lean/CIRISHolon",
+  "bash study/forward/kernel.gw.infer1/soundness.sh <cirisstudy> <ratchet> <cores dir>"
+ ],
+ "files_written": [
+  "/home/user/cirisholon/.claude/wt-gw-infer/study/forward/kernel.gw.infer1/SOUNDNESS.tsv",
+  "/home/user/cirisholon/.claude/wt-gw-infer/study/forward/kernel.gw.infer1/soundness.sh",
+  "/tmp/claude-0/s/198441886345/scratchpad/study-fwd/kernel.gw.infer1/read/validate.json",
+  "/tmp/claude-0/s/198441886345/scratchpad/study-fwd/kernel.gw.infer1/soundness.out"
+ ],
+ "serves": "It checks that the lane GW certificate, its pinned cores and RATCHET's dense weights and engines, which any comparison of hosted inference against other engines would stand on, are the bytes the records name today.",
+ "seen": [
+  "KBENCH1_RUN2.md:13 kernel/Rust mean frame 0.257, 0.254, 0.264 (drawing scene 1, headless Chrome, kernel fb9b25a2, 2026-12-04)",
+  "KBENCH1_RUN1.md:16 KG3 red, no branch",
+  "landing_gates_summary.txt:20-26 GW4 EXACT, gategw EXACT, 16 of 16 logits equal (Apple M4, kernel ce5ead1d, 2026-12-18)",
+  "wasm/cal_result.json:1 bpb 1.007349096130 vs 1.007349040026, 129,429 positions, 12 threads, wall 110.9 s",
+  "eval_results.json:150-153 max_abs_diff 3.1407546997070312, exact_context_bpc 1.0002055049144758, windowed_bpc 1.034207898785752, wall_sec 13.409 (upstream, self-reported)"
+ ],
+ "gaps": [
+  "kernel.wasm today (ce5ead1d) and gw.wasm have no copy in engine/kernel/certified/: a stake that replays on them should name or add them",
+  "No fitted GoldWorm core exists (FIT32 pending; GEN-1 unscored; RATCHET hold): 'different sets of weights' for lane GW are the four synthetic cores unless GEN-1 is run",
+  "Lane GW gives traced-object logits, not dense v6: dense v6 and a traced core are different models, so engine comparisons need a shared object",
+  "KBENCH1_STAKE is refused by today's audit; a new stake must carry witness: and misfits: lines",
+  "The review ledger's open S4/N1/N2 (T4 is 200 steps) bears on any T4-based comparison"
+ ]
+}

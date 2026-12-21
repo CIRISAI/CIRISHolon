@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.gw.infer1.question",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "question",
+ "found": "2026-12-21",
+ "says": "In the research lead's words (2026-12-21): \"I want to test the goldworm kernel adapter with different sets of weights against other inference options. There is a repo for evaluating another in browser option we can use. Use the study repo approach enhanced with the holon repo forward tooling\". In the stake's: on weights lane GW was never pinned on, in Node and in a Chromium page, does the kernel's GoldWorm lane (gw.wasm, kernel.wasm) give the same logits in bits as the other programs of its arithmetic class (the Rust referee, RATCHET's trace engine native, in Node and in a page, and the blind evaluator B-JS), and how do its warm time per byte, its cold start and its time across weight values stand beside the trace engine, RATCHET's page engine, ONNX Runtime Web and rten on the same function?",
+ "about": {
+  "what": "instrument",
+  "name": "GW-INFER-1: lane GW's gw.wasm and kernel.wasm beside other programs that compute the traced GoldWorm forward pass"
+ },
+ "when": "Written 2026-12-21 from draft 5 of the stake GW_INFER1_STAKE.md at commit 8f12a942 (stake sha256 c38bab45..., local, not pushed, not frozen), after 5 rounds of review, before the freeze; reviewers were other Claude models (families opus and sonnet), not another maker's. The two reads of draft 5 (one sonnet, one opus) both give the verdict freeze; their files are in the worktree, not committed. Nothing in the plan has been built, timed or run. Asked 2026-12-21 as the Ask (step 1) of a forward study. No row of GANTT.md holds lane GW; F8 (\"Prove implementation equivalence\") is the nearest, as background or limit only, open for the research lead. The Study field (models or nature) is open for the research lead and is not set here.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8f12a942c372ff11fdc86d20889eac0b64f39494",
+     "path": "conformance/omega/GW_INFER1_STAKE.md",
+     "at": "title; WHY THIS WORK; the stake block; section 1, \"The question\""
+    }
+   },
+   "how": "read in this step; the commit is local, not pushed"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7e69974d67fe9a4812bf94264ab06c99b6007f51",
+     "path": "engine/kernel/SPEC_GOLDWORM.md",
+     "at": "paragraph \"What it is\" (\"Tracing it is inference\")"
+    }
+   },
+   "how": "the function the lane hosts; taken as generated"
+  }
+ ],
+ "native": {
+  "id": "GW-INFER-1",
+  "label": "draft 5 (mend 4), not frozen"
+ }
+}

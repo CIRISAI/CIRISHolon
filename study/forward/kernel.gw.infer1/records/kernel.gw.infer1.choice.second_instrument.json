@@ -1,0 +1,45 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.gw.infer1.choice.second_instrument",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "choice",
+ "found": "2026-12-21",
+ "says": "The plan's second instrument is written by a blind author in a separate session started outside the repository from conformance/omega/GW_INFER1_SHEET.md alone, in Node with no packages: a generator of the 27 cores and 7 sequences (gen.mjs), B-JS, an evaluator that rounds to f32 after every operation and descends from neither RATCHET's lib.rs nor the WAT (eval.mjs), and a comparer of logits files that also computes the timing statistics (voids, medians, ln r, M, L, own bands) from raw timing files (cmp.mjs). The sheet gives no value and no expected result, names cores and sequences neutrally, and does not define separation, the sign rule or the bound, which the instrument applies to the values both comparers agree on. Gates G3 (generators equal by sha256), G4 (comparers on planted and real pairs), G7 (B-JS equal to K-S in bits on 20 runs, at most three exchanges naming only a step and a state) and G10b (timing statistics EXACT) check it.",
+ "about": {
+  "what": "method",
+  "name": "GW-INFER-1 draft 5: the second instrument by a blind author"
+ },
+ "when": "Written 2026-12-21 from draft 5 of the stake GW_INFER1_STAKE.md at commit 8f12a942 (stake sha256 c38bab45..., local, not pushed, not frozen), after 5 rounds of review, before the freeze; reviewers were other Claude models (families opus and sonnet), not another maker's. The two reads of draft 5 (one sonnet, one opus) both give the verdict freeze; their files are in the worktree, not committed. Nothing in the plan has been built, timed or run.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8f12a942c372ff11fdc86d20889eac0b64f39494",
+     "path": "conformance/omega/GW_INFER1_STAKE.md",
+     "at": "the stake block (second instrument); section 9; section 8, G3, G4, G7, G10b"
+    }
+   },
+   "how": "read in this step; the commit is local, not pushed"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b792ca0cbc5060cf055bc571435acd2e889a52c5",
+     "path": "conformance/omega/GW_INFER1_SHEET.md",
+     "at": "sections 0 to 10"
+    }
+   },
+   "how": "the sheet, unchanged since draft 3"
+  }
+ ],
+ "native": {
+  "id": "GW-INFER-1",
+  "label": "draft 5 (mend 4), not frozen"
+ }
+}

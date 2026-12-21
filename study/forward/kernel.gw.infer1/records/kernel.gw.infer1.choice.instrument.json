@@ -1,0 +1,33 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.gw.infer1.choice.instrument",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "choice",
+ "found": "2026-12-21",
+ "says": "The plan's first instrument is Node .mjs hosts, static pages and bash under engine/kernel/gw_infer1/, all written after the freeze and listed by sha256 in an instrument commit (gate G0): a core and sequence generator (cores.mjs), the K-S and K-J hosts in Node and a cross-origin isolated Chromium page, an ONNX graph generator that encodes and decodes the protobuf itself (onnx_gen.mjs, a batch graph and a with-past graph per core), a KS safetensors writer for the dense form of ungated cores (ks_write.mjs), a comparer, a timing harness with the seal and its separate scoring command (score_sealed.mjs), and run.sh; the Rust referee example gwrun.rs is a producer for equality, never timed. Equality is staked only inside the bit class; the tolerance arms enter only the function gate G8, which holds each to the kernel's function against planted graphs at ten times a measured floor.",
+ "about": {
+  "what": "method",
+  "name": "GW-INFER-1 draft 5: the instrument"
+ },
+ "when": "Written 2026-12-21 from draft 5 of the stake GW_INFER1_STAKE.md at commit 8f12a942 (stake sha256 c38bab45..., local, not pushed, not frozen), after 5 rounds of review, before the freeze; reviewers were other Claude models (families opus and sonnet), not another maker's. The two reads of draft 5 (one sonnet, one opus) both give the verdict freeze; their files are in the worktree, not committed. Nothing in the plan has been built, timed or run.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8f12a942c372ff11fdc86d20889eac0b64f39494",
+     "path": "conformance/omega/GW_INFER1_STAKE.md",
+     "at": "the stake block (rerun); section 3; section 6, rules 1 and 2; section 8 (G0 to G12); section 18"
+    }
+   },
+   "how": "read in this step; the commit is local, not pushed"
+  }
+ ],
+ "native": {
+  "id": "GW-INFER-1",
+  "label": "draft 5 (mend 4), not frozen"
+ }
+}

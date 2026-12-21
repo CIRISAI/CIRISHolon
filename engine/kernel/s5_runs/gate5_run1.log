@@ -1,0 +1,27 @@
+$ nice -n 19 node gate5.mjs kernel_s5.wasm
+# from engine/kernel, 2026-12-21T20:10:36Z, pins5.json absent
+M0 the record: run by `cargo test -p holon-kernel-ref --test kernel5_ref` (release and debug), read first, not here
+M1 bits: FAIL (pins5.json absent: no pinned value to compare)
+  M1 read: not read
+M2 the DECLARED inputs: FAIL (pins5.json absent: CONST5's four f64, fnv0, fnv1, the table's FNV and M2's three refused tables are not read)
+  M2 read: SCENE1: header and 144 of 144 rows equal the record's parse
+  M2 read: scenes [[0,1],[0,2],[1,2],[1,2],[1,2],[1,2]]
+  M2 read: CONST5 sinh 0x3fe94e3447de6488 cosh 0x3fe39627438cdd40 x6 0x3f9577699dd496be x12 0x3f3cccf07412f390; fnv0 0x12273c013bac4157 fnv1 0x339195416623ebe1; SCENE0 hashes to 0x12273c013bac4157, SCENE1 to 0x339195416623ebe1; CONST5's FNV 0x8bf730ad76996a09
+M3 the record regenerated: PASS
+  M3 read: 146 of 146 lines equal data/water_slab.txt; 19000 steps; T 301.4336 K
+M4 conservation: FAIL (slab5(0): momentum residual m_mom_peak 1.815566e+3 > m_mom_bound 2.316137e-5 amu A/ps; framed5: ledger_count 76 <= 2 E not read: E counts steps at which the pinned transition counter changed, and pins5.json carries it per frame (12 of 16 framed frames changed it))
+  M4 read: slab5(0): wander 4.248236e+1 against 0.05 x ke 5.690399e+1; drift -9.013529e-1 against 0.003 x ke 3.414240e+0; largest O-H deviation 2.811085e-13; m_mom_peak 1.815566e+3 against m_mom_bound 2.316137e-5
+  M4 read: slab5(1): mean T 299.7370 K; first O-O peak 2.825 A; hydrogen bonds donated 1.339864
+  M4 read: framed5: work equals the ledger's left-to-right sum at 32 of 32 frames; largest |(elf - work) - l0| 2.283943e+1 at frame 12 against its bound 3.539796e+1 (W_u 3.539796e+1, ke_u 1.092602e+3, sum |q| 6.704441e+3); framed wander 5.987409e+1; ledger_count 76; transitions 282
+M6 closure, the fence, and the across-the-face rule: PASS
+  M6 read: q1 -1.1417063050265, -U -2.4455984369995, q2 1.1417063050265, +U' 2.4170721277440; |q1 + q2| 5.573320e-14 against 1.468481e-11 (sum m|v|_1 8.233265e+1, x_max 12.550933)
+  M6 read: init_refusals 1,2,2,2,2,2,2,2,2; refusals 8,8,16,16,24,24; fine 8,24,32,32,40,48; skip 0,0,0,8,8,8; transitions 0,0,0,2,4,4; across 0,1,1,1,1,1; live 0,1,1,1,1,1; ledger rows 4; m_frame returns 8,7,7,1,7,7
+M7 one holon per composite: PASS
+  M7 read: 38 m_frame calls read (framed5 32, fence5 6); most mark records 576
+M9 regime: FAIL (pins5.json absent: the region list of S0 to S5 is not read)
+  M9 read: imports 0; memory 489 pages at all 15 reads (before and after every script); 19 of 19 bases by name equal SPEC_S5 section 2 (SCR5 0x1e8f800); validate exit 0; regions: not read
+M11 the table kinds: FAIL (pins5.json absent: wall5b needs rows5's table bytes, not run; pins5.json absent: rows5 not run; wall5, wall5b and rows5 against Mirror by bits not read)
+  M11 read: wall5 (K 40): epot0 6.369507529843 (0x40197a602e9133f8), from the kernel's centres of mass z 12.465563, -11.134437 bit-equal, from the declared positions 6.369507529843 (0.000000e+0 relative); floor -10.815491, ceiling 12; z velocity after 8 steps -2.037400, 1.395776 (oxygen -2.037400, 1.395776)
+M10 cost: wasm_bytes=159451 added=54198 over the fork base's 105253 (S5 data segments 38749, S5 code bodies 10992, the rest 4457); scene 1 us_per_step unframed=1641.1 framed=1333.7 (framed5's two halves, 128 steps each, closes and marks included; slab5(0) m_advance 1659.5); quench5_ms=25550 framed5_ms=388
+S5a kernel gates: 3/8
+# exit 1, 34 s wall

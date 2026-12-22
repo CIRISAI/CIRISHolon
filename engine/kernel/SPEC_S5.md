@@ -813,3 +813,43 @@ edited source. No gate and no plant has been run on it.
      divisions and square roots a pass; that is Amendment 9 item 6's question and stays the lead's.
 5. **The gate** is Amendment 9 item 5's, unchanged: every pin stands, two runs, the plants on the lists of
    Amendment 8, the joined half.
+
+## Amendment 11, the research lead's ruling: fixed-width `v128` lanes in S5's step (2026-12-22)
+
+**The ruling.** Asked whether "SIMD style" meant `v128` in S5's step with M9 and its plant amended to allow
+it, the research lead answered: "Yes please do". `SCAFFOLD.md` §2's regime already allows fixed-width
+`v128`, a lane being a fixed position in the order, and forbids relaxed SIMD.
+
+Written before the gates are rerun on the edited source. What was already seen, in the scratch folder: with
+items 2 to 4 in a copy of the source, `m_state_digest` after `m_init(1, fnv1)` and 3,800 steps is
+`0x2c4cc8147ff03dd5`, the committed module's; the step reads 0.561 to 0.575 ms against Amendment 10's 0.657
+to 0.677 on alternating runs (item 2 alone 0.602 to 0.606; items 2 and 3, 0.589 to 0.615). Switching parts
+off in scratch: the step without any pair passing the molecule test reads 0.28 ms, and with every pair
+passing and every site pair refused 0.41 ms, so a pair's bookkeeping costs as much as its arithmetic. No
+gate and no plant has been run on it.
+
+1. **M9's regime for S5.** `gate5.mjs` and `build.sh` (for a source folder that holds `99_water5.wat`)
+   validate with `--features=-relaxed-simd,-bulk-memory,-threads,-reference-types`: fixed-width SIMD on,
+   relaxed SIMD off. The joined kernel S0 to S4 keeps K7's flags. A new plant, `one_relaxed_madd`, puts one
+   `f64x2.relaxed_madd` in `$m_travel2`; its list is M9 alone.
+2. **`$m_travel2` on two lanes.** Lane 0 is molecule `m`, lane 1 is `m + 1`. Every `f64x2` instruction is
+   Amendment 9 item 1's scalar one a lane; `f64x2.max` is `f64.max` a lane; a lane whose `worst < 1e-12`
+   sets its bits of a mask and `v128.bitselect` keeps its sites from then on; the sweeps end when both
+   lanes are finished or at 200. No lane is reduced into the other.
+3. **The two hydrogens of `j` on two lanes.** For site `a` of `i`, when the LJ_SF row does not apply to
+   (species of `a`, hydrogen), the site loop takes `b = 0` alone and the site pairs `(a, 1)` and `(a, 2)`
+   go as lanes 0 and 1: `d`, `r2`, `inv`, `r`, and the COULOMB_SF row's `e` and `k`, each §3's expression a
+   lane. A lane is in unless `r2 >= rc2`. A lane that is out carries `+0.0` for `e` and for `k·d`. Then, in
+   the order `b = 1`, `b = 2`: `u`, `epot`, `fi[a]`, `fj[b]` and `asum_step` take the lane's values with
+   no branch. That is the same bits because each of those sums starts at `+0.0`, a sum in round-to-nearest
+   is `−0.0` only when both terms are, so none is ever `−0.0`, and adding or subtracting `+0.0` then leaves
+   every bit. When the row does apply, the site loop runs all three `b` as before.
+4. **A pair's bookkeeping.** The pair's scratch `fi`, `fj` is zeroed by nine `v128.store` in place of the
+   `$m_zero` call; `F5` gains `fi` and `fj` with x and y as two lanes and z alone; molecule `i`'s oxygen is
+   read once for all its pairs.
+5. **The plants whose text moved keep their fault and their lists.** `:530` changes both copies of the
+   tolerance. `:531` changes `$m_travel2`'s division of the hydrogen's update by the hydrogen's mass to the
+   oxygen's, on the two O-H constraints. `:534` drops `1.0/RC` in the lanes as well. Any other plant that
+   `--build-only` reports is re-pointed to the same fault and named in `S5_RESULTS.md`.
+6. **The gate** is Amendment 9 item 5's: every pin stands on two runs, 36 of 36 plants with the new one,
+   the joined half holds. M10 reports the step, and `WaterMd` is timed again on the same day.

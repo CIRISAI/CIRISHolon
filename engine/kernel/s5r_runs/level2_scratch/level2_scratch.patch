@@ -1,0 +1,1073 @@
+diff --git a/engine/crates/holon-kernel-ref/examples/level2_scratch.rs b/engine/crates/holon-kernel-ref/examples/level2_scratch.rs
+new file mode 100644
+index 00000000..b6b6a056
+--- /dev/null
++++ b/engine/crates/holon-kernel-ref/examples/level2_scratch.rs
+@@ -0,0 +1,673 @@
++//! SCRATCH: no stake, no gate, no pin. Reads, on the referee's `Mirror` with `level2_scratch.patch` applied,
++//! what the mesh above the element needs of rule 2: the object's far mass, the object at rest, a molecule in
++//! no element handed up alone beyond a guard, and a frame that walks.
++//!
++//! ```text
++//! cargo run --release -p holon-kernel-ref --example level2_scratch
++//! ```
++
++use holon_kernel_ref::water5::*;
++use holon_kernel_ref::water5b::mean_z;
++use holon_kernel_ref::water5r::*;
++use holon_render::tip3p::{ACCEL, K_B};
++
++fn table() -> Table5 {
++    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../kernel/src_s5/9a_table5.wat");
++    let text = std::fs::read_to_string(path).expect("src_s5/9a_table5.wat (pin5 writes it)");
++    parse_table_wat(&text).expect("9a_table5.wat parses")
++}
++
++#[derive(Clone, Copy)]
++struct Cfg {
++    name: &'static str,
++    k: i32,
++    p: i32,
++    mfar: f64,
++    ground: bool,
++    guard: f64,
++    /// Slab sides the frame's centre moves in +x over the 512 frames.
++    walk: f64,
++}
++
++struct Out {
++    halt: Option<usize>,
++    ratio: Vec<f64>,
++    first: Option<usize>,
++    work: f64,
++    bound: f64,
++    over: u64,
++    n_in: u64,
++    n_out: u64,
++    ret_n: u64,
++    de: f64,
++    t_fine: f64,
++    t_true: f64,
++    trans: i64,
++    skipped: f64,
++    coarse_mean: f64,
++    out_grp: f64,
++    out_lone: f64,
++    out_lone_max: usize,
++    far_max: f64,
++    oo_min: f64,
++    dp_max: f64,
++    rows_max: i32,
++    digest: u64,
++    vobj: f64,
++    refusals: i32,
++}
++
++fn dist2(a: [f64; 3], b: [f64; 3]) -> f64 {
++    let (dx, dy, dz) = (a[0] - b[0], a[1] - b[1], a[2] - b[2]);
++    ((dx * dx) + (dy * dy)) + (dz * dz)
++}
++
++fn run(t: &Table5, free: &Free5, c: &Cfg) -> Out {
++    let mut f = Mirror::new(t);
++    f.m_boot();
++    f.m_init(1, t.fnv1());
++    f.m_set_rule(c.k);
++    f.scr_set(c.mfar, c.ground, c.guard);
++    let side = f.m_side();
++    let cz = mean_z(&f);
++    let centre0 = if c.p == 1 { [0.5 * side, 0.5 * side] } else { [0.25 * side, 0.75 * side] };
++    let half = 0.25 * side;
++    f.m_set_frame(centre0[0], centre0[1], cz, half);
++    f.allow_halt();
++    let n = f.m_n() as usize;
++    let mut s = Vec::new();
++    for i in 0..n {
++        let mut inside = 0;
++        for q in 0..3 {
++            let pt = f.r5()[3 * i + q];
++            if f.m_in(pt) {
++                inside += 1;
++            }
++        }
++        if inside == 3 {
++            s.push(i);
++        }
++    }
++    let count = s.len() as f64;
++    let p0 = f.scr_momentum();
++    let true0 = f.true5();
++    let mut o = Out {
++        halt: None,
++        ratio: Vec::new(),
++        first: None,
++        work: f64::NAN,
++        bound: f64::NAN,
++        over: 0,
++        n_in: 0,
++        n_out: 0,
++        ret_n: 0,
++        de: f64::NAN,
++        t_fine: f64::NAN,
++        t_true: f64::NAN,
++        trans: 0,
++        skipped: f64::NAN,
++        coarse_mean: 0.0,
++        out_grp: 0.0,
++        out_lone: 0.0,
++        out_lone_max: 0,
++        far_max: 0.0,
++        oo_min: f64::INFINITY,
++        dp_max: 0.0,
++        rows_max: 0,
++        digest: 0,
++        vobj: 0.0,
++        refusals: 0,
++    };
++    let (mut kf, mut df, mut tt, mut cnt) = (0.0f64, 0.0f64, 0.0f64, 0.0f64);
++    let dof = f.m_dof() as f64;
++    let mut true_last = true0;
++    for h in 1..=FRAMES5R {
++        if c.walk != 0.0 {
++            let x = centre0[0] + ((h as f64 - 1.0) * ((c.walk * side) / (FRAMES5R as f64)));
++            f.m_set_frame(x, centre0[1], cz, half);
++        }
++        f.m_frame(1);
++        if f.halted() {
++            o.halt = Some(h);
++            break;
++        }
++        let rows = f.m_drain();
++        o.rows_max = o.rows_max.max(rows);
++        let r = f.r5().to_vec();
++        let (mut a, mut b) = (0.0f64, 0.0f64);
++        for &i in &s {
++            a = a + dist2(r[3 * i], free.o[h][i]);
++            b = b + dist2(free.o[h][i], free.o[0][i]);
++        }
++        let ratio = (a / count).sqrt() / (b / count).sqrt();
++        if o.first.is_none() && ratio >= 1.0 {
++            o.first = Some(h);
++        }
++        o.ratio.push(ratio);
++        let (fc, fh) = f.scr_fc();
++        let (mut coarse, mut og, mut ol) = (0usize, 0usize, 0usize);
++        for i in 0..n {
++            if f.m_coarse(i) != 0 {
++                coarse += 1;
++                continue;
++            }
++            let mut inside = 0;
++            for q in 0..3 {
++                if f.m_in(r[3 * i + q]) {
++                    inside += 1;
++                }
++            }
++            if inside == 0 {
++                if f.m_grp(i) >= 0 {
++                    og += 1;
++                } else {
++                    ol += 1;
++                }
++            }
++            let mut dx = r[3 * i][0] - fc[0];
++            dx = dx - (side * (dx / side).round());
++            let mut dy = r[3 * i][1] - fc[1];
++            dy = dy - (side * (dy / side).round());
++            let dz = r[3 * i][2] - fc[2];
++            let far = dx.abs().max(dy.abs()).max(dz.abs()) - fh;
++            o.far_max = o.far_max.max(far);
++        }
++        o.coarse_mean += coarse as f64;
++        o.out_grp += og as f64;
++        o.out_lone += ol as f64;
++        o.out_lone_max = o.out_lone_max.max(ol);
++        for i in 0..n {
++            for j in i + 1..n {
++                let mut d = [r[3 * i][0] - r[3 * j][0], r[3 * i][1] - r[3 * j][1], r[3 * i][2] - r[3 * j][2]];
++                d[0] = d[0] - (side * (d[0] / side).round());
++                d[1] = d[1] - (side * (d[1] / side).round());
++                o.oo_min = o.oo_min.min(((d[0] * d[0]) + (d[1] * d[1]) + (d[2] * d[2])).sqrt());
++            }
++        }
++        let (vfar, jg) = f.scr_far();
++        let p = f.scr_momentum();
++        let mut dp = 0.0f64;
++        for q in 0..3 {
++            let far = if c.ground {
++                ACCEL * jg[q]
++            } else if c.mfar != 0.0 {
++                c.mfar * vfar[q]
++            } else {
++                0.0
++            };
++            let d = (p[q] + far) - p0[q];
++            dp = dp + (d * d);
++        }
++        o.dp_max = o.dp_max.max(dp.sqrt());
++        o.vobj = ((vfar[0] * vfar[0]) + (vfar[1] * vfar[1]) + (vfar[2] * vfar[2])).sqrt();
++        if h >= 17 {
++            let (k1, d1) = f.fine_kin();
++            kf += k1;
++            df += d1 as f64;
++            tt += (2.0 * f.k_true()) / (K_B * dof);
++            cnt += 1.0;
++        }
++        if h == FRAMES5R {
++            true_last = f.true5();
++            o.digest = f.m_state_digest();
++        }
++    }
++    let frames = o.ratio.len() as f64;
++    o.coarse_mean /= frames;
++    o.out_grp /= frames;
++    o.out_lone /= frames;
++    o.t_fine = (2.0 * kf) / (K_B * df);
++    o.t_true = tt / cnt;
++    o.trans = f.m_transitions();
++    o.skipped = (f.m_skip() as f64) / ((f.m_skip() + f.m_fine()) as f64);
++    o.refusals = f.m_refusals();
++    if o.halt.is_none() {
++        o.de = true_last - true0;
++        f.m_set_frame(0.0, 0.0, 0.0, f64::INFINITY);
++        f.m_advance(1);
++        f.m_drain();
++        o.bound = f.rescue_close();
++        o.work = f.m_work();
++        let rr = f.rescue();
++        o.over = rr.unmatched_over;
++        o.n_in = rr.n_in;
++        o.n_out = rr.n_out;
++        o.ret_n = rr.ret_n;
++    }
++    o
++}
++
++fn show(c: &Cfg, o: &Out) {
++    let at = |h: usize| if o.ratio.len() >= h { format!("{:.4}", o.ratio[h - 1]) } else { "none".to_string() };
++    println!("## {}", c.name);
++    println!(
++        "  halt {:?}; ratio 16/32/64/128/256/512: {} {} {} {} {} {}; first at 1.0: {:?}",
++        o.halt, at(16), at(32), at(64), at(128), at(256), at(512), o.first
++    );
++    println!(
++        "  |m_work| {:.3e} against B {:.3e}; over-bar records {}; In {} Out {} returned {}; refusals {}",
++        o.work.abs(), o.bound, o.over, o.n_in, o.n_out, o.ret_n, o.refusals
++    );
++    println!(
++        "  true energy change {:+.6}; fine T {:.2} K; true-K T {:.2} K; transitions {}; skipped {:.4}",
++        o.de, o.t_fine, o.t_true, o.trans, o.skipped
++    );
++    println!(
++        "  coarse mean {:.1}; fine with no site inside: in an element {:.1}, alone {:.1} (most {}); farthest fine oxygen beyond the box {:.3} A",
++        o.coarse_mean, o.out_grp, o.out_lone, o.out_lone_max, o.far_max
++    );
++    println!(
++        "  smallest O-O {:.3} A; momentum with the object's share, largest change {:.3e}; object speed {:.3e}; rows a frame at most {}; digest 0x{:016x}",
++        o.oo_min, o.dp_max, o.vobj, o.rows_max, o.digest
++    );
++}
++
++// ------------------------------------------------------------------ the slab tiled 3 x 3 (scene 6)
++
++struct Free6 {
++    o: Vec<Vec<[f64; 3]>>,
++    de: f64,
++    temp: f64,
++}
++
++fn site0(m: &Mirror) -> Vec<[f64; 3]> {
++    (0..m.m_n() as usize).map(|i| m.r5()[3 * i]).collect()
++}
++
++fn run_free6(t: &Table5, nudged: bool) -> Free6 {
++    let mut u = Mirror::new(t);
++    u.m_boot();
++    assert_eq!(u.scr_init6(), 1);
++    u.m_set_bath(0, 300.0, 0.5);
++    if nudged {
++        // site 0 of the centre tile's first molecule
++        u.nudge(3 * (4 * 144), 0, 1.0e-10);
++    }
++    let dof = u.m_dof() as f64;
++    let e0 = u.m_e_pot() + u.m_e_kin();
++    let mut o = vec![site0(&u)];
++    let (mut tt, mut cnt) = (0.0f64, 0.0f64);
++    for h in 1..=FRAMES5R {
++        u.scr_frame();
++        o.push(site0(&u));
++        if h >= 17 {
++            tt += (2.0 * u.m_e_kin()) / (K_B * dof);
++            cnt += 1.0;
++        }
++    }
++    Free6 { o, de: (u.m_e_pot() + u.m_e_kin()) - e0, temp: tt / cnt }
++}
++
++fn ratio6(a: &Free6, b: &Free6, s: &[usize]) -> (Vec<f64>, Option<usize>) {
++    let count = s.len() as f64;
++    let mut out = Vec::new();
++    let mut first = None;
++    for h in 1..=FRAMES5R {
++        let (mut x, mut y) = (0.0f64, 0.0f64);
++        for &i in s {
++            x = x + dist2(a.o[h][i], b.o[h][i]);
++            y = y + dist2(b.o[h][i], b.o[0][i]);
++        }
++        let r = (x / count).sqrt() / (y / count).sqrt();
++        if first.is_none() && r >= 1.0 {
++            first = Some(h);
++        }
++        out.push(r);
++    }
++    (out, first)
++}
++
++struct Out6 {
++    s: Vec<usize>,
++    halt: Option<usize>,
++    ratio: Vec<f64>,
++    first: Option<usize>,
++    work: f64,
++    bound: f64,
++    over: u64,
++    n_in: u64,
++    n_out: u64,
++    ret_n: u64,
++    de: f64,
++    t_fine: f64,
++    t_in: f64,
++    trans: i64,
++    skipped: f64,
++    fine_mean: f64,
++    fine_max: usize,
++    out_grp: f64,
++    out_lone: f64,
++    far_max: f64,
++    skin_mean: f64,
++    skin_max: usize,
++    skin_depth: f64,
++    touched: usize,
++    oo_min: f64,
++    dp_max: f64,
++    rows_max: i32,
++    secs: f64,
++}
++
++fn beyond(r: [f64; 3], fc: [f64; 3], fh: f64, side: f64) -> f64 {
++    let mut dx = r[0] - fc[0];
++    dx = dx - (side * (dx / side).round());
++    let mut dy = r[1] - fc[1];
++    dy = dy - (side * (dy / side).round());
++    let dz = r[2] - fc[2];
++    dx.abs().max(dy.abs()).max(dz.abs()) - fh
++}
++
++fn run6(t: &Table5, free: &Free6, c: &Cfg) -> Out6 {
++    let clock = std::time::Instant::now();
++    let mut f = Mirror::new(t);
++    f.m_boot();
++    assert_eq!(f.scr_init6(), 1);
++    f.m_set_rule(c.k);
++    f.scr_set(c.mfar, c.ground, c.guard);
++    let side = f.m_side();
++    let l1 = side / 3.0;
++    // the mean of every site-0 z (water5b's mean_z divides by 144 whatever the count)
++    let cz = (0..f.m_n() as usize).map(|i| f.r5()[3 * i][2]).sum::<f64>() / (f.m_n() as f64);
++    let centre0 = if c.p == 1 { [1.5 * l1, 1.5 * l1] } else { [1.25 * l1, 1.75 * l1] };
++    let half = 0.25 * l1;
++    f.m_set_frame(centre0[0], centre0[1], cz, half);
++    f.allow_halt();
++    let n = f.m_n() as usize;
++    let mut s = Vec::new();
++    for i in 0..n {
++        let mut inside = 0;
++        for q in 0..3 {
++            let pt = f.r5()[3 * i + q];
++            if f.m_in(pt) {
++                inside += 1;
++            }
++        }
++        if inside == 3 {
++            s.push(i);
++        }
++    }
++    let count = s.len() as f64;
++    let p0 = f.scr_momentum();
++    let true0 = f.true5();
++    let mut o = Out6 {
++        s: s.clone(),
++        halt: None,
++        ratio: Vec::new(),
++        first: None,
++        work: f64::NAN,
++        bound: f64::NAN,
++        over: 0,
++        n_in: 0,
++        n_out: 0,
++        ret_n: 0,
++        de: f64::NAN,
++        t_fine: f64::NAN,
++        t_in: f64::NAN,
++        trans: 0,
++        skipped: f64::NAN,
++        fine_mean: 0.0,
++        fine_max: 0,
++        out_grp: 0.0,
++        out_lone: 0.0,
++        far_max: 0.0,
++        skin_mean: 0.0,
++        skin_max: 0,
++        skin_depth: 0.0,
++        touched: 0,
++        oo_min: f64::INFINITY,
++        dp_max: 0.0,
++        rows_max: 0,
++        secs: 0.0,
++    };
++    let (mut kf, mut df, mut kin, mut din, mut frames_read) = (0.0f64, 0.0f64, 0.0f64, 0.0f64, 0.0f64);
++    let mut touched = vec![false; n];
++    for h in 1..=FRAMES5R {
++        if c.walk != 0.0 {
++            let x = centre0[0] + ((h as f64 - 1.0) * ((c.walk * l1) / (FRAMES5R as f64)));
++            f.m_set_frame(x, centre0[1], cz, half);
++        }
++        f.scr_frame();
++        if f.halted() {
++            o.halt = Some(h);
++            break;
++        }
++        let rows = f.m_drain();
++        o.rows_max = o.rows_max.max(rows);
++        let r = f.r5().to_vec();
++        let v = f.v5().to_vec();
++        let f5 = f.scr_f5().to_vec();
++        let (mut a, mut b) = (0.0f64, 0.0f64);
++        for &i in &s {
++            a = a + dist2(r[3 * i], free.o[h][i]);
++            b = b + dist2(free.o[h][i], free.o[0][i]);
++        }
++        let ratio = (a / count).sqrt() / (b / count).sqrt();
++        if o.first.is_none() && ratio >= 1.0 {
++            o.first = Some(h);
++        }
++        o.ratio.push(ratio);
++        let (fc, fh) = f.scr_fc();
++        let (mut fine, mut og, mut ol, mut skin) = (0usize, 0usize, 0usize, 0usize);
++        let mut fine_o: Vec<[f64; 3]> = Vec::new();
++        for i in 0..n {
++            let far = beyond(r[3 * i], fc, fh, side);
++            if f.m_coarse(i) != 0 {
++                let pushed = (0..3).any(|q| f5[3 * i + q].iter().any(|&x| x != 0.0));
++                if pushed {
++                    skin += 1;
++                    o.skin_depth = o.skin_depth.max(far);
++                }
++                continue;
++            }
++            fine += 1;
++            fine_o.push(r[3 * i]);
++            if h >= 4 {
++                touched[i] = true;
++            }
++            let mut inside = 0;
++            for q in 0..3 {
++                if f.m_in(r[3 * i + q]) {
++                    inside += 1;
++                }
++            }
++            if inside == 0 {
++                if f.m_grp(i) >= 0 {
++                    og += 1;
++                } else {
++                    ol += 1;
++                }
++            }
++            if h >= 4 {
++                o.far_max = o.far_max.max(far);
++            }
++            if h >= 17 && inside == 3 {
++                for q in 0..3 {
++                    let m = if q == 0 { 15.9994 } else { 1.008 };
++                    let w = v[3 * i + q];
++                    kin += ((0.5 * m) * ((w[0] * w[0]) + (w[1] * w[1]) + (w[2] * w[2]))) / ACCEL;
++                }
++                din += 6.0;
++            }
++        }
++        if h >= 4 {
++            o.fine_mean += fine as f64;
++            o.fine_max = o.fine_max.max(fine);
++            o.out_grp += og as f64;
++            o.out_lone += ol as f64;
++            o.skin_mean += skin as f64;
++            o.skin_max = o.skin_max.max(skin);
++            frames_read += 1.0;
++        }
++        // the smallest O-O of a fine molecule to any molecule
++        for fo in &fine_o {
++            for j in 0..n {
++                let mut d = [fo[0] - r[3 * j][0], fo[1] - r[3 * j][1], fo[2] - r[3 * j][2]];
++                d[0] = d[0] - (side * (d[0] / side).round());
++                d[1] = d[1] - (side * (d[1] / side).round());
++                let dd = ((d[0] * d[0]) + (d[1] * d[1]) + (d[2] * d[2])).sqrt();
++                if dd > 0.0 {
++                    o.oo_min = o.oo_min.min(dd);
++                }
++            }
++        }
++        let (vfar, jg) = f.scr_far();
++        let p = f.scr_momentum();
++        let mut dp = 0.0f64;
++        for q in 0..2 {
++            let far = if c.ground {
++                ACCEL * jg[q]
++            } else if c.mfar != 0.0 {
++                c.mfar * vfar[q]
++            } else {
++                0.0
++            };
++            let d = (p[q] + far) - p0[q];
++            dp = dp + (d * d);
++        }
++        o.dp_max = o.dp_max.max(dp.sqrt());
++        if h >= 17 {
++            let (k1, d1) = f.fine_kin();
++            kf += k1;
++            df += d1 as f64;
++        }
++    }
++    o.fine_mean /= frames_read;
++    o.out_grp /= frames_read;
++    o.out_lone /= frames_read;
++    o.skin_mean /= frames_read;
++    o.touched = touched.iter().filter(|&&x| x).count();
++    o.t_fine = (2.0 * kf) / (K_B * df);
++    o.t_in = (2.0 * kin) / (K_B * din);
++    o.trans = f.m_transitions();
++    o.skipped = (f.m_skip() as f64) / ((f.m_skip() + f.m_fine()) as f64);
++    if o.halt.is_none() {
++        let true1 = f.true5();
++        o.de = true1 - true0;
++        f.m_set_frame(0.0, 0.0, 0.0, f64::INFINITY);
++        f.m_advance(1);
++        f.m_drain();
++        o.bound = f.rescue_close();
++        o.work = f.m_work();
++        let rr = f.rescue();
++        o.over = rr.unmatched_over;
++        o.n_in = rr.n_in;
++        o.n_out = rr.n_out;
++        o.ret_n = rr.ret_n;
++    }
++    o.secs = clock.elapsed().as_secs_f64();
++    o
++}
++
++fn show6(c: &Cfg, o: &Out6) {
++    let at = |h: usize| if o.ratio.len() >= h { format!("{:.4}", o.ratio[h - 1]) } else { "none".to_string() };
++    println!("## {}", c.name);
++    println!(
++        "  halt {:?}; {} molecules wholly inside at the start; ratio 16/32/64/128/256/512: {} {} {} {} {} {}; first at 1.0: {:?}",
++        o.halt, o.s.len(), at(16), at(32), at(64), at(128), at(256), at(512), o.first
++    );
++    println!(
++        "  |m_work| {:.3e} against B {:.3e}; over-bar records {}; In {} Out {} returned {}",
++        o.work.abs(), o.bound, o.over, o.n_in, o.n_out, o.ret_n
++    );
++    println!(
++        "  true energy change {:+.6}; fine T {:.2} K; T of the molecules wholly inside {:.2} K; transitions {}; skipped {:.4}",
++        o.de, o.t_fine, o.t_in, o.trans, o.skipped
++    );
++    println!(
++        "  frames 4 to 512: fine mean {:.1} (most {}); fine with no site inside: in an element {:.1}, alone {:.1}; farthest fine oxygen beyond the box {:.3} A",
++        o.fine_mean, o.fine_max, o.out_grp, o.out_lone, o.far_max
++    );
++    println!(
++        "  coarse molecules with a force on them: mean {:.1} (most {}), the farthest {:.3} A beyond the box; ever fine after frame 3: {}",
++        o.skin_mean, o.skin_max, o.skin_depth, o.touched
++    );
++    println!(
++        "  smallest O-O of a fine molecule {:.3} A; p_x, p_y with the object's share, largest change {:.3e}; rows a frame at most {}; {:.1} s",
++        o.oo_min, o.dp_max, o.rows_max, o.secs
++    );
++}
++
++fn tiled(t: &Table5) {
++    let e = 18.630983 / 3.0;
++    let nan = f64::NAN;
++    println!("# S4: the slab tiled 3 x 3 (1,296 molecules, side 55.892949 A), one frame");
++    let free = run_free6(t, false);
++    let floor = run_free6(t, true);
++    println!("unframed: energy change {:+.6} kJ/mol over 512 frames; temperature over frames 17 to 512 {:.2} K", free.de, free.temp);
++    let mut first = true;
++    let runs: Vec<(String, Cfg)> = {
++        let mut v = Vec::new();
++        for p in [1, 2] {
++            for (gname, g) in [("no guard", nan), ("guard e/2", 0.5 * e), ("guard e", e), ("guard 2e", 2.0 * e)] {
++                v.push((format!("position {p}, frame at rest, object at rest, {gname}"), Cfg { name: "", k: 2, p, mfar: 0.0, ground: true, guard: g, walk: 0.0 }));
++            }
++        }
++        v.push(("position 1, frame at rest, rule 2 with no far mass, guard e".to_string(), Cfg { name: "", k: 2, p: 1, mfar: 0.0, ground: false, guard: e, walk: 0.0 }));
++        v.push(("position 1, frame at rest, rule 1, no guard".to_string(), Cfg { name: "", k: 1, p: 1, mfar: 0.0, ground: false, guard: nan, walk: 0.0 }));
++        for walk in [0.5, 1.0] {
++            for (gname, g) in [("guard e/2", 0.5 * e), ("guard e", e)] {
++                v.push((format!("position 1, walk {walk} slab sides in 512 frames, object at rest, {gname}"), Cfg { name: "", k: 2, p: 1, mfar: 0.0, ground: true, guard: g, walk }));
++            }
++        }
++        v
++    };
++    for (name, mut c) in runs {
++        c.name = Box::leak(name.into_boxed_str());
++        let o = run6(t, &free, &c);
++        if first {
++            let (r, f1) = ratio6(&floor, &free, &o.s);
++            println!(
++                "floor (two unframed runs 1e-10 A apart) over position 1's molecules: ratio 16/32/64/128/256/512: {:.4} {:.4} {:.4} {:.4} {:.4} {:.4}; first at 1.0: {:?}",
++                r[15], r[31], r[63], r[127], r[255], r[511], f1
++            );
++            first = false;
++        }
++        show6(&c, &o);
++    }
++}
++
++fn main() {
++    assert!(!cfg!(debug_assertions), "run with --release");
++    let t = table();
++    if std::env::args().any(|a| a == "tiled") {
++        tiled(&t);
++        return;
++    }
++    let free = run_free5(&t, false);
++    let m_slab = 144.0 * ((2.0 * 1.008) + 15.9994);
++    let m8 = 8.0 * m_slab;
++    let mcube = 3.34e37 * ((2.0 * 1.008) + 15.9994);
++    let e = 18.630983 / 3.0;
++    let nan = f64::NAN;
++    println!("# S1: the object's far mass, the frame at rest (rule 2)");
++    for p in [1, 2] {
++        for (name, mfar, ground) in [("far mass 0 (S5r's rule 2)", 0.0, false), ("far mass 8 slabs", m8, false), ("far mass the cube's", mcube, false), ("the object at rest", 0.0, true)] {
++            let label: &'static str = Box::leak(format!("position {p}, {name}").into_boxed_str());
++            let c = Cfg { name: label, k: 2, p, mfar, ground, guard: nan, walk: 0.0 };
++            show(&c, &run(&t, &free, &c));
++        }
++    }
++    println!("# S2: a molecule in no element handed up alone beyond a guard, the frame at rest, the object at rest");
++    for p in [1, 2] {
++        for g in [0.0, 0.5 * e, e] {
++            let label: &'static str = Box::leak(format!("position {p}, guard {g:.3} A").into_boxed_str());
++            let c = Cfg { name: label, k: 2, p, mfar: 0.0, ground: true, guard: g, walk: 0.0 };
++            show(&c, &run(&t, &free, &c));
++        }
++    }
++    println!("# S3: the frame walks in +x from position 1");
++    for walk in [0.5, 1.0, 2.0] {
++        for (name, k, ground, g) in [
++            ("rule 1", 1, false, nan),
++            ("rule 2", 2, false, nan),
++            ("rule 2, object at rest", 2, true, nan),
++            ("rule 2, object at rest, guard 0", 2, true, 0.0),
++            ("rule 2, object at rest, guard e/2", 2, true, 0.5 * e),
++            ("rule 2, object at rest, guard e", 2, true, e),
++        ] {
++            let label: &'static str = Box::leak(format!("walk {walk} sides in 512 frames, {name}").into_boxed_str());
++            let c = Cfg { name: label, k, p: 1, mfar: 0.0, ground, guard: g, walk };
++            show(&c, &run(&t, &free, &c));
++        }
++    }
++}
+diff --git a/engine/crates/holon-kernel-ref/src/water5.rs b/engine/crates/holon-kernel-ref/src/water5.rs
+index 17476ddb..62bc3c31 100644
+--- a/engine/crates/holon-kernel-ref/src/water5.rs
++++ b/engine/crates/holon-kernel-ref/src/water5.rs
+@@ -69,6 +69,8 @@ pub const DECLARED: i32 = 1;
+ /// Molecules and sites the regions hold.
+ pub const N_MAX: usize = 144;
+ pub const SITES_MAX: usize = 3 * N_MAX;
++/// SCRATCH: the referee's capacity (scene 6, the slab tiled 3 x 3).
++pub const N_CAP: usize = 1296;
+ /// Rows the shared ledger holds; a post at this count traps.
+ pub const LEDGER_ROWS: usize = 256;
+ /// Bytes of one mark (`SPEC.md` section 7).
+@@ -1083,6 +1085,15 @@ pub struct Mirror {
+     rule5: i32,
+     /// The referee's own under rules 1 and 2 (Amendment 18 item 6; no kernel byte).
+     rr: Rescue,
++    /// SCRATCH (level2_scratch): the object's far mass and its velocity; the object at rest; the guard beyond
++    /// which a molecule in no element is handed up alone (NaN: never); the impulse the object at rest takes.
++    scr_mfar: f64,
++    scr_vfar: [f64; 3],
++    scr_ground: bool,
++    scr_guard: f64,
++    scr_jg: [f64; 3],
++    /// SCRATCH: the cells across (3; scene 6 has 9).
++    scr_ncx: usize,
+ }
+ 
+ /// A pair's record from its `Out` pass (Amendment 18 item 6).
+@@ -1099,7 +1110,7 @@ struct OutRec {
+ pub struct Rescue {
+     /// `X`: the largest of `side5` and every `|coordinate|` of `R5` at every force pass.
+     pub x: f64,
+-    rec: Vec<Option<OutRec>>,
++    rec: std::collections::BTreeMap<usize, OutRec>,
+     /// The `In` and the `Out` pairs.
+     pub n_in: u64,
+     pub n_out: u64,
+@@ -1134,7 +1145,7 @@ impl Rescue {
+     fn new() -> Rescue {
+         Rescue {
+             x: 0.0,
+-            rec: Vec::new(),
++            rec: std::collections::BTreeMap::new(),
+             n_in: 0,
+             n_out: 0,
+             ret_n: 0,
+@@ -1167,7 +1178,7 @@ impl Rescue {
+ 
+     /// The records held.
+     pub fn held(&self) -> usize {
+-        self.rec.iter().filter(|r| r.is_some()).count()
++        self.rec.len()
+     }
+ }
+ 
+@@ -1245,27 +1256,33 @@ impl Mirror {
+             wander5: 0.0,
+             ekmean5: 0.0,
+             ext5: 0.0,
+-            r5: vec![[0.0; 3]; SITES_MAX],
+-            v5: vec![[0.0; 3]; SITES_MAX],
+-            f5: vec![[0.0; 3]; SITES_MAX],
+-            relv5: vec![[0.0; 3]; SITES_MAX],
+-            mol: vec![Mol::default(); N_MAX],
+-            elem: vec![Elem::default(); 36],
+-            vb5: vec![[0.0; 3]; SITES_MAX],
++            r5: vec![[0.0; 3]; 3 * N_CAP],
++            v5: vec![[0.0; 3]; 3 * N_CAP],
++            f5: vec![[0.0; 3]; 3 * N_CAP],
++            relv5: vec![[0.0; 3]; 3 * N_CAP],
++            mol: vec![Mol::default(); N_CAP],
++            elem: vec![Elem::default(); 324],
++            vb5: vec![[0.0; 3]; 3 * N_CAP],
+             row5: [0.0; 15],
+-            deg5: vec![0; N_MAX],
++            deg5: vec![0; N_CAP],
+             marks: Vec::new(),
+             ledger: Vec::new(),
+-            mtype: vec![0; N_MAX],
+-            cand: vec![0u8; N_MAX * CAND_ROW],
+-            order: vec![0u8; N_MAX * 4],
++            mtype: vec![0; N_CAP],
++            cand: vec![0u8; N_CAP * CAND_ROW],
++            order: vec![0u8; N_CAP * 4],
+             halt_allowed: false,
+             halted: false,
+             in_stats: InStats::none(),
+             rule5: 0,
+             rr: Rescue::new(),
+-            inlist: vec![false; N_MAX * N_MAX],
+-            listed_at: vec![[0.0; 3]; N_MAX],
++            scr_mfar: 0.0,
++            scr_vfar: [0.0; 3],
++            scr_ground: false,
++            scr_guard: f64::NAN,
++            scr_jg: [0.0; 3],
++            scr_ncx: 3,
++            inlist: vec![false; N_CAP * N_CAP],
++            listed_at: vec![[0.0; 3]; N_CAP],
+             report: Report::default(),
+         }
+     }
+@@ -1487,25 +1504,25 @@ impl Mirror {
+         self.rule5 = 0;
+         self.rr = Rescue::new();
+         // every S5 region but the tables (CONST5, SCENE0, SCENE1, MOLTYPE5)
+-        for s in 0..SITES_MAX {
++        for s in 0..3 * N_CAP {
+             self.r5[s] = [0.0; 3];
+             self.v5[s] = [0.0; 3];
+             self.f5[s] = [0.0; 3];
+             self.relv5[s] = [0.0; 3];
+             self.vb5[s] = [0.0; 3];
+         }
+-        self.mol = vec![Mol::default(); N_MAX];
+-        self.elem = vec![Elem::default(); 36];
++        self.mol = vec![Mol::default(); N_CAP];
++        self.elem = vec![Elem::default(); 324];
+         self.row5 = [0.0; 15];
+-        self.deg5 = vec![0; N_MAX];
++        self.deg5 = vec![0; N_CAP];
+         self.marks.clear();
+-        self.mtype = vec![0; N_MAX];
+-        self.cand = vec![0u8; N_MAX * CAND_ROW];
+-        self.order = vec![0u8; N_MAX * 4];
++        self.mtype = vec![0; N_CAP];
++        self.cand = vec![0u8; N_CAP * CAND_ROW];
++        self.order = vec![0u8; N_CAP * 4];
+         // ledger_count <- 0
+         self.ledger.clear();
+-        self.inlist = vec![false; N_MAX * N_MAX];
+-        self.listed_at = vec![[0.0; 3]; N_MAX];
++        self.inlist = vec![false; N_CAP * N_CAP];
++        self.listed_at = vec![[0.0; 3]; N_CAP];
+     }
+ 
+     /// `m_boot()`: zero the S5 header and every S5 region but CONST5, SCENE0, SCENE1; `n5 <- 0`; `ledger_count <- 0`.
+@@ -1517,6 +1534,15 @@ impl Mirror {
+     /// The scene's header and rows: scenes 0 and 1 from their segments; 2 (the fence), 3 (`wall5`'s) and 4 (the
+     /// kinds together, Amendment 13 item 7) built; 5 SCENE1's with `floor = -9.0` (item 9).
+     fn scene_data(&self, scene: i32) -> (f64, f64, f64, Vec<SceneRow>) {
++        if scene == 6 {
++            // SCRATCH: SCENE1's rows nine times; `start` moves each tile after SHAKE
++            let (side, floor, ceil, rows) = self.scene_data(1);
++            let mut all = Vec::with_capacity(9 * rows.len());
++            for _ in 0..9 {
++                all.extend_from_slice(&rows);
++            }
++            return (3.0 * side, floor, ceil, all);
++        }
+         if scene < 2 || scene == 5 {
+             let b = &self.scene[if scene == 5 { 1 } else { scene as usize }];
+             let n = get_i32(b, 24);
+@@ -1615,6 +1641,7 @@ impl Mirror {
+         let (side, floor, ceil, rows) = self.scene_data(scene);
+         let n = rows.len();
+         self.scene5 = scene;
++        self.scr_ncx = if scene == 6 { 9 } else { 3 };
+         self.side5 = side;
+         self.floor5 = floor;
+         self.ceil5 = ceil;
+@@ -1630,6 +1657,14 @@ impl Mirror {
+             let mut p = q;
+             let (cons, mass) = self.shake_row(m);
+             shake(&mut p, &q, &cons, &mass, &mut self.report);
++            if scene == 6 {
++                let t = m / 144;
++                let side1 = side / 3.0;
++                for pk in p.iter_mut() {
++                    pk[0] = pk[0] + (((t % 3) as f64) * side1);
++                    pk[1] = pk[1] + (((t / 3) as f64) * side1);
++                }
++            }
+             for k in 0..self.nsites(m) {
+                 self.r5[3 * m + k] = p[k];
+                 self.v5[3 * m + k] = [0.0; 3];
+@@ -1711,7 +1746,7 @@ impl Mirror {
+         self.rule5 = if k == 1 || k == 2 { k } else { 0 };
+         self.rr = Rescue::new();
+         if self.rule5 != 0 {
+-            self.rr.rec = vec![None; N_MAX * N_MAX];
++            self.rr.rec = std::collections::BTreeMap::new();
+         }
+         0
+     }
+@@ -1721,6 +1756,54 @@ impl Mirror {
+         self.rule5
+     }
+ 
++    /// SCRATCH: scene 6, and a frame of 8 steps and a close with no marks.
++    pub fn scr_init6(&mut self) -> i32 {
++        self.start(6)
++    }
++    pub fn scr_frame(&mut self) {
++        for _ in 0..FSUB5 {
++            self.step(DT5);
++        }
++        self.close();
++    }
++    pub fn scr_f5(&self) -> &[[f64; 3]] {
++        &self.f5
++    }
++    /// SCRATCH.
++    pub fn scr_set(&mut self, mfar: f64, ground: bool, guard: f64) {
++        self.scr_mfar = mfar;
++        self.scr_ground = ground;
++        self.scr_guard = guard;
++    }
++    pub fn scr_far(&self) -> ([f64; 3], [f64; 3]) {
++        (self.scr_vfar, self.scr_jg)
++    }
++    pub fn scr_momentum(&self) -> [f64; 3] {
++        self.momentum()
++    }
++    pub fn scr_fc(&self) -> ([f64; 3], f64) {
++        (self.fc, self.fhalf)
++    }
++    /// SCRATCH: no site of `m` inside the box widened by the guard.
++    fn scr_beyond(&self, m: usize) -> bool {
++        if !self.scr_guard.is_finite() {
++            return false;
++        }
++        let (l, g) = (self.side5, self.fhalf + self.scr_guard);
++        for k in 0..self.nsites(m) {
++            let p = self.r5[3 * m + k];
++            let mut dx = p[0] - self.fc[0];
++            dx = dx - (l * (dx / l).round());
++            let mut dy = p[1] - self.fc[1];
++            dy = dy - (l * (dy / l).round());
++            let dz = p[2] - self.fc[2];
++            if dx.abs() <= g && dy.abs() <= g && dz.abs() <= g {
++                return false;
++            }
++        }
++        true
++    }
++
+     /// The referee's readings under rules 1 and 2 (Amendment 18 item 6).
+     pub fn rescue(&self) -> &Rescue {
+         &self.rr
+@@ -1734,8 +1817,9 @@ impl Mirror {
+         }
+         let p50 = (2.0f64).powi(-50);
+         let p47 = (2.0f64).powi(-47);
+-        for k in 0..self.rr.rec.len() {
+-            if let Some(r) = self.rr.rec[k].take() {
++        let recs = std::mem::take(&mut self.rr.rec);
++        for (_, r) in recs {
++            if true {
+                 self.rr.unmatched += 1;
+                 if r.u.abs() > p50 + (p47 * r.a) {
+                     self.rr.unmatched_over += 1;
+@@ -1887,7 +1971,7 @@ impl Mirror {
+             }
+             let wantfine = ins_c > 0;
+             let coarse_c = self.mol[members[0]].coarse != 0;
+-            if !wantfine && !coarse_c && self.mol[m].grp >= 0 {
++            if !wantfine && !coarse_c && (self.mol[m].grp >= 0 || self.scr_beyond(m)) {
+                 // COARSEN
+                 let mut p = [0.0f64; 3];
+                 let mut mt_c = 0.0f64;
+@@ -1980,21 +2064,22 @@ impl Mirror {
+         self.closes5 += 1;
+         let n = self.n5;
+         let l = self.side5;
+-        let e = l / 3.0;
++        let ncx = self.scr_ncx as i32;
++        let e = l / (self.scr_ncx as f64);
+         for m in 0..n {
+             let o = self.r5[3 * m];
+             let ux = o[0] - (l * (o[0] / l).floor());
+             let uy = o[1] - (l * (o[1] / l).floor());
+-            let ix = self.cell_index(ux / e).clamp(0, 2);
+-            let iy = self.cell_index(uy / e).clamp(0, 2);
++            let ix = self.cell_index(ux / e).clamp(0, ncx - 1);
++            let iy = self.cell_index(uy / e).clamp(0, ncx - 1);
+             let iz = self.cell_index(((o[2] - self.floor5) / e).floor()).clamp(0, 3);
+-            let c = (iz * 3 + iy) * 3 + ix;
++            let c = (iz * ncx + iy) * ncx + ix;
+             let mo = &mut self.mol[m];
+             mo.dwell = if c == mo.cell { (mo.dwell + 1).min(255) } else { 1 };
+             mo.cell = c;
+         }
+         // deaths (cells ascending; a coarse element's membership is frozen)
+-        for c in 0..36i32 {
++        for c in 0..(4 * ncx * ncx) {
+             if self.elem[c as usize].alive == 0 {
+                 continue;
+             }
+@@ -2012,12 +2097,12 @@ impl Mirror {
+             }
+         }
+         // births (cells ascending)
+-        for c in 0..36i32 {
++        for c in 0..(4 * ncx * ncx) {
+             if self.elem[c as usize].alive != 0 {
+                 continue;
+             }
+             let mols: Vec<usize> = (0..n).filter(|&q| self.mol[q].cell == c).collect();
+-            if mols.len() >= GMIN5 && mols.iter().all(|&q| self.mol[q].dwell >= DWELL5 && self.mol[q].grp == -1) {
++            if mols.len() >= GMIN5 && mols.iter().all(|&q| self.mol[q].dwell >= DWELL5 && self.mol[q].grp == -1 && self.mol[q].coarse == 0) {
+                 let count = mols.len() as i32;
+                 self.elem[c as usize] = Elem { alive: 1, count };
+                 for &q in &mols {
+@@ -2065,7 +2150,7 @@ impl Mirror {
+                 d[0] = d[0] - (l * (d[0] / l).round());
+                 d[1] = d[1] - (l * (d[1] / l).round());
+                 if dot(d, d) < lim {
+-                    self.inlist[i * N_MAX + j] = true;
++                    self.inlist[i * N_CAP + j] = true;
+                 }
+             }
+         }
+@@ -2099,7 +2184,7 @@ impl Mirror {
+         let r_mol = self.r_mol();
+         self.list_pass(r_mol);
+         self.report.force_passes += 1;
+-        for s in 0..SITES_MAX {
++        for s in 0..3 * N_CAP {
+             self.f5[s] = [0.0; 3];
+         }
+         self.epot5 = 0.0;
+@@ -2125,6 +2210,9 @@ impl Mirror {
+                     continue;
+                 }
+                 let g = self.mol[m].grp;
++                if g < 0 {
++                    continue;
++                }
+                 let low = (0..n).find(|&q| self.mol[q].coarse != 0 && self.mol[q].grp == g).unwrap();
+                 let v0 = self.v5[3 * low];
+                 for k in 0..self.nsites(m) {
+@@ -2164,7 +2252,7 @@ impl Mirror {
+                 }
+                 // the list WaterMd would walk holds this pair
+                 self.report.list_checks += 1;
+-                if !self.inlist[i * N_MAX + j] {
++                if !self.inlist[i * N_CAP + j] {
+                     self.report.list_misses += 1;
+                     panic!("the shadow neighbour list misses pair ({i}, {j}) at force pass {}", self.report.force_passes);
+                 }
+@@ -2248,7 +2336,7 @@ impl Mirror {
+                         if track {
+                             self.rr.n_out += 1;
+                             row_a = row_a + a_pair;
+-                            self.rr.rec[i * N_MAX + j] = Some(OutRec { t: self.steps5, u, a: a_pair, shift });
++                            self.rr.rec.insert(i * N_CAP + j, OutRec { t: self.steps5, u, a: a_pair, shift });
+                         }
+                     }
+                     _ => {
+@@ -2280,7 +2368,7 @@ impl Mirror {
+                                     let rr = &mut self.rr;
+                                     rr.n_in += 1;
+                                     row_a = row_a + a_pair;
+-                                    match rr.rec[i * N_MAX + j].take() {
++                                    match rr.rec.remove(&(i * N_CAP + j)) {
+                                         Some(rec) => {
+                                             let t = self.steps5 - rec.t;
+                                             let delta = (((t + 3) as f64) * (2.0f64).powi(-52)) * rr.x;
+@@ -2600,6 +2688,13 @@ impl Mirror {
+                 mt = mt + self.mass(m, k);
+             }
+         }
++        if self.scr_ground {
++            for c in 0..3 {
++                self.scr_jg[c] = self.scr_jg[c] + (f[c] * dt);
++            }
++            return;
++        }
++        let mt = mt + self.scr_mfar;
+         let a = ACCEL / mt;
+         let dv = [(f[0] * a) * dt, (f[1] * a) * dt, (f[2] * a) * dt];
+         let mut p = [0.0f64; 3];
+@@ -2616,6 +2711,10 @@ impl Mirror {
+                 }
+             }
+         }
++        for c in 0..3 {
++            self.scr_vfar[c] = self.scr_vfar[c] + dv[c];
++            p[c] = p[c] + (self.scr_mfar * self.scr_vfar[c]);
++        }
+         let d = [(p[0] / mt) * dt, (p[1] / mt) * dt, (p[2] / mt) * dt];
+         for m in 0..n {
+             if self.mol[m].coarse == 0 {
+@@ -3185,7 +3284,7 @@ impl Mirror {
+         let mut out = Vec::new();
+         for i in 0..n {
+             for j in i + 1..n {
+-                if self.inlist[i * N_MAX + j] {
++                if self.inlist[i * N_CAP + j] {
+                     out.push((i as u32, j as u32));
+                 }
+             }

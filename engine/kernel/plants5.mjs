@@ -17,6 +17,8 @@ const W = '99_water5.wat', T = '9a_table5.wat', M = '00_memory.wat';
 const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const ws = (str) => new RegExp(str.trim().split(/\s+/).map(esc).join('\\s+'), 'g');
 const once = (s, r) => { const m = s.match(r); return m ? m.length : 0; };
+// every one of exactly k copies (SPEC_S5 Amendment 9 item 4: a fault written at k places in the moved text)
+const subAll = (o, n, k) => (s) => { const c = s.split(o).length - 1; if (c !== k) return c === 1 ? 0 : c; return s.split(o).join(n); };
 const sub = (o, n) => (s) => { const k = s.split(o).length - 1; if (k !== 1) return k; return s.replace(o, () => n); };
 const re = (str, n) => (s) => { const r = ws(str); const k = once(s, r); if (k !== 1) return k; return s.replace(r, () => n); };
 // flip bit 0 of byte k of the data segment written at `base` (every byte of 9a_table5.wat's strings is a \hh escape)
@@ -66,13 +68,17 @@ const MATH = '(import "Math" "exp" (func $plant_exp (param f64) (result f64)))\n
 
 // [name, SCAFFOLD.md line, the staked list (first-named first), Amendment 2 item 7's reds outside it, edits]
 const plants = [
-  ['m_round_as_trunc', 529, ['M1', 'M3', 'M4'], ['M11', 'M7', 'M6'], [[W, re('(if (result f64) (f64.ge (f64.abs (local.get $fr)) (f64.const 0.5)) (then (f64.add (local.get $t) (f64.copysign (f64.const 1.0) (local.get $x)))) (else (local.get $t))))', '(local.get $t))')]]],
-  ['shake_stop_1e-9', 530, ['M1', 'M3'], ['M11', 'M4', 'M6'], [[W, sub('(f64.const 0x1.19799812dea11p-40)', '(f64.const 1e-9)')]]],
+  ['m_round_as_trunc', 529, ['M1', 'M3', 'M4'], ['M11', 'M7', 'M6'], [[W, re('(if (result f64) (f64.ge (f64.abs (local.get $fr)) (f64.const 0.5)) (then (f64.add (local.get $t) (f64.copysign (f64.const 1.0) (local.get $x)))) (else (local.get $t))))', '(local.get $t))')],
+    [W, sub('(f64.ge (f64.abs (local.get $ox)) (local.get $hlx))', '(f64.ge (f64.abs (local.get $ox)) (local.get $L))')],
+    [W, sub('(f64.ge (f64.abs (local.get $oy)) (local.get $hly))', '(f64.ge (f64.abs (local.get $oy)) (local.get $L))')]]],
+  ['shake_stop_1e-9', 530, ['M1', 'M3'], ['M11', 'M4', 'M6'], [[W, subAll('(f64.const 0x1.19799812dea11p-40)', '(f64.const 1e-9)', 3)]]],
   ['shake_second_over_mass_a', 531, ['M1', 'M3', 'M4'], ['M11', 'M6', 'M7'], ['rx', 'ry', 'rz'].map((r) =>
-    [W, sub(`(f64.div (f64.mul (local.get $g) (local.get $${r})) (local.get $mb))`, `(f64.div (f64.mul (local.get $g) (local.get $${r})) (local.get $ma))`)])],
+    [W, sub(`(f64.div (f64.mul (local.get $g) (local.get $${r})) (local.get $mb))`, `(f64.div (f64.mul (local.get $g) (local.get $${r})) (local.get $ma))`)])
+    .concat([['a', '$g'], ['b', '$h']].flatMap(([mol, g]) => ['01', '02'].flatMap((bond) => ['x', 'y', 'z'].map((c) =>
+      [W, sub(`(f64.div (f64.mul (local.get ${g}) (local.get $r${mol}${bond}${c})) (global.get $m_MH))`, `(f64.div (f64.mul (local.get ${g}) (local.get $r${mol}${bond}${c})) (global.get $m_MO))`)]))))],
   ['x6_last_bit', 532, ['M2', 'M1', 'M3'], [], [[T, flipData('0x1E60000', 16)]]],
   ['scene1_row143_om_z_last_bit', 533, ['M2', 'M1', 'M4'], ['M11', 'M6'], [[T, flipData('0x1E66000', 32 + 120 * 143 + 8 * 14)]]],
-  ['coulomb_without_inv_rc', 534, ['M1', 'M3', 'M4'], ['M11', 'M6'], [[W, re('(f64.sub (local.get $inv) (f64.div (f64.const 1.0) (local.get $rc)))', '(local.get $inv)')]]],
+  ['coulomb_without_inv_rc', 534, ['M1', 'M3', 'M4'], ['M11', 'M6'], [[W, re('(f64.sub (local.get $inv) (local.get $irc))', '(local.get $inv)')]]],
   ['flj_c_from_x6_alone', 535, ['M1', 'M3'], ['M11', 'M4', 'M6'], [[W, re('(f64.sub (f64.mul (f64.const 2.0) (local.get $s12c)) (local.get $s6c))', '(f64.neg (local.get $s6c))')]]],
   ['wall_spring_sign_reversed', 536, ['M11', 'M1'], ['M3', 'M4'], [[W, re('(f64.add (f64.load offset=16 (local.get $pf)) (f64.div (f64.mul (local.get $push)', '(f64.sub (f64.load offset=16 (local.get $pf)) (f64.div (f64.mul (local.get $push)')]]],
   ['bath_lambda_t0_minus_t_over_t', 537, ['M1', 'M3'], ['M11'], [[W, sub('(f64.sub (f64.div (f64.load offset=736 (global.get $HEAD0)) (local.get $t)) (f64.const 1.0))', '(f64.div (f64.sub (f64.load offset=736 (global.get $HEAD0)) (local.get $t)) (local.get $t))')]]],

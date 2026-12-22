@@ -425,19 +425,21 @@ pub fn run_alloc5(t: &Table5) -> Alloc5 {
     Alloc5 { init_ret, cz, frames, calls, mode2, report: m.report().clone() }
 }
 
-// ------------------------------------------------------------------ horizon5 (Amendment 13 item 8, gates M5 and M5b)
+// ------------------------------------------------------------------ horizon5 (Amendment 13 item 8, Amendment 14; gates M5 and M5b)
 
 /// `horizon5`.
 #[derive(Clone, Debug)]
 pub struct Horizon5 {
     pub cz: f64,
+    /// The frames the script ran, `F`: `max(16, H*)`, or the most allowed when no frame reaches 1.0.
+    pub frames: usize,
     /// The molecules with every site inside the frame's box at the start.
     pub s: Vec<usize>,
     /// `fu(H)`, `uu(H)` and `ratio(H)` for `H = 1..=frames` (index `H - 1`).
     pub fu: Vec<f64>,
     pub uu: Vec<f64>,
     pub ratio: Vec<f64>,
-    /// The first `H` with `ratio(H) >= 1.0`.
+    /// `H*`: the first `H` with `ratio(H) >= 1.0`.
     pub horizon: Option<usize>,
     /// The state digest after every frame of the unframed half and of the framed half.
     pub states_u: Vec<u64>,
@@ -451,22 +453,17 @@ pub struct Horizon5 {
     pub report_f: Report,
 }
 
-/// `horizon5`: the unframed half (`m_boot`; `m_init(1, fnv1)`; `m_set_bath(0, 300.0, 0.5)`; `frames` ×
-/// `m_frame(1)`) and, on a fresh instance, the framed half (`m_boot`; `m_init(1, fnv1)`;
-/// `m_set_frame(0.5·side, 0.5·side, cz, 0.25·side)`; `frames` × (`m_frame(1)`; `m_drain`)).
-pub fn run_horizon5(t: &Table5, frames: usize) -> Horizon5 {
+/// `horizon5` (Amendment 14 item 2): the unframed half (`m_boot`; `m_init(1, fnv1)`; `m_set_bath(0, 300.0, 0.5)`)
+/// and, on a fresh instance, the framed half (`m_boot`; `m_init(1, fnv1)`;
+/// `m_set_frame(0.5·side, 0.5·side, cz, 0.25·side)`) advance together, one `m_frame(1)` each and the framed half's
+/// `m_drain` after it. The script ends after frame `max(16, H*)`, `H*` the first frame with `ratio >= 1.0`, or after
+/// `most` frames when none reaches it. Every `fu`, `uu` and `ratio` is asserted finite.
+pub fn run_horizon5(t: &Table5, most: usize) -> Horizon5 {
     let mut u = Mirror::new(t);
     u.m_boot();
     u.m_init(1, t.fnv1());
     u.m_set_bath(0, 300.0, 0.5);
     let o0 = site0(&u);
-    let mut ou = Vec::with_capacity(frames);
-    let mut states_u = Vec::with_capacity(frames);
-    for _ in 0..frames {
-        u.m_frame(1);
-        ou.push(site0(&u));
-        states_u.push(u.m_state_digest());
-    }
     let mut f = Mirror::new(t);
     f.m_boot();
     f.m_init(1, t.fnv1());
@@ -487,11 +484,14 @@ pub fn run_horizon5(t: &Table5, frames: usize) -> Horizon5 {
             s.push(i);
         }
     }
-    let mut of = Vec::with_capacity(frames);
-    let mut states_f = Vec::with_capacity(frames);
-    let mut drained = Vec::with_capacity(frames);
+    let count = s.len() as f64;
+    let (mut fu, mut uu, mut ratio) = (Vec::new(), Vec::new(), Vec::new());
+    let (mut states_u, mut states_f, mut drained) = (Vec::new(), Vec::new(), Vec::new());
     let mut work_sum = 0.0f64;
-    for _ in 0..frames {
+    let mut horizon = None;
+    let mut frames = 0usize;
+    while frames < most {
+        u.m_frame(1);
         f.m_frame(1);
         let rows = f.ledger_bytes();
         let k = f.m_drain();
@@ -499,22 +499,78 @@ pub fn run_horizon5(t: &Table5, frames: usize) -> Horizon5 {
             work_sum = work_sum + f64::from_le_bytes(row[16..24].try_into().unwrap());
         }
         drained.push((k, fnv_bytes(&rows)));
-        of.push(site0(&f));
+        states_u.push(u.m_state_digest());
         states_f.push(f.m_state_digest());
-    }
-    let count = s.len() as f64;
-    let (mut fu, mut uu, mut ratio) = (Vec::with_capacity(frames), Vec::with_capacity(frames), Vec::with_capacity(frames));
-    for h in 0..frames {
+        let (ou, of) = (site0(&u), site0(&f));
         let (mut a, mut b) = (0.0f64, 0.0f64);
         for &i in &s {
-            a = a + dist2(of[h][i], ou[h][i]);
-            b = b + dist2(ou[h][i], o0[i]);
+            a = a + dist2(of[i], ou[i]);
+            b = b + dist2(ou[i], o0[i]);
         }
         let (x, y) = ((a / count).sqrt(), (b / count).sqrt());
+        let r = x / y;
+        frames += 1;
+        assert!(x.is_finite() && y.is_finite() && r.is_finite(), "horizon5: frame {frames}: fu {x:e}, uu {y:e}, ratio {r:e}");
         fu.push(x);
         uu.push(y);
-        ratio.push(x / y);
+        ratio.push(r);
+        if horizon.is_none() && r >= 1.0 {
+            horizon = Some(frames);
+        }
+        if horizon.is_some() && frames >= 16 {
+            break;
+        }
     }
-    let horizon = ratio.iter().position(|&r| r >= 1.0).map(|h| h + 1);
-    Horizon5 { cz, s, fu, uu, ratio, horizon, states_u, states_f, drained, work: f.m_work(), work_sum, report_u: u.report().clone(), report_f: f.report().clone() }
+    Horizon5 { cz, frames, s, fu, uu, ratio, horizon, states_u, states_f, drained, work: f.m_work(), work_sum, report_u: u.report().clone(), report_f: f.report().clone() }
+}
+
+/// One frame of the framed half as the probe reads it (Amendment 14 item 4; reported, gating nothing).
+#[derive(Clone, Copy, Debug)]
+pub struct ProbeRow {
+    pub frame: usize,
+    pub temp: f64,
+    pub coarse: usize,
+    pub transitions: i64,
+    /// The smallest oxygen-oxygen distance, minimum image in `x` and `y`: two coarse molecules of different
+    /// elements, a coarse and a fine molecule, two fine molecules; infinite where there is no such pair.
+    pub cc: f64,
+    pub cf: f64,
+    pub ff: f64,
+}
+
+/// The probe's reading of a framed `Mirror` after a frame.
+pub fn probe_row(m: &Mirror, frame: usize) -> ProbeRow {
+    let n = m.m_n() as usize;
+    let l = m.m_side();
+    let (mut cc, mut cf, mut ff) = (f64::INFINITY, f64::INFINITY, f64::INFINITY);
+    for i in 0..n {
+        for j in (i + 1)..n {
+            let (a, b) = (m.r5()[3 * i], m.r5()[3 * j]);
+            let (mut dx, mut dy, dz) = (a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+            dx -= l * (dx / l).round();
+            dy -= l * (dy / l).round();
+            let d = (dx * dx + dy * dy + dz * dz).sqrt();
+            match (m.m_coarse(i) != 0, m.m_coarse(j) != 0) {
+                (true, true) => {
+                    if m.m_grp(i) != m.m_grp(j) {
+                        cc = cc.min(d);
+                    }
+                }
+                (false, false) => ff = ff.min(d),
+                _ => cf = cf.min(d),
+            }
+        }
+    }
+    ProbeRow { frame, temp: m.m_temp(), coarse: (0..n).filter(|&i| m.m_coarse(i) != 0).count(), transitions: m.m_transitions(), cc, cf, ff }
+}
+
+/// The framed half of `horizon5` at its start, for the probe.
+pub fn framed_start(t: &Table5) -> Mirror {
+    let mut f = Mirror::new(t);
+    f.m_boot();
+    f.m_init(1, t.fnv1());
+    let side = f.m_side();
+    let cz = mean_z(&f);
+    f.m_set_frame(0.5 * side, 0.5 * side, cz, 0.25 * side);
+    f
 }

@@ -1,12 +1,13 @@
-// The S5b kernel gates (SCAFFOLD.md section 15.5; SPEC_S5.md section 10 as Amendment 13 settles it).
+// The S5b kernel gates (SCAFFOLD.md section 15.5; SPEC_S5.md section 10 as Amendments 13 and 14 settle it).
 // usage: node gate5b.mjs [path/to/kernel_s5.wasm] [--no-horizon] [--no-cost]
 //   reads ./pins5b.json, ./pins5.json (rows5's table, fnv1, framed5's state digests), ./pins5b_h.json when it is
 //   there, and ./certified/<S5a's sha256>.wasm for the M10 report; runs ./gate5.mjs on the same module.
 // M8, M12, M13 and M9 run here. M13's reading (viii) is gate5.mjs's 8 of 8 on this module: this file runs it and
 // relays its lines behind "  | ". M5 and M5b (the staked reads, script horizon5) run only when pins5b_h.json is
 // there, the four gates above are green in this run and --no-horizon is not given (Amendment 13 item 8: gates
-// before reads; `pin5b --horizon` writes that file after two green runs and the plants). Then the M10 report;
-// --no-cost leaves its timing out (the plants).
+// before reads; `pin5b --horizon` writes that file after two green runs and the plants). horizon5 ends at its
+// horizon (Amendment 14): after frame max(16, H*), or after 128 frames when no frame's ratio reaches 1.0. Then the
+// M10 report; --no-cost leaves its timing out (the plants).
 // A fresh module instance before every script. The gate computes no table value: rows5's table, the changed
 // MOLTYPE5 rows and the default rows are the pins' bytes (PINS5B_SHAPE.md).
 import { readFileSync, existsSync } from 'node:fs';
@@ -666,7 +667,9 @@ const A = anatomy(bytes);
   read('M9', `imports ${importCount}; memory ${PAGES} pages at all ${pageReads} reads (before and after every script); ${Object.keys(BASES).length - baseDiff.length} of ${Object.keys(BASES).length} bases by name equal the contract's (MTYPE5 0x${(A.byName.MTYPE5 >>> 0).toString(16)}, MOLTYPE5 0x${(A.byName.MOLTYPE5 >>> 0).toString(16)}); validate exit ${vt.status}; regions: ${regs.length}, last end 0x${Math.max(...regs.map((r) => r.end)).toString(16)}; exports ${REQUIRED.length} of ${REQUIRED.length} present`);
 }
 
-// ---- M5 and M5b: horizon5, the staked reads (Amendment 13 item 8) -----------------------------------
+// ---- M5 and M5b: horizon5, the staked reads (Amendment 13 item 8; Amendment 14) --------------------
+// The two halves advance together, a frame at a time, and the script ends after frame max(16, H*), H* the first
+// frame whose ratio reaches 1.0, or after FRAMES_H frames when none does (Amendment 14 item 2).
 const fourGreen = GATES.every((g) => !(g in fails));
 let horizonNote = null;
 if (NO_HORIZON) horizonNote = '--no-horizon';
@@ -678,9 +681,7 @@ if (!horizonNote) {
     const site0 = (s) => { const o = []; for (let m = 0; m < s.X.m_n(); m++) o.push(site(s, R5, 3 * m)); return o; };
     const u = fresh('horizon5 unframed');
     u.X.m_boot(); u.X.m_init(1, fnv1); u.X.m_set_bath(0, 300.0, 0.5);
-    const o0 = site0(u), ou = [], states_u = [];
-    for (let k = 0; k < FRAMES_H; k++) { u.X.m_frame(1); ou.push(site0(u)); states_u.push(hex64(u.X.m_state_digest())); }
-    pages(u.X, 'horizon5 unframed', 'after');
+    const o0 = site0(u);
     const f = fresh('horizon5 framed');
     f.X.m_boot(); f.X.m_init(1, fnv1);
     const side = f.X.m_side(), cz = meanZ(f), half = 0.25 * side, c = [0.5 * side, 0.5 * side, cz];
@@ -695,52 +696,68 @@ if (!horizonNote) {
     };
     const S = [];
     for (let m = 0; m < f.X.m_n(); m++) if ([0, 1, 2].every((k) => inside(site(f, R5, 3 * m + k)))) S.push(m);
-    const of = [], states_f = [], drained = [];
-    let workSum = 0.0, rowsAll = 0, rowsPeak = 0;
-    for (let k = 0; k < FRAMES_H; k++) {
+    const count = S.length, fu = [], uu = [], ratio = [], states_u = [], states_f = [], drained = [], temps = [];
+    let workSum = 0.0, rowsAll = 0, rowsPeak = 0, horizon = -1, frames = 0, finite = true;
+    while (frames < FRAMES_H) {
+      u.X.m_frame(1);
       f.X.m_frame(1);
       const rows = ledgerRows(f), digest = hex64(fnvOver(ledgerBytes(f)));
       const cnt = f.X.m_drain();
       for (const row of rows) workSum = workSum + row.q;
       drained.push({ rows: cnt, fnv: digest });
       rowsAll += cnt; rowsPeak = Math.max(rowsPeak, cnt);
-      if (ledgerCount(f.d) !== 0) fail('M5b', `frame ${k + 1}: ledger_count ${ledgerCount(f.d)} after m_drain, want 0`);
-      of.push(site0(f)); states_f.push(hex64(f.X.m_state_digest()));
-    }
-    pages(f.X, 'horizon5 framed', 'after');
-    const count = S.length, fu = [], uu = [], ratio = [];
-    for (let h = 0; h < FRAMES_H; h++) {
+      frames++;
+      if (ledgerCount(f.d) !== 0) fail('M5b', `frame ${frames}: ledger_count ${ledgerCount(f.d)} after m_drain, want 0`);
+      states_u.push(hex64(u.X.m_state_digest())); states_f.push(hex64(f.X.m_state_digest()));
+      temps.push(f.X.m_temp());
+      const ou = site0(u), of = site0(f);
       let a = 0.0, b = 0.0;
-      for (const m of S) { a = a + dist2(of[h][m], ou[h][m]); b = b + dist2(ou[h][m], o0[m]); }
-      const x = Math.sqrt(a / count), y = Math.sqrt(b / count);
-      fu.push(x); uu.push(y); ratio.push(x / y);
+      for (const m of S) { a = a + dist2(of[m], ou[m]); b = b + dist2(ou[m], o0[m]); }
+      const x = Math.sqrt(a / count), y = Math.sqrt(b / count), q = x / y;
+      fu.push(x); uu.push(y); ratio.push(q);
+      if (!(Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(q))) { finite = false; fail('M5b', `frame ${frames}: fu ${x}, uu ${y}, ratio ${q}: a value is not finite`); break; }
+      if (horizon < 0 && q >= 1.0) horizon = frames;
+      if (horizon >= 0 && frames >= 16) break;
     }
-    const first = ratio.findIndex((q) => q >= 1.0);
-    Object.assign(hz, { S, fu, uu, ratio, horizon: first < 0 ? -1 : first + 1, work: f.X.m_work(), workSum, rowsAll, rowsPeak, states_u, states_f });
-    return { profile: pinsH.profile, frames: FRAMES_H, cz: f64hex(cz), S, fu: fu.map(f64hex), uu: uu.map(f64hex), ratio: ratio.map(f64hex), horizon: hz.horizon,
+    pages(u.X, 'horizon5 unframed', 'after');
+    pages(f.X, 'horizon5 framed', 'after');
+    Object.assign(hz, { S, fu, uu, ratio, horizon, frames, finite, temps, work: f.X.m_work(), workSum, rowsAll, rowsPeak, states_u, states_f });
+    return { profile: pinsH.profile, frames, cz: f64hex(cz), S, fu: fu.map(f64hex), uu: uu.map(f64hex), ratio: ratio.map(f64hex), horizon,
       states_u, states_f, drained, work: f64hex(hz.work), work_sum: f64hex(workSum) };
   });
   if (got.horizon5) {
-    const g = got.horizon5;
+    const g = got.horizon5, F = hz.frames;
     // M5: the 16 frames of framed5
     const s5 = pins5.framed5.frames.map((x) => x.state);
     let st16 = 0;
     for (let k = 0; k < 16; k++) {
-      if (lc(g.states_u[k]) === lc(s5[k])) st16++; else fail('M5', `unframed frame ${k + 1}: state ${g.states_u[k]}, pins5.json's framed5 ${s5[k]}`);
-      if (lc(g.states_f[k]) === lc(s5[16 + k])) st16++; else fail('M5', `framed frame ${k + 1}: state ${g.states_f[k]}, pins5.json's framed5 ${s5[16 + k]}`);
+      if (lc(g.states_u[k] ?? '') === lc(s5[k])) st16++; else fail('M5', `unframed frame ${k + 1}: state ${g.states_u[k]}, pins5.json's framed5 ${s5[k]}`);
+      if (lc(g.states_f[k] ?? '') === lc(s5[16 + k])) st16++; else fail('M5', `framed frame ${k + 1}: state ${g.states_f[k]}, pins5.json's framed5 ${s5[16 + k]}`);
     }
     if (JSON.stringify(g.S) !== JSON.stringify(pinsH.S)) fail('M5', `S holds ${g.S.length} molecules, pinned ${pinsH.S.length}; the sets differ`);
-    for (const k of ['fu', 'uu']) if (lc(g[k][15]) !== lc(pinsH[k][15])) fail('M5', `${k}(16) ${g[k][15]}, pinned ${pinsH[k][15]}`);
-    if (!(hz.fu[15] <= hz.uu[15])) fail('M5', `fu(16) ${hz.fu[15]} A over uu(16) ${hz.uu[15]} A`);
-    read('M5', `|S| ${g.S.length} molecules wholly inside the frame at the start; at 16 frames fu ${hz.fu[15].toFixed(6)} A against uu ${hz.uu[15].toFixed(6)} A (ratio ${hz.ratio[15].toFixed(6)}); S, fu(16), uu(16) equal the pins by bits: ${JSON.stringify(g.S) === JSON.stringify(pinsH.S) && lc(g.fu[15]) === lc(pinsH.fu[15]) && lc(g.uu[15]) === lc(pinsH.uu[15])}; ${st16} of 32 state digests of the first sixteen frames equal pins5.json's framed5`);
-    // M5b: the ratio at 32, 64, 128 frames and the horizon
-    for (const H of [32, 64, 128]) if (lc(g.ratio[H - 1]) !== lc(pinsH.ratio[H - 1])) fail('M5b', `ratio(${H}) ${g.ratio[H - 1]} (${hz.ratio[H - 1]}), pinned ${pinsH.ratio[H - 1]}`);
+    if (F >= 16) {
+      for (const k of ['fu', 'uu']) if (lc(g[k][15]) !== lc(pinsH[k][15])) fail('M5', `${k}(16) ${g[k][15]}, pinned ${pinsH[k][15]}`);
+      if (!(hz.fu[15] <= hz.uu[15])) fail('M5', `fu(16) ${hz.fu[15]} A over uu(16) ${hz.uu[15]} A`);
+      read('M5', `|S| ${g.S.length} molecules wholly inside the frame at the start; at 16 frames fu ${hz.fu[15].toFixed(6)} A against uu ${hz.uu[15].toFixed(6)} A (ratio ${hz.ratio[15].toFixed(6)}); S, fu(16), uu(16) equal the pins by bits: ${JSON.stringify(g.S) === JSON.stringify(pinsH.S) && lc(g.fu[15]) === lc(pinsH.fu[15]) && lc(g.uu[15]) === lc(pinsH.uu[15])}; ${st16} of 32 state digests of the first 16 frames of the two halves equal pins5.json's framed5`);
+    } else fail('M5', `the script stopped after ${F} frames, before frame 16`);
+    // M5b: the frames run, the horizon, the ratio after every frame, the drained rows, m_work
+    if (F !== pinsH.frames) fail('M5b', `the script ran ${F} frames, the referee's ${pinsH.frames}`);
     if (g.horizon !== pinsH.horizon) fail('M5b', `the horizon reads ${g.horizon}, the referee's ${pinsH.horizon}`);
+    let ratioEq = 0;
+    for (let k = 0; k < Math.min(F, pinsH.ratio.length); k++) if (lc(g.ratio[k]) === lc(pinsH.ratio[k])) ratioEq++; else fail('M5b', `ratio(${k + 1}) ${g.ratio[k]} (${hz.ratio[k]}), pinned ${pinsH.ratio[k]}`);
     if (f64bits(hz.work) !== f64bits(hz.workSum)) fail('M5b', `the framed half's m_work ${f64hex(hz.work)} against the drained rows' left-to-right sum ${f64hex(hz.workSum)}`);
     const r = cmpTree('horizon5', g, pinsH, 'pins5b_h.json');
     if (r) fail('M5b', r);
-    read('M5b', `ratio at 32, 64, 128 frames: ${[32, 64, 128].map((H) => `${hz.ratio[H - 1].toFixed(6)} (fu ${hz.fu[H - 1].toFixed(6)} A, uu ${hz.uu[H - 1].toFixed(6)} A)`).join(', ')}; ${hz.horizon < 0 ? `no crossing within ${FRAMES_H} frames, ratio ${hz.ratio[FRAMES_H - 1].toFixed(6)} at ${FRAMES_H}` : `the ratio first reaches 1.0 at frame ${hz.horizon}`}; largest ratio ${Math.max(...hz.ratio).toFixed(6)} at frame ${hz.ratio.indexOf(Math.max(...hz.ratio)) + 1}`);
-    read('M5b', `every pinned value of horizon5 ${r ? 'DIFFERS: ' + r : 'equals the referee\'s by bits (fu, uu, ratio and both state digests at all 128 frames, the drained rows by count and digest)'}; rows drained ${hz.rowsAll}, most in one frame ${hz.rowsPeak}; m_work ${f64bits(hz.work) === f64bits(hz.workSum) ? 'equals' : 'DIFFERS from'} their left-to-right sum (${hz.work.toFixed(9)} kJ/mol)`);
+    const at = (H) => `frame ${H}: ${hz.ratio[H - 1].toFixed(6)} (fu ${hz.fu[H - 1].toFixed(6)} A, uu ${hz.uu[H - 1].toFixed(6)} A)`;
+    const marks = [...new Set([32, 64, 128, F - 1, F].filter((H) => H >= 1 && H <= F))].sort((x, y) => x - y);
+    let peakAt = 0;   // the largest ratio before the script's last frame
+    for (let k = 1; k < F - 1; k++) if (hz.ratio[k] > hz.ratio[peakAt]) peakAt = k;
+    read('M5b', `${F} frames run (the referee's ${pinsH.frames}); ${hz.horizon < 0 ? `no crossing within ${FRAMES_H} frames` : `the horizon: ratio first reaches 1.0 at frame ${hz.horizon}`} (the referee's ${pinsH.horizon}); ratio at ${marks.map(at).join(', ')}${F > 2 ? `; the largest ratio before frame ${F}: ${hz.ratio[peakAt].toFixed(6)} at frame ${peakAt + 1}` : ''}`);
+    read('M5b', `ratio equals the pin by bits after ${ratioEq} of ${F} frames; every fu, uu and ratio read is finite: ${hz.finite}; every pinned value of horizon5 ${r ? 'DIFFERS: ' + r : `equals the referee's by bits (fu, uu, ratio and both state digests at all ${F} frames, the drained rows by count and digest)`}; rows drained ${hz.rowsAll}, most in one frame ${hz.rowsPeak}; the framed half's m_work ${hz.work.toExponential(12)} kJ/mol ${f64bits(hz.work) === f64bits(hz.workSum) ? 'equals' : 'DIFFERS from'} the left-to-right sum of the drained rows' quantities`);
+    let hot = 0;   // the framed half's largest m_temp before the script's last frame
+    for (let k = 1; k < F - 1; k++) if (hz.temps[k] > hz.temps[hot]) hot = k;
+    const tk = (x) => (Math.abs(x) < 1e6 ? x.toFixed(2) : x.toExponential(3));
+    read('M5b', `reported, gating nothing: the framed half's m_temp ${tk(hz.temps[15] ?? NaN)} K after frame 16${F > 17 ? `, ${tk(hz.temps[F - 2])} K after frame ${F - 1}` : ''}, ${tk(hz.temps[F - 1])} K after frame ${F}${F > 2 ? `; its largest before frame ${F}: ${tk(hz.temps[hot])} K after frame ${hot + 1}` : ''}`);
   }
 }
 

@@ -7,11 +7,14 @@
 //! cargo run --release -p holon-kernel-ref --example pin5b              # the table and pins5b.json
 //! cargo run --release -p holon-kernel-ref --example pin5b -- table     # the table only
 //! cargo run --release -p holon-kernel-ref --example pin5b -- --horizon # pins5b_h.json only
+//! cargo run --release -p holon-kernel-ref --example pin5b -- --probe   # the framed half past its horizon, printed
 //! ```
 //!
 //! `--horizon` runs `horizon5` and writes `kernel/pins5b_h.json` and nothing else. Amendment 13 item 8 puts that run
 //! after S5a's eight gates and M8, M12, M13, M9 are green on two runs and the plants have run: the horizon is the
-//! staked read, and the other modes of this example never run it.
+//! staked read, and the other modes of this example never run it. The script ends at its horizon (Amendment 14).
+//! `--probe` writes nothing: it prints the framed half frame by frame until 128 frames or the first value that is
+//! not finite (Amendment 14 item 4; reported, gating nothing).
 //!
 //! CONST5, SCENE0 and SCENE1 are read back from `src_s5/9a_table5.wat`, which `pin5` writes; `rows5`'s table is formed
 //! as `pin5` forms it and held to the bytes `pins5.json` carries. Like `pin5`, it refuses to run without `--release`.
@@ -351,7 +354,8 @@ fn run_horizon(t: &Table5) {
     let mut json = String::with_capacity(1 << 16);
     let _ = write!(
         json,
-        "{{\"profile\":\"release\",\"frames\":128,\"cz\":{},\"S\":[{}],\"fu\":[{}],\"uu\":[{}],\"ratio\":[{}],\"horizon\":{},\"states_u\":[{}],\"states_f\":[{}],\"drained\":[{}],\"work\":{},\"work_sum\":{}}}\n",
+        "{{\"profile\":\"release\",\"frames\":{},\"cz\":{},\"S\":[{}],\"fu\":[{}],\"uu\":[{}],\"ratio\":[{}],\"horizon\":{},\"states_u\":[{}],\"states_f\":[{}],\"drained\":[{}],\"work\":{},\"work_sum\":{}}}\n",
+        hz.frames,
         h(hz.cz),
         ints(&hz.s),
         join(hz.fu.iter().map(|&x| h(x)).collect()),
@@ -367,14 +371,42 @@ fn run_horizon(t: &Table5) {
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../kernel/pins5b_h.json");
     std::fs::write(path, &json).expect("write pins5b_h.json");
     println!("wrote {path} ({} bytes)", json.len());
-    println!("horizon5: |S| {}; rows drained {}, most in one frame {}", hz.s.len(), hz.drained.iter().map(|x| x.0 as i64).sum::<i64>(), hz.drained.iter().map(|x| x.0).max().unwrap_or(0));
-    for hh in [16usize, 32, 64, 128] {
+    println!(
+        "horizon5: {} frames run; |S| {}; rows drained {}, most in one frame {}; m_work {:.6} against the drained rows' sum {:.6}",
+        hz.frames,
+        hz.s.len(),
+        hz.drained.iter().map(|x| x.0 as i64).sum::<i64>(),
+        hz.drained.iter().map(|x| x.0).max().unwrap_or(0),
+        hz.work,
+        hz.work_sum
+    );
+    for hh in 1..=hz.frames {
         println!("  H {hh:3}: fu {:.6} A, uu {:.6} A, ratio {:.6}", hz.fu[hh - 1], hz.uu[hh - 1], hz.ratio[hh - 1]);
     }
     match hz.horizon {
         Some(x) => println!("  the horizon: ratio first reaches 1.0 at frame {x}"),
         None => println!("  no crossing within 128 frames"),
     }
+}
+
+/// The framed half past its horizon, printed and not pinned (Amendment 14 item 4). The referee's own assertion
+/// (a NaN at a `max`) ends the run where the arithmetic stops being finite; the frames before it are printed.
+fn run_probe(t: &Table5) {
+    let mut f = framed_start(t);
+    println!("probe: the framed half of horizon5, after every frame: m_temp (K), coarse molecules, transitions, the smallest O-O distance (A) between two coarse molecules of different elements, a coarse and a fine, two fine");
+    let show = |r: &ProbeRow| println!("  frame {:3}: T {:.6e}  coarse {:3}  transitions {:4}  cc {:.3}  cf {:.3}  ff {:.3}", r.frame, r.temp, r.coarse, r.transitions, r.cc, r.cf, r.ff);
+    show(&probe_row(&f, 0));
+    for frame in 1..=128usize {
+        f.m_frame(1);
+        f.m_drain();
+        let r = probe_row(&f, frame);
+        show(&r);
+        if !(r.temp.is_finite() && r.cc.is_finite() && r.cf.is_finite() && r.ff.is_finite()) {
+            println!("probe: a value is not finite after frame {frame}");
+            return;
+        }
+    }
+    println!("probe: 128 frames, every printed value finite");
 }
 
 fn main() {
@@ -386,8 +418,9 @@ fn main() {
         None => 0,
         Some("table") => 1,
         Some("--horizon") => 2,
+        Some("--probe") => 3,
         Some(other) => {
-            eprintln!("pin5b: unknown argument {other:?} (none, `table`, or `--horizon`)");
+            eprintln!("pin5b: unknown argument {other:?} (none, `table`, `--horizon` or `--probe`)");
             std::process::exit(2);
         }
     };
@@ -397,6 +430,7 @@ fn main() {
         .spawn(move || {
             let t = table();
             match mode {
+                3 => run_probe(&t),
                 2 => run_horizon(&t),
                 1 => {
                     write_table(&t);

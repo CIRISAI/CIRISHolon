@@ -1,0 +1,408 @@
+warning: unused variable: `r`
+   --> crates/holon-closure/src/drift2/line.rs:324:30
+    |
+324 |     pub fn build(kind: Kind, r: usize, n: usize, x0: usize, x1: usize, w: usize, hermitian: bool) -> Mask {
+    |                              ^ help: if this is intentional, prefix it with an underscore: `_r`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `ph` is never read
+   --> crates/holon-closure/src/drift2/line.rs:416:5
+    |
+397 | pub struct Line {
+    |            ---- field in this struct
+...
+416 |     ph: Vec<C>,
+    |     ^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `d`
+   --> crates/holon/src/cyclo.rs:180:13
+    |
+180 |         let d = self.c.len();
+    |             ^ help: if this is intentional, prefix it with an underscore: `_d`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `last_delta` is never read
+   --> crates/holon-chem/src/density_embed.rs:254:26
+    |
+254 |     let mut last_delta = f64::INFINITY;
+    |                          ^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `theta` is never read
+   --> crates/holon-chem/src/heitler_london.rs:695:10
+    |
+695 |     let (mut theta, mut x, mut res) = (0.0f64, vec![0.0f64; n], f64::INFINITY);
+    |          ^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `x` is never read
+   --> crates/holon-chem/src/heitler_london.rs:695:21
+    |
+695 |     let (mut theta, mut x, mut res) = (0.0f64, vec![0.0f64; n], f64::INFINITY);
+    |                     ^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `res` is never read
+   --> crates/holon-chem/src/heitler_london.rs:695:28
+    |
+695 |     let (mut theta, mut x, mut res) = (0.0f64, vec![0.0f64; n], f64::INFINITY);
+    |                            ^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: value assigned to `last_delta` is never read
+  --> crates/holon-chem/src/seam.rs:55:26
+   |
+55 |     let mut last_delta = f64::INFINITY;
+   |                          ^^^^^^^^^^^^^
+   |
+   = help: maybe it is overwritten before being read?
+
+warning: value assigned to `monomers` is never read
+  --> crates/holon-chem/src/seam.rs:56:24
+   |
+56 |     let mut monomers = Vec::new();
+   |                        ^^^^^^^^^^
+   |
+   = help: maybe it is overwritten before being read?
+
+warning: variable `cA` should have a snake case name
+   --> crates/holon-chem/src/heitler_london.rs:853:13
+    |
+853 |         let cA = st.sa.sol.vector[ja * spa.strides[0] + ka * spa.strides[1]];
+    |             ^^ help: convert the identifier to snake case: `c_a`
+    |
+    = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: variable `cB` should have a snake case name
+   --> crates/holon-chem/src/heitler_london.rs:854:13
+    |
+854 |         let cB = st.sb.sol.vector[jb * spb.strides[0] + kb * spb.strides[1]];
+    |             ^^ help: convert the identifier to snake case: `c_b`
+
+warning: function pointer comparisons do not produce meaningful results since their addresses are not guaranteed to be unique
+   --> crates/holon-chem/src/tower.rs:357:5
+    |
+355 | #[derive(Clone, Debug, PartialEq)]
+    |                        --------- in this derive macro expansion
+356 | pub struct ClassicalPotentialOp {
+357 |     pub pair_energy_fn: Option<fn(r: f64) -> f64>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: the address of the same function can vary between different codegen units
+    = note: furthermore, different functions could have the same address after being merged together
+    = note: for more information visit <https://doc.rust-lang.org/nightly/core/ptr/fn.fn_addr_eq.html>
+    = note: `#[warn(unpredictable_function_pointer_comparisons)]` on by default
+
+warning: function pointer comparisons do not produce meaningful results since their addresses are not guaranteed to be unique
+   --> crates/holon-chem/src/tower.rs:480:5
+    |
+478 | #[derive(Clone, Debug, PartialEq)]
+    |                        --------- in this derive macro expansion
+479 | pub struct RingPolymerOp {
+480 |     pub pair_energy_fn: Option<fn(r: f64) -> f64>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: the address of the same function can vary between different codegen units
+    = note: furthermore, different functions could have the same address after being merged together
+    = note: for more information visit <https://doc.rust-lang.org/nightly/core/ptr/fn.fn_addr_eq.html>
+
+warning: constant `R_GAS_SI` is never used
+  --> crates/holon-render/src/km_world.rs:48:7
+   |
+48 | const R_GAS_SI: f64 = 8.314_462_618; // J / (mol * K)
+   |       ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `P_ATM_PA` is never used
+  --> crates/holon-render/src/km_world.rs:49:7
+   |
+49 | const P_ATM_PA: f64 = 101_325.0; // Pa / atm
+   |       ^^^^^^^^
+
+warning: unused variable: `pl`
+   --> crates/holon-unify/src/lorentz.rs:962:9
+    |
+962 |     let pl = add3(p, l);
+    |         ^^ help: if this is intentional, prefix it with an underscore: `_pl`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> crates/holon-unify/src/masses.rs:181:9
+    |
+181 |     let mut seg = |a: &mut f64, lm: &mut f64, from: f64, to: f64, nf: f64| {
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unreachable pattern
+   --> crates/holon-unify/src/boundary.rs:484:13
+    |
+484 |             Err(e) => Err(e),
+    |             ^^^^^^ no value can reach this
+    |
+note: multiple earlier patterns match some of the same values
+   --> crates/holon-unify/src/boundary.rs:484:13
+    |
+480 |             Err(Refuse::OutOfRange(_)) => Ok(1.0),
+    |             -------------------------- matches some of the same values
+...
+483 |             Err(Refuse::NotFinite(_)) => Ok(1.0),
+    |             ------------------------- matches some of the same values
+484 |             Err(e) => Err(e),
+    |             ^^^^^^ collectively making this unreachable
+    = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `holon_baryo::walk::*`
+ --> kernel/frozen/two_sector1/spans/src/x_dilated.rs:2:5
+  |
+2 | use holon_baryo::walk::*;
+  |     ^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `holon_baryo::walk::*`
+ --> kernel/frozen/two_sector1/spans/src/x_sixteen.rs:2:5
+  |
+2 | use holon_baryo::walk::*;
+  |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `holon_baryo::walk::*`
+ --> kernel/frozen/two_sector1/spans/src/x_words.rs:2:5
+  |
+2 | use holon_baryo::walk::*;
+  |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `L`
+  --> crates/holon-draw-ladder/src/scenes/frame/grid.rs:48:38
+   |
+48 | use holon_closure::walk3::{Walk3, C, L, N};
+   |                                      ^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> crates/holon-draw-ladder/src/scenes/horizon.rs:518:13
+    |
+518 |         let mut say = |o: &mut Overlay, text: &str, x: f32, y: f32, align: i8, style: u8, colour: [u8; 4]| {
+    |             ----^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> crates/holon-draw-ladder/src/lib.rs:363:13
+    |
+363 |         let mut try_at = |k: i32, l: &Label, text: &mut dyn holon_draw::ui::Text| {
+    |             ----^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: function `eq_to_ecl` is never used
+   --> crates/holon-draw-ladder/src/scenes/cosmos.rs:452:4
+    |
+452 | fn eq_to_ecl(ra: f64, dec: f64) -> V3 {
+    |    ^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `smoothstep` is never used
+   --> crates/holon-draw-ladder/src/scenes/frame/beat.rs:571:15
+    |
+571 | pub(super) fn smoothstep(t: f32) -> f32 {
+    |               ^^^^^^^^^^
+
+warning: constant `GAP_MARK_CAP` is never used
+  --> crates/holon-draw-ladder/src/scenes/frame/grid.rs:79:7
+   |
+79 | const GAP_MARK_CAP: usize = 3600;
+   |       ^^^^^^^^^^^^
+
+warning: function `push_ring_k` is never used
+   --> crates/holon-draw-ladder/src/scenes/frame/grid.rs:568:4
+    |
+568 | fn push_ring_k(out: &mut Vec<Instance>, center: [f32; 3], radius: f32, width: f32, rgba: [u8; 4], segs: usize) {
+    |    ^^^^^^^^^^^
+
+warning: method `since_check` is never used
+   --> crates/holon-draw-ladder/src/scenes/frame/mesh.rs:309:8
+    |
+225 | impl Mesh {
+    | --------- method in this implementation
+...
+309 |     fn since_check(&self) -> Option<f64> {
+    |        ^^^^^^^^^^^
+
+warning: method `met` is never used
+   --> crates/holon-draw-ladder/src/scenes/frame/meet.rs:106:8
+    |
+ 82 | impl Meet {
+    | --------- method in this implementation
+...
+106 |     fn met(&self) -> bool {
+    |        ^^^
+
+warning: constant `E_SEA` is never used
+  --> crates/holon-draw-ladder/src/scenes/micro/hadron.rs:47:11
+   |
+47 | pub const E_SEA: f64 = -24.539_116_685_962_6;
+   |           ^^^^^
+
+warning: constant `E_BARYON` is never used
+  --> crates/holon-draw-ladder/src/scenes/micro/hadron.rs:48:11
+   |
+48 | pub const E_BARYON: f64 = -17.584_776_187_572_345;
+   |           ^^^^^^^^
+
+warning: constant `BARYON_MASS` is never used
+  --> crates/holon-draw-ladder/src/scenes/micro/hadron.rs:49:11
+   |
+49 | pub const BARYON_MASS: f64 = 1.738_585_124_597_563_9;
+   |           ^^^^^^^^^^^
+
+warning: constant `SEA_LINKS` is never used
+  --> crates/holon-draw-ladder/src/scenes/micro/hadron.rs:51:11
+   |
+51 | pub const SEA_LINKS: [f64; 3] = [0.940_297_219, 0.313_827_909, 0.940_297_219];
+   |           ^^^^^^^^^
+
+warning: constant `BARYON_LINKS` is never used
+  --> crates/holon-draw-ladder/src/scenes/micro/hadron.rs:52:11
+   |
+52 | pub const BARYON_LINKS: [f64; 3] = [0.401_744_135, 0.913_737_198, 0.401_744_135];
+   |           ^^^^^^^^^^^^
+
+warning: constant `FIRST_GAP` is never used
+  --> crates/holon-draw-ladder/src/scenes/micro/hadron.rs:55:11
+   |
+55 | pub const FIRST_GAP: f64 = 3.480_168;
+   |           ^^^^^^^^^
+
+warning: constant `OH` is never used
+  --> crates/holon-draw-ladder/src/scenes/micro/water.rs:11:11
+   |
+11 | pub const OH: f32 = 0.9572;
+   |           ^^
+
+warning: constant `HOH_DEG` is never used
+  --> crates/holon-draw-ladder/src/scenes/micro/water.rs:12:11
+   |
+12 | pub const HOH_DEG: f32 = 104.52;
+   |           ^^^^^^^
+
+warning: constant `DENSITY` is never used
+  --> crates/holon-draw-ladder/src/scenes/micro/water.rs:14:11
+   |
+14 | pub const DENSITY: f64 = 0.0334;
+   |           ^^^^^^^
+
+warning: unnecessary parentheses around assigned value
+   --> crates/holon-kernel-ref/src/loop1.rs:457:17
+    |
+457 |         let q = ((((sa[0] + sa[1]) + sa[2]) - (((sa[0] * sa[1]) + (sa[0] * sa[2])) + (sa[1] * sa[2]))) + ((sa[0] * sa[1]) * sa[2]));
+    |                 ^                                                                                                                 ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+457 -         let q = ((((sa[0] + sa[1]) + sa[2]) - (((sa[0] * sa[1]) + (sa[0] * sa[2])) + (sa[1] * sa[2]))) + ((sa[0] * sa[1]) * sa[2]));
+457 +         let q = (((sa[0] + sa[1]) + sa[2]) - (((sa[0] * sa[1]) + (sa[0] * sa[2])) + (sa[1] * sa[2]))) + ((sa[0] * sa[1]) * sa[2]);
+    |
+
+warning: unnecessary parentheses around assigned value
+   --> crates/holon-kernel-ref/src/loop1.rs:581:29
+    |
+581 |                     let w = (((((k.gw[i] * k.gw[j]) * k.gw[kk]) * h[0]) * h[1]) * h[2]);
+    |                             ^                                                         ^
+    |
+help: remove these parentheses
+    |
+581 -                     let w = (((((k.gw[i] * k.gw[j]) * k.gw[kk]) * h[0]) * h[1]) * h[2]);
+581 +                     let w = ((((k.gw[i] * k.gw[j]) * k.gw[kk]) * h[0]) * h[1]) * h[2];
+    |
+
+warning: unused import: `beat_from_n`
+ --> crates/holon-kernel-ref/src/walkr/record.rs:5:13
+  |
+5 | use super::{beat_from_n, block_vec, clear_refused, take_refused, Block, Channel, Mode, C};
+  |             ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `WordsEngine`
+ --> crates/holon-kernel-ref/src/words_pins_a2.rs:9:74
+  |
+9 | use crate::words_pins::{flav_bytes, fnv, hd, hx, rent_bytes, state_json, WordsEngine, FNV0};
+  |                                                                          ^^^^^^^^^^^
+
+warning: variable does not need to be mutable
+   --> crates/holon-kernel-ref/src/walkw_scripts.rs:305:9
+    |
+305 |     let mut run = |w: &mut W, c: &mut Vec<Call>, call: Call, cur: &mut [Option<Rc<Table>>; 3], tables: &mut dyn FnMut(&str) -> Rc<T...
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> crates/holon-kernel-ref/src/words_pins_a2.rs:154:13
+    |
+154 | ...   let mut m3 = |nx: &mut dyn FnMut() -> f64| -> M3 { let mut b = [[0.0; 3]; 3]; for r in b.iter_mut() { for x in r.iter_mut() {...
+    |           ----^^
+    |           |
+    |           help: remove this `mut`
+
+warning: fields `invpio2`, `pio2_1`, `pio2_1t`, `s`, and `c` are never read
+  --> crates/holon-kernel-ref/src/loop1.rs:49:5
+   |
+48 | struct K {
+   |        - fields in this struct
+49 |     invpio2: f64,
+   |     ^^^^^^^
+50 |     pio2_1: f64,
+   |     ^^^^^^
+51 |     pio2_1t: f64,
+   |     ^^^^^^^
+52 |     s: [f64; 6],
+   |     ^
+53 |     c: [f64; 6],
+   |     ^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `pu` and `pl` are never read
+   --> crates/holon-kernel-ref/src/ps.rs:119:5
+    |
+116 | pub struct PrepY {
+    |            ----- fields in this struct
+...
+119 |     pu: [M2; 2],
+    |     ^^
+120 |     pl: [M2; 2],
+    |     ^^
+
+wrote <repo>/engine/crates/holon-kernel-ref/../../kernel/src_s5/9a_table5.wat (116361 bytes; unchanged): CONST5 FNV 0x8bf730ad76996a09, fnv0 0x12273c013bac4157, fnv1 0x339195416623ebe1
+CONST5: sinh 0x3fe94e3447de6488  cosh 0x3fe39627438cdd40  x6 0x3f9577699dd496be  x12 0x3f3cccf07412f390
+report: sinh cr 0x3fe94e3447de6488 (midpoint distance 0.218 ulp), cosh cr 0x3fe39627438cdd40 (0.003), x6 cr 0x3f9577699dd496be chain 0x3f9577699dd496bd, x12 cr 0x3f3cccf07412f390 chain 0x3f3cccf07412f38e
+rows5: x6 0x3f9af7d9769c1d9e  x12 0x3f46ba410b9a8c88
+quench5: 12.9 s, end T 301.4336 K, state 0x83fe3948c3cbfc1b
+all scripts: 16.2 s
+framed5: ledger_count 76, E 38 (steps at whose refresh the transition counter changed)
+wrote <repo>/engine/crates/holon-kernel-ref/../../kernel/pins5.json (636089 bytes)
+report: SHAKE max sweeps 52, cap hits 0, round ties 0, list misses 0, ledger peaks quench5 0, slab5_0 0, slab5_1 0, rows5 0, framed5 76, wall5 0, wall5b 0, fence5 4
+exit=0
+pins5.json: second writing equal byte for byte

@@ -11,6 +11,38 @@ session, so the snapshot is a branch. The session's scratch work is committed as
 `conformance/water_observatory/cube_port/` and `conformance/unify/reader_tier/`, each with a README
 that lists every file and every item not copied.
 
+## Picked back up (2026-12-22): S5a at branch (g)
+
+A second session took the work up from `91d94d3a` on another machine (x86-64 Linux, glibc 2.39, rustc
+1.95.0, the record's toolchain) and banked it on the branch `claude/laughing-heisenberg-jrdlp6`, cut from
+the work branch. The work branch itself is where the section below left it.
+
+**S5a reads branch (g)** (`engine/kernel/S5_RESULTS.md`, rewritten): M0 green under release (11 of 11)
+and debug (10 of 10, `m0_a` a release reading); `gate5.mjs` 8 of 8 on two runs with every line equal;
+M9's joined-kernel half green (fork base held, 10 of 10); `pins5.json` equal byte for byte on its second
+writing; 35 of 35 plants caught. `kernel_s5.wasm` is the first run's binary, `6a762bbe…b375`; no kernel
+line changed. Made in order, each amendment alone: SPEC_S5 Amendment 6, branch (b) (`a30288a7`); the
+`site_forces` accessor (`9a14394d`); Amendment 7, the gates' owed readings (`47945066`) and their code
+(`98c717ce`); Amendment 8, ten plant lists (`e7f696ec`) and `plants5.mjs` (`c5c6eed9`); S5a's pages in
+`LANDING_INVENTORY.md` (`aa202ef0`).
+
+**Two things wait on the research lead before S5a is called certified and shipped.**
+- *Amendment 8 is the session's application of the ruled principle.* On the pinned gates 35 of 35 plants
+  turned their first-named gate red and ten turned M6 or M4 red outside their lists: M6 reads every dir-3
+  quantity of `fence5` and `framed5` by bits (Amendment 5 item 1), and M4 reads `ledger_count` against the
+  pinned `2·E`. The lists gained them, as Amendments 3 and 5 ruled for the earlier cases. The narrower way:
+  M6 reads `−U` and `+U′` of `fence5` alone at the stake's printed precision.
+- *The speed.* `m_advance` is 1.217 to 1.241 ms a step against `WaterMd`'s 0.573 ms on the same machine,
+  2.1 times. A tier ships only when it beats its referee; the kernel's all-pairs test against the
+  referee's neighbour list is the difference. The amendment that gives the kernel a list, with its gate
+  and plant, is the next S5a work.
+
+**Still as the section below has them:** SPEC_READER Amendment 1's consequences (RCA-GAUGE-CONE-1's
+amendment 3, A5's window, mend 3 of both stakes, the contact tier's minor, the eighteen root-document
+lines), asks 2 to 13, and the page files. Texts owed to be shown: `SCAFFOLD.md` §15.4's plant table and
+its M0 (e), M4 and M6 rows as Amendments 3 to 8 read them; `SCAFFOLD.md` §8 and §15.2, `CAMPAIGNS.md:1833`
+and `GANTT.md` for S5a's new state.
+
 ## Where it stopped (2026-12-21, 23:13 UTC)
 
 The work branch ends at the commit that adds this section. The page files below are on the bank branch.

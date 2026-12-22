@@ -1,0 +1,135 @@
+fork base 65e35171: 15 of 15 files equal, 00_memory.wat's first 3766 bytes equal, the sixteen build to 63b2e2fd0bae39730cf0bd20db5be8b672f042e4cd9e9fd15b27a6ee206baaae
+staged build/s5_m9: 15 files from 65e35171, pins.json (bf71fa38ee54a09e27998a794ab62bde266299f1c7e9a4c77e63c88d0909aa7c), src/ = src_s5/ (18 files)
+---- node gate.mjs kernel_s5.wasm
+K1 PASS
+K2 PASS
+K3 PASS  (kernel half: m2/t^2 within 2% of 1-b, and m2 bits via K1 pins; $atan/$cdf/$bin_mass are not exported, so the coarse marks' bytes in the zoom script (4 coarse steps) are what prove them)
+K4 PASS
+K5 PASS
+K6 PASS  (imports=0 pages=489->489)
+K7 PASS  (NaN part only (no pinned or computed f64 is NaN); the SIMD-off validation is build.sh's)
+X1 PASS
+X2 PASS
+S0 kernel gates: 9/9
+K8 kernel: size_bytes=162502 min_mean_frame1_ms=0.007315 (straight, a=0.9, 20 repeats)
+---- node gate.mjs kernel_s5.wasm exit 0
+---- node gate2.mjs kernel_s5.wasm
+G1 bits: PASS
+G2 conservation: PASS
+G3 derived tables: PASS  (kernel half; the referee half is run by pin2)
+G4 fine meets coarse: PASS
+G5 acuity: PASS
+G6 closure: PASS
+G7 one holon: PASS
+G8 regime: PASS  (imports=0 pages=489->489; S0's and S1's gates (gate.mjs, gate3.mjs) are run separately)
+S2 kernel gates: 8/8
+G9 cost: wasm_bytes=162502 us_per_g_frame1=1.6 (straight2(1), best of 5)
+---- node gate2.mjs kernel_s5.wasm exit 0
+---- node gate3.mjs kernel_s5.wasm
+J1 bits: PASS
+J2 conservation: PASS
+J3 derived table: PASS
+J4 fine meets coarse: PASS  (fine/coarse m2 at frame 13: 1.0052, 1.0109, 1.0227)
+J5 acuity: PASS
+J6 one holon: PASS
+J7 regime: PASS  (imports=0 pages=489->489; S0 gate.mjs 9 of 9 is run separately)
+Y1 exact: PASS
+Y2 tie: PASS  (131072 values compared)
+Y3 device: run gpu/check.mjs on gpu/exact3.html
+S1 kernel gates: 9/9
+J8 cost: wasm_bytes=162502 us_per_w3_frame1=4502.2 (straight3, best of 5) us_per_w3_frame1_marks_suppressed=2975.4 (w3_set_budget(1, 262144))
+---- node gate3.mjs kernel_s5.wasm exit 0
+---- node gate3n.mjs kernel_s5.wasm
+N1 bits: PASS
+N2 the declared table: PASS  (kernel half; the referee half is run by pin3n)
+N3 the sum rule: PASS
+N4 the fence: PASS
+N5 the ledger: PASS
+N6 declared, and one holon: PASS
+N7 regime: PASS  (imports=0 pages=489->489; S0's, S1's and S2's gates (gate.mjs, gate3.mjs, gate2.mjs) are run separately)
+S3 kernel gates: 7/7
+N8 cost: wasm_bytes=162502
+---- node gate3n.mjs kernel_s5.wasm exit 0
+---- node gate4.mjs kernel_s5.wasm
+A0 the record: run by `cargo test` (holon-kernel-ref tests/kernel4_ref.rs), not here
+A1 bits: PASS  (acuity4(0), acuity4(1) and fence4 against the Mirror(exp_k) pins)
+A2 the tables: PASS  (kernel half; every knot against PotentialTable is the referee's; exp_k differs from the host's exp at 3 of 4101 arguments, max 1 ulp)
+A3 ACUITY-B held: PASS
+A4 conservation: PASS
+A5 fine meets coarse: PASS
+A6 closure, the fence: PASS
+A7 one holon per composite: PASS
+A8 regime: PASS  (imports=0 pages=489->489; the validator flags are build.sh's; S0's, S1's, S2's and S3's gates are run separately)
+S4 kernel gates: 8/8
+A9 cost: wasm_bytes=162502 acuity4_run_ms=223
+---- node gate4.mjs kernel_s5.wasm exit 0
+---- bash plants.sh
+PLANT norm_reassociated: K1 red as expected
+PLANT travel_two: K2 red as expected
+PLANT coarse_wrong_coin: K3 red as expected
+PLANT ledger_unposted: K4 red as expected
+PLANT bank_not_restored: K4 red as expected
+PLANT skip_tagged: K5 red as expected
+PLANT math_import: K6 red (imports=1)
+PLANT v128: K7 red (validate rejected the module)
+PLANT exact_swapped: X2 red as expected
+PLANT exact_unwidened: X1 red as expected
+plants: all red as named
+---- bash plants.sh exit 0
+---- node plants2.mjs
+CAUGHT closure_removed: red G6 (named G6; allowed G6)
+CAUGHT closure_reads_energy: red G4,G5 (named G5; allowed G5,G4)
+CAUGHT row_sum_reversed: red G1,G4,G5,G6 (named G1; allowed G1,G5,G6,G4)
+CAUGHT pair_no_factor_2: red G1,G2,G4,G5,G6 (named G1; allowed G1,G2,G4,G5,G6)
+CAUGHT prop_one_bit: red G1,G3,G5,G6 (named G3; allowed G3,G1,G5,G6)
+CAUGHT energy_not_banked: red G4,G5 (named G4; allowed G4,G5)
+CAUGHT bank_not_restored: red G4,G5 (named G5; allowed G5,G4)
+CAUGHT refusal_goes_coarse: red G6 (named G6; allowed G6)
+CAUGHT holon_first: red G1,G5,G6,G7 (named G7; allowed G7,G1,G5,G6)
+S2 plants: 9/9
+---- node plants2.mjs exit 0
+---- node plants3.mjs
+CAUGHT order_12312: red J1,J4,J5,Y2 (named J1; allowed J1,J4,J5,Y2)
+CAUGHT sigma2_sign: red J1,J4,J5,Y2 (named J1; allowed J1,J4,J5,Y2)
+CAUGHT s3_one_float: red J1,J4,J5,Y2 (named Y2; allowed Y2,J1,J4,J5)
+CAUGHT half_dropped: red J1,J2,J4,J5,Y2 (named J2; allowed J2,J1,J4,J5,Y2)
+CAUGHT v_one_bit: red J3,J4 (named J3; allowed J3,J4,J5)
+CAUGHT coarse_no_4: red J3,J4,J5 (named J4; allowed J4,J3,J5)
+CAUGHT bank_not_restored: red J5 (named J5; allowed J5)
+CAUGHT coarsen_unposted: red J5 (named J5; allowed J5)
+CAUGHT holon_first: red J1,J5,J6 (named J6; allowed J6,J1,J5,J4)
+CAUGHT exact_unwidened: red Y1 (named Y1; allowed Y1)
+CAUGHT exact_sigma2_sign: red Y1,Y2 (named Y2; allowed Y2,Y1)
+S1 plants: 11/11
+---- node plants3.mjs exit 0
+---- node plants3n.mjs
+CAUGHT declared_bit_dropped: red N1,N4,N6 (named N6; allowed N6,N1,N4)
+CAUGHT assemble_on_z_alone: red N4 (named N4; allowed N4)
+CAUGHT neutrons_taken_as_a: red N1,N3,N5 (named N3; allowed N3,N1,N5)
+CAUGHT inside_honoured_silently: red N4 (named N4; allowed N4)
+CAUGHT inside_without_radius: red N4 (named N4; allowed N4)
+CAUGHT carbon_radius_one_bit: red N1,N2 (named N2; allowed N2,N1)
+CAUGHT assemble_does_not_post: red N4,N5 (named N5; allowed N5,N1,N4)
+CAUGHT binding_left_in_u: red N1,N3,N5 (named N3; allowed N3,N1,N5)
+S3 plants: 8/8
+---- node plants3n.mjs exit 0
+---- node plants4.mjs
+CAUGHT dt_never_refined: red A1,A3,A4,A5,A7 (named A3; allowed A3,A1,A5,A4,A7)
+CAUGHT min_image_ties_to_even: red A1 (named A1; allowed A1,A3)
+CAUGHT exp_without_c5: red A1,A2 (named A2; allowed A2,A1,A3)
+CAUGHT slope_regrouped: red A1 (named A1; allowed A1,A3)
+CAUGHT reaction_dropped_on_coarse_side: red A1,A3,A4 (named A4; allowed A4,A1,A3)
+CAUGHT coarsening_not_posted_nor_worked: red A1,A3,A6 (named A6; allowed A6,A1,A3,A4)
+CAUGHT out_pair_counted_fine: red A1,A3,A6 (named A3; allowed A3,A1,A6)
+CAUGHT straddle_rule_removed: red A1,A6 (named A6; allowed A6,A1,A7,A5)
+CAUGHT init_matches_z_alone: red A1,A6 (named A6; allowed A6,A1)
+CAUGHT refine_without_restoring_bank: red A1,A6 (named A6; allowed A6,A1)
+CAUGHT two_tagged_marks_per_row: red A1,A7 (named A7; allowed A7,A1)
+CAUGHT curve_knot_e98_last_bit: red A1,A2 (named A2; allowed A2,A1,A3,A5)
+CAUGHT one_math_import: red A8 (named A8; allowed A8)
+CAUGHT skip_pairs_accumulated_still_skipped: red A1,A3,A4 (named A1; allowed A1,A3,A4)
+CAUGHT declared_bit_cleared_on_slot0_marks: red A1,A7 (named A7; allowed A7,A1)
+S4 plants: 15/15
+---- node plants4.mjs exit 0
+S5a M9 joined kernel: fork base held; 10 of 10 gate and plant runs exit 0
+exit=0

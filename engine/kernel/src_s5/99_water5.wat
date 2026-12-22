@@ -706,6 +706,8 @@
   (local $dx f64) (local $dy f64) (local $dz f64) (local $r2 f64) (local $inv f64) (local $r f64)
   (local $qq f64) (local $e f64) (local $kf f64) (local $s2 f64) (local $s6 f64) (local $u f64)
   (local $ep f64) (local $pe_in f64) (local $pe_out f64) (local $asum f64)
+  (local $e4 f64) (local $e24 f64) (local $sig2 f64) (local $rmol2 f64) (local $roo f64)
+  (local $px f64) (local $py f64) (local $pz f64)
   (local $near f64) (local $hlx f64) (local $hly f64)
   (local $irc f64) (local $irc2 f64) (local $ch0 f64) (local $ch1 f64) (local $capm i32) (local $lapm i32)
   (local $z f64) (local $mt f64) (local $kw f64) (local $fl f64) (local $ce f64) (local $push f64)
@@ -724,20 +726,26 @@
   (local.set $rc (f64.load offset=24 (local.get $crow)))
   (local.set $sig (f64.load offset=16 (local.get $lrow)))
   (local.set $eps (f64.load offset=24 (local.get $lrow)))
+  ;; 4.0 EPSILON and 24.0 EPSILON, formed once a pass (Amendment 10 item 3)
+  (local.set $e4 (f64.mul (f64.const 4.0) (local.get $eps)))
+  (local.set $e24 (f64.mul (f64.const 24.0) (local.get $eps)))
   (local.set $rcl (f64.load offset=32 (local.get $lrow)))
   (local.set $s6c (f64.load offset=40 (local.get $lrow)))
   (local.set $s12c (f64.load offset=48 (local.get $lrow)))
   ;; vlj_c = (4.0 epsilon) (s12c - s6c); flj_c = ((24.0 epsilon) ((2.0 s12c) - s6c)) / RC; rc2 = RC RC
   (local.set $vlj
-    (f64.mul (f64.mul (f64.const 4.0) (local.get $eps)) (f64.sub (local.get $s12c) (local.get $s6c))))
+    (f64.mul (local.get $e4) (f64.sub (local.get $s12c) (local.get $s6c))))
   (local.set $flj
     (f64.div
-      (f64.mul (f64.mul (f64.const 24.0) (local.get $eps))
+      (f64.mul (local.get $e24)
         (f64.sub (f64.mul (f64.const 2.0) (local.get $s12c)) (local.get $s6c)))
       (local.get $rcl)))
   (local.set $rc2 (f64.mul (local.get $rc) (local.get $rc)))
   ;; R_MOL = RC + 2.0 OH (SPEC_S5 section 1B)
   (local.set $rmol (f64.add (local.get $rc) (f64.mul (f64.const 2.0) (global.get $m_OH))))
+  ;; formed once a pass, the same bits as at every use before (Amendment 10 item 3)
+  (local.set $sig2 (f64.mul (local.get $sig) (local.get $sig)))
+  (local.set $rmol2 (f64.mul (local.get $rmol) (local.get $rmol)))
   ;; the nearest image without a division (Amendment 9 item 3). For |o| < 1.4999 L the quotient o / L is under 1.5
   ;; in magnitude, so round(o / L) is 0 or 1 with o's sign, and it is 1 exactly when |o| >= L / 2: L / 2 is exact,
   ;; division rounds monotonically, and the double below L / 2 divides to at most 0.5 - 2^-54, itself a double.
@@ -790,12 +798,11 @@
                   (else (call $m_round (f64.div (local.get $oy) (local.get $L)))))))
             (local.set $oox (f64.sub (local.get $ox) (local.get $shx)))
             (local.set $ooy (f64.sub (local.get $oy) (local.get $shy)))
-            (br_if $next
-              (f64.ge
-                (f64.add
-                  (f64.add (f64.mul (local.get $oox) (local.get $oox)) (f64.mul (local.get $ooy) (local.get $ooy)))
-                  (f64.mul (local.get $oz) (local.get $oz)))
-                (f64.mul (local.get $rmol) (local.get $rmol))))
+            (local.set $roo
+              (f64.add
+                (f64.add (f64.mul (local.get $oox) (local.get $oox)) (f64.mul (local.get $ooy) (local.get $ooy)))
+                (f64.mul (local.get $oz) (local.get $oz))))
+            (br_if $next (f64.ge (local.get $roo) (local.get $rmol2)))
             ;; the kind, framed only: 0 unframed, 2 Out, 3 In, 4 Live; Skip leaves the pair here
             (local.set $kind (i32.const 0))
             (if (local.get $framed)
@@ -842,22 +849,31 @@
                     (br_if $bd (i32.ge_u (local.get $b) (i32.const 3)))
                     (block $snext
                       ;; d = (r_i[a] - r_j[b]) - shift on x and y; z without a shift
-                      (local.set $ra (i32.add (global.get $R5)
-                        (i32.mul (i32.add (i32.mul (local.get $i) (i32.const 3)) (local.get $a)) (i32.const 24))))
-                      (local.set $rb (i32.add (global.get $R5)
-                        (i32.mul (i32.add (i32.mul (local.get $j) (i32.const 3)) (local.get $b)) (i32.const 24))))
-                      (local.set $dx
-                        (f64.sub (f64.sub (f64.load offset=0 (local.get $ra)) (f64.load offset=0 (local.get $rb)))
-                          (local.get $shx)))
-                      (local.set $dy
-                        (f64.sub (f64.sub (f64.load offset=8 (local.get $ra)) (f64.load offset=8 (local.get $rb)))
-                          (local.get $shy)))
-                      (local.set $dz (f64.sub (f64.load offset=16 (local.get $ra)) (f64.load offset=16 (local.get $rb))))
-                      ;; r2 = (dx dx + dy dy) + dz dz; beyond the cutoff, the next site pair
-                      (local.set $r2
-                        (f64.add
-                          (f64.add (f64.mul (local.get $dx) (local.get $dx)) (f64.mul (local.get $dy) (local.get $dy)))
-                          (f64.mul (local.get $dz) (local.get $dz))))
+                      ;; the oxygen-oxygen site pair IS the pair test's (Amendment 10 item 1): d = oo and r2 = its dot,
+                      ;; the same expressions on the same operands
+                      (if (i32.eqz (i32.or (local.get $a) (local.get $b)))
+                        (then
+                          (local.set $dx (local.get $oox))
+                          (local.set $dy (local.get $ooy))
+                          (local.set $dz (local.get $oz))
+                          (local.set $r2 (local.get $roo)))
+                        (else
+                              (local.set $ra (i32.add (global.get $R5)
+                                (i32.mul (i32.add (i32.mul (local.get $i) (i32.const 3)) (local.get $a)) (i32.const 24))))
+                              (local.set $rb (i32.add (global.get $R5)
+                                (i32.mul (i32.add (i32.mul (local.get $j) (i32.const 3)) (local.get $b)) (i32.const 24))))
+                              (local.set $dx
+                                (f64.sub (f64.sub (f64.load offset=0 (local.get $ra)) (f64.load offset=0 (local.get $rb)))
+                                  (local.get $shx)))
+                              (local.set $dy
+                                (f64.sub (f64.sub (f64.load offset=8 (local.get $ra)) (f64.load offset=8 (local.get $rb)))
+                                  (local.get $shy)))
+                              (local.set $dz (f64.sub (f64.load offset=16 (local.get $ra)) (f64.load offset=16 (local.get $rb))))
+                              ;; r2 = (dx dx + dy dy) + dz dz; beyond the cutoff, the next site pair
+                              (local.set $r2
+                                (f64.add
+                                  (f64.add (f64.mul (local.get $dx) (local.get $dx)) (f64.mul (local.get $dy) (local.get $dy)))
+                                  (f64.mul (local.get $dz) (local.get $dz))))))
                       (br_if $snext (f64.ge (local.get $r2) (local.get $rc2)))
                       (local.set $inv (f64.div (f64.const 1.0) (f64.sqrt (local.get $r2))))
                       (local.set $r (f64.mul (local.get $r2) (local.get $inv)))
@@ -885,13 +901,13 @@
                       ;; s6 = (s2 s2) s2; e and k gain the shifted-force Lennard-Jones terms
                       (if (i32.and (i32.shr_u (local.get $lapm) (i32.or (i32.shl (local.get $sa) (i32.const 1)) (local.get $sb))) (i32.const 1))
                         (then
-                          (local.set $s2 (f64.div (f64.mul (local.get $sig) (local.get $sig)) (local.get $r2)))
+                          (local.set $s2 (f64.div (local.get $sig2) (local.get $r2)))
                           (local.set $s6 (f64.mul (f64.mul (local.get $s2) (local.get $s2)) (local.get $s2)))
                           (local.set $e
                             (f64.add (local.get $e)
                               (f64.add
                                 (f64.sub
-                                  (f64.mul (f64.mul (f64.const 4.0) (local.get $eps))
+                                  (f64.mul (local.get $e4)
                                     (f64.sub (f64.mul (local.get $s6) (local.get $s6)) (local.get $s6)))
                                   (local.get $vlj))
                                 (f64.mul (f64.sub (local.get $r) (local.get $rcl)) (local.get $flj)))))
@@ -899,7 +915,7 @@
                             (f64.add (local.get $kf)
                               (f64.sub
                                 (f64.div
-                                  (f64.mul (f64.mul (f64.const 24.0) (local.get $eps))
+                                  (f64.mul (local.get $e24)
                                     (f64.sub (f64.mul (f64.mul (f64.const 2.0) (local.get $s6)) (local.get $s6))
                                       (local.get $s6)))
                                   (local.get $r2))
@@ -911,26 +927,30 @@
                       (if (i32.ne (local.get $kind) (i32.const 2))
                         (then
                           (local.set $ep (f64.add (local.get $ep) (local.get $e)))
+                          ;; k d per axis, formed once: fi gains it, fj loses it, asum_step takes its size
+                          (local.set $px (f64.mul (local.get $kf) (local.get $dx)))
+                          (local.set $py (f64.mul (local.get $kf) (local.get $dy)))
+                          (local.set $pz (f64.mul (local.get $kf) (local.get $dz)))
                           (local.set $fa (i32.add (global.get $SCR5) (i32.mul (local.get $a) (i32.const 24))))
                           (local.set $fb (i32.add (i32.add (global.get $SCR5) (i32.const 72)) (i32.mul (local.get $b) (i32.const 24))))
                           (f64.store offset=0 (local.get $fa)
-                            (f64.add (f64.load offset=0 (local.get $fa)) (f64.mul (local.get $kf) (local.get $dx))))
+                            (f64.add (f64.load offset=0 (local.get $fa)) (local.get $px)))
                           (f64.store offset=0 (local.get $fb)
-                            (f64.sub (f64.load offset=0 (local.get $fb)) (f64.mul (local.get $kf) (local.get $dx))))
+                            (f64.sub (f64.load offset=0 (local.get $fb)) (local.get $px)))
                           (f64.store offset=8 (local.get $fa)
-                            (f64.add (f64.load offset=8 (local.get $fa)) (f64.mul (local.get $kf) (local.get $dy))))
+                            (f64.add (f64.load offset=8 (local.get $fa)) (local.get $py)))
                           (f64.store offset=8 (local.get $fb)
-                            (f64.sub (f64.load offset=8 (local.get $fb)) (f64.mul (local.get $kf) (local.get $dy))))
+                            (f64.sub (f64.load offset=8 (local.get $fb)) (local.get $py)))
                           (f64.store offset=16 (local.get $fa)
-                            (f64.add (f64.load offset=16 (local.get $fa)) (f64.mul (local.get $kf) (local.get $dz))))
+                            (f64.add (f64.load offset=16 (local.get $fa)) (local.get $pz)))
                           (f64.store offset=16 (local.get $fb)
-                            (f64.sub (f64.load offset=16 (local.get $fb)) (f64.mul (local.get $kf) (local.get $dz))))
+                            (f64.sub (f64.load offset=16 (local.get $fb)) (local.get $pz)))
                           (local.set $asum
                             (f64.add (local.get $asum)
                               (f64.add
-                                (f64.add (f64.abs (f64.mul (local.get $kf) (local.get $dx)))
-                                  (f64.abs (f64.mul (local.get $kf) (local.get $dy))))
-                                (f64.abs (f64.mul (local.get $kf) (local.get $dz)))))))))
+                                (f64.add (f64.abs (local.get $px))
+                                  (f64.abs (local.get $py)))
+                                (f64.abs (local.get $pz))))))))
                     (local.set $b (i32.add (local.get $b) (i32.const 1)))
                     (br $bl)))
                 (local.set $a (i32.add (local.get $a) (i32.const 1)))

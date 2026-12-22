@@ -11,6 +11,23 @@ session, so the snapshot is a branch. The session's scratch work is committed as
 `conformance/water_observatory/cube_port/` and `conformance/unify/reader_tier/`, each with a README
 that lists every file and every item not copied.
 
+## Later the same day (2026-12-22): the lead's words, the step by hand, two drafts
+
+- **The lead's words.** Amendment 8 stands ("It is fine"). The work branch was fast-forwarded to `3d04d6d5`.
+  The 1 km answer is to be amended: "With this result and acuity mesh, it should be" viable. The text module
+  is edited by hand and uses the ways the holon folds space to make matter. Two sideways questions: is a
+  remainder useful elsewhere, and does an operation repeat another.
+- **The step.** SPEC_S5 Amendments 9 (`de8e8dae`, code `ae554df5`) and 10 (`aa886147`): `m_advance` 0.653 to
+  0.666 ms a step from 1.19 to 1.25, every pin unchanged, gates 8 of 8 on two runs each, 35 of 35 plants
+  each, the joined half green each. `WaterMd` is 0.573 ms: the kernel is 1.14 to 1.16 times its referee and
+  S5a is not shipped. The cause given below (the neighbour list) is withdrawn in Amendment 9.
+- **Two drafts shown to the lead, nothing frozen** (`cbc8080d`):
+  `conformance/water_observatory/CUBE_KM_VIABILITY_AMEND1_DRAFT.md` and
+  `engine/kernel/S5_LEVEL2_STAKE_DRAFT.md`. The first finds a fourth owed item the session's first answer
+  to the lead did not carry: the kernel's coarse element keeps and moves every member, so a mesh level needs
+  a composite carried without its members.
+- **Waits on the lead:** `v128` in S5's step; the two drafts; the texts listed below.
+
 ## Picked back up (2026-12-22): S5a at branch (g)
 
 A second session took the work up from `91d94d3a` on another machine (x86-64 Linux, glibc 2.39, rustc

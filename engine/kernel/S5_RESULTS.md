@@ -8,7 +8,7 @@ Stake: `engine/SCAFFOLD.md` §15.4 and `SPEC_S5.md` (`a148983e`) with Amendments
 
 The plant lists that this verdict is read on are Amendment 8's. Amendment 8 applies the research lead's ruled principle (each list gains the gates its own gate rows turn red) to ten plants; the application is the session's and is shown to the research lead.
 
-**The kernel's step is slower than its referee's.** `m_advance` takes 1.217 to 1.241 ms a step on the slab; `WaterMd` under release takes 0.573 ms on the same machine, and `Mirror` 0.685 ms: 2.1 times. The kernel tests all 10,296 molecule pairs at every pass, and `WaterMd` walks a neighbour list. A tier ships only when it beats its referee on the staked benchmark, so S5a is certified and not shipped; the speed is owed.
+**The kernel's step is still slower than its referee's, by 1.14 to 1.16 times, down from 2.1.** After SPEC_S5 Amendments 9 and 10 `m_advance` reads 0.653 to 0.666 ms a step on the slab (the best of twelve batches of 300 steps, three alternating runs on an idle machine; the gate's own M10 reads 0.654 to 0.894 across four runs on a machine that was also running plants). The committed module before them reads 1.19 to 1.25 ms on the same runs; `WaterMd` under release read 0.573 ms on this machine and `Mirror` 0.685. Every pin is unchanged. The cause this file gave before is withdrawn: the neighbour list is worth 0.11 ms (Amendment 9). A tier ships only when it beats its referee on the staked benchmark, so S5a is certified and not shipped.
 
 ## Branches, in the order of `SCAFFOLD.md:566-573`
 
@@ -67,7 +67,9 @@ Two runs (`gate5_run2.log`, `gate5_run3.log`), Node 22.24.0, `nice -n 19`:
 - Bytes: 159,451, of which 54,198 are added over the fork base's 105,253: S5 data segments 38,749, S5 code bodies 10,992, the rest 4,457.
 - Speed, scene 1: 1,295.0 and 1,417.8 µs per step unframed, 1,021.7 and 1,136.4 framed (`framed5`'s two halves, 128 steps each, closes and marks included); `slab5(0)`'s `m_advance` alone 1,217.4 and 1,240.6 µs per step.
 - Wall time: `quench5` 22,025 and 24,246 ms; `framed5` 302 and 336 ms.
-- Native, release, the same machine: `WaterMd` 0.573 ms per NVE step, `Mirror` 0.685. The kernel's step is 2.12 to 2.17 times `WaterMd`'s.
+- Native, release, the same machine: `WaterMd` 0.573 ms per NVE step, `Mirror` 0.685. The kernel's step was 2.12 to 2.17 times `WaterMd`'s on the first binary.
+- **After Amendments 9 and 10** (`kernel_s5.wasm` 162,502 bytes, 57,249 added: code bodies 13,495): `slab5(0)`'s `m_advance` alone 654.4 and 662.9 µs per step on Amendment 9's binary (`gate5_run4.log`, `gate5_run5.log`), 893.6 and 765.7 on Amendment 10's (`gate5_run6.log`, `gate5_run7.log`, the machine loaded). Alternating the three binaries on the idle machine, best of twelve batches of 300 steps: the first binary 1,186 to 1,253, Amendment 9's 664 to 669, Amendment 10's 653 to 666. The step is 1.14 to 1.16 times `WaterMd`'s.
+- By function after Amendment 9 (`node --cpu-prof`, self time, scratch): `$m_forces` 62 %, `$m_travel2` 31 %, `$m_zero` 3 %. What is left is the pass's own divisions and square roots, which the referee also pays.
 
 ## Plants
 
@@ -88,12 +90,15 @@ Plants `:553` and `:554`, which left M6 green at the first run, turn it red: M6 
 - Amendment 8 (`e7f696ec`): ten lists gain M6 and M4. `plants5.mjs` carries them (`c5c6eed9`).
 - `LANDING_INVENTORY.md`'s page map carries S5a's pages 486 to 488 (`aa202ef0`).
 
-No kernel line changed: `kernel_s5.wasm` is the first run's binary, digest `6a762bbe…b375`.
+- Amendment 9 (`de8e8dae`): the step by hand, the same arithmetic: `$m_travel2` (two molecules in lockstep, each in its own locals), the force pass holding what it reads, the nearest image without a division. The code is `ae554df5`: gates 8 of 8 on two runs with every line but M10 equal to run 3's, 35 of 35 plants, the joined half green. Plants `:529`, `:530`, `:531` and `:534` are re-pointed to the same fault in the moved text; their lists are unchanged.
+- Amendment 10 (`aa886147`): the research lead's two sideways questions. The oxygens' nearest image is the first site pair; `k·d` formed once for its three readers; four products formed once a pass. Exact, and no time moved. Gates 8 of 8 on two runs (`gate5_run6.log`, `gate5_run7.log`, every line but M10 equal to run 4's), 35 of 35 plants (`plants5_run5.log`), the joined half green (`gate5_m9_run4.log`).
+
+`kernel_s5.wasm` is now `14edf1e3…`, recorded in `pins5.sha256`; the first run's binary was `6a762bbe…b375`. `pins5.json` and `src_s5/9a_table5.wat` keep their sha256.
 
 ## Owed
 
-1. **The research lead's word on Amendment 8**, the session's application of the ruled principle to ten lists. The other way is narrower: M6 reads `−U` and `+U′` of `fence5` alone at the stake's printed precision, which leaves nine lists as they were.
-2. **The speed.** The kernel's step is 2.1 times `WaterMd`'s. The tier ships when it beats its referee: the kernel's pair pass takes a neighbour list, or its all-pairs test is made cheaper, under an amendment with its own gate (the list complete at every pass, as M0 (e) reads it on the referee) and plant.
+1. Amendment 8 stands: the research lead's word, 2026-12-22 ("It is fine").
+2. **The speed.** 1.14 to 1.16 times `WaterMd`'s after the hand edits. The scalar step is at the cost of its own divisions and square roots. Two site pairs, two axes or two molecules a `v128` vector halve those; the regime allows fixed-width `v128` (`SCAFFOLD.md` §2) and S5a's M9 validates with it off and plants one `v128` instruction, so that is the research lead's ruling (Amendment 9 item 6, Amendment 10 item 4).
 3. `SCAFFOLD.md` §15.4's plant table carrying the lists of Amendments 3, 5 and 8, and its M0 (e), M4 and M6 rows as Amendments 4, 5 and 7 read them; `SCAFFOLD.md` §8 and §15.2, `CAMPAIGNS.md:1833` and `GANTT.md`: each shown to the research lead before it is written.
 4. S5b (§15.5): the element law's horizon (M5b), the allocator (M8), scene 4 (M12), the molecule-type column (M13). It is staked-run now that branch (g) is met.
 5. S5A-SHEAR-1 (`conformance/water_observatory/S5A_SHEAR1_STAKE.md`, draft 1): TIP3P's shear rent at `k1` = 0.337244 Å⁻¹ and `2k1` on this binary; its reviews, mend, audits and freeze come first, and its campaign number is the research lead's to name.

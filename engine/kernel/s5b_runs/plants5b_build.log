@@ -1,0 +1,12 @@
+BUILT  wall_force_not_in_element_kick (the wall force left out of the element's kick sum): size_bytes=168922 imports=0
+BUILT  bath_left_on_under_frame (the bath left on under a frame): size_bytes=168905 imports=0
+BUILT  mass_from_water_row (a type's mass read from the water row): size_bytes=168912 imports=0
+BUILT  nsites_read_as_3 (nsites read as 3): size_bytes=168909 imports=0
+BUILT  ncons_read_as_3 (ncons read as 3): size_bytes=168909 imports=0
+BUILT  bond_d_from_first_row (the constraint d read from the first row): size_bytes=168918 imports=0
+BUILT  bits_order_reversed (Bits compared with < instead of >): size_bytes=168912 imports=0
+BUILT  ring_passes_over (Ring passing over a composite that does not fit): size_bytes=168908 imports=0
+BUILT  mode2_reads_the_box (mode 2 reading the frame's box in place of afine (added)): size_bytes=168905 imports=0
+BUILT  type_refusal_left_out (the refusal of a type left out (added)): size_bytes=168886 imports=0
+BUILT  lanes_whatever_row0 (the lanes taken whatever row 0 holds (added)): size_bytes=168911 imports=0
+S5b plants built: 11/11

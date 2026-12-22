@@ -7,6 +7,10 @@
 // item 7, the `item7` column), the rule standing, and plant :549 naming M1 first. Amendment 8 adds M6 and M4 to ten
 // lists (the same column): the reds seen outside them on the pinned gates, M6 reading every dir-3 quantity by bits and
 // M4 reading ledger_count against the pinned 2 E.
+// SPEC_S5 Amendment 13 item 11: on S5b's source three texts are re-pointed at the same operation, each plant keeping its
+// fault and its list: m_round_as_trunc also sets the far image's rounding, written out at two places in the pair loop,
+// to the truncation; group_kick_over_first_mass divides by the lowest member's type's mass_total; refusal_not_counted
+// matches the refusal's test against the composite's site count.
 // The control: gate5.mjs on the unplanted kernel_s5.wasm runs first, and under each plant the gate lines and read lines
 // that differ from the control's are printed (M10, which carries timings, is left out of the comparison).
 // usage: node plants5.mjs [--build-only] [name ...]   (from engine/kernel; no names: all 36)
@@ -72,7 +76,8 @@ const plants = [
     [W, sub('(f64.ge (f64.abs (local.get $ox)) (local.get $hlx))', '(f64.ge (f64.abs (local.get $ox)) (local.get $L))')],
     [W, sub('(f64.ge (f64.abs (local.get $oy)) (local.get $hly))', '(f64.ge (f64.abs (local.get $oy)) (local.get $L))')],
     [W, sub('(f64x2.ge (f64x2.abs (local.get $vox)) (local.get $hlxv))', '(f64x2.ge (f64x2.abs (local.get $vox)) (local.get $Lv))')],
-    [W, sub('(f64x2.ge (f64x2.abs (local.get $voy)) (local.get $hlyv))', '(f64x2.ge (f64x2.abs (local.get $voy)) (local.get $Lv))')]]],
+    [W, sub('(f64x2.ge (f64x2.abs (local.get $voy)) (local.get $hlyv))', '(f64x2.ge (f64x2.abs (local.get $voy)) (local.get $Lv))')],
+    [W, subAll('(f64.ge (f64.abs (f64.sub (local.get $quo) (local.get $qtr))) (f64.const 0.5))', '(i32.const 0)', 2)]]],
   ['shake_stop_1e-9', 530, ['M1', 'M3'], ['M11', 'M4', 'M6'], [[W, subAll('(f64.const 0x1.19799812dea11p-40)', '(f64.const 1e-9)', 2)]]],
   ['shake_second_over_mass_a', 531, ['M1', 'M3', 'M4'], ['M11', 'M6', 'M7'], ['rx', 'ry', 'rz'].map((r) =>
     [W, sub(`(f64.div (f64.mul (local.get $g) (local.get $${r})) (local.get $mb))`, `(f64.div (f64.mul (local.get $g) (local.get $${r})) (local.get $ma))`)])
@@ -95,7 +100,7 @@ const plants = [
   ['solve3_third_cofactor_subtracted', 543, ['M1', 'M3'], [], [[W, re('(result f64) (f64.add (f64.sub (f64.mul (local.get $m00)', '(result f64) (f64.sub (f64.sub (f64.mul (local.get $m00)')]]],
   ['cell_floor_as_trunc', 544, ['M1', 'M7'], ['M6'], [[W, sub('(f64.floor (f64.div (f64.load offset=0 (local.get $p)) (local.get $L)))', '(f64.trunc (f64.div (f64.load offset=0 (local.get $p)) (local.get $L)))')]]],
   ['cell_edge_l_over_4', 545, ['M1', 'M7'], ['M6'], [[W, sub('(local.set $E (f64.div (local.get $L) (f64.const 3.0)))', '(local.set $E (f64.div (local.get $L) (f64.const 4.0)))')]]],
-  ['group_kick_over_first_mass', 546, ['M1', 'M4'], ['M6'], [[W, sub('(local.set $a (f64.div (global.get $m_ACCEL) (local.get $mtc)))', '(local.set $a (f64.div (global.get $m_ACCEL) (call $m_mt)))')]]],
+  ['group_kick_over_first_mass', 546, ['M1', 'M4'], ['M6'], [[W, sub('(local.set $a (f64.div (global.get $m_ACCEL) (local.get $mtc)))', '(local.set $a (f64.div (global.get $m_ACCEL) (call $m_mtot (call $m_row (local.get $m)))))')]]],
   ['group_dv_from_first_member', 547, ['M1', 'M4'], ['M6'], [[W, re(FSUM, `(if (i32.eq (local.get $mm) (local.get $m)) (then\n              ${FSUM}))`)]]],
   ['handover_without_bank', 548, ['M6', 'M1', 'M4'], [], [[0, 'vcx'], [8, 'vcy'], [16, 'vcz']].map(([o, v]) =>
     [W, sub(`(f64.store offset=${o} (local.get $pr) (f64.sub (f64.load offset=${o} (local.get $pv)) (local.get $${v})))`, `(f64.store offset=${o} (local.get $pr) (f64.const 0.0))`)])],
@@ -104,7 +109,7 @@ const plants = [
     [W, re('(local.set $pr (i32.add (global.get $RELV5) (local.get $c))) (f64.store offset=0 (local.get $pv) (f64.add',
       '(local.set $pr (i32.add (global.get $RELV5) (call $m_site (i32.add (i32.mul (call $plant_mirror (local.get $m) (local.get $mm)) (i32.const 3)) (local.get $k)))))\n                          (f64.store offset=0 (local.get $pv) (f64.add')]]],
   ['lone_molecule_handed_over', 550, ['M6', 'M1', 'M4', 'M7'], [], [[W, re('(if (i32.and (i32.and (i32.eqz (local.get $want)) (i32.eqz (local.get $coarse_c))) (i32.ge_s (local.get $g) (i32.const 0)))', '(if (i32.and (i32.eqz (local.get $want)) (i32.eqz (local.get $coarse_c)))')]]],
-  ['refusal_not_counted', 551, ['M6', 'M1'], [], [[W, re('(if (i32.and (i32.gt_s (local.get $insc) (i32.const 0)) (i32.lt_s (local.get $insc) (i32.mul (local.get $cnt) (i32.const 3)))) (then (i32.store offset=808 (global.get $HEAD0) (i32.add (i32.load offset=808 (global.get $HEAD0)) (i32.const 1)))))', '(nop)')]]],
+  ['refusal_not_counted', 551, ['M6', 'M1'], [], [[W, re('(if (i32.and (i32.gt_s (local.get $insc) (i32.const 0)) (i32.lt_s (local.get $insc) (local.get $tot))) (then (i32.store offset=808 (global.get $HEAD0) (i32.add (i32.load offset=808 (global.get $HEAD0)) (i32.const 1)))))', '(nop)')]]],
   ['straddled_element_handed_up', 552, ['M6', 'M1', 'M4', 'M7'], [], [[W, sub('(local.set $want (i32.gt_s (local.get $insc) (i32.const 0)))', '(local.set $want (i32.eq (local.get $insc) (i32.mul (local.get $cnt) (i32.const 3))))')]]],
   ['out_pair_not_in_pe_out', 553, ['M6', 'M1', 'M4'], [], [[W, sub('(local.set $pe_out (f64.add (local.get $pe_out) (local.get $u)))', '(nop)')]]],
   ['pe_in_pe_out_swapped', 554, ['M6', 'M1', 'M4'], [], [

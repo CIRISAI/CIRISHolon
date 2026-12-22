@@ -29,3 +29,4 @@ bytes were committed. "Cited by" lists records that name the digest (branch:path
 | `fcb2b1bea4f9c5ec62f1828787604614dd465051476a621f44d725c1ce3aace0` | 119108 | `1c10ce21` | kernel/b2x:L1_AMEND1_RESULTS.md, kernel/b2x:omega/B2_BRIDGE_AMEND2.md, kernel/b2x:omega/B2_BRIDGE_CORRESPONDENCE.md, kernel/b2x:omega/B2_BRIDGE_RESULTS.md, kernel/b2x:omega/B2_BRIDGE_STAKE.md, kernel/b2x:omega/BARRINGTON_KERNEL_LOG.md |
 | `3694277fa89d53b6a604e3112d09e199d33528dc69ccd773553984ebcc0cc745` | 130090 | `3ae0c409` | main:unify/hand1_runs/KERNEL_B_LOG.md |
 | `519ce282d92284b09029eef66242a64e589989935d1da9c06c450eaebd432d3d` | 134712 | `3ae0c409` | main:unify/hand1_runs/KERNEL_B_LOG.md |
+| `a6a863fe37e5564879cc01ef6253acd90bf8c9a25b1f4e33e93c01419f2051a9` | 163809 | `7599d6ac` | claude/laughing-heisenberg-jrdlp6:S5_RESULTS.md, claude/laughing-heisenberg-jrdlp6:S5B_RESULTS.md |

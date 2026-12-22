@@ -1,5 +1,5 @@
 ;; =====================================================================================================
-;; 99_water5.wat -- tier S5a, the molecule and the fluid element: rigid TIP3P water in a slab.
+;; 99_water5.wat -- tier S5 (S5a and S5b), the molecule and the fluid element: rigid molecules in a slab.
 ;; =====================================================================================================
 ;;
 ;; WHAT IT IS (the frame's words).
@@ -12,6 +12,10 @@
 ;;   box. Molecules that stay together in one cell of a 3 x 3 x 4 grid for three frames become a fluid
 ;;   element; outside the window an element moves as one object, its inside motion is put in a bank,
 ;;   and every hand-over is written in the ledger.
+;;   S5b: a molecule's shape is a row of a table, the number of its balls, their weights and the fixed
+;;   distances between them; water is row 0, and a toy of two balls and one of three with other weights
+;;   are rows 1 and 2. A wall pushes an element as it pushes a molecule. In place of the window's box, a
+;;   budget of balls can choose which elements are followed ball by ball, the nearest to a point first.
 ;;
 ;; WHY IT EXISTS.
 ;;   It carries the engine's rigid water (holon-render/src/tip3p.rs, `WaterMd`) inside the kernel, in
@@ -19,7 +23,11 @@
 ;;   (gate M3). It is the first rung whose handed-up thing is a fluid element and never a lone
 ;;   molecule: a lone molecule in the liquid moves 3.7 angstrom a picosecond, and two coarse ones that
 ;;   do not feel each other overlap within 24 steps (SPEC_S5 section 5). The stake is
-;;   engine/SCAFFOLD.md section 15; the gates M0 to M11 read it.
+;;   engine/SCAFFOLD.md section 15; the gates M0 to M11 read it (section 15.4, S5a).
+;;   S5b (section 15.5) asks what following an element costs against following its molecules: gates M5
+;;   and M5b read the framed run's work against the unframed run's at 16, 32, 64 and 128 frames; M8 holds
+;;   the allocator's choice to holon_draw::alloc's Ring and Bits; M12 reads a wall on an element; M13
+;;   reads each field of a type row by a run that tells it from water's.
 ;;   DECLARED here: the charges and the four term rows (SPECIES5, TERM5; TIP3P, Jorgensen et al. 1983),
 ;;   the cell partition, GMIN5 = 2, DWELL5 = 3, FSUB5 = 8; every mark carries the DECLARED bit (TIP3P
 ;;   is a fitted model). COMPUTED here: the motion, the constraints, the energies, the elements, the
@@ -41,7 +49,9 @@
 ;;
 ;; SPEC.    engine/kernel/SPEC_S5.md sections 1 (the generated segments), 1B (the tables), 2 (memory),
 ;;          3 (the law), 4 (init), 5 (the frame and the layer), 6 (exports), 7 (marks), Amendment 1,
-;;          Amendment 2 items 1 and 2; SPEC.md sections 6 (the ledger row) and 7 (the mark record).
+;;          Amendment 2 items 1 and 2, Amendments 9 to 12 (the lanes and the held values); section 10 as
+;;          Amendment 13 settles it (S5b: the type rows, scenes 4 and 5, the allocator, the drain);
+;;          SPEC.md sections 6 (the ledger row) and 7 (the mark record).
 ;; REFEREE. engine/crates/holon-kernel-ref/src/water5.rs, `Mirror`, written from the same contract
 ;;          blind to this fragment; `Mirror` equals holon-render's `WaterMd` by bits (gate M0). The
 ;;          record's line is cited per function below. Bit for bit.
@@ -57,12 +67,22 @@
 ;;             ceil f64 @0, @8, @16; n i32 @24; row m at 32 + 120 m: nine site coordinates (O, H, H;
 ;;             x, y, z), cv (3), om (3), all double; 17,312 = 32 + 144 x 120.
 ;;   $R5 0x1E70000, $V5 0x1E73000, $F5 0x1E76000, $RELV5 0x1E79000 (the bank), $VB5 0x1E7F000
-;;             (velocity at the step's start): 432 sites x 24, x, y, z as doubles. Molecule m owns sites
-;;             3m (O), 3m + 1, 3m + 2 (H). Units: angstrom, angstrom per picosecond, kJ/mol per angstrom.
+;;             (velocity at the step's start): 432 sites x 24, x, y, z as doubles. Molecule m owns the
+;;             slots 3m, 3m + 1, 3m + 2; its sites are the first nsites of them (water: O, H, H) and a
+;;             slot at or above nsites stays +0.0. Units: angstrom, angstrom per picosecond, kJ/mol per
+;;             angstrom.
 ;;   $MOL5     0x1E7C000, 144 x 32: coarse i32 @0, cprev @4, grp @8 (cell id of its element, -1 none),
-;;             ins @12, cell @16 (-1 before the first close), dwell @20, afine @24 (S5b's), done @28.
+;;             ins @12, cell @16 (-1 before the first close), dwell @20, afine @24 (1 when the allocator
+;;             took its composite), done @28.
 ;;   $ELEM5    0x1E7E000, 36 x 32: alive i32 @0, count i32 @4. Element c is cell c's.
-;;   $CAND5    0x1E82000, 144 x 48, and $ORDER5 0x1E84000, 144 x 4: S5b's allocator; zero here.
+;;   $CAND5    0x1E82000, 144 x 48, the allocator's candidates: first i32 @0 (lowest member), g i32 @4
+;;             (members), dist f64 @8, work i64 @16 (sites), read i64 @24, take i32 @32; @36 to @47 zero.
+;;   $ORDER5   0x1E84000, 144 x 4 i32: the candidates' indices in the allocator's order.
+;;   $MTYPE5   0x1E8F400, 144 x 4 i32: molecule m's type, a row of MOLTYPE5; cleared with the regions.
+;;   $MOLTYPE5 0x1E8F900, generated (9b_table5b.wat), a table, 4 rows x 168: nsites i32 @0, ncons i32 @4,
+;;             flags i32 @8 and species[4] i32 @16 (carried, not read), mass[4] f64 @32, mass_total f64
+;;             @64, constraint c at 72 + 16 c: a i32 @0, b i32 @4, d f64 @8. Row 0 water, 1 a diatomic,
+;;             2 a triangle, 3 zero.
 ;;   $ROW5     0x1E85000, 15 f64: m_rigid's row (nine site coordinates, cv, omega).
 ;;   $DEG5     0x1E86000, 144 x 4 i32: pair terms added to each molecule's force in the current pass.
 ;;   $MARKS5   0x1E87000, 640 x 52: the mark records (SPEC.md section 7); at most 576 are written.
@@ -72,21 +92,24 @@
 ;;   fcx fcy fcz fhalf @696 to @720 f64, bath_on5 @728 i32, bath_t0 @736, bath_tau @744, epot5 @752,
 ;;   ekin5 @760, work5 @768, l0_5 @776, fine5 @784 i64, skip5 @792 i64, trans5 @800 i64, refusals5 @808
 ;;   i32, init_refusals5 @812, across5 @816, live5 @820, mark_count5 @824, maxdeg5 @828, kb5 @832 f64,
-;;   elf5 @840, etest5 @848, p0x p0y p0z @856 to @872, mom_peak5 @880, @888 to @895 reserved, asum5
-;;   @896, bsum5 @904, wander5 @912, ekmean5 @920. The header block is 640 to 928, 288 bytes.
+;;   elf5 @840, etest5 @848, p0x p0y p0z @856 to @872, mom_peak5 @880, ext5 @888 (the reach of a type's
+;;   sites from its first, set at init), asum5 @896, bsum5 @904, wander5 @912, ekmean5 @920. mode5 is 1
+;;   under the window's box and 2 under the allocator. The header block is 640 to 928, 288 bytes.
 ;;   Read but owned by others: S0's ledger_count @60 and the shared ledger $LEDGER (SPEC.md section 6),
 ;;   256 rows x 32 bytes: t i64 @0, tier i32 @8, dir i32 @12, quantity f64 @16, price f64 @24.
 ;;
 ;; CALLS.     nothing outside this fragment. Reads globals $HEAD0 $LEDGER and the S5 bases.
-;; CALLED BY. nothing: S5a is its own module, kernel_s5.wasm (SPEC_S5 Amendment 2 item 1).
+;; CALLED BY. nothing: S5 is its own module, kernel_s5.wasm (SPEC_S5 Amendment 2 item 1).
 ;; EXPORTS.   m_boot, m_init, m_set_frame, m_set_bath, m_run, m_frame, m_swap_top, m_advance, m_rigid,
 ;;            m_temp, m_e_kin, m_e_pot, m_energy, m_e_test, m_work, m_wander, m_mom_peak, m_mom_bound,
 ;;            m_side, m_fhalf, m_n, m_live, m_refusals, m_init_refusals, m_across, m_maxdeg, m_steps,
 ;;            m_fine, m_skip, m_transitions, m_closes, m_cell, m_grp, m_coarse, m_state_digest,
-;;            m_marks_digest.
-;; CERTIFIED. owed: gate5.mjs and gate5_m9.sh (gates M0 to M11 of SCAFFOLD.md section 15.4), pins5.json
-;;            and pins5.sha256 written by examples/pin5.rs; plants5.mjs after the research lead's
-;;            ruling (SPEC_S5 Amendment 2 item 7).
+;;            m_marks_digest; S5b's: m_init_b, m_set_focus, m_use_alloc, m_drain, m_alloc.
+;; CERTIFIED. S5a: S5_RESULTS.md; gate5.mjs and gate5_m9.sh (gates M0 to M11 of SCAFFOLD.md section
+;;            15.4); pins5.json and its digest file pins5.sha256, written by examples/pin5.rs; plants5.mjs.
+;;            S5b: S5B_RESULTS.md; gate5b.mjs (gates M8, M12, M13, M9, M5, M5b of section 15.5);
+;;            pins5b.json and pins5b_h.json, written by examples/pin5b.rs, in pins5.sha256;
+;;            plants5b.mjs.
 ;;
 ;; THE CONTRACT A REVIEWER MUST NOT BREAK.
 ;;   The gates compare bits. Every formula runs in SPEC_S5's grouping: a b is one multiply, a + b one
@@ -95,8 +118,12 @@
 ;;   pairs i outer, j inner; site pairs a outer, b inner; members ascending, then sites ascending),
 ;;   except the wall's centre of mass, which starts from its first product as the record's sum does.
 ;;   The minimum image rounds half away from zero ($m_round, Rust's round), never by nearest. SHAKE
-;;   runs at most 200 sweeps, each from worst = 0.0, the three constraints in order, the tolerance
-;;   read after the third. Pairs are tested by their oxygens at R_MOL = RC + 2.0 OH. An Out pair is
+;;   runs at most 200 sweeps, each from worst = 0.0, the row's constraints in order (three on water),
+;;   the tolerance read after the last. Pairs are tested by their first sites at R_MOL = RC + 2.0 ext5
+;;   (on water ext5 is OH). A row's nsites, ncons, masses and constraints are read only through
+;;   $m_nsites, $m_ncons, $m_mass and $m_bond; a site sum runs molecule ascending, then its sites
+;;   ascending below its nsites. Two molecules travel in lockstep only when both are of row 0 and row 0
+;;   holds water's constants bit for bit. An Out pair is
 ;;   evaluated and accumulates nothing; a Skip pair is not evaluated. The step runs the refresh, VB5,
 ;;   kb5, the kick, the drift with SHAKE, steps5 + 1, the forces, the energies, the bath, the
 ;;   momentum, in that order, so the force pass's ledger row carries the incremented steps5. A count
@@ -112,12 +139,17 @@
 ;;     100.0  ACCEL: kJ/mol per angstrom per amu in angstrom per picosecond squared.
 ;;     0x1.47ae147ae147bp-9 = 0.0025, DT, the step, picoseconds (2.5 fs).
 ;;   0x1.19799812dea11p-40 = 1e-12, SHAKE's tolerance on the relative constraint error; 200, its sweeps.
-;;   2.0, 0.5, 4.0, 24.0, 1.0, 6.0  the record's own numbers in the formulas (R_MOL's 2 OH, the half of
+;;   2.0, 0.5, 4.0, 24.0, 1.0, 6.0  the record's own numbers in the formulas (R_MOL's 2 ext5, the half of
 ;;           the kinetic energy, the Lennard-Jones 4 and 24, the shifted-force reciprocals, six degrees
-;;           of freedom a rigid molecule).
+;;           of freedom a rigid molecule of three sites; the temperature divides the degrees by 6.0).
 ;;   Scene 2, the fence: oxygens at x = 0x1.ccccccccccccdp+2 = 7.2 and 0x1.7333333333333p+3 = 11.6,
 ;;           y = 9.0, z = 0.0. Scene 3, the walls: (3.0, 3.0, 0x1.8cccccccccccdp+3 = 12.4) and
 ;;           (12.0, 12.0, -0x1.6666666666666p+3 = -11.2). Angstrom.
+;;   Scene 4, the kinds together: scene 2's oxygens with the first at z = 0x1.3333333333333p-1 = 0.6,
+;;           and the ceiling at 0x1.3333333333333p-2 = 0.3. Scene 5: SCENE1 with the floor at -9.0;
+;;           5, 0, 1, 4  its types by m mod 5 (0 or 1 the diatomic, 4 the triangle).
+;;   168, 4, 3, 6  a type row's bytes, the rows, the most sites a type has, the most constraints.
+;;   1.4999  the bound, in box sides, under which the nearest image is taken without a division.
 ;;   3.0, 3, 4, 36, 255  the cell partition: edge E = L / 3.0, cells 3 x 3 x 4 = 36, dwell's ceiling.
 ;;   2, 3, 8  GMIN5 (members), DWELL5 (closes), FSUB5 (steps a frame, water.rs MAX_STEPS).
 ;;   0.5, 0x1.333334p-2 = 0.30000001192092896  the oxygen's and a hydrogen's mark radius, f32 0.5 and
@@ -220,17 +252,65 @@
 (func $m_elem (param $c i32) (result i32)
   (i32.add (global.get $ELEM5) (i32.shl (local.get $c) (i32.const 5))))
 
-;; $m_mass(k) -> f64: MASS[k] of a molecule's site k (SPEC_S5 section 3): the oxygen's for k = 0, a
-;; hydrogen's for k = 1, 2. amu.
-(func $m_mass (param $k i32) (result f64)
-  (if (result f64) (i32.eqz (local.get $k))
-    (then (global.get $m_MO))
-    (else (global.get $m_MH))))
+;; THE TYPE ROWS (SPEC_S5 section 10 item 1, Amendment 13 items 1 to 3). A molecule's shape and masses are its
+;; type's row in MOLTYPE5; water is row 0. The four accessors $m_nsites, $m_ncons, $m_mass and $m_bond hold the
+;; only reads of a row's site count, constraint count, site masses and constraints; $m_mtot reads its total mass.
+;; Each takes the row's address, so a molecule's reads ($m_row) and an init's tests of a type go by one text.
 
-;; $m_mt() -> f64: mt = (MASS[0] + MASS[1]) + MASS[2], the molecule's mass, amu (SPEC_S5 section 3;
-;; the record's sum of MASS, whose -0.0 start changes no bit of a nonzero sum).
-(func $m_mt (result f64)
-  (f64.add (f64.add (global.get $m_MO) (global.get $m_MH)) (global.get $m_MH)))
+;; $m_row(m) -> i32: molecule m's type row, MOLTYPE5 + 168 t with t = MTYPE5[m] (Amendment 13 item 3). A scene
+;; started by m_init is all type 0, so every row is row 0, the address MOLTYPE5 itself. Reads MTYPE5.
+(func $m_row (param $m i32) (result i32)
+  (i32.add (global.get $MOLTYPE5)
+    (i32.mul (i32.load (i32.add (global.get $MTYPE5) (i32.shl (local.get $m) (i32.const 2)))) (i32.const 168))))
+
+;; $m_nsites(row) -> i32: the row's nsites, the sites a molecule of the type has, 1 to 3 (an init refuses
+;; another count). Sites at or above it are never read as matter and never written. Reads MOLTYPE5.
+(func $m_nsites (param $row i32) (result i32)
+  (i32.load offset=0 (local.get $row)))
+
+;; $m_ncons(row) -> i32: the row's ncons, its SHAKE constraints, 0 to 6. Reads MOLTYPE5.
+(func $m_ncons (param $row i32) (result i32)
+  (i32.load offset=4 (local.get $row)))
+
+;; $m_mass(row, k) -> f64: mass[k], the mass of the row's site k, amu (SPEC_S5 section 3's MASS[k] on water).
+;;   k: the site, 0 to 3. Reads MOLTYPE5.
+(func $m_mass (param $row i32) (param $k i32) (result f64)
+  (f64.load offset=32 (i32.add (local.get $row) (i32.shl (local.get $k) (i32.const 3)))))
+
+;; $m_mtot(row) -> f64: the row's mass_total, amu: on water ((0.0 + 15.9994) + 1.008) + 1.008, the bits of
+;; section 3's mt. Reads MOLTYPE5.
+(func $m_mtot (param $row i32) (result f64)
+  (f64.load offset=64 (local.get $row)))
+
+;; $m_bond(row, c) -> i32, i32, f64: the row's constraint c: its two sites a and b and their distance d,
+;; angstrom, in that order (the last result is d).
+;;   c: the constraint, 0 to 5. Reads MOLTYPE5.
+(func $m_bond (param $row i32) (param $c i32) (result i32 i32 f64)
+  (local $p i32)
+  (local.set $p (i32.add (local.get $row) (i32.shl (local.get $c) (i32.const 4))))
+  (i32.load offset=72 (local.get $p))
+  (i32.load offset=76 (local.get $p))
+  (f64.load offset=80 (local.get $p)))
+
+;; $m_rowc(m) -> i32, f64, f64, f64, f64: what a pass over the molecules holds of molecule m's row: nsites,
+;; mass[0], mass[1], mass[2] and mass_total, each by its accessor, in that order (the last result is the total).
+;; A pass calls it when MTYPE5[m] differs from the molecule's before and keeps the five in locals, so on a scene
+;; of one type it runs once a pass and no site of the pass takes a call. Reads MTYPE5, MOLTYPE5.
+(func $m_rowc (param $m i32) (result i32 f64 f64 f64 f64)
+  (local $row i32)
+  (local.set $row (call $m_row (local.get $m)))
+  (call $m_nsites (local.get $row))
+  (call $m_mass (local.get $row) (i32.const 0))
+  (call $m_mass (local.get $row) (i32.const 1))
+  (call $m_mass (local.get $row) (i32.const 2))
+  (call $m_mtot (local.get $row)))
+
+;; $m_pick(k, v0, v1, v2) -> f64: v_k of three values held in locals, k = 0, 1 or 2 (a site's coordinate
+;; chosen by a constraint's site index; any other k gives v2).
+(func $m_pick (param $k i32) (param $v0 f64) (param $v1 f64) (param $v2 f64) (result f64)
+  (select (local.get $v0)
+    (select (local.get $v1) (local.get $v2) (i32.eq (local.get $k) (i32.const 1)))
+    (i32.eqz (local.get $k))))
 
 ;; $m_term(kind) -> i32: the address of the first TERM5 row of this kind, rows 0 to 7 ascending; 0 if
 ;; there is none (SPEC_S5 section 1B, Amendment 1 item 5). Reads TERM5.
@@ -330,22 +410,22 @@
 ;; ---------------------------------------------------------------------------------------------
 ;; SPEC_S5 section 3: SHAKE
 
-;; $m_con(pa, a, b, d2, rx, ry, rz) -> f64: one SHAKE constraint on the molecule whose three sites are
-;; at pa in R5 (SPEC_S5 section 3; record `shake`, tip3p.rs:444): s = p_a - p_b; diff = d2 - dot(s, s);
-;; g = diff / ((2.0 dot(s, r)) ((1.0 / MASS[a]) + (1.0 / MASS[b]))); per axis p_a = p_a + ((g r) /
-;; MASS[a]) and p_b = p_b - ((g r) / MASS[b]).
-;;   pa: site 3m's record in R5. a, b: the constraint's sites (0 to 2). d2: its squared distance.
-;;   rx, ry, rz: r = q_a - q_b, the bond of the rigid molecule before the step.
+;; $m_con(row, pa, a, b, d2, rx, ry, rz) -> f64: one SHAKE constraint on the molecule whose sites are at pa
+;; in R5 (SPEC_S5 section 3; record `shake`, tip3p.rs:444): s = p_a - p_b; diff = d2 - dot(s, s);
+;; g = diff / ((2.0 dot(s, r)) ((1.0 / mass[a]) + (1.0 / mass[b]))); per axis p_a = p_a + ((g r) /
+;; mass[a]) and p_b = p_b - ((g r) / mass[b]), the masses its type row's.
+;;   row: the molecule's type row. pa: site 3m's record in R5. a, b: the constraint's sites (0 to 2).
+;;   d2: its squared distance. rx, ry, rz: r = q_a - q_b, the bond of the rigid molecule before the step.
 ;; Result: |diff / d2|, the constraint's relative error before the correction.
-;; Reads and writes the two sites in R5.
-(func $m_con (param $pa i32) (param $a i32) (param $b i32) (param $d2 f64)
+;; Reads the row's two masses. Reads and writes the two sites in R5.
+(func $m_con (param $row i32) (param $pa i32) (param $a i32) (param $b i32) (param $d2 f64)
   (param $rx f64) (param $ry f64) (param $rz f64) (result f64)
   (local $sa i32) (local $sb i32) (local $ma f64) (local $mb f64)
   (local $sx f64) (local $sy f64) (local $sz f64) (local $diff f64) (local $g f64)
   (local.set $sa (i32.add (local.get $pa) (call $m_site (local.get $a))))
   (local.set $sb (i32.add (local.get $pa) (call $m_site (local.get $b))))
-  (local.set $ma (call $m_mass (local.get $a)))
-  (local.set $mb (call $m_mass (local.get $b)))
+  (local.set $ma (call $m_mass (local.get $row) (local.get $a)))
+  (local.set $mb (call $m_mass (local.get $row) (local.get $b)))
   ;; s = p_a - p_b
   (local.set $sx (f64.sub (f64.load offset=0 (local.get $sa)) (f64.load offset=0 (local.get $sb))))
   (local.set $sy (f64.sub (f64.load offset=8 (local.get $sa)) (f64.load offset=8 (local.get $sb))))
@@ -376,51 +456,47 @@
     (f64.sub (f64.load offset=16 (local.get $sb)) (f64.div (f64.mul (local.get $g) (local.get $rz)) (local.get $mb))))
   (f64.abs (f64.div (local.get $diff) (local.get $d2))))
 
-;; $m_shake(pa, q) (SPEC_S5 section 3; record `shake`, tip3p.rs:444): move the three sites p at pa in
-;; R5, a step taken from the rigid sites q, back onto the rigid shape along q's bonds.
-;;   pa: site 3m's record in R5, p in place. q0x to q2z: the rigid sites before the step (O, H, H).
-;; hh = (2.0 OH) sinh, sinh from CONST5 @0; constraints in order (0, 1, OH OH), (0, 2, OH OH),
-;; (1, 2, hh hh); each bond r = q_a - q_b is formed once, the same bits each sweep.
-;; Reads CONST5's sinh. Writes the molecule's three sites in R5.
+;; $m_shake(row, pa, q) (SPEC_S5 section 3; record `shake`, tip3p.rs:444; section 10 item 1): move the sites
+;; p at pa in R5, a step taken from the rigid sites q, back onto the type's shape along q's bonds.
+;;   row: the molecule's type row. pa: site 3m's record in R5, p in place. q0x to q2z: the three site slots
+;;   before the step (a slot at or above the type's nsites is +0.0 and no constraint names it).
+;; The row's ncons constraints (a, b, d) in the row's order, each against d d; on water (0, 1, OH), (0, 2, OH),
+;; (1, 2, hh) with hh = (2.0 OH) sinh, so d d has the bits of S5a's squares. A bond r = q_a - q_b is formed
+;; at each use from the same locals, the same bits each sweep.
+;; Reads the row. Writes the molecule's constrained sites in R5.
 ;; Must not break: at most 200 sweeps; worst from 0.0 each sweep; worst = max(worst, |diff / d2|) for
-;; each constraint in order; the test worst < 1e-12 only after the third.
-(func $m_shake (param $pa i32)
+;; each constraint in order; the test worst < 1e-12 only after the row's last.
+(func $m_shake (param $row i32) (param $pa i32)
   (param $q0x f64) (param $q0y f64) (param $q0z f64)
   (param $q1x f64) (param $q1y f64) (param $q1z f64)
   (param $q2x f64) (param $q2y f64) (param $q2z f64)
-  (local $sweep i32) (local $hh f64) (local $oh2 f64) (local $hh2 f64) (local $worst f64)
-  (local $r01x f64) (local $r01y f64) (local $r01z f64)
-  (local $r02x f64) (local $r02y f64) (local $r02z f64)
-  (local $r12x f64) (local $r12y f64) (local $r12z f64)
-  (local.set $hh (f64.mul (f64.mul (f64.const 2.0) (global.get $m_OH)) (f64.load offset=0 (global.get $CONST5))))
-  (local.set $oh2 (f64.mul (global.get $m_OH) (global.get $m_OH)))
-  (local.set $hh2 (f64.mul (local.get $hh) (local.get $hh)))
-  (local.set $r01x (f64.sub (local.get $q0x) (local.get $q1x)))
-  (local.set $r01y (f64.sub (local.get $q0y) (local.get $q1y)))
-  (local.set $r01z (f64.sub (local.get $q0z) (local.get $q1z)))
-  (local.set $r02x (f64.sub (local.get $q0x) (local.get $q2x)))
-  (local.set $r02y (f64.sub (local.get $q0y) (local.get $q2y)))
-  (local.set $r02z (f64.sub (local.get $q0z) (local.get $q2z)))
-  (local.set $r12x (f64.sub (local.get $q1x) (local.get $q2x)))
-  (local.set $r12y (f64.sub (local.get $q1y) (local.get $q2y)))
-  (local.set $r12z (f64.sub (local.get $q1z) (local.get $q2z)))
-  ;; one sweep: the three constraints in order, then the tolerance
+  (local $sweep i32) (local $c i32) (local $nc i32) (local $a i32) (local $b i32)
+  (local $dist f64) (local $worst f64)
+  (local.set $nc (call $m_ncons (local.get $row)))
+  ;; one sweep: the row's constraints in order, then the tolerance
   (block $d
     (loop $l
       (br_if $d (i32.ge_u (local.get $sweep) (i32.const 200)))
       (local.set $worst (f64.const 0.0))
-      (local.set $worst
-        (f64.max (local.get $worst)
-          (call $m_con (local.get $pa) (i32.const 0) (i32.const 1) (local.get $oh2)
-            (local.get $r01x) (local.get $r01y) (local.get $r01z))))
-      (local.set $worst
-        (f64.max (local.get $worst)
-          (call $m_con (local.get $pa) (i32.const 0) (i32.const 2) (local.get $oh2)
-            (local.get $r02x) (local.get $r02y) (local.get $r02z))))
-      (local.set $worst
-        (f64.max (local.get $worst)
-          (call $m_con (local.get $pa) (i32.const 1) (i32.const 2) (local.get $hh2)
-            (local.get $r12x) (local.get $r12y) (local.get $r12z))))
+      (local.set $c (i32.const 0))
+      ;; one pass: constraint c, its sites a and b and its distance read from the row
+      (block $cd
+        (loop $cl
+          (br_if $cd (i32.ge_u (local.get $c) (local.get $nc)))
+          (call $m_bond (local.get $row) (local.get $c))
+          (local.set $dist) (local.set $b) (local.set $a)
+          (local.set $worst
+            (f64.max (local.get $worst)
+              (call $m_con (local.get $row) (local.get $pa) (local.get $a) (local.get $b)
+                (f64.mul (local.get $dist) (local.get $dist))
+                (f64.sub (call $m_pick (local.get $a) (local.get $q0x) (local.get $q1x) (local.get $q2x))
+                  (call $m_pick (local.get $b) (local.get $q0x) (local.get $q1x) (local.get $q2x)))
+                (f64.sub (call $m_pick (local.get $a) (local.get $q0y) (local.get $q1y) (local.get $q2y))
+                  (call $m_pick (local.get $b) (local.get $q0y) (local.get $q1y) (local.get $q2y)))
+                (f64.sub (call $m_pick (local.get $a) (local.get $q0z) (local.get $q1z) (local.get $q2z))
+                  (call $m_pick (local.get $b) (local.get $q0z) (local.get $q1z) (local.get $q2z))))))
+          (local.set $c (i32.add (local.get $c) (i32.const 1)))
+          (br $cl)))
       (br_if $d (f64.lt (local.get $worst) (f64.const 0x1.19799812dea11p-40)))
       (local.set $sweep (i32.add (local.get $sweep) (i32.const 1)))
       (br $l))))
@@ -611,14 +687,17 @@
 ;; SPEC_S5 section 3: the forces
 
 ;; $m_forces() -> f64: forces and potential energy at the present sites (SPEC_S5 section 3; record
-;; `forces`, tip3p.rs:298), with the frame's pair kinds.
+;; `forces`, tip3p.rs:298), with the frame's pair kinds and each molecule's type row (section 10 item 1).
 ;; Result: asum_step, the sum of |k d| over the accumulated site pairs, from 0.0.
-;; Reads n5, side5, floor5, ceil5, framed5, steps5, R5, MOL5, SPECIES5, TERM5. Writes F5, DEG5, SCR5,
-;; epot5, maxdeg5, fine5, skip5, work5 and cprev (framed), one dir-3 ledger row (framed, nio > 0).
-;; Must not break: pairs i < j in order, tested by the oxygens' minimum image against R_MOL R_MOL with
-;; R_MOL = RC + 2.0 OH; the nine site pairs a outer, b inner; the COULOMB_SF row then the LJ_SF row;
-;; e and k assigned by the Coulomb row and added to by the LJ row; F5 of i then of j after the nine;
-;; the walls after every pair; an Out pair evaluated, accumulating only into pe_out.
+;; Reads n5, side5, floor5, ceil5, framed5, steps5, ext5, R5, MOL5, SPECIES5, TERM5, the type rows.
+;; Writes F5, DEG5, SCR5, epot5, maxdeg5, fine5, skip5, work5 and cprev (framed), one dir-3 ledger row
+;; (framed, nio > 0).
+;; Must not break: pairs i < j in order, tested by their first sites' minimum image against R_MOL R_MOL with
+;; R_MOL = RC + 2.0 ext5 (on water ext5 is OH); the site pairs a outer below i's nsites, b inner below j's
+;; (nine on water); the COULOMB_SF row then the LJ_SF row; e and k assigned by the Coulomb row and added to
+;; by the LJ row; F5 of i then of j after the site pairs; the walls after every pair; an Out pair
+;; evaluated, accumulating only into pe_out. A site slot at or above a molecule's nsites is not read as
+;; matter and its F5 is not written.
 (func $m_forces (result f64)
   (local $n i32) (local $i i32) (local $j i32) (local $a i32) (local $b i32) (local $m i32) (local $k i32)
   (local $framed i32) (local $now i32) (local $was i32) (local $kind i32) (local $nio i32)
@@ -641,9 +720,11 @@
   (local $lane i32) (local $vok i32) (local $pm i32)
   (local $vox v128) (local $voy v128) (local $voz v128) (local $vshx v128) (local $vshy v128) (local $voox v128) (local $vooy v128) (local $vroo v128)
   (local $ixv v128) (local $iyv v128) (local $izv v128) (local $Lv v128) (local $nearv v128) (local $hlxv v128) (local $hlyv v128) (local $rmol2v v128) (local $signv v128) (local $onev v128)
-  (local $near f64) (local $hlx f64) (local $hly f64)
+  (local $near f64) (local $hlx f64) (local $hly f64) (local $quo f64) (local $qtr f64)
   (local $irc f64) (local $irc2 f64) (local $ch0 f64) (local $ch1 f64) (local $capm i32) (local $lapm i32)
   (local $z f64) (local $mt f64) (local $kw f64) (local $fl f64) (local $ce f64) (local $push f64)
+  (local $uni i32) (local $nsp i32) (local $nsi i32) (local $nsj i32) (local $ty i32) (local $last i32) (local $ns i32)
+  (local $w0 f64) (local $w1 f64) (local $w2 f64)
   (local.set $n (i32.load offset=640 (global.get $HEAD0)))  ;; n5
   (local.set $framed (i32.load offset=688 (global.get $HEAD0)))  ;; framed5
   (local.set $L (f64.load offset=648 (global.get $HEAD0)))  ;; side5
@@ -674,8 +755,9 @@
         (f64.sub (f64.mul (f64.const 2.0) (local.get $s12c)) (local.get $s6c)))
       (local.get $rcl)))
   (local.set $rc2 (f64.mul (local.get $rc) (local.get $rc)))
-  ;; R_MOL = RC + 2.0 OH (SPEC_S5 section 1B)
-  (local.set $rmol (f64.add (local.get $rc) (f64.mul (f64.const 2.0) (global.get $m_OH))))
+  ;; R_MOL = RC + 2.0 ext5 (SPEC_S5 section 1B, Amendment 13 item 4): ext5 is the reach of a type's sites from
+  ;; its first, set at init; on water it is OH
+  (local.set $rmol (f64.add (local.get $rc) (f64.mul (f64.const 2.0) (f64.load offset=888 (global.get $HEAD0)))))  ;; ext5
   ;; formed once a pass, the same bits as at every use before (Amendment 10 item 3)
   (local.set $sig2 (f64.mul (local.get $sig) (local.get $sig)))
   (local.set $rmol2 (f64.mul (local.get $rmol) (local.get $rmol)))
@@ -706,11 +788,47 @@
   (local.set $lapm
     (i32.or (i32.or (i32.shl (call $m_applies (local.get $lrow) (i32.const 0) (i32.const 0)) (i32.const 0)) (i32.shl (call $m_applies (local.get $lrow) (i32.const 0) (i32.const 1)) (i32.const 1)))
       (i32.or (i32.shl (call $m_applies (local.get $lrow) (i32.const 1) (i32.const 0)) (i32.const 2)) (i32.shl (call $m_applies (local.get $lrow) (i32.const 1) (i32.const 1)) (i32.const 3)))))
+  ;; nsp: the four rows' nsites, one byte a row, row t at bit 8 t, each read by its accessor once a pass. A
+  ;; molecule's count is then a shift of nsp by its type. The pair loop holds no call: a count is this shift,
+  ;; a molecule's record is MOL5 + 32 m written out, and the far image's rounding is $m_round's text written
+  ;; out at its two places (x and y). With a call in the loop, taken or not, the step measured slower
+  ;; (S5B_RESULTS.md).
+  (local.set $nsp
+    (i32.or
+      (i32.or (i32.and (call $m_nsites (global.get $MOLTYPE5)) (i32.const 255))
+        (i32.shl (i32.and (call $m_nsites (i32.add (global.get $MOLTYPE5) (i32.const 168))) (i32.const 255)) (i32.const 8)))
+      (i32.or
+        (i32.shl (i32.and (call $m_nsites (i32.add (global.get $MOLTYPE5) (i32.const 336))) (i32.const 255)) (i32.const 16))
+        (i32.shl (i32.and (call $m_nsites (i32.add (global.get $MOLTYPE5) (i32.const 504))) (i32.const 255)) (i32.const 24)))))
+  ;; uni: every molecule of the scene has three sites; then nsi and nsj below are 3 and no type is read at a
+  ;; pair. one pass: molecule m's count
+  (local.set $uni (i32.const 1))
+  (block $ud
+    (loop $ul
+      (br_if $ud (i32.ge_u (local.get $m) (local.get $n)))
+      (if (i32.ne
+            (i32.and
+              (i32.shr_u (local.get $nsp)
+                (i32.shl (i32.load (i32.add (global.get $MTYPE5) (i32.shl (local.get $m) (i32.const 2)))) (i32.const 3)))  ;; MTYPE5[m]
+              (i32.const 255))
+            (i32.const 3))
+        (then (local.set $uni (i32.const 0))))
+      (local.set $m (i32.add (local.get $m) (i32.const 1)))
+      (br $ul)))
+  (local.set $nsi (i32.const 3))
+  (local.set $nsj (i32.const 3))
   ;; one pass of the outer loop: molecule i against every j above it
   (block $id
     (loop $il
       (br_if $id (i32.ge_u (local.get $i) (local.get $n)))
       (local.set $j (i32.add (local.get $i) (i32.const 1)))
+      (if (i32.eqz (local.get $uni))
+        (then
+          (local.set $nsi
+            (i32.and
+              (i32.shr_u (local.get $nsp)
+                (i32.shl (i32.load (i32.add (global.get $MTYPE5) (i32.shl (local.get $i) (i32.const 2)))) (i32.const 3)))  ;; MTYPE5[i]
+              (i32.const 255)))))
       ;; molecule i's oxygen, read once for all its pairs (Amendment 11 item 4)
       (local.set $ra (i32.add (global.get $R5) (i32.mul (i32.mul (local.get $i) (i32.const 3)) (i32.const 24))))
       (local.set $ix (f64.load offset=0 (local.get $ra)))
@@ -787,14 +905,22 @@
                       (then
                         (select (f64.copysign (f64.const 1.0) (local.get $ox)) (f64.copysign (f64.const 0.0) (local.get $ox))
                           (f64.ge (f64.abs (local.get $ox)) (local.get $hlx))))
-                      (else (call $m_round (f64.div (local.get $ox) (local.get $L)))))))
+                      (else
+                        (local.set $quo (f64.div (local.get $ox) (local.get $L)))
+                        (local.set $qtr (f64.trunc (local.get $quo)))
+                        (select (f64.add (local.get $qtr) (f64.copysign (f64.const 1.0) (local.get $quo))) (local.get $qtr)
+                          (f64.ge (f64.abs (f64.sub (local.get $quo) (local.get $qtr))) (f64.const 0.5)))))))
                 (local.set $shy
                   (f64.mul (local.get $L)
                     (if (result f64) (f64.lt (f64.abs (local.get $oy)) (local.get $near))
                       (then
                         (select (f64.copysign (f64.const 1.0) (local.get $oy)) (f64.copysign (f64.const 0.0) (local.get $oy))
                           (f64.ge (f64.abs (local.get $oy)) (local.get $hly))))
-                      (else (call $m_round (f64.div (local.get $oy) (local.get $L)))))))
+                      (else
+                        (local.set $quo (f64.div (local.get $oy) (local.get $L)))
+                        (local.set $qtr (f64.trunc (local.get $quo)))
+                        (select (f64.add (local.get $qtr) (f64.copysign (f64.const 1.0) (local.get $quo))) (local.get $qtr)
+                          (f64.ge (f64.abs (f64.sub (local.get $quo) (local.get $qtr))) (f64.const 0.5)))))))
                 (local.set $oox (f64.sub (local.get $ox) (local.get $shx)))
                 (local.set $ooy (f64.sub (local.get $oy) (local.get $shy)))
                 (local.set $roo
@@ -806,8 +932,8 @@
             (local.set $kind (i32.const 0))
             (if (local.get $framed)
               (then
-                (local.set $mi (call $m_mol (local.get $i)))
-                (local.set $mj (call $m_mol (local.get $j)))
+                (local.set $mi (i32.add (global.get $MOL5) (i32.shl (local.get $i) (i32.const 5))))
+                (local.set $mj (i32.add (global.get $MOL5) (i32.shl (local.get $j) (i32.const 5))))
                 (local.set $now
                   (i32.and (i32.ne (i32.load offset=0 (local.get $mi)) (i32.const 0))
                     (i32.ne (i32.load offset=0 (local.get $mj)) (i32.const 0))))
@@ -844,17 +970,26 @@
             (v128.store offset=96 (global.get $SCR5) (v128.const i64x2 0 0))
             (v128.store offset=112 (global.get $SCR5) (v128.const i64x2 0 0))
             (v128.store offset=128 (global.get $SCR5) (v128.const i64x2 0 0))
+            (if (i32.eqz (local.get $uni))
+              (then
+                (local.set $nsj
+                  (i32.and
+                    (i32.shr_u (local.get $nsp)
+                      (i32.shl (i32.load (i32.add (global.get $MTYPE5) (i32.shl (local.get $j) (i32.const 2)))) (i32.const 3)))  ;; MTYPE5[j]
+                    (i32.const 255)))))
             (local.set $a (i32.const 0))
-            ;; one pass: site a of molecule i against the three sites of j
+            ;; one pass: site a of molecule i, below i's nsites, against the sites of j below j's
             (block $ad
               (loop $al
-                (br_if $ad (i32.ge_u (local.get $a) (i32.const 3)))
+                (br_if $ad (i32.ge_u (local.get $a) (local.get $nsi)))
                 (local.set $b (i32.const 0))
-                ;; the two hydrogens of j go as two lanes (Amendment 11 item 3) when the LJ_SF row does not apply
-                ;; to (species of a, hydrogen); then the site loop below takes b = 0 alone
+                ;; the second and third sites of j go as two lanes (Amendment 11 item 3) when j has three sites
+                ;; (Amendment 13 item 3) and the LJ_SF row does not apply to (species of a, a site that is not
+                ;; the first); then the site loop below takes b = 0 alone
                 (local.set $vecok
-                  (i32.eqz (i32.and (i32.shr_u (local.get $lapm) (i32.or (i32.shl (i32.ne (local.get $a) (i32.const 0)) (i32.const 1)) (i32.const 1))) (i32.const 1))))
-                (local.set $blim (select (i32.const 1) (i32.const 3) (local.get $vecok)))
+                  (i32.and (i32.eq (local.get $nsj) (i32.const 3))
+                    (i32.eqz (i32.and (i32.shr_u (local.get $lapm) (i32.or (i32.shl (i32.ne (local.get $a) (i32.const 0)) (i32.const 1)) (i32.const 1))) (i32.const 1)))))
+                (local.set $blim (select (i32.const 1) (local.get $nsj) (local.get $vecok)))
                 ;; one pass: the site pair (a, b)
                 (block $bd
                   (loop $bl
@@ -1054,37 +1189,51 @@
                                 (f64.add (f64.add (f64.abs (local.get $px)) (f64.abs (local.get $py))) (f64.abs (local.get $pz)))))))))))
                 (local.set $a (i32.add (local.get $a) (i32.const 1)))
                 (br $al)))
-            ;; after the nine: an Out pair adds u to pe_out and nothing else; an In pair adds u to
-            ;; pe_in; every accumulated pair adds fi to F5[3i + a], then fj to F5[3j + a], a ascending,
-            ;; per axis, and counts one term on DEG5[i] and on DEG5[j]
+            ;; after the site pairs: an Out pair adds u to pe_out and nothing else; an In pair adds u to
+            ;; pe_in; every accumulated pair adds fi to F5[3i + a], a ascending below i's nsites, then fj to
+            ;; F5[3j + a] below j's, per axis, and counts one term on DEG5[i] and on DEG5[j]
             (if (i32.eq (local.get $kind) (i32.const 2))
               (then
                 (local.set $pe_out (f64.add (local.get $pe_out) (local.get $u)))
                 (br $next)))
             (if (i32.eq (local.get $kind) (i32.const 3))
               (then (local.set $pe_in (f64.add (local.get $pe_in) (local.get $u)))))
-            (local.set $a (i32.const 0))
-            (block $gd
-              (loop $gl
-                (br_if $gd (i32.ge_u (local.get $a) (i32.const 3)))
-                (local.set $fa (i32.add (global.get $SCR5) (i32.mul (local.get $a) (i32.const 24))))
-                (local.set $fb (i32.add (i32.add (global.get $SCR5) (i32.const 72)) (i32.mul (local.get $a) (i32.const 24))))
-                (local.set $pf (i32.add (global.get $F5)
-                  (i32.mul (i32.add (i32.mul (local.get $i) (i32.const 3)) (local.get $a)) (i32.const 24))))
-                ;; x and y as two lanes, each lane the scalar sum (Amendment 11 item 4)
-                (v128.store offset=0 (local.get $pf)
-                  (f64x2.add (v128.load offset=0 (local.get $pf)) (v128.load offset=0 (local.get $fa))))
-                (f64.store offset=16 (local.get $pf)
-                  (f64.add (f64.load offset=16 (local.get $pf)) (f64.load offset=16 (local.get $fa))))
-                (local.set $pf (i32.add (global.get $F5)
-                  (i32.mul (i32.add (i32.mul (local.get $j) (i32.const 3)) (local.get $a)) (i32.const 24))))
-                ;; x and y as two lanes, each lane the scalar sum (Amendment 11 item 4)
-                (v128.store offset=0 (local.get $pf)
-                  (f64x2.add (v128.load offset=0 (local.get $pf)) (v128.load offset=0 (local.get $fb))))
-                (f64.store offset=16 (local.get $pf)
-                  (f64.add (f64.load offset=16 (local.get $pf)) (f64.load offset=16 (local.get $fb))))
-                (local.set $a (i32.add (local.get $a) (i32.const 1)))
-                (br $gl)))
+            ;; the sites written out, no loop: the first site of a molecule always, its second and third
+            ;; when its type has them; x and y as two lanes, each lane the scalar sum (Amendment 11 item 4)
+            (local.set $pf (i32.add (global.get $F5) (i32.mul (local.get $i) (i32.const 72))))
+            (v128.store offset=0 (local.get $pf)
+              (f64x2.add (v128.load offset=0 (local.get $pf)) (v128.load offset=0 (global.get $SCR5))))  ;; fi site 0 x, y
+            (f64.store offset=16 (local.get $pf)
+              (f64.add (f64.load offset=16 (local.get $pf)) (f64.load offset=16 (global.get $SCR5))))  ;; fi site 0 z
+            (if (i32.gt_u (local.get $nsi) (i32.const 1))
+              (then
+                (v128.store offset=24 (local.get $pf)
+                  (f64x2.add (v128.load offset=24 (local.get $pf)) (v128.load offset=24 (global.get $SCR5))))  ;; fi site 1 x, y
+                (f64.store offset=40 (local.get $pf)
+                  (f64.add (f64.load offset=40 (local.get $pf)) (f64.load offset=40 (global.get $SCR5))))))  ;; fi site 1 z
+            (if (i32.gt_u (local.get $nsi) (i32.const 2))
+              (then
+                (v128.store offset=48 (local.get $pf)
+                  (f64x2.add (v128.load offset=48 (local.get $pf)) (v128.load offset=48 (global.get $SCR5))))  ;; fi site 2 x, y
+                (f64.store offset=64 (local.get $pf)
+                  (f64.add (f64.load offset=64 (local.get $pf)) (f64.load offset=64 (global.get $SCR5))))))  ;; fi site 2 z
+            (local.set $pf (i32.add (global.get $F5) (i32.mul (local.get $j) (i32.const 72))))
+            (v128.store offset=0 (local.get $pf)
+              (f64x2.add (v128.load offset=0 (local.get $pf)) (v128.load offset=72 (global.get $SCR5))))  ;; fj site 0 x, y
+            (f64.store offset=16 (local.get $pf)
+              (f64.add (f64.load offset=16 (local.get $pf)) (f64.load offset=88 (global.get $SCR5))))  ;; fj site 0 z
+            (if (i32.gt_u (local.get $nsj) (i32.const 1))
+              (then
+                (v128.store offset=24 (local.get $pf)
+                  (f64x2.add (v128.load offset=24 (local.get $pf)) (v128.load offset=96 (global.get $SCR5))))  ;; fj site 1 x, y
+                (f64.store offset=40 (local.get $pf)
+                  (f64.add (f64.load offset=40 (local.get $pf)) (f64.load offset=112 (global.get $SCR5))))))  ;; fj site 1 z
+            (if (i32.gt_u (local.get $nsj) (i32.const 2))
+              (then
+                (v128.store offset=48 (local.get $pf)
+                  (f64x2.add (v128.load offset=48 (local.get $pf)) (v128.load offset=120 (global.get $SCR5))))  ;; fj site 2 x, y
+                (f64.store offset=64 (local.get $pf)
+                  (f64.add (f64.load offset=64 (local.get $pf)) (f64.load offset=136 (global.get $SCR5))))))  ;; fj site 2 z
             (local.set $deg (i32.add (global.get $DEG5) (i32.shl (local.get $i) (i32.const 2))))
             (i32.store (local.get $deg) (i32.add (i32.load (local.get $deg)) (i32.const 1)))
             (local.set $deg (i32.add (global.get $DEG5) (i32.shl (local.get $j) (i32.const 2))))
@@ -1105,26 +1254,37 @@
       (local.set $m (i32.add (local.get $m) (i32.const 1)))
       (br $xl)))
   (i32.store offset=828 (global.get $HEAD0) (local.get $big))  ;; maxdeg5
-  ;; THE WALLS. Per molecule: z = (((MASS[0] z0) + (MASS[1] z1)) + (MASS[2] z2)) / mt, the sum from its
-  ;; first product; past the floor or the ceiling a spring of K_WALL (the WALL row) pushes the centre
-  ;; of mass back, shared over the sites by mass
+  ;; THE WALLS. Per molecule, with its type row's masses: z = (((mass[0] z0) + (mass[1] z1)) + (mass[2] z2))
+  ;; / mass_total, the sum from its first product, a site at or above nsites left out; past the floor or
+  ;; the ceiling a spring of K_WALL (the WALL row) pushes the centre of mass back, shared over the sites by
+  ;; mass. A row's count, three masses and total are read when the type changes from the molecule before
+  ;; (once a pass on water) and held in ns, w0, w1, w2, mt.
   (local.set $wrow (call $m_term (i32.const 3)))
   (local.set $kw (f64.load offset=16 (local.get $wrow)))
   (local.set $fl (f64.load offset=656 (global.get $HEAD0)))  ;; floor5
   (local.set $ce (f64.load offset=664 (global.get $HEAD0)))  ;; ceil5
-  (local.set $mt (call $m_mt))
   (local.set $m (i32.const 0))
+  (local.set $last (i32.const -1))
   (block $wd
     (loop $wl
       (br_if $wd (i32.ge_u (local.get $m) (local.get $n)))
+      (local.set $ty (i32.load (i32.add (global.get $MTYPE5) (i32.shl (local.get $m) (i32.const 2)))))  ;; MTYPE5[m]
+      (if (i32.ne (local.get $ty) (local.get $last))
+        (then
+          (local.set $last (local.get $ty))
+          (call $m_rowc (local.get $m))
+          (local.set $mt)
+          (local.set $w2)
+          (local.set $w1)
+          (local.set $w0)
+          (local.set $ns)))
       (local.set $ra (i32.add (global.get $R5) (i32.mul (i32.mul (local.get $m) (i32.const 3)) (i32.const 24))))
-      (local.set $z
-        (f64.div
-          (f64.add
-            (f64.add (f64.mul (global.get $m_MO) (f64.load offset=16 (local.get $ra)))
-              (f64.mul (global.get $m_MH) (f64.load offset=40 (local.get $ra))))
-            (f64.mul (global.get $m_MH) (f64.load offset=64 (local.get $ra))))
-          (local.get $mt)))
+      (local.set $z (f64.mul (local.get $w0) (f64.load offset=16 (local.get $ra))))
+      (if (i32.gt_u (local.get $ns) (i32.const 1))
+        (then (local.set $z (f64.add (local.get $z) (f64.mul (local.get $w1) (f64.load offset=40 (local.get $ra)))))))
+      (if (i32.gt_u (local.get $ns) (i32.const 2))
+        (then (local.set $z (f64.add (local.get $z) (f64.mul (local.get $w2) (f64.load offset=64 (local.get $ra)))))))
+      (local.set $z (f64.div (local.get $z) (local.get $mt)))
       (local.set $push (f64.const 0.0))
       (if (f64.lt (local.get $z) (local.get $fl))
         (then
@@ -1141,18 +1301,23 @@
                   (f64.mul (f64.mul (f64.const 0.5) (local.get $kw))
                     (f64.mul (f64.sub (local.get $z) (local.get $ce)) (f64.sub (local.get $z) (local.get $ce))))))
               (local.set $push (f64.neg (f64.mul (local.get $kw) (f64.sub (local.get $z) (local.get $ce)))))))))
-      ;; a nonzero push adds (push MASS[k]) / mt to each site's z force, k = 0 to 2
+      ;; a nonzero push adds (push mass[k]) / mass_total to each site's z force, k below nsites
       (if (f64.ne (local.get $push) (f64.const 0.0))
         (then
           (local.set $k (i32.const 0))
           (block $pd
             (loop $pl
-              (br_if $pd (i32.ge_u (local.get $k) (i32.const 3)))
+              (br_if $pd (i32.ge_u (local.get $k) (local.get $ns)))
               (local.set $pf (i32.add (global.get $F5)
                 (i32.mul (i32.add (i32.mul (local.get $m) (i32.const 3)) (local.get $k)) (i32.const 24))))
               (f64.store offset=16 (local.get $pf)
                 (f64.add (f64.load offset=16 (local.get $pf))
-                  (f64.div (f64.mul (local.get $push) (call $m_mass (local.get $k))) (local.get $mt))))
+                  (f64.div
+                    (f64.mul (local.get $push)
+                      (select (local.get $w0)
+                        (select (local.get $w1) (local.get $w2) (i32.eq (local.get $k) (i32.const 1)))
+                        (i32.eqz (local.get $k))))
+                    (local.get $mt))))
               (local.set $k (i32.add (local.get $k) (i32.const 1)))
               (br $pl)))))
       (local.set $m (i32.add (local.get $m) (i32.const 1)))
@@ -1182,80 +1347,181 @@
 ;; SPEC_S5 section 3: energies, temperature, momentum
 
 ;; $m_ekin() -> f64: the kinetic energy of the sites' present velocities, kJ/mol (SPEC_S5 section 3;
-;; record `ekin`, tip3p.rs:381): the sum over sites s ascending from 0.0 of
-;; ((0.5 MASS[k]) dot(v_s, v_s)) / ACCEL, k = s mod 3. Reads n5, V5.
+;; record `ekin`, tip3p.rs:381): the sum from 0.0, molecule m ascending then its sites k ascending below its
+;; nsites, of ((0.5 mass[k]) ((v_x v_x + v_y v_y) + v_z v_z)) / ACCEL, s = 3m + k, mass[k] its type row's.
+;; Reads n5, V5, MTYPE5, the rows.
 (func $m_ekin (result f64)
-  (local $s i32) (local $ns i32) (local $p i32) (local $e f64)
-  (local.set $ns (i32.mul (i32.load offset=640 (global.get $HEAD0)) (i32.const 3)))  ;; n5
-  (block $d
-    (loop $l
-      (br_if $d (i32.ge_u (local.get $s) (local.get $ns)))
-      (local.set $p (i32.add (global.get $V5) (call $m_site (local.get $s))))
-      (local.set $e
-        (f64.add (local.get $e)
-          (f64.div
-            (f64.mul (f64.mul (f64.const 0.5) (call $m_mass (i32.rem_u (local.get $s) (i32.const 3))))
-              (call $m_dot
-                (f64.load offset=0 (local.get $p)) (f64.load offset=8 (local.get $p)) (f64.load offset=16 (local.get $p))
-                (f64.load offset=0 (local.get $p)) (f64.load offset=8 (local.get $p)) (f64.load offset=16 (local.get $p))))
-            (global.get $m_ACCEL))))
-      (local.set $s (i32.add (local.get $s) (i32.const 1)))
-      (br $l)))
+  (local $n i32) (local $m i32) (local $k i32) (local $ns i32) (local $ty i32) (local $last i32) (local $p i32)
+  (local $e f64) (local $w0 f64) (local $w1 f64) (local $w2 f64) (local $vx f64) (local $vy f64) (local $vz f64)
+  (local.set $n (i32.load offset=640 (global.get $HEAD0)))  ;; n5
+  (local.set $last (i32.const -1))
+  ;; one pass: molecule m; ns, w0, w1, w2 hold its row's count and masses while the type does not change
+  (block $md
+    (loop $ml
+      (br_if $md (i32.ge_u (local.get $m) (local.get $n)))
+      (local.set $ty (i32.load (i32.add (global.get $MTYPE5) (i32.shl (local.get $m) (i32.const 2)))))  ;; MTYPE5[m]
+      (if (i32.ne (local.get $ty) (local.get $last))
+        (then
+          (local.set $last (local.get $ty))
+          (call $m_rowc (local.get $m))
+          (drop)
+          (local.set $w2)
+          (local.set $w1)
+          (local.set $w0)
+          (local.set $ns)))
+      (local.set $k (i32.const 0))
+      ;; one pass: site k at V5 + 72 m + 24 k, its mass w0, w1 or w2 by k
+      (block $d
+        (loop $l
+          (br_if $d (i32.ge_u (local.get $k) (local.get $ns)))
+          (local.set $p
+            (i32.add (i32.add (global.get $V5) (i32.mul (local.get $m) (i32.const 72))) (i32.mul (local.get $k) (i32.const 24))))
+          (local.set $vx (f64.load offset=0 (local.get $p)))
+          (local.set $vy (f64.load offset=8 (local.get $p)))
+          (local.set $vz (f64.load offset=16 (local.get $p)))
+          (local.set $e
+            (f64.add (local.get $e)
+              (f64.div
+                (f64.mul
+                  (f64.mul (f64.const 0.5)
+                    (select (local.get $w0)
+                      (select (local.get $w1) (local.get $w2) (i32.eq (local.get $k) (i32.const 1)))
+                      (i32.eqz (local.get $k))))
+                  (f64.add
+                    (f64.add (f64.mul (local.get $vx) (local.get $vx)) (f64.mul (local.get $vy) (local.get $vy)))
+                    (f64.mul (local.get $vz) (local.get $vz))))
+                (global.get $m_ACCEL))))
+          (local.set $k (i32.add (local.get $k) (i32.const 1)))
+          (br $l)))
+      (local.set $m (i32.add (local.get $m) (i32.const 1)))
+      (br $ml)))
   (local.get $e))
 
-;; $m_temp() -> f64 (export "m_temp"): the temperature of the rigid molecules, kelvin, six degrees of
-;; freedom each (SPEC_S5 section 3; record `temperature`): (2.0 ekin) / ((K_B 6.0) f64(n)), ekin the
-;; live $m_ekin. 0.0 with no scene (Amendment 1 item 7). Reads n5, V5.
+;; $m_temp() -> f64 (export "m_temp"): the temperature of the rigid molecules, kelvin (SPEC_S5 section 3;
+;; record `temperature`; Amendment 13 item 3): (2.0 ekin) / ((K_B 6.0) (f64(dof) / 6.0)), ekin the live
+;; $m_ekin, dof the i32 sum over the molecules of 3 nsites - ncons, their degrees of freedom. On water that
+;; is six a molecule, f64(6 n) / 6.0 is f64(n) exactly, and the bits are the record's. 0.0 with no scene
+;; (Amendment 1 item 7). Reads n5, V5, the rows.
 (func $m_temp (export "m_temp") (result f64)
-  (local $n i32)
+  (local $n i32) (local $m i32) (local $row i32) (local $ty i32) (local $last i32) (local $per i32) (local $dof i32)
   (local.set $n (i32.load offset=640 (global.get $HEAD0)))  ;; n5
   (if (i32.eqz (local.get $n)) (then (return (f64.const 0.0))))
+  (local.set $last (i32.const -1))
+  ;; one pass: molecule m's 3 nsites - ncons, formed when its type differs from the molecule's before
+  (block $d
+    (loop $l
+      (br_if $d (i32.ge_u (local.get $m) (local.get $n)))
+      (local.set $ty (i32.load (i32.add (global.get $MTYPE5) (i32.shl (local.get $m) (i32.const 2)))))  ;; MTYPE5[m]
+      (if (i32.ne (local.get $ty) (local.get $last))
+        (then
+          (local.set $last (local.get $ty))
+          (local.set $row (call $m_row (local.get $m)))
+          (local.set $per
+            (i32.sub (i32.mul (i32.const 3) (call $m_nsites (local.get $row))) (call $m_ncons (local.get $row))))))
+      (local.set $dof (i32.add (local.get $dof) (local.get $per)))
+      (local.set $m (i32.add (local.get $m) (i32.const 1)))
+      (br $l)))
   (f64.div (f64.mul (f64.const 2.0) (call $m_ekin))
-    (f64.mul (f64.mul (global.get $m_KB) (f64.const 6.0)) (f64.convert_i32_u (local.get $n)))))
+    (f64.mul (f64.mul (global.get $m_KB) (f64.const 6.0))
+      (f64.div (f64.convert_i32_s (local.get $dof)) (f64.const 6.0)))))
 
 ;; $m_ekmean() -> f64: the kinetic energy of the velocity averaged over the half steps either side,
 ;; kJ/mol (SPEC_S5 section 3 and Amendment 1 item 3; the record's `kinetic` closure, tests/tip3p.rs:15):
-;; the sum over sites s ascending from 0.0 of ((0.5 MASS[k]) ((sx + sy) + sz)) / ACCEL, with
-;; sx = ((vb_x + v_x) / 2.0) ((vb_x + v_x) / 2.0) and its like, vb from VB5. Reads n5, V5, VB5.
+;; the sum from 0.0, molecule m ascending then its sites k ascending below its nsites, of
+;; ((0.5 mass[k]) ((sx + sy) + sz)) / ACCEL, with sx = ((vb_x + v_x) / 2.0) ((vb_x + v_x) / 2.0) and its
+;; like, vb from VB5, mass[k] its type row's. Reads n5, V5, VB5, MTYPE5, the rows.
 (func $m_ekmean (result f64)
-  (local $s i32) (local $ns i32) (local $p i32) (local $pb i32) (local $e f64)
+  (local $n i32) (local $m i32) (local $k i32) (local $ns i32) (local $ty i32) (local $last i32)
+  (local $p i32) (local $pb i32) (local $e f64) (local $w0 f64) (local $w1 f64) (local $w2 f64)
   (local $hx f64) (local $hy f64) (local $hz f64)
-  (local.set $ns (i32.mul (i32.load offset=640 (global.get $HEAD0)) (i32.const 3)))  ;; n5
-  (block $d
-    (loop $l
-      (br_if $d (i32.ge_u (local.get $s) (local.get $ns)))
-      (local.set $p (i32.add (global.get $V5) (call $m_site (local.get $s))))
-      (local.set $pb (i32.add (global.get $VB5) (call $m_site (local.get $s))))
-      (local.set $hx (f64.div (f64.add (f64.load offset=0 (local.get $pb)) (f64.load offset=0 (local.get $p))) (f64.const 2.0)))
-      (local.set $hy (f64.div (f64.add (f64.load offset=8 (local.get $pb)) (f64.load offset=8 (local.get $p))) (f64.const 2.0)))
-      (local.set $hz (f64.div (f64.add (f64.load offset=16 (local.get $pb)) (f64.load offset=16 (local.get $p))) (f64.const 2.0)))
-      (local.set $e
-        (f64.add (local.get $e)
-          (f64.div
-            (f64.mul (f64.mul (f64.const 0.5) (call $m_mass (i32.rem_u (local.get $s) (i32.const 3))))
-              (f64.add
-                (f64.add (f64.mul (local.get $hx) (local.get $hx)) (f64.mul (local.get $hy) (local.get $hy)))
-                (f64.mul (local.get $hz) (local.get $hz))))
-            (global.get $m_ACCEL))))
-      (local.set $s (i32.add (local.get $s) (i32.const 1)))
-      (br $l)))
+  (local.set $n (i32.load offset=640 (global.get $HEAD0)))  ;; n5
+  (local.set $last (i32.const -1))
+  ;; one pass: molecule m; ns, w0, w1, w2 hold its row's count and masses while the type does not change
+  (block $md
+    (loop $ml
+      (br_if $md (i32.ge_u (local.get $m) (local.get $n)))
+      (local.set $ty (i32.load (i32.add (global.get $MTYPE5) (i32.shl (local.get $m) (i32.const 2)))))  ;; MTYPE5[m]
+      (if (i32.ne (local.get $ty) (local.get $last))
+        (then
+          (local.set $last (local.get $ty))
+          (call $m_rowc (local.get $m))
+          (drop)
+          (local.set $w2)
+          (local.set $w1)
+          (local.set $w0)
+          (local.set $ns)))
+      (local.set $k (i32.const 0))
+      ;; one pass: site k at 72 m + 24 k in V5 and in VB5, its mass w0, w1 or w2 by k
+      (block $d
+        (loop $l
+          (br_if $d (i32.ge_u (local.get $k) (local.get $ns)))
+          (local.set $p
+            (i32.add (i32.add (global.get $V5) (i32.mul (local.get $m) (i32.const 72))) (i32.mul (local.get $k) (i32.const 24))))
+          (local.set $pb
+            (i32.add (i32.add (global.get $VB5) (i32.mul (local.get $m) (i32.const 72))) (i32.mul (local.get $k) (i32.const 24))))
+          (local.set $hx (f64.div (f64.add (f64.load offset=0 (local.get $pb)) (f64.load offset=0 (local.get $p))) (f64.const 2.0)))
+          (local.set $hy (f64.div (f64.add (f64.load offset=8 (local.get $pb)) (f64.load offset=8 (local.get $p))) (f64.const 2.0)))
+          (local.set $hz (f64.div (f64.add (f64.load offset=16 (local.get $pb)) (f64.load offset=16 (local.get $p))) (f64.const 2.0)))
+          (local.set $e
+            (f64.add (local.get $e)
+              (f64.div
+                (f64.mul
+                  (f64.mul (f64.const 0.5)
+                    (select (local.get $w0)
+                      (select (local.get $w1) (local.get $w2) (i32.eq (local.get $k) (i32.const 1)))
+                      (i32.eqz (local.get $k))))
+                  (f64.add
+                    (f64.add (f64.mul (local.get $hx) (local.get $hx)) (f64.mul (local.get $hy) (local.get $hy)))
+                    (f64.mul (local.get $hz) (local.get $hz))))
+                (global.get $m_ACCEL))))
+          (local.set $k (i32.add (local.get $k) (i32.const 1)))
+          (br $l)))
+      (local.set $m (i32.add (local.get $m) (i32.const 1)))
+      (br $ml)))
   (local.get $e))
 
-;; $m_pax(ax) -> f64: one axis of the total momentum, the sum over sites s ascending from 0.0 of
-;; MASS[k] v_s, amu angstrom per picosecond (SPEC_S5 sections 3 step 6 and 4).
-;;   ax: the axis' byte offset in a site record, 0 (x), 8 (y) or 16 (z). Reads n5, V5.
+;; $m_pax(ax) -> f64: one axis of the total momentum, the sum from 0.0, molecule m ascending then its
+;; sites k ascending below its nsites, of mass[k] v_s, amu angstrom per picosecond (SPEC_S5 sections 3
+;; step 6 and 4), mass[k] its type row's.
+;;   ax: the axis' byte offset in a site record, 0 (x), 8 (y) or 16 (z). Reads n5, V5, MTYPE5, the rows.
 (func $m_pax (param $ax i32) (result f64)
-  (local $s i32) (local $ns i32) (local $p f64)
-  (local.set $ns (i32.mul (i32.load offset=640 (global.get $HEAD0)) (i32.const 3)))  ;; n5
-  (block $d
-    (loop $l
-      (br_if $d (i32.ge_u (local.get $s) (local.get $ns)))
-      (local.set $p
-        (f64.add (local.get $p)
-          (f64.mul (call $m_mass (i32.rem_u (local.get $s) (i32.const 3)))
-            (f64.load (i32.add (i32.add (global.get $V5) (call $m_site (local.get $s))) (local.get $ax))))))
-      (local.set $s (i32.add (local.get $s) (i32.const 1)))
-      (br $l)))
+  (local $n i32) (local $m i32) (local $k i32) (local $ns i32) (local $ty i32) (local $last i32) (local $p f64)
+  (local $w0 f64) (local $w1 f64) (local $w2 f64)
+  (local.set $n (i32.load offset=640 (global.get $HEAD0)))  ;; n5
+  (local.set $last (i32.const -1))
+  ;; one pass: molecule m; ns, w0, w1, w2 hold its row's count and masses while the type does not change
+  (block $md
+    (loop $ml
+      (br_if $md (i32.ge_u (local.get $m) (local.get $n)))
+      (local.set $ty (i32.load (i32.add (global.get $MTYPE5) (i32.shl (local.get $m) (i32.const 2)))))  ;; MTYPE5[m]
+      (if (i32.ne (local.get $ty) (local.get $last))
+        (then
+          (local.set $last (local.get $ty))
+          (call $m_rowc (local.get $m))
+          (drop)
+          (local.set $w2)
+          (local.set $w1)
+          (local.set $w0)
+          (local.set $ns)))
+      (local.set $k (i32.const 0))
+      ;; one pass: site k at V5 + 72 m + 24 k, its axis ax, its mass w0, w1 or w2 by k
+      (block $d
+        (loop $l
+          (br_if $d (i32.ge_u (local.get $k) (local.get $ns)))
+          (local.set $p
+            (f64.add (local.get $p)
+              (f64.mul
+                (select (local.get $w0)
+                  (select (local.get $w1) (local.get $w2) (i32.eq (local.get $k) (i32.const 1)))
+                  (i32.eqz (local.get $k)))
+                (f64.load
+                  (i32.add
+                    (i32.add (i32.add (global.get $V5) (i32.mul (local.get $m) (i32.const 72))) (i32.mul (local.get $k) (i32.const 24)))
+                    (local.get $ax))))))
+          (local.set $k (i32.add (local.get $k) (i32.const 1)))
+          (br $l)))
+      (local.set $m (i32.add (local.get $m) (i32.const 1)))
+      (br $ml)))
   (local.get $p))
 
 ;; ---------------------------------------------------------------------------------------------
@@ -1274,41 +1540,50 @@
     (i32.and (f64.le (f64.abs (local.get $dx)) (local.get $h)) (f64.le (f64.abs (local.get $dy)) (local.get $h)))
     (f64.le (f64.abs (local.get $dz)) (local.get $h))))
 
-;; $m_refresh: hand elements up and down at a framed step's start, before the kick (SPEC_S5 section 5;
-;; referee `Mirror`). ins[m] = the sites of m inside the frame (mode 1). For m ascending, not done, its
-;; composite ([m], or every molecule of its group ascending), all marked done: 0 < ins_c < 3 g counts a
-;; refusal; COARSEN iff no site is inside, it is fine and it is an element: each site's velocity
-;; relative to the element's centre-of-mass velocity goes to the bank RELV5 and the site takes the
-;; centre's velocity; REFINE iff a site is inside and it is coarse: the bank returns, RELV5 <- 0.0.
-;; One ledger row closes the refresh when any molecule moved.
-;; Reads n5, steps5, ekin5, epot5, R5, frame fields. Writes MOL5 (ins, done, coarse), V5, RELV5,
-;; refusals5, ekin5, work5, trans5, one ledger row.
+;; $m_refresh: hand elements up and down at a framed step's start, before the kick (SPEC_S5 sections 5 and
+;; 10 item 4; referee `Mirror`). ins[m] = the sites of m inside the frame: in mode 1 those below its nsites
+;; that the box holds, in mode 2 all nsites of them when the allocator took it (afine 1) and none when not.
+;; For m ascending, not done, its composite ([m], or every molecule of its group ascending), all marked
+;; done: 0 < ins_c < the members' sites together counts a refusal; COARSEN iff no site is inside, it is
+;; fine and it is an element: each site's velocity relative to the element's centre-of-mass velocity goes
+;; to the bank RELV5 and the site takes the centre's velocity; REFINE iff a site is inside and it is
+;; coarse: the bank returns, RELV5 <- 0.0. One ledger row closes the refresh when any molecule moved.
+;; Reads n5, steps5, mode5, ekin5, epot5, R5, frame fields, afine, the rows. Writes MOL5 (ins, done,
+;; coarse), V5, RELV5, refusals5, ekin5, work5, trans5, one ledger row.
 ;; Must not break: P and mt_c summed from 0.0 over the members' sites, molecule then site ascending;
 ;; before = ekin5 + epot5 read before any change; de = (ekin5 + epot5) - before with ekin5 recomputed.
 (func $m_refresh
   (local $n i32) (local $m i32) (local $mm i32) (local $k i32) (local $c i32) (local $mp i32)
   (local $p i32) (local $pv i32) (local $pr i32) (local $cnt i32) (local $insc i32) (local $want i32)
   (local $coarse_c i32) (local $g i32) (local $tc i32) (local $tf i32) (local $dir i32)
+  (local $ns i32) (local $row i32) (local $tot i32)
   (local $before f64) (local $de f64) (local $mk f64) (local $mtc f64)
   (local $px f64) (local $py f64) (local $pz f64) (local $vcx f64) (local $vcy f64) (local $vcz f64)
   (local.set $n (i32.load offset=640 (global.get $HEAD0)))  ;; n5
-  ;; ins[m]: the number of k in 0 to 2 with site 3m + k inside; done <- 0
+  ;; ins[m]; done <- 0
   (block $id
     (loop $il
       (br_if $id (i32.ge_u (local.get $m) (local.get $n)))
-      (local.set $c (i32.const 0))
-      (local.set $k (i32.const 0))
-      (block $kd
-        (loop $kl
-          (br_if $kd (i32.ge_u (local.get $k) (i32.const 3)))
-          (local.set $p (i32.add (global.get $R5)
-            (call $m_site (i32.add (i32.mul (local.get $m) (i32.const 3)) (local.get $k)))))
-          (if (call $m_in (f64.load offset=0 (local.get $p)) (f64.load offset=8 (local.get $p))
-                (f64.load offset=16 (local.get $p)))
-            (then (local.set $c (i32.add (local.get $c) (i32.const 1)))))
-          (local.set $k (i32.add (local.get $k) (i32.const 1)))
-          (br $kl)))
       (local.set $mp (call $m_mol (local.get $m)))
+      (local.set $ns (call $m_nsites (call $m_row (local.get $m))))
+      (if (i32.eq (i32.load offset=692 (global.get $HEAD0)) (i32.const 2))  ;; mode5
+        (then
+          ;; the allocator's frame: all of the molecule's sites or none
+          (local.set $c (i32.mul (local.get $ns) (i32.load offset=24 (local.get $mp)))))  ;; afine
+        (else
+          ;; the cube: the number of k below nsites with site 3m + k inside the box
+          (local.set $c (i32.const 0))
+          (local.set $k (i32.const 0))
+          (block $kd
+            (loop $kl
+              (br_if $kd (i32.ge_u (local.get $k) (local.get $ns)))
+              (local.set $p (i32.add (global.get $R5)
+                (call $m_site (i32.add (i32.mul (local.get $m) (i32.const 3)) (local.get $k)))))
+              (if (call $m_in (f64.load offset=0 (local.get $p)) (f64.load offset=8 (local.get $p))
+                    (f64.load offset=16 (local.get $p)))
+                (then (local.set $c (i32.add (local.get $c) (i32.const 1)))))
+              (local.set $k (i32.add (local.get $k) (i32.const 1)))
+              (br $kl)))))
       (i32.store offset=12 (local.get $mp) (local.get $c))  ;; ins
       (i32.store offset=28 (local.get $mp) (i32.const 0))  ;; done
       (local.set $m (i32.add (local.get $m) (i32.const 1)))
@@ -1322,10 +1597,11 @@
       (br_if $md (i32.ge_u (local.get $m) (local.get $n)))
       (if (i32.eqz (i32.load offset=28 (call $m_mol (local.get $m))))  ;; done
         (then
-          ;; the members mm >= m: count, ins summed, all done
+          ;; the members mm >= m: count, ins summed, their sites summed, all done
           (local.set $g (i32.load offset=8 (call $m_mol (local.get $m))))  ;; grp
           (local.set $cnt (i32.const 0))
           (local.set $insc (i32.const 0))
+          (local.set $tot (i32.const 0))
           (local.set $mm (local.get $m))
           (block $cd
             (loop $cl
@@ -1335,12 +1611,13 @@
                   (local.set $mp (call $m_mol (local.get $mm)))
                   (local.set $cnt (i32.add (local.get $cnt) (i32.const 1)))
                   (local.set $insc (i32.add (local.get $insc) (i32.load offset=12 (local.get $mp))))
+                  (local.set $tot (i32.add (local.get $tot) (call $m_nsites (call $m_row (local.get $mm)))))
                   (i32.store offset=28 (local.get $mp) (i32.const 1))))
               (local.set $mm (i32.add (local.get $mm) (i32.const 1)))
               (br $cl)))
           ;; the face cuts the composite: a refusal (a composite is handed up whole or not at all)
           (if (i32.and (i32.gt_s (local.get $insc) (i32.const 0))
-                (i32.lt_s (local.get $insc) (i32.mul (local.get $cnt) (i32.const 3))))
+                (i32.lt_s (local.get $insc) (local.get $tot)))
             (then
               (i32.store offset=808 (global.get $HEAD0)
                 (i32.add (i32.load offset=808 (global.get $HEAD0)) (i32.const 1)))))  ;; refusals5
@@ -1349,8 +1626,8 @@
           (if (i32.and (i32.and (i32.eqz (local.get $want)) (i32.eqz (local.get $coarse_c)))
                 (i32.ge_s (local.get $g) (i32.const 0)))
             (then
-              ;; COARSEN. P = P + (MASS[k] v_s) and mt_c = mt_c + MASS[k] from 0.0 over the members'
-              ;; sites; vc = P / mt_c
+              ;; COARSEN. P = P + (mass[k] v_s) and mt_c = mt_c + mass[k] from 0.0 over the members'
+              ;; sites below each member's nsites, the masses its row's; vc = P / mt_c
               (local.set $px (f64.const 0.0))
               (local.set $py (f64.const 0.0))
               (local.set $pz (f64.const 0.0))
@@ -1361,13 +1638,15 @@
                   (br_if $sd (i32.ge_u (local.get $mm) (local.get $n)))
                   (if (call $m_member (local.get $m) (local.get $mm))
                     (then
+                      (local.set $row (call $m_row (local.get $mm)))
+                      (local.set $ns (call $m_nsites (local.get $row)))
                       (local.set $k (i32.const 0))
                       (block $kd2
                         (loop $kl2
-                          (br_if $kd2 (i32.ge_u (local.get $k) (i32.const 3)))
+                          (br_if $kd2 (i32.ge_u (local.get $k) (local.get $ns)))
                           (local.set $pv (i32.add (global.get $V5)
                             (call $m_site (i32.add (i32.mul (local.get $mm) (i32.const 3)) (local.get $k)))))
-                          (local.set $mk (call $m_mass (local.get $k)))
+                          (local.set $mk (call $m_mass (local.get $row) (local.get $k)))
                           (local.set $px (f64.add (local.get $px) (f64.mul (local.get $mk) (f64.load offset=0 (local.get $pv)))))
                           (local.set $py (f64.add (local.get $py) (f64.mul (local.get $mk) (f64.load offset=8 (local.get $pv)))))
                           (local.set $pz (f64.add (local.get $pz) (f64.mul (local.get $mk) (f64.load offset=16 (local.get $pv)))))
@@ -1386,10 +1665,11 @@
                   (br_if $td (i32.ge_u (local.get $mm) (local.get $n)))
                   (if (call $m_member (local.get $m) (local.get $mm))
                     (then
+                      (local.set $ns (call $m_nsites (call $m_row (local.get $mm))))
                       (local.set $k (i32.const 0))
                       (block $kd3
                         (loop $kl3
-                          (br_if $kd3 (i32.ge_u (local.get $k) (i32.const 3)))
+                          (br_if $kd3 (i32.ge_u (local.get $k) (local.get $ns)))
                           (local.set $c (call $m_site (i32.add (i32.mul (local.get $mm) (i32.const 3)) (local.get $k))))
                           (local.set $pv (i32.add (global.get $V5) (local.get $c)))
                           (local.set $pr (i32.add (global.get $RELV5) (local.get $c)))
@@ -1414,10 +1694,11 @@
                   (br_if $rd (i32.ge_u (local.get $mm) (local.get $n)))
                   (if (call $m_member (local.get $m) (local.get $mm))
                     (then
+                      (local.set $ns (call $m_nsites (call $m_row (local.get $mm))))
                       (local.set $k (i32.const 0))
                       (block $kd4
                         (loop $kl4
-                          (br_if $kd4 (i32.ge_u (local.get $k) (i32.const 3)))
+                          (br_if $kd4 (i32.ge_u (local.get $k) (local.get $ns)))
                           (local.set $c (call $m_site (i32.add (i32.mul (local.get $mm) (i32.const 3)) (local.get $k))))
                           (local.set $pv (i32.add (global.get $V5) (local.get $c)))
                           (local.set $pr (i32.add (global.get $RELV5) (local.get $c)))
@@ -1460,13 +1741,14 @@
 ;; dwell counts the closes in the same cell, to 255. 2. Deaths, cells ascending, fine elements only: an
 ;; element dies when a member left its cell or the cell's population changed. 3. Births, cells
 ;; ascending: at least GMIN5 = 2 molecules in the cell, every one with dwell >= DWELL5 = 3 and in no
-;; element; a birth with the frame's face cutting it counts in across5 (ins from the last refresh).
-;; Reads n5, side5, floor5, framed5, R5, MOL5. Writes MOL5 (cell, dwell, grp), ELEM5, live5, across5,
-;; closes5.
+;; element; a birth with the frame's face cutting it counts in across5 (ins from the last refresh, against
+;; the sites of the cell's molecules together, each molecule's its row's nsites).
+;; Reads n5, side5, floor5, framed5, R5, MOL5, the rows. Writes MOL5 (cell, dwell, grp), ELEM5, live5,
+;; across5, closes5.
 (func $m_close
   (local $n i32) (local $m i32) (local $c i32) (local $ix i32) (local $iy i32) (local $iz i32)
   (local $p i32) (local $mp i32) (local $ep i32) (local $cnt i32) (local $mem i32) (local $bad i32)
-  (local $co i32) (local $ok i32) (local $ins i32)
+  (local $co i32) (local $ok i32) (local $ins i32) (local $tot i32)
   (local $L f64) (local $E f64) (local $ux f64) (local $uy f64) (local $fl f64)
   (i64.store offset=680 (global.get $HEAD0)
     (i64.add (i64.load offset=680 (global.get $HEAD0)) (i64.const 1)))  ;; closes5
@@ -1567,10 +1849,11 @@
       (local.set $ep (call $m_elem (local.get $c)))
       (if (i32.eqz (i32.load offset=0 (local.get $ep)))  ;; alive
         (then
-          ;; the molecules in the cell: how many, all with dwell >= 3 and no element, their ins
+          ;; the molecules in the cell: how many, all with dwell >= 3 and no element, their ins, their sites
           (local.set $cnt (i32.const 0))
           (local.set $ok (i32.const 1))
           (local.set $ins (i32.const 0))
+          (local.set $tot (i32.const 0))
           (local.set $m (i32.const 0))
           (block $fd
             (loop $fl2
@@ -1582,7 +1865,8 @@
                   (if (i32.or (i32.lt_s (i32.load offset=20 (local.get $mp)) (i32.const 3))  ;; dwell
                         (i32.ne (i32.load offset=8 (local.get $mp)) (i32.const -1)))  ;; grp
                     (then (local.set $ok (i32.const 0))))
-                  (local.set $ins (i32.add (local.get $ins) (i32.load offset=12 (local.get $mp))))))  ;; ins
+                  (local.set $ins (i32.add (local.get $ins) (i32.load offset=12 (local.get $mp))))  ;; ins
+                  (local.set $tot (i32.add (local.get $tot) (call $m_nsites (call $m_row (local.get $m)))))))
               (local.set $m (i32.add (local.get $m) (i32.const 1)))
               (br $fl2)))
           (if (i32.and (local.get $ok) (i32.ge_s (local.get $cnt) (i32.const 2)))
@@ -1603,7 +1887,7 @@
               ;; born across the frame's face: born fine and whole, counted
               (if (i32.and (i32.load offset=688 (global.get $HEAD0))  ;; framed5
                     (i32.and (i32.gt_s (local.get $ins) (i32.const 0))
-                      (i32.lt_s (local.get $ins) (i32.mul (local.get $cnt) (i32.const 3)))))
+                      (i32.lt_s (local.get $ins) (local.get $tot))))
                 (then
                   (i32.store offset=816 (global.get $HEAD0)
                     (i32.add (i32.load offset=816 (global.get $HEAD0)) (i32.const 1)))))))))  ;; across5
@@ -1614,31 +1898,35 @@
 ;; SPEC_S5 section 3: the step
 
 ;; $m_kick_elem(m, dt): kick the coarse element whose lowest member is m as one object (SPEC_S5
-;; section 3, step 2): F = F + (f_s + 0.0) and mt_c = mt_c + MASS[k] from 0.0, members ascending,
-;; sites ascending; a = ACCEL / mt_c; dv = (F a) dt per axis; every member site v = v + dv.
-;;   m: the lowest member. dt: the step, ps. Reads F5, MOL5. Writes V5 of the members.
+;; section 3, step 2): F = F + (f_s + 0.0) and mt_c = mt_c + mass[k] from 0.0, members ascending, each
+;; member's sites ascending below its nsites, the masses its row's; a = ACCEL / mt_c; dv = (F a) dt per
+;; axis; every member site v = v + dv. F5 holds the wall's share of each member, so the wall pushes the
+;; element through this sum.
+;;   m: the lowest member. dt: the step, ps. Reads F5, MOL5, the rows. Writes V5 of the members.
 (func $m_kick_elem (param $m i32) (param $dt f64)
-  (local $n i32) (local $mm i32) (local $k i32) (local $pf i32) (local $pv i32)
+  (local $n i32) (local $mm i32) (local $k i32) (local $pf i32) (local $pv i32) (local $ns i32) (local $row i32)
   (local $fx f64) (local $fy f64) (local $fz f64) (local $mtc f64) (local $a f64)
   (local $dvx f64) (local $dvy f64) (local $dvz f64)
   (local.set $n (i32.load offset=640 (global.get $HEAD0)))  ;; n5
-  ;; one pass: member mm's three sites into F and mt_c
+  ;; one pass: member mm's sites into F and mt_c
   (local.set $mm (local.get $m))
   (block $sd
     (loop $sl
       (br_if $sd (i32.ge_u (local.get $mm) (local.get $n)))
       (if (call $m_member (local.get $m) (local.get $mm))
         (then
+          (local.set $row (call $m_row (local.get $mm)))
+          (local.set $ns (call $m_nsites (local.get $row)))
           (local.set $k (i32.const 0))
           (block $kd
             (loop $kl
-              (br_if $kd (i32.ge_u (local.get $k) (i32.const 3)))
+              (br_if $kd (i32.ge_u (local.get $k) (local.get $ns)))
               (local.set $pf (i32.add (global.get $F5)
                 (call $m_site (i32.add (i32.mul (local.get $mm) (i32.const 3)) (local.get $k)))))
               (local.set $fx (f64.add (local.get $fx) (f64.add (f64.load offset=0 (local.get $pf)) (f64.const 0.0))))
               (local.set $fy (f64.add (local.get $fy) (f64.add (f64.load offset=8 (local.get $pf)) (f64.const 0.0))))
               (local.set $fz (f64.add (local.get $fz) (f64.add (f64.load offset=16 (local.get $pf)) (f64.const 0.0))))
-              (local.set $mtc (f64.add (local.get $mtc) (call $m_mass (local.get $k))))
+              (local.set $mtc (f64.add (local.get $mtc) (call $m_mass (local.get $row) (local.get $k))))
               (local.set $k (i32.add (local.get $k) (i32.const 1)))
               (br $kl)))))
       (local.set $mm (i32.add (local.get $mm) (i32.const 1)))
@@ -1647,17 +1935,18 @@
   (local.set $dvx (f64.mul (f64.mul (local.get $fx) (local.get $a)) (local.get $dt)))
   (local.set $dvy (f64.mul (f64.mul (local.get $fy) (local.get $a)) (local.get $dt)))
   (local.set $dvz (f64.mul (f64.mul (local.get $fz) (local.get $a)) (local.get $dt)))
-  ;; one pass: member mm's three sites take dv
+  ;; one pass: member mm's sites take dv
   (local.set $mm (local.get $m))
   (block $td
     (loop $tl
       (br_if $td (i32.ge_u (local.get $mm) (local.get $n)))
       (if (call $m_member (local.get $m) (local.get $mm))
         (then
+          (local.set $ns (call $m_nsites (call $m_row (local.get $mm))))
           (local.set $k (i32.const 0))
           (block $kd2
             (loop $kl2
-              (br_if $kd2 (i32.ge_u (local.get $k) (i32.const 3)))
+              (br_if $kd2 (i32.ge_u (local.get $k) (local.get $ns)))
               (local.set $pv (i32.add (global.get $V5)
                 (call $m_site (i32.add (i32.mul (local.get $mm) (i32.const 3)) (local.get $k)))))
               (f64.store offset=0 (local.get $pv) (f64.add (f64.load offset=0 (local.get $pv)) (local.get $dvx)))
@@ -1668,19 +1957,62 @@
       (local.set $mm (i32.add (local.get $mm) (i32.const 1)))
       (br $tl))))
 
+;; $m_water0() -> i32: 1 iff row 0 holds water's constants bit for bit (Amendment 13 item 3): three sites,
+;; three constraints, the masses of the oxygen and of two hydrogens, and the constraints (0, 1, OH),
+;; (0, 2, OH), (1, 2, hh) with hh = (2.0 OH) sinh, sinh from CONST5. $m_travel2 carries these constants in its
+;; own text, so only then is it row 0's law. Reads MOLTYPE5's row 0 and CONST5's sinh.
+(func $m_water0 (result i32)
+  (local $ok i32) (local $a i32) (local $b i32) (local $dist f64)
+  (local.set $ok
+    (i32.and
+      (i32.and (i32.eq (call $m_nsites (global.get $MOLTYPE5)) (i32.const 3))
+        (i32.eq (call $m_ncons (global.get $MOLTYPE5)) (i32.const 3)))
+      (i32.and
+        (i64.eq (i64.reinterpret_f64 (call $m_mass (global.get $MOLTYPE5) (i32.const 0))) (i64.reinterpret_f64 (global.get $m_MO)))
+        (i32.and
+          (i64.eq (i64.reinterpret_f64 (call $m_mass (global.get $MOLTYPE5) (i32.const 1))) (i64.reinterpret_f64 (global.get $m_MH)))
+          (i64.eq (i64.reinterpret_f64 (call $m_mass (global.get $MOLTYPE5) (i32.const 2))) (i64.reinterpret_f64 (global.get $m_MH)))))))
+  ;; constraint 0 is (0, 1, OH)
+  (call $m_bond (global.get $MOLTYPE5) (i32.const 0))
+  (local.set $dist) (local.set $b) (local.set $a)
+  (local.set $ok
+    (i32.and (local.get $ok)
+      (i32.and (i32.and (i32.eqz (local.get $a)) (i32.eq (local.get $b) (i32.const 1)))
+        (i64.eq (i64.reinterpret_f64 (local.get $dist)) (i64.reinterpret_f64 (global.get $m_OH))))))
+  ;; constraint 1 is (0, 2, OH)
+  (call $m_bond (global.get $MOLTYPE5) (i32.const 1))
+  (local.set $dist) (local.set $b) (local.set $a)
+  (local.set $ok
+    (i32.and (local.get $ok)
+      (i32.and (i32.and (i32.eqz (local.get $a)) (i32.eq (local.get $b) (i32.const 2)))
+        (i64.eq (i64.reinterpret_f64 (local.get $dist)) (i64.reinterpret_f64 (global.get $m_OH))))))
+  ;; constraint 2 is (1, 2, hh)
+  (call $m_bond (global.get $MOLTYPE5) (i32.const 2))
+  (local.set $dist) (local.set $b) (local.set $a)
+  (local.set $ok
+    (i32.and (local.get $ok)
+      (i32.and (i32.and (i32.eq (local.get $a) (i32.const 1)) (i32.eq (local.get $b) (i32.const 2)))
+        (i64.eq (i64.reinterpret_f64 (local.get $dist))
+          (i64.reinterpret_f64
+            (f64.mul (f64.mul (f64.const 2.0) (global.get $m_OH)) (f64.load offset=0 (global.get $CONST5))))))))
+  (local.get $ok))
+
 ;; $m_step(dt): one leapfrog step with SHAKE, with the frame (SPEC_S5 section 3, `$m_step`; record
 ;; `step`, tip3p.rs:397).
 ;;   dt: the step, ps.
 ;; 1. framed: the refresh; VB5 <- V5; kb5 <- ekin. 2. THE KICK: a fine site v = v + ((f a) dt),
-;; a = ACCEL / MASS[k]; a coarse element as one object. 3. THE TRAVEL: per molecule the old sites held
+;; a = ACCEL / mass[k]; a coarse element as one object. 3. THE TRAVEL: per molecule the old sites held
 ;; in locals, p = old + (v dt) in R5, SHAKE, v = (p - old) / dt; bsum_step. 4. steps5 + 1, the forces,
 ;; asum5, ekin5, ekmean5, etest5, elf5, bsum5, wander5. 5. the bath. 6. the momentum peak.
+;; A molecule's sites are those below its type row's nsites, its masses and constraints the row's
+;; (SPEC_S5 section 10 item 1); a site slot at or above nsites is never written.
 ;; Reads and writes the S5 state. Must not break: the order above; old positions held in locals
-;; across the SHAKE; the forces after steps5 + 1.
+;; across the SHAKE; the forces after steps5 + 1; the two-molecule travel only for two molecules of row 0
+;; while row 0 holds water's constants.
 (func $m_step (param $dt f64)
-  (local $two i32)
+  (local $two i32) (local $wat i32) (local $row i32) (local $ty i32) (local $last i32)
   (local $n i32) (local $m i32) (local $k i32) (local $s i32) (local $p i32) (local $pv i32) (local $pf i32)
-  (local $ns i32)
+  (local $ns i32) (local $w0 f64) (local $w1 f64) (local $w2 f64)
   (local $a f64) (local $bsum f64) (local $asum f64) (local $t f64) (local $lam f64)
   (local $qx f64) (local $qy f64) (local $qz f64)
   (local $q0x f64) (local $q0y f64) (local $q0z f64)
@@ -1692,20 +2024,37 @@
     (then (call $m_refresh)))
   (call $m_copy (global.get $VB5) (global.get $V5) (i32.mul (local.get $n) (i32.const 72)))
   (f64.store offset=832 (global.get $HEAD0) (call $m_ekin))  ;; kb5
-  ;; 2. THE KICK. one pass: molecule m, fine (its three sites) or the lowest member of a coarse element
+  ;; 2. THE KICK. one pass: molecule m, fine (its sites below nsites) or the lowest member of a coarse element;
+  ;; ns, w0, w1, w2 hold a fine molecule's row's count and masses while the type does not change
+  (local.set $last (i32.const -1))
   (block $kd
     (loop $kl
       (br_if $kd (i32.ge_u (local.get $m) (local.get $n)))
       (if (i32.eqz (i32.load offset=0 (call $m_mol (local.get $m))))  ;; coarse
         (then
+          (local.set $ty (i32.load (i32.add (global.get $MTYPE5) (i32.shl (local.get $m) (i32.const 2)))))  ;; MTYPE5[m]
+          (if (i32.ne (local.get $ty) (local.get $last))
+            (then
+              (local.set $last (local.get $ty))
+              (call $m_rowc (local.get $m))
+              (drop)
+              (local.set $w2)
+              (local.set $w1)
+              (local.set $w0)
+              (local.set $ns)))
           (local.set $k (i32.const 0))
+          ;; one pass: site k at 72 m + 24 k in V5 and in F5, its mass w0, w1 or w2 by k
           (block $fd
             (loop $fl
-              (br_if $fd (i32.ge_u (local.get $k) (i32.const 3)))
-              (local.set $s (call $m_site (i32.add (i32.mul (local.get $m) (i32.const 3)) (local.get $k))))
+              (br_if $fd (i32.ge_u (local.get $k) (local.get $ns)))
+              (local.set $s (i32.add (i32.mul (local.get $m) (i32.const 72)) (i32.mul (local.get $k) (i32.const 24))))
               (local.set $pv (i32.add (global.get $V5) (local.get $s)))
               (local.set $pf (i32.add (global.get $F5) (local.get $s)))
-              (local.set $a (f64.div (global.get $m_ACCEL) (call $m_mass (local.get $k))))
+              (local.set $a
+                (f64.div (global.get $m_ACCEL)
+                  (select (local.get $w0)
+                    (select (local.get $w1) (local.get $w2) (i32.eq (local.get $k) (i32.const 1)))
+                    (i32.eqz (local.get $k)))))
               (f64.store offset=0 (local.get $pv)
                 (f64.add (f64.load offset=0 (local.get $pv))
                   (f64.mul (f64.mul (f64.load offset=0 (local.get $pf)) (local.get $a)) (local.get $dt))))
@@ -1724,70 +2073,47 @@
       (br $kl)))
   ;; 3. THE TRAVEL. one pass: molecule m's old sites held in locals q0x to q2z; p = old + (v dt) per
   ;; site and axis, written into R5; SHAKE against the old; v = (p - old) / dt; bsum_step gains
-  ;; MASS[k] ((|p_x| + |p_y|) + |p_z|) per site
+  ;; mass[k] ((|p_x| + |p_y|) + |p_z|) per site
+  ;; wat: row 0 holds water's constants bit for bit, tested once a step (Amendment 13 item 3)
+  (local.set $wat (call $m_water0))
   (local.set $m (i32.const 0))
   (block $dd
     (loop $dl
       (br_if $dd (i32.ge_u (local.get $m) (local.get $n)))
       (local.set $p (i32.add (global.get $R5) (call $m_site (i32.mul (local.get $m) (i32.const 3)))))
       (local.set $pv (i32.add (global.get $V5) (call $m_site (i32.mul (local.get $m) (i32.const 3)))))
-      ;; a pair m, m + 1 travels in lockstep (Amendment 9 item 1); a last odd molecule travels alone
-      (local.set $two (i32.lt_u (i32.add (local.get $m) (i32.const 1)) (local.get $n)))
-      (if (local.get $two)
-        (then (call $m_travel2 (local.get $p) (local.get $pv) (local.get $dt)))
-        (else
-          (local.set $q0x (f64.load offset=0 (local.get $p)))
-          (local.set $q0y (f64.load offset=8 (local.get $p)))
-          (local.set $q0z (f64.load offset=16 (local.get $p)))
-          (local.set $q1x (f64.load offset=24 (local.get $p)))
-          (local.set $q1y (f64.load offset=32 (local.get $p)))
-          (local.set $q1z (f64.load offset=40 (local.get $p)))
-          (local.set $q2x (f64.load offset=48 (local.get $p)))
-          (local.set $q2y (f64.load offset=56 (local.get $p)))
-          (local.set $q2z (f64.load offset=64 (local.get $p)))
-          (f64.store offset=0 (local.get $p) (f64.add (local.get $q0x) (f64.mul (f64.load offset=0 (local.get $pv)) (local.get $dt))))
-          (f64.store offset=8 (local.get $p) (f64.add (local.get $q0y) (f64.mul (f64.load offset=8 (local.get $pv)) (local.get $dt))))
-          (f64.store offset=16 (local.get $p) (f64.add (local.get $q0z) (f64.mul (f64.load offset=16 (local.get $pv)) (local.get $dt))))
-          (f64.store offset=24 (local.get $p) (f64.add (local.get $q1x) (f64.mul (f64.load offset=24 (local.get $pv)) (local.get $dt))))
-          (f64.store offset=32 (local.get $p) (f64.add (local.get $q1y) (f64.mul (f64.load offset=32 (local.get $pv)) (local.get $dt))))
-          (f64.store offset=40 (local.get $p) (f64.add (local.get $q1z) (f64.mul (f64.load offset=40 (local.get $pv)) (local.get $dt))))
-          (f64.store offset=48 (local.get $p) (f64.add (local.get $q2x) (f64.mul (f64.load offset=48 (local.get $pv)) (local.get $dt))))
-          (f64.store offset=56 (local.get $p) (f64.add (local.get $q2y) (f64.mul (f64.load offset=56 (local.get $pv)) (local.get $dt))))
-          (f64.store offset=64 (local.get $p) (f64.add (local.get $q2z) (f64.mul (f64.load offset=64 (local.get $pv)) (local.get $dt))))
-          (call $m_shake (local.get $p)
-            (local.get $q0x) (local.get $q0y) (local.get $q0z)
-            (local.get $q1x) (local.get $q1y) (local.get $q1z)
-            (local.get $q2x) (local.get $q2y) (local.get $q2z))
-          (f64.store offset=0 (local.get $pv) (f64.div (f64.sub (f64.load offset=0 (local.get $p)) (local.get $q0x)) (local.get $dt)))
-          (f64.store offset=8 (local.get $pv) (f64.div (f64.sub (f64.load offset=8 (local.get $p)) (local.get $q0y)) (local.get $dt)))
-          (f64.store offset=16 (local.get $pv) (f64.div (f64.sub (f64.load offset=16 (local.get $p)) (local.get $q0z)) (local.get $dt)))
-          (f64.store offset=24 (local.get $pv) (f64.div (f64.sub (f64.load offset=24 (local.get $p)) (local.get $q1x)) (local.get $dt)))
-          (f64.store offset=32 (local.get $pv) (f64.div (f64.sub (f64.load offset=32 (local.get $p)) (local.get $q1y)) (local.get $dt)))
-          (f64.store offset=40 (local.get $pv) (f64.div (f64.sub (f64.load offset=40 (local.get $p)) (local.get $q1z)) (local.get $dt)))
-          (f64.store offset=48 (local.get $pv) (f64.div (f64.sub (f64.load offset=48 (local.get $p)) (local.get $q2x)) (local.get $dt)))
-          (f64.store offset=56 (local.get $pv) (f64.div (f64.sub (f64.load offset=56 (local.get $p)) (local.get $q2y)) (local.get $dt)))
-          (f64.store offset=64 (local.get $pv) (f64.div (f64.sub (f64.load offset=64 (local.get $p)) (local.get $q2z)) (local.get $dt)))))
-      (local.set $bsum
-        (f64.add (local.get $bsum)
-          (f64.mul (global.get $m_MO)
-            (f64.add
-              (f64.add (f64.abs (f64.load offset=0 (local.get $p))) (f64.abs (f64.load offset=8 (local.get $p))))
-              (f64.abs (f64.load offset=16 (local.get $p)))))))
-      (local.set $bsum
-        (f64.add (local.get $bsum)
-          (f64.mul (global.get $m_MH)
-            (f64.add
-              (f64.add (f64.abs (f64.load offset=24 (local.get $p))) (f64.abs (f64.load offset=32 (local.get $p))))
-              (f64.abs (f64.load offset=40 (local.get $p)))))))
-      (local.set $bsum
-        (f64.add (local.get $bsum)
-          (f64.mul (global.get $m_MH)
-            (f64.add
-              (f64.add (f64.abs (f64.load offset=48 (local.get $p))) (f64.abs (f64.load offset=56 (local.get $p))))
-              (f64.abs (f64.load offset=64 (local.get $p)))))))
-      ;; the pair's second molecule, in order
+      ;; THE LANES. A pair m, m + 1 travels in lockstep (Amendment 9 item 1) when both are of type 0 and row 0
+      ;; is water's; every other molecule, a last odd one too, travels alone by its row
+      (local.set $two (i32.const 0))
+      (if (i32.and (local.get $wat) (i32.lt_u (i32.add (local.get $m) (i32.const 1)) (local.get $n)))
+        (then
+          (local.set $two
+            (i32.eqz
+              (i32.or
+                (i32.load offset=0 (i32.add (global.get $MTYPE5) (i32.shl (local.get $m) (i32.const 2))))  ;; MTYPE5[m]
+                (i32.load offset=4 (i32.add (global.get $MTYPE5) (i32.shl (local.get $m) (i32.const 2)))))))))  ;; MTYPE5[m + 1]
       (if (local.get $two)
         (then
+          (call $m_travel2 (local.get $p) (local.get $pv) (local.get $dt))
+          ;; bsum_step of m, then of m + 1, with water's masses, which are row 0's bit for bit
+          (local.set $bsum
+            (f64.add (local.get $bsum)
+              (f64.mul (global.get $m_MO)
+                (f64.add
+                  (f64.add (f64.abs (f64.load offset=0 (local.get $p))) (f64.abs (f64.load offset=8 (local.get $p))))
+                  (f64.abs (f64.load offset=16 (local.get $p)))))))
+          (local.set $bsum
+            (f64.add (local.get $bsum)
+              (f64.mul (global.get $m_MH)
+                (f64.add
+                  (f64.add (f64.abs (f64.load offset=24 (local.get $p))) (f64.abs (f64.load offset=32 (local.get $p))))
+                  (f64.abs (f64.load offset=40 (local.get $p)))))))
+          (local.set $bsum
+            (f64.add (local.get $bsum)
+              (f64.mul (global.get $m_MH)
+                (f64.add
+                  (f64.add (f64.abs (f64.load offset=48 (local.get $p))) (f64.abs (f64.load offset=56 (local.get $p))))
+                  (f64.abs (f64.load offset=64 (local.get $p)))))))
           (local.set $p (i32.add (local.get $p) (i32.const 72)))
           (local.set $bsum
             (f64.add (local.get $bsum)
@@ -1807,7 +2133,73 @@
                 (f64.add
                   (f64.add (f64.abs (f64.load offset=48 (local.get $p))) (f64.abs (f64.load offset=56 (local.get $p))))
                   (f64.abs (f64.load offset=64 (local.get $p)))))))
-          (local.set $m (i32.add (local.get $m) (i32.const 1)))))
+          (local.set $m (i32.add (local.get $m) (i32.const 1))))
+        (else
+          ;; one molecule by its row: the three slots' old values held; the first site moves, the second and
+          ;; the third when the type has them
+          (local.set $row (call $m_row (local.get $m)))
+          (local.set $ns (call $m_nsites (local.get $row)))
+          (local.set $q0x (f64.load offset=0 (local.get $p)))
+          (local.set $q0y (f64.load offset=8 (local.get $p)))
+          (local.set $q0z (f64.load offset=16 (local.get $p)))
+          (local.set $q1x (f64.load offset=24 (local.get $p)))
+          (local.set $q1y (f64.load offset=32 (local.get $p)))
+          (local.set $q1z (f64.load offset=40 (local.get $p)))
+          (local.set $q2x (f64.load offset=48 (local.get $p)))
+          (local.set $q2y (f64.load offset=56 (local.get $p)))
+          (local.set $q2z (f64.load offset=64 (local.get $p)))
+          (f64.store offset=0 (local.get $p) (f64.add (local.get $q0x) (f64.mul (f64.load offset=0 (local.get $pv)) (local.get $dt))))
+          (f64.store offset=8 (local.get $p) (f64.add (local.get $q0y) (f64.mul (f64.load offset=8 (local.get $pv)) (local.get $dt))))
+          (f64.store offset=16 (local.get $p) (f64.add (local.get $q0z) (f64.mul (f64.load offset=16 (local.get $pv)) (local.get $dt))))
+          (if (i32.gt_u (local.get $ns) (i32.const 1))
+            (then
+              (f64.store offset=24 (local.get $p) (f64.add (local.get $q1x) (f64.mul (f64.load offset=24 (local.get $pv)) (local.get $dt))))
+              (f64.store offset=32 (local.get $p) (f64.add (local.get $q1y) (f64.mul (f64.load offset=32 (local.get $pv)) (local.get $dt))))
+              (f64.store offset=40 (local.get $p) (f64.add (local.get $q1z) (f64.mul (f64.load offset=40 (local.get $pv)) (local.get $dt))))))
+          (if (i32.gt_u (local.get $ns) (i32.const 2))
+            (then
+              (f64.store offset=48 (local.get $p) (f64.add (local.get $q2x) (f64.mul (f64.load offset=48 (local.get $pv)) (local.get $dt))))
+              (f64.store offset=56 (local.get $p) (f64.add (local.get $q2y) (f64.mul (f64.load offset=56 (local.get $pv)) (local.get $dt))))
+              (f64.store offset=64 (local.get $p) (f64.add (local.get $q2z) (f64.mul (f64.load offset=64 (local.get $pv)) (local.get $dt))))))
+          (call $m_shake (local.get $row) (local.get $p)
+            (local.get $q0x) (local.get $q0y) (local.get $q0z)
+            (local.get $q1x) (local.get $q1y) (local.get $q1z)
+            (local.get $q2x) (local.get $q2y) (local.get $q2z))
+          (f64.store offset=0 (local.get $pv) (f64.div (f64.sub (f64.load offset=0 (local.get $p)) (local.get $q0x)) (local.get $dt)))
+          (f64.store offset=8 (local.get $pv) (f64.div (f64.sub (f64.load offset=8 (local.get $p)) (local.get $q0y)) (local.get $dt)))
+          (f64.store offset=16 (local.get $pv) (f64.div (f64.sub (f64.load offset=16 (local.get $p)) (local.get $q0z)) (local.get $dt)))
+          (if (i32.gt_u (local.get $ns) (i32.const 1))
+            (then
+              (f64.store offset=24 (local.get $pv) (f64.div (f64.sub (f64.load offset=24 (local.get $p)) (local.get $q1x)) (local.get $dt)))
+              (f64.store offset=32 (local.get $pv) (f64.div (f64.sub (f64.load offset=32 (local.get $p)) (local.get $q1y)) (local.get $dt)))
+              (f64.store offset=40 (local.get $pv) (f64.div (f64.sub (f64.load offset=40 (local.get $p)) (local.get $q1z)) (local.get $dt)))))
+          (if (i32.gt_u (local.get $ns) (i32.const 2))
+            (then
+              (f64.store offset=48 (local.get $pv) (f64.div (f64.sub (f64.load offset=48 (local.get $p)) (local.get $q2x)) (local.get $dt)))
+              (f64.store offset=56 (local.get $pv) (f64.div (f64.sub (f64.load offset=56 (local.get $p)) (local.get $q2y)) (local.get $dt)))
+              (f64.store offset=64 (local.get $pv) (f64.div (f64.sub (f64.load offset=64 (local.get $p)) (local.get $q2z)) (local.get $dt)))))
+          (local.set $bsum
+            (f64.add (local.get $bsum)
+              (f64.mul (call $m_mass (local.get $row) (i32.const 0))
+                (f64.add
+                  (f64.add (f64.abs (f64.load offset=0 (local.get $p))) (f64.abs (f64.load offset=8 (local.get $p))))
+                  (f64.abs (f64.load offset=16 (local.get $p)))))))
+          (if (i32.gt_u (local.get $ns) (i32.const 1))
+            (then
+              (local.set $bsum
+                (f64.add (local.get $bsum)
+                  (f64.mul (call $m_mass (local.get $row) (i32.const 1))
+                    (f64.add
+                      (f64.add (f64.abs (f64.load offset=24 (local.get $p))) (f64.abs (f64.load offset=32 (local.get $p))))
+                      (f64.abs (f64.load offset=40 (local.get $p)))))))))
+          (if (i32.gt_u (local.get $ns) (i32.const 2))
+            (then
+              (local.set $bsum
+                (f64.add (local.get $bsum)
+                  (f64.mul (call $m_mass (local.get $row) (i32.const 2))
+                    (f64.add
+                      (f64.add (f64.abs (f64.load offset=48 (local.get $p))) (f64.abs (f64.load offset=56 (local.get $p))))
+                      (f64.abs (f64.load offset=64 (local.get $p)))))))))))
       (local.set $m (i32.add (local.get $m) (i32.const 1)))
       (br $dl)))
   ;; 4. steps5 + 1, then the forces (their ledger row carries the new steps5)
@@ -1845,16 +2237,30 @@
                 (f64.div (local.get $dt) (f64.load offset=744 (global.get $HEAD0)))  ;; bath_tau
                 (f64.sub (f64.div (f64.load offset=736 (global.get $HEAD0)) (local.get $t)) (f64.const 1.0))))  ;; bath_t0
             (f64.const 0.0))))
-      (local.set $ns (i32.mul (local.get $n) (i32.const 3)))
-      (local.set $s (i32.const 0))
+      (local.set $m (i32.const 0))
+      (local.set $last (i32.const -1))
+      ;; one pass: molecule m's sites below its nsites, the count read when the type changes
       (block $bd
         (loop $bl
-          (br_if $bd (i32.ge_u (local.get $s) (local.get $ns)))
-          (local.set $pv (i32.add (global.get $V5) (call $m_site (local.get $s))))
-          (f64.store offset=0 (local.get $pv) (f64.mul (f64.load offset=0 (local.get $pv)) (local.get $lam)))
-          (f64.store offset=8 (local.get $pv) (f64.mul (f64.load offset=8 (local.get $pv)) (local.get $lam)))
-          (f64.store offset=16 (local.get $pv) (f64.mul (f64.load offset=16 (local.get $pv)) (local.get $lam)))
-          (local.set $s (i32.add (local.get $s) (i32.const 1)))
+          (br_if $bd (i32.ge_u (local.get $m) (local.get $n)))
+          (local.set $ty (i32.load (i32.add (global.get $MTYPE5) (i32.shl (local.get $m) (i32.const 2)))))  ;; MTYPE5[m]
+          (if (i32.ne (local.get $ty) (local.get $last))
+            (then
+              (local.set $last (local.get $ty))
+              (local.set $ns (call $m_nsites (call $m_row (local.get $m))))))
+          (local.set $k (i32.const 0))
+          ;; one pass: site k at V5 + 72 m + 24 k
+          (block $vd
+            (loop $vl
+              (br_if $vd (i32.ge_u (local.get $k) (local.get $ns)))
+              (local.set $pv
+                (i32.add (i32.add (global.get $V5) (i32.mul (local.get $m) (i32.const 72))) (i32.mul (local.get $k) (i32.const 24))))
+              (f64.store offset=0 (local.get $pv) (f64.mul (f64.load offset=0 (local.get $pv)) (local.get $lam)))
+              (f64.store offset=8 (local.get $pv) (f64.mul (f64.load offset=8 (local.get $pv)) (local.get $lam)))
+              (f64.store offset=16 (local.get $pv) (f64.mul (f64.load offset=16 (local.get $pv)) (local.get $lam)))
+              (local.set $k (i32.add (local.get $k) (i32.const 1)))
+              (br $vl)))
+          (local.set $m (i32.add (local.get $m) (i32.const 1)))
           (br $bl)))
       (f64.store offset=760 (global.get $HEAD0) (call $m_ekin))))  ;; ekin5
   ;; 6. the momentum: q = P - p0; mom_peak5 = max(mom_peak5, sqrt((qx qx + qy qy) + qz qz))
@@ -1910,35 +2316,90 @@
   (i32.store offset=824 (global.get $HEAD0)
     (i32.add (i32.load offset=824 (global.get $HEAD0)) (i32.const 1))))  ;; mark_count5
 
+;; $m_centre(m) -> f64, f64, f64, f64, i32, i32: the composite whose lowest member is m, about its first
+;; member's first site ref (SPEC_S5 section 7): d = r_s - ref per site with x and y reduced;
+;; sx = sx + (mass[k] d) and mt_c = mt_c + mass[k] from 0.0, member then site ascending below each member's
+;; nsites, the masses its row's; cm = sx / mt_c per axis. The marks and the allocator stand on this one text.
+;;   m: the lowest member.
+;; Results in order: cm_x, cm_y, cm_z; mt_c; g, the members; the composite's sites, the members' nsites
+;; summed. Reads n5, side5, R5, MOL5, the rows.
+(func $m_centre (param $m i32) (result f64 f64 f64 f64 i32 i32)
+  (local $n i32) (local $mm i32) (local $k i32) (local $p i32) (local $g i32) (local $ns i32) (local $row i32)
+  (local $sites i32)
+  (local $mk f64) (local $refx f64) (local $refy f64) (local $refz f64)
+  (local $dx f64) (local $dy f64) (local $dz f64) (local $sx f64) (local $sy f64) (local $sz f64) (local $mtc f64)
+  (local.set $n (i32.load offset=640 (global.get $HEAD0)))  ;; n5
+  (local.set $p (i32.add (global.get $R5) (call $m_site (i32.mul (local.get $m) (i32.const 3)))))
+  (local.set $refx (f64.load offset=0 (local.get $p)))
+  (local.set $refy (f64.load offset=8 (local.get $p)))
+  (local.set $refz (f64.load offset=16 (local.get $p)))
+  ;; one pass: member mm's sites into sx and mt_c
+  (local.set $mm (local.get $m))
+  (block $sd
+    (loop $sl
+      (br_if $sd (i32.ge_u (local.get $mm) (local.get $n)))
+      (if (call $m_member (local.get $m) (local.get $mm))
+        (then
+          (local.set $g (i32.add (local.get $g) (i32.const 1)))
+          (local.set $row (call $m_row (local.get $mm)))
+          (local.set $ns (call $m_nsites (local.get $row)))
+          (local.set $sites (i32.add (local.get $sites) (local.get $ns)))
+          (local.set $k (i32.const 0))
+          (block $kd
+            (loop $kl
+              (br_if $kd (i32.ge_u (local.get $k) (local.get $ns)))
+              (local.set $p (i32.add (global.get $R5)
+                (call $m_site (i32.add (i32.mul (local.get $mm) (i32.const 3)) (local.get $k)))))
+              (local.set $mk (call $m_mass (local.get $row) (local.get $k)))
+              (local.set $dx (call $m_image (f64.sub (f64.load offset=0 (local.get $p)) (local.get $refx))))
+              (local.set $dy (call $m_image (f64.sub (f64.load offset=8 (local.get $p)) (local.get $refy))))
+              (local.set $dz (f64.sub (f64.load offset=16 (local.get $p)) (local.get $refz)))
+              (local.set $sx (f64.add (local.get $sx) (f64.mul (local.get $mk) (local.get $dx))))
+              (local.set $sy (f64.add (local.get $sy) (f64.mul (local.get $mk) (local.get $dy))))
+              (local.set $sz (f64.add (local.get $sz) (f64.mul (local.get $mk) (local.get $dz))))
+              (local.set $mtc (f64.add (local.get $mtc) (local.get $mk)))
+              (local.set $k (i32.add (local.get $k) (i32.const 1)))
+              (br $kl)))))
+      (local.set $mm (i32.add (local.get $mm) (i32.const 1)))
+      (br $sl)))
+  (f64.div (local.get $sx) (local.get $mtc))
+  (f64.div (local.get $sy) (local.get $mtc))
+  (f64.div (local.get $sz) (local.get $mtc))
+  (local.get $mtc)
+  (local.get $g)
+  (local.get $sites))
+
 ;; $m_marks: rewrite the marks (SPEC_S5 section 7; referee `Mirror`). First every FINE molecule m
-;; ascending, its sites k ascending: the site at its place with x and y reduced into the box, radius
-;; 0.5 (O) or the f32 nearest 0.3 (H), aux its velocity, the drawing's colours, tag 0, flags 4. Then
-;; ONE mark per composite by its lowest member m ascending: the members' centre of mass about the
-;; first member's oxygen, d per site with x and y reduced, sx = sx + (MASS[k] d), mt_c = mt_c + MASS[k]
-;; from 0.0; cm = sx / mt_c; com = ref + cm; rg = sqrt(rg2 / mt_c) with rg2 = rg2 + (MASS[k] ((dd_x dd_x
-;; + dd_y dd_y) + dd_z dd_z)), dd = d - cm; radius rg, aux (g, 0, 0), white, tag 1 + m, flags 1 |
-;; coarse << 1 | 4. At most 432 + 144 = 576 records.
-;; Reads n5, side5, R5, V5, MOL5. Writes MARKS5, mark_count5.
+;; ascending, its sites k ascending below its nsites: the site at its place with x and y reduced into the
+;; box, radius 0.5 (the first site) or the f32 nearest 0.3 (another), aux its velocity, the drawing's
+;; colours, tag 0, flags 4. Then ONE mark per composite by its lowest member m ascending: the members'
+;; centre of mass cm about the first member's first site ref and their mass mt_c ($m_centre);
+;; com = ref + cm; rg = sqrt(rg2 / mt_c) with rg2 = rg2 + (mass[k] ((dd_x dd_x + dd_y dd_y) + dd_z dd_z)),
+;; dd = d - cm, d the site less ref with x and y reduced; radius rg, aux (g, 0, 0), white, tag 1 + m,
+;; flags 1 | coarse << 1 | 4. At most 432 + 144 = 576 records.
+;; Reads n5, side5, R5, V5, MOL5, the rows. Writes MARKS5, mark_count5.
 ;; Must not break: the reduction rounds half away from zero; fine sites first, then composites.
 (func $m_marks
   (local $n i32) (local $m i32) (local $mm i32) (local $k i32) (local $p i32) (local $pv i32) (local $g i32)
+  (local $ns i32) (local $row i32)
   (local $L f64) (local $mk f64) (local $refx f64) (local $refy f64) (local $refz f64)
-  (local $dx f64) (local $dy f64) (local $dz f64) (local $sx f64) (local $sy f64) (local $sz f64)
+  (local $dx f64) (local $dy f64) (local $dz f64)
   (local $mtc f64) (local $cx f64) (local $cy f64) (local $cz f64) (local $rg2 f64)
   (local $ddx f64) (local $ddy f64) (local $ddz f64) (local $comx f64) (local $comy f64) (local $comz f64)
   (i32.store offset=824 (global.get $HEAD0) (i32.const 0))  ;; mark_count5
   (local.set $n (i32.load offset=640 (global.get $HEAD0)))  ;; n5
   (local.set $L (f64.load offset=648 (global.get $HEAD0)))  ;; side5
-  ;; one pass: fine molecule m's three sites
+  ;; one pass: fine molecule m's sites below its nsites
   (block $fd
     (loop $fl
       (br_if $fd (i32.ge_u (local.get $m) (local.get $n)))
       (if (i32.eqz (i32.load offset=0 (call $m_mol (local.get $m))))  ;; coarse
         (then
+          (local.set $ns (call $m_nsites (call $m_row (local.get $m))))
           (local.set $k (i32.const 0))
           (block $kd
             (loop $kl
-              (br_if $kd (i32.ge_u (local.get $k) (i32.const 3)))
+              (br_if $kd (i32.ge_u (local.get $k) (local.get $ns)))
               (local.set $p (i32.add (global.get $R5)
                 (call $m_site (i32.add (i32.mul (local.get $m) (i32.const 3)) (local.get $k)))))
               (local.set $pv (i32.add (global.get $V5)
@@ -1975,41 +2436,10 @@
           (local.set $refx (f64.load offset=0 (local.get $p)))
           (local.set $refy (f64.load offset=8 (local.get $p)))
           (local.set $refz (f64.load offset=16 (local.get $p)))
-          (local.set $sx (f64.const 0.0))
-          (local.set $sy (f64.const 0.0))
-          (local.set $sz (f64.const 0.0))
-          (local.set $mtc (f64.const 0.0))
-          (local.set $g (i32.const 0))
-          ;; the first sweep over the members' sites: sx and mt_c
-          (local.set $mm (local.get $m))
-          (block $sd
-            (loop $sl
-              (br_if $sd (i32.ge_u (local.get $mm) (local.get $n)))
-              (if (call $m_member (local.get $m) (local.get $mm))
-                (then
-                  (local.set $g (i32.add (local.get $g) (i32.const 1)))
-                  (local.set $k (i32.const 0))
-                  (block $kd2
-                    (loop $kl2
-                      (br_if $kd2 (i32.ge_u (local.get $k) (i32.const 3)))
-                      (local.set $p (i32.add (global.get $R5)
-                        (call $m_site (i32.add (i32.mul (local.get $mm) (i32.const 3)) (local.get $k)))))
-                      (local.set $mk (call $m_mass (local.get $k)))
-                      (local.set $dx (call $m_image (f64.sub (f64.load offset=0 (local.get $p)) (local.get $refx))))
-                      (local.set $dy (call $m_image (f64.sub (f64.load offset=8 (local.get $p)) (local.get $refy))))
-                      (local.set $dz (f64.sub (f64.load offset=16 (local.get $p)) (local.get $refz)))
-                      (local.set $sx (f64.add (local.get $sx) (f64.mul (local.get $mk) (local.get $dx))))
-                      (local.set $sy (f64.add (local.get $sy) (f64.mul (local.get $mk) (local.get $dy))))
-                      (local.set $sz (f64.add (local.get $sz) (f64.mul (local.get $mk) (local.get $dz))))
-                      (local.set $mtc (f64.add (local.get $mtc) (local.get $mk)))
-                      (local.set $k (i32.add (local.get $k) (i32.const 1)))
-                      (br $kl2)))))
-              (local.set $mm (i32.add (local.get $mm) (i32.const 1)))
-              (br $sl)))
-          (local.set $cx (f64.div (local.get $sx) (local.get $mtc)))
-          (local.set $cy (f64.div (local.get $sy) (local.get $mtc)))
-          (local.set $cz (f64.div (local.get $sz) (local.get $mtc)))
-          ;; the second sweep: rg2 about cm, d formed as in the first
+          ;; cm, mt_c and the members g from the first sweep, $m_centre; its count of sites is not used here
+          (call $m_centre (local.get $m))
+          (drop) (local.set $g) (local.set $mtc) (local.set $cz) (local.set $cy) (local.set $cx)
+          ;; the second sweep: rg2 about cm, d formed as in $m_centre's
           (local.set $rg2 (f64.const 0.0))
           (local.set $mm (local.get $m))
           (block $rd
@@ -2017,13 +2447,15 @@
               (br_if $rd (i32.ge_u (local.get $mm) (local.get $n)))
               (if (call $m_member (local.get $m) (local.get $mm))
                 (then
+                  (local.set $row (call $m_row (local.get $mm)))
+                  (local.set $ns (call $m_nsites (local.get $row)))
                   (local.set $k (i32.const 0))
                   (block $kd3
                     (loop $kl3
-                      (br_if $kd3 (i32.ge_u (local.get $k) (i32.const 3)))
+                      (br_if $kd3 (i32.ge_u (local.get $k) (local.get $ns)))
                       (local.set $p (i32.add (global.get $R5)
                         (call $m_site (i32.add (i32.mul (local.get $mm) (i32.const 3)) (local.get $k)))))
-                      (local.set $mk (call $m_mass (local.get $k)))
+                      (local.set $mk (call $m_mass (local.get $row) (local.get $k)))
                       (local.set $dx (call $m_image (f64.sub (f64.load offset=0 (local.get $p)) (local.get $refx))))
                       (local.set $dy (call $m_image (f64.sub (f64.load offset=8 (local.get $p)) (local.get $refy))))
                       (local.set $dz (f64.sub (f64.load offset=16 (local.get $p)) (local.get $refz)))
@@ -2054,6 +2486,158 @@
               (i32.const 4)))))
       (local.set $m (i32.add (local.get $m) (i32.const 1)))
       (br $cl))))
+
+;; ---------------------------------------------------------------------------------------------
+;; SPEC_S5 section 10 item 4: the allocator
+
+;; $m_before(kind, a, b) -> i32: 1 iff candidate a goes before candidate b in m_alloc's order, a not b
+;; (SPEC_S5 section 10 item 4; referee `cand_before`). Kind 0, Ring: dist ascending, then the index. Any
+;; other kind, Bits: read_a work_b against read_b work_a as i64 products, the greater first; equal
+;; products fall to Ring's order.
+;;   a, b: candidates, rows of CAND5. Reads CAND5.
+(func $m_before (param $kind i32) (param $a i32) (param $b i32) (result i32)
+  (local $pa i32) (local $pb i32) (local $l i64) (local $r i64) (local $da f64) (local $db f64)
+  (local.set $pa (i32.add (global.get $CAND5) (i32.mul (local.get $a) (i32.const 48))))
+  (local.set $pb (i32.add (global.get $CAND5) (i32.mul (local.get $b) (i32.const 48))))
+  (if (local.get $kind)
+    (then
+      ;; l = read_a work_b; r = read_b work_a
+      (local.set $l (i64.mul (i64.load offset=24 (local.get $pa)) (i64.load offset=16 (local.get $pb))))
+      (local.set $r (i64.mul (i64.load offset=24 (local.get $pb)) (i64.load offset=16 (local.get $pa))))
+      (if (i64.ne (local.get $l) (local.get $r))
+        (then (return (i64.gt_s (local.get $l) (local.get $r)))))))
+  (local.set $da (f64.load offset=8 (local.get $pa)))  ;; dist
+  (local.set $db (f64.load offset=8 (local.get $pb)))  ;; dist
+  (if (f64.ne (local.get $da) (local.get $db))
+    (then (return (f64.lt (local.get $da) (local.get $db)))))
+  (i32.lt_u (local.get $a) (local.get $b)))
+
+;; m_alloc(kind, budget) -> i32 (export): choose which composites the allocator's frame holds fine, by a
+;; budget of sites (SPEC_S5 section 10 item 4, Amendment 13 item 3; referee `Mirror`; the selection is
+;; holon_draw::alloc's Ring and Bits).
+;;   kind: 0 Ring, nearest first, stopping at the first that does not fit; any other value Bits, the most
+;;   read for its work first, passing over what does not fit. budget: sites, i64.
+;; Result: the composites taken.
+;; THE CANDIDATES, one a composite by its lowest member m ascending, row nc of CAND5: first = m; g = its
+;; members; dist = the distance from the focus (fcx, fcy, fcz) of its centre of mass com = ref + cm
+;; ($m_centre, whose mt_c is not used here), x and y reduced, sqrt((dx dx + dy dy) + dz dz); work = its
+;; sites; read = 1; take = 0.
+;; THE ORDER into ORDER5: the indices 0 to nc - 1, then a selection sort, at each place the best of what
+;; is left by $m_before, each compared with the best so far. THE SPEND, in order: a candidate whose work
+;; is within what is left is taken and its work spent; Ring stops at the first that is not, Bits goes on.
+;; Then every member's afine <- its composite's take.
+;; Reads n5, side5, fcx, fcy, fcz, R5, MOL5, the rows. Writes CAND5 rows 0 to nc - 1, ORDER5's first nc
+;; entries, afine of every molecule.
+;; Must not break: the candidates by lowest member ascending; bytes 36 to 47 of a CAND5 row stay zero.
+(func $m_alloc (export "m_alloc") (param $kind i32) (param $budget i64) (result i32)
+  (local $n i32) (local $m i32) (local $mm i32) (local $nc i32) (local $g i32) (local $sites i32)
+  (local $p i32) (local $pc i32) (local $i i32) (local $j i32) (local $best i32) (local $t i32)
+  (local $taken i32) (local $take i32)
+  (local $work i64) (local $left i64)
+  (local $cx f64) (local $cy f64) (local $cz f64)
+  (local $dx f64) (local $dy f64) (local $dz f64)
+  (local.set $n (i32.load offset=640 (global.get $HEAD0)))  ;; n5
+  ;; THE CANDIDATES. one pass: the composite whose lowest member is m
+  (block $ad
+    (loop $al
+      (br_if $ad (i32.ge_u (local.get $m) (local.get $n)))
+      (if (call $m_lowest (local.get $m))
+        (then
+          (call $m_centre (local.get $m))
+          (local.set $sites) (local.set $g) (drop) (local.set $cz) (local.set $cy) (local.set $cx)
+          ;; d = com - focus with com = ref + cm, ref the first member's first site; x and y reduced
+          (local.set $p (i32.add (global.get $R5) (call $m_site (i32.mul (local.get $m) (i32.const 3)))))
+          (local.set $dx
+            (call $m_image
+              (f64.sub (f64.add (f64.load offset=0 (local.get $p)) (local.get $cx))
+                (f64.load offset=696 (global.get $HEAD0)))))  ;; fcx
+          (local.set $dy
+            (call $m_image
+              (f64.sub (f64.add (f64.load offset=8 (local.get $p)) (local.get $cy))
+                (f64.load offset=704 (global.get $HEAD0)))))  ;; fcy
+          (local.set $dz
+            (f64.sub (f64.add (f64.load offset=16 (local.get $p)) (local.get $cz))
+              (f64.load offset=712 (global.get $HEAD0))))  ;; fcz
+          (local.set $pc (i32.add (global.get $CAND5) (i32.mul (local.get $nc) (i32.const 48))))
+          (i32.store offset=0 (local.get $pc) (local.get $m))  ;; first
+          (i32.store offset=4 (local.get $pc) (local.get $g))  ;; g
+          (f64.store offset=8 (local.get $pc)
+            (f64.sqrt
+              (call $m_dot (local.get $dx) (local.get $dy) (local.get $dz)
+                (local.get $dx) (local.get $dy) (local.get $dz))))  ;; dist
+          (i64.store offset=16 (local.get $pc) (i64.extend_i32_u (local.get $sites)))  ;; work
+          (i64.store offset=24 (local.get $pc) (i64.const 1))  ;; read
+          (i32.store offset=32 (local.get $pc) (i32.const 0))  ;; take
+          (local.set $nc (i32.add (local.get $nc) (i32.const 1)))))
+      (local.set $m (i32.add (local.get $m) (i32.const 1)))
+      (br $al)))
+  ;; THE ORDER. one pass: ORDER5[i] <- i
+  (block $od
+    (loop $ol
+      (br_if $od (i32.ge_u (local.get $i) (local.get $nc)))
+      (i32.store (i32.add (global.get $ORDER5) (i32.shl (local.get $i) (i32.const 2))) (local.get $i))
+      (local.set $i (i32.add (local.get $i) (i32.const 1)))
+      (br $ol)))
+  ;; one pass: place i takes the best of places i to nc - 1
+  (local.set $i (i32.const 0))
+  (block $id
+    (loop $il
+      (br_if $id (i32.ge_u (local.get $i) (local.get $nc)))
+      (local.set $best (local.get $i))
+      (local.set $j (i32.add (local.get $i) (i32.const 1)))
+      (block $jd
+        (loop $jl
+          (br_if $jd (i32.ge_u (local.get $j) (local.get $nc)))
+          (if (call $m_before (local.get $kind)
+                (i32.load (i32.add (global.get $ORDER5) (i32.shl (local.get $j) (i32.const 2))))
+                (i32.load (i32.add (global.get $ORDER5) (i32.shl (local.get $best) (i32.const 2)))))
+            (then (local.set $best (local.get $j))))
+          (local.set $j (i32.add (local.get $j) (i32.const 1)))
+          (br $jl)))
+      (local.set $t (i32.load (i32.add (global.get $ORDER5) (i32.shl (local.get $i) (i32.const 2)))))
+      (i32.store (i32.add (global.get $ORDER5) (i32.shl (local.get $i) (i32.const 2)))
+        (i32.load (i32.add (global.get $ORDER5) (i32.shl (local.get $best) (i32.const 2)))))
+      (i32.store (i32.add (global.get $ORDER5) (i32.shl (local.get $best) (i32.const 2))) (local.get $t))
+      (local.set $i (i32.add (local.get $i) (i32.const 1)))
+      (br $il)))
+  ;; THE SPEND. one pass: the candidate at place i of the order
+  (local.set $left (local.get $budget))
+  (local.set $i (i32.const 0))
+  (block $pd
+    (loop $pl
+      (br_if $pd (i32.ge_u (local.get $i) (local.get $nc)))
+      (local.set $pc
+        (i32.add (global.get $CAND5)
+          (i32.mul (i32.load (i32.add (global.get $ORDER5) (i32.shl (local.get $i) (i32.const 2)))) (i32.const 48))))
+      (local.set $work (i64.load offset=16 (local.get $pc)))  ;; work
+      (if (i64.le_s (local.get $work) (local.get $left))
+        (then
+          (local.set $left (i64.sub (local.get $left) (local.get $work)))
+          (i32.store offset=32 (local.get $pc) (i32.const 1))  ;; take
+          (local.set $taken (i32.add (local.get $taken) (i32.const 1))))
+        (else
+          (br_if $pd (i32.eqz (local.get $kind)))))
+      (local.set $i (i32.add (local.get $i) (i32.const 1)))
+      (br $pl)))
+  ;; every member's afine <- its composite's take. one pass: candidate i and its members from its first
+  (local.set $i (i32.const 0))
+  (block $fd
+    (loop $fl
+      (br_if $fd (i32.ge_u (local.get $i) (local.get $nc)))
+      (local.set $pc (i32.add (global.get $CAND5) (i32.mul (local.get $i) (i32.const 48))))
+      (local.set $m (i32.load offset=0 (local.get $pc)))  ;; first
+      (local.set $take (i32.load offset=32 (local.get $pc)))  ;; take
+      (local.set $mm (local.get $m))
+      (block $md
+        (loop $ml
+          (br_if $md (i32.ge_u (local.get $mm) (local.get $n)))
+          (if (call $m_member (local.get $m) (local.get $mm))
+            (then (i32.store offset=24 (call $m_mol (local.get $mm)) (local.get $take))))  ;; afine
+          (local.set $mm (i32.add (local.get $mm) (i32.const 1)))
+          (br $ml)))
+      (local.set $i (i32.add (local.get $i) (i32.const 1)))
+      (br $fl)))
+  (local.get $taken))
 
 ;; ---------------------------------------------------------------------------------------------
 ;; SPEC_S5 section 3: the rigid row and the swap
@@ -2107,14 +2691,15 @@
 
 ;; $m_rigid(m) -> i32 (export "m_rigid"): molecule m's rigid row in ROW5 (SPEC_S5 section 3; record
 ;; `rigid_velocity`, tip3p.rs:198): its nine site coordinates, its centre-of-mass velocity cv and its
-;; angular velocity omega = I^-1 l about the centre of mass. c and cv from 0.0, per site k ascending,
-;; per axis: c_d = c_d + ((MASS[k] r_d) / mt), cv likewise; l and I from 0.0 per site: dd = r_k - c,
-;; u = v_k - cv, x = dd cross u; l_a = l_a + (MASS[k] x_a); I_ab = I_ab + (MASS[k] ((a = b ? dot(dd, dd)
-;; : 0.0) - (dd_a dd_b))).
+;; angular velocity omega = I^-1 l about the centre of mass. c and cv from 0.0, per site k ascending below
+;; its nsites, per axis: c_d = c_d + ((mass[k] r_d) / mass_total), cv likewise, the masses its row's; l
+;; and I from 0.0 per site: dd = r_k - c, u = v_k - cv, x = dd cross u; l_a = l_a + (mass[k] x_a);
+;; I_ab = I_ab + (mass[k] ((a = b ? dot(dd, dd) : 0.0) - (dd_a dd_b))). A type of fewer than three sites
+;; has no inverse of I: omega is +0.0 and nothing is solved (Amendment 13 item 3).
 ;;   m: the molecule. Result: the ROW5 address; 0 when m is not below n5 (nothing written).
-;; Reads n5, R5, V5. Writes ROW5, one row of 15 f64 overwritten by each call.
+;; Reads n5, R5, V5, the row. Writes ROW5, one row of 15 f64 overwritten by each call.
 (func $m_rigid (export "m_rigid") (param $m i32) (result i32)
-  (local $k i32) (local $p i32) (local $pv i32)
+  (local $k i32) (local $p i32) (local $pv i32) (local $ns i32) (local $row i32)
   (local $mt f64) (local $mk f64) (local $dd2 f64)
   (local $cx f64) (local $cy f64) (local $cz f64) (local $cvx f64) (local $cvy f64) (local $cvz f64)
   (local $dx f64) (local $dy f64) (local $dz f64) (local $ux f64) (local $uy f64) (local $uz f64)
@@ -2124,16 +2709,18 @@
   (local $i20 f64) (local $i21 f64) (local $i22 f64)
   (if (i32.ge_u (local.get $m) (i32.load offset=640 (global.get $HEAD0)))  ;; n5
     (then (return (i32.const 0))))
-  (local.set $mt (call $m_mt))
+  (local.set $row (call $m_row (local.get $m)))
+  (local.set $ns (call $m_nsites (local.get $row)))
+  (local.set $mt (call $m_mtot (local.get $row)))
   ;; one pass: site k into c and cv
   (block $cd
     (loop $cl
-      (br_if $cd (i32.ge_u (local.get $k) (i32.const 3)))
+      (br_if $cd (i32.ge_u (local.get $k) (local.get $ns)))
       (local.set $p (i32.add (global.get $R5)
         (call $m_site (i32.add (i32.mul (local.get $m) (i32.const 3)) (local.get $k)))))
       (local.set $pv (i32.add (global.get $V5)
         (call $m_site (i32.add (i32.mul (local.get $m) (i32.const 3)) (local.get $k)))))
-      (local.set $mk (call $m_mass (local.get $k)))
+      (local.set $mk (call $m_mass (local.get $row) (local.get $k)))
       (local.set $cx (f64.add (local.get $cx) (f64.div (f64.mul (local.get $mk) (f64.load offset=0 (local.get $p))) (local.get $mt))))
       (local.set $cy (f64.add (local.get $cy) (f64.div (f64.mul (local.get $mk) (f64.load offset=8 (local.get $p))) (local.get $mt))))
       (local.set $cz (f64.add (local.get $cz) (f64.div (f64.mul (local.get $mk) (f64.load offset=16 (local.get $p))) (local.get $mt))))
@@ -2142,7 +2729,20 @@
       (local.set $cvz (f64.add (local.get $cvz) (f64.div (f64.mul (local.get $mk) (f64.load offset=16 (local.get $pv))) (local.get $mt))))
       (local.set $k (i32.add (local.get $k) (i32.const 1)))
       (br $cl)))
-  ;; one pass: site k into l and I
+  ;; ROW5: the nine site coordinates (72 bytes copied bit for bit), cv @72
+  (call $m_copy (global.get $ROW5)
+    (i32.add (global.get $R5) (call $m_site (i32.mul (local.get $m) (i32.const 3)))) (i32.const 72))
+  (f64.store offset=72 (global.get $ROW5) (local.get $cvx))
+  (f64.store offset=80 (global.get $ROW5) (local.get $cvy))
+  (f64.store offset=88 (global.get $ROW5) (local.get $cvz))
+  ;; fewer than three sites: omega @96 is +0.0 on each axis
+  (if (i32.ne (local.get $ns) (i32.const 3))
+    (then
+      (f64.store offset=96 (global.get $ROW5) (f64.const 0.0))
+      (f64.store offset=104 (global.get $ROW5) (f64.const 0.0))
+      (f64.store offset=112 (global.get $ROW5) (f64.const 0.0))
+      (return (global.get $ROW5))))
+  ;; one pass: site k of the three into l and I
   (local.set $k (i32.const 0))
   (block $ld
     (loop $ll
@@ -2151,7 +2751,7 @@
         (call $m_site (i32.add (i32.mul (local.get $m) (i32.const 3)) (local.get $k)))))
       (local.set $pv (i32.add (global.get $V5)
         (call $m_site (i32.add (i32.mul (local.get $m) (i32.const 3)) (local.get $k)))))
-      (local.set $mk (call $m_mass (local.get $k)))
+      (local.set $mk (call $m_mass (local.get $row) (local.get $k)))
       (local.set $dx (f64.sub (f64.load offset=0 (local.get $p)) (local.get $cx)))
       (local.set $dy (f64.sub (f64.load offset=8 (local.get $p)) (local.get $cy)))
       (local.set $dz (f64.sub (f64.load offset=16 (local.get $p)) (local.get $cz)))
@@ -2186,12 +2786,7 @@
         (f64.mul (local.get $mk) (f64.sub (local.get $dd2) (f64.mul (local.get $dz) (local.get $dz))))))
       (local.set $k (i32.add (local.get $k) (i32.const 1)))
       (br $ll)))
-  ;; ROW5: the nine site coordinates (72 bytes copied bit for bit), cv @72, omega @96
-  (call $m_copy (global.get $ROW5)
-    (i32.add (global.get $R5) (call $m_site (i32.mul (local.get $m) (i32.const 3)))) (i32.const 72))
-  (f64.store offset=72 (global.get $ROW5) (local.get $cvx))
-  (f64.store offset=80 (global.get $ROW5) (local.get $cvy))
-  (f64.store offset=88 (global.get $ROW5) (local.get $cvz))
+  ;; omega @96
   (call $m_solve3 (i32.add (global.get $ROW5) (i32.const 96))
     (local.get $i00) (local.get $i01) (local.get $i02)
     (local.get $i10) (local.get $i11) (local.get $i12)
@@ -2265,9 +2860,10 @@
 ;; ---------------------------------------------------------------------------------------------
 ;; SPEC_S5 section 4: boot and init
 
-;; $m_zero_regions: zero every S5 region but the three tables (SPEC_S5 section 4). Byte counts: R5, V5,
-;; F5, RELV5, VB5 10368 = 432 x 24; MOL5 4608 = 144 x 32; ELEM5 1152 = 36 x 32; CAND5 6912 = 144 x 48;
-;; ORDER5 576 = 144 x 4; ROW5 120 = 15 x 8; DEG5 576 = 144 x 4; MARKS5 33280 = 640 x 52; SCR5 144.
+;; $m_zero_regions: zero every S5 region but the tables: CONST5, SCENE0, SCENE1 and the type rows MOLTYPE5
+;; (SPEC_S5 section 4, Amendment 13 item 1). Byte counts: R5, V5, F5, RELV5, VB5 10368 = 432 x 24; MOL5
+;; 4608 = 144 x 32; ELEM5 1152 = 36 x 32; CAND5 6912 = 144 x 48; ORDER5 576 = 144 x 4; ROW5 120 = 15 x 8;
+;; DEG5 576 = 144 x 4; MARKS5 33280 = 640 x 52; SCR5 144; MTYPE5 576 = 144 x 4.
 (func $m_zero_regions
   (call $m_zero (global.get $R5) (i32.const 10368))
   (call $m_zero (global.get $V5) (i32.const 10368))
@@ -2281,11 +2877,12 @@
   (call $m_zero (global.get $ROW5) (i32.const 120))
   (call $m_zero (global.get $DEG5) (i32.const 576))
   (call $m_zero (global.get $MARKS5) (i32.const 33280))
-  (call $m_zero (global.get $SCR5) (i32.const 144)))
+  (call $m_zero (global.get $SCR5) (i32.const 144))
+  (call $m_zero (global.get $MTYPE5) (i32.const 576)))
 
-;; m_boot() (export): zero the S5 header (the 288 bytes from 640) and every S5 region but CONST5,
-;; SCENE0 and SCENE1; n5 <- 0 (no scene); ledger_count <- 0 (SPEC_S5 section 4). Before any scene every
-;; f64 getter returns 0.0 and every i32 and i64 getter 0.
+;; m_boot() (export): zero the S5 header (the 288 bytes from 640) and every S5 region but the tables
+;; CONST5, SCENE0, SCENE1 and MOLTYPE5; n5 <- 0 (no scene); ledger_count <- 0 (SPEC_S5 section 4). Before
+;; any scene every f64 getter returns 0.0 and every i32 and i64 getter 0.
 (func $m_boot (export "m_boot")
   (call $m_zero (i32.add (global.get $HEAD0) (i32.const 640)) (i32.const 288))
   (call $m_zero_regions)
@@ -2311,23 +2908,25 @@
   (f64.store offset=64 (local.get $p) (f64.add (local.get $oz) (f64.mul (global.get $m_OH) (local.get $cs)))))
 
 ;; $m_set_rigid(m, cv, om): molecule m's site velocities for a rigid body (SPEC_S5 section 4; record
-;; `set_rigid_velocity`, tip3p.rs:225): c_d = c_d + ((MASS[k] r_d) / mt) from 0.0, k ascending; per
-;; site dd = r_k - c, x = (om_y dd_z - om_z dd_y, om_z dd_x - om_x dd_z, om_x dd_y - om_y dd_x),
-;; v_k = cv + x per axis.
+;; `set_rigid_velocity`, tip3p.rs:225): c_d = c_d + ((mass[k] r_d) / mass_total) from 0.0, k ascending
+;; below its nsites, the masses its row's; per site dd = r_k - c,
+;; x = (om_y dd_z - om_z dd_y, om_z dd_x - om_x dd_z, om_x dd_y - om_y dd_x), v_k = cv + x per axis.
 ;;   m: the molecule. cvx, cvy, cvz: its centre-of-mass velocity. omx, omy, omz: its angular velocity.
-;; Reads R5. Writes V5 of the molecule.
+;; Reads R5, the row. Writes V5 of the molecule's sites.
 (func $m_set_rigid (param $m i32)
   (param $cvx f64) (param $cvy f64) (param $cvz f64) (param $omx f64) (param $omy f64) (param $omz f64)
-  (local $k i32) (local $p i32) (local $pv i32) (local $mt f64) (local $mk f64)
+  (local $k i32) (local $p i32) (local $pv i32) (local $ns i32) (local $row i32) (local $mt f64) (local $mk f64)
   (local $cx f64) (local $cy f64) (local $cz f64) (local $dx f64) (local $dy f64) (local $dz f64)
-  (local.set $mt (call $m_mt))
+  (local.set $row (call $m_row (local.get $m)))
+  (local.set $ns (call $m_nsites (local.get $row)))
+  (local.set $mt (call $m_mtot (local.get $row)))
   ;; one pass: site k into c
   (block $cd
     (loop $cl
-      (br_if $cd (i32.ge_u (local.get $k) (i32.const 3)))
+      (br_if $cd (i32.ge_u (local.get $k) (local.get $ns)))
       (local.set $p (i32.add (global.get $R5)
         (call $m_site (i32.add (i32.mul (local.get $m) (i32.const 3)) (local.get $k)))))
-      (local.set $mk (call $m_mass (local.get $k)))
+      (local.set $mk (call $m_mass (local.get $row) (local.get $k)))
       (local.set $cx (f64.add (local.get $cx) (f64.div (f64.mul (local.get $mk) (f64.load offset=0 (local.get $p))) (local.get $mt))))
       (local.set $cy (f64.add (local.get $cy) (f64.div (f64.mul (local.get $mk) (f64.load offset=8 (local.get $p))) (local.get $mt))))
       (local.set $cz (f64.add (local.get $cz) (f64.div (f64.mul (local.get $mk) (f64.load offset=16 (local.get $p))) (local.get $mt))))
@@ -2337,7 +2936,7 @@
   (local.set $k (i32.const 0))
   (block $vd
     (loop $vl
-      (br_if $vd (i32.ge_u (local.get $k) (i32.const 3)))
+      (br_if $vd (i32.ge_u (local.get $k) (local.get $ns)))
       (local.set $p (i32.add (global.get $R5)
         (call $m_site (i32.add (i32.mul (local.get $m) (i32.const 3)) (local.get $k)))))
       (local.set $pv (i32.add (global.get $V5)
@@ -2357,37 +2956,17 @@
       (local.set $k (i32.add (local.get $k) (i32.const 1)))
       (br $vl))))
 
-;; m_init(scene, fnv) -> i32 (export): start a scene (SPEC_S5 section 4; record `from_sites`,
-;; `from_text`, tip3p.rs:114 and :176; referee `Mirror`).
-;;   scene: 0 the seeded lattice start (SCENE0), 1 the shipped slab (SCENE1), 2 the fence, 3 the walls.
-;;   fnv: the scene segment's FNV-1a 64 for scenes 0 and 1; 0 for scenes 2 and 3.
-;; Result: 1, or 0 when refused: scene not 0 to 3 (unsigned, so negatives too); scene < 2 and the
-;; digest of the segment's 17,312 bytes not fnv; scene >= 2 and fnv not 0; TERM5 without exactly one
-;; row of each kind 1 to 4; the COULOMB_SF p1 and the LJ_SF p2 differing. A refusal adds one to
-;; init_refusals5 and changes nothing else.
-;; Else: zero the S5 header but init_refusals5 and every S5 region but the tables; ledger_count 0;
-;; scene5; side5, floor5, ceil5, n5 from the scene (scenes 2 and 3: SCENE1's header values, n = 2);
-;; the sites; each molecule SHAKEn from its own sites; $m_forces (unframed); each molecule's rigid
-;; velocity (cv, om from the row; 0.0 for scenes 2 and 3); the bath on with the BATH row's T0, tau;
-;; ekin5, kb5, elf5, l0_5, p0; every molecule's cell and grp -1.
-;; Must not break: the refusals checked before anything is written; the order above.
-(func $m_init (export "m_init") (param $scene i32) (param $fnv i64) (result i32)
-  (local $bad i32) (local $seg i32) (local $hdr i32) (local $kind i32) (local $n i32) (local $m i32)
-  (local $p i32) (local $row i32) (local $ir i32) (local $brow i32) (local $mp i32)
-  (local $cvx f64) (local $cvy f64) (local $cvz f64) (local $omx f64) (local $omy f64) (local $omz f64)
-  ;; the refusals, all checked before anything is written
-  (local.set $bad (i32.gt_u (local.get $scene) (i32.const 3)))
-  (local.set $seg
-    (if (result i32) (i32.eq (local.get $scene) (i32.const 1))
-      (then (global.get $SCENE1))
-      (else (global.get $SCENE0))))
-  (if (i32.eqz (local.get $bad))
-    (then
-      (if (i32.lt_u (local.get $scene) (i32.const 2))
-        (then
-          (local.set $bad (i64.ne (call $m_fnv (local.get $seg) (i32.const 17312)) (local.get $fnv))))
-        (else
-          (local.set $bad (i64.ne (local.get $fnv) (i64.const 0)))))))
+;; $m_refuse() -> i32: an init's refusal: init_refusals5 gains one and nothing else changes (SPEC_S5
+;; section 4). Result: 0, the init's own result.
+(func $m_refuse (result i32)
+  (i32.store offset=812 (global.get $HEAD0)
+    (i32.add (i32.load offset=812 (global.get $HEAD0)) (i32.const 1)))  ;; init_refusals5
+  (i32.const 0))
+
+;; $m_tables_bad() -> i32: 1 iff the term rows are refused (SPEC_S5 section 1B): TERM5 without exactly one
+;; row of each kind 1 to 4, or the COULOMB_SF p1 and the LJ_SF p2 differing. Reads TERM5.
+(func $m_tables_bad (result i32)
+  (local $bad i32) (local $kind i32)
   (local.set $kind (i32.const 1))
   (block $kd
     (loop $kl
@@ -2400,11 +2979,98 @@
     (then
       (local.set $bad
         (f64.ne (f64.load offset=24 (call $m_term (i32.const 1))) (f64.load offset=32 (call $m_term (i32.const 2)))))))
-  (if (local.get $bad)
-    (then
-      (i32.store offset=812 (global.get $HEAD0)
-        (i32.add (i32.load offset=812 (global.get $HEAD0)) (i32.const 1)))  ;; init_refusals5
-      (return (i32.const 0))))
+  (local.get $bad))
+
+;; $m_type_bad(row) -> i32: 1 iff a type row is refused (Amendment 13 item 4): its nsites not 1, 2 or 3; its
+;; ncons above 6 (unsigned); or a site k from 1 to nsites - 1 that none of its constraints holds together
+;; with site 0, in either order. Only the rows a scene uses are put to this test.
+;;   row: the type row. Reads MOLTYPE5.
+(func $m_type_bad (param $row i32) (result i32)
+  (local $ns i32) (local $nc i32) (local $k i32) (local $c i32) (local $a i32) (local $b i32) (local $tied i32)
+  (local $dist f64)
+  (local.set $ns (call $m_nsites (local.get $row)))
+  (local.set $nc (call $m_ncons (local.get $row)))
+  (if (i32.or
+        (i32.or (i32.lt_s (local.get $ns) (i32.const 1)) (i32.gt_s (local.get $ns) (i32.const 3)))
+        (i32.gt_u (local.get $nc) (i32.const 6)))
+    (then (return (i32.const 1))))
+  (local.set $k (i32.const 1))
+  ;; one pass: site k, tied when a constraint is (0, k) or (k, 0)
+  (block $kd
+    (loop $kl
+      (br_if $kd (i32.ge_s (local.get $k) (local.get $ns)))
+      (local.set $tied (i32.const 0))
+      (local.set $c (i32.const 0))
+      (block $td
+        (loop $tl
+          (br_if $td (i32.ge_u (local.get $c) (local.get $nc)))
+          (call $m_bond (local.get $row) (local.get $c))
+          (local.set $dist) (local.set $b) (local.set $a)
+          (if (i32.or
+                (i32.and (i32.eqz (local.get $a)) (i32.eq (local.get $b) (local.get $k)))
+                (i32.and (i32.eq (local.get $a) (local.get $k)) (i32.eqz (local.get $b))))
+            (then (local.set $tied (i32.const 1))))
+          (local.set $c (i32.add (local.get $c) (i32.const 1)))
+          (br $tl)))
+      (if (i32.eqz (local.get $tied)) (then (return (i32.const 1))))
+      (local.set $k (i32.add (local.get $k) (i32.const 1)))
+      (br $kl)))
+  (i32.const 0))
+
+;; $m_ext(lim) -> f64: the reach of the types present (Amendment 13 item 4): the largest d among the
+;; constraints that hold site 0, over rows 0 to lim - 1 in order and each row's constraints in order, from
+;; 0.0, a d taken only when above the largest so far. On water alone it is OH.
+;;   lim: the rows to read, 1 (water alone) or 3 (scene 5's three types). Reads MOLTYPE5.
+(func $m_ext (param $lim i32) (result f64)
+  (local $t i32) (local $row i32) (local $nc i32) (local $c i32) (local $a i32) (local $b i32)
+  (local $dist f64) (local $ext f64)
+  ;; one pass: row t
+  (block $rd
+    (loop $rl
+      (br_if $rd (i32.ge_u (local.get $t) (local.get $lim)))
+      (local.set $row (i32.add (global.get $MOLTYPE5) (i32.mul (local.get $t) (i32.const 168))))
+      (local.set $nc (call $m_ncons (local.get $row)))
+      (local.set $c (i32.const 0))
+      (block $cd
+        (loop $cl
+          (br_if $cd (i32.ge_u (local.get $c) (local.get $nc)))
+          (call $m_bond (local.get $row) (local.get $c))
+          (local.set $dist) (local.set $b) (local.set $a)
+          (if (i32.and (i32.or (i32.eqz (local.get $a)) (i32.eqz (local.get $b)))
+                (f64.gt (local.get $dist) (local.get $ext)))
+            (then (local.set $ext (local.get $dist))))
+          (local.set $c (i32.add (local.get $c) (i32.const 1)))
+          (br $cl)))
+      (local.set $t (i32.add (local.get $t) (i32.const 1)))
+      (br $rl)))
+  (local.get $ext))
+
+;; $m_start(scene) -> i32: what both inits do once nothing is refused, in SPEC_S5 section 4's order
+;; (record `from_sites`, `from_text`, tip3p.rs:114 and :176; referee `Mirror`; Amendment 13 items 5, 7, 9).
+;;   scene: 0 the seeded lattice start (SCENE0); 1 the shipped slab (SCENE1); 2 the fence; 3 the walls;
+;;   4 the kinds together; 5 the slab with three types.
+;; Result: 1.
+;; Zero the S5 header but init_refusals5 and every S5 region but the tables; ledger_count 0; scene5; side5,
+;; floor5, ceil5 and n5 (scene 0: SCENE0's; every other scene SCENE1's header, with floor5 = -9.0 in scene 5
+;; and ceil5 = 0.3 in scene 4; n = 2 in the built scenes 2, 3, 4); the types (scene 5: type 1 where m mod 5
+;; is 0 or 1, type 2 where it is 4; every other molecule type 0); ext5; the sites (scenes 0, 1, 5: the
+;; row's first nsites sites, bit for bit; 2, 3, 4 built); each molecule SHAKEn from its own sites by its
+;; row; $m_forces (unframed); each molecule's rigid velocity (cv, om from the row; 0.0 in the built
+;; scenes); the bath on with the BATH row's T0, tau; ekin5, kb5, elf5, l0_5, p0; every molecule's cell and
+;; grp -1.
+;; Must not break: the order above; a site slot at or above a molecule's nsites stays +0.0.
+(func $m_start (param $scene i32) (result i32)
+  (local $seg i32) (local $rows i32) (local $n i32) (local $m i32) (local $t i32)
+  (local $p i32) (local $srow i32) (local $ir i32) (local $brow i32) (local $mp i32)
+  (local $cvx f64) (local $cvy f64) (local $cvz f64) (local $omx f64) (local $omy f64) (local $omz f64)
+  ;; rows: the scene's molecules are a segment's rows (scenes 0, 1 and 5). seg: SCENE0 for scene 0, else
+  ;; SCENE1, whose header the built scenes take too
+  (local.set $rows
+    (i32.or (i32.lt_u (local.get $scene) (i32.const 2)) (i32.eq (local.get $scene) (i32.const 5))))
+  (local.set $seg
+    (if (result i32) (i32.eqz (local.get $scene))
+      (then (global.get $SCENE0))
+      (else (global.get $SCENE1))))
   ;; clear: the header but init_refusals5, every region but the tables; ledger_count 0
   (local.set $ir (i32.load offset=812 (global.get $HEAD0)))  ;; init_refusals5
   (call $m_zero (i32.add (global.get $HEAD0) (i32.const 640)) (i32.const 288))
@@ -2412,21 +3078,39 @@
   (call $m_zero_regions)
   (i32.store offset=60 (global.get $HEAD0) (i32.const 0))  ;; ledger_count
   (i32.store offset=644 (global.get $HEAD0) (local.get $scene))  ;; scene5
-  ;; side5, floor5, ceil5 from the scene's segment (scenes 2 and 3: SCENE1's); n5
-  (local.set $hdr
-    (if (result i32) (i32.lt_u (local.get $scene) (i32.const 2))
-      (then (local.get $seg))
-      (else (global.get $SCENE1))))
-  (f64.store offset=648 (global.get $HEAD0) (f64.load offset=0 (local.get $hdr)))  ;; side5
-  (f64.store offset=656 (global.get $HEAD0) (f64.load offset=8 (local.get $hdr)))  ;; floor5
-  (f64.store offset=664 (global.get $HEAD0) (f64.load offset=16 (local.get $hdr)))  ;; ceil5
+  ;; side5, floor5, ceil5 from the segment's header; scene 5's floor is -9.0, scene 4's ceiling 0.3; n5
+  (f64.store offset=648 (global.get $HEAD0) (f64.load offset=0 (local.get $seg)))  ;; side5
+  (f64.store offset=656 (global.get $HEAD0) (f64.load offset=8 (local.get $seg)))  ;; floor5
+  (f64.store offset=664 (global.get $HEAD0) (f64.load offset=16 (local.get $seg)))  ;; ceil5
+  (if (i32.eq (local.get $scene) (i32.const 5))
+    (then (f64.store offset=656 (global.get $HEAD0) (f64.const -9.0))))  ;; floor5
+  (if (i32.eq (local.get $scene) (i32.const 4))
+    (then (f64.store offset=664 (global.get $HEAD0) (f64.const 0x1.3333333333333p-2))))  ;; ceil5, 0.3
   (local.set $n
-    (if (result i32) (i32.lt_u (local.get $scene) (i32.const 2))
-      (then (i32.load offset=24 (local.get $hdr)))
+    (if (result i32) (local.get $rows)
+      (then (i32.load offset=24 (local.get $seg)))
       (else (i32.const 2))))
   (i32.store offset=640 (global.get $HEAD0) (local.get $n))  ;; n5
-  ;; the sites: scenes 0 and 1 from the rows (72 bytes a molecule, bit for bit); 2 and 3 built
-  (if (i32.lt_u (local.get $scene) (i32.const 2))
+  ;; the types: MTYPE5 is zero after the clear, every molecule type 0; scene 5 sets types 1 and 2
+  (if (i32.eq (local.get $scene) (i32.const 5))
+    (then
+      (block $yd
+        (loop $yl
+          (br_if $yd (i32.ge_u (local.get $m) (local.get $n)))
+          (local.set $t (i32.rem_u (local.get $m) (i32.const 5)))
+          (if (i32.lt_u (local.get $t) (i32.const 2))
+            (then (i32.store (i32.add (global.get $MTYPE5) (i32.shl (local.get $m) (i32.const 2))) (i32.const 1))))
+          (if (i32.eq (local.get $t) (i32.const 4))
+            (then (i32.store (i32.add (global.get $MTYPE5) (i32.shl (local.get $m) (i32.const 2))) (i32.const 2))))
+          (local.set $m (i32.add (local.get $m) (i32.const 1)))
+          (br $yl)))))
+  ;; ext5: the reach over the types present, rows 0 to 2 in scene 5 and row 0 in every other scene
+  (f64.store offset=888 (global.get $HEAD0)
+    (call $m_ext (select (i32.const 3) (i32.const 1) (i32.eq (local.get $scene) (i32.const 5)))))  ;; ext5
+  ;; the sites: scenes 0, 1 and 5 from the rows (24 bytes a site, the first nsites of them, bit for bit);
+  ;; 2, 3 and 4 built
+  (local.set $m (i32.const 0))
+  (if (local.get $rows)
     (then
       (block $rd
         (loop $rl
@@ -2434,24 +3118,29 @@
           (call $m_copy
             (i32.add (global.get $R5) (call $m_site (i32.mul (local.get $m) (i32.const 3))))
             (i32.add (i32.add (local.get $seg) (i32.const 32)) (i32.mul (local.get $m) (i32.const 120)))
-            (i32.const 72))
+            (i32.mul (call $m_nsites (call $m_row (local.get $m))) (i32.const 24)))
           (local.set $m (i32.add (local.get $m) (i32.const 1)))
           (br $rl))))
     (else
       (if (i32.eq (local.get $scene) (i32.const 2))
         (then
           (call $m_build (i32.const 0) (f64.const 0x1.ccccccccccccdp+2) (f64.const 9.0) (f64.const 0.0))
-          (call $m_build (i32.const 1) (f64.const 0x1.7333333333333p+3) (f64.const 9.0) (f64.const 0.0)))
-        (else
+          (call $m_build (i32.const 1) (f64.const 0x1.7333333333333p+3) (f64.const 9.0) (f64.const 0.0))))
+      (if (i32.eq (local.get $scene) (i32.const 3))
+        (then
           (call $m_build (i32.const 0) (f64.const 3.0) (f64.const 3.0) (f64.const 0x1.8cccccccccccdp+3))
-          (call $m_build (i32.const 1) (f64.const 12.0) (f64.const 12.0) (f64.const -0x1.6666666666666p+3))))))
-  ;; each molecule: q = its sites, p = q, SHAKE(p, q), r = p; v stays 0.0
+          (call $m_build (i32.const 1) (f64.const 12.0) (f64.const 12.0) (f64.const -0x1.6666666666666p+3))))
+      (if (i32.eq (local.get $scene) (i32.const 4))
+        (then
+          (call $m_build (i32.const 0) (f64.const 0x1.ccccccccccccdp+2) (f64.const 9.0) (f64.const 0x1.3333333333333p-1))
+          (call $m_build (i32.const 1) (f64.const 0x1.7333333333333p+3) (f64.const 9.0) (f64.const 0.0))))))
+  ;; each molecule: q = its sites, p = q, SHAKE(p, q) by its row, r = p; v stays 0.0
   (local.set $m (i32.const 0))
   (block $sd
     (loop $sl
       (br_if $sd (i32.ge_u (local.get $m) (local.get $n)))
       (local.set $p (i32.add (global.get $R5) (call $m_site (i32.mul (local.get $m) (i32.const 3)))))
-      (call $m_shake (local.get $p)
+      (call $m_shake (call $m_row (local.get $m)) (local.get $p)
         (f64.load offset=0 (local.get $p)) (f64.load offset=8 (local.get $p)) (f64.load offset=16 (local.get $p))
         (f64.load offset=24 (local.get $p)) (f64.load offset=32 (local.get $p)) (f64.load offset=40 (local.get $p))
         (f64.load offset=48 (local.get $p)) (f64.load offset=56 (local.get $p)) (f64.load offset=64 (local.get $p)))
@@ -2459,20 +3148,20 @@
       (br $sl)))
   ;; the forces, unframed (framed5 is 0 after the clear); asum is not carried at init
   (drop (call $m_forces))
-  ;; each molecule's rigid velocity: cv @72 and om @96 of its row for scenes 0 and 1, 0.0 else
+  ;; each molecule's rigid velocity: cv @72 and om @96 of its row for scenes 0, 1 and 5, 0.0 else
   (local.set $m (i32.const 0))
   (block $vd
     (loop $vl
       (br_if $vd (i32.ge_u (local.get $m) (local.get $n)))
-      (if (i32.lt_u (local.get $scene) (i32.const 2))
+      (if (local.get $rows)
         (then
-          (local.set $row (i32.add (i32.add (local.get $seg) (i32.const 32)) (i32.mul (local.get $m) (i32.const 120))))
-          (local.set $cvx (f64.load offset=72 (local.get $row)))
-          (local.set $cvy (f64.load offset=80 (local.get $row)))
-          (local.set $cvz (f64.load offset=88 (local.get $row)))
-          (local.set $omx (f64.load offset=96 (local.get $row)))
-          (local.set $omy (f64.load offset=104 (local.get $row)))
-          (local.set $omz (f64.load offset=112 (local.get $row)))))
+          (local.set $srow (i32.add (i32.add (local.get $seg) (i32.const 32)) (i32.mul (local.get $m) (i32.const 120))))
+          (local.set $cvx (f64.load offset=72 (local.get $srow)))
+          (local.set $cvy (f64.load offset=80 (local.get $srow)))
+          (local.set $cvz (f64.load offset=88 (local.get $srow)))
+          (local.set $omx (f64.load offset=96 (local.get $srow)))
+          (local.set $omy (f64.load offset=104 (local.get $srow)))
+          (local.set $omz (f64.load offset=112 (local.get $srow)))))
       (call $m_set_rigid (local.get $m)
         (local.get $cvx) (local.get $cvy) (local.get $cvz) (local.get $omx) (local.get $omy) (local.get $omz))
       (local.set $m (i32.add (local.get $m) (i32.const 1)))
@@ -2505,6 +3194,67 @@
       (br $gl)))
   (i32.const 1))
 
+;; m_init(scene, fnv) -> i32 (export): start a scene of water (SPEC_S5 section 4; referee `Mirror`).
+;;   scene: 0 the seeded lattice start (SCENE0), 1 the shipped slab (SCENE1), 2 the fence, 3 the walls.
+;;   fnv: the scene segment's FNV-1a 64 for scenes 0 and 1; 0 for scenes 2 and 3.
+;; Result: 1, or 0 when refused: scene not 0 to 3 (unsigned, so negatives and S5b's scenes 4 and 5 too);
+;; scene < 2 and the digest of the segment's 17,312 bytes not fnv; scene >= 2 and fnv not 0; the term rows
+;; refused ($m_tables_bad); the type row 0 refused ($m_type_bad, Amendment 13 item 4). A refusal adds one
+;; to init_refusals5 and changes nothing else. Else $m_start.
+;; Must not break: the refusals checked before anything is written.
+(func $m_init (export "m_init") (param $scene i32) (param $fnv i64) (result i32)
+  (local $bad i32)
+  (local.set $bad (i32.gt_u (local.get $scene) (i32.const 3)))
+  (if (i32.eqz (local.get $bad))
+    (then
+      (if (i32.lt_u (local.get $scene) (i32.const 2))
+        (then
+          (local.set $bad
+            (i64.ne
+              (call $m_fnv
+                (if (result i32) (i32.eqz (local.get $scene))
+                  (then (global.get $SCENE0))
+                  (else (global.get $SCENE1)))
+                (i32.const 17312))
+              (local.get $fnv))))
+        (else
+          (local.set $bad (i64.ne (local.get $fnv) (i64.const 0)))))))
+  (local.set $bad (i32.or (local.get $bad) (call $m_tables_bad)))
+  (local.set $bad (i32.or (local.get $bad) (call $m_type_bad (global.get $MOLTYPE5))))
+  (if (local.get $bad) (then (return (call $m_refuse))))
+  (call $m_start (local.get $scene)))
+
+;; m_init_b(scene, fnv) -> i32 (export): start one of S5b's scenes (Amendment 13 item 5; referee `Mirror`).
+;;   scene: 4 the kinds together, two molecules of water under a ceiling at 0.3; 5 the shipped slab with
+;;   three types. fnv: 0 for scene 4; SCENE1's FNV-1a 64 for scene 5.
+;; Result: 1, or 0 when refused: scene not 4 or 5; scene 4 and fnv not 0; scene 5 and the digest of SCENE1's
+;; 17,312 bytes not fnv; the term rows refused ($m_tables_bad); a type row the scene uses refused
+;; ($m_type_bad: rows 0, 1 and 2 in scene 5, row 0 in scene 4). A refusal adds one to init_refusals5 and
+;; changes nothing else. Else $m_start.
+;; Must not break: the refusals checked before anything is written.
+(func $m_init_b (export "m_init_b") (param $scene i32) (param $fnv i64) (result i32)
+  (local $bad i32) (local $t i32) (local $lim i32)
+  (local.set $bad
+    (i32.eqz (i32.or (i32.eq (local.get $scene) (i32.const 4)) (i32.eq (local.get $scene) (i32.const 5)))))
+  (if (i32.eq (local.get $scene) (i32.const 4))
+    (then (local.set $bad (i64.ne (local.get $fnv) (i64.const 0)))))
+  (if (i32.eq (local.get $scene) (i32.const 5))
+    (then
+      (local.set $bad (i64.ne (call $m_fnv (global.get $SCENE1) (i32.const 17312)) (local.get $fnv)))))
+  (local.set $bad (i32.or (local.get $bad) (call $m_tables_bad)))
+  ;; one pass: row t of the rows the scene uses
+  (local.set $lim (select (i32.const 3) (i32.const 1) (i32.eq (local.get $scene) (i32.const 5))))
+  (block $td
+    (loop $tl
+      (br_if $td (i32.ge_u (local.get $t) (local.get $lim)))
+      (local.set $bad
+        (i32.or (local.get $bad)
+          (call $m_type_bad (i32.add (global.get $MOLTYPE5) (i32.mul (local.get $t) (i32.const 168))))))
+      (local.set $t (i32.add (local.get $t) (i32.const 1)))
+      (br $tl)))
+  (if (local.get $bad) (then (return (call $m_refuse))))
+  (call $m_start (local.get $scene)))
+
 ;; ---------------------------------------------------------------------------------------------
 ;; SPEC_S5 sections 5 and 6: the frame, the runs and the getters
 
@@ -2526,6 +3276,29 @@
   (i32.store offset=728 (global.get $HEAD0) (local.get $on))  ;; bath_on5
   (f64.store offset=736 (global.get $HEAD0) (local.get $t0))  ;; bath_t0
   (f64.store offset=744 (global.get $HEAD0) (local.get $tau)))  ;; bath_tau
+
+;; m_set_focus(cx, cy, cz) (export): store the point the allocator measures from, fcx, fcy, fcz, and change
+;; nothing else (SPEC_S5 section 10 item 4). Its only reader is m_alloc. Writes fcx @696, fcy @704, fcz @712.
+(func $m_set_focus (export "m_set_focus") (param $cx f64) (param $cy f64) (param $cz f64)
+  (f64.store offset=696 (global.get $HEAD0) (local.get $cx))  ;; fcx
+  (f64.store offset=704 (global.get $HEAD0) (local.get $cy))  ;; fcy
+  (f64.store offset=712 (global.get $HEAD0) (local.get $cz)))  ;; fcz
+
+;; m_use_alloc() (export): frame by the allocator's choice: framed5 <- 1; mode5 <- 2, so the refresh reads
+;; each molecule's afine in place of the box; bath_on5 <- 0, a framed run being constant energy (SPEC_S5
+;; section 10 item 4). Writes framed5, mode5, bath_on5.
+(func $m_use_alloc (export "m_use_alloc")
+  (i32.store offset=688 (global.get $HEAD0) (i32.const 1))  ;; framed5
+  (i32.store offset=692 (global.get $HEAD0) (i32.const 2))  ;; mode5
+  (i32.store offset=728 (global.get $HEAD0) (i32.const 0)))  ;; bath_on5
+
+;; m_drain() -> i32 (export): empty the ledger (Amendment 13 item 6). Result: ledger_count as it stood.
+;; Writes ledger_count <- 0; the rows' bytes stay until posts overwrite them.
+(func $m_drain (export "m_drain") (result i32)
+  (local $k i32)
+  (local.set $k (i32.load offset=60 (global.get $HEAD0)))  ;; ledger_count
+  (i32.store offset=60 (global.get $HEAD0) (i32.const 0))  ;; ledger_count
+  (local.get $k))
 
 ;; m_run(dt, tau, n) (export): the bath on at 300.0 K with time constant tau, then n steps of dt; no
 ;; close, no marks (SPEC_S5 section 5). With no scene it takes no step (Amendment 1 item 7).

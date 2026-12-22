@@ -1163,3 +1163,56 @@ on the referee that printed after every frame of each half the step count, `m_te
    have `F` entries (`PINS5B_SHAPE.md`). `gate5b.mjs` runs the two halves on two fresh instances in step and
    ends by the same rule. No kernel text changes, so the gates and plants read before this amendment stand on
    the same module; M8, M12, M13 and M9 are read again in the run that reads M5 and M5b.
+
+## Amendment 15, horizon5 ends where the kernel's cell conversion traps (2026-12-22)
+
+**The word.** As Amendment 14: the research lead's "Proceed" stands; this amendment is the session's and is
+shown to the research lead with the read.
+
+Written after the runs of `7766bc9e` and before any further run of `horizon5`. **What was seen** since
+Amendment 14:
+
+- `pin5b --horizon` under Amendment 14 wrote `pins5b_h.json` (sha256 `994b7509…`), 59 frames: `|S|` 18;
+  `fu(16)` 0.740862 Å against `uu(16)` 1.544268 Å, ratio 0.479750; ratio 0.764941 at frame 32; the largest
+  ratio in frames 1 to 58 is 0.892765 at frame 40; ratio 0.833505 at frame 58 and 5.510229 at frame 59
+  (`fu` 18.749427 Å); 124 rows drained; `m_work` −1.2995526377749252e16 kJ/mol, equal to the drained rows' sum;
+- `gate5b.mjs --no-cost` on `kernel_s5.wasm` `a7b1e975…` with those pins: `gate5.mjs` 8 of 8; M8, M12, M13 and
+  M9 PASS; M5 and M5b FAIL, `horizon5 trapped: float unrepresentable in integer range`;
+- a probe on the kernel's framed half: frames 1 to 58 complete (`m_temp` 908.57 K after frame 58); frame 59
+  runs its 8 steps (`steps5` 472) and traps in `m_close`; at the trap the largest `|r|` is 7.248e18 Å
+  (molecule 130) and the largest `|v|` 2.897e21 Å/ps.
+
+**What was not seen**: the kernel's `S`, `fu`, `uu` or `ratio` at any frame (the gate prints them when the
+script returns, and it trapped); the pairs a hand-down opens and their separations.
+
+1. **The fault.** §5 item 1 forms a molecule's cell with `i32.trunc_f64_s`, which traps on a NaN and outside the
+   i32 range. The referee's `as i32` saturates there, so under Amendment 14 it read frame 59 from a state the
+   contract does not define, and pinned it. The kernel's trap is the contract's; the referee's read of frame 59
+   is the fault. No kernel text changes.
+2. **The referee holds the conversion's domain.** With `x` the argument of one of §5 item 1's three conversions
+   (`ux/E`, `uy/E`, `f64.floor((o_z − floor5)/E)`), the kernel traps exactly when `x` is a NaN,
+   `x <= −2147483649.0` or `x >= 2147483648.0`. `Mirror` asserts on every script that no argument is, as it
+   asserts a `max`'s arguments (line 10); `pins5.json` and `pins5b.json` are written again and are
+   byte-unchanged. `horizon5`'s framed half alone runs with the assertion turned into a flag: where an argument
+   is outside the domain the half has *halted*, in the frame whose `m_frame` holds that conversion.
+3. **`horizon5` ends at a crossing or a halt, whichever is first.** Amendment 14 item 2 with one more end: when
+   the framed half halts in frame `h`, frame `h` is read from neither half and the script has run `F = h − 1`
+   frames; `halt = h`, and `halt = −1` when it does not halt. `horizon` is the first `H` from 1 to `F` with
+   `ratio(H) >= 1.0`, or `−1`. With a crossing first, `F = max(16, horizon)`; with neither, `F = 128`. The
+   framed half's `m_work` is read after the drain of frame `F`. A halt in a frame from 1 to 16 leaves M5 without
+   its read: the referee writes no pins.
+4. **The gates.** M5 is unchanged. M5b is Amendment 14 item 3's with the halt: `F`, `horizon` and `halt` equal
+   the referee's; when `halt` is not −1 the kernel's framed half traps in the `m_frame` of frame `halt` and in no
+   call before it; when it is −1 no call traps.
+5. **The read and the stake's branches.** Branch (a) banks a horizon as a number of frames and branch (b) a
+   ratio at 128 frames. A framed half that halts in frame `h` with no crossing before it has no frame 128 and no
+   ratio at frame `h`: it is neither branch's letter. This amendment reads it as branch (a), the horizon banked
+   as `h` frames and the halt named: from frame `h` the framed half has no state to compare. The reading is the
+   session's; the ruling is the research lead's, and the results say so.
+6. **The probe** (Amendment 14 item 4; reported, gating nothing) ends at a halt and gains one reading after
+   every frame: the pairs that the frame's close opens (both molecules coarse before the close, not both after
+   it, oxygens within `R_MOL`; the next force pass evaluates them), their number, and the smallest
+   oxygen-oxygen distance and the smallest site-site distance among them, minimum image in `x` and `y`.
+   Amendment 14 item 1 names the cause from the distances between coarse molecules; this reading is the run
+   that holds it or breaks it.
+7. `pins5b_h.json` gains `halt`, and its arrays have `F` entries (`PINS5B_SHAPE.md`).

@@ -1078,6 +1078,97 @@ pub struct Mirror {
     halted: bool,
     /// The referee's own, for `horizon5`'s probe (Amendment 16 item 2; no pin and no gate reads it).
     in_stats: InStats,
+    /// Header 928 (Amendment 18 item 1): 0 S5a's law and order; 1 an element is an object; 2 the coarse set is
+    /// one object.
+    rule5: i32,
+    /// The referee's own under rules 1 and 2 (Amendment 18 item 6; no kernel byte).
+    rr: Rescue,
+}
+
+/// A pair's record from its `Out` pass (Amendment 18 item 6).
+#[derive(Clone, Copy, Debug)]
+struct OutRec {
+    t: i64,
+    u: f64,
+    a: f64,
+    shift: [f64; 3],
+}
+
+/// The referee's readings under rules 1 and 2, and the terms of the bound `B` (Amendment 18 item 6).
+#[derive(Clone, Debug)]
+pub struct Rescue {
+    /// `X`: the largest of `side5` and every `|coordinate|` of `R5` at every force pass.
+    pub x: f64,
+    rec: Vec<Option<OutRec>>,
+    /// The `In` and the `Out` pairs.
+    pub n_in: u64,
+    pub n_out: u64,
+    /// The returned pairs: their number, `Σ|u_in − u_out|`, its largest term, the largest `u_in`, the smallest
+    /// site-site distance, the largest `t` and the largest `δ`.
+    pub ret_n: u64,
+    pub ret_sum: f64,
+    pub ret_max: f64,
+    pub u_in_max: f64,
+    pub near_min: f64,
+    pub t_max: i64,
+    pub delta_max: f64,
+    /// Item 6's assertions, counted: a returned pair over its own bar; one whose minimum image is not its
+    /// record's; one with `δ > 2^-31`; the `In` pairs with no record and the records held with nothing coarse,
+    /// and those of them over `2^-50 + 2^-47·a`; the coarse molecules whose sites do not hold their element's
+    /// one velocity by bits at a force pass.
+    pub over_bar: u64,
+    pub shift_moved: u64,
+    pub delta_over: u64,
+    pub unmatched: u64,
+    pub unmatched_over: u64,
+    pub vel_split: u64,
+    /// `B`'s terms.
+    pub b_ret: f64,
+    pub b_3: f64,
+    pub b_k: f64,
+    pub q_abs: f64,
+    pub rows: u64,
+}
+
+impl Rescue {
+    fn new() -> Rescue {
+        Rescue {
+            x: 0.0,
+            rec: Vec::new(),
+            n_in: 0,
+            n_out: 0,
+            ret_n: 0,
+            ret_sum: 0.0,
+            ret_max: 0.0,
+            u_in_max: f64::NEG_INFINITY,
+            near_min: f64::INFINITY,
+            t_max: 0,
+            delta_max: 0.0,
+            over_bar: 0,
+            shift_moved: 0,
+            delta_over: 0,
+            unmatched: 0,
+            unmatched_over: 0,
+            vel_split: 0,
+            b_ret: 0.0,
+            b_3: 0.0,
+            b_k: 0.0,
+            q_abs: 0.0,
+            rows: 0,
+        }
+    }
+
+    /// `B = b_ret + (n_in + n_out)·2^-50 + 2^-52·(b_3 + b_k + R·q_abs)`.
+    pub fn bound(&self) -> f64 {
+        let p50 = (2.0f64).powi(-50);
+        let p52 = (2.0f64).powi(-52);
+        self.b_ret + (((self.n_in + self.n_out) as f64) * p50) + (p52 * (self.b_3 + self.b_k + ((self.rows as f64) * self.q_abs)))
+    }
+
+    /// The records held.
+    pub fn held(&self) -> usize {
+        self.rec.iter().filter(|r| r.is_some()).count()
+    }
 }
 
 /// Over the `In` pairs of the force passes since it was last taken (Amendment 16 item 2): their number, the
@@ -1171,6 +1262,8 @@ impl Mirror {
             halt_allowed: false,
             halted: false,
             in_stats: InStats::none(),
+            rule5: 0,
+            rr: Rescue::new(),
             inlist: vec![false; N_MAX * N_MAX],
             listed_at: vec![[0.0; 3]; N_MAX],
             report: Report::default(),
@@ -1391,6 +1484,8 @@ impl Mirror {
         self.wander5 = 0.0;
         self.ekmean5 = 0.0;
         self.ext5 = 0.0;
+        self.rule5 = 0;
+        self.rr = Rescue::new();
         // every S5 region but the tables (CONST5, SCENE0, SCENE1, MOLTYPE5)
         for s in 0..SITES_MAX {
             self.r5[s] = [0.0; 3];
@@ -1605,6 +1700,120 @@ impl Mirror {
         self.framed5 = 1;
         self.mode5 = 2;
         self.bath_on5 = 0;
+    }
+
+    /// `m_set_rule(k) -> i32` (Amendment 18 item 1): under a frame −1 and no change; otherwise `rule5 <- k` for
+    /// `k` 1 or 2 and 0 for any other, and 0.
+    pub fn m_set_rule(&mut self, k: i32) -> i32 {
+        if self.framed5 != 0 {
+            return -1;
+        }
+        self.rule5 = if k == 1 || k == 2 { k } else { 0 };
+        self.rr = Rescue::new();
+        if self.rule5 != 0 {
+            self.rr.rec = vec![None; N_MAX * N_MAX];
+        }
+        0
+    }
+
+    /// `m_rule() -> i32`.
+    pub fn m_rule(&self) -> i32 {
+        self.rule5
+    }
+
+    /// The referee's readings under rules 1 and 2 (Amendment 18 item 6).
+    pub fn rescue(&self) -> &Rescue {
+        &self.rr
+    }
+
+    /// Item 6's reading with nothing coarse: every record still held is counted, and counted over when its `|u|`
+    /// passes `2^-50 + 2^-47·a`; returns `B`. With a molecule coarse `B` is not read: NaN, and nothing changes.
+    pub fn rescue_close(&mut self) -> f64 {
+        if (0..self.n5).any(|m| self.mol[m].coarse != 0) {
+            return f64::NAN;
+        }
+        let p50 = (2.0f64).powi(-50);
+        let p47 = (2.0f64).powi(-47);
+        for k in 0..self.rr.rec.len() {
+            if let Some(r) = self.rr.rec[k].take() {
+                self.rr.unmatched += 1;
+                if r.u.abs() > p50 + (p47 * r.a) {
+                    self.rr.unmatched_over += 1;
+                }
+            }
+        }
+        self.rr.bound()
+    }
+
+    /// `floor5`'s start (Amendment 18 item 4): `d` added to one coordinate of `R5`; `F5` is not recomputed.
+    pub fn nudge(&mut self, site: usize, axis: usize, d: f64) {
+        self.r5[site][axis] = self.r5[site][axis] + d;
+    }
+
+    /// `K_true` (Amendment 18 item 6): the sum of `((0.5·mass[k])·dot(w, w))/ACCEL`, `w = V5[s] + RELV5[s]`.
+    pub fn k_true(&self) -> f64 {
+        let mut e = 0.0f64;
+        for m in 0..self.n5 {
+            for k in 0..self.nsites(m) {
+                let s = 3 * m + k;
+                let w = [self.v5[s][0] + self.relv5[s][0], self.v5[s][1] + self.relv5[s][1], self.v5[s][2] + self.relv5[s][2]];
+                e = e + (((0.5 * self.mass(m, k)) * dot(w, w)) / ACCEL);
+            }
+        }
+        e
+    }
+
+    /// `true5 = U_all + K_true` (Amendment 18 item 6): `U_all` the `epot5` of a copy with `framed5 = 0` after
+    /// `$m_forces`.
+    pub fn true5(&self) -> f64 {
+        let mut c = self.clone();
+        c.framed5 = 0;
+        c.forces();
+        c.epot5 + self.k_true()
+    }
+
+    /// A frame's `$m_ekin` sum over its fine molecules, and their `3·nsites − ncons` (Amendment 18 item 6).
+    pub fn fine_kin(&self) -> (f64, i32) {
+        let (mut e, mut d) = (0.0f64, 0i32);
+        for m in 0..self.n5 {
+            if self.mol[m].coarse != 0 {
+                continue;
+            }
+            for k in 0..self.nsites(m) {
+                let v = self.v5[3 * m + k];
+                e = e + (((0.5 * self.mass(m, k)) * dot(v, v)) / ACCEL);
+            }
+            d += 3 * (self.nsites(m) as i32) - (self.ncons(m) as i32);
+        }
+        (e, d)
+    }
+
+    /// The degrees of freedom of the scene.
+    pub fn m_dof(&self) -> i32 {
+        self.dof()
+    }
+
+    /// The molecules with every site inside the frame's box.
+    pub fn inside_count(&mut self) -> usize {
+        let mut c = 0;
+        for m in 0..self.n5 {
+            let ns = self.nsites(m);
+            let mut ins = 0;
+            for k in 0..ns {
+                if self.in_box(self.r5[3 * m + k]) {
+                    ins += 1;
+                }
+            }
+            if ins == ns {
+                c += 1;
+            }
+        }
+        c
+    }
+
+    /// RELV5.
+    pub fn relv5(&self) -> &[[f64; 3]] {
+        &self.relv5
     }
 
     /// `m_drain() -> i32` (Amendment 13 item 6): returns `ledger_count` and stores 0 there.
@@ -1833,6 +2042,10 @@ impl Mirror {
             panic!("ledger post at ledger_count = 256 (the kernel executes unreachable)");
         }
         self.ledger.push(LRow { t: self.steps5, tier: 5, dir, quantity, price });
+        if self.rule5 != 0 {
+            self.rr.q_abs = self.rr.q_abs + quantity.abs();
+            self.rr.rows += 1;
+        }
         self.report.ledger_peak = self.report.ledger_peak.max(self.ledger.len() as i32);
     }
 
@@ -1896,6 +2109,44 @@ impl Mirror {
             *d = 0;
         }
         let law = self.law();
+        // the referee's own under rules 1 and 2 (Amendment 18 item 6)
+        let track = framed && self.rule5 != 0;
+        let mut row_a = 0.0f64;
+        if track {
+            let mut x = self.rr.x.max(self.side5);
+            for s in 0..3 * n {
+                for c in 0..3 {
+                    x = x.max(self.r5[s][c].abs());
+                }
+            }
+            self.rr.x = x;
+            for m in 0..n {
+                if self.mol[m].coarse == 0 {
+                    continue;
+                }
+                let g = self.mol[m].grp;
+                let low = (0..n).find(|&q| self.mol[q].coarse != 0 && self.mol[q].grp == g).unwrap();
+                let v0 = self.v5[3 * low];
+                for k in 0..self.nsites(m) {
+                    let v = self.v5[3 * m + k];
+                    if (0..3).any(|c| v[c].to_bits() != v0[c].to_bits()) {
+                        self.rr.vel_split += 1;
+                        break;
+                    }
+                }
+            }
+        }
+        let q_max = {
+            let mut q = 0.0f64;
+            for a in 0..3 {
+                for b in 0..3 {
+                    if law.coul[a][b] {
+                        q = q.max(law.qq[a][b].abs());
+                    }
+                }
+            }
+            q
+        };
         let (s6c, s12c) = (law.x6, law.x12);
         let vlj_c = (4.0 * law.eps) * (s12c - s6c);
         let flj_c = ((24.0 * law.eps) * ((2.0 * s12c) - s6c)) / law.rc_lj;
@@ -1918,8 +2169,10 @@ impl Mirror {
                     panic!("the shadow neighbour list misses pair ({i}, {j}) at force pass {}", self.report.force_passes);
                 }
                 let kind = if framed {
-                    let now = self.mol[i].coarse != 0 && self.mol[j].coarse != 0;
-                    let was = self.mol[i].cprev != 0 && self.mol[j].cprev != 0;
+                    // rule 1 (Amendment 18 item 3): one object is one element
+                    let same = self.rule5 != 1 || self.mol[i].grp == self.mol[j].grp;
+                    let now = self.mol[i].coarse != 0 && self.mol[j].coarse != 0 && same;
+                    let was = self.mol[i].cprev != 0 && self.mol[j].cprev != 0 && same;
                     match (now, was) {
                         (true, true) => {
                             self.skip5 += 1;
@@ -1938,6 +2191,7 @@ impl Mirror {
                 let mut fi = [[0.0f64; 3]; 3];
                 let mut fj = [[0.0f64; 3]; 3];
                 let mut near2 = f64::INFINITY; // the probe's: the pair's smallest site-site distance, squared
+                let (mut a_pair, mut g_pair) = (0.0f64, 0.0f64); // item 6's `a` and `G`
                 for a in 0..ns_i {
                     for b in 0..ns_j {
                         let ra = self.r5[3 * i + a];
@@ -1957,12 +2211,21 @@ impl Mirror {
                             let qq = law.qq[a][b];
                             e = qq * ((inv - (1.0 / rc)) + ((r - rc) / rc2));
                             k = (qq * inv) * ((inv * inv) - (1.0 / rc2));
+                            if track {
+                                a_pair = a_pair + (qq * inv).abs();
+                            }
                         }
                         if law.lj[a][b] {
                             let s2 = (law.sigma * law.sigma) / r2;
                             let s6 = (s2 * s2) * s2;
                             e = e + ((((4.0 * law.eps) * ((s6 * s6) - s6)) - vlj_c) + ((r - law.rc_lj) * flj_c));
                             k = k + ((((24.0 * law.eps) * (((2.0 * s6) * s6) - s6)) / r2) - (flj_c * inv));
+                            if track {
+                                a_pair = a_pair + ((((4.0 * law.eps) * ((s6 * s6) + s6)) + vlj_c.abs()) + ((r + law.rc_lj) * flj_c.abs()));
+                            }
+                        }
+                        if track {
+                            g_pair = g_pair + (((k * d[0]).abs() + (k * d[1]).abs()) + (k * d[2]).abs());
                         }
                         if !out {
                             self.epot5 = self.epot5 + e;
@@ -1982,6 +2245,11 @@ impl Mirror {
                         pe_out = pe_out + u;
                         self.skip5 += 1;
                         nio += 1;
+                        if track {
+                            self.rr.n_out += 1;
+                            row_a = row_a + a_pair;
+                            self.rr.rec[i * N_MAX + j] = Some(OutRec { t: self.steps5, u, a: a_pair, shift });
+                        }
                     }
                     _ => {
                         for a in 0..ns_i {
@@ -2007,6 +2275,50 @@ impl Mirror {
                                 st.min_oo = st.min_oo.min(dot(oo, oo).sqrt());
                                 st.min_site = st.min_site.min(near2.sqrt());
                                 st.max_u = st.max_u.max(u);
+                                if track {
+                                    let p47 = (2.0f64).powi(-47);
+                                    let rr = &mut self.rr;
+                                    rr.n_in += 1;
+                                    row_a = row_a + a_pair;
+                                    match rr.rec[i * N_MAX + j].take() {
+                                        Some(rec) => {
+                                            let t = self.steps5 - rec.t;
+                                            let delta = (((t + 3) as f64) * (2.0f64).powi(-52)) * rr.x;
+                                            let near = near2.sqrt();
+                                            let rho = near - (2.0f64).powi(-30);
+                                            let s6 = (law.sigma / rho).powi(6);
+                                            let h = (((3.0 * q_max) / (rho * rho * rho))
+                                                + (((24.0 * law.eps) * ((28.0 * (s6 * s6)) + (8.0 * s6))) / (rho * rho)))
+                                                + (flj_c.abs() / rho);
+                                            let lead = ((2.0 * delta) * g_pair) + ((14.0 * h) * (delta * delta));
+                                            let bar = lead + (p47 * (a_pair + rec.a));
+                                            let defect = (u - rec.u).abs();
+                                            rr.ret_n += 1;
+                                            rr.ret_sum = rr.ret_sum + defect;
+                                            rr.ret_max = rr.ret_max.max(defect);
+                                            rr.u_in_max = rr.u_in_max.max(u);
+                                            rr.near_min = rr.near_min.min(near);
+                                            rr.t_max = rr.t_max.max(t);
+                                            rr.delta_max = rr.delta_max.max(delta);
+                                            rr.b_ret = rr.b_ret + lead;
+                                            if defect > bar {
+                                                rr.over_bar += 1;
+                                            }
+                                            if (0..3).any(|c| shift[c].to_bits() != rec.shift[c].to_bits()) {
+                                                rr.shift_moved += 1;
+                                            }
+                                            if delta > (2.0f64).powi(-31) {
+                                                rr.delta_over += 1;
+                                            }
+                                        }
+                                        None => {
+                                            rr.unmatched += 1;
+                                            if u.abs() > (2.0f64).powi(-50) + (p47 * a_pair) {
+                                                rr.unmatched_over += 1;
+                                            }
+                                        }
+                                    }
+                                }
                             }
                             PairKind::Live => {
                                 self.fine5 += 1;
@@ -2054,6 +2366,9 @@ impl Mirror {
             self.work5 = self.work5 + (pe_in - pe_out);
             if nio > 0 {
                 self.post(3, pe_in - pe_out, nio as f64);
+                if track {
+                    self.rr.b_3 = self.rr.b_3 + (((64 + nio) as f64) * row_a);
+                }
             }
             for m in 0..n {
                 self.mol[m].cprev = self.mol[m].coarse;
@@ -2132,8 +2447,10 @@ impl Mirror {
     /// `$m_step(dt)` (`tip3p.rs:397`, SPEC section 3, with the frame).
     fn step(&mut self, dt: f64) {
         let n = self.n5;
+        // rules 1 and 2 under a frame (Amendment 18 item 2): the hand-over is in step 4
+        let ruled = self.framed5 != 0 && self.rule5 != 0;
         // 1.
-        if self.framed5 != 0 {
+        if self.framed5 != 0 && !ruled {
             self.refresh();
         }
         for s in 0..3 * n {
@@ -2141,8 +2458,15 @@ impl Mirror {
         }
         self.kb5 = self.ekin();
         let mut bsum_step = 0.0f64;
-        // 2. the kick: fine molecules site by site; a coarse element as one object
+        // 2. the kick: fine molecules site by site; a coarse element as one object; under rule 2 the coarse set
+        // as one object, kicked and moved before the pass
+        if ruled && self.rule5 == 2 {
+            self.object(dt);
+        }
         for m in 0..n {
+            if self.mol[m].coarse != 0 && ruled && self.rule5 == 2 {
+                continue;
+            }
             if self.mol[m].coarse == 0 {
                 for k in 0..self.nsites(m) {
                     let s = 3 * m + k;
@@ -2181,9 +2505,20 @@ impl Mirror {
                 }
             }
         }
-        // 3. the drift and SHAKE, a molecule's sites those below its nsites
+        // 3. the drift and SHAKE, a molecule's sites those below its nsites; under rules 1 and 2 a coarse molecule
+        // has no SHAKE and no velocity rewrite
         for m in 0..n {
             let ns = self.nsites(m);
+            if ruled && self.mol[m].coarse != 0 {
+                if self.rule5 == 1 {
+                    for k in 0..ns {
+                        for c in 0..3 {
+                            self.r5[3 * m + k][c] = self.r5[3 * m + k][c] + (self.v5[3 * m + k][c] * dt);
+                        }
+                    }
+                }
+                continue;
+            }
             let old = [self.r5[3 * m], self.r5[3 * m + 1], self.r5[3 * m + 2]];
             let mut p = old;
             for k in 0..ns {
@@ -2203,6 +2538,17 @@ impl Mirror {
         }
         // 4.
         self.steps5 += 1;
+        if ruled {
+            // the hand-over, between the drift and the force pass
+            self.ekin5 = self.ekin();
+            let kpre = self.ekin5;
+            let before = self.trans5;
+            self.refresh();
+            self.kb5 = self.kb5 + (self.ekin5 - kpre);
+            if self.trans5 != before {
+                self.rr.b_k = self.rr.b_k + ((4096.0 * (kpre + self.ekin5)) + (2.0 * self.epot5.abs()));
+            }
+        }
         let asum_step = self.forces();
         self.asum5 = self.asum5 + (dt * asum_step);
         self.ekin5 = self.ekin();
@@ -2231,6 +2577,56 @@ impl Mirror {
         let q = [p[0] - self.p0[0], p[1] - self.p0[1], p[2] - self.p0[2]];
         let qn = (((q[0] * q[0]) + (q[1] * q[1])) + (q[2] * q[2])).sqrt();
         self.mom_peak5 = fmax(self.mom_peak5, qn, &mut self.report);
+    }
+
+    /// Rule 2's object (Amendment 18 item 2): the coarse set kicked by its summed force over its summed mass, then
+    /// every coarse site moved by one `Vo·dt`. Nothing when no molecule is coarse.
+    fn object(&mut self, dt: f64) {
+        let n = self.n5;
+        if (0..n).all(|m| self.mol[m].coarse == 0) {
+            return;
+        }
+        let mut f = [0.0f64; 3];
+        let mut mt = 0.0f64;
+        for m in 0..n {
+            if self.mol[m].coarse == 0 {
+                continue;
+            }
+            for k in 0..self.nsites(m) {
+                let s = 3 * m + k;
+                for c in 0..3 {
+                    f[c] = f[c] + (self.f5[s][c] + 0.0);
+                }
+                mt = mt + self.mass(m, k);
+            }
+        }
+        let a = ACCEL / mt;
+        let dv = [(f[0] * a) * dt, (f[1] * a) * dt, (f[2] * a) * dt];
+        let mut p = [0.0f64; 3];
+        for m in 0..n {
+            if self.mol[m].coarse == 0 {
+                continue;
+            }
+            for k in 0..self.nsites(m) {
+                let s = 3 * m + k;
+                let mk = self.mass(m, k);
+                for c in 0..3 {
+                    self.v5[s][c] = self.v5[s][c] + dv[c];
+                    p[c] = p[c] + (mk * self.v5[s][c]);
+                }
+            }
+        }
+        let d = [(p[0] / mt) * dt, (p[1] / mt) * dt, (p[2] / mt) * dt];
+        for m in 0..n {
+            if self.mol[m].coarse == 0 {
+                continue;
+            }
+            for k in 0..self.nsites(m) {
+                for c in 0..3 {
+                    self.r5[3 * m + k][c] = self.r5[3 * m + k][c] + d[c];
+                }
+            }
+        }
     }
 
     /// `m_run(dt, tau, n)`: `bath_on5 <- 1`, `bath_t0 <- 300.0`, `bath_tau <- tau`; `n` steps; no close, no marks.

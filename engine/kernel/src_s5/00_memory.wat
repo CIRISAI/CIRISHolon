@@ -82,7 +82,8 @@
 ;; 744, epot5 752, ekin5 760, work5 768, l0_5 776, fine5 784 i64, skip5 792 i64, trans5 800 i64,
 ;; refusals5 808 i32, init_refusals5 812, across5 816, live5 820, mark_count5 824, maxdeg5 828, kb5
 ;; 832 f64, elf5 840, etest5 848, p0x..p0z 856..872, mom_peak5 880, ext5 888 f64 (S5b's, zero in
-;; S5a), asum5 896, bsum5 904, wander5 912, ekmean5 920; the S5 header is 640 to 928, 288 bytes. CONST5
+;; S5a), asum5 896, bsum5 904, wander5 912, ekmean5 920, rule5 928 i32 (S5r's, Amendment 18: 0 S5a's law,
+;; 1 an element is an object, 2 the coarse set is one object); the S5 header is 640 to 936, 296 bytes. CONST5
 ;; (with SPECIES5 at +64 and TERM5 at +192), SCENE0 and SCENE1 are data (generated fragment
 ;; 9a_table5.wat). SCR5 is the per-pair scratch of Amendment 1 item 1. S5b's two (SPEC_S5 section 10
 ;; item 1, Amendment 13 item 1): MTYPE5, a molecule's type, 144 x 4 bytes, cleared with the regions;

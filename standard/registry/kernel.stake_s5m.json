@@ -36,6 +36,14 @@
         "value": "c6d306ba78dba23426f7f5c7d8ae3059cbbae6c133c36a4e5149d00f6facb746"
       },
       "at": "2026-12-22"
+    },
+    {
+      "path": "engine/kernel/stakes/S5M_AMENDMENT_24.md",
+      "digest": {
+        "alg": "sha-256",
+        "value": "bb7623fe1051eff9ad393591b5ea6df11b72f568cd910cd1e821c37d6a18e90a"
+      },
+      "at": "2026-12-22"
     }
   ],
   "branches": [
@@ -87,11 +95,11 @@
   ],
   "state": "not_scored",
   "not_claimed": [
-    "No branch is read. The referee is built and its pins are written (engine/kernel/pins5m.json); the hand-written kernel, its gates and its plants are not, and no gate of the stake has run on a kernel.",
+    "No branch is read. The referee is built and its pins are written (engine/kernel/pins5m.json). The hand-written kernel is built as two modules (engine/kernel/kernel_s5.wasm, engine/kernel/kernel_s5m.wasm) with its gates (gate5m.mjs) and its plants (plants5m.mjs); the staked read, two runs of every gate with L2 and L10 in them and the plants, is not taken.",
     "The frozen file is engine/SCAFFOLD.md §15.7 as commit 91540dad holds it, and each amendment is its section of engine/kernel/SPEC_S5.md as its own commit holds it (engine/kernel/stakes/FROZEN.tsv; check.sh compares them with the commits). Amendment 21 was committed with the stake.",
     "The stake's one review was the session's own."
   ],
   "owed": [
-    "The kernel's text on both modules, gate5m.mjs, the plants and their lists as an amendment of their own, two runs, and the read."
+    "Two runs of gate5m.mjs with L2 and L10 read, the four plant files on the new source, and the read."
   ]
 }

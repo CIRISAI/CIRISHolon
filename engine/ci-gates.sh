@@ -530,15 +530,18 @@ cargo run -q --release -p holon-kernel-ref --example pin5 2>/dev/null >/dev/null
   && ok "the kernel, S5a, S5b and S5r: the committed kernel_s5.wasm meets the referee's pins (S5a 8 gates, S5b 6 gates, S5r 6 gates; S5_RESULTS.md, S5B_RESULTS.md, S5R_RESULTS.md)" \
   || no "the kernel, S5a, S5b and S5r: the committed kernel_s5.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5; the same for pin5b, pin5b -- --horizon and pin5r; cd kernel; sha256sum -c pins5.sha256; node gate5r.mjs --no-cost)"
 
-# S5m (2026-12-22, SCAFFOLD 15.7; SPEC_S5 Amendments 21 to 23): the element of elements on the ground, on the slab
+# S5m (2026-12-22, SCAFFOLD 15.7; SPEC_S5 Amendments 21 to 24): the element of elements on the ground, on the slab
 # tiled 3 x 3. Staked and not scored (standard/registry/kernel.stake_s5m.json). The referee's L0 is in the
-# holon-kernel-ref tests above. pin5m writes pins5m.json again, and pins5m.sha256 holds it. The hand-written kernel
-# of S5m, its second module kernel_s5m.wasm and gate5m.mjs are not built: this gate is the referee's half, and it
-# gains the kernel's half when the stake is read.
+# holon-kernel-ref tests above. pin5m writes pins5m.json again; pins5m.sha256 holds it and the mesh module,
+# kernel_s5m.wasm, which kernel/build_s5m.sh builds from kernel_s5.wasm's own S5 text on a memory of 503 pages
+# (kernel/src_s5m/00_memory.wat). gate5m.mjs reads L1, L3 to L7 and L9 on the two committed modules. L2 is the gate
+# above, on the same kernel_s5.wasm, and is left out here (--no-l2); L10, the cost, is a quiet-machine run (--no-cost).
 cargo run -q --release -p holon-kernel-ref --example pin5m 2>/dev/null >/dev/null \
   && (cd kernel && sha256sum -c --quiet pins5m.sha256 >/dev/null 2>&1) \
-  && ok "the kernel, S5m, the referee's half: pin5m writes pins5m.json again byte for byte (pins5m.sha256); the hand-written kernel and gate5m.mjs are not built" \
-  || no "the kernel, S5m, the referee's half: pin5m writes pins5m.json again byte for byte (cd engine; cargo run --release -p holon-kernel-ref --example pin5m; cd kernel; sha256sum -c pins5m.sha256)"
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate5m.mjs --no-l2 --no-cost 2>/dev/null | grep -q '^S5m kernel gates: 7/7 (L2 not read) (L10 not read)$'); } \
+  && ok "the kernel, S5m: the committed kernel_s5.wasm and kernel_s5m.wasm meet the referee's pins (pins5m.sha256; S5m 7 gates, L2 the gate above, L10 a quiet-machine run)" \
+  || no "the kernel, S5m: the committed kernel_s5.wasm and kernel_s5m.wasm meet the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5m; cd kernel; sha256sum -c pins5m.sha256; node gate5m.mjs --no-l2 --no-cost)"
 
 # The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
 # by digest; standard/registry/kernel.stake_s5r.json and kernel.stake_s5m.json name these). A kernel stake is the

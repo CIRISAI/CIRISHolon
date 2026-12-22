@@ -11,7 +11,7 @@
   },
   "step": {
     "kind": "computed",
-    "engine": "engine/kernel/kernel_s5.wasm"
+    "engine": "engine/kernel/s5r_runs/b1769a4f61f446a0f601a9f836adb4b018b910bbcd2cbf3b99a7988315a84da9.wasm"
   },
   "below": [
     {
@@ -242,6 +242,7 @@
   },
   "not_claimed": [
     "S5r is read and not shipped: whether it ships is the research lead's.",
+    "The engine named is the module S5r was read on, `b1769a4f…4da9` (170,118 bytes), kept beside its runs. The CI gate cited reads S5r's six gates on the committed `kernel_s5.wasm`, a later build of the same source that also holds S5m's text.",
     "That the fine region of a framed run samples the unframed liquid. Its temperature is reported with no derived bar: 278.90 to 291.22 K against the unframed run's 294.39 K.",
     "The fine water's path past the horizon: the ratio of the framed run's distance from the unframed run to the unframed run's own displacement reads 0.45 to 0.52 at 16 frames and first reaches 1.0 in frames 56 to 401.",
     "A frame that moves, more than 144 molecules, or a composite carried without its members."

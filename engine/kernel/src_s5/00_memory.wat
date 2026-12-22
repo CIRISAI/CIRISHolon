@@ -109,3 +109,21 @@
 (global $SCR5 i32 (i32.const 0x1E8F800))
 (global $MTYPE5 i32 (i32.const 0x1E8F400))
 (global $MOLTYPE5 i32 (i32.const 0x1E8F900))
+
+;; SPEC_S5 Amendment 21 item 1 (S5m): the sizes the S5 text reads by name, so that one text builds two
+;; modules. These are kernel_s5.wasm's, S5a's own: 144 molecules and 36 cells. kernel_s5m.wasm reads the same
+;; names from src_s5m/00_memory.wat, with 1,296 molecules and 324 cells on a memory of 503 pages.
+;; N_MAX molecules; SITE_BYTES = 72 N_MAX (R5, V5, F5, RELV5, VB5); MOL_BYTES = 32 N_MAX; CELLS_MAX cells;
+;; ELEM_BYTES = 32 CELLS_MAX; CAND_BYTES = 48 N_MAX; IDX_BYTES = 4 N_MAX (ORDER5, DEG5, MTYPE5);
+;; MARK_BYTES = 52 (4 N_MAX + 64).
+;; S5m's header fields (Amendment 21 items 4 and 5): rule5 takes 3, the coarse set at rest on the ground;
+;; guard5 936 f64, the guard's width, 0.0 off; jg5x, jg5y, jg5z 944, 952, 960 f64, the impulse the ground
+;; has taken under rule 3. The S5 header is 640 to 968, 328 bytes.
+(global $N_MAX i32 (i32.const 144))
+(global $SITE_BYTES i32 (i32.const 10368))
+(global $MOL_BYTES i32 (i32.const 4608))
+(global $CELLS_MAX i32 (i32.const 36))
+(global $ELEM_BYTES i32 (i32.const 1152))
+(global $CAND_BYTES i32 (i32.const 6912))
+(global $IDX_BYTES i32 (i32.const 576))
+(global $MARK_BYTES i32 (i32.const 33280))

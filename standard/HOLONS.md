@@ -11,7 +11,7 @@
 | `cosmos.frame_walk` | the frame's own walk: two step orders on frames of fixed duration | measured | rung | measured | cosmos.frame (context) | order_difference_fixed_duration_walk/predicted_coefficient: predicted_coefficient (0.1 relative) | bound, realised, 0.00478934 relative for predicted_coefficient | holds | `f6f0565a18fbcbd4…` |
 | `cosmos.ledger_wager` | the cosmological rung | wager | recorded | declared | nothing | none | none | holds | `951d6d3141a64429…` |
 | `kernel.water` | rigid water and its fluid element in the kernel | measured | rung | computed | nothing | state/referee: referee (exact); hand_over_ledger/hand_over_closure: hand_over_closure (1.46848e-11 absolute); slab_energy/energy_conservation: energy_conservation (56.904 absolute); step_time/referee_step: referee_step (0.000557 seconds); all: referee (exact), hand_over_closure (1.46848e-11 absolute), energy_conservation (56.904 absolute), referee_step (0.000557 seconds) | bound, realised, 0 bits for referee; bound, realised, 5.57332e-14 absolute for hand_over_closure; bound, realised, 42.4824 absolute for energy_conservation; bound, realised, 0.000538 seconds for referee_step | holds | `5829243cc1a1b427…` |
-| `kernel.water_rule` | the law between coarse elements in the kernel's water | measured | rung | computed | kernel.water (shared_edge) | state/referee: referee (exact); frame_ledger/frame_returns: frame_returns (2.02e-06 absolute); all: referee (exact), frame_returns (2.02e-06 absolute) | bound, realised, 0 bits for referee; bound, realised, 1.319e-11 absolute for frame_returns | holds | `d1399ed01f172d55…` |
+| `kernel.water_rule` | the law between coarse elements in the kernel's water | measured | rung | computed | kernel.water (shared_edge) | state/referee: referee (exact); frame_ledger/frame_returns: frame_returns (2.02e-06 absolute); all: referee (exact), frame_returns (2.02e-06 absolute) | bound, realised, 0 bits for referee; bound, realised, 1.319e-11 absolute for frame_returns | holds | `940e7a772374eb87…` |
 | `ladder.atoms` | hydrogen, atom by atom | simulated | rung | computed | ladder.nucleus (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `b5e6ce8c5084f27c…` |
 | `ladder.baryon` | below the nucleus: a baryon on a chain | simulated | rung | computed | ladder.sea (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `4f02d75b8cec14ef…` |
 | `ladder.cosmic_web` | the cosmic web | simulated | rung | computed | ladder.local_group (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `52141c78d115ad7a…` |
@@ -166,7 +166,7 @@
 
 | id | frozen | state | answer | stake digest |
 |---|---|---|---|---|
-| `kernel.stake_s5m` | 2026-12-22 | not_scored | holds | `dac2512ee8d42db608838190991030b66b5ce0bde525e1fe045aa0563fdfee46` |
+| `kernel.stake_s5m` | 2026-12-22 | not_scored | holds | `723b58bb3566bbdf2a30434f1872442d4d433456e69dd5fcce7069ac3bc77665` |
 | `kernel.stake_s5r` | 2026-12-22 | scored | holds | `55957f8f25690ad7d1be17a7068297b284d97e3cb00d874a71ba0f6743eff57b` |
 
 ## Owed
@@ -179,7 +179,7 @@
 - `cosmos.frame_walk`: The washout 50 to 60 stake (running, blind).
 - `cosmos.ledger_wager`: What 'DESI DR3 fires' means: the threshold is not stated anywhere in this repository. Until it is, this kill points at a condition held elsewhere.
 - `cosmos.ledger_wager`: TIERS.md section 4, as merged 2026-11-29, now says DESI DR3 can neither kill nor support the wager at the Landauer size and that the one-portion ledger's sharpest kill does not apply to two portions; its live kill is the STAKED, UNREAD bound on the equation of state's departure from a constant (about 0.03). The kill text above predates that and is kept as dated; reconciling it is the owner's.
-- `kernel.stake_s5m`: The kernel's text on both modules, gate5m.mjs, the plants and their lists as an amendment of their own, two runs, and the read.
+- `kernel.stake_s5m`: Two runs of gate5m.mjs with L2 and L10 read, the four plant files on the new source, and the read.
 - `kernel.water`: S5a's stake as a statement of this register: engine/SCAFFOLD.md §15.4 and SPEC_S5.md as commit a148983e froze them, with Amendments 1 to 12.
 - `kernel.water`: S5b's branch, which is not ruled (engine/kernel/S5B_RESULTS.md).
 - `kernel.water_rule`: The level above the element: `kernel.stake_s5m`, staked and not scored.

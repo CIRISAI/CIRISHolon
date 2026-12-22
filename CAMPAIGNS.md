@@ -1684,6 +1684,38 @@ about any sample of material.
   Deliverable: one preregistered measurement each. Records so far: the scaffold's S3 nucleus is declared on ten
   measured rows (`engine/kernel/S3_RESULTS.md`); the swap to a derived table is the nucleus path.
 
+**Milestone: the water cube at 1 km on the acuity mesh (added 2026-12-22, on the research lead's word).** The
+cube is not viable cell by cell and is viable on a mesh that refines by three toward the reader's focus: 26
+levels above the kernel's fluid element, 703 composites on a declared shape, against `3.34e37` molecules
+(`conformance/water_observatory/CUBE_KM_VIABILITY.md` and its draft amendment
+`CUBE_KM_VIABILITY_AMEND1_DRAFT.md`). The milestone is met when campaigns 149 to 152 are each read; each needs
+the one before. Standing beneath it: S5a, rigid TIP3P water and its fluid element in the kernel, certified at
+branch (g) and not shipped (`engine/kernel/S5_RESULTS.md`). Not part of the milestone, and unchanged by it: the
+water is a declared model with no checked relation from the walk; the long-wave viscosity is campaign 27's; the
+finest clock is the molecular step.
+
+- **149. A composite carried without its members.** A coarse element in S5a keeps every member molecule in
+  memory and moves it every step, so coarsening saves pair work and not state. Can a composite be carried on its
+  totals alone (mass, momentum, centre, count, banked energy), its members created when it is handed down, with a
+  closure certificate that is a statistic with a stated floor? Deliverable: the stake, the kernel tier and its
+  referee. Ends it: a hand-down whose closure defect stays above the stated floor at every ensemble tried, in which
+  case a mesh level holds its members and the 1 km count is the molecules'. Records so far: none; S5a's exact
+  hand-over on kept members, `|q1 + q2|` = `5.57e-14` kJ/mol against `1.47e-11` (`S5_RESULTS.md`, M6).
+- **150. The element of elements.** The same hand-over one level up: nine parents of 3 x 3 x 4 cells on the slab
+  tiled 3 x 3, 1,296 molecules. Deliverable: the stake of `engine/kernel/S5_LEVEL2_STAKE_DRAFT.md` frozen, built
+  and read (gates L0 to L5b, nine plants). Ends it: branch (d) of the draft, the parent's law worse than doing
+  nothing at 16 frames. Needs S5b green and the cell walk landed on S5a. Records so far: the draft.
+- **151. The coarse law's price at each level.** How a price compounds over levels is on no page of the record.
+  Deliverable: the element law's horizon at level 1 (S5b's M5b), the same read at level 2 (campaign 150's L5 and
+  L5b), and their ratio; then the rule for 26 levels as a stake of its own. Ends it: a ratio that puts the kept
+  share under the register's window at level 3. Records so far: one read at one level, `0.039 +- 0.0073` for a
+  fluid element (`standard/registry/tiers.fluid_element.json`).
+- **152. A coarse composite stepped once in its own frame.** A tier-`j` frame is `3^j` frames; the kernel steps
+  every composite at the molecular step. Deliverable: the stake for a level-`j` composite advanced once in `3^j`
+  finest steps with its ledger closed, and on the walk's side the encounter's closure a tier frame, which reads
+  `0.2207` today (`engine/kernel/SPEC_READER.md`). Ends it: a coarse step whose ledger does not close within the
+  bound of M6's form at any declared ratio. Records so far: none.
+
 ### The stabilizer-rank board and the QVM
 
 - **1. Beat alpha = 0.3963, the QPG linear-code question.** Does a binary linear code L (length m, dim k < m/2) exist
@@ -1831,6 +1863,7 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
 | frame orientation | `omega/frame-orient1-run` | the instrument, in the bank ref |
 | the nucleus | `nucleus/path` | HADRON3D-G's draft 3 on main; further drafts and reviews in the bank ref |
 | kernel tiers | `kernel/draw-abi`, `kernel/d1`, `scaffold/s5`, `scaffold/q0` | work in progress, in the bank refs |
+| the water cube, S5a | `worktree-water-cube-relational-kernel` | S5a certified at branch (g) on its own module `kernel_s5.wasm`, SPEC_S5 Amendments 1 to 11, `S5_RESULTS.md`; the milestone and campaigns 149 to 152 above (added 2026-12-22) |
 | unification | `unify/mesons-mps`, `explore/3c` | work in progress, in the bank refs (CELL1B, MASSES1B, WEAK-1 and WEAK-1B stakes and the weak module are on main) |
 
 ### Held

@@ -1105,3 +1105,61 @@ research lead. The stake's gates, bars and branches stand.
     gains the three new files, and its `kernel_s5.wasm` line changes with S5b's module; the results record
     both digests. A referee test holds `Mirror`'s `m_alloc` to `Ring` and `Bits` and S5a's pins to `Mirror`
     with the type column in place (`pin5`'s `pins5.json` byte-unchanged).
+
+## Amendment 14, horizon5 ends at its horizon: the framed half is not finite for 128 frames (2026-12-22)
+
+**The word.** The research lead's "Proceed" of Amendment 13 stands. This amendment is the session's and is shown
+to the research lead with the read.
+
+Written after `pin5b --horizon` was run once, on `f0691024` (S5a's eight gates and M8, M12, M13, M9 green on two
+runs, 11 of 11 and 36 of 36 plants), and before any second run. That run wrote nothing: the referee stopped at
+its own assertion, `a NaN at a max` (`water5.rs`, `fmax`), in the framed half. **What was seen**, from a probe
+on the referee that printed after every frame of each half the step count, `m_temp`, `m_e_kin`, `m_e_pot`,
+`m_work`, `m_live`, the coarse molecules, `m_transitions`, `m_refusals`, `m_across`, the largest site speed, the
+`z` range, the rows drained, and the smallest oxygen-oxygen distance by the pair's kind:
+
+- the unframed half runs its 128 frames; `m_temp` 302.30 K after the last;
+- the framed half reads `m_temp` 301.2 K at the start, 167.8 K after frame 16, 226.5 K after frame 42, 1241 K
+  after frame 43, 908.6 K after frame 58, 2.55e40 K after frame 59; every printed value is finite through frame
+  76 (5.8e297 K) and the assertion stops frame 77;
+- the smallest oxygen-oxygen distance between two coarse molecules of different elements falls from 2.623 Å
+  after frame 4 (the first with a coarse molecule) to 1.769 Å after frame 16, 0.306 Å after frame 32 and
+  0.371 Å after frame 42; between two fine molecules it stays between 2.47 and 2.65 Å through frame 46, and
+  between a coarse and a fine molecule it is at least 2.346 Å through frame 43;
+- `m_transitions` reads 340 after frame 42 and 344 after frame 43; 358 after frame 58 and 378 after frame 59.
+
+**What was not seen**: `S`, `fu`, `uu`, `ratio` at any frame, the horizon, a state digest, a drained row.
+
+1. **The fault.** Amendment 13 item 8 pins 128 frames of both halves by bits and reads `ratio` at 128. The
+   framed half overflows before then, and a value past an overflow has no pinned bits: the referee's `max`
+   refuses a NaN (this file's line 10), and WebAssembly does not fix a NaN's payload. The read at 128 frames
+   does not exist. The cause is the tier's law as §5 states it: an element-element pair is not evaluated
+   (`Skip`), so two coarse composites pass through one another, and a later hand-down returns the overlapped
+   members as fine sites at that separation. S5a's `framed5` ends at frame 16, where the overlap has begun
+   (1.769 Å) and no gate reads it.
+2. **`horizon5` ends at its horizon.** The two halves of item 8 advance together, one frame at a time, the
+   framed half's `m_drain` after each of its frames. After frame `H` the reader forms `fu(H)`, `uu(H)` and
+   `ratio(H)` as item 8 defines them. `H*` is the first `H` from 1 to 128 with `ratio(H) >= 1.0`, the stake's
+   horizon. The script runs `F` frames: `F = max(16, H*)`, or 128 when no frame of the 128 reaches 1.0. Every
+   pin of item 8 is taken over frames 1 to `F`: `S`; `fu`, `uu` and `ratio` after every frame; both halves'
+   state digests after every frame; the rows drained at each frame by count and digest; the framed half's
+   `m_work` after frame `F` against the left-to-right sum of every drained row's quantity. The referee asserts
+   that every `fu`, `uu` and `ratio` it writes is finite; where one is not, it writes no pins and nothing is
+   banked.
+3. **The gates.** M5 is item 8's, unchanged: `fu(16) <= uu(16)`; `S`, `fu(16)` and `uu(16)` equal the pins by
+   bits; the first 16 state digests of each half equal `pins5.json`'s `framed5`. M5b: `F` and `H*` equal the
+   referee's; `ratio(H)` equals the pin by bits after every frame from 1 to `F`, which holds the stake's frames
+   32, 64 and 128 where the script reaches them; every `fu`, `uu` and `ratio` read is finite; the framed half's
+   `m_work` equals the drained rows' sum by bits; the drained rows equal the pins by count and digest at every
+   frame. The stake's branches stand: (a) when `H*` exists, the horizon banked as `H*` frames; (b) when no
+   frame of the 128 reaches 1.0.
+4. **Past the horizon nothing is read or pinned**, as the stake says ("not claimed by S5b: any accuracy beyond
+   the horizon it reports"). What the framed half does there is reported from the referee, gating nothing:
+   `pin5b --probe` prints, after every frame of the framed half until 128 frames or the first value that is not
+   finite, `m_temp`, the coarse molecules, `m_transitions` and the smallest oxygen-oxygen distance by the
+   pair's kind (two coarse molecules of different elements; a coarse and a fine; two fine), minimum image in
+   `x` and `y`.
+5. **Pins and drivers.** `pins5b_h.json` holds `frames` (`F`) and `horizon` (`H*`, or `-1`), and its arrays
+   have `F` entries (`PINS5B_SHAPE.md`). `gate5b.mjs` runs the two halves on two fresh instances in step and
+   ends by the same rule. No kernel text changes, so the gates and plants read before this amendment stand on
+   the same module; M8, M12, M13 and M9 are read again in the run that reads M5 and M5b.

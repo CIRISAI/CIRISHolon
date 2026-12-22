@@ -1690,31 +1690,70 @@ levels above the kernel's fluid element, 703 composites on a declared shape, aga
 (`conformance/water_observatory/CUBE_KM_VIABILITY.md` and its draft amendment
 `CUBE_KM_VIABILITY_AMEND1_DRAFT.md`). The milestone is met when campaigns 149 to 152 are each read; each needs
 the one before. Standing beneath it: S5a, rigid TIP3P water and its fluid element in the kernel, certified at
-branch (g) and not shipped (`engine/kernel/S5_RESULTS.md`). Not part of the milestone, and unchanged by it: the
-water is a declared model with no checked relation from the walk; the long-wave viscosity is campaign 27's; the
-finest clock is the molecular step.
+branch (g) and shipped (`engine/kernel/S5_RESULTS.md`); and S5b, read with its gates green and its branch not
+ruled (`engine/kernel/S5B_RESULTS.md`): the allocator, the wall with the element and the molecule-type column
+equal the referee by bits, and the element's framed run ends in frame 59. Five needs sit inside those campaigns
+and are named where they land: momentum on the composite's faces (149), a law between two coarse elements and a
+certificate across a re-root (150), the locality test and the allocator's price (151). Not part of the
+milestone, and unchanged by it: the water is a declared model with no checked relation from the walk; the
+long-wave viscosity is campaign 27's; the finest clock is the molecular step.
 
 - **149. A composite carried without its members.** A coarse element in S5a keeps every member molecule in
   memory and moves it every step, so coarsening saves pair work and not state. Can a composite be carried on its
   totals alone (mass, momentum, centre, count, banked energy), its members created when it is handed down, with a
   closure certificate that is a statistic with a stated floor? Deliverable: the stake, the kernel tier and its
-  referee. Ends it: a hand-down whose closure defect stays above the stated floor at every ensemble tried, in which
-  case a mesh level holds its members and the 1 km count is the molecules'. Records so far: none; S5a's exact
-  hand-over on kept members, `|q1 + q2|` = `5.57e-14` kJ/mol against `1.47e-11` (`S5_RESULTS.md`, M6).
+  referee. The totals carry momentum on the composite's faces: the registered tier is the face chart (`D = 0.180`,
+  SE `0.058`, `standard/registry/tiers.fluid_element.json`) and S5a's element carries the cell chart's variables
+  (`0.622` at 200 m/s; `engine/SCAFFOLD.md` §15.4, decided item 3). Ends it: a hand-down whose closure defect
+  stays above the stated floor at every ensemble tried, in which case a mesh level holds its members and the 1 km
+  count is the molecules'. Records so far: the certificate's form, proved for a generated scene
+  (`lean/CIRISHolon/SceneCert.lean`: the section law `v (gen c s) = c` exact, the match a transport cost against a
+  reference sample frozen first, `stacked_le` joining them as `K · cost + n · ε`; `Ladder.lean`,
+  `ScenePopulation.lean`; `OBJECT.md`, "The scene certificate"), with no generator run on a held-out scene
+  (campaign 33); the floor's derived shape at equilibrium, `D_floor = 1/√(½·f·N_cell)`
+  (`conformance/water_observatory/FLUID_ELEMENT_RESPONSE.md` §3); S5a's exact hand-over on kept members,
+  `|q1 + q2|` = `5.57e-14` kJ/mol against `1.47e-11` (`S5_RESULTS.md`, M6). Owed: a generator of members with a
+  bit-exact draw, and its reference sample frozen from kept-member runs before the generator is read.
 - **150. The element of elements.** The same hand-over one level up: nine parents of 3 x 3 x 4 cells on the slab
   tiled 3 x 3, 1,296 molecules. Deliverable: the stake of `engine/kernel/S5_LEVEL2_STAKE_DRAFT.md` frozen, built
-  and read (gates L0 to L5b, nine plants). Ends it: branch (d) of the draft, the parent's law worse than doing
-  nothing at 16 frames. Needs S5b green and the cell walk landed on S5a. Records so far: the draft.
-- **151. The coarse law's price at each level.** How a price compounds over levels is on no page of the record.
-  Deliverable: the element law's horizon at level 1 (S5b's M5b), the same read at level 2 (campaign 150's L5 and
-  L5b), and their ratio; then the rule for 26 levels as a stake of its own. Ends it: a ratio that puts the kept
-  share under the register's window at level 3. Records so far: one read at one level, `0.039 +- 0.0073` for a
-  fluid element (`standard/registry/tiers.fluid_element.json`).
+  and read (gates L0 to L5b, nine plants), and the gate that carries a certificate across a re-root: a 64-bit
+  count of elements holds 13 threefold levels (`27^13 < 2^64 < 27^14`), the mesh has 26, and
+  `engine/MESH_DESIGN.md` refuses a multi-tier mesh until that gate lands (it cites
+  `cert_does_not_transport_across_reroot` of `CIRISOntology/Core/GrainFloor.lean`). Ends it: branch (d) of the
+  draft, the parent's law worse than doing nothing at 16 frames. Needs a law between two coarse elements: S5a's
+  element skips every pair of two coarse molecules, so two elements pass through one another (oxygens of
+  different elements 0.306 Å apart after 32 frames), a hand-over then opens their pairs (frame 43: the nearest
+  oxygens 1.770 Å apart, the largest pair energy 2,515.871 kJ/mol, `m_temp` 226.54 K to 1,240.52 K), and the
+  framed run ends in frame 59 (`engine/kernel/S5B_RESULTS.md`); the draft's parent is built of these elements.
+  Needs also a pair search for 1,296 molecules that keeps the `i < j` order of pairs: a refused pair leaves no
+  trace in the force pass, so such a search moves no pin (839,160 pair tests a step against S5a's 10,296).
+  Records so far: the draft; the stacking condition `hi.step = lo.rate` (`lean/CIRISHolon/Tier.lean`, `stack`)
+  and exact counts across levels (`ScenePopulation.lean`, `pop_comp`).
+- **151. The coarse law's price at each level.** The bounds by which a price compounds are proved; the numbers
+  that enter them are not measured. Deliverable: the element law's horizon at level 1 (S5b's M5b), the same read
+  at level 2 (campaign 150's L5 and L5b), and their ratio; the locality test, one cell certified with prescribed
+  coarse neighbours across boundary families, with S5's frame as the instrument (RESPONSE-2 of
+  `conformance/water_observatory/RESPONSE1_PREREG.md` §7, not run; `FLUID_ELEMENT_RESPONSE.md` §4 composes cells
+  on it); the allocator's price per composite in place of `read = 1` (`engine/SCAFFOLD.md` §15.5, "not built");
+  then the rule for 26 levels as a stake of its own. Ends it: a ratio that puts the kept share under the
+  register's window at level 3. Records so far: errors add along a stack (`lean/CIRISHolon/Budget.lean`,
+  `lipDependsWithin_comp` and `horizonBudget_le_of_nonexpansive`; `StatClosure.lean`, `pooled_le_of_cells`;
+  `SceneCert.lean`, `stacked_le`); two derived shapes, the block chart's one-step defect equal to its boundary
+  fraction `W(b) = 1 − max(0, b−2)²/b²` on all 4,608 lattice-gas laws (`conformance/mesh/LG_RESULTS.md`) and the
+  equilibrium floor `1/√(½·f·N_cell)`; one read at one level, `0.039 +- 0.0073` for a fluid element
+  (`standard/registry/tiers.fluid_element.json`); the level-1 horizon on the slab, read by S5b: the ratio of the
+  framed run's distance from the unframed run to the unframed run's own displacement is 0.479750 at 16 frames
+  and at most 0.892765 in the 58 frames that exist, and the framed run ends in frame 59
+  (`engine/kernel/S5B_RESULTS.md`).
 - **152. A coarse composite stepped once in its own frame.** A tier-`j` frame is `3^j` frames; the kernel steps
   every composite at the molecular step. Deliverable: the stake for a level-`j` composite advanced once in `3^j`
   finest steps with its ledger closed, and on the walk's side the encounter's closure a tier frame, which reads
   `0.2207` today (`engine/kernel/SPEC_READER.md`). Ends it: a coarse step whose ledger does not close within the
-  bound of M6's form at any declared ratio. Records so far: none.
+  bound of M6's form at any declared ratio. Records so far: the halo a region needs to step `n` times between
+  exchanges, exactly `n·r` cells, and its replay from its own receipts (`engine/MESH_DESIGN.md` §4.2); the
+  cadence the fluid element was read at, one sound crossing `τ = a/c_s` (`FLUID_ELEMENT_RESPONSE.md` §3); the
+  steps at which a coarse view refreshes with zero defect (`lean/CIRISHolon/Grain.lean`). No exchange between two
+  rates with the ledger closed is staked.
 
 ### The stabilizer-rank board and the QVM
 
@@ -1863,7 +1902,7 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
 | frame orientation | `omega/frame-orient1-run` | the instrument, in the bank ref |
 | the nucleus | `nucleus/path` | HADRON3D-G's draft 3 on main; further drafts and reviews in the bank ref |
 | kernel tiers | `kernel/draw-abi`, `kernel/d1`, `scaffold/s5`, `scaffold/q0` | work in progress, in the bank refs |
-| the water cube, S5a | `worktree-water-cube-relational-kernel` | S5a certified at branch (g) on its own module `kernel_s5.wasm`, SPEC_S5 Amendments 1 to 11, `S5_RESULTS.md`; the milestone and campaigns 149 to 152 above (added 2026-12-22) |
+| the water cube, S5a and S5b | `worktree-water-cube-relational-kernel` | S5a certified at branch (g) and shipped, `S5_RESULTS.md`; S5b read, its gates green and its branch not ruled, `S5B_RESULTS.md`; both on their own module `kernel_s5.wasm`, SPEC_S5 Amendments 1 to 17; the milestone and campaigns 149 to 152 above (added 2026-12-22) |
 | unification | `unify/mesons-mps`, `explore/3c` | work in progress, in the bank refs (CELL1B, MASSES1B, WEAK-1 and WEAK-1B stakes and the weak module are on main) |
 
 ### Held

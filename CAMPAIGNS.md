@@ -1698,11 +1698,16 @@ stands S5r, read at branch (f) with its six gates green on two runs and its ship
 the law between two coarse elements is one rule in two forms, a pair skipped only while its two molecules move
 as one object, with the hand-over between the drift and the force pass. Under both forms the framed slab runs
 512 frames and the frame returns what it borrowed: with everything refined `|m_work|` is `3.1e-12` to `1.3e-11`
-kJ/mol against a derived bound of `2.0e-6` to `6.3e-6`. The register carries these as statements `holonc` checks
-(`standard/registry/`): S5a as `kernel.water` and S5r as `kernel.water_rule`, each certificate citing its record
-and its module by digest and the CI gate by its line; S5r's stake as `kernel.stake_s5r`, scored at (f); and
-S5m's as `kernel.stake_s5m`, not scored. A kernel stake's frozen bytes are in `engine/kernel/stakes/`, each file
-its freeze commit's text. Five needs sit inside those campaigns
+kJ/mol against a derived bound of `2.0e-6` to `6.3e-6`. Above S5r stands S5m, read at branch (h) with its nine
+gates green on three runs and its shipping not ruled (`engine/kernel/S5M_RESULTS.md`; `engine/SCAFFOLD.md` §15.7,
+`engine/kernel/SPEC_S5.md` Amendments 21 to 25): on the slab tiled 3 x 3, 1,296 molecules, the coarse set is at
+rest on the ground, nothing beyond 24.993 Å of the frame's centre enters an evaluation, and a framed step costs
+1.15 to 1.32 ms against the reference's 5.20 to 5.31 ms on the same molecules. The register carries these as
+statements `holonc` checks (`standard/registry/`): S5a as `kernel.water`, S5r as `kernel.water_rule` and S5m as
+`kernel.water_ground`, each naming its module and each certificate citing its record by digest and, where a CI
+gate reads it, the gate by its line; S5r's stake as `kernel.stake_s5r`, scored at (f); and S5m's as
+`kernel.stake_s5m`, scored at (h). A kernel stake's frozen bytes are in `engine/kernel/stakes/`, each file its
+freeze commit's text. Five needs sit inside those campaigns
 and are named where they land: momentum on the composite's faces (149), a law between two coarse elements and a
 certificate across a re-root (150), the locality test and the allocator's price (151). Not part of the
 milestone, and unchanged by it: the water is a declared model with no checked relation from the walk; the
@@ -1744,13 +1749,22 @@ long-wave viscosity is campaign 27's; the finest clock is the molecular step.
   198 to 712 kJ/mol, on the steps that refine (scratch, `engine/kernel/s5b_runs/rescue_scratch/README.md`).
   S5r's branch (f) puts the level-2 stake on the second form, in which the pairs between closed composites
   cost nothing; the first form is its control.
-  That stake is frozen as S5m (`engine/SCAFFOLD.md` §15.7, `engine/kernel/SPEC_S5.md` Amendments 21 to 23; in the
-  register `kernel.stake_s5m`, not scored): rule 3, the coarse set at rest on the ground, with a guard of one
-  cell edge, on the slab tiled 3 x 3. Its referee is built and its pins are written
-  (`engine/kernel/pins5m.json`, `PINS5M_SHAPE.md`); the hand-written kernel, its gates and its plants are owed,
-  and no branch is read.
-  Needs also a pair search for 1,296 molecules that keeps the `i < j` order of pairs: a refused pair leaves no
-  trace in the force pass, so such a search moves no pin (839,160 pair tests a step against S5a's 10,296).
+  That stake is S5m, read at branch (h) (`engine/kernel/S5M_RESULTS.md`; `engine/SCAFFOLD.md` §15.7,
+  `engine/kernel/SPEC_S5.md` Amendments 21 to 25; in the register `kernel.stake_s5m`, scored): rule 3, the
+  coarse set at rest on the ground, with a guard of one cell edge, on the slab tiled 3 x 3. Nine gates are green
+  on three runs, the kernel equals the referee by bits after 7,277 calls on two modules built from one text, and
+  22 of 22 plants are caught. Every framed run returns from 512 frames, one of them under a frame that walks one
+  slab side; every pair that left the force pass returned with the energy it left with, by bits (27,224 to
+  33,742 pairs on nine slabs), and `|m_work|` with everything refined is `7.3e-12` to `7.3e-11` kJ/mol against
+  `3.8e-4` to `4.0e-4`. Moved by 0.25 Å, the 269 and 250 molecules beyond 24.993 Å of the frame's centre change
+  no bit outside themselves. A framed step costs 1.17, 1.15 and 1.32 ms against `WaterMd`'s 5.20, 5.28 and 5.31
+  on the same molecules. S5m holds every molecule in memory and reads no certificate and nothing at 1 km: branch
+  (h) puts the next stake on the records themselves, this campaign's certificate across a re-root and campaign
+  149's totals.
+  Needs also, for the unframed step alone, a pair search for 1,296 molecules that keeps the `i < j` order of
+  pairs: a refused pair leaves no trace in the force pass, so such a search moves no pin (839,160 pair tests a
+  step against S5a's 10,296). Unframed, the mesh module's step reads 6.9 ms against `WaterMd`'s 5.2; under a
+  frame a row at rest tests its own chain and no other molecule.
   Records so far: the draft; the stacking condition `hi.step = lo.rate` (`lean/CIRISHolon/Tier.lean`, `stack`)
   and exact counts across levels (`ScenePopulation.lean`, `pop_comp`).
 - **151. The coarse law's price at each level.** The bounds by which a price compounds are proved; the numbers
@@ -1771,7 +1785,12 @@ long-wave viscosity is campaign 27's; the finest clock is the molecular step.
   (`engine/kernel/S5B_RESULTS.md`); under S5r's rule all 512 frames exist, the ratio reads 0.45 to 0.52 at 16
   frames and first reaches 1.0 in frames 56 to 401, beside a floor (two unframed runs `1e-10` Å apart) that
   reaches 1.0 in frames 416 and 487; the fine molecules read 278.90 to 291.22 K against the unframed run's
-  294.39 K (`engine/kernel/S5R_RESULTS.md`).
+  294.39 K (`engine/kernel/S5R_RESULTS.md`); the read one level up, S5m's L5 and L5b under rule 3: on nine slabs
+  the ratio at 16 frames is 0.5481 and 0.4426 against 0.5444 and 0.4417 on one slab, 1.0068 and 1.0020 times the
+  slab's, and first reaches 1.0 in frames 88 and 255 against 180 and 58; the floor over the same molecules reads
+  `2.8e-12` at 16 frames and reaches 1.0 in no frame of the 512; the fine molecules read 276.16 and 296.62 K
+  against the unframed run's 296.72 K (`engine/kernel/S5M_RESULTS.md`). RESPONSE-2 and the allocator's price are
+  not built.
 - **152. A coarse composite stepped once in its own frame.** A tier-`j` frame is `3^j` frames; the kernel steps
   every composite at the molecular step. Deliverable: the stake for a level-`j` composite advanced once in `3^j`
   finest steps with its ledger closed, and on the walk's side the encounter's closure a tier frame, which reads
@@ -1929,7 +1948,7 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
 | frame orientation | `omega/frame-orient1-run` | the instrument, in the bank ref |
 | the nucleus | `nucleus/path` | HADRON3D-G's draft 3 on main; further drafts and reviews in the bank ref |
 | kernel tiers | `kernel/draw-abi`, `kernel/d1`, `scaffold/s5`, `scaffold/q0` | work in progress, in the bank refs |
-| the water cube, S5a, S5b and S5r | `worktree-water-cube-relational-kernel` | S5a certified at branch (g) and shipped, `S5_RESULTS.md`; S5b read, its gates green and its branch not ruled, `S5B_RESULTS.md`; S5r read at branch (f), its gates green and its shipping not ruled, `S5R_RESULTS.md`; all on their own module `kernel_s5.wasm`, SPEC_S5 Amendments 1 to 20; the milestone and campaigns 149 to 152 above (added 2026-12-22) |
+| the water cube, S5a, S5b, S5r and S5m | `worktree-water-cube-relational-kernel` | S5a certified at branch (g) and shipped, `S5_RESULTS.md`; S5b read, its gates green and its branch not ruled, `S5B_RESULTS.md`; S5r read at branch (f), its gates green and its shipping not ruled, `S5R_RESULTS.md`; S5m read at branch (h), its gates green and its shipping not ruled, `S5M_RESULTS.md`; on their own modules `kernel_s5.wasm` and `kernel_s5m.wasm`, SPEC_S5 Amendments 1 to 25; the milestone and campaigns 149 to 152 above (added 2026-12-22) |
 | unification | `unify/mesons-mps`, `explore/3c` | work in progress, in the bank refs (CELL1B, MASSES1B, WEAK-1 and WEAK-1B stakes and the weak module are on main) |
 
 ### Held

@@ -87,8 +87,27 @@ that lists every file and every item not copied.
 - **S5r's step.** Unframed, this module's median batch is 0.984 to 0.985 of S5a's shipped module's; its least
   batch is 1.09 to 1.15 times ahead of `WaterMd`'s in 8 of 8 rounds (475 to 504 µs a step against 546 to 557).
   A framed step under rule 2 is 0.87 to 0.89 of the unframed step.
-- **Waits on the lead:** the ruling on S5b's branch and on whether S5b ships; whether S5r ships; the two
-  drafts; the texts listed below.
+- **S5m staked, built and read: branch (h)** (`engine/kernel/S5M_RESULTS.md`, logs in
+  `engine/kernel/s5m_runs/`; `engine/SCAFFOLD.md` §15.7 and `SPEC_S5.md` Amendment 21, committed alone at
+  `91540dad` before any S5m code; Amendments 22 to 25, each committed alone before the run it governs). Rule 3:
+  the coarse set at rest as one object of the cube's mass, a lone molecule handed up one cell edge beyond the
+  box, on the slab tiled 3 x 3 (1,296 molecules). One hand-written text builds two modules: `kernel_s5.wasm`
+  (`aa11f176…`, 171,889 bytes, 144 molecules) and `kernel_s5m.wasm` (`115ccdf0…`, 66,207 bytes, 1,296).
+  `gate5m.mjs` 9 of 9 on three runs; the kernel equals the referee by bits after 7,277 calls; 22 of 22 S5m
+  plants, 36 of 36 S5a plants, 12 of 12 S5b plants, 12 of 12 S5r plants, the joined half 10 of 10; L0 5 of 5.
+- **S5m's read.** All five framed runs return from 512 frames, one under a frame that walks one slab side.
+  Every pair that left returned with the energy it left with, by bits (27,224 to 33,742 pairs on nine slabs).
+  Moved by 0.25 Å, the 269 and 250 molecules beyond 24.993 Å of the frame's centre change no bit outside
+  themselves. The ratio at 16 frames reads 0.5481 and 0.4426 on nine slabs against 0.5444 and 0.4417 on one.
+  The fine molecules read 276.16 to 296.62 K against 296.72 K.
+- **S5m's step.** A framed step on 1,296 molecules is 1.17, 1.15 and 1.32 ms (the median of five processes, in
+  three runs) against `WaterMd`'s 5.20, 5.28 and 5.31 on the same molecules. Unframed the mesh module's step is
+  6.9 ms, above `WaterMd`'s; `kernel_s5.wasm` on the slab reads 0.5 to 3.2 % above S5r's module.
+- **Waits on the lead:** the ruling on S5b's branch and on whether S5b ships; whether S5r ships; whether S5m
+  ships; the two drafts; the texts listed below. Root-document texts written under the word "go autonomous
+  from here" since S5r: `engine/SCAFFOLD.md` §15.7 and the S5m row of §15.2's table, `CAMPAIGNS.md`'s S5m
+  sentences, SPEC_S5 Amendments 21 to 25, and the register's statements `kernel.water`, `kernel.water_rule`,
+  `kernel.water_ground`, `kernel.stake_s5r` and `kernel.stake_s5m`.
 
 ## Picked back up (2026-12-22): S5a at branch (g)
 

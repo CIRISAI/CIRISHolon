@@ -530,9 +530,9 @@ cargo run -q --release -p holon-kernel-ref --example pin5 2>/dev/null >/dev/null
   && ok "the kernel, S5a, S5b and S5r: the committed kernel_s5.wasm meets the referee's pins (S5a 8 gates, S5b 6 gates, S5r 6 gates; S5_RESULTS.md, S5B_RESULTS.md, S5R_RESULTS.md)" \
   || no "the kernel, S5a, S5b and S5r: the committed kernel_s5.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5; the same for pin5b, pin5b -- --horizon and pin5r; cd kernel; sha256sum -c pins5.sha256; node gate5r.mjs --no-cost)"
 
-# S5m (2026-12-22, SCAFFOLD 15.7; SPEC_S5 Amendments 21 to 24): the element of elements on the ground, on the slab
-# tiled 3 x 3. Staked and not scored (standard/registry/kernel.stake_s5m.json). The referee's L0 is in the
-# holon-kernel-ref tests above. pin5m writes pins5m.json again; pins5m.sha256 holds it and the mesh module,
+# S5m (2026-12-22, SCAFFOLD 15.7; SPEC_S5 Amendments 21 to 25): the element of elements on the ground, on the slab
+# tiled 3 x 3. Read at branch (h) (kernel/S5M_RESULTS.md; standard/registry/kernel.stake_s5m.json). The referee's L0
+# is in the holon-kernel-ref tests above. pin5m writes pins5m.json again; pins5m.sha256 holds it and the mesh module,
 # kernel_s5m.wasm, which kernel/build_s5m.sh builds from kernel_s5.wasm's own S5 text on a memory of 503 pages
 # (kernel/src_s5m/00_memory.wat). gate5m.mjs reads L1, L3 to L7 and L9 on the two committed modules. L2 is the gate
 # above, on the same kernel_s5.wasm, and is left out here (--no-l2); L10, the cost, is a quiet-machine run (--no-cost).

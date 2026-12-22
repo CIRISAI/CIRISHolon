@@ -44,6 +44,14 @@
         "value": "bb7623fe1051eff9ad393591b5ea6df11b72f568cd910cd1e821c37d6a18e90a"
       },
       "at": "2026-12-22"
+    },
+    {
+      "path": "engine/kernel/stakes/S5M_AMENDMENT_25.md",
+      "digest": {
+        "alg": "sha-256",
+        "value": "054ab62268a878cf128e505763e1c089d0ca674616ccc8ace039367d21810699"
+      },
+      "at": "2026-12-22"
     }
   ],
   "branches": [
@@ -90,16 +98,42 @@
   ],
   "for": [
     {
-      "holon": "kernel.water_rule"
+      "holon": "kernel.water_ground"
     }
   ],
-  "state": "not_scored",
+  "state": "scored",
+  "read": {
+    "branches": [
+      "h"
+    ],
+    "at": "2026-12-22",
+    "evidence": [
+      {
+        "path": "engine/kernel/S5M_RESULTS.md",
+        "digest": {
+          "alg": "sha-256",
+          "value": "e5b8d5d802632eb2843b411e7f976c519702417d85e45abbbd6e40033eaf78d7"
+        },
+        "quote": "**The branch is (h).** Every gate is green: level 2 stands on the ground."
+      },
+      {
+        "path": "engine/kernel/S5M_RESULTS.md",
+        "digest": {
+          "alg": "sha-256",
+          "value": "e5b8d5d802632eb2843b411e7f976c519702417d85e45abbbd6e40033eaf78d7"
+        },
+        "quote": "Nine gates are green on three runs with every gate line and read line equal but L10's two; 22 of 22 plants are caught."
+      },
+      {
+        "gate": "the kernel, S5m: the committed kernel_s5.wasm and kernel_s5m.wasm meet the referee's pins (pins5m.sha256; S5m 7 gates, L2 the gate above, L10 a quiet-machine run)"
+      }
+    ]
+  },
   "not_claimed": [
-    "No branch is read. The referee is built and its pins are written (engine/kernel/pins5m.json). The hand-written kernel is built as two modules (engine/kernel/kernel_s5.wasm, engine/kernel/kernel_s5m.wasm) with its gates (gate5m.mjs) and its plants (plants5m.mjs); the staked read, two runs of every gate with L2 and L10 in them and the plants, is not taken.",
     "The frozen file is engine/SCAFFOLD.md §15.7 as commit 91540dad holds it, and each amendment is its section of engine/kernel/SPEC_S5.md as its own commit holds it (engine/kernel/stakes/FROZEN.tsv; check.sh compares them with the commits). Amendment 21 was committed with the stake.",
+    "Branch (a) fired at the referee's first run on L0 (b), a fault of the test's own record, answered by Amendment 23 before any kernel line was written. The first run of the plants read 20 of 22 by a fault of one read line of the gate, answered by Amendment 25 before the rerun; the read is of three runs of the gate and the plants' second run.",
+    "L10's protocol (Amendment 24 item 1) was written after its sign had been seen on a shared machine. The amendment says so.",
+    "The CI gate cited reads seven of the nine gates; L2 is the gate of `kernel.water_rule` and L10 is a quiet-machine run.",
     "The stake's one review was the session's own."
-  ],
-  "owed": [
-    "Two runs of gate5m.mjs with L2 and L10 read, the four plant files on the new source, and the read."
   ]
 }

@@ -1,0 +1,111 @@
+control: gate5b.mjs (and gate5.mjs inside it) on the unplanted kernel_s5.wasm, exit 0, red none (16 s)
+  :   | M1 bits: PASS
+  :   | M2 the DECLARED inputs: PASS
+  :   | M3 the record regenerated: PASS
+  :   | M4 conservation: PASS
+  :   | M6 closure, the fence, and the across-the-face rule: PASS
+  :   | M7 one holon per composite: PASS
+  :   | M9 regime: PASS
+  :   | M11 the table kinds: PASS
+  :   | S5a kernel gates: 8/8
+  : M8 Ring against Bits: PASS
+  : M12 the kinds together: PASS
+  : M13 the molecule-type column: PASS
+  :   M13 read: (viii) gate5.mjs on this module: S5a kernel gates: 8/8
+  : M9 regime: PASS
+  : S5b kernel gates: 4/4 (M5 and M5b not read)
+control, horizon5 on: gate5b.mjs (and gate5.mjs inside it) on the unplanted kernel_s5.wasm, exit 0, red none (15 s)
+  :   | M1 bits: PASS
+  :   | M2 the DECLARED inputs: PASS
+  :   | M3 the record regenerated: PASS
+  :   | M4 conservation: PASS
+  :   | M6 closure, the fence, and the across-the-face rule: PASS
+  :   | M7 one holon per composite: PASS
+  :   | M9 regime: PASS
+  :   | M11 the table kinds: PASS
+  :   | S5a kernel gates: 8/8
+  : M8 Ring against Bits: PASS
+  : M12 the kinds together: PASS
+  : M13 the molecule-type column: PASS
+  :   M13 read: (viii) gate5.mjs on this module: S5a kernel gates: 8/8
+  : M9 regime: PASS
+  : M5 fine meets coarse at 16 frames: PASS
+  : M5b the horizon: PASS
+  : S5b kernel gates: 6/6
+CAUGHT wall_force_not_in_element_kick (the wall force left out of the element's kick sum): red M12,M13 (named M12; allowed M12,M1,M13; exit 1, 18 s)
+  + M12 the kinds together: FAIL (scene4.recs[5].f5 got=0xec32669a74fcae65 pinned=0x63ef3855ce49bf8c; momentum change over the coarse steps less the wall's impulse x -9.505143e-12, y 0.000000e+0, z 1.546441e+1 amu A/ps, not within m_mom_bound 3.838400e-9)
+  + M12 read: scene4: differs from Mirror's at the fifteen calls and the end
+  + M12 read: (i) the first molecule's centre of mass at 0.665563 at the start (ceiling 0.3); at the eight coarse steps both coarse at 8 of 8, m_e_pot 1.129654, 1.077229, 1.026048, 0.976114, 0.927425, 0.879981, 0.833784, 0.788831 kJ/mol, bit-equal to 0.5 K delta^2 from the kernel's sites at 8 of 8
+  + M12 read: (ii) q1 -4.3515926066674, -U 0.9176524423280, q2 4.3515926066672, +U' -1.3296502070320; |q1 + q2| 1.536549e-13 against 2.632585e-11 (sum m|v|_1 1.508502e+2, x_max 12.254972, v_max 20.430171)
+  + M12 read: (iii) over the eight coarse steps the momentum changed by x -9.505143e-12, y 0.000000e+0, z -2.432412e+0 amu A/ps; the wall's impulse in z -1.789682e+1 (push -9.7296, -9.5064, -9.2832, -9.0600, -8.8368, -8.6136, -8.3904, -8.1672 kJ/mol/A); residual x -9.505143e-12, y 0.000000e+0, z 1.546441e+1 against m_mom_bound 3.838400e-9
+  + M13 the molecule-type column: FAIL (types5.frames[5].state got=0x6212858242af3aa5 pinned=0x32e6ccd997c0ea51)
+  + M13 read: (i) types5: differs from Mirror's (init, 64 steps, m_rigid of 0, 2, 4, six frames, the ledger); MOLTYPE5 as shipped equals the pinned rows; types 0/1/2: 58/58/28; T after step 1 545.50 K, after step 64 811.79 K
+  + M13 read: (iv) largest constraint deviation 2.862155e-13 A after the 64 steps, 2.794431e-13 A after the frames; (v) marks read at 6 frames: 374+144, 374+144, 374+72, 278+75, 256+74, 204+72 (site marks + composites), most records 518; (vii) 58 of 58 slots at or above nsites read +0.0 in R5, V5 and F5
+CAUGHT bath_left_on_under_frame (the bath left on under a frame): red M1,M6,M12,M13 (named M12; allowed M12,M13,M1,M6,M4; exit 1, 14 s)
+  + | M1 bits: FAIL (framed5.frames[16].state got=0x6e48f812e1978e81 pinned=0x83632942341a67e2; fence5[3].state got=0x2a7c4e91ef8271e4 pinned=0x2ac457c86b2cd635)
+  + |   M1 read: 6 of 8 scripts equal their pins at every call; differ: framed5, fence5
+  + |   M4 read: framed5: ledger_count 58 against 2 E = 76
+  + |   M4 read: framed5: work equals the ledger's left-to-right sum at 32 of 32 frames; largest |(elf - work) - l0| 1.717100e+2 at frame 32 against its bound 2.270329e+2 (W_u 3.539796e+1, ke_u 1.092602e+3, sum |q| 5.915049e+3); framed wander 1.739455e+2; ledger_count 58; transitions 209
+  + | M6 closure, the fence, and the across-the-face rule: FAIL (fence5: dir-3 row 0 at ledger row 1 quantity 0xc002f8fe76a6a182, pinned at row 1 0xc0039095e9d07e3e; framed5: dir-3 row 0 at ledger row 1 quantity 0x4064107682adefd0, pinned at row 1 0x40640e502eda6ee2)
+  + |   M6 read: q1 -3.2625517511124, -U -2.3715791005708, q2 3.2625517511203, +U' 2.3888049686242; |q1 + q2| 7.962075e-12 against 2.631309e-11 (sum m|v|_1 1.462510e+2, x_max 12.660559)
+  + |   M6 read: fence5 0 of 2 dir-3 quantities equal the pinned ledger's by bits; framed5 0 of 38 dir-3 quantities equal the pinned ledger's by bits
+  + M12 the kinds together: FAIL (scene4.recs[2].bath_on got=1 pinned=0; momentum change over the coarse steps less the wall's impulse x -1.472960e-11, y 0.000000e+0, z -1.616120e+1 amu A/ps, not within m_mom_bound 3.835456e-9; bath_on5 after each call 0,1,1,1,1,1,1,1,1,1,1,1,1,1,1, want 1 after m_init_b and 0 after every later call)
+  + M12 read: scene4: differs from Mirror's at the fifteen calls and the end
+  + M12 read: (i) the first molecule's centre of mass at 0.665563 at the start (ceiling 0.3); at the eight coarse steps both coarse at 8 of 8, m_e_pot 0.670975, 0.617598, 0.564576, 0.512240, 0.460914, 0.410913, 0.362538, 0.316086 kJ/mol, bit-equal to 0.5 K delta^2 from the kernel's sites at 8 of 8
+  + M12 read: (ii) q1 -7.4373734970903, -U 2.7716602118218, q2 7.4373734970909, +U' -3.2570759160537; |q1 + q2| 5.995204e-13 against 3.185916e-11 (sum m|v|_1 1.833481e+2, x_max 12.194569, v_max 26.343837)
+  + M12 read: (iii) over the eight coarse steps the momentum changed by x -1.472960e-11, y 0.000000e+0, z -2.923154e+1 amu A/ps; the wall's impulse in z -1.307034e+1 (push -7.6124, -7.3265, -7.0291, -6.7206, -6.4015, -6.0723, -5.7335, -5.3855 kJ/mol/A); residual x -1.472960e-11, y 0.000000e+0, z -1.616120e+1 against m_mom_bound 3.835456e-9
+  + M12 read: (iv) bath_on5 after each call 0,1,1,1,1,1,1,1,1,1,1,1,1,1,1; ledger dirs 1,3,2,3; (v) live 1, across 0, refusals 0, transitions 4, fine 32, skip 8; m_work equals the rows' sum
+  + M13 the molecule-type column: FAIL (types5.frames[0].state got=0xfb00daadbe5eb152 pinned=0x1a751b487b285249; gate5.mjs on this module: S5a kernel gates: 6/8 (red: M1, M6))
+  + M13 read: (i) types5: differs from Mirror's (init, 64 steps, m_rigid of 0, 2, 4, six frames, the ledger); MOLTYPE5 as shipped equals the pinned rows; types 0/1/2: 58/58/28; T after step 1 545.50 K, after step 64 811.79 K
+  + M13 read: (iv) largest constraint deviation 2.862155e-13 A after the 64 steps, 2.843281e-13 A after the frames; (v) marks read at 6 frames: 374+144, 374+144, 374+71, 275+79, 253+74, 204+68 (site marks + composites), most records 518; (vii) 58 of 58 slots at or above nsites read +0.0 in R5, V5 and F5
+  + M13 read: (viii) gate5.mjs on this module: S5a kernel gates: 6/8
+CAUGHT mass_from_water_row (a type's mass read from the water row): red M13 (named M13; allowed M13,M1; exit 1, 14 s)
+  + M13 the molecule-type column: FAIL (types5.f5_init got=0x7b6f9e9de51fd2be pinned=0xc412ed640b91ad07)
+  + M13 read: (i) types5: differs from Mirror's (init, 64 steps, m_rigid of 0, 2, 4, six frames, the ledger); MOLTYPE5 as shipped equals the pinned rows; types 0/1/2: 58/58/28; T after step 1 10830.49 K, after step 64 5384.53 K
+  + M13 read: (ii) past the floor at the start: molecule 49 (type 2) by 0.3071, molecule 115 (type 1) by 0.4894
+  + M13 read: (iv) largest constraint deviation 2.959855e-13 A after the 64 steps, 2.891021e-13 A after the frames; (v) marks read at 6 frames: 374+144, 374+144, 374+91, 262+84, 252+73, 200+66 (site marks + composites), most records 518; (vii) 58 of 58 slots at or above nsites read +0.0 in R5, V5 and F5
+CAUGHT nsites_read_as_3 (nsites read as 3): red M13 (named M13; allowed M13,M1; exit 1, 15 s)
+  + M13 the molecule-type column: FAIL (types5.init_ret got=0 pinned=1; scene 5's floor reads 0, want -9.0; past the floor at the start: none; want one of type 1 and one of type 2; ext5 in scene 5 0x0000000000000000 (0), want 1.2)
+  + M13 read: (i) types5: differs from Mirror's (init, 64 steps, m_rigid of 0, 2, 4, six frames, the ledger); MOLTYPE5 as shipped equals the pinned rows; types 0/1/2: 0/0/0; T after step 1 0.00 K, after step 64 0.00 K
+  + M13 read: (ii) past the floor at the start: none
+  + M13 read: (iv) largest constraint deviation 0.000000e+0 A after the 64 steps, 0.000000e+0 A after the frames; (v) marks read at 6 frames: 0+0, 0+0, 0+0, 0+0, 0+0, 0+0 (site marks + composites), most records 0; (vii) 0 of 0 slots at or above nsites read +0.0 in R5, V5 and F5
+  + M13 read: (i) types5b (row 0 with mass[2] = 1.5): the eight state digests equal Mirror's; (iii) ext5 0 in scene 5, 0.9572 after m_init(1, fnv1)
+CAUGHT ncons_read_as_3 (ncons read as 3): red M13 (named M13; allowed M13,M1; exit 1, 15 s)
+  + M13 the molecule-type column: FAIL (types5 trapped: float unrepresentable in integer range)
+  + M13 read: (i) types5b (row 0 with mass[2] = 1.5): the eight state digests equal Mirror's; (iii) ext5 not read in scene 5, 0.9572 after m_init(1, fnv1)
+  + M13 read: (vi) the refused rows (untied row 1 and m_init_b; row 2 of four sites and m_init_b; untied row 1 and m_init): [[0,1],[0,1],[1,0]]
+  + M13 read: (viii) gate5.mjs on this module: S5a kernel gates: 8/8
+  + M9 read: imports 0; memory 489 pages at all 13 reads (before and after every script); 21 of 21 bases by name equal the contract's (MTYPE5 0x1e8f400, MOLTYPE5 0x1e8f900); validate exit 0; regions: 55, last end 0x1e8fba0; exports 42 of 42 present
+  - M13 read: (i) types5b (row 0 with mass[2] = 1.5): the eight state digests equal Mirror's; (iii) ext5 1.2 in scene 5, 0.9572 after m_init(1, fnv1)
+  - M13 read: (vi) the refused rows (untied row 1 and m_init_b; row 2 of four sites and m_init_b; untied row 1 and m_init): [[0,1],[0,1],[1,0]]
+  - M13 read: (viii) gate5.mjs on this module: S5a kernel gates: 8/8
+CAUGHT bond_d_from_first_row (the constraint d read from the first row): red M13 (named M13; allowed M13,M1; exit 1, 13 s)
+  + M13 the molecule-type column: FAIL (types5.f5_init got=0xe71cf246216e4984 pinned=0xc412ed640b91ad07; ext5 in scene 5 0x3ff838efe48967cf (1.5139006545273224), want 1.2; largest constraint deviation 6.428000e-1 after the steps, 6.428000e-1 after the frames; want under 1e-6)
+  + M13 read: (i) types5: differs from Mirror's (init, 64 steps, m_rigid of 0, 2, 4, six frames, the ledger); MOLTYPE5 as shipped equals the pinned rows; types 0/1/2: 58/58/28; T after step 1 485.28 K, after step 64 1225.50 K
+  + M13 read: (iv) largest constraint deviation 6.428000e-1 A after the 64 steps, 6.428000e-1 A after the frames; (v) marks read at 6 frames: 374+144, 374+144, 374+94, 254+70, 200+66, 142+61 (site marks + composites), most records 518; (vii) 58 of 58 slots at or above nsites read +0.0 in R5, V5 and F5
+  + M13 read: (i) types5b (row 0 with mass[2] = 1.5): the eight state digests equal Mirror's; (iii) ext5 1.5139006545273224 in scene 5, 0.9572 after m_init(1, fnv1)
+CAUGHT bits_order_reversed (Bits compared with < instead of >): red M8 (named M8; allowed M8; exit 1, 13 s)
+  + M8 Ring against Bits: FAIL (alloc5.calls[18].ret got=3 pinned=24; after the third close at budget 72: Bits takes 3, fewer than Ring's 16; after the third close at budget 144: Bits takes 7, fewer than Ring's 26; after the third close at budget 216: Bits takes 13, fewer than Ring's 35; and 2 more)
+  + M8 read: alloc5: differs from the pins; composites 144 then 80 (elements alive 0 then 16)
+  + M8 read: before the third close Ring 24, 48, 72, 96, 120, 144 and Bits 24, 48, 72, 96, 120, 144: the same set at 6 of 6 budgets; after it Ring 16, 26, 35, 45, 58, 80 and Bits 3, 7, 13, 32, 56, 80
+  + M8 read: mode 2: m_alloc(1, 216) took 13; framed5 1, mode5 2, bath_on5 0; after m_frame(1) live 21, transitions 8, refusals 0, ledger rows 2; coarse molecules 8, handed up at the call 8, the sets equal
+CAUGHT ring_passes_over (Ring passing over a composite that does not fit): red M8 (named M8; allowed M8; exit 1, 14 s)
+  + M8 Ring against Bits: FAIL (alloc5.calls[12].ret got=20 pinned=16)
+  + M8 read: alloc5: differs from the pins; composites 144 then 80 (elements alive 0 then 16)
+  + M8 read: before the third close Ring 24, 48, 72, 96, 120, 144 and Bits 24, 48, 72, 96, 120, 144: the same set at 6 of 6 budgets; after it Ring 20, 26, 35, 45, 61, 80 and Bits 24, 48, 67, 73, 77, 80
+CAUGHT mode2_reads_the_box (mode 2 reading the frame's box in place of afine (added)): red M8 (named M8; allowed M8; exit 1, 14 s)
+  + M8 Ring against Bits: FAIL (alloc5.mode2.frame_ret got=240 pinned=266; after the mode 2 frame 80 molecules are coarse and 72 were members of an element with afine 0 at m_alloc(1, 216); the two sets differ)
+  + M8 read: alloc5: differs from the pins; composites 144 then 80 (elements alive 0 then 16)
+  + M8 read: mode 2: m_alloc(1, 216) took 67; framed5 1, mode5 2, bath_on5 0; after m_frame(1) live 23, transitions 80, refusals 0, ledger rows 2; coarse molecules 80, handed up at the call 72, the sets DIFFER
+CAUGHT type_refusal_left_out (the refusal of a type left out (added)): red M13 (named M13; allowed M13; exit 1, 14 s)
+  + M13 the molecule-type column: FAIL (refused[0].ret got=1 pinned=0; the refused rows (ret, init_refusals): [[1,0],[1,0],[1,0]], want [[0,1],[0,1],[1,0]])
+  + M13 read: (vi) the refused rows (untied row 1 and m_init_b; row 2 of four sites and m_init_b; untied row 1 and m_init): [[1,0],[1,0],[1,0]]
+CAUGHT lanes_whatever_row0 (the lanes taken whatever row 0 holds (added)): red M13 (named M13; allowed M13; exit 1, 14 s)
+  + M13 the molecule-type column: FAIL (types5b.states[0] got=0x616ced4b7b855586 pinned=0x6c33d9a4932aeb42)
+  + M13 read: (i) types5b (row 0 with mass[2] = 1.5): differs from Mirror's; (iii) ext5 1.2 in scene 5, 0.9572 after m_init(1, fnv1)
+CAUGHT cell_conversion_saturates (the cell conversions written as saturating (Amendment 17)): red M5b (named M5b; allowed M5b; exit 1, 15 s)
+  + M5b the horizon: FAIL (the script read 59 frames, the referee's 58; the first frame with ratio >= 1.0 reads 59, the referee's -1; the framed half did not trap; the referee halts in frame 59; horizon5.frames got=59 pinned=58)
+  + M5b read: 59 frames read (the referee's 58); ratio first reaches 1.0 at frame 59 (the referee's -1); the framed half does not trap (the referee's halt 59); ratio at frame 32: 0.764941 (fu 1.906858 A, uu 2.492819 A), frame 58: 0.833505 (fu 2.824738 A, uu 3.388987 A), frame 59: 5.510229 (fu 18.749427 A, uu 3.402659 A); the largest ratio in frames 1 to 59: 5.510229 at frame 59
+  + M5b read: ratio equals the pin by bits after 58 of 59 frames; every fu, uu and ratio read is finite: true; every pinned value of horizon5 DIFFERS: horizon5.frames got=59 pinned=58; rows drained 124, most in one frame 14; the framed half's m_work -1.299552637775e+16 kJ/mol equals the left-to-right sum of the drained rows' quantities
+  + M5b read: reported, gating nothing: the framed half's m_temp 167.81 K after frame 16, 2.550e+40 K after frame 59; its largest in frames 1 to 59: 2.550e+40 K after frame 59; its largest rise in one frame: 908.57 K after frame 58 to 2.550e+40 K after frame 59
+S5b plants: 12/12; 12 of 12 change a gate line or read line of the control

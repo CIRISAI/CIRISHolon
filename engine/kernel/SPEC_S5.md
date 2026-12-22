@@ -864,3 +864,47 @@ joined half, on its staged copies only: (a) the staged `build.sh` validates with
 `plants.sh`'s K7 plant, one `v128` instruction, becomes one relaxed-SIMD instruction, which item 1's flags
 reject. Each replacement must match exactly once or the half is red. The fork-base check (the sixteen files
 equal, built by the repository's `build.sh` with K7's flags to the fork base's digest) is unchanged.
+
+## Amendment 12, the research lead's word: a clear margin first (2026-12-22)
+
+**The word.** Asked whether parity with the referee ships S5a, the research lead answered: "Get a clear margin
+first, unroll the site loop, use lean to theorize the optimal".
+
+Written before any gate or plant is run on the edited source. What was already seen, in the scratch folder, each
+on a copy of the source, each with `m_state_digest` after `m_init(1, fnv1)` and 3,800 steps equal to the
+committed module's `0x2c4cc8147ff03dd5`, timed alternately with the committed module (0.562 to 0.590 ms):
+
+- The site loop unrolled (the oxygen pair alone, the eight pairs holding a hydrogen as four units of two lanes,
+  every sum taking its nine terms in the loop's order): 0.591 to 0.601 ms. Slower. With a unit skipped when
+  both its lanes are out: 0.586 to 0.595. Slower.
+- A pair with no site pair in leaving the force sums alone, and molecule `i`'s nine sums held for its row:
+  0.571 to 0.605 (one run 0.781 on a loaded machine). No gain.
+- The committed module with the pair loop removed reads 0.19 to 0.21 ms, and with every pair refused at the
+  molecule test 0.29 to 0.33: the 10,296 pair tests cost about 0.10 ms a step, more than any edit above moved.
+  On the slab after 2,000 steps 3,437 pairs pass the molecule test and 13,978 site pairs are in, 4.07 a
+  passing pair; 1,190 passing pairs hold none.
+- The pair test on two lanes (item 1): 0.506 to 0.527 ms. Stepping past two refused pairs at once: no gain
+  over item 1.
+
+1. **The pair test on two lanes.** At an even place in row `i` (the first `j`, the third, and so on) the test
+   of `j` and of `j + 1` is formed at once, lane 0 for `j` and lane 1 for `j + 1`; for a last `j` alone lane 1
+   repeats it and is not read. A lane is Amendment 9 item 3's text operation for operation: `o = r_i − r_j`,
+   `sh = L · (copysign(1, o) when |o| >= L/2, else copysign(0, o))`, `oo = o − sh` in x and y, `roo` as the
+   same sum of three products. `copysign(1, o)` a lane is `o`'s sign bit joined to `1.0`'s bits where
+   `|o| >= L/2` and to `+0.0`'s where not. When either lane's `|ox|` or `|oy|` is not under `1.4999 L`, both
+   molecules take the scalar text with `$m_round`, as before. A molecule is taken when its lane's
+   `roo >= R_MOL²` is false. The order of pairs, and every operation of a pair that is taken, is unchanged.
+2. **The site loop stays as Amendment 11 left it.** The unrolled form is measured slower and is not written
+   into the source. This is the research lead's named edit, tried and not kept; the readings are above.
+3. **Plant `:529`** gains the same fault a lane: `|o| >= L/2` becomes `|o| >= L` in the two lane expressions.
+   Its list is unchanged. No other plant's text moves.
+4. **The gate.** Every pin in `pins5.json` unchanged; `gate5.mjs` 8 of 8 on two runs with every line but
+   M10's equal to Amendment 11's; 36 of 36 plants; the joined half; M0. `WaterMd` is timed again the same day.
+5. **The counting, checked by Lean.** `engine/kernel/S5_STEP_BOUND.lean` (no import; `lean` 4.14.0, the
+   project's toolchain) states a cost model, one unit an issue of a division or square root carrying at most
+   two evaluations, and proves under it: nine site pairs need five units, and the unrolled schedule has five
+   against Amendment 11's six; 144 molecules' travel needs 72 units a constraint, which `$m_travel2` uses; a
+   pass tests 10,296 pairs, 5,184 units on two lanes row by row, and no row does better. The model counts
+   units, not time. The measurement above is where it fails: the five-unit schedule is the optimum of the
+   model and is slower than the six-unit one, because a pair holds 4.07 site pairs in of nine and the loop's
+   branch skips the rest. The file proves nothing about floating point; bit-equality is the pins'.

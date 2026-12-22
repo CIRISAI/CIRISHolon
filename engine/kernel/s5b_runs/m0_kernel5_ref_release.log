@@ -1,0 +1,70 @@
+running 11 tests
+test decimal_tie_check_convicts_ties ... ok
+test every_script_holds_the_specs_assertions ... [release] the eight scripts and M2 on Mirror: 30.6 s
+[release]   quench5   SHAKE max 52 sweeps, 0 at 200; round ties 0; ledger peak 0; list rebuilds 426, largest kept move 0.79996 A, misses 0; walls pushed at 7328 of 19001 passes; ekmean sums 19000
+[release]   slab5(0)  SHAKE max 52 sweeps, 0 at 200; round ties 0; ledger peak 0; list rebuilds 95, largest kept move 0.79962 A, misses 0; walls pushed at 351 of 2501 passes; ekmean sums 2500
+[release]   slab5(1)  SHAKE max 52 sweeps, 0 at 200; round ties 0; ledger peak 0; list rebuilds 78, largest kept move 0.79980 A, misses 0; walls pushed at 365 of 2001 passes; ekmean sums 2000
+[release]   rows5     SHAKE max 51 sweeps, 0 at 200; round ties 0; ledger peak 0; list rebuilds 3, largest kept move 0.78380 A, misses 0; walls pushed at 0 of 65 passes; ekmean sums 64
+[release]   framed5   SHAKE max 51 sweeps, 0 at 200; round ties 0; ledger peak 76; list rebuilds 11, largest kept move 0.79494 A, misses 0; walls pushed at 0 of 258 passes; ekmean sums 256
+[release]   wall5     SHAKE max 1 sweeps, 0 at 200; round ties 0; ledger peak 0; list rebuilds 1, largest kept move 0.02307 A, misses 0; walls pushed at 9 of 9 passes; ekmean sums 8
+[release]   wall5b    SHAKE max 1 sweeps, 0 at 200; round ties 0; ledger peak 0; list rebuilds 1, largest kept move 0.01734 A, misses 0; walls pushed at 9 of 9 passes; ekmean sums 8
+[release]   fence5    SHAKE max 42 sweeps, 0 at 200; round ties 0; ledger peak 4; list rebuilds 1, largest kept move 0.12328 A, misses 0; walls pushed at 0 of 57 passes; ekmean sums 56
+[release]   M0 (e) on Mirror's slab scripts, passes at which a wall pushed: quench5 7328 of 19001, slab5(0) 351 of 2501, slab5(1) 365 of 2001, rows5 0 of 65, framed5 0 of 258
+[release]   quench5 end: T 301.4336 K, state 0x83fe3948c3cbfc1b; M2 scenes [(0, 1), (0, 2), (1, 2), (1, 2), (1, 2), (1, 2)], tables [(0, 1), (0, 1), (0, 1)]
+[release]   slab5(0): wander 5.138637e1, mom peak 1.816e3 against bound 2.316e-5, O-H peak deviation 2.811e-13; slab5(1) ledger 0; rows5 end etest -3550.226581
+[release]   framed5: ledger 76 rows, transitions 282, refusals 1072, across 29, live 24, maxdeg 66, fine 331443, skip 94265, wander 59.8741
+[release]   fence5: init refusals [1, 2, 2, 2, 2, 2, 2, 2, 2]; refusals [8, 8, 16, 16, 24, 24] (hand 8, 8, 16, 16, 24, 24); across 1 (1); live 1 (1); transitions 4 (4); fine 48 (48); skip 8 (8)
+[release]     ledger row t 32 tier 5 dir 1 quantity -1.1417063050265 price 2
+[release]     ledger row t 33 tier 5 dir 3 quantity -2.4455984369995 price 1
+[release]     ledger row t 40 tier 5 dir 2 quantity 1.1417063050265 price 2
+[release]     ledger row t 41 tier 5 dir 3 quantity 2.4170721277440 price 1
+[release]   wall5: epot0 6.369507529843 (centres of mass z 12.465563, -11.134437; floor -10.815491, ceiling 12.0); after 8 steps oxygen vz -2.037400, 1.395776
+[release]   wall5b: epot0 4.777130647382 (centres of mass z 12.465563, -11.134437; floor -10.815491, ceiling 12.0); after 8 steps oxygen vz -1.533657, 1.050673
+ok
+test m0_a_the_exporters_statements_reprint_the_record ... [release] M0 (a): 21175 bytes regenerated against the record's 21175, equal byte for byte; 146 lines, 0 differ from data/water_slab.txt
+ok
+test m0_c_mirror_equals_watermd_after_every_step ... [release] the lockstep runs (Mirror on CONST5: this build's x6 and x12 are CONST5's) took 59.4 s
+[release] CONST5 sinh 0x3fe94e3447de6488; this profile 0x3fe94e3447de6488 (equal); correctly rounded 0x3fe94e3447de6488 (0.218 ulp from a midpoint)
+[release] CONST5 cosh 0x3fe39627438cdd40; this profile 0x3fe39627438cdd40 (equal); correctly rounded 0x3fe39627438cdd40 (0.003 ulp from a midpoint)
+[release] CONST5 x6   0x3f9577699dd496be; this profile 0x3f9577699dd496be (equal); correctly rounded 0x3f9577699dd496be (0.265 ulp from a midpoint); chain 0x3f9577699dd496bd (differs)
+[release] CONST5 x12  0x3f3cccf07412f390; this profile 0x3f3cccf07412f390 (equal); correctly rounded 0x3f3cccf07412f390 (0.040 ulp from a midpoint); chain 0x3f3cccf07412f38e (differs)
+[release] shadow-list limits: (R_MOL + SKIN)^2 powi 0x4056a1860f4e26aa mul 0x4056a1860f4e26aa; (SKIN/2)^2 powi 0x3fe47ae147ae147c mul 0x3fe47ae147ae147c
+[release] quench: 19000 steps; init equal; steps equal at every step; probe equal; Mirror 1.282 ms/step, WaterMd 0.922 ms/step
+[release]   M0 (e) on WaterMd: 19001 passes, 64509708 pairs inside R_MOL in all, 0 missing from the list, 7328 passes past a wall (5417 below the floor, 1911 above the ceiling; deepest 0.721407 A, largest wall energy of a pass 1.058911e1 kJ/mol); shadow list equal to pair_list() at 19001 of 19001 passes compared
+[release]   first wall push: the pass after step 347: molecule 114's centre of mass at z = -10.816224 against floor -10.815491 and ceiling 12.000000, wall energy 1.072866e-5 kJ/mol
+[release]   Mirror: SHAKE 2736144 calls, max 52 sweeps, 0 at 200; round ties 0 of 391268592; list rebuilds 426, largest kept move 0.79996 A; ledger peak 0; walls pushed at 7328 passes
+[release] NVE: 2500 steps; init equal; steps equal at every step; probe equal; Mirror 1.400 ms/step, WaterMd 0.992 ms/step
+[release]   M0 (e) on WaterMd: 2501 passes, 8176173 pairs inside R_MOL in all, 0 missing from the list, 351 passes past a wall (0 below the floor, 351 above the ceiling; deepest 0.945609 A, largest wall energy of a pass 1.813253e1 kJ/mol); shadow list equal to pair_list() at 2501 of 2501 passes compared
+[release]   first wall push: the pass after step 838: molecule 68's centre of mass at z = 12.003782 against floor -10.815491 and ceiling 12.000000, wall energy 2.195184e-3 kJ/mol
+[release]   momentum: WaterMd's momentum at the end less at the start (amu A/ps): x -9.486754e-9, y 1.506706e-10, z -1.815566e3; the walls' impulse ACCEL·dt·(summed push of the 2,500 kicked passes) -1.815566e3, z less it 1.187e-8; Mirror's m_mom_peak 1.815566e3 against m_mom_bound 2.316137e-5
+[release]   Mirror: SHAKE 360144 calls, max 52 sweeps, 0 at 200; round ties 0 of 51500592; list rebuilds 95, largest kept move 0.79962 A; ledger peak 0; walls pushed at 351 passes
+[release]   etest equals the record's measure (tests/tip3p.rs:20) at every step
+[release] bath: 2000 steps; init equal; steps equal at every step; probe equal; Mirror 1.421 ms/step, WaterMd 1.010 ms/step
+[release]   M0 (e) on WaterMd: 2001 passes, 6742420 pairs inside R_MOL in all, 0 missing from the list, 365 passes past a wall (0 below the floor, 365 above the ceiling; deepest 0.620525 A, largest wall energy of a pass 7.701037e0 kJ/mol); shadow list equal to pair_list() at 2001 of 2001 passes compared
+[release]   first wall push: the pass after step 1050: molecule 8's centre of mass at z = 12.013603 against floor -10.815491 and ceiling 12.000000, wall energy 3.700761e-3 kJ/mol
+[release]   Mirror: SHAKE 288144 calls, max 52 sweeps, 0 at 200; round ties 0 of 41204592; list rebuilds 78, largest kept move 0.79980 A; ledger peak 0; walls pushed at 365 passes
+[release] after the swap: r and v equal
+[release] M3 read on Mirror: 146 lines equal to data/water_slab.txt; on WaterMd: 146 lines equal
+[release] M0 (f): 2165 printed values; ties on Mirror's record 0, on WaterMd's 0
+[release] M0 (c): quench GREEN (r, v, epot, ekin, f by bits at every step, and through one more step); NVE GREEN
+ok
+test m0_c_mirror_on_const5_against_this_builds_watermd_reported ... [release] Mirror on CONST5: this build's x6 and x12 are CONST5's, and the lockstep is this reading
+ok
+test m0_d_the_init_rows_give_the_records_state ... [release] M0 (d): SCENE0 against WaterMd::lattice: r, v, epot, f equal; SCENE1 against from_text: r, v, epot, f equal
+ok
+test m0_e_the_list_is_complete_and_the_wall_passes_are_counted ... [release] M0 (e): WaterMd's three runs: 23503 force passes, 0 pairs missing from pair_list(), 8044 passes past a wall; Mirror's: walls pushed at 8044 passes, 0 pairs missing from the shadow list, the shadow list equal to pair_list() at 23503 of 23503 passes
+[release]   quench: 7328 of 19001 passes past a wall (5417 below the floor, 1911 above the ceiling; deepest 0.721407 A), first the pass after step 347: molecule 114's centre of mass at z = -10.816224 against floor -10.815491 and ceiling 12.000000, wall energy 1.072866e-5 kJ/mol
+[release]   NVE: 351 of 2501 passes past a wall (0 below the floor, 351 above the ceiling; deepest 0.945609 A), first the pass after step 838: molecule 68's centre of mass at z = 12.003782 against floor -10.815491 and ceiling 12.000000, wall energy 2.195184e-3 kJ/mol
+[release]   bath: 365 of 2001 passes past a wall (0 below the floor, 365 above the ceiling; deepest 0.620525 A), first the pass after step 1050: molecule 8's centre of mass at z = 12.013603 against floor -10.815491 and ceiling 12.000000, wall energy 3.700761e-3 kJ/mol
+ok
+test m0_f_no_printed_value_is_a_decimal_tie ... [release] M0 (f): 2165 values of the regenerated record; ties [] (Mirror), [] (WaterMd, reported)
+ok
+test m3_read_on_mirror_regenerates_the_record ... ok
+test m9_every_region_is_disjoint_and_inside_page_488 ... [release] M9 region row: 53 regions of S0 to S5 and SCR5, pairwise disjoint, the last ending at 0x1E8F890
+ok
+test the_table_reads_back_and_regenerates ... [release] the table: SCENE0 regenerated here equal, SCENE1 equal, CONST5 equal; fnv0 0x12273c013bac4157, fnv1 0x339195416623ebe1
+ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 106.89s
+
+exit 0

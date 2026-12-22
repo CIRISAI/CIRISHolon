@@ -509,18 +509,22 @@ cargo test -q --release -p holon-kernel-ref 2>/dev/null >/dev/null \
   && ok "the kernel: the committed kernel.wasm meets the referee's pins (S0 9 gates, S1 9 gates, S2 8 gates, S3 7 gates, S4 8 gates, S1R 6 gates, S1P 6 gates with its coarse law owed, L1 bits and regime; its speed gate is a quiet-machine run; the draw buffer's pins are the referee's, and its 17 gates are its own kernel's until the tier is joined)" \
   || no "the kernel: the committed kernel.wasm meets the referee's pins (cd engine/kernel; node gate.mjs; node gate3.mjs; node gate2.mjs; node gate3n.mjs; node gate4.mjs; node gate1r.mjs; node gate3p.mjs; node gatel1.mjs --no-speed)"
 
-# S5a (2026-12-22): rigid water and the fluid element on its OWN module, engine/kernel/kernel_s5.wasm (SPEC_S5
-# Amendment 2 item 1: pages 486 to 488 of a 489-page memory, apart from kernel.wasm). The referee's M0 is in the
-# holon-kernel-ref tests above. Here pin5 writes pins5.json and the generated table again; pins5.sha256 holds the
-# pins, the table and the committed binary; gate5.mjs reads M1 to M4, M6, M7, M9 and M11 on the committed bytes.
-# M9 validates the regime with wasm-tools (fixed-width v128 on, relaxed SIMD off: Amendment 11), so the gate runs
-# where node and wasm-tools both are; without them the three hashes still tie the binary to the record's run.
+# S5a and S5b (2026-12-22): rigid water, the fluid element and the molecule-type column on their OWN module,
+# engine/kernel/kernel_s5.wasm (SPEC_S5 Amendment 2 item 1: pages 486 to 488 of a 489-page memory, apart from
+# kernel.wasm). The referee's M0 is in the holon-kernel-ref tests above. Here pin5 and pin5b write pins5.json,
+# pins5b.json, pins5b_h.json and the two generated tables again; pins5.sha256 holds the pins, the tables and the
+# committed binary. gate5b.mjs reads S5b's M8, M12, M13, M9, M5 and M5b on the committed bytes, and for M13 runs
+# gate5.mjs, unchanged, which reads S5a's M1 to M4, M6, M7, M9 and M11 on the same bytes. M9 validates the regime
+# with wasm-tools (fixed-width v128 on, relaxed SIMD off: Amendment 11), so the gates run where node and wasm-tools
+# both are; without them the hashes still tie the binary to the records' runs.
 cargo run -q --release -p holon-kernel-ref --example pin5 2>/dev/null >/dev/null \
+  && cargo run -q --release -p holon-kernel-ref --example pin5b 2>/dev/null >/dev/null \
+  && cargo run -q --release -p holon-kernel-ref --example pin5b -- --horizon 2>/dev/null >/dev/null \
   && (cd kernel && sha256sum -c --quiet pins5.sha256 >/dev/null 2>&1) \
   && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
-       || (cd kernel && node gate5.mjs 2>/dev/null | grep -q '^S5a kernel gates: 8/8$'); } \
-  && ok "the kernel, S5a: the committed kernel_s5.wasm meets the referee's pins (8 gates; certified at branch (g), not shipped: its step against its referee is S5_RESULTS.md's)" \
-  || no "the kernel, S5a: the committed kernel_s5.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5; cd kernel; sha256sum -c pins5.sha256; node gate5.mjs)"
+       || (cd kernel && node gate5b.mjs --no-cost 2>/dev/null | grep -c -e '^  | S5a kernel gates: 8/8$' -e '^S5b kernel gates: 6/6$' | grep -q '^2$'); } \
+  && ok "the kernel, S5a and S5b: the committed kernel_s5.wasm meets the referee's pins (S5a 8 gates, S5b 6 gates; S5_RESULTS.md, S5B_RESULTS.md)" \
+  || no "the kernel, S5a and S5b: the committed kernel_s5.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5; the same for pin5b and pin5b -- --horizon; cd kernel; sha256sum -c pins5.sha256; node gate5b.mjs --no-cost)"
 
 # holon-scene: the generated world as engine types (issue #3). Exact apportionment, seeded
 # random access, the population and edge section laws on random trees and graphs, the verdict

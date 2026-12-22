@@ -50,11 +50,12 @@ run render.gate cargo test -q --release -p holon-render --no-fail-fast
 
 say "== 4. the kernel: the referee's pins, then the committed kernel against them"
 run kernel-ref.tests cargo test -q --release -p holon-kernel-ref
-for ex in pin pin3 pin2 pin3n pin4 pin5 pin1r pin3p pinl1 pindraw; do run kernel-ref.$ex cargo run -q --release -p holon-kernel-ref --example $ex; done
+for ex in pin pin3 pin2 pin3n pin4 pin5 pin5b pin1r pin3p pinl1 pindraw; do run kernel-ref.$ex cargo run -q --release -p holon-kernel-ref --example $ex; done
+run kernel-ref.pin5b-horizon cargo run -q --release -p holon-kernel-ref --example pin5b -- --horizon
 run kernel-cmp.build cargo build -q --release -p holon-kernel-cmp --target wasm32-unknown-unknown
 ( cd kernel
   say "kernel.wasm: $(sha256sum kernel.wasm | cut -c1-64)"
-  say "kernel_s5.wasm (S5a, its own module): $(sha256sum kernel_s5.wasm | cut -c1-64)"
+  say "kernel_s5.wasm (S5a and S5b, its own module): $(sha256sum kernel_s5.wasm | cut -c1-64)"
   for p in pins3 pins2 pins3n pins4 pins5 pins1r pins3p pinsl1; do
     sha256sum -c $p.sha256 > "$out/kernel.$p.txt" 2>&1
     bad=$(grep -v ': OK$' "$out/kernel.$p.txt" | grep -v '^sha256sum: WARNING' | cut -d: -f1 | tr '\n' ' ')
@@ -62,7 +63,7 @@ run kernel-cmp.build cargo build -q --release -p holon-kernel-cmp --target wasm3
   done
   # the draw buffer: the referee's pins json is compared; the tier's own gates wait for its join (ci-gates.sh)
   grep '  pinsdraw.json$' pinsdraw.sha256 | sha256sum -c --quiet > "$out/kernel.pinsdraw.txt" 2>&1 && say "ok    pinsdraw.sha256, the pinsdraw.json line" || say "FAIL  pinsdraw.sha256, the pinsdraw.json line"
-  for g in "gatel1.mjs --no-speed" gate.mjs gate3.mjs gate2.mjs gate3n.mjs gate4.mjs gate5.mjs gate1r.mjs; do run "kernel.${g%%.mjs*}" node $g; done
+  for g in "gatel1.mjs --no-speed" gate.mjs gate3.mjs gate2.mjs gate3n.mjs gate4.mjs gate5.mjs "gate5b.mjs --no-cost" gate1r.mjs; do run "kernel.${g%%.mjs*}" node $g; done
   node gate3p.mjs --json > "$out/kernel.gate3p.txt" 2>&1; tail -1 "$out/kernel.gate3p.txt" | grep -q '"Q1":true.*"Q2":true.*"Q3":true.*"Q4":true.*"Q6":true.*"Q7":true' && say "ok    kernel.gate3p" || { say "FAIL  kernel.gate3p"; tail -3 "$out/kernel.gate3p.txt" | cut -c1-400 | tee -a "$out/SUMMARY.txt"; }
 )
 

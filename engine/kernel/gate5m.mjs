@@ -716,7 +716,7 @@ for (const mod of [S, M]) {
     if (!(v[15] < 1.0)) fail('L5', `mesh6(${p}): the ratio at 16 frames is ${v[15].toFixed(4)}, not under 1.0`);
     const rr = r5 && r5.meta.num.ratio.length >= 16 ? r5.meta.num.ratio : null;
     if (v.length === FRAMES) {
-      read('L5', `mesh6(${p}): the ratio at 16 frames ${v[15].toFixed(4)} over |S| ${g.pin.S.length} molecules against free6${rr ? `; rest5(${p})'s on the slab ${rr[15].toFixed(4)} against free5; mesh6 over rest5 ${(v[15] / rr[15]).toFixed(4)}` : ''}; the floor's over the same molecules ${g.meta.ratio0 ? g.meta.ratio0[15].toExponential(3) : 'unread'}`);
+      read('L5', `mesh6(${p}): the ratio at 16 frames ${v[15].toFixed(4)} over |S| ${g.pin.S.length} molecules against free6${rr ? `; rest5(${p})'s on the slab ${rr[15].toFixed(4)} against free5; mesh6 over rest5 ${(v[15] / rr[15]).toFixed(4)}` : ''}; the floor's over the same molecules ${g.meta.ratio0 && g.meta.ratio0.length >= 16 ? g.meta.ratio0[15].toExponential(3) : 'unread'}`);
       read('L5', `L5b, the horizon (pinned, nothing gated), mesh6(${p}): the ratio at frames 16, 32, 64, 128, 256, 512: ${at(v)}, first at or above 1.0 in frame ${firstOne(v)}${rr && rr.length === FRAMES ? `; rest5(${p}): ${at(rr)}, first in frame ${firstOne(rr)}` : ''}${g.meta.ratio0 && g.meta.ratio0.length === FRAMES ? `; the floor: ${[16, 32, 64, 128, 256, 512].map((H) => g.meta.ratio0[H - 1].toExponential(2)).join(', ')}` : ''}`);
     }
   }

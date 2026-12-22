@@ -127,7 +127,8 @@ const plants = [
   ['one_math_import', 561, ['M9'], [], [[M, sub('(memory (export "memory") 489 489)', MATH)]]],
   // SPEC_S5 Amendment 11 item 1: one relaxed-SIMD instruction on a dropped value; built without build.sh's own check
   ['one_relaxed_madd', 561, ['M9'], [], [[W, sub('  (local.set $dtv (f64x2.splat (local.get $dt)))', '  (local.set $dtv (f64x2.splat (local.get $dt)))\n  (drop (f64x2.relaxed_madd (local.get $dtv) (local.get $dtv) (local.get $dtv)))')]], { noValidate: true }],
-  ['mol5_over_vb5', 562, ['M9', 'M1'], ['M3', 'M4', 'M6', 'M7', 'M11'], [[M, sub('(global $MOL5 i32 (i32.const 0x1E7C000))', '(global $MOL5 i32 (i32.const 0x1E7F000))')]]],
+  // SPEC_S5 Amendment 25 item 2: on S5m's text the fault traps in the hand-over, fence5 with it, and M2 reads fence5
+  ['mol5_over_vb5', 562, ['M9', 'M1'], ['M2', 'M3', 'M4', 'M6', 'M7', 'M11'], [[M, sub('(global $MOL5 i32 (i32.const 0x1E7C000))', '(global $MOL5 i32 (i32.const 0x1E7F000))')]]],
 ];
 
 const args = process.argv.slice(2);

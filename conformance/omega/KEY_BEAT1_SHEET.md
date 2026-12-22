@@ -352,7 +352,10 @@ the counts `n_unequal(p)`, `n_dip(p)`, `n_repeat(p)` and the share `S(p) = n_rep
 **Spectral counts**, with a list of shifts `s`, one comparator shift `c` with `2c <= 33`, and the parameter `F`:
 `b_t = eps_t(2c) - eps_t(c)` for `t` in `tlo .. 254 - 2c` ascending, `bb = DT(b)`, `E = max of Math.abs(bb)`; for each
 `s` in the list, `a_t = eps_t(s) - eps_t(c)` for `t` in `tlo .. 254 - c` ascending, `aa = DT(a)`,
-`V(s) = the count of entries of aa above F * E`, and `vmax(s) = max of aa`.
+`V(s) = the count of entries of aa above F * E`, and `vmax(s) = max of aa`. Printed with them, from the **undetrended**
+series: `Er = max of Math.abs(b)`, `L(s) = the median of a` (the median of an even-length list is the mean of its two
+middle entries, the list sorted ascending), the median of the per-position medians `DT` subtracted from `a`, and the
+same from `b`.
 
 **Shape distances**, with a list of shifts `s`, the comparator `c` and `Kg`, for each `s` in the list: for `k = 1..Kg` and `t` with `t + k <= 254`,
 `Gd_t(k) = (sum over q = 0..3 ascending, q' = 0..3 ascending, q' != q of m(K_t^q, K_(t+k)^(q'))) / 12`. For `k = 1..Kg`
@@ -392,6 +395,11 @@ On one state file, with a length `L` and positions `t = tlo .. 255 - L`, per qua
   corr(e^1, e^2)) / 3` (correlations over `t`); set `rho = 0` when it is below 0 and `rho = 0.5` when it is above 0.5.
   `uE = dE * Math.sqrt((1 + 2 * rho) / (1 - rho))`, evaluated as `n1 = 2 * rho`; `n2 = 1 + n1`; `n3 = 1 - rho`;
   `uE = dE * Math.sqrt(n2 / n3)`. `dB`, `rhoB`, `uB` the same from `beta^m`.
+- **The composition's tolerance**, per `t`, with the per-key bounds `eR` of 5.5 and `gD = 192 * U / (1 - 192 * U)`,
+  `U = Math.pow(2, -53)`: per quarter `epsC_t^q = (sum over s = 0..L-1 ascending of eR of K_(t+s)^q) + (L - 1) * (gD *
+  Math.sqrt(192))`; `epsC_t = max over q of epsC_t^q`; `nM2_t = max over q of the squared Frobenius norm of M_t^q`
+  (the sum over `i` ascending of the sum over `j` ascending of `M[i][j] * M[i][j]`);
+  `tauE_t = (2 * (((1 + epsC_t) * (1 + epsC_t)) - 1) * nM2_t) / beta_t`. Both printed per `t`.
 - **Printed beside it**, per `t` and `q`: `1 - tr(C_t^q) / 192` and `m(C_t^q, POLAR(M_t^q))` (the second through 5.4).
 
 The unit reads `3 x (256 - L - tlo)` differences.
@@ -447,6 +455,20 @@ cs_t` with `cs_t = 1` for even `t` and `-1` for odd `t`. `Sm[k]`: the median (se
 + aN * cs_t) / R`. Each surrogate table gives `Tp_r(p)` by the rule above (with the same `--taper`, `En` of the real
 table). Per `p`: `Tp(p)`, `maxs(p) = max over r of Tp_r(p)`, and `nge(p) = the count of r with Tp_r(p) >= Tp(p)`.
 
+**Score series** (with `--scores`). The centred table `w` is reduced by one-sided Jacobi, in this order: `A = w`
+(a copy); for sweep `r = 1 .. 30`: for `i = 0 .. C-2` ascending and, inside it, `j = i+1 .. C-1` ascending:
+`aa = sum over t ascending of A[t][i] * A[t][i]`, `bb` the same on column `j`,
+`ab = sum over t ascending of A[t][i] * A[t][j]`; when `aa` and `bb` are above 0 and
+`Math.abs(ab) > Math.pow(2, -40) * Math.sqrt(aa * bb)`, with `ze = (bb - aa) / (2 * ab)`,
+`tn = (ze >= 0 ? 1 : -1) / (Math.abs(ze) + Math.sqrt(1 + ze * ze))`, `cs = 1 / Math.sqrt(1 + tn * tn)`, `sn = tn * cs`,
+every row `t` ascending takes `x = A[t][i]`, `y = A[t][j]`, `A[t][i] = cs * x - sn * y`, `A[t][j] = sn * x + cs * y`;
+otherwise the pair is left. A sweep in which no pair is rotated ends the reduction, and the count of sweeps is
+printed. `A` then holds the table's score series, one a column, each with mean 0 to rounding. With `--scores` every
+statistic of this section is formed on `A` in place of `w`: `En` is unchanged (`A` has the same Frobenius norm as `w`
+to rounding, and the printed difference `Math.abs(sum of A*A - En)` is written beside it), `Tp(p)` is formed on `A`
+(tapered when asked), and each surrogate is drawn with the smoothed spectrum of each **score series** and read the
+same way.
+
 **Row permutations** (with `--nperm` in place of `--nsurr`): one SplitMix64 state; for `r = 1 .. nperm` in turn, the
 row list `0 .. R-1` is permuted by section 2 (each permutation starts from the identity list, the state carries on),
 and the table `w` with its rows in that order (`w_r[t] = w[a[t]]`, not centred again; `En` not formed again) gives
@@ -499,8 +521,9 @@ each line are those the sections name, in the order the section names them, plus
   `chol`, `e_R`, `key_sha256`, `theta`, and for keys of section 9 also `scale`, `ta`, `tr`, `wt`, `def`, `defw`, `z`,
   `sc` (each a list over `p = 1..33`, or the one entry `p = 1` for a lag key with `k >= 2`).
 - **A stats line** carries the statistics of its section: per `t` the lists `delta_t(0..)` and `eps_t(0..)` as far as
-  defined; `s_m`, `s_d`; per `p` the counts and `S(p)`; `E`, `V(s)`, `vmax(s)`; `H`, `Vg(s)`, `gmax(s)`, the pair count; the twin print; for
-  section 8 per `t` the lists `e_t^m`, `beta_m`, `e_t`, `beta_t` and the printed pair, then `dE`, `rho`, `uE`, `dB`,
+  defined; `s_m`, `s_d`; per `p` the counts and `S(p)`; `E`, `V(s)`, `vmax(s)`, `Er`, `L(s)`, the two removed-median medians;
+  `H`, `Vg(s)`, `gmax(s)`, the pair count; the twin print; for
+  section 8 per `t` the lists `e_t^m`, `beta_m`, `e_t`, `beta_t`, `epsC_t`, `nM2_t`, `tauE_t` and the printed pair, then `dE`, `rho`, `uE`, `dB`,
   `rhoB`, `uB`; for section 9 the `h_f(k)`, `l_g`, `Tst`, `Tdip`, `aAA_g`.
 - **The last line** of every file is the `summary`: the command line as given, the sha256 of every input file, the count
   of keys, of refused keys by cause, of keys with `det = -1`, the count of keys at each value of `inversions`, and the seconds from start to end
@@ -526,7 +549,7 @@ node fit.mjs between --files <f1,f2,...,fW> --label <s> --tlo <t> --tstep <n> --
     [--keys <dir>] --out <prefix>
 node fit.mjs rms --x <state> --out <prefix>
 node tab.mjs power --table <file> --rows <R> --cols <C> (--nsurr <n> --swin <n> | --nperm <n>) --seed <seed>
-    [--taper] --out <prefix>
+    [--taper] [--scores] --out <prefix>
 node tab.mjs agree --windows <file> --out <prefix>
 node haar.mjs --seed <seed> --ndraw <n> --pmax <p> --out <prefix>
 ```
@@ -534,7 +557,8 @@ node haar.mjs --seed <seed> --ndraw <n> --pmax <p> --out <prefix>
 `position` writes a key line for every position key (every carrier amplitude, every twin) and one stats line per
 amplitude (and one more per amplitude with `"perm": true` when a permutation seed is given); without `--Zu`, `--vshifts`
 or `--gshift` it writes the statistics those parameters feed as absent. `compose` writes one stats line per `t` and one
-for the units. `rms` writes `r` and the 192 values `sg[c]` of 4.4. Each command exits with an error (non-zero status, message on standard error)
+for the units. `rms` writes `r` and the 192 values `sg[c]` of 4.4. `power` with `--scores` writes, on its `table` line, the sweep count
+of the reduction, the printed Frobenius difference, and the squared column norms of `A` in descending order. Each command exits with an error (non-zero status, message on standard error)
 when an input file's size does not fit its layout, when a schedule file has fewer steps than the read needs, or when a
 parameter is missing or out of its range.
 

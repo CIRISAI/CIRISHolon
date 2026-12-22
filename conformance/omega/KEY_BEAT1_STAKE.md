@@ -1,17 +1,20 @@
-# KEY-BEAT-1 stake: does Plato's Key, fitted within GoldWorm v6, carry the beat's fifteen-step schedule? DRAFT 3, not frozen
+# KEY-BEAT-1 stake: does Plato's Key, fitted within GoldWorm v6, carry the beat's fifteen-step schedule? DRAFT 4, not frozen
 
-DRAFT 3, not frozen. Written 2026-12-21 in the worktree `forward/key-beat1`, step 3 (Stake) and step 4 (Mend) of a
+DRAFT 4, not frozen. Written 2026-12-21 in the worktree `forward/key-beat1`, step 3 (Stake) and step 4 (Mend) of a
 forward study run by `PROCESS.md`, from `conformance/omega/KEY_BEAT1_READ.md`. Draft history, by commit: draft 1 is
 `c139480d9cba5089d44926109757c9b2d8248c3c`; the read of the record is `56f5ecdbdd81b734bc730b934261062079a1c46c`; the
 four reviews of draft 1 (holes, bars, relational, feasibility) and the note from the session that wrote the design are
 `fb9f899373316ecf5bcf5bf3cbcf1698adbeeed7` (`conformance/omega/key_beat1_prefreeze/`); draft 2 (mend 1) is
 `7391eb4ec9022bdbca4a4213eba346aaeab4e926`; the two independent reads of mend 1 (`READ_OF_MEND_1_A.md`,
-`READ_OF_MEND_1_B.md`, both "fix first") are `6491c22f030f66c3766cf7e32800a8d4eb42e521`; draft 3 (mend 2) is the
-commit that carries this line. Section 20 answers every hole of the reviews (Mend 1) and of the two reads (Mend 2) row
-by row. What follows before any freeze: an independent read of mend 2, the audit, then a freeze commit that changes
+`READ_OF_MEND_1_B.md`, both "fix first") are `6491c22f030f66c3766cf7e32800a8d4eb42e521`; draft 3 (mend 2) is
+`7d2bdebe05a86373ebb25414e469f02fdd839b87`; the two independent reads of mend 2 (`READ_OF_MEND_2_A.md`, 8 holes, 2
+blocking; `READ_OF_MEND_2_B.md`, 12 holes, 6 blocking; both "fix first") are
+`84eae76acc9d5fe0039fc2efccebf4543898f3a3`; draft 4 (mend 3) is the commit that carries this line. Section 20 answers
+every hole of the reviews (Mend 1) and of the reads of mend 1 (Mend 2) and of mend 2 (Mend 3) row by row. What follows
+before any freeze: an independent read of mend 3, the audit, then a freeze commit that changes
 only the status lines. Nothing here has been built or run. No weight of v6 has been loaded into running code and no
 state of any model computed. The mends' own checks ran on synthetic matrices, synthetic text, synthetic tables and
-seeded draws, off every model; they are listed in section 12 items 7 and 9.
+seeded draws, off every model; they are listed in section 12 items 7, 9 and 10.
 
 Audit dating: the repository's audit reads the first dated freeze mark in a file as its freeze date. This draft is
 audited as Frozen 2026-12-21, the date it was written, so every check and every misfit registered on or before that day
@@ -60,7 +63,7 @@ let's hold for market 4". This campaign reads v6's weights from Holon's side, re
 task: none on GANTT.md (no row holds a learned model read against the beat); the process is the session's, and the rows of root documents go before the research lead before they are committed
 experiment: study/forward/kernel.key.beat1
 registration: KEY-BEAT-1
-status: DRAFT 3, not frozen
+status: DRAFT 4, not frozen
 kind: READ (keys and schedules of keys on states of one trained model computed on the kernel; gates in bits and to derived tolerances)
 kernel tier: lane GW, hand-written WebAssembly; a dense MLP slot built as engine/kernel/gwd.wasm (207 pages); the control DS on the same module; S32 and V6Q32Z on engine/kernel/gw.wasm (126 pages); no device tier
 regime: one cloud container (x86-64, 4 threads, 15 GB, no graphics device), Node v22.23.5 (one binary, its sha256 in G0), rustc 1.97.0, wasm-tools 1.263.0 (installed at step 0, printed by G5); f32 states, f64 analysis; nice -n 19; nothing timed
@@ -82,7 +85,7 @@ states: writes 1 to 12 x 256 positions x 192 f32 per window (write 0 is not writ
 runs: step 0 (wasm-tools), run 0 (POSITION and TEXT, no forward pass), then gates, then states and reads one set at a time (section 10)
 second instrument: the analysis quantities, by a blind author from conformance/omega/KEY_BEAT1_SHEET.md alone (section 9); its sha256 is recorded at the freeze
 rerun: bash engine/kernel/key_beat1/run.sh --part <0|gates|states|reads> --set <V6D|DS|S32|V6Q32Z> --out <run dir> (gates first; stops on a red gate)
-cost: counted in f64 multiply-adds, at most 9.52e13 for every read, floor and gate with every key at its limit of 10 inversions, under the cap 1.0e14; forward passes 3.49e13 apart; nothing timed (section 10)
+cost: counted strictly in f64 multiplies, divides, roots and unfused adds, 8.8509e13 for every read, floor and gate with every key at its limit of 10 inversions, under the cap 1.0e14 by 11.5 %; forward passes 3.49e13 apart; nothing timed (section 10)
 frozen at: not frozen
 ```
 
@@ -106,30 +109,45 @@ page engine than any planted fault (G7). **Two classes** (M-DEVICE-CLASS): bits 
 same f32 operations in the same order; derived tolerances for the page engine and the f64 composition (G6, G7 only).
 
 **What each answer would mean.** Each row is one hypothesis by itself; a run holding two reads by each line's first
-match, with the writes and keys of each named. GATE-RED says nothing of v6.
+match, with the writes and keys of each named. GATE-RED says nothing of v6. **How a row is read:** H0, HM, HN, HV and
+HS are held when every column they name reads its word; HK, HR, HD, HA, HP, HO, HB and HU are held when one named rule
+reads its word, and the row names the keys or writes that read it. A run can hold more than one row; the rows are not
+branches, the eight lines of section 6 are.
 
 | hypothesis | ORDER | RETURN | DEPTH | SCHEDULE | CHAIN | JOINT |
 |---|---|---|---|---|---|---|
 | H0: no beat in v6 (expected) | NO-PERIOD | NO-RETURN | any | NO-PERIOD, floors named | any | NO-BEAT |
-| HM: v6's keys hold the beat | any | any | any | MIRROR-15 | CHAIN-HOLDS | BEAT-HELD |
-| HN: a mirror schedule whose steps do not compose as keys | any | any | any | MIRROR-15 | CHAIN-BREAKS | BEAT-SPLIT |
-| HV: a mirror schedule whose chain is not read | any | any | any | MIRROR-15 | VOID or UNRESOLVED | VOID |
-| HS: a 15 schedule, frames not carried by one turn | any | any | any | PERIOD-15 | any | NO-BEAT |
+| HM: v6's keys hold the beat | any | any | any | MIRROR-15 | any | BEAT-HELD |
+| HN: a mirror schedule whose steps do not compose as keys | any | any | any | MIRROR-15 | any | BEAT-SPLIT |
+| HV: a mirror schedule whose chain is not read | any | any | any | MIRROR-15 | any | VOID |
+| HS: a 15 schedule, frames not carried by one turn | any | any | any | PERIOD-15 | any | any |
 | HK: one byte or depth key of order 15 | PERIOD-15 | any | any | any | any | any |
 | HR: the state comes back at 15 | any | RETURN-15 | any | any | any | any |
 | HD: v6's depth keys alternate, attention and MLP (expected) | any | any | DEPTH-2 | any | any | any |
 | HA: V6D's dense architecture with drawn weights carries it (DS) | ARCHITECTURE-15 where the rule reads a fifteen | ARCHITECTURE-15 where the rule reads a fifteen | any | ARCHITECTURE-15 | any | ARCHITECTURE-15 when the fifteens are MIRROR-15, else NO-BEAT |
-| HP: the position table or the text carries it | CONFOUNDED(15) | CONFOUNDED(15) | any | CONFOUNDED(15) | any | CONFOUNDED |
-| HO: another period | PERIOD-OTHER(p) | RETURN-OTHER(k) | any | PERIOD-OTHER(p) | any | NO-BEAT |
-| HB: the schedule read is blind on real data | any | any | any | BLIND | any | BLIND |
+| HP: the position table or the text carries it | CONFOUNDED(15) | CONFOUNDED(15) | any | CONFOUNDED(15) | any | any |
+| HO: another period | PERIOD-OTHER(p) | RETURN-OTHER(k) | any | PERIOD-OTHER(p) | any | any |
+| HB: the schedule read is blind on real data | any | any | any | BLIND | any | any |
 | HU: a key refused, fits that disagree, PERM reading 15, or a fifteen DS cannot pair | UNRESOLVED | UNRESOLVED | UNRESOLVED | UNRESOLVED | UNRESOLVED | UNRESOLVED |
 
 HP's position table acts on every rule through the set's POSITION list; the text acts on ORDER and RETURN through
-TEXT's list (section 6, Confounds). HD is a prediction on v6's layout, not on the beat: write `2 l + 1` follows block
+TEXT's list (section 6, Confounds). **CHAIN's column is "any" on HM, HN and HV, and JOINT's is "any" on HS, HP, HO and
+HB**, because the two rules read different sets of writes: CHAIN's line reads `W`, which holds the PERIOD-15 writes and
+the shared mirror writes as well, and JOINT reads CHAIN only at an unshared mirror write. So a mirror write whose chain
+breaks beside a PERIOD-15 write whose chain holds reads CHAIN-HOLDS with JOINT BEAT-SPLIT, and that run holds HN; a
+shared mirror write beside an unshared PERIOD-15 write reads SCHEDULE PERIOD-15 with JOINT ARCHITECTURE-15, and holds
+HS; SCHEDULE PERIOD-OTHER at one write with BLIND at another reads JOINT BLIND, and holds HO. JOINT's word follows
+SCHEDULE's words write by write, and the results name the writes.
+
+HD is a prediction on v6's layout, not on the beat: write `2 l + 1` follows block
 `l`'s attention and write `2 l + 2` its MLP (section 3), so the depth keys `D_w` alternate between the two kinds of
-sublayer, and DEPTH reads period 2 when the two kinds' keys differ and each kind's keys agree. Under H0 CHAIN reads the
-writes of `W`, which are writes 1 to 12 when no write reads a fifteen; no line of H0 depends on CHAIN's word: JOINT
-reads CHAIN only at a mirror write, and under H0 there is none. Section 11 states each row's consequence.
+sublayer, and DEPTH reads period 2 when the two kinds' keys differ and each kind's keys agree. It is a prediction with
+one counter-case in the layout itself: where a sublayer's write is small against `x_w` the cross-covariance is near
+symmetric positive definite and its polar factor near the identity at every `w`, which reads DEPTH-NOT-2(1); the
+sublayer-to-state variance ratio `g_w` (the mean square of `x_(w+1) - x_w` over the mean square of the centred `x_w`,
+at the stride positions) is printed per write beside DEPTH's word so a NOT-2(1) is read against it. Under H0 CHAIN
+reads the writes of `W`, which are writes 1 to 12 when no write reads a fifteen; no line of H0 depends on CHAIN's word:
+JOINT reads CHAIN only at a mirror write, and under H0 there is none. Section 11 states each row's consequence.
 
 ## 2. The spine
 
@@ -387,24 +405,42 @@ there is PERIOD-OTHER, CONFOUNDED(p) or NO-PERIOD (a floor at or below 1); for O
 a value other than 15 or on none. It is *unpaired* when DS's same place reads UNRESOLVED without a stated period, or
 BLIND. A line reads ARCHITECTURE-15 when V6D reads a fifteen and every V6D fifteen is shared. When one is unshared the
 line reads the unshared word, the unshared writes or keys named and the shared ones listed. When none is unshared and
-one is unpaired the line reads UNRESOLVED, the unpaired ones named. A line that reads ARCHITECTURE-15 prints beside it
-"CONFOUNDED(15) at:" and the list of V6D's keys or writes reading CONFOUNDED(15), empty or not, so a confound is never
-hidden under the architecture's word. S32 and V6Q32Z are read on a reduced program (section 10, choice 6: writes 1, 6
+one is unpaired the line reads UNRESOLVED, the unpaired ones named. **Every line that reads a fifteen**
+(ARCHITECTURE-15, PERIOD-15, MIRROR-15, RETURN-15 on ORDER, RETURN and SCHEDULE; BEAT-HELD, BEAT-SPLIT and VOID on
+JOINT) prints beside its word three lists of V6D's keys or writes, empty or not: "CONFOUNDED(15) at:", "UNRESOLVED
+at:" and "BLIND at:", so no word of another key or write is hidden under the first match
+(M-FIRST-VIOLATION-ONLY). S32 and V6Q32Z are read on a reduced program (section 10, choice 6: writes 1, 6
 and 12) and printed beside V6D's answers, labelled "lane GW's architecture"; they enter no line. No carrier of record
 is read on them, so a write of theirs with `P_w` of 0 or 1 reads UNFLOORED (no floor read), never NO-PERIOD or BLIND.
 
 **Rule POSITION (run 0).** On each set's own `wpe` (V6D's and V6Q32Z's are v6's; DS's and S32's are drawn), rows
 centred and tapered by `h_t^2`, `h_t = sin(pi (t + 1/2) / 256)`:
-`Pw(p) = sum_c |sum_t h_t^2 w_(t,c) exp(-2 pi i t / p)|^2 / (256 sum |w|^2)`, `p = 2..33`. The null is 3,100
-smoothed-spectrum surrogates of the table (SplitMix64, `0x4B42504F53495431`): per column, the periodogram at the 127
-inner Fourier frequencies, smoothed by a running median over 11 frequencies and divided by `ln 2` (an exponential's
-median is `ln 2` of its mean), is the column's spectrum; each surrogate column draws Gaussian Fourier amplitudes of that
-spectrum, keeps the column's Nyquist term, and is read with the same taper (the sheet, section 10.1). `p` in 3..32 is
-listed when `Pw(p)` exceeds `Pw(p - 1)`, `Pw(p + 1)` and `Pw(p)` of all 3,100 surrogates. The null holds a Gaussian
-table whose columns' spectra are smooth over 11 frequencies, red and `1/f` tables among them, and no line: the family is
-at most `30 x 1/3,101 = 0.0097` there. Draft 2's row permutations keep no spectrum: on `1/f` tables (256 rows cut from
+`Pw(p) = sum_c |sum_t h_t^2 w_(t,c) exp(-2 pi i t / p)|^2 / (256 sum |w|^2)`, `p = 2..33`.
+
+**The null, drawn on the table's own principal components.** A trained position table has columns that move together,
+and a null that draws every column on its own breaks that structure: on tables of a few shared curves draft 3's
+per-column null listed a period on 20 of 20 (section 12 item 10), far above the rate it states. The null is 3,100
+surrogates of the table's score series (SplitMix64, `0x4B42504F53495431`): the centred table `W` is reduced by
+one-sided Jacobi (the sheet, section 10.1) to its 192 score series `A`, the columns of `U S` of `W = U S V^T` up to
+their order and sign, which `Pw` does not read; per score series the periodogram at the 127 inner Fourier frequencies,
+smoothed by a running median over 11 frequencies and divided by `ln 2` (an exponential's median is `ln 2` of its mean),
+is that series' spectrum; each surrogate series draws Gaussian Fourier amplitudes of that spectrum and keeps the
+series' Nyquist term (the sheet, section 10.1). `Pw` sums squared column magnitudes and `sum |w|^2` is a Frobenius
+norm, so both are invariant under the rotation by `V`: the real table's `Pw` is read on `A` and each surrogate's on its
+own score matrix, with the same taper, and the columns' shared structure is kept. The number of components holding
+90 % of each set's `wpe` variance is printed at run 0. `p` in 3..32 is
+listed when `Pw(p)` exceeds `Pw(p - 1)`, `Pw(p + 1)` and `Pw(p)` of all 3,100 surrogates. Measured on this null: 0 of
+150 null tables listed a period (50 of 192 independent `1/f` columns, 50 of 3 shared curves, 50 of 8 shared curves) and
+the cosine tables listed (15) alone, 3 of 3 in each of three kinds (section 12 item 10), against an exchangeable rate
+of `30 x 1/3,101 = 0.0097` a table. Draft 2's row permutations keep no spectrum: on `1/f` tables (256 rows cut from
 a process of 2,048) they listed periods on 20 of 20. The taper keeps a line's sidelobes off the other whole periods:
-untapered, the cosine table lists 7, 10, 19, 22, 24, 27 and 30 beside 15 (section 12 item 9; G13). 1. GATE-RED: G0,
+untapered, the cosine table lists 7, 10, 19, 22, 24, 27 and 30 beside 15 (section 12 items 9 and 10; G13).
+
+**The line floor (run 0, printed).** An absence here is read at a line's own amplitude: to a copy of V6D's `wpe` and a
+copy of DS's, a line `a cos(2 pi t / 15) u` of the table's own rms is added at `a` = 0.3, 0.1 and 0.03 (`u` the
+Gaussian vector of the carrier seed, unit mean square), the rule is run on each copy, and the least `a` at which the
+list is (15) alone is printed beside the set's answer. It decides nothing; the absence paragraph of this section names
+it. 1. GATE-RED: G0,
 G1 or G13 red. 2. WPE-PERIOD(list). 3. WPE-NO-PERIOD. The rule's answer is V6D's list; DS's, S32's and V6Q32Z's lists
 are printed and serve their own sets' confounds.
 
@@ -420,7 +456,7 @@ for none. Per key: 1. UNRESOLVED when the key is refused on a fit or the 17 fits
 CONFOUNDED(`p*`) for a byte key with `p*` in the set's POSITION list or TEXT's list. 3. PERIOD-15 when `p* = 15`. 4.
 PERIOD-OTHER(`p*`). 5. NO-PERIOD when `p* = 0`. `tr R^3`, `tr R^5`, `tr R^15` printed side by side. **The line**, over
 V6D's 23 keys: 1. GATE-RED. 2. ARCHITECTURE-15: a key reads PERIOD-15 and every such key is shared with DS
-("CONFOUNDED(15) at:" printed beside it). 3.
+(the three lists printed beside it). 3.
 PERIOD-15: a key reading PERIOD-15 is unshared (named; shared ones listed). 4. CONFOUNDED(15): a key reads
 CONFOUNDED(15). 5. UNRESOLVED: a key reads UNRESOLVED, or a PERIOD-15 key is unpaired (named). 6. PERIOD-OTHER(p) (the
 least; all listed). 7. CONFOUNDED(p). 8. NO-PERIOD: every key reads NO-PERIOD.
@@ -435,7 +471,7 @@ reads is refused, or when the least members of the 17 `K_f` differ (an empty `K_
 any member). Otherwise `k_w` is their common least member, or none. 2. CONFOUNDED(`k_w`) when `k_w` is in the set's
 POSITION list or TEXT's list. 3. RETURN-15 when `k_w = 15`. 4. RETURN-OTHER(`k_w`). 5. NO-RETURN when `k_w` is none.
 **The line**, over V6D's writes 1 to 12: 1. GATE-RED. 2. ARCHITECTURE-15: a write reads RETURN-15 and every such write
-is shared with DS ("CONFOUNDED(15) at:" printed beside it). 3. RETURN-15: a write reading RETURN-15 is unshared (named; shared ones listed). 4. CONFOUNDED(15):
+is shared with DS (the three lists printed beside it). 3. RETURN-15: a write reading RETURN-15 is unshared (named; shared ones listed). 4. CONFOUNDED(15):
 a write reads CONFOUNDED(15). 5. UNRESOLVED: a write reads UNRESOLVED, or a RETURN-15 write is unpaired (named). 6.
 RETURN-OTHER(k) (the least; all listed). 7. CONFOUNDED(k). 8. NO-RETURN: every write reads NO-RETURN.
 
@@ -478,7 +514,16 @@ printed (the key read is the rotation, section 7).
   `E_w = max |b_t|` detrended: the comparator sets two exact repeats of a period-15 schedule against each other, so it
   carries the read's own noise and nothing else, its tails included. The detrend: a slow drift moves the key at
   `t + 15` three times as far as at `t + 5` and lifts the comparator above a frame's own change; detrended, a beat's
-  counts stay 0 and SYN-MOVED-DRIFT and SYN-TWIST-DRIFT keep counts above 0 (G12; section 12 item 9). `V_w(10)` and
+  counts stay 0 and SYN-MOVED-DRIFT and SYN-TWIST-DRIFT keep counts above 0 (G12; section 12 item 9).
+  **The level the detrend removes.** A running median over 15 consecutive positions of a pattern in `t mod 15` is that
+  pattern's own median, so a lag-5 difference that stands at one level on eight or more of the fifteen residues is
+  removed with it and `V_w(5)` reads 0: on synthetic series at a level ten times the bar, 4 of 15 residues count 63 and
+  7 of 15 count 111 before and after the detrend, while 8 of 15 count 127 before and 0 after, 10 of 15 count 159 before
+  and 0 after (section 12 item 10). So the level is read beside the count: `L_w` is the median over `t_0..239` of the
+  **undetrended** `a_t`, `E^r_w = max |b_t|` undetrended, and MIRROR-15 needs `L_w <= 2 E^r_w` as well as the two
+  counts. A drift lowers `a_t` (it lifts `eps(15)` three times as far as `eps(5)`) and lifts `E^r_w`, so a drift passes
+  the level condition and is caught by the counts; a level above the read's own noise fails it. `L_w`, `E^r_w`, `E_w`
+  and the median of the removed medians are printed per write. `V_w(10)` and
   `V^g_w(10)` are read the same way and printed: a common turn of order 3 carries frame 0 to frame 2 by `Q^2 = Q^-1`,
   so a beat reads 0 on both; they decide nothing. The composed beat key's distance from the identity,
   `1 - tr(C_t) / D`, is printed per write and decides nothing.
@@ -495,7 +540,8 @@ printed (the key read is the rotation, section 7).
   the floor (section 12 items 7 and 9).
 - **Per write** (V6D and DS, writes 1 to 12): 1. UNRESOLVED when a key it reads is refused, its cause named. 2.
   CONFOUNDED(`P_w`) when `P_w >= 2` is in the set's POSITION list. 3. UNRESOLVED when `P_w = 15` and PERM reads
-  `P_w = 15` at the write (cause PERM). 4. MIRROR-15 when `P_w = 15`, `V_w(5) = 0` and `V^g_w(5) = 0`. 5. PERIOD-15
+  `P_w = 15` at the write (cause PERM). 4. MIRROR-15 when `P_w = 15`, `V_w(5) = 0`, `V^g_w(5) = 0` and
+  `L_w <= 2 E^r_w`. 5. PERIOD-15
   when `P_w = 15`. 6. PERIOD-OTHER(`P_w`) when `P_w >= 2`. 7. BLIND when `P_w` is 0 or 1 and the write's shaped floor
   `a'_w` (G12) is above 1: the write's keys show no state-shaped additive beat of rms `a'_w s_b` on each block `b`
   (`s_b` the block's state spread) at `a'_w = 1` or below. 8. NO-PERIOD when `P_w` is 0 or 1, `a'_w` and the isotropic
@@ -510,7 +556,7 @@ printed (the key read is the rotation, section 7).
   and its BEAT reads PERIOD-15 at every rung on four of five anisotropic stand-ins (`V_w(5)` 2 to 62 at `a = 16`),
   while the shaped carrier reads its four words at 16 on all five (section 12 item 9). The isotropic floor is printed beside the shaped one.
 - **The line**, over V6D's writes 1 to 12: 1. GATE-RED. 2. ARCHITECTURE-15: a write reads MIRROR-15 or PERIOD-15 and
-  every such write is shared with DS ("CONFOUNDED(15) at:" printed beside it). 3. MIRROR-15: a write reading MIRROR-15 is unshared (the unshared writes named,
+  every such write is shared with DS (the three lists printed beside it). 3. MIRROR-15: a write reading MIRROR-15 is unshared (the unshared writes named,
   the shared ones listed). 4. PERIOD-15: a write reading PERIOD-15 is unshared (named; shared listed). 5.
   CONFOUNDED(15): a write reads CONFOUNDED(15). 6. UNRESOLVED: a write reads UNRESOLVED, or a fifteen is unpaired
   (named). 7. PERIOD-OTHER(p) (the least; every write's period listed). 8. CONFOUNDED(p). 9. BLIND: a write reads BLIND
@@ -537,8 +583,11 @@ is when `C_t^T M_t` is symmetric and positive: `C^T M = (M^T M)^(1/2)`.
   without the factor the family level on BEAT is 8 in 42 null replicates, with it 0 in 43). `f_w` the same from `beta^m`.
 - **Read and break.** Position `t` is read when `beta_t >= 10 f_w` (M-FLOOR-UNSTAKED's factor of ten). A read `t`
   breaks when `e_t > z_C u_w + tau_E` and `e_t > e_min = sin^2(0.1) = 0.009967`, the antisymmetric share of a chain
-  that misses the key by 0.1 rad in every plane. `tau_E` is `e_t`'s tolerance from the keys' a posteriori bounds `e_R`
-  (section 7) carried through 15 products. `B_w` counts breaks.
+  that misses the key by 0.1 rad in every plane. `tau_E` is `e_t`'s tolerance, the formula of section 7 ("The chain's
+  tolerance") in the keys' a posteriori bounds `e_R`, `||M_t||_F` and `beta_t`, all printed:
+  `eps_C = max_q sum_(s=0..14) e_R(R_(t+s)^q) + 14 gamma_D sqrt(D)` and
+  `tau_E = 2 ((1 + eps_C)^2 - 1) max_q ||M_t^q||_F^2 / beta_t`. `eps_C` and `tau_E` are printed per position beside
+  `e_t`, and G15 compares them EXACT. `B_w` counts breaks.
 - **Per write.** 1. GATE-RED. 2. UNRESOLVED when a key it reads is refused (named). 3. BREAKS when `B_w > 0` and at
   least half the positions `t_0..240` are read (the breaks named). 4. HOLDS when every position `t_0..240` is read. 5.
   VOID (the unread positions counted; breaks among fewer than half read printed).
@@ -557,9 +606,13 @@ is when `C_t^T M_t` is symmetric and positive: `C^T M = (M^T M)^(1/2)`.
 GATE-RED. 2. ARCHITECTURE-15: a mirror write exists and every mirror write is shared. 3. BEAT-HELD: CHAIN holds at an
 unshared mirror write (named). 4. VOID: CHAIN reads VOID or UNRESOLVED at an unshared mirror write (named, with CHAIN's
 word there and its cause: the unread positions or the refused key): the beat's schedule is read and its composition is
-not. 5. BEAT-SPLIT: unshared mirror writes exist and CHAIN breaks at each: the keys of the whole state at that write
+not. At a write whose chain is VOID the pairing is weak, and MIRROR-15 is not separated there from the covariance
+schedule of SYN-SIGMA at `c = 0.3`, which reads MIRROR-15 with no turn at all (section 16); the results print the
+write's `beta_t` against `f_w` and its 12 lag-1 keys' `m` across quarters beside the word. 5. BEAT-SPLIT: unshared
+mirror writes exist and CHAIN breaks at each: the keys of the whole state at that write
 have the beat's schedule and their composition misses the lag-15 key, so the steps are not the keys' rotations, as a
-step with a stretch in it or a beat carried beside other dynamics gives (section 16). 6. CONFOUNDED: a write reads CONFOUNDED(15) on SCHEDULE. 7. UNRESOLVED: a write reads
+step with a stretch in it or a beat carried beside other dynamics gives (section 16). A break at a weakly paired write
+carries the same limit as VOID does, and the results print the same two quantities beside it. 6. CONFOUNDED: a write reads CONFOUNDED(15) on SCHEDULE. 7. UNRESOLVED: a write reads
 UNRESOLVED on SCHEDULE, or a mirror write is unpaired (named). 8. BLIND: a write reads BLIND on SCHEDULE. 9. NO-BEAT.
 
 DS is read through every rule and enters the lines as the architecture control. S32's and V6Q32Z's answers, on their
@@ -592,9 +645,13 @@ No package.
   most `10^-2 ||X_(k+1)||_F`. The exit: the first step that changes `X` by at most `2^-20 ||X_(k+1)||_F` is followed by
   one step with `mu = 1` (one final inversion), whose result is the polar factor `U_p`. **The limit:** a key whose ninth step does not meet the
   exit is refused, cause `newton`, so a key takes at most 10 inversions (9 steps and the final one); a refused key is
-  no result (M-EXIT-DISCRIMINATOR) and section 6 says what it does to a word. Measured at `D = 192` with this
+  no result (M-EXIT-DISCRIMINATOR) and section 6 says what it does to a word: at a write of V6D or DS a `newton` refusal
+  reads UNRESOLVED on every rule that reads the key, its cause named, and any change of rule after it is an amendment
+  committed alone (section 11, HU). Measured at `D = 192` with this
   inversion: 2 inversions at condition number 1, 7 at `2^10` and on cross-covariances of independent windows, 8 at
-  `2^20`, 9 at `2^30` and `2^40`; `2^44` refused, cause `kappa`. Every key prints its inversion count, and each write
+  `2^20`, 9 at `2^30`, `2^40`, `2^41`, `2^42` and `2^43` (three seeds each, error at most 0.249 of its bound); at
+  `2^44` two of three seeds are refused, cause `kappa`, and the third exits at 9 (section 12 item 10). No key at or
+  below the refusal bar took ten. Every key prints its inversion count, and each write
   and kind prints its count of keys at each value 2 to 10.
 - **The key in SO(D) (Kabsch's sign).** `det U_p` is the sign of `det M`: the sign of the first inversion's pivot
   product times `(-1)` to the number of its row exchanges (`sym(U_p^T M)` is positive definite). When `det U_p = +1` the
@@ -617,6 +674,15 @@ No package.
   `U_p` is the exact polar factor of `M - U_p skew(U_p^T M)` up to its orthogonality defect, and Li's bound
   `||Delta R||_F <= 2 ||Delta M||_F / (sigma_n + sigma_(n-1))` with `sigma_n + sigma_(n-1) >= 2 / ||M^-1||_F` gives
   `e_R`. Every tolerance below that names a key's error uses `e_R`.
+- **The chain's tolerance `tau_E`.** CHAIN reads `e_t = alpha / beta` on `X = C^T M` (section 6). Each key is
+  orthogonal, so `||C^T M||_F = ||M||_F` exactly and the chain's error is, to first order, the sum of its keys':
+  `||Delta C||_F <= eps_C` with `eps_C = max_q sum_(s=0..14) e_R(R_(t+s)^q) + 14 gamma_D sqrt(D)`, the 14 products'
+  rounding included (`gamma_D = D u / (1 - D u)`). Then `||Delta X||_F <= eps_C ||M||_F`, and with
+  `|<asym A, asym B>| <= ||A||_F ||B||_F` the numerator's error is at most `((1 + eps_C)^2 - 1) ||M||_F^2`; the
+  denominator is read only where `beta_t >= 10 f_w > 0`, and `e_t <= 1`, so
+  `tau_E = 2 ((1 + eps_C)^2 - 1) max_q ||M_t^q||_F^2 / beta_t` bounds `e_t`'s error at that position. Every term is a
+  printed quantity (`e_R` per key, `||M||_F` per key, `beta_t` per position), `eps_C` and `tau_E` are printed per
+  position, and the sheet computes both (section 8), so G15 compares them EXACT.
 - **The route's checks (G10).** `||U_p^T U_p - I||_F <= 2^-36` (evaluating `U^T U` for an exactly orthogonal `U` errs
   by at most `gamma_D D = 2^-37.8`; the route's defect measured at most `2^-44.7`). `||skew(U_p^T M)||_F <= 2^-40
   ||M||_F` (evaluation floor `gamma_D sqrt(D) = 2^-41.6`; measured at most `2^-48.4`) and `sym(U_p^T M)` positive
@@ -715,7 +781,7 @@ M-CONTROL-CANNOT-FAIL, M-PLANT-OBS).
 - **G12 recovery of the spine's beat (positive controls).** G12(0): `kb_synth.mjs` parses `frame 0`, `turn` and `beat`
   from `lean/CIRISHolon/StraightLine.lean` and checks the seven conjuncts on its parsed lists, EXACT. Plant P12-0: the
   parser reads `(2,1)` for `(2,2)`; G12(0) fails if the hop conjuncts still hold. Nonzero in: frame 0's third sub-step.
-  *Synthetic sets*, thirteen, each one write of 4,096 windows: `x_0` Gaussian, `x_(t+1) = R_t x_t + 2^-8 e_t`,
+  *Synthetic sets*, fifteen, each one write of 4,096 windows: `x_0` Gaussian, `x_(t+1) = R_t x_t + 2^-8 e_t`,
   `D = 192` as 64 blocks of three axes, sub-step `(a, n)` turning block `b` by `n phi_b` about axis `a`, `phi_b` drawn
   in `[pi/8, 3 pi/8)` (`0x4B45594245415431`). BEAT (Lean's beat) must read MIRROR-15 on SCHEDULE, HOLDS on CHAIN,
   BEAT-HELD. SYN-13 (the first 13 sub-steps in turn) must read PERIOD-OTHER(13), SYN-5 (frame 0 unturned)
@@ -727,7 +793,13 @@ M-CONTROL-CANNOT-FAIL, M-PLANT-OBS).
   `H_(r,s) G_s H_(r,s)^T`, a fresh Haar rotation per key (seed `0x4B45595457535431`, "KEYTWST1"); must read PERIOD-15
   with `V_w(5) = 0` and `V^g_w(5) > 0`. SYN-SIGMA: `x_t = S_(t mod 15) g_t`, `S_s = U_s Lambda^(1/2)`, `U_s` Haar (seed
   `0x4B45595349474D31`, "KEYSIGM1"), `lambda_k` proportional to `1/k`, `g_(t+1) = 0.7 g_t + 0.51^(1/2) e_t`; must read
-  PERIOD-15. NL-BEAT: `x_(t+1) = tanh(1.2 R_t x_t) / 1.2 + 0.1 e_t`, `R_t` Lean's beat; must read HOLDS in order and
+  PERIOD-15. **SYN-OFFSET** (frame 0's first four sub-steps with their angles scaled by 1.25, every other sub-step
+  Lean's: eight of the fifteen residues carry a lag-5 spectral difference) and **SYN-FRAME-ODD** (all five of frame 0's
+  sub-steps scaled by 1.25, frames 1 and 2 Lean's: ten of fifteen) must read PERIOD-15, with `V_w(5) > 0` or the level
+  condition false; SYN-MOVED is the four-of-fifteen case and reads `V_w(5) = 64`. Measured at `D = 48`, 256 windows a
+  quarter, five seeds: `V_w(5)` detrended 110 to 113 and `L_w` 2.3e-2 to 2.8e-2 against `2 E^r_w` at most 6.6e-8, so
+  both read PERIOD-15 by either clause, while BEAT, SYN-TWIST and the three drift sets keep `L_w` at or below
+  `2 E^r_w` (section 12 item 10). NL-BEAT: `x_(t+1) = tanh(1.2 R_t x_t) / 1.2 + 0.1 e_t`, `R_t` Lean's beat; must read HOLDS in order and
   BREAKS with the composition reversed. PERM on every set must read `P_w != 15`. G12 and G13 read their synthetic sets
   and the carriers of record with each rule's per-key and per-write words only: no CONFOUNDED step, no ARCHITECTURE
   step, no floor (`P_w` of 0 or 1 reads NO-PERIOD) and no line. A synthetic set's JOINT word is BEAT-HELD when SCHEDULE
@@ -738,6 +810,11 @@ M-CONTROL-CANNOT-FAIL, M-PLANT-OBS).
   ANISO (32 blocks at `c = 0.99`, 32 at 0.85) HOLDS in order and BREAKS reversed; NL-BEAT at noise 0.3 VOID both ways.
   *P12-perm*: a copy of the reader that adds `b = 1` to every `delta_t(p)` where `t mod 15 != (t + p) mod 15`; PERM on
   BEAT's keys must then read `P_w = 15`; G12 fails if it does not. Nonzero in: every `(t, p)` across a residue class.
+  *P12-level*: a copy of the reader that adds `b = 10 s^e_w` to `eps_t(5)` at the eight residues `t mod 15 < 8`, a
+  uniform lag-5 difference on a majority of the residues; the running median removes it, so `V_w(5)` reads 0 and only
+  the level condition is left to convict it. BEAT's keys under the plant must read PERIOD-15, not MIRROR-15; G12 fails
+  if they read MIRROR-15. On synthetic series at that level the detrended count is 0 of 239 and `L_w` is 9.48 to 9.83
+  against `2 E^r_w` of 1.83 to 1.86 (section 12 item 10). Nonzero in: every position whose residue is below 8.
   *The schedule carriers of record, on every read write of V6D and DS.* Two families. The **isotropic** carrier is
   `x'_(w,t) = x_(w,t) + a r_w v_t`, `r_w` the write's state rms: the root mean square of the states centred per position
   over the 4,096 windows, positions 1 to 255. The **shaped** carrier is `x'_(w,t) = x_(w,t) + a E_w v_t`: per coordinate
@@ -759,14 +836,20 @@ M-CONTROL-CANNOT-FAIL, M-PLANT-OBS).
   `S_0` is a multiple of `I`, `Pi` the placement, since each block's scale commutes with its `3 x 3` turn: the same
   schedule on other coordinates, every word in place (`m` and `d` are invariant under `Pi`). The shaped family
   holds four carriers: BEAT (its word MIRROR-15), SYN-MOVED (PERIOD-15), SYN-13 (PERIOD-OTHER(13)), SYN-TWIST
-  (PERIOD-15); the isotropic family holds BEAT and SYN-MOVED. Ladder `a` in {16, 4, 1}, read from the top: a family's
-  read stops at the first rung where one of its carriers misses its word. **The gate:** at `a = 16` every read write of
+  (PERIOD-15); the isotropic family holds BEAT and SYN-MOVED. Ladder `a` in {16, 1}, read from the top: a family's
+  read stops at the first rung where one of its carriers misses its word. (The ladder is two rungs, not draft 3's
+  three: section 10's count holds the whole program under the cap at two and passes it at three. The floor is read to
+  the state's own spread, which is what BLIND and K5 turn on.) **The gate:** at `a = 16` every read write of
   V6D and DS reads the four shaped words, else G12 is red; the isotropic family at 16 is printed. **The floors:** the
   shaped floor `a'_w` is the least rung at which all four shaped carriers read their words there and at every larger
-  rung (64 when no rung does); the isotropic floor `a_w` the same for its two, printed. Carriers are read with PERM
-  and without the CONFOUNDED and ARCHITECTURE steps. Plant P12-floor: the shaped carrier with `E_w` replaced by
-  `E_w / 64`; at `a = 16` it is the read at `1/4`, below the ladder, where every stand-in misses at least one of the
-  four words (section 12 item 9); its floor must read 64; G12 fails if it reads a floor at or below 1. Nonzero in: every carrier key of the
+  rung (64 when no rung does, so the floor is 1, 16 or 64); the isotropic floor `a_w` the same for its two, printed.
+  Carriers are read with PERM
+  and without the CONFOUNDED and ARCHITECTURE steps. Plant P12-floor: the carrier zeroed, `a = 0` at every rung, so no
+  carrier reads its word at any rung and the floor is 64 by construction. **One pass condition: the plant's floor
+  reads 64**, and G12 is red on any other value. (Draft 3's plant, `E_w` replaced by `E_w / 64`, is not taken: it
+  lands at the read at `1/4`, where the five stand-ins miss at least one of the four words but V6D's states are no
+  stand-in, so on a correct instrument it could read a floor of 1 and turn G12 red after the states are written.)
+  Nonzero in: every carrier key of the
   copy.
   *The return carriers* on copies of V6D's writes 6 and 12: `x' = x + a r_w B_(t mod 15) x0_j`, `B_s` the beat's first
   `s` sub-steps, `x0_j` Gaussian per window; the gate at `a = 1,024`, where RETURN's least member of `K` must be 15;
@@ -784,23 +867,32 @@ M-CONTROL-CANNOT-FAIL, M-PLANT-OBS).
   0.05 rad, on 88 planes at 24 degrees with 8 at 0.05 rad and on 86 with 10. DEPTH on 11 synthetic depth keys, 16 group
   fits each (`polar(R_w + sigma g / D^(1/2))`, `D = 192`, the same seed, `sigma` 0.5 and 2): two keys alternating must
   read DEPTH-2; a Haar key per write DEPTH-NOT-2(0); a 3-cycle DEPTH-NOT-2(3); one key throughout DEPTH-NOT-2(1).
-  POSITION, on `256 x 192` tables with the rule's taper and null: rows `cos(2 pi t / 15) u + 0.1 g_t` must read
-  WPE-PERIOD(15), the list (15) alone; a cosine of amplitude 0.3 on a `1/f` table of unit rms must read WPE-PERIOD(15);
-  Gaussian rows WPE-NO-PERIOD; 20 `1/f` tables (each 256 rows cut at a drawn offset from a circular Gaussian process of
-  2,048 rows with power `1/k` at frequency index `k`, so not circular in 256) must read WPE-NO-PERIOD on at least 18 of
-  20. TEXT on synthetic bytes at the run's layout (4,096 windows of 256 bytes, starts 410 apart): a 7-byte word
+  POSITION, on `256 x 192` tables with the rule's taper and its principal-component null, three kinds of table:
+  **independent** (192 columns, each 256 rows cut at a drawn offset from a circular Gaussian process of 2,048 rows with
+  power `1/k` at frequency index `k`, so not circular in 256), **3 shared curves** and **8 shared curves** (that many
+  such curves times Gaussian loadings, plus independent noise of 0.05), which is the structure a trained table has.
+  *The line tables:* rows `cos(2 pi t / 15) u + 0.1 g_t`, a cosine of amplitude 0.3 on a `1/f` table of unit rms, and a
+  cosine of amplitude 0.3 on a 3-curve table of unit rms must each read WPE-PERIOD(15), the list (15) alone; Gaussian
+  rows WPE-NO-PERIOD. *The null count:* 150 null tables, 50 of each kind, with no line, and **at most 6 of the 150 list a period**. The count is set against a false-listing rate: a rule listing on one table in ten passes "at most 6
+  of 150" with probability 0.0056, and a rule at the exchangeable rate 0.0097 passes it with probability 0.9993
+  (binomial, both figures derived). Draft 3's "at least 18 of 20" passed a rule ten times too lax with probability
+  0.677 and is not kept. Measured on the rule as written (3,100 surrogates, the score-series null): 0 of 150 listed
+  (section 12 item 10). TEXT on synthetic bytes at the run's layout (4,096 windows of 256 bytes, starts 410 apart): a 7-byte word
   repeated with 10 % of bytes redrawn must read TEXT-PERIOD(7, 14, 21, 28); drawn bytes TEXT-NO-PERIOD. Plant P13: the
   DFT's frequency taken as `1 / (p + 1)`; G13 fails if the cosine table still reads 15. Nonzero in: every `p`. Plant
   P13b: the taper removed; G13 fails if the cosine table's list is still (15) alone. Nonzero in: every whole period off
-  15. Plant P13c: draft 2's null, 3,100 row permutations, on the 20 `1/f` tables; G13 fails if 18 or more still read
-  WPE-NO-PERIOD. Nonzero in: every table. Every synthetic state set of G13, and each of G12's CHAIN cases, is written,
+  15. Plant P13c: draft 2's null, 3,100 row permutations, on 20 independent `1/f` tables; G13 fails if fewer than 7 of
+  the 20 list a period (they listed on 20 of 20). Nonzero in: every table. Plant P13d: draft 3's per-column null, on
+  five 3-curve tables; G13 fails if fewer than 3 of the 5 list a period (the per-column null listed on 20 of 20
+  3-curve tables and 18 of 20 8-curve tables, section 12 item 10). Nonzero in: every table. Every synthetic state set of G13, and each of G12's CHAIN cases, is written,
   read and deleted before the next is written.
 - **G14 state files.** Each of 12 files per set is 805,306,368 bytes; its sha256 and 4,096 per-window digests at
   reading equal those at writing; no non-finite value; EXACT. Plants P14a, one flipped bit (1 window differs), and
   P14b, windows 1 and 2 swapped (2 differ); G14 fails if either passes. Nonzero in: that bit; those two windows.
 - **G15 the second instrument.** On V6D's keys at writes 1, 6 and 12, their twin keys at the printed positions, PERM's
-  read, and G12's thirteen sets, the blind author's quantities equal the instrument's bit for bit: keys, `det`,
+  read, and G12's fifteen sets, the blind author's quantities equal the instrument's bit for bit: keys, `det`,
   `kappa_est`, `e_R`, refusals and their causes, traces and weighted traces, sorted eigenphases, `m`, `d`, `e_t`,
+  `eps_C` and `tau_E`, the level `L_w` with `E^r_w` and `E_w`,
   units, counts and shares, every printed number; EXACT. Bars, lags and shifts (`Zu = z_S`, `Zd = 2 z_S`, `F = 2`, the
   shifts 5 and 10 and the comparator 15, the chain length 15, `tlo`, `tstep`, `tend`) are command-line parameters of
   the sheet's scripts, given by the operator from this stake; the instrument applies every answer word of section 6 to
@@ -859,76 +951,97 @@ files, the schedule files and the Node binary (M-LEGS-SHARE-A-FOOT).
 1.263.0 --root <run scratch>`, `wasm-tools --version` printed; `engine/kernel/build.sh`'s exclusion list gains
 `00_memory_gwd.wat` and `g1_goldworm_dense.wat`; the instrument commit (with the dense spec); the four core digests
 alone. 1. Run 0: fetch the text (section 5); G0, G1, G2 on run 0's read, G13; `n_t^q` and `t_0` counted and printed
-with every count and bar that depends on them; POSITION on the four tables and TEXT (no forward pass). 2. G3, G5, G4,
+with every count and bar that depends on them; POSITION on the four tables, with each table's count of components
+holding 90 % of its variance and the line floor on the copies of V6D's and DS's tables, and TEXT (no forward pass). 2. G3, G5, G4,
 G6, G7, G8, G9, G10, G12 on its synthetic sets, G15's synthetic files and the blind comparison, the files deleted. 3. One
 set at a time in the order V6D, DS, S32, V6Q32Z: the set's states with G14 at writing and reading, G2 on
 `host_states.mjs`'s log, `r_w` printed per write, G12's carriers of record and its return carriers (V6D), G16, G17
 (V6D), every read; the set's files deleted before the next set's. 4. `conformance/omega/KEY_BEAT1_RESULTS.md`, every
 answer with its evidence path, then an independent read on a different model before any headline.
 
-**Work, counted** in f64 multiply-adds, a division counting one; forward passes apart (M-CHEAPER-THAN-ITS-PRICE). The
+**Work, counted** strictly: a multiply, a divide, a square root and an addition that is not part of a multiply-add
+each count one; forward passes apart (M-CHEAPER-THAN-ITS-PRICE). The
 count is read off the routes of the sheet (`conformance/omega/KEY_BEAT1_SHEET.md`, sections 4 to 11), which are the
 instrument's routes; neither audit tool recounts it, so every part prints its own counts of keys, pairs, polar factors
 and inversions beside this section's, and a count that differs stops the run before its read. `D = 192`,
 `D^2 = 36,864`, `D^3 = 7,077,888`.
 
-- **One polar factor at its limit of 10 inversions**, `P = 92,832,448`, Kabsch's steps included, stated once: an
-  inversion `D^3 + D = 7,078,080`; each of the 9 Newton steps an inversion and `5 D^2` (the update, the change, the
-  norm), `7,262,400`; the first step's two norms and two power estimates of 30 steps, `2 D^2 + 60 (2 D^2 + 2 D) =
-  4,520,448`; the final step's inversion and `D^2`, `7,114,944`; the checks (`T1` by its symmetric half
+- **One polar factor at its limit of 10 inversions**, `P = 93,201,088`, Kabsch's steps included, stated once: an
+  inversion `D^3 + D = 7,078,080`; each of the 9 Newton steps an inversion and `6 D^2` (the update 3 an entry, the
+  change 2, the norm 1), `7,299,264`; the first step's two norms and two power estimates of 30 steps, `2 D^2 + 60 (2 D^2
+  + 2 D) = 4,520,448`; the final step's inversion and `2 D^2`, `7,151,808`; the checks (`T1` by its symmetric half
   `D^2 (D + 1) / 2`, its sum `D^2`, `T2` `D^3`, the skew sum `2 D^2`, `H` `D^2`, Cholesky `(D^3 - D) / 6 + D (D - 1) / 2
   + D`), `11,980,864`; Kabsch's 100 steps of inverse iteration on every key, `100 (D (D - 1) + 4 D) + 3 D^2 =
-  3,854,592`. `9 x 7,262,400 + 4,520,448 + 7,114,944 + 11,980,864 + 3,854,592 = 92,832,448`.
-- **The eigenphases**, `PHI = 5,707,452`: the Householder reduction counted from its steps, `4,792,560`, and the QL
-  passes budgeted at twice the most measured on a Haar key, `2 x 457,446`. A comb by powers to 33,
+  3,854,592`. `9 x 7,299,264 + 4,520,448 + 7,151,808 + 11,980,864 + 3,854,592 = 93,201,088`.
+- **The eigenphases**, `PHI = 6,887,067`: the Householder reduction counted from its steps under the same convention,
+  `5,972,175`, and the QL passes budgeted at twice the most measured on a Haar key, `2 x 457,446`. So `P + PHI =
+  100,088,155` a key. A comb by powers to 33,
   `32 D^3 + 66 D^2 = 228,925,440`; a chain, `14 D^3`. Block carriers' cross terms skip the exact zeros of their
-  schedules (the sheet, section 1), `12 D^2` a key and carrier; SYN-TWIST's dense steps `4 D^3`.
+  schedules (the sheet, section 1), `12 D^2` a key and carrier; SYN-TWIST's dense steps `4 D^3`. One POSITION table at
+  3,100 surrogates: the table's own decomposition and spectra `3.33e7`, a surrogate `1.573e7` (the synthesis
+  `127 x 192 x 256 x 2 + 127 x 192 x 2` and the power at 32 whole periods `32 x 192 x 256 x 2 + 256 x 192`), so
+  `4.877e10` a table.
 
-| part | what it reads | multiply-adds |
-|---|---|---|
-| V6D | SCHEDULE's 12,192 position keys and PERM; CHAIN's 11,520 lag-15 keys and chains; RETURN's 6,732 lag keys at stride 8; ORDER's 391 combs and DEPTH's 187 depth keys; the floors, shaped (4 carriers x 3 rungs, 146,304 keys) and isotropic (2 x 3, 73,152 keys); 1,536 twin keys; CHAIN's carrier gate | 3.52e13 |
-| DS | the same | 3.52e13 |
-| S32, V6Q32Z | writes 1, 6 and 12: 3,048 position keys and PERM, 2,880 lag-15 keys and chains, 1,683 lag keys, 238 combs, 187 depth keys; no floor, no twin | 1.95e12 each |
-| G12 | thirteen synthetic sets (CHAIN on BEAT and NL-BEAT in order and reversed), six CHAIN cases, P12-floor, two return carriers | 8.15e12 |
-| G13 | 16 stationary cases, 8 DEPTH cases, POSITION's 23 tables with 3,100 surrogates each, P13b and P13c | 5.77e12 |
-| G15 | the blind author's scripts on V6D's writes 1, 6 and 12 (position, twin, lag, between and compose reads) and on G12's thirteen sets | 4.25e12 |
-| G17 | the five writes turned, and the instrument at G15's V6D scope on the turned copy | 2.07e12 |
-| run 0, G8, G9, G10 | POSITION on four tables, 3,100 surrogates each; 8,000 Haar draws; three recoveries; 100 keys of checks and plants | 7.19e11 |
+| part | what it reads | polar factors | multiply-adds |
+|---|---|---|---|
+| V6D | SCHEDULE's 12,192 position keys and PERM; CHAIN's 11,520 lag-15 keys and chains; RETURN's 6,732 lag keys at stride 8; ORDER's 391 combs and DEPTH's 187 depth keys; the floors, shaped (4 carriers x 2 rungs, 97,536 keys) and isotropic (2 x 2, 48,768 keys); 1,536 twin keys; CHAIN's carrier gate (11,520) | 189,991 | 2.7867e13 |
+| DS | the same | 189,991 | 2.7867e13 |
+| S32 | writes 1, 6 and 12: 3,048 position keys and PERM, 2,880 lag-15 keys and chains, 1,683 lag keys, 238 combs, 187 depth keys; no floor, no twin | 7,798 | 1.9648e12 |
+| V6Q32Z | the same | 7,798 | 1.9648e12 |
+| G12 | fifteen synthetic sets (15 x 1,016 position keys; CHAIN on BEAT and NL-BEAT in order and reversed, 2 x 960), six CHAIN cases (6 x 1,976), P12-floor (8,128), the two return carriers (2 x 1,683) | 40,510 | 8.7779e12 |
+| G13 | 16 stationary cases (16 x 561), 8 DEPTH cases (8 x 187), POSITION's 150 null tables and 5 line tables with 3,100 surrogates each, plants P13b, P13c and P13d | 10,472 | 1.2474e13 |
+| G15 | the blind author's scripts on V6D's writes 1, 6 and 12 (position 3,048, twin 384, lag 1,683, between 34, compose 2,880) and on G12's fifteen sets (15,240) with the compose reads of BEAT and NL-BEAT (1,920) | 25,189 | 4.5721e12 |
+| G17 | the three writes 1, 6 and 12 turned, and the instrument at G15's V6D scope on the turned copy | 8,029 | 2.0090e12 |
+| run 0, G8, G9, G10 | POSITION on the four tables and the six line-floor copies, 3,100 surrogates each; 8,000 Haar draws; three recoveries; 100 keys of checks and plants | 103 | 1.0122e12 |
 
-**Total, at most 9.52e13, under the cap 1.0e14**, with every one of the 620,089 polar factors at its limit of 10
-inversions: the polar factors and their phases `620,089 x 98,539,900 = 6.11e13`, the rest `3.41e13`. The total stays
-under the cap for `P <= 100,525,291` a key, which is the guard: 8.3 % above the limit's `P`, one more inversion on
-every key (11 inversions, 9.97e13) and no more; the limit of 10 holds it, and the keys measured at `D = 192` took 2 to
-9. The choices that hold it there, each a rule of this stake: (1) the full fit of every pooled key is made from its
+**Total, the sum of the table's cells, 8.8509e13, under the cap 1.0e14 by 11.5 %**, with every one of the 479,881
+polar factors at its limit of 10 inversions: the polar factors and their phases
+`479,881 x 100,088,155 = 4.8031e13`, the rest `4.0478e13`. The total stays
+under the cap for `P <= 117,145,873` a key, which is the guard: 25.7 % above the limit's `P`, three further inversions
+on every key and no more; the limit of 10 holds it, and the keys measured at `D = 192` took 2 to 9 at every condition
+number at or below the refusal bar (section 7). At 11 inversions on every key the total is `9.2012e13`, still under the
+cap. The choices that hold it there, each a rule of this stake: (1) the full fit of every pooled key is made from its
 sixteen group fits (section 7), never a second pass over the pairs; (2) RETURN's, ORDER's and DEPTH's pooled keys take
 positions at stride 8, `t = 1, 9, ..., 249` with `t <= 255 - k` (32 positions, 4,096 pairs each), SCHEDULE's and
 CHAIN's position keys every position from `t_0`; lag keys at `k >= 2` take one power, ORDER's lag-1 and depth keys 33;
 (3) twins only where this stake prints them: SCHEDULE's position keys at the 32 positions `t = 1 + 8 i` at or above
 `t_0` (V6D and DS only); no twin for RETURN, ORDER, DEPTH or G12; (4) the floors' cross terms are formed from `Y_t`,
-accumulated once a position, quarter and write for every carrier (one `v_0` seed); (5) the ladder is {16, 4, 1}, the
+accumulated once a position, quarter and write for every carrier (one `v_0` seed); (5) the ladder is {16, 1}, the
 shaped family's four carriers decide and the isotropic family's two are printed; (6) S32 and V6Q32Z take the reduced
 program at writes 1, 6 and 12: SCHEDULE and PERM, CHAIN, RETURN, ORDER on those writes' lag-1 keys and the 11 depth
 keys, DEPTH, no floor and no twin; (7) G12's CHAIN cases are six (`c` = 1, 0.98, 0.9, 0.8, ANISO, NL-BEAT at 0.3), and
-CHAIN reads only BEAT and NL-BEAT among the thirteen sets. Forward passes: 2,999,424 multiply-adds a byte on the dense
+CHAIN reads only BEAT and NL-BEAT among the fifteen sets; (8) G13's POSITION count is 150 null tables, the number its
+false-listing bar needs (section 8), and no more. Forward passes: 2,999,424 multiply-adds a byte on the dense
 step, 1,672,320 on the traced one; V6D's and DS's states `2 x 1,048,576 x 2,999,424 = 6.29e12`; S32's and V6Q32Z's
 `2 x 1,048,576 x 1,672,320 = 3.51e12` (one pass gives every write); G6 on the kernel and on R64
 `2 x 2,070,988 x 2,999,424 = 1.242e13`; G6's plants P6a and P6b `1.242e13`; G4 with its plants `6.66e10`; G7
 `1.47e11`; G3 `6.7e9`: 3.49e13 over the campaign.
 
 **Memory.** A worker reads a state file window by window in window order and holds no file whole; a depth key reads its
-two writes' files side by side, two windows at a time. A worker holds 1.83 GB at one write (SCHEDULE's 1,016 sums and
-keys, the floor's 1,020 `Y_t` and one rung's 1,016 keys, CHAIN's 960 sums, RETURN's 528 group sums and 528 `Sigma_a`,
-128 twin sums); four workers 7.3 GB, under 12 GB of the machine's 15 GB. A worker that allocates more stops.
+two writes' files side by side, two windows at a time. A matrix is 294,912 bytes. A worker holds 8,244 matrices,
+2.43 GB, at one write: SCHEDULE's 1,016 sums and 1,016 keys, the floor's 1,020 `Y_t`, **one carrier's two `a`-free
+terms at a time, 2 x 1,016**, one rung's 1,016 keys, CHAIN's 960 sums, RETURN's 528 group sums and 528 `Sigma_a`, 128
+twin sums. Four workers 9.73 GB, under 12 GB of the machine's 15 GB. The carriers are read one at a time, their terms
+formed, used at both rungs and dropped before the next carrier's (holding all six families' terms at once would need
+5.43 GB a worker and is not done); SYN-TWIST's dense `B_t`, 255 matrices, is 75 MB on top of its carrier's turn. A
+worker that allocates more stops.
 
 **Disk.** One set's states at a time: writes 1 to 12, 9,663,676,416 bytes; write 0 is not written. The order holds at
-most one set and one 805,306,368-byte plant copy (G14), 10.5e9 bytes, against 55,434,006,528 bytes free at the mend
-(`df -B1`): 44.9e9 stays free, above the 30 GB floor. G15's synthetic state files are G12's thirteen sets (BEAT,
+most one set and one 805,306,368-byte plant copy (G14), 10.47e9 bytes, against 55,434,006,528 bytes free at the mend
+(`df -B1`). G15's synthetic state files are G12's fifteen sets (BEAT,
 SYN-13, SYN-5, SYN-MOVED, SYN-17, SYN-ONE, SYN-DRIFT, SYN-BEAT-DRIFT, SYN-TWIST, SYN-SIGMA, NL-BEAT, SYN-MOVED-DRIFT,
-SYN-TWIST-DRIFT), each one write of 4,096 windows, `[4,096][256][192]` f32, 805,306,368 bytes, 10,468,982,784 in all
-(44.97e9 left free), handed to the blind author under labels that name no schedule. They are written at step 2, before
+SYN-TWIST-DRIFT, SYN-OFFSET, SYN-FRAME-ODD), each one write of 4,096 windows, `[4,096][256][192]` f32, 805,306,368
+bytes, 12,079,595,520 in all, handed to the blind author under labels that name no schedule. They are written at step
+2, before
 any set's states, read by the blind author's scripts, compared, and deleted before V6D's states are written. G12's six
-CHAIN cases and G13's 24 synthetic state sets are written, read and deleted one at a time, never beside the thirteen. The floor's carriers are formed from sums and need no copy on disk; G17
-turns the states as it reads them. A disk probe runs before every part that writes; a part that would take free disk
+CHAIN cases and G13's 24 synthetic state sets are written, read and deleted one at a time, never beside the fifteen.
+The floor's carriers are formed from sums and need no copy on disk; G17
+turns the states as it reads them. **Two more holdings, counted:** the outputs, JSON lines of a decimal and a hex per
+number (the sheet, section 12), about 8 KB a key line with its 192 phases, so the campaign's 479,881 key lines and
+their stats lines are at most 4.0e9 bytes, written under the run directory and kept to the end; and the build
+directories, `cargo install wasm-tools` in the run's scratch with the referee's target directory, about 3.0e9 bytes,
+deleted after G4, G6 and G7. The peak is step 2's fifteen sets with both, 19.1e9 bytes: 36.3e9 stays free, above the
+30 GB floor. A disk probe runs before every part that writes; a part that would take free disk
 below 30 GB stops first (M-PROBE-THE-RESOURCE). No time is taken or recorded; GW-INFER-1's sealed times stay sealed.
 
 ## 11. Kills, and what counts as a surprise
@@ -938,13 +1051,26 @@ below 30 GB stops first (M-PROBE-THE-RESOURCE). No time is taken or recorded; GW
 - **K2.** G6 or G7 red: the kernel's dense v6 is not the model; the six rules that read states read GATE-RED.
 - **K3.** G12, G13 or G17 red: the analysis does not read the spine's beat on states built from it, or its answer turns
   with the basis; the six rules that read states read GATE-RED (G13 red at run 0 also turns POSITION and TEXT
-  GATE-RED).
+  GATE-RED). G12's carrier gate is read on every read write of V6D **and of DS**, so a gate failure on DS's states —
+  drawn weights, its own conditioning — turns the six rules GATE-RED for V6D as well. **That is chosen**: the carrier
+  gate is the floor of the whole read, and a set of states on which the four shaped words are not recovered at `a = 16`
+  leaves the instrument unfloored on both. The results name the set and the write that failed.
 - **K4.** Free disk below 30 GB with states unwritten: the run stops and resumes by part, never with fewer windows.
 - **K5.** The gates green, SCHEDULE NO-PERIOD with each read write's floors `a'_w` and `a_w` named (by its line no
   write reads BLIND or UNRESOLVED), ORDER NO-PERIOD, RETURN NO-RETURN and JOINT NO-BEAT: the fifteen-step key is killed
-  for GoldWorm v6 on this protocol, at writes 1 to 12, positions `t_0` to 254, for every additive beat component
-  shaped as the state with rms `a'_w s_b` on each block or more, and for an isotropic one of rms `a_w r_w` or more
-  where `a_w` reads at most 1. CHAIN's word and DEPTH's do not enter K5. KEY-BEAT-2 and KEY-BEAT-3 read their own
+  for GoldWorm v6 on this protocol, at writes 1 to 12, positions `t_0` to 254, **for an additive component of the four
+  carriers' own form and no wider**: Lean's beat or one of its three variants (SYN-MOVED, SYN-13, SYN-TWIST), per-block
+  angles drawn in `[pi/8, 3 pi/8)` from the seed `0x4B45594245415431`, `v_0` Gaussian from `0x4B45594341525231`,
+  shaped as the state with rms `a'_w s_b` on each block or more, and for an isotropic one of the same two schedules of
+  rms `a_w r_w` or more where `a_w` reads at most 1. The angle range and the one draw are this stake's choice (the
+  spine fixes the hops, not the angles), so the kill carries them; a beat of small per-block turns, of another angle
+  law, or carried in any form but an additive component is outside K5 (section 6, what the floor covers; section 16).
+  **SCHEDULE's line is the kill's floor; ORDER's and RETURN's lines carry their own:** K5's ORDER NO-PERIOD kills a key
+  that returns by the half-step rule and no other (a key with eight or more of its ninety-six planes near rest reads no
+  return at 15 by that rule, section 6 and G13's cases, and is outside it); K5's RETURN NO-RETURN kills a return
+  carrier at or above the amplitude the results print as the smallest at which RETURN reads 15 (the gate is at
+  `a = 1,024`, with `a = 32` and `a = 1` printed, G12), and no weaker one. CHAIN's word and DEPTH's do not enter K5.
+  KEY-BEAT-2 and KEY-BEAT-3 read their own
   models.
 
 **What each row of section 1 does when it is read** (each line's first match; the writes and keys named):
@@ -954,11 +1080,17 @@ below 30 GB stops first (M-PROBE-THE-RESOURCE). No time is taken or recorded; GW
   compose. KEY-BEAT-3's new-seed GoldWorms are its replication, staked on their own.
 - **HN**, JOINT BEAT-SPLIT: a surprise, MIRROR-15 at an unshared write whose chain breaks: v6's keys have the beat's
   schedule and their steps are not the keys' rotations. The results name the writes; the composition is KEY-BEAT-3's
-  question.
+  question. Where the break comes with a weak pairing rather than a stretched step, HV's limit holds of HN too and the
+  same two quantities are printed: MIRROR-15 at a weakly paired write is not separated from SYN-SIGMA at `c = 0.3`.
 - **HV**, JOINT VOID: a surprise, MIRROR-15 at an unshared write whose chain is not read: the schedule is read, the
-  composition is not; CHAIN's word and cause are printed with it.
+  composition is not; CHAIN's word and cause are printed with it. A chain unread means the pairing is weak at that
+  write, and in that regime the read does not separate the beat's mirror from a fifteen-step covariance schedule with
+  no turn: SYN-SIGMA reads MIRROR-15 at pairing `c = 0.3` (section 16). So HV is reported as a mirror schedule at a
+  weakly paired write, with the write's `beta_t` against `f_w` and its lag-1 keys' cross-quarter `m` beside it, and
+  KEY-BEAT-3's new-seed GoldWorms read the pairing again.
 - **HS**, SCHEDULE PERIOD-15 unshared: v6 holds a fifteen-step schedule whose frames no one turn carries; the beat's
-  mirror is killed at those writes and the period reported with its counts `V_w(5)` and `V^g_w(5)`.
+  mirror is killed at those writes, and at those writes only, and the period reported with its counts `V_w(5)` and
+  `V^g_w(5)` and its level `L_w` against `2 E^r_w`.
 - **HK**, ORDER PERIOD-15: one key of order 15, reported as one key's period; the beat is a set and is not read by it
   (section 2).
 - **HR**, RETURN RETURN-15: the state returns at 15, reported as a return; not the beat.
@@ -967,7 +1099,8 @@ below 30 GB stops first (M-PROBE-THE-RESOURCE). No time is taken or recorded; GW
 - **HA**, ARCHITECTURE-15: the fifteen is the dense architecture's with drawn weights, not v6's training; reported as
   DS's, the keys or writes reading CONFOUNDED(15) printed beside it.
 - **HP**, CONFOUNDED(15): the fifteen is the position table's or the text's; v6 is not credited with it.
-- **HO**, another period: reported; the fifteen is killed on that line.
+- **HO**, another period: reported; the fifteen is killed at the writes or keys that read the other period, and K5 is
+  the only kill of the whole key.
 - **HB**, BLIND: no verdict at the write named; K5 does not fire; both floors printed.
 - **HU**, UNRESOLVED: no verdict; the cause named (a refused key, fits that disagree, PERM at 15, or a fifteen DS
   cannot pair). Any change of rule after it is an amendment committed alone, naming what was seen.
@@ -1051,6 +1184,30 @@ None of it sets a bar from a read. Nothing of v6's weights or states has been se
    read floor 1 on the `D = 48`, `k^-1` stand-in; the largest share below a carrier's period at a read rung at most
    0.658; at `a = 1/4` every stand-in missed at least one word.
 
+10. **Mend 3's checks**, by this mend's writer, on synthetic matrices, tables and draws only, off every model, with
+   seeds in the design files (copied at the freeze, section 18). *POSITION's nulls* on `256 x 192` tables at 3,100
+   surrogates: the score-series null listed no period on 0 of 50 independent `1/f` tables, 0 of 50 of 3 shared curves
+   and 0 of 50 of 8 shared curves, and listed (15) alone on 3 of 3 cosine tables, 3 of 3 cosines of amplitude 0.3 in a
+   `1/f` table and 3 of 3 of amplitude 0.3 in a 3-curve table. The per-column null of draft 3, same tables: at 400
+   surrogates 0 of 8 independent, 7 of 8 of 3 curves and 7 of 8 of 8 curves listed; at 400 surrogates over 20 tables,
+   20 of 20 of 3 curves (61 periods) and 18 of 20 of 8 curves (46); on the cosine in a 3-curve table it listed 4, 6, 28
+   beside 15. The gate's count: at 150 tables, "at most 6 listing" passes a rule at a false-listing rate of 0.1 with
+   probability 0.0056 and a rule at 0.0097 with probability 0.9993; draft 3's "at least 18 of 20" passes the rate-0.1
+   rule with probability 0.677. *The detrend's level* (`D = 48`, 256 windows a quarter, noise `2^-8`, three seeds): on
+   series carrying a lag-5 level ten times the bar on `k` of 15 residues, `V(5)` before and after the detrend reads
+   0/0 at `k = 0`, 63/63 at 4, 111/111 at 7, 127/0 at 8, 159/0 at 10 and 239/0 at 15, and the median of the
+   undetrended `a_t` reads 9.48 to 9.83 against `2 E^r` of 1.83 to 1.86 at `k = 8` and above, 0.27 to 0.45 at `k = 7`
+   and below; under drift alone (0.002 a position) the median is -0.26 to -0.23 against `2 E^r` 3.4 to 4.1, and at
+   `k = 4` with drift -0.11 to -0.08. On keys (five seeds, `D = 48`): BEAT, SYN-TWIST and the three drift sets keep the
+   median at or below `2 E^r_w`; SYN-OFFSET reads detrended `V_w(5)` 111 (undetrended 127) and median 2.3e-2 to
+   2.8e-2, SYN-FRAME-ODD 110 to 113 (159) and the same median, a per-frame scaling of the angles 112 (239), each
+   against `2 E^r_w` at most 6.6e-8. *The inversion count* at `D = 192`: 9 inversions at condition number `2^40`,
+   `2^41`, `2^42` and `2^43` on three seeds each, error at most 0.249 of `(4 D + kappa) u`, orthogonality defect at most
+   `3.34e-14`, skew ratio at most `2.45e-15`; at `2^44` two seeds refused (`kappa`) and one exited at 9. *The strict
+   count* under section 10's convention: one polar factor 93,201,088 and the Householder reduction 5,972,175, so
+   `P + PHI = 100,088,155`; the whole program's cells sum to 8.8509e13 at 479,881 polar factors, 11.5 % under the cap,
+   and the guard is `P <= 117,145,873`.
+
 ## 13. Taken as generated, for the strengthening pass
 
 CAL-1's numbers, READ-1, the scout's facts, the judges' text disclosure and `engine/kernel/GOLDWORM_LANE_LOG.md` are
@@ -1078,7 +1235,7 @@ taken as true when written. G3 and G5 rerun what this campaign uses from the lan
 | M-REGIME, M-PROBE-THE-RESOURCE | a number carries its regime; probe what the run needs | a full disk mid-write | the stake block's regime; the disk probe |
 | M-SORTS-NOT-SEPARATES, M-JOINT-PASS-REGION | a quantity separates; every region a branch; two stakes on one carrier show their joint pass region | a bar beside a cell; MIRROR-15 and CHAIN-HOLDS shown apart | section 19; CHAIN's carrier at every MIRROR-15 write |
 | M-SCREEN-SCOPE-UNSTATED, M-RESERVE-BREACHED | state a search's scope; keep off a held line | TinyStories-train read | section 15's scope; train bytes 84,000,000 to 89,999,999 untouched |
-| M-CHEAPER-THAN-ITS-PRICE | a plan's price is counted before its run | draft 1's reads at 5.6e14 multiply-adds with no total stated | section 10's count from the sheet's routes, at most 9.52e13 under 1.0e14 with every key at its limit; each part prints its counts and a mismatch stops |
+| M-CHEAPER-THAN-ITS-PRICE | a plan's price is counted before its run | draft 1's reads at 5.6e14 multiply-adds with no total stated | section 10's count from the sheet's routes, 8.8509e13 under 1.0e14 with every key at its limit; each part prints its counts and a mismatch stops |
 | M-EMPTY-SECTOR | a read under its own floor is a verdict on the assignment, never a value a rule consumes | reading NO-PERIOD at a write where no beat at the model's own state rms is read, and killing on it | the shaped floor `a'_w` on the carriers of record, the isotropic `a_w` printed; BLIND before NO-PERIOD; CHAIN's VOID; K5 names the floors and holds no write BLIND or UNRESOLVED |
 | M-PRESENTATION-VERDICT | an answer is the same on a re-presented instance | a reader step that turns with the residual basis | G17: one rotation of every state, every printed quantity within its derived tolerance, every word EXACT; plant P17 |
 | M-CAUSE-WITHOUT-ITS-CONTROL | a cause names the control that removed it | a fifteen read as trained when the dense reader with drawn weights carries it, or read against another architecture (S32) | DS read through every rule; ARCHITECTURE-15 by periods, unshared, shared and unpaired named |
@@ -1108,7 +1265,10 @@ weights as one quantity (a table); that a period read on outer_val windows of 25
 context; that MIRROR-15 fits the turn (it reads the spectra and the pairwise distances one common turn gives). A 15
 answer does not separate keys driven by the pairing from keys driven by a covariance schedule with a weak pairing:
 SYN-SIGMA, whose keys `U_(s+1) U_s^T` come from a 15-step covariance schedule alone, reads PERIOD-15 at pairing `c` from
-0.5 to 1 and MIRROR-15 at `c = 0.3` (`D = 48`, 256 windows a quarter). Keys of a state that is a sum of a beat and other
+0.5 to 1 and MIRROR-15 at `c = 0.3` (`D = 48`, 256 windows a quarter). So MIRROR-15 at a write whose chain is VOID or
+breaks carries that limit, and section 11's HV and HN state it with the two printed quantities. Nor is an absence
+claimed below the amplitude at which the line is read on the position table: POSITION's line floor is printed at run 0
+on copies of V6D's and DS's tables (section 6), and below it WPE-NO-PERIOD is no absence. Keys of a state that is a sum of a beat and other
 dynamics do not compose exactly; CHAIN's size floor `e_min` reads such a chain as holding when it misses the key by
 less than 0.1 rad in every plane. Nothing is written in RATCHET.
 
@@ -1171,10 +1331,12 @@ half-integer bars. The branches are the eight lines of section 6, in their order
 {"kind": "plant", "id": "G12-beat11", "stake": "S-SHARE", "lands": 0.671, "must": "NOT"},
 {"kind": "stake", "id": "S-TURN", "quantity": "V_w(5), positions whose lag-5 spectra differ beyond twice the comparator's largest", "margin": 0.4, "margin_reason": "a count; the bar sits at one half", "regions": [{"name": "TURNED", "hi": 0.5}, {"name": "NOT-TURNED", "lo": 0.5}], "separates": [["beat", "moved"], ["carrier-beat", "carrier-moved"]], "table": [{"hypothesis": "beat", "label": "BEAT", "reads": 0, "expect": "TURNED"}, {"hypothesis": "carrier-beat", "label": "beat carrier at a = 16", "reads": 0, "expect": "TURNED"}, {"hypothesis": "moved", "label": "SYN-MOVED", "reads": 64, "expect": "NOT-TURNED"}, {"hypothesis": "carrier-moved", "label": "moved carrier at a = 16", "reads": 64, "expect": "NOT-TURNED"}]},
 {"kind": "plant", "id": "G12-moved", "stake": "S-TURN", "lands": 64, "must": "NOT-TURNED"},
+{"kind": "stake", "id": "S-LEVEL", "quantity": "L_w / (2 E^r_w), the median of the undetrended lag-5 spectral difference over twice the undetrended comparator's largest", "margin": 0.5, "margin_reason": "the ratio reads at most 1e-3 on BEAT, SYN-TWIST and the three drift sets and at least 3e5 on a schedule standing at one level on eight or more of the fifteen residues (D = 48, five seeds); the bar sits at 1", "regions": [{"name": "LEVEL-FLAT", "hi": 1.0}, {"name": "LEVEL-STANDS", "lo": 1.0}], "separates": [["beat", "offset"], ["beatdrift", "frameodd"]], "table": [{"hypothesis": "beat", "label": "BEAT", "reads": [0, 0.001], "expect": "LEVEL-FLAT"}, {"hypothesis": "beatdrift", "label": "BEAT-DRIFT and the two other drift sets", "reads": [-1.0, 0.001], "expect": "LEVEL-FLAT"}, {"hypothesis": "offset", "label": "SYN-OFFSET, 8 of 15 residues lifted", "reads": [300000, 1000000], "expect": "LEVEL-STANDS"}, {"hypothesis": "frameodd", "label": "SYN-FRAME-ODD, 10 of 15 residues lifted", "reads": [300000, 1000000], "expect": "LEVEL-STANDS"}, {"hypothesis": "planted", "label": "the reader plant b = 10 s^e_w on 8 residues, synthetic series", "reads": [5.0, 5.4], "expect": "LEVEL-STANDS"}]},
+{"kind": "plant", "id": "P12-level", "stake": "S-LEVEL", "lands": 5.1, "must": "LEVEL-STANDS"},
 {"kind": "stake", "id": "S-SHAPE", "quantity": "V^g_w(5), pairs (t, k), k = 1..14, whose distance changes under the shift by 5 beyond twice the shift by 15's largest, both series detrended by a running median of 15", "margin": 0.4, "margin_reason": "a count; the bar sits at one half", "regions": [{"name": "ONE-TURN", "hi": 0.5}, {"name": "NOT-ONE-TURN", "lo": 0.5}], "separates": [["beat", "twist"], ["carrier-beat", "carrier-twist"], ["beat", "beatdrift"]], "table": [{"hypothesis": "beat", "label": "BEAT, 13 seeds, D = 48", "reads": 0, "expect": "ONE-TURN"}, {"hypothesis": "carrier-beat", "label": "beat carrier at a = 16, both families, D = 48", "reads": 0, "expect": "ONE-TURN"}, {"hypothesis": "twist", "label": "SYN-TWIST, 13 seeds, D = 48", "reads": [2942, 3026], "expect": "NOT-ONE-TURN"}, {"hypothesis": "carrier-twist", "label": "twist carrier at a = 16, both families, D = 48", "reads": [1477, 2513], "expect": "NOT-ONE-TURN"}, {"hypothesis": "moved", "label": "SYN-MOVED", "reads": 1484, "expect": "NOT-ONE-TURN"}, {"hypothesis": "beatdrift", "label": "SYN-BEAT-DRIFT, drift rates 0.003 to 0.03", "reads": [1126, 2395], "expect": "NOT-ONE-TURN"}, {"hypothesis": "moveddrift", "label": "SYN-MOVED-DRIFT", "reads": [2216, 2606], "expect": "NOT-ONE-TURN"}, {"hypothesis": "twistdrift", "label": "SYN-TWIST-DRIFT", "reads": [2953, 3023], "expect": "NOT-ONE-TURN"}]},
 {"kind": "plant", "id": "G12-twist", "stake": "S-SHAPE", "lands": 2942, "must": "NOT-ONE-TURN"},
 {"kind": "plant", "id": "G12-moveddrift", "stake": "S-SHAPE", "lands": 2216, "must": "NOT-ONE-TURN"},
-{"kind": "stake", "id": "S-FLOOR", "quantity": "a'_w, the least ladder rung at which the four shaped carriers read their words there and above (64 when none)", "margin": 0.9, "margin_reason": "rungs are powers of 4; the bar sits at 2, between the rungs 1 and 4", "regions": [{"name": "SEES", "hi": 2}, {"name": "BLIND", "lo": 2}], "separates": [["d192", "underscaled"]], "table": [{"hypothesis": "d192", "label": "shaped, D = 192, 1,024 windows a quarter, spectrum k^-1 and one coordinate at 0.9", "reads": 1, "expect": "SEES"}, {"hypothesis": "d48", "label": "shaped, D = 48, spectrum k^-2 and one coordinate at 0.9", "reads": 1, "expect": "SEES"}, {"hypothesis": "d48a1", "label": "shaped, D = 48, spectrum k^-1", "reads": 4, "expect": "BLIND"}, {"hypothesis": "underscaled", "label": "shaped carrier scaled by 1/64", "reads": 64, "expect": "BLIND"}]},
+{"kind": "stake", "id": "S-FLOOR", "quantity": "a'_w, the least ladder rung at which the four shaped carriers read their words there and above (64 when none)", "margin": 0.9, "margin_reason": "the ladder is {16, 1} and a floor reads 1, 16 or 64; the bar sits at 2, between the rungs 1 and 16", "regions": [{"name": "SEES", "hi": 2}, {"name": "BLIND", "lo": 2}], "separates": [["d192", "zeroed"], ["d48", "d48a1"]], "table": [{"hypothesis": "d192", "label": "shaped, D = 192, 1,024 windows a quarter, spectrum k^-1 and one coordinate at 0.9", "reads": 1, "expect": "SEES"}, {"hypothesis": "d48", "label": "shaped, D = 48, spectrum k^-2 and one coordinate at 0.9", "reads": 1, "expect": "SEES"}, {"hypothesis": "d48a1", "label": "shaped, D = 48, spectrum k^-1 (floor 4 on draft 3's three-rung ladder, 16 on this one)", "reads": 16, "expect": "BLIND"}, {"hypothesis": "zeroed", "label": "the carrier zeroed at every rung", "reads": 64, "expect": "BLIND"}]},
 {"kind": "plant", "id": "P12-floor", "stake": "S-FLOOR", "lands": 64, "must": "BLIND"},
 {"kind": "stake", "id": "S-PERM", "quantity": "|P_w - 15| read on the keys permuted by PERM", "margin": 0.4, "margin_reason": "a whole number; the bar sits at one half", "regions": [{"name": "FIFTEEN", "hi": 0.5}, {"name": "NOT-FIFTEEN", "lo": 0.5}], "separates": [["perm-beat", "planted"]], "table": [{"hypothesis": "perm-beat", "label": "PERM on BEAT (P_w = 0)", "reads": 15, "expect": "NOT-FIFTEEN"}, {"hypothesis": "perm-twist", "label": "PERM on SYN-TWIST and SYN-SIGMA (P_w = 0)", "reads": 15, "expect": "NOT-FIFTEEN"}, {"hypothesis": "planted", "label": "PERM with the reader plant b = 1 (P_w = 15)", "reads": 0, "expect": "FIFTEEN"}]},
 {"kind": "plant", "id": "P12-perm", "stake": "S-PERM", "lands": 0, "must": "FIFTEEN"},
@@ -1188,8 +1350,9 @@ half-integer bars. The branches are the eight lines of section 6, in their order
 {"kind": "plant", "id": "G13-cycle3", "stake": "S-DEPTH", "lands": 3, "must": "NOT-2-HIGH"},
 {"kind": "stake", "id": "S-TEXT", "quantity": "the number of lags TEXT lists", "margin": 0.4, "margin_reason": "a count; the bar sits at one half", "regions": [{"name": "NO-PERIOD", "hi": 0.5}, {"name": "PERIOD", "lo": 0.5}], "separates": [["word7", "drawn"]], "table": [{"hypothesis": "word7", "label": "a 7-byte word, 10 % redrawn: 7, 14, 21, 28", "reads": 4, "expect": "PERIOD"}, {"hypothesis": "drawn", "label": "drawn bytes", "reads": 0, "expect": "NO-PERIOD"}]},
 {"kind": "plant", "id": "G13-text7", "stake": "S-TEXT", "lands": 4, "must": "PERIOD"},
-{"kind": "stake", "id": "S-POS", "quantity": "the number of G13's 20 1/f tables (256 rows cut from a process of 2,048) that list a period", "margin": 0.4, "margin_reason": "a count; the bar sits at 2.5, at least 18 of 20 reading WPE-NO-PERIOD", "regions": [{"name": "PASS", "hi": 2.5}, {"name": "FAIL", "lo": 2.5}], "separates": [["smooth", "rows"]], "table": [{"hypothesis": "smooth", "label": "the rule's null, tapered (0 of 30 tables listed, section 12 item 9)", "reads": 0, "expect": "PASS"}, {"hypothesis": "rows", "label": "draft 2's row permutations (20 of 20 listed)", "reads": 20, "expect": "FAIL"}]},
-{"kind": "plant", "id": "P13c", "stake": "S-POS", "lands": 20, "must": "FAIL"},
+{"kind": "stake", "id": "S-POS", "quantity": "the share of G13's null tables (independent 1/f, 3 shared curves, 8 shared curves) that list a period", "margin": 0.015, "margin_reason": "the bar is 6 of 150, 0.0433: a rule listing on one table in ten passes it with probability 0.0056 and a rule at the exchangeable rate 0.0097 with probability 0.9993; the rule as written listed 0 of 150 and the two broken nulls 0.9 or more", "regions": [{"name": "PASS", "hi": 0.0433}, {"name": "FAIL", "lo": 0.0433}], "separates": [["smooth", "rows"], ["smooth", "cols"]], "table": [{"hypothesis": "smooth", "label": "the rule's score-series null, tapered (0 of 150 listed, section 12 item 10)", "reads": 0, "expect": "PASS"}, {"hypothesis": "rows", "label": "draft 2's row permutations on independent 1/f tables (20 of 20 listed)", "reads": 1.0, "expect": "FAIL"}, {"hypothesis": "cols", "label": "draft 3's per-column null on tables of shared curves (20 of 20 and 18 of 20 listed)", "reads": [0.9, 1.0], "expect": "FAIL"}]},
+{"kind": "plant", "id": "P13c", "stake": "S-POS", "lands": 1.0, "must": "FAIL"},
+{"kind": "plant", "id": "P13d", "stake": "S-POS", "lands": 0.6, "must": "FAIL"},
 {"kind": "stake", "id": "S-CAL", "quantity": "V6D's score on CAL-1's protocol, bits per byte", "margin": 0.0005, "margin_reason": "CAL-1's tanh-GELU score sits 1.7e-9 from the target; the bar is CAL-1's 1e-3", "regions": [{"name": "PASS", "lo": 1.006349, "hi": 1.008349}, {"name": "FAIL-HIGH", "lo": 1.008349}, {"name": "FAIL-LOW", "hi": 1.006349}], "separates": [["mapped", "zeroed"], ["mapped", "raised"]], "table": [{"hypothesis": "mapped", "label": "the dense slot as specified", "reads": [1.00734, 1.00736], "expect": "PASS"}, {"hypothesis": "zeroed", "label": "output table zeroed", "reads": 8.0, "expect": "FAIL-HIGH"}, {"hypothesis": "raised", "label": "a scorer that adds 64 to the target logit", "reads": [0.0, 0.1], "expect": "FAIL-LOW"}]},
 {"kind": "plant", "id": "P6a", "stake": "S-CAL", "lands": 8.0, "must": "FAIL-HIGH"},
 {"kind": "stake", "id": "S-RANGE", "quantity": "bytes read below outer_val's start 17,764,697", "margin": 0.4, "margin_reason": "a count; the bar sits at one half", "regions": [{"name": "PASS", "hi": 0.5}, {"name": "FAIL", "lo": 0.5}], "separates": [["staked", "shifted"], ["staked", "unclamped"]], "table": [{"hypothesis": "staked", "label": "the staked windows", "reads": 0, "expect": "PASS"}, {"hypothesis": "shifted", "label": "every start minus 1", "reads": 1, "expect": "FAIL"}, {"hypothesis": "unclamped", "label": "CAL-1's clamp removed", "reads": 52, "expect": "FAIL"}]},
@@ -1206,7 +1369,7 @@ half-integer bars. The branches are the eight lines of section 6, in their order
 {"kind": "branches", "first_match": true, "outcomes": {"gates": ["green", "red"], "S15": ["none", "all-shared", "mirror-unshared", "period-unshared", "unpaired"], "C15": ["yes", "no"], "UNR": ["yes", "no"], "REST": ["other", "conf", "none"], "FLOOR": ["blind", "seen"]}, "branches": [{"id": "GATE-RED", "when": {"gates": ["red"]}}, {"id": "ARCHITECTURE-15", "when": {"S15": ["all-shared"]}}, {"id": "MIRROR-15", "when": {"S15": ["mirror-unshared"]}}, {"id": "PERIOD-15", "when": {"S15": ["period-unshared"]}}, {"id": "CONFOUNDED(15)", "when": {"C15": ["yes"]}}, {"id": "UNRESOLVED (a 15 unpaired)", "when": {"S15": ["unpaired"]}}, {"id": "UNRESOLVED (a write)", "when": {"UNR": ["yes"]}}, {"id": "PERIOD-OTHER", "when": {"REST": ["other"]}}, {"id": "CONFOUNDED(p)", "when": {"REST": ["conf"]}}, {"id": "BLIND", "when": {"FLOOR": ["blind"]}}, {"id": "NO-PERIOD", "when": {"FLOOR": ["seen"]}}]},
 {"kind": "branches", "first_match": true, "outcomes": {"gates": ["green", "red"], "HOLD": ["some", "none"], "UNR": ["yes", "no"], "VOIDW": ["yes", "no"]}, "branches": [{"id": "GATE-RED", "when": {"gates": ["red"]}}, {"id": "CHAIN-HOLDS", "when": {"HOLD": ["some"]}}, {"id": "UNRESOLVED", "when": {"UNR": ["yes"]}}, {"id": "VOID", "when": {"VOIDW": ["yes"]}}, {"id": "CHAIN-BREAKS", "when": {"VOIDW": ["no"]}}]},
 {"kind": "branches", "first_match": true, "outcomes": {"gates": ["green", "red"], "MW": ["none", "all-shared", "held", "unread", "split", "unpaired"], "C15": ["yes", "no"], "UNR": ["yes", "no"], "FLOOR": ["blind", "seen"]}, "branches": [{"id": "GATE-RED", "when": {"gates": ["red"]}}, {"id": "ARCHITECTURE-15", "when": {"MW": ["all-shared"]}}, {"id": "BEAT-HELD", "when": {"MW": ["held"]}}, {"id": "VOID", "when": {"MW": ["unread"]}}, {"id": "BEAT-SPLIT", "when": {"MW": ["split"]}}, {"id": "CONFOUNDED", "when": {"C15": ["yes"]}}, {"id": "UNRESOLVED (a mirror write unpaired)", "when": {"MW": ["unpaired"]}}, {"id": "UNRESOLVED (a write)", "when": {"UNR": ["yes"]}}, {"id": "BLIND", "when": {"FLOOR": ["blind"]}}, {"id": "NO-BEAT", "when": {"FLOOR": ["seen"]}}]},
-{"kind": "numbers", "cited": [{"value": "step2_three_frames_one_beat", "source": "lean/CIRISHolon/StraightLine.lean"}, {"value": "0x250000", "source": "engine/kernel/SPEC_GOLDWORM.md"}, {"value": "0xAB00", "source": "engine/kernel/SPEC_GOLDWORM.md"}, {"value": "126 126", "source": "engine/kernel/SPEC_GOLDWORM.md"}, {"value": "Stages 2 to 10, a ring, and the ring is a clock", "source": "conformance/reasoning/FOLD_THEORY.md"}, {"value": "1.263.0", "source": "engine/kernel/SPEC_WGSL.md"}, {"value": "0x4757494E46455231", "source": "literature: GW-INFER-1's stake, branch forward/gw-infer1, section 4"}, {"value": "1.007349040", "source": "literature: RATCHET's model card eval_results.json line 105, full_bpc 1.007349040026128"}, {"value": "129,429", "source": "literature: RATCHET's PREREG_CAL1.md"}, {"value": "1e-3", "source": "literature: RATCHET's PREREG_CAL1.md, bar C1"}, {"value": "11,231,288", "source": "literature: RATCHET's vendored GoldWorm v6 README and the scout's sha256sum"}, {"value": "4,656", "source": "derived: the weight file's 8-byte header length, read 2026-12-21 with no tensor loaded"}, {"value": "2,757,504", "source": "derived: 2 x 49,152 + 384 + 6 x 443,136"}, {"value": "0xCF0000", "source": "derived: 0x260000 + 0xA90000 = 207 x 65,536"}, {"value": "9,663,676,416", "source": "derived: 4,096 x 12 x 256 x 192 x 4"}, {"value": "805,306,368", "source": "derived: 4,096 x 256 x 192 x 4"}, {"value": "55,434,006,528", "source": "derived: df -B1 on the worktree's disk at the mend, 2026-12-21"}, {"value": "19,443,647", "source": "derived: 17,764,697 + 410 x 4,095"}, {"value": "5.3096", "source": "derived: the normal quantile at 1 - 0.01 / 182,016, 182,016 = 12 x (7,600 + 7,568)"}, {"value": "4.4954", "source": "derived: the normal quantile at 1 - 0.01 / 2,880"}, {"value": "6.1313", "source": "derived: Student t, 7 df, at 1 - 0.01 / 42"}, {"value": "4.2896", "source": "derived: Student t, 15 df, at 1 - 0.01 / 31"}, {"value": "3.4205", "source": "derived: the normal quantile at 1 - 0.01 / 32"}, {"value": "0.009967", "source": "derived: sin^2(0.1)"}, {"value": "8.0e-6", "source": "derived: 3 x 32^2 / 140^4"}, {"value": "1.1e-11", "source": "derived: 15!! / 12^16 = 2,027,025 / 12^16, the sixteenth moment's tail bound"}, {"value": "0.0057", "source": "derived: 713 x 8.0e-6 + 23 x 1.1e-11"}, {"value": "0.0030", "source": "derived: 372 x 8.0e-6 + 12 x 1.1e-11"}, {"value": "0.8135", "source": "derived: 2 sin 24 degrees"}, {"value": "17,764,645", "source": "derived: 17,764,705 + 13 x 15 + 1 - 256"}, {"value": "2,071,040", "source": "derived: CAL-1's 8,090 windows read without the clamp"}, {"value": "0.671", "source": "derived: BEAT's share at lag 11, D = 192, section 12 item 7"}, {"value": "-7.79", "source": "derived: 400 QR draws without the sign fix, section 12 item 6"}, {"value": "8.9e-16", "source": "derived: Newton with Byers-Xu scaling on G9's key, section 12 item 7"}, {"value": "10,468,982,784", "source": "derived: 13 x 805,306,368"}, {"value": "620,089", "source": "derived: section 10's count of polar factors, the cost model run on the sheet's routes at the mend"}, {"value": "92,832,448", "source": "derived: 9 x 7,262,400 + 4,520,448 + 7,114,944 + 11,980,864 + 3,854,592, section 10"}, {"value": "9.52e13", "source": "derived: section 10's table, 2 x 3.52e13 + 2 x 1.95e12 + 8.15e12 + 5.77e12 + 4.25e12 + 2.07e12 + 7.19e11"}, {"value": "100,525,291", "source": "derived: (1.0e14 - 9.52298e13 + 620,089 x 92,832,448) / 620,089, the polar factors' count times P taken out and the cap put in"}, {"value": "3.49e13", "source": "derived: 6.29e12 + 3.51e12 + 1.242e13 + 1.242e13 + 6.66e10 + 1.47e11 + 6.7e9, section 10"}, {"value": "3,241", "source": "derived: sum over k = 1..14 of (239 - k) at t_0 = 1"}, {"value": "561c10bc8802df97ae95a19be97def3e3abfca249b755c34b93244622d06d4d2", "source": "derived: sha256sum of the Node v22.23.5 binary in this container, 2026-12-21"}]},
+{"kind": "numbers", "cited": [{"value": "step2_three_frames_one_beat", "source": "lean/CIRISHolon/StraightLine.lean"}, {"value": "0x250000", "source": "engine/kernel/SPEC_GOLDWORM.md"}, {"value": "0xAB00", "source": "engine/kernel/SPEC_GOLDWORM.md"}, {"value": "126 126", "source": "engine/kernel/SPEC_GOLDWORM.md"}, {"value": "Stages 2 to 10, a ring, and the ring is a clock", "source": "conformance/reasoning/FOLD_THEORY.md"}, {"value": "1.263.0", "source": "engine/kernel/SPEC_WGSL.md"}, {"value": "0x4757494E46455231", "source": "literature: GW-INFER-1's stake, branch forward/gw-infer1, section 4"}, {"value": "1.007349040", "source": "literature: RATCHET's model card eval_results.json line 105, full_bpc 1.007349040026128"}, {"value": "129,429", "source": "literature: RATCHET's PREREG_CAL1.md"}, {"value": "1e-3", "source": "literature: RATCHET's PREREG_CAL1.md, bar C1"}, {"value": "11,231,288", "source": "literature: RATCHET's vendored GoldWorm v6 README and the scout's sha256sum"}, {"value": "4,656", "source": "derived: the weight file's 8-byte header length, read 2026-12-21 with no tensor loaded"}, {"value": "2,757,504", "source": "derived: 2 x 49,152 + 384 + 6 x 443,136"}, {"value": "0xCF0000", "source": "derived: 0x260000 + 0xA90000 = 207 x 65,536"}, {"value": "9,663,676,416", "source": "derived: 4,096 x 12 x 256 x 192 x 4"}, {"value": "805,306,368", "source": "derived: 4,096 x 256 x 192 x 4"}, {"value": "55,434,006,528", "source": "derived: df -B1 on the worktree's disk at the mend, 2026-12-21"}, {"value": "19,443,647", "source": "derived: 17,764,697 + 410 x 4,095"}, {"value": "5.3096", "source": "derived: the normal quantile at 1 - 0.01 / 182,016, 182,016 = 12 x (7,600 + 7,568)"}, {"value": "4.4954", "source": "derived: the normal quantile at 1 - 0.01 / 2,880"}, {"value": "6.1313", "source": "derived: Student t, 7 df, at 1 - 0.01 / 42"}, {"value": "4.2896", "source": "derived: Student t, 15 df, at 1 - 0.01 / 31"}, {"value": "3.4205", "source": "derived: the normal quantile at 1 - 0.01 / 32"}, {"value": "0.009967", "source": "derived: sin^2(0.1)"}, {"value": "8.0e-6", "source": "derived: 3 x 32^2 / 140^4"}, {"value": "1.1e-11", "source": "derived: 15!! / 12^16 = 2,027,025 / 12^16, the sixteenth moment's tail bound"}, {"value": "0.0057", "source": "derived: 713 x 8.0e-6 + 23 x 1.1e-11"}, {"value": "0.0030", "source": "derived: 372 x 8.0e-6 + 12 x 1.1e-11"}, {"value": "0.8135", "source": "derived: 2 sin 24 degrees"}, {"value": "17,764,645", "source": "derived: 17,764,705 + 13 x 15 + 1 - 256"}, {"value": "2,071,040", "source": "derived: CAL-1's 8,090 windows read without the clamp"}, {"value": "0.671", "source": "derived: BEAT's share at lag 11, D = 192, section 12 item 7"}, {"value": "-7.79", "source": "derived: 400 QR draws without the sign fix, section 12 item 6"}, {"value": "8.9e-16", "source": "derived: Newton with Byers-Xu scaling on G9's key, section 12 item 7"}, {"value": "10,468,982,784", "source": "derived: 13 x 805,306,368"}, {"value": "620,089", "source": "derived: section 10's count of polar factors, the cost model run on the sheet's routes at the mend"}, {"value": "92,832,448", "source": "derived: 9 x 7,262,400 + 4,520,448 + 7,114,944 + 11,980,864 + 3,854,592, section 10"}, {"value": "9.52e13", "source": "derived: section 10's table, 2 x 3.52e13 + 2 x 1.95e12 + 8.15e12 + 5.77e12 + 4.25e12 + 2.07e12 + 7.19e11"}, {"value": "100,525,291", "source": "derived: (1.0e14 - 9.52298e13 + 620,089 x 92,832,448) / 620,089, the polar factors' count times P taken out and the cap put in"}, {"value": "12,079,595,520", "source": "derived: 15 x 805,306,368"}, {"value": "479,881", "source": "derived: section 10's count of polar factors, the cost model run on the sheet's routes at mend 3"}, {"value": "93,201,088", "source": "derived: 9 x 7,299,264 + 4,520,448 + 7,151,808 + 11,980,864 + 3,854,592, section 10"}, {"value": "100,088,155", "source": "derived: 93,201,088 + 6,887,067, section 10"}, {"value": "8.8509e13", "source": "derived: section 10's table, 2 x 2.7867e13 + 2 x 1.9648e12 + 8.7779e12 + 1.2474e13 + 4.5721e12 + 2.0090e12 + 1.0122e12"}, {"value": "117,145,873", "source": "derived: (1.0e14 - 8.85094e13 + 479,881 x 93,201,088) / 479,881, the polar factors' count times P taken out and the cap put in"}, {"value": "0.0056", "source": "derived: the binomial tail, at most 6 of 150 at a per-table rate 0.1"}, {"value": "0.9993", "source": "derived: the binomial tail, at most 6 of 150 at a per-table rate 0.0097"}, {"value": "3.49e13", "source": "derived: 6.29e12 + 3.51e12 + 1.242e13 + 1.242e13 + 6.66e10 + 1.47e11 + 6.7e9, section 10"}, {"value": "3,241", "source": "derived: sum over k = 1..14 of (239 - k) at t_0 = 1"}, {"value": "561c10bc8802df97ae95a19be97def3e3abfca249b755c34b93244622d06d4d2", "source": "derived: sha256sum of the Node v22.23.5 binary in this container, 2026-12-21"}]},
 {"kind": "new_files", "paths": ["conformance/omega/KEY_BEAT1_STAKE.md", "conformance/omega/KEY_BEAT1_SHEET.md", "conformance/omega/KEY_BEAT1_RESULTS.md", "engine/kernel/SPEC_GOLDWORM_DENSE.md", "engine/kernel/build_gwd.sh", "engine/kernel/pinsgwd.json", "engine/kernel/src/g1_goldworm_dense.wat", "engine/kernel/src/00_memory_gwd.wat", "engine/kernel/key_beat1/run.sh", "engine/kernel/key_beat1/files.sha256", "engine/kernel/key_beat1/host_states.mjs", "engine/kernel/key_beat1/cal_score.mjs", "engine/kernel/key_beat1/pe_cross.mjs", "engine/kernel/key_beat1/kb_io.mjs", "engine/kernel/key_beat1/kb_linalg.mjs", "engine/kernel/key_beat1/kb_keys.mjs", "engine/kernel/key_beat1/kb_reads.mjs", "engine/kernel/key_beat1/kb_haar.mjs", "engine/kernel/key_beat1/kb_synth.mjs", "engine/kernel/key_beat1/kb_gates.mjs", "engine/kernel/key_beat1/gates_kb.mjs", "engine/kernel/key_beat1/plants_kb.mjs", "engine/crates/holon-kernel-ref/src/goldworm_dense.rs", "engine/crates/holon-kernel-ref/examples/gwdense.rs", "engine/crates/holon-kernel-ref/examples/gwdense64.rs", "engine/crates/holon-kernel-ref/examples/kbcores.rs"]}
 ]
 ```
@@ -1323,3 +1486,43 @@ its "What is missing" items. Every check ran on synthetic matrices, tables and d
 | 28 | B missing 2 | `Q^3 = I`: MIRROR-15 does not read the turn's order; `V^g_w(10)` not printed | rule text | fixed in section 6, SCHEDULE: `V_w(10)` and `V^g_w(10)` printed, both 0 for a turn of order 3; they decide nothing, and MIRROR-15 claims only what it reads (section 16) |
 | 29 | B missing 3 | the share bar's margin over the carriers' rungs | the stand-ins' largest share below the carrier's period at every rung where it reads its word: at most 0.658 | fixed in section 6, bars from counts: the margin stated, 0.14 under 0.8 |
 | 30 | B missing 4 | no amendment path for a refused key at a V6D write; a pre-state sample of refusals | rule text | kept: a refused key reads UNRESOLVED with its cause named and section 11 names any change after it an amendment committed alone. No sample of V6D's keys is counted before the states are written: a V6D key is a read of v6, and the gates read synthetic keys only |
+
+### Mend 3: every hole and its fix
+
+Two independent reads of draft 3 (`conformance/omega/key_beat1_prefreeze/READ_OF_MEND_2_A.md`, 8 holes, 2 blocking;
+`READ_OF_MEND_2_B.md`, 12 holes, 6 blocking; both "fix first") are committed at
+`84eae76acc9d5fe0039fc2efccebf4543898f3a3`. Lens: A the first read, B the second, each with its numbered holes and its
+"What is missing" items. Every check ran on synthetic matrices, series, tables and draws only (section 12 item 10).
+
+| # | lens | the hole, in a few words | checked how | action: fixed where, or kept why |
+|---|---|---|---|---|
+| 1 | A1 | `tau_E` has no formula, and CHAIN's break bar rests on it | the bound derived from the keys' `e_R` through 14 products, with `||C^T M||_F = ||M||_F` exact | fixed in section 7, "The chain's tolerance", and quoted in section 6's read-and-break: `eps_C = max_q sum_(s=0..14) e_R + 14 gamma_D sqrt(D)`, `tau_E = 2 ((1 + eps_C)^2 - 1) max_q ||M_t^q||_F^2 / beta_t`; both printed per position; the sheet computes them (section 8) and G15 compares them EXACT |
+| 2 | A2, B2 | the running median of 15 erases a lag-5 difference that stands on eight or more of the fifteen residues | synthetic series at ten times the bar: `V(5)` before and after reads 127/0 at 8 residues, 159/0 at 10, 111/111 at 7 (section 12 item 10) | fixed in section 6, "Spectra": the level `L_w`, the median of the **undetrended** `a_t`, with `E^r_w` and the removed medians printed, and MIRROR-15 needs `L_w <= 2 E^r_w`; a drift passes it and a level fails it; new stake S-LEVEL and plant P12-level in section 19 |
+| 3 | A2, B2 | no G12 case carries a steady offset the detrend would erase | the sets read at `D = 48`, five seeds: SYN-OFFSET detrended `V_w(5)` 111 with median 2.3e-2 to 2.8e-2 against `2 E^r_w` at most 6.6e-8; SYN-FRAME-ODD 110 to 113 | fixed in section 8, G12: SYN-OFFSET (8 of 15 residues) and SYN-FRAME-ODD (10 of 15) added, both must read PERIOD-15; fifteen sets now, and SYN-MOVED named as the four-of-fifteen case; BEAT, SYN-TWIST and the three drift sets keep their words and their level |
+| 4 | A3, B12 | the total is stated at 9.52e13 where the cells sum to 9.526e13, and the 11-inversion sentence fails a strict count | every cell recounted strictly (a multiply, a divide, a root and an unfused add each one): `P = 93,201,088`, `PHI = 6,887,067` | fixed in section 10: the convention stated, the total **is** the sum of the table's cells, 8.8509e13, 11.5 % under the cap; the guard `P <= 117,145,873`, three further inversions; at 11 inversions on every key 9.2012e13, under the cap, so the sentence stands as counted |
+| 5 | A4 | the 479,881 polar factors and the fits are not itemised | the cost model run per part and per read | fixed in section 10's table: a polar-factor column per part with the keys of each read named in it, and the per-write terms stated in the text (SCHEDULE 12,192, CHAIN 11,520, RETURN 6,732, DEPTH 187, shaped floor 97,536, isotropic 48,768, twins 1,536, CHAIN's carrier gate 11,520) |
+| 6 | A5 | memory leaves out the carriers' `a`-free terms and the order the carriers are read in | the matrices counted at 294,912 bytes each | fixed in section 10, Memory: 8,244 matrices, 2.43 GB a worker including one carrier's two `a`-free terms, 9.73 GB over four workers; the carriers read one at a time, their terms dropped before the next; SYN-TWIST's dense `B_t` 75 MB named |
+| 7 | A6 | disk leaves out the JSON lines and the build directories | the sheet's output format at about 8 KB a key line, 479,881 key lines; the referee and `wasm-tools` builds | fixed in section 10, Disk: 4.0e9 bytes of lines kept to the end, 3.0e9 of build directories deleted after G4, G6 and G7; the peak is step 2's fifteen sets with both, 19.1e9, leaving 36.3e9 free |
+| 8 | A7 | G17's scope is stated two ways (three writes and five) | section 8's G17 against section 10's table | fixed in section 10's table: "the three writes 1, 6 and 12 turned", matching section 8 |
+| 9 | A8 | the count of keys over 9 inversions is not an expectation, and `2^40` to `2^44` is unmeasured | the route run at `D = 192`, three seeds a condition number | fixed in section 7: 9 inversions at `2^40` to `2^43` (error at most 0.249 of its bound), at `2^44` two seeds refused with cause `kappa` and one at 9; no key at or below the refusal bar took ten; a `newton` refusal reads UNRESOLVED and any rule change after it is an amendment committed alone |
+| 10 | A missing 1 | `tau_E` as a printed quantity in the sheet | the sheet's section 8 | fixed: the sheet prints `epsC_t^q` and `tauE_t` beside `e_t`, and G15 compares them EXACT |
+| 11 | A missing 2 | a G12 case with a steady offset and the printed level of the removed median | as row 3 | fixed in sections 6 and 8 (rows 2 and 3) |
+| 12 | A missing 3 | a per-part table that rebuilds the polar factors, the fits and the cells' sum | as rows 4 and 5 | fixed in section 10 |
+| 13 | A missing 4 | the carriers' `a`-free terms in memory, the lines in disk | as rows 6 and 7 | fixed in section 10 |
+| 14 | B1 | POSITION's null draws every column alone, and a trained table's columns move together | the per-column null on tables of a few shared curves listed a period on 20 of 20 (3 curves) and 18 of 20 (8 curves); the score-series null on 0 of 150 | fixed in section 6, POSITION: the null is drawn on the table's own score series `A = U S` (the read is invariant under `V`), the component count printed; measured rates in section 12 item 10; plant P13d in G13 convicts the per-column null |
+| 15 | B3 | the hypothesis table's columns do not follow the lines they name, and reachable outcomes match no row | the three unmatched outcomes traced through section 6's lines | fixed in section 1: a sentence says how a row is read (H0, HM, HN, HV, HS need every column; the rest one named rule, with its keys or writes); CHAIN's column is "any" on HM, HN and HV and JOINT's on HS, HP, HO and HB, with the three outcomes B names worked through in the text |
+| 16 | B4 | MIRROR-15 where CHAIN is VOID is the regime in which the beat is not separated from a covariance schedule | section 16's SYN-SIGMA at `c = 0.3` | fixed in section 6, JOINT line 4, and section 11, HV and HN: the weak-pairing regime named, SYN-SIGMA at `c = 0.3` cited, and the write's `beta_t` against `f_w` and its lag-1 keys' cross-quarter `m` printed beside the word; section 16 states it |
+| 17 | B5 | K5's scope reaches past the carriers G12 reads, and names no floor for ORDER and RETURN | the carriers' own form read off G12 | fixed in section 11, K5: the kill covers an additive component of the four carriers' form only (Lean's beat or its three variants, per-block angles in `[pi/8, 3 pi/8)` from the stated seed, `v_0` Gaussian), shaped at `a'_w s_b` or isotropic at `a_w r_w`; ORDER's kill is of a key that returns by the half-step rule, RETURN's of a carrier at or above the printed least amplitude |
+| 18 | B6 | G13 passes POSITION's null at a false-listing rate ten times the stated family level | the binomial at 150 tables: "at most 6" passes a rate-0.1 rule with probability 0.0056 and a rate-0.0097 rule with 0.9993; draft 3's "18 of 20" passes the lax rule with 0.677 | fixed in section 8, G13: 150 null tables, 50 of each kind, at most 6 listing, with both probabilities stated; S-POS restaked on the share with the bar 0.0433 |
+| 19 | B7 | POSITION and TEXT have no detection floor, and no plant on V6D's own `wpe` | the rule read | fixed in section 6, POSITION: a line of the table's own rms added to copies of V6D's and DS's tables at `a` = 0.3, 0.1, 0.03, the least `a` at which the list is (15) alone printed at run 0; section 16 states no absence below it. TEXT keeps no floor: its lags are read on bytes, and the judges' disclosure already names the lags it reads |
+| 20 | B8 | P12-floor's pass condition reads three ways, and its landing is calibrated off V6D | the plant's landing at the read at `1/4` against the stand-ins | fixed in section 8, G12: the plant is the carrier zeroed at every rung, one pass condition — the plant's floor reads 64 — and draft 3's underscaled plant dropped, with the reason; S-FLOOR's table in section 19 follows |
+| 21 | B9 | first match hides a word at another write | the lines of section 6 | fixed in section 6, ARCHITECTURE-15: every line that reads a fifteen prints three lists of keys or writes, empty or not — "CONFOUNDED(15) at:", "UNRESOLVED at:", "BLIND at:" |
+| 22 | B10 | HO and HS say "killed" with no write named | section 11 read | fixed in section 11: HS kills the mirror at those writes and at those writes only; HO kills the fifteen at the writes or keys that read the other period, and K5 is the only kill of the whole key |
+| 23 | B11 | HD's expected word has a mechanism for the kinds, none for the match across blocks | the layout's own counter-case: a small sublayer write gives a polar factor near the identity at every `w` | fixed in section 1: the counter-case stated with its word DEPTH-NOT-2(1), and the sublayer-to-state variance ratio `g_w` printed per write beside DEPTH's word |
+| 24 | B12 | the total's source expression does not reproduce its value | as row 4 | fixed in section 10 and the numbers block: the expression is the table's cells and sums to 8.8509e13; the guard derived from it |
+| 25 | B missing 1 | hole 1's tables (3 and 8 shared curves, with and without the line) and plant P13d | the three kinds read at 3,100 surrogates | fixed in section 8, G13: the three kinds among the 150 null tables, a line table of amplitude 0.3 in a 3-curve table, and P13d (the per-column null on five 3-curve tables) |
+| 26 | B missing 2 | SYN-FRAME-ODD, its landing on paper, and the level condition in section 6 | as rows 2 and 3 | fixed in sections 6 and 8 |
+| 27 | B missing 3 | a sentence for the table's reading and the CHAIN column of HM, HN and HV | as row 15 | fixed in section 1 |
+| 28 | B missing 4 | what the shaped carriers do not cover in K5, and RETURN's floor in K5's text | as row 17 | fixed in section 11 |
+| 29 | B missing 5 | POSITION's detection floor on V6D's `wpe` | as row 19 | fixed in section 6 |
+| 30 | B missing 6 | what DS's own G12 gate failing does | the gate's scope read: it runs on every read write of V6D and DS | fixed in section 11, K3: a gate failure on DS turns the six rules GATE-RED for V6D too, and the text says it is chosen, with the reason (the carrier gate is the floor of the whole read) and the failing set and write named in the results |

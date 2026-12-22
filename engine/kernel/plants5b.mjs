@@ -1,14 +1,15 @@
-// S5b plants (SPEC_S5.md Amendment 13 item 11): each edit is made to a copy of src_s5/, the module is rebuilt by build.sh,
+// S5b plants (SPEC_S5.md Amendment 13 item 11, Amendment 17): each edit is made to a copy of src_s5/, the module is rebuilt by build.sh,
 // and both gate files are run on it: gate5b.mjs reads M8, M12, M13 and M9 and, for M13's reading (viii), runs gate5.mjs on
 // the same module and relays its lines behind "  | ". The red set is the two files' red gates together (M9 is one name
 // in both). The FIRST-named gate must be red, and no gate outside the list may be. A gate line that says "(not run" is a
 // consequence of a missing instance, not a reading, and is not counted red. Every edit must match exactly once.
-// M5 and M5b are not read on a planted module (--no-horizon), and M10's timing is left out (--no-cost).
+// M5 and M5b are not read on a planted module (--no-horizon), and M10's timing is left out (--no-cost). The one
+// exception is Amendment 17's plant, the twelfth: it is read with horizon5 on, against a control with horizon5 on.
 // The lists are Amendment 13 item 11's table, derived there before any run: the stake's (SCAFFOLD.md section 15.5), each
 // with the gates its own gate rows turn red; an "M13 may" or "M4 may" is in the list. M1, M4 and M6 in a list are S5a's.
 // The control: gate5b.mjs on the unplanted kernel_s5.wasm runs first, and under each plant the gate lines and read lines
 // that differ from the control's are printed (M10, which carries timings, is left out of the comparison).
-// usage: node plants5b.mjs [--build-only] [name ...]   (from engine/kernel; no names: all 11)
+// usage: node plants5b.mjs [--build-only] [name ...]   (from engine/kernel; no names: all 12)
 import fs from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 
@@ -29,7 +30,7 @@ const within = (name, ed) => (s) => {
   return typeof r === 'number' ? r : s.slice(0, a) + r + s.slice(b);
 };
 
-// [name, Amendment 13 item 11's row, the list (first-named first), edits]
+// [name, Amendment 13 item 11's row, the list (first-named first), edits, 'horizon' where horizon5 is read]
 const plants = [
   ['wall_force_not_in_element_kick', 'the wall force left out of the element\'s kick sum', ['M12', 'M1', 'M13'],
     [[W, sub('(if (f64.ne (local.get $push) (f64.const 0.0))', '(if (i32.and (f64.ne (local.get $push) (f64.const 0.0)) (i32.eqz (i32.load offset=0 (call $m_mol (local.get $m)))))')]]],
@@ -54,6 +55,12 @@ const plants = [
       [W, within('m_init_b', re('(local.set $bad (i32.or (local.get $bad) (call $m_type_bad (i32.add (global.get $MOLTYPE5) (i32.mul (local.get $t) (i32.const 168))))))', '(nop)'))]]],
   ['lanes_whatever_row0', 'the lanes taken whatever row 0 holds (added)', ['M13'],
     [[W, within('m_step', sub('(local.set $wat (call $m_water0))', '(local.set $wat (i32.const 1))'))]]],
+  ['cell_conversion_saturates', 'the cell conversions written as saturating (Amendment 17)', ['M5b'],
+    [[W, sub('(i32.trunc_f64_s (f64.div (local.get $ux) (local.get $E)))', '(i32.trunc_sat_f64_s (f64.div (local.get $ux) (local.get $E)))')],
+      [W, sub('(i32.trunc_f64_s (f64.div (local.get $uy) (local.get $E)))', '(i32.trunc_sat_f64_s (f64.div (local.get $uy) (local.get $E)))')],
+      [W, re('(i32.trunc_f64_s (f64.floor (f64.div (f64.sub (f64.load offset=16 (local.get $p)) (local.get $fl)) (local.get $E))))',
+        '(i32.trunc_sat_f64_s (f64.floor (f64.div (f64.sub (f64.load offset=16 (local.get $p)) (local.get $fl)) (local.get $E))))')]],
+    'horizon'],
 ];
 
 const args = process.argv.slice(2);
@@ -78,20 +85,28 @@ function keyed(out) {
   }
   return map;
 }
-const gate = (wasm) => spawnSync('node', ['gate5b.mjs', wasm, '--no-horizon', '--no-cost'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+const gate = (wasm, horizon) => spawnSync('node', ['gate5b.mjs', wasm, ...(horizon ? [] : ['--no-horizon']), '--no-cost'], { encoding: 'utf8', maxBuffer: 1 << 26 });
 
-let control = null;
-if (!buildOnly) {
+// one control without horizon5 and, where a plant to run reads it, one with
+const controls = {};
+function controlOf(horizon) {
   const t0 = Date.now();
-  const r = gate('kernel_s5.wasm');
-  control = { out: r.stdout, red: redSet(r.stdout), keys: keyed(r.stdout) };
-  console.log(`control: gate5b.mjs (and gate5.mjs inside it) on the unplanted kernel_s5.wasm, exit ${r.status}, red ${control.red.join(',') || 'none'} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+  const r = gate('kernel_s5.wasm', horizon);
+  const c = { out: r.stdout, red: redSet(r.stdout), keys: keyed(r.stdout) };
+  console.log(`control${horizon ? ', horizon5 on' : ''}: gate5b.mjs (and gate5.mjs inside it) on the unplanted kernel_s5.wasm, exit ${r.status}, red ${c.red.join(',') || 'none'} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
   for (const l of r.stdout.trimEnd().split('\n')) if (/^(?: {2}\| )?M\d+b? [^\n]*?: (PASS|FAIL)|kernel gates: /.test(l)) console.log(`  : ${l.length > 200 ? `${l.slice(0, 200)}...` : l}`);
+  return c;
+}
+if (!buildOnly) {
+  if (todo.some((p) => !p[4])) controls.plain = controlOf(false);
+  if (todo.some((p) => p[4])) controls.horizon = controlOf(true);
   if (!fs.existsSync('pins5b.json')) console.log('pins5b.json absent: the control is red for want of pins, and a verdict below is read only with pins5b.json');
+  if (todo.some((p) => p[4]) && !fs.existsSync('pins5b_h.json')) console.log('pins5b_h.json absent: M5 and M5b are not read, and the plant that reads them has no verdict');
 }
 
 let ok = 0, moved = 0;
-for (const [name, row, list, edits] of todo) {
+for (const [name, row, list, edits, horizon] of todo) {
+  const control = buildOnly ? null : (horizon ? controls.horizon : controls.plain);
   const dir = `build/plant5b_${name}`;
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
@@ -110,7 +125,7 @@ for (const [name, row, list, edits] of todo) {
   }
   if (buildOnly) { console.log(`BUILT  ${name} (${row}): ${built.trim().split('\n').join(' ')}`); ok++; continue; }
   const t0 = Date.now();
-  const r = gate(`${dir}/kernel_s5.wasm`);
+  const r = gate(`${dir}/kernel_s5.wasm`, horizon);
   fs.writeFileSync(`${dir}/gate5b.out`, r.stdout + (r.stderr ? `\n# stderr\n${r.stderr}` : ''));
   const failed = redSet(r.stdout);
   const good = failed.includes(list[0]) && failed.every((g) => list.includes(g));

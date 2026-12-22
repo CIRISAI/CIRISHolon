@@ -9,4 +9,5 @@ BUILT  ring_passes_over (Ring passing over a composite that does not fit): size_
 BUILT  mode2_reads_the_box (mode 2 reading the frame's box in place of afine (added)): size_bytes=168905 imports=0
 BUILT  type_refusal_left_out (the refusal of a type left out (added)): size_bytes=168886 imports=0
 BUILT  lanes_whatever_row0 (the lanes taken whatever row 0 holds (added)): size_bytes=168911 imports=0
-S5b plants built: 11/11
+BUILT  cell_conversion_saturates (the cell conversions written as saturating (Amendment 17)): size_bytes=168915 imports=0
+S5b plants built: 12/12

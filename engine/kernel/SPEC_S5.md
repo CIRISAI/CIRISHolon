@@ -1216,3 +1216,29 @@ script returns, and it trapped); the pairs a hand-down opens and their separatio
    Amendment 14 item 1 names the cause from the distances between coarse molecules; this reading is the run
    that holds it or breaks it.
 7. `pins5b_h.json` gains `halt`, and its arrays have `F` entries (`PINS5B_SHAPE.md`).
+
+## Amendment 16, the probe reads the pairs a hand-over opens at the step that opens them (2026-12-22)
+
+**The word.** As Amendments 14 and 15. This amendment touches the probe alone, which gates nothing.
+
+Written after the referee's runs under Amendment 15 and before the probe is run again; the kernel has not
+been run on the pins of Amendment 15. **What was seen**: `pin5b --horizon` wrote `pins5b_h.json` (sha256
+`8d4b66e8…`): 58 frames read, `halt` 59, `horizon` −1, `|S|` 18, the largest ratio 0.892765 at frame 40, ratio
+0.833505 at frame 58, `m_work` 3833.606595 kJ/mol equal to the sum of the 114 drained rows. `pin5b --probe`
+under Amendment 15 item 6: `m_temp` 226.54 K after frame 42, 1240.52 K after frame 43, 908.57 K after frame
+58; the halt in frame 59; the reading "the pairs the frame's close opens" is 0 after each of frames 22 to 53
+and 55 to 58, and is 53 to 398 pairs after nine frames between 6 and 54, their smallest site-site distance
+between 1.456 Å and 2.064 Å.
+
+1. **Item 6's premise is wrong.** Amendment 15 item 6 says a frame's close opens pairs. A hand-over is
+   `$m_refresh`'s, once per framed step before the kick (§5); `m_close` moves no molecule between coarse and
+   fine. A composite refined at one step and coarsened at a later step of the same frame leaves nothing in the
+   flags read after frames, so item 6's reading counts none of its pairs. Amendment 14 item 1's cause is
+   neither held nor broken by it.
+2. **The reading, at the step.** The force pass names each pair's kind (§5): `In` when both molecules were
+   coarse at the pass before and not both are now; the pass evaluates the pair and posts its energy. `Mirror`
+   keeps, for the probe alone, over the `In` pairs of the force passes since it was last asked: their number,
+   the smallest oxygen-oxygen distance, the smallest site-site distance and the largest pair energy `u`
+   (kJ/mol). The probe prints the four after every frame and for the frame of a halt, in place of item 6's
+   reading. No pin and no gate reads them: `pins5.json`, `pins5b.json` and `pins5b_h.json` are written again
+   and are byte-unchanged.

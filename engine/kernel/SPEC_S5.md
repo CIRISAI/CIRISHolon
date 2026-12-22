@@ -853,3 +853,14 @@ gate and no plant has been run on it.
    `--build-only` reports is re-pointed to the same fault and named in `S5_RESULTS.md`.
 6. **The gate** is Amendment 9 item 5's: every pin stands on two runs, 36 of 36 plants with the new one,
    the joined half holds. M10 reports the step, and `WaterMd` is timed again on the same day.
+
+**Amendment 11, item 7 (2026-12-22), written after the first run on the lane kernel and before the joined half is
+rerun.** What was seen: `gate5.mjs` 8 of 8 on two runs, every line but M10 equal to Amendment 10's run; 36 of 36
+plants; and `gate5_m9.sh` red, 5 of 10: the five gates of S0 to S4 exit 0 and their five plant scripts fail to
+build. The joined half stages the fork base's own `build.sh`, which validates with SIMD off (S0's K7: "the
+SIMD-off validation is build.sh's"), on `src_s5`, which now holds `v128`. That is item 1's ruling met by a
+script item 1 did not name, not a fault of the kernel. For S5's module K7's regime is M9's of item 1. So the
+joined half, on its staged copies only: (a) the staged `build.sh` validates with item 1's flags; (b) the staged
+`plants.sh`'s K7 plant, one `v128` instruction, becomes one relaxed-SIMD instruction, which item 1's flags
+reject. Each replacement must match exactly once or the half is red. The fork-base check (the sixteen files
+equal, built by the repository's `build.sh` with K7's flags to the fork base's digest) is unchanged.

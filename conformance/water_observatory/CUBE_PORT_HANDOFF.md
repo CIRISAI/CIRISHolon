@@ -46,7 +46,8 @@ that lists every file and every item not copied.
 - **S5b's staked read.** The framed run ends in frame 59: the kernel traps in `m_close`, in the frame the
   referee names, with the staked ratio under 1.0 in the 58 frames before it (0.479750 at 16 frames, at most
   0.892765 at frame 40). Two coarse elements do not act on one another and pass through one another; a
-  hand-over then opens their pairs (frame 43: O-O 1.770 Å, 2,515.871 kJ/mol, `m_temp` 226.54 K to 1,240.52 K).
+  hand-over then opens their pairs (frame 43: the nearest oxygens 1.770 Å apart, the largest pair energy
+  2,515.871 kJ/mol, `m_temp` 226.54 K to 1,240.52 K).
   S5a's shipped module traps in the same frame. The outcome is neither branch (a)'s letter nor (b)'s;
   Amendment 15 item 5 reads it as (a) with 59 frames.
 - **The step.** S5b's module takes 0.942 to 0.996 of the time of S5a's module (13 paired readings); its least

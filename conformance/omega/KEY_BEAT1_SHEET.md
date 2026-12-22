@@ -271,6 +271,26 @@ If `det = +1`, the key is `R`. If `det = -1`: if `chol` is `false`, the key is *
 `n = Math.sqrt(sum over i ascending of z[i] * z[i])`, `v[i] = z[i] / n`. `kabsch_lambda = 1 / n` after the hundredth.
 Then `u[i] = sum over k ascending of R[i][k] * v[k]` and the key is `K[i][j] = R[i][j] - 2 * (u[i] * v[j])`.
 
+**The gap certificate** (only when `det = -1`). `Hs` is the matrix `H` of 5.3 as formed, before its Cholesky (keep a
+copy). `nv = sum over i ascending of v[i] * v[i]`; `w[i] = sum over k ascending of Hs[i][k] * v[k]`;
+`lam = sum over i ascending of v[i] * w[i]`; `r[i] = w[i] - lam * v[i]`; `nr = Math.sqrt(sum over i ascending of
+r[i] * r[i])`; `nw = Math.sqrt(sum over i ascending of w[i] * w[i])`; `nH = ||Hs||_F`. For the factors `cf = 2`,
+`cf = 1.25` and `cf = 1 + 2^-5`, in that order: `sig = cf * lam`; `cv[i] = (lam + 2 * sig) * v[i]`;
+`B[i][j] = ((Hs[i][j] - v[i] * w[j]) - w[i] * v[j]) + cv[i] * v[j]` for every `i, j`, then `B[i][i] = B[i][i] - sig`
+for every `i`; the Cholesky of 5.3 on `B`, into `LB`. The first factor whose Cholesky does not fail is
+`kabsch_factor`, and `nLB = sum over i ascending, then k = 0..i ascending (one accumulator) of LB[i][k] * LB[i][k]`.
+If the Cholesky fails at all three factors, the key is **refused**, cause `kabsch`. Then, with `gD` of 5.3 and
+`gD1 = (193 * C_U) / (1 - 193 * C_U)`, each evaluated in this order:
+
+- `dc = (2 * gD1) * nLB`;
+- `dB = ((2 * gD) * (((nH + 2 * nw) + lam) + 3 * sig)) + ((3 * Math.abs(nv - 1)) * ((nw + lam) + 2 * sig))`;
+- `slo = (sig - dc) - dB`; `dH = (e_R + gD * (Math.sqrt(192) + e_R)) * normM`; `den = (slo - dH) - lam`;
+- if `den > 0` is false, the key is **refused**, cause `kabsch`;
+- `s_v = ((nr + (2 * gD) * nH) + dH) / den`;
+- `e_K = ((e_R * (1 + 2 * Math.abs(nv - 1))) + (2 * Math.sqrt(2)) * s_v) + (3 * gD) * ((Math.sqrt(192) + e_R) + 2)`.
+
+When `det = +1`, `e_K = e_R` and `kabsch_factor`, `kabsch_res` (`nr`) and `s_v` are `null`.
+
 The **key** `K` is the result in SO(D). Every quantity of sections 6 to 9 reads `K`, never `R`. `det` is printed for
 every key; each command prints the count of keys with `det = -1`.
 
@@ -355,7 +375,13 @@ the counts `n_unequal(p)`, `n_dip(p)`, `n_repeat(p)` and the share `S(p) = n_rep
 `V(s) = the count of entries of aa above F * E`, and `vmax(s) = max of aa`. Printed with them, from the **undetrended**
 series: `Er = max of Math.abs(b)`, `L(s) = the median of a` (the median of an even-length list is the mean of its two
 middle entries, the list sorted ascending), the median of the per-position medians `DT` subtracted from `a`, and the
-same from `b`.
+same from `b`. **The median's spread**, from the undetrended `b`: `mb` the median of `b`; `sb = C_MAD * (the median of
+Math.abs(b_t - mb))`; `bm = (sum over t ascending of b_t) / nb` with `nb` the length of `b`; `vb = sum over t ascending
+of (b_t - bm) * (b_t - bm)`; for `l = 1..30`: `rb(l) = (sum over t = tlo .. 254 - 2c - l ascending of (b_t - bm) *
+(b_(t+l) - bm)) / vb`; `cb = 1 + 2 * (sum over l ascending of Math.max(rb(l), 0))`; for each `s`, with `na` the length
+of `a`: `Lse(s) = (Math.sqrt(C_PI / 2) * sb) * Math.sqrt(cb / na)`. **The comparator's tails**, from `bb`: `m1` its
+mean, `m2 = (sum of (bb_t - m1)^2) / nb` and `m4 = (sum of (bb_t - m1)^4) / nb` (each power as repeated products from
+the left), `kurt = m4 / (m2 * m2) - 3`.
 
 **Shape distances**, with a list of shifts `s`, the comparator `c` and `Kg`, for each `s` in the list: for `k = 1..Kg` and `t` with `t + k <= 254`,
 `Gd_t(k) = (sum over q = 0..3 ascending, q' = 0..3 ascending, q' != q of m(K_t^q, K_(t+k)^(q'))) / 12`. For `k = 1..Kg`
@@ -395,11 +421,17 @@ On one state file, with a length `L` and positions `t = tlo .. 255 - L`, per qua
   corr(e^1, e^2)) / 3` (correlations over `t`); set `rho = 0` when it is below 0 and `rho = 0.5` when it is above 0.5.
   `uE = dE * Math.sqrt((1 + 2 * rho) / (1 - rho))`, evaluated as `n1 = 2 * rho`; `n2 = 1 + n1`; `n3 = 1 - rho`;
   `uE = dE * Math.sqrt(n2 / n3)`. `dB`, `rhoB`, `uB` the same from `beta^m`.
-- **The composition's tolerance**, per `t`, with the per-key bounds `eR` of 5.5 and `gD = 192 * U / (1 - 192 * U)`,
-  `U = Math.pow(2, -53)`: per quarter `epsC_t^q = (sum over s = 0..L-1 ascending of eR of K_(t+s)^q) + (L - 1) * (gD *
-  Math.sqrt(192))`; `epsC_t = max over q of epsC_t^q`; `nM2_t = max over q of the squared Frobenius norm of M_t^q`
-  (the sum over `i` ascending of the sum over `j` ascending of `M[i][j] * M[i][j]`);
-  `tauE_t = (2 * (((1 + epsC_t) * (1 + epsC_t)) - 1) * nM2_t) / beta_t`. Both printed per `t`.
+- **The composition's tolerance**, per `t`, with the per-key bounds `e_K` of 5.4 (equal to `e_R` of 5.3 when
+  `det = +1`) and `gD` of 5.3. Per quarter, over the keys in the order they are composed (in order: `K_t^q` first,
+  then `K_(t+1)^q`, ...; reversed: `K_(t+L-1)^q` first, then `K_(t+L-2)^q`, ...): `ep = e_K` of the first; for each
+  next key, with `ek` its `e_K`: `ep = (((1 + ek) * ep) + ek) + ((gD * (Math.sqrt(192) + ek)) * (Math.sqrt(192) +
+  ep))`. `epsC_t = max over q of ep`. `nM2_t = max over q of the squared Frobenius norm of M_t^q` (the sum over `i`
+  ascending of the sum over `j` ascending of `M[i][j] * M[i][j]`). Then, in this order:
+  `eta = epsC_t + gD * (Math.sqrt(192) + epsC_t)`; `gS = (36872 * C_U) / (1 - 36872 * C_U)`;
+  `dl_t = ((((1 + eta) * (1 + eta)) * (1 + gS)) - 1) * nM2_t`; `bmin_t = min over m of beta_m`;
+  `emax_t = max over m of Math.abs(e_t^m)`; when `bmin_t > dl_t`,
+  `tauE_t = ((dl_t * (1 + emax_t)) / (bmin_t - dl_t)) + ((4 * C_U) * emax_t)`, else `tauE_t = Infinity`. All five
+  printed per `t`.
 - **Printed beside it**, per `t` and `q`: `1 - tr(C_t^q) / 192` and `m(C_t^q, POLAR(M_t^q))` (the second through 5.4).
 
 The unit reads `3 x (256 - L - tlo)` differences.
@@ -462,8 +494,10 @@ table). Per `p`: `Tp(p)`, `maxs(p) = max over r of Tp_r(p)`, and `nge(p) = the c
 `Math.abs(ab) > Math.pow(2, -40) * Math.sqrt(aa * bb)`, with `ze = (bb - aa) / (2 * ab)`,
 `tn = (ze >= 0 ? 1 : -1) / (Math.abs(ze) + Math.sqrt(1 + ze * ze))`, `cs = 1 / Math.sqrt(1 + tn * tn)`, `sn = tn * cs`,
 every row `t` ascending takes `x = A[t][i]`, `y = A[t][j]`, `A[t][i] = cs * x - sn * y`, `A[t][j] = sn * x + cs * y`;
-otherwise the pair is left. A sweep in which no pair is rotated ends the reduction, and the count of sweeps is
-printed. `A` then holds the table's score series, one a column, each with mean 0 to rounding. With `--scores` every
+otherwise the pair is left. A sweep in which no pair is rotated ends the reduction; the printed count of sweeps
+includes that last sweep. If sweep 30 rotates a pair, the table is **refused**, cause `jacobi`: its `table` line
+carries `"refused": "jacobi"` and the sweep count 30, and no statistic is formed on it.
+`A` then holds the table's score series, one a column, each with mean 0 to rounding. With `--scores` every
 statistic of this section is formed on `A` in place of `w`: `En` is unchanged (`A` has the same Frobenius norm as `w`
 to rounding, and the printed difference `Math.abs(sum of A*A - En)` is written beside it), `Tp(p)` is formed on `A`
 (tapered when asked), and each surrogate is drawn with the smoothed spectrum of each **score series** and read the
@@ -516,14 +550,14 @@ each line are those the sections name, in the order the section names them, plus
   `8000000000000000`).
 - **A list of reals** (phases, traces over `p`) is `{"d": [...], "x": [...]}`, element by element as above.
 - **Integers** (positions, counts, `det`, `inversions`) are plain JSON integers; booleans are `true` or `false`.
-- **A key line** carries: `refused` (`null` or the cause `pivot`, `kappa`, `newton`, `cholesky`), and when not refused `det`,
-  `kabsch_lambda` (or `null` when `det = +1`), `kappa_est`, `normM`, `normMinv`, `inversions`, `orth`, `skew_ratio`,
-  `chol`, `e_R`, `key_sha256`, `theta`, and for keys of section 9 also `scale`, `ta`, `tr`, `wt`, `def`, `defw`, `z`,
+- **A key line** carries: `refused` (`null` or the cause `pivot`, `kappa`, `newton`, `cholesky`, `kabsch`), and when not refused `det`,
+  `kabsch_lambda`, `kabsch_factor`, `kabsch_res` and `s_v` (each `null` when `det = +1`), `kappa_est`, `normM`, `normMinv`,
+  `inversions`, `orth`, `skew_ratio`, `chol`, `e_R`, `e_K`, `key_sha256`, `theta`, and for keys of section 9 also `scale`, `ta`, `tr`, `wt`, `def`, `defw`, `z`,
   `sc` (each a list over `p = 1..33`, or the one entry `p = 1` for a lag key with `k >= 2`).
 - **A stats line** carries the statistics of its section: per `t` the lists `delta_t(0..)` and `eps_t(0..)` as far as
   defined; `s_m`, `s_d`; per `p` the counts and `S(p)`; `E`, `V(s)`, `vmax(s)`, `Er`, `L(s)`, the two removed-median medians;
-  `H`, `Vg(s)`, `gmax(s)`, the pair count; the twin print; for
-  section 8 per `t` the lists `e_t^m`, `beta_m`, `e_t`, `beta_t`, `epsC_t`, `nM2_t`, `tauE_t` and the printed pair, then `dE`, `rho`, `uE`, `dB`,
+  `sb`, `cb`, `Lse(s)`, `kurt`; `H`, `Vg(s)`, `gmax(s)`, the pair count; the twin print; for
+  section 8 per `t` the lists `e_t^m`, `beta_m`, `e_t`, `beta_t`, `epsC_t`, `nM2_t`, `dl_t`, `bmin_t`, `tauE_t` and the printed pair, then `dE`, `rho`, `uE`, `dB`,
   `rhoB`, `uB`; for section 9 the `h_f(k)`, `l_g`, `Tst`, `Tdip`, `aAA_g`.
 - **The last line** of every file is the `summary`: the command line as given, the sha256 of every input file, the count
   of keys, of refused keys by cause, of keys with `det = -1`, the count of keys at each value of `inversions`, and the seconds from start to end
@@ -540,7 +574,7 @@ Every real parameter is 16 hexadecimal digits (f64 bits); every seed 16 hexadeci
 node fit.mjs position --x <state> --label <s> --tlo <t> --out <prefix>
     [--carrier <X.sched> --vseed <seed> --amps <a,a,...> [--shape]]
     [--Zu <real> --Zd <real>] [--vshifts <s,s,...> --cmp <c> --F <real>] [--gshift <s,s,...> --Kg <n>] [--dwin <n>]
-    [--twins <t,t,...>] [--perm-seed <seed>] [--keys <dir>]
+    [--twins <t,t,...>] [--perm-seed <seed> [--nperm <n>]] [--keys <dir>]
 node fit.mjs compose --x <state> --label <s> --tlo <t> --len <L> [--reverse]
     [--carrier <X.sched> --vseed <seed> --amps <a> [--shape]] --out <prefix>
 node fit.mjs lags --x <state> --label <s> --tlo <t> --tstep <n> --tend <t> --kmax <k> [--twins] [--keys <dir>]
@@ -555,7 +589,9 @@ node haar.mjs --seed <seed> --ndraw <n> --pmax <p> --out <prefix>
 ```
 
 `position` writes a key line for every position key (every carrier amplitude, every twin) and one stats line per
-amplitude (and one more per amplitude with `"perm": true` when a permutation seed is given); without `--Zu`, `--vshifts`
+amplitude (and one more per amplitude with `"perm": true` when a permutation seed is given; with `--nperm n`, `n`
+permutations drawn in turn from one SplitMix64 state seeded once, each starting from the identity list, and one stats
+line for each, with `"perm"` its number `1 .. n`); without `--Zu`, `--vshifts`
 or `--gshift` it writes the statistics those parameters feed as absent. `compose` writes one stats line per `t` and one
 for the units. `rms` writes `r` and the 192 values `sg[c]` of 4.4. `power` with `--scores` writes, on its `table` line, the sweep count
 of the reduction, the printed Frobenius difference, and the squared column norms of `A` in descending order. Each command exits with an error (non-zero status, message on standard error)

@@ -783,3 +783,33 @@ an operation, an operand or an order of §3's arithmetic. The gate is that every
 6. **Not claimed.** That the kernel beats its referee: M10 reads it. The regime allows fixed-width `v128`
    (`SCAFFOLD.md` §2) and S5a's M9 validates with it off, with a plant on one `v128` instruction; two site
    pairs a vector is the research lead's to rule, and this amendment adds no `v128` instruction.
+
+## Amendment 10, the research lead's two sideways questions: remainders and repeated operations (2026-12-22)
+
+Written before the gates are rerun on the edited source. The research lead asked two things of Amendment 9's
+step: whether a remainder of one operation is useful somewhere else, and whether any operation is clearly
+the same as another and folds into it. What was already seen, in the scratch folder: with items 1 to 3
+below in the source, `m_state_digest` after `m_init(1, fnv1)` and 3,800 steps is `0x2c4cc8147ff03dd5`, the
+committed module's; the step reads 0.652 to 0.683 ms against Amendment 9's 0.655 to 0.665 on the same three
+alternating runs. **The folds are exact and they move no time on this engine.** All 35 plants build on the
+edited source. No gate and no plant has been run on it.
+
+1. **A remainder used twice: the oxygens' nearest image is the first site pair.** The pair test forms
+   `oo = o − shift` and `dot(oo, oo)`. The site pair `(a, b) = (0, 0)` forms `d = (r_i[0] − r_j[0]) − shift`
+   and `dot(d, d)`: the same expressions on the same operands. The site pair takes `d` and `r2` from the
+   pair test.
+2. **One product, three readers.** `k·d` per axis was formed three times a site pair, for `fi`, for `fj`
+   and for `asum_step`. It is formed once: `fi` gains it, `fj` loses it, `asum_step` takes its size.
+3. **Formed once a pass:** `4.0·EPSILON`, `24.0·EPSILON`, `SIGMA·SIGMA` and `R_MOL·R_MOL`.
+4. **Found and left, each named so it is not found again.**
+   - `$m_temp` in the bath recomputes `$m_ekin` on the velocities `ekin5` was just formed from: the same
+     sum. `$m_ekin` is 1.3 % of the step.
+   - `$m_pax` runs three times over V5, one axis a pass: one loop of three sums in the same order gives the
+     same bits. 0.5 % of the step.
+   - `kb5` at a step's start equals the last `ekin5` whenever no export has touched V5 between; the kernel
+     keeps no mark of that, so it is not folded.
+   - `x` and `y` of the nearest image, `fi` and `fj`, the three constraints, and molecules A and B of
+     `$m_travel2` are each the same operation on two or three lanes. Written as `v128` lanes they halve the
+     divisions and square roots a pass; that is Amendment 9 item 6's question and stays the lead's.
+5. **The gate** is Amendment 9 item 5's, unchanged: every pin stands, two runs, the plants on the lists of
+   Amendment 8, the joined half.

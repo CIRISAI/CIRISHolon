@@ -26,7 +26,13 @@ that lists every file and every item not copied.
   `engine/kernel/S5_LEVEL2_STAKE_DRAFT.md`. The first finds a fourth owed item the session's first answer
   to the lead did not carry: the kernel's coarse element keeps and moves every member, so a mesh level needs
   a composite carried without its members.
-- **Waits on the lead:** `v128` in S5's step; the two drafts; the texts listed below.
+- **The lead's ruling on `v128`** ("Yes please do"): SPEC_S5 Amendment 11. `m_advance` 0.560 to 0.580 ms against
+  `WaterMd`'s 0.561 to 0.592 timed the same day: parity. Gates 8 of 8 on two runs, 36 of 36 plants, the joined
+  half 10 of 10 after item 7, M0 11 of 11. `kernel_s5.wasm` is `c9e81dca…`, 163,229 bytes.
+- **On the lead's word:** `engine/ci-gates.sh` and `tools/regen_platform_files.sh` carry S5a; `CAMPAIGNS.md`
+  carries the water-cube milestone and campaigns 149 to 152. `GANTT.md` is not touched: it is the publication
+  plan toward 18/18, its tables are parsed by `tools/evidence`, and that tool needs a store this machine lacks.
+- **Waits on the lead:** whether parity ships S5a; the two drafts; the texts listed below.
 
 ## Picked back up (2026-12-22): S5a at branch (g)
 

@@ -9,7 +9,7 @@
 // M4 reading ledger_count against the pinned 2 E.
 // The control: gate5.mjs on the unplanted kernel_s5.wasm runs first, and under each plant the gate lines and read lines
 // that differ from the control's are printed (M10, which carries timings, is left out of the comparison).
-// usage: node plants5.mjs [--build-only] [name ...]   (from engine/kernel; no names: all 35)
+// usage: node plants5.mjs [--build-only] [name ...]   (from engine/kernel; no names: all 36)
 import fs from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 
@@ -71,14 +71,15 @@ const plants = [
   ['m_round_as_trunc', 529, ['M1', 'M3', 'M4'], ['M11', 'M7', 'M6'], [[W, re('(if (result f64) (f64.ge (f64.abs (local.get $fr)) (f64.const 0.5)) (then (f64.add (local.get $t) (f64.copysign (f64.const 1.0) (local.get $x)))) (else (local.get $t))))', '(local.get $t))')],
     [W, sub('(f64.ge (f64.abs (local.get $ox)) (local.get $hlx))', '(f64.ge (f64.abs (local.get $ox)) (local.get $L))')],
     [W, sub('(f64.ge (f64.abs (local.get $oy)) (local.get $hly))', '(f64.ge (f64.abs (local.get $oy)) (local.get $L))')]]],
-  ['shake_stop_1e-9', 530, ['M1', 'M3'], ['M11', 'M4', 'M6'], [[W, subAll('(f64.const 0x1.19799812dea11p-40)', '(f64.const 1e-9)', 3)]]],
+  ['shake_stop_1e-9', 530, ['M1', 'M3'], ['M11', 'M4', 'M6'], [[W, subAll('(f64.const 0x1.19799812dea11p-40)', '(f64.const 1e-9)', 2)]]],
   ['shake_second_over_mass_a', 531, ['M1', 'M3', 'M4'], ['M11', 'M6', 'M7'], ['rx', 'ry', 'rz'].map((r) =>
     [W, sub(`(f64.div (f64.mul (local.get $g) (local.get $${r})) (local.get $mb))`, `(f64.div (f64.mul (local.get $g) (local.get $${r})) (local.get $ma))`)])
-    .concat([['a', '$g'], ['b', '$h']].flatMap(([mol, g]) => ['01', '02'].flatMap((bond) => ['x', 'y', 'z'].map((c) =>
-      [W, sub(`(f64.div (f64.mul (local.get ${g}) (local.get $r${mol}${bond}${c})) (global.get $m_MH))`, `(f64.div (f64.mul (local.get ${g}) (local.get $r${mol}${bond}${c})) (global.get $m_MO))`)]))))],
+    .concat(['01', '02'].flatMap((bond) => ['x', 'y', 'z'].map((c) =>
+      [W, sub(`(f64x2.div (f64x2.mul (local.get $g) (local.get $r${bond}${c})) (local.get $mh))`, `(f64x2.div (f64x2.mul (local.get $g) (local.get $r${bond}${c})) (local.get $mo))`)])))],
   ['x6_last_bit', 532, ['M2', 'M1', 'M3'], [], [[T, flipData('0x1E60000', 16)]]],
   ['scene1_row143_om_z_last_bit', 533, ['M2', 'M1', 'M4'], ['M11', 'M6'], [[T, flipData('0x1E66000', 32 + 120 * 143 + 8 * 14)]]],
-  ['coulomb_without_inv_rc', 534, ['M1', 'M3', 'M4'], ['M11', 'M6'], [[W, re('(f64.sub (local.get $inv) (local.get $irc))', '(local.get $inv)')]]],
+  ['coulomb_without_inv_rc', 534, ['M1', 'M3', 'M4'], ['M11', 'M6'], [[W, re('(f64.sub (local.get $inv) (local.get $irc))', '(local.get $inv)')],
+    [W, re('(f64x2.sub (local.get $vinv) (f64x2.splat (local.get $irc)))', '(local.get $vinv)')]]],
   ['flj_c_from_x6_alone', 535, ['M1', 'M3'], ['M11', 'M4', 'M6'], [[W, re('(f64.sub (f64.mul (f64.const 2.0) (local.get $s12c)) (local.get $s6c))', '(f64.neg (local.get $s6c))')]]],
   ['wall_spring_sign_reversed', 536, ['M11', 'M1'], ['M3', 'M4'], [[W, re('(f64.add (f64.load offset=16 (local.get $pf)) (f64.div (f64.mul (local.get $push)', '(f64.sub (f64.load offset=16 (local.get $pf)) (f64.div (f64.mul (local.get $push)')]]],
   ['bath_lambda_t0_minus_t_over_t', 537, ['M1', 'M3'], ['M11'], [[W, sub('(f64.sub (f64.div (f64.load offset=736 (global.get $HEAD0)) (local.get $t)) (f64.const 1.0))', '(f64.div (f64.sub (f64.load offset=736 (global.get $HEAD0)) (local.get $t)) (local.get $t))')]]],
@@ -117,6 +118,8 @@ const plants = [
     [W, re('(i32.or (i32.or (i32.const 1) (i32.shl (i32.load offset=0 (call $m_mol (local.get $m))) (i32.const 1))) (i32.const 4))', '(i32.or (i32.or (i32.const 1) (i32.shl (i32.load offset=0 (call $m_mol (local.get $m))) (i32.const 1))) (i32.const 0))')]]],
   ['tagged_mark_per_molecule', 560, ['M7', 'M1'], [], [[W, re('(br_if $cd (i32.ge_u (local.get $m) (local.get $n))) (if (call $m_lowest (local.get $m))', '(br_if $cd (i32.ge_u (local.get $m) (local.get $n)))\n      (if (i32.const 1)')]]],
   ['one_math_import', 561, ['M9'], [], [[M, sub('(memory (export "memory") 489 489)', MATH)]]],
+  // SPEC_S5 Amendment 11 item 1: one relaxed-SIMD instruction on a dropped value; built without build.sh's own check
+  ['one_relaxed_madd', 561, ['M9'], [], [[W, sub('  (local.set $dtv (f64x2.splat (local.get $dt)))', '  (local.set $dtv (f64x2.splat (local.get $dt)))\n  (drop (f64x2.relaxed_madd (local.get $dtv) (local.get $dtv) (local.get $dtv)))')]], { noValidate: true }],
   ['mol5_over_vb5', 562, ['M9', 'M1'], ['M3', 'M4', 'M6', 'M7', 'M11'], [[M, sub('(global $MOL5 i32 (i32.const 0x1E7C000))', '(global $MOL5 i32 (i32.const 0x1E7F000))')]]],
 ];
 
@@ -152,7 +155,7 @@ if (!buildOnly) {
 }
 
 let ok = 0, moved = 0;
-for (const [name, line, staked, item7, edits] of todo) {
+for (const [name, line, staked, item7, edits, opt] of todo) {
   const red = [...staked, ...item7.filter((g) => !staked.includes(g))];
   const dir = `build/plant5_${name}`;
   fs.rmSync(dir, { recursive: true, force: true });
@@ -166,7 +169,7 @@ for (const [name, line, staked, item7, edits] of todo) {
     fs.writeFileSync(p, s);
   }
   let built;
-  try { built = execFileSync('./build.sh', [dir, `${dir}/kernel_s5.wasm`], { stdio: 'pipe', encoding: 'utf8' }); } catch (e) {
+  try { built = execFileSync('./build.sh', [dir, `${dir}/kernel_s5.wasm`], { stdio: 'pipe', encoding: 'utf8', env: opt && opt.noValidate ? { ...process.env, KERNEL_SKIP_VALIDATE: '1' } : process.env }); } catch (e) {
     console.log(`${name}: BUILD FAILED: ${(e.stderr || e.message).trim().split('\n').slice(0, 3).join(' / ')}`);
     process.exit(1);
   }

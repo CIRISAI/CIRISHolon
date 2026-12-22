@@ -53,6 +53,16 @@ rm -rf "${STAGE:?}"
 mkdir -p "$STAGE/src"
 for f in "${FROM_BASE[@]}"; do git show "$BASE:engine/kernel/$f" > "$STAGE/$f" || { red "git show $BASE:engine/kernel/$f"; fork_ok=0; }; done
 chmod +x "$STAGE/build.sh" "$STAGE/plants.sh"
+# SPEC_S5 Amendment 11 item 7: on the staged copies only, K7's regime is M9's (fixed-width v128 on, relaxed SIMD off),
+# and K7's plant is one relaxed instruction. Each replacement must match exactly once.
+a=$(grep -c -- '--features=-simd,-relaxed-simd,' "$STAGE/build.sh" || true)
+b=$(grep -c -F '(drop (v128.const i64x2 0 0))' "$STAGE/plants.sh" || true)
+if [ "$a" = 1 ] && [ "$b" = 1 ]; then
+  sed -i 's/--features=-simd,-relaxed-simd,/--features=-relaxed-simd,/' "$STAGE/build.sh"
+  sed -i 's/(drop (v128.const i64x2 0 0))/(drop (f64x2.relaxed_madd (v128.const i64x2 0 0) (v128.const i64x2 0 0) (v128.const i64x2 0 0)))/' "$STAGE/plants.sh"
+else
+  red "the staged build.sh's regime line matched $a times and plants.sh's K7 plant $b times, want 1 and 1"; fork_ok=0
+fi
 cp src_s5/*.wat "$STAGE/src/"
 pins_sha() { if [ -f "$HERE/pins.json" ]; then sha256sum < "$HERE/pins.json" | cut -d' ' -f1; else echo absent; fi; }
 if [ "$(pins_sha)" != "$PINS_SHA" ]; then

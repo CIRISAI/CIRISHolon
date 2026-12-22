@@ -751,7 +751,7 @@ if (baseDiff.length) fail('M9', `bases by name: ${baseDiff.join('; ')}`);
   if (cnt !== 1 || mn !== PAGES || mx !== PAGES) fail('M9', `memory declared (${mn} ${mx}), want (${PAGES} ${PAGES})`);
 }
 if (importCount !== 0) fail('M9', `module declares ${importCount} imports`);
-const vt = spawnSync('wasm-tools', ['validate', '--features=-simd,-relaxed-simd,-bulk-memory,-threads,-reference-types', wasmPath], { encoding: 'utf8' });
+const vt = spawnSync('wasm-tools', ['validate', '--features=-relaxed-simd,-bulk-memory,-threads,-reference-types', wasmPath], { encoding: 'utf8' });
 if (vt.error || vt.status !== 0) fail('M9', `wasm-tools validate: ${vt.error ? vt.error.message : 'exit ' + vt.status + ' ' + (vt.stderr || '').trim()}`);
 let regionNote = 'not read';
 if (!pins) fail('M9', `${NOPINS}: the region list of S0 to S5 is not read`);

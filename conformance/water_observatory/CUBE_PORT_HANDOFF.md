@@ -38,7 +38,22 @@ that lists every file and every item not copied.
   `kernel_s5.wasm` is `a6a863fe…`, 163,809 bytes. `engine/kernel/S5_STEP_BOUND.lean` checks under lean 4.14.0.
 - **The lead's ruling on that margin:** "Yes ship it and fast forward the work branch". S5a is shipped; the work
   branch is fast-forwarded. `SCAFFOLD.md` is not edited: its text is shown first.
-- **Waits on the lead:** the two drafts; the texts listed below.
+- **The lead's word on S5b ("Proceed"):** SPEC_S5 Amendments 13 to 17, `engine/kernel/S5B_RESULTS.md`.
+  `kernel_s5.wasm` is `a7b1e975…`, 168,912 bytes; S5a's shipped `a6a863fe…` is kept in
+  `engine/kernel/certified/`. `gate5b.mjs` 6 of 6 on two runs with `gate5.mjs` 8 of 8 inside, 12 of 12 S5b
+  plants, 36 of 36 S5a plants, the joined half 10 of 10, M0 11 of 11 and 6 of 6. The allocator (M8), the wall
+  and the element together (M12) and the molecule-type column (M13) equal the referee by bits.
+- **S5b's staked read.** The framed run ends in frame 59: the kernel traps in `m_close`, in the frame the
+  referee names, with the staked ratio under 1.0 in the 58 frames before it (0.479750 at 16 frames, at most
+  0.892765 at frame 40). Two coarse elements do not act on one another and pass through one another; a
+  hand-over then opens their pairs (frame 43: O-O 1.770 Å, 2,515.871 kJ/mol, `m_temp` 226.54 K to 1,240.52 K).
+  S5a's shipped module traps in the same frame. The outcome is neither branch (a)'s letter nor (b)'s;
+  Amendment 15 item 5 reads it as (a) with 59 frames.
+- **The step.** S5b's module takes 0.942 to 0.996 of the time of S5a's module (13 paired readings); its least
+  batch is 1.05 to 1.17 times ahead of `WaterMd`'s in 8 of 8 rounds (`node step_time5.mjs`, then
+  `cargo run --release -p holon-kernel-ref --example step_time5`).
+- **Waits on the lead:** the ruling on S5b's branch and on whether S5b ships; the stake for a law between two
+  coarse elements; `CAMPAIGNS.md`'s text for S5b; the two drafts; the texts listed below.
 
 ## Picked back up (2026-12-22): S5a at branch (g)
 

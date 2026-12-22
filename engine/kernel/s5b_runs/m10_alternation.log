@@ -1,0 +1,18 @@
+round 1, the referee: cargo test --release -p holon-kernel-ref --test kernel5_ref m0_c_mirror_equals_watermd_after_every_step -- --nocapture --test-threads=1
+[release] quench: 19000 steps; Mirror 1.134 ms/step, WaterMd 0.840 ms/step
+[release] NVE: 2500 steps; Mirror 1.224 ms/step, WaterMd 0.901 ms/step
+[release] bath: 2000 steps; Mirror 1.409 ms/step, WaterMd 1.015 ms/step
+round 1, the kernel: node gate5b.mjs --no-horizon (its M10 line)
+scene 1 us_per_step of m_advance, 16 alternating batches of 200 steps on the two modules in one process after 400 steps each: this module min 737.0 median 976.8, S5a's min 714.9 median 992.2 (ratio of medians 0.985; median of the 16 paired ratios, this module's batch over S5a's beside it, 0.996); state digests after 3600 steps equal
+round 2, the referee: cargo test --release -p holon-kernel-ref --test kernel5_ref m0_c_mirror_equals_watermd_after_every_step -- --nocapture --test-threads=1
+[release] quench: 19000 steps; Mirror 1.232 ms/step, WaterMd 0.893 ms/step
+[release] NVE: 2500 steps; Mirror 1.293 ms/step, WaterMd 0.926 ms/step
+[release] bath: 2000 steps; Mirror 1.302 ms/step, WaterMd 0.939 ms/step
+round 2, the kernel: node gate5b.mjs --no-horizon (its M10 line)
+scene 1 us_per_step of m_advance, 16 alternating batches of 200 steps on the two modules in one process after 400 steps each: this module min 711.9 median 959.6, S5a's min 727.0 median 958.2 (ratio of medians 1.002; median of the 16 paired ratios, this module's batch over S5a's beside it, 0.992); state digests after 3600 steps equal
+round 3, the referee: cargo test --release -p holon-kernel-ref --test kernel5_ref m0_c_mirror_equals_watermd_after_every_step -- --nocapture --test-threads=1
+[release] quench: 19000 steps; Mirror 1.251 ms/step, WaterMd 0.903 ms/step
+[release] NVE: 2500 steps; Mirror 1.360 ms/step, WaterMd 0.990 ms/step
+[release] bath: 2000 steps; Mirror 1.206 ms/step, WaterMd 0.890 ms/step
+round 3, the kernel: node gate5b.mjs --no-horizon (its M10 line)
+scene 1 us_per_step of m_advance, 16 alternating batches of 200 steps on the two modules in one process after 400 steps each: this module min 753.6 median 950.9, S5a's min 817.9 median 961.5 (ratio of medians 0.989; median of the 16 paired ratios, this module's batch over S5a's beside it, 0.976); state digests after 3600 steps equal

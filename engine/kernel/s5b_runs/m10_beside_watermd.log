@@ -1,0 +1,13 @@
+six rounds, each: node gate5b.mjs --no-horizon (its M10 line), then at once cargo run --release -p holon-kernel-ref --example step_time5
+round 1 kernel: 16 alternating batches of 200 steps on the two modules in one process after 400 steps each: this module min 666.9 median 992.0, S5a's min 688.3 median 1027.5 (ratio of medians 0.965; median of the 16 paired ratios, this module's batch over S5a's beside it, 0.968)
+round 1 native: WaterMd us_per_step, NVE on the slab, 16 batches of 200 steps after 400 steps: min 811.0 median 884.8
+round 2 kernel: 16 alternating batches of 200 steps on the two modules in one process after 400 steps each: this module min 698.1 median 889.7, S5a's min 816.0 median 944.7 (ratio of medians 0.942; median of the 16 paired ratios, this module's batch over S5a's beside it, 0.942)
+round 2 native: WaterMd us_per_step, NVE on the slab, 16 batches of 200 steps after 400 steps: min 771.7 median 809.5
+round 3 kernel: 16 alternating batches of 200 steps on the two modules in one process after 400 steps each: this module min 670.7 median 954.0, S5a's min 745.6 median 945.9 (ratio of medians 1.009; median of the 16 paired ratios, this module's batch over S5a's beside it, 0.981)
+round 3 native: WaterMd us_per_step, NVE on the slab, 16 batches of 200 steps after 400 steps: min 790.2 median 825.8
+round 4 kernel: 16 alternating batches of 200 steps on the two modules in one process after 400 steps each: this module min 682.1 median 958.3, S5a's min 705.2 median 894.8 (ratio of medians 1.071; median of the 16 paired ratios, this module's batch over S5a's beside it, 0.981)
+round 4 native: WaterMd us_per_step, NVE on the slab, 16 batches of 200 steps after 400 steps: min 810.4 median 899.8
+round 5 kernel: 16 alternating batches of 200 steps on the two modules in one process after 400 steps each: this module min 715.1 median 825.8, S5a's min 735.2 median 864.2 (ratio of medians 0.956; median of the 16 paired ratios, this module's batch over S5a's beside it, 0.974)
+round 5 native: WaterMd us_per_step, NVE on the slab, 16 batches of 200 steps after 400 steps: min 776.7 median 795.1
+round 6 kernel: 16 alternating batches of 200 steps on the two modules in one process after 400 steps each: this module min 753.4 median 968.2, S5a's min 847.5 median 985.6 (ratio of medians 0.982; median of the 16 paired ratios, this module's batch over S5a's beside it, 0.964)
+round 6 native: WaterMd us_per_step, NVE on the slab, 16 batches of 200 steps after 400 steps: min 778.3 median 949.6

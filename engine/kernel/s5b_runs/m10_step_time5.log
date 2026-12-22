@@ -1,0 +1,25 @@
+eight rounds, each: node step_time5.mjs (the kernel alone in its process), then at once cargo run --release -p holon-kernel-ref --example step_time5 (WaterMd); then node step_time5.mjs certified/a6a863fe....wasm (S5a's module)
+round 1 kernel us_per_step: min 704.9 median 758.9; state digest 0x175e8340a59c75e1
+round 1 WaterMd us_per_step: min 773.6 median 887.5
+round 1 S5a's kernel us_per_step: min 739.5 median 855.2; state digest 0x175e8340a59c75e1
+round 2 kernel us_per_step: min 782.4 median 992.5; state digest 0x175e8340a59c75e1
+round 2 WaterMd us_per_step: min 918.1 median 941.2
+round 2 S5a's kernel us_per_step: min 736.7 median 905.7; state digest 0x175e8340a59c75e1
+round 3 kernel us_per_step: min 708.7 median 849.7; state digest 0x175e8340a59c75e1
+round 3 WaterMd us_per_step: min 793.8 median 843.8
+round 3 S5a's kernel us_per_step: min 695.1 median 712.5; state digest 0x175e8340a59c75e1
+round 4 kernel us_per_step: min 693.1 median 783.6; state digest 0x175e8340a59c75e1
+round 4 WaterMd us_per_step: min 759.6 median 784.2
+round 4 S5a's kernel us_per_step: min 708.6 median 750.1; state digest 0x175e8340a59c75e1
+round 5 kernel us_per_step: min 704.1 median 986.6; state digest 0x175e8340a59c75e1
+round 5 WaterMd us_per_step: min 785.0 median 926.5
+round 5 S5a's kernel us_per_step: min 680.0 median 772.4; state digest 0x175e8340a59c75e1
+round 6 kernel us_per_step: min 708.4 median 907.9; state digest 0x175e8340a59c75e1
+round 6 WaterMd us_per_step: min 790.5 median 911.7
+round 6 S5a's kernel us_per_step: min 743.3 median 971.6; state digest 0x175e8340a59c75e1
+round 7 kernel us_per_step: min 729.3 median 802.2; state digest 0x175e8340a59c75e1
+round 7 WaterMd us_per_step: min 765.5 median 781.5
+round 7 S5a's kernel us_per_step: min 704.0 median 911.7; state digest 0x175e8340a59c75e1
+round 8 kernel us_per_step: min 694.6 median 760.9; state digest 0x175e8340a59c75e1
+round 8 WaterMd us_per_step: min 763.4 median 776.2
+round 8 S5a's kernel us_per_step: min 706.5 median 776.3; state digest 0x175e8340a59c75e1

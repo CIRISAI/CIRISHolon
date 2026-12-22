@@ -1,0 +1,4 @@
+1 OFFSET-DRIFT@0.01  P=15 V5=  18 Vg= 2812 L=-1.278e-03 2Er=4.434e-02 barL=1.123e-02 L/bar=-0.114 cb=19.35 kurt_b=+2.32 rV=4.171 rG=10662.866 counts-mirror=False level-new=True level-old=True
+1 OFFSET-DRIFT@0.003 P=15 V5=  83 Vg= 2699 L=+2.062e-02 2Er=1.973e-03 barL=2.217e-04 L/bar=+92.977 cb=27.11 kurt_b=+5.11 rV=149.758 rG=13409.056 counts-mirror=False level-new=False level-old=False
+2 OFFSET-DRIFT@0.01  P=15 V5=  18 Vg= 2903 L=-1.605e-03 2Er=4.592e-02 barL=1.129e-02 L/bar=-0.142 cb=19.25 kurt_b=+2.36 rV=4.075 rG=11225.613 counts-mirror=False level-new=True level-old=True
+2 OFFSET-DRIFT@0.003 P=15 V5=  81 Vg= 2797 L=+1.775e-02 2Er=2.073e-03 barL=2.391e-04 L/bar=+74.213 cb=27.20 kurt_b=+4.62 rV=136.552 rG=13976.278 counts-mirror=False level-new=False level-old=False

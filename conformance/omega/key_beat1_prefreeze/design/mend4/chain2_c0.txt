@@ -1,0 +1,7 @@
+/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py:2406: RuntimeWarning: overflow encountered in det
+  r = _umath_linalg.det(a, signature=signature)
+run 0: epsC 2.698e-02  chain err / epsC (worst so far) 2.784e-11  tauE 2.946e-01  |e_t err| / tauE (worst) 1.757e-16  key err / e_K (worst) 3.491e-05  e_t 2.812e-06  min beta 1.213e+03  delta 2.757e+02
+run 1: epsC 4.482e-01  chain err / epsC (worst so far) 7.538e-09  tauE -1.278e+00  |e_t err| / tauE (worst) 1.757e-16  key err / e_K (worst) 4.714e-05  e_t 5.659e-04  min beta 1.196e+03  delta 5.586e+03
+run 2: epsC 5.247e-03  chain err / epsC (worst so far) 3.478e-03  tauE 4.851e-02  |e_t err| / tauE (worst) 7.073e-09  key err / e_K (worst) 1.091e-02  e_t 5.786e-03  min beta 1.160e+03  delta 5.313e+01
+run 3: epsC 1.846e+00  chain err / epsC (worst so far) 2.790e-01  tauE -1.039e+00  |e_t err| / tauE (worst) 7.073e-09  key err / e_K (worst) 3.633e-01  e_t -4.128e-04  min beta 1.182e+03  delta 3.615e+04
+keys with det -1 131; refused 0; eK of det -1 keys: median 4.806e-05 max 1.818e+00

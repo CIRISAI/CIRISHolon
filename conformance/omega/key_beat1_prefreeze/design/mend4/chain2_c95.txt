@@ -1,0 +1,14 @@
+/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py:2406: RuntimeWarning: overflow encountered in det
+  r = _umath_linalg.det(a, signature=signature)
+run 0: epsC 1.371e-09  chain err / epsC (worst so far) 6.932e-05  tauE 8.262e-09  |e_t err| / tauE (worst) 1.575e-09  key err / e_K (worst) 3.000e-04  e_t -4.599e-03  min beta 1.701e+03  delta 1.396e-05
+run 1: epsC 1.369e-09  chain err / epsC (worst so far) 6.932e-05  tauE 8.203e-09  |e_t err| / tauE (worst) 1.575e-09  key err / e_K (worst) 3.000e-04  e_t -8.687e-04  min beta 1.709e+03  delta 1.398e-05
+run 2: epsC 1.373e-09  chain err / epsC (worst so far) 6.932e-05  tauE 8.335e-09  |e_t err| / tauE (worst) 3.252e-09  key err / e_K (worst) 3.000e-04  e_t 1.770e-03  min beta 1.695e+03  delta 1.404e-05
+/usr/local/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/198441886345/scratchpad/keybeat/mend4/chain_tau.py", line 131, in <module>
+    print(f'keys with det -1 {nneg}; refused {refused}; eK of det -1 keys: median {np.median(EKS):.3e} max {max(EKS):.3e}')
+                                                                                                            ~~~^^^^^
+ValueError: max() iterable argument is empty

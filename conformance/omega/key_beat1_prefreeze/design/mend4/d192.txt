@@ -1,0 +1,10 @@
+1 BEAT               P=15 V5=   0 Vg=    0 L=+8.456e-12 2Er=5.342e-09 barL=4.181e-10 L/bar=+0.020 cb=2.23 kurt_b=+0.06 rV=0.838 rG=1.036 counts-mirror=True level-new=True level-old=True
+1 TWIST-ISO@0.001    P=15 V5=   0 Vg=    0 L=+4.801e-11 2Er=6.783e-09 barL=4.762e-10 L/bar=+0.101 cb=2.85 kurt_b=+0.31 rV=0.741 rG=1.111 counts-mirror=True level-new=True level-old=True
+1 TWIST-ISO@0.002    P=15 V5=   0 Vg=    0 L=+1.564e-10 2Er=6.649e-09 barL=4.701e-10 L/bar=+0.333 cb=2.86 kurt_b=+0.27 rV=0.825 rG=1.109 counts-mirror=True level-new=True level-old=True
+1 TWIST-ISO@0.005    P=15 V5=   0 Vg=    0 L=+7.753e-10 2Er=6.332e-09 barL=4.789e-10 L/bar=+1.619 cb=2.91 kurt_b=+0.23 rV=0.898 rG=1.110 counts-mirror=True level-new=False level-old=True
+1 BEAT-T5            P=15 V5=   0 Vg=    0 L=-2.819e-11 2Er=6.055e-09 barL=4.552e-10 L/bar=-0.062 cb=2.24 kurt_b=-0.14 rV=1.121 rG=1.285 counts-mirror=True level-new=True level-old=True
+2 BEAT               P=15 V5=   0 Vg=    0 L=+2.466e-11 2Er=6.229e-09 barL=3.790e-10 L/bar=+0.065 cb=1.88 kurt_b=+0.41 rV=0.865 rG=0.920 counts-mirror=True level-new=True level-old=True
+2 TWIST-ISO@0.001    P=15 V5=   0 Vg=    0 L=+1.431e-10 2Er=6.120e-09 barL=4.443e-10 L/bar=+0.322 cb=2.51 kurt_b=-0.16 rV=1.708 rG=1.023 counts-mirror=True level-new=True level-old=True
+2 TWIST-ISO@0.002    P=15 V5=   0 Vg=    0 L=+2.732e-10 2Er=6.050e-09 barL=4.418e-10 L/bar=+0.618 cb=2.51 kurt_b=-0.19 rV=1.801 rG=1.021 counts-mirror=True level-new=True level-old=True
+2 TWIST-ISO@0.005    P=15 V5=   0 Vg=    0 L=+1.178e-09 2Er=5.990e-09 barL=4.567e-10 L/bar=+2.580 cb=2.54 kurt_b=-0.11 rV=1.811 rG=1.020 counts-mirror=True level-new=False level-old=True
+2 BEAT-T5            P=15 V5=   0 Vg=    0 L=-4.542e-11 2Er=7.957e-09 barL=4.693e-10 L/bar=-0.097 cb=2.40 kurt_b=+0.37 rV=1.271 rG=1.083 counts-mirror=True level-new=True level-old=True

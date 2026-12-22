@@ -1,0 +1,1 @@
+3 TWIST-ISO@0.01     P=15 V5=   0 Vg=    0 L=+4.305e-09 2Er=5.851e-09 barL=4.597e-10 L/bar=+9.364 cb=2.54 kurt_b=+0.21 rV=1.259 rG=0.978 counts-mirror=True level-new=False level-old=True

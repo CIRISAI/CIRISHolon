@@ -1242,3 +1242,21 @@ between 1.456 Å and 2.064 Å.
    (kJ/mol). The probe prints the four after every frame and for the frame of a halt, in place of item 6's
    reading. No pin and no gate reads them: `pins5.json`, `pins5b.json` and `pins5b_h.json` are written again
    and are byte-unchanged.
+
+## Amendment 17, a plant for M5b's halt (2026-12-22)
+
+**The word.** As Amendments 14 to 16; the session's, shown to the research lead with the read.
+
+Written after M5 and M5b read green on two runs (`0937c1bc`: `s5b_runs/gate5b_run3.log`, `gate5b_run4.log`) and
+before the plant is built. **What was seen**: those two runs, and Amendment 16's probe.
+
+1. Amendment 15 item 4 gives M5b a clause that no plant turns red: the kernel's framed half traps in the
+   `m_frame` of frame `halt`. Amendment 13 item 11 reads M5 and M5b on no planted module.
+2. **One plant is added**, the twelfth of `plants5b.mjs`: §5 item 1's three conversions written
+   `i32.trunc_sat_f64_s`, which is the referee's former `as i32`. Both gate files are run on it with `horizon5`
+   on. Its list is M5b alone: by Amendment 15 item 2's assertion no script but `horizon5` holds an argument
+   outside the conversion's domain, so no other gate of either file reads a changed value, and M5 reads frames
+   1 to 16, which hold none.
+3. Item 11's rule is unchanged, and its sentence on M5 and M5b stands for the other eleven plants and for
+   S5a's thirty-six. `plants5b.mjs` is run again whole; the control for the twelfth plant is the unplanted
+   module with `horizon5` on.

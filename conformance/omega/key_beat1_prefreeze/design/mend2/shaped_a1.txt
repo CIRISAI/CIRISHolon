@@ -1,0 +1,8 @@
+D 48 n 256 seed 21 case alpha1 c 0.9: largest coordinate share of variance 0.224
+  isotropic a=16: BEAT:PERIOD-15, SYN-MOVED:PERIOD-15, SYN-13:PERIOD-OTHER(13), SYN-TWIST:PERIOD-15  <- miss
+  isotropic floor 64
+  shaped a=16: BEAT:MIRROR-15, SYN-MOVED:PERIOD-15
+  shaped a=4: BEAT:MIRROR-15, SYN-MOVED:PERIOD-15
+  shaped a=1: BEAT:MIRROR-15, SYN-MOVED:PERIOD-15
+  shaped a=0.25: BEAT:NO-PERIOD, SYN-MOVED:NO-PERIOD  <- miss
+  shaped floor 1

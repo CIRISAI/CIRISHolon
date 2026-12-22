@@ -1,0 +1,8 @@
+D 192 n 1024 seed 42 case f0.9 c 0.9: largest coordinate share of variance 0.900
+  isotropic a=16: BEAT:PERIOD-15[V5=62,Vg=0,re=10.2,rg=1.3,sh=0.600], SYN-MOVED:PERIOD-15[V5=72,Vg=1484,re=4.93e+04,rg=1.65e+03,sh=0.407], SYN-13:PERIOD-OTHER(13)[V5=0,Vg=0,re=0.00128,rg=0.782,sh=0.540], SYN-TWIST:PERIOD-15[V5=22,Vg=2470,re=3.17,rg=669,sh=0.528]  <- miss
+  isotropic floor 64
+  shaped a=16: BEAT:MIRROR-15[V5=0,Vg=0,re=0.809,rg=1.03,sh=0.654], SYN-MOVED:PERIOD-15[V5=64,Vg=1484,re=3.74e+05,rg=1.42e+03,sh=0.494], SYN-13:PERIOD-OTHER(13)[V5=0,Vg=0,re=0.0012,rg=0.782,sh=0.584], SYN-TWIST:PERIOD-15[V5=35,Vg=2198,re=19.9,rg=218,sh=0.552]
+  shaped a=4: BEAT:MIRROR-15[V5=0,Vg=0,re=0.588,rg=1.07,sh=0.613], SYN-MOVED:PERIOD-15[V5=64,Vg=1484,re=3.32e+04,rg=329,sh=0.440], SYN-13:PERIOD-OTHER(13)[V5=0,Vg=0,re=0.00532,rg=0.782,sh=0.567], SYN-TWIST:PERIOD-15[V5=36,Vg=1993,re=10.3,rg=165,sh=0.516]
+  shaped a=1: BEAT:MIRROR-15[V5=0,Vg=0,re=0.814,rg=1.11,sh=0.600], SYN-MOVED:PERIOD-15[V5=64,Vg=1484,re=186,rg=38.3,sh=0.405], SYN-13:PERIOD-OTHER(13)[V5=0,Vg=0,re=0.0382,rg=0.774,sh=0.540], SYN-TWIST:PERIOD-15[V5=0,Vg=123,re=0.968,rg=16.8,sh=0.067]
+  shaped a=0.25: BEAT:NO-PERIOD[V5=3,Vg=0,re=2.11,rg=1.38,sh=1.000], SYN-MOVED:PERIOD-OTHER(2)[V5=64,Vg=6,re=20,rg=2.25,sh=0.759], SYN-13:NO-PERIOD[V5=0,Vg=0,re=0.202,rg=0.803,sh=1.000], SYN-TWIST:NO-PERIOD[V5=7,Vg=0,re=2.25,rg=1.59,sh=1.000]  <- miss
+  shaped floor 1

@@ -1,0 +1,197 @@
+P = 93,201,088 at 10 inversions (INV 7,078,080; Newton step 7,299,264; first-step extras 4,520,448; final 7,151,808; checks 11,980,864; Kabsch 3,854,592)
+PHI = 6,887,067 (Householder 5,972,175; QL budget 914,892); P + PHI = 100,088,155
+  V6D          2.7867e+13   keys 189,991
+  DS           2.7867e+13   keys 189,991
+  G13          1.2474e+13   keys 10,472
+  G12          8.7767e+12   keys 40,510
+  G15          4.5729e+12   keys 25,189
+  G17          2.0093e+12   keys 8,029
+  S32          1.9646e+12   keys 7,798
+  V6Q32Z       1.9646e+12   keys 7,798
+  G8           4.9075e+11   keys 0
+  run          4.8800e+11   keys 0
+  G10          3.2901e+10   keys 100
+  G9           7.5325e+08   keys 3
+    V6D                          SCHEDULE position keys: accumulate (1,024 pairs a key)                   4.602e+11  keys 0
+    V6D                          SCHEDULE position keys: 12,192 polar factors and phases                  1.220e+12  keys 12,192
+    V6D                          SCHEDULE m and d (delta, eps, shape at Kg), the level print              3.313e+10  keys 0
+    V6D                          PERM: the same statistics on the permuted keys                           3.313e+10  keys 0
+    V6D                          CHAIN lag-15 keys: accumulate                                            4.349e+11  keys 0
+    V6D                          CHAIN lag-15 keys: 11,520 polar factors and phases                       1.153e+12  keys 11,520
+    V6D                          CHAIN: chains (14 products) and the printed m(C, POLAR(M))               1.142e+12  keys 0
+    V6D                          CHAIN: X for 12 ordered quarter pairs, 24 inner products                 2.472e+11  keys 0
+    V6D                          RETURN pooled lag sums by group (stride 8)                               1.805e+12  keys 0
+    V6D                          RETURN Sigma_a by position and group (symmetric half)                    2.914e+10  keys 0
+    V6D                          RETURN full fits from the group sums                                     1.410e+10  keys 0
+    V6D                          RETURN 6,732 polar factors and phases, tr and weighted tr                6.743e+11  keys 6,732
+    V6D                          DEPTH sums of 11 depth keys by group                                     7.986e+10  keys 0
+    V6D                          DEPTH 187 polar factors and phases                                       1.872e+10  keys 187
+    V6D                          ORDER combs on 391 keys                                                  8.951e+10  keys 0
+    V6D                          DEPTH l_g inner products                                                 5.190e+07  keys 0
+    V6D                          floor: Y_s (255 positions x 4 quarters, one seed) and S0                 4.622e+11  keys 0
+    V6D                          floor: sigma_c per coordinate (shaped)                                   2.406e+09  keys 0
+    V6D                          floor isotropic: cross and v terms once a key and carrier                1.079e+10  keys 0
+    V6D                          floor isotropic: 48,768 polar factors and phases, M' per rung            4.885e+12  keys 48,768
+    V6D                          floor isotropic: statistics with PERM per carrier and rung               2.651e+11  keys 0
+    V6D                          floor shaped: cross and v terms once a key and carrier                   3.614e+11  keys 0
+    V6D                          floor shaped: 97,536 polar factors and phases, M' per rung               9.769e+12  keys 97,536
+    V6D                          floor shaped: statistics with PERM per carrier and rung                  5.301e+11  keys 0
+    V6D                          twins: 1,536 keys                                                        2.117e+11  keys 1,536
+    V6D                          CHAIN carrier at a = 16: lag-15 M' and keys                              1.158e+12  keys 11,520
+    V6D                          CHAIN carrier: chains in order and reversed, X                           2.777e+12  keys 0
+    DS                           SCHEDULE position keys: accumulate (1,024 pairs a key)                   4.602e+11  keys 0
+    DS                           SCHEDULE position keys: 12,192 polar factors and phases                  1.220e+12  keys 12,192
+    DS                           SCHEDULE m and d (delta, eps, shape at Kg), the level print              3.313e+10  keys 0
+    DS                           PERM: the same statistics on the permuted keys                           3.313e+10  keys 0
+    DS                           CHAIN lag-15 keys: accumulate                                            4.349e+11  keys 0
+    DS                           CHAIN lag-15 keys: 11,520 polar factors and phases                       1.153e+12  keys 11,520
+    DS                           CHAIN: chains (14 products) and the printed m(C, POLAR(M))               1.142e+12  keys 0
+    DS                           CHAIN: X for 12 ordered quarter pairs, 24 inner products                 2.472e+11  keys 0
+    DS                           RETURN pooled lag sums by group (stride 8)                               1.805e+12  keys 0
+    DS                           RETURN Sigma_a by position and group (symmetric half)                    2.914e+10  keys 0
+    DS                           RETURN full fits from the group sums                                     1.410e+10  keys 0
+    DS                           RETURN 6,732 polar factors and phases, tr and weighted tr                6.743e+11  keys 6,732
+    DS                           DEPTH sums of 11 depth keys by group                                     7.986e+10  keys 0
+    DS                           DEPTH 187 polar factors and phases                                       1.872e+10  keys 187
+    DS                           ORDER combs on 391 keys                                                  8.951e+10  keys 0
+    DS                           DEPTH l_g inner products                                                 5.190e+07  keys 0
+    DS                           floor: Y_s (255 positions x 4 quarters, one seed) and S0                 4.622e+11  keys 0
+    DS                           floor: sigma_c per coordinate (shaped)                                   2.406e+09  keys 0
+    DS                           floor isotropic: cross and v terms once a key and carrier                1.079e+10  keys 0
+    DS                           floor isotropic: 48,768 polar factors and phases, M' per rung            4.885e+12  keys 48,768
+    DS                           floor isotropic: statistics with PERM per carrier and rung               2.651e+11  keys 0
+    DS                           floor shaped: cross and v terms once a key and carrier                   3.614e+11  keys 0
+    DS                           floor shaped: 97,536 polar factors and phases, M' per rung               9.769e+12  keys 97,536
+    DS                           floor shaped: statistics with PERM per carrier and rung                  5.301e+11  keys 0
+    DS                           twins: 1,536 keys                                                        2.117e+11  keys 1,536
+    DS                           CHAIN carrier at a = 16: lag-15 M' and keys                              1.158e+12  keys 11,520
+    DS                           CHAIN carrier: chains in order and reversed, X                           2.777e+12  keys 0
+    S32                          SCHEDULE position keys: accumulate (1,024 pairs a key)                   1.151e+11  keys 0
+    S32                          SCHEDULE position keys: 3,048 polar factors and phases                   3.051e+11  keys 3,048
+    S32                          SCHEDULE m and d (delta, eps, shape at Kg), the level print              8.284e+09  keys 0
+    S32                          PERM: the same statistics on the permuted keys                           8.284e+09  keys 0
+    S32                          CHAIN lag-15 keys: accumulate                                            1.087e+11  keys 0
+    S32                          CHAIN lag-15 keys: 2,880 polar factors and phases                        2.883e+11  keys 2,880
+    S32                          CHAIN: chains (14 products) and the printed m(C, POLAR(M))               2.855e+11  keys 0
+    S32                          CHAIN: X for 12 ordered quarter pairs, 24 inner products                 6.179e+10  keys 0
+    S32                          RETURN pooled lag sums by group (stride 8)                               4.512e+11  keys 0
+    S32                          RETURN Sigma_a by position and group (symmetric half)                    7.286e+09  keys 0
+    S32                          RETURN full fits from the group sums                                     3.525e+09  keys 0
+    S32                          RETURN 1,683 polar factors and phases, tr and weighted tr                1.686e+11  keys 1,683
+    S32                          DEPTH sums of 11 depth keys by group                                     7.986e+10  keys 0
+    S32                          DEPTH 187 polar factors and phases                                       1.872e+10  keys 187
+    S32                          ORDER combs on 238 keys                                                  5.448e+10  keys 0
+    S32                          DEPTH l_g inner products                                                 5.190e+07  keys 0
+    V6Q32Z                       SCHEDULE position keys: accumulate (1,024 pairs a key)                   1.151e+11  keys 0
+    V6Q32Z                       SCHEDULE position keys: 3,048 polar factors and phases                   3.051e+11  keys 3,048
+    V6Q32Z                       SCHEDULE m and d (delta, eps, shape at Kg), the level print              8.284e+09  keys 0
+    V6Q32Z                       PERM: the same statistics on the permuted keys                           8.284e+09  keys 0
+    V6Q32Z                       CHAIN lag-15 keys: accumulate                                            1.087e+11  keys 0
+    V6Q32Z                       CHAIN lag-15 keys: 2,880 polar factors and phases                        2.883e+11  keys 2,880
+    V6Q32Z                       CHAIN: chains (14 products) and the printed m(C, POLAR(M))               2.855e+11  keys 0
+    V6Q32Z                       CHAIN: X for 12 ordered quarter pairs, 24 inner products                 6.179e+10  keys 0
+    V6Q32Z                       RETURN pooled lag sums by group (stride 8)                               4.512e+11  keys 0
+    V6Q32Z                       RETURN Sigma_a by position and group (symmetric half)                    7.286e+09  keys 0
+    V6Q32Z                       RETURN full fits from the group sums                                     3.525e+09  keys 0
+    V6Q32Z                       RETURN 1,683 polar factors and phases, tr and weighted tr                1.686e+11  keys 1,683
+    V6Q32Z                       DEPTH sums of 11 depth keys by group                                     7.986e+10  keys 0
+    V6Q32Z                       DEPTH 187 polar factors and phases                                       1.872e+10  keys 187
+    V6Q32Z                       ORDER combs on 238 keys                                                  5.448e+10  keys 0
+    V6Q32Z                       DEPTH l_g inner products                                                 5.190e+07  keys 0
+    run 0                        POSITION on the four tables: 3,100 surrogates each, on their score series 1.952e+11  keys 0
+    run 0                        POSITION's line floor: V6D's and DS's tables with a line at three amplitudes 2.928e+11  keys 0
+    G12 BEAT                     generate states                                                          3.886e+10  keys 0
+    G12 BEAT                     SCHEDULE keys, statistics, PERM                                          1.456e+11  keys 1,016
+    G12 BEAT                     CHAIN lag-15 keys, chains, X (in order and reversed)                     3.638e+11  keys 960
+    G12 SYN-13                   generate states                                                          3.886e+10  keys 0
+    G12 SYN-13                   SCHEDULE keys, statistics, PERM                                          1.456e+11  keys 1,016
+    G12 SYN-5                    generate states                                                          3.886e+10  keys 0
+    G12 SYN-5                    SCHEDULE keys, statistics, PERM                                          1.456e+11  keys 1,016
+    G12 SYN-MOVED                generate states                                                          3.886e+10  keys 0
+    G12 SYN-MOVED                SCHEDULE keys, statistics, PERM                                          1.456e+11  keys 1,016
+    G12 SYN-17                   generate states                                                          3.886e+10  keys 0
+    G12 SYN-17                   SCHEDULE keys, statistics, PERM                                          1.456e+11  keys 1,016
+    G12 SYN-ONE                  generate states                                                          3.886e+10  keys 0
+    G12 SYN-ONE                  SCHEDULE keys, statistics, PERM                                          1.456e+11  keys 1,016
+    G12 SYN-DRIFT                generate states                                                          3.886e+10  keys 0
+    G12 SYN-DRIFT                SCHEDULE keys, statistics, PERM                                          1.456e+11  keys 1,016
+    G12 SYN-BEAT-DRIFT           generate states                                                          3.886e+10  keys 0
+    G12 SYN-BEAT-DRIFT           SCHEDULE keys, statistics, PERM                                          1.456e+11  keys 1,016
+    G12 SYN-TWIST                generate states                                                          3.886e+10  keys 0
+    G12 SYN-TWIST                SCHEDULE keys, statistics, PERM                                          1.456e+11  keys 1,016
+    G12 SYN-SIGMA                generate states                                                          3.886e+10  keys 0
+    G12 SYN-SIGMA                SCHEDULE keys, statistics, PERM                                          1.456e+11  keys 1,016
+    G12 NL-BEAT                  generate states                                                          3.886e+10  keys 0
+    G12 NL-BEAT                  SCHEDULE keys, statistics, PERM                                          1.456e+11  keys 1,016
+    G12 NL-BEAT                  CHAIN lag-15 keys, chains, X (in order and reversed)                     3.638e+11  keys 960
+    G12 SYN-MOVED-DRIFT          generate states                                                          3.886e+10  keys 0
+    G12 SYN-MOVED-DRIFT          SCHEDULE keys, statistics, PERM                                          1.456e+11  keys 1,016
+    G12 SYN-TWIST-DRIFT          generate states                                                          3.886e+10  keys 0
+    G12 SYN-TWIST-DRIFT          SCHEDULE keys, statistics, PERM                                          1.456e+11  keys 1,016
+    G12 SYN-OFFSET               generate states                                                          3.886e+10  keys 0
+    G12 SYN-OFFSET               SCHEDULE keys, statistics, PERM                                          1.456e+11  keys 1,016
+    G12 SYN-FRAME-ODD            generate states                                                          3.886e+10  keys 0
+    G12 SYN-FRAME-ODD            SCHEDULE keys, statistics, PERM                                          1.456e+11  keys 1,016
+    G12 CHAIN case 1             generate states                                                          1.007e+09  keys 0
+    G12 CHAIN case 1             SCHEDULE keys, statistics, PERM                                          1.456e+11  keys 1,016
+    G12 CHAIN case 1             CHAIN lag-15 keys, chains, X (in order and reversed)                     3.638e+11  keys 960
+    G12 CHAIN case 2             generate states                                                          1.007e+09  keys 0
+    G12 CHAIN case 2             SCHEDULE keys, statistics, PERM                                          1.456e+11  keys 1,016
+    G12 CHAIN case 2             CHAIN lag-15 keys, chains, X (in order and reversed)                     3.638e+11  keys 960
+    G12 CHAIN case 3             generate states                                                          1.007e+09  keys 0
+    G12 CHAIN case 3             SCHEDULE keys, statistics, PERM                                          1.456e+11  keys 1,016
+    G12 CHAIN case 3             CHAIN lag-15 keys, chains, X (in order and reversed)                     3.638e+11  keys 960
+    G12 CHAIN case 4             generate states                                                          1.007e+09  keys 0
+    G12 CHAIN case 4             SCHEDULE keys, statistics, PERM                                          1.456e+11  keys 1,016
+    G12 CHAIN case 4             CHAIN lag-15 keys, chains, X (in order and reversed)                     3.638e+11  keys 960
+    G12 CHAIN case 5             generate states                                                          1.007e+09  keys 0
+    G12 CHAIN case 5             SCHEDULE keys, statistics, PERM                                          1.456e+11  keys 1,016
+    G12 CHAIN case 5             CHAIN lag-15 keys, chains, X (in order and reversed)                     3.638e+11  keys 960
+    G12 CHAIN case 6             generate states                                                          1.007e+09  keys 0
+    G12 CHAIN case 6             SCHEDULE keys, statistics, PERM                                          1.456e+11  keys 1,016
+    G12 CHAIN case 6             CHAIN lag-15 keys, chains, X (in order and reversed)                     3.638e+11  keys 960
+    G12 P12-floor                one write, the shaped carriers at every rung                             8.442e+11  keys 8,128
+    G12 P12-perm                 PERM re-read with the reader plant                                       2.755e+09  keys 0
+    G12 P12-offset               the level print re-read with the plant                                   2.755e+09  keys 0
+    G12 return carrier w6        Y by group, cross terms, 3 rungs x 561 keys                              6.856e+11  keys 1,683
+    G12 return carrier w12       Y by group, cross terms, 3 rungs x 561 keys                              6.856e+11  keys 1,683
+    G13 stationary case 1        generate; RETURN 561 keys; ORDER 17 combs                                2.135e+11  keys 561
+    G13 stationary case 2        generate; RETURN 561 keys; ORDER 17 combs                                2.135e+11  keys 561
+    G13 stationary case 3        generate; RETURN 561 keys; ORDER 17 combs                                2.135e+11  keys 561
+    G13 stationary case 4        generate; RETURN 561 keys; ORDER 17 combs                                2.135e+11  keys 561
+    G13 stationary case 5        generate; RETURN 561 keys; ORDER 17 combs                                2.135e+11  keys 561
+    G13 stationary case 6        generate; RETURN 561 keys; ORDER 17 combs                                2.135e+11  keys 561
+    G13 stationary case 7        generate; RETURN 561 keys; ORDER 17 combs                                2.135e+11  keys 561
+    G13 stationary case 8        generate; RETURN 561 keys; ORDER 17 combs                                2.135e+11  keys 561
+    G13 stationary case 9        generate; RETURN 561 keys; ORDER 17 combs                                2.135e+11  keys 561
+    G13 stationary case 10       generate; RETURN 561 keys; ORDER 17 combs                                2.135e+11  keys 561
+    G13 stationary case 11       generate; RETURN 561 keys; ORDER 17 combs                                2.135e+11  keys 561
+    G13 stationary case 12       generate; RETURN 561 keys; ORDER 17 combs                                2.135e+11  keys 561
+    G13 stationary case 13       generate; RETURN 561 keys; ORDER 17 combs                                2.135e+11  keys 561
+    G13 stationary case 14       generate; RETURN 561 keys; ORDER 17 combs                                2.135e+11  keys 561
+    G13 stationary case 15       generate; RETURN 561 keys; ORDER 17 combs                                2.135e+11  keys 561
+    G13 stationary case 16       generate; RETURN 561 keys; ORDER 17 combs                                2.135e+11  keys 561
+    G13 DEPTH case 1             12 writes at the stride positions, 11 x 17 keys                          1.253e+11  keys 187
+    G13 DEPTH case 2             12 writes at the stride positions, 11 x 17 keys                          1.253e+11  keys 187
+    G13 DEPTH case 3             12 writes at the stride positions, 11 x 17 keys                          1.253e+11  keys 187
+    G13 DEPTH case 4             12 writes at the stride positions, 11 x 17 keys                          1.253e+11  keys 187
+    G13 DEPTH case 5             12 writes at the stride positions, 11 x 17 keys                          1.253e+11  keys 187
+    G13 DEPTH case 6             12 writes at the stride positions, 11 x 17 keys                          1.253e+11  keys 187
+    G13 DEPTH case 7             12 writes at the stride positions, 11 x 17 keys                          1.253e+11  keys 187
+    G13 DEPTH case 8             12 writes at the stride positions, 11 x 17 keys                          1.253e+11  keys 187
+    G13 POSITION                 150 null tables (independent, 3 shared curves, 8 shared curves)          7.320e+12  keys 0
+    G13 POSITION                 the line tables: the cosine, the cosine in 1/f, the cosine in a 3-curve table 2.440e+11  keys 0
+    G13 POSITION                 plant P13b: the cosine untapered                                         4.880e+10  keys 0
+    G13 POSITION                 plant P13c: row permutations on 20 tables                                1.989e+11  keys 0
+    G13 POSITION                 plant P13d: the per-column null on five 3-curve tables                   2.440e+11  keys 0
+    G8                           8,000 draws: QR, Q, 7 products, traces                                   4.907e+11  keys 0
+    G9                           three recoveries                                                         7.532e+08  keys 3
+    G10                          plants and checks on 100 keys                                            3.290e+10  keys 100
+    G15                          the blind author's program on V6D writes 1, 6, 12                        1.893e+12  keys 8,029
+    G15                          the blind author's position reads on G12's sets                          2.183e+12  keys 15,240
+    G15                          the blind author's compose reads on BEAT and NL-BEAT                     4.961e+11  keys 1,920
+    G17                          rotate writes 1, 6 and 12                                                1.160e+11  keys 0
+    G17                          the instrument's reads at G15's scope on the rotated copy                1.893e+12  keys 8,029
+TOTAL 8.850935e+13   polar factors 479,881
+cap margin 11.49 %   at one more inversion on every key 9.2012e+13
+guard: the total stays under 1.0e14 for P <= 117,145,873 a key (3.28 further inversions, 25.7 % above the limit's P)

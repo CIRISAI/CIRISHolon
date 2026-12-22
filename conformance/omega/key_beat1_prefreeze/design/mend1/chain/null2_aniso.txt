@@ -1,0 +1,14 @@
+aniso 0.99/0.85  seed 631 in  HOLDS  B=  0 read=240 med=-1.101e-04 unit=1.68e-03 rho=0.24 maxz=3.08
+aniso 0.99/0.85  seed 631 rev BREAKS B=240 read=240 med=4.220e-01 unit=5.45e-03 rho=0.50 maxz=95.16
+aniso 0.99/0.85  seed 632 in  HOLDS  B=  0 read=240 med=9.254e-05 unit=1.57e-03 rho=0.07 maxz=2.73
+aniso 0.99/0.85  seed 632 rev BREAKS B=240 read=240 med=4.561e-01 unit=4.94e-03 rho=0.50 maxz=112.11
+aniso 0.99/0.85  seed 633 in  HOLDS  B=  0 read=240 med=-1.124e-04 unit=1.73e-03 rho=0.20 maxz=2.19
+aniso 0.99/0.85  seed 633 rev BREAKS B=240 read=240 med=3.999e-01 unit=4.74e-03 rho=0.50 maxz=122.89
+aniso 0.98/0.90  seed 634 in  HOLDS  B=  0 read=240 med=8.088e-05 unit=2.20e-03 rho=0.27 maxz=3.37
+aniso 0.98/0.90  seed 634 rev BREAKS B=240 read=240 med=3.443e-01 unit=6.33e-03 rho=0.50 maxz=81.88
+aniso 0.99/0.80  seed 635 in  HOLDS  B=  0 read=240 med=-7.429e-05 unit=1.83e-03 rho=0.18 maxz=2.77
+aniso 0.99/0.80  seed 635 rev BREAKS B=240 read=240 med=3.921e-01 unit=6.29e-03 rho=0.50 maxz=85.62
+aniso 0.995/0.90 seed 636 in  HOLDS  B=  0 read=240 med=4.364e-04 unit=9.97e-04 rho=0.17 maxz=3.21
+aniso 0.995/0.90 seed 636 rev BREAKS B=240 read=240 med=4.317e-01 unit=3.76e-03 rho=0.50 maxz=139.75
+aniso 0.99/0.6   seed 637 in  HOLDS  B=  0 read=240 med=-2.958e-04 unit=1.95e-03 rho=0.03 maxz=2.71
+aniso 0.99/0.6   seed 637 rev BREAKS B=240 read=240 med=5.494e-01 unit=9.69e-03 rho=0.50 maxz=62.69

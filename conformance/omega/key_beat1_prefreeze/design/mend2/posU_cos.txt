@@ -1,0 +1,1 @@
+cos15  null=smooth: tables with a list 2/2; lists [[7, 10, 15, 19, 22, 24, 27, 30], [7, 10, 15, 19, 22, 24, 27, 30]]

@@ -1,0 +1,20 @@
+nl 0.5/0.1    seed 801 in  HOLDS  B=  0 read=240 med=6.445e-05 unit=7.36e-04 rho=0.24 maxz=2.96
+nl 0.5/0.1    seed 801 rev BREAKS B=240 read=240 med=4.847e-01 unit=3.68e-03 rho=0.50 maxz=149.71
+nl 0.5/0.3    seed 801 in  HOLDS  B=  0 read=240 med=2.994e-03 unit=1.51e-02 rho=0.21 maxz=3.53
+nl 0.5/0.3    seed 801 rev BREAKS B=240 read=240 med=4.863e-01 unit=2.73e-02 rho=0.50 maxz=21.54
+nl 1.2/0.1    seed 801 in  HOLDS  B=  0 read=240 med=1.212e-03 unit=7.27e-03 rho=0.25 maxz=3.19
+nl 1.2/0.1    seed 801 rev BREAKS B=240 read=240 med=4.891e-01 unit=1.58e-02 rho=0.50 maxz=36.61
+nl 1.2/0.3    seed 801 in  VOID   B=  0 read=  0 med=3.650e-01 unit=6.08e-01 rho=0.00 maxz=nan
+nl 1.2/0.3    seed 801 rev VOID   B=  0 read=  0 med=4.854e-01 unit=6.90e-01 rho=0.03 maxz=nan
+nl 1.2/0.5    seed 801 in  VOID   B=  0 read=  0 med=4.752e-01 unit=7.13e-01 rho=0.00 maxz=nan
+nl 1.2/0.5    seed 801 rev VOID   B=  0 read=  0 med=5.103e-01 unit=6.40e-01 rho=0.00 maxz=nan
+nl 2/0.1      seed 801 in  VOID   B=  0 read=  6 med=2.922e-03 unit=4.29e-02 rho=0.13 maxz=0.26
+nl 2/0.1      seed 801 rev BREAKS B=  5 read=  5 med=4.831e-01 unit=6.88e-02 rho=0.50 maxz=7.97
+nl 2/0.3      seed 801 in  VOID   B=  0 read=  0 med=4.753e-01 unit=7.09e-01 rho=0.00 maxz=nan
+nl 2/0.3      seed 801 rev VOID   B=  0 read=  0 med=5.103e-01 unit=6.37e-01 rho=0.00 maxz=nan
+nl 4/0.3      seed 801 in  VOID   B=  0 read=  0 med=5.914e-01 unit=5.35e-01 rho=0.00 maxz=nan
+nl 4/0.3      seed 801 rev VOID   B=  0 read=  0 med=4.788e-01 unit=5.80e-01 rho=0.00 maxz=nan
+nl 1.2/0.3    seed 802 in  VOID   B=  0 read=  0 med=4.734e-01 unit=5.71e-01 rho=0.02 maxz=nan
+nl 1.2/0.3    seed 802 rev VOID   B=  0 read=  0 med=4.340e-01 unit=5.43e-01 rho=0.00 maxz=nan
+nl 1.2/0.3    seed 803 in  VOID   B=  0 read=  0 med=4.245e-01 unit=6.53e-01 rho=0.00 maxz=nan
+nl 1.2/0.3    seed 803 rev VOID   B=  0 read=  0 med=5.313e-01 unit=5.36e-01 rho=0.00 maxz=nan

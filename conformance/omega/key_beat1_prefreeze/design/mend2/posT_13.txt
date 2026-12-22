@@ -1,0 +1,1 @@
+white  null=phase: tables with a list 0/10; lists [[], [], [], []]

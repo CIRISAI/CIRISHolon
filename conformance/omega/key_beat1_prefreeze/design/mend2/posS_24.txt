@@ -1,0 +1,1 @@
+1/f^2  null=smooth: tables with a list 0/10; lists [[], [], [], []]

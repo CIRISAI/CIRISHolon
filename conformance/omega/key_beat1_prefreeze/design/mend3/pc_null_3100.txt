@@ -1,0 +1,3 @@
+indep1f     null=pc  nsurr=3100: tables with a list 0/50; listed p total 0; first [[], [], [], [], [], []]
+share3      null=pc  nsurr=3100: tables with a list 0/50; listed p total 0; first [[], [], [], [], [], []]
+share8      null=pc  nsurr=3100: tables with a list 0/50; listed p total 0; first [[], [], [], [], [], []]

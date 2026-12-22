@@ -1,0 +1,2 @@
+cos15  null=phase: tables with a list 6/6; lists [[7, 10, 15], [3, 7, 10, 15], [7, 10, 15], [7, 10, 15]]
+cos15  null=rows : tables with a list 6/6; lists [[15], [15], [15], [15]]

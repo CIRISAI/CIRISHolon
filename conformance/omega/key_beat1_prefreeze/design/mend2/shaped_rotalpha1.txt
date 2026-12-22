@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/198441886345/scratchpad/keybeat/mend2/shaped_check.py", line 49, in <module>
+    f=float(case[1:]); lamb=np.full(D,(1-f)/(D-1)); lamb[0]=f
+ValueError: could not convert string to float: 'otalpha1'

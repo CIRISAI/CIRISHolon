@@ -1,0 +1,8 @@
+Checked 2026-12-21 in this container, before any freeze, by the session (not a staked quantity):
+wasm-tools 1.263.0 and 1.264.0 were each installed with `cargo install --locked wasm-tools --version <v> --root <scratch>`
+(crates.io reachable through the proxy). With each on PATH, copies of engine/kernel/build.sh, build_gw.sh and src/ in
+scratch rebuilt:
+  kernel.wasm  sha256 ce5ead1d0b121d3c...  equal to the committed engine/kernel/kernel.wasm (both versions)
+  gw.wasm      sha256 319939cf24901a45...  equal to the committed engine/kernel/gw.wasm (both versions)
+The record names 1.263.0 for kernel.wasm (engine/kernel/SPEC_WGSL.md:13, SPEC_WGSL_AMEND2.md:12, WGSL_RESULTS.md:6) and
+1.264.0 in conformance/unify/hand9_runs/gk0_wasm.txt:2. The stake names 1.263.0.

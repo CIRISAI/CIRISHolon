@@ -70,7 +70,9 @@ const MATH = '(import "Math" "exp" (func $plant_exp (param f64) (result f64)))\n
 const plants = [
   ['m_round_as_trunc', 529, ['M1', 'M3', 'M4'], ['M11', 'M7', 'M6'], [[W, re('(if (result f64) (f64.ge (f64.abs (local.get $fr)) (f64.const 0.5)) (then (f64.add (local.get $t) (f64.copysign (f64.const 1.0) (local.get $x)))) (else (local.get $t))))', '(local.get $t))')],
     [W, sub('(f64.ge (f64.abs (local.get $ox)) (local.get $hlx))', '(f64.ge (f64.abs (local.get $ox)) (local.get $L))')],
-    [W, sub('(f64.ge (f64.abs (local.get $oy)) (local.get $hly))', '(f64.ge (f64.abs (local.get $oy)) (local.get $L))')]]],
+    [W, sub('(f64.ge (f64.abs (local.get $oy)) (local.get $hly))', '(f64.ge (f64.abs (local.get $oy)) (local.get $L))')],
+    [W, sub('(f64x2.ge (f64x2.abs (local.get $vox)) (local.get $hlxv))', '(f64x2.ge (f64x2.abs (local.get $vox)) (local.get $Lv))')],
+    [W, sub('(f64x2.ge (f64x2.abs (local.get $voy)) (local.get $hlyv))', '(f64x2.ge (f64x2.abs (local.get $voy)) (local.get $Lv))')]]],
   ['shake_stop_1e-9', 530, ['M1', 'M3'], ['M11', 'M4', 'M6'], [[W, subAll('(f64.const 0x1.19799812dea11p-40)', '(f64.const 1e-9)', 2)]]],
   ['shake_second_over_mass_a', 531, ['M1', 'M3', 'M4'], ['M11', 'M6', 'M7'], ['rx', 'ry', 'rz'].map((r) =>
     [W, sub(`(f64.div (f64.mul (local.get $g) (local.get $${r})) (local.get $mb))`, `(f64.div (f64.mul (local.get $g) (local.get $${r})) (local.get $ma))`)])

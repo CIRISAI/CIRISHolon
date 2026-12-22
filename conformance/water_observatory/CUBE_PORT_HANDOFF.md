@@ -32,7 +32,11 @@ that lists every file and every item not copied.
 - **On the lead's word:** `engine/ci-gates.sh` and `tools/regen_platform_files.sh` carry S5a; `CAMPAIGNS.md`
   carries the water-cube milestone and campaigns 149 to 152. `GANTT.md` is not touched: it is the publication
   plan toward 18/18, its tables are parsed by `tools/evidence`, and that tool needs a store this machine lacks.
-- **Waits on the lead:** whether parity ships S5a; the two drafts; the texts listed below.
+- **The lead's word, "Get a clear margin first":** SPEC_S5 Amendment 12. The unrolled site loop read slower in
+  scratch and is not kept; the pair test on two lanes is. `m_advance` 0.506 to 0.538 ms against `WaterMd`'s
+  0.557 to 0.586 the same day. Gates 8 of 8 twice, 36 of 36 plants, the joined half 10 of 10, M0 11 of 11.
+  `kernel_s5.wasm` is `a6a863fe…`, 163,809 bytes. `engine/kernel/S5_STEP_BOUND.lean` checks under lean 4.14.0.
+- **Waits on the lead:** whether that margin ships S5a; the two drafts; the texts listed below.
 
 ## Picked back up (2026-12-22): S5a at branch (g)
 

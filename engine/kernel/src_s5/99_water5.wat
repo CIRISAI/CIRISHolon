@@ -638,6 +638,9 @@
   (local $vecok i32) (local $blim i32)
   (local $vdx v128) (local $vdy v128) (local $vdz v128) (local $vr2 v128) (local $vin v128) (local $vinv v128)
   (local $vr v128) (local $ve v128) (local $vk v128) (local $vqq v128) (local $vpx v128) (local $vpy v128) (local $vpz v128)
+  (local $lane i32) (local $vok i32) (local $pm i32)
+  (local $vox v128) (local $voy v128) (local $voz v128) (local $vshx v128) (local $vshy v128) (local $voox v128) (local $vooy v128) (local $vroo v128)
+  (local $ixv v128) (local $iyv v128) (local $izv v128) (local $Lv v128) (local $nearv v128) (local $hlxv v128) (local $hlyv v128) (local $rmol2v v128) (local $signv v128) (local $onev v128)
   (local $near f64) (local $hlx f64) (local $hly f64)
   (local $irc f64) (local $irc2 f64) (local $ch0 f64) (local $ch1 f64) (local $capm i32) (local $lapm i32)
   (local $z f64) (local $mt f64) (local $kw f64) (local $fl f64) (local $ce f64) (local $push f64)
@@ -683,6 +686,13 @@
   (local.set $near (f64.mul (f64.const 1.4999) (local.get $L)))
   (local.set $hlx (f64.mul (f64.const 0.5) (local.get $L)))
   (local.set $hly (f64.mul (f64.const 0.5) (local.get $L)))
+  (local.set $Lv (f64x2.splat (local.get $L)))
+  (local.set $nearv (f64x2.splat (local.get $near)))
+  (local.set $hlxv (f64x2.splat (local.get $hlx)))
+  (local.set $hlyv (f64x2.splat (local.get $hly)))
+  (local.set $rmol2v (f64x2.splat (local.get $rmol2)))
+  (local.set $signv (v128.const i64x2 0x8000000000000000 0x8000000000000000))
+  (local.set $onev (f64x2.splat (f64.const 1.0)))
   ;; read once a pass and held (Amendment 9 item 2), each the same bits as at every use before: 1.0 / RC and
   ;; 1.0 / rc2; the two species' charges; and for each of the four species pairs (sa, sb), bit 2 sa + sb of
   ;; capm (the COULOMB_SF row) and lapm (the LJ_SF row) is $m_applies(row, sa, sb)
@@ -706,37 +716,92 @@
       (local.set $ix (f64.load offset=0 (local.get $ra)))
       (local.set $iy (f64.load offset=8 (local.get $ra)))
       (local.set $iz (f64.load offset=16 (local.get $ra)))
+      (local.set $ixv (f64x2.splat (local.get $ix)))
+      (local.set $iyv (f64x2.splat (local.get $iy)))
+      (local.set $izv (f64x2.splat (local.get $iz)))
+      (local.set $lane (i32.const 0))
       ;; one pass: the pair (i, j)
       (block $jd
         (loop $jl
           (br_if $jd (i32.ge_u (local.get $j) (local.get $n)))
           (block $next
             ;; o = r[3i] - r[3j]; shift = (L round(o_x / L), L round(o_y / L), 0.0); oo = o - shift
-            (local.set $rb (i32.add (global.get $R5) (i32.mul (i32.mul (local.get $j) (i32.const 3)) (i32.const 24))))
-            (local.set $ox (f64.sub (local.get $ix) (f64.load offset=0 (local.get $rb))))
-            (local.set $oy (f64.sub (local.get $iy) (f64.load offset=8 (local.get $rb))))
-            (local.set $oz (f64.sub (local.get $iz) (f64.load offset=16 (local.get $rb))))
-            (local.set $shx
-              (f64.mul (local.get $L)
-                (if (result f64) (f64.lt (f64.abs (local.get $ox)) (local.get $near))
+            ;; THE PAIR TEST ON TWO LANES (SPEC_S5 Amendment 12 item 1): at an even place in the row the test of j and
+            ;; of j + 1 is formed at once, lane 0 for j and lane 1 for j + 1, each lane the scalar text of the else
+            ;; arm operation for operation; a lane's molecule is then taken or left by its own bit of $pm. When either
+            ;; oxygen separation is not under 1.4999 L the two take the scalar text, $m_round and all.
+            (if (i32.eqz (local.get $lane))
+              (then
+                (local.set $rb (i32.add (global.get $R5) (i32.mul (i32.mul (local.get $j) (i32.const 3)) (i32.const 24))))
+                (local.set $ra (i32.add (local.get $rb) (select (i32.const 72) (i32.const 0) (i32.lt_u (i32.add (local.get $j) (i32.const 1)) (local.get $n)))))
+                (local.set $vox (f64x2.sub (local.get $ixv) (f64x2.replace_lane 1 (f64x2.splat (f64.load offset=0 (local.get $rb))) (f64.load offset=0 (local.get $ra)))))
+                (local.set $voy (f64x2.sub (local.get $iyv) (f64x2.replace_lane 1 (f64x2.splat (f64.load offset=8 (local.get $rb))) (f64.load offset=8 (local.get $ra)))))
+                (local.set $voz (f64x2.sub (local.get $izv) (f64x2.replace_lane 1 (f64x2.splat (f64.load offset=16 (local.get $rb))) (f64.load offset=16 (local.get $ra)))))
+                (local.set $vok
+                  (i64x2.all_true
+                    (v128.and (f64x2.lt (f64x2.abs (local.get $vox)) (local.get $nearv)) (f64x2.lt (f64x2.abs (local.get $voy)) (local.get $nearv)))))
+                ;; round(o / L) a lane: o's sign, and 1.0 when |o| >= L / 2 (copysign(1.0, o) or copysign(0.0, o))
+                (local.set $vshx
+                  (f64x2.mul (local.get $Lv)
+                    (v128.or (v128.and (local.get $vox) (local.get $signv))
+                      (v128.and (f64x2.ge (f64x2.abs (local.get $vox)) (local.get $hlxv)) (local.get $onev)))))
+                (local.set $vshy
+                  (f64x2.mul (local.get $Lv)
+                    (v128.or (v128.and (local.get $voy) (local.get $signv))
+                      (v128.and (f64x2.ge (f64x2.abs (local.get $voy)) (local.get $hlyv)) (local.get $onev)))))
+                (local.set $voox (f64x2.sub (local.get $vox) (local.get $vshx)))
+                (local.set $vooy (f64x2.sub (local.get $voy) (local.get $vshy)))
+                (local.set $vroo
+                  (f64x2.add
+                    (f64x2.add (f64x2.mul (local.get $voox) (local.get $voox)) (f64x2.mul (local.get $vooy) (local.get $vooy)))
+                    (f64x2.mul (local.get $voz) (local.get $voz))))
+                (local.set $pm (i64x2.bitmask (v128.not (f64x2.ge (local.get $vroo) (local.get $rmol2v)))))))
+            (if (local.get $vok)
+              (then
+                ;; the lane's bit clear is roo >= R_MOL R_MOL: the next pair
+                (br_if $next (i32.eqz (i32.and (i32.shr_u (local.get $pm) (local.get $lane)) (i32.const 1))))
+                (local.set $rb (i32.add (global.get $R5) (i32.mul (i32.mul (local.get $j) (i32.const 3)) (i32.const 24))))
+                (if (local.get $lane)
                   (then
-                    (select (f64.copysign (f64.const 1.0) (local.get $ox)) (f64.copysign (f64.const 0.0) (local.get $ox))
-                      (f64.ge (f64.abs (local.get $ox)) (local.get $hlx))))
-                  (else (call $m_round (f64.div (local.get $ox) (local.get $L)))))))
-            (local.set $shy
-              (f64.mul (local.get $L)
-                (if (result f64) (f64.lt (f64.abs (local.get $oy)) (local.get $near))
-                  (then
-                    (select (f64.copysign (f64.const 1.0) (local.get $oy)) (f64.copysign (f64.const 0.0) (local.get $oy))
-                      (f64.ge (f64.abs (local.get $oy)) (local.get $hly))))
-                  (else (call $m_round (f64.div (local.get $oy) (local.get $L)))))))
-            (local.set $oox (f64.sub (local.get $ox) (local.get $shx)))
-            (local.set $ooy (f64.sub (local.get $oy) (local.get $shy)))
-            (local.set $roo
-              (f64.add
-                (f64.add (f64.mul (local.get $oox) (local.get $oox)) (f64.mul (local.get $ooy) (local.get $ooy)))
-                (f64.mul (local.get $oz) (local.get $oz))))
-            (br_if $next (f64.ge (local.get $roo) (local.get $rmol2)))
+                    (local.set $shx (f64x2.extract_lane 1 (local.get $vshx)))
+                    (local.set $shy (f64x2.extract_lane 1 (local.get $vshy)))
+                    (local.set $oox (f64x2.extract_lane 1 (local.get $voox)))
+                    (local.set $ooy (f64x2.extract_lane 1 (local.get $vooy)))
+                    (local.set $oz (f64x2.extract_lane 1 (local.get $voz)))
+                    (local.set $roo (f64x2.extract_lane 1 (local.get $vroo))))
+                  (else
+                    (local.set $shx (f64x2.extract_lane 0 (local.get $vshx)))
+                    (local.set $shy (f64x2.extract_lane 0 (local.get $vshy)))
+                    (local.set $oox (f64x2.extract_lane 0 (local.get $voox)))
+                    (local.set $ooy (f64x2.extract_lane 0 (local.get $vooy)))
+                    (local.set $oz (f64x2.extract_lane 0 (local.get $voz)))
+                    (local.set $roo (f64x2.extract_lane 0 (local.get $vroo))))))
+              (else
+                (local.set $rb (i32.add (global.get $R5) (i32.mul (i32.mul (local.get $j) (i32.const 3)) (i32.const 24))))
+                (local.set $ox (f64.sub (local.get $ix) (f64.load offset=0 (local.get $rb))))
+                (local.set $oy (f64.sub (local.get $iy) (f64.load offset=8 (local.get $rb))))
+                (local.set $oz (f64.sub (local.get $iz) (f64.load offset=16 (local.get $rb))))
+                (local.set $shx
+                  (f64.mul (local.get $L)
+                    (if (result f64) (f64.lt (f64.abs (local.get $ox)) (local.get $near))
+                      (then
+                        (select (f64.copysign (f64.const 1.0) (local.get $ox)) (f64.copysign (f64.const 0.0) (local.get $ox))
+                          (f64.ge (f64.abs (local.get $ox)) (local.get $hlx))))
+                      (else (call $m_round (f64.div (local.get $ox) (local.get $L)))))))
+                (local.set $shy
+                  (f64.mul (local.get $L)
+                    (if (result f64) (f64.lt (f64.abs (local.get $oy)) (local.get $near))
+                      (then
+                        (select (f64.copysign (f64.const 1.0) (local.get $oy)) (f64.copysign (f64.const 0.0) (local.get $oy))
+                          (f64.ge (f64.abs (local.get $oy)) (local.get $hly))))
+                      (else (call $m_round (f64.div (local.get $oy) (local.get $L)))))))
+                (local.set $oox (f64.sub (local.get $ox) (local.get $shx)))
+                (local.set $ooy (f64.sub (local.get $oy) (local.get $shy)))
+                (local.set $roo
+                  (f64.add
+                    (f64.add (f64.mul (local.get $oox) (local.get $oox)) (f64.mul (local.get $ooy) (local.get $ooy)))
+                    (f64.mul (local.get $oz) (local.get $oz))))
+                (br_if $next (f64.ge (local.get $roo) (local.get $rmol2)))))
             ;; the kind, framed only: 0 unframed, 2 Out, 3 In, 4 Live; Skip leaves the pair here
             (local.set $kind (i32.const 0))
             (if (local.get $framed)
@@ -1025,6 +1090,7 @@
             (local.set $deg (i32.add (global.get $DEG5) (i32.shl (local.get $j) (i32.const 2))))
             (i32.store (local.get $deg) (i32.add (i32.load (local.get $deg)) (i32.const 1))))
           (local.set $j (i32.add (local.get $j) (i32.const 1)))
+          (local.set $lane (i32.xor (local.get $lane) (i32.const 1)))
           (br $jl)))
       (local.set $i (i32.add (local.get $i) (i32.const 1)))
       (br $il)))

@@ -908,3 +908,200 @@ committed module's `0x2c4cc8147ff03dd5`, timed alternately with the committed mo
    units, not time. The measurement above is where it fails: the five-unit schedule is the optimum of the
    model and is slower than the six-unit one, because a pair holds 4.07 site pairs in of nine and the loop's
    branch skips the rest. The file proves nothing about floating point; bit-equality is the pins'.
+
+## Amendment 13, S5b before its first build: what §10 leaves unsettled (2026-12-22)
+
+**The word.** Asked "Shall I … build and read S5b (stake 15.5)?", the research lead answered: "Proceed".
+
+Written before any S5b code exists; nothing of S5b has run. What was already seen, all from the record: the
+stake's scratch numbers (`SCAFFOLD.md` §15.5); `pins5.json`'s report (the walls press at 0 passes of `rows5`,
+`framed5` and `fence5`; `framed5`'s ledger holds 76 rows after 16 frames); `data/water_slab.txt`, read for its
+lowest molecules (item 9); S5a's source, referee, gates and plants, read end to end. One estimate was made by
+hand, with no run (item 7). The items settle where §10 contradicts a pin, itself or the stake, in the order the
+build meets them. Row 2 of item 2, the temperature of item 3, items 6 and 8, `types5b` of item 9, the mode 2
+run of item 10 and the last three plants of item 11 add to §10; they are the session's and are shown to the
+research lead. The stake's gates, bars and branches stand.
+
+1. **MOLTYPE5 is a region of its own.** §10 item 1 puts it at CONST5 `+704`. `pins5.json`'s `table_fnv` is the
+   FNV of all 4,096 bytes of CONST5 and gate M2 reads it, so rows written there change an S5a pin, which §10's
+   title and the stake forbid. MOLTYPE5 is at `0x1E8F900`, 4 rows of 168 bytes, end `0x1E8FBA0`, inside page 488
+   (free before this: `0x1E8F890` to `0x1E90000`). §10's row of 160 bytes does not hold its six constraints
+   (`72 + 16·6 = 168`). The row: `nsites` i32 @0, `ncons` i32 @4, `flags` i32 @8, four zero bytes @12,
+   `species[4]` i32 @16, `mass[4]` f64 @32, `mass_total` f64 @64, constraint `c` (0 to 5) at `72 + 16c`: `a` i32,
+   `b` i32, `d` f64. Its bytes are a data segment in a second generated fragment, `src_s5/9b_table5b.wat`,
+   written by `examples/pin5b.rs`; `9a_table5.wat`, CONST5 and `pins5.json` are byte-unchanged. Like CONST5's
+   rows it is a table: `m_boot` and the inits do not clear it, and a gate rewrites it before an init to read a
+   row. MTYPE5 (`0x1E8F400`, 576 bytes, §10) is cleared with the regions, so a scene started by `m_init` is all
+   type 0. The two bases are the globals `$MTYPE5` and `$MOLTYPE5`, after `$SCR5` in `00_memory.wat`.
+2. **The rows.** Row 0, water (§10): `nsites` 3, `ncons` 3, `flags` DECLARED, species `0, 1, 1`, masses
+   `15.9994, 1.008, 1.008`, `mass_total = ((0.0 + 15.9994) + 1.008) + 1.008`, constraints `(0, 1, OH)`,
+   `(0, 2, OH)`, `(1, 2, hh)` with `hh = (2.0·OH)·sinh` formed by the generator from CONST5's `sinh`, so `d·d`
+   has the bits of S5a's `hh·hh`. Row 1, the diatomic (§10): `nsites` 2, `ncons` 1, species `0, 1`, masses
+   `20.0, 4.0`, `mass_total` 24.0, constraint `(0, 1, 1.2)`. Row 2, added: `nsites` 3, `ncons` 3, species
+   `0, 1, 1`, masses `14.0, 2.0, 3.0`, `mass_total` 19.0, constraints in the order `(0, 2, 1.1)`, `(1, 2, 1.6)`,
+   `(0, 1, 1.0)`. Water's two hydrogens and its two O-H bonds are equal and the diatomic has no third site, so
+   without row 2 the reads of `mass[2]`, of constraints 1 and 2 and of every `a` and `b` have no distinguishing
+   run, and M13 requires one of every read. Rows 1 and 2 are used only by scene 5 and are table rows with no
+   banked record. Row 3 is zero. `flags` and `species` are carried and not read: a site's species stays 0 for
+   site 0 and 1 otherwise (§3), and the three rows agree with that.
+3. **What reads a row.** A molecule's row is `MOLTYPE5 + 168·MTYPE5[m]`. Four accessors, one text each, are the
+   only reads of `nsites`, `ncons`, `mass[k]` and a constraint's `(a, b, d)`. §10's list, completed so that a
+   type is one law everywhere: `$m_shake` (its `ncons` constraints in the row's order, `d·d`, the two masses);
+   the kick (`ACCEL / mass[k]`, `k < nsites`); `$m_forces` (site `a < nsites_i` against `b < nsites_j`; the
+   wall's centre of mass and its share, with `mass[k]` and `mass_total`); `$m_ekin`, `$m_ekmean`, the momentum
+   and `bsum`; the refresh (`ins` over `nsites` sites, the refusal `0 < ins_c < Σ nsites`, COARSEN's `P` and
+   `mt_c`, REFINE); the close's `across5` test; `$m_kick_elem`; the marks (`nsites` site marks a fine molecule,
+   the composite's masses); `$m_set_rigid` and `$m_rigid` (for `nsites < 3` the inertia tensor is singular:
+   `m_rigid` writes `om = +0.0` and solves nothing); `m_alloc`'s `work = Σ nsites` over the members and mode 2's
+   `ins[m] = nsites·afine[m]`, which are §10's `3·g` and `3·afine[m]` on water. A site slot at or above `nsites`
+   is never written: it stays `+0.0` in R5, V5 and F5, and the state digest runs over it. `m_swap_top` is the
+   record's and reads no row.
+   **The temperature.** `m_temp` held water's six degrees of freedom a molecule as a constant. It is
+   `(2.0·ekin) / ((K_B·6.0)·(f64(dof)/6.0))`, `dof` the i32 sum over the molecules of `3·nsites − ncons`. With
+   six a molecule `f64(6n)/6.0` is `f64(n)` exactly and the bits are S5a's.
+   **The lanes.** `$m_travel2` is unchanged and reads no row. Two consecutive molecules travel by it when both
+   are type 0 and row 0 is bit-equal to water's constants (`nsites` 3, `ncons` 3, the three masses, the three
+   constraints with `OH`, `OH`, `(2.0·OH)·sinh`), tested once a step; every other molecule travels by the
+   scalar text with its row's SHAKE. In `$m_forces` the two lanes of `j`'s hydrogens are taken only when
+   `nsites_j` is 3. A lane is the scalar text operation for operation (Amendments 9, 11 and 12), so the choice
+   moves no bit.
+4. **The reach, and the refusals of a type.** §10's "`m_init` refuses a type whose site-0 extent is not the
+   maximum over its sites" refuses water as written: its H-H constraint, 1.5139, exceeds its O-H, 0.9572. What
+   the pair test needs is that no site is farther from site 0 than `ext`. A type is refused when `nsites` is
+   not 1, 2 or 3 (a molecule owns three site slots), when `ncons` is above 6, or when a site `k` from 1 to
+   `nsites − 1` is in none of its `ncons` constraints together with site 0. Only the types present in the scene
+   are tested. `ext5`, f64 at header 888 (reserved and zero in S5a; no gate or pin reads it), is set at init to
+   the largest `d` among the constraints holding site 0, over the types present; `R_MOL = RC + (2.0·ext5)`,
+   which on water is `RC + (2.0·OH)` with the same bits. Both inits test the types and set `ext5`.
+5. **`m_init_b(scene i32, fnv i64) → i32` starts scenes 4 and 5.** `fence5` and M2 pin `m_init(4, 0)` refused,
+   so `m_init` keeps refusing every scene above 3. `m_init_b` refuses every scene but 4 and 5, scene 4 with
+   `fnv` not 0, scene 5 with `fnv` not SCENE1's digest, the tables `m_init` refuses, and a type of item 4. A
+   refusal adds one to `init_refusals5` and changes nothing else. Otherwise it does what `m_init` does, in
+   `m_init`'s order: the clear; the header; the types; the sites; each molecule SHAKEn from its own sites; the
+   forces; the rigid velocities; the bath on from the BATH row; `ekin5`, `kb5`, `elf5`, `l0_5`, `p0`; cell and
+   `grp` −1.
+6. **`m_drain() → i32`** returns `ledger_count` and stores 0 there. A post at 256 rows executes `unreachable`
+   and `framed5` holds 76 rows after 16 frames, so M5b's 128 framed frames need the ledger read and emptied
+   between frames. `Mirror` clears its ledger at the same calls. No S5a script calls it.
+7. **Scene 4.** §10 item 2's two molecules, as scene 2 builds them, both have their centre of mass at
+   `z = 0.0656`, which is not past a ceiling at 0.3. Scene 4: `side` and `floor` as scene 2, `ceil = 0.3`, two
+   molecules of type 0 built as scene 2's about the oxygens `(7.2, 9.0, 0.6)` and `(11.6, 9.0, 0.0)`,
+   `cv = om = 0.0`. The first's centre of mass is at 0.6656, past the ceiling by 0.3656; both oxygens are in
+   cell 13. By hand, not a run: the wall's angular rate is `sqrt(K·ACCEL/M) = sqrt(40.0·100.0/18.0154)`, 14.90
+   rad/ps, a quarter period of 42.2 steps, so the first molecule is past the ceiling by 0.229 Å at step 24,
+   when the element is first coarse, and with the element's mass by 0.182 Å at step 32. The gate reads the push
+   at every coarse step; these two numbers are not gates.
+   **scene4** (M12): `m_boot`; `m_init_b(4, 0)`; `m_set_frame(9.4, 9.0, 0.5, 4.0)` (every site inside);
+   `m_frame(3)` (the element is born at the third close); `m_set_frame(7.2, 18.3, 0.0, 1.0)` (the fence's box
+   that holds no site); 8 × `m_advance(1)`; `m_set_frame(9.4, 9.0, 0.5, 4.0)`; `m_frame(1)`. Pinned after every
+   call that returns: `fence5`'s record, and `epot`, `ekin`, `work`, `bath_on5`; at the end the ledger and the
+   F5 digest.
+   **M12's readings.** (i) At each of the eight coarse steps both molecules are coarse, and `m_e_pot` is above
+   0.0 and bit-equal to `0.5·K_WALL·δ²` formed in §3's order from the kernel's own sites (`wall5`'s reading
+   (i)): the pair is Out at the first of them and skipped at the rest, so the wall is all of `epot5`. (ii) The
+   ledger is `(24, 5, 1, 2)`, `(25, 5, 3, 1)`, `(32, 5, 2, 2)`, `(33, 5, 3, 1)` as `(t, tier, dir, price)`;
+   `q1 < 0`; `|q1 + q2|` is at most `(smv·(8·(((2·2^-52·x_max)/dt) + (2^-52·v_max))))/ACCEL`, M6's bound with
+   one term more: here the element is kicked while coarse, and adding `dv` to a site's velocity rounds by at
+   most `2^-53·|v|`, stated as `2^-52·v_max`, with `v_max` the largest velocity component of a site, read with
+   `smv` and `x_max` at the two brackets of the coarse steps; `m_work` equals the rows' left-to-right sum by
+   bits. (iii) Over the eight coarse steps the change of the total momentum less the wall's impulse
+   `(ACCEL·dt)·Σ push`, the push read by the gate from R5 before each step, is at most `m_mom_bound` on each
+   axis (M4's reading, Amendment 4 item 2). The element is the whole scene, so this is the element's momentum.
+   The bound's two terms are the roundings of the pair sums and of the positions; the kick's own roundings sit
+   under the second (`2^-53·m·|v|` a site and step against `2·2^-52·m·|p|_1/dt`, with `|v|·dt` under `|p|_1` by
+   three orders in this scene). (iv) `bath_on5` reads 1 after `m_init_b` and 0 after every later call, and
+   every ledger row's `dir` is 1, 2 or 3. (v) Counted by hand as M6: `live` 1, `across` 0, `refusals` 0,
+   `transitions` 4, `fine` 32 and `skip` 8 pair passes. (vi) Every pinned value equals `Mirror`'s by bits.
+8. **horizon5** (M5, M5b). The unframed half: `m_boot`; `m_init(1, fnv1)`; `m_set_bath(0, 300.0, 0.5)`;
+   128 × `m_frame(1)`. The framed half, on a fresh instance: `m_boot`; `m_init(1, fnv1)`;
+   `m_set_frame(0.5·side, 0.5·side, cz, 0.25·side)`; 128 × (`m_frame(1)`; `m_drain`). The first 16 frames of
+   each half are `framed5`'s, and the gate reads their state digests against `pins5.json`'s. R5 is read at the
+   start and after every frame. `S` is the molecules with every site inside the frame's box at the start, by
+   §5's test. With `o` a molecule's site 0 and `H` a number of frames:
+   `fu(H) = sqrt(Σ_S |o_F(m, H) − o_U(m, H)|² / f64(|S|))`, the framed run against the unframed, and
+   `uu(H) = sqrt(Σ_S |o_U(m, H) − o_U(m, 0)|² / f64(|S|))`, the unframed run's own displacement; the sums from
+   0.0 over `S` ascending, a term `(dx·dx + dy·dy) + dz·dz`; `ratio(H) = fu(H)/uu(H)`. R5 is not reduced into
+   the box, so the difference of two readings is a displacement. The stake does not say which point of a
+   molecule its scratch readings took; this item takes site 0.
+   M5: `fu(16) <= uu(16)`; `S`, `fu(16)` and `uu(16)` equal the pins by bits. M5b: `ratio` at 32, 64 and 128
+   frames equals the pins by bits; the horizon is the first `H` from 1 to 128 with `ratio(H) >= 1.0`, read at
+   every frame and equal to the referee's, or none; the framed half's `m_work` equals the left-to-right sum of
+   every drained row's quantity by bits; the rows drained at each frame are pinned by count and digest.
+   **Gates before reads.** `horizon5`'s pins are a file of their own, `pins5b_h.json`, written by
+   `pin5b --horizon`. Neither the referee nor the kernel runs `horizon5` until S5a's eight gates and M8, M12,
+   M13 and M9 are green on two runs and the plants of item 11 have run.
+9. **Scene 5** (M13) is SCENE1's rows and header with `floor = −9.0`, started by `m_init_b(5, fnv1)`. Molecule
+   `m` is type 1 when `m mod 5` is 0 or 1, type 2 when it is 4, type 0 otherwise: 58, 28 and 58 molecules, with
+   consecutive pairs of two type-0 molecules (the lanes) and of each other mix (the scalar text). A type of two
+   sites takes the row's first two. Each molecule is SHAKEn from its own sites onto its type's constraints, and
+   its rigid velocity is the row's `cv` and `om` about the centre of mass of its type's masses. Read from
+   `data/water_slab.txt`: with the floor at −9.0 molecule 115 (type 1) is past it by 0.495 Å and molecule 49
+   (type 2) by 0.316 Å as water; no molecule of type 0 is, and the wall's read on water is `wall5`'s.
+   **types5**: the gate writes `rows5`'s table into CONST5 (§9); `m_boot`; `m_init_b(5, fnv1)`;
+   64 × `m_advance(1)`, the bath on as the row says; pinned after every step: `ekin`, `epot`, `etest`, `elf`,
+   `m_temp`, the state digest. Then `m_rigid` of molecules 0, 2 and 4 (15 f64 each), `m_wander`, `m_mom_peak`,
+   `m_mom_bound`, the F5 digest. Then `m_set_frame(0.5·side, 0.5·side, cz, 0.25·side)`, `cz` the mean of the
+   144 site-0 `z` at that call (formed as `framed5`'s), and 6 × `m_frame(1)`, pinned after each as `framed5`;
+   at the end the ledger.
+   **types5b**, on a fresh instance: the gate writes row 0 with `mass[2] = 1.5` and `mass_total` to match;
+   `m_boot`; `m_init(1, fnv1)`; `m_set_bath(0, 300.0, 0.5)`; 8 × `m_advance(1)`; the state digest after every
+   step. Row 0 is then not water's constants and no pair takes the lanes.
+   **The refused rows**, each on a fresh instance under `rows5`'s table with one change to MOLTYPE5: row 1's
+   constraint 0 as `(1, 1, 1.2)`, and row 2's `nsites` as 4: `m_init_b(5, fnv1)` returns 0 and `init_refusals`
+   reads 1; row 1's constraint 0 as `(1, 1, 1.2)` again: `m_init(1, fnv1)` returns 1, no molecule being of
+   type 1.
+   **M13's readings.** (i) Every pinned value of `types5` and `types5b` equals `Mirror`'s by bits. (ii) At the
+   start a molecule of type 1 and a molecule of type 2 are past the floor, their centres of mass formed by the
+   gate with the row's masses. (iii) `ext5` reads 1.2 in scene 5 and `OH` after `m_init(1, fnv1)`. (iv) After
+   the 64 steps and after the frames every constraint of every molecule is within 1e-6 Å of its row's `d`, the
+   record's bond edge (M4), read by the gate from R5. (v) After each `m_frame` the marks are one for each site
+   below `nsites` of each fine molecule, then one a composite (M7's reading with the row's `nsites`). (vi) The
+   refused rows return as stated. (vii) The third slot of every type-1 molecule is `+0.0` in R5, V5 and F5 at
+   the end. (viii) S5a's pins re-run: `gate5.mjs` reads 8 of 8 on S5b's module.
+10. **alloc5** (M8) is §10's, with: `cz` formed as `framed5`'s; the twelve calls in the order kind 0 with `j`
+    from 1 to 6, then kind 1; the digest FNV-1a 64 over the 144 bytes `afine[m]`, read by the gate from MOL5;
+    after each call the digests of CAND5's rows `[0, 48·ncand)` and of ORDER5's `[0, 4·ncand)` pinned as well.
+    Then the mode 2 run, which §10 leaves without a script: `m_alloc(1, 216)`; `m_use_alloc`; `m_frame(1)`;
+    pinned: the return, the `afine` digest, `framed5`, `mode5`, `bath_on5`, the state digest, `live`,
+    `transitions`, `refusals`, `ledger_count`, a digest of the 144 `coarse` bytes, the marks digest and count.
+    The pins hold each call's return and `afine` digest twice: from `Mirror`'s `m_alloc`, and from
+    `holon_draw::alloc::Ring` and `Bits` run by `pin5b.rs` on `Mirror`'s candidates (`distance = dist`, `work`,
+    `read = 1`, in candidate order), the selection carried to the members. M8: the kernel equals both by bits
+    at all twenty-four calls; before the third close the two kinds select the same set at every budget; after
+    it `Bits`' return is at least `Ring`'s at every budget; after the mode 2 frame a molecule is coarse exactly
+    when it was a member of an element at the `m_alloc(1, 216)` call and its `afine` is 0.
+11. **The plants.** A plant turns its first-named gate red and no gate outside its list, among S5a's eight
+    gates (`gate5.mjs`) and M8, M12, M13, M9 (`gate5b.mjs`); in a list M1, M4, M6 and M7 are S5a's. The lists
+    are the stake's, each with the gates its own gate rows turn red (Amendment 3's ruled principle), derived
+    here before any run:
+
+    | plant | where | list |
+    |---|---|---|
+    | the wall force left out of the element's kick sum | the wall's share not added to a coarse molecule's sites | M12; also M1; M13 may (`types5`'s floor presses two molecules outside its frame's box) |
+    | the bath left on under a frame | `m_set_frame`'s `bath_on5 ← 0` removed | M12; also M13 (`types5` sets its frame with the bath on), M1, M6 (`framed5` and `fence5` do the same, and M6 reads their dir-3 rows by bits); M4 may |
+    | a type's mass read from the water row | the mass accessor reads row 0 | M13; also M1 |
+    | `nsites` read as 3 | its accessor | M13; also M1 |
+    | `ncons` read as 3 | its accessor | M13; also M1 |
+    | the constraint `d` read from the first row | the constraint accessor's `d` | M13; also M1 |
+    | `Bits` compared with `<` instead of `>` | `m_alloc`'s order | M8 |
+    | `Ring` passing over a composite that does not fit | `m_alloc`'s spend | M8 |
+    | mode 2 reading the frame's box in place of `afine` (added) | the refresh | M8 |
+    | the refusal of a type left out (added) | both inits | M13 |
+    | the lanes taken whatever row 0 holds (added) | the step's test | M13 |
+
+    The stake's "cell-partition plants of S5a re-run against `framed5`" are `plants5.mjs`'s, run on S5b's
+    source on their own lists. Where an S5b edit moves a text one of them matches, the plant keeps its fault
+    and its list and its text is re-pointed at the same operation; each such plant is listed in the results
+    (Amendment 9 item 4). M5 and M5b are not read on a planted module: `horizon5`'s first sixteen frames are
+    `framed5`'s, which M1 holds by bits.
+12. **Pins and drivers.** `examples/pin5b.rs`, under `--release` only and every script on a fresh `Mirror`,
+    writes `src_s5/9b_table5b.wat` and `kernel/pins5b.json` (its shape in `PINS5B_SHAPE.md`), and with
+    `--horizon` `kernel/pins5b_h.json`. `gate5b.mjs` reads M8, M12, M13 and M9, then with `pins5b_h.json` M5
+    and M5b, and reports M10: M9 is S5a's with `pins5b.json`'s region list (S5a's and MTYPE5, MOLTYPE5), the
+    two new bases by name, the memory `(489 489)`, no import and the same `wasm-tools validate`; M10 reports
+    the module's bytes over S5a's 163,809 by data segment and code, and scene 1's step beside S5a's module
+    timed the same day. `plants5b.mjs` builds each plant of item 11 and runs both gate files on it.
+    `gate5.mjs`, `gate5_m9.sh`, `pins5.json` and `9a_table5.wat` are unchanged and re-run. `pins5.sha256`
+    gains the three new files, and its `kernel_s5.wasm` line changes with S5b's module; the results record
+    both digests. A referee test holds `Mirror`'s `m_alloc` to `Ring` and `Bits` and S5a's pins to `Mirror`
+    with the type column in place (`pin5`'s `pins5.json` byte-unchanged).

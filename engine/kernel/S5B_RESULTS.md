@@ -1,6 +1,6 @@
 # S5b results: the dense-liquid reading, the allocator and the molecule-type column in the kernel
 
-Stake: `engine/SCAFFOLD.md` §15.5; contract `SPEC_S5.md` §10 as Amendments 13 to 17 settle it. The kernel is `engine/kernel/kernel_s5.wasm`, built from `src_s5/` by `build_s5.sh`: 168,912 bytes, sha256 `a7b1e9759a976bc53f062fe637ea6790d7474e3e8ca31614bbbddeed1e2d45ca`, 0 imports. S5a's shipped module, `a6a863fe37e5564879cc01ef6253acd90bf8c9a25b1f4e33e93c01419f2051a9` (163,809 bytes), is kept as `certified/a6a863fe….wasm`. Referee: `holon-kernel-ref` (`src/water5.rs`, `src/water5b.rs`, `examples/pin5b.rs`, `tests/kernel5b_ref.rs`). Pins: `pins5b.json`, `pins5b_h.json` and `src_s5/9b_table5b.wat`, each in `pins5.sha256`; their shape is `PINS5B_SHAPE.md`. Logs: `s5b_runs/`.
+Stake: `engine/SCAFFOLD.md` §15.5; contract `SPEC_S5.md` §10 as Amendments 13 to 17 settle it. The kernel is `engine/kernel/kernel_s5.wasm` as commit `6aabaedf` holds it, built from `src_s5/` by `build_s5.sh`: 168,912 bytes, sha256 `a7b1e9759a976bc53f062fe637ea6790d7474e3e8ca31614bbbddeed1e2d45ca`, 0 imports. The file has since been S5r's module, on which S5b's six gates and twelve plants read the same (`S5R_RESULTS.md`, R2). S5a's shipped module, `a6a863fe37e5564879cc01ef6253acd90bf8c9a25b1f4e33e93c01419f2051a9` (163,809 bytes), is kept as `certified/a6a863fe….wasm`. Referee: `holon-kernel-ref` (`src/water5.rs`, `src/water5b.rs`, `examples/pin5b.rs`, `tests/kernel5b_ref.rs`). Pins: `pins5b.json`, `pins5b_h.json` and `src_s5/9b_table5b.wat`, each in `pins5.sha256`; their shape is `PINS5B_SHAPE.md`. Logs: `s5b_runs/`.
 
 ## The finding
 
@@ -117,7 +117,7 @@ Each is the session's, written into an amendment before its run:
 - Amendment 16: the probe, which gates nothing; and `halt5.mjs`, which reads on any S5 module where the framed half ends, and gates nothing.
 - Amendment 17: the twelfth plant.
 - In the gate: MOLTYPE5's shipped rows against the pins; reading (viii) by running `gate5.mjs` inside `gate5b.mjs`.
-- In the tree: S5a's module kept in `certified/` with its manifest row; the committed `kernel_s5.wasm` is S5b's module (Amendment 13 item 12), and whether S5b ships is the research lead's ruling.
+- In the tree: S5a's module kept in `certified/` with its manifest row; the committed `kernel_s5.wasm` was S5b's module through `6aabaedf` (Amendment 13 item 12) and is S5r's since; whether S5b ships is the research lead's ruling.
 
 ## Limits named
 

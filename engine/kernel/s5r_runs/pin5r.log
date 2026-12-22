@@ -1,0 +1,38 @@
+pin5r: the scripts on Mirror, 18.1 s
+  fence5r(1): m_set_rule 0 then -1 under a frame; refusals [8, 8, 16, 16, 24, 24]; across 1, live 1, transitions 4, fine 48, skip 8; rows 4
+  fence5r(1): |m_work| 5.329e-14 against B 3.298e-11 kJ/mol (b_ret 7.747e-12, cutoff 1.776e-15, rows 2.523e-11); X 18.631 A; In 1 Out 1 returned 1; sum|u_in - u_out| 5.329e-14, largest 5.329e-14; largest u_in 2.416; nearest sites 3.442 A; t <= 8; delta <= 4.551e-14 A
+  fence5r(1): item 6's counts: over its bar 0, image moved 0, delta over 2^-31 0, no record or held 0 (over 0), velocities split 0
+  fence5r(2): m_set_rule 0 then -1 under a frame; refusals [8, 8, 16, 16, 24, 24]; across 1, live 1, transitions 4, fine 48, skip 8; rows 4
+  fence5r(2): |m_work| 5.329e-14 against B 3.298e-11 kJ/mol (b_ret 7.747e-12, cutoff 1.776e-15, rows 2.523e-11); X 18.631 A; In 1 Out 1 returned 1; sum|u_in - u_out| 5.329e-14, largest 5.329e-14; largest u_in 2.416; nearest sites 3.442 A; t <= 8; delta <= 4.551e-14 A
+  fence5r(2): item 6's counts: over its bar 0, image moved 0, delta over 2^-31 0, no record or held 0 (over 0), velocities split 0
+  free5: wander 51.386375; energy -3381.715781 at the start, -3392.289147 after 512 frames (change -10.573365); temperature over frames 17 to 512 294.39 K
+  floor5: wander 48.747131; energy change -14.508427; temperature over frames 17 to 512 295.06 K
+  rescue5(1, 1): 512 frames, no halt; |S| 18; ratio at 16, 32, 64, 128, 256, 512: 0.4499, 0.6528, 0.8443, 0.8835, 0.8564, 1.0160; first at 1.0: frame 391
+  rescue5(1, 1): floor ratio at the same frames: 0.0000, 0.0000, 0.0000, 0.2304, 0.7877, 1.0397; first at 1.0: frame 487
+  rescue5(1, 1): skipped share 0.0517; transitions 818; wander 34.544539; true energy change at 512 frames -2.971034 (least -20.656743, most +5.831419); after the frame opens: true -6.398567, epot + ekin -6.398567
+  rescue5(1, 1): fine T 291.18 K, T of the true kinetic energy 305.89 K, molecules inside 12.3; smallest O-O: coarse-coarse 2.470, coarse-fine 2.430, fine-fine 2.425 A; coarse molecules before the window 88; window rows 24, last rows 2, coarse at the end 0
+  rescue5(1, 1): m_work 3.069545e-12 against the drained rows' sum 3.069545e-12 (equal by bits: true)
+  rescue5(1, 1): |m_work| 3.070e-12 against B 2.308e-6 kJ/mol (b_ret 2.113e-6, cutoff 2.268e-12, rows 1.943e-7); X 25.424 A; In 1277 Out 1277 returned 1277; sum|u_in - u_out| 8.013e-11, largest 2.384e-12; largest u_in 10.854; nearest sites 1.629 A; t <= 4136; delta <= 2.337e-11 A
+  rescue5(1, 1): item 6's counts: over its bar 0, image moved 0, delta over 2^-31 0, no record or held 0 (over 0), velocities split 0
+  rescue5(1, 2): 512 frames, no halt; |S| 20; ratio at 16, 32, 64, 128, 256, 512: 0.4718, 0.7864, 1.0211, 0.9478, 0.7972, 0.9486; first at 1.0: frame 56
+  rescue5(1, 2): floor ratio at the same frames: 0.0000, 0.0000, 0.0000, 0.3651, 0.7527, 0.9628; first at 1.0: frame 416
+  rescue5(1, 2): skipped share 0.0417; transitions 844; wander 33.174772; true energy change at 512 frames +2.188183 (least -19.038312, most +14.251835); after the frame opens: true +3.988982, epot + ekin +3.988982
+  rescue5(1, 2): fine T 291.22 K, T of the true kinetic energy 300.14 K, molecules inside 16.7; smallest O-O: coarse-coarse 2.456, coarse-fine 2.429, fine-fine 2.447 A; coarse molecules before the window 76; window rows 0, last rows 2, coarse at the end 0
+  rescue5(1, 2): m_work 7.275958e-12 against the drained rows' sum 7.275958e-12 (equal by bits: true)
+  rescue5(1, 2): |m_work| 7.276e-12 against B 2.020e-6 kJ/mol (b_ret 1.754e-6, cutoff 1.355e-12, rows 2.658e-7); X 25.638 A; In 763 Out 763 returned 763; sum|u_in - u_out| 7.319e-11, largest 2.760e-12; largest u_in 10.499; nearest sites 1.556 A; t <= 4136; delta <= 2.356e-11 A
+  rescue5(1, 2): item 6's counts: over its bar 0, image moved 0, delta over 2^-31 0, no record or held 0 (over 0), velocities split 0
+  rescue5(2, 1): 512 frames, no halt; |S| 18; ratio at 16, 32, 64, 128, 256, 512: 0.5208, 0.7359, 0.8001, 0.9019, 0.9231, 1.1183; first at 1.0: frame 401
+  rescue5(2, 1): floor ratio at the same frames: 0.0000, 0.0000, 0.0000, 0.2304, 0.7877, 1.0397; first at 1.0: frame 487
+  rescue5(2, 1): skipped share 0.2389; transitions 410; wander 38.348718; true energy change at 512 frames -11.842621 (least -24.039371, most +1.043451); after the frame opens: true -8.654387, epot + ekin -8.654387
+  rescue5(2, 1): fine T 291.20 K, T of the true kinetic energy 296.72 K, molecules inside 14.4; smallest O-O: coarse-coarse 2.532, coarse-fine 2.461, fine-fine 2.407 A; coarse molecules before the window 82; window rows 24, last rows 2, coarse at the end 0
+  rescue5(2, 1): m_work 7.503331e-12 against the drained rows' sum 7.503331e-12 (equal by bits: true)
+  rescue5(2, 1): |m_work| 7.503e-12 against B 4.068e-6 kJ/mol (b_ret 3.712e-6, cutoff 8.935e-12, rows 3.562e-7); X 25.510 A; In 5030 Out 5030 returned 5030; sum|u_in - u_out| 1.667e-10, largest 3.052e-12; largest u_in 7.653; nearest sites 1.577 A; t <= 4136; delta <= 2.344e-11 A
+  rescue5(2, 1): item 6's counts: over its bar 0, image moved 0, delta over 2^-31 0, no record or held 0 (over 0), velocities split 0
+  rescue5(2, 2): 512 frames, no halt; |S| 20; ratio at 16, 32, 64, 128, 256, 512: 0.4550, 0.7802, 1.0125, 1.0181, 0.8477, 0.9840; first at 1.0: frame 63
+  rescue5(2, 2): floor ratio at the same frames: 0.0000, 0.0000, 0.0000, 0.3651, 0.7527, 0.9628; first at 1.0: frame 416
+  rescue5(2, 2): skipped share 0.3867; transitions 653; wander 41.745778; true energy change at 512 frames -7.719756 (least -25.613551, most +4.672663); after the frame opens: true -5.222216, epot + ekin -5.222216
+  rescue5(2, 2): fine T 278.90 K, T of the true kinetic energy 297.42 K, molecules inside 16.9; smallest O-O: coarse-coarse 2.498, coarse-fine 2.455, fine-fine 2.438 A; coarse molecules before the window 91; window rows 62, last rows 2, coarse at the end 0
+  rescue5(2, 2): m_work 1.318767e-11 against the drained rows' sum 1.318767e-11 (equal by bits: true)
+  rescue5(2, 2): |m_work| 1.319e-11 against B 6.270e-6 kJ/mol (b_ret 5.726e-6, cutoff 1.381e-11, rows 5.441e-7); X 25.281 A; In 7772 Out 7772 returned 7772; sum|u_in - u_out| 2.110e-10, largest 2.224e-12; largest u_in 10.499; nearest sites 1.586 A; t <= 4136; delta <= 2.323e-11 A
+  rescue5(2, 2): item 6's counts: over its bar 0, image moved 0, delta over 2^-31 0, no record or held 0 (over 0), velocities split 0
+wrote kernel/pins5r.json (580991 bytes)

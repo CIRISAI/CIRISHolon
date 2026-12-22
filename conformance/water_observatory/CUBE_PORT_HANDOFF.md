@@ -69,9 +69,26 @@ that lists every file and every item not copied.
   selector `m_set_rule` (0 S5a's law; 1 an element is an object; 2 the coarse set is one object), the
   hand-over between the drift and the force pass, coarse sites moved without SHAKE. Gates R0 to R5 with R9 and
   R10, eleven plants, branches (a) to (f). Root-document texts written under that word: §15.6, the S5r row of
-  §15.2's table, and `CAMPAIGNS.md`'s three S5r sentences.
-- **Waits on the lead:** the ruling on S5b's branch and on whether S5b ships; whether S5r ships once read; the
-  two drafts; the texts listed below.
+  §15.2's table, `CAMPAIGNS.md`'s S5r sentences, and SPEC_S5 Amendments 18, 19 and 20.
+- **S5r built and read: branch (f)** (`engine/kernel/S5R_RESULTS.md`, logs in `engine/kernel/s5r_runs/`).
+  `kernel_s5.wasm` is `b1769a4f…`, 170,118 bytes, 1,206 over S5b's; S5b's `a7b1e975…` is the file at
+  `6aabaedf`. `gate5r.mjs` 6 of 6 on two runs with `gate5b.mjs` 6 of 6 and `gate5.mjs` 8 of 8 inside; the
+  kernel equals the referee by bits after 3,350 calls; 12 of 12 S5r plants, 36 of 36 S5a plants, 12 of 12 S5b
+  plants, the joined half 10 of 10; R0 4 of 4, M0 11 of 11 and 6 of 6. Amendment 19 (the plants' lists) was
+  committed alone before the first kernel gate run; that run was red on R9 by the gate file's own check, and
+  Amendment 20 was committed alone before the rerun.
+- **S5r's read.** All four framed runs (each form at two positions) return from 512 frames, where S5a's law
+  halts in frames 59 and 56. With everything refined `|m_work|` is 3.070e-12 to 1.319e-11 kJ/mol against the
+  derived bound 2.020e-6 to 6.270e-6; every pair that left returned (763 to 7,772 pairs). The true energy
+  changes by −2.971 and +2.188 kJ/mol (rule 1) and −11.843 and −7.720 (rule 2) against the unframed run's
+  −10.573. The ratio reads 0.45 to 0.52 at 16 frames and first reaches 1.0 in frames 56 to 401; the floor of two
+  unframed runs `1e-10` Å apart reaches it in frames 416 and 487. The fine molecules read 278.90 to 291.22 K
+  against 294.39 K. Rule 2 skips 23.9 % and 38.7 % of pair passes, rule 1 5.2 % and 4.2 %.
+- **S5r's step.** Unframed, this module's median batch is 0.984 to 0.985 of S5a's shipped module's; its least
+  batch is 1.09 to 1.15 times ahead of `WaterMd`'s in 8 of 8 rounds (475 to 504 µs a step against 546 to 557).
+  A framed step under rule 2 is 0.87 to 0.89 of the unframed step.
+- **Waits on the lead:** the ruling on S5b's branch and on whether S5b ships; whether S5r ships; the two
+  drafts; the texts listed below.
 
 ## Picked back up (2026-12-22): S5a at branch (g)
 

@@ -1,5 +1,5 @@
 wrote kernel/src_s5/9b_table5b.wat (2172 bytes; unchanged): MOLTYPE5 FNV 0xcffd79a0571eae74
-the scripts: 0.2 s
+the scripts: 0.1 s
 wrote kernel/pins5b.json (31378 bytes)
   scene4   SHAKE max 44 sweeps, 0 at 200; round ties 0; ledger peak 4; list misses 0; walls pushed at 41 of 41 passes
   types5   SHAKE max 53 sweeps, 0 at 200; round ties 0; ledger peak 6; list misses 0; walls pushed at 79 of 113 passes

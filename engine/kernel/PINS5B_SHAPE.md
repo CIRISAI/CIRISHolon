@@ -4,11 +4,13 @@ Two files, each one JSON object written by hand (no serde), in `PINS5_SHAPE.md`'
 `"0x"` + 16 lowercase hex digits of its IEEE bits; every FNV or i64 digest is the same form over its u64; integers are
 JSON numbers; `H` below means such a string; `hex` is lowercase hex with no separators. Arrays keep the order given.
 `pin5b` runs under `--release` only and every script on a fresh `Mirror` (`holon_kernel_ref::water5`, scripts in
-`water5b`). The contract is SPEC_S5 §10 as Amendment 13 settles it.
+`water5b`). The contract is SPEC_S5 §10 as Amendments 13, 14 and 15 settle it.
 
 `pin5b` with no argument writes `src_s5/9b_table5b.wat` (MOLTYPE5's default rows) and `pins5b.json`.
 `pin5b --horizon` writes `pins5b_h.json` and nothing else; Amendment 13 item 8 puts that run after S5a's eight gates
 and M8, M12, M13 and M9 are green on two runs and the plants of item 11 have run.
+`pin5b --probe` writes nothing: it prints the framed half of `horizon5` frame by frame (Amendment 14 item 4,
+Amendment 16 item 2; reported, gating nothing).
 
 ## pins5b.json
 
@@ -125,21 +127,36 @@ after the steps and after the frames), `slots_zero`, `trans_steps`.
 ## pins5b_h.json (gates M5 and M5b)
 
 ```
-{ "profile": "release", "frames": 128, "cz": H, "S": [ int … ],
-  "fu": [ H x 128 ], "uu": [ H x 128 ], "ratio": [ H x 128 ], "horizon": int,
-  "states_u": [ H x 128 ], "states_f": [ H x 128 ],
-  "drained": [ {"rows": int, "fnv": H} x 128 ], "work": H, "work_sum": H }
+{ "profile": "release", "frames": F, "cz": H, "S": [ int … ],
+  "fu": [ H x F ], "uu": [ H x F ], "ratio": [ H x F ], "horizon": int, "halt": int,
+  "states_u": [ H x F ], "states_f": [ H x F ],
+  "drained": [ {"rows": int, "fnv": H} x F ], "work": H, "work_sum": H }
 ```
 
-`horizon5` (Amendment 13 item 8). The unframed half: `m_boot`; `m_init(1, fnv1)`; `m_set_bath(0, 300.0, 0.5)`;
-128 × `m_frame(1)`. The framed half, on a fresh instance: `m_boot`; `m_init(1, fnv1)`;
-`m_set_frame(0.5·side, 0.5·side, cz, 0.25·side)`; 128 × (`m_frame(1)`; `m_drain`). `S` is the molecules with every
-site inside the frame's box at the framed half's start by SPEC_S5 §5's test, ascending. For `H = 1..128` (index
-`H − 1`), with `o` a molecule's site 0, `F` the framed half and `U` the unframed half:
-`fu(H) = sqrt(Σ_S |o_F(H) − o_U(H)|² / f64(|S|))` and `uu(H) = sqrt(Σ_S |o_U(H) − o_U(0)|² / f64(|S|))`, each sum
-from `0.0` over `S` ascending with the term `(dx·dx + dy·dy) + dz·dz`; `ratio(H) = fu(H) / uu(H)`. `horizon` is the
-first `H` with `ratio(H) >= 1.0`, or `-1` when no frame of the 128 reaches it. `states_u`, `states_f` are
-`m_state_digest` after every frame of each half; the first 16 of each are `framed5`'s, and the gate reads them
-against `pins5.json`'s. `drained[k]` is the ledger rows read before the `m_drain` of frame `k + 1`: their count and
-FNV-1a 64 over their bytes. `work` is the framed half's `m_work` at the end; `work_sum` is the left-to-right sum
-from `0.0` of every drained row's quantity; the gate reads the two equal by bits.
+`horizon5` (Amendment 13 item 8, as Amendments 14 and 15 end it). The unframed half: `m_boot`; `m_init(1, fnv1)`;
+`m_set_bath(0, 300.0, 0.5)`. The framed half, on a fresh instance: `m_boot`; `m_init(1, fnv1)`;
+`m_set_frame(0.5·side, 0.5·side, cz, 0.25·side)`. The two advance together: one `m_frame(1)` each, then the framed
+half's `m_drain`. `S` is the molecules with every site inside the frame's box at the framed half's start by
+SPEC_S5 §5's test, ascending. For a frame `H` (index `H − 1`), with `o` a molecule's site 0, `F` the framed half
+and `U` the unframed half: `fu(H) = sqrt(Σ_S |o_F(H) − o_U(H)|² / f64(|S|))` and
+`uu(H) = sqrt(Σ_S |o_U(H) − o_U(0)|² / f64(|S|))`, each sum from `0.0` over `S` ascending with the term
+`(dx·dx + dy·dy) + dz·dz`; `ratio(H) = fu(H) / uu(H)`.
+
+Where the script ends, the first that comes:
+
+- a crossing: `horizon` is the first `H` with `ratio(H) >= 1.0`, and `frames = max(16, horizon)`;
+- a halt: the framed half's `m_frame` of frame `halt` holds a cell conversion outside `i32.trunc_f64_s`'s domain
+  (a NaN, `x <= −2147483649.0` or `x >= 2147483648.0`; the kernel traps there). That frame is read from neither
+  half and `frames = halt − 1`. A halt in frames 1 to 16 writes no file;
+- 128 frames.
+
+`horizon` is `-1` with no crossing in the frames read and `halt` is `-1` with no halt. Every array has `frames`
+entries. `states_u`, `states_f` are `m_state_digest` after every frame of each half; the first 16 of each are
+`framed5`'s, and the gate reads them against `pins5.json`'s. `drained[k]` is the ledger rows read before the
+`m_drain` of frame `k + 1`: their count and FNV-1a 64 over their bytes. `work` is the framed half's `m_work` after
+the drain of the last frame read; `work_sum` is the left-to-right sum from `0.0` of every drained row's quantity;
+the gate reads the two equal by bits. The referee asserts every `fu`, `uu` and `ratio` it writes finite.
+
+The gate runs the same two halves on two fresh instances and ends by the same rule, a trap of the framed half's
+`m_frame` being its halt. It also prints, gating nothing, the framed half's `m_temp` after frame 16 and after the
+last frame read, its largest over the frames read and its largest rise in one frame.

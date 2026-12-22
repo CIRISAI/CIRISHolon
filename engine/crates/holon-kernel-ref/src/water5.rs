@@ -1072,6 +1072,38 @@ pub struct Mirror {
     inlist: Vec<bool>,
     listed_at: Vec<[f64; 3]>,
     report: Report,
+    /// The referee's own (no kernel byte): whether a cell conversion outside its domain is a flag and not an
+    /// assertion (`horizon5`'s framed half, Amendment 15 item 2), and the flag.
+    halt_allowed: bool,
+    halted: bool,
+    /// The referee's own, for `horizon5`'s probe (Amendment 16 item 2; no pin and no gate reads it).
+    in_stats: InStats,
+}
+
+/// Over the `In` pairs of the force passes since it was last taken (Amendment 16 item 2): their number, the
+/// smallest oxygen-oxygen distance, the smallest site-site distance and the largest pair energy.
+#[derive(Clone, Copy, Debug)]
+pub struct InStats {
+    pub pairs: u64,
+    pub min_oo: f64,
+    pub min_site: f64,
+    pub max_u: f64,
+}
+
+impl InStats {
+    fn none() -> InStats {
+        InStats { pairs: 0, min_oo: f64::INFINITY, min_site: f64::INFINITY, max_u: f64::NEG_INFINITY }
+    }
+}
+
+/// The kernel's `i32.trunc_f64_s` on a cell's argument (SPEC section 5 item 1): it traps on a NaN,
+/// `x <= -2147483649.0` and `x >= 2147483648.0` (Amendment 15 item 2). `None` is the trap.
+fn cell_trunc(x: f64) -> Option<i32> {
+    if x.is_nan() || x <= -2147483649.0 || x >= 2147483648.0 {
+        None
+    } else {
+        Some(x as i32)
+    }
 }
 
 impl Mirror {
@@ -1136,6 +1168,9 @@ impl Mirror {
             mtype: vec![0; N_MAX],
             cand: vec![0u8; N_MAX * CAND_ROW],
             order: vec![0u8; N_MAX * 4],
+            halt_allowed: false,
+            halted: false,
+            in_stats: InStats::none(),
             inlist: vec![false; N_MAX * N_MAX],
             listed_at: vec![[0.0; 3]; N_MAX],
             report: Report::default(),
@@ -1701,6 +1736,36 @@ impl Mirror {
         }
     }
 
+    /// A cell's `i32.trunc_f64_s`. Outside the conversion's domain the kernel traps: the referee asserts that no
+    /// script reaches it, but where a script has allowed a halt it sets the flag and the script reads nothing
+    /// more of this instance (Amendment 15 items 2 and 3).
+    fn cell_index(&mut self, x: f64) -> i32 {
+        match cell_trunc(x) {
+            Some(i) => i,
+            None => {
+                assert!(self.halt_allowed, "a cell conversion outside i32.trunc_f64_s's domain (the kernel traps): {x:e}");
+                self.halted = true;
+                0
+            }
+        }
+    }
+
+    /// `horizon5`'s framed half: a cell conversion outside its domain halts the instance, flagged, where every
+    /// other script asserts.
+    pub fn allow_halt(&mut self) {
+        self.halt_allowed = true;
+    }
+
+    /// Whether a cell conversion has left its domain: the kernel has trapped in the call that held it.
+    pub fn halted(&self) -> bool {
+        self.halted
+    }
+
+    /// The `In` pairs' reading since the last call, for the probe; the count starts again.
+    pub fn take_in_stats(&mut self) -> InStats {
+        std::mem::replace(&mut self.in_stats, InStats::none())
+    }
+
     /// `$m_close` (one per frame, after `FSUB5` steps).
     fn close(&mut self) {
         self.closes5 += 1;
@@ -1711,9 +1776,9 @@ impl Mirror {
             let o = self.r5[3 * m];
             let ux = o[0] - (l * (o[0] / l).floor());
             let uy = o[1] - (l * (o[1] / l).floor());
-            let ix = ((ux / e).trunc() as i32).clamp(0, 2);
-            let iy = ((uy / e).trunc() as i32).clamp(0, 2);
-            let iz = (((o[2] - self.floor5) / e).floor() as i32).clamp(0, 3);
+            let ix = self.cell_index(ux / e).clamp(0, 2);
+            let iy = self.cell_index(uy / e).clamp(0, 2);
+            let iz = self.cell_index(((o[2] - self.floor5) / e).floor()).clamp(0, 3);
             let c = (iz * 3 + iy) * 3 + ix;
             let mo = &mut self.mol[m];
             mo.dwell = if c == mo.cell { (mo.dwell + 1).min(255) } else { 1 };
@@ -1872,12 +1937,16 @@ impl Mirror {
                 let mut u = 0.0f64;
                 let mut fi = [[0.0f64; 3]; 3];
                 let mut fj = [[0.0f64; 3]; 3];
+                let mut near2 = f64::INFINITY; // the probe's: the pair's smallest site-site distance, squared
                 for a in 0..ns_i {
                     for b in 0..ns_j {
                         let ra = self.r5[3 * i + a];
                         let rb = self.r5[3 * j + b];
                         let d = [(ra[0] - rb[0]) - shift[0], (ra[1] - rb[1]) - shift[1], ra[2] - rb[2]];
                         let r2 = ((d[0] * d[0]) + (d[1] * d[1])) + (d[2] * d[2]);
+                        if r2 < near2 {
+                            near2 = r2;
+                        }
                         if r2 >= rc2 {
                             continue;
                         }
@@ -1932,6 +2001,12 @@ impl Mirror {
                                 pe_in = pe_in + u;
                                 self.fine5 += 1;
                                 nio += 1;
+                                // the probe's reading (Amendment 16 item 2)
+                                let st = &mut self.in_stats;
+                                st.pairs += 1;
+                                st.min_oo = st.min_oo.min(dot(oo, oo).sqrt());
+                                st.min_site = st.min_site.min(near2.sqrt());
+                                st.max_u = st.max_u.max(u);
                             }
                             PairKind::Live => {
                                 self.fine5 += 1;

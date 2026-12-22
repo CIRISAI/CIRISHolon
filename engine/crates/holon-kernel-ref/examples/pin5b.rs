@@ -12,9 +12,10 @@
 //!
 //! `--horizon` runs `horizon5` and writes `kernel/pins5b_h.json` and nothing else. Amendment 13 item 8 puts that run
 //! after S5a's eight gates and M8, M12, M13, M9 are green on two runs and the plants have run: the horizon is the
-//! staked read, and the other modes of this example never run it. The script ends at its horizon (Amendment 14).
-//! `--probe` writes nothing: it prints the framed half frame by frame until 128 frames or the first value that is
-//! not finite (Amendment 14 item 4; reported, gating nothing).
+//! staked read, and the other modes of this example never run it. The script ends at a crossing or at the frame
+//! before the framed half halts, where the kernel's cell conversion traps (Amendments 14 and 15).
+//! `--probe` writes nothing: it prints the framed half frame by frame until 128 frames or its halt (Amendment 14
+//! item 4, Amendment 15 item 6; reported, gating nothing).
 //!
 //! CONST5, SCENE0 and SCENE1 are read back from `src_s5/9a_table5.wat`, which `pin5` writes; `rows5`'s table is formed
 //! as `pin5` forms it and held to the bytes `pins5.json` carries. Like `pin5`, it refuses to run without `--release`.
@@ -354,7 +355,7 @@ fn run_horizon(t: &Table5) {
     let mut json = String::with_capacity(1 << 16);
     let _ = write!(
         json,
-        "{{\"profile\":\"release\",\"frames\":{},\"cz\":{},\"S\":[{}],\"fu\":[{}],\"uu\":[{}],\"ratio\":[{}],\"horizon\":{},\"states_u\":[{}],\"states_f\":[{}],\"drained\":[{}],\"work\":{},\"work_sum\":{}}}\n",
+        "{{\"profile\":\"release\",\"frames\":{},\"cz\":{},\"S\":[{}],\"fu\":[{}],\"uu\":[{}],\"ratio\":[{}],\"horizon\":{},\"halt\":{},\"states_u\":[{}],\"states_f\":[{}],\"drained\":[{}],\"work\":{},\"work_sum\":{}}}\n",
         hz.frames,
         h(hz.cz),
         ints(&hz.s),
@@ -362,6 +363,7 @@ fn run_horizon(t: &Table5) {
         join(hz.uu.iter().map(|&x| h(x)).collect()),
         join(hz.ratio.iter().map(|&x| h(x)).collect()),
         hz.horizon.map(|x| x as i64).unwrap_or(-1),
+        hz.halt.map(|x| x as i64).unwrap_or(-1),
         join(hz.states_u.iter().map(|&d| hd(d)).collect()),
         join(hz.states_f.iter().map(|&d| hd(d)).collect()),
         join(hz.drained.iter().map(|&(k, d)| format!("{{\"rows\":{},\"fnv\":{}}}", k, hd(d))).collect()),
@@ -372,7 +374,7 @@ fn run_horizon(t: &Table5) {
     std::fs::write(path, &json).expect("write pins5b_h.json");
     println!("wrote {path} ({} bytes)", json.len());
     println!(
-        "horizon5: {} frames run; |S| {}; rows drained {}, most in one frame {}; m_work {:.6} against the drained rows' sum {:.6}",
+        "horizon5: {} frames read; |S| {}; rows drained {}, most in one frame {}; m_work {:.6} against the drained rows' sum {:.6}",
         hz.frames,
         hz.s.len(),
         hz.drained.iter().map(|x| x.0 as i64).sum::<i64>(),
@@ -383,30 +385,36 @@ fn run_horizon(t: &Table5) {
     for hh in 1..=hz.frames {
         println!("  H {hh:3}: fu {:.6} A, uu {:.6} A, ratio {:.6}", hz.fu[hh - 1], hz.uu[hh - 1], hz.ratio[hh - 1]);
     }
-    match hz.horizon {
-        Some(x) => println!("  the horizon: ratio first reaches 1.0 at frame {x}"),
-        None => println!("  no crossing within 128 frames"),
+    let peak = (0..hz.frames).fold(0, |b, k| if hz.ratio[k] > hz.ratio[b] { k } else { b });
+    println!("  the largest ratio in frames 1 to {}: {:.6} at frame {}", hz.frames, hz.ratio[peak], peak + 1);
+    match (hz.horizon, hz.halt) {
+        (Some(x), _) => println!("  the horizon: ratio first reaches 1.0 at frame {x}"),
+        (None, Some(x)) => println!("  no crossing in frames 1 to {}; the framed half halts in frame {x}: a cell conversion outside i32.trunc_f64_s's domain, where the kernel traps", hz.frames),
+        (None, None) => println!("  no crossing within 128 frames"),
     }
 }
 
-/// The framed half past its horizon, printed and not pinned (Amendment 14 item 4). The referee's own assertion
-/// (a NaN at a `max`) ends the run where the arithmetic stops being finite; the frames before it are printed.
+/// The framed half frame by frame, printed and not pinned (Amendment 14 item 4, Amendment 16 item 2): until 128
+/// frames or the frame in which it halts.
 fn run_probe(t: &Table5) {
-    let mut f = framed_start(t);
-    println!("probe: the framed half of horizon5, after every frame: m_temp (K), coarse molecules, transitions, the smallest O-O distance (A) between two coarse molecules of different elements, a coarse and a fine, two fine");
-    let show = |r: &ProbeRow| println!("  frame {:3}: T {:.6e}  coarse {:3}  transitions {:4}  cc {:.3}  cf {:.3}  ff {:.3}", r.frame, r.temp, r.coarse, r.transitions, r.cc, r.cf, r.ff);
-    show(&probe_row(&f, 0));
+    let (mut f, _) = framed_start(t);
+    println!("probe: the framed half of horizon5 after every frame. T: m_temp (K). coarse: coarse molecules. trans: m_transitions.");
+    println!("  cc, cf, ff: the smallest O-O distance (A) between two coarse molecules of different elements, a coarse and a fine, two fine.");
+    println!("  In: the pairs the frame's force passes took as In (both coarse at the pass before, not both now), with the smallest O-O and site-site distance (A) among them and the largest pair energy u (kJ/mol).");
+    let dist = |x: f64| if x.is_finite() { format!("{x:.3}") } else { "-".to_string() };
+    let opened = |o: &InStats| if o.pairs == 0 { "In   0".to_string() } else { format!("In {:3}  O-O {}  sites {}  u {:.6e}", o.pairs, dist(o.min_oo), dist(o.min_site), o.max_u) };
+    let show = |r: &ProbeRow| println!("  frame {:3}: T {:9.2}  coarse {:3}  trans {:4}  cc {}  cf {}  ff {}  {}", r.frame, r.temp, r.coarse, r.transitions, dist(r.cc), dist(r.cf), dist(r.ff), opened(&r.opened));
+    show(&probe_row(&mut f, 0));
     for frame in 1..=128usize {
         f.m_frame(1);
-        f.m_drain();
-        let r = probe_row(&f, frame);
-        show(&r);
-        if !(r.temp.is_finite() && r.cc.is_finite() && r.cf.is_finite() && r.ff.is_finite()) {
-            println!("probe: a value is not finite after frame {frame}");
+        if f.halted() {
+            println!("probe: the framed half halts in frame {frame}: a cell conversion outside i32.trunc_f64_s's domain, where the kernel traps; in that frame's force passes: {}", opened(&f.take_in_stats()));
             return;
         }
+        f.m_drain();
+        show(&probe_row(&mut f, frame));
     }
-    println!("probe: 128 frames, every printed value finite");
+    println!("probe: 128 frames, no halt");
 }
 
 fn main() {

@@ -1,15 +1,14 @@
 running 6 tests
 test m9_every_region_of_s5b_is_disjoint_and_inside_page_488 ... ok
-test mirrors_allocator_is_the_draw_crates ... alloc5: composites 144 then 80; Ring [16, 26, 35, 45, 58, 80]; Bits [24, 48, 67, 73, 77, 80]; mode 2 hands up 72 molecules
-ok
-test s5as_pins_are_this_mirrors ... S5a's pins on this Mirror: quench5 19 chunks, slab5 50 and 40 digests, rows5 64, framed5 32 frames, wall5 and wall5b 8 steps each, fence5 9 records
-ok
-test scene4_gives_the_hand_counts ... scene4: q1 -4.3515926066674, q2 4.3515926066672, q1 + q2 -1.723e-13
-ok
 test the_type_table_reads_back_and_regenerates ... ok
-test types5_holds_its_rows ... types5: past the floor [(49, 2, 0.309371894736838), (115, 1, 0.4950843333333328)]; deviation 2.862e-13, 2.790e-13; SHAKE max 53 sweeps
-ok
+scene4: q1 -4.3515926066674, q2 4.3515926066672, q1 + q2 -1.723e-13
+test scene4_gives_the_hand_counts ... ok
+alloc5: composites 144 then 80; Ring [16, 26, 35, 45, 58, 80]; Bits [24, 48, 67, 73, 77, 80]; mode 2 hands up 72 molecules
+test mirrors_allocator_is_the_draw_crates ... ok
+types5: past the floor [(49, 2, 0.309371894736838), (115, 1, 0.4950843333333328)]; deviation 2.862e-13, 2.790e-13; SHAKE max 53 sweeps
+test types5_holds_its_rows ... ok
+S5a's pins on this Mirror: quench5 19 chunks, slab5 50 and 40 digests, rows5 64, framed5 32 frames, wall5 and wall5b 8 steps each, fence5 9 records
+test s5as_pins_are_this_mirrors ... ok
 
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 31.29s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 28.96s
 
-exit 0

@@ -425,13 +425,13 @@ pub fn run_alloc5(t: &Table5) -> Alloc5 {
     Alloc5 { init_ret, cz, frames, calls, mode2, report: m.report().clone() }
 }
 
-// ------------------------------------------------------------------ horizon5 (Amendment 13 item 8, Amendment 14; gates M5 and M5b)
+// ------------------------------------------------------------------ horizon5 (Amendment 13 item 8, Amendments 14 and 15; gates M5 and M5b)
 
 /// `horizon5`.
 #[derive(Clone, Debug)]
 pub struct Horizon5 {
     pub cz: f64,
-    /// The frames the script ran, `F`: `max(16, H*)`, or the most allowed when no frame reaches 1.0.
+    /// The frames read, `F`: `max(16, horizon)` at a crossing, `halt - 1` at a halt, the most allowed with neither.
     pub frames: usize,
     /// The molecules with every site inside the frame's box at the start.
     pub s: Vec<usize>,
@@ -439,37 +439,49 @@ pub struct Horizon5 {
     pub fu: Vec<f64>,
     pub uu: Vec<f64>,
     pub ratio: Vec<f64>,
-    /// `H*`: the first `H` with `ratio(H) >= 1.0`.
+    /// The first `H` in `1..=frames` with `ratio(H) >= 1.0`.
     pub horizon: Option<usize>,
+    /// The frame in which the framed half halts: a cell conversion outside its domain, where the kernel traps.
+    pub halt: Option<usize>,
     /// The state digest after every frame of the unframed half and of the framed half.
     pub states_u: Vec<u64>,
     pub states_f: Vec<u64>,
     /// The rows drained after each framed frame: their count and the FNV-1a of their bytes.
     pub drained: Vec<(i32, u64)>,
-    /// The framed half's `m_work` at the end, and the left-to-right sum of every drained row's quantity.
+    /// The framed half's `m_work` after the drain of frame `frames`, and the left-to-right sum of every drained
+    /// row's quantity.
     pub work: f64,
     pub work_sum: f64,
     pub report_u: Report,
     pub report_f: Report,
 }
 
-/// `horizon5` (Amendment 14 item 2): the unframed half (`m_boot`; `m_init(1, fnv1)`; `m_set_bath(0, 300.0, 0.5)`)
-/// and, on a fresh instance, the framed half (`m_boot`; `m_init(1, fnv1)`;
-/// `m_set_frame(0.5·side, 0.5·side, cz, 0.25·side)`) advance together, one `m_frame(1)` each and the framed half's
-/// `m_drain` after it. The script ends after frame `max(16, H*)`, `H*` the first frame with `ratio >= 1.0`, or after
-/// `most` frames when none reaches it. Every `fu`, `uu` and `ratio` is asserted finite.
-pub fn run_horizon5(t: &Table5, most: usize) -> Horizon5 {
-    let mut u = Mirror::new(t);
-    u.m_boot();
-    u.m_init(1, t.fnv1());
-    u.m_set_bath(0, 300.0, 0.5);
-    let o0 = site0(&u);
+/// The framed half of `horizon5` at its start: `m_boot`; `m_init(1, fnv1)`;
+/// `m_set_frame(0.5·side, 0.5·side, cz, 0.25·side)`; a cell conversion outside its domain is a halt
+/// (Amendment 15 item 2). Returns the instance and `cz`.
+pub fn framed_start(t: &Table5) -> (Mirror, f64) {
     let mut f = Mirror::new(t);
     f.m_boot();
     f.m_init(1, t.fnv1());
     let side = f.m_side();
     let cz = mean_z(&f);
     f.m_set_frame(0.5 * side, 0.5 * side, cz, 0.25 * side);
+    f.allow_halt();
+    (f, cz)
+}
+
+/// `horizon5` (Amendment 14 item 2, Amendment 15 item 3): the unframed half (`m_boot`; `m_init(1, fnv1)`;
+/// `m_set_bath(0, 300.0, 0.5)`) and, on a fresh instance, the framed half advance together, one `m_frame(1)` each
+/// and the framed half's `m_drain` after it. The script ends after frame `max(16, horizon)`, `horizon` the first
+/// frame with `ratio >= 1.0`; or before the frame in which the framed half halts, which neither half's pins read;
+/// or after `most` frames. Every `fu`, `uu` and `ratio` is asserted finite, and a halt in frames 1 to 16 is refused.
+pub fn run_horizon5(t: &Table5, most: usize) -> Horizon5 {
+    let mut u = Mirror::new(t);
+    u.m_boot();
+    u.m_init(1, t.fnv1());
+    u.m_set_bath(0, 300.0, 0.5);
+    let o0 = site0(&u);
+    let (mut f, cz) = framed_start(t);
     let n = f.m_n() as usize;
     let mut s = Vec::new();
     for i in 0..n {
@@ -488,16 +500,22 @@ pub fn run_horizon5(t: &Table5, most: usize) -> Horizon5 {
     let (mut fu, mut uu, mut ratio) = (Vec::new(), Vec::new(), Vec::new());
     let (mut states_u, mut states_f, mut drained) = (Vec::new(), Vec::new(), Vec::new());
     let mut work_sum = 0.0f64;
-    let mut horizon = None;
+    let mut work = f.m_work();
+    let (mut horizon, mut halt) = (None, None);
     let mut frames = 0usize;
     while frames < most {
         u.m_frame(1);
         f.m_frame(1);
+        if f.halted() {
+            halt = Some(frames + 1);
+            break;
+        }
         let rows = f.ledger_bytes();
         let k = f.m_drain();
         for row in rows.chunks(32) {
             work_sum = work_sum + f64::from_le_bytes(row[16..24].try_into().unwrap());
         }
+        work = f.m_work();
         drained.push((k, fnv_bytes(&rows)));
         states_u.push(u.m_state_digest());
         states_f.push(f.m_state_digest());
@@ -521,10 +539,12 @@ pub fn run_horizon5(t: &Table5, most: usize) -> Horizon5 {
             break;
         }
     }
-    Horizon5 { cz, frames, s, fu, uu, ratio, horizon, states_u, states_f, drained, work: f.m_work(), work_sum, report_u: u.report().clone(), report_f: f.report().clone() }
+    assert!(frames >= 16, "horizon5: the framed half halts in frame {halt:?}, before M5's read at frame 16");
+    Horizon5 { cz, frames, s, fu, uu, ratio, horizon, halt, states_u, states_f, drained, work, work_sum, report_u: u.report().clone(), report_f: f.report().clone() }
 }
 
-/// One frame of the framed half as the probe reads it (Amendment 14 item 4; reported, gating nothing).
+/// One frame of the framed half as the probe reads it (Amendment 14 item 4, Amendment 16 item 2; reported,
+/// gating nothing).
 #[derive(Clone, Copy, Debug)]
 pub struct ProbeRow {
     pub frame: usize,
@@ -536,21 +556,28 @@ pub struct ProbeRow {
     pub cc: f64,
     pub cf: f64,
     pub ff: f64,
+    /// The `In` pairs of the frame's force passes: the pairs a hand-over opened, at the step that opened them.
+    pub opened: InStats,
 }
 
-/// The probe's reading of a framed `Mirror` after a frame.
-pub fn probe_row(m: &Mirror, frame: usize) -> ProbeRow {
+/// The probe's reading of a framed `Mirror` after a frame, with the `In` pairs' reading taken from it.
+pub fn probe_row(m: &mut Mirror, frame: usize) -> ProbeRow {
+    let opened = m.take_in_stats();
     let n = m.m_n() as usize;
     let l = m.m_side();
     let (mut cc, mut cf, mut ff) = (f64::INFINITY, f64::INFINITY, f64::INFINITY);
     for i in 0..n {
         for j in (i + 1)..n {
             let (a, b) = (m.r5()[3 * i], m.r5()[3 * j]);
-            let (mut dx, mut dy, dz) = (a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-            dx -= l * (dx / l).round();
-            dy -= l * (dy / l).round();
-            let d = (dx * dx + dy * dy + dz * dz).sqrt();
-            match (m.m_coarse(i) != 0, m.m_coarse(j) != 0) {
+            let sx = l * ((a[0] - b[0]) / l).round();
+            let sy = l * ((a[1] - b[1]) / l).round();
+            let sep = |p: [f64; 3], q: [f64; 3]| {
+                let (dx, dy, dz) = (p[0] - q[0] - sx, p[1] - q[1] - sy, p[2] - q[2]);
+                (dx * dx + dy * dy + dz * dz).sqrt()
+            };
+            let d = sep(a, b);
+            let (ci, cj) = (m.m_coarse(i) != 0, m.m_coarse(j) != 0);
+            match (ci, cj) {
                 (true, true) => {
                     if m.m_grp(i) != m.m_grp(j) {
                         cc = cc.min(d);
@@ -561,16 +588,5 @@ pub fn probe_row(m: &Mirror, frame: usize) -> ProbeRow {
             }
         }
     }
-    ProbeRow { frame, temp: m.m_temp(), coarse: (0..n).filter(|&i| m.m_coarse(i) != 0).count(), transitions: m.m_transitions(), cc, cf, ff }
-}
-
-/// The framed half of `horizon5` at its start, for the probe.
-pub fn framed_start(t: &Table5) -> Mirror {
-    let mut f = Mirror::new(t);
-    f.m_boot();
-    f.m_init(1, t.fnv1());
-    let side = f.m_side();
-    let cz = mean_z(&f);
-    f.m_set_frame(0.5 * side, 0.5 * side, cz, 0.25 * side);
-    f
+    ProbeRow { frame, temp: m.m_temp(), coarse: (0..n).filter(|&i| m.m_coarse(i) != 0).count(), transitions: m.m_transitions(), cc, cf, ff, opened }
 }

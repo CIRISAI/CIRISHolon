@@ -2,8 +2,8 @@ wrote kernel/src_s5/9a_table5.wat (116361 bytes; unchanged): CONST5 FNV 0x8bf730
 CONST5: sinh 0x3fe94e3447de6488  cosh 0x3fe39627438cdd40  x6 0x3f9577699dd496be  x12 0x3f3cccf07412f390
 report: sinh cr 0x3fe94e3447de6488 (midpoint distance 0.218 ulp), cosh cr 0x3fe39627438cdd40 (0.003), x6 cr 0x3f9577699dd496be chain 0x3f9577699dd496bd, x12 cr 0x3f3cccf07412f390 chain 0x3f3cccf07412f38e
 rows5: x6 0x3f9af7d9769c1d9e  x12 0x3f46ba410b9a8c88
-quench5: 24.5 s, end T 301.4336 K, state 0x83fe3948c3cbfc1b
-all scripts: 31.5 s
+quench5: 24.2 s, end T 301.4336 K, state 0x83fe3948c3cbfc1b
+all scripts: 30.3 s
 framed5: ledger_count 76, E 38 (steps at whose refresh the transition counter changed)
 wrote kernel/pins5.json (636089 bytes)
 report: SHAKE max sweeps 52, cap hits 0, round ties 0, list misses 0, ledger peaks quench5 0, slab5_0 0, slab5_1 0, rows5 0, framed5 76, wall5 0, wall5b 0, fence5 4

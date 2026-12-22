@@ -728,3 +728,58 @@ row stands):
 | dwell of 2 (`:556`) | M6; also M1, M4 |
 
 `plants5.mjs` carries these lists in a commit of its own, and the plants are run again on them.
+
+## Amendment 9, the step's speed: the same arithmetic, written the way the fold carries a composite (2026-12-22)
+
+Written before the gates are rerun on the edited source. What was already seen, in a scratch folder outside the
+repository: the edited module's `m_state_digest` after `m_init(1, fnv1)` and 3,800 steps of `m_advance`
+equals the committed module's (`0x2c4cc8147ff03dd5` on both); its step reads 0.67 to 0.74 ms against the
+committed module's 1.19 to 1.25 ms, the best of twelve batches of 300 steps, on a machine whose timings
+move by a tenth between runs. No gate and no plant has been run on it.
+
+**The cause stated in `S5_RESULTS.md` is withdrawn.** It said the kernel is slower because it tests all
+10,296 pairs and `WaterMd` walks a neighbour list. `Mirror` tests every pair in Rust and takes 0.685 ms
+against `WaterMd`'s 0.573, so the list is worth 0.11 ms of a 0.65 ms gap. A profile of the committed module
+by function (`node --cpu-prof`, self time): `$m_forces` 36.6 %, `$m_con` 23.4 %, `$m_round` 8.1 %, `$m_step`
+8.1 %, `$m_site` 5.6 %, `$m_shake` 4.8 %, `$m_dot` 4.7 %, `$m_applies` 3.5 %. The engine does not inline
+these calls, the constraint solver is one chain of divisions a molecule, and every site pair re-reads its rows.
+
+**The research lead's direction (2026-12-22):** the text module is edited by hand, and it uses the ways the
+holon folds space to make matter (`OBJECT.md`, "The fold below the atom"). No optimiser is in the build;
+`build_s5.sh` is unchanged. Each item below is one of the three folds applied to the step, and none changes
+an operation, an operand or an order of §3's arithmetic. The gate is that every pin stands.
+
+1. **Fold III, a composite in its own grain: `$m_travel2`.** `$m_step`'s step 3 takes the molecules two at
+   a time, `m` and `m + 1`, `m` even. Each molecule's nine coordinates are read once into locals, moved,
+   constrained and written once. `$m_con`'s expressions are written out, in its order, for each of the
+   three constraints; `(1.0/MASS[a]) + (1.0/MASS[b])` is formed once a call for the O-H bonds and once for
+   the H-H bond, the same bits as at every use. The two molecules' constraints alternate, A's then B's, so
+   neither chain of divisions waits on the other. A molecule's sweeps end at its own `worst < 1e-12` or at
+   200, and it is not touched after: the sweeps it would run alone. `bsum_step` gains molecule `m`'s three
+   terms, then `m + 1`'s, as before. An odd last molecule travels by the old text. `$m_shake` and `$m_con`
+   stay for `m_init` and that molecule.
+2. **Fold I, the row is read at the seam: the force pass holds what it reads.** §3's "read from the §1B
+   rows at each use" is read as "at each force pass". Once a pass: `1.0/RC`, `1.0/rc2`, the two species'
+   charges, and for each row of kinds 1 and 2 the four results of `$m_applies(row, sa, sb)`. `qq` is still
+   `(COULOMB·charge[sa])·charge[sb]` at each site pair. `$m_site` and `$m_dot` are written out where
+   `$m_forces` called them.
+3. **Fold II, the far field is free: the nearest image without a division.** With `o` the oxygens'
+   separation on x or y: if `|o| < 1.4999·L`, `round(o/L)` is `copysign(1.0, o)` when `|o| >= 0.5·L` and
+   `copysign(0.0, o)` otherwise; else it is `$m_round(o/L)` as before. The reason it is the same bits:
+   `|o|/L` rounds to under 1.5, so Rust's `round` returns 0 or 1 with `o`'s sign; `0.5·L` is exact;
+   division rounds monotonically, so `|o| >= 0.5·L` gives a quotient of at least 0.5; and the double next
+   below `0.5·L` divides to at most `0.5 − 2^-54`, which is a double. `shift = L·round(o/L)` is formed as
+   before.
+4. **The plants whose text moved keep their fault and their lists.** `:529` (`$m_round` as `trunc`) also
+   reads item 3's test as `|o| >= L` on both axes, which is `trunc` on the same range. `:530` (the SHAKE
+   tolerance) changes all three copies of the constant. `:531` (the second site over the first's mass)
+   also changes `$m_travel2`'s O-H updates of the hydrogen. Any other plant that `plants5.mjs --build-only`
+   reports as matching nothing or more than once is re-pointed to the same fault in the moved text and
+   named in `S5_RESULTS.md`.
+5. **The gate.** `gate5.mjs` on the edited module reads every pin of the committed `pins5.json` unchanged,
+   on two runs; `pins5.json` and `src_s5/9a_table5.wat` keep their sha256; `kernel_s5.wasm`'s changes and
+   is recorded; `gate5_m9.sh` holds; `plants5.mjs` reads 35 of 35 on the lists of Amendment 8. M10 reports
+   the step. A pin that moves is a fault of this amendment's code: the edit is reverted, not the pin.
+6. **Not claimed.** That the kernel beats its referee: M10 reads it. The regime allows fixed-width `v128`
+   (`SCAFFOLD.md` §2) and S5a's M9 validates with it off, with a plant on one `v128` instruction; two site
+   pairs a vector is the research lead's to rule, and this amendment adds no `v128` instruction.

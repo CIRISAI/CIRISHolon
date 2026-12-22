@@ -530,6 +530,25 @@ cargo run -q --release -p holon-kernel-ref --example pin5 2>/dev/null >/dev/null
   && ok "the kernel, S5a, S5b and S5r: the committed kernel_s5.wasm meets the referee's pins (S5a 8 gates, S5b 6 gates, S5r 6 gates; S5_RESULTS.md, S5B_RESULTS.md, S5R_RESULTS.md)" \
   || no "the kernel, S5a, S5b and S5r: the committed kernel_s5.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5; the same for pin5b, pin5b -- --horizon and pin5r; cd kernel; sha256sum -c pins5.sha256; node gate5r.mjs --no-cost)"
 
+# S5m (2026-12-22, SCAFFOLD 15.7; SPEC_S5 Amendments 21 to 23): the element of elements on the ground, on the slab
+# tiled 3 x 3. Staked and not scored (standard/registry/kernel.stake_s5m.json). The referee's L0 is in the
+# holon-kernel-ref tests above. pin5m writes pins5m.json again, and pins5m.sha256 holds it. The hand-written kernel
+# of S5m, its second module kernel_s5m.wasm and gate5m.mjs are not built: this gate is the referee's half, and it
+# gains the kernel's half when the stake is read.
+cargo run -q --release -p holon-kernel-ref --example pin5m 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5m.sha256 >/dev/null 2>&1) \
+  && ok "the kernel, S5m, the referee's half: pin5m writes pins5m.json again byte for byte (pins5m.sha256); the hand-written kernel and gate5m.mjs are not built" \
+  || no "the kernel, S5m, the referee's half: pin5m writes pins5m.json again byte for byte (cd engine; cargo run --release -p holon-kernel-ref --example pin5m; cd kernel; sha256sum -c pins5m.sha256)"
+
+# The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
+# by digest; standard/registry/kernel.stake_s5r.json and kernel.stake_s5m.json name these). A kernel stake is the
+# last section of SCAFFOLD.md at its freeze commit, and an amendment the last section of kernel/SPEC_S5.md at its
+# own. kernel/stakes/check.sh compares each frozen file with that commit's text, so the gate needs the commits: a
+# shallow clone without them reads red until `git fetch --unshallow`.
+(cd kernel/stakes && bash check.sh >/dev/null 2>&1) \
+  && ok "the kernel's stakes: each frozen file of kernel/stakes is its freeze commit's text byte for byte (kernel/stakes/check.sh)" \
+  || no "the kernel's stakes: each frozen file of kernel/stakes is its freeze commit's text byte for byte (cd engine/kernel/stakes; bash check.sh; a shallow clone needs git fetch --unshallow)"
+
 # holon-scene: the generated world as engine types (issue #3). Exact apportionment, seeded
 # random access, the population and edge section laws on random trees and graphs, the verdict
 # over every input, exact one-dimensional W1, and the checker for sums a consumer emits. Each

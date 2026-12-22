@@ -1,0 +1,416 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.water",
+  "name": "rigid water and its fluid element in the kernel",
+  "plain": "144 rigid TIP3P molecules stepped by the hand-written WebAssembly kernel, with a fluid element: the molecules of one cell handed up to one composite while a frame reads elsewhere, and handed down again with the energy of the hand-over on a ledger. This is tier S5a, certified at branch (g) of its stake and shipped on the research lead's word of 2026-12-22. The kernel equals its Rust referee by bits after every call, the hand-over at the fence closes to 5.57e-14 kJ/mol against a bound of 1.47e-11, and its slowest step is under the referee's fastest.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the sites, velocities and forces of 144 rigid TIP3P molecules in a slab 18.63 Å across, periodic across and walled below and above, stepped at 2.5 fs by leapfrog with SHAKE; each molecule's fine or coarse flag and the element it belongs to; the frame's ledger of hand-overs",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/certified/a6a863fe37e5564879cc01ef6253acd90bf8c9a25b1f4e33e93c01419f2051a9.wasm"
+  },
+  "below": [],
+  "source": [
+    {
+      "path": "engine/kernel/S5_RESULTS.md",
+      "quote": "Branch (g): M0 to M4, M6, M7, M9 and M11 are all green, and 35 of 35 plants are caught."
+    },
+    {
+      "path": "engine/kernel/S5_RESULTS.md",
+      "quote": "It equals its referee by bits after every call of all eight scripts."
+    },
+    {
+      "path": "engine/kernel/S5_RESULTS.md",
+      "quote": "The research lead's ruling (2026-12-22), shown these readings and asked whether the margin ships S5a: \"Yes ship it\". S5a is shipped on Amendment 12's kernel."
+    },
+    {
+      "path": "engine/kernel/S5_RESULTS.md",
+      "quote": "`kernel_s5.wasm` is now `a6a863fe…51a9` (163,809 bytes), recorded in `pins5.sha256`"
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the kernel's state after a call: the digest of every site's position and velocity, the marks, the counters and the ledger's rows"
+    },
+    {
+      "id": "hand_over_ledger",
+      "reads": "the four ledger rows the fence posts when one element is handed up and handed down: the kinetic terms `q1` and `q2`, and the pair energy that leaves the force pass and returns"
+    },
+    {
+      "id": "slab_energy",
+      "reads": "the slab's total energy over 2,500 unframed steps with the bath off: its wander"
+    },
+    {
+      "id": "step_time",
+      "reads": "the time of one step of the slab, the best of twelve batches of 300 steps"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/SCAFFOLD.md",
+            "quote": "the kernel equals `Mirror`'s pins after every call of `quench5`, `slab5(0)`, `slab5(1)`, `framed5`, `fence5`, `wall5`, `wall5b` and `rows5`"
+          },
+          "budget": {
+            "quantity": "the kernel's state digest, marks digest, counters and ledger rows after a call, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee `Mirror` writes (engine/kernel/pins5.json, by holon-kernel-ref's examples/pin5.rs)",
+            "over": "every call of the eight scripts quench5, slab5(0), slab5(1), framed5, fence5, wall5, wall5b and rows5"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "hand_over_ledger/hand_over_closure",
+      "readers": [
+        {
+          "id": "hand_over_closure",
+          "kind": "law",
+          "stated": {
+            "path": "engine/SCAFFOLD.md",
+            "quote": "`q1 < 0`, and `|q1 + q2|` at most the closure bound"
+          },
+          "budget": {
+            "quantity": "`|q1 + q2|` in kJ/mol at the fence: the kinetic energy an element banks when it is handed up, plus what it takes back when it is handed down, against the closure bound the gate derives from the run's own magnitudes (gate M6)",
+            "bound": 1.468481e-11,
+            "unit": "absolute"
+          },
+          "reads": [
+            "hand_over_ledger"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "slab_energy/energy_conservation",
+      "readers": [
+        {
+          "id": "energy_conservation",
+          "kind": "law",
+          "stated": {
+            "path": "engine/SCAFFOLD.md",
+            "quote": "`slab5(0)`: wander under `0.05·ke`, drift under `0.003·ke`"
+          },
+          "budget": {
+            "quantity": "the wander of the slab's total energy in kJ/mol over 2,500 unframed steps with the bath off, against `0.05·ke`, five hundredths of the run's kinetic energy (gate M4, the record's own edge)",
+            "bound": 56.90399,
+            "unit": "absolute"
+          },
+          "reads": [
+            "slab_energy"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "step_time/referee_step",
+      "readers": [
+        {
+          "id": "referee_step",
+          "kind": "target",
+          "stated": {
+            "path": "CLAUDE.md",
+            "quote": "A kernel tier ships only when it matches the referee and beats it on the staked benchmark."
+          },
+          "budget": {
+            "quantity": "the kernel's slowest reading of one step of the slab, in seconds, against the fastest reading of the referee's record `WaterMd` the same day on the same machine, 0.557 ms",
+            "bound": 0.000557,
+            "unit": "seconds"
+          },
+          "reads": [
+            "step_time"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/SCAFFOLD.md",
+            "quote": "the kernel equals `Mirror`'s pins after every call of `quench5`, `slab5(0)`, `slab5(1)`, `framed5`, `fence5`, `wall5`, `wall5b` and `rows5`"
+          },
+          "budget": {
+            "quantity": "the kernel's state digest, marks digest, counters and ledger rows after a call, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee `Mirror` writes (engine/kernel/pins5.json, by holon-kernel-ref's examples/pin5.rs)",
+            "over": "every call of the eight scripts quench5, slab5(0), slab5(1), framed5, fence5, wall5, wall5b and rows5"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "hand_over_closure",
+          "kind": "law",
+          "stated": {
+            "path": "engine/SCAFFOLD.md",
+            "quote": "`q1 < 0`, and `|q1 + q2|` at most the closure bound"
+          },
+          "budget": {
+            "quantity": "`|q1 + q2|` in kJ/mol at the fence: the kinetic energy an element banks when it is handed up, plus what it takes back when it is handed down, against the closure bound the gate derives from the run's own magnitudes (gate M6)",
+            "bound": 1.468481e-11,
+            "unit": "absolute"
+          },
+          "reads": [
+            "hand_over_ledger"
+          ]
+        },
+        {
+          "id": "energy_conservation",
+          "kind": "law",
+          "stated": {
+            "path": "engine/SCAFFOLD.md",
+            "quote": "`slab5(0)`: wander under `0.05·ke`, drift under `0.003·ke`"
+          },
+          "budget": {
+            "quantity": "the wander of the slab's total energy in kJ/mol over 2,500 unframed steps with the bath off, against `0.05·ke`, five hundredths of the run's kinetic energy (gate M4, the record's own edge)",
+            "bound": 56.90399,
+            "unit": "absolute"
+          },
+          "reads": [
+            "slab_energy"
+          ]
+        },
+        {
+          "id": "referee_step",
+          "kind": "target",
+          "stated": {
+            "path": "CLAUDE.md",
+            "quote": "A kernel tier ships only when it matches the referee and beats it on the staked benchmark."
+          },
+          "budget": {
+            "quantity": "the kernel's slowest reading of one step of the slab, in seconds, against the fastest reading of the referee's record `WaterMd` the same day on the same machine, 0.557 ms",
+            "bound": 0.000557,
+            "unit": "seconds"
+          },
+          "reads": [
+            "step_time"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "Tier S5a on its own module: 144 molecules of rigid TIP3P, a declared model of water, in the banked slab; 2.5 fs a step; the element at the fence's scale, one cell of a 3 by 3 by 4 grid; the eight scripts of the stake; the runs of 2026-12-21 and 2026-12-22 on x86-64 Linux that S5_RESULTS.md names. The step time is one machine's.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "7b765fc7315e8e8e1dbce864d7e8180d93596c8a56100aff512f1fd0696be38f"
+          },
+          "quote": "8 of 8 scripts equal their pins at every call"
+        },
+        {
+          "gate": "the kernel, S5a, S5b and S5r: the committed kernel_s5.wasm meets the referee's pins (S5a 8 gates, S5b 6 gates, S5r 6 gates; S5_RESULTS.md, S5B_RESULTS.md, S5R_RESULTS.md)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "hand_over_ledger/hand_over_closure",
+        "of": "reader",
+        "reader": "hand_over_closure"
+      },
+      "bound": {
+        "value": 5.57332e-14,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "7b765fc7315e8e8e1dbce864d7e8180d93596c8a56100aff512f1fd0696be38f"
+          },
+          "quote": "`|q1 + q2|` 5.573320e-14 against the closure bound 1.468481e-11"
+        },
+        {
+          "gate": "the kernel, S5a, S5b and S5r: the committed kernel_s5.wasm meets the referee's pins (S5a 8 gates, S5b 6 gates, S5r 6 gates; S5_RESULTS.md, S5B_RESULTS.md, S5R_RESULTS.md)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "slab_energy/energy_conservation",
+        "of": "reader",
+        "reader": "energy_conservation"
+      },
+      "bound": {
+        "value": 42.48236,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "7b765fc7315e8e8e1dbce864d7e8180d93596c8a56100aff512f1fd0696be38f"
+          },
+          "quote": "`slab5(0)`: wander 42.48236 kJ/mol against `0.05·ke` 56.90399"
+        },
+        {
+          "gate": "the kernel, S5a, S5b and S5r: the committed kernel_s5.wasm meets the referee's pins (S5a 8 gates, S5b 6 gates, S5r 6 gates; S5_RESULTS.md, S5B_RESULTS.md, S5R_RESULTS.md)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "step_time/referee_step",
+        "of": "reader",
+        "reader": "referee_step"
+      },
+      "bound": {
+        "value": 0.000538,
+        "unit": "seconds"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "7b765fc7315e8e8e1dbce864d7e8180d93596c8a56100aff512f1fd0696be38f"
+          },
+          "quote": "After SPEC_S5 Amendment 12 `m_advance` reads 0.506 to 0.538 ms a step on the slab"
+        },
+        {
+          "path": "engine/kernel/S5_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "7b765fc7315e8e8e1dbce864d7e8180d93596c8a56100aff512f1fd0696be38f"
+          },
+          "quote": "`WaterMd` under release, timed the same day on the same machine by M0, reads 0.557 on the quench, 0.569 on NVE and 0.586 on the bath"
+        },
+        {
+          "path": "engine/kernel/S5_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "7b765fc7315e8e8e1dbce864d7e8180d93596c8a56100aff512f1fd0696be38f"
+          },
+          "quote": "The kernel's slowest reading is under the referee's fastest; the two ranges are 0.019 ms apart."
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted in the kernel's text by plants5.mjs, each caught by the gates on its list",
+      "planted": 36,
+      "caught": 36,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "7b765fc7315e8e8e1dbce864d7e8180d93596c8a56100aff512f1fd0696be38f"
+          },
+          "quote": "every line but M10 equal to run 8's), 36 of 36 plants"
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "hand_over_closure": {
+      "value": 5.57332e-14,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5_RESULTS.md",
+        "quote": "`|q1 + q2|` 5.573320e-14 against the closure bound 1.468481e-11"
+      }
+    },
+    "closure_bound": {
+      "value": 1.468481e-11,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5_RESULTS.md",
+        "quote": "`|q1 + q2|` 5.573320e-14 against the closure bound 1.468481e-11"
+      }
+    },
+    "energy_wander": {
+      "value": 42.48236,
+      "unit": "kJ/mol over 2,500 unframed steps",
+      "source": {
+        "path": "engine/kernel/S5_RESULTS.md",
+        "quote": "`slab5(0)`: wander 42.48236 kJ/mol against `0.05·ke` 56.90399"
+      }
+    },
+    "step_time_slowest": {
+      "value": 0.538,
+      "unit": "ms a step",
+      "source": {
+        "path": "engine/kernel/S5_RESULTS.md",
+        "quote": "After SPEC_S5 Amendment 12 `m_advance` reads 0.506 to 0.538 ms a step on the slab"
+      }
+    },
+    "referee_step_fastest": {
+      "value": 0.557,
+      "unit": "ms a step",
+      "source": {
+        "path": "engine/kernel/S5_RESULTS.md",
+        "quote": "`WaterMd` under release, timed the same day on the same machine by M0, reads 0.557 on the quench, 0.569 on NVE and 0.586 on the bath"
+      }
+    }
+  },
+  "not_claimed": [
+    "The water is a declared model, rigid TIP3P. No relation from the walk to it is checked.",
+    "The element is not the registered fluid-element tier (`tiers.fluid_element`). That tier is the face chart; S5a's element carries the cell chart's variables (engine/SCAFFOLD.md §15.4, decided item 3).",
+    "The engine named is the shipped module, `a6a863fe…51a9`. The CI gate cited reads S5a's eight gates on the committed `kernel_s5.wasm`, a later build of the same source on which S5a's pins are unmoved; the step time is the shipped module's, and no CI gate times a step.",
+    "A coarse element keeps every member molecule in memory and moves it every step: coarsening saves pair work and not state (CAMPAIGNS.md, campaign 149).",
+    "Two coarse elements under S5a's law pass through one another; the law between them is `kernel.water_rule`."
+  ],
+  "owed": [
+    "S5a's stake as a statement of this register: engine/SCAFFOLD.md §15.4 and SPEC_S5.md as commit a148983e froze them, with Amendments 1 to 12.",
+    "S5b's branch, which is not ruled (engine/kernel/S5B_RESULTS.md)."
+  ]
+}

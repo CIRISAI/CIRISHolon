@@ -1,0 +1,252 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.water_rule",
+  "name": "the law between coarse elements in the kernel's water",
+  "plain": "Under a frame the kernel hands the water outside the frame's box up to coarse elements. S5r is the law between them: a pair is skipped only while its two molecules move as one object, and the hand-over stands between the drift and the force pass. Under both forms of the rule the framed slab runs its 512 frames at two positions of the frame, where S5a's law halts in frames 59 and 56, and with the frame opened the ledger returns to 1.3e-11 kJ/mol against a derived bound of 2.0e-6. Read at branch (f) of its stake. Whether it ships is the research lead's.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the state of `kernel.water` under a frame, with a rule for the pairs the frame skips: rule 1, each element is one rigid object; rule 2, the coarse set is one object; and the frame's ledger of the energy that leaves the force pass and returns",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water",
+      "relation": "shared_edge",
+      "basis": {
+        "path": "engine/kernel/S5R_RESULTS.md",
+        "quote": "S5a's eight gates and S5b's six read green on this module with their pins unmoved"
+      }
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5R_RESULTS.md",
+      "quote": "All four runs return from 512 frames, 4,096 steps, 10.24 ps."
+    },
+    {
+      "path": "engine/kernel/S5R_RESULTS.md",
+      "quote": "Every gate is green under both rules. The law between coarse elements is one object, one motion, with the hand-over between the drift and the force pass"
+    },
+    {
+      "path": "engine/kernel/S5R_RESULTS.md",
+      "quote": "after 3,350 calls: both fences, the two unframed runs and the four framed runs, after every frame, every single step and the last step"
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the kernel's state after a call under a rule: the state digest, the counters, the ledger's rows and `m_work`"
+    },
+    {
+      "id": "frame_ledger",
+      "reads": "`m_work`, the sum of the energy rows a frame posts at its hand-overs, read after the frame is opened and every molecule is fine"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/stakes/S5R_STAKE.md",
+            "quote": "the kernel equals `Mirror`'s pins after every call of `fence5r(1)`, `fence5r(2)`, `free5`, `floor5` and the four `rescue5(k, p)`"
+          },
+          "budget": {
+            "quantity": "the kernel's state digest, counters, ledger rows and `m_work` after a call, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee `Mirror` writes (engine/kernel/pins5r.json, by holon-kernel-ref's examples/pin5r.rs)",
+            "over": "every call of fence5r(1), fence5r(2), free5, floor5 and the four rescue5(k, p): 3,350 calls"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "frame_ledger/frame_returns",
+      "readers": [
+        {
+          "id": "frame_returns",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/stakes/S5R_STAKE.md",
+            "quote": "`|m_work|` after the last call is at most `B`"
+          },
+          "budget": {
+            "quantity": "`|m_work|` in kJ/mol with the frame opened and nothing coarse: the sum of every energy row the frame posted, against the bound `B` the referee derives from the run's own terms (SPEC_S5 Amendment 18 item 6). The four runs' `B` read 2.020e-6 to 6.270e-6, and the budget is the smallest",
+            "bound": 2.02e-06,
+            "unit": "absolute"
+          },
+          "reads": [
+            "frame_ledger"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/stakes/S5R_STAKE.md",
+            "quote": "the kernel equals `Mirror`'s pins after every call of `fence5r(1)`, `fence5r(2)`, `free5`, `floor5` and the four `rescue5(k, p)`"
+          },
+          "budget": {
+            "quantity": "the kernel's state digest, counters, ledger rows and `m_work` after a call, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee `Mirror` writes (engine/kernel/pins5r.json, by holon-kernel-ref's examples/pin5r.rs)",
+            "over": "every call of fence5r(1), fence5r(2), free5, floor5 and the four rescue5(k, p): 3,350 calls"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "frame_returns",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/stakes/S5R_STAKE.md",
+            "quote": "`|m_work|` after the last call is at most `B`"
+          },
+          "budget": {
+            "quantity": "`|m_work|` in kJ/mol with the frame opened and nothing coarse: the sum of every energy row the frame posted, against the bound `B` the referee derives from the run's own terms (SPEC_S5 Amendment 18 item 6). The four runs' `B` read 2.020e-6 to 6.270e-6, and the budget is the smallest",
+            "bound": 2.02e-06,
+            "unit": "absolute"
+          },
+          "reads": [
+            "frame_ledger"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5r on the module of S5a and S5b: the banked slab of 144 rigid TIP3P molecules; a frame of half-width a quarter of the side at two positions; rules 1 and 2; 512 frames, 4,096 steps, 10.24 ps, then 64 single steps and the frame opened; the runs of 2026-12-22 that S5R_RESULTS.md names.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "stake": "kernel.stake_s5r",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5R_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "d8527cce676e0cee02e8bc7b1be967bb1905bf296a0a1a0905a7a7ec472c8b8d"
+          },
+          "quote": "after 3,350 calls: both fences, the two unframed runs and the four framed runs, after every frame, every single step and the last step"
+        },
+        {
+          "gate": "the kernel, S5a, S5b and S5r: the committed kernel_s5.wasm meets the referee's pins (S5a 8 gates, S5b 6 gates, S5r 6 gates; S5_RESULTS.md, S5B_RESULTS.md, S5R_RESULTS.md)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "frame_ledger/frame_returns",
+        "of": "reader",
+        "reader": "frame_returns"
+      },
+      "bound": {
+        "value": 1.319e-11,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "stake": "kernel.stake_s5r",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5R_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "d8527cce676e0cee02e8bc7b1be967bb1905bf296a0a1a0905a7a7ec472c8b8d"
+          },
+          "quote": "`|m_work|` reads 3.070e-12 to 1.319e-11 kJ/mol against the derived bound `B` of 2.020e-6 to 6.270e-6"
+        },
+        {
+          "gate": "the kernel, S5a, S5b and S5r: the committed kernel_s5.wasm meets the referee's pins (S5a 8 gates, S5b 6 gates, S5r 6 gates; S5_RESULTS.md, S5B_RESULTS.md, S5R_RESULTS.md)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted in the kernel's text by plants5r.mjs, each caught by the gates on its list",
+      "planted": 12,
+      "caught": 12,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5R_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "d8527cce676e0cee02e8bc7b1be967bb1905bf296a0a1a0905a7a7ec472c8b8d"
+          },
+          "quote": "Six gates are green on two runs with every gate line and read line equal; 12 of 12 plants are caught."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "m_work_largest": {
+      "value": 1.319e-11,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5R_RESULTS.md",
+        "quote": "`|m_work|` reads 3.070e-12 to 1.319e-11 kJ/mol against the derived bound `B` of 2.020e-6 to 6.270e-6"
+      }
+    },
+    "bound_smallest": {
+      "value": 2.02e-06,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5R_RESULTS.md",
+        "quote": "`|m_work|` reads 3.070e-12 to 1.319e-11 kJ/mol against the derived bound `B` of 2.020e-6 to 6.270e-6"
+      }
+    },
+    "frames": {
+      "value": 512,
+      "unit": "frames of 8 steps",
+      "source": {
+        "path": "engine/kernel/S5R_RESULTS.md",
+        "quote": "All four runs return from 512 frames, 4,096 steps, 10.24 ps."
+      }
+    }
+  },
+  "not_claimed": [
+    "S5r is read and not shipped: whether it ships is the research lead's.",
+    "That the fine region of a framed run samples the unframed liquid. Its temperature is reported with no derived bar: 278.90 to 291.22 K against the unframed run's 294.39 K.",
+    "The fine water's path past the horizon: the ratio of the framed run's distance from the unframed run to the unframed run's own displacement reads 0.45 to 0.52 at 16 frames and first reaches 1.0 in frames 56 to 401.",
+    "A frame that moves, more than 144 molecules, or a composite carried without its members."
+  ],
+  "owed": [
+    "The level above the element: `kernel.stake_s5m`, staked and not scored."
+  ]
+}

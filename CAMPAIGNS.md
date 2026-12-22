@@ -1698,7 +1698,11 @@ stands S5r, read at branch (f) with its six gates green on two runs and its ship
 the law between two coarse elements is one rule in two forms, a pair skipped only while its two molecules move
 as one object, with the hand-over between the drift and the force pass. Under both forms the framed slab runs
 512 frames and the frame returns what it borrowed: with everything refined `|m_work|` is `3.1e-12` to `1.3e-11`
-kJ/mol against a derived bound of `2.0e-6` to `6.3e-6`. Five needs sit inside those campaigns
+kJ/mol against a derived bound of `2.0e-6` to `6.3e-6`. The register carries these as statements `holonc` checks
+(`standard/registry/`): S5a as `kernel.water` and S5r as `kernel.water_rule`, each certificate citing its record
+and its module by digest and the CI gate by its line; S5r's stake as `kernel.stake_s5r`, scored at (f); and
+S5m's as `kernel.stake_s5m`, not scored. A kernel stake's frozen bytes are in `engine/kernel/stakes/`, each file
+its freeze commit's text. Five needs sit inside those campaigns
 and are named where they land: momentum on the composite's faces (149), a law between two coarse elements and a
 certificate across a re-root (150), the locality test and the allocator's price (151). Not part of the
 milestone, and unchanged by it: the water is a declared model with no checked relation from the walk; the
@@ -1740,6 +1744,11 @@ long-wave viscosity is campaign 27's; the finest clock is the molecular step.
   198 to 712 kJ/mol, on the steps that refine (scratch, `engine/kernel/s5b_runs/rescue_scratch/README.md`).
   S5r's branch (f) puts the level-2 stake on the second form, in which the pairs between closed composites
   cost nothing; the first form is its control.
+  That stake is frozen as S5m (`engine/SCAFFOLD.md` §15.7, `engine/kernel/SPEC_S5.md` Amendments 21 to 23; in the
+  register `kernel.stake_s5m`, not scored): rule 3, the coarse set at rest on the ground, with a guard of one
+  cell edge, on the slab tiled 3 x 3. Its referee is built and its pins are written
+  (`engine/kernel/pins5m.json`, `PINS5M_SHAPE.md`); the hand-written kernel, its gates and its plants are owed,
+  and no branch is read.
   Needs also a pair search for 1,296 molecules that keeps the `i < j` order of pairs: a refused pair leaves no
   trace in the force pass, so such a search moves no pin (839,160 pair tests a step against S5a's 10,296).
   Records so far: the draft; the stacking condition `hi.step = lo.rate` (`lean/CIRISHolon/Tier.lean`, `stack`)

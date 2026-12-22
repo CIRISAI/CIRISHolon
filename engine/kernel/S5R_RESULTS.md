@@ -135,7 +135,7 @@ The stake itself is the session's, written on the research lead's word of 2026-1
 - Amendment 20: R9's reading of the header's new bytes.
 - In the gate: R1 also reads that the refused `m_set_rule` leaves the header as it was; R3 reads rule 2's object by the script's `k`, so a module that stores another rule is red on R3; `ratio0` is formed from the kernel's own two unframed runs.
 - In the referee: `pin5r` prints the unframed runs' temperature over frames 17 to 512 (not pinned).
-- In the tree: the committed `kernel_s5.wasm` is S5r's module, and `pins5.sha256` and `ci-gates.sh` hold it with `pins5r.json`. Whether S5r ships is the research lead's ruling.
+- In the tree: the committed `kernel_s5.wasm` is S5r's module, and `pins5.sha256` and `ci-gates.sh` hold it with `pins5r.json`. Whether S5r ships is the research lead's ruling. `tools/regen_platform_files.sh` runs `pin5r` and `gate5r.mjs`. The register holds S5r as the statement `kernel.water_rule` and its stake, scored at branch (f), as `kernel.stake_s5r` (`standard/registry/`); the stake and Amendments 18 to 20 are frozen files in `stakes/`, each its freeze commit's text (`stakes/check.sh`).
 
 ## Limits named
 

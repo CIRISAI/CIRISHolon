@@ -36,7 +36,9 @@ that lists every file and every item not copied.
   scratch and is not kept; the pair test on two lanes is. `m_advance` 0.506 to 0.538 ms against `WaterMd`'s
   0.557 to 0.586 the same day. Gates 8 of 8 twice, 36 of 36 plants, the joined half 10 of 10, M0 11 of 11.
   `kernel_s5.wasm` is `a6a863fe…`, 163,809 bytes. `engine/kernel/S5_STEP_BOUND.lean` checks under lean 4.14.0.
-- **Waits on the lead:** whether that margin ships S5a; the two drafts; the texts listed below.
+- **The lead's ruling on that margin:** "Yes ship it and fast forward the work branch". S5a is shipped; the work
+  branch is fast-forwarded. `SCAFFOLD.md` is not edited: its text is shown first.
+- **Waits on the lead:** the two drafts; the texts listed below.
 
 ## Picked back up (2026-12-22): S5a at branch (g)
 

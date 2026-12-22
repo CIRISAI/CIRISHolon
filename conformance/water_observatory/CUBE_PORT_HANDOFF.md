@@ -53,8 +53,14 @@ that lists every file and every item not copied.
 - **The step.** S5b's module takes 0.942 to 0.996 of the time of S5a's module (13 paired readings); its least
   batch is 1.05 to 1.17 times ahead of `WaterMd`'s in 8 of 8 rounds (`node step_time5.mjs`, then
   `cargo run --release -p holon-kernel-ref --example step_time5`).
-- **Waits on the lead:** the ruling on S5b's branch and on whether S5b ships; the stake for a law between two
-  coarse elements; `CAMPAIGNS.md`'s text for S5b; the two drafts; the texts listed below.
+- **The lead's question, "Seems like a rescue is due on the interactions?":** a scratch read on the referee,
+  `engine/kernel/s5b_runs/rescue_scratch/` (no stake, no pin, no kernel text). Two forms, A (pairs of different
+  coarse elements evaluated) and B (the coarse set kicked and drifted as one object), each run 512 frames at two
+  frame positions with no halt and no two oxygens under 2.391 Å. A skips 4.2 % and 4.9 % of pair passes, B
+  26.5 % and 38.1 %. Both warm the framed water: 309 and 318 K under A, 358 and 326 K under B, against 295 K.
+  S5a's law halts in frame 56 at the second position, its ratio past 1.0 at frame 28.
+- **Waits on the lead:** the ruling on S5b's branch and on whether S5b ships; which form of the law between two
+  coarse elements is staked; `CAMPAIGNS.md`'s text for S5b; the two drafts; the texts listed below.
 
 ## Picked back up (2026-12-22): S5a at branch (g)
 

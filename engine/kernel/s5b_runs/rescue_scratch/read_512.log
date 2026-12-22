@@ -1,0 +1,211 @@
+unframed: the oxygens' mean displacement after frame 16: (0.0113, 0.0039, 0.3067) A
+unframed: the oxygens' mean displacement after frame 64: (0.0470, 0.0206, 1.2392) A
+unframed: the oxygens' mean displacement after frame 128: (0.0845, 0.0387, 2.3987) A
+unframed: the oxygens' mean displacement after frame 512: (0.3469, 0.1937, 3.9448) A
+
+######## frame centre (0.5, 0.5) side, half 0.25 side
+|S| 18; unframed m_temp after frames 16, 64, 512: 304.19, 286.04, 295.98 K
+
+== variant 0: S5a's law (coarse pairs skipped, each element on its own velocity)
+  frame   4: ratio 0.002758 (fu 0.001510 A, uu 0.547638 A); m_temp   259.39 K; fine 117 at   311.19 K; coarse  27; cc 2.623 cf 2.515 ff 2.541; In   19; |E - W - E0| 1.708e1
+  frame   8: ratio 0.196706 (fu 0.193354 A, uu 0.982961 A); m_temp   150.31 K; fine  69 at   278.67 K; coarse  75; cc 2.318 cf 2.555 ff 2.573; In    0; |E - W - E0| 2.459e1
+  frame  16: ratio 0.479750 (fu 0.740862 A, uu 1.544268 A); m_temp   167.81 K; fine  66 at   316.30 K; coarse  78; cc 1.769 cf 2.549 ff 2.541; In  453; |E - W - E0| 5.891e1
+  frame  32: ratio 0.764941 (fu 1.906858 A, uu 2.492819 A); m_temp   199.62 K; fine  68 at   358.08 K; coarse  76; cc 0.306 cf 2.531 ff 2.638; In    0; |E - W - E0| 6.656e1
+  frame  43: ratio 0.865325 (fu 2.502163 A, uu 2.891589 A); m_temp  1240.52 K; fine  64 at   396.01 K; coarse  80; cc 0.393 cf 2.494 ff 2.648; In   49; |E - W - E0| 1.397e3
+  frame  58: ratio 0.833505 (fu 2.824738 A, uu 3.388987 A); m_temp   908.57 K; fine  60 at  1108.20 K; coarse  84; cc 0.601 cf 2.517 ff 2.586; In    0; |E - W - E0| 1.373e3
+  HALT in frame 59; frames read 58
+  first frame with ratio >= 1.0: None; largest ratio 0.892765 at frame 40
+  ratio at 16, 32, 64, 128, 256, 512: 0.4797, 0.7649, -, -, -, -
+  the same with each run's mean displacement taken out: 0.4902, 0.8057, -, -, -, -; first >= 1.0: None
+  fine molecules' mean temperature over the frames after 16: 613.31 K (42 frames)
+  frames after 16, weighted by molecules: fine 592.36 K (67.9 a frame), coarse with banked velocities put back 758.35 K (76.1 a frame), all 680.05 K; mean m_e_pot -2438.58 kJ/mol
+  molecules wholly inside the box, frames after 16: mean temperature 414.66 K, mean number 16.4 (42 frames); largest |change of p_x or p_y| 7.435e-9 amu A/ps
+  fine molecules' temperature: least 278.67 K (frame 8), largest 1451.89 K (frame 46)
+  smallest O-O: coarse-coarse of different elements 0.197 A (frame 52), coarse-fine 2.058 A (frame 47), fine-fine 2.244 A (frame 54)
+  In pairs 3077; smallest O-O 1.770 A (frame 43), smallest site-site 1.209 A (frame 43), largest pair energy 2.515871e3 kJ/mol (frame 43)
+  ledger rows 114; m_work -1.299552638e16 kJ/mol (rows' sum 3.833606595e3); largest |E - W - E0| 1.504e3 kJ/mol (frame 53); m_wander 4.581e40
+  pair passes: evaluated 1120694 , skipped 400750 (26.3 % skipped); transitions 378; refusals 4342; momentum peak 3.759e12 against bound 6.400e6
+
+== variant 1: A: pairs of different coarse elements evaluated
+  frame   4: ratio 0.002749 (fu 0.001505 A, uu 0.547638 A); m_temp   259.15 K; fine 117 at   311.20 K; coarse  27; cc 2.624 cf 2.516 ff 2.541; In    3; |E - W - E0| 1.628e1
+  frame   8: ratio 0.187677 (fu 0.184479 A, uu 0.982961 A); m_temp   166.85 K; fine  74 at   290.44 K; coarse  70; cc 2.602 cf 2.573 ff 2.570; In    0; |E - W - E0| 1.779e1
+  frame  16: ratio 0.447696 (fu 0.691363 A, uu 1.544268 A); m_temp   147.67 K; fine  68 at   271.50 K; coarse  76; cc 2.639 cf 2.575 ff 2.529; In   15; |E - W - E0| 2.036e1
+  frame  32: ratio 0.669371 (fu 1.668622 A, uu 2.492819 A); m_temp   124.32 K; fine  51 at   287.64 K; coarse  93; cc 2.541 cf 2.542 ff 2.480; In    0; |E - W - E0| 2.816e1
+  frame  43: ratio 0.784384 (fu 2.268115 A, uu 2.891589 A); m_temp   133.59 K; fine  49 at   309.74 K; coarse  95; cc 2.630 cf 2.623 ff 2.601; In    0; |E - W - E0| 2.486e1
+  frame  58: ratio 0.802719 (fu 2.720402 A, uu 3.388987 A); m_temp   133.75 K; fine  57 at   269.23 K; coarse  87; cc 2.629 cf 2.527 ff 2.575; In    0; |E - W - E0| 2.065e1
+  frame  64: ratio 0.820656 (fu 2.893697 A, uu 3.526080 A); m_temp   158.76 K; fine  66 at   302.19 K; coarse  78; cc 2.544 cf 2.560 ff 2.643; In    0; |E - W - E0| 3.747e0
+  frame  96: ratio 0.889681 (fu 3.959005 A, uu 4.449917 A); m_temp   173.81 K; fine  72 at   301.17 K; coarse  72; cc 2.651 cf 2.582 ff 2.601; In    0; |E - W - E0| 4.057e1
+  frame 128: ratio 0.754881 (fu 4.238615 A, uu 5.614946 A); m_temp   172.59 K; fine  71 at   311.50 K; coarse  73; cc 2.576 cf 2.581 ff 2.615; In    0; |E - W - E0| 3.533e1
+  frame 192: ratio 0.874313 (fu 5.984830 A, uu 6.845184 A); m_temp   161.80 K; fine  65 at   316.61 K; coarse  79; cc 2.448 cf 2.585 ff 2.548; In    0; |E - W - E0| 2.565e1
+  frame 256: ratio 0.901837 (fu 6.872918 A, uu 7.621020 A); m_temp   173.57 K; fine  71 at   314.48 K; coarse  73; cc 2.669 cf 2.593 ff 2.566; In    0; |E - W - E0| 1.928e1
+  frame 384: ratio 0.991837 (fu 9.281066 A, uu 9.357447 A); m_temp   184.04 K; fine  75 at   320.77 K; coarse  69; cc 2.577 cf 2.615 ff 2.581; In    0; |E - W - E0| 4.433e1
+  frame 512: ratio 1.092448 (fu 10.100619 A, uu 9.245859 A); m_temp   185.08 K; fine  75 at   307.07 K; coarse  69; cc 2.610 cf 2.632 ff 2.576; In    0; |E - W - E0| 3.984e1
+  no halt in 512 frames
+  first frame with ratio >= 1.0: Some(388); largest ratio 1.092448 at frame 512
+  ratio at 16, 32, 64, 128, 256, 512: 0.4477, 0.6694, 0.8207, 0.7549, 0.9018, 1.0924
+  the same with each run's mean displacement taken out: 0.4578, 0.7051, 0.9355, 0.9336, 1.1090, 1.1868; first >= 1.0: Some(76)
+  fine molecules' mean temperature over the frames after 16: 303.54 K (496 frames)
+  frames after 16, weighted by molecules: fine 303.89 K (70.4 a frame), coarse with banked velocities put back 313.90 K (73.6 a frame), all 309.01 K; mean m_e_pot -3644.96 kJ/mol
+  molecules wholly inside the box, frames after 16: mean temperature 296.81 K, mean number 11.7 (496 frames); largest |change of p_x or p_y| 1.933e-8 amu A/ps
+  fine molecules' temperature: least 243.90 K (frame 57), largest 360.43 K (frame 185)
+  smallest O-O: coarse-coarse of different elements 2.448 A (frame 192), coarse-fine 2.443 A (frame 118), fine-fine 2.433 A (frame 222)
+  In pairs 810; smallest O-O 2.491 A (frame 296), smallest site-site 1.583 A (frame 296), largest pair energy 1.955903e1 kJ/mol (frame 296)
+  ledger rows 238; m_work 4.454439264e2 kJ/mol (rows' sum 4.454439264e2); largest |E - W - E0| 7.271e1 kJ/mol (frame 413); m_wander 7.669e1
+  pair passes: evaluated 12931434 , skipped 571349 (4.2 % skipped); transitions 709; refusals 30327; momentum peak 2.856e3 against bound 3.653e-5
+
+== variant 2: B: the coarse set kicked and drifted as one object
+  frame   4: ratio 0.003387 (fu 0.001855 A, uu 0.547638 A); m_temp   259.85 K; fine 117 at   310.81 K; coarse  27; cc 2.655 cf 2.534 ff 2.541; In   20; |E - W - E0| 1.775e1
+  frame   8: ratio 0.222244 (fu 0.218457 A, uu 0.982961 A); m_temp   169.23 K; fine  76 at   291.42 K; coarse  68; cc 2.541 cf 2.565 ff 2.567; In    0; |E - W - E0| 2.060e1
+  frame  16: ratio 0.499810 (fu 0.771841 A, uu 1.544268 A); m_temp   152.31 K; fine  67 at   296.38 K; coarse  77; cc 2.572 cf 2.528 ff 2.569; In    0; |E - W - E0| 4.055e1
+  frame  32: ratio 0.711869 (fu 1.774559 A, uu 2.492819 A); m_temp   157.91 K; fine  61 at   328.67 K; coarse  83; cc 2.572 cf 2.557 ff 2.543; In   77; |E - W - E0| 1.085e1
+  frame  43: ratio 0.792520 (fu 2.291642 A, uu 2.891589 A); m_temp   159.04 K; fine  60 at   336.88 K; coarse  84; cc 2.572 cf 2.572 ff 2.612; In    0; |E - W - E0| 3.041e0
+  frame  58: ratio 0.873376 (fu 2.959860 A, uu 3.388987 A); m_temp   132.41 K; fine  58 at   278.07 K; coarse  86; cc 2.572 cf 2.514 ff 2.547; In  142; |E - W - E0| 4.109e0
+  frame  64: ratio 0.930031 (fu 3.279363 A, uu 3.526080 A); m_temp   135.03 K; fine  58 at   283.10 K; coarse  86; cc 2.572 cf 2.512 ff 2.498; In  140; |E - W - E0| 1.753e1
+  frame  96: ratio 0.889231 (fu 3.957005 A, uu 4.449917 A); m_temp   172.40 K; fine  66 at   329.14 K; coarse  78; cc 2.572 cf 2.556 ff 2.563; In    0; |E - W - E0| 3.987e1
+  frame 128: ratio 0.877702 (fu 4.928251 A, uu 5.614946 A); m_temp   173.91 K; fine  66 at   332.04 K; coarse  78; cc 2.572 cf 2.575 ff 2.642; In    0; |E - W - E0| 1.196e1
+  frame 192: ratio 0.870975 (fu 5.961985 A, uu 6.845184 A); m_temp   160.88 K; fine  66 at   297.47 K; coarse  78; cc 2.572 cf 2.583 ff 2.585; In    0; |E - W - E0| 3.013e1
+  frame 256: ratio 0.854239 (fu 6.510174 A, uu 7.621020 A); m_temp   191.06 K; fine  65 at   373.79 K; coarse  79; cc 2.655 cf 2.635 ff 2.639; In    0; |E - W - E0| 3.891e1
+  frame 384: ratio 1.018026 (fu 9.526119 A, uu 9.357447 A); m_temp   193.86 K; fine  68 at   371.12 K; coarse  76; cc 2.655 cf 2.537 ff 2.558; In    0; |E - W - E0| 3.051e0
+  frame 512: ratio 0.987325 (fu 9.128671 A, uu 9.245859 A); m_temp   201.16 K; fine  68 at   388.33 K; coarse  76; cc 2.655 cf 2.541 ff 2.579; In    0; |E - W - E0| 2.657e1
+  no halt in 512 frames
+  first frame with ratio >= 1.0: Some(334); largest ratio 1.032343 at frame 409
+  ratio at 16, 32, 64, 128, 256, 512: 0.4998, 0.7119, 0.9300, 0.8777, 0.8542, 0.9873
+  the same with each run's mean displacement taken out: 0.5109, 0.7501, 1.0601, 1.0848, 1.0516, 1.0657; first >= 1.0: Some(60)
+  fine molecules' mean temperature over the frames after 16: 365.60 K (496 frames)
+  frames after 16, weighted by molecules: fine 366.48 K (66.6 a frame), coarse with banked velocities put back 350.87 K (77.4 a frame), all 358.09 K; mean m_e_pot -2730.62 kJ/mol
+  molecules wholly inside the box, frames after 16: mean temperature 353.04 K, mean number 13.2 (496 frames); largest |change of p_x or p_y| 9.626e-9 amu A/ps
+  fine molecules' temperature: least 278.07 K (frame 58), largest 471.87 K (frame 277)
+  smallest O-O: coarse-coarse of different elements 2.533 A (frame 200), coarse-fine 2.439 A (frame 271), fine-fine 2.396 A (frame 466)
+  In pairs 7812; smallest O-O 2.500 A (frame 201), smallest site-site 1.234 A (frame 201), largest pair energy 3.841219e1 kJ/mol (frame 106)
+  ledger rows 358; m_work 1.462279722e3 kJ/mol (rows' sum 1.462279722e3); largest |E - W - E0| 5.911e1 kJ/mol (frame 157); m_wander 6.273e1
+  pair passes: evaluated 9842183 , skipped 3552534 (26.5 % skipped); transitions 768; refusals 32673; momentum peak 5.415e3 against bound 3.577e-5
+
+== variant 9: floor: the unframed law, one coordinate moved by 1e-10 A
+  frame   4: ratio 0.000000 (fu 0.000000 A, uu 0.547638 A); m_temp   315.78 K; fine 144 at   315.78 K; coarse   0; cc inf cf inf ff 2.541; In    0; |E - W - E0| 1.486e1
+  frame   8: ratio 0.000000 (fu 0.000000 A, uu 0.982961 A); m_temp   293.81 K; fine 144 at   293.81 K; coarse   0; cc inf cf inf ff 2.548; In    0; |E - W - E0| 1.160e1
+  frame  16: ratio 0.000000 (fu 0.000000 A, uu 1.544268 A); m_temp   304.19 K; fine 144 at   304.19 K; coarse   0; cc inf cf inf ff 2.554; In    0; |E - W - E0| 4.686e0
+  frame  32: ratio 0.000000 (fu 0.000000 A, uu 2.492819 A); m_temp   292.57 K; fine 144 at   292.57 K; coarse   0; cc inf cf inf ff 2.504; In    0; |E - W - E0| 2.301e1
+  frame  43: ratio 0.000000 (fu 0.000000 A, uu 2.891589 A); m_temp   300.40 K; fine 144 at   300.40 K; coarse   0; cc inf cf inf ff 2.531; In    0; |E - W - E0| 7.982e0
+  frame  58: ratio 0.000000 (fu 0.000001 A, uu 3.388987 A); m_temp   292.88 K; fine 144 at   292.88 K; coarse   0; cc inf cf inf ff 2.525; In    0; |E - W - E0| 1.101e1
+  frame  64: ratio 0.000001 (fu 0.000003 A, uu 3.526080 A); m_temp   286.04 K; fine 144 at   286.04 K; coarse   0; cc inf cf inf ff 2.495; In    0; |E - W - E0| 1.249e1
+  frame  96: ratio 0.000998 (fu 0.004441 A, uu 4.449917 A); m_temp   294.22 K; fine 144 at   294.22 K; coarse   0; cc inf cf inf ff 2.555; In    0; |E - W - E0| 1.482e0
+  frame 128: ratio 0.230430 (fu 1.293854 A, uu 5.614946 A); m_temp   292.91 K; fine 144 at   292.91 K; coarse   0; cc inf cf inf ff 2.578; In    0; |E - W - E0| 1.432e1
+  frame 192: ratio 0.675600 (fu 4.624604 A, uu 6.845184 A); m_temp   313.55 K; fine 144 at   313.55 K; coarse   0; cc inf cf inf ff 2.541; In    0; |E - W - E0| 2.827e0
+  frame 256: ratio 0.787679 (fu 6.002915 A, uu 7.621020 A); m_temp   287.92 K; fine 144 at   287.92 K; coarse   0; cc inf cf inf ff 2.459; In    0; |E - W - E0| 1.469e1
+  frame 384: ratio 0.864336 (fu 8.087980 A, uu 9.357447 A); m_temp   302.22 K; fine 144 at   302.22 K; coarse   0; cc inf cf inf ff 2.549; In    0; |E - W - E0| 1.257e1
+  frame 512: ratio 1.039659 (fu 9.612537 A, uu 9.245859 A); m_temp   302.80 K; fine 144 at   302.80 K; coarse   0; cc inf cf inf ff 2.566; In    0; |E - W - E0| 1.824e1
+  no halt in 512 frames
+  first frame with ratio >= 1.0: Some(487); largest ratio 1.047631 at frame 501
+  ratio at 16, 32, 64, 128, 256, 512: 0.0000, 0.0000, 0.0000, 0.2304, 0.7877, 1.0397
+  the same with each run's mean displacement taken out: 0.0000, 0.0000, 0.0000, 0.2839, 0.9684, 1.1514; first >= 1.0: Some(279)
+  fine molecules' mean temperature over the frames after 16: 295.06 K (496 frames)
+  frames after 16, weighted by molecules: fine 295.06 K (144.0 a frame), coarse with banked velocities put back NaN K (0.0 a frame), all 295.06 K; mean m_e_pot -4450.92 kJ/mol
+  molecules wholly inside the box, frames after 16: mean temperature 299.38 K, mean number 15.7 (496 frames); largest |change of p_x or p_y| 2.271e-8 amu A/ps
+  fine molecules' temperature: least 263.88 K (frame 25), largest 330.70 K (frame 500)
+  smallest O-O: coarse-coarse of different elements inf A (frame 0), coarse-fine inf A (frame 0), fine-fine 2.437 A (frame 348)
+  In pairs 0; smallest O-O inf A (frame 0), smallest site-site inf A (frame 0), largest pair energy -inf kJ/mol (frame 0)
+  ledger rows 0; m_work 0.000000000e0 kJ/mol (rows' sum 0.000000000e0); largest |E - W - E0| 4.101e1 kJ/mol (frame 267); m_wander 4.875e1
+  pair passes: evaluated 0 , skipped 0 (0.0 % skipped); transitions 0; refusals 0; momentum peak 4.186e3 against bound 3.925e-5
+
+######## frame centre (0.25, 0.75) side, half 0.25 side
+|S| 20; unframed m_temp after frames 16, 64, 512: 304.19, 286.04, 295.98 K
+
+== variant 0: S5a's law (coarse pairs skipped, each element on its own velocity)
+  frame   4: ratio 0.007164 (fu 0.003254 A, uu 0.454248 A); m_temp   248.21 K; fine 111 at   308.25 K; coarse  33; cc 2.444 cf 2.555 ff 2.541; In    0; |E - W - E0| 2.119e0
+  frame   8: ratio 0.140678 (fu 0.103757 A, uu 0.737554 A); m_temp   139.01 K; fine  61 at   273.90 K; coarse  83; cc 2.017 cf 2.565 ff 2.606; In    0; |E - W - E0| 1.251e1
+  frame  16: ratio 0.468767 (fu 0.522719 A, uu 1.115095 A); m_temp   163.26 K; fine  62 at   306.54 K; coarse  82; cc 0.957 cf 2.592 ff 2.611; In    0; |E - W - E0| 2.787e0
+  frame  32: ratio 1.627838 (fu 2.588448 A, uu 1.590114 A); m_temp  1045.15 K; fine  66 at  1863.13 K; coarse  78; cc 0.748 cf 2.489 ff 2.334; In    0; |E - W - E0| 1.783e3
+  frame  43: ratio 2.934663 (fu 5.336024 A, uu 1.818275 A); m_temp   886.36 K; fine  58 at  1497.20 K; coarse  86; cc 0.737 cf 2.500 ff 2.599; In    0; |E - W - E0| 1.781e3
+  HALT in frame 56; frames read 55
+  first frame with ratio >= 1.0: Some(28); largest ratio 3.278318 at frame 55
+  ratio at 16, 32, 64, 128, 256, 512: 0.4688, 1.6278, -, -, -, -
+  the same with each run's mean displacement taken out: 0.5004, 1.9128, -, -, -, -; first >= 1.0: Some(27)
+  fine molecules' mean temperature over the frames after 16: 119839099330960672.00 K (39 frames)
+  frames after 16, weighted by molecules: fine 114087615871138064.00 K (62.0 a frame), coarse with banked velocities put back 138773907.10 K (82.0 a frame), all 49100742166039608.00 K; mean m_e_pot 62941886.59 kJ/mol
+  molecules wholly inside the box, frames after 16: mean temperature 1165.49 K, mean number 13.6 (39 frames); largest |change of p_x or p_y| 3.228e0 amu A/ps
+  fine molecules' temperature: least 273.90 K (frame 8), largest 4672352854728454144.00 K (frame 55)
+  smallest O-O: coarse-coarse of different elements 0.557 A (frame 47), coarse-fine 2.112 A (frame 20), fine-fine 2.010 A (frame 26)
+  In pairs 842; smallest O-O 0.982 A (frame 53), smallest site-site 0.815 A (frame 53), largest pair energy 3.029190e6 kJ/mol (frame 53)
+  ledger rows 42; m_work 3.420010739e6 kJ/mol (rows' sum 3.420023805e6); largest |E - W - E0| 1.053e21 kJ/mol (frame 55); m_wander 1.035e47
+  pair passes: evaluated 933263 , skipped 409439 (30.5 % skipped); transitions 153; refusals 4532; momentum peak 3.510e11 against bound 8.521e9
+
+== variant 1: A: pairs of different coarse elements evaluated
+  frame   4: ratio 0.007176 (fu 0.003260 A, uu 0.454248 A); m_temp   247.90 K; fine 111 at   308.22 K; coarse  33; cc 2.517 cf 2.559 ff 2.541; In    0; |E - W - E0| 1.108e0
+  frame   8: ratio 0.145754 (fu 0.107502 A, uu 0.737554 A); m_temp   140.17 K; fine  61 at   278.92 K; coarse  83; cc 2.608 cf 2.581 ff 2.606; In    0; |E - W - E0| 1.331e1
+  frame  16: ratio 0.505379 (fu 0.563546 A, uu 1.115095 A); m_temp   133.82 K; fine  57 at   284.11 K; coarse  87; cc 2.604 cf 2.544 ff 2.567; In    0; |E - W - E0| 1.594e1
+  frame  32: ratio 0.696154 (fu 1.106964 A, uu 1.590114 A); m_temp   177.96 K; fine  69 at   330.65 K; coarse  75; cc 2.539 cf 2.485 ff 2.596; In    1; |E - W - E0| 2.281e1
+  frame  43: ratio 0.832090 (fu 1.512969 A, uu 1.818275 A); m_temp   163.65 K; fine  66 at   312.45 K; coarse  78; cc 2.611 cf 2.578 ff 2.599; In    0; |E - W - E0| 1.853e1
+  frame  58: ratio 0.938692 (fu 2.056750 A, uu 2.191082 A); m_temp   154.38 K; fine  61 at   314.56 K; coarse  83; cc 2.561 cf 2.516 ff 2.563; In    3; |E - W - E0| 1.027e1
+  frame  64: ratio 0.955093 (fu 2.267727 A, uu 2.374352 A); m_temp   153.84 K; fine  64 at   311.71 K; coarse  80; cc 2.647 cf 2.538 ff 2.560; In    0; |E - W - E0| 1.080e1
+  frame  96: ratio 0.922077 (fu 3.077822 A, uu 3.337922 A); m_temp   144.58 K; fine  62 at   290.62 K; coarse  82; cc 2.615 cf 2.536 ff 2.487; In    0; |E - W - E0| 2.378e1
+  frame 128: ratio 0.853931 (fu 3.687082 A, uu 4.317777 A); m_temp   157.25 K; fine  68 at   291.67 K; coarse  76; cc 2.579 cf 2.511 ff 2.588; In   10; |E - W - E0| 2.161e1
+  frame 192: ratio 0.631450 (fu 3.335879 A, uu 5.282888 A); m_temp   177.66 K; fine  64 at   353.19 K; coarse  80; cc 2.610 cf 2.497 ff 2.512; In    0; |E - W - E0| 2.720e1
+  frame 256: ratio 0.681972 (fu 5.040092 A, uu 7.390470 A); m_temp   143.81 K; fine  62 at   292.25 K; coarse  82; cc 2.605 cf 2.612 ff 2.555; In    0; |E - W - E0| 2.895e1
+  frame 384: ratio 0.838245 (fu 7.485371 A, uu 8.929813 A); m_temp   148.03 K; fine  56 at   319.33 K; coarse  88; cc 2.606 cf 2.605 ff 2.567; In    0; |E - W - E0| 2.377e1
+  frame 512: ratio 1.006682 (fu 9.660998 A, uu 9.596868 A); m_temp   170.10 K; fine  60 at   349.46 K; coarse  84; cc 2.579 cf 2.610 ff 2.558; In    0; |E - W - E0| 4.004e1
+  no halt in 512 frames
+  first frame with ratio >= 1.0: Some(496); largest ratio 1.013574 at frame 502
+  ratio at 16, 32, 64, 128, 256, 512: 0.5054, 0.6962, 0.9551, 0.8539, 0.6820, 1.0067
+  the same with each run's mean displacement taken out: 0.5391, 0.8171, 1.2553, 1.0503, 0.9364, 1.0559; first >= 1.0: Some(39)
+  fine molecules' mean temperature over the frames after 16: 322.59 K (496 frames)
+  frames after 16, weighted by molecules: fine 322.16 K (60.4 a frame), coarse with banked velocities put back 315.54 K (83.6 a frame), all 318.32 K; mean m_e_pot -3461.77 kJ/mol
+  molecules wholly inside the box, frames after 16: mean temperature 326.19 K, mean number 16.1 (496 frames); largest |change of p_x or p_y| 1.380e-8 amu A/ps
+  fine molecules' temperature: least 257.77 K (frame 133), largest 402.95 K (frame 452)
+  smallest O-O: coarse-coarse of different elements 2.443 A (frame 443), coarse-fine 2.448 A (frame 474), fine-fine 2.456 A (frame 391)
+  In pairs 763; smallest O-O 2.472 A (frame 93), smallest site-site 1.526 A (frame 437), largest pair energy 2.835841e1 kJ/mol (frame 449)
+  ledger rows 362; m_work 7.361632827e2 kJ/mol (rows' sum 7.361632827e2); largest |E - W - E0| 5.182e1 kJ/mol (frame 498); m_wander 5.918e1
+  pair passes: evaluated 12522130 , skipped 650105 (4.9 % skipped); transitions 862; refusals 37178; momentum peak 5.330e3 against bound 3.618e-5
+
+== variant 2: B: the coarse set kicked and drifted as one object
+  frame   4: ratio 0.007347 (fu 0.003337 A, uu 0.454248 A); m_temp   247.65 K; fine 111 at   308.95 K; coarse  33; cc 2.511 cf 2.547 ff 2.541; In    0; |E - W - E0| 1.721e0
+  frame   8: ratio 0.139738 (fu 0.103064 A, uu 0.737554 A); m_temp   169.27 K; fine  74 at   292.21 K; coarse  70; cc 2.511 cf 2.580 ff 2.571; In  282; |E - W - E0| 1.301e1
+  frame  16: ratio 0.446325 (fu 0.497695 A, uu 1.115095 A); m_temp   158.80 K; fine  65 at   313.07 K; coarse  79; cc 2.511 cf 2.561 ff 2.550; In    0; |E - W - E0| 1.882e1
+  frame  32: ratio 0.611596 (fu 0.972508 A, uu 1.590114 A); m_temp   174.04 K; fine  66 at   332.65 K; coarse  78; cc 2.511 cf 2.556 ff 2.575; In    0; |E - W - E0| 3.210e1
+  frame  43: ratio 0.740511 (fu 1.346453 A, uu 1.818275 A); m_temp   158.22 K; fine  60 at   323.96 K; coarse  84; cc 2.511 cf 2.606 ff 2.556; In    0; |E - W - E0| 1.354e1
+  frame  58: ratio 0.848014 (fu 1.858068 A, uu 2.191082 A); m_temp   155.71 K; fine  58 at   322.34 K; coarse  86; cc 2.511 cf 2.492 ff 2.531; In    0; |E - W - E0| 2.833e1
+  frame  64: ratio 0.857311 (fu 2.035559 A, uu 2.374352 A); m_temp   161.80 K; fine  58 at   339.55 K; coarse  86; cc 2.511 cf 2.561 ff 2.618; In    0; |E - W - E0| 2.034e1
+  frame  96: ratio 0.916807 (fu 3.060231 A, uu 3.337922 A); m_temp   143.72 K; fine  58 at   296.16 K; coarse  86; cc 2.511 cf 2.630 ff 2.615; In    0; |E - W - E0| 2.116e1
+  frame 128: ratio 0.950266 (fu 4.103035 A, uu 4.317777 A); m_temp   146.98 K; fine  60 at   294.82 K; coarse  84; cc 2.511 cf 2.580 ff 2.575; In    0; |E - W - E0| 3.061e1
+  frame 192: ratio 0.849346 (fu 4.487001 A, uu 5.282888 A); m_temp   152.69 K; fine  58 at   320.56 K; coarse  86; cc 2.511 cf 2.586 ff 2.596; In    0; |E - W - E0| 2.977e1
+  frame 256: ratio 0.774741 (fu 5.725701 A, uu 7.390470 A); m_temp   140.93 K; fine  58 at   294.33 K; coarse  86; cc 2.511 cf 2.576 ff 2.580; In    0; |E - W - E0| 2.654e1
+  frame 384: ratio 0.905444 (fu 8.085445 A, uu 8.929813 A); m_temp   139.43 K; fine  51 at   322.83 K; coarse  93; cc 2.511 cf 2.578 ff 2.597; In    0; |E - W - E0| 2.847e1
+  frame 512: ratio 0.959692 (fu 9.210035 A, uu 9.596868 A); m_temp   157.41 K; fine  60 at   320.78 K; coarse  84; cc 2.511 cf 2.585 ff 2.532; In    0; |E - W - E0| 4.844e1
+  no halt in 512 frames
+  first frame with ratio >= 1.0: Some(138); largest ratio 1.012343 at frame 143
+  ratio at 16, 32, 64, 128, 256, 512: 0.4463, 0.6116, 0.8573, 0.9503, 0.7747, 0.9597
+  the same with each run's mean displacement taken out: 0.4766, 0.7183, 1.1261, 1.1724, 1.0584, 1.0774; first >= 1.0: Some(46)
+  fine molecules' mean temperature over the frames after 16: 312.44 K (496 frames)
+  frames after 16, weighted by molecules: fine 312.36 K (55.9 a frame), coarse with banked velocities put back 334.26 K (88.1 a frame), all 325.76 K; mean m_e_pot -2417.53 kJ/mol
+  molecules wholly inside the box, frames after 16: mean temperature 312.98 K, mean number 16.4 (496 frames); largest |change of p_x or p_y| 1.449e-8 amu A/ps
+  fine molecules' temperature: least 256.91 K (frame 28), largest 375.06 K (frame 180)
+  smallest O-O: coarse-coarse of different elements 2.511 A (frame 256), coarse-fine 2.391 A (frame 218), fine-fine 2.423 A (frame 460)
+  In pairs 3915; smallest O-O 2.562 A (frame 484), smallest site-site 1.485 A (frame 485), largest pair energy 2.628490e1 kJ/mol (frame 485)
+  ledger rows 224; m_work 1.477417103e3 kJ/mol (rows' sum 1.477417103e3); largest |E - W - E0| 4.844e1 kJ/mol (frame 512); m_wander 4.975e1
+  pair passes: evaluated 8333693 , skipped 5126719 (38.1 % skipped); transitions 508; refusals 31002; momentum peak 4.285e3 against bound 3.464e-5
+
+== variant 9: floor: the unframed law, one coordinate moved by 1e-10 A
+  frame   4: ratio 0.000000 (fu 0.000000 A, uu 0.454248 A); m_temp   315.78 K; fine 144 at   315.78 K; coarse   0; cc inf cf inf ff 2.541; In    0; |E - W - E0| 1.486e1
+  frame   8: ratio 0.000000 (fu 0.000000 A, uu 0.737554 A); m_temp   293.81 K; fine 144 at   293.81 K; coarse   0; cc inf cf inf ff 2.548; In    0; |E - W - E0| 1.160e1
+  frame  16: ratio 0.000000 (fu 0.000000 A, uu 1.115095 A); m_temp   304.19 K; fine 144 at   304.19 K; coarse   0; cc inf cf inf ff 2.554; In    0; |E - W - E0| 4.686e0
+  frame  32: ratio 0.000000 (fu 0.000000 A, uu 1.590114 A); m_temp   292.57 K; fine 144 at   292.57 K; coarse   0; cc inf cf inf ff 2.504; In    0; |E - W - E0| 2.301e1
+  frame  43: ratio 0.000000 (fu 0.000000 A, uu 1.818275 A); m_temp   300.40 K; fine 144 at   300.40 K; coarse   0; cc inf cf inf ff 2.531; In    0; |E - W - E0| 7.982e0
+  frame  58: ratio 0.000000 (fu 0.000000 A, uu 2.191082 A); m_temp   292.88 K; fine 144 at   292.88 K; coarse   0; cc inf cf inf ff 2.525; In    0; |E - W - E0| 1.101e1
+  frame  64: ratio 0.000001 (fu 0.000003 A, uu 2.374352 A); m_temp   286.04 K; fine 144 at   286.04 K; coarse   0; cc inf cf inf ff 2.495; In    0; |E - W - E0| 1.249e1
+  frame  96: ratio 0.001523 (fu 0.005085 A, uu 3.337922 A); m_temp   294.22 K; fine 144 at   294.22 K; coarse   0; cc inf cf inf ff 2.555; In    0; |E - W - E0| 1.482e0
+  frame 128: ratio 0.365053 (fu 1.576219 A, uu 4.317777 A); m_temp   292.91 K; fine 144 at   292.91 K; coarse   0; cc inf cf inf ff 2.578; In    0; |E - W - E0| 1.432e1
+  frame 192: ratio 0.765006 (fu 4.041443 A, uu 5.282888 A); m_temp   313.55 K; fine 144 at   313.55 K; coarse   0; cc inf cf inf ff 2.541; In    0; |E - W - E0| 2.827e0
+  frame 256: ratio 0.752739 (fu 5.563099 A, uu 7.390470 A); m_temp   287.92 K; fine 144 at   287.92 K; coarse   0; cc inf cf inf ff 2.459; In    0; |E - W - E0| 1.469e1
+  frame 384: ratio 0.898135 (fu 8.020177 A, uu 8.929813 A); m_temp   302.22 K; fine 144 at   302.22 K; coarse   0; cc inf cf inf ff 2.549; In    0; |E - W - E0| 1.257e1
+  frame 512: ratio 0.962837 (fu 9.240217 A, uu 9.596868 A); m_temp   302.80 K; fine 144 at   302.80 K; coarse   0; cc inf cf inf ff 2.566; In    0; |E - W - E0| 1.824e1
+  no halt in 512 frames
+  first frame with ratio >= 1.0: Some(416); largest ratio 1.046445 at frame 426
+  ratio at 16, 32, 64, 128, 256, 512: 0.0000, 0.0000, 0.0000, 0.3651, 0.7527, 0.9628
+  the same with each run's mean displacement taken out: 0.0000, 0.0000, 0.0000, 0.4507, 1.0294, 1.1637; first >= 1.0: Some(187)
+  fine molecules' mean temperature over the frames after 16: 295.06 K (496 frames)
+  frames after 16, weighted by molecules: fine 295.06 K (144.0 a frame), coarse with banked velocities put back NaN K (0.0 a frame), all 295.06 K; mean m_e_pot -4450.92 kJ/mol
+  molecules wholly inside the box, frames after 16: mean temperature 290.01 K, mean number 15.5 (496 frames); largest |change of p_x or p_y| 2.271e-8 amu A/ps
+  fine molecules' temperature: least 263.88 K (frame 25), largest 330.70 K (frame 500)
+  smallest O-O: coarse-coarse of different elements inf A (frame 0), coarse-fine inf A (frame 0), fine-fine 2.437 A (frame 348)
+  In pairs 0; smallest O-O inf A (frame 0), smallest site-site inf A (frame 0), largest pair energy -inf kJ/mol (frame 0)
+  ledger rows 0; m_work 0.000000000e0 kJ/mol (rows' sum 0.000000000e0); largest |E - W - E0| 4.101e1 kJ/mol (frame 267); m_wander 4.875e1
+  pair passes: evaluated 0 , skipped 0 (0.0 % skipped); transitions 0; refusals 0; momentum peak 4.186e3 against bound 3.925e-5

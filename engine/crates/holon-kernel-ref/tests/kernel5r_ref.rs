@@ -207,7 +207,7 @@ fn r0d_m_set_rule_under_a_frame_is_refused() {
         assert_eq!(m.m_rule(), 0, "m_boot leaves rule 0");
         m.m_init(1, t.fnv1());
         assert_eq!(m.m_rule(), 0, "m_init leaves rule 0");
-        for (k, want) in [(1, 1), (2, 2), (3, 0), (-1, 0), (0, 0), (2, 2)] {
+        for (k, want) in [(1, 1), (2, 2), (4, 0), (-1, 0), (0, 0), (2, 2)] {
             assert_eq!(m.m_set_rule(k), 0, "m_set_rule({k}) with no frame");
             assert_eq!(m.m_rule(), want, "m_set_rule({k}) stores {want}");
         }

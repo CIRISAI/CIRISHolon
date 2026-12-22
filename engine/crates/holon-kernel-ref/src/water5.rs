@@ -69,6 +69,12 @@ pub const DECLARED: i32 = 1;
 /// Molecules and sites the regions hold.
 pub const N_MAX: usize = 144;
 pub const SITES_MAX: usize = 3 * N_MAX;
+/// The mesh module's `N_MAX` (Amendment 21 item 1): scene 6, the slab tiled 3 × 3. A `Mirror`'s arrays hold this
+/// many molecules whichever module it stands for.
+pub const N_MESH: usize = 1296;
+const N_CAP: usize = N_MESH;
+/// The cells of the largest partition, `4·9·9` (the mesh module's `CELLS_MAX`; S5's module holds 36).
+pub const CELLS_MESH: usize = 324;
 /// Rows the shared ledger holds; a post at this count traps.
 pub const LEDGER_ROWS: usize = 256;
 /// Bytes of one mark (`SPEC.md` section 7).
@@ -1083,6 +1089,45 @@ pub struct Mirror {
     rule5: i32,
     /// The referee's own under rules 1 and 2 (Amendment 18 item 6; no kernel byte).
     rr: Rescue,
+    /// The module this stands for, by its `N_MAX`: 144 (`kernel_s5.wasm`) or 1,296 (`kernel_s5m.wasm`). It
+    /// decides `m_init_m`'s refusal and nothing else (Amendment 21 items 1 and 3).
+    n_max: usize,
+    /// Header 936, and 944 to 960 (Amendment 21 item 2): the guard, and the impulse the ground has taken.
+    guard5: f64,
+    jg5: [f64; 3],
+    /// The referee's own, for L0 (Amendment 21 item 8; no kernel byte): rule 2's far mass and the sum of its
+    /// object's `dv`.
+    mfar: f64,
+    vfar: [f64; 3],
+    /// The referee's own readings under rules 2 and 3 (Amendment 21 item 8; no kernel byte).
+    mesh: MeshRead,
+}
+
+/// The referee's readings of Amendment 21 item 8.
+#[derive(Clone, Debug)]
+pub struct MeshRead {
+    /// Rule 3's Skips: the pairs inside `R_MOL` the kernel's walk does not visit.
+    pub skip_shadow: i64,
+    /// The pairs inside `R_MOL` that are not Skips, and those of them with no molecule fine now or at the last
+    /// pass (the shadow of the walk: 0).
+    pub visited: u64,
+    pub walk_miss: u64,
+    /// Under rule 3: the sites coarse before and after a step whose `R5` or `V5` changed, and the returned pairs
+    /// whose `u_in` is not `u_out` by bits (both 0).
+    pub rest_moved: u64,
+    pub ret_neq: u64,
+    /// The reach, over the framed force passes since `reach_reset`: the largest `|dx|` or `|dy|`, by the minimum
+    /// image from the frame's centre, of a fine molecule's oxygen and of the oxygen of a molecule in a pair
+    /// that is evaluated; the passes read.
+    pub reach_fine: f64,
+    pub reach_pair: f64,
+    pub reach_passes: u64,
+}
+
+impl MeshRead {
+    fn new() -> MeshRead {
+        MeshRead { skip_shadow: 0, visited: 0, walk_miss: 0, rest_moved: 0, ret_neq: 0, reach_fine: 0.0, reach_pair: 0.0, reach_passes: 0 }
+    }
 }
 
 /// A pair's record from its `Out` pass (Amendment 18 item 6).
@@ -1099,7 +1144,7 @@ struct OutRec {
 pub struct Rescue {
     /// `X`: the largest of `side5` and every `|coordinate|` of `R5` at every force pass.
     pub x: f64,
-    rec: Vec<Option<OutRec>>,
+    rec: std::collections::BTreeMap<usize, OutRec>,
     /// The `In` and the `Out` pairs.
     pub n_in: u64,
     pub n_out: u64,
@@ -1134,7 +1179,7 @@ impl Rescue {
     fn new() -> Rescue {
         Rescue {
             x: 0.0,
-            rec: Vec::new(),
+            rec: std::collections::BTreeMap::new(),
             n_in: 0,
             n_out: 0,
             ret_n: 0,
@@ -1167,7 +1212,7 @@ impl Rescue {
 
     /// The records held.
     pub fn held(&self) -> usize {
-        self.rec.iter().filter(|r| r.is_some()).count()
+        self.rec.len()
     }
 }
 
@@ -1201,6 +1246,15 @@ impl Mirror {
     /// A fresh instance: every S5 byte zero but the data segments (CONST5, SCENE0, SCENE1 and MOLTYPE5's default
     /// rows), `ledger_count = 0`.
     pub fn new(t: &Table5) -> Mirror {
+        Mirror::with_n_max(t, N_MAX)
+    }
+
+    /// A fresh instance of the mesh module (Amendment 21 item 1): the same text with `N_MAX` 1,296.
+    pub fn new_mesh(t: &Table5) -> Mirror {
+        Mirror::with_n_max(t, N_MESH)
+    }
+
+    fn with_n_max(t: &Table5, n_max: usize) -> Mirror {
         assert_eq!(t.const5.len(), CONST5_BYTES);
         assert_eq!(t.scene0.len(), SCENE_BYTES);
         assert_eq!(t.scene1.len(), SCENE_BYTES);
@@ -1245,27 +1299,33 @@ impl Mirror {
             wander5: 0.0,
             ekmean5: 0.0,
             ext5: 0.0,
-            r5: vec![[0.0; 3]; SITES_MAX],
-            v5: vec![[0.0; 3]; SITES_MAX],
-            f5: vec![[0.0; 3]; SITES_MAX],
-            relv5: vec![[0.0; 3]; SITES_MAX],
-            mol: vec![Mol::default(); N_MAX],
-            elem: vec![Elem::default(); 36],
-            vb5: vec![[0.0; 3]; SITES_MAX],
+            r5: vec![[0.0; 3]; 3 * N_CAP],
+            v5: vec![[0.0; 3]; 3 * N_CAP],
+            f5: vec![[0.0; 3]; 3 * N_CAP],
+            relv5: vec![[0.0; 3]; 3 * N_CAP],
+            mol: vec![Mol::default(); N_CAP],
+            elem: vec![Elem::default(); CELLS_MESH],
+            vb5: vec![[0.0; 3]; 3 * N_CAP],
             row5: [0.0; 15],
-            deg5: vec![0; N_MAX],
+            deg5: vec![0; N_CAP],
             marks: Vec::new(),
             ledger: Vec::new(),
-            mtype: vec![0; N_MAX],
-            cand: vec![0u8; N_MAX * CAND_ROW],
-            order: vec![0u8; N_MAX * 4],
+            mtype: vec![0; N_CAP],
+            cand: vec![0u8; N_CAP * CAND_ROW],
+            order: vec![0u8; N_CAP * 4],
             halt_allowed: false,
             halted: false,
             in_stats: InStats::none(),
             rule5: 0,
             rr: Rescue::new(),
-            inlist: vec![false; N_MAX * N_MAX],
-            listed_at: vec![[0.0; 3]; N_MAX],
+            n_max,
+            guard5: 0.0,
+            jg5: [0.0; 3],
+            mfar: 0.0,
+            vfar: [0.0; 3],
+            mesh: MeshRead::new(),
+            inlist: vec![false; N_CAP * N_CAP],
+            listed_at: vec![[0.0; 3]; N_CAP],
             report: Report::default(),
         }
     }
@@ -1485,27 +1545,32 @@ impl Mirror {
         self.ekmean5 = 0.0;
         self.ext5 = 0.0;
         self.rule5 = 0;
+        self.guard5 = 0.0;
+        self.jg5 = [0.0; 3];
         self.rr = Rescue::new();
+        self.mfar = 0.0;
+        self.vfar = [0.0; 3];
+        self.mesh = MeshRead::new();
         // every S5 region but the tables (CONST5, SCENE0, SCENE1, MOLTYPE5)
-        for s in 0..SITES_MAX {
+        for s in 0..3 * N_CAP {
             self.r5[s] = [0.0; 3];
             self.v5[s] = [0.0; 3];
             self.f5[s] = [0.0; 3];
             self.relv5[s] = [0.0; 3];
             self.vb5[s] = [0.0; 3];
         }
-        self.mol = vec![Mol::default(); N_MAX];
-        self.elem = vec![Elem::default(); 36];
+        self.mol = vec![Mol::default(); N_CAP];
+        self.elem = vec![Elem::default(); CELLS_MESH];
         self.row5 = [0.0; 15];
-        self.deg5 = vec![0; N_MAX];
+        self.deg5 = vec![0; N_CAP];
         self.marks.clear();
-        self.mtype = vec![0; N_MAX];
-        self.cand = vec![0u8; N_MAX * CAND_ROW];
-        self.order = vec![0u8; N_MAX * 4];
+        self.mtype = vec![0; N_CAP];
+        self.cand = vec![0u8; N_CAP * CAND_ROW];
+        self.order = vec![0u8; N_CAP * 4];
         // ledger_count <- 0
         self.ledger.clear();
-        self.inlist = vec![false; N_MAX * N_MAX];
-        self.listed_at = vec![[0.0; 3]; N_MAX];
+        self.inlist = vec![false; N_CAP * N_CAP];
+        self.listed_at = vec![[0.0; 3]; N_CAP];
     }
 
     /// `m_boot()`: zero the S5 header and every S5 region but CONST5, SCENE0, SCENE1; `n5 <- 0`; `ledger_count <- 0`.
@@ -1517,6 +1582,16 @@ impl Mirror {
     /// The scene's header and rows: scenes 0 and 1 from their segments; 2 (the fence), 3 (`wall5`'s) and 4 (the
     /// kinds together, Amendment 13 item 7) built; 5 SCENE1's with `floor = -9.0` (item 9).
     fn scene_data(&self, scene: i32) -> (f64, f64, f64, Vec<SceneRow>) {
+        if scene == 6 {
+            // Amendment 21 item 3: SCENE1's rows nine times, the side tripled; `start` moves each copy after its
+            // SHAKE
+            let (side, floor, ceil, rows) = self.scene_data(1);
+            let mut all = Vec::with_capacity(9 * rows.len());
+            for _ in 0..9 {
+                all.extend_from_slice(&rows);
+            }
+            return (3.0 * side, floor, ceil, all);
+        }
         if scene < 2 || scene == 5 {
             let b = &self.scene[if scene == 5 { 1 } else { scene as usize }];
             let n = get_i32(b, 24);
@@ -1609,7 +1684,31 @@ impl Mirror {
         self.start(scene)
     }
 
-    /// What both inits do once nothing is refused, in SPEC section 4's order.
+    /// `m_init_m(scene, fnv) -> i32` (Amendment 21 item 3): scene 6 and no other, and only where `N_MAX` holds its
+    /// 1,296 molecules.
+    pub fn m_init_m(&mut self, scene: i32, fnv: u64) -> i32 {
+        let refused = scene != 6
+            || self.n_max < N_MESH
+            || fnv_bytes(&self.scene[1]) != fnv
+            || self.table_refused()
+            || self.type_refused(0);
+        if refused {
+            self.init_refusals5 += 1;
+            return 0;
+        }
+        self.start(6)
+    }
+
+    /// The cells across (Amendment 21 item 3): 9 on scene 6 and 3 on every other.
+    fn ncx(&self) -> i32 {
+        if self.scene5 == 6 {
+            9
+        } else {
+            3
+        }
+    }
+
+    /// What the inits do once nothing is refused, in SPEC section 4's order.
     fn start(&mut self, scene: i32) -> i32 {
         self.zero_scene_state();
         let (side, floor, ceil, rows) = self.scene_data(scene);
@@ -1630,6 +1729,15 @@ impl Mirror {
             let mut p = q;
             let (cons, mass) = self.shake_row(m);
             shake(&mut p, &q, &cons, &mass, &mut self.report);
+            if scene == 6 {
+                // copy `t = m div 144` moved by `(t mod 3, t div 3)` slab sides, `s = side5 / 3.0`
+                let t = m / 144;
+                let s = side / 3.0;
+                for pk in p.iter_mut().take(self.nsites(m)) {
+                    pk[0] = pk[0] + (((t % 3) as f64) * s);
+                    pk[1] = pk[1] + (((t / 3) as f64) * s);
+                }
+            }
             for k in 0..self.nsites(m) {
                 self.r5[3 * m + k] = p[k];
                 self.v5[3 * m + k] = [0.0; 3];
@@ -1702,18 +1810,152 @@ impl Mirror {
         self.bath_on5 = 0;
     }
 
-    /// `m_set_rule(k) -> i32` (Amendment 18 item 1): under a frame −1 and no change; otherwise `rule5 <- k` for
-    /// `k` 1 or 2 and 0 for any other, and 0.
+    /// `m_set_rule(k) -> i32` (Amendment 18 item 1, Amendment 21 item 4): under a frame −1 and no change;
+    /// otherwise `rule5 <- k` for `k` 1, 2 or 3 and 0 for any other, `guard5` and the three `jg5` to 0.0, and 0.
     pub fn m_set_rule(&mut self, k: i32) -> i32 {
         if self.framed5 != 0 {
             return -1;
         }
-        self.rule5 = if k == 1 || k == 2 { k } else { 0 };
+        self.rule5 = if (1..=3).contains(&k) { k } else { 0 };
+        self.guard5 = 0.0;
+        self.jg5 = [0.0; 3];
         self.rr = Rescue::new();
-        if self.rule5 != 0 {
-            self.rr.rec = vec![None; N_MAX * N_MAX];
-        }
+        self.mfar = 0.0;
+        self.vfar = [0.0; 3];
+        self.mesh = MeshRead::new();
         0
+    }
+
+    /// `m_set_guard(g) -> i32` (Amendment 21 item 5): −1 and no change under a frame, under rule 0 or 1, or with
+    /// a guard that is not above 0.0; otherwise `guard5 <- g` and 0.
+    pub fn m_set_guard(&mut self, g: f64) -> i32 {
+        if self.framed5 != 0 || self.rule5 < 2 || !(g > 0.0) {
+            return -1;
+        }
+        self.guard5 = g;
+        0
+    }
+
+    /// `m_guard() -> f64`.
+    pub fn m_guard(&self) -> f64 {
+        self.guard5
+    }
+
+    /// `m_ground(c) -> f64`: `jg5_c` for `c` 0, 1, 2 and 0.0 for any other.
+    pub fn m_ground(&self, c: i32) -> f64 {
+        if (0..3).contains(&c) {
+            self.jg5[c as usize]
+        } else {
+            0.0
+        }
+    }
+
+    /// The referee's own, for L0 (Amendment 21 item 8): rule 2's object takes `mfar` more mass, and `mfar·vfar`
+    /// more momentum, `vfar` the sum of its `dv` from 0.0. No kernel holds it.
+    pub fn set_far_mass(&mut self, mfar: f64) {
+        self.mfar = mfar;
+        self.vfar = [0.0; 3];
+    }
+
+    /// The far mass's velocity.
+    pub fn vfar(&self) -> [f64; 3] {
+        self.vfar
+    }
+
+    /// The readings of Amendment 21 item 8.
+    pub fn mesh_read(&self) -> &MeshRead {
+        &self.mesh
+    }
+
+    /// `R_MOL`, as the force pass reads it.
+    pub fn m_r_mol(&self) -> f64 {
+        self.r_mol()
+    }
+
+    /// DEG5 of molecule `m` after the last force pass: its pairs that were evaluated and are not `Out`.
+    pub fn m_deg(&self, m: usize) -> i32 {
+        self.deg5[m]
+    }
+
+    /// The module this `Mirror` stands for, by its `N_MAX`.
+    pub fn n_max(&self) -> usize {
+        self.n_max
+    }
+
+    /// The reach is read from the next force pass on.
+    pub fn reach_reset(&mut self) {
+        self.mesh.reach_fine = 0.0;
+        self.mesh.reach_pair = 0.0;
+        self.mesh.reach_passes = 0;
+    }
+
+    /// `Σ mass·V5` over every site (kJ/mol units of the kernel's momentum), for the report beside L4.
+    pub fn momentum_now(&self) -> [f64; 3] {
+        self.momentum()
+    }
+
+    /// `far6`'s far set (Amendment 21 item 6): the molecules whose oxygen's minimum image from `(cx, cy)` has
+    /// `|dx|` or `|dy|` above `reach`, ascending.
+    pub fn far_set(&self, cx: f64, cy: f64, reach: f64) -> Vec<usize> {
+        let l = self.side5;
+        let mut out = Vec::new();
+        for m in 0..self.n5 {
+            let o = self.r5[3 * m];
+            let mut dx = o[0] - cx;
+            dx = dx - (l * (dx / l).round());
+            let mut dy = o[1] - cy;
+            dy = dy - (l * (dy / l).round());
+            if dx.abs() > reach || dy.abs() > reach {
+                out.push(m);
+            }
+        }
+        out
+    }
+
+    /// `far6`'s move: `d` added to the `x` of every site of every molecule of `set`. `F5` is not recomputed.
+    pub fn lift_far(&mut self, set: &[usize], d: f64) {
+        for &m in set {
+            for k in 0..self.nsites(m) {
+                self.r5[3 * m + k][0] = self.r5[3 * m + k][0] + d;
+            }
+        }
+    }
+
+    /// The `x` of every site of every molecule of `set`, and their write back.
+    pub fn far_x(&self, set: &[usize]) -> Vec<f64> {
+        let mut out = Vec::with_capacity(3 * set.len());
+        for &m in set {
+            for k in 0..self.nsites(m) {
+                out.push(self.r5[3 * m + k][0]);
+            }
+        }
+        out
+    }
+    pub fn set_far_x(&mut self, set: &[usize], x: &[f64]) {
+        let mut i = 0;
+        for &m in set {
+            for k in 0..self.nsites(m) {
+                self.r5[3 * m + k][0] = x[i];
+                i += 1;
+            }
+        }
+    }
+
+    /// No site of `m` inside the box of half-width `half` (section 5's box test, Amendment 21 item 5).
+    fn beyond(&mut self, m: usize, half: f64) -> bool {
+        let l = self.side5;
+        for k in 0..self.nsites(m) {
+            let p = self.r5[3 * m + k];
+            let mut dx = p[0] - self.fc[0];
+            dx = dx - (l * mround(dx / l, &mut self.report));
+            let mut dy = p[1] - self.fc[1];
+            dy = dy - (l * mround(dy / l, &mut self.report));
+            let dz = p[2] - self.fc[2];
+            if dx.abs() <= half && dy.abs() <= half && dz.abs() <= half {
+                return false;
+            }
+        }
+        true
     }
 
     /// `m_rule() -> i32`.
@@ -1734,12 +1976,11 @@ impl Mirror {
         }
         let p50 = (2.0f64).powi(-50);
         let p47 = (2.0f64).powi(-47);
-        for k in 0..self.rr.rec.len() {
-            if let Some(r) = self.rr.rec[k].take() {
-                self.rr.unmatched += 1;
-                if r.u.abs() > p50 + (p47 * r.a) {
-                    self.rr.unmatched_over += 1;
-                }
+        let recs = std::mem::take(&mut self.rr.rec);
+        for r in recs.values() {
+            self.rr.unmatched += 1;
+            if r.u.abs() > p50 + (p47 * r.a) {
+                self.rr.unmatched_over += 1;
             }
         }
         self.rr.bound()
@@ -1813,7 +2054,7 @@ impl Mirror {
 
     /// RELV5.
     pub fn relv5(&self) -> &[[f64; 3]] {
-        &self.relv5
+        &self.relv5[..3 * self.n_max]
     }
 
     /// `m_drain() -> i32` (Amendment 13 item 6): returns `ledger_count` and stores 0 there.
@@ -1872,6 +2113,8 @@ impl Mirror {
         }
         let before = self.ekin5 + self.epot5;
         let (mut tc, mut tf) = (0i64, 0i64);
+        // the widened box's half-width, formed once a refresh (Amendment 21 item 5)
+        let wide = if self.rule5 >= 2 && self.guard5 > 0.0 { Some(self.fhalf + self.guard5) } else { None };
         for m in 0..n {
             if self.mol[m].done != 0 {
                 continue;
@@ -1887,7 +2130,12 @@ impl Mirror {
             }
             let wantfine = ins_c > 0;
             let coarse_c = self.mol[members[0]].coarse != 0;
-            if !wantfine && !coarse_c && self.mol[m].grp >= 0 {
+            // a molecule in no element is handed up alone when no site of it is inside the widened box
+            let alone = match wide {
+                Some(half) if !wantfine && !coarse_c && self.mol[m].grp < 0 => self.beyond(m, half),
+                _ => false,
+            };
+            if !wantfine && !coarse_c && (self.mol[m].grp >= 0 || alone) {
                 // COARSEN
                 let mut p = [0.0f64; 3];
                 let mut mt_c = 0.0f64;
@@ -1980,21 +2228,23 @@ impl Mirror {
         self.closes5 += 1;
         let n = self.n5;
         let l = self.side5;
-        let e = l / 3.0;
+        // Amendment 21 item 3: `ncx` cells across, 9 on scene 6 and 3 otherwise
+        let ncx = self.ncx();
+        let e = l / (ncx as f64);
         for m in 0..n {
             let o = self.r5[3 * m];
             let ux = o[0] - (l * (o[0] / l).floor());
             let uy = o[1] - (l * (o[1] / l).floor());
-            let ix = self.cell_index(ux / e).clamp(0, 2);
-            let iy = self.cell_index(uy / e).clamp(0, 2);
+            let ix = self.cell_index(ux / e).clamp(0, ncx - 1);
+            let iy = self.cell_index(uy / e).clamp(0, ncx - 1);
             let iz = self.cell_index(((o[2] - self.floor5) / e).floor()).clamp(0, 3);
-            let c = (iz * 3 + iy) * 3 + ix;
+            let c = (iz * ncx + iy) * ncx + ix;
             let mo = &mut self.mol[m];
             mo.dwell = if c == mo.cell { (mo.dwell + 1).min(255) } else { 1 };
             mo.cell = c;
         }
         // deaths (cells ascending; a coarse element's membership is frozen)
-        for c in 0..36i32 {
+        for c in 0..(4 * ncx * ncx) {
             if self.elem[c as usize].alive == 0 {
                 continue;
             }
@@ -2012,12 +2262,13 @@ impl Mirror {
             }
         }
         // births (cells ascending)
-        for c in 0..36i32 {
+        for c in 0..(4 * ncx * ncx) {
             if self.elem[c as usize].alive != 0 {
                 continue;
             }
             let mols: Vec<usize> = (0..n).filter(|&q| self.mol[q].cell == c).collect();
-            if mols.len() >= GMIN5 && mols.iter().all(|&q| self.mol[q].dwell >= DWELL5 && self.mol[q].grp == -1) {
+            // Amendment 21 item 5: no element is born in a cell that holds a coarse molecule
+            if mols.len() >= GMIN5 && mols.iter().all(|&q| self.mol[q].dwell >= DWELL5 && self.mol[q].grp == -1 && self.mol[q].coarse == 0) {
                 let count = mols.len() as i32;
                 self.elem[c as usize] = Elem { alive: 1, count };
                 for &q in &mols {
@@ -2065,7 +2316,7 @@ impl Mirror {
                 d[0] = d[0] - (l * (d[0] / l).round());
                 d[1] = d[1] - (l * (d[1] / l).round());
                 if dot(d, d) < lim {
-                    self.inlist[i * N_MAX + j] = true;
+                    self.inlist[i * N_CAP + j] = true;
                 }
             }
         }
@@ -2099,7 +2350,7 @@ impl Mirror {
         let r_mol = self.r_mol();
         self.list_pass(r_mol);
         self.report.force_passes += 1;
-        for s in 0..SITES_MAX {
+        for s in 0..3 * N_CAP {
             self.f5[s] = [0.0; 3];
         }
         self.epot5 = 0.0;
@@ -2124,8 +2375,9 @@ impl Mirror {
                 if self.mol[m].coarse == 0 {
                     continue;
                 }
+                // a molecule handed up alone (Amendment 21 item 5) is its own composite
                 let g = self.mol[m].grp;
-                let low = (0..n).find(|&q| self.mol[q].coarse != 0 && self.mol[q].grp == g).unwrap();
+                let low = if g < 0 { m } else { (0..n).find(|&q| self.mol[q].coarse != 0 && self.mol[q].grp == g).unwrap() };
                 let v0 = self.v5[3 * low];
                 for k in 0..self.nsites(m) {
                     let v = self.v5[3 * m + k];
@@ -2164,7 +2416,7 @@ impl Mirror {
                 }
                 // the list WaterMd would walk holds this pair
                 self.report.list_checks += 1;
-                if !self.inlist[i * N_MAX + j] {
+                if !self.inlist[i * N_CAP + j] {
                     self.report.list_misses += 1;
                     panic!("the shadow neighbour list misses pair ({i}, {j}) at force pass {}", self.report.force_passes);
                 }
@@ -2175,7 +2427,13 @@ impl Mirror {
                     let was = self.mol[i].cprev != 0 && self.mol[j].cprev != 0 && same;
                     match (now, was) {
                         (true, true) => {
-                            self.skip5 += 1;
+                            // rule 3 (Amendment 21 item 4): the kernel does not visit the pair and `skip5` does
+                            // not count it
+                            if self.rule5 == 3 {
+                                self.mesh.skip_shadow += 1;
+                            } else {
+                                self.skip5 += 1;
+                            }
                             continue;
                         }
                         (true, false) => PairKind::Out,
@@ -2186,6 +2444,18 @@ impl Mirror {
                     PairKind::Unframed
                 };
                 let out = kind == PairKind::Out;
+                if track && self.rule5 >= 2 {
+                    // the shadow of the walk, and the reach (Amendment 21 item 8)
+                    let active = |q: usize| self.mol[q].coarse == 0 || self.mol[q].cprev == 0;
+                    self.mesh.visited += 1;
+                    if !(active(i) || active(j)) {
+                        self.mesh.walk_miss += 1;
+                    }
+                    for q in [i, j] {
+                        let d = self.centre_reach(q);
+                        self.mesh.reach_pair = self.mesh.reach_pair.max(d);
+                    }
+                }
                 let (ns_i, ns_j) = (self.nsites(i), self.nsites(j));
                 let mut u = 0.0f64;
                 let mut fi = [[0.0f64; 3]; 3];
@@ -2248,7 +2518,7 @@ impl Mirror {
                         if track {
                             self.rr.n_out += 1;
                             row_a = row_a + a_pair;
-                            self.rr.rec[i * N_MAX + j] = Some(OutRec { t: self.steps5, u, a: a_pair, shift });
+                            self.rr.rec.insert(i * N_CAP + j, OutRec { t: self.steps5, u, a: a_pair, shift });
                         }
                     }
                     _ => {
@@ -2280,7 +2550,7 @@ impl Mirror {
                                     let rr = &mut self.rr;
                                     rr.n_in += 1;
                                     row_a = row_a + a_pair;
-                                    match rr.rec[i * N_MAX + j].take() {
+                                    match rr.rec.remove(&(i * N_CAP + j)) {
                                         Some(rec) => {
                                             let t = self.steps5 - rec.t;
                                             let delta = (((t + 3) as f64) * (2.0f64).powi(-52)) * rr.x;
@@ -2293,6 +2563,9 @@ impl Mirror {
                                             let lead = ((2.0 * delta) * g_pair) + ((14.0 * h) * (delta * delta));
                                             let bar = lead + (p47 * (a_pair + rec.a));
                                             let defect = (u - rec.u).abs();
+                                            if self.rule5 == 3 && u.to_bits() != rec.u.to_bits() {
+                                                self.mesh.ret_neq += 1;
+                                            }
                                             rr.ret_n += 1;
                                             rr.ret_sum = rr.ret_sum + defect;
                                             rr.ret_max = rr.ret_max.max(defect);
@@ -2362,6 +2635,15 @@ impl Mirror {
         if pushed {
             self.report.wall_passes += 1;
         }
+        if track && self.rule5 >= 2 {
+            for m in 0..n {
+                if self.mol[m].coarse == 0 {
+                    let d = self.centre_reach(m);
+                    self.mesh.reach_fine = self.mesh.reach_fine.max(d);
+                }
+            }
+            self.mesh.reach_passes += 1;
+        }
         if framed {
             self.work5 = self.work5 + (pe_in - pe_out);
             if nio > 0 {
@@ -2375,6 +2657,18 @@ impl Mirror {
             }
         }
         asum_step
+    }
+
+    /// The larger of `|dx|` and `|dy|` of molecule `m`'s oxygen from the frame's centre, by the minimum image
+    /// (the referee's reach, Amendment 21 item 8).
+    fn centre_reach(&self, m: usize) -> f64 {
+        let l = self.side5;
+        let o = self.r5[3 * m];
+        let mut dx = o[0] - self.fc[0];
+        dx = dx - (l * (dx / l).round());
+        let mut dy = o[1] - self.fc[1];
+        dy = dy - (l * (dy / l).round());
+        dx.abs().max(dy.abs())
     }
 
     /// `$m_ekin = Σ_s ((0.5·mass[k])·dot(v_s, v_s))/ACCEL` from 0.0, molecule then site ascending, a molecule's
@@ -2458,13 +2752,24 @@ impl Mirror {
         }
         self.kb5 = self.ekin();
         let mut bsum_step = 0.0f64;
+        // rule 3's rest (Amendment 21 item 8): the sites coarse before the step, by bits
+        let rest: Vec<(usize, [f64; 3], [f64; 3])> = if ruled && self.rule5 == 3 {
+            (0..n)
+                .filter(|&m| self.mol[m].coarse != 0)
+                .flat_map(|m| (0..self.nsites(m)).map(move |k| 3 * m + k))
+                .map(|s| (s, self.r5[s], self.v5[s]))
+                .collect()
+        } else {
+            Vec::new()
+        };
         // 2. the kick: fine molecules site by site; a coarse element as one object; under rule 2 the coarse set
-        // as one object, kicked and moved before the pass
-        if ruled && self.rule5 == 2 {
+        // as one object, kicked and moved before the pass; under rule 3 the coarse set is the ground, which takes
+        // the impulse and does not move (Amendment 21 item 4)
+        if ruled && self.rule5 >= 2 {
             self.object(dt);
         }
         for m in 0..n {
-            if self.mol[m].coarse != 0 && ruled && self.rule5 == 2 {
+            if self.mol[m].coarse != 0 && ruled && self.rule5 >= 2 {
                 continue;
             }
             if self.mol[m].coarse == 0 {
@@ -2577,10 +2882,16 @@ impl Mirror {
         let q = [p[0] - self.p0[0], p[1] - self.p0[1], p[2] - self.p0[2]];
         let qn = (((q[0] * q[0]) + (q[1] * q[1])) + (q[2] * q[2])).sqrt();
         self.mom_peak5 = fmax(self.mom_peak5, qn, &mut self.report);
+        for &(s, r, v) in &rest {
+            if self.mol[s / 3].coarse != 0 && (0..3).any(|c| self.r5[s][c].to_bits() != r[c].to_bits() || self.v5[s][c].to_bits() != v[c].to_bits()) {
+                self.mesh.rest_moved += 1;
+            }
+        }
     }
 
     /// Rule 2's object (Amendment 18 item 2): the coarse set kicked by its summed force over its summed mass, then
-    /// every coarse site moved by one `Vo·dt`. Nothing when no molecule is coarse.
+    /// every coarse site moved by one `Vo·dt`. Rule 3's ground (Amendment 21 item 4): the same sum of forces,
+    /// its impulse `F·dt` added to `jg5`, and no coarse site written. Nothing when no molecule is coarse.
     fn object(&mut self, dt: f64) {
         let n = self.n5;
         if (0..n).all(|m| self.mol[m].coarse == 0) {
@@ -2600,6 +2911,14 @@ impl Mirror {
                 mt = mt + self.mass(m, k);
             }
         }
+        if self.rule5 == 3 {
+            for c in 0..3 {
+                self.jg5[c] = self.jg5[c] + (f[c] * dt);
+            }
+            return;
+        }
+        // the referee's far mass (Amendment 21 item 8): 0.0 but in L0's read
+        let mt = mt + self.mfar;
         let a = ACCEL / mt;
         let dv = [(f[0] * a) * dt, (f[1] * a) * dt, (f[2] * a) * dt];
         let mut p = [0.0f64; 3];
@@ -2615,6 +2934,10 @@ impl Mirror {
                     p[c] = p[c] + (mk * self.v5[s][c]);
                 }
             }
+        }
+        for c in 0..3 {
+            self.vfar[c] = self.vfar[c] + dv[c];
+            p[c] = p[c] + (self.mfar * self.vfar[c]);
         }
         let d = [(p[0] / mt) * dt, (p[1] / mt) * dt, (p[2] / mt) * dt];
         for m in 0..n {
@@ -2865,7 +3188,7 @@ impl Mirror {
         self.mark_count5 = 0;
         let n = self.n5;
         let l = self.side5;
-        let mut buf: Vec<u8> = Vec::with_capacity(MARKS_MAX * MARK_BYTES);
+        let mut buf: Vec<u8> = Vec::with_capacity(4 * n * MARK_BYTES);
         let mut count = 0usize;
         // every fine molecule's sites (those below its nsites), untagged
         for m in 0..n {
@@ -2931,7 +3254,7 @@ impl Mirror {
             Self::or_declared(&mut buf);
             count += 1;
         }
-        assert!(count <= MARKS_MAX, "{count} marks");
+        assert!(count <= 4 * self.n_max, "{count} marks");
         self.marks = buf;
         self.mark_count5 = count as i32;
     }
@@ -3087,10 +3410,10 @@ impl Mirror {
     }
     /// The byte the gate reads at MOL5 `+ 32·m + 24` (`afine`) and at `+ 32·m` (`coarse`), `m = 0..144`.
     pub fn afine_bytes(&self) -> Vec<u8> {
-        self.mol.iter().map(|x| (x.afine & 0xff) as u8).collect()
+        self.mol[..self.n_max].iter().map(|x| (x.afine & 0xff) as u8).collect()
     }
     pub fn coarse_bytes(&self) -> Vec<u8> {
-        self.mol.iter().map(|x| (x.coarse & 0xff) as u8).collect()
+        self.mol[..self.n_max].iter().map(|x| (x.coarse & 0xff) as u8).collect()
     }
     pub fn m_afine(&self, m: usize) -> i32 {
         self.mol[m].afine
@@ -3099,12 +3422,12 @@ impl Mirror {
     pub fn ncand(&self) -> usize {
         (0..self.n5).filter(|&m| self.composite(m)[0] == m).count()
     }
-    /// CAND5 (144 rows of 48 bytes) and ORDER5 (144 i32) as they stand.
+    /// CAND5 (`N_MAX` rows of 48 bytes) and ORDER5 (`N_MAX` i32) as they stand.
     pub fn cand_bytes(&self) -> &[u8] {
-        &self.cand
+        &self.cand[..self.n_max * CAND_ROW]
     }
     pub fn order_bytes(&self) -> &[u8] {
-        &self.order
+        &self.order[..self.n_max * 4]
     }
     /// Candidate `i` of the last `m_alloc`: `(first, g, dist, work, read, take)`.
     pub fn cand(&self, i: usize) -> (i32, i32, f64, i64, i64, i32) {
@@ -3185,7 +3508,7 @@ impl Mirror {
         let mut out = Vec::new();
         for i in 0..n {
             for j in i + 1..n {
-                if self.inlist[i * N_MAX + j] {
+                if self.inlist[i * N_CAP + j] {
                     out.push((i as u32, j as u32));
                 }
             }

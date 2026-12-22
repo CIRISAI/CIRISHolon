@@ -1,0 +1,93 @@
+pin5m: the scripts on Mirror, 392.6 s
+  refuse6 (return, m_n, m_init_refusals): S [(0, 0, 1), (0, 0, 2), (0, 0, 3)]; M [(0, 0, 1), (0, 0, 2), (1, 1296, 2)]
+  fence5m: m_set_rule 0; m_set_guard 0 before the rule, 0 after; refusals [0, 0, 0, 8, 8, 16, 16, 24, 24]; across 1, live 1, transitions 4, fine 48, skip 1; rows 4
+  fence5m: m_ground after each call: ["(+0.000000e0, +0.000000e0, +0.000000e0)", "(+0.000000e0, +0.000000e0, +0.000000e0)", "(+0.000000e0, +0.000000e0, +0.000000e0)", "(+0.000000e0, +0.000000e0, +0.000000e0)", "(+0.000000e0, +0.000000e0, +0.000000e0)", "(+0.000000e0, +0.000000e0, +0.000000e0)", "(+0.000000e0, +0.000000e0, +0.000000e0)", "(+0.000000e0, +0.000000e0, +0.000000e0)", "(+0.000000e0, +0.000000e0, +0.000000e0)"]
+    row: t 33, tier 5, dir 1, q -1.1721287511333, price 2
+    row: t 33, tier 5, dir 3, q -2.4162626807303, price 1
+    row: t 41, tier 5, dir 2, q +1.1721287511333, price 2
+    row: t 41, tier 5, dir 3, q +2.4162626807303, price 1
+  fence5m: |m_work| 0.000e0 against B 3.298e-11 kJ/mol (b_ret 7.747e-12, cutoff 1.776e-15, rows 2.523e-11); X 18.631 A; In 1 Out 1 returned 1; sum|u_in - u_out| 0.000e0, largest 0.000e0; nearest 3.4424 A; longest 8 steps
+  fence5m: counts: over its bar 0, image moved 0, delta over 2^-31 0, no record or held 0 (over 0), velocities split 0; rule 3: sites at rest moved 0, returned pairs with u_in != u_out 0, pairs visited 49 (with no molecule fine now or before: 0), skips in the shadow 7
+  lone5: m_set_rule 0; m_set_guard -1 before the rule, 0 after; refusals [0, 0, 0, 0, 8, 8]; across 1, live 1, transitions 4, fine 32, skip 1; rows 5
+  lone5: m_ground after each call: ["(+0.000000e0, +0.000000e0, +0.000000e0)", "(+0.000000e0, +0.000000e0, +0.000000e0)", "(+6.965861e-2, +0.000000e0, -2.031500e-3)", "(+7.929079e-2, +0.000000e0, -2.777058e-3)", "(+7.929079e-2, +0.000000e0, -2.777058e-3)", "(+7.929079e-2, +0.000000e0, -2.777058e-3)"]
+    row: t 9, tier 5, dir 1, q -0.0535238888843, price 1
+    row: t 17, tier 5, dir 1, q -0.1965663068146, price 1
+    row: t 17, tier 5, dir 3, q -3.2171908162444, price 1
+    row: t 25, tier 5, dir 2, q +0.2500901956989, price 2
+    row: t 25, tier 5, dir 3, q +3.2171908162444, price 1
+  lone5: |m_work| 4.441e-16 against B 3.565e-11 kJ/mol (b_ret 1.008e-11, cutoff 1.776e-15, rows 2.556e-11); X 18.631 A; In 1 Out 1 returned 1; sum|u_in - u_out| 0.000e0, largest 0.000e0; nearest 2.9904 A; longest 8 steps
+  lone5: counts: over its bar 0, image moved 0, delta over 2^-31 0, no record or held 0 (over 0), velocities split 0; rule 3: sites at rest moved 0, returned pairs with u_in != u_out 0, pairs visited 33 (with no molecule fine now or before: 0), skips in the shadow 7
+  free5: wander 51.386375; energy change -10.573365; temperature over frames 17 to 512 294.39 K
+  free6: m_init_m 1; wander 402.388490; energy -30435.442033 at the start, change -79.518177; temperature over frames 17 to 512 296.72 K
+  floor6: m_init_m 1; wander 402.388490; energy change -92.623736; temperature over frames 17 to 512 296.14 K
+  rest5(1): 512 frames, no halt; |S| 18; ratio at 16, 32, 64, 128, 256, 512: 0.5444, 0.8621, 0.9252, 0.9805, 1.0282, 1.1132; first at 1.0: frame 180
+  rest5(1): guard 0.000000 A; fine molecules over frames 4 to 512: mean 38.6, most 117; coarse molecules with a pair evaluated: mean 105.4, most 111; ever fine after frame 3: 117; share of pairs not visited 0.5279
+  rest5(1): reach over 4032 passes from frame 17: fine oxygen 9.315 A, oxygen in an evaluated pair 9.315 A, against the far set's 0.000 A; far set 0 molecules
+  rest5(1): transitions 111; wander 37.439280; true energy change at 512 frames -7.420473 (least -23.773708, most +4.774582); after the box opens: true -6.421474, epot + ekin -6.421474
+  rest5(1): fine T 290.91 K, T of the true kinetic energy 304.97 K, molecules inside 16.3; smallest O-O: coarse-coarse 2.546, coarse-fine 2.449, fine-fine 2.443 A; coarse before the 64 steps 111; rows in them 0, after the opening 2; coarse at the end 0
+  rest5(1): the ground's impulse after 512 frames (+6.447170e0, -1.243424e0, +1.084702e0) kJ/mol/A ps; largest change of sum(mass V5) + ACCEL jg5: x 1.347e-8, y 9.649e-9, z 8.710e-9
+  rest5(1): m_work -1.364242e-12 against the drained rows' sum -1.364242e-12 (equal by bits: true)
+  rest5(1): |m_work| 1.364e-12 against B 8.333e-6 kJ/mol (b_ret 7.907e-6, cutoff 3.388e-12, rows 4.257e-7); X 25.447 A; In 1907 Out 1907 returned 1907; sum|u_in - u_out| 0.000e0, largest 0.000e0; nearest 1.5756 A; longest 4136 steps
+  rest5(1): counts: over its bar 0, image moved 0, delta over 2^-31 0, no record or held 0 (over 0), velocities split 0; rule 3: sites at rest moved 0, returned pairs with u_in != u_out 0, pairs visited 6493584 (with no molecule fine now or before: 0), skips in the shadow 7262059
+  rest5(2): 512 frames, no halt; |S| 20; ratio at 16, 32, 64, 128, 256, 512: 0.4417, 0.7693, 1.0114, 0.9505, 1.0154, 0.9555; first at 1.0: frame 58
+  rest5(2): guard 0.000000 A; fine molecules over frames 4 to 512: mean 51.4, most 111; coarse molecules with a pair evaluated: mean 92.6, most 97; ever fine after frame 3: 111; share of pairs not visited 0.4140
+  rest5(2): reach over 4032 passes from frame 17: fine oxygen 8.781 A, oxygen in an evaluated pair 9.297 A, against the far set's 0.000 A; far set 0 molecules
+  rest5(2): transitions 97; wander 34.028769; true energy change at 512 frames -8.731852 (least -17.539516, most +7.901638); after the box opens: true -4.056838, epot + ekin -4.056838
+  rest5(2): fine T 297.36 K, T of the true kinetic energy 311.52 K, molecules inside 17.9; smallest O-O: coarse-coarse 2.498, coarse-fine 2.441, fine-fine 2.473 A; coarse before the 64 steps 97; rows in them 0, after the opening 2; coarse at the end 0
+  rest5(2): the ground's impulse after 512 frames (-8.392517e0, +4.946267e0, +1.025846e1) kJ/mol/A ps; largest change of sum(mass V5) + ACCEL jg5: x 1.336e-8, y 1.119e-8, z 3.738e-9
+  rest5(2): m_work -4.547474e-13 against the drained rows' sum -4.547474e-13 (equal by bits: true)
+  rest5(2): |m_work| 4.547e-13 against B 6.497e-6 kJ/mol (b_ret 6.207e-6, cutoff 2.721e-12, rows 2.898e-7); X 25.205 A; In 1532 Out 1532 returned 1532; sum|u_in - u_out| 0.000e0, largest 0.000e0; nearest 1.5861 A; longest 4136 steps
+  rest5(2): counts: over its bar 0, image moved 0, delta over 2^-31 0, no record or held 0 (over 0), velocities split 0; rule 3: sites at rest moved 0, returned pairs with u_in != u_out 0, pairs visited 8164866 (with no molecule fine now or before: 0), skips in the shadow 5768046
+  mesh6(1): 512 frames, no halt; |S| 18; ratio at 16, 32, 64, 128, 256, 512: 0.5481, 0.8629, 0.9523, 1.0778, 1.0208, 1.0311; first at 1.0: frame 88
+  mesh6(1): floor ratio at the same frames: 0.0000, 0.0000, 0.0000, 0.2822, 0.6378, 0.9759; first at 1.0: frame none
+  mesh6(1): guard 6.210328 A; fine molecules over frames 4 to 512: mean 82.5, most 180; coarse molecules with a pair evaluated: mean 393.1, most 404; ever fine after frame 3: 180; share of pairs not visited 0.8869
+  mesh6(1): reach over 4032 passes from frame 17: fine oxygen 11.723 A, oxygen in an evaluated pair 19.145 A, against the far set's 24.993 A; far set 269 molecules
+  mesh6(1): transitions 1221; wander 61.893991; true energy change at 512 frames -23.169274 (least -44.947462, most -15.461558); after the box opens: true -34.960316, epot + ekin -34.960316
+  mesh6(1): fine T 276.16 K, T of the true kinetic energy 299.52 K, molecules inside 13.2; smallest O-O: coarse-coarse 2.610, coarse-fine 2.413, fine-fine 2.446 A; coarse before the 64 steps 1221; rows in them 2, after the opening 2; coarse at the end 0
+  mesh6(1): the ground's impulse after 512 frames (-3.883156e0, +2.885574e0, +2.041788e1) kJ/mol/A ps; largest change of sum(mass V5) + ACCEL jg5: x 9.736e-8, y 2.813e-8, z 9.390e-9
+  mesh6(1): m_work -7.275958e-11 against the drained rows' sum -7.275958e-11 (equal by bits: true)
+  mesh6(1): |m_work| 7.276e-11 against B 3.845e-4 kJ/mol (b_ret 2.633e-4, cutoff 4.836e-11, rows 1.212e-4); X 60.924 A; In 27224 Out 27224 returned 27224; sum|u_in - u_out| 0.000e0, largest 0.000e0; nearest 1.5820 A; longest 4160 steps
+  mesh6(1): counts: over its bar 0, image moved 0, delta over 2^-31 0, no record or held 0 (over 0), velocities split 0; rule 3: sites at rest moved 0, returned pairs with u_in != u_out 0, pairs visited 14295315 (with no molecule fine now or before: 0), skips in the shadow 112124599
+  mesh6(2): 512 frames, no halt; |S| 20; ratio at 16, 32, 64, 128, 256, 512: 0.4426, 0.8103, 0.8818, 0.9176, 1.0012, 1.0469; first at 1.0: frame 255
+  mesh6(2): floor ratio at the same frames: 0.0000, 0.0000, 0.0000, 0.2875, 0.8145, 0.9571; first at 1.0: frame none
+  mesh6(2): guard 6.210328 A; fine molecules over frames 4 to 512: mean 85.9, most 166; coarse molecules with a pair evaluated: mean 336.7, most 366; ever fine after frame 3: 166; share of pairs not visited 0.8952
+  mesh6(2): reach over 4032 passes from frame 17: fine oxygen 11.663 A, oxygen in an evaluated pair 18.982 A, against the far set's 24.993 A; far set 250 molecules
+  mesh6(2): transitions 1217; wander 63.926400; true energy change at 512 frames -25.425204 (least -48.350430, most -10.414406); after the box opens: true -19.607674, epot + ekin -19.607674
+  mesh6(2): fine T 296.62 K, T of the true kinetic energy 294.90 K, molecules inside 15.6; smallest O-O: coarse-coarse 2.501, coarse-fine 2.444, fine-fine 2.464 A; coarse before the 64 steps 1217; rows in them 0, after the opening 2; coarse at the end 0
+  mesh6(2): the ground's impulse after 512 frames (+1.713678e1, +8.621741e0, +3.456345e1) kJ/mol/A ps; largest change of sum(mass V5) + ACCEL jg5: x 2.904e-8, y 6.192e-8, z 2.209e-8
+  mesh6(2): m_work -5.093170e-11 against the drained rows' sum -5.093170e-11 (equal by bits: true)
+  mesh6(2): |m_work| 5.093e-11 against B 3.905e-4 kJ/mol (b_ret 2.666e-4, cutoff 4.857e-11, rows 1.239e-4); X 60.924 A; In 27343 Out 27343 returned 27343; sum|u_in - u_out| 0.000e0, largest 0.000e0; nearest 1.5820 A; longest 4160 steps
+  mesh6(2): counts: over its bar 0, image moved 0, delta over 2^-31 0, no record or held 0 (over 0), velocities split 0; rule 3: sites at rest moved 0, returned pairs with u_in != u_out 0, pairs visited 13210923 (with no molecule fine now or before: 0), skips in the shadow 112879997
+  walk6: 512 frames, no halt; |S| 18; ratio at 16, 32, 64, 128, 256, 512: 0.5492, 0.8356, 0.9956, 1.0271, 1.0431, 1.0394; first at 1.0: frame 57
+  walk6: floor ratio at the same frames: 0.0000, 0.0000, 0.0000, 0.2822, 0.6378, 0.9759; first at 1.0: frame none
+  walk6: guard 6.210328 A; fine molecules over frames 4 to 512: mean 67.2, most 182; coarse molecules with a pair evaluated: mean 302.5, most 376; ever fine after frame 3: 227; share of pairs not visited 0.9124
+  walk6: reach over 4032 passes from frame 17: fine oxygen 11.807 A, oxygen in an evaluated pair 19.451 A, against the far set's 0.000 A; far set 0 molecules
+  walk6: transitions 1609; wander 61.893991; true energy change at 512 frames -8.557063 (least -44.947462, most -0.412099); after the box opens: true -8.765317, epot + ekin -8.765317
+  walk6: fine T 294.12 K, T of the true kinetic energy 299.01 K, molecules inside 17.2; smallest O-O: coarse-coarse 2.546, coarse-fine 2.445, fine-fine 2.450 A; coarse before the 64 steps 1247; rows in them 0, after the opening 2; coarse at the end 0
+  walk6: the ground's impulse after 512 frames (+4.147065e1, +1.766674e0, +3.432543e1) kJ/mol/A ps; largest change of sum(mass V5) + ACCEL jg5: x 9.959e-8, y 4.865e-8, z 5.148e-9
+  walk6: m_work -7.275958e-12 against the drained rows' sum -7.275958e-12 (equal by bits: true)
+  walk6: |m_work| 7.276e-12 against B 3.997e-4 kJ/mol (b_ret 2.711e-4, cutoff 5.994e-11, rows 1.286e-4); X 60.924 A; In 33742 Out 33742 returned 33742; sum|u_in - u_out| 0.000e0, largest 0.000e0; nearest 1.5653 A; longest 4160 steps
+  walk6: counts: over its bar 0, image moved 0, delta over 2^-31 0, no record or held 0 (over 0), velocities split 0; rule 3: sites at rest moved 0, returned pairs with u_in != u_out 0, pairs visited 11051281 (with no molecule fine now or before: 0), skips in the shadow 115175187
+  far6(1): 512 frames, no halt; |S| 18; ratio at 16, 32, 64, 128, 256, 512: 0.5481, 0.8629, 0.9523, 1.0778, 1.0208, 1.0311; first at 1.0: frame 88
+  far6(1): floor ratio at the same frames: 0.0000, 0.0000, 0.0000, 0.2822, 0.6378, 0.9759; first at 1.0: frame none
+  far6(1): guard 6.210328 A; fine molecules over frames 4 to 512: mean 82.5, most 180; coarse molecules with a pair evaluated: mean 393.1, most 404; ever fine after frame 3: 180; share of pairs not visited 0.8869
+  far6(1): reach over 4032 passes from frame 17: fine oxygen 11.723 A, oxygen in an evaluated pair 19.145 A, against the far set's 24.993 A; far set 269 molecules
+  far6(1): transitions 1221; wander 61.893991; true energy change at 512 frames +411.218692 (least -44.947462, most +418.926408); after the box opens: true -34.960316, epot + ekin -34.960316
+  far6(1): fine T 276.16 K, T of the true kinetic energy 299.52 K, molecules inside 13.2; smallest O-O: coarse-coarse 2.610, coarse-fine 2.413, fine-fine 2.446 A; coarse before the 64 steps 1221; rows in them 2, after the opening 2; coarse at the end 0
+  far6(1): the ground's impulse after 512 frames (-3.883156e0, +2.885574e0, +2.041788e1) kJ/mol/A ps; largest change of sum(mass V5) + ACCEL jg5: x 9.736e-8, y 2.813e-8, z 9.390e-9
+  far6(1): m_work -7.275958e-11 against the drained rows' sum -7.275958e-11 (equal by bits: true)
+  far6(1): |m_work| 7.276e-11 against B 3.845e-4 kJ/mol (b_ret 2.633e-4, cutoff 4.836e-11, rows 1.212e-4); X 60.924 A; In 27224 Out 27224 returned 27224; sum|u_in - u_out| 0.000e0, largest 0.000e0; nearest 1.5820 A; longest 4160 steps
+  far6(1): counts: over its bar 0, image moved 0, delta over 2^-31 0, no record or held 0 (over 0), velocities split 0; rule 3: sites at rest moved 0, returned pairs with u_in != u_out 0, pairs visited 14295315 (with no molecule fine now or before: 0), skips in the shadow 112088311
+  far6(2): 512 frames, no halt; |S| 20; ratio at 16, 32, 64, 128, 256, 512: 0.4426, 0.8103, 0.8818, 0.9176, 1.0012, 1.0469; first at 1.0: frame 255
+  far6(2): floor ratio at the same frames: 0.0000, 0.0000, 0.0000, 0.2875, 0.8145, 0.9571; first at 1.0: frame none
+  far6(2): guard 6.210328 A; fine molecules over frames 4 to 512: mean 85.9, most 166; coarse molecules with a pair evaluated: mean 336.7, most 366; ever fine after frame 3: 166; share of pairs not visited 0.8951
+  far6(2): reach over 4032 passes from frame 17: fine oxygen 11.663 A, oxygen in an evaluated pair 18.982 A, against the far set's 24.993 A; far set 250 molecules
+  far6(2): transitions 1217; wander 63.926400; true energy change at 512 frames +520.981208 (least -48.350430, most +535.992007); after the box opens: true -19.607674, epot + ekin -19.607674
+  far6(2): fine T 296.62 K, T of the true kinetic energy 294.90 K, molecules inside 15.6; smallest O-O: coarse-coarse 2.501, coarse-fine 2.444, fine-fine 2.464 A; coarse before the 64 steps 1217; rows in them 0, after the opening 2; coarse at the end 0
+  far6(2): the ground's impulse after 512 frames (+1.713678e1, +8.621741e0, +3.456345e1) kJ/mol/A ps; largest change of sum(mass V5) + ACCEL jg5: x 2.904e-8, y 6.192e-8, z 2.209e-8
+  far6(2): m_work -5.093170e-11 against the drained rows' sum -5.093170e-11 (equal by bits: true)
+  far6(2): |m_work| 5.093e-11 against B 3.905e-4 kJ/mol (b_ret 2.666e-4, cutoff 4.857e-11, rows 1.239e-4); X 60.924 A; In 27343 Out 27343 returned 27343; sum|u_in - u_out| 0.000e0, largest 0.000e0; nearest 1.5820 A; longest 4160 steps
+  far6(2): counts: over its bar 0, image moved 0, delta over 2^-31 0, no record or held 0 (over 0), velocities split 0; rule 3: sites at rest moved 0, returned pairs with u_in != u_out 0, pairs visited 13210923 (with no molecule fine now or before: 0), skips in the shadow 112702589
+  position 1: mesh6 over rest5 at 16 frames: 0.5481 / 0.5444 = 1.0068
+  position 2: mesh6 over rest5 at 16 frames: 0.4426 / 0.4417 = 1.0020
+f9750b4f8b56287cbfb0e29885b8dba8d4f6b99cfd971f5839833fa99d1498a4

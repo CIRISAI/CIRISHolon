@@ -16,6 +16,9 @@ pub mod water5b;
 // S5r's scripts on water5's Mirror (kernel/SPEC_S5.md Amendment 18).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod water5r;
+// S5m's scripts on water5's Mirror (kernel/SPEC_S5.md Amendments 21 and 22).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod water5m;
 // BARRINGTON-4 and -5 amendment 1: the twins' transcendentals (uses atom4 and loop1).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod bk_trig;

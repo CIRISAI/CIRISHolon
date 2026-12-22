@@ -1,0 +1,28 @@
+running 5 tests
+test l0a_the_earlier_pins_are_byte_unchanged_when_written_again ... L0 (a): pins5.json, pins5b.json, pins5b_h.json, pins5r.json and the two tables, written again, are byte-unchanged (1375558 bytes)
+ok
+test l0b_scene_6_unframed_is_watermd_on_the_same_molecules ... L0 (b): scene 6 unframed (1296 molecules) is WaterMd::from_sites handed the scene's bits, by bits after the init and over 64 steps: r, v, f, epot, ekin; the second projection moved a site by at most 1.678e-13 A
+ok
+test l0c_under_rule_3_a_frame_that_holds_every_site_is_the_unframed_run ... L0 (c): rule 3 with half = +inf gives the unframed run's R5 and V5 by bits over 64 steps (3 cases: scene 1, scene 6, scene 6 with the guard)
+ok
+test l0def_the_ground_the_scripts_and_pins5m ... L0 (d): slab, position 1: rule 2 at the cube's mass (6.0171e38 amu) gives rule 3's state digest after each of 512 frames; the object's speed at the end 1.827e-36 A/ps
+L0 (d): slab, position 2: rule 2 at the cube's mass (6.0171e38 amu) gives rule 3's state digest after each of 512 frames; the object's speed at the end 2.503e-36 A/ps
+L0 (d): scene 6 with the guard, position 1: rule 2 at the cube's mass gives rule 3's state digest after each of 512 frames
+L0 (d): a far mass of 8 slabs leaves rule 3's state digest at frame 4; its object's speed at the end 0.0637 A/ps
+L0 (e): fence5m: returned 1, |m_work| 0.000e0 <= B 3.298e-11; pairs visited 49
+L0 (e): lone5: returned 1, |m_work| 4.441e-16 <= B 3.565e-11; pairs visited 33
+L0 (e): rest5(1): In 1907 Out 1907 returned 1907; no record or held 0; pairs visited 6493584, none without a molecule fine now or before; skips in the shadow 7262059; reach 9.315 A (fine), 9.315 A (in a pair)
+L0 (e): rest5(2): In 1532 Out 1532 returned 1532; no record or held 0; pairs visited 8164866, none without a molecule fine now or before; skips in the shadow 5768046; reach 8.781 A (fine), 9.297 A (in a pair)
+L0 (e): mesh6(1): In 27224 Out 27224 returned 27224; no record or held 0; pairs visited 14295315, none without a molecule fine now or before; skips in the shadow 112124599; reach 11.723 A (fine), 19.145 A (in a pair)
+L0 (e): mesh6(2): In 27343 Out 27343 returned 27343; no record or held 0; pairs visited 13210923, none without a molecule fine now or before; skips in the shadow 112879997; reach 11.663 A (fine), 18.982 A (in a pair)
+L0 (e): walk6: In 33742 Out 33742 returned 33742; no record or held 0; pairs visited 11051281, none without a molecule fine now or before; skips in the shadow 115175187; reach 11.807 A (fine), 19.451 A (in a pair)
+L0 (e): far6(1): In 27224 Out 27224 returned 27224; no record or held 0; pairs visited 14295315, none without a molecule fine now or before; skips in the shadow 112088311; reach 11.723 A (fine), 19.145 A (in a pair)
+L0 (e): far6(2): In 27343 Out 27343 returned 27343; no record or held 0; pairs visited 13210923, none without a molecule fine now or before; skips in the shadow 112702589; reach 11.663 A (fine), 18.982 A (in a pair)
+fence5m, lone5 and rest5(1), rest5(2) are the same on S5's Mirror and on the mesh module's
+pins5m.json holds this Mirror's fence5m, lone5, free5, free6, floor6, rest5, mesh6, walk6 and far6 (1329760 bytes read)
+ok
+test l0g_the_refusals_of_the_guard_and_of_scene_6 ... L0 (g): m_set_guard under a frame, under rule 0 or 1, or with a guard not above 0.0 returns -1 and changes nothing; m_init_m(6, fnv1) is refused where N_MAX is 144 and starts 1,296 molecules on the mesh module
+ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 522.37s
+

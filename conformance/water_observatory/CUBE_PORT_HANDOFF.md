@@ -59,8 +59,19 @@ that lists every file and every item not copied.
   frame positions with no halt and no two oxygens under 2.391 Å. A skips 4.2 % and 4.9 % of pair passes, B
   26.5 % and 38.1 %. Both warm the framed water: 309 and 318 K under A, 358 and 326 K under B, against 295 K.
   S5a's law halts in frame 56 at the second position, its ratio past 1.0 at frame 28.
-- **Waits on the lead:** the ruling on S5b's branch and on whether S5b ships; which form of the law between two
-  coarse elements is staked; `CAMPAIGNS.md`'s text for S5b; the two drafts; the texts listed below.
+- **The cause of that warming, and its cure (a second scratch read, same directory):** the heat enters on the
+  steps that refine. S5a's step hands over before the kick, and that kick uses forces computed while the pairs
+  about to open were skipped. The true energy rises by 198 to 712 kJ/mol in 512 frames in S5a's order; with the
+  hand-over between the drift and the force pass it changes by −11.8 to −0.1 against the unframed run's −10.6,
+  and neither form halts.
+- **The lead's word, "go autonomous from here":** `CAMPAIGNS.md` committed and the branch pushed; then S5r
+  staked: `engine/SCAFFOLD.md` §15.6 and `SPEC_S5.md` Amendment 18, committed alone before any S5r code. One
+  selector `m_set_rule` (0 S5a's law; 1 an element is an object; 2 the coarse set is one object), the
+  hand-over between the drift and the force pass, coarse sites moved without SHAKE. Gates R0 to R5 with R9 and
+  R10, eleven plants, branches (a) to (f). Root-document texts written under that word: §15.6, the S5r row of
+  §15.2's table, and `CAMPAIGNS.md`'s three S5r sentences.
+- **Waits on the lead:** the ruling on S5b's branch and on whether S5b ships; whether S5r ships once read; the
+  two drafts; the texts listed below.
 
 ## Picked back up (2026-12-22): S5a at branch (g)
 

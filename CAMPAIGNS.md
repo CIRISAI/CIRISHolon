@@ -1692,7 +1692,10 @@ levels above the kernel's fluid element, 703 composites on a declared shape, aga
 the one before. Standing beneath it: S5a, rigid TIP3P water and its fluid element in the kernel, certified at
 branch (g) and shipped (`engine/kernel/S5_RESULTS.md`); and S5b, read with its gates green and its branch not
 ruled (`engine/kernel/S5B_RESULTS.md`): the allocator, the wall with the element and the molecule-type column
-equal the referee by bits, and the element's framed run ends in frame 59. Five needs sit inside those campaigns
+equal the referee by bits, and the element's framed run ends in frame 59. Between them and the campaigns
+stands S5r, staked and not built (`engine/SCAFFOLD.md` §15.6, `engine/kernel/SPEC_S5.md` Amendment 18): the law
+between two coarse elements as one rule in two forms, a pair skipped only while its two molecules move as one
+object, with the hand-over moved to between the drift and the force pass. Five needs sit inside those campaigns
 and are named where they land: momentum on the composite's faces (149), a law between two coarse elements and a
 certificate across a re-root (150), the locality test and the allocator's price (151). Not part of the
 milestone, and unchanged by it: the water is a declared model with no checked relation from the walk; the
@@ -1725,6 +1728,11 @@ long-wave viscosity is campaign 27's; the finest clock is the molecular step.
   different elements 0.306 Å apart after 32 frames), a hand-over then opens their pairs (frame 43: the nearest
   oxygens 1.770 Å apart, the largest pair energy 2,515.871 kJ/mol, `m_temp` 226.54 K to 1,240.52 K), and the
   framed run ends in frame 59 (`engine/kernel/S5B_RESULTS.md`); the draft's parent is built of these elements.
+  S5r stakes that law (`engine/SCAFFOLD.md` §15.6; gates R0 to R5, eleven plants; not built, no gate run). Two
+  scratch reads on the referee stand behind it (`engine/kernel/s5b_runs/rescue_scratch/README.md`): each form
+  runs 512 frames at two positions of the frame without a halt; in S5a's order the framed water's true energy
+  rises by 198 to 712 kJ/mol in 512 frames, on the steps that refine; with the hand-over between the drift and
+  the force pass it changes by −11.8 to −0.1 against the unframed run's −10.6.
   Needs also a pair search for 1,296 molecules that keeps the `i < j` order of pairs: a refused pair leaves no
   trace in the force pass, so such a search moves no pin (839,160 pair tests a step against S5a's 10,296).
   Records so far: the draft; the stacking condition `hi.step = lo.rate` (`lean/CIRISHolon/Tier.lean`, `stack`)
@@ -1902,7 +1910,7 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
 | frame orientation | `omega/frame-orient1-run` | the instrument, in the bank ref |
 | the nucleus | `nucleus/path` | HADRON3D-G's draft 3 on main; further drafts and reviews in the bank ref |
 | kernel tiers | `kernel/draw-abi`, `kernel/d1`, `scaffold/s5`, `scaffold/q0` | work in progress, in the bank refs |
-| the water cube, S5a and S5b | `worktree-water-cube-relational-kernel` | S5a certified at branch (g) and shipped, `S5_RESULTS.md`; S5b read, its gates green and its branch not ruled, `S5B_RESULTS.md`; both on their own module `kernel_s5.wasm`, SPEC_S5 Amendments 1 to 17; the milestone and campaigns 149 to 152 above (added 2026-12-22) |
+| the water cube, S5a and S5b | `worktree-water-cube-relational-kernel` | S5a certified at branch (g) and shipped, `S5_RESULTS.md`; S5b read, its gates green and its branch not ruled, `S5B_RESULTS.md`; both on their own module `kernel_s5.wasm`, SPEC_S5 Amendments 1 to 17; S5r staked and not built, `engine/SCAFFOLD.md` §15.6 and Amendment 18; the milestone and campaigns 149 to 152 above (added 2026-12-22) |
 | unification | `unify/mesons-mps`, `explore/3c` | work in progress, in the bank refs (CELL1B, MASSES1B, WEAK-1 and WEAK-1B stakes and the weak module are on main) |
 
 ### Held

@@ -1,9 +1,9 @@
 diff --git a/engine/crates/holon-kernel-ref/examples/rescue_scratch.rs b/engine/crates/holon-kernel-ref/examples/rescue_scratch.rs
 new file mode 100644
-index 00000000..fe44b271
+index 00000000..ff9d8350
 --- /dev/null
 +++ b/engine/crates/holon-kernel-ref/examples/rescue_scratch.rs
-@@ -0,0 +1,290 @@
+@@ -0,0 +1,291 @@
 +//! SCRATCH (not for commit): horizon5's measure on candidate laws between coarse elements.
 +use holon_kernel_ref::water5::*;
 +use holon_kernel_ref::water5b::*;
@@ -160,6 +160,7 @@ index 00000000..fe44b271
 +                } else {
 +                    let mut m = start(&t);
 +                    m.rescue = variant;
++                    m.reorder = variant != 0 && std::env::var("REORDER").is_ok();
 +                    m
 +                };
 +                let name = match variant {
@@ -294,29 +295,170 @@ index 00000000..fe44b271
 +        .join()
 +        .expect("rescue_scratch");
 +}
+diff --git a/engine/crates/holon-kernel-ref/examples/warm_scratch.rs b/engine/crates/holon-kernel-ref/examples/warm_scratch.rs
+new file mode 100644
+index 00000000..e5759f51
+--- /dev/null
++++ b/engine/crates/holon-kernel-ref/examples/warm_scratch.rs
+@@ -0,0 +1,130 @@
++//! SCRATCH (not for commit): where the framed water's heat comes from. The true energy (every pair, the walls,
++//! and the kinetic energy with the banked velocities put back) read after every step, its changes summed by the
++//! kind of step.
++use holon_kernel_ref::water5::*;
++use holon_kernel_ref::water5b::*;
++use holon_render::tip3p::K_B;
++
++fn table() -> Table5 {
++    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../kernel/src_s5/9a_table5.wat");
++    parse_table_wat(&std::fs::read_to_string(path).expect("table")).expect("parses")
++}
++
++fn main() {
++    let most: usize = std::env::args().nth(1).and_then(|a| a.parse().ok()).unwrap_or(128);
++    std::thread::Builder::new()
++        .stack_size(256 << 20)
++        .spawn(move || {
++            let t = table();
++            // (name, rescue, reorder, hold after frame 16, framed)
++            let variants: [(&str, u8, bool, bool, bool); 9] = [
++                ("unframed", 0, false, false, false),
++                ("S5a's law", 0, false, false, true),
++                ("S5a's law, hand-over before the force pass", 0, true, false, true),
++                ("A", 1, false, false, true),
++                ("A, no hand-over after frame 16", 1, false, true, true),
++                ("A, hand-over before the force pass", 1, true, false, true),
++                ("B", 2, false, false, true),
++                ("B, no hand-over after frame 16", 2, false, true, true),
++                ("B, hand-over before the force pass", 2, true, false, true),
++            ];
++            for geom in [(0.5f64, 0.5f64), (0.25, 0.75)] {
++                println!("\n######## frame centre ({}, {}) side, half 0.25 side", geom.0, geom.1);
++                for (name, rescue, reorder, hold16, framed) in variants {
++                    let mut f = Mirror::new(&t);
++                    f.m_boot();
++                    f.m_init(1, t.fnv1());
++                    if framed {
++                        let side = f.m_side();
++                        let cz = mean_z(&f);
++                        f.m_set_frame(geom.0 * side, geom.1 * side, cz, 0.25 * side);
++                        f.allow_halt();
++                        f.rescue = rescue;
++                        f.reorder = reorder;
++                    } else {
++                        f.m_set_bath(0, 300.0, 0.5);
++                    }
++                    let n = f.m_n() as usize;
++                    let e_start = f.scratch_ekin_true() + f.scratch_full_pe();
++                    let mut e_prev = e_start;
++                    // sums of the true energy's change by the kind of step: none, coarsen only, refine only, both
++                    let mut de = [0.0f64; 4];
++                    let mut cnt = [0u64; 4];
++                    let mut mols = [0u64; 2];
++                    let (mut tsum, mut tfsum, mut tn) = (0.0f64, 0.0f64, 0usize);
++                    let mut halt = None;
++                    println!("\n== {name}");
++                    'run: for h in 1..=most {
++                        if hold16 && h == 17 {
++                            f.hold = true;
++                        }
++                        for _ in 0..FSUB5 {
++                            let before: Vec<i32> = (0..n).map(|m| f.m_coarse(m)).collect();
++                            f.m_advance(1);
++                            let after: Vec<i32> = (0..n).map(|m| f.m_coarse(m)).collect();
++                            let tc = (0..n).filter(|&m| before[m] == 0 && after[m] != 0).count() as u64;
++                            let tf = (0..n).filter(|&m| before[m] != 0 && after[m] == 0).count() as u64;
++                            let e = f.scratch_ekin_true() + f.scratch_full_pe();
++                            if !e.is_finite() {
++                                halt = Some(h);
++                                break 'run;
++                            }
++                            let k = match (tc > 0, tf > 0) {
++                                (false, false) => 0,
++                                (true, false) => 1,
++                                (false, true) => 2,
++                                (true, true) => 3,
++                            };
++                            de[k] += e - e_prev;
++                            cnt[k] += 1;
++                            mols[0] += tc;
++                            mols[1] += tf;
++                            e_prev = e;
++                        }
++                        f.scratch_close();
++                        if f.halted() {
++                            halt = Some(h);
++                            break;
++                        }
++                        f.m_drain();
++                        let kt = f.scratch_ekin_true();
++                        let t_all = 2.0 * kt / (K_B * 6.0 * n as f64);
++                        let nfine = (0..n).filter(|&m| f.m_coarse(m) == 0).count();
++                        let mut kf = 0.0f64;
++                        for m in 0..n {
++                            if f.m_coarse(m) == 0 {
++                                for k in 0..f.nsites_of(m) {
++                                    let v = f.v5()[3 * m + k];
++                                    kf += 0.5 * f.mass_of(m, k) * (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) / holon_render::tip3p::ACCEL;
++                                }
++                            }
++                        }
++                        let t_fine = if nfine > 0 { 2.0 * kf / (K_B * 6.0 * nfine as f64) } else { f64::NAN };
++                        if h > 16 {
++                            tsum += t_all;
++                            tfsum += t_fine;
++                            tn += 1;
++                        }
++                        if [16usize, 64, 128, 256, 384, 512].contains(&h) {
++                            println!(
++                                "  frame {h:3}: true energy change {:9.3} kJ/mol; every pair's energy {:10.3}; all {t_all:7.2} K; fine {nfine:3} at {t_fine:7.2} K",
++                                e_prev - e_start,
++                                f.scratch_full_pe()
++                            );
++                        }
++                    }
++                    if let Some(h) = halt {
++                        println!("  HALT in frame {h}");
++                    }
++                    println!(
++                        "  true energy's change by step: no hand-over {:9.3} ({} steps); coarsen {:9.3} ({}); refine {:9.3} ({}); both {:9.3} ({}); molecules coarsened {}, refined {}",
++                        de[0], cnt[0], de[1], cnt[1], de[2], cnt[2], de[3], cnt[3], mols[0], mols[1]
++                    );
++                    println!("  frames after 16: all {:.2} K, fine {:.2} K ({} frames)", tsum / tn.max(1) as f64, tfsum / tn.max(1) as f64, tn);
++                }
++            }
++        })
++        .expect("spawn")
++        .join()
++        .expect("warm_scratch");
++}
 diff --git a/engine/crates/holon-kernel-ref/src/water5.rs b/engine/crates/holon-kernel-ref/src/water5.rs
-index 43dd6abd..1f887a82 100644
+index 43dd6abd..771fafdf 100644
 --- a/engine/crates/holon-kernel-ref/src/water5.rs
 +++ b/engine/crates/holon-kernel-ref/src/water5.rs
-@@ -1078,6 +1078,9 @@ pub struct Mirror {
+@@ -1078,6 +1078,12 @@ pub struct Mirror {
      halted: bool,
      /// The referee's own, for `horizon5`'s probe (Amendment 16 item 2; no pin and no gate reads it).
      in_stats: InStats,
 +    /// SCRATCH: 0 S5a's law; 1 pairs of two coarse molecules of different elements evaluated; 2 the coarse set
 +    /// kicked and drifted as one object.
 +    pub rescue: u8,
++    /// SCRATCH: the hand-over between the drift and the force pass; no hand-over at all.
++    pub reorder: bool,
++    pub hold: bool,
  }
  
  /// Over the `In` pairs of the force passes since it was last taken (Amendment 16 item 2): their number, the
-@@ -1171,6 +1174,7 @@ impl Mirror {
+@@ -1171,6 +1177,9 @@ impl Mirror {
              halt_allowed: false,
              halted: false,
              in_stats: InStats::none(),
 +            rescue: 0,
++            reorder: false,
++            hold: false,
              inlist: vec![false; N_MAX * N_MAX],
              listed_at: vec![[0.0; 3]; N_MAX],
              report: Report::default(),
-@@ -1918,8 +1922,9 @@ impl Mirror {
+@@ -1918,8 +1927,9 @@ impl Mirror {
                      panic!("the shadow neighbour list misses pair ({i}, {j}) at force pass {}", self.report.force_passes);
                  }
                  let kind = if framed {
@@ -328,7 +470,16 @@ index 43dd6abd..1f887a82 100644
                      match (now, was) {
                          (true, true) => {
                              self.skip5 += 1;
-@@ -2142,7 +2147,33 @@ impl Mirror {
+@@ -2133,7 +2143,7 @@ impl Mirror {
+     fn step(&mut self, dt: f64) {
+         let n = self.n5;
+         // 1.
+-        if self.framed5 != 0 {
++        if self.framed5 != 0 && !self.reorder && !self.hold {
+             self.refresh();
+         }
+         for s in 0..3 * n {
+@@ -2142,7 +2152,33 @@ impl Mirror {
          self.kb5 = self.ekin();
          let mut bsum_step = 0.0f64;
          // 2. the kick: fine molecules site by site; a coarse element as one object
@@ -362,7 +513,7 @@ index 43dd6abd..1f887a82 100644
              if self.mol[m].coarse == 0 {
                  for k in 0..self.nsites(m) {
                      let s = 3 * m + k;
-@@ -2182,7 +2213,34 @@ impl Mirror {
+@@ -2182,7 +2218,34 @@ impl Mirror {
              }
          }
          // 3. the drift and SHAKE, a molecule's sites those below its nsites
@@ -397,10 +548,47 @@ index 43dd6abd..1f887a82 100644
              let ns = self.nsites(m);
              let old = [self.r5[3 * m], self.r5[3 * m + 1], self.r5[3 * m + 2]];
              let mut p = old;
-@@ -2621,6 +2679,16 @@ impl Mirror {
+@@ -2203,6 +2266,10 @@ impl Mirror {
+         }
+         // 4.
+         self.steps5 += 1;
++        if self.framed5 != 0 && self.reorder && !self.hold {
++            self.ekin5 = self.ekin();
++            self.refresh();
++        }
+         let asum_step = self.forces();
+         self.asum5 = self.asum5 + (dt * asum_step);
+         self.ekin5 = self.ekin();
+@@ -2621,6 +2688,42 @@ impl Mirror {
      pub fn m_cell(&self, m: usize) -> i32 {
          self.mol[m].cell
      }
++    /// SCRATCH: the potential energy of every pair and the walls at the present positions.
++    pub fn scratch_full_pe(&self) -> f64 {
++        let mut c = self.clone();
++        c.framed5 = 0;
++        c.forces();
++        c.epot5
++    }
++
++    /// SCRATCH: the kinetic energy with the banked relative velocities put back.
++    pub fn scratch_ekin_true(&self) -> f64 {
++        let mut e = 0.0f64;
++        for m in 0..self.n5 {
++            for k in 0..self.nsites(m) {
++                let (v, r) = (self.v5[3 * m + k], self.relv5[3 * m + k]);
++                let w = [v[0] + r[0], v[1] + r[1], v[2] + r[2]];
++                e = e + (((0.5 * self.mass(m, k)) * dot(w, w)) / ACCEL);
++            }
++        }
++        e
++    }
++
++    /// SCRATCH: one close.
++    pub fn scratch_close(&mut self) {
++        self.close();
++    }
++
 +    /// SCRATCH: the banked relative velocities.
 +    pub fn scratch_relv(&self) -> &[[f64; 3]] {
 +        &self.relv5

@@ -15,8 +15,8 @@ S5a's law skips 26.3 % and 30.5 %.
 
 **Both warm the framed water.** Over frames 17 to 512 the 144 molecules, with the coarse ones' banked velocities
 put back, read 309.01 K and 318.32 K under A and 358.09 K and 325.76 K under B, against 295.06 K unframed. The
-ledger closes under both (`|E − W − E0|` at most 72.71 kJ/mol; the unframed run's own is 41.01). The cause of the
-warming is not read.
+ledger closes under both (`|E − W − E0|` at most 72.71 kJ/mol; the unframed run's own is 41.01). The cause is
+read in the second read below: it is the hand-over's place in the step, and moving it removes the heat.
 
 ## The two forms
 
@@ -64,9 +64,45 @@ displacement taken out the ratio crosses 1.0 at frames 76 and 39 under A and 60 
 **At 16 frames every law reads 0.45 to 0.51.** The distance from the unframed run at 16 frames is 0.69 to 0.77 Å
 under all three laws at `horizon5`'s position: it is the frame's own, not the law's between elements.
 
+## The cause of the warming, and its cure (second read, the same day)
+
+`warm_512.log`. **The heat enters on the steps that refine, and it is the hand-over's place in the step.** S5a's
+step hands over before the kick, and that kick uses the forces of the last pass, in which the pairs that are
+about to open were skipped. So a refined composite's molecules move one step on their own velocities without the
+forces of the pairs that open, and those pairs open at a different energy from the one they closed with.
+
+The read is the true energy after every step: every pair's energy and the walls at the present positions, plus
+the kinetic energy with the banked velocities put back. Its change is summed by the kind of step. Two cells are
+the two frame positions.
+
+| law | hand-over | true energy's change at 512 frames (kJ/mol) | of it on steps that refine | fine molecules, frames 17 to 512 (K) |
+|---|---|---|---|---|
+| unframed | none | −10.573 | no such step | 294.39 |
+| A | before the kick (S5a's order) | +198.235; +316.442 | +226.014; +307.968 | 303.54; 322.59 |
+| A | S5a's order, no hand-over after frame 16 | +28.544; −12.184 | +41.872; 0.000 | 299.08; 289.96 |
+| A | between the drift and the force pass | −2.894; −0.145 | −6.526; −7.718 | 295.80; 290.58 |
+| B | before the kick (S5a's order) | +711.671; +230.825 | +709.902; +255.517 | 365.60; 312.44 |
+| B | S5a's order, no hand-over after frame 16 | +33.940; +31.474 | +27.032; +39.721 | 311.23; 290.49 |
+| B | between the drift and the force pass | −11.843; −7.720 | +19.167; +19.138 | 291.25; 278.91 |
+
+**The cure is one move.** With the hand-over between the drift and the force pass, the pass that follows sees
+the new flags, an opening pair is evaluated where it closed, and the next kick holds its force. The true energy
+then holds as the unframed run's does.
+
+`read_512_reorder.log` is the first read's measure with the hand-over moved (`REORDER=1`), 512 frames at the two
+positions: no halt under A or B; no two oxygens closer than 2.402 Å; the largest energy of an opening pair
+12.924 kJ/mol; pair passes skipped 5.2 % and 4.4 % under A, 23.9 % and 38.7 % under B; the staked ratio first at
+or above 1.0 at frames 388 and 56 under A and 401 and 63 under B (80 and 36, 75 and 35 with each run's mean
+displacement taken out).
+
+**What stays unread.** With the true energy held, the fine molecules read 295.80 and 290.58 K under A and 291.25
+and 278.91 K under B against 294.39 K, and the banked velocities read above them (317.57 and 302.09 K; 301.93 and
+308.49 K). The bank is a frozen sample of about 500 degrees of freedom, whose own spread is about 39 kJ/mol; no
+read here separates that from a selection at the hand-over.
+
 ## Not read
 
-Why the framed water warms. A third position, a larger scene, or a moving frame. A form in which near elements
+A third position, a larger scene, or a moving frame. A form in which near elements
 interact and far ones are one object, which is the two forms at two levels: the scene is 18.631 Å across and the
 frame's box 9.3 Å, so it has no far. The kernel: no WebAssembly text holds either form, and either moves
 `framed5`'s pins, so either is a new stake.
@@ -78,8 +114,13 @@ From the repository root, on a clean tree:
 ```
 git apply engine/kernel/s5b_runs/rescue_scratch/rescue_scratch.patch
 cd engine && cargo run --release -p holon-kernel-ref --example rescue_scratch -- 512
-git checkout -- crates/holon-kernel-ref/src/water5.rs && rm crates/holon-kernel-ref/examples/rescue_scratch.rs
+REORDER=1 cargo run --release -p holon-kernel-ref --example rescue_scratch -- 512
+cargo run --release -p holon-kernel-ref --example warm_scratch -- 512
+git checkout -- crates/holon-kernel-ref/src/water5.rs
+rm crates/holon-kernel-ref/examples/rescue_scratch.rs crates/holon-kernel-ref/examples/warm_scratch.rs
 ```
 
-The patch adds a field `rescue` to `Mirror` (0 S5a's law, 1 form A, 2 form B), two scratch accessors, and the
-example. No pin writer is run with the patch applied.
+The patch adds to `Mirror` the fields `rescue` (0 S5a's law, 1 form A, 2 form B), `reorder` (the hand-over
+between the drift and the force pass) and `hold` (no hand-over), five scratch accessors, and the two examples.
+`read_512.log` was written before `reorder` existed; the first command reprints it. No pin writer is run with the
+patch applied.

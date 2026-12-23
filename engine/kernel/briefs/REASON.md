@@ -36,7 +36,7 @@ No tier of biology stands between: the tier below is arithmetic the kernel alrea
   stand the model's own prediction and the difference in bits, with the process run alone and framed.
 - **Exports** (part 4.2): `r_law`, `r_reset`, `r_step`, `r_set`, `r_logits`, `r_digest`, `r_why`.
 
-Not in this capability: the model's forward in the kernel; training a network; Qwen 0.6 (a brief of its own, after
+Not in this capability: the model's forward in the kernel; Qwen 0.6 (a brief of its own, after
 this one's part 6 is read); speed (GW-INFER-1's subject); the eleven kinds; any claim about a network other than
 this one.
 
@@ -210,6 +210,26 @@ A chart that passes M1 to M3 is the carrier, and the process is fitted on it and
 stage DS does not share, or a process under the model's own bits at M6, is a finding for the research lead before
 anything is built on it.
 
+### 6.1 Fresh weights, made with the kernel
+
+The research lead's word of 2026-12-23: "the theory is we may need to train fresh with the goldworm scripts to
+re-build weights with the kernel". The published weights were made with no chart in view, so their carrier is
+whatever training left. The script is on the record: RATCHET's `experiments/kindscope/origin_train.py` (ORIGIN-1)
+trains GoldWorm's architecture from an initialisation on the processor, one thread, 1,500 steps of 16 windows of 128
+bytes, with the exact reverse pass of its own engine. RATCHET's tree is read and never run from here: the script and
+its engine are copied into this tree with their digests and RATCHET's commit, on the research lead's word, and
+TinyStories-train's sealed bytes 84,000,000 to 89,999,999 stay out of every window.
+
+Fresh weights are made in two steps, each read by the lines M1 to M6 unchanged:
+
+| step | what is trained | its bar, written now |
+|---|---|---|
+| F1 the script stands here | GoldWorm's architecture by the copied script, recipe unchanged, three seeds | each seed's bits a character at step 1,500 are inside the range ORIGIN-1's own base models reached, read from RATCHET's record before the run |
+| F2 with the kernel | the same recipe, with the kernel's process running beside the model: the carried chart is stepped by the process and given to each looking-back stage, and is kept out of the stream (`FOLD_THEORY.md`, F1) | bits a character at step 1,500 at or under F1's on the same seeds; and at M1 to M3 the chart the process supplies is closed and carried with a wider window than on the published weights |
+
+F2 is built when M6 is read and the research lead gives the word. F2 missed on its first bar means the chart costs
+the model more than it saves at this size, and that is the finding.
+
 ## 7. Tasks
 
 1. The referee of the process and its tests; the pins.
@@ -218,5 +238,6 @@ anything is built on it.
 4. The reader from the sheet with part 4.3 added, and the blind author's; T6 to T9 green; every planted fault caught.
 5. The states of V6D and DS; M1 to M6 read once; the results file.
 6. The page, the register's statement, the CI block and `CAMPAIGNS.md` in one batch.
-7. Study's forward records for the work (`study/forward/reasoning.goldworm/`), and the comment on RATCHET's issue 43,
+7. Fresh weights (part 6.1): F1, then F2 on the research lead's word.
+8. Study's forward records for the work (`study/forward/reasoning.goldworm/`), and the comment on RATCHET's issue 43,
    its text shown first.

@@ -176,7 +176,7 @@ The work branch ends at the commit that adds this section. The page files below 
 - The contact tier's spin minor goes from 0.0218073 to 0.0146087 (`papers/IV.md:101`; `A9A_LOCAL_STATE_STAKE.md` lines 383 and 411).
 - Eighteen root-document lines have proposed text in the report's section 7; `CLAUDE.md` does not move.
 
-**Held for the lead's word (on the bank branch, uncommitted):** `docs/ladder/kernel_relational_simd.wasm` (`c6195249`, end_smoke 101 of 101), `docs/holon-draw/kernel_reader_simd.wasm` (`15ff7152`), `docs/water-cube/cube.mjs` and `smoke.mjs` (the cube's pin `7d533471` refuses both families; W-03, W-13 and W-14 red).
+**Held for the lead's word (on the bank branch, uncommitted):** `docs/ladder/kernel_relational_simd.wasm` (`c6195249`, end_smoke 101 of 101), `docs/holon-draw/kernel_reader_simd.wasm` (`15ff7152`), `docs/water-cube/cube.mjs` and `smoke.mjs` (the cube's pin `7d533471` refuses both families; W-03, W-13 and W-14 red). The four were committed to the work branch at `91d94d3a6`. They are not in the tree merged to `main` on 2026-12-23: a push to `main` that changes `docs/` deploys the pages, `docs/ladder/live_simd.html` runs the first of them, and publishing is the lead's. `git checkout 91d94d3a6 -- docs/` brings them back.
 
 **Asks now open:** 2 to 13 below; the page files above; RCA-GAUGE-CONE-1's amendment 3 and A5's window amendment, drafted for the word; the eighteen root-document lines, shown.
 

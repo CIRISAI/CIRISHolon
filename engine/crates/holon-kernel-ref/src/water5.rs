@@ -29,6 +29,10 @@
 
 use crate::nucleus3::fnv_bytes;
 use holon_chem::scalar::{Dd, Scalar};
+// S5w (Amendment 26): the window on the folded cube. A child module, so that it reads and writes the fields
+// below as `$m_walk_*` reads and writes the kernel's memory.
+mod walk;
+pub use walk::{WRow, Walk, AWAY_Z, BANK_RECORDS, POW3_25, POW3_26, STACK_MAX};
 use holon_draw::{Instance, Kind};
 use holon_render::tip3p::{ACCEL, CHARGE, COULOMB, EPSILON, K_B, LAYERS, MASS, OH, RC, SIDE, SIGMA, SLAB};
 
@@ -72,7 +76,9 @@ pub const SITES_MAX: usize = 3 * N_MAX;
 /// The mesh module's `N_MAX` (Amendment 21 item 1): scene 6, the slab tiled 3 × 3. A `Mirror`'s arrays hold this
 /// many molecules whichever module it stands for.
 pub const N_MESH: usize = 1296;
-const N_CAP: usize = N_MESH;
+/// The walk module's `N_MAX` (Amendment 26 item 1): the window of scene 6 with room for 144 molecules more.
+pub const N_WALK: usize = 1440;
+const N_CAP: usize = N_WALK;
 /// The cells of the largest partition, `4·9·9` (the mesh module's `CELLS_MAX`; S5's module holds 36).
 pub const CELLS_MESH: usize = 324;
 /// Rows the shared ledger holds; a post at this count traps.
@@ -1101,6 +1107,9 @@ pub struct Mirror {
     vfar: [f64; 3],
     /// The referee's own readings under rules 2 and 3 (Amendment 21 item 8; no kernel byte).
     mesh: MeshRead,
+    /// S5w (Amendment 26): `walk5` @932 and `$WALK5`, `$GEN5` and the bank, with the cube held whole in the
+    /// bank's place (item 13).
+    walk: Walk,
 }
 
 /// The referee's readings of Amendment 21 item 8.
@@ -1324,6 +1333,7 @@ impl Mirror {
             mfar: 0.0,
             vfar: [0.0; 3],
             mesh: MeshRead::new(),
+            walk: Walk::new(),
             inlist: vec![false; N_CAP * N_CAP],
             listed_at: vec![[0.0; 3]; N_CAP],
             report: Report::default(),
@@ -1551,6 +1561,8 @@ impl Mirror {
         self.mfar = 0.0;
         self.vfar = [0.0; 3];
         self.mesh = MeshRead::new();
+        // walk5 @932 goes with the header; `$WALK5`, `$GEN5` and the bank are not S5 regions and stay
+        self.walk.boot();
         // every S5 region but the tables (CONST5, SCENE0, SCENE1, MOLTYPE5)
         for s in 0..3 * N_CAP {
             self.r5[s] = [0.0; 3];

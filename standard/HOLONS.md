@@ -174,7 +174,7 @@
 |---|---|---|---|---|
 | `kernel.stake_s5m` | 2026-12-22 | scored | holds | `924b0b8e31f139a081f23490bf446b0aa8d88a782cdfa7c94ce13a65e88ffdef` |
 | `kernel.stake_s5r` | 2026-12-22 | scored | holds | `55957f8f25690ad7d1be17a7068297b284d97e3cb00d874a71ba0f6743eff57b` |
-| `kernel.stake_s5w` | 2026-12-23 | not_scored | holds | `8b3ebfeab1c581c1ca24abeac4f6f6205ce53841f94d18ba5af0099aae754b5c` |
+| `kernel.stake_s5w` | 2026-12-23 | not_scored | holds | `fcb99ecddf74a848ba098a1d68f68ae1148a93cbaedb6839309c11cd72ef978e` |
 
 ## Owed
 

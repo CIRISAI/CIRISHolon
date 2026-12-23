@@ -1718,7 +1718,7 @@ same window placed anywhere on a folded cube of `3^26 x 3^26` stacks in `3^25` l
 in two 64-bit words. The far corner's bits are the origin's, an excursion and its return leave no bit, the counts
 close to the last molecule, and a framed step reads 0.78 and 0.97 ms against the reference's 6.96 and 6.67 ms.
 On the research lead's word of 2026-12-23 the water cube is in build mode from here: no stake is written, and a
-capability is built from its brief in `engine/kernel/briefs/` (`CLAUDE.md`, "How a build runs"). The register carries these as
+capability is built from its brief in `engine/kernel/briefs/` (`BUILD_MODE.md`; `CLAUDE.md`, "How a build runs"). The register carries these as
 statements `holonc` checks (`standard/registry/`): S5a as `kernel.water`, S5r as `kernel.water_rule` and S5m as
 `kernel.water_ground`, each naming its module and each certificate citing its record by digest and, where a CI
 gate reads it, the gate by its line; S5r's stake as `kernel.stake_s5r`, scored at (f); and S5m's as

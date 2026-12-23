@@ -203,7 +203,12 @@ reg_ids=$(grep -oE '\*\*(M-[A-Z0-9-]+)\*\*' ../conformance/gravity/MISFITS.md | 
 #     and conformance/omega/DE_NU1_STAKE_B.md (2026-12-19). It names no misfit.
 #   M-SCREEN: a reader's shorthand for the registered M-SCREEN-SCOPE-UNSTATED ("the M-SCREEN row") in
 #     conformance/water_observatory/WATER_WALK1_MEND1_READ.md (2026-12-21, PR 524). It names no misfit of its own.
-MISFIT_LABEL_ALLOW=" M-ABOVE M-BELOW M-BETWEEN M-CELL38 M-ONE M-F1 M-F5 M-F6 M-MISALIGNED M-1 M-SCREEN "
+#   M-RECORD-BYTE-REUSED: a name the reader tier's design offers for a fault it fixed, "if the lead wants it
+#     registered" (conformance/unify/reader_tier/design/tier-and-stake.md, open question 10 and D.6, whose first
+#     words are "No new misfit is proposed"; the water cube's handoff, ask 11, and its workflow record cite the
+#     offer). Until the research lead rules it names no misfit. Take it off this list when it is registered in
+#     MISFITS.md or the offer is withdrawn (2026-12-23).
+MISFIT_LABEL_ALLOW=" M-ABOVE M-BELOW M-BETWEEN M-CELL38 M-ONE M-F1 M-F5 M-F6 M-MISALIGNED M-1 M-SCREEN M-RECORD-BYTE-REUSED "
 for id in $(grep -rhoE '\bM-[A-Z0-9-]+\b' ../conformance/ ../Audit/ 2>/dev/null | sort -u); do
   case "$MISFIT_LABEL_ALLOW" in *" $id "*) continue;; esac
   echo "$reg_ids" | grep -qx "$id" || { reg_fail=1; echo "  ghost misfit citation: $id"; }

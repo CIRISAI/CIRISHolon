@@ -157,6 +157,8 @@ Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength), 
 | `docs/` | the pages (ladder, unified, explorers) |
 | `archive/<date>/` | root documents that were replaced, whole, with `SHA256SUMS` and a row in `archive/README.md` |
 | `PROCESS.md` | the process, in one document: the six verbs, the eleven steps, a registration's life, the thirteen rules, the tools, the paper step |
+| `BUILD_MODE.md` | how a capability is built once its question is answered: the brief, the steps, the rules with their incidents, the tools and their commands |
+| `engine/kernel/briefs/` | the briefs, one a capability in build mode |
 | `GANTT.md` | the dependency graph and parallel work (rewrite, do not append); earlier plans and logs in `archive/2026-12-15e/` |
 | `papers/` | the six-paper series: `README.md`, outlines I–VI and `CLAIMS.tsv` |
 | `archive/2026-12-15f/papers/` | the original papers 0–8, drafts, assembled Tower, checks, reviews and original ledger |
@@ -179,7 +181,7 @@ The recurring fault of this programme: a constant is a price in a regime. State 
 
 ## How a build runs
 
-Ruled by the research lead on 2026-12-23 for the water cube ("We can stop pre-registering stakes etc... since we know it works, we are in build mode"). Where the question is answered and what is left is building, a capability is built from a brief. No stake is committed, nothing is frozen and no branch is declared beforehand. A question whose answer nobody knows stays a campaign, on the research lead's word.
+Ruled by the research lead on 2026-12-23 for the water cube ("We can stop pre-registering stakes etc... since we know it works, we are in build mode"). `BUILD_MODE.md` is this section with its reasons, its tools and their commands. Where the question is answered and what is left is building, a capability is built from a brief. No stake is committed, nothing is frozen and no branch is declared beforehand. A question whose answer nobody knows stays a campaign, on the research lead's word.
 
 1. **Brief first.** One file in `engine/kernel/briefs/`, shown to the research lead: what the capability does and its demo; its basis, the recorded results and the spine's theorems it stands on, each with its number; how it is built, precisely (memory, records, the order of every operation, refusals); when it is done; the numbers nobody has read, each with its bar and what is built if the bar is missed; the tasks. The brief is edited in place as the build learns.
 2. **Referee, then kernel.** Rust says what the bits are. The kernel is hand-written WebAssembly, equal to it after every call. Earlier pins stay byte for byte.

@@ -225,15 +225,17 @@ Each waits on the word given. The first blocks a run.
    the host's `allocate()`.
 10. **The vendored `docs/holon-draw/draw.js`** is the crate's file as of `f206a4f`; the crate's
     copy has changed in eight commits since (latest `f308fb0c`). Copy again, and under which gate.
-11. **A pull request**, on the word, after the rebase onto origin's `main`. No workflow runs on a
-    push to this branch; a pull request's light run reads gate 10a1 (misfit registry,
-    `engine/ci-gates.sh:187-210`) red until `M-RECORD-BYTE-REUSED` is registered in
-    `conformance/gravity/MISFITS.md`. The reader tier's design offers that misfit on the lead's
+11. **A pull request**, on the word, after the rebase onto origin's `main`. The word came on
+    2026-12-23 ("push/merge"), with `main` merged into the branch in place of a rebase. Gate
+    10a1 (misfit registry, `engine/ci-gates.sh`) read red on `M-RECORD-BYTE-REUSED`, which is
+    not registered in `conformance/gravity/MISFITS.md`. The gate now lists the name as an offer
+    the lead has not ruled on, and reads green; whether it is registered is still the lead's.
+    The reader tier's design offers that misfit on the lead's
     word (its open question 10 and section D.6; the text proposed at
     `conformance/unify/reader_tier/design/tier-and-stake.md:1568`: "a field of a shared record
     written with a meaning its consumer does not read. Remedy: every byte of a record a tier
     writes is stated against the consumer's own header, and a gate compares it"). It is the one
-    ghost id the gate's scan finds on this branch, in five files: the design
+    id of the gate's scan that the registry lacks on this branch, in five files: the design
     (`tier-and-stake.md:102, :1568`), the prototype's `prototype/doc/part0.md` and `partD.md`
     under `conformance/unify/reader_tier/`, the 1 km workflow's result record
     `conformance/water_observatory/cube_port/process/results/wf_47588c18-22f.json`, and this

@@ -38,7 +38,7 @@
 ;;   2792 start[82]          i32   cnt's running sum: column c's molecules are order[start[c] .. start[c + 1])
 ;;   3120 chg[81]            u8    1 where the column's stack changes at this placement
 ;;   3208 isgen[81]          u8    1 where the column is its generated form
-;;   3296 rec[81]            i32   the bank's record of the column's new stack, or -1 ($w_sort's cursor before)
+;;   3296 cur[81]            i32   $w_sort's cursor: where the column's next molecule goes in order[]
 ;;   3624 order[1440]        u16   the molecules by column ascending, a column's in memory order
 ;;   6504 mcol[1440]         u8    each molecule's column
 ;;
@@ -151,7 +151,7 @@
   (i32.add (i32.add (global.get $WALK5) (i32.const 3120)) (local.get $c)))
 (func $w_isg (param $c i32) (result i32)
   (i32.add (i32.add (global.get $WALK5) (i32.const 3208)) (local.get $c)))
-(func $w_recp (param $c i32) (result i32)
+(func $w_cur (param $c i32) (result i32)
   (i32.add (i32.add (global.get $WALK5) (i32.const 3296)) (i32.shl (local.get $c) (i32.const 2))))
 (func $w_ord (param $k i32) (result i32)
   (i32.add (i32.add (global.get $WALK5) (i32.const 3624)) (i32.shl (local.get $k) (i32.const 1))))
@@ -193,7 +193,7 @@
 
 ;; $w_sort: the window's order (item 4): $w_cols, then start[c] the running sum of cnt and order[] the
 ;; molecules by column ascending, a column's molecules in the order they have in memory (a counting sort,
-;; which keeps that order). rec[] is its cursor and holds nothing of use after it.
+;; which keeps that order). cur[] is its cursor and holds nothing of use after it.
 (func $w_sort
   (local $n i32) (local $m i32) (local $c i32) (local $s i32) (local $p i32)
   (call $w_cols)
@@ -202,7 +202,7 @@
     (loop $sl
       (br_if $sd (i32.ge_u (local.get $c) (i32.const 81)))
       (i32.store (call $w_start (local.get $c)) (local.get $s))
-      (i32.store (call $w_recp (local.get $c)) (local.get $s))
+      (i32.store (call $w_cur (local.get $c)) (local.get $s))
       (local.set $s (i32.add (local.get $s) (i32.load (call $w_cnt (local.get $c)))))
       (local.set $c (i32.add (local.get $c) (i32.const 1)))
       (br $sl)))
@@ -210,7 +210,7 @@
   (block $md
     (loop $ml
       (br_if $md (i32.ge_u (local.get $m) (local.get $n)))
-      (local.set $p (call $w_recp (i32.load8_u (call $w_mcol (local.get $m)))))
+      (local.set $p (call $w_cur (i32.load8_u (call $w_mcol (local.get $m)))))
       (i32.store16 (call $w_ord (i32.load (local.get $p))) (local.get $m))
       (i32.store (local.get $p) (i32.add (i32.load (local.get $p)) (i32.const 1)))
       (local.set $m (i32.add (local.get $m) (i32.const 1)))
@@ -544,7 +544,8 @@
 ;;       under its old stack's address, with closes5 and its molecules' rows in the window's order;
 ;;   (b) the new window is built in $NEXT5, columns ascending: a column that does not change gives its rows as
 ;;       they stand, in order; a changing column gives the rows of the bank's record of its new stack, which is
-;;       then freed, or with no such record the record's rows of that column. An arriving row's MOL5 is coarse 1,
+;;       then freed, or with no such record the record's rows of that column. No stack both leaves and arrives,
+;;       so the lookup finds after (a) what code 7's count found before it. An arriving row's MOL5 is coarse 1,
 ;;       cprev 1, its own grp and cell, ins 0, afine 0, next 0, and its dwell advanced from the close it left at;
 ;;   (c) $w_install; (d) the leg closes: the walk's totals take work5 and jg5, legs + 1, and work5, jg5 and
 ;;       epot5 start again at 0.0; (e) the focus is the new address.
@@ -625,7 +626,8 @@
   (if (i32.gt_s (local.get $tobank)
         (i32.sub (i32.load offset=76 (local.get $w)) (i32.load offset=80 (local.get $w))))  ;; cap - bank
     (then (return (call $w_refuse (i32.const 5)))))
-  ;; code 7: the new window's count; rec[c] is the bank's record of column c's new stack, or -1
+  ;; code 7: the new window's count: a changing column brings its new stack's record's members, or with no
+  ;; record the generator's
   (local.set $c (i32.const 0))
   (block $nd
     (loop $nl
@@ -636,7 +638,6 @@
           (local.set $ny)
           (local.set $nx)
           (local.set $r (call $w_find (local.get $nx) (local.get $ny) (local.get $z)))
-          (i32.store (call $w_recp (local.get $c)) (local.get $r))
           (if (i32.ge_s (local.get $r) (i32.const 0))
             (then (local.set $newn (i32.add (local.get $newn) (i32.load offset=24 (call $w_rec (local.get $r))))))  ;; n
             (else (local.set $newn (i32.add (local.get $newn) (i32.load (call $w_gcount (local.get $c))))))))
@@ -675,7 +676,11 @@
       (if (i32.eqz (i32.load8_u (call $w_chg (local.get $c))))
         (then (local.set $p (call $w_kept (local.get $c) (local.get $p))))
         (else
-          (local.set $r (i32.load (call $w_recp (local.get $c))))
+          ;; the bank's record of the column's new stack, looked up now that (a) has written the bank
+          (call $w_stack (local.get $c) (local.get $x) (local.get $y))
+          (local.set $ny)
+          (local.set $nx)
+          (local.set $r (call $w_find (local.get $nx) (local.get $ny) (local.get $z)))
           (if (i32.ge_s (local.get $r) (i32.const 0))
             (then
               ;; the stack was here before: its rows as it left, and its record free again

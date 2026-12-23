@@ -6,6 +6,8 @@
 
 // S4 reads the record's curve file through holon-render's JSON loader, which is not built for wasm32;
 // the compiled comparison (holon-kernel-cmp, K8) needs S0 only.
+// The reasoning tier's process (kernel/briefs/REASON.md, part 4.2).
+pub mod reason;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod atom4;
 #[cfg(not(target_arch = "wasm32"))]

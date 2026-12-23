@@ -1,0 +1,13 @@
+// Scratch: the triple-point button, looking at one column of cells.   node t_tp.mjs [cells=15] [seconds=120] [REFLUX=0]
+import { Cube, ATM } from './cube_ctl.mjs';
+import { EMPTY, UNDER, FULL, sheet } from './flow3.mjs';
+const n = +(process.argv[2] || 15), span = +(process.argv[3] || 120);
+const C = new Cube(n, process.env.REFLUX === '0' ? { reflux: false } : {}); const F = C.F;
+C.set({ tempK: +(process.env.TB || 273.16), pressAtm: +(process.env.PA || 0.006) });
+const col = (i, j) => { let s = ''; for (let k = n - 1; k >= 0; k--) { const c = (k * n + j) * n + i; if (F.ST[c] === EMPTY) continue; s += `   k${String(k).padStart(2)} ${'EUF'[F.ST[c]]} m ${(F.M[c] / F.V).toExponential(2)} kg/m3  T ${F.T[c].toFixed(3)}  p ${F.P[c].toExponential(3)}  ice ${(100 * F.XI[c]).toFixed(2)}% steam ${(100 * F.XV[c]).toFixed(4)}% fill ${F.PHI[c].toFixed(3)}\n`; if (s.split('\n').length > 5) break; } return s; };
+for (const t of [5, 12, 20, 30, 45, 60, 90, span]) { if (t > span) break; C.advance(t - F.time); const s = C.stats();
+  console.log(`t ${F.time.toFixed(1)} s  medium ${(s.p).toFixed(1)} Pa  T ${s.tMin.toFixed(3)}..${s.tMax.toFixed(3)}  ice ${(100 * s.ice).toFixed(3)}%  steam ${(100 * s.vapour).toFixed(4)}%  lid ${(100 * s.lid).toFixed(4)}% out ${(100 * s.out).toFixed(4)}%  cells ${s.cells}  off ${s.off}`); console.log(col(n >> 1, n >> 1)); }
+const st = sheet.stateTP(273.16, 700); console.log('liquid at 273.16 K, 700 Pa: h', st && st.h.toFixed(1), 'v', st && st.v.toExponential(3));
+for (const h of [-3e5, -1e3, 0, 600, 1e3, 5e3, 1e5]) { const e = sheet.readPH(F.pamb, h, -1); console.log(`  read at ${F.pamb.toFixed(1)} Pa, h ${h}: element ${e} kind ${e >= 0 ? sheet.EK[e] : '-'} phases ${e >= 0 ? sheet.EA[e] + ',' + sheet.EB[e] + ',' + sheet.EC[e] : ''} T ${e >= 0 ? sheet.OUT[0].toFixed(4) : ''} shares ${e >= 0 ? [sheet.OUT[5], sheet.OUT[6], sheet.OUT[7]].map((x) => x.toFixed(4)).join(' ') : ''}`); }
+if (process.env.SEED) { const L = C.lines(); console.log(`seeding: melting ${L.tMelt.toFixed(3)} K, heat ${(L.latMelt / 1e3).toFixed(1)} kJ/kg; cells touched ${C.seed(0.5, 0.5)}`);
+  for (const t of [1, 4, 10, 30, 60, 120, 240]) { C.advance(span + t - F.time); const s = C.stats(); let um = 0; for (const a of [F.UX, F.UY, F.UZ]) for (const x of a) if (Math.abs(x) > um) um = Math.abs(x); console.log(`+${t} s  fastest face ${um.toFixed(1)} m/s  seeds ${C.seeds.length}  T ${s.tMin.toFixed(3)}..${s.tMax.toFixed(3)}  ice ${(100 * s.ice).toFixed(3)}% (${s.rhoIce.toFixed(0)} kg/m3)  steam ${(100 * s.vapour).toFixed(4)}%  cells ${s.cells}  off ${s.off} gap ${s.gap.toExponential(2)}`); console.log(col(n >> 1, n >> 1)); } }

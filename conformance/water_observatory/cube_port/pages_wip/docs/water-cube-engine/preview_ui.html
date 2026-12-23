@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water cube: the new engine, one slice, live</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0a0e18; color: #dfe6f3; font: 15px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 14px 14px 40px; }
+  h1 { font-size: 19px; margin: 6px 0 4px; }
+  p { margin: 6px 0; }
+  .dim { color: #9aa6bd; }
+  .wrap { position: relative; margin: 10px 0 8px; border: 1px solid #2a3247; border-radius: 8px; overflow: hidden; background: #0a0e18; }
+  canvas { display: block; width: 100%; height: auto; image-rendering: auto; }
+  .scale { position: absolute; left: 8px; bottom: 6px; font-size: 11px; color: #9aa6bd; text-shadow: 0 0 3px #000; }
+  .hud { position: absolute; left: 8px; top: 6px; right: 8px; font-size: 12.5px; line-height: 1.35; color: #e8eefc; text-shadow: 0 0 4px #000, 0 0 2px #000; font-variant-numeric: tabular-nums; pointer-events: none; white-space: pre-line; }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  button { background: #18203a; color: #dfe6f3; border: 1px solid #33406a; border-radius: 7px; padding: 8px 10px; font-size: 14px; }
+  button.on { background: #2b4fb8; border-color: #5f86ff; }
+  select { background: #18203a; color: #dfe6f3; border: 1px solid #33406a; border-radius: 7px; padding: 6px 8px; font-size: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 6px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-variant-numeric: tabular-nums; }
+  td { padding: 3px 6px; border-bottom: 1px solid #1c2438; vertical-align: top; }
+  td:first-child { color: #9aa6bd; width: 44%; }
+  .key { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #c4cde0; margin: 6px 0; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+  .note { border-left: 3px solid #5f86ff; padding: 4px 10px; background: #111830; margin: 10px 0; }
+  .warn { border-left-color: #ffb454; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Water cube: the new engine, one slice, live</h1>
+  <p class="dim">A cut through the cube, 1,579 m wide and 2,105 m tall. This is a test bench for the engine, not the page.</p>
+
+  <div class="btns" id="scenes"></div>
+  <div class="wrap"><canvas id="cv" width="486" height="648"></canvas><div class="hud" id="hud"></div><div class="scale" id="scale"></div></div>
+  <div class="key">
+    <span><span class="sw" style="background:#1860cd"></span>water (redder when hot)</span>
+    <span><span class="sw" style="background:#8d9099"></span>steam</span>
+    <span><span class="sw" style="background:#fafcff"></span>mist in steam</span>
+    <span><span class="sw" style="background:#ecf6ff"></span>ice (the kind in a freezer)</span>
+    <span><span class="sw" style="background:#ffb0d6"></span>ice VI</span>
+    <span><span class="sw" style="background:#ffd878"></span>ice VII</span>
+  </div>
+  <p id="what" class="note"></p>
+  <div class="row">
+    <label>Gravity <select id="grav"><option value="1">Earth</option><option value="0.05">one twentieth</option><option value="0">none</option></select></label>
+    <label>Cells <select id="grid"><option value="41">41 × 41 (fast)</option><option value="54">54 × 54</option><option value="81">81 × 81 (fine)</option></select></label>
+    <label>Speed <select id="speed"><option value="1">real time</option><option value="3" selected>3 times</option><option value="10">10 times</option><option value="1000">as fast as it goes</option></select></label>
+    <button id="pause">Pause</button>
+  </div>
+  <table>
+    <tr><td>Time in the cube</td><td id="r-time"></td></tr>
+    <tr><td>Pressure on the water</td><td id="r-p"></td></tr>
+    <tr><td>Temperature, coldest to hottest</td><td id="r-t"></td></tr>
+    <tr><td>By mass</td><td id="r-ph"></td></tr>
+    <tr><td>Left through the open top</td><td id="r-out"></td></tr>
+    <tr><td>Energy check</td><td id="r-en"></td></tr>
+    <tr><td>Cells and tick</td><td id="r-grid"></td></tr>
+  </table>
+  <p id="msg" class="note warn" style="display:none"></p>
+  <p class="dim">How it works: each cell keeps three totals for its water: mass, push (on its faces) and energy. Water moves between cells with those totals. What the water is (steam, liquid, which ice) and its pressure are read from the totals on one sheet made from published measurements of water. Nothing here uses made-up rates for melting or boiling. The energy check adds up every cell before and after: what changed must equal what the heat bath, the open top and the pressure did.</p>
+</main>
+<script>
+"use strict";
+const SHEET = /*SHEET*/null;
+/*ENGINE*/
+// ---------------------------------------------------------------------------------------------------------------
+const ATM = 101325, cos = Math.cos, PI = Math.PI;
+const SCENES = {
+  slosh:  { label: 'Slosh', h: (i, nx, H) => 0.5 * H + 60 * cos(PI * (i + 0.5) / nx), ripple: 0,
+            what: 'The water starts 60 m higher on the left. It rocks from wall to wall. One full rock takes 45 s, as the wave formula for this depth says.' },
+  dam:    { label: 'Dam break', h: (i, nx, H) => (i < 0.4 * nx ? 0.75 * H : 0), ripple: 0,
+            what: 'A wall of water 1,579 m tall is let go. The front runs at about 100 m/s, climbs the far wall to the roof, curls and falls back.' },
+  boil:   { label: 'Boil', h: (i, nx, H) => 0.5 * H, bathT: 466, tau: 20, openTop: true,
+            what: 'Normal air pressure, and heat at 466 K. The top of the pool boils first, because deep water is held down by the weight above it. Steam rises and leaves through the open top.' },
+  freeze: { label: 'Freeze', h: (i, nx, H) => 0.5 * H, bathT: 0.78 * 273.15, tau: 20,
+            what: 'Cold at 213 K. Ice forms and floats, and the pool grows taller, because this ice takes more room than the water it came from.' },
+  sc:     { label: 'Past the critical point', h: (i, nx, H) => 0.25 * H, pT: 260 * ATM, ramp: 10, bathT: 665, tau: 20, openTop: true,
+            what: '260 times air pressure, and heat at 665 K. The water swells to twice its size and never boils: above this pressure there is no line between water and steam.' },
+  triple: { label: 'Triple point', h: (i, nx, H) => 0.5 * H, pT: 0.006 * ATM, ramp: 10, bathT: 273.16, tau: 10, openTop: true,
+            what: 'The pressure drops to 0.006 of air pressure while the bath cools the water to 273.16 K, the one temperature where ice, water and steam can all sit together. First the warm surface boils and steam fills the cube. Then it goes quiet: in a pool this deep, water just 6 cm down is squeezed too hard by the weight above it to boil or freeze. Set gravity to none and the whole pool joins in.' },
+  pump:   { label: 'Vacuum pump', h: (i, nx, H) => 0.5 * H, pT: 0.006 * ATM, ramp: 10, openTop: true,
+            what: 'No heat bath here. A pump at the top pulls the pressure down to 0.006 of air pressure. The warm surface flashes to steam, and the steam streams up faster than 400 m/s, about the speed of sound in it. Making steam takes heat, so the surface cools toward freezing.' },
+  ice6:   { label: 'Ice VI', h: (i, nx, H) => 0.5 * H, pT: 12000 * ATM, ramp: 20, bathT: 305, tau: 10,
+            what: '12,000 times air pressure at 305 K. The water is squeezed a fifth smaller, then turns to ice VI: a warm ice that is heavier than water, so it sinks and the last water ends on top.' },
+  ice7:   { label: 'Ice VII', h: (i, nx, H) => 0.5 * H, pT: 50000 * ATM, ramp: 30, bathT: 440, tau: 10,
+            what: '50,000 times air pressure at 440 K. The squeeze alone heats the water past 530 K. It turns to ice VII while still that hot, and the pool ends about two fifths smaller.' },
+};
+const $ = (id) => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+let F = null, sc = null, scName = 'dam', dt = 0, nx = 41, nz = 41, I0 = 0, B0 = 0, pe0 = 0, m0 = 1, big = 1, wall0 = 0, simAtWall0 = 0, paused = false, dead = false, img = null, off = null, octx = null, rate = 0, lastStat = 0;
+function start(name) {
+  scName = name; sc = SCENES[name]; dead = false; $('msg').style.display = 'none';
+  nx = nz = +$('grid').value; const g = 9.80665 * +$('grav').value;
+  const dx = 81 * A / nx, dz = 81 * AZ / nz, H = nz * dz;
+  F = new Flow(nx, nz, dx, dz, { pamb: ATM, openTop: !!sc.openTop, g });
+  const rip = sc.ripple === 0 ? 0 : 10;
+  pool(F, 300, (i) => sc.h(i, nx, H) + rip * cos(3 * PI * (i + 0.5) / nx) + 0.37 * rip * cos(7 * PI * (i + 0.5) / nx));
+  let cs = 1560; const pT = sc.pT || ATM;
+  for (const [T, p] of [[300, ATM], [sc.bathT || 300, pT], [340, pT], [(sc.bathT || 300) + 30, pT]]) { const s = sheet.stateTP(T, p); if (s) { const c = sound(s.v, s.u); if (c > cs) cs = c; } }
+  dt = 0.45 / (cs * Math.sqrt(1 / dx ** 2 + 1 / dz ** 2)); F.cs = cs;
+  settle(F, dt, 600);
+  if (sc.bathT) { F.bathT = sc.bathT; F.bathTau = sc.tau; }
+  F.time = 0; I0 = F.kept(); B0 = F.booked(); pe0 = F.potential(); m0 = F.totals().m; big = 1;
+  rate = 0; mark();
+  off = document.createElement('canvas'); off.width = nx; off.height = nz; octx = off.getContext('2d'); img = octx.createImageData(nx, nz);
+  for (const b of document.querySelectorAll('#scenes button')) b.classList.toggle('on', b.dataset.s === name);
+  $('what').textContent = sc.what;
+  $('r-grid').textContent = `${nx} × ${nz} cells, each ${dx.toFixed(1)} m wide and ${dz.toFixed(1)} m tall; one tick is ${(dt * 1e3).toFixed(1)} ms`;
+  $('scale').textContent = `1,579 m wide · 2,105 m tall`;
+  draw(); stats(true);
+}
+function tick() {
+  if (sc.pT) F.setPamb(F.time < sc.ramp ? ATM * Math.pow(sc.pT / ATM, Math.min(1, (F.time + dt) / sc.ramp)) : sc.pT);
+  F.step(dt);
+  if (F.off > 0 || F.isoFail > 0) { dead = true; $('msg').style.display = ''; $('msg').textContent = 'A cell left the range the sheet covers, so this run stopped. Pick a scene to start again.'; }
+}
+const col = [0, 0, 0];
+function draw() {
+  const d = img.data;
+  for (let k = 0; k < nz; k++) for (let i = 0; i < nx; i++) { colour(F, k * nx + i, col); const o = ((nz - 1 - k) * nx + i) * 4; d[o] = col[0]; d[o + 1] = col[1]; d[o + 2] = col[2]; d[o + 3] = 255; }
+  octx.putImageData(img, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(off, 0, 0, cv.width, cv.height);
+}
+const pct = (x) => (x >= 99.995 ? '100' : x < 0.005 && x > 0 ? x.toExponential(1) : x.toFixed(2)) + '%';
+const atmText = (atm) => atm >= 100 ? Math.round(atm).toLocaleString('en-US') : atm >= 1 ? atm.toFixed(1) : atm.toFixed(4);
+function stats(force) {
+  const now = performance.now(); if (!force && now - lastStat < 250) return; lastStat = now;
+  const { M, T, ST, XV, XI } = F; let tmin = 1e9, tmax = 0, mi = 0, mv = 0, ma = 0;
+  for (let c = 0; c < M.length; c++) { if (ST[c] === EMPTY) continue; if (M[c] > 1e-3 * F.V) { if (T[c] < tmin) tmin = T[c]; if (T[c] > tmax) tmax = T[c]; } mi += M[c] * XI[c]; mv += M[c] * XV[c]; ma += M[c]; }
+  const b = F.book; const gap = (F.kept() - I0) - (F.booked() - B0);
+  big = Math.max(big, Math.abs(b.bath), Math.abs(b.vdp), Math.abs(b.outE), Math.abs(F.potential() - pe0));
+  const rt = rate ? `${rate.toFixed(rate < 10 ? 1 : 0)} times real time` : '';
+  const atm = atmText(F.pamb / ATM), ramp = sc.pT && F.time < sc.ramp;
+  const tt = tmax > 0 ? `${tmin.toFixed(1)} K to ${tmax.toFixed(1)} K` : '';
+  const ph = `water ${pct(100 * (ma - mi - mv) / m0)} · ice ${pct(100 * mi / m0)} · steam ${pct(100 * mv / m0)}`;
+  $('r-time').textContent = `${F.time.toFixed(1)} s` + (rt ? `, running at ${rt}` : '');
+  $('r-p').textContent = `${atm} times air pressure` + (ramp ? ' (still changing)' : '');
+  $('r-t').textContent = tt;
+  $('r-ph').textContent = ph;
+  $('r-out').textContent = sc.openTop ? pct(100 * b.outM / m0) : 'the top is closed';
+  $('r-en').textContent = `off by ${Math.abs(gap) < 1e3 ? gap.toFixed(1) : gap.toExponential(2)} J; the largest amount moved so far is ${big.toExponential(1)} J`;
+  $('hud').textContent = `${F.time.toFixed(1)} s` + (rt ? ` · ${rt}` : '') + `\n${atm} × air pressure · ${tt}\n${ph}`;
+}
+let markT = 0, markW = 0;
+function mark() { wall0 = performance.now(); simAtWall0 = F.time; markT = F.time; markW = wall0; }
+function frame() {
+  if (F && !paused && !dead) {
+    const speed = +$('speed').value, t0 = performance.now();
+    const target = simAtWall0 + speed * (t0 - wall0) / 1e3;
+    while (F.time < target && performance.now() - t0 < 13) { tick(); if (dead) break; }
+    const t1 = performance.now();
+    if (target - F.time > 0.25 * speed) { wall0 = t1; simAtWall0 = F.time; }     // the machine cannot keep up: drop the debt
+    if (t1 - markW > 500) { rate = (F.time - markT) / ((t1 - markW) / 1e3); markT = F.time; markW = t1; }
+    draw(); stats(false);
+  }
+  requestAnimationFrame(frame);
+}
+for (const [k, s] of Object.entries(SCENES)) { const b = document.createElement('button'); b.textContent = s.label; b.dataset.s = k; b.onclick = () => start(k); $('scenes').appendChild(b); }
+$('grav').onchange = () => start(scName); $('grid').onchange = () => start(scName);
+$('speed').onchange = () => { rate = 0; mark(); };
+$('pause').onclick = () => { paused = !paused; $('pause').textContent = paused ? 'Go' : 'Pause'; rate = 0; mark(); };
+window.__state = () => ({ t: F.time, off: F.off, iso: F.isoFail, gap: (F.kept() - I0) - (F.booked() - B0), dead, rate, nx });
+window.__start = start;
+start(new URLSearchParams(location.search).get('s') || 'dam');
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

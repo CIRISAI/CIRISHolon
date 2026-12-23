@@ -1,0 +1,12 @@
+t    0 s  medium 1.00e+0 atm  most 9.59e+1 atm  T 300.0..300.0 mean 300.0 K  ice 0.0% (0 kg/m3)  steam 0.000%  left 100.00%  lid 0.00%  cells E/U/F 1575/225/1575  top row 8  tick 17.40 ms  guards 0  off 0
+t   15 s  medium 1.00e+3 atm  most 1.06e+3 atm  T 305.4..305.4 mean 305.4 K  ice 0.0% (0 kg/m3)  steam 0.000%  left 100.00%  lid 0.00%  cells E/U/F 1575/225/1575  top row 8  tick 12.99 ms  guards 0  off 0
+t   30 s  medium 1.20e+4 atm  most 1.26e+4 atm  T 320.6..321.6 mean 321.1 K  ice 0.0% (0 kg/m3)  steam 0.000%  left 100.00%  lid 0.00%  cells E/U/F 2025/225/1125  top row 6  tick 9.92 ms  guards 0  off 0
+t   45 s  medium 1.20e+4 atm  most 1.22e+4 atm  T 312.9..313.9 mean 313.5 K  ice 4.4% (1365 kg/m3)  steam 0.000%  left 100.00%  lid 0.00%  cells E/U/F 2025/225/1125  top row 6  tick 7.90 ms  guards 0  off 0
+t   60 s  medium 1.20e+4 atm  most 1.21e+4 atm  T 312.9..313.3 mean 313.1 K  ice 14.0% (1364 kg/m3)  steam 0.000%  left 100.00%  lid 0.00%  cells E/U/F 2025/225/1125  top row 6  tick 7.75 ms  guards 0  off 0
+t   75 s  medium 1.20e+4 atm  most 1.21e+4 atm  T 312.9..313.4 mean 313.2 K  ice 24.0% (1365 kg/m3)  steam 0.000%  left 100.00%  lid 0.00%  cells E/U/F 2025/225/1125  top row 6  tick 7.54 ms  guards 0  off 0
+t   90 s  medium 1.20e+4 atm  most 1.21e+4 atm  T 312.9..313.4 mean 313.2 K  ice 33.8% (1365 kg/m3)  steam 0.000%  left 100.00%  lid 0.00%  cells E/U/F 2025/225/1125  top row 6  tick 7.31 ms  guards 0  off 0
+t  105 s  medium 1.20e+4 atm  most 1.21e+4 atm  T 312.9..313.4 mean 313.2 K  ice 43.7% (1365 kg/m3)  steam 0.000%  left 100.00%  lid 0.00%  cells E/U/F 2025/225/1125  top row 6  tick 7.05 ms  guards 0  off 0
+t  120 s  medium 1.20e+4 atm  most 1.21e+4 atm  T 312.9..313.4 mean 313.2 K  ice 53.6% (1365 kg/m3)  steam 0.000%  left 100.00%  lid 0.00%  cells E/U/F 2025/225/1125  top row 6  tick 6.79 ms  guards 0  off 0
+t  135 s  medium 1.20e+4 atm  most 1.21e+4 atm  T 312.9..313.4 mean 313.2 K  ice 63.5% (1365 kg/m3)  steam 0.000%  left 100.00%  lid 0.00%  cells E/U/F 2025/225/1125  top row 6  tick 6.54 ms  guards 0  off 0
+t  150 s  medium 1.20e+4 atm  most 1.21e+4 atm  T 310.2..313.3 mean 312.6 K  ice 72.8% (1365 kg/m3)  steam 0.000%  left 100.00%  lid 0.00%  cells E/U/F 2025/225/1125  top row 6  tick 5.83 ms  guards 0  off 0
+ice6, 15 cubed: 18984 ticks, 16 s of wall clock (9.17 of real time); off the sheet 0; isobar reads that failed 0; worst energy gap 8.70e+3 J (3.0e-15 of the most held); lid heat 0.000e+0 J

@@ -4,13 +4,20 @@
 //   air    r vapour haze (drawn where it passes 0.30), g a cloud of drops, b a cloud of ice crystals, a vapour inside liquid
 // A cell at the water's surface is drawn with its dense part lying in its lower share, so the surface sits where the
 // cell's fill puts it and not at a cell boundary.
+// A partly frozen cell says how much ice it holds, not where the ice is. Where such a cell stands alone between a
+// neighbour that is all ice and one that is all liquid, it holds the edge of the ice: the picture puts its ice
+// against the icy neighbour (cdir below), so that the edge sits inside the cell where the cell's share of ice puts
+// it. Where partly frozen cells lie side by side (slush), the picture leaves the ice spread, as the engine holds it.
+// The page's zoom reads the same choice (walk_worker_tail.js hands it on).
 export const NF = 64;
+// a cell is partly frozen between these two shares of ice; under the first it is all liquid, over the second all ice
+export const MUSH_LO = 0.001, MUSH_HI = 0.999;
 const EMPTY = 0, UNDER = 1, FULL = 2;
 
 export function makeFields(nx, ny, nz) {
   const NC = nx * ny * nz, NP = nx * ny * NF;
   const B = { nx, ny, nz, phase: new Float32Array(NF * NF * NF * 4), air: new Float32Array(NF * NF * NF * 4),
-    cd: new Float32Array(NC), clf: new Float32Array(NC), clay: new Uint8Array(NC), cfilm: new Uint8Array(NC), csa: new Float32Array(NC), chz: new Float32Array(NC), chi: new Float32Array(NC), cbub: new Float32Array(NC),
+    cd: new Float32Array(NC), clf: new Float32Array(NC), cdir: new Int8Array(NC), clay: new Uint8Array(NC), cfilm: new Uint8Array(NC), csa: new Float32Array(NC), chz: new Float32Array(NC), chi: new Float32Array(NC), cbub: new Float32Array(NC),
     pw: new Float32Array(NP), pi: new Float32Array(NP), pd: new Float32Array(NP), pt: new Float32Array(NP), pv: new Float32Array(NP), pc: new Float32Array(NP), pk: new Float32Array(NP), pb: new Float32Array(NP),
     x0: new Int32Array(NF), x1: new Int32Array(NF), xf: new Float32Array(NF), y0: new Int32Array(NF), y1: new Int32Array(NF), yf: new Float32Array(NF) };
   const taps = (n, a0, a1, af) => { for (let q = 0; q < NF; q++) { let u = q / (NF - 1) * n - 0.5; if (u < 0) u = 0; if (u > n - 1) u = n - 1; const f = Math.floor(u); a0[q] = f; a1[q] = Math.min(n - 1, f + 1); af[q] = u - f; } };
@@ -18,7 +25,7 @@ export function makeFields(nx, ny, nz) {
   return B;
 }
 
-// S: the engine's cells { nx, ny, nz, V, g, M, T, FL, FI, FV, PHI, XV, XI, ST, SET }
+// S: the engine's cells { nx, ny, nz, V, g, M, T, FL, FI, FV, PHI, XV, XI, ST, SET, ICE }
 export function fill(S, B) { profiles(S, B); return spread(B); }
 // the same, written straight into the WebGL2 page's two 512 x 512 pictures (slice z is tile (z mod 8, z div 8))
 export function fillAtlas(S, B, phaseAtlas, airAtlas) {
@@ -44,9 +51,11 @@ export function fillAtlas(S, B, phaseAtlas, airAtlas) {
     }
   }
 }
-function profiles(S, B) {
-  const { nx, ny, nz } = B, SZ = nx * ny, { M, T, FL, FI, FV, PHI, XV, XI, ST, SET } = S, V = S.V, grav = S.g > 0;
-  const { cd, clf, clay, cfilm, csa, chz, chi, cbub } = B, dzm = S.dz || 0;
+// each cell's dense share (cd) and whether that dense part lies in the cell's lower share (clay), then each column at
+// the page's 64 heights. The page's zoom reads cd and clay too (walk_worker_tail.js, cells).
+export function profiles(S, B) {
+  const { nx, ny, nz } = B, SZ = nx * ny, { M, T, FL, FI, FV, PHI, XV, XI, ST, SET, ICE } = S, V = S.V, grav = S.g > 0;
+  const { cd, clf, cdir, clay, cfilm, csa, chz, chi, cbub } = B, dzm = S.dz || 0;
   // each cell: its dense share, the liquid's part of that, whether the dense part lies in the lower share, and what its vapour space shows
   for (let c = 0; c < SZ * nz; c++) {
     const st = ST[c];
@@ -73,23 +82,62 @@ function profiles(S, B) {
     chz[c] = hz; chi[c] = hi;
     cbub[c] = st === FULL && !lay && d >= 0.5 ? FV[c] : 0;
   }
+  // Where the ice is inside each partly frozen cell (cdir): 0 where it is left spread evenly; else the axis (1 x, 2 y,
+  // 3 z), plus where the ice is at the cell's high side and minus where it is at the low side. The ice is given a
+  // side where, along one axis, one neighbour is all ice and the other all liquid: against the icy one. Up and down
+  // is looked at first, then deep, then across. A cell with a face of the cube (or, upward, the water's surface) on
+  // one side: with all ice on its other side its ice joins that ice; with all liquid on its other side its ice is at
+  // the face, save at the water's surface, where only ordinary ice (the sheet's phase 2, which floats) is put at the top.
+  const wet = (c) => ST[c] !== EMPTY && cd[c] > 0, allIce = (c) => 1 - clf[c] >= MUSH_HI, allLiq = (c) => 1 - clf[c] <= MUSH_LO;
+  for (let c = 0; c < SZ * nz; c++) {
+    cdir[c] = 0; if (!wet(c)) continue;
+    const x = 1 - clf[c]; if (!(x > MUSH_LO && x < MUSH_HI)) continue;
+    const i = c % nx, j = ((c / nx) | 0) % ny, k = (c / SZ) | 0;
+    let dir = 0;
+    for (let ax = 3; ax >= 1 && !dir; ax--) {
+      const q = ax === 3 ? k : ax === 2 ? j : i, n = ax === 3 ? nz : ax === 2 ? ny : nx, st = ax === 3 ? SZ : ax === 2 ? nx : 1;
+      const lo = q > 0 && wet(c - st) ? c - st : -1, hi = q < n - 1 && wet(c + st) ? c + st : -1;
+      if (lo >= 0 && hi >= 0) { if (allIce(hi) && allLiq(lo)) dir = ax; else if (allIce(lo) && allLiq(hi)) dir = -ax; }
+      else if (hi < 0 && lo >= 0 && (q === n - 1 || ax === 3)) {           // the cube's high face, or the water's surface
+        if (allIce(lo)) dir = -ax; else if (allLiq(lo) && (ax !== 3 || !ICE || ICE[c] === 2)) dir = ax;
+      } else if (lo < 0 && hi >= 0 && q === 0) {                           // the cube's low face (the floor, for up and down)
+        if (allIce(hi)) dir = ax; else if (allLiq(hi)) dir = -ax;
+      }
+    }
+    cdir[c] = dir;
+  }
+  // a cell whose ice has a place up the column: no water, all ice, all liquid, or partly frozen with its ice at the top or the bottom
+  const placed = (c) => { if (ST[c] === EMPTY) return true; const x = 1 - clf[c]; return x <= MUSH_LO || x >= MUSH_HI || cdir[c] === 3 || cdir[c] === -3; };
   // each column at the page's 64 heights
   const { pw, pi, pd, pt, pv, pc, pk, pb } = B;
   for (let q = 0; q < SZ; q++) for (let z = 0; z < NF; z++) {
     let lo = (z - 0.5) / (NF - 1) * nz, hi = (z + 0.5) / (NF - 1) * nz; if (lo < 0) lo = 0; if (hi > nz) hi = nz; const th = hi - lo;
-    let dn = 0, va = 0, cl = 0, ci = 0, bu = 0;
+    let dn = 0, va = 0, cl = 0, ci = 0, bu = 0, lq = 0;
     const k0 = Math.floor(lo), k1 = Math.min(nz - 1, Math.ceil(hi) - 1);
     for (let k = k0; k <= k1; k++) {
       const c = k * SZ + q, a = lo > k ? lo : k, b = hi < k + 1 ? hi : k + 1, ov = b - a; if (!(ov > 0)) continue;
       const d = cd[c]; let od;
       if (clay[c]) { const t = k + d; od = (b < t ? b : t) - a; if (od < 0) od = 0; if (cfilm[c] && od > 0 && od < 0.3 * th) od = Math.min(ov, 0.3 * th); } else od = ov * d;
       dn += od; bu += od * cbub[c];
+      // the liquid's part of that dense share, with the cell's ice at the top or the bottom of its dense part where cdir says so
+      if (od > 0) {
+        const x = 1 - clf[c], dir = cdir[c];
+        if (dir === 3 || dir === -3) {
+          const top = clay[c] ? d : 1, den = clay[c] ? 1 : d, edge = k + top * (dir === 3 ? 1 - x : x);   // the edge of the ice, up the column
+          const la = dir === 3 ? a : (a > edge ? a : edge), lb = dir === 3 ? (b < edge ? b : edge) : (b < k + top ? b : k + top);
+          if (lb > la) lq += (lb - la) * den;
+        } else lq += od * clf[c];
+      }
       const os = ov - od; va += os * csa[c]; cl += os * chz[c]; ci += os * chi[c];
     }
     const o = q * NF + z;
-    // the liquid's part of the dense share, between the middles of the cells that hold water
+    // The liquid's part of the dense share. Where the two cells whose middles the height lies between both have their
+    // ice placed up the column, it is what was added up above: the edge of the ice sits where the cell's share puts
+    // it. Otherwise it runs as a straight line between the middles of the cells that hold water.
     let lf = 1; { const zc = z / (NF - 1) * nz - 0.5; let ka = Math.floor(zc), kb = ka + 1; const f = zc - ka; if (ka < 0) ka = 0; if (kb > nz - 1) kb = nz - 1;
-      const ea = ST[ka * SZ + q] !== EMPTY, eb = ST[kb * SZ + q] !== EMPTY; lf = ea && eb ? clf[ka * SZ + q] * (1 - f) + clf[kb * SZ + q] * f : ea ? clf[ka * SZ + q] : eb ? clf[kb * SZ + q] : 1; }
+      const ea = ST[ka * SZ + q] !== EMPTY, eb = ST[kb * SZ + q] !== EMPTY;
+      if (placed(ka * SZ + q) && placed(kb * SZ + q)) lf = dn > 0 ? lq / dn : (ea ? clf[ka * SZ + q] : eb ? clf[kb * SZ + q] : 1);
+      else lf = ea && eb ? clf[ka * SZ + q] * (1 - f) + clf[kb * SZ + q] * f : ea ? clf[ka * SZ + q] : eb ? clf[kb * SZ + q] : 1; }
     const dd = dn / th;
     pw[o] = dd * lf; pi[o] = dd * (1 - lf); pd[o] = lf; pv[o] = 0.30 * (va > 0 ? 1 : 0) + 0.35 * va / th; pc[o] = 0.35 * cl / th; pk[o] = 0.35 * ci / th; pb[o] = bu / th;
     let kc = Math.floor(z / (NF - 1) * nz); if (kc > nz - 1) kc = nz - 1; let tt = T[kc * SZ + q];

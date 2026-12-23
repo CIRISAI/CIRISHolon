@@ -1176,7 +1176,11 @@ fi
 # It reads that the drawer's text holds no clock and no pattern of its own, that the engine names a cell of
 # ordinary ice only where there is ice, that every call the page makes of the molecule engine is in
 # docs/workbench/holon_render.wasm, and that 512 molecules started from the ice cell read a crystal and from
-# the water cell a liquid, with no molecules shown outside what was checked.
+# the water cell a liquid, with no molecules shown outside what was checked. It reads the zoom
+# (docs/water-cube/cube-zoom.js) on the kernel's clock: the page's module is kernel/kernel_s5t.wasm byte for
+# byte, the clock is told what the cube's cells hold, the kernel's ledger reads 0 at every level down to 2 and
+# back up, each hand-down keeps every group's sum, the ice's edge stays at the focus at every level, and the
+# cells above the water are drawn as nothing.
 #
 #     DEMONSTRATED FAILING CASES (t_smoke_plants.mjs beside the engine's sources): an element taken out of
 #     the page, one changed byte of the page's sheet, a changed source with the page's engine not rebuilt, an
@@ -1184,12 +1188,18 @@ fi
 #     back into the drawer, a time handed to it, the most-liquid cell named for the ice, a call the molecule
 #     engine lacks, a step counted as 2.5 fs, a density a thousand times too high, an ice cell started as a
 #     liquid, and molecules shown for water at 700 K, at 1,300 kg/m3 or for any ice each fail the check on
-#     their own line.
+#     their own line. So do the sixteen plants of the zoom: one changed byte of the page's kernel module,
+#     another digest named for it, a call the module lacks, heat counted at another rate, a window that
+#     shrinks by 2 for each step, a window around another place, liquid handed to the clock without its heat
+#     of melting, the edge's ice put at the wrong side, a ledger sum that counts a refined cell, a sharpened
+#     group given more heat than it held, a focus that does not follow the edge, a partly frozen group not
+#     sharpened, an address moved on a hand-up, hot water handed over as ice, no cell marked dry, and an
+#     engine that gives no side for a partly frozen cell's ice.
 if command -v node >/dev/null 2>&1; then
   node ../docs/water-cube/smoke.mjs >/dev/null 2>&1 \
-    && ok "water cube page: its engine and its sheet are their sources', heat passes only through a held face, the picture has no clock, and its molecules start from the engine's cell" \
+    && ok "water cube page: its engine, its sheet and its copy of the kernel's clock are their sources', heat passes only through a held face, the picture has no clock, the zoom keeps the kernel's ledger and the ice's edge at every level, and its molecules start from the engine's cell" \
     || { node ../docs/water-cube/smoke.mjs 2>&1 | sed 's/^/    /'; \
-         no "water cube page: its engine and its sheet are their sources', heat passes only through a held face, the picture has no clock, and its molecules start from the engine's cell"; }
+         no "water cube page: its engine, its sheet and its copy of the kernel's clock are their sources', heat passes only through a held face, the picture has no clock, the zoom keeps the kernel's ledger and the ice's edge at every level, and its molecules start from the engine's cell"; }
 else
   no "water cube page gate needs node, which is not on PATH (NOT skipped)"
 fi

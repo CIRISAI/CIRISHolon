@@ -49,8 +49,9 @@ smallest step that meets the contract.
 
 No page runs these files now. The page `docs/water-cube/` draws its own engine's fields on WebGL2 with
 `cube-draw.js`, which is `fluid3d.js`'s raymarcher with its clock and its own patterns taken out and the
-cube's held faces drawn as plates, and it reads no `?gpu` flag. The same file draws that page's molecules as
-balls and lines. The check below drives both backends as before.
+cube's held faces drawn as plates, and it reads no `?gpu` flag. In the page's zoom it draws a window of the
+cube, the cells of the kernel's clock and the thin lines of the engines' cells. The same file draws that page's
+molecules as balls and lines. The check below drives both backends as before.
 
 The check, `node checks/fluid3d_parity.mjs [--plant] [--stats]`, drives both backends with the same
 calls in headless Chrome (`fluid3d_parity.html`, which reads `fluid3d.js` from its own bytes and adds

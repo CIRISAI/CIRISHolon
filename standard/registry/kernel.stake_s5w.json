@@ -28,6 +28,14 @@
         "value": "58c96bc7aabddb5cac62840349018d3de3017258a46c78b57067fe538d114e3d"
       },
       "at": "2026-12-23"
+    },
+    {
+      "path": "engine/kernel/stakes/S5W_AMENDMENT_28.md",
+      "digest": {
+        "alg": "sha-256",
+        "value": "f1598e05f1b29995185910f23dc54907665099c3ba525c60e86f2e5c2322f854"
+      },
+      "at": "2026-12-23"
     }
   ],
   "branches": [
@@ -82,6 +90,7 @@
     "The frozen file is engine/SCAFFOLD.md §15.8 as commit c1935283 holds it, and Amendment 26 is its section of engine/kernel/SPEC_S5.md as the same commit holds it (engine/kernel/stakes/FROZEN.tsv; check.sh compares them with the commit). The two were committed together and alone.",
     "No S5w run is made: no referee line, pin or kernel line exists at the freeze.",
     "The stake's one review was the session's own; what it found is Amendment 27, committed alone before the first build.",
+    "Amendment 28 was committed alone after the referee's walk had run from scratch programs and before any W0 test, pin or kernel line existed; it says what was seen: W0 (b)'s second run for edge(E0) read the record's translate and not the fold, and r is read over the passes after m_walk_begin returns.",
     "Whether a stack of walled films is the milestone's cube, and whether the exact generated branch reads campaign 149, are the research lead's."
   ]
 }

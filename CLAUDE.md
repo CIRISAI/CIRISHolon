@@ -177,6 +177,17 @@ Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength), 
 
 The recurring fault of this programme: a constant is a price in a regime. State the regime with every number.
 
+## How a build runs
+
+Ruled by the research lead on 2026-12-23 for the water cube ("We can stop pre-registering stakes etc... since we know it works, we are in build mode"). Where the question is answered and what is left is building, a capability is built from a brief. No stake is committed, nothing is frozen and no branch is declared beforehand. A question whose answer nobody knows stays a campaign, on the research lead's word.
+
+1. **Brief first.** One file in `engine/kernel/briefs/`, shown to the research lead: what the capability does and its demo; its basis, the recorded results and the spine's theorems it stands on, each with its number; how it is built, precisely (memory, records, the order of every operation, refusals); when it is done; the numbers nobody has read, each with its bar and what is built if the bar is missed; the tasks. The brief is edited in place as the build learns.
+2. **Referee, then kernel.** Rust says what the bits are. The kernel is hand-written WebAssembly, equal to it after every call. Earlier pins stay byte for byte.
+3. **Tests with the code.** Bits against the pins on named scripts; every invariant formed again by the test in its own integers; a tolerance is derived, never tuned; a cost is measured against the brief's budget on a quiet machine.
+4. **Every test has a planted fault.** A plant is caught when any test is red. A plant that nothing catches is a missing test.
+5. **Ship.** Tests green, plants caught, cost under budget: the results with their numbers, the register's statement, `CAMPAIGNS.md` and the CI block in one batch, then a pull request to main on the research lead's word.
+6. **A first measurement keeps its bar.** Where the build reads a number for the first time, the brief states the bar before the run.
+
 ## Kernel and referee
 
 The shipped engine is hand-written WebAssembly text. Rust is the bit-for-bit referee, plus stakes, tests and gates. A kernel tier ships only when it matches the referee and beats it on the staked benchmark. A new tier forks the latest certified lanes kernel onto pages of its own and joins the others later by digest.

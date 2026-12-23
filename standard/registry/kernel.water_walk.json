@@ -1,0 +1,495 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.water_walk",
+  "name": "the kernel's window on the folded cube",
+  "plain": "S5w places the kernel's window of 1,296 molecules anywhere on a cube of water 1,578.6 m across, 8.759e37 molecules. A stack has an address of three integers and stands in the window's column by that address modulo 9, so moving the window rewrites no coordinate. Matter never looked at is one generated record; a stack that differs from it is kept whole in a bank. The bits at the far corner are the bits at the origin, an excursion and its return leave no bit, and the molecules of 26 levels are counted exactly.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the state of `kernel.water_ground` on a window of 9 × 9 stacks, with the focus's address in a cube of 3^26 × 3^26 stacks in 3^25 layers, one generated record of the window, a bank of up to 256 stacks that differ from it, and the count of every composite of 26 levels in two 64-bit words",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5w.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_ground",
+      "relation": "shared_edge",
+      "basis": {
+        "path": "engine/kernel/S5W_RESULTS.md",
+        "quote": "`kernel_s5.wasm` and `kernel_s5m.wasm` are the bytes `S5M_RESULTS.md` was read on."
+      }
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5W_RESULTS.md",
+      "quote": "**The window stands anywhere in the cube.** Scene 6's window of 1,296 molecules is placed on a folded cube"
+    },
+    {
+      "path": "engine/kernel/S5W_RESULTS.md",
+      "quote": "**An excursion leaves no trace.**"
+    },
+    {
+      "path": "engine/kernel/S5W_RESULTS.md",
+      "quote": "**The counts close to the last molecule over 26 levels.**"
+    },
+    {
+      "path": "engine/kernel/S5W_RESULTS.md",
+      "quote": "**The kernel equals the referee by bits** after 4,690 calls and 74,048 words of counts, at the first run of its first text."
+    },
+    {
+      "path": "engine/kernel/S5W_RESULTS.md",
+      "quote": "**The branch is (h).** Every gate is green: the window stands anywhere in the cube, and the counts close to the last molecule over 26 levels."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the kernel's 21 readings after a frame, a placement's return and readings, and the counts' words"
+    },
+    {
+      "id": "place",
+      "reads": "the same script's records at two addresses of the cube"
+    },
+    {
+      "id": "excursion",
+      "reads": "the window after two placements, away and back, beside the window that stayed"
+    },
+    {
+      "id": "counts",
+      "reads": "the count of every composite of levels 1 to 26 that holds the focus, and of its children"
+    },
+    {
+      "id": "step_time",
+      "reads": "the time of one framed step of the window's 1,296 molecules over frames 17 to 48, the median of five processes"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/stakes/S5W_STAKE.md",
+            "quote": "the walk module equals `Mirror`'s pins after every call of every script at every address of Amendment 26 item 11"
+          },
+          "budget": {
+            "quantity": "the kernel's 21 readings after a frame, a placement's return and readings, and the words of the counts, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee `Mirror` writes (engine/kernel/pins5w.json, by holon-kernel-ref's examples/pin5w.rs)",
+            "over": "every call of home, walk, cross, hop, stay, edge and refuse at their addresses: 4,690 calls and 74,048 words of counts"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "place/any_address",
+      "readers": [
+        {
+          "id": "any_address",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/stakes/S5W_STAKE.md",
+            "quote": "the kernel's records of `home` at `A0`, `A1`, `A2` and `A3` are equal; of `walk` at `A0`, `A2` and `A3w`; of `cross` at `A0` and `A2`"
+          },
+          "budget": {
+            "quantity": "the kernel's records of one script at an address, against its records of the same script at another address of the cube",
+            "agrees_with": "the same script at the first address of its group, on the same module",
+            "over": "seven groups of scripts at 2 to 5 addresses each, the farthest 1,578.6 m and 2,104.8 m from the first; every frame's 21 readings and every placement's readings"
+          },
+          "reads": [
+            "place"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "excursion/no_trace",
+      "readers": [
+        {
+          "id": "no_trace",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/stakes/S5W_STAKE.md",
+            "quote": "after the second placement the window's digest is equal, and over the 24 frames that follow every record of item 12 is equal by bits but the bank's count and digest"
+          },
+          "budget": {
+            "quantity": "the window's digest and every reading after the window has been placed nine stacks away and back, against the window that stayed",
+            "agrees_with": "stay(A0), the same calls with both placements at the home address, on the same module",
+            "over": "the digest after the second placement, the 21 readings after each of frames 43 to 66, and the 1,424 words of counts at the end"
+          },
+          "reads": [
+            "excursion"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "counts/counts_close",
+      "readers": [
+        {
+          "id": "counts_close",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/stakes/S5W_STAKE.md",
+            "quote": "the children of the focus's ancestor at level `L + 1`, added by the gate in its own integers, are that ancestor's count, and the cube reads `16·3^77`"
+          },
+          "budget": {
+            "quantity": "the count of the focus's ancestor at a level less the sum of its children's counts, in molecules, the sum formed by the gate in whole numbers",
+            "bound": 0,
+            "unit": "absolute"
+          },
+          "reads": [
+            "counts"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "step_time/referee_step",
+      "readers": [
+        {
+          "id": "referee_step",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/stakes/S5W_STAKE.md",
+            "quote": "ms a step of `home(A3)` over frames 17 to 48 on the walk module is under `WaterMd`'s ms a step on scene 6's 1,296 molecules over as many steps"
+          },
+          "budget": {
+            "quantity": "one framed step of the window's 1,296 molecules on the walk module, in seconds, the median of five processes, against the median of five processes of the referee's record `WaterMd` on the same molecules. Two runs; the budget is the smaller of the record's two medians, 6.6732 ms",
+            "bound": 0.0066732,
+            "unit": "seconds"
+          },
+          "reads": [
+            "step_time"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/stakes/S5W_STAKE.md",
+            "quote": "the walk module equals `Mirror`'s pins after every call of every script at every address of Amendment 26 item 11"
+          },
+          "budget": {
+            "quantity": "the kernel's 21 readings after a frame, a placement's return and readings, and the words of the counts, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee `Mirror` writes (engine/kernel/pins5w.json, by holon-kernel-ref's examples/pin5w.rs)",
+            "over": "every call of home, walk, cross, hop, stay, edge and refuse at their addresses: 4,690 calls and 74,048 words of counts"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "any_address",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/stakes/S5W_STAKE.md",
+            "quote": "the kernel's records of `home` at `A0`, `A1`, `A2` and `A3` are equal; of `walk` at `A0`, `A2` and `A3w`; of `cross` at `A0` and `A2`"
+          },
+          "budget": {
+            "quantity": "the kernel's records of one script at an address, against its records of the same script at another address of the cube",
+            "agrees_with": "the same script at the first address of its group, on the same module",
+            "over": "seven groups of scripts at 2 to 5 addresses each, the farthest 1,578.6 m and 2,104.8 m from the first; every frame's 21 readings and every placement's readings"
+          },
+          "reads": [
+            "place"
+          ]
+        },
+        {
+          "id": "no_trace",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/stakes/S5W_STAKE.md",
+            "quote": "after the second placement the window's digest is equal, and over the 24 frames that follow every record of item 12 is equal by bits but the bank's count and digest"
+          },
+          "budget": {
+            "quantity": "the window's digest and every reading after the window has been placed nine stacks away and back, against the window that stayed",
+            "agrees_with": "stay(A0), the same calls with both placements at the home address, on the same module",
+            "over": "the digest after the second placement, the 21 readings after each of frames 43 to 66, and the 1,424 words of counts at the end"
+          },
+          "reads": [
+            "excursion"
+          ]
+        },
+        {
+          "id": "counts_close",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/stakes/S5W_STAKE.md",
+            "quote": "the children of the focus's ancestor at level `L + 1`, added by the gate in its own integers, are that ancestor's count, and the cube reads `16·3^77`"
+          },
+          "budget": {
+            "quantity": "the count of the focus's ancestor at a level less the sum of its children's counts, in molecules, the sum formed by the gate in whole numbers",
+            "bound": 0,
+            "unit": "absolute"
+          },
+          "reads": [
+            "counts"
+          ]
+        },
+        {
+          "id": "referee_step",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/stakes/S5W_STAKE.md",
+            "quote": "ms a step of `home(A3)` over frames 17 to 48 on the walk module is under `WaterMd`'s ms a step on scene 6's 1,296 molecules over as many steps"
+          },
+          "budget": {
+            "quantity": "one framed step of the window's 1,296 molecules on the walk module, in seconds, the median of five processes, against the median of five processes of the referee's record `WaterMd` on the same molecules. Two runs; the budget is the smaller of the record's two medians, 6.6732 ms",
+            "bound": 0.0066732,
+            "unit": "seconds"
+          },
+          "reads": [
+            "step_time"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5w on the walk module: scene 6's 1,296 rigid TIP3P molecules as a window of 9 × 9 stacks in a film one slab thick, under rule 3 with the guard; the focus at nine addresses of a cube of 3^26 × 3^26 stacks in 3^25 layers; scripts of 64 to 512 frames with up to three placements; the runs of 2026-12-23 on x86-64 Linux that S5W_RESULTS.md names. The step time is one machine's.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "stake": "kernel.stake_s5w",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5W_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "710fd7d9c4e20c67477a5047eebad456b8a2e74989b4533d9c3eebadca8b364c"
+          },
+          "quote": "**The kernel equals the referee by bits** after 4,690 calls and 74,048 words of counts, at the first run of its first text."
+        },
+        {
+          "gate": "the kernel, S5w: the committed kernel_s5w.wasm meets the referee's pins (pins5w.sha256; S5w 8 gates, W10 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "place/any_address",
+        "of": "reader",
+        "reader": "any_address"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "stake": "kernel.stake_s5w",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5W_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "710fd7d9c4e20c67477a5047eebad456b8a2e74989b4533d9c3eebadca8b364c"
+          },
+          "quote": "The kernel's records at the far corner are its records at the origin by bits: home at 4 addresses, walk at 3, cross at 2, hop at 7 pairs, stay at 2, edge at 2."
+        },
+        {
+          "gate": "the kernel, S5w: the committed kernel_s5w.wasm meets the referee's pins (pins5w.sha256; S5w 8 gates, W10 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "excursion/no_trace",
+        "of": "reader",
+        "reader": "no_trace"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "stake": "kernel.stake_s5w",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5W_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "710fd7d9c4e20c67477a5047eebad456b8a2e74989b4533d9c3eebadca8b364c"
+          },
+          "quote": "read one window digest after the second placement, `0xa903a15271477ff3`, and every reading of the 24 frames that follow is equal by bits."
+        },
+        {
+          "gate": "the kernel, S5w: the committed kernel_s5w.wasm meets the referee's pins (pins5w.sha256; S5w 8 gates, W10 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "counts/counts_close",
+        "of": "reader",
+        "reader": "counts_close"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "stake": "kernel.stake_s5w",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5W_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "710fd7d9c4e20c67477a5047eebad456b8a2e74989b4533d9c3eebadca8b364c"
+          },
+          "quote": "1,352 sums in the gate's own whole numbers, and the cube reads `16·3^77` = 87590417430723510113234494937116028208 at every read."
+        },
+        {
+          "gate": "the kernel, S5w: the committed kernel_s5w.wasm meets the referee's pins (pins5w.sha256; S5w 8 gates, W10 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "step_time/referee_step",
+        "of": "reader",
+        "reader": "referee_step"
+      },
+      "bound": {
+        "value": 0.0009654,
+        "unit": "seconds"
+      },
+      "basis": "realised",
+      "stake": "kernel.stake_s5w",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5W_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "710fd7d9c4e20c67477a5047eebad456b8a2e74989b4533d9c3eebadca8b364c"
+          },
+          "quote": "A framed step of `home(A3)` reads 0.7798 and 0.9654 ms, the medians of five processes in two runs, against `WaterMd`'s 6.9616 and 6.6732 ms on the same 1,296 molecules"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants5w.mjs: 21 in the kernel's text, one in an older module's bytes and one idle loop in the step; each turns its first-named gate red",
+      "planted": 23,
+      "caught": 23,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5W_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "710fd7d9c4e20c67477a5047eebad456b8a2e74989b4533d9c3eebadca8b364c"
+          },
+          "quote": "Nine gates are green on two whole runs with every gate line and read line equal but W10's; 23 of 23 planted faults are caught."
+        },
+        {
+          "path": "engine/kernel/S5W_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "710fd7d9c4e20c67477a5047eebad456b8a2e74989b4533d9c3eebadca8b364c"
+          },
+          "quote": "Every one turns its first-named gate red. Twenty-two turn exactly the gates Amendment 29 lists for them."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "molecules_in_the_window": {
+      "value": 1296,
+      "unit": "molecules",
+      "source": {
+        "path": "engine/kernel/S5W_RESULTS.md",
+        "quote": "Scene 6's window of 1,296 molecules is placed on a folded cube"
+      }
+    },
+    "cube_across": {
+      "value": 1578.6,
+      "unit": "m",
+      "source": {
+        "path": "engine/kernel/S5W_RESULTS.md",
+        "quote": "1,578.6 m across, 2,104.8 m tall and `16·3^77` = 8.759e37 molecules"
+      }
+    },
+    "calls_equal_to_the_referee": {
+      "value": 4690,
+      "unit": "calls",
+      "source": {
+        "path": "engine/kernel/S5W_RESULTS.md",
+        "quote": "**The kernel equals the referee by bits** after 4,690 calls and 74,048 words of counts, at the first run of its first text."
+      }
+    },
+    "framed_step_larger_median": {
+      "value": 0.9654,
+      "unit": "ms a step",
+      "source": {
+        "path": "engine/kernel/S5W_RESULTS.md",
+        "quote": "A framed step of `home(A3)` reads 0.7798 and 0.9654 ms, the medians of five processes in two runs, against `WaterMd`'s 6.9616 and 6.6732 ms on the same 1,296 molecules"
+      }
+    },
+    "record_step_smaller_median": {
+      "value": 6.6732,
+      "unit": "ms a step",
+      "source": {
+        "path": "engine/kernel/S5W_RESULTS.md",
+        "quote": "A framed step of `home(A3)` reads 0.7798 and 0.9654 ms, the medians of five processes in two runs, against `WaterMd`'s 6.9616 and 6.6732 ms on the same 1,296 molecules"
+      }
+    }
+  },
+  "not_claimed": [
+    "Whether a stack of walled films is the milestone's cube, and whether the exact generated branch reads campaign 149, are the research lead's.",
+    "A composite carried without its members, a hand-down by a statistic, and heat, phase or any clock above the window: none is built.",
+    "A walk past the bank's 256 stacks.",
+    "The CI gate cited reads eight of the nine gates on the committed modules. W10, the cost, is a quiet-machine run that no CI gate times: its certificate cites the record alone.",
+    "The step times are one rented machine's on one day; the record `WaterMd` read 5.20 to 5.31 ms a step at S5m's read a day earlier and 5.65 to 7.67 at this one."
+  ],
+  "owed": [
+    "The capabilities above the window, each built from its brief (engine/kernel/briefs/): the coarse clock with heat and phase, the totals and the draw, the allocator's price."
+  ]
+}

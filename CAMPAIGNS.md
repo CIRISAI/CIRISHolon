@@ -1702,15 +1702,19 @@ kJ/mol against a derived bound of `2.0e-6` to `6.3e-6`. Above S5r stands S5m, re
 gates green on three runs and its shipping not ruled (`engine/kernel/S5M_RESULTS.md`; `engine/SCAFFOLD.md` §15.7,
 `engine/kernel/SPEC_S5.md` Amendments 21 to 25): on the slab tiled 3 x 3, 1,296 molecules, the coarse set is at
 rest on the ground, nothing beyond 24.993 Å of the frame's centre enters an evaluation, and a framed step costs
-1.15 to 1.32 ms against the reference's 5.20 to 5.31 ms on the same molecules. Above S5m, S5w is staked and its
-run is not made (`engine/SCAFFOLD.md` §15.8, `engine/kernel/SPEC_S5.md` Amendments 26 to 28, frozen at `c1935283`, `c3ced278` and `9b85614f`): the
+1.15 to 1.32 ms against the reference's 5.20 to 5.31 ms on the same molecules. Above S5m stands S5w, read at
+branch (h) with its nine gates green on two runs and 23 of 23 planted faults caught (`engine/kernel/S5W_RESULTS.md`;
+`engine/SCAFFOLD.md` §15.8, `engine/kernel/SPEC_S5.md` Amendments 26 to 29): the
 same window placed anywhere on a folded cube of `3^26 x 3^26` stacks in `3^25` layers, 1,578.6 m across and
 `8.759e37` molecules, with a bank of the stacks that differ from one generated record and the counts of 26 levels
-in two 64-bit words. The register carries these as
+in two 64-bit words. The far corner's bits are the origin's, an excursion and its return leave no bit, the counts
+close to the last molecule, and a framed step reads 0.78 and 0.97 ms against the reference's 6.96 and 6.67 ms.
+On the research lead's word of 2026-12-23 the water cube is in build mode from here: no stake is written, and a
+capability is built from its brief in `engine/kernel/briefs/` (`CLAUDE.md`, "How a build runs"). The register carries these as
 statements `holonc` checks (`standard/registry/`): S5a as `kernel.water`, S5r as `kernel.water_rule` and S5m as
 `kernel.water_ground`, each naming its module and each certificate citing its record by digest and, where a CI
 gate reads it, the gate by its line; S5r's stake as `kernel.stake_s5r`, scored at (f); and S5m's as
-`kernel.stake_s5m`, scored at (h); and S5w's as `kernel.stake_s5w`, not scored. A kernel stake's frozen bytes are
+`kernel.stake_s5m`, scored at (h); and S5w as `kernel.water_walk` with its stake `kernel.stake_s5w`, scored at (h). A kernel stake's frozen bytes are
 in `engine/kernel/stakes/`, each file its freeze commit's text. Five needs sit inside those campaigns
 and are named where they land: momentum on the composite's faces (149), a law between two coarse elements and a
 certificate across a re-root (150), the locality test and the allocator's price (151). Not part of the
@@ -1765,8 +1769,9 @@ long-wave viscosity is campaign 27's; the finest clock is the molecular step.
   on the same molecules. S5m holds every molecule in memory and reads no certificate and nothing at 1 km: branch
   (h) puts the next stake on the records themselves, this campaign's certificate across a re-root and campaign
   149's totals.
-  That stake is S5w, staked and its run not made (`engine/SCAFFOLD.md` §15.8, `engine/kernel/SPEC_S5.md` Amendments
-  26 to 28; in the register `kernel.stake_s5w`, not scored). A stack of four cells has an address of three integers and
+  That stake is S5w, read at branch (h) on 2026-12-23 (`engine/kernel/S5W_RESULTS.md`; `engine/SCAFFOLD.md` §15.8,
+  `engine/kernel/SPEC_S5.md` Amendments 26 to 29; in the register `kernel.water_walk` and `kernel.stake_s5w`,
+  scored at (h)): the three gates below are green, on a kernel equal to the referee after 4,690 calls. A stack of four cells has an address of three integers and
   stands in the window's column `(X mod 9, Y mod 9)`, so moving the focus rewrites no coordinate; matter never
   refined is one record repeated, and a stack that differs from it is kept whole in a bank. The certificate across
   a re-root is three gates: the same bits at four addresses, the farthest 1,578.6 m and 2,104.8 m from the first;
@@ -1814,8 +1819,10 @@ long-wave viscosity is campaign 27's; the finest clock is the molecular step.
   exchanges, exactly `n·r` cells, and its replay from its own receipts (`engine/MESH_DESIGN.md` §4.2); the
   cadence the fluid element was read at, one sound crossing `τ = a/c_s` (`FLUID_ELEMENT_RESPONSE.md` §3); the
   steps at which a coarse view refreshes with zero defect (`lean/CIRISHolon/Grain.lean`). No exchange between two
-  rates with the ledger closed is staked. On the research lead's word of 2026-12-23 this is the stake after S5w,
-  with heat and phase on the coarse clock; the goal named is ice dynamics that can be viewed live. Today every
+  rates with the ledger closed is staked. On the research lead's words of 2026-12-23 this is built after S5w, with
+  heat and phase on the coarse clock, and in build mode: no stake, a brief (`engine/kernel/briefs/CLOCK.md`: one
+  integer of energy a composite, each level on its own tick, ratio 9, the ice fraction read from the energy; the
+  bar is real time on a view 330 µm across at level 11). The goal named is ice dynamics that can be viewed live. Today every
   level above the window is at rest (rule 3), so nothing wider than the window's fine region moves, and one step of
   2.5 fs costs 1.15 to 1.32 ms: the molecular level runs `4.6e11` times slower than the water it shows.
 
@@ -1966,7 +1973,7 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
 | frame orientation | `omega/frame-orient1-run` | the instrument, in the bank ref |
 | the nucleus | `nucleus/path` | HADRON3D-G's draft 3 on main; further drafts and reviews in the bank ref |
 | kernel tiers | `kernel/draw-abi`, `kernel/d1`, `scaffold/s5`, `scaffold/q0` | work in progress, in the bank refs |
-| the water cube, S5a, S5b, S5r and S5m | `worktree-water-cube-relational-kernel` | S5a certified at branch (g) and shipped, `S5_RESULTS.md`; S5b read, its gates green and its branch not ruled, `S5B_RESULTS.md`; S5r read at branch (f), its gates green and its shipping not ruled, `S5R_RESULTS.md`; S5m read at branch (h), its gates green and its shipping not ruled, `S5M_RESULTS.md`; S5w staked and its run not made, SCAFFOLD §15.8 and SPEC_S5 Amendments 26 and 27; on their own modules `kernel_s5.wasm` and `kernel_s5m.wasm`, SPEC_S5 Amendments 1 to 28; the milestone and campaigns 149 to 152 above (added 2026-12-22) |
+| the water cube, S5a, S5b, S5r and S5m | `worktree-water-cube-relational-kernel` | S5a certified at branch (g) and shipped, `S5_RESULTS.md`; S5b read, its gates green and its branch not ruled, `S5B_RESULTS.md`; S5r read at branch (f), its gates green and its shipping not ruled, `S5R_RESULTS.md`; S5m read at branch (h), its gates green and its shipping not ruled, `S5M_RESULTS.md`; S5w read at branch (h), its nine gates green on two runs, `S5W_RESULTS.md`; on their own modules `kernel_s5.wasm`, `kernel_s5m.wasm` and `kernel_s5w.wasm`, SPEC_S5 Amendments 1 to 29; build mode from 2026-12-23, briefs in `engine/kernel/briefs/`; the milestone and campaigns 149 to 152 above (added 2026-12-22) |
 | unification | `unify/mesons-mps`, `explore/3c` | work in progress, in the bank refs (CELL1B, MASSES1B, WEAK-1 and WEAK-1B stakes and the weak module are on main) |
 
 ### Held

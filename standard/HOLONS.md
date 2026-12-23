@@ -13,6 +13,7 @@
 | `kernel.water` | rigid water and its fluid element in the kernel | measured | rung | computed | nothing | state/referee: referee (exact); hand_over_ledger/hand_over_closure: hand_over_closure (1.46848e-11 absolute); slab_energy/energy_conservation: energy_conservation (56.904 absolute); step_time/referee_step: referee_step (0.000557 seconds); all: referee (exact), hand_over_closure (1.46848e-11 absolute), energy_conservation (56.904 absolute), referee_step (0.000557 seconds) | bound, realised, 0 bits for referee; bound, realised, 5.57332e-14 absolute for hand_over_closure; bound, realised, 42.4824 absolute for energy_conservation; bound, realised, 0.000538 seconds for referee_step | holds | `5829243cc1a1b427…` |
 | `kernel.water_ground` | the ground under the kernel's framed water, on nine slabs | measured | rung | computed | kernel.water_rule (shared_edge) | state/referee: referee (exact); frame_ledger/frame_returns: frame_returns (6.497e-06 absolute); far_field/far_field: far_field (exact); step_time/referee_step: referee_step (0.0052004 seconds); all: referee (exact), frame_returns (6.497e-06 absolute), far_field (exact), referee_step (0.0052004 seconds) | bound, realised, 0 bits for referee; bound, realised, 7.276e-11 absolute for frame_returns; bound, realised, 0 bits for far_field; bound, realised, 0.00132 seconds for referee_step | holds | `14638b257eb8644f…` |
 | `kernel.water_rule` | the law between coarse elements in the kernel's water | measured | rung | computed | kernel.water (shared_edge) | state/referee: referee (exact); frame_ledger/frame_returns: frame_returns (2.02e-06 absolute); all: referee (exact), frame_returns (2.02e-06 absolute) | bound, realised, 0 bits for referee; bound, realised, 1.319e-11 absolute for frame_returns | holds | `87ab54f74fdaf9dc…` |
+| `kernel.water_walk` | the kernel's window on the folded cube | measured | rung | computed | kernel.water_ground (shared_edge) | state/referee: referee (exact); place/any_address: any_address (exact); excursion/no_trace: no_trace (exact); counts/counts_close: counts_close (0 absolute); step_time/referee_step: referee_step (0.0066732 seconds); all: referee (exact), any_address (exact), no_trace (exact), counts_close (0 absolute), referee_step (0.0066732 seconds) | bound, realised, 0 bits for referee; bound, realised, 0 bits for any_address; bound, realised, 0 bits for no_trace; bound, realised, 0 absolute for counts_close; bound, realised, 0.0009654 seconds for referee_step | holds | `87a5ce8326289719…` |
 | `ladder.atoms` | hydrogen, atom by atom | simulated | rung | computed | ladder.nucleus (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `b5e6ce8c5084f27c…` |
 | `ladder.baryon` | below the nucleus: a baryon on a chain | simulated | rung | computed | ladder.sea (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `4f02d75b8cec14ef…` |
 | `ladder.cosmic_web` | the cosmic web | simulated | rung | computed | ladder.local_group (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `52141c78d115ad7a…` |
@@ -83,7 +84,7 @@
 | `twin.wm_presence` | the twin's layer wm-presence | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `765bc7d82f930a2a…` |
 | `twin.wm_uneven` | the twin's layer wm-uneven | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `1dbf8a4e8d2f2d09…` |
 
-78 declarations: 6 catalogue, 4 declared, 2 illustration, 22 measured, 43 simulated, 1 wager, and 4 statements that are not declarations of a holon (cuts and stakes).
+79 declarations: 6 catalogue, 4 declared, 2 illustration, 23 measured, 43 simulated, 1 wager, and 4 statements that are not declarations of a holon (cuts and stakes).
 
 ## Reads
 
@@ -110,6 +111,12 @@
 | `kernel.water_rule` | state/referee | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee | none | single |
 | `kernel.water_rule` | frame_ledger/frame_returns | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | frame_returns | none | single |
 | `kernel.water_rule` | all | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee, frame_returns | not_stated | not_measured |
+| `kernel.water_walk` | state/referee | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee | none | single |
+| `kernel.water_walk` | place/any_address | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | any_address | none | single |
+| `kernel.water_walk` | excursion/no_trace | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | no_trace | none | single |
+| `kernel.water_walk` | counts/counts_close | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | counts_close | none | single |
+| `kernel.water_walk` | step_time/referee_step | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee_step | none | single |
+| `kernel.water_walk` | all | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee, any_address, no_trace, counts_close, referee_step | not_stated | not_measured |
 | `ladder.atoms` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
 | `ladder.baryon` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
 | `ladder.cosmic_web` | picture/holon_draw | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | holon_draw | none | single |
@@ -174,7 +181,7 @@
 |---|---|---|---|---|
 | `kernel.stake_s5m` | 2026-12-22 | scored | holds | `924b0b8e31f139a081f23490bf446b0aa8d88a782cdfa7c94ce13a65e88ffdef` |
 | `kernel.stake_s5r` | 2026-12-22 | scored | holds | `55957f8f25690ad7d1be17a7068297b284d97e3cb00d874a71ba0f6743eff57b` |
-| `kernel.stake_s5w` | 2026-12-23 | not_scored | holds | `fcb99ecddf74a848ba098a1d68f68ae1148a93cbaedb6839309c11cd72ef978e` |
+| `kernel.stake_s5w` | 2026-12-23 | scored | holds | `bb6a1eb7d317b43e2587a364b6d730980010a2730d45b7bf6dc2133bd9d247b1` |
 
 ## Owed
 
@@ -190,6 +197,7 @@
 - `kernel.water`: S5b's branch, which is not ruled (engine/kernel/S5B_RESULTS.md).
 - `kernel.water_ground`: The records themselves (branch (h)): campaign 149's totals and campaign 150's certificate across a re-root.
 - `kernel.water_rule`: The research lead's ruling on whether S5r ships. The level above the element is `kernel.water_ground`, read at branch (h) of `kernel.stake_s5m`.
+- `kernel.water_walk`: The capabilities above the window, each built from its brief (engine/kernel/briefs/): the coarse clock with heat and phase, the totals and the draw, the allocator's price.
 - `ladder.earth_moon`: The ground rung is of no particular place and the Earth rung is the Earth. They meet only when no host draws the band between them; with a host (the CEWP twin) the host's globe stands there, and its sun replaces the almanac's. Only the unhosted ladder is declared and checked.
 - `ladder.nucleus`: The proton drawn here is a declared input and the chain below it is a different theory (one space dimension, one flavour). The engine fades between them. Whether that boundary is a theory_change, and so a cut, is a question for the CIRISOntology session.
 - `ladder.water`: The rung below simulates H2, not water: 'the hydrogen rung is the exception it has to be' (micro/mod.rs). The water here is TIP3P molecular dynamics and the atom below is H2 on the engine's full-CI curve; nothing ties a water molecule drawn here to the hydrogen molecule simulated there.

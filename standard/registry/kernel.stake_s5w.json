@@ -90,13 +90,42 @@
   ],
   "for": [
     {
-      "holon": "kernel.water_ground"
+      "holon": "kernel.water_walk"
     }
   ],
-  "state": "not_scored",
+  "state": "scored",
+  "read": {
+    "branches": [
+      "h"
+    ],
+    "at": "2026-12-23",
+    "evidence": [
+      {
+        "path": "engine/kernel/S5W_RESULTS.md",
+        "digest": {
+          "alg": "sha-256",
+          "value": "710fd7d9c4e20c67477a5047eebad456b8a2e74989b4533d9c3eebadca8b364c"
+        },
+        "quote": "**The branch is (h).** Every gate is green: the window stands anywhere in the cube, and the counts close to the last molecule over 26 levels."
+      },
+      {
+        "path": "engine/kernel/S5W_RESULTS.md",
+        "digest": {
+          "alg": "sha-256",
+          "value": "710fd7d9c4e20c67477a5047eebad456b8a2e74989b4533d9c3eebadca8b364c"
+        },
+        "quote": "Nine gates are green on two whole runs with every gate line and read line equal but W10's; 23 of 23 planted faults are caught."
+      },
+      {
+        "gate": "the kernel, S5w: the committed kernel_s5w.wasm meets the referee's pins (pins5w.sha256; S5w 8 gates, W10 a quiet-machine run)"
+      }
+    ]
+  },
   "not_claimed": [
     "The frozen file is engine/SCAFFOLD.md §15.8 as commit c1935283 holds it, and Amendment 26 is its section of engine/kernel/SPEC_S5.md as the same commit holds it (engine/kernel/stakes/FROZEN.tsv; check.sh compares them with the commit). The two were committed together and alone.",
-    "No S5w run is made: no referee line, pin or kernel line exists at the freeze.",
+    "No referee line, pin or kernel line existed at the freeze.",
+    "The read is of two whole runs of the gate and one run of the plants. One plant's list was widened after that run (an element's first not rebuilt: its walks halt at a refused placement, so W3, W5 and W7 are red with W1 and W6); on the research lead's word of 2026-12-23 no amendment was written for it, and S5W_RESULTS.md says so.",
+    "The CI gate cited reads eight of the nine gates; W10 is a quiet-machine run.",
     "The stake's one review was the session's own; what it found is Amendment 27, committed alone before the first build.",
     "Amendment 28 was committed alone after the referee's walk had run from scratch programs and before any W0 test, pin or kernel line existed; it says what was seen: W0 (b)'s second run for edge(E0) read the record's translate and not the fold, and r is read over the passes after m_walk_begin returns.",
     "Amendment 29 was committed alone after the kernel's walk module had read 8 of 8 on its bit gates twice and been timed once, and before any planted module had run; it says what was seen, gives each plant's list with its derivation, adds one plant for W2 and one for W10, and changes no gate's HIT, script, pin or branch.",

@@ -50,14 +50,14 @@ run render.gate cargo test -q --release -p holon-render --no-fail-fast
 
 say "== 4. the kernel: the referee's pins, then the committed kernel against them"
 run kernel-ref.tests cargo test -q --release -p holon-kernel-ref
-for ex in pin pin3 pin2 pin3n pin4 pin5 pin5b pin5r pin5m pin1r pin3p pinl1 pindraw; do run kernel-ref.$ex cargo run -q --release -p holon-kernel-ref --example $ex; done
+for ex in pin pin3 pin2 pin3n pin4 pin5 pin5b pin5r pin5m pin5w pin1r pin3p pinl1 pindraw; do run kernel-ref.$ex cargo run -q --release -p holon-kernel-ref --example $ex; done
 run kernel-ref.pin5b-horizon cargo run -q --release -p holon-kernel-ref --example pin5b -- --horizon
 run kernel-cmp.build cargo build -q --release -p holon-kernel-cmp --target wasm32-unknown-unknown
 ( cd kernel
   say "kernel.wasm: $(sha256sum kernel.wasm | cut -c1-64)"
   say "kernel_s5.wasm (S5a, S5b, S5r and S5m, its own module): $(sha256sum kernel_s5.wasm | cut -c1-64)"
   say "kernel_s5m.wasm (S5m, the mesh module): $(sha256sum kernel_s5m.wasm | cut -c1-64)"
-  for p in pins3 pins2 pins3n pins4 pins5 pins5m pins1r pins3p pinsl1; do
+  for p in pins3 pins2 pins3n pins4 pins5 pins5m pins5w pins1r pins3p pinsl1; do
     sha256sum -c $p.sha256 > "$out/kernel.$p.txt" 2>&1
     bad=$(grep -v ': OK$' "$out/kernel.$p.txt" | grep -v '^sha256sum: WARNING' | cut -d: -f1 | tr '\n' ' ')
     [ -z "$bad" ] && say "ok    $p.sha256" || say "FAIL  $p.sha256: $bad"

@@ -103,11 +103,27 @@ that lists every file and every item not copied.
 - **S5m's step.** A framed step on 1,296 molecules is 1.17, 1.15 and 1.32 ms (the median of five processes, in
   three runs) against `WaterMd`'s 5.20, 5.28 and 5.31 on the same molecules. Unframed the mesh module's step is
   6.9 ms, above `WaterMd`'s; `kernel_s5.wasm` on the slab reads 0.5 to 3.2 % above S5r's module.
+- **S5w staked, built and read: branch (h)** (`engine/kernel/S5W_RESULTS.md`; 2026-12-23). The window of 1,296
+  molecules is placed anywhere on a folded cube 1,578.6 m across, `16·3^77` molecules: the far corner's bits are
+  the origin's, an excursion and its return leave no bit, and the counts of 26 levels close in whole numbers.
+  The walk module `kernel_s5w.wasm` (73,587 bytes; `src_s5w/9c_walk5.wat`, hand-written, the S5 text unchanged)
+  equals the referee after 4,690 calls at its first run; `gate5w.mjs` 9 of 9 on two runs; 23 of 23 planted
+  faults caught. A framed step reads 0.78 and 0.97 ms against `WaterMd`'s 6.96 and 6.67; a placement 0.18 to
+  0.79 ms.
+- **Build mode from 2026-12-23**, on the research lead's word ("We can stop pre-registering stakes etc... since
+  we know it works, we are in build mode"; then "Perfect, full speed ahead"): no stake, no freeze, no branch
+  declared beforehand. A capability is built from a brief in `engine/kernel/briefs/` (`CLAUDE.md`, "How a build
+  runs"): the referee, the hand-written kernel equal to it by bits, tests with a planted fault each, a cost
+  under the brief's budget. The queue: the coarse clock with heat and phase (`briefs/CLOCK.md`, written,
+  nothing built), the totals and the draw, the allocator's price, the model's own ice constants, the page. The
+  three stake drafts for campaigns 149, 151 and 152 were written by agents on 2026-12-23 and are not committed
+  as stakes; their contracts are the briefs' raw material.
 - **Waits on the lead:** the ruling on S5b's branch and on whether S5b ships; whether S5r ships; whether S5m
-  ships; the two drafts; the texts listed below. Root-document texts written under the word "go autonomous
-  from here" since S5r: `engine/SCAFFOLD.md` §15.7 and the S5m row of §15.2's table, `CAMPAIGNS.md`'s S5m
-  sentences, SPEC_S5 Amendments 21 to 25, and the register's statements `kernel.water`, `kernel.water_rule`,
-  `kernel.water_ground`, `kernel.stake_s5r` and `kernel.stake_s5m`.
+  ships; a pull request that lands S5w on main; the two drafts; the texts listed below. Root-document texts
+  written under the word "go autonomous from here" since S5r: `engine/SCAFFOLD.md` §15.7, §15.8 and their rows
+  of §15.2's table, `CAMPAIGNS.md`'s S5m and S5w sentences, SPEC_S5 Amendments 21 to 29, `CLAUDE.md`'s "How a
+  build runs", and the register's statements `kernel.water`, `kernel.water_rule`, `kernel.water_ground`,
+  `kernel.water_walk`, `kernel.stake_s5r`, `kernel.stake_s5m` and `kernel.stake_s5w`.
 
 ## Picked back up (2026-12-22): S5a at branch (g)
 

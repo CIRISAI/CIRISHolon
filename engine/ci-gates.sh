@@ -543,8 +543,20 @@ cargo run -q --release -p holon-kernel-ref --example pin5m 2>/dev/null >/dev/nul
   && ok "the kernel, S5m: the committed kernel_s5.wasm and kernel_s5m.wasm meet the referee's pins (pins5m.sha256; S5m 7 gates, L2 the gate above, L10 a quiet-machine run)" \
   || no "the kernel, S5m: the committed kernel_s5.wasm and kernel_s5m.wasm meet the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5m; cd kernel; sha256sum -c pins5m.sha256; node gate5m.mjs --no-l2 --no-cost)"
 
+# S5w (2026-12-23, SCAFFOLD 15.8; SPEC_S5 Amendments 26 to 29): the window on the folded cube. Read at branch (h)
+# (kernel/S5W_RESULTS.md; standard/registry/kernel.stake_s5w.json). The referee's W0 is in the holon-kernel-ref tests
+# above. pin5w writes pins5w.json again; pins5w.sha256 holds it and the walk module, kernel_s5w.wasm, which
+# kernel/build_s5w.sh builds from the S5 text and kernel/src_s5w/ on a memory of 558 pages. gate5w.mjs reads W1 to W7
+# and W9 on the committed modules; W10, the cost, is a quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example pin5w 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5w.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate5w.mjs --no-cost 2>/dev/null | grep -q '^S5w kernel gates: 8/8 (W10 not read)$'); } \
+  && ok "the kernel, S5w: the committed kernel_s5w.wasm meets the referee's pins (pins5w.sha256; S5w 8 gates, W10 a quiet-machine run)" \
+  || no "the kernel, S5w: the committed kernel_s5w.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5w; cd kernel; sha256sum -c pins5w.sha256; node gate5w.mjs --no-cost)"
+
 # The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
-# by digest; standard/registry/kernel.stake_s5r.json and kernel.stake_s5m.json name these). A kernel stake is the
+# by digest; standard/registry/kernel.stake_s5r.json, kernel.stake_s5m.json and kernel.stake_s5w.json name these). A kernel stake is the
 # last section of SCAFFOLD.md at its freeze commit, and an amendment the last section of kernel/SPEC_S5.md at its
 # own. kernel/stakes/check.sh compares each frozen file with that commit's text, so the gate needs the commits: a
 # shallow clone without them reads red until `git fetch --unshallow`.

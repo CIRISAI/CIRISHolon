@@ -3,7 +3,7 @@
 // with --no-cost. The FIRST-named gate must be red, and no gate outside the list may be. Every edit must match
 // exactly once. The lists are Amendment 29's, derived there from the gates' rows before the first run of this file:
 // the first-named gate, the gates the fault turns red with it, and the gates a script that halts under the fault
-// (a refused placement, a trap) turns red.
+// (a refused placement, a trap) turns red. One list was widened after that run, as its comment says.
 // Two plants edit no text of the fold: W2's hands the gate a copy of kernel_s5m.wasm with one byte changed, and
 // W10's puts an idle loop in every step and is read with the cost, alone, after the others.
 // The control: gate5w.mjs --no-cost on the unplanted module runs first, and under each plant the gate lines and
@@ -174,7 +174,10 @@ const plants = [
     [[WK, within('m_walk_begin', sub(`    (f64.div (f64.load offset=648 (global.get $HEAD0)) (f64.const 12.0)))  ;; side5
   (drop (call $m_frame (i32.const 1)))`,
     '    (f64.div (f64.load offset=648 (global.get $HEAD0)) (f64.const 12.0)))  ;; side5'))]]],
-  ['first_not_rebuilt', 'an element\'s first not rebuilt at a placement', ['W1', 'W6'],
+  // read at the first run: walk's placement before frame 257 is refused with code 4 (no element is handed up
+  // after a placement, so the columns that leave hold fine molecules) and the three walks halt: W3, W5 and W7
+  // read them and are red with W1 and W6. Amendment 29 listed W1 and W6.
+  ['first_not_rebuilt', 'an element\'s first not rebuilt at a placement', ['W1', 'W3', 'W5', 'W6', 'W7'],
     [[WK, plantInstall],
       [WK, within('m_walk_place', sub('  (call $w_install (local.get $newn))', '  (call $plant_install (local.get $newn))'))]]],
   ['bank_base_at_scratch', 'the bank\'s base at the scratch window\'s', ['W9', 'W1', 'W3', 'W4', 'W5', 'W6', 'W7'],

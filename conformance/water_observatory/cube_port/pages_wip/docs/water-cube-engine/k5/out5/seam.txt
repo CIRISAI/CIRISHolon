@@ -1,0 +1,8 @@
+from 200 K: 15 lenses, worst step 2.26e-2 of the pressure (at 202.97 K)
+from 230 K: 22 lenses, worst step 1.66e-2 of the pressure (at 241.25 K)
+from 273.16 K: 10 lenses, worst step 1.04e-2 of the pressure (at 277.50 K)
+from 300 K: 25 lenses, worst step 7.14e-3 of the pressure (at 301.50 K)
+from 373.15 K: 22 lenses, worst step 5.26e-3 of the pressure (at 402.50 K)
+from 473 K: 26 lenses, worst step 2.55e-3 of the pressure (at 477.50 K)
+from 573 K: 28 lenses, worst step 6.24e-4 of the pressure (at 638.75 K)
+from 640 K: 10 lenses, worst step 1.85e-4 of the pressure (at 644.50 K)

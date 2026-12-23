@@ -3,266 +3,286 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <title>CIRISHolon · 1 km³ Water Cube (holon-draw WebGL2 · FSD-W1)</title>
+  <title>CIRISHolon · Water Cube</title>
   <style>
     :root {
       --bg: #0b1319;
-      --panel: rgba(11, 20, 28, 0.84);
-      --border: rgba(130, 195, 240, 0.24);
+      --glass: rgba(9, 17, 26, 0.80);
+      --line: rgba(145, 208, 250, 0.22);
       --ink: #e8f3fa;
       --muted: #8fb0c7;
       --accent: #4ec3f7;
+      --plate: #9fdcf0;
     }
     * { box-sizing: border-box; }
     html, body {
       margin: 0; width: 100%; height: 100%; overflow: hidden;
       background: var(--bg); color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-user-select: none; user-select: none;
+      -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
     }
     canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
     canvas:active { cursor: grabbing; }
+    /* the open controls take the bottom of the screen and the cube keeps the rest */
+    body:not(.no-dock) canvas { height: calc(100% - var(--dock-h, 0px)); }
 
-    /* Single-line top telemetry strip */
-    #hud-top {
-      position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px;
-      padding: 8px 15px; border-radius: 12px;
-      background: rgba(9, 17, 26, 0.78); border: 1px solid rgba(145, 208, 250, 0.24);
-      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      font-size: 12px; font-variant-numeric: tabular-nums;
-      max-width: calc(100vw - 20px); pointer-events: auto;
-    }
-    #hud-top a { color: var(--accent); text-decoration: none; font-weight: 600; }
-    .pill { color: var(--muted); }
-    .pill b { color: var(--ink); font-weight: 600; }
-    #phase-badge {
-      padding: 2px 9px; border-radius: 999px; font-weight: 700; font-size: 11px; letter-spacing: 0.02em;
-      background: rgba(78, 195, 247, 0.2); color: #8ee0ff; border: 1px solid rgba(78, 195, 247, 0.45);
-      transition: background 0.25s, color 0.25s, border-color 0.25s;
-    }
-
-    /* Compact bottom FSD-W1 control dock (zero scrolling drawer) */
-    #hud-dock {
-      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
-      display: flex; flex-direction: column; gap: 8px;
-      padding: 11px 15px; border-radius: 14px;
-      background: rgba(9, 17, 26, 0.78); border: 1px solid rgba(145, 208, 250, 0.24);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      width: min(980px, calc(100vw - 20px));
-    }
-    .row {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between;
-    }
-    .ctrl {
-      display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted);
-      min-width: 165px; flex: 1 1 165px; overflow: hidden;
-    }
-    .ctrl label { white-space: nowrap; min-width: 48px; flex-shrink: 0; }
-    .ctrl input[type="range"] { flex: 1 1 0; min-width: 0; width: 100%; accent-color: var(--accent); cursor: pointer; }
-    .ctrl .val { color: var(--ink); font-variant-numeric: tabular-nums; min-width: 54px; text-align: right; font-weight: 600; flex-shrink: 0; }
-    .btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     button, select {
-      background: rgba(255, 255, 255, 0.08); color: var(--ink);
-      border: 1px solid var(--border); border-radius: 7px;
-      padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+      font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer;
+      background: rgba(255, 255, 255, 0.07); border: 1px solid var(--line); border-radius: 9px;
+      padding: 7px 11px; min-height: 34px; transition: background 0.15s, border-color 0.15s;
     }
-    button:hover, select:hover { background: rgba(78, 195, 247, 0.22); border-color: var(--accent); }
-    button.active { background: rgba(78, 195, 247, 0.32); border-color: var(--accent); color: #fff; }
-    #err {
-      position: fixed; inset: 0; display: none; place-items: center;
-      padding: 24px; text-align: center; background: var(--bg); color: #ff9c9c;
+    button:hover, select:hover { background: rgba(78, 195, 247, 0.18); border-color: var(--accent); }
+    button.on { background: rgba(78, 195, 247, 0.30); border-color: var(--accent); color: #fff; }
+    select { padding-right: 6px; }
+    select option { background: #0e1a24; }
+
+    /* the two small buttons that open the panels: all the page shows when it opens */
+    .ui-open {
+      position: fixed; right: 10px; z-index: 4; border-radius: 999px; padding: 7px 13px;
+      background: rgba(9, 17, 26, 0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      max-width: calc(100vw - 20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
+    #ui-info-open { top: 10px; display: flex; align-items: center; gap: 7px; }
+    #ui-dock-open { bottom: 12px; }
+    body:not(.no-dock) #ui-dock-open { display: none; }
+    #phase-badge { font-size: 11px; letter-spacing: 0.03em; color: var(--tone, #8ee0ff); }
+    #ui-info-open .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tone, #8ee0ff); box-shadow: 0 0 8px var(--tone, #8ee0ff); flex: none; }
+
+    .panel {
+      position: fixed; z-index: 3; left: 50%; transform: translateX(-50%);
+      width: min(1040px, calc(100vw - 16px));
+      background: var(--glass); border: 1px solid var(--line); border-radius: 16px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+    }
+    body.no-info #hud-top, body.no-dock #hud-dock { display: none; }
+    h2 { margin: 0 0 7px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--muted); }
+    h2 small { font-size: 10.5px; font-weight: 500; letter-spacing: 0; text-transform: none; opacity: 0.85; margin-left: 6px; }
+
+    /* ---- the readout ---- */
+    #hud-top { top: 54px; max-height: min(74vh, 640px, calc(100vh - var(--dock-h, 0px) - 72px)); width: min(600px, calc(100vw - 16px)); left: auto; right: 8px; transform: none; padding: 13px 15px 12px; font-size: 12.5px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+    #hud-top .head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+    #hud-top .head b { font-size: 15px; letter-spacing: 0.01em; }
+    #hud-top .head span { color: var(--muted); }
+    #hud-top a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin-bottom: 10px; }
+    .kv > span { color: var(--muted); white-space: nowrap; }
+    .kv b { font-weight: 600; }
+    table.faces { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+    table.faces th { text-align: left; font-weight: 500; color: var(--muted); font-size: 11px; padding: 0 8px 3px 0; }
+    table.faces td { padding: 3px 8px 3px 0; border-top: 1px solid rgba(145, 208, 250, 0.10); white-space: nowrap; }
+    table.faces td:last-child, table.faces th:last-child { text-align: right; padding-right: 0; }
+    .sw { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; background: rgba(255, 255, 255, 0.14); vertical-align: 0; }
+    tr.held td:first-child { font-weight: 700; }
+    tr:not(.held) td { color: #b9cedb; }
+    .note { color: #b9cedb; margin: 0 0 8px; }
+    .note:last-child { margin-bottom: 0; }
+
+    /* ---- the controls ---- */
+    #hud-dock { bottom: 8px; max-height: min(52vh, 470px); padding: 12px 14px 10px; }
+    .scenes { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .scenes::-webkit-scrollbar { display: none; }
+    .scenes button { flex: none; }
+    #scene-say { margin: 8px 0 11px; font-size: 12.5px; line-height: 1.45; color: #cfe2ee; min-height: 2.9em; }
+    .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px 22px; }
+    .ctrl { display: grid; grid-template-columns: 74px 1fr 104px; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); min-height: 30px; }
+    .ctrl input[type="range"] { width: 100%; min-width: 0; accent-color: var(--accent); cursor: pointer; margin: 0; }
+    .ctrl .val { color: var(--ink); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #g-heat .ctrl input[type="range"] { accent-color: var(--plate); }
+    #v-temp { color: var(--plate); }
+    .seg { display: flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; margin-bottom: 6px; }
+    .seg button { flex: 1 1 0; border: 0; border-radius: 0; border-right: 1px solid var(--line); padding: 7px 4px; font-size: 12.5px; background: rgba(255, 255, 255, 0.04); }
+    .seg button:last-child { border-right: 0; }
+    .seg button.on { background: rgba(78, 195, 247, 0.30); background: color-mix(in srgb, var(--plate) 34%, transparent); color: #fff; }
+    .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+    .row .grow { flex: 1 1 auto; }
+    #faces-say { font-size: 12px; color: #b9cedb; margin: 2px 0 0; line-height: 1.4; }
+    @media (max-width: 760px) {
+      #hud-dock { bottom: 0; width: 100vw; border-radius: 16px 16px 0 0; border-bottom: 0; max-height: 50vh; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+      .groups { grid-template-columns: 1fr; }
+      #hud-top { left: 8px; right: 8px; width: auto; max-height: min(62vh, calc(100vh - var(--dock-h, 0px) - 62px)); }
+    }
+
+    /* on a wide screen the open readout stands beside the cube, not over it */
+    @media (min-width: 900px) {
+      #hud-top { width: 404px; }
+      body:not(.no-info) canvas { width: calc(100% - 420px); }
+    }
+
+    #loading { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 10px 16px; border-radius: 12px; background: var(--glass); border: 1px solid var(--line); font-size: 13px; color: var(--muted); z-index: 2; pointer-events: none; }
+    #err { position: fixed; inset: 0; display: none; place-items: center; padding: 24px; text-align: center; background: var(--bg); color: #ff9c9c; z-index: 9; }
   </style>
 </head>
-<body>
+<body class="no-info no-dock">
   <canvas id="c"></canvas>
   <div id="err"></div>
+  <div id="loading">Loading the table of water's phases…</div>
+  <button class="ui-open" id="ui-info-open" title="What the cube is doing now. Tap for the numbers."><span class="dot"></span><span id="phase-badge">STARTING</span></button>
+  <button class="ui-open" id="ui-dock-open" title="Show the controls">☰ Controls</button>
 
-  <div id="hud-top">
-    <a href="../" title="Back to CIRISHolon demos">← CIRISHolon</a>
-    <span class="pill">Scale: <b id="s-scale">1 km³ cube (500 Mt H₂O)</b></span>
-    <span id="phase-badge">LIQUID</span>
-    <span class="pill">T: <b id="s-temp">300.0 K</b></span>
-    <span class="pill">P: <b id="s-press">1.0 atm</b> <span id="s-tboil">(boil 373 K)</span></span>
-    <span class="pill">g: <b id="s-grav">1.0 G</b></span>
-    <span class="pill" id="s-metric">Ice <b>0%</b> · Vapor <b>0.0 m</b></span>
-    <span class="pill" id="s-cert" title="3-number Holon Certificate: Unique (realised frame Δpx), Redundant (two-sided Gauss flux + 2-probe EOS), Remainder (coarse closure defect & certified coarse shards)">Uniq <b>Δpx 0.000</b> · Redund <b>Gauss 0 Mt</b> · Rem <b>0/64 coarse</b></span>
-    <span class="pill"><b id="s-fps">60</b> fps</span>
-  </div>
+  <section class="panel" id="hud-top">
+    <div class="head"><b>Water cube</b><span id="s-scale">starting the engine…</span></div>
+    <div class="kv">
+      <span>Water</span><b id="s-temp">300.0 K</b>
+      <span>Air above</span><b><span id="s-press" style="color:inherit">1.00 atm</span> <span id="s-tboil" style="font-weight:500"></span></b>
+      <span>Holds</span><b id="s-metric">ice 0% · steam 0%</b>
+    </div>
+    <h2>The six faces <small>heat comes in and goes out only here</small></h2>
+    <table class="faces">
+      <thead><tr><th>Face</th><th>Set to</th><th>Water at it</th><th title="The heat that has come into the water through this face, or gone out, since the face was last switched between held and closed.">Heat through it</th></tr></thead>
+      <tbody id="faces-rows"></tbody>
+    </table>
+    <h2>The engine</h2>
+    <p class="note" id="s-cert">starting…</p>
+    <p class="note" id="s-run"><b id="s-fps">60</b> pictures a second</p>
+    <h2>What this is</h2>
+    <p class="note">A box 1.58 km wide and 2.10 km tall, half full of water. The engine cuts it into cells and moves water, heat and push between them. Each cell looks up its state (steam, water or one of six kinds of ice) in a table of real water's measured numbers. Heat is run 20 billion times faster than the waves, so that a kilometre of ice forms while you watch.</p>
+    <p class="note">The engine says where the water, the ice and the steam are, and how much. The picture adds the shapes of the bubbles, the shimmer of the hot fluid, the glint on the ice and the tiles on the floor.</p>
+    <p class="note">This engine is a JavaScript prototype. It is not the certified kernel, and the page claims no certified result. <a href="../">← CIRISHolon</a></p>
+    <div class="row"><span class="grow"></span><button id="ui-info-close" title="Hide the readout">✕ Hide</button></div>
+  </section>
 
-  <div id="hud-dock">
-    <div class="row">
-      <div class="ctrl">
-        <label>Temp</label>
-        <input id="sl-temp" type="range" min="160" max="690" step="1" value="300" />
-        <span class="val" id="v-temp">300 K</span>
+  <section class="panel" id="hud-dock">
+    <div class="scenes" id="scenes">
+      <button data-scene="water">💧 Water</button>
+      <button data-scene="freeze">❄ Freeze</button>
+      <button data-scene="boil">♨ Boil</button>
+      <button data-scene="triple">⚖ Triple point</button>
+      <button data-scene="ice6">🧊 Ice VI</button>
+      <button data-scene="ice7">💎 Ice VII</button>
+      <button data-scene="sc">⚡ Supercritical</button>
+    </div>
+    <p id="scene-say">Pick a scene, or set the heat and the pressure yourself. Drag the cube to look around.</p>
+    <div class="groups">
+      <div id="g-heat">
+        <h2>Heat <small>comes in and goes out through the cube's faces</small></h2>
+        <div class="seg" id="faces-seg" title="Which faces are held at the temperature below. The other faces let no heat through.">
+          <button data-faces="all">All</button>
+          <button data-faces="top">Top</button>
+          <button data-faces="floor">Floor</button>
+          <button data-faces="wall">Wall</button>
+          <button data-faces="none">None</button>
+        </div>
+        <div class="ctrl">
+          <label for="sl-temp" id="l-temp">Faces at</label>
+          <input id="sl-temp" type="range" min="210" max="690" step="1" value="300" />
+          <span class="val" id="v-temp">300 K · 27 °C</span>
+        </div>
+        <p id="faces-say"></p>
+        <div class="row"><button id="b-seed" title="Takes heat out of one patch of the surface, through the top face, until half of the patch is ice. In warm water the ice melts again.">❄ Chill a spot</button></div>
       </div>
-      <div class="ctrl">
-        <label>Pressure</label>
-        <input id="sl-press" type="range" min="-3" max="5" step="0.04" value="0" />
-        <span class="val" id="v-press">1.0 atm</span>
+      <div id="g-air">
+        <h2>Air and gravity</h2>
+        <div class="ctrl" title="How hard the air over the water presses. The engine moves toward the slider at a fifth of a power of ten each second.">
+          <label for="sl-press">Pressure</label>
+          <input id="sl-press" type="range" min="-3" max="4.78" step="0.02" value="0" />
+          <span class="val" id="v-press">1.00 atm</span>
+        </div>
+        <div class="ctrl">
+          <label for="sl-grav">Gravity</label>
+          <input id="sl-grav" type="range" min="0" max="3" step="0.05" value="1" />
+          <span class="val" id="v-grav">1.00 G</span>
+        </div>
+        <div class="ctrl">
+          <label for="sl-tx">Tilt X</label>
+          <input id="sl-tx" type="range" min="-60" max="60" step="1" value="0" />
+          <span class="val" id="v-tx">0°</span>
+        </div>
+        <div class="ctrl">
+          <label for="sl-ty">Tilt Y</label>
+          <input id="sl-ty" type="range" min="-60" max="60" step="1" value="0" />
+          <span class="val" id="v-ty">0°</span>
+        </div>
+        <div class="row">
+          <button id="b-slosh" title="Gives the whole cube one push">🌊 Push</button>
+          <button id="b-mode" title="What a drag on the cube does: turn the view, or shake the cube (also Shift+drag)">✋ Drag shakes: off</button>
+        </div>
       </div>
-      <div class="ctrl">
-        <label>Time</label>
-        <input id="sl-speed" type="range" min="0.05" max="10" step="0.05" value="1" />
-        <span class="val" id="v-speed">1.0×</span>
-      </div>
-      <div class="ctrl">
-        <label>Gravity</label>
-        <input id="sl-grav" type="range" min="0" max="3" step="0.05" value="1" />
-        <span class="val" id="v-grav">1.00 G</span>
+      <div id="g-view">
+        <h2>View and time</h2>
+        <div class="ctrl">
+          <label for="sl-zoom">Zoom</label>
+          <input id="sl-zoom" type="range" min="0" max="1" step="0.005" value="0.25" />
+          <span class="val" id="v-zoom">3.0 km</span>
+        </div>
+        <div class="ctrl" title="How many seconds of the cube pass in one second of yours. The engine gives what this device can.">
+          <label for="sl-speed">Time</label>
+          <input id="sl-speed" type="range" min="0.05" max="10" step="0.05" value="1" />
+          <span class="val" id="v-speed">1.00×</span>
+        </div>
+        <div class="row">
+          <select id="sel-grid" title="How many cells the engine cuts the cube into. More cells show more detail and run slower. Changing it starts again.">
+            <option value="9">9³ cells · fastest</option>
+            <option value="15" selected>15³ cells</option>
+            <option value="27">27³ cells · finest</option>
+          </select>
+          <button id="b-pause" title="Stop and start the cube's time">⏸ Pause</button>
+          <button id="b-reset" title="A fresh pool at 300 K under 1 atm">↺ Start again</button>
+          <span class="grow"></span>
+          <button id="ui-dock-close" title="Hide the controls">✕ Hide</button>
+        </div>
       </div>
     </div>
-    <div class="row">
-      <div class="ctrl">
-        <label>Tilt X</label>
-        <input id="sl-tx" type="range" min="-180" max="180" step="1" value="0" />
-        <span class="val" id="v-tx">0°</span>
-      </div>
-      <div class="ctrl">
-        <label>Tilt Y</label>
-        <input id="sl-ty" type="range" min="-180" max="180" step="1" value="0" />
-        <span class="val" id="v-ty">0°</span>
-      </div>
-      <div class="ctrl">
-        <label>Zoom</label>
-        <input id="sl-zoom" type="range" min="0" max="1" step="0.005" value="0.18" />
-        <span class="val" id="v-zoom">1 km</span>
-      </div>
-      <div class="btns">
-        <button id="b-freeze">❄ Freeze</button>
-        <button id="b-seed" title="Plant a crystal seed so ice propagates outward">🌱 Seed Ice</button>
-        <button id="b-thaw">☀ Thaw</button>
-        <button id="b-liquid">💧 Liquid</button>
-        <button id="b-boil">♨ Boil</button>
-        <button id="b-triple" title="Triple Point (273.16 K, 0.006 atm): simultaneous boiling + freezing + ice/liquid/vapor!">⚖ Triple Pt</button>
-        <button id="b-ice6" title="Exotic Ice VI (310 K, 12,000 atm): hot dense ice that SINKS to the floor!">🧊 Ice VI</button>
-        <button id="b-ice7" title="Exotic Ice VII (450 K, 50,000 atm): boiling-hot cubic seabed ice!">💎 Ice VII</button>
-        <button id="b-sc" title="Supercritical Fluid (665 K, 260 atm): liquid/vapor meniscus vanishes!">⚡ Supercrit</button>
-        <button id="b-mode" title="Toggle dragging between Orbit Camera and Shake/Slosh Cube (or Shift+drag anytime)">🎥 Orbit</button>
-        <button id="b-slosh">🌊 Slosh</button>
-        <button id="b-zerog" title="Toggle 0 G Microgravity (ISS): surface tension coalesces water into a floating 3D sphere!">🪐 0 G</button>
-        <button id="b-droptest" title="Rule 18 Frame-as-Consumer Test: drop ice & cloud sectors offscreen and measure realised RMS pixel delta (Δpx)">👁 Drop Test</button>
-        <button id="b-pause">⏸</button>
-        <select id="sel-sub" title="The cube simulates water. Other materials join this menu when the cube simulates them.">
-          <option value="0" selected>💧 H₂O (Water · ¹⁶O)</option>
-        </select>
-        <select id="sel-n" title="Molecules when zoomed in">
-          <option value="512">512 H₂O (1.5k atoms)</option>
-          <option value="1000" selected>1,000 H₂O (3k atoms)</option>
-          <option value="2000">2,000 H₂O (6k atoms)</option>
-          <option value="4096">4,096 H₂O (12k atoms)</option>
-        </select>
-        <button id="b-reset">↺ Reset</button>
-      </div>
-    </div>
-  </div>
+  </section>
 
   <script type="module">
-    import { createDrawer } from "../holon-draw/draw.js";
-    import { createFluid3D } from "../holon-draw/fluid3d.js";
+    /*MODULES*/
+    import { createCubeDrawer } from "./cube-draw.js";
+    import { startEngine } from "./cube-engine.js";
+    /*END MODULES*/
 
     const $ = (id) => document.getElementById(id);
-    const canvas = $("c");
-    const fail = (msg) => { $("err").style.display = "grid"; $("err").textContent = msg; };
+    const canvas = $("c"), body = document.body;
+    const fail = (msg) => { $("loading").style.display = "none"; $("err").style.display = "grid"; $("err").textContent = msg; };
+    const query = new URLSearchParams(location.search);
 
-    // The backend: ?gpu=1 runs the fluid (fluid3d-webgpu.js) and the drawer (draw-webgpu.js) on
-    // WebGPU and stops with a message where the browser gives no WebGPU adapter. ?gpu=0 and no
-    // flag run WebGL2 (fluid3d.js, draw.js).
-    const useWebGPU = new URLSearchParams(location.search).get("gpu") === "1";
-    let gl = null, gpu = null;
-    if (useWebGPU) {
-      const { openWebGPUCanvas } = await import("../holon-draw/webgpu-canvas.js");
-      gpu = await openWebGPUCanvas(canvas, { onLost: (info) => fail("The WebGPU device was lost: " + info.message) });
-      if (!gpu) {
-        fail("This page was opened with ?gpu=1, and this browser gives it no WebGPU adapter. Open it without ?gpu=1 to draw with WebGL.");
-        throw new Error("No WebGPU adapter");
-      }
-      document.title = document.title.replace("WebGL2", "WebGPU");
-    } else {
-      gl = canvas.getContext("webgl2", { antialias: true }) || canvas.getContext("webgl", { antialias: true });
-      if (!gl) { fail("WebGL is not available in this browser."); throw new Error("No WebGL"); }
-    }
+    // ---- the two panels: closed when the page opens (?ui=1 opens both) ----
+    if (query.get("ui") === "1") body.classList.remove("no-info", "no-dock");
+    $("ui-info-open").addEventListener("click", () => body.classList.toggle("no-info"));
+    $("ui-info-close").addEventListener("click", () => body.classList.add("no-info"));
+    $("ui-dock-open").addEventListener("click", () => body.classList.remove("no-dock"));
+    $("ui-dock-close").addEventListener("click", () => body.classList.add("no-dock"));
+    // the open controls' height, so that the cube keeps the part of the screen above them
+    const dockH = () => { const d = $("hud-dock"); body.style.setProperty("--dock-h", (body.classList.contains("no-dock") ? 0 : Math.round(window.innerHeight - d.getBoundingClientRect().top)) + "px"); };
+    new ResizeObserver(dockH).observe($("hud-dock"));
+    new MutationObserver(dockH).observe(body, { attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("resize", dockH);
 
+    const gl = canvas.getContext("webgl2", { antialias: true });
+    if (!gl) { fail("This page needs WebGL2, and this browser gives it none."); throw new Error("no WebGL2"); }
     const DPR = Math.min(2, window.devicePixelRatio || 1);
-    let drawer, fluid3d;
-    if (gpu) {
-      const [{ createDrawerWebGPU }, { createFluid3DWebGPU }] = await Promise.all([
-        import("../holon-draw/draw-webgpu.js"),
-        import("../holon-draw/fluid3d-webgpu.js"),
-      ]);
-      drawer = await createDrawerWebGPU(gpu.device, { format: gpu.format, sampleCount: 4 });
-      fluid3d = await createFluid3DWebGPU(gpu.device, { context: gpu.context, format: gpu.format });
-    } else {
-      drawer = createDrawer(gl, {});
-      const isWebGL2 = (typeof WebGL2RenderingContext !== "undefined") && (gl instanceof WebGL2RenderingContext);
-      fluid3d = isWebGL2 ? createFluid3D(gl) : null;
-    }
-    if (fluid3d) window.__holonFluid3D = fluid3d;
-    // One draw of holon-draw batches into the canvas: WebGL clears before it is called; WebGPU
-    // clears in the drawer's own pass.
-    const CLEAR = [0.045, 0.075, 0.105, 1];
-    const drawBatches = (opts) => gpu
-      ? drawer.draw(batches, vp, { ...opts, target: gpu.context.getCurrentTexture(), clear: CLEAR })
-      : drawer.draw(batches, vp, opts);
+    let drawer;
+    try { drawer = createCubeDrawer(gl); } catch (e) { fail("The cube's picture did not start: " + e.message); throw e; }
 
-    // Load our shared SIMD128 holon_render.wasm (zero duplicate binaries!)
-    const wasmResp = await fetch("../workbench/holon_render.wasm");
-    if (!wasmResp.ok) { fail("Failed to fetch holon_render.wasm (" + wasmResp.status + ")"); throw new Error("fetch"); }
-    const { instance } = await WebAssembly.instantiate(await wasmResp.arrayBuffer(), {});
-    const w = instance.exports;
+    // ---- the sheet of water's phases, then the engine ----
+    const cells = [9, 15, 27].includes(Number(query.get("cells"))) ? Number(query.get("cells")) : 15;
+    const inlineEngine = $("walk-engine-src"), inlineSheet = $("walk-sheet-b64");
+    let sheet;
+    try {
+      if (inlineSheet) { const s = atob(inlineSheet.textContent.trim()), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); sheet = b.buffer; }
+      else { const r = await fetch(new URL("./sheet5.bin", import.meta.url)); if (!r.ok) throw new Error("answer " + r.status); sheet = await r.arrayBuffer(); }
+    } catch (e) { fail("The table of water's phases did not load (" + e.message + ")."); throw e; }
+    let engineError = null;
+    const walk = startEngine({
+      sheet, n: cells, source: inlineEngine ? inlineEngine.textContent : undefined,
+      onFrame: (a, b) => { drawer.upload(a, b); $("loading").style.display = "none"; },
+      onError: (m) => { engineError = m; console.error(m); },
+    });
+    window.__walk = walk;
+    $("sel-grid").value = String(cells);
 
-    // Initialize 1 km × 1 km × 1 km cube immediately on load!
-    w.holon_km_enable(300.0);
-    w.holon_km_slosh(2.2, 1.3);
+    const ATM = 101325;
+    // The cube's own numbers come with each of the engine's pictures. Before the first picture: the start state.
+    const START = { time: 0, n: cells, p: ATM, pSet: ATM, tMean: 300, tMin: 300, tMax: 300, mass: 0, left: 1, ice: 0, vapour: 0, rhoIce: 0, iceKind: 0, steamVol: 0, liquid: 1,
+      tBoil: 373.13, tMelt: 273.15, rate: 0, asked: 0, gap: 0, most: 0, off: 0, guards: 0, guardHeat: 0, supercrit: false, dx: 0, dz: 0, failed: false, bubbles: 0, lidRate: 0, faces: null, heatRate: 0 };
+    const cubeNow = () => walk.num || START;
 
-    const state = {
-      yaw: 0.72,
-      pitch: 0.44,
-      zoom: 0.18, // 0..0.64 = 1 km³ cube, 0.65..1.0 = live mW H₂O molecules
-      paused: false,
-      tempK: 300.0,
-      pressAtm: 1.0,
-      speed: 1.0,
-      gravG: 1.0,
-      tiltX: 0.0,
-      tiltY: 0.0,
-      molN: 1000,
-      inMolecules: false,
-      lastMs: performance.now(),
-      fpsSmooth: 60,
-      dropIceRms: 0.0,
-      dropCloudRms: 0.0,
-      dropSectorLabel: "ice",
-    };
+    const state = { yaw: 0.72, pitch: 0.44, zoom: 0.25, paused: false, tempK: 300, pressAtm: 1, speed: 1, gravG: 1, tiltX: 0, tiltY: 0, faces: "all", shake: false,
+      seedWhenCold: false, lastMs: performance.now(), fps: 60 };
 
-    // Zero-copy holon-draw batches: Rust packs real `holon_draw::Instance` records with
-    // stable holon tags directly in WASM linear memory (0 per-atom JS calls/frame!).
-    const STRIDE = 52;
-    const batches = [];
-    function collectWasmBatches(nb) {
-      batches.length = 0;
-      const mem = w.memory.buffer;
-      for (let i = 0; i < nb; i++) {
-        const count = w.holon_draw_batch_len(i);
-        if (count <= 0) continue;
-        batches.push({
-          kind: w.holon_draw_batch_kind(i),
-          offset: [0, 0, 0],
-          count,
-          screen: false,
-          bytes: new Uint8Array(mem, w.holon_draw_batch_ptr(i), count * STRIDE),
-        });
-      }
-    }
-
-    // ---- Camera VP + exact 4x4 inverse for 3D volumetric raymarching ----
-    const vp = new Float32Array(16);
-    const invVP = new Float32Array(16);
-    const camPos = [0, 0, 10];
+    // ---- the camera: view-projection and its inverse for the raymarcher ----
+    const vp = new Float32Array(16), invVP = new Float32Array(16), camPos = [0, 0, 10];
     function invertMat4(m, out) {
       const a00=m[0],a01=m[1],a02=m[2],a03=m[3],a10=m[4],a11=m[5],a12=m[6],a13=m[7];
       const a20=m[8],a21=m[9],a22=m[10],a23=m[11],a30=m[12],a31=m[13],a32=m[14],a33=m[15];
@@ -283,491 +303,259 @@
       out[14]=(a31*b01-a30*b03-a32*b00)*det; out[15]=(a20*b03-a21*b01+a22*b00)*det;
       return true;
     }
-    function buildVP(yaw, pitch, dist, cx, cy, cz, aspect, tiltXRad, tiltYRad) {
+    // the camera looks at (cx, cy, cz) from dist away; the cube is turned about its own middle (cx, cy, pz) by the two tilts
+    function buildVP(yaw, pitch, dist, cx, cy, cz, aspect, tiltXRad, tiltYRad, pz) {
       const cp = Math.cos(pitch), sp = Math.sin(pitch);
-      const ex = cx + dist * cp * Math.cos(yaw);
-      const ey = cy + dist * cp * Math.sin(yaw);
-      const ez = cz + dist * sp;
+      const ex = cx + dist * cp * Math.cos(yaw), ey = cy + dist * cp * Math.sin(yaw), ez = cz + dist * sp;
       camPos[0] = ex; camPos[1] = ey; camPos[2] = ez;
-
-      // View basis (right-handed, Z up)
       let fx = cx - ex, fy = cy - ey, fz = cz - ez;
-      const fl = Math.hypot(fx, fy, fz) || 1;
-      fx /= fl; fy /= fl; fz /= fl;
-      let rx = fy * 1 - fz * 0, ry = fz * 0 - fx * 1, rz = fx * 0 - fy * 0;
-      // cross(f, [0,0,1]) = (fy, -fx, 0)
-      rx = fy; ry = -fx; rz = 0;
-      const rl = Math.hypot(rx, ry, rz) || 1;
-      rx /= rl; ry /= rl;
-      // u = cross(r, f)
-      const ux = ry * fz - rz * fy;
-      const uy = rz * fx - rx * fz;
-      const uz = rx * fy - ry * fx;
-
-      // Perspective (fov = 42 deg)
-      const fov = 42 * Math.PI / 180;
-      const f = 1 / Math.tan(fov * 0.5);
-      const near = 0.2, far = 200;
-      const nf = 1 / (near - far);
-
-      // View matrix M_v
+      const fl = Math.hypot(fx, fy, fz) || 1; fx /= fl; fy /= fl; fz /= fl;
+      let rx = fy, ry = -fx; const rl = Math.hypot(rx, ry) || 1; rx /= rl; ry /= rl; const rz = 0;   // right = forward x up(z)
+      const ux = ry * fz - rz * fy, uy = rz * fx - rx * fz, uz = rx * fy - ry * fx;
+      const f = 1 / Math.tan(21 * Math.PI / 180), near = 0.2, far = 200, nf = 1 / (near - far);   // 42 degrees top to bottom
       const v0 = rx, v4 = ry, v8 = rz, v12 = -(rx * ex + ry * ey + rz * ez);
       const v1 = ux, v5 = uy, v9 = uz, v13 = -(ux * ex + uy * ey + uz * ez);
       const v2 = -fx, v6 = -fy, v10 = -fz, v14 = (fx * ex + fy * ey + fz * ez);
-
-      // Optional cube tilt model matrix around (cx, cy, cz)
-      const ctx = Math.cos(tiltXRad), stx = Math.sin(tiltXRad);
-      const cty = Math.cos(tiltYRad), sty = Math.sin(tiltYRad);
-      // R = Ry(tiltX) * Rx(tiltY)
-      const r00 = ctx, r01 = stx * sty, r02 = stx * cty;
-      const r10 = 0,   r11 = cty,       r12 = -sty;
-      const r20 = -stx, r21 = ctx * sty, r22 = ctx * cty;
-      // Translate to center, rotate, translate back: p' = R*(p - c) + c
-      const tx = cx - (r00 * cx + r01 * cy + r02 * cz);
-      const ty = cy - (r10 * cx + r11 * cy + r12 * cz);
-      const tz = cz - (r20 * cx + r21 * cy + r22 * cz);
-
-      // MV = V * M
-      const mv0  = v0 * r00 + v4 * r10 + v8  * r20;
-      const mv1  = v1 * r00 + v5 * r10 + v9  * r20;
-      const mv2  = v2 * r00 + v6 * r10 + v10 * r20;
-      const mv4  = v0 * r01 + v4 * r11 + v8  * r21;
-      const mv5  = v1 * r01 + v5 * r11 + v9  * r21;
-      const mv6  = v2 * r01 + v6 * r11 + v10 * r21;
-      const mv8  = v0 * r02 + v4 * r12 + v8  * r22;
-      const mv9  = v1 * r02 + v5 * r12 + v9  * r22;
-      const mv10 = v2 * r02 + v6 * r12 + v10 * r22;
-      const mv12 = v0 * tx  + v4 * ty  + v8  * tz  + v12;
-      const mv13 = v1 * tx  + v5 * ty  + v9  * tz  + v13;
-      const mv14 = v2 * tx  + v6 * ty  + v10 * tz  + v14;
-
+      const ctx = Math.cos(tiltXRad), stx = Math.sin(tiltXRad), cty = Math.cos(tiltYRad), sty = Math.sin(tiltYRad);
+      const r00 = ctx, r01 = stx * sty, r02 = stx * cty, r10 = 0, r11 = cty, r12 = -sty, r20 = -stx, r21 = ctx * sty, r22 = ctx * cty;
+      const tx = cx - (r00 * cx + r01 * cy + r02 * pz), ty = cy - (r10 * cx + r11 * cy + r12 * pz), tz = pz - (r20 * cx + r21 * cy + r22 * pz);
+      const mv0 = v0 * r00 + v4 * r10 + v8 * r20, mv1 = v1 * r00 + v5 * r10 + v9 * r20, mv2 = v2 * r00 + v6 * r10 + v10 * r20;
+      const mv4 = v0 * r01 + v4 * r11 + v8 * r21, mv5 = v1 * r01 + v5 * r11 + v9 * r21, mv6 = v2 * r01 + v6 * r11 + v10 * r21;
+      const mv8 = v0 * r02 + v4 * r12 + v8 * r22, mv9 = v1 * r02 + v5 * r12 + v9 * r22, mv10 = v2 * r02 + v6 * r12 + v10 * r22;
+      const mv12 = v0 * tx + v4 * ty + v8 * tz + v12, mv13 = v1 * tx + v5 * ty + v9 * tz + v13, mv14 = v2 * tx + v6 * ty + v10 * tz + v14;
       const p0 = f / aspect, p5 = f, p10 = (far + near) * nf, p14 = 2 * far * near * nf;
       vp[0] = p0 * mv0;  vp[1] = p5 * mv1;  vp[2] = p10 * mv2;  vp[3] = -mv2;
       vp[4] = p0 * mv4;  vp[5] = p5 * mv5;  vp[6] = p10 * mv6;  vp[7] = -mv6;
       vp[8] = p0 * mv8;  vp[9] = p5 * mv9;  vp[10] = p10 * mv10; vp[11] = -mv10;
       vp[12] = p0 * mv12; vp[13] = p5 * mv13; vp[14] = p10 * mv14 + p14; vp[15] = -mv14;
     }
+    // how far the camera stands from the cube's middle, in the picture's units (the cube is 10 wide). On a tall
+    // screen it stands farther back, so the cube's width fits.
+    const camDist = (W, H) => 30 * Math.pow(0.30, state.zoom) * Math.max(1, 1.1 * H / W);
 
-    function syncPhysicsControls() {
-      w.holon_km_set_temp(state.tempK);
-      w.holon_km_set_pressure(state.pressAtm);
-      w.holon_km_set_speed(state.speed);
-      w.holon_km_set_gravity(state.gravG);
-      w.holon_km_set_tilt(state.tiltX * Math.PI / 180, state.tiltY * Math.PI / 180);
-      if (w.holon_mw_active() === 1) {
-        w.holon_mw_set_temp(state.tempK);
-        const tBoil = w.holon_km_t_boil();
-        w.holon_mw_set_box_scale(state.tempK > tBoil ? 1.85 : Math.max(0.92, Math.min(1.3, Math.pow(1 / state.pressAtm, 0.06))));
-      }
-    }
-
+    // ---- the pointer: one finger or the mouse turns the view (or shakes the cube); two fingers or the wheel zoom ----
+    const KM_PER_UNIT = 0.15786;   // the cube's 1.5786 km across is 10 units of the picture
     function setZoom(z) {
       state.zoom = Math.max(0, Math.min(1, z));
       $("sl-zoom").value = state.zoom.toFixed(3);
-      const wantMol = state.zoom >= 0.65;
-      if (wantMol && !state.inMolecules) {
-        state.inMolecules = true;
-        w.holon_km_zoom_to_mw(state.molN);
-        syncPhysicsControls();
-      } else if (!wantMol && state.inMolecules) {
-        state.inMolecules = false;
-        w.holon_mw_disable();
-      }
-      $("v-zoom").textContent = state.inMolecules ? "3 Å–4 nm" : `${Math.round(1000 * Math.pow(0.05, state.zoom / 0.65))} m`;
+      const W = canvas.clientWidth || 1, H = canvas.clientHeight || 1;
+      $("v-zoom").textContent = `${(2 * Math.tan(21 * Math.PI / 180) * camDist(W, H) * KM_PER_UNIT).toFixed(1)} km tall`;
     }
-
-    // ---- Pointer: Orbit OR Shake/Slosh Cube (Shift+drag, right-drag, or Shake mode!) ----
-    let drag = null;
-    state.shakeMode = false;
+    const fingers = new Map(); let pinch = 0;
     canvas.addEventListener("contextmenu", (e) => e.preventDefault());
     canvas.addEventListener("pointerdown", (e) => {
       canvas.setPointerCapture(e.pointerId);
-      const shaking = state.shakeMode || e.shiftKey || e.button === 2;
-      drag = { x: e.clientX, y: e.clientY, shaking };
+      fingers.set(e.pointerId, { x: e.clientX, y: e.clientY, shaking: state.shake || e.shiftKey || e.button === 2 });
+      pinch = 0;
     });
     canvas.addEventListener("pointermove", (e) => {
-      if (!drag) return;
-      const dx = e.clientX - drag.x;
-      const dy = e.clientY - drag.y;
-      if (drag.shaking && !state.inMolecules) {
-        // Physically shake/accelerate the 1 km³ cube in full 3D!
+      const f = fingers.get(e.pointerId); if (!f) return;
+      const dx = e.clientX - f.x, dy = e.clientY - f.y; f.x = e.clientX; f.y = e.clientY;
+      if (fingers.size >= 2) {
+        const [a, b] = [...fingers.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (pinch > 0 && d > 0) setZoom(state.zoom + Math.log(d / pinch) * 0.45);
+        pinch = d; return;
+      }
+      if (f.shaking) {
         const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
-        const ax = (dx * -sy + dy * -cy) * 0.14;
-        const az = (dx * cy + dy * -sy) * 0.14;
-        w.holon_km_slosh(ax, az);
-        if (fluid3d) fluid3d.addSlosh(ax * 6.0, az * 6.0, -dy * 0.25);
+        walk.shove((dx * -sy + dy * -cy) * 0.84, (dx * cy + dy * -sy) * 0.84, -dy * 0.25);
       } else {
         state.yaw -= dx * 0.006;
         state.pitch = Math.max(-1.35, Math.min(1.45, state.pitch + dy * 0.006));
       }
-      drag.x = e.clientX; drag.y = e.clientY;
     });
-    const endDrag = () => { drag = null; };
-    canvas.addEventListener("pointerup", endDrag);
-    canvas.addEventListener("pointercancel", endDrag);
-    canvas.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      setZoom(state.zoom - e.deltaY * 0.0005);
-    }, { passive: false });
+    const lift = (e) => { fingers.delete(e.pointerId); pinch = 0; };
+    canvas.addEventListener("pointerup", lift);
+    canvas.addEventListener("pointercancel", lift);
+    canvas.addEventListener("wheel", (e) => { e.preventDefault(); setZoom(state.zoom - e.deltaY * 0.0008); }, { passive: false });
 
-    // ---- HUD bindings ----
-    const setTemp = (t) => {
-      state.tempK = t;
-      $("sl-temp").value = t;
-      $("v-temp").textContent = `${Math.round(t)} K`;
-      syncPhysicsControls();
+    // ---- a held face's colour: blue when it is cold, pale when it is mild, orange to red when it is hot ----
+    function plateColour(T) {
+      const mix = (a, b, t) => { t = Math.max(0, Math.min(1, t)); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; };
+      const deep = [0.14, 0.40, 1.00], frost = [0.60, 0.86, 1.00], mild = [0.62, 0.93, 0.86], warm = [1.00, 0.80, 0.40], hot = [1.00, 0.40, 0.12], red = [1.00, 0.15, 0.08];
+      if (T <= 273.15) return mix(deep, frost, (T - 205) / 68.15);
+      if (T <= 320) return mix(frost, mild, (T - 273.15) / 46.85);
+      if (T <= 373.15) return mix(mild, warm, (T - 320) / 53.15);
+      if (T <= 500) return mix(warm, hot, (T - 373.15) / 126.85);
+      return mix(hot, red, (T - 500) / 190);
+    }
+    const css = (c) => `rgb(${c.map((x) => Math.round(255 * Math.pow(x, 1 / 2.2))).join(",")})`;
+    const HELD = { all: [1, 1, 1, 1, 1, 1], top: [0, 0, 0, 0, 0, 1], floor: [0, 0, 0, 0, 1, 0], wall: [1, 0, 0, 0, 0, 0], none: [0, 0, 0, 0, 0, 0] };
+    // the engine's sides in the order the table shows them: the top, the floor, then the four walls
+    const FACE_ROWS = [[5, "Top"], [4, "Floor"], [0, "West wall"], [1, "East wall"], [2, "South wall"], [3, "North wall"]];
+    const plates = new Float32Array(24);
+
+    // ---- the controls ----
+    const celsius = (t) => `${Math.round(t - 273.15)} °C`;
+    const atmText = (a) => a < 0.1 ? a.toFixed(4) : a < 10 ? a.toFixed(2) : a >= 1000 ? `${(a / 1000).toFixed(1)}k` : a.toFixed(0);
+    const FACES_SAY = {
+      all: (t) => `All six faces are held at ${t}. Heat passes through every one of them.`,
+      top: (t) => `The top face is held at ${t}. It acts on the water's surface. The other five faces let no heat through.`,
+      floor: (t) => `The floor is held at ${t}. The other five faces let no heat through.`,
+      wall: (t) => `The west wall is held at ${t}. The other five faces let no heat through.`,
+      none: () => `No face lets heat through. The water keeps the heat it has.`,
     };
-    $("sl-temp").addEventListener("input", (e) => setTemp(Number(e.target.value)));
+    function showHeat() {
+      const t = state.tempK, col = css(plateColour(t)), label = `${t % 1 ? t.toFixed(2) : t} K · ${celsius(t)}`;
+      $("sl-temp").value = t; $("v-temp").textContent = label;
+      body.style.setProperty("--plate", state.faces === "none" ? "#8fb0c7" : col);
+      $("l-temp").textContent = state.faces === "all" ? "Faces at" : state.faces === "top" ? "Top at" : state.faces === "floor" ? "Floor at" : state.faces === "wall" ? "Wall at" : "Faces at";
+      $("sl-temp").disabled = state.faces === "none";
+      $("faces-say").textContent = FACES_SAY[state.faces](label.replace(" · ", " (") + ")");
+      for (const b of $("faces-seg").children) b.classList.toggle("on", b.dataset.faces === state.faces);
+    }
+    const setTemp = (t) => { state.tempK = Math.max(210, Math.min(690, t)); showHeat(); };   // inside the engine's guards at 208 K and 780 K
+    const setFaces = (f) => { state.faces = f; showHeat(); };
     const setPress = (p) => {
-      state.pressAtm = Math.max(0.0005, Math.min(100000, p));
+      state.pressAtm = Math.max(0.001, Math.min(60000, p));   // the sheet's reach: a thousandth of an atmosphere to 60,000
       $("sl-press").value = Math.log10(state.pressAtm);
-      $("v-press").textContent = state.pressAtm < 0.1 ? `${state.pressAtm.toFixed(4)} atm`
-        : state.pressAtm < 10 ? `${state.pressAtm.toFixed(2)} atm`
-        : state.pressAtm >= 1000 ? `${(state.pressAtm / 1000).toFixed(1)}k atm`
-        : `${state.pressAtm.toFixed(0)} atm`;
-      syncPhysicsControls();
+      $("v-press").textContent = `${atmText(state.pressAtm)} atm`;
     };
-    $("sl-press").addEventListener("input", (e) => setPress(Math.pow(10, Number(e.target.value))));
-    $("sl-speed").addEventListener("input", (e) => {
-      state.speed = Number(e.target.value);
-      $("v-speed").textContent = `${state.speed.toFixed(2)}×`;
-      syncPhysicsControls();
-    });
-    $("sl-tx").addEventListener("input", (e) => {
-      state.tiltX = Number(e.target.value);
-      $("v-tx").textContent = `${state.tiltX}°`;
-      syncPhysicsControls();
-    });
-    $("sl-ty").addEventListener("input", (e) => {
-      state.tiltY = Number(e.target.value);
-      $("v-ty").textContent = `${state.tiltY}°`;
-      syncPhysicsControls();
-    });
-    $("sl-zoom").addEventListener("input", (e) => setZoom(Number(e.target.value)));
-    const SUB_META = [
-      { sym: "H₂O", nuc: "¹⁶O", tMin: 160, tMax: 690, tDef: 300 },
-      { sym: "Si",  nuc: "²⁸Si", tMin: 1200, tMax: 3200, tDef: 1750 },
-      { sym: "Ar",  nuc: "⁴⁰Ar", tMin: 40, tMax: 220, tDef: 90 },
-      { sym: "CO₂", nuc: "¹²C", tMin: 140, tMax: 360, tDef: 225 },
-      { sym: "Fe",  nuc: "⁵⁶Fe", tMin: 1200, tMax: 3400, tDef: 1900 },
-      { sym: "Au",  nuc: "¹⁹⁷Au", tMin: 900, tMax: 3000, tDef: 1450 },
-    ];
-    state.subId = 0;
-    const selectSubstance = (id) => {
-      if (state.subId === id) return;
-      state.subId = id;
-      $("sel-sub").value = String(id);
-      const m = SUB_META[id] || SUB_META[0];
-      $("sl-temp").min = m.tMin;
-      $("sl-temp").max = m.tMax;
-      w.holon_km_set_substance(id);
-      setTemp(m.tDef);
-      if (fluid3d) fluid3d.reset(m.tDef);
-    };
-    $("sel-sub").addEventListener("change", (e) => selectSubstance(parseInt(e.target.value, 10) || 0));
-    $("sel-n").addEventListener("change", (e) => {
-      state.molN = parseInt(e.target.value, 10) || 1000;
-      if (state.inMolecules) { w.holon_km_zoom_to_mw(state.molN); syncPhysicsControls(); }
-    });
-    const setGrav = (g) => {
-      state.gravG = g;
-      $("sl-grav").value = g;
-      $("v-grav").textContent = `${g.toFixed(2)} G`;
-      $("b-zerog").classList.toggle("active", g < 0.05);
-      syncPhysicsControls();
-    };
+    const setGrav = (g) => { state.gravG = g; $("sl-grav").value = g; $("v-grav").textContent = `${g.toFixed(2)} G`; };
+    const setTilt = (x, y) => { state.tiltX = x; state.tiltY = y; $("sl-tx").value = x; $("v-tx").textContent = `${x}°`; $("sl-ty").value = y; $("v-ty").textContent = `${y}°`; };
+    const setSpeed = (s) => { state.speed = s; $("sl-speed").value = s; $("v-speed").textContent = `${s.toFixed(2)}×`; };
+    const clearScene = () => { for (const b of $("scenes").children) b.classList.remove("on"); };
+    $("sl-temp").addEventListener("input", (e) => { setTemp(Number(e.target.value)); clearScene(); });
+    $("sl-press").addEventListener("input", (e) => { setPress(Math.pow(10, Number(e.target.value))); clearScene(); });
     $("sl-grav").addEventListener("input", (e) => setGrav(Number(e.target.value)));
-    $("b-freeze").addEventListener("click", () => {
-      const m = SUB_META[state.subId] || SUB_META[0];
-      const tMelt = w.holon_km_t_melt();
-      setTemp(Math.max(m.tMin, Math.round(tMelt * 0.78)));
-    });
-    $("b-seed").addEventListener("click", () => {
-      const m = SUB_META[state.subId] || SUB_META[0];
-      const gn = w.holon_km_grid_n();
-      const rx = 0.2 + 0.6 * Math.random(), rz = 0.2 + 0.6 * Math.random();
-      const tMelt = w.holon_km_t_melt();
-      if (state.tempK >= tMelt) setTemp(Math.max(m.tMin, Math.round(tMelt * 0.85)));
-      w.holon_km_seed_ice(Math.floor(rx * gn), Math.floor(rz * gn));
-      if (fluid3d) fluid3d.seedIce(rx, rz, w.holon_km_rho_rel() > 1.01);
-    });
-    $("b-thaw").addEventListener("click", () => {
-      const m = SUB_META[state.subId] || SUB_META[0];
-      const tMelt = w.holon_km_t_melt();
-      setTemp(Math.min(m.tMax, Math.round(tMelt * 1.08)));
-    });
-    $("b-liquid").addEventListener("click", () => {
-      const m = SUB_META[state.subId] || SUB_META[0];
-      setPress(1.0);
-      setTemp(m.tDef);
-    });
-    $("b-boil").addEventListener("click", () => {
-      const m = SUB_META[state.subId] || SUB_META[0];
-      setPress(1.0);
-      const tBoil = w.holon_km_t_boil();
-      setTemp(Math.min(m.tMax, Math.round(Math.max(tBoil + 65, tBoil * 1.25))));
-    });
-    $("b-triple").addEventListener("click", () => {
-      selectSubstance(0);
-      setPress(0.006); setTemp(273.16);
-      w.holon_km_seed_ice(128, 128);
-      if (fluid3d) fluid3d.seedIce(0.5, 0.5, false);
-    });
-    $("b-ice6").addEventListener("click", () => {
-      selectSubstance(0);
-      setPress(12000); setTemp(305);
-      w.holon_km_seed_ice(128, 128);
-      if (fluid3d) fluid3d.seedIce(0.5, 0.5, true);
-    });
-    $("b-ice7").addEventListener("click", () => {
-      selectSubstance(0);
-      setPress(50000); setTemp(440);
-      w.holon_km_seed_ice(128, 128);
-      if (fluid3d) fluid3d.seedIce(0.5, 0.5, true);
-    });
-    $("b-sc").addEventListener("click", () => {
-      selectSubstance(0);
-      setPress(260); setTemp(665);
-    });
+    $("sl-tx").addEventListener("input", (e) => setTilt(Number(e.target.value), state.tiltY));
+    $("sl-ty").addEventListener("input", (e) => setTilt(state.tiltX, Number(e.target.value)));
+    $("sl-speed").addEventListener("input", (e) => setSpeed(Number(e.target.value)));
+    $("sl-zoom").addEventListener("input", (e) => setZoom(Number(e.target.value)));
+    $("faces-seg").addEventListener("click", (e) => { const f = e.target.dataset.faces; if (f) { setFaces(f); clearScene(); } });
+
+    // A scene sets which faces are held, their temperature and the air's pressure. The cube walks there from the
+    // state it is in. A scene with no pressure leaves the pressure as it is.
+    const SCENES = {
+      water:  { faces: "all",   T: 300,    p: 1,     say: "Every face is held at 300 K (27 °C) and the air presses with 1 atm. Ice melts and boiling stops." },
+      freeze: { faces: "top",   T: 213,              say: "The top face is held at 213 K (−60 °C), like a very cold sky. Ice forms on the surface and grows down. Ice is lighter than water, so it floats." },
+      boil:   { faces: "floor", T: 640,    p: 1,     say: "The floor is a hot plate at 640 K (367 °C). The deep water is under about 100 atm, where it boils only above about 585 K. Steam forms at the floor and rises." },
+      triple: { faces: "all",   T: 273.16, p: 0.006, say: "Every face is held at 273.16 K (0.01 °C) and the air is thinned to 0.006 atm. At this one point ice, water and steam stay side by side. A patch of the surface is chilled to start the ice.", seed: true },
+      ice6:   { faces: "all",   T: 305,    p: 12000, say: "The air presses with 12,000 atm and every face is held at 305 K (32 °C). The water turns to ice VI, a warm ice that is heavier than water and sinks." },
+      ice7:   { faces: "all",   T: 440,    p: 50000, say: "The air presses with 50,000 atm and every face is held at 440 K (167 °C). The water turns to ice VII, an ice hotter than boiling water." },
+      sc:     { faces: "all",   T: 665,    p: 260,   say: "Every face is held at 665 K (392 °C) and the air presses with 260 atm. Above 647 K and 218 atm water and steam are one fluid, and the surface fades away." },
+    };
+    function playScene(name) {
+      const s = SCENES[name]; if (!s) return;
+      if (s.p !== undefined) setPress(s.p);
+      state.faces = s.faces; setTemp(s.T); state.seedWhenCold = Boolean(s.seed);
+      for (const b of $("scenes").children) b.classList.toggle("on", b.dataset.scene === name);
+      $("scene-say").textContent = s.say;
+    }
+    $("scenes").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) playScene(b.dataset.scene); });
+    $("b-seed").addEventListener("click", () => walk.seedIce(0.2 + 0.6 * Math.random(), 0.2 + 0.6 * Math.random()));
+    $("b-slosh").addEventListener("click", () => walk.shove(24, 16, 6));
     $("b-mode").addEventListener("click", () => {
-      state.shakeMode = !state.shakeMode;
-      $("b-mode").textContent = state.shakeMode ? "✋ Shake Cube" : "🎥 Orbit";
-      $("b-mode").classList.toggle("active", state.shakeMode);
-    });
-    $("b-slosh").addEventListener("click", () => {
-      if (state.inMolecules) setZoom(0.18);
-      w.holon_km_slosh(9.0, 5.5);
-      if (fluid3d) fluid3d.addSlosh(24.0, 16.0, 6.0);
-    });
-    $("b-zerog").addEventListener("click", () => {
-      setGrav(state.gravG < 0.05 ? 1.0 : 0.0);
-    });
-    // The Rule 18 probe's numbers, into the HUD's state. WebGL measures at once; WebGPU reads its
-    // pixels back asynchronously, so its measurement is a Promise and lands when it is read.
-    const takeDropCosts = ({ ice: cIce, cloud: cCld }) => {
-      state.dropIceRms = cIce.rmsPx;
-      state.dropCloudRms = cCld.rmsPx;
-      state.dropSectorLabel = cIce.rmsPx >= cCld.rmsPx ? "ice" : "cld";
-      return { ice: cIce, cloud: cCld };
-    };
-    const measureDropCosts = (rParams) => {
-      const costs = fluid3d.measureAllDropCosts(invVP, camPos, rParams);
-      return (costs && typeof costs.then === "function")
-        ? costs.then(takeDropCosts, (e) => { console.error(e); return null; })
-        : takeDropCosts(costs);
-    };
-    const runFrameDropTest = () => {
-      if (!fluid3d || state.inMolecules) return null;
-      const rhoRel = w.holon_km_rho_rel();
-      const tBoil = w.holon_km_t_boil();
-      const livePNow = w.holon_km_live_pressure_atm();
-      const isSupercrit = w.holon_km_dense_fluid() === 1; // the Rust world decides (T and p above water's critical point)
-      const rParams = { rhoIce: rhoRel, boilT: tBoil, supercrit: isSupercrit, subId: state.subId };
-      return measureDropCosts(rParams);
-    };
-    window.__runFrameDropTest = runFrameDropTest;
-    window.__holonWasm = w;
-    $("b-droptest").addEventListener("click", () => {
-      runFrameDropTest();
+      state.shake = !state.shake;
+      $("b-mode").textContent = state.shake ? "✋ Drag shakes: on" : "✋ Drag shakes: off";
+      $("b-mode").classList.toggle("on", state.shake);
     });
     $("b-pause").addEventListener("click", () => {
       state.paused = !state.paused;
-      $("b-pause").textContent = state.paused ? "▶" : "⏸";
-      $("b-pause").classList.toggle("active", state.paused);
+      $("b-pause").textContent = state.paused ? "▶ Go on" : "⏸ Pause";
+      $("b-pause").classList.toggle("on", state.paused);
     });
-    $("b-reset").addEventListener("click", () => {
-      state.tiltX = 0; state.tiltY = 0; state.pressAtm = 1.0; state.speed = 1.0;
-      $("sl-tx").value = 0; $("v-tx").textContent = "0°";
-      $("sl-ty").value = 0; $("v-ty").textContent = "0°";
-      setGrav(1.0);
-      $("sl-press").value = 0; $("v-press").textContent = "1.0 atm";
-      $("sl-speed").value = 1; $("v-speed").textContent = "1.0×";
-      const m = SUB_META[state.subId] || SUB_META[0];
-      setTemp(m.tDef);
-      w.holon_km_enable(m.tDef);
-      w.holon_km_set_substance(state.subId);
-      w.holon_km_slosh(2.2, 1.3);
-      if (fluid3d) fluid3d.reset(m.tDef);
-      if (state.inMolecules) w.holon_km_zoom_to_mw(state.molN);
+    function startAgain(n) {
+      setTilt(0, 0); setGrav(1); setPress(1); setSpeed(1); state.faces = "all"; setTemp(300); state.seedWhenCold = false;
+      clearScene(); $("scene-say").textContent = "A fresh pool at 300 K (27 °C) under 1 atm. Pick a scene, or set the heat and the pressure yourself.";
+      engineError = null;
+      if (n) walk.setGrid(n, 300); else walk.reset(300);
+      walk.shove(8, 5, 0);
+    }
+    $("b-reset").addEventListener("click", () => startAgain(0));
+    $("sel-grid").addEventListener("change", (e) => startAgain(parseInt(e.target.value, 10) || 15));
+    window.addEventListener("keydown", (e) => {
+      if (e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+      if (e.key === " ") { e.preventDefault(); $("b-pause").click(); }
     });
 
-    // Display gain only: Rust gas density (fraction of liquid density, 0.5 = the whole 500 Mt as gas)
-    // to the GPU vapour units the haze shader reads (3.0 = opaque).
-    const STEAM_VIS_GAIN = 6.0;
-    const PHASE_NAMES = ["UNRESOLVED", "VAPOR / GAS", "LIQUID", "SUPERCOOLED", "ICE CRYSTAL"];
-    const viewport = [0, 0, 0, 0];
-    const drawOpts = {
-      viewport,
-      shadow: { center: [0, 0, 5.0], radius: 9.5, size: 1024, strength: 0.42 },
-    };
+    // ---- the readout ----
+    const ICE_NAMES = { 2: "ICE Ih", 3: "ICE V", 4: "ICE VI", 5: "ICE VII", 6: "ICE II", 7: "ICE III" };
+    const rows = FACE_ROWS.map(([s, name]) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td><span class="sw"></span>${name}</td><td></td><td></td><td></td>`;
+      $("faces-rows").appendChild(tr);
+      return { s, tr, sw: tr.querySelector(".sw"), set: tr.children[1], water: tr.children[2], heat: tr.children[3] };
+    });
+    const sup = (n) => String(n).replace(/[-0-9]/g, (d) => "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"["-0123456789".indexOf(d)]);
+    const joules = (q) => { const a = Math.abs(q); if (a < 1) return "none"; const e = Math.floor(Math.log10(a)); return `${(a / Math.pow(10, e)).toFixed(2)}×10${sup(e)} J ${q > 0 ? "in" : "out"}`; };
+    function readout(c) {
+      const livePNow = c.p / ATM, icePct = c.ice * 100, steamPct = c.vapour * 100, steamVolPct = c.steamVol * 100, liquidPct = c.liquid * 100;
+      const sinks = c.rhoIce > 1010, iceName = ICE_NAMES[c.iceKind] || "ICE", noG = state.gravG < 0.05;
+      // what the cube holds enough of to see: ice (a fifth of a percent of the mass is a floe), steam above the water, bubbles in it
+      const hasIce = icePct > 0.2, hasSteam = steamVolPct > 0.5, hasLiquid = liquidPct > 1, boiling = c.bubbles > 0.002 || c.lidRate > 1e-5;
+      const stopped = c.failed || engineError;
+      const text = stopped ? "ENGINE STOPPED · START AGAIN"
+        : c.mass <= 0 ? "STARTING"
+        : c.supercrit ? "SUPERCRITICAL FLUID"
+        : c.left < 0.005 ? "THE WATER HAS LEFT AS STEAM"
+        : icePct > 99.5 ? `${iceName}, SOLID`
+        : (hasIce && hasLiquid && hasSteam) ? (livePNow <= 0.02 ? "ICE, WATER AND STEAM · TRIPLE POINT" : "ICE, WATER AND STEAM")
+        : (hasIce && hasSteam) ? `${iceName} AND STEAM`
+        : hasIce ? (sinks ? `${iceName} AND WATER · ICE SINKS` : `${iceName} AND WATER · ICE FLOATS`)
+        : hasSteam ? (hasLiquid ? (boiling ? "BOILING · WATER AND STEAM" : "WATER UNDER STEAM") : "STEAM")
+        : noG ? "WATER, NO GRAVITY"
+        : "WATER";
+      const tone = stopped ? "#ffb0b0" : c.supercrit ? "#d5b4ff" : (sinks && hasIce) ? "#ffd580" : (hasSteam && boiling) ? "#ffb296" : hasIce ? "#e2f7ff" : "#8ee0ff";
+      $("phase-badge").textContent = text; $("ui-info-open").style.setProperty("--tone", tone);
+      $("ui-info-open").title = engineError || "What the cube is doing now. Tap for the numbers.";
+      if (c.mass <= 0) return;
+      $("s-scale").textContent = `${(c.n * c.dx / 1000).toFixed(2)} × ${(c.n * c.dx / 1000).toFixed(2)} × ${(c.n * c.dz / 1000).toFixed(2)} km · ${Math.round(c.mass / 1e9).toLocaleString("en-US")} Mt of water`;
+      $("s-temp").textContent = `${c.tMean.toFixed(1)} K (${celsius(c.tMean)}) on average · ${c.tMin.toFixed(0)} K to ${c.tMax.toFixed(0)} K`;
+      $("s-press").textContent = `${atmText(livePNow)} atm` + (Math.abs(Math.log10(livePNow / state.pressAtm)) > 0.01 ? ` → ${atmText(state.pressAtm)}` : "");
+      const lines = [];
+      if (c.tBoil === c.tBoil) lines.push(`boils at ${Math.round(c.tBoil)} K`);
+      if (c.tMelt === c.tMelt) lines.push(`freezes at ${Math.round(c.tMelt)} K`);
+      $("s-tboil").textContent = lines.length ? `· at the surface water ${lines.join(", ")}` : "· above the critical pressure: no boiling";
+      $("s-metric").textContent = `ice ${icePct.toFixed(icePct < 10 ? 1 : 0)}% · steam ${steamPct.toFixed(steamPct < 1 ? 2 : 1)}% of the mass` + (hasIce ? ` · the ice ${Math.round(c.rhoIce).toLocaleString("en-US")} kg/m³` : "");
+      if (c.faces) for (const r of rows) {
+        const f = c.faces[r.s], held = f.kind === 1;
+        r.tr.classList.toggle("held", held);
+        r.sw.style.background = held ? css(plateColour(f.T)) : "";
+        r.set.textContent = held ? `${f.T % 1 ? f.T.toFixed(2) : f.T} K` : "no heat passes";
+        r.water.textContent = f.water === f.water ? `${f.water.toFixed(1)} K` : "no water";
+        r.heat.textContent = joules(f.since);
+      }
+      const gapRel = c.most > 0 ? Math.abs(c.gap) / c.most : 0;
+      $("s-cert").textContent = `${c.n}³ cells of ${c.dx.toFixed(0)} × ${c.dx.toFixed(0)} × ${c.dz.toFixed(0)} m. The books: the energy is off by ${gapRel.toExponential(0)} of what the cube holds, ${(c.left * 100).toFixed(1)}% of the water is kept, ${c.off} cells are off the table.`
+        + (c.guards > 0 ? ` The table ends at 200 K and 800 K, so a cell that passes 208 K or 780 K is held there: ${c.guards.toLocaleString("en-US")} times so far, ${joules(c.guardHeat)}. That heat is counted apart from the faces.` : "");
+      $("s-run").innerHTML = `Running at <b>${c.rate.toFixed(c.rate < 10 ? 1 : 0)}×</b> real time` + (state.speed !== 1 ? ` (asked ${state.speed.toFixed(2)}×)` : "") + ` · <b id="s-fps">${Math.round(state.fps)}</b> pictures a second · ${walk.onPage ? "no worker here: the engine shares the page's thread" : "the engine runs in a worker"} · heat runs ${c.heatRate > 0 ? (c.heatRate / 1e9).toFixed(0) + " billion times" : "0 times"} faster than the waves`;
+    }
 
-    let frameIdx = 0;
+    // ---- one picture ----
+    let frames = 0;
     function frame(now) {
       const dt = Math.min(0.05, Math.max(0.001, (now - state.lastMs) / 1000));
-      state.lastMs = now;
-      state.fpsSmooth = 0.9 * state.fpsSmooth + 0.1 * (1 / dt);
-      frameIdx++;
+      // the engine is asked for the clock's own time, also when pictures come slowly (a second at most, after a hidden tab)
+      const dtClock = Math.min(1.0, Math.max(0.001, (now - state.lastMs) / 1000));
+      state.lastMs = now; state.fps = 0.9 * state.fps + 0.1 / dt; frames++;
+      const c = cubeNow();
+      walk.set({ tempK: state.tempK, pressAtm: state.pressAtm, gravG: state.gravG, tiltXDeg: state.tiltX, tiltYDeg: state.tiltY, faces: state.faces });
+      if (!state.paused) walk.add(dtClock * state.speed);
+      // The triple point's ice: heat is taken out of a patch of the surface once the pool is within a kelvin of
+      // freezing and the air is at the scene's pressure, so that the ice is not put into warm water.
+      const tMelt = c.tMelt === c.tMelt ? c.tMelt : 273.15;
+      if (state.seedWhenCold && c.mass > 0 && c.tMean < tMelt + 1 && Math.abs(Math.log10(c.p / ATM / state.pressAtm)) < 0.01) { walk.seedIce(0.5, 0.5); state.seedWhenCold = false; }
 
-      const tBoil = w.holon_km_t_boil();
-      const tMelt = w.holon_km_t_melt();
-      const rhoRel = w.holon_km_rho_rel();
-      const solidOrder = w.holon_km_solid_order();
-      const livePNow = w.holon_km_live_pressure_atm();
-      const isSupercrit = w.holon_km_dense_fluid() === 1; // the Rust world decides (T and p above water's critical point)
-
-      if (!state.paused) {
-        // Step certified WASM mW NPT EOS + holon-closure ledger every 2nd frame (zero CPU stall!)
-        if ((frameIdx & 1) === 0 || state.inMolecules) {
-          w.holon_km_step(dt * (state.inMolecules ? 1 : 2));
-        }
-        // Step true 64×64×64 (262,144 voxels) GPU 3D Multi-Phase Navier-Stokes + Moist-Air Clouds!
-        if (fluid3d && !state.inMolecules) {
-          fluid3d.step(dt * Math.min(3.0, Math.max(0.25, state.speed)), {
-            gravG: state.gravG,
-            tiltXDeg: state.tiltX,
-            tiltYDeg: state.tiltY,
-            rhoIce: rhoRel,
-            targetT: state.tempK,
-            meltT: tMelt,
-            boilT: tBoil,
-            solidOrder,
-            supercrit: isSupercrit,
-            subId: state.subId,
-            // What is drawn follows the Rust world: its liquid level and its gas density.
-            liquidLevel: w.holon_km_liquid_level(),
-            steam: Math.min(3.0, STEAM_VIS_GAIN * w.holon_km_steam_density()),
-          });
-        }
-        if (state.inMolecules) {
-          const nMw = w.holon_mw_count();
-          const baseSub = nMw <= 512 ? 6 : (nMw <= 1000 ? 3 : (nMw <= 2000 ? 2 : 1));
-          const sub = Math.max(1, Math.min(12, Math.round(baseSub * Math.sqrt(state.speed))));
-          w.holon_mw_step(sub);
-        }
+      const W = Math.max(1, (canvas.clientWidth * DPR) | 0), H = Math.max(1, (canvas.clientHeight * DPR) | 0);
+      if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; setZoom(state.zoom); }
+      buildVP(state.yaw, state.pitch, camDist(W, H), 0, 0, 4.6, W / H, state.tiltX * Math.PI / 180, state.tiltY * Math.PI / 180, 5.0);
+      invertMat4(vp, invVP);
+      // the held faces as the engine has them (before its first picture: as the controls ask)
+      for (let s = 0; s < 6; s++) {
+        const f = c.faces ? c.faces[s] : { kind: HELD[state.faces][s], T: state.tempK }, col = plateColour(f.T || state.tempK);
+        plates[4 * s] = col[0]; plates[4 * s + 1] = col[1]; plates[4 * s + 2] = col[2];
+        plates[4 * s + 3] = f.kind === 1 ? 0.10 + 0.52 * Math.min(1, Math.abs((f.T || state.tempK) - 300) / 60) : 0;   // strong when far from room temperature, faint when mild
       }
-
-      const W = Math.max(1, (canvas.clientWidth * DPR) | 0);
-      const H = Math.max(1, (canvas.clientHeight * DPR) | 0);
-      if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
-      viewport[2] = W; viewport[3] = H;
-
-      if (!state.inMolecules) {
-        // ---- TIER 1+2: 64³ GPU 3D NAVIER-STOKES + VOLUMETRIC RAYMARCHED 1 km³ CUBE! ----
-        const dist = 26 * Math.pow(0.32, state.zoom / 0.65);
-        buildVP(state.yaw, state.pitch, dist, 0, 0, 5.0, W / H,
-                state.tiltX * Math.PI / 180, state.tiltY * Math.PI / 180);
-        if (fluid3d) {
-          invertMat4(vp, invVP);
-          const rParams = { rhoIce: rhoRel, boilT: tBoil, supercrit: isSupercrit, subId: state.subId };
-          // Periodic Rule 18 realised frame cost check every 90 frames (single baseline 64×64 offscreen probe)
-          if (frameIdx % 90 === 15) measureDropCosts(rParams);
-          fluid3d.render(W, H, invVP, camPos, rParams);
-        } else {
-          if (gl) {
-            gl.viewport(0, 0, W, H);
-            gl.clearColor(0.045, 0.075, 0.105, 1);
-            gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-          }
-          collectWasmBatches(w.holon_draw_pack_km());
-          drawBatches(drawOpts);
-        }
-
-        const tMean = w.holon_km_mean_temp();
-        const icePct = w.holon_km_mean_ice() * 100;
-        const iceM = w.holon_km_mean_ice_thick_m();
-        const dmgPct = w.holon_km_mean_damage() * 100;
-        const cloudM = w.holon_km_mean_cloud_m();
-        const vapM = w.holon_km_mean_vapor();
-        const massMt = w.holon_km_water_mass_mt();
-        const sinks = rhoRel > 1.01;
-        const meanB = w.holon_km_mean_holon_b();
-        const nHolons = w.holon_km_active_holons();
-        const nIceH = w.holon_km_ice_holons();
-        const isZeroG = state.gravG < 0.05;
-        const isBoiling = !isSupercrit && state.tempK > tBoil && (state.subId === 0 || state.subId === 2);
-        const isMolten = (state.subId === 4 || state.subId === 5 || state.subId === 1) && state.tempK > tMelt;
-        const phase = w.holon_km_phase();   // 0 liquid with a surface, 1 single fluid, 2 vapour only
-        const liqFrac = w.holon_km_liquid_fraction();
-        const phaseTxt = isSupercrit ? "SUPERCRITICAL FLUID"
-          : (phase === 1 && liqFrac < 0.01) ? "SINGLE FLUID, STEAM (NO SURFACE)"
-          : (phase === 2) ? "STEAM, NO SURFACE"
-          : (phase === 1) ? "ABOVE CRITICAL T, BOILING OFF"
-          : (livePNow <= 0.02 && icePct > 3 && (vapM + cloudM) > 0.02) ? "TRIPLE PT COEXISTENCE"
-          : (sinks && icePct > 5) ? `DENSE SOLID (ρ=${rhoRel.toFixed(2)}, SINKS)`
-          : icePct > 55 ? (dmgPct > 35 ? "SLURRY / CRACKED ICE" : "FLOATING ICE SHEET")
-          : (icePct > 8 ? (dmgPct > 35 ? "FLOATING SLURRY" : "FLOATING ICE ISLAND")
-          : (isBoiling || (vapM + cloudM) > 1.0 ? "BOILING / STEAM PLUMES"
-          : isZeroG ? "MICROGRAVITY 0 G SPHERE"
-          : isMolten ? "INCANDESCENT MOLTEN"
-          : "LIQUID"));
-        const badge = $("phase-badge");
-        badge.textContent = phaseTxt;
-        const [bgC, fgC, bdC] = isSupercrit ? ["rgba(155,95,255,0.24)", "#d5b4ff", "rgba(180,130,255,0.55)"]
-          : (sinks && icePct > 5) ? ["rgba(245,175,65,0.22)", "#ffd580", "rgba(245,175,65,0.55)"]
-          : (isBoiling || isMolten) ? ["rgba(255,105,65,0.24)", "#ffb296", "rgba(255,120,75,0.55)"]
-          : isZeroG ? ["rgba(105,125,255,0.24)", "#b8c6ff", "rgba(125,145,255,0.55)"]
-          : icePct > 8 ? ["rgba(185,235,255,0.22)", "#e2f7ff", "rgba(185,235,255,0.55)"]
-          : ["rgba(78,195,247,0.20)", "#8ee0ff", "rgba(78,195,247,0.45)"];
-        badge.style.background = bgC; badge.style.color = fgC; badge.style.borderColor = bdC;
-        $("s-scale").textContent = `1 km³ · 64³ 3D GPU (${massMt.toFixed(0)} Mt · ${nHolons} holons, ⟨b⟩=${meanB.toFixed(1)})`;
-        $("s-temp").textContent = `${tMean.toFixed(1)} K (${(tMean - 273.15).toFixed(0)} °C)`;
-        $("s-metric").innerHTML = `Ice <b>${icePct.toFixed(0)}%</b> (${iceM.toFixed(1)}m, ${nIceH}h) · Cloud <b>${cloudM.toFixed(2)}m</b> · ρ <b>${rhoRel.toFixed(2)}±${w.holon_km_rho_std().toFixed(2)}</b>`;
-        const uniqPx = Math.max(state.dropIceRms, state.dropCloudRms);
-        const gaussErr = w.holon_km_gauss_flux_err_mt ? w.holon_km_gauss_flux_err_mt() : 0;
-        const maxDefM = w.holon_km_max_closure_defect_m ? w.holon_km_max_closure_defect_m() : 0;
-        const certShards = w.holon_km_certified_coarse_shards ? w.holon_km_certified_coarse_shards() : 0;
-        const eosDis = w.holon_km_eos_disagreement ? w.holon_km_eos_disagreement() : 0;
-        const eosRef = w.holon_km_eos_refused ? (w.holon_km_eos_refused() === 1) : false;
-        const eosTag = eosRef
-          ? `<b style="color:#ff9c9c">EOS REFUSED (Δρ=${Number.isFinite(eosDis) ? eosDis.toFixed(2) : "NaN"})</b>`
-          : `EOS <b>Δρ=${eosDis.toFixed(3)}</b>`;
-        $("s-cert").innerHTML = `Uniq(GPU) <b>Δpx=${uniqPx.toFixed(3)}</b>(${state.dropSectorLabel}) · Redund(WASM) Gauss <b>${gaussErr.toExponential(1)} Mt</b> · ${eosTag} · Rem(WASM) <b>${maxDefM.toFixed(2)}m</b> (<b>${certShards}/64</b> coarse)`;
-      } else {
-        // ---- TIER 3: LIVE 3D mW H₂O MOLECULES (zero-copy Rust holon-draw, up to 12,288 lit spheres!) ----
-        if (gl) {
-          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-          gl.viewport(0, 0, W, H);
-          gl.clearColor(0.045, 0.075, 0.105, 1);
-          gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-        }
-        const n = w.holon_mw_count();
-        const zoomFrac = (state.zoom - 0.65) / 0.35;
-        const dist = 22 * Math.pow(0.42, zoomFrac);
-        buildVP(state.yaw, state.pitch, dist, 0, 0, 5.0, W / H, 0, 0);
-        collectWasmBatches(w.holon_draw_pack_mw());
-        drawBatches(drawOpts);
-
-        const pc = w.holon_phase_call();
-        const tMw = w.holon_mw_temp();
-        const qt = w.holon_q_tet();
-        const fi = w.holon_f_ice() * 100;
-        const hb = w.holon_hbond_mean();
-        const sub = SUB_META[state.subId] || SUB_META[0];
-        const bNuc = w.holon_nuc_binding_mev(w.holon_km_substance_nuc_z(), w.holon_km_substance_nuc_n());
-        const phaseTag = (fi > 60) ? "Phase II (Carried)" : "Phase I (Conserved)";
-        $("s-scale").textContent = `${n.toLocaleString()} ${sub.sym} (${sub.nuc} B=${bNuc.toFixed(1)} MeV live NUC-0)`;
-        $("phase-badge").textContent = `${PHASE_NAMES[pc] || "LIQUID"} · ${phaseTag}`;
-        $("s-temp").textContent = `${Number.isFinite(tMw) ? tMw.toFixed(1) : "—"} K`;
-        $("s-metric").innerHTML = `q_tet <b>${qt.toFixed(3)}</b> · f_ice <b>${fi.toFixed(0)}%</b> · ⟨HB⟩ <b>${hb.toFixed(2)}</b>`;
-        // Step 6: Close the zoom square — compare live mW coarse readings vs macro continuum cube!
-        const tMacro = w.holon_km_mean_temp();
-        const fMacro = w.holon_km_mean_ice();
-        const dTZoom = Number.isFinite(tMw) ? Math.abs(tMw - tMacro) : NaN;
-        const dFZoom = Math.abs((fi / 100) - fMacro);
-        const gaussErr = w.holon_km_gauss_flux_err_mt ? w.holon_km_gauss_flux_err_mt() : 0;
-        $("s-cert").innerHTML = `Zoom² |ΔT| <b>${Number.isFinite(dTZoom) ? dTZoom.toFixed(1) : "—"} K</b> · |Δf_ice| <b>${dFZoom.toFixed(2)}</b> · Redund(WASM) Gauss <b>${gaussErr.toExponential(1)} Mt</b>`;
-      }
-
-      $("s-press").textContent = (livePNow < 10 ? `${livePNow.toFixed(2)} atm` : `${livePNow.toFixed(1)} atm`) + " (set)"; // the box is pressure-controlled: this IS the control
-      $("s-tboil").textContent = `(boil ${Math.round(tBoil)} K)`;
-      $("s-grav").textContent = `${state.gravG.toFixed(2)} G`;
-      $("s-fps").textContent = `${Math.round(state.fpsSmooth)}`;
-
+      drawer.render(W, H, invVP, camPos, { time: walk.time, rhoIce: c.rhoIce > 0 ? c.rhoIce / 1000 : 0.917, boilT: c.tBoil === c.tBoil ? c.tBoil : 1e9, supercrit: c.supercrit, plates });
+      if (frames % 4 === 1) readout(c);
       requestAnimationFrame(frame);
     }
 
+    setZoom(state.zoom); setPress(1); setGrav(1); setTilt(0, 0); setSpeed(1); showHeat();
+    walk.shove(8, 5, 0);   // the cube starts with a small push, so the first view has a moving surface
+    if (SCENES[query.get("scene")]) playScene(query.get("scene"));
     requestAnimationFrame(frame);
   </script>
-  <a href="../ladder/scientists.html" style="position:fixed;right:10px;bottom:8px;z-index:50;font:12px/1.2 system-ui,sans-serif;color:#cfd8dc;background:rgba(10,14,16,.72);padding:4px 8px;border-radius:6px;text-decoration:underline">For scientists</a>
 </body>
 </html>

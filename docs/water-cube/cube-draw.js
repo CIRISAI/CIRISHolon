@@ -1,0 +1,544 @@
+// docs/water-cube/cube-draw.js: the water cube's picture.
+//
+// The engine (walk-engine.js) hands the page two fields of 64 x 64 x 64 places, each a 512 x 512 picture of 8 x 8 tiles
+// (slice z is tile (z mod 8, z div 8)):
+//   phase   r the liquid's share of the place's volume, g the ice's, b the liquid's part of the dense share,
+//           a the temperature in kelvin
+//   air     r vapour haze, g drops, b ice crystals, a the vapour inside the liquid (its bubbles)
+// This file draws them: one pass of a raymarcher over the cube. It steps nothing. What it draws that the engine does
+// not give is said where it is drawn: the floor's still tiles, the shapes of the bubbles (where they are and how much is
+// the engine's), the shimmer above the critical point and the glint on ice are patterns of place and time.
+//
+// It began as the raymarcher of docs/holon-draw/fluid3d.js. The changes made for this page: the floor's moving light
+// lines are gone (they read nothing from the water) and the floor is a still grid seen along the bent line of sight;
+// the surface is found by halving between two steps; a weak slope of the surface fades to "up"; ice and liquid are
+// drawn from 0.2 percent; a held face of the cube is drawn as a plate. Branches for other substances and for the
+// renderer's own probes are still in the shader text and are never taken here (uSubId and uDropSector are 0).
+
+const ATLAS = 512;
+
+const QUAD_VS = `#version 300 es
+precision highp float;
+const vec2 POS[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));
+out vec2 vUV;
+void main() {
+  vec2 p = POS[gl_VertexID];
+  vUV = 0.5 * p + 0.5;
+  gl_Position = vec4(p, 0.0, 1.0);
+}`;
+
+const ATLAS_COMMON = `
+const float N_F = 64.0;
+const float TILES_F = 8.0;
+const float ATLAS_F = 512.0;
+
+// Convert 2D fragCoord (0..511, 0..511) to integer 3D voxel coord (0..63)^3
+vec3 fragTo3D(vec2 fc) {
+  vec2 tile = floor(fc / N_F);
+  vec2 local = floor(mod(fc, N_F));
+  float z = tile.y * TILES_F + tile.x;
+  return vec3(local.x, local.y, z);
+}
+
+// Fetch exact integer voxel (ix, iy, iz) clamped to [0, 63]^3
+vec4 fetch3D(sampler2D tex, vec3 p) {
+  vec3 c = clamp(floor(p + 0.5), vec3(0.0), vec3(N_F - 1.0));
+  float tx = mod(c.z, TILES_F);
+  float ty = floor(c.z / TILES_F);
+  ivec2 ij = ivec2(int(tx * N_F + c.x), int(ty * N_F + c.y));
+  return texelFetch(tex, ij, 0);
+}
+
+// Smooth hardware-bilinear + manual Z-lerp trilinear sample at continuous p in [0, 63]^3
+vec4 sample3D(sampler2D tex, vec3 p) {
+  vec3 c = clamp(p, vec3(0.5), vec3(N_F - 1.5));
+  float z0 = floor(c.z);
+  float z1 = min(z0 + 1.0, N_F - 1.0);
+  float fz = c.z - z0;
+  vec2 xy = c.xy + 0.5;
+  vec2 uv0 = (vec2(mod(z0, TILES_F), floor(z0 / TILES_F)) * N_F + xy) / ATLAS_F;
+  vec2 uv1 = (vec2(mod(z1, TILES_F), floor(z1 / TILES_F)) * N_F + xy) / ATLAS_F;
+  return mix(texture(tex, uv0), texture(tex, uv1), fz);
+}
+`;
+
+
+const RAYMARCH_FS = `#version 300 es
+precision highp float;
+${ATLAS_COMMON}
+in vec2 vUV;
+uniform sampler2D uPhase;
+uniform sampler2D uAir;
+uniform mat4 uInvVP;
+uniform vec3 uCamPos;
+uniform vec3 uTiltEuler;
+uniform float uTime;
+uniform float uRhoIce;
+uniform float uBoilT;
+uniform float uSupercrit;
+uniform float uSubId;   // 0=H2O, 1=Si, 2=Ar, 3=CO2, 4=Fe, 5=Au
+uniform float uDropSector; // 0=none, 1=drop ice sector, 2=drop cloud/vapor sector (Rule 18 frame-as-consumer!)
+uniform float uBubbleField; // 1 = air.a holds the vapour inside the liquid (a step of the page's); 0 = bubbles where T > uBoilT
+// A face of the cube that is held at a temperature is drawn as a plate: rgb its colour, a its strength (0 where the
+// face lets no heat through and is plain glass). Sides: 0 x-, 1 x+, 2 y-, 3 y+, 4 the floor, 5 the top.
+uniform vec4 uPlate[6];
+out vec4 fragColor;
+
+// Physically-based Planck blackbody incandescence for high-T molten metals/silicon (T > 850 K)
+vec3 blackbodyGlow(float T) {
+  float x = clamp((T - 850.0) / 1400.0, 0.0, 1.45);
+  if (x <= 0.001) return vec3(0.0);
+  vec3 c = vec3(
+    smoothstep(0.0, 0.35, x) * 1.45,
+    smoothstep(0.18, 0.78, x) * 0.96,
+    smoothstep(0.55, 1.35, x) * 0.68
+  );
+  return c * (0.28 + 1.25 * x * x);
+}
+
+const vec3 BOX_MIN = vec3(-5.0, -5.0, 0.0);
+const vec3 BOX_MAX = vec3( 5.0,  5.0, 10.0);
+const vec3 SUN_DIR = normalize(vec3(0.52, 0.36, 0.77));
+const vec3 RIM_DIR = normalize(vec3(-0.68, -0.42, 0.60));
+
+vec2 intersectBox(vec3 ro, vec3 rd) {
+  vec3 invR = 1.0 / rd;
+  vec3 t0 = (BOX_MIN - ro) * invR;
+  vec3 t1 = (BOX_MAX - ro) * invR;
+  vec3 tmin = min(t0, t1);
+  vec3 tmax = max(t0, t1);
+  float tNear = max(max(tmin.x, tmin.y), tmin.z);
+  float tFar  = min(min(tmax.x, tmax.y), tmax.z);
+  return vec2(tNear, tFar);
+}
+
+vec3 worldToVoxel(vec3 w) {
+  vec3 uvw = (w - BOX_MIN) / (BOX_MAX - BOX_MIN);
+  return uvw * (N_F - 1.0);
+}
+
+// High-contrast studio environment map (overhead softbox + warm key sun + cool cyan rim)
+vec3 skyColor(vec3 rd) {
+  float h = clamp(rd.z * 0.5 + 0.5, 0.0, 1.0);
+  vec3 zenith = vec3(0.035, 0.075, 0.145);
+  vec3 horiz  = vec3(0.11, 0.20, 0.31);
+  vec3 nadir  = vec3(0.025, 0.045, 0.075);
+  vec3 col = mix(nadir, horiz, smoothstep(0.0, 0.5, h));
+  col = mix(col, zenith, smoothstep(0.48, 1.0, h));
+  // Overhead studio softbox strip for crisp liquid/metal reflections
+  float softbox = smoothstep(0.74, 0.94, rd.z) * smoothstep(0.45, 0.05, abs(rd.x - 0.15));
+  col += vec3(0.32, 0.42, 0.54) * softbox;
+  // Warm key sun + crisp specular disk
+  float sun = max(dot(rd, SUN_DIR), 0.0);
+  col += vec3(1.0, 0.94, 0.84) * (0.26 * pow(sun, 14.0) + 1.85 * pow(sun, 220.0));
+  // Cool cyan rim light for glass & ice edges
+  float rim = max(dot(rd, RIM_DIR), 0.0);
+  col += vec3(0.35, 0.72, 1.0) * 0.22 * pow(rim, 10.0);
+  return col;
+}
+
+// Henyey-Greenstein phase function for realistic volumetric cloud silver linings
+float hgPhase(float cosTheta, float g) {
+  float g2 = g * g;
+  return (1.0 - g2) / (4.0 * 3.1415926 * pow(max(0.05, 1.0 + g2 - 2.0 * g * cosTheta), 1.5));
+}
+
+// Fast 4-step directional sun self-shadow inside 3D clouds
+float cloudSunTrans(vec3 pVox) {
+  float od = 0.0;
+  for (int i = 1; i <= 4; ++i) {
+    vec3 sp = pVox + SUN_DIR * (float(i) * 2.4);
+    if (any(lessThan(sp, vec3(0.0))) || any(greaterThan(sp, vec3(N_F - 1.0)))) break;
+    vec4 a = sample3D(uAir, sp);
+    od += (a.y + 0.65 * a.z) * 0.55;
+  }
+  return exp(-od * 1.45);
+}
+
+// Gradient normal of 3D water+ice surface for silky-smooth Fresnel & Snell refraction
+vec3 fluidNormal(vec3 pVox) {
+  float e = 1.65;
+  float iceW = (uDropSector > 0.5 && uDropSector < 1.5) ? 0.0 : 1.0;
+  float gx = (sample3D(uPhase, pVox + vec3(e,0,0)).x + iceW * sample3D(uPhase, pVox + vec3(e,0,0)).y)
+           - (sample3D(uPhase, pVox - vec3(e,0,0)).x + iceW * sample3D(uPhase, pVox - vec3(e,0,0)).y);
+  float gy = (sample3D(uPhase, pVox + vec3(0,e,0)).x + iceW * sample3D(uPhase, pVox + vec3(0,e,0)).y)
+           - (sample3D(uPhase, pVox - vec3(0,e,0)).x + iceW * sample3D(uPhase, pVox - vec3(0,e,0)).y);
+  float gz = (sample3D(uPhase, pVox + vec3(0,0,e)).x + iceW * sample3D(uPhase, pVox + vec3(0,0,e)).y)
+           - (sample3D(uPhase, pVox - vec3(0,0,e)).x + iceW * sample3D(uPhase, pVox - vec3(0,0,e)).y);
+  vec3 g = -vec3(gx, gy, gz);
+  float l = length(g);
+  return normalize(mix(vec3(0.0, 0.0, 1.0), g / max(l, 1.0e-6), smoothstep(0.004, 0.04, l)));
+}
+
+// A still grid of tiles on the cube's floor, ten tiles across. Nothing in it moves by itself.
+float floorTiles(vec2 xy) {
+  vec2 g = abs(fract(xy + 0.5) - 0.5);
+  float line = 1.0 - smoothstep(0.035, 0.085, min(g.x, g.y));
+  vec2 c = floor(xy + 5.0);
+  float checker = mod(c.x + c.y, 2.0);
+  return 0.10 + 0.20 * checker + 0.50 * line;
+}
+
+// Box face normal at entry point for optical glass reflection
+vec3 boxFaceNormal(vec3 p) {
+  vec3 c = (p - vec3(0.0, 0.0, 5.0)) / vec3(5.0, 5.0, 5.0);
+  vec3 a = abs(c);
+  if (a.x > a.y && a.x > a.z) return vec3(sign(c.x), 0.0, 0.0);
+  if (a.y > a.z) return vec3(0.0, sign(c.y), 0.0);
+  return vec3(0.0, 0.0, sign(c.z));
+}
+
+// which face of the box a point of its surface lies on: 0 x-, 1 x+, 2 y-, 3 y+, 4 the floor, 5 the top
+int boxSide(vec3 p) {
+  vec3 c = (p - vec3(0.0, 0.0, 5.0)) / 5.0;
+  vec3 a = abs(c);
+  if (a.x > a.y && a.x > a.z) return c.x < 0.0 ? 0 : 1;
+  if (a.y > a.z) return c.y < 0.0 ? 2 : 3;
+  return c.z < 0.0 ? 4 : 5;
+}
+
+// The plate of a held face at a point of it: its colour, and how much of it lies over what is behind. A plate is a
+// tinted sheet (the second number is how strong) with a brighter band along its rim. Nothing in it moves.
+vec4 plateAt(vec3 p, float sheet) {
+  int s = boxSide(p);
+  vec4 pl = uPlate[s];
+  if (pl.a <= 0.0) return vec4(0.0);
+  vec2 uv = (s < 2) ? vec2(p.y, p.z - 5.0) : (s < 4) ? vec2(p.x, p.z - 5.0) : p.xy;
+  float rimD = 5.0 - max(abs(uv.x), abs(uv.y));
+  float rim = 1.0 - smoothstep(0.0, 0.42, rimD);
+  return vec4(pl.rgb, clamp(pl.a * (sheet + 0.85 * rim * rim), 0.0, 0.92));
+}
+
+void main() {
+  // Reconstruct primary world ray
+  vec4 pNear = uInvVP * vec4(vUV * 2.0 - 1.0, -1.0, 1.0);
+  vec4 pFar  = uInvVP * vec4(vUV * 2.0 - 1.0,  1.0, 1.0);
+  vec3 ro = pNear.xyz / pNear.w;
+  vec3 rd = normalize(pFar.xyz / pFar.w - ro);
+
+  vec3 bg = skyColor(rd);
+  // Studio obsidian floor with architectural grid, soft AO, and projected cube caustic glow!
+  if (rd.z < -0.001) {
+    float tg = (-0.05 - ro.z) / rd.z;
+    if (tg > 0.0) {
+      vec3 gp = ro + rd * tg;
+      float r = length(gp.xy);
+      float grid = smoothstep(0.965, 1.0, max(abs(sin(gp.x * 1.57)), abs(sin(gp.y * 1.57))));
+      vec3 floorCol = vec3(0.025, 0.042, 0.068) + vec3(0.045, 0.095, 0.145) * grid * exp(-r * 0.065);
+      vec2 dBox = abs(gp.xy) - vec2(5.15);
+      float boxDist = length(max(dBox, 0.0));
+      floorCol *= mix(0.28, 1.0, smoothstep(0.0, 3.8, boxDist));
+      // Subtle refracted caustic halo projected onto the floor around the glass cube!
+      float halo = exp(-boxDist * 0.55) * 0.6;
+      vec3 haloTint = (uSubId > 3.5) ? vec3(0.45, 0.18, 0.05) : vec3(0.06, 0.24, 0.38);
+      floorCol += haloTint * halo * 0.35;
+      bg = mix(bg, floorCol, exp(-tg * 0.014));
+    }
+  }
+
+  vec2 hit = intersectBox(ro, rd);
+  if (hit.x > hit.y || hit.y < 0.0) {
+    fragColor = vec4(bg, 1.0);
+    return;
+  }
+
+  float tStart = max(hit.x, 0.0);
+  float tEnd   = hit.y;
+  float span   = tEnd - tStart;
+
+  // Blue-noise-like per-pixel jitter eliminates volume banding
+  float jitter = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+  const int STEPS = 96;
+  float dt = span / float(STEPS);
+
+  vec3 accum = vec3(0.0);
+  float trans = 1.0;
+
+  // Subtle dielectric reflection on the front glass tank wall
+  vec3 entryP = ro + rd * tStart;
+  if (hit.x > 0.0) {
+    vec3 gN = boxFaceNormal(entryP);
+    float gFres = 0.025 + 0.22 * pow(1.0 - max(dot(gN, -rd), 0.0), 4.0);
+    accum += skyColor(reflect(rd, gN)) * gFres * 0.38;
+    trans *= (1.0 - gFres * 0.18);
+  }
+
+  bool hitSurface = false;
+  vec3 marchPos = ro + rd * (tStart + jitter * dt);
+  vec3 marchDir = rd;
+  float cosSun = dot(rd, SUN_DIR);
+  float hg = 0.65 * hgPhase(cosSun, 0.62) + 0.35 * hgPhase(cosSun, -0.25);
+  float densityShift = clamp((uRhoIce - 1.0) * 1.8, 0.0, 1.0);
+  bool isMetal = (uSubId > 3.5) || (uSubId > 0.5 && uSubId < 1.5);
+
+  for (int i = 0; i < STEPS; ++i) {
+    if (trans < 0.012) break;
+    vec3 wPos = marchPos;
+    marchPos += marchDir * dt;
+    if (any(lessThan(wPos, BOX_MIN - vec3(0.05))) || any(greaterThan(wPos, BOX_MAX + vec3(0.05)))) break;
+    vec3 pVox = worldToVoxel(wPos);
+
+    vec4 ph  = sample3D(uPhase, pVox);
+    vec4 air = sample3D(uAir, pVox);
+    float phiW = ph.x;
+    float phiI = (uDropSector > 0.5 && uDropSector < 1.5) ? 0.0 : ph.y;
+    float dmg  = ph.z;
+    float T    = ph.w;
+    float cld  = (uDropSector > 1.5) ? 0.0 : air.y;
+    float cir  = (uDropSector > 1.5) ? 0.0 : air.z;
+    float vap  = (uDropSector > 1.5) ? 0.0 : air.x;
+
+    // 1) VOLUMETRIC 3D CLOUDS, STEAM & CIRRUS (Henyey-Greenstein + Beer-Lambert self-shadowing!)
+    float cloudDens = cld * 1.4 + cir * 0.9 + max(0.0, vap - 0.30) * 0.28;
+    if (cloudDens > 0.015) {
+      float sigma = cloudDens * 1.75;
+      float sunT = cloudSunTrans(pVox);
+      vec3 cTint = mix(vec3(0.98, 0.99, 1.0), vec3(0.76, 0.90, 1.0), clamp(cir / max(cloudDens, 1e-4), 0.0, 1.0));
+      vec3 direct = vec3(1.20, 1.12, 1.00) * sunT * (0.45 + 1.85 * hg);
+      vec3 ambient = vec3(0.30, 0.42, 0.58) * (0.55 + 0.45 * (wPos.z / 10.0));
+      vec3 cLight = cTint * (direct + ambient);
+      float alpha = 1.0 - exp(-sigma * dt);
+      accum += trans * alpha * cLight;
+      trans *= (1.0 - alpha);
+    }
+
+    // 2) SUPERCRITICAL CRITICAL OPALESCENCE (vanishing meniscus + pearlescent shimmering fluid!)
+    if (uSupercrit > 0.5) {
+      float op = clamp(phiW + phiI, 0.0, 1.0);
+      if (op > 0.04) {
+        float turb = 0.55 + 0.45 * sin(wPos.x * 1.7 + uTime * 2.1 + cos(wPos.z * 1.9 - uTime * 1.6))
+                                 * cos(wPos.y * 1.8 - uTime * 1.8);
+        vec3 scCol = mix(vec3(0.18, 0.58, 0.72), vec3(0.68, 0.84, 0.98), turb * 0.75)
+                   + vec3(0.32, 0.22, 0.55) * pow(turb, 3.0) * (0.4 + 0.6 * hg);
+        float alphaS = 1.0 - exp(-op * (0.38 + 0.35 * turb) * dt);
+        accum += trans * alphaS * scCol;
+        trans *= (1.0 - alphaS);
+      }
+      continue;
+    }
+
+    // 3) PHOTOREALISTIC 3D WATER, MOLTEN METALS & FACETED SUBSURFACE-SCATTERED ICE!
+    float condensed = phiW + phiI;
+    if (condensed > 0.22) {
+      // First entry through the liquid/ice interface: Fresnel/Metallic Specular + TRUE SNELL REFRACTION!
+      if (!hitSurface) {
+        hitSurface = true;
+        vec3 sPos = wPos;
+        if (i > 0) {
+          vec3 oPos = wPos - marchDir * dt;
+          for (int j = 0; j < 5; ++j) {
+            vec3 mid = 0.5 * (oPos + sPos);
+            vec4 pm = sample3D(uPhase, worldToVoxel(mid));
+            float pI = (uDropSector > 0.5 && uDropSector < 1.5) ? 0.0 : pm.y;
+            if (pm.x + pI > 0.22) sPos = mid; else oPos = mid;
+          }
+        }
+        // a line of sight that is in the water at its first step came in through a wall of the cube, and the surface
+        // it crossed is that wall
+        vec3 N = (i == 0 && hit.x > 0.0) ? boxFaceNormal(entryP) : fluidNormal(worldToVoxel(sPos));
+        if (dot(N, marchDir) > 0.0) N = -N;
+        float ndv = clamp(dot(N, -marchDir), 0.0, 1.0);
+        float iceFrac = clamp(phiI / max(condensed, 1e-4), 0.0, 1.0);
+
+        // Substance-accurate Schlick Fresnel F0 (dielectric water vs liquid Au/Fe/Si!)
+        vec3 F0 = (uSubId > 4.5) ? vec3(0.95, 0.76, 0.32)   // Molten Gold
+                : (uSubId > 3.5) ? vec3(0.62, 0.56, 0.52)   // Molten Iron
+                : (uSubId > 0.5 && uSubId < 1.5) ? vec3(0.45, 0.50, 0.58) // Molten Silicon
+                : vec3(0.024);                               // Dielectric H2O / Ar / CO2
+        vec3 fresnel = F0 + (vec3(1.0) - F0) * pow(1.0 - ndv, 5.0);
+        vec3 reflDir = reflect(marchDir, N);
+        vec3 reflCol = skyColor(reflDir);
+        vec3 H = normalize(SUN_DIR - marchDir);
+        vec3 Hrim = normalize(RIM_DIR - marchDir);
+        float spec = pow(max(dot(N, H), 0.0), 180.0) * (1.0 - 0.65 * iceFrac);
+        float rimSpec = pow(max(dot(N, Hrim), 0.0), 48.0) * 0.45;
+        vec3 reflW = fresnel * mix(0.95, 0.38, iceFrac);
+        accum += trans * (reflCol * reflW + vec3(1.0, 0.96, 0.90) * spec * 1.65 + vec3(0.55, 0.85, 1.0) * rimSpec);
+        trans *= (1.0 - dot(reflW, vec3(0.3333)) * 0.62);
+
+        // Apply true Snell's Law refraction (n_air/n_water = 1/1.333) for clear dielectric liquids!
+        if (!isMetal) {
+          vec3 refr = refract(marchDir, N, 1.0 / 1.333);
+          float bend = 0.75 * (1.0 - smoothstep(0.10, 0.60, iceFrac));
+          if (length(refr) > 0.01) marchDir = normalize(mix(marchDir, refr, bend));
+        }
+        marchPos = sPos + marchDir * dt;
+      }
+
+      // 3D Faceted Glacier & High-Pressure Exotic Ice Volume
+      if (phiI > 0.002) {
+        float intact = 1.0 - dmg;
+        float crack = (uBubbleField < 0.5 && dmg > 0.16 && dmg < 0.86) ? (1.0 - min(1.0, abs(dmg - 0.5) * 3.0)) : 0.0;
+        // Procedural 3D crystal facet glint
+        float facet = 0.5 + 0.5 * sin(wPos.x * 5.2 + wPos.y * 4.7) * cos(wPos.z * 5.5 - wPos.x * 3.1);
+        vec3 iceBase = (uRhoIce > 1.01)
+          ? mix(vec3(0.36, 0.54, 0.96), vec3(0.98, 0.76, 0.38), densityShift) // Ice VI sapphire -> Ice VII amber-diamond!
+          : mix(vec3(0.58, 0.86, 0.98), vec3(0.92, 0.98, 1.0), intact);       // Arctic Ice Ih
+        // Subsurface deep-glacier cyan glow + dark fracture seams
+        vec3 sss = (uRhoIce > 1.01) ? vec3(0.28, 0.20, 0.06) * densityShift : vec3(0.08, 0.34, 0.52);
+        iceBase = iceBase * (0.90 + 0.22 * facet) * (1.0 - 0.58 * crack);
+        vec3 N = fluidNormal(pVox);
+        float ndl = clamp(dot(N, SUN_DIR) * 0.55 + 0.45, 0.25, 1.0);
+        float sigmaI = phiI * mix(1.5, 3.8, intact);
+        float alphaI = 1.0 - exp(-sigmaI * dt);
+        accum += trans * alphaI * (iceBase * (0.45 + 0.78 * ndl) + sss * (1.0 - ndl) * 0.55);
+        trans *= (1.0 - alphaI);
+      }
+
+      // 3D Liquid Volume: Beer-Lambert depth absorption + Nucleate Boiling Bubbles + Planck Blackbody Glow!
+      if (phiW > 0.002) {
+        vec3 absorb = (uSubId > 3.5) ? vec3(0.92, 0.98, 1.15)  // opaque molten metal (Fe / Au)
+          : (uSubId > 1.5) ? vec3(0.14, 0.11, 0.09)            // crystal-clear cryogenic Ar / CO2
+          : (uSubId > 0.5) ? vec3(0.58, 0.62, 0.74)            // metallic molten Si
+          : vec3(0.40, 0.125, 0.058);                          // optical pure H2O (sapphire depth!)
+        vec3 scatter = (uSubId > 4.5) ? vec3(0.96, 0.76, 0.26) // molten Gold
+          : (uSubId > 3.5) ? vec3(0.78, 0.34, 0.14)            // molten Iron
+          : (uSubId > 2.5) ? vec3(0.62, 0.72, 0.80)            // CO2
+          : (uSubId > 1.5) ? vec3(0.32, 0.56, 0.82)            // cryogenic Argon
+          : (uSubId > 0.5) ? vec3(0.54, 0.52, 0.62)            // molten Silicon
+          : vec3(0.03, 0.30, 0.56);                            // pure H2O
+        float sunDepth = exp(-(10.0 - wPos.z) * 0.11);
+        vec3 stepTrans = exp(-absorb * phiW * dt * 1.42);
+        vec3 glow = blackbodyGlow(T) * (1.0 - stepTrans);
+
+        // Volumetric nucleate boiling bubbles rising through superheated liquid (T > uBoilT)!
+        vec3 bubbleLight = vec3(0.0);
+        float bubSh = (uBubbleField > 0.5) ? clamp(air.a * 6.0, 0.0, 1.5) : clamp((T - uBoilT) / 60.0, 0.0, 1.5);
+        if (bubSh > 0.0 && !isMetal) {
+          float sh = bubSh;
+          vec3 bp = wPos * vec3(2.8, 2.8, 2.2) - vec3(0.0, 0.0, uTime * 7.5);
+          float b1 = sin(bp.x) * sin(bp.y) * sin(bp.z);
+          float b2 = cos(bp.x * 1.7 + 1.1) * cos(bp.y * 1.6 - 0.7) * sin(bp.z * 1.5 - uTime * 3.0);
+          float bub = smoothstep(0.66, 0.92, max(b1, b2)) * sh * phiW;
+          bubbleLight = vec3(0.85, 0.94, 1.0) * bub * 0.48 * dt;
+        }
+
+        vec3 inScatter = scatter * sunDepth * (1.0 - stepTrans) + glow + bubbleLight;
+        accum += trans * inScatter;
+        trans *= dot(stepTrans, vec3(0.3333));
+      }
+    }
+  }
+
+  // The cube's floor, where the line of sight leaves through it. A line that met the water was bent there, and the
+  // marched line is followed down to the floor.
+  vec3 exitP = ro + rd * tEnd;
+  vec3 exitCol = bg;
+  vec3 floorP = exitP;
+  if (hitSurface) {
+    floorP = vec3(0.0, 0.0, 9.0);
+    if (marchDir.z < -1.0e-3) {
+      vec3 fp = marchPos + marchDir * ((0.0 - marchPos.z) / marchDir.z);
+      if (abs(fp.x) < 4.98 && abs(fp.y) < 4.98) floorP = vec3(fp.xy, 0.0);
+    }
+  }
+  vec3 endP = exitP;
+  if (floorP.z < 0.08 && abs(floorP.x) < 4.98 && abs(floorP.y) < 4.98) {
+    exitCol = vec3(0.04, 0.13, 0.24) + vec3(0.26, 0.62, 0.82) * floorTiles(floorP.xy);
+    endP = vec3(floorP.xy, 0.0);
+  }
+  // the plate of the face the line of sight leaves through, behind the water
+  vec4 plBack = plateAt(endP, 0.55);
+  exitCol = mix(exitCol, plBack.rgb, plBack.a);
+  vec3 col = accum + trans * exitCol;
+  // the plate of the face it came in through, in front of the water: its rim, and a thin sheet so the inside stays clear
+  if (hit.x > 0.0) {
+    vec4 plFront = plateAt(entryP, 0.07);
+    col = mix(col, plFront.rgb, plFront.a * 0.85);
+  }
+
+  // Crisp optical dielectric glass cube edges (12 beveled edges of [-5,5]x[-5,5]x[0,10])
+  vec3 dE = min(abs(entryP - BOX_MIN), abs(entryP - BOX_MAX));
+  float edge1 = min(max(dE.x, dE.y), min(max(dE.y, dE.z), max(dE.x, dE.z)));
+  vec3 dX = min(abs(exitP - BOX_MIN), abs(exitP - BOX_MAX));
+  float edge2 = min(max(dX.x, dX.y), min(max(dX.y, dX.z), max(dX.x, dX.z)));
+  float wire = smoothstep(0.070, 0.010, edge1) * 0.75 + smoothstep(0.065, 0.012, edge2) * 0.26;
+  col = mix(col, vec3(0.76, 0.92, 1.0), clamp(wire, 0.0, 0.88));
+
+  // ACES filmic tone mapping + subtle contrast curve & sRGB gamma
+  col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+  col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
+  fragColor = vec4(col, 1.0);
+}`;
+
+function compile(gl, type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+    throw new Error("Shader compile failed: " + gl.getShaderInfoLog(s));
+  }
+  return s;
+}
+
+function link(gl, vsSrc, fsSrc) {
+  const p = gl.createProgram();
+  const vs = compile(gl, gl.VERTEX_SHADER, vsSrc);
+  const fs = compile(gl, gl.FRAGMENT_SHADER, fsSrc);
+  gl.attachShader(p, vs);
+  gl.attachShader(p, fs);
+  gl.linkProgram(p);
+  gl.deleteShader(vs);
+  gl.deleteShader(fs);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+    throw new Error("Program link failed: " + gl.getProgramInfoLog(p));
+  }
+  return p;
+}
+
+// createCubeDrawer(gl) gives
+//   upload(phase, air)                     two Float32Array(512 * 512 * 4), the engine's pictures
+//   render(W, H, invVP, camPos, params)    draws into the canvas. params: time (seconds, for the moving patterns),
+//                                          rhoIce (the ice's density against 1,000 kg/m3), boilT (kelvin),
+//                                          supercrit (true above water's critical point), plates (Float32Array(24):
+//                                          for each of the six faces r, g, b and a strength; 0 strength is plain glass)
+export function createCubeDrawer(gl) {
+  if (typeof WebGL2RenderingContext === "undefined" || !(gl instanceof WebGL2RenderingContext)) throw new Error("the water cube needs WebGL2");
+  const vao = gl.createVertexArray();
+  const prog = link(gl, QUAD_VS, RAYMARCH_FS);
+  const field = () => {
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, ATLAS, ATLAS, 0, gl.RGBA, gl.HALF_FLOAT, null);
+    return tex;
+  };
+  const phase = field(), air = field();
+  const U = {};
+  for (const n of ["uPhase", "uAir", "uInvVP", "uCamPos", "uTime", "uBubbleField", "uRhoIce", "uBoilT", "uSupercrit", "uSubId", "uDropSector", "uPlate"]) U[n] = gl.getUniformLocation(prog, n);
+  const noPlates = new Float32Array(24);
+  return {
+    upload(a, b) {
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.bindTexture(gl.TEXTURE_2D, phase);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, ATLAS, ATLAS, gl.RGBA, gl.FLOAT, a);
+      gl.bindTexture(gl.TEXTURE_2D, air);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, ATLAS, ATLAS, gl.RGBA, gl.FLOAT, b);
+    },
+    render(W, H, invVP, camPos, params = {}) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, W, H);
+      gl.disable(gl.DEPTH_TEST);
+      gl.disable(gl.BLEND);
+      gl.useProgram(prog);
+      gl.bindVertexArray(vao);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, phase); gl.uniform1i(U.uPhase, 0);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, air); gl.uniform1i(U.uAir, 1);
+      gl.uniformMatrix4fv(U.uInvVP, false, invVP);
+      gl.uniform3f(U.uCamPos, camPos[0], camPos[1], camPos[2]);
+      gl.uniform1f(U.uTime, params.time || 0);
+      gl.uniform1f(U.uBubbleField, 1.0);
+      gl.uniform1f(U.uRhoIce, params.rhoIce ?? 0.917);
+      gl.uniform1f(U.uBoilT, params.boilT ?? 373.15);
+      gl.uniform1f(U.uSupercrit, params.supercrit ? 1.0 : 0.0);
+      gl.uniform1f(U.uSubId, 0.0);
+      gl.uniform1f(U.uDropSector, 0.0);
+      gl.uniform4fv(U.uPlate, params.plates || noPlates);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    },
+  };
+}

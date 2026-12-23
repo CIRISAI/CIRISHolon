@@ -1,0 +1,6 @@
+279810 reads: the place given back within 1.32e-11 in elements of shape 0; T outside its nodes' range by 0.00e+0 of itself at most
+boiling at 1 atm: element 7877, T 373.1248313826125 K; steam's own pressure at the sheet's volume 101325.044 Pa (0.0000% off); the liquid's volume 0.0010434415683189618 against the equation's at (T, p) 0.0010434414827639766 (8.20e-8 of itself); Gibbs energies apart by 3.166 J/kg, bar (dh/T) 0.1 K = 604.7 J/kg; heat -2256.470 kJ/kg
+melting at 1 atm: element 3282, phases 2 1, T 273.15238208257153 K (273.152519: -1.37e-4 K off), heat 333.426 kJ/kg (-0.001% off 333.43)
+scenes: the eleven states' temperatures within 3.41e-13 K of the temperature asked
+lines: steam's line rises at 48 steps and falls at 0; the melting line: -----------------------------------++++++++
+sound speed at the middles of steam and liquid elements under 600 K: within 1.37% (element 1817, 251.90 K, 1095.2 kg/m3)

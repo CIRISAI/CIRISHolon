@@ -1,0 +1,36 @@
+15 cells a side, heat's clock 2.0e+10
+stage: faces all, 300 K, 1 atm, 10 s
+t    0.0     1.00 atm ice   0.0% steam  0.00% | 7:300.0 | 6:300.0 | 5:300.0 | 4:300.0 | 3:300.0 | 2:300.0 | 1:300.0 | 0:300.0
+t   10.0     1.00 atm ice   0.0% steam  0.00% | 7:300.0 | 6:300.0 | 5:300.0 | 4:300.0 | 3:300.0 | 2:300.0 | 1:300.0 | 0:300.0
+  wall x-  held at 300.0 K  heat in -1.361e+8 J  now -3.49e+6 W  water at it 300.00 K
+  wall x+  held at 300.0 K  heat in -1.361e+8 J  now -3.49e+6 W  water at it 300.00 K
+  wall y-  held at 300.0 K  heat in -1.361e+8 J  now -3.49e+6 W  water at it 300.00 K
+  wall y+  held at 300.0 K  heat in -1.361e+8 J  now -3.49e+6 W  water at it 300.00 K
+  floor    held at 300.0 K  heat in -6.594e+8 J  now -9.87e+6 W  water at it 300.00 K
+  top      held at 300.0 K  heat in -3.744e+8 J  now -1.29e+7 W  water at it 300.00 K
+stage: faces all, 300 K, 1 atm, 60 s, 0 G
+t   10.0     1.00 atm ice   0.0% steam  0.00% | 7:300.0 | 6:300.0 | 5:300.0 | 4:300.0 | 3:300.0 | 2:300.0 | 1:300.0 | 0:300.0
+t   20.0     1.00 atm ice   0.0% steam  0.00% | 13:300.0 | 12:300.0 | 11:300.0 | 10:300.0 | 9:300.0 | 8:300.0 | 7:300.0 | 6:300.0 | 5:300.0 | 4:299.9 | 3:299.9 | 2:299.9 | 1:299.9 | 0:300.0
+t   30.0     1.00 atm ice   0.0% steam  0.00% | 14:300.0 | 13:300.0 | 12:300.0 | 11:300.0 | 10:300.0 | 9:300.0 | 8:300.0 | 7:300.0 | 6:300.0 | 5:300.0 | 4:300.0 | 3:299.9 | 2:299.9 | 1:299.9 | 0:300.0
+t   40.0     1.00 atm ice   0.0% steam  0.00% | 14:300.0 | 13:300.0 | 12:300.0 | 11:300.0 | 10:300.0 | 9:300.0 | 8:300.0 | 7:300.0 | 6:300.0 | 5:300.0 | 4:300.0 | 3:300.0 | 2:300.0 | 1:299.9 | 0:300.0
+t   50.0     1.00 atm ice   0.0% steam  0.00% | 14:300.0 | 13:300.0 | 12:300.0 | 11:300.0 | 10:300.0 | 9:300.0 | 8:300.0 | 7:300.0 | 6:300.0 | 5:300.0 | 4:300.0 | 3:300.0 | 2:300.0 | 1:300.0 | 0:300.0
+t   60.0     1.00 atm ice   0.0% steam  0.00% | 14:300.0 | 13:300.0 | 12:300.0 | 11:300.0 | 10:300.0 | 9:300.0 | 8:300.0 | 7:300.0 | 6:300.0 | 5:300.0 | 4:300.0 | 3:300.0 | 2:300.0 | 1:300.0 | 0:300.0
+t   70.0     1.00 atm ice   0.0% steam  0.00% | 14:300.0 | 13:300.0 | 12:300.0 | 11:300.0 | 10:300.0 | 9:300.0 | 8:300.0 | 7:300.0 | 6:300.0 | 5:300.0 | 4:300.0 | 3:300.0 | 2:300.0 | 1:300.0 | 0:300.0
+  wall x-  held at 300.0 K  heat in 1.880e+14 J  now 8.22e+11 W  water at it 300.00 K
+  wall x+  held at 300.0 K  heat in 1.880e+14 J  now 8.22e+11 W  water at it 300.00 K
+  wall y-  held at 300.0 K  heat in 1.880e+14 J  now 8.22e+11 W  water at it 300.00 K
+  wall y+  held at 300.0 K  heat in 1.880e+14 J  now 8.22e+11 W  water at it 300.00 K
+  floor    held at 300.0 K  heat in 2.213e+14 J  now 4.07e+5 W  water at it 300.00 K
+  top      held at 300.0 K  heat in 6.337e+12 J  now 9.64e+9 W  water at it 300.00 K
+stage: faces all, 300 K, 1 atm, 30 s, 1 G
+t   70.0     1.00 atm ice   0.0% steam  0.00% | 14:300.0 | 13:300.0 | 12:300.0 | 11:300.0 | 10:300.0 | 9:300.0 | 8:300.0 | 7:300.0 | 6:300.0 | 5:300.0 | 4:300.0 | 3:300.0 | 2:300.0 | 1:300.0 | 0:300.0
+t   80.0     1.00 atm ice   0.0% steam  0.00% | 7:300.2 | 6:300.4 | 5:300.4 | 4:300.3 | 3:300.2 | 2:300.1 | 1:300.1 | 0:299.9
+t   90.0     1.00 atm ice   0.0% steam  0.00% | 7:300.0 | 6:300.1 | 5:300.2 | 4:300.3 | 3:300.2 | 2:300.2 | 1:300.1 | 0:300.1
+t  100.0     1.00 atm ice   0.0% steam  0.00% | 7:300.0 | 6:300.1 | 5:300.1 | 4:300.1 | 3:300.1 | 2:300.1 | 1:300.1 | 0:300.0
+  wall x-  held at 300.0 K  heat in -4.544e+14 J  now -1.30e+11 W  water at it 300.03 K
+  wall x+  held at 300.0 K  heat in -4.544e+14 J  now -1.30e+11 W  water at it 300.03 K
+  wall y-  held at 300.0 K  heat in -4.544e+14 J  now -1.30e+11 W  water at it 300.03 K
+  wall y+  held at 300.0 K  heat in -4.544e+14 J  now -1.30e+11 W  water at it 300.03 K
+  floor    held at 300.0 K  heat in -4.328e+14 J  now 2.01e+12 W  water at it 300.04 K
+  top      held at 300.0 K  heat in -1.864e+15 J  now -1.31e+13 W  water at it 300.01 K
+ticks 5694, off the sheet 0, isobar reads failed 0, guards 0, books' gap -1.44e+3 J (4.7e-15 of the energy held), water kept 100.00%, 8.6x real time

@@ -1167,6 +1167,26 @@ else
   no "end pages gate needs node, which is not on PATH (NOT skipped)"
 fi
 
+# THE WATER CUBE PAGE, RUN (docs/water-cube/smoke.mjs). The page's engine is one script generated from the
+# engine's sources under conformance/water_observatory/cube_port/pages_wip/docs/water-cube-engine/, and its
+# sheet is a copy of kernel/sheet5.bin. The check reads both against their sources, reads that every element
+# the page's script asks for is in the page, and runs the engine through the page's own messages: with no
+# face held a 213 K setting freezes nothing, and with the top face held ice forms, the heat leaves through
+# that face alone and the water at it is the coldest. The first of those two runs is the plant of the second.
+#
+#     DEMONSTRATED FAILING CASES (t_smoke_plants.mjs beside the engine's sources): an element taken out of
+#     the page, one changed byte of the page's sheet, a changed source with the page's engine not rebuilt, an
+#     engine that cools every cell with no face held, and a held top face that acts at the floor each fail
+#     the check on their own line.
+if command -v node >/dev/null 2>&1; then
+  node ../docs/water-cube/smoke.mjs >/dev/null 2>&1 \
+    && ok "water cube page: its engine and its sheet are their sources', and heat passes only through a held face" \
+    || { node ../docs/water-cube/smoke.mjs 2>&1 | sed 's/^/    /'; \
+         no "water cube page: its engine and its sheet are their sources', and heat passes only through a held face"; }
+else
+  no "water cube page gate needs node, which is not on PATH (NOT skipped)"
+fi
+
 # The archive: root documents as they stood before a rewrite, never edited again.
 for d in ../archive/*/; do
   (cd "$d" && sha256sum -c --quiet SHA256SUMS >/dev/null 2>&1) \

@@ -1,0 +1,20 @@
+15 cells a side, heat's clock 2.0e+10
+stage: faces all, 310 K, 12000 atm, 150 s
+t    0.0     1.00 atm ice   0.0% steam  0.00% | 7:300.0 | 6:300.0 | 5:300.0 | 4:300.0 | 3:300.0 | 2:300.0 | 1:300.0 | 0:300.0
+t   15.0  1.00e+3 atm ice   0.0% steam  0.00% | 7:310.3 | 6:310.3 | 5:309.2 | 4:308.3 | 3:308.0 | 2:308.4 | 1:309.4 | 0:310.6
+t   30.0  1.20e+4 atm ice   1.8% steam  0.00% | 8:313.8 i1 | 7:313.7 i1 | 6:313.6 i5 | 5:314.4 i5 | 4:320.7 i1 | 3:324.9 i0 | 2:325.6 i0 | 1:322.6 i1 | 0:316.0 i4
+t   45.0  1.20e+4 atm ice  13.6% steam  0.00% | 5:313.0 i24 | 4:314.9 i11 | 3:316.7 i7 | 2:317.0 i5 | 1:315.7 i7 | 0:313.2 i29
+t   60.0  1.20e+4 atm ice  30.8% steam  0.00% | 5:312.6 i41 | 4:313.1 i28 | 3:313.9 i21 | 2:314.1 i18 | 1:313.6 i24 | 0:312.8 i54
+t   75.0  1.20e+4 atm ice  46.4% steam  0.00% | 5:312.5 i59 | 4:312.7 i35 | 3:312.7 i30 | 2:312.7 i31 | 1:312.7 i44 | 0:311.9 i81
+t   90.0  1.20e+4 atm ice  61.0% steam  0.00% | 5:312.2 i76 | 4:312.7 i43 | 3:312.8 i36 | 2:312.7 i45 | 1:312.3 i72 | 0:311.1 i97
+t  105.0  1.20e+4 atm ice  74.5% steam  0.00% | 5:311.8 i95 | 4:312.6 i53 | 3:312.7 i46 | 2:312.6 i67 | 1:311.9 i92 | 0:310.6 i100
+t  120.0  1.20e+4 atm ice  85.4% steam  0.00% | 5:311.2 i100 | 4:312.5 i65 | 3:312.6 i64 | 2:312.2 i89 | 1:311.3 i100 | 0:310.4 i100
+t  135.0  1.20e+4 atm ice  93.6% steam  0.00% | 5:310.8 i100 | 4:312.4 i80 | 3:312.4 i85 | 2:311.7 i99 | 1:310.9 i100 | 0:310.3 i100
+t  150.0  1.20e+4 atm ice  98.9% steam  0.00% | 5:310.5 i100 | 4:311.7 i96 | 3:311.7 i98 | 2:311.1 i100 | 1:310.6 i100 | 0:310.2 i100
+  wall x-  held at 310.0 K  heat in -1.319e+17 J  now -1.53e+14 W  water at it 310.14 K
+  wall x+  held at 310.0 K  heat in -1.319e+17 J  now -1.53e+14 W  water at it 310.14 K
+  wall y-  held at 310.0 K  heat in -1.319e+17 J  now -1.53e+14 W  water at it 310.14 K
+  wall y+  held at 310.0 K  heat in -1.319e+17 J  now -1.53e+14 W  water at it 310.14 K
+  floor    held at 310.0 K  heat in -2.162e+17 J  now -2.92e+14 W  water at it 310.18 K
+  top      held at 310.0 K  heat in -4.104e+17 J  now -1.58e+15 W  water at it 310.49 K
+ticks 23257, off the sheet 0, isobar reads failed 0, guards 0, books' gap 1.28e+3 J (6.6e-16 of the energy held), water kept 100.00%, 3.3x real time

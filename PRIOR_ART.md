@@ -163,6 +163,8 @@ response in part, benchmark excerpt. The newer joint-encounter results need thei
 | C109 | A weak bit read at the zone's corners from quasi-energy `0` or `pi`, carried off them by the beat's parity and the motion along the read (`lean/CIRISHolon/NuWeakRead.lean`, `weakRead_corner`, `weakRead_table`; `conformance/unify/WEAK_READ_NOTE.md`) | the `0` and `pi` invariants of split-step walks, arXiv:1511.04230, arXiv:1401.2673; doublers' quantum numbers, hep-lat/9901024, arXiv:2604.13146 | **Close relatives**; no assignment of weak isospin off the corners found. | search summary only |
 | C112 | The coarse clock's registers: what a level's block gives up through a side is put in an integer register of that side and handed to the coarser neighbour at the coarser level's step, the division's remainder kept, so one ledger of energy closes to the unit over 25 levels each on its own tick (`engine/kernel/briefs/CLOCK.md`, B4; `engine/kernel/S5T_RESULTS.md`, C3) | Berger and Colella, "Local adaptive mesh refinement for shock hydrodynamics", J. Comput. Phys. 82, 64 (1989), doi:10.1016/0021-9991(89)90035-1 | **Convergent finding, credited.** A register of the fluxes through a boundary between a fine grid and a coarse one, and the coarse cell corrected from it so that the scheme conserves (refluxing), on grids refined in time as in space, are theirs. Ours: the carried quantity is an integer, so the ledger's bound is 0, and a register's remainder waits for the next delivery. | not read: the publisher's host and the open copies are outside the session's network. The record, and refluxing as later papers describe it, from a web search on 2026-12-23 |
 | C113 | Ice and liquid read from one integer of energy a composite: `w(u)` is `rs·u` at `u ≤ 0`, 0 across the latent heat and `rl·(u − ell)` above it, and the ice fraction is `1 − u/ell` between (`engine/kernel/briefs/CLOCK.md`, B4 and B10) | The enthalpy formulation of a melting front, as in Voller and Cross, "Accurate solutions of moving boundary problems using the enthalpy method", Int. J. Heat Mass Transfer 24, 545 (1981), doi:10.1016/0017-9310(81)90062-4, whose abstract names its implementations of the time conventional | **Convergent finding, credited.** One energy variable from which the temperature and the phase are read, so that no front is tracked, is the enthalpy method's. Ours: the energy is an integer, and the steps are the clock's. | abstract only, through a web search on 2026-12-23; the volume and page as recalled |
+| C114 | A composite's phases and their shares read from its volume and its energy: over that plane the states of two phases fill the band of straight tie-lines between the two phases' lines and the states of three fill a flat triangle, so a read is a search for an element and an interpolation inside it, with the lever rule exact (`engine/kernel/briefs/PHASES.md`, §1, B6 and B7) | Gibbs, "A Method of Geometrical Representation of the Thermodynamic Properties of Substances by Means of Surfaces", Trans. Connecticut Acad. II, 382 to 404 (December 1873): the surface of volume, entropy and energy, whose states of two phases are its ruled bands and whose states of three are a plane triangle | **Convergent finding, credited.** That the states where phases stand together are flat in the variables that add, with the lever's shares along a tie-line and inside the triangle, is Gibbs's. Ours: the plane is volume and energy, the two totals a composite carries; the surface is a mesh whose elements follow the phase lines; and the read's arithmetic is fixed to the bit. | not read: the volume and pages are as one reprint's header gives them, through a web search on 2026-12-23; what the paper holds is as recalled |
+| C115 | The sheet as a flow's equation of state: the temperature, the pressure and the sound speed looked up from volume and energy in a table laid before the run, with no iteration, the last element found serving as the next read's hint (`engine/kernel/briefs/PHASES.md`, B8 and B9) | IAPWS G13-15, "Guideline on the Fast Calculation of Steam and Water Properties with the Spline-Based Table Look-Up Method (SBTL)" (2015), the work of Kunick, Kretzschmar, Gampe, di Mare and others, whose spline functions of `(v, u)` stand on IAPWS-IF97 and IAPWS-95 and are written for flow codes; the tabulated equations of state of flow codes at large, among them the SESAME library of Los Alamos | **Close relatives.** A table over volume and energy read inside a flow code with no iteration is established practice, and SBTL's splines are closer to their source than this sheet's bilinear elements. Ours: the elements follow the phase lines, so a band of two phases and a triangle of three are elements of their own; the ices are in it; and the read equals a referee by bits. | the guideline's title, year and list of contents and one paper's abstract, through a web search on 2026-12-23; SESAME as recalled |
 
 ### The exact simulator, circuits and closure
 
@@ -359,6 +361,22 @@ its `README.md`.
   Jordan and Hesse, arXiv:2011.12502 (Earth Planet. Sci. Lett., 2021, doi:10.1016/j.epsl.2021.116886). None
   read: their hosts are outside the session's network. The package is a third party's implementation of the
   formulations, and the fit is as a web search's summary states it.
+- **The sheet's sources** (`engine/kernel/briefs/PHASES.md` §2; `engine/kernel/sheet5.bin`): steam and the
+  liquid are IAPWS-95, Wagner and Pruß (2002) as above, evaluated by the Python package `iapws` 1.5.5. The
+  ices are read through the package SeaFreeze 1.1.3 (its phases `Ih`, `II`, `III`, `V`, `VI` and
+  `VII_X_French`): ice Ih, Feistel and Wagner (2006) as above; ices II, III, V and VI, Journaux and others,
+  "Holistic approach for studying planetary hydrospheres: Gibbs representation of ices thermodynamics,
+  elasticity, and the water phase diagram to 2,300 MPa", J. Geophys. Res. Planets 125, e2019JE006176 (2020),
+  doi:10.1029/2019JE006176, arXiv:1907.09598; ice VII, French and Redmer, "Construction of a thermodynamic
+  potential for the water ices VII and X", Phys. Rev. B 91, 014308 (2015), doi:10.1103/PhysRevB.91.014308.
+  The sheet's triple points are set beside the reference points of IAPWS R14-08(2011), "Revised Release on
+  the Pressure along the Melting and Sublimation Curves of Ordinary Water Substance", and of Wagner,
+  Riethmann, Feistel and Harvey, J. Phys. Chem. Ref. Data 40, 043103 (2011), doi:10.1063/1.3657937, as the
+  package `iapws` codes them. The declared line of ice VI with ice VII is drawn through 278 K and 2,100 MPa,
+  the point of ices VI, VII and VIII as water's phase tables commonly give it (near 5 °C and 2.1 GPa on the
+  London South Bank University water pages, through a web search); its first source was not traced. None
+  read: the two packages are third parties' implementations, read as their source text and run. The sheet's
+  distance from them is in `PHASES.md` §2, and the build's gate holds IAPWS-95 again in its own text.
 - **The lattice chains and circuits** are tested against the referees named in "The gauge and
   tensor-network lane" and "The exact simulator" below.
 
@@ -616,6 +634,13 @@ record gives them and **not verified**:
   and others, Feistel and Wagner, and Slack, the arXiv number and authors of Carnahan and others, and
   Stefan's 1889 volume and page are as a web search returned them that day. Written from memory and not
   looked up: Voller and Cross's volume and page, and Carslaw and Jaeger's section number.
+- The phases' citations (rows C114 and C115 and "The sheet's sources"): Crossref and arXiv's index are
+  outside the session's network on 2026-12-23. As a web search returned them that day: Gibbs's volume and
+  pages, from one reprint's header; the journal, volume, article number and DOI of Journaux and others and of
+  French and Redmer; the title, year and authors' names of IAPWS G13-15; the title of IAPWS R14-08 and the
+  DOI of Wagner, Riethmann, Feistel and Harvey; the point near 5 °C and 2.1 GPa. Written from memory and not
+  looked up: that paper's article number 043103; the SESAME library; what Gibbs's paper says of the ruled
+  bands and the plane triangle.
 - Every citation in "The exact simulator", "The gauge and tensor-network lane" and the sweep of
   November 2026 other than those named above: verified by their own sweeps as those sections say,
   not looked up again here.

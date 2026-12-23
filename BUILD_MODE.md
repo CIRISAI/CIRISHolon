@@ -209,6 +209,15 @@ what the clock leaves out: the mass of a composite, its momentum and its pressur
 5. The allocator's price for each composite (was campaign 151).
 6. The model's own heat and ice constants, each a first measurement.
 
+**The page stands ahead of the queue**, on the research lead's word of 2026-12-23: `docs/water-cube/` runs a
+JavaScript prototype of items 1 and 2, in floating point, and claims no certified result. Item 1's brief is written
+(`engine/kernel/briefs/PHASES.md`) and its sheet of published values is the one the page reads
+(`engine/kernel/sheet5.bin`); item 2 has no brief. In the prototype heat enters and leaves through the cube's six
+faces alone, each held at a temperature or closed, as the clock's faces are. Ice grows down from a top face held at
+213 K, steam forms at a floor held at 640 K, three phases stand together at 273.16 K under 0.006 atm, and ices VI
+and VII form under 12,000 and 50,000 atm. Its waves slosh and do not overturn: a cell is 105 m across. Item 3 is that
+page on the kernel's modules.
+
 `TIERS.md` fences the cube's dynamics until the rungs beneath certify. The clock stands inside that fence as a
 declared model: real water's values in a declared row, the arithmetic exact, and nothing claimed about the derived
 water. Items 1 and 2 are built the same way, and whether the fence's words change is the research lead's.

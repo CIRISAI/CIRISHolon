@@ -1,7 +1,11 @@
 // Scratch (not for the repository): the cube engine under the page's controls.
 // The page gives a temperature, a pressure, a gravity and a tilt; the engine follows them at declared rates:
 //   the pressure medium moves toward the slider by at most PRATE decades a second;
-//   every cell trades heat with a bath at the slider's temperature, with the time constant TAU;
+//   heat comes in and goes out through the cube's six faces: a face is insulated or held at a temperature, and the
+//   temperature slider is the temperature of the held ones (which faces are held is the page's choice: all six, the
+//   top, the floor, one wall, none); heat is conducted on a clock RHEAT times faster than the waves';
+//   (faces: 'bath' is the rule this took the place of: every cell trades heat with a bath at the slider's temperature,
+//   with the time constant TAU, wherever the cell is in the cube);
 //   gravity and tilt act at once (the work they do is booked as the outside's);
 //   the lid lets no water through; steam pressing on it above the medium's pressure is condensed there and falls back
 //   (reflux: false lets that steam out instead, and above the critical pressure the fluid leaves either way).
@@ -9,37 +13,60 @@
 // of 300 m/s: the long-wave speed sqrt(g H) of a full cube at the gravity slider's top (3 G) is 249 m/s.
 import { Flow3, pool, settle, sheet, A24, EMPTY, UNDER, FULL } from './flow3.mjs';
 export const ATM = 101325, G0 = 9.80665, PRATE = 0.2, TAU = 15, PTOP = 6.0e4 * ATM, PBOT = 1e-3 * ATM, TLO = 205, THI = 690, TILTMAX = 60, SEEDTAU = 4;
+// Heat's clock: seconds of heat's time in a second of the cube's. An ice sheet under a top face 60 K below melting is
+// sqrt(2 k dT t / (rho L)) thick after the time t: 1,052 m of water at its melting point freeze through in 48,000 years,
+// which is 76 seconds of the cube at 2e10 (634 years a second). At 27 cells a side that rate is 0.85 of the most the
+// step's limit lets through between two cells of ice, so the three grids conduct alike.
+export const RHEAT = 2.0e10;
+// which faces the slider holds: sides 0 x-, 1 x+, 2 y-, 3 y+, 4 the floor, 5 the top (the coarse clock's numbering)
+export const HELD = { all: [1, 1, 1, 1, 1, 1], top: [0, 0, 0, 0, 0, 1], floor: [0, 0, 0, 0, 1, 0], wall: [1, 0, 0, 0, 0, 0], none: [0, 0, 0, 0, 0, 0] };
+export const SIDES = ['wall x-', 'wall x+', 'wall y-', 'wall y+', 'floor', 'top'];
 export class Cube {
   constructor(n = 27, o = {}) {
     this.n = n; const dx = 27 * A24 / n, dz = dx * 4 / 3; this.dx = dx; this.dz = dz;
-    this.F = new Flow3(n, n, n, dx, dx, dz, { pamb: ATM, openTop: true, lid: true, reflux: true, scan: true, guardHot: 780, guardCold: 208, ...o });
+    const { faces = 'all', heatRate = RHEAT, ...fo } = o; this.faces0 = faces; this.heatRate = heatRate;
+    this.F = new Flow3(n, n, n, dx, dx, dz, { pamb: ATM, openTop: true, lid: true, reflux: true, scan: true, guardHot: 780, guardCold: 208, ...fo });
     this.k = Math.sqrt(2 / dx ** 2 + 1 / dz ** 2); this.cfl = 0.45; this.push = [0, 0, 0]; this.ticks = 0; this.seeds = [];
     this.reset(300);
   }
   reset(T = 300, fill = 0.5) {
     const F = this.F, H = this.n * this.dz;
-    F.pamb = ATM; F.g = G0; F.gx = 0; F.gy = 0; F.bathT = 0;
+    F.pamb = ATM; F.g = G0; F.gx = 0; F.gy = 0; F.bathT = 0; F.heatRate = 0;
+    F.faceKind.fill(0); F.faceT.fill(0); F.wall.fill(0); F.facePow.fill(0); this.heat0 = [0, 0, 0, 0, 0, 0];
     for (const k of Object.keys(F.book)) F.book[k] = 0; F.off = 0; F.isoFail = 0;
     pool(F, T, () => fill * H);
     this.dt = this.cfl / (1700 * this.k); settle(F, this.dt, 300); F.time = 0; F.steps = 0;
-    this.ctl = { T, p: ATM, g: G0, tx: 0, ty: 0 }; F.bathT = T; F.bathTau = TAU;
+    this.ctl = { T, p: ATM, g: G0, tx: 0, ty: 0, faces: this.faces0 }; F.bathTau = TAU; this.hold();
     this.m0 = F.totals().m; this.I0 = F.kept(); this.B0 = F.booked(); this.push = [0, 0, 0]; this.seeds = [];
   }
   // the page's sliders: kelvin, atmospheres, Earth gravities, degrees
-  set({ tempK, pressAtm, gravG, tiltXDeg, tiltYDeg }) {
+  set({ tempK, pressAtm, gravG, tiltXDeg, tiltYDeg, faces, heatRate }) {
     const c = this.ctl;
+    if (faces !== undefined && (faces === 'bath' || HELD[faces])) c.faces = faces;
+    if (heatRate !== undefined && heatRate >= 0) this.heatRate = heatRate;
     if (tempK !== undefined) c.T = Math.min(THI, Math.max(TLO, tempK));
     if (pressAtm !== undefined) c.p = Math.min(PTOP, Math.max(PBOT, pressAtm * ATM));
     if (gravG !== undefined) c.g = Math.max(0, gravG) * G0;
     if (tiltXDeg !== undefined) c.tx = Math.min(TILTMAX, Math.max(-TILTMAX, tiltXDeg)) * Math.PI / 180;
     if (tiltYDeg !== undefined) c.ty = Math.min(TILTMAX, Math.max(-TILTMAX, tiltYDeg)) * Math.PI / 180;
   }
+  // the faces as the controls have them: the held ones at the slider's temperature, the others insulated
+  hold() {
+    const F = this.F, c = this.ctl;
+    if (c.faces === 'bath') { F.bathT = c.T; F.heatRate = 0; F.faceKind.fill(0); return; }
+    F.bathT = 0; F.heatRate = this.heatRate; const h = HELD[c.faces];
+    // heat0: each face's heat when it was last switched between held and insulated (faceStats counts `since` from there)
+    for (let s = 0; s < 6; s++) { if (F.faceKind[s] !== h[s]) this.heat0[s] = this.faceHeat(s); F.faceKind[s] = h[s]; F.faceT[s] = h[s] ? c.T : 0; }
+  }
+  // the heat that has come into the water through a face since the start. The lid's condenser is at the top face: the
+  // heat it takes from the steam it turns back is in the top face's number.
+  faceHeat(s) { return this.F.wall[s] - (s === 5 ? this.F.book.lid : 0); }
   // a shove: metres a second squared along x, y and up, dying away over about a second and a half
   shove(ax, ay, az = 0) { this.push[0] += ax; this.push[1] += ay; this.push[2] += az; }
   tick() {
     const F = this.F, c = this.ctl, dt = this.dt;
     if (F.pamb !== c.p) { const want = Math.log10(c.p / F.pamb), lim = PRATE * dt; F.setPamb(Math.abs(want) <= lim ? c.p : F.pamb * Math.pow(10, Math.sign(want) * lim)); }
-    F.bathT = c.T;
+    this.hold();
     const gz = c.g * Math.cos(c.tx) * Math.cos(c.ty) - this.push[2]; F.setG(gz > 0 ? gz : 0);
     F.gx = c.g * Math.sin(c.tx) + this.push[0]; F.gy = -c.g * Math.cos(c.tx) * Math.sin(c.ty) + this.push[1];
     if (this.seeds.length) { this.lines(); this.chill(dt); }
@@ -72,7 +99,8 @@ export class Cube {
   // The page's ice seed. In this engine ice needs no seed (water is whatever the sheet says its totals are), so the button
   // takes heat out of a patch of the pool's surface: enough to bring its two top cells of water to the melting point and
   // freeze half of them, taken over SEEDTAU seconds from whichever cells are then the top of the water there. No cell is
-  // cooled more than two kelvin below melting. The bath's books take the heat. Returns the columns seeded.
+  // cooled more than two kelvin below melting. The top face's book takes the heat (the bath's, under faces: 'bath').
+  // Returns the columns seeded.
   seed(xn, yn) {
     const F = this.F, n = this.n; this.lines(); if (!(this.tMelt === this.tMelt)) return 0;
     const ci = Math.min(n - 1, Math.max(0, Math.floor(xn * n))), cj = Math.min(n - 1, Math.max(0, Math.floor(yn * n))), r = Math.max(1, Math.round(n / 9)); let done = 0;
@@ -96,7 +124,7 @@ export class Cube {
       for (let k = n - 1, seen = 0; k >= 0 && seen < 2; k--) {
         const c = k * SZ + sd.col; if (F.ST[c] === EMPTY || F.FL[c] + F.FI[c] < 0.05) continue; seen++;
         if (F.XI[c] > 0.9 || F.T[c] < this.tMelt - 2) continue;
-        F.E[c] -= dq; F.book.bath -= dq; sd.left -= dq; took = true; break;
+        F.E[c] -= dq; if (F.heatRate > 0) { F.wall[5] -= dq; F.book.faces -= dq; } else F.book.bath -= dq; sd.left -= dq; took = true; break;
       }
       sd.idle = took ? 0 : sd.idle + dt;
       if (sd.left > 1e-9 * sd.rate && sd.idle < 10) this.seeds[w++] = sd;     // a seed that finds no cell to cool for ten seconds is dropped
@@ -105,10 +133,23 @@ export class Cube {
   }
   // run for a span of the cube's time, or until the wall-clock budget is spent
   advance(seconds, budgetMs = Infinity) { const F = this.F, t1 = F.time + seconds, w0 = performance.now(); let n = 0; while (F.time < t1) { this.tick(); n++; if (budgetMs < Infinity && performance.now() - w0 > budgetMs) break; if (F.off > 0) break; } return n; }
+  // each face: held or not and at what temperature, the heat coming into the water through it (pow: watts of the cube's
+  // time; heat: joules since the start; since: joules since the face was last switched between held and insulated), and
+  // the mean temperature of the water that touches it (not a number where none does).
+  faceStats() {
+    const F = this.F, { nx, ny, nz, SZ, T, ST, HH } = F, out = []; const tw = [0, 0, 0, 0, 0, 0], ww = [0, 0, 0, 0, 0, 0];
+    const add = (s, c, w) => { if (c >= 0 && ST[c] !== EMPTY && w > 0) { tw[s] += w * T[c]; ww[s] += w; } };
+    const h = (c) => ST[c] === FULL ? 1 : F.PHI[c];
+    for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) { const r = (k * ny + j) * nx; add(0, r, h(r)); add(1, r + nx - 1, h(r + nx - 1)); }
+    for (let k = 0; k < nz; k++) for (let i = 0; i < nx; i++) { const a = k * SZ + i, b = a + (ny - 1) * nx; add(2, a, h(a)); add(3, b, h(b)); }
+    for (let q = 0; q < SZ; q++) { add(4, q, 1); add(5, F.surface(q), 1); }
+    for (let s = 0; s < 6; s++) { const q = this.faceHeat(s); out.push({ kind: F.faceKind[s], T: F.faceT[s], pow: F.facePow[s], heat: q, since: q - this.heat0[s], water: ww[s] > 0 ? tw[s] / ww[s] : NaN }); }
+    return out;
+  }
   stats() {
     const F = this.F, { M, T, XV, XI, FI, ST, V } = F; let tm = 0, mm = 0, mi = 0, mv = 0, vi = 0, tmin = 1e9, tmax = 0, n = [0, 0, 0];
     for (let q = 0; q < M.length; q++) { n[ST[q]]++; if (ST[q] === EMPTY) continue; const m = M[q]; mm += m; tm += m * T[q]; mi += m * XI[q]; mv += m * XV[q]; vi += FI[q] * V; if (T[q] < tmin) tmin = T[q]; if (T[q] > tmax) tmax = T[q]; }
     return { time: F.time, ticks: this.ticks, dt: this.dt, n: this.n, g: F.g, iceVol: vi, steamMass: mv, p: F.pamb, pSet: this.ctl.p, tSet: this.ctl.T, tMean: tm / (mm || 1), tMin: tmin, tMax: tmax, mass: mm, left: mm / this.m0, ice: mi / (mm || 1), vapour: mv / (mm || 1), rhoIce: vi > 0 ? mi / vi : 0,
-      out: F.book.outM / this.m0, lid: F.book.lidM / this.m0, lidHeat: F.book.lid, gap: (F.kept() - this.I0) - (F.booked() - this.B0), off: F.off, isoFail: F.isoFail, guards: F.guards, cmax: F.cmax, pMax: F.pmaxNow, cells: n };
+      out: F.book.outM / this.m0, lid: F.book.lidM / this.m0, lidHeat: F.book.lid, faces: this.faceStats(), facesSet: this.ctl.faces, heatRate: F.heatRate, gap: (F.kept() - this.I0) - (F.booked() - this.B0), off: F.off, isoFail: F.isoFail, guards: F.guards, guardHeat: F.book.bath, cmax: F.cmax, pMax: F.pmaxNow, cells: n };
   }
 }

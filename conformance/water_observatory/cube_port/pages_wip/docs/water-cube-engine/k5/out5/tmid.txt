@@ -1,0 +1,3 @@
+27708 middles of steam and liquid elements (0 with no root):
+  outside the band 646.85 to 647.096 K: 27381 elements, mean 0.0142 K, worst 0.0949 K at element 21275 (steam, shape 1): sheet 638.7500 K, source 638.6551 K, rho 169.09
+  inside it: 327 elements, mean 0.0149 K, worst 0.1192 K at element 24123 (steam, shape 1): sheet 646.9730 K, source 646.8538 K, rho 295.01

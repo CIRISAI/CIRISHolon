@@ -1,0 +1,14 @@
+ok    the page's files are here (index.html, cube-draw.js, cube-engine.js, walk-engine.js, sheet5.bin)
+ok    every element the page's script asks for is in the page (44 ids)
+ok    the page imports ./cube-draw.js
+ok    the page imports ./cube-engine.js
+ok    sheet5.bin is engine/kernel/sheet5.bin (2118808 bytes, sha256 1a7edd5460cf21d9ff57e40ef3990810b6be1f8758502719f5936c89016d630d)
+ok    walk-engine.js is what its sources build (98572 characters)
+ok    no face held, set to 213 K, 40 s: no ice (0.00%), no heat through any face, the water at 300.00 K
+ok    no face held: the books close (the energy is off by 7.9e-15 of what is held), 100.00% of the water is kept, 0 cells are off the sheet
+ok    the top face held at 213 K, 40 s: 49.1% of the water is ice
+ok    the heat left through the top face (-7.219e+17 J into the water)
+ok    no heat moved through the floor or a wall
+ok    the water at the top face is colder (221.8 K) than the water at the floor (291.3 K)
+ok    the top face held: the books close (the energy is off by 3.1e-15 of what is held), 100.00% of the water is kept, 0 cells are off the sheet
+water cube page: all lines hold

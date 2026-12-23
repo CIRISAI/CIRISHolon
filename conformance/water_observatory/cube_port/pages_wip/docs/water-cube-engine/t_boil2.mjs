@@ -1,6 +1,7 @@
 // Scratch: the Boil button, layer by layer: where vapour sits inside the pool.
+// FACES=all (or top, floor, wall, none) runs this on the cube's faces; without it the heat is the bath's, the rule this file's logs were read on.
 import { Cube } from './cube_ctl.mjs'; import { EMPTY, UNDER, FULL } from './flow3.mjs';
-const n = +(process.argv[2] || 15), C = new Cube(n), F = C.F; C.set({ tempK: 466, pressAtm: 1 });
+const n = +(process.argv[2] || 15), C = new Cube(n, { faces: process.env.FACES || 'bath' }), F = C.F; C.set({ tempK: 466, pressAtm: 1 });
 for (const t of [60, 120, 170]) { C.advance(t - F.time); const s = C.stats(); console.log(`t ${t} s  T ${s.tMin.toFixed(1)}..${s.tMax.toFixed(1)}  steam ${(100 * s.vapour).toFixed(3)}%  lid ${(100 * s.lid).toFixed(2)}%  cells ${s.cells}`);
   for (let k = n - 1; k >= 0; k--) { let nv = 0, st = [0, 0, 0], dmin = 9, dsum = 0, tsum = 0, pmin = 1e99, pmax = 0, cnt = 0; for (let q = 0; q < n * n; q++) { const c = k * n * n + q; st[F.ST[c]]++; if (F.ST[c] === EMPTY) continue; cnt++; const d = F.FL[c] + F.FI[c]; dsum += d; tsum += F.T[c]; if (d < dmin) dmin = d; if (F.FV[c] > 0.02 && d > 0.2) nv++; if (F.P[c] < pmin) pmin = F.P[c]; if (F.P[c] > pmax) pmax = F.P[c]; }
     console.log(`  k${String(k).padStart(2)} E/U/F ${st.join('/').padEnd(10)} dense share mean ${(dsum / cnt).toFixed(3)} least ${dmin.toFixed(3)}  bubbly dense cells ${String(nv).padStart(3)}  T mean ${(tsum / cnt).toFixed(1)}  p ${(pmin / 101325).toFixed(1)}..${(pmax / 101325).toFixed(1)} atm`); } }

@@ -1,0 +1,2 @@
+70160 reads, 58531 on the sheet: the bucketed search and the search over every element differ at 0
+the bucketed search: answered at the second width 2, off the sheet after both 11629; elements tried a searched read 57.2

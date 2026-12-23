@@ -1,0 +1,24 @@
+kind 0 ice II                      four corners    184, three    8, folded 0, smallest corner as a share of the largest 0.4315
+kind 0 ice III                     four corners     32, three    8, folded 0, smallest corner as a share of the largest 0.3745
+kind 0 ice Ih                      four corners    288, three    8, folded 0, smallest corner as a share of the largest 0.2196
+kind 0 ice V                       four corners    210, three   12, folded 0, smallest corner as a share of the largest 0.3053
+kind 0 ice VI                      four corners    640, three   10, folded 0, smallest corner as a share of the largest 0.3674
+kind 0 ice VII                     four corners   1536, three   12, folded 0, smallest corner as a share of the largest 0.3145
+kind 0 liquid                      four corners  13677, three  191, folded 0, smallest corner as a share of the largest 0.2997
+kind 0 vapour                      four corners  13347, three  493, folded 0, smallest corner as a share of the largest 0.9677
+kind 1 ice II with ice V           four corners     23, three    0, folded 0, smallest corner as a share of the largest 0.9294
+kind 1 ice II with ice VI          four corners      1, three    0, folded 0, smallest corner as a share of the largest 0.8398
+kind 1 ice III with ice II         four corners      5, three    0, folded 0, smallest corner as a share of the largest 0.7690
+kind 1 ice III with ice V          four corners      5, three    0, folded 0, smallest corner as a share of the largest 0.9651
+kind 1 ice Ih with ice II          four corners     19, three    0, folded 0, smallest corner as a share of the largest 0.9099
+kind 1 ice Ih with ice III         four corners      7, three    0, folded 0, smallest corner as a share of the largest 0.9682
+kind 1 ice Ih with liquid          four corners     11, three    0, folded 0, smallest corner as a share of the largest 0.3384
+kind 1 ice V with ice VI           four corners     37, three    0, folded 0, smallest corner as a share of the largest 0.8462
+kind 1 ice VI with ice VII         four corners     65, three    0, folded 0, smallest corner as a share of the largest 0.9914
+kind 1 liquid with ice III         four corners      3, three    0, folded 0, smallest corner as a share of the largest 0.3097
+kind 1 liquid with ice V           four corners      9, three    0, folded 0, smallest corner as a share of the largest 0.3404
+kind 1 liquid with ice VI          four corners     27, three    0, folded 0, smallest corner as a share of the largest 0.4558
+kind 1 liquid with ice VII         four corners     64, three    0, folded 0, smallest corner as a share of the largest 0.0094
+kind 1 vapour with ice Ih          four corners     37, three    0, folded 0, smallest corner as a share of the largest 0.0033
+kind 1 vapour with liquid          four corners    120, three    1, folded 0, smallest corner as a share of the largest 0.0238
+folded in all: 0

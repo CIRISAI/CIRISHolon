@@ -1,9 +1,10 @@
 // Scratch: a random walk of the page's sliders. Every read must land on the sheet and the books must close.
 //   node t_walk.mjs [cells a side] [cube seconds] [seed]
+// FACES=all (or top, floor, wall, none) runs this on the cube's faces; without it the heat is the bath's, the rule this file's logs were read on.
 import { Cube, ATM, TLO, THI, PTOP, PBOT } from './cube_ctl.mjs';
 const n = +(process.argv[2] || 9), span = +(process.argv[3] || 600), seed0 = +(process.argv[4] || 1);
 let seed = seed0 >>> 0; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
-const C = new Cube(n, process.env.REFLUX === '0' ? { reflux: false } : {}); const F = C.F; let next = 0, moves = 0, worstGap = 0, big = 0, worstRel = 0, tBase = 0, refills = 0, lidM = 0; const w0 = performance.now(); let lastLog = 0;
+const C = new Cube(n, { faces: process.env.FACES || 'bath', ...(process.env.REFLUX === '0' ? { reflux: false } : {}) }); const F = C.F; let next = 0, moves = 0, worstGap = 0, big = 0, worstRel = 0, tBase = 0, refills = 0, lidM = 0; const w0 = performance.now(); let lastLog = 0;
 const now = () => tBase + F.time;
 const BUTTONS = [[300, 1], [213, 1], [466, 1], [273.16, 0.006], [305, 12000], [440, 50000], [665, 260]];
 while (now() < span) {

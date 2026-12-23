@@ -1,4 +1,4 @@
-// ---- the worker's loop: the page asks for cube time, the engine gives what it can, and hands back the two pictures ----
+// ---- the engine's loop: the page asks for cube time, the engine gives what it can, and hands back the two pictures ----
 const ATLAS_FLOATS = 512 * 512 * 4, DEBT_CAP = 0.25, FRAME_MS = 66, PUSH_MAX = 12;
 let SLICE_MS = 12;   // how long the engine runs before it looks at its messages again
 const T_CRIT = 647.096, P_CRIT = 22.064e6;   // water's critical point in IAPWS-95, the sheet's source for the fluid
@@ -35,7 +35,9 @@ function loop() {
     if (busy) chan.port2.postMessage(0); else setTimeout(loop, 8);
   } catch (e) { failed = true; postMessage({ t: 'error', msg: String((e && e.stack) || e) }); setTimeout(loop, 50); }
 }
-self.onmessage = (ev) => {
+// the page's messages. `set` carries the controls: tempK (the held faces' temperature), pressAtm, gravG, tiltXDeg,
+// tiltYDeg and faces (which faces are held: all, top, floor, wall, none).
+return (ev) => {
   const m = ev.data;
   try {
     switch (m.t) {

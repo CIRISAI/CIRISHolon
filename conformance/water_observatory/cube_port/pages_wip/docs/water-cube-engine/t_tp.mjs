@@ -1,8 +1,9 @@
 // Scratch: the triple-point button, looking at one column of cells.   node t_tp.mjs [cells=15] [seconds=120] [REFLUX=0]
+// FACES=all (or top, floor, wall, none) runs this on the cube's faces; without it the heat is the bath's, the rule this file's logs were read on.
 import { Cube, ATM } from './cube_ctl.mjs';
 import { EMPTY, UNDER, FULL, sheet } from './flow3.mjs';
 const n = +(process.argv[2] || 15), span = +(process.argv[3] || 120);
-const C = new Cube(n, process.env.REFLUX === '0' ? { reflux: false } : {}); const F = C.F;
+const C = new Cube(n, { faces: process.env.FACES || 'bath', ...(process.env.REFLUX === '0' ? { reflux: false } : {}) }); const F = C.F;
 C.set({ tempK: +(process.env.TB || 273.16), pressAtm: +(process.env.PA || 0.006) });
 const col = (i, j) => { let s = ''; for (let k = n - 1; k >= 0; k--) { const c = (k * n + j) * n + i; if (F.ST[c] === EMPTY) continue; s += `   k${String(k).padStart(2)} ${'EUF'[F.ST[c]]} m ${(F.M[c] / F.V).toExponential(2)} kg/m3  T ${F.T[c].toFixed(3)}  p ${F.P[c].toExponential(3)}  ice ${(100 * F.XI[c]).toFixed(2)}% steam ${(100 * F.XV[c]).toFixed(4)}% fill ${F.PHI[c].toFixed(3)}\n`; if (s.split('\n').length > 5) break; } return s; };
 for (const t of [5, 12, 20, 30, 45, 60, 90, span]) { if (t > span) break; C.advance(t - F.time); const s = C.stats();

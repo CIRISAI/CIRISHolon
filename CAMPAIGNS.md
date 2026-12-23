@@ -1723,7 +1723,9 @@ of the cube above the window holds one 64-bit integer of energy and steps on its
 read from the energy, and the ledger closes to the unit at every call. A view 330 µm across at level 11 with the
 cube around it steps in 10.5 µs a tick against the tick's own 97.4 µs of the water's time.
 On the research lead's word of 2026-12-23 the water cube is in build mode from here: no stake is written, and a
-capability is built from its brief in `engine/kernel/briefs/` (`BUILD_MODE.md`; `CLAUDE.md`, "How a build runs"). The register carries these as
+capability is built from its brief in `engine/kernel/briefs/` (`BUILD_MODE.md`; `CLAUDE.md`, "How a build runs"). On the same word the page
+`docs/water-cube/` runs a JavaScript prototype of the phases and the flow ahead of both builds, with heat passing through the cube's six
+faces alone, and claims no certified result (`BUILD_MODE.md` §10; the brief of the phases is `engine/kernel/briefs/PHASES.md`). The register carries these as
 statements `holonc` checks (`standard/registry/`): S5a as `kernel.water`, S5r as `kernel.water_rule` and S5m as
 `kernel.water_ground`, each naming its module and each certificate citing its record by digest and, where a CI
 gate reads it, the gate by its line; S5r's stake as `kernel.stake_s5r`, scored at (f); and S5m's as
@@ -1996,7 +1998,7 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
 | frame orientation | `omega/frame-orient1-run` | the instrument, in the bank ref |
 | the nucleus | `nucleus/path` | HADRON3D-G's draft 3 on main; further drafts and reviews in the bank ref |
 | kernel tiers | `kernel/draw-abi`, `kernel/d1`, `scaffold/s5`, `scaffold/q0` | work in progress, in the bank refs |
-| the water cube, S5a, S5b, S5r and S5m | `worktree-water-cube-relational-kernel` | S5a certified at branch (g) and shipped, `S5_RESULTS.md`; S5b read, its gates green and its branch not ruled, `S5B_RESULTS.md`; S5r read at branch (f), its gates green and its shipping not ruled, `S5R_RESULTS.md`; S5m read at branch (h), its gates green and its shipping not ruled, `S5M_RESULTS.md`; S5w read at branch (h), its nine gates green on two runs, `S5W_RESULTS.md`; S5t, the coarse clock, built from its brief with no stake, its eight tests green on two runs, `S5T_RESULTS.md`; on their own modules `kernel_s5.wasm`, `kernel_s5m.wasm`, `kernel_s5w.wasm` and `kernel_s5t.wasm`, SPEC_S5 Amendments 1 to 29; build mode from 2026-12-23, briefs in `engine/kernel/briefs/`; the milestone and campaigns 149 to 152 above (added 2026-12-22) |
+| the water cube, S5a, S5b, S5r and S5m | `worktree-water-cube-relational-kernel` | S5a certified at branch (g) and shipped, `S5_RESULTS.md`; S5b read, its gates green and its branch not ruled, `S5B_RESULTS.md`; S5r read at branch (f), its gates green and its shipping not ruled, `S5R_RESULTS.md`; S5m read at branch (h), its gates green and its shipping not ruled, `S5M_RESULTS.md`; S5w read at branch (h), its nine gates green on two runs, `S5W_RESULTS.md`; S5t, the coarse clock, built from its brief with no stake, its eight tests green on two runs, `S5T_RESULTS.md`; on their own modules `kernel_s5.wasm`, `kernel_s5m.wasm`, `kernel_s5w.wasm` and `kernel_s5t.wasm`, SPEC_S5 Amendments 1 to 29; build mode from 2026-12-23, briefs in `engine/kernel/briefs/`; the page `docs/water-cube/` on a JavaScript prototype of the phases and the flow, no certified result claimed; the milestone and campaigns 149 to 152 above (added 2026-12-22) |
 | unification | `unify/mesons-mps`, `explore/3c` | work in progress, in the bank refs (CELL1B, MASSES1B, WEAK-1 and WEAK-1B stakes and the weak module are on main) |
 
 ### Held

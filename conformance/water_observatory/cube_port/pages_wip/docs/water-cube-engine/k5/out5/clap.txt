@@ -1,0 +1,16 @@
+434 lenses (0 with both rows at one temperature): the chord's slope outside the two rows' Clapeyron slopes at 62
+  ice II + ice V         23 lenses; outside   0 (worst 0.00e+0 of the slope); chord from the ends' mean 2.77e-5; the ends apart by 8.01e-3 at most  
+  ice II + ice VI         1 lenses; outside   0 (worst 0.00e+0 of the slope); chord from the ends' mean 1.28e-5; the ends apart by 1.36e-2 at most  
+  ice III + ice II        5 lenses; outside   0 (worst 0.00e+0 of the slope); chord from the ends' mean 4.49e-4; the ends apart by 4.56e-2 at most  
+  ice III + ice V         5 lenses; outside   0 (worst 0.00e+0 of the slope); chord from the ends' mean 1.91e-5; the ends apart by 1.52e-2 at most  
+  ice Ih + ice II        19 lenses; outside   0 (worst 0.00e+0 of the slope); chord from the ends' mean 1.68e-5; the ends apart by 8.32e-3 at most  
+  ice Ih + ice III        7 lenses; outside   0 (worst 0.00e+0 of the slope); chord from the ends' mean 7.53e-5; the ends apart by 1.54e-2 at most  
+  ice Ih + liquid        11 lenses; outside   0 (worst 0.00e+0 of the slope); chord from the ends' mean 3.45e-3; the ends apart by 1.09e-1 at most  
+  ice V + ice VI         37 lenses; outside   0 (worst 0.00e+0 of the slope); chord from the ends' mean 6.53e-4; the ends apart by 1.01e+0 at most  
+  ice VI + ice VII       65 lenses; outside  61 (worst 9.81e-14 of the slope); chord from the ends' mean 9.96e-14; the ends apart by 4.69e-14 at most  el 1855, rows 251.30076873409593 and 252.5 K: chord 1.381039e+6, ends 1.381039e+6 1.381039e+6
+  liquid + ice III        3 lenses; outside   0 (worst 0.00e+0 of the slope); chord from the ends' mean 1.10e-2; the ends apart by 2.43e-1 at most  
+  liquid + ice V          9 lenses; outside   0 (worst 0.00e+0 of the slope); chord from the ends' mean 6.37e-4; the ends apart by 7.01e-2 at most  
+  liquid + ice VI        27 lenses; outside   0 (worst 0.00e+0 of the slope); chord from the ends' mean 1.70e-4; the ends apart by 4.60e-2 at most  
+  liquid + ice VII       64 lenses; outside   1 (worst 6.39e-4 of the slope); chord from the ends' mean 2.34e-1; the ends apart by 4.68e-1 at most  el 7110, rows 354.47256760678624 and 354.97256760678624 K: chord 9.923397e+6, ends 1.865837e+7 9.935312e+6
+  vapour + ice Ih        37 lenses; outside   0 (worst 0.00e+0 of the slope); chord from the ends' mean 6.05e-3; the ends apart by 2.50e-1 at most  
+  vapour + liquid       121 lenses; outside   0 (worst 0.00e+0 of the slope); chord from the ends' mean 2.26e-3; the ends apart by 1.70e-1 at most  

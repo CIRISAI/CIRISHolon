@@ -1,10 +1,11 @@
 // Scratch: the page's buttons through the controls (the medium follows the pressure slider, the bath the temperature slider).
 //   node t_buttons.mjs <button> [cells a side = 15] [cube seconds = 150] [REFLUX=0 lets steam out]
+// FACES=all (or top, floor, wall, none) runs this on the cube's faces; without it the heat is the bath's, the rule this file's logs were read on.
 import { Cube, ATM } from './cube_ctl.mjs';
 import { EMPTY, UNDER, FULL } from './flow3.mjs';
 const B = { liquid: [300, 1], freeze: [213, 1], boil: [466, 1], triple: [273.16, 0.006], ice6: [305, 12000], ice7: [440, 50000], sc: [665, 260], thaw: [295, 1] };
 const name = process.argv[2] || 'boil', n = +(process.argv[3] || 15), span = +(process.argv[4] || 150);
-const C = new Cube(n, process.env.REFLUX === '0' ? { reflux: false } : {}); const F = C.F; const w0 = performance.now();
+const C = new Cube(n, { faces: process.env.FACES || 'bath', ...(process.env.REFLUX === '0' ? { reflux: false } : {}) }); const F = C.F; const w0 = performance.now();
 if (name === 'thaw') { C.set({ tempK: 213, pressAtm: 1 }); C.advance(90); }
 if (name === 'slosh') C.shove(24 * 0.3, 16 * 0.3, 0); else C.set({ tempK: B[name][0], pressAtm: B[name][1] });
 let worst = 0, big = 0, lastT = -1e9;

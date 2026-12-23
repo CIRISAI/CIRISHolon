@@ -1,0 +1,16 @@
+9 cells a side, heat's clock 2.0e+10
+stage: faces top, 213 K, 1 atm, 120 s
+t    0.0     1.00 atm ice   0.0% steam  0.00% | 4:300.0 | 3:300.0 | 2:300.0 | 1:300.0 | 0:300.0
+t   30.0     1.00 atm ice  36.7% steam  0.00% | 4:219.3 i100 | 3:235.9 i100 | 2:272.8 i15 | 1:289.2 | 0:296.2
+t   60.0     1.00 atm ice  59.1% steam  0.00% | 4:218.3 i100 | 3:231.2 i100 | 2:246.2 i100 | 1:272.5 i16 | 0:281.4
+t   90.0     1.00 atm ice  80.2% steam  0.00% | 4:218.5 i100 | 3:230.8 i100 | 2:243.4 i100 | 1:254.6 i100 | 0:272.5 i11
+t  120.0     1.00 atm ice 100.0% steam  0.00% | 4:218.9 i100 | 3:231.4 i100 | 2:244.4 i100 | 1:256.0 i100 | 0:263.6 i100
+  top      held at 213.0 K  heat in -1.319e+18 J  now -6.30e+15 W  water at it 218.90 K
+stage: faces floor, 640 K, 1 atm, 90 s
+t  120.0     1.00 atm ice 100.0% steam  0.00% | 4:218.9 i100 | 3:231.4 i100 | 2:244.4 i100 | 1:256.0 i100 | 0:263.6 i100
+t  150.0     1.00 atm ice  37.3% steam  0.00% | 4:272.7 i100 | 3:272.9 i92 | 2:296.8 | 1:395.8 | 0:527.1
+t  180.0     1.00 atm ice  10.7% steam  0.00% | 4:273.2 i51 | 3:313.5 | 2:381.9 | 1:468.5 | 0:563.2
+t  210.0     1.00 atm ice   0.0% steam  0.00% | 5:325.6 | 4:327.8 | 3:367.0 | 2:428.4 | 1:502.4 | 0:579.4
+  floor    held at 640.0 K  heat in 2.772e+18 J  now 1.55e+16 W  water at it 579.38 K
+  top      insulated        heat in -1.319e+18 J  now -4.07e-63 W  water at it 325.61 K
+ticks 13523, off the sheet 0, isobar reads failed 0, guards 0, books' gap -7.17e+3 J (4.1e-15 of the energy held), water kept 100.00%, 37.3x real time

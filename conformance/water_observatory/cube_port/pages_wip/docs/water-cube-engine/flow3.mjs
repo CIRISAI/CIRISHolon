@@ -9,7 +9,13 @@
 //          not settled: falling or flying water
 //   EMPTY  no water
 // One step: transport (one set of mass fluxes for mass, energy and momentum), read, kick (pressure and weight),
-// exchange (light phases rise through heavy ones; vapour leaves an open surface), sources (the bath).
+// exchange (light phases rise through heavy ones; vapour leaves an open surface), conduct (heat between cells that
+// share a face and through the cube's six faces), sources (the bath, the guards).
+// Heat has two ways in and out, and a run uses one. The bath (bathT > 0): every cell trades heat with one outside
+// temperature, wherever it is in the cube. The faces (heatRate > 0), which are the coarse clock's (engine/kernel/briefs/
+// CLOCK.md, B2 and B4): each of the cube's six faces is insulated or held at a temperature, heat is conducted between
+// cells that share a face and between a held face and the water that touches it, and each face keeps a book of the heat
+// that crossed it. Sides: 0 x-, 1 x+, 2 y-, 3 y+, 4 z- (the floor), 5 z+ (the top).
 import { loadSheet } from './sheet2.mjs';
 
 export const sheet = loadSheet(new URL('./' + (process.env.SHEET || 'sheet4.json'), import.meta.url).pathname);
@@ -18,7 +24,8 @@ export const EMPTY = 0, UNDER = 1, FULL = 2;
 
 export class Flow3 {
   constructor(nx, ny, nz, dx, dy, dz, o = {}) {
-    Object.assign(this, { nx, ny, nz, dx, dy, dz, g: 9.80665, gx: 0, gy: 0, pamb: 101325, bathT: 0, bathTau: 10, bathC: 4186, openTop: false, damp: 0, holdX: false, slip: 0.35, cs: 1560, cq: 2, cl: 0.3, snap: true, lid: false, reflux: false, scan: false, guardHot: 0, guardCold: 0 }, o);
+    Object.assign(this, { nx, ny, nz, dx, dy, dz, g: 9.80665, gx: 0, gy: 0, pamb: 101325, bathT: 0, bathTau: 10, bathC: 4186, openTop: false, damp: 0, holdX: false, slip: 0.35, cs: 1560, cq: 2, cl: 0.3, snap: true, lid: false, reflux: false, scan: false, guardHot: 0, guardCold: 0,
+      heatRate: 0, kIce: 2.2, kLiq: 0.6, kVap: 0.03, cIce: 2100, cLiq: 4186, cVap: 1900, heatLim: 0.125, surfMin: 0.05 }, o);
     const NC = nx * ny * nz, NX = (nx + 1) * ny * nz, NY = nx * (ny + 1) * nz, NZ = nx * ny * (nz + 1);
     this.NC = NC; this.SZ = nx * ny;
     this.V = dx * dy * dz; this.AX = dy * dz; this.AY = dx * dz; this.AZ = dx * dy;
@@ -26,12 +33,16 @@ export class Flow3 {
     this.ST = new Uint8Array(NC); this.ST0 = new Uint8Array(NC); this.SET = new Uint8Array(NC); this.ICE = new Uint8Array(NC); this.LPH = new Int8Array(NC);
     this.ELV = new Int32Array(NC).fill(-1); this.ELP = new Int32Array(NC).fill(-1);
     this.WD.fill(1);
+    // the faces: kind 0 insulated, 1 held at faceT; wall[s] is the heat that has come into the water through side s (joules),
+    // facePow[s] the same a second of the cube's time, smoothed over half a second
+    this.faceKind = new Int8Array(6); this.faceT = new Float64Array(6); this.wall = new Float64Array(6); this.facePow = new Float64Array(6);
+    for (const n of ['KC', 'CC', 'HH', 'HQ']) this[n] = new Float64Array(NC);
     for (const n of ['PX', 'UX', 'MX', 'FMX', 'FEX', 'DPX', 'WVX', 'CRX']) this[n] = new Float64Array(NX);
     for (const n of ['PY', 'UY', 'MY', 'FMY', 'FEY', 'DPY', 'WVY', 'CRY']) this[n] = new Float64Array(NY);
     for (const n of ['PZ', 'UZ', 'MZ', 'FMZ', 'FEZ', 'DPZ', 'WVZ', 'CRZ']) this[n] = new Float64Array(NZ);
     this.MMIN = 1e-9 * this.V * 1000;
     this.time = 0; this.steps = 0; this.off = 0; this.courant = 0; this.cmax = 0; this.sig = 0; this.pmaxNow = 0; this.guards = 0; this.isoFail = 0; this.edgeP = -1; this.hHot = Infinity; this.hCold = -Infinity; this.retP = -1; this.hRet = NaN; this.reads = 0; this.eIso = -1; this.ladders = 0;
-    this.book = { ext: 0, bath: 0, wallPz: 0, wallPx: 0, wallPy: 0, lostM: 0, lostE: 0, lostH: 0, outM: 0, outE: 0, outH: 0, lid: 0, lidM: 0, damp: 0, flow: 0, turn: 0, vdp: 0 };
+    this.book = { ext: 0, bath: 0, wallPz: 0, wallPx: 0, wallPy: 0, lostM: 0, lostE: 0, lostH: 0, outM: 0, outE: 0, outH: 0, lid: 0, lidM: 0, damp: 0, flow: 0, turn: 0, vdp: 0, faces: 0 };
   }
   // cell (i, j, k) is c = (k ny + j) nx + i. Its x faces are c + (k ny + j) and that plus 1; its y faces c + k nx and
   // that plus nx; its z faces c and c + nx ny.
@@ -374,6 +385,78 @@ export class Flow3 {
       M[b] += md - mu; M[a] += mu - md; E[b] += ed - eu + w; E[a] += eu - ed;
     }
   }
+  // Heat by conduction. heatRate is the seconds of heat's time that pass in a second of the flow's: conduction through
+  // a hundred metres of water or ice takes centuries, so heat runs on a faster clock than the waves do, as the coarse
+  // clock runs above the window. The law is the clock's B4 on this engine's cells: a flux between two cells that share
+  // a face goes as the difference of their temperatures over the two half cells between their middles, each half cell
+  // with its own cell's conductivity (its phases by volume); a held face stands half a cell from the middle of a cell
+  // that touches it. Water that fills part of a cell under the medium is a layer on the cell's floor: it meets its
+  // side neighbours over the height the two layers share, the cell below over the whole floor, and the cell above not
+  // at all. The medium holds no heat and hinders none: the top face acts on the highest water of each column, steam
+  // and spray passed over (radiation between two black faces at 213 K and 300 K carries 343 W a square metre, 460 times
+  // what half a cell of water conducts at 15 cells a side). No flux takes a pair of cells more than heatLim of the way
+  // to one temperature in a step, so a cell with little heat in it (steam) cannot overshoot. Every flux is read from
+  // the temperatures of the last read and added at the end, so the order of the faces changes nothing.
+  conduct(dt) {
+    const tau = this.heatRate * dt; if (!(tau > 0)) return;
+    const { nx, ny, nz, SZ, dx, dy, dz, AX, AY, AZ, M, E, T, ST, SET, PHI, FL, FI, FV, XI, XV, KC, CC, HH, HQ, kIce, kLiq, kVap, cIce, cLiq, cVap, faceKind, faceT, wall, facePow } = this;
+    const lim = this.heatLim, NC = this.NC;
+    for (let c = 0; c < NC; c++) {
+      HQ[c] = 0;
+      if (ST[c] === EMPTY) { KC[c] = 0; CC[c] = 0; HH[c] = 0; continue; }
+      const s = FL[c] + FI[c] + FV[c]; KC[c] = s > 0 ? (FL[c] * kLiq + FI[c] * kIce + FV[c] * kVap) / s : 0;
+      CC[c] = M[c] * (XI[c] * cIce + XV[c] * cVap + (1 - XI[c] - XV[c]) * cLiq);
+      HH[c] = ST[c] === FULL ? 1 : PHI[c];
+    }
+    // between cells: a gives to b
+    const pair = (a, b, A, da, db) => {
+      const ka = KC[a], kb = KC[b]; if (!(ka > 0 && kb > 0 && A > 0)) return;
+      const dT = T[a] - T[b]; if (dT === 0) return;
+      let q = tau * A * dT / (da / ka + db / kb);
+      const cap = lim * Math.abs(dT) * CC[a] * CC[b] / (CC[a] + CC[b]); if (q > cap) q = cap; else if (q < -cap) q = -cap;
+      HQ[a] -= q; HQ[b] += q;
+    };
+    for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const c = (k * ny + j) * nx + i; if (ST[c] === EMPTY) continue;
+      if (i > 0 && ST[c - 1] !== EMPTY) pair(c - 1, c, AX * (HH[c - 1] < HH[c] ? HH[c - 1] : HH[c]), 0.5 * dx, 0.5 * dx);
+      if (j > 0 && ST[c - nx] !== EMPTY) pair(c - nx, c, AY * (HH[c - nx] < HH[c] ? HH[c - nx] : HH[c]), 0.5 * dy, 0.5 * dy);
+      if (k > 0 && ST[c - SZ] === FULL && (ST[c] === FULL || SET[c])) pair(c - SZ, c, AZ, 0.5 * dz, 0.5 * HH[c] * dz);
+    }
+    // through the held faces: w is what comes into the water
+    const W = [0, 0, 0, 0, 0, 0];
+    const touch = (s, c, A, d) => {
+      const kc = KC[c]; if (!(kc > 0 && A > 0 && d > 0)) return;
+      const dT = faceT[s] - T[c]; if (dT === 0) return;
+      let q = tau * A * kc * dT / d;
+      const cap = lim * Math.abs(dT) * CC[c]; if (q > cap) q = cap; else if (q < -cap) q = -cap;
+      HQ[c] += q; W[s] += q;
+    };
+    if (faceKind[0] || faceKind[1]) for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) {
+      const r = (k * ny + j) * nx;
+      if (faceKind[0] && ST[r] !== EMPTY) touch(0, r, AX * HH[r], 0.5 * dx);
+      if (faceKind[1] && ST[r + nx - 1] !== EMPTY) touch(1, r + nx - 1, AX * HH[r + nx - 1], 0.5 * dx);
+    }
+    if (faceKind[2] || faceKind[3]) for (let k = 0; k < nz; k++) for (let i = 0; i < nx; i++) {
+      const a = k * SZ + i, b = a + (ny - 1) * nx;
+      if (faceKind[2] && ST[a] !== EMPTY) touch(2, a, AY * HH[a], 0.5 * dy);
+      if (faceKind[3] && ST[b] !== EMPTY) touch(3, b, AY * HH[b], 0.5 * dy);
+    }
+    if (faceKind[4]) for (let q = 0; q < SZ; q++) if (ST[q] !== EMPTY) touch(4, q, AZ * (ST[q] === FULL || SET[q] ? 1 : HH[q]), 0.5 * HH[q] * dz);
+    if (faceKind[5]) for (let q = 0; q < SZ; q++) { const c = this.surface(q); if (c >= 0) touch(5, c, AZ, 0.5 * HH[c] * dz); }
+    let sum = 0;
+    for (let c = 0; c < NC; c++) if (HQ[c] !== 0) E[c] += HQ[c];
+    const sm = 1 - Math.exp(-dt / 0.5);
+    for (let s = 0; s < 6; s++) { wall[s] += W[s]; sum += W[s]; facePow[s] += (W[s] / dt - facePow[s]) * sm; }
+    this.book.faces += sum;
+  }
+  // the cell of column q (= j nx + i) that the top face acts on: the top cell when the water fills it, otherwise the
+  // highest cell that holds liquid or ice (steam and spray are passed over); -1 for a column with none
+  surface(q) {
+    const { nz, SZ, ST, FL, FI, surfMin } = this; const t = (nz - 1) * SZ + q;
+    if (ST[t] === FULL) return t;
+    for (let c = t; c >= 0; c -= SZ) if (ST[c] !== EMPTY && FL[c] + FI[c] >= surfMin) return c;
+    return -1;
+  }
   sources(dt) {
     if (this.bathT > 0) { const { M, E, T, ST, bathT, bathC, guardHot, guardCold } = this; const r = dt / this.bathTau; let s = 0;
       // the guards keep every cell on the sheet: past them the bath trades heat at once (squeezed steam heats fast, steam let out cools fast)
@@ -381,10 +464,16 @@ export class Flow3 {
         const q = guardHot > 0 && t > guardHot ? M[c] * bathC * (guardHot - t) : guardCold > 0 && t < guardCold ? M[c] * bathC * (guardCold - t) : M[c] * bathC * (bathT - t) * r;
         E[c] += q; s += q; if (q !== 0 && (t > guardHot && guardHot > 0 || t < guardCold)) this.guards++; }
       this.book.bath += s; }
+    else if (this.guardHot > 0 || this.guardCold > 0) { const { M, E, T, ST, bathC, guardHot, guardCold } = this; let s = 0;
+      // with no bath the guards alone stand: a cell past one of them is brought back to it at once, and the heat is booked with the bath's
+      for (let c = 0; c < M.length; c++) if (ST[c] !== EMPTY) { const t = T[c];
+        const q = guardHot > 0 && t > guardHot ? M[c] * bathC * (guardHot - t) : guardCold > 0 && t < guardCold ? M[c] * bathC * (guardCold - t) : 0;
+        if (q !== 0) { E[c] += q; s += q; this.guards++; } }
+      this.book.bath += s; }
   }
   init() { this.velocities(); this.readAll(); this.velocities(); }
   step(dt) {
-    this.velocities(); this.transport(dt); this.velocities(); this.readAll(); this.kick(dt); this.exchange(dt); this.sources(dt);
+    this.velocities(); this.transport(dt); this.velocities(); this.readAll(); this.kick(dt); this.exchange(dt); if (this.heatRate > 0) this.conduct(dt); this.sources(dt);
     this.time += dt; this.steps++;
   }
   totals() { let m = 0, e = 0, px = 0, py = 0, pz = 0; for (const x of this.M) m += x; for (const x of this.E) e += x; for (const x of this.PX) px += x; for (const x of this.PY) py += x; for (const x of this.PZ) pz += x; return { m, e, px, py, pz }; }
@@ -394,8 +483,8 @@ export class Flow3 {
   potential() { const { nz, SZ, dz, M, g } = this; let s = 0; for (let k = 0; k < nz; k++) { let r = 0; for (let q = 0; q < SZ; q++) r += M[k * SZ + q]; s += r * g * dz * (k + 0.5); } return s; }
   // what is kept: the stores, the medium's pressure times the volume of every full cell, and the height energy
   kept() { let e = 0, n = 0; for (let c = 0; c < this.E.length; c++) { e += this.E[c]; if (this.ST[c] === FULL) n++; } return e + this.pamb * this.V * n + this.potential(); }
-  // what crossed the books: the bath, the open top, the medium's pressure moving, outside pushes, the settle's drag, the empty threshold
-  booked() { const b = this.book; return b.bath - b.outE - b.outH + b.vdp + b.ext + b.damp - b.lostE - b.lostH; }
+  // what crossed the books: the bath, the faces, the open top, the medium's pressure moving, outside pushes, the settle's drag, the empty threshold
+  booked() { const b = this.book; return b.bath + b.faces - b.outE - b.outH + b.vdp + b.ext + b.damp - b.lostE - b.lostH; }
   count() { const n = [0, 0, 0]; for (const s of this.ST) n[s]++; return n; }
   masses() { let v = 0, i = 0, t = 0; const { M, XV, XI } = this; for (let c = 0; c < M.length; c++) { t += M[c]; v += M[c] * XV[c]; i += M[c] * XI[c]; } return { vapour: v, ice: i, liquid: t - v - i, all: t }; }
 }

@@ -1,0 +1,51 @@
+heating at 1 atm, 205 K to 690 K:
+    ice Ih                 h   -459.3 ..   -333.3 kJ/kg   T at its end 273.086 K
+    ice Ih + liquid        h   -333.3 ..      0.2 kJ/kg   T at its end 273.152 K
+    liquid                 h      0.2 ..    419.2 kJ/kg   T at its end 373.110 K
+    vapour + liquid        h    419.2 ..   2675.7 kJ/kg   T at its end 373.125 K
+    vapour                 h   2675.7 ..   3313.5 kJ/kg   T at its end 690.000 K;  reads off the sheet 0; largest fall of T 1.71e-13 K
+heating at 0.006 atm, 205 K to 690 K:
+    ice Ih                 h   -459.4 ..   -333.5 kJ/kg   T at its end 273.021 K
+    vapour + ice Ih        h   -333.5 ..   2500.8 kJ/kg   T at its end 273.088 K
+    vapour                 h   2500.8 ..   3315.0 kJ/kg   T at its end 690.000 K;  reads off the sheet 0; largest fall of T 1.14e-13 K
+heating at 100 atm, 205 K to 690 K:
+    ice Ih                 h   -448.7 ..   -324.4 kJ/kg   T at its end 272.355 K
+    ice Ih + liquid        h   -324.4 ..      7.0 kJ/kg   T at its end 272.385 K
+    liquid                 h      7.0 ..   1413.9 kJ/kg   T at its end 585.101 K
+    vapour + liquid        h   1413.9 ..   2723.1 kJ/kg   T at its end 585.119 K
+    vapour                 h   2723.1 ..   3145.6 kJ/kg   T at its end 690.000 K;  reads off the sheet 0; largest fall of T 3.41e-13 K
+heating at 3,000 atm, 205 K to 690 K:
+    ice II                 h   -201.9 ..   -137.3 kJ/kg   T at its end 245.694 K
+    ice III + ice II       h   -137.3 ..    -84.7 kJ/kg   T at its end 245.701 K
+    ice III                h    -84.7 ..    -67.6 kJ/kg   T at its end 255.082 K
+    liquid + ice III       h    -67.6 ..    204.9 kJ/kg   T at its end 255.091 K
+    liquid                 h    204.9 ..   1885.1 kJ/kg   T at its end 690.000 K;  reads off the sheet 0; largest fall of T 8.53e-14 K
+heating at 12,000 atm, 205 K to 690 K:
+    ice VI                 h    523.4 ..    737.1 kJ/kg   T at its end 313.030 K
+    liquid + ice VI        h    737.1 ..   1084.8 kJ/kg   T at its end 313.062 K
+    liquid                 h   1084.8 ..   2444.4 kJ/kg   T at its end 690.000 K;  reads off the sheet 0; largest fall of T 1.14e-13 K
+heating at 50,000 atm, 205 K to 690 K:
+    ice VII                h   2940.7 ..   3954.7 kJ/kg   T at its end 539.075 K
+    liquid + ice VII       h   3954.7 ..   4371.5 kJ/kg   T at its end 539.076 K
+    liquid                 h   4371.5 ..   4909.1 kJ/kg   T at its end 690.000 K;  reads off the sheet 0; largest fall of T 3.41e-13 K
+boiling at 1 atm: vapour + liquid: T 373.1248 K, volumes 1.67320e+0 and 1.04344e-3 m3/kg, heat -2256.47 kJ/kg
+melting at 1 atm: ice Ih + liquid: T 273.1524 K, volumes 1.09084e-3 and 1.00016e-3 m3/kg, heat 333.43 kJ/kg
+boiling at 1 bar: vapour + liquid: T 372.7615 K, volumes 1.69395e+0 and 1.04316e-3 m3/kg, heat -2257.43 kJ/kg
+boiling at 1 MPa: vapour + liquid: T 453.1047 K, volumes 1.94368e-1 and 1.12736e-3 m3/kg, heat -2014.28 kJ/kg
+boiling at 10 MPa: vapour + liquid: T 584.1633 K, volumes 1.80283e-2 and 1.45272e-3 m3/kg, heat -1317.24 kJ/kg
+subliming at 100 Pa: vapour + ice Ih: T 252.8520 K, volumes 1.16677e+3 and 1.08743e-3 m3/kg, heat -2838.09 kJ/kg
+melting at 1 GPa: liquid + ice VI: T 300.5075 K, volumes 8.08253e-4 and 7.40235e-4 m3/kg, heat -325.51 kJ/kg
+melting at 5 GPa: liquid + ice VII: T 536.1952 K, volumes 6.78206e-4 and 6.44497e-4 m3/kg, heat -413.10 kJ/kg
+melting at 300 MPa: liquid + ice III: T 254.9678 K, volumes 8.93426e-4 and 8.58636e-4 m3/kg, heat -272.35 kJ/kg
+triple vapour + ice Ih + liquid: read its own element: T 273.1600 K, p 611.65477 Pa, shares 0.3333 0.3333 0.3333; by (p, h) at its own pressure: 3281
+triple liquid + ice V + ice VI: read its own element: T 273.6057 K, p 6.3405980e+8 Pa, shares 0.3333 0.3333 0.3333; by (p, h) at its own pressure: 3417
+triple liquid + ice VI + ice VII: read its own element: T 354.4726 K, p 2.2056116e+9 Pa, shares 0.3333 0.3333 0.3333; by (p, h) at its own pressure: 6983
+triple ice II + ice V + ice VI: read its own element: T 201.9335 K, p 6.7084088e+8 Pa, shares 0.3333 0.3333 0.3333; by (p, h) at its own pressure: 51
+triple ice Ih + ice III + ice II: read its own element: T 238.2377 K, p 2.0988848e+8 Pa, shares 0.3333 0.3333 0.3333; by (p, h) at its own pressure: 1205
+triple ice III + ice II + ice V: read its own element: T 249.4196 K, p 3.5550416e+8 Pa, shares 0.3333 0.3333 0.3333; by (p, h) at its own pressure: 1575
+triple ice Ih + liquid + ice III: read its own element: T 251.3008 K, p 2.0756199e+8 Pa, shares 0.3333 0.3333 0.3333; by (p, h) at its own pressure: 1851
+triple liquid + ice III + ice V: read its own element: T 256.4373 K, p 3.4989567e+8 Pa, shares 0.3333 0.3333 0.3333; by (p, h) at its own pressure: 2144
+pressing at 300 K:
+    liquid from 0.1 MPa (996.6 kg/m3)
+    ice VI from 992.1 MPa (1350.4 kg/m3)
+    ice VII from 2131.1 MPa (1491.0 kg/m3)

@@ -39,6 +39,7 @@
 | `ladder.water` | liquid water, molecule by molecule | simulated | rung | computed | ladder.atoms (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `f49314ff84b91833…` |
 | `ladder.when_two_patterns_meet` | when two patterns meet | illustration | rung | generated | ladder.one_read_shared (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `a748df1588dca428…` |
 | `ladder.why_light_keeps_one_speed` | why light keeps one speed | simulated | rung | computed | ladder.one_cell (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `cc328e7180f211f8…` |
+| `page.water_cube` | the water cube page: a JavaScript prototype of the cube's phases and flow, with mW molecules at the far end of its zoom | simulated | rung | computed | kernel.water_clock (context) | none | none | holds | `8ea093c36b4cf648…` |
 | `qvm.bit_planes` | classical bit-planes | declared | recorded | declared | nothing | none | none | holds | `92258e8e06cdd742…` |
 | `qvm.dense` | the dense statevector | declared | recorded | declared | nothing | none | none | holds | `31fdae7105001fa0…` |
 | `qvm.dispatch` | the dispatch | measured | recorded | measured | qvm.bit_planes (context), qvm.tableau (context), qvm.rank_sum (context), qvm.mps (context), qvm.dense (context) | none | none | holds | `d33011602512f1de…` |
@@ -85,7 +86,7 @@
 | `twin.wm_presence` | the twin's layer wm-presence | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `765bc7d82f930a2a…` |
 | `twin.wm_uneven` | the twin's layer wm-uneven | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `1dbf8a4e8d2f2d09…` |
 
-80 declarations: 6 catalogue, 4 declared, 2 illustration, 24 measured, 43 simulated, 1 wager, and 4 statements that are not declarations of a holon (cuts and stakes).
+81 declarations: 6 catalogue, 4 declared, 2 illustration, 24 measured, 44 simulated, 1 wager, and 4 statements that are not declarations of a holon (cuts and stakes).
 
 ## Reads
 
@@ -210,3 +211,4 @@
 - `ladder.earth_moon`: The ground rung is of no particular place and the Earth rung is the Earth. They meet only when no host draws the band between them; with a host (the CEWP twin) the host's globe stands there, and its sun replaces the almanac's. Only the unhosted ladder is declared and checked.
 - `ladder.nucleus`: The proton drawn here is a declared input and the chain below it is a different theory (one space dimension, one flavour). The engine fades between them. Whether that boundary is a theory_change, and so a cut, is a question for the CIRISOntology session.
 - `ladder.water`: The rung below simulates H2, not water: 'the hydrogen rung is the exception it has to be' (micro/mod.rs). The water here is TIP3P molecular dynamics and the atom below is H2 on the engine's full-CI curve; nothing ties a water molecule drawn here to the hydrogen molecule simulated there.
+- `page.water_cube`: The page on the kernel's modules (BUILD_MODE.md, the queue, item 3), after the builds of the phases and the flow.

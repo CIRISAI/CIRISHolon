@@ -2924,6 +2924,21 @@ pub extern "C" fn holon_mw_enable(n: u32, temp_k: f64) -> u32 {
     actual
 }
 
+/// Start the mW water holon engine from a cell's state: `n` holons (clamped to `8..=4096`) at the temperature
+/// `temp_k` (K), the share `ice_frac` of the box seeded as the tetrahedral crystal, at the mass density
+/// `rho_g_cm3` (g/cm³; a value that is not a positive number leaves the seed's own density). Returns the actual
+/// `n`. See [`mw_water::MwSim::new_cell`]. The water cube page (`docs/water-cube/`) calls this with the
+/// temperature and the density of the cell of its engine that the zoom goes into.
+#[no_mangle]
+pub extern "C" fn holon_mw_enable_cell(n: u32, temp_k: f64, ice_frac: f64, rho_g_cm3: f64) -> u32 {
+    let mw = mw_water::MwSim::new_cell(n as usize, temp_k, ice_frac, rho_g_cm3);
+    let actual = mw.n as u32;
+    if let Ok(mut guard) = MW_SIM.lock() {
+        *guard = Some(mw);
+    }
+    actual
+}
+
 /// Disable the mW water holon engine and return `holon_q_tet`/`holon_phase_call` to `Sim`.
 #[no_mangle]
 pub extern "C" fn holon_mw_disable() {

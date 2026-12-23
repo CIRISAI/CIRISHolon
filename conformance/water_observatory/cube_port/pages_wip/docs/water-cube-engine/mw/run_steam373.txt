@@ -1,0 +1,8 @@
+N 512 box 294.44 A density 0.00060 g/cm3 target 373 K
+t 0.0 ps  T 373.0  f_ice 0.000 q 0.000 hb 0.00 call 1  alone 99.6%  neighbours 0.00  with 3+ 0.0%  largest cluster 0.4%  27 parts 11..28
+t 20.0 ps  T 372.4  f_ice 0.000 q 0.000 hb 0.00 call 1  alone 99.6%  neighbours 0.00  with 3+ 0.0%  largest cluster 0.4%  27 parts 14..26
+t 40.0 ps  T 372.3  f_ice 0.000 q 0.000 hb 0.00 call 1  alone 99.6%  neighbours 0.00  with 3+ 0.0%  largest cluster 0.4%  27 parts 11..28
+t 60.0 ps  T 376.8  f_ice 0.000 q 0.000 hb 0.01 call 1  alone 98.8%  neighbours 0.01  with 3+ 0.0%  largest cluster 0.4%  27 parts 11..26
+t 80.0 ps  T 373.4  f_ice 0.000 q 0.000 hb 0.01 call 1  alone 98.8%  neighbours 0.01  with 3+ 0.0%  largest cluster 0.4%  27 parts 12..28
+t 100.0 ps  T 374.3  f_ice 0.000 q 0.000 hb 0.02 call 1  alone 98.0%  neighbours 0.02  with 3+ 0.0%  largest cluster 0.4%  27 parts 13..28
+0.197 ms a step

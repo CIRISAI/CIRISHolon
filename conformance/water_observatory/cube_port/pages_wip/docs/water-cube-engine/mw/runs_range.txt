@@ -1,0 +1,41 @@
+== T 373 rho 0.958 ice 0
+N 512 box 25.19 A density 0.95800 g/cm3 target 373 K
+1.915 ms a step
+t 40.0 ps  T 361.4  f_ice 0.318 q 0.659 hb 4.98 call 2  alone 0.0%  neighbours 4.98  with 3+ 100.0%  largest cluster 100.0%  27 parts 14..24
+== T 450 rho 0.890 ice 0
+N 512 box 25.82 A density 0.89000 g/cm3 target 450 K
+1.581 ms a step
+t 40.0 ps  T 452.9  f_ice 0.258 q 0.618 hb 4.79 call 2  alone 0.0%  neighbours 4.79  with 3+ 100.0%  largest cluster 100.0%  27 parts 14..22
+== T 500 rho 0.831 ice 0
+N 512 box 26.42 A density 0.83100 g/cm3 target 500 K
+1.671 ms a step
+t 40.0 ps  T 490.1  f_ice 0.226 q 0.583 hb 4.64 call 2  alone 0.0%  neighbours 4.64  with 3+ 99.4%  largest cluster 100.0%  27 parts 11..24
+== T 550 rho 0.756 ice 0
+N 512 box 27.26 A density 0.75600 g/cm3 target 550 K
+1.350 ms a step
+t 40.0 ps  T 564.8  f_ice 0.180 q 0.540 hb 4.49 call 2  alone 0.0%  neighbours 4.49  with 3+ 96.7%  largest cluster 100.0%  27 parts 8..26
+== T 620 rho 0.60 ice 0
+N 512 box 29.44 A density 0.60000 g/cm3 target 620 K
+1.086 ms a step
+t 40.0 ps  T 636.8  f_ice 0.151 q 0.504 hb 4.20 call 2  alone 0.0%  neighbours 4.20  with 3+ 95.3%  largest cluster 100.0%  27 parts 3..34
+== T 300 rho 1.05 ice 0
+N 512 box 24.43 A density 1.05000 g/cm3 target 300 K
+1.855 ms a step
+t 40.0 ps  T 297.2  f_ice 0.375 q 0.687 hb 5.52 call 2  alone 0.0%  neighbours 5.52  with 3+ 100.0%  largest cluster 100.0%  27 parts 16..21
+== T 305 rho 1.26 ice 0
+N 512 box 22.99 A density 1.26000 g/cm3 target 305 K
+2.337 ms a step
+t 40.0 ps  T 291.4  f_ice 0.256 q 0.685 hb 5.94 call 2  alone 0.0%  neighbours 5.94  with 3+ 100.0%  largest cluster 100.0%  27 parts 10..27
+== T 273.2 rho 0.9998 ice 0
+N 512 box 24.84 A density 0.99980 g/cm3 target 273.2 K
+2.139 ms a step
+t 40.0 ps  T 282.5  f_ice 0.467 q 0.714 hb 5.09 call 2  alone 0.0%  neighbours 5.09  with 3+ 100.0%  largest cluster 100.0%  27 parts 14..24
+== T 272 rho 0.9167 ice 1
+N 512 box 25.56 A density 0.91670 g/cm3 target 272 K
+1.431 ms a step
+t 40.0 ps  T 279.4  f_ice 1.000 q 0.960 hb 4.00 call 4  alone 0.0%  neighbours 4.00  with 3+ 100.0%  largest cluster 100.0%  27 parts 15..26
+== T 260 rho 0.918 ice 1
+N 512 box 25.55 A density 0.91800 g/cm3 target 260 K
+1.514 ms a step
+t 40.0 ps  T 261.3  f_ice 1.000 q 0.961 hb 4.00 call 4  alone 0.0%  neighbours 4.00  with 3+ 100.0%  largest cluster 100.0%  27 parts 15..22
+done

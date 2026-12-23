@@ -13,15 +13,15 @@
 //   source           the engine's script as text, where the page carries it inside itself (the one-file preview)
 // It gives back
 //   add(seconds)     asks for more of the cube's time; the engine gives what it can (num.rate says how much a second)
+//   hold(on)         stops the cube's clock where it is (on) and lets it go again (off); time asked for meanwhile is dropped
 //   set(controls)    { tempK, pressAtm, gravG, tiltXDeg, tiltYDeg, faces }: the held faces' temperature, the pressure
 //                    of the air over the water, gravity, the tilt, and which faces are held (all, top, floor, wall, none)
 //   reset(tempK), setGrid(n), seedIce(x, y), shove(ax, ay, az)
 //   num              the cube's own numbers from the engine's last picture (null before the first)
-//   time             seconds for the drawer's moving patterns, at the engine's pace
 const SHOVE = 0.3;   // one unit of the page's push is 0.3 m/s2
 
 export function startEngine(opts) {
-  let worker = null, num = null, shown = 0, grid = opts.n || 15, error = null, pictures = 0, ready = false, onPage = false, last = "";
+  let worker = null, num = null, grid = opts.n || 15, error = null, pictures = 0, ready = false, onPage = false, last = "";
   const url = () => String(opts.url || new URL("./walk-engine.js", import.meta.url));
   const say = (msg) => { error = msg; if (opts.onError) opts.onError(msg); };
   const makeWorker = () => opts.source != null
@@ -73,17 +73,13 @@ export function startEngine(opts) {
   try { start(makeWorker); } catch (e) { fallBack(String(e && e.message)); }
   setTimeout(() => { if (!ready && !error) fallBack("no answer in 8 s"); }, 8000);
   return {
-    add(dtSec) {
-      worker.postMessage({ t: "add", dt: dtSec });
-      // the drawer's moving patterns run at the engine's pace: slower than asked when the engine gives less than was asked
-      shown += dtSec * (num && num.asked > 0 ? Math.min(1, num.rate / num.asked) : 1);
-    },
+    add(dtSec) { worker.postMessage({ t: "add", dt: dtSec }); },
+    hold(on) { worker.postMessage({ t: "pause", on: !!on }); },
     set(c) { const key = JSON.stringify(c); if (key === last) return; last = key; worker.postMessage({ t: "set", ...c }); },
     reset(tempK = 300) { error = null; worker.postMessage({ t: "reset", T: tempK, n: grid }); last = ""; },
     setGrid(n, tempK = 300) { grid = n; error = null; worker.postMessage({ t: "reset", T: tempK, n }); last = ""; },
     seedIce(x = 0.5, y = 0.5) { worker.postMessage({ t: "seed", x, y }); },
     shove(ax, ay, az = 0) { worker.postMessage({ t: "shove", ax: ax * SHOVE, ay: ay * SHOVE, az: az * SHOVE }); },
-    get time() { return shown; },
     get grid() { return grid; },
     get num() { return num; },
     get error() { return error; },

@@ -1173,16 +1173,23 @@ fi
 # the page's script asks for is in the page, and runs the engine through the page's own messages: with no
 # face held a 213 K setting freezes nothing, and with the top face held ice forms, the heat leaves through
 # that face alone and the water at it is the coldest. The first of those two runs is the plant of the second.
+# It reads that the drawer's text holds no clock and no pattern of its own, that the engine names a cell of
+# ordinary ice only where there is ice, that every call the page makes of the molecule engine is in
+# docs/workbench/holon_render.wasm, and that 512 molecules started from the ice cell read a crystal and from
+# the water cell a liquid, with no molecules shown outside what was checked.
 #
 #     DEMONSTRATED FAILING CASES (t_smoke_plants.mjs beside the engine's sources): an element taken out of
 #     the page, one changed byte of the page's sheet, a changed source with the page's engine not rebuilt, an
-#     engine that cools every cell with no face held, and a held top face that acts at the floor each fail
-#     the check on their own line.
+#     engine that cools every cell with no face held, a held top face that acts at the floor, a clock put
+#     back into the drawer, a time handed to it, the most-liquid cell named for the ice, a call the molecule
+#     engine lacks, a step counted as 2.5 fs, a density a thousand times too high, an ice cell started as a
+#     liquid, and molecules shown for water at 700 K, at 1,300 kg/m3 or for any ice each fail the check on
+#     their own line.
 if command -v node >/dev/null 2>&1; then
   node ../docs/water-cube/smoke.mjs >/dev/null 2>&1 \
-    && ok "water cube page: its engine and its sheet are their sources', and heat passes only through a held face" \
+    && ok "water cube page: its engine and its sheet are their sources', heat passes only through a held face, the picture has no clock, and its molecules start from the engine's cell" \
     || { node ../docs/water-cube/smoke.mjs 2>&1 | sed 's/^/    /'; \
-         no "water cube page: its engine and its sheet are their sources', and heat passes only through a held face"; }
+         no "water cube page: its engine and its sheet are their sources', heat passes only through a held face, the picture has no clock, and its molecules start from the engine's cell"; }
 else
   no "water cube page gate needs node, which is not on PATH (NOT skipped)"
 fi

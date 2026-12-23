@@ -10,6 +10,28 @@ function make(n, T) {
   S = { nx: n, ny: n, nz: n, V: F.V, g: F.g, dz: cube.dz, M: F.M, T: F.T, FL: F.FL, FI: F.FI, FV: F.FV, PHI: F.PHI, XV: F.XV, XI: F.XI, ST: F.ST, SET: F.SET };
   debt = 0; rateT = 0; askedT = 0; rateW = performance.now(); dirty = true; failed = false; most = 0;
 }
+// For the page's zoom into the molecules: the cell that holds the most ice, the one that holds the most liquid and the
+// one that holds the most steam (each by its share of the cell's volume; among cells that hold the same, the one nearest
+// the cube's upright axis, then the lowest). For each: the cell's temperature and pressure, that part's own density
+// there, its share of the cell, the kind of the ice (the sheet's number of the phase) and where the cell is. A part
+// that fills under a fiftieth of its best cell is not given.
+function parts() {
+  const F = cube.F, n = cube.n, SZ = n * n, V = F.V, mid = (n - 1) / 2, out = { ice: null, water: null, steam: null };
+  let bi = 0, bl = 0, bv = 0, ci = -1, cl = -1, cv = -1;
+  for (let c = 0; c < F.M.length; c++) {
+    if (F.ST[c] === 0) continue;
+    const near = 1 - 1e-3 * Math.hypot(c % n - mid, ((c / n) | 0) % n - mid) / n;
+    const si = F.FI[c] * near, sl = F.FL[c] * near, sv = F.FV[c] * near;
+    if (si > bi) { bi = si; ci = c; }
+    if (sl > bl) { bl = sl; cl = c; }
+    if (sv > bv) { bv = sv; cv = c; }
+  }
+  const at = (c, share, mass, kind) => ({ T: F.T[c], p: F.PT[c], rho: mass / (share * V), share, kind, cell: [c % n, ((c / n) | 0) % n, (c / SZ) | 0] });
+  if (ci >= 0 && F.FI[ci] > 0.02) out.ice = at(ci, F.FI[ci], F.M[ci] * F.XI[ci], F.ICE[ci]);
+  if (cl >= 0 && F.FL[cl] > 0.02) out.water = at(cl, F.FL[cl], F.M[cl] * (1 - F.XI[cl] - F.XV[cl]), 1);
+  if (cv >= 0 && F.FV[cv] > 0.02 && F.XV[cv] > 0) out.steam = at(cv, F.FV[cv], F.M[cv] * F.XV[cv], 0);
+  return out;
+}
 function stats() {
   const s = cube.stats(), L = cube.lines(), F = cube.F; let ph = [0, 0, 0, 0, 0, 0, 0, 0], liq = 0, vvol = 0, bub = 0, dense = 0;
   for (let c = 0; c < F.M.length; c++) { if (F.ST[c] === 0) continue; if (F.XI[c] > 0) ph[F.ICE[c]] += F.M[c] * F.XI[c]; liq += F.M[c] * (1 - F.XI[c] - F.XV[c]); vvol += F.FV[c] * F.PHI[c];
@@ -17,7 +39,7 @@ function stats() {
   let top = 0, tm = 0; for (let q = 2; q < 8; q++) if (ph[q] > tm) { tm = ph[q]; top = q; }
   const held = Math.abs(F.kept()); if (held > most) most = held;
   return { ...s, tBoil: L.tBoil, tMelt: L.tMelt, rate, asked, iceKind: top, liquid: liq / (s.mass || 1), steamVol: vvol / F.M.length, bubbles: dense ? bub / dense : 0, dx: cube.dx, dz: cube.dz, most,
-    supercrit: s.p >= P_CRIT && s.tMean >= T_CRIT, paused, failed, tickMs, fillMs, loopsS, lidRate };
+    supercrit: s.p >= P_CRIT && s.tMean >= T_CRIT, paused, failed, tickMs, fillMs, loopsS, lidRate, parts: parts(), tCrit: T_CRIT, pCrit: P_CRIT };
 }
 function post() { const a = bufs.pop(), b = bufs.pop(); S.g = cube.F.g; const w0 = performance.now(); fillAtlas(S, B, a, b); wFill += performance.now() - w0; nFill++; postMessage({ t: 'frame', a, b, s: stats() }, [a.buffer, b.buffer]); dirty = false; }
 function loop() {
@@ -48,7 +70,7 @@ return (ev) => {
       case 'reset': if (m.n && m.n !== cube.n) make(m.n, m.T || 300); else { cube.reset(m.T || 300); cube.F.guards = 0; failed = false; most = 0; } debt = 0; dirty = true; break;
       // the debt the engine may hold: a quarter second of the cube, or two of the page's frames when those ask for more
       case 'add': askedT += m.dt; if (!paused) { debt += m.dt; const cap = Math.max(DEBT_CAP, 2 * m.dt); if (debt > cap) debt = cap; } break;
-      case 'pause': paused = !!m.on; break;
+      case 'pause': paused = !!m.on; dirty = true; break;   // a picture of the cube as it stands follows
       case 'buf': bufs.push(m.a, m.b); break;
     }
   } catch (e) { postMessage({ t: 'error', msg: String((e && e.stack) || e) }); }

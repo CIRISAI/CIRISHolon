@@ -1,0 +1,7 @@
+N 512 box 28.10 A density 0.69000 g/cm3 target 585 K
+t 0.0 ps  T 585.0  f_ice 0.102 q 0.664 hb 2.66 call 2  alone 1.2%  neighbours 2.66  with 3+ 57.0%  largest cluster 98.8%  27 parts 8..27
+t 10.0 ps  T 602.2  f_ice 0.165 q 0.527 hb 4.29 call 2  alone 0.0%  neighbours 4.29  with 3+ 95.5%  largest cluster 100.0%  27 parts 7..27
+t 20.0 ps  T 585.4  f_ice 0.131 q 0.505 hb 4.42 call 2  alone 0.0%  neighbours 4.42  with 3+ 95.3%  largest cluster 100.0%  27 parts 5..28
+t 30.0 ps  T 594.9  f_ice 0.146 q 0.523 hb 4.39 call 2  alone 0.0%  neighbours 4.39  with 3+ 96.7%  largest cluster 100.0%  27 parts 2..27
+t 40.0 ps  T 574.0  f_ice 0.159 q 0.512 hb 4.23 call 2  alone 0.0%  neighbours 4.23  with 3+ 94.1%  largest cluster 100.0%  27 parts 8..26
+1.581 ms a step

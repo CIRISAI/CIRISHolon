@@ -1703,7 +1703,7 @@ gates green on three runs and its shipping not ruled (`engine/kernel/S5M_RESULTS
 `engine/kernel/SPEC_S5.md` Amendments 21 to 25): on the slab tiled 3 x 3, 1,296 molecules, the coarse set is at
 rest on the ground, nothing beyond 24.993 Å of the frame's centre enters an evaluation, and a framed step costs
 1.15 to 1.32 ms against the reference's 5.20 to 5.31 ms on the same molecules. Above S5m, S5w is staked and its
-run is not made (`engine/SCAFFOLD.md` §15.8, `engine/kernel/SPEC_S5.md` Amendment 26, frozen at `c1935283`): the
+run is not made (`engine/SCAFFOLD.md` §15.8, `engine/kernel/SPEC_S5.md` Amendments 26 and 27, frozen at `c1935283` and `c3ced278`): the
 same window placed anywhere on a folded cube of `3^26 x 3^26` stacks in `3^25` layers, 1,578.6 m across and
 `8.759e37` molecules, with a bank of the stacks that differ from one generated record and the counts of 26 levels
 in two 64-bit words. The register carries these as
@@ -1765,8 +1765,8 @@ long-wave viscosity is campaign 27's; the finest clock is the molecular step.
   on the same molecules. S5m holds every molecule in memory and reads no certificate and nothing at 1 km: branch
   (h) puts the next stake on the records themselves, this campaign's certificate across a re-root and campaign
   149's totals.
-  That stake is S5w, staked and its run not made (`engine/SCAFFOLD.md` §15.8, `engine/kernel/SPEC_S5.md` Amendment
-  26; in the register `kernel.stake_s5w`, not scored). A stack of four cells has an address of three integers and
+  That stake is S5w, staked and its run not made (`engine/SCAFFOLD.md` §15.8, `engine/kernel/SPEC_S5.md` Amendments
+  26 and 27; in the register `kernel.stake_s5w`, not scored). A stack of four cells has an address of three integers and
   stands in the window's column `(X mod 9, Y mod 9)`, so moving the focus rewrites no coordinate; matter never
   refined is one record repeated, and a stack that differs from it is kept whole in a bank. The certificate across
   a re-root is three gates: the same bits at four addresses, the farthest 1,578.6 m and 2,104.8 m from the first;
@@ -1966,7 +1966,7 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
 | frame orientation | `omega/frame-orient1-run` | the instrument, in the bank ref |
 | the nucleus | `nucleus/path` | HADRON3D-G's draft 3 on main; further drafts and reviews in the bank ref |
 | kernel tiers | `kernel/draw-abi`, `kernel/d1`, `scaffold/s5`, `scaffold/q0` | work in progress, in the bank refs |
-| the water cube, S5a, S5b, S5r and S5m | `worktree-water-cube-relational-kernel` | S5a certified at branch (g) and shipped, `S5_RESULTS.md`; S5b read, its gates green and its branch not ruled, `S5B_RESULTS.md`; S5r read at branch (f), its gates green and its shipping not ruled, `S5R_RESULTS.md`; S5m read at branch (h), its gates green and its shipping not ruled, `S5M_RESULTS.md`; S5w staked and its run not made, SCAFFOLD §15.8 and SPEC_S5 Amendment 26; on their own modules `kernel_s5.wasm` and `kernel_s5m.wasm`, SPEC_S5 Amendments 1 to 26; the milestone and campaigns 149 to 152 above (added 2026-12-22) |
+| the water cube, S5a, S5b, S5r and S5m | `worktree-water-cube-relational-kernel` | S5a certified at branch (g) and shipped, `S5_RESULTS.md`; S5b read, its gates green and its branch not ruled, `S5B_RESULTS.md`; S5r read at branch (f), its gates green and its shipping not ruled, `S5R_RESULTS.md`; S5m read at branch (h), its gates green and its shipping not ruled, `S5M_RESULTS.md`; S5w staked and its run not made, SCAFFOLD §15.8 and SPEC_S5 Amendments 26 and 27; on their own modules `kernel_s5.wasm` and `kernel_s5m.wasm`, SPEC_S5 Amendments 1 to 27; the milestone and campaigns 149 to 152 above (added 2026-12-22) |
 | unification | `unify/mesons-mps`, `explore/3c` | work in progress, in the bank refs (CELL1B, MASSES1B, WEAK-1 and WEAK-1B stakes and the weak module are on main) |
 
 ### Held

@@ -1,0 +1,63 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "page.water_cube",
+  "name": "the water cube page: a JavaScript prototype of the cube's phases and flow, with mW molecules at the far end of its zoom",
+  "plain": "A box of water 1,578.6 m across and 2,104.8 m tall, half full, cut into 9, 15 or 27 cells a side and computed as you watch. Each cell reads its phase, temperature and pressure from one table of real water's published values (engine/kernel/sheet5.bin: steam, water and six ices). Mass, momentum and heat move between cells in floating point with the energy's books kept, and heat enters and leaves only through the cube's six faces, each held at a temperature or closed. The picture draws what the engine holds and adds no effect of its own. At the far end of the zoom the page starts 512 molecules of the mW model (engine/crates/holon-render/src/mw_water.rs) from one cell's temperature, phase and density, for ordinary ice and for liquid water from 264 K to 500 K, with the cube's clock held. It is a prototype in JavaScript ahead of the kernel's builds of the phases and the flow. It is not the kernel, and nothing it shows is certified.",
+  "status": "simulated",
+  "standing": "rung",
+  "carrier": {
+    "state": "for each cell of a grid of 9, 15 or 27 a side: its mass, its energy and its momentum on the cell's faces, in floating point; and, while the zoom is at its far end, the places and speeds of 512 mW molecules in a box of the cell's density",
+    "unit_log10_m": 2
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "docs/water-cube/walk-engine.js"
+  },
+  "below": [
+    {
+      "id": "kernel.water_clock",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "BUILD_MODE.md",
+      "quote": "`docs/water-cube/` runs a JavaScript prototype of items 1 and 2, in floating point, and claims no certified result."
+    },
+    {
+      "path": "BUILD_MODE.md",
+      "quote": "The picture draws what the prototype holds and adds no effect of its own."
+    },
+    {
+      "path": "engine/kernel/briefs/PHASES.md",
+      "quote": "**The sheet is a file.** `engine/kernel/sheet5.bin`, 2,118,808 bytes, sha256"
+    },
+    {
+      "path": "conformance/water_observatory/cube_port/README.md",
+      "quote": "The zoom's far end is 512 molecules of the mW model"
+    },
+    {
+      "path": "conformance/water_observatory/cube_port/README.md",
+      "quote": "Molecules are shown for ordinary ice, and for liquid water from 264 K to 500 K weighing 831 to 1,050 kg/m³."
+    }
+  ],
+  "views": [],
+  "reads": [],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
+  "not_claimed": [
+    "Any certificate. The page's check (docs/water-cube/smoke.mjs, a gate of engine/ci-gates.sh, with fifteen planted faults beside the engine's sources) reads the prototype's books, its faces, its picture's text and its molecules' start at each run; its numbers are in the cube port's record, and none is a certified result.",
+    "That the engine is the kernel. No kernel module runs on the page. The phases are brief 3 of the build and the flow has no brief (BUILD_MODE.md, the queue).",
+    "That the table is the model's. It is real water's published values, read through two packages; whether the cube's phases are the published surface or a native one is the research lead's.",
+    "That the molecules are the cell's. They are 512 molecules of a one-site model started at the cell's temperature, phase and density, with nothing held between a cell of 105 m and 0.3 nm. The kernel sets no molecule from a composite (`kernel.water_clock`).",
+    "Molecules for steam, for water outside 264 K to 500 K and 831 to 1,050 kg/m³, or for an ice other than ordinary ice: the page shows none there and gives its reason.",
+    "Waves that overturn: a cell is 105 m across.",
+    "Nothing here is derived from the clock: `below` is context."
+  ],
+  "owed": [
+    "The page on the kernel's modules (BUILD_MODE.md, the queue, item 3), after the builds of the phases and the flow."
+  ]
+}

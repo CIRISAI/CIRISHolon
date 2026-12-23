@@ -1,0 +1,13 @@
+N 512 box 46.74 A density 0.15000 g/cm3 target 665 K
+t 0.0 ps  T 665.0  f_ice 0.000 q 0.444 hb 0.48 call 1  alone 58.4%  neighbours 0.48  with 3+ 0.6%  largest cluster 0.8%  27 parts 10..28
+t 10.0 ps  T 687.7  f_ice 0.078 q 0.342 hb 3.17 call 2  alone 1.6%  neighbours 3.17  with 3+ 69.7%  largest cluster 88.1%  27 parts 0..50
+t 20.0 ps  T 661.5  f_ice 0.100 q 0.424 hb 3.69 call 2  alone 1.0%  neighbours 3.69  with 3+ 81.3%  largest cluster 97.7%  27 parts 0..100
+t 30.0 ps  T 655.2  f_ice 0.101 q 0.430 hb 3.78 call 2  alone 1.0%  neighbours 3.78  with 3+ 82.0%  largest cluster 96.5%  27 parts 0..102
+t 40.0 ps  T 671.2  f_ice 0.109 q 0.444 hb 3.78 call 2  alone 0.6%  neighbours 3.78  with 3+ 84.6%  largest cluster 98.2%  27 parts 0..101
+t 50.0 ps  T 652.8  f_ice 0.097 q 0.448 hb 3.89 call 2  alone 1.0%  neighbours 3.89  with 3+ 84.0%  largest cluster 96.5%  27 parts 0..83
+t 60.0 ps  T 643.0  f_ice 0.093 q 0.404 hb 3.78 call 2  alone 1.2%  neighbours 3.78  with 3+ 83.4%  largest cluster 97.7%  27 parts 0..91
+t 70.0 ps  T 643.5  f_ice 0.100 q 0.402 hb 3.78 call 2  alone 1.2%  neighbours 3.78  with 3+ 82.2%  largest cluster 97.3%  27 parts 0..74
+t 80.0 ps  T 630.7  f_ice 0.107 q 0.444 hb 3.82 call 2  alone 1.2%  neighbours 3.82  with 3+ 82.6%  largest cluster 97.3%  27 parts 0..96
+t 90.0 ps  T 675.2  f_ice 0.079 q 0.433 hb 3.84 call 2  alone 0.8%  neighbours 3.84  with 3+ 84.8%  largest cluster 95.1%  27 parts 0..85
+t 100.0 ps  T 647.9  f_ice 0.093 q 0.403 hb 3.83 call 2  alone 0.4%  neighbours 3.83  with 3+ 82.4%  largest cluster 94.9%  27 parts 0..106
+1.255 ms a step

@@ -142,6 +142,7 @@ These are not evidence for any claim above.
 | gauge cells beyond 1+1D | nine spins, nine plaquettes, two plaquettes | `gauge2d/gauge2d_plaquette.py`, `gauge3d/` |
 | a known-answer plant, two-scale Lorenz-96 | `0.66 %` against a `5 %` bar | `acd/acd3_lorenz96_blind.py` |
 | the water cube page: a JavaScript prototype of the cube's engine on a table of real water's published values | `15³` cells of `105 × 105 × 140` m; the energy's books close within `1e-13` of the energy held | `docs/water-cube/` |
+| the water cube page's molecules: mW molecules started from one cell's temperature, phase and density | 512 molecules at 5 fs a step; from the ice cell 100 of 100 looks read a crystal, from the water cell 100 of 100 read a liquid | `docs/water-cube/cube-molecules.js` |
 | the 64³ GPU fluid the page ran on before, drawn by `holon-draw` | 262,144 voxels | `docs/holon-draw/fluid3d.js` |
 | the mW water model | density `0.9985` against `0.997`; `10.05` kcal/mol | `engine/crates/holon-render/src/mw_water.rs` |
 | the molecular core on silicon and three metals | refereed against published values | `species_md.rs` |

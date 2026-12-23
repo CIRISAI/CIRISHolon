@@ -5,15 +5,27 @@
 //   phase   r the liquid's share of the place's volume, g the ice's, b the liquid's part of the dense share,
 //           a the temperature in kelvin
 //   air     r vapour haze, g drops, b ice crystals, a the vapour inside the liquid (its bubbles)
-// This file draws them: one pass of a raymarcher over the cube. It steps nothing. What it draws that the engine does
-// not give is said where it is drawn: the floor's still tiles, the shapes of the bubbles (where they are and how much is
-// the engine's), the shimmer above the critical point and the glint on ice are patterns of place and time.
+// This file draws them: one pass of a raymarcher over the cube. It steps nothing and it has no clock: the same two
+// fields and the same view give the same picture, and nothing in the picture moves unless the engine's fields change.
+// It adds no pattern of its own to the water, the ice or the steam. Steam inside the liquid whitens the liquid by the
+// share the engine gives; the fluid above the critical point is a plain haze; ice has one colour for its kind.
+// What is drawn that is not the water: the cube's glass and edges, the ground's still grid, the floor's still tiles
+// (a ruler: ten tiles across the cube, 158 m each), a held face's plate, and the light of a studio (a key light, a rim
+// light and a soft box, by which the surface is seen). Colours are labels: a plate's is its temperature, the ices
+// heavier than water are drawn blue and ice VII, the heaviest, amber, so that they can be told apart.
 //
 // It began as the raymarcher of docs/holon-draw/fluid3d.js. The changes made for this page: the floor's moving light
 // lines are gone (they read nothing from the water) and the floor is a still grid seen along the bent line of sight;
 // the surface is found by halving between two steps; a weak slope of the surface fades to "up"; ice and liquid are
-// drawn from 0.2 percent; a held face of the cube is drawn as a plate. Branches for other substances and for the
-// renderer's own probes are still in the shader text and are never taken here (uSubId and uDropSector are 0).
+// drawn from 0.2 percent; a held face of the cube is drawn as a plate. On the research lead's word of 2026-12-23
+// ("Remove all drawn extras, only real effects") the patterns that file drew by itself are gone: the bubbles' shapes
+// and their rise, the shimmer above the critical point, the glint and the seams in ice, the glow and the shadow on
+// the ground around the cube, and the clock they ran on. docs/water-cube/smoke.mjs holds this file to having no
+// clock and no wave pattern. Branches for other substances and for the renderer's own probes are still in the shader
+// text and are never taken here (uSubId and uDropSector are 0).
+//
+// At the far end of the page's zoom the picture is of molecules, and createMoleculeDrawer (at the end of this file)
+// draws it: a ball for each molecule, a line between two near ones and the edges of their box. It moves nothing too.
 
 const ATLAS = 512;
 
@@ -72,13 +84,10 @@ uniform sampler2D uAir;
 uniform mat4 uInvVP;
 uniform vec3 uCamPos;
 uniform vec3 uTiltEuler;
-uniform float uTime;
 uniform float uRhoIce;
-uniform float uBoilT;
 uniform float uSupercrit;
 uniform float uSubId;   // 0=H2O, 1=Si, 2=Ar, 3=CO2, 4=Fe, 5=Au
 uniform float uDropSector; // 0=none, 1=drop ice sector, 2=drop cloud/vapor sector (Rule 18 frame-as-consumer!)
-uniform float uBubbleField; // 1 = air.a holds the vapour inside the liquid (a step of the page's); 0 = bubbles where T > uBoilT
 // A face of the cube that is held at a temperature is drawn as a plate: rgb its colour, a its strength (0 where the
 // face lets no heat through and is plain glass). Sides: 0 x-, 1 x+, 2 y-, 3 y+, 4 the floor, 5 the top.
 uniform vec4 uPlate[6];
@@ -99,6 +108,9 @@ vec3 blackbodyGlow(float T) {
 const vec3 BOX_MIN = vec3(-5.0, -5.0, 0.0);
 const vec3 BOX_MAX = vec3( 5.0,  5.0, 10.0);
 const vec3 SUN_DIR = normalize(vec3(0.52, 0.36, 0.77));
+// how fast liquid that holds steam turns white along the line of sight: with a tenth of the place's volume vapour,
+// half of the light is scattered in 1.2 units of the picture (190 m)
+const float STEAM_WHITE = 6.0;
 const vec3 RIM_DIR = normalize(vec3(-0.68, -0.42, 0.60));
 
 vec2 intersectBox(vec3 ro, vec3 rd) {
@@ -217,21 +229,16 @@ void main() {
   vec3 rd = normalize(pFar.xyz / pFar.w - ro);
 
   vec3 bg = skyColor(rd);
-  // Studio obsidian floor with architectural grid, soft AO, and projected cube caustic glow!
+  // The ground the cube stands on: a dark plane with a still grid, a line every two units (316 m). Nothing in it
+  // moves and nothing in it comes from the water: no glow and no shadow of the cube is drawn on it.
   if (rd.z < -0.001) {
     float tg = (-0.05 - ro.z) / rd.z;
     if (tg > 0.0) {
       vec3 gp = ro + rd * tg;
       float r = length(gp.xy);
-      float grid = smoothstep(0.965, 1.0, max(abs(sin(gp.x * 1.57)), abs(sin(gp.y * 1.57))));
+      vec2 gg = abs(fract((gp.xy + 1.0) * 0.5) - 0.5) * 2.0;
+      float grid = smoothstep(0.86, 1.0, max(gg.x, gg.y));
       vec3 floorCol = vec3(0.025, 0.042, 0.068) + vec3(0.045, 0.095, 0.145) * grid * exp(-r * 0.065);
-      vec2 dBox = abs(gp.xy) - vec2(5.15);
-      float boxDist = length(max(dBox, 0.0));
-      floorCol *= mix(0.28, 1.0, smoothstep(0.0, 3.8, boxDist));
-      // Subtle refracted caustic halo projected onto the floor around the glass cube!
-      float halo = exp(-boxDist * 0.55) * 0.6;
-      vec3 haloTint = (uSubId > 3.5) ? vec3(0.45, 0.18, 0.05) : vec3(0.06, 0.24, 0.38);
-      floorCol += haloTint * halo * 0.35;
       bg = mix(bg, floorCol, exp(-tg * 0.014));
     }
   }
@@ -246,8 +253,9 @@ void main() {
   float tEnd   = hit.y;
   float span   = tEnd - tStart;
 
-  // Blue-noise-like per-pixel jitter eliminates volume banding
-  float jitter = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+  // Each pixel starts its march a fixed part of a step in, by where the pixel is on the screen (the same every
+  // picture), so that the steps do not show as bands.
+  float jitter = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
   const int STEPS = 96;
   float dt = span / float(STEPS);
 
@@ -268,7 +276,8 @@ void main() {
   vec3 marchDir = rd;
   float cosSun = dot(rd, SUN_DIR);
   float hg = 0.65 * hgPhase(cosSun, 0.62) + 0.35 * hgPhase(cosSun, -0.25);
-  float densityShift = clamp((uRhoIce - 1.0) * 1.8, 0.0, 1.0);
+  // 0 for the ices up to ice VI (1.37 times water's density at most), 1 for ice VII (1.6 times and more)
+  float densityShift = smoothstep(1.45, 1.55, uRhoIce);
   bool isMetal = (uSubId > 3.5) || (uSubId > 0.5 && uSubId < 1.5);
 
   for (int i = 0; i < STEPS; ++i) {
@@ -302,22 +311,20 @@ void main() {
       trans *= (1.0 - alpha);
     }
 
-    // 2) SUPERCRITICAL CRITICAL OPALESCENCE (vanishing meniscus + pearlescent shimmering fluid!)
+    // 2) Above the critical point water and steam are one fluid with no surface. It is drawn as a plain haze, as
+    //    thick as the dense share the engine gives for the place. It has one colour and nothing in it moves by itself.
     if (uSupercrit > 0.5) {
       float op = clamp(phiW + phiI, 0.0, 1.0);
       if (op > 0.04) {
-        float turb = 0.55 + 0.45 * sin(wPos.x * 1.7 + uTime * 2.1 + cos(wPos.z * 1.9 - uTime * 1.6))
-                                 * cos(wPos.y * 1.8 - uTime * 1.8);
-        vec3 scCol = mix(vec3(0.18, 0.58, 0.72), vec3(0.68, 0.84, 0.98), turb * 0.75)
-                   + vec3(0.32, 0.22, 0.55) * pow(turb, 3.0) * (0.4 + 0.6 * hg);
-        float alphaS = 1.0 - exp(-op * (0.38 + 0.35 * turb) * dt);
+        vec3 scCol = vec3(0.41, 0.70, 0.87);
+        float alphaS = 1.0 - exp(-op * 0.57 * dt);
         accum += trans * alphaS * scCol;
         trans *= (1.0 - alphaS);
       }
       continue;
     }
 
-    // 3) PHOTOREALISTIC 3D WATER, MOLTEN METALS & FACETED SUBSURFACE-SCATTERED ICE!
+    // 3) The dense part: liquid and ice (and, for the other substances' branches, molten metal).
     float condensed = phiW + phiI;
     if (condensed > 0.22) {
       // First entry through the liquid/ice interface: Fresnel/Metallic Specular + TRUE SNELL REFRACTION!
@@ -365,18 +372,16 @@ void main() {
         marchPos = sPos + marchDir * dt;
       }
 
-      // 3D Faceted Glacier & High-Pressure Exotic Ice Volume
+      // Ice. Its colour is a label for its kind, by the ice's density the engine gives (uRhoIce): ordinary ice pale
+      // blue (whiter where less liquid is mixed in), the ices heavier than water blue, and ice VII, the heaviest,
+      // amber. No glint and no seam is drawn.
       if (phiI > 0.002) {
         float intact = 1.0 - dmg;
-        float crack = (uBubbleField < 0.5 && dmg > 0.16 && dmg < 0.86) ? (1.0 - min(1.0, abs(dmg - 0.5) * 3.0)) : 0.0;
-        // Procedural 3D crystal facet glint
-        float facet = 0.5 + 0.5 * sin(wPos.x * 5.2 + wPos.y * 4.7) * cos(wPos.z * 5.5 - wPos.x * 3.1);
         vec3 iceBase = (uRhoIce > 1.01)
-          ? mix(vec3(0.36, 0.54, 0.96), vec3(0.98, 0.76, 0.38), densityShift) // Ice VI sapphire -> Ice VII amber-diamond!
-          : mix(vec3(0.58, 0.86, 0.98), vec3(0.92, 0.98, 1.0), intact);       // Arctic Ice Ih
-        // Subsurface deep-glacier cyan glow + dark fracture seams
+          ? mix(vec3(0.16, 0.36, 0.86), vec3(0.92, 0.58, 0.16), densityShift)
+          : mix(vec3(0.58, 0.86, 0.98), vec3(0.92, 0.98, 1.0), intact);
+        // the light that comes through the ice to its unlit side
         vec3 sss = (uRhoIce > 1.01) ? vec3(0.28, 0.20, 0.06) * densityShift : vec3(0.08, 0.34, 0.52);
-        iceBase = iceBase * (0.90 + 0.22 * facet) * (1.0 - 0.58 * crack);
         vec3 N = fluidNormal(pVox);
         float ndl = clamp(dot(N, SUN_DIR) * 0.55 + 0.45, 0.25, 1.0);
         float sigmaI = phiI * mix(1.5, 3.8, intact);
@@ -385,7 +390,7 @@ void main() {
         trans *= (1.0 - alphaI);
       }
 
-      // 3D Liquid Volume: Beer-Lambert depth absorption + Nucleate Boiling Bubbles + Planck Blackbody Glow!
+      // The liquid: light is taken up along the line of sight through it (Beer-Lambert), deeper water is darker.
       if (phiW > 0.002) {
         vec3 absorb = (uSubId > 3.5) ? vec3(0.92, 0.98, 1.15)  // opaque molten metal (Fe / Au)
           : (uSubId > 1.5) ? vec3(0.14, 0.11, 0.09)            // crystal-clear cryogenic Ar / CO2
@@ -401,21 +406,15 @@ void main() {
         vec3 stepTrans = exp(-absorb * phiW * dt * 1.42);
         vec3 glow = blackbodyGlow(T) * (1.0 - stepTrans);
 
-        // Volumetric nucleate boiling bubbles rising through superheated liquid (T > uBoilT)!
-        vec3 bubbleLight = vec3(0.0);
-        float bubSh = (uBubbleField > 0.5) ? clamp(air.a * 6.0, 0.0, 1.5) : clamp((T - uBoilT) / 60.0, 0.0, 1.5);
-        if (bubSh > 0.0 && !isMetal) {
-          float sh = bubSh;
-          vec3 bp = wPos * vec3(2.8, 2.8, 2.2) - vec3(0.0, 0.0, uTime * 7.5);
-          float b1 = sin(bp.x) * sin(bp.y) * sin(bp.z);
-          float b2 = cos(bp.x * 1.7 + 1.1) * cos(bp.y * 1.6 - 0.7) * sin(bp.z * 1.5 - uTime * 3.0);
-          float bub = smoothstep(0.66, 0.92, max(b1, b2)) * sh * phiW;
-          bubbleLight = vec3(0.85, 0.94, 1.0) * bub * 0.48 * dt;
-        }
+        // Steam inside the liquid. The engine gives the share of the place's volume that is vapour (air.a), and the
+        // liquid is drawn whiter and less clear by that share. No bubble's shape is drawn and nothing rises by itself:
+        // the white moves only as the engine's field moves.
+        float steamIn = clamp(air.a, 0.0, 1.0) * phiW;
+        float alphaB = isMetal ? 0.0 : 1.0 - exp(-steamIn * STEAM_WHITE * dt);
 
-        vec3 inScatter = scatter * sunDepth * (1.0 - stepTrans) + glow + bubbleLight;
-        accum += trans * inScatter;
-        trans *= dot(stepTrans, vec3(0.3333));
+        vec3 inScatter = scatter * sunDepth * (1.0 - stepTrans) + glow;
+        accum += trans * (inScatter + alphaB * vec3(0.85, 0.94, 1.0) * (0.40 + 0.60 * sunDepth));
+        trans *= dot(stepTrans, vec3(0.3333)) * (1.0 - alphaB);
       }
     }
   }
@@ -488,10 +487,10 @@ function link(gl, vsSrc, fsSrc) {
 
 // createCubeDrawer(gl) gives
 //   upload(phase, air)                     two Float32Array(512 * 512 * 4), the engine's pictures
-//   render(W, H, invVP, camPos, params)    draws into the canvas. params: time (seconds, for the moving patterns),
-//                                          rhoIce (the ice's density against 1,000 kg/m3), boilT (kelvin),
-//                                          supercrit (true above water's critical point), plates (Float32Array(24):
-//                                          for each of the six faces r, g, b and a strength; 0 strength is plain glass)
+//   render(W, H, invVP, camPos, params)    draws into the canvas. params: rhoIce (the ice's density against
+//                                          1,000 kg/m3), supercrit (true above water's critical point), plates
+//                                          (Float32Array(24): for each of the six faces r, g, b and a strength; 0
+//                                          strength is plain glass)
 export function createCubeDrawer(gl) {
   if (typeof WebGL2RenderingContext === "undefined" || !(gl instanceof WebGL2RenderingContext)) throw new Error("the water cube needs WebGL2");
   const vao = gl.createVertexArray();
@@ -508,7 +507,7 @@ export function createCubeDrawer(gl) {
   };
   const phase = field(), air = field();
   const U = {};
-  for (const n of ["uPhase", "uAir", "uInvVP", "uCamPos", "uTime", "uBubbleField", "uRhoIce", "uBoilT", "uSupercrit", "uSubId", "uDropSector", "uPlate"]) U[n] = gl.getUniformLocation(prog, n);
+  for (const n of ["uPhase", "uAir", "uInvVP", "uCamPos", "uRhoIce", "uSupercrit", "uSubId", "uDropSector", "uPlate"]) U[n] = gl.getUniformLocation(prog, n);
   const noPlates = new Float32Array(24);
   return {
     upload(a, b) {
@@ -530,15 +529,191 @@ export function createCubeDrawer(gl) {
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, air); gl.uniform1i(U.uAir, 1);
       gl.uniformMatrix4fv(U.uInvVP, false, invVP);
       gl.uniform3f(U.uCamPos, camPos[0], camPos[1], camPos[2]);
-      gl.uniform1f(U.uTime, params.time || 0);
-      gl.uniform1f(U.uBubbleField, 1.0);
       gl.uniform1f(U.uRhoIce, params.rhoIce ?? 0.917);
-      gl.uniform1f(U.uBoilT, params.boilT ?? 373.15);
       gl.uniform1f(U.uSupercrit, params.supercrit ? 1.0 : 0.0);
       gl.uniform1f(U.uSubId, 0.0);
       gl.uniform1f(U.uDropSector, 0.0);
       gl.uniform4fv(U.uPlate, params.plates || noPlates);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The molecules' picture: the far end of the page's zoom. The page hands in where each molecule is (from the mW engine
+// it runs there) and this draws one ball for each, a line between two that the page found near each other, and the
+// edges of their box. It moves nothing and it has no clock. A ball far from the eye fades toward the background, so
+// that near and far can be told apart; a ball is drawn no smaller than a dot of the screen.
+const MOL_VS = `#version 300 es
+precision highp float;
+layout(location = 0) in vec2 aCorner;
+layout(location = 1) in vec3 aCenter;
+uniform mat4 uView;
+uniform mat4 uProj;
+uniform float uRadius;
+uniform float uMinPx;
+uniform vec2 uViewport;
+out vec2 vCorner;
+out vec3 vCenter;
+out float vR;
+void main() {
+  vec4 vc = uView * vec4(aCenter, 1.0);
+  float pxPerUnit = uProj[1][1] * uViewport.y * 0.5 / max(-vc.z, 1.0e-4);
+  float r = max(uRadius, 0.5 * uMinPx / pxPerUnit);
+  vCorner = aCorner;
+  vCenter = vc.xyz;
+  vR = r;
+  gl_Position = uProj * (vc + vec4(aCorner * r, 0.0, 0.0));
+}`;
+
+const MOL_FS = `#version 300 es
+precision highp float;
+in vec2 vCorner;
+in vec3 vCenter;
+in float vR;
+uniform mat4 uProj;
+uniform vec3 uColour;
+uniform vec3 uBack;
+uniform vec2 uFog;
+out vec4 fragColor;
+void main() {
+  float r2 = dot(vCorner, vCorner);
+  if (r2 > 1.0) discard;
+  vec3 n = vec3(vCorner, sqrt(1.0 - r2));
+  vec3 p = vCenter + n * vR;
+  vec4 clip = uProj * vec4(p, 1.0);
+  gl_FragDepth = clamp(0.5 * clip.z / clip.w + 0.5, 0.0, 1.0);
+  const vec3 KEY = vec3(0.4082, 0.4082, 0.8165);
+  const vec3 HALF = vec3(0.2142, 0.2142, 0.9530);
+  float diff = max(dot(n, KEY), 0.0);
+  float spec = pow(max(dot(n, HALF), 0.0), 48.0);
+  vec3 col = uColour * (0.26 + 0.74 * diff) + vec3(0.30) * spec;
+  float fog = clamp((-p.z - uFog.x) / max(uFog.y - uFog.x, 1.0e-4), 0.0, 1.0);
+  col = mix(col, uBack, 0.82 * fog);
+  fragColor = vec4(pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
+}`;
+
+// A line is drawn as a thin flat strip that faces the eye: uWidth wide in the picture's own lengths, and no thinner
+// than uMinPx dots of the screen. An end behind the eye is cut back to the nearest depth the picture holds.
+const LINE_VS = `#version 300 es
+precision highp float;
+layout(location = 0) in vec2 aCorner;
+layout(location = 1) in vec3 aA;
+layout(location = 2) in vec3 aB;
+uniform mat4 uView;
+uniform mat4 uProj;
+uniform vec2 uViewport;
+uniform float uWidth;
+uniform float uMinPx;
+uniform float uNear;
+out float vDepth;
+void main() {
+  vec4 va = uView * vec4(aA, 1.0);
+  vec4 vb = uView * vec4(aB, 1.0);
+  float zn = -uNear;
+  if (va.z > zn && vb.z > zn) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vDepth = 0.0; return; }
+  if (va.z > zn) va = mix(vb, va, (zn - vb.z) / (va.z - vb.z));
+  if (vb.z > zn) vb = mix(va, vb, (zn - va.z) / (vb.z - va.z));
+  vec4 ca = uProj * va;
+  vec4 cb = uProj * vb;
+  vec2 d = (cb.xy / cb.w - ca.xy / ca.w) * uViewport;
+  float dl = length(d);
+  d = dl > 1.0e-6 ? d / dl : vec2(1.0, 0.0);
+  vec4 v = mix(va, vb, aCorner.x);
+  vec4 c = mix(ca, cb, aCorner.x);
+  float pxPerUnit = uProj[1][1] * uViewport.y * 0.5 / max(-v.z, 1.0e-4);
+  float halfPx = 0.5 * max(uMinPx, uWidth * pxPerUnit);
+  c.xy += vec2(-d.y, d.x) * aCorner.y * halfPx * 2.0 / uViewport * c.w;
+  vDepth = -v.z;
+  gl_Position = c;
+}`;
+
+const LINE_FS = `#version 300 es
+precision highp float;
+in float vDepth;
+uniform vec3 uColour;
+uniform vec3 uBack;
+uniform vec2 uFog;
+out vec4 fragColor;
+void main() {
+  float fog = clamp((vDepth - uFog.x) / max(uFog.y - uFog.x, 1.0e-4), 0.0, 1.0);
+  vec3 col = mix(uColour, uBack, 0.82 * fog);
+  fragColor = vec4(pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
+}`;
+
+// createMoleculeDrawer(gl) gives
+//   draw(W, H, view, proj, o)   one picture. view and proj are the camera's two matrices (column-major, 16 numbers
+//                               each). o: pos (three numbers a molecule, from the box's middle), n (how many),
+//                               lines (six numbers a line) and m (how many lines), box (the box's edge), radius (a
+//                               ball's), lineWidth, near (the nearest depth the camera holds), colour and lineColour
+//                               and back (three numbers each, linear light), fog (the two depths between which things
+//                               fade). Lengths are in one unit, whichever the page uses.
+export function createMoleculeDrawer(gl) {
+  const balls = link(gl, MOL_VS, MOL_FS), lines = link(gl, LINE_VS, LINE_FS);
+  const UB = {}, UL = {};
+  for (const n of ["uView", "uProj", "uRadius", "uMinPx", "uViewport", "uColour", "uBack", "uFog"]) UB[n] = gl.getUniformLocation(balls, n);
+  for (const n of ["uView", "uProj", "uViewport", "uWidth", "uMinPx", "uNear", "uColour", "uBack", "uFog"]) UL[n] = gl.getUniformLocation(lines, n);
+  const vaoB = gl.createVertexArray(), quad = gl.createBuffer(), inst = gl.createBuffer();
+  gl.bindVertexArray(vaoB);
+  gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.bindBuffer(gl.ARRAY_BUFFER, inst);
+  gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(1, 1);
+  const vaoL = gl.createVertexArray(), strip = gl.createBuffer(), lbuf = gl.createBuffer();
+  gl.bindVertexArray(vaoL);
+  gl.bindBuffer(gl.ARRAY_BUFFER, strip);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, -1, 1, -1, 0, 1, 1, 1]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.bindBuffer(gl.ARRAY_BUFFER, lbuf);
+  gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribDivisor(1, 1);
+  gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 3, gl.FLOAT, false, 24, 12); gl.vertexAttribDivisor(2, 1);
+  gl.bindVertexArray(null);
+  const edges = new Float32Array(72);
+  // the box's twelve edges, as lines between its corners
+  const boxEdges = (L) => {
+    const h = 0.5 * L; let o = 0;
+    const put = (a, b) => { for (const v of [a, b]) { edges[o++] = v[0] * h; edges[o++] = v[1] * h; edges[o++] = v[2] * h; } };
+    for (const a of [-1, 1]) for (const b of [-1, 1]) { put([-1, a, b], [1, a, b]); put([a, -1, b], [a, 1, b]); put([a, b, -1], [a, b, 1]); }
+    return edges;
+  };
+  return {
+    draw(W, H, view, proj, o) {
+      const back = o.back || [0.003, 0.006, 0.011];
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, W, H);
+      gl.disable(gl.BLEND);
+      gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true);
+      const g = (x) => Math.pow(Math.max(0, x), 1 / 2.2);
+      gl.clearColor(g(back[0]), g(back[1]), g(back[2]), 1); gl.clearDepth(1);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      const fog = o.fog || [0, 1e9];
+      gl.useProgram(lines);
+      gl.uniformMatrix4fv(UL.uView, false, view); gl.uniformMatrix4fv(UL.uProj, false, proj);
+      gl.uniform2f(UL.uViewport, W, H); gl.uniform1f(UL.uNear, o.near || 0.01);
+      gl.uniform3fv(UL.uBack, back); gl.uniform2f(UL.uFog, fog[0], fog[1]);
+      gl.bindVertexArray(vaoL); gl.bindBuffer(gl.ARRAY_BUFFER, lbuf);
+      if (o.box > 0) {
+        gl.bufferData(gl.ARRAY_BUFFER, boxEdges(o.box), gl.DYNAMIC_DRAW);
+        gl.uniform3fv(UL.uColour, o.boxColour || [0.10, 0.24, 0.36]); gl.uniform1f(UL.uWidth, 0); gl.uniform1f(UL.uMinPx, o.boxPx || 1.5);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 12);
+      }
+      if (o.m > 0) {
+        gl.bufferData(gl.ARRAY_BUFFER, o.lines.subarray(0, 6 * o.m), gl.DYNAMIC_DRAW);
+        gl.uniform3fv(UL.uColour, o.lineColour || [0.30, 0.52, 0.70]); gl.uniform1f(UL.uWidth, o.lineWidth || 0); gl.uniform1f(UL.uMinPx, o.linePx || 1.2);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, o.m);
+      }
+      if (o.n > 0) {
+        gl.useProgram(balls);
+        gl.uniformMatrix4fv(UB.uView, false, view); gl.uniformMatrix4fv(UB.uProj, false, proj);
+        gl.uniform1f(UB.uRadius, o.radius); gl.uniform1f(UB.uMinPx, o.minPx || 2.0); gl.uniform2f(UB.uViewport, W, H);
+        gl.uniform3fv(UB.uColour, o.colour || [0.22, 0.60, 0.96]); gl.uniform3fv(UB.uBack, back); gl.uniform2f(UB.uFog, fog[0], fog[1]);
+        gl.bindVertexArray(vaoB); gl.bindBuffer(gl.ARRAY_BUFFER, inst);
+        gl.bufferData(gl.ARRAY_BUFFER, o.pos.subarray(0, 3 * o.n), gl.DYNAMIC_DRAW);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, o.n);
+      }
+      gl.bindVertexArray(null);
+      gl.disable(gl.DEPTH_TEST);
     },
   };
 }

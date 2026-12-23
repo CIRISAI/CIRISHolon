@@ -215,8 +215,12 @@ JavaScript prototype of items 1 and 2, in floating point, and claims no certifie
 (`engine/kernel/sheet5.bin`); item 2 has no brief. In the prototype heat enters and leaves through the cube's six
 faces alone, each held at a temperature or closed, as the clock's faces are. Ice grows down from a top face held at
 213 K, steam forms at a floor held at 640 K, three phases stand together at 273.16 K under 0.006 atm, and ices VI
-and VII form under 12,000 and 50,000 atm. Its waves slosh and do not overturn: a cell is 105 m across. Item 3 is that
-page on the kernel's modules.
+and VII form under 12,000 and 50,000 atm. Its waves slosh and do not overturn: a cell is 105 m across. The picture
+draws what the prototype holds and adds no effect of its own. At the far end of its zoom the page starts 512 mW
+molecules (`engine/crates/holon-render/src/mw_water.rs`) from one cell's temperature, phase and density, with the
+cube's clock held: ordinary ice, and liquid water where the model was checked. That hand-down is the page's own, in
+JavaScript; item 4's is the kernel's. The register carries the page as `page.water_cube`, simulated, with no
+certificate. Item 3 is that page on the kernel's modules.
 
 `TIERS.md` fences the cube's dynamics until the rungs beneath certify. The clock stands inside that fence as a
 declared model: real water's values in a declared row, the arithmetic exact, and nothing claimed about the derived

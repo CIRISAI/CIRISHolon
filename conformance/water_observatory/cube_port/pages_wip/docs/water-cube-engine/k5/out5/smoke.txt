@@ -1,14 +1,22 @@
-ok    the page's files are here (index.html, cube-draw.js, cube-engine.js, walk-engine.js, sheet5.bin)
-ok    every element the page's script asks for is in the page (44 ids)
+ok    the page's files are here (index.html, cube-draw.js, cube-engine.js, cube-molecules.js, walk-engine.js, sheet5.bin)
+ok    every element the page's script asks for is in the page (51 ids)
 ok    the page imports ./cube-draw.js
 ok    the page imports ./cube-engine.js
+ok    the page imports ./cube-molecules.js
 ok    sheet5.bin is engine/kernel/sheet5.bin (2118808 bytes, sha256 1a7edd5460cf21d9ff57e40ef3990810b6be1f8758502719f5936c89016d630d)
-ok    walk-engine.js is what its sources build (98572 characters)
+ok    walk-engine.js is what its sources build (100230 characters)
 ok    no face held, set to 213 K, 40 s: no ice (0.00%), no heat through any face, the water at 300.00 K
-ok    no face held: the books close (the energy is off by 7.9e-15 of what is held), 100.00% of the water is kept, 0 cells are off the sheet
-ok    the top face held at 213 K, 40 s: 49.1% of the water is ice
-ok    the heat left through the top face (-7.219e+17 J into the water)
+ok    no face held: the books close (the energy is off by 8.1e-15 of what is held), 100.00% of the water is kept, 0 cells are off the sheet
+ok    the top face held at 213 K, 40 s: 47.5% of the water is ice
+ok    the heat left through the top face (-7.062e+17 J into the water)
 ok    no heat moved through the floor or a wall
-ok    the water at the top face is colder (221.8 K) than the water at the floor (291.3 K)
-ok    the top face held: the books close (the energy is off by 3.1e-15 of what is held), 100.00% of the water is kept, 0 cells are off the sheet
+ok    the water at the top face is colder (221.6 K) than the water at the floor (291.9 K)
+ok    the top face held: the books close (the energy is off by 0.0e+0 of what is held), 100.00% of the water is kept, 0 cells are off the sheet
+ok    the picture has no clock and no pattern of its own
+ok    no ice in the cube: the engine names no cell for ice, and names one for water (300.0 K, 999 kg/m3)
+ok    the top face held: the engine names a cell of ordinary ice (242.9 K, below freezing at 273.15 K; 921.2 kg/m3, lighter than the water's 1002.6)
+ok    every call the page makes of the molecule engine is in docs/workbench/holon_render.wasm (8 names), and the page's step of 5 fs is the engine's
+ok    512 molecules started from the ice cell (242.9 K, 921.2 kg/m3): their box holds 921.2 kg/m3, and 100 of 100 looks read a crystal (4.00 near neighbours each at the last)
+ok    512 molecules started from the water cell (300.0 K, 998.6 kg/m3): their box holds 998.6 kg/m3, and 100 of 100 looks read liquid (5.06 near neighbours each at the last)
+ok    the page shows no molecules for ice VI or for water that is hotter, colder, denser or thinner than was checked (264 K to 500 K, 831 to 1050 kg/m3), and shows them for ordinary ice and for water inside that
 water cube page: all lines hold

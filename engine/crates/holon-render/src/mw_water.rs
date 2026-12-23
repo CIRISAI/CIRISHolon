@@ -54,6 +54,10 @@ const FORCE_TO_ACC: f64 = 4.184e-4 / MASS_H2O;
 const KB_KCAL: f64 = 0.001_987_204_259;
 const KE_TO_KCAL: f64 = 0.5 * MASS_H2O * 2390.057_361_376_673;
 const DT_FS: f64 = 5.0;
+/// Under this mass density (g/cm³) [`MwSim::new_cell`] places its holons as a gas, at random.
+pub const GAS_RHO: f64 = 0.3;
+/// The least distance (Å) between two holons that [`MwSim::new_cell`] places as a gas.
+pub const GAS_MIN_SEP: f64 = 2.6;
 const R_HB_CUT2: f64 = 3.5 * 3.5;
 const MAX_NEIGH: usize = 32;
 
@@ -297,6 +301,77 @@ impl MwSim {
             virial_kcal: 0.0,
             p_inst_atm: 1.0,
         };
+        sim.compute_forces();
+        sim.update_order_params();
+        sim
+    }
+
+    /// Initialize `n` mW water holons from a cell's state: the temperature `temp_k` (K), the share `ice_frac` of
+    /// the box seeded as the tetrahedral crystal (as [`MwSim::new_with_ice`] seeds it), and the mass density
+    /// `rho_g_cm3` (g/cm³). The box's edge is set from the density, with no clamp on the scale
+    /// ([`MwSim::set_box_scale`] clamps to `0.9..=3.0`), and is never under the cell list's least edge,
+    /// `3 R_CUT + 0.5` Å. A density that is not a positive number leaves the seed's own density.
+    ///
+    /// Under [`GAS_RHO`] the holons are a gas, and they are placed afresh at random in the box, no two closer
+    /// than [`GAS_MIN_SEP`] Å: a liquid's grid stretched to a gas's density stays a grid for as long as a holon
+    /// takes to cross the box. The water cube page (`docs/water-cube/`) seeds its molecules with this, from the
+    /// cell of its engine that the zoom goes into.
+    pub fn new_cell(n_req: usize, temp_k: f64, ice_frac: f64, rho_g_cm3: f64) -> Self {
+        let mut sim = Self::new_with_ice(n_req, temp_k, ice_frac);
+        if !(rho_g_cm3.is_finite() && rho_g_cm3 > 0.0) {
+            return sim;
+        }
+        let rho = rho_g_cm3.clamp(1.0e-7, 2.0);
+        let n = sim.n;
+        let vol_ang3 = n as f64 * sim.species.mass_amu * 1.660_539_066_6 / rho;
+        let new_l = vol_ang3.cbrt().max(3.0 * R_CUT + 0.5);
+        if rho < GAS_RHO {
+            let mut rng: u64 = 0x9e37_79b9_7f4a_7c15 ^ (n as u64);
+            let mut rand01 = || -> f64 {
+                rng = rng.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+                ((rng >> 11) as f64) * (1.0 / (1u64 << 53) as f64)
+            };
+            let sep2 = GAS_MIN_SEP * GAS_MIN_SEP;
+            for i in 0..n {
+                // a place is drawn again while it is closer than GAS_MIN_SEP to a holon already placed
+                for _ in 0..256 {
+                    let (px, py, pz) = (rand01() * new_l, rand01() * new_l, rand01() * new_l);
+                    sim.x[i] = px;
+                    sim.y[i] = py;
+                    sim.z[i] = pz;
+                    let mut clear = true;
+                    for j in 0..i {
+                        let mut dx = (px - sim.x[j]).abs();
+                        let mut dy = (py - sim.y[j]).abs();
+                        let mut dz = (pz - sim.z[j]).abs();
+                        if dx > 0.5 * new_l { dx = new_l - dx; }
+                        if dy > 0.5 * new_l { dy = new_l - dy; }
+                        if dz > 0.5 * new_l { dz = new_l - dz; }
+                        if dx * dx + dy * dy + dz * dz < sep2 {
+                            clear = false;
+                            break;
+                        }
+                    }
+                    if clear {
+                        break;
+                    }
+                }
+            }
+        } else {
+            let ratio = new_l / sim.box_ang;
+            for i in 0..n {
+                sim.x[i] = (sim.x[i] * ratio).rem_euclid(new_l);
+                sim.y[i] = (sim.y[i] * ratio).rem_euclid(new_l);
+                sim.z[i] = (sim.z[i] * ratio).rem_euclid(new_l);
+            }
+        }
+        sim.box_ang = new_l;
+        sim.base_box_ang = new_l;
+        let new_nc = ((new_l / R_CUT).floor() as usize).clamp(3, 32);
+        if new_nc != sim.ncell {
+            sim.ncell = new_nc;
+            sim.head = vec![-1; new_nc * new_nc * new_nc];
+        }
         sim.compute_forces();
         sim.update_order_params();
         sim
@@ -942,5 +1017,80 @@ mod referee_tests {
             eprintln!("{name}: {wrong} of 300 calls not phase {want}");
             assert_eq!(wrong, 0, "{name}: phase call flickers");
         }
+    }
+
+    /// `new_cell` is the seed with the box set from the density asked for. The crystal's seed stays a crystal,
+    /// the count of holons is the seed's, a gas is placed with no two holons closer than `GAS_MIN_SEP`, and a
+    /// density that is not a positive number leaves the seed as it is.
+    #[test]
+    fn new_cell_sets_the_box_from_the_density() {
+        let ice = MwSim::new_cell(1000, 220.0, 1.0, 0.920);
+        assert_eq!(ice.n, 1000);
+        assert!((ice.density_g_cm3() - 0.920).abs() < 1e-9, "ice density {}", ice.density_g_cm3());
+        assert!(ice.f_ice > 0.9, "the seeded crystal reads f_ice {}", ice.f_ice);
+
+        let liq = MwSim::new_cell(1000, 300.0, 0.0, 0.997);
+        assert_eq!(liq.n, 1000);
+        assert!((liq.density_g_cm3() - 0.997).abs() < 1e-9, "liquid density {}", liq.density_g_cm3());
+
+        // steam at one atmosphere and 373 K is 0.0006 g/cm³: fifty times past set_box_scale's widest box
+        let gas = MwSim::new_cell(512, 373.0, 0.0, 0.0006);
+        assert!((gas.density_g_cm3() - 0.0006).abs() < 1e-12, "gas density {}", gas.density_g_cm3());
+        let l = gas.box_ang;
+        let mut least = f64::INFINITY;
+        for i in 0..gas.n {
+            for j in 0..i {
+                let mut d2 = 0.0;
+                for (a, b) in [(gas.x[i], gas.x[j]), (gas.y[i], gas.y[j]), (gas.z[i], gas.z[j])] {
+                    let mut d = (a - b).abs();
+                    if d > 0.5 * l {
+                        d = l - d;
+                    }
+                    d2 += d * d;
+                }
+                least = least.min(d2.sqrt());
+            }
+        }
+        assert!(least >= GAS_MIN_SEP, "two of the gas's holons start {least} A apart");
+
+        let seed = MwSim::new(1000, 300.0);
+        for bad in [f64::NAN, 0.0, -1.0, f64::INFINITY] {
+            let same = MwSim::new_cell(1000, 300.0, 0.0, bad);
+            assert_eq!(same.box_ang, seed.box_ang, "density {bad} moved the box");
+            assert_eq!(same.x, seed.x, "density {bad} moved the holons");
+        }
+    }
+
+    /// The seeded crystal at a cell's state stays a crystal and the seeded liquid stays a liquid, at the density
+    /// handed in: the two states the water cube page's zoom opens on (ice under a top face held at 213 K, and the
+    /// pool at 300 K). The bars are this file's own phase call, as the test above reads it: 2 for the crystal and
+    /// 1 for the liquid on every call after the first 2 ps, with the thermostat's target met within a tenth.
+    #[test]
+    fn new_cell_ice_stays_ice_and_liquid_stays_liquid() {
+        let mut ice = MwSim::new_cell(1000, 220.0, 1.0, 0.920);
+        let mut liq = MwSim::new_cell(1000, 300.0, 0.0, 0.997);
+        for _ in 0..100 {
+            ice.step(4);
+            liq.step(4);
+        }
+        let (mut ice_wrong, mut liq_wrong) = (0, 0);
+        for _ in 0..100 {
+            ice.step(4);
+            liq.step(4);
+            if ice.phase_code != 2 {
+                ice_wrong += 1;
+            }
+            if liq.phase_code != 1 {
+                liq_wrong += 1;
+            }
+        }
+        eprintln!(
+            "ice 220 K: T {:.1} f_ice {:.3} q_tet {:.3}, {ice_wrong} of 100 calls not phase 2; liquid 300 K: T {:.1} f_ice {:.3} q_tet {:.3}, {liq_wrong} of 100 calls not phase 1",
+            ice.temp_k, ice.f_ice, ice.q_tet, liq.temp_k, liq.f_ice, liq.q_tet
+        );
+        assert_eq!(ice_wrong, 0, "the crystal's phase call flickers");
+        assert_eq!(liq_wrong, 0, "the liquid's phase call flickers");
+        assert!((ice.temp_k - 220.0).abs() < 22.0 && (liq.temp_k - 300.0).abs() < 30.0);
+        assert!((ice.density_g_cm3() - 0.920).abs() < 1e-9 && (liq.density_g_cm3() - 0.997).abs() < 1e-9);
     }
 }

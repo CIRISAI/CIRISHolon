@@ -245,7 +245,8 @@ Read next:
   enters the battery at that touch.
 - `docs/`: the browser pages. The workbench, the atom viewers and the ladder are built on the
   committed WASM and the `holon-draw` drawing layer; the water cube runs a JavaScript
-  prototype of the cube's engine.
+  prototype of the cube's engine and, at the far end of its zoom, `holon-render`'s mW
+  molecules.
 - `LESSONS.md`: binding design rules distilled from measured failures. Read before writing
   any tier.
 - [GANTT.md](GANTT.md): the dependency graph and parallel work; [archive](archive/README.md) holds the earlier plans and logs
@@ -287,9 +288,13 @@ node docs/workbench/smoke.mjs
   temperature and pressure from one table of real water's published values
   (`engine/kernel/sheet5.bin`: steam, water and six ices), and mass, momentum and heat move
   between cells with the energy's books kept. Heat enters and leaves only through the cube's
-  six faces, each held at a set temperature or closed. It is an engineering artifact: not a
-  certified tier, and not the kernel. The 64³ GPU fluid and the mW molecules the page ran on
-  before are in `docs/holon-draw/` and `engine/crates/holon-render/`. Details are in
+  six faces, each held at a set temperature or closed. The picture draws what the engine
+  holds and adds no effect of its own. At the far end of the zoom the page shows 512 mW
+  molecules (`engine/crates/holon-render/src/mw_water.rs`) started from one cell's
+  temperature, phase and density: ordinary ice, and liquid water from 264 K to 500 K. The
+  cube's clock stands still meanwhile, and the molecules run about a trillion times slower
+  than real time. It is an engineering artifact: not a certified tier, and not the kernel.
+  The 64³ GPU fluid the page ran on before is in `docs/holon-draw/`. Details are in
   `STANCE.md`, "Engineering artifacts".
 
 ## License and ethical use

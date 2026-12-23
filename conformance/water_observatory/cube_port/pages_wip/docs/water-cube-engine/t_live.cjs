@@ -1,5 +1,5 @@
 // Scratch: open the work-in-progress page in the headless browser, press a list of its buttons at given times, and take pictures.
-//   node t_live.cjs <docs root | single.html> <path|-> <tag> <script>     script: "wait 6; click b-boil; wait 30; shot boil; ..." (also: tap id; set id v; drag dx dy; read)
+//   node t_live.cjs <docs root | single.html> <path|-> <tag> <script>     script: "wait 6; click b-boil; wait 30; shot boil; ..." (also: tap id; set id v; drag dx dy; read; part cube|ice|water; mread)
 const { chromium } = require('playwright'); const http = require('http'); const fs = require('fs'); const path = require('path');
 const root = process.argv[2], rel = process.argv[3], tag = process.argv[4], script = process.argv[5] || 'wait 8; shot first';
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.bin': 'application/octet-stream' };
@@ -18,6 +18,8 @@ srv.listen(0, async () => {
     else if (op === 'click') await page.click('#' + a);
     else if (op === 'tap') await page.evaluate((id) => document.getElementById(id).click(), a);
     else if (op === 'scene') await page.evaluate((n) => document.querySelector(`[data-scene="${n}"]`).click(), a);
+    else if (op === 'part') await page.evaluate((n) => document.querySelector(`[data-part="${n}"]`).click(), a);
+    else if (op === 'mread') console.log(a || '', JSON.stringify(await page.evaluate(() => { const g = (id) => { const e = document.getElementById(id); return e ? e.textContent : null; }; const cd = document.getElementById('mol-card'); return { badge: g('phase-badge'), zoom: g('v-zoom'), speed: g('v-speed'), card: cd && cd.style.display === 'block' ? cd.textContent : null, what: g('m-what'), num: g('m-num'), clock: g('m-clock'), say: g('mol-say'), mol: document.body.classList.contains('mol'), t: window.__walk && window.__walk.num && +window.__walk.num.time.toFixed(3) }; })));
     else if (op === 'faces') await page.evaluate((n) => document.querySelector(`[data-faces="${n}"]`).click(), a);     // a click by script: the button need not be in view
     else if (op === 'set') await page.evaluate(([id, v]) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event(e.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); }, [a, b2]);
     else if (op === 'view') await page.evaluate(([y, p]) => { /* the page keeps its camera in a closure: drag instead */ }, [a, b2]);

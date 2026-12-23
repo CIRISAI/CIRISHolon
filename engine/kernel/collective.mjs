@@ -283,7 +283,7 @@ function evolve({N,L,rank,beats=1,axis=0,source=0,theta=Math.PI/24,q=-1/3,omitEx
       [band.ptr,dst]=[dst,band.ptr];
     }
     if(insert&&a===axis) insert(src,sidebands,w);
-    if(r===2||r===3) {
+    if(r===1||r===2) {
       pulse();
       for(const band of sidebands) {
         [src,band.ptr]=[band.ptr,src];

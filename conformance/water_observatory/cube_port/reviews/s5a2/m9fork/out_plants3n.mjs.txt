@@ -1,0 +1,9 @@
+CAUGHT declared_bit_dropped: red N1,N4,N6 (named N6; allowed N6,N1,N4)
+CAUGHT assemble_on_z_alone: red N4 (named N4; allowed N4)
+CAUGHT neutrons_taken_as_a: red N1,N3,N5 (named N3; allowed N3,N1,N5)
+CAUGHT inside_honoured_silently: red N4 (named N4; allowed N4)
+CAUGHT inside_without_radius: red N4 (named N4; allowed N4)
+CAUGHT carbon_radius_one_bit: red N1,N2 (named N2; allowed N2,N1)
+CAUGHT assemble_does_not_post: red N4,N5 (named N5; allowed N5,N1,N4)
+CAUGHT binding_left_in_u: red N1,N3,N5 (named N3; allowed N3,N1,N5)
+S3 plants: 8/8

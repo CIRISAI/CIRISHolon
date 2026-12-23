@@ -1,0 +1,11 @@
+1. rd_init codes: side 54 tiers 4 -> 0; side 56 -> 1; side 1000 -> 1; side 54 tiers 5 -> 2; side 54 tiers 73 -> 2
+   after rd_init(54, 4): rd_field_ptr(3) = 3213312 (nonzero), rd_field_ptr(4) = 0, rd_defect(4) = 1, memory 35979264 bytes
+   tier 0: side 54 period 1 volume 157464; tier 1: side 18 period 3 volume 5832; tier 2: side 6 period 9 volume 216; tier 3: side 2 period 27 volume 8
+2. free walk, (0.36,0.48,0.8), r 0.0125: 1 tier frames: d 6.0461e-5 d/r^3 30.956 per frame 30.956 | 3 tier frames: d 6.9354e-5 d/r^3 35.509 per frame 11.836 | 9 tier frames: d 2.0123e-4 d/r^3 103.029 per frame 11.448 | 27 tier frames: d 4.8245e-4 d/r^3 247.013 per frame 9.149 | 81 tier frames: d 1.3203e-3 d/r^3 675.983 per frame 8.345
+2. free walk, (0.36,0.48,0.8), r 0.025: 1 tier frames: d 4.8309e-4 d/r^3 30.918 per frame 30.918 | 3 tier frames: d 6.2641e-4 d/r^3 40.090 per frame 13.363 | 9 tier frames: d 1.6085e-3 d/r^3 102.946 per frame 11.438 | 27 tier frames: d 3.6435e-3 d/r^3 233.187 per frame 8.637 | 81 tier frames: d 1.0614e-2 d/r^3 679.316 per frame 8.387
+3. encounter on, uniform state, mask 3, schedule 1, theta pi/24, q -1/3, mix 0.25, one tier-1 frame: d = 2.5691e-1
+3. encounter on, uniform state, mask 3, schedule 0, theta pi/24, q -1/3, mix 0.25, one tier-1 frame: d = 2.5691e-1
+3. encounter on, uniform state, mask 3, schedule 2, theta pi/24, q -1/3, mix 0.25, one tier-1 frame: d = 6.3243e-1
+3. encounter on, uniform state, mask 1, schedule 1, theta pi/24, q -1/3, mix 0.25, one tier-1 frame: d = 3.8396e-1
+3. free walk (mask 0), uniform state, one tier-1 frame: d = 1.3024e-16
+4. side 54: 15 hops, four tiers, pulses on tier 0: 109.9 ms (2.176e+7 site-hops/s); one tier, free: 86.0 ms (2.747e+7 site-hops/s); load 0.92 0.92 0.53 3/171 20121

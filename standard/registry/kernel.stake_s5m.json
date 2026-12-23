@@ -1,0 +1,139 @@
+{
+  "spec": "ciris/hsl/0",
+  "statement": "stake",
+  "id": "kernel.stake_s5m",
+  "name": "S5m's stake: the element of elements on the ground, and the slab tiled 3 by 3",
+  "plain": "Frozen before any S5m line of the referee, the pins or the kernel. On 1,296 molecules, with the water beyond a guard at rest on the ground, the framed liquid's price at 16 frames is under 1.0 at two positions, the frame returns what it borrowed, nothing beyond a stated reach enters the fine region, and the kernel's step is under the referee's on the same molecules.",
+  "stake": {
+    "path": "engine/kernel/stakes/S5M_STAKE.md",
+    "digest": {
+      "alg": "sha-256",
+      "value": "61c99817cda29c0f2ec7fa5d6b0dad7c94aaa76317e4e9f9cdbee68d75a39bc0"
+    }
+  },
+  "frozen_at": "2026-12-22",
+  "amendments": [
+    {
+      "path": "engine/kernel/stakes/S5M_AMENDMENT_21.md",
+      "digest": {
+        "alg": "sha-256",
+        "value": "7d2e7d2fa817a92a64ad09570ef3139a3f8c45745e84a1795219e940565d06f2"
+      },
+      "at": "2026-12-22"
+    },
+    {
+      "path": "engine/kernel/stakes/S5M_AMENDMENT_22.md",
+      "digest": {
+        "alg": "sha-256",
+        "value": "82d2acd50f2bef76825bbb7b4d07935cabd5e7c1c69e32c7375a60e60e6ee8f1"
+      },
+      "at": "2026-12-22"
+    },
+    {
+      "path": "engine/kernel/stakes/S5M_AMENDMENT_23.md",
+      "digest": {
+        "alg": "sha-256",
+        "value": "c6d306ba78dba23426f7f5c7d8ae3059cbbae6c133c36a4e5149d00f6facb746"
+      },
+      "at": "2026-12-22"
+    },
+    {
+      "path": "engine/kernel/stakes/S5M_AMENDMENT_24.md",
+      "digest": {
+        "alg": "sha-256",
+        "value": "bb7623fe1051eff9ad393591b5ea6df11b72f568cd910cd1e821c37d6a18e90a"
+      },
+      "at": "2026-12-22"
+    },
+    {
+      "path": "engine/kernel/stakes/S5M_AMENDMENT_25.md",
+      "digest": {
+        "alg": "sha-256",
+        "value": "054ab62268a878cf128e505763e1c089d0ca674616ccc8ace039367d21810699"
+      },
+      "at": "2026-12-22"
+    }
+  ],
+  "branches": [
+    {
+      "id": "a",
+      "line": "1",
+      "says": "L0 red: the referee is wrong or its change moved a pin"
+    },
+    {
+      "id": "b",
+      "line": "1",
+      "says": "L0 green and L1, L2 or L9 red: a kernel fault, or an earlier pin moved by S5m's code"
+    },
+    {
+      "id": "c",
+      "line": "1",
+      "says": "L0 to L2 green and L3, L4 or L6 red on fence5m or lone5: the ground or the guard is wrong at one pair"
+    },
+    {
+      "id": "d",
+      "line": "1",
+      "says": "the two fences green and L6 red in the liquid: the ground does not hold the framed liquid on 1,296 molecules as staked"
+    },
+    {
+      "id": "e",
+      "line": "1",
+      "says": "L3, L4 and L6 green and L5 a MISS: on this scene the ground is worse than doing nothing at 16 frames"
+    },
+    {
+      "id": "f",
+      "line": "1",
+      "says": "L7 red with the rest green: something beyond the reach enters the fine region"
+    },
+    {
+      "id": "g",
+      "line": "1",
+      "says": "every gate green but L10: level 2 stands by bits in the referee and in both modules; it does not ship"
+    },
+    {
+      "id": "h",
+      "line": "1",
+      "says": "every gate green: level 2 stands on the ground, and above the reach a level is a record that enters no evaluation"
+    }
+  ],
+  "for": [
+    {
+      "holon": "kernel.water_ground"
+    }
+  ],
+  "state": "scored",
+  "read": {
+    "branches": [
+      "h"
+    ],
+    "at": "2026-12-22",
+    "evidence": [
+      {
+        "path": "engine/kernel/S5M_RESULTS.md",
+        "digest": {
+          "alg": "sha-256",
+          "value": "e5b8d5d802632eb2843b411e7f976c519702417d85e45abbbd6e40033eaf78d7"
+        },
+        "quote": "**The branch is (h).** Every gate is green: level 2 stands on the ground."
+      },
+      {
+        "path": "engine/kernel/S5M_RESULTS.md",
+        "digest": {
+          "alg": "sha-256",
+          "value": "e5b8d5d802632eb2843b411e7f976c519702417d85e45abbbd6e40033eaf78d7"
+        },
+        "quote": "Nine gates are green on three runs with every gate line and read line equal but L10's two; 22 of 22 plants are caught."
+      },
+      {
+        "gate": "the kernel, S5m: the committed kernel_s5.wasm and kernel_s5m.wasm meet the referee's pins (pins5m.sha256; S5m 7 gates, L2 the gate above, L10 a quiet-machine run)"
+      }
+    ]
+  },
+  "not_claimed": [
+    "The frozen file is engine/SCAFFOLD.md §15.7 as commit 91540dad holds it, and each amendment is its section of engine/kernel/SPEC_S5.md as its own commit holds it (engine/kernel/stakes/FROZEN.tsv; check.sh compares them with the commits). Amendment 21 was committed with the stake.",
+    "Branch (a) fired at the referee's first run on L0 (b), a fault of the test's own record, answered by Amendment 23 before any kernel line was written. The first run of the plants read 20 of 22 by a fault of one read line of the gate, answered by Amendment 25 before the rerun; the read is of three runs of the gate and the plants' second run.",
+    "L10's protocol (Amendment 24 item 1) was written after its sign had been seen on a shared machine. The amendment says so.",
+    "The CI gate cited reads seven of the nine gates; L2 is the gate of `kernel.water_rule` and L10 is a quiet-machine run.",
+    "The stake's one review was the session's own."
+  ]
+}

@@ -1,0 +1,15 @@
+const cell = 1.794161e-35, frame = 5.984677e-44;
+const l3 = x => Math.log(x) / Math.log(3);
+const show = (n, m) => console.log(n.padEnd(46), m.toExponential(4), 'm  tier', l3(m / cell).toFixed(3));
+show('model l_nu low 1.2 A (SEAM_NS0 draft)', 1.2e-10);
+show('model l_nu high 1.8 A', 1.8e-10);
+show('water nu/c_s 20 C (kinetic REPORT)', 6.768e-10);
+show('similarity reader a, n=1 (kinetic)', 8.46e-11);
+show('tier 3 block 27 sites = 13.5 cells', 13.5 * cell);
+show('S5a transverse wavelength 18.631 A', 18.631e-10);
+console.log('k for 18.631 A box', (2 * Math.PI / 18.631).toFixed(4), 'per A');
+console.log('log3(c/1497)', l3((cell / frame) / 1497).toFixed(3), ' log3(c/1482)', l3((cell / frame) / 1482).toFixed(3));
+console.log('w at L=8 replay', (8.796154e-4 / (8.796154e-4 + 8.810732e-4)).toFixed(5));
+console.log('Kestin eta / RESPONSE-1 eta', (1.00e-3 / 4.4e-4).toFixed(3), ' with 1.002', (1.002e-3 / 4.4e-4).toFixed(3));
+console.log('S5a: 144 waters vs hydrodynamic 8000..67000', (8000 / 144).toFixed(1), (67000 / 144).toFixed(1));
+console.log('frames per 2.5 fs', (2.5e-15 / frame).toExponential(4), ' 3^60', (3 ** 60).toExponential(4));

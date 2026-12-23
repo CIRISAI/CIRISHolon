@@ -1,0 +1,74 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "walk.view",
+  "name": "the walk at the reader's tier",
+  "plain": "What a reader whose cell is three, nine or twenty-seven cells sees of the walk: every block of twenty-seven sites as one site, with the norm the block keeps and the norm it drops.",
+  "status": "simulated",
+  "standing": "function",
+  "carrier": {
+    "state": "four real numbers a block and component: the kept amplitude, the block's norm and the norm the view drops"
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_relational_simd.wasm"
+  },
+  "below": [
+    {
+      "id": "walk.field",
+      "relation": "function",
+      "basis": {
+        "path": "papers/one_walk/one_walk.tex",
+        "quote": "a frame of tier $j$ is $3^j$ frames"
+      }
+    }
+  ],
+  "source": [
+    {
+      "path": "papers/one_walk/one_walk.tex",
+      "quote": "a frame of tier $j$ is $3^j$ frames"
+    }
+  ],
+  "views": [
+    {
+      "id": "marks",
+      "reads": "one mark a block at the reader's tier"
+    }
+  ],
+  "reads": [
+    {
+      "id": "marks/page",
+      "readers": [
+        {
+          "id": "page",
+          "kind": "renderer",
+          "budget": {
+            "quantity": "the smallest block the page draws, in device pixels",
+            "bound": 6.0,
+            "unit": "px"
+          },
+          "reads": [
+            "marks"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "kind": "none"
+    }
+  ],
+  "draw": {
+    "marks": [
+      "line",
+      "sphere"
+    ],
+    "join_below": "fade",
+    "join_above": "fade",
+    "label": "simulated live"
+  },
+  "regime": "The free walk (no encounter, no read) on a box of 18 half-cell sites a side with a boundary twist; blocks of 27 sites with the block origin at site (0,0,0)."
+}

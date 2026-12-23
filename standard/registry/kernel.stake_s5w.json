@@ -1,0 +1,134 @@
+{
+  "spec": "ciris/hsl/0",
+  "statement": "stake",
+  "id": "kernel.stake_s5w",
+  "name": "S5w's stake: the window on the folded cube, its bank, and the counts of 26 levels",
+  "plain": "Frozen before any S5w line of the referee, the pins or the kernel. Scene 6's window of 1,296 molecules is placed anywhere on a cube of 3^26 by 3^26 stacks in 3^25 layers, 1,578.6 m across and 8.759e37 molecules: the bits at the far corner are the bits at the origin, an excursion across the cube and back leaves no bit, the fold equals the referee's unfolded run within the floor, the counts of 26 levels close in the gate's own integers, and the step is under the referee's on the window's molecules.",
+  "stake": {
+    "path": "engine/kernel/stakes/S5W_STAKE.md",
+    "digest": {
+      "alg": "sha-256",
+      "value": "694b67b0382bbb4bdc2b94b40d9bfa58770a569f4c4d52ccbdf3976bfd64190d"
+    }
+  },
+  "frozen_at": "2026-12-23",
+  "amendments": [
+    {
+      "path": "engine/kernel/stakes/S5W_AMENDMENT_26.md",
+      "digest": {
+        "alg": "sha-256",
+        "value": "757ad201eb36818a84c40698f81b99dd1459696df39e9f263ae7a98fb9935a25"
+      },
+      "at": "2026-12-23"
+    },
+    {
+      "path": "engine/kernel/stakes/S5W_AMENDMENT_27.md",
+      "digest": {
+        "alg": "sha-256",
+        "value": "58c96bc7aabddb5cac62840349018d3de3017258a46c78b57067fe538d114e3d"
+      },
+      "at": "2026-12-23"
+    },
+    {
+      "path": "engine/kernel/stakes/S5W_AMENDMENT_28.md",
+      "digest": {
+        "alg": "sha-256",
+        "value": "f1598e05f1b29995185910f23dc54907665099c3ba525c60e86f2e5c2322f854"
+      },
+      "at": "2026-12-23"
+    },
+    {
+      "path": "engine/kernel/stakes/S5W_AMENDMENT_29.md",
+      "digest": {
+        "alg": "sha-256",
+        "value": "0ca83f6a920c1550cbd72ae099245015634173df18f1994b144805575d087174"
+      },
+      "at": "2026-12-23"
+    }
+  ],
+  "branches": [
+    {
+      "id": "a",
+      "line": "1",
+      "says": "W0 (a), (d) or (e) red: the referee is wrong or its change moved a pin"
+    },
+    {
+      "id": "b",
+      "line": "1",
+      "says": "W0 (b) or (c) red with (a), (d) and (e) green: the fold is not the unfolded cube within the floor, or the reading has no teeth"
+    },
+    {
+      "id": "c",
+      "line": "1",
+      "says": "W6 red: an evaluated pair reaches the seam; the window of 9 stacks is too small for this frame"
+    },
+    {
+      "id": "d",
+      "line": "1",
+      "says": "W0 green and W1, W2, W7 or W9 red: a kernel fault"
+    },
+    {
+      "id": "e",
+      "line": "1",
+      "says": "W1 green and W3 or W4 red: the referee's own rule depends on the address or keeps a trace"
+    },
+    {
+      "id": "f",
+      "line": "1",
+      "says": "W5 red with W1 green: the counts do not close; campaign 150 keeps its need"
+    },
+    {
+      "id": "g",
+      "line": "1",
+      "says": "every gate green but W10: the fold stands by bits; it does not ship"
+    },
+    {
+      "id": "h",
+      "line": "1",
+      "says": "every gate green: the window stands anywhere in the cube, and the counts close to the last molecule over 26 levels"
+    }
+  ],
+  "for": [
+    {
+      "holon": "kernel.water_walk"
+    }
+  ],
+  "state": "scored",
+  "read": {
+    "branches": [
+      "h"
+    ],
+    "at": "2026-12-23",
+    "evidence": [
+      {
+        "path": "engine/kernel/S5W_RESULTS.md",
+        "digest": {
+          "alg": "sha-256",
+          "value": "710fd7d9c4e20c67477a5047eebad456b8a2e74989b4533d9c3eebadca8b364c"
+        },
+        "quote": "**The branch is (h).** Every gate is green: the window stands anywhere in the cube, and the counts close to the last molecule over 26 levels."
+      },
+      {
+        "path": "engine/kernel/S5W_RESULTS.md",
+        "digest": {
+          "alg": "sha-256",
+          "value": "710fd7d9c4e20c67477a5047eebad456b8a2e74989b4533d9c3eebadca8b364c"
+        },
+        "quote": "Nine gates are green on two whole runs with every gate line and read line equal but W10's; 23 of 23 planted faults are caught."
+      },
+      {
+        "gate": "the kernel, S5w: the committed kernel_s5w.wasm meets the referee's pins (pins5w.sha256; S5w 8 gates, W10 a quiet-machine run)"
+      }
+    ]
+  },
+  "not_claimed": [
+    "The frozen file is engine/SCAFFOLD.md §15.8 as commit c1935283 holds it, and Amendment 26 is its section of engine/kernel/SPEC_S5.md as the same commit holds it (engine/kernel/stakes/FROZEN.tsv; check.sh compares them with the commit). The two were committed together and alone.",
+    "No referee line, pin or kernel line existed at the freeze.",
+    "The read is of two whole runs of the gate and one run of the plants. One plant's list was widened after that run (an element's first not rebuilt: its walks halt at a refused placement, so W3, W5 and W7 are red with W1 and W6); on the research lead's word of 2026-12-23 no amendment was written for it, and S5W_RESULTS.md says so.",
+    "The CI gate cited reads eight of the nine gates; W10 is a quiet-machine run.",
+    "The stake's one review was the session's own; what it found is Amendment 27, committed alone before the first build.",
+    "Amendment 28 was committed alone after the referee's walk had run from scratch programs and before any W0 test, pin or kernel line existed; it says what was seen: W0 (b)'s second run for edge(E0) read the record's translate and not the fold, and r is read over the passes after m_walk_begin returns.",
+    "Amendment 29 was committed alone after the kernel's walk module had read 8 of 8 on its bit gates twice and been timed once, and before any planted module had run; it says what was seen, gives each plant's list with its derivation, adds one plant for W2 and one for W10, and changes no gate's HIT, script, pin or branch.",
+    "Whether a stack of walled films is the milestone's cube, and whether the exact generated branch reads campaign 149, are the research lead's."
+  ]
+}

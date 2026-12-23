@@ -33,8 +33,12 @@ fi
 } > "$WAT"
 
 wasm-tools parse "$WAT" -o "$OUT"
-# the regime (SPEC §2): core f64/f32/i32/i64 only
-wasm-tools validate --features=-simd,-relaxed-simd,-bulk-memory,-threads,-reference-types "$OUT"
+# the regime (SPEC §2): core f64/f32/i32/i64 only. S5's own module (a source folder holding 99_water5.wat) also
+# takes fixed-width v128 and never relaxed SIMD (SPEC_S5 Amendment 11 item 1). KERNEL_SKIP_VALIDATE=1 leaves the
+# check to the gate: plants5.mjs sets it for the one plant whose fault is the regime itself.
+FEATURES=-simd,-relaxed-simd,-bulk-memory,-threads,-reference-types
+if [ -f "$SRC/99_water5.wat" ]; then FEATURES=-relaxed-simd,-bulk-memory,-threads,-reference-types; fi
+if [ "${KERNEL_SKIP_VALIDATE:-0}" != 1 ]; then wasm-tools validate --features="$FEATURES" "$OUT"; fi
 
 size=$(wc -c < "$OUT")
 imports=$(wasm-tools print "$OUT" | grep -c '(import' || true)

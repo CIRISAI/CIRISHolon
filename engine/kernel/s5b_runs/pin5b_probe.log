@@ -1,0 +1,64 @@
+probe: the framed half of horizon5 after every frame. T: m_temp (K). coarse: coarse molecules. trans: m_transitions.
+  cc, cf, ff: the smallest O-O distance (A) between two coarse molecules of different elements, a coarse and a fine, two fine.
+  In: the pairs the frame's force passes took as In (both coarse at the pass before, not both now), with the smallest O-O and site-site distance (A) among them and the largest pair energy u (kJ/mol).
+  frame   0: T    301.18  coarse   0  trans    0  cc -  cf -  ff 2.526  In   0
+  frame   1: T    305.53  coarse   0  trans    0  cc -  cf -  ff 2.494  In   0
+  frame   2: T    327.06  coarse   0  trans    0  cc -  cf -  ff 2.546  In   0
+  frame   3: T    310.92  coarse   0  trans    0  cc -  cf -  ff 2.511  In   0
+  frame   4: T    259.39  coarse  27  trans   33  cc 2.623  cf 2.515  ff 2.541  In  19  O-O 2.570  sites 1.631  u 0.000000e0
+  frame   5: T    207.33  coarse  53  trans   89  cc 2.478  cf 2.502  ff 2.606  In 197  O-O 2.488  sites 1.587  u 8.430994e0
+  frame   6: T    170.50  coarse  69  trans  137  cc 2.432  cf 2.614  ff 2.592  In 330  O-O 2.796  sites 1.877  u 9.474815e0
+  frame   7: T    174.16  coarse  63  trans  149  cc 2.397  cf 2.622  ff 2.575  In 206  O-O 2.406  sites 1.509  u 7.392049e0
+  frame   8: T    150.31  coarse  75  trans  161  cc 2.318  cf 2.555  ff 2.573  In   0
+  frame   9: T    147.77  coarse  82  trans  190  cc 2.233  cf 2.536  ff 2.646  In 274  O-O 2.227  sites 1.379  u 1.106641e2
+  frame  10: T    129.22  coarse  88  trans  214  cc 2.298  cf 2.553  ff 2.534  In 268  O-O 2.765  sites 1.842  u 7.949476e0
+  frame  11: T    133.15  coarse  88  trans  220  cc 2.298  cf 2.463  ff 2.623  In  80  O-O 2.311  sites 1.458  u 3.719671e1
+  frame  12: T    147.33  coarse  88  trans  220  cc 2.224  cf 2.537  ff 2.563  In   0
+  frame  13: T    152.79  coarse  84  trans  236  cc 2.133  cf 2.504  ff 2.548  In 265  O-O 2.700  sites 1.745  u 6.241016e0
+  frame  14: T    140.94  coarse  87  trans  239  cc 2.023  cf 2.586  ff 2.543  In   0
+  frame  15: T    154.18  coarse  84  trans  254  cc 1.903  cf 2.552  ff 2.536  In 246  O-O 2.365  sites 1.554  u 2.142523e1
+  frame  16: T    167.81  coarse  78  trans  282  cc 1.769  cf 2.549  ff 2.541  In 453  O-O 2.110  sites 1.211  u 2.056886e2
+  frame  17: T    159.07  coarse  78  trans  282  cc 1.625  cf 2.547  ff 2.541  In   0
+  frame  18: T    166.02  coarse  78  trans  282  cc 1.482  cf 2.596  ff 2.570  In   0
+  frame  19: T    233.07  coarse  61  trans  309  cc 1.337  cf 2.346  ff 2.513  In 496  O-O 2.208  sites 1.259  u 9.465752e1
+  frame  20: T    260.42  coarse  61  trans  309  cc 1.195  cf 2.556  ff 2.472  In   0
+  frame  21: T    209.45  coarse  64  trans  324  cc 1.056  cf 2.562  ff 2.568  In 106  O-O 2.954  sites 2.050  u 5.869050e0
+  frame  22: T    219.73  coarse  64  trans  324  cc 0.925  cf 2.586  ff 2.482  In   0
+  frame  23: T    198.93  coarse  64  trans  324  cc 0.807  cf 2.535  ff 2.571  In   0
+  frame  24: T    220.35  coarse  64  trans  324  cc 0.694  cf 2.581  ff 2.521  In   0
+  frame  25: T    220.41  coarse  64  trans  324  cc 0.592  cf 2.576  ff 2.564  In   0
+  frame  26: T    223.16  coarse  64  trans  324  cc 0.513  cf 2.543  ff 2.561  In   0
+  frame  27: T    203.04  coarse  69  trans  329  cc 0.447  cf 2.529  ff 2.532  In   0
+  frame  28: T    222.98  coarse  71  trans  331  cc 0.396  cf 2.567  ff 2.559  In   0
+  frame  29: T    218.90  coarse  71  trans  331  cc 0.359  cf 2.534  ff 2.515  In   0
+  frame  30: T    203.16  coarse  76  trans  336  cc 0.334  cf 2.596  ff 2.568  In   0
+  frame  31: T    189.64  coarse  76  trans  336  cc 0.316  cf 2.517  ff 2.502  In   0
+  frame  32: T    199.62  coarse  76  trans  336  cc 0.306  cf 2.531  ff 2.638  In   0
+  frame  33: T    197.83  coarse  78  trans  338  cc 0.311  cf 2.513  ff 2.515  In   0
+  frame  34: T    191.69  coarse  78  trans  338  cc 0.345  cf 2.591  ff 2.551  In   0
+  frame  35: T    200.34  coarse  78  trans  338  cc 0.401  cf 2.569  ff 2.526  In   0
+  frame  36: T    217.11  coarse  78  trans  338  cc 0.462  cf 2.499  ff 2.651  In   0
+  frame  37: T    204.82  coarse  78  trans  338  cc 0.398  cf 2.516  ff 2.608  In   0
+  frame  38: T    207.99  coarse  80  trans  340  cc 0.354  cf 2.578  ff 2.617  In   0
+  frame  39: T    209.21  coarse  80  trans  340  cc 0.338  cf 2.536  ff 2.492  In   0
+  frame  40: T    208.88  coarse  80  trans  340  cc 0.341  cf 2.594  ff 2.583  In   0
+  frame  41: T    214.99  coarse  80  trans  340  cc 0.356  cf 2.560  ff 2.555  In   0
+  frame  42: T    226.54  coarse  80  trans  340  cc 0.371  cf 2.440  ff 2.595  In   0
+  frame  43: T   1240.52  coarse  80  trans  344  cc 0.393  cf 2.494  ff 2.648  In  49  O-O 1.770  sites 1.209  u 2.515871e3
+  frame  44: T   1218.00  coarse  80  trans  344  cc 0.440  cf 2.236  ff 2.597  In   0
+  frame  45: T   1162.60  coarse  80  trans  344  cc 0.481  cf 2.177  ff 2.526  In   0
+  frame  46: T   1163.16  coarse  80  trans  344  cc 0.393  cf 2.295  ff 2.569  In   0
+  frame  47: T   1026.76  coarse  80  trans  344  cc 0.303  cf 2.058  ff 2.313  In   0
+  frame  48: T   1036.62  coarse  80  trans  344  cc 0.252  cf 2.157  ff 2.331  In   0
+  frame  49: T   1094.29  coarse  80  trans  344  cc 0.284  cf 2.540  ff 2.450  In   0
+  frame  50: T   1030.59  coarse  83  trans  347  cc 0.317  cf 2.263  ff 2.540  In   0
+  frame  51: T   1000.44  coarse  83  trans  347  cc 0.251  cf 2.489  ff 2.451  In   0
+  frame  52: T    920.34  coarse  83  trans  347  cc 0.197  cf 2.524  ff 2.429  In   0
+  frame  53: T    909.05  coarse  83  trans  347  cc 0.201  cf 2.439  ff 2.280  In   0
+  frame  54: T    850.98  coarse  80  trans  350  cc 0.272  cf 2.454  ff 2.244  In  53  O-O 2.469  sites 1.809  u 5.143430e0
+  frame  55: T    866.53  coarse  80  trans  350  cc 0.376  cf 2.425  ff 2.492  In   0
+  frame  56: T    860.24  coarse  84  trans  358  cc 0.490  cf 2.419  ff 2.512  In  35  O-O 2.775  sites 1.912  u 2.927229e0
+  frame  57: T    866.99  coarse  84  trans  358  cc 0.598  cf 2.430  ff 2.536  In   0
+  frame  58: T    908.57  coarse  84  trans  358  cc 0.601  cf 2.517  ff 2.586  In   0
+probe: the framed half halts in frame 59: a cell conversion outside i32.trunc_f64_s's domain, where the kernel traps; in that frame's force passes: In 158  O-O 1.257  sites 0.369  u 1.559555e5
+exit 0

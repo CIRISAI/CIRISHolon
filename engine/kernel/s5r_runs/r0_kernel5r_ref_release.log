@@ -1,0 +1,18 @@
+running 4 tests
+test r0a_s5as_and_s5bs_pins_are_byte_unchanged_when_written_again ... R0 (a): pins5.json, pins5b.json, pins5b_h.json and the two tables, written again, are byte-unchanged (794567 bytes)
+ok
+test r0b_a_frame_that_holds_every_site_is_the_unframed_run ... R0 (b): rules 1 and 2 with half = +inf give the unframed run's R5 and V5 by bits over 64 steps
+ok
+test r0c_item_6_holds_in_every_script_and_pins5r_is_this_mirrors ... R0 (c): fence5r(1): returned 1, |m_work| 5.329e-14 <= B 3.298e-11
+R0 (c): fence5r(2): returned 1, |m_work| 5.329e-14 <= B 3.298e-11
+R0 (c): rescue5(1, 1): 512 frames; In 1277 Out 1277 returned 1277; no record or held 0
+R0 (c): rescue5(1, 2): 512 frames; In 763 Out 763 returned 763; no record or held 0
+R0 (c): rescue5(2, 1): 512 frames; In 5030 Out 5030 returned 5030; no record or held 0
+R0 (c): rescue5(2, 2): 512 frames; In 7772 Out 7772 returned 7772; no record or held 0
+pins5r.json holds this Mirror's fence5r, free5, floor5 and rescue5 (567948 bytes read)
+ok
+test r0d_m_set_rule_under_a_frame_is_refused ... R0 (d): m_set_rule under a frame returns -1 and changes nothing; m_init and m_boot leave rule 0
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 37.31s
+

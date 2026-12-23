@@ -1,0 +1,4 @@
+tier 72, 1 km wave, r 0.0004233: 1 tier frame: d 2.3479e-9, d/r^3 30.956 | 81 tier frames: d 6.5795e-8, d/r^3 867.459, a frame 10.709
+tier 73, 1 km wave, r 0.00127: 1 tier frame: d 6.3412e-8, d/r^3 30.957 | 81 tier frames: d 1.7478e-6, d/r^3 853.263, a frame 10.534
+tier 74, 1 km wave, r 0.003809: 1 tier frame: d 1.7109e-6, d/r^3 30.960 | 81 tier frames: d 4.0860e-5, d/r^3 739.372, a frame 9.128
+pin, r 0.0125: 1 tier frame: d 6.0461e-5, d/r^3 30.956 | 81 tier frames: d 1.3203e-3, d/r^3 675.983, a frame 8.345

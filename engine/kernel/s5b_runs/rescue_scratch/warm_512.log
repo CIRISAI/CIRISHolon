@@ -1,0 +1,169 @@
+
+######## frame centre (0.5, 0.5) side, half 0.25 side
+
+== unframed
+  frame  16: true energy change    -8.390 kJ/mol; every pair's energy  -4482.708; all  304.19 K; fine 144 at  304.19 K
+  frame  64: true energy change   -11.511 kJ/mol; every pair's energy  -4420.645; all  286.04 K; fine 144 at  286.04 K
+  frame 128: true energy change    -7.734 kJ/mol; every pair's energy  -4475.278; all  302.30 K; fine 144 at  302.30 K
+  frame 256: true energy change   -12.769 kJ/mol; every pair's energy  -4450.897; all  294.11 K; fine 144 at  294.11 K
+  frame 384: true energy change    -4.291 kJ/mol; every pair's energy  -4419.352; all  287.69 K; fine 144 at  287.69 K
+  frame 512: true energy change   -10.573 kJ/mol; every pair's energy  -4455.402; all  295.98 K; fine 144 at  295.98 K
+  true energy's change by step: no hand-over   -10.573 (4096 steps); coarsen     0.000 (0); refine     0.000 (0); both     0.000 (0); molecules coarsened 0, refined 0
+  frames after 16: all 294.39 K, fine 294.39 K (496 frames)
+
+== S5a's law
+  frame  16: true energy change  3050.615 kJ/mol; every pair's energy  -1471.333; all  317.45 K; fine  66 at  316.30 K
+  HALT in frame 59
+  true energy's change by step: no hand-over 91600604600823301962004191392885221883904.000 (410 steps); coarsen 6878928695788064900661156469884846080.000 (30); refine 2156948913612415348122845184.000 (21); both 13515912796865068.000 (11); molecules coarsened 231, refined 147
+  frames after 16: all 680.05 K, fine 613.31 K (42 frames)
+
+== S5a's law, hand-over before the force pass
+  frame  16: true energy change  1714.994 kJ/mol; every pair's energy  -2850.879; all  329.68 K; fine  64 at  337.41 K
+  frame  64: true energy change 25022123132.733 kJ/mol; every pair's energy 25022104073.496; all 4364.75 K; fine  75 at 2528.09 K
+  HALT in frame 95
+  true energy's change by step: no hand-over 2619277874739225850981787808242984396436319844171776.000 (618 steps); coarsen 7803361320864621.000 (66); refine 52268249269628668450177024.000 (57); both 718137.632 (19); molecules coarsened 495, refined 418
+  frames after 16: all 2291532687562125346865152.00 K, fine 4925085179238001466671104.00 K (78 frames)
+
+== A
+  frame  16: true energy change    26.720 kJ/mol; every pair's energy  -4423.112; all  297.37 K; fine  68 at  271.50 K
+  frame  64: true energy change    63.915 kJ/mol; every pair's energy  -4436.381; all  311.42 K; fine  66 at  302.19 K
+  frame 128: true energy change    87.603 kJ/mol; every pair's energy  -4414.459; all  311.91 K; fine  71 at  311.50 K
+  frame 256: true energy change    93.779 kJ/mol; every pair's energy  -4411.818; all  312.90 K; fine  71 at  314.48 K
+  frame 384: true energy change   181.941 kJ/mol; every pair's energy  -4337.931; all  316.87 K; fine  75 at  320.77 K
+  frame 512: true energy change   198.235 kJ/mol; every pair's energy  -4325.397; all  317.92 K; fine  75 at  307.07 K
+  true energy's change by step: no hand-over   -31.026 (3977 steps); coarsen    -3.368 (61); refine   226.014 (55); both     6.615 (3); molecules coarsened 389, refined 320
+  frames after 16: all 309.01 K, fine 303.54 K (496 frames)
+
+== A, no hand-over after frame 16
+  frame  16: true energy change    26.720 kJ/mol; every pair's energy  -4423.112; all  297.37 K; fine  68 at  271.50 K
+  frame  64: true energy change    26.676 kJ/mol; every pair's energy  -4466.035; all  309.31 K; fine  68 at  282.52 K
+  frame 128: true energy change    31.938 kJ/mol; every pair's energy  -4479.753; all  314.59 K; fine  68 at  321.31 K
+  frame 256: true energy change    39.470 kJ/mol; every pair's energy  -4454.569; all  309.68 K; fine  68 at  298.50 K
+  frame 384: true energy change    39.230 kJ/mol; every pair's energy  -4491.463; all  319.88 K; fine  68 at  326.12 K
+  frame 512: true energy change    28.544 kJ/mol; every pair's energy  -4472.796; all  311.71 K; fine  68 at  312.06 K
+  true energy's change by step: no hand-over   -22.159 (4064 steps); coarsen     3.026 (18); refine    41.872 (12); both     5.804 (2); molecules coarsened 143, refined 67
+  frames after 16: all 309.17 K, fine 299.08 K (496 frames)
+
+== A, hand-over before the force pass
+  frame  16: true energy change   -20.657 kJ/mol; every pair's energy  -4468.853; all  296.92 K; fine  68 at  268.51 K
+  frame  64: true energy change   -13.841 kJ/mol; every pair's energy  -4492.820; all  305.49 K; fine  59 at  293.16 K
+  frame 128: true energy change    -2.119 kJ/mol; every pair's energy  -4534.350; all  320.31 K; fine  59 at  340.07 K
+  frame 256: true energy change    -3.406 kJ/mol; every pair's energy  -4479.046; all  304.56 K; fine  63 at  306.46 K
+  frame 384: true energy change     1.465 kJ/mol; every pair's energy  -4499.127; all  311.50 K; fine  60 at  299.33 K
+  frame 512: true energy change    -2.894 kJ/mol; every pair's energy  -4513.086; all  314.18 K; fine  54 at  327.03 K
+  true energy's change by step: no hand-over     3.902 (3937 steps); coarsen    -2.624 (83); refine    -6.526 (72); both     2.354 (4); molecules coarsened 493, refined 403
+  frames after 16: all 308.57 K, fine 295.80 K (496 frames)
+
+== B
+  frame  16: true energy change    15.240 kJ/mol; every pair's energy  -4433.952; all  297.19 K; fine  67 at  296.38 K
+  frame  64: true energy change   298.828 kJ/mol; every pair's energy  -4190.883; all  308.48 K; fine  58 at  283.10 K
+  frame 128: true energy change   388.145 kJ/mol; every pair's energy  -4243.009; all  347.85 K; fine  66 at  332.04 K
+  frame 256: true energy change   713.475 kJ/mol; every pair's energy  -4017.260; all  375.58 K; fine  65 at  373.79 K
+  frame 384: true energy change   723.557 kJ/mol; every pair's energy  -3942.685; all  357.62 K; fine  68 at  371.12 K
+  frame 512: true energy change   711.671 kJ/mol; every pair's energy  -3980.810; all  364.93 K; fine  68 at  388.33 K
+  true energy's change by step: no hand-over   -56.604 (3917 steps); coarsen    15.186 (91); refine   709.902 (82); both    43.189 (6); molecules coarsened 422, refined 346
+  frames after 16: all 358.09 K, fine 365.60 K (496 frames)
+
+== B, no hand-over after frame 16
+  frame  16: true energy change    15.240 kJ/mol; every pair's energy  -4433.952; all  297.19 K; fine  67 at  296.38 K
+  frame  64: true energy change    27.777 kJ/mol; every pair's energy  -4454.486; all  306.40 K; fine  67 at  315.17 K
+  frame 128: true energy change    31.005 kJ/mol; every pair's energy  -4410.782; all  295.13 K; fine  67 at  292.17 K
+  frame 256: true energy change    24.342 kJ/mol; every pair's energy  -4419.698; all  295.76 K; fine  67 at  297.69 K
+  frame 384: true energy change    32.901 kJ/mol; every pair's energy  -4438.074; all  303.26 K; fine  67 at  312.94 K
+  frame 512: true energy change    33.940 kJ/mol; every pair's energy  -4411.809; all  296.24 K; fine  67 at  299.43 K
+  true energy's change by step: no hand-over     1.823 (4071 steps); coarsen    -7.755 (15); refine    27.032 (8); both    12.840 (2); molecules coarsened 111, refined 34
+  frames after 16: all 303.15 K, fine 311.23 K (496 frames)
+
+== B, hand-over before the force pass
+  frame  16: true energy change   -17.660 kJ/mol; every pair's energy  -4452.732; all  293.26 K; fine  76 at  287.15 K
+  frame  64: true energy change    -9.128 kJ/mol; every pair's energy  -4478.016; all  302.68 K; fine  74 at  300.04 K
+  frame 128: true energy change   -11.872 kJ/mol; every pair's energy  -4471.080; all  299.98 K; fine  70 at  305.16 K
+  frame 256: true energy change   -15.756 kJ/mol; every pair's energy  -4457.351; all  295.08 K; fine  71 at  291.49 K
+  frame 384: true energy change   -14.653 kJ/mol; every pair's energy  -4470.829; all  299.14 K; fine  67 at  295.60 K
+  frame 512: true energy change   -11.843 kJ/mol; every pair's energy  -4488.688; all  304.89 K; fine  62 at  300.83 K
+  true energy's change by step: no hand-over   -52.583 (3997 steps); coarsen    23.890 (55); refine    19.167 (43); both    -2.317 (1); molecules coarsened 246, refined 164
+  frames after 16: all 296.72 K, fine 291.25 K (496 frames)
+
+######## frame centre (0.25, 0.75) side, half 0.25 side
+
+== unframed
+  frame  16: true energy change    -8.390 kJ/mol; every pair's energy  -4482.708; all  304.19 K; fine 144 at  304.19 K
+  frame  64: true energy change   -11.511 kJ/mol; every pair's energy  -4420.645; all  286.04 K; fine 144 at  286.04 K
+  frame 128: true energy change    -7.734 kJ/mol; every pair's energy  -4475.278; all  302.30 K; fine 144 at  302.30 K
+  frame 256: true energy change   -12.769 kJ/mol; every pair's energy  -4450.897; all  294.11 K; fine 144 at  294.11 K
+  frame 384: true energy change    -4.291 kJ/mol; every pair's energy  -4419.352; all  287.69 K; fine 144 at  287.69 K
+  frame 512: true energy change   -10.573 kJ/mol; every pair's energy  -4455.402; all  295.98 K; fine 144 at  295.98 K
+  true energy's change by step: no hand-over   -10.573 (4096 steps); coarsen     0.000 (0); refine     0.000 (0); both     0.000 (0); molecules coarsened 0, refined 0
+  frames after 16: all 294.39 K, fine 294.39 K (496 frames)
+
+== S5a's law
+  frame  16: true energy change 4134710.032 kJ/mol; every pair's energy 4130206.291; all  312.38 K; fine  62 at  306.54 K
+  HALT in frame 56
+  true energy's change by step: no hand-over 206995474908223629587113759145294051215857942528.000 (426 steps); coarsen -6874508570393316352.000 (16); refine 50757088.242 (6); both     0.000 (0); molecules coarsened 120, refined 33
+  frames after 16: all 49100742166039600.00 K, fine 119839099330960672.00 K (39 frames)
+
+== S5a's law, hand-over before the force pass
+  frame  16: true energy change 14874127.155 kJ/mol; every pair's energy 14869562.754; all  329.27 K; fine  69 at  317.94 K
+  HALT in frame 24
+  true energy's change by step: no hand-over 7967762945962394126021720148284062119839662080.000 (173 steps); coarsen 3298682791649430016.000 (12); refine 2380256077.050 (7); both     0.000 (0); molecules coarsened 104, refined 32
+  frames after 16: all 672.13 K, fine 409.61 K (7 frames)
+
+== A
+  frame  16: true energy change   -13.102 kJ/mol; every pair's energy  -4444.987; all  292.38 K; fine  57 at  284.11 K
+  frame  64: true energy change    39.955 kJ/mol; every pair's energy  -4424.136; all  301.34 K; fine  64 at  311.71 K
+  frame 128: true energy change    86.093 kJ/mol; every pair's energy  -4398.334; all  307.00 K; fine  68 at  291.67 K
+  frame 256: true energy change   228.871 kJ/mol; every pair's energy  -4243.786; all  303.73 K; fine  62 at  292.25 K
+  frame 384: true energy change   232.837 kJ/mol; every pair's energy  -4292.988; all  318.53 K; fine  56 at  319.33 K
+  frame 512: true energy change   316.442 kJ/mol; every pair's energy  -4213.255; all  319.61 K; fine  60 at  349.46 K
+  true energy's change by step: no hand-over    -3.024 (3915 steps); coarsen    -2.358 (91); refine   307.968 (83); both    13.855 (7); molecules coarsened 473, refined 389
+  frames after 16: all 318.32 K, fine 322.59 K (496 frames)
+
+== A, no hand-over after frame 16
+  frame  16: true energy change   -13.102 kJ/mol; every pair's energy  -4444.987; all  292.38 K; fine  57 at  284.11 K
+  frame  64: true energy change   -10.886 kJ/mol; every pair's energy  -4449.621; all  294.28 K; fine  57 at  275.91 K
+  frame 128: true energy change   -12.973 kJ/mol; every pair's energy  -4475.431; all  300.89 K; fine  57 at  309.46 K
+  frame 256: true energy change   -10.617 kJ/mol; every pair's energy  -4449.218; all  294.25 K; fine  57 at  281.27 K
+  frame 384: true energy change    -8.922 kJ/mol; every pair's energy  -4405.612; all  282.58 K; fine  57 at  251.07 K
+  frame 512: true energy change   -12.184 kJ/mol; every pair's energy  -4433.714; all  289.49 K; fine  57 at  279.01 K
+  true energy's change by step: no hand-over   -16.045 (4090 steps); coarsen     3.861 (6); refine     0.000 (0); both     0.000 (0); molecules coarsened 87, refined 0
+  frames after 16: all 294.06 K, fine 289.96 K (496 frames)
+
+== A, hand-over before the force pass
+  frame  16: true energy change   -11.399 kJ/mol; every pair's energy  -4447.876; all  293.65 K; fine  63 at  275.48 K
+  frame  64: true energy change   -17.868 kJ/mol; every pair's energy  -4501.634; all  306.82 K; fine  70 at  293.86 K
+  frame 128: true energy change    -7.665 kJ/mol; every pair's energy  -4446.092; all  294.20 K; fine  64 at  262.29 K
+  frame 256: true energy change     2.342 kJ/mol; every pair's energy  -4477.779; all  305.81 K; fine  66 at  320.32 K
+  frame 384: true energy change    -3.239 kJ/mol; every pair's energy  -4448.306; all  296.05 K; fine  66 at  303.00 K
+  frame 512: true energy change    -0.145 kJ/mol; every pair's energy  -4403.951; all  284.56 K; fine  78 at  272.74 K
+  true energy's change by step: no hand-over     4.771 (3903 steps); coarsen     4.408 (99); refine    -7.718 (93); both    -1.606 (1); molecules coarsened 547, refined 481
+  frames after 16: all 296.64 K, fine 290.58 K (496 frames)
+
+== B
+  frame  16: true energy change    28.804 kJ/mol; every pair's energy  -4487.109; all  315.77 K; fine  65 at  313.07 K
+  frame  64: true energy change   179.887 kJ/mol; every pair's energy  -4420.125; all  339.18 K; fine  58 at  339.55 K
+  frame 128: true energy change   176.111 kJ/mol; every pair's energy  -4351.212; all  318.95 K; fine  60 at  294.82 K
+  frame 256: true energy change   183.573 kJ/mol; every pair's energy  -4334.312; all  316.32 K; fine  58 at  294.33 K
+  frame 384: true energy change   186.281 kJ/mol; every pair's energy  -4380.103; all  329.82 K; fine  51 at  322.83 K
+  frame 512: true energy change   230.825 kJ/mol; every pair's energy  -4335.979; all  329.94 K; fine  60 at  320.78 K
+  true energy's change by step: no hand-over   -54.471 (3984 steps); coarsen     4.241 (59); refine   255.517 (50); both    25.538 (3); molecules coarsened 296, refined 212
+  frames after 16: all 325.76 K, fine 312.44 K (496 frames)
+
+== B, no hand-over after frame 16
+  frame  16: true energy change    28.804 kJ/mol; every pair's energy  -4487.109; all  315.77 K; fine  65 at  313.07 K
+  frame  64: true energy change    31.055 kJ/mol; every pair's energy  -4466.032; all  310.53 K; fine  65 at  297.68 K
+  frame 128: true energy change    27.705 kJ/mol; every pair's energy  -4478.006; all  312.93 K; fine  65 at  305.21 K
+  frame 256: true energy change    21.927 kJ/mol; every pair's energy  -4446.617; all  302.58 K; fine  65 at  285.12 K
+  frame 384: true energy change    24.870 kJ/mol; every pair's energy  -4431.886; all  299.30 K; fine  65 at  274.11 K
+  frame 512: true energy change    31.474 kJ/mol; every pair's energy  -4411.669; all  295.51 K; fine  65 at  263.82 K
+  true energy's change by step: no hand-over    -8.218 (4067 steps); coarsen    -3.174 (17); refine    39.721 (11); both     3.145 (1); molecules coarsened 136, refined 57
+  frames after 16: all 306.80 K, fine 290.49 K (496 frames)
+
+== B, hand-over before the force pass
+  frame  16: true energy change    -6.229 kJ/mol; every pair's energy  -4530.700; all  318.15 K; fine  62 at  313.56 K
+  frame  64: true energy change    -5.750 kJ/mol; every pair's energy  -4469.420; all  301.23 K; fine  58 at  284.64 K
+  frame 128: true energy change   -19.892 kJ/mol; every pair's energy  -4450.073; all  291.90 K; fine  52 at  261.85 K
+  frame 256: true energy change    -9.502 kJ/mol; every pair's energy  -4515.644; all  313.05 K; fine  49 at  335.83 K
+  frame 384: true energy change   -17.211 kJ/mol; every pair's energy  -4456.115; all  294.33 K; fine  53 at  270.57 K
+  frame 512: true energy change    -7.720 kJ/mol; every pair's energy  -4473.095; all  301.70 K; fine  53 at  294.28 K
+  true energy's change by step: no hand-over   -60.633 (3948 steps); coarsen    34.257 (78); refine    19.138 (68); both    -0.481 (2); molecules coarsened 372, refined 281
+  frames after 16: all 297.42 K, fine 278.91 K (496 frames)

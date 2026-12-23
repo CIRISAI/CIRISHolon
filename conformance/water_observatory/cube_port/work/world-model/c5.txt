@@ -1,0 +1,60 @@
+### C.5 The loop
+
+```
+boot:
+  bytes = await fetchKernel(new URL('../holon-draw/kernel_reader_simd.wasm', import.meta.url))
+  gl = canvas.getContext('webgl2', { antialias: true }) || canvas.getContext('webgl', { antialias: true })
+  drawer = null; if gl: try { drawer = createDrawer(gl, { sphereSegments: 16 }) } catch { drawer = null }   // "no instancing" counts as no WebGL
+  r = await check(bytes, { glOk: drawer !== null })
+  if r is R9 or R10: show its card; body.dataset.kernel = 'refused'; the telling's sentences and the record panel stay; stop
+  if r is R11: show its line in place of the canvas; go on without drawing
+  body.dataset.kernel = 'ready'; state = parseState(location.search); await enter(state.s)
+
+enter(station):
+  kit = await station.scene.setup({ bytes, state })   // builds the stack or the branches with make(bytes); seeds; seats; kit.n = 0
+  miss = needs(kit.draw, station.needs)               // station.needs: the NAMES keys this station calls
+  if miss: show R7's card for this station; keep its record panel; return
+  if state.n: station.scene.advance(kit, state, state.n)   // a link to an exact state replays from the seed
+  dirty = true
+
+each animation frame (time t):
+  if state.play: due = floor((t - t0) / station.pace_ms)        // pace only: how often a move is taken
+                 take at most 4 moves this frame: station.scene.advance(kit, state, 1); dirty = true
+  if dirty:
+    reads = station.scene.reads(kit, state)                     // kernel reads and host reads; no state change
+    m = marks(kit.draw, { cap: state.cap, j: state.j - state.b, eps: state.eps, mode: station.scene.mode,
+                          rhoRef: station.scene.rhoRef, pxSite: boxPx / kit.draw.L, px: state.px })
+    if m is a refusal: show its card; keep the last picture
+    else if drawer:
+      list = batches(kit.draw, PARAMS_NEUTRAL)
+      gl.viewport(0, 0, W, H); gl.clearColor(0.045, 0.075, 0.105, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
+      drawer.draw(list, vp, { viewport: [0, 0, W, H] })         // no opts.shadow; the depth test is on unless opts.depthTest is false
+    write reads and m.info into #numbers, #needle, #bars, #chips, #tierline, #placeline; push the URL; dirty = false
+```
+
+- A **move** is one step of the reader's tier (`3^(j-b)` base steps) in step play, one beat of the reader's tier in strobe play, one unit move at stations I and II when K3 is present.
+- `station.pace_ms` is a constant of the station (600 for step play, 900 for strobe). It sets how often a move is taken. It never changes `cap`, `eps` or `px`; a slow device tells the story more slowly and draws the same marks.
+- `kit.draw` is the instance whose marks are drawn: the base of a stack, or the plus branch after `retained()`.
+- The camera is the water cube's (cube-port.md B9, run in its E11), held in the shared host module so both pages look at the box the same way: column-major, z up, looking at the origin, vertical field of view 42 degrees.
+
+```js
+export function viewProj(yaw, pitch, dist, aspect) {
+  const cp = Math.cos(pitch), sp = Math.sin(pitch), ex = dist * cp * Math.cos(yaw), ey = dist * cp * Math.sin(yaw), ez = dist * sp;
+  let fx = -ex, fy = -ey, fz = -ez; const fl = Math.hypot(fx, fy, fz); fx /= fl; fy /= fl; fz /= fl;
+  let rx = fy, ry = -fx; const rl = Math.hypot(rx, ry) || 1; rx /= rl; ry /= rl;
+  const ux = ry * fz, uy = -rx * fz, uz = rx * fy - ry * fx;
+  const f = 1 / Math.tan(21 * Math.PI / 180), near = 0.05, far = 50, nf = 1 / (near - far);
+  const V = [rx, ux, -fx, 0, ry, uy, -fy, 0, 0, uz, -fz, 0, -(rx * ex + ry * ey), -(ux * ex + uy * ey + uz * ez), fx * ex + fy * ey + fz * ez, 1];
+  const P = [f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0];
+  const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let t = 0; t < 4; t++) s += P[t * 4 + r] * V[c * 4 + t]; o[c * 4 + r] = s; }
+  return o;
+}
+export const fit = (aspect) => 1.12 * 0.8660254 / Math.sin(Math.atan(Math.tan(21 * Math.PI / 180) * Math.min(1, aspect)));
+```
+
+  `vp = viewProj(yaw, pitch, fit(aspect), aspect)`; start at yaw `0.6`, pitch `0.42`; one finger changes yaw and pitch, the pitch held within 1.4 rad of level. The distance does not change with the tier. Run under Node for this page's canvas shapes (`wm13_camera.mjs`): `fit` is `2.7066` at 390 by 390, 320 by 320, 900 by 700 and 1200 by 720, and `5.5536` at 390 by 844; over every yaw and every pitch within 1.4 rad the box's eight corners stay inside the picture (largest clip coordinate `0.8796`). (The camera first written for this design, 35 degrees at distance 2.2, cut the corners off: that view needs the eye at `2.880` or farther.)
+- `boxPx = H / (2 * dist * tan(21 degrees))`, the unit box's width in device pixels at the box's centre, computed at every resize: `187.7` on a canvas 390 high and `154.0` on one 320 high at a pixel ratio of 1, so a tier-0 site of side 18 is 10.4 and 8.6 pixels there, above the default `px` of 6.
+- A change of `j`, `p`, `cap`, `eps` or `px` sets `dirty` and makes no kernel call that writes the field. A change of `keep`, `order` or the cadence calls `enter` again: a new run from the seed.
+- A tier move inside the window fades: the old picture's batches are copied out (each batch's `bytes.slice()`), and for 240 ms both lists are drawn, each batch with a copy of `PARAMS_NEUTRAL` whose `[PARAM.FADE]` is `1 - a` for the old picture and `a` for the new. Under `prefers-reduced-motion`, and at a re-seat, it is a cut.
+

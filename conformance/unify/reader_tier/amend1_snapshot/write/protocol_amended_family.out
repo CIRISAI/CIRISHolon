@@ -1,0 +1,13 @@
+# protocol.mjs gate 3 9 on the amended family (control 15ff7152, P-RD12 ac615ea1), 2026-12-21T18:54:23Z, node v22.23.5
+uptime before:  18:54:23 up  4:38,  0 user,  load average: 0.37, 0.25, 0.20
+G-RD12(a) by the protocol: 3 fresh processes; in each, 2 pairs dropped, then 9 interleaved pairs at 9 stack placements over 4096 bytes, median of t(rd_hop(300)) / t(fd_beat(20)); the read is the median over the processes; bar 1.4507 on 4 cores
+  control process 1: read 1.000; pairs 1.03 1.00 0.99 1.00 1.01 1.02 1.00 0.99 0.57; median ms fd_beat 150.9, rd_hop 150.5; load average before 0.37 0.25 0.20; busy 26.7 %, stolen 0.14 % of all cores' time
+  control process 2: read 0.998; pairs 1.00 0.93 1.03 1.00 0.89 0.98 1.01 1.01 0.92; median ms fd_beat 166.9, rd_hop 164.5; load average before 0.37 0.25 0.20; busy 26.0 %, stolen 0.35 % of all cores' time
+  control process 3: read 1.000; pairs 0.99 1.00 1.04 1.04 1.00 0.95 0.99 1.01 1.01; median ms fd_beat 158.6, rd_hop 159.9; load average before 0.42 0.26 0.21; busy 28.0 %, stolen 0.35 % of all cores' time
+  control read 1.000 -> GREEN
+  P-RD12  process 1: read 1.690; pairs 1.71 1.65 1.62 1.69 1.70 1.70 1.68 1.64 1.69; median ms fd_beat 150.0, rd_hop 250.4; load average before 0.47 0.28 0.21; busy 26.5 %, stolen 0.11 % of all cores' time
+  P-RD12  process 2: read 1.645; pairs 1.64 1.63 1.65 1.57 1.64 1.67 1.68 1.67 1.66; median ms fd_beat 154.0, rd_hop 255.9; load average before 0.51 0.29 0.22; busy 26.0 %, stolen 0.11 % of all cores' time
+  P-RD12  process 3: read 1.686; pairs 1.70 1.69 1.66 1.69 1.80 1.81 1.65 1.61 1.67; median ms fd_beat 151.7, rd_hop 262.6; load average before 0.55 0.30 0.22; busy 26.2 %, stolen 0.11 % of all cores' time
+  P-RD12  read 1.686 -> RED (plant caught)
+exit 0
+uptime after:  18:54:48 up  4:39,  0 user,  load average: 0.58, 0.31, 0.23

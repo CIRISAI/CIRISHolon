@@ -1,0 +1,69 @@
+cell = 1.1100728 Planck lengths = 1.7942e-35 m; frame = 5.9847e-44 s; cell/frame = 2.997924228e+8 m/s (c = 299792458)
+site (half a cell) = 8.9708e-36 m; log3(2) = 0.6309
+engine unit check: frame.rs calls the Planck length 'one CELL'; log3(1/K) = -0.0951 tiers between the two units
+
+--- lengths: cells and tiers by length (paper: log3(L/cell); reader tier: log3(L/site)) ---
+1 km                   cells 5.5736e+37  paper tier 79.112  reader-tier index 79.743  (Planck-length unit: 79.207)
+1 m                    cells 5.5736e+34  paper tier 72.825  reader-tier index 73.455  (Planck-length unit: 72.920)
+1 mm                   cells 5.5736e+31  paper tier 66.537  reader-tier index 67.168  (Planck-length unit: 66.632)
+0.25 m (1 km / 4,000)  cells 1.3934e+34  paper tier 71.563  reader-tier index 72.194  (Planck-length unit: 71.658)
+
+--- whole tiers near 1 km, 1 m, 0.25 m: width of the tier cell in metres ---
+paper tier 71: cell 3^71 cells = 1.3473e-1 m; frame 4.4942e-10 s; reader tier 71: site 6.7366e-2 m
+paper tier 72: cell 3^72 cells = 4.0420e-1 m; frame 1.3483e-9 s; reader tier 72: site 2.0210e-1 m
+paper tier 73: cell 3^73 cells = 1.2126e+0 m; frame 4.0448e-9 s; reader tier 73: site 6.0629e-1 m
+paper tier 74: cell 3^74 cells = 3.6378e+0 m; frame 1.2134e-8 s; reader tier 74: site 1.8189e+0 m
+paper tier 79: cell 3^79 cells = 8.8398e+2 m; frame 2.9486e-6 s; reader tier 79: site 4.4199e+2 m
+paper tier 80: cell 3^80 cells = 2.6519e+3 m; frame 8.8459e-6 s; reader tier 80: site 1.3260e+3 m
+
+--- time: a second in frames, its tier by time; a drawn frame at 60 Hz ---
+1 s = 1.6709e+43 frames; tier by time 90.591
+1/60 s = 2.7849e+41 frames; tier by time 86.864
+light crosses 1 km in 3.3356e-6 s = 5.5736e+37 frames (one cell a frame), tier by time 79.112
+light crosses 1 km 299792.5 times a second
+
+--- (a) the walk run cell by cell ---
+cells on a 1 km edge: 5.5736e+37
+cells in a 1 km x 1 km face one cell thick: 3.1065e+75
+cells in a 1 km cube: 1.7315e+113
+cell-frames in one second: face 5.1908e+118, cube 2.8932e+156
+hops (five a frame): face 2.5954e+119, cube 1.4466e+157
+reader-tier sites (8 a cell): face 2.4852e+76, cube 1.3852e+114
+bytes, two buffers of 96 B a site: face 4.7716e+78, cube 2.6595e+116
+reader tier's largest box: side 54 sites = 27 cells = 4.8442e-34 m; 1 km over it: 2.0643e+36
+reader tier's memory: 549 pages = 35979264 bytes; tier 0 two fields at side 54: 30233088 bytes
+face bytes over the module's memory: 1.3262e+71
+prototype rate (binds nothing): side 54 stack 2.3913e+6 site-hops in 98.4 ms = 2.430e+7 /s; side 24 4.1472e+6 in 166.9 ms = 2.485e+7 /s
+one frame of the face at 2.43e+7 site-hops/s: 5.1132e+69 s; one second of the face: 8.5438e+112 s
+
+--- (b) the reader at the acuity that shows 1 km on a screen ---
+1000 px across 1 km: 1.000 m a pixel; paper tier 72.825; reader-tier index 73.455
+   paper tier 72: cell 4.0420e-1 m = 0.404 px; tier 73: cell 1.2126e+0 m = 1.213 px
+   reader tier 74: site 1.8189e+0 m = 1.819 px; reader tier 73: 0.606 px
+   tiers above the reader tier's top index 3: paper 69.825, reader 70.455
+   tier frame at paper tier 73: 4.0448e-9 s; tier frames in a second 2.4723e+8; in a 60 Hz drawn frame 4.1206e+6
+   one pixel's crossing at c: 3.3356e-9 s = tier by time 72.825
+   a field at that tier, 1000 sites a side: face one site thick 1.000e+6 sites, 1.920e+8 B; cube 1.000e+9 sites, 1.920e+11 B; view records (192 B) cube 1.920e+11 B
+   one tier frame (five hops) at 2.43e+7 site-hops/s: face 0.206 s, cube 2.057e+2 s
+   sides above 54: 18.52 times the largest side
+4000 px across 1 km: 0.250 m a pixel; paper tier 71.563; reader-tier index 72.194
+   paper tier 71: cell 1.3473e-1 m = 0.539 px; tier 72: cell 4.0420e-1 m = 1.617 px
+   reader tier 73: site 6.0629e-1 m = 2.425 px; reader tier 72: 0.808 px
+   tiers above the reader tier's top index 3: paper 68.563, reader 69.194
+   tier frame at paper tier 72: 1.3483e-9 s; tier frames in a second 7.4170e+8; in a 60 Hz drawn frame 1.2362e+7
+   one pixel's crossing at c: 8.3391e-10 s = tier by time 71.563
+   a field at that tier, 4000 sites a side: face one site thick 1.600e+7 sites, 3.072e+9 B; cube 6.400e+10 sites, 1.229e+13 B; view records (192 B) cube 1.229e+13 B
+   one tier frame (five hops) at 2.43e+7 site-hops/s: face 3.292 s, cube 1.317e+4 s
+   sides above 54: 74.07 times the largest side
+
+--- the MESH_DESIGN acuity claim (visible surface, 3 faces, octree x 4/3), at 144 B a holon ---
+1000 px: leaves 3.000e+6, nodes 4.000e+6, 5.760e+8 B; as reader-tier sites (96 B, two buffers) 5.760e+8 B
+4000 px: leaves 4.800e+7, nodes 6.400e+7, 9.216e+9 B; as reader-tier sites (96 B, two buffers) 9.216e+9 B
+
+--- the price of the view, free walk, third order (G-RD5 pins, d/r^3 at r = 0.0125) ---
+1000 px, wavelength 2 px: r per pixel-site 3.1416, per site below 1.0472; 31.2935 r^3 = 3.594e+1; 0.0 along an axis
+1000 px, wavelength 10 px: r per pixel-site 0.6283, per site below 0.2094; 31.2935 r^3 = 2.875e-1; 0.0 along an axis
+1000 px, wavelength 1000 px: r per pixel-site 0.0063, per site below 0.0021; 31.2935 r^3 = 2.875e-7; 0.0 along an axis
+4000 px, wavelength 2 px: r per pixel-site 3.1416, per site below 1.0472; 31.2935 r^3 = 3.594e+1; 0.0 along an axis
+4000 px, wavelength 10 px: r per pixel-site 0.6283, per site below 0.2094; 31.2935 r^3 = 2.875e-1; 0.0 along an axis
+4000 px, wavelength 4000 px: r per pixel-site 0.0016, per site below 0.0005; 31.2935 r^3 = 4.492e-9; 0.0 along an axis

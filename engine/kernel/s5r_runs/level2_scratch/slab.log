@@ -1,0 +1,195 @@
+# S1: the object's far mass, the frame at rest (rule 2)
+## position 1, far mass 0 (S5r's rule 2)
+  halt None; ratio 16/32/64/128/256/512: 0.5208 0.7359 0.8001 0.9019 0.9231 1.1183; first at 1.0: Some(401)
+  |m_work| 5.684e-12 against B 3.972e-6; over-bar records 0; In 4404 Out 4404 returned 4404; refusals 37401
+  true energy change -11.842621; fine T 291.20 K; true-K T 296.72 K; transitions 410; skipped 0.2389
+  coarse mean 73.4; fine with no site inside: in an element 4.6, alone 42.6 (most 119); farthest fine oxygen beyond the box 7.907 A
+  smallest O-O 2.407 A; momentum with the object's share, largest change 4.834e3; object speed 1.630e0; rows a frame at most 12; digest 0x004fe9e495ae8dbc
+## position 1, far mass 8 slabs
+  halt None; ratio 16/32/64/128/256/512: 0.5407 0.8574 0.9411 0.8726 0.8941 0.9363; first at 1.0: None
+  |m_work| 1.955e-11 against B 7.269e-6; over-bar records 0; In 3990 Out 3990 returned 3990; refusals 26059
+  true energy change -9.730470; fine T 288.70 K; true-K T 299.98 K; transitions 281; skipped 0.4677
+  coarse mean 97.3; fine with no site inside: in an element 5.9, alone 19.2 (most 119); farthest fine oxygen beyond the box 5.705 A
+  smallest O-O 2.439 A; momentum with the object's share, largest change 1.598e-8; object speed 6.984e-2; rows a frame at most 8; digest 0x434d8e123c99a6cc
+## position 1, far mass the cube's
+  halt None; ratio 16/32/64/128/256/512: 0.5444 0.8621 0.9252 0.9805 1.0282 1.1132; first at 1.0: Some(180)
+  |m_work| 9.095e-13 against B 8.201e-6; over-bar records 0; In 1907 Out 1907 returned 1907; refusals 18822
+  true energy change -7.420473; fine T 290.91 K; true-K T 304.97 K; transitions 111; skipped 0.5274
+  coarse mean 104.8; fine with no site inside: in an element 2.9, alone 15.4 (most 119); farthest fine oxygen beyond the box 4.657 A
+  smallest O-O 2.443 A; momentum with the object's share, largest change 1.589e-8; object speed 1.106e-36; rows a frame at most 6; digest 0xe12fcf171bb8ec75
+## position 1, the object at rest
+  halt None; ratio 16/32/64/128/256/512: 0.5444 0.8621 0.9252 0.9805 1.0282 1.1132; first at 1.0: Some(180)
+  |m_work| 9.095e-13 against B 8.201e-6; over-bar records 0; In 1907 Out 1907 returned 1907; refusals 18822
+  true energy change -7.420473; fine T 290.91 K; true-K T 304.97 K; transitions 111; skipped 0.5274
+  coarse mean 104.8; fine with no site inside: in an element 2.9, alone 15.4 (most 119); farthest fine oxygen beyond the box 4.657 A
+  smallest O-O 2.443 A; momentum with the object's share, largest change 1.589e-8; object speed 0.000e0; rows a frame at most 6; digest 0xe12fcf171bb8ec75
+## position 2, far mass 0 (S5r's rule 2)
+  halt None; ratio 16/32/64/128/256/512: 0.4550 0.7802 1.0125 1.0181 0.8477 0.9840; first at 1.0: Some(63)
+  |m_work| 1.228e-11 against B 6.145e-6; over-bar records 0; In 6690 Out 6690 returned 6690; refusals 33874
+  true energy change -7.719756; fine T 278.90 K; true-K T 297.42 K; transitions 653; skipped 0.3867
+  coarse mean 89.0; fine with no site inside: in an element 4.5, alone 24.5 (most 113); farthest fine oxygen beyond the box 6.267 A
+  smallest O-O 2.438 A; momentum with the object's share, largest change 4.668e3; object speed 1.811e0; rows a frame at most 14; digest 0x33d4b416ccd047ce
+## position 2, far mass 8 slabs
+  halt None; ratio 16/32/64/128/256/512: 0.4399 0.8776 1.1188 0.9695 0.9197 0.9411; first at 1.0: Some(40)
+  |m_work| 3.638e-12 against B 6.493e-6; over-bar records 0; In 6293 Out 6293 returned 6293; refusals 35342
+  true energy change -7.508570; fine T 278.20 K; true-K T 300.89 K; transitions 538; skipped 0.4180
+  coarse mean 93.2; fine with no site inside: in an element 8.1, alone 16.7 (most 113); farthest fine oxygen beyond the box 5.660 A
+  smallest O-O 2.433 A; momentum with the object's share, largest change 1.246e-8; object speed 8.541e-2; rows a frame at most 8; digest 0xecb81b0fe3d5ef80
+## position 2, far mass the cube's
+  halt None; ratio 16/32/64/128/256/512: 0.4417 0.7693 1.0114 0.9505 1.0154 0.9555; first at 1.0: Some(58)
+  |m_work| 4.547e-13 against B 6.393e-6; over-bar records 0; In 1532 Out 1532 returned 1532; refusals 34986
+  true energy change -8.731852; fine T 297.36 K; true-K T 311.52 K; transitions 97; skipped 0.4134
+  coarse mean 92.0; fine with no site inside: in an element 11.0, alone 13.9 (most 113); farthest fine oxygen beyond the box 4.826 A
+  smallest O-O 2.441 A; momentum with the object's share, largest change 1.551e-8; object speed 2.351e-36; rows a frame at most 2; digest 0x2c6d8c225ce5dcb7
+## position 2, the object at rest
+  halt None; ratio 16/32/64/128/256/512: 0.4417 0.7693 1.0114 0.9505 1.0154 0.9555; first at 1.0: Some(58)
+  |m_work| 4.547e-13 against B 6.393e-6; over-bar records 0; In 1532 Out 1532 returned 1532; refusals 34986
+  true energy change -8.731852; fine T 297.36 K; true-K T 311.52 K; transitions 97; skipped 0.4134
+  coarse mean 92.0; fine with no site inside: in an element 11.0, alone 13.9 (most 113); farthest fine oxygen beyond the box 4.826 A
+  smallest O-O 2.441 A; momentum with the object's share, largest change 1.551e-8; object speed 0.000e0; rows a frame at most 2; digest 0x2c6d8c225ce5dcb7
+# S2: a molecule in no element handed up alone beyond a guard, the frame at rest, the object at rest
+## position 1, guard 0.000 A
+  halt None; ratio 16/32/64/128/256/512: 0.7490 0.9759 0.9455 0.9747 0.9762 1.0156; first at 1.0: Some(137)
+  |m_work| 3.183e-12 against B 1.219e-5; over-bar records 0; In 2735 Out 2735 returned 2735; refusals 12782
+  true energy change +5.157084; fine T 266.90 K; true-K T 302.80 K; transitions 130; skipped 0.7836
+  coarse mean 127.5; fine with no site inside: in an element 0.0, alone 0.0 (most 0); farthest fine oxygen beyond the box 0.480 A
+  smallest O-O 2.430 A; momentum with the object's share, largest change 2.058e-8; object speed 0.000e0; rows a frame at most 6; digest 0x2459a2da6909f270
+## position 1, guard 3.105 A
+  halt None; ratio 16/32/64/128/256/512: 0.5822 0.7527 1.0201 1.0026 1.0167 1.0596; first at 1.0: Some(58)
+  |m_work| 2.728e-12 against B 4.788e-6; over-bar records 0; In 1013 Out 1013 returned 1013; refusals 37325
+  true energy change -1.145815; fine T 281.94 K; true-K T 297.44 K; transitions 82; skipped 0.2790
+  coarse mean 76.6; fine with no site inside: in an element 0.2, alone 40.8 (most 75); farthest fine oxygen beyond the box 3.886 A
+  smallest O-O 2.456 A; momentum with the object's share, largest change 1.706e-8; object speed 0.000e0; rows a frame at most 6; digest 0x30ff79e9f97231ba
+## position 1, guard 6.210 A
+  halt None; ratio 16/32/64/128/256/512: 0.5444 0.8621 0.9252 0.9805 1.0282 1.1132; first at 1.0: Some(180)
+  |m_work| 9.095e-13 against B 8.201e-6; over-bar records 0; In 1907 Out 1907 returned 1907; refusals 18822
+  true energy change -7.420473; fine T 290.91 K; true-K T 304.97 K; transitions 111; skipped 0.5274
+  coarse mean 104.8; fine with no site inside: in an element 2.9, alone 15.4 (most 119); farthest fine oxygen beyond the box 4.657 A
+  smallest O-O 2.443 A; momentum with the object's share, largest change 1.589e-8; object speed 0.000e0; rows a frame at most 6; digest 0xe12fcf171bb8ec75
+## position 2, guard 0.000 A
+  halt None; ratio 16/32/64/128/256/512: 0.9776 1.1579 1.0108 1.0649 1.0543 1.0128; first at 1.0: Some(18)
+  |m_work| 1.819e-12 against B 1.065e-5; over-bar records 0; In 2417 Out 2417 returned 2417; refusals 16302
+  true energy change +0.761159; fine T 263.48 K; true-K T 297.92 K; transitions 124; skipped 0.7015
+  coarse mean 122.1; fine with no site inside: in an element 0.0, alone 0.0 (most 0); farthest fine oxygen beyond the box 0.801 A
+  smallest O-O 2.455 A; momentum with the object's share, largest change 1.819e-8; object speed 0.000e0; rows a frame at most 4; digest 0x31b986d32b02ba4b
+## position 2, guard 3.105 A
+  halt None; ratio 16/32/64/128/256/512: 0.4819 0.8108 1.1795 1.0121 0.9013 0.9900; first at 1.0: Some(37)
+  |m_work| 9.095e-13 against B 4.728e-6; over-bar records 0; In 1166 Out 1166 returned 1166; refusals 34697
+  true energy change -5.866404; fine T 272.30 K; true-K T 296.02 K; transitions 87; skipped 0.2957
+  coarse mean 77.5; fine with no site inside: in an element 5.7, alone 35.3 (most 76); farthest fine oxygen beyond the box 3.953 A
+  smallest O-O 2.464 A; momentum with the object's share, largest change 1.968e-8; object speed 0.000e0; rows a frame at most 8; digest 0xb5f8fedb17f8437f
+## position 2, guard 6.210 A
+  halt None; ratio 16/32/64/128/256/512: 0.4417 0.7693 1.0114 0.9505 1.0154 0.9555; first at 1.0: Some(58)
+  |m_work| 4.547e-13 against B 6.393e-6; over-bar records 0; In 1532 Out 1532 returned 1532; refusals 34986
+  true energy change -8.731852; fine T 297.36 K; true-K T 311.52 K; transitions 97; skipped 0.4134
+  coarse mean 92.0; fine with no site inside: in an element 11.0, alone 13.9 (most 113); farthest fine oxygen beyond the box 4.826 A
+  smallest O-O 2.441 A; momentum with the object's share, largest change 1.551e-8; object speed 0.000e0; rows a frame at most 2; digest 0x2c6d8c225ce5dcb7
+# S3: the frame walks in +x from position 1
+## walk 0.5 sides in 512 frames, rule 1
+  halt None; ratio 16/32/64/128/256/512: 0.4757 0.7381 0.7693 0.7945 0.8375 0.9394; first at 1.0: None
+  |m_work| 3.411e-12 against B 2.147e-6; over-bar records 0; In 973 Out 973 returned 973; refusals 39198
+  true energy change +9.621684; fine T 293.05 K; true-K T 294.71 K; transitions 1025; skipped 0.0398
+  coarse mean 66.3; fine with no site inside: in an element 9.4, alone 44.2 (most 119); farthest fine oxygen beyond the box 7.772 A
+  smallest O-O 2.435 A; momentum with the object's share, largest change 3.340e3; object speed 0.000e0; rows a frame at most 14; digest 0x5cadf35fb11f54b0
+## walk 0.5 sides in 512 frames, rule 2
+  halt None; ratio 16/32/64/128/256/512: 0.5327 0.8080 0.9545 0.8559 0.8821 1.1590; first at 1.0: Some(398)
+  |m_work| 6.821e-13 against B 5.253e-6; over-bar records 0; In 20421 Out 20421 returned 20421; refusals 37483
+  true energy change -2.501153; fine T 302.29 K; true-K T 299.47 K; transitions 1665; skipped 0.2265
+  coarse mean 70.2; fine with no site inside: in an element 6.0, alone 43.6 (most 119); farthest fine oxygen beyond the box 8.781 A
+  smallest O-O 2.434 A; momentum with the object's share, largest change 4.555e3; object speed 2.642e0; rows a frame at most 12; digest 0x7f3a18409f4ce090
+## walk 0.5 sides in 512 frames, rule 2, object at rest
+  halt None; ratio 16/32/64/128/256/512: 0.5562 0.8058 0.8679 1.0195 0.9942 1.0541; first at 1.0: Some(110)
+  |m_work| 4.093e-12 against B 8.056e-6; over-bar records 0; In 25694 Out 25694 returned 25694; refusals 32848
+  true energy change -9.810675; fine T 298.90 K; true-K T 306.01 K; transitions 1762; skipped 0.4033
+  coarse mean 91.7; fine with no site inside: in an element 12.0, alone 15.6 (most 119); farthest fine oxygen beyond the box 5.996 A
+  smallest O-O 2.430 A; momentum with the object's share, largest change 1.484e-8; object speed 0.000e0; rows a frame at most 8; digest 0x0e8dec2df3d5e1c5
+## walk 0.5 sides in 512 frames, rule 2, object at rest, guard 0
+  halt None; ratio 16/32/64/128/256/512: 0.7378 1.0024 1.0006 0.9601 1.0036 1.0351; first at 1.0: Some(32)
+  |m_work| 4.093e-12 against B 1.229e-5; over-bar records 0; In 16987 Out 16987 returned 16987; refusals 20282
+  true energy change -5.562950; fine T 301.25 K; true-K T 301.44 K; transitions 845; skipped 0.7314
+  coarse mean 123.5; fine with no site inside: in an element 0.0, alone 0.0 (most 1); farthest fine oxygen beyond the box 1.267 A
+  smallest O-O 2.413 A; momentum with the object's share, largest change 2.015e-8; object speed 0.000e0; rows a frame at most 8; digest 0x616a786cb75895c5
+## walk 0.5 sides in 512 frames, rule 2, object at rest, guard e/2
+  halt None; ratio 16/32/64/128/256/512: 0.5733 0.7113 0.8926 1.0343 1.0697 1.0799; first at 1.0: Some(121)
+  |m_work| 5.912e-12 against B 6.595e-6; over-bar records 0; In 4412 Out 4412 returned 4412; refusals 34111
+  true energy change +5.902840; fine T 293.86 K; true-K T 297.66 K; transitions 322; skipped 0.3811
+  coarse mean 86.3; fine with no site inside: in an element 0.8, alone 33.1 (most 75); farthest fine oxygen beyond the box 4.192 A
+  smallest O-O 2.454 A; momentum with the object's share, largest change 2.092e-8; object speed 0.000e0; rows a frame at most 6; digest 0xd782853b9817fc9f
+## walk 0.5 sides in 512 frames, rule 2, object at rest, guard e
+  halt None; ratio 16/32/64/128/256/512: 0.5562 0.8058 0.8679 1.0195 0.9942 1.0541; first at 1.0: Some(110)
+  |m_work| 4.093e-12 against B 8.056e-6; over-bar records 0; In 25694 Out 25694 returned 25694; refusals 32848
+  true energy change -9.810675; fine T 298.90 K; true-K T 306.01 K; transitions 1762; skipped 0.4033
+  coarse mean 91.7; fine with no site inside: in an element 12.0, alone 15.6 (most 119); farthest fine oxygen beyond the box 5.996 A
+  smallest O-O 2.430 A; momentum with the object's share, largest change 1.484e-8; object speed 0.000e0; rows a frame at most 8; digest 0x0e8dec2df3d5e1c5
+## walk 1 sides in 512 frames, rule 1
+  halt None; ratio 16/32/64/128/256/512: 0.4529 0.5805 0.8660 0.7169 0.7807 1.0100; first at 1.0: Some(497)
+  |m_work| 7.446e-12 against B 2.153e-6; over-bar records 0; In 1844 Out 1844 returned 1844; refusals 41713
+  true energy change +7.240996; fine T 306.84 K; true-K T 302.56 K; transitions 1598; skipped 0.0341
+  coarse mean 61.2; fine with no site inside: in an element 11.7, alone 45.1 (most 118); farthest fine oxygen beyond the box 6.578 A
+  smallest O-O 2.401 A; momentum with the object's share, largest change 4.433e3; object speed 0.000e0; rows a frame at most 14; digest 0x31386caf4c7b6d1b
+## walk 1 sides in 512 frames, rule 2
+  halt None; ratio 16/32/64/128/256/512: 0.5079 0.6944 0.8525 0.7852 0.8614 1.0031; first at 1.0: Some(511)
+  |m_work| 1.523e-11 against B 5.275e-6; over-bar records 0; In 24289 Out 24289 returned 24289; refusals 37796
+  true energy change +13.718394; fine T 303.14 K; true-K T 301.27 K; transitions 2080; skipped 0.2318
+  coarse mean 68.7; fine with no site inside: in an element 9.5, alone 41.1 (most 118); farthest fine oxygen beyond the box 8.684 A
+  smallest O-O 2.422 A; momentum with the object's share, largest change 4.615e3; object speed 2.552e0; rows a frame at most 14; digest 0xcf03b56177928524
+## walk 1 sides in 512 frames, rule 2, object at rest
+  halt None; ratio 16/32/64/128/256/512: 0.5447 0.7624 0.9394 1.0099 1.0131 1.0245; first at 1.0: Some(76)
+  |m_work| 2.728e-12 against B 8.278e-6; over-bar records 0; In 24344 Out 24344 returned 24344; refusals 31627
+  true energy change -14.416692; fine T 301.50 K; true-K T 287.47 K; transitions 1721; skipped 0.4376
+  coarse mean 93.8; fine with no site inside: in an element 9.5, alone 17.1 (most 118); farthest fine oxygen beyond the box 5.512 A
+  smallest O-O 2.442 A; momentum with the object's share, largest change 1.773e-8; object speed 0.000e0; rows a frame at most 6; digest 0xb4574da6566d1d03
+## walk 1 sides in 512 frames, rule 2, object at rest, guard 0
+  halt None; ratio 16/32/64/128/256/512: 0.7266 1.0011 1.0435 0.9616 0.9819 1.0033; first at 1.0: Some(32)
+  |m_work| 7.276e-12 against B 1.191e-5; over-bar records 0; In 13078 Out 13078 returned 13078; refusals 19284
+  true energy change +5.029199; fine T 291.42 K; true-K T 299.86 K; transitions 654; skipped 0.7221
+  coarse mean 122.7; fine with no site inside: in an element 0.0, alone 0.0 (most 1); farthest fine oxygen beyond the box 0.821 A
+  smallest O-O 2.459 A; momentum with the object's share, largest change 9.566e-9; object speed 0.000e0; rows a frame at most 8; digest 0x61670f972a1304c5
+## walk 1 sides in 512 frames, rule 2, object at rest, guard e/2
+  halt None; ratio 16/32/64/128/256/512: 0.5823 0.7617 0.9111 1.0388 1.0489 1.0701; first at 1.0: Some(89)
+  |m_work| 1.819e-12 against B 7.347e-6; over-bar records 0; In 4939 Out 4939 returned 4939; refusals 39953
+  true energy change -3.349546; fine T 300.86 K; true-K T 294.27 K; transitions 359; skipped 0.4104
+  coarse mean 90.2; fine with no site inside: in an element 2.2, alone 24.4 (most 74); farthest fine oxygen beyond the box 4.237 A
+  smallest O-O 2.416 A; momentum with the object's share, largest change 1.641e-8; object speed 0.000e0; rows a frame at most 6; digest 0xff482deebd3cf3a3
+## walk 1 sides in 512 frames, rule 2, object at rest, guard e
+  halt None; ratio 16/32/64/128/256/512: 0.5447 0.7624 0.9394 1.0099 1.0131 1.0245; first at 1.0: Some(76)
+  |m_work| 2.728e-12 against B 8.278e-6; over-bar records 0; In 24344 Out 24344 returned 24344; refusals 31627
+  true energy change -14.416692; fine T 301.50 K; true-K T 287.47 K; transitions 1721; skipped 0.4376
+  coarse mean 93.8; fine with no site inside: in an element 9.5, alone 17.1 (most 118); farthest fine oxygen beyond the box 5.512 A
+  smallest O-O 2.442 A; momentum with the object's share, largest change 1.773e-8; object speed 0.000e0; rows a frame at most 6; digest 0xb4574da6566d1d03
+## walk 2 sides in 512 frames, rule 1
+  halt None; ratio 16/32/64/128/256/512: 0.4666 0.7069 0.9567 0.9412 1.0304 1.2060; first at 1.0: Some(227)
+  |m_work| 2.615e-12 against B 2.419e-6; over-bar records 0; In 2091 Out 2091 returned 2091; refusals 36982
+  true energy change +21.116151; fine T 302.93 K; true-K T 305.03 K; transitions 1551; skipped 0.0370
+  coarse mean 64.0; fine with no site inside: in an element 10.8, alone 47.2 (most 118); farthest fine oxygen beyond the box 8.568 A
+  smallest O-O 2.458 A; momentum with the object's share, largest change 4.274e3; object speed 0.000e0; rows a frame at most 14; digest 0xc836ac0b442e8233
+## walk 2 sides in 512 frames, rule 2
+  halt None; ratio 16/32/64/128/256/512: 0.5026 0.7429 0.9342 0.8555 0.8843 0.9678; first at 1.0: Some(76)
+  |m_work| 1.137e-12 against B 4.638e-6; over-bar records 0; In 11318 Out 11318 returned 11318; refusals 38813
+  true energy change +15.061987; fine T 300.01 K; true-K T 292.46 K; transitions 1274; skipped 0.2315
+  coarse mean 70.1; fine with no site inside: in an element 10.3, alone 38.8 (most 118); farthest fine oxygen beyond the box 8.778 A
+  smallest O-O 2.419 A; momentum with the object's share, largest change 5.055e3; object speed 3.532e0; rows a frame at most 12; digest 0x77e45981b28f3238
+## walk 2 sides in 512 frames, rule 2, object at rest
+  halt None; ratio 16/32/64/128/256/512: 0.5364 0.7615 1.0238 1.0531 1.0872 1.0254; first at 1.0: Some(62)
+  |m_work| 1.819e-12 against B 6.225e-6; over-bar records 0; In 14767 Out 14767 returned 14767; refusals 37531
+  true energy change +4.118654; fine T 303.69 K; true-K T 302.35 K; transitions 1143; skipped 0.3303
+  coarse mean 81.7; fine with no site inside: in an element 18.3, alone 18.4 (most 118); farthest fine oxygen beyond the box 4.829 A
+  smallest O-O 2.458 A; momentum with the object's share, largest change 2.425e-8; object speed 0.000e0; rows a frame at most 6; digest 0xec03ffe6be578059
+## walk 2 sides in 512 frames, rule 2, object at rest, guard 0
+  halt None; ratio 16/32/64/128/256/512: 0.7733 1.1149 1.0901 1.0534 1.0413 1.1003; first at 1.0: Some(27)
+  |m_work| 4.547e-13 against B 1.156e-5; over-bar records 0; In 10403 Out 10403 returned 10403; refusals 22757
+  true energy change +8.715571; fine T 314.36 K; true-K T 298.69 K; transitions 537; skipped 0.7150
+  coarse mean 122.2; fine with no site inside: in an element 0.1, alone 0.0 (most 2); farthest fine oxygen beyond the box 2.401 A
+  smallest O-O 2.423 A; momentum with the object's share, largest change 1.209e-8; object speed 0.000e0; rows a frame at most 8; digest 0x3f32b0ea8425158d
+## walk 2 sides in 512 frames, rule 2, object at rest, guard e/2
+  halt None; ratio 16/32/64/128/256/512: 0.5964 0.7290 0.8106 0.8923 1.0082 0.9819; first at 1.0: Some(219)
+  |m_work| 9.095e-13 against B 8.347e-6; over-bar records 0; In 5197 Out 5197 returned 5197; refusals 35522
+  true energy change +10.113291; fine T 298.57 K; true-K T 311.65 K; transitions 314; skipped 0.4891
+  coarse mean 97.9; fine with no site inside: in an element 1.9, alone 18.1 (most 74); farthest fine oxygen beyond the box 4.605 A
+  smallest O-O 2.442 A; momentum with the object's share, largest change 2.023e-8; object speed 0.000e0; rows a frame at most 6; digest 0xded43c66bde0b456
+## walk 2 sides in 512 frames, rule 2, object at rest, guard e
+  halt None; ratio 16/32/64/128/256/512: 0.5364 0.7615 1.0238 1.0531 1.0872 1.0254; first at 1.0: Some(62)
+  |m_work| 1.819e-12 against B 6.225e-6; over-bar records 0; In 14767 Out 14767 returned 14767; refusals 37531
+  true energy change +4.118654; fine T 303.69 K; true-K T 302.35 K; transitions 1143; skipped 0.3303
+  coarse mean 81.7; fine with no site inside: in an element 18.3, alone 18.4 (most 118); farthest fine oxygen beyond the box 4.829 A
+  smallest O-O 2.458 A; momentum with the object's share, largest change 2.425e-8; object speed 0.000e0; rows a frame at most 6; digest 0xec03ffe6be578059

@@ -1,0 +1,14 @@
+G-L0 build: RED  wasm-tools accepts; 0 imports; 4 pages, max 4; 42 exports (extra: ld_encounter_completed,ld_encounter_contacts_ptr,ld_encounter_copy_nodes,ld_encounter_cube_ptr,ld_encounter_even_word,ld_encounter_hit,ld_encounter_loops_ptr,ld_encounter_marks,ld_encounter_ptr,ld_encounter_pulses,ld_encounter_r2,ld_encounter_samples,ld_encounter_set,ld_encounter_step,ld_encounter_trig_ptr,ld_encounter_trig_ready,ld_encounter_turn; missing: )
+G-L1 pins: RED  no pin file /home/user/cirisai/cirisholon/engine/kernel/pins_ladder.json
+G-L3 the count: RED  no pin file
+G-L2 base law: GREEN  900 comparisons of CELLS with kernel.wasm, 0 differing
+G-L4 copies: GREEN  3 classes; other classes' left 0.0 exact, one cell each at 270 + k with r = (C3, 0); mean worst 0 (bar 1e-12); 600 read-class cells bit for bit with the hop-one run; 0 failing
+G-L5 the third: GREEN  diagonal worst 1.67e-16, three-sum worst 4.44e-16, off-diagonal worst 6.94e-17, 9 walk runs left worst 9.71e-17 (bars 1e-15), turned = ld_left exact
+G-L6 whole and line: GREEN  first read |OUT0| err 0, |OUT2| err 1.11e-16 (bar 1e-14); 50 reads, whole off 3 by 6.22e-15 (bar 1e-12); aT[2], aP[2] kept exact; 50 back returns within 2.89e-15 (bar 1e-12)
+G-L6b sense: GREEN  aT = (c2, s2, 0) err 0; aT[0] = -0.36 s2, aP[0] = -0.64 s2 err 2.78e-17 (bar 1e-15, signed)
+G-L6c the step: RED  no result file /home/user/cirisai/cirisholon/engine/kernel/build/ladder_l6c.txt
+G-L6d own turns: RED  0 pins, before any read, worst |C - aT aP| = 0 (bar 1e-15)
+G-L6e letting go: RED  0 pins: GONE, the pumped aT, aP0, C = aT aP0 exact, gone_age 0, xP 10, met 0; 0 failing
+G-L7 marks: GREEN  215 marks: 200 combs at y 0, 7 cells in their lanes and paint (class 1: 64,128,255), 3 holons tagged 1 to 3; budget 16: 11 marks (8 untagged, 3 holons)
+LADDER: 6 of 12 gates RED
+exit=1

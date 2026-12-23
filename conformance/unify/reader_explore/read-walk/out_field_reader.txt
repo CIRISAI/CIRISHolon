@@ -1,0 +1,9 @@
+field x reader on a 28^3 half-cell box, engine's reader (kept across the beat, pi/60 after every step), one walker from one corner site, spin mixed  [0.2 s]
+beat 1: norm 1.000000000000  <x^2> <y^2> <z^2> = 1.280761 2.088295 1.253129   (2 fields per start spin)
+beat 2: norm 1.000000000000  <x^2> <y^2> <z^2> = 3.228557 3.772504 3.181015   (4 fields per start spin: a new reader for the second beat)
+the reader's record after beat 1, overlap <psi_+|psi_-> of the two fields: spin up 0.885684 + i 0.045337; spin down 0.885684 + i -0.045337
+memory: one field 686 kB (2 complex per site); kept across one beat 2 fields; exact after t beats with a new reader each beat 2^t fields
+
+real	0m0.263s
+user	0m0.197s
+sys	0m0.112s

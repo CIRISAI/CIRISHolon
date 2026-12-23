@@ -1,0 +1,447 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.water_ground",
+  "name": "the ground under the kernel's framed water, on nine slabs",
+  "plain": "S5m carries the framed water one level up. On nine copies of the slab, 1,296 molecules, the water outside the frame's box is at rest as one object of the cube's mass, and a molecule in no element is handed up alone one cell edge beyond the box. The framed liquid runs its 512 frames at two positions of the frame and under a frame that walks one slab side; every pair that left the force pass returned with the energy it left with; the molecules beyond 24.993 Å of the frame's centre enter no evaluation; and a framed step costs 1.15 to 1.32 ms against the record's 5.20 to 5.31 ms on the same molecules. Read at branch (h) of its stake on 2026-12-22. It is read and not shipped.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the state of `kernel.water_rule` on 1,296 molecules under rule 3: the coarse set at rest as one object, a guard of one cell edge around the frame's box, the summed impulse the ground has taken, and the frame's ledger",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5m.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_rule",
+      "relation": "shared_edge",
+      "basis": {
+        "path": "engine/kernel/S5M_RESULTS.md",
+        "quote": "S5a's eight gates, S5b's six and S5r's six read green on the new `kernel_s5.wasm` with their pins unmoved"
+      }
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5M_RESULTS.md",
+      "quote": "**Level 2 stands on the ground.** Nine slabs, 1,296 molecules."
+    },
+    {
+      "path": "engine/kernel/S5M_RESULTS.md",
+      "quote": "Every pair that left the force pass returned with the energy it left with, by bits."
+    },
+    {
+      "path": "engine/kernel/S5M_RESULTS.md",
+      "quote": "**The kernel equals the referee by bits** after 7,277 calls: the mesh module after 5,593 and `kernel_s5.wasm` after 1,684, and the mesh module reprints S5r's pins after 82."
+    },
+    {
+      "path": "engine/kernel/S5M_RESULTS.md",
+      "quote": "**The branch is (h).** Every gate is green: level 2 stands on the ground."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the kernel's state after a call under rule 3: the state digest, the counters, the ledger's rows, `m_work` and the three components of the ground's impulse"
+    },
+    {
+      "id": "frame_ledger",
+      "reads": "`m_work`, the sum of the energy rows a frame posts at its hand-overs, read after the frame is opened and every molecule is fine"
+    },
+    {
+      "id": "far_field",
+      "reads": "everything outside a set of molecules beyond 24.993 Å of the frame's centre, in a run that moves that set by 0.25 Å"
+    },
+    {
+      "id": "step_time",
+      "reads": "the time of one framed step of the 1,296 molecules over frames 17 to 48, the median of five processes"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/stakes/S5M_STAKE.md",
+            "quote": "the mesh module equals `Mirror`'s pins after every call of `fence5m`, `lone5`, `rest5(p)`, `free6`, `floor6`, `mesh6(p)`, `walk6` and `far6(p)`"
+          },
+          "budget": {
+            "quantity": "the kernel's state digest, counters, ledger rows, `m_work` and the ground's impulse after a call, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee `Mirror` writes (engine/kernel/pins5m.json, by holon-kernel-ref's examples/pin5m.rs)",
+            "over": "every call of refuse6, fence5m, lone5, free5, rest5(p), free6, floor6, mesh6(p), walk6 and far6(p) on the mesh module and of the first six on kernel_s5.wasm: 7,277 calls"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "frame_ledger/frame_returns",
+      "readers": [
+        {
+          "id": "frame_returns",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/stakes/S5M_STAKE.md",
+            "quote": "after the frame is opened to `+∞` and one step taken no molecule is coarse and `|m_work| ≤ B`"
+          },
+          "budget": {
+            "quantity": "`|m_work|` in kJ/mol with the frame opened and nothing coarse: the sum of every energy row the frame posted, against the bound `B` the referee derives from the run's own terms (SPEC_S5 Amendment 18 item 6). The five runs' `B` read 6.497e-6 to 3.997e-4, and the budget is the smallest",
+            "bound": 6.497e-06,
+            "unit": "absolute"
+          },
+          "reads": [
+            "frame_ledger"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "far_field/far_field",
+      "readers": [
+        {
+          "id": "far_field",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/stakes/S5M_STAKE.md",
+            "quote": "are equal by bits; the far set holds at least 100 molecules; and the referee's reach for `mesh6(p)` is under `fhalf + 2·E + R_MOL`"
+          },
+          "budget": {
+            "quantity": "outside the far set: the digest of the positions and velocities, `m_work`, the drained rows, the counters and the ground's impulse, in a run whose far set is moved by 0.25 Å, against the run that does not move it",
+            "agrees_with": "the same script with the far set where it stands, mesh6(p), on the same module",
+            "over": "after each of frames 17 to 512, each of the 64 single steps and the last step, at both positions of the frame; the far sets hold 269 and 250 molecules"
+          },
+          "reads": [
+            "far_field"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "step_time/referee_step",
+      "readers": [
+        {
+          "id": "referee_step",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/stakes/S5M_STAKE.md",
+            "quote": "ms a step of `mesh6(1)` over frames 17 to 48 on the mesh module is under `WaterMd`'s ms a step on the same 1,296 molecules over as many steps"
+          },
+          "budget": {
+            "quantity": "one framed step of the 1,296 molecules on the mesh module, in seconds, the median of five processes, against the median of five processes of the referee's record `WaterMd` on the same molecules. Three runs; the budget is the smallest of the record's three medians, 5.2004 ms",
+            "bound": 0.0052004,
+            "unit": "seconds"
+          },
+          "reads": [
+            "step_time"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/stakes/S5M_STAKE.md",
+            "quote": "the mesh module equals `Mirror`'s pins after every call of `fence5m`, `lone5`, `rest5(p)`, `free6`, `floor6`, `mesh6(p)`, `walk6` and `far6(p)`"
+          },
+          "budget": {
+            "quantity": "the kernel's state digest, counters, ledger rows, `m_work` and the ground's impulse after a call, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee `Mirror` writes (engine/kernel/pins5m.json, by holon-kernel-ref's examples/pin5m.rs)",
+            "over": "every call of refuse6, fence5m, lone5, free5, rest5(p), free6, floor6, mesh6(p), walk6 and far6(p) on the mesh module and of the first six on kernel_s5.wasm: 7,277 calls"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "frame_returns",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/stakes/S5M_STAKE.md",
+            "quote": "after the frame is opened to `+∞` and one step taken no molecule is coarse and `|m_work| ≤ B`"
+          },
+          "budget": {
+            "quantity": "`|m_work|` in kJ/mol with the frame opened and nothing coarse: the sum of every energy row the frame posted, against the bound `B` the referee derives from the run's own terms (SPEC_S5 Amendment 18 item 6). The five runs' `B` read 6.497e-6 to 3.997e-4, and the budget is the smallest",
+            "bound": 6.497e-06,
+            "unit": "absolute"
+          },
+          "reads": [
+            "frame_ledger"
+          ]
+        },
+        {
+          "id": "far_field",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/stakes/S5M_STAKE.md",
+            "quote": "are equal by bits; the far set holds at least 100 molecules; and the referee's reach for `mesh6(p)` is under `fhalf + 2·E + R_MOL`"
+          },
+          "budget": {
+            "quantity": "outside the far set: the digest of the positions and velocities, `m_work`, the drained rows, the counters and the ground's impulse, in a run whose far set is moved by 0.25 Å, against the run that does not move it",
+            "agrees_with": "the same script with the far set where it stands, mesh6(p), on the same module",
+            "over": "after each of frames 17 to 512, each of the 64 single steps and the last step, at both positions of the frame; the far sets hold 269 and 250 molecules"
+          },
+          "reads": [
+            "far_field"
+          ]
+        },
+        {
+          "id": "referee_step",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/stakes/S5M_STAKE.md",
+            "quote": "ms a step of `mesh6(1)` over frames 17 to 48 on the mesh module is under `WaterMd`'s ms a step on the same 1,296 molecules over as many steps"
+          },
+          "budget": {
+            "quantity": "one framed step of the 1,296 molecules on the mesh module, in seconds, the median of five processes, against the median of five processes of the referee's record `WaterMd` on the same molecules. Three runs; the budget is the smallest of the record's three medians, 5.2004 ms",
+            "bound": 0.0052004,
+            "unit": "seconds"
+          },
+          "reads": [
+            "step_time"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5m on two modules built from one text: the banked slab of 144 rigid TIP3P molecules and nine copies of it, 1,296 molecules in a film one slab thick; rule 3 with a guard of one cell edge; a frame of half-width a quarter of the slab's side at two positions, and one walk of one slab side over 512 frames; 512 frames, 4,096 steps, 10.24 ps, then 64 single steps and the frame opened; the runs of 2026-12-22 on x86-64 Linux that S5M_RESULTS.md names. The step time is one machine's.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "stake": "kernel.stake_s5m",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5M_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "e5b8d5d802632eb2843b411e7f976c519702417d85e45abbbd6e40033eaf78d7"
+          },
+          "quote": "**The kernel equals the referee by bits** after 7,277 calls: the mesh module after 5,593 and `kernel_s5.wasm` after 1,684, and the mesh module reprints S5r's pins after 82."
+        },
+        {
+          "gate": "the kernel, S5m: the committed kernel_s5.wasm and kernel_s5m.wasm meet the referee's pins (pins5m.sha256; S5m 7 gates, L2 the gate above, L10 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "frame_ledger/frame_returns",
+        "of": "reader",
+        "reader": "frame_returns"
+      },
+      "bound": {
+        "value": 7.276e-11,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "stake": "kernel.stake_s5m",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5M_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "e5b8d5d802632eb2843b411e7f976c519702417d85e45abbbd6e40033eaf78d7"
+          },
+          "quote": "| `\\|m_work\\|` with everything refined (kJ/mol) | 1.364e-12 | 4.547e-13 | 7.276e-11 | 5.093e-11 | 7.276e-12 |"
+        },
+        {
+          "path": "engine/kernel/S5M_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "e5b8d5d802632eb2843b411e7f976c519702417d85e45abbbd6e40033eaf78d7"
+          },
+          "quote": "| `B` (kJ/mol) | 8.333e-6 | 6.497e-6 | 3.845e-4 | 3.905e-4 | 3.997e-4 |"
+        },
+        {
+          "gate": "the kernel, S5m: the committed kernel_s5.wasm and kernel_s5m.wasm meet the referee's pins (pins5m.sha256; S5m 7 gates, L2 the gate above, L10 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "far_field/far_field",
+        "of": "reader",
+        "reader": "far_field"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "stake": "kernel.stake_s5m",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5M_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "e5b8d5d802632eb2843b411e7f976c519702417d85e45abbbd6e40033eaf78d7"
+          },
+          "quote": "269 and 250 molecules moved by 0.25 Å change no bit outside themselves from frame 17 to the end."
+        },
+        {
+          "path": "engine/kernel/S5M_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "e5b8d5d802632eb2843b411e7f976c519702417d85e45abbbd6e40033eaf78d7"
+          },
+          "quote": "The referee's reach over the 4,032 force passes from frame 17 is 19.145 and 18.982 Å."
+        },
+        {
+          "gate": "the kernel, S5m: the committed kernel_s5.wasm and kernel_s5m.wasm meet the referee's pins (pins5m.sha256; S5m 7 gates, L2 the gate above, L10 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "step_time/referee_step",
+        "of": "reader",
+        "reader": "referee_step"
+      },
+      "bound": {
+        "value": 0.00132,
+        "unit": "seconds"
+      },
+      "basis": "realised",
+      "stake": "kernel.stake_s5m",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5M_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "e5b8d5d802632eb2843b411e7f976c519702417d85e45abbbd6e40033eaf78d7"
+          },
+          "quote": "1.1669 against 5.2004 ms a step, 1.1502 against 5.2840, and 1.3200 against 5.3087"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted in the kernel's text by plants5m.mjs, each caught by the gates on its list",
+      "planted": 22,
+      "caught": 22,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5M_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "e5b8d5d802632eb2843b411e7f976c519702417d85e45abbbd6e40033eaf78d7"
+          },
+          "quote": "Nine gates are green on three runs with every gate line and read line equal but L10's two; 22 of 22 plants are caught."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "molecules": {
+      "value": 1296,
+      "unit": "molecules",
+      "source": {
+        "path": "engine/kernel/S5M_RESULTS.md",
+        "quote": "**Level 2 stands on the ground.** Nine slabs, 1,296 molecules."
+      }
+    },
+    "m_work_largest": {
+      "value": 7.276e-11,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5M_RESULTS.md",
+        "quote": "| `\\|m_work\\|` with everything refined (kJ/mol) | 1.364e-12 | 4.547e-13 | 7.276e-11 | 5.093e-11 | 7.276e-12 |"
+      }
+    },
+    "bound_smallest": {
+      "value": 6.497e-06,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5M_RESULTS.md",
+        "quote": "| `B` (kJ/mol) | 8.333e-6 | 6.497e-6 | 3.845e-4 | 3.905e-4 | 3.997e-4 |"
+      }
+    },
+    "ratio_at_16_frames_largest": {
+      "value": 0.5481,
+      "unit": "of the unframed run's own displacement",
+      "source": {
+        "path": "engine/kernel/S5M_RESULTS.md",
+        "quote": "M5's ratio at 16 frames reads 0.5481 and 0.4426 on nine slabs, against `free6`, and 0.5444 and 0.4417 on one slab under the same law, against `free5`"
+      }
+    },
+    "reach_largest": {
+      "value": 19.145,
+      "unit": "Å from the frame's centre, against the far set's 24.993",
+      "source": {
+        "path": "engine/kernel/S5M_RESULTS.md",
+        "quote": "The referee's reach over the 4,032 force passes from frame 17 is 19.145 and 18.982 Å."
+      }
+    },
+    "framed_step_largest_median": {
+      "value": 1.32,
+      "unit": "ms a step",
+      "source": {
+        "path": "engine/kernel/S5M_RESULTS.md",
+        "quote": "1.1669 against 5.2004 ms a step, 1.1502 against 5.2840, and 1.3200 against 5.3087"
+      }
+    },
+    "record_step_smallest_median": {
+      "value": 5.2004,
+      "unit": "ms a step",
+      "source": {
+        "path": "engine/kernel/S5M_RESULTS.md",
+        "quote": "1.1669 against 5.2004 ms a step, 1.1502 against 5.2840, and 1.3200 against 5.3087"
+      }
+    }
+  },
+  "not_claimed": [
+    "S5m is read and not shipped: whether it ships is the research lead's.",
+    "Every molecule is in memory. The far field is at rest and enters no evaluation, and its rows are still held: a composite carried without its members is not built.",
+    "A certificate across a re-root, or anything at 1 km.",
+    "A scene tiled in the third direction: nine slabs are a film. A walk longer than one slab side.",
+    "That the fine region of a framed run samples the unframed liquid. Its temperature is reported with no derived bar: 276.16 to 297.36 K against the unframed runs' 294.39 and 296.72 K.",
+    "The fine water's path past the horizon: the ratio reads 0.44 to 0.55 at 16 frames and first reaches 1.0 in frames 57 to 255.",
+    "The CI gate cited reads seven of the nine gates on the two committed modules. L2 is the gate of `kernel.water_rule`, and L10, the cost, is a quiet-machine run that no CI gate times: its certificate cites the record alone.",
+    "Unframed, the mesh module's step on 1,296 molecules is slower than the record's: 6.9 ms against 5.2."
+  ],
+  "owed": [
+    "The records themselves (branch (h)): campaign 149's totals and campaign 150's certificate across a re-root."
+  ]
+}

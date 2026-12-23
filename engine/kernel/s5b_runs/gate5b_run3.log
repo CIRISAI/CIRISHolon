@@ -1,0 +1,57 @@
+gate5.mjs on kernel_s5.wasm (M13's reading (viii)):
+  | M0 the record: run by `cargo test -p holon-kernel-ref --test kernel5_ref` (release and debug), read first, not here
+  | M1 bits: PASS
+  |   M1 read: 8 of 8 scripts equal their pins at every call
+  | M2 the DECLARED inputs: PASS
+  |   M2 read: SCENE1: header and 144 of 144 rows equal the record's parse
+  |   M2 read: scenes [[0,1],[0,2],[1,2],[1,2],[1,2],[1,2]]
+  |   M2 read: CONST5 sinh 0x3fe94e3447de6488 cosh 0x3fe39627438cdd40 x6 0x3f9577699dd496be x12 0x3f3cccf07412f390; fnv0 0x12273c013bac4157 fnv1 0x339195416623ebe1; SCENE0 hashes to 0x12273c013bac4157, SCENE1 to 0x339195416623ebe1; CONST5's FNV 0x8bf730ad76996a09
+  |   M2 read: SCENE0: header equal and 144 of 144 rows equal the referee's lattice rows
+  |   M2 read: refused tables [[0,1],[0,1],[0,1]]
+  | M3 the record regenerated: PASS
+  |   M3 read: 146 of 146 lines equal data/water_slab.txt; 19000 steps; T 301.4336 K
+  | M4 conservation: PASS
+  |   M4 read: slab5(0): wander 4.248236e+1 against 0.05 x ke 5.690399e+1; drift -9.013529e-1 against 0.003 x ke 3.414240e+0; largest O-H deviation 2.811085e-13; momentum change x -9.486754e-9, y 1.506706e-10, z -1.815566e+3, the walls' impulse in z -1.815566e+3 (walls pressed at 350 of 2500 kicked passes), residual x -9.486754e-9, y 1.506706e-10, z 1.187300e-8 against m_mom_bound 2.316137e-5; m_mom_peak 1.815566e+3 (pinned by M1)
+  |   M4 read: slab5(1): mean T 299.7370 K; first O-O peak 2.825 A; hydrogen bonds donated 1.339864
+  |   M4 read: framed5: ledger_count 76 against 2 E = 76
+  |   M4 read: framed5: work equals the ledger's left-to-right sum at 32 of 32 frames; largest |(elf - work) - l0| 2.283943e+1 at frame 12 against its bound 3.539796e+1 (W_u 3.539796e+1, ke_u 1.092602e+3, sum |q| 6.704441e+3); framed wander 5.987409e+1; ledger_count 76; transitions 282
+  | M6 closure, the fence, and the across-the-face rule: PASS
+  |   M6 read: q1 -1.1417063050265, -U -2.4455984369995, q2 1.1417063050265, +U' 2.4170721277440; |q1 + q2| 5.573320e-14 against 1.468481e-11 (sum m|v|_1 8.233265e+1, x_max 12.550933)
+  |   M6 read: fence5 2 of 2 dir-3 quantities equal the pinned ledger's by bits; framed5 38 of 38 dir-3 quantities equal the pinned ledger's by bits
+  |   M6 read: init_refusals 1,2,2,2,2,2,2,2,2; refusals 8,8,16,16,24,24; fine 8,24,32,32,40,48; skip 0,0,0,8,8,8; transitions 0,0,0,2,4,4; across 0,1,1,1,1,1; live 0,1,1,1,1,1; ledger rows 4; m_frame returns 8,7,7,1,7,7
+  | M7 one holon per composite: PASS
+  |   M7 read: 38 m_frame calls read (framed5 32, fence5 6); most mark records 576
+  | M9 regime: PASS
+  |   M9 read: imports 0; memory 489 pages at all 25 reads (before and after every script); 19 of 19 bases by name equal SPEC_S5 section 2 (SCR5 0x1e8f800); validate exit 0; regions: 53 regions, last end 0x1e8f890
+  | M11 the table kinds: PASS
+  |   M11 read: wall5 (K 40): epot0 6.369507529843 (0x40197a602e9133f8), from the kernel's centres of mass z 12.465563, -11.134437 bit-equal, from the declared positions 6.369507529843 (0.000000e+0 relative); floor -10.815491, ceiling 12; z velocity after 8 steps -2.037400, 1.395776 (oxygen -2.037400, 1.395776)
+  |   M11 read: wall5b (K 30): epot0 4.777130647382 (0x40131bc822ece6fa), from the kernel's centres of mass z 12.465563, -11.134437 bit-equal, from the declared positions 4.777130647382 (0.000000e+0 relative); floor -10.815491, ceiling 12; z velocity after 8 steps -1.533657, 1.050673 (oxygen -1.533657, 1.050673)
+  | M10 cost: wasm_bytes=168912 added=63659 over the fork base's 105253 (S5 data segments 39430, S5 code bodies 17955, the rest 6274); scene 1 us_per_step unframed=961.5 framed=869.1 (framed5's two halves, 128 steps each, closes and marks included; slab5(0) m_advance alone 829.6, with the gate's reads 845.1); quench5_ms=16443 framed5_ms=247
+  | S5a kernel gates: 8/8
+M8 Ring against Bits: PASS
+  M8 read: alloc5: the kernel equals Mirror and holon_draw (return, afine, CAND5, ORDER5) at all 24 calls and the mode 2 call; composites 144 then 80 (elements alive 0 then 16)
+  M8 read: before the third close Ring 24, 48, 72, 96, 120, 144 and Bits 24, 48, 72, 96, 120, 144: the same set at 6 of 6 budgets; after it Ring 16, 26, 35, 45, 58, 80 and Bits 24, 48, 67, 73, 77, 80
+  M8 read: mode 2: m_alloc(1, 216) took 67; framed5 1, mode5 2, bath_on5 0; after m_frame(1) live 22, transitions 72, refusals 0, ledger rows 2; coarse molecules 72, handed up at the call 72, the sets equal
+M12 the kinds together: PASS
+  M12 read: scene4: every pinned value equals Mirror's at the fifteen calls and the end
+  M12 read: (i) the first molecule's centre of mass at 0.665563 at the start (ceiling 0.3); at the eight coarse steps both coarse at 8 of 8, m_e_pot 1.129654, 1.075698, 1.021607, 0.967531, 0.913621, 0.860025, 0.806892, 0.754371 kJ/mol, bit-equal to 0.5 K delta^2 from the kernel's sites at 8 of 8
+  M12 read: (ii) q1 -4.3515926066674, -U 0.9176524423280, q2 4.3515926066672, +U' -1.3289377447525; |q1 + q2| 1.723066e-13 against 2.632585e-11 (sum m|v|_1 1.508502e+2, x_max 12.254972, v_max 20.430171)
+  M12 read: (iii) over the eight coarse steps the momentum changed by x -3.104788e-12, y 0.000000e+0, z -1.780733e+1 amu A/ps; the wall's impulse in z -1.780733e+1 (push -9.7296, -9.5064, -9.2766, -9.0404, -8.7979, -8.5492, -8.2947, -8.0344 kJ/mol/A); residual x -3.104788e-12, y 0.000000e+0, z -7.425172e-13 against m_mom_bound 3.838391e-9
+  M12 read: (iv) bath_on5 after each call 0,1,0,0,0,0,0,0,0,0,0,0,0,0,0; ledger dirs 1,3,2,3; (v) live 1, across 0, refusals 0, transitions 4, fine 32, skip 8; m_work equals the rows' sum
+M13 the molecule-type column: PASS
+  M13 read: (i) types5: every pinned value equals Mirror's (init, 64 steps, m_rigid of 0, 2, 4, six frames, the ledger); MOLTYPE5 as shipped equals the pinned rows; types 0/1/2: 58/58/28; T after step 1 545.50 K, after step 64 811.79 K
+  M13 read: (ii) past the floor at the start: molecule 49 (type 2) by 0.3094, molecule 115 (type 1) by 0.4951
+  M13 read: (iv) largest constraint deviation 2.862155e-13 A after the 64 steps, 2.789990e-13 A after the frames; (v) marks read at 6 frames: 374+144, 374+144, 374+72, 278+75, 256+74, 204+72 (site marks + composites), most records 518; (vii) 58 of 58 slots at or above nsites read +0.0 in R5, V5 and F5
+  M13 read: (i) types5b (row 0 with mass[2] = 1.5): the eight state digests equal Mirror's; (iii) ext5 1.2 in scene 5, 0.9572 after m_init(1, fnv1)
+  M13 read: (vi) the refused rows (untied row 1 and m_init_b; row 2 of four sites and m_init_b; untied row 1 and m_init): [[0,1],[0,1],[1,0]]
+  M13 read: (viii) gate5.mjs on this module: S5a kernel gates: 8/8
+M9 regime: PASS
+  M9 read: imports 0; memory 489 pages at all 14 reads (before and after every script); 21 of 21 bases by name equal the contract's (MTYPE5 0x1e8f400, MOLTYPE5 0x1e8f900); validate exit 0; regions: 55, last end 0x1e8fba0; exports 42 of 42 present
+M5 fine meets coarse at 16 frames: PASS
+  M5 read: |S| 18 molecules wholly inside the frame at the start; at 16 frames fu 0.740862 A against uu 1.544268 A (ratio 0.479750); S, fu(16), uu(16) equal the pins by bits: true; 32 of 32 state digests of the first 16 frames of the two halves equal pins5.json's framed5
+M5b the horizon: PASS
+  M5b read: 58 frames read (the referee's 58); no frame's ratio reaches 1.0 in frames 1 to 58 (the referee's -1); the framed half traps in the m_frame of frame 59 (float unrepresentable in integer range) (the referee's halt 59); ratio at frame 32: 0.764941 (fu 1.906858 A, uu 2.492819 A), frame 57: 0.810895 (fu 2.733452 A, uu 3.370910 A), frame 58: 0.833505 (fu 2.824738 A, uu 3.388987 A); the largest ratio in frames 1 to 58: 0.892765 at frame 40
+  M5b read: ratio equals the pin by bits after 58 of 58 frames; every fu, uu and ratio read is finite: true; every pinned value of horizon5 equals the referee's by bits (fu, uu, ratio and both state digests at all 58 frames, the drained rows by count and digest); rows drained 114, most in one frame 14; the framed half's m_work 3.833606594962e+3 kJ/mol equals the left-to-right sum of the drained rows' quantities
+  M5b read: reported, gating nothing: the framed half's m_temp 167.81 K after frame 16, 908.57 K after frame 58; its largest in frames 1 to 58: 1240.52 K after frame 43; its largest rise in one frame: 226.54 K after frame 42 to 1240.52 K after frame 43
+M10 cost: wasm_bytes=168912, 5103 over S5a's 163809 (S5 data segments 39430 against 38749, S5 code bodies 17955 against 14780, the rest 111527 against 110280); scene 1 us_per_step of m_advance, 16 alternating batches of 200 steps on the two modules in one process after 400 steps each: this module min 676.6 median 981.1, S5a's min 689.9 median 986.4 (ratio of medians 0.995; median of the 16 paired ratios, this module's batch over S5a's beside it, 0.982); state digests after 3600 steps equal; scripts ms: scene4 6, types5 138, alloc5 48, horizon5 993
+S5b kernel gates: 6/6

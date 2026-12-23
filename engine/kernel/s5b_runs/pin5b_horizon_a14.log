@@ -1,0 +1,64 @@
+horizon5: 1.2 s
+wrote kernel/pins5b_h.json (8701 bytes)
+horizon5: 59 frames run; |S| 18; rows drained 124, most in one frame 14; m_work -12995526377749252.000000 against the drained rows' sum -12995526377749252.000000
+  H   1: fu 0.000000 A, uu 0.136957 A, ratio 0.000000
+  H   2: fu 0.000000 A, uu 0.278542 A, ratio 0.000000
+  H   3: fu 0.000000 A, uu 0.425448 A, ratio 0.000000
+  H   4: fu 0.001510 A, uu 0.547638 A, ratio 0.002758
+  H   5: fu 0.027572 A, uu 0.652936 A, ratio 0.042228
+  H   6: fu 0.080632 A, uu 0.761715 A, ratio 0.105855
+  H   7: fu 0.134466 A, uu 0.873029 A, ratio 0.154022
+  H   8: fu 0.193354 A, uu 0.982961 A, ratio 0.196706
+  H   9: fu 0.245973 A, uu 1.075441 A, ratio 0.228718
+  H  10: fu 0.302876 A, uu 1.158166 A, ratio 0.261513
+  H  11: fu 0.376727 A, uu 1.229051 A, ratio 0.306518
+  H  12: fu 0.458900 A, uu 1.292346 A, ratio 0.355090
+  H  13: fu 0.540385 A, uu 1.346589 A, ratio 0.401299
+  H  14: fu 0.611878 A, uu 1.411701 A, ratio 0.433433
+  H  15: fu 0.668268 A, uu 1.480769 A, ratio 0.451298
+  H  16: fu 0.740862 A, uu 1.544268 A, ratio 0.479750
+  H  17: fu 0.833984 A, uu 1.617821 A, ratio 0.515498
+  H  18: fu 0.907274 A, uu 1.688384 A, ratio 0.537362
+  H  19: fu 0.960949 A, uu 1.744206 A, ratio 0.550938
+  H  20: fu 1.005810 A, uu 1.789916 A, ratio 0.561931
+  H  21: fu 1.060913 A, uu 1.838012 A, ratio 0.577207
+  H  22: fu 1.115137 A, uu 1.887680 A, ratio 0.590744
+  H  23: fu 1.182674 A, uu 1.949521 A, ratio 0.606648
+  H  24: fu 1.269287 A, uu 2.021616 A, ratio 0.627858
+  H  25: fu 1.360556 A, uu 2.084563 A, ratio 0.652682
+  H  26: fu 1.439544 A, uu 2.149119 A, ratio 0.669830
+  H  27: fu 1.519027 A, uu 2.227433 A, ratio 0.681963
+  H  28: fu 1.603768 A, uu 2.305215 A, ratio 0.695713
+  H  29: fu 1.686518 A, uu 2.369599 A, ratio 0.711732
+  H  30: fu 1.775100 A, uu 2.425388 A, ratio 0.731883
+  H  31: fu 1.848109 A, uu 2.467762 A, ratio 0.748901
+  H  32: fu 1.906858 A, uu 2.492819 A, ratio 0.764941
+  H  33: fu 1.975689 A, uu 2.509575 A, ratio 0.787260
+  H  34: fu 2.034070 A, uu 2.517669 A, ratio 0.807918
+  H  35: fu 2.085968 A, uu 2.538625 A, ratio 0.821692
+  H  36: fu 2.159266 A, uu 2.579433 A, ratio 0.837109
+  H  37: fu 2.245876 A, uu 2.626797 A, ratio 0.854986
+  H  38: fu 2.341785 A, uu 2.673278 A, ratio 0.875997
+  H  39: fu 2.411902 A, uu 2.709352 A, ratio 0.890214
+  H  40: fu 2.443603 A, uu 2.737119 A, ratio 0.892765
+  H  41: fu 2.469360 A, uu 2.782799 A, ratio 0.887366
+  H  42: fu 2.492655 A, uu 2.833891 A, ratio 0.879588
+  H  43: fu 2.502163 A, uu 2.891589 A, ratio 0.865325
+  H  44: fu 2.522844 A, uu 2.955393 A, ratio 0.853641
+  H  45: fu 2.545647 A, uu 3.023257 A, ratio 0.842021
+  H  46: fu 2.552206 A, uu 3.072656 A, ratio 0.830619
+  H  47: fu 2.559717 A, uu 3.103001 A, ratio 0.824917
+  H  48: fu 2.567122 A, uu 3.140157 A, ratio 0.817514
+  H  49: fu 2.568914 A, uu 3.176911 A, ratio 0.808620
+  H  50: fu 2.558530 A, uu 3.202792 A, ratio 0.798844
+  H  51: fu 2.560693 A, uu 3.224662 A, ratio 0.794097
+  H  52: fu 2.559510 A, uu 3.250743 A, ratio 0.787362
+  H  53: fu 2.558773 A, uu 3.269510 A, ratio 0.782617
+  H  54: fu 2.574180 A, uu 3.293383 A, ratio 0.781622
+  H  55: fu 2.603024 A, uu 3.317556 A, ratio 0.784621
+  H  56: fu 2.655983 A, uu 3.341990 A, ratio 0.794731
+  H  57: fu 2.733452 A, uu 3.370910 A, ratio 0.810895
+  H  58: fu 2.824738 A, uu 3.388987 A, ratio 0.833505
+  H  59: fu 18.749427 A, uu 3.402659 A, ratio 5.510229
+  the horizon: ratio first reaches 1.0 at frame 59
+exit 0

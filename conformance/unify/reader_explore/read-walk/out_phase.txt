@@ -1,0 +1,47 @@
+part / setting                                              <x^2>    <y^2>    <z^2>          (cells^2)
+-- 0. no read
+free walk                                                  beat 1:   1.2773   2.0937   1.2500  sum   4.6211 | beat 3:   6.2852   6.7515   6.2405  sum  19.2772 | mode turned: 0.413821
+-- 1. the step of the frame at which one whole bit is read (a new reader each time), once a frame
+after step 1 of each frame (place odd = 1)                 beat 1:   1.7567   1.9653   1.7396  sum   5.4615 | beat 3:   5.4137   5.6127   5.3903  sum  16.4167 | mode turned: 0.498784
+after step 2 of each frame (place odd = 2)                 beat 1:   1.4164   1.9769   1.4132  sum   4.8064 | beat 3:   4.3499   4.9031   4.3397  sum  13.5927 | mode turned: 0.493594
+after step 3 of each frame (place odd = 2)                 beat 1:   1.7425   2.0625   1.7454  sum   5.5503 | beat 3:   5.4819   5.7911   5.4870  sum  16.7600 | mode turned: 0.516421
+after step 4 of each frame (place odd = 1)                 beat 1:   1.7509   1.9410   1.7477  sum   5.4395 | beat 3:   5.4431   5.6275   5.4317  sum  16.5022 | mode turned: 0.500470
+after step 5 of each frame (place odd = 0)                 beat 1:   1.5877   1.7778   1.5764  sum   4.9418 | beat 3:   4.8716   5.0446   4.8577  sum  14.7739 | mode turned: 0.488725
+-- 2. the three faces: one whole bit a beat, read after frame m
+after frame 1 (step 5)                                     beat 1:   1.2591   1.8646   1.5417  sum   4.6654 | beat 3:   4.5094   5.1244   5.8387  sum  15.4724 | mode turned: 0.636453
+after frame 2 (step 10)                                    beat 1:   1.5924   1.8229   1.2500  sum   4.6654 | beat 3:   5.8993   5.0327   4.5457  sum  15.4777 | mode turned: 0.257812
+after frame 3 (step 15)                                    beat 1:   1.2773   2.0937   1.2500  sum   4.6211 | beat 3:   4.5801   6.4070   4.4920  sum  15.4791 | mode turned: 0.413821
+-- 3. kept or fresh, at the engine's cadence (pi/60 after every step) and at pi/12 a frame
+kept across the beat, pi/60 a step                         beat 1:   1.2808   2.0883   1.2531  sum   4.6222 | beat 3:   6.0317   6.5854   5.9814  sum  18.5985 | mode turned: 0.494140
+fresh each frame, pi/60 a step                             beat 1:   1.2798   2.0815   1.2556  sum   4.6169 | beat 3:   5.9694   6.4734   5.9336  sum  18.3764 | mode turned: 0.425241
+fresh each step, pi/60 a step                              beat 1:   1.2870   2.0863   1.2600  sum   4.6333 | beat 3:   6.1369   6.6182   6.0933  sum  18.8485 | mode turned: 0.420419
+kept across the beat, pi/12 a frame                        beat 1:   1.3203   2.0379   1.2949  sum   4.6531 | beat 3:   5.9538   6.2850   6.0077  sum  18.2465 | mode turned: 0.400929
+fresh each frame, pi/12 a frame                            beat 1:   1.3174   2.0301   1.2897  sum   4.6371 | beat 3:   5.6304   6.1183   5.5855  sum  17.3342 | mode turned: 0.422896
+-- 4. travel then read (matter) or read then travel (antimatter)
+kept, pi/60: step then read                                beat 1:   1.2808   2.0883   1.2531  sum   4.6222 | beat 3:   6.0317   6.5854   5.9814  sum  18.5985 | mode turned: 0.494140
+kept, pi/60: read then step                                beat 1:   1.2808   2.0883   1.2531  sum   4.6222 | beat 3:   6.0440   6.6151   5.9490  sum  18.6082 | mode turned: 0.494140
+kept, pi/12: frame then read                               beat 1:   1.3203   2.0379   1.2949  sum   4.6531 | beat 3:   5.9538   6.2850   6.0077  sum  18.2465 | mode turned: 0.400929
+kept, pi/12: read then frame                               beat 1:   1.3203   2.0379   1.2949  sum   4.6531 | beat 3:   5.8323   6.5108   5.9211  sum  18.2641 | mode turned: 0.400929
+whole bit a frame, fresh: frame then read                  beat 1:   1.5877   1.7778   1.5764  sum   4.9418 | beat 3:   4.8716   5.0446   4.8577  sum  14.7739 | mode turned: 0.488725
+whole bit a frame, fresh: read then frame                  beat 1:   1.5877   1.7778   1.5764  sum   4.9418 | beat 3:   4.8716   5.0446   4.8577  sum  14.7739 | mode turned: 0.488725
+-- 5. the read's operator (its axis): the engine's cadence, kept
+A along colour (1,1,1)/sqrt 3                              beat 1:   1.2808   2.0883   1.2531  sum   4.6222 | beat 3:   6.0317   6.5854   5.9814  sum  18.5985 | mode turned: 0.494140
+A = sigma_z (the spin along one direction)                 beat 1:   1.2791   2.0866   1.2582  sum   4.6239 | beat 3:   6.0102   6.5324   6.1006  sum  18.6432 | mode turned: 0.371109
+A = sigma_x                                                beat 1:   1.2844   2.0838   1.2502  sum   4.6184 | beat 3:   6.1620   6.5580   5.9695  sum  18.6895 | mode turned: 0.421493
+A along (1,-1,0)/sqrt 2                                    beat 1:   1.2816   2.0892   1.2506  sum   4.6213 | beat 3:   6.0489   6.6161   5.9281  sum  18.5931 | mode turned: 0.244254
+-- 6. where the reader's beat starts in the walk's beat (the kept reader is traced after frame r)
+reader's beat starts at frame 0                            beat 1:   1.2808   2.0883   1.2531  sum   4.6222 | beat 3:   6.0317   6.5854   5.9814  sum  18.5985 | mode turned: 0.494140
+reader's beat starts at frame 1                            beat 1:   1.2531   1.2808   2.0883  sum   4.6222 | beat 3:   5.9814   6.0317   6.5854  sum  18.5985 | mode turned: 0.492882
+reader's beat starts at frame 2                            beat 1:   2.0883   1.2531   1.2808  sum   4.6222 | beat 3:   6.5854   5.9814   6.0317  sum  18.5985 | mode turned: 0.415260
+-- 7. how long the reader is kept, pi/60 a step (the turn runs on past the quarter turn)
+kept for 1 beat(s), then a new reader                      beat 4:   9.7307  10.3709   9.6925  sum 29.7942   (N=28: exact to 4 beats)
+kept for 2 beat(s), then a new reader                      beat 4:  10.0291  10.5742  10.0014  sum 30.6047   (N=28: exact to 4 beats)
+kept for 4 beat(s), then a new reader                      beat 4:  10.4722  10.9792  10.4372  sum 31.8886   (N=28: exact to 4 beats)
+-- 8. per walker or per site: coherence between two sites after one read (reader states overlapped)
+theta = pi/60: per walker 1.000000, per site 0.997261; fifteen reads on fresh site readers 0.959693
+theta = pi/12: per walker 1.000000, per site 0.933013; fifteen reads on fresh site readers 0.353438
+theta = pi/4: per walker 1.000000, per site 0.500000; fifteen reads on fresh site readers 0.000031
+
+real	0m12.697s
+user	0m12.750s
+sys	0m0.024s

@@ -1,0 +1,8 @@
+halt5: kernel_s5.wasm, 168912 bytes; m_drain exported
+  frame  16: m_temp 167.81 K; largest |r| 2.538e+1 A (molecule 24), largest |v| 4.232e+1 A/ps
+  frame  42: m_temp 226.54 K; largest |r| 2.424e+1 A (molecule 24), largest |v| 4.295e+1 A/ps
+  frame  43: m_temp 1240.52 K; largest |r| 2.425e+1 A (molecule 24), largest |v| 8.979e+1 A/ps
+  frame  57: m_temp 866.99 K; largest |r| 2.417e+1 A (molecule 24), largest |v| 7.394e+1 A/ps
+  frame  58: m_temp 908.57 K; largest |r| 2.415e+1 A (molecule 24), largest |v| 6.893e+1 A/ps
+halt5: traps in the m_frame of frame 59 (float unrepresentable in integer range) at steps5 472, frame 59's steps being 465 to 472; wasm frames m_close < m_frame; largest |r| 7.248e+18 A (molecule 130), largest |v| 2.897e+21 A/ps
+halt5: frames read 58; largest m_temp 1240.52 K after frame 43

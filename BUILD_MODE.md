@@ -1,0 +1,192 @@
+# BUILD MODE
+
+How this programme builds a capability once the question behind it is answered, as it was run on the water cube on
+2026-12-22 and 2026-12-23. One document for a person or an agent who has to run it. `PROCESS.md` is how the programme
+finds things out; this is how it builds what it has found. The research lead ruled it on 2026-12-23: "We can stop
+pre-registering stakes etc... since we know it works, we are in build mode." `CLAUDE.md`, "How a build runs", is the
+rule in six lines. This file is the rule with its reasons, its tools and their commands.
+
+## 1. What it is for
+
+A study asks a question nobody has answered, so it writes down what each answer will mean before it looks. A build
+makes a thing whose question is answered: the record already holds the result the thing stands on, and what is left
+is to make it exactly and to show that what was made is what was meant. In a build the stake, its freeze, its
+declared branches and its amendments protect nothing. Every instrument that catches a fault is kept.
+
+**The line between the two.** Work is a build when every number the capability rests on is on the record with its
+regime. The kernel's water reached that line over five staked tiers:
+
+| tier | what its run read | record |
+|---|---|---|
+| S5a | rigid water and its fluid element stand in the kernel; the kernel regenerates the banked slab, 146 of 146 lines | `engine/kernel/S5_RESULTS.md` |
+| S5b | the fluid element's framed run ends in frame 59, and the staked ratio does not reach 1.0 in the 58 frames before it | `engine/kernel/S5B_RESULTS.md` |
+| S5r | under the law between coarse elements the framed liquid runs its 512 frames and returns what it borrowed | `engine/kernel/S5R_RESULTS.md` |
+| S5m | the element of elements on 1,296 molecules: every gate green | `engine/kernel/S5M_RESULTS.md` |
+| S5w | the window placed anywhere on a cube 1,578.6 m across: every gate green, the kernel equal to its referee at the first run of its first text | `engine/kernel/S5W_RESULTS.md` |
+
+S5b's run read an outcome that is neither of its stake's first two branches to the letter, and the ruling on it is
+the research lead's. S5r's run answered the question that outcome opened. Those two were studies. S5m's and S5w's
+runs read every gate green, and the ruling followed S5w's.
+
+A number nobody has read is named in the brief as a first measurement and keeps a bar written before its run
+(rule 8). A question whose answer nobody knows is a campaign under `PROCESS.md`, on the research lead's word.
+
+## 2. The brief
+
+One file a capability, in `engine/kernel/briefs/`, shown to the research lead before any code and edited in place as
+the build learns. Git holds its history. `engine/kernel/briefs/CLOCK.md` is the first. Seven parts:
+
+| part | holds |
+|---|---|
+| 1. What it does | the capability in a paragraph, its demo, its exports, and what is not in it |
+| 2. Basis and justification | each recorded result and each theorem of the spine it stands on, with its number and its place; the constants and where each comes from; the arithmetic that sizes it |
+| 3. Choices made here | each decision the record does not force, with its reason, for the research lead to overrule |
+| 4. Build, precisely | the module and its memory; every word of state; the law as the order of its operations, each rounding named; every refusal and its code; the scripts the tests run; what the referee is |
+| 5. Done when | the tests, each with the condition under which it is green; the planted faults |
+| 6. First measurements | each number nobody has read: the estimate, its bar, and what is built if the bar is missed |
+| 7. Tasks | the list, with no durations |
+
+Part 4 is what a stake's contract was. It is written so that two authors who do not speak produce the same bits. The
+fold's kernel, written by hand from such a text, equalled the referee after 4,690 calls at its first run.
+
+## 3. The steps
+
+| step | done when | the fold's files, as the worked example |
+|---|---|---|
+| 1. **Brief** | the research lead has it | (the fold was the last tier under a stake: `engine/SCAFFOLD.md` §15.8, `SPEC_S5.md` Amendment 26) |
+| 2. **Referee**: Rust, the capability on structures of its own, its scripts, and a test file that checks it against things it does not compute the same way | that test file is green and every earlier pin file, written again, is byte-unchanged | `engine/crates/holon-kernel-ref/src/water5/walk.rs`, `src/water5w.rs`, `tests/kernel5w_ref.rs` |
+| 3. **Pins**: the referee's values after every call of every script | one JSON file, a file that says what each field is, and a digest file that holds the pins and the module | `examples/pin5w.rs`, `engine/kernel/pins5w.json`, `PINS5W_SHAPE.md`, `pins5w.sha256` |
+| 4. **Kernel**: hand-written WebAssembly text, one fragment a capability on the unchanged fragments under it | the build prints the module's bytes, its imports (0) and its digest | `engine/kernel/src_s5w/9c_walk5.wat` (50 functions, 5,277 bytes of code), `src_s5w/00_memory.wat`, `build_s5w.sh`, `kernel_s5w.wasm` |
+| 5. **Gate**: one Node program that prints a line a test and a last line with the count | every test green, twice, with every line equal across the two runs but the cost's | `engine/kernel/gate5w.mjs`, `step_time5w.mjs` |
+| 6. **Planted faults**: one Node program; each fault is an edit of the kernel's text that matches exactly once, built into a module of its own and read by the whole gate | every fault is caught | `engine/kernel/plants5w.mjs`, 23 faults |
+| 7. **Ship**: in one batch the results file, the register's statement, `CAMPAIGNS.md` and the CI block; then a pull request to main on the research lead's word | the checks of `CLAUDE.md`, "Before a merge", are green | `engine/kernel/S5W_RESULTS.md`, `standard/registry/kernel.water_walk.json`, the S5w block of `engine/ci-gates.sh` |
+
+## 4. The rules
+
+Each with the incident behind it.
+
+1. The referee is written first and says what the bits are; the kernel equals it after every call, with no
+   tolerance. Because a tolerance passes a wrong order of operations and a bit does not: the kernels of S5r, S5m and
+   S5w equal their referees after 3,350, 7,277 and 4,690 calls.
+2. Earlier pins stay byte for byte, and each gate reads the older modules' digests. Because every tier shares its
+   text with the tiers under it: the fold's module is the S5 text unchanged and one fragment more.
+3. Every test has a planted fault, and a plant that nothing catches is a missing test. Because S5m's plants found two
+   faults under which the gate itself ended with no verdict, and the fold's found one fault, the bank's key compared
+   on 32 bits, that changed no reading until the kernel's text looked the key up where the contract's words put it.
+4. A plant is caught when any test is red. No list of gates is derived for it beforehand. Because S5a's first lists
+   were wrong for ten of 35 plants and the fold's for one of 23, and in both runs every fault was caught: a list
+   grades a forecast of the gate, and a red gate is the catch.
+5. The gate forms each invariant again in its own whole numbers. Because pins that equal a wrong referee are green:
+   the fold's counts close in 1,352 sums the gate adds itself, the cube reading `16·3^77` at every read.
+6. A tolerance is derived from the run's own terms, never tuned. Because a bar set by hand is set from the look:
+   S5m's bound on the frame's work is derived by the referee from the run's own terms, 6.497e-6 kJ/mol at the
+   smallest, against a largest reading of 7.276e-11.
+7. A cost is the median of five processes, each a process of its own, with nothing else of the session's running,
+   against the brief's budget. Because S5m's cost was first timed on a shared machine at 1.27 to 3.96 ms a step
+   against 5.12 to 7.26, and the reference alone read 5.20 to 5.31 ms on one day and 5.65 to 7.67 on the next.
+8. A first measurement keeps its bar, written in the brief before the run, with what is built if it is missed.
+   Because a number nobody has read is a question, and a bar written after the look grades the look
+   (`M-BAR-FROM-THE-READ`).
+9. What a build changes after a run is said in its results, in a section of its own. Because that sentence is what
+   an amendment was for, and it is the one thing a brief edited in place does not show a reader.
+10. A results file leads with the finding and its number and ends with what is not claimed. Because a constant is a
+    price in a regime.
+11. Ship in one batch, the tooling with it. Because a tier that is read and is not in the register, the CI and
+    `CAMPAIGNS.md` does not exist for the next session.
+
+The rules of `CLAUDE.md` hold unchanged: the kernel is hand-written WebAssembly and Rust is its referee; no Python
+campaign script is committed; no hedge words; the research lead decides.
+
+## 5. The tools
+
+From `engine/` unless a row says otherwise. The names are the fold's; a capability has its own.
+
+| tool | command | reads or writes |
+|---|---|---|
+| the referee's tests | `cargo test --release -p holon-kernel-ref --test kernel5w_ref` | the referee against the unfolded run, the earlier pins unmoved, a reading with teeth |
+| the pins | `cargo run --release -p holon-kernel-ref --example pin5w` | writes `kernel/pins5w.json`; with `-- --print` it writes nothing |
+| the digests | `cd kernel && sha256sum -c pins5w.sha256` | the pins and the module are the committed bytes |
+| the kernel's build | `cd kernel && bash build_s5w.sh` | writes `kernel_s5w.wasm`, or the path it is given; prints `size_bytes=`, `imports=`, `sha256=` |
+| the gate | `cd kernel && node gate5w.mjs` | `S5w kernel gates: 9/9`; with `--no-cost` the cost is not read and the last line says so |
+| the cost alone | `cd kernel && node step_time5w.mjs` | milliseconds a step of one process; the gate runs it five times beside the referee's |
+| the planted faults | `cd kernel && node plants5w.mjs` | builds each planted module, runs the gate on it, prints the tests it turns red; `--build-only` checks that every edit matches once |
+| the register | `python3 ../standard/tools/holonc.py --check --vectors` | every statement of `standard/registry/` against the files it quotes; `--write` makes `standard/HOLONS.md` and `standard/rows/claims.json` again |
+| the CI gates | `bash ci-gates.sh` | every gate; a capability's block rewrites its pins, checks the digests and runs its gate with `--no-cost` |
+| the platform's files | `../tools/regen_platform_files.sh OUT` | the pin tables on the reference platform |
+| the frozen stakes of the study tiers | `cd kernel/stakes && bash check.sh` | each frozen file is its commit's text; a build adds nothing here |
+
+**The register.** A capability is one statement, `standard/registry/<id>.json`, in the Holon Situation Language
+(`standard/HSL-DRAFT.md`): what it carries, the holon under it, its reads, each with a budget, and a certificate for
+each read. A certificate's evidence is a sentence quoted from the results file, with that file's digest, and the
+whole message of the CI gate. `holonc` refuses a statement whose quote is not in the file it names or whose gate is
+not in `engine/ci-gates.sh`, so a results file a statement quotes stays byte-identical or the statement is written
+again with it. A build's statement names no stake: a certificate's `stake` is optional, and `kernel.water` holds
+without one. The kernel's water is four such statements (`kernel.water`, `kernel.water_rule`, `kernel.water_ground`,
+`kernel.water_walk`) and the three stakes of its study tiers.
+
+## 6. What study built, and what a build does with it
+
+| instrument | what it did in the five tiers | in a build |
+|---|---|---|
+| the referee, the pins and the gate by bits | the kernel equal to the referee at every pinned value of every tier; in S5b the kernel traps in the frame the referee names | whole |
+| planted faults | 105 of 105 caught (36, 12, 12, 22, 23); a fault of a gate found (S5m); a reading with no test found (S5w) | kept; the lists are dropped (rule 4) |
+| the gate's own arithmetic | the fold's 1,352 sums; S5m's pairs, each returned with the energy it left with, by bits | kept |
+| the contract (`SPEC_S5.md` and its 29 amendments) | precise enough that a hand-written kernel was equal at its first run | part 4 of the brief |
+| the spine in Lean | the stacking condition `hi.step = lo.rate` (`lean/CIRISHolon/Tier.lean`, `stack`), exact counts across levels (`ScenePopulation.lean`, `pop_comp`), errors that add under a step that does not expand (`Budget.lean`, `horizonBudget_le_of_nonexpansive`), the step's count of divisions and square roots (`engine/kernel/S5_STEP_BOUND.lean`) | part 2 of the brief: a design is sized by a theorem before it is written |
+| the cost's protocol | S5m's framed step 1.15 to 1.32 ms against the reference's 5.20 to 5.31; the fold's 0.78 and 0.97 against 6.96 and 6.67 | kept, against the brief's budget in place of a staked sign |
+| the CI block and the digest file | one block a tier, each reading the committed module against pins the referee writes again | one block a capability |
+| the register | four holons and three stakes | one holon a capability, no stake |
+
+## 7. What is retired, and what covers what it protected
+
+| retired | what it protected | what covers that in a build |
+|---|---|---|
+| the stake, committed alone before any code | a result's meaning chosen after the look | the question is answered on the record before the build starts; a first measurement keeps its bar (rule 8) |
+| the freeze and its digest | a stake's text changed after the look | a brief is a design and claims nothing about nature; git holds what it said and when |
+| declared branches | a result read into a story | "done when": a test is green or it is red |
+| an amendment committed alone before a rerun, with what was seen | a criterion changed without a word | the results say what the build changed after a run (rule 9) |
+| a list of gates for each plant | a fault caught by accident | the fault is caught or it is not (rule 4) |
+
+What a build gives up, said once: a brief's test can be changed after a run and only git and rule 9 show it. The
+research lead reads the results; a second reader of each record is owed as before.
+
+## 8. Where a build hands back to study
+
+- A first measurement misses its bar and the miss is no fault of the build: that is a finding. It goes to the
+  research lead, and it is a campaign if it opens a question.
+- A capability needs a constant the record does not hold. The clock runs on a declared row of real water's values
+  until the model's own row is measured; that measurement is a brief of its own with a bar on every number.
+- Blind stakes stay blind. Nothing here reads one.
+- What is the research lead's alone is unchanged (`CLAUDE.md`): freezing a standard, outward posts, rulings,
+  publishing, a merge to main.
+
+## 9. What a study can take from it
+
+Four of these instruments do not depend on the mode. A study's instrument can use them as they stand.
+
+1. **A referee by bits.** Where the arithmetic is exact or its order is fixed, write the instrument's contract so that
+   a second author produces the same bits, and gate on equality after every call. Whether the instrument is right
+   stops being a matter for review.
+2. **Every gate with a plant, read by the whole gate.** A plant is built into a copy of the instrument and the whole
+   gate is run on it. A plant that nothing catches is a missing test, found before the staked run.
+3. **The gate's own arithmetic.** An invariant is formed again by the gate in whole numbers, apart from the pins.
+4. **The cost's protocol.** Five processes in turn, each alone, the medians read, on a machine with nothing else of
+   the session's running.
+
+## 10. The record so far
+
+**The fold** is the last tier built under a stake and the first whose record is written this way
+(`engine/kernel/S5W_RESULTS.md`). The window of 1,296 molecules stands anywhere on a cube 1,578.6 m across and
+`16·3^77` molecules: the far corner's bits are the origin's, an excursion and its return leave no bit, and the counts
+of 26 levels close in whole numbers. Nine gates are green on two runs; 23 of 23 planted faults are caught; a framed
+step reads 0.78 and 0.97 ms against the reference's 6.96 and 6.67 ms on the same molecules.
+
+**The queue**, a brief each:
+
+1. The coarse clock, with heat and phase on it (`engine/kernel/briefs/CLOCK.md`; written, nothing built). Its bar is
+   real time on a view 330 µm across at level 11.
+2. The totals and the draw: a composite carried without its members, and molecules drawn for it when the window
+   arrives (was campaign 149).
+3. The allocator's price for each composite (was campaign 151).
+4. The model's own heat and ice constants, each a first measurement.
+5. The page.

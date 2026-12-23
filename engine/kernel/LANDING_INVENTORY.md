@@ -31,6 +31,7 @@ The tiers place themselves with one rule. Each takes the pages above the last jo
 
 | tier | base | pages | where |
 |---|---|---|---|
+| S5a | `$CONST5 = 0x1E60000` | 486 to 488 | `kernel_s5.wasm`, its own module from `src_s5/` (the S0 to S4 kernel at `65e35171`, memory `489 489`); `SPEC_S5.md` §2 and Amendment 2 item 1 |
 | L2 | `$HEADL2 = 0x1F10000` | 497 to 498 | `kernel/l2-build` |
 | HAND-1 | `$HEADH1 = 0x1F30000` | 499 | main |
 | S1X lane M | `$HEADX = 0x1F30000` | 499 to 507 | `kernel/s1x-build` and every branch built on it |
@@ -42,6 +43,8 @@ The tiers place themselves with one rule. Each takes the pages above the last jo
 | B2X | page 1784 | 1784 | `kernel/b2x` |
 | WC | `$HEADWC = 0x1F30000` | 499 to 508 | `kernel/wc-build` and on |
 
+S5a's three pages are in a module of its own, which joins by digest: in `kernel.wasm` S1R's header is at
+`0x1E90000`, page 489, directly above them, and `kernel.wasm` holds nothing in `[0x1E60000, 0x1E90000)`.
 The S1X family stacks without overlap, and L2 sits below it. Page 499 is claimed three times: by HAND-1 on main,
 by S1X lane M and by WC. No branch has joined any two of the three. A textual merge of `00_memory.wat` would put two
 tiers on the same bytes (WAT_STYLE rule A2). Removing the overlap moves the base constants of a certified fragment.

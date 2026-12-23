@@ -1,0 +1,229 @@
+# Parts D, E, F and G of world-model.md
+
+@@ d1 D | D.1 replaced: one reader kit for this page and the water cube
+where: D.1 whole, from its heading to "Where the module lives"
+reason: The task asks whether the model's pages and the cube page share one reader kit, and how. They do: the frozen contract names both pages, and the cube's host already holds half of the kit. The first D.1 listed eighteen differences between two designs written apart; the frozen contract settled each of them, and this says how. The first D.1 called `docs/holon-draw/` a byte copy of the crate's `web/` for `draw.js`; the copy of `draw.js` is the crate's at `f206a4f`, and the crate's file has changed since.
+source: `engine/kernel/SPEC_READER.md:5`, section 6, section 10, G-RD0, G-RD8(e); `docs/water-cube/cube.mjs:28-82, 176-221, 204-206, 339-399` and `docs/water-cube/smoke.mjs:17-28, 115-127` (both untracked, read only); `sha256sum docs/holon-draw/kernel_reader_simd.wasm`; `engine/kernel/SPEC_S5.md:3-4`; `git show f206a4f:engine/crates/holon-draw/web/draw.js | cmp - docs/holon-draw/draw.js` (the same bytes), `cmp` of `kernel.js` and `text.js` (the same bytes), `git log --no-merges f206a4f..HEAD -- engine/crates/holon-draw/web/draw.js` (eight commits)
+form: range 1060-1100
+---new
+### D.1 One reader kit for this page and the water cube
+
+**Yes: the two pages share one reader kit,** `docs/holon-draw/reader.mjs` (C.3), over one served kernel, `docs/holon-draw/kernel_reader_simd.wasm`, under one pin. The frozen contract names both as the pages that draw from the tier: "Two pages draw from marks this tier writes: the water cube (`docs/water-cube/`) and the reader page (`docs/reader/`)" (`engine/kernel/SPEC_READER.md:5`). The water cube's host, `docs/water-cube/cube.mjs`, already holds half of the kit.
+
+**Why one, and why now.** The cube's host was written to the contract. It holds the pin, the adapter table, the boot with its three refusals, the header's offsets, the count-only fit of a budget and the box's twelve lines (`cube.mjs:28-82, 176-221, 339-399`). Two copies of that half hold two pins, and the two differ today: `cube.mjs` pins `7d533471be16e6a563337011d69937889fe387995317643620cd26c57e3325d9`, which G-RD0 names as the draft's bytes before the review's N2, and the served file is the prototype's, `f0658d0d011637152c122e763d02efa593190ece98805bf3c3187a4846db076a`. Read from the code, and run by neither this delta nor this design: at the served file the cube's boot refuses with 'digest' (`cube.mjs:204-206`), and its gate's W-01 is RED (`docs/water-cube/smoke.mjs:115-127`). One kit holds one pin, moved in one step when the tier ships.
+
+**How.** The cube's owner moves the shared half into `docs/holon-draw/reader.mjs` (C.3, "What moved, and what stays"). This page adds six names to its ABI (`rd_view_ptr`, `rd_shift`, `rd_sync`, `rd_read`, `rs_marks_begin`, `fd_set_twist`), and the stack, the branches, the seeds, the host reads and `allocate`. `cube.mjs` imports `KERNEL`, `KERNEL_URL`, `ABI`, `HEADER`, `RECORD`, `MAX_MARKS`, `BOX_LINES`, `BOX_RGBA`, `BOX_WIDTH`, `CELL_M`, `FRAME_S`, `SIMD_PROBE`, `sha256hex`, `Refusal`, `missingExport`, `tiersFor`, `boot` and `tierPicture`, and keeps the rest. The cube's file is another workflow's; this design changes no byte of it.
+
+| shared, in the kit | this page's own | the water cube's own |
+|---|---|---|
+| the pin and `KERNEL_URL`; `ABI` with its parameter counts; `HEADER`; the record's 52 bytes and the buffer's 2,048 records; `boot` and its refusals 'digest', 'simd' and 'export'; `tiersFor`; the cell and the frame; the box's twelve lines; `tierPicture`, the picture of one tier by the kernel's `rd_marks`; the camera | the stack (`rd_sync`, `rd_hop`, `rd_defect`, `rd_shift`); the branches (`rd_read`, the mirror's byte rule, the let-go); the seeds; the host reads; `allocate`, the picture of several tiers through `rs_put52`; the stations, `parseState` and `formatState` | its scenes (`stripes`, `packet`, `site`), the push (`rd_kick`), the swing (`rd_mode`), its proof runs and HUD reads, `CALC`, and its water rows: the bond, `0.957` Å, and the sound, `1,497` m/s, both labelled context |
+
+**What stays apart.** The cube's `rd_kick` and `rd_mode`, its water rows and its owed lines are its own; this page has no water, no atom and no viscosity on it, and the frozen contract states no water ("No export names an atom or a molecule", section 10). This page's wider readers, the reader's two branches and the begin place are its own; the cube runs the walk with no read and calls no `rd_sync`. Neither links the other as part of its content. A foot link is the lead's choice.
+
+**What the frozen contract settled of the first version's eighteen rows.** The mark writer (rows 1 to 7, 10 and 13) is `rd_marks(cap, j, what, scale)`: one tier, heaviest first, in the manner of the cube's design, the radius `sqrt(w) * scale`, the tag a site's index plus one, the coarse flag on every mark past 512, the colour by the heaviest copy, and a dropped share drawn in its own colour (section 6). The mixed-tier allocator, its phase hue, its grey mix and its record of twelve numbers are the host's `allocate` (C.3) until an amendment brings `rd_scene`. The buffer (rows 8 and 9): there is no `rd_marks_cap` and no `rd_tiers`; the cap is 2,048 (rule 1) and the count of tiers is header word 4. The box (row 11): the cube's width and colour, written by the host through `rs_put52` (rule 9; G-RD8(e)). Batches (row 12): the kit's `batches` splits on the coarse bit and serves this page; the cube keeps `k.tile`. The served kernel, the host module and the checks (rows 14 to 16): one copy under `docs/holon-draw/`, one kit, and four checks that read one text, `docs/holon-draw/checks/reader_checks.mjs`: the pin and the ABI (`W-01`, `W-02`; G-W0), fifteen hops are one beat (`W-06`; G-W2), a read moves nothing (`W-09`; G-W7), the records are well formed (`W-04`; G-W8). The viewport (row 17): zoom allowed (C.4). A missing export (row 18): the boot refuses with 'export', which is R7 on this page and RED in both gates.
+
+**Where the module lives.** One copy under `docs/holon-draw/`, because the pages are served from `docs/` and a page cannot import from `engine/`. `docs/holon-draw/` holds copies of three files of `engine/crates/holon-draw/web/`. `kernel.js` and `text.js` are the crate's, byte for byte. `draw.js` is the crate's as it stood at `f206a4f`, vendored by `da5bfc35` ("byte copies @ f206a4f"), and the crate's file has changed since in eight commits, the latest `f308fb0c` (`git log --no-merges f206a4f..HEAD -- engine/crates/holon-draw/web/draw.js`); the copy has not. No gate checks the copies (`engine/ci-gates.sh` names neither directory). The pages draw with the copy in `docs/holon-draw/`. The kit belongs to the pages and not to the drawing crate, so it has no twin under the crate. The tier's own gates compare the kernel with its reference, `engine/kernel/reader_ref.mjs`, and do not read the kit (`SPEC_READER.md:5`, section 8). The water of S5a is the scaffold kernel's, a fragment `src/99_water5.wat` by its contract (`engine/kernel/SPEC_S5.md:3-4`), and not the reader tier's; neither page loads it.
+@@end
+
+@@ d2row D | D.2: the rungs of matter, listed and not drawn
+where: D.2, the row of the ladder's rungs above and beside the walk
+reason: B.1a lists the register's rows of matter beside the rail; none is drawn.
+source: B.1a of this delta
+form: old 1109
+---new
+| rungs above and beside the walk: atoms, water, the drop, the sea, Earth and Moon, the solar system, the galaxy, the cosmic web; catalogue, measured, wager and illustration rungs | none of them is drawn: only what One walk states. The register's rows of matter, the six tiers and the hydrogen-bond sector, are listed beside the rail in a folded panel, each with its standing and its link below (B.1a) |
+@@end
+
+@@ e3 E | E.3: the allocator is the kit's
+where: E, requirement 3
+reason: The mixed-tier allocator is the host's on the frozen contract.
+source: A.4 (K6) and C.3 of this delta; `engine/kernel/SPEC_READER.md` section 10, the table of cuts
+form: sub 1124
+<<<
+`rd_marks` (A.2, K6): blocks split down
+===
+the kit's `allocate` (A.2; A.4, K6; C.3): blocks split down
+>>>
+@@end
+
+@@ e6 E | E.6: the whole norm, from tier 0
+where: E, requirement 6
+reason: `fd_norm2` reads the family's own field, not the reader's tier 0.
+source: `engine/kernel/SPEC_READER.md` section 2, 4.5, 5.2; `docs/water-cube/cube.mjs:332`
+form: sub 1127
+<<<
+The norm on the page is always `whole = fd_norm2()`, the same at every tier,
+===
+The norm on the page is always `whole`, `res0` of `rd_mode(0, 0, 0, 0, 0)` or `res2` of `rd_defect(j)`, the same at every tier,
+>>>
+@@end
+
+@@ e8 E | E.8: the coarse law on one instance
+where: E, requirement 8
+reason: The kernel keeps every tier's clock (3.4), gated on bits (G-RD10).
+source: `engine/kernel/SPEC_READER.md` 3.4, G-RD10
+form: sub 1129
+<<<
+one step for `3^t` steps below (`stack.tick`).
+===
+one hop of its own beat for every `3^t` fine hops, every tier on one instance (`rd_hop`, `SPEC_READER.md` 3.4; G-RD10).
+>>>
+@@end
+
+@@ e9 E | E.9: the window by the begin place, and the two senses of tier
+where: E, requirement 9
+reason: The frozen contract's law depends on where the readers began. The required sentence of A.1a closes the requirement, with the free walk's law stated for the free walk and the limit for any massless walk (check F5, F6).
+source: `engine/kernel/SPEC_READER.md` G-RD5, section 10; `conformance/unify/reader_explore/tier-reader/REPORT.md:7, 12, 16`; `conformance/omega/RIPPLES1_STAKE.md:275-276`; `TIERS.md:57`; check F5, F6
+form: sub 1130
+<<<
+window, the tier's frame ends for long waves, third order, with its regime.
+===
+window, the tier's frame ends for long waves: third order when the readers began at a face and second order when they began inside a frame (G-RD5), with its regime.
+>>>
+<<<
+until then `walk.tier` is a `rung` with a closure certificate.
+===
+until then `walk.tier` is a `rung` with a closure certificate: **a closed view whose law is the paper's walk again; a `rung` in the register until its price is measured (O8)**. On the free walk "the coarse reader's walk is the same walk at three times the cell, and nothing else" (`conformance/unify/reader_explore/tier-reader/REPORT.md:12`), where "Free" means "the encounter is the identity" (`:7`); every tier pays the same closure price in the limit, "for any massless walk" (`conformance/omega/RIPPLES1_STAKE.md:275-276`); with the kernel's encounter on, "The fd_* encounter does not scale with the tier as it stands" (`REPORT.md:16`). "What is shared across tiers is the procedure, not the law" (`TIERS.md:57`) is said of the register's tiers, listed in B.1a.
+>>>
+@@end
+
+@@ e14 E | E.14: the begin place in the head line, and the situation language's position
+where: E, requirement 14
+reason: The reader's phase has two places; the place is the situation language's position.
+source: `engine/kernel/SPEC_READER.md` 4.4; `standard/HSL-DRAFT.md:430-433`
+form: sub 1135
+<<<
+"Step {n}, place {p}, beat {beats}, {keep}, {order}, {cadence}".
+===
+"Step {n}, place {p}, beat {beats}, begun at place {p0}, {keep}, {order}, {cadence}". The place is the situation language's `position { cycle, at }` on the beat of 15 places (B.2).
+>>>
+@@end
+
+@@ e17 E | E.17: the acuity half, in ACUITY-B's regime
+where: E, requirement 17, at its end
+reason: The acuity half's numbers belong to ACUITY-B's scene, hydrogen atoms at `T_full` 6,086 K, not water; acuity on water is the follow-up ACUITY-B names. The window and the re-seat rest on `TIERS.md` and the mesh's rule. This takes check fault F13 ("T_full 6,086 K, hydrogen atoms, not water").
+source: `conformance/water_observatory/ACUITY_B_RESULTS.md:13-15, 22, 24, 25, 29-32, 41, 45, 52, 93-94`; `engine/SCAFFOLD.md:231`; `TIERS.md:45-49`; `engine/MESH_DESIGN.md:61-64`
+form: sub 1138
+<<<
+the view, the price and the refusals cite `OBJECT.md:34-45`, `:112`, `:261`, `:303`.
+===
+the view, the price and the refusals cite `OBJECT.md:34-45`, `:112`, `:261`, `:303`. The acuity half's one measured run is ACUITY-B's, and its numbers belong to its regime: "the staked 64-atom periodic hydrogen lattice (10 bohr spacing, seeded thermal velocities, 2,048 steps in 32 grain frames)" (`conformance/water_observatory/ACUITY_B_RESULTS.md:13-15`), where "carrying the unobserved region coarse cost the observed thing 0.018 bohr and 4% of a well depth while skipping three quarters of the pair evaluations" (`:29-31`): the observed atoms' rms deviation from the full dynamics is `0.0176` bohr (`:22`), `76.4%` of the pairs are skipped (`:24`), and the scene has 56 transitions (`:25`). "The observer's frame selects FINE ALLOCATION, not thinghood" (`:31-32`). That scene runs at `T_full = 6,086` K at 10 bohr (`:41`): hydrogen atoms, not water. At 6 and 3 bohr the lattice "releases into a hot, dense gas" (`:45`), and "The temperatures are a property of these scenes" (`:52`). S4 of the kernel holds these numbers to the bit (`engine/SCAFFOLD.md:231`). Acuity on water is the follow-up ACUITY-B names, "the certified-water reading (12 atoms, the census protocol, needs the O-O curve generated)" (`:93-94`): run owed O11. A tier's window is "the range of budgets over which its carried set does not change" (`TIERS.md:45-46`). A re-seat is a re-root, and "a certificate earned on one side of a re-root states nothing on the other" (`engine/MESH_DESIGN.md:62-63`); "a multi-tier mesh is uncertified by construction" (`:64`). That is the ground of R3. Its Lean witness, `GrainFloor.lean`, is not in this worktree's `lean/CIRISHolon/`.
+>>>
+@@end
+
+@@ f1 F | F.1: where the read and the mirror live on the frozen contract
+where: F.1, the paragraph before the table
+reason: The read is an export of the frozen contract; the mirror stays the host's.
+source: `engine/kernel/SPEC_READER.md` 5.4, section 10, the table of cuts
+form: sub 1146
+<<<
+the kernel tier is to do it itself.
+===
+on the frozen contract the read is the kernel's `rd_read` (5.4) and the mirror stays the host's byte rule (section 10, the table of cuts).
+>>>
+@@end
+
+@@ f2 F | F.2: what is not run, on the frozen contract
+where: F.2, the bullets on K1 to K7 and on the allocator and the view
+reason: The frozen contract answers every ask; what is not run is this page's own code and checks.
+source: A.4 of this delta; `engine/kernel/SPEC_READER.md:3`, section 8, G-RD5
+form: old 1170-1171
+---new
+- On the frozen contract every ask is answered (A.4): K1, K5 and K7 by exports, K3 and K4 by `rd_shift`, K2 and the mixed-tier allocator by the host. This page's checks of them (C.9) are not run: the kit, the page and the page's gate are not written. The contract's own gates ran on its prototype (section 8, every number marked "prototype").
+- The kit's `allocate` is not written. The view it reads is gated by G-RD6 on the prototype. The first version's view numbers came from a script's reduce over kernel fields; its gap at begin place 0, `30.956 r^3` on `(0.36, 0.48, 0.8)` and `31.293 r^3` on `(1, 1, 1)/sqrt 3` at `r = 0.0125`, are G-RD5's pins `30.9561` and `31.2935` to the digits printed.
+@@end
+
+@@ o4 F | O4: the block's origin on the page
+where: F.3, O4
+reason: The frozen contract gates an origin as a translation; the page keeps origin 0, and the explorer ran origin 0 only.
+source: `engine/kernel/SPEC_READER.md` 4.3, G-RD6(d); `conformance/unify/reader_explore/tier-reader/REPORT.md:119, 230`
+form: old 1181
+---new
+- **O4. The block's origin on the page.** The frozen contract gates an origin as a translation (`rd_set_origin`, G-RD6(d)); the tier-reader explorer ran origin 0 only ("no other block origin was run", `conformance/unify/reader_explore/tier-reader/REPORT.md:119`). Every view on this page keeps its blocks at origin `(0, 0, 0)`. Owed: the page's reads at the 27 origins of a block, the third of the reader's "three numbers" (`REPORT.md:230`).
+@@end
+
+@@ o5 F | O5: side 54 is in the contract; the gap law over three maps is owed
+where: F.3, O5
+reason: Side 54 with four tiers is built and gated by the frozen contract; what is owed is the law over three maps.
+source: `engine/kernel/SPEC_READER.md` 3.3, G-RD11, section 2
+form: old 1182
+---new
+- **O5. A window of four tiers.** Side 54 with four tiers (54, 18, 6, 2) is in the frozen contract (`rd_init` 3.3; G-RD11 builds it; one instance of 549 pages holds it). Owed: the gap law over three maps, read through the kit, and with it a posted price for a view three tiers above a base. Widens by one tier the window R3 names.
+@@end
+
+@@ o6 F | O6: the step of three on the page
+where: F.3, O6
+reason: G-RD4 gates the driven frame on the prototype; the page's run is owed.
+source: `engine/kernel/SPEC_READER.md` G-RD4
+form: old 1183
+---new
+- **O6. The step of three on the page.** G-RD4 gates the driven frame on the prototype (largest `4.417e-16`, 0.0073 of its bar). Owed: station VI part two's run through the kit, with G-W6 part two.
+@@end
+
+@@ o8 F | O8: the price's instrument and its staked read
+where: F.3, O8
+reason: The instrument is in the frozen contract; the register asks a price for a named consumer, with its standard error and nulls.
+source: `engine/kernel/SPEC_READER.md` 4.5; `standard/HOLON-DECL.md:173`
+form: sub 1185
+<<<
+so that `walk.tier` can stand as a `tier` in the register.
+===
+so that `walk.tier` can stand as a `tier` in the register. The instrument is `rd_defect` (4.5), the price per unit of kept norm. Owed: the staked read, with a consumer named in `carried_by`, its budget, and the price with its standard error and its nulls (`standard/HOLON-DECL.md:173`).
+>>>
+@@end
+
+@@ o9 F | O9 on `rd_shift`; O10 the begin place; O11 acuity on water
+where: F.3, O9, and two runs owed after it
+reason: Unit moves are `rd_shift`; the begin place and acuity on water are runs the revision names.
+source: `engine/kernel/SPEC_READER.md` 3.5, section 8's rounding count, G-RD5; `conformance/water_observatory/ACUITY_B_RESULTS.md:93-95`
+form: old 1186
+---new
+- **O9. Unit moves on the page.** `rd_shift(0, a, 1, 0)` through `stack.unitMoves`, then G-W4 with its bar from section 8's rounding count (`6 u`).
+- **O10. The begin place on the page.** G-RD5 gates the law at all fifteen begin places on the prototype. Owed: the page's run through the kit (`#begin`, G-W6 part one), and the order in `r` at the begin places G-RD5's note does not list (3, 4, 6, 8, 9, and 11 to 14).
+- **O11. Acuity on water.** ACUITY-B's regime is hydrogen atoms (E.17). Its named follow-up, "the certified-water reading (12 atoms, the census protocol, needs the O-O curve generated)" (`conformance/water_observatory/ACUITY_B_RESULTS.md:93-94`), is the run that gives the acuity half on water. It is not this page's run: the page draws no water.
+@@end
+
+@@ f4i2 F | F.4: the tier ships, then the pin moves
+where: F.4, task 2
+reason: The frozen contract states the ship rule; the stages by missing export are withdrawn.
+source: `engine/kernel/SPEC_READER.md:3, 5`, G-RD0 to G-RD13
+form: old 1193
+---new
+2. The kernel tier ships: its fragments, `engine/kernel/reader_ref.mjs`, the build and the pins go into the repository; gates G-RD0 to G-RD13 pass on the built module; the Rust referee `engine/crates/holon-kernel-ref/src/reader.rs` matches it bit for bit (`SPEC_READER.md:5`, G-RD12). Then the kit's pin moves to the built bytes in one step.
+@@end
+
+@@ f4i3 F | F.4: the kit, and both pages' shared checks
+where: F.4, task 3
+reason: The kit is extracted from the cube's host by its owner; both gates run the shared checks.
+source: D.1 of this delta; `docs/water-cube/smoke.mjs:17-28`
+form: old 1194
+---new
+3. The kit: the owner of `cube.mjs` moves the shared half into `docs/holon-draw/reader.mjs` (C.3, D.1); this page adds its six names and its members; write `docs/holon-draw/checks/reader_checks.mjs`; run G-W0, G-W2, G-W7, G-W8 and G-W17, and the cube's W-01, W-02, W-04, W-06 and W-09, on the one kit.
+@@end
+
+@@ g1 G | G: five members change
+where: G, the line before the list
+reason: Item 1 names three declarations, and item 5 is added.
+source: base lines 1429, 1534, 1613, 1692
+form: old 1208
+---new
+Five members change when the build writes them into `standard/registry/`:
+@@end
+
+@@ g2 G | G: the engine of all three things
+where: G, item 1
+reason: `walk.field`, `walk.view` and `walk.tier` each carry the stand-in engine (base lines 1429, 1534, 1613).
+source: base lines 1429, 1534, 1613
+form: old 1210
+---new
+1. `step.engine` of `walk.field`, `walk.view` and `walk.tier`: the stand-in `engine/kernel/kernel_relational_simd.wasm` becomes `engine/kernel/kernel_reader_simd.wasm` in all three.
+@@end
+
+@@ g3 G | G: the certificate's regime names the begin place
+where: G, after item 4
+reason: The law `walk.tier`'s certificate states is third order only when the readers begin at a face.
+source: `engine/kernel/SPEC_READER.md` 4.4, G-RD5; base line 1692
+form: after 1213
+---new
+5. The `regime` of `walk.tier`'s closure certificate (base line 1692) gains the place where the readers begin: "The readers begin at place 0 (`rd_sync` at tier 0's hop 0)." The law it certifies is third order only when the readers begin at a face (A.2, G-RD5).
+@@end

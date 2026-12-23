@@ -40,7 +40,7 @@ export async function boxes({targets,workers=1,limit=20,depth,rank,axis=0,beats=
   const plans=targets.map(({L,N})=>{
     if(!Number.isInteger(L)||L<2||L%2||L>65534||!Number.isInteger(N)||N<1||N>192)
       throw new RangeError('invalid box');
-    const side=Math.min(L,12*beats), p=(side/L)**3/8, ids=[];
+    const side=Math.min(L,12*beats+2), p=(side/L)**3/8, ids=[];
     for(let i=1;i<=Math.min(limit,N);i++) {
       const key=`${side}/${i}`;
       if(!index.has(key)) {

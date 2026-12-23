@@ -1,0 +1,14 @@
+step = unframed 1.641 ms, framed 1.334 ms; Rust 0.5895 ms; estimate 0.5000 ms
+kernel over Rust = 2.784 unframed, 2.263 framed
+kernel over estimate = 3.282 unframed, 2.667 framed
+a check of 8 steps = 13.13 ms unframed, 10.67 ms framed; a 60 Hz frame 16.67 ms
+kernel a wall second at 8 steps a second = 13.13 ms unframed, 10.67 ms framed
+kernel a wall second at 64 steps a second = 105.0 ms unframed, 85.36 ms framed
+kernel a wall second at 240 steps a second = 393.9 ms unframed, 320.1 ms framed
+water view, worst drawn frame (one check; the canvas shows one row at a time, cube-on-s5.md:326) = 10.67 to 13.13 ms
+both rows in one frame (one check and one hop), side 18; side 54 four tiers = 10.88 to 13.34 ms; 18.00 to 20.46 ms
+6x emulation: a check = 64.02 ms framed, 78.77 ms unframed; over a 60 Hz frame 3.841 to 4.726 times
+6x emulation: kernel a wall second at 64 steps a second = 512.1 to 630.2 ms
+one simulated second of S5a's 144 molecules = 6.564e+11 s = 20801 years unframed; 5.335e+11 s = 16905 years framed
+one simulated second of 1 km^3, slabs tiled, on the kernel step = 1.523e+47 s unframed
+quench5 and framed5 wall (gate5_run1.log:25) = 25,550 ms and 388 ms

@@ -203,7 +203,12 @@ reg_ids=$(grep -oE '\*\*(M-[A-Z0-9-]+)\*\*' ../conformance/gravity/MISFITS.md | 
 #     and conformance/omega/DE_NU1_STAKE_B.md (2026-12-19). It names no misfit.
 #   M-SCREEN: a reader's shorthand for the registered M-SCREEN-SCOPE-UNSTATED ("the M-SCREEN row") in
 #     conformance/water_observatory/WATER_WALK1_MEND1_READ.md (2026-12-21, PR 524). It names no misfit of its own.
-MISFIT_LABEL_ALLOW=" M-ABOVE M-BELOW M-BETWEEN M-CELL38 M-ONE M-F1 M-F5 M-F6 M-MISALIGNED M-1 M-SCREEN "
+#   M-RECORD-BYTE-REUSED: a name the reader tier's design offers for a fault it fixed, "if the lead wants it
+#     registered" (conformance/unify/reader_tier/design/tier-and-stake.md, open question 10 and D.6, whose first
+#     words are "No new misfit is proposed"; the water cube's handoff, ask 11, and its workflow record cite the
+#     offer). Until the research lead rules it names no misfit. Take it off this list when it is registered in
+#     MISFITS.md or the offer is withdrawn (2026-12-23).
+MISFIT_LABEL_ALLOW=" M-ABOVE M-BELOW M-BETWEEN M-CELL38 M-ONE M-F1 M-F5 M-F6 M-MISALIGNED M-1 M-SCREEN M-RECORD-BYTE-REUSED "
 for id in $(grep -rhoE '\bM-[A-Z0-9-]+\b' ../conformance/ ../Audit/ 2>/dev/null | sort -u); do
   case "$MISFIT_LABEL_ALLOW" in *" $id "*) continue;; esac
   echo "$reg_ids" | grep -qx "$id" || { reg_fail=1; echo "  ghost misfit citation: $id"; }
@@ -510,6 +515,61 @@ cargo test -q --release -p holon-kernel-ref 2>/dev/null >/dev/null \
        || (cd kernel && sha256sum -c --quiet pins3.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins2.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins3n.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins4.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins1r.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pins3p.sha256 >/dev/null 2>&1 && sha256sum -c --quiet pinsl1.sha256 >/dev/null 2>&1 && grep '  pinsdraw.json$' pinsdraw.sha256 | sha256sum -c --quiet >/dev/null 2>&1 && node gatel1.mjs --no-speed >/dev/null 2>&1 && node gate.mjs >/dev/null 2>&1 && node gate3.mjs >/dev/null 2>&1 && node gate2.mjs >/dev/null 2>&1 && node gate3n.mjs >/dev/null 2>&1 && node gate4.mjs >/dev/null 2>&1 && node gate1r.mjs >/dev/null 2>&1 && node gate3p.mjs --json 2>/dev/null | tail -1 | grep -q '"Q1":true.*"Q2":true.*"Q3":true.*"Q4":true.*"Q6":true.*"Q7":true'); } \
   && ok "the kernel: the committed kernel.wasm meets the referee's pins (S0 9 gates, S1 9 gates, S2 8 gates, S3 7 gates, S4 8 gates, S1R 6 gates, S1P 6 gates with its coarse law owed, L1 bits and regime; its speed gate is a quiet-machine run; the draw buffer's pins are the referee's, and its 17 gates are its own kernel's until the tier is joined)" \
   || no "the kernel: the committed kernel.wasm meets the referee's pins (cd engine/kernel; node gate.mjs; node gate3.mjs; node gate2.mjs; node gate3n.mjs; node gate4.mjs; node gate1r.mjs; node gate3p.mjs; node gatel1.mjs --no-speed)"
+
+# S5a, S5b and S5r (2026-12-22): rigid water, the fluid element and the molecule-type column on their OWN module,
+# engine/kernel/kernel_s5.wasm (SPEC_S5 Amendment 2 item 1: pages 486 to 488 of a 489-page memory, apart from
+# kernel.wasm). The referee's M0 is in the holon-kernel-ref tests above. Here pin5 and pin5b write pins5.json,
+# pins5b.json, pins5b_h.json and the two generated tables again; pins5.sha256 holds the pins, the tables and the
+# committed binary. gate5b.mjs reads S5b's M8, M12, M13, M9, M5 and M5b on the committed bytes, and for M13 runs
+# gate5.mjs, unchanged, which reads S5a's M1 to M4, M6, M7, M9 and M11 on the same bytes. M9 validates the regime
+# with wasm-tools (fixed-width v128 on, relaxed SIMD off: Amendment 11), so the gates run where node and wasm-tools
+# both are; without them the hashes still tie the binary to the records' runs.
+# S5r (2026-12-22, SCAFFOLD 15.6): the rule between coarse elements on the same module. The referee's R0 is in the
+# holon-kernel-ref tests above. pin5r writes pins5r.json again, and pins5.sha256 holds it. gate5r.mjs reads R1, R3,
+# R4, R5 and R9 on the committed bytes and, for R2, runs gate5b.mjs unchanged, which runs gate5.mjs unchanged.
+cargo run -q --release -p holon-kernel-ref --example pin5 2>/dev/null >/dev/null \
+  && cargo run -q --release -p holon-kernel-ref --example pin5b 2>/dev/null >/dev/null \
+  && cargo run -q --release -p holon-kernel-ref --example pin5b -- --horizon 2>/dev/null >/dev/null \
+  && cargo run -q --release -p holon-kernel-ref --example pin5r 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate5r.mjs --no-cost 2>/dev/null | grep -c -e '^  |   | S5a kernel gates: 8/8$' -e '^  | S5b kernel gates: 6/6$' -e '^S5r kernel gates: 6/6$' | grep -q '^3$'); } \
+  && ok "the kernel, S5a, S5b and S5r: the committed kernel_s5.wasm meets the referee's pins (S5a 8 gates, S5b 6 gates, S5r 6 gates; S5_RESULTS.md, S5B_RESULTS.md, S5R_RESULTS.md)" \
+  || no "the kernel, S5a, S5b and S5r: the committed kernel_s5.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5; the same for pin5b, pin5b -- --horizon and pin5r; cd kernel; sha256sum -c pins5.sha256; node gate5r.mjs --no-cost)"
+
+# S5m (2026-12-22, SCAFFOLD 15.7; SPEC_S5 Amendments 21 to 25): the element of elements on the ground, on the slab
+# tiled 3 x 3. Read at branch (h) (kernel/S5M_RESULTS.md; standard/registry/kernel.stake_s5m.json). The referee's L0
+# is in the holon-kernel-ref tests above. pin5m writes pins5m.json again; pins5m.sha256 holds it and the mesh module,
+# kernel_s5m.wasm, which kernel/build_s5m.sh builds from kernel_s5.wasm's own S5 text on a memory of 503 pages
+# (kernel/src_s5m/00_memory.wat). gate5m.mjs reads L1, L3 to L7 and L9 on the two committed modules. L2 is the gate
+# above, on the same kernel_s5.wasm, and is left out here (--no-l2); L10, the cost, is a quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example pin5m 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5m.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate5m.mjs --no-l2 --no-cost 2>/dev/null | grep -q '^S5m kernel gates: 7/7 (L2 not read) (L10 not read)$'); } \
+  && ok "the kernel, S5m: the committed kernel_s5.wasm and kernel_s5m.wasm meet the referee's pins (pins5m.sha256; S5m 7 gates, L2 the gate above, L10 a quiet-machine run)" \
+  || no "the kernel, S5m: the committed kernel_s5.wasm and kernel_s5m.wasm meet the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5m; cd kernel; sha256sum -c pins5m.sha256; node gate5m.mjs --no-l2 --no-cost)"
+
+# S5w (2026-12-23, SCAFFOLD 15.8; SPEC_S5 Amendments 26 to 29): the window on the folded cube. Read at branch (h)
+# (kernel/S5W_RESULTS.md; standard/registry/kernel.stake_s5w.json). The referee's W0 is in the holon-kernel-ref tests
+# above. pin5w writes pins5w.json again; pins5w.sha256 holds it and the walk module, kernel_s5w.wasm, which
+# kernel/build_s5w.sh builds from the S5 text and kernel/src_s5w/ on a memory of 558 pages. gate5w.mjs reads W1 to W7
+# and W9 on the committed modules; W10, the cost, is a quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example pin5w 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5w.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate5w.mjs --no-cost 2>/dev/null | grep -q '^S5w kernel gates: 8/8 (W10 not read)$'); } \
+  && ok "the kernel, S5w: the committed kernel_s5w.wasm meets the referee's pins (pins5w.sha256; S5w 8 gates, W10 a quiet-machine run)" \
+  || no "the kernel, S5w: the committed kernel_s5w.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5w; cd kernel; sha256sum -c pins5w.sha256; node gate5w.mjs --no-cost)"
+
+# The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
+# by digest; standard/registry/kernel.stake_s5r.json, kernel.stake_s5m.json and kernel.stake_s5w.json name these). A kernel stake is the
+# last section of SCAFFOLD.md at its freeze commit, and an amendment the last section of kernel/SPEC_S5.md at its
+# own. kernel/stakes/check.sh compares each frozen file with that commit's text, so the gate needs the commits: a
+# shallow clone without them reads red until `git fetch --unshallow`.
+(cd kernel/stakes && bash check.sh >/dev/null 2>&1) \
+  && ok "the kernel's stakes: each frozen file of kernel/stakes is its freeze commit's text byte for byte (kernel/stakes/check.sh)" \
+  || no "the kernel's stakes: each frozen file of kernel/stakes is its freeze commit's text byte for byte (cd engine/kernel/stakes; bash check.sh; a shallow clone needs git fetch --unshallow)"
 
 # holon-scene: the generated world as engine types (issue #3). Exact apportionment, seeded
 # random access, the population and edge section laws on random trees and graphs, the verdict

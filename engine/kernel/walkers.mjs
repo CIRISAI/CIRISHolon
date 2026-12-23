@@ -150,7 +150,7 @@ export async function walkers({N,L,workers=1,theta=Math.PI/24,q=-1/3,evenSector=
   if(!Number.isInteger(workers)||workers<1||workers>4) throw new RangeError('workers must be 1..4');
   if(!Number.isFinite(q)||!Number.isFinite(theta)) throw new RangeError('nonfinite contact');
   const binary=readFileSync(new URL('./kernel_walkers_simd.wasm',import.meta.url));
-  if(createHash('sha256').update(binary).digest('hex')!=='474fa987e25e1bdf9dc4681726a558501db76f5f5ab8bd3e8732deedd6841583') throw new Error('walker kernel digest mismatch');
+  if(createHash('sha256').update(binary).digest('hex')!=='40908bcdb86fd179636f23b6d7d721f62f225104c64c478dae768202aecb63a8') throw new Error('walker kernel digest mismatch');
   const module=new WebAssembly.Module(binary);
   const memory=new WebAssembly.Memory({initial:pages,maximum:pages,shared:true});
   const w=new WebAssembly.Instance(module,{env:{memory}}).exports;
@@ -183,7 +183,7 @@ export async function walkers({N,L,workers=1,theta=Math.PI/24,q=-1/3,evenSector=
         const lo=evenSector?(weight===2?1:parity[a]):weight;
         const hi=evenSector?(weight===2?1:1-parity[a]):weight;
         parity[a]^=weight%2;
-        const hit=w.rs_hit(1,step);
+        const hit=w.rs_hit(1,step+1);
         if(inv&&hit) collide();
         for(let t=0;t<N;t++) {
           const j=inv?N-1-t:t;

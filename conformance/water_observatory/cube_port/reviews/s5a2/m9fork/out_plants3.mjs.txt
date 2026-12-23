@@ -1,0 +1,12 @@
+CAUGHT order_12312: red J1,J4,J5,Y2 (named J1; allowed J1,J4,J5,Y2)
+CAUGHT sigma2_sign: red J1,J4,J5,Y2 (named J1; allowed J1,J4,J5,Y2)
+CAUGHT s3_one_float: red J1,J4,J5,Y2 (named Y2; allowed Y2,J1,J4,J5)
+CAUGHT half_dropped: red J1,J2,J4,J5,Y2 (named J2; allowed J2,J1,J4,J5,Y2)
+CAUGHT v_one_bit: red J3,J4 (named J3; allowed J3,J4,J5)
+CAUGHT coarse_no_4: red J3,J4,J5 (named J4; allowed J4,J3,J5)
+CAUGHT bank_not_restored: red J5 (named J5; allowed J5)
+CAUGHT coarsen_unposted: red J5 (named J5; allowed J5)
+CAUGHT holon_first: red J1,J5,J6 (named J6; allowed J6,J1,J5,J4)
+CAUGHT exact_unwidened: red Y1 (named Y1; allowed Y1)
+CAUGHT exact_sigma2_sign: red Y1,Y2 (named Y2; allowed Y2,Y1)
+S1 plants: 11/11

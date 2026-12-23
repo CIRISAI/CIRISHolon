@@ -1,0 +1,6 @@
+shifted (0, pi/288, 0), +1   spin 0 old 2.220e-16 amended 3.331e-16
+shifted (0, pi/288, 0), +1   spin 1 old 3.331e-16 amended 4.441e-16
+zero (pi/2, pi/2, 0), +1     spin 0 old 3.331e-16 amended 1.259e-2
+zero (pi/2, pi/2, 0), +1     spin 1 old 3.331e-16 amended 1.259e-2
+edge (pi/2, 0, 0), -1        spin 0 old 3.331e-16 amended 1.259e-2
+edge (pi/2, 0, 0), -1        spin 1 old 4.441e-16 amended 1.259e-2

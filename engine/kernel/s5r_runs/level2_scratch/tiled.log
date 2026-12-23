@@ -1,0 +1,101 @@
+# S4: the slab tiled 3 x 3 (1,296 molecules, side 55.892949 A), one frame
+unframed: energy change -79.518177 kJ/mol over 512 frames; temperature over frames 17 to 512 296.72 K
+floor (two unframed runs 1e-10 A apart) over position 1's molecules: ratio 16/32/64/128/256/512: 0.0000 0.0000 0.0000 0.2436 0.5548 0.8100; first at 1.0: None
+## position 1, frame at rest, object at rest, no guard
+  halt None; 18 molecules wholly inside at the start; ratio 16/32/64/128/256/512: 0.5644 0.8117 0.9769 0.9657 0.9822 1.0016; first at 1.0: Some(314)
+  |m_work| 3.347e-10 against B 3.446e-4; over-bar records 0; In 27171 Out 27171 returned 27171
+  true energy change -67.286828; fine T 312.04 K; T of the molecules wholly inside 285.43 K; transitions 1229; skipped 0.8877
+  frames 4 to 512: fine mean 71.4 (most 629); fine with no site inside: in an element 5.7, alone 47.2; farthest fine oxygen beyond the box 23.288 A
+  coarse molecules with a force on them: mean 775.2 (most 997), the farthest 23.289 A beyond the box; ever fine after frame 3: 629
+  smallest O-O of a fine molecule 2.445 A; p_x, p_y with the object's share, largest change 7.381e-8; rows a frame at most 6; 41.4 s
+## position 1, frame at rest, object at rest, guard e/2
+  halt None; 18 molecules wholly inside at the start; ratio 16/32/64/128/256/512: 0.5900 0.7626 0.9574 0.8702 0.8645 0.9332; first at 1.0: None
+  |m_work| 1.455e-10 against B 4.119e-4; over-bar records 0; In 28209 Out 28209 returned 28209
+  true energy change -16.953112; fine T 279.29 K; T of the molecules wholly inside 289.31 K; transitions 1242; skipped 0.9245
+  frames 4 to 512: fine mean 62.1 (most 97); fine with no site inside: in an element 0.1, alone 38.3; farthest fine oxygen beyond the box 3.922 A
+  coarse molecules with a force on them: mean 190.0 (most 204), the farthest 10.622 A beyond the box; ever fine after frame 3: 97
+  smallest O-O of a fine molecule 2.427 A; p_x, p_y with the object's share, largest change 5.784e-8; rows a frame at most 6; 38.8 s
+## position 1, frame at rest, object at rest, guard e
+  halt None; 18 molecules wholly inside at the start; ratio 16/32/64/128/256/512: 0.5481 0.8629 0.9523 1.0778 1.0208 1.0311; first at 1.0: Some(88)
+  |m_work| 6.548e-11 against B 3.802e-4; over-bar records 0; In 27195 Out 27195 returned 27195
+  true energy change -23.169274; fine T 276.16 K; T of the molecules wholly inside 262.20 K; transitions 1221; skipped 0.8872
+  frames 4 to 512: fine mean 82.5 (most 180); fine with no site inside: in an element 3.3, alone 60.4; farthest fine oxygen beyond the box 7.060 A
+  coarse molecules with a force on them: mean 332.6 (most 341), the farthest 13.818 A beyond the box; ever fine after frame 3: 180
+  smallest O-O of a fine molecule 2.413 A; p_x, p_y with the object's share, largest change 9.899e-8; rows a frame at most 10; 39.6 s
+## position 1, frame at rest, object at rest, guard 2e
+  halt None; 18 molecules wholly inside at the start; ratio 16/32/64/128/256/512: 0.5638 0.8104 0.9900 0.9515 0.9726 1.0364; first at 1.0: Some(302)
+  |m_work| 7.276e-11 against B 3.334e-4; over-bar records 0; In 25844 Out 25844 returned 25844
+  true energy change -52.343225; fine T 296.46 K; T of the molecules wholly inside 305.92 K; transitions 1191; skipped 0.8396
+  frames 4 to 512: fine mean 112.1 (most 336); fine with no site inside: in an element 1.7, alone 92.7; farthest fine oxygen beyond the box 13.267 A
+  coarse molecules with a force on them: mean 692.6 (most 711), the farthest 19.912 A beyond the box; ever fine after frame 3: 336
+  smallest O-O of a fine molecule 2.431 A; p_x, p_y with the object's share, largest change 1.046e-7; rows a frame at most 6; 41.1 s
+## position 2, frame at rest, object at rest, no guard
+  halt None; 20 molecules wholly inside at the start; ratio 16/32/64/128/256/512: 0.4714 0.8575 0.9314 0.9946 0.9387 0.9990; first at 1.0: Some(70)
+  |m_work| 1.164e-10 against B 3.390e-4; over-bar records 0; In 26782 Out 26782 returned 26782
+  true energy change -67.958551; fine T 307.16 K; T of the molecules wholly inside 282.15 K; transitions 1221; skipped 0.8765
+  frames 4 to 512: fine mean 81.1 (most 623); fine with no site inside: in an element 9.6, alone 46.2; farthest fine oxygen beyond the box 23.280 A
+  coarse molecules with a force on them: mean 775.9 (most 997), the farthest 23.272 A beyond the box; ever fine after frame 3: 623
+  smallest O-O of a fine molecule 2.463 A; p_x, p_y with the object's share, largest change 4.925e-8; rows a frame at most 2; 40.8 s
+## position 2, frame at rest, object at rest, guard e/2
+  halt None; 20 molecules wholly inside at the start; ratio 16/32/64/128/256/512: 0.5019 0.8398 1.0578 0.9852 0.9710 1.0049; first at 1.0: Some(41)
+  |m_work| 5.093e-11 against B 4.121e-4; over-bar records 0; In 28320 Out 28320 returned 28320
+  true energy change -26.379737; fine T 264.62 K; T of the molecules wholly inside 253.01 K; transitions 1242; skipped 0.9316
+  frames 4 to 512: fine mean 58.7 (most 105); fine with no site inside: in an element 4.7, alone 29.8; farthest fine oxygen beyond the box 3.995 A
+  coarse molecules with a force on them: mean 163.7 (most 192), the farthest 10.559 A beyond the box; ever fine after frame 3: 105
+  smallest O-O of a fine molecule 2.427 A; p_x, p_y with the object's share, largest change 5.404e-8; rows a frame at most 8; 38.2 s
+## position 2, frame at rest, object at rest, guard e
+  halt None; 20 molecules wholly inside at the start; ratio 16/32/64/128/256/512: 0.4426 0.8103 0.8818 0.9176 1.0012 1.0469; first at 1.0: Some(255)
+  |m_work| 2.910e-11 against B 3.864e-4; over-bar records 0; In 27343 Out 27343 returned 27343
+  true energy change -25.425204; fine T 296.62 K; T of the molecules wholly inside 287.39 K; transitions 1217; skipped 0.8955
+  frames 4 to 512: fine mean 85.9 (most 166); fine with no site inside: in an element 8.6, alone 55.6; farthest fine oxygen beyond the box 7.005 A
+  coarse molecules with a force on them: mean 274.9 (most 294), the farthest 13.843 A beyond the box; ever fine after frame 3: 166
+  smallest O-O of a fine molecule 2.444 A; p_x, p_y with the object's share, largest change 6.213e-8; rows a frame at most 6; 39.2 s
+## position 2, frame at rest, object at rest, guard 2e
+  halt None; 20 molecules wholly inside at the start; ratio 16/32/64/128/256/512: 0.4653 0.8202 1.0485 1.0354 0.9842 1.0217; first at 1.0: Some(59)
+  |m_work| 8.004e-11 against B 3.303e-4; over-bar records 0; In 25532 Out 25532 returned 25532
+  true energy change -50.904103; fine T 284.28 K; T of the molecules wholly inside 287.71 K; transitions 1184; skipped 0.8303
+  frames 4 to 512: fine mean 124.0 (most 337); fine with no site inside: in an element 8.0, alone 90.9; farthest fine oxygen beyond the box 13.106 A
+  coarse molecules with a force on them: mean 493.7 (most 563), the farthest 19.335 A beyond the box; ever fine after frame 3: 337
+  smallest O-O of a fine molecule 2.433 A; p_x, p_y with the object's share, largest change 7.555e-8; rows a frame at most 6; 41.1 s
+## position 1, frame at rest, rule 2 with no far mass, guard e
+  halt None; 18 molecules wholly inside at the start; ratio 16/32/64/128/256/512: 0.5202 0.7276 0.7755 0.8073 0.6751 1.0577; first at 1.0: Some(480)
+  |m_work| 4.729e-10 against B 3.801e-4; over-bar records 0; In 34372 Out 34372 returned 34372
+  true energy change -16.218611; fine T 295.61 K; T of the molecules wholly inside 281.96 K; transitions 1838; skipped 0.8793
+  frames 4 to 512: fine mean 90.9 (most 180); fine with no site inside: in an element 2.6, alone 67.4; farthest fine oxygen beyond the box 7.097 A
+  coarse molecules with a force on them: mean 316.8 (most 341), the farthest 21.688 A beyond the box; ever fine after frame 3: 188
+  smallest O-O of a fine molecule 2.450 A; p_x, p_y with the object's share, largest change 1.873e-7; rows a frame at most 14; 40.6 s
+## position 1, frame at rest, rule 1, no guard
+  halt None; 18 molecules wholly inside at the start; ratio 16/32/64/128/256/512: 0.4690 0.7411 0.9613 0.9687 0.8404 1.0523; first at 1.0: Some(496)
+  |m_work| 8.185e-11 against B 8.131e-5; over-bar records 0; In 3662 Out 3662 returned 3662
+  true energy change -72.407152; fine T 296.10 K; T of the molecules wholly inside 301.50 K; transitions 1865; skipped 0.0940
+  frames 4 to 512: fine mean 98.8 (most 629); fine with no site inside: in an element 5.6, alone 73.2; farthest fine oxygen beyond the box 23.289 A
+  coarse molecules with a force on them: mean 1197.2 (most 1207), the farthest 23.289 A beyond the box; ever fine after frame 3: 640
+  smallest O-O of a fine molecule 2.418 A; p_x, p_y with the object's share, largest change 5.964e-8; rows a frame at most 16; 50.3 s
+## position 1, walk 0.5 slab sides in 512 frames, object at rest, guard e/2
+  halt None; 18 molecules wholly inside at the start; ratio 16/32/64/128/256/512: 0.5970 0.7524 0.7600 0.8641 0.9422 0.9441; first at 1.0: Some(301)
+  |m_work| 7.276e-12 against B 4.151e-4; over-bar records 0; In 29591 Out 29591 returned 29591
+  true energy change -11.629020; fine T 292.77 K; T of the molecules wholly inside 291.38 K; transitions 1322; skipped 0.9303
+  frames 4 to 512: fine mean 58.1 (most 97); fine with no site inside: in an element 1.0, alone 32.2; farthest fine oxygen beyond the box 4.187 A
+  coarse molecules with a force on them: mean 171.0 (most 196), the farthest 10.622 A beyond the box; ever fine after frame 3: 119
+  smallest O-O of a fine molecule 2.438 A; p_x, p_y with the object's share, largest change 5.077e-8; rows a frame at most 6; 38.3 s
+## position 1, walk 0.5 slab sides in 512 frames, object at rest, guard e
+  halt None; 18 molecules wholly inside at the start; ratio 16/32/64/128/256/512: 0.5582 0.8240 1.0172 1.0299 0.9516 0.9843; first at 1.0: Some(59)
+  |m_work| 1.382e-10 against B 3.911e-4; over-bar records 0; In 35947 Out 35947 returned 35947
+  true energy change -11.470568; fine T 301.76 K; T of the molecules wholly inside 308.53 K; transitions 1803; skipped 0.9000
+  frames 4 to 512: fine mean 77.5 (most 179); fine with no site inside: in an element 8.1, alone 45.2; farthest fine oxygen beyond the box 7.064 A
+  coarse molecules with a force on them: mean 274.6 (most 324), the farthest 13.818 A beyond the box; ever fine after frame 3: 200
+  smallest O-O of a fine molecule 2.447 A; p_x, p_y with the object's share, largest change 6.653e-8; rows a frame at most 10; 39.0 s
+## position 1, walk 1 slab sides in 512 frames, object at rest, guard e/2
+  halt None; 18 molecules wholly inside at the start; ratio 16/32/64/128/256/512: 0.6008 0.7630 0.8901 0.9773 1.0098 1.0266; first at 1.0: Some(137)
+  |m_work| 1.673e-10 against B 4.184e-4; over-bar records 0; In 30924 Out 30924 returned 30924
+  true energy change +0.126387; fine T 300.83 K; T of the molecules wholly inside 299.15 K; transitions 1391; skipped 0.9332
+  frames 4 to 512: fine mean 54.1 (most 97); fine with no site inside: in an element 1.5, alone 25.0; farthest fine oxygen beyond the box 3.982 A
+  coarse molecules with a force on them: mean 159.6 (most 200), the farthest 11.154 A beyond the box; ever fine after frame 3: 147
+  smallest O-O of a fine molecule 2.431 A; p_x, p_y with the object's share, largest change 4.613e-8; rows a frame at most 6; 38.5 s
+## position 1, walk 1 slab sides in 512 frames, object at rest, guard e
+  halt None; 18 molecules wholly inside at the start; ratio 16/32/64/128/256/512: 0.5492 0.8356 0.9956 1.0271 1.0431 1.0394; first at 1.0: Some(57)
+  |m_work| 0.000e0 against B 3.954e-4; over-bar records 0; In 33742 Out 33742 returned 33742
+  true energy change -8.557063; fine T 294.12 K; T of the molecules wholly inside 288.87 K; transitions 1609; skipped 0.9126
+  frames 4 to 512: fine mean 67.2 (most 182); fine with no site inside: in an element 5.4, alone 36.1; farthest fine oxygen beyond the box 7.125 A
+  coarse molecules with a force on them: mean 245.2 (most 310), the farthest 13.818 A beyond the box; ever fine after frame 3: 227
+  smallest O-O of a fine molecule 2.445 A; p_x, p_y with the object's share, largest change 1.070e-7; rows a frame at most 8; 39.0 s

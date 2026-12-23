@@ -1,0 +1,15 @@
+L=12 (side 6, V=216) schedule B sector q32 q=-0.3333333333333333 theta=1.00*pi/24, mean over beats 20..60: uniform pair 4.6296e-3 triple 2.1433e-5
+  triple  on 2.7116e-3 off 3.2947e-3 | on*V^2 126.511 off*V^2 153.718 | max on 3.6989e-2 max off 4.2754e-2
+  pair 0-2 on 1.6729e-2 off 1.8502e-2 | on*V 3.613 off*V 3.997; pair 0-1 on 1.6729e-2 off 1.8502e-2 | on*V 3.613 off*V 3.997
+L=12 (side 6, V=216) schedule B sector q12a q=-0.3333333333333333 theta=1.00*pi/24, mean over beats 20..60: uniform pair 4.6296e-3 triple 2.1433e-5
+  triple  on 2.7282e-3 off 3.1461e-3 | on*V^2 127.289 off*V^2 146.785 | max on 3.8052e-2 max off 4.2552e-2
+  pair 0-2 on 1.6100e-2 off 1.7603e-2 | on*V 3.478 off*V 3.802; pair 0-1 on 1.4004e-2 off 1.4907e-2 | on*V 3.025 off*V 3.220
+L=12 (side 6, V=216) schedule B sector q12s q=-0.3333333333333333 theta=1.00*pi/24, mean over beats 20..60: uniform pair 4.6296e-3 triple 2.1433e-5
+  triple  on 2.7282e-3 off 3.1461e-3 | on*V^2 127.289 off*V^2 146.785 | max on 3.8052e-2 max off 4.2552e-2
+  pair 0-2 on 1.4703e-2 off 1.5806e-2 | on*V 3.176 off*V 3.414; pair 0-1 on 1.6799e-2 off 1.8502e-2 | on*V 3.629 off*V 3.997
+L=16 (side 8, V=512) schedule B sector q32 q=-0.3333333333333333 theta=1.00*pi/24, mean over beats 12..30: uniform pair 1.9531e-3 triple 3.8147e-6
+  triple  on 1.9611e-2 off 2.0558e-2 | on*V^2 5140.964 off*V^2 5389.245 | max on 3.4385e-1 max off 3.5910e-1
+  pair 0-2 on 4.5657e-2 off 4.7627e-2 | on*V 23.376 off*V 24.385; pair 0-1 on 4.5657e-2 off 4.7627e-2 | on*V 23.376 off*V 24.385
+L=16 (side 8, V=512) schedule B sector q12a q=-0.3333333333333333 theta=1.00*pi/24, mean over beats 12..30: uniform pair 1.9531e-3 triple 3.8147e-6
+  triple  on 1.9959e-2 off 2.0494e-2 | on*V^2 5232.042 off*V^2 5372.498 | max on 3.5001e-1 max off 3.5901e-1
+  pair 0-2 on 4.6056e-2 off 4.7349e-2 | on*V 23.581 off*V 24.243; pair 0-1 on 4.5666e-2 off 4.6515e-2 | on*V 23.381 off*V 23.816

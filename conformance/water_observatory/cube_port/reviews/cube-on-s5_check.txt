@@ -1,0 +1,166 @@
+VERDICT: STANDS-WITH-FIXES
+
+Read: /tmp/claude-0/s/139123152730/scratchpad/design/cube-on-s5.md (1,173 lines, written 17:12), against the worktree at HEAD d7727bf5 (17:50). "D:n" is a line of the design. Paths use the design's abbreviations (D:17-18): WO/ = conformance/water_observatory/, RX/ = conformance/unify/reader_explore/, REG/ = standard/registry/. SPEC_S5, SPEC_READER and DRAW_ABI are under engine/kernel/, and SCAFFOLD = engine/SCAFFOLD.md. SPEC_S5.md and SCAFFOLD.md are unchanged since 04:36, so their line numbers are stable.
+
+There are seventeen items. Items 1 to 4 concern what the page says about water, and they are fixed before the page is built. Items 5 to 16 are numbers or tier statements with a wrong regime, status or source. Item 17 collects the small ones. The rest of the design stands: the S5a adapter, the marks, the chart reader, the smoke gates W-15 to W-25, and the removal of the old page.
+
+1. The owed list claims water's viscosity on the kernel.
+   Design (D:214): "Water's viscosity on this kernel. A stake of its own reads it on S5a's TIP3P water (section 7, row 3)."
+   Record: S5A-SHEAR-1 reads "TIP3P's shear rent on the kernel's S5a slab ... TIP3P is a declared, fitted model; the slab is not water and not the observatory's derived model" (WO/S5A_SHEAR1_STAKE.md:1). "Neither line reads water's viscosity, and neither reads η(k → 0)" (:54).
+   Fix: "TIP3P's shear rent on this kernel. S5A-SHEAR-1 reads it from S5a's own motion with the bath off, at two wave numbers. TIP3P is a model the kernel declares; the film is not water."
+
+2. Row 3 and question 10 are out of date: the stake now exists.
+   Design (D:680): "Under its own stake: the viscosity stake drafted by task #8, which gives it its ID. It takes one of two forms (F4): (i) an amendment to S5a that adds a drive ... or (ii) VIEW-SEARCH-1's equilibrium form ... at k = 2π / 18.631 Å = 0.3372 Å⁻¹ along x or y (slab5(0) is the contract's NVE script, 2,500 steps ...)". The page entry reads "a run owed, with its stake's ID once committed". D:1150, question 10: "a drive amendment or the equilibrium form; its ID for row 3."
+   Record: commit d7727bf5, "S5A-SHEAR-1 stake, draft 1 (not frozen, not reviewed)".
+   - The form: "VIEW-SEARCH-1's equilibrium form ... on S5a's walk with the bath off at k = 2π / 18.631 Å along x and along y, taken as an integral of the correlation instead of an exponential matched to it. No amendment of S5a is owed." (WO/S5A_SHEAR1_STAKE.md:56).
+   - The quantity: ν̃ = C(k,0) / (k² ∫C), on "the 800 bath-off segments of one walk of S5a from SCENE1, k1 = 2 pi / 18.630983 A = 0.337244 A^-1; TIP3P with S5a's 6 A shifted-force cut, 144 molecules, 300 K" (:19). SLOPE adds 2k1 = 0.674488 Å⁻¹ (:23).
+   - The walk W is 2,319,600 steps (:28), not slab5(0).
+   - η̃ = ρ̄ν̃ is printed at the density it reads and at 10³ kg/m³ (:89).
+   - "Campaign: none ... The number is the research lead's to give" (:7). Status "DRAFT 1, not frozen, not reviewed" (:17).
+   Fix: name S5A-SHEAR-1 in row 3, with its regime from :19, :23, :28, :56 and :89. On the page: "a run owed, S5A-SHEAR-1 (draft; campaign number the lead's)". Drop the drive form from row 3. Close question 10: the equilibrium form, no amendment.
+
+3. The record's viscosity and closure are put on "a model of water", on a page that runs a different model of water.
+   Design:
+   - The continuum card (D:228): "Water as a smooth flow is the last row of the ladder. Its motion is fenced on the record: measured once, and not run." D:230: "The one viscosity read is 4.4 × 10⁻⁴ Pa s, at one wave number, on a model of water."
+   - The lower page (D:209): "On the record's model of water, a fluid element's view closes: its error is 0.180, give or take 0.058, under a 200 m/s push."
+   Record:
+   - REG/tiers.continuum.json:5: "Its viscosity was read once from a driven shear; the cube's own dynamics are fenced, not measured." TIERS.md:76: "MEASURED once (RESPONSE1_RESULTS.md, R3); the cube's dynamics FENCED". What was measured once is the viscosity, and what is fenced is the motion. R3 was a run.
+   - Both reads are on "the same derived model of water (not water)" (REG/tiers.fluid_element.json:147), "a minimal-basis liquid at imposed density" (WO/RESPONSE1_PREREG.md:78). The only model this page names is TIP3P (D:129, D:203). WO/S5A_SHEAR1_STAKE.md:1 keeps the two models apart.
+   - The closure 0.180 is read on the face chart, h = 0.25 Å (WO/RESPONSE1_RESULTS.md:13). The cell chart is "branch (b): OPEN under drive" (:12), and S5a's element carries the cell chart (D:437, SCAFFOLD:575).
+   - The site's drawn ladder has 24 rungs (REG/ladder.*.json), and its top rung is ladder.horizon. The continuum is the last of TIERS.md's six rows (TIERS.md:71-76, 94).
+   Fix:
+   - D:228: "Water as a smooth flow is the top row of the record's tower. Its viscosity was read once, from a driven shear. The cube's own motion is fenced, not measured."
+   - D:230 and D:209 name the model: "on the engine's derived model of water (not water, and not this page's TIP3P)".
+   - D:209 names the chart: "a fluid element's view on its faces closes".
+
+4. The lede gives water no status, and it says the rows hold each other up.
+   Design: D:105: "Water sits higher up. Here a kernel runs 144 water molecules. ..." D:107: "The rows between are named below, with what holds each one up." #howfar (D:169): "Water is rung 5: the kernel writes 5 in its ledger's tier column for every water row."
+   Record:
+   - Water's law is TIP3P, "a fitted model, Jorgensen et al. 1983, and not the engine's derived law" (SCAFFOLD:504).
+   - "Nothing here is derived from the fold below it" (REG/tiers.nucleus.json:40). The fold, the nucleus and chemistry are joined by context; only the molecule and the fluid element are functions of the row below (F1).
+   - F2: "the kernel's count is a count of staked rungs, not a derivation ... no record derives water from it".
+   - The design's own legend says it (D:129). The stake says it plainly: "That water is not worked out from the walk. It is TIP3P, a model of water that Jorgensen and co-workers fitted to measured water in 1983, and every mark S5a draws says so." (WO/S5A_SHEAR1_STAKE.md:5)
+   Fix:
+   - Add to D:105: "Its law is TIP3P, a model fitted to water in 1983. The kernel declares it; it is not worked out from the walk."
+   - At D:107, change "with what holds each one up" to "with what each one takes from the row below".
+   - Add to D:169: "a count of rungs, not a derivation".
+   Two more fixes in the same lede (D:103):
+   - "It looks once every three frames" becomes "Its frame is three of the walk's frames". The record: "a frame of tier j is 3^j frames" (papers/one_walk/one_walk.tex:881), and in fifteen fine hops the coarse tier takes its first five (SPEC_READER:348). The coarse reader does not look once.
+   - "The finest reader sees every site": the lede never says what a site is (SPEC_READER:148: "A site is half a cell"). Write "every half cell".
+
+5. The S4 row shows the placeholder Morse curve's numbers under "the derived force law".
+   Design (D:655): the status is "derived on declared nuclei; measured; run. 'exact FCI cores; the derived force law' (TIERS.md:73)". The numbers are "ACUITY-B on S4: 3,153,920 of 4,128,768 pairs skipped (76.4 %), 0.0176 bohr off the full dynamics, 56 transitions, on 64 hydrogen atoms at 10 bohr, T_full 6,086 K, not water".
+   Record:
+   - engine/kernel/S4_RESULTS.md:7: "The kernel reprints the record: 974,848 pairs fine, 3,153,920 skipped, 56 transitions, ... rms 0.0176 bohr".
+   - S4_RESULTS.md:9: "Slot 0 is the record's placeholder Morse curve and every mark it draws carries the DECLARED bit. Slot 1 is the derived curve (STO-3G FCI from holon-chem): the same scene, the same pair counts and 56 transitions, drift 2.636e-10, work.acuity +2.011088e-6 Ha."
+   - SCAFFOLD:231: "slot 0 the placeholder Morse curve, DECLARED; slot 1 (STO-3G FCI) derived".
+   - SCAFFOLD:395 gives the curve's provenance line: "PLACEHOLDER ... NOT an ab initio curve".
+   Fix: "ACUITY-B on S4. On the placeholder Morse curve (slot 0, DECLARED), 0.0176 bohr off the full dynamics. On the derived curve (slot 1), the same pair counts (76.4 % skipped) and 56 transitions, drift 2.636e-10." Keep F13's regime. Do not write "fitted" on the page: W-14 allows it only in a sentence about TIP3P.
+
+6. "The walk's 5 and 3 are forced."
+   Design: D:160: "The walk's 5 and 3 are forced." D:634: "5, forced (SPEC_READER:140-148; StraightLine.frame_length, SPEC_READER:11)". D:635: "3, forced (StraightLine.beat_length)".
+   Record:
+   - frame_length is "(frame r).length = 5 := by decide", and beat_length is "beat.length = 15 := by decide" (lean/CIRISHolon/StraightLine.lean:432, 430). Both check definitions (:156-162; beat := frame 0 ++ frame 1 ++ frame 2). beat_length counts fifteen steps, not three frames.
+   - What is proved about the five is that it is the least: five_is_least, "Five sub-steps on axes a b c b a with sizes that are not zero are not the same map of waves as any list of fewer than five sub-steps" (:2481-2484; Step12Least, :2582-2600).
+   - CLAUDE.md:114: "Ours is the coarsest cut, five steps to a frame". Campaign 113 asks "what picks ours?".
+   - No record line calls the five forced (grep).
+   Fix:
+   - D:160: "The walk's 5 and 3 are its own: five steps is the least a frame can have (proved), and three frames make a beat."
+   - D:634: "5, the least (StraightLine.five_is_least)". D:635: "3 (StraightLine.beat, :162; frame_turn, :435)".
+   - Retitle §5.3 "The walk's against declared".
+   - If the lead rules "forced", cite five_is_least, not frame_length.
+
+7. The G-RD5 range gives the end values, and it counts the frame boundaries as inside the frame.
+   Design: D:586: "d / r² from 3.7683 to 5.8464 for one that begins at hops 1 to 14". D:587: "at the frame boundaries 5 and 10, d / r² is 0.3873 and 0.3858". The same at D:1018.
+   Record (SPEC_READER:348): d/r² at p = 1 to 14 is 3.7683, 5.8666, 5.6707, 4.3053, 0.3873, 5.3620, 4.3558, 3.7106, 4.7467, 0.3858, 5.6817, 4.7814, 5.3219, 5.8464, on (0.36, 0.48, 0.8) at r = 0.0125.
+   Fix: "d / r² from 3.7106 (hop 8) to 5.8666 (hop 2) for one that begins inside a frame (hops 1 to 4, 6 to 9 and 11 to 14)". Make the same change at D:1018.
+
+8. The phase note reads the price as growth over time.
+   Design (D:138): "Start reading at the start of a frame, and the reader's error grows slowly. Start inside a frame, and it grows faster."
+   Record (SPEC_READER:401): a reader that begins at a frame boundary "pays at third order in the wave number, and one that begins inside a frame pays at second order". The order is in the wave number, over one beat. Nothing in it grows with time.
+   Fix: "Start reading when a frame starts, and the reader misses a long wave by very little. Start inside a frame, and it misses by much more."
+
+9. "Once walkers meet" names the wrong regime.
+   Design: D:299: "Once walkers meet, the map is open: the encounter leaves 0.2207 at the same angle, and 1.203e-2 with the angle tripled at mix 0.25". The lede (D:103): "With nothing meeting".
+   Record:
+   - The 0.2207 and 1.203e-2 are "the price d of the view over one fine beat, per unit of kept norm, side 18 to 6, theta = pi/24, q = -1/3, schedule 0 or 1, on a uniform state", with the kernel's pulse (SPEC_READER:409).
+   - "The field is one walker's amplitude" (:412). "Free" means "the encounter is the identity" (RX/tier-reader/REPORT.md:7).
+   - In none of these reads do two walkers meet.
+   Fix:
+   - D:299: "With the kernel's encounter pulse on, the map is open. On a uniform state, side 18 to 6, it leaves 0.2207 with the coarse pulse at the same angle, and 1.203e-2 with the angle tripled at mix 0.25 (SPEC_READER:409)."
+   - D:103: "With nothing added to the walk, the wider reader sees the same walk, three times bigger."
+
+10. "In the register's words" credits the register with words it does not hold.
+   Design (D:302): "In the register's words this reader is a closed view whose law is the paper's walk again. It stays a rung until its price is measured as a staked read (F5)."
+   Record:
+   - No REG/ entry holds the reader tier (grep).
+   - A rung is "a scale shown or used with no closure claim" (standard/HOLON-DECL.md:175).
+   - The closure is the explorer's: "measured 4.4e-17 to 7.9e-17", and "the coarse reader's walk is the same walk at three times the cell" (RX/tier-reader/REPORT.md:11-12).
+   - F5's wording: "a closed view whose law is the paper's walk again; a rung in the register until its price is measured (O8)".
+   Fix: "This reader is a closed view whose law is the paper's walk again (RX/tier-reader/REPORT.md:11-12). In the register it is a rung until its price is measured as a staked read (F5)."
+
+11. The fluid element's price is shown as if it held for all three seeds.
+   Design (D:657): "price 0.039 ± 0.0073 at 293 K, three seeds, lag 1 ps".
+   Record:
+   - "The price: the rigid operator at 293 K in equilibrium, three seeds, lag 1 ps, ordered admission (Amendment 1)" (REG/tiers.fluid_element.json:147).
+   - "The price certified is the SMALLEST of the three seeds' (+0.0622 / +0.0390 / +0.1039), with that seed's standard error and nulls. Less two standard errors it is 0.0244, above the 0.02 budget." (:209)
+   Fix: "price 0.039 ± 0.0073, the smallest of three seeds' (0.0622, 0.0390, 0.1039), at 293 K in equilibrium, lag 1 ps, ordered admission; budget 0.02".
+
+12. The atom row's 2.10 mHa loses its regime.
+   Design (D:655): "2.10 mHa RMS against its own minimal-basis Hamiltonian, 65 geometries (TIERS.md:73)".
+   Record (TIERS.md:73): "2.10 mHa RMS against the exact answer of its own minimal-basis Hamiltonian, in sample on the sixty-five geometries it was built from, which is not an accuracy claim".
+   Fix: quote the line whole.
+
+13. The 200 m/s control is shown without its regime.
+   Design (D:677, row 2): "control at 200 m/s 5.8 × 10⁻⁴". The regime column gives only "a 50 m/s transverse drive".
+   Record: "R4′ FIRES on the 200 m/s transverse control | hold; the control is nonlinear by two independent signs" (WO/RESPONSE1_RESULTS.md:18). Also ":42 R4′ FIRES ... the second nonlinearity at 200 m/s".
+   Fix: "the control at 200 m/s, outside the linear regime (R4′ fires): 5.8 × 10⁻⁴", or drop the control from the page.
+
+14. The owed long-wave viscosity loses its regime and its model.
+   Design (D:215-216): "The long-wave viscosity. It needs a box of 8,000 to 67,000 molecules; campaign 27, on the observatory's carrier".
+   Record: "The hydrodynamic side needs 8,000 to 67,000 waters at water's relaxation time, and more for this model." (WO/SEAM_NS0_REVIEW.md:83-85). Campaign 27 reads "whether eta(k -> 0) closes it ... each as its own stake on the observatory's carrier" (CAMPAIGNS.md:1678-1681). Row 4 (D:681) quotes it correctly.
+   Fix: "The derived model's long-wave viscosity, η(k → 0). It needs 8,000 to 67,000 molecules at water's relaxation time, and more for this model; campaign 27, on the observatory's carrier."
+
+15. "Water from the walk itself" quotes a brief and adds a caveat.
+   Design (D:218-224): it quotes "The chain walk to atom is owed at the electron's mass and term, the low-energy coupling and the bound state" (RX/triple-cell/REPORT.md:101), then "The bound state has no campaign (section 12.3, question 11)."
+   Record:
+   - The quoted clause ends "(BRIEF, facts of record)" (RX/triple-cell/REPORT.md:101). Its source is the explorer's brief, not a record line.
+   - CLAUDE.md:129: "No caveat stacks and no disclosures of what was not read on a page. ... state what is owed as a run, once, in its own place."
+   Fix:
+   - Rest the item on record lines: campaign 131 (CAMPAIGNS.md:567), campaign 44 (:975; CLAUDE.md:126), campaign 28 (:1682-1685) and GF2 (TIERS.md:296).
+   - Drop the quote, or label it as the explorer's.
+   - Keep "The bound state has no campaign" off the page. It stays with the lead as question 11.
+
+16. "One cell a frame, 2.997925 × 10⁸ m/s (computed)" is a unit identity.
+   Design (D:652): "one cell a frame, 2.997925 × 10⁸ m/s (FRAME_SUMMARY.txt:27-28, computed)".
+   Record: conformance/omega/FRAME_SUMMARY.txt:25: "the cell is 4 sqrt(ln 2) / 3 Planck lengths ..., a frame the same number of Planck times". Lines :27-28 give cell_own = 1.794161e-35 m and frame_own = 5.984677e-44 s. By that definition their ratio is the Planck length over the Planck time, which is c.
+   Fix: drop the m/s figure from the numbers column, or give it its regime: "the frame is set to the cell's length over c (FRAME_SUMMARY.txt:25)". The row's result is one cell a frame (StraightLine step 1).
+
+17. Smaller items.
+   a. D:830, the control "Show what a fluid element carries". S5a's element carries the cell chart (D:437; SCAFFOLD:575). The page's chart is its own reader of the record's face chart (D:430-435). Label it "Show the flow through the faces".
+   b. D:170, "chemistry sits on it by context", is register language. In middle-school English: "chemistry takes nothing worked out from it" (HOLON-DECL.md:215: context means "nothing here is derived from the one below").
+   c. D:423, h5-digest: "the same each time you start again" holds only for the same steps and the same window moves (SPEC_S5:222 digests the state). Write "the same each time you start again and make the same moves".
+   d. D:445: "144 × 6 f64 a check, 221,184 bytes". The ring also keeps m_cell(m) (D:442): 144 i32 a check, 18,432 bytes over 32 checks, 239,616 bytes in all.
+   e. D:158: "A molecule seen in one box at 3 checks in a row can join a group there". A group is born only from at least 2 such molecules: GMIN5 = 2, DECLARED (SPEC_S5:200-201, 205). Add "with at least one other". At D:160, write "The 8, the 2 and the 3 are the kernel's declarations".
+   f. D:171: "The bond's fastest motion takes 9.12 fs". That is water's O-H stretch, 3657 cm⁻¹ (WO/CENSUS_PREREG.md:111), and S5a holds the bond rigid. Add "in water; the kernel holds the bond rigid".
+   g. D:694: "No kernel of the walk gives a viscosity". Keep it off the page: ruling 5 names TAGGED-RETURN-1 only as a run owed. Its regime is the explorers' uniform walker gas: "No conserved momentum, so no viscosity to match" (RX/kinetic/REPORT.md:118).
+
+What holds (checked line by line):
+- S5a contract values on the page: header offsets; MOL5, ROW5 and MARKS5; 489 pages = 32,047,104 bytes; tier-5 rows and the trap at 256 rows; the bath at 300 K and 0.5 ps, off at m_set_frame; FSUB5 8, GMIN5 2 and DWELL5 3, DECLARED; flags 4 and 1|coarse<<1|4; colours and radii; at most 576 marks; a lone molecule as a composite of one (SPEC_S5:183); framed5's cz and its 0.25·side window. Sources: SPEC_S5:27-316 and SCAFFOLD:498-508, 575-591. S5's "derived" at SCAFFOLD:232 is amended at :504, and the design follows :504.
+- Computed values, rechecked by hand:
+  - E = 6.210328 Å; the halves 4.657746 (0.25·side) and 3.105164; k_slab = 0.337244 Å⁻¹.
+  - From the slab header (SPEC_S5:27): z middle 0.5923 Å and bounding sphere 17.4268 Å.
+  - From the masses and geometry at SPEC_S5:81: COM offset 0.065563 Å and mass-weighted rg 0.31342 Å.
+  - z faces at -4.6052, 1.6052 and 7.8155 Å; 3.721 Å/ps; 99 faces.
+  - 27 cells = 4.844e-34 m; a bond is 3^51.83 cells; the frame is 3.19e-19 s; the stretch is 3^61.16 frames.
+  - 56 to 465 (55.56 to 465.28); 2.277273; 68,026,368 bytes = 549 + 489 pages.
+- The reader tier: 549 pages, 59 exports, FROZEN; the header and tier record; the hop table; rd_sync and rd_defect; G-RD5's d/r³ = 30.9561; G-RD10; third order at frame boundaries and second order inside (SPEC_READER:3-412).
+- Water's place: the TIERS.md rows; the register's standings and relations; the 14 below-links from ladder.water to ladder.one_cell, none a function (recounted); the counts in §2.6 (F1, F2).
+- Viscosity rows 1, 2, 2a, 4 and 5: values, seeds and prereg lines. The record's correction is followed over "about twice" (12.2 item 1), and 1,470 m/s is marked superseded.
+- Binding fixes F1 to F16 are applied, except F5 and F6 (items 9 and 10) and F2's regime (item 4). For F3, "fitted" appears only with TIP3P (D:129, D:203).
+- Writing rules: a scan of the page text finds no hedge words and none of "input", "setting" or "put in". The page opens with the walk (D:98-101).
+- Engineering facts:
+  - W-01 is red: the served reader hashes to f0658d0d... (18,362 bytes), and cube.mjs:30 pins 7d533471....
+  - kernel.js:114 refuses flags above bit 1. DRAW_ABI:19 and :189-190 check.
+  - No kernel_s5.wasm and no src_s5/ are committed, as the design says.
+- Overclaims: no page text claims water's viscosity or derives water from the walk, except the places in items 1, 3 and 4.

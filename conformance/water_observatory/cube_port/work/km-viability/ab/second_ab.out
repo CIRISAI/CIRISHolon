@@ -1,0 +1,8 @@
+tier 72: drift a second vs the walk 0.5270 rad; tier frames a second 7.4170e+8
+tier 73: drift a second vs the walk 4.7429 rad; tier frames a second 2.4723e+8
+tier 74: drift a second vs the walk 42.6858 rad; tier frames a second 8.2411e+7
+tier 72: a second hop by hop: face 3.7362e+9 s (1.184e+2 y), cube 1.8488e+13 s (5.858e+5 y)
+tier 73: a second hop by hop: face 1.3838e+8 s (4.385e+0 y), cube 2.2824e+11 s (7.232e+3 y)
+tier 74: a second hop by hop: face 5.1252e+6 s (1.624e-1 y), cube 2.8178e+9 s (8.929e+1 y)
+log3(4.1206e6) = 13.864
+S diag / S dir = 1.281

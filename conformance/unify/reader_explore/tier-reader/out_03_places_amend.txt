@@ -1,0 +1,36 @@
+== (a) witness pairs. State 1: one site, spin up, copy 0. State 2: another site of the same 3x3x3 block. One fine beat on the kernel.
+L 6 -> 2, free, sites (0,0,0) and (1,0,0): before: |a1-a2| = 0.000e+0, sum|W1-W2| = 0.000e+0, discarded 0.962963 and 0.962963; after one beat: |a1-a2| = 0.136713, sum|W1-W2| = 0.529785, sum|D1-D2| = 0.510905, retained |a1|^2 = 0.037426, |a2|^2 = 0.040310; gap^2 / discarded norm of the difference = 0.009345
+L 6 -> 2, free, sites (0,0,0) and (1,1,1): before: |a1-a2| = 0.000e+0, sum|W1-W2| = 0.000e+0, discarded 0.962963 and 0.962963; after one beat: |a1-a2| = 0.174589, sum|W1-W2| = 1.052551, sum|D1-D2| = 1.032548, retained |a1|^2 = 0.037426, |a2|^2 = 0.022063; gap^2 / discarded norm of the difference = 0.015241
+L 6 -> 2, free, sites (0,0,0) and (2,2,2): before: |a1-a2| = 0.000e+0, sum|W1-W2| = 0.000e+0, discarded 0.962963 and 0.962963; after one beat: |a1-a2| = 0.246026, sum|W1-W2| = 0.159058, sum|D1-D2| = 0.152891, retained |a1|^2 = 0.037426, |a2|^2 = 0.044443; gap^2 / discarded norm of the difference = 0.030264
+L 6 -> 2, kernel encounter, sites (0,0,0) and (1,0,0): before: |a1-a2| = 0.000e+0, sum|W1-W2| = 0.000e+0, discarded 0.962963 and 0.962963; after one beat: |a1-a2| = 0.138405, sum|W1-W2| = 0.579391, sum|D1-D2| = 0.558348, retained |a1|^2 = 0.038874, |a2|^2 = 0.039744; gap^2 / discarded norm of the difference = 0.009578
+L 6 -> 2, kernel encounter, sites (0,0,0) and (1,1,1): before: |a1-a2| = 0.000e+0, sum|W1-W2| = 0.000e+0, discarded 0.962963 and 0.962963; after one beat: |a1-a2| = 0.189002, sum|W1-W2| = 1.060759, sum|D1-D2| = 1.039126, retained |a1|^2 = 0.038874, |a2|^2 = 0.023261; gap^2 / discarded norm of the difference = 0.017861
+L 6 -> 2, kernel encounter, sites (0,0,0) and (2,2,2): before: |a1-a2| = 0.000e+0, sum|W1-W2| = 0.000e+0, discarded 0.962963 and 0.962963; after one beat: |a1-a2| = 0.246028, sum|W1-W2| = 0.193025, sum|D1-D2| = 0.196357, retained |a1|^2 = 0.038874, |a2|^2 = 0.043365; gap^2 / discarded norm of the difference = 0.030265
+L 18 -> 6, free, sites (0,0,0) and (1,0,0): before: |a1-a2| = 0.000e+0, sum|W1-W2| = 0.000e+0, discarded 0.962963 and 0.962963; after one beat: |a1-a2| = 0.150442, sum|W1-W2| = 0.644531, sum|D1-D2| = 0.619945, retained |a1|^2 = 0.038827, |a2|^2 = 0.039044; gap^2 / discarded norm of the difference = 0.011316
+L 18 -> 6, free, sites (0,0,0) and (1,1,1): before: |a1-a2| = 0.000e+0, sum|W1-W2| = 0.000e+0, discarded 0.962963 and 0.962963; after one beat: |a1-a2| = 0.243193, sum|W1-W2| = 1.450867, sum|D1-D2| = 1.397565, retained |a1|^2 = 0.038827, |a2|^2 = 0.038773; gap^2 / discarded norm of the difference = 0.029572
+L 18 -> 6, free, sites (0,0,0) and (2,2,2): before: |a1-a2| = 0.000e+0, sum|W1-W2| = 0.000e+0, discarded 0.962963 and 0.962963; after one beat: |a1-a2| = 0.247638, sum|W1-W2| = 1.402039, sum|D1-D2| = 1.358575, retained |a1|^2 = 0.038827, |a2|^2 = 0.032498; gap^2 / discarded norm of the difference = 0.030662
+L 18 -> 6, kernel encounter, sites (0,0,0) and (1,0,0): before: |a1-a2| = 0.000e+0, sum|W1-W2| = 0.000e+0, discarded 0.962963 and 0.962963; after one beat: |a1-a2| = 0.150209, sum|W1-W2| = 0.643713, sum|D1-D2| = 0.619195, retained |a1|^2 = 0.038941, |a2|^2 = 0.039055; gap^2 / discarded norm of the difference = 0.011281
+L 18 -> 6, kernel encounter, sites (0,0,0) and (1,1,1): before: |a1-a2| = 0.000e+0, sum|W1-W2| = 0.000e+0, discarded 0.962963 and 0.962963; after one beat: |a1-a2| = 0.243161, sum|W1-W2| = 1.442491, sum|D1-D2| = 1.389428, retained |a1|^2 = 0.038941, |a2|^2 = 0.038681; gap^2 / discarded norm of the difference = 0.029564
+L 18 -> 6, kernel encounter, sites (0,0,0) and (2,2,2): before: |a1-a2| = 0.000e+0, sum|W1-W2| = 0.000e+0, discarded 0.962963 and 0.962963; after one beat: |a1-a2| = 0.248214, sum|W1-W2| = 1.386354, sum|D1-D2| = 1.342951, retained |a1|^2 = 0.038941, |a2|^2 = 0.032351; gap^2 / discarded norm of the difference = 0.030805
+
+== (b) the operator R T Q on L = 6 -> 2, all 1296 fine components, T = one fine beat on the kernel.
+free: |R T Q| (largest singular value) = 1.000000000; Frobenius^2 = 22.000000 of 48; smallest = 0.000e+0
+   singular values of R T Q (value: multiplicity): {"1.000000":6,"0.942809":18,"0.000000":24}
+   singular values of the compression R T R^dagger: {"1.000000":24,"0.333333":18,"0.000000":6}
+   check sigma(RTQ)^2 + sigma(RTR^dagger)^2 = 1, worst: 5.77e-15
+   |R T R^dagger - F_0| largest singular value = 1.000000
+   |R T R^dagger - F_1| largest singular value = 1.000000
+   |R T R^dagger - F_2| largest singular value = 1.000000
+kernel encounter (theta pi/24, q -1/3, mix 0.25, schedule 1): |R T Q| (largest singular value) = 0.999991839; Frobenius^2 = 22.220938 of 48; smallest = 1.295e-8
+   singular values of R T Q (value: multiplicity): {"0.999992":2,"0.999752":4,"0.944871":4,"0.942865":2,"0.942797":2,"0.942593":4,"0.942479":2,"0.933451":4,"0.185851":4,"0.168673":4,"0.078362":4,"0.030845":4,"0.000000":8}
+   singular values of the compression R T R^dagger: {"1.000000":8,"0.999524":4,"0.996925":4,"0.985672":4,"0.982578":4,"0.358706":4,"0.334265":2,"0.333943":4,"0.333369":2,"0.333175":2,"0.327444":4,"0.022275":4,"0.004040":2}
+   check sigma(RTQ)^2 + sigma(RTR^dagger)^2 = 1, worst: 9.55e-15
+   |R T R^dagger - F_0| largest singular value = 1.006796
+   |R T R^dagger - F_1| largest singular value = 1.006796
+   |R T R^dagger - F_2| largest singular value = 1.006796
+
+== (c) sector formula, free walk, untwisted: per coarse mode K the leak is sqrt(1 - |sum_n |g_n|^2 U_beat(kappa_n)|^2).
+L 6 -> 2: coarse modes 8; largest leak 1.000000000 at T = (1,1,1); smallest 0.000e+0; modes with leak < 1e-7: 4; mean leak^2 = 0.458333; weights sum to 1.000000000000
+   all 8 sectors: (1,1,1): 1.000000  (1,1,0): 0.942809  (1,0,1): 0.942809  (0,1,1): 0.942809  (0,1,0): 0.000000  (0,0,0): 0.000000  (1,0,0): 0.000000  (0,0,1): 0.000000
+L 12 -> 4: coarse modes 64; largest leak 1.000000000 at T = (2,2,2); smallest 0.000e+0; modes with leak < 1e-7: 10; mean leak^2 = 0.637070; weights sum to 1.000000000000
+L 18 -> 6: coarse modes 216; largest leak 1.000000000 at T = (3,3,3); smallest 0.000e+0; modes with leak < 1e-7: 16; mean leak^2 = 0.644742; weights sum to 1.000000000000
+L 24 -> 8: coarse modes 512; largest leak 1.000000000 at T = (4,4,4); smallest 0.000e+0; modes with leak < 1e-7: 22; mean leak^2 = 0.644742; weights sum to 1.000000000000

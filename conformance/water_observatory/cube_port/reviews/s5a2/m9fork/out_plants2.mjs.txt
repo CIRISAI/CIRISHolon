@@ -1,0 +1,10 @@
+CAUGHT closure_removed: red G6 (named G6; allowed G6)
+CAUGHT closure_reads_energy: red G4,G5 (named G5; allowed G5,G4)
+CAUGHT row_sum_reversed: red G1,G4,G5,G6 (named G1; allowed G1,G5,G6,G4)
+CAUGHT pair_no_factor_2: red G1,G2,G4,G5,G6 (named G1; allowed G1,G2,G4,G5,G6)
+CAUGHT prop_one_bit: red G1,G3,G5,G6 (named G3; allowed G3,G1,G5,G6)
+CAUGHT energy_not_banked: red G4,G5 (named G4; allowed G4,G5)
+CAUGHT bank_not_restored: red G4,G5 (named G5; allowed G5,G4)
+CAUGHT refusal_goes_coarse: red G6 (named G6; allowed G6)
+CAUGHT holon_first: red G1,G5,G6,G7 (named G7; allowed G7,G1,G5,G6)
+S2 plants: 9/9

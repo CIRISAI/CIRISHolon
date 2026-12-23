@@ -1,0 +1,245 @@
+# paths.mjs 2026-12-21T17:27:02.823Z node v22.23.5
+uptime at start: 17:27:02 up  3:11,  0 user,  load average: 0.93, 0.66, 0.46
+
+## 1. Lean: the beat, the places, the strata
+def pos (n : ℕ) : Site := fun b => (((beat.take n).filter (fun s => s.axis = b)).map (fun s => (s.size : ℤ))).sum
+  ok  frame_in_cell r=0: [0,1,2,2,1,0]
+  ok  frame_in_cell r=1: [0,1,2,2,1,0]
+  ok  frame_in_cell r=2: [0,1,2,2,1,0]
+  ok  beat_three_cells pos 15: [6,6,6]
+  ok  six_pulse_geometry schedule pairA: [1,4,6,9,11,14]
+  ok  six_pulse_geometry schedule pairB: [2,3,7,8,12,13]
+  ok  interior_strata r=0: pairA [1,1] pairB [2,2]
+  ok  interior_exhaustive r=0: odd=1 at [1,4], odd=2 at [2,3]
+  ok  interior_strata r=1: pairA [1,1] pairB [2,2]
+  ok  interior_exhaustive r=1: odd=1 at [1,4], odd=2 at [2,3]
+  ok  interior_strata r=2: pairA [1,1] pairB [2,2]
+  ok  interior_exhaustive r=2: odd=1 at [1,4], odd=2 at [2,3]
+  n  sub-step before  pos(n)      oddCount  place
+   0 -                [0,0,0]     0         frame 0 i 0 corner 
+   1 X1               [1,0,0]     1         frame 0 i 1 edge middle pairA
+   2 Y1               [1,1,0]     2         frame 0 i 2 face middle pairB
+   3 Z2               [1,1,2]     2         frame 0 i 3 face middle pairB
+   4 Y1               [1,2,2]     1         frame 0 i 4 edge middle pairA
+   5 X1               [2,2,2]     0         frame 0 i 5 corner 
+   6 Y1               [2,3,2]     1         frame 1 i 1 edge middle pairA
+   7 Z1               [2,3,3]     2         frame 1 i 2 face middle pairB
+   8 X2               [4,3,3]     2         frame 1 i 3 face middle pairB
+   9 Z1               [4,3,4]     1         frame 1 i 4 edge middle pairA
+  10 Y1               [4,4,4]     0         frame 1 i 5 corner 
+  11 Z1               [4,4,5]     1         frame 2 i 1 edge middle pairA
+  12 X1               [5,4,5]     2         frame 2 i 2 face middle pairB
+  13 Y2               [5,6,5]     2         frame 2 i 3 face middle pairB
+  14 X1               [6,6,5]     1         frame 2 i 4 edge middle pairA
+  15 Z1               [6,6,6]     0         frame 2 i 5 corner 
+
+## 2. The committed bytes measured
+  relational      9bbe340a49d157726bc330b8048853184c7800e49d3f0d778b4538d0f39d6cdd 10870 B
+  contact         a426bb25c184e72cb7ef8ba1d5461177dbea5c932bc476deb026c683f5ebb3f1 13807 B
+  walkers         474fa987e25e1bdf9dc4681726a558501db76f5f5ab8bd3e8732deedd6841583 15279 B
+  collective      5c09dbb3b1619957961a4ea5439a5c115852f98f960de0141b0e3d492efb4bdd 1430 B
+  ladder          0bb99e4df80025860a5d20ae223fe1804576dd967f3baa24f102b94c2968762e 14699 B
+  reader          f0658d0d011637152c122e763d02efa593190ece98805bf3c3187a4846db076a 18362 B
+  docsRelational  9bbe340a49d157726bc330b8048853184c7800e49d3f0d778b4538d0f39d6cdd 10870 B
+  docsReader      f0658d0d011637152c122e763d02efa593190ece98805bf3c3187a4846db076a 18362 B
+
+## 3. Hop codes against Lean's beat
+  family $hopcode via $build_geometry's CUBE[n] (rs_cube_ptr): 16 of 16 places equal Lean's pos(n)
+  reader rd_hopcode(0..14) = axis*4+size: 15 of 15 equal StraightLine.beat_list; rd_hopcode(15) = -1
+  ladder scene 14 ECUBE[n] (ld_encounter_cube_ptr): 16 of 16 equal Lean's pos(n)
+  fdref.mjs HOPS: 15 of 15 equal Lean's beat
+  engine/kernel/walkers.mjs: hop formula present true; it gives Lean's sub-step at 15 of 15 steps
+  engine/kernel/collective.mjs: hop formula present true; it gives Lean's sub-step at 15 of 15 steps
+  conformance/unify/reader_explore/triple-cell/tri.mjs: hop formula present true; it gives Lean's sub-step at 15 of 15 steps
+
+## 4. Scratch builds (wasm-tools parse + validate; the repository is not written)
+  relational                 9bbe340a49d157726bc330b8048853184c7800e49d3f0d778b4538d0f39d6cdd 10870 B
+  contact                    a426bb25c184e72cb7ef8ba1d5461177dbea5c932bc476deb026c683f5ebb3f1 13807 B
+  walkers                    474fa987e25e1bdf9dc4681726a558501db76f5f5ab8bd3e8732deedd6841583 15279 B
+  reader                     f0658d0d011637152c122e763d02efa593190ece98805bf3c3187a4846db076a 18362 B
+  relational_instr           e1f00d413559733f183f271abaa08c0889162bd5a501f6c28cbcfb26e9590aec 11043 B
+  contact_instr              82aa105713a90a32fe356462a0e6028ac5d2cb83cdf136705d7defc1669ba620 14009 B
+  reader_instr               6969cf85faa614dc7e7e3e23f266f5888e276b4efa95871fe6e6e20f08186eac 18541 B
+  relational_a               c6195249a74e9d5a015b1837699f9e89bf76a647cb8d125647cbe3707d022aa4 10873 B
+  contact_a                  26966504a62faf486788de648bb19aa145920b11e4be2e14b46d5f2742fe77df 13813 B
+  walkers_a                  40908bcdb86fd179636f23b6d7d721f62f225104c64c478dae768202aecb63a8 15285 B
+  reader_a                   15ff71522b1cd04a8d9b4a5cba68b568059f0f580c74017ea0777867d22dd9bf 18365 B
+  relational_a_instr         b299eb97161af1002c594c1177cb9151e0e331113e499156ed821179e42ace4c 11046 B
+  contact_a_instr            3148ec4d96219e9c7f9520423423f777c8c8248ddb2d228b032d404794d6eecc 14015 B
+  reader_a_instr             2b7253486fa87bce64bb8a24bfaa8f771f53f7acc37d1b423eabbb5c0d37435b 18544 B
+  relational_b               67bc4ea7ac2c96c6f108de09a19ee791459d6aedaffc59fb9f16a41198ffd490 10870 B
+  contact_b                  b19fa5be84a16dc3a293207fa4cc9f47cf9d02c19dbe427496c6152b3a79e684 13807 B
+  reader_b                   9248d966ada71218720891a44d0e9ea09a7d1c9c0781d2430d16f769dd9244b9 18362 B
+  relational_b_instr         cc16df2458fb32979f28d3d9cab8e9dc6b5198a6a782e4eca67d0472458d17c2 11043 B
+  contact_b_instr            c494305fded326b14fd898778abe1b29add646e7977fde70bf0cefa7a6815020 14009 B
+  reader_b_instr             fab2635b169898f4a6b86c45cc80510d85bc6ab2067a7b6ac37ba2a573501989 18541 B
+  reader_prd2_old            584ca6d08549b62e7e9d18853209b4f543c1015659561a0a2107a2aaad5a9661 18365 B
+  reader_prd2_old_instr      833dd6e000c1e2cf89b12cff5876bf89beac78664a2bcd368527a8ad24bd3236 18544 B
+  reader_a_prd2              64ed6dc93574a63f00a43b10ba9dda223166f8e48ce0cb5476794a1f27dd3bd4 18368 B
+  reader_a_prd2_instr        8a33eb831ca00b1537ceca543333d40d3e6299956b7f86e335f1f0966c687410 18547 B
+  reader_a_late              9da4f00bccc569a38cd561cde6411b7f0669d798f57f7abf2813a6ca6fef4f24 18368 B
+  reader_a_late_instr        0bd961bed3cfd7d345f04ca674681a454dc5beddbde5665f061157613b5913ce 18547 B
+  plain rebuilds equal the committed bytes: relational true, contact true, walkers true, reader true
+
+## 5. rs_step / rs_beat, $build_geometry HITS, rs_prefix_pulses (committed kernel_relational_simd.wasm, black box)
+  rs_step pair 0: pulses after n = 1(f0 i1 odd1) 4(f0 i4 odd1) 6(f1 i1 odd1) 9(f1 i4 odd1) 11(f2 i1 odd1) 14(f2 i4 odd1); places per frame 1,4; MATCHES Lean
+  HITS pair 0: 6 records, h = 1,4,6,9,11,14, (x,y,z) = Lean's pos(h) in 6 of 6; MATCHES Lean
+  rs_prefix_pulses(1,0,hop) for hop 0..15 = 0,1,1,1,2,2,3,3,3,4,4,5,5,5,6,6: it rises at n = 1,4,6,9,11,14; MATCHES Lean
+  rs_step pair 1: pulses after n = 2(f0 i2 odd2) 3(f0 i3 odd2) 7(f1 i2 odd2) 8(f1 i3 odd2) 12(f2 i2 odd2) 13(f2 i3 odd2); places per frame 2,3; MATCHES Lean
+  HITS pair 1: 6 records, h = 2,3,7,8,12,13, (x,y,z) = Lean's pos(h) in 6 of 6; MATCHES Lean
+  rs_prefix_pulses(1,1,hop) for hop 0..15 = 0,0,1,2,2,2,2,3,4,4,4,4,5,6,6,6: it rises at n = 2,3,7,8,12,13; MATCHES Lean
+  ladder scene 14 pair 0: ECONTACT h = 1,4,6,9,11,14 at Lean's pos(h) in 6 of 6; ld_encounter_pulses rises at n = 1,4,6,9,11,14; MATCHES Lean
+  ladder scene 14 pair 1: ECONTACT h = 2,3,7,8,12,13 at Lean's pos(h) in 6 of 6; ld_encounter_pulses rises at n = 2,3,7,8,12,13; MATCHES Lean
+
+## 6. fd_beat / fd_beat_inv
+  schedule 0 committed, trace: forward pulses after n = 2(f0 i2 odd2) 5(f0 i5 odd0) 7(f1 i2 odd2) 10(f1 i5 odd0) 12(f2 i2 odd2) 15(f2 i5 odd0)
+    inverse pulses at n = 15,12,10,7,5,2 (mirror true); sub-steps follow Lean's beat: true (15+15 shifts)
+    places per frame 2,5, oddCounts {0,2}; DIFFERS from Lean
+    black box: committed fd_beat(1) against Lean's beat composed in JS (fdref shift, encounter; the kernel's TW and ROT): late set {2,5,7,10,12,15} 0 differing doubles of 2592; Lean's set {1,4,6,9,11,14} 2592 differing, max |diff| 1.274e-1
+    black box: committed fd_beat_inv(1) against the inverse compositions: late 0 differing; Lean's 2592 differing
+    instrumentation neutral: 0 differing doubles between the instrumented and committed bytes
+  schedule 1 committed, trace: forward pulses after n = 3(f0 i3 odd2) 4(f0 i4 odd1) 8(f1 i3 odd2) 9(f1 i4 odd1) 13(f2 i3 odd2) 14(f2 i4 odd1)
+    inverse pulses at n = 14,13,9,8,4,3 (mirror true); sub-steps follow Lean's beat: true (15+15 shifts)
+    places per frame 3,4, oddCounts {1,2}; DIFFERS from Lean
+    black box: committed fd_beat(1) against Lean's beat composed in JS (fdref shift, encounter; the kernel's TW and ROT): late set {3,4,8,9,13,14} 0 differing doubles of 2592; Lean's set {2,3,7,8,12,13} 2592 differing, max |diff| 1.201e-1
+    black box: committed fd_beat_inv(1) against the inverse compositions: late 0 differing; Lean's 2592 differing
+    instrumentation neutral: 0 differing doubles between the instrumented and committed bytes
+  schedule 2 committed, trace: forward pulses after n = 1(f0 i1 odd1) 2(f0 i2 odd2) 3(f0 i3 odd2) 4(f0 i4 odd1) 5(f0 i5 odd0) 6(f1 i1 odd1) 7(f1 i2 odd2) 8(f1 i3 odd2) 9(f1 i4 odd1) 10(f1 i5 odd0) 11(f2 i1 odd1) 12(f2 i2 odd2) 13(f2 i3 odd2) 14(f2 i4 odd1) 15(f2 i5 odd0)
+    inverse pulses at n = 15,14,13,12,11,10,9,8,7,6,5,4,3,2,1 (mirror true); sub-steps follow Lean's beat: true (15+15 shifts)
+    places per frame 1,2,3,4,5, oddCounts {0,1,2}; every sub-step
+    black box: committed fd_beat(1) against Lean's beat composed in JS (fdref shift, encounter; the kernel's TW and ROT): late set {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15} 0 differing doubles of 2592; Lean's set {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15} 0 differing, max |diff| 0.000e+0
+    black box: committed fd_beat_inv(1) against the inverse compositions: late 0 differing; Lean's 0 differing
+    instrumentation neutral: 0 differing doubles between the instrumented and committed bytes
+
+## 7. Reader prototype rd_hop / rd_hop_inv (60_reader_simd.wat rd_step, rd_unstep)
+  tiers 1, encmask 1, schedule 0: rd_hop(15) pulses after n = 2(f0 i2 odd2) 5(f0 i5 odd0) 7(f1 i2 odd2) 10(f1 i5 odd0) 12(f2 i2 odd2) 15(f2 i5 odd0); rd_hop_inv(15) at n = 15,12,10,7,5,2; Lean's beat true; DIFFERS from Lean
+  tiers 2, encmask 2 (tier 1 only), schedule 0: rd_hop(45): tier 1 (side 2) 15 hops, pulses after n = 2,5,7,10,12,15; tier 0 (side 6) 45 hops, 0 pulses; rd_hop_inv(45) tier 1 at n = 15,12,10,7,5,2; DIFFERS from Lean
+  tiers 1, encmask 1, schedule 1: rd_hop(15) pulses after n = 3(f0 i3 odd2) 4(f0 i4 odd1) 8(f1 i3 odd2) 9(f1 i4 odd1) 13(f2 i3 odd2) 14(f2 i4 odd1); rd_hop_inv(15) at n = 14,13,9,8,4,3; Lean's beat true; DIFFERS from Lean
+  tiers 2, encmask 2 (tier 1 only), schedule 1: rd_hop(45): tier 1 (side 2) 15 hops, pulses after n = 3,4,8,9,13,14; tier 0 (side 6) 45 hops, 0 pulses; rd_hop_inv(45) tier 1 at n = 14,13,9,8,4,3; DIFFERS from Lean
+  docs/water-cube/cube.mjs's walk rd_init(L, tiers, 0, 1, 0, -1/3, 0) at L 18, tiers 2: rd_hop(45) and rd_hop_inv(45) take 60 shifts forward and 0 encounters: no pulse
+
+## 8. Contact tier: pair_beat, pair_ports ($pair_run reads rs_hit(1, h) of hop h)
+  pair_beat relative: forward pulses after n = 3(f0 i3 odd2) 4(f0 i4 odd1) 8(f1 i3 odd2) 9(f1 i4 odd1) 13(f2 i3 odd2) 14(f2 i4 odd1); inverse at n = 14,13,9,8,4,3; Lean's beat true; DIFFERS from Lean; instrumentation neutral (0 differing doubles)
+  pair_beat full: forward pulses after n = 3(f0 i3 odd2) 4(f0 i4 odd1) 8(f1 i3 odd2) 9(f1 i4 odd1) 13(f2 i3 odd2) 14(f2 i4 odd1); inverse at n = 14,13,9,8,4,3; Lean's beat true; DIFFERS from Lean; instrumentation neutral (0 differing doubles)
+  pair_ports(0): port records after n = 3(f0 i3 odd2) 4(f0 i4 odd1) 8(f1 i3 odd2) 9(f1 i4 odd1) 13(f2 i3 odd2) 14(f2 i4 odd1); DIFFERS from Lean
+  pair_ports(1): port records after n = 3(f0 i3 odd2) 4(f0 i4 odd1) 8(f1 i3 odd2) 9(f1 i4 odd1) 13(f2 i3 odd2) 14(f2 i4 odd1); DIFFERS from Lean
+
+## 9. JS hosts: walkers.mjs, clusters.mjs, collective.mjs, tri.mjs, contactSequence (export calls logged)
+  engine/kernel/walkers.mjs beat(): pulses after n = 3(f0 i3 odd2) 4(f0 i4 odd1) 8(f1 i3 odd2) 9(f1 i4 odd1) 13(f2 i3 odd2) 14(f2 i4 odd1); beat(true) at n = 14,13,9,8,4,3; rs_hit(1, x) returned 1 at x = 2,3,7,8,12,13; Lean's beat true; DIFFERS from Lean
+  engine/kernel/clusters.mjs sample({N:2,L:4,beats:1}) (relative, even sector, jet): pulses after n = 3(f0 i3 odd2) 4(f0 i4 odd1) 8(f1 i3 odd2) 9(f1 i4 odd1) 13(f2 i3 odd2) 14(f2 i4 odd1); axes follow Lean's beat true; DIFFERS from Lean
+  engine/kernel/collective.mjs collective({N:3,L:4,rank:2,beats:1}): 15 travels on 6 hop tables (one table per (axis,size), consistent with Lean's beat true); pulses after n = 3(f0 i3 odd2) 4(f0 i4 odd1) 8(f1 i3 odd2) 9(f1 i4 odd1) 13(f2 i3 odd2) 14(f2 i4 odd1); DIFFERS from Lean
+  engine/kernel/collective.mjs pairReturn({N:3,L:6,depth:1,beats:1}) (travel_blocks): pulses after n = 3(f0 i3 odd2) 4(f0 i4 odd1) 8(f1 i3 odd2) 9(f1 i4 odd1) 13(f2 i3 odd2) 14(f2 i4 odd1); tables consistent true; DIFFERS from Lean
+  engine/kernel/collective.mjs collective beats 2: 30 travels; pulses after n (per beat) = 3,4,8,9,13,14,3,4,8,9,13,14
+  engine/kernel/collective.mjs transverseReturn({N:2,L:4,axis 0,transverse 1}) (state and two sidebands, three travels a step): pulse groups after n = 3,4,8,9,13,14; DIFFERS from Lean
+  conformance/unify/reader_explore/triple-cell/tri.mjs host schedule 'A': pulses after n = 2(f0 i2 odd2) 5(f0 i5 odd0) 7(f1 i2 odd2) 10(f1 i5 odd0) 12(f2 i2 odd2) 15(f2 i5 odd0); inverse at 15,12,10,7,5,2; DIFFERS from Lean
+  conformance/unify/reader_explore/triple-cell/tri.mjs host schedule 'B': pulses after n = 3(f0 i3 odd2) 4(f0 i4 odd1) 8(f1 i3 odd2) 9(f1 i4 odd1) 13(f2 i3 odd2) 14(f2 i4 odd1); inverse at 14,13,9,8,4,3; DIFFERS from Lean
+  conformance/unify/reader_explore/triple-cell/tri.mjs host schedule 'S': pulses after n = 1(f0 i1 odd1) 2(f0 i2 odd2) 3(f0 i3 odd2) 4(f0 i4 odd1) 5(f0 i5 odd0) 6(f1 i1 odd1) 7(f1 i2 odd2) 8(f1 i3 odd2) 9(f1 i4 odd1) 10(f1 i5 odd0) 11(f2 i1 odd1) 12(f2 i2 odd2) 13(f2 i3 odd2) 14(f2 i4 odd1) 15(f2 i5 odd0); inverse at 15,14,13,12,11,10,9,8,7,6,5,4,3,2,1; every sub-step
+  docs/ladder/encounter.mjs contactSequence: 72 contract calls (six pulses of twelve Horner terms), 0 travels: no hop, no place
+
+## 10. Paths read from source
+  rca_gauge_cone1/legacy.mjs chain(k, mask): step h is ENC·hopMat(h) when bit h is set true: E after hop h, after h+1 sub-steps; MASK.B gives n = 3(f0 i3 odd2) 4(f0 i4 odd1) 8(f1 i3 odd2) 9(f1 i4 odd1) 13(f2 i3 odd2) 14(f2 i4 odd1); DIFFERS from Lean
+  tier-reader/fdref.mjs beat(), schedule 0: against committed fd_beat(1) 0 differing doubles of 2592; beatInv against fd_beat_inv(1) 0: its places are fd_beat's, n = 2,5,7,10,12,15
+  tier-reader/fdref.mjs beat(), schedule 1: against committed fd_beat(1) 0 differing doubles of 2592; beatInv against fd_beat_inv(1) 0: its places are fd_beat's, n = 3,4,8,9,13,14
+  engine/kernel/channels.mjs: own schedule code (rs_hit, r===, a mask) false; it calls walkers(
+  engine/kernel/collective_boxes.mjs: own schedule code (rs_hit, r===, a mask) false; it calls collective( pairReturn(
+  reader_explore/kinetic/walk.mjs: export const PULSE=h=>[2,3,7,8,12,13].includes(h);   // bit h of 0x318c, 0-based hop just shifted; other uses of PULSE: 0
+  holon-draw-ladder encounter.rs: PAIR_A = [1,4,6,9,11,14] MATCHES Lean; PAIR_B = [2,3,7,8,12,13] MATCHES Lean; test exact_pair_coordinates asserts odd_count(cube_pos(h)) = pair.odd() true
+  docs/ladder/live_simd.html selSched: 1 "PAIR_B (face middles)"; 0 "PAIR_A (edge middles)"; 2 "STEP (all 15 hops)"; fd_init(L, sched, Math.PI / 24, -1/3, 0.28) true
+
+## 11. Amendment (a): $fd_hit reads bit h+1 (and $pair_run reads rs_hit(1, h+1)); amendment (b): the pulse before the shift
+  schedule 0 (a): forward pulses after n = 1(f0 i1 odd1) 4(f0 i4 odd1) 6(f1 i1 odd1) 9(f1 i4 odd1) 11(f2 i1 odd1) 14(f2 i4 odd1); inverse at n = 14,11,9,6,4,1 (mirror true); MATCHES Lean
+    (a) fd_beat(1) against Lean's set composed in JS: 0 differing doubles; against the committed bytes: 2592 differing
+    (b): forward pulses after n = 1(f0 i1 odd1) 4(f0 i4 odd1) 6(f1 i1 odd1) 9(f1 i4 odd1) 11(f2 i1 odd1) 14(f2 i4 odd1); (b) against (a): 0 differing doubles forward, 0 after the inverse; (b) against its own set {1,4,6,9,11,14} composed: 0
+    round trip fd_beat_inv(fd_beat(f)) - f, max |diff| over 2592 doubles of size <= 0.5: committed 4.163e-16, (a) 4.441e-16, (b) 4.441e-16
+  schedule 1 (a): forward pulses after n = 2(f0 i2 odd2) 3(f0 i3 odd2) 7(f1 i2 odd2) 8(f1 i3 odd2) 12(f2 i2 odd2) 13(f2 i3 odd2); inverse at n = 13,12,8,7,3,2 (mirror true); MATCHES Lean
+    (a) fd_beat(1) against Lean's set composed in JS: 0 differing doubles; against the committed bytes: 2592 differing
+    (b): forward pulses after n = 2(f0 i2 odd2) 3(f0 i3 odd2) 7(f1 i2 odd2) 8(f1 i3 odd2) 12(f2 i2 odd2) 13(f2 i3 odd2); (b) against (a): 0 differing doubles forward, 0 after the inverse; (b) against its own set {2,3,7,8,12,13} composed: 0
+    round trip fd_beat_inv(fd_beat(f)) - f, max |diff| over 2592 doubles of size <= 0.5: committed 3.886e-16, (a) 5.274e-16, (b) 5.274e-16
+  schedule 2 (a): forward pulses after n = 1(f0 i1 odd1) 2(f0 i2 odd2) 3(f0 i3 odd2) 4(f0 i4 odd1) 5(f0 i5 odd0) 6(f1 i1 odd1) 7(f1 i2 odd2) 8(f1 i3 odd2) 9(f1 i4 odd1) 10(f1 i5 odd0) 11(f2 i1 odd1) 12(f2 i2 odd2) 13(f2 i3 odd2) 14(f2 i4 odd1) 15(f2 i5 odd0); inverse at n = 15,14,13,12,11,10,9,8,7,6,5,4,3,2,1 (mirror true); every sub-step
+    (a) fd_beat(1) against Lean's set composed in JS: 0 differing doubles; against the committed bytes: 0 differing
+    (b): forward pulses after n = 0(f0 i0 odd0) 1(f0 i1 odd1) 2(f0 i2 odd2) 3(f0 i3 odd2) 4(f0 i4 odd1) 5(f0 i5 odd0) 6(f1 i1 odd1) 7(f1 i2 odd2) 8(f1 i3 odd2) 9(f1 i4 odd1) 10(f1 i5 odd0) 11(f2 i1 odd1) 12(f2 i2 odd2) 13(f2 i3 odd2) 14(f2 i4 odd1); (b) against (a): 2592 differing doubles forward, 2370 after the inverse; (b) against its own set {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14} composed: 0
+    round trip fd_beat_inv(fd_beat(f)) - f, max |diff| over 2592 doubles of size <= 0.5: committed 6.106e-16, (a) 6.106e-16, (b) 4.996e-16
+    schedule 2: (b) against E^-1 (a) E composed: max |diff| 1.110e-16; (b) against (a): max |diff| 7.962e-2
+  pair_beat relative (a): pulses after n = 2(f0 i2 odd2) 3(f0 i3 odd2) 7(f1 i2 odd2) 8(f1 i3 odd2) 12(f2 i2 odd2) 13(f2 i3 odd2); inverse at 13,12,8,7,3,2; MATCHES Lean; (a) against (b): 0 differing doubles forward, 0 after the inverse; (a) against committed 64; round trip max |diff| committed 7.772e-16, (a) 7.772e-16
+  pair_beat full (a): pulses after n = 2(f0 i2 odd2) 3(f0 i3 odd2) 7(f1 i2 odd2) 8(f1 i3 odd2) 12(f2 i2 odd2) 13(f2 i3 odd2); inverse at 13,12,8,7,3,2; MATCHES Lean; (a) against (b): 0 differing doubles forward, 0 after the inverse; (a) against committed 51; round trip max |diff| committed 4.441e-16, (a) 5.551e-16
+  pair_ports(0) (a): records after n = 2(f0 i2 odd2) 3(f0 i3 odd2) 7(f1 i2 odd2) 8(f1 i3 odd2) 12(f2 i2 odd2) 13(f2 i3 odd2); MATCHES Lean
+  pair_ports(1) (a): records after n = 2(f0 i2 odd2) 3(f0 i3 odd2) 7(f1 i2 odd2) 8(f1 i3 odd2) 12(f2 i2 odd2) 13(f2 i3 odd2); MATCHES Lean
+  rd_hop schedule 0 (a): tier 0 pulses after n = 1(f0 i1 odd1) 4(f0 i4 odd1) 6(f1 i1 odd1) 9(f1 i4 odd1) 11(f2 i1 odd1) 14(f2 i4 odd1); inverse at 14,11,9,6,4,1; tier 1 (tiers 2, encmask 2) at 1,4,6,9,11,14; MATCHES Lean; (b) reader at 1,4,6,9,11,14
+    G-RD2 bits, rd_hop(15) against fd_beat(1) in one instance: committed 0 differing doubles; (a) 0; (b) 0
+    P-RD2's text on the committed family: pulses after n = 1(f0 i1 odd1) 4(f0 i4 odd1) 6(f1 i1 odd1) 9(f1 i4 odd1) 11(f2 i1 odd1) 14(f2 i4 odd1) (MATCHES Lean); G-RD2 2592 differing doubles
+    P-RD2's text on the amended family (reads bit h+2): pulses after n = 3(f0 i3 odd2) 5(f0 i5 odd0) 8(f1 i3 odd2) 10(f1 i5 odd0) 13(f2 i3 odd2) (DIFFERS from Lean); G-RD2 2592 differing doubles
+    fd_hit(h-1) on the amended family (the old placement): pulses after n = 2(f0 i2 odd2) 5(f0 i5 odd0) 7(f1 i2 odd2) 10(f1 i5 odd0) 12(f2 i2 odd2) 15(f2 i5 odd0) (DIFFERS from Lean); G-RD2 2592 differing doubles
+  rd_hop schedule 1 (a): tier 0 pulses after n = 2(f0 i2 odd2) 3(f0 i3 odd2) 7(f1 i2 odd2) 8(f1 i3 odd2) 12(f2 i2 odd2) 13(f2 i3 odd2); inverse at 13,12,8,7,3,2; tier 1 (tiers 2, encmask 2) at 2,3,7,8,12,13; MATCHES Lean; (b) reader at 2,3,7,8,12,13
+    G-RD2 bits, rd_hop(15) against fd_beat(1) in one instance: committed 0 differing doubles; (a) 0; (b) 0
+    P-RD2's text on the committed family: pulses after n = 2(f0 i2 odd2) 3(f0 i3 odd2) 7(f1 i2 odd2) 8(f1 i3 odd2) 12(f2 i2 odd2) 13(f2 i3 odd2) (MATCHES Lean); G-RD2 2592 differing doubles
+    P-RD2's text on the amended family (reads bit h+2): pulses after n = 1(f0 i1 odd1) 2(f0 i2 odd2) 6(f1 i1 odd1) 7(f1 i2 odd2) 11(f2 i1 odd1) 12(f2 i2 odd2) (DIFFERS from Lean); G-RD2 2592 differing doubles
+    fd_hit(h-1) on the amended family (the old placement): pulses after n = 3(f0 i3 odd2) 4(f0 i4 odd1) 8(f1 i3 odd2) 9(f1 i4 odd1) 13(f2 i3 odd2) 14(f2 i4 odd1) (DIFFERS from Lean); G-RD2 2592 differing doubles
+  cube.mjs's walk on the amended reader: 0 encounters; reader bytes f0658d0d -> 15ff7152
+  mirror of the hosts at /tmp/claude-0/s/139123152730/scratchpad/work/amend1/paths/mirror: walkers.mjs reads rs_hit(1,step+1) and pins 40908bcd; collective.mjs pulses at r 1 and 2; clusters.mjs box min(L,12t+2)
+  mirror walkers.mjs (a) beat(): pulses after n = 2(f0 i2 odd2) 3(f0 i3 odd2) 7(f1 i2 odd2) 8(f1 i3 odd2) 12(f2 i2 odd2) 13(f2 i3 odd2); beat(true) at n = 13,12,8,7,3,2; rs_hit(1, x) returned 1 at x = 2,3,7,8,12,13; Lean's beat true; MATCHES Lean
+  mirror clusters.mjs (a) sample({N:2,L:4,beats:1}) (relative, even sector, jet): pulses after n = 2(f0 i2 odd2) 3(f0 i3 odd2) 7(f1 i2 odd2) 8(f1 i3 odd2) 12(f2 i2 odd2) 13(f2 i3 odd2); axes follow Lean's beat true; MATCHES Lean
+  mirror collective.mjs collective({N:3,L:4,rank:2,beats:1}): 15 travels on 6 hop tables (one table per (axis,size), consistent with Lean's beat true); pulses after n = 2(f0 i2 odd2) 3(f0 i3 odd2) 7(f1 i2 odd2) 8(f1 i3 odd2) 12(f2 i2 odd2) 13(f2 i3 odd2); MATCHES Lean
+  mirror collective.mjs pairReturn({N:3,L:6,depth:1,beats:1}) (travel_blocks): pulses after n = 2(f0 i2 odd2) 3(f0 i3 odd2) 7(f1 i2 odd2) 8(f1 i3 odd2) 12(f2 i2 odd2) 13(f2 i3 odd2); tables consistent true; MATCHES Lean
+  mirror collective.mjs collective beats 2: 30 travels; pulses after n (per beat) = 2,3,7,8,12,13,2,3,7,8,12,13
+  mirror collective.mjs transverseReturn({N:2,L:4,axis 0,transverse 1}) (state and two sidebands, three travels a step): pulse groups after n = 2,3,7,8,12,13; MATCHES Lean
+  L 12, twist (1.9,0.4,-2.2), schedule 0: committed against late {2,5,7,10,12,15} 0 differing doubles of 20736, against Lean's 20736; (a) against Lean's 0
+  L 12, twist (1.9,0.4,-2.2), schedule 1: committed against late {3,4,8,9,13,14} 0 differing doubles of 20736, against Lean's 20736; (a) against Lean's 0
+  edit 20_a: 20_encounter_simd.wat a9a15fa32324b5ff606a79086b8ec6f9ff3ffb3baee04c138a2b2520af14e1f0 -> 4b7f40b5d0e4429334f4b76150555f64ba3a3e37a8a4bcf792060758e7eb603f; 2 diff lines (- and +)
+  edit 20_b: 20_encounter_simd.wat a9a15fa32324b5ff606a79086b8ec6f9ff3ffb3baee04c138a2b2520af14e1f0 -> 93b69470c67ec5d56590f2de401f9ad45480080894f0b07747f63979173d9a31; 8 diff lines (- and +)
+  edit contact_a: contact.wat 78b22f31887d6fe250fbdf00d7b0c67e63ee1b0c386722b2a43411e3be3bc61c -> 0fa565e7b93f77281c6787ca9e612625340310f2a764c2561c7f231122909eb9; 2 diff lines (- and +)
+  edit contact_b: contact.wat 78b22f31887d6fe250fbdf00d7b0c67e63ee1b0c386722b2a43411e3be3bc61c -> a359af8ec2af4cc8f1dd38d4704517d0c6083b9d31333dcf4cb83a0576312e3f; 6 diff lines (- and +)
+  edit 60_b: 60_reader_simd.wat 772f56fd9a9d6ce5ba904e03fba24b8ff117a5b4dce17ee4c8ff0bcafb0ea42b -> b2d697880552569c625269301b7ec3abc7989b2b41ab312a80121b0a430ef321; 20 diff lines (- and +)
+  the edit (a) in $fd_hit:
+    1157c1157
+    <           (local.get $h))
+    ---
+    >           (i32.add (local.get $h) (i32.const 1)))
+  the edit (a) in $pair_run:
+    205c205
+    <     (local.set $hit (call $hit (i32.const 1) (local.get $h)))
+    ---
+    >     (local.set $hit (call $hit (i32.const 1) (i32.add (local.get $h) (i32.const 1))))
+
+## 12. clusters.mjs causal box: remaining path after the first PAIR_B pulse
+  committed (late): first pulse after n = 3 (X1 Y1 Z2), pos [1,1,2]; t=1: remaining 5,5,4, support at fixed parity 6x6x5, least even box 12; t=2: remaining 11,11,10, support at fixed parity 12x12x11, least even box 24; t=3: remaining 17,17,16, support at fixed parity 18x18x17, least even box 36; t=4: remaining 23,23,22, support at fixed parity 24x24x23, least even box 48
+  Lean (amended): first pulse after n = 2 (X1 Y1), pos [1,1,0]; t=1: remaining 5,5,6, support at fixed parity 6x6x7, least even box 14; t=2: remaining 11,11,12, support at fixed parity 12x12x13, least even box 26; t=3: remaining 17,17,18, support at fixed parity 18x18x19, least even box 38; t=4: remaining 23,23,24, support at fixed parity 24x24x25, least even box 50
+
+## 13. Every path, committed bytes
+  path | pulses after n | places per frame | oddCounts | verdict
+  rs_step pair 0 | 1,4,6,9,11,14 | 1,4 | 1 | MATCHES Lean
+  HITS pair 0 | 1,4,6,9,11,14 | 1,4 | 1 | MATCHES Lean
+  rs_prefix_pulses pair 0 | 1,4,6,9,11,14 | 1,4 | 1 | MATCHES Lean
+  rs_step pair 1 | 2,3,7,8,12,13 | 2,3 | 2 | MATCHES Lean
+  HITS pair 1 | 2,3,7,8,12,13 | 2,3 | 2 | MATCHES Lean
+  rs_prefix_pulses pair 1 | 2,3,7,8,12,13 | 2,3 | 2 | MATCHES Lean
+  ladder scene 14 pair 0 | 1,4,6,9,11,14 | 1,4 | 1 | MATCHES Lean
+  ladder scene 14 pair 1 | 2,3,7,8,12,13 | 2,3 | 2 | MATCHES Lean
+  fd_beat schedule 0 | 2,5,7,10,12,15 | 2,5 | 0,2 | DIFFERS from Lean
+  fd_beat schedule 1 | 3,4,8,9,13,14 | 3,4 | 1,2 | DIFFERS from Lean
+  fd_beat schedule 2 | 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 | 1,2,3,4,5 | 0,1,2 | every sub-step n=1..15
+  rd_hop schedule 0 | 2,5,7,10,12,15 | 2,5 | 0,2 | DIFFERS from Lean
+  rd_hop tier 1 schedule 0 | 2,5,7,10,12,15 | 2,5 | 0,2 | DIFFERS from Lean
+  rd_hop schedule 1 | 3,4,8,9,13,14 | 3,4 | 1,2 | DIFFERS from Lean
+  rd_hop tier 1 schedule 1 | 3,4,8,9,13,14 | 3,4 | 1,2 | DIFFERS from Lean
+  cube.mjs rd_init encmask 0 |  | - |  | no pulse
+  pair_beat relative | 3,4,8,9,13,14 | 3,4 | 1,2 | DIFFERS from Lean
+  pair_beat full | 3,4,8,9,13,14 | 3,4 | 1,2 | DIFFERS from Lean
+  pair_ports(0) | 3,4,8,9,13,14 | 3,4 | 1,2 | DIFFERS from Lean
+  pair_ports(1) | 3,4,8,9,13,14 | 3,4 | 1,2 | DIFFERS from Lean
+  walkers.mjs beat | 3,4,8,9,13,14 | 3,4 | 1,2 | DIFFERS from Lean
+  clusters.mjs sample | 3,4,8,9,13,14 | 3,4 | 1,2 | DIFFERS from Lean
+  collective.mjs collective | 3,4,8,9,13,14 | 3,4 | 1,2 | DIFFERS from Lean
+  collective.mjs pairReturn | 3,4,8,9,13,14 | 3,4 | 1,2 | DIFFERS from Lean
+  collective.mjs transverseReturn | 3,4,8,9,13,14 | 3,4 | 1,2 | DIFFERS from Lean
+  tri.mjs host A | 2,5,7,10,12,15 | 2,5 | 0,2 | DIFFERS from Lean
+  tri.mjs host B | 3,4,8,9,13,14 | 3,4 | 1,2 | DIFFERS from Lean
+  tri.mjs host S | 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 | 1,2,3,4,5 | 0,1,2 | every sub-step
+  contactSequence |  | - |  | no hop
+  legacy.mjs chain | 3,4,8,9,13,14 | 3,4 | 1,2 | DIFFERS from Lean
+  fdref.mjs beat schedule 0 | 2,5,7,10,12,15 | 2,5 | 0,2 | DIFFERS from Lean
+  fdref.mjs beat schedule 1 | 3,4,8,9,13,14 | 3,4 | 1,2 | DIFFERS from Lean
+  kinetic walk.mjs PULSE | 3,4,8,9,13,14 | - |  | declared, used nowhere
+  encounter.rs PAIR_A | 1,4,6,9,11,14 | 1,4 | 1 | MATCHES Lean
+  encounter.rs PAIR_B | 2,3,7,8,12,13 | 2,3 | 2 | MATCHES Lean
+
+wall time 0.8 s; uptime at end: 17:27:03 up  3:11,  0 user,  load average: 1.02, 0.68, 0.47

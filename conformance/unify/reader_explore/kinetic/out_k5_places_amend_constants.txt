@@ -1,0 +1,22 @@
+one beat n*nu = 2.4212 cells^-1 frame^-1
+  tier 36: cell 2.693e-18 m, frame 8.976e-27 s, n for nu_water = 0.001950 per cell; mean free path there 2.886e-14 m; walkers per m^3 9.988e+49
+  tier 37: cell 8.078e-18 m, frame 2.693e-26 s, n for nu_water = 0.005850 per cell; mean free path there 2.886e-14 m; walkers per m^3 1.110e+49
+  tier 38: cell 2.423e-17 m, frame 8.078e-26 s, n for nu_water = 0.01755 per cell; mean free path there 2.886e-14 m; walkers per m^3 1.233e+48
+  tier 39: cell 7.270e-17 m, frame 2.423e-25 s, n for nu_water = 0.05265 per cell; mean free path there 2.886e-14 m; walkers per m^3 1.370e+47
+  tier 40: cell 2.181e-16 m, frame 7.270e-25 s, n for nu_water = 0.1580 per cell; mean free path there 2.886e-14 m; walkers per m^3 1.522e+46
+  tier 41: cell 6.543e-16 m, frame 2.181e-24 s, n for nu_water = 0.4739 per cell; mean free path there 2.886e-14 m; walkers per m^3 1.691e+45
+  tier 42: cell 1.963e-15 m, frame 6.543e-24 s, n for nu_water = 1.422 per cell; mean free path there 2.886e-14 m; walkers per m^3 1.879e+44
+  tier 43: cell 5.889e-15 m, frame 1.963e-23 s, n for nu_water = 4.265 per cell  (above the cell's three); mean free path there 2.886e-14 m; walkers per m^3 2.088e+43
+  tier 44: cell 1.767e-14 m, frame 5.889e-23 s, n for nu_water = 12.79 per cell  (above the cell's three); mean free path there 2.886e-14 m; walkers per m^3 2.320e+42
+stationary n*nu = 2.0698 cells^-1 frame^-1
+  tier 36: cell 2.693e-18 m, frame 8.976e-27 s, n for nu_water = 0.001667 per cell; mean free path there 3.376e-14 m; walkers per m^3 8.538e+49
+  tier 37: cell 8.078e-18 m, frame 2.693e-26 s, n for nu_water = 0.005001 per cell; mean free path there 3.376e-14 m; walkers per m^3 9.487e+48
+  tier 38: cell 2.423e-17 m, frame 8.078e-26 s, n for nu_water = 0.01500 per cell; mean free path there 3.376e-14 m; walkers per m^3 1.054e+48
+  tier 39: cell 7.270e-17 m, frame 2.423e-25 s, n for nu_water = 0.04501 per cell; mean free path there 3.376e-14 m; walkers per m^3 1.171e+47
+  tier 40: cell 2.181e-16 m, frame 7.270e-25 s, n for nu_water = 0.1350 per cell; mean free path there 3.376e-14 m; walkers per m^3 1.301e+46
+  tier 41: cell 6.543e-16 m, frame 2.181e-24 s, n for nu_water = 0.4051 per cell; mean free path there 3.376e-14 m; walkers per m^3 1.446e+45
+  tier 42: cell 1.963e-15 m, frame 6.543e-24 s, n for nu_water = 1.215 per cell; mean free path there 3.376e-14 m; walkers per m^3 1.607e+44
+  tier 43: cell 5.889e-15 m, frame 1.963e-23 s, n for nu_water = 3.646 per cell  (above the cell's three); mean free path there 3.376e-14 m; walkers per m^3 1.785e+43
+  tier 44: cell 1.767e-14 m, frame 5.889e-23 s, n for nu_water = 10.94 per cell  (above the cell's three); mean free path there 3.376e-14 m; walkers per m^3 1.984e+42
+water: 3.34e28 molecules per m^3 (998 kg/m^3, 18.015 g/mol): 3.3362e+28
+sound-like speed at every tier: 7.7070e+7 m/s; water 1482 m/s; ratio 52004

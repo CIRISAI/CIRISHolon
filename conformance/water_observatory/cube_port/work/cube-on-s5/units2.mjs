@@ -1,0 +1,23 @@
+// Extra arithmetic for cube-on-s5.md. Cell and frame: conformance/omega/FRAME_SUMMARY.txt:27-28.
+const CELL = 1.794161e-35, FRAME = 5.984677e-44, l3 = (x) => Math.log(x) / Math.log(3);
+const side = 18.630983, floor = -10.815491, ceil = 12.0, E = side / 3;
+const row = (k, v) => console.log(k.padEnd(34), v);
+row('bond 0.9572 A cells', (0.9572e-10 / CELL).toExponential(5));
+row('bond 0.9572 A tier by length', l3(0.9572e-10 / CELL).toFixed(4));
+row('bond reader frame (s)', ((0.9572e-10 / CELL) * FRAME).toExponential(5));
+row('stretch 9.12 fs frames', (9.12e-15 / FRAME).toExponential(5));
+row('S5a check 20 fs tier', l3(20e-15 / FRAME).toFixed(4));
+row('z faces (floor + iE)', [1, 2, 3].map((i) => (floor + i * E).toFixed(4)).join(', '));
+row('x faces drawn (0, E, 2E-L)', [0, E, 2 * E - side].map((v) => v.toFixed(4)).join(', '));
+row('seam L/2', (side / 2).toFixed(4));
+row('faces x, y, z, total', [3 * 3 * 4, 3 * 3 * 4, 3 * 3 * 3, 36 + 36 + 27].join(', '));
+row('grid lines (5x5 per axis pair)', 3 * 25);
+row('sigma_v (A/ps) at 300 K', Math.sqrt(0.0083144626 * 300 / 18.015 * 100).toFixed(3));
+row('F one molecule, h 0.25 (1/ps)', (Math.sqrt(0.0083144626 * 300 / 18.015 * 100) / 0.5).toFixed(2));
+row('ring 32 checks bytes', 32 * 144 * 6 * 8);
+row('memory both modules (bytes)', 489 * 65536 + 549 * 65536);
+row('marks bytes max', 576 * 52);
+row('overlay records max, bytes', [12 + 12 + 75 + 99, (12 + 12 + 75 + 99) * 52].join(', '));
+row('window clamp |cx| max, half-slab', (side / 2 - 0.25 * side).toFixed(4));
+row('window clamp |cx| max, one box', (side / 2 - E / 2).toFixed(4));
+row('mt (amu)', ((15.9994 + 1.008) + 1.008).toFixed(4));

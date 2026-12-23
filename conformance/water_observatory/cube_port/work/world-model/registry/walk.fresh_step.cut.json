@@ -1,0 +1,74 @@
+{
+  "spec": "ciris/hsl/0",
+  "statement": "cut",
+  "id": "walk.fresh_step",
+  "name": "a fresh reader each step",
+  "plain": "The fifteen places of the beat taken one at a time; a new reader starts at every step (Definition 1.10 of One walk).",
+  "kind": "grouping",
+  "cycles": [
+    {
+      "id": "beat",
+      "length": 15,
+      "unit": "step"
+    }
+  ],
+  "groups": {
+    "cycle": "beat",
+    "parts": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ],
+      [
+        8
+      ],
+      [
+        9
+      ],
+      [
+        10
+      ],
+      [
+        11
+      ],
+      [
+        12
+      ],
+      [
+        13
+      ],
+      [
+        14
+      ],
+      [
+        15
+      ]
+    ]
+  },
+  "definition": [
+    {
+      "path": "papers/one_walk/one_walk.tex",
+      "digest": {
+        "alg": "sha-256",
+        "value": "c03e506b418896c4bf87da7ba2d4011e01f2011877feaa8825eb6cd26b6a9a7e"
+      }
+    }
+  ]
+}

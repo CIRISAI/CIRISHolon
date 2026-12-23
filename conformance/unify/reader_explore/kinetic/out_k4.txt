@@ -1,0 +1,34 @@
+zone N=96: {"N":96,"v2":0.19799534248030015,"vx2":0.0659984474934367,"px2":3.289511160154385,"pa2vb2":[0.1411915593381785,0.14119155933817837,0.1411915593381849,0.14119155933818542,0.14119155933818492,0.14119155933818572],"vx2vy2":0.0036101639287632265}
+<v^2>=0.197995 (cells/frame)^2; c_s=sqrt(<v^2>/3)=0.25690 cells/frame; rms speed 0.44497; <p_a^2 v_b^2> mean of six=0.141192 (k3 normalised with 0.141192)
+six incoherent pulses: 6*(1/4)Tr|C-1|^2 = 0.054143 cells^3/beat = 0.018048 cells^3/frame; kernel one-beat (L=24) 0.055625 +- 0.000546 cells^3/beat; ratio 1.0274
+walk units: cell*c = 5.3820e-27 m^2/s, c = 3.0000e+8 m/s; water 20 C: nu/c_s = 6.7679e-10 m, Sc = 501
+
+== rate constants, cells^3/frame: one beat (coherence dropped each beat), L=24
+{"out":0.018542,"v":0.018864,"J":0.01705,"P":0.016215,"eta":0.017875,"etaN":0.005775}
+ratios to gamma_out: v 1.017  J 0.920  P(umklapp) 0.875  eta 0.964  eta, normal processes only 0.311;  gamma_P/gamma_eta = 0.907
+n*nu = <p_a^2 v_b^2>/(<p_a^2> gamma_eta) = 2.4010 /cell/frame  [lattice-gas form c_s^2/gamma_eta = 3.6923]
+n*D_self = <v^2>/(3 gamma_v) = 3.4987;  n*D_density = c_s^2/gamma_J = 3.8708;  n*mean free path = v_rms/gamma_out = 23.998 cells;  Schmidt-like nu/D_self = 0.686 [1.055 in the lattice-gas form]
+shear decay Gamma(q) = n*gamma_P + nu q^2: viscous term exceeds the q=0 loss only for q > 0.0822*n per cell; hydrodynamics needs q << 1/mfp = 0.0417*n per cell; ratio 1.97
+density mode w^2 + i w n gamma_J - c_s^2 q^2 = 0: propagates only for q > n*gamma_J/(2 c_s) = 0.0332*n per cell (wavelength < 189/n cells = 7.9 mean free paths)
+ n/cell | nu cells^2/frame | D_self | nu/c_s cells | mfp cells | mean free time frames | spacing n^-1/3 | (nu/c_s)/spacing || tier j of nu_water | tier cell m | similarity cell a m | tier-equivalent | tick t s | a/t m/s
+ 0.01389 | 172.871 | 251.905 | 672.907 | 1727.88 | 3883.2 | 4.160 | 161.750 || 37.79 | 1.934e-17 | 1.006e-12 | 47.68 | 1.743e-16 | 5769
+ 0.12500 | 19.208 | 27.989 | 74.767 | 191.99 | 431.5 | 2.000 | 37.384 || 39.79 | 1.741e-16 | 9.052e-12 | 49.68 | 1.569e-15 | 5769
+ 1.00000 | 2.401 | 3.499 | 9.346 | 24.00 | 53.9 | 1.000 | 9.346 || 41.69 | 1.392e-15 | 7.242e-11 | 51.57 | 1.255e-14 | 5769
+ 3.00000 | 0.800 | 1.166 | 3.115 | 8.00 | 18.0 | 0.693 | 4.493 || 42.69 | 4.177e-15 | 2.172e-10 | 52.57 | 3.766e-14 | 5769
+density at which (nu/c_s)/spacing = 2.2 (water's N6 value): n = 8.76 per cell (the cell holds three)
+tier reader at the nu_water tier: sound-like speed c_s*c = 7.707e+7 m/s = 5.200e+4 x water's; frames per similarity tick = 52004
+
+== rate constants, cells^3/frame: stationary (beats 4..8, coherence kept), L=24
+{"out":0.021684,"v":0.02128,"J":0.018053,"P":0.018294,"eta":0.020881,"etaN":0.007125}
+ratios to gamma_out: v 0.981  J 0.833  P(umklapp) 0.844  eta 0.963  eta, normal processes only 0.329;  gamma_P/gamma_eta = 0.876
+n*nu = <p_a^2 v_b^2>/(<p_a^2> gamma_eta) = 2.0553 /cell/frame  [lattice-gas form c_s^2/gamma_eta = 3.1606]
+n*D_self = <v^2>/(3 gamma_v) = 3.1014;  n*D_density = c_s^2/gamma_J = 3.6558;  n*mean free path = v_rms/gamma_out = 20.520 cells;  Schmidt-like nu/D_self = 0.663 [1.019 in the lattice-gas form]
+shear decay Gamma(q) = n*gamma_P + nu q^2: viscous term exceeds the q=0 loss only for q > 0.0943*n per cell; hydrodynamics needs q << 1/mfp = 0.0487*n per cell; ratio 1.94
+density mode w^2 + i w n gamma_J - c_s^2 q^2 = 0: propagates only for q > n*gamma_J/(2 c_s) = 0.0351*n per cell (wavelength < 179/n cells = 8.7 mean free paths)
+ n/cell | nu cells^2/frame | D_self | nu/c_s cells | mfp cells | mean free time frames | spacing n^-1/3 | (nu/c_s)/spacing || tier j of nu_water | tier cell m | similarity cell a m | tier-equivalent | tick t s | a/t m/s
+ 0.01389 | 147.980 | 223.299 | 576.020 | 1477.45 | 3320.4 | 4.160 | 138.461 || 37.94 | 2.259e-17 | 1.175e-12 | 47.82 | 2.037e-16 | 5769
+ 0.12500 | 16.442 | 24.811 | 64.002 | 164.16 | 368.9 | 2.000 | 32.001 || 39.94 | 2.033e-16 | 1.057e-11 | 49.82 | 1.833e-15 | 5769
+ 1.00000 | 2.055 | 3.101 | 8.000 | 20.52 | 46.1 | 1.000 | 8.000 || 41.83 | 1.627e-15 | 8.460e-11 | 51.71 | 1.466e-14 | 5769
+ 3.00000 | 0.685 | 1.034 | 2.667 | 6.84 | 15.4 | 0.693 | 3.846 || 42.83 | 4.880e-15 | 2.538e-10 | 52.71 | 4.399e-14 | 5769
+density at which (nu/c_s)/spacing = 2.2 (water's N6 value): n = 6.93 per cell (the cell holds three)
+tier reader at the nu_water tier: sound-like speed c_s*c = 7.707e+7 m/s = 5.200e+4 x water's; frames per similarity tick = 52004

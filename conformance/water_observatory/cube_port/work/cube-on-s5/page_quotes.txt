@@ -1,0 +1,40 @@
+> Space is cells. Time is frames. A pattern moves at most one cell a frame. That is the speed of light.
+>
+> A frame is five steps. Three frames make a beat of fifteen steps. On the beat, the three directions get the same steps.
+>
+> A reader looks at the walk at a width. The finest reader sees every half cell. A reader three times as wide sees blocks. Its frame is three of the walk's frames. With nothing added to the walk, the wider reader sees the same walk. It is three times bigger.
+>
+> Water sits higher up. Here a kernel runs 144 water molecules. Its law is TIP3P, a model fitted to water in 1983. The kernel declares it; it is not worked out from the walk. Inside your window the kernel works out every atom. Outside it, a group that stays together is carried as one. Every hand-over is written in a ledger.
+>
+> This page draws two rows of the ladder: the walk, and water. The rows between are named below, with what each one takes from the row below.
+> Red ball: oxygen. Small white ball: hydrogen. Big white ball: a group carried as one. Faint bubble: a group drawn in full.
+> The water law here is TIP3P, a model fitted to water in 1983. The kernel declares it; it does not derive it. Every ball carries that mark.
+> Start reading when a frame starts. Then the reader misses a long wave by very little. Start inside a frame, and it misses by much more.
+> Your window is where the kernel works out every atom. Move it or resize it, and groups are handed down to full detail, or up to one ball.
+>
+> A group is handed over whole, or not at all. If your window cuts a group, the kernel refuses and counts it.
+>
+> A move takes effect at the kernel's next step.
+>
+> The walk's reader changes only the picture. Your window changes the motion outside it: a carried group moves as one.
+> The kernel takes 8 steps, then checks which box each molecule is in. A molecule can join a group after 3 checks in a row in one box. It needs at least one other that did the same.
+>
+> The 8, the 2 and the 3 are the kernel's declarations. The walk's 5 and 3 are its own. Five steps is the least a frame can have (proved). Three frames make a beat.
+> **How far up is water?** It depends on what you count. Each count below is on the record.
+>
+> - **Rows of the record's tower.** Fold, nucleus, atom, molecule. The molecule is the third row above the fold.
+> - **The kernel's rungs.** The walk is rung 0. Water is rung 5: the kernel writes 5 in its ledger's tier column for every water row. That is a count of rungs, not a derivation. Counted from rung 2, the fold's, water is three rungs up.
+> - **What is carried.** The register certifies one tier, the fluid element, and it is read from the molecule. Nothing derived reaches the molecule from the fold: the nucleus is declared, and chemistry takes nothing worked out from it.
+> - **Size, in the walk's own reader.** One bond is 3^51.8 cells across. A reader that wide reads frames of 3.2 × 10⁻¹⁹ s. The bond's fastest motion takes 9.12 fs, 3^61.2 frames, in water; the kernel holds the bond rigid. No one reader holds both.
+> - **The drawn ladder.** Water is 14 rungs above the walk. No link between them is a function.
+>
+> So "three up" is right when you count the tower's rows from the fold, or the kernel's rungs from the fold's rung. Counted from the walk, water is rung 5.
+> One cell a frame is the top speed. On the beat the three directions are alike.
+> The water kernel runs TIP3P, a model fitted to water (Jorgensen and others, 1983). The kernel declares that law. It derives the carried law: outside your window, a group moves as one, and its inner motion is banked until the window comes back.
+> On the engine's derived model of water (not water, and not this page's TIP3P), a fluid element's view on its faces closes: its error is 0.180, give or take 0.058, under a 200 m/s push.
+> Water as a smooth flow is the top row of the record's tower. Its viscosity was read once, from a driven shear. The cube's own motion is fenced, not measured.
+>
+> The one viscosity read is 4.4 × 10⁻⁴ Pa s, at one wave number, on the engine's derived model of water (not water, and not this page's TIP3P).
+>
+> The derived model's long-wave value needs 8,000 to 67,000 molecules at water's relaxation time, and more for this model. That run is owed.
+> Every ball is a 52-byte mark a kernel wrote. The box lines, your window and the chart are the page's own lines.

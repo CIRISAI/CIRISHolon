@@ -1,0 +1,39 @@
+### C.3 The host module `docs/holon-draw/reader.mjs`
+
+Everything the page and the water cube need from the kernel tier, and nothing drawn. Every function that changes kernel state is a kernel call, except the three pieces of plumbing marked (P), which copy kernel bytes from one instance to another.
+
+```js
+import { loadKernel } from './kernel.js';
+
+export const NAMES = {            // the one place a kernel name is written; the water cube's `ABI` table is this one
+  // the family's
+  init: 'fd_init', setTwist: 'fd_set_twist', setCell: 'fd_set_cell', fieldPtr: 'fd_field_ptr', fieldBytes: 'fd_field_bytes',
+  side: 'fd_side', volume: 'fd_volume', norm2: 'fd_norm2', beat: 'fd_beat', beatInv: 'fd_beat_inv',
+  marksPtr: 'rs_marks_ptr', markCount: 'rs_mark_count',
+  // the prototype's
+  hop: 'rd_hop', hopInv: 'rd_hop_inv', phase: 'rd_phase', phaseReset: 'rd_phase_reset',
+  // K1 to K7
+  reader: 'rd_reader', conj: 'rd_conj', half: 'rd_half', halfInv: 'rd_half_inv', weight: 'rd_weight', drive: 'rd_drive',
+  tiers: 'rd_tiers', view: 'rd_view', viewPtr: 'rd_view_ptr', viewSide: 'rd_view_side',
+  marks: 'rd_marks', marksInfo: 'rd_marks_info', marksCap: 'rd_marks_cap', auxPtr: 'rd_aux_ptr',
+  hopcode: 'rd_hopcode', beats: 'rd_beats',
+  // the water cube's own (cube-port.md B3)
+  kick: 'rd_kick', mode: 'rd_mode', sideMax: 'rd_side_max',
+};
+export const KERNEL = { file: 'kernel_reader_simd.wasm', sha256: '', size: 0 };   // the digest and the size are written when the tier ships
+export const SITE_BYTES = 96, MARK_BYTES = 52, VIEW_BYTES = 192, INFO_BYTES = 64;
+export const SIMD_PROBE = new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]);
+                                            // cube-port.md B8's bytes; WebAssembly.validate gives true under Node 22 (wm12_join.mjs part C)
+
+export async function sha256hex(bytes)      // crypto.subtle.digest('SHA-256', bytes) as 64 hex digits: the browser's and Node 22's alike
+export async function fetchKernel(source)   // URL | Response | bytes -> Uint8Array
+export async function check(bytes, { simdOk = WebAssembly.validate(SIMD_PROBE), glOk = true } = {})
+                                            // -> null, or the refusal R9 (size or digest), R10 (simdOk false), R11 (glOk false).
+                                            //    R9 and R10 are decided before anything is instantiated.
+export async function make(bytes)           // -> K, one instance: await loadKernel(bytes, { marksPtrExport: NAMES.marksPtr, countExport: NAMES.markCount })
+export function has(K, key)                 // is NAMES[key] a function of this kernel
+export function needs(K, keys)              // -> null, or R7 naming the first key this kernel lacks
+```
+
+Each instance compiles the bytes again; the kernel is about 11 KB and five instances took 19 to 41 ms in all on the lead's prototype (`wm12_join.mjs` part D, shared machine).
+

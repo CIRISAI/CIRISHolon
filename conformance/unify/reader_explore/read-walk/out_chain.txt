@@ -1,0 +1,5 @@
+beat 1: <x^2> <y^2> <z^2> = 2.11320 2.16177 2.13809  <xy> 0.75738  D_slope mean 0.356281 cells^2/frame; D_xy slope 0.126229
+beat 2: <x^2> <y^2> <z^2> = 4.28910 4.33767 4.31399  <xy> 1.54546  D_slope mean 0.362650 cells^2/frame; D_xy slope 0.131347
+beat 3: <x^2> <y^2> <z^2> = 6.46500 6.51357 6.48989  <xy> 2.33353  D_slope mean 0.362650 cells^2/frame; D_xy slope 0.131346
+beat 6: <x^2> <y^2> <z^2> = 12.99270 13.04127 13.01759  <xy> 4.69776  D_slope mean 0.362650 cells^2/frame; D_xy slope 0.131346
+beat 12: <x^2> <y^2> <z^2> = 26.04808 26.09665 26.07297  <xy> 9.42617  D_slope mean 0.362649 cells^2/frame; D_xy slope 0.131344

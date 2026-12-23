@@ -1,0 +1,38 @@
+SPEC_READER amendment 1: independent check (2026-12-21, 21:56 to 22:00 UTC)
+Worktree /home/user/cirisai/cirisholon/.claude/worktrees/water-cube-relational-kernel, branch worktree-water-cube-relational-kernel.
+Scratch: /tmp/claude-0/s/139123152730/scratchpad/work/amend1/check/ (k/ amended build, old/ committed build, tier/, proto/ copy of the prototype, places.mjs, s2.mjs, *.out)
+
+VERDICT: STANDS
+
+1. Commit order. baa0639e (parent c325ec1e) holds one file, engine/kernel/SPEC_READER_AMEND1.md, 712 lines, sha256 1a3b730e...eaccd (matches). Four later commits (46861f3d, e9718a35, a7492a91, 7cb27251) belong to other workflows and touch none of the family's files. The code change is uncommitted: git status shows M on 20_encounter_simd.wat, contact.wat, walkers.mjs, collective.mjs, clusters.mjs, collective_boxes.mjs, the three rebuilt modules and docs/ladder/kernel_relational_simd.wasm. No commit after c325ec1e~1 touches src_relational_simd, src_contact_simd, the hosts or docs/ladder.
+
+2. The diff is the amendment's item 2.2 and nothing else. 20_encounter_simd.wat line 1157: (local.get $h)) becomes (i32.add (local.get $h) (i32.const 1))). contact.wat line 205: $hit(1, h) becomes $hit(1, h + 1). walkers.mjs: pin 474fa987 becomes 40908bcd (line 153) and rs_hit(1,step) becomes rs_hit(1,step+1) (line 186). collective.mjs line 286: r===2||r===3 becomes r===1||r===2. clusters.mjs lines 120-121 and collective_boxes.mjs line 43: 12*beats becomes 12*beats+2. File digests before and after equal item 2.2's for all six files (a9a15fa3->4b7f40b5, 78b22f31->0fa565e7, 91c78695->d3b29aa5, 7f8d3d96->6a0e7674, 778370aa->bc910995, 66327e04->a6021439). The other tracked change, engine/crates/holon-kernel-ref/src/lib.rs (+ pub mod water5), belongs to the S5a workflow.
+
+3. Clean rebuild (copies of the fragments and of build_relational_simd.sh in fresh directories; wasm-tools 1.264.0; load average 0.06):
+   amended: relational c6195249 (10,873 B), contact 26966504 (13,813 B), walkers 40908bcd (15,285 B): equal to item 2.3 and to the files on disk.
+   committed fragments (git show HEAD): 9bbe340a, a426bb25, 474fa987: equal to item 2.3's "committed" column.
+   tier (prototype build_reader_simd.sh, fragments 772f56fd and 555f3e6d): on the amended family 15ff7152, on the committed family f0658d0d. Both equal item 2.3. docs/ladder copy on disk is c6195249; docs/holon-draw copy on disk is 15ff7152.
+
+4. Places and reversibility, by my own probe (places.mjs): on the rebuilt tier, per hop, rd_hop(1) against rd_shift alone from the same random state; the hop table checked against Lean's StraightLine.frame; places from CubeWalk.pos written from the Lean source. theta pi/24, q -1/3, mix 0.25, L 8, 12, 24.
+   schedule 0: pulses after sub-steps 1,4,6,9,11,14; frame positions 1,4; oddCount 1 at all six (edge middles, pairA). Equal to six_pulse_geometry.
+   schedule 1: after 2,3,7,8,12,13; frame positions 2,3; oddCount 2 at all six (face middles, pairB).
+   schedule 2: after 1 to 15, every place.
+   Control on the committed family: schedule 0 at 2,5,7,10,12,15 (oddCount 2,0); schedule 1 at 3,4,8,9,13,14 (oddCount 2,1). This is the fault F7 named.
+   Fifteen rd_hop equal the rebuilt family's fd_beat(1): 0 differing doubles at every L and schedule.
+   Round trips, worst over the three schedules: fd_beat_inv(1) after fd_beat(1) 3.608e-16 to 4.996e-16; rd_hop_inv(15) the same values; 3 beats forward and back 6.661e-16 to 9.437e-16 (unit-scale random amplitudes in [-0.5, 0.5]).
+   Schedule 2: old against amended family, 3 beats, L 8, 12, 24: 0 differing doubles (item 2.4).
+
+5. Two headline numbers rerun (kernel c6195249 in the worktree, load average 0.06):
+   conformance/unify/rca_gauge_cone1/nodes_places_amend.mjs: 0.39 s; output byte-identical to nodes_places_amend.out (shifted identity worst 3.331e-16; identity at (pi/2,pi/2,0) and (pi/2,0,0) 1.259e-2 on every L and spin; plant least 1.12635450e-1).
+   conformance/unify/reader_explore/tier-reader/01_check_kernel_places_amend.mjs: 1.91 s; output byte-identical to out_01_check_kernel_places_amend.txt (54 cases, 0 differing bytes; reference inverse round trip 6.592e-17).
+   The hop reference there was written by the amendment's side; item 4's probe is independent of it and agrees.
+
+6. Prototype gates and plants, rerun on a copy of the prototype in my scratch, on my rebuilt tier 15ff7152.
+   t_reader.mjs (load average 0.08 before, 0.49 after; 37.1 s): G-RD1 to G-RD13 GREEN, ALL GREEN. G-RD2: 0 0 0 0 (forward, backward, against the reference at bit p + 1, globals). G-RD4 4.112e-16, 0.0069 of its bar. G-RD10 1.436e-15, 2.776e-17. G-RD12 (a) process reads 1.039, 1.009, 1.017 against the bar 1.4507; f 0.5187.
+   plants_reader_proto.mjs (load average 0.41 before, 0.86 after; 71.6 s): control 15ff7152 every check GREEN; 23 of 23 plants CAUGHT, with the same build prefixes and the same counts as build/amend1_plants.txt. P-RD2 (fd_hit(h - 1)) -> G-RD2 CAUGHT 10,755,248 / 10,719,161 / 23,665,660 / 0. P-RD2c (the family's old $fd_hit, built f0658d0d) -> G-RD2 (b) CAUGHT 0 / 0 / 23,665,660 / 0: the reference convicts what (a) cannot. P-RD12 -> G-RD12 CAUGHT, process reads 1.666, 1.693, 1.677 against 1.4507.
+
+7. Records and scope. No tracked file under conformance/ and no root document is modified; every rerun output is a new *_places_amend or *AMEND1 file, untracked. The commit names one file, the amendment. Nothing pushed; git stash not used by this check.
+
+Notes for the research lead (each once):
+ a. f, the premise of P-RD12's conviction (item 1.3: convicted while f > 0.349404). The amendment cites read 7's f of 0.4753 to 0.5345. Runs after the commit read f = 0.3517 (build/amend1_plants.txt, 21:12 UTC, load average 1.75 to 1.85), and in this check 0.5187, 0.6462 and 0.4731 (load average 0.3 to 0.9). The spread is 0.3517 to 0.6462. The lowest sits 0.0023 above the threshold. P-RD12 was caught in every run (reads 1.62 to 1.69), above the 1.4533 that f = 0.3517 predicts. The derived bar stands; the record of f should carry the wider spread.
+ b. docs/ladder/kernel_relational_simd.wasm already holds c6195249 in the working tree, uncommitted. Item 2.3 puts that copy in a commit of its own on the research lead's word. It has not been committed. docs/holon-draw/kernel_reader_simd.wasm (untracked) holds 15ff7152, while docs/water-cube/cube.mjs pins 7d533471; that pin already differed from the f0658d0d file before the amendment.

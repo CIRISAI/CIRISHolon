@@ -1,0 +1,39 @@
+Historical six-band replay: NOT-READ. No physical speed measurement.
+G-GC0 L=6 n=1,0,0 twist=0,0,0 referee=PAIR_B maxdiff=5.551e-16
+G-GC0 L=6 n=1,0,0 twist=0,0,0 referee=PAIR_A maxdiff=8.129e-2
+G-GC0 L=6 n=1,2,5 twist=0,0,0 referee=PAIR_B maxdiff=2.580e-15
+G-GC0 L=6 n=1,2,5 twist=0,0,0 referee=PAIR_A maxdiff=8.195e-2
+G-GC0 L=6 n=0,1,1 twist=0.3,-0.7,1.1 referee=PAIR_B maxdiff=9.664e-16
+G-GC0 L=6 n=0,1,1 twist=0.3,-0.7,1.1 referee=PAIR_A maxdiff=1.277e-1
+G-GC0 L=6 n=2,0,3 twist=1.9,0.4,-2.2 referee=PAIR_B maxdiff=2.304e-15
+G-GC0 L=6 n=2,0,3 twist=1.9,0.4,-2.2 referee=PAIR_A maxdiff=6.339e-2
+G-GC0 L=12 n=1,0,0 twist=0,0,0 referee=PAIR_B maxdiff=5.855e-16
+G-GC0 L=12 n=1,0,0 twist=0,0,0 referee=PAIR_A maxdiff=3.121e-2
+G-GC0 L=12 n=1,2,11 twist=0,0,0 referee=PAIR_B maxdiff=6.902e-15
+G-GC0 L=12 n=1,2,11 twist=0,0,0 referee=PAIR_A maxdiff=8.959e-2
+G-GC0 L=12 n=0,1,1 twist=0.3,-0.7,1.1 referee=PAIR_B maxdiff=1.433e-15
+G-GC0 L=12 n=0,1,1 twist=0.3,-0.7,1.1 referee=PAIR_A maxdiff=4.853e-2
+G-GC0 L=12 n=2,0,3 twist=1.9,0.4,-2.2 referee=PAIR_B maxdiff=2.179e-15
+G-GC0 L=12 n=2,0,3 twist=1.9,0.4,-2.2 referee=PAIR_A maxdiff=1.462e-1
+G-GC0 L=18 n=1,0,0 twist=0,0,0 referee=PAIR_B maxdiff=6.106e-16
+G-GC0 L=18 n=1,0,0 twist=0,0,0 referee=PAIR_A maxdiff=1.272e-2
+G-GC0 L=18 n=1,2,17 twist=0,0,0 referee=PAIR_B maxdiff=9.433e-15
+G-GC0 L=18 n=1,2,17 twist=0,0,0 referee=PAIR_A maxdiff=5.231e-2
+G-GC0 L=18 n=0,1,1 twist=0.3,-0.7,1.1 referee=PAIR_B maxdiff=1.690e-15
+G-GC0 L=18 n=0,1,1 twist=0.3,-0.7,1.1 referee=PAIR_A maxdiff=2.149e-2
+G-GC0 L=18 n=2,0,3 twist=1.9,0.4,-2.2 referee=PAIR_B maxdiff=3.122e-15
+G-GC0 L=18 n=2,0,3 twist=1.9,0.4,-2.2 referee=PAIR_A maxdiff=7.487e-2
+G-GC0 L=24 n=1,0,0 twist=0,0,0 referee=PAIR_B maxdiff=6.503e-16
+G-GC0 L=24 n=1,0,0 twist=0,0,0 referee=PAIR_A maxdiff=8.085e-3
+G-GC0 L=24 n=1,2,23 twist=0,0,0 referee=PAIR_B maxdiff=1.407e-14
+G-GC0 L=24 n=1,2,23 twist=0,0,0 referee=PAIR_A maxdiff=3.045e-2
+G-GC0 L=24 n=0,1,1 twist=0.3,-0.7,1.1 referee=PAIR_B maxdiff=1.900e-15
+G-GC0 L=24 n=0,1,1 twist=0.3,-0.7,1.1 referee=PAIR_A maxdiff=1.258e-2
+G-GC0 L=24 n=2,0,3 twist=1.9,0.4,-2.2 referee=PAIR_B maxdiff=2.832e-15
+G-GC0 L=24 n=2,0,3 twist=1.9,0.4,-2.2 referee=PAIR_A maxdiff=3.502e-2
+G-GC0 worst=1.407e-14 bar=1e-13 GREEN
+P-GC0 least=8.085e-3 bar>1e-2 NOT CONVICTED
+G-GC3 whole E_2=5.2111800502e+0 perturbative=5.2111800496e+0 diff=5.601e-10 bar=1e-6 GREEN
+P-GC3 wrong-sign hop E_2=8.9277282902e+0 diff=3.717e+0 bar>1e-3 CONVICTED
+gates G-GC0, G-GC3 and their plants: RED
+NOT-READ: a gate is red; no staked read taken.

@@ -1,0 +1,7 @@
+start <sigma.n> per walker: q32 1.000000000000 1.000000000000 1.000000000000  z-down -0.577350269190 -0.577350269190 -0.577350269190
+q32    theta=0pi/24  W3 0.00235421489924192  alike pair 0.0294266541798909  norm-1 5.46e-14  957 ms
+q32    theta=1pi/24  W3 0.00263128894699568  alike pair 0.0299997322672823  norm-1 -1.08e-14  916 ms
+zdown  theta=0pi/24  W3 0.00318834278732538  alike pair 0.0300773978233337  norm-1 0.00e+0  937 ms
+plant landing on the free-read clause |W3(z-down, off) - W3(q32, off)| = 8.34128e-4
+alike pair: |pair(z-down, off) - pair(q32, off)| = 6.50744e-4
+start clause landing per walker: |<sigma.n> + 1| = 0.422650

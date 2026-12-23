@@ -1,0 +1,41 @@
+# plants_amend.mjs (1ef46087) on the amended family write/fam_a, FAMILY=relational_a.wasm c6195249; 2026-12-21T18:53:40Z; node v22.23.5; uptime before: load average: 0.48, 0.24, 0.20
+G-RD1 the family is unchanged with reader calls in between: differing bytes on pages 0 to 47, differing returns: GREEN 0 0
+G-RD2 fifteen rd_hop equal fd_beat(1), 36 cases: differing bytes forward, backward, against the hop reference, family globals moved: GREEN 0 0 0 0
+G-RD3 a twin written in the contract's order, trig included, nothing taken from kernel memory, compared after every step on the header, both buffers of every tier, every view, TW, ROT, RDTAB after rd_mode, rd_kick and rd_read, and the records, count and cap after rd_marks: 4 stacks (18x3 twisted with origins, 18x3 every tier pulsed, 12x2 schedule 2, 54x4): differing bytes setup 0, view 0, sync 0, hop 0, defect 0, mode 0, kick 0, read 0, hopInv 0, marks 0; differing returns 0; total 0: GREEN 0
+G-RD10 the clocks over 225 hops out and back: wrong clock words; the return error of tier 0 in 2-norm and the largest component over the three tiers (bar 2040 u = 2.265e-13); the step before zero: GREEN 0 1.436e-15 2.776e-17 ok
+G-RD4 the driven frame closes, 18 cases: largest |view - coarse frame| per unit kept norm, and the largest value over its bar (95 kappa + 41) u, kappa the fine norm over the kept norm (largest kappa 5.695, bar there 6.462e-14): GREEN 4.112e-16 0.0069
+G-RD5 the third-order law, 15 twisted plane waves on 18 -> 6 synced at hop 0 and 210 synced at hops 1 to 14: largest |lattice - algebra|, and the largest value over its bar (560 + 1306 d) u (6.217e-14 at d = 0, 2.506e-13 at the largest d 1.2995); d/r^3 at r 0.0125, sync at hop 0: 100:0.0000 110:27.1913 111:31.2935 21-1:23.7702 .36.48.8:30.9561; d/r^2 at r 0.0125 on (0.36,0.48,0.8), sync at hop p: 1:3.7683 2:5.8666 3:5.6707 4:4.3053 5:0.3873 6:5.3620 7:4.3558 8:3.7106 9:4.7467 10:0.3858 11:5.6817 12:4.7814 13:5.3219 14:5.8464: GREEN 1.577e-14 0.0686
+G-RD5 note three beats in turn d/r^3 at r 0.0125 110:33.55(6.691e-17) 111:32.94(1.040e-16); two tiers 18 -> 6 -> 2 on (0.36,0.48,0.8) d/r^3 0.02:844.24(6.852e-17) 0.01:853.20(4.868e-17) 0.005:855.44(2.767e-17)
+G-RD5 note the order of the defect in r (log2 of the ratio at r 0.025/0.0125, 0.0125/0.00625) by sync hop: 0:2.998,3.000 1:1.903,1.951 2:2.030,2.014 5:3.000,3.000 7:2.105,2.055 10:2.994,2.998
+G-RD6 the view: differing bytes against reduce27 at tier 1; the whole-field ledger (bar (13 V + 124) u = 8.431e-12); one site keeps 1/27 then 1/729 (bar 2 u = 2.220e-16); an origin as a translation: differing amplitude bytes, and the largest W difference in units of u W (bar 108): GREEN 0 1.565e-14 6.939e-18 0 3.54
+G-RD7 the kick and the mode read: the weight of a site and copy kept by a kick, in units of u times the weight (bar 23); a kick undone, in units of u times the 2-norm of the site and copy (bar 17); mode zero against the family's totals, the largest difference (res0 (7 V + 5) u = 1.343e-12, res2 (4 V + 4) u = 7.678e-13 and (4 V + 6) u along z; res1 and res3 zero on bits); density waves (bar (V + 51) u = 1.975e-13), the Bessel identity about z, about x and y (bar (V + 55) u = 1.980e-13 each): GREEN 5.28 2.90 9.992e-16 4.552e-15 4.330e-15 2.609e-15
+G-RD8 the marks against the rule (written/lit: tier0:64/5832 tier0-cap:2048/5832 edge512:512/5832 edge513:513/5832 view1:216/216 price1:100/216 view2:8/8 price2:3/8 own1:216/216 own2:8/8 cap0:0/5832): wrong marks, wrong counts of lit sites, marks from a tier or a kind that does not exist, marks from an empty field, host appends through rs_put52 not as stated (written+appended 216+12 216+0 216+4 5+12 5+9 8+12); first tags 3001,3002,18,6,701,702,4001: GREEN 0 0 0 0 0
+G-RD9 a view, a price, a mode read and a draw move nothing (no field, no clock, no family byte): calls that moved something, walk with these calls against walk without: GREEN 0 equal
+G-RD11 the refusals and the header of the largest stack (54 -> 18 -> 6 -> 2): wrong codes, header: GREEN 0 ok [1,1,1,2,2,2,3,4,5,5,0] [1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,2,0,0,0,1,2,2,2,2,2,0,-1,-1]
+G-RD13 the read: differing bytes of the field and of the table against the contract's order with the contract's cis; closed-form error, undo and four quarter turns in units of u times the largest amplitude (bars 23, 20, 30); the record 0.885684 + 0.045337 i and spreads 1.280761 2.088295 1.253129 against the explorer's six printed decimals (bar 5e-7); the table against the host's cosine and sine, in units of u, no bar: 1.00: GREEN 0 0 0.96 0.96 4.82 4.42e-7
+ALL GREEN
+control (unplanted): every check GREEN
+P-RD0 (a bulk-memory instruction in rd_init) -> G-RD0: CAUGHT build exit 1:     0: bulk memory support is not enabled (at offset 0x2244)
+P-RD1 (the family's field pointer given back wrong) -> G-RD1: CAUGHT [b40cbc0c98fd0046] 181563 5
+P-RD2 (the schedule one sub-step late (the old places, in the tier)) -> G-RD2: CAUGHT [9da4f00bccc569a3] 10755248 10719161 23665660 0
+P-RD2c (the family's old places (in the family's fragment)) -> G-RD2: CAUGHT [f0658d0d01163715] 0 0 23665660 0
+P-RD2b (the forward pulse in the backward hop) -> G-RD2: CAUGHT [30f32f1e62bdafa3] 0 16391034 0 0
+P-RD3 (the view divided by root 27 in place of multiplied by its reciprocal (a last-bit change)) -> G-RD3: CAUGHT [1c0490c36b6f99a4] 6083484
+P-RD4 (a bare hop always of weight 1) -> G-RD4: CAUGHT [1180030d2cb606cd] 1.501e+0 24662536074241.8789
+P-RD5 (the coarse reader begins at its second frame) -> G-RD5: CAUGHT [b7967dc0f8e63a9c] 5.329e-1 3210892323505.7710
+P-RD6 (a higher tier's fine norm taken from what the tier below kept) -> G-RD6: CAUGHT [b62f43e1efb7bd1f] 0 9.641e-1 9.630e-1 0 3.54
+P-RD6b (the twist turned the wrong way on a child past the x edge) -> G-RD6: CAUGHT [b4bc460471c0be1b] 0 1.565e-14 6.939e-18 3044 3.54
+P-RD7 (the kick about z turns up and down the same way) -> G-RD7: CAUGHT [f1b313a815121159] 5.28 2.88 9.992e-16 4.552e-15 3.688e-1 2.609e-15
+P-RD7b (the mode read with the phase unconjugated in the density) -> G-RD7: CAUGHT [ca3f6ff981209ebb] 5.28 2.90 9.992e-16 1.000e+0 4.330e-15 2.609e-15
+P-RD8 (the lightest ranked first) -> G-RD8: CAUGHT [802cb6c219daebd1] 3688 0 0 0 0
+P-RD8b (the kind left to the family's style table) -> G-RD8: CAUGHT [da6a6605b79a4068] 3688 0 0 0 0
+P-RD9 (the defect written over the beat count) -> G-RD9: CAUGHT [e5abcf3ffc4efa8f] 3 differ
+P-RD10 (the backward clock wraps to hop 13) -> G-RD10: CAUGHT [f0e502f19c9542c1] 691 1.415e+0 2.008e-2 wrong
+P-RD11 (a side of 56 accepted) -> G-RD11: CAUGHT [0a3e7711d0bb90f6] memory access out of bounds
+P-RD8c (the count of lit sites stops at the cap) -> G-RD8: CAUGHT [e6235d86dba08db3] 0 11 0 0 0
+P-RD11b (the hop table answers for a sixteenth hop) -> G-RD11: CAUGHT [b279fa334ffd8f00] 1 ok [1,1,1,2,2,2,3,4,5,5,0] [1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,2,0,0,0,1,2,2,2,2,2,0,9,-1]
+P-RD13 (the read's axis with y unconjugated on the upper row (not Hermitian)) -> G-RD13: CAUGHT [bfe55f98157d384a] 73792 0 1993030870634852.00 752821983313681.38 5463416804855242.00 1.42e-1
+P-RD8d (the marks call closes the buffer at the count of lit sites) -> G-RD8: CAUGHT [a9cae1c3c87e2efe] 0 0 0 0 5
+P-RD8e (the lighter sphere taken one mark early) -> G-RD8: CAUGHT [64a3b05a9e046ebb] 512 0 0 0 0
+every plant caught
+exit 0; wall 17 s; uptime after: load average: 0.52, 0.26, 0.21

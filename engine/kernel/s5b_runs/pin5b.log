@@ -1,0 +1,21 @@
+wrote kernel/src_s5/9b_table5b.wat (2172 bytes; unchanged): MOLTYPE5 FNV 0xcffd79a0571eae74
+the scripts: 0.1 s
+wrote kernel/pins5b.json (31378 bytes)
+  scene4   SHAKE max 44 sweeps, 0 at 200; round ties 0; ledger peak 4; list misses 0; walls pushed at 41 of 41 passes
+  types5   SHAKE max 53 sweeps, 0 at 200; round ties 0; ledger peak 6; list misses 0; walls pushed at 79 of 113 passes
+  types5b  SHAKE max 50 sweeps, 0 at 200; round ties 0; ledger peak 0; list misses 0; walls pushed at 0 of 9 passes
+  alloc5   SHAKE max 51 sweeps, 0 at 200; round ties 0; ledger peak 2; list misses 0; walls pushed at 0 of 33 passes
+  scene4: coarse flags and epot at the eight steps under the empty box: 11 1.129654, 11 1.075698, 11 1.021607, 11 0.967531, 11 0.913621, 11 0.860025, 11 0.806892, 11 0.754371
+  scene4: live 1 across 0 refusals 0 transitions 4 fine 32 skip 8; ledger rows 4
+    ledger row t 24 tier 5 dir 1 quantity -4.3515926066674 price 2
+    ledger row t 25 tier 5 dir 3 quantity 0.9176524423280 price 1
+    ledger row t 32 tier 5 dir 2 quantity 4.3515926066672 price 2
+    ledger row t 33 tier 5 dir 3 quantity -1.3289377447525 price 1
+  types5: init 1 (0 refusals), ext 1.2, types 0/1/2: 58/58/28; past the floor at the start: molecule 49 (type 2) by 0.3094, molecule 115 (type 1) by 0.4951
+  types5: T after step 1 545.50 K, after step 64 811.79 K; constraint deviation 2.862e-13 after the steps, 2.790e-13 after the frames; third slots zero: true
+  types5: after 6 frames live 18, transitions 66, refusals 314, across 11, ledger rows 6, marks 276
+  types5b: init 1, ext 0.9572; refused rows (ret, init_refusals): [(0, 1), (0, 1), (1, 0)]
+  alloc5 before the third close: m_frame 576, live 0, composites 144; Ring 24, 48, 72, 96, 120, 144; Bits 24, 48, 72, 96, 120, 144
+  alloc5 after the third close: m_frame 512, live 16, composites 80; Ring 16, 26, 35, 45, 58, 80; Bits 24, 48, 67, 73, 77, 80
+  alloc5: Mirror's m_alloc equals holon_draw's Ring and Bits at all 25 calls: true; mode 2: m_alloc(1, 216) took 67, after the frame live 22, transitions 72, refusals 0, coarse molecules 72 (handed 72)
+exit 0

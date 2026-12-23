@@ -1,0 +1,327 @@
+fork base 65e35171: 15 of 15 files equal, 00_memory.wat's first 3766 bytes equal, the sixteen build to 63b2e2fd0bae39730cf0bd20db5be8b672f042e4cd9e9fd15b27a6ee206baaae
+staged build/s5_m9: 15 files from 65e35171, pins.json (bf71fa38ee54a09e27998a794ab62bde266299f1c7e9a4c77e63c88d0909aa7c), src/ = src_s5/ (18 files)
+---- node gate.mjs kernel_s5.wasm
+K1 PASS
+K2 PASS
+K3 PASS  (kernel half: m2/t^2 within 2% of 1-b, and m2 bits via K1 pins; $atan/$cdf/$bin_mass are not exported, so the coarse marks' bytes in the zoom script (4 coarse steps) are what prove them)
+K4 PASS
+K5 PASS
+K6 PASS  (imports=0 pages=489->489)
+K7 PASS  (NaN part only (no pinned or computed f64 is NaN); the SIMD-off validation is build.sh's)
+X1 PASS
+X2 PASS
+S0 kernel gates: 9/9
+K8 kernel: size_bytes=163229 min_mean_frame1_ms=0.007272 (straight, a=0.9, 20 repeats)
+---- node gate.mjs kernel_s5.wasm exit 0
+---- node gate2.mjs kernel_s5.wasm
+G1 bits: PASS
+G2 conservation: PASS
+G3 derived tables: PASS  (kernel half; the referee half is run by pin2)
+G4 fine meets coarse: PASS
+G5 acuity: PASS
+G6 closure: PASS
+G7 one holon: PASS
+G8 regime: PASS  (imports=0 pages=489->489; S0's and S1's gates (gate.mjs, gate3.mjs) are run separately)
+S2 kernel gates: 8/8
+G9 cost: wasm_bytes=163229 us_per_g_frame1=1.6 (straight2(1), best of 5)
+---- node gate2.mjs kernel_s5.wasm exit 0
+---- node gate3.mjs kernel_s5.wasm
+J1 bits: PASS
+J2 conservation: PASS
+J3 derived table: PASS
+J4 fine meets coarse: PASS  (fine/coarse m2 at frame 13: 1.0052, 1.0109, 1.0227)
+J5 acuity: PASS
+J6 one holon: PASS
+J7 regime: PASS  (imports=0 pages=489->489; S0 gate.mjs 9 of 9 is run separately)
+Y1 exact: PASS
+Y2 tie: PASS  (131072 values compared)
+Y3 device: run gpu/check.mjs on gpu/exact3.html
+S1 kernel gates: 9/9
+J8 cost: wasm_bytes=163229 us_per_w3_frame1=3080.2 (straight3, best of 5) us_per_w3_frame1_marks_suppressed=2926.8 (w3_set_budget(1, 262144))
+---- node gate3.mjs kernel_s5.wasm exit 0
+---- node gate3n.mjs kernel_s5.wasm
+N1 bits: PASS
+N2 the declared table: PASS  (kernel half; the referee half is run by pin3n)
+N3 the sum rule: PASS
+N4 the fence: PASS
+N5 the ledger: PASS
+N6 declared, and one holon: PASS
+N7 regime: PASS  (imports=0 pages=489->489; S0's, S1's and S2's gates (gate.mjs, gate3.mjs, gate2.mjs) are run separately)
+S3 kernel gates: 7/7
+N8 cost: wasm_bytes=163229
+---- node gate3n.mjs kernel_s5.wasm exit 0
+---- node gate4.mjs kernel_s5.wasm
+A0 the record: run by `cargo test` (holon-kernel-ref tests/kernel4_ref.rs), not here
+A1 bits: PASS  (acuity4(0), acuity4(1) and fence4 against the Mirror(exp_k) pins)
+A2 the tables: PASS  (kernel half; every knot against PotentialTable is the referee's; exp_k differs from the host's exp at 3 of 4101 arguments, max 1 ulp)
+A3 ACUITY-B held: PASS
+A4 conservation: PASS
+A5 fine meets coarse: PASS
+A6 closure, the fence: PASS
+A7 one holon per composite: PASS
+A8 regime: PASS  (imports=0 pages=489->489; the validator flags are build.sh's; S0's, S1's, S2's and S3's gates are run separately)
+S4 kernel gates: 8/8
+A9 cost: wasm_bytes=163229 acuity4_run_ms=224
+---- node gate4.mjs kernel_s5.wasm exit 0
+---- bash plants.sh
+PLANT norm_reassociated: build failed unexpectedly: error: func 189 failed to validate
+
+Caused by:
+    0: SIMD support is not enabled (at offset 0x5c06)
+PLANT travel_two: build failed unexpectedly: error: func 189 failed to validate
+
+Caused by:
+    0: SIMD support is not enabled (at offset 0x5c06)
+PLANT coarse_wrong_coin: build failed unexpectedly: error: func 189 failed to validate
+
+Caused by:
+    0: SIMD support is not enabled (at offset 0x5c06)
+PLANT ledger_unposted: build failed unexpectedly: error: func 189 failed to validate
+
+Caused by:
+    0: SIMD support is not enabled (at offset 0x5c03)
+PLANT bank_not_restored: build failed unexpectedly: error: func 189 failed to validate
+
+Caused by:
+    0: SIMD support is not enabled (at offset 0x5bfe)
+PLANT skip_tagged: build failed unexpectedly: error: func 189 failed to validate
+
+Caused by:
+    0: SIMD support is not enabled (at offset 0x5c0b)
+PLANT math_import: build failed unexpectedly: error: func 190 failed to validate
+
+Caused by:
+    0: SIMD support is not enabled (at offset 0x5c1a)
+PLANT v128: K7 red (validate rejected the module)
+PLANT exact_swapped: build failed unexpectedly: error: func 189 failed to validate
+
+Caused by:
+    0: SIMD support is not enabled (at offset 0x5c06)
+PLANT exact_unwidened: build failed unexpectedly: error: func 189 failed to validate
+
+Caused by:
+    0: SIMD support is not enabled (at offset 0x5c09)
+plants: PROBLEMS
+---- bash plants.sh exit 1
+---- node plants2.mjs
+node:internal/errors:983
+  const err = new Error(message);
+              ^
+
+Error: Command failed: ./build.sh build/plant2_closure_removed build/plant2_closure_removed/kernel.wasm
+error: func 189 failed to validate
+
+Caused by:
+    0: SIMD support is not enabled (at offset 0x5bf9)
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at file://<repo>/engine/kernel/build/s5_m9/plants2.mjs:35:3
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    Buffer(0) [Uint8Array] [],
+    Buffer(101) [Uint8Array] [
+      101, 114, 114, 111, 114,  58,  32, 102, 117, 110,  99,  32,
+       49,  56,  57,  32, 102,  97, 105, 108, 101, 100,  32, 116,
+      111,  32, 118,  97, 108, 105, 100,  97, 116, 101,  10,  10,
+       67,  97, 117, 115, 101, 100,  32,  98, 121,  58,  10,  32,
+       32,  32,  32,  48,  58,  32,  83,  73,  77,  68,  32, 115,
+      117, 112, 112, 111, 114, 116,  32, 105, 115,  32, 110, 111,
+      116,  32, 101, 110,  97,  98, 108, 101, 100,  32,  40,  97,
+      116,  32, 111, 102, 102, 115, 101, 116,  32,  48, 120,  53,
+       98, 102,  57,  41,
+      ... 1 more item
+    ]
+  ],
+  pid: 6646,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(101) [Uint8Array] [
+    101, 114, 114, 111, 114,  58,  32, 102, 117, 110,  99,  32,
+     49,  56,  57,  32, 102,  97, 105, 108, 101, 100,  32, 116,
+    111,  32, 118,  97, 108, 105, 100,  97, 116, 101,  10,  10,
+     67,  97, 117, 115, 101, 100,  32,  98, 121,  58,  10,  32,
+     32,  32,  32,  48,  58,  32,  83,  73,  77,  68,  32, 115,
+    117, 112, 112, 111, 114, 116,  32, 105, 115,  32, 110, 111,
+    116,  32, 101, 110,  97,  98, 108, 101, 100,  32,  40,  97,
+    116,  32, 111, 102, 102, 115, 101, 116,  32,  48, 120,  53,
+     98, 102,  57,  41,
+    ... 1 more item
+  ]
+}
+
+Node.js v22.24.0
+---- node plants2.mjs exit 1
+---- node plants3.mjs
+node:internal/errors:983
+  const err = new Error(message);
+              ^
+
+Error: Command failed: ./build.sh build/plant3_order_12312 build/plant3_order_12312/kernel.wasm
+error: func 189 failed to validate
+
+Caused by:
+    0: SIMD support is not enabled (at offset 0x5c06)
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at file://<repo>/engine/kernel/build/s5_m9/plants3.mjs:41:3
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    Buffer(0) [Uint8Array] [],
+    Buffer(101) [Uint8Array] [
+      101, 114, 114, 111, 114,  58,  32, 102, 117, 110,  99,  32,
+       49,  56,  57,  32, 102,  97, 105, 108, 101, 100,  32, 116,
+      111,  32, 118,  97, 108, 105, 100,  97, 116, 101,  10,  10,
+       67,  97, 117, 115, 101, 100,  32,  98, 121,  58,  10,  32,
+       32,  32,  32,  48,  58,  32,  83,  73,  77,  68,  32, 115,
+      117, 112, 112, 111, 114, 116,  32, 105, 115,  32, 110, 111,
+      116,  32, 101, 110,  97,  98, 108, 101, 100,  32,  40,  97,
+      116,  32, 111, 102, 102, 115, 101, 116,  32,  48, 120,  53,
+       99,  48,  54,  41,
+      ... 1 more item
+    ]
+  ],
+  pid: 6685,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(101) [Uint8Array] [
+    101, 114, 114, 111, 114,  58,  32, 102, 117, 110,  99,  32,
+     49,  56,  57,  32, 102,  97, 105, 108, 101, 100,  32, 116,
+    111,  32, 118,  97, 108, 105, 100,  97, 116, 101,  10,  10,
+     67,  97, 117, 115, 101, 100,  32,  98, 121,  58,  10,  32,
+     32,  32,  32,  48,  58,  32,  83,  73,  77,  68,  32, 115,
+    117, 112, 112, 111, 114, 116,  32, 105, 115,  32, 110, 111,
+    116,  32, 101, 110,  97,  98, 108, 101, 100,  32,  40,  97,
+    116,  32, 111, 102, 102, 115, 101, 116,  32,  48, 120,  53,
+     99,  48,  54,  41,
+    ... 1 more item
+  ]
+}
+
+Node.js v22.24.0
+---- node plants3.mjs exit 1
+---- node plants3n.mjs
+node:internal/errors:983
+  const err = new Error(message);
+              ^
+
+Error: Command failed: ./build.sh build/plant3n_declared_bit_dropped build/plant3n_declared_bit_dropped/kernel.wasm
+error: func 189 failed to validate
+
+Caused by:
+    0: SIMD support is not enabled (at offset 0x5c06)
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at file://<repo>/engine/kernel/build/s5_m9/plants3n.mjs:26:3
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    Buffer(0) [Uint8Array] [],
+    Buffer(101) [Uint8Array] [
+      101, 114, 114, 111, 114,  58,  32, 102, 117, 110,  99,  32,
+       49,  56,  57,  32, 102,  97, 105, 108, 101, 100,  32, 116,
+      111,  32, 118,  97, 108, 105, 100,  97, 116, 101,  10,  10,
+       67,  97, 117, 115, 101, 100,  32,  98, 121,  58,  10,  32,
+       32,  32,  32,  48,  58,  32,  83,  73,  77,  68,  32, 115,
+      117, 112, 112, 111, 114, 116,  32, 105, 115,  32, 110, 111,
+      116,  32, 101, 110,  97,  98, 108, 101, 100,  32,  40,  97,
+      116,  32, 111, 102, 102, 115, 101, 116,  32,  48, 120,  53,
+       99,  48,  54,  41,
+      ... 1 more item
+    ]
+  ],
+  pid: 6724,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(101) [Uint8Array] [
+    101, 114, 114, 111, 114,  58,  32, 102, 117, 110,  99,  32,
+     49,  56,  57,  32, 102,  97, 105, 108, 101, 100,  32, 116,
+    111,  32, 118,  97, 108, 105, 100,  97, 116, 101,  10,  10,
+     67,  97, 117, 115, 101, 100,  32,  98, 121,  58,  10,  32,
+     32,  32,  32,  48,  58,  32,  83,  73,  77,  68,  32, 115,
+    117, 112, 112, 111, 114, 116,  32, 105, 115,  32, 110, 111,
+    116,  32, 101, 110,  97,  98, 108, 101, 100,  32,  40,  97,
+    116,  32, 111, 102, 102, 115, 101, 116,  32,  48, 120,  53,
+     99,  48,  54,  41,
+    ... 1 more item
+  ]
+}
+
+Node.js v22.24.0
+---- node plants3n.mjs exit 1
+---- node plants4.mjs
+node:internal/errors:983
+  const err = new Error(message);
+              ^
+
+Error: Command failed: ./build.sh build/plant4_dt_never_refined build/plant4_dt_never_refined/kernel.wasm
+error: func 189 failed to validate
+
+Caused by:
+    0: SIMD support is not enabled (at offset 0x5c06)
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at file://<repo>/engine/kernel/build/s5_m9/plants4.mjs:66:3
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    Buffer(0) [Uint8Array] [],
+    Buffer(101) [Uint8Array] [
+      101, 114, 114, 111, 114,  58,  32, 102, 117, 110,  99,  32,
+       49,  56,  57,  32, 102,  97, 105, 108, 101, 100,  32, 116,
+      111,  32, 118,  97, 108, 105, 100,  97, 116, 101,  10,  10,
+       67,  97, 117, 115, 101, 100,  32,  98, 121,  58,  10,  32,
+       32,  32,  32,  48,  58,  32,  83,  73,  77,  68,  32, 115,
+      117, 112, 112, 111, 114, 116,  32, 105, 115,  32, 110, 111,
+      116,  32, 101, 110,  97,  98, 108, 101, 100,  32,  40,  97,
+      116,  32, 111, 102, 102, 115, 101, 116,  32,  48, 120,  53,
+       99,  48,  54,  41,
+      ... 1 more item
+    ]
+  ],
+  pid: 6763,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(101) [Uint8Array] [
+    101, 114, 114, 111, 114,  58,  32, 102, 117, 110,  99,  32,
+     49,  56,  57,  32, 102,  97, 105, 108, 101, 100,  32, 116,
+    111,  32, 118,  97, 108, 105, 100,  97, 116, 101,  10,  10,
+     67,  97, 117, 115, 101, 100,  32,  98, 121,  58,  10,  32,
+     32,  32,  32,  48,  58,  32,  83,  73,  77,  68,  32, 115,
+    117, 112, 112, 111, 114, 116,  32, 105, 115,  32, 110, 111,
+    116,  32, 101, 110,  97,  98, 108, 101, 100,  32,  40,  97,
+    116,  32, 111, 102, 102, 115, 101, 116,  32,  48, 120,  53,
+     99,  48,  54,  41,
+    ... 1 more item
+  ]
+}
+
+Node.js v22.24.0
+---- node plants4.mjs exit 1
+S5a M9 joined kernel: fork base held; 5 of 10 gate and plant runs exit 0
+exit=1

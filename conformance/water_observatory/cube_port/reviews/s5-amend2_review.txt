@@ -1,0 +1,145 @@
+FIX-THEN-COMMIT
+
+Scope. This review covers the draft Amendment 2 to engine/kernel/SPEC_S5.md, read against the repository at a1e2dd82. The draft's "HEAD aca0c750" is that commit's ancestor, and nothing under engine/, CLAUDE.md, CAMPAIGNS.md or standard/ has changed between the two. I read SPEC_S5.md in full, SCAFFOLD.md section 15.4 (lines 494 to 577), engine/kernel/src/00_memory.wat, and every file and commit the draft cites. I changed nothing in the repository. I ran no S5 numerics: no exporter, no M0, no referee, no pin. The only runs below are the fork base's own S1 to S4 gates and plant harnesses (in scratch) and arithmetic on the contract's text.
+
+Option (i), the module, stands, and its evidence checks out (see the list at the end). Items 1 and 2 need the research lead's word. Everything else is a sentence edit; nothing needs a redraft.
+
+1. The stake's plant table contradicts its own gate definitions, and the draft says nothing about it. The plant run will report correct plants as WRONG.
+   This was already in the stake: SCAFFOLD.md:525-562, unchanged since 65e35171. It needs the lead's ruling.
+   - The rule (:525): "each must turn its FIRST-named gate red, and no gate outside its list".
+   - M1 (:515) reads Mirror's pins "after every call of quench5, slab5(0), slab5(1), framed5, fence5, wall5, wall5b and rows5". The pins of framed5 and fence5 include the marks digest (SPEC_S5.md:260, :272).
+   - M11 (:522) reads wall5b and rows5 "by bits after every step".
+   - rows5 is scene 1 under the rewritten rows: 64 steps with the bath on, pinned like slab5(0), so epot is pinned every step (SPEC_S5.md:267).
+   Those definitions force the following.
+   (a) M11 turns red for 8 plants whose lists leave it out, because rows5 (and wall5b) run the faulted code:
+       - `$m_round` written `f64.trunc` (:529). rows5's 144 molecules span the 18.631 A box, so pairs with |dx| or |dy| above L/2 take the wrong image.
+       - SHAKE's stop test at `1e-9` (:530).
+       - SHAKE's second correction divided by `MASS[a]` (:531).
+       - SCENE1 row 143 `om_z` (:533). rows5's `m_init(1, fnv1)` is refused, as slab5's is.
+       - Coulomb with `1.0/RC` dropped (:534). This changes epot, which rows5 pins every step.
+       - `flj_c` from `x6` alone (:535).
+       - The bath's `lambda` (:537).
+       - The kick written `f·(a·dt)` (:542).
+   (b) M1 turns red for 5 plants whose lists leave it out:
+       - `SIGMA`, `EPSILON` and `T0` read from literals (:539-540, listed "M11 only"). rows5 rewrites sigma = 3.0, epsilon = 0.7 and T0 = 280.0, and M1 reads rows5.
+       - `K_WALL` read from 40.0 (:541, listed "M11 (wall5b) only"). M1 reads wall5b.
+       - The DECLARED bit cleared (:559, listed "M7"). M1 reads the marks digests. S4's matching plant lists its bits gate (:432, "A7; also A1").
+   (c) M6 turns red for 3 plants whose lists leave it out, 2 by definition and 1 by arithmetic:
+       - The cell edge written `L/4.0` (:545, listed "M1; also M7 may"). fence5's oxygens sit at x = 7.2 and 11.6 (SPEC_S5.md:164). They land in ix = trunc(7.2/4.6577) = 1 and trunc(11.6/4.6577) = 2, so the element M6 reads is never born.
+       - The layer posting a ledger row every step (:558, listed "M4; also M1"). fence5's 56 framed steps post more than the four rows M6 reads.
+       - The H charge read from the O row (:538, listed "M11; also M1, M3"). With every site at -0.834, the shifted-force Coulomb of the fence's A-B pair on B is 264.27 kJ/mol/A along x. With the contract's charges it is 4.55. Rigid translation at dt = 0.0025 ps carries A to x = 5.580 A and B to 13.220 A within the 24 steps before the third close, out of the cell [6.2103, 12.4207). With the contract's charges they reach 7.154 and 11.646, inside. This is arithmetic on SPEC_S5.md section 4's scene 2, using Math.sin and leaving rotation out. It gives a scale, not a pin, and reads no staked quantity.
+   (d) MOL5 placed over VB5 (:562, listed "M9; also M1"):
+       - section 3's step writes `VB5 <- V5` in every step (SPEC_S5.md:124; `$m_ekmean` reads VB5 in the unframed slab5(0));
+       - its kick reads `coarse` in every step (:125).
+       So after its first step every script's kick reads velocity bytes as coarse flags. M3 (quench5) and M11 (wall5b, rows5) turn red, and M4, M6 and M7 read runs with a wrong kick.
+   That is 16 of the table's 35 plants, plus (d).
+   Fix, by the lead: either each list gains the gates its own definitions force (the lists above), or the rule changes. Carry the ruling as an item of this amendment, before plants5.mjs is written.
+
+2. Item 3 lowers a bar: section 1's force check becomes a sampled check.
+   SPEC_S5.md:32-33 reads: "The referee asserts that the kernel's init statements (section 4) run on these rows give WaterMd::lattice's r, v, f, epot by bits." SCAFFOLD's M0 (d) (:514) says "state".
+   - tip3p.rs:69, `f: Vec<[f64; 3]>,`, is private, and none of the public functions (tip3p.rs:53 to :444) returns it.
+   - tip3p.rs last changed at d57e4bc1, which is an ancestor of the stake commit a148983e. So f was private when section 1 was written. Section 1 asked for a comparison the API never allowed; it is not a case of the contract "no longer matching the tree".
+   The draft's substitute is weaker. The kick `v = v + ((f·a)·dt)` passes a one-ulp change in f into v only when the change crosses a rounding boundary of v. Take quench5's first stage (dt = 0.0005 ps):
+   - Oxygen (a = 100/15.9994), with |f| in [64, 128) kJ/mol/A and |v| in [2, 4) A/ps. One ulp of f (1.42e-14) moves the kick by 4.4e-17, against ulp(v) = 4.4e-16. The change reaches v about one time in ten.
+   - Hydrogen (a = 100/1.008), with |v| in [4, 8). The figures are 7.0e-16 against 8.9e-16, about eight times in ten.
+   "Mirror's F5 is pinned instead" mixes up two links. The F5 pin compares the kernel with Mirror (M1). Section 1 compares Mirror with WaterMd (M0 (d)). The pin is a sound addition to M1, but it replaces nothing.
+   Fix, one of:
+   (i) Give WaterMd a read-only accessor, appended at the end of tip3p.rs, committed alone before any S5 file. Appending at the end moves no line the contract cites (:20-47, :69, :114, :126, :133, :176, :198, :225, :298, :308, :358, :381, :397, :444, :468). Nothing pins tip3p.rs by digest: standard/registry/ladder.water.json:14 names it as "engine" with no hash. M0 (a) and (b) then re-prove the record, and section 1 stands as written.
+   (ii) The lead rules the narrowing, and the amendment says it narrows M0 (d) rather than fitting the contract to the tree.
+
+3. Item 2 moves branch (d) in one case, and leaves M0's command and the aftermath of branch (b) unstated.
+   The branches (SCAFFOLD.md:566-573) are read in order.
+   - When M0 (c) is red under debug only, (b) matches before (d), so the draft's clause adds nothing.
+   - When M0 (c) is green under both profiles and M0 (d)'s epot is red under debug only, the stake gives (d) ("the record or the referee's reading of it changed"), but the draft gives (b). A profile difference in x6 or x12 moves the forces, and so moves M0 (c) as well. An epot difference without one is exactly the case (d) exists for.
+   Strike "or in the `epot` of M0 (d) (`from_sites` evaluates the forces, `tip3p.rs:126`)" and "or (d)'s".
+   M0's command (SCAFFOLD.md:510, `cargo test -p holon-kernel-ref --test kernel5_ref`) runs debug only, but M0 (c) and section 1 need both debug and release. Name both commands and what each reads:
+   - M0 (a) in the release run only. This reading is sound: it is the exporter's own profile (export_water_slab.rs:6). Without it, a debug-only powi difference fires (a) and re-banks a record that release reprints exactly.
+   - M0 (b) to (f) in both runs.
+   After (b) fires, M0 (c) under debug compares Mirror on the release constants with a debug WaterMd, so it stays red. Yet (e), (f) and (g) each require M0 green. Branch (b) leaves that to its own amendment ("the amendment names it"), and this amendment does not pre-empt it. "pin5 writes CONST5 under --release" is section 1's own text ("read from the build that produced the record") and stays.
+
+4. "Branch (a) does not fire." reads a branch from a check that is not its gate.
+   - Branch (a) is read from M0 (a), which lives in tests/kernel5_ref.rs (SPEC_S5.md section 8). That file does not exist yet.
+   - What actually ran was the exporter binary, at aca0c750, in the architect's scratch.
+   - CLAUDE.md step 4 asks an amendment to say what was seen, and the "Seen" sentence does that.
+   Strike the branch sentence and read (a) when M0 runs. Write "at aca0c750" instead of "at HEAD aca0c750"; HEAD is now a1e2dd82.
+   The seen result itself checks out:
+   - The reprint is 21,180 bytes with one occurrence of the token.
+   - With `export_water.rs` restored, its sha256 is 8cc0b4686c312b3f76d78b68add9168aa70abd6f102a64ccb32c5a1b0f19376f, the record's (146 lines, 21,175 bytes), and lines 2 to 146 are identical.
+   - engine/rust-toolchain.toml is 1.95.0, glibc is 2.39, and the machine is x86_64.
+
+5. M9's reading lacks four bindings.
+   (a) The global names. Section 2 says only "Globals appended to `00_memory.wat` for each base" (SPEC_S5.md:76). Reading "S5's bases ... from the built module's globals" needs names, and the kernel author and the gates author are different people working blind (the plan, section 3). Bind the plan's list:
+       - `$HEAD0` at 0;
+       - `$CONST5`, `$SCENE0`, `$SCENE1`, `$R5`, `$V5`, `$F5`, `$RELV5`, `$MOL5`, `$ELEM5`, `$VB5`, `$CAND5`, `$ORDER5`, `$ROW5`, `$DEG5`, `$MARKS5` at section 2's bases;
+       - `$SPECIES5` at 0x1E60040 and `$TERM5` at 0x1E600C0;
+       - `$SCR5` at 0x1E8F800.
+       I checked that none of these names exists in the fork base.
+   (b) Equality, not only disjointness. Reading the bases from the module is right. Section 2's referee row reads the table (SPEC_S5.md:72), so it cannot convict the overlap plant, whose first-named gate is M9 (SCAFFOLD.md:562). But "pairwise disjoint and inside 0x1E90000" still passes a base moved to some other free place, and the header binds offsets ("Names, offsets and grouping are binding"). M9 should first read each global as equal to section 2's base (and to Amendment 1's for `$SCR5`), then check disjointness, and keep the referee's table row as well.
+   (c) The fork-base check. Item 1 states that src_s5/'s sixteen files are 65e35171's byte for byte. M9 should check it: the fifteen files equal, and 00_memory.wat equal over its length at 65e35171. The plan's M9 script does this; the draft does not. The same check covers the declared limits `489 489`. The S0 to S4 page checks read buffer.byteLength before and after (gate4.mjs:369-370 at 65e35171), which never reads the declared maximum.
+   (d) The appended block must contain neither `(memory ` nor `(memory (export "memory") 489 489)`, in code or in a comment. plants4.mjs:54 edits 00_memory.wat using that string and exits when it matches twice (plants4.mjs:63-64, "need exactly 1"). The plan binds this; the amendment does not.
+
+6. The src/ substitution has the wrong scope.
+   SPEC_S5.md's src/ paths are:
+   - :4, `src/99_water5.wat` and `holon-render/src/tip3p.rs`;
+   - :13, `src/9a_table5.wat`;
+   - :239, `src/water5.rs` (holon-kernel-ref's) and `src/9a_table5.wat`.
+   "Read `src_s5/` for `src/` in the header paragraph, section 1 and section 2" does three wrong things. It turns :4's crate path into holon-render/src_s5/tip3p.rs. It misses section 8's `src/9a_table5.wat`. And it finds no src/ in section 2, whose file is written `00_memory.wat` (:76).
+   Name the paths instead: `src/99_water5.wat` (:4), `src/9a_table5.wat` (:13, :239) and `00_memory.wat` (:76) are src_s5/'s files, and every crate path stays as written.
+
+7. pins.json is not "committed at 65e35171".
+   - engine/kernel/.gitignore:2 ignores it, and `git show 65e35171:engine/kernel/pins.json` fails.
+   - examples/pin.rs:114 writes it, and pin.rs is unchanged since 65e35171.
+   - The plan's M9 staging (`git show` of "pins.json to pins4.json") fails at that file.
+   Write instead: pins.json as examples/pin.rs writes it, checked against the pins.json line of pins.sha256 at 65e35171 (bf71fa38ee54a09e27998a794ab62bde266299f1c7e9a4c77e63c88d0909aa7c). That file's kernel.wasm line (e8d220ed...) is stale (LANDING_INVENTORY.md:24) and is not read. No pins*.sha256 kernel line applies to kernel_s5.wasm.
+
+8. The fork base departs from the house rule, and the draft does not say so.
+   CLAUDE.md:182 says: "A new tier forks the latest certified lanes kernel onto pages of its own and joins the others later by digest." The lanes kernel is the S1X family (LANDING_INVENTORY.md:36-39). The draft forks the certified S0 to S4 kernel instead.
+   The contract forces this: M9's `489 489`, and section 2's bases on pages 486 to 488. There is precedent for a tier rebuilt from its own fork as its own module: kernel_h5.wasm and kernel_h5e.wasm, both from src_fork499/ (LANDING_INVENTORY.md:214-215). One sentence in the amendment covers it.
+   "Joins later by digest" lands kernel_s5.wasm as its own module, which needs nothing from main's pages. So "Pages 486 to 488 stay unused in kernel.wasm" holds only as long as no tier claims them. The inventory's page map (LANDING_INVENTORY.md:32-43) starts at page 497 and records neither S5's pages 486 to 488 nor S1R's from 489 up. Page 499 ended up claimed three times (:45) for lack of such a record. Record S5's pages in the map, in its own commit.
+
+9. Readings the plan makes "without amending" bind two authors and belong in the contract.
+   The plan's list (its section 2):
+   - quench5's "after every 1 000 steps" as m_run(dt, tau, 1000) called 6, 5 and 8 times;
+   - framed5's `m_set_bath(0, ...)` as (0, 300.0, 0.5), with cz from R5 after the second m_init (oxygens ascending, from 0.0, then / 144.0);
+   - floor, ceiling, asum5, bsum5 and the ledger read from header bytes 656, 664, 896 and 904, the ledger at 0x10000, and the count at byte 60;
+   - the referee's shadow Verlet list.
+   The first two appear in both pin5.rs (the referee author's) and gate5.mjs (the gates author's). M1 compares "after every call", so the call sequence is part of what M1 reads. Section 9 is silent on all four.
+   Amendment 1 wrote such silences into the contract ("the reading here binds"). Do the same here, or name PINS5_SHAPE.md in the amendment as their binding record.
+
+10. The draft's first sentence conflicts with Amendment 1 and CAMPAIGNS.md.
+    - Amendment 1 (SPEC_S5.md:300): "Written after both writers finished and before either file was assembled, compiled or run."
+    - CAMPAIGNS.md:1833 puts scaffold/s5's work in progress "in the bank refs".
+    What I checked:
+    - This clone's one bank ref (refs/bank/2026-12-21/worktree-water-cube-relational-kernel, b4e90acf, today's snapshot of this worktree) holds no S5 file.
+    - Origin's 45 bank refs are all dated 2026-12-18, and none belongs to scaffold/s5.
+    - Origin's scaffold/s5 is 65e35171.
+    - There is no S5 writer file anywhere under the repository's parent directory on this machine.
+    State this in the draft: Amendment 1's two writers' files are in no ref reachable here, and this build writes from the contract. CAMPAIGNS.md:1833 changes in the same batch as the campaign's state (CLAUDE.md, "Banking").
+
+11. S0's plants have no record at 489 pages, and M9 will be their first run there.
+    - 4b735994's message says: "On the regrown kernel: S0, S1, S2, S3 and S4 gates all pass, S4 plants 15 of 15."
+    - M9 requires S0's to S4's plants to convict on kernel_s5.wasm.
+    - In scratch, on the fork base (63b2e2fd...), 65e35171's own harnesses give: gate2, gate3, gate3n and gate4 pass; plants2.mjs 9/9; plants3.mjs 11/11; plants3n.mjs 8/8; plants4.mjs 15/15.
+    - I did not run plants.sh (S0). gate.mjs needs pins.json, which examples/pin.rs writes only into the worktree.
+    Run plants.sh on the fork base before any S5 code and add it to the "Seen" line, so that an M9 red on kernel_s5.wasm can be attributed to S5 or to the fork base. If the amendment cites the S1 to S4 results, they go on that line too.
+
+12. Smaller points.
+    - Line 16 quotes `(memory 1786 1786)`; src/00_memory.wat:64 reads `(memory (export "memory") 1786 1786)`.
+    - Item 1's parenthetical lists "the page checks at 489" among src_s5/'s contents. The page checks are in the gate files.
+    - The header says "no base, offset, name, export or operation order ... changes", but item 1 changes file names. Write "no identifier".
+    - "(its `pins2.sha256` and `pins4.sha256`)": pins3.sha256 at 65e35171 carries the same kernel line (63b2e2fd...).
+    - build_s5.sh: name the call with both arguments, `build.sh src_s5 kernel_s5.wasm`. build.sh:9 defaults the output to engine/kernel/kernel.wasm, so a one-argument call overwrites the committed kernel.
+    - Name commits, not HEAD, throughout the committed text.
+
+Checked and true (at a1e2dd82, with wasm-tools 1.264.0 and Node 22):
+- The fork base: 65e35171's sixteen files through build.sh (HEAD's and 65e35171's copies differ only by the 00_memory_gw.wat exclusion) give 105,253 bytes, sha256 63b2e2fd0bae39730cf0bd20db5be8b672f042e4cd9e9fd15b27a6ee206baaae, 0 imports and (memory 489 489). That is the kernel.wasm committed at 65e35171.
+- Pages 486 to 488 are free in the fork base: the highest data end is 0x1E34840, the highest i32 global is 0x1E54000, and no i32.const lies in [0x1E60000, 0x1E90000).
+- HEAD's kernel.wasm has 1786 pages and nothing in [0x1E60000, 0x1E90000). SPEC_S1R.md:52 places S1R at 0x1E90000, "directly above S5's last region".
+- HEAD's src/ against 65e35171's: 12 of the 16 files differ, with code differences in 00_memory.wat, 60_walk3.wat and 70_acuity3.wat. The sixteen alone fail to assemble on `$V3P_BITS` (70_acuity3.wat:190), which is defined in 62_table3p.wat.
+- b6bc48ad's message: the conflicts were "all kept at main's 500-page layout; the branch's 489-page versions are origin/scaffold/s5:<path>".
+- Between 65e35171 and HEAD, the gates, the plants and pins2/3/3n/4.json differ only at the six page lines. 4b735994 is the page-check amendment section 2 calls for.
+- tip3p.rs:69, :126 and :308, and export_water_slab.rs:6, read as the draft quotes them. The M0 (a) bytes and digest of item 2 match (item 4 above).
+- CONST5 [64, 704) is 640 bytes (SPECIES5 128, TERM5 512). 72·n is 10,368 bytes at n = 144.
+- M0 (a) over lines 2 to 146 matches the record's 146 lines (line 1 the comment, line 2 the slab header, then 144 rows) and Amendment 1 item 4. SCAFFOLD's "2 to 145" is the miscount, and extending the fix to its M0 row and branch (a) is correct.
+- "Each gate in its own process" is the only reading of M9's "a fresh module instance before every script" that runs the S0 to S4 gates as committed, since each of them instantiates once.
+- None of the fork base's 84 exports has the `m_` prefix, and no S5 global name exists in it.

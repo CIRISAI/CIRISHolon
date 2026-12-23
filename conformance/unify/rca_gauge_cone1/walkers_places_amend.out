@@ -1,0 +1,25 @@
+{
+  triple_error: 3.342213888644167e-16,
+  missing_contact: 0.1454518206799535
+}
+{ even_sector_error: 0 }
+{ pair_error: 2.4425128309372856e-17 }
+{"N":2,"L":3,"evenSector":false,"workers":1,"drift":1.1102230246251565e-16,"reversal":2.525795506525166e-17}
+{"N":2,"L":3,"evenSector":false,"workers":2,"drift":1.1102230246251565e-16,"reversal":2.525795506525166e-17}
+{"N":2,"L":3,"evenSector":false,"workers":4,"drift":1.1102230246251565e-16,"reversal":2.525795506525166e-17}
+{"N":3,"L":3,"evenSector":false,"workers":1,"drift":0,"reversal":5.786024465159022e-18,"median_ms":58.33684149999999}
+{"N":3,"L":3,"evenSector":false,"workers":2,"drift":0,"reversal":5.786024465159022e-18,"median_ms":49.585420500000055}
+{"N":3,"L":3,"evenSector":false,"workers":4,"drift":0,"reversal":5.786024465159022e-18,"median_ms":45.87052700000004}
+{"N":4,"L":2,"evenSector":false,"workers":1,"drift":4.440892098500626e-16,"reversal":4.498589861696274e-17}
+{"N":4,"L":2,"evenSector":false,"workers":2,"drift":4.440892098500626e-16,"reversal":4.498589861696274e-17}
+{"N":4,"L":2,"evenSector":false,"workers":4,"drift":4.440892098500626e-16,"reversal":4.498589861696274e-17}
+{"N":5,"L":2,"evenSector":false,"workers":1,"drift":6.661338147750939e-16,"reversal":1.1924745348181324e-17,"median_ms":906.5316560000001}
+{"N":5,"L":2,"evenSector":false,"workers":2,"drift":6.661338147750939e-16,"reversal":1.1924745348181324e-17,"median_ms":1095.7627489999995}
+{"N":5,"L":2,"evenSector":false,"workers":4,"drift":6.661338147750939e-16,"reversal":1.1924745348181324e-17,"median_ms":1068.9477834999998}
+{"N":3,"L":6,"evenSector":true,"workers":1,"drift":0,"reversal":5.421010862427522e-18,"median_ms":66.46746450000137}
+{"N":3,"L":6,"evenSector":true,"workers":2,"drift":0,"reversal":5.421010862427522e-18,"median_ms":74.93598900000143}
+{"N":3,"L":6,"evenSector":true,"workers":4,"drift":0,"reversal":5.421010862427522e-18,"median_ms":100.36668850000206}
+{"N":6,"L":4,"evenSector":true,"workers":1,"drift":6.661338147750939e-16,"reversal":2.0402743369089917e-18}
+{"N":6,"L":4,"evenSector":true,"workers":2,"drift":6.661338147750939e-16,"reversal":2.0402743369089917e-18}
+{"N":6,"L":4,"evenSector":true,"workers":4,"drift":6.661338147750939e-16,"reversal":2.0402743369089917e-18}
+N-walker checks passed

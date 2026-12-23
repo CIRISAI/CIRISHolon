@@ -1,0 +1,34 @@
+# TRIPLE-CELL-1 replay points on the amended family: kernel_walkers_simd.wasm 40908bcd, walkers.mjs d3b29aa5,
+# PAIR_B after sub-steps 2, 3, 7, 8, 12, 13 of the beat (Lean pairB); N = 3, even class, relative coordinates, theta = pi/24, q = -1/3 unless a row says otherwise
+G-TC1 start: seeded random state (LCG seed 7, as gate.mjs), 746496 doubles, 0 zero; walkers.mjs beat() norm after 1.0000000000000060
+G-TC1 hop-by-hop path (walkers.mjs tables), amended PAIR_B: 0 of 5971968 bytes differ; largest component difference 0.000e+0; norm 1.0000000000000060
+G-TC1 hop-by-hop path with the explorer host Taylor tables, amended PAIR_B (not the stake path): 660929 of 5971968 bytes differ; largest component difference 2.602e-18; norm 1.0000000000000064
+G-TC1 old plant "the pulse taken before the hop it follows" (old bit h taken before hop h = bit h + 1 after hop h), which is the amended schedule: 0 of 5971968 bytes differ; largest component difference 0.000e+0; norm 1.0000000000000060
+G-TC1 candidate plant: the pulse one sub-step late (the old places, bit h after hop h): 4881630 of 5971968 bytes differ; largest component difference 5.696e-4; norm 1.0000000000000429
+G-TC1 candidate plant: the pulse one sub-step early (bit h + 2 after hop h): 4883339 of 5971968 bytes differ; largest component difference 4.202e-4; norm 1.0000000000000173
+G-TC2 walkers.mjs q12a L=12 2 beats out, 2 back: largest component error 5.551e-17 (bar 1e-13)
+G-TC2 plant as written, hop 13's pulse left out of both inverse beats (no amended PAIR_B pulse follows hop 13: bit 14 is 0): largest component error 5.551e-17
+G-TC2 plant the amended last pulse (after 13 sub-steps, hop 12) left out of both inverse beats: largest component error 5.334e-4
+G-TC2 plant the amended last pulse (after 13 sub-steps, hop 12) left out of one inverse beat: largest component error 2.126e-4
+G-TC3 q12a L=12 beat 1 (theta, -1/3): W3 0.000048649075487467651 alike 0.021941873276087057; off: W3 0.000042402083636261536 alike 0.022015750408172594
+G-TC3 plant q12a L=12 beat 1 (theta, +1/3): W3 0.000036760262719689801 alike 0.022039854610939623; landing |W3 difference| 0.000011888812767777850, alike 0.000097981334852566271
+G-TC3 image run at -theta (total spin -1/2 along n): not made; the stake makes no run at a negative angle before its freeze (section 9)
+G-TC4 walkers.mjs q32 L=16 beat 1 on: W3 0.0023297125135813375 alike 0.029180525937302308 norm 1.0000000000000080
+G-TC4 walkers.mjs q32 L=16 beat 1 off: W3 0.0023542148992419247 alike 0.029426654179890991 norm 1.0000000000002478
+G-TC4 F(-1) = W3 on - W3 off = -0.000024502385660587263 (G-TC6's denominator D)
+G-TC4 hop-by-hop host, amended PAIR_B: W3 0.0023297125135813375 (|minus walkers.mjs| 0.000e+0) alike 0.029180525937302308
+G-TC4 plant, amended PAIR_A (after sub-steps 1, 4, 6, 9, 11, 14): W3 0.0023418168731295388 alike 0.029526118557514563; landing 0.000012104359548201302 from the replay
+G-TC4 control, the old places on the rebuilt binary: PAIR_B W3 0.0026312889469956835 alike 0.029999732267282558; PAIR_A W3 0.0022619200689668897
+G-TC8 (a) start d32: <sigma.n> walkers 0, 1, 2 = -0.99999999999999989, -0.99999999999999989, -1.0000000000000000; norm 0.99999999999999989
+G-TC8 (a) start zdown: <sigma.n> walkers 0, 1, 2 = -0.57735026918962584, -0.57735026918962584, -0.57735026918962584; norm 1.0000000000000000
+G-TC8 plant (z-down start, contact off, L=16, beat 1): W3 0.0031883427873253822 alike 0.030077397823333740; against q32 off W3 0.0023542148992419247 alike 0.029426654179890991: 0.00083412788808345751 and 0.00065074364344274924
+G-TC8 (b) d32 with the contact off at L=16, beat 1: not made; it is one of the two staked runs (section 9)
+F(-24) [theta = 24 pi/24, q = -0.333333]: W3 on 0.00057165652265243167, F -0.0017825583765894932
+F(-6) [theta = 6 pi/24, q = -0.333333]: W3 on 0.0012062526091737471, F -0.0011479622900681776
+F(-1) [theta = 1 pi/24, q = -0.333333]: W3 on 0.0023297125135813375, F -0.000024502385660587263
+F(0) [theta = 1 pi/24, q = 0.000000]: W3 on 0.0023542148992419247, F 0.0000000000000000
+F(2) [theta = 1 pi/24, q = 0.666667]: W3 on 0.0021176653164678458, F -0.00023654958277407896
+interpolant (arithmetic on the rows above) chord through 0, 2: F(+1) -1.183e-4, m = F(+1)/F(-1) 4.827, W3 = W3off + F(+1) 2.236e-3
+interpolant (arithmetic on the rows above) quadratic through -1, 0, 2: F(+1) -7.068e-5, m = F(+1)/F(-1) 2.885, W3 = W3off + F(+1) 2.284e-3
+interpolant (arithmetic on the rows above) cubic through -6, -1, 0, 2: F(+1) -6.713e-5, m = F(+1)/F(-1) 2.740, W3 = W3off + F(+1) 2.287e-3
+interpolant (arithmetic on the rows above) quartic through -24, -6, -1, 0, 2: F(+1) -6.710e-5, m = F(+1)/F(-1) 2.739, W3 = W3off + F(+1) 2.287e-3

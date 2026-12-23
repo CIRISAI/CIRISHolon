@@ -1,0 +1,639 @@
+# Part C of world-model.md
+
+@@ c2kit C | C.2: the kit's row
+where: C.2, the row of `docs/holon-draw/reader.mjs`
+reason: The kit is the water cube's host half, moved, with six names added (D.1).
+source: `docs/water-cube/cube.mjs` (untracked, read only); change {{d1}}
+form: sub 563
+<<<
+the host module of the reader kernel tier, shared with `docs/water-cube/` (D.1).
+===
+the reader kit: the host module of the reader kernel tier, one module for this page and the water cube, extracted from `docs/water-cube/cube.mjs` by its owner with six names added (C.3, D.1).
+>>>
+@@end
+
+@@ c2wasm C | C.2: the served kernel's row
+where: C.2, the row of `docs/holon-draw/kernel_reader_simd.wasm`
+reason: The served copy today is the prototype's bytes, which G-RD0 pins; there is no `engine/kernel/kernel_reader_simd.wasm` in the worktree until the tier ships.
+source: `engine/kernel/SPEC_READER.md` G-RD0; `sha256sum docs/holon-draw/kernel_reader_simd.wasm` (read this session: `f0658d0d...`, 18,362 bytes, untracked)
+form: sub 565
+<<<
+the one served copy of `engine/kernel/kernel_reader_simd.wasm`; both gates check the two have one digest.
+===
+the one served copy of the tier: today the prototype's bytes, 18,362 bytes, sha256 `f0658d0d011637152c122e763d02efa593190ece98805bf3c3187a4846db076a` (G-RD0), untracked; when the tier ships, the bytes of `engine/kernel/kernel_reader_simd.wasm`. One pin, `KERNEL` in the kit, and both pages' gates check the served copy against it.
+>>>
+@@end
+
+@@ c3 C | C.3 replaced: the reader kit, on the frozen contract
+where: C.3 whole, from its heading to the heading of C.3a
+reason: The first C.3 was written to asks the frozen contract answered otherwise (K2, K3, K4 and the allocator cut to the host; one instance holding the stack). The water cube's host already holds the pin, the adapter table, the boot, the header, the fit and the box; the kit is that half with six names added, so the two pages share one module.
+source: `engine/kernel/SPEC_READER.md` sections 2 to 7, 10 (the table of cuts), G-RD0, G-RD4, G-RD8(e), G-RD10; `docs/water-cube/cube.mjs:28-82, 171-221, 270, 320, 332, 339-399` (untracked, read only); `engine/kernel/src_relational_simd/50_marks_simd.wat:119-128` (`rs_marks_begin(cap)`); `engine/kernel/src_relational_simd/20_encounter_simd.wat:666-667` (`fd_set_twist(px, py, pz)`)
+form: range 573-703
+---new
+### C.3 The reader kit `docs/holon-draw/reader.mjs`
+
+The water cube's host, `docs/water-cube/cube.mjs` (untracked, another workflow's file, read here and not changed), already holds half of what this page needs: the pin, the adapter table, the boot and its three refusals, the header's offsets, the count-only fit of a budget, the box's twelve lines, the cell and the frame. The kit is that half, moved by the cube's owner into `docs/holon-draw/reader.mjs`, with the six names this page adds. Everything in it runs on the frozen contract, `engine/kernel/SPEC_READER.md`. Every function that changes the walk is a kernel call, except the host's byte writes marked (P): a seed, the mirror's byte rule, the copy of a let-go, and the bytes a unit move puts back.
+
+```js
+import { loadKernel } from './kernel.js';
+
+// The pin: one constant, moved in one step when the tier ships (today the prototype's bytes, G-RD0).
+export const KERNEL = Object.freeze({ file: 'kernel_reader_simd.wasm',
+  sha256: 'f0658d0d011637152c122e763d02efa593190ece98805bf3c3187a4846db076a', size: 18362 });
+export const KERNEL_URL = new URL('./' + KERNEL.file, import.meta.url);   // the one served copy, docs/holon-draw/
+
+// Page name -> [export, parameter count]: the only place an export is named (cube.mjs's ABI and six names).
+export const ABI = Object.freeze({
+  headerPtr: ['rd_header_ptr', 0], fieldPtr: ['rd_field_ptr', 1], init: ['rd_init', 7],
+  hop: ['rd_hop', 1], hopInv: ['rd_hop_inv', 1], view: ['rd_view', 0], defect: ['rd_defect', 1],
+  mode: ['rd_mode', 5], kick: ['rd_kick', 7], hopcode: ['rd_hopcode', 1], marks: ['rd_marks', 4],
+  put52: ['rs_put52', 16], marksEnd: ['rs_marks_end', 0], marksPtr: ['rs_marks_ptr', 0], markCount: ['rs_mark_count', 0],
+  viewPtr: ['rd_view_ptr', 1], shift: ['rd_shift', 4], sync: ['rd_sync', 0], read: ['rd_read', 5],   // this page's six
+  marksBegin: ['rs_marks_begin', 1], setTwist: ['fd_set_twist', 3],
+});
+// The header (SPEC_READER.md section 2): byte offsets from rd_header_ptr(); side to ox are within a tier's record.
+export const HEADER = Object.freeze({ tiers: 4, beats: 8, lit: 16, res0: 32, res1: 40, res2: 48, res3: 56,
+  tier0: 64, tierStride: 48, side: 0, hop: 4, sub: 8, period: 12, src: 16, view: 24, ox: 28 });
+export const SITE_BYTES = 96, VIEW_BYTES = 192, RECORD = 52, MAX_MARKS = 2048, BOX_LINES = 12;
+export const BOX_RGBA = 0xFFC7B08F | 0, BOX_WIDTH = 0.004;     // cube.mjs:65; the bytes 8f b0 c7 ff of G-RD8(e)
+export const COPY_RGB = [[0x38, 0xbd, 0xf8], [0xf5, 0x9e, 0x0b], [0x34, 0xd3, 0x99]], DROPPED_RGB = [0xf4, 0x3f, 0x5e];   // rule 7
+export const CELL_M = 1.794161e-35, FRAME_S = 5.984677e-44;    // conformance/omega/FRAME_SUMMARY.txt:27-28
+export const SIMD_PROBE = new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]);
+
+export async function sha256hex(bytes)         // the platform's SHA-256, else the one written out (cube.mjs)
+export class Refusal extends Error             // .refusal is 'digest', 'simd' or 'export'; .detail (cube.mjs:179-181)
+export function missingExport(exports)         // the first ABI name absent or of another parameter count; null when none
+export function tiersFor(L)                    // 18 -> 3, 54 -> 4, 6, 12 and 24 -> 2 (cube.mjs:195); header word 4 after rd_init
+export async function boot(bytes, { pin = KERNEL, abi = ABI, simdOk = WebAssembly.validate(SIMD_PROBE) } = {})
+        // -> an instance. Throws a Refusal: 'digest' (size or sha256 against the pin) before anything is
+        //    instantiated, 'simd', or 'export' with the first missing name. These are R9, R10 and R7 of A.3.
+export function scale(j)                       // -> { cells: 3**j, metres, seconds, beatSeconds }
+export function tierOfLength(m), tierOfTime(s) // log3(m / CELL_M) and log3(s / FRAME_S): the two columns of B.1
+export function resolved(jAsked, b, L, boxPx, px)   // the larger of jAsked and the smallest tier whose site is at least px wide
+export function viewProj(yaw, pitch, dist, aspect), fit(aspect)   // the camera (C.5)
+export const REFUSALS = { R1: {...}, ..., R12: {...} };   // code, text, lifts: A.3 word for word; the cube adds its own
+export function refuse(code, vars)             // -> { code, text, lifts }
+```
+
+**An instance** is what `boot` returns: one module of 549 pages, 35,979,264 bytes. A page holds at most two.
+
+| member | does |
+|---|---|
+| `k`, `x` | what `loadKernel` returned (`marks()`, `decode(i)`, `refusal()`, `tile()`, `memory`), and the ABI's functions by page name |
+| `hv()`, `res(i)` | a `DataView` over the header's 256 bytes, taken anew at each use; `res(i)` is the f64 at `32 + 8 i` |
+| `field(j)`, `view(j)` | `Float64Array`s over tier `j`'s field at `rd_field_ptr(j)` (`12 side_j^3` numbers) and its view records at `rd_view_ptr(j)` (`24 side_j^3`), taken anew after every hop, since a hop exchanges a tier's two buffers |
+| `tier(j)` | the tier record's `side`, `hop`, `sub` and `period` |
+| `table()` | fifteen `{ axis, sites }` from `rd_hopcode` |
+| `beats()` | header word 8 |
+| `norm()` | `rd_mode(0, 0, 0, 0, 0)`, then `res(0)` (cube.mjs:332) |
+
+**Seeds** (P) are written at `rd_field_ptr(0)` after `rd_init` and before `begin()`: component `c = 3*spin + copy` of site `x + L*(y + L*z)` is the f64 at `12 * site + 2 * c` (real) and the next (imaginary).
+
+```js
+seed.site(inst, x, y, z, spin = 0, copy = 0)         // amplitude 1 at one site
+seed.uniform(inst, spinor, copy = 0)                 // spinor = [u_re, u_im, d_re, d_im], normalised; amplitude spinor / sqrt(L^3)
+seed.corner(inst, b, spinor, copy = 0)               // b in {0,1}^3; site phase i^(b . x), written exactly; needs L divisible by 4
+seed.wave(inst, n, spinor, copy = 0)                 // spinor / sqrt(L^3) times exp(i sum_a (2 pi n_a + twist_a) x_a / L); Math.cos, Math.sin
+export const ALONG_COLOUR = normalised [1 + 1/sqrt 3, 0, 1/sqrt 3, 1/sqrt 3]   // the spin along (1,1,1)/sqrt 3
+```
+
+**Reads** (sums over kernel bytes; they write nothing):
+
+| function | formula |
+|---|---|
+| `norm2(f)` | `sum f[i]^2` |
+| `inner(f, g)` | `[sum (f_re g_re + f_im g_im), sum (f_re g_im - f_im g_re)]`, that is `<f | g>` |
+| `keep(inst)` | a copy of tier 0's field (`Float64Array.from`) |
+| `echo(start, inst)` | `inner(start, inst.field(0)) / norm2(start)` |
+| `lit(inst)` | the count of sites with `|psi|^2 > 0` (on the pinned one-site seed the count above the floor of A.2 step 3 is the same through 45 steps, B.3 I) |
+| `reach(inst, seedSite)` | for each direction the largest forward distance in sites, least image, of a lit site from the seed site |
+| `front(inst, seedSite)` | `{ site: seed + reach, odd: number of odd coordinates of that site, word, rho: |psi|^2 there }`; `word` is `corner`, `edge middle`, `face middle`, `body centre` for `odd = 0, 1, 2, 3` |
+| `turn(before, inst, copy)` | `0.5 * sum |psi_new - psi_old|^2 / sum |psi_new|^2` over the copy's components, `before` a `keep` taken before the step |
+| `kept(inst, j)` | `rd_defect(j)`: `{ kept: res1, whole: res2, dropped: res2 - res1 }` for `j >= 1`; at `j = 0` everything is kept and `whole = norm()` |
+| `gap(inst, j)` | `rd_defect(j)`: `sqrt(res0 / res1)`, "the distance between what the tier sees of the fine walk and what its own walk made of what it saw, per unit of kept norm" (4.5) |
+
+**The stack of tiers: one instance.**
+
+```js
+export function stack(inst, L, twist = [0, 0, 0], tiers = tiersFor(L))
+// -> { inst, L, T, n, n0, begin(), tick(m = 1), back(m = 1), unitMoves(show), drive(h), gap(j), kept(j), place(j) }
+```
+- `rd_init(L, tiers, 0, 1, 0, -1/3, 0)`, the water cube's start (cube.mjs:270); a code other than 0 is R7 with the code. Then `fd_set_twist(...twist)`, one twist for the module; `T = tiers - 1`; `n = n0 = 0`. The scene then writes its seed (P).
+- `begin()`: `rd_sync()`; `n0 = n`. The readers begin at place `n0 mod 15` (4.4).
+- `tick(m)`: `rd_hop(m)`; `n += m`. `back(m)`: `rd_hop_inv(m)`; `n -= m`, never below 0. After each the kit checks the clock words against its count, as the water cube does (cube.mjs:320): `hop_0 = n mod 15` and `beats = floor(n / 15)`, and for `j >= 1` G-RD10's clock counted from the sync, `hop_j = floor((n - n0) / 3^j) mod 15` and `sub_j = (n - n0) mod 3^j`, with the floor and a remainder from 0 up, so the clock holds on either side of `n0`. A word that differs stops the scene with R7 named `rd_hop`.
+- `place(j)`: `tier(j).hop`, the hop tier `j` takes next.
+- `unitMoves(show)`: one hop of tier 0 shown as unit moves. With `(a, w)` the axis and size of hop `n mod 15` from `table()`: keep tier 0's field bytes (P); `w` calls of `rd_shift(0, a, 1, 0)` with `show()` after each; write the kept bytes back at `rd_field_ptr(0)` (P); `tick(1)`. `rd_shift` moves no clock (3.5), and the hop that counts is the clocked walk's, so the unit moves leave no trace in the walk (G-W4).
+- `drive(h)`: G-RD4's pair for hop `h` of the beat, `rd_shift(0, a_h, 3 w_h, 0)` and `rd_shift(1, a_h, w_h, 0)`; the kit's count `n` moves and no clock word does. Station VI part two only.
+- `gap(j)`, `kept(j)`: the reads above on this instance. `gap` is refused (R5) when a read or an encounter is on.
+
+**The reader's two branches: two instances.**
+
+```js
+export function branches(plus, minus, L, twist, { theta, every, order, axis = [1, 1, 1], keep })
+// -> { plus, minus, n, joint, step(m), back(m), record(), rayDefect(), letGo(), mirror(inverse) }
+```
+- Each instance is `rd_init(L, tiersFor(L), 0, 1, 0, -1/3, 0)` with the same twist, and the scene seeds both alike. Their readers of the view are not begun: the branches show their view (`allocate` with `also`), not a wider walk.
+- `step(m)`: `m` times, at place `p = n mod 15`: with order `tr`, `rd_hop(1)` on both, then, when `every = 1` or `p mod 5 = 4`, `rd_read(0, ...axis, theta)` on `plus` and `rd_read(0, ...axis, -theta)` on `minus`; with order `rt`, the read first, when `every = 1` or `p mod 5 = 0`, then the hop. `n += 1`. Then, if `keep` is `step`, or `keep` is `frame` and `n mod 5 = 0`: `letGo()`. With `keep` `beat` the reader is let go at `n mod 15 = 0` only when the scene says so (station IV part one starts a new reader each beat; stations V and VIII do not).
+- `back(m)`: the same in reverse, with the angles negated; refused (R4's object, with the text "A reader let go cannot be run backward") once a reader has been let go.
+- `record()`: `inner(plus.field(0), minus.field(0))` over `sqrt(norm2(plus) * norm2(minus))`: `[re, im]`. `rayDefect()`: `1 - (re^2 + im^2)` of the record.
+- `letGo()` (P): if `rayDefect() > 1e-12` it returns the refusal R4 and changes nothing; else `joint *= record()[0]`, `plus`'s field bytes are copied onto `minus`'s, and it returns the count of readers let go. (`joint` starts at 1. The page's "joint record" is `joint * record()[0]`.)
+- `mirror(inverse = false)` (P): on each instance K2's byte rule, `(u, d) <- (conj d, -conj u)` at every site and copy at `rd_field_ptr(0)` (three times when `inverse`), and `fd_set_twist` with the twist negated (section 10, the table of cuts); then the two instances exchange roles (`[plus, minus] = [minus, plus]`), and each reads with the sign of its new role.
+
+**Pictures.** Two writers into the family's buffer. Both end with the box's twelve lines and one `rs_marks_end()`.
+
+- `tierPicture(inst, j, budget, what)`: the water cube's `read()` moved whole (cube.mjs:339-399): count-only `rd_marks(0, j, what, 1)` and header `lit` to fit the budget, `rd_marks(1, j, what, 1)` for the heaviest radius, `rd_marks(cap, j, what, scale)`, the twelve lines through `rs_put52`, `rs_marks_end()`, and the drawn share from the tags. One tier, heaviest first (section 6). The cube draws with it.
+- `allocate(inst, { cap, j, eps, paint, rhoRef, pxSite, px, also })`: the mixed-tier allocator of A.2, steps 1 to 5, in the host, where the table of cuts puts it until an amendment brings `rd_scene`. It takes `rd_view()` (on `also` too), reads the view records of the tiers above `j` at `rd_view_ptr` and tier 0's field when `j = 0`, then calls `rs_marks_begin(cap + 12)`, one `rs_put52` for each drawn block, the twelve lines, and `rs_marks_end()`. With `also`, every `W`, `abs(a)^2` and `D` it uses is the mean of the two instances', and colours come from `inst`. This page draws with it.
+
+The records of `allocate` are section 6's rule-7 layout: kind 7; `pos` the block's centre by rule 7's formula; `size` `(r, 3^t / L, 0)` with `r` the radius of A.2 step 5; `aux` `(kept, fine, lost)`; `angle` 0; `tag` the block's raster index in its tier plus one; `detail` its tier; `flags` 2 on a block above the resolved tier, and on every block when more than 512 are drawn, else 0; `variant` 0. Colours, bytes R, G, B and `ff`: with `paint` `'copy'`, rule 7's heaviest copy (`COPY_RGB`); with `paint` `'phase'`, the phase hue of the component with the largest `abs(a_c)^2`, a later `c` taking the place of an earlier one only above `1 + 2^-40` times its value. The hue: with `ar = abs(re)`, `ai = abs(im)`: `q = 0` if `ai < ar * 0.2679491924311227`; else `1` if `ai < ar`; else `2` if `ai * 0.2679491924311227 < ar`; else `3`. The sector is `q` for `re >= 0, im >= 0`; `6 - q` for `re < 0, im >= 0`; `6 + q` for `re < 0, im < 0`; `(12 - q) mod 12` for `re >= 0, im < 0`. Bytes for sectors 0 to 11 (printed by `wm12_join.mjs`): `E0 52 52`, `E0 99 52`, `E0 E0 52`, `99 E0 52`, `52 E0 52`, `52 E0 99`, `52 E0 E0`, `52 99 E0`, `52 52 E0`, `99 52 E0`, `E0 52 E0`, `E0 52 99`. Each channel `c` is then mixed toward grey by the share the block drops, `trunc(c + (128 - c) * D / W + 0.5)`; at tier 0 `D = 0`. The box's twelve lines are the water cube's: kind 2, width `0.004`, `BOX_RGBA`, in the cube's order.
+
+`allocate` returns `{ count, info }` or a refusal: R3 for a tier outside the window, and R12 with its index and why when `refusal()` of `kernel.js` is not null. `info` is `{ kept, dropped, rest, whole, count, coarse, cut, splits, tier, top, under, records }`, the host's twelve numbers, with `kept + dropped + rest = whole` within `1e-12 * whole` (G-W5); `records` is what `rs_marks_end()` returned.
+
+**Batches.** `batches(inst, params)`: one batch for each run of records with one kind (`+48`), one coarse bit (bit 1 of `+50`) and one variant (`+51`), views over the kernel's memory, valid until the next write of marks. It is `tile()` of `kernel.js` with a run also ending where the coarse bit or the variant changes (`wm12_join.mjs` part H). The water cube's `batches` (`k.tile`) stays the cube's: its records carry one coarse bit for the whole call. The page passes `PARAMS_NEUTRAL` of `draw.js`; the kit does not import `draw.js`.
+
+**What moved, and what stays.** `parseState` and `formatState` (C.8) are the page's and live in `stations.mjs`. The cube keeps its scenes and `start`, `push` (`rd_kick`), `swing` (`rd_mode`), `proofRuns`, `reads`, `fieldDigest`, `worstFromStart`, `CALC`, `SCENES`, `PUSH`, `MAX_KICKS`, `BOND_M`, `SOUND_MS`, `BUDGETS`, `FILL`, `AT` and the colours it reads from the kernel, and imports the rest from the kit.
+
+### C.3a The station table `docs/reader/stations.mjs`
+@@end
+
+@@ base C | C.3a: no list of names
+where: C.3a, the code block, the constant `BASE`
+reason: Every name a station calls is in the kit's ABI, which the boot checks whole; a station no longer lists names.
+source: C.3 of this delta (`boot`, `missingExport`); `docs/water-cube/cube.mjs:185-192`
+form: old 710-711
+---new
+// No list of names: every name a station calls is in the kit's ABI, and boot checks the ABI whole (missingExport, C.3).
+@@end
+
+@@ needs C | C.3a: the station record without `needs` and `wants`
+where: C.3a, the code block, station I's record
+reason: As for `BASE`: a kernel that lacks a name is refused at boot.
+source: C.3 of this delta
+form: old 722-723
+---new
+           place: 'Place {p} of the beat: {p} steps taken, the last along {axis}.' },     // B.3's reader lines
+@@end
+
+@@ paint C | C.3a: the scene states its paint
+where: C.3a, the code block, station I's `scene`
+reason: The mode bits were the cut allocator's; `allocate` takes a paint.
+source: C.3 of this delta (`allocate`)
+form: sub 727
+<<<
+scene: { mode: 4, rhoRef: 1,
+===
+scene: { paint: 'copy', also: false, rhoRef: 1,
+>>>
+@@end
+
+@@ setup C | C.3a: `setup` on the kit
+where: C.3a, the first of the scene's three functions
+reason: The page boots one instance and boots a second for the branches; the bytes are no longer passed to each station.
+source: C.3 of this delta (`boot`, `stack`, `branches`)
+form: old 733
+---new
+- `async setup({ inst, more, state, part, pick }) -> kit`. `inst` is the page's instance; `more()` boots a second one, for the reader's two branches. It builds what the row of C.8 names with `stack(inst, ...)` or `branches(inst, await more(), ...)` and seeds it. `kit = { draw, also, begin, L, n: 0, part, pick, stack?, branches?, start? }`: `draw` is the instance whose marks are drawn (the stack's; the plus branch); `also` is the minus branch where the scene draws the retained view, else null; `begin` is the stack's `begin()` (nothing on the branches); `start` is a `keep` of the seed where the scene reads an echo.
+@@end
+
+@@ adv C | C.3a: `advance` in unit moves
+where: C.3a, the second of the scene's three functions
+reason: K3 is `rd_shift` with `w = 1`, run through `stack.unitMoves`.
+source: C.3 of this delta; `engine/kernel/SPEC_READER.md` 3.5
+form: sub 734
+<<<
+with `unit` `'half'`, `count` unit moves (K3).
+===
+with `unit` `'half'`, `count` hops, each shown as unit moves (`stack.unitMoves`, K3).
+>>>
+@@end
+
+@@ reads C | C.3a: the scene's paint in the parts and picks sentence
+where: C.3a, the third of the scene's three functions, its last sentence
+reason: As for `paint`.
+source: C.3 of this delta
+form: sub 735
+<<<
+`scene.mode` and `scene.rhoRef` are functions of `(part, pick)`
+===
+`scene.paint`, `scene.also` and `scene.rhoRef` are functions of `(part, pick)`
+>>>
+@@end
+
+@@ table C | C.3a: what each station draws
+where: C.3a, the paragraph "What each station calls" and its table
+reason: Names are checked at boot; what differs between stations is the paint and whether the minus branch is drawn with it. The modes `4`, `5` and `12` of the cut allocator become `'copy'`, `'phase'`, and `'copy'` with the minus branch.
+source: the base's table (base lines 739-748); C.3 of this delta (`allocate`)
+form: range 737-748
+---new
+**What each station draws.** Every name a station calls is in the kit's ABI (C.3), so a kernel that lacks one is refused at boot (R7) and no station is entered. `paint` is the colour rule of `allocate`; `also` draws the mean of the two branches at the reader's tier.
+
+| station | parts | picks | `paint` | `also` | `rhoRef` |
+|---|---|---|---|---|---|
+| I, II | 1 | 1 | `'copy'` | | `1` |
+| III, IX | 1 | 1 | `'copy'` | | `1` |
+| IV | 2: the reader's record; the group of three | 1 | `'copy'`; `'phase'` | the minus branch; none | `1/216`; `1/1728` |
+| V | 1 | 2: `0` the run the order control names (run 1 or run 2); `1` run 3 | `'copy'` | the minus branch | `1` |
+| VI | 2: the frame's sign at its corners; a step of three cells | 8 in part one: `pick = b1 + 2*b2 + 4*b3`; default `1`, the corner `(pi, 0, 0)` | `'phase'`; `'copy'` | | `1/1728`; `1` |
+| VII | 1 | 37: `0` to `35` the wells in the order of `nodeCodes` (`lean/CIRISHolon/BeatNodes.lean`, the ten lists of `orbitCodes` one after another); `36` the mode `n = (1, 2, 5)` that is not a well; default `1`, the record's `(7, 5, 5)`, the well at `(pi/3, 0, 0)` | `'phase'` | | `1/13824` |
+| VIII | 1 | 1 | `'copy'` | the minus branch | `1` |
+| X | 3: the still corner (side 12); the whole bit (side 6); what three hold together (the card of R6 over the still corner) | 1 | `'phase'`; `'copy'`; `'phase'` | none; the minus branch; none | `1/1728`; `1/216`; `1/1728` |
+@@end
+
+@@ ladders C | C.4: the panel of the second ladder, under the rail
+where: C.4, the markup, the reader's section
+reason: B.1a lists the register's ladder in a folded panel under the rail.
+source: B.1a of this delta
+form: sub 770
+<<<
+<div id="rail"></div><p id="tierline"></p>
+===
+<div id="rail"></div><p id="tierline"></p>
+    <details id="ladders"><summary>Other ladders count water too</summary><div id="ladder2"></div></details>
+>>>
+@@end
+
+@@ begin C | C.4: the button that begins the readers
+where: C.4, the markup, the row of play controls
+reason: The begin place is part of the law (A.2); the reader chooses it.
+source: `engine/kernel/SPEC_READER.md` 4.4
+form: sub 774
+<<<
+<div id="play"></div>
+===
+<div id="play"></div><button id="begin"></button>
+>>>
+@@end
+
+@@ fetch C | C.5: the fetch, by the kit's URL
+where: C.5, boot, the fetch
+reason: The kit holds the one URL (C.3).
+source: C.3 of this delta; `docs/water-cube/cube.mjs:33`
+form: old 798
+---new
+  bytes = new Uint8Array(await (await fetch(KERNEL_URL)).arrayBuffer())   // the kit's one URL (C.3)
+@@end
+
+@@ boot C | C.5: the boot, with the kit's three refusals
+where: C.5, boot, from the check to `enter`
+reason: The kit's `boot` checks the pin, the engine's SIMD and the ABI whole; the probe instance and the per-station name check are withdrawn.
+source: C.3 of this delta; `docs/water-cube/cube.mjs:179-221`
+form: old 801-805
+---new
+  try { inst = await boot(bytes) }                    // the pin, the engine's SIMD, the ABI whole (C.3)
+  catch (e) { show the card of R9 ('digest'), R10 ('simd') or R7 ('export', naming e.detail);
+              body.dataset.kernel = 'refused'; the telling's sentences and the record panel stay; stop }
+  if drawer is null: show R11's line in place of the canvas; go on without drawing
+  more = () => boot(bytes)                            // a second instance, for the reader's two branches
+  body.dataset.kernel = 'ready'; state = parseState(location.search); await enter(state.s)
+@@end
+
+@@ enter C | C.5: entering a station, with the begin place
+where: C.5, `enter(station)`, from the name check to the replay
+reason: Names are checked at boot. A link replays from the seed to the step where the readers began, begins them, then takes the rest.
+source: C.3 of this delta (`stack.begin`); `engine/kernel/SPEC_READER.md` 4.4
+form: old 808-813
+---new
+  kit = await station.scene.setup({ inst, more, state, part: state.part, pick: state.pick })
+                                                      // builds the stack or the branches on the kit (C.3); seeds; kit.n = 0
+  station.scene.advance(kit, state, state.n0); kit.begin()     // a link replays from the seed, no picture between:
+  station.scene.advance(kit, state, state.n - state.n0)        // n0 base steps, the readers begun there, then the rest (back when negative)
+@@end
+
+@@ mcall C | C.5: the picture, by `allocate`
+where: C.5, each animation frame, the marks call
+reason: The allocator is the host's (A.4, K6).
+source: C.3 of this delta (`allocate`)
+form: old 821-822
+---new
+    m = allocate(kit.draw, { cap: state.cap, j: state.j - state.b, eps: state.eps, paint: station.scene.paint,
+                             rhoRef: station.scene.rhoRef, pxSite: boxPx / kit.L, px: state.px, also: kit.also })
+@@end
+
+@@ move C | C.5: a move at stations I and II
+where: C.5, the bullet on a move
+reason: Unit moves are in the frozen contract; the condition "with K3 present" is withdrawn.
+source: A.4 of this delta (K3); `engine/kernel/SPEC_READER.md` 3.5
+form: sub 831
+<<<
+At stations I and II, with K3 present and the reader at the base tier, a move is one unit move: `advance(kit, state, 1, 'half')`.
+===
+At stations I and II, with the reader at the base tier, a move is one hop shown as unit moves (K3, A.4): `advance(kit, state, 1, 'half')`.
+>>>
+@@end
+
+@@ kitdraw C | C.5: the drawn instance and the minus branch
+where: C.5, the bullet on `kit.draw`
+reason: The retained view is `allocate` with `also`.
+source: C.3 of this delta
+form: old 833
+---new
+- `kit.draw` is the instance whose marks are drawn: the stack's instance, or the plus branch; `kit.also` is the minus branch where the scene draws the retained view (C.3a), else null.
+@@end
+
+@@ marks C | C.6: what a mark is
+where: C.6, "Marks"
+reason: The page's records are written by the family's `rs_put52` from the host's allocator as well as by `rd_marks`.
+source: `engine/kernel/SPEC_READER.md` section 6, rule 9; the table of cuts
+form: old 859
+---new
+**Marks** (the canvas): only records in the family's mark buffer, written by the kernel's `rd_marks` or by the family's `rs_put52` (the kit's `allocate` and the box's twelve lines, C.3): spheres for sites and blocks, twelve lines for the box. Each sphere stands for a site of the walk or a block of the view the kernel took. Nothing else is ever handed to `createDrawer`.
+@@end
+
+@@ ring C | C.6: the ring's source
+where: C.6, the row of `#ring`
+reason: One instance holds the stack; the place is the tier record's `hop` word.
+source: C.3 of this delta
+form: sub 869
+<<<
+`K.table()`, `stack.place(t)`
+===
+`inst.table()`, `stack.place(j)`
+>>>
+@@end
+
+@@ ladder2row C | C.6: the row of the second ladder
+where: C.6, after the row of `#rail`
+reason: B.1a's panel is a read of the register, shown in HTML.
+source: B.1a of this delta
+form: after 870
+---new
+| `#ladders` | a folded panel under the rail: four captions and the two tables of B.1a, in HTML; nothing drawn | `LADDER2` in `stations.mjs`, B.1a |
+@@end
+
+@@ beginrow C | C.7: the control that begins the readers
+where: C.7, after the row of `#play`
+reason: The place where the readers begin decides the gap's law (A.2); the reader chooses it, and the ledger records it.
+source: `engine/kernel/SPEC_READER.md` 4.4; G-RD5
+form: after 892
+---new
+| `#begin` | "Begin here" | the wider readers begin at the place shown: `kit.begin()` (`rd_sync`), `n0 = n`; the place line reads "The wider readers start watching now, at place {p}."; one line of the ledger |
+@@end
+
+@@ ledger C | C.7: the ledger's line for a begin
+where: C.7, the row of `#ledger`
+reason: As for `#begin`.
+source: `engine/kernel/SPEC_READER.md` 4.4
+form: sub 894
+<<<
+or "Step {n}: a reader let go; its record {re}." | appended by the page at every tier move, re-seat and let-go |
+===
+or "Step {n}: a reader let go; its record {re}." or "Step {n}: the readers begin at place {p}." | appended by the page at every tier move, re-seat, let-go and begin |
+>>>
+@@end
+
+@@ cue903 C | C.7: the cue `to n`, unit moves on the contract
+where: C.7, the row of the cue `to n`
+reason: Unit moves are in the frozen contract.
+source: A.4 of this delta (K3)
+form: sub 903
+<<<
+(after each unit move at stations I and II with K3)
+===
+(after each unit move at stations I and II, K3)
+>>>
+@@end
+
+@@ cue919 C | C.7: station I's cues
+where: C.7, the cues of station I
+reason: As for the cue `to n`.
+source: A.4 of this delta (K3)
+form: sub 919
+<<<
+(the double step along z; two unit moves with K3)
+===
+(the double step along z, as two unit moves, K3)
+>>>
+@@end
+
+@@ cue920 C | C.7: station II's cues
+where: C.7, the cues of station II
+reason: As for the cue `to n`.
+source: A.4 of this delta (K3)
+form: sub 920
+<<<
+(in unit moves with K3)
+===
+(in unit moves, K3)
+>>>
+@@end
+
+@@ l930 C | C.7: the sentences after the cue table
+where: C.7, the paragraph after the table of cues
+reason: K3 and K4 are in the frozen contract, so the fallbacks are withdrawn.
+source: A.4 of this delta (K3, K4); `engine/kernel/SPEC_READER.md` 3.5, G-RD4
+form: old 930
+---new
+At station II's sixth sentence the six places are six unit moves (K3). At station VI's ninth sentence the frame's steps are driven steps of three (K4), with the readers begun at each frame's start. At station VIII the card of R6 stands from the fourth sentence to the eleventh (B.3 VIII).
+@@end
+
+@@ url C | C.8: the URL carries the begin step
+where: C.8, the sample URL
+reason: A state is not exact without the step at which the readers began.
+source: `engine/kernel/SPEC_READER.md` 4.4
+form: sub 934
+<<<
+&n=30&
+===
+&n0=0&n=30&
+>>>
+@@end
+
+@@ caprow C | C.8: the budget's range
+where: C.8, the row of `cap`
+reason: `rd_marks_cap()` is not in the frozen contract; the buffer is the family's 2,048 records.
+source: `engine/kernel/SPEC_READER.md` section 6, rules 1 and 9; `docs/water-cube/cube.mjs:59-63`
+form: old 947
+---new
+| `cap` | `1` to `2036`: the family's buffer of 2,048 records (section 6, rule 1) less the box's twelve lines | `2036` |
+@@end
+
+@@ n0row C | C.8: the row of `n0`
+where: C.8, after the row of `n`
+reason: As for the URL.
+source: `engine/kernel/SPEC_READER.md` 4.4
+form: after 950
+---new
+| `n0` | the step at which the readers began (`rd_sync`), `0` to `4500`; a link replays from the seed to `n0`, begins the readers, then steps to `n` | `0` |
+@@end
+
+@@ stdef C | C.8: what an instance is in the table of defaults
+where: C.8, the line before the table of station defaults
+reason: The column "instances" names stacks and branches; on the frozen contract a stack is one instance.
+source: A.4 and C.3 of this delta
+form: sub 957
+<<<
+Station defaults:
+===
+Station defaults (a stack is one instance holding its tiers; the branches are two instances; C.3):
+>>>
+@@end
+
+@@ st1row C | C.8: station I's play
+where: C.8, station I's row
+reason: Unit moves are in the frozen contract.
+source: A.4 of this delta (K3)
+form: sub 961
+<<<
+step (unit moves with K3)
+===
+step (unit moves, K3)
+>>>
+@@end
+
+@@ st6row C | C.8: station VI's row
+where: C.8, station VI's row
+reason: Part two runs one instance with two tiers on side 18, G-RD4's stack, driven (B.3 VI).
+source: `engine/kernel/SPEC_READER.md` G-RD4
+form: old 966
+---new
+| VI | one; a stack of two tiers | 12; 18 | 2; 2 | corner mode; one site at (9,9,9), driven (K4) | none | 5 | frame |
+@@end
+
+@@ gw15f C | C.9: G-W15f's list of files
+where: C.9, G-W15f
+reason: The page shows numbers from the frozen contract, the tier-reader explorer and the files B.1a quotes; a tier the kit computes from a record's number at run time is not a record's number.
+source: B.1, B.1a and A.4 of this delta
+form: sub 985
+<<<
+occurs in one of: the paper, `OBJECT.md`, `conformance/omega/FRAME_SUMMARY.txt`, `lean/CIRISHolon/BeatNodes.lean`, the kernel tier's results file.
+===
+occurs in one of: the paper, `OBJECT.md`, `conformance/omega/FRAME_SUMMARY.txt`, `lean/CIRISHolon/BeatNodes.lean`, `engine/kernel/SPEC_READER.md`, the kernel tier's results file, `conformance/unify/reader_explore/tier-reader/REPORT.md`, and the files B.1a quotes. A tier the kit computes at run time from a record's number (`tierOfLength`, `tierOfTime`) is shown beside that number and is not looked up.
+>>>
+@@end
+
+@@ intro C | C.9: the kernel checks' preamble
+where: C.9, "Against the kernel"
+reason: The checks call the frozen contract's exports through the kit; the expected values are records, the first version's runs and the contract's gates.
+source: `engine/kernel/SPEC_READER.md` section 8
+form: old 989
+---new
+**Against the kernel** (the served `kernel_reader_simd.wasm`, booted by the kit). Every check calls the frozen contract's exports through the kit (C.3). The column "expected" holds records: the first version's runs on the lead's earlier prototype, and the frozen contract's gates on the prototype it pins. Where a bar is a gate's, the row names the gate. The page's checks are not run (F.2).
+@@end
+
+@@ gw0 C | C.9: G-W0 on the pin and the ABI
+where: C.9, G-W0
+reason: One pin; the ABI is checked whole with its parameter counts; the count of tiers is header word 4.
+source: `engine/kernel/SPEC_READER.md` G-RD0, section 7, 3.3; `docs/water-cube/cube.mjs:185-195`
+form: old 993
+---new
+| G-W0 the kernel | size and sha256 of the served `docs/holon-draw/kernel_reader_simd.wasm` equal `KERNEL` (when the tier ships, also those of `engine/kernel/kernel_reader_simd.wasm`); `missingExport` is null: every ABI name is an exported function with its parameter count; 0 imports; 59 exports, in section 7's order; header word 4 after `rd_init(L, tiersFor(L), 0, 1, 0, -1/3, 0)` equals `tiersFor(L)` at sides 6, 12, 18, 24 and 54 | 21 ABI names; 59 exports (G-RD0); `2, 2, 3, 2, 4` | the pin with one hex digit changed: the boot refuses with 'digest' |
+@@end
+
+@@ gw4 C | C.9: G-W4 on `rd_shift`
+where: C.9, G-W4
+reason: Unit moves are `rd_shift` with `w = 1`; the bar is the frozen contract's rounding count, and the page's walk keeps the clocked hop's bytes.
+source: `engine/kernel/SPEC_READER.md` section 8, the rounding count; 3.5; `units.mjs` (`6 u = 6.6613e-16`)
+form: old 996
+---new
+| G-W4 unit moves | `unitMoves` over the first frame from one site at `(8, 8, 8)`, side 18: the six places have `odd = 1, 2, 3, 2, 1, 0`; from one field, two `rd_shift(0, a, 1, 0)` against one `rd_shift(0, a, 2, 0)`: 0 differing bytes along z with no twist, and within `6 u max|psi|` along x and y (a hop on axes 0 and 1 rounds `2 u`, section 8's count, and three hops are compared); after `unitMoves` the field's bytes equal those of `tick(1)` alone | `1.11e-16` at `max = 0.5` on the lead's earlier prototype (`wm9_last.mjs`) | the second unit move taken backward |
+@@end
+
+@@ gw5 C | C.9: G-W5 on the frozen view
+where: C.9, G-W5
+reason: The view's bars are the frozen contract's; `D_c` is not clamped.
+source: `engine/kernel/SPEC_READER.md` 4.1, G-RD6(a) to (c)
+form: old 997
+---new
+| G-W5 the view | through `kept(j)`: uniform `1`; one site of amplitude 1 at `(9, 9, 9)`, `1/27` at tier 1 and `1/729` at tier 2, each within `2 u` (G-RD6(c)); a wave equal to `prod ((1 + 2 cos kappa_a)/3)^2` within `(13 V + 124) u`, `8.431e-12` at `V = 5832` (G-RD6(b)); `D_c` read at `144 + 8 c` is `W_c - sq(a_c)` on bits, unclamped (G-RD6(a)); `kept + dropped + rest = whole` of `allocate` within `1e-12 * whole` | `1.000000`, `0.037037`, `0.001372`, `0.021948`, `0.111111`, `0.829345` | `W_c` read at offset `144` in place of `96` |
+@@end
+
+@@ gw6 C | C.9: G-W6 on the begin-phase law and the driven frame
+where: C.9, G-W6
+reason: The law the frozen contract states is by the place where the readers began; the page's check reads it through the kit with G-RD5's cases and pins, and reads the step of three with G-RD4's bar. The order is checked only at the places G-RD5's note measured.
+source: `engine/kernel/SPEC_READER.md` G-RD4, G-RD5, the fixtures paragraph; the base's `wm3_tiers.mjs` row (A.2)
+form: old 998
+---new
+| G-W6 the clock and the gap | Part one, the begin-phase law: G-RD5's 225 cases through the kit, with G-RD5's fixtures (`stack(inst, 18, 18 kappa, 2)`, `tick(p)` on the zero field, the plane wave written, `begin()`, `tick(15)`, `gap(1)`): `d / r^3` at begin place 0 and `d / r^2` at places 1 to 14, at `r = 0.0125`, equal G-RD5's pins to four decimals; the order in `r` on `(0.36, 0.48, 0.8)` (log2 of `d(2r) / d(r)` at `r = 0.0125` and `0.00625`) rounds to 3 at places 0, 5 and 10, and to 2 at places 1, 2 and 7. Looked at inside a frame: begun at 0, after `tick(1)` the gap is above `0.3 r`. Part two, the driven frame: station VI part two's run (side 18, two tiers, one site at `(9, 9, 9)`), `begin()` at each frame's start and the frame's five `drive` steps; `gap(1)` at each frame's end within G-RD4's `(95 kappa + 41) u`, `5.9356e-14` for this seed | G-RD5's pins (A.2); `0.36 r` at step 1 (`wm3_tiers.mjs`); G-RD4's largest `4.417e-16` | the kit begins the readers one hop late (order 2 at place 0) |
+@@end
+
+@@ gw7 C | C.9: G-W7 on the frozen walk
+where: C.9, G-W7
+reason: The walk is the header's clock words and every tier's buffers, as G-RD9 hashes it; the page's draws are `allocate` and `tierPicture`.
+source: `engine/kernel/SPEC_READER.md` G-RD9
+form: old 999
+---new
+| G-W7 the walk does not depend on the reader | a hash of the walk as G-RD9 takes it (header bytes 0 to 15, 20 to 31 and 64 to 255, and both buffers of every tier) after 45 steps, with `rd_view`, `rd_defect(j)`, `allocate` and `tierPicture` called after every step at `j` in 0, 1, 2, `cap` in 1, 64, 2036, `eps` in -1, 0, `1e-4`, 1, against the same run with no such call | equal | a draw that writes one byte of tier 0's field |
+@@end
+
+@@ gw8 C | C.9: G-W8, the lines and the count
+where: C.9, G-W8
+reason: The box's lines are the host's records in the water cube's order; `rs_marks_end()` returns the count.
+source: `engine/kernel/SPEC_READER.md` section 6, rule 9; G-RD8(e)
+form: sub 1000
+<<<
+then the twelve lines in the order of K6;
+===
+then the twelve lines in the water cube's order (C.3);
+>>>
+<<<
+`batches()` returns every record once
+===
+`info.records` equals the count `rs_marks_end()` returned; `batches()` returns every record once
+>>>
+@@end
+
+@@ gw9 C | C.9: G-W9 and the tier's gate of the same number
+where: C.9, G-W9
+reason: The frozen contract gates the kept reader's record against an independent program.
+source: `engine/kernel/SPEC_READER.md` G-RD13(d)
+form: sub 1002
+<<<
+after the beat, to six digits
+===
+after the beat, to six digits (the tier's gate G-RD13(d) reads the same number on side 28 against the read-walk explorer's program, within `5e-7`)
+>>>
+@@end
+
+@@ gw10 C | C.9: G-W10, the mirror in the kit
+where: C.9, G-W10
+reason: The mirror is the host's byte rule on the frozen contract.
+source: `engine/kernel/SPEC_READER.md` section 10, the table of cuts, the row of `rd_conj`
+form: sub 1003
+<<<
+under `1e-13`, with and without a twist |
+===
+under `1e-13`, with and without a twist; the mirror is K2's byte rule at `rd_field_ptr(0)` and `fd_set_twist` negated, in the kit |
+>>>
+@@end
+
+@@ gw14 C | C.9: G-W14, the refusals at boot
+where: C.9, G-W14
+reason: R7, R9 and R10 are the kit's boot refusals; R11 is the page's when it has no drawer.
+source: C.3 of this delta (`boot`); `docs/water-cube/cube.mjs:179-221`
+form: sub 1006
+<<<
+(R9: one byte of the kernel flipped in memory before `check`; R10: `simdOk` false; R11: `glOk` false;
+===
+(R7: one ABI name taken out of the exports passed to `missingExport`; R9: one byte of the kernel flipped in memory before `boot`; R10: `simdOk` false; R11: no drawer;
+>>>
+@@end
+
+@@ gw18 C | C.9: G-W18, the second ladder
+where: C.9, after G-W16
+reason: B.1a's panel quotes the register; the gate reads every row against its file.
+source: B.1a of this delta
+form: after 1007
+---new
+| G-W18 the second ladder | every row of `LADDER2` in `stations.mjs`: its file under `standard/registry/` exists, and its standing (line 7) and its link below (`id` and `relation`) equal the file's; every count of water's place quotes its file at its line, word for word; the panel's two tables are those rows in order | as B.1a | `tiers.molecule` given the standing `tier` |
+@@end
+
+@@ gatemap C | C.9: the page's checks beside the tier's gates
+where: C.9, after "The gate renders nothing"
+reason: The frozen contract's gates and the page's checks read several of the same things; each stands on its own program.
+source: `engine/kernel/SPEC_READER.md` section 8; `engine/kernel/reader_ref.mjs` (named at `SPEC_READER.md:5`)
+form: after 1009
+---new
+
+**The page's checks beside the tier's gates.** Several of the page's checks read what a gate of the frozen contract reads, through the kit's calls: G-W2 and G-RD2 (fifteen hops are one beat), G-W5 and G-RD6 (the view and its ledger), G-W6 and G-RD5 with G-RD4 (the gap's law and the driven frame), G-W7 and G-RD9 (a view, a price and a draw move nothing), G-W8 and G-RD8 (the marks and a host's records), G-W9 and G-RD13(d) (the reader's record); the kit's clock check is G-RD10's clock. The tier's gates stand on the reference, `engine/kernel/reader_ref.mjs`, and do not import the kit; the page's checks stand on the kit and do not replace them.
+@@end
+
+@@ plant C | C.10: the plant list
+where: C.10, the comment's list of plants
+reason: The plant of G-W6 is a late begin.
+source: G-W6 of this delta
+form: sub 1021
+<<<
+the coarse walk a step late;
+===
+the readers begun a hop late;
+>>>
+@@end

@@ -1,0 +1,21 @@
+# t_reader_amend.mjs --only=G-RD1,G-RD2, FAMILY=relational_a.wasm c6195249; 2026-12-21T18:52:29Z; node v22.23.5
+## control 15ff71522b1cd04a uptime: load average: 0.25, 0.17, 0.17
+G-RD1 the family is unchanged with reader calls in between: differing bytes on pages 0 to 47, differing returns: GREEN 0 0
+G-RD2 fifteen rd_hop equal fd_beat(1), 36 cases: differing bytes forward, backward, against the hop reference, family globals moved: GREEN 0 0 0 0
+ALL GREEN
+exit 0
+## new_P-RD2 9da4f00bccc569a3 uptime: load average: 0.25, 0.17, 0.17
+G-RD1 the family is unchanged with reader calls in between: differing bytes on pages 0 to 47, differing returns: GREEN 0 0
+G-RD2 fifteen rd_hop equal fd_beat(1), 36 cases: differing bytes forward, backward, against the hop reference, family globals moved: RED 10755248 10719161 23665660 0
+1 RED
+exit 1
+## P-RD2c f0658d0d01163715 uptime: load average: 0.25, 0.17, 0.17
+G-RD1 the family is unchanged with reader calls in between: differing bytes on pages 0 to 47, differing returns: RED 291577 4
+G-RD2 fifteen rd_hop equal fd_beat(1), 36 cases: differing bytes forward, backward, against the hop reference, family globals moved: RED 0 0 23665660 0
+2 RED
+exit 1
+## old_P-RD2_text 64ed6dc93574a63f uptime: load average: 0.25, 0.17, 0.17
+G-RD1 the family is unchanged with reader calls in between: differing bytes on pages 0 to 47, differing returns: GREEN 0 0
+G-RD2 fifteen rd_hop equal fd_beat(1), 36 cases: differing bytes forward, backward, against the hop reference, family globals moved: RED 10751502 10715606 24153319 0
+1 RED
+exit 1

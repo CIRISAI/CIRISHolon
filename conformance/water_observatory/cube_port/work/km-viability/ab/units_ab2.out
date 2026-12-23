@@ -1,0 +1,26 @@
+frames counted today 7.650e60 = 4.5783e+17 s at the derived frame
+(a) one frame of the 1 km face, one cell thick, hop by hop at 2.430e+7 site-hops/s: 5.1137e+69 s = 1.1169e+52 times the walk's age
+(a) header 'beats' (i32, signed) holds 2147483647 beats = 6.4425e+9 frames = 3.8556e-34 s; a second is 5.5698e+42 beats
+(b) tier record 'period' = 3^j as i32: largest j with 3^j <= 2^31-1 is 19 (3^19 = 1162261467); unsigned: 20 (3^20 = 3486784401)
+(b) rd_hop(n i32): at most 2147483647 fine hops a call = 4.2950e+8 frames = 2.5704e-35 s at the walk's own cell
+
+(b) 1,000 px, one tier cell a pixel: acuity 1.0000 m, paper tier 72.825, reader-tier index 73.455
+(b) 4,000 px, one tier cell a pixel: acuity 0.2500 m, paper tier 71.563, reader-tier index 72.194
+(b) the sandbox rule: 3 px of a 900-px stage (tier.rs ACUITY_PIXELS, STAGE_PIXELS): acuity 3.3333 m, paper tier 73.920, reader-tier index 74.551
+
+(b) paper tier 72: frame 1.3483e-9 s; frames in 1/60 s 1.2362e+7; in 1 s 7.4170e+8; tier beats in 1/60 s 4.1206e+6
+(b) paper tier 73: frame 4.0448e-9 s; frames in 1/60 s 4.1206e+6; in 1 s 2.4723e+8; tier beats in 1/60 s 1.3735e+6
+(b) paper tier 79: frame 2.9486e-6 s; frames in 1/60 s 5.6523e+3; in 1 s 3.3914e+5; tier beats in 1/60 s 1.8841e+3
+(b) tiers between 1 km (79.112) and a 60-Hz drawn frame (86.864): 7.752; and a second (90.591): 11.479
+(b) a reader whose frame is one 60-Hz drawn frame has a cell of c/60 = 4.9965e+6 m
+(b) crossings of 1 km in a 60-Hz drawn frame: light 4996.5; the slowest returning pattern on the beat (0.255122 c) 1274.7
+
+(b) eigenphase rate from the run: 8.345 r^3 a tier frame (REPORT's eigenphase column 8.3313 at r = 0.0125, 32 S = 8.3283)
+(b) 1000 px at paper tier 73, a wave 1000 px long: r 2.094e-3 a site below; one tier frame d 2.844e-7; real time, one drawn frame (4.121e+6 tier frames): 3.159e-1; one tier frame per drawn frame: slowed 4.121e+6 times
+(b) 1000 px at paper tier 73, a wave 100 px long: r 2.094e-2 a site below; one tier frame d 2.844e-4; real time, one drawn frame (4.121e+6 tier frames): 3.159e+2; one tier frame per drawn frame: slowed 4.121e+6 times
+(b) 1000 px at paper tier 73, a wave 10 px long: r 2.094e-1 a site below; one tier frame d 2.844e-1; real time, one drawn frame (4.121e+6 tier frames): 3.159e+5; one tier frame per drawn frame: slowed 4.121e+6 times
+(b) 4000 px at paper tier 72, a wave 4000 px long: r 5.236e-4 a site below; one tier frame d 4.444e-9; real time, one drawn frame (1.236e+7 tier frames): 1.481e-2; one tier frame per drawn frame: slowed 1.236e+7 times
+(b) 4000 px at paper tier 72, a wave 100 px long: r 2.094e-2 a site below; one tier frame d 2.844e-4; real time, one drawn frame (1.236e+7 tier frames): 9.478e+2; one tier frame per drawn frame: slowed 1.236e+7 times
+(b) 4000 px at paper tier 72, a wave 10 px long: r 2.094e-1 a site below; one tier frame d 2.844e-1; real time, one drawn frame (1.236e+7 tier frames): 9.478e+5; one tier frame per drawn frame: slowed 1.236e+7 times
+(b) per tier site: tier 1 1.1465 kappa^3, tier 2 1.1734 kappa^3 (kappa per tier site); ratio 1.0235
+(b) RIPPLES-1 C6's remainder at tier 73: 3^-73 = 1.480e-35

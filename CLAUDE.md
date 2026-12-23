@@ -157,6 +157,8 @@ Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength), 
 | `docs/` | the pages (ladder, unified, explorers) |
 | `archive/<date>/` | root documents that were replaced, whole, with `SHA256SUMS` and a row in `archive/README.md` |
 | `PROCESS.md` | the process, in one document: the six verbs, the eleven steps, a registration's life, the thirteen rules, the tools, the paper step |
+| `BUILD_MODE.md` | how a capability is built once its question is answered: the brief, the steps, the rules with their incidents, the tools and their commands |
+| `engine/kernel/briefs/` | the briefs, one a capability in build mode |
 | `GANTT.md` | the dependency graph and parallel work (rewrite, do not append); earlier plans and logs in `archive/2026-12-15e/` |
 | `papers/` | the six-paper series: `README.md`, outlines I–VI and `CLAIMS.tsv` |
 | `archive/2026-12-15f/papers/` | the original papers 0–8, drafts, assembled Tower, checks, reviews and original ledger |
@@ -176,6 +178,17 @@ Read `README.md`, `STANCE.md`, `STEELMAN.md` (the whole case at full strength), 
 7. **Run it again.** A read on a certified kernel is a replay. Where its order or its instrument is in question, make it again in order and compare the bytes.
 
 The recurring fault of this programme: a constant is a price in a regime. State the regime with every number.
+
+## How a build runs
+
+Ruled by the research lead on 2026-12-23 for the water cube ("We can stop pre-registering stakes etc... since we know it works, we are in build mode"). `BUILD_MODE.md` is this section with its reasons, its tools and their commands. Where the question is answered and what is left is building, a capability is built from a brief. No stake is committed, nothing is frozen and no branch is declared beforehand. A question whose answer nobody knows stays a campaign, on the research lead's word.
+
+1. **Brief first.** One file in `engine/kernel/briefs/`, shown to the research lead: what the capability does and its demo; its basis, the recorded results and the spine's theorems it stands on, each with its number; how it is built, precisely (memory, records, the order of every operation, refusals); when it is done; the numbers nobody has read, each with its bar and what is built if the bar is missed; the tasks. The brief is edited in place as the build learns.
+2. **Referee, then kernel.** Rust says what the bits are. The kernel is hand-written WebAssembly, equal to it after every call. Earlier pins stay byte for byte.
+3. **Tests with the code.** Bits against the pins on named scripts; every invariant formed again by the test in its own integers; a tolerance is derived, never tuned; a cost is measured against the brief's budget on a quiet machine.
+4. **Every test has a planted fault.** A plant is caught when any test is red. A plant that nothing catches is a missing test.
+5. **Ship.** Tests green, plants caught, cost under budget: the results with their numbers, the register's statement, `CAMPAIGNS.md` and the CI block in one batch, then a pull request to main on the research lead's word.
+6. **A first measurement keeps its bar.** Where the build reads a number for the first time, the brief states the bar before the run.
 
 ## Kernel and referee
 

@@ -1,0 +1,16 @@
+engine's reader (kept, pi/60 after every step)
+  from (-1.3744, 1.2161, -0.8077): sin(angle between axes) 1.74e-3 -> 1.53e-16 at k = (-1.376285, 1.216198, -0.811703); |sin| of the two half-turns 0.8981, 0.7533
+    the zero set continues: k3+0.02: (-1.39321, 1.21008, -0.79170) s=4.4e-16 ; k3+0.04: (-1.40926, 1.20392, -0.77170) s=8.4e-16
+  from (-0.8836, 1.8241, -1.6042): sin(angle between axes) 2.78e-3 -> 3.61e-16 at k = (-0.874036, 1.823683, -1.605814); |sin| of the two half-turns 0.6880, 0.6675
+    the zero set continues: k3+0.02: (-0.82700, 1.79236, -1.58581) s=2.5e-15 ; k3+0.04: (-0.78734, 1.76159, -1.56581) s=2.7e-16
+  from (-1.7671, 2.4701, 2.2894): sin(angle between axes) 8.41e-3 -> 6.93e-16 at k = (-1.788489, 2.470100, 2.299233); |sin| of the two half-turns 0.7584, 0.7264
+    the zero set continues: k3+0.02: (-1.74407, 2.41649, 2.31923) s=9.9e-3 ; k3+0.04: (-1.74631, 2.40482, 2.33923) s=2.0e-2
+kept, pi/12 once a frame
+  from (2.9452, -0.8783, -2.5093): sin(angle between axes) 2.91e-3 -> 1.29e-15 at k = (2.989531, -0.875175, -2.506295); |sin| of the two half-turns 0.8457, 0.9119
+    the zero set continues: k3+0.02: (3.04197, -0.86298, -2.48630) s=1.6e-3 ; k3+0.04: (3.05765, -0.85106, -2.46630) s=3.5e-3
+  from (2.8471, 0.8423, 2.5192): sin(angle between axes) 2.28e-3 -> 3.49e-14 at k = (2.831954, 0.837668, 2.517872); |sin| of the two half-turns 0.9376, 0.7732
+    the zero set continues: k3+0.02: (2.82485, 0.84796, 2.53787) s=3.1e-14 ; k3+0.04: (2.82039, 0.85868, 2.55787) s=8.8e-15
+
+real	0m0.255s
+user	0m0.268s
+sys	0m0.016s

@@ -1,0 +1,42 @@
+### D.1 What this page and the ported water cube share
+
+The water cube's design is `/tmp/claude-0/s/139123152730/scratchpad/design/cube-port.md`. The two designs were written apart. They agree on the frame of the thing and name parts of it differently. First what is already one; then each difference, with one choice.
+
+**Already one in both designs.**
+
+- **The tier.** `engine/kernel/kernel_reader_simd.wasm`, prefix `rd_`, zero imports, unshared memory, a fork of the relational fragments. The lead's four prototype exports are used as they are; each design ran fifteen `rd_hop(1)` against `fd_beat(1)` and found 0 differing bytes.
+- **The regime.** The free walk, `fd_init(L, 1, 0, -1/3, 0)`.
+- **The reduce.** 27 to 1, factor `0.19245008972987526`, stacked; `W` is the fine norm of the block; what the reader keeps is `|a|^2 <= W`.
+- **The marks.** The 52-byte record with the kind byte written by the tier itself (the family's `fd_scene_marks` leaves kind 0, which the drawer's decode refuses: cube-port.md E2), read through `loadKernel` of `docs/holon-draw/kernel.js` with `{ marksPtrExport, countExport }`, and handed to `createDrawer` untouched. Both pages give the drawer nothing else.
+- **One adapter table** for kernel names in the host (`ABI` there, `NAMES` here).
+- **The cell and the frame** in metres and seconds from `conformance/omega/FRAME_SUMMARY.txt:27-28`.
+- **The gate's shape.** A Node gate with a plant for every check, and one block in `engine/ci-gates.sh` of the same form.
+- **The reader.** The cube's "Reader sees" is the tier `j`; its "Reader's budget" is `cap`; its phase strip is the place `p`; its "Reader reads: at its own frame ends" is the tier clock of A.2. The cube carries no reader of the walk's own (no `keep`, no `order`): it runs the walk with no read.
+
+**Where the two designs differ, and the one choice this design is written to.** The kernel tier's own SPEC governs names; each row is a choice for the lead and the tier's architect, with its reason.
+
+| # | thing | cube-port.md | this design | the one choice | reason |
+|---|---|---|---|---|---|
+| 1 | the mark writer | `rd_marks(budget, tier, paint)` | `rd_marks(cap, j, eps, mode, rho_ref, px_site, px)` (K6) | the second. The cube's call becomes `rd_marks(budget, max(tier, 0), -1, 54, 1, 0, 0)`. | one allocator in the kernel; the seven arguments hold the three |
+| 2 | "what fits its budget" | `tier = -1`: the smallest tier whose lit blocks fit the budget | every call: past the cap the tier is raised (A.2 step 4) | the second; the cube's `-1` is `j = 0` | the same rule, with no special value |
+| 3 | an asked tier that does not fit | the heaviest `budget` blocks are drawn, heaviest first, and the drawn share is reported | the reader is shown the next tier whole and is told | the second. The cube's row `h-drawn` then reads the resolved tier; its W-04 "ball radius non-increasing" becomes "raster order inside a tier"; W-12 keeps its tier expectations. | coarse on conserved totals; no sort in hand-written WebAssembly; a block keeps its place in the list from one picture to the next |
+| 4 | what shows the dropped share | a pale bubble (`sqrt W`) round a ball (`sqrt kept`), additive | the block's colour mixed toward grey by `D / W` | both, by `mode` bit 4 | two pictures of one number. If the lead picks one for both pages, the other is not built. |
+| 5 | the radius | linear in amplitude against the heaviest block | by binary order of the mean norm a site against `rho_ref` | both, by `mode` bit 5 | this page must show the front at `2^-15` of the seed; linear in amplitude that dot is `2^-7.5 = 0.0055` of the largest radius |
+| 6 | the colour | heading | slot colour, or phase hue | three values of `mode` bits 0-1 | on the free walk the slot never changes, so the cube paints heading; this page's stations read phase |
+| 7 | the reads after a draw | five exports: `rd_tier`, `rd_lit`, `rd_drawn`, `rd_kept_share`, `rd_drawn_share` | one 64-byte record, `rd_marks_info()` | the record. `rd_tier = tier`; `rd_drawn = count`; `rd_lit = count + cut`; `rd_drawn_share = (kept + dropped) / whole`; `rd_kept_share` is the host read `kept(K, t)`. | one export, twelve numbers, one identity to gate |
+| 8 | the buffer's size | `rd_marks_max()` | `rd_marks_cap()` | `rd_marks_cap` | one number. On the family's 2048 records the largest budget with the box is 2036 blocks; the cube's default of 2,048 balls needs the larger buffer its open question 4 asks for. |
+| 9 | the highest tier | `rd_tiers()` | `info.top`, `rd_view_side(t)` | `rd_tiers()` (now in K5), and `top` in the record | taken from the cube's design |
+| 10 | the coarse flag | on every ball when more than 512 are written | on blocks above the reader's tier | both conditions (K6 run 1) | the flag picks the drawer's lighter sphere, and both are reasons to |
+| 11 | the box's lines | width `0.004`, colour `143, 176, 199`, between balls and bubbles | width `0.002`, grey, first | the cube's width and colour, after the blocks (K6 run 2) | that line was seen drawn (cube-port.md E11); this page's stage is dark as the cube's is (C.4) |
+| 12 | batches | `tile()` of `kernel.js`, the lines keeping two sphere runs apart | a split in the host | `batches()` of `reader.mjs` (C.3) | `tile()` merges two sphere runs that touch (`wm12_join.mjs` part H), so with it the record order would carry meaning |
+| 13 | the tag | site index plus one | block index | index plus one | `0` then means no block: the lines |
+| 14 | the served kernel | `docs/water-cube/kernel_reader_simd.wasm` | `docs/holon-draw/kernel_reader_simd.wasm` | one copy under `docs/holon-draw/`; both pages fetch `../holon-draw/kernel_reader_simd.wasm` | one digest pin; the two pages cannot come to run different tiers |
+| 15 | the host module | `docs/water-cube/cube.mjs` holds the pin, the boot and the names with the cube's scenes | `docs/holon-draw/reader.mjs` | `reader.mjs` holds `KERNEL`, `NAMES`, `SIMD_PROBE`, `sha256hex`, `check`, `make`, the steps, the seeds, the view, `marks`, `batches`, the scale and the refusals. `cube.mjs` keeps the cube's scenes, its `kick` and `mode`, its HUD reads, `legendRGB` and `fmt`, and imports the rest. | the brief asks for one host module; the half that is the cube's alone stays the cube's |
+| 16 | the checks' names | `W-01` to `W-14` | `G-W0` to `G-W16` | each gate keeps its own. Four checks are one text in `docs/holon-draw/checks/reader_checks.mjs`, run by both: the digest and the exports (`W-01`, `W-02`; `G-W0`), fifteen steps make the beat (`W-06`; `G-W2`), the field does not depend on the reader (`W-09`; `G-W7`), the marks are well formed (`W-04`; `G-W8`). | one text for each shared check |
+| 17 | the viewport | zoom allowed | zoom locked | zoom allowed (C.4) | a reader can enlarge the page; only the canvas takes `touch-action: none` |
+| 18 | a missing export | a build fault: the gate is RED, and there is no fallback | R7 on the station that needs it | both: G-W0 is RED on any missing name, and R7 is what a reader is shown if such a kernel is ever served | the gate keeps it from shipping; the page still names what it lacks |
+
+**What stays apart.** The cube's `rd_kick` and `rd_mode`, its water rows and its owed lines are its own; this page has no water, no atom and no viscosity on it. This page's K1 to K4 and K7, the stack of tiers and the reader's two branches are its own; the cube has no afterword and carries no reader of the walk. Neither links the other as part of its content. A foot link is the lead's choice.
+
+**Where the module lives.** One copy under `docs/holon-draw/`, because the pages are served from `docs/` and a page cannot import from `engine/`. `docs/holon-draw/` is today a byte copy of `engine/crates/holon-draw/web/` for `draw.js`, `kernel.js` and `text.js`, with no gate on the copy (`engine/ci-gates.sh` names neither directory). `reader.mjs` belongs to the kernel tier and not to the drawing crate, so it has no twin under the crate; the kernel's own Node gates import it from `docs/holon-draw/`.
+

@@ -1,0 +1,31 @@
+**K6. Marks at the reader's tier: the one allocator, for both pages.**
+
+```
+rd_marks(cap i32, j i32, eps f64, mode i32, rho_ref f64, px_site f64, px f64) -> i32
+```
+- Runs the view for every tier up to `T = rd_tiers()`, then the allocator of A.2. `j` is the tier asked, `0` to `T`. `px_site` is the width of one site on the screen in device pixels, stated by the host; a block of tier `t` is `px_site * 3^t` wide and is split only when `px_site * 3^(t-1) >= px`. `px = 0` switches that test off. `eps < 0` splits every block down to the tier.
+- `mode`, by bits. Any other bit, or colour value `3`, returns `-4`.
+
+| bits | value | meaning | used by |
+|---|---|---|---|
+| 0-1 | `0` | slot colour: the colour of the slot with the largest `W` summed over its two spins (a tie goes to the lower slot) | this page |
+| 0-1 | `1` | phase hue of the component with the largest `abs(a_c)^2` (a tie goes to the lower `c`) | this page |
+| 0-1 | `2` | heading: with `S = a† sigma a` and `rho = a† a`, summed over the three slots, channel `c` is `clamp(0, 255, trunc(128 + 127 * S_c / rho + 0.5))` (cube-port.md B5) | the water cube |
+| 2 | `4` | write the box: twelve lines | both pages |
+| 3 | `8` | a second branch: the buffer at `rd_aux_ptr()` is reduced as well, and every `W`, `abs(a)^2` and `D` the allocator and the info record use is the mean of the two branches'; colours are taken from the field | this page (stations V and VIII) |
+| 4 | `16` | bubbles: each drawn block of tier 1 or above gets a second, pale sphere for what it holds, and its colour is not mixed toward grey | the water cube |
+| 5 | `32` | radius linear in amplitude: the ball's radius is `sqrt(kept) * sc` and the bubble's `sqrt(W) * sc`, with `kept = sum_c abs(a_c)^2` of the block and `sc = 0.48 * (3^t / L) / sqrt(the largest W among the drawn blocks of tier t)` (cube-port.md B5) | the water cube |
+
+This page calls with `mode` `4` (slot colour, box), `5` (phase hue, box) or `12` (slot colour, box, second branch). The water cube calls with `54`.
+
+- Records, 52 bytes each, little-endian, into the family's mark buffer (`rs_marks_ptr()`, count in `rs_mark_count()`), in this order:
+  1. The drawn blocks, from tier `T` down to the resolved tier, raster order inside a tier (x fastest). Kind `7`; `pos` = the block's centre, `((X + 0.5) * 3^t / L - 0.5, (Y + 0.5) * 3^t / L - 0.5, (Z + 0.5) * 3^t / L - 0.5)`; `size[0]` = the radius of A.2 step 5 (or of bit 5), `size[1] = size[2] = 0`; `aux = 0`; `angle = 0`; bytes 40 to 43 = R, G, B, `0xFF`; `tag` = the block's raster index in its tier, plus one; `detail` = its tier; `flags` = `2` when its tier is above the resolved tier, and on every block when more than 512 blocks are drawn (the drawer then takes its lighter sphere; the water cube's rule), else `0`; `variant` = `0`. Every float is computed in f64 and demoted once.
+  2. With bit 2, the box: twelve records of kind `2`, `pos` one corner, `aux` the other, `size[0] = 0.004`, bytes 40 to 43 = `143, 176, 199, 255`, `tag = 0`, every other byte `0`. Order: for `a` in `(-0.5, 0.5)`, for `b` in `(-0.5, 0.5)`: the edge along x at `y = a, z = b`; the edge along y at `x = a, z = b`; the edge along z at `x = a, y = b`.
+  3. With bit 4, the bubbles, for the drawn blocks of tier 1 and above in the order of run 1, while the buffer has room: the block's record again with `size[0] = sqrt(W) * sc`, bytes 40 to 43 = `200, 225, 255, 20`, `variant = 0x30`.
+- Colours. Slot colours, bytes R G B: slot 0 `0x38 0xBD 0xF8`, slot 1 `0xF5 0x9E 0x0B`, slot 2 `0x34 0xD3 0x99`. (The family's `fd_scene_marks` stores its colour constants with red and blue exchanged, `248, 189, 56` for the first: cube-port.md E2 and B5. K6 writes the bytes in the order given here.) Phase hue: twelve colours for twelve sectors of the angle of `(re, im)`, each sector centred on a multiple of 30 degrees, so that a phase on an axis sits in the middle of a sector and one rounding does not change its colour. With `ar = abs(re)`, `ai = abs(im)`: `q = 0` if `ai < ar * 0.2679491924311227`; else `1` if `ai < ar`; else `2` if `ai * 0.2679491924311227 < ar`; else `3`. The sector is `q` for `re >= 0, im >= 0`; `6 - q` for `re < 0, im >= 0`; `6 + q` for `re < 0, im < 0`; `(12 - q) mod 12` for `re >= 0, im < 0`. Bytes R G B, hexadecimal, for sectors 0 to 11 (printed by `wm12_join.mjs`): `E0 52 52`, `E0 99 52`, `E0 E0 52`, `99 E0 52`, `52 E0 52`, `52 E0 99`, `52 E0 E0`, `52 99 E0`, `52 52 E0`, `99 52 E0`, `E0 52 E0`, `E0 52 99`. Without bit 4 each channel `c` is then mixed toward grey by the share the block drops: `trunc(c + (128 - c) * D / W + 0.5)`; at tier 0 `D = 0`.
+- Returns the count of records written, or: `-1` no field; `-2` `j` outside `0..T`; `-3` `cap < 1`, or `cap` (plus twelve with bit 2) above `rd_marks_cap()`; `-4` a `mode` outside the table; `-5` a number that is not finite, or `rho_ref <= 0`.
+- `rd_marks_info() -> i32`: 64 bytes about the last `rd_marks`: f64 `kept` `+0` (sum of `abs(a)^2` over the drawn blocks; at tier 0 `abs(psi)^2`), f64 `dropped` `+8` (sum of `D` over the drawn blocks), f64 `rest` `+16` (the `W` of the blocks cut and of the blocks under the floor), f64 `whole` `+24`, i32 `count` `+32` (blocks drawn), i32 `coarse` `+36` (drawn blocks above the resolved tier), i32 `cut` `+40`, i32 `splits` `+44`, i32 `tier` `+48` (the resolved tier), i32 `top` `+52` (`T`), i32 `under` `+56`, i32 `records` `+60` (every record written: blocks, lines, bubbles). Identity the gate checks: `kept + dropped + rest = whole` within `1e-12 * whole`.
+- `rd_marks_cap() -> i32`: the records the mark buffer holds (2048 in the family's). `rd_aux_ptr() -> i32`: a buffer of one field's size that the host fills with the other branch's bytes before a draw.
+- `rd_marks` writes no byte of the field.
+- The host makes batches from these records with `batches()` (C.3): one batch for each run of records with one kind, one coarse bit and one variant byte. So no order above is needed to keep two kinds of sphere apart (`wm12_join.mjs` part H: `7x7:coarse 7x27 2x12 7x7:coarse:v30` from 53 records; `tile()` of `kernel.js` on the same records gives `7x34 2x12 7x7:coarse`, the two solid runs merged and the lighter sphere lost).
+

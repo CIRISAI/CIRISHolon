@@ -46,27 +46,28 @@ hosts the session cannot reach and are not read. The model's own row is brief 5'
 with no change here.
 
 **The arithmetic that sizes it.** An edge is `a_L = 3^(L−1)·E`, `E` = 6.210328 Å. The tick is the finest level's
-`Fo·a_f²/α` at `Fo = 1/12`. A tick of a view 9 a side steps `729 + 26·(1/81)·(9/8)` = 729.4 composites. At 40 ns a
-composite, an estimate before any run:
+`Fo·a_f²/α` at `Fo = 1/12`. A tick of a view 9 a side steps `729 + 26·(1/81)·(9/8)` = 729.4 composites. Real time
+at level 11 on a view 9 a side needs 133.6 ns a composite or less; the estimate before any run was 40 ns. Read
+(`S5T_RESULTS.md`): 1.116, 10.529 and 271.704 µs a tick on views of 3, 9 and 27 a side at level 11, which is 14.4
+ns a composite at 9 a side. At those ticks:
 
 | finest level | its edge | the tick | view 3 a side | view 9 a side | view 27 a side |
 |---|---|---|---|---|---|
-| 9 | 4.07 µm | 1.20 µs | 0.99 | 0.041 | 0.0015 |
-| 10 | 12.2 µm | 10.8 µs | 8.9 | 0.37 | 0.014 |
-| 11 | 36.7 µm | 97.4 µs | 81 | **3.3** | 0.12 |
-| 12 | 110 µm | 877 µs | 720 | 30 | 1.1 |
-| 14 | 0.990 mm | 71.0 ms | 5.9e4 | 2,400 | 90 |
-| 22 | 6.50 m | 3.06e6 s | 2.5e12 | 1.0e11 | 3.9e9 |
+| 9 | 4.07 µm | 1.20 µs | 1.08 | 0.114 | 0.0044 |
+| 10 | 12.2 µm | 10.8 µs | 9.70 | 1.03 | 0.040 |
+| 11 | 36.7 µm | 97.4 µs | 87.3 | **9.26** | 0.36 |
+| 12 | 110 µm | 877 µs | 786 | 83.3 | 3.23 |
+| 14 | 0.990 mm | 71.0 ms | 6.37e4 | 6,750 | 261 |
+| 22 | 6.50 m | 3.06e6 s | 2.74e12 | 2.90e11 | 1.13e10 |
 
-The entries are simulated seconds a wall second. Real time at level 11 on a view 9 a side needs 133.6 ns a
-composite or less.
+The entries are seconds of the water's time a wall second.
 
 *What a viewer sees at level 11.* A wall 10 K under melting against liquid at melting: `λ` = 0.174978 on WATER, and
 ice is 0.1 mm thick after 0.071 s, 1 mm after 7.1 s and 10 mm after 710 s. At 1 mm the front moves 70 µm/s, 1.9
 composites a second across a view of 330 µm.
 
-*The words.* `|u| < 4,096` kJ/mol keeps `h` under `2^52`, exact as a double. Memory `571 571`. The fragment is 6,000
-to 12,000 bytes over the fold's module, an estimate.
+*The words.* `|u| < 4,096` kJ/mol keeps `h` under `2^52`, exact as a double. Memory `571 571`. The module is 7,117
+bytes over the fold's; the estimate before the build was 6,000 to 12,000.
 
 ## 3. Choices made here
 
@@ -271,12 +272,16 @@ in every tick, read with the cost.
 
 ## 6. First measurements
 
-| number | before any run | its bar | if it is missed |
-|---|---|---|---|
-| wall time a composite a tick | 40 ns, an estimate | 133.6 ns (C8) | the live level is the one the measured tick gives, and the table of §2 is written with it |
-| `e(1/12)`, `e(1/24)`, `e(1/48)` | none | the two ratios of C4 | a fault of this build; fixed here |
-| the front's distance from Neumann's, in composites | under 0.5 by the argument of C5 | 0.5 | a fault of this build; fixed here |
-| the module's bytes | 6,000 to 12,000 over the fold's | none | reported |
+| number | before any run | its bar | if it is missed | read (`S5T_RESULTS.md`) |
+|---|---|---|---|---|
+| wall time a composite a tick | 40 ns, an estimate | 133.6 ns (C8) | the live level is the one the measured tick gives, and the table of §2 is written with it | 14.44 and 14.22 ns on a view 9 a side; the table of §2 is the measured one |
+| `e(1/12)`, `e(1/24)`, `e(1/48)` | none | the two ratios of C4 | a fault of this build; fixed here | ratios 0.4547 to 0.4934 at three reads, under 2/3 |
+| the front's distance from Neumann's, in composites | under 0.5 by the argument of C5 | 0.5 | a fault of this build; fixed here | 0.0538 at most, at 60 reads |
+| the module's bytes | 6,000 to 12,000 over the fold's | none | reported | 7,117 |
+
+Measured after the build and not a test: what the mesh costs a front that nears a side of the view where a
+composite 27 times wider stands (`S5T_RESULTS.md`, "What the mesh costs a front"). A reader of a front keeps it in
+the near half of the view and away from those sides, or widens the view.
 
 ## 7. Tasks
 

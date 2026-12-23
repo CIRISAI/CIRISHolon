@@ -181,12 +181,34 @@ Four of these instruments do not depend on the mode. A study's instrument can us
 of 26 levels close in whole numbers. Nine gates are green on two runs; 23 of 23 planted faults are caught; a framed
 step reads 0.78 and 0.97 ms against the reference's 6.96 and 6.67 ms on the same molecules.
 
+**The coarse clock** is the first capability built from a brief with no stake (`engine/kernel/S5T_RESULTS.md`;
+`engine/kernel/briefs/CLOCK.md`). Every composite of the cube above the window holds one 64-bit integer of energy and
+steps on its own level's tick; ordinary ice is read from the energy. The ledger closes to the unit after each of 369
+calls, the error halves with the tick, a freezing front stands within 0.054 of a composite of Neumann's solution, and
+the kernel equals the referee by bits after 398 calls. Eight tests are green on two runs; 19 of 19 planted faults are
+caught. A view 330 µm across at level 11, with the cube around it, steps in 10.53 and 10.37 µs a tick against the
+tick's own 97.4 µs of the water's time. Its bar was real time on that view.
+
+**What makes the cube ready for its page** is the research lead's word of 2026-12-23: waves that crest, steam that
+forms, the triple point's dynamics and the dense ices. The clock carries heat and ordinary ice. Each of the four needs
+what the clock leaves out: the mass of a composite, its momentum and its pressure. Under the weight of its own
+2,104.8 m of water at Earth's gravity the cube's floor stands at 20.6 MPa; the first dense ice, ice III, forms at
+208.6 MPa, ice VI at 632 MPa and ice VII at 2,216 MPa, so the dense ices need a load that the scene declares.
+
 **The queue**, a brief each:
 
-1. The coarse clock, with heat and phase on it (`engine/kernel/briefs/CLOCK.md`; written, nothing built). Its bar is
-   real time on a view 330 µm across at level 11.
-2. The totals and the draw: a composite carried without its members, and molecules drawn for it when the window
+1. The phases: a composite's phase, temperature and pressure read from its energy and its volume, over steam, water,
+   ordinary ice and the dense ices, on the published equations of state. It gives the dense ices under a declared
+   load and the triple point as a region with three phases in it.
+2. The flow: mass and momentum moved between composites by integer fluxes under gravity, on the fluid element's own
+   chart (the density in the composite, the momentum on its faces; `TIERS.md`), with the pressure of 1. It gives
+   waves, steam that rises, and water that boils until it freezes when its vapour is pumped away.
+3. The page: the cube with those four scenes.
+4. The totals and the draw: a composite carried without its members, and molecules drawn for it when the window
    arrives (was campaign 149).
-3. The allocator's price for each composite (was campaign 151).
-4. The model's own heat and ice constants, each a first measurement.
-5. The page.
+5. The allocator's price for each composite (was campaign 151).
+6. The model's own heat and ice constants, each a first measurement.
+
+`TIERS.md` fences the cube's dynamics until the rungs beneath certify. The clock stands inside that fence as a
+declared model: real water's values in a declared row, the arithmetic exact, and nothing claimed about the derived
+water. Items 1 and 2 are built the same way, and whether the fence's words change is the research lead's.

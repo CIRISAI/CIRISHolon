@@ -6,7 +6,7 @@ like fluid, we dont need bio for it, LLMs use it directly, and we just need to f
 water"). This file is the capability's basis, its build and its tests. It is edited in place as the build learns.
 Nothing of it is built when it is first written. It takes over from the stake KEY-BEAT-1 (branch `forward/key-beat1`
 at `4ebff4119`, draft 5, never frozen): that text stays on its branch as the record of five rounds of review, and
-what it fixed is carried here as part 4's contract and part 6's bars.
+what it fixed is carried here as the reader's contract and part 6's bars.
 
 ## 1. What it does
 
@@ -22,21 +22,23 @@ update is the law between elements, and the consumer is the momentum law. Here:
 | the view (the carrier) | the staggered chart | a linear chart of the state at a named stage: `k` directions of the 192 |
 | the coarse update | the law between elements | the chart's own rate: the map that carries the chart at position `t` to the chart at `t + 1`. Plato's Key, `z' = mu' + s R (z - mu)`, is that map fitted on the whole state |
 | the consumer | the momentum law at 50 fs | the model's own next byte: bits a character on held-out text |
-| carried | a price at the removability gate | a realised cost: the chart taken out of the stream at its stage, the forward run on, the bits a character read |
+| carried | a price at the removability gate | a realised cost: the chart taken out of the model's stream at its stage, the forward run on, the bits a character read |
 
 No tier of biology stands between: the tier below is arithmetic the kernel already runs.
 
-- **The capability.** The kernel runs GoldWorm v6's own dense forward, equal to its Rust referee by bits. Three
-  things are added to the lane: a read of the state at every stage; a chart, declared as `k` vectors, read at a
-  stage; and a removal, which replaces the chart's coordinates at a stage by their mean and lets the forward run on.
-  A reader in Node fits each chart's rate and prints its defect and its cost.
-- **The demo.** A page takes typed text. It draws the carried chart moving a byte at a time beside the chart its own
-  rate predicts, and the model's next-byte bits with the chart in and with it out.
-- **Exports** (names fixed in part 4): `gwd_reset`, `gwd_step`, `gwd_state`, `gwd_chart_set`, `gwd_chart`,
-  `gwd_remove`, `gwd_logits`, `gwd_why`.
+- **The capability.** The kernel runs the reasoning tier's own process: a chart of `k` numbers stepped one byte at a
+  time by its rate, with a read-out to the next byte. It is the fluid element's place in this tower: a coarse law
+  that runs with no model under it, and takes the model's state through the chart only at a frame. The model itself
+  is the reference, as the molecules were: it runs in Rust, off the kernel, and is accepted on its score, not on its
+  bits. The research lead's word of 2026-12-23: "not to the bit, existing LLMs are bad at what they do,
+  theoretically a kernel driven process would be good at it, so deltas are expected".
+- **The demo.** A page takes typed text. The kernel's process predicts each next byte from its chart; beside it
+  stand the model's own prediction and the difference in bits, with the process run alone and framed.
+- **Exports** (part 4.2): `r_law`, `r_reset`, `r_step`, `r_set`, `r_logits`, `r_digest`, `r_why`.
 
-Not in this capability: training a network; Qwen 0.6 (a brief of its own, after this one's part 6 is read); speed
-(GW-INFER-1's subject); the eleven kinds; any claim about a network other than this one.
+Not in this capability: the model's forward in the kernel; training a network; Qwen 0.6 (a brief of its own, after
+this one's part 6 is read); speed (GW-INFER-1's subject); the eleven kinds; any claim about a network other than
+this one.
 
 ## 2. Basis and justification
 
@@ -60,78 +62,161 @@ written here before any run on v6's weights. No number of v6's states has been r
 
 ## 3. Choices made here
 
-1. **The model is GoldWorm v6, dense.** It is the one the kernel's lane and RATCHET's records are about.
-2. **The fine step is one byte and the chart is read at a stage.** A chart is tried at each of the 13 stages.
-3. **Charts are linear**, `k` orthonormal vectors with `k ≤ 32`, and a rate is affine. A chart that needs more is a
-   finding for part 6, line M1.
-4. **Removal puts the chart's mean at that position**, taken over the fit's windows, and leaves the other
-   `192 - k` directions as they are. Its control is a random chart of the same `k` and the same share of variance.
-5. **The candidates are named before the run**: the two widest planes at each stage (the ring); the place-in-word
+1. **The process is the chart, its rate and a read-out, all affine**, with `k ≤ 32`. It is the smallest thing that
+   is a tier's coarse law. A process that needs more is a finding of part 6.
+2. **The model is the reference and is not equalled.** GoldWorm v6 dense runs in Rust in f32 and is accepted when
+   its score on CAL-1's protocol is within 1e-3 of the record's. Its bits are not pinned to RATCHET's engine, and
+   it has no hand-written kernel fragment.
+3. **The kernel equals its own referee by bits** (`BUILD_MODE.md` rule 1). That is the process against its Rust
+   twin, and it is the only equality by bits in this build.
+4. **The fine step is one byte and the chart is read at a stage.** A chart is tried at each of the 13 stages.
+5. **The rate is one map a residue of position**: `P` maps, used in turn, `1 ≤ P ≤ 32`. `P = 1` is one law at every
+   position; `P = 15` is the beat's schedule. Which `P` is built is line M4's reading.
+6. **The byte enters the chart through a table of 256 rows**, fitted, and the read-out is fitted by least squares
+   onto the model's own log-probabilities. Both fits have closed forms, so two authors give the same tables.
+7. **Removal puts the chart's mean at that position**, taken over the fit's windows, in the reference's forward,
+   and leaves the other `192 - k` directions as they are. Its control is a random chart of the same `k` and the
+   same share of variance.
+8. **The candidates are named before the run**: the two widest planes at each stage (the ring); the place-in-word
    directions at stages 11 to 13; the leading `k` directions of the fitted key's turn; and the leading `k` of the
    state's spread, for `k` in 2, 4, 8, 16, 32. Draft 5's control model DS (v6's shape, every weight drawn) is read
    through the same lines.
-6. **KEY-BEAT-1 is not frozen and not run as a stake.** Its question is line M4 of part 6 with draft 5's bars.
-7. **The analysis is in f64 in Node, from a sheet**, written twice by authors who do not speak, and gated on equal
-   bits (draft 5's G15). The kernel's forward is f32 in the lane's fixed order.
-8. **The register's statement is `reasoning.goldworm`**, with `kernel.goldworm`'s lane under it and no stake.
+9. **KEY-BEAT-1 is not frozen and not run as a stake.** Its question is line M4 of part 6 with draft 5's bars.
+10. **The fits and reads are in f64 in Node, from a sheet**, written twice by authors who do not speak, and gated
+    on equal bits (draft 5's G15).
+11. **The register's statement is `reasoning.goldworm`**, with the kernel's lanes under it and no stake.
 
 ## 4. Build, precisely
 
-Written before any code, as task 1: the dense forward's contract, to the bit (memory `00_memory_gwd.wat`, the stage
-order, every rounding, each export's refusals and codes), from `SPEC_GOLDWORM.md` and draft 5's sections 3 and 4. The
-reads' contract is the sheet as it stands on `forward/key-beat1`, with three additions: the chart read, the removal,
-and the rate's fit (one-sided cross-covariance, Newton polar factor, the sheet's sum orders).
+### 4.1 The reference: the model, off the kernel
 
-| piece | file | what it is |
+`engine/crates/holon-kernel-ref/src/goldworm_dense.rs`. GoldWorm v6: 6 blocks, width 192, 4 heads, context 256, tied
+output; `model.safetensors`, 11,231,288 bytes, a 4,656-byte header and 53 F32 tensors, by the digest RATCHET records.
+The forward is RATCHET's definition in f32 on the vendored primitives (`engine/vendor/trace_engine/src/lib.rs`:
+`sum_dot`, `ln`, `exp_`, `tanh_`, `gelu`). Its order of operations is the author's to choose. It is accepted by one
+number: on CAL-1's protocol (positions `17,764,705 + 13 n`, 129,429 of them, of TinyStories-valid) its mean of
+`-log2 p(true byte)` is within 1e-3 of 1.007349040.
+
+It does three things for the build. It writes the state at each of the 13 stages for each window as f32, one file a
+stage (805,306,368 bytes at 4,096 windows). It runs with a chart removed at a stage (choice 7). It writes its
+log-probabilities for each position. The windows are draft 5's: `s_j = 17,764,697 + 410 j`, 4,096 of them, 256
+bytes each; the first 2,048 are the fit's and the rest are the read's.
+
+### 4.2 The kernel: the process
+
+`engine/kernel/src_rsn/9r_reason.wat` on the unchanged lanes, built by `build_rsn.sh` into `kernel_rsn.wasm` on pages
+of its own; `kernel.wasm`, `gw.wasm` and every earlier pin stay byte for byte. All arithmetic is f64, one operation
+at a time, no fused multiply-add, every sum in the order written.
+
+**R1. Memory**, from `$RSN`, little-endian, 8 bytes a number unless said:
+
+| offset | words | what |
 |---|---|---|
-| referee | `engine/crates/holon-kernel-ref/src/goldworm_dense.rs`, `tests/kernel_gwd_ref.rs` | the dense forward, the chart and the removal in Rust; checked against RATCHET's own bits a character and against the traced lane on shared tensors |
-| pins | `engine/kernel/pinsgwd.json`, `PINSGWD_SHAPE.md`, `pinsgwd.sha256` | the referee's values after every call of every script |
-| kernel | `engine/kernel/src/g1_goldworm_dense.wat`, `src/00_memory_gwd.wat`, `build_gwd.sh` | hand-written; `build.sh`'s exclusion list gains the two files so `kernel.wasm` and `gw.wasm` stay byte for byte |
-| gate | `engine/kernel/gategwd.mjs` | one line a test, a last line with the count |
-| planted faults | `engine/kernel/plantsgwd.mjs` | each an edit that matches once, read by the whole gate |
-| reader | `engine/kernel/reason/fit.mjs`, `tab.mjs`, `haar.mjs`, and the blind author's three | defect, cost, window and the key's reads, from the sheet |
+| 0 | 4 × i32 | `law` (0 or 1), `k`, `P`, `why` |
+| 16 | i64 | `t`, the count of bytes taken |
+| 64 | 32 | `c`, the chart |
+| 320 | 32 | `c0`, the chart at reset |
+| 576 | 32 × 32 | `b[j][i]`, the offset for residue `j` |
+| 8,768 | 256 × 32 | `E[v][i]`, the row byte `v` adds |
+| 74,304 | 32 × 32 × 32 | `A[j][i][m]`, the rate for residue `j` |
+| 336,448 | 256 × 32 | `W[v][m]`, the read-out |
+| 401,984 | 256 | `w0[v]` |
+| 404,032 | 256 | `lg[v]`, the logits last read |
+
+404,032 + 2,048 = 406,080 bytes, 7 pages. The host writes `c0`, `b`, `E`, `A`, `W` and `w0`, then calls `r_law`.
+
+**R2. `r_law(k i32, P i32) → i32`.** Refused with code 2 unless `1 ≤ k ≤ 32` and `1 ≤ P ≤ 32`; with code 4 if any
+number in the rows and columns that `k` and `P` use is not finite. Otherwise `k` and `P` are stored, `law ← 1`,
+`c ← c0`, `t ← 0`, and 1. A refusal returns 0, stores its code in `why` and changes nothing else.
+
+**R3. `r_reset() → i32`.** Code 1 unless `law = 1`. `c ← c0`, `t ← 0`, returns 1.
+
+**R4. `r_step(v i32) → i64`.** Code 1 unless `law = 1`; code 3 unless `0 ≤ v ≤ 255`; code 5 if `t = 2^62`. With
+`j = t mod P`, for `i = 0 .. k - 1` in order: `acc = b[j][i]`; `acc = acc + E[v][i]`; then for `m = 0 .. k - 1` in
+order `acc = acc + A[j][i][m] · c[m]`; `n[i] = acc`. Then `c ← n`, `t ← t + 1`. Returns `t`; a refusal returns `-1`.
+If any `n[i]` is not finite the step is refused with code 6 and `c` and `t` stand.
+
+**R5. `r_set(i i32, x f64) → i32`.** Code 1 unless `law = 1`; code 7 unless `0 ≤ i < k` and `x` is finite. `c[i] ← x`.
+This is the frame's hand-over: the host puts the model's state through the chart and sets each coordinate.
+
+**R6. `r_logits() → i32`.** Code 1 unless `law = 1`. For `v = 0 .. 255`: `acc = w0[v]`, then for `m = 0 .. k - 1` in
+order `acc = acc + W[v][m] · c[m]`; `lg[v] = acc`. Returns 256. The bits of a byte are the reader's:
+`-log2` of the softmax of `lg` at that byte, in the sheet's order.
+
+**R7. `r_digest() → i64`**: FNV-1a over the bytes of `t` and `c[0 .. k - 1]`. **`r_why() → i32`**: the last code.
+
+**The referee** is the same seven calls in Rust on structures of its own
+(`engine/crates/holon-kernel-ref/src/reason.rs`, `tests/kernel_rsn_ref.rs`), and the pins are its digest and its
+logits after every call of every script (`engine/kernel/pinsrsn.json`, `PINSRSN_SHAPE.md`, `pinsrsn.sha256`).
+
+### 4.3 The fit, in the reader
+
+`engine/kernel/reason/fit.mjs`, and the blind author's from the sheet. On the fit's windows, for a chart `Q` (`k`
+orthonormal rows) at a stage, `c_t = Q (x_t - mean)`:
+
+1. **The rate.** For each residue `j` the rows `[A_j, b_j]` and the one table `E` are the least-squares solution of
+   `c_(t+1) = b_j + E[v_(t+1)] + A_j c_t` over every pair in the fit, by the normal equations with a Cholesky
+   factor, the sums in the sheet's order. `E`'s rows sum to zero over the 256 bytes, which fixes `b`. A factor
+   whose pivot is not positive refuses the fit, with its cause.
+2. **The read-out.** `W` and `w0` are the least-squares solution of `logp_t[v] = w0[v] + W[v] · c_t` over the fit,
+   `logp` the reference's log-probabilities.
+3. **The defect.** On the read's windows, `D = sum |c_(t+1) - rate(c_t, v_(t+1))|² / sum |c_(t+1) - mean|²`.
+4. **`c0`** is the mean chart at position 0.
+
+The key's reads are the sheet's as it stands on `forward/key-beat1`.
+
+| piece | file |
+|---|---|
+| reference | `holon-kernel-ref/src/goldworm_dense.rs`, `examples/gwd_states.rs` |
+| referee and pins | `holon-kernel-ref/src/reason.rs`, `tests/kernel_rsn_ref.rs`, `examples/pinrsn.rs`, `engine/kernel/pinsrsn.json` |
+| kernel | `engine/kernel/src_rsn/9r_reason.wat`, `build_rsn.sh`, `kernel_rsn.wasm` |
+| gate and planted faults | `engine/kernel/gatersn.mjs`, `plantsrsn.mjs` |
+| reader | `engine/kernel/reason/fit.mjs`, `tab.mjs`, `haar.mjs`, and the blind author's three |
 
 ## 5. Done when
 
 | test | green when |
 |---|---|
 | T0 files | every input equals its listed digest; the Node binary is the one named (v22.23.5 by sha256) |
-| T1 bits | the kernel equals the referee after every call of every script; the earlier lanes' pins are byte-unchanged |
-| T2 quality | the dense forward reads 1.007349040 bits a character on CAL-1's windows within 1e-3 |
-| T3 chart | the chart read equals the referee's; a chart of all 192 directions returns the state |
-| T4 removal | removing a chart of 0 directions changes no bit; removing all 192 gives the mean's logits; a removal at a stage leaves every earlier stage's bits |
-| T5 reader | the two authors' outputs are equal by bits on every synthetic set (draft 5's G15) |
-| T6 the reader finds a planted carrier | on a synthetic stream with a planted closed chart that drives the read-out, the reader names that chart and no random one; with the plant's rate given the beat's schedule it reads period 15, and with a 13-step schedule it reads 13 |
-| T7 the reader refuses | on a stream with no closed chart it names none; draft 5's nulls (PERM, the score-series null) list nothing on their null tables at the stated counts |
-| T8 cost | the whole program's multiply-adds are under 1.0e14, counted by the parts themselves |
+| T1 bits | the kernel equals the referee, digest and logits, after every call of every script; every earlier lane's pins and modules are byte-unchanged |
+| T2 the reference | the model in Rust reads CAL-1's score within 1e-3 of 1.007349040; with a chart of 0 directions removed its log-probabilities do not change by a bit; a removal at a stage leaves every earlier stage's state |
+| T3 the counter | with `k = 1`, `P = 1`, `A = 1`, `E = 0`, `b = 1`, `c0 = 0` the chart reads `t` after every one of 4,096 steps, formed again by the gate in whole numbers |
+| T4 the schedule | with `P = 15` and fifteen different maps, 30 steps equal the gate's own product of the maps in order; with the maps given in the beat's order, a shift of the start by 5 and by 15 reads as the spine says |
+| T5 refusals | each code of R2 to R6 is returned on its script and changes no bit of `c` and `t` |
+| T6 the fit recovers a planted process | on a stream made by a known chart, rate and read-out with noise, the fit returns the tables within the bound derived from the noise and the count of pairs, and the kernel run on the fitted tables predicts the stream's bytes at the planted process's own bits |
+| T7 the two authors | their fits, defects and key reads are equal by bits on every synthetic set (draft 5's G15) |
+| T8 the reader refuses | on a stream with no closed chart it names none; draft 5's nulls list nothing on their null tables at the stated counts |
+| T9 cost | the whole program's multiply-adds are under 1.0e14, counted by the parts themselves; one `r_step` at `k = 32` is 1,024 multiply-adds |
 
-Planted faults: one for each test, among them a forward with one stage's order swapped, a removal that writes zero
-and not the mean, a chart read one stage late, a reader that fits on the held-out windows, and draft 5's plants for
-the key's reads. A fault is caught when any test is red.
+Planted faults: one for each test. Among them: a step that reads `A[j]` for `j = (t + 1) mod P`; a sum taken from
+`m = k - 1` down; `E` added after the products; a refusal that still advances `t`; a fit on the read's windows; a
+removal that writes zero and not the mean; and draft 5's plants for the key's reads. A fault is caught when any
+test is red.
 
 ## 6. First measurements
 
-Each number is read once, on held-out windows of TinyStories-valid, after part 5 is green. The fit is on windows
-the read does not use. V6D is v6 dense; DS is its control.
+Each number is read once, on the read's windows, after part 5 is green. V6D is the model; DS is its control.
 
 | line | what is read | the bar, written now | if the bar is missed |
 |---|---|---|---|
-| M1 closed | the defect `D` of each named chart under its fitted rate, at each stage: the share of the chart's next value its rate does not give | a chart is closed when its `D` is under the least `D` of 200 random charts of its `k` at its stage, on V6D, and the same chart's on DS is not | no named chart is closed: the carrier is not linear at `k ≤ 32` in this model; the build stops at the reader and the finding goes to the research lead |
-| M2 carried | the rise in bits a character when the chart is removed at its stage | a chart is carried when its rise is over the largest rise of 200 random charts of its `k` and its share of variance | closed and not carried: an organised sector, recorded as one (`TIERS.md`, "Not tiers") |
+| M1 closed | the defect `D` of each named chart under its fitted rate, at each stage | a chart is closed when its `D` is under the least `D` of 200 random charts of its `k` at its stage, on V6D, and the same chart's on DS is not | no named chart is closed: the carrier is not linear at `k ≤ 32` in this model; the build stops at the reader and the finding goes to the research lead |
+| M2 carried | the rise in the model's bits a character when the chart is removed at its stage | a chart is carried when its rise is over the largest rise of 200 random charts of its `k` and its share of variance | closed and not carried: an organised sector, recorded as one (`TIERS.md`, "Not tiers") |
 | M3 window | the range of the budget over which the set of closed and carried charts does not change | a tier when the window's edges differ by a factor of 3 or more (water's is a decade) | narrower: the carrier is level-relative here, as `TIERS.md` section 3 reads the chains; said in the results, and no tier is registered |
-| M4 beat | the period of the carried chart's rate along position, and of the whole-state key: draft 5's SCHEDULE, CHAIN and JOINT reads with POSITION and TEXT as their confounds | draft 5's bars whole: `z_S = 5.3096` over 182,016 tests, the level and shape conditions, the floors on the shaped carrier at amplitudes 16, 1 and 1/4, PERM and DS able to fail | no period at the stated floors: the rate is one law at every position, and the tier is built with it |
+| M4 beat | the period of the carried chart's rate along position, and of the whole-state key: draft 5's SCHEDULE, CHAIN and JOINT reads with POSITION and TEXT as their confounds | draft 5's bars whole: `z_S = 5.3096` over 182,016 tests, the level and shape conditions, the floors on the shaped carrier at amplitudes 16, 1 and 1/4, PERM and DS able to fail | no period at the stated floors: `P = 1` is built |
 | M5 the ring | whether the chart M1 to M3 name is the position ring of `FOLD_THEORY.md` | named before the run as the expected carrier at stages 2 to 10 | another chart is named: `FOLD_THEORY.md`'s F1 is read against it in the results |
+| M6 the delta | the kernel process's bits a character on the read's windows, alone from `c0` and framed with the model's chart handed over every 255, 15, 5 and 1 bytes; beside each, the model's own bits and the difference with its sign | alone, the process is under a byte-pair table's bits (the next byte from the last, counted on the fit's windows). No bar is set on the difference from the model: a difference is expected, in either direction | over the byte-pair table alone: the chart does not carry the text by itself; the framed readings say how often the model is needed, and that is the finding |
 
-A chart that passes M1 to M3 is the carrier, and the page and the register's statement are built on it. A period of
-15 at M4 at a stage DS does not share is a finding for the research lead before anything is built on it.
+A chart that passes M1 to M3 is the carrier, and the process is fitted on it and shipped. A period of 15 at M4 at a
+stage DS does not share, or a process under the model's own bits at M6, is a finding for the research lead before
+anything is built on it.
 
 ## 7. Tasks
 
-1. Write part 4 to the bit and show it.
-2. The referee, its tests, the pins.
-3. The kernel's dense fragment and its build; T0 to T4 green.
-4. The reader from the sheet, and the blind author's; T5 to T8 green; every planted fault caught.
-5. The states of V6D and DS; M1 to M5 read once; the results file.
+1. The referee of the process and its tests; the pins.
+2. The kernel's fragment and its build; T1, T3, T4 and T5 green; their planted faults caught.
+3. The reference in Rust; T2 green.
+4. The reader from the sheet with part 4.3 added, and the blind author's; T6 to T9 green; every planted fault caught.
+5. The states of V6D and DS; M1 to M6 read once; the results file.
 6. The page, the register's statement, the CI block and `CAMPAIGNS.md` in one batch.
 7. Study's forward records for the work (`study/forward/reasoning.goldworm/`), and the comment on RATCHET's issue 43,
    its text shown first.

@@ -26,8 +26,12 @@ update is the law between elements, and the consumer is the momentum law. Here:
 
 No tier of biology stands between: the tier below is arithmetic the kernel already runs.
 
-- **The capability.** The kernel runs the reasoning tier's own process: a chart of `k` numbers stepped one byte at a
-  time by its rate, with a read-out to the next byte. It is the fluid element's place in this tower: a coarse law
+- **The capability.** The kernel runs the reasoning tier's own process on the walk's beat: a chart in three equal
+  groups, stepped by five maps a frame, the groups turned one place at each frame's close, three frames a beat,
+  fifteen steps; with a read-out to the next byte. It is a fragment of the module the water cube runs on,
+  `kernel_s5t.wasm`'s fragments with one more. The research lead's word of 2026-12-23: "always maximally with the
+  latest holon WAT kernel compiled to WASM etc... - the one the water cube runs on, that is the whole justification
+  - it is 15 steps, 5x3, each turns a third". It is the fluid element's place in this tower: a coarse law
   that runs with no model under it, and takes the model's state through the chart only at a frame. The model itself
   is the reference, as the molecules were: it runs in Rust, off the kernel, and is accepted on its score, not on its
   bits. The research lead's word of 2026-12-23: "not to the bit, existing LLMs are bad at what they do,
@@ -56,22 +60,44 @@ this one.
 | The reads of a key's spectrum, their nulls, floors and plants, mended against 151 holes over four mends; the sheet a blind second author works from | cost 9.35e13 multiply-adds against a cap of 1.0e14 | `forward/key-beat1`: `conformance/omega/KEY_BEAT1_STAKE.md`, `KEY_BEAT1_SHEET.md` |
 | A referee by bits, pins, a gate that forms its invariants again, and a planted fault for every test | 105 of 105 faults caught over five tiers | `BUILD_MODE.md` sections 4 and 6 |
 
+**The literature on thirds** (searched 2026-12-23; each is credited in `PRIOR_ART.md` in the shipping batch):
+
+| work | what it found | what this build takes from it |
+|---|---|---|
+| Abu Ayyash, "Three-Phase Transformer", arXiv 2604.14430 (April 2026) | the stream split in three equal groups, each turned between attention and the feed-forward by a learned angle plus `i · 2π/3`; at 123M parameters on WikiText-103, perplexity 16.06 against 17.31, with 1,536 more parameters; the three groups keep their 120° offsets through training. Its own count of groups, `N = 1` to `12`, does not pick three: `N = 1` and `N = 3` are within their seeds' spread | the nearest thing built: three groups and a third of a turn, inside a trained model. It turns each group in place; the beat turns the groups into one another. Its `N` sweep is the control line M4 repeats: the turned law against one group and against free maps |
+| Cheng, Liu, Yau and Ré, "Plato's Key" (November 2026) | one rotation and one scale carry one model's state to another's, on 12 models, median transfer 41% against 55% for the model's own state; a chain of two keys keeps 99% of the direct one | the key as the rate between two views; here between one position and the next |
+| Chughtai, Chan and Nanda, "A Toy Model of Universality" (2023); Wu, Jaburi and Drori (2025) | a network trained on a group's composition holds the group's own representations as matrices and multiplies them; a cyclic group's are its Fourier modes | a network holds a cyclic turn as a rotation when the task has one. The group of three is their case at order 3 |
+| Kantamneni and Tegmark, "Language Models Use Trigonometry to Do Addition" (2025) | numbers stand on a helix and are added by turning it, as on a clock | a clock in a trained language model, read out by turning: the ring of `FOLD_THEORY.md` is this kind |
+| Fernando and Guitchounts, "Transformer Dynamics" (2025) | the stream as a dynamical system over depth; single units trace periodic orbits | periods over depth are looked for and found at the unit's scale |
+
+No work found reads a period of 3, 5 or 15 over position or depth in a trained language model, and none ties a
+third of a turn to a count of five steps. That reading is this build's own, at M4.
+
 **What is not on the record.** Which chart is the carrier; whether any chart of v6 is both closed and carried with a
 window; whether the carried chart's rate has the beat's period. Each is a first measurement in part 6, with its bar
 written here before any run on v6's weights. No number of v6's states has been read by this work.
 
 ## 3. Choices made here
 
-1. **The process is the chart, its rate and a read-out, all affine**, with `k ≤ 32`. It is the smallest thing that
-   is a tier's coarse law. A process that needs more is a finding of part 6.
+1. **The process is the beat's.** The chart is three groups of `g` numbers, `k = 3g`, `g ≤ 11`. A frame is five
+   affine maps `S_0 .. S_4`, the same five in every frame. At a frame's close the groups turn one place:
+   group 0's numbers go to group 1, 1's to 2, 2's to 0. Three frames are a beat, and three turns are the
+   identity. So the law at step `s = 5 f + i` is `Π^f S_i Π^-f`, `Π` the turn: five maps, not fifteen. That is
+   the walk's own form (`step2_three_frames_one_beat`), and it is what "mirrors the kernel" means here.
 2. **The model is the reference and is not equalled.** GoldWorm v6 dense runs in Rust in f32 and is accepted when
    its score on CAL-1's protocol is within 1e-3 of the record's. Its bits are not pinned to RATCHET's engine, and
    it has no hand-written kernel fragment.
 3. **The kernel equals its own referee by bits** (`BUILD_MODE.md` rule 1). That is the process against its Rust
    twin, and it is the only equality by bits in this build.
 4. **The fine step is one byte and the chart is read at a stage.** A chart is tried at each of the 13 stages.
-5. **The rate is one map a residue of position**: `P` maps, used in turn, `1 ≤ P ≤ 32`. `P = 1` is one law at every
-   position; `P = 15` is the beat's schedule. Which `P` is built is line M4's reading.
+5. **How bytes meet the beat is read, with three named answers**: a byte a sub-step (the beat is 15 bytes, the
+   question KEY-BEAT-1 asked); a byte a frame (the beat is 3 bytes); a byte a beat (15 sub-steps between bytes).
+   The kernel runs all three by one number, `n`, the sub-steps a byte: 1, 5 or 15. The controls run in the same
+   fragment by its mode: free maps with no turn at periods 1, 5 and 15, and one group (`N = 1`).
+5a. **The module is the water cube's.** `kernel_s5r.wasm` is every fragment of `kernel_s5t.wasm`, unchanged, with
+   `src_s5r/00_memory.wat` and `src_s5r/9f_reason5.wat`, built by `build_s5r.sh` as `build_s5t.sh` builds the
+   clock's. The beat's price fragment `c0_beat2.wat` is in `kernel.wasm` and is not one of the six fragments
+   `build_s5t.sh` assembles, so the reasoning fragment carries the beat's schedule in its own text.
 6. **The byte enters the chart through a table of 256 rows**, fitted, and the read-out is fitted by least squares
    onto the model's own log-probabilities. Both fits have closed forms, so two authors give the same tables.
 7. **Removal puts the chart's mean at that position**, taken over the fit's windows, in the reference's forward,
@@ -104,8 +130,10 @@ bytes each; the first 2,048 are the fit's and the rest are the read's.
 
 ### 4.2 The kernel: the process
 
-`engine/kernel/src_rsn/9r_reason.wat` on the unchanged lanes, built by `build_rsn.sh` into `kernel_rsn.wasm` on pages
-of its own; `kernel.wasm`, `gw.wasm` and every earlier pin stay byte for byte. All arithmetic is f64, one operation
+`engine/kernel/src_s5r/9f_reason5.wat`, built by `build_s5r.sh` into `kernel_s5r.wasm` with the water cube's six
+fragments unchanged; its regions stand above the clock's last region in `src_s5r/00_memory.wat`, from `$RSN`.
+`kernel_s5t.wasm`, `kernel.wasm`, `gw.wasm` and every earlier pin stay byte for byte, and `gate5t.mjs --no-cost`
+reads green on the new module. All arithmetic is f64, one operation
 at a time, no fused multiply-add, every sum in the order written.
 
 **R1. Memory**, from `$RSN`, little-endian, 8 bytes a number unless said:
@@ -113,6 +141,7 @@ at a time, no fused multiply-add, every sum in the order written.
 | offset | words | what |
 |---|---|---|
 | 0 | 4 × i32 | `law` (0 or 1), `k`, `P`, `why` |
+| 24 | 4 × i32 | `mode` (0 the beat, 1 free maps), `g`, `n` (sub-steps a byte), `s` (the sub-step, 0 to 14) |
 | 16 | i64 | `t`, the count of bytes taken |
 | 64 | 32 | `c`, the chart |
 | 320 | 32 | `c0`, the chart at reset |
@@ -125,16 +154,24 @@ at a time, no fused multiply-add, every sum in the order written.
 
 404,032 + 2,048 = 406,080 bytes, 7 pages. The host writes `c0`, `b`, `E`, `A`, `W` and `w0`, then calls `r_law`.
 
-**R2. `r_law(k i32, P i32) → i32`.** Refused with code 2 unless `1 ≤ k ≤ 32` and `1 ≤ P ≤ 32`; with code 4 if any
-number in the rows and columns that `k` and `P` use is not finite. Otherwise `k` and `P` are stored, `law ← 1`,
-`c ← c0`, `t ← 0`, and 1. A refusal returns 0, stores its code in `why` and changes nothing else.
+**R2. `r_law(mode i32, k i32, P i32, n i32) → i32`.** Refused with code 2 unless `1 ≤ k ≤ 32`, `1 ≤ P ≤ 32` and `n` is
+1, 5 or 15; in mode 0 also unless `P = 5` and `k = 3 g` for a whole `g`; with code 8 for any other mode; with code 4 if any
+number in the rows and columns that `k` and `P` use is not finite. Otherwise the four and `g` are stored, `law ← 1`,
+`c ← c0`, `t ← 0`, `s ← 0`, and 1. A refusal returns 0, stores its code in `why` and changes nothing else.
 
-**R3. `r_reset() → i32`.** Code 1 unless `law = 1`. `c ← c0`, `t ← 0`, returns 1.
+**R3. `r_reset() → i32`.** Code 1 unless `law = 1`. `c ← c0`, `t ← 0`, `s ← 0`, returns 1.
 
-**R4. `r_step(v i32) → i64`.** Code 1 unless `law = 1`; code 3 unless `0 ≤ v ≤ 255`; code 5 if `t = 2^62`. With
-`j = t mod P`, for `i = 0 .. k - 1` in order: `acc = b[j][i]`; `acc = acc + E[v][i]`; then for `m = 0 .. k - 1` in
-order `acc = acc + A[j][i][m] · c[m]`; `n[i] = acc`. Then `c ← n`, `t ← t + 1`. Returns `t`; a refusal returns `-1`.
-If any `n[i]` is not finite the step is refused with code 6 and `c` and `t` stand.
+**R4. `r_step(v i32) → i64`.** Code 1 unless `law = 1`; code 3 unless `0 ≤ v ≤ 255`; code 5 if `t = 2^62`. The step is `n`
+sub-steps, and the byte's row `E[v]` is added in the first only. One sub-step, in mode 1 with `j = s mod P`, in
+mode 0 with `j = s mod 5`: for `i = 0 .. k - 1` in order: `acc = b[j][i]`; in the first sub-step
+`acc = acc + E[v][i]`; then for `m = 0 .. k - 1` in order `acc = acc + A[j][i][m] · c[m]`; `x[i] = acc`; then
+`c ← x`. In mode 0, when `j = 4`, the groups turn: `c[g + i] ← x[i]`, `c[2 g + i] ← x[g + i]`, `c[i] ← x[2 g + i]`
+for `i = 0 .. g - 1`, a copy of bits. Then `s ← (s + 1) mod 15`. After the `n` sub-steps `t ← t + 1`. The chart
+so stands in the frame's own order of groups: seen in a fixed order, sub-step `5 f + i` is `Π^f S_i Π^-f`, `Π`
+the inverse of the copy's turn, and after a beat the two orders are one. `E`, `W`, `r_set` and `r_logits` are in
+the frame's order; the reader turns what it hands over by `s div 5` places.
+Returns `t`; a refusal returns `-1`.
+If any `x[i]` is not finite the step is refused with code 6 and `c`, `s` and `t` stand as they were before the call.
 
 **R5. `r_set(i i32, x f64) → i32`.** Code 1 unless `law = 1`; code 7 unless `0 ≤ i < k` and `x` is finite. `c[i] ← x`.
 This is the frame's hand-over: the host puts the model's state through the chart and sets each coordinate.
@@ -143,7 +180,7 @@ This is the frame's hand-over: the host puts the model's state through the chart
 order `acc = acc + W[v][m] · c[m]`; `lg[v] = acc`. Returns 256. The bits of a byte are the reader's:
 `-log2` of the softmax of `lg` at that byte, in the sheet's order.
 
-**R7. `r_digest() → i64`**: FNV-1a over the bytes of `t` and `c[0 .. k - 1]`. **`r_why() → i32`**: the last code.
+**R7. `r_digest() → i64`**: FNV-1a over the bytes of `t`, `s` and `c[0 .. k - 1]`. **`r_why() → i32`**: the last code.
 
 **The referee** is the same seven calls in Rust on structures of its own
 (`engine/crates/holon-kernel-ref/src/reason.rs`, `tests/kernel_rsn_ref.rs`), and the pins are its digest and its
@@ -154,8 +191,12 @@ logits after every call of every script (`engine/kernel/pinsrsn.json`, `PINSRSN_
 `engine/kernel/reason/fit.mjs`, and the blind author's from the sheet. On the fit's windows, for a chart `Q` (`k`
 orthonormal rows) at a stage, `c_t = Q (x_t - mean)`:
 
-1. **The rate.** For each residue `j` the rows `[A_j, b_j]` and the one table `E` are the least-squares solution of
-   `c_(t+1) = b_j + E[v_(t+1)] + A_j c_t` over every pair in the fit, by the normal equations with a Cholesky
+1. **The rate.** In mode 1, for each residue `j` the rows `[A_j, b_j]` and the one table `E` are the least-squares
+   solution of `c_(t+1) = b_j + E[v_(t+1)] + A_j c_t` over every pair in the fit. In mode 0 at `n = 1` the pairs of
+   frame `f` are turned back `f` places first, so the same five maps are fitted on all three frames' pairs: one
+   linear problem, a third of mode 1's unknowns at period 15. At `n = 5` and `n = 15` the maps between bytes are
+   a product, and the fit is the sheet's alternating least squares from the mode-1 solution, a fixed count of 20
+   sweeps, both authors the same. Each solve is by the normal equations with a Cholesky
    factor, the sums in the sheet's order. `E`'s rows sum to zero over the 256 bytes, which fixes `b`. A factor
    whose pivot is not positive refuses the fit, with its cause.
 2. **The read-out.** `W` and `w0` are the least-squares solution of `logp_t[v] = w0[v] + W[v] · c_t` over the fit,
@@ -181,14 +222,15 @@ The key's reads are the sheet's as it stands on `forward/key-beat1`.
 | T1 bits | the kernel equals the referee, digest and logits, after every call of every script; every earlier lane's pins and modules are byte-unchanged |
 | T2 the reference | the model in Rust reads CAL-1's score within 1e-3 of 1.007349040; with a chart of 0 directions removed its log-probabilities do not change by a bit; a removal at a stage leaves every earlier stage's state |
 | T3 the counter | with `k = 1`, `P = 1`, `A = 1`, `E = 0`, `b = 1`, `c0 = 0` the chart reads `t` after every one of 4,096 steps, formed again by the gate in whole numbers |
-| T4 the schedule | with `P = 15` and fifteen different maps, 30 steps equal the gate's own product of the maps in order; with the maps given in the beat's order, a shift of the start by 5 and by 15 reads as the spine says |
+| T4 the beat | in mode 0, 15 sub-steps equal the gate's own product `Π^f S_i Π^-f` in order, formed in whole numbers on maps of whole entries; three turns return every group; mode 0 equals mode 1 at `P = 15` given the fifteen turned maps, by bits; a start shifted by 5 sub-steps is the same stream with the groups one place on, and by 15 is the same stream |
+| T4a nothing moved | the water cube's six fragments and `kernel_s5t.wasm` are the committed bytes; `gate5t.mjs --no-cost` on `kernel_s5r.wasm` is green |
 | T5 refusals | each code of R2 to R6 is returned on its script and changes no bit of `c` and `t` |
 | T6 the fit recovers a planted process | on a stream made by a known chart, rate and read-out with noise, the fit returns the tables within the bound derived from the noise and the count of pairs, and the kernel run on the fitted tables predicts the stream's bytes at the planted process's own bits |
 | T7 the two authors | their fits, defects and key reads are equal by bits on every synthetic set (draft 5's G15) |
 | T8 the reader refuses | on a stream with no closed chart it names none; draft 5's nulls list nothing on their null tables at the stated counts |
-| T9 cost | the whole program's multiply-adds are under 1.0e14, counted by the parts themselves; one `r_step` at `k = 32` is 1,024 multiply-adds |
+| T9 cost | the whole program's multiply-adds are under 1.0e14, counted by the parts themselves; one sub-step at `k = 32` is 1,024 multiply-adds |
 
-Planted faults: one for each test. Among them: a step that reads `A[j]` for `j = (t + 1) mod P`; a sum taken from
+Planted faults: one for each test. Among them: a step that reads `A[j]` for `j = (s + 1) mod 5`; a turn the other way; a turn at `j = 3`; a beat of 14; a sum taken from
 `m = k - 1` down; `E` added after the products; a refusal that still advances `t`; a fit on the read's windows; a
 removal that writes zero and not the mean; and draft 5's plants for the key's reads. A fault is caught when any
 test is red.
@@ -202,12 +244,13 @@ Each number is read once, on the read's windows, after part 5 is green. V6D is t
 | M1 closed | the defect `D` of each named chart under its fitted rate, at each stage | a chart is closed when its `D` is under the least `D` of 200 random charts of its `k` at its stage, on V6D, and the same chart's on DS is not | no named chart is closed: the carrier is not linear at `k ≤ 32` in this model; the build stops at the reader and the finding goes to the research lead |
 | M2 carried | the rise in the model's bits a character when the chart is removed at its stage | a chart is carried when its rise is over the largest rise of 200 random charts of its `k` and its share of variance | closed and not carried: an organised sector, recorded as one (`TIERS.md`, "Not tiers") |
 | M3 window | the range of the budget over which the set of closed and carried charts does not change | a tier when the window's edges differ by a factor of 3 or more (water's is a decade) | narrower: the carrier is level-relative here, as `TIERS.md` section 3 reads the chains; said in the results, and no tier is registered |
-| M4 beat | the period of the carried chart's rate along position, and of the whole-state key: draft 5's SCHEDULE, CHAIN and JOINT reads with POSITION and TEXT as their confounds | draft 5's bars whole: `z_S = 5.3096` over 182,016 tests, the level and shape conditions, the floors on the shaped carrier at amplitudes 16, 1 and 1/4, PERM and DS able to fail | no period at the stated floors: `P = 1` is built |
+| M4 beat | the period of the carried chart's rate along position, and of the whole-state key: draft 5's SCHEDULE, CHAIN and JOINT reads with POSITION and TEXT as their confounds | draft 5's bars whole: `z_S = 5.3096` over 182,016 tests, the level and shape conditions, the floors on the shaped carrier at amplitudes 16, 1 and 1/4, PERM and DS able to fail | no period at the stated floors: the whole-state key has one law at every position |
+| M4a the turned law | on the carried chart, the held-out defect of the beat's law (five maps and the turn) against free maps at periods 1, 5 and 15 and against one group, at each of `n` = 1, 5, 15, and at each of the three ways to cut the chart in groups that the fit's spread orders | the beat is the law when, at one `n`, its defect is under the period-1 law's by more than the spread over 200 shuffles of the frames' order, and is not over the free period-15 law's by more than that spread; and the same on DS is not | the period-1 law is built, in mode 1, and the results say the beat is not this model's law at this chart: the reason for part 6.1 |
 | M5 the ring | whether the chart M1 to M3 name is the position ring of `FOLD_THEORY.md` | named before the run as the expected carrier at stages 2 to 10 | another chart is named: `FOLD_THEORY.md`'s F1 is read against it in the results |
 | M6 the delta | the kernel process's bits a character on the read's windows, alone from `c0` and framed with the model's chart handed over every 255, 15, 5 and 1 bytes; beside each, the model's own bits and the difference with its sign | alone, the process is under a byte-pair table's bits (the next byte from the last, counted on the fit's windows). No bar is set on the difference from the model: a difference is expected, in either direction | over the byte-pair table alone: the chart does not carry the text by itself; the framed readings say how often the model is needed, and that is the finding |
 
 A chart that passes M1 to M3 is the carrier, and the process is fitted on it and shipped. A period of 15 at M4 at a
-stage DS does not share, or a process under the model's own bits at M6, is a finding for the research lead before
+stage DS does not share, the beat's law at M4a, or a process under the model's own bits at M6, is a finding for the research lead before
 anything is built on it.
 
 ### 6.1 Fresh weights, made with the kernel
@@ -225,10 +268,11 @@ Fresh weights are made in two steps, each read by the lines M1 to M6 unchanged:
 | step | what is trained | its bar, written now |
 |---|---|---|
 | F1 the script stands here | GoldWorm's architecture by the copied script, recipe unchanged, three seeds | each seed's bits a character at step 1,500 are inside the range ORIGIN-1's own base models reached, read from RATCHET's record before the run |
-| F2 with the kernel | the same recipe, with the kernel's process running beside the model: the carried chart is stepped by the process and given to each looking-back stage, and is kept out of the stream (`FOLD_THEORY.md`, F1) | bits a character at step 1,500 at or under F1's on the same seeds; and at M1 to M3 the chart the process supplies is closed and carried with a wider window than on the published weights |
+| F2 on the beat | the same recipe and width on the beat's shape: 15 writes in three frames of five, the stream in three groups of 64 turned one place at each frame's close, the five writes of a frame sharing their weights across the three frames (the model is the kernel's law with the published model's kinds of write), and the kernel's process run on its chart beside it | bits a character at step 1,500 at or under F1's on the same seeds, beside a control of 15 writes with no turn and no sharing; and at M4a the beat is the law on these weights |
 
-F2 is built when M6 is read and the research lead gives the word. F2 missed on its first bar means the chart costs
-the model more than it saves at this size, and that is the finding.
+F2 is built when M6 is read and the research lead gives the word. F2 missed on its first bar means the beat's shape costs
+the model more than it saves at this size, and that is the finding. The Three-Phase Transformer's own sweep is
+the warning this bar answers: three groups there did not beat one.
 
 ## 7. Tasks
 

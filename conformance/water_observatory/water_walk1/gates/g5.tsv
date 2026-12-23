@@ -1,0 +1,12 @@
+# g5.tsv
+# machine: {"node":"v26.3.0","os":"Darwin 25.5.0 arm64","cpu":"Apple M4","git":"324228b2dd0bc090a7623767462fedd9a4ccf84d"}
+# referee: ww_ref 1f8e857c540b83aa4bfe720ea84f54d08c49d352d6a17794ff4e37f1c3210e9f
+# kernel: kernel_ww.wasm 8cc8d599c31150e9801218a0593216405d9e6bf37deef983a22328c66b8b1f4e
+# tolerance: 2^-22
+# closed_form: -ln((2 + cos k)/3)/k^2, k = 2 pi/64
+arm	quantity	value	closed_form	abs_diff	verdict
+D3Q19	shear 0	0.16666663796984460	0.16666663797020229	3.5768610295860981e-13	MET
+D3Q19	shear 1	0.16666663797042147	0.16666663797020229	2.1918578063662153e-13	MET
+plant: edge share doubled, home lowered	shear 0	0.20003211727399212	0.16666663797020229	0.033365479303789830	CONVICTED
+plant: edge share doubled, home lowered	shear 1	0.20003211727443068	0.16666663797020229	0.033365479304228396	CONVICTED
+G5	sitebeats	256			GREEN

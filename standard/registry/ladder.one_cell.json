@@ -2,11 +2,11 @@
   "spec": "ciris/hsl/0",
   "id": "ladder.one_cell",
   "name": "the walk on the mesh",
-  "plain": "The opening of the story, told on the mesh: the walk in its own three directions on the kernel's tier COPIES (kernel_copies.wasm), the base kernel's 3D walk on the cycled beat in every bit. A thing starts in one cell; each frame is five sub-steps, half, half, full, half, half, one direction each, the directions turned one place each frame, so three frames make one beat, and the front never passes one cell a frame along each direction. The read at the beat's two ends turns part of the thing into its mirror (MirrorCarrier.lean), drawn in white; on three copies side by side, the read on one, the two it does not touch spread at light's pace while the read one keeps its front at one cell a frame and most of it falls behind (OneClass.lean): at frame nine 4.336 half-cells of spread against 8.781. One cell is 4 sqrt(ln 2) / 3 = 1.110 Planck lengths (ClosedGroup.lean, cell_of_sixteen); one frame is the time light takes to cross it.",
+  "plain": "The opening of the story, told on the mesh: the walk in its own three directions on the kernel's tier COPIES (kernel_copies.wasm), the base kernel's 3D walk on the cycled beat in every bit. A thing starts in one cell; each frame is five sub-steps, half, half, full, half, half, one direction each, the directions turned one place each frame, so three frames make one beat, and the front never passes one cell a frame along each direction. The read at the beat's two ends turns part of the thing into its mirror (MirrorCarrier.lean), drawn in white; on three copies side by side, the read on one, the two it does not touch spread at light's pace while the read one keeps its front at one cell a frame and most of it falls behind (OneClass.lean): at frame nine 4.336 half-cells of spread against 8.781. One cell is 4 sqrt(ln 2) / 3 = 1.110 Planck lengths (ClosedGroup.lean, cell_of_sixteen); one frame is the time light takes to cross it. Scene 20, a read takes two, is drawn on the same rung from the read's closed forms, with no kernel: a thing at the corner k = (pi, pi, 0), whose steps turn its spin and give it back at every frame's end, and its reader's two needles, one for each value the read finds, turned only by the reads, a third of the quarter turn a frame. On one reader kept across the beat they point opposite ways at the beat's end and the two records' overlap is 0, one whole bit (ReadStack.lean, kept_three_thirds); beside it the same thing with a new reader each frame, the joint overlap 3 sqrt 3 / 8 = 0.6495 after three frames, never 0 (fresh_three_thirds).",
   "status": "simulated",
   "standing": "rung",
   "carrier": {
-    "state": "a block of cubes in three directions, each a site of the walk holding weight; one thing from one cell; its mirror part in white where the read turns it; three copies side by side, the read on one",
+    "state": "a block of cubes in three directions, each a site of the walk holding weight; one thing from one cell; its mirror part in white where the read turns it; three copies side by side, the read on one; a thing and its reader, the reader's two needles turned only by the reads, one reader kept across the beat beside a new reader each frame",
     "unit_log10_m": -37
   },
   "step": {
@@ -26,6 +26,10 @@
     {
       "path": "lean/CIRISHolon/ClosedGroup.lean",
       "note": "cell_of_sixteen: the step is 4 sqrt(ln 2) Planck lengths and the cell 1.110"
+    },
+    {
+      "path": "lean/CIRISHolon/ReadStack.lean",
+      "note": "scene 20: turn_step, kept_three_thirds and fresh_three_thirds; three reads of pi/12 on one kept reader write one whole bit, a new reader each frame leaves the overlap 3 sqrt 3 / 8"
     }
   ],
   "views": [
@@ -64,7 +68,10 @@
   "draw": {
     "rung": "the walk on the mesh",
     "marks": [
-      "box"
+      "box",
+      "line",
+      "rod",
+      "sphere"
     ],
     "span_z": [
       -38.0,

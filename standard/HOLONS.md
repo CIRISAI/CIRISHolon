@@ -27,7 +27,7 @@
 | `ladder.milky_way` | the Milky Way | simulated | rung | computed | ladder.neighbourhood (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `d6865cd837ed5dfb…` |
 | `ladder.neighbourhood` | the solar neighbourhood | simulated; parts: oort_cloud illustration | input | computed | ladder.solar_system (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `c5fee50ca56ea138…` |
 | `ladder.nucleus` | inside the atom: the nucleus | declared; parts: cloud catalogue | input | declared | ladder.baryon (context); depicts tiers.nucleus | picture/holon_draw: holon_draw (1 px) | none | holds | `3520ae4dc9c58f91…` |
-| `ladder.one_cell` | the walk on the mesh | simulated | rung | computed | nothing | picture/holon_draw: holon_draw (1 px) | none | holds | `a36e8385fa6363f8…` |
+| `ladder.one_cell` | the walk on the mesh | simulated | rung | computed | nothing | picture/holon_draw: holon_draw (1 px) | none | holds | `9e8c8b03e2048b66…` |
 | `ladder.one_read_shared` | one read, shared | simulated | rung | computed | ladder.three_copies (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `f01128cc06f352ae…` |
 | `ladder.sea` | the gauge vacuum: the sea | simulated | rung | computed | ladder.three_phase_beat (theory_change) | picture/holon_draw: holon_draw (1 px) | none | holds | `3ef141439983d298…` |
 | `ladder.solar_system` | the solar system | simulated; parts: kuiper_belt illustration | input | computed | ladder.earth_moon (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `d26195bdf8676198…` |

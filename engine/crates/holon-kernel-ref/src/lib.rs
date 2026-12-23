@@ -128,6 +128,12 @@ pub mod words_pins_a1;
 pub mod words_pins_a2;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod words_pins_a3;
+// WATER-WALK-1 (conformance/water_observatory/WATER_WALK1_PREREG.md, section 8): the walk's frames read as a lattice
+// Boltzmann fluid. water_walk is the real-space referee of tier W0 (kernel/src/w0_waterwalk.wat, bit for bit);
+// water_walk_fourier is gate G2's independent derivation (places from the hops, the momentum-space map, QR). Both are
+// std only.
+pub mod water_walk;
+pub mod water_walk_fourier;
 
 use holon_closure::walk::Walk;
 use holon_draw::{Instance, Kind};

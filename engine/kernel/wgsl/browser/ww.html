@@ -1,0 +1,58 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>WATER-WALK-1: the WGSL layout on this browser's WebGPU</title>
+<!-- WATER-WALK-1's device check (WATER_WALK1_PREREG.md sections 6 and 8): the same shader text as the Node runs (fetched
+     as ww.wgsl), and for each job its place table and start (fetched as bytes), run for its beats with two state buffers
+     swapped each beat, one invocation a site in workgroups of 64, dispatches of at most 32,768 sites. The final state's
+     SHA-256 is posted to `result` per job. Served by ww_chrome.mjs on 127.0.0.1. -->
+<script type="module">
+const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+const res = { ua: navigator.userAgent, jobs: [] };
+try {
+  const t0 = performance.now();
+  const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+  if (!adapter) throw new Error('no WebGPU adapter');
+  res.adapter = { vendor: adapter.info.vendor, architecture: adapter.info.architecture, device: adapter.info.device, description: adapter.info.description };
+  const L = adapter.limits;
+  const dev = await adapter.requestDevice({ requiredLimits: { maxStorageBufferBindingSize: L.maxStorageBufferBindingSize, maxBufferSize: L.maxBufferSize } });
+  const code = await (await fetch('ww.wgsl')).text();
+  res.shader_sha256 = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code)));
+  const module = dev.createShaderModule({ code });
+  const errs = (await module.getCompilationInfo()).messages.filter((m) => m.type === 'error');
+  if (errs.length) throw new Error('WGSL: ' + errs.map((m) => m.lineNum + ':' + m.message).join('; '));
+  const pipe = await dev.createComputePipelineAsync({ layout: 'auto', compute: { module, entryPoint: 'main' } });
+  const SU = GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC | GPUBufferUsage.COPY_DST;
+  const jobs = await (await fetch('jobs.json')).json();
+  for (const j of jobs) {
+    const tj = performance.now();
+    const table = new Uint8Array(await (await fetch(`table/${j.i}`)).arrayBuffer());
+    const start = new Uint8Array(await (await fetch(`start/${j.i}`)).arrayBuffer());
+    const N = j.box[0] * j.box[1] * j.box[2], size = N * j.nv * 8;
+    const mk = (bytes) => { const b = dev.createBuffer({ size: Math.max(16, bytes ? bytes.length : size), usage: SU, mappedAtCreation: !!bytes }); if (bytes) { new Uint8Array(b.getMappedRange()).set(bytes); b.unmap(); } return b; };
+    const bufs = [mk(start), mk(null)], tab = mk(table);
+    let cur = 0;
+    for (let b = 0; b < j.beats; b++) {
+      for (let s0 = 0; s0 < N; s0 += 32768) {
+        const n = Math.min(32768, N - s0);
+        const ub = dev.createBuffer({ size: 32, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+        dev.queue.writeBuffer(ub, 0, new Uint32Array([j.box[0], j.box[1], j.box[2], j.np, j.nv, j.flags, s0, n]));
+        const bg = dev.createBindGroup({ layout: pipe.getBindGroupLayout(0), entries: [
+          { binding: 0, resource: { buffer: bufs[cur] } }, { binding: 1, resource: { buffer: bufs[1 - cur] } },
+          { binding: 2, resource: { buffer: tab } }, { binding: 3, resource: { buffer: ub } }] });
+        const enc = dev.createCommandEncoder(); const pass = enc.beginComputePass();
+        pass.setPipeline(pipe); pass.setBindGroup(0, bg); pass.dispatchWorkgroups(Math.ceil(n / 64)); pass.end();
+        dev.queue.submit([enc.finish()]);
+      }
+      cur = 1 - cur;
+    }
+    const rb = dev.createBuffer({ size, usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ });
+    const enc = dev.createCommandEncoder(); enc.copyBufferToBuffer(bufs[cur], 0, rb, 0, size); dev.queue.submit([enc.finish()]);
+    await rb.mapAsync(GPUMapMode.READ);
+    const out = rb.getMappedRange().slice(0); rb.unmap(); rb.destroy();
+    bufs.forEach((x) => x.destroy()); tab.destroy();
+    res.jobs.push({ id: j.id, sha256: hex(await crypto.subtle.digest('SHA-256', out)), ms: Math.round(performance.now() - tj) });
+  }
+  res.ms = Math.round(performance.now() - t0);
+} catch (e) { res.error = String(e && e.stack || e); }
+await fetch('result', { method: 'POST', body: JSON.stringify(res) });
+</script>

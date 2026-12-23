@@ -1,0 +1,208 @@
+# g1.tsv
+# machine: {"node":"v26.3.0","os":"Darwin 25.5.0 arm64","cpu":"Apple M4","git":"f991ff3b556c8ed79ded511960a79ef16a05202f"}
+# referee: ww_ref 1f8e857c540b83aa4bfe720ea84f54d08c49d352d6a17794ff4e37f1c3210e9f
+# kernel: kernel_ww.wasm 8cc8d599c31150e9801218a0593216405d9e6bf37deef983a22328c66b8b1f4e
+# g2_binary: ww_g2 c0159440cc955a4dad6c4410bc75eca7c4d21d1e98881b239393ff19cb796190
+# referee_places_sha256: eb3d10cbbe854e8625f40a51740611370aa3797960a365bd7f76cccb0b938100
+# g2_places_sha256: eb3d10cbbe854e8625f40a51740611370aa3797960a365bd7f76cccb0b938100
+builder	check	expected	got	verdict
+referee	frame0.places	14	14	MET
+referee	frame0.faces_1/4	2	2	MET
+referee	frame0.edges_1/16	4	4	MET
+referee	frame0.corners_1/32	8	8	MET
+referee	frame0.other	0	0	MET
+referee	frame1.places	14	14	MET
+referee	frame1.faces_1/4	2	2	MET
+referee	frame1.edges_1/16	4	4	MET
+referee	frame1.corners_1/32	8	8	MET
+referee	frame1.other	0	0	MET
+referee	frame2.places	14	14	MET
+referee	frame2.faces_1/4	2	2	MET
+referee	frame2.edges_1/16	4	4	MET
+referee	frame2.corners_1/32	8	8	MET
+referee	frame2.other	0	0	MET
+referee	ind.places	343	343	MET
+referee	ind.whole_cells	yes	yes	MET
+referee	ind.home	7/512	7/512	MET
+referee	ind.sum	1/1	1/1	MET
+referee	ind.moment.xx	7/4	7/4	MET
+referee	ind.moment.yy	7/4	7/4	MET
+referee	ind.moment.zz	7/4	7/4	MET
+referee	ind.moment.xy	0/1	0/1	MET
+referee	ind.moment.xz	0/1	0/1	MET
+referee	ind.moment.yz	0/1	0/1	MET
+referee	ind.moment.xxxx	7/1	7/1	MET
+referee	ind.moment.yyyy	7/1	7/1	MET
+referee	ind.moment.zzzz	7/1	7/1	MET
+referee	ind.moment.xxyy	51/16	51/16	MET
+referee	ind.moment.xxzz	51/16	51/16	MET
+referee	ind.moment.yyzz	51/16	51/16	MET
+referee	ind.moment.x4y2	27/2	27/2	MET
+referee	ind.moment.x4z2	213/16	213/16	MET
+referee	ind.odd.x	0/1	0/1	MET
+referee	ind.odd.y	0/1	0/1	MET
+referee	ind.odd.z	0/1	0/1	MET
+referee	ind.odd.xyz	0/1	0/1	MET
+referee	ind.odd.xxx	0/1	0/1	MET
+referee	ind.odd.xxy	0/1	0/1	MET
+referee	coh.places	336	336	MET
+referee	coh.home	0/1	0/1	MET
+referee	coh.sum	1/1	1/1	MET
+referee	coh.S.xx	327/256	327/256	MET
+referee	coh.S.yy	67/32	67/32	MET
+referee	coh.S.zz	5/4	5/4	MET
+referee	coh.S.xy	0/1	0/1	MET
+referee	coh.S.xz	0/1	0/1	MET
+referee	coh.S.yz	0/1	0/1	MET
+referee	ALL	MET	MET	MET
+g2	frame0.places	14	14	MET
+g2	frame0.faces_1/4	2	2	MET
+g2	frame0.edges_1/16	4	4	MET
+g2	frame0.corners_1/32	8	8	MET
+g2	frame0.other	0	0	MET
+g2	frame1.places	14	14	MET
+g2	frame1.faces_1/4	2	2	MET
+g2	frame1.edges_1/16	4	4	MET
+g2	frame1.corners_1/32	8	8	MET
+g2	frame1.other	0	0	MET
+g2	frame2.places	14	14	MET
+g2	frame2.faces_1/4	2	2	MET
+g2	frame2.edges_1/16	4	4	MET
+g2	frame2.corners_1/32	8	8	MET
+g2	frame2.other	0	0	MET
+g2	ind.places	343	343	MET
+g2	ind.whole_cells	yes	yes	MET
+g2	ind.home	7/512	7/512	MET
+g2	ind.sum	1/1	1/1	MET
+g2	ind.moment.xx	7/4	7/4	MET
+g2	ind.moment.yy	7/4	7/4	MET
+g2	ind.moment.zz	7/4	7/4	MET
+g2	ind.moment.xy	0/1	0/1	MET
+g2	ind.moment.xz	0/1	0/1	MET
+g2	ind.moment.yz	0/1	0/1	MET
+g2	ind.moment.xxxx	7/1	7/1	MET
+g2	ind.moment.yyyy	7/1	7/1	MET
+g2	ind.moment.zzzz	7/1	7/1	MET
+g2	ind.moment.xxyy	51/16	51/16	MET
+g2	ind.moment.xxzz	51/16	51/16	MET
+g2	ind.moment.yyzz	51/16	51/16	MET
+g2	ind.moment.x4y2	27/2	27/2	MET
+g2	ind.moment.x4z2	213/16	213/16	MET
+g2	ind.odd.x	0/1	0/1	MET
+g2	ind.odd.y	0/1	0/1	MET
+g2	ind.odd.z	0/1	0/1	MET
+g2	ind.odd.xyz	0/1	0/1	MET
+g2	ind.odd.xxx	0/1	0/1	MET
+g2	ind.odd.xxy	0/1	0/1	MET
+g2	coh.places	336	336	MET
+g2	coh.home	0/1	0/1	MET
+g2	coh.sum	1/1	1/1	MET
+g2	coh.S.xx	327/256	327/256	MET
+g2	coh.S.yy	67/32	67/32	MET
+g2	coh.S.zz	5/4	5/4	MET
+g2	coh.S.xy	0/1	0/1	MET
+g2	coh.S.xz	0/1	0/1	MET
+g2	coh.S.yz	0/1	0/1	MET
+g2	ALL	MET	MET	MET
+referee.plant	frame0.places	14	14	MET
+referee.plant	frame0.faces_1/4	2	0	NOT MET
+referee.plant	frame0.edges_1/16	4	0	NOT MET
+referee.plant	frame0.corners_1/32	8	0	NOT MET
+referee.plant	frame0.other	0	14	NOT MET
+referee.plant	frame1.places	14	14	MET
+referee.plant	frame1.faces_1/4	2	2	MET
+referee.plant	frame1.edges_1/16	4	4	MET
+referee.plant	frame1.corners_1/32	8	8	MET
+referee.plant	frame1.other	0	0	MET
+referee.plant	frame2.places	14	14	MET
+referee.plant	frame2.faces_1/4	2	2	MET
+referee.plant	frame2.edges_1/16	4	4	MET
+referee.plant	frame2.corners_1/32	8	8	MET
+referee.plant	frame2.other	0	0	MET
+referee.plant	ind.places	343	294	NOT MET
+referee.plant	ind.whole_cells	yes	no	NOT MET
+referee.plant	ind.home	7/512	0/1	NOT MET
+referee.plant	ind.sum	1/1	1/1	MET
+referee.plant	ind.moment.xx	7/4	7/1	NOT MET
+referee.plant	ind.moment.yy	7/4	7/1	NOT MET
+referee.plant	ind.moment.zz	7/4	4/1	NOT MET
+referee.plant	ind.moment.xy	0/1	0/1	MET
+referee.plant	ind.moment.xz	0/1	0/1	MET
+referee.plant	ind.moment.yz	0/1	0/1	MET
+referee.plant	ind.moment.xxxx	7/1	112/1	NOT MET
+referee.plant	ind.moment.yyyy	7/1	112/1	NOT MET
+referee.plant	ind.moment.zzzz	7/1	43/1	NOT MET
+referee.plant	ind.moment.xxyy	51/16	51/1	NOT MET
+referee.plant	ind.moment.xxzz	51/16	30/1	NOT MET
+referee.plant	ind.moment.yyzz	51/16	30/1	NOT MET
+referee.plant	ind.moment.x4y2	27/2	864/1	NOT MET
+referee.plant	ind.moment.x4z2	213/16	516/1	NOT MET
+referee.plant	ind.odd.x	0/1	0/1	MET
+referee.plant	ind.odd.y	0/1	0/1	MET
+referee.plant	ind.odd.z	0/1	0/1	MET
+referee.plant	ind.odd.xyz	0/1	0/1	MET
+referee.plant	ind.odd.xxx	0/1	0/1	MET
+referee.plant	ind.odd.xxy	0/1	0/1	MET
+referee.plant	coh.places	336	294	NOT MET
+referee.plant	coh.home	0/1	0/1	MET
+referee.plant	coh.sum	1/1	1/1	MET
+referee.plant	coh.S.xx	327/256	85/16	NOT MET
+referee.plant	coh.S.yy	67/32	145/16	NOT MET
+referee.plant	coh.S.zz	5/4	23/8	NOT MET
+referee.plant	coh.S.xy	0/1	0/1	MET
+referee.plant	coh.S.xz	0/1	0/1	MET
+referee.plant	coh.S.yz	0/1	0/1	MET
+referee.plant	ALL	MET	NOT MET	NOT MET
+g2.plant	frame0.places	14	14	MET
+g2.plant	frame0.faces_1/4	2	0	NOT MET
+g2.plant	frame0.edges_1/16	4	0	NOT MET
+g2.plant	frame0.corners_1/32	8	0	NOT MET
+g2.plant	frame0.other	0	14	NOT MET
+g2.plant	frame1.places	14	14	MET
+g2.plant	frame1.faces_1/4	2	2	MET
+g2.plant	frame1.edges_1/16	4	4	MET
+g2.plant	frame1.corners_1/32	8	8	MET
+g2.plant	frame1.other	0	0	MET
+g2.plant	frame2.places	14	14	MET
+g2.plant	frame2.faces_1/4	2	2	MET
+g2.plant	frame2.edges_1/16	4	4	MET
+g2.plant	frame2.corners_1/32	8	8	MET
+g2.plant	frame2.other	0	0	MET
+g2.plant	ind.places	343	294	NOT MET
+g2.plant	ind.whole_cells	yes	no	NOT MET
+g2.plant	ind.home	7/512	0/1	NOT MET
+g2.plant	ind.sum	1/1	1/1	MET
+g2.plant	ind.moment.xx	7/4	7/1	NOT MET
+g2.plant	ind.moment.yy	7/4	7/1	NOT MET
+g2.plant	ind.moment.zz	7/4	4/1	NOT MET
+g2.plant	ind.moment.xy	0/1	0/1	MET
+g2.plant	ind.moment.xz	0/1	0/1	MET
+g2.plant	ind.moment.yz	0/1	0/1	MET
+g2.plant	ind.moment.xxxx	7/1	112/1	NOT MET
+g2.plant	ind.moment.yyyy	7/1	112/1	NOT MET
+g2.plant	ind.moment.zzzz	7/1	43/1	NOT MET
+g2.plant	ind.moment.xxyy	51/16	51/1	NOT MET
+g2.plant	ind.moment.xxzz	51/16	30/1	NOT MET
+g2.plant	ind.moment.yyzz	51/16	30/1	NOT MET
+g2.plant	ind.moment.x4y2	27/2	864/1	NOT MET
+g2.plant	ind.moment.x4z2	213/16	516/1	NOT MET
+g2.plant	ind.odd.x	0/1	0/1	MET
+g2.plant	ind.odd.y	0/1	0/1	MET
+g2.plant	ind.odd.z	0/1	0/1	MET
+g2.plant	ind.odd.xyz	0/1	0/1	MET
+g2.plant	ind.odd.xxx	0/1	0/1	MET
+g2.plant	ind.odd.xxy	0/1	0/1	MET
+g2.plant	coh.places	336	294	NOT MET
+g2.plant	coh.home	0/1	0/1	MET
+g2.plant	coh.sum	1/1	1/1	MET
+g2.plant	coh.S.xx	327/256	85/16	NOT MET
+g2.plant	coh.S.yy	67/32	145/16	NOT MET
+g2.plant	coh.S.zz	5/4	23/8	NOT MET
+g2.plant	coh.S.xy	0/1	0/1	MET
+g2.plant	coh.S.xz	0/1	0/1	MET
+g2.plant	coh.S.yz	0/1	0/1	MET
+g2.plant	ALL	MET	NOT MET	NOT MET
+both	builders.identical	yes	yes	MET
+both.plant	builders.identical	yes	yes	MET
+G1	verdict	GREEN	GREEN	MET
+G1.plant	frame 0 middle hop of one half-cell	CONVICTED	CONVICTED	MET

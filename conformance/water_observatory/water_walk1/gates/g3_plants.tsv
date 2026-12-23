@@ -1,0 +1,12 @@
+# g3_plants.tsv
+# machine: {"node":"v26.3.0","os":"Darwin 25.5.0 arm64","cpu":"Apple M4","git":"324228b2dd0bc090a7623767462fedd9a4ccf84d"}
+# referee: ww_ref 1f8e857c540b83aa4bfe720ea84f54d08c49d352d6a17794ff4e37f1c3210e9f
+# kernel: kernel_ww.wasm 8cc8d599c31150e9801218a0593216405d9e6bf37deef983a22328c66b8b1f4e
+# shader_plant_c: {"from":"let x = i32(s % pm.nx);","to":"let x = i32((s % pm.nx) % 64u);"}
+plant	start	kernel_sha256	planted_sha256	verdict
+(a) fused multiply-add in the momentum's sum over places, referee	IND.xyz.n1.rho.L64	8ceb0f3571525c4746c30dafdf71dc8eaaef609cf4c521a014908fdda4ef6358	c74476f6158a8e8ab21ad8f1aa303ae810cb964e14de0df585c63dbd9816a11b	CONVICTED
+(b) site 131089's places summed in reverse order, referee	IND.xyz.n1.rho.L64	8ceb0f3571525c4746c30dafdf71dc8eaaef609cf4c521a014908fdda4ef6358	d8d4c311f2754a10df679241466a679988865e77008cd60260a3f93b3fd11dfd	CONVICTED
+(a) fused multiply-add in the momentum's sum over places, referee	IND.xyz.n1.rho.L128	3dd132af733adaecf4e2c07137e4222213fa151193330f2ca410e91618dcc868	8f66ccacc2b826c509a45fce4f87ab9e4d4bf8af2d1dd508a613d09f026e9795	CONVICTED
+(b) site 1048593's places summed in reverse order, referee	IND.xyz.n1.rho.L128	3dd132af733adaecf4e2c07137e4222213fa151193330f2ca410e91618dcc868	dc4ba6ec6c3fc453fb8a46f6dc13b3b8dcdea5c002100bfd3374de9baa38d34d	CONVICTED
+(c) the WGSL layout's x index taken modulo 64	IND.x.n1.rho.L128	9bc251866232da799baee22479422a7b81ef12ded9d274d22312d47a964e3e4a	b9c07100d7ce4e7d7c6893ac0ca20c2e2cbecdd421460ee56a1a39112d208a6c	CONVICTED
+G3 plants				ALL CONVICTED

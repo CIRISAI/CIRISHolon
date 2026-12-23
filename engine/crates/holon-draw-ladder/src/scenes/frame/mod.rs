@@ -1,5 +1,6 @@
 //! The rungs below the record. The opening, in the cell's own band and in the order told: the walk
-//! on the mesh (`mesh`, scenes 1, 3 and 4, tier COPIES), why light keeps one speed (`onespeed`,
+//! on the mesh (`mesh`, scenes 1, 3, 18 and 4, tier COPIES, and scene 20, a read takes two, drawn by
+//! `takes_two` with no kernel), why light keeps one speed (`onespeed`,
 //! scene 17, tier LANDSCAPE), three copies (`copies3`, scene 14) and one read, shared (`kwalk`, scene
 //! 15). Then the first frame (`first`, scene 13) and its shake (`shake`, scene 16), told last; the
 //! counted gap (scene 2); something not nothing (5) and the three-phase beat (6). The strips of
@@ -17,6 +18,7 @@ pub mod mesh;
 pub mod onespeed;
 pub mod shake;
 pub mod meet;
+pub mod takes_two;
 
 pub use baryo::{Baryo, BARYO_HI, BARYO_LO, BARYO_UNIT};
 pub use beat::{Beat, BEAT_HI, BEAT_LO, BEAT_UNIT};
@@ -55,7 +57,7 @@ pub const SHARED_HOME: f64 = -36.15;
 pub const MEET_HOME: f64 = -21.9;
 pub const MASS_HOME: f64 = -21.45;
 
-/// The story's rungs: the mesh (scenes 1, 3, 18, 4), the land (17), three copies (14), one read
+/// The story's rungs: the mesh (scenes 1, 3, 18, 20, 4), the land (17), three copies (14), one read
 /// shared (15), when two patterns meet (19), the first frame (13) and its shake (16), the counted
 /// gap (2), something not nothing (5), and the three-phase beat (6).
 pub fn story() -> Vec<Box<dyn Scene>> {

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>fluid3d-webgpu.js against fluid3d.js</title></head>
+<body>
+<canvas id="gl" width="64" height="64"></canvas>
+<pre id="out">running</pre>
+<script type="module">
+// The check of fluid3d-webgpu.js (WebGPU) against fluid3d.js (WebGL2), run by fluid3d_parity.mjs.
+//
+// Both solvers get the same calls in the same order. fluid3d.js is loaded from its own bytes with one
+// function added in memory, readField(name), which reads a field's texture back in voxel order (and
+// poke(), which writes one voxel, for the control); nothing else in it changes.
+//
+// BAR 1 (the start). After reset() and each scenario's start (seedIce, addSlosh), every stored number
+//   of velocity, pressure, phase and air is the same on both backends, bit for bit.
+// BAR 2 (one step). After one step, in each of ten scenarios that between them take every branch of the
+//   passes (sloshing, freezing from a seed, boiling, above the critical point, 0 G, a tilted cube, dense
+//   ice that sinks, dry ice, the triple point, the liquid level with steam), every stored number is
+//   within 2 f16 ulps of WebGL's at its field's scale (the ulp of the field's largest magnitude), and at
+//   most 1 in 10,000 of them differ. Both backends compute each pass in f32 from rgba16float inputs and
+//   store rgba16float, so a pass's outputs differ by at most one f16 ulp, and the passes of a step chain:
+//   the air pass reads the phase the same step wrote. The largest carry met is boiling's, 1.5 ulps of
+//   vapour, the vapour boiled off a surface one ulp (0.25 K) warmer; the most numbers differing, 110 of
+//   3,145,728, also boiling's. Both thresholds were set after that first run, above those two numbers;
+//   the plant lands at 31.5 to 61 ulps (in the pressure) with 19 to 26 % of the numbers different.
+// BAR 3 (the step contract). The step of cube_step_example.js, written against fluid3d-webgpu.js's step
+//   contract alone, goes in through options.createStep; after 30 steps the Rule 18 probe, from the page's
+//   camera, sees both its ice and its cloud (each sector's drop moves the picture by more than zero).
+// PLANT (?plant=1). The WebGPU step runs 23 Jacobi sweeps in place of 24, and the example step writes
+//   `b` without swapping. BAR 2 and BAR 3 must fail. The Jacobi plant is made in fluid3d-step-webgpu.js
+//   alone and handed to createFluid3DWebGPU as options.createStep, the way a replacement step is.
+// STATISTICS (?stats=1). Two runs of 1,000 steps (the page's opening state with its Slosh button, and
+//   freezing from a seed): per field, the mean and largest difference between the backends at 50, 200
+//   and 1,000 steps, beside the CONTROL, WebGL against WebGL with the water fraction at one interface
+//   voxel moved by one f16 ulp at the start; and the total water and ice on both backends.
+
+const q = new URLSearchParams(location.search);
+const PLANT = q.get('plant') === '1', STATS = q.get('stats') === '1';
+const N = 64, NV = N * N * N, DT = 1 / 60;
+const asModule = (src) => import(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+
+const glSrc = await (await fetch('../fluid3d.js')).text();
+const anchor = '  reset(300.0);\n  return {';
+if (!glSrc.includes(anchor) || !glSrc.includes('    readStats,\n  };')) throw new Error('fluid3d.js has changed shape: update the hook in fluid3d_parity.html');
+const hook = `
+  const readField = (name) => {
+    const pp = { vel, press, div, phase, air }[name];
+    const buf = new Float32Array(ATLAS * ATLAS * 4);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, pp.a.fbo);
+    gl.readPixels(0, 0, ATLAS, ATLAS, gl.RGBA, gl.FLOAT, buf);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    const out = new Float32Array(N * N * N * 4);
+    for (let z = 0; z < N; z++) {
+      const tx = (z % TILES) * N, ty = Math.floor(z / TILES) * N;
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+        const a = ((ty + y) * ATLAS + tx + x) * 4, b = ((z * N + y) * N + x) * 4;
+        out[b] = buf[a]; out[b + 1] = buf[a + 1]; out[b + 2] = buf[a + 2]; out[b + 3] = buf[a + 3];
+      }
+    }
+    return out;
+  };
+  const poke = (name, x, y, z, rgba) => {
+    const pp = { vel, press, div, phase, air }[name];
+    gl.bindTexture(gl.TEXTURE_2D, pp.a.tex);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, (z % TILES) * N + x, Math.floor(z / TILES) * N + y, 1, 1, gl.RGBA, gl.FLOAT, new Float32Array(rgba));
+  };
+`;
+const { createFluid3D } = await asModule(glSrc.replace(anchor, hook + anchor).replace('    readStats,\n  };', '    readStats,\n    readField,\n    poke,\n  };'));
+
+const { createFluid3DWebGPU } = await import('../fluid3d-webgpu.js');
+let createStep = null;
+if (PLANT) {
+  const fieldsImport = "from './cube-fields-webgpu.js'", sweep = 'for (let it = 0; it < 24; ++it)';
+  let src = await (await fetch('../fluid3d-step-webgpu.js')).text();
+  if (!src.includes(sweep) || !src.includes(fieldsImport)) throw new Error('the plant does not apply');
+  src = src.replace(sweep, 'for (let it = 0; it < 23; ++it)').replace(fieldsImport, `from '${new URL('../cube-fields-webgpu.js', location.href)}'`);
+  createStep = (await asModule(src)).createNavierStokesStep;
+}
+
+const gl = document.getElementById('gl').getContext('webgl2', { antialias: true });
+const adapter = await navigator.gpu?.requestAdapter();
+if (!adapter) throw new Error('no WebGPU adapter');
+const device = await adapter.requestDevice();
+const errors = [];
+device.addEventListener('uncapturederror', (e) => errors.push(e.error.message));
+const glF = createFluid3D(gl), glF2 = createFluid3D(gl), gpuF = await createFluid3DWebGPU(device, createStep ? { createStep } : {});
+
+const FIELDS = { vel: ['u', 'v', 'w', 'rho'], press: ['p'], phase: ['water', 'ice', 'damage', 'T'], air: ['vapour', 'cumulus', 'cirrus'] };
+const BASE = { gravG: 1, tiltXDeg: 0, tiltYDeg: 0, rhoIce: 0.917, targetT: 300, meltT: 273.16, boilT: 373.15, solidOrder: 0.6, supercrit: false, subId: 0, liquidLevel: 1.0, steam: 0.0 };
+// The page's numbers at 300 K and 1 atm, from the workbench engine (holon_km_t_melt, _rho_rel, ...)
+const PAGE300 = { ...BASE, rhoIce: 1.0131875279119689, meltT: 274.7907520478264, boilT: 373.1499999999999, solidOrder: 0.3861657281785094, liquidLevel: 0.9999987656401113, steam: 6.0 * 0.0000012207016332827192 };
+const SCENARIOS = {
+  slosh: { T0: 300, p: PAGE300, start: (f) => f.addSlosh(24, 16, 6) },
+  freezeSeed: { T0: 300, p: { ...BASE, targetT: 234 }, start: (f) => { f.seedIce(0.5, 0.5, false); f.addSlosh(24, 16, 6); } },
+  boil: { T0: 466, p: { ...BASE, targetT: 466 }, start: (f) => f.addSlosh(9, 5, 0) },
+  supercrit: { T0: 665, p: { ...BASE, targetT: 665, supercrit: true } },
+  zeroG: { T0: 300, p: { ...BASE, gravG: 0 } },
+  tilt: { T0: 300, p: { ...BASE, tiltXDeg: 40, tiltYDeg: -25 } },
+  denseIce: { T0: 300, p: { ...BASE, rhoIce: 1.2, targetT: 305 }, start: (f) => f.seedIce(0.3, 0.6, true) },
+  dryIce: { T0: 200, p: { ...BASE, subId: 3, meltT: 216.6, boilT: 194.7, targetT: 230 }, start: (f) => f.seedIce(0.5, 0.5, false) },
+  triplePoint: { T0: 276, p: { ...BASE, meltT: 273.16, boilT: 273.16, targetT: 273.16 }, start: (f) => f.seedIce(0.5, 0.5, false) },
+  drainSteam: { T0: 380, p: { ...BASE, liquidLevel: 0.6, steam: 2.0, targetT: 380 } },
+};
+const begin = (f, s) => { f.reset(s.T0); if (s.start) s.start(f); };
+const ulp16 = (x) => { const m = Math.abs(x); return m < 2 ** -14 ? 2 ** -24 : 2 ** (Math.floor(Math.log2(m)) - 10); };
+
+// Every stored number of the two solvers: how many differ, and the largest difference in f16 ulps at
+// its field's scale (the ulp of the largest magnitude in that field on either backend)
+async function compareBits(readA, readB) {
+  let differ = 0, worst = 0, total = 0, where = '';
+  for (const [f, chs] of Object.entries(FIELDS)) {
+    const a = await readA(f), b = await readB(f);
+    for (let c = 0; c < chs.length; c++) {
+      let scale = 0;
+      for (let i = 0; i < NV; i++) scale = Math.max(scale, Math.abs(a[i * 4 + c]), Math.abs(b[i * 4 + c]));
+      const u0 = ulp16(scale);
+      for (let i = 0; i < NV; i++) {
+        total++;
+        const x = a[i * 4 + c], y = b[i * 4 + c];
+        if (x === y) continue;
+        differ++;
+        const u = Math.abs(x - y) / u0;
+        if (!(u <= worst)) { worst = u; where = f + '.' + chs[c]; }
+      }
+    }
+  }
+  return { differ, total, worstUlps: worst, where };
+}
+const readGL = async (f) => glF.readField(f), readGPU = (f) => gpuF.readField(f);
+
+const bars = [];
+for (const [name, s] of Object.entries(SCENARIOS)) {
+  begin(glF, s); begin(gpuF, s);
+  const start = await compareBits(readGL, readGPU);
+  glF.step(DT, s.p); gpuF.step(DT, s.p);
+  const one = await compareBits(readGL, readGPU);
+  bars.push({ scenario: name, startDiffer: start.differ, step1Differ: one.differ, step1WorstUlps: +one.worstUlps.toFixed(3), worstField: one.where, of: one.total,
+    bar1: start.differ === 0, bar2: one.worstUlps <= 2 && one.differ <= 1e-4 * one.total });
+}
+
+// BAR 3: a step written against the contract alone plugs in and draws
+const camera = (aspect) => {
+  // the page's camera at its opening view (yaw 0.72, pitch 0.44, zoom 0.18), and the inverse of its matrix
+  const yaw = 0.72, pitch = 0.44, dist = 26 * Math.pow(0.32, 0.18 / 0.65), cz = 5.0;
+  const ex = dist * Math.cos(pitch) * Math.cos(yaw), ey = dist * Math.cos(pitch) * Math.sin(yaw), ez = cz + dist * Math.sin(pitch);
+  let fx = -ex, fy = -ey, fz = cz - ez; const fl = Math.hypot(fx, fy, fz); fx /= fl; fy /= fl; fz /= fl;
+  let rx = fy, ry = -fx; const rl = Math.hypot(rx, ry); rx /= rl; ry /= rl;
+  const ux = ry * fz, uy = -rx * fz, uz = rx * fy - ry * fx;
+  const f = 1 / Math.tan(21 * Math.PI / 180), near = 0.2, far = 200, nf = 1 / (near - far);
+  const view = [rx, ux, -fx, 0, ry, uy, -fy, 0, 0, uz, -fz, 0, -(rx * ex + ry * ey), -(ux * ex + uy * ey + uz * ez), fx * ex + fy * ey + fz * ez, 1];
+  const proj = [f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0];
+  const vp = []; for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let x = 0; for (let k = 0; k < 4; k++) x += proj[k * 4 + r] * view[c * 4 + k]; vp[c * 4 + r] = x; }
+  const M = [0, 1, 2, 3].map((r) => [0, 1, 2, 3].map((c) => vp[c * 4 + r]).concat([0, 1, 2, 3].map((c) => (r === c ? 1 : 0))));
+  for (let c = 0; c < 4; c++) {
+    let piv = c; for (let r = c + 1; r < 4; r++) if (Math.abs(M[r][c]) > Math.abs(M[piv][c])) piv = r;
+    [M[c], M[piv]] = [M[piv], M[c]];
+    const d = M[c][c]; for (let k = 0; k < 8; k++) M[c][k] /= d;
+    for (let r = 0; r < 4; r++) if (r !== c) { const q = M[r][c]; for (let k = 0; k < 8; k++) M[r][k] -= q * M[c][k]; }
+  }
+  const inv = new Float32Array(16); for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) inv[c * 4 + r] = M[r][4 + c];
+  return { inv, eye: [ex, ey, ez] };
+};
+const { makeWaveStep } = await import('./cube_step_example.js');
+const waveF = await createFluid3DWebGPU(device, { createStep: makeWaveStep({ swap: !PLANT }) });
+for (let k = 0; k < 30; k++) waveF.step(DT, {});
+const cam = camera(1280 / 800);
+const drop = await waveF.measureAllDropCosts(cam.inv, cam.eye, { rhoIce: 0.917, boilT: 373.15, supercrit: false, subId: 0 });
+const bar3 = { ice: drop.ice.rmsPx, cloud: drop.cloud.rmsPx, holds: drop.ice.rmsPx > 0 && drop.cloud.rmsPx > 0 };
+waveF.destroy();
+
+let stats = null;
+if (STATS) {
+  stats = {};
+  const channel = (a, b, c) => {
+    let sum = 0, max = 0, lo = Infinity, hi = -Infinity;
+    for (let i = 0; i < NV; i++) { const x = a[i * 4 + c], y = b[i * 4 + c], d = Math.abs(x - y); sum += d; if (d > max) max = d; lo = Math.min(lo, x, y); hi = Math.max(hi, x, y); }
+    return { meanAbs: sum / NV, maxAbs: max, range: hi - lo };
+  };
+  const totals = (ph) => { let w = 0, ice = 0; for (let i = 0; i < NV; i++) { w += ph[i * 4]; ice += ph[i * 4 + 1]; } return { water: w, ice }; };
+  for (const name of ['slosh', 'freezeSeed']) {
+    const s = SCENARIOS[name];
+    begin(glF, s); begin(gpuF, s); begin(glF2, s);
+    const ph = glF2.readField('phase'), i = ((31 * N + 20) * N + 20) * 4, v = [ph[i], ph[i + 1], ph[i + 2], ph[i + 3]];
+    v[0] += ulp16(v[0]);
+    glF2.poke('phase', 20, 20, 31, v);
+    const at = {}, series = [];
+    for (let k = 1; k <= 1000; k++) {
+      glF.step(DT, s.p); gpuF.step(DT, s.p); glF2.step(DT, s.p);
+      if (k % 100 === 0) series.push({ step: k, gl: totals(glF.readField('phase')), gpu: totals(await gpuF.readField('phase')) });
+      if (k === 50 || k === 200 || k === 1000) {
+        at[k] = {};
+        for (const [f, chs] of Object.entries(FIELDS)) {
+          const a = glF.readField(f), b = await gpuF.readField(f), c2 = glF2.readField(f);
+          chs.forEach((ch, c) => { at[k][f + '.' + ch] = { backends: channel(a, b, c), control: channel(a, c2, c) }; });
+        }
+      }
+    }
+    stats[name] = { at, series };
+  }
+}
+
+const ok = bars.every((b) => b.bar1 && b.bar2) && bar3.holds && errors.length === 0;
+window.RESULT = { ok, plant: PLANT, bars, bar3, stats, errors, adapter: adapter.info ? { vendor: adapter.info.vendor, architecture: adapter.info.architecture } : null };
+document.getElementById('out').textContent = JSON.stringify(window.RESULT, null, 1);
+</script>
+</body>
+</html>

@@ -83,7 +83,7 @@
 | `twin.wm_presence` | the twin's layer wm-presence | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `765bc7d82f930a2a…` |
 | `twin.wm_uneven` | the twin's layer wm-uneven | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `1dbf8a4e8d2f2d09…` |
 
-78 declarations: 6 catalogue, 4 declared, 2 illustration, 22 measured, 43 simulated, 1 wager, and 3 statements that are not declarations of a holon (cuts and stakes).
+78 declarations: 6 catalogue, 4 declared, 2 illustration, 22 measured, 43 simulated, 1 wager, and 4 statements that are not declarations of a holon (cuts and stakes).
 
 ## Reads
 
@@ -174,6 +174,7 @@
 |---|---|---|---|---|
 | `kernel.stake_s5m` | 2026-12-22 | scored | holds | `924b0b8e31f139a081f23490bf446b0aa8d88a782cdfa7c94ce13a65e88ffdef` |
 | `kernel.stake_s5r` | 2026-12-22 | scored | holds | `55957f8f25690ad7d1be17a7068297b284d97e3cb00d874a71ba0f6743eff57b` |
+| `kernel.stake_s5w` | 2026-12-23 | not_scored | holds | `d9ee59b1d51d72e483d359a26edc20d6b5b8ee40780b1b5d4abb96bb2ff5b9e2` |
 
 ## Owed
 

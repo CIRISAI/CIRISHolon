@@ -1,0 +1,79 @@
+{
+  "spec": "ciris/hsl/0",
+  "statement": "stake",
+  "id": "kernel.stake_s5w",
+  "name": "S5w's stake: the window on the folded cube, its bank, and the counts of 26 levels",
+  "plain": "Frozen before any S5w line of the referee, the pins or the kernel. Scene 6's window of 1,296 molecules is placed anywhere on a cube of 3^26 by 3^26 stacks in 3^25 layers, 1,578.6 m across and 8.759e37 molecules: the bits at the far corner are the bits at the origin, an excursion across the cube and back leaves no bit, the fold equals the referee's unfolded run within the floor, the counts of 26 levels close in the gate's own integers, and the step is under the referee's on the window's molecules.",
+  "stake": {
+    "path": "engine/kernel/stakes/S5W_STAKE.md",
+    "digest": {
+      "alg": "sha-256",
+      "value": "694b67b0382bbb4bdc2b94b40d9bfa58770a569f4c4d52ccbdf3976bfd64190d"
+    }
+  },
+  "frozen_at": "2026-12-23",
+  "amendments": [
+    {
+      "path": "engine/kernel/stakes/S5W_AMENDMENT_26.md",
+      "digest": {
+        "alg": "sha-256",
+        "value": "757ad201eb36818a84c40698f81b99dd1459696df39e9f263ae7a98fb9935a25"
+      },
+      "at": "2026-12-23"
+    }
+  ],
+  "branches": [
+    {
+      "id": "a",
+      "line": "1",
+      "says": "W0 (a), (d) or (e) red: the referee is wrong or its change moved a pin"
+    },
+    {
+      "id": "b",
+      "line": "1",
+      "says": "W0 (b) or (c) red with (a), (d) and (e) green: the fold is not the unfolded cube within the floor, or the reading has no teeth"
+    },
+    {
+      "id": "c",
+      "line": "1",
+      "says": "W6 red: an evaluated pair reaches the seam; the window of 9 stacks is too small for this frame"
+    },
+    {
+      "id": "d",
+      "line": "1",
+      "says": "W0 green and W1, W2, W7 or W9 red: a kernel fault"
+    },
+    {
+      "id": "e",
+      "line": "1",
+      "says": "W1 green and W3 or W4 red: the referee's own rule depends on the address or keeps a trace"
+    },
+    {
+      "id": "f",
+      "line": "1",
+      "says": "W5 red with W1 green: the counts do not close; campaign 150 keeps its need"
+    },
+    {
+      "id": "g",
+      "line": "1",
+      "says": "every gate green but W10: the fold stands by bits; it does not ship"
+    },
+    {
+      "id": "h",
+      "line": "1",
+      "says": "every gate green: the window stands anywhere in the cube, and the counts close to the last molecule over 26 levels"
+    }
+  ],
+  "for": [
+    {
+      "holon": "kernel.water_ground"
+    }
+  ],
+  "state": "not_scored",
+  "not_claimed": [
+    "The frozen file is engine/SCAFFOLD.md §15.8 as commit c1935283 holds it, and Amendment 26 is its section of engine/kernel/SPEC_S5.md as the same commit holds it (engine/kernel/stakes/FROZEN.tsv; check.sh compares them with the commit). The two were committed together and alone.",
+    "No S5w run is made: no referee line, pin or kernel line exists at the freeze.",
+    "The stake's one review was the session's own.",
+    "Whether a stack of walled films is the milestone's cube, and whether the exact generated branch reads campaign 149, are the research lead's."
+  ]
+}

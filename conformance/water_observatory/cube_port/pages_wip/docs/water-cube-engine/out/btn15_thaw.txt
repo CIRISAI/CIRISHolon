@@ -1,0 +1,6 @@
+t   90 s  medium 1.00e+0 atm  most 9.81e+1 atm  T 213.0..213.0 mean 213.0 K  ice 100.0% (925 kg/m3)  steam 0.000%  left 100.00%  lid 0.00%  cells E/U/F 1350/225/1800  top row 9  tick 9.20 ms  guards 0  off 0
+t  105 s  medium 1.00e+0 atm  most 9.91e+1 atm  T 272.4..273.2 mean 272.7 K  ice 88.7% (917 kg/m3)  steam 0.000%  left 100.00%  lid 0.00%  cells E/U/F 1350/225/1800  top row 9  tick 9.91 ms  guards 0  off 0
+t  120 s  medium 1.00e+0 atm  most 9.56e+1 atm  T 272.4..273.2 mean 272.8 K  ice 60.8% (917 kg/m3)  steam 0.000%  left 100.00%  lid 0.00%  cells E/U/F 1575/225/1575  top row 8  tick 12.14 ms  guards 0  off 0
+t  135 s  medium 1.00e+0 atm  most 9.48e+1 atm  T 272.4..273.2 mean 272.8 K  ice 32.7% (917 kg/m3)  steam 0.000%  left 100.00%  lid 0.00%  cells E/U/F 1575/225/1575  top row 8  tick 14.03 ms  guards 0  off 0
+t  150 s  medium 1.00e+0 atm  most 9.82e+1 atm  T 272.6..279.9 mean 273.8 K  ice 6.4% (917 kg/m3)  steam 0.000%  left 100.00%  lid 0.00%  cells E/U/F 1575/225/1575  top row 8  tick 15.17 ms  guards 0  off 0
+thaw, 15 cubed: 15405 ticks, 16 s of wall clock (9.24 of real time); off the sheet 0; isobar reads that failed 0; worst energy gap 7.94e+3 J (1.0e-14 of the most held); lid heat 0.000e+0 J

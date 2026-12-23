@@ -1,0 +1,7 @@
+dam     300 ticks, t 3.71 s: worst relative gap 0.00e+0 ; cells whose state differs 0; off the sheet 0 and 0; books equal to the bit  SAME
+boil    300 ticks, t 3.71 s: worst relative gap 0.00e+0 ; cells whose state differs 0; off the sheet 0 and 0; books equal to the bit  SAME
+ice6    300 ticks, t 1.50 s: worst relative gap 0.00e+0 ; cells whose state differs 0; off the sheet 0 and 0; books equal to the bit  SAME
+pump    300 ticks, t 3.71 s: worst relative gap 0.00e+0 ; cells whose state differs 0; off the sheet 0 and 0; books equal to the bit  SAME
+sc      300 ticks, t 3.71 s: worst relative gap 0.00e+0 ; cells whose state differs 0; off the sheet 0 and 0; books equal to the bit  SAME
+freeze  300 ticks, t 3.71 s: worst relative gap 0.00e+0 ; cells whose state differs 0; off the sheet 0 and 0; books equal to the bit  SAME
+PASS: the cube engine with ny = 1 is the slice engine, bit for bit

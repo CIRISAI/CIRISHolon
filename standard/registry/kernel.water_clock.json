@@ -1,0 +1,501 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.water_clock",
+  "name": "the kernel's coarse clock: heat and ordinary ice on the whole cube",
+  "plain": "S5t gives every composite of the 1,578.6 m cube above the window one 64-bit integer of energy. Heat moves between composites that share a face, each level on its own tick, 9 times the level below; ordinary ice is read from the energy. The fluxes are integers, so the energy closes to the unit at every call. A view 330 µm across at the cube's cold face, with the whole cube around it, steps 9 times faster than the water it shows. The constants are real water's values near melting in round numbers, declared; the model's own are not measured. There is no flow, pressure, steam or dense ice in it.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "one 64-bit integer of energy for each composite of a mesh on the cube of `kernel.water_walk`: a view of 3, 9 or 27 composites a side at a level from 2 to 26, and the 26 siblings of each ancestor of the view up to the cube; with a register for each side of each level, a remainder, a book and a wall count",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5t.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_walk",
+      "relation": "shared_edge",
+      "basis": {
+        "path": "engine/kernel/S5T_RESULTS.md",
+        "quote": "`kernel_s5.wasm`, `kernel_s5m.wasm` and `kernel_s5w.wasm` are the bytes `S5W_RESULTS.md` was read on."
+      }
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5T_RESULTS.md",
+      "quote": "**Heat and ice on the whole cube run faster than the water.** Every composite above the window holds one 64-bit integer of energy"
+    },
+    {
+      "path": "engine/kernel/S5T_RESULTS.md",
+      "quote": "**Energy closes to the unit.** After each of 369 calls of 13 scripts"
+    },
+    {
+      "path": "engine/kernel/S5T_RESULTS.md",
+      "quote": "**Each level's clock is its law's.** With the tick halved and halved again"
+    },
+    {
+      "path": "engine/kernel/S5T_RESULTS.md",
+      "quote": "**The freezing front is Neumann's.** The whole cube as 27 × 27 × 27 composites"
+    },
+    {
+      "path": "engine/kernel/S5T_RESULTS.md",
+      "quote": "**The kernel equals the referee by bits** after 398 calls of 13 scripts, with 115 reads of every word and every leaf and 1,312,257 readings of temperature and ice."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the clock's words and every leaf's energy, temperature and ice after a call"
+    },
+    {
+      "id": "ledger",
+      "reads": "the sum of every composite's, register's, remainder's and wall's energy over 25 levels, in units of level 2"
+    },
+    {
+      "id": "convergence",
+      "reads": "the mesh's distance from the continuous solution of its own equations as the tick is halved"
+    },
+    {
+      "id": "front",
+      "reads": "the ice of a row of composites from a held face, beside Neumann's solution"
+    },
+    {
+      "id": "tick_time",
+      "reads": "the time of one tick of a view 9 a side at level 11 with the cube around it, the median of five processes"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/CLOCK.md",
+            "quote": "the module equals the referee's pins after every call of every script of B11"
+          },
+          "budget": {
+            "quantity": "the clock's return, refusal words, digest, every word and every leaf's energy, temperature and ice after a call, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5t.json, by holon-kernel-ref's examples/pin5t.rs)",
+            "over": "every call of the brief's 13 scripts: 398 calls, 115 reads of every word and every leaf, 1,312,257 readings of temperature and ice"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "ledger/ledger",
+      "readers": [
+        {
+          "id": "ledger",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/CLOCK.md",
+            "quote": "the test's own integers give `Σ_L G_L·(Σ h + Σ reg + rem − book) + G_27·Σ wall` = the starting `h` times `G_27`, difference 0"
+          },
+          "budget": {
+            "quantity": "the energy of every composite, register, remainder and wall of levels 2 to 26, less the books, in units of level 2, less the starting energy; formed by the test in whole numbers",
+            "bound": 0,
+            "unit": "absolute"
+          },
+          "reads": [
+            "ledger"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "convergence/clock_law",
+      "readers": [
+        {
+          "id": "clock_law",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/CLOCK.md",
+            "quote": "has `e(1/24) ≤ (2/3)·e(1/12)` and `e(1/48) ≤ (2/3)·e(1/24)`"
+          },
+          "budget": {
+            "quantity": "the ratio of the mesh's relative distance from the test's own solution of its equations at half the tick to that at the tick, the largest of six ratios at three reads",
+            "bound": 0.6666667,
+            "unit": "absolute"
+          },
+          "reads": [
+            "convergence"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "front/front",
+      "readers": [
+        {
+          "id": "front",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/CLOCK.md",
+            "quote": "at each of the 60 reads the ice of a row along x is within half a composite of `2λ·sqrt(α_s·t)`"
+          },
+          "budget": {
+            "quantity": "the ice of a row of the whole cube's 27 composites, in composites, less Neumann's solution for a half space, the largest size at 60 reads",
+            "bound": 0.5,
+            "unit": "absolute"
+          },
+          "reads": [
+            "front"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "tick_time/real_time",
+      "readers": [
+        {
+          "id": "real_time",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/briefs/CLOCK.md",
+            "quote": "the median wall time a tick of `live(2)` on the module is at most 97.4 µs"
+          },
+          "budget": {
+            "quantity": "one tick of a view 9 composites a side at level 11 with the cube around it, 1,093 composites, on the clock module, in seconds, the median of five processes. Two runs; the budget is the tick's own time in the water, 97.4 µs",
+            "bound": 9.74e-05,
+            "unit": "seconds"
+          },
+          "reads": [
+            "tick_time"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/CLOCK.md",
+            "quote": "the module equals the referee's pins after every call of every script of B11"
+          },
+          "budget": {
+            "quantity": "the clock's return, refusal words, digest, every word and every leaf's energy, temperature and ice after a call, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5t.json, by holon-kernel-ref's examples/pin5t.rs)",
+            "over": "every call of the brief's 13 scripts: 398 calls, 115 reads of every word and every leaf, 1,312,257 readings of temperature and ice"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "ledger",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/CLOCK.md",
+            "quote": "the test's own integers give `Σ_L G_L·(Σ h + Σ reg + rem − book) + G_27·Σ wall` = the starting `h` times `G_27`, difference 0"
+          },
+          "budget": {
+            "quantity": "the energy of every composite, register, remainder and wall of levels 2 to 26, less the books, in units of level 2, less the starting energy; formed by the test in whole numbers",
+            "bound": 0,
+            "unit": "absolute"
+          },
+          "reads": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "clock_law",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/CLOCK.md",
+            "quote": "has `e(1/24) ≤ (2/3)·e(1/12)` and `e(1/48) ≤ (2/3)·e(1/24)`"
+          },
+          "budget": {
+            "quantity": "the ratio of the mesh's relative distance from the test's own solution of its equations at half the tick to that at the tick, the largest of six ratios at three reads",
+            "bound": 0.6666667,
+            "unit": "absolute"
+          },
+          "reads": [
+            "convergence"
+          ]
+        },
+        {
+          "id": "front",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/CLOCK.md",
+            "quote": "at each of the 60 reads the ice of a row along x is within half a composite of `2λ·sqrt(α_s·t)`"
+          },
+          "budget": {
+            "quantity": "the ice of a row of the whole cube's 27 composites, in composites, less Neumann's solution for a half space, the largest size at 60 reads",
+            "bound": 0.5,
+            "unit": "absolute"
+          },
+          "reads": [
+            "front"
+          ]
+        },
+        {
+          "id": "real_time",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/briefs/CLOCK.md",
+            "quote": "the median wall time a tick of `live(2)` on the module is at most 97.4 µs"
+          },
+          "budget": {
+            "quantity": "one tick of a view 9 composites a side at level 11 with the cube around it, 1,093 composites, on the clock module, in seconds, the median of five processes. Two runs; the budget is the tick's own time in the water, 97.4 µs",
+            "bound": 9.74e-05,
+            "unit": "seconds"
+          },
+          "reads": [
+            "tick_time"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5t on the clock module, on the declared row WATER (real water's values near melting in round numbers): views of 3, 9 and 27 composites a side at levels 2 to 26 of a cube of 3^26 × 3^26 stacks in 3^25 layers, Fo at most 1/12, faces held or closed; the brief's 13 scripts; the runs of 2026-12-23 on x86-64 Linux that S5T_RESULTS.md names. The tick times are one machine's.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5T_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "466fcd9acfd158a0771b28c57f90993818377a72e82768d0e3fb055df18317ed"
+          },
+          "quote": "**The kernel equals the referee by bits** after 398 calls of 13 scripts, with 115 reads of every word and every leaf and 1,312,257 readings of temperature and ice."
+        },
+        {
+          "path": "engine/kernel/S5T_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "466fcd9acfd158a0771b28c57f90993818377a72e82768d0e3fb055df18317ed"
+          },
+          "quote": "The fold is unmoved: its own gate on this module, with no clock begun, reads W1 and W3 to W7 green, and with a clock ticking beside the window the fold's 194 frames and 2 placements are `pins5w.json`'s."
+        },
+        {
+          "gate": "the kernel, S5t: the committed kernel_s5t.wasm meets the referee's pins (pins5t.sha256; S5t 7 tests, C8 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "ledger/ledger",
+        "of": "reader",
+        "reader": "ledger"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5T_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "466fcd9acfd158a0771b28c57f90993818377a72e82768d0e3fb055df18317ed"
+          },
+          "quote": "After each of 369 calls of 13 scripts the test's own whole numbers give the starting energy, difference 0, over every composite, register, remainder, book and wall of 25 levels."
+        },
+        {
+          "gate": "the kernel, S5t: the committed kernel_s5t.wasm meets the referee's pins (pins5t.sha256; S5t 7 tests, C8 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "convergence/clock_law",
+        "of": "reader",
+        "reader": "clock_law"
+      },
+      "bound": {
+        "value": 0.4934,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5T_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "466fcd9acfd158a0771b28c57f90993818377a72e82768d0e3fb055df18317ed"
+          },
+          "quote": "falls by 0.4547 and 0.4789 at the first read, 0.4704 and 0.4857 at the second and 0.4864 and 0.4934 at the third, against a bar of 2/3."
+        },
+        {
+          "gate": "the kernel, S5t: the committed kernel_s5t.wasm meets the referee's pins (pins5t.sha256; S5t 7 tests, C8 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "front/front",
+        "of": "reader",
+        "reader": "front"
+      },
+      "bound": {
+        "value": 0.0538,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5T_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "466fcd9acfd158a0771b28c57f90993818377a72e82768d0e3fb055df18317ed"
+          },
+          "quote": "at 60 reads the ice of a row is within 0.0538 composites of `2λ·sqrt(α_s·t)`, `λ` = 0.2363438, against a bar of half a composite, and the 729 rows are one row by bits."
+        },
+        {
+          "gate": "the kernel, S5t: the committed kernel_s5t.wasm meets the referee's pins (pins5t.sha256; S5t 7 tests, C8 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "tick_time/real_time",
+        "of": "reader",
+        "reader": "real_time"
+      },
+      "bound": {
+        "value": 1.0529e-05,
+        "unit": "seconds"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5T_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "466fcd9acfd158a0771b28c57f90993818377a72e82768d0e3fb055df18317ed"
+          },
+          "quote": "steps in 10.529 and 10.369 µs a tick, the medians of five processes in two runs. One tick is 97.4 µs of the water's time: 9.25 and 9.39 times faster than the water."
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants5t.mjs: 16 in the clock's text, one in an older module's bytes, one that moves the fold's bank inside the clock module and one idle loop in the tick; a fault is caught when any test is red",
+      "planted": 19,
+      "caught": 19,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5T_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "466fcd9acfd158a0771b28c57f90993818377a72e82768d0e3fb055df18317ed"
+          },
+          "quote": "Eight tests are green on two whole runs with every test line and read line equal but the times; 19 of 19 planted faults are caught."
+        },
+        {
+          "path": "engine/kernel/S5T_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "466fcd9acfd158a0771b28c57f90993818377a72e82768d0e3fb055df18317ed"
+          },
+          "quote": "All 19 are caught, 18 of them by a test other than C1."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "composites_stepped": {
+      "value": 1093,
+      "unit": "composites",
+      "source": {
+        "path": "engine/kernel/briefs/CLOCK.md",
+        "quote": "1,093 composites for a view of 9 a side at level 11"
+      }
+    },
+    "calls_equal_to_the_referee": {
+      "value": 398,
+      "unit": "calls",
+      "source": {
+        "path": "engine/kernel/S5T_RESULTS.md",
+        "quote": "**The kernel equals the referee by bits** after 398 calls of 13 scripts, with 115 reads of every word and every leaf and 1,312,257 readings of temperature and ice."
+      }
+    },
+    "tick_larger_median": {
+      "value": 10.529,
+      "unit": "µs a tick",
+      "source": {
+        "path": "engine/kernel/S5T_RESULTS.md",
+        "quote": "steps in 10.529 and 10.369 µs a tick, the medians of five processes in two runs. One tick is 97.4 µs of the water's time: 9.25 and 9.39 times faster than the water."
+      }
+    },
+    "tick_of_the_water": {
+      "value": 97.4,
+      "unit": "µs",
+      "source": {
+        "path": "engine/kernel/S5T_RESULTS.md",
+        "quote": "steps in 10.529 and 10.369 µs a tick, the medians of five processes in two runs. One tick is 97.4 µs of the water's time: 9.25 and 9.39 times faster than the water."
+      }
+    },
+    "front_from_neumann": {
+      "value": 0.0538,
+      "unit": "composites",
+      "source": {
+        "path": "engine/kernel/S5T_RESULTS.md",
+        "quote": "at 60 reads the ice of a row is within 0.0538 composites of `2λ·sqrt(α_s·t)`, `λ` = 0.2363438, against a bar of half a composite, and the 729 rows are one row by bits."
+      }
+    }
+  },
+  "not_claimed": [
+    "That the row WATER is the model's. It is real water's values near melting in round numbers, declared, and read against the published formulations through an implementation; the model's own heat constants are a later brief's first measurements.",
+    "Flow, momentum, sound, pressure, vapour, or any ice but ordinary ice. The change of volume on freezing is left out.",
+    "That the window's molecules are set from their composite's temperature and phase.",
+    "Whether a stack of walled films is the milestone's cube, and whether this build reads campaign 152, whose walk-side clause it does not touch, are the research lead's.",
+    "A settle has no test of its own arithmetic: its planted fault is caught by the referee's bits alone.",
+    "The CI gate cited reads seven of the eight tests on the committed modules. C8, the cost, is a quiet-machine run that no CI gate times: its certificate cites the record alone.",
+    "The tick times are one rented machine's on one day."
+  ],
+  "owed": [
+    "What the mesh costs a front near a side of the view where a wider composite stands is measured and is no test (S5T_RESULTS.md, \"What the mesh costs a front\").",
+    "The capabilities after the clock, each built from its brief (engine/kernel/briefs/): the phases, the flow, the totals and the draw, the allocator's price, the model's own constants."
+  ]
+}

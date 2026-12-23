@@ -1717,12 +1717,19 @@ same window placed anywhere on a folded cube of `3^26 x 3^26` stacks in `3^25` l
 `8.759e37` molecules, with a bank of the stacks that differ from one generated record and the counts of 26 levels
 in two 64-bit words. The far corner's bits are the origin's, an excursion and its return leave no bit, the counts
 close to the last molecule, and a framed step reads 0.78 and 0.97 ms against the reference's 6.96 and 6.67 ms.
+Above S5w stands S5t, the coarse clock, built from its brief with no stake and its eight tests green on two runs,
+19 of 19 planted faults caught (`engine/kernel/S5T_RESULTS.md`; `engine/kernel/briefs/CLOCK.md`): every composite
+of the cube above the window holds one 64-bit integer of energy and steps on its own level's tick, ordinary ice is
+read from the energy, and the ledger closes to the unit at every call. A view 330 µm across at level 11 with the
+cube around it steps in 10.5 µs a tick against the tick's own 97.4 µs of the water's time.
 On the research lead's word of 2026-12-23 the water cube is in build mode from here: no stake is written, and a
-capability is built from its brief in `engine/kernel/briefs/` (`BUILD_MODE.md`; `CLAUDE.md`, "How a build runs"). The register carries these as
+capability is built from its brief in `engine/kernel/briefs/` (`BUILD_MODE.md`; `CLAUDE.md`, "How a build runs"). On the same word the page
+`docs/water-cube/` runs a JavaScript prototype of the phases and the flow ahead of both builds, with heat passing through the cube's six
+faces alone, and claims no certified result (`BUILD_MODE.md` §10; the brief of the phases is `engine/kernel/briefs/PHASES.md`). The register carries these as
 statements `holonc` checks (`standard/registry/`): S5a as `kernel.water`, S5r as `kernel.water_rule` and S5m as
 `kernel.water_ground`, each naming its module and each certificate citing its record by digest and, where a CI
 gate reads it, the gate by its line; S5r's stake as `kernel.stake_s5r`, scored at (f); and S5m's as
-`kernel.stake_s5m`, scored at (h); and S5w as `kernel.water_walk` with its stake `kernel.stake_s5w`, scored at (h). A kernel stake's frozen bytes are
+`kernel.stake_s5m`, scored at (h); and S5w as `kernel.water_walk` with its stake `kernel.stake_s5w`, scored at (h); and S5t as `kernel.water_clock`, a build that names no stake. A kernel stake's frozen bytes are
 in `engine/kernel/stakes/`, each file its freeze commit's text. Five needs sit inside those campaigns
 and are named where they land: momentum on the composite's faces (149), a law between two coarse elements and a
 certificate across a re-root (150), the locality test and the allocator's price (151). Not part of the
@@ -1830,9 +1837,19 @@ long-wave viscosity is campaign 27's; the finest clock is the molecular step.
   rates with the ledger closed is staked. On the research lead's words of 2026-12-23 this is built after S5w, with
   heat and phase on the coarse clock, and in build mode: no stake, a brief (`engine/kernel/briefs/CLOCK.md`: one
   integer of energy a composite, each level on its own tick, ratio 9, the ice fraction read from the energy; the
-  bar is real time on a view 330 µm across at level 11). The goal named is ice dynamics that can be viewed live. Today every
-  level above the window is at rest (rule 3), so nothing wider than the window's fine region moves, and one step of
-  2.5 fs costs 1.15 to 1.32 ms: the molecular level runs `4.6e11` times slower than the water it shows.
+  bar is real time on a view 330 µm across at level 11). The goal named is ice dynamics that can be viewed live. The
+  clock is built and read (`engine/kernel/S5T_RESULTS.md`, S5t): eight tests green on two runs, 19 of 19 planted
+  faults caught, the kernel equal to the referee by bits after 398 calls, and the ledger closed to the unit at every
+  call. That view with the cube around it steps in 10.53 and 10.37 µs a tick against the tick's own 97.4 µs, 9.25
+  and 9.39 times faster than the water it shows; a freezing front follows Neumann's solution within 0.054 of a
+  composite; and the whole cube freezes from one face in 127,188 ticks, 294,442 years of the water's time. The
+  clock carries heat and ordinary ice alone, on a declared row of real water's values. The walk-side clause above is
+  not touched, and whether the clock reads this campaign is the research lead's. The window's molecules keep their
+  own step of 2.5 fs at 0.78 to 0.97 ms, `3.1e11` to `3.9e11` times slower than the water they show, and nothing
+  sets them from their composite: that hand-down is a later brief's. On the research lead's word of 2026-12-23 the
+  cube is ready for its page when it shows waves that crest, steam that forms, the triple point's dynamics and the
+  dense ices. None of the four is in the kernel: each needs mass, momentum and pressure on the mesh
+  (`BUILD_MODE.md`, the queue).
 
 ### The stabilizer-rank board and the QVM
 
@@ -1981,7 +1998,7 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
 | frame orientation | `omega/frame-orient1-run` | the instrument, in the bank ref |
 | the nucleus | `nucleus/path` | HADRON3D-G's draft 3 on main; further drafts and reviews in the bank ref |
 | kernel tiers | `kernel/draw-abi`, `kernel/d1`, `scaffold/s5`, `scaffold/q0` | work in progress, in the bank refs |
-| the water cube, S5a, S5b, S5r and S5m | `worktree-water-cube-relational-kernel` | S5a certified at branch (g) and shipped, `S5_RESULTS.md`; S5b read, its gates green and its branch not ruled, `S5B_RESULTS.md`; S5r read at branch (f), its gates green and its shipping not ruled, `S5R_RESULTS.md`; S5m read at branch (h), its gates green and its shipping not ruled, `S5M_RESULTS.md`; S5w read at branch (h), its nine gates green on two runs, `S5W_RESULTS.md`; on their own modules `kernel_s5.wasm`, `kernel_s5m.wasm` and `kernel_s5w.wasm`, SPEC_S5 Amendments 1 to 29; build mode from 2026-12-23, briefs in `engine/kernel/briefs/`; the milestone and campaigns 149 to 152 above (added 2026-12-22) |
+| the water cube, S5a, S5b, S5r and S5m | `worktree-water-cube-relational-kernel` | S5a certified at branch (g) and shipped, `S5_RESULTS.md`; S5b read, its gates green and its branch not ruled, `S5B_RESULTS.md`; S5r read at branch (f), its gates green and its shipping not ruled, `S5R_RESULTS.md`; S5m read at branch (h), its gates green and its shipping not ruled, `S5M_RESULTS.md`; S5w read at branch (h), its nine gates green on two runs, `S5W_RESULTS.md`; S5t, the coarse clock, built from its brief with no stake, its eight tests green on two runs, `S5T_RESULTS.md`; on their own modules `kernel_s5.wasm`, `kernel_s5m.wasm`, `kernel_s5w.wasm` and `kernel_s5t.wasm`, SPEC_S5 Amendments 1 to 29; build mode from 2026-12-23, briefs in `engine/kernel/briefs/`; the page `docs/water-cube/` on a JavaScript prototype of the phases and the flow, no certified result claimed; the milestone and campaigns 149 to 152 above (added 2026-12-22) |
 | unification | `unify/mesons-mps`, `explore/3c` | work in progress, in the bank refs (CELL1B, MASSES1B, WEAK-1 and WEAK-1B stakes and the weak module are on main) |
 
 ### Held

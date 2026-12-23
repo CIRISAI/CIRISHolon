@@ -1,0 +1,7 @@
+ok    clean copy: the check passes
+ok    an element the script asks for is taken out of the page: the check fails on its line (1 line(s) failed: every element the page's script asks for is in the page (44 )
+ok    one byte of the page's sheet is changed: the check fails on its line (1 line(s) failed: sheet5.bin is engine/kernel/sheet5.bin (2118808 bytes, sha25)
+ok    the engine's source is changed and the page's engine is not rebuilt: the check fails on its line (1 line(s) failed: walk-engine.js is what its sources build (98572 characters))
+ok    with no face held the engine cools every cell wherever it is (the old bath): the check fails on its line (1 line(s) failed: no face held, set to 213 K, 40 s: no ice (100.00%), no heat )
+ok    the held top face acts at the floor: the check fails on its line (3 line(s) failed: the heat left through the top face (0.000e+0 J into the wate | no heat moved through the floor or a wall | the water at the top face is colder (288.2 K) than the water)
+every planted fault is caught on its own line

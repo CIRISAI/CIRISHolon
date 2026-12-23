@@ -1,0 +1,7 @@
+t   90 s  medium 1.00e+0 atm  most 9.81e+1 atm  T 213.0..213.0 mean 213.0 K  ice 100.0% (925 kg/m3)  steam 0.000%  left 100.00%  lid 0.00%  cells E/U/F 1350/225/1800  top row 9  tick 9.20 ms  guards 0  off 0
+t  105 s  medium 1.00e+0 atm  most 9.91e+1 atm  T 272.4..273.2 mean 272.8 K  ice 88.8% (917 kg/m3)  steam 0.000%  left 100.00%  lid 0.00%  cells E/U/F 1350/225/1800  top row 9  tick 9.92 ms  guards 0  off 0
+t  120 s  medium 1.00e+0 atm  most 9.58e+1 atm  T 272.4..273.2 mean 272.8 K  ice 60.8% (917 kg/m3)  steam 0.000%  left 100.00%  lid 0.00%  cells E/U/F 1575/225/1575  top row 8  tick 12.16 ms  guards 0  off 0
+t  135 s  medium 1.00e+0 atm  most 9.47e+1 atm  T 272.4..273.2 mean 272.8 K  ice 32.8% (917 kg/m3)  steam 0.000%  left 100.00%  lid 0.00%  cells E/U/F 1575/225/1575  top row 8  tick 14.06 ms  guards 0  off 0
+t  150 s  medium 1.00e+0 atm  most 9.82e+1 atm  T 272.6..279.9 mean 273.8 K  ice 6.4% (917 kg/m3)  steam 0.000%  left 100.00%  lid 0.00%  cells E/U/F 1575/225/1575  top row 8  tick 15.17 ms  guards 0  off 0
+thaw, 15 cubed: 15392 ticks, 25 s of wall clock (6.06 of real time); off the sheet 0; isobar reads that failed 0; worst energy gap 8.83e+3 J (1.2e-14 of the most held); lid heat 0.000e+0 J
+reads: 30835361; by the hint 30596442 (99.23%), by a neighbour 221313 (0.72%), searched 17606 (0.057%), of them at the second width 0, off the sheet 107; elements tried a read 1.05

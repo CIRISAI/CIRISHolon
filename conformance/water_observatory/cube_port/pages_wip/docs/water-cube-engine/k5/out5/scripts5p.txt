@@ -1,0 +1,89 @@
+heat: 8194 calls; reads off the sheet 0; largest fall of T 1.71e-13 K; one-phase c2 least 222960.4, not above 0 at 0; counts 3927,165,5,0,0
+   ice Ih             reads 0..136: T 205.197536 .. 272.966707 K (spread 6.78e+1)
+   ice Ih + liquid    reads 137..498: T 273.152382 .. 273.152382 K (spread 1.14e-13)
+   liquid             reads 499..953: T 273.272783 .. 373.042505 K (spread 9.98e+1)
+   steam + liquid     reads 954..3403: T 373.124831 .. 373.124831 K (spread 1.71e-13)
+   steam              reads 3404..4096: T 373.393042 .. 689.958321 K (spread 3.17e+2)
+press: 151 calls: liquid from k 0 (0.1 MPa); ice VI from k 25 (1000.1 MPa); ice VII from k 54 (2160.1 MPa); the density rises at every step: true; counts 8516,3496,12871,0,11273
+scenes: 32 calls
+   (300, 1): liquid 300.0000 K 996.557 kg/m3 c 1501.0
+   (213, 1): ice Ih 213.0000 K 924.676 kg/m3 c 3214.2
+   (466, 1): steam 466.0000 K 0.473780 kg/m3 c 529.6
+   (273.16, 0.006): steam 273.1600 K 0.00482516 kg/m3 c 409.4
+   (305, 12000): ice VI 305.0000 K 1366.56 kg/m3 c 3774.1
+   (440, 50000): ice VII 440.0000 K 1595.14 kg/m3 c 4855.6
+   (665, 260): steam 665.0000 K 272.772 kg/m3 c 390.1
+   (205, 0.001): ice Ih 205.0000 K 925.574 kg/m3 c 3228.1
+   (690, 0.001): steam 690.0000 K 0.000318185 kg/m3 c 640.1
+   (205, 60000): ice VII 205.0000 K 1706.52 kg/m3 c 4861.9
+   (690, 60000): liquid 690.0000 K 1489.13 kg/m3 c 4785.0
+   (150, 1): off
+   (900, 1): off
+   (300, 100000): off
+   (300, 1e-9): off
+   lens(1 atm, 0): steam + liquid 373.124831 K, heat 2256.470 kJ/kg
+   lens(1 atm, 1): ice Ih + liquid 273.152382 K, heat 333.426 kJ/kg
+lines: 128 calls; steam's line found at 49 of 64 pressures, the melting line at 44; last p 4.2488e+9
+   5.000e-1 Pa: steam + ice Ih 207.642; none
+   1.311e+1 Pa: steam + ice Ih 233.379; none
+   3.435e+2 Pa: steam + ice Ih 266.397; none
+   9.003e+3 Pa: steam + liquid 316.972; ice Ih + liquid 273.159
+   2.360e+5 Pa: steam + liquid 398.726; ice Ih + liquid 273.142
+   6.185e+6 Pa: steam + liquid 550.735; ice Ih + liquid 272.692
+   1.621e+8 Pa: none; ice Ih + liquid 257.161
+   4.249e+9 Pa: none; liquid + ice VII 500.403
+each: 621840 calls, 152 marks; hinted reads not answered by the hint 0; searched reads at a middle not answered by their element 0; reads by (p, h) off the sheet 0, answered by another element 0; one-phase c2 not above 0 at 0; counts 559644,0,31098,0,0
+   the place given back within 1.32e-11 in elements of shape 0; the state read again by its own pressure and enthalpy: temperature within 1.82e-12 of the element's range of temperature, volume within 8.98e-11 of its range of volume
+search: 39993 calls; by (v, u) on the sheet 19954, off 46; by (p, h) on 19943, off 50; counts 0,0,39969,0,96
+corners: 31227 calls; off the sheet 0; counts 0,0,31227,0,0
+edge: 64 elements, 128 calls; pushed out by 1e-11: answered at the second width 55, at the first 1, off 8; pushed out by 1e-7: off the sheet 54; counts 0,0,112,64,62
+chain: 400000 calls; steps that moved to a neighbour 197379; reads by (p, h) off the sheet 0; counts 5242,394758,0,0,0
+triple: 72 calls
+   element 31090: its own, 273.1600 K 611.654765 Pa, shares off by 4.4e-16, c2 0; by (p, h): 3281 steam + ice Ih
+   element 31091: its own, 273.6057 K 634059802 Pa, shares off by 1.1e-16, c2 0; by (p, h): 3417 liquid + ice V
+   element 31092: its own, 354.4726 K 2.20561159e+9 Pa, shares off by 8.9e-16, c2 0; by (p, h): 6983 liquid + ice VI
+   element 31093: its own, 201.9335 K 670840881 Pa, shares off by 3.3e-15, c2 0; by (p, h): 51 ice II + ice VI
+   element 31094: its own, 238.2377 K 209888480 Pa, shares off by 2.2e-16, c2 0; by (p, h): 1205 ice Ih + ice II
+   element 31095: its own, 249.4196 K 355504161 Pa, shares off by 1.7e-15, c2 0; by (p, h): 1575 ice III + ice II
+   element 31096: its own, 251.3008 K 207561990 Pa, shares off by 1.7e-16, c2 0; by (p, h): 1851 ice Ih + liquid
+   element 31097: its own, 256.4373 K 349895669 Pa, shares off by 1.1e-15, c2 0; by (p, h): 2144 liquid + ice III
+refuse:
+   p_vu before boot: -2 (why 1, refusals 1)
+   p_ph before boot: -2 (why 1, refusals 2)
+   p_tp before boot: -2 (why 1, refusals 3)
+   p_lens before boot: -2 (why 1, refusals 4)
+   p_c2 before boot: 0 (why 1, refusals 5)
+   p_digest before boot: 0 (why 1, refusals 6)
+   boot(15): -2 (why 3, refusals 7)
+   boot(len - 1): -2 (why 3, refusals 8)
+   name: -2 (why 3, refusals 9)
+   nn 65537: -2 (why 3, refusals 10)
+   node 7 v NaN: -2 (why 4, refusals 11)
+   node 7 v -1: -2 (why 4, refusals 12)
+   node 7 p 0: -2 (why 4, refusals 13)
+   element 0 kind 3: -2 (why 5, refusals 14)
+   element 0 n1 = nn: -2 (why 5, refusals 15)
+   element 0 A = 8: -2 (why 5, refusals 16)
+   element 0 neighbour = ne: -2 (why 5, refusals 17)
+   element 0 n1 = n0: -2 (why 6, refusals 18)
+   a sheet with no volume above V0: -2 (why 7, refusals 19)
+   300 elements over the whole grid: -2 (why 8, refusals 20)
+      words after it: nn 0 ne 0 vmin 0 hd 0
+   the sheet: 31098 (why 8, refusals 20)
+   the sheet again: -2 (why 9, refusals 21)
+   p_vu(NaN, 0): -2 (why 2, refusals 22)
+   p_vu(1e-3, +Inf): -2 (why 2, refusals 23)
+   p_ph(NaN, 0): -2 (why 2, refusals 24)
+   p_tp(NaN, 1 atm): -2 (why 2, refusals 25)
+   p_tp(300, -Inf): -2 (why 2, refusals 26)
+   p_lens(NaN, 0): -2 (why 2, refusals 27)
+   p_lens(1 atm, 2): -2 (why 2, refusals 28)
+   p_vu(1e-3, 0, -1) liquid 273.1582 K 4.0904e+5 Pa: 3176 (why 2, refusals 28)
+   the same with hint 99999: 3176 (why 2, refusals 28)
+   the same with hint -7: 3176 (why 2, refusals 28)
+   p_vu(1e9, 0, -1): -1 (why 2, refusals 28)
+   p_c2 after a miss: 0 (why 2, refusals 28)
+   p_ph(1e11, 0, -1): -1 (why 2, refusals 28)
+   p_refusals 28; counts 0,0,3,0,2
+audit: 1066077 answered reads of the scripts. By volume and energy: the shares give the volume back within 8.26e-10 of the element's box and the energy within 8.29e-10. By pressure and enthalpy: the enthalpy within 1.88e-13 of the element's HHI - HLO, the pressure within 2.04e-12 of its range of pressure. Shares outside 0..1: 0; their sum off 1 by 1.11e-16 at most (0.00e+0 in a triangle whose first share is 0); T outside its nodes' range by 2.21e-16 of itself at most
+{"heat":{"calls":8194,"marks":["0x5f8055dad77cc264"],"counts":[3927,165,5,0,0],"refusals":0},"press":{"calls":151,"marks":["0xf77c16ace4303e7b"],"counts":[8516,3496,12871,0,11273]},"scenes":{"calls":32,"marks":["0x3ed451e7b1c54f46"],"counts":[756,115,1551,90,1175]},"lines":{"calls":128,"marks":["0xe4e939ab7f78e0da"],"counts":[0,0,0,0,35]},"each":{"calls":621840,"marks":152,"last":"0xa976119b6152e712","counts":[559644,0,31098,0,0]},"search":{"calls":39993,"marks":10,"last":"0x7d42bb88f42fc47b","counts":[0,0,39969,0,96]},"corners":{"calls":31227,"marks":8,"last":"0x2a72387a83983ffd","counts":[0,0,31227,0,0]},"edge":{"calls":128,"marks":["0xb09a5883affbda18"],"counts":[0,0,112,64,62]},"chain":{"calls":400000,"marks":98,"last":"0x01105cf8be7c1bde","counts":[5242,394758,0,0,0]},"triple":{"calls":72,"marks":["0x3d342b111c056a82"],"counts":[0,0,48,0,0]}}

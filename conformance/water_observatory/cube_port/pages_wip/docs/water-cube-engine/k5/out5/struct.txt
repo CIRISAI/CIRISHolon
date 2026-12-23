@@ -1,0 +1,10 @@
+sheet5.json: 31227 nodes, 31098 elements (30656 one-phase, 434 two-phase, 8 triple), 2118808 bytes
+elements turned the other way 5, of no area 0, with a corner repeated 607; smallest area as a share of its box 5.27e-4
+edges: 61445 shared by two elements, 887 on the outline, 0 shared by more than two; lenses whose ends differ in T or p 0; triples whose corners differ 0
+nodes that repeat another's (v, u): 136; of them differing in T 0, in p 0 (worst share 0.00e+0)
+sound speed squared at 279810 places: below zero 0, zero 0, not a number 0
+  one-phase sound speeds, m/s: vapour 170..685; liquid 162..5037; ice Ih 3093..3371; ice V 3310..3525; ice VI 3537..4163; ice VII 4237..5054; ice II 3490..3755; ice III 2909..2998
+398024 reads by (v, u): the shares give the asked volume back within 4.06e-13 of the element's width and the energy within 1.10e-12 of its height; shares sum to 1 within 0.00e+0; T, p or a share outside its element's range 0; off 0
+398024 of them read again by (p, h): enthalpy back within 1.72e-15, pressure within 1.58e-12, temperature within 4.55e-13 K
+the pressure's step across the dense side of a vapour lens, at the side's middle: worst 2.31e-2 of the pressure (element 108, 202.97 K)
+this model, a read: by (v, u) with the right hint 229 ns, searched 8853 ns; by (p, h) searched 8321 ns; the state at a temperature and a pressure 71 us

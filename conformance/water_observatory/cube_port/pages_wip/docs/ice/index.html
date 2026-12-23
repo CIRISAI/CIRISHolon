@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ice growing in a cube of water 1.6 km wide · CIRISHolon</title>
+<meta name="description" content="A cube of water 1,578.6 metres wide freezes from one cold face. Your browser computes it as you watch, with 80 kB of hand-written WebAssembly.">
+<style>
+  :root { --bg:#0b1220; --panel:#111a2c; --line:#22304a; --ink:#e6edf3; --dim:#93a6c1; --amber:#ffb454; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1060px; margin: 0 auto; padding: 22px 18px 34px; }
+  h1 { font-size: 24px; line-height:1.25; margin: 0 0 6px; }
+  h2 { font-size: 16px; margin: 26px 0 6px; }
+  p { margin: 0 0 10px; }
+  .lead { color: var(--dim); max-width: 760px; margin-bottom: 16px; }
+  .stage { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px; }
+  .panels { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  @media (max-width: 720px) { .panels { grid-template-columns: 1fr; } }
+  canvas { width:100%; height:auto; display:block; border-radius:6px; background:#07101f; }
+  .cap { display:flex; justify-content:space-between; color:var(--dim); font-size:12.5px; margin-top:8px; gap:10px; }
+  .key { display:flex; flex-wrap:wrap; gap:6px 16px; color:var(--dim); font-size:12.5px; margin-top:8px; }
+  .key i { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:6px; }
+  .key b { display:inline-block; width:18px; border-top:3px dashed var(--amber); vertical-align:3px; margin-right:6px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  dl { display:grid; grid-template-columns: auto 1fr; gap: 5px 14px; margin:0; }
+  dt { color:var(--dim); white-space:nowrap; }
+  dd { margin:0; font-variant-numeric: tabular-nums; text-align:right; }
+  .big { font-size: 28px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .lab { color:var(--dim); font-size:12px; text-transform:uppercase; letter-spacing:.07em; }
+  .row { display:flex; align-items:center; gap:10px; margin: 9px 0; }
+  .row label { color:var(--dim); width: 46px; flex:none; font-size:13.5px; }
+  .row output { width: 70px; text-align:right; font-variant-numeric: tabular-nums; font-size:13.5px; }
+  input[type=range] { flex:1; min-width:0; accent-color: #7cc7ee; }
+  button, select { background:#18243b; color:var(--ink); border:1px solid var(--line); border-radius:7px; padding:6px 11px; font:inherit; cursor:pointer; }
+  select { flex:1; min-width:0; }
+  button:hover, select:hover { border-color:#3a557f; }
+  button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline:2px solid #7cc7ee; outline-offset:2px; }
+  .btns { display:flex; gap:8px 12px; flex-wrap:wrap; align-items:center; margin-top: 10px; }
+  .check { display:flex; align-items:center; gap:6px; color:var(--dim); font-size:13.5px; }
+  .amber { color: var(--amber); }
+  .scale { height: 8px; position:relative; background:linear-gradient(90deg,#16325a,#cfeaf8); border-radius:4px; margin: 10px 0 4px; }
+  .scale i { position:absolute; top:-4px; width:3px; margin-left:-1px; height:16px; background:var(--amber); border-radius:1px; }
+  .ends { display:flex; justify-content:space-between; color:var(--dim); font-size:12px; }
+  .text { max-width: 760px; color:#c9d5e6; }
+  .text a, footer a { color:#8fd0f4; }
+  .done { margin-top:12px; color:var(--amber); min-height:1.5em; font-size:16px; }
+  .err { color:#ff9a9a; padding:14px 0; }
+  footer { max-width:760px; margin-top:26px; padding-top:14px; border-top:1px solid var(--line); color:var(--dim); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ice growing in a cube of water 1.6 km wide</h1>
+  <p class="lead">The cube of water is <span id="cube"></span> wide. It starts 4 degrees above its melting point. Its left face is held 20 degrees below it. Ice grows in from that face. Your browser works it out as you watch.</p>
+  <div class="stage">
+    <canvas id="cv" width="1080" height="400" role="img" aria-label="The front layer of the view. Ice grows in from the cold face on the left."></canvas>
+    <div class="cap"><span id="capl"></span><span id="capr"></span></div>
+    <div class="key"><span><i style="background:#f6fbff"></i>cold ice</span><span><i style="background:#96cdec"></i>ice at its melting point</span><span><i style="background:#1c4e96"></i>water at its melting point</span><span><i style="background:#0d2c68"></i>warm water</span><span><b></b>where the formula puts the ice edge</span></div>
+  </div>
+  <div class="panels">
+      <div class="panel">
+        <div class="lab">the water's own time</div>
+        <div class="big" id="phys">0</div>
+        <dl style="margin-top:10px">
+          <dt>speed</dt><dd id="speed"></dd>
+          <dt>one tick is</dt><dd id="tick"></dd>
+          <dt>your computer takes</dt><dd id="cost"></dd>
+        </dl>
+      </div>
+      <div class="panel">
+        <div class="lab">the ice edge, bottom row</div>
+        <dl style="margin-top:8px">
+          <dt>ice from the face</dt><dd id="front"></dd>
+          <dt class="amber">the formula</dt><dd id="neu" class="amber"></dd>
+          <dt>apart</dt><dd id="apart"></dd>
+        </dl>
+      </div>
+      <div class="panel">
+        <div class="lab">the view in the cube</div>
+        <div class="scale"><i id="mark"></i></div>
+        <div class="ends"><span id="end0"></span><span id="end1"></span></div>
+        <dl style="margin-top:8px">
+          <dt>size</dt><dd id="lev"></dd>
+          <dt>one block</dt><dd id="edge"></dd>
+          <dt>the view</dt><dd id="view"></dd>
+          <dt>computed</dt><dd id="leaves"></dd>
+        </dl>
+      </div>
+      <div class="panel">
+        <div class="row"><label for="spd">speed</label>
+          <select id="spd">
+            <option value="Infinity">all this computer gives</option>
+            <option value="1">real time</option>
+            <option value="10">10 × real time</option>
+            <option value="100">100 × real time</option>
+            <option value="1000">1,000 × real time</option>
+            <option value="86400">a day each second</option>
+            <option value="31557600">a year each second</option>
+          </select></div>
+        <div class="row"><label for="lvl">view</label><input id="lvl" type="range" min="11" max="24" step="1" value="11"><output id="lvlo" for="lvl"></output></div>
+        <div class="btns">
+          <button id="pause" type="button">Pause</button><button id="reset" type="button">Start again</button>
+          <label class="check"><input id="auto" type="checkbox" checked> widen the view as the ice grows</label>
+          <label class="check"><input id="all" type="checkbox"> show all 27 rows</label>
+        </div>
+      </div>
+  </div>
+  <div class="done" id="done" role="status"></div>
+  <div id="err" class="err" hidden></div>
+
+  <div class="text">
+    <h2>What you are looking at</h2>
+    <p>You look through the front of the cube at its bottom left corner. Each square is one block of water. The view is 27 blocks wide, 27 high and 27 deep. You see its front layer, the bottom 9 rows. The cold face of the cube is on the left and the cube's floor is along the bottom.</p>
+    <p>When the ice has crossed part of the view, the view widens. Each block is then 3 times wider, and one tick of the clock is 9 times longer. The same ice is handed to the bigger blocks, and no heat is lost or made on the way.</p>
+    <p>Outside the view the water is kept in bigger and bigger blocks, 26 at each size, up to the whole cube. So the whole cube is always there, and only a few thousand blocks are worked out at a time.</p>
+    <h2>How to check it</h2>
+    <p>The orange line is where a formula puts the ice edge. Franz Neumann found it in the 1860s. It is for water that goes on for ever, cooled from one flat face. The bottom row of the view follows it.</p>
+    <p>Tick the box to see all 27 rows. The top rows lag. Up there the blocks outside the view are 27 times wider, and one block holds one temperature. Right after the view widens you can see those big blocks as patches 9 squares wide in one shade.</p>
+    <p>At the far side of the cube the ice runs ahead of the line, because the cube ends and the formula's water does not.</p>
+    <h2>What is real and what is declared</h2>
+    <p>Only heat moving through still water and still ice is worked out. Real water this warm would also stir, and that is left out.</p>
+    <p>The numbers for water are round numbers for real water near its melting point: how fast heat spreads in ice and in liquid, and how much heat water gives up as it freezes. They are declared. They are not worked out from the molecules that this project also runs.</p>
+    <p>The program is <span id="bytes"></span> bytes of WebAssembly written by hand. It asks the network for nothing. A second program, written in Rust, gives the same bits after every call.</p>
+  </div>
+  <footer>
+    CIRISHolon. The record: <a href="https://github.com/CIRISAI/CIRISHolon/blob/main/engine/kernel/S5T_RESULTS.md">the clock's results</a>, <a href="https://github.com/CIRISAI/CIRISHolon/blob/main/engine/kernel/briefs/CLOCK.md">how it is built</a>. <a href="../">All the demos</a>.
+  </footer>
+</main>
+<script type="module">
+import { Scene, N, ROWS, F_MIN, F_MAX, CUBE_M, edge, frame, paint, pictureHeight, readout, fmtLength } from './ice.mjs';
+const $ = (id) => document.getElementById(id);
+const fail = (m) => { $('err').hidden = false; $('err').textContent = m; };
+let bytes;
+try {
+  const r = await fetch('kernel_s5t.wasm');
+  if (!r.ok) throw new Error('the program did not load (' + r.status + ')');
+  bytes = await r.arrayBuffer();
+} catch (e) { fail('This page could not load its program: ' + e.message); throw e; }
+const module = await WebAssembly.compile(bytes);
+const fresh = async () => new Scene((await WebAssembly.instantiate(module, {})).exports);
+$('cube').textContent = fmtLength(CUBE_M);
+$('bytes').textContent = bytes.byteLength.toLocaleString('en-US');
+$('end0').textContent = fmtLength(N * edge(F_MIN));
+$('end1').textContent = fmtLength(N * edge(F_MAX));
+
+let scene = await fresh();
+scene.begin(F_MIN);
+const meter = { usTick: 0, speed: 0, carry: 0 };
+let paused = false, ended = false, last = performance.now();
+
+const cv = $('cv'), g = cv.getContext('2d');
+function show(s) {
+  const rows = $('all').checked ? N : ROWS, H = pictureHeight(rows, cv.width);
+  if (cv.height !== H) cv.height = H;
+  paint(g, scene, s, rows, cv.width);
+  const t = readout(scene, s, meter, ended);
+  for (const id in t) $(id).textContent = t[id];
+  $('mark').style.left = (100 * (scene.f - F_MIN) / (F_MAX - F_MIN)) + '%';
+  if (Number($('lvl').value) !== scene.f) $('lvl').value = String(scene.f);
+}
+function tick(now) {
+  const dtWall = Math.min(0.25, Math.max(0.001, (now - last) / 1000));
+  last = now;
+  let s;
+  if (paused) s = scene.slice();
+  else {
+    const r = frame(scene, meter, { speed: Number($('spd').value), auto: $('auto').checked, dtWall, now: () => performance.now() });
+    s = r.s;
+    if (r.ended) { ended = true; paused = true; $('pause').textContent = 'Run'; }
+  }
+  show(s);
+  requestAnimationFrame(tick);
+}
+async function restart() {
+  scene = await fresh();
+  scene.begin(F_MIN);
+  meter.speed = 0; meter.carry = 0; paused = false; ended = false;
+  $('pause').textContent = 'Pause';
+}
+$('pause').onclick = () => { paused = !paused; $('pause').textContent = paused ? 'Run' : 'Pause'; };
+$('reset').onclick = restart;
+$('lvl').oninput = () => { if (scene.place(Number($('lvl').value))) { meter.speed = 0; meter.carry = 0; ended = false; } };
+window.__ice = { get scene() { return scene; }, meter };
+requestAnimationFrame(tick);
+</script>
+<noscript><p style="padding:18px">This page computes in your browser and needs JavaScript and WebAssembly.</p></noscript>
+</body>
+</html>

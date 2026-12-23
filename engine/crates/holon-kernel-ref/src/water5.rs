@@ -29,6 +29,8 @@
 
 use crate::nucleus3::fnv_bytes;
 use holon_chem::scalar::{Dd, Scalar};
+// S5t (kernel/briefs/CLOCK.md): the coarse clock above the window. It reads none of the fields below.
+pub mod clock;
 // S5w (Amendment 26): the window on the folded cube. A child module, so that it reads and writes the fields
 // below as `$m_walk_*` reads and writes the kernel's memory.
 mod walk;
@@ -1110,6 +1112,9 @@ pub struct Mirror {
     /// S5w (Amendment 26): `walk5` @932 and `$WALK5`, `$GEN5` and the bank, with the cube held whole in the
     /// bank's place (item 13).
     walk: Walk,
+    /// The coarse clock above the window (`engine/kernel/briefs/CLOCK.md`). No step of the window reads it and
+    /// none of its calls reads the window.
+    pub clock: clock::Clock,
 }
 
 /// The referee's readings of Amendment 21 item 8.
@@ -1334,6 +1339,7 @@ impl Mirror {
             vfar: [0.0; 3],
             mesh: MeshRead::new(),
             walk: Walk::new(),
+            clock: clock::Clock::new(),
             inlist: vec![false; N_CAP * N_CAP],
             listed_at: vec![[0.0; 3]; N_CAP],
             report: Report::default(),

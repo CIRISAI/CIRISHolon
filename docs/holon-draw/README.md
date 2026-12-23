@@ -27,9 +27,9 @@ before/after pair with a pixel-difference summary.
 
 ## The water cube on WebGPU
 
-`fluid3d.js` (WebGL2) runs the water cube's 64³ fluid and draws it with a raymarcher. Its WebGPU
-sibling is in parts, so that the step can be replaced (by a step driven by the walk) and the rest
-stays:
+`fluid3d.js` (WebGL2) runs a 64³ fluid and draws it with a raymarcher. It was the water cube page's
+engine until that page moved to a prototype of the cube's own engine. Its WebGPU sibling is in parts,
+so that the step can be replaced (by a step driven by the walk) and the rest stays:
 
 | file | what | outlives the solver |
 |---|---|---|
@@ -47,8 +47,9 @@ advances the fields, and it leaves the drawn fields `phase` (water, ice, damage,
 `cube-raymarch-webgpu.js` lists the uniforms the raymarcher reads. `checks/cube_step_example.js` is the
 smallest step that meets the contract.
 
-The page `docs/water-cube/` runs WebGL2 by default and with `?gpu=0`. With `?gpu=1` it runs the fluid
-and the drawer on WebGPU, and where the browser gives no WebGPU adapter it stops and says so.
+No page runs these files now. The page `docs/water-cube/` draws its own engine's fields on WebGL2 with
+`cube-draw.js`, which is `fluid3d.js`'s raymarcher with the cube's held faces drawn as plates, and it
+reads no `?gpu` flag. The check below drives both backends as before.
 
 The check, `node checks/fluid3d_parity.mjs [--plant] [--stats]`, drives both backends with the same
 calls in headless Chrome (`fluid3d_parity.html`, which reads `fluid3d.js` from its own bytes and adds

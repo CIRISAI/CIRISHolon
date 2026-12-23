@@ -562,6 +562,19 @@ cargo run -q --release -p holon-kernel-ref --example pin5w 2>/dev/null >/dev/nul
   && ok "the kernel, S5w: the committed kernel_s5w.wasm meets the referee's pins (pins5w.sha256; S5w 8 gates, W10 a quiet-machine run)" \
   || no "the kernel, S5w: the committed kernel_s5w.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5w; cd kernel; sha256sum -c pins5w.sha256; node gate5w.mjs --no-cost)"
 
+# S5t (2026-12-23, build mode; kernel/briefs/CLOCK.md): the coarse clock above the window, with heat and phase on
+# it. A build, with no stake (CLAUDE.md, "How a build runs"; kernel/S5T_RESULTS.md; standard/registry/kernel.water_clock.json).
+# The referee's C0 is in the holon-kernel-ref tests above. pin5t writes pins5t.json again; pins5t.sha256 holds it and
+# the clock module, kernel_s5t.wasm, which kernel/build_s5t.sh builds from the S5 text, kernel/src_s5w/ and
+# kernel/src_s5t/ on a memory of 571 pages. gate5t.mjs reads C1 to C7 on the committed modules, the fold's gate on
+# the clock module among them; C8, the cost, is a quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example pin5t 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5t.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate5t.mjs --no-cost 2>/dev/null | grep -q '^S5t kernel tests: 7/7 (C8 not read)$'); } \
+  && ok "the kernel, S5t: the committed kernel_s5t.wasm meets the referee's pins (pins5t.sha256; S5t 7 tests, C8 a quiet-machine run)" \
+  || no "the kernel, S5t: the committed kernel_s5t.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5t; cd kernel; sha256sum -c pins5t.sha256; node gate5t.mjs --no-cost)"
+
 # The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
 # by digest; standard/registry/kernel.stake_s5r.json, kernel.stake_s5m.json and kernel.stake_s5w.json name these). A kernel stake is the
 # last section of SCAFFOLD.md at its freeze commit, and an amendment the last section of kernel/SPEC_S5.md at its
@@ -1152,6 +1165,26 @@ if command -v node >/dev/null 2>&1; then
          no "end pages: every declaration digest, number and link on them resolves"; }
 else
   no "end pages gate needs node, which is not on PATH (NOT skipped)"
+fi
+
+# THE WATER CUBE PAGE, RUN (docs/water-cube/smoke.mjs). The page's engine is one script generated from the
+# engine's sources under conformance/water_observatory/cube_port/pages_wip/docs/water-cube-engine/, and its
+# sheet is a copy of kernel/sheet5.bin. The check reads both against their sources, reads that every element
+# the page's script asks for is in the page, and runs the engine through the page's own messages: with no
+# face held a 213 K setting freezes nothing, and with the top face held ice forms, the heat leaves through
+# that face alone and the water at it is the coldest. The first of those two runs is the plant of the second.
+#
+#     DEMONSTRATED FAILING CASES (t_smoke_plants.mjs beside the engine's sources): an element taken out of
+#     the page, one changed byte of the page's sheet, a changed source with the page's engine not rebuilt, an
+#     engine that cools every cell with no face held, and a held top face that acts at the floor each fail
+#     the check on their own line.
+if command -v node >/dev/null 2>&1; then
+  node ../docs/water-cube/smoke.mjs >/dev/null 2>&1 \
+    && ok "water cube page: its engine and its sheet are their sources', and heat passes only through a held face" \
+    || { node ../docs/water-cube/smoke.mjs 2>&1 | sed 's/^/    /'; \
+         no "water cube page: its engine and its sheet are their sources', and heat passes only through a held face"; }
+else
+  no "water cube page gate needs node, which is not on PATH (NOT skipped)"
 fi
 
 # The archive: root documents as they stood before a rewrite, never edited again.

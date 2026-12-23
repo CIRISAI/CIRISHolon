@@ -243,8 +243,9 @@ Read next:
 - `engine/`: the Rust crates (see `engine/ENGINE.md`). The predecessor crates are working
   and gated by their own script, and are not yet certified tier by tier; any crate touched
   enters the battery at that touch.
-- `docs/`: the browser pages, built on the committed WASM and the `holon-draw` drawing
-  layer: the workbench, the atom viewers, the ladder, and the water cube.
+- `docs/`: the browser pages. The workbench, the atom viewers and the ladder are built on the
+  committed WASM and the `holon-draw` drawing layer; the water cube runs a JavaScript
+  prototype of the cube's engine.
 - `LESSONS.md`: binding design rules distilled from measured failures. Read before writing
   any tier.
 - [GANTT.md](GANTT.md): the dependency graph and parallel work; [archive](archive/README.md) holds the earlier plans and logs
@@ -280,12 +281,16 @@ node docs/workbench/smoke.mjs
 
 - **The workbench** (`docs/workbench/`): the certified molecular scene and the bands below
   it, each labelled with what is measured and what is declared.
-- **The water cube** (`docs/water-cube/`): a 64³ GPU fluid with a volume-of-fluid interface,
-  drawn by `holon-draw` on WebGL2, and on WebGPU with `?gpu=1`. It is an engineering artifact,
-  not a certified tier. Its molecular level simulates water (the mW model), refereed
-  against the model's published values; other materials (silicon, silver, gold, copper) are
-  in progress. The melting and boiling points it uses are calibrations to the mW model, not measurements.
-  Details are in `STANCE.md`, "Engineering artifacts".
+- **The water cube** (`docs/water-cube/`): a box of water 1.58 km across and 2.10 km tall, half
+  full, cut into 9³, 15³ or 27³ cells and drawn on WebGL2. Its engine is a JavaScript prototype
+  of the next two briefs of the build (`BUILD_MODE.md` §10): each cell reads its phase,
+  temperature and pressure from one table of real water's published values
+  (`engine/kernel/sheet5.bin`: steam, water and six ices), and mass, momentum and heat move
+  between cells with the energy's books kept. Heat enters and leaves only through the cube's
+  six faces, each held at a set temperature or closed. It is an engineering artifact: not a
+  certified tier, and not the kernel. The 64³ GPU fluid and the mW molecules the page ran on
+  before are in `docs/holon-draw/` and `engine/crates/holon-render/`. Details are in
+  `STANCE.md`, "Engineering artifacts".
 
 ## License and ethical use
 

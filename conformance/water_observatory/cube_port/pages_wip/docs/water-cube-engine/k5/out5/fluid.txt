@@ -1,0 +1,5 @@
+27923 steam and liquid nodes, 395 of them on a line
+pressure, as a share of the size of the terms it is summed from: off a line 4.86e-14 at most (node 23753: T 646.85 K, 1.0521278747951779e-7 kg/m3, sheet 0.03140948387674293 Pa, here 0.03140948387674446); on a line 1.90e-8 (node 3843: T 282 K, 0.008741407384619166 kg/m3, sheet 1136.704953672054 Pa, here 1136.704932001489)
+energy, as a share of |u| + R T: 2.86e-13 at most (node 3589: T 276 K, 999.9682295335552 kg/m3, sheet 11972.049423103153 J/kg, here 11972.049423142977)
+the source's own sound speed squared at the nodes: smallest 4.914e+4 m2/s2, not above zero at 0
+242 ends of boiling tie-lines: the two phases' Gibbs energies differ by 1.72e-13 of R T at most (T 273.6056983255641 K)

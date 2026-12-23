@@ -1,0 +1,10 @@
+t   301 s  p 1.20e+4 atm  bath 305 K  T 321.9..323.0  ice 0.0%  vapour 0.00%  water left 100.00%  fastest sound 2966 m/s  tick 12.31 ms  gap -1.79e+4 J
+t   602 s  p 1.64e-1 atm  bath 614 K  T 467.9..567.6  ice 0.0%  vapour 0.95%  water left 100.00%  fastest sound 1104 m/s  tick 32.86 ms  gap -1.59e+4 J
+t   902 s  p 7.14e+3 atm  bath 461 K  T 432.2..442.2  ice 0.0%  vapour 0.00%  water left 100.00%  fastest sound 2489 m/s  tick 14.12 ms  gap 3.94e+4 J
+t  1203 s  p 2.60e+2 atm  bath 665 K  T 438.8..442.5  ice 0.0%  vapour 0.00%  water left 100.00%  fastest sound 1562 m/s  tick 23.29 ms  gap 2.89e+4 J
+t  1504 s  p 5.11e+2 atm  bath 458 K  T 522.0..530.8  ice 0.0%  vapour 0.00%  water left 100.00%  fastest sound 1442 m/s  tick 25.26 ms  gap 1.66e+5 J
+t  1804 s  p 1.51e-2 atm  bath 501 K  T 287.7..305.5  ice 0.0%  vapour 0.00%  water left 100.00%  fastest sound 1517 m/s  tick 23.58 ms  gap 2.55e+5 J
+t  2105 s  p 3.56e-2 atm  bath 277 K  T 341.1..378.3  ice 0.0%  vapour 0.03%  water left 100.00%  fastest sound 1565 m/s  tick 23.27 ms  gap 4.57e+5 J
+t  2406 s  p 1.01e+2 atm  bath 665 K  T 421.2..435.2  ice 0.0%  vapour 0.00%  water left 100.00%  fastest sound 1621 m/s  tick 22.38 ms  gap 7.11e+5 J
+t  2707 s  p 1.59e-1 atm  bath 211 K  T 406.8..482.0  ice 0.0%  vapour 0.29%  water left 100.00%  fastest sound 1357 m/s  tick 26.66 ms  gap 1.23e+6 J
+9 cubed, seed 8: 127 slider moves in 3001 s of the cube (128994 ticks, 57 s of wall clock, 52.68 of real time); off the sheet 0; isobar reads that failed 0; guard acted 18653 cell-ticks; worst energy gap 1.61e+6 J (1.3e-13 of the most energy held); refills 0; condensed at the lid 1.94 cube fills; water left 100.00%  PASS

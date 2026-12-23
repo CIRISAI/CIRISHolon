@@ -161,6 +161,10 @@ response in part, benchmark excerpt. The newer joint-encounter results need thei
 | C107 | The carrier's response carried by the matter's loops (`CarrierResponse.carrier_carried`) | Akama and Hattori, hep-ph/9607331; Suzuki, arXiv:1603.07670; Kazakov, hep-th/9212036; Adams, hep-lat/0602023 | **Close relatives**: induced gauge theory, and field-by-field lattice matching; Terazawa, Chikashige and Akama (C70) the convergent finding already credited. | abstracts |
 | C108 | The finite boundary's scale from electroweak breaking with `B = -M`, `M = 4811` GeV, the Higgs `125.13` GeV there (`conformance/unify/SPLIT2_SPECTRUM_RESULTS.md`) | Carena, Olechowski, Pokorski and Wagner, hep-ph/9402253; Kazakov, Kalmykov, Kondrashuk and Gladyshev, hep-ph/9511419 | **Convergent finding, credited**: the correlation of `mu` and `M_1/2` with the bilinear at large tan beta; `B = -M` on the finite boundary. | abstracts |
 | C109 | A weak bit read at the zone's corners from quasi-energy `0` or `pi`, carried off them by the beat's parity and the motion along the read (`lean/CIRISHolon/NuWeakRead.lean`, `weakRead_corner`, `weakRead_table`; `conformance/unify/WEAK_READ_NOTE.md`) | the `0` and `pi` invariants of split-step walks, arXiv:1511.04230, arXiv:1401.2673; doublers' quantum numbers, hep-lat/9901024, arXiv:2604.13146 | **Close relatives**; no assignment of weak isospin off the corners found. | search summary only |
+| C112 | The coarse clock's registers: what a level's block gives up through a side is put in an integer register of that side and handed to the coarser neighbour at the coarser level's step, the division's remainder kept, so one ledger of energy closes to the unit over 25 levels each on its own tick (`engine/kernel/briefs/CLOCK.md`, B4; `engine/kernel/S5T_RESULTS.md`, C3) | Berger and Colella, "Local adaptive mesh refinement for shock hydrodynamics", J. Comput. Phys. 82, 64 (1989), doi:10.1016/0021-9991(89)90035-1 | **Convergent finding, credited.** A register of the fluxes through a boundary between a fine grid and a coarse one, and the coarse cell corrected from it so that the scheme conserves (refluxing), on grids refined in time as in space, are theirs. Ours: the carried quantity is an integer, so the ledger's bound is 0, and a register's remainder waits for the next delivery. | not read: the publisher's host and the open copies are outside the session's network. The record, and refluxing as later papers describe it, from a web search on 2026-12-23 |
+| C113 | Ice and liquid read from one integer of energy a composite: `w(u)` is `rs·u` at `u ≤ 0`, 0 across the latent heat and `rl·(u − ell)` above it, and the ice fraction is `1 − u/ell` between (`engine/kernel/briefs/CLOCK.md`, B4 and B10) | The enthalpy formulation of a melting front, as in Voller and Cross, "Accurate solutions of moving boundary problems using the enthalpy method", Int. J. Heat Mass Transfer 24, 545 (1981), doi:10.1016/0017-9310(81)90062-4, whose abstract names its implementations of the time conventional | **Convergent finding, credited.** One energy variable from which the temperature and the phase are read, so that no front is tracked, is the enthalpy method's. Ours: the energy is an integer, and the steps are the clock's. | abstract only, through a web search on 2026-12-23; the volume and page as recalled |
+| C114 | A composite's phases and their shares read from its volume and its energy: over that plane the states of two phases fill the band of straight tie-lines between the two phases' lines and the states of three fill a flat triangle, so a read is a search for an element and an interpolation inside it, with the lever rule exact (`engine/kernel/briefs/PHASES.md`, §1, B6 and B7) | Gibbs, "A Method of Geometrical Representation of the Thermodynamic Properties of Substances by Means of Surfaces", Trans. Connecticut Acad. II, 382 to 404 (December 1873): the surface of volume, entropy and energy, whose states of two phases are its ruled bands and whose states of three are a plane triangle | **Convergent finding, credited.** That the states where phases stand together are flat in the variables that add, with the lever's shares along a tie-line and inside the triangle, is Gibbs's. Ours: the plane is volume and energy, the two totals a composite carries; the surface is a mesh whose elements follow the phase lines; and the read's arithmetic is fixed to the bit. | not read: the volume and pages are as one reprint's header gives them, through a web search on 2026-12-23; what the paper holds is as recalled |
+| C115 | The sheet as a flow's equation of state: the temperature, the pressure and the sound speed looked up from volume and energy in a table laid before the run, with no iteration, the last element found serving as the next read's hint (`engine/kernel/briefs/PHASES.md`, B8 and B9) | IAPWS G13-15, "Guideline on the Fast Calculation of Steam and Water Properties with the Spline-Based Table Look-Up Method (SBTL)" (2015), the work of Kunick, Kretzschmar, Gampe, di Mare and others, whose spline functions of `(v, u)` stand on IAPWS-IF97 and IAPWS-95 and are written for flow codes; the tabulated equations of state of flow codes at large, among them the SESAME library of Los Alamos | **Close relatives.** A table over volume and energy read inside a flow code with no iteration is established practice, and SBTL's splines are closer to their source than this sheet's bilinear elements. Ours: the elements follow the phase lines, so a band of two phases and a triangle of three are elements of their own; the ices are in it; and the read equals a referee by bits. | the guideline's title, year and list of contents and one paper's abstract, through a web search on 2026-12-23; SESAME as recalled |
 
 ### The exact simulator, circuits and closure
 
@@ -286,6 +290,12 @@ its `README.md`.
   J. Chem. Phys. 33, 1338 (1960); Mori, "Transport, collective motion, and Brownian motion", Prog. Theor.
   Phys. 33, 423 (1965). The general methods behind the relational closure (the clean paper, Theorem 2.18;
   DISC-09). Not read.
+- **A monotone explicit step.** Crandall and Tartar, "Some relations between nonexpansive and order
+  preserving mappings", Proc. Amer. Math. Soc. 78, 385 (1980), doi:10.1090/S0002-9939-1980-0553381-X: a map
+  that keeps the integral is order preserving exactly when it is nonexpansive in `L¹`. Used with
+  `Budget.lean`'s `horizonBudget_le_of_nonexpansive` for the coarse clock's bound `12·Fo ≤ 1`, under which a
+  composite's own weight in its step stays at or above 0 and errors add (`engine/kernel/briefs/CLOCK.md` §2,
+  C0). The result as the journal's record summarises it; the paper not read.
 - **The simulator's machinery** is credited row by row in "The exact simulator" below.
 
 ## Bounds and data tested against
@@ -328,6 +338,45 @@ its `README.md`.
   Kawasaki, Kohri and Moroi, Phys. Rev. D 71, 083502 (2005).
 - **Time reflection on a bench.** Segal and others, and Moussa and others, as in row C12: the
   walk's numbers are set beside theirs in `DRIFT2_AMEND2.md` on branch `omega/drift2`.
+- **A freezing front** (`engine/kernel/briefs/CLOCK.md`, C5; `engine/kernel/S5T_RESULTS.md`). F. Neumann's
+  similarity solution for a half space freezing from a held wall, `x = 2λ·sqrt(α_s·t)` with `λ` the root of
+  one equation in `erf` and `erfc`, as given in Carslaw and Jaeger, *Conduction of Heat in Solids*, 2nd ed.
+  (Clarendon Press, Oxford, 1959), section 11.2; the one-phase case, Stefan, "Über die Theorie der
+  Eisbildung, insbesondere über die Eisbildung im Polarmeere", Sitzungsber. Kaiserl. Akad. Wiss. Wien,
+  Math.-Naturwiss. Cl., Abt. 2a, 98, 965 (1889), reprinted in the Annalen der Physik und Chemie in 1891. The
+  clock's front is read against it. Not read: the equation is in the gate's own text and solved there by
+  bisection.
+- **The declared row WATER** (`engine/kernel/briefs/CLOCK.md` §2): real water's values near melting in round
+  numbers, read on 2026-12-23 against the published formulations as the Python package `iapws` 1.5.5
+  evaluates them at 0.101325 MPa. `ℓ` 6.0 kJ/mol against 6.0068 at 273.152519 K; `c_s` 0.0375 kJ/mol/K against
+  0.037773 for ice at 273.15 K and 0.036447 at 263.15 K; `c_l` 0.075 kJ/mol/K against 0.076014 at 273.15 K and
+  0.075377 at 293.15 K; `α_l` 14.0 Å²/ps against 13.17 at 273.15 K, 13.44 at 277.15 K and 14.32 at 293.15 K;
+  `α_s` 115 Å²/ps against 116.6 at 273.15 K, from the fit `612/T` W/m/K for ice's conductivity with ice's
+  density and heat capacity; `T_m` 273 K against 273.15 K. Ice's diffusivity rises as it cools, 134.8 Å²/ps at
+  253.15 K by the same reading, and the row holds one value. Liquid water: Wagner and Pruß, J. Phys. Chem.
+  Ref. Data 31, 387 (2002), doi:10.1063/1.1461829; its conductivity, Huber, Perkins, Friend, Sengers, Assael,
+  Metaxa, Miyagawa, Hellmann and Vogel, J. Phys. Chem. Ref. Data 41, 033102 (2012), doi:10.1063/1.4738955.
+  Ice: Feistel and Wagner, J. Phys. Chem. Ref. Data 35, 1021 (2006), doi:10.1063/1.2183324; its conductivity,
+  Slack, Phys. Rev. B 22, 3065 (1980), doi:10.1103/PhysRevB.22.3065, and the fit of Carnahan, Wolfenbarger,
+  Jordan and Hesse, arXiv:2011.12502 (Earth Planet. Sci. Lett., 2021, doi:10.1016/j.epsl.2021.116886). None
+  read: their hosts are outside the session's network. The package is a third party's implementation of the
+  formulations, and the fit is as a web search's summary states it.
+- **The sheet's sources** (`engine/kernel/briefs/PHASES.md` §2; `engine/kernel/sheet5.bin`): steam and the
+  liquid are IAPWS-95, Wagner and Pruß (2002) as above, evaluated by the Python package `iapws` 1.5.5. The
+  ices are read through the package SeaFreeze 1.1.3 (its phases `Ih`, `II`, `III`, `V`, `VI` and
+  `VII_X_French`): ice Ih, Feistel and Wagner (2006) as above; ices II, III, V and VI, Journaux and others,
+  "Holistic approach for studying planetary hydrospheres: Gibbs representation of ices thermodynamics,
+  elasticity, and the water phase diagram to 2,300 MPa", J. Geophys. Res. Planets 125, e2019JE006176 (2020),
+  doi:10.1029/2019JE006176, arXiv:1907.09598; ice VII, French and Redmer, "Construction of a thermodynamic
+  potential for the water ices VII and X", Phys. Rev. B 91, 014308 (2015), doi:10.1103/PhysRevB.91.014308.
+  The sheet's triple points are set beside the reference points of IAPWS R14-08(2011), "Revised Release on
+  the Pressure along the Melting and Sublimation Curves of Ordinary Water Substance", and of Wagner,
+  Riethmann, Feistel and Harvey, J. Phys. Chem. Ref. Data 40, 043103 (2011), doi:10.1063/1.3657937, as the
+  package `iapws` codes them. The declared line of ice VI with ice VII is drawn through 278 K and 2,100 MPa,
+  the point of ices VI, VII and VIII as water's phase tables commonly give it (near 5 °C and 2.1 GPa on the
+  London South Bank University water pages, through a web search); its first source was not traced. None
+  read: the two packages are third parties' implementations, read as their source text and run. The sheet's
+  distance from them is in `PHASES.md` §2, and the build's gate holds IAPWS-95 again in its own text.
 - **The lattice chains and circuits** are tested against the referees named in "The gauge and
   tensor-network lane" and "The exact simulator" below.
 
@@ -579,6 +628,19 @@ record gives them and **not verified**:
   second MINOS letter.
 - Row C60, every citation: Beg and Tsao; Mohapatra and Senjanovic; Babu and Mohapatra; Barr, Chang and
   Senjanovic; Nelson; Barr; 't Hooft; Jarlskog. Written from memory on 2026-12-12 and not looked up.
+- The coarse clock's citations (rows C112 and C113, "A monotone explicit step", "A freezing front" and "The
+  declared row WATER"): Crossref and arXiv's index are outside the session's network on 2026-12-23. Title,
+  authors, journal, volume and first page of Berger and Colella, Crandall and Tartar, Wagner and Pruß, Huber
+  and others, Feistel and Wagner, and Slack, the arXiv number and authors of Carnahan and others, and
+  Stefan's 1889 volume and page are as a web search returned them that day. Written from memory and not
+  looked up: Voller and Cross's volume and page, and Carslaw and Jaeger's section number.
+- The phases' citations (rows C114 and C115 and "The sheet's sources"): Crossref and arXiv's index are
+  outside the session's network on 2026-12-23. As a web search returned them that day: Gibbs's volume and
+  pages, from one reprint's header; the journal, volume, article number and DOI of Journaux and others and of
+  French and Redmer; the title, year and authors' names of IAPWS G13-15; the title of IAPWS R14-08 and the
+  DOI of Wagner, Riethmann, Feistel and Harvey; the point near 5 °C and 2.1 GPa. Written from memory and not
+  looked up: that paper's article number 043103; the SESAME library; what Gibbs's paper says of the ruled
+  bands and the plane triangle.
 - Every citation in "The exact simulator", "The gauge and tensor-network lane" and the sweep of
   November 2026 other than those named above: verified by their own sweeps as those sections say,
   not looked up again here.

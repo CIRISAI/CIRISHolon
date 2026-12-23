@@ -16,7 +16,7 @@ WebAssembly kernel instruction for instruction (`translate_wgsl.mjs`).
 | `holon_draw.wasm`, `holon_draw_ladder.wasm`, `holon_draw_atoms.wasm` (Rust) | scene packing, picking, frame digests; the ladder's own Rust physics (`ciris-sim-core`, TIP3P) | CPU, WebAssembly | f32 records; f64 inside Rust |
 | `web/draw.js` (WebGL 1/2) and `web/draw-webgpu.js` (WebGPU, "the same contract", used by no page yet) | instanced drawing of the records: quads, discs, glyphs, boxes, ribbons, lighting, shadows, screen batches | GPU | f32: `highp` for the field, screen distances and atlas coordinates; `mediump` lighting (`draw.js`'s precision note) |
 | `text.js` | glyph atlases | canvas 2D, then GPU textures | 8-bit |
-| `docs/holon-draw/fluid3d.js` | a 64³ fluid for the water cube | GPU, WebGL2 | f32 math, RGBA16F storage |
+| `docs/holon-draw/fluid3d.js` | a 64³ fluid, the water cube page's engine before the page's prototype engine; no page runs it now | GPU, WebGL2 | f32 math, RGBA16F storage |
 
 ## 2. What moves, and what stays
 
@@ -32,9 +32,11 @@ runs on the GPU and writes the same 52-byte records into a storage buffer. That 
   kernel.
 - The ladder's Rust physics. It is not a kernel tier. It moves only if it becomes one, by its own stake.
 - `text.js`.
-- `fluid3d.js`, an f32 visual with no certified bits. It has a WebGPU sibling behind the water cube's `?gpu=1`
+- `fluid3d.js`, an f32 visual with no certified bits. It has a WebGPU sibling
   (`docs/holon-draw/fluid3d-webgpu.js` and its parts), checked against it by statistics, not by bits
-  (`docs/holon-draw/README.md`; `conformance/water_observatory/CUBE_WEBGPU_2026-12-20.md`).
+  (`docs/holon-draw/README.md`; `conformance/water_observatory/CUBE_WEBGPU_2026-12-20.md`). No page runs
+  either now: the water cube page draws its own engine's fields with `docs/water-cube/cube-draw.js`, which is
+  `fluid3d.js`'s raymarcher on WebGL2.
 
 ## 3. The precision each part needs
 

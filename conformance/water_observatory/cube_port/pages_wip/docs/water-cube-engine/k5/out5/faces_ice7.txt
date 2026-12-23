@@ -1,0 +1,20 @@
+15 cells a side, heat's clock 2.0e+10
+stage: faces all, 450 K, 50000 atm, 150 s
+t    0.0     1.00 atm ice   0.0% steam  0.00% | 7:300.0 | 6:300.0 | 5:300.0 | 4:300.0 | 3:300.0 | 2:300.0 | 1:300.0 | 0:300.0
+t   15.0  1.00e+3 atm ice   0.0% steam  0.00% | 7:444.2 | 6:425.1 | 5:405.7 | 4:394.0 | 3:391.4 | 2:398.4 | 1:415.7 | 0:439.3
+t   30.0  5.00e+4 atm ice  83.5% steam  0.00% | 5:462.0 i100 | 4:467.2 i100 | 3:500.2 i99 | 2:510.8 i55 | 1:509.7 i65 | 0:466.6 i100
+t   45.0  5.00e+4 atm ice 100.0% steam  0.00% | 4:450.7 i100 | 3:452.2 i100 | 2:453.1 i100 | 1:452.7 i100 | 0:451.1 i100
+t   60.0  5.00e+4 atm ice 100.0% steam  0.00% | 4:450.0 i100 | 3:450.0 i100 | 2:450.1 i100 | 1:450.0 i100 | 0:450.0 i100
+t   75.0  5.00e+4 atm ice 100.0% steam  0.00% | 4:450.0 i100 | 3:450.0 i100 | 2:450.0 i100 | 1:450.0 i100 | 0:450.0 i100
+t   90.0  5.00e+4 atm ice 100.0% steam  0.00% | 4:450.0 i100 | 3:450.0 i100 | 2:450.0 i100 | 1:450.0 i100 | 0:450.0 i100
+t  105.0  5.00e+4 atm ice 100.0% steam  0.00% | 4:450.0 i100 | 3:450.0 i100 | 2:450.0 i100 | 1:450.0 i100 | 0:450.0 i100
+t  120.0  5.00e+4 atm ice 100.0% steam  0.00% | 4:450.0 i100 | 3:450.0 i100 | 2:450.0 i100 | 1:450.0 i100 | 0:450.0 i100
+t  135.0  5.00e+4 atm ice 100.0% steam  0.00% | 4:450.0 i100 | 3:450.0 i100 | 2:450.0 i100 | 1:450.0 i100 | 0:450.0 i100
+t  150.0  5.00e+4 atm ice 100.0% steam  0.00% | 4:450.0 i100 | 3:450.0 i100 | 2:450.0 i100 | 1:450.0 i100 | 0:450.0 i100
+  wall x-  held at 450.0 K  heat in -7.957e+16 J  now 4.12e+10 W  water at it 450.00 K
+  wall x+  held at 450.0 K  heat in -7.957e+16 J  now 4.12e+10 W  water at it 450.00 K
+  wall y-  held at 450.0 K  heat in -7.957e+16 J  now 4.12e+10 W  water at it 450.00 K
+  wall y+  held at 450.0 K  heat in -7.957e+16 J  now 4.12e+10 W  water at it 450.00 K
+  floor    held at 450.0 K  heat in -3.883e+17 J  now -5.39e+11 W  water at it 450.00 K
+  top      held at 450.0 K  heat in -4.536e+17 J  now -1.46e+11 W  water at it 450.00 K
+ticks 30202, off the sheet 0, isobar reads failed 0, guards 0, books' gap -1.23e+4 J (1.3e-15 of the energy held), water kept 100.00%, 2.6x real time

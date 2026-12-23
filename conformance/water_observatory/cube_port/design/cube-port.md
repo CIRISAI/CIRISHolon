@@ -645,7 +645,7 @@ this session: no hit), so the owed line for the molecule names 131 and 44 only (
 
 | old load | what it was | after |
 |---|---|---|
-| `../workbench/holon_render.wasm` (fetched at old line 182) | the Rust `KmWorld` (`holon_km_*`), the mW water probes (`holon_mw_*`), `holon_draw_pack_*`; 72 uses in the old page | not loaded by the cube. The file stays: `docs/workbench/app.js:1611`, `docs/workbench/smoke.mjs:201`, `docs/unified/app.js:251`, `docs/play/app.js:117` and `docs/atoms/app.js:643` fetch it, and `pages.yml` rebuilds it |
+| `../workbench/holon_render.wasm` (fetched at old line 182) | the Rust `KmWorld` (`holon_km_*`), the mW water probes (`holon_mw_*`), `holon_draw_pack_*`; 72 uses in the old page | not loaded by the cube. The file stays: `docs/workbench/app.js:1611`, `docs/workbench/smoke.mjs:201`, `docs/unified/app.js:251` and `docs/atoms/app.js:643` fetch it, with one page more that the record does not name (the wall gate), and `pages.yml` rebuilds it |
 | `../holon-draw/fluid3d.js` (`createFluid3D`) | the 64³ WebGL2 fluid, f32, RGBA16F | not loaded. No other page imports it: `fluid3d` and `createFluid3D` occur only in `docs/holon-draw/fluid3d.js`, `docs/water-cube/index.html`, `engine/crates/holon-draw/WGSL_MIGRATION.md`, `engine/kernel/SPEC_WGSL.md` and `archive/2026-12-15e/GANTT6.md`. Deleted with the old page |
 | `../holon-draw/draw.js` (`createDrawer`) | the drawer | kept, with `PARAMS_NEUTRAL` |
 | — | | new: `../holon-draw/kernel.js` (`loadKernel`) and `./kernel_reader_simd.wasm` |

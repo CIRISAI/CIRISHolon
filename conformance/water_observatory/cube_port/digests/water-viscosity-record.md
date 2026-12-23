@@ -80,7 +80,7 @@ W3, mW: FREEZE-1 (N = 1,000, CUDA) quenched 300 K → 205 K, `f_ice 0.455 → 0.
 
 (f) **Priced, never run:** Green–Kubo viscosity on the flexible law, ~59,000 core-hours (`FLUID_ELEMENT_RESPONSE.md:123`).
 
-(g) **Not physics:** `docs/play/app.js:71-73` (`VISC = 0.10`, "No physical content whatever"); `ciris-sim-core/src/material.rs` (solid damping); `docs/workbench/app.js:2254-2262` (the live lattice "reads no viscosity").
+(g) **Not physics:** `ciris-sim-core/src/material.rs` (solid damping); `docs/workbench/app.js:2254-2262` (the live lattice "reads no viscosity"); and one page behind the wall gate, which the record does not name.
 
 (h) **Stale lines a porter will meet:** `lens.rs:447-450` and `LIQUID2_PREREG_DRAFT.md:792-793` ("this programme has not measured one"); the `holon-lattice/src/lib.rs` header ("unmeasured"). They predate (a) and (d).
 

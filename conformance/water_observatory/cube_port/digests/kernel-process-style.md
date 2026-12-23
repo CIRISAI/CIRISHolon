@@ -109,7 +109,7 @@ fi
 ```
 
 - Kernel block `:483-510`: referee tests, pin examples, `sha256sum -c --quiet` on the pins files, then eight `node gate*.mjs` runs. In no gate script or workflow: `gate_ladder.mjs`, `gate_copies.mjs`, `gate_line.mjs`, `gate_landscape.mjs`, any relational gate; run by hand in `engine/kernel/`.
-- Page gates: `node ../docs/ladder/end_smoke.mjs` (`:1087`); `node ../docs/play/wall.mjs` (`:534`: `docs/play` cites no record and no record cites it). No gate names `docs/water-cube`.
+- Page gates: `node ../docs/ladder/end_smoke.mjs` (`:1087`); the wall gate (`:534`: one directory of `docs/` cites no record and no record names it, this digest included). No gate names `docs/water-cube`.
 - Scratch-path gate `:218`: `grep -rln "claude-1000" ../conformance --include="*.py" --include="*.sh" --include="*.rs"` → `no "no session-keyed scratch paths in committed instruments"`. Ratchet `:236`: `MACHINE_KEYED_PIN=43` files matching `/home/[a-z]`.
 - `"${VAR:?}"`: stated at `CLAUDE.md:234` only; enforcing gate ABSENT (grep `':?}'` in `engine/ci-gates.sh`, `tools/*.sh`, `Audit/*.py`).
 - Audit in CI `:839`: glob `../conformance/*/*_PREREG.md ../conformance/*/*AMENDMENT*.md`; `*_STAKE.md` and `*_AMEND<k>.md` are outside it, audited by hand.

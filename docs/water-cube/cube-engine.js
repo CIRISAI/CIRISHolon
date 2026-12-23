@@ -16,12 +16,14 @@
 //   hold(on)         stops the cube's clock where it is (on) and lets it go again (off); time asked for meanwhile is dropped
 //   set(controls)    { tempK, pressAtm, gravG, tiltXDeg, tiltYDeg, faces }: the held faces' temperature, the pressure
 //                    of the air over the water, gravity, the tilt, and which faces are held (all, top, floor, wall, none)
+//   cells()          a promise of every cell as the cube holds it now (the zoom's hand-down; cube-zoom.js reads it)
 //   reset(tempK), setGrid(n), seedIce(x, y), shove(ax, ay, az)
 //   num              the cube's own numbers from the engine's last picture (null before the first)
 const SHOVE = 0.3;   // one unit of the page's push is 0.3 m/s2
 
 export function startEngine(opts) {
-  let worker = null, num = null, grid = opts.n || 15, error = null, pictures = 0, ready = false, onPage = false, last = "";
+  let worker = null, num = null, grid = opts.n || 15, error = null, pictures = 0, ready = false, onPage = false, last = "", askId = 0;
+  const asks = new Map();
   const url = () => String(opts.url || new URL("./walk-engine.js", import.meta.url));
   const say = (msg) => { error = msg; if (opts.onError) opts.onError(msg); };
   const makeWorker = () => opts.source != null
@@ -61,6 +63,8 @@ export function startEngine(opts) {
       if (m.t === "frame") {
         opts.onFrame(m.a, m.b); num = m.s; pictures++;
         wk.postMessage({ t: "buf", a: m.a, b: m.b }, [m.a.buffer, m.b.buffer]);
+      } else if (m.t === "cells") {
+        const done = asks.get(m.id); asks.delete(m.id); if (done) done(m.c);
       } else if (m.t === "ready") {
         ready = true;
       } else if (m.t === "error") {
@@ -79,6 +83,7 @@ export function startEngine(opts) {
     reset(tempK = 300) { error = null; worker.postMessage({ t: "reset", T: tempK, n: grid }); last = ""; },
     setGrid(n, tempK = 300) { grid = n; error = null; worker.postMessage({ t: "reset", T: tempK, n }); last = ""; },
     seedIce(x = 0.5, y = 0.5) { worker.postMessage({ t: "seed", x, y }); },
+    cells() { return new Promise((done) => { const id = ++askId; asks.set(id, done); worker.postMessage({ t: "cells", id }); }); },
     shove(ax, ay, az = 0) { worker.postMessage({ t: "shove", ax: ax * SHOVE, ay: ay * SHOVE, az: az * SHOVE }); },
     get grid() { return grid; },
     get num() { return num; },

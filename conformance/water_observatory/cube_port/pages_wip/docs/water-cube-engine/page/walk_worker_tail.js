@@ -7,7 +7,7 @@ const chan = new MessageChannel(); chan.port1.onmessage = () => loop();
 function make(n, T) {
   cube = new Cube(n); if (T && T !== 300) cube.reset(T);
   const F = cube.F; B = makeFields(n, n, n);
-  S = { nx: n, ny: n, nz: n, V: F.V, g: F.g, dz: cube.dz, M: F.M, T: F.T, FL: F.FL, FI: F.FI, FV: F.FV, PHI: F.PHI, XV: F.XV, XI: F.XI, ST: F.ST, SET: F.SET };
+  S = { nx: n, ny: n, nz: n, V: F.V, g: F.g, dz: cube.dz, M: F.M, T: F.T, FL: F.FL, FI: F.FI, FV: F.FV, PHI: F.PHI, XV: F.XV, XI: F.XI, ST: F.ST, SET: F.SET, ICE: F.ICE };
   debt = 0; rateT = 0; askedT = 0; rateW = performance.now(); dirty = true; failed = false; most = 0;
 }
 // For the page's zoom into the molecules: the cell that holds the most ice, the one that holds the most liquid and the
@@ -31,6 +31,34 @@ function parts() {
   if (cl >= 0 && F.FL[cl] > 0.02) out.water = at(cl, F.FL[cl], F.M[cl] * (1 - F.XI[cl] - F.XV[cl]), 1);
   if (cv >= 0 && F.FV[cv] > 0.02 && F.XV[cv] > 0) out.steam = at(cv, F.FV[cv], F.M[cv] * F.XV[cv], 0);
   return out;
+}
+// For the page's zoom past the cube: every cell as the cube holds it now. T: temperature; XI, XV: the ice's and the
+// vapour's share of the cell's mass; ST: 0 where the cell holds no water; ICE: the kind of its ice (the sheet's number
+// of the phase); RI, RL: the ice's and the liquid's own density there (0 where under a fiftieth of the cell is that);
+// PT: the pressure. Three of the picture's own readings of the cell (cube_fields.mjs): D, the share of the cell's
+// volume that is liquid or ice; LAY, 1 where that dense part lies in the cell's lower share with the vapour above it;
+// IV, the ice's part of the dense share by volume; DIR, where the ice is inside a partly frozen cell (cdir). tMeltZ: for
+// each layer, the temperature at which the sheet melts ice under the pressure of that layer's cell on the cube's
+// upright axis (under the air's pressure where that cell holds no water).
+const meltAt = new Map();
+function cells() {
+  const F = cube.F, n = cube.n, NC = F.M.length, V = F.V, mid = (n - 1) >> 1;
+  const o = { n, time: F.time, tMean: cube.stats().tMean, T: new Float32Array(NC), XI: new Float32Array(NC), XV: new Float32Array(NC), ST: new Uint8Array(NC), ICE: new Uint8Array(NC),
+    RI: new Float32Array(NC), RL: new Float32Array(NC), PT: new Float32Array(NC), D: new Float32Array(NC), LAY: new Uint8Array(NC), IV: new Float32Array(NC), DIR: new Int8Array(NC), tMeltZ: new Float32Array(n) };
+  S.g = F.g; profiles(S, B); o.D.set(B.cd); o.LAY.set(B.clay); o.DIR.set(B.cdir);
+  for (let c = 0; c < NC; c++) o.IV[c] = F.ST[c] !== 0 && B.cd[c] > 0 ? 1 - B.clf[c] : 0;
+  for (let c = 0; c < NC; c++) {
+    o.ST[c] = F.ST[c]; if (F.ST[c] === 0) continue;
+    o.T[c] = F.T[c]; o.XI[c] = F.XI[c]; o.XV[c] = F.XV[c]; o.ICE[c] = F.ICE[c]; o.PT[c] = F.PT[c];
+    o.RI[c] = F.FI[c] > 0.02 ? F.M[c] * F.XI[c] / (F.FI[c] * V) : 0;
+    o.RL[c] = F.FL[c] > 0.02 ? F.M[c] * (1 - F.XI[c] - F.XV[c]) / (F.FL[c] * V) : 0;
+  }
+  for (let k = 0; k < n; k++) {
+    const c = (k * n + mid) * n + mid, p = F.ST[c] !== 0 ? F.PT[c] : F.pamb, key = Math.round(2000 * Math.log(p));   // pressures within a 2000th of each other share one reading
+    if (!meltAt.has(key)) { if (meltAt.size > 4000) meltAt.clear(); meltAt.set(key, cube.scan(p).tm); }
+    o.tMeltZ[k] = meltAt.get(key);
+  }
+  return o;
 }
 function stats() {
   const s = cube.stats(), L = cube.lines(), F = cube.F; let ph = [0, 0, 0, 0, 0, 0, 0, 0], liq = 0, vvol = 0, bub = 0, dense = 0;
@@ -57,7 +85,7 @@ function loop() {
     if (busy) chan.port2.postMessage(0); else setTimeout(loop, 8);
   } catch (e) { failed = true; postMessage({ t: 'error', msg: String((e && e.stack) || e) }); setTimeout(loop, 50); }
 }
-// the page's messages. `set` carries the controls: tempK (the held faces' temperature), pressAtm, gravG, tiltXDeg,
+// the page's messages. `cells` asks for every cell as it stands (the zoom's hand-down). `set` carries the controls: tempK (the held faces' temperature), pressAtm, gravG, tiltXDeg,
 // tiltYDeg and faces (which faces are held: all, top, floor, wall, none).
 return (ev) => {
   const m = ev.data;
@@ -71,6 +99,7 @@ return (ev) => {
       // the debt the engine may hold: a quarter second of the cube, or two of the page's frames when those ask for more
       case 'add': askedT += m.dt; if (!paused) { debt += m.dt; const cap = Math.max(DEBT_CAP, 2 * m.dt); if (debt > cap) debt = cap; } break;
       case 'pause': paused = !!m.on; dirty = true; break;   // a picture of the cube as it stands follows
+      case 'cells': postMessage({ t: 'cells', id: m.id, c: cells() }); break;
       case 'buf': bufs.push(m.a, m.b); break;
     }
   } catch (e) { postMessage({ t: 'error', msg: String((e && e.stack) || e) }); }

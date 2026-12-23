@@ -39,7 +39,7 @@
 | `ladder.water` | liquid water, molecule by molecule | simulated | rung | computed | ladder.atoms (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `f49314ff84b91833…` |
 | `ladder.when_two_patterns_meet` | when two patterns meet | illustration | rung | generated | ladder.one_read_shared (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `a748df1588dca428…` |
 | `ladder.why_light_keeps_one_speed` | why light keeps one speed | simulated | rung | computed | ladder.one_cell (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `cc328e7180f211f8…` |
-| `page.water_cube` | the water cube page: a JavaScript prototype of the cube's phases and flow, with mW molecules at the far end of its zoom | simulated | rung | computed | kernel.water_clock (context) | none | none | holds | `8ea093c36b4cf648…` |
+| `page.water_cube` | the water cube page: a JavaScript prototype of the cube's phases and flow, with a zoom that runs through the kernel's clock module to mW molecules | simulated | rung | computed | kernel.water_clock (context) | none | none | holds | `d6ee0f4093d4867a…` |
 | `qvm.bit_planes` | classical bit-planes | declared | recorded | declared | nothing | none | none | holds | `92258e8e06cdd742…` |
 | `qvm.dense` | the dense statevector | declared | recorded | declared | nothing | none | none | holds | `31fdae7105001fa0…` |
 | `qvm.dispatch` | the dispatch | measured | recorded | measured | qvm.bit_planes (context), qvm.tableau (context), qvm.rank_sum (context), qvm.mps (context), qvm.dense (context) | none | none | holds | `d33011602512f1de…` |

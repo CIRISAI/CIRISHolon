@@ -91,6 +91,26 @@ uniform float uDropSector; // 0=none, 1=drop ice sector, 2=drop cloud/vapor sect
 // A face of the cube that is held at a temperature is drawn as a plate: rgb its colour, a its strength (0 where the
 // face lets no heat through and is plain glass). Sides: 0 x-, 1 x+, 2 y-, 3 y+, 4 the floor, 5 the top.
 uniform vec4 uPlate[6];
+// The window: the part of the fields that the box shows. A place of the box at uvw (0 to 1 along each side) reads the
+// fields at uVoxLo + uvw * uVoxSize, counted in places of the field. For the whole cube that is 0 and 63.
+uniform vec3 uVoxLo;
+uniform vec3 uVoxSize;
+uniform float uVoxMax;    // the last place the phase field holds along each side: 63, or 26 for the kernel clock's 27 cells
+uniform float uNearest;   // 1: each place is one cell of an engine, drawn with sharp sides. 0: the places are blended
+uniform float uAirOn;     // 0: the air field is not this window's, and is read as nothing
+// An engine's cells, drawn as thin lines where a face of the box cuts them. A place of the box at uvw is at
+// uGridLo + uvw * uGridSize, counted in cells. uGridLook: x how strong the lines are (0: none). w is 1 for a mesh
+// whose cells stand three to a cell of the level above: there y is the strength of a wall of this level only, z of
+// a wall that is also one of the level above, and a wall of two levels above or more is drawn at full strength.
+uniform vec3 uGridLo;
+uniform vec3 uGridSize;
+uniform vec4 uGridLook;
+uniform float uPix;       // the angle one dot of the screen takes up, in radians
+// x: 1 where the box's floor is the cube's floor. y, z: the window's low corner there, counted in the floor's tiles
+// from the cube's corner. w: tiles across the window.
+uniform vec4 uFloor;
+uniform float uStage;     // 1: the box is the whole cube, and the ground's grid (316 m a line) is drawn to its measure
+uniform vec4 uFade;       // rgb: a colour the whole picture fades to. a: how far (0: not at all)
 out vec4 fragColor;
 
 // Physically-based Planck blackbody incandescence for high-T molten metals/silicon (T > 850 K)
@@ -126,7 +146,39 @@ vec2 intersectBox(vec3 ro, vec3 rd) {
 
 vec3 worldToVoxel(vec3 w) {
   vec3 uvw = (w - BOX_MIN) / (BOX_MAX - BOX_MIN);
-  return uvw * (N_F - 1.0);
+  return uVoxLo + uvw * uVoxSize;
+}
+
+// The phase field at a place. Blended between places for the cube's own fields; for an engine's cells (uNearest) the
+// one cell the place lies in, so that a cell has sharp sides.
+vec4 phaseAt(vec3 p) {
+  if (uNearest > 0.5) {
+    vec3 c = clamp(floor(p + 0.5), vec3(0.0), vec3(uVoxMax));
+    ivec2 ij = ivec2(int(mod(c.z, TILES_F) * N_F + c.x), int(floor(c.z / TILES_F) * N_F + c.y));
+    return texelFetch(uPhase, ij, 0);
+  }
+  return sample3D(uPhase, p);
+}
+// how much of a place is liquid or ice
+float denseAt(vec3 p) {
+  vec4 q = phaseAt(p);
+  return q.x + ((uDropSector > 0.5 && uDropSector < 1.5) ? 0.0 : q.y);
+}
+
+// An engine's cells on a face of the box: 1 on a wall between two cells, 0 inside a cell. g: the place, counted in
+// cells. nrm: the face's direction. foot: how many cells one dot of the screen covers there. Lines thinner than the
+// screen can show fade out.
+float cellLines(vec3 g, vec3 nrm, vec3 foot) {
+  vec3 w = max(foot, vec3(1.0e-6));
+  vec3 r = floor(g + 0.5);
+  vec3 d = abs(g - r);
+  vec3 line = (1.0 - smoothstep(0.35 * w, 1.05 * w, d)) * (1.0 - smoothstep(0.12, 0.40, w));
+  vec3 third = 1.0 - step(0.25, abs(mod(r + 0.5, 3.0) - 0.5));
+  vec3 ninth = 1.0 - step(0.25, abs(mod(r + 0.5, 9.0) - 0.5));
+  vec3 rank = mix(vec3(uGridLook.y), mix(vec3(uGridLook.z), vec3(1.0), ninth), third);
+  line *= mix(vec3(0.6), rank, uGridLook.w);
+  line *= 1.0 - abs(nrm);
+  return max(line.x, max(line.y, line.z));
 }
 
 // High-contrast studio environment map (overhead softbox + warm key sun + cool cyan rim)
@@ -159,7 +211,7 @@ float hgPhase(float cosTheta, float g) {
 float cloudSunTrans(vec3 pVox) {
   float od = 0.0;
   for (int i = 1; i <= 4; ++i) {
-    vec3 sp = pVox + SUN_DIR * (float(i) * 2.4);
+    vec3 sp = pVox + SUN_DIR * (float(i) * 2.4) * (uVoxSize / (N_F - 1.0));
     if (any(lessThan(sp, vec3(0.0))) || any(greaterThan(sp, vec3(N_F - 1.0)))) break;
     vec4 a = sample3D(uAir, sp);
     od += (a.y + 0.65 * a.z) * 0.55;
@@ -167,16 +219,12 @@ float cloudSunTrans(vec3 pVox) {
   return exp(-od * 1.45);
 }
 
-// Gradient normal of 3D water+ice surface for silky-smooth Fresnel & Snell refraction
+// The surface's direction at a place: down the slope of the dense share (liquid and ice), read a little to each side.
 vec3 fluidNormal(vec3 pVox) {
-  float e = 1.65;
-  float iceW = (uDropSector > 0.5 && uDropSector < 1.5) ? 0.0 : 1.0;
-  float gx = (sample3D(uPhase, pVox + vec3(e,0,0)).x + iceW * sample3D(uPhase, pVox + vec3(e,0,0)).y)
-           - (sample3D(uPhase, pVox - vec3(e,0,0)).x + iceW * sample3D(uPhase, pVox - vec3(e,0,0)).y);
-  float gy = (sample3D(uPhase, pVox + vec3(0,e,0)).x + iceW * sample3D(uPhase, pVox + vec3(0,e,0)).y)
-           - (sample3D(uPhase, pVox - vec3(0,e,0)).x + iceW * sample3D(uPhase, pVox - vec3(0,e,0)).y);
-  float gz = (sample3D(uPhase, pVox + vec3(0,0,e)).x + iceW * sample3D(uPhase, pVox + vec3(0,0,e)).y)
-           - (sample3D(uPhase, pVox - vec3(0,0,e)).x + iceW * sample3D(uPhase, pVox - vec3(0,0,e)).y);
+  float e = (uNearest > 0.5) ? 0.75 : 1.65;
+  float gx = denseAt(pVox + vec3(e,0,0)) - denseAt(pVox - vec3(e,0,0));
+  float gy = denseAt(pVox + vec3(0,e,0)) - denseAt(pVox - vec3(0,e,0));
+  float gz = denseAt(pVox + vec3(0,0,e)) - denseAt(pVox - vec3(0,0,e));
   vec3 g = -vec3(gx, gy, gz);
   float l = length(g);
   return normalize(mix(vec3(0.0, 0.0, 1.0), g / max(l, 1.0e-6), smoothstep(0.004, 0.04, l)));
@@ -237,7 +285,7 @@ void main() {
       vec3 gp = ro + rd * tg;
       float r = length(gp.xy);
       vec2 gg = abs(fract((gp.xy + 1.0) * 0.5) - 0.5) * 2.0;
-      float grid = smoothstep(0.86, 1.0, max(gg.x, gg.y));
+      float grid = smoothstep(0.86, 1.0, max(gg.x, gg.y)) * uStage;
       vec3 floorCol = vec3(0.025, 0.042, 0.068) + vec3(0.045, 0.095, 0.145) * grid * exp(-r * 0.065);
       bg = mix(bg, floorCol, exp(-tg * 0.014));
     }
@@ -245,7 +293,7 @@ void main() {
 
   vec2 hit = intersectBox(ro, rd);
   if (hit.x > hit.y || hit.y < 0.0) {
-    fragColor = vec4(bg, 1.0);
+    fragColor = vec4(mix(bg, uFade.rgb, uFade.a), 1.0);
     return;
   }
 
@@ -287,8 +335,8 @@ void main() {
     if (any(lessThan(wPos, BOX_MIN - vec3(0.05))) || any(greaterThan(wPos, BOX_MAX + vec3(0.05)))) break;
     vec3 pVox = worldToVoxel(wPos);
 
-    vec4 ph  = sample3D(uPhase, pVox);
-    vec4 air = sample3D(uAir, pVox);
+    vec4 ph  = phaseAt(pVox);
+    vec4 air = (uAirOn > 0.5) ? sample3D(uAir, pVox) : vec4(0.0);
     float phiW = ph.x;
     float phiI = (uDropSector > 0.5 && uDropSector < 1.5) ? 0.0 : ph.y;
     float dmg  = ph.z;
@@ -335,9 +383,7 @@ void main() {
           vec3 oPos = wPos - marchDir * dt;
           for (int j = 0; j < 5; ++j) {
             vec3 mid = 0.5 * (oPos + sPos);
-            vec4 pm = sample3D(uPhase, worldToVoxel(mid));
-            float pI = (uDropSector > 0.5 && uDropSector < 1.5) ? 0.0 : pm.y;
-            if (pm.x + pI > 0.22) sPos = mid; else oPos = mid;
+            if (denseAt(worldToVoxel(mid)) > 0.22) sPos = mid; else oPos = mid;
           }
         }
         // a line of sight that is in the water at its first step came in through a wall of the cube, and the surface
@@ -432,8 +478,10 @@ void main() {
     }
   }
   vec3 endP = exitP;
-  if (floorP.z < 0.08 && abs(floorP.x) < 4.98 && abs(floorP.y) < 4.98) {
-    exitCol = vec3(0.04, 0.13, 0.24) + vec3(0.26, 0.62, 0.82) * floorTiles(floorP.xy);
+  if (uFloor.x > 0.5 && floorP.z < 0.08 && abs(floorP.x) < 4.98 && abs(floorP.y) < 4.98) {
+    // the tiles keep their place on the cube's floor: ten across the cube, whatever part of it the window shows
+    vec2 tile = uFloor.yz + (floorP.xy + 5.0) * 0.1 * uFloor.w - 5.0;
+    exitCol = vec3(0.04, 0.13, 0.24) + vec3(0.26, 0.62, 0.82) * floorTiles(tile);
     endP = vec3(floorP.xy, 0.0);
   }
   // the plate of the face the line of sight leaves through, behind the water
@@ -444,6 +492,24 @@ void main() {
   if (hit.x > 0.0) {
     vec4 plFront = plateAt(entryP, 0.07);
     col = mix(col, plFront.rgb, plFront.a * 0.85);
+  }
+
+  // The engine's cells, as thin lines on the box's faces: faintly on the face the line of sight leaves through (as
+  // much as the water lets through), and on the face it came in through. A line is pale over a dark place and
+  // slate blue over a bright one (ice), so that the cells show on both.
+  if (uGridLook.x > 0.0) {
+    vec3 lineCol = mix(vec3(0.80, 0.93, 1.0), vec3(0.16, 0.30, 0.44), smoothstep(0.42, 0.90, dot(col, vec3(0.2126, 0.7152, 0.0722))));
+    vec3 nOut = boxFaceNormal(exitP);
+    vec3 footOut = uGridSize * 0.1 * tEnd * uPix / max(abs(dot(nOut, rd)), 0.25);
+    vec3 gOut = uGridLo + (exitP - BOX_MIN) / (BOX_MAX - BOX_MIN) * uGridSize;
+    col = mix(col, lineCol, 0.16 * uGridLook.x * trans * cellLines(gOut, nOut, footOut));
+    if (hit.x > 0.0) {
+      vec3 nIn = boxFaceNormal(entryP);
+      vec3 footIn = uGridSize * 0.1 * tStart * uPix / max(abs(dot(nIn, rd)), 0.25);
+      vec3 gIn = uGridLo + (entryP - BOX_MIN) / (BOX_MAX - BOX_MIN) * uGridSize;
+      lineCol = mix(vec3(0.80, 0.93, 1.0), vec3(0.16, 0.30, 0.44), smoothstep(0.42, 0.90, dot(col, vec3(0.2126, 0.7152, 0.0722))));
+      col = mix(col, lineCol, 0.30 * uGridLook.x * cellLines(gIn, nIn, footIn));
+    }
   }
 
   // Crisp optical dielectric glass cube edges (12 beveled edges of [-5,5]x[-5,5]x[0,10])
@@ -457,6 +523,7 @@ void main() {
   // ACES filmic tone mapping + subtle contrast curve & sRGB gamma
   col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
   col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
+  col = mix(col, uFade.rgb, uFade.a);
   fragColor = vec4(col, 1.0);
 }`;
 
@@ -487,10 +554,20 @@ function link(gl, vsSrc, fsSrc) {
 
 // createCubeDrawer(gl) gives
 //   upload(phase, air)                     two Float32Array(512 * 512 * 4), the engine's pictures
+//   uploadCells(phase, rows)               the first rows of a phase picture that holds an engine's own cells (the
+//                                          kernel clock's 27 x 27 x 27), kept apart from the cube's picture
 //   render(W, H, invVP, camPos, params)    draws into the canvas. params: rhoIce (the ice's density against
 //                                          1,000 kg/m3), supercrit (true above water's critical point), plates
 //                                          (Float32Array(24): for each of the six faces r, g, b and a strength; 0
-//                                          strength is plain glass)
+//                                          strength is plain glass). For a view of a part of the cube, also: cells
+//                                          (true: draw the cells of uploadCells, each with sharp sides, and no air),
+//                                          voxLo and voxSize (the window in the field's places, three numbers each;
+//                                          the whole cube is 0 and 63), voxMax (the field's last place: 63, or 26),
+//                                          gridLo, gridSize and gridLook (the engine's cells as lines on the box's
+//                                          faces; see the shader), floor (four numbers; see the shader), stage
+//                                          (how strongly the ground's grid is drawn: 1 for the whole cube, 0 for a
+//                                          part of it), fade (r, g, b and how far the
+//                                          picture fades to that colour), fovY (the camera's angle top to bottom)
 export function createCubeDrawer(gl) {
   if (typeof WebGL2RenderingContext === "undefined" || !(gl instanceof WebGL2RenderingContext)) throw new Error("the water cube needs WebGL2");
   const vao = gl.createVertexArray();
@@ -505,10 +582,11 @@ export function createCubeDrawer(gl) {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, ATLAS, ATLAS, 0, gl.RGBA, gl.HALF_FLOAT, null);
     return tex;
   };
-  const phase = field(), air = field();
+  const phase = field(), air = field(), cellTex = field();
   const U = {};
-  for (const n of ["uPhase", "uAir", "uInvVP", "uCamPos", "uRhoIce", "uSupercrit", "uSubId", "uDropSector", "uPlate"]) U[n] = gl.getUniformLocation(prog, n);
-  const noPlates = new Float32Array(24);
+  for (const n of ["uPhase", "uAir", "uInvVP", "uCamPos", "uRhoIce", "uSupercrit", "uSubId", "uDropSector", "uPlate",
+    "uVoxLo", "uVoxSize", "uVoxMax", "uNearest", "uAirOn", "uGridLo", "uGridSize", "uGridLook", "uPix", "uFloor", "uStage", "uFade"]) U[n] = gl.getUniformLocation(prog, n);
+  const noPlates = new Float32Array(24), WHOLE_LO = [0, 0, 0], WHOLE = [63, 63, 63], NO_GRID = [0, 0, 0, 0], FLOOR = [1, 0, 0, 10], NO_FADE = [0, 0, 0, 0];
   return {
     upload(a, b) {
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
@@ -518,6 +596,12 @@ export function createCubeDrawer(gl) {
       gl.bindTexture(gl.TEXTURE_2D, air);
       gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, ATLAS, ATLAS, gl.RGBA, gl.FLOAT, b);
     },
+    uploadCells(a, rows) {
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.bindTexture(gl.TEXTURE_2D, cellTex);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, ATLAS, rows, gl.RGBA, gl.FLOAT, a);
+    },
     render(W, H, invVP, camPos, params = {}) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, W, H);
@@ -525,7 +609,7 @@ export function createCubeDrawer(gl) {
       gl.disable(gl.BLEND);
       gl.useProgram(prog);
       gl.bindVertexArray(vao);
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, phase); gl.uniform1i(U.uPhase, 0);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, params.cells ? cellTex : phase); gl.uniform1i(U.uPhase, 0);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, air); gl.uniform1i(U.uAir, 1);
       gl.uniformMatrix4fv(U.uInvVP, false, invVP);
       gl.uniform3f(U.uCamPos, camPos[0], camPos[1], camPos[2]);
@@ -534,6 +618,12 @@ export function createCubeDrawer(gl) {
       gl.uniform1f(U.uSubId, 0.0);
       gl.uniform1f(U.uDropSector, 0.0);
       gl.uniform4fv(U.uPlate, params.plates || noPlates);
+      gl.uniform3fv(U.uVoxLo, params.voxLo || WHOLE_LO); gl.uniform3fv(U.uVoxSize, params.voxSize || WHOLE);
+      gl.uniform1f(U.uVoxMax, params.voxMax ?? 63); gl.uniform1f(U.uNearest, params.cells ? 1.0 : 0.0); gl.uniform1f(U.uAirOn, params.cells ? 0.0 : 1.0);
+      gl.uniform3fv(U.uGridLo, params.gridLo || WHOLE_LO); gl.uniform3fv(U.uGridSize, params.gridSize || WHOLE); gl.uniform4fv(U.uGridLook, params.gridLook || NO_GRID);
+      gl.uniform1f(U.uPix, 2 * Math.tan(0.5 * (params.fovY ?? 0.733)) / H);
+      gl.uniform4fv(U.uFloor, params.floor || FLOOR); gl.uniform1f(U.uStage, params.stage ?? 1.0);
+      gl.uniform4fv(U.uFade, params.fade || NO_FADE);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
   };
@@ -647,7 +737,8 @@ void main() {
 //                               lines (six numbers a line) and m (how many lines), box (the box's edge), radius (a
 //                               ball's), lineWidth, near (the nearest depth the camera holds), colour and lineColour
 //                               and back (three numbers each, linear light), fog (the two depths between which things
-//                               fade). Lengths are in one unit, whichever the page uses.
+//                               fade), keep (true: the picture already there is kept and the molecules are drawn
+//                               over it). Lengths are in one unit, whichever the page uses.
 export function createMoleculeDrawer(gl) {
   const balls = link(gl, MOL_VS, MOL_FS), lines = link(gl, LINE_VS, LINE_FS);
   const UB = {}, UL = {};
@@ -686,7 +777,7 @@ export function createMoleculeDrawer(gl) {
       gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true);
       const g = (x) => Math.pow(Math.max(0, x), 1 / 2.2);
       gl.clearColor(g(back[0]), g(back[1]), g(back[2]), 1); gl.clearDepth(1);
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.clear(o.keep ? gl.DEPTH_BUFFER_BIT : gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       const fog = o.fog || [0, 1e9];
       gl.useProgram(lines);
       gl.uniformMatrix4fv(UL.uView, false, view); gl.uniformMatrix4fv(UL.uProj, false, proj);

@@ -245,8 +245,8 @@ Read next:
   enters the battery at that touch.
 - `docs/`: the browser pages. The workbench, the atom viewers and the ladder are built on the
   committed WASM and the `holon-draw` drawing layer; the water cube runs a JavaScript
-  prototype of the cube's engine and, at the far end of its zoom, `holon-render`'s mW
-  molecules.
+  prototype of the cube's engine and, in its zoom, the kernel's clock module and then
+  `holon-render`'s mW molecules.
 - `LESSONS.md`: binding design rules distilled from measured failures. Read before writing
   any tier.
 - [GANTT.md](GANTT.md): the dependency graph and parallel work; [archive](archive/README.md) holds the earlier plans and logs
@@ -289,11 +289,15 @@ node docs/workbench/smoke.mjs
   (`engine/kernel/sheet5.bin`: steam, water and six ices), and mass, momentum and heat move
   between cells with the energy's books kept. Heat enters and leaves only through the cube's
   six faces, each held at a set temperature or closed. The picture draws what the engine
-  holds and adds no effect of its own. At the far end of the zoom the page shows 512 mW
-  molecules (`engine/crates/holon-render/src/mw_water.rs`) started from one cell's
-  temperature, phase and density: ordinary ice, and liquid water from 264 K to 500 K. The
-  cube's clock stands still meanwhile, and the molecules run about a trillion times slower
-  than real time. It is an engineering artifact: not a certified tier, and not the kernel.
+  holds and adds no effect of its own. The zoom runs from the whole cube to the molecules
+  with no cut: the prototype drawn closer down to 58 m; then the kernel's clock module
+  (`engine/kernel/kernel_s5t.wasm`), begun from the prototype's cells by the page's own rule
+  and placed one level finer 19 times, each level showing 9 times less time a second; then
+  512 mW molecules (`engine/crates/holon-render/src/mw_water.rs`) started from the clock's
+  finest cell: ordinary ice, and liquid water from 264 K to 500 K. The cube's clock stands
+  still while the zoom is closer than 175 m, and the molecules run about a trillion times
+  slower than real time. It is an engineering artifact: not a certified tier, and not the
+  kernel.
   The 64³ GPU fluid the page ran on before is in `docs/holon-draw/`. Details are in
   `STANCE.md`, "Engineering artifacts".
 

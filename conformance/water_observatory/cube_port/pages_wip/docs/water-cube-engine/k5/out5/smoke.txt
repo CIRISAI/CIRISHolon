@@ -1,22 +1,34 @@
-ok    the page's files are here (index.html, cube-draw.js, cube-engine.js, cube-molecules.js, walk-engine.js, sheet5.bin)
-ok    every element the page's script asks for is in the page (51 ids)
+ok    the page's files are here (index.html, cube-draw.js, cube-engine.js, cube-molecules.js, cube-zoom.js, walk-engine.js, sheet5.bin, kernel_s5t.wasm)
+ok    every element the page's script asks for is in the page (61 ids)
 ok    the page imports ./cube-draw.js
 ok    the page imports ./cube-engine.js
 ok    the page imports ./cube-molecules.js
+ok    the page imports ./cube-zoom.js
 ok    sheet5.bin is engine/kernel/sheet5.bin (2118808 bytes, sha256 1a7edd5460cf21d9ff57e40ef3990810b6be1f8758502719f5936c89016d630d)
-ok    walk-engine.js is what its sources build (100230 characters)
+ok    walk-engine.js is what its sources build (106834 characters)
 ok    no face held, set to 213 K, 40 s: no ice (0.00%), no heat through any face, the water at 300.00 K
-ok    no face held: the books close (the energy is off by 8.1e-15 of what is held), 100.00% of the water is kept, 0 cells are off the sheet
-ok    the top face held at 213 K, 40 s: 47.5% of the water is ice
-ok    the heat left through the top face (-7.062e+17 J into the water)
+ok    no face held: the books close (the energy is off by 1.2e-15 of what is held), 100.00% of the water is kept, 0 cells are off the sheet
+ok    the top face held at 213 K, 40 s: 47.3% of the water is ice
+ok    the heat left through the top face (-7.041e+17 J into the water)
 ok    no heat moved through the floor or a wall
-ok    the water at the top face is colder (221.6 K) than the water at the floor (291.9 K)
-ok    the top face held: the books close (the energy is off by 0.0e+0 of what is held), 100.00% of the water is kept, 0 cells are off the sheet
+ok    the water at the top face is colder (221.5 K) than the water at the floor (292.0 K)
+ok    the top face held: the books close (the energy is off by 6.5e-16 of what is held), 100.00% of the water is kept, 0 cells are off the sheet
 ok    the picture has no clock and no pattern of its own
-ok    no ice in the cube: the engine names no cell for ice, and names one for water (300.0 K, 999 kg/m3)
-ok    the top face held: the engine names a cell of ordinary ice (242.9 K, below freezing at 273.15 K; 921.2 kg/m3, lighter than the water's 1002.6)
+ok    no ice in the cube: the engine names no cell for ice, and names one for water (300.0 K, 998 kg/m3)
+ok    the top face held: the engine names a cell of ordinary ice (242.8 K, below freezing at 273.15 K; 921.2 kg/m3, lighter than the water's 1002.4)
 ok    every call the page makes of the molecule engine is in docs/workbench/holon_render.wasm (8 names), and the page's step of 5 fs is the engine's
-ok    512 molecules started from the ice cell (242.9 K, 921.2 kg/m3): their box holds 921.2 kg/m3, and 100 of 100 looks read a crystal (4.00 near neighbours each at the last)
-ok    512 molecules started from the water cell (300.0 K, 998.6 kg/m3): their box holds 998.6 kg/m3, and 100 of 100 looks read liquid (5.06 near neighbours each at the last)
+ok    512 molecules started from the ice cell (242.8 K, 921.2 kg/m3): their box holds 921.2 kg/m3, and 100 of 100 looks read a crystal (4.00 near neighbours each at the last)
+ok    512 molecules started from the water cell (300.0 K, 997.6 kg/m3): their box holds 997.6 kg/m3, and 100 of 100 looks read liquid (5.08 near neighbours each at the last)
 ok    the page shows no molecules for ice VI or for water that is hotter, colder, denser or thinner than was checked (264 K to 500 K, 831 to 1050 kg/m3), and shows them for ordinary ice and for water inside that
+ok    kernel_s5t.wasm is engine/kernel/kernel_s5t.wasm (80704 bytes, sha256 f7b3a19ae08661b1181466e8385cc0e6ddc9426463573cb8a823ec0c82f55ebc), and cube-zoom.js names that size and digest
+ok    every call the zoom makes of the kernel's clock is in that module (14 names)
+ok    one second shows 2.0e+10 seconds of heat at the cube's size, as the cube's engine runs it (2.0e+10), and 9 times fewer at each level down (10.4 months at level 21, 20.3 picoseconds at level 2)
+ok    the picture's window is 3^-lam of the cube's width at every lam from 0 to 24.73 (2474 of them tried; off by at most 4.4e-16 of the width), each window lies inside the one before it, and the zoom's place stays inside it
+ok    the clock is told what the cube's cells hold: of its 19,683 cells of the whole cube, the 8,748 that lie in a cube cell that is all ice or all liquid read so, each at its cube cell's kelvins from melting (0 do not); and in the first view (27 cells of 2.17 m) water lies under the ice, with the edge 1.159 cells up the view, where the cube's cell puts it (1.159; 65.2% of that cell is ice)
+ok    down every level from 21 to 2 with 80 ticks at each, and back up: the kernel's ledger of energy reads 0 by the page's own sum at each of 39 readings (0 do not), the kernel refused 0 calls, and it keeps the cells its brief says (19,761 at level 21, 20,255 at level 2; 0 readings differ)
+ok    after each hand-down every one of the 729 groups of 27 new cells adds up to 27 times the cell it came from, to the kernel's last unit (0 of 13851 do not; 1539 groups were given a sharp edge)
+ok    the edge of the ice is in the view at the focus at every level from 21 (58.5 m wide) to 2 (50.3 nm wide), and at level 2 the focus is in the ice; a zoom started 5 cells of the first view away from the edge finds it at once and keeps it at every level
+ok    on the way back out the address stays at every one of the 19 levels (the way out is the way in)
+ok    started in the water of the still pool (the middle of the cell the engine names, 300.0 K): every cell of every view from level 21 to 2 is liquid (0 are not) and at 300.00 K to 300.00 K, and the ledger reads 0 at each
+ok    at the surface of the still pool the clock's cells above the water are marked dry and drawn as nothing: 10,206 of the view's 19,683 cells, each of them above the surface and none below (0 are marked wrongly)
 water cube page: all lines hold

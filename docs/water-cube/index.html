@@ -110,6 +110,23 @@
       body:not(.no-info) canvas { width: calc(100% - 420px); }
     }
 
+    /* ---- the zoom: a strip that says how wide the picture is and how slowly its time runs ---- */
+    #zoom-strip { position: fixed; left: 10px; bottom: calc(var(--dock-h, 0px) + 12px); z-index: 4; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; max-width: min(340px, calc(100vw - 146px)); pointer-events: none; }
+    #zoom-strip > * { pointer-events: auto; }
+    #z-card { display: none; padding: 8px 12px 7px; border-radius: 13px; background: rgba(9, 17, 26, 0.66); border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 11.5px; line-height: 1.4; color: #cfe2ee; font-variant-numeric: tabular-nums; }
+    body.zoomed #z-card { display: block; }
+    #z-size { display: block; font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: 0.01em; }
+    #z-eng, #z-time { display: block; }
+    #z-time { color: var(--accent); font-weight: 600; }
+    #z-ruler { position: relative; height: 17px; margin-top: 7px; border-top: 1px solid var(--line); min-width: 216px; }
+    #z-ruler i { position: absolute; top: 0; width: 1px; height: 5px; background: var(--muted); }
+    #z-ruler span { position: absolute; top: 5px; font-size: 9.5px; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+    #z-ruler b { position: absolute; top: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); transform: translateX(-50%); box-shadow: 0 0 8px var(--accent); }
+    .z-btns { display: flex; gap: 6px; }
+    .z-btns button { border-radius: 999px; padding: 7px 13px; background: rgba(9, 17, 26, 0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); white-space: nowrap; }
+    body:not(.zoomed) #b-rise { display: none; }
+    body:not(.zoomed) .zoom-only { display: none; }
+
     /* ---- the zoom's far end: the molecules ---- */
     #mol-seg button.on { background: rgba(78, 195, 247, 0.30); }
     #mol-seg button.none { color: #7f97a8; }
@@ -129,16 +146,35 @@
   <div id="mol-card"></div>
   <button class="ui-open" id="ui-info-open" title="What the cube is doing now. Tap for the numbers."><span class="dot"></span><span id="phase-badge">STARTING</span></button>
   <button class="ui-open" id="ui-dock-open" title="Show the controls">☰ Controls</button>
+  <div id="zoom-strip">
+    <div id="z-card">
+      <b id="z-size"></b>
+      <span id="z-eng"></span>
+      <span id="z-time"></span>
+      <div id="z-ruler"></div>
+    </div>
+    <div class="z-btns">
+      <button id="b-dive" title="Flies in from the whole cube down to the molecules, with no cut. The cube's engine draws it first, then the kernel's heat clock on a mesh that goes finer at every step, then a model of molecules.">⤓ Zoom in</button>
+      <button id="b-rise" title="Flies back out to the whole cube">⤒ Back out</button>
+    </div>
+  </div>
 
   <section class="panel" id="hud-top">
     <div class="head"><b>Water cube</b><span id="s-scale">starting the engine…</span></div>
-    <div class="mol-only">
-      <h2>The molecules <small>the cube's clock stands still while you look</small></h2>
-      <p class="note" id="m-what">Getting the molecules…</p>
-      <p class="note" id="m-num"></p>
-      <p class="note" id="m-clock"></p>
-      <p class="note">Each ball is one whole water molecule, drawn at half its width so that you can see between the balls. A line joins two that are closer than 0.35 nm. The model is a simple one named mW, with one point for each molecule. Run at the cell's temperature and density, it stays ice where the cell is ice and stays liquid where the cell is liquid. Its ice starts as cubic ice, a close cousin of ordinary ice: each molecule has the same four neighbours, and only the layers are stacked another way. Molecules are shown for ordinary ice, and for liquid water from 264 K to 500 K. They are not shown for steam, for hotter water or for the heavy ices. At the density of the steam that Boil makes, the model's molecules clump into a drop, and real steam does not.</p>
-      <h2>The cube, as you left it</h2>
+    <div class="zoom-only">
+      <h2>The zoom <small id="z-head">a part of the cube, drawn closer</small></h2>
+      <p class="note" id="z-what"></p>
+      <p class="note" id="z-clock"></p>
+      <p class="note" id="z-led"></p>
+      <div class="mol-only">
+        <p class="note" id="m-what">Getting the molecules…</p>
+        <p class="note" id="m-num"></p>
+        <p class="note" id="m-clock"></p>
+        <p class="note">Each ball is one whole water molecule, drawn at half its width so that you can see between the balls. A line joins two that are closer than 0.35 nm. The model is a simple one named mW, with one point for each molecule. Run at the cell's temperature and density, it stays ice where the cell is ice and stays liquid where the cell is liquid. Its ice starts as cubic ice, a close cousin of ordinary ice: each molecule has the same four neighbours, and only the layers are stacked another way. Molecules are shown for ordinary ice, and for liquid water from 264 K to 500 K. They are not shown for steam, for hotter water or for the heavy ices. At the density of the steam that Boil makes, the model's molecules clump into a drop, and real steam does not.</p>
+      </div>
+      <p class="note">How the zoom works. Three engines hand the picture on, and it never cuts. Down to 58 m it is the cube's own engine, drawn closer. From 58 m to 17 nm it is the kernel's heat clock: 27 cells across the view, and bigger cells farther away, out to the cube's faces. Each step in, the page asks the kernel to place that mesh one level finer: 19 times on the way down. Every new cell takes the value of the cell it lies in, and the kernel's count of energy stays exact. Each level down, one second on your screen shows 9 times less time. The last step is a model of molecules. The thin lines on the glass are the engines' cells.</p>
+      <p class="note">What the zoom leaves out. Closer than 175 m the cube's clock stands still, and it goes on when you zoom back out. The heat clock knows heat and ordinary ice, and nothing else: no flow, no steam, no air, no pressure and no heavy ice. So the zoom goes past 58 m only in liquid water and ordinary ice. The clock is told the cube's heat and ice once, at 58 m, by this page's own rule. Far from the place you zoom to, the kernel keeps the cube in bigger cells. A cell that is partly frozen and lies between solid ice and liquid water holds the ice's edge. The page puts its ice against the solid ice, and the energy stays the same to the last unit. Slush is left spread out. Each finer view is one of the 27 parts of the view before it, so the edge can sit at a side of the picture. At small sizes the edge looks still, because the clock's time there runs so slowly. The molecules at the end are a separate model of water (called mW), not the kernel's own.</p>
+      <h2 id="z-left">The cube, as you left it</h2>
     </div>
     <div class="kv">
       <span>Water</span><b id="s-temp">300.0 K</b>
@@ -156,8 +192,8 @@
     <h2>What this is</h2>
     <p class="note">A box 1.58 km wide and 2.10 km tall, half full of water. The engine cuts it into cells and moves water, heat and push between them. Each cell looks up its state (steam, water or one of six kinds of ice) in a table of real water's measured numbers. Heat is run 20 billion times faster than the waves, so that a kilometre of ice forms while you watch.</p>
     <p class="note">The picture adds no effects of its own. The water, the ice and the steam are drawn where the engine holds them, and nothing moves unless the engine moves it. Water that holds steam is drawn whiter, by how much steam it holds. The glass, the ground and the lamps are a stage for the cube. The tiles on the floor are a ruler: each is 158 m across. Colours are labels: a held face is blue when it is cold and red when it is hot. Ordinary ice is drawn white, the ices heavier than water blue, and ice VII, the heaviest, amber, so that you can tell them apart. The real crystals are clear.</p>
-    <p class="note">Zoom all the way in and the page shows molecules, from one cell of the cube. Time slows about a trillion times there: one second on your screen is about a picosecond for the molecules.</p>
-    <p class="note">This engine is a JavaScript prototype. It is not the certified kernel, and the page claims no certified result. <a href="../">← CIRISHolon</a></p>
+    <p class="note">Zoom in and the picture goes from the whole cube down to molecules with no cut. Each step in shows 3 times the detail and slows the water's time 9 times: from 20 billion times faster than real time for the whole cube to about a trillion times slower among the molecules.</p>
+    <p class="note">The cube's engine is a JavaScript prototype. It is not the certified kernel. The middle of the zoom runs the kernel's own clock module, but what that clock is told comes from the prototype, by this page's own rule. The page claims no certified result. <a href="../">← CIRISHolon</a></p>
     <div class="row"><span class="grow"></span><button id="ui-info-close" title="Hide the readout">✕ Hide</button></div>
   </section>
 
@@ -221,16 +257,16 @@
         <h2>View and time</h2>
         <div class="ctrl">
           <label for="sl-zoom">Zoom</label>
-          <input id="sl-zoom" type="range" min="0" max="1" step="0.005" value="0.155" />
+          <input id="sl-zoom" type="range" min="0" max="1" step="0.001" value="0.2" />
           <span class="val" id="v-zoom">3.0 km</span>
         </div>
-        <div class="seg" id="mol-seg" title="Where the zoom goes when it reaches the molecules: into the cell of the cube that holds the most ice, or the most liquid water.">
+        <div class="seg" id="mol-seg" title="Where the zoom goes: to the edge of the ice, or into the cell that holds the most liquid water.">
           <button data-part="cube" class="on">Whole cube</button>
           <button data-part="ice">Ice</button>
           <button data-part="water">Water</button>
         </div>
-        <p id="mol-say">Zoom all the way in, or tap Ice or Water, to see the molecules of one cell. Time runs about a trillion times slower there.</p>
-        <div class="ctrl" title="How many seconds of the cube pass in one second of yours. Among the molecules: how many picoseconds. The engine gives what this device can.">
+        <p id="mol-say">Tap Ice or Water, or zoom in, to fly from the whole cube down to the molecules. The picture never cuts, and time slows at every step.</p>
+        <div class="ctrl" title="How many seconds of the cube pass in one second of yours. In the zoom it speeds the heat clock up or slows it down. Among the molecules it is picoseconds a second. The engine gives what this device can.">
           <label for="sl-speed">Time</label>
           <input id="sl-speed" type="range" min="0.05" max="10" step="0.05" value="1" />
           <span class="val" id="v-speed">1.00×</span>
@@ -255,6 +291,7 @@
     import { createCubeDrawer, createMoleculeDrawer } from "./cube-draw.js";
     import { FS_STEP, BOHR_A, molVerdict, loadMolecules, seedCell } from "./cube-molecules.js";
     import { startEngine } from "./cube-engine.js";
+    import * as Z from "./cube-zoom.js";
     /*END MODULES*/
 
     const $ = (id) => document.getElementById(id);
@@ -303,11 +340,13 @@
       tBoil: 373.13, tMelt: 273.15, rate: 0, asked: 0, gap: 0, most: 0, off: 0, guards: 0, guardHeat: 0, supercrit: false, dx: 0, dz: 0, failed: false, bubbles: 0, lidRate: 0, faces: null, heatRate: 0, parts: null };
     const cubeNow = () => walk.num || START;
 
-    const state = { yaw: 0.72, pitch: 0.44, zoom: 0.155, molPart: null, paused: false, tempK: 300, pressAtm: 1, speed: 1, gravG: 1, tiltX: 0, tiltY: 0, faces: "all", shake: false,
+    const state = { yaw: 0.72, pitch: 0.44, zoom: 0.2, molPart: null, paused: false, tempK: 300, pressAtm: 1, speed: 1, gravG: 1, tiltX: 0, tiltY: 0, faces: "all", shake: false,
       seedWhenCold: false, lastMs: performance.now(), fps: 60 };
 
     // ---- the camera: view-projection and its inverse for the raymarcher ----
     const vp = new Float32Array(16), invVP = new Float32Array(16), camPos = [0, 0, 10];
+    // the same camera as two matrices, for the molecules: the view (with the cube's tilt) and the projection
+    const mvM = new Float32Array(16), prM = new Float32Array(16);
     function invertMat4(m, out) {
       const a00=m[0],a01=m[1],a02=m[2],a03=m[3],a10=m[4],a11=m[5],a12=m[6],a13=m[7];
       const a20=m[8],a21=m[9],a22=m[10],a23=m[11],a30=m[12],a31=m[13],a32=m[14],a33=m[15];
@@ -353,24 +392,26 @@
       vp[4] = p0 * mv4;  vp[5] = p5 * mv5;  vp[6] = p10 * mv6;  vp[7] = -mv6;
       vp[8] = p0 * mv8;  vp[9] = p5 * mv9;  vp[10] = p10 * mv10; vp[11] = -mv10;
       vp[12] = p0 * mv12; vp[13] = p5 * mv13; vp[14] = p10 * mv14 + p14; vp[15] = -mv14;
+      mvM[0] = mv0; mvM[1] = mv1; mvM[2] = mv2; mvM[3] = 0; mvM[4] = mv4; mvM[5] = mv5; mvM[6] = mv6; mvM[7] = 0;
+      mvM[8] = mv8; mvM[9] = mv9; mvM[10] = mv10; mvM[11] = 0; mvM[12] = mv12; mvM[13] = mv13; mvM[14] = mv14; mvM[15] = 1;
+      prM.fill(0); prM[0] = p0; prM[5] = p5; prM[10] = p10; prM[11] = -1; prM[14] = p14;
     }
-    // how far the camera stands from the cube's middle, in the picture's units (the cube is 10 wide). On a tall
-    // screen it stands farther back, so the cube's width fits. The zoom's first part, up to Z_MOL, is the cube's;
-    // past Z_MOL the page shows molecules (below).
-    const Z_MOL = 0.62, Z_BACK = 0.59, ZOOM_HOME = 0.155, ZOOM_MOL = 0.64;
-    const camDist = (W, H) => 30 * Math.pow(0.30, Math.min(state.zoom, Z_MOL) / Z_MOL) * Math.max(1, 1.1 * H / W);
+    // The zoom slider has two parts. Its first fifth moves the camera: from far off to where the cube fills the
+    // view. The rest is the zoom itself, one number lam (cube-zoom.js): the picture shows a part of the cube 3^lam
+    // times smaller than the cube, around the place the zoom goes to. The camera then stays where it is, and the box
+    // on the screen holds that smaller part. On a tall screen the camera stands farther back, so the box's width fits.
+    const Z_WIN = 0.2, ZOOM_HOME = Z_WIN, DIST_FAR = 34, DIST_HOME = 22.2;
+    const lamOf = (z) => (z <= Z_WIN ? 0 : (z - Z_WIN) / (1 - Z_WIN) * Z.LAM_TOP);
+    const zOf = (lam) => Z_WIN + Math.max(0, Math.min(Z.LAM_TOP, lam)) / Z.LAM_TOP * (1 - Z_WIN);
+    const camDist = (W, H) => DIST_FAR * Math.pow(DIST_HOME / DIST_FAR, Math.min(state.zoom, Z_WIN) / Z_WIN) * Math.max(1, 1.1 * H / W);
 
     // ---- the pointer: one finger or the mouse turns the view (or shakes the cube); two fingers or the wheel zoom ----
     const KM_PER_UNIT = 0.15786;   // the cube's 1.5786 km across is 10 units of the picture
-    function setZoom(z) {
+    // the slider's place; the picture follows it in the frame loop (zoomStep), never faster than it can show
+    function setZoom(z, byHand = true) {
       state.zoom = Math.max(0, Math.min(1, z));
       $("sl-zoom").value = state.zoom.toFixed(3);
-      const wantMol = state.zoom >= (mol.on ? Z_BACK : Z_MOL);   // a little play at the border, so that a hand resting on it does not flip the view
-      if (wantMol && !mol.on) enterMol(); else if (!wantMol && mol.on) leaveMol();
-      const W = canvas.clientWidth || 1, H = canvas.clientHeight || 1;
-      $("v-zoom").textContent = mol.on
-        ? `${(2 * Math.tan(21 * Math.PI / 180) * molDist(W, H) / 10).toFixed(1)} nm tall`
-        : `${(2 * Math.tan(21 * Math.PI / 180) * camDist(W, H) * KM_PER_UNIT).toFixed(1)} km tall`;
+      if (byHand) { zoom.dive = 0; zoom.after = null; }   // a hand on the zoom ends the page's own flight
     }
     const fingers = new Map(); let pinch = 0;
     canvas.addEventListener("contextmenu", (e) => e.preventDefault());
@@ -384,10 +425,10 @@
       const dx = e.clientX - f.x, dy = e.clientY - f.y; f.x = e.clientX; f.y = e.clientY;
       if (fingers.size >= 2) {
         const [a, b] = [...fingers.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (pinch > 0 && d > 0) setZoom(state.zoom + Math.log(d / pinch) * 0.45);
+        if (pinch > 0 && d > 0) setZoom(state.zoom + Math.log(d / pinch) * (state.zoom > Z_WIN ? 0.13 : 0.3));   // spreading two fingers to 4 times as far apart goes 5 or 6 steps in
         pinch = d; return;
       }
-      if (f.shaking && !mol.on) {
+      if (f.shaking && !zoom.held) {
         const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
         walk.shove((dx * -sy + dy * -cy) * 0.84, (dx * cy + dy * -sy) * 0.84, -dy * 0.25);
       } else {
@@ -398,7 +439,7 @@
     const lift = (e) => { fingers.delete(e.pointerId); pinch = 0; };
     canvas.addEventListener("pointerup", lift);
     canvas.addEventListener("pointercancel", lift);
-    canvas.addEventListener("wheel", (e) => { e.preventDefault(); setZoom(state.zoom - e.deltaY * 0.0008); }, { passive: false });
+    canvas.addEventListener("wheel", (e) => { e.preventDefault(); setZoom(state.zoom - e.deltaY * (state.zoom > Z_WIN ? 0.00025 : 0.0008)); }, { passive: false });
 
     // ---- a held face's colour: blue when it is cold, pale when it is mild, orange to red when it is hot ----
     function plateColour(T) {
@@ -445,7 +486,7 @@
     const setGrav = (g) => { state.gravG = g; $("sl-grav").value = g; $("v-grav").textContent = `${g.toFixed(2)} G`; };
     const setTilt = (x, y) => { state.tiltX = x; state.tiltY = y; $("sl-tx").value = x; $("v-tx").textContent = `${x}°`; $("sl-ty").value = y; $("v-ty").textContent = `${y}°`; };
     // the cube's time is in seconds of the cube a second; the molecules' is in picoseconds a second
-    const showSpeed = () => { $("v-speed").textContent = mol.on ? `${state.speed.toFixed(2)} ps/s` : `${state.speed.toFixed(2)}×`; };
+    const showSpeed = () => { $("v-speed").textContent = zoom.lam >= Z.K_MOL ? `${state.speed.toFixed(2)} ps/s` : `${state.speed.toFixed(2)}×`; };
     const setSpeed = (s) => { state.speed = s; $("sl-speed").value = s; showSpeed(); };
     const clearScene = () => { for (const b of $("scenes").children) b.classList.remove("on"); };
     $("sl-temp").addEventListener("input", (e) => { setTemp(Number(e.target.value)); clearScene(); });
@@ -470,7 +511,7 @@
     };
     function playScene(name) {
       const s = SCENES[name]; if (!s) return;
-      if (mol.on) setZoom(ZOOM_HOME);   // a scene is the cube's: the view goes back to it
+      if (lamOf(state.zoom) > 0 || zoom.lam > 0) { zoom.after = null; zoom.dive = -1; }   // a scene is the cube's: the view flies back out to it
       if (s.p !== undefined) setPress(s.p);
       state.faces = s.faces; setTemp(s.T); state.seedWhenCold = Boolean(s.seed);
       for (const b of $("scenes").children) b.classList.toggle("on", b.dataset.scene === name);
@@ -490,7 +531,7 @@
       $("b-pause").classList.toggle("on", state.paused);
     });
     function startAgain(n) {
-      if (mol.on) setZoom(ZOOM_HOME);
+      zoomReset(); setZoom(ZOOM_HOME);   // the cube starts again, so the zoom's own engines are dropped
       setTilt(0, 0); setGrav(1); setPress(1); setSpeed(1); state.faces = "all"; setTemp(300); state.seedWhenCold = false;
       clearScene(); $("scene-say").textContent = "A fresh pool at 300 K (27 °C) under 1 atm, given one small push so that its surface moves. Pick a scene, or set the heat and the pressure yourself.";
       engineError = null;
@@ -557,31 +598,68 @@
       $("s-run").innerHTML = `Running at <b>${c.rate.toFixed(c.rate < 10 ? 1 : 0)}×</b> real time` + (state.speed !== 1 ? ` (asked ${state.speed.toFixed(2)}×)` : "") + ` · <b id="s-fps">${Math.round(state.fps)}</b> pictures a second · ${walk.onPage ? "no worker here: the engine shares the page's thread" : "the engine runs in a worker"} · heat runs ${c.heatRate > 0 ? (c.heatRate / 1e9).toFixed(0) + " billion times" : "0 times"} faster than the waves`;
     }
 
-    // ---- the zoom's far end: the molecules ----
-    // Past Z_MOL the zoom shows molecules in place of the cube, started from one cell of the cube and run by the
-    // repository's mW engine (cube-molecules.js says which cells, and why not the others). The page runs as many of
-    // their steps as give the picoseconds a second the Time slider asks for (the device gives what it can), and the
-    // cube's clock stands still meanwhile. A ball is drawn 1.4 angstroms wide, half the 2.8 angstroms between two
-    // neighbours in ice, so that the eye can pass between the balls; a line joins two molecules closer than 3.5
+    // ---- the zoom ----
+    // One number, zoom.lam, says how far in the picture is: it shows a part of the cube 3^lam times smaller than the
+    // cube (cube-zoom.js). The slider says where the hand wants it. The picture follows, a few steps a second at
+    // most, so it never cuts, and it waits at three gates until what lies past each is ready:
+    //   0     the place the zoom goes to: the edge of the ice, or the cell with the most liquid water (pickFocus),
+    //         found in the cube's cells as they stand.
+    //   3     the kernel's heat clock. From 2 on the cube's clock stands still. The page takes the cube's cells once
+    //         more, finds the place again and begins the clock's mesh from them (Mesh.begin). Where the place is not
+    //         liquid water or ordinary ice, the zoom stops here and a card says why.
+    //   23    the molecules, started from the clock's finest cell at the place.
+    // Under 3 the cube's own fields are drawn through a window. From 3 to 23 the clock's 27 x 27 x 27 cells are
+    // drawn: the mesh is placed one level finer for each 1 of lam (Mesh.walkTo) and ticked TICKS_A_SECOND times a
+    // second, times the Time slider. Past 23 the molecules are drawn inside the cells, and the cells fade.
+    const K_HOLD = 2, FLY_IN = 5, FLY_OUT = 9, DIVE_IN = 1.0, DIVE_OUT = 6.0;   // steps of lam; the rest are steps a second
+    const BACK = [0.003, 0.006, 0.011], BACK_SRGB = BACK.map((x) => Math.pow(x, 1 / 2.2));
+    const zoom = { lam: 0, part: null, focus: null, parts: null, cells: null, stage: "none", held: false, heldAt: 0, token: 0, verdict: null, mesh: null, src: null, a: null,
+      clockLoading: null, digest: "", owed: 0, tickMs: 0.3, winTicks: 0, winMs: 0, rate: 0, dirty: false, dive: 0, after: null, led: null, ledMs: 0, err: null, cardFor: "", until: 0 };
+    const meshAtlas = new Float32Array(512 * Z.ATLAS_ROWS * 4);
+    window.__zoom = zoom;
+    const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+    // The molecules at the zoom's end, run by the repository's mW engine (cube-molecules.js says where they are shown
+    // and why not elsewhere). The page runs as many of their steps as give the picoseconds a second the Time slider
+    // asks for (the device gives what it can). A ball is drawn 1.4 angstroms wide, half the 2.8 angstroms between
+    // two neighbours in ice, so that the eye can pass between the balls; a line joins two molecules closer than 3.5
     // angstroms and is 0.3 angstroms wide.
     const NEAR_A = 3.5, BALL_A = 0.70, LINE_A = 0.30;
-    const mol = { w: null, loading: null, on: false, heldAt: 0, part: null, src: null, ready: false, wait: false, settle: 0, settle0: 1, n: 0, L: 0, near: 0.5,
+    const mol = { w: null, loading: null, src: null, kind: "water", ready: false, failed: null, settle: 0, settle0: 1, n: 0, L: 0,
       pos: new Float32Array(3 * 4096), lines: new Float32Array(6 * 16384), m: 0, pairs: new Uint16Array(2 * 16384), np: 0, tick: 0,
       owed: 0, steps: 0, ps: 0, winSteps: 0, winMs: 0, msStep: 2 };
+    window.__mol = mol;
     let molDrawer = null;
-    const molView = new Float32Array(16), molProj = new Float32Array(16);
+    try { molDrawer = createMoleculeDrawer(gl); } catch (e) { fail("The molecules' picture did not start: " + e.message); throw e; }
+    const molView = new Float32Array(16);
     const card = (title, text) => {
       const el = $("mol-card"); if (!title) { el.style.display = "none"; return; }
       el.textContent = ""; const b = document.createElement("b"); b.textContent = title; el.appendChild(b); el.appendChild(document.createTextNode(text)); el.style.display = "block";
     };
+    const bytesOf = (id) => { const el = $(id); if (!el) return null; const t = atob(el.textContent.trim()), b = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) b[i] = t.charCodeAt(i); return b.buffer; };
     function loadMol() {
       if (!mol.loading) mol.loading = (async () => {
-        const inline = $("mw-wasm-b64"); let bytes;
-        if (inline) { const t = atob(inline.textContent.trim()), b = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) b[i] = t.charCodeAt(i); bytes = b.buffer; }
-        else { const r = await fetch(new URL("../workbench/holon_render.wasm", import.meta.url)); if (!r.ok) throw new Error("the molecule engine did not load (answer " + r.status + ")"); bytes = await r.arrayBuffer(); }
+        let bytes = bytesOf("mw-wasm-b64");
+        if (!bytes) { const r = await fetch(new URL("../workbench/holon_render.wasm", import.meta.url)); if (!r.ok) throw new Error("the molecule engine did not load (answer " + r.status + ")"); bytes = await r.arrayBuffer(); }
         mol.w = await loadMolecules(bytes); return mol.w;
       })();
       return mol.loading;
+    }
+    // The kernel's clock: the module the repository's gates check. Its size is checked here, and where the browser
+    // can hash, its digest too.
+    function loadClock() {
+      if (!zoom.clockLoading) zoom.clockLoading = (async () => {
+        let bytes = bytesOf("clock-wasm-b64");
+        if (!bytes) { const r = await fetch(new URL("./" + Z.KERNEL.file, import.meta.url)); if (!r.ok) throw new Error("the kernel's clock did not load (answer " + r.status + ")"); bytes = await r.arrayBuffer(); }
+        if (bytes.byteLength !== Z.KERNEL.size) throw new Error("the kernel module here is " + bytes.byteLength + " bytes, and the repository's is " + Z.KERNEL.size);
+        if (window.crypto && crypto.subtle) {
+          const h = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))).map((x) => x.toString(16).padStart(2, "0")).join("");
+          if (h !== Z.KERNEL.sha256) throw new Error("the kernel module here is not the repository's: its digest differs");
+          zoom.digest = h;
+        }
+        return Z.loadClock(bytes);
+      })();
+      return zoom.clockLoading;
     }
     function pickPart(c) {
       if (state.molPart) return state.molPart;
@@ -589,73 +667,99 @@
       for (const part of order) if (molVerdict(part, c.parts).ok) return part;
       return order[0];
     }
+    const zoomedIn = () => zoom.lam > 0 || lamOf(state.zoom) > 0;
     function showMolSeg(c) {
+      const zoomed = zoomedIn();
       for (const b of $("mol-seg").children) {
         const part = b.dataset.part;
-        b.classList.toggle("on", part === "cube" ? !mol.on : mol.on && mol.part === part);
+        b.classList.toggle("on", part === "cube" ? !zoomed : zoomed && zoom.part === part);
         if (part !== "cube") b.classList.toggle("none", !molVerdict(part, c.parts).ok);
       }
-      $("mol-say").textContent = mol.on
-        ? "You are looking at molecules. The cube's clock stands still. Tap Whole cube, or zoom out, to go back."
-        : "Zoom all the way in, or tap Ice or Water, to see the molecules of one cell. Time runs about a trillion times slower there.";
+      $("mol-say").textContent = !zoomed ? "Tap Ice or Water, or zoom in, to fly from the whole cube down to the molecules. The picture never cuts, and time slows at every step."
+        : zoom.held ? "You are zoomed in, and the cube's clock stands still. Tap Whole cube, or zoom out, to go back."
+        : "You are zoomed in. Closer than 175 m the cube's clock stands still. Tap Whole cube, or zoom out, to go back.";
     }
-    // The molecules are taken from the cube as it stands once its clock has stopped: from the first picture the engine
-    // sends after the stop (or, if none comes within two seconds, from the last one it sent).
-    const cubeStands = () => { const u = walk.num; return !!(u && u.parts !== undefined && (u.paused || performance.now() - mol.heldAt > 2000)); };
-    function startMol(part) {
-      const c = cubeNow();
-      mol.ready = false; mol.wait = false; mol.part = part; mol.src = null; mol.steps = 0; mol.ps = 0; mol.winSteps = 0; mol.winMs = 0; mol.owed = 0;
-      $("m-what").textContent = "Getting the molecules…"; $("m-num").textContent = ""; $("m-clock").textContent = "";
-      if (!cubeStands()) { mol.wait = true; card("Stopping the cube's clock", "The molecules come from one cell of the cube as it stands. One moment."); return; }
-      if (!part) part = mol.part = pickPart(c);
-      showMolSeg(c);
-      const v = molVerdict(part, c.parts);
-      if (!v.ok) { card(v.title, v.why); $("m-what").textContent = v.title + ". " + v.why; return; }
-      card("Getting the molecules", "Loading the molecule engine…");
-      const src = { ...c.parts[part], n: c.n };
+    // The cube stands once its clock has stopped: at the first picture the engine sends after the stop (or, if none
+    // comes within two seconds, at the last one it sent).
+    const cubeStands = () => { const u = walk.num; return !!(u && u.parts !== undefined && (u.paused || performance.now() - zoom.heldAt > 2000)); };
+    function dropMol() {
+      if ((mol.src || mol.ready) && mol.w) mol.w.holon_mw_disable();
+      mol.src = null; mol.ready = false; mol.settle = 0; mol.failed = null;
+    }
+    // back under K_HOLD: the clock's mesh and the molecules are dropped, and the cube goes on from where it stood
+    function release() {
+      zoom.token++; dropMol(); zoom.mesh = null; zoom.edge = null; zoom.verdict = null; zoom.err = null; zoom.led = null; zoom.rate = 0; zoom.owed = 0; zoom.src = null;
+      if (zoom.held) { walk.hold(false); zoom.held = false; }
+    }
+    function zoomReset() {
+      release(); zoom.stage = "none"; zoom.focus = null; zoom.cells = null; zoom.parts = null; zoom.part = null; zoom.a = null; zoom.lam = 0; zoom.dive = 0; zoom.after = null;
+      card(null); zoom.cardFor = ""; body.classList.remove("zoomed", "mol");
+    }
+    // what the later engines are started from: the cube's cell at the place, read as molVerdict reads a part
+    function sourceOf(cells, focus, parts) {
+      const src = Z.focusSource(cells, focus);
+      if (!(src.rho > 0) && parts[focus.part]) src.rho = parts[focus.part].rho;
+      return src;
+    }
+    // the zoom's stages: none, focus (asking for the cells), fly, holding, cells, clock, mesh, refused, failed
+    function zoomStages(want, c) {
+      const st = zoom.stage;
+      if (st === "none") {
+        if (!(want > 0) || !c.parts) return;
+        const part = pickPart(c); zoom.part = part;
+        if (!c.parts[part]) {                                  // no ice, or no liquid water, in the cube now
+          zoom.verdict = molVerdict(part, c.parts); zoom.stage = "refused"; zoom.until = performance.now() + 5000; zoom.dive = 0; setZoom(ZOOM_HOME, false); return;
+        }
+        zoom.stage = "focus"; const token = ++zoom.token, parts = c.parts;
+        walk.cells().then((cells) => {
+          if (token !== zoom.token) return;
+          const f = Z.pickFocus(cells, part, parts); if (!f) { zoomReset(); return; }
+          zoom.cells = cells; zoom.parts = parts; zoom.focus = f; zoom.a = f.address; zoom.stage = "fly";
+        });
+        return;
+      }
+      if (st === "refused" && !zoom.focus && performance.now() > zoom.until) { zoomReset(); return; }
+      if (st === "fly" && Math.max(want, zoom.lam) >= K_HOLD) { walk.hold(true); zoom.held = true; zoom.heldAt = performance.now(); zoom.stage = "holding"; return; }
+      if (st === "holding" && cubeStands()) {
+        zoom.stage = "cells"; const token = ++zoom.token, part = zoom.part;
+        walk.cells().then((cells) => {
+          if (token !== zoom.token) return;
+          const parts = cubeNow().parts || zoom.parts, f = parts[part] ? Z.pickFocus(cells, part, parts) : null;
+          if (!f) { zoom.verdict = molVerdict(part, parts); zoom.stage = "refused"; return; }
+          const src = sourceOf(cells, f, parts), v = molVerdict(part, { [part]: src });
+          zoom.cells = cells; zoom.parts = parts; zoom.focus = f; zoom.a = f.address; zoom.src = src;
+          if (!v.ok) { zoom.verdict = v; zoom.stage = "refused"; return; }
+          zoom.stage = "clock";
+          loadClock().then((X) => {
+            if (token !== zoom.token) return;
+            try { zoom.mesh = new Z.Mesh(X).begin(cells, f.address, cubeNow().faces, src.tMelt, part === "ice"); zoom.a = zoom.mesh.a; zoom.dirty = true; zoom.led = null; zoom.ledMs = 0; zoom.edge = zoom.mesh.edgeWhere(); zoom.stage = "mesh"; }
+            catch (e) { zoom.err = String((e && e.message) || e); zoom.stage = "failed"; }
+          }, (e) => { if (token === zoom.token) { zoom.err = String((e && e.message) || e); zoom.stage = "failed"; } });
+        });
+      }
+    }
+    // how far in the picture may go now
+    function gateNow() {
+      const st = zoom.stage;
+      if (st === "none" || st === "focus") return 0;
+      if (st === "refused" || st === "failed") return zoom.focus ? Z.K_MESH : 0;
+      if (st === "mesh") return mol.ready ? Z.LAM_TOP : Z.K_MOL;
+      return Z.K_MESH;
+    }
+    // the molecules, from the clock's finest cell at the place: ice where half of that cell or more is ice
+    function startMol() {
+      const m = zoom.mesh, fc = m.focusCell, kind = m.ice[fc] >= 0.5 ? "ice" : "water", cells = zoom.cells, parts = zoom.parts, s0 = zoom.src;
+      const ci = (s0.cell[2] * s0.n + s0.cell[1]) * s0.n + s0.cell[0];
+      let rho = kind === "ice" ? cells.RI[ci] : cells.RL[ci]; if (!(rho > 0) && parts[kind]) rho = parts[kind].rho;
+      const src = { T: m.temp[fc], rho, kind: kind === "ice" ? (cells.ICE[ci] || 2) : 1, p: s0.p, cell: s0.cell, n: s0.n, share: m.ice[fc] };
+      const v = rho > 0 ? molVerdict(kind, { [kind]: src }) : { ok: false, title: "No molecules are shown here", why: "The cube's cell gives no weight for this " + (kind === "ice" ? "ice" : "water") + "." };
+      if (!v.ok) { mol.failed = v; return; }
+      mol.src = src; mol.kind = kind; mol.ready = false; mol.steps = 0; mol.ps = 0; mol.winSteps = 0; mol.winMs = 0; mol.owed = 0; mol.settle = -1;   // -1: the engine is still loading
       loadMol().then((w) => {
-        if (!mol.on || mol.part !== part) return;
-        const seeded = seedCell(w, part, src);
-        mol.n = seeded.n; mol.L = seeded.L; mol.src = src; mol.np = 0; mol.m = 0; mol.tick = 0;
-        mol.settle = seeded.settle; mol.settle0 = mol.settle;   // steps before the molecules are shown: they undo the start's own order
-        setZoom(state.zoom);
-      }, (e) => { if (mol.on) card("The molecules did not start", String((e && e.message) || e)); });
-    }
-    function enterMol() {
-      mol.on = true; body.classList.add("mol");
-      try { if (!molDrawer) molDrawer = createMoleculeDrawer(gl); } catch (e) { fail("The molecules' picture did not start: " + e.message); throw e; }
-      walk.hold(true); mol.heldAt = performance.now();   // the cube's clock stops where it is
-      showSpeed(); mol.part = null; startMol(state.molPart);
-    }
-    function leaveMol() {
-      mol.on = false; mol.ready = false; mol.src = null; body.classList.remove("mol"); card(null);
-      if (mol.w) mol.w.holon_mw_disable();
-      walk.hold(false);
-      showSpeed(); readout(cubeNow()); showMolSeg(cubeNow());
-    }
-    $("mol-seg").addEventListener("click", (e) => {
-      const part = e.target.dataset.part; if (!part) return;
-      if (part === "cube") { state.molPart = null; if (mol.on) setZoom(ZOOM_HOME); return; }
-      state.molPart = part;
-      if (mol.on) startMol(part); else setZoom(Math.max(state.zoom, ZOOM_MOL));
-    });
-    // how far the molecules' camera stands from the middle of their box, in angstroms: the whole box at the near end
-    // of their part of the zoom, a few molecules at the far end
-    function molDist(W, H) {
-      const zf = Math.max(0, Math.min(1, (state.zoom - Z_MOL) / (1 - Z_MOL)));
-      return (mol.L || 25) * 3.0 * Math.pow(0.32, zf) * Math.max(1, 1.1 * H / W);
-    }
-    // the molecules' camera: it looks at the box's middle (z is up), 42 degrees top to bottom
-    function molCamera(yaw, pitch, dist, aspect, L) {
-      const cp = Math.cos(pitch), sp = Math.sin(pitch), ex = dist * cp * Math.cos(yaw), ey = dist * cp * Math.sin(yaw), ez = dist * sp;
-      let fx = -ex, fy = -ey, fz = -ez; const fl = Math.hypot(fx, fy, fz) || 1; fx /= fl; fy /= fl; fz /= fl;
-      let rx = fy, ry = -fx; const rl = Math.hypot(rx, ry) || 1; rx /= rl; ry /= rl;
-      const ux = ry * fz, uy = -rx * fz, uz = rx * fy - ry * fx, V = molView, P = molProj;
-      V[0] = rx; V[1] = ux; V[2] = -fx; V[3] = 0; V[4] = ry; V[5] = uy; V[6] = -fy; V[7] = 0; V[8] = 0; V[9] = uz; V[10] = -fz; V[11] = 0;
-      V[12] = -(rx * ex + ry * ey); V[13] = -(ux * ex + uy * ey + uz * ez); V[14] = fx * ex + fy * ey + fz * ez; V[15] = 1;
-      const f = 1 / Math.tan(21 * Math.PI / 180), near = Math.max(0.5, dist * 0.02), far = dist + 2 * L, nf = 1 / (near - far);
-      mol.near = near;
-      P.fill(0); P[0] = f / aspect; P[5] = f; P[10] = (far + near) * nf; P[11] = -1; P[14] = 2 * far * near * nf;
+        if (mol.src !== src) return;
+        const seeded = seedCell(w, kind, src);
+        mol.n = seeded.n; mol.L = seeded.L; mol.np = 0; mol.m = 0; mol.tick = 0; mol.settle = seeded.settle; mol.settle0 = seeded.settle;   // steps before they are shown: they undo the start's own order
+      }, (e) => { if (mol.src === src) { mol.src = null; mol.failed = { ok: false, title: "The molecules did not start", why: String((e && e.message) || e) }; } });
     }
     // where the molecules are now, from the box's middle, and the lines between near ones
     function readMol() {
@@ -682,86 +786,240 @@
       }
       mol.m = m;
     }
-    const MOL_LOOK = { ice: { colour: [0.60, 0.85, 1.00], line: [0.36, 0.58, 0.74] }, water: { colour: [0.13, 0.46, 0.93], line: [0.16, 0.34, 0.56] } };
-    function molFrame(W, H, dtClock) {
-      const c = cubeNow(), w = mol.w;
-      if (mol.wait && cubeStands()) startMol(mol.part || pickPart(c));
-      const L = mol.L || 25, dist = molDist(W, H), fog = [dist - 0.7 * L, dist + 0.9 * L];
-      molCamera(state.yaw, state.pitch, dist, W / H, L);
-      if (!mol.src || !w) { molDrawer.draw(W, H, molView, molProj, { n: 0, m: 0, box: 0, near: mol.near }); return; }
-      if (mol.settle > 0) {
+
+    // one frame of the zoom: the page's own flight, the stages and gates, the clock's mesh and its ticks, the molecules
+    function zoomStep(dt, dtClock, c) {
+      let want = lamOf(state.zoom);
+      // the page's own flight moves the slider: in at DIVE_IN steps a second, waiting at a gate; out at DIVE_OUT
+      if (zoom.dive > 0) {
+        if (state.zoom < Z_WIN) setZoom(Math.min(Z_WIN, state.zoom + 0.3 * dt), false);            // first the camera comes to the cube
+        else {
+          const end = Z.lamEnd(mol.L || 25), gate = Math.max(gateNow(), zoom.stage === "none" || zoom.stage === "focus" ? 0.05 : 0);
+          if (zoom.stage === "failed" || (zoom.stage === "refused" && want >= gateNow()) || mol.failed || want >= end) zoom.dive = 0;
+          else { const next = Math.min(want + DIVE_IN * dt, Math.max(gate, want), end); if (next > want) { setZoom(zOf(next), false); want = next; } }
+        }
+      } else if (zoom.dive < 0) {
+        want = Math.max(0, want - DIVE_OUT * dt); setZoom(Math.min(state.zoom, zOf(want)), false);
+        if (want <= 0 && zoom.lam <= 0) {
+          const next = zoom.after; zoomReset(); state.molPart = next || null;
+          if (next) zoom.dive = 1;
+        }
+      }
+      zoomStages(want, c);
+      const lim = Math.min(want, gateNow()), d = lim - zoom.lam;
+      zoom.lam = Math.abs(d) < 1e-6 ? lim : zoom.lam + Math.max(-FLY_OUT * dt, Math.min(FLY_IN * dt, d));
+      if (zoom.stage !== "none" && zoom.dive >= 0 && want <= 0 && zoom.lam <= 0 && !(zoom.stage === "refused" && !zoom.focus)) zoomReset();
+      else if (zoom.held && want < K_HOLD - 0.15 && zoom.lam < K_HOLD - 0.15) { release(); zoom.stage = "fly"; }
+
+      // the clock's mesh: placed at the level the picture is at, and ticked
+      const m = zoom.mesh;
+      if (m) {
+        try {
+          const fWant = Z.fineLevel(Math.max(zoom.lam, Z.K_MESH));
+          if (m.f !== fWant) { m.walkTo(fWant); zoom.a = m.a; zoom.dirty = true; zoom.owed = 0; zoom.edge = m.edgeWhere(); }
+          const ticking = zoom.lam >= Z.K_MESH && zoom.lam < Z.K_MOL && !state.paused;
+          if (ticking) {
+            zoom.owed = Math.min(zoom.owed + Z.TICKS_A_SECOND * state.speed * dtClock, 400);
+            let n = Math.floor(zoom.owed); const most = Math.max(1, Math.floor(7 / zoom.tickMs));
+            if (n > most) { n = most; zoom.owed = n; }   // the device gives what it can, and what it cannot give is not owed
+            if (n >= 1) { const t0 = performance.now(); m.tick(n); zoom.tickMs = 0.8 * zoom.tickMs + 0.2 * (performance.now() - t0) / n; zoom.owed -= n; zoom.winTicks += n; m.read(); zoom.dirty = true; }
+          }
+          zoom.winMs += dtClock * 1000;
+          if (zoom.winMs >= 1000) { const r = 1000 * zoom.winTicks / zoom.winMs; zoom.rate = ticking ? (zoom.rate > 0 ? 0.5 * zoom.rate + 0.5 * r : r) : 0; zoom.winMs = 0; zoom.winTicks = 0; }
+          if (zoom.dirty) { Z.cellsToAtlas(meshAtlas, m.ice, m.temp, m.dry); drawer.uploadCells(meshAtlas, Z.ATLAS_ROWS); zoom.dirty = false; }
+          zoom.ledMs += dtClock * 1000;
+          if (zoom.lam >= Z.K_MESH && (zoom.led === null || zoom.ledMs >= 1000)) { zoom.led = m.ledger(); zoom.ledMs = 0; zoom.edge = m.edgeWhere(); }
+        } catch (e) { zoom.err = String((e && e.message) || e); zoom.stage = "failed"; zoom.mesh = null; }
+      }
+
+      // the molecules: started when the mesh is at its finest level, a step before they are shown
+      if (zoom.mesh && zoom.stage === "mesh" && zoom.mesh.f === Z.F_MIN && zoom.lam >= Z.K_MOL - 1 && !mol.src && !mol.failed) startMol();
+      if ((mol.src || mol.failed) && (zoom.lam < Z.K_MOL - 1.2 || !zoom.mesh)) dropMol();
+      if (mol.src && mol.settle > 0) {
         const t0 = performance.now();
-        while (mol.settle > 0 && performance.now() - t0 < 10) { const k = Math.min(4, mol.settle); w.holon_mw_step(k); mol.settle -= k; }
-        card("Getting the molecules", `Bringing ${mol.n} molecules to the cell's state… ${Math.round(100 * (1 - mol.settle / mol.settle0))}%`);
-        molDrawer.draw(W, H, molView, molProj, { n: 0, m: 0, box: L, fog, near: mol.near });
-        if (mol.settle <= 0) { card(null); mol.ready = true; mol.winMs = 0; mol.winSteps = 0; mol.owed = 0; }
-        return;
+        while (mol.settle > 0 && performance.now() - t0 < 6) { const k = Math.min(4, mol.settle); mol.w.holon_mw_step(k); mol.settle -= k; }
+        if (mol.settle <= 0) { mol.ready = true; mol.winMs = 0; mol.winSteps = 0; mol.owed = 0; readMol(); }
       }
-      if (!state.paused) {
-        mol.owed = Math.min(mol.owed + state.speed * (1000 / FS_STEP) * dtClock, 48);
-        let k = Math.floor(mol.owed); const most = Math.max(1, Math.floor(9 / mol.msStep));
-        if (k > most) { k = most; mol.owed = k; }   // the device gives what it can, and what it cannot give is not owed
-        if (k >= 1) { const t0 = performance.now(); w.holon_mw_step(k); mol.msStep = 0.85 * mol.msStep + 0.15 * (performance.now() - t0) / k; mol.owed -= k; mol.steps += k; mol.winSteps += k; }
+      if (mol.ready && zoom.lam >= Z.K_MOL) {
+        if (!state.paused) {
+          mol.owed = Math.min(mol.owed + state.speed * (1000 / FS_STEP) * dtClock, 48);
+          let k = Math.floor(mol.owed); const most = Math.max(1, Math.floor(9 / mol.msStep));
+          if (k > most) { k = most; mol.owed = k; }   // the device gives what it can
+          if (k >= 1) { const t0 = performance.now(); mol.w.holon_mw_step(k); mol.msStep = 0.85 * mol.msStep + 0.15 * (performance.now() - t0) / k; mol.owed -= k; mol.steps += k; mol.winSteps += k; }
+        }
+        mol.winMs += dtClock * 1000;
+        if (mol.winMs >= 1000) { const r = mol.winSteps * FS_STEP / mol.winMs; mol.ps = mol.ps > 0 ? 0.5 * mol.ps + 0.5 * r : r; mol.winMs = 0; mol.winSteps = 0; }
+        readMol();
       }
-      mol.winMs += dtClock * 1000;
-      if (mol.winMs >= 1000) { const r = mol.winSteps * FS_STEP / mol.winMs; mol.ps = mol.ps > 0 ? 0.5 * mol.ps + 0.5 * r : r; mol.winMs = 0; mol.winSteps = 0; }
-      readMol();
-      const look = MOL_LOOK[mol.part] || MOL_LOOK.water;
-      molDrawer.draw(W, H, molView, molProj, { pos: mol.pos, n: mol.n, lines: mol.lines, m: mol.m, box: L, radius: BALL_A, lineWidth: LINE_A, colour: look.colour, lineColour: look.line, fog, near: mol.near });
-    }
-    const bigCount = (x) => x >= 1e12 ? `${(x / 1e12).toFixed(x < 1e13 ? 1 : 0)} trillion` : `${Math.round(x / 1e9)} billion`;
-    function molReadout(c) {
-      showMolSeg(c);
-      const what = mol.part === "ice" ? "ice" : "liquid water";
-      if (!mol.src || !mol.ready) { $("phase-badge").textContent = "MOLECULES"; $("ui-info-open").style.setProperty("--tone", "#8ee0ff"); return; }
-      const w = mol.w, s = mol.src, ps = mol.ps;
-      $("phase-badge").textContent = `MOLECULES OF ${mol.part === "ice" ? "ICE" : "WATER"}` + (state.paused ? " · PAUSED" : ps > 0 ? ` · ${ps.toFixed(ps < 1 ? 2 : 1)} ps A SECOND` : "");
-      $("ui-info-open").style.setProperty("--tone", mol.part === "ice" ? "#e2f7ff" : "#8ee0ff");
-      $("m-what").textContent = `${mol.n} molecules in a box ${(mol.L / 10).toFixed(2)} nm wide. They stand for the ${what} in the cell of the cube that holds the most of it: column ${s.cell[0] + 1}, row ${s.cell[1] + 1}, layer ${s.cell[2] + 1} of ${s.n} from the floor. That cell is at ${s.T.toFixed(1)} K (${celsius(s.T)}) under ${atmText(s.p / ATM)} atm, and its ${what} weighs ${Math.round(s.rho).toLocaleString("en-US")} kg/m³. The molecules are run at that temperature and that density.`;
-      $("m-num").textContent = `Their own temperature now: ${w.holon_mw_temp().toFixed(0)} K (so few molecules swing some kelvins around the cell's). Near neighbours each: ${w.holon_hbond_mean().toFixed(1)}. Molecules whose four nearest sit at four even corners around them, as in ice: ${(100 * w.holon_f_ice()).toFixed(0)}%. Time shown so far: ${(mol.steps * FS_STEP / 1000).toFixed(1)} ps.`;
-      if (ps > 0) {
-        const slow = 1e12 / ps, years = slow / 3.156e7, asked = state.speed;
-        $("m-clock").textContent = `One second on your screen is ${ps.toFixed(2)} picoseconds here` + (Math.abs(ps - asked) > 0.15 * asked ? ` (asked ${asked.toFixed(2)}; this device gives ${ps.toFixed(2)})` : "") + `. Time runs ${bigCount(slow)} times slower than real time. At this pace one second of the cube would take ${Number(years.toPrecision(2)).toLocaleString("en-US")} years to watch, so the cube's clock stands still while you look.`;
-      } else $("m-clock").textContent = state.paused ? "Paused." : "";
-    }
 
-    // ---- one picture ----
-    let frames = 0;
-    function frame(now) {
-      const dt = Math.min(0.05, Math.max(0.001, (now - state.lastMs) / 1000));
-      // the engine is asked for the clock's own time, also when pictures come slowly (a second at most, after a hidden tab)
-      const dtClock = Math.min(1.0, Math.max(0.001, (now - state.lastMs) / 1000));
-      state.lastMs = now; state.fps = 0.9 * state.fps + 0.1 / dt; frames++;
-      const c = cubeNow();
-      walk.set({ tempK: state.tempK, pressAtm: state.pressAtm, gravG: state.gravG, tiltXDeg: state.tiltX, tiltYDeg: state.tiltY, faces: state.faces });
-      // among the molecules the cube's clock stands still: at their pace a second of the cube would take thousands of years
-      if (!state.paused && !mol.on) walk.add(dtClock * state.speed);
-      // The triple point's ice: heat is taken out of a patch of the surface once the pool is within a kelvin of
-      // freezing and the air is at the scene's pressure, so that the ice is not put into warm water.
-      const tMelt = c.tMelt === c.tMelt ? c.tMelt : 273.15;
-      if (!mol.on && state.seedWhenCold && c.mass > 0 && c.tMean < tMelt + 1 && Math.abs(Math.log10(c.p / ATM / state.pressAtm)) < 0.01) { walk.seedIce(0.5, 0.5); state.seedWhenCold = false; }
+      // a card says why the zoom waits or stops
+      let ct = null; const st = zoom.stage;
+      if (st === "refused" && zoom.verdict && !zoom.focus) ct = [zoom.verdict.title, zoom.verdict.why];
+      else if (st === "refused" && zoom.verdict && want > Z.K_MESH - 0.02) ct = ["The zoom stops at 58 m here", "Closer in, the kernel's heat clock and then a model of molecules draw the picture. They know liquid water and ordinary ice only. " + zoom.verdict.title + ". " + zoom.verdict.why];
+      else if (st === "failed" && want > Z.K_MESH - 0.02) ct = ["The kernel's heat clock did not start", zoom.err || ""];
+      else if (mol.failed && want > Z.K_MOL - 0.02) ct = [mol.failed.title, mol.failed.why];
+      else if (st === "mesh" && !mol.ready && zoom.lam >= Z.K_MOL - 1e-6 && want > Z.K_MOL) ct = ["Getting the molecules", mol.settle > 0 ? `Bringing ${mol.n} molecules to the cell's state… ${Math.round(100 * (1 - mol.settle / mol.settle0))}%` : "Loading the molecule engine…"];
+      else if ((st === "holding" || st === "cells" || st === "clock") && zoom.lam >= Z.K_MESH - 1e-6 && want > Z.K_MESH) ct = ["Starting the kernel's heat clock", "The page hands it the cube's heat and ice. One moment."];
+      const key = ct ? ct.join("|") : ""; if (key !== zoom.cardFor) { zoom.cardFor = key; card(ct && ct[0], ct ? ct[1] : ""); }
+      body.classList.toggle("zoomed", zoomedIn()); body.classList.toggle("mol", mol.ready && zoom.lam >= Z.K_MOL);
+    }
+    function flyTo(part) {
+      if (zoom.stage === "refused" && !zoom.focus) zoomReset();
+      if (zoomedIn() && zoom.part && zoom.part !== part) { zoom.after = part; zoom.dive = -1; return; }   // another place: out first, then in
+      state.molPart = part; zoom.after = null; zoom.dive = 1;
+    }
+    $("mol-seg").addEventListener("click", (e) => {
+      const part = e.target.dataset.part; if (!part) return;
+      if (part === "cube") { zoom.after = null; zoom.dive = -1; } else flyTo(part);
+    });
+    $("b-dive").addEventListener("click", () => {
+      if (zoom.dive > 0) { zoom.dive = 0; return; }
+      if (zoom.stage === "refused" && !zoom.focus) zoomReset();
+      zoom.after = null; zoom.dive = 1;
+    });
+    $("b-rise").addEventListener("click", () => { zoom.after = null; zoom.dive = -1; });
 
-      const W = Math.max(1, (canvas.clientWidth * DPR) | 0), H = Math.max(1, (canvas.clientHeight * DPR) | 0);
-      if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; setZoom(state.zoom); }
-      if (mol.on) {
-        molFrame(W, H, dtClock);
-        if (frames % 4 === 1) { readout(c); molReadout(c); }
-        requestAnimationFrame(frame); return;
+    // ---- the zoom's picture ----
+    const MOL_LOOK = { ice: { colour: [0.60, 0.85, 1.00], line: [0.36, 0.58, 0.74] }, water: { colour: [0.13, 0.46, 0.93], line: [0.16, 0.34, 0.56] } };
+    const WHOLE = { k: 0, off: [0, 0, 0], size: [1, 1, 1] }, fade = [BACK_SRGB[0], BACK_SRGB[1], BACK_SRGB[2], 0];
+    function drawPicture(W, H, c) {
+      const lam = zoom.lam, m = zoom.mesh, a = zoom.a, w = a && lam > 0 ? Z.windowAt(a, lam, mol.L || 25) : WHOLE;
+      const sides = a ? Z.windowSides(a, w) : [true, true, true, true, true, true], inCube = a ? Z.windowInCube(a, w) : { lo: WHOLE.off, size: WHOLE.size };
+      const cellsOn = !!m && lam >= Z.K_MESH, molOn = mol.ready && lam >= Z.K_MOL;
+      let voxLo, voxSize, gridLo, gridSize, gridLook;
+      if (cellsOn) {
+        const wc = Z.windowInCells(a, w, m.f), t = lam - Math.floor(lam);
+        voxLo = wc.lo.map((x) => x - 0.5); voxSize = wc.size; gridLo = wc.lo; gridSize = wc.size;
+        // A wall of this level only comes in over the first part of a step and stays faint. A wall that is also one
+        // of the level above grows stronger through the step. When the mesh is placed one level finer each wall is one
+        // level higher than it was, and is drawn as it was a moment before: the lines do not jump.
+        gridLook = [smooth(Z.K_MESH, Z.K_MESH + 0.3, lam), lam < Z.K_MOL ? 0.4 * smooth(0, 0.3, t) : 0.4, lam < Z.K_MOL ? 0.4 + 0.6 * t : 1, 1];
+      } else {
+        voxLo = inCube.lo.map((x) => x * 63); voxSize = inCube.size.map((x) => x * 63);
+        gridLo = inCube.lo.map((x) => x * c.n); gridSize = inCube.size.map((x) => x * c.n); gridLook = [smooth(0.4, 1.4, lam), 1, 1, 0];
       }
-      buildVP(state.yaw, state.pitch, camDist(W, H), 0, 0, 4.6, W / H, state.tiltX * Math.PI / 180, state.tiltY * Math.PI / 180, 5.0);
-      invertMat4(vp, invVP);
-      // the held faces as the engine has them (before its first picture: as the controls ask)
+      // the held faces as the engine has them (before its first picture: as the controls ask), on the sides of the
+      // window that are the cube's own
       for (let s = 0; s < 6; s++) {
         const f = c.faces ? c.faces[s] : { kind: HELD[state.faces][s], T: state.tempK }, col = plateColour(f.T || state.tempK);
         plates[4 * s] = col[0]; plates[4 * s + 1] = col[1]; plates[4 * s + 2] = col[2];
-        plates[4 * s + 3] = f.kind === 1 ? 0.10 + 0.52 * Math.min(1, Math.abs((f.T || state.tempK) - 300) / 60) : 0;   // strong when far from room temperature, faint when mild
+        plates[4 * s + 3] = f.kind === 1 && sides[s] ? 0.10 + 0.52 * Math.min(1, Math.abs((f.T || state.tempK) - 300) / 60) : 0;   // strong when far from room temperature, faint when mild
       }
-      drawer.render(W, H, invVP, camPos, { rhoIce: c.rhoIce > 0 ? c.rhoIce / 1000 : 0.917, supercrit: c.supercrit, plates });
-      if (frames % 4 === 1) { readout(c); showMolSeg(c); }
+      fade[3] = molOn ? smooth(Z.K_MOL, Z.K_MOL + 0.7, lam) : 0;
+      drawer.render(W, H, invVP, camPos, { rhoIce: !cellsOn && c.rhoIce > 0 ? c.rhoIce / 1000 : 0.917, supercrit: !cellsOn && c.supercrit, plates, cells: cellsOn,
+        voxLo, voxSize, voxMax: cellsOn ? Z.N - 1 : 63, gridLo, gridSize, gridLook, floor: [sides[4] ? 1 : 0, inCube.lo[0] * 10, inCube.lo[1] * 10, inCube.size[0] * 10],
+        stage: 1 - smooth(0, 0.5, lam), fade });
+      if (molOn) {
+        // The molecules stand at the middle of the clock's finest cell at the place, at the window's own measure
+        // across (one measure for all three directions: the molecules' box is as tall as it is wide).
+        const cen = Z.molMiddle(a), sc = 10 / (Z.windowMetres(w)[0] * 1e10);     // the picture's units for one angstrom
+        const cx = -5 + 10 * (cen[0] - w.off[0]) / w.size[0], cy = -5 + 10 * (cen[1] - w.off[1]) / w.size[1], cz = 10 * (cen[2] - w.off[2]) / w.size[2];
+        const M = mvM, V = molView;
+        for (let i = 0; i < 12; i++) V[i] = M[i] * sc;
+        V[3] = 0; V[7] = 0; V[11] = 0; V[15] = 1;
+        V[12] = M[0] * cx + M[4] * cy + M[8] * cz + M[12]; V[13] = M[1] * cx + M[5] * cy + M[9] * cz + M[13]; V[14] = M[2] * cx + M[6] * cy + M[10] * cz + M[14];
+        const grow = Math.max(0.01, smooth(Z.K_MOL, Z.K_MOL + 0.25, lam)), h = 0.5 * mol.L * sc, dc = -V[14], look = MOL_LOOK[mol.kind] || MOL_LOOK.water;
+        molDrawer.draw(W, H, V, prM, { keep: true, pos: mol.pos, n: mol.n, lines: mol.lines, m: mol.m, box: mol.L, radius: BALL_A * sc * grow, minPx: 2 * grow, lineWidth: LINE_A * sc * grow, linePx: 1.2 * grow, boxPx: 1.5 * grow,
+          colour: look.colour, lineColour: look.line, fog: [dc - 1.4 * h, dc + 1.8 * h], near: 0.2, back: BACK });
+      }
+      return w;
+    }
+
+    // ---- the zoom's words ----
+    // the strip's ruler: from the cube's width at the left to a nanometre at the right, a tenfold step every equal width
+    const RULER = [[1000, "1 km"], [1, "1 m"], [1e-3, "1 mm"], [1e-6, "1 µm"], [1e-9, "1 nm"]];
+    const rulerAt = (m) => 4 + 92 * Math.max(0, Math.min(1, Math.log10(Z.CUBE_W / m) / Math.log10(Z.CUBE_W / 1e-9)));
+    for (const [m, label] of RULER) { const i = document.createElement("i"), t = document.createElement("span"); i.style.left = t.style.left = rulerAt(m) + "%"; t.textContent = label; $("z-ruler").append(i, t); }
+    const rulerDot = document.createElement("b"); $("z-ruler").append(rulerDot);
+    const bigCount = (x) => x >= 1e12 ? `${(x / 1e12).toFixed(x < 1e13 ? 1 : 0)} trillion` : `${Math.round(x / 1e9)} billion`;
+    function zoomReadout(c, w) {
+      const lam = zoom.lam, m = zoom.mesh, want = lamOf(state.zoom), cw = canvas.clientWidth || 1, ch = canvas.clientHeight || 1;
+      const wm = Z.windowMetres(w), wide = Z.lengthText(wm[0]);
+      $("v-zoom").textContent = lam > 0 ? `${wide} wide` : `${(2 * Math.tan(21 * Math.PI / 180) * camDist(cw, ch) * KM_PER_UNIT).toFixed(1)} km tall`;
+      const end = Z.lamEnd(mol.L || 25);
+      $("b-dive").textContent = zoom.dive > 0 ? "⏸ Stop" : "⤓ Zoom in"; $("b-dive").style.display = zoom.dive <= 0 && want >= end - 0.01 ? "none" : "";
+      showSpeed();
+      if (!zoomedIn()) return;
+      const cellsOn = !!m && lam >= Z.K_MESH, molOn = mol.ready && lam >= Z.K_MOL, f = m ? m.f : 0;
+      const what = mol.kind === "ice" ? "ice" : "liquid water";
+      $("z-size").textContent = `${wide} wide`; rulerDot.style.left = rulerAt(wm[0]) + "%";
+      const shown = cellsOn && zoom.rate > 0 ? zoom.rate * Z.tickSeconds(f) : 0;
+      $("z-eng").textContent = molOn && fade[3] > 0.5 ? `${mol.n} molecules of ${mol.kind === "ice" ? "ice" : "water"} · the mW model`
+        : cellsOn ? `The kernel's heat clock · level ${f} · cells ${Z.lengthText(Z.edge(f))} wide`
+        : `The cube's own engine · cells ${c.dx ? c.dx.toFixed(0) : "—"} m wide`;
+      $("z-time").textContent = molOn ? (state.paused ? "Paused" : mol.ps > 0 ? `One second shows ${mol.ps.toFixed(mol.ps < 1 ? 2 : 1)} picoseconds` : "One second shows about a picosecond")
+        : cellsOn ? (state.paused ? "Paused" : shown > 0 ? `One second shows ${Z.timeText(shown)}` : `One second shows ${Z.timeText(Z.secondsASecond(f) * state.speed)}`)
+        : zoom.held ? "The cube's clock stands still" : "The cube is running: heat 20 billion times faster than real";
+      // the readout
+      const fo = zoom.focus, spot = fo ? `column ${fo.cell[0] + 1}, row ${fo.cell[1] + 1}, layer ${fo.cell[2] + 1} of ${c.n} from the floor` : "";
+      // the ice's edge in the clock's view: inside it, or on one of its faces (a line of the mesh), where no finer view reaches across
+      const atEdge = zoom.part === "ice" && !!fo && fo.edge, beside = atEdge && !!m && lam >= Z.K_MESH && zoom.edge !== "in" && zoom.edge !== null;
+      const faceName = zoom.edge === -3 ? "the bottom face" : zoom.edge === 3 ? "the top face" : "a side face";
+      const place = zoom.part === "ice" ? (atEdge ? (beside ? "the ice next to its lower edge" : "the lower edge of the ice") : "the ice") : "the liquid water";
+      $("z-left").textContent = zoom.held ? "The cube, as you left it" : "The cube";
+      $("z-head").textContent = molOn ? "molecules" : cellsOn ? "the kernel's heat clock" : "the cube's own engine, drawn closer";
+      const part = `The picture shows a part of the cube ${wide} wide and ${Z.lengthText(wm[1])} tall, around ${place}` + (spot ? ` (${spot})` : "") + ".";
+      if (!cellsOn) {
+        $("z-what").textContent = part + " It is the cube's own engine, drawn closer." + (zoom.held ? " The cube's clock stands still." : " The cube is still running.");
+        $("z-clock").textContent = "Heat runs 20 billion times faster than the waves here, as in the whole cube."; $("z-led").textContent = "";
+      } else {
+        $("z-what").textContent = part + ` It is drawn by the kernel's heat clock: the module ${Z.KERNEL.file}, ${Z.KERNEL.size.toLocaleString("en-US")} bytes` + (zoom.digest ? ", checked on this page against the digest the repository's gates hold" : "")
+          + `. The view is 27 cells across, each ${Z.lengthText(Z.edge(f))} wide. That is level ${f} of the kernel's mesh; level 2 is its finest. The mesh keeps ${Z.leavesAt(f).toLocaleString("en-US")} cells for the whole cube, and the page has had it placed ${m.places} times.`
+          + (m.dryCells > 0 ? ` ${m.dryCells.toLocaleString("en-US")} of the view's cells lie above the water. The clock knows no air, so they are drawn empty.` : "")
+          + (beside && zoom.edge !== 0 ? ` The edge of the ice lies right on a line of the mesh here: it is ${faceName} of this view. Each finer view is one part of the view before it, so no view reaches across that line. The picture shows the ice next to the edge.` : "");
+        $("z-clock").textContent = molOn ? "The clock's cells stand still while the molecules move."
+          : state.paused ? "Paused."
+          : `One tick at this level is ${Z.timeText(Z.tickSeconds(f))} of the water. ` + (zoom.rate > 0 ? `The page runs ${zoom.rate.toFixed(0)} ticks a second, so one second on your screen shows ${Z.timeText(shown)}.` : "") + (f > Z.F_MIN ? " One level finer, a tick is 9 times shorter." : " This is the kernel's finest level.");
+        $("z-led").textContent = zoom.led === null ? "" : `The kernel's count of energy, added up by this page from the kernel's own numbers: ` + (zoom.led === 0n ? "it closes to the last unit." : `it is off by ${zoom.led} units.`)
+          + (m.sharpened > 0 ? ` Partly frozen groups of cells given a sharp edge so far: ${m.sharpened.toLocaleString("en-US")}.` : "");
+      }
+      // the badge
+      if (molOn) {
+        const ps = mol.ps, s = mol.src, wsm = mol.w;
+        $("phase-badge").textContent = `MOLECULES OF ${mol.kind === "ice" ? "ICE" : "WATER"}` + (state.paused ? " · PAUSED" : ps > 0 ? ` · ${ps.toFixed(ps < 1 ? 2 : 1)} ps A SECOND` : "");
+        $("ui-info-open").style.setProperty("--tone", mol.kind === "ice" ? "#e2f7ff" : "#8ee0ff");
+        $("m-what").textContent = `${mol.n} molecules in a box ${(mol.L / 10).toFixed(2)} nm wide. They stand for the ${what} in the heat clock's finest cell at the middle of the view. That cell is ${Z.lengthText(Z.edge(Z.F_MIN))} wide and at ${s.T.toFixed(1)} K (${celsius(s.T)})`
+          + (s.share > 0.001 && s.share < 0.999 ? `, and ${(100 * s.share).toFixed(0)}% of it is ice` : "") + `. The cube's cell around it (${spot}) is under ${atmText(s.p / ATM)} atm, and its ${what} weighs ${Math.round(s.rho).toLocaleString("en-US")} kg/m³. The molecules are run at that temperature and that weight.`;
+        $("m-num").textContent = `Their own temperature now: ${wsm.holon_mw_temp().toFixed(0)} K (so few molecules swing some kelvins around the cell's). Near neighbours each: ${wsm.holon_hbond_mean().toFixed(1)}. Molecules whose four nearest sit at four even corners around them, as in ice: ${(100 * wsm.holon_f_ice()).toFixed(0)}%. Time shown so far: ${(mol.steps * FS_STEP / 1000).toFixed(1)} ps.`;
+        if (ps > 0) {
+          const slow = 1e12 / ps, years = slow / 3.156e7, asked = state.speed;
+          $("m-clock").textContent = `One second on your screen is ${ps.toFixed(2)} picoseconds here` + (Math.abs(ps - asked) > 0.15 * asked ? ` (asked ${asked.toFixed(2)}; this device gives ${ps.toFixed(2)})` : "") + `. Time runs ${bigCount(slow)} times slower than real time. At this pace one second of the cube would take ${Number(years.toPrecision(2)).toLocaleString("en-US")} years to watch.`;
+        } else $("m-clock").textContent = state.paused ? "Paused." : "";
+      } else if (cellsOn) {
+        $("phase-badge").textContent = `KERNEL HEAT CLOCK · ${wide} WIDE` + (state.paused ? " · PAUSED" : "");
+        $("ui-info-open").style.setProperty("--tone", "#bfe6ff");
+      }
+    }
+
+    // ---- one picture ----
+    let readMs = 0;
+    function frame(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - state.lastMs) / 1000));
+      // the zoom flies by the wall clock too (a fifth of a second a picture at most), so that a slow device flies as far in a second
+      const dtFly = Math.min(0.2, Math.max(0.001, (now - state.lastMs) / 1000));
+      // the engine is asked for the clock's own time, also when pictures come slowly (a second at most, after a hidden tab)
+      const dtClock = Math.min(1.0, Math.max(0.001, (now - state.lastMs) / 1000));
+      state.lastMs = now; state.fps = 0.9 * state.fps + 0.1 / dt;
+      const c = cubeNow();
+      walk.set({ tempK: state.tempK, pressAtm: state.pressAtm, gravG: state.gravG, tiltXDeg: state.tiltX, tiltYDeg: state.tiltY, faces: state.faces });
+      zoomStep(dtFly, dtClock, c);
+      // closer than 175 m the cube's clock stands still: at the zoom's pace a second of the cube would take years
+      if (!state.paused && !zoom.held) walk.add(dtClock * state.speed);
+      // The triple point's ice: heat is taken out of a patch of the surface once the pool is within a kelvin of
+      // freezing and the air is at the scene's pressure, so that the ice is not put into warm water.
+      const tMelt = c.tMelt === c.tMelt ? c.tMelt : 273.15;
+      if (!zoom.held && state.seedWhenCold && c.mass > 0 && c.tMean < tMelt + 1 && Math.abs(Math.log10(c.p / ATM / state.pressAtm)) < 0.01) { walk.seedIce(0.5, 0.5); state.seedWhenCold = false; }
+
+      const W = Math.max(1, (canvas.clientWidth * DPR) | 0), H = Math.max(1, (canvas.clientHeight * DPR) | 0);
+      if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+      buildVP(state.yaw, state.pitch, camDist(W, H), 0, 0, 4.6, W / H, state.tiltX * Math.PI / 180, state.tiltY * Math.PI / 180, 5.0);
+      invertMat4(vp, invVP);
+      const w = drawPicture(W, H, c);
+      if (now - readMs > 110) { readMs = now; readout(c); zoomReadout(c, w); showMolSeg(c); }
       requestAnimationFrame(frame);
     }
 
-    setZoom(state.zoom); setPress(1); setGrav(1); setTilt(0, 0); setSpeed(1); showHeat();
+    setZoom(state.zoom, false); setPress(1); setGrav(1); setTilt(0, 0); setSpeed(1); showHeat();
     walk.shove(8, 5, 0);   // the cube starts with a small push, so the first view has a moving surface (the page says so)
     if (SCENES[query.get("scene")]) playScene(query.get("scene"));
     requestAnimationFrame(frame);

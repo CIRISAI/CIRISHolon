@@ -11,8 +11,8 @@ between composites that share a face; ice and liquid are read from the energy. A
 side stands around the focus at any level from 2 to 26, and the rest of the 1,578.6 m cube is the 26 siblings of
 each ancestor: 1,093 composites for a view of 9 a side at level 11.
 
-- **The demo.** `live(2)`: the cube liquid at melting, a view 330 µm across at level 11, one plane of the view
-  painted 10 K under melting. Ice grows across the view at real time or faster. `front`: the whole cube as 27 × 27 ×
+- **The demo.** `live(2)`: the cube liquid at melting, a view 330 µm across at level 11 at the cube's x− face, the
+  face held 10 K under melting. Ice grows across the view at real time or faster. `front`: the whole cube as 27 × 27 ×
   27 composites, one face held 20 K under melting; the front follows Neumann's solution.
 - **Exports.** `c_law`, `c_u`, `c_begin`, `c_face`, `c_paint`, `c_tick`, `c_settle`, `c_place`; the readings
   `c_h`, `c_temp`, `c_ice`, `c_reg`, `c_rem`, `c_book`, `c_wall`, `c_digit`, `c_ticks`, `c_leaves`, `c_digest`,
@@ -31,16 +31,19 @@ sound speed and a viscosity are on the record); the model's own heat constants (
 |---|---|---|
 | Matter above the window is at rest and takes no heat from it, so heat above the window is a law of its own and the window's bits do not change | no coarse site is written under rule 3 | `S5M_RESULTS.md`, L3 |
 | A level's count is a closed form, so one word of energy a molecule serves every level: one unit at level `L + 1` is 27 units at level `L` | `G_L = 16·3^(3L−4)`; the cube `16·3^77`; 1,352 sums close at 52 reads | the fold's W5 |
-| Integer sums have no order and compose exactly: every flux is one integer taken from one place and put in another, so the ledger closes to the unit | bound 0 | `ScenePopulation.lean`, `pop_comp` |
+| Integer sums have no order and compose exactly: every flux is one integer taken from one place and put in another, so the ledger closes to the unit. A register of the fluxes through a fine block's side, handed to the coarser neighbour, is Berger and Colella's | bound 0 | `ScenePopulation.lean`, `pop_comp`; Berger and Colella 1989 (`PRIOR_ART.md` C112) |
 | Where one step does not expand a distance, errors add and do not compound. The explicit step is monotone while a composite's own weight stays at or above 0: six faces, a face's factor at most 2 | `12·Fo ≤ 1`; `K = 1` | `Budget.lean`, `horizonBudget_le_of_nonexpansive`; Crandall and Tartar 1980 |
 | A level's tick is its own law's. Heat crosses an edge `a` in a time of order `a²/α`, which grows by 9 a level | ratio 9 | `Tier.lean`, `stack` (`hi.step = lo.rate`) |
 | A block stepped several times a step of its surroundings is a function of its start and the values held at its sides | replayed by C0 (b) | `MESH_DESIGN.md` §4.2; Berger and Oliger 1984 (`PRIOR_ART.md` C50) |
-| Phase read from the energy through one caloric curve leaves no second variable to close | ice fraction `1 − u/ℓ` between 0 and `ℓ` | the enthalpy form of a melting front |
+| Phase read from the energy through one caloric curve leaves no second variable to close | ice fraction `1 − u/ℓ` between 0 and `ℓ` | the enthalpy form of a melting front (`PRIOR_ART.md` C113) |
 
 **The constants.** The record holds none of the declared model's heat constants. The clock runs on the row WATER,
 DECLARED: `α_s` 115 Å²/ps, `α_l` 14.0 Å²/ps, `ℓ` 6.0 kJ/mol, `c_s` 0.0375 and `c_l` 0.075 kJ/mol/K, `T_m` 273 K: real
-water's values in round numbers, recalled. Their sources are read and credited in `PRIOR_ART.md` before the row
-leaves the repository. The model's own row is brief 5's and enters through `c_law` with no change here.
+water's values near melting in round numbers. On 2026-12-23 each was read against the published formulations
+and credited (`PRIOR_ART.md`, "The declared row WATER"): `ℓ`, `c_s`, `c_l` and `α_s` stand within 1.4% of them at
+273.15 K, and `α_l` is liquid water's at 287 K, 4% over its value at 277 K. The formulations' own papers are on
+hosts the session cannot reach and are not read. The model's own row is brief 5's and enters through `c_law`
+with no change here.
 
 **The arithmetic that sizes it.** An edge is `a_L = 3^(L−1)·E`, `E` = 6.210328 Å. The tick is the finest level's
 `Fo·a_f²/α` at `Fo = 1/12`. A tick of a view 9 a side steps `729 + 26·(1/81)·(9/8)` = 729.4 composites. At 40 ns a
@@ -191,6 +194,7 @@ three readings 0), adds 1 to `crefusals`, stores the code and changes nothing el
 `c_law(115.0, 14.0, 6.0, 0.0375, 0.075, 273.0)`; EVEN is `c_law(115.0, 115.0, 6.0, 0.0375, 0.075, 273.0)`.
 `C2 = (3^25 + 4, 3^25 + 4, 423,644,304,721)` is the fold's `A2`; `C1 = (3^25 − 1, 4, 0)` its `E2`: every ancestor
 of `C1` from level 2 to level 25 stands at the x+ side of its block, so a level's x+ side faces a leaf of level 26.
+`C3 = (4, 3^25 + 4, 423,644,304,721)` stands at the cube's x− face: every level's x− side is the face.
 - `cool(Fo)`, `Fo` 1/12, 1/24, 1/48: EVEN; `c_begin(C1, 22, 1, Fo, 0.5625, c_u(303.0))`; `c_face(0, 1, c_u(283.0))`;
   `c_tick(n)` eight times with `n = 6,561·(1/12)/Fo`: one length of time in all three. Read after the 2nd, 4th and
   8th.
@@ -215,18 +219,25 @@ of `C1` from level 2 to level 25 stands at the x+ side of its block, so a level'
   (−1, 7); `c_paint(12, 9, 0.0)` (−1, 7: the refined child, at `(0, 0, 1)` of its block); `c_paint(27, 0, 0.0)`
   (−1, 7); `c_place((3^26, 4, 0), 9, 1)` (−1, 2); `c_place(C2, 1, 1)` (−1, 3); `c_tick(−1)` (−1, 7). `c_refusals`
   reads 25. After each call: its return, `c_why`, `c_refusals`, `c_digest`.
-- `live(p)`, `p` = 1, 2, 3: WATER; `c_begin(C2, 11, p, 1/12, 0.5625, c_u(273.0) + 6.0)`; the plane `jx = 0` of the
-  finest block painted `c_u(263.0)`; `c_tick`.
+- `live(p)`, `p` = 1, 2, 3: WATER; `c_begin(C3, 11, p, 1/12, 0.5625, c_u(273.0) + 6.0)`, liquid at melting;
+  `c_face(0, 1, c_u(263.0))`, the cube's x− face held 10 K under it; `c_tick(1000)` four times at `p` = 1 and 2 and
+  `c_tick(50)` four times at `p` = 3. A painted plane is no wall: one composite 10 K under melting holds 1/16 of
+  the heat that freezes its neighbour, so the scene that grows ice is the held face.
 
-**B12. The records.** After each `c_*` call of a script: its return and `c_digest`. At every read: every present
-cell's `h`, and every `reg`, `rem`, `book`, `wall` and `digit`. `front`: the 27 `c_ice` of the row `jy = jz = 13`
-and an FNV-1a a row. `both`: the fold's records and `c_digest`.
+**B12. The records** (`PINS5T_SHAPE.md`). After each `c_*` call of a script: its return, `c_why`, `c_refusals` and
+`c_digest`. At every read: `c_ticks`, `c_leaves`, every `reg`, `rem`, `book` and `digit` of levels 2 to 26, every
+`wall`, the `h` of every leaf above the finest block, the finest block's `h` when it has 729 cells or fewer and an
+FNV-1a 64 of them always, and `c_temp` and `c_ice` of one leaf a level. `front`: the 27 `h` and the 27 `c_ice` of
+the row `jy = jz = 13`; that the 729 rows are equal the test reads from memory. `both`: the fold's records and the
+clock's. The reads: `cool` after the 2nd, 4th and 8th of its ticks; `front` from tick 512 on; `deep` after each
+call from its second paint; `move` and `still` after each call from the begin; the others at the end. A read
+reads leaves only, so it changes no word.
 
 **B13. The referee.** `Mirror` gains the clock in `src/water5/clock.rs`, held the other way: leaves in a map by
 their level and index in the cube, a leaf's neighbour found by the composite across its face, and no block
 tables. `examples/pin5t.rs` writes `kernel/pins5t.json`; `tests/kernel5t_ref.rs` is C0.
 
-**B14. The cost's programs.** `step_time5t.mjs`: `live(p)`'s begin and paints, 10,000 ticks not timed at `p` = 1
+**B14. The cost's programs.** `step_time5t.mjs`: `live(p)`'s law, begin and face, 10,000 ticks not timed at `p` = 1
 and 2 and 100 at `p` = 3, then as many timed in one call. `examples/step_time5t.rs`: the same calls on the
 referee, under release. Five runs each in turn, each in a process of its own, with nothing else of the session's
 running; the medians are read.
@@ -237,7 +248,7 @@ running; the medians are read.
 
 | test | green iff |
 |---|---|
-| C0 the referee | (a) every pin file from `pins5.json` to `pins5w.json`, written again by the changed referee, is byte-unchanged; (b) *replay*: in `deep`, the steps a level takes inside one step of the level above, run again from the block's start and the held values with every other leaf scrambled, give the same `h` and the same six registers by bits; (c) *errors add*: two runs of `cool(1/12)`, the second with one composite of each level painted 1 kJ/mol higher at the start, never move apart: at the end of each of the eight calls, where every level has just stepped, `Σ G_L·abs(h − h′)`, the walls and what the registers hold counted, is no more than it was at the call before plus three units a flux and `2·D` units a delivery of the steps between (two units for a flux's two roundings, under one for its doubles, and a delivery's remainder); (d) no `abs(h)` reaches `2^53` and no composite's own weight falls below 0 in any script |
+| C0 the referee | (a) every pin file from `pins5.json` to `pins5w.json`, written again by the changed referee, is byte-unchanged (`kernel5w_ref`'s W0 on this referee), and `pins5t.json` is what this clock computes; (b) *replay*: in `deep` for levels 2 to 6 and in `cool(1/12)` for levels 22 to 25, the steps a level takes inside one step of the level above, run again with every leaf above it scrambled but the six it faces (B3's rule, in the test's own arithmetic), give the same `h` and the same registers by bits; (c) *errors add*: two runs of `cool(1/12)`, the second with one composite of each level painted 1 kJ/mol off at the start (+1 at levels 22, 24 and 26, −1 at 23 and 25), never move apart: at the end of each of the eight calls, where every level has just stepped, `Σ G_L·abs(h − h′)`, the walls and what the registers hold counted, is no more than it was at the call before plus three units a flux and `2·D` units a delivery of the steps between (two units for a flux's two roundings, under one for its doubles, and a delivery's remainder); (d) no `abs(h)` reaches `2^53` and no composite's own weight falls below 0 in any script |
 | C1 bits | the module equals the referee's pins after every call of every script of B11 |
 | C2 nothing moved | the three older modules and their fragments are the committed bytes; `gate5w.mjs --no-cost` on `kernel_s5t.wasm` reads W1 and W3 to W7 green; in `both(g)` the fold's records are `pins5w.json`'s and the clock's digests are those of the same ticks on an instance with no window |
 | C3 the ledger closes to the unit | at every read of every script the test's own integers give `Σ_L G_L·(Σ h + Σ reg + rem − book) + G_27·Σ wall` = the starting `h` times `G_27`, difference 0. In `move`, a composite handed down and handed up with no tick between holds its `h` by bits, and so does every other leaf the two meshes share. `still`: every `h` is its start's by bits at every read |
@@ -254,7 +265,9 @@ plus one unit; a settle steps a level by its whole step; a level above the fines
 `Fo/9`; the distance to a coarser leaf read as `a_L`; a held wall read at a whole edge; a coarser leaf's value
 read after its step; the latent heat read as `1.5·ℓ`; the solid's `w` read with the liquid's `α`; `Fo` above 1/12
 not refused; a refined child painted; the clock's words written over the bank's last record; a tick writes
-`epot5`.
+`epot5`. Three more are in `plants5t.mjs`, so that each part of C2 and C8 has a fault that turns it red: an older
+module with one byte changed; the fold's bank moved inside the clock module, read with `gate5w.mjs`; an idle loop
+in every tick, read with the cost.
 
 ## 6. First measurements
 

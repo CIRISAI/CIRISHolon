@@ -1,0 +1,16 @@
+[package]
+name = "holon-count-wasm"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+description = "The packed counted table's reader (holon-reason-train, ntable.rs, the KNT1 file) compiled to WebAssembly, to read its bytes a second on one core (engine/kernel/briefs/REASON.md part 6.3, row KW). It is not the kernel: the kernel is hand-written WebAssembly."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# The trainer whose reader this compiles, by path; and libm, already in the workspace's lock, for the one library
+# call the reader's bits need (log2), so that the native build and the WebAssembly build take the same one.
+[dependencies]
+holon-reason-train = { path = "../holon-reason-train" }
+libm = "0.2.16"

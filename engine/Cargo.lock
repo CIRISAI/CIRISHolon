@@ -916,6 +916,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "holon-count-wasm"
+version = "0.1.0"
+dependencies = [
+ "holon-reason-train",
+ "libm",
+]
+
+[[package]]
 name = "holon-device"
 version = "0.1.0"
 

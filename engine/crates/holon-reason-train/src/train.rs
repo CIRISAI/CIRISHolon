@@ -52,6 +52,16 @@ pub struct Recipe {
 pub const RECIPE: Recipe =
     Recipe { steps: 1500, batch: 16, lr: 3e-3, warmup: 100, wd: 0.1, beta1: 0.9, beta2: 0.95, clip: 1.0, std: 0.02 };
 
+/// The shortest recipe length: the warm-up's 100 steps and one step of the cosine.
+pub const MIN_RECIPE_STEPS: usize = 101;
+
+/// ORIGIN-1's recipe at `n` steps (REASON.md part 6.2): its length changed and nothing else, so the warm-up stays
+/// 100 steps and the cosine runs over `n` steps. Refused under [`MIN_RECIPE_STEPS`].
+pub fn recipe_at(n: usize) -> Recipe {
+    assert!(n >= MIN_RECIPE_STEPS, "a recipe of {n} steps: the least is {MIN_RECIPE_STEPS}");
+    Recipe { steps: n, ..RECIPE }
+}
+
 /// The learning rate at `step`, as the script computes it.
 pub fn rate(r: &Recipe, step: usize) -> f64 {
     r.lr * (1.0f64).min((step + 1) as f64 / r.warmup as f64)

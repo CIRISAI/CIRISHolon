@@ -189,6 +189,16 @@ the kernel equals the referee by bits after 398 calls. Eight tests are green on 
 caught. A view 330 µm across at level 11, with the cube around it, steps in 10.53 and 10.37 µs a tick against the
 tick's own 97.4 µs of the water's time. Its bar was real time on that view.
 
+**The phases** are the second (`engine/kernel/S5P_RESULTS.md`; `engine/kernel/briefs/PHASES.md`). A composite's
+temperature, its pressure, its phases and the share of each are one read from its volume and its energy, on a sheet
+of real water's published values over steam, the liquid and six ices (`engine/kernel/sheet5.bin`). The kernel equals
+the referee by bits after 1,102,876 calls of 12 scripts, and the sheet's temperature stands within 0.095 K of
+IAPWS-95's at the middle of 27,708 elements. Eight tests are green on two runs; 41 of 41 planted faults are caught.
+A read takes 32.7 and 32.5 ns against a bar of 48 ns, on records drawn from a pool of 1,024 elements; on records
+drawn from the whole sheet it takes 78 to 80 ns, and which of the two the bar is read on is the research lead's. The
+first run of the planted faults caught 29 of 35. Each of the six it left was a missing test, and the scripts gained
+the reads that catch them.
+
 **What makes the cube ready for its page** is the research lead's word of 2026-12-23: waves that crest, steam that
 forms, the triple point's dynamics and the dense ices. The clock carries heat and ordinary ice. Each of the four needs
 what the clock leaves out: the mass of a composite, its momentum and its pressure. Under the weight of its own
@@ -199,7 +209,7 @@ what the clock leaves out: the mass of a composite, its momentum and its pressur
 
 1. The phases: a composite's phase, temperature and pressure read from its energy and its volume, over steam, water,
    ordinary ice and the dense ices, on the published equations of state. It gives the dense ices under a declared
-   load and the triple point as a region with three phases in it.
+   load and the triple point as a region with three phases in it. Built: `engine/kernel/S5P_RESULTS.md`.
 2. The flow: mass and momentum moved between composites by integer fluxes under gravity, on the fluid element's own
    chart (the density in the composite, the momentum on its faces; `TIERS.md`), with the pressure of 1. It gives
    waves, steam that rises, and water that boils until it freezes when its vapour is pumped away.
@@ -210,9 +220,10 @@ what the clock leaves out: the mass of a composite, its momentum and its pressur
 6. The model's own heat and ice constants, each a first measurement.
 
 **The page stands ahead of the queue**, on the research lead's word of 2026-12-23: `docs/water-cube/` runs a
-JavaScript prototype of items 1 and 2, in floating point, and claims no certified result. Item 1's brief is written
-(`engine/kernel/briefs/PHASES.md`) and its sheet of published values is the one the page reads
-(`engine/kernel/sheet5.bin`); item 2 has no brief. In the prototype heat enters and leaves through the cube's six
+JavaScript prototype of items 1 and 2, in floating point, and claims no certified result. Item 1 is built in the
+kernel (`engine/kernel/kernel_s5p.wasm`) on the sheet of published values the page reads
+(`engine/kernel/sheet5.bin`); the page reads that sheet in JavaScript and does not run the module. Item 2 has no
+brief. In the prototype heat enters and leaves through the cube's six
 faces alone, each held at a temperature or closed, as the clock's faces are. Ice grows down from a top face held at
 213 K, steam forms at a floor held at 640 K, three phases stand together at 273.16 K under 0.006 atm, and ices VI
 and VII form under 12,000 and 50,000 atm. Its waves slosh and do not overturn: a cell is 105 m across. The picture

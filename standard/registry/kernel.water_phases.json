@@ -1,0 +1,501 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.water_phases",
+  "name": "the kernel's reader of water's phases: a composite's state from its volume and its energy",
+  "plain": "S5p reads the state of a parcel of water from two numbers it carries, its volume and its energy for each kilogram: the temperature, the pressure, which of steam, liquid water and six ices stand there, and the share of each. It reads them from one table, the sheet (engine/kernel/sheet5.bin), made from real water's published values. Where two phases stand together the read gives both and their shares, and at a triple point all three. The hand-written module gives the same bits as the Rust referee after every call, and one read takes 33 billionths of a second. The table is real water's, not the model's own; there is no flow in it, and no engine runs on this module.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "for one read: a volume and an energy for each kilogram, and the element of the sheet that answered the last read; the reader holds the sheet's 31,227 nodes and 31,098 elements, two grids of lists for the search, and a table of 256 bytes an element laid at the boot"
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5p.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_clock",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5P_RESULTS.md",
+      "quote": "**A composite's state is one read, and a read takes 32.7 ns.** Given a volume, an energy and the element that answered the composite's last read"
+    },
+    {
+      "path": "engine/kernel/S5P_RESULTS.md",
+      "quote": "**The kernel equals the referee by bits** after 1,102,876 calls of 12 scripts: 8,948 records in full of 28 readings each, 269 hashes of the four hashed scripts, and the digest after every boot and every last call."
+    },
+    {
+      "path": "engine/kernel/S5P_RESULTS.md",
+      "quote": "**The sheet is water's, to the brief's bars.** At 27,923 steam and liquid nodes IAPWS-95, written again in the gate"
+    },
+    {
+      "path": "engine/kernel/S5P_RESULTS.md",
+      "quote": "**Every planted fault is caught**: 41 of 41, and 38 of them by a test other than the comparison of bits."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the reader's words, its fourteen outputs, its counts, the kind and the phases after a call"
+    },
+    {
+      "id": "round_trip",
+      "reads": "the volume and the energy a read's answer gives back, beside the volume and the energy asked"
+    },
+    {
+      "id": "sheet_distance",
+      "reads": "the sheet's temperature at an element's middle, beside IAPWS-95's at the same volume and energy"
+    },
+    {
+      "id": "melting",
+      "reads": "the temperature at which ice Ih stands with the liquid at one atmosphere as heat is added"
+    },
+    {
+      "id": "read_time",
+      "reads": "the time of one read with its hint, the median of five processes"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PHASES.md",
+            "quote": "the module equals the referee's pins after every call of every script of B12: each record in full, each hash, the counts, the digest"
+          },
+          "budget": {
+            "quantity": "a call's return, the reader's words, its fourteen outputs, its five counts, the kind and the phases after the call, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5p.json, by holon-kernel-ref's examples/pin5p.rs)",
+            "over": "every call of the brief's 12 scripts: 1,102,876 calls, 8,948 records in full of 28 readings each and 269 hashes"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "round_trip/gives_back",
+      "readers": [
+        {
+          "id": "gives_back",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PHASES.md",
+            "quote": "for a read by volume and energy `abs(Σ OUT[5+k]·OUT[8+k] − v) ≤ 4.0e-9·Δv` and the same with the energies and `u`"
+          },
+          "budget": {
+            "quantity": "the volume and the energy that a read's shares and its phases' values give back, less the volume and the energy asked, in units of the element's box; the largest size at 1,062,432 answered reads, formed by the test in its own arithmetic",
+            "bound": 4e-09,
+            "unit": "absolute"
+          },
+          "reads": [
+            "round_trip"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "sheet_distance/iapws95",
+      "readers": [
+        {
+          "id": "iapws95",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/briefs/PHASES.md",
+            "quote": "at the middle of every steam and liquid element of one phase the sheet's temperature is within 0.1 K of the gate's IAPWS-95 solved for the temperature at the same volume and energy"
+          },
+          "budget": {
+            "quantity": "the sheet's temperature at the middle of a steam or liquid element of one phase, less the temperature IAPWS-95 gives at the same volume and energy, in kelvin; the largest size over 27,708 elements, the 327 between the rows at 646.85 K and 647.096 K apart on a bar of their own",
+            "bound": 0.1,
+            "unit": "absolute"
+          },
+          "reads": [
+            "sheet_distance"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "melting/plateau",
+      "readers": [
+        {
+          "id": "plateau",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/briefs/PHASES.md",
+            "quote": "the reads inside ice Ih with the liquid stand within 1e-9 K of one temperature, which is within 0.1 K of 273.152519 K"
+          },
+          "budget": {
+            "quantity": "the temperature at which ice Ih stands with the liquid as heat is added at one atmosphere, less 273.152519 K, in kelvin, its size",
+            "bound": 0.1,
+            "unit": "absolute"
+          },
+          "reads": [
+            "melting"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "read_time/budget",
+      "readers": [
+        {
+          "id": "budget",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/briefs/PHASES.md",
+            "quote": "the median time a read of B15's 2,097,152 of the pool is at most 48 ns"
+          },
+          "budget": {
+            "quantity": "one read by volume and energy with its hint on the phases module, in seconds, the median of five processes, on 65,536 records drawn from a pool of 1,024 elements. Two runs; the budget is a third of what a composite has in a tick of the tightest scene at real time, 48 ns",
+            "bound": 4.8e-08,
+            "unit": "seconds"
+          },
+          "reads": [
+            "read_time"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PHASES.md",
+            "quote": "the module equals the referee's pins after every call of every script of B12: each record in full, each hash, the counts, the digest"
+          },
+          "budget": {
+            "quantity": "a call's return, the reader's words, its fourteen outputs, its five counts, the kind and the phases after the call, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5p.json, by holon-kernel-ref's examples/pin5p.rs)",
+            "over": "every call of the brief's 12 scripts: 1,102,876 calls, 8,948 records in full of 28 readings each and 269 hashes"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "gives_back",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PHASES.md",
+            "quote": "for a read by volume and energy `abs(Σ OUT[5+k]·OUT[8+k] − v) ≤ 4.0e-9·Δv` and the same with the energies and `u`"
+          },
+          "budget": {
+            "quantity": "the volume and the energy that a read's shares and its phases' values give back, less the volume and the energy asked, in units of the element's box; the largest size at 1,062,432 answered reads, formed by the test in its own arithmetic",
+            "bound": 4e-09,
+            "unit": "absolute"
+          },
+          "reads": [
+            "round_trip"
+          ]
+        },
+        {
+          "id": "iapws95",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/briefs/PHASES.md",
+            "quote": "at the middle of every steam and liquid element of one phase the sheet's temperature is within 0.1 K of the gate's IAPWS-95 solved for the temperature at the same volume and energy"
+          },
+          "budget": {
+            "quantity": "the sheet's temperature at the middle of a steam or liquid element of one phase, less the temperature IAPWS-95 gives at the same volume and energy, in kelvin; the largest size over 27,708 elements, the 327 between the rows at 646.85 K and 647.096 K apart on a bar of their own",
+            "bound": 0.1,
+            "unit": "absolute"
+          },
+          "reads": [
+            "sheet_distance"
+          ]
+        },
+        {
+          "id": "plateau",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/briefs/PHASES.md",
+            "quote": "the reads inside ice Ih with the liquid stand within 1e-9 K of one temperature, which is within 0.1 K of 273.152519 K"
+          },
+          "budget": {
+            "quantity": "the temperature at which ice Ih stands with the liquid as heat is added at one atmosphere, less 273.152519 K, in kelvin, its size",
+            "bound": 0.1,
+            "unit": "absolute"
+          },
+          "reads": [
+            "melting"
+          ]
+        },
+        {
+          "id": "budget",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/briefs/PHASES.md",
+            "quote": "the median time a read of B15's 2,097,152 of the pool is at most 48 ns"
+          },
+          "budget": {
+            "quantity": "one read by volume and energy with its hint on the phases module, in seconds, the median of five processes, on 65,536 records drawn from a pool of 1,024 elements. Two runs; the budget is a third of what a composite has in a tick of the tightest scene at real time, 48 ns",
+            "bound": 4.8e-08,
+            "unit": "seconds"
+          },
+          "reads": [
+            "read_time"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5p on the phases module, on the sheet engine/kernel/sheet5.bin (sha256 1a7edd5460cf21d9ff57e40ef3990810b6be1f8758502719f5936c89016d630d): steam and the liquid from IAPWS-95 and ices Ih, II, III, V, VI and VII from published potentials, inside the sheet's own outline; binary64, one operation at a time; the brief's 12 scripts; the runs of 2026-12-24 on x86-64 Linux that S5P_RESULTS.md names. The read times are one machine's, on records drawn from a pool of 1,024 elements.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5P_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "ef663a0a94bebf2ec1a7f4979d94d5ad97140872f132c3c712923c6fa0a8eae8"
+          },
+          "quote": "**The kernel equals the referee by bits** after 1,102,876 calls of 12 scripts: 8,948 records in full of 28 readings each, 269 hashes of the four hashed scripts, and the digest after every boot and every last call."
+        },
+        {
+          "path": "engine/kernel/S5P_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "ef663a0a94bebf2ec1a7f4979d94d5ad97140872f132c3c712923c6fa0a8eae8"
+          },
+          "quote": "Nothing below the reader moved: the clock's own gate on this module, with no sheet booted, reads its C1 to C6 green."
+        },
+        {
+          "gate": "the kernel, S5p: the committed kernel_s5p.wasm meets the referee's pins (pins5p.sha256; S5p 7 tests, P8 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "round_trip/gives_back",
+        "of": "reader",
+        "reader": "gives_back"
+      },
+      "bound": {
+        "value": 8.293e-10,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5P_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "ef663a0a94bebf2ec1a7f4979d94d5ad97140872f132c3c712923c6fa0a8eae8"
+          },
+          "quote": "the shares give the volume back within 8.265e-10 of the element's box and the energy within 8.293e-10"
+        },
+        {
+          "gate": "the kernel, S5p: the committed kernel_s5p.wasm meets the referee's pins (pins5p.sha256; S5p 7 tests, P8 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "sheet_distance/iapws95",
+        "of": "reader",
+        "reader": "iapws95"
+      },
+      "bound": {
+        "value": 0.0949,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5P_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "ef663a0a94bebf2ec1a7f4979d94d5ad97140872f132c3c712923c6fa0a8eae8"
+          },
+          "quote": "at the middle of 27,708 steam and liquid elements the sheet's temperature is within 0.0949 K of IAPWS-95's at the same volume and energy."
+        },
+        {
+          "gate": "the kernel, S5p: the committed kernel_s5p.wasm meets the referee's pins (pins5p.sha256; S5p 7 tests, P8 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "melting/plateau",
+        "of": "reader",
+        "reader": "plateau"
+      },
+      "bound": {
+        "value": 0.0001369,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5P_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "ef663a0a94bebf2ec1a7f4979d94d5ad97140872f132c3c712923c6fa0a8eae8"
+          },
+          "quote": "melting at 273.152382 K, 1.369e-4 K from 273.152519"
+        },
+        {
+          "gate": "the kernel, S5p: the committed kernel_s5p.wasm meets the referee's pins (pins5p.sha256; S5p 7 tests, P8 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "read_time/budget",
+        "of": "reader",
+        "reader": "budget"
+      },
+      "bound": {
+        "value": 3.274e-08,
+        "unit": "seconds"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5P_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "ef663a0a94bebf2ec1a7f4979d94d5ad97140872f132c3c712923c6fa0a8eae8"
+          },
+          "quote": "the medians of five processes in two runs are 32.74 and 32.50 ns, against a bar of 48 ns; the referee takes 51.41 and 50.70 ns."
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants5p.mjs: 39 in the reader's text, one of them an idle loop in every read, one in an older module's bytes and one in the clock's tick; a fault is caught when any test is red",
+      "planted": 41,
+      "caught": 41,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5P_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "ef663a0a94bebf2ec1a7f4979d94d5ad97140872f132c3c712923c6fa0a8eae8"
+          },
+          "quote": "Eight tests are green on two whole runs with every test line and read line equal but the times; 41 of 41 planted faults are caught."
+        },
+        {
+          "path": "engine/kernel/S5P_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "ef663a0a94bebf2ec1a7f4979d94d5ad97140872f132c3c712923c6fa0a8eae8"
+          },
+          "quote": "All 41 are caught, 38 of them by a test other than P1."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "calls_equal_to_the_referee": {
+      "value": 1102876,
+      "unit": "calls",
+      "source": {
+        "path": "engine/kernel/S5P_RESULTS.md",
+        "quote": "**The kernel equals the referee by bits** after 1,102,876 calls of 12 scripts: 8,948 records in full of 28 readings each, 269 hashes of the four hashed scripts, and the digest after every boot and every last call."
+      }
+    },
+    "sheet_elements": {
+      "value": 31098,
+      "unit": "elements",
+      "source": {
+        "path": "engine/kernel/S5P_RESULTS.md",
+        "quote": "31,227 nodes and 31,098 elements over steam, the liquid and ices Ih, II, III, V, VI and VII"
+      }
+    },
+    "read_larger_median": {
+      "value": 32.74,
+      "unit": "ns a read",
+      "source": {
+        "path": "engine/kernel/S5P_RESULTS.md",
+        "quote": "the medians of five processes in two runs are 32.74 and 32.50 ns, against a bar of 48 ns; the referee takes 51.41 and 50.70 ns."
+      }
+    },
+    "read_bar": {
+      "value": 48,
+      "unit": "ns a read",
+      "source": {
+        "path": "engine/kernel/briefs/PHASES.md",
+        "quote": "The read's bar is a third of the tightest scene's: 48 ns."
+      }
+    },
+    "sheet_from_iapws95": {
+      "value": 0.0949,
+      "unit": "K",
+      "source": {
+        "path": "engine/kernel/S5P_RESULTS.md",
+        "quote": "at the middle of 27,708 steam and liquid elements the sheet's temperature is within 0.0949 K of IAPWS-95's at the same volume and energy."
+      }
+    },
+    "melting_from_273_152519": {
+      "value": 0.0001369,
+      "unit": "K",
+      "source": {
+        "path": "engine/kernel/S5P_RESULTS.md",
+        "quote": "melting at 273.152382 K, 1.369e-4 K from 273.152519"
+      }
+    }
+  },
+  "not_claimed": [
+    "That the sheet is the model's. It is real water's published values: steam and the liquid from IAPWS-95 and the ices from published potentials, each read through a third party's package. Whether the cube's phases are the published surface or a native one is the research lead's.",
+    "The line of ice VI with ice VII beyond what is declared: it is drawn straight, and ice VIII is absent.",
+    "A state out of rest. Water under its melting temperature reads as ice at once: a seed, a first bubble and every rate are a flow's and not the sheet's.",
+    "That an engine runs on this module. The page's prototype reads the same sheet in JavaScript (`page.water_cube`); the hand-over of composites to this read is the flow's brief.",
+    "The read's time on records drawn from the whole sheet: 78 to 80 ns, over the bar. The bar is read on a pool of 1,024 elements, more than a scene of the prototype reads in a whole run; whether it is read there or on the whole sheet is the research lead's.",
+    "Three planted faults are caught by the referee's bits alone: a hint above the count of elements, and the two of the read by temperature and pressure.",
+    "The CI gate cited reads seven of the eight tests on the committed modules. P8, the cost, is a quiet-machine run that no CI gate times: its certificate cites the record alone.",
+    "The read times are one rented machine's on one day.",
+    "Nothing here is derived from the clock's certificate: `below` is context. The clock's own tests are read again on this module with no sheet booted."
+  ],
+  "owed": [
+    "The capabilities after the phases, each built from its brief (engine/kernel/briefs/): the flow, the totals and the draw, the allocator's price, the model's own constants."
+  ]
+}

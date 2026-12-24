@@ -12,7 +12,7 @@
   "what": "model",
   "name": "M4 and M4a: the beat"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at 4b2bc9c7: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at dbda9885: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "4b2bc9c7c56b4443d4c6cc579d22a5efc8a2aca8",
+     "commit": "dbda9885b215b3ebde612c5a11e85e7d36c83904",
      "path": "engine/kernel/briefs/REASON.md",
      "at": "part 6, M4 and M4a"
     }

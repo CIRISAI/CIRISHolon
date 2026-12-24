@@ -287,8 +287,9 @@ node docs/workbench/smoke.mjs
   of the build's phases and flow (`BUILD_MODE.md` §10): each cell reads its phase,
   temperature and pressure from one table of real water's published values
   (`engine/kernel/sheet5.bin`: steam, water and six ices), and mass, momentum and heat move
-  between cells with the energy's books kept. The kernel's own reader of that table is built
-  (`engine/kernel/S5P_RESULTS.md`) and is not what the page runs. Heat enters and leaves only through the cube's
+  between cells with the energy's books kept. The kernel's own reader of that table and its own
+  flow, in whole numbers, are built (`engine/kernel/S5P_RESULTS.md`, `engine/kernel/S5F_RESULTS.md`)
+  and are not what the page runs. Heat enters and leaves only through the cube's
   six faces, each held at a set temperature or closed. The picture draws what the engine
   holds and adds no effect of its own. The zoom runs from the whole cube to the molecules
   with no cut: the prototype drawn closer down to 58 m; then the kernel's clock module

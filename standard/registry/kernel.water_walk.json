@@ -490,6 +490,6 @@
     "The step times are one rented machine's on one day; the record `WaterMd` read 5.20 to 5.31 ms a step at S5m's read a day earlier and 5.65 to 7.67 at this one."
   ],
   "owed": [
-    "The capabilities above the window, each built from its brief (engine/kernel/briefs/): the flow, the totals and the draw, the allocator's price. The coarse clock is built (`kernel.water_clock`), and the reader of the phases (`kernel.water_phases`)."
+    "The capabilities above the window, each built from its brief (engine/kernel/briefs/): the totals and the draw, the allocator's price. The coarse clock is built (`kernel.water_clock`), the reader of the phases (`kernel.water_phases`) and the flow (`kernel.water_flow`)."
   ]
 }

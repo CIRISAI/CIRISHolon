@@ -3,7 +3,7 @@
 //! tests read the model and the text from the files that GWD_WEIGHTS and GWD_TEXT name, and print that they are skipped
 //! when either is unset.
 
-use holon_kernel_ref::goldworm::synthetic_core;
+use holon_kernel_ref::goldworm::{sha256, synthetic_core};
 use holon_kernel_ref::goldworm_dense::*;
 use holon_kernel_ref::reason::Mix;
 use holon_unify::splitmix::at;
@@ -251,6 +251,7 @@ fn the_control_model_is_the_lanes_draw() {
     assert_eq!(end("blocks.5.ln2.bias"), u(49, 191) / 32.0);
     assert_eq!(end("blocks.5.mlp.proj.weight"), u(51, 147_455) / 8.0);
     assert!(same(&drawn()["head.weight"].1, &drawn()["wte.weight"].1));
+    assert_eq!(sha256(&safetensors(drawn())), "8d060840f57a69a796c552e917008a38f9b46c0fed463a818019232539dfae50");
 }
 
 /// The control model's file has v6's own size and count, and a spoiled file is refused.
@@ -268,6 +269,34 @@ fn the_weights_file_is_read() {
     assert!(Model::from_safetensors(&safetensors(&t)).err().unwrap().contains("tied"));
     t.remove("head.weight");
     assert!(Model::from_safetensors(&safetensors(&t)).is_err());
+}
+
+/// The sheet's table file of positions: row `t` is the row `wpe` adds at position `t`.
+#[test]
+fn the_position_table() {
+    let file = model().position_table();
+    let wpe = &drawn()["wpe.weight"].1;
+    assert_eq!(file.len(), 256 * 192 * 4);
+    for (t, c) in [(0, 0), (0, 191), (1, 0), (255, 191)] {
+        assert_eq!(file[(t * 192 + c) * 4..][..4], wpe[t * 192 + c].to_le_bytes());
+    }
+}
+
+/// The removal lines, character for character, on numbers whose text JavaScript's `String` was asked for.
+#[test]
+fn the_removal_lines() {
+    let charts = [("S2".to_string(), chart(&rows(2, 1))), ("m.chart_7".to_string(), chart(&[]))];
+    let r = Removed { resumed: true, windows: 16..32, base: 1.5, bits: vec![1.75, 1.5] };
+    let want = "{\"cmd\":\"remove\",\"kind\":\"base\",\"stage\":6,\"bits\":{\"d\":1.5,\"x\":\"3ff8000000000000\"}}\n\
+        {\"cmd\":\"remove\",\"kind\":\"chart\",\"stage\":6,\"name\":\"S2\",\"k\":2,\"bits\":{\"d\":1.75,\"x\":\"3ffc000000000000\"},\"rise\":{\"d\":0.25,\"x\":\"3fd0000000000000\"},\"sha256\":\"aa\"}\n\
+        {\"cmd\":\"remove\",\"kind\":\"chart\",\"stage\":6,\"name\":\"m.chart_7\",\"k\":0,\"bits\":{\"d\":1.5,\"x\":\"3ff8000000000000\"},\"rise\":{\"d\":0,\"x\":\"0000000000000000\"},\"sha256\":\"bb\"}\n";
+    assert_eq!(removal_lines(6, &charts, &["aa".into(), "bb".into()], &r), want);
+    for (v, d) in [
+        (-0.0, "0"), (1.0, "1"), (0.1 + 0.2, "0.30000000000000004"), (-0.000001, "-0.000001"), (0.00001234, "0.00001234"), (1.5e-7, "1.5e-7"), (-1e-7, "-1e-7"),
+        (1e20, "100000000000000000000"), (1e21, "1e+21"), (f64::NAN, "\"NaN\""), (f64::NEG_INFINITY, "\"-Infinity\""), (f64::INFINITY, "\"Infinity\""),
+    ] {
+        assert_eq!(real(v), format!("{{\"d\":{d},\"x\":\"{:016x}\"}}", v.to_bits()));
+    }
 }
 
 /// A directory of this process's own, taken away at the end.
@@ -333,7 +362,7 @@ fn a_set_and_the_removal_on_it() {
     let out = dir.0.join("out");
     let read = |set: &Path, stage, mt: &[f64], range, out: Option<&Path>| remove(model(), &text, set, stage, mt, &charts(), range, out, 2);
     let r = read(&set, stage, &mt, None, Some(&out)).unwrap();
-    assert!(r.resumed && r.windows == n / 2);
+    assert!(r.resumed && r.windows == (n / 2..n));
     assert_eq!(r.base.to_bits(), r.bits[0].to_bits());
     assert_ne!(r.base.to_bits(), r.bits[1].to_bits());
     // the files hold the read's half at its own place, and the sheet's bits formed from them are the ones returned
@@ -362,7 +391,7 @@ fn a_set_and_the_removal_on_it() {
     assert!(read(&set, stage, &mt, Some(4..4), None).is_err());
     std::fs::copy(stage_file(&set, stage), stage_file(&set, 7)).unwrap();
     assert!(read(&set, 7, &mt, None, None).err().unwrap().contains("not this model's"));
-    assert!(remove(model(), &text, &set, stage, &mt, &[charts().remove(0), charts().remove(0)], None, Some(&out), 1).is_err());
+    assert!(remove(model(), &text, &set, stage, &mt, &[charts().remove(0), charts().remove(0)], None, None, 1).is_err());
     // with no stage file the forward runs from the bytes
     std::fs::remove_file(stage_file(&set, stage)).unwrap();
     let again = read(&set, stage, &mt, None, None).unwrap();

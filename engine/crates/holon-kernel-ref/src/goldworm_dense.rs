@@ -319,6 +319,11 @@ impl Model {
         Run { len: bytes.len(), states, logp: self.log_probabilities(&x) }
     }
 
+    /// The position table as the sheet's table file: 256 rows of 192 f32, little-endian, no header.
+    pub fn position_table(&self) -> Vec<u8> {
+        self.wpe.iter().flat_map(|v| v.to_le_bytes()).collect()
+    }
+
     /// Stage 0 of a window.
     pub fn embed(&self, bytes: &[u8]) -> Vec<f32> {
         assert!((1..=CTX).contains(&bytes.len()), "a window is 1 to {CTX} bytes: got {}", bytes.len());
@@ -598,7 +603,7 @@ pub fn write_set(model: &Model, text: &[u8], set: &Path, n: usize, stages: &[usi
 pub struct Removed {
     /// Whether each forward began at the set's stage file.
     pub resumed: bool,
-    pub windows: usize,
+    pub windows: Range<usize>,
     pub base: f64,
     pub bits: Vec<f64>,
 }
@@ -625,6 +630,12 @@ pub fn remove(
         (Some(a), _) | (None, Some(a)) => a.n,
         _ => return Err(format!("{}: neither the stage's file nor logp.f32 is there", set.display())),
     };
+    // the reader finds a chart's line by its name
+    let mut names: Vec<&str> = charts.iter().map(|c| c.0.as_str()).collect();
+    names.sort();
+    if names.windows(2).any(|p| p[0] == p[1]) || names.iter().any(|n| n.contains(|c: char| c == '"' || c == '\\' || c.is_control())) {
+        return Err("two charts have one name, or a name holds a quote, a backslash or a control character".into());
+    }
     let range = range.unwrap_or(n / 2..n);
     if range.is_empty() || range.end > n {
         return Err(format!("the windows {range:?} are not among the set's {n}"));
@@ -650,11 +661,6 @@ pub fn remove(
     let mut files = Vec::new();
     if let Some(dir) = out {
         std::fs::create_dir_all(dir).map_err(named(dir))?;
-        let mut names: Vec<&str> = charts.iter().map(|c| c.0.as_str()).collect();
-        names.sort();
-        if names.windows(2).any(|p| p[0] == p[1]) {
-            return Err("two charts have one name".into());
-        }
         files = charts.iter().map(|(name, _)| Part::new(dir.join(format!("{name}.logp.f32")), LOGP_BYTES, n)).collect::<Result<_, _>>()?;
     }
     let sums = in_order(range.len(), threads, |i| -> Result<Vec<f64>, String> {
@@ -684,5 +690,31 @@ pub fn remove(
     let sums = sums.into_iter().collect::<Result<Vec<_>, _>>()?;
     files.into_iter().try_for_each(Part::done)?;
     let total = |c: usize| sums.iter().fold(0.0, |s, row| s + row[c]) / (range.len() * (CTX - 1)) as f64 / LN_2;
-    Ok(Removed { resumed: states.is_some(), windows: range.len(), base: total(0), bits: (1..=charts.len()).map(total).collect() })
+    Ok(Removed { resumed: states.is_some(), windows: range.clone(), base: total(0), bits: (1..=charts.len()).map(total).collect() })
+}
+
+/// A real as the sheet's lines hold one: `d` is JavaScript's `String(v)`, `x` the 16 hexadecimal digits of its bits.
+pub fn real(v: f64) -> String {
+    let d = match v.abs() {
+        _ if v.is_nan() => "\"NaN\"".into(),
+        a if a.is_infinite() => format!("\"{}Infinity\"", if v < 0.0 { "-" } else { "" }),
+        0.0 => "0".into(),
+        a if a >= 1e21 => format!("{v:e}").replace('e', "e+"),
+        a if a < 1e-6 => format!("{v:e}"),
+        _ => format!("{v}"),
+    };
+    format!("{{\"d\":{d},\"x\":\"{:016x}\"}}", v.to_bits())
+}
+
+/// The sheet's removal lines (section 2) but the summary: the base's, then each chart's in the order given, with the
+/// sha256 of its file.
+pub fn removal_lines(stage: usize, charts: &[(String, Chart)], sha256: &[String], r: &Removed) -> String {
+    let mut lines = format!("{{\"cmd\":\"remove\",\"kind\":\"base\",\"stage\":{stage},\"bits\":{}}}\n", real(r.base));
+    for (((name, chart), bits), sha) in charts.iter().zip(&r.bits).zip(sha256) {
+        lines += &format!(
+            "{{\"cmd\":\"remove\",\"kind\":\"chart\",\"stage\":{stage},\"name\":\"{name}\",\"k\":{},\"bits\":{},\"rise\":{},\"sha256\":\"{sha}\"}}\n",
+            chart.k(), real(*bits), real(bits - r.base)
+        );
+    }
+    lines
 }

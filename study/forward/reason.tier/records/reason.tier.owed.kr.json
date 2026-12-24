@@ -1,0 +1,32 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.owed.kr",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "Within 4,400,248 bytes, at 6, 7 or 8 bytes of context on the whole file, does the counted table cut in the order of the training text's bits each context costs for each byte it saves read under KQ's least cell (8 bytes of context, 1.3211) on ORIGIN-1's 400 windows by more than three standard errors of the paired difference a window?",
+ "about": {
+  "what": "record",
+  "name": "KR: the cut by cost"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at 5b94ac68: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "5b94ac68d6191ee1ee0569526985f490f212c2b1",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "part 6.3, KR"
+    }
+   },
+   "how": "the bar, written after KQ's builder printed its bar and before any read of KR"
+  }
+ ],
+ "wrong_if": "the count's order stays: a context's count already says what it is worth, and the phone's table is KQ's"
+}

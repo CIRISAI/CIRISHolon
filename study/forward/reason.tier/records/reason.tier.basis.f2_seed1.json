@@ -12,7 +12,7 @@
   "what": "model",
   "name": "F2's one seed on the first machine"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at d6225e55: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at 5b94ac68: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "strength": "measured",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "d6225e5532be19d4790e3759d172fe1602072f17",
+     "commit": "5b94ac68d6191ee1ee0569526985f490f212c2b1",
      "path": "study/forward/reason.tier/issues/CIRISHolon_537.md",
      "at": "F2: four arms, same recipe, same windows; the table of checks"
     }
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "d6225e5532be19d4790e3759d172fe1602072f17",
+     "commit": "5b94ac68d6191ee1ee0569526985f490f212c2b1",
      "path": "engine/kernel/briefs/REASON.md",
      "at": "part 6.2, the head"
     }

@@ -630,28 +630,32 @@ export function createCubeDrawer(gl) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// The molecules' picture: the far end of the page's zoom. The page hands in where each molecule is (from the mW engine
-// it runs there) and this draws one ball for each, a line between two that the page found near each other, and the
-// edges of their box. It moves nothing and it has no clock. A ball far from the eye fades toward the background, so
-// that near and far can be told apart; a ball is drawn no smaller than a dot of the screen.
+// The molecules' picture: the far end of the page's zoom. The page hands in where each atom is (from the molecule
+// engine, cube-atoms.js) and this draws one ball for each, in the colour and the size the page gives its element, the
+// lines the page hands in (a molecule's own bonds, the hydrogen bonds the engine found) and the edges of the box. It
+// moves nothing and it has no clock. A ball far from the eye fades toward the background, so that near and far can be
+// told apart; a ball is drawn no smaller than a dot of the screen.
 const MOL_VS = `#version 300 es
 precision highp float;
 layout(location = 0) in vec2 aCorner;
 layout(location = 1) in vec3 aCenter;
+layout(location = 2) in vec4 aLook;   // the ball's colour, and its radius in the page's own measure of the molecules
 uniform mat4 uView;
 uniform mat4 uProj;
-uniform float uRadius;
-uniform float uMinPx;
+uniform float uRadius;                // the picture's lengths for one of that measure
+uniform float uMinPx;                 // a ball of radius 1 is drawn no smaller than this many dots across; others in step
 uniform vec2 uViewport;
 out vec2 vCorner;
 out vec3 vCenter;
+out vec3 vColour;
 out float vR;
 void main() {
   vec4 vc = uView * vec4(aCenter, 1.0);
   float pxPerUnit = uProj[1][1] * uViewport.y * 0.5 / max(-vc.z, 1.0e-4);
-  float r = max(uRadius, 0.5 * uMinPx / pxPerUnit);
+  float r = max(uRadius * aLook.a, 0.5 * uMinPx * aLook.a / pxPerUnit);
   vCorner = aCorner;
   vCenter = vc.xyz;
+  vColour = aLook.rgb;
   vR = r;
   gl_Position = uProj * (vc + vec4(aCorner * r, 0.0, 0.0));
 }`;
@@ -660,9 +664,9 @@ const MOL_FS = `#version 300 es
 precision highp float;
 in vec2 vCorner;
 in vec3 vCenter;
+in vec3 vColour;
 in float vR;
 uniform mat4 uProj;
-uniform vec3 uColour;
 uniform vec3 uBack;
 uniform vec2 uFog;
 out vec4 fragColor;
@@ -677,7 +681,7 @@ void main() {
   const vec3 HALF = vec3(0.2142, 0.2142, 0.9530);
   float diff = max(dot(n, KEY), 0.0);
   float spec = pow(max(dot(n, HALF), 0.0), 48.0);
-  vec3 col = uColour * (0.26 + 0.74 * diff) + vec3(0.30) * spec;
+  vec3 col = vColour * (0.26 + 0.74 * diff) + vec3(0.30) * spec;
   float fog = clamp((-p.z - uFog.x) / max(uFog.y - uFog.x, 1.0e-4), 0.0, 1.0);
   col = mix(col, uBack, 0.82 * fog);
   fragColor = vec4(pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
@@ -732,25 +736,31 @@ void main() {
 }`;
 
 // createMoleculeDrawer(gl) gives
+//   setLooks(looks, n)          each ball's colour and radius (four numbers a ball: red, green, blue in linear light,
+//                               and the radius in the page's measure of the molecules), kept until the next call
 //   draw(W, H, view, proj, o)   one picture. view and proj are the camera's two matrices (column-major, 16 numbers
-//                               each). o: pos (three numbers a molecule, from the box's middle), n (how many),
-//                               lines (six numbers a line) and m (how many lines), box (the box's edge), radius (a
-//                               ball's), lineWidth, near (the nearest depth the camera holds), colour and lineColour
-//                               and back (three numbers each, linear light), fog (the two depths between which things
-//                               fade), keep (true: the picture already there is kept and the molecules are drawn
-//                               over it). Lengths are in one unit, whichever the page uses.
+//                               each). o: pos (three numbers a ball, from the box's middle), n (how many), scale (the
+//                               picture's lengths for one of the page's measure, which the balls' radii are in),
+//                               minPx (dots across for a ball of radius 1), sets (the lines: each { lines: six
+//                               numbers a line, m: how many, width, px: no thinner than this, colour }), box (the
+//                               box's three sides), near (the nearest depth the camera holds), back (three numbers,
+//                               linear light), fog (the two depths between which things fade), keep (true: the
+//                               picture already there is kept and the molecules are drawn over it). Positions, the
+//                               box and the lines' widths are in the picture's lengths after `view`.
 export function createMoleculeDrawer(gl) {
   const balls = link(gl, MOL_VS, MOL_FS), lines = link(gl, LINE_VS, LINE_FS);
   const UB = {}, UL = {};
-  for (const n of ["uView", "uProj", "uRadius", "uMinPx", "uViewport", "uColour", "uBack", "uFog"]) UB[n] = gl.getUniformLocation(balls, n);
+  for (const n of ["uView", "uProj", "uRadius", "uMinPx", "uViewport", "uBack", "uFog"]) UB[n] = gl.getUniformLocation(balls, n);
   for (const n of ["uView", "uProj", "uViewport", "uWidth", "uMinPx", "uNear", "uColour", "uBack", "uFog"]) UL[n] = gl.getUniformLocation(lines, n);
-  const vaoB = gl.createVertexArray(), quad = gl.createBuffer(), inst = gl.createBuffer();
+  const vaoB = gl.createVertexArray(), quad = gl.createBuffer(), inst = gl.createBuffer(), look = gl.createBuffer();
   gl.bindVertexArray(vaoB);
   gl.bindBuffer(gl.ARRAY_BUFFER, quad);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   gl.bindBuffer(gl.ARRAY_BUFFER, inst);
   gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(1, 1);
+  gl.bindBuffer(gl.ARRAY_BUFFER, look);
+  gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(2, 1);
   const vaoL = gl.createVertexArray(), strip = gl.createBuffer(), lbuf = gl.createBuffer();
   gl.bindVertexArray(vaoL);
   gl.bindBuffer(gl.ARRAY_BUFFER, strip);
@@ -761,14 +771,16 @@ export function createMoleculeDrawer(gl) {
   gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 3, gl.FLOAT, false, 24, 12); gl.vertexAttribDivisor(2, 1);
   gl.bindVertexArray(null);
   const edges = new Float32Array(72);
+  let looks = 0;
   // the box's twelve edges, as lines between its corners
   const boxEdges = (L) => {
-    const h = 0.5 * L; let o = 0;
-    const put = (a, b) => { for (const v of [a, b]) { edges[o++] = v[0] * h; edges[o++] = v[1] * h; edges[o++] = v[2] * h; } };
+    const h = [0.5 * L[0], 0.5 * L[1], 0.5 * L[2]]; let o = 0;
+    const put = (a, b) => { for (const v of [a, b]) { edges[o++] = v[0] * h[0]; edges[o++] = v[1] * h[1]; edges[o++] = v[2] * h[2]; } };
     for (const a of [-1, 1]) for (const b of [-1, 1]) { put([-1, a, b], [1, a, b]); put([a, -1, b], [a, 1, b]); put([a, b, -1], [a, b, 1]); }
     return edges;
   };
   return {
+    setLooks(a, n) { gl.bindBuffer(gl.ARRAY_BUFFER, look); gl.bufferData(gl.ARRAY_BUFFER, a.subarray(0, 4 * n), gl.STATIC_DRAW); looks = n; },
     draw(W, H, view, proj, o) {
       const back = o.back || [0.003, 0.006, 0.011];
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -784,24 +796,26 @@ export function createMoleculeDrawer(gl) {
       gl.uniform2f(UL.uViewport, W, H); gl.uniform1f(UL.uNear, o.near || 0.01);
       gl.uniform3fv(UL.uBack, back); gl.uniform2f(UL.uFog, fog[0], fog[1]);
       gl.bindVertexArray(vaoL); gl.bindBuffer(gl.ARRAY_BUFFER, lbuf);
-      if (o.box > 0) {
+      if (o.box) {
         gl.bufferData(gl.ARRAY_BUFFER, boxEdges(o.box), gl.DYNAMIC_DRAW);
         gl.uniform3fv(UL.uColour, o.boxColour || [0.10, 0.24, 0.36]); gl.uniform1f(UL.uWidth, 0); gl.uniform1f(UL.uMinPx, o.boxPx || 1.5);
         gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 12);
       }
-      if (o.m > 0) {
-        gl.bufferData(gl.ARRAY_BUFFER, o.lines.subarray(0, 6 * o.m), gl.DYNAMIC_DRAW);
-        gl.uniform3fv(UL.uColour, o.lineColour || [0.30, 0.52, 0.70]); gl.uniform1f(UL.uWidth, o.lineWidth || 0); gl.uniform1f(UL.uMinPx, o.linePx || 1.2);
-        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, o.m);
+      for (const s of o.sets || []) {
+        if (!(s.m > 0)) continue;
+        gl.bufferData(gl.ARRAY_BUFFER, s.lines.subarray(0, 6 * s.m), gl.DYNAMIC_DRAW);
+        gl.uniform3fv(UL.uColour, s.colour || [0.30, 0.52, 0.70]); gl.uniform1f(UL.uWidth, s.width || 0); gl.uniform1f(UL.uMinPx, s.px || 1.2);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, s.m);
       }
-      if (o.n > 0) {
+      const n = Math.min(o.n || 0, looks);
+      if (n > 0) {
         gl.useProgram(balls);
         gl.uniformMatrix4fv(UB.uView, false, view); gl.uniformMatrix4fv(UB.uProj, false, proj);
-        gl.uniform1f(UB.uRadius, o.radius); gl.uniform1f(UB.uMinPx, o.minPx || 2.0); gl.uniform2f(UB.uViewport, W, H);
-        gl.uniform3fv(UB.uColour, o.colour || [0.22, 0.60, 0.96]); gl.uniform3fv(UB.uBack, back); gl.uniform2f(UB.uFog, fog[0], fog[1]);
+        gl.uniform1f(UB.uRadius, o.scale || 1); gl.uniform1f(UB.uMinPx, o.minPx || 2.0); gl.uniform2f(UB.uViewport, W, H);
+        gl.uniform3fv(UB.uBack, back); gl.uniform2f(UB.uFog, fog[0], fog[1]);
         gl.bindVertexArray(vaoB); gl.bindBuffer(gl.ARRAY_BUFFER, inst);
-        gl.bufferData(gl.ARRAY_BUFFER, o.pos.subarray(0, 3 * o.n), gl.DYNAMIC_DRAW);
-        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, o.n);
+        gl.bufferData(gl.ARRAY_BUFFER, o.pos.subarray(0, 3 * n), gl.DYNAMIC_DRAW);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n);
       }
       gl.bindVertexArray(null);
       gl.disable(gl.DEPTH_TEST);

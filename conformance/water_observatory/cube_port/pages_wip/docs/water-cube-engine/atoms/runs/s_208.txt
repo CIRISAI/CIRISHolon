@@ -1,0 +1,27 @@
+start {"phase":"steam","T":208,"rho":0.00001,"energies":true,"settle":0} | molecules 512 (water, nitrogen, oxygen, argon: 512, 0, 0, 0) | box 11527.12 x 11527.12 x 11527.12 A | density 0.000010000 kg/m3 | cut 9.00 A | an ideal gas here would press 0.000009474 atm
+t 4 ps | T 208.2 K | P 0.0000096465 atm (1.0182 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 9..29 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 8 ps | T 207.0 K | P 0.0000095914 atm (1.0124 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 8..29 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 12 ps | T 207.2 K | P 0.0000095983 atm (1.0131 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 8..28 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 16 ps | T 205.5 K | P 0.0000095188 atm (1.0047 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 8..28 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 20 ps | T 208.9 K | P 0.0000096795 atm (1.0217 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 8..27 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 24 ps | T 208.4 K | P 0.0000096547 atm (1.0191 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 8..27 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 28 ps | T 208.6 K | P 0.0000096659 atm (1.0202 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 8..28 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 32 ps | T 207.8 K | P 0.0000096256 atm (1.0160 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 8..29 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 36 ps | T 209.1 K | P 0.0000096863 atm (1.0224 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 9..29 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 40 ps | T 206.8 K | P 0.0000095792 atm (1.0111 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 9..30 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 44 ps | T 210.1 K | P 0.0000097318 atm (1.0272 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 9..30 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 48 ps | T 206.8 K | P 0.0000095822 atm (1.0114 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 9..30 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 52 ps | T 208.9 K | P 0.0000096777 atm (1.0215 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 9..30 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 56 ps | T 207.5 K | P 0.0000096139 atm (1.0148 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 9..30 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 60 ps | T 209.3 K | P 0.0000096990 atm (1.0237 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 9..30 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 64 ps | T 210.0 K | P 0.0000097304 atm (1.0271 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 9..30 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 68 ps | T 208.3 K | P 0.0000096504 atm (1.0186 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 10..30 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 72 ps | T 207.9 K | P 0.0000096329 atm (1.0168 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 10..30 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 76 ps | T 208.3 K | P 0.0000096520 atm (1.0188 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 10..30 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 80 ps | T 206.2 K | P 0.0000095541 atm (1.0084 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 10..29 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 84 ps | T 209.6 K | P 0.0000097108 atm (1.0250 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 10..28 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 88 ps | T 207.8 K | P 0.0000096263 atm (1.0161 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 10..27 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 92 ps | T 206.8 K | P 0.0000095800 atm (1.0112 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 10..27 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 96 ps | T 209.4 K | P 0.0000097020 atm (1.0241 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 11..27 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+t 100 ps | T 207.7 K | P 0.0000096208 atm (1.0155 of the ideal gas's) | hydrogen bonds a molecule 0.00 | 27 parts hold 11..27 (mean 19.0) | largest group 0.2% in the stretch, 0.2% now | groups 512
+end 100 ps | T mean 208.1 K | P mean 0.0000096404 atm (1.0176 of the ideal gas's) | hydrogen bonds a molecule 0.00..0.00 | 27 parts hold 8..30 | largest group 0.2%..0.2% of the molecules

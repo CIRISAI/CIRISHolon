@@ -15,6 +15,12 @@ function make(n, T) {
 // the cube's upright axis, then the lowest). For each: the cell's temperature and pressure, that part's own density
 // there, its share of the cell, the kind of the ice (the sheet's number of the phase) and where the cell is. A part
 // that fills under a fiftieth of its best cell is not given.
+// air: the place over the water. The engine keeps the air as a pressure and nothing more, so the page is given what
+// its own rule needs (cube-molecules.js): the first cell with no water over the top water of a column (the column on
+// the cube's upright axis; where that column is water to the lid, the column nearest the axis that is not), or where
+// that top cell is the last under the lid and is not full, that cell; the temperature of the top water under it; the
+// air's pressure; and xw, the share of the air's molecules that are water vapour when the air has stood over water
+// at that temperature (the vapour's pressure from the sheet over the air's pressure, 1 at most).
 function parts() {
   const F = cube.F, n = cube.n, SZ = n * n, V = F.V, mid = (n - 1) / 2, out = { ice: null, water: null, steam: null };
   let bi = 0, bl = 0, bv = 0, ci = -1, cl = -1, cv = -1;
@@ -30,21 +36,38 @@ function parts() {
   if (ci >= 0 && F.FI[ci] > 0.02) out.ice = at(ci, F.FI[ci], F.M[ci] * F.XI[ci], F.ICE[ci]);
   if (cl >= 0 && F.FL[cl] > 0.02) out.water = at(cl, F.FL[cl], F.M[cl] * (1 - F.XI[cl] - F.XV[cl]), 1);
   if (cv >= 0 && F.FV[cv] > 0.02 && F.XV[cv] > 0) out.steam = at(cv, F.FV[cv], F.M[cv] * F.XV[cv], 0);
+  out.air = airPart();
   return out;
+}
+let airKey = '', airXw = 0;
+function airPart() {
+  const F = cube.F, n = cube.n, SZ = n * n, m = (n - 1) >> 1;
+  const top = (q) => { let k = n - 1; while (k >= 0 && F.ST[k * SZ + q] === 0) k--; return k; };
+  const over = (q) => { const k = top(q); if (k < 0) return null; if (k < n - 1) return [k + 1, k]; return F.ST[k * SZ + q] === 1 && F.FL[k * SZ + q] + F.FI[k * SZ + q] < 0.9 ? [k, k] : null; };
+  let q = m * n + m, hit = over(q);
+  if (!hit) { let best = 1e9; for (let c = 0; c < SZ; c++) { const h = over(c); if (!h) continue; const d = Math.hypot(c % n - m, ((c / n) | 0) - m); if (d < best) { best = d; q = c; hit = h; } } }
+  if (!hit) return null;
+  const T = F.T[hit[1] * SZ + q], key = T.toFixed(1) + '|' + F.pamb.toPrecision(4);
+  if (key !== airKey) { airKey = key; const pv = cube.vapour(T); airXw = pv === pv ? Math.min(1, pv / F.pamb) : 0; }
+  return { T, p: F.pamb, rho: 0, share: 1, kind: -1, cell: [q % n, (q / n) | 0, hit[0]], xw: airXw };
 }
 // For the page's zoom past the cube: every cell as the cube holds it now. T: temperature; XI, XV: the ice's and the
 // vapour's share of the cell's mass; ST: 0 where the cell holds no water; ICE: the kind of its ice (the sheet's number
 // of the phase); RI, RL: the ice's and the liquid's own density there (0 where under a fiftieth of the cell is that);
-// PT: the pressure. Three of the picture's own readings of the cell (cube_fields.mjs): D, the share of the cell's
+// PT: the pressure. RV, FV: the vapour's own density there and its share of the cell's volume (RV 0 where under a
+// fiftieth of the cell is vapour). pamb: the air's pressure. Three of the picture's own readings of the cell (cube_fields.mjs): D, the share of the cell's
 // volume that is liquid or ice; LAY, 1 where that dense part lies in the cell's lower share with the vapour above it;
 // IV, the ice's part of the dense share by volume; DIR, where the ice is inside a partly frozen cell (cdir). tMeltZ: for
 // each layer, the temperature at which the sheet melts ice under the pressure of that layer's cell on the cube's
-// upright axis (under the air's pressure where that cell holds no water).
-const meltAt = new Map();
+// upright axis (under the air's pressure where that cell holds no water). lawZ, iceZ: for each layer, water's heat row
+// at that pressure as the kernel's clock takes one (cube_ctl.mjs, row: six numbers) and the ice that row melts (the
+// sheet's number of the phase; 0 and no numbers where that isobar holds no ice beside the liquid).
+const meltAt = new Map(), rowAt = new Map();
 function cells() {
   const F = cube.F, n = cube.n, NC = F.M.length, V = F.V, mid = (n - 1) >> 1;
   const o = { n, time: F.time, tMean: cube.stats().tMean, T: new Float32Array(NC), XI: new Float32Array(NC), XV: new Float32Array(NC), ST: new Uint8Array(NC), ICE: new Uint8Array(NC),
-    RI: new Float32Array(NC), RL: new Float32Array(NC), PT: new Float32Array(NC), D: new Float32Array(NC), LAY: new Uint8Array(NC), IV: new Float32Array(NC), DIR: new Int8Array(NC), tMeltZ: new Float32Array(n) };
+    RI: new Float32Array(NC), RL: new Float32Array(NC), PT: new Float32Array(NC), D: new Float32Array(NC), LAY: new Uint8Array(NC), IV: new Float32Array(NC), DIR: new Int8Array(NC), tMeltZ: new Float32Array(n),
+    RV: new Float32Array(NC), FV: new Float32Array(NC), pamb: F.pamb, lawZ: new Float64Array(6 * n).fill(NaN), iceZ: new Uint8Array(n) };
   S.g = F.g; profiles(S, B); o.D.set(B.cd); o.LAY.set(B.clay); o.DIR.set(B.cdir);
   for (let c = 0; c < NC; c++) o.IV[c] = F.ST[c] !== 0 && B.cd[c] > 0 ? 1 - B.clf[c] : 0;
   for (let c = 0; c < NC; c++) {
@@ -52,11 +75,14 @@ function cells() {
     o.T[c] = F.T[c]; o.XI[c] = F.XI[c]; o.XV[c] = F.XV[c]; o.ICE[c] = F.ICE[c]; o.PT[c] = F.PT[c];
     o.RI[c] = F.FI[c] > 0.02 ? F.M[c] * F.XI[c] / (F.FI[c] * V) : 0;
     o.RL[c] = F.FL[c] > 0.02 ? F.M[c] * (1 - F.XI[c] - F.XV[c]) / (F.FL[c] * V) : 0;
+    o.FV[c] = F.FV[c]; o.RV[c] = F.FV[c] > 0.02 ? F.M[c] * F.XV[c] / (F.FV[c] * V) : 0;
   }
   for (let k = 0; k < n; k++) {
     const c = (k * n + mid) * n + mid, p = F.ST[c] !== 0 ? F.PT[c] : F.pamb, key = Math.round(2000 * Math.log(p));   // pressures within a 2000th of each other share one reading
     if (!meltAt.has(key)) { if (meltAt.size > 4000) meltAt.clear(); meltAt.set(key, cube.scan(p).tm); }
     o.tMeltZ[k] = meltAt.get(key);
+    if (!rowAt.has(key)) { if (rowAt.size > 4000) rowAt.clear(); rowAt.set(key, cube.row(p)); }
+    const r = rowAt.get(key); if (r) { o.iceZ[k] = r.ice; o.lawZ.set(r.law, 6 * k); }
   }
   return o;
 }

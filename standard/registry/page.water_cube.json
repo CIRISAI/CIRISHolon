@@ -1,12 +1,12 @@
 {
   "spec": "ciris/hsl/0",
   "id": "page.water_cube",
-  "name": "the water cube page: a JavaScript prototype of the cube's phases and flow, with a zoom that runs through the kernel's clock module to mW molecules",
-  "plain": "A box of water 1,578.6 m across and 2,104.8 m tall, half full, cut into 9, 15 or 27 cells a side and computed as you watch. Each cell reads its phase, temperature and pressure from one table of real water's published values (engine/kernel/sheet5.bin: steam, water and six ices). Mass, momentum and heat move between cells in floating point with the energy's books kept, and heat enters and leaves only through the cube's six faces, each held at a temperature or closed. The picture draws what the engine holds and adds no effect of its own. The zoom runs from the whole cube to the molecules with no cut: the prototype drawn closer down to 58 m; then the kernel's clock module (engine/kernel/kernel_s5t.wasm, byte for byte), begun from the prototype's cells by the page's own rule and placed one level finer 19 times, down to cells of 1.86 nm; then 512 molecules of the mW model (engine/crates/holon-render/src/mw_water.rs) started from the clock's finest cell at the focus, for ordinary ice and for liquid water from 264 K to 500 K. The cube's clock is held while the zoom is closer than 175 m. It is a prototype in JavaScript ahead of the kernel's builds of the phases and the flow. It is not the kernel, and nothing it shows is certified.",
+  "name": "the water cube page: a JavaScript prototype of the cube's phases and flow, with a zoom that runs through the kernel's clock module to molecules with every atom in them",
+  "plain": "A box of water 1,578.6 m across and 2,104.8 m tall, half full, cut into 9, 15 or 27 cells a side and computed as you watch. Each cell reads its phase, temperature and pressure from one table of real water's published values (engine/kernel/sheet5.bin: steam, water and six ices). Mass, momentum and heat move between cells in floating point with the energy's books kept, and heat enters and leaves only through the cube's six faces, each held at a temperature or closed. The picture draws what the engine holds and adds no effect of its own. The zoom runs from the whole cube to the molecules with no cut: the prototype drawn closer down to 58 m; then the kernel's clock module (engine/kernel/kernel_s5t.wasm, byte for byte), begun from the prototype's cells by the page's own rule and placed one level finer 19 times, down to cells of 1.86 nm (fewer times where the molecules' box is wider: down to 5.59 nm for the Boil scene's steam and 16.8 nm for the air at 1 atm); then a box of 360 to 512 rigid molecules with every atom in it (docs/water-cube/cube-atoms.js: TIP4P/2005 water, and nitrogen, oxygen and argon for the air), started from the clock's finest cell at the focus, for ordinary ice, ice VI, ice VII, liquid water, steam and the air over the water, each inside the temperatures and weights at which a run of that engine kept the phase. The cube's clock is held while the zoom is closer than 175 m. It is a prototype in JavaScript ahead of the kernel's builds of the phases and the flow. It is not the kernel, and nothing it shows is certified.",
   "status": "simulated",
   "standing": "rung",
   "carrier": {
-    "state": "for each cell of a grid of 9, 15 or 27 a side: its mass, its energy and its momentum on the cell's faces, in floating point; while the zoom is past 58 m, the kernel clock's whole-number energies on its mesh, 27 cells a side at the view's level and coarser cells out to the cube's faces; and, at the zoom's far end, the places and speeds of 512 mW molecules in a box of the cell's density",
+    "state": "for each cell of a grid of 9, 15 or 27 a side: its mass, its energy and its momentum on the cell's faces, in floating point; while the zoom is past 58 m, the kernel clock's whole-number energies on its mesh, 27 cells a side at the view's level and coarser cells out to the cube's faces; and, at the zoom's far end, the places and speeds of every atom of 360 to 512 rigid molecules, in a box of the cell's density or, for the air, of the cell's pressure",
     "unit_log10_m": 2
   },
   "step": {
@@ -42,11 +42,11 @@
     },
     {
       "path": "conformance/water_observatory/cube_port/README.md",
-      "quote": "The zoom's far end is 512 molecules of the mW model"
+      "quote": "The zoom's far end is a box of 360 to 512 molecules with every atom in it"
     },
     {
       "path": "conformance/water_observatory/cube_port/README.md",
-      "quote": "Molecules are shown for ordinary ice, and for liquid water from 264 K to 500 K weighing 831 to 1,050 kg/m³."
+      "quote": "Molecules are shown for ordinary ice, ice VI and ice VII, for liquid water, for steam and for the air over the water, each inside the temperatures and weights its runs checked."
     }
   ],
   "views": [],
@@ -57,11 +57,12 @@
     }
   ],
   "not_claimed": [
-    "Any certificate. The page's check (docs/water-cube/smoke.mjs, a gate of engine/ci-gates.sh, with thirty-one planted faults beside the engine's sources) reads the prototype's books, its faces, its picture's text, its zoom on the clock's module and its molecules' start at each run; its numbers are in the cube port's record, and none is a certified result.",
+    "Any certificate. The page's check (docs/water-cube/smoke.mjs, a gate of engine/ci-gates.sh, with fifty-eight planted faults beside the engine's sources) reads the prototype's books, its faces, its picture's text, its zoom on the clock's module, its molecules' start and the logs of the 55 runs behind the molecules' ranges at each run; its numbers are in the cube port's record, and none is a certified result.",
     "That the engine is the kernel. One kernel module runs on the page, the clock's, in the middle of the zoom. What it is told there comes from the prototype by the page's own rule, and after each hand-down the page deals a partly frozen cell's energy again among its new cells, so nothing the zoom shows is the clock's certified scene. The phases are brief 3 of the build and the flow has no brief (BUILD_MODE.md, the queue).",
     "That the table is the model's. It is real water's published values, read through two packages; whether the cube's phases are the published surface or a native one is the research lead's.",
-    "That the molecules are the cell's. They are 512 molecules of a one-site model started at the temperature and the phase of the clock's finest cell at the focus and at the density of that part in the cube's cell. The kernel sets no molecule from a composite (`kernel.water_clock`).",
-    "The zoom past 58 m, or molecules, for steam, for water outside 264 K to 500 K and 831 to 1,050 kg/m³, or for an ice other than ordinary ice: the page stops there and gives its reason.",
+    "That the molecules are the cell's. They are 360 to 512 rigid molecules of published models started at the temperature and the phase of the clock's finest cell at the focus and at the density of that part in the cube's cell. The air's box is sized by the cell's pressure, and its shares of nitrogen, oxygen and argon are the page's own rule: the prototype keeps the air only as a pressure. The kernel sets no molecule from a composite (`kernel.water_clock`).",
+    "That the molecule model is real water. In the runs its steam presses 9% to 16% less than real steam of the same weight from 450 K to 640 K, and its ice VII keeps every oxygen on its site at 440 K, where the page's Ice VII scene stands, while 750 of its 864 hydrogens turn to another neighbour.",
+    "The zoom past 58 m, or molecules, outside what the runs checked (ordinary ice from 208 K to 274 K, ice VI from 208 K to 355 K, ice VII from 208 K to 450 K and no lighter than 1,590 kg/m³, water from 250 K to 620 K, steam and air from 208 K to 640 K, each within its checked weights or pressures), or for ices II, III and V, for which the molecule engine builds no crystal: the page stops there and gives its reason.",
     "A view across the ice's edge where the edge lies on a line of the mesh: every finer view lies on one side of it, and the zoom runs down in the ice beside it.",
     "Waves that overturn: a cell is 105 m across.",
     "Nothing here is derived from the clock's certificate: `below` is context."

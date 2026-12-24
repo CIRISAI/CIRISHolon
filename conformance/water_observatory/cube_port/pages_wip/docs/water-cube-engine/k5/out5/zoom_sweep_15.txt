@@ -1,58 +1,58 @@
-4.0 time 4.36 ice 10.6% share 0.301 cell 7,7,6 kept inIce true  
-5.0 time 5.11 ice 13.0% share 0.498 cell 7,7,6 kept inIce true  
-6.0 time 6.43 ice 18.0% share 0.856 cell 7,7,6 kept inIce true  
-7.0 time 7.18 ice 19.9% share 1.000 cell 7,7,6 kept inIce true  
-8.0 time 8.33 ice 19.9% share 1.000 cell 7,7,6 kept inIce true  
-9.0 time 9.12 ice 19.9% share 0.015 cell 7,7,5 kept inIce true  
-10.0 time 10.01 ice 21.0% share 0.089 cell 7,7,5 kept inIce true  
-11.0 time 11.42 ice 23.0% share 0.238 cell 7,7,5 kept inIce true  
-12.0 time 12.04 ice 24.0% share 0.333 cell 7,7,5 kept inIce true  
-13.0 time 13.48 ice 26.6% share 0.514 cell 7,7,5 kept inIce true  
-14.0 time 14.20 ice 27.9% share 0.626 cell 7,7,5 kept inIce true  
-15.0 time 15.56 ice 30.6% share 0.746 cell 7,7,5 kept inIce true  
-16.0 time 16.41 ice 32.3% share 0.931 cell 7,7,5 kept inIce true  
-17.0 time 17.09 ice 33.2% share 1.000 cell 7,7,5 ON A FACE at 20 levels inIce true  
-18.0 time 18.32 ice 33.2% share 1.000 cell 7,7,5 ON A FACE at 20 levels inIce true  
-19.0 time 19.18 ice 33.2% share 1.000 cell 7,7,5 ON A FACE at 20 levels inIce true  
-20.0 time 20.42 ice 33.8% share 0.052 cell 7,7,4 kept inIce true  
-21.0 time 21.16 ice 34.5% share 0.106 cell 7,7,4 kept inIce true  
-22.0 time 22.08 ice 35.4% share 0.166 cell 7,7,4 kept inIce true  
-23.0 time 23.34 ice 36.7% share 0.269 cell 7,7,4 kept inIce true  
-24.0 time 24.03 ice 37.6% share 0.339 cell 7,7,4 kept inIce true  
-25.0 time 25.42 ice 39.2% share 0.457 cell 7,7,4 kept inIce true  
-26.0 time 26.18 ice 40.1% share 0.528 cell 7,7,4 kept inIce true  
-27.0 time 27.38 ice 41.7% share 0.651 cell 7,7,4 kept inIce true  
-28.0 time 28.21 ice 42.8% share 0.728 cell 7,7,4 kept inIce true  
-29.0 time 29.49 ice 44.5% share 0.859 cell 7,7,4 kept inIce true  
-30.0 time 30.24 ice 45.5% share 0.940 cell 7,7,4 kept inIce true  
-31.0 time 31.07 ice 46.5% share 1.000 cell 7,7,4 kept inIce true  
-32.0 time 32.36 ice 46.5% share 1.000 cell 7,7,4 kept inIce true  
-33.0 time 33.24 ice 46.5% share 1.000 cell 7,7,4 kept inIce true  
-34.0 time 34.03 ice 46.5% share 1.000 cell 7,7,4 kept inIce true  
-35.0 time 35.33 ice 47.1% share 0.046 cell 7,7,3 kept inIce true  
-36.0 time 36.40 ice 47.8% share 0.110 cell 7,7,3 kept inIce true  
-37.0 time 37.23 ice 48.4% share 0.152 cell 7,7,3 kept inIce true  
-38.0 time 38.09 ice 49.1% share 0.197 cell 7,7,3 kept inIce true  
-39.0 time 39.31 ice 50.2% share 0.281 cell 7,7,3 kept inIce true  
-40.0 time 40.05 ice 50.8% share 0.331 cell 7,7,3 kept inIce true  
-41.0 time 41.11 ice 51.8% share 0.418 cell 7,7,3 kept inIce true  
-42.0 time 42.62 ice 53.2% share 0.512 cell 7,7,3 kept inIce true  
-43.0 time 43.46 ice 54.0% share 0.570 cell 7,7,3 kept inIce true  
-44.0 time 44.11 ice 54.7% share 0.629 cell 7,7,3 kept inIce true  
-45.0 time 45.33 ice 55.9% share 0.691 cell 7,7,3 kept inIce true  
-46.0 time 46.33 ice 56.9% share 0.783 cell 7,7,3 kept inIce true  
-47.0 time 47.07 ice 57.7% share 0.840 cell 7,7,3 kept inIce true  
-48.0 time 48.41 ice 59.0% share 0.944 cell 7,7,3 kept inIce true  
-49.0 time 49.07 ice 59.7% share 1.000 cell 7,7,3 kept inIce true  
-50.0 time 50.42 ice 59.8% share 1.000 cell 7,7,3 kept inIce true  
-51.0 time 51.13 ice 59.8% share 1.000 cell 7,7,3 kept inIce true  
-52.0 time 52.36 ice 59.9% share 1.000 cell 7,7,3 kept inIce true  
-53.0 time 53.23 ice 60.2% share 0.032 cell 7,7,2 kept inIce true  
-54.0 time 54.46 ice 60.8% share 0.082 cell 7,7,2 kept inIce true  
-55.0 time 55.10 ice 61.2% share 0.116 cell 7,7,2 kept inIce true  
-56.0 time 56.12 ice 61.8% share 0.153 cell 7,7,2 kept inIce true  
-57.0 time 57.44 ice 62.8% share 0.223 cell 7,7,2 kept inIce true  
-58.0 time 58.16 ice 63.3% share 0.269 cell 7,7,2 kept inIce true  
-59.0 time 59.42 ice 64.3% share 0.344 cell 7,7,2 kept inIce true  
-60.0 time 60.21 ice 64.9% share 0.394 cell 7,7,2 kept inIce true  
-runs 57 bad 0 with the edge on a face of the view 3
+4.0 time 4.19 ice 10.1% share 0.320 cell 7,7,6 kept ends in a cell 100% ice  
+5.0 time 5.68 ice 15.0% share 0.542 cell 7,7,6 kept ends in a cell 100% ice  
+6.0 time 6.60 ice 18.7% share 0.910 cell 7,7,6 kept ends in a cell 100% ice  
+7.0 time 7.27 ice 19.9% share 1.000 cell 7,7,6 kept ends in a cell 100% ice  
+8.0 time 8.19 ice 19.9% share 1.000 cell 7,7,6 kept ends in a cell 100% ice  
+9.0 time 9.53 ice 20.4% share 0.041 cell 7,7,5 kept ends in a cell 100% ice  
+10.0 time 10.36 ice 21.5% share 0.121 cell 7,7,5 kept ends in a cell 100% ice  
+11.0 time 11.18 ice 22.7% share 0.211 cell 7,7,5 kept ends in a cell 100% ice  
+12.0 time 12.33 ice 24.5% share 0.386 cell 7,7,5 kept ends in a cell 43% ice  
+13.0 time 13.09 ice 25.9% share 0.483 cell 7,7,5 kept ends in a cell 100% ice  
+14.0 time 14.05 ice 27.6% share 0.596 cell 7,7,5 kept ends in a cell 100% ice  
+15.0 time 15.19 ice 29.8% share 0.792 cell 7,7,5 kept ends in a cell 100% ice  
+16.0 time 16.22 ice 32.0% share 0.912 cell 7,7,5 kept ends in a cell 100% ice  
+17.0 time 17.59 ice 33.2% share 1.000 cell 7,7,5 ON A FACE at 20 levels ends in a cell 100% ice  
+18.0 time 18.42 ice 33.2% share 1.000 cell 7,7,5 ON A FACE at 20 levels ends in a cell 100% ice  
+19.0 time 19.11 ice 33.2% share 1.000 cell 7,7,5 ON A FACE at 20 levels ends in a cell 100% ice  
+20.0 time 20.33 ice 33.7% share 0.057 cell 7,7,4 kept ends in a cell 100% ice  
+21.0 time 21.26 ice 34.6% share 0.113 cell 7,7,4 kept ends in a cell 100% ice  
+22.0 time 22.49 ice 35.8% share 0.209 cell 7,7,4 kept ends in a cell 100% ice  
+23.0 time 23.28 ice 36.7% share 0.279 cell 7,7,4 kept ends in a cell 100% ice  
+24.0 time 24.54 ice 38.2% share 0.354 cell 7,7,4 kept ends in a cell 100% ice  
+25.0 time 25.01 ice 38.7% share 0.416 cell 7,7,4 kept ends in a cell 100% ice  
+26.0 time 26.39 ice 40.4% share 0.547 cell 7,7,4 kept ends in a cell 100% ice  
+27.0 time 27.15 ice 41.4% share 0.624 cell 7,7,4 kept ends in a cell 100% ice  
+28.0 time 28.56 ice 43.2% share 0.759 cell 7,7,4 kept ends in a cell 100% ice  
+29.0 time 29.31 ice 44.2% share 0.843 cell 7,7,4 kept ends in a cell 100% ice  
+30.0 time 30.14 ice 45.4% share 0.926 cell 7,7,4 kept ends in a cell 100% ice  
+31.0 time 31.49 ice 46.5% share 1.000 cell 7,7,4 kept ends in a cell 100% ice  
+32.0 time 32.22 ice 46.5% share 1.000 cell 7,7,4 kept ends in a cell 100% ice  
+33.0 time 33.51 ice 46.5% share 1.000 cell 7,7,4 kept ends in a cell 100% ice  
+34.0 time 34.27 ice 46.5% share 0.009 cell 7,7,3 kept ends in a cell 100% ice  
+35.0 time 35.03 ice 46.9% share 0.039 cell 7,7,3 kept ends in a cell 100% ice  
+36.0 time 36.31 ice 47.7% share 0.080 cell 7,7,3 kept ends in a cell 100% ice  
+37.0 time 37.14 ice 48.4% share 0.146 cell 7,7,3 kept ends in a cell 100% ice  
+38.0 time 38.53 ice 49.5% share 0.231 cell 7,7,3 kept ends in a cell 100% ice  
+39.0 time 39.37 ice 50.2% share 0.285 cell 7,7,3 kept ends in a cell 100% ice  
+40.0 time 40.23 ice 51.0% share 0.339 cell 7,7,3 kept ends in a cell 100% ice  
+41.0 time 41.56 ice 52.2% share 0.431 cell 7,7,3 kept ends in a cell 100% ice  
+42.0 time 42.34 ice 53.0% share 0.491 cell 7,7,3 kept ends in a cell 100% ice  
+43.0 time 43.11 ice 53.7% share 0.545 cell 7,7,3 kept ends in a cell 100% ice  
+44.0 time 44.49 ice 55.1% share 0.644 cell 7,7,3 kept ends in a cell 100% ice  
+45.0 time 45.21 ice 55.8% share 0.706 cell 7,7,3 kept ends in a cell 100% ice  
+46.0 time 46.56 ice 57.1% share 0.800 cell 7,7,3 kept ends in a cell 100% ice  
+47.0 time 47.29 ice 57.9% share 0.864 cell 7,7,3 kept ends in a cell 100% ice  
+48.0 time 48.08 ice 58.7% share 0.927 cell 7,7,3 kept ends in a cell 100% ice  
+49.0 time 49.34 ice 59.8% share 0.996 cell 7,7,3 kept ends in a cell 100% ice  
+50.0 time 50.15 ice 59.8% share 1.000 cell 7,7,3 kept ends in a cell 100% ice  
+51.0 time 51.48 ice 59.8% share 1.000 cell 7,7,3 kept ends in a cell 100% ice  
+52.0 time 52.35 ice 59.9% share 0.008 cell 7,7,2 kept ends in a cell 100% ice  
+53.0 time 53.09 ice 60.2% share 0.032 cell 7,7,2 kept ends in a cell 100% ice  
+54.0 time 54.44 ice 60.8% share 0.064 cell 7,7,2 kept ends in a cell 100% ice  
+55.0 time 55.30 ice 61.4% share 0.120 cell 7,7,2 kept ends in a cell 100% ice  
+56.0 time 56.03 ice 61.8% share 0.158 cell 7,7,2 kept ends in a cell 100% ice  
+57.0 time 57.62 ice 62.9% share 0.234 cell 7,7,2 kept ends in a cell 100% ice  
+58.0 time 58.32 ice 63.5% share 0.280 cell 7,7,2 kept ends in a cell 100% ice  
+59.0 time 59.04 ice 64.0% share 0.327 cell 7,7,2 kept ends in a cell 100% ice  
+60.0 time 60.08 ice 64.8% share 0.377 cell 7,7,2 kept ends in a cell 100% ice  
+runs 57 bad 0 with the edge on a face of the view 3 | the focus ends in a cell that is all ice 56 half ice or more 0 less than half ice 1

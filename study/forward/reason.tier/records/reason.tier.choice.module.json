@@ -12,14 +12,14 @@
   "what": "instrument",
   "name": "the module is the water cube's"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at 1859705b: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at 4b2bc9c7: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "grounds": [
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "1859705b678c393fa5ea65598ba6ddf85f90dd3a",
+     "commit": "4b2bc9c7c56b4443d4c6cc579d22a5efc8a2aca8",
      "path": "engine/kernel/briefs/REASON.md",
      "at": "part 3, choice 5a; part 5, T4a"
     }

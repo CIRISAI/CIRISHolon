@@ -12,7 +12,7 @@
   "what": "record",
   "name": "study item: TinyStories-valid"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at cd635f2b: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at 2e330021: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "cd635f2b9f14eb312dc6b809bee42442799e746d",
+     "commit": "2e33002166916d098b1d5794e9488b77c332eda6",
      "path": "study/forward/reason.tier/plan/GANTT.md",
      "at": "R5"
     }

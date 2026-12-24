@@ -270,6 +270,28 @@ pub fn draw_full(text: &Text, rng: &mut SplitMix64) -> Vec<u8> {
     text.window(a, n).to_vec()
 }
 
+/// A window of `n` symbols on `text` from `rng`: one draw of `draw_full`'s start rule, `[0, len - 4 * 129)`, so the
+/// same draw of the same stream gives the same start as `draw_full` and the same bytes for its first 129. The start
+/// is taken down to a multiple of `align` (`--align`; 1 keeps it). The rule at the text's end: a start with fewer
+/// than `n` symbols after it is moved back to the last multiple of `align` that has `n`, and the second value says
+/// it was moved. For `n` up to `4 * 129 + 1` it never moves (the start is under `len - 4 * 129`): for (f)'s 385 it
+/// moves on no draw.
+pub fn draw_window(text: &Text, rng: &mut SplitMix64, n: usize, align: usize) -> (Vec<u8>, bool) {
+    let (a, moved) = window_start(text.bytes.len(), rng, n, align);
+    (text.window(a, n).to_vec(), moved)
+}
+
+/// [`draw_window`]'s start on a text of `len` symbols, and whether it was moved back from the text's end.
+pub fn window_start(len: usize, rng: &mut SplitMix64, n: usize, align: usize) -> (usize, bool) {
+    assert!(align >= 1 && n <= len && len > 4 * (T + 1));
+    let mut a = rng.below((len - 4 * (T + 1)) as u64) as usize / align * align;
+    let moved = a + n > len;
+    if moved {
+        a = (len - n) / align * align;
+    }
+    (a, moved)
+}
+
 /// `origin_measure.py`'s 400 window starts on a scoring text of `len` bytes.
 pub fn score_starts(len: usize, n: usize) -> Vec<u64> {
     let mut g = Pcg64::from_entropy(&[20_261_208]);

@@ -27,6 +27,7 @@ fn plan(arm: Arm, length: Length, score_at: &[usize]) -> Plan {
         out: None,
         score_at: score_at.to_vec(),
         save_start: false,
+        align: 1,
     }
 }
 

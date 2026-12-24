@@ -3,7 +3,7 @@
 //! - [`origin_engine`]: RATCHET's kindscope engine (`experiments/kindscope/wasm/src/lib.rs`), copied unchanged; its
 //!   digest, RATCHET's commit and the source path are in `ORIGIN.sha256`, checked by `tests/origin.rs`.
 //! - [`train`]: F1, ORIGIN-1's training script (`origin_train.py`, condition `full`) ported on that engine.
-//! - [`beat`]: F2, the four arms of part 6.1 and arm (e) of part 6.2, each with its exact reverse pass.
+//! - [`beat`]: F2, the four arms of part 6.1 and arms (e) and (f) of part 6.2, each with its exact reverse pass.
 //! - [`run`]: F2's command line (`examples/f2.rs`): the flags, the run and the files it writes.
 //! - [`data`], [`rng`], [`sha256`]: the texts by digest and the sealed range; the random streams; the digest.
 //! - R22, the writers and readers of a trained arm (`examples/f2r.rs`): [`armio`] (texts by digest, weights into a

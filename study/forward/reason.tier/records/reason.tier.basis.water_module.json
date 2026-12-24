@@ -12,7 +12,7 @@
   "what": "instrument",
   "name": "the water cube's kernel module"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at 3c53564c: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at ea18d9e8: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "strength": "measured",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "3c53564ce74c187dceed537fb375a5da308f25bd",
+     "commit": "ea18d9e84d7ec8a9ced66990b012d1a4a8606be0",
      "path": "engine/kernel/build_s5t.sh",
      "at": "the head"
     }
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "3c53564ce74c187dceed537fb375a5da308f25bd",
+     "commit": "ea18d9e84d7ec8a9ced66990b012d1a4a8606be0",
      "path": "docs/water-cube/cube-engine.js",
      "at": "the module it loads"
     }

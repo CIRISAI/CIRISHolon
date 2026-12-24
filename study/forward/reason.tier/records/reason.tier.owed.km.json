@@ -1,0 +1,32 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.owed.km",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "On ORIGIN-1's 400 windows, is the mix of the 5-byte counted table and arm (a) at seed 9 (one weight for each bin of the table's entropy, set on 400 held-out windows neither has seen) under the table alone by more than three standard errors of the paired difference a window, and do the quarter of places where the table is least sure hold more than half of what the arm adds?",
+ "about": {
+  "what": "model",
+  "name": "KM: the table and the arm together"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at ea18d9e8: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ea18d9e84d7ec8a9ced66990b012d1a4a8606be0",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "part 6.3, KM"
+    }
+   },
+   "how": "the two bars, written after KN's and KP's reads and before any read of KM"
+  }
+ ],
+ "wrong_if": "the mix missed: the arm at 1,500 steps adds nothing to a 5-byte table; the gate missed: the arm's addition is spread over the places and the hand-over is placed by a period"
+}

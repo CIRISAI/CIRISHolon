@@ -220,19 +220,23 @@ pub fn run(plan: &Plan, text: &Text, score: Option<&Text>, say: &mut dyn FnMut(S
     }
     let mut adam = Adam::new(&mut m);
     let t0 = std::time::Instant::now();
-    // the run cut at each step to be scored: train carries the step count, Adam's state and the window stream on
+    // the run cut at each step to be scored: train carries the step count, Adam's state and the window stream on;
+    // the seconds printed are the training's, the scores' taken out
     let mut done = 0;
+    let mut scoring = 0.0f64;
     for (j, &cut) in plan.score_at.iter().chain(std::iter::once(&steps)).enumerate() {
         train::train(&mut m, &r, &mut adam, done, cut, || draw_full(text, &mut wr), |(s, bits, norm, _)| {
-            say(format!("arm {tag} s{seed} step {s} {bits:.3} bits/byte |g| {norm:.3} {:.0}s", t0.elapsed().as_secs_f64()));
+            say(format!("arm {tag} s{seed} step {s} {bits:.3} bits/byte |g| {norm:.3} {:.0}s", t0.elapsed().as_secs_f64() - scoring));
         });
         done = cut;
         if j < plan.score_at.len() {
             let text = score.expect("--score-at needs a scoring text");
+            let ts = std::time::Instant::now();
             say(format!("score at step {cut}: {:.4} bits a character", train::score(&mut m, text)));
+            scoring += ts.elapsed().as_secs_f64();
         }
     }
-    let secs = t0.elapsed().as_secs_f64();
+    let secs = t0.elapsed().as_secs_f64() - scoring;
     say(format!("trained {steps} steps in {secs:.1} s: {:.3} s a step", secs / steps as f64));
     if let Some(i) = m.lay.scales {
         say(format!("group scales {:?}", m.w[i]));

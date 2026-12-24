@@ -3,15 +3,16 @@
 
 mod common;
 
-use common::{made_text, saved_digest};
+use common::{made_text, saved_digest, scratch};
 use holon_reason_train::beat::Arm;
-use holon_reason_train::data::{Source, Text};
-use holon_reason_train::run::{run, Length, Plan};
+use holon_reason_train::data::{Source, Text, MIN_TRAIN_LEN};
+use holon_reason_train::run::{run, Length, Plan, TrainText};
+use holon_reason_train::sha256;
 use holon_reason_train::train::{rate, recipe_at, Model, RECIPE};
 use std::path::PathBuf;
 
 fn made() -> Text {
-    Text { bytes: made_text(), source: Source::Valid, offset: 0 }
+    Text { bytes: made_text(), source: Source::Named, offset: 0 }
 }
 
 fn plan(arm: Arm, length: Length, score_at: &[usize]) -> Plan {
@@ -19,7 +20,7 @@ fn plan(arm: Arm, length: Length, score_at: &[usize]) -> Plan {
         arm,
         seed: 7,
         length,
-        valid: PathBuf::from("unused"),
+        train: TrainText::Valid(PathBuf::from("unused")),
         score: None,
         out: None,
         score_at: score_at.to_vec(),
@@ -85,6 +86,9 @@ fn the_flags_and_their_refusals() {
     assert!(Plan::parse(&args(&format!("{base} --recipe-steps 101"))).is_ok());
     let p = Plan::parse(&args(&format!("{base} --score s.bin --steps 25 --score-at 25,0,10,10"))).unwrap();
     assert_eq!(p.score_at, vec![0, 10, 25]);
+    assert_eq!(p.train, TrainText::Valid(PathBuf::from("v.txt")));
+    let p = Plan::parse(&args(&format!("--arm b --seed 2 --train t.txt --train-sha256 {}", "AB".repeat(32)))).unwrap();
+    assert_eq!(p.train, TrainText::Named { path: PathBuf::from("t.txt"), sha256: "ab".repeat(32) });
     for bad in [
         format!("{base} --recipe-steps 100"),
         format!("{base} --recipe-steps 375 --steps 25"),
@@ -97,6 +101,11 @@ fn the_flags_and_their_refusals() {
         format!("{base} --score-at 2"),
         format!("{base} --score s.bin --steps 25 --score-at 10,26"),
         format!("{base} --score s.bin --score-at 1,x"),
+        format!("{base} --train t.txt --train-sha256 {}", "ab".repeat(32)),
+        "--arm a --seed 1 --train t.txt".to_string(),
+        format!("--arm a --seed 1 --train-sha256 {}", "ab".repeat(32)),
+        "--arm a --seed 1 --train t.txt --train-sha256 abcd".to_string(),
+        format!("--arm a --seed 1 --train t.txt --train-sha256 {}", "g".repeat(64)),
     ] {
         assert!(Plan::parse(&args(&bad)).is_err(), "{bad}");
     }
@@ -117,4 +126,40 @@ fn scores_at_named_steps_move_no_weight() {
     let line = lines.iter().find(|l| l.starts_with("score at step 3: ")).unwrap();
     assert_eq!(line, &format!("score at step 3: {x} bits a character"));
     println!("{line}; {fin}");
+}
+
+/// A training text by its digest: taken when the digest is its own and it holds 4 * 129 + 1 bytes; refused when the
+/// digest differs by one digit or it is a byte shorter; and its windows are `draw_full`'s.
+#[test]
+fn a_training_text_by_its_digest() {
+    assert_eq!(MIN_TRAIN_LEN, 517);
+    let dir = scratch("texts");
+    let bytes = made_text();
+    let f = dir.join("made.txt");
+    std::fs::write(&f, &bytes).unwrap();
+    let sha = sha256::hex(&bytes);
+    let t = Text::named(&f, &sha).unwrap();
+    assert_eq!((t.bytes.as_slice(), t.source, t.offset), (bytes.as_slice(), Source::Named, 0));
+    assert_eq!(Text::named(&f, &sha.to_ascii_uppercase()).unwrap().bytes, bytes);
+    let mut other = sha.clone().into_bytes();
+    other[63] = if other[63] == b'0' { b'1' } else { b'0' };
+    let other = String::from_utf8(other).unwrap();
+    assert!(Text::named(&f, &other).is_err(), "a text with another digest was taken");
+    assert!(Text::named(&dir.join("absent.txt"), &sha).is_err());
+    for (n, ok) in [(516usize, false), (517, true)] {
+        let g = dir.join(format!("short{n}.txt"));
+        std::fs::write(&g, &bytes[..n]).unwrap();
+        assert_eq!(Text::named(&g, &sha256::hex(&bytes[..n])).is_ok(), ok, "{n} bytes");
+    }
+    // through the plan, as f2 loads it
+    let p = Plan::parse(&args(&format!("--arm a --seed 1 --train {} --train-sha256 {sha}", f.display()))).unwrap();
+    assert_eq!(p.train.load().unwrap().bytes, bytes);
+    let p = Plan::parse(&args(&format!("--arm a --seed 1 --train {} --train-sha256 {other}", f.display()))).unwrap();
+    assert!(p.train.load().is_err());
+    // the 517-byte text has one start, 0
+    let g = Text::named(&dir.join("short517.txt"), &sha256::hex(&bytes[..517])).unwrap();
+    let mut r = holon_reason_train::rng::SplitMix64(3);
+    for _ in 0..10 {
+        assert_eq!(holon_reason_train::train::draw_full(&g, &mut r), bytes[..129].to_vec());
+    }
 }

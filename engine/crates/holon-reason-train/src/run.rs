@@ -1,10 +1,14 @@
 //! F2's command line (`examples/f2.rs`) as a library, so that its tests run what the command runs.
 //!
 //! ```text
-//! f2 train --arm a|b|c|d|e --seed S --valid TinyStories-valid.txt [--score SCORE_RANGE] [--out DIR]
+//! f2 train --arm a|b|c|d|e --seed S (--valid TinyStories-valid.txt | --train PATH --train-sha256 HEX)
+//!          [--score SCORE_RANGE] [--out DIR]
 //!          [--steps M | --recipe-steps N] [--score-at S1,S2,...]
 //! ```
 //!
+//! - `--valid PATH`: ORIGIN-1's training text, checked by its digest and length. `--train PATH --train-sha256 HEX`
+//!   in its place: any training text named by its digest ([`Text::named`]). Exactly one of the two is given; the
+//!   window rule is `draw_full`'s for either.
 //! - `--steps M`: the first `M` steps of the 1,500-step recipe (the cosine over 1,500); the weights are written to
 //!   `arm_<tag>.s<seed>.<M>.bin`. With neither flag `M` is 1,500.
 //! - `--recipe-steps N`: ORIGIN-1's recipe at `N` steps ([`train::recipe_at`]: warm-up 100 steps, the cosine over
@@ -55,14 +59,33 @@ impl Length {
     }
 }
 
+/// Which training text a run reads.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum TrainText {
+    /// `--valid`: ORIGIN-1's, `TinyStories-valid.txt`.
+    Valid(PathBuf),
+    /// `--train` with `--train-sha256`.
+    Named { path: PathBuf, sha256: String },
+}
+
+impl TrainText {
+    /// Reads the text and checks it.
+    pub fn load(&self) -> Result<Text, String> {
+        match self {
+            TrainText::Valid(p) => Ok(Text::valid(p)),
+            TrainText::Named { path, sha256 } => Text::named(path, sha256),
+        }
+    }
+}
+
 /// A training run as the command line states it.
 #[derive(Clone, Debug)]
 pub struct Plan {
     pub arm: Arm,
     pub seed: u64,
     pub length: Length,
-    /// `--valid`: ORIGIN-1's training text.
-    pub valid: PathBuf,
+    /// The training text.
+    pub train: TrainText,
     /// `--score`: ORIGIN-1's scoring text.
     pub score: Option<PathBuf>,
     pub out: Option<PathBuf>,
@@ -70,7 +93,18 @@ pub struct Plan {
     pub score_at: Vec<usize>,
 }
 
-const FLAGS: [&str; 8] = ["--arm", "--seed", "--valid", "--score", "--out", "--steps", "--recipe-steps", "--score-at"];
+const FLAGS: [&str; 10] = [
+    "--arm",
+    "--seed",
+    "--valid",
+    "--train",
+    "--train-sha256",
+    "--score",
+    "--out",
+    "--steps",
+    "--recipe-steps",
+    "--score-at",
+];
 
 fn number(name: &str, v: &str) -> Result<usize, String> {
     v.parse().map_err(|_| format!("{name} {v}: not a whole number"))
@@ -130,7 +164,19 @@ impl Plan {
             arm,
             seed,
             length,
-            valid: PathBuf::from(get("--valid").ok_or("--valid is needed")?),
+            train: match (get("--valid"), get("--train"), get("--train-sha256")) {
+                (Some(v), None, None) => TrainText::Valid(PathBuf::from(v)),
+                (None, Some(p), Some(h)) => {
+                    if h.len() != 64 || !h.bytes().all(|b| b.is_ascii_hexdigit()) {
+                        return Err(format!("--train-sha256 {h}: not 64 hexadecimal digits"));
+                    }
+                    TrainText::Named { path: PathBuf::from(p), sha256: h.to_ascii_lowercase() }
+                }
+                (None, Some(_), None) => return Err("--train needs --train-sha256".into()),
+                (None, None, Some(_)) => return Err("--train-sha256 needs --train".into()),
+                (None, None, None) => return Err("--valid or --train is needed".into()),
+                _ => return Err("--valid and --train together are refused".into()),
+            },
             score: get("--score").map(PathBuf::from),
             out: get("--out").map(PathBuf::from),
         })

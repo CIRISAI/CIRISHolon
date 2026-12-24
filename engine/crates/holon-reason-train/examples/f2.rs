@@ -2,7 +2,8 @@
 //!
 //! ```text
 //! f2 count                      the five arms' and v6's counts of numbers
-//! f2 train --arm a|b|c|d|e --seed S --valid TinyStories-valid.txt [--score SCORE_RANGE] [--out DIR]
+//! f2 train --arm a|b|c|d|e --seed S (--valid TinyStories-valid.txt | --train PATH --train-sha256 HEX)
+//!          [--score SCORE_RANGE] [--out DIR]
 //!          [--steps M | --recipe-steps N] [--score-at S1,S2,...]
 //! ```
 //! The flags are read and run by `holon_reason_train::run`, whose documentation states each.
@@ -12,7 +13,7 @@ use holon_reason_train::data::Text;
 use holon_reason_train::rng::SplitMix64;
 use holon_reason_train::run::{run, Plan};
 
-const USAGE: &str = "usage: f2 count | f2 train --arm a|b|c|d|e --seed S --valid PATH [--score PATH] [--out DIR] [--steps M | --recipe-steps N] [--score-at S1,S2,...]";
+const USAGE: &str = "usage: f2 count | f2 train --arm a|b|c|d|e --seed S (--valid PATH | --train PATH --train-sha256 HEX) [--score PATH] [--out DIR] [--steps M | --recipe-steps N] [--score-at S1,S2,...]";
 
 fn main() {
     let a: Vec<String> = std::env::args().collect();
@@ -28,9 +29,12 @@ fn main() {
                 eprintln!("f2 train: {e}\n{USAGE}");
                 std::process::exit(2);
             });
-            let valid = Text::valid(&plan.valid);
+            let text = plan.train.load().unwrap_or_else(|e| {
+                eprintln!("f2 train: {e}");
+                std::process::exit(2);
+            });
             let score = plan.score.as_ref().map(|p| Text::score(p));
-            run(&plan, &valid, score.as_ref(), &mut |l| println!("{l}"));
+            run(&plan, &text, score.as_ref(), &mut |l| println!("{l}"));
         }
         _ => eprintln!("{USAGE}"),
     }

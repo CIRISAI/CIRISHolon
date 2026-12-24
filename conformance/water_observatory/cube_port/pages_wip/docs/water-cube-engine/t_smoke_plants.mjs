@@ -47,7 +47,7 @@ const PLANTS = [
     () => { edit(`${ENG}/cube_k.mjs`, 'reset(T = 300, fill = 0.5) {', 'reset(T = 300, fill = 0.45) {'); rebuild(); }],
   ['the pool is settled for 299 steps', /a fresh pool at 9 cells a side is the state the kernel's referee pins/,
     () => { edit(`${ENG}/cube_k.mjs`, "this.call('f_settle', 300, 1700.0);", "this.call('f_settle', 299, 1700.0);"); rebuild(); }],
-  ['the guards are not set', /a fresh pool at 9 cells a side is the state the kernel's referee pins/,
+  ['the guards are not set', /the cold guard holds/,
     () => { edit(`${ENG}/cube_k.mjs`, "    this.call('f_guard', GUARD_HOT, GUARD_COLD);\n", ''); rebuild(); }],
   // the push along the floor is told once as minus zero: no force, and another state by the kernel's digest
   ['the level push is told as minus zero', /a fresh pool at 9 cells a side is the state the kernel's referee pins/,

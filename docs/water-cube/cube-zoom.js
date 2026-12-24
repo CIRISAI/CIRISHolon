@@ -41,7 +41,7 @@ export const P = 3, N = 27;                      // the view: 27 cells a side
 export const F_TOP = 24, F_MIN = 2;              // at level 24 the view is the whole cube; level 2 is the clock's finest
 export const K_MESH = 3;                         // the clock takes over here: its cells are of level 24 - 3 = 21
 export const K_MOL = F_TOP - F_MIN + 1;          // 23: past the clock's finest view, the molecules
-export const HEAT_RATE = 2.0e10;                 // seconds of heat a second in the cube's engine (cube_ctl.mjs RHEAT)
+export const HEAT_RATE = 2.0e10;                 // seconds of heat a second in the cube's engine (cube_k.mjs RHEAT)
 export const KERNEL = Object.freeze({ file: 'kernel_s5t.wasm', size: 80704, sha256: 'f7b3a19ae08661b1181466e8385cc0e6ddc9426463573cb8a823ec0c82f55ebc' });
 // every call the page makes of the kernel
 export const CALLS = ['c_law', 'c_begin', 'c_face', 'c_paint', 'c_place', 'c_tick', 'c_h', 'c_ice', 'c_temp', 'c_reg', 'c_rem', 'c_book', 'c_wall', 'c_leaves', 'c_ticks', 'c_refusals', 'c_why'];
@@ -152,7 +152,7 @@ export function energyOf(T, xi, xv, tMelt, law = WATER) {
 }
 // The clock's row for a dive whose focus lies in layer k of the cube's cells: the declared row WATER where the ice
 // that melts at that layer's pressure is ordinary ice (or the isobar holds no ice beside the liquid), else the row the
-// cube's engine reads from the sheet there (cells.lawZ: cube_ctl.mjs, row), with the heat of melting brought to the
+// cube's engine reads from the sheet there (cells.lawZ: cube_k.mjs, row), with the heat of melting brought to the
 // nearest 1024th of a kJ/mol, so that it is a whole number of the kernel's units and the page's sums of it are exact.
 export function lawFor(cells, k) {
   const ice = cells.iceZ ? cells.iceZ[k] : 2; if (!(ice > 2)) return WATER;

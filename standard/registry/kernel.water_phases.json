@@ -488,7 +488,7 @@
     "That the sheet is the model's. It is real water's published values: steam and the liquid from IAPWS-95 and the ices from published potentials, each read through a third party's package. Whether the cube's phases are the published surface or a native one is the research lead's.",
     "The line of ice VI with ice VII beyond what is declared: it is drawn straight, and ice VIII is absent.",
     "A state out of rest. Water under its melting temperature reads as ice at once: a seed, a first bubble and every rate are a flow's and not the sheet's.",
-    "That an engine runs on this module. The page's prototype reads the same sheet in JavaScript (`page.water_cube`); the flow hands its composites to this read (`kernel.water_flow`).",
+    "That an engine runs on this module. The flow hands its composites to this read, its text unchanged, in a module of its own (`kernel.water_flow`), and that module is the one the page runs (`page.water_cube`).",
     "The read's time on records drawn from the whole sheet: 78 to 80 ns, over the bar. The bar is read on a pool of 1,024 elements, more than a scene of the prototype reads in a whole run; whether it is read there or on the whole sheet is the research lead's.",
     "Three planted faults are caught by the referee's bits alone: a hint above the count of elements, and the two of the read by temperature and pressure.",
     "The CI gate cited reads seven of the eight tests on the committed modules. P8, the cost, is a quiet-machine run that no CI gate times: its certificate cites the record alone.",

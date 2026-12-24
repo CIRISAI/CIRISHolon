@@ -228,29 +228,31 @@ its scenes are the four; its waves swing and do not overturn. Under the weight o
    chart (the density in the composite, the momentum on its faces; `TIERS.md`), with the pressure of 1. It gives
    waves, steam that rises, and water that boils until it freezes when its vapour is pumped away. Built:
    `engine/kernel/S5F_RESULTS.md`.
-3. The page: the cube with those four scenes.
+3. The page: the cube with those four scenes, moved by the flow's module. Built:
+   `engine/kernel/PAGE_RESULTS.md`.
 4. The totals and the draw: a composite carried without its members, and molecules drawn for it when the window
    arrives (was campaign 149).
 5. The allocator's price for each composite (was campaign 151).
 6. The model's own heat and ice constants, each a first measurement.
 
-**The page stands ahead of the queue**, on the research lead's word of 2026-12-23: `docs/water-cube/` runs a
-JavaScript prototype of items 1 and 2, in floating point, and claims no certified result. Item 1 is built in the
-kernel (`engine/kernel/kernel_s5p.wasm`) on the sheet of published values the page reads
-(`engine/kernel/sheet5.bin`); the page reads that sheet in JavaScript and does not run the module. Item 2 is built
-in the kernel as well, in whole numbers (`engine/kernel/kernel_s5f.wasm`), and the page does not run it. In the
-prototype heat enters and leaves through the cube's six
-faces alone, each held at a temperature or closed, as the clock's faces are. Ice grows down from a top face held at
-213 K, steam forms at a floor held at 640 K, three phases stand together at 273.16 K under 0.006 atm, and ices VI
-and VII form under 12,000 and 50,000 atm. Its waves slosh and do not overturn: a cell is 105 m across. The picture
-draws what the prototype holds and adds no effect of its own. Its zoom runs from the whole cube to the molecules
-with no cut. Down to 58 m it is the prototype, drawn closer. From there to cells of 1.86 nm it is the clock's own
-module (`engine/kernel/kernel_s5t.wasm`, byte for byte), begun from the prototype's cells and placed one level finer
-19 times. The last step is a box of 360 to 512 molecules with every atom in it (`docs/water-cube/cube-atoms.js`:
-TIP4P/2005 water, and nitrogen, oxygen and argon for the air), started from the clock's finest cell: ordinary ice,
-ice VI, ice VII, liquid water, steam and the air over the water, each where a run of that engine kept the phase. What
-the clock is told, and the hand-down to the molecules, are the page's own, in JavaScript; item 4's is the kernel's. The register carries the page as
-`page.water_cube`, simulated, with no certificate. Item 3 is that page on the kernel's modules.
+**The page runs the kernel.** `docs/water-cube/` was published on the research lead's word of 2026-12-23 on a
+JavaScript prototype of items 1 and 2, ahead of the queue. Since item 3 the page's water is the kernel's: the flow's
+module (`engine/kernel/kernel_s5f.wasm`, byte for byte) on the sheet of published values
+(`engine/kernel/sheet5.bin`), with each cell's mass and energy and each face's momentum a whole number, and five
+ledgers that read 0. Through the page's own controls the module gives the referee's pinned states by bits
+(`engine/kernel/PAGE_RESULTS.md`). Heat enters and leaves through the cube's six faces alone, each held at a
+temperature or closed, as the clock's faces are. Ice grows down from a top face held at 213 K, steam forms at a
+floor held at 640 K, three phases stand together at 273.16 K under 0.006 atm, and ices VI and VII form under 12,000
+and 50,000 atm. Its waves slosh and do not overturn: a cell is 105 m across. The picture draws what the engine
+holds and adds no effect of its own. Its zoom runs from the whole cube to the molecules with no cut. Down to 58 m
+it is the cube's own engine, drawn closer. From there to cells of 1.86 nm it is the clock's own module
+(`engine/kernel/kernel_s5t.wasm`, byte for byte), begun from the cube's cells and placed one level finer 19 times.
+The last step is a box of 360 to 512 molecules with every atom in it (`docs/water-cube/cube-atoms.js`: TIP4P/2005
+water, and nitrogen, oxygen and argon for the air), started from the clock's finest cell: ordinary ice, ice VI,
+ice VII, liquid water, steam and the air over the water, each where a run of that engine kept the phase. What the
+clock is told, and the hand-down to the molecules, are the page's own, in JavaScript; item 4's is the kernel's.
+The flow is a declared model, and the page claims no result of the walk. The register carries the page as
+`page.water_cube`, measured: the pinned states by bits and the ledgers at 0, each read by the page's check.
 
 `TIERS.md` fences the cube's dynamics until the rungs beneath certify. The clock stands inside that fence as a
 declared model: real water's values in a declared row, the arithmetic exact, and nothing claimed about the derived

@@ -15,7 +15,8 @@
 //      a. set to 213 K with no face held, it freezes nothing in 40 s of the cube: the cold has no way in;
 //      b. set to 213 K with the top face held, ice forms, heat leaves through the top face and through no other,
 //         and the water at the top face is colder than the water at the floor;
-//      c. in both runs the kernel's five ledgers read 0, all the water is kept and no read leaves the sheet.
+//      c. in both runs the kernel's five ledgers read 0, all the water is kept and no read leaves the sheet;
+//      d. with the top face at 205 K, under the cold guard's 208 K, the guard acts and no cell is colder than it holds.
 //   5. The picture has no clock and no pattern of its own: cube-draw.js holds no time, no wave and no chance, and the
 //      page hands its drawer none.
 //   6. The engine names the cells the page's zoom goes into: with no ice it names none for ice; with the top face held
@@ -197,6 +198,12 @@ line(!!pb && !!pb.ice && !!pb.water && pb.ice.kind === 2 && inGrid(pb.ice) && pb
   `the top face held: the engine names a cell of ordinary ice` + (pb && pb.ice && pb.water ? ` (${pb.ice.T.toFixed(1)} K, below freezing at ${B.s.tMelt.toFixed(2)} K; ${pb.ice.rho.toFixed(1)} kg/m3, lighter than the water's ${pb.water.rho.toFixed(1)})` : ''));
 
 // 6, the heavy ice, the air and the steam
+// the guards the engine sets (780 K and 208 K, the ones the flow's scenes ran under). The page's slider stops at 210 K;
+// the engine takes a face down to 205 K, under the cold guard, and there the guard has to act.
+{ const e = engine(9); e.send({ t: 'set', ...LEVEL, tempK: 200, faces: 'top' }); await e.runTo(180); const s = e.s || {};
+  line(!e.err && s.tSet === 205 && s.guards > 0 && s.guardHeat > 0 && s.tMin > 206.5 && s.tMin < 208.5 && s.ice > 0.999 && zeros(e.s) && clean(e.s),
+    `the cold guard holds: with the top face at ${s.tSet} K, the lowest the engine takes, 180 s: the coldest cell reads ${s.tMin && s.tMin.toFixed(2)} K, nearer the guard's 208 K than the face's 205 K; the guard acted ${(s.guards || 0).toLocaleString('en-US')} times and its heat, ${(s.guardHeat || 0).toExponential(3)} J, is counted apart from the faces; the ledgers read 0`); }
+
 const C6 = engine(9); C6.send({ t: 'set', tempK: 305, pressAtm: 12000, gravG: 1, tiltXDeg: 0, tiltYDeg: 0, faces: 'all' }); await C6.runTo(40);
 const pc = C6.s ? C6.s.parts : {};
 line(!C6.err && !!pc.ice && !!pc.water && pc.ice.kind === 4 && inGrid(pc.ice) && pc.ice.rho > pc.water.rho && pc.ice.T < pc.water.T,
@@ -224,7 +231,7 @@ const pSteam = D.s ? D.s.parts.steam : null, cellsSteam = D.cellsNow();
   // page's own rule (stepDone) is asked with the cube's numbers under those controls, then after each second of the
   // cube, until it says the step is over
   const play = async (e, name) => { const steps = SC.SCENES[name].steps, ends = [];
-    for (const st of steps) { e.send({ t: 'set', gravG: 1, tiltXDeg: 0, tiltYDeg: 0, tempK: st.T, faces: st.faces, ...(st.p !== undefined ? { pressAtm: st.p } : {}) });
+    for (const st of steps) { e.send({ t: 'set', tempK: st.T, faces: st.faces, ...(st.p !== undefined ? { pressAtm: st.p } : {}) });
       if (!st.until) break;
       let num = (await e.state()).s, k = 0; while (!e.err && !SC.stepDone(st, num) && k < 600) { await e.runTo(e.asked + 1, true); num = e.s; k++; }
       ends.push({ until: st.until, t: e.asked, ice: num ? num.ice : 0, met: SC.stepDone(st, num) }); }
@@ -256,8 +263,8 @@ const pSteam = D.s ? D.s.parts.steam : null, cellsSteam = D.cellsNow();
 
   // K7: the scenes that have steps, each from a fresh pool at 9 cells a side
   { const e = engine(9), ends = await play(e, 'triple'), iceStep = ends.find((x) => x.until === 'ice'); await e.runTo(e.asked + 60); const c = cellsOf(e);
-    line(!e.err && !!iceStep && ends.every((x) => x.met) && e.s.ice > 0.5 * iceStep.ice && c.three >= 1 && e.s.p === 0.006 * SC.ATM && zeros(e.s) && clean(e.s),
-      `the triple point's scene by its steps: the top face made ${iceStep ? (100 * iceStep.ice).toFixed(1) : 'no'}% of the water ice by ${iceStep ? iceStep.t : 0} s; 60 s after every face went to 273.16 K under 0.006 atm, ${(100 * e.s.ice).toFixed(1)}% is ice (over half of what was made), and ice, water and steam are together in ${c.three} cells, at ${e.s.tMin.toFixed(2)} K to ${e.s.tMax.toFixed(2)} K` + stopText(e)); }
+    line(!e.err && !!iceStep && ends.every((x) => x.met) && iceStep.ice >= SC.ICE_SHARE && e.s.ice > 0.5 * iceStep.ice && c.three >= 1 && e.s.p === 0.006 * SC.ATM && zeros(e.s) && clean(e.s),
+      `the triple point's scene by its steps: the top face made ${iceStep ? (100 * iceStep.ice).toFixed(1) : 'no'}% of the water ice by ${iceStep ? iceStep.t : 0} s (the step waits for ${100 * SC.ICE_SHARE}%); 60 s after every face went to 273.16 K under 0.006 atm, ${(100 * e.s.ice).toFixed(1)}% is ice (over half of what was made), and ice, water and steam are together in ${c.three} cells, at ${e.s.tMin.toFixed(2)} K to ${e.s.tMax.toFixed(2)} K` + stopText(e)); }
   { const e = engine(9); await play(e, 'ice6'); await e.runTo(200); const c = cellsOf(e), k = Object.keys(c.kinds);
     line(!e.err && e.s.ice > 0.999 && k.length === 1 && k[0] === '4' && zeros(e.s) && clean(e.s), `the ice VI scene, 200 s: ${(100 * e.s.ice).toFixed(2)}% of the water is ice, and every cell's ice is ice VI (${c.kinds[4] || 0} cells)` + stopText(e)); }
   { const e = engine(9), ends = await play(e, 'ice7'), t0 = e.asked; await e.runTo(t0 + 40); const c = cellsOf(e), k = Object.keys(c.kinds);

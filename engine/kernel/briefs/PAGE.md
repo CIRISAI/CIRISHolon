@@ -209,7 +209,10 @@ over a few seconds; `asked` the same of what the page asked.
 that. `pause { on }`. `set { tempK, pressAtm, gravG, tiltXDeg, tiltYDeg, faces }`. `shove { ax, ay, az }`.
 `reset { T, n }`: a fresh pool (B3), of a new side where `n` is given; `goal ← 0`. `cells { id }`: every
 composite as it stands, for the zoom, with the fields the zoom has now. `buf { a, b }`. New: `state { id }` is
-answered `{ t: 'state', id, digest, time, ticks, counts }`, the module's digest as 16 hex digits. `seed` is gone.
+answered `{ t: 'state', id, digest, time, ticks, goal, counts, ledgers, s }`: the module's digest as 16 hex digits,
+and `s`, the numbers a picture carries, taken at that moment with no picture made. The numbers carry `pools`, the
+count of pools laid since the engine started: the page counts its own asks for a fresh pool, and reads a scene's
+step only from numbers of the pool it last asked for. `seed` is gone.
 
 **B9. The scenes** (`cube-scenes.js`, read by the page and by its check). Each is a list of steps; a step sets
 `faces`, `T` and, where it has one, `p`:
@@ -224,9 +227,11 @@ answered `{ t: 'state', id, digest, time, ticks, counts }`, the module's digest 
 | ice VII | all 300 K, 50,000 atm, until *pressed*; all 440 K |
 | one fluid | all 300 K, 260 atm, until *pressed*; all 665 K |
 
-*pressed*: the medium within 1% of the step's pressure. *cool*: pressed, and the warmest composite under 305 K.
-*ice*: 15% of the water's mass is ice. The page moves to the next step when a picture's numbers, taken after the
-step's controls went to the engine, meet the condition. `FRESH_ABOVE` is 18: at a side over it a scene's button
+*pressed*: the medium stands at the pressure the engine was set. *cool*: pressed, and the warmest composite under
+305 K. *ice*: 15% of the water's mass is ice. The page moves to the next step when a picture's numbers meet the
+condition, and only numbers taken with the step's own controls in place are asked (`stepArrived`): a picture that
+was on its way when the button was pressed carries the controls before. A hand on the faces, on their
+temperature or on the pressure ends the scene; gravity and tilt are no scene's, and a scene goes on under them. `FRESH_ABOVE` is 18: at a side over it a scene's button
 sends `reset` before its first step.
 
 **B10. The page.** `index.html`: the module fetched beside the sheet; the scenes from `cube-scenes.js`; the
@@ -247,31 +252,38 @@ or changed, each run through the messages the page sends:
 | K3 the start | a fresh pool's digest is the pin after `settle`: `rest9`'s at 9 a side, `wave15`'s at 15 (`engine/kernel/pins5f.json`) |
 | K4 the pinned scenes | at 9 a side the top face at 213 K to 30, 60, 90, 120 s, then the floor at 640 K to 150, 180, 210 s: each digest is `freeze9`'s pin; the floor at 640 K to 90, 120, 150 s: `boil9`'s |
 | K5 only the calls | every call that changes the water is recorded as the engine makes it, over a run that moves every control (pressure down and up, a tilt, a gravity, a shove, each choice of faces, a reset); the same calls made on a fresh module give the engine's digest |
-| K6 the faces | no face held, slider at 213 K, 40 s: no ice and no heat through any face; the top held: over 20% ice (47.1%), heat out through the top and through no other, the water at the top colder than at the floor; in both the five ledgers read 0, all the water is kept and no read left the sheet |
-| K7 the scenes | each scene of `cube-scenes.js` from a fresh pool at 9 a side, by its own steps and the page's own rule for a step's end: the triple scene has a step that ends on ice, and 60 s after its last step the ice is over half of what that step made (11.7% of 15.7%) with ice, liquid and steam together in a composite (81 of them); ice VI at 200 s: over 99.9% of the water is ice and every composite's ice is ice VI; ice VII 40 s after its last step: the same with ice VII, within 0.1 K of 440 K; one fluid 150 s after its last step: one phase in every composite and no steam beside a liquid; in each, no amount refused, no read off the sheet, the ledgers 0 |
+| K6 the faces | no face held, slider at 213 K, 40 s: no ice and no heat through any face; the top held: over 20% ice (47.1%), heat out through the top and through no other, the water at the top colder than at the floor; in both the five ledgers read 0, all the water is kept and no read left the sheet; with the top face at 205 K, the lowest the engine takes and under the cold guard, 180 s: the guard has acted, its heat is booked apart, and the coldest composite reads nearer the guard's 208 K than the face's 205 K (207.96 K) |
+| K7 the scenes | each scene of `cube-scenes.js` from a fresh pool at 9 a side, by its own steps and the page's own rule for a step's end: the triple scene has a step that ends on ice, by its own rule (15.7% at 11 s), and 60 s after its last step the ice is over half of what that step made (11.7%) with ice, liquid and steam together in a composite (97 of them); ice VI at 200 s: over 99.9% of the water is ice and every composite's ice is ice VI; ice VII 40 s after its last step: the same with ice VII, within 0.1 K of 440 K; one fluid 150 s after its last step: one phase in every composite and no steam beside a liquid; in each, no amount refused, no read off the sheet, the ledgers 0; and a step is not over by numbers taken under other controls: a fresh pool's numbers end the triple scene's first step and do not end ice VII's first |
 | K8 the walk | the scenes in the order water, freeze, boil, triple, ice VI, ice VII, one fluid, water at 9 a side, 90 s each: no amount refused, no mass under 0, no read off the sheet, the ledgers 0 at each scene's end |
 | K9 the stop | on a module whose count of refused amounts reads 1 from its 50th tick, the engine posts the error, the cube's time stands, and a `reset` starts it again; on one whose count of reads off the sheet reads 3, the engine runs on and its numbers show 3 |
 | K10 the lines | the boiling and the melting temperature the engine reports at 1 atm and at 12,000 atm are `p_lens`'s on a fresh module, to the bit |
 | K11 the zoom | the check's lines 6 and 8, which start the zoom from the engine's cells, hold on the kernel's cells |
 
 Lines 3 and 4 of the check become K2 and K6. K5 and K9 wrap the module's exports where the engine instantiates
-it; the engine's text is the published one.
+it; the engine's text is the published one. Where a step waits for an end, the check runs a second of the cube at
+a time and asks the page's rule with the numbers of `state`; every other line reads the numbers a picture carries.
 
 **The long walk** (`pk/t_walk.mjs`, outside the gate): K8's order and the second order of §2, at 15 and at 18 a
 side. Green iff no amount is refused and no mass is under 0. The reads off the sheet and the guards are reported.
 
-**The planted faults.** The check's sixty stand where their line stands; those that planted the prototype's
-sources are planted in `cube_k.mjs` and the tail. New, each caught by the line named: a byte of the page's module
-changed (K1); the engine calling an export the module does not have (K1); a source changed and the engine not
-built again (K2); the pool laid 0.45 of the box deep (K3); the settle of 299 steps (K3); the guards not set
-(K3); heat's clock 2.5e10 (K4); the held top face told as the floor (K4, K6); a tick of `f_tick(f_dt()·1.0001)`
-(K4); the level push told as `−0` (K4); the engine writing a composite's energy in memory (K5); the medium moved
-at 0.4 decades a second (K7: ice VII's pressure stands at another second); a face told on every tick with the
-slider's temperature though not held (K6); the triple scene without its ice step (K7); a step's end taken at
-once (K7: the triple scene's ice); the stop not made (K9); a read off the sheet stopping the engine (K9);
-`p_lens`'s two modes exchanged (K10); the mass read from its low word alone (K6: the water kept). One fault no
-line of the gate catches at 9 a side is named and not planted: the one fluid heated before it is pressed reads
-clean at 9 either way, and its evidence is §2's table at 15 and 27.
+**The planted faults.** The check's sixty stand where their line stands; the three that planted the prototype's
+sources are planted in `cube_k.mjs`. New, each caught by the line named: a byte of the page's module changed
+(K1); another digest named for it (K1); the engine calling an export the module does not have (K1); a source
+changed and the engine not built again (K2); the pool laid 0.45 of the box deep (K3); the settle of 299 steps
+(K3); the level push told as `-0` (K3, K4); heat's clock 2.5e10 (K4); a tick of `f_tick(f_dt()*1.0001)` (K4);
+the held top face told as the floor (K4, K6); every face held where none is chosen (K6); the guards not set
+(K6: the cold guard); the mass read from its low word alone (K6: the water kept); the engine writing a
+composite's energy in memory (K5); the medium moved at 0.4 decades a second (K7: ice VII's pressure stands at
+another second); the medium set at once (K8); the triple scene without its ice step (K7); a step that waits for
+ice over at once (K7); a step's end read from numbers taken under other controls (K7); the stop not made (K9);
+a read off the sheet stopping the engine (K9); `p_lens`'s two modes exchanged (K10). The first run of the faults
+left two uncaught, and each was a missing test: the guards never act in the page's own range at 9 a side, so K6
+gained the cold guard's line; and the triple scene's line did not ask that its ice step ended by its own rule.
+One fault no line of the gate catches at 9 a side is named and not planted: the one fluid heated before it is
+pressed reads clean at 9 either way, and its evidence is §2's table at 15 and 27. The page's own script runs in
+no test of the gate, which has no browser: `pk/t_browser.cjs` runs the page in Chromium (the scenes by their
+buttons, a hand on a slider, the fresh pool at 27 a side) and `pk/t_browser_zoom.sh` plays each scene and flies
+into its ice, water, steam or air down to the molecules, both outside the gate and with no planted fault.
 
 ## 6. First measurements
 
@@ -294,7 +306,8 @@ clean at 9 either way, and its evidence is §2's table at 15 and 27.
    `cube-scenes.js`; `index.html` as B10; `kernel_s5f.wasm` copied.
 3. `docs/water-cube/smoke.mjs`: K1 to K11.
 4. `t_smoke_plants.mjs`: the sixty moved where their source moved, and the new ones; one run of all.
-5. `pk/`: the long walk and the cost through the messages, and their logs.
+5. `pk/`: the long walk (by the class, `t_walk.mjs`), the cost through the messages (`t_msg_cost.mjs`), the page
+   in a browser (`t_browser.cjs`, `t_browser_zoom.sh`), and their logs.
 6. `page/single.mjs` with the module; the page looked at in a browser here (Chromium), each scene and the zoom.
 7. Ship: `engine/kernel/PAGE_RESULTS.md`; the register's `page.water_cube`; `BUILD_MODE.md`, `README.md` and
    `CAMPAIGNS.md` in place; the cube port's README; the CI block's words; a pull request to main on the research

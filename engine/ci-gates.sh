@@ -1196,12 +1196,22 @@ else
   no "end pages gate needs node, which is not on PATH (NOT skipped)"
 fi
 
-# THE WATER CUBE PAGE, RUN (docs/water-cube/smoke.mjs). The page's engine is one script generated from the
-# engine's sources under conformance/water_observatory/cube_port/pages_wip/docs/water-cube-engine/, and its
-# sheet is a copy of kernel/sheet5.bin. The check reads both against their sources, reads that every element
-# the page's script asks for is in the page, and runs the engine through the page's own messages: with no
-# face held a 213 K setting freezes nothing, and with the top face held ice forms, the heat leaves through
-# that face alone and the water at it is the coldest. The first of those two runs is the plant of the second.
+# THE WATER CUBE PAGE, RUN (docs/water-cube/smoke.mjs). The page's water is moved by the kernel's flow module:
+# docs/water-cube/kernel_s5f.wasm is kernel/kernel_s5f.wasm byte for byte. The page's engine is one script
+# generated from the sources under conformance/water_observatory/cube_port/pages_wip/docs/water-cube-engine/;
+# it turns the page's controls into that module's calls and reads its arrays in place, and its sheet is a copy
+# of kernel/sheet5.bin. The check reads the module, the engine and the sheet against their sources, reads that
+# every call the engine makes is one of the module's exports and that every element the page's script asks for
+# is in the page, and runs the engine through the page's own messages. A fresh pool at 9 and at 15 composites
+# a side has the digest the referee pins, and two scenes set by the page's controls have the referee's pinned
+# digest at each of ten times (kernel/pins5f.json: freeze9 and boil9). The calls the engine made over a run
+# that moves every control give the same digest on a fresh module. With no face held a 213 K setting freezes
+# nothing, and with the top face held ice forms, the heat leaves through that face alone and the water at it
+# is the coldest: the first of those two runs is the plant of the second. The kernel's five ledgers read 0 at
+# the end of each run, and the cold guard holds a cell at its bound with its heat counted apart. The scenes
+# are played by their steps (docs/water-cube/cube-scenes.js) and by the page's own rule for a step's end, a
+# walk goes through every scene button, an amount the kernel refuses stops the engine and a read off the
+# sheet does not, and the lines the engine reports are the kernel's reader's to the bit.
 # It reads that the drawer's text holds no clock and no pattern of its own, and that the engine names a cell of
 # ordinary ice only where there is ice, a cell of ice VI under 12,000 atm, and cells of steam and of air over
 # a held hot floor. It reads the molecule engine (docs/water-cube/cube-atoms.js: every atom of rigid published
@@ -1221,12 +1231,20 @@ fi
 # for exactly the seconds left to each moment, so a run ends at the engine's first tick at or past it and
 # reads the same cells at every run.
 #
-#     DEMONSTRATED FAILING CASES (t_smoke_plants.mjs beside the engine's sources): an element taken out of
-#     the page, one changed byte of the page's sheet, a changed source with the page's engine not rebuilt, an
-#     engine that cools every cell with no face held, a held top face that acts at the floor, a clock put
-#     back into the drawer, a time handed to it, the most-liquid cell named for the ice, a cell with water
-#     in it named for the air, no cell named for steam, and every ice called ordinary ice each fail the check
-#     on their own line. So do the fifteen plants of the molecules: a name the page's module lacks, the
+#     DEMONSTRATED FAILING CASES (t_smoke_plants.mjs beside the engine's sources; 79 in all): an element
+#     taken out of the page, one changed byte of the page's sheet, a clock put back into the drawer, a time
+#     handed to it, the most-liquid cell named for the ice, a cell with water in it named for the air, no
+#     cell named for steam, and every ice called ordinary ice each fail the check on their own line. So do
+#     the twenty-two plants of the kernel under the page: one changed byte of the page's flow module,
+#     another digest named for it, a call the module lacks, a changed source with the page's engine not
+#     rebuilt, a pool laid 0.45 of the box deep, a settle of 299 steps, the guards not set, the level push
+#     told as minus zero, heat's clock a quarter faster, a tick told a step a ten-thousandth longer than the
+#     kernel's own, the held top face told as the floor, every face held where none is chosen, a cell's mass
+#     read from its low word alone, a cell's energy written in the module's memory, the air's pressure moved
+#     twice as fast, the air's pressure set at once, the triple point's scene without its ice step, a step
+#     that waits for ice over at once, a step's end read from numbers taken under other controls, the stop
+#     not made, a read off the sheet stopping the engine, and the boiling and melting lines read in each
+#     other's mode. So do the fifteen plants of the molecules: a name the page's module lacks, the
 #     water model's oxygen a tenth of an angstrom wider, steps of 4 fs, one hydrogen of the saved liquid
 #     moved, ice VI started as ice VII's crystal, a crystal a hundredth too roomy, steam at a thousandth of
 #     its density, air with no vapour, the air's box sized by bar for pascals, held distances not kept, a
@@ -1250,9 +1268,9 @@ fi
 #     own.
 if command -v node >/dev/null 2>&1; then
   node ../docs/water-cube/smoke.mjs >/dev/null 2>&1 \
-    && ok "water cube page: its engine, its sheet and its copy of the kernel's clock are their sources', heat passes only through a held face, the picture has no clock, the zoom keeps the kernel's ledger and the ice's edge at every level, and its molecules start from the engine's cell inside what their runs checked" \
+    && ok "water cube page: its water is the kernel's flow module byte for byte and meets the referee's pins through the page's messages with the five ledgers at 0, its engine, its sheet and its copy of the kernel's clock are their sources', heat passes only through a held face, the picture has no clock, the zoom keeps the kernel's ledger and the ice's edge at every level, and its molecules start from the engine's cell inside what their runs checked" \
     || { node ../docs/water-cube/smoke.mjs 2>&1 | sed 's/^/    /'; \
-         no "water cube page: its engine, its sheet and its copy of the kernel's clock are their sources', heat passes only through a held face, the picture has no clock, the zoom keeps the kernel's ledger and the ice's edge at every level, and its molecules start from the engine's cell inside what their runs checked"; }
+         no "water cube page: its water is the kernel's flow module byte for byte and meets the referee's pins through the page's messages with the five ledgers at 0, its engine, its sheet and its copy of the kernel's clock are their sources', heat passes only through a held face, the picture has no clock, the zoom keeps the kernel's ledger and the ice's edge at every level, and its molecules start from the engine's cell inside what their runs checked"; }
 else
   no "water cube page gate needs node, which is not on PATH (NOT skipped)"
 fi

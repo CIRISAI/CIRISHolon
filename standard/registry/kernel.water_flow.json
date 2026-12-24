@@ -481,7 +481,6 @@
     "That the module keeps up with the water at 27 composites a side. The brief's bar is real time in nine scripts there, and the record reads two under it and seven over it, by 1.04 to 2.01 times over a script and up to 2.95 times in a window of 10 s; the reader `real_time` carries no certificate. At 18 a side all nine are under it, on one run.",
     "That the flow is the model's. The chart, the donor-cell flux, the squeeze term, the tick's bound and the composite filled in part are published methods (PRIOR_ART.md, \"The flow's methods\"), and the slip, the caps, the squeeze term's strength and the clock of heat are declared numbers; the model's own constants are a later brief's.",
     "That a rate between phases is water's. The sheet reads a state at rest, so water under its melting temperature is ice at once and freezing goes as fast as the heat leaves; a seed, a first bubble and every rate are left out.",
-    "That the page runs this module. The page runs the float prototype (`page.water_cube`); the page on the kernel's modules is a later brief's.",
     "A clean start of the one fluid at sides over 9: laid at 27 a side, 817 reads leave the sheet and 363 reads at the medium's pressure fail between 1.22 s and 1.52 s of the water; the five ledgers stay 0. At 9 a side, the gate's scene, none.",
     "Thirteen planted faults are caught by the referee's bits alone.",
     "The CI gate cited reads thirteen of the fourteen tests on the committed modules. F14, the cost, is a quiet-machine run that no CI gate times.",
@@ -490,6 +489,6 @@
   ],
   "owed": [
     "The cube's side on the page and what a scene over the water's time does there are the research lead's (S5F_RESULTS.md, \"The research lead's\").",
-    "The capabilities after the flow, each built from its brief (engine/kernel/briefs/): the page on the kernel's modules, the totals and the draw, the allocator's price, the model's own constants."
+    "The capabilities after the flow, each built from its brief (engine/kernel/briefs/): the totals and the draw, the allocator's price, the model's own constants. The page on this module is built (`page.water_cube`, engine/kernel/PAGE_RESULTS.md)."
   ]
 }

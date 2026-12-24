@@ -1,19 +1,27 @@
 {
   "spec": "ciris/hsl/0",
   "id": "page.water_cube",
-  "name": "the water cube page: a JavaScript prototype of the cube's phases and flow, with a zoom that runs through the kernel's clock module to molecules with every atom in them",
-  "plain": "A box of water 1,578.6 m across and 2,104.8 m tall, half full, cut into 9, 15 or 27 cells a side and computed as you watch. Each cell reads its phase, temperature and pressure from one table of real water's published values (engine/kernel/sheet5.bin: steam, water and six ices). Mass, momentum and heat move between cells in floating point with the energy's books kept, and heat enters and leaves only through the cube's six faces, each held at a temperature or closed. The picture draws what the engine holds and adds no effect of its own. The zoom runs from the whole cube to the molecules with no cut: the prototype drawn closer down to 58 m; then the kernel's clock module (engine/kernel/kernel_s5t.wasm, byte for byte), begun from the prototype's cells by the page's own rule and placed one level finer 19 times, down to cells of 1.86 nm (fewer times where the molecules' box is wider: down to 5.59 nm for the Boil scene's steam and 16.8 nm for the air at 1 atm); then a box of 360 to 512 rigid molecules with every atom in it (docs/water-cube/cube-atoms.js: TIP4P/2005 water, and nitrogen, oxygen and argon for the air), started from the clock's finest cell at the focus, for ordinary ice, ice VI, ice VII, liquid water, steam and the air over the water, each inside the temperatures and weights at which a run of that engine kept the phase. The cube's clock is held while the zoom is closer than 175 m. It is a prototype in JavaScript: the kernel's reader of the phases is built on the same table and is not what the page runs, and the kernel's flow is not built. It is not the kernel, and nothing it shows is certified.",
-  "status": "simulated",
+  "name": "the water cube page: the kernel's flow module moving a cube of water as you watch, with a zoom that runs through the kernel's clock module to molecules with every atom in them",
+  "plain": "A box of water 1,578.6 m across and 2,104.8 m tall, half full, cut into 9, 15, 18 or 27 cells a side and computed as you watch. The water is moved by the kernel's flow module (docs/water-cube/kernel_s5f.wasm, which is engine/kernel/kernel_s5f.wasm byte for byte): each cell's mass and energy and each face's momentum are whole numbers, each cell reads its phase, temperature and pressure from one table of real water's published values (engine/kernel/sheet5.bin: steam, water and six ices), and five ledgers, of mass, of energy and of the three momenta, read 0. The page's controls reach the water through the module's calls alone, and through the page's own messages the module gives the states its referee pins, by bits. Heat enters and leaves only through the cube's six faces, each held at a temperature or closed, and a scene is a list of steps of those controls. The picture draws what the engine holds and adds no effect of its own. The zoom runs from the whole cube to the molecules with no cut: the cube's engine drawn closer down to 58 m; then the kernel's clock module (engine/kernel/kernel_s5t.wasm, byte for byte), begun from the cube's cells by the page's own rule and placed one level finer 19 times, down to cells of 1.86 nm (fewer times where the molecules' box is wider: down to 5.59 nm for the Boil scene's steam and 16.8 nm for the air at 1 atm); then a box of 360 to 512 rigid molecules with every atom in it (docs/water-cube/cube-atoms.js: TIP4P/2005 water, and nitrogen, oxygen and argon for the air), started from the clock's finest cell at the focus, for ordinary ice, ice VI, ice VII, liquid water, steam and the air over the water, each inside the temperatures and weights at which a run of that engine kept the phase. The cube's clock is held while the zoom is closer than 175 m. The flow is a model the project declares, not a result of the walk; the zoom's hand-downs are the page's own rule, and nothing the zoom shows is certified.",
+  "status": "measured",
   "standing": "rung",
   "carrier": {
-    "state": "for each cell of a grid of 9, 15 or 27 a side: its mass, its energy and its momentum on the cell's faces, in floating point; while the zoom is past 58 m, the kernel clock's whole-number energies on its mesh, 27 cells a side at the view's level and coarser cells out to the cube's faces; and, at the zoom's far end, the places and speeds of every atom of 360 to 512 rigid molecules, in a box of the cell's density or, for the air, of the cell's pressure",
+    "state": "for each cell of a grid of 9, 15, 18 or 27 a side: a 64-bit integer of mass and one of energy, and a 64-bit integer of momentum on each of the cell's faces, kept in the kernel's flow module with its accounts; while the zoom is past 58 m, the kernel clock's whole-number energies on its mesh, 27 cells a side at the view's level and coarser cells out to the cube's faces; and, at the zoom's far end, the places and speeds of every atom of 360 to 512 rigid molecules, in a box of the cell's density or, for the air, of the cell's pressure",
     "unit_log10_m": 2
   },
   "step": {
     "kind": "computed",
-    "engine": "docs/water-cube/walk-engine.js"
+    "engine": "docs/water-cube/kernel_s5f.wasm"
   },
   "below": [
+    {
+      "id": "kernel.water_flow",
+      "relation": "function",
+      "basis": {
+        "path": "engine/kernel/PAGE_RESULTS.md",
+        "quote": "turns the page's controls into the module's calls and reads the module's arrays in place"
+      }
+    },
     {
       "id": "kernel.water_clock",
       "relation": "context"
@@ -21,12 +29,36 @@
   ],
   "source": [
     {
-      "path": "BUILD_MODE.md",
-      "quote": "`docs/water-cube/` runs a JavaScript prototype of items 1 and 2, in floating point, and claims no certified result."
+      "path": "engine/kernel/PAGE_RESULTS.md",
+      "quote": "**The water on the page is the kernel's.**"
+    },
+    {
+      "path": "engine/kernel/PAGE_RESULTS.md",
+      "quote": "`docs/water-cube/kernel_s5f.wasm` is `engine/kernel/kernel_s5f.wasm` byte for byte, with the sheet of water's phases booted into it, and the JavaScript prototype no longer runs on the page."
+    },
+    {
+      "path": "engine/kernel/PAGE_RESULTS.md",
+      "quote": "**Through the page's messages the kernel gives the referee's pinned states by bits.**"
+    },
+    {
+      "path": "engine/kernel/PAGE_RESULTS.md",
+      "quote": "**The engine changes the water by the module's calls alone.**"
+    },
+    {
+      "path": "engine/kernel/PAGE_RESULTS.md",
+      "quote": "**The scenes are steps of the page's own controls.**"
+    },
+    {
+      "path": "engine/kernel/PAGE_RESULTS.md",
+      "quote": "**Every planted fault is caught**: 79 of 79, each on the line it belongs to, in one run of all on the final files."
     },
     {
       "path": "BUILD_MODE.md",
-      "quote": "The picture draws what the prototype holds and adds no effect of its own."
+      "quote": "Since item 3 the page's water is the kernel's: the flow's module (`engine/kernel/kernel_s5f.wasm`, byte for byte)"
+    },
+    {
+      "path": "BUILD_MODE.md",
+      "quote": "The picture draws what the engine holds and adds no effect of its own."
     },
     {
       "path": "engine/kernel/briefs/PHASES.md",
@@ -49,25 +81,331 @@
       "quote": "Molecules are shown for ordinary ice, ice VI and ice VII, for liquid water, for steam and for the air over the water, each inside the temperatures and weights its runs checked."
     }
   ],
-  "views": [],
-  "reads": [],
-  "certificates": [
+  "views": [
     {
-      "kind": "none"
+      "id": "state",
+      "reads": "the flow module's digest after the page's messages"
+    },
+    {
+      "id": "ledger",
+      "reads": "the module's five ledgers as the engine reports them, with its counts of refused amounts, of masses under 0 and of reads off the sheet"
+    },
+    {
+      "id": "host_time",
+      "reads": "the host's seconds for a second of the water through the page's messages, with pictures going out"
     }
   ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PAGE.md",
+            "quote": "a fresh pool's digest is the pin after `settle`: `rest9`'s at 9 a side, `wave15`'s at 15 (`engine/kernel/pins5f.json`)"
+          },
+          "budget": {
+            "quantity": "the flow module's digest after the page's messages, against the referee's pin for the same moment: a fresh pool at 9 and at 15 composites a side, the scene freeze9 at seven times and the scene boil9 at three",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5f.json, by holon-kernel-ref's examples/pin5f.rs)",
+            "over": "twelve states, set by the page's controls through the messages the page sends its engine, with pictures going out"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "ledger/ledger",
+      "readers": [
+        {
+          "id": "ledger",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PAGE.md",
+            "quote": "in both the five ledgers read 0, all the water is kept and no read left the sheet"
+          },
+          "budget": {
+            "quantity": "the module's five ledgers, of mass, of energy and of the three momenta, as the engine reports them in the cube's numbers at the end of a run of the page's check; the largest size over the three runs of the faces, the cold guard's run, the two pinned scenes, the four scenes played by their steps and the eight scenes of the walk",
+            "bound": 0,
+            "unit": "absolute"
+          },
+          "reads": [
+            "ledger"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "host_time/real_time",
+      "readers": [
+        {
+          "id": "real_time",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/briefs/PAGE.md",
+            "quote": "under the water's time at the page's first side"
+          },
+          "budget": {
+            "quantity": "the host's seconds for one second of the water at 15 composites a side, the page's first side, through the page's messages with pictures going out, in a scene's worst window of 10 s; the largest over the seven scenes",
+            "bound": 1,
+            "unit": "seconds"
+          },
+          "reads": [
+            "host_time"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PAGE.md",
+            "quote": "a fresh pool's digest is the pin after `settle`: `rest9`'s at 9 a side, `wave15`'s at 15 (`engine/kernel/pins5f.json`)"
+          },
+          "budget": {
+            "quantity": "the flow module's digest after the page's messages, against the referee's pin for the same moment: a fresh pool at 9 and at 15 composites a side, the scene freeze9 at seven times and the scene boil9 at three",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5f.json, by holon-kernel-ref's examples/pin5f.rs)",
+            "over": "twelve states, set by the page's controls through the messages the page sends its engine, with pictures going out"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "ledger",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PAGE.md",
+            "quote": "in both the five ledgers read 0, all the water is kept and no read left the sheet"
+          },
+          "budget": {
+            "quantity": "the module's five ledgers, of mass, of energy and of the three momenta, as the engine reports them in the cube's numbers at the end of a run of the page's check; the largest size over the three runs of the faces, the cold guard's run, the two pinned scenes, the four scenes played by their steps and the eight scenes of the walk",
+            "bound": 0,
+            "unit": "absolute"
+          },
+          "reads": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "real_time",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/briefs/PAGE.md",
+            "quote": "under the water's time at the page's first side"
+          },
+          "budget": {
+            "quantity": "the host's seconds for one second of the water at 15 composites a side, the page's first side, through the page's messages with pictures going out, in a scene's worst window of 10 s; the largest over the seven scenes",
+            "bound": 1,
+            "unit": "seconds"
+          },
+          "reads": [
+            "host_time"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "the published page's engine (docs/water-cube/walk-engine.js, built from cube_k.mjs, cube_fields.mjs and page/walk_worker_tail.js beside the cube port) on the flow module (sha256 22e72426dcba35b926616f35099651bbd07112cba21f41326d3ead4e912bda76) and the sheet engine/kernel/sheet5.bin (sha256 1a7edd5460cf21d9ff57e40ef3990810b6be1f8758502719f5936c89016d630d), through the messages the page sends: 9 and 15 composites a side for the pins, 9 for the scenes and the walk, 15, 18 and 27 for the cost; Node 22 on x86-64 Linux, the runs of 2026-12-24 that PAGE_RESULTS.md names. The times are one machine's.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/PAGE_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "062c57033432ff0a9e6657b06e628f94cc1dbc3f089583e42a53088b732bfacc"
+          },
+          "quote": "A fresh pool at 9 and at 15 composites a side has the digest the referee pins after `settle`: `c3bb12042e16032c` and `6767ca095f7bdb43`."
+        },
+        {
+          "path": "engine/kernel/PAGE_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "062c57033432ff0a9e6657b06e628f94cc1dbc3f089583e42a53088b732bfacc"
+          },
+          "quote": "Twelve states, each equal to its pin, with pictures going out on the way."
+        },
+        {
+          "gate": "water cube page: its water is the kernel's flow module byte for byte and meets the referee's pins through the page's messages with the five ledgers at 0, its engine, its sheet and its copy of the kernel's clock are their sources', heat passes only through a held face, the picture has no clock, the zoom keeps the kernel's ledger and the ice's edge at every level, and its molecules start from the engine's cell inside what their runs checked"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "ledger/ledger",
+        "of": "reader",
+        "reader": "ledger"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/PAGE_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "062c57033432ff0a9e6657b06e628f94cc1dbc3f089583e42a53088b732bfacc"
+          },
+          "quote": "**The five ledgers read 0 at the end of every run of the check**"
+        },
+        {
+          "path": "engine/kernel/PAGE_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "062c57033432ff0a9e6657b06e628f94cc1dbc3f089583e42a53088b732bfacc"
+          },
+          "quote": "In each, no amount was refused, no mass read under 0 and no read left the sheet."
+        },
+        {
+          "gate": "water cube page: its water is the kernel's flow module byte for byte and meets the referee's pins through the page's messages with the five ledgers at 0, its engine, its sheet and its copy of the kernel's clock are their sources', heat passes only through a held face, the picture has no clock, the zoom keeps the kernel's ledger and the ice's edge at every level, and its molecules start from the engine's cell inside what their runs checked"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "host_time/real_time",
+        "of": "reader",
+        "reader": "real_time"
+      },
+      "bound": {
+        "value": 0.274,
+        "unit": "seconds"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/PAGE_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "062c57033432ff0a9e6657b06e628f94cc1dbc3f089583e42a53088b732bfacc"
+          },
+          "quote": "Through the page's messages with pictures going out, a scene takes 0.074 to 0.211 of the water's time over 150 s and 0.106 to 0.274 in its worst 10 s."
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by t_smoke_plants.mjs in a copy of the page and its sources: 22 in the kernel under the page (the module's bytes and its digest, the engine's calls, the pool, the settle, the guards, the push, heat's clock, the tick, the faces, the mass's words, the medium's rate, the scenes' steps, the stop, the reader's modes) and 57 in the page, the picture, the molecules, their runs and the zoom; a fault is caught when the check fails on the line the fault belongs to",
+      "planted": 79,
+      "caught": 79,
+      "evidence": [
+        {
+          "path": "engine/kernel/PAGE_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "062c57033432ff0a9e6657b06e628f94cc1dbc3f089583e42a53088b732bfacc"
+          },
+          "quote": "**Every planted fault is caught**: 79 of 79, each on the line it belongs to, in one run of all on the final files."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "states_equal_to_the_referee": {
+      "value": 12,
+      "unit": "states",
+      "source": {
+        "path": "engine/kernel/PAGE_RESULTS.md",
+        "quote": "Twelve states, each equal to its pin, with pictures going out on the way."
+      }
+    },
+    "calls_replayed_to_the_same_digest": {
+      "value": 3759,
+      "unit": "calls",
+      "source": {
+        "path": "engine/kernel/PAGE_RESULTS.md",
+        "quote": "the engine made 3,759 calls that change the water; the same calls made on a fresh module give the same digest, `9101be50930bf895`."
+      }
+    },
+    "ticks_of_the_walk_through_the_scenes": {
+      "value": 50753,
+      "unit": "ticks",
+      "source": {
+        "path": "engine/kernel/PAGE_RESULTS.md",
+        "quote": "50,753 ticks to 826 s of the cube at 9 composites a side."
+      }
+    },
+    "host_seconds_a_second_of_water_at_15_worst_window": {
+      "value": 0.274,
+      "unit": "host seconds a second of the water",
+      "source": {
+        "path": "engine/kernel/PAGE_RESULTS.md",
+        "quote": "Through the page's messages with pictures going out, a scene takes 0.074 to 0.211 of the water's time over 150 s and 0.106 to 0.274 in its worst 10 s."
+      }
+    },
+    "host_seconds_a_second_of_water_at_18_worst_window": {
+      "value": 0.586,
+      "unit": "host seconds a second of the water",
+      "source": {
+        "path": "engine/kernel/PAGE_RESULTS.md",
+        "quote": "At 18 a side it takes 0.135 to 0.459, and 0.166 to 0.586 in the worst 10 s."
+      }
+    },
+    "host_seconds_a_second_of_water_at_27_worst_window": {
+      "value": 2.56,
+      "unit": "host seconds a second of the water",
+      "source": {
+        "path": "engine/kernel/PAGE_RESULTS.md",
+        "quote": "At 27 a side still water takes 0.82 and the other six scenes 1.25 to 2.17 over 60 s, up to 2.56 in the worst 10 s."
+      }
+    }
+  },
   "not_claimed": [
-    "Any certificate. The page's check (docs/water-cube/smoke.mjs, a gate of engine/ci-gates.sh, with sixty planted faults beside the engine's sources) reads the prototype's books, its faces, its picture's text, its zoom on the clock's module, its molecules' start and the logs of the 55 runs behind the molecules' ranges at each run; its numbers are in the cube port's record, and none is a certified result.",
-    "That the engine is the kernel. One kernel module runs on the page, the clock's, in the middle of the zoom. What it is told there comes from the prototype by the page's own rule, and after each hand-down the page deals a partly frozen cell's energy again among its new cells, so nothing the zoom shows is the clock's certified scene. The kernel's reader of the phases is built (`kernel.water_phases`) and the page does not run it: the page reads the same sheet in JavaScript. The kernel's flow is built (`kernel.water_flow`) and the page does not run it.",
+    "Any certificate beyond the three this statement carries. The faces' readout, the picture's text, the zoom on the clock's module, the molecules' start and the logs of the 55 runs behind the molecules' ranges are read by the page's check (docs/water-cube/smoke.mjs) and carry none.",
+    "That the flow is the model's, or that anything on the page is a result of the walk. The flow is a declared model on published methods and a table of measured water (`kernel.water_flow`); the model's own constants are a later brief's.",
+    "That the zoom is the kernel's scene. A second kernel module runs on the page, the clock's, in the middle of the zoom. What it is told there comes from the cube's cells by the page's own rule, and after each hand-down the page deals a partly frozen cell's energy again among its new cells, so nothing the zoom shows is the clock's certified scene.",
     "That the table is the model's. It is real water's published values, read through two packages; whether the cube's phases are the published surface or a native one is the research lead's.",
-    "That the molecules are the cell's. They are 360 to 512 rigid molecules of published models started at the temperature of the clock's finest cell at the focus, in that cell's phase (the dive's own part where the cell holds the ice's edge), and at the density of that part in the cube's cell. The air's box is sized by the cell's pressure, and its shares of nitrogen, oxygen and argon are the page's own rule: the prototype keeps the air only as a pressure. The kernel sets no molecule from a composite (`kernel.water_clock`).",
+    "That the molecules are the cell's. They are 360 to 512 rigid molecules of published models started at the temperature of the clock's finest cell at the focus, in that cell's phase (the dive's own part where the cell holds the ice's edge), and at the density of that part in the cube's cell. The air's box is sized by the cell's pressure, and its shares of nitrogen, oxygen and argon are the page's own rule: the kernel keeps the air only as a pressure. The kernel sets no molecule from a composite (`kernel.water_clock`).",
     "That the molecule model is real water. In the runs its steam presses 9% to 16% less than real steam of the same weight from 450 K to 640 K, and its ice VII keeps every oxygen on its site at 440 K, where the page's Ice VII scene stands, while 750 of its 864 hydrogens turn to another neighbour.",
     "The zoom past 58 m, or molecules, outside what the runs checked (ordinary ice from 208 K to 274 K, ice VI from 208 K to 355 K, ice VII from 208 K to 450 K and no lighter than 1,590 kg/m³, water from 250 K to 620 K, steam and air from 208 K to 640 K, each within its checked weights or pressures), or for ices II, III and V, for which the molecule engine builds no crystal: the page stops there and gives its reason.",
     "A view across the ice's edge where the edge lies on a line of the mesh: every finer view lies on one side of it, and the zoom runs down in the ice beside it.",
+    "That 27 cells a side keeps up with the water, or that a chain of scenes holds there. At 27 a side six of the seven scenes run over the water's time, up to 2.56 times in a window of 10 s, and the chain boil, then triple point breaks the kernel at 21 and at 27 a side; over 18 a side a scene's button lays a fresh pool first.",
+    "That the page's own script is under the gate. The gate has no browser: the page in Chromium, each scene by its button and the zoom into each part, is run by hand with no planted fault.",
     "Waves that overturn: a cell is 105 m across.",
-    "Nothing here is derived from the clock's certificate: `below` is context."
+    "The cost's certificate cites the record alone: it is a quiet-machine run that no CI gate times, and the times are one rented machine's on one day.",
+    "Nothing here is derived from the clock's certificate: its `below` is context."
   ],
   "owed": [
-    "The page on the kernel's modules (BUILD_MODE.md, the queue, item 3); the reader of the phases and the flow are built (`kernel.water_phases`, `kernel.water_flow`)."
+    "Which side is first on the page, whether 27 stays while a chain of the sliders can break the kernel there, and whether the scenes' steps, the clock of heat, the guards and the medium's rate are the page's defaults, are the research lead's (PAGE_RESULTS.md, \"The research lead's\").",
+    "The capabilities after the page, each built from its brief (engine/kernel/briefs/): the totals and the draw, with the kernel's own hand-down to the molecules; the allocator's price; the model's own constants."
   ]
 }

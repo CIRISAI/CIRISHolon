@@ -1,0 +1,115 @@
+# The page on the kernel: results
+
+Built in build mode from its brief, `engine/kernel/briefs/PAGE.md`; no stake. Queue item 3 of `BUILD_MODE.md`: the published water cube page, `docs/water-cube/`, run on the kernel's flow module in place of its JavaScript prototype. Nothing in `engine/kernel/` changed but this file and the brief: the module is the flow's own, `engine/kernel/kernel_s5f.wasm` (117,268 bytes, sha256 `22e72426dcba35b926616f35099651bbd07112cba21f41326d3ead4e912bda76`), and the sheet is the phases' own, `engine/kernel/sheet5.bin`. The runs are of 2026-12-24 on x86-64 Linux, Node 22; the times are one rented machine's.
+
+## The finding
+
+**The water on the page is the kernel's.** `docs/water-cube/kernel_s5f.wasm` is `engine/kernel/kernel_s5f.wasm` byte for byte, with the sheet of water's phases booted into it, and the JavaScript prototype no longer runs on the page. The page's engine (`docs/water-cube/walk-engine.js`, 48,549 characters, built from `cube_k.mjs`, `cube_fields.mjs` and `page/walk_worker_tail.js` beside the cube port) turns the page's controls into the module's calls and reads the module's arrays in place. It makes 27 of the module's 128 exports.
+
+**Through the page's messages the kernel gives the referee's pinned states by bits.** A fresh pool at 9 and at 15 composites a side has the digest the referee pins after `settle`: `c3bb12042e16032c` and `6767ca095f7bdb43`. With the top face at 213 K and then, from 120 s, the floor at 640 K, the digest at 30, 60, 90, 120, 150, 180 and 210 s is `freeze9`'s pin at each. With the floor at 640 K the digest at 90, 120 and 150 s is `boil9`'s. Twelve states, each equal to its pin, with pictures going out on the way.
+
+**The engine changes the water by the module's calls alone.** Over a run that moves the pressure, the tilt, the gravity, the faces and the cube, with a fresh pool on the way, the engine made 3,759 calls that change the water; the same calls made on a fresh module give the same digest, `9101be50930bf895`.
+
+**The five ledgers read 0 at the end of every run of the check**: the three runs of the faces, the cold guard's run, the two pinned scenes, the four scenes played by their steps and each of the eight scenes of the walk. In each, no amount was refused, no mass read under 0 and no read left the sheet. The walk goes through the scene buttons in the order water, freeze, boil, triple point, ice VI, ice VII, the one fluid and water, each from the water the one before left: 50,753 ticks to 826 s of the cube at 9 composites a side.
+
+**The scenes are steps of the page's own controls.** The kernel has no call that chills a patch of water, so the triple point's scene holds the top face at 213 K until 15% of the water is ice (11 s at 9 a side), and then holds every face at 273.16 K under 0.006 atm: 60 s later 11.7% of the water is ice, and ice, water and steam stand together in 97 composites. Ice VII and the one fluid press first and heat second. Ice VI is all of the water at 200 s. The medium stands at 50,000 atm at 24 s, and 40 s after the faces went to 440 K all of the water is ice VII at 440.00 K. The one fluid is one phase in all 729 composites 150 s after its last step. The guards acted in neither of the two hot scenes.
+
+**Every planted fault is caught**: 79 of 79, each on the line it belongs to, in one run of all on the final files. The first run of the faults left two uncaught, and each was a missing test: a line for the cold guard was added, and the triple point's line now asks that its ice step ended by its own rule.
+
+**At the page's first side, 15 composites, every scene runs faster than the water.** Through the page's messages with pictures going out, a scene takes 0.074 to 0.211 of the water's time over 150 s and 0.106 to 0.274 in its worst 10 s. At 18 a side it takes 0.135 to 0.459, and 0.166 to 0.586 in the worst 10 s. At 27 a side still water takes 0.82 and the other six scenes 1.25 to 2.17 over 60 s, up to 2.56 in the worst 10 s.
+
+## The tests
+
+`node docs/water-cube/smoke.mjs`: 76 lines, all hold, in 48 s to 54 s here (16 s before this build). It is a gate of `engine/ci-gates.sh`. Each run below goes through the messages the page sends its engine, at 9 composites a side unless it says another.
+
+| test | reading |
+|---|---|
+| K1 the module | `docs/water-cube/kernel_s5f.wasm` is `engine/kernel/kernel_s5f.wasm`: 117,268 bytes, sha256 `22e72426…da76`, the size and digest `cube-engine.js` names; every call the engine makes is one of the module's exports, 27 names of its 128 |
+| K2 the engine | `walk-engine.js` is what its sources build, 48,549 characters, and they are `cube_k.mjs`, `cube_fields.mjs`, `page/walk_worker_tail.js` |
+| K3 the start | a fresh pool at 9 a side: `c3bb12042e16032c`, `rest9`'s pin after its settle; at 15: `6767ca095f7bdb43`, `wave15`'s |
+| K4 the pinned scenes | the top face at 213 K, then from 120 s the floor at 640 K: the digest at 30, 60, 90, 120, 150, 180 and 210 s is `freeze9`'s pin at each, the last `91a0ba36fabc8a17`, with 61 pictures on the way; the floor at 640 K: the digest at 90, 120 and 150 s is `boil9`'s, the last `c724cc586aae811c` |
+| K5 only the calls | 3,759 calls that change the water over a run that moves every control, with a fresh pool on the way; the same calls on a fresh module give `9101be50930bf895`, the engine's digest |
+| K6 the faces | no face held, the slider at 213 K, 40 s: no ice, no heat through any face, the water at 300.00 K. The top face held: 47.1% ice, 7.020e17 J out through the top and none through another face, the water at the top 221.5 K and at the floor 292.0 K. In both and under 12,000 atm the five ledgers read 0, all the water is kept, no read left the sheet. The top face at 205 K, 180 s: the coldest composite reads 207.96 K, the guard acted 254,421 times, and its heat, 1.296e17 J, is counted apart |
+| K7 the scenes | the triple point: 15.7% ice at 11 s, where its ice step ends; 60 s after its last step 11.7%, three phases together in 97 composites, 272.99 K to 274.18 K. Ice VI at 200 s: 100.00% ice, every composite's ice is ice VI. Ice VII: pressed by 24 s; 40 s after its last step 100.00% ice VII at 440.00 K. The one fluid: pressed by 13 s; 150 s after its last step one phase in 729 of 729 composites, 664.5 K to 668.1 K. A fresh pool's numbers end the triple point's first step and do not end ice VII's first |
+| K8 the walk | water, freeze, boil, triple point, ice VI, ice VII, the one fluid, water, 90 s each after its steps: 50,753 ticks to 826 s; at each scene's end nothing refused, no mass under 0, no read off the sheet, the ledgers 0 |
+| K9 the stop | with the module's count of refused amounts made to read 1 from its 50th tick, the engine posts its error, the cube's time stands however much more is asked, and a fresh pool runs again; with its count of reads off the sheet made to read 3, the engine runs on and its numbers show 3 |
+| K10 the lines | under 1 atm the engine reports 373.1248313826125 K for boiling and 273.15238208257153 K for melting, and under 12,000 atm no boiling line and 313.0622722318024 K for ice VI's melting: each is `p_lens`'s on a fresh module, to the bit |
+| K11 the zoom | the check's lines for the cells the zoom dives into and for the zoom on the clock's module hold on the kernel's cells |
+
+The check's other lines stand as they were, with one changed reading. The kernel's still pool stands at exactly half of its surface composite, and a half is the middle of a cell at every level of thirds, so one layer of the zoom's view has its middle on the surface itself. The page's rule holds a place for water when it lies under the surface, so that layer is dry; the line that reads the dry cells now reads them by the same rule (729 cells have their middle on the surface).
+
+## The long walk
+
+`pk/t_walk.mjs`, outside the gate, by the class the engine is built from (`cube_k.mjs`), with its own copy of the scenes' steps; there a medium within 1% of the pressure set counts as pressed. The first order is K8's, 90 s a scene; the second is boil, triple point, water, the one fluid, triple point, ice VII, triple point, freeze, triple point, 120 s a scene.
+
+| side | first order | second order |
+|---|---|---|
+| 9 | 51,650 ticks to 826 s: nothing refused, no read off the sheet | 75,045 ticks to 1,337 s: the same |
+| 15 | 88,609 ticks to 817 s: the same | 131,995 ticks to 1,318 s: nothing refused, no mass under 0; 4 reads left the sheet and the guards acted twice |
+| 18 | 109,978 ticks to 816 s: the same | 159,988 ticks to 1,315 s: nothing refused, no read off the sheet |
+| 21 | the kernel refuses amounts in the triple point's last step after the boil (11,294 in 30 s) | not run |
+| 27 | the same chain: 258,670 amounts refused, 12 composites with a mass under 0 | not run |
+
+The bar is no amount refused and no mass under 0 at 15 and at 18, and both sides meet it in both orders. At 21 and 27 the chain boil, then triple point breaks the kernel, so over 18 a side a scene's button on the page lays a fresh pool first. From a fresh pool every scene at 27 a side runs clean (`pk/out/scenes27.txt`, `g27_*.txt`, `msg_cost27.txt`).
+
+## The cost
+
+`pk/t_msg_cost.mjs`: each scene from a fresh pool by its own steps, then one ask for the whole span, the engine running on as it does on the page with a picture every 66 ms of the host. The host's seconds for a second of the water are read between the pictures' arrivals. 15 and 18 a side were each run alone, 150 s a scene. 27 a side was run for 60 s a scene beside another run, by the program before one correction to it: the timed span now ends where the engine's goal ends, and a run that ended, as this one did, reads the same either way.
+
+| scene | 15 a side: whole span, worst 10 s | 18 a side | 27 a side (60 s) |
+|---|---|---|---|
+| water | 0.077, 0.115 | 0.135, 0.166 | 0.824, 0.912 |
+| freeze | 0.122, 0.138 | 0.327, 0.519 | 2.165, 2.563 |
+| boil | 0.081, 0.106 | 0.184, 0.242 | 1.245, 1.691 |
+| triple point | 0.111, 0.124 | 0.459, 0.586 | 1.837, 2.269 |
+| ice VI | 0.152, 0.183 | 0.363, 0.507 | 1.786, 2.403 |
+| ice VII | 0.211, 0.274 | 0.428, 0.510 | 1.954, 2.558 |
+| the one fluid | 0.074, 0.125 | 0.159, 0.295 | 1.568, 1.959 |
+
+In every scene at every side no amount was refused, no read left the sheet and the ledgers read 0. A tick's work is 0.80 ms to 1.59 ms at 15 a side, 1.41 ms to 2.91 ms at 18 and 5.4 ms to 12.9 ms at 27; a picture's work, the two fields the drawer reads with the cube's numbers, is 8.4 ms to 11.0 ms at 15 and 13.3 ms to 16.9 ms at 27. An earlier run at 15 a side on the same day, whose log was written over, read 0.115 to 0.334 in the worst 10 s: the host's speed moves between runs, as the flow's record found. The first run at 18 a side did not end: the program waited for a time the engine's goal stops short of, and that is the correction above.
+
+## The page in a browser
+
+`pk/t_browser.cjs`, outside the gate, runs the published files in headless Chromium: 9 lines, all hold (`pk/out/browser.txt`). The page starts on the module at 15 a side and its panel reads the ledgers and the count of reads off the sheet. The Triple point button reaches its third step by itself, 6.1 s after the click, and 25 s later the panel reads 13% ice under 0.0060 atm. A hand on the gravity slider leaves the scene running, and a hand on the temperature slider ends it. The Ice VII button, pressed on the water the triple point left, goes from its first step to its second after 34.9 s, and 20 s later the pool is ice VII with no read off the sheet. At 27 a side the Supercritical button, pressed while the pool was freezing, starts from a fresh pool and reaches its second step. The page raised no error. The one-file page (`page/single.mjs`, 3,464,433 bytes with the module in it) opens from a file with no server and froze 41% of the pool in 30 s of the Freeze scene.
+
+`pk/t_browser_zoom.sh` plays each scene by its button at 15 a side and then flies into a part of the cube: eight runs, and the page raised no error in any (`pk/out/browser_zoom.txt`). In every run the cube's numbers read no cell off the table, nothing refused and the five ledgers at 0.
+
+| scene | the cube | the zoom's end |
+|---|---|---|
+| still water | water at 300 K | 360 molecules of liquid water at 300.0 K, 38 s after the tap; Back out returns to the whole cube and its clock runs again |
+| still water, into the air | the same | 512 molecules of air: 385 nitrogen, 104 oxygen, 5 argon and 18 water |
+| freeze | 90% ice at 100 s | 360 molecules of ordinary ice at 233.4 K |
+| boil | 0.98% of the mass is steam at 149 s | 512 molecules of steam at 489.9 K; into the air, the page says there is no air in the cube now |
+| triple point | step 3 of 3 by itself; 15% ice under 0.0060 atm | 360 molecules of ordinary ice at 273.1 K, in a cell that is 82% ice |
+| ice VI | 100% ice of 1,367 kg/m³ at 244 s | 360 molecules of ice VI at 305.0 K |
+| ice VII | step 2 of 2 by itself; 100% ice of 1,595 kg/m³ | 432 molecules of ice VII at 440.0 K |
+| the one fluid | step 2 of 2 by itself; the badge reads supercritical fluid | the zoom stops at 58 m, and the page says why: the molecule model was checked up to 620 K, and this cell's water is at 666.0 K |
+
+## First measurements
+
+| number | before any run | bar | reading |
+|---|---|---|---|
+| a fresh pool's digest at 9 and at 15 a side, through the messages | the pins | the pins | the pins (K3) |
+| the ten records of `freeze9` and `boil9` through the messages, with pictures | the pins | the pins | the pins (K4) |
+| each scene at 15 a side with pictures, the worst 10 s | 0.15 to 0.4 of the water's time | under the water's time | 0.106 to 0.274: met |
+| the same at 18 and at 27 | 0.3 to 0.7; 1.1 to 2.5 | none | 0.166 to 0.586; 0.912 to 2.563 |
+| a picture's work at 15 and at 27 | 3 ms to 8 ms | none | 8.4 ms to 11.0 ms; 13.3 ms to 16.9 ms: over the estimate |
+| the long walk at 15 and at 18 | no amount refused | none refused, no mass under 0 | met in both orders at both sides |
+| the check's wall time | 45 s | none | 48 s to 54 s |
+| the page's files, the module with them | 117,268 bytes more | none | 59,523 more: the module's 117,268, the scenes' 4,384 and 1,769 in the page and its starter, with the engine's text 63,898 smaller |
+
+## The planted faults
+
+`t_smoke_plants.mjs` copies the page and its sources to a fresh folder, plants one fault, runs the check and reads that it fails on the line the fault belongs to. 79 faults in three runs side by side on the final files (`pk/out/plants_0.txt`, `plants_1.txt`, `plants_2.txt`): 79 caught on their own lines. Fifty-seven are the check's older ones on the page, the picture, the molecules, their runs and the zoom. Twenty-two are this build's, on the kernel under the page: one byte of the page's module changed; another digest named for it; a call the module does not have; a source changed and the engine not built again; the pool laid 0.45 of the box deep; the settle of 299 steps; the guards not set; the level push told as minus zero; heat's clock a quarter faster; a tick told a step a ten-thousandth longer than the kernel's own; the held top face told as the floor; every face held where none is chosen; a mass read from its low word alone; a composite's energy written in the module's memory; the medium moved twice as fast; the medium set at once; the triple point's scene without its ice step; a step that waits for ice over at once; a step's end read from numbers taken under other controls; the stop not made; a read off the sheet stopping the engine; the reader's two modes exchanged.
+
+## What the build added to its brief
+
+The engine's answer to `state` carries the cube's numbers, so the check can ask the page's rule for a step's end after each second of the cube without waiting for a picture. The numbers carry `pools`, the count of pools laid, and the page reads a scene's step only from numbers of the pool it last asked for. The cold guard's line, and the line that a step is not over by numbers taken under other controls. The rule that gravity and tilt do not end a scene. The reading of the dry cells at the pool's surface, above. Each is in the brief as built.
+
+## Not claimed
+
+That the flow is the model's: it is a declared model on published methods and a table of measured water (`S5F_RESULTS.md`, "Not claimed"), and the model's own constants are queue item 6. Any certificate on the page beyond the three the register carries for it, the twelve states by bits, the ledgers at 0 and the cost at the first side: the picture, the zoom and the molecules carry none. That the page's own script is under the gate: the gate has no browser, and `pk/t_browser.cjs` and `pk/t_browser_zoom.sh` are run by hand, with no planted fault. That 27 a side keeps up with the water, or that a chain of scenes holds there: six of seven scenes run over the water's time, and the chain boil, then triple point breaks the kernel at 21 and at 27. That the zoom's hand-down is the kernel's: what the clock is told and the molecules' start are the page's own rule, in JavaScript; item 4's is the kernel's. That a rate between phases is water's: the sheet reads a state at rest. The times are one machine's on one day.
+
+## The research lead's
+
+Which side is first, and whether 27 stays on the page while a chain of the sliders can break the kernel there. Whether the scenes' steps, the clock of heat, the guards and the medium's rate are the page's defaults. Whether the kernel is made steady at fine sides, a change to the flow and a brief of its own. The CI minutes the gate adds: the check went from 16 s to about 50 s here. Whether the fence's words in `TIERS.md` change now that the page runs the kernel.

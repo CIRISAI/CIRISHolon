@@ -1,0 +1,9 @@
+the page's engine through its messages, 18 cells a side, 150 s timed after each scene's steps, windows of 10 s
+water   steps to   0 s  whole 0.135  worst 10 s 0.166  pictures 276  a tick 1.411 ms  a picture 9.09 ms  ticks 12436  off 0 isoFail 0 refused 0 under0 0 guards 0  ledgers 0,0,0,0,0
+freeze  steps to   0 s  whole 0.327  worst 10 s 0.519  pictures 684  a tick 1.839 ms  a picture 12.20 ms  ticks 23552  off 0 isoFail 0 refused 0 under0 0 guards 0  ledgers 0,0,0,0,0
+boil    steps to   0 s  whole 0.184  worst 10 s 0.242  pictures 367  a tick 2.128 ms  a picture 9.45 ms  ticks 11508  off 0 isoFail 0 refused 0 under0 0 guards 0  ledgers 0,0,0,0,0
+triple  steps to  11 s  whole 0.459  worst 10 s 0.586  pictures 939  a tick 2.646 ms  a picture 11.36 ms  ticks 23729  off 0 isoFail 0 refused 0 under0 0 guards 0  ledgers 0,0,0,0,0
+ice6    steps to   0 s  whole 0.363  worst 10 s 0.507  pictures 750  a tick 1.656 ms  a picture 11.41 ms  ticks 28507  off 0 isoFail 0 refused 0 under0 0 guards 0  ledgers 0,0,0,0,0
+ice7    steps to  24 s  whole 0.428  worst 10 s 0.510  pictures 890  a tick 1.423 ms  a picture 11.76 ms  ticks 40967  off 0 isoFail 0 refused 0 under0 0 guards 0  ledgers 0,0,0,0,0
+sc      steps to  13 s  whole 0.159  worst 10 s 0.295  pictures 317  a tick 2.911 ms  a picture 9.65 ms  ticks 8068  off 0 isoFail 0 refused 0 under0 0 guards 0  ledgers 0,0,0,0,0
+18 a side: the worst window of 10 s over these scenes takes 0.586 of the water's time; no amount refused, no mass under 0

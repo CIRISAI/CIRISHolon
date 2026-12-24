@@ -244,9 +244,9 @@ Read next:
   and gated by their own script, and are not yet certified tier by tier; any crate touched
   enters the battery at that touch.
 - `docs/`: the browser pages. The workbench, the atom viewers and the ladder are built on the
-  committed WASM and the `holon-draw` drawing layer; the water cube runs a JavaScript
-  prototype of the cube's engine and, in its zoom, the kernel's clock module and then a
-  JavaScript engine of molecules with every atom in them.
+  committed WASM and the `holon-draw` drawing layer; the water cube runs the kernel's flow
+  module and, in its zoom, the kernel's clock module and then a JavaScript engine of
+  molecules with every atom in them.
 - `LESSONS.md`: binding design rules distilled from measured failures. Read before writing
   any tier.
 - [GANTT.md](GANTT.md): the dependency graph and parallel work; [archive](archive/README.md) holds the earlier plans and logs
@@ -283,24 +283,26 @@ node docs/workbench/smoke.mjs
 - **The workbench** (`docs/workbench/`): the certified molecular scene and the bands below
   it, each labelled with what is measured and what is declared.
 - **The water cube** (`docs/water-cube/`): a box of water 1.58 km across and 2.10 km tall, half
-  full, cut into 9³, 15³ or 27³ cells and drawn on WebGL2. Its engine is a JavaScript prototype
-  of the build's phases and flow (`BUILD_MODE.md` §10): each cell reads its phase,
-  temperature and pressure from one table of real water's published values
-  (`engine/kernel/sheet5.bin`: steam, water and six ices), and mass, momentum and heat move
-  between cells with the energy's books kept. The kernel's own reader of that table and its own
-  flow, in whole numbers, are built (`engine/kernel/S5P_RESULTS.md`, `engine/kernel/S5F_RESULTS.md`)
-  and are not what the page runs. Heat enters and leaves only through the cube's
+  full, cut into 9³, 15³, 18³ or 27³ cells and drawn on WebGL2. Its water is moved by the
+  kernel's flow module (`engine/kernel/kernel_s5f.wasm`, byte for byte; `BUILD_MODE.md` §10):
+  each cell reads its phase, temperature and pressure from one table of real water's published
+  values (`engine/kernel/sheet5.bin`: steam, water and six ices), and mass, momentum and heat
+  move between cells as whole numbers, with five ledgers that read 0. Through the page's own
+  controls the module gives the referee's pinned states by bits
+  (`engine/kernel/PAGE_RESULTS.md`). Heat enters and leaves only through the cube's
   six faces, each held at a set temperature or closed. The picture draws what the engine
   holds and adds no effect of its own. The zoom runs from the whole cube to the molecules
-  with no cut: the prototype drawn closer down to 58 m; then the kernel's clock module
-  (`engine/kernel/kernel_s5t.wasm`), begun from the prototype's cells by the page's own rule
+  with no cut: the cube's engine drawn closer down to 58 m; then the kernel's clock module
+  (`engine/kernel/kernel_s5t.wasm`), begun from the cube's cells by the page's own rule
   and placed one level finer 19 times, each level showing 9 times less time a second; then
   360 to 512 molecules with every atom in them (`docs/water-cube/cube-atoms.js`: TIP4P/2005
   water, and nitrogen, oxygen and argon for the air) started from the clock's finest cell:
   ordinary ice, ice VI, ice VII, liquid water, steam and the air over the water, each where
   a run of that engine kept the phase. The cube's clock stands still while the zoom is
-  closer than 175 m, and the molecules run about a trillion times slower than real time. It
-  is an engineering artifact: not a certified tier, and not the kernel.
+  closer than 175 m, and the molecules run about a trillion times slower than real time. The
+  flow is a model the project declares on published methods and measured water, not a result
+  of the walk, and the zoom's hand-downs are the page's own rule: the page is an engineering
+  artifact, not a certified tier.
   The 64³ GPU fluid the page ran on before is in `docs/holon-draw/`. Details are in
   `STANCE.md`, "Engineering artifacts".
 

@@ -1,0 +1,40 @@
+water start: badge "WATER" · ice 0.0% · steam 0.00% of the mass · 1.00 atm · cube 5.8 s, off 0, refused 0, under0 0, guards 0, ledgers 0,0,0,0,0 · zoom none, 3.8 km tall
+water until mol: 38.3 s, lam 23, stage mesh, molecules ready
+water molecules: badge "MOLECULES OF LIQUID WATER · 0.22 ps A SECOND" · ice 0.0% · steam 0.00% of the mass · 1.00 atm · cube 11.1 s, off 0, refused 0, under0 0, guards 0, ledgers 0,0,0,0,0 · zoom mesh, 2.28 nm wide, the cube held · molecules: 360 molecules of liquid water in a box 2.20 by 2.28 by 2.15 nm. Every atom is drawn: 360 red oxygens and 720 white hydrogens. They stand for the water in the heat clock's finest cell at the middle of the view. That cell is 1.86 nm wide and at 300.0 K (27 °C). The cube's cell around it (column 8, row 8, layer 7 of 15 from the flo…
+water until out: 7.7 s, lam 0, stage fly, molecules not ready
+water back: badge "WATER" · ice 0.0% · steam 0.00% of the mass · 1.00 atm · cube 14.5 s, off 0, refused 0, under0 0, guards 0, ledgers 0,0,0,0,0 · zoom none, 3.8 km tall
+water no page errors
+air until mol: 25.1 s, lam 21, stage mesh, molecules not ready, card: Getting the moleculesBuilding the molecules…
+air molecules: badge "MOLECULES OF AIR · 1.00 ps A SECOND" · ice 0.0% · steam 0.00% of the mass · 1.00 atm · cube 9.2 s, off 0, refused 0, under0 0, guards 0, ledgers 0,0,0,0,0 · zoom mesh, 27.6 nm wide, the cube held · molecules: 512 molecules of air in a box 27.6 nm wide: 385 nitrogen, 104 oxygen, 5 argon and 18 water. Every atom is drawn: blue nitrogen, red oxygen, green argon, white hydrogen. The cube's engine keeps the air as a pressure and nothing more (1.00 atm). The rest is this page's rule: dry air's usual mix, as much water vapour as air holds a…
+air no page errors
+freeze cube: badge "ICE Ih AND WATER · ICE FLOATS" · ice 90% · steam 0.00% of the mass · the ice 922 kg/m³ · 1.00 atm · cube 99.6 s, off 0, refused 0, under0 0, guards 0, ledgers 0,0,0,0,0 · zoom none, 3.8 km tall
+freeze until mol: 33.5 s, lam 23, stage mesh, molecules ready
+freeze molecules: badge "MOLECULES OF ORDINARY ICE · 0.28 ps A SECOND" · ice 100% · steam 0.00% of the mass · the ice 922 kg/m³ · 1.00 atm · cube 119.4 s, off 0, refused 0, under0 0, guards 0, ledgers 0,0,0,0,0 · zoom mesh, 2.34 nm wide, the cube held · molecules: 360 molecules of ordinary ice in a box 2.25 by 2.34 by 2.21 nm. Every atom is drawn: 360 red oxygens and 720 white hydrogens. They stand for the ice in the heat clock's finest cell at the middle of the view. That cell is 1.86 nm wide and at 233.4 K (-40 °C). The cube's cell around it (column 8, row 8, layer 6 of 15 from the floo…
+freeze no page errors
+boil cube: badge "BOILING · WATER AND STEAM" · ice 0.0% · steam 0.98% of the mass · 1.00 atm · cube 148.8 s, off 0, refused 0, under0 0, guards 0, ledgers 0,0,0,0,0 · zoom none, 3.8 km tall
+boil until mol: 34.6 s, lam 22.18, stage mesh, molecules ready
+boil molecules: badge "MOLECULES OF STEAM · 1.8 ps A SECOND" · ice 0.0% · steam 1.2% of the mass · 1.00 atm · cube 173.8 s, off 0, refused 0, under0 0, guards 0, ledgers 0,0,0,0,0 · zoom mesh, 11.2 nm wide, the cube held · molecules: 512 molecules of steam in a box 11.2 nm wide. Every atom is drawn: red oxygen and white hydrogen. They stand for the steam in the heat clock's cell at the middle of the view. That cell is 5.59 nm wide and at 489.9 K (217 °C). The cube's cell around it (column 1, row 1, layer 13 of 15 from the floor) is under 21 atm, 97% of its r…
+boil until out: 6.7 s, lam 0, stage fly, molecules not ready
+boil until card: 0.8 s, lam 0, stage refused, molecules not ready, card: No air in the cube nowWater or steam fills the cube to its top.
+boil air: badge "BOILING · WATER AND STEAM" · ice 0.0% · steam 1.1% of the mass · 1.00 atm · cube 183.6 s, off 0, refused 0, under0 0, guards 0, ledgers 0,0,0,0,0 · zoom refused, 3.8 km tall · card: No air in the cube nowWater or steam fills the cube to its top.
+boil no page errors
+triple step 3 after 3.3 s
+triple cube: badge "ICE, WATER AND STEAM · TRIPLE POINT" · ice 15% · steam 0.00% of the mass · the ice 917 kg/m³ · 0.0060 atm · cube 83.3 s, off 0, refused 0, under0 0, guards 0, ledgers 0,0,0,0,0 · zoom none, 3.8 km tall · Step 3 of 3. Every face is held at 273.1…
+triple until mol: 44.6 s, lam 23, stage mesh, molecules ready
+triple molecules: badge "MOLECULES OF ORDINARY ICE · 0.24 ps A SECOND" · ice 15% · steam 0.00% of the mass · the ice 917 kg/m³ · 0.0060 atm · cube 106.1 s, off 0, refused 0, under0 0, guards 0, ledgers 0,0,0,0,0 · zoom mesh, 2.35 nm wide, the cube held · molecules: 360 molecules of ordinary ice in a box 2.26 by 2.35 by 2.21 nm. Every atom is drawn: 360 red oxygens and 720 white hydrogens. They stand for the ice in the heat clock's finest cell at the middle of the view. That cell is 1.86 nm wide and at 273.1 K (0 °C), and 82% of it is ice. The cube's cell around it (column 4, row 4, layer 7… · Step 3 of 3. Every face is held at 273.1…
+triple no page errors
+ice6 cube: badge "ICE VI, SOLID" · ice 100% · steam 0.00% of the mass · the ice 1,367 kg/m³ · 12.0k atm · cube 244.3 s, off 0, refused 0, under0 0, guards 0, ledgers 0,0,0,0,0 · zoom none, 3.8 km tall
+ice6 until mol: 36.6 s, lam 23, stage mesh, molecules ready
+ice6 molecules: badge "MOLECULES OF ICE VI · 0.16 ps A SECOND" · ice 100% · steam 0.00% of the mass · the ice 1,367 kg/m³ · 12.0k atm · cube 282.6 s, off 0, refused 0, under0 0, guards 0, ledgers 0,0,0,0,0 · zoom mesh, 2.28 nm wide, the cube held · molecules: 360 molecules of ice VI in a box 1.86 by 1.86 by 2.28 nm. Every atom is drawn: 360 red oxygens and 720 white hydrogens. They stand for the ice in the heat clock's finest cell at the middle of the view. That cell is 1.86 nm wide and at 305.0 K (32 °C). The cube's cell around it (column 8, row 8, layer 3 of 15 from the floor) is u…
+ice6 no page errors
+ice7 step 2 after 5.8 s
+ice7 cube: badge "ICE VII, SOLID" · ice 100% · steam 0.00% of the mass · the ice 1,595 kg/m³ · 50.0k atm · cube 118.6 s, off 0, refused 0, under0 0, guards 0, ledgers 0,0,0,0,0 · zoom none, 3.8 km tall · Step 2 of 2. Every face is held at 440 K…
+ice7 until mol: 35.9 s, lam 23, stage mesh, molecules ready
+ice7 molecules: badge "MOLECULES OF ICE VII · 0.14 ps A SECOND" · ice 100% · steam 0.00% of the mass · the ice 1,595 kg/m³ · 50.0k atm · cube 152.2 s, off 0, refused 0, under0 0, guards 0, ledgers 0,0,0,0,0 · zoom mesh, 2.01 nm wide, the cube held · molecules: 432 molecules of ice VII in a box 2.01 nm wide. Every atom is drawn: 432 red oxygens and 864 white hydrogens. They stand for the ice in the heat clock's finest cell at the middle of the view. That cell is 1.86 nm wide and at 440.0 K (167 °C). The cube's cell around it (column 8, row 8, layer 4 of 15 from the floor) is under 50.0… · Step 2 of 2. Every face is held at 440 K…
+ice7 no page errors
+sc step 2 after 3.3 s
+sc cube: badge "SUPERCRITICAL FLUID" · ice 0.0% · steam 0.00% of the mass · 260 atm · cube 180 s, off 0, refused 0, under0 0, guards 0, ledgers 0,0,0,0,0 · zoom none, 3.8 km tall · Step 2 of 2. Every face is held at 665 K…
+sc until card: 6.0 s, lam 3, stage refused, molecules not ready, card: The zoom stops at 58 m hereCloser in, the kernel's heat clock and then a model of molecules draw the picture. The page goes on only where a run has checked that model. No molecules are shown for this 
+sc dive: badge "SUPERCRITICAL FLUID" · ice 0.0% · steam 0.00% of the mass · 260 atm · cube 202.6 s, off 0, refused 0, under0 0, guards 0, ledgers 0,0,0,0,0 · zoom refused, 58.5 m wide, the cube held · card: The zoom stops at 58 m hereCloser in, the kernel's heat clock and then a model of molecules draw the picture. The page goes on only where a run has checked that model. No molecules are shown for this water. The molecule model was checked for liquid water from 250 K to 620 K, from just under the weight real water has beside its steam (580 kg/m³ at this temperature) up to 1,300 kg/m³. This cell's water is at 666.0 K an… · Step 2 of 2. Every face is held at 665 K…
+sc no page errors
+the page raised no error in any of the eight runs

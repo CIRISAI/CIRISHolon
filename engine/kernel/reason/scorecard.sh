@@ -285,7 +285,7 @@ if selected cost; then
     per="$(awk '{ k[$2] = k[$2] + ($1 == "a" ? 1 : 2); t[$1 " " $2] = $4 } END { for (s = 1; s <= 5; s++) if (k[s] == 3) printf " s%d (a) %s (b) %s;", s, t["a " s], t["b " s] }' <<<"$tab")"
     per="${per%;}"
     load="${LOADNOTE:+; seconds taken under: $LOADNOTE}"
-    txt="per weight and per second: (a) ${na:-?} numbers, (b) ${nb:-?}$fc; seconds a step, mean over the $cnt seeds both arms ended: (a) $sa, (b) $sb; on each seed:${per:- none}$load; bits: ${BEAT_ANS:-none}"
+    txt="per weight and per second: (a) ${na:-?} numbers, (b) ${nb:-?}$fc; seconds a step, mean over the $cnt seeds both arms ended: (a) $sa, (b) $sb; on each seed:${per:- none}$load; bits: ${BEAT_ANS%%; n of 5 seeds*}"
     if [ "$cnt" -lt 5 ]; then emit "NOT RUN" cost "$txt; n of 5 seeds: $cnt of 5 seeds" "$CMD"
     elif [[ "$BEAT_ANS" == *") at 1500 is under ("* ]] && le "$sa" "$(awk -v b="$sb" 'BEGIN { printf "%.6f", b * 1.05 }')"; then emit GREEN cost "$txt; (a)'s seconds at most (b)'s times 1.05" "$CMD"
     else emit RED cost "$txt; the claim is (a) under (b) on bits with (a)'s seconds at most (b)'s times 1.05" "$CMD"; fi

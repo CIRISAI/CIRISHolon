@@ -22,6 +22,7 @@ rust() { (cd "$R" && CARGO_TARGET_DIR="$TD/t" cargo test --offline --release -p 
 wasm() { (cd "$R" && CARGO_TARGET_DIR="$TD/w" cargo build --offline --release -p holon-count-wasm --lib --target wasm32-unknown-unknown) && cp "$TD/w/wasm32-unknown-unknown/release/holon_count_wasm.wasm" "$R/m.wasm"; }
 native() { (cd "$R" && CARGO_TARGET_DIR="$TD/t" cargo build --offline --release -p holon-count-wasm --example native_table) && cp "$TD/t/release/examples/native_table" "$R/native_table"; }
 check() { node "$R/$HOST" check "$R/m.wasm" "$TAB" "$KNW" "$WIN" "$SC" $MEAN; }
+both_check() { wasm && native || { echo "BUILD BROKEN"; return 1; }; "$R/native_table" bits "$TAB" "$WIN" "$R/n.knw" && KNW="$R/n.knw" check; }
 built_check() { wasm || { echo "BUILD BROKEN"; return 1; }; check; }
 timed() { node "$R/$HOST" time "$R/m.wasm" plain "$TAB" "$SC" "$R/native_table" "$R/time.json" 2000 3000 7; }
 native_timed() { native || { echo "BUILD BROKEN"; return 1; }; timed; }
@@ -45,9 +46,9 @@ verdicts() {
 }
 # one slot for one item, whatever it builds and runs
 export R TD TAB KNW WIN SC MEAN LIB NT HOST
-export -f rust wasm native check built_check timed native_timed cold verdict verdicts
+export -f rust wasm native check both_check built_check timed native_timed cold verdict verdicts
 item() { SLOTS=2 "$SLOT" bash -c '"$@"' item "$@"; }
-unmutated() { for t in rust wasm native check timed cold verdicts; do "$t" > "$R/out.txt" 2>&1 && echo "unmutated $t: green" || { echo "unmutated $t: RED"; tail -20 "$R/out.txt"; return 1; }; done; }
+unmutated() { for t in rust wasm native check both_check timed cold verdicts; do "$t" > "$R/out.txt" 2>&1 && echo "unmutated $t: green" || { echo "unmutated $t: RED"; tail -20 "$R/out.txt"; return 1; }; done; }
 export -f unmutated
 
 fresh
@@ -74,7 +75,7 @@ plant length-two-skipped "$NT" "$SKIP_FROM" "$SKIP_TO" rust window_bits_are_the_
 plant length-two-skipped-wasm "$NT" "$SKIP_FROM" "$SKIP_TO" built_check
 plant dist-unnormalised "$NT" 'let d = n as f64 + u;' 'let d = n as f64;' rust dist_sums_to_one_and_holds_prob
 plant dist-unnormalised-wasm "$NT" 'let d = n as f64 + u;' 'let d = n as f64;' built_check
-plant each-builds-own-log2 "$LIB" '-libm::log2(p)' '-p.log2()' built_check
+plant each-builds-own-log2 "$LIB" '-libm::log2(p)' '-p.log2()' both_check
 plant size-unchecked "$LIB" 'if size != b.len() || !same {' 'if !same {' rust a_bad_file_is_refused
 plant size-unchecked-wasm "$LIB" 'if size != b.len() || !same {' 'if !same {' built_check
 plant directory-unchecked "$LIB" 'if size != b.len() || !same {' 'if size != b.len() {' rust a_bad_file_is_refused

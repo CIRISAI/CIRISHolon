@@ -1,0 +1,30 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.choice.cost_scale",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "method",
+ "found": "2026-12-24",
+ "says": "A result is bits a character on held-out text set against multiply-adds a byte, numbers held and bytes a second in WebAssembly on one core; the bits are never reported alone. From the shapes: arms (a), (b) and (e) pay 3,588,096 multiply-adds a byte at a window's 128th position, arm (f) 1,228,800, and the kernel's process at k = 30 pays 8,580, 12,180 and 21,180 at one, five and fifteen sub-steps a byte, 169 to 418 times fewer than arm (a); the arms hold 3,201,024 and 1,100,035 numbers and the process 20,296.",
+ "about": {
+  "what": "method",
+  "name": "a result is bits set against what a phone pays"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at cd635f2b: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "cd635f2b9f14eb312dc6b809bee42442799e746d",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "part 6.3, the scale"
+    }
+   },
+   "how": "the counts, from the shapes"
+  }
+ ]
+}

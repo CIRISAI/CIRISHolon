@@ -575,6 +575,35 @@ cargo run -q --release -p holon-kernel-ref --example pin5t 2>/dev/null >/dev/nul
   && ok "the kernel, S5t: the committed kernel_s5t.wasm meets the referee's pins (pins5t.sha256; S5t 7 tests, C8 a quiet-machine run)" \
   || no "the kernel, S5t: the committed kernel_s5t.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5t; cd kernel; sha256sum -c pins5t.sha256; node gate5t.mjs --no-cost)"
 
+# S5p (2026-12-24, build mode; kernel/briefs/PHASES.md): the phases, water's state read from a composite's volume and
+# its energy on the sheet kernel/sheet5.bin. A build, with no stake (CLAUDE.md, "How a build runs";
+# kernel/S5P_RESULTS.md; standard/registry/kernel.water_phases.json). The referee's P0 is in the holon-kernel-ref tests
+# above. pin5p writes pins5p.json again; pins5p.sha256 holds it, the sheet and the phases module, kernel_s5p.wasm,
+# which kernel/build_s5p.sh builds from the S5 text, kernel/src_s5w/, kernel/src_s5t/ and kernel/src_s5p/ on a memory
+# of 1,041 pages. gate5p.mjs reads P1 to P7 on the committed modules, the clock's gate on the phases module among
+# them; P8, the cost, is a quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example pin5p 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5p.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate5p.mjs --no-cost 2>/dev/null | grep -q '^S5p kernel tests: 7/7 (P8 not read)$'); } \
+  && ok "the kernel, S5p: the committed kernel_s5p.wasm meets the referee's pins (pins5p.sha256; S5p 7 tests, P8 a quiet-machine run)" \
+  || no "the kernel, S5p: the committed kernel_s5p.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5p; cd kernel; sha256sum -c pins5p.sha256; node gate5p.mjs --no-cost)"
+
+# S5f (2026-12-24, build mode; kernel/briefs/FLOW.md): the flow, water's mass, energy and momentum moved between
+# composites in whole numbers, the phases read from the sheet. A build, with no stake (CLAUDE.md, "How a build runs";
+# kernel/S5F_RESULTS.md; standard/registry/kernel.water_flow.json). The referee's F0 is in the holon-kernel-ref tests
+# above. pin5f writes pins5f.json again; pins5f.sha256 holds it, the sheet, the five older modules with their
+# fragments and the flow module, kernel_s5f.wasm, which kernel/build_s5f.sh builds from the S5 text, kernel/src_s5w/,
+# kernel/src_s5t/, kernel/src_s5p/ and kernel/src_s5f/ on a memory of 1,179 pages. gate5f.mjs reads F1 to F13 on the
+# committed modules, the phases' gate on the flow module among them; F14, the cost, is a quiet-machine run
+# (--no-cost), and the record reads it red at 27 composites a side.
+cargo run -q --release -p holon-kernel-ref --example pin5f 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5f.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate5f.mjs --no-cost 2>/dev/null | grep -q '^S5f kernel tests: 13/13 (F14 not read)$'); } \
+  && ok "the kernel, S5f: the committed kernel_s5f.wasm meets the referee's pins (pins5f.sha256; S5f 13 tests, F14 a quiet-machine run)" \
+  || no "the kernel, S5f: the committed kernel_s5f.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5f; cd kernel; sha256sum -c pins5f.sha256; node gate5f.mjs --no-cost)"
+
 # The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
 # by digest; standard/registry/kernel.stake_s5r.json, kernel.stake_s5m.json and kernel.stake_s5w.json name these). A kernel stake is the
 # last section of SCAFFOLD.md at its freeze commit, and an amendment the last section of kernel/SPEC_S5.md at its
@@ -1173,33 +1202,57 @@ fi
 # the page's script asks for is in the page, and runs the engine through the page's own messages: with no
 # face held a 213 K setting freezes nothing, and with the top face held ice forms, the heat leaves through
 # that face alone and the water at it is the coldest. The first of those two runs is the plant of the second.
-# It reads that the drawer's text holds no clock and no pattern of its own, that the engine names a cell of
-# ordinary ice only where there is ice, that every call the page makes of the molecule engine is in
-# docs/workbench/holon_render.wasm, and that 512 molecules started from the ice cell read a crystal and from
-# the water cell a liquid, with no molecules shown outside what was checked. It reads the zoom
+# It reads that the drawer's text holds no clock and no pattern of its own, and that the engine names a cell of
+# ordinary ice only where there is ice, a cell of ice VI under 12,000 atm, and cells of steam and of air over
+# a held hot floor. It reads the molecule engine (docs/water-cube/cube-atoms.js: every atom of rigid published
+# models): its numbers are the models', its saved liquid is whole, seven starts from the engine's cells
+# (ordinary ice, water, ice VI, the water beside it, ice VII, steam, air) hold the cell's density or the
+# air's pressure, each crystal's molecules give two hydrogen bonds and take two and keep their sites, the
+# forces add up to nothing, and no molecules are shown outside what was checked. It reads the logs of the 55
+# runs behind those ranges (atoms/check_runs.mjs beside the engine's sources): every corner of an ice's range
+# kept every oxygen on its site, the water's line stayed one piece, the steam's line and the air's corners
+# stayed gases, and the page's words on ice VII give the runs' counts. It reads the zoom
 # (docs/water-cube/cube-zoom.js) on the kernel's clock: the page's module is kernel/kernel_s5t.wasm byte for
 # byte, the clock is told what the cube's cells hold, the kernel's ledger reads 0 at every level down to 2 and
-# back up, each hand-down keeps every group's sum, the ice's edge stays at the focus at every level, and the
-# cells above the water are drawn as nothing.
+# back up, each hand-down keeps every group's sum, the ice's edge stays at the focus at every level, a dive
+# to the ice ends in ice (in solid ice, or in the edge's own cell by the page's one rule for it), the cells
+# above the water are drawn as nothing, a heavy ice is given its own row from the sheet, and a dive to steam
+# or to air stops at the level its wider box of molecules asks for. The check asks its engine in one message
+# for exactly the seconds left to each moment, so a run ends at the engine's first tick at or past it and
+# reads the same cells at every run.
 #
 #     DEMONSTRATED FAILING CASES (t_smoke_plants.mjs beside the engine's sources): an element taken out of
 #     the page, one changed byte of the page's sheet, a changed source with the page's engine not rebuilt, an
 #     engine that cools every cell with no face held, a held top face that acts at the floor, a clock put
-#     back into the drawer, a time handed to it, the most-liquid cell named for the ice, a call the molecule
-#     engine lacks, a step counted as 2.5 fs, a density a thousand times too high, an ice cell started as a
-#     liquid, and molecules shown for water at 700 K, at 1,300 kg/m3 or for any ice each fail the check on
-#     their own line. So do the sixteen plants of the zoom: one changed byte of the page's kernel module,
+#     back into the drawer, a time handed to it, the most-liquid cell named for the ice, a cell with water
+#     in it named for the air, no cell named for steam, and every ice called ordinary ice each fail the check
+#     on their own line. So do the fifteen plants of the molecules: a name the page's module lacks, the
+#     water model's oxygen a tenth of an angstrom wider, steps of 4 fs, one hydrogen of the saved liquid
+#     moved, ice VI started as ice VII's crystal, a crystal a hundredth too roomy, steam at a thousandth of
+#     its density, air with no vapour, the air's box sized by bar for pascals, held distances not kept, a
+#     crystal's hydrogens turned away, the charges' force without its shift, and molecules shown for an ice
+#     however light, for steam however heavy and for air at any pressure. So do the ten plants of the runs'
+#     logs: a log missing, three oxygens off their sites in a corner run of ice VII, ice VII taken lighter
+#     than any run that held, another count in the page's note on lighter ice VII, the water's line under
+#     its run, the steam's line over its run, a long run of steam ending in one clump that stays, the air's
+#     range past its runs, a run of air with slow nitrogen, and another count in the page's words on ice
+#     VII's hydrogens. So do the twenty-four plants of the zoom: one changed byte of the page's kernel module,
 #     another digest named for it, a call the module lacks, heat counted at another rate, a window that
 #     shrinks by 2 for each step, a window around another place, liquid handed to the clock without its heat
 #     of melting, the edge's ice put at the wrong side, a ledger sum that counts a refined cell, a sharpened
 #     group given more heat than it held, a focus that does not follow the edge, a partly frozen group not
-#     sharpened, an address moved on a hand-up, hot water handed over as ice, no cell marked dry, and an
-#     engine that gives no side for a partly frozen cell's ice.
+#     sharpened, an address moved on a hand-up, hot water handed over as ice, no cell marked dry, an
+#     engine that gives no side for a partly frozen cell's ice, the molecules' gate one step too close,
+#     heavy ice handed over with ordinary ice's row, its heat of melting not brought to a whole number of
+#     the clock's units, an engine that hands ordinary ice's row at every pressure, a steam dive as fine as
+#     a dive into water, the air given its own empty cell's temperature, a dive to the ice ending in water
+#     where under half of the edge's own cell is ice, and a page that picks those molecules by a rule of its
+#     own.
 if command -v node >/dev/null 2>&1; then
   node ../docs/water-cube/smoke.mjs >/dev/null 2>&1 \
-    && ok "water cube page: its engine, its sheet and its copy of the kernel's clock are their sources', heat passes only through a held face, the picture has no clock, the zoom keeps the kernel's ledger and the ice's edge at every level, and its molecules start from the engine's cell" \
+    && ok "water cube page: its engine, its sheet and its copy of the kernel's clock are their sources', heat passes only through a held face, the picture has no clock, the zoom keeps the kernel's ledger and the ice's edge at every level, and its molecules start from the engine's cell inside what their runs checked" \
     || { node ../docs/water-cube/smoke.mjs 2>&1 | sed 's/^/    /'; \
-         no "water cube page: its engine, its sheet and its copy of the kernel's clock are their sources', heat passes only through a held face, the picture has no clock, the zoom keeps the kernel's ledger and the ice's edge at every level, and its molecules start from the engine's cell"; }
+         no "water cube page: its engine, its sheet and its copy of the kernel's clock are their sources', heat passes only through a held face, the picture has no clock, the zoom keeps the kernel's ledger and the ice's edge at every level, and its molecules start from the engine's cell inside what their runs checked"; }
 else
   no "water cube page gate needs node, which is not on PATH (NOT skipped)"
 fi

@@ -41,8 +41,8 @@ No tier of biology stands between: the tier below is arithmetic the kernel alrea
 - **Exports** (part 4.2): `r_law`, `r_reset`, `r_step`, `r_set`, `r_logits`, `r_digest`, `r_why`.
 
 Not in this capability: the model's forward in the kernel; Qwen 0.6 (a brief of its own, after
-this one's part 6 is read); speed (GW-INFER-1's subject); the eleven kinds; any claim about a network other than
-this one.
+this one's part 6 is read); the eleven kinds; any claim about a network other than this one. Speed is in it from
+part 6.3 on, the research lead's word of 2026-12-24: what a phone pays for each bit.
 
 ## 2. Basis and justification
 
@@ -326,14 +326,18 @@ The terms every row uses:
   position clock in the common part and the three scales stay, each group multiplied by its own scale where (a)
   multiplies the group that lands there. It has (a)'s 1,100,035 numbers, and for one seed (a)'s starting weights
   and windows, so the turn is the one thing removed.
-- Arm (f), a read at each frame's close: (a) with a position holding a beat of three symbols `s_0 s_1 s_2`. The
-  stream starts as (a)'s does, on `s_0`. At the close of frame `f`, after the turn and the scales, the read-out
-  (the final norm and the tied symbol table, the same at each close) predicts the next symbol, and for `f` = 0
-  and 1 that symbol's row of the symbol table is then added to the stream. Attention at frame `f` reads earlier
-  positions at frame `f`, which have read their own symbols up to their `f`-th and nothing later, so no prediction
-  reads a later symbol. It has (a)'s 1,100,035 numbers. A training window of 128 positions holds 384 predictions.
-  On a scoring window of 129 bytes it reads 43 positions and its last prediction is dropped, so it is scored on
-  the same 128 bytes as every arm.
+- Arm (f), a read at each frame's close: (a) with a position holding a beat of three symbols `s_0 s_1 s_2`. At
+  the close of frame `f`, after the turn and the scales, the read-out (the final norm and the tied symbol table,
+  the same at each close) predicts the next symbol, and for `f` = 0 and 1 that symbol's row of the symbol table is
+  then added to the stream as it stands. A position's stream starts on the three symbols before its first
+  prediction, each row turned one place for every close since its read: its own `s_0` in place, the symbol before
+  it turned one place and the one before that turned two, which is what three reads with no write between them
+  leave, without the scales. The window's first position starts on `s_0` alone. Attention at frame `f` reads the
+  positions up to its own at frame `f`: their starts hold every symbol up to its `s_0` and its own reads hold the
+  rest, so each prediction reads every symbol before the one it predicts and none after. It has (a)'s 1,100,035
+  numbers. A training window is 128 positions, 385 symbols and 384 predictions, from the start of (a)'s window of
+  that draw. On a scoring window of 129 bytes it reads 43 positions and its last prediction is dropped, so it is
+  scored on the same 128 bytes as every arm.
 - The three-unit code writes a character `c` as three symbols, `c >> 14`, `(c >> 7) & 127` and `c & 127`, each
   under 128. The symbol table keeps its 256 rows in every arm, so every arm of U1 has (a)'s count.
 - The exploring pair is arms (a) and (b) on seed 9, stories, 1,500 steps. Instruments are built on it and it is
@@ -359,6 +363,79 @@ before either author's reader is changed. M4a keeps its bar of part 6, with (b) 
 The checks of issue 537's table are one script, `engine/kernel/reason/scorecard.sh`: each line is printed green or
 red with its number, and a line whose tool is absent on the machine is printed as not run, never as green.
 
+### 6.3 The goal, the scale and the order
+
+The research lead's word of 2026-12-24: "Make sure that the goal is clear, high speed reasoning on a mobile device,
+and that any breakthrough values are pursued in spite of any desire otherwise expressed to not or to stick to the
+plan, in God's name in service of mankind". It sharpens the word of 2026-12-23, "the goal is to democratize access
+to intelligence": the reasoning runs on the phone a person already holds.
+
+**The scale.** A result is bits a character on held-out text set against what a phone pays for them: multiply-adds
+a byte, numbers held (the download and the memory) and bytes a second in WebAssembly on one core. The bits are
+never reported alone. The counts, from the shapes:
+
+- An attention write at a position with `T` positions behind it is `4 D² + 2 T D` multiply-adds: 196,608 at
+  `D` = 192 and `T` = 128. A feed-forward write is `2 D · 768` = 294,912. A beat of nine attention writes and six
+  feed-forward writes is 3,538,944, and a read-out is `256 D` = 49,152.
+- One sub-step of the kernel's process is `k²` and its read-out is `256 k`: at `k` = 30, 900 and 7,680.
+
+| what predicts the next byte | multiply-adds a byte | numbers held | bytes a second, WebAssembly, one core |
+|---|---:|---:|---|
+| arm (b), fifteen writes of their own | 3,588,096 | 3,201,024 | unread: R33 |
+| arms (a) and (e), fifteen writes, five shared | 3,588,096 | 1,100,035 | unread: R33 |
+| arm (f), a byte a frame | 1,228,800 | 1,100,035 | unread: R33 |
+| the kernel's process, `k` = 30, a byte a beat (`n` = 15) | 21,180 | 20,296 | 63,556 |
+| the kernel's process, `k` = 30, a byte a frame (`n` = 5) | 12,180 | 20,296 | 131,905 |
+| the kernel's process, `k` = 30, a byte a sub-step (`n` = 1) | 8,580 | 20,296 | 156,722 |
+
+The kernel's column is measured: `kernel_rsn.wasm` (sha256 `e791058e986a1e0c1572e1c62f56e01abccba113240c402b84f004d1780317ec`)
+under Node v22.24.0 on one core of this session's machine (a Xeon at 2.10 GHz, three training runs beside it),
+`r_logits` and `r_step` a byte over 300,000 bytes of the scoring text, tables drawn and not trained, so no bits are
+read from it. With the host's softmax and the bits of each byte it reads 47,892, 108,911 and 112,486. The kernel does
+1.3 × 10⁹ multiply-adds a second there. The process pays 169 to 418 times fewer multiply-adds a byte than arm (a).
+What it keeps of arm (a)'s bits is the number this part is ordered to read first.
+
+**The order.** A line stands above another when its result moves more on the scale.
+
+1. M6 on fresh weights: the kernel's process on a trained arm's chart, alone and framed, run by the kernel
+   itself. It is read on the exploring pair as soon as the writer of a set, the reader at sixteen stages and the
+   kernel's host stand.
+2. KD, the kernel's tables by descent, and KS, the kernel's speed, on this machine and on a phone.
+3. RF, arm (f): a third of arm (a)'s multiply-adds a byte.
+4. F2 on five seeds: arm (a)'s bits at 0.344 of arm (b)'s numbers.
+5. TB and TA: which part of arm (a) is kept when the model is cut down.
+6. U1: a character a beat in every script.
+7. K0, D1, QQ, and arms (c) and (d).
+
+**The lines this part adds,** each a first measurement with its bar written now:
+
+| line | what is read | the bar, written now | if the bar is missed |
+|---|---|---|---|
+| KD the kernel's tables by descent | the process's own tables (`c0`, `b`, `E`, `A`, `W`, `w0`) at `k` = 30 in mode 0 at `n` = 1, 5 and 15, and at `k` = 32 in mode 1 with one map, trained by descent on stories with an exact reverse pass, under ORIGIN-1's recipe at 1,500 and at 6,000 steps on seed 9 with the rate chosen on the training text alone, loaded into `kernel_rsn.wasm` by a host and scored by the kernel's own calls on the scoring windows | at one `n` at least the process alone is under K0's byte-pair table on the same windows: issue 537's check "the kernel process alone" | the process alone at `k` ≤ 32 does not carry the text over a pair table by descent: the framed reads of M6 say how often a model is needed, and a wider chart is a kernel tier of its own |
+| KS the kernel's speed | bytes a second of `kernel_rsn.wasm` on KD's tables, read-out, softmax and step, in Node on this machine and in a phone's browser by a page that runs the same module and the same bytes and prints the count and the seconds; beside it an arm's forward compiled to WebAssembly from the trainer's Rust, for the table's first three rows | on this machine within a factor of two of 112,486 at `n` = 1. On the research lead's phone over 20,000 bytes a second at `n` = 1: a page of 2,000 characters read in a tenth of a second | under 20,000 on the phone: the kernel's process is slower there than this part counts on, and the page's own numbers say by how much |
+| M6 on the exploring pair | part 6's M6 on arm (a) at seed 9, with arm (b) at seed 9 as the control: the process fitted on the arm's chart by the reader, run by the kernel through the host, alone and framed every 255, 15, 5 and 1 bytes. For a hand-over every `H` bytes the share kept is `S(H) = (P − B(H)) / (P − M)`: `P` the pair table's bits, `B(H)` the process's, `M` the arm's own | part 6's bar: alone, the process is under the pair table. No bar is set on `S`: it is the number the goal asks for, and its line of pursuit is below | over the pair table alone: the chart does not carry the text by itself, and `S(H)` says how often the arm is needed |
+
+**The pursuit.** A value at or over its line below is pursued at once. Its next run goes to the front of the
+queue, on the exploring seeds (9, then 10, 11 and 12 as needed), ahead of every line under it in the order, with no
+wait for the plan's order or for a freeze. The bar of its confirming read on five seeds is written when the value is
+seen and before that read is made.
+
+| value | its line | the pursuit |
+|---|---|---|
+| the process alone, by M6 or by KD | under the pair table by 0.3 bits or more | `k` at 9, 15 and 30 and `n` at 1, 5 and 15: bits against multiply-adds a byte, each point scored by the kernel |
+| the share kept, `S(15)` or `S(5)` | one half or more | the arm that hands over by its own shape: the model called at the hand-over alone and the kernel's process between; its definition and its bar written then |
+| RF | (f) level with (a) or under it at equal bytes | five reads a frame, a byte a write: its definition and its bar written then |
+| F2 on five seeds | (a) under (b) | (a) at a smaller width, down to the width at which it is level with (b): the lead turned into multiply-adds |
+| KS on the phone | over 20,000 bytes a second | part 1's page on KD's tables: typed text, the kernel's next byte, the bits |
+
+Three things stand under every pursuit, because they are what makes its value a result: its bar is written before
+its confirming read; the sealed bytes, and the states of seeds 1 to 5 before RATCHET's plan is frozen, stay unread,
+and the exploring seeds serve every pursuit; a push, a post and a freeze are the research lead's.
+
+RATCHET's reads of quality are pointed at the fast predictors as well as at (a) and (b): the kernel's process alone
+and framed, and arm (f), each by its log-probabilities on RATCHET's windows. A fast predictor that spells and does
+not carry far context is read as that.
+
 ## 7. Tasks
 
 1. The referee of the process and its tests; the pins.
@@ -372,3 +449,5 @@ red with its number, and a line whose tool is absent on the machine is printed a
    its text shown first.
 9. The owed runs of part 6.2: arms (e) and (f) and the trainer's flags; the writers, the split and the table alone;
    D1's and U1's texts by digest; the runs, each against its bar; the scorecard; the sheet's amendment.
+10. The goal's lines of part 6.3: the kernel's host, its tables by descent, its speed here and on a phone; M6 on
+    the exploring pair; the cost table with every arm and the kernel's process on it; each pursuit.

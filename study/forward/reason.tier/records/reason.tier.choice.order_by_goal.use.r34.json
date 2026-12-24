@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.choice.order_by_goal.use.r34",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.choice.order_by_goal"
+ },
+ "task": "R34",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "the order the goal sets: what R34 stands on or is asked, by the brief and the plan."
+}

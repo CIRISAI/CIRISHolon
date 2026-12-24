@@ -1722,14 +1722,37 @@ Above S5w stands S5t, the coarse clock, built from its brief with no stake and i
 of the cube above the window holds one 64-bit integer of energy and steps on its own level's tick, ordinary ice is
 read from the energy, and the ledger closes to the unit at every call. A view 330 µm across at level 11 with the
 cube around it steps in 10.5 µs a tick against the tick's own 97.4 µs of the water's time.
+Beside the clock stands S5p, the reader of the phases, built from its brief with no stake and its eight tests green
+on two runs, 41 of 41 planted faults caught (`engine/kernel/S5P_RESULTS.md`; `engine/kernel/briefs/PHASES.md`): a
+composite's temperature, pressure, phases and their shares are one read from its volume and its energy, on a sheet
+of real water's published values over steam, the liquid and six ices (`engine/kernel/sheet5.bin`). The kernel equals
+the referee by bits after 1,102,876 calls, and a read takes 32.7 ns against a bar of 48 ns on records drawn from a
+pool of 1,024 elements. The flow hands its composites to the read.
+Over the reader stands S5f, the flow, built from its brief with no stake, thirteen of its fourteen tests green on
+two runs and 68 of 68 planted faults caught (`engine/kernel/S5F_RESULTS.md`; `engine/kernel/briefs/FLOW.md`): a
+composite's mass and energy and each face's momentum are 64-bit integers, and every change is one integer moved
+from one place to another or booked to a named account. The referee closes the five ledgers of mass, of energy and
+of the three momenta to 0 after each of 12,352,826 calls of 37 scripts, the two that pass 2^53 among them, and the
+kernel's text, written by hand, gives the referee's record in full at each of the 354 records, the pumped column's
+12.2 million ticks among them (`engine/crates/holon-kernel-ref/src/water5/flow.rs`;
+`engine/kernel/src_s5f/9f_flow5.wat`). A wave's period stands 1.04% under the theory's at 9 composites a side and
+0.42% under at 15; a pool freezes from a cold top and melts from a hot floor; steam stands over a hot floor; ice,
+water and steam stand within 0.183 K of the triple point; the pool turns to ice VI, to ice VII and to one fluid
+under the medium's pressure; and a column of 9 cm whose vapour is let out to 300 Pa freezes through in 36 s, 16.26%
+of its water gone against a heat balance of 16.25%. The fourteenth test, the cost, is red and its bar stays: at 27
+composites a side still water and waves run in 0.67 to 0.76 of the water's time, and the other seven scripts run
+over it, 1.04 to 2.01 times over the whole script and up to 2.95 times in a window of 10 s; at 18 a side all nine
+run under it. The cube's side on the page is the research lead's. The rules were first run in JavaScript with the
+integers held in doubles (`conformance/water_observatory/cube_port/pages_wip/docs/water-cube-engine/f5/`), and the
+referee gives that run's digest at each of the 335 records of the 35 scripts that stay under 2^53.
 On the research lead's word of 2026-12-23 the water cube is in build mode from here: no stake is written, and a
 capability is built from its brief in `engine/kernel/briefs/` (`BUILD_MODE.md`; `CLAUDE.md`, "How a build runs"). On the same word the page
-`docs/water-cube/` runs a JavaScript prototype of the phases and the flow ahead of both builds, with heat passing through the cube's six
-faces alone, and claims no certified result (`BUILD_MODE.md` §10; the brief of the phases is `engine/kernel/briefs/PHASES.md`). Its picture draws what the prototype holds, and its zoom runs from the cube to the molecules with no cut: the prototype drawn closer, then the clock's module (`kernel_s5t.wasm`) begun from the prototype's cells by the page's own rule and placed one level finer at each step, then mW molecules started from the clock's finest cell. The register carries the tiers as
+`docs/water-cube/` runs a JavaScript prototype of the phases and the flow, made ahead of both builds, with heat passing through the cube's six
+faces alone, and claims no certified result (`BUILD_MODE.md` §10; the page reads S5p's sheet in JavaScript and runs neither S5p's module nor S5f's). Its picture draws what the prototype holds, and its zoom runs from the cube to the molecules with no cut: the prototype drawn closer, then the clock's module (`kernel_s5t.wasm`) begun from the prototype's cells by the page's own rule and placed one level finer at each step, then molecules with every atom in them (`docs/water-cube/cube-atoms.js`: ordinary ice, ices VI and VII, water, steam and air, each where a run of that engine kept the phase) started from the clock's finest cell. The register carries the tiers as
 statements `holonc` checks (`standard/registry/`): S5a as `kernel.water`, S5r as `kernel.water_rule` and S5m as
 `kernel.water_ground`, each naming its module and each certificate citing its record by digest and, where a CI
 gate reads it, the gate by its line; S5r's stake as `kernel.stake_s5r`, scored at (f); and S5m's as
-`kernel.stake_s5m`, scored at (h); and S5w as `kernel.water_walk` with its stake `kernel.stake_s5w`, scored at (h); and S5t as `kernel.water_clock`, a build that names no stake; and the page as `page.water_cube`, simulated, with no certificate. A kernel stake's frozen bytes are
+`kernel.stake_s5m`, scored at (h); and S5w as `kernel.water_walk` with its stake `kernel.stake_s5w`, scored at (h); and S5t as `kernel.water_clock`, S5p as `kernel.water_phases` and S5f as `kernel.water_flow`, builds that name no stake; and the page as `page.water_cube`, simulated, with no certificate. A kernel stake's frozen bytes are
 in `engine/kernel/stakes/`, each file its freeze commit's text. Five needs sit inside those campaigns
 and are named where they land: momentum on the composite's faces (149), a law between two coarse elements and a
 certificate across a re-root (150), the locality test and the allocator's price (151). Not part of the
@@ -1750,7 +1773,12 @@ long-wave viscosity is campaign 27's; the finest clock is the molecular step.
   `ScenePopulation.lean`; `OBJECT.md`, "The scene certificate"), with no generator run on a held-out scene
   (campaign 33); the floor's derived shape at equilibrium, `D_floor = 1/√(½·f·N_cell)`
   (`conformance/water_observatory/FLUID_ELEMENT_RESPONSE.md` §3); S5a's exact hand-over on kept members,
-  `|q1 + q2|` = `5.57e-14` kJ/mol against `1.47e-11` (`S5_RESULTS.md`, M6). Owed: a generator of members with a
+  `|q1 + q2|` = `5.57e-14` kJ/mol against `1.47e-11` (`S5_RESULTS.md`, M6); a composite's temperature, pressure
+  and phases read from its volume and its energy with no member held, on a sheet of real water's published values,
+  the kernel equal to its referee by bits (`engine/kernel/S5P_RESULTS.md`, S5p); a composite's mass and energy and
+  the momentum on each of its faces carried as 64-bit integers with no member held, moved between composites with
+  the five ledgers closed to 0 and the kernel equal to its referee by bits (`engine/kernel/S5F_RESULTS.md`, S5f).
+  Owed: a generator of members with a
   bit-exact draw, and its reference sample frozen from kept-member runs before the generator is read.
 - **150. The element of elements.** The same hand-over one level up: nine parents of 3 x 3 x 4 cells on the slab
   tiled 3 x 3, 1,296 molecules. Deliverable: the stake of `engine/kernel/S5_LEVEL2_STAKE_DRAFT.md` frozen, built
@@ -1848,8 +1876,8 @@ long-wave viscosity is campaign 27's; the finest clock is the molecular step.
   own step of 2.5 fs at 0.78 to 0.97 ms, `3.1e11` to `3.9e11` times slower than the water they show, and nothing
   sets them from their composite: that hand-down is a later brief's. The page `docs/water-cube/` runs the
   clock's module in the middle of its zoom, begun from its prototype's cells by the page's own rule, and hands the
-  temperature and phase of the clock's finest cell to 512 mW molecules of `holon-render` in JavaScript; no kernel
-  module does that hand-down.
+  temperature and phase of the clock's finest cell to a box of 360 to 512 molecules with every atom in it
+  (`docs/water-cube/cube-atoms.js`), in JavaScript; no kernel module does that hand-down.
   On the research lead's word of 2026-12-23 the
   cube is ready for its page when it shows waves that crest, steam that forms, the triple point's dynamics and the
   dense ices. None of the four is in the kernel: each needs mass, momentum and pressure on the mesh
@@ -2002,7 +2030,7 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
 | frame orientation | `omega/frame-orient1-run` | the instrument, in the bank ref |
 | the nucleus | `nucleus/path` | HADRON3D-G's draft 3 on main; further drafts and reviews in the bank ref |
 | kernel tiers | `kernel/draw-abi`, `kernel/d1`, `scaffold/s5`, `scaffold/q0` | work in progress, in the bank refs |
-| the water cube, S5a, S5b, S5r and S5m | `worktree-water-cube-relational-kernel` | S5a certified at branch (g) and shipped, `S5_RESULTS.md`; S5b read, its gates green and its branch not ruled, `S5B_RESULTS.md`; S5r read at branch (f), its gates green and its shipping not ruled, `S5R_RESULTS.md`; S5m read at branch (h), its gates green and its shipping not ruled, `S5M_RESULTS.md`; S5w read at branch (h), its nine gates green on two runs, `S5W_RESULTS.md`; S5t, the coarse clock, built from its brief with no stake, its eight tests green on two runs, `S5T_RESULTS.md`; on their own modules `kernel_s5.wasm`, `kernel_s5m.wasm`, `kernel_s5w.wasm` and `kernel_s5t.wasm`, SPEC_S5 Amendments 1 to 29; build mode from 2026-12-23, briefs in `engine/kernel/briefs/`; the page `docs/water-cube/` on a JavaScript prototype of the phases and the flow, no certified result claimed; the milestone and campaigns 149 to 152 above (added 2026-12-22) |
+| the water cube, S5a, S5b, S5r and S5m | `worktree-water-cube-relational-kernel` | S5a certified at branch (g) and shipped, `S5_RESULTS.md`; S5b read, its gates green and its branch not ruled, `S5B_RESULTS.md`; S5r read at branch (f), its gates green and its shipping not ruled, `S5R_RESULTS.md`; S5m read at branch (h), its gates green and its shipping not ruled, `S5M_RESULTS.md`; S5w read at branch (h), its nine gates green on two runs, `S5W_RESULTS.md`; S5t, the coarse clock, built from its brief with no stake, its eight tests green on two runs, `S5T_RESULTS.md`; S5p, the reader of the phases, built from its brief with no stake, its eight tests green on two runs, `S5P_RESULTS.md`; S5f, the flow, built from its brief with no stake, thirteen of its fourteen tests green on two runs and the cost's bar missed at 27 composites a side, `S5F_RESULTS.md`; on their own modules `kernel_s5.wasm`, `kernel_s5m.wasm`, `kernel_s5w.wasm`, `kernel_s5t.wasm`, `kernel_s5p.wasm` and `kernel_s5f.wasm`, SPEC_S5 Amendments 1 to 29; build mode from 2026-12-23, briefs in `engine/kernel/briefs/`; the page `docs/water-cube/` on a JavaScript prototype of the phases and the flow, no certified result claimed; the milestone and campaigns 149 to 152 above (added 2026-12-22) |
 | unification | `unify/mesons-mps`, `explore/3c` | work in progress, in the bank refs (CELL1B, MASSES1B, WEAK-1 and WEAK-1B stakes and the weak module are on main) |
 
 ### Held

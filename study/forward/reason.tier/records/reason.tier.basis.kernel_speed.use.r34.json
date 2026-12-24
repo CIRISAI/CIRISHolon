@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.basis.kernel_speed.use.r34",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.basis.kernel_speed"
+ },
+ "task": "R34",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "the kernel's process in WebAssembly, bytes a second: what R34 stands on or is asked, by the brief and the plan."
+}

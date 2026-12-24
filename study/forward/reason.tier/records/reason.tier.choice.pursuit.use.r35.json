@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.choice.pursuit.use.r35",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.choice.pursuit"
+ },
+ "task": "R35",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "a value at or over its line is pursued at once: what R35 stands on or is asked, by the brief and the plan."
+}

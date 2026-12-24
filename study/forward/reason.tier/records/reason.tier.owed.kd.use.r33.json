@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.owed.kd.use.r33",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.owed.kd"
+ },
+ "task": "R33",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "KD: the kernel's tables by descent: what R33 stands on or is asked, by the brief and the plan."
+}

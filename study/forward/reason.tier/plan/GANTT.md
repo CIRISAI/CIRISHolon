@@ -2,7 +2,8 @@
 
 The plan of the build `engine/kernel/briefs/REASON.md`, in the form the evidence tool reads
 (`tools/evidence/graph.mjs --config study/forward/reason.tier/config.json --plan-tree study/forward/reason.tier/plan`).
-The goal, the research lead's word of 2026-12-23: "the goal is to democratize access to intelligence". The theory:
+The goal, the research lead's word of 2026-12-23: "the goal is to democratize access to intelligence", and of
+2026-12-24: "high speed reasoning on a mobile device" (the brief's part 6.3 sets the order by it). The theory:
 reasoning is a tier like the fluid element, language models use it directly, and its carrier is found as water's was.
 Tasks are `R` and a number. A study item is a task whose deliverable is a number nobody has read; it is built as the
 brief's part 6 says, with its bar written there before the run. This file is rewritten as the build learns.
@@ -16,7 +17,7 @@ brief's part 6 says, with its bar written there before the run. This file is rew
 | M3 · The carrier, read | 14 | R10–R14 | Lines M1, M1a, M2, M3, M4, M4a, M5 and M6 of the brief, each read once against its bar, on the published weights and the control. |
 | M4 · Fresh weights on the beat | 17 | R15–R17 | The training script standing here on three seeds; the four arms on five seeds, differences seed by seed. |
 | M5 · Shipped | 20 | R18–R20 | The page, the register's statement, the CI block, the credits and Study's records, in one batch. |
-| M6 · The owed runs of issues 537 and 45 | 32 | R21–R32 | Each run that CIRISHolon's issue 537 and RATCHET's issue 45 owe, made against the bar the brief's part 6.2 wrote first: F2 on five seeds on a second machine; the turn against the sharing (Theory B); the lead over steps (Theory A); quantity against quality; the table alone; one walk of the dictionary (D1); a read at each frame's close; the three-unit code in seven scripts (U1); the instruments RATCHET's eight rows read through, built and gated before its plan is frozen; and issue 537's checks as one script, each green or red with its number. |
+| M6 · The owed runs of issues 537 and 45 | 35 | R21–R35 | Each run that CIRISHolon's issue 537 and RATCHET's issue 45 owe, made against the bar the brief's part 6.2 wrote first: F2 on five seeds on a second machine; the turn against the sharing (Theory B); the lead over steps (Theory A); quantity against quality; the table alone; one walk of the dictionary (D1); a read at each frame's close; the three-unit code in seven scripts (U1); the instruments RATCHET's eight rows read through, built and gated before its plan is frozen; and issue 537's checks as one script, each green or red with its number. And the goal's lines of the brief's part 6.3: the kernel's process on a trained arm's chart run by the kernel itself, its tables by descent, its bytes a second here and on a phone, and every result set against multiply-adds a byte and numbers held. |
 
 ## R · The reasoning tier
 
@@ -54,3 +55,6 @@ brief's part 6 says, with its bar written there before the run. This file is rew
 | R30 | R22 | Amend the reader's sheet for sixteen stages and 128 positions and for the summary line the two authors print differently, the sheet first; then each author's reader from the sheet alone, equal by bits on the synthetic sets at both shapes. **Not started.** |
 | R31 | R27, R30 | Read Theory C (M4a on (a)'s weights against (b)'s), M1a and M2 on the fresh weights, and M6 on (a)'s chart, after RATCHET's plan for its eight rows is frozen by the research lead. **Blocked.** |
 | R32 | R27, R28, R29 | Write the results of the brief's part 6.2 with every number, its bar and what is not claimed; Study's records; and the drafts of the comments on issue 537 and on RATCHET's issue 45, for the research lead. **Not started.** |
+| R33 | R4 | Give the kernel's process a host, tables of its own and a speed: a host that writes a tables file into `kernel_rsn.wasm`, scores a pinned text by the kernel's own calls and times it; the process's tables trained by descent on stories with an exact reverse pass and its gradient check (KD); the kernel's bytes a second here, an arm's forward compiled to WebAssembly beside it, and a page that runs the same module on a phone (KS). **Not started.** |
+| R34 | R22, R30, R33 | Read M6 on the exploring pair: the process fitted on arm (a)'s chart at seed 9 by the reader, run by the kernel through the host, alone and framed every 255, 15, 5 and 1 bytes, with arm (b) as the control and the share of the arm's gain over the pair table kept at each hand-over. **Not started.** |
+| R35 | R27, R29, R33, R34 | Write the cost table of the brief's part 6.3 with every arm and the kernel's process on it, bits a character against multiply-adds a byte, numbers held and bytes a second, and pursue each value at or over its line as that part says. **Not started.** |

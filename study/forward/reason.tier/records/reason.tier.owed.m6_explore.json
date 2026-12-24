@@ -1,0 +1,32 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.owed.m6_explore",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "On arm (a) at seed 9, with arm (b) as the control, is the kernel's process fitted on the arm's chart under the pair table alone, and what share of the arm's gain over the pair table does it keep with the arm's chart handed over every 255, 15, 5 and 1 bytes?",
+ "about": {
+  "what": "model",
+  "name": "M6 on the exploring pair, and the share kept at a hand-over"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at cd635f2b: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "cd635f2b9f14eb312dc6b809bee42442799e746d",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "part 6.3, M6 on the exploring pair; part 6, M6"
+    }
+   },
+   "how": "part 6's bar, and the share as part 6.3 defines it"
+  }
+ ],
+ "wrong_if": "over the pair table alone: the chart does not carry the text by itself"
+}

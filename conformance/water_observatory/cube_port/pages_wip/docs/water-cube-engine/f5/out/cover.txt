@@ -1,0 +1,116 @@
+rest5: ticks 200 off 0 isoFail 0 guards 0 bad 0 books 0 0 0 0 0
+freeze5: ticks 3000 off 0 isoFail 0 guards 0 bad 0 books 0 0 0 0 0
+boil5: ticks 2500 off 0 isoFail 0 guards 0 bad 0 books 0 0 0 0 0
+triple5: ticks 1500 off 0 isoFail 0 guards 0 bad 0 books 0 0 0 0 0
+ice6_5: ticks 1500 off 0 isoFail 0 guards 0 bad 0 books 0 0 0 0 0
+ice7_5: ticks 2000 off 0 isoFail 0 guards 0 bad 0 books 0 0 0 0 0
+sc5: ticks 1500 off 0 isoFail 0 guards 773 bad 0 books 0 0 0 0 0
+sc5b: ticks 3000 off 0 isoFail 0 guards 1206 bad 0 books 0 0 0 0 0
+slosh5: ticks 1200 off 0 isoFail 0 guards 0 bad 0 books 0 0 0 0 0
+pull5: ticks 800 off 0 isoFail 0 guards 0 bad 0 books 0 0 0 0 0
+vent5: ticks 800 off 0 isoFail 0 guards 0 bad 0 books 0 0 0 0 0
+vacuum5: ticks 3000 off 0 isoFail 0 guards 0 bad 0 books 0 0 0 0 0
+seal5: ticks 1500 off 0 isoFail 0 guards 0 bad 0 books 0 0 0 0 0
+hot5: ticks 2500 off 0 isoFail 0 guards 0 bad 0 books 0 0 0 0 0
+cold5: ticks 6000 off 0 isoFail 0 guards 19050 bad 0 books 0 0 0 0 0
+walls5: ticks 1500 off 0 isoFail 0 guards 0 bad 0 books 0 0 0 0 0
+odd: ticks 1200 off 0 isoFail 0 guards 0 bad 0 books 0 0 0 0 0
+bench: ticks 3000 off 0 isoFail 0 guards 0 bad 0 books 0 0 0 0 0
+resettle5: ticks 400 off 0 isoFail 0 guards 0 bad 0 books 0 0 0 0 0
+repool5: ticks 503 off 0 isoFail 0 guards 0 bad 0 books 0 0 0 0 0
+big5: ticks 1701 off 0 isoFail 0 guards 0 bad 0 books 0 0 0 0 0
+off5: ticks 300 off 8450 isoFail 8600 guards 0 bad 0 books 0 0 0 0 16550
+clip5: ticks 301 off 20565 isoFail 20367 guards 376 bad 26 books -8 350 46 3 -48
+      182  a full composite turns empty   [big5 off5 clip5]
+     1946  thin face x with momentum   [triple5 ice6_5 ice7_5 sc5 sc5b resettle5 +1]
+     2000  thin face y with momentum   [triple5 ice6_5 ice7_5 sc5 sc5b resettle5 +1]
+     2998  thin face z with momentum   [triple5 ice6_5 ice7_5 sc5 sc5b bench +3]
+     1688  x courant clipped   [clip5]
+      925  y courant clipped   [clip5]
+     2071  z: a shared composite falls whole   [ice6_5 ice7_5 sc5 sc5b pull5 resettle5 +2]
+   285068  z: a layer falls from a shared composite   [rest5 freeze5 boil5 triple5 ice6_5 ice7_5 +17]
+   951088  z: down out of a full composite   [rest5 freeze5 boil5 triple5 ice6_5 ice7_5 +17]
+     1272  z courant clipped   [big5 off5 clip5]
+  1319826  z: up out of a full composite   [rest5 freeze5 boil5 triple5 ice6_5 ice7_5 +17]
+    33792  z: flying water rises   [ice6_5 sc5 sc5b pull5 bench resettle5 +1]
+     2289  the limiter acts   [ice6_5 ice7_5 sc5 sc5b resettle5 off5 +1]
+     2392  x flux limited   [ice6_5 ice7_5 sc5 sc5b resettle5 off5 +1]
+     2301  y flux limited   [ice6_5 ice7_5 sc5 sc5b resettle5 off5 +1]
+     2387  z flux limited   [ice6_5 ice7_5 sc5 sc5b resettle5 off5 +1]
+       23  wet share x under 0   [clip5]
+   386830  wet share x over 1   [triple5 ice6_5 ice7_5 sc5 sc5b slosh5 +5]
+   620916  wet share x between   [triple5 ice6_5 ice7_5 sc5 sc5b slosh5 +5]
+   622984  wet share y between   [triple5 ice6_5 ice7_5 sc5 sc5b slosh5 +5]
+       97  wet share z under 0   [clip5]
+  1286131  wet share z over 1   [rest5 freeze5 boil5 triple5 ice6_5 ice7_5 +17]
+  1142359  wet share z between   [freeze5 boil5 triple5 ice6_5 ice7_5 sc5 +16]
+  2020753  z momentum carried sideways   [triple5 ice6_5 ice7_5 sc5 sc5b slosh5 +5]
+   428038  water leaves a full composite for a shared one   [rest5 freeze5 boil5 triple5 ice6_5 ice7_5 +17]
+   281078  water enters a full composite from a shared one   [rest5 freeze5 boil5 triple5 ice6_5 ice7_5 +17]
+     3375  a thin composite is emptied   [triple5 ice6_5 ice7_5 sc5 sc5b bench +3]
+  2863436  full stays full: pressure at or over the medium   [rest5 freeze5 boil5 triple5 ice6_5 ice7_5 +17]
+    64939  full stays full: closed in under the medium pressure   [ice6_5 ice7_5 sc5 sc5b pull5 cold5 +6]
+    16509  full turns shared   [ice6_5 ice7_5 sc5 sc5b pull5 bench +3]
+        4  full turns shared, its own read off the sheet   [clip5]
+     1736  full under the medium pressure stays full: the water does not fit   [sc5 sc5b resettle5 off5 clip5]
+      171  full under the medium pressure, no isobar state   [off5 clip5]
+    12433  isobar read fails (was full)   [off5 clip5]
+    16534  isobar read fails (was shared)   [off5 clip5]
+      826  empty turns shared   [boil5 triple5 ice6_5 sc5 sc5b pull5 +8]
+   863342  shared stays shared   [rest5 freeze5 boil5 triple5 ice6_5 ice7_5 +17]
+       56  empty turns full   [clip5]
+    17171  shared turns full   [boil5 triple5 ice6_5 sc5 sc5b pull5 +8]
+       28  turns full with no isobar state   [clip5]
+    29015  off the sheet   [off5 clip5]
+  1630322  the squeeze term acts   [rest5 freeze5 boil5 triple5 ice6_5 ice7_5 +17]
+   808536  shared and settled   [rest5 freeze5 boil5 triple5 ice6_5 ice7_5 +17]
+    72141  shared and not settled   [triple5 ice6_5 ice7_5 sc5 sc5b pull5 +4]
+    16691  a full composite turns not full: its upper half joins its lower face   [ice6_5 ice7_5 sc5 sc5b pull5 bench +4]
+       81  the same at the floor   [pull5 off5 clip5]
+    16105  the same at the lid   [sc5 sc5b big5 clip5]
+    17227  a composite turns full: its upper half leaves its lower face   [boil5 triple5 ice6_5 sc5 sc5b pull5 +8]
+       31  turns full at the floor   [pull5 clip5]
+    16327  turns full at the lid   [boil5 triple5 sc5 sc5b vent5 vacuum5 +5]
+      573  a composite turns empty   [ice6_5 ice7_5 sc5 sc5b pull5 resettle5 +3]
+    66428  the medium moves on a shared composite   [triple5 ice6_5 ice7_5 sc5 sc5b vent5 +3]
+   148382  the medium moves on a full composite   [triple5 ice6_5 ice7_5 sc5 sc5b vent5 +3]
+      275  the pull changes   [pull5]
+   783911  a level face held   [rest5 freeze5 boil5 triple5 ice6_5 ice7_5 +16]
+      417  a level face too thin to kick   [triple5 ice6_5 sc5 sc5b resettle5 clip5]
+        5  a held or thin level face with the medium term   [resettle5]
+   157082  a push along a level axis   [slosh5 odd resettle5 repool5 clip5]
+    57485  a level kick with the medium term   [triple5 ice6_5 ice7_5 sc5 sc5b resettle5 +1]
+   739312  a z face too thin to kick   [rest5 freeze5 boil5 triple5 ice6_5 ice7_5 +17]
+       64  a thin z face with the medium term   [off5 clip5]
+   644725  a z kick with the medium term   [freeze5 boil5 triple5 ice6_5 ice7_5 sc5 +16]
+   329789  the settle damps a z face   [rest5 freeze5 boil5 triple5 ice6_5 ice7_5 +17]
+    96790  vapour leaves at its cap speed   [boil5 sc5 sc5b vent5 vacuum5 hot5 +4]
+   275771  vapour: the face already rises   [boil5 triple5 sc5 sc5b vent5 vacuum5 +7]
+   199643  vapour capped by what the composite holds   [boil5 triple5 sc5 sc5b vent5 vacuum5 +6]
+   209319  vapour capped by the composite above   [boil5 triple5 sc5 sc5b seal5 hot5 +3]
+   572966  vapour rises into a full composite   [boil5 triple5 sc5 sc5b vent5 vacuum5 +7]
+    39763  vapour rises into a composite not full   [boil5 triple5 sc5 sc5b vent5 vacuum5 +5]
+    76364  the lid condenses and returns   [boil5 triple5 sc5 sc5b big5 clip5]
+    89511  the lid vents   [vent5 vacuum5 bench]
+    23971  the lid has no dense phase to return: the vapour leaves   [sc5b]
+   875290  light and heavy trade places   [freeze5 boil5 triple5 ice6_5 ice7_5 sc5 +14]
+   107717  the trade with a shared composite above   [freeze5 boil5 triple5 ice6_5 ice7_5 sc5 +14]
+       32  the trade capped by the light phase   [big5 clip5]
+      284  the trade capped by the heavy phase   [boil5 triple5 sc5 sc5b vacuum5 seal5 +3]
+  3869972  heat between two composites   [freeze5 boil5 triple5 ice6_5 ice7_5 sc5 +9]
+   346951  heat between two composites capped   [boil5 triple5 ice6_5 sc5 sc5b vacuum5 +3]
+   153824  heat through a face capped   [triple5 ice6_5 ice7_5 sc5 sc5b vacuum5 +1]
+   576502  heat up into a settled shared composite   [freeze5 boil5 triple5 ice6_5 ice7_5 sc5 +9]
+   136337  the top face meets a full composite   [triple5 sc5 sc5b vacuum5]
+   333603  the top face meets the surface below   [freeze5 triple5 ice6_5 ice7_5 sc5 sc5b +2]
+    30060  the top face meets nothing   [sc5b]
+     2216  the hot guard   [sc5 sc5b clip5]
+    19189  the cold guard   [cold5 clip5]
+        2  the pool: a top layer too thin is left empty   [bench repool5]
+       23  the pool: a shared top layer   [rest5 freeze5 boil5 triple5 ice6_5 ice7_5 +16]
+   204074  heat through face 0   [triple5 ice6_5 ice7_5 sc5 sc5b walls5]
+   227774  heat through face 1   [triple5 ice6_5 ice7_5 sc5 sc5b walls5 +1]
+   208574  heat through face 2   [triple5 ice6_5 ice7_5 sc5 sc5b walls5]
+   208574  heat through face 3   [triple5 ice6_5 ice7_5 sc5 sc5b walls5]
+   501925  heat through face 4   [freeze5 boil5 triple5 ice6_5 ice7_5 sc5 +6]
+   469332  heat through face 5   [freeze5 triple5 ice6_5 ice7_5 sc5 sc5b +2]

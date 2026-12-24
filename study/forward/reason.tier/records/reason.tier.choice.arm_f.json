@@ -7,19 +7,19 @@
  "kind": "choice",
  "field": "nature",
  "found": "2026-12-24",
- "says": "Arm (f) is (a) with a position holding a beat of three symbols: at each frame's close, after the turn and the scales, the tied read-out predicts the next symbol and that symbol's row is added to the stream; attention at a frame reads earlier positions at that frame, so no prediction reads a later symbol. It is the kernel's process at one symbol a frame, run over depth, and it has (a)'s count.",
+ "says": "Arm (f) is (a) with a position holding a beat of three symbols: at each frame's close, after the turn and the scales, the tied read-out predicts the next symbol and that symbol's row is added to the stream. A position's stream starts on the three symbols before its first prediction, each row turned one place for every close since its read, so each prediction reads every symbol before the one it predicts and none after. It is the kernel's process at one symbol a frame, run over depth, and it has (a)'s count.",
  "about": {
   "what": "instrument",
   "name": "arm (f) takes a read at each frame's close"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at cacc2980: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at cd635f2b: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "grounds": [
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "cacc2980d7239cf27a9ac39941fdab6dd9f92894",
+     "commit": "cd635f2b9f14eb312dc6b809bee42442799e746d",
      "path": "engine/kernel/briefs/REASON.md",
      "at": "part 6.2, the terms; part 6, M1a's last cell"
     }

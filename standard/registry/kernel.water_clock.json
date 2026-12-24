@@ -496,6 +496,6 @@
   ],
   "owed": [
     "What the mesh costs a front near a side of the view where a wider composite stands is measured and is no test (S5T_RESULTS.md, \"What the mesh costs a front\").",
-    "The capabilities after the clock, each built from its brief (engine/kernel/briefs/): the phases, the flow, the totals and the draw, the allocator's price, the model's own constants."
+    "The capabilities after the clock, each built from its brief (engine/kernel/briefs/): the totals and the draw, the allocator's price, the model's own constants. The reader of the phases is built (`kernel.water_phases`), and the flow (`kernel.water_flow`)."
   ]
 }

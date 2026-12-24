@@ -12,7 +12,7 @@
   "what": "model",
   "name": "what the published weights' chart shows"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at cacc2980: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at cd635f2b: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "strength": "measured",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "cacc2980d7239cf27a9ac39941fdab6dd9f92894",
+     "commit": "cd635f2b9f14eb312dc6b809bee42442799e746d",
      "path": "study/forward/reason.tier/issues/CIRISHolon_537.md",
      "at": "Measured on the published GoldWorm v6 weights"
     }
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "cacc2980d7239cf27a9ac39941fdab6dd9f92894",
+     "commit": "cd635f2b9f14eb312dc6b809bee42442799e746d",
      "path": "study/forward/reason.tier/issues/RATCHET_45.md",
      "at": "What is on record against the claim today"
     }

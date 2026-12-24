@@ -165,6 +165,7 @@ response in part, benchmark excerpt. The newer joint-encounter results need thei
 | C113 | Ice and liquid read from one integer of energy a composite: `w(u)` is `rs·u` at `u ≤ 0`, 0 across the latent heat and `rl·(u − ell)` above it, and the ice fraction is `1 − u/ell` between (`engine/kernel/briefs/CLOCK.md`, B4 and B10) | The enthalpy formulation of a melting front, as in Voller and Cross, "Accurate solutions of moving boundary problems using the enthalpy method", Int. J. Heat Mass Transfer 24, 545 (1981), doi:10.1016/0017-9310(81)90062-4, whose abstract names its implementations of the time conventional | **Convergent finding, credited.** One energy variable from which the temperature and the phase are read, so that no front is tracked, is the enthalpy method's. Ours: the energy is an integer, and the steps are the clock's. | abstract only, through a web search on 2026-12-23; the volume and page as recalled |
 | C114 | A composite's phases and their shares read from its volume and its energy: over that plane the states of two phases fill the band of straight tie-lines between the two phases' lines and the states of three fill a flat triangle, so a read is a search for an element and an interpolation inside it, with the lever rule exact (`engine/kernel/briefs/PHASES.md`, §1, B6 and B7) | Gibbs, "A Method of Geometrical Representation of the Thermodynamic Properties of Substances by Means of Surfaces", Trans. Connecticut Acad. II, 382 to 404 (December 1873): the surface of volume, entropy and energy, whose states of two phases are its ruled bands and whose states of three are a plane triangle | **Convergent finding, credited.** That the states where phases stand together are flat in the variables that add, with the lever's shares along a tie-line and inside the triangle, is Gibbs's. Ours: the plane is volume and energy, the two totals a composite carries; the surface is a mesh whose elements follow the phase lines; and the read's arithmetic is fixed to the bit. | not read: the volume and pages are as one reprint's header gives them, through a web search on 2026-12-23; what the paper holds is as recalled |
 | C115 | The sheet as a flow's equation of state: the temperature, the pressure and the sound speed looked up from volume and energy in a table laid before the run, with no iteration, the last element found serving as the next read's hint (`engine/kernel/briefs/PHASES.md`, B8 and B9) | IAPWS G13-15, "Guideline on the Fast Calculation of Steam and Water Properties with the Spline-Based Table Look-Up Method (SBTL)" (2015), the work of Kunick, Kretzschmar, Gampe, di Mare and others, whose spline functions of `(v, u)` stand on IAPWS-IF97 and IAPWS-95 and are written for flow codes; the tabulated equations of state of flow codes at large, among them the SESAME library of Los Alamos | **Close relatives.** A table over volume and energy read inside a flow code with no iteration is established practice, and SBTL's splines are closer to their source than this sheet's bilinear elements. Ours: the elements follow the phase lines, so a band of two phases and a triangle of three are elements of their own; the ices are in it; and the read equals a referee by bits. | the guideline's title, year and list of contents and one paper's abstract, through a web search on 2026-12-23; SESAME as recalled |
+| C116 | The flow's ledgers: a composite's mass and energy and each face's momentum are 64-bit integers, every flux is one integer taken from one place and put in another or booked to a named account, and five ledgers, of mass, of energy and of the three momenta, are 0 after every call (`engine/kernel/briefs/FLOW.md`, §4 and B12; `engine/kernel/S5F_RESULTS.md`, F0 and F3) | Frisch, Hasslacher and Pomeau, "Lattice-gas automata for the Navier-Stokes equation", Phys. Rev. Lett. 56, 1505 (1986), doi:10.1103/PhysRevLett.56.1505; Levesque and Verlet, "Molecular dynamics and time reversibility", J. Stat. Phys. 72, 519 (1993), doi:10.1007/BF01048022 | **Convergent finding, credited.** A fluid model whose conserved quantities are whole numbers, so that it conserves exactly and not to a rounding, is the lattice gas's. A dynamics carried in integers so that no rounding enters its state is Levesque and Verlet's. That a flux leaving one cell enters its neighbour, so that the sums telescope, is every finite-volume scheme's. Ours: a finite-volume flow of water with its phases whose stores are integers and whose rates are doubles, each rate rounded once to the integer that moves, and every amount that leaves the stores booked to a named account, so the bound of each ledger is 0; in this repository the coarse clock's register came first (C112). | not read: the two records, and the second paper's abstract, through a web search on 2026-12-24 |
 
 ### The exact simulator, circuits and closure
 
@@ -296,6 +297,20 @@ its `README.md`.
   `Budget.lean`'s `horizonBudget_le_of_nonexpansive` for the coarse clock's bound `12·Fo ≤ 1`, under which a
   composite's own weight in its step stays at or above 0 and errors add (`engine/kernel/briefs/CLOCK.md` §2,
   C0). The result as the journal's record summarises it; the paper not read.
+- **The flow's methods** (`engine/kernel/briefs/FLOW.md`, B4 to B10; `engine/kernel/S5F_RESULTS.md`). The chart,
+  with the density and the energy in the composite and the momentum on its faces, is Harlow and Welch,
+  "Numerical calculation of time-dependent viscous incompressible flow of fluid with free surface", Phys. Fluids
+  8, 2182 (1965), doi:10.1063/1.1761178. The donor-cell flux is the upwind difference of Courant, Isaacson and
+  Rees, "On the solution of nonlinear hyperbolic differential equations by finite differences", Comm. Pure Appl.
+  Math. 5, 243 (1952), doi:10.1002/cpa.3160050303. The squeeze term is the viscosity of von Neumann and
+  Richtmyer, "A method for the numerical calculation of hydrodynamic shocks", J. Appl. Phys. 21, 232 (1950),
+  doi:10.1063/1.1699639, with the linear part of Landshoff, "A numerical method for treating fluid flow in the
+  presence of shocks", Los Alamos report LA-1930 (1955). The tick's bound by the fastest signal is Courant,
+  Friedrichs and Lewy, "Über die partiellen Differenzengleichungen der mathematischen Physik", Math. Ann. 100,
+  32 (1928), doi:10.1007/BF01448839. A composite the water fills in part, with the share it fills carried by the
+  flux, is Hirt and Nichols, "Volume of fluid (VOF) method for the dynamics of free boundaries", J. Comput.
+  Phys. 39, 201 (1981), doi:10.1016/0021-9991(81)90145-5. None read, and none of them is claimed as new. The
+  flow's own numbers, its slip, its caps and the strength of the squeeze term, are declared in the brief's §3.
 - **The simulator's machinery** is credited row by row in "The exact simulator" below.
 
 ## Bounds and data tested against
@@ -346,6 +361,12 @@ its `README.md`.
   Math.-Naturwiss. Cl., Abt. 2a, 98, 965 (1889), reprinted in the Annalen der Physik und Chemie in 1891. The
   clock's front is read against it. Not read: the equation is in the gate's own text and solved there by
   bisection.
+- **A basin's first wave** (`engine/kernel/briefs/FLOW.md`, F5; `engine/kernel/S5F_RESULTS.md`). The period of
+  the first standing wave of a basin of length `L` and depth `H`, `T = 2π/sqrt(g·κ·tanh(κ·H))` with `κ = π/L`,
+  is the linear theory of surface waves as given in Lamb, *Hydrodynamics*, 6th ed. (Cambridge University Press,
+  1932). The flow's pushed pool is read against it: 1.04% under at 9 composites a side and 0.42% under at 15.
+  The first swing's size is that theory's first mode under a level push, worked out in the brief. Not read:
+  both formulas are in the gate's own text.
 - **The declared row WATER** (`engine/kernel/briefs/CLOCK.md` §2): real water's values near melting in round
   numbers, read on 2026-12-23 against the published formulations as the Python package `iapws` 1.5.5
   evaluates them at 0.101325 MPa. `ℓ` 6.0 kJ/mol against 6.0068 at 273.152519 K; `c_s` 0.0375 kJ/mol/K against
@@ -377,6 +398,14 @@ its `README.md`.
   London South Bank University water pages, through a web search); its first source was not traced. None
   read: the two packages are third parties' implementations, read as their source text and run. The sheet's
   distance from them is in `PHASES.md` §2, and the build's gate holds IAPWS-95 again in its own text.
+- **The read's arithmetic** (`engine/kernel/briefs/PHASES.md`, B5 and B9; `engine/kernel/S5P_RESULTS.md`). The
+  inverse of a four-corner element's map as the roots of a quadratic, one-to-one where the element is convex, is
+  finite-element practice: Frey, Hall and Porsching, "Some results on the global inversion of bilinear and
+  quadratic isoparametric finite element transformations", Math. Comp. (1978),
+  doi:10.1090/S0025-5718-1978-0474877-4. The roots are formed without cancellation, `q = −(k1 + sgn(k1)·sqrt(w))/2`
+  and then `k0/q` and `q/k2`, as numerical texts give them, and a search looks in a uniform grid of lists. None
+  read, and nothing in the read's arithmetic is claimed as new. Ours: the order of every operation fixed to the
+  bit, and a sheet of one bent element on which both roots pass, so that their order has a test.
 - **The lattice chains and circuits** are tested against the referees named in "The gauge and
   tensor-network lane" and "The exact simulator" below.
 
@@ -641,6 +670,16 @@ record gives them and **not verified**:
   DOI of Wagner, Riethmann, Feistel and Harvey; the point near 5 °C and 2.1 GPa. Written from memory and not
   looked up: that paper's article number 043103; the SESAME library; what Gibbs's paper says of the ruled
   bands and the plane triangle.
+- The read's arithmetic: the title, journal, year and DOI of Frey, Hall and Porsching as a web search returned
+  them on 2026-12-24; the paper was not read, and that it shows the map one-to-one on a convex element is as
+  recalled.
+- The flow's citations (row C116, "The flow's methods" and "A basin's first wave"): Crossref and the
+  publishers' hosts are outside the session's network on 2026-12-24. As a web search returned them that day:
+  the title, journal, volume, first page and DOI of Harlow and Welch, of Courant, Isaacson and Rees, of Hirt
+  and Nichols, of Frisch, Hasslacher and Pomeau, of Levesque and Verlet and of Courant, Friedrichs and Lewy;
+  the title and year of von Neumann and Richtmyer; the title, number and year of Landshoff's report. Written
+  from memory and not looked up: von Neumann and Richtmyer's volume, page and DOI; Lamb's edition and that it
+  gives the period; that the lattice gas keeps its particle number and momentum exactly.
 - Every citation in "The exact simulator", "The gauge and tensor-network lane" and the sweep of
   November 2026 other than those named above: verified by their own sweeps as those sections say,
   not looked up again here.

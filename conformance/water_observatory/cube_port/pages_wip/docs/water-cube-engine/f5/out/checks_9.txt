@@ -1,0 +1,66 @@
+== rest9: 2000 ticks, 1.1 s of the host
+   green no level face holds momentum: 0, 0 units
+   green no z face holds more than 2 units: 1 units
+   green a full composite's pressure is the weight above it: 8.48e-13
+   green the pool is at 300 K: -1.14e-12 K, 1.14e-13 K
+   green all the water kept: out 0, emptied 0.0e+0 of the water
+   green a clean run: off 0, failed isobar reads 0, refused amounts 0
+== wave9: 12395 ticks, 6.9 s of the host
+   green five periods or more: 5
+   green the mean period is the wave theory's: 45.188 s against 45.663 s: -1.04%, bar 6.09%
+   green every period is the mean: 45.165 s to 45.216 s
+   green the first swing is the push's: 10.321 m against 10.372 m: -0.49%
+   green the sixth swing is half the first or more: 0.809
+   green the water stays water at 300 K: 299.484 K to 300.143 K
+   green all the water kept: out 0, emptied 0.0e+0 of the water
+   green a clean run: off 0, failed isobar reads 0, refused amounts 0
+== freeze9: 13532 ticks, 6.0 s of the host
+   green the ice grows under the cold top: 36.70%, 59.06%, 80.20%, 100.00%
+   green from the top down: 0/0/15/100/100  0/16/100/100/100  10/100/100/100/100
+   green all ice at 120 s: 100.00%
+   green no colder than the face, no warmer than melting: 218.90 K to 263.66 K
+   green the ice melts over the hot floor: 37.36%, 10.75%, 0.00%
+   green from below: 0/0/0/92/100  0/0/0/0/52
+   green none at 210 s: 0.00%
+   green the only ice is phase 2: phases 2
+   green no steam: 0.0e+0 0.0e+0 0.0e+0 0.0e+0 0.0e+0 0.0e+0 0.0e+0
+   green all the water kept: out 0, emptied 0.0e+0 of the water
+   green a clean run: off 0, failed isobar reads 0, refused amounts 0
+== boil9: 5396 ticks, 3.1 s of the host
+   green steam forms and grows: 0.47%, 0.76%, 1.04%
+   green it stands above where the pool stood: layers with steam from the sixth up: 4, 4, 3
+   green the lid returns between 1% and 10% of the water: 3.11%
+   green no ice: 
+   green no composite is warmer than the floor: 578.2, 577.0, 574.2
+   green all the water kept: out 0, emptied 0.0e+0 of the water
+   green a clean run: off 0, failed isobar reads 0, refused amounts 0
+== triple9: 5822 ticks, 5.2 s of the host
+   green the medium stands at 0.006 atmospheres: 607.95 Pa
+   green at 90 s a layer holds ice in steam over a liquid pool: 0i0v 0i0v 0i0v 0i0v 0i0v 0i53v 0i69v 7i66v 26i74v
+   green at 150 s ice, water and steam are all in the box: composites with ice 28, mostly steam 93, liquid alone 324
+   green every composite within 0.2 K of 273.16 K: 0.183 K
+   green all the water kept: out 0, emptied 1.1e-8 of the water
+   green a clean run: off 0, failed isobar reads 0, refused amounts 0
+== ice6_9: 18152 ticks, 9.8 s of the host
+   green the medium stands at 12,000 atmospheres: 1215900000 Pa
+   green the ice grows: 1.79%, 21.08%, 52.25%, 79.46%, 95.04%, 100.00%
+   green all ice at 210 s: 100.00%
+   green the only ice is phase 4: phases 4
+   green within 1 K of the faces: 310.00 K to 310.95 K
+   green all the water kept: out 0, emptied 3.4e-14 of the water
+   green a clean run: off 0, failed isobar reads 0, refused amounts 0
+== ice7_9: 15905 ticks, 8.7 s of the host
+   green the medium stands at 50,000 atmospheres: 5066250000 Pa
+   green nine tenths ice at 60 s, all at 150 s: 93.97%, 100.00%
+   green the only ice is phase 5: phases 5
+   green within 0.05 K of the faces: 449.981 K to 450.011 K
+   green all the water kept: out 0, emptied 6.3e-8 of the water
+   green a clean run: off 0, failed isobar reads 0, refused amounts 0
+== sc9: 3809 ticks, 4.2 s of the host
+   green the medium stands at 260 atmospheres: 26344500 Pa
+   green at 60 s steam stands over the liquid: 0.23%
+   green from 90 s the fluid fills every composite: 0/0/729, 0/0/729
+   green one phase in every composite: 729 of 729
+   green within 5 K of the faces: 664.49 K to 668.31 K; 438.4 to 547.3 kg/m3
+   green a clean run: off 0, failed isobar reads 0, refused amounts 0
+all green

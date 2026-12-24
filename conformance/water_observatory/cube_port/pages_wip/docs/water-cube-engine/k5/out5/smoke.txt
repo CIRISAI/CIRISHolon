@@ -1,34 +1,59 @@
-ok    the page's files are here (index.html, cube-draw.js, cube-engine.js, cube-molecules.js, cube-zoom.js, walk-engine.js, sheet5.bin, kernel_s5t.wasm)
-ok    every element the page's script asks for is in the page (61 ids)
+ok    the page's files are here (index.html, cube-draw.js, cube-engine.js, cube-molecules.js, cube-atoms.js, water300.bin, cube-zoom.js, walk-engine.js, sheet5.bin, kernel_s5t.wasm)
+ok    every element the page's script asks for is in the page (62 ids)
 ok    the page imports ./cube-draw.js
 ok    the page imports ./cube-engine.js
 ok    the page imports ./cube-molecules.js
 ok    the page imports ./cube-zoom.js
 ok    sheet5.bin is engine/kernel/sheet5.bin (2118808 bytes, sha256 1a7edd5460cf21d9ff57e40ef3990810b6be1f8758502719f5936c89016d630d)
-ok    walk-engine.js is what its sources build (106834 characters)
+ok    walk-engine.js is what its sources build (112447 characters)
 ok    no face held, set to 213 K, 40 s: no ice (0.00%), no heat through any face, the water at 300.00 K
-ok    no face held: the books close (the energy is off by 1.2e-15 of what is held), 100.00% of the water is kept, 0 cells are off the sheet
-ok    the top face held at 213 K, 40 s: 47.3% of the water is ice
-ok    the heat left through the top face (-7.041e+17 J into the water)
+ok    no face held: the books close (the energy is off by 5.4e-15 of what is held), 100.00% of the water is kept, 0 cells are off the sheet
+ok    the top face held at 213 K, 40 s: 47.1% of the water is ice
+ok    the heat left through the top face (-7.021e+17 J into the water)
 ok    no heat moved through the floor or a wall
 ok    the water at the top face is colder (221.5 K) than the water at the floor (292.0 K)
 ok    the top face held: the books close (the energy is off by 6.5e-16 of what is held), 100.00% of the water is kept, 0 cells are off the sheet
 ok    the picture has no clock and no pattern of its own
-ok    no ice in the cube: the engine names no cell for ice, and names one for water (300.0 K, 998 kg/m3)
-ok    the top face held: the engine names a cell of ordinary ice (242.8 K, below freezing at 273.15 K; 921.2 kg/m3, lighter than the water's 1002.4)
-ok    every call the page makes of the molecule engine is in docs/workbench/holon_render.wasm (8 names), and the page's step of 5 fs is the engine's
-ok    512 molecules started from the ice cell (242.8 K, 921.2 kg/m3): their box holds 921.2 kg/m3, and 100 of 100 looks read a crystal (4.00 near neighbours each at the last)
-ok    512 molecules started from the water cell (300.0 K, 997.6 kg/m3): their box holds 997.6 kg/m3, and 100 of 100 looks read liquid (5.08 near neighbours each at the last)
-ok    the page shows no molecules for ice VI or for water that is hotter, colder, denser or thinner than was checked (264 K to 500 K, 831 to 1050 kg/m3), and shows them for ordinary ice and for water inside that
+ok    no ice in the cube: the engine names no cell for ice, and names one for water (300.0 K, 1001 kg/m3)
+ok    the top face held: the engine names a cell of ordinary ice (242.7 K, below freezing at 273.15 K; 921.2 kg/m3, lighter than the water's 1002.3)
+ok    every face held at 305 K under 12,000 atm, 40 s: the engine names a cell of ice VI (307.5 K, 1366 kg/m3, heavier and colder than the water it names: 314.1 K, 1261 kg/m3)
+ok    under 12,000 atm: the books close (the energy is off by 3.4e-16 of what is held), 100.00% of the water is kept, 0 cells are off the sheet
+ok    the floor held at 640 K, 60 s: the engine names a cell of air over the water (a cell with no water in it; the water under it is at 363.7 K, and 71 of every 100 molecules of that air are water vapour)
+ok    at 80 s it names a cell of steam (389.3 K, 1.73 atm, 1.011 kg/m3, 100% of the cell's room)
+ok    every name the page takes from cube-molecules.js is there; the molecule engine's numbers are the published models' (TIP4P/2005 for water; nitrogen, oxygen and argon; a step of 2 fs); and water300.bin holds 360 of the model's molecules at 997.0 kg/m3 (their held distances are off by at most 2.0e-6 angstroms)
+ok    ordinary ice, from the cell of the held top face (242.7 K): 360 molecules; their box holds 921.21 kg/m3 (the cell's 921.21); at the start every molecule gives two hydrogen bonds and takes two (2.00 given a molecule), and after 100 steps 360 of 360 oxygens are on their sites; every held distance is the model's to 2.6e-14 angstroms
+ok    water, from the still pool (300.0 K): 360 molecules; their box holds 1000.6 kg/m3 (the cell's 1000.6); after 100 steps they hang together in one piece (the largest holds 100%); every held distance is the model's to 4.3e-14 angstroms
+ok    ice VI, from the cell under 12,000 atm (307.5 K): 360 molecules; their box holds 1366.2 kg/m3 (the cell's 1366.2); at the start every molecule gives two hydrogen bonds and takes two (2.00 given a molecule), and after 100 steps 360 of 360 oxygens are on their sites; every held distance is the model's to 4.2e-14 angstroms
+ok    the water beside the ice VI (314.1 K): 360 molecules; their box holds 1261.1 kg/m3 (the cell's 1261.1); after 100 steps they hang together in one piece (the largest holds 100%); every held distance is the model's to 4.6e-14 angstroms
+ok    ice VII, as the Ice VII scene holds it (440.0 K): 432 molecules; their box holds 1595.0 kg/m3 (the cell's 1595.0); at the start every molecule gives two hydrogen bonds and takes two (2.00 given a molecule), and after 100 steps 432 of 432 oxygens are on their sites; every held distance is the model's to 1.6e-14 angstroms
+ok    steam, from the cell over the held floor (389.3 K): 512 molecules; their box holds 1.0113 kg/m3 (the cell's 1.0113); after 100 steps the largest clump holds 1 of them; every held distance is the model's to 6.6e-14 angstroms
+ok    air, from the cell over the water (363.7 K): 512 molecules; an ideal gas of them presses 1.000 atm (the air's 1.000); 118 nitrogen, 31 oxygen, 1 argon and 362 water (the engine gives the vapour 70.7% of the molecules); after 100 steps the largest clump holds 2 of them; every held distance is the model's to 8.0e-14 angstroms
+ok    the forces on the 1080 atoms of a box of water add up to 1.9e-17 of their sizes' sum; the charges' pair force is the slope of their pair energy to 4.5e-9 from 1.5 to 8.5 angstroms, and both are nothing at the cut (9 angstroms)
+ok    the page shows no molecules for an ice, water, steam or air that is hotter, colder, heavier or lighter than was checked, for ices II, III and V, or where the cube has none of that part; and shows them at each end of what was checked
+ok    the runs behind the molecules: every start of the lists has a finished log, begun as its list says: 55 runs
+ok    the runs behind the molecules: ordinary ice: the four corners of its range (208 K and 274 K, 915 and 946 kg/m³) are runs of 40 ps in which every oxygen kept its site in every window; at most 0 of 720 hydrogens turned
+ok    the runs behind the molecules: ice VI: the four corners of its range (208 K and 355 K, 1,325 and 1,440 kg/m³) are runs of 40 ps in which every oxygen kept its site in every window; at most 70 of 720 hydrogens turned
+ok    the runs behind the molecules: ice VII: the four corners of its range (208 K and 450 K, 1,590 and 1,710 kg/m³) are runs of 40 ps in which every oxygen kept its site in every window; at most 750 of 864 hydrogens turned
+ok    the runs behind the molecules: the lighter ice VII the page refuses: at 1,513 kg/m³ and 300 K 72 of 432 oxygens left their sites, and the page's note says so
+ok    the runs behind the molecules: water: the 7 points of its line (250 K 990; 300 K 990; 373.15 K 950; 450 K 880; 500 K 820; 585 K 680; 620 K 580 kg/m³) and the two corners at 1,300 kg/m³ are 9 runs in which no 27th part of the box was ever empty (the fewest molecules in one: 4) and one group held most of the molecules at every reading (the least: 97.2%, in w_620_580)
+ok    the runs behind the molecules: steam: the 9 points of its line (208 K 0.00001; 273.16 K 0.0055; 373.15 K 0.65; 450 K 5.2; 500 K 14; 585 K 58; 600 K 76; 620 K 112; 640 K 58 kg/m³) are 12 runs in which no group ever held half the molecules (the most: 19.3%)
+ok    the runs behind the molecules: steam, the long runs: no clump stays and grows (500 K and 14 kg/m³ through 2,000 ps: the largest group's mean was 3.0% in the first half and 2.9% in the second, its most 5.5%; 585 K and 58 kg/m³ through 2,000 ps: the largest group's mean was 7.1% in the first half and 6.8% in the second, its most 11.7%; 600 K and 76 kg/m³ through 2,000 ps: the largest group's mean was 9.9% in the first half and 10.4% in the second, its most 19.3%)
+ok    the runs behind the molecules: air: the four corners of its range (208 K and 640 K, 0.001 and 100 atm) are runs; in all 10 runs of air no group ever held half the molecules (the most: 2.9%), each kind's mean speed is the temperature's to within 1.8 standard deviations of that many molecules, and the model presses 0.77 to 1.05 of the pressure asked
+ok    the runs behind the molecules: the page's words on the hydrogens of ice VII are the runs' numbers: "In runs of 40 picoseconds, 0 of 864 hydrogens left their bond at 300 K, 81 did at 330 K and 750 did at 440 K, the heat of the Ice VII scene."
 ok    kernel_s5t.wasm is engine/kernel/kernel_s5t.wasm (80704 bytes, sha256 f7b3a19ae08661b1181466e8385cc0e6ddc9426463573cb8a823ec0c82f55ebc), and cube-zoom.js names that size and digest
 ok    every call the zoom makes of the kernel's clock is in that module (14 names)
 ok    one second shows 2.0e+10 seconds of heat at the cube's size, as the cube's engine runs it (2.0e+10), and 9 times fewer at each level down (10.4 months at level 21, 20.3 picoseconds at level 2)
 ok    the picture's window is 3^-lam of the cube's width at every lam from 0 to 24.73 (2474 of them tried; off by at most 4.4e-16 of the width), each window lies inside the one before it, and the zoom's place stays inside it
-ok    the clock is told what the cube's cells hold: of its 19,683 cells of the whole cube, the 8,748 that lie in a cube cell that is all ice or all liquid read so, each at its cube cell's kelvins from melting (0 do not); and in the first view (27 cells of 2.17 m) water lies under the ice, with the edge 1.159 cells up the view, where the cube's cell puts it (1.159; 65.2% of that cell is ice)
+ok    the clock is told what the cube's cells hold: of its 19,683 cells of the whole cube, the 8,748 that lie in a cube cell that is all ice or all liquid read so, each at its cube cell's kelvins from melting (0 do not); and in the first view (27 cells of 2.17 m) water lies under the ice, with the edge 2.985 cells up the view, where the cube's cell puts it (2.985; 63.0% of that cell is ice)
 ok    down every level from 21 to 2 with 80 ticks at each, and back up: the kernel's ledger of energy reads 0 by the page's own sum at each of 39 readings (0 do not), the kernel refused 0 calls, and it keeps the cells its brief says (19,761 at level 21, 20,255 at level 2; 0 readings differ)
 ok    after each hand-down every one of the 729 groups of 27 new cells adds up to 27 times the cell it came from, to the kernel's last unit (0 of 13851 do not; 1539 groups were given a sharp edge)
-ok    the edge of the ice is in the view at the focus at every level from 21 (58.5 m wide) to 2 (50.3 nm wide), and at level 2 the focus is in the ice; a zoom started 5 cells of the first view away from the edge finds it at once and keeps it at every level
+ok    the edge of the ice is in the view at the focus at every level from 21 (58.5 m wide) to 2 (50.3 nm wide), and at level 2 the focus is in solid ice; a zoom started 5 cells of the first view away from the edge finds it at once and keeps it at every level, and ends in solid ice
+ok    the molecules a dive ends in are read from the clock's finest cell at the focus by one rule, and the page calls it: a cell that is all ice gives ice and a cell that is all liquid gives water, whatever the dive; a cell that holds the edge of the ice gives the dive's own part (ice at 2%, 50% and 98% ice on a dive to the ice, water on a dive to the water); a dive to steam or air gives that gas
 ok    on the way back out the address stays at every one of the 19 levels (the way out is the way in)
 ok    started in the water of the still pool (the middle of the cell the engine names, 300.0 K): every cell of every view from level 21 to 2 is liquid (0 are not) and at 300.00 K to 300.00 K, and the ledger reads 0 at each
 ok    at the surface of the still pool the clock's cells above the water are marked dry and drawn as nothing: 10,206 of the view's 19,683 cells, each of them above the surface and none below (0 are marked wrongly)
+ok    the molecules' gate: for 76 boxes from 18 to 3,000 angstroms the picture's window at the gate is at least 3 boxes wide and one step closer it is not, the clock's finest level on the dive is the one whose cells are a ninth of that window, and the zoom ends where the window is the box (0 boxes fail; the gates are 23, 22, 21, 20, 19)
+ok    started in the ice VI (the middle of the cell the engine names): the clock is given ice VI's own row from the sheet (it melts at 313.29 K there; heat spreads 71.9 and 12.5 against ordinary ice's 115 and water's 14; melting takes 6.2705 kJ/mol, a whole number of 1024ths), takes it (0 calls refused), its ledger reads 0 at every level from 21 to 2 (0 do not), and a tick at level 2 is 0.40 picoseconds, the row's
+ok    started in the steam: its 512 molecules need a box 24.7 nm wide, so the molecules' gate is at 21 and the clock goes down to level 4 (cells 16.8 nm wide) and no finer (it is at level 4); its ledger reads 0 at each level (0 do not)
+ok    started in the air: the page takes the air's pressure from the engine (1.000 atm) and the temperature of the water under it (363.7 K); the box of 512 molecules is 29.4 nm wide, the gate is at 21, and at every level down to 4 the clock's cell at the place is marked dry (0 are not)
 water cube page: all lines hold

@@ -1,0 +1,28 @@
+1 wait 4 ms; stopped at 40.993 s of the cube; 48.27% of the water is ice; the focus ends in solid ice (molecules of ice)
+2 wait 1 ms; stopped at 41.039 s of the cube; 48.32% of the water is ice; the focus ends in solid ice (molecules of ice)
+3 wait 8 ms; stopped at 41.008 s of the cube; 48.29% of the water is ice; the focus ends in solid ice (molecules of ice)
+4 wait 2 ms; stopped at 41.285 s of the cube; 48.62% of the water is ice; the focus ends in solid ice (molecules of ice)
+5 wait 16 ms; stopped at 40.762 s of the cube; 48.00% of the water is ice; the focus ends in solid ice (molecules of ice)
+6 wait 0 ms; stopped at 41.208 s of the cube; 48.52% of the water is ice; the focus ends in solid ice (molecules of ice)
+7 wait 4 ms; stopped at 41.332 s of the cube; 48.67% of the water is ice; the focus ends in solid ice (molecules of ice)
+8 wait 1 ms; stopped at 40.407 s of the cube; 47.59% of the water is ice; the focus ends in solid ice (molecules of ice)
+9 wait 8 ms; stopped at 40.006 s of the cube; 47.14% of the water is ice; the focus ends in solid ice (molecules of ice)
+10 wait 2 ms; stopped at 40.839 s of the cube; 48.09% of the water is ice; the focus ends in solid ice (molecules of ice)
+11 wait 16 ms; stopped at 40.515 s of the cube; 47.72% of the water is ice; the focus ends in solid ice (molecules of ice)
+12 wait 0 ms; stopped at 40.607 s of the cube; 47.82% of the water is ice; the focus ends in solid ice (molecules of ice)
+13 wait 4 ms; stopped at 41.332 s of the cube; 48.67% of the water is ice; the focus ends in solid ice (molecules of ice)
+14 wait 1 ms; stopped at 40.207 s of the cube; 47.37% of the water is ice; the focus ends in solid ice (molecules of ice)
+15 wait 8 ms; stopped at 41.008 s of the cube; 48.29% of the water is ice; the focus ends in solid ice (molecules of ice)
+16 wait 2 ms; stopped at 40.438 s of the cube; 47.63% of the water is ice; the focus ends in solid ice (molecules of ice)
+17 wait 16 ms; stopped at 40.253 s of the cube; 47.42% of the water is ice; the focus ends in the edge's own cell, the view's last on its icy side, 51.4% ice (molecules of ice)
+    level 4: the focus is cell 8 of 0 to 26 up the view, 5.7% ice; the column through it, floor to top: ........0##################
+    level 3: the focus is cell 26 of 0 to 26 up the view, 17.1% ice; the column through it, floor to top: ..........................1
+    level 2: the focus is cell 26 of 0 to 26 up the view, 51.4% ice; the column through it, floor to top: ..........................5
+18 wait 0 ms; stopped at 40.453 s of the cube; 47.65% of the water is ice; the focus ends in solid ice (molecules of ice)
+19 wait 4 ms; stopped at 40.268 s of the cube; 47.44% of the water is ice; the focus ends in solid ice (molecules of ice)
+20 wait 1 ms; stopped at 41.162 s of the cube; 48.47% of the water is ice; the focus ends in solid ice (molecules of ice)
+21 wait 8 ms; stopped at 41.008 s of the cube; 48.29% of the water is ice; the focus ends in solid ice (molecules of ice)
+22 wait 2 ms; stopped at 41.440 s of the cube; 48.80% of the water is ice; the focus ends in solid ice (molecules of ice)
+23 wait 16 ms; stopped at 40.006 s of the cube; 47.14% of the water is ice; the focus ends in solid ice (molecules of ice)
+24 wait 0 ms; stopped at 40.577 s of the cube; 47.79% of the water is ice; the focus ends in solid ice (molecules of ice)
+runs 24 | stopped from 40.006 to 41.440 s of the cube | the focus ends in solid ice 23 in the edge's own cell at the view's end 1 elsewhere 0

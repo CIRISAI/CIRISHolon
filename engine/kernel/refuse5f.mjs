@@ -10,7 +10,7 @@ export function refuse(K, boot, rec) {
   call('f_dt', [], 0.0, 4); call('f_time', [], 0.0, 4); call('f_digest', [], '0', 4); call('f_count', [0], '0', 4);
   boot(); rec('boot', K);
   const bad = (i, v, why) => { const a = A.slice(); a[i] = v; call('f_begin', a, -2, why); };
-  bad(0, 0, 3); bad(1, 28, 3); bad(2, -1, 3); bad(3, 0.0, 2); bad(4, NaN, 2); bad(5, -1.0, 2); bad(6, 0.0, 2); bad(6, Infinity, 2); bad(7, -1.0, 2); bad(7, NaN, 2);
+  bad(0, 0, 3); bad(0, 28, 3); bad(1, 28, 3); bad(1, 0, 3); bad(2, -1, 3); bad(2, 28, 3); bad(3, 0.0, 2); bad(4, NaN, 2); bad(5, -1.0, 2); bad(6, 0.0, 2); bad(6, Infinity, 2); bad(7, -1.0, 2); bad(7, NaN, 2);
   call('f_pool', [300.0, 1.0], -2, 4);
   call('f_begin', [...c5, ATM, G0], 0, 4); call('f_guard', [780.0, 208.0], 0, 4); call('f_pool', [300.0, 2.5 * dz], 0, 4); call('f_settle', [50, 1700.0], 0, 4); call('f_ticks', [20], 20, 4); rec('held', K);
   for (const [nm, a, why] of [['f_pool', [NaN, 1.0], 2], ['f_pool', [0.0, 1.0], 2], ['f_pool', [300.0, NaN], 2], ['f_pool', [900.0, 100.0], 5], ['f_pool', [150.0, 100.0], 5],

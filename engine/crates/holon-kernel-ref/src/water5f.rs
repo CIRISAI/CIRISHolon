@@ -53,9 +53,9 @@ pub enum Step {
 }
 
 /// The short scripts, `refuse`, then the scenes and the bench column, in the pins' order.
-pub const SHORT: [&str; 23] = [
+pub const SHORT: [&str; 26] = [
     "rest5", "freeze5", "boil5", "triple5", "ice6_5", "ice7_5", "sc5", "sc5b", "slosh5", "pull5", "vent5", "vacuum5", "seal5", "hot5", "cold5", "walls5",
-    "odd", "bench", "resettle5", "repool5", "big5", "off5", "clip5",
+    "odd", "bench", "resettle5", "repool5", "big5", "off5", "clip5", "shallow5", "aloft", "rise",
 ];
 pub const SCENES: [&str; 10] = ["rest9", "wave9", "wave15", "freeze9", "boil9", "triple9", "ice6_9", "ice7_9", "sc9", "pump"];
 /// The scripts whose stores pass 2^53: the reference, which holds its integers in doubles, does not stand for them.
@@ -140,6 +140,25 @@ pub fn steps(name: &str) -> Vec<Step> {
         "big5" => with(5, vec![Heat(HEAT), Faces(FLOOR, 640.0), Ticks(1500, 500), Tick(8.0), Ticks(200, 50)]),
         "off5" => with(5, vec![Aim(7.0e9, 1.5), Ticks(150, 50), Aim(ATM, 1.5), Ticks(150, 50)]),
         "clip5" => with(5, vec![Push(5.0, 3.0), Ticks(100, 50), Push(0.0, 0.0), Tick(8.0), Ticks(200, 50)]),
+        // a deep pool with every face held, laid again half a layer deep
+        "shallow5" => {
+            let c = cube(5);
+            vec![
+                Box(c.0, c.1, c.2, c.3, c.4, c.5),
+                Pool(300.0, 4.5),
+                Settle(300, 1700.0),
+                Heat(HEAT),
+                Faces(ALL, 350.0),
+                Ticks(40, 0),
+                Pool(300.0, 0.5),
+                Settle(300, 1700.0),
+                Ticks(60, 20),
+            ]
+        }
+        // a tall bench column under a rising medium: water is left at the lid over empty layers
+        "aloft" => vec![Box(1, 1, 18, 0.01, 0.01, 0.01), Pool(274.0, 1.5), Settle(300, 1700.0), Heat(HEAT), Faces(ALL, 450.0), Aim(10.0 * ATM, 1.05), Ticks(300, 100)],
+        // the bench column under a falling medium and a cold top
+        "rise" => vec![Box(1, 1, 9, 0.01, 0.01, 0.01), Pool(274.0, 1.0), Settle(300, 1700.0), Heat(HEAT), Faces(TOP, 201.0), Aim(0.5, 1.05), Ticks(300, 100)],
         "rest9" => with(9, vec![Ticks(2000, 500)]),
         "wave9" => wave(9, 2000),
         "wave15" => wave(15, 4000),
@@ -456,7 +475,7 @@ pub enum Refuse {
     Rec(&'static str),
 }
 
-/// `refuse` (B13): 71 calls, 54 of them refused, and six records.
+/// `refuse` (B13): 74 calls, 57 of them refused, and six records.
 pub fn refuse_list() -> Vec<Refuse> {
     use Call::*;
     let nan = f64::NAN;
@@ -488,8 +507,11 @@ pub fn refuse_list() -> Vec<Refuse> {
     l.push(Refuse::Rec("boot"));
     for (c, why) in [
         (Begin(0, 5, 5, 1.0, 1.0, 1.0, ATM, G0), 3),
+        (Begin(28, 5, 5, 1.0, 1.0, 1.0, ATM, G0), 3),
         (Begin(5, 28, 5, 1.0, 1.0, 1.0, ATM, G0), 3),
+        (Begin(5, 0, 5, 1.0, 1.0, 1.0, ATM, G0), 3),
         (Begin(5, 5, -1, 1.0, 1.0, 1.0, ATM, G0), 3),
+        (Begin(5, 5, 28, 1.0, 1.0, 1.0, ATM, G0), 3),
         (Begin(5, 5, 5, 0.0, 1.0, 1.0, ATM, G0), 2),
         (Begin(5, 5, 5, 1.0, nan, 1.0, ATM, G0), 2),
         (Begin(5, 5, 5, 1.0, 1.0, -1.0, ATM, G0), 2),

@@ -4,6 +4,8 @@
 // wave9, freeze9, boil9, triple9, ice6_9, ice7_9 and sc9 with their start at 27 a side, each timed from the end of
 // its settle; and thaw, freeze9's steps to 120 s and then its floor at 640 K, timed from 120 s to 270 s. A scene's
 // steps are scripts5f.mjs's own, stopped at 150 s; rest9's 2,000 ticks are run to 150 s as the others are.
+// An aiming step moves the medium's pressure by its factor a tick, and a tick at 27 a side is a third of a tick at
+// 9: the factor's part over 1 is taken 9/27 times, so the pressure moves as fast in the water's time as in the scene.
 // For each script: the ticks, the host's seconds, the host's seconds a second of the water over the whole script
 // and in every window of 10 s of the water, and the time of a composite's tick. F14 is green when no ratio is over 1.
 // The host's seconds are the seconds of processor this process has used (process.cpuUsage, user and system): a
@@ -30,7 +32,9 @@ function stopped(steps, to) {
   const out = [];
   for (const st of steps) {
     if (st[0] === 'ticks') { out.push(['until', to, 0]); break; }
-    if (st[0] === 'until') { out.push(['until', Math.min(st[1], to), 0]); if (st[1] >= to) break; } else out.push(st);
+    if (st[0] === 'until') { out.push(['until', Math.min(st[1], to), 0]); if (st[1] >= to) break; }
+    else if (st[0] === 'aim') out.push(['aim', st[1], 1.0 + (st[2] - 1.0) * (9.0 / SIDE)]);
+    else out.push(st);
   }
   if (!out.length || out[out.length - 1][0] !== 'until' || out[out.length - 1][1] !== to) out.push(['until', to, 0]);
   return out;

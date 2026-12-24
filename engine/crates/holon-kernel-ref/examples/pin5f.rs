@@ -1,4 +1,4 @@
-//! Writes S5f's pins (`engine/kernel/briefs/FLOW.md`, B14): `engine/kernel/pins5f.json`, the 23 short scripts,
+//! Writes S5f's pins (`engine/kernel/briefs/FLOW.md`, B14): `engine/kernel/pins5f.json`, the 26 short scripts,
 //! `refuse`, the nine scenes and the bench column run on the referee's flow (`holon_kernel_ref::water5::flow`,
 //! `water5f`). The shape of the pins is `kernel/PINS5F_SHAPE.md`.
 //!

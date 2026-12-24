@@ -14,7 +14,7 @@ keep the order given. `pin5f` runs under `--release` only and every script on a 
   "record_fields": [ "label", "digest", "time", "counts x 5", "accounts x 33", "ledgers x 5", "state", "chain, in a short script and in refuse" ],
   "answer_fields": [ "call", "ret", "why", "refusals" ],
   "accounts": [ str x 33 ],
-  "scripts": [ S x 34 ]
+  "scripts": [ S x 37 ]
 }
 ```
 
@@ -26,16 +26,17 @@ keep the order given. `pin5f` runs under `--release` only and every script on a 
 
 ```
 S = { "name": str, "calls": int, "records": [ R x n ] }                       // a short script, a scene
-  | { "name": str, "calls": int, "records": [ R x 6 ], "answers": [ A x 71 ] } // refuse
+  | { "name": str, "calls": int, "records": [ R x 6 ], "answers": [ A x 74 ] } // refuse
 R = [ str, H, H, [ D x 5 ], [ D x 33 ], [ D x 5 ], H ]                        // a scene, the bench column
   | [ str, H, H, [ D x 5 ], [ D x 33 ], [ D x 5 ], H, H ]                     // a short script, refuse
 A = [ str, ret, int, int ]
 ```
 
-- The 34 scripts are B13's, in this order: the 23 short scripts `rest5`, `freeze5`, `boil5`, `triple5`, `ice6_5`,
+- The 37 scripts are B13's, in this order: the 26 short scripts `rest5`, `freeze5`, `boil5`, `triple5`, `ice6_5`,
   `ice7_5`, `sc5`, `sc5b`, `slosh5`, `pull5`, `vent5`, `vacuum5`, `seal5`, `hot5`, `cold5`, `walls5`, `odd`,
-  `bench`, `resettle5`, `repool5`, `big5`, `off5`, `clip5`; `refuse`; the scenes `rest9`, `wave9`, `wave15`,
-  `freeze9`, `boil9`, `triple9`, `ice6_9`, `ice7_9`, `sc9`; and the bench column `pump`.
+  `bench`, `resettle5`, `repool5`, `big5`, `off5`, `clip5`, `shallow5`, `aloft`, `rise`; `refuse`; the scenes
+  `rest9`, `wave9`, `wave15`, `freeze9`, `boil9`, `triple9`, `ice6_9`, `ice7_9`, `sc9`; and the bench column
+  `pump`.
 - Every script but `refuse` runs on a module that has taken the sheet: the host writes `sheet5.bin` at `p_base()`
   and `p_boot(2,118,808)` returns 31,098. That boot is no call of the script. `refuse` begins with no sheet, and
   its boot, the same one, is no call either.

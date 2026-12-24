@@ -26,6 +26,15 @@ export const SCRIPTS = {
   bench: [['box', 1, 1, 9, 0.01, 0.01, 0.01], ['pool', 300.0, 3.0], ['settle', 300, 1700.0], ['lid', 2], ['aim', 300.0, 1.02], ['ticks', 3000, 500]],
   off5: [...start(c5, 300.0, 2.5), ['aim', 7.0e9, 1.5], ['ticks', 150, 50], ['aim', ATM, 1.5], ['ticks', 150, 50]],
   clip5: [...start(c5, 300.0, 2.5), ['push', 5.0, 3.0], ['ticks', 100, 50], ['push', 0.0, 0.0], ['tick', 8.0], ['ticks', 200, 50]],
+  // a deep pool with every face held, laid again half a layer deep: the layers the water left are at rest with the
+  // heat their last tick left in the scratch, and the held floor touches a shared composite
+  shallow5: [['box', ...c5], ['pool', 300.0, 4.5], ['settle', 300, 1700.0], ['heat', HEAT], ['faces', ALL, 350.0], ['ticks', 40, 0], ['pool', 300.0, 0.5], ['settle', 300, 1700.0], ['ticks', 60, 20]],
+  // a tall bench column under a rising medium: water is left at the lid over empty layers, so a layer at rest has a
+  // layer over it that is not
+  aloft: [['box', 1, 1, 18, 0.01, 0.01, 0.01], ['pool', 274.0, 1.5], ['settle', 300, 1700.0], ['heat', HEAT], ['faces', ALL, 450.0], ['aim', 10.0 * ATM, 1.05], ['ticks', 300, 100]],
+  // the bench column under a falling medium and a cold top: water reaches the second layer past the layers that
+  // are not still within one tick
+  rise: [['box', 1, 1, 9, 0.01, 0.01, 0.01], ['pool', 274.0, 1.0], ['settle', 300, 1700.0], ['heat', HEAT], ['faces', TOP, 201.0], ['aim', 0.5, 1.05], ['ticks', 300, 100]],
   big5: [...start(c5, 300.0, 2.5), ['heat', HEAT], ['faces', FLOOR, 640.0], ['ticks', 1500, 500], ['tick', 8.0], ['ticks', 200, 50]],
   resettle5: [...start(c5, 300.0, 2.5), ['push', 2.0, 1.0], ['ticks', 300, 100], ['push', 0.0, 0.0], ['settle', 60, 1700.0], ['ticks', 100, 50]],
   vacuum5: [...start(c5, 300.0, 2.5), ['lid', 2], ['heat', HEAT], ['faces', TOP, 260.0], ['aim', 0.5, 1.05], ['ticks', 3000, 500]],
@@ -44,7 +53,7 @@ export const SCRIPTS = {
   // the bench column: water that boils until it freezes when its vapour is pumped away (the long run)
   pump: [['box', 1, 1, 9, 0.01, 0.01, 0.01], ['pool', 300.0, 3.0], ['settle', 300, 1700.0], ['lid', 2], ['aim', 300.0, 1.02], ['until', 12.0, 0], ['until', 24.0, 0], ['until', 36.0, 0], ['until', 40.0, 0]],
 };
-export const SHORT = ['rest5', 'freeze5', 'boil5', 'triple5', 'ice6_5', 'ice7_5', 'sc5', 'sc5b', 'slosh5', 'pull5', 'vent5', 'vacuum5', 'seal5', 'hot5', 'cold5', 'walls5', 'odd', 'bench', 'resettle5', 'repool5', 'big5', 'off5', 'clip5'];
+export const SHORT = ['rest5', 'freeze5', 'boil5', 'triple5', 'ice6_5', 'ice7_5', 'sc5', 'sc5b', 'slosh5', 'pull5', 'vent5', 'vacuum5', 'seal5', 'hot5', 'cold5', 'walls5', 'odd', 'bench', 'resettle5', 'repool5', 'big5', 'off5', 'clip5', 'shallow5', 'aloft', 'rise'];
 export const SCENES = ['rest9', 'wave9', 'wave15', 'freeze9', 'boil9', 'triple9', 'ice6_9', 'ice7_9', 'sc9', 'pump'];
 // Run a script on K, which has the flow's calls. rec(label, K) is called at every record; each(K) after every tick.
 export function run(K, script, rec, each) {

@@ -271,6 +271,33 @@
 ["tick 150","132cb1eafb8b8c9d",1651],
 ["ticks 200","6c1b772efb08170f",1701]
 ],
+"shallow5":[
+["box","d82f3f8097e656f7",0],
+["pool","2216f7a871ed702c",0],
+["settle","7461ee23d2285e49",0],
+["ticks 40","8688cf7bad9cb095",40],
+["pool","d859032363ca8168",40],
+["settle","b855e53c3984b33e",40],
+["tick 20","7a187e57fa73ed86",60],
+["tick 40","34d093a468d8b02a",80],
+["ticks 60","4d3ed8be6801b74e",100]
+],
+"aloft":[
+["box","f9acf64c4c5b8077",0],
+["pool","b2a8abdbeff8d13f",0],
+["settle","efec4ed1931b7c9e",0],
+["tick 100","2fe6d109408f347b",100],
+["tick 200","864c98657e1729ee",200],
+["ticks 300","131bffa16dc6fcff",300]
+],
+"rise":[
+["box","f98bfe1baec83177",0],
+["pool","5145b6beea054d15",0],
+["settle","52dbde44cc91f682",0],
+["tick 100","996fd8575bc8dd96",100],
+["tick 200","2f996e3a36dff08f",200],
+["ticks 300","24a05f6234052b90",300]
+],
 "refuse":[
 ["boot","0000000000000000",0],
 ["held","282d1e54d0dfe9ac",20],

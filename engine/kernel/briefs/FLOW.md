@@ -419,6 +419,12 @@ for the one above. Momentum reaches the faces of those two layers: a composite t
 mass to its upper face, and the kick acts on a face with mass on either side. Falling water reaches one layer.
 So a layer with two still layers on each side sees still neighbours through the whole tick.
 
+Read. `rest5f.mjs` builds the kernel's text with no layer ever at rest and runs both modules on random scripts
+(boxes of 1 to 3 a side and 9 to 27 layers, pools, lids, held faces, the medium aimed from 0.5 Pa to 260 atm,
+pulls and pushes): at every record of 3,000 scripts the two digests are equal. With one still layer on each side
+in place of two, 6 of the first 1,200 part; with `IZ` not filled, 54 of them. The gate's own scripts for the rule
+are `shallow5`, `aloft` and `rise` (B13).
+
 **B11. The calls.** Each is refused with code 4 unless `fl5 = 1`, but `f_begin` (B3); then with code 3 for an
 integer out of its range; then with code 2 for a number.
 
@@ -539,10 +545,23 @@ A record is also taken after `box`, `pool`, `settle` and `tick`. `start(n)` is `
 | `big5` | `heat HEAT`; `faces 000010, 640.0`; `ticks 1500, 500`; `tick 8.0`; `ticks 200, 50` |
 | `off5` | `aim 7.0e9, 1.5`; `ticks 150, 50`; `aim ATM, 1.5`; `ticks 150, 50` |
 | `clip5` | `push 5.0, 3.0`; `ticks 100, 50`; `push 0.0, 0.0`; `tick 8.0`; `ticks 200, 50` |
+| `shallow5` | in place of `start`: `box` of the cube of 5; `pool 300.0, 4.5`; `settle 300, 1700.0`. Then `heat HEAT`; `faces 111111, 350.0`; `ticks 40, 0`; `pool 300.0, 0.5`; `settle 300, 1700.0`; `ticks 60, 20` |
+| `aloft` | in place of `start`: `box 1, 1, 18, 0.01, 0.01, 0.01`; `pool 274.0, 1.5`; `settle 300, 1700.0`. Then `heat HEAT`; `faces 111111, 450.0`; `aim 10.0·ATM, 1.05`; `ticks 300, 100` |
+| `rise` | in place of `start`: `box 1, 1, 9, 0.01, 0.01, 0.01`; `pool 274.0, 1.0`; `settle 300, 1700.0`. Then `heat HEAT`; `faces 000001, 201.0`; `aim 0.5, 1.05`; `ticks 300, 100` |
 
 `big5`, `off5` and `clip5` are there to break things: a tick three hundred times too long, a medium pressed past
 the sheet's end, a push of half a pull. In them composites leave the sheet, amounts are refused and empty
 composites fill in one tick; the ledgers stay 0.
+
+`shallow5`, `aloft` and `rise` are there for the layers at rest (B10a) and for a held floor under a shared
+composite. In `shallow5` the pool is laid again half a layer deep with every face held: the layers the water left
+are at rest and their scratch holds the heat of their last tick, and the floor touches a composite that is not
+full. In `aloft` the medium rises over a tall column and water is left at the lid over empty layers: a layer at
+rest has a layer over it that is not. In `rise` the medium falls to 0.5 Pa over a column with a cold top: at tick
+250 water flies from the third layer into the fourth, the read finds the fourth full of steam, the steam leaves
+for the fifth, and the fifth's lower face takes its momentum, two layers past the layers that were not still.
+They were found by running three planted modules beside the unplanted one on random scripts, each record's
+digest against the other's: one layer of margin, `IZ` not filled, the stale heat added.
 
 *The scenes*, each after `start(9)` unless said:
 
@@ -565,7 +584,8 @@ A scene's `faces` with the mask 000010 after 000001 frees the top and holds the 
 1.0, 1.0, ATM, G0)` (−2, 1); `f_pool(300.0, 1.0)`, `f_settle(1, 1700.0)`, `f_tick(1.0)`, `f_ticks(1)`,
 `f_medium(ATM)`, `f_pull(1.0)`, `f_push(0.0, 0.0)`, `f_face(0, 0, 0.0)`, `f_heat(1.0)`, `f_lid(1)`, `f_guard(0.0,
 0.0)` (each −2, 4); `f_dt()`, `f_time()` (0.0), `f_digest()`, `f_count(0)` (0). The sheet is booted. `f_begin`
-with the same arguments but, one at a time: `nx = 0`, `ny = 28`, `nz = −1` (each −2, 3); `dx = 0.0`, `dy = NaN`,
+with the same arguments but, one at a time: `nx = 0`, `nx = 28`, `ny = 28`, `ny = 0`, `nz = −1`, `nz = 28` (each
+−2, 3); `dx = 0.0`, `dy = NaN`,
 `dz = −1.0`, `pamb = 0.0`, `pamb = +∞`, `g = −1.0`, `g = NaN` (each −2, 2); `f_pool(300.0, 1.0)` (−2, 4). Then
 `box` of the cube of 5, `pool 300.0, 2.5`, `f_settle(50, 1700.0)`, `f_ticks(20)`: a state is held. Refused, each
 leaving the digest as it was: `f_pool(NaN, 1.0)`, `f_pool(0.0, 1.0)`, `f_pool(300.0, NaN)` (−2, 2); `f_pool(900.0,
@@ -578,7 +598,7 @@ leaving the digest as it was: `f_pool(NaN, 1.0)`, `f_pool(0.0, 1.0)`, `f_pool(30
 state: `f_begin(1, 1, 3, 1.0, 1.0, 1.0e7, ATM, G0)` (0) and `f_pool(300.0, 2.5e7)` (−2, 5), the digest as
 `f_begin` left it. Then answers that are no refusal: `f_pull(G0)` and `f_medium(ATM)`, which change nothing;
 `f_face(0, 0, NaN)`; `f_ticks(0)`; `f_settle(0, 1700.0)`; `f_pool(300.0, −5.0)`, an empty box (each 0);
-`f_ticks(2)` (2). 71 calls; `f_refusals` reads 54 at the end. Records after the boot, with the state held, after
+`f_ticks(2)` (2). 74 calls; `f_refusals` reads 57 at the end. Records after the boot, with the state held, after
 the thirty refused calls, after the tall box, after its refused pool and at the end.
 
 **B14. The records** (`PINS5F_SHAPE.md`). For every short script and for `refuse`, the *chain*: one FNV-1a 64
@@ -601,13 +621,20 @@ stand for every script whose stores stay under 2^53: all but `off5` and `clip5`.
 
 **B16. The cost's program.** `step_time5f.mjs` lays the cube at 27 a side and runs nine scripts to the water's
 150 s: the scenes `rest9`, `wave9`, `freeze9`, `boil9`, `triple9`, `ice6_9`, `ice7_9` and `sc9` on `start(27)`,
-and `thaw`: `freeze9`'s steps to 120 s, then its floor at 640 K to 270 s, timed from 120 s. It records, for each,
-the ticks, the host's seconds a second of the water in windows of 10 s of the water, and the time a composite a
-tick.
+and `thaw`: `freeze9`'s steps to 120 s, then its floor at 640 K to 270 s, timed from 120 s. A tick at 27 a side is
+a third of a tick at 9, so an aiming step's factor is taken a third as far, `1.0 + (factor − 1.0)·(9.0/27.0)`:
+the medium's pressure moves as fast in the water's time as in the scene. It records, for each, the ticks, the
+host's seconds a second of the water in windows of 10 s of the water, the time a composite a tick, and the three
+counts `off`, `isoFail` and `bad`. The host's seconds are the process's own processor time, so three scripts can
+be timed at once on a host of four cores: F14 runs three processes, `ice7_9`, `rest9`, `wave9` in one, `freeze9`,
+`boil9`, `sc9` in the next, `ice6_9`, `triple9`, `thaw` in the third. (A script timed alone and with two others
+beside it read within the host's own scatter, a tenth to a fifth.)
 
 ## 5. Done when
 
-`gate5f.mjs`; F0 is `cargo test --release -p holon-kernel-ref --test kernel5f_ref`. The scenes' readings are
+`gate5f.mjs` (`--no-cost` leaves F14 unread, `--no-phases` leaves out F2's run of `gate5p.mjs`, `--first` stops
+at the first red test; the last two are the planted faults'); F0 is `cargo test --release -p holon-kernel-ref
+--test kernel5f_ref`. The scenes' readings are
 `scenes5f.mjs` and their tests `checks5f.mjs`: a layer's ice and steam by mass, the centre of mass along x, the
 weight law, the periods between a series' upward crossings of zero. Each was green on the reference before this
 brief; its reading is beside it.
@@ -616,7 +643,7 @@ brief; its reading is beside it.
 |---|---|
 | F0 the referee | (a) `pins5f.json` is what this flow computes, and `pins5p.json`, written again by the changed referee, is byte-unchanged (the pin files from `pins5.json` to `pins5t.json` are written again by W0, C0 and the CI blocks of their tiers); (b) each of the five ledgers is 0 after every call of every script, scene and `refuse`, in the referee's own 128 bits; (c) at every record of every script and scene but `off5` and `clip5` the digest and the ticks are `ref5f.json`'s; (d) no kept number is a NaN after any call of any script but `off5` and `clip5`. Beside them: `refuse` gives B13's returns and codes and no refused call moves a kept number, and the referee's four planted faults (B15) are caught |
 | F1 bits | the module equals the referee's pins: the chain at every record of every short script and of `refuse`; every record in full, of every script and scene |
-| F2 nothing moved | the five older modules and their fragments are the committed bytes; `gate5p.mjs --no-cost` on `kernel_s5f.wasm` reads P1 to P6 green (its P7 is the phases module's regime, 1,041 pages and its own exports; this module's is F13); in every script the memory below 0x4110000 is, after the last call, what it was after the boot but for the reader's words at `$PH5`; every byte of the flow's words that B2 does not name is 0; every entry of a kept array past the box's is 0 |
+| F2 nothing moved | the five older modules and their fragments are the committed bytes (`pins5f.sha256`); `gate5p.mjs --no-cost` on `kernel_s5f.wasm` reads P1 to P6 green (its P7 is the phases module's regime, 1,041 pages and its own exports; this module's is F13); in every script the memory below 0x4110000 is, after the last call, what it was after the boot but for the reader's words at `$PH5`; every byte of the flow's words that B2 does not name is 0; every entry of a kept array past the box's is 0 |
 | F3 the ledgers | after every call of every short script, and at every record of every scene: the five ledgers summed by the gate in its own integers from the stores, the accounts and the bases in memory are each 0, and `f_book` reads the same |
 | F4 rest | `rest9` at its end: every `PX` and `PY` is 0; no `PZ` is over 2 units in size (1); `weightLaw ≤ 1e-10` (8.5e-13): a face at rest leaves its two pressures apart by under 1.5 units of impulse a tick, 1.4e-5 Pa, which over the pool's faces is under 1e-10 of the least pressure; every composite within 1e-6 K of 300 K (1.1e-12 K) |
 | F5 waves | `wave9` and `wave15`, with `x` the centre of mass after every tick and `bar = 0.5·(π/n)²`, half the square of the wave's phase across one composite (6.1% and 2.2%): five periods or more after 8 s; their mean within `bar` of `T = 2π/sqrt(G0·κ·tanh(κ·H))`, `κ = π/L`, `L = n·dx`, `H = 0.5·n·dz`, 45.663 s (1.04% and 0.42% under); every period within `bar` of the mean; the greatest `abs(x)` of the first `T` after 8 s within `bar` of `(0.5/G0)·L²/(12·H)·(96/π⁴)·sqrt(2·(1 − cos(2π·8/T)))`, the first mode of a basin pushed for 8 s, 10.372 m (10.321 m and 10.363 m); the greatest of the sixth `T` at least half the first's (0.81 and 0.86); no ice, no steam, every composite within 1 K of 300 K |
@@ -630,29 +657,43 @@ brief; its reading is beside it.
 | F13 regime | no imports; the validator's flags pass; memory `1179 1179`; every base B1's; every region pairwise disjoint and inside the memory; the exports are the phases' and §1's |
 | F14 cost | B16's nine scripts at 27 a side: in each, the host's seconds are at most the water's, over the whole script and in every window of 10 s |
 
-**Planted faults** (`plants5f.mjs`; caught when any test is red; a plant nothing catches is a missing test). In the
-kernel's text, one at a time: the velocity of a z face with both shares 0.5; a thin face's momentum dropped and not
-booked; the Courant clip at 0.6; the donor taken downwind; a falling layer's flux without the water's volume;
-flying water rising at the face's speed; the limiter not applied to the energy; a z face at rest between two full
-composites counted dry; x momentum carried with the far face's speed; a wall's carried momentum not booked; `G2`
-rounded on its own; the medium's term with its sign turned; an emptied composite's energy not booked; the read's
-motion with 0.5 on a level face; the height left in the energy read; an open top not seen under a shared
-composite in flight; a full composite under the medium's pressure kept full though open; `E += QV` left out when
-a full composite turns shared; `lostE += QV` left out when a full one is found empty; the squeeze term without its
-linear part; a settled shared composite's level pressure without its half weight; the moved share's momentum not
-booked at the floor; `IZ` from the level pressure; the pull added on a z face; a push's work not booked; a wall's
-impulse not booked; a held face keeping its momentum; the damp's energy not booked; steam's speed not capped;
-steam rising though the face already rises faster; the condenser returning at the steam's own enthalpy; a sealed
-lid venting; the heavy phase sinking from 1.0 and not 1.02; the sinking phase's energy at the lower layer's
-height; a pair's heat not capped; a pair's heat added to both; the floor's touch with the composite's full
-height; the top's touch on an empty top composite; the hot guard with its sign turned; a guard counted and no
-energy moved; `f_medium` not moving a shared composite's energy; `f_medium` keeping the old `QV`; `f_pull` not
-booked; `f_pool` keeping the momentum; `f_pool` keeping the accounts; `f_settle` keeping its time; `f_ticks` with
-the tick before's `dt`; `f_dt` without its floor; `f_begin` laying 28 a side; a refused call changing the lid; the
-digest without the accounts; an account's carry dropped; `f_book` without the full composites' `QV`. Four more, so
-that each part of F2 and F14 has a fault that turns it red: an older module with one byte changed; a tick writing
-the phases' first word; an entry past the box written; an idle loop in every tick, read with the cost. The list
-is made exact when the kernel's text stands: one plant for every rule of B4 to B12.
+**Planted faults** (`plants5f.mjs`; caught when any test is red; a plant nothing catches is a missing test).
+Sixty-eight, in the kernel's text, one at a time. The velocities and the transport (B4, B5): the velocity of a z
+face with both shares 0.5; a thin face's momentum dropped and not booked; the Courant clip at 0.6; the donor taken
+downwind; a falling layer's flux without the water's volume; flying water rising at the face's speed; the limiter
+not applied to the energy; a z face at rest between two full composites counted dry; x momentum carried with the
+far face's speed; y momentum carried with the far face's speed; a wall's carried momentum not booked; `G2`
+rounded on its own; the medium's term with its sign turned; an emptied composite's energy not booked; the carried
+z momentum not added to its face. The read (B6): the read's motion with 0.5 on a level face; the height left in
+the energy read; an open top not seen under a shared composite in flight; a full composite under the medium's
+pressure kept full though open; `E += QV` left out when a full composite turns shared; `lostE += QV` left out
+when a full one is found empty; the squeeze term without its linear part; a settled shared composite's level
+pressure without its half weight; the moved share's momentum not booked at the floor. The kick (B7): `IZ` from
+the level pressure; the pull added on a z face; a push's work not booked; a wall's impulse not booked; a held
+face keeping its momentum; the damp's energy not booked. The exchange (B8): steam's speed not capped; steam
+rising though the face already rises faster; the condenser returning at the steam's own enthalpy; a sealed lid
+venting; the heavy phase sinking from 1.0 and not 1.02; the sinking phase's energy at the lower layer's height.
+Conduction and the guards (B9, B10): a pair's heat not capped; a pair's heat added to both; the floor's touch with
+the composite's full height; the top's touch on an empty top composite; the hot guard with its sign turned; a
+guard counted and no energy moved. The layers at rest (B10a): a layer at rest with one still layer on each side;
+a layer over the floor's counted still whatever it holds; the fluxes under a layer at rest not cleared; a layer
+at rest keeping the old medium's pressure; the walls' impulses of a layer at rest not booked; the impulse of a
+layer at rest not left for the layer over it; a layer at rest given the heat an earlier tick left; the layers at
+rest kept past the tick. The arithmetic: `N` by one addition up to 2^53; an account's carry dropped. The calls
+and the readings (B11, B12): `f_medium` not moving a shared composite's energy; `f_medium` keeping the old `QV`;
+`f_pull` not booked; `f_pool` keeping the momentum; `f_pool` keeping the accounts; `f_settle` keeping its time;
+`f_ticks` with the tick before's `dt`; `f_dt` without its floor; `f_begin` laying 28 composites along x; a
+refused call changing the lid; the digest without the accounts; `f_book` without the full composites' `QV`. Four
+more, so that each part of F2 and F14 has a fault that turns it red: an older module with one byte changed; a
+tick writing a byte below the flow's words and outside the reader's; an entry past the box written; an idle loop
+in every tick, read with the cost. The idle loop is read against the unplanted module's own cost: it is caught
+when F14 is red and a script the unplanted module runs under the water's time runs over it.
+
+The first run of the faults, the idle loop left out, caught 62 of 67. Five were missed, and each was a missing test: the floor's
+touch at full height (no held floor stood under a shared composite); one still layer on each side, the impulse
+not left, the stale heat added (no script had water two layers past the moving water in one tick, water over
+empty layers, or a layer at rest that had held heat); and 28 composites along x (`refuse` asked 28 of `ny`
+alone). `shallow5`, `aloft`, `rise` and three calls of `refuse` are those tests (B13).
 
 ## 6. First measurements
 

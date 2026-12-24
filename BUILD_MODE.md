@@ -224,7 +224,7 @@ what the clock leaves out: the mass of a composite, its momentum and its pressur
 JavaScript prototype of items 1 and 2, in floating point, and claims no certified result. Item 1 is built in the
 kernel (`engine/kernel/kernel_s5p.wasm`) on the sheet of published values the page reads
 (`engine/kernel/sheet5.bin`); the page reads that sheet in JavaScript and does not run the module. Item 2 has its
-brief (`engine/kernel/briefs/FLOW.md`), its referee and its kernel's text, which gives the referee's record at every record of its 34 scripts; its gate is not written. In the prototype heat enters and leaves through the cube's six
+brief (`engine/kernel/briefs/FLOW.md`), its referee, its kernel's text, which gives the referee's record at every record of its 37 scripts, and its gate, 13 of 13 tests green without the cost; its planted faults' run, its cost's record and its results are not written. In the prototype heat enters and leaves through the cube's six
 faces alone, each held at a temperature or closed, as the clock's faces are. Ice grows down from a top face held at
 213 K, steam forms at a floor held at 640 K, three phases stand together at 273.16 K under 0.006 atm, and ices VI
 and VII form under 12,000 and 50,000 atm. Its waves slosh and do not overturn: a cell is 105 m across. The picture

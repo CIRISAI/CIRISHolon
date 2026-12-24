@@ -247,7 +247,7 @@ fn refuse_is_the_briefs_list() {
             }
         }
     }
-    assert_eq!((calls, refused, f.f_refusals()), (71, 54, 54), "refuse's calls and refusals");
+    assert_eq!((calls, refused, f.f_refusals()), (74, 57, 57), "refuse's calls and refusals");
     assert_eq!(held, 31, "thirty calls refused with a state held, and the tall box's pool");
     let p = played().iter().find(|p| p.rec.name == "refuse").expect("refuse is played");
     let labels: Vec<&str> = p.rec.recs.iter().map(|r| r.label.as_str()).collect();
@@ -256,9 +256,9 @@ fn refuse_is_the_briefs_list() {
     assert_eq!(at("boot").digest, 0, "no box laid: the digest reads 0");
     assert!(at("held").digest == at("refused").digest && at("held").state == at("refused").state, "the thirty refused calls leave the state");
     assert!(at("tall").digest == at("tall refused").digest && at("tall").state == at("tall refused").state, "the tall box's refused pool leaves the state");
-    assert_eq!(p.rec.answers.len(), 71);
+    assert_eq!(p.rec.answers.len(), 74);
     println!(
-        "refuse: 71 calls, 54 refused, each with the brief's return and code; the 31 refused with a box laid leave the digest, the state hash, the counts and the ledgers as they were"
+        "refuse: 74 calls, 57 refused, each with the brief's return and code; the 31 refused with a box laid leave the digest, the state hash, the counts and the ledgers as they were"
     );
 }
 

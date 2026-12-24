@@ -12,6 +12,7 @@ pub mod origin_engine;
 
 pub mod beat;
 pub mod data;
+pub mod kproc;
 pub mod rng;
 pub mod run;
 pub mod sha256;

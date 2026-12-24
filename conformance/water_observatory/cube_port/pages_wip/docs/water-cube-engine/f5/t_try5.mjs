@@ -2,7 +2,7 @@
 import { bootSheet, coverage, CV } from './flow5.mjs';
 import { SHEET } from './paths.mjs';
 import { FlowModel } from './flow_model.mjs';
-import { run, cube, ATM } from './scripts5f.mjs';
+import { run, cube, ATM } from '../../../../../../../engine/kernel/scripts5f.mjs';
 const ph = bootSheet(SHEET);
 const steps = JSON.parse(process.argv[2]); const n = +(process.argv[3] || 5); const script = [['box', ...cube(n)], ['pool', 300.0, 0.5 * n], ['settle', 300, 1700.0], ...steps];
 CV.fill(0); const K = new FlowModel(ph); let first = null; const big = { M: 0, E: 0, PX: 0, PY: 0, PZ: 0 };

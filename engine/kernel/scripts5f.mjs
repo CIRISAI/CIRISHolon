@@ -1,4 +1,4 @@
-// The flow's scripts (engine/kernel/briefs/FLOW.md, B12): each is a list of steps on the flow's calls, run the same way
+// The flow's scripts (engine/kernel/briefs/FLOW.md, B13): each is a list of steps on the flow's calls, run the same way
 // on the JavaScript reference, on the referee and on the kernel. Every number a script computes is one IEEE operation
 // at a time, as written here.
 export const ATM = 101325.0, G0 = 9.80665, A24 = 94143178827.0 * 6.210328e-10;
@@ -44,8 +44,8 @@ export const SCRIPTS = {
   // the bench column: water that boils until it freezes when its vapour is pumped away (the long run)
   pump: [['box', 1, 1, 9, 0.01, 0.01, 0.01], ['pool', 300.0, 3.0], ['settle', 300, 1700.0], ['lid', 2], ['aim', 300.0, 1.02], ['until', 12.0, 0], ['until', 24.0, 0], ['until', 36.0, 0], ['until', 40.0, 0]],
 };
-export const SHORT = ['rest5', 'freeze5', 'boil5', 'triple5', 'ice6_5', 'ice7_5', 'sc5', 'slosh5', 'pull5', 'vent5', 'seal5', 'walls5', 'hot5', 'cold5', 'odd', 'bench', 'off5', 'clip5', 'big5', 'resettle5', 'vacuum5', 'sc5b', 'repool5'];
-export const SCENES = ['rest9', 'wave9', 'freeze9', 'boil9', 'triple9', 'ice6_9', 'ice7_9', 'sc9', 'wave15'];
+export const SHORT = ['rest5', 'freeze5', 'boil5', 'triple5', 'ice6_5', 'ice7_5', 'sc5', 'sc5b', 'slosh5', 'pull5', 'vent5', 'vacuum5', 'seal5', 'hot5', 'cold5', 'walls5', 'odd', 'bench', 'resettle5', 'repool5', 'big5', 'off5', 'clip5'];
+export const SCENES = ['rest9', 'wave9', 'wave15', 'freeze9', 'boil9', 'triple9', 'ice6_9', 'ice7_9', 'sc9', 'pump'];
 // Run a script on K, which has the flow's calls. rec(label, K) is called at every record; each(K) after every tick.
 export function run(K, script, rec, each) {
   let pamb = ATM, aim = ATM, factor = 1.02, dz = 0;

@@ -2,7 +2,7 @@
 import { bootSheet, coverage, CV } from './flow5.mjs';
 import { SHEET } from './paths.mjs';
 import { FlowModel } from './flow_model.mjs';
-import { SCRIPTS, run } from './scripts5f.mjs';
+import { SCRIPTS, run } from '../../../../../../../engine/kernel/scripts5f.mjs';
 const names = process.argv.slice(2); const ph = bootSheet(SHEET);
 const per = {}; const tot = new Float64Array(CV.length);
 for (const name of names) { CV.fill(0); const K = new FlowModel(ph); run(K, SCRIPTS[name], () => {}, null); per[name] = Array.from(CV); for (let i = 0; i < CV.length; i++) tot[i] += CV[i];

@@ -76,7 +76,7 @@ side.
 | `ice6`, six faces at 310 K, 12,000 atm | ice VI 21.1% at 90 s, 52.2% at 120 s, 79.5% at 150 s, 95.0% at 180 s, all at 210 s, at 310.0 K to 311.0 K |
 | `ice7`, six faces at 450 K, 50,000 atm | ice VII 94.0% at 60 s and all at 150 s, at 450.0 K |
 | `sc`, six faces at 665 K, 260 atm | every composite full of one fluid from 90 s; 664.5 K to 668.3 K at 150 s |
-| `pump`, a column of 9 composites of 1 cm, water in 3, the lid venting to 300 Pa | 37.6% ice at 12 s with the liquid at 273.2 K to 274.1 K; 84.2% at 24 s; all ice at 264.8 K at 36 s; 19.4% of the water gone at 40 s; 12,204,565 ticks |
+| `pump`, a column of 9 composites of 1 cm, water in 3, the lid venting to 300 Pa | 37.6% ice at 12 s with the liquid at 273.2 K to 274.1 K; 84.2% at 24 s; all ice at 264.8 K at 36 s; 16.3% of the water gone at 40 s; 12,204,565 ticks |
 
 In every run: 0 reads off the sheet, 0 amounts refused, and each of the five ledgers 0 after every tick.
 
@@ -287,7 +287,7 @@ O[0]`; `VS ← O[2]`; `phi = O[2]/v`; `PHI ← phi < 1 ? phi : 1.0`; `VW ← O[2
 `sup` holds where `g > 0` and (`k = 0` or `ST[c − SZ] = 2`); `SET ← sup`; `P`, `PT ← pamb`; `Q ← 0.0`; `PL ← sup ?
 pamb + 0.5·g·PHI[c]·m·dz : pamb`.
 
-*Off.* `off ← off + 1`; `offc ← c`; no other word of the composite changes.
+*Off.* `off ← off + 1`; `offc ← c`. The composite keeps its state and every word but `KS[c]`, written above.
 
 *The phases* of a read that answered with element `e`: `fv`, `fl`, `fi`, `xv`, `xi`, `xl`, `ul`, `xh`, `uh ←
 0.0`; `vl ← 0.0`; `vh ← +∞`; `ice ← 0`; `pl ← −1`. For `j` = 0, 1, 2 with `p` the element's phase `A`, `B`, `C`:
@@ -430,7 +430,8 @@ integer out of its range; then with code 2 for a number.
   Then for every composite of layer `k`: `M ← cm[k]`, `E ← ce[k]`, `ST ← cs[k]`, `VS ← tv`; every `PX`, `PY`, `PZ
   ← 0`; every `ELV`, `ELP ← −1`; `vel`; `read`; `vel`; every account `← 0`; the bases: `ΣM`; `ΣE` and `QV` once
   for every full composite; `ΣPX`; `ΣPY`; `ΣPZ`, each in 128 bits. Every other array keeps what it held, and so do
-  the time and the counts. 0. A refused pool has changed the reader's words and the column, and nothing else.
+  the time and the counts. 0. A refused pool has changed the reader's words and the column, and nothing else:
+  `bad` is set back to what it was before the column.
 - `f_settle(steps i32; speed f64) → i32`: 3 unless `steps ≥ 0`; 2 unless `speed` is `fin` and over 0. `hold ← 1`;
   `damp ← 0.05`; `steps` ticks of `cfl/(speed·kk)`; `hold ← 0`; `damp ← 0.0`; `time` and `ticks` are set back to
   what they were; for every face, `tp[0] += PX[f]` and `PX[f] ← 0`, and so `PY` with `tp[1]` and `PZ` with
@@ -561,13 +562,16 @@ that takes, after each call, its return (four bytes; a reading's eight), `fwhy`,
 hash*, FNV-1a 64 over the box's entries of the kept arrays in B12's order, each in its little-endian bytes. The
 scenes and `pump` have no chain.
 
-**B15. The referee.** `Mirror` gains the flow in `src/water5/flow.rs`, held the other way: no scratch arrays laid
-in a memory, a pass's amounts in vectors of its own, the accounts and the ledgers in `i128`. It calls its own
-reader (`phase.rs`). `examples/pin5f.rs` writes `kernel/pins5f.json`; `tests/kernel5f_ref.rs` is F0. Before the
-referee the brief's rules were run once in JavaScript, integers held in doubles
-(`conformance/water_observatory/cube_port/pages_wip/docs/water-cube-engine/f5/`); its digests at every record are
-`kernel/ref5f.json`, written by that program on the kernel's own reader, and they stand for every script whose
-stores stay under 2^53: all but `off5` and `clip5`.
+**B15. The referee.** The flow is `Flow` in `src/water5/flow.rs`, held the other way: vectors of the box's own
+size and no memory laid, a pass's amounts in vectors of its own, the accounts and the ledgers in `i128`. It calls
+its own reader (`phase.rs`). The scripts and `refuse` are `src/water5f.rs`; `examples/pin5f.rs` writes
+`kernel/pins5f.json`; `tests/kernel5f_ref.rs` is F0. The referee has four planted faults of its own, one for each
+of F0's parts: a full composite found empty and not booked, and the fourth part of a sideways carry rounded on its
+own (a ledger opens); a velocity formed on a face with no mass (a NaN); a slip of 0.5 (the digest leaves the
+reference's with every ledger at 0). Before the referee the brief's rules were run once in JavaScript, integers
+held in doubles (`conformance/water_observatory/cube_port/pages_wip/docs/water-cube-engine/f5/`); its digests at
+every record are `kernel/ref5f.json`, written by that folder's `ref5f.mjs` on the kernel's own reader, and they
+stand for every script whose stores stay under 2^53: all but `off5` and `clip5`.
 
 **B16. The cost's program.** `step_time5f.mjs` lays the cube at 27 a side and runs nine scripts to the water's
 150 s: the scenes `rest9`, `wave9`, `freeze9`, `boil9`, `triple9`, `ice6_9`, `ice7_9` and `sc9` on `start(27)`,
@@ -584,7 +588,7 @@ brief; its reading is beside it.
 
 | test | green iff |
 |---|---|
-| F0 the referee | (a) every pin file from `pins5.json` to `pins5p.json`, written again by the changed referee, is byte-unchanged, and `pins5f.json` is what this flow computes; (b) each of the five ledgers is 0 after every call of every script, scene and `refuse`, in the referee's own 128 bits; (c) at every record of every script and scene but `off5` and `clip5` the digest is `ref5f.json`'s; (d) no kept number is a NaN in any script but `off5` and `clip5` |
+| F0 the referee | (a) `pins5f.json` is what this flow computes, and `pins5p.json`, written again by the changed referee, is byte-unchanged (the pin files from `pins5.json` to `pins5t.json` are written again by W0, C0 and the CI blocks of their tiers); (b) each of the five ledgers is 0 after every call of every script, scene and `refuse`, in the referee's own 128 bits; (c) at every record of every script and scene but `off5` and `clip5` the digest and the ticks are `ref5f.json`'s; (d) no kept number is a NaN after any call of any script but `off5` and `clip5`. Beside them: `refuse` gives B13's returns and codes and no refused call moves a kept number, and the referee's four planted faults (B15) are caught |
 | F1 bits | the module equals the referee's pins: the chain at every record of every short script and of `refuse`; every record in full, of every script and scene |
 | F2 nothing moved | the five older modules and their fragments are the committed bytes; `gate5p.mjs --no-cost` on `kernel_s5f.wasm` reads P1 to P7 green; in every script the memory below 0x4110000 is, after the last call, what it was after the boot but for the reader's words at `$PH5`; every byte of the flow's words that B2 does not name is 0; every entry of a kept array past the box's is 0 |
 | F3 the ledgers | after every call of every short script, and at every record of every scene: the five ledgers summed by the gate in its own integers from the stores, the accounts and the bases in memory are each 0, and `f_book` reads the same |
@@ -596,7 +600,7 @@ brief; its reading is beside it.
 | F9 dense ices, one fluid | `ice6_9`: the medium at `12000.0·ATM`; the ice's share rises over the six records (1.8%, 21.1%, 52.2%, 79.5%, 95.0%, 100%); 99.9% or more at 210 s; the only ice is phase 4; every composite within 1 K of 310 K (310.00 K to 310.95 K). `ice7_9`: the medium at `50000.0·ATM`; 90% ice or more at 60 s (94.0%) and 99.9% or more at 150 s; the only ice is phase 5; every composite within 0.05 K of 450 K (449.981 K to 450.011 K). `sc9`: the medium at `260.0·ATM`; steam at 60 s; at 90 and 150 s all 729 composites full; at 150 s the lightest phase's share is 1 within 1e-9 in every composite, and each is within 5 K of 665 K (664.5 K to 668.3 K) |
 | F10 the pump | `pump`: the medium at 300 Pa; the ice's share rises over 12, 24 and 36 s (37.6%, 84.2%, 100%); at 36 s it is 99.9% or more and no composite is at 273.15 K or over (264.80 K to 264.84 K); the six faces' accounts and `lid` are 0 and `outE` is over 0; the water gone at 36 s, `outM/(outM + ΣM)`, is within a tenth of `q/(q + Lv)`, the heat that cooling and freezing a kilogram gives over what a kilogram of vapour takes: `q = 4186·(300 − 273.15) + 333,600 + 2100·(273.15 − T)`, `T` the warmest composite, `Lv = 2,501,000 − 4186·(300 − 273.15)` (16.26% against 16.25%) |
 | F11 kept and clean | in every scene but `pump`, `vent5`'s kind: `outM` is 0 and `lostM` is under a millionth of the water (6.3e-8 at most); in every scene `off`, `isoFail` and `bad` are 0 |
-| F12 the refusals | `refuse`: every return, `fwhy` and `frefusals` as B13 counts them; the thirty calls refused with a state held leave the digest, every kept array and every word but those two as they were; so does the tall box's refused pool |
+| F12 the refusals | `refuse`: every return, `fwhy` and `frefusals` as B13 counts them; the thirty calls refused with a state held leave the digest, every kept array and every word of the flow but those two and the pool's column as they were; so does the tall box's refused pool |
 | F13 regime | no imports; the validator's flags pass; memory `1179 1179`; every base B1's; every region pairwise disjoint and inside the memory; the exports are the phases' and §1's |
 | F14 cost | B16's nine scripts at 27 a side: in each, the host's seconds are at most the water's, over the whole script and in every window of 10 s |
 

@@ -34,6 +34,9 @@ pub mod clock;
 // S5p (kernel/briefs/PHASES.md): water's state read from a composite's volume and energy on the sheet. It reads
 // none of the fields below.
 pub mod phase;
+// S5f (kernel/briefs/FLOW.md): mass, energy and momentum moved between composites as whole numbers, each
+// composite's state read through `phase`. It reads none of the fields below.
+pub mod flow;
 // S5w (Amendment 26): the window on the folded cube. A child module, so that it reads and writes the fields
 // below as `$m_walk_*` reads and writes the kernel's memory.
 mod walk;

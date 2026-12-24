@@ -2,8 +2,8 @@
 import { bootSheet } from './flow5.mjs';
 import { SHEET } from './paths.mjs';
 import { FlowModel } from './flow_model.mjs';
-import { SCRIPTS, run, G0 } from './scripts5f.mjs';
-import { shares, layers, xCentre, weightLaw, sloshPeriod, periods } from './scenes5f.mjs';
+import { SCRIPTS, run, G0 } from '../../../../../../../engine/kernel/scripts5f.mjs';
+import { shares, layers, xCentre, weightLaw, sloshPeriod, periods } from '../../../../../../../engine/kernel/scenes5f.mjs';
 const ph = bootSheet(SHEET);
 const view = (F) => ({ nx: F.nx, ny: F.ny, nz: F.nz, dx: F.dx, dz: F.dz, M: F.M, T: F.T, PT: F.PT, XI: F.XI, XV: F.XV, ST: F.ST, ICE: F.ICE });
 for (const name of process.argv.slice(2)) {

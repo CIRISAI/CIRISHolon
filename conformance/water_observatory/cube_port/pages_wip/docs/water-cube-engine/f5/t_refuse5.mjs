@@ -1,7 +1,7 @@
 import { bootSheet } from './flow5.mjs';
 import { SHEET } from './paths.mjs';
 import { FlowModel } from './flow_model.mjs';
-import { refuse } from './refuse5f.mjs';
+import { refuse } from '../../../../../../../engine/kernel/refuse5f.mjs';
 const ph = bootSheet(SHEET);
 const K = new FlowModel(ph, false); const digs = [];
 const out = refuse(K, () => { K.booted = true; }, (l, K) => digs.push([l, K.f_digest().toString(16)]));

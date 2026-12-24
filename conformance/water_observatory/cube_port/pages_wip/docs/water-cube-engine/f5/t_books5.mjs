@@ -2,7 +2,7 @@
 import { bootSheet } from './flow5.mjs';
 import { SHEET } from './paths.mjs';
 import { FlowModel } from './flow_model.mjs';
-import { SCRIPTS, run } from './scripts5f.mjs';
+import { SCRIPTS, run } from '../../../../../../../engine/kernel/scripts5f.mjs';
 const ph = bootSheet(SHEET);
 for (const name of process.argv.slice(2)) {
   const K = new FlowModel(ph); let first = null, big = 0;

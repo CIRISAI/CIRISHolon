@@ -3,7 +3,7 @@
 import { bootSheet, EMPTY, SHARED, FULL } from './flow5.mjs';
 import { SHEET } from './paths.mjs';
 import { FlowModel } from './flow_model.mjs';
-import { SCRIPTS, run } from './scripts5f.mjs';
+import { SCRIPTS, run } from '../../../../../../../engine/kernel/scripts5f.mjs';
 const [reader, ...names] = process.argv.slice(2);
 let ph; if (reader === 'wasm') { const { wasmReader } = await import('./reader_wasm.mjs'); ph = await wasmReader(); } else ph = bootSheet(SHEET);
 const R40 = 2 ** -40;

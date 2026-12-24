@@ -22,6 +22,12 @@ PLANTS=(
   "John left in the training text|src/u1.rs|if !in_john {|if true {"
   "the Chinese rule applied to every script|src/u1.rs|let chinese = *name == \"Chinese\";|let chinese = true;"
   "a digest unchecked|src/u1.rs|if got != want {|if false {"
+  "the balance skips a verse over budget and keeps taking later ones|src/u1.rs|if total + n > budget {|if total + n > budget { continue; } if false {"
+  "the id form accepts any first part|src/u1.rs|&& p[0] == \"b\"|&& true"
+  "a bare <seg> skipped, not refused|src/u1.rs|&& after != '>' && after != '/' {| {"
+  "a seg tag in another case skipped|src/u1.rs|while let Some(i) = lower[pos..].find(\"<seg\") {|while let Some(i) = s[pos..].find(\"<seg\") {"
+  "an attribute ending in id taken as the id|src/u1.rs|if tag[..k].chars().next_back().is_some_and(char::is_whitespace) {|if true {"
+  "the code sampler wraps a short stream|src/u1.rs|assert!(len >= 4 * n,|assert!(true,"
 )
 
 # The control: the copy with no plant is green, so a red below is the plant's.

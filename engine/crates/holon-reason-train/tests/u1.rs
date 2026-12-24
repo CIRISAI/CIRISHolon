@@ -47,10 +47,21 @@ fn reader_refuses() {
         ("twice", "<seg id=\"b.GEN.1.1\" type=\"verse\">a</seg><seg id=\"b.GEN.1.1\" type=\"verse\">b</seg>"),
         ("id form", "<seg id=\"b.GEN.1\" type=\"verse\">a</seg>"),
         ("no id", "<seg type=\"verse\">a</seg>"),
+        ("id of another first part", "<seg id=\"x.GEN.1.1\" type=\"verse\">a</seg>"),
+        ("bare seg", "<seg>a</seg>"),
+        ("bare self-closing seg", "<seg/>"),
+        ("seg in capitals", "<SEG id=\"b.GEN.1.1\" type=\"verse\">a</SEG>"),
+        ("seg in capitals, self-closing", "<SEG id=\"b.GEN.1.1\"/>"),
+        ("seg in mixed case", "<Seg id=\"b.GEN.1.1\" type=\"verse\">a</Seg>"),
+        ("an attribute that ends in id", "<seg xid=\"b.GEN.1.1\" type=\"verse\">a</seg>"),
     ] {
         assert!(read_segs(ok(body).as_bytes()).is_err(), "{what} was not refused");
     }
     assert!(read_segs(&[0xff, 0xfe]).is_err(), "not UTF-8 was not refused");
+    // the attribute named exactly id is taken, after another that ends in id; a tag that only starts with seg is not a seg
+    let segs = read_segs(ok("<segment/><seg xid=\"b.EXO.1.1\" id=\"b.GEN.1.1\" type=\"verse\">a</seg>").as_bytes()).unwrap();
+    assert_eq!(segs.len(), 1);
+    assert_eq!(segs[0].id, "b.GEN.1.1");
 }
 
 #[test]
@@ -160,6 +171,35 @@ fn balance_counts_characters() {
             assert!(blk.chars <= budget);
         }
     }
+}
+
+#[test]
+fn balance_takes_verses_from_the_start_and_stops() {
+    // a long verse (11 characters with its line feed) ahead of short ones (3): at a budget of 10 the script stops at
+    // the long verse and takes the two before it; a balance that skips it and goes on would take the later ones too
+    let ids = ["b.GEN.1.1", "b.GEN.1.2", "b.GEN.1.3", "b.GEN.1.4", "b.GEN.1.5"];
+    let texts = ["ab", "cd", "0123456789", "ef", "gh"];
+    let files: Vec<(&str, Vec<Seg>)> =
+        NAMES.iter().map(|&n| (n, ids.iter().zip(texts).map(|(id, t)| seg(id, t)).collect())).collect();
+    let b = build(&files, 10);
+    for blk in &b.blocks[..7] {
+        assert_eq!((blk.verses, blk.chars, blk.last.as_str()), (2, 6, "b.GEN.1.2"), "{}", blk.script);
+    }
+    assert_eq!(b.train, "ab\ncd\n".repeat(7));
+}
+
+#[test]
+#[should_panic(expected = "too short")]
+fn the_code_sampler_refuses_a_short_stream() {
+    code_start(4 * 129 - 1, 129, &mut SplitMix64(1));
+}
+
+#[test]
+fn the_code_sampler_at_the_shortest_stream() {
+    for len in [4 * 129, 4 * 129 + 1, 4 * 129 + 2] {
+        assert_eq!(code_start(len, 129, &mut SplitMix64(7)), 0);
+    }
+    assert_eq!(code_start(4 * 129 + 3, 129, &mut SplitMix64(9)), 0);
 }
 
 #[test]

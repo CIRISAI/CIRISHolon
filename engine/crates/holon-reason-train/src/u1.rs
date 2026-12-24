@@ -5,8 +5,10 @@
 //!
 //! **The source**, by digest (the record `reason.tier.basis.u1_source`): the Bible corpus,
 //! github.com/christos-c/bible-corpus at commit 44e5fca1bfb369a5da2ee23ebc6f421c88489c5c (CC0 1.0 for the
-//! compilation), the files `bibles/<Script>.xml` of [`SCRIPTS`]. No file names its translation: each header names
-//! only a distributor and `<availability>free</availability>`. Hindi's translation is not established by its file.
+//! compilation), the files `bibles/<Script>.xml` of [`SCRIPTS`]. No file names its translation: each header holds a title
+//! of the form `Bible(ENG)`, the compiler's name, word and byte counts, a distributor (`Bible Database`, with its web
+//! address) and `<availability>free</availability>`, and no translation. Hindi's translation is not established by
+//! its file.
 //!
 //! **The rule** ([`build`]), the scout's recipe with no Unicode normalisation (std has none; the text is taken as the
 //! files give it):
@@ -151,28 +153,48 @@ pub fn resolve_entities(t: &str) -> Result<String, String> {
     Ok(out)
 }
 
+/// The byte where the value of the attribute `id="..."` of a seg tag starts: the attribute named exactly `id`, after
+/// white space, so `xid="..."` is not it.
+fn seg_id_at(tag: &str) -> Option<usize> {
+    let mut from = 0;
+    while let Some(i) = tag[from..].find("id=\"") {
+        let k = from + i;
+        if tag[..k].chars().next_back().is_some_and(char::is_whitespace) {
+            return Some(k + 4);
+        }
+        from = k + 4;
+    }
+    None
+}
+
 /// The `<seg>` elements of one file, in document order. Refused: a file that is not UTF-8; a markup declaration
-/// (`<!`: DOCTYPE, ENTITY, a comment, CDATA); a seg without an id of the form `b.BOOK.chapter.verse`; a tag inside
-/// a seg; an unknown entity; an id twice.
+/// (`<!`: DOCTYPE, ENTITY, a comment, CDATA); a seg tag in another case (`<SEG`); a seg without an attribute named
+/// exactly `id` (a bare `<seg>`, a tag with only `xid="..."`); an id not of the form `b.BOOK.chapter.verse`; a tag
+/// inside a seg; an unknown entity; an id twice.
 pub fn read_segs(bytes: &[u8]) -> Result<Vec<Seg>, String> {
     let s = std::str::from_utf8(bytes).map_err(|e| format!("not UTF-8: {e}"))?;
     if let Some(i) = s.find("<!") {
         return Err(format!("a markup declaration at byte {i}: {:?}", &s[i..(i + 12).min(s.len())]));
     }
+    // ASCII lowering keeps every byte offset, so a seg tag in another case is found where it stands.
+    let lower = s.to_ascii_lowercase();
     let mut segs = Vec::new();
     let mut seen = HashSet::new();
     let mut pos = 0;
-    while let Some(i) = s[pos..].find("<seg") {
+    while let Some(i) = lower[pos..].find("<seg") {
         let p = pos + i;
         let after = s[p + 4..].chars().next().unwrap_or('>');
-        if !after.is_whitespace() {
+        if !after.is_whitespace() && after != '>' && after != '/' {
             // `<segmentation>` and the like
             pos = p + 4;
             continue;
         }
+        if !s[p..].starts_with("<seg") {
+            return Err(format!("a seg tag in another case at byte {p}: {:?}", &s[p..p + 4]));
+        }
         let q = p + s[p..].find('>').ok_or("an unclosed <seg tag")?;
         let tag = &s[p..=q];
-        let a = tag.find("id=\"").ok_or_else(|| format!("a seg without an id: {tag}"))? + 4;
+        let a = seg_id_at(tag).ok_or_else(|| format!("a seg without an id: {tag}"))?;
         let b = a + tag[a..].find('"').ok_or("an unclosed id")?;
         let id = &tag[a..b];
         if !id_form(id) {
@@ -388,7 +410,10 @@ pub fn blocks_tsv(blocks: &[Block]) -> String {
 
 /// The start of a window of `n` symbols of the three-unit code's stream of `len` symbols, on a character:
 /// `3 * below((len - 4 n) / 3)`, one draw, as `train::draw_full` draws its start below `len - 4 n`.
+/// A stream shorter than `4 n` symbols is refused (a panic), never wrapped; from `4 n` to `4 n + 2` the one start is 0
+/// (`below(0)` is 0).
 pub fn code_start(len: usize, n: usize, rng: &mut SplitMix64) -> usize {
+    assert!(len >= 4 * n, "a stream of {len} symbols is too short for a window of {n}: it needs {}", 4 * n);
     3 * rng.below(((len - 4 * n) / 3) as u64) as usize
 }
 

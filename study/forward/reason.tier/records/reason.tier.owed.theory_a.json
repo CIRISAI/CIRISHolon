@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Theory A: the lead over steps"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at dbda9885: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at 3c53564c: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "dbda9885b215b3ebde612c5a11e85e7d36c83904",
+     "commit": "3c53564ce74c187dceed537fb375a5da308f25bd",
      "path": "engine/kernel/briefs/REASON.md",
      "at": "part 6.2, TA"
     }
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "dbda9885b215b3ebde612c5a11e85e7d36c83904",
+     "commit": "3c53564ce74c187dceed537fb375a5da308f25bd",
      "path": "study/forward/reason.tier/issues/CIRISHolon_537.md",
      "at": "Theory A"
     }

@@ -133,19 +133,25 @@ each of 1,200 molecules, `k1 + 4·k2` with `k1 < k2` the two bonds its hydrogens
 The referee makes the codes on the lattice closed in all three directions (5, 10 and 3 cells). (a) The bonds:
 for each type the four nearest sites of the ideal lattice, found in whole numbers of `(a/2, b/6, c/16)` with the
 squared distance `24·dx² + 8·dy² + dz²` (96 times the square in units of `a²`, each bond 36), ordered by `(dj, dl,
-di, t')` ascending. (b) Rounds: from the lowest molecule that has a bond no walk has taken, walk such bonds, the
-next chosen among them by `Splitmix(seed)` (`water5.rs`'s, `seed` = 0x62656E63686B), until the walk is back at its
-start with no such bond left there; every bond is given the walk's direction. (c) 20,000 turns: from a molecule
-drawn by the generator follow a hydrogen drawn by it until the walk meets itself, and turn the closed part about.
-(d) The lean `(Dx, Dy, Dz)` is the sum over molecules of their two hydrogens' bond vectors; up to 200,000 more
-turns of (c) are each kept only when `24·Dx² + 8·Dy² + Dz²` falls, and the making stops at 0. The lean left is in
-the pins. A column of `nz` cells takes the first `120·nz` codes: a molecule whose hydrogen's bond leaves the
-column keeps the bond's direction. With no lean along `b`, as many hydrogens cross each level of the lattice
-upward as downward, so a column cut at any cell has none.
+di, t')` ascending. The generator is `water5.rs`'s splitmix64 stream read as its 64 bits, from `seed` =
+0x62656E63686B; a choice among `n` is the next value modulo `n`, and a value is drawn for every choice, a choice
+among one too. (b) Rounds: for each molecule ascending, while it has a bond no walk has taken: walk such bonds
+from it, the next chosen among the standing molecule's (in the bonds' order), until the walk is back at its start
+with no such bond left there; every bond is given the walk's direction. (c) 20,000 turns: from a molecule chosen
+among the 1,200 follow a hydrogen chosen among the standing molecule's two (in the bonds' order) until the walk
+meets itself, and turn the closed part about. (d) The lean `(Dx, Dy, Dz)` is the sum over molecules of their two
+hydrogens' bond vectors; up to 200,000 more turns of (c) are each kept only when `24·Dx² + 8·Dy² + Dz²` falls, and
+the making stops at 0. The lean left is in the pins: `(0, 0, 0)`, after 2 turns kept. A column of `nz` cells takes
+the first `120·nz` codes: a molecule whose hydrogen's bond leaves the column keeps the bond's direction. 30 bonds
+cross each level between cells; with no lean along `b`, 15 hydrogens cross it upward and 15 downward, so a column
+cut at any two levels has 30 hydrogens on the 60 bonds that leave it and none of its own lean.
 
-**B4. `k_column(nz i32, side f64, rise f64, head f64, fnv i64) → i32`.** Refused (B9) when `nz < 1` or `nz > 10`,
-`side < 2.0·r_mol` (`r_mol` of water, `RC + 2.0·OH`), `rise <= 0.0`, `head < 10.0`, the FNV-1a 64 of `$KICE5`'s
-4,096 bytes is not `fnv`, or S5's tables or type 0 are refused. Else, as S5's `start`: the scene's state zeroed;
+**B4. `k_column(nz i32, side f64, rise f64, head f64, fnv i64) → i32`.** Refused (B9) with the first code that
+holds, each range written so that a NaN is refused: 1 when `nz` is not 1 to 10 (or the module's `N_MAX` is under
+`120·nz`: never in `kernel_s5k.wasm`, whose `N_MAX` is 1,440); 6 when S5's tables or type 0 are refused; 2 unless
+`2.0·r_mol <= side <= 1.0e6`, `r_mol` the COULOMB row's cut and twice type 0's reach, 7.9144 Å; 3 unless `0.0 <
+rise <= 1.0e6`; 4 unless `10.0 <= head <= 1.0e6`; 5 when the FNV-1a 64 of `$KICE5`'s 4,096 bytes is not `fnv`.
+Else, as S5's `start`: the scene's state zeroed;
 `scene5 ← 7`; `side5 ← side`; `floor5 ← 0.0 − head`; `ceil5 ← (f64(nz)·rise) + head`; `n5 ← 120·nz`; every
 molecule's type 0; then for `m` ascending:
 
@@ -161,12 +167,13 @@ Then `start`'s remaining lines unchanged: the list of neighbours; `$m_forces`; t
 values; `ekin5`, `kb5`, `elf5`, `l0_5`, `p0`; every molecule's `cell ← −1`, `grp ← −1`; result 1. The bench's words
 are left as they were.
 
-**B5. `k_zone(i i32, on i32, lo f64, hi f64, t0 f64, tau f64) → i32`.** Refused when `i` is not 0 to 3, or `on` is
-not 0 and any of `hi <= lo`, `t0 <= 0.0`, `tau < DT`. Else the zone's `on ← (on != 0)`, `lo`, `hi`, `t0`, `tau` are
-stored and its `heat`, `n`, `dof` and `tz` set to 0; result 0.
+**B5. `k_zone(i i32, on i32, lo f64, hi f64, t0 f64, tau f64) → i32`.** Refused when `i` is not 0 to 3 (7), or
+`on` is not 0 and, the first that holds, each written so that a NaN is refused: not `hi > lo` (8); not `0.0 < t0
+<= 1.0e6` (9); not `tau >= DT` (10). Else the zone's `on ← (on != 0)`, `lo`, `hi`, `t0`, `tau` are stored and its
+`heat`, `n`, `dof` and `tz` set to 0; result 0.
 
-**B6. `k_bins(nb i32, lo f64, hi f64) → i32`.** Refused when `nb < 0`, `nb > 64`, or `nb > 0` and `hi <= lo`.
-Else `knb ← nb`, `kblo ← lo`, `kbw ← (hi − lo)/f64(nb)` (0.0 at `nb = 0`), `$KBIN5` zeroed; result 0.
+**B6. `k_bins(nb i32, lo f64, hi f64) → i32`.** Refused when `nb` is not 0 to 64 (11), or `nb > 0` and not `hi >
+lo` (12). Else `knb ← nb`, `kblo ← lo`, `kbw ← (hi − lo)/f64(nb)` (0.0 at `nb = 0`), `$KBIN5` zeroed; result 0.
 `k_hold(on i32)`: `khold ← (on != 0)`.
 
 **B7. `k_steps(n i32) → i32`.** Refused under a frame (`framed5 != 0`). Nothing at `n5 = 0`. Else `n` times, in
@@ -189,8 +196,8 @@ this order, and result 0:
 5. `kcount + 1`.
 
 **B8. Readings.** `k_heat(i)`, `k_zone_n(i)`, `k_zone_t(i)` (`tz`), `k_held()`, `k_count()` (i64), `k_refusals()`,
-`k_why()`; a zone index out of range reads 0. `k_digest() → i64`: FNV-1a 64 of `$KB5`'s first 320 bytes and
-`$KBIN5`'s 1,536.
+`k_why()`; a zone index out of range reads 0. `k_digest() → i64`: FNV-1a 64 of `$KB5`'s bytes 8 to 319 and
+`$KBIN5`'s 1,536: the two words of the refusals are left out, so a refused call moves no digest.
 
 **B9. Refusals.** A refused call adds 1 to `krefusals`, stores its code in `kwhy`, changes nothing else and
 returns −1 (`k_column` returns 0 and adds 1 to S5's `init_refusals5` as S5's inits do). Codes: 1 `nz`, 2 `side`,
@@ -199,8 +206,9 @@ temperature, 10 the zone's `tau`, 11 the bins' count, 12 the bins' range, 13 a f
 
 **B10. The referee.** `holon-kernel-ref/src/water5/bench.rs`, a child of `water5`: `impl Mirror` with every call
 above in the kernel's order of arithmetic, the bench's words as a struct on `Mirror`, and `ice_table()` (B3).
-`src/water5k.rs` holds the scripts and the runs; `examples/pin5k.rs` writes `pins5k.json`, `pins5k.sha256` and
-`9j_table5k.wat`; `tests/kernel5k_ref.rs` is K0. `PINS5K_SHAPE.md` names every field of the pins.
+`src/water5k.rs` holds the scripts and the runs; `examples/pin5k.rs` writes `pins5k.json` and `9j_table5k.wat`;
+`tests/kernel5k_ref.rs` is K0. `PINS5K_SHAPE.md` names every field of the pins. `pins5k.sha256` lists the pins,
+the module, the older modules and every fragment.
 
 **B11. The scripts** (`scripts5k.mjs`, one file for the gate; the referee's own copy in Rust). Each begins
 `m_boot`, `k_reset`. A record after every call: `m_state_digest`, `k_digest`, `m_e_pot` and `m_e_kin` by bits, the
@@ -215,7 +223,14 @@ four heats, `kheld`. `W` is `m_set_bath(1, 100.0, 0.05)`, `k_hold(1)`, `k_steps(
 - `film6`: `m_init_m(6, fnv1)`; `m_set_bath(0, 300.0, 0.5)`; zones `(−11.0, −7.0, 330.0, DT)` and `(−3.0, 12.0,
   270.0, DT)`; `k_bins(16, −11.0, 5.0)`; `k_steps(1)` four times, `k_steps(4)`: the bench on the window's own scene.
 - `col10`: `k_column(10, 22.0, 7.62, 30.0, fnv)`; `W`: every code of the table read.
-- `refuse`: every refusal of B9 by hand, with a column laid and a zone on, each leaving the digests as they were.
+- `refuse`: `col2`'s column and `W`; zone 0 `(0.0, 6.0, 140.0, DT)`; `k_steps(1)`; then every refusal of B9, each
+  leaving the two digests as they were, the other arguments those of `col2`'s column, of a zone `(1, 1, 0.0, 5.0,
+  100.0, DT)` and of `k_bins(4, 0.0, 1.0)`: `nz` 0 and 11 (1); the first TERM5 row's kind written 0 by the gate,
+  `k_column`, the kind written back (6); `side` 10.0, NaN and 2.0e6 (2); `rise` 0.0 and NaN (3); `head` 5.0 and NaN
+  (4); the hash with its lowest bit turned (5); a zone's index 4 and −1 (7); its range `(5.0, 5.0)` and `(5.0,
+  NaN)` (8); its `t0` 0.0, NaN and 2.0e6 (9); its `tau` 0.001 and NaN (10); `k_bins(−1, …)` and `k_bins(65, …)`
+  (11); `k_bins(4, 3.0, 3.0)` and `k_bins(4, 3.0, NaN)` (12); `k_steps(1)`, which is taken; `m_set_frame(0.0, 0.0,
+  0.0, 4.0)`; `k_steps(1)` and `k_steps(4)` (13). 38 calls, 26 refused.
 
 **B12. The measuring program** (`row5k.mjs <part>`, one process a part from the boot, each part writing
 `s5k_runs/out/<part>.json` and a line a reading; `row5k.mjs read` makes the row from the files). A column is laid
@@ -280,13 +295,13 @@ holon-kernel-ref --test kernel5k_ref`. `u` is `2^-53`.
 
 | test | green iff |
 |---|---|
-| K0 the referee | `pins5k.json` and `9j_table5k.wat` are what the referee computes, and the pin files from `pins5.json` to `pins5f.json`, written again, are byte-unchanged; in the table every one of the 2,400 bonds carries one hydrogen and every molecule gives two and takes two; each type's four bonds have squared length 36 in B3's units; the lean is the pins'; beside them the referee's planted faults are caught |
+| K0 the referee | (a) `pins5k.json` and `9j_table5k.wat` are what the referee computes (the pin files from `pins5.json` to `pins5f.json`, written again by this referee, are the older tiers' own first tests); (b) in the table every one of the 2,400 bonds carries one hydrogen and every molecule gives two and takes two; each type's four bonds have squared length 36 in B3's units and stand in B3's order; the lean is 0; (c) K3's readings on columns of 2, 3 and 10 cells; (d) K5's readings and (e) K6's on `zone3`, `two3` and `film6`, each single step against a twin that took the plain step; (f) K7's reading. Beside them the referee's eight planted faults are caught: a molecule's code read from the next molecule; the hydrogens laid at 1.01 of their reach and stored unshaken; the heat counted with `lambda − 1.0`; the hold's mean over the oxygens' mass; a zone's temperature over six freedoms too many; a zone's count one too many; a bin's freedoms counted as 3; a zone's `tau` refused only at or under 0.0; and one code of the table changed to a bond its neighbour holds |
 | K1 bits | the module equals the referee's pins at every record of every script |
 | K2 nothing moved | the six older modules and their fragments are the committed bytes (`pins5k.sha256`); `gate5f.mjs --no-cost --no-phases` on `kernel_s5k.wasm` reads F1 and F3 to F12 green (F2's run of the phases' gate and F13's regime are the flow module's own); in every script the regions of the clock, the phases and the flow are after the last call what they were after the boot |
-| K3 the column | after `k_column` in `col2`, `zone3` and `col10`: `n5 = 120·nz`; `floor5`, `ceil5` and `side5` are B4's; every molecule's three constraints hold to SHAKE's bar, `abs((d·d) − (s·s))/(d·d) < 1e-12`; every site is within `1e-12` Å of B4's site by the gate's own arithmetic (SHAKE's bar on a bond of 0.9572 Å); with the column closed along z for this reading, each hydrogen's nearest oxygen but its own is its bond's, and no two hydrogens lie on one bond |
+| K3 the column | after `k_column` in `col2`, `zone3` and `col10`: `n5 = 120·nz`; `floor5`, `ceil5` and `side5` are B4's; every molecule's three constraints hold to SHAKE's bar, `abs((d·d) − (s·s))/(d·d) < 1e-12`; every site is within `1e-12` Å of B4's site by the gate's own arithmetic (SHAKE's bar on a bond of 0.9572 Å); the column read closed along x and y and open along z, each hydrogen whose bond's other molecule is in the column has that molecule's oxygen as its nearest oxygen but its own, hydrogen 1 on the code's first bond and hydrogen 2 on its second; no bond holds two hydrogens; 30 hydrogens lie on the 60 bonds that leave the column at its two ends |
 | K4 the twin | for `col2`, `zone3`, `two3` and `film6`, each `k_steps(n)` run as `n` calls of `k_steps(1)`: a second instance takes `m_advance(1)` and the gate does B7's items 2 to 5 on its memory by its own arithmetic; after every step the bench's positions, velocities, words and bins are the twin's by bits, and at every record of the script the digests are the pins' |
-| K5 the hold and the zones | (a) after every step of `col2`, the hold on and no zone: each axis of the momentum is under `(13·n5 + 3)·u·Σ mass·abs(v)`; (b) in `zone3`, the first step after the zones are off: `kheld` falls by `(0.5·dot(P, P)/M)/ACCEL`, `P` the gate's momentum before the step, within `((abs(P)·B) + (0.5·B·B))/(M·ACCEL)` and `(13·n5 + 3)·u` of the kinetic energy, `B` the rise of `m_mom_bound` over the step; (c) after every single step of `zone3` and `two3`, for a zone on with `tz >= 1.0` and no later zone holding one of its members: the gate's own kinetic energy of the zone's members is `0.5·K_B·dof·(tz + ((DT/tau)·(t0 − tz)))`, and the zone's `heat` has risen by that less `0.5·K_B·dof·tz`, each within `(8·sites + 16)·u` of it; (d) zone 2 of `zone3`: `tz` is the gate's own temperature of its members within the same bar, and its `heat` is 0.0 by bits; (e) `k_zone_n` is the gate's count |
-| K6 the bins | after every step of `zone3` and `film6`: the bins' `n` sum to the gate's count of molecule-steps inside the range; `dof = 6·n`; the bins' `ke` sum to the gate's kinetic energy of those molecules within `(8·sites + 16)·u` of it |
+| K5 the hold and the zones | Read at every single step of `zone3` and `two3` against K4's twin, `P`, `E_k` and `S = Σ mass·abs(v)` (the three axes summed) the gate's own sums over the twin's velocities after its plain step, `abs(P)` the sum of its three axes' sizes, `M` the column's mass. (a) With the hold on, `kheld` rises by `−(0.5·dot(P, P)/M)/ACCEL` within `((2·(8·sites + 16) + 4)·u·E_k) + (((abs(P)·e) + (0.5·e·e))/(M·ACCEL)) + (2·u·abs(kheld))`, `e = (2·sites + 3)·u·S`: the two sums of kinetic energy, the gate's sum of `P`, and the word's own addition. (b) With the hold on and no zone on, each axis of the momentum after the step is under `(4·sites + n5 + 5)·u·(S' + abs(P))`, `S'` the same sum after the step. (c) For a zone on with `tz >= 1.0` and no later zone holding one of its members: the gate's own kinetic energy of the zone's members after the step is `0.5·K_B·dof·(tz + ((DT/tau)·(t0 − tz)))` within `2·(8·sites_z + 16)·u` of the larger of that and `0.5·K_B·dof·tz`, and the zone's `heat` has risen by that less `0.5·K_B·dof·tz` within the same and `4·u·abs(heat)`. (d) Zone 2 of `zone3`, a thermometer: `0.5·K_B·dof·tz` is the gate's own kinetic energy of its members within (c)'s bar, and its `heat` is 0.0 by bits. (e) Every zone's `n` is the gate's count of its members and its `dof` six times that |
+| K6 the bins | at every single step of `zone3` and `film6`, for every bin: its `n` rises by the gate's count of the molecules inside it, its `dof` by six times that, and its `ke` by the gate's own sum of their kinetic energy within `(count + 50)·u·ke` (an addition a molecule into the bin, and the two sums of eight roundings a site) |
 | K7 the refusals | `refuse`: every return, `kwhy` and `krefusals` as B9 counts them, and the digests unmoved |
 | K8 regime | no imports; the validator's flags pass; memory `1180 1180`; every base B1's; every region pairwise disjoint and inside the memory; the exports are the flow's and §1's |
 | K9 cost | `k_steps` with the hold, two zones and 24 bins costs at most 1.05 of `m_advance` a step (B13) |

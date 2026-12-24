@@ -31,6 +31,9 @@ pub mod water5p;
 // S5f's scripts on the referee's flow, water5::flow (kernel/briefs/FLOW.md, B13 and B14).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod water5f;
+// S5k's scripts on the referee's bench, water5::bench (kernel/briefs/BENCH.md, B11).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod water5k;
 // BARRINGTON-4 and -5 amendment 1: the twins' transcendentals (uses atom4 and loop1).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod bk_trig;

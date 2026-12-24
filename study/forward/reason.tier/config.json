@@ -16,7 +16,8 @@
   "M2",
   "M3",
   "M4",
-  "M5"
+  "M5",
+  "M6"
  ],
  "disputed": [
   {
@@ -84,7 +85,7 @@
  "path": {
   "about": "the plan's route to a milestone; the tool's first view",
   "plan": "GANTT.md",
-  "target": "M5",
+  "target": "M6",
   "reevaluation": "gantt_reevaluation.json",
   "id_letters": "A-GR"
  },

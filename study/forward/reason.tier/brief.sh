@@ -3,7 +3,7 @@
 # records and the tree: why the work, what the task stands on, what is asked, what waits on it, the lessons.
 # usage: study/forward/reason.tier/brief.sh R3 [study store]   (from the repository root; writes nothing)
 set -euo pipefail
-ID="${1:?a task id, R1 to R20}"
+ID="${1:?a task id, R1 to R32}"
 STORE="${2:-${CIRIS_STUDY_STORE:-../CIRISStudy/fields/nature/holon}}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../../.." && pwd)"

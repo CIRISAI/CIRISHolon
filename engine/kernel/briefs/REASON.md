@@ -303,6 +303,62 @@ F2 is built when M6 is read and the research lead gives the word. F2 missed on i
 the model more than it saves at this size, and that is the finding. The Three-Phase Transformer's own sweep is
 the warning this bar answers: three groups there did not beat one.
 
+### 6.2 The owed runs of issue 537 and of RATCHET's issue 45
+
+The two issues carry one list of runs owed. This part gives each its bar before it is made. Seed 1 of arms (a) and
+(b) was read before this part was written: 1.6291 and 1.6760 bits a character on the first machine. Every other
+number below is unread.
+
+The terms every row uses:
+
+- A score `b` is bits a character on ORIGIN-1's scoring text, 400 windows, at the recipe's last step. Seeds are 1
+  to 5.
+- For two arms X and Y the difference of a seed is `d_s = b_Y(s) − b_X(s)`. Its mean is over the seeds, its standard
+  deviation divides by `n − 1`, and its standard error is that deviation over `√n`. X is under Y when the mean is
+  over twice the standard error; X is over Y when the mean is under minus twice the standard error; otherwise the
+  two are level. Exactly one of the three is true.
+- An arm's spread `σ` is the standard deviation, dividing by `n − 1`, of its score over the five seeds at 1,500
+  steps.
+- The recipe at `N` steps is ORIGIN-1's with its length changed and nothing else: warm-up 100 steps, the cosine
+  over `N` steps. Its budget is `N × 16 × 128` bytes: 768,000 at 375 steps, 3,072,000 at 1,500, 12,288,000 at 6,000
+  and 49,152,000 at 24,000.
+- Arm (e), the sharing without the turn: (a) with the groups left in place at each frame's close. The sharing, the
+  position clock in the common part and the three scales stay, each group multiplied by its own scale where (a)
+  multiplies the group that lands there. It has (a)'s 1,100,035 numbers, and for one seed (a)'s starting weights
+  and windows, so the turn is the one thing removed.
+- Arm (f), a read at each frame's close: (a) with a position holding a beat of three symbols `s_0 s_1 s_2`. The
+  stream starts as (a)'s does, on `s_0`. At the close of frame `f`, after the turn and the scales, the read-out
+  (the final norm and the tied symbol table, the same at each close) predicts the next symbol, and for `f` = 0
+  and 1 that symbol's row of the symbol table is then added to the stream. Attention at frame `f` reads earlier
+  positions at frame `f`, which have read their own symbols up to their `f`-th and nothing later, so no prediction
+  reads a later symbol. It has (a)'s 1,100,035 numbers. A training window of 128 positions holds 384 predictions.
+  On a scoring window of 129 bytes it reads 43 positions and its last prediction is dropped, so it is scored on
+  the same 128 bytes as every arm.
+- The three-unit code writes a character `c` as three symbols, `c >> 14`, `(c >> 7) & 127` and `c & 127`, each
+  under 128. The symbol table keeps its 256 rows in every arm, so every arm of U1 has (a)'s count.
+- The exploring pair is arms (a) and (b) on seed 9, stories, 1,500 steps. Instruments are built on it and it is
+  the stories reference of D1, so seeds 1 to 5 are read for their scores alone until RATCHET's plan is frozen.
+
+| line | what is read | the bar, written now | if the bar is missed |
+|---|---|---|---|
+| F2 on a second machine | arms (a) and (b), seeds 1 to 5, trained and scored on this session's machine | F2's bar of part 6.1: (a) is under (b) | (a) is level with (b) or over it here: the shape does not pay at this size on this machine, said with both machines' numbers |
+| TB the turn | arm (e) on seeds 1 to 5, against (a) and against (b) | Theory B: (a) is under (e). Beside it, (e) against (b) reads the sharing alone | (a) is level with (e) or over it: what (a) gains on (b) is the sharing's and not the turn's, and the results say so |
+| TA the lead over steps | the lead `L_s(N) = b_b(s) − b_a(s)` at `N` = 375 and 1,500 on five seeds and at 6,000 on seed 1, and `Δ_s = L_s(375) − L_s(1,500)` | Theory A: the lead narrows, the mean of `Δ` over twice its standard error. The 6,000-step lead is one seed, set beside the five seeds' lead at 1,500 with its standard deviation as the scale. 24,000 steps is two runs of about eleven hours each on this machine and stays owed | the lead is level or widens with steps: (a)'s lead is not the early lead of weights moved three times a step |
+| QQ quantity and quality | each arm's score on stories at 375, 1,500 and 6,000 steps, and at 1,500 steps on the dictionary walk of D1 | quantity matters: on five seeds the 1,500-step arm is under its 375-step self, and on seed 1 the 6,000-step score is under the 1,500-step score by more than twice the arm's spread. Quality matters: the two sources at one budget differ by more than twice the arm's spread | a score that stops falling inside the sweep: the recipe is at its floor for this size, and the budget is not what the model lacks |
+| K0 the table alone | the bits a character, on the scoring windows, of a byte table and of a byte-pair table counted on TinyStories-valid (each count plus one half), whole and at seed 1's 24,000 windows, and split by D1's classes | GoldWorm's record gives 4.437 and 3.317 bits a byte on its own text: the two tables here are within 0.1 of those, and every trained arm is under the pair table | outside 0.1: the floor is the one read here, and the record's line is read against its own text in the results |
+| D1 one walk of the dictionary | arms (a) and (b), seed 1, 1,500 steps, on the walk: Webster's Unabridged (Project Gutenberg 29765, the text file by digest), every headword with its definitions once, one entry a line, under ORIGIN-1's sampler over the whole walk, so the budget covers about a seventh of it. Scored on the scoring windows by the class of the predicted byte: inside a word (a letter after a letter), a word's start (a letter after a space), other. For a class the share is `S = (P − D) / (P − R)`: `P` the pair table's bits, `D` the dictionary arm's, `R` the exploring pair's | the walk teaches the inside of words and not their order: `S ≥ 1/2` inside a word, and the share at a word's start is under the share inside. One half is the edge between most and less than most of what descent on stories adds over counting | `S < 1/2` inside a word: one walk at this budget does not teach spelling. The two shares level: it teaches order as well as it teaches spelling. Either is the finding |
+| RF a read at each frame's close | arm (f) on stories, seeds 1 to 5, at 1,500 steps (the seconds of (a), three times its bytes) and at 500 steps with the cosine over 500 (the bytes of (a), a third of its seconds) | at 1,500 steps (f) is under (a). At 500 steps (f) is level with (a) at 1,500 steps or under it: the same bytes at a third of the seconds | (f) over (a) at equal bytes: a byte read at a frame's close costs bits, and the 1,500-step row says whether the seconds buy them back |
+| U1 the three-unit code | one text in seven scripts (English, Greek, Russian, Hebrew, Arabic, Hindi, Chinese: the Bible corpus by digest, verse by verse), 1,010,000 characters a script, John held out in all seven. Four arms at 1,500 steps, seed 1, each sampling its own symbols evenly: UTF-8 with a byte a beat ((a) as it is) and with a byte a frame ((f)); the three-unit code with a unit a frame ((f)) and with a unit a beat ((a)), the code's windows starting on a character, so with a unit a frame a character is a beat. Bits a character on John, a script at a time, every character counted once | the code with a unit a frame is under UTF-8 with a byte a beat on at least five of the six scripts whose characters take two or three bytes, and it is under the code with a unit a beat on at least six of the seven. English's cost is printed with its sign, and each arm's range across the scripts | fewer than five of six: three units a character do not buy back what UTF-8's uneven bytes cost at this size. One seed is stated as one seed, and a second is run when the queue allows |
+
+Theory C, the kernel's process on (a)'s chart and RATCHET's eight rows are read on the weights of seeds 1 to 5
+after RATCHET's plan for them is frozen by the research lead (RATCHET's `PROCESS.md`). Their instruments are built
+here first: the writer of a trained arm's sixteen stage files and log-probabilities at 128 positions, on windows of
+the scoring text, which no arm trains on; and the sheet's amendment for sixteen stages and 128 positions, written
+before either author's reader is changed. M4a keeps its bar of part 6, with (b) in DS's place as the control.
+
+The checks of issue 537's table are one script, `engine/kernel/reason/scorecard.sh`: each line is printed green or
+red with its number, and a line whose tool is absent on the machine is printed as not run, never as green.
+
 ## 7. Tasks
 
 1. The referee of the process and its tests; the pins.
@@ -314,3 +370,5 @@ the warning this bar answers: three groups there did not beat one.
 7. Fresh weights (part 6.1): F1, then F2 on the research lead's word.
 8. Study's forward records for the work (`study/forward/reasoning.goldworm/`), and the comment on RATCHET's issue 43,
    its text shown first.
+9. The owed runs of part 6.2: arms (e) and (f) and the trainer's flags; the writers, the split and the table alone;
+   D1's and U1's texts by digest; the runs, each against its bar; the scorecard; the sheet's amendment.

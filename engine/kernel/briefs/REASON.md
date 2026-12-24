@@ -389,6 +389,8 @@ never reported alone. The counts, from the shapes:
 | the kernel's process, `k` = 30, a byte a beat (`n` = 15) | 21,180 | 20,296 | 162 KB | 63,556 |
 | the kernel's process, `k` = 30, a byte a frame (`n` = 5) | 12,180 | 20,296 | 162 KB | 131,905 |
 | the kernel's process, `k` = 30, a byte a sub-step (`n` = 1) | 8,580 | 20,296 | 162 KB | 156,722 |
+| a counted table, 3 bytes of context, counted on 3,072,000 bytes | none: four lookups | 44,162 entries (the look below) | unread: KN | unread: KN |
+| a counted table, 5 bytes of context, counted on 3,072,000 bytes | none: six lookups | 381,747 entries (the look below) | unread: KN | unread: KN |
 
 The download is the numbers at the width they ship in: four bytes a number for an arm, eight for the process.
 Beside its weights an arm holds the keys and values of its nine attention writes for every place of the window,
@@ -416,7 +418,18 @@ At `n` = 1 the read-out is 7,680 of the 8,580 multiply-adds and the host's soft-
 time, so the kernel's share and the host's share of a byte's time are reported apart, and a kernel tier with the
 soft-max inside it and two numbers a lane, bit for bit with the referee, is owed as a tier of its own.
 The process pays 169 to 418 times fewer multiply-adds a byte than arm (a) at the window's last place, and 20,063
-to 49,527 times fewer on a stream. What bits it reaches is the number this part is ordered to read first.
+to 49,527 times fewer on a stream. What bits it reaches is read by KD.
+
+**A counted table stands on the scale.** K0's tables stop at one byte of context. A table of counts read with
+back-off, the method of Cleary and Witten's PPM (1984) with Witten and Bell's escape (1991), costs a phone no
+multiply-adds: a byte's probability is one lookup for each length of context. A look of 2026-12-24, made by a critic
+of this part with a script outside the repository on its own draw of 400 windows of the scoring text, counted tables
+on the first 3,072,000 bytes of TinyStories-valid, the count of predictions a 1,500-step run trains on, and read
+2.4482, 1.8838, 1.6231 and 1.5121 bits a character at 2, 3, 4 and 5 bytes of context, on 10,021, 44,162, 148,651 and
+381,747 entries. On ORIGIN-1's windows arm (a) reads 1.6291 at seed 1 and 1.6379 at seed 9, and arm (b) 1.6760 and
+1.6734, at 3,588,096 multiply-adds a byte. At 1,500 steps the arms stand level with a table of four bytes of context
+and over a table of five. Line KN reads the tables on ORIGIN-1's own windows. From that read on, the counted table
+of at most a predictor's bytes held and training bytes is the bar the predictor is read against.
 
 **What high speed means here.** A person reads about 25 characters a second, and an arm of this size in
 WebAssembly keeps ahead of that. A thought is not read by a person as it forms: an agent's step is a page or more
@@ -426,33 +439,50 @@ cold start.
 
 **The order.** A line stands above another when its result moves more on the scale.
 
-1. KD, the kernel's tables by descent, and KS, the kernel's speed, on this machine and on a phone. KD needs no
-   trained arm and no hand-over, and it reads what a process of 20,296 numbers reaches at one cost on a stream of
-   any length.
-2. M6 on fresh weights: the kernel's process on a trained arm's chart, alone and framed, run by the kernel
+1. KN, the counted tables, and KP, the bits by place. They need no descent and no arm, and they set the bar every
+   other line is read against.
+2. KD and KT, the kernel's tables by descent, alone and on a counted table, and KS, the kernel's speed, on this
+   machine and on a phone. KD needs no trained arm and no hand-over, and it reads what a process of 20,296 numbers
+   reaches at one cost on a stream of any length.
+3. M6 on fresh weights: the kernel's process on a trained arm's chart, alone and framed, run by the kernel
    itself. It is read on the exploring pair as soon as the writer of a set, the reader at sixteen stages and the
    kernel's host stand.
-3. RF, arm (f): a third of arm (a)'s multiply-adds a byte.
-4. F2 on five seeds: arm (a)'s bits at 0.344 of arm (b)'s numbers.
-5. TB and TA: which part of arm (a) is kept when the model is cut down.
-6. U1: a character a beat in every script.
-7. K0, D1, QQ, and arms (c) and (d).
+4. RF, arm (f): a third of arm (a)'s multiply-adds a byte.
+5. F2 on five seeds: arm (a)'s bits at 0.344 of arm (b)'s numbers.
+6. TB and TA: which part of arm (a) is kept when the model is cut down, and at what length an arm goes under the
+   counted table of its own download.
+7. U1: a character a beat in every script.
+8. K0, D1, QQ, and arms (c) and (d).
 
 **The lines this part adds,** each a first measurement with its bar written now:
 
 | line | what is read | the bar, written now | if the bar is missed |
 |---|---|---|---|
+| KN the counted tables | tables of counts at 0 to 8 bytes of context. For a context `s` of `c` bytes, `n(s, x)` counts byte `x` after `s`, `n(s)` is their sum and `u(s)` the count of different bytes seen after `s`: `p_c(x | s) = (n(s, x) + u(s) · p_{c−1}(x | s′)) / (n(s) + u(s))`, `s′` the context one byte shorter, `p_{−1}` = 1/256, and a context never counted passes `p_{c−1}` on unchanged. Counted three ways: on the first 3,072,000 bytes of TinyStories-valid, on the 24,000 windows arm (a) draws at seed 9, and on the whole file. Scored on ORIGIN-1's 400 scoring windows as the arms are, 128 predictions a window, the context cut at the window's first byte; beside it arm (a) at seed 9 window by window, its mean equal to the printed 1.6379 before any table is scored. With each table: its entries, its bytes held in a layout the result states, its lookups a byte and its bytes a second | written after the look and before this read: at 5 bytes of context, counted on the first 3,072,000 bytes, the table is under arm (a) at seed 9 on the same 400 windows by more than three times the standard error of the paired difference a window (the arm's bits less the table's, window by window) | the look's own draw of windows flattered the table: the pair table stays the fast predictors' bar, and the tables go on the scale with the bits read here |
+| KP the bits by place | for arms (a) and (b) at seed 9 and KN's tables at 3 and 5 bytes of context: the bits at each of the 128 places of the 400 scoring windows, and the mean `m` over four bands of places, 1 to 8, 9 to 32, 33 to 64 and 65 to 128. A predictor's gain from far places is `G = m(9..32) − m(65..128)`. A table's `G` is zero but for the text, so `G(arm) − G(table)` is what the arm gains from bytes the table has no room for | `G(a) − G(5-byte table)` is over zero by more than three times the standard error of the paired difference a window: arm (a) reads bytes more than five back. Printed beside it with no bar: arm (a) less the 5-byte table in the band 65 to 128 | level: at 1,500 steps arm (a) holds nothing a table of five bytes lacks, its 3,588,096 multiply-adds a byte buy what six lookups buy, and TA's 6,000-step pair is read by the same bands |
+| KT the kernel's process on a counted table | KD's process at `k` = 30 in mode 0 at `n` = 1, seed 9, 1,500 steps, at KD's chosen rate for that shape, its read-out added to the logarithm of a fixed counted table's `p` and the sum normalised: `log q(x) = log p_c(x | s) + (W c)_x − log Z`. The table is counted on the first 3,072,000 bytes of TinyStories-valid and the process is trained on windows drawn from the rest of the file, so the table's `p` is as fresh in training as on the scoring windows. Two cells: the table at 5 bytes of context and at 3. Scored on the 400 scoring windows; beside it the same table alone, and the table of the same context counted on the first 6,144,000 bytes, the bytes the two together have seen. It costs the process's 8,580 multiply-adds a byte and the table's lookups | at one cell the process on the table is under the table alone by more than three times the standard error of the paired difference a window. Printed beside it with no bar: its difference from the table counted on 6,144,000 bytes, which says whether descent on the second 3,072,000 bytes buys more than counting them | level with the table alone: a chart of 30 numbers moved by maps that do not see the byte adds nothing a counted table lacks at this length, and KG of the pursuit is defined and run |
 | KD the kernel's tables by descent | the process's own tables (`c0`, `b`, `E`, `A`, `W`, `w0`) at `k` = 30 in mode 0 at `n` = 1, 5 and 15, and at `k` = 32 in mode 1 with one map, trained by descent on stories with an exact reverse pass, under ORIGIN-1's recipe at 1,500 and at 6,000 steps on seed 9, the rate chosen among four rates the lane names before its sweep, by the bits on windows of the training text that training does not draw; loaded into `kernel_rsn.wasm` by a host and scored by the kernel's own calls on the 400 scoring windows. Eight cells: four shapes at two lengths | at one cell at least the process alone is under K0's byte-pair table on the same 400 windows by more than three times the standard error of the paired difference a window (the pair table's bits less the process's, window by window): issue 537's check "the kernel process alone", with eight cells allowed for | the process alone at `k` ≤ 32 does not carry the text over a pair table by descent: the framed reads of M6 say how often a model is needed, and a wider chart is a kernel tier of its own |
 | KS the kernel's speed | bytes a second of `kernel_rsn.wasm` on KD's tables, read-out, softmax and step, in Node on this machine and in a phone's browser by a page that runs the same module and the same bytes and prints the count and the seconds; beside it an arm's forward compiled to WebAssembly from the trainer's Rust, for the table's first three rows. The procedure, here: 100,000 bytes run and thrown away, then seven readings of 300,000 bytes each on one core, the median and the range printed with the machine's load, the kernel's share and the host's share apart; the same seven on drawn tables of the same shape. On the phone: the steady rate over two seconds a shape, and the cold time from the module's bytes to the first 2,000 bytes scored | on this machine trained tables cost no speed: the median on KD's tables at `n` = 1 is at or over the lowest of the seven readings on drawn tables. On the research lead's phone, at `n` = 1: over 20,000 bytes a second steady, and the first 2,000 bytes inside 100 ms from cold | under the drawn tables' range here: trained tables slow the kernel (numbers near zero that the processor handles slowly are the first suspect), and the cause is found before any speed is claimed. Under 20,000 on the phone, or a cold page over 100 ms: the kernel's process is slower there than this part counts on, and the page's own numbers say by how much |
 | M6 on the exploring pair | part 6's M6 on arm (a) at seed 9, with arm (b) at seed 9 as the control: the process fitted on the arm's chart by the reader, run by the kernel through the host, alone and framed every 255, 15, 5 and 1 bytes. For a hand-over every `H` bytes the share kept is `S(H) = (P − B(H)) / (P − M)`: `P` the pair table's bits, `B(H)` the process's, `M` the arm's own | part 6's bar: alone, the process is under the pair table. No bar is set on `S`: it is the number the goal asks for, and its line of pursuit is below. A hand-over costs what its source costs: an attention arm run to the chart's stage at every byte pays the arm's own multiply-adds, and one formed again at each hand-over pays its window over `H`. So `S(H)` reads what the chart carries and how fast the process loses it, and it is a speed only with a source whose cost falls with `H` | over the pair table alone: the chart does not carry the text by itself, and `S(H)` says how often the arm is needed |
 
-**The pursuit.** A value at or over its line below is pursued at once. Its next run goes to the front of the
-queue, on the exploring seeds (9, then 10, 11 and 12 as needed), ahead of every line under it in the order, with no
-wait for the plan's order or for a freeze. The bar of its confirming read on five seeds is written when the value is
-seen and before that read is made.
+KD's and M6's bars stay as written, against the pair table. Beside each, the result names the counted table of
+at most the predictor's bytes held and training bytes: that row is the predictor's bar on the frontier.
+
+**The pursuit.** A predictor is on the frontier when no row of the scale with at most its multiply-adds a byte, at
+most its bytes held and at most its training bytes reads at or under its bits. Any value that puts a predictor on
+the frontier, or moves the frontier, is pursued at once: its next run goes to the front of the queue on the
+exploring seeds (9, then 10, 11 and 12), ahead of every line of the order, with no wait for the plan's order or for
+a freeze. The lines below are the ones written so far. A value on none of them is pursued the same way, and its line
+is written when it is seen. The bar of a confirming read is written when the value is seen and before that read is
+made. A table has no seed, and its confirming read is on the trainer's own 400 windows. A trained predictor's is
+its printed score on seeds 1 to 5.
 
 | value | its line | the pursuit |
 |---|---|---|
+| KN | its bar met: the 5-byte table under arm (a) | KP and KT at once. The tables at 6, 7 and 8 bytes of context on the whole file, cut by count to 4.4 MB and to 12.8 MB, the downloads of arms (a) and (b): from then on an arm's bar is the table of its own download and its own training bytes |
+| KT | its bar met: the process on a table under that table alone | the process on the table as part 1's page; `k` at 9, 15 and 30 against the table's context at 2 to 5, bits against bytes held; seeds 10, 11 and 12 |
+| KP | its bar met: arm (a) gains from bytes more than five back | the table near and the arm far: the arm's chart handed every `H` bytes to the process on the table, its definition, its count and its bar written then |
+| KD against the frontier | the process alone over the counted table of at most its 162 KB | KG, a map chosen by the byte: `c ← A_x c + E[x]` with `A_x = A + U diag(g_x) V`, the factored map of Sutskever, Martens and Hinton (2011), at a rank that keeps `k²` multiply-adds a byte; its definition, its count and its bar written then |
 | the process alone, by M6 or by KD | under the pair table by 0.3 bits or more | `k` at 9, 15 and 30 and `n` at 1, 5 and 15: bits against multiply-adds a byte, each point scored by the kernel |
 | the share kept, `S(15)` or `S(5)` | one half or more | a source that hands over at a cost a byte that falls with `H` (an arm with no place table and a window that slides by `H`, or a second process of a wider chart), the kernel's process between hand-overs; its definition, its count and its bar written then |
 | RF | (f) level with (a) or under it at equal bytes | five reads a frame, a byte a write: its definition and its bar written then |

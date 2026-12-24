@@ -32,11 +32,21 @@ pub fn read_text(path: &Path, sha: &str) -> Result<Text, String> {
     if got != sha.to_ascii_lowercase() {
         return Err(format!("{}: sha256 {got}, given {sha}: refused", path.display()));
     }
-    let (source, offset) = if got == SCORE_SHA256 { (Source::Train, SCORE_OFFSET) } else { (Source::Valid, 0) };
+    let (source, offset) = source_of(&got);
     if crate::data::touches_sealed(source, offset, bytes.len() as u64) {
         return Err("a text that holds sealed bytes is refused".into());
     }
     Ok(Text { bytes, source, offset })
+}
+
+/// Where a text of digest `sha` sits: ORIGIN-1's scoring text at byte 80,000,000 of `TinyStories-train.txt`, so its
+/// windows are checked against the sealed range; any other text a file of its own from byte 0.
+pub fn source_of(sha: &str) -> (Source, u64) {
+    if sha == SCORE_SHA256 {
+        (Source::Train, SCORE_OFFSET)
+    } else {
+        (Source::Valid, 0)
+    }
 }
 
 /// The lengths of a net's tensors.

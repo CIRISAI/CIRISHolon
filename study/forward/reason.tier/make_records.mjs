@@ -21,39 +21,39 @@ const L = [
     "Reasoning is a tier like the fluid element: a closed view of the tier below that its consumer carries. No tier of biology stands between; a language model uses it directly, and its carrier is found as water's was.",
     [["source", here(BRIEF, "the head and part 1"), "the research lead's word of 2026-12-23, quoted in the brief"], ["rests_on", here("TIERS.md", "section 0"), "what a tier is"], ["proof", here("lean/CIRISHolon/Tier.lean", "Tier, stack"), "the commuting square and the stacking condition"]],
     ["R3", "R5", "R6", "R11", "R12", "R14"]],
-  ["basis.beat", "fact", "model", "the walk's beat",
+  ["basis.beat", "proof", "model", "the walk's beat",
     "A frame is five steps and three frames with the directions turned one place make a beat: fifteen steps.",
-    [["proof", here("lean/CIRISHolon/StraightLine.lean", "step2_three_frames_one_beat"), "the spine's step 2"]], ["R1", "R3", "R13", "R16"], "proved"],
+    [["proof", here("lean/CIRISHolon/StraightLine.lean", "step2_three_frames_one_beat"), "the spine's step 2"], ["source", here("CLAUDE.md", "The straight line, step 2"), "the line as the record states it"]], ["R1", "R3", "R13", "R16"], "proved"],
   ["basis.fluid", "fact", "world", "the fluid element, water's carrier",
     "Water's carrier is the staggered chart, density in the cells and momentum on the faces: closure defect 0.180 +- 0.058 against the cell chart's 0.31, with a window (0.0033, 0.039) of one decade.",
-    [["run", here("TIERS.md", "section 1, the fluid element's row"), "the record's numbers"]], ["R11", "R12"], "measured"],
+    [["source", here("TIERS.md", "section 1, the fluid element's row"), "the record's numbers"]], ["R11", "R12"], "measured"],
   ["basis.price_not_cost", "lesson", "method", "a price is not a cost",
     "On a language model a price and a realised cost part in both directions (rank correlation 0.14 to 0.61 by layer), so a carried reading is realised by removal.",
     [["source", here("LESSONS.md", "rule 18"), "the lesson as recorded"]], ["R5", "R12"]],
   ["basis.fold", "fact", "model", "GoldWorm v6's ring and place-in-word clusters",
     "On GoldWorm v6 the widest plane of the state at stages 2 to 10 is a ring that follows position (rank match 1.00 at stages 2 to 4), and at stages 11 to 13 the state gathers by place in the word; the state uses 11 to 58 effective directions of 192. One model, eight stories, looked at and not predicted.",
-    [["source", here("conformance/reasoning/FOLD_THEORY.md", "the head"), "the exploratory record"]], ["R11", "R13"], "open"],
+    [["source", here("conformance/reasoning/FOLD_THEORY.md", "the head"), "the exploratory record"]], ["R11", "R13"], "measured"],
   ["basis.counter", "fact", "model", "the cheapest closed view of reasoning chains is a counter",
     "On reasoning chains a counter is the cheapest closed view and scores 1.000 on parent-to-child links; the search was void. A closed chart that is only a count is not the carrier.",
     [["source", here("conformance/reasoning/REASON_SEARCH0_RESULTS.md", "the finding"), "the record"]], ["R6", "R11"], "measured"],
   ["basis.lane", "fact", "instrument", "the kernel's GoldWorm lane",
     "The kernel runs GoldWorm's traced forward bit for bit with RATCHET's engine on five hosts; the certificate is of equality, not quality.",
-    [["run", here("engine/kernel/GOLDWORM_LANE_LOG.md", "GW1, GW4"), "the lane's log"]], ["R5"], "measured"],
+    [["source", here("engine/kernel/GOLDWORM_LANE_LOG.md", "GW1, GW4"), "the lane's log"]], ["R5"], "measured"],
   ["basis.cal1", "fact", "model", "GoldWorm v6's recorded score",
     "GoldWorm v6 dense, 53 tensors in 11,231,288 bytes, scores 1.007349040 bits a character on CAL-1's protocol; the bar is 1e-3.",
     [["source", there("experiments/kindscope/vendor/goldworm-v6/upstream/eval_results.json", "the score"), "RATCHET's vendored record, read only"]], ["R5", "R10"], "measured"],
   ["basis.origin", "fact", "instrument", "RATCHET's training script",
     "RATCHET's ORIGIN-1 script trains GoldWorm's architecture from an initialisation on one processor thread: 1,500 steps of 16 windows of 128 bytes, with the exact reverse pass of its own engine.",
-    [["source", there("experiments/kindscope/origin_train.py", "the head and RECIPE"), "read only; never run from RATCHET's tree"]], ["R15", "R16"]],
+    [["source", there("experiments/kindscope/origin_train.py", "the head and RECIPE"), "read only; never run from RATCHET's tree"]], ["R15", "R16"], "measured"],
   ["basis.build_mode", "definition", "method", "how a build runs",
     "A capability is built from a brief: a referee in Rust, pins, a hand-written kernel equal to it after every call, a gate, a planted fault for every test; a first measurement keeps its bar, written before the run.",
     [["source", here("BUILD_MODE.md", "sections 2 to 4"), "the research lead's ruling of 2026-12-23"]], ["R1", "R2", "R3", "R4", "R9"]],
   ["basis.water_module", "fact", "instrument", "the water cube's kernel module",
     "The water cube runs kernel_s5t.wasm, assembled by build_s5t.sh from six hand-written fragments; the beat's price fragment c0_beat2.wat is in kernel.wasm and is not one of the six.",
-    [["source", here("engine/kernel/build_s5t.sh", "the head"), "the build script"], ["source", here("docs/water-cube/cube-engine.js", "the module it loads"), "the page"]], ["R3", "R4"]],
+    [["source", here("engine/kernel/build_s5t.sh", "the head"), "the build script"], ["source", here("docs/water-cube/cube-engine.js", "the module it loads"), "the page"]], ["R3", "R4"], "measured"],
   ["basis.keybeat", "fact", "record", "KEY-BEAT-1 draft 5",
     "The reads of a key's spectrum, their nulls, floors and plants, and the sheet a blind second author works from, stand on the branch forward/key-beat1 at 4ebff411 as draft 5, never frozen: bars z_S 5.3096 over 182,016 tests; cost 9.35e13 multiply-adds against a cap of 1.0e14.",
-    [["source", here(BRIEF, "the head and part 2"), "the branch is named in the brief; its text is not on this branch"]], ["R6", "R7", "R8", "R13"]],
+    [["source", here(BRIEF, "the head and part 2"), "the branch is named in the brief; its text is not on this branch"]], ["R6", "R7", "R8", "R13"], "measured"],
   ["lit.three_phase", "fact", "model", "the Three-Phase Transformer",
     "Abu Ayyash, arXiv 2604.14430: the stream in three groups, each turned in place by a learned angle plus i 2 pi / 3. At 123M parameters, seed 42, perplexity 16.06 against 17.31 for 1,536 more parameters; over three seeds three groups 16.1723 +- 0.0954 and one group 16.0945 +- 0.0800. Its groups never change places, and it says the weight-sharing lever is not present in its architecture.",
     [["source", here(BRIEF, "part 2 and part 2.1"), "the paper read whole on 2026-12-23; quoted in the brief"]], ["R13", "R16", "R17", "R20"], "measured"],
@@ -118,7 +118,8 @@ for (const [id, kind, what, name, says, grounds, tasks, strength, wrongIf] of L)
   if (strength) r.strength = strength;
   r.grounds = grounds.map(([role, ref, how]) => ({ role, ref, how }));
   if (wrongIf) r.wrong_if = wrongIf;
+  if (kind === "lesson") r.lesson = { spot: "a carried reading on a language model taken from a price", fix: "realise it by removal and read the consumer's cost", refuses: { missing: "no code refuses it yet" } };
   put(r);
-  for (const t of tasks) put({ spec: "ciris/study/0", type: "use", id: `${rid}.use.${t.toLowerCase()}`, author: AUTHOR, statement: { record: rid }, task: t, method: { missing: "no signed method yet" }, role: kind === "question" ? "target" : "premise", why: `${name}: what ${t} stands on or is asked, by the brief and the plan.` });
+  for (const t of tasks) put({ spec: "ciris/study/0", type: "use", id: `${rid}.use.${t.toLowerCase()}`, author: AUTHOR, statement: { record: rid }, task: t, method: { missing: "no signed method yet" }, role: kind === "question" ? "test" : kind === "lesson" ? "lesson" : "premise", why: `${name}: what ${t} stands on or is asked, by the brief and the plan.` });
 }
 console.log(`${n} records in ${dir}`);

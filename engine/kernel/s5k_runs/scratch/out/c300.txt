@@ -1,0 +1,1 @@
+T 300: <T> 298.2 K, <E>/n -23.152, <epot>/n -30.590 kJ/mol; msd 297.39 A^2 in 60 ps; D in the plane 1.1850 A^2/ps; z of oxygens -10.7 to 10.7

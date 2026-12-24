@@ -17,6 +17,15 @@ export const PLANTS = [
   ['se_no_sqrt', 'the standard error without the square root', 'const se = sd / Math.sqrt(n);', 'const se = sd / n;'],
   ['unfinished_counted', 'an unfinished run counted', 'if (!r.weights || !r.score) {', 'if (!r.weights && !r.score) {'],
   ['unpaired_averaged', 'unpaired seeds averaged', 'if (rx && ry) both.push({ seed: s, rx, ry });', 'if (rx || ry) both.push({ seed: s, rx: rx ?? ry, ry: ry ?? rx });'],
+  // the reviewer's faults of 2026-12-24 that the first tests did not catch
+  ['rf_equal_bytes_bar', 'RF at equal bytes met only under, not level', 'bar(rf2, (c) => c >= 0, seeds)', 'bar(rf2, (c) => c > 0, seeds)'],
+  ['qq_swapped', 'QQ read with X at 375 and Y at 1500', 'paired(R, { arm, n: 1500 }, { arm, n: 375 }, seeds)', 'paired(R, { arm, n: 375 }, { arm, n: 1500 }, seeds)'],
+  ['tb_bar_turned', 'TB\'s bar met when (a) is over (e)', 'out.push(...tb.lines, bar(tb, (c) => c > 0, seeds));', 'out.push(...tb.lines, bar(tb, (c) => c < 0, seeds));'],
+  ['conflict_kept', 'two scores for one key not refused', 'if (had && had.text !== run.text) {', 'if (false) {'],
+  ['score_first_line', 'the first "bits a character" line taken', 'r.score = { arm', 'r.score = r.score ?? { arm'],
+  ['lead_unit_per_seed', 'the lead decided in each seed\'s own unit',
+    'ws.push(whole(a.w[1], dec) - whole(a.w[0], dec) - (whole(b.w[1], dec) - whole(b.w[0], dec)));',
+    'ws.push(((dec) => whole(a.w[1], dec) - whole(a.w[0], dec) - (whole(b.w[1], dec) - whole(b.w[0], dec)))(Math.max(...[...a.w, ...b.w].map(decimals))));'],
 ];
 
 const tests = (script) => spawnSync(process.execPath, [TESTS], { encoding: 'utf8', env: { ...process.env, F2STATS: script } });

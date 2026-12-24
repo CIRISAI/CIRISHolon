@@ -91,7 +91,7 @@ export function collect(dirs) {
   for (const f of listLogs(dirs)) {
     const r = readLog(f, fs.readFileSync(f, 'utf8'));
     if (!r) continue;
-    const who = r.header ? `arm ${r.header.arm} s${r.header.seed}` : 'no header';
+    const who = r.header ? `arm ${r.header.arm} s${r.header.seed}, ${r.header.steps} steps of ${r.header.of}` : 'no header';
     if (!r.weights || !r.score) {
       const last = r.stepLines.length ? r.stepLines[r.stepLines.length - 1].step : 'none';
       unended.push(`${f} (${who}, last step line ${last}${r.weights ? ', weights written, no score' : ''}): has not ended`);
@@ -226,11 +226,13 @@ export function lead(R, seeds) {
   }
   if (!Ns.length) lines.push('  no run of arm (a) or (b) has ended');
   // Delta_s = L_s(375) - L_s(1500) = (b_b375 - b_a375) - (b_b1500 - b_a1500)
+  // the answer is decided in one common unit: the last printed decimal of every score the reads use
   const ds = [], ws = [];
+  const used = seeds.map((s) => [L.get(`${s}|375`), L.get(`${s}|1500`)]).filter(([a, b]) => a && b);
+  const dec = used.length ? Math.max(...used.flatMap(([a, b]) => [...a.w, ...b.w]).map(decimals)) : 0;
   for (const s of seeds) {
     const a = L.get(`${s}|375`), b = L.get(`${s}|1500`);
     if (a && b) {
-      const all = [...a.w, ...b.w], dec = Math.max(...all.map(decimals));
       ds.push(a.v - b.v);
       ws.push(whole(a.w[1], dec) - whole(a.w[0], dec) - (whole(b.w[1], dec) - whole(b.w[0], dec)));
       lines.push(`  Delta_${s} = L(375) - L(1500) = ${f(a.v - b.v)}`);
@@ -238,7 +240,6 @@ export function lead(R, seeds) {
   }
   let answer = null, c = null;
   if (ds.length >= 2) {
-    // whole units differ between seeds only if their scores print different decimals; one common unit is used
     const st = stats(ds);
     c = decide(ws);
     lines.push(`  n = ${st.n} (${st.n} of ${seeds.length} seeds)`);
@@ -246,6 +247,7 @@ export function lead(R, seeds) {
     lines.push(`  standard deviation (n - 1) = ${f(st.sd)}`);
     lines.push(`  standard error = ${f(st.se)}`);
     lines.push(`  twice the standard error = ${f(st.se2)}`);
+    lines.push(`  decided in whole units of 1e-${dec}: S = ${ws.reduce((s, w) => s + w, 0)}, n = ${ws.length}`);
     answer = c > 0 ? 'the lead narrows' : c < 0 ? 'the lead widens' : 'the lead is level';
     lines.push(`answer: ${answer}${st.n < seeds.length ? `; n of ${seeds.length} seeds: ${st.n} of ${seeds.length} seeds` : ''}`);
   } else {

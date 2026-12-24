@@ -109,8 +109,8 @@ test('an unfinished log is listed and not counted', () => {
   log(dir, 'y5', 'b', 5, 1500, 0, { end: false });
   log(dir, 'y5b', 'b', 5, 1500, 0, { weightsOnly: true });
   const out = run('paired', '--logs', dir, '--x', 'a', '--y', 'b');
-  assert.match(out, /not ended: .*y5\.log \(arm b s5, last step line 50\): has not ended/);
-  assert.match(out, /not ended: .*y5b\.log \(arm b s5, last step line 50, weights written, no score\): has not ended/);
+  assert.match(out, /not ended: .*y5\.log \(arm b s5, 1500 steps of 1500, last step line 50\): has not ended/);
+  assert.match(out, /not ended: .*y5b\.log \(arm b s5, 1500 steps of 1500, last step line 50, weights written, no score\): has not ended/);
   checkNumbers(out, [469, 300, 512, 410]);
   assert.match(out, /n of 5 seeds: 4 of 5 seeds/);
 });
@@ -179,4 +179,112 @@ test('all: F2 and RF read; the bar met only on five seeds', () => {
   assert.match(out, /answer: \(f\) at 1500 is under \(a\) at 1500\nbar: met/);
   const dir4 = pairedLogs([291, 250, 330, 270, null], [469, 300, 512, 410, null]);
   assert.match(run('all', '--logs', dir4), /bar: owed, n of 5 seeds \(4 of 5 seeds\)/);
+});
+
+// a made log of one run whose score is printed as given (opts.text) or as 1.6000 + w ten-thousandths
+function logText(dir, name, arm, seed, N, text, extra = []) {
+  const recipe = N === 1500 ? '1500' : `r${N}`;
+  fs.writeFileSync(path.join(dir, `${name}.log`), [
+    `F2 arm ${arm} s${seed}: 1100035 numbers, ${N} steps of ${N === 1500 ? 1500 : N}`,
+    `arm ${arm} s${seed} step 0 8.000 bits/byte |g| 1.000 0s`,
+    `trained ${N} steps in ${N * 3} s: 3.000 s a step`,
+    `weights: /runs/f2/arm_${arm}.s${seed}.${recipe}.bin`,
+    ...extra,
+    `F2 arm ${arm} s${seed} step ${N}: ${text} bits a character on ORIGIN-1's scoring text`].join('\n') + '\n');
+}
+const section = (out, head) => {
+  const i = out.indexOf(`== ${head}`);
+  assert.ok(i >= 0, `no section ${head} in\n${out}`);
+  const j = out.indexOf('\n== ', i + 1);
+  return out.slice(i, j < 0 ? out.length : j);
+};
+
+test('RF at equal bytes: (f) at 500 level with (a) at 1500 meets the bar; (f) at 500 over (a) misses it', () => {
+  const mk = (ds) => {
+    const dir = tmp(), xs = [291, 250, 330, 270, 310];
+    for (let s = 1; s <= 5; s++) {
+      log(dir, `a${s}`, 'a', s, 1500, xs[s - 1]);
+      log(dir, `f${s}`, 'f', s, 500, xs[s - 1] - ds[s - 1]);
+    }
+    return dir;
+  };
+  // d = b_a - b_f: level
+  let sec = section(run('all', '--logs', mk([10, -20, 5, 15, -12])), 'RF at equal bytes');
+  assert.match(sec, /answer: \(f\) at 500 is level with \(a\) at 1500\nbar: met/);
+  // (f) at 500 under (a): met
+  sec = section(run('all', '--logs', mk([300, 250, 280, 310, 260])), 'RF at equal bytes');
+  assert.match(sec, /answer: \(f\) at 500 is under \(a\) at 1500\nbar: met/);
+  // (f) at 500 over (a): missed
+  sec = section(run('all', '--logs', mk([-300, -250, -280, -310, -260])), 'RF at equal bytes');
+  assert.match(sec, /answer: \(f\) at 500 is over \(a\) at 1500\nbar: missed/);
+});
+
+test('QQ: an arm at 1,500 against itself at 375, X = 1500 and Y = 375; under meets the bar, over misses it', () => {
+  const mk = (sign) => {
+    const dir = tmp(), xs = [291, 250, 330, 270, 310], ds = [469, 300, 512, 410, 380];
+    for (let s = 1; s <= 5; s++) {
+      log(dir, `b15_${s}`, 'b', s, 1500, xs[s - 1]);
+      log(dir, `b375_${s}`, 'b', s, 375, xs[s - 1] + sign * ds[s - 1]);
+    }
+    return dir;
+  };
+  let sec = section(run('all', '--logs', mk(1)), 'QQ quantity');
+  assert.match(sec, /paired: X = \(b\) at 1500, Y = \(b\) at 375/);
+  assert.match(sec, /answer: \(b\) at 1500 is under \(b\) at 375\nbar: met/);
+  sec = section(run('all', '--logs', mk(-1)), 'QQ quantity');
+  assert.match(sec, /answer: \(b\) at 1500 is over \(b\) at 375\nbar: missed/);
+});
+
+test('TB: (a) under (e) meets the bar, (a) over (e) misses it', () => {
+  const mk = (sign) => {
+    const dir = tmp(), xs = [291, 250, 330, 270, 310], ds = [469, 300, 512, 410, 380];
+    for (let s = 1; s <= 5; s++) {
+      log(dir, `a${s}`, 'a', s, 1500, xs[s - 1]);
+      log(dir, `e${s}`, 'e', s, 1500, xs[s - 1] + sign * ds[s - 1]);
+    }
+    return dir;
+  };
+  let sec = section(run('all', '--logs', mk(1)), 'TB the turn');
+  assert.match(sec, /answer: \(a\) at 1500 is under \(e\) at 1500\nbar: met/);
+  sec = section(run('all', '--logs', mk(-1)), 'TB the turn');
+  assert.match(sec, /answer: \(a\) at 1500 is over \(e\) at 1500\nbar: missed/);
+});
+
+test('two logs with different scores for one (arm, seed, length) are refused, neither counted; equal ones count once', () => {
+  const xs = [291, 250, 330, 270, 310], ds = [469, 300, 512, 410, 380];
+  const dir = pairedLogs(xs, ds);
+  log(dir, 'y5again', 'b', 5, 1500, xs[4] + ds[4] + 1);
+  let out = run('paired', '--logs', dir, '--x', 'a', '--y', 'b');
+  assert.match(out, /not counted: .*two scores for one key, neither counted/);
+  assert.match(out, /not paired: seed 5: \(a\) at 1500 only/);
+  checkNumbers(out, ds.slice(0, 4));
+  const dir2 = pairedLogs(xs, ds);
+  log(dir2, 'y5same', 'b', 5, 1500, xs[4] + ds[4]);
+  out = run('paired', '--logs', dir2, '--x', 'a', '--y', 'b');
+  checkNumbers(out, ds);
+});
+
+test('the score is the last "bits a character" line of a log', () => {
+  const xs = [291, 250, 330, 270, 310], ds = [469, 300, 512, 410, 380];
+  const dir = pairedLogs(xs, ds.map((d, i) => (i === 0 ? null : d)));
+  // seed 1 of (b): an earlier score line of the same run, then the last
+  logText(dir, 'y1', 'b', 1, 1500, txt(xs[0] + ds[0]), [`F2 arm b s1 step 1500: ${txt(9000)} bits a character on ORIGIN-1's scoring text`]);
+  const out = run('paired', '--logs', dir, '--x', 'a', '--y', 'b');
+  checkNumbers(out, ds);
+});
+
+test('lead: Delta decided in one unit when one seed prints five decimals', () => {
+  // Delta = 100 hundred-thousandths on every seed: narrows (no spread). Seeds 1 to 4 print four decimals, seed 5 five.
+  const dir = tmp();
+  const t4 = (u) => (u / 1e5).toFixed(4), t5 = (u) => (u / 1e5).toFixed(5);
+  for (let s = 1; s <= 5; s++) {
+    const t = s === 5 ? t5 : t4;
+    logText(dir, `a15_${s}`, 'a', s, 1500, t(160000));
+    logText(dir, `b15_${s}`, 'b', s, 1500, t(164000));
+    logText(dir, `a375_${s}`, 'a', s, 375, t(180000));
+    logText(dir, `b375_${s}`, 'b', s, 375, t(184100));
+  }
+  const out = run('lead', '--logs', dir);
+  assert.match(out, /decided in whole units of 1e-5: S = 500, n = 5/);
+  assert.match(out, /^answer: the lead narrows$/m);
 });

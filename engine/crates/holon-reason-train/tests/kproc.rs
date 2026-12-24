@@ -225,12 +225,12 @@ fn beat_n15_one_map() {
 /// `kproc::train` on those windows (16 windows a step, each drawn whole by its own SplitMix64 stream, rate 1e-1, the
 /// weight decay off: the decay pulls `E`, `A` and `W` toward zero and so off any planted process by design, and this
 /// test reads the descent itself), once for `S = 3,000` steps and once for `S / 2`, and all three are scored on 400
-/// fresh windows. The bound on the trained bits less the planted bits, two-sided, is three terms: `p / (2 N ln 2)`
-/// bits, the expected held-out excess of a maximum-likelihood fit of `p` numbers on `N` predictions (Akaike), `N` the
-/// predictions of the distinct windows drawn; three standard errors of the mean of the 400 windows' paired
-/// differences; and the descent's own remainder, `e(S / 2) - e(S)` (taken at zero when negative), which is what is
-/// left to gain after `S` steps when the excess falls as `1 / S`. A trainer that does not descend, or descends to
-/// another process, misses it.
+/// fresh windows. The excess `e(S)`, the trained bits less the planted bits, is what the descent has left to gain:
+/// when the excess falls as `1 / S`, what is left after `S` steps is `r = e(S / 2) - e(S)`. So the check is
+/// `|e(S) - r| <= p / (2 N ln 2) + 3 SE`: the first term the expected held-out excess of a maximum-likelihood fit of
+/// `p` numbers on `N` predictions (Akaike), `N` the predictions of the distinct windows drawn, and `SE` the standard
+/// error of the mean of the 400 windows' paired differences at `S`. It holds on both sides: a trainer that stops
+/// short (`e(S) = e(S / 2) > 0`, so `r = 0`), descends to another process, or climbs, misses it.
 #[test]
 fn planted_process_recovered() {
     let sh = Shape::new(1, 4, 1, 1).unwrap();
@@ -320,14 +320,15 @@ fn planted_process_recovered() {
     let rate = kproc::score(&pl, &wins);
     let got = kproc::score(&t, &wins);
     let half = kproc::score(&th, &wins);
-    let remainder = (half - got).max(0.0);
-    let bound = akaike + 3.0 * se + remainder;
+    let remainder = half - got;
+    let bound = akaike + 3.0 * se;
     println!(
-        "planted {rate:.5} bits a character (its entropy rate on the windows), trained {got:.5} at {steps} steps and {half:.5} at {}: excess {mean_d:+.5}, bound {bound:.5} (Akaike {akaike:.5} on {distinct} distinct windows, 3 SE {:.5}, remainder {remainder:.5})",
+        "planted {rate:.5} bits a character (its entropy rate on the windows), trained {got:.5} at {steps} steps and {half:.5} at {}: excess {mean_d:+.5}, left to gain at 1 / S {remainder:+.5}, their difference {:+.5}, bound {bound:.5} (Akaike {akaike:.5} on {distinct} distinct windows, 3 SE {:.5})",
         steps / 2,
+        mean_d - remainder,
         3.0 * se
     );
-    assert!(mean_d.abs() <= bound, "excess {mean_d:+.5} over the bound {bound:.5}");
+    assert!((mean_d - remainder).abs() <= bound, "excess {mean_d:+.5} against {remainder:+.5} left to gain: over the bound {bound:.5}");
 }
 
 /// The tables file round-trips, and its layout is the sheet's: the header's eight i32, `w0` at
@@ -408,8 +409,8 @@ fn fingerprint() -> String {
 
 /// (platform fingerprint, [(shape, sha256 of the tables file after two steps)])
 const PINS: &[(&str, &[(&str, &str)])] = &[(
-    // x86_64 Linux, glibc 2.39, toolchain 1.95.0: recorded from the code at 3f019320 when the gradient check first
-    // read green on every mode and n
+    // x86_64 Linux, glibc 2.39, toolchain 1.95.0: recorded when the gradient check first read green on every mode
+    // and n, and read equal at 1f8c4d44
     "82336340d16cb38f9ef99b7663061da04ed06dd0de2a51febcba83185fd7dfef",
     &[
         ("m0_k30_P5_n1", "260ef74e51de5aa9f170ad49052fa4199574de344f47f14832cc4af205ea6ed0"),

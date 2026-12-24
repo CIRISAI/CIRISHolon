@@ -332,7 +332,8 @@ The terms every row uses:
   then added to the stream as it stands. A position's stream starts on the three symbols before its first
   prediction, each row turned one place for every close since its read: its own `s_0` in place, the symbol before
   it turned one place and the one before that turned two, which is what three reads with no write between them
-  leave, without the scales. The window's first position starts on `s_0` alone. Attention at frame `f` reads the
+  leave, without the scales. Position `j` adds row `j` of the position table to the common part of its start, as
+  (a) does. The window's first position starts on `s_0` alone. Attention at frame `f` reads the
   positions up to its own at frame `f`: their starts hold every symbol up to its `s_0` and its own reads hold the
   rest, so each prediction reads every symbol before the one it predicts and none after. It has (a)'s 1,100,035
   numbers. A training window is 128 positions, 385 symbols and 384 predictions, from the start of (a)'s window of

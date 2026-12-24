@@ -6,12 +6,16 @@
 //! - the count of numbers and the start are (a)'s; the scoring window of 129 bytes gives 128 predictions, of bytes
 //!   1 to 128, (a)'s targets; the training window of 385 bytes starts where (a)'s draw starts; `--align`.
 //!
+//! - the start's rows turn the way (a)'s close turns: with the writes silenced, what one position's last stream holds
+//!   of its two added rows is the next position's start, and both equal the rows turned by the test's own turn;
+//! - `probs()` refuses on the read path, and `pred_probs` gives the forward's loss back.
+//!
 //! Its gradient check is `tests/gradient.rs`'s `armf_gradient` and its pin is in `tests/pins.rs`.
 
 mod common;
 
 use common::made_text;
-use holon_reason_train::beat::{tensors, Arm, Net};
+use holon_reason_train::beat::{tensors, Arm, Net, D, G};
 use holon_reason_train::data::{Source, Text};
 use holon_reason_train::rng::{stream_seed, SplitMix64};
 use holon_reason_train::run::Plan;
@@ -188,4 +192,94 @@ fn armf_count_targets_windows_align() {
     assert!(Plan::parse(&args("--arm f --seed 9 --valid x --align 0")).is_err());
     assert!(Plan::parse(&args("--arm f --seed 9 --valid x --align")).is_err());
     println!("count 1,100,035; 129 bytes: 43 positions, 128 predictions of bytes 1 to 128; 2,000 windows of 385 start at (a)'s; align 3 moved {moved} of 4,000 on a text of 600");
+}
+
+/// Turns a row `c` places the way (a)'s close turns it: group `g` goes to group `g + c`.
+fn turn(row: &[f32], c: usize) -> Vec<f32> {
+    let mut o = vec![0f32; D];
+    for g in 0..3 {
+        for i in 0..G {
+            o[((g + c) % 3) * G + i] = row[g * G + i];
+        }
+    }
+    o
+}
+
+/// Which way the start's rows turn. Every write's projection is zero and the scales are 1, so a write adds nothing
+/// and a close is a bare turn. Then position `p`'s last stream, less its own start (`s_0`, `u[3p-1]` turned once,
+/// `u[3p-2]` turned twice, the clock: three closes bring them back in place), holds its two added rows as the closes
+/// left them; position `p + 1`'s start, less its own `s_0` and clock, holds the same two rows; and both equal
+/// `turn(wte[u[3p+1]], 2) + turn(wte[u[3p+2]], 1)` with the turn written here. A start turned the other way in both
+/// passes leaves the gradient check green; this test is red on it.
+///
+/// The bound is derived: turns and the scale 1 are exact, a zero projection adds an exact zero, so each side is at
+/// most 10 roundings of f32 sums (5 adds forming the stream, 4 subtractions, 1 add of the expected pair), each at most
+/// `2^-24` of the sum of the absolute values of the six rows' entries. The worst ratio of error to that unit must be
+/// under 10.
+#[test]
+fn armf_start_turns_match_close() {
+    let mut m = Net::new(Arm::Frame, &mut SplitMix64(5));
+    let si = m.lay.scales.unwrap();
+    for s in 0..m.shape.n_sets {
+        let b = m.lay.set(s);
+        m.w[b + 3].iter_mut().for_each(|x| *x = 0.0);
+    }
+    m.w[si] = vec![1.0; 3];
+    m.sync();
+    let win = window(9, 3 * T + 1);
+    m.forward(&win);
+    let (wte, wpe) = (m.w[0].clone(), m.w[1].clone());
+    let row = |s: u8| wte[s as usize * D..(s as usize + 1) * D].to_vec();
+    let (x0, x15) = (m.stream(0).to_vec(), m.stream(15).to_vec());
+    let unit = (2f64).powi(-24);
+    let (mut worst, mut worst_abs) = (0f64, 0f32);
+    for p in 1..T - 1 {
+        let (s0, u1, u2) = (row(win[3 * p]), turn(&row(win[3 * p - 1]), 1), turn(&row(win[3 * p - 2]), 2));
+        let n0 = row(win[3 * p + 3]);
+        let (e1, e2) = (turn(&row(win[3 * p + 1]), 2), turn(&row(win[3 * p + 2]), 1));
+        for i in 0..D {
+            let (pe_p, pe_q) = (wpe[p * G + i % G], wpe[(p + 1) * G + i % G]);
+            let exp = e1[i] + e2[i];
+            let tail_p = x15[p * D + i] - s0[i] - u1[i] - u2[i] - pe_p;
+            let tail_q = x0[(p + 1) * D + i] - n0[i] - pe_q;
+            let sp = [s0[i], u1[i], u2[i], pe_p, e1[i], e2[i]].iter().map(|v| v.abs() as f64).sum::<f64>();
+            let sq = [n0[i], pe_q, e1[i], e2[i]].iter().map(|v| v.abs() as f64).sum::<f64>();
+            let (dp, dq) = ((tail_p - exp).abs(), (tail_q - exp).abs());
+            worst = worst.max(dp as f64 / (unit * sp)).max(dq as f64 / (unit * sq));
+            worst_abs = worst_abs.max(dp).max(dq);
+        }
+    }
+    println!("start turns against the close: worst {worst_abs:e}, {worst:.2} units of 2^-24 of the rows' size");
+    assert!(worst < 10.0, "the start does not turn as the close turns: {worst} units (worst {worst_abs:e})");
+}
+
+/// `probs()` holds (a)'s rows only; on the read path it refuses rather than give zeros.
+#[test]
+#[should_panic(expected = "read path")]
+fn armf_probs_refused_on_the_read_path() {
+    let mut m = Net::new(Arm::Frame, &mut SplitMix64(11));
+    m.forward(&window(12, T + 1));
+    let _ = m.probs();
+}
+
+/// The per-prediction probabilities give the forward's loss back, on a training window and a scoring window: the
+/// mean of `-ln pred_probs(j)[u[j]]` over `pred_targets()`. The loss takes the log-softmax from the logits, the
+/// probability rounds `exp` and a division in f32, so a prediction of `L` nats differs by at most
+/// `2^-24 (8 + 3 L)` (two roundings of the logits' difference and `ln s`, each at most `2^-24 L`, and at most 8
+/// roundings of relative size `2^-24` in the probability); the bound is the mean of that over the predictions.
+#[test]
+fn armf_pred_probs_give_the_loss() {
+    let mut m = Net::new(Arm::Frame, &mut SplitMix64(13));
+    shake(&mut m, 14);
+    for n in [3 * T + 1, T + 1] {
+        let win = window(15 + n as u64, n);
+        let loss = m.forward(&win);
+        let js = m.pred_targets();
+        assert_eq!(js, (1..n).collect::<Vec<_>>());
+        let ls: Vec<f64> = js.iter().map(|&j| -(m.pred_probs(j)[win[j] as usize] as f64).ln()).collect();
+        let mean = ls.iter().sum::<f64>() / ls.len() as f64;
+        let bound = ls.iter().map(|l| (2f64).powi(-24) * (8.0 + 3.0 * l)).sum::<f64>() / ls.len() as f64;
+        println!("{n} symbols: loss {loss:.9}, from pred_probs {mean:.9}, difference {:.2e}, bound {bound:.2e}", (loss - mean).abs());
+        assert!((loss - mean).abs() <= bound, "{n} symbols: loss {loss}, from pred_probs {mean}");
+    }
 }

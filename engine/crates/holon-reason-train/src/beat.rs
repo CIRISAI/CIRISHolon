@@ -654,8 +654,11 @@ impl Net {
         &self.mid[k]
     }
 
-    /// The probabilities of the last forward pass, `T x V`: row `p` is the next byte's after `win[..= p]`.
+    /// The probabilities of the last forward pass, `T x V`: row `p` is the next byte's after `win[..= p]`. Refused on
+    /// the read path, whose predictions are not one a position: there [`Net::pred_probs`] gives the prediction of
+    /// each symbol and [`Net::pred_targets`] lists them.
     pub fn probs(&self) -> &[f32] {
+        assert!(!self.read_path, "probs() holds nothing on the read path: use pred_probs(j) for j in pred_targets()");
         &self.prob
     }
 
@@ -1037,7 +1040,9 @@ impl Net {
     /// whose predictions all lie past the window are not built; the count of positions is raised to a multiple of
     /// 16 with rows that hold the clock alone, which no kept prediction reads (attention reads positions up to its
     /// own). For `[4, 9, 14]` and 385 symbols: 128 positions, 384 predictions; for 129 symbols: 43 positions (48
-    /// built), 128 predictions, the last read of position 42 dropped.
+    /// built), 128 predictions, the last read of position 42 dropped. A window of any other length from 2 to `R T +
+    /// 1` symbols runs by the same rule, on `ceil((n - 1) / R)` positions, the last position adding only the rows
+    /// its window holds.
     pub fn forward_reads(&mut self, win: &[u8]) -> f64 {
         let n = win.len();
         let rr = self.shape.reads.len();

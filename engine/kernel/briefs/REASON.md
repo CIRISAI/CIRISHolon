@@ -147,7 +147,7 @@ number: on CAL-1's protocol (positions `17,764,705 + 13 n`, 129,429 of them, of 
 `-log2 p(true byte)` is within 1e-3 of 1.007349040.
 
 It does three things for the build. It writes the state at each of the 13 stages for each window as f32, one file a
-stage (805,306,368 bytes at 4,096 windows). It runs with a chart removed at a stage (choice 7). It writes its
+stage (805,306,368 bytes at 4,096 windows). It runs with a chart removed at a stage (choice 7), on the read's windows, and prints the bits and the rise for each chart: the reader takes those lines, not files of log-probabilities. It writes its
 log-probabilities for each position. The windows are draft 5's: `s_j = 17,764,697 + 410 j`, 4,096 of them, 256
 bytes each; the first 2,048 are the fit's and the rest are the read's.
 
@@ -215,12 +215,16 @@ logits after every call of every script (`engine/kernel/pinsrsn.json`, `PINSRSN_
 `engine/kernel/reason/fit.mjs`, and the blind author's from the sheet. On the fit's windows, for a chart `Q` (`k`
 orthonormal rows) at a stage, `c_t = Q (x_t - mean)`:
 
-1. **The rate.** In mode 1, for each residue `j` the rows `[A_j, b_j]` and the one table `E` are the least-squares
-   solution of `c_(t+1) = b_j + E[v_(t+1)] + A_j c_t` over every pair in the fit. In mode 0 at `n = 1` the pairs of
-   frame `f` are turned back `f` places first, so the same five maps are fitted on all three frames' pairs: one
-   linear problem, a third of mode 1's unknowns at period 15. At `n = 5` and `n = 15` the maps between bytes are
-   a product, and the fit is the sheet's alternating least squares from the mode-1 solution, a fixed count of 20
-   sweeps, both authors the same. Each solve is by the normal equations with a Cholesky
+1. **The rate.** In mode 1, for each residue `j` the rows `[A_j, b_j]` and a byte table `E` (one a frame for the
+   free laws at periods 3 and 15) are the least-squares solution of `c_(t+1) = b_j + E[v_(t+1)] + A_j c_t` over
+   every pair in the fit. In mode 0 the turn is found first, from the frames' fitted byte tables, which turn
+   exactly (the sheet's 5.4), and brought to the kernel's copy of three groups (5.5). At `n = 1` the pairs of
+   frame `f` are turned back `f` places, so the same five maps are fitted on all three frames' pairs: one linear
+   problem, a third of mode 1's unknowns at period 15. At `n = 5` a byte is a frame and its data see only the
+   frame's product, so the law is one map turned, period 3, fitted the same way; the kernel's tables hold it as
+   `S_0` with `S_1 .. S_4` the identity. At `n = 15` a byte is a beat, the law is one map, and nothing is fitted:
+   the kernel's own tests keep `n = 15`. The first sheet's alternating fit diverged on the planted set (two
+   authors' readers, 2026-12-24) and is gone. Each solve is by the normal equations with a Cholesky
    factor, the sums in the sheet's order. `E`'s rows sum to zero over the 256 bytes, which fixes `b`. A factor
    whose pivot is not positive refuses the fit, with its cause.
 2. **The read-out.** `W` and `w0` are the least-squares solution of `logp_t[v] = w0[v] + W[v] · c_t` over the fit,
@@ -249,9 +253,9 @@ The key's reads are the sheet's as it stands on `forward/key-beat1`.
 | T4 the beat | in mode 0, 15 sub-steps equal the gate's own product `Π^f S_i Π^-f` in order, formed in whole numbers on maps of whole entries; three turns return every group; on maps of whole entries mode 0, turned back by the reader, equals mode 1 at `P = 15` given the fifteen turned maps; a chart set at sub-step 5 steps on by the bits it steps by from sub-step 0, the frame's order being the kernel's own |
 | T4a nothing moved | the water cube's six fragments and `kernel_s5t.wasm` are the committed bytes; `gate5t.mjs --no-cost` on `kernel_rsn.wasm` reads C1 to C6 green, and C7 red on the page count alone (578 for its 571), which the gate reads again with the module's own count |
 | T5 refusals | each code, 1 to 9, is returned on a call the gate makes (codes 4 and 5 on tables and a count it writes itself) and changes no byte of `c`, `c0`, `s` and `t` |
-| T6 the fit recovers a planted process | on a stream made by a known chart, rate and read-out with noise, the fit returns the tables within the bound derived from the noise and the count of pairs, and the kernel run on the fitted tables predicts the stream's bytes at the planted process's own bits |
+| T6 the fit recovers a planted process | on a stream made by a known chart, turn, rate and read-out with noise, and with a hidden part no state predicts, five parts: the fitted tables are within the bound derived from the noise and the count of pairs; the planted chart reads closed, under the floor derived for a random chart; the kernel run on the fitted tables predicts the bytes at the planted process's own bits; the found turn is within its derived bound of the planted one; the beat is named |
 | T7 the two authors | their fits, defects and key reads are equal by bits on every synthetic set (draft 5's G15) |
-| T8 the reader refuses | on a stream with no closed chart it names none; draft 5's nulls list nothing on their null tables at the stated counts |
+| T8 the reader refuses | on a stream with no closed chart M1 names none and M4a names no law, each by a derived bar; the key's nulls list at most one period over twelve generated null tables, and 15 alone on the cosine tables |
 | T9 cost | the whole program's multiply-adds are under 1.0e14, counted by the parts themselves; one sub-step at `k = 32` is 1,024 multiply-adds |
 
 Planted faults: one for each test. Among them: a step that reads `A[j]` for `j = (s + 1) mod 5`; a turn the other way; a turn at `j = 3`; a beat of 14; a sum taken from
@@ -265,12 +269,12 @@ Each number is read once, on the read's windows, after part 5 is green. V6D is t
 
 | line | what is read | the bar, written now | if the bar is missed |
 |---|---|---|---|
-| M1 closed | the defect `D` of each named chart under its fitted rate, at each stage | a chart is closed when its `D` is under the least `D` of 200 random charts of its `k` at its stage, on V6D, and the same chart's on DS is not | no named chart is closed: the carrier is not linear at `k ≤ 32` in this model; the build stops at the reader and the finding goes to the research lead |
+| M1 closed | the defect `D` of each named chart at each stage under each of five laws (free maps at periods 1, 3, 5 and 15 with a byte table a frame, and the beat), the law stated with every `D` | a chart is closed when, under its best law, its `D` is under the least `D` of 200 random charts of its `k` at its stage under that law and under `1 − xi`, the sheet's noise bar, on V6D, and the same chart's on DS is not | no named chart is closed: the carrier is not linear at `k ≤ 32` in this model; the build stops at the reader and the finding goes to the research lead |
 | M1a the text | the side view, the research lead's word of 2026-12-23 ("add that line beside M1"): the carrier is the written byte and the stream between bytes is the travel. For each chart M1 reads, its next value is predicted three ways on the read's windows, each by least squares fitted on the fit's windows: from the chart and the next byte (M1's rate); from the last `h` bytes alone, one table of 256 rows a place, `h` in 1, 2, 4, 8, 16; and from both | the chart carries what the text does not when, at `h = 16`, the defect from both is under the defect from the bytes alone by more than the spread of that difference over 200 random charts of its `k` at its stage. Otherwise the carrier of this model at this chart is the read: the byte | the read is the carrier: the kernel's process is built on the bytes, `E` over `h` places with `A = 0`; the turn and the fifteen are read over depth, the 13 stages at one position, by M4's reads there; and F2's arm (a) takes a read at each frame's close |
 | M2 carried | the rise in the model's bits a character when the chart is removed at its stage | a chart is carried when its rise is over the largest rise of 200 random charts of its `k` and its share of variance | closed and not carried: an organised sector, recorded as one (`TIERS.md`, "Not tiers") |
 | M3 window | the range of the budget over which the set of closed and carried charts does not change | a tier when the window's edges differ by a factor of 3 or more (water's is a decade) | narrower: the carrier is level-relative here, as `TIERS.md` section 3 reads the chains; said in the results, and no tier is registered |
 | M4 beat | the period of the carried chart's rate along position, and of the whole-state key: draft 5's SCHEDULE, CHAIN and JOINT reads with POSITION and TEXT as their confounds | draft 5's bars whole: `z_S = 5.3096` over 182,016 tests, the level and shape conditions, the floors on the shaped carrier at amplitudes 16, 1 and 1/4, PERM and DS able to fail | no period at the stated floors: the whole-state key has one law at every position |
-| M4a the turned law | on the carried chart, the held-out defect of the beat's law (five maps and the turn) against free maps at periods 1, 5 and 15 and against one group, at each of `n` = 1, 5, 15, and at each of the three ways to cut the chart in groups that the fit's spread orders | the beat is the law when, at one `n`, its defect is under the period-1 law's by more than the spread over 200 shuffles of the frames' order, and is not over the free period-15 law's by more than that spread; and the same on DS is not | the period-1 law is built, in mode 1, and the results say the beat is not this model's law at this chart: the reason for part 6.1 |
+| M4a the turned law | on the carried chart, the turn is found from the fitted byte tables of the frames (the sheet's 5.4; `‖R³ − I‖` and the count of its fixed directions are printed), and the held-out defect of the turned law is read at `n` = 1 (five maps turned, period 15) and `n` = 5 (one map turned, period 3) against free maps at periods 1, 3 and 15, with the copy turn on the spread's axes as the control that knows nothing. At `n` = 15 a byte holds the whole beat, the law is one map, and there is nothing to read against period 1 | the beat is the law when, at one `n`, the four clauses of the sheet's 7.6 hold (the law reads a signal over the noise bar `xi`; it is under the period-1 law; it is level with its free law; it is under every one of 200 shuffles of the frames' order), and the same on DS is not | the period-1 law is built, in mode 1, and the results say the beat is not this model's law at this chart: the reason for part 6.1 |
 | M5 the ring | whether the chart M1 to M3 name is the position ring of `FOLD_THEORY.md` | named before the run as the expected carrier at stages 2 to 10 | another chart is named: `FOLD_THEORY.md`'s F1 is read against it in the results |
 | M6 the delta | the kernel process's bits a character on the read's windows, alone from `c0` and framed with the model's chart handed over every 255, 15, 5 and 1 bytes; beside each, the model's own bits and the difference with its sign | alone, the process is under a byte-pair table's bits (the next byte from the last, counted on the fit's windows). No bar is set on the difference from the model: a difference is expected, in either direction | over the byte-pair table alone: the chart does not carry the text by itself; the framed readings say how often the model is needed, and that is the finding |
 

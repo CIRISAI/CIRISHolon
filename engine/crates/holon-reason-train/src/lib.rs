@@ -6,14 +6,22 @@
 //! - [`beat`]: F2, the four arms of part 6.1 and arm (e) of part 6.2, each with its exact reverse pass.
 //! - [`run`]: F2's command line (`examples/f2.rs`): the flags, the run and the files it writes.
 //! - [`data`], [`rng`], [`sha256`]: the texts by digest and the sealed range; the random streams; the digest.
+//! - R22, the writers and readers of a trained arm (`examples/f2r.rs`): [`armio`] (texts by digest, weights into a
+//!   net, the window rules, the manifest), [`logp`], [`stageset`], [`split`], [`table`] (K0).
 
 #[allow(warnings, clippy::all)]
 pub mod origin_engine;
 
+pub mod armio;
 pub mod beat;
 pub mod data;
 pub mod kproc;
+pub mod logp;
+pub mod ntable;
 pub mod rng;
 pub mod run;
 pub mod sha256;
+pub mod split;
+pub mod stageset;
+pub mod table;
 pub mod train;

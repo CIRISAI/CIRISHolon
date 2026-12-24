@@ -197,7 +197,8 @@ the same whatever scoring text is given, and the counts at length `l` on `N` con
 the same bits and distributions bit for bit, every width exercised; (f) the paired standard error formed again in the
 test's own loop; (g) the cut by entries: under budget, order kept, `n(s)` formed again, sums to 1; (h) the cut by
 contexts: under budget, order kept, kept contexts unchanged, sums to 1. `plants_kn.sh` holds 13 planted faults, one or
-more for each test.
+more for each test: 13 of 13 caught (queue job `ag-kn-plants` at commit `52676540a`, log copied to
+`/home/user/runs/kn/plants.txt`).
 
 ## Commands
 

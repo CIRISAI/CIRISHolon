@@ -152,6 +152,7 @@ members = [
   # dependency of any physics crate: the runners are its adopters, one way.
   "crates/holon-campaign",
   "crates/holon-reason-train",
+  "crates/holon-reason-wasm",
 ]
 
 # Deliberately OUTSIDE the workspace, each for its own reason:

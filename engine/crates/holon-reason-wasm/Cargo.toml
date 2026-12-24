@@ -1,0 +1,14 @@
+[package]
+name = "holon-reason-wasm"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+description = "An arm's forward compiled to WebAssembly from the trainer's Rust (holon-reason-train), to read what an arm costs in bytes a second on one core (engine/kernel/briefs/REASON.md part 6.3, row KS). It is not the kernel: the kernel is hand-written WebAssembly."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# One dependency, by path: the trainer whose forward this compiles. No bindgen: plain exported functions.
+[dependencies]
+holon-reason-train = { path = "../holon-reason-train" }

@@ -12,7 +12,7 @@
   "what": "model",
   "name": "GoldWorm v6's ring and place-in-word clusters"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at 9623b3fd: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at 1859705b: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "strength": "measured",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "9623b3fd045862bd82dfb9e32ab224f49e33c1f9",
+     "commit": "1859705b678c393fa5ea65598ba6ddf85f90dd3a",
      "path": "conformance/reasoning/FOLD_THEORY.md",
      "at": "the head"
     }

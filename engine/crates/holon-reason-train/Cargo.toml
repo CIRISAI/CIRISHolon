@@ -1,0 +1,11 @@
+[package]
+name = "holon-reason-train"
+version = "0.1.0"
+# RATCHET's engine (src/origin_engine.rs) is copied unchanged and was written for edition 2021.
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+description = "Fresh weights for the reasoning tier (engine/kernel/briefs/REASON.md part 6.1): ORIGIN-1's training loop ported from RATCHET, on RATCHET's engine copied by digest (F1), and F2's four arms with their exact reverse passes"
+
+# No dependency: std only, as RATCHET's engine itself.
+[dependencies]

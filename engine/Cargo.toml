@@ -151,6 +151,7 @@ members = [
   # what it writes. ZERO dependencies (std only), same isolation profile. It is NOT a
   # dependency of any physics crate: the runners are its adopters, one way.
   "crates/holon-campaign",
+  "crates/holon-reason-train",
 ]
 
 # Deliberately OUTSIDE the workspace, each for its own reason:

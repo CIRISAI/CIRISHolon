@@ -1,0 +1,9 @@
+5ab8c96e8456a79c63af4cf18e9a2c1d3fbe592e8d094c1a40d6fa6dfce224b1  experiments/kindscope/wasm/src/lib.rs
+ratchet_commit 8e3ae80b35cd036cf9808e4339863af2457f97e8
+# src/origin_engine.rs is the file on the first line, unchanged (tests/origin.rs checks it).
+# Read at that commit and ported, not copied (src/train.rs, src/rng.rs):
+db5d026fe09fdff69ec126963bd350309c3648c21903285eabb5fc4c493e4a87  experiments/kindscope/origin_train.py
+39754f3f43ecbe786454f51da1a26b348bc77299665841799d93b12d7e25a398  experiments/kindscope/origin_measure.py
+# The texts (src/data.rs): TinyStories-valid.txt whole; bytes 80,000,000 to 81,999,999 of TinyStories-train.txt
+94e431816c4cce81ff71e4408ff8d3bda9a42e8d2663986697c3954288cb38b4  TinyStories-valid.txt
+325732e6a1c58f4ddb8df8ce5e7243a6b49adb2cef6c8b35aa3caee1d10d7144  TinyStories-train.txt[80000000..82000000]

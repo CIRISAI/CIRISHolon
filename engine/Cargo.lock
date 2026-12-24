@@ -1033,6 +1033,10 @@ name = "holon-qasm"
 version = "0.1.0"
 
 [[package]]
+name = "holon-reason-train"
+version = "0.1.0"
+
+[[package]]
 name = "holon-render"
 version = "0.1.0"
 dependencies = [

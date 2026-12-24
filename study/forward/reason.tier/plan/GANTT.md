@@ -35,8 +35,8 @@ brief's part 6 says, with its bar written there before the run. This file is rew
 | R12 | R11 | Read M2 (carried, by removal) and M3 (the window). **Not started.** |
 | R13 | R12 | Read M4 (the period of the key), M4a (the turned law against free maps and one group) and M5 (the ring). Study item: the three ways to cut a trained chart in groups. **Not started.** |
 | R14 | R4, R12 | Read M6: the kernel process's bits a character, alone and framed, beside the model's. **Not started.** |
-| R15 | — | Copy RATCHET's ORIGIN-1 training script and its engine here by digest and train the plain architecture on three seeds (F1). Study items: the range ORIGIN-1's own base models reached; the cost of one run on this machine. **Not started.** |
-| R16 | R15 | Write the beat's architecture with its exact reverse pass: 15 writes in three frames of five, three groups of 64 turned at each frame's close, the five writes shared across frames. Study item: the reverse pass of a shared write through a turn, checked against differences. **Not started.** |
+| R15 | — | Copy RATCHET's ORIGIN-1 training script and its engine here by digest and train the plain architecture on three seeds (F1). Study items: the range ORIGIN-1's own base models reached; the cost of one run on this machine. **Done: F1 seed 1 reads 1.6610 against 1.6539 ± 0.030.** |
+| R16 | R15 | Write the beat's architecture with its exact reverse pass: 15 writes in three frames of five, three groups of 64 turned at each frame's close, the five writes shared across frames. Study item: the reverse pass of a shared write through a turn, checked against differences. **Done.** |
 | R17 | R13, R16 | Train the four arms of F2 on five seeds and read them seed by seed against the bar. **Not started.** |
 | R18 | R14 | Build the page: typed text, the kernel's prediction beside the model's, and their difference in bits. **Not started.** |
 | R19 | R14 | Write the results, the register's statement `reasoning.goldworm`, the CI block and the row of `CAMPAIGNS.md`, in one batch. **Not started.** |

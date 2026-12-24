@@ -1,6 +1,7 @@
 //! D1's walk: `d1walk --source PATH --sha256 HEX --out PATH`.
 //!
-//! Reads the source, refuses it unless its sha256 is `HEX`, writes the walk of `holon_reason_train::d1` to `--out`,
+//! Reads the source, refuses it unless `HEX` is D1's source digest and the source is D1's source by length and
+//! sha256 (`d1::walk_source`), writes the walk of `holon_reason_train::d1` to `--out`,
 //! and prints the walk's entries, bytes, characters and sha256, what each rule removed or left out, the walk in steps
 //! of ORIGIN-1's recipe, and the expected share of the walk ORIGIN-1's sampler reads at least once in the
 //! 3,072,000-byte budget. Std only.
@@ -13,12 +14,18 @@ fn main() {
         args.iter()
             .position(|a| a == k)
             .and_then(|i| args.get(i + 1))
-            .unwrap_or_else(|| panic!("usage: d1walk --source PATH --sha256 HEX --out PATH (missing {k})"))
-            .clone()
+            .cloned()
+            .unwrap_or_else(|| {
+                eprintln!("refused: usage: d1walk --source PATH --sha256 HEX --out PATH (missing {k})");
+                std::process::exit(2);
+            })
     };
     let (src_path, sha, out_path) = (get("--source"), get("--sha256"), get("--out"));
-    let src = std::fs::read(&src_path).unwrap_or_else(|e| panic!("{src_path}: {e}"));
-    let (walk, c) = match d1::walk_checked(&src, &sha) {
+    let src = std::fs::read(&src_path).unwrap_or_else(|e| {
+        eprintln!("refused: {src_path}: {e}");
+        std::process::exit(2);
+    });
+    let (walk, c) = match d1::walk_source(&src, &sha) {
         Ok(w) => w,
         Err(e) => {
             eprintln!("refused: {e}");

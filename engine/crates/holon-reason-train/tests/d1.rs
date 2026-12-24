@@ -54,9 +54,24 @@ const LINES: &[&str] = &[
     "",
     "Defn: An abacus. [Obs.]",
     "",
+    // 40: two Defn: paragraphs; marks with no letter on one side, which stay; a line of three digits and a full
+    // stop, which is no sense mark; a capital line with two spaces in a row, which is no headword; a Syn: block.
+    "ABACUS",
+    "Ab\"a*cus, n.; pl. E. Abacuses; L. Abaci. Etym: [L. abacus.]",
+    "123. Not a sense: three digits, in the form paragraph.",
+    "",
+    "Defn: A table for \"counting\" with beads* and a `slate`.",
+    "",
+    "Defn: (Arch.) The uppermost member of a capital.",
+    "",
+    "ROMAN  NUMERALS",
+    "I, V, X, L, C, D, M.",
+    "",
+    "Syn: -- Counter.",
+    "",
     "B",
     "",
-    // 42: a headword continued on a second line; a synonym block with a numbered line inside it.
+    // 55: a headword continued on a second line; a synonym block with a numbered line inside it.
     "BRAHMANIC; BRAHMANICAL;",
     "BRAHMIN-ICAL",
     "Brah*man\"ic, -ic*al, a.",
@@ -66,7 +81,7 @@ const LINES: &[&str] = &[
     "Syn. -- Priestly.",
     "1. Not a sense, inside the synonyms.",
     "",
-    // 51: a definition with a citation on its lines; the next headword with no blank line before it.
+    // 64: a definition with a citation on its lines; the next headword with no blank line before it.
     "CANARY",
     "Ca*na\"ry, n.",
     "",
@@ -77,19 +92,19 @@ const LINES: &[&str] = &[
     "",
     "Defn: A small singing bird.",
     "",
-    // 61: an entry with no definition.
+    // 74: an entry with no definition.
     "GROUNDSILL",
     "Ground\"sill`",
     "",
     "Defn:",
     "",
-    // 66: lettered senses inside the form paragraph, one indented.
+    // 79: lettered senses inside the form paragraph, one indented.
     "ZYMOSIS",
     "Zy*mo\"sis, n. Etym: [NL.] (Med.)",
     "(a) A fermentation.",
     " (b) A zymotic disease. [R.]",
     "",
-    // 71: the last entry, cut at the file's end with no line feed.
+    // 84: the last entry, cut at the file's end with no line feed.
     "ZYTHUM",
     "Zy\"thum, n.",
     "",
@@ -100,6 +115,7 @@ const EXPECTED: &str = "aard-vark: An edentate mammal, of the genus Orycteropus,
 aaronic; aaronical: Pertaining to Aaron, the first high priest of the Jews.\n\
 aback: 1. Toward the back or rear; backward. 2. (Naut.) Backward against the mast. (b) To be suddenly checked.\n\
 aback: An abacus. [Obs.]\n\
+abacus: A table for \"counting\" with beads* and a `slate`. (Arch.) The uppermost member of a capital.\n\
 brahmanic; brahmanical; brahmin-ical: Of or pertaining to the Brahmans.\n\
 canary: A wine made in the Canary Islands. With his feet. Shak.\n\
 canary bird: A small singing bird.\n\
@@ -126,23 +142,23 @@ fn excerpt_walk_is_exact() {
         lines: LINES.len(),
         header_lines: 8,
         header_bytes: len_of(&[0, 1, 2, 3, 4, 5, 6, 7]),
-        headword_lines: 10,
+        headword_lines: 11,
         headwords_without_blank_before: 1,
         headword_continuations: 1,
         entries_no_definition: 1,
-        entries_kept: 9,
-        definition_blocks: 9,
+        entries_kept: 10,
+        definition_blocks: 11,
         sense_blocks: 5,
-        form_blocks: 10,
+        form_blocks: 11,
         runon_blocks: 1,
         note_blocks: 1,
-        synonym_blocks: 1,
-        other_blocks: 2,
-        form_bytes: len_of(&[9, 10, 16, 25, 36, 44, 52, 57, 62, 67, 72]),
+        synonym_blocks: 2,
+        other_blocks: 3,
+        form_bytes: len_of(&[9, 10, 16, 25, 36, 41, 42, 57, 65, 70, 75, 80, 85]),
         runon_bytes: len_of(&[32]),
         note_bytes: len_of(&[22]),
-        synonym_bytes: len_of(&[48, 49]),
-        other_bytes: len_of(&[20, 40]),
+        synonym_bytes: len_of(&[51, 61, 62]),
+        other_bytes: len_of(&[20, 48, 49, 53]),
         marks_runs_deleted: 2,
         marks_chars_deleted: 2,
         out_bytes: EXPECTED.len(),
@@ -256,6 +272,19 @@ fn source_digest_is_checked() {
     assert!(d1::walk_checked(&one_off, &right).is_err());
 }
 
+/// D1's converter walks D1's source alone: a digest given other than D1's is refused before any byte is read, and a
+/// source of another length is refused under D1's digest.
+#[test]
+fn only_d1_source_is_walked() {
+    let src = excerpt();
+    let e = d1::walk_source(&src, &sha256::hex(&src)).unwrap_err();
+    assert!(e.contains("is not D1's source"), "{e}");
+    let e = d1::walk_source(&src, &d1::SOURCE_SHA256.to_uppercase()).unwrap_err();
+    assert!(e.contains("is not D1's source"), "{e}");
+    let e = d1::walk_source(&src, d1::SOURCE_SHA256).unwrap_err();
+    assert!(e.contains("bytes, D1's source is"), "{e}");
+}
+
 #[test]
 fn lone_carriage_return_and_controls_refused() {
     assert!(d1::walk(b"A\r\nA, n.\r\n\r\nDefn: a\rb").is_err());
@@ -298,7 +327,37 @@ fn real_source_walk() {
     };
     let src = std::fs::read(&path).unwrap();
     assert_eq!(src.len(), d1::SOURCE_LEN);
-    let (out, c) = d1::walk_checked(&src, d1::SOURCE_SHA256).unwrap();
+    let (out, c) = d1::walk_source(&src, d1::SOURCE_SHA256).unwrap();
+    // Every rule's count on the source, as the module's doc comment states them.
+    let want = Counts {
+        bom_removed: 1,
+        crs_removed: 973_897,
+        lines: 973_898,
+        header_lines: 27,
+        header_bytes: 537,
+        headword_lines: 113_505,
+        headwords_without_blank_before: 2,
+        headword_continuations: 3,
+        entries_no_definition: 4,
+        entries_kept: 113_501,
+        definition_blocks: 102_760,
+        sense_blocks: 69_864,
+        form_blocks: 113_505,
+        runon_blocks: 16_230,
+        note_blocks: 3_557,
+        synonym_blocks: 3_261,
+        other_blocks: 526,
+        form_bytes: 5_438_403,
+        runon_bytes: 1_574_639,
+        note_bytes: 1_353_499,
+        synonym_bytes: 600_320,
+        other_bytes: 65_726,
+        marks_runs_deleted: 1_603,
+        marks_chars_deleted: 1_607,
+        out_bytes: d1::WALK_LEN,
+        out_chars: d1::WALK_CHARS,
+    };
+    assert_eq!(c, want);
     assert_eq!(out.len(), d1::WALK_LEN);
     assert_eq!(c.out_chars, d1::WALK_CHARS);
     assert_eq!(c.entries_kept, d1::WALK_ENTRIES);

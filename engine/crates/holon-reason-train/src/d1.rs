@@ -3,7 +3,9 @@
 //! **The source.** Project Gutenberg EBook 29765, "Webster's Unabridged Dictionary", is the file `dictionary.txt` of
 //! github.com/adambom/dictionary at commit [`SOURCE_COMMIT`]: [`SOURCE_LEN`] bytes, sha256 [`SOURCE_SHA256`]. It is
 //! UTF-8 with a byte-order mark and CR LF line ends; it has no Project Gutenberg trailer and ends inside the entry
-//! ZYTHUM, with no final line feed. [`walk_checked`] refuses any other bytes.
+//! ZYTHUM, with no final line feed. [`walk_source`] refuses any other bytes: a digest given that is not
+//! [`SOURCE_SHA256`] (in lower-case hexadecimal), a length that is not [`SOURCE_LEN`], or bytes whose sha256 is not
+//! the digest given. [`walk_checked`] checks the digest alone, for a text other than D1's source.
 //!
 //! **The rule**, applied in this order, each step to every line or entry alike:
 //!
@@ -359,6 +361,18 @@ pub fn walk_checked(src: &[u8], sha_hex: &str) -> Result<(Vec<u8>, Counts), Stri
         return Err(format!("source sha256 {got}, expected {sha_hex}"));
     }
     walk(src)
+}
+
+/// [`walk`] of D1's source alone: refused unless `sha_hex` is [`SOURCE_SHA256`], `src` is [`SOURCE_LEN`] bytes long
+/// and the sha256 of `src` is `sha_hex`. `examples/d1walk.rs` walks through this.
+pub fn walk_source(src: &[u8], sha_hex: &str) -> Result<(Vec<u8>, Counts), String> {
+    if sha_hex != SOURCE_SHA256 {
+        return Err(format!("sha256 {sha_hex} given is not D1's source, {SOURCE_SHA256}"));
+    }
+    if src.len() != SOURCE_LEN {
+        return Err(format!("source {} bytes, D1's source is {SOURCE_LEN} bytes", src.len()));
+    }
+    walk_checked(src, sha_hex)
 }
 
 /// Under ORIGIN-1's sampler on a text of `len` bytes (each window `n` bytes from a start drawn evenly from

@@ -73,5 +73,32 @@ plant digest_unchecked \
   '    if got != sha_hex {' \
   '    if false && got != sha_hex {'
 
+plant second_defn_dropped \
+  '        let mut defs = String::new();
+        for (kind, ls) in &blocks {' \
+  '        let mut defs = String::new();
+        let mut seen_defn = false;
+        for (kind, ls) in &blocks {
+            if *kind == Kind::Defn { if seen_defn { continue; } seen_defn = true; }'
+plant marks_any_neighbour \
+  'if i > 0 && ch[i - 1].is_alphabetic() && j < ch.len() && ch[j].is_alphabetic() {' \
+  'if true {'
+plant sense_three_digits \
+  'if i == 0 || i > 2 {' \
+  'if i == 0 || i > 3 {'
+plant headword_two_spaces_allowed \
+  'if !is_caps(l) || l.contains("  ") ||' \
+  'if !is_caps(l) ||'
+plant syn_colon_comma_dropped \
+  'first.starts_with("Syn.") || first.starts_with("Syn:") || first.starts_with("Syn,")' \
+  'first.starts_with("Syn.")'
+
+plant other_digest_walked \
+  '    if sha_hex != SOURCE_SHA256 {' \
+  '    if false {'
+plant other_length_walked \
+  '    if src.len() != SOURCE_LEN {' \
+  '    if false {'
+
 echo "$caught of $total plants caught"
 [ "$caught" -eq "$total" ]

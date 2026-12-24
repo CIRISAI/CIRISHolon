@@ -18,6 +18,8 @@ export const ATM = 101325, G0 = 9.80665, PRATE = 0.2, TAU = 15, PTOP = 6.0e4 * A
 // which is 76 seconds of the cube at 2e10 (634 years a second). At 27 cells a side that rate is 0.85 of the most the
 // step's limit lets through between two cells of ice, so the three grids conduct alike.
 export const RHEAT = 2.0e10;
+// for the page's zoom: a mole of water in kg, the kelvins a phase's heat is read over (row), and the top of the scan for the vapour's line
+export const M_WATER = 0.0180153, DT_ROW = 10, P_CRIT_SCAN = 21.9e6;
 // which faces the slider holds: sides 0 x-, 1 x+, 2 y-, 3 y+, 4 the floor, 5 the top (the coarse clock's numbering)
 export const HELD = { all: [1, 1, 1, 1, 1, 1], top: [0, 0, 0, 0, 0, 1], floor: [0, 0, 0, 0, 1, 0], wall: [1, 0, 0, 0, 0, 0], none: [0, 0, 0, 0, 0, 0] };
 export const SIDES = ['wall x-', 'wall x+', 'wall y-', 'wall y+', 'floor', 'top'];
@@ -86,6 +88,38 @@ export class Cube {
       else if ((a === 1 && b >= 2) || (b === 1 && a >= 2)) { tm = OUT[0]; lm = Math.abs((OUT[12] + p * OUT[9]) - (OUT[11] + p * OUT[8])); }
     }
     return { tb, tm, lm };
+  }
+  // Water's heat row at a pressure, for the page's zoom (the kernel's clock takes such a row: CLOCK.md B7). From the
+  // sheet: the temperature at which ice meets the liquid there, which ice it is (the sheet's number of the phase), the
+  // heat of melting, each of the two's density at that point and its heat to warm it one kelvin (read over DT_ROW
+  // kelvins on its own side of the melting point; where the sheet holds another phase that near, over a shorter
+  // stretch; with none, this engine's own constant). `law` is the row as the clock takes it: the ice's and the
+  // liquid's heat spread (this engine's conduction over the density and that heat, in 1e-8 m2/s), the heat of
+  // melting, the two heats (kJ/mol and kJ/mol/K) and the melting temperature. null where the isobar holds no ice
+  // beside the liquid.
+  row(p) {
+    const B = sheet.bounds, { EK, EA, EB, OUT } = sheet, F = this.F; let got = null;
+    for (let i = 0; i <= 512; i++) {
+      const e = sheet.readPH(p, B.hmin + (B.hmax - B.hmin) * i / 512, -1); if (e < 0 || EK[e] !== 1) continue; const a = EA[e], b = EB[e];
+      if (!((a === 1 && b >= 2) || (b === 1 && a >= 2))) continue;
+      const h0 = OUT[11] + p * OUT[8], h1 = OUT[12] + p * OUT[9], liq0 = h0 > h1;        // the liquid is the one that holds more heat
+      got = { tm: OUT[0], ice: a === 1 ? b : a, lm: Math.abs(h1 - h0), hs: liq0 ? h1 : h0, hl: liq0 ? h0 : h1, rhoS: 1 / (liq0 ? OUT[9] : OUT[8]), rhoL: 1 / (liq0 ? OUT[8] : OUT[9]) };
+    }
+    if (!got) return null;
+    const heat = (sign, phase, h0, c0) => { for (const dT of [DT_ROW, 0.5 * DT_ROW, 0.2 * DT_ROW]) { const q = sheet.stateTP(got.tm + sign * dT, p); if (q && EK[q.e] === 0 && EA[q.e] === phase) return sign * (q.h - h0) / dT; } return c0; };
+    got.cs = heat(-1, got.ice, got.hs, F.cIce); got.cl = heat(1, 1, got.hl, F.cLiq);
+    got.law = [1e8 * F.kIce / (got.rhoS * got.cs), 1e8 * F.kLiq / (got.rhoL * got.cl), got.lm * M_WATER / 1000, got.cs * M_WATER / 1000, got.cl * M_WATER / 1000, got.tm];
+    return got;
+  }
+  // The pressure of water's vapour over water or ice at a temperature, from the sheet: the isobars from PBOT to the
+  // critical pressure are scanned once for the temperature at which steam meets the dense phase, and the answer is
+  // read between them (straight in 1/T and the pressure's logarithm, and on the same line below the lowest).
+  vapour(T) {
+    if (!this.vapLine) { const L = []; for (let i = 0; i <= 56; i++) { const p = PBOT * Math.pow(P_CRIT_SCAN / PBOT, i / 56), tb = this.scan(p).tb; if (tb === tb && (!L.length || tb > L[L.length - 1][0])) L.push([tb, Math.log(p)]); } this.vapLine = L; }
+    const L = this.vapLine; if (L.length < 2) return NaN;
+    let i = 1; while (i < L.length - 1 && T > L[i][0]) i++;
+    const [t0, y0] = L[i - 1], [t1, y1] = L[i];
+    return Math.exp(y0 + (y1 - y0) * (1 / T - 1 / t0) / (1 / t1 - 1 / t0));
   }
   lines() {
     const F = this.F;

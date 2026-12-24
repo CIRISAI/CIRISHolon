@@ -1,0 +1,7 @@
+74 calls; 57 refusals; 0 misses
+boot 0
+held 282d1e54d0dfe9ac
+refused 282d1e54d0dfe9ac
+tall e041b3a2be1e8eb7
+tall refused e041b3a2be1e8eb7
+end 18a196cad50dc34a

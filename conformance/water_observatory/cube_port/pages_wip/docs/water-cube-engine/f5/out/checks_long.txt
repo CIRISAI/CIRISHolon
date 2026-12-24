@@ -1,0 +1,17 @@
+== wave15: 20729 ticks, 47.0 s of the host
+   green five periods or more: 5
+   green the mean period is the wave theory's: 45.470 s against 45.663 s: -0.42%, bar 2.19%
+   green every period is the mean: 45.375 s to 45.544 s
+   green the first swing is the push's: 10.363 m against 10.372 m: -0.08%
+   green the sixth swing is half the first or more: 0.861
+   green the water stays water at 300 K: 299.552 K to 300.102 K
+   green all the water kept: out 0, emptied 0.0e+0 of the water
+   green a clean run: off 0, failed isobar reads 0, refused amounts 0
+== pump: 12204565 ticks, 97.7 s of the host
+   green the medium stands at 300 Pa: 300 Pa
+   green the ice grows: 37.58%, 84.24%, 100.00%, 100.00%
+   green all ice at 36 s, under the melting point: 100.00%, 264.80 K to 264.84 K
+   green no heat through any face: the vapour took it: faces 0
+   green the water lost is the heat balance's: 16.26% at 36 s against 16.25%; 16.27% at 40 s
+   green a clean run: off 0, failed isobar reads 0, refused amounts 0
+all green

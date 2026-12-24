@@ -72,7 +72,7 @@ const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
 const med = (v) => { const s = [...v].sort((a, b) => a - b); return s.length % 2 ? s[(s.length - 1) / 2] : (s[(s.length / 2) - 1] + s[s.length / 2]) / 2; };
 
 // ---- the module, and the contract's addresses (B1, B2) --------------------------------------------
-const T = { file: 'kernel_s5t.wasm', path: resolve(paths[0] ?? join(here, 'kernel_s5t.wasm')), PAGES: 571, MEM_END: 0x23B0000, pageReads: 0 };
+const T = { file: 'kernel_s5t.wasm', path: resolve(paths[0] ?? join(here, 'kernel_s5t.wasm')), PAGES: 571, MEM_END: 0x23B0000, pageReads: 0, pastReads: 0 };
 const BASES = { CLK5: 0x22E0000, CFIN5: 0x22E1000, CLEV5: 0x232E000, CFINN5: 0x2331000, CLEVN5: 0x237E000, CW5: 0x2381000 };
 const SIZES = { CLK5: 4096, CFIN5: 314928, CLEV5: 10800, CFINN5: 314928, CLEVN5: 10800, CW5: 157464 };
 const FOLD_END = 0x22E0000, CLOCK_END = 0x23A7718;
@@ -95,6 +95,13 @@ function pages(X, script, when) {
   const p = X.memory.buffer.byteLength / 65536;
   T.pageReads++;
   if (p !== T.PAGES) fail('C7', `${T.file}: ${script} ${when}: memory ${p} pages, want ${T.PAGES}`);
+  // a module with pages past the clock's end (the phases module, which gate5p.mjs hands to this file): no call of
+  // a script sets a byte there
+  if (when !== 'before' && X.memory.buffer.byteLength > T.MEM_END) {
+    const past = new BigUint64Array(X.memory.buffer, T.MEM_END);
+    T.pastReads++;
+    for (let i = 0; i < past.length; i++) if (past[i] !== 0n) { fail('C2', `${T.file}: ${script} ${when}: the eight bytes at ${hx(T.MEM_END + (8 * i))}, past the clock's end, are set`); break; }
+  }
 }
 function fresh(script) {
   const X = new WebAssembly.Instance(T.module, {}).exports;
@@ -399,6 +406,8 @@ for (const name of SCRIPTS) {
   if (run.diff) fail('C1', `${name}: ${run.diff}`);
 }
 if (!('C1' in fails)) read('C1', `the clock module equals the referee's pins after ${callsBits} calls of ${SCRIPTS.length} scripts (cool at three ticks, front, deep, move, still, both beside two of the fold's scripts, refuse, live at three sizes), with ${readsBits} reads of every word and every leaf, and ${leavesRead} readings of c_temp and c_ice equal to this file's own from h`);
+
+if (T.pastReads && !('C2' in fails)) read('C2', `${T.file} holds pages past the clock's end at ${hx(T.MEM_END)}: no byte there is set after any of ${T.pastReads} scripts`);
 
 // ---- C3: the hand-overs of move -------------------------------------------------------------------
 {

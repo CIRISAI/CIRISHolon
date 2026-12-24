@@ -1,0 +1,495 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.water_flow",
+  "name": "the kernel's flow: water's mass, energy and momentum moved between composites in whole numbers",
+  "plain": "S5f moves water between the composites of a box: mass, energy and momentum under a pull and the pressure, with the phases read from the sheet (engine/kernel/sheet5.bin) at every composite. A composite's mass and energy and each face's momentum are 64-bit integers. Every change takes one integer from one place and puts it in another, or books it to a named account, so five ledgers, of mass, of energy and of the three momenta, are 0 after every call. In boxes of 9 and 15 composites a side a pushed pool swings at the period the wave theory gives; a pool freezes from a cold top and melts from a hot floor; steam forms over a hot floor; ice, water and steam stand together at the triple point; and the pool turns to ice VI, to ice VII and to one fluid as the medium presses on it. The methods are published ones, and their numbers are declared. At 27 composites a side the module keeps up with the water in still water and in waves, and runs up to three times slower than the water in the other scenes; at 18 a side it keeps up in all of them.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "for each composite of a box of up to 27 a side: a 64-bit integer of mass and one of energy, the element of the sheet that answered its last read, and what that read gave; for each face between two composites or at a wall: a 64-bit integer of momentum; with 33 accounts of 128 bits each, the medium's pressure, the pull and the push, the six faces' kinds and temperatures, the lid, the guards and the time"
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5f.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_phases",
+      "relation": "shared_edge",
+      "basis": {
+        "path": "engine/kernel/S5F_RESULTS.md",
+        "quote": "A composite's temperature, pressure and phases come from the phases' reader, its text unchanged"
+      }
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5F_RESULTS.md",
+      "quote": "**Water moves as whole numbers and the ledgers close to 0.** A composite's mass and energy and each face's momentum are 64-bit integers."
+    },
+    {
+      "path": "engine/kernel/S5F_RESULTS.md",
+      "quote": "**The kernel equals the referee by bits** at each of the 354 records of the 37 scripts, the pumped column's 12.2 million ticks among them."
+    },
+    {
+      "path": "engine/kernel/S5F_RESULTS.md",
+      "quote": "**The scenes are water's.** A pool of 300 K at rest holds no momentum on a level face"
+    },
+    {
+      "path": "engine/kernel/S5F_RESULTS.md",
+      "quote": "**Every planted fault is caught**: 68 of 68, and 55 of them by a test other than the comparison of bits."
+    },
+    {
+      "path": "engine/kernel/S5F_RESULTS.md",
+      "quote": "**At 27 composites a side the kernel keeps up with the water in two of nine scripts, and at 18 a side in all nine.**"
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the digest, the time, the counts, the accounts, the ledgers and the hash of every kept array after a call"
+    },
+    {
+      "id": "ledger",
+      "reads": "the sums of mass, of energy and of the three momenta over the box with their accounts, less what the box began with"
+    },
+    {
+      "id": "period",
+      "reads": "the period of a pushed pool's centre of mass, beside the wave theory's"
+    },
+    {
+      "id": "triple",
+      "reads": "every composite's temperature with the medium at 0.006 atmospheres and the faces at 273.16 K"
+    },
+    {
+      "id": "host_time",
+      "reads": "the host's seconds of processor for a second of the water at 27 composites a side"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/FLOW.md",
+            "quote": "the module equals the referee's pins: the chain at every record of every short script and of `refuse`; every record in full, of every script and scene"
+          },
+          "budget": {
+            "quantity": "the digest, the time's bits, the five counts, the 33 accounts, the five ledgers and the hash of every kept array at a record, and in a short script the chain over every call's return, against the referee's for the same record",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5f.json, by holon-kernel-ref's examples/pin5f.rs)",
+            "over": "every record of the brief's 37 scripts: 354 records in full, after 12,352,826 calls"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "ledger/ledger",
+      "readers": [
+        {
+          "id": "ledger",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/FLOW.md",
+            "quote": "the five ledgers summed by the gate in its own integers from the stores, the accounts and the bases in memory are each 0, and `f_book` reads the same"
+          },
+          "budget": {
+            "quantity": "five sums formed by the test in whole numbers from the module's memory: the mass of every composite with the accounts of mass, less the starting mass; the same for the energy; and the momentum on every face along x, along y and along z with its accounts, less the starting momentum; the largest size at 43,988 readings",
+            "bound": 0,
+            "unit": "absolute"
+          },
+          "reads": [
+            "ledger"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "period/wave",
+      "readers": [
+        {
+          "id": "wave",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/briefs/FLOW.md",
+            "quote": "five periods or more after 8 s; their mean within `bar` of `T = 2π/sqrt(G0·κ·tanh(κ·H))`"
+          },
+          "budget": {
+            "quantity": "the mean period of a pushed pool's centre of mass at 9 composites a side, less the wave theory's period of the basin's first standing wave, 45.663 s, as a share of it, its size; the bar is half the square of the wave's phase across one composite",
+            "bound": 0.0609,
+            "unit": "relative"
+          },
+          "reads": [
+            "period"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "triple/triple",
+      "readers": [
+        {
+          "id": "triple",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/briefs/FLOW.md",
+            "quote": "every composite is within 0.2 K of 273.16 K"
+          },
+          "budget": {
+            "quantity": "the temperature of a composite at 150 s, with the medium at 0.006 atmospheres and every face held at 273.16 K, less 273.16 K, in kelvin; the largest size over the box of 9 a side",
+            "bound": 0.2,
+            "unit": "absolute"
+          },
+          "reads": [
+            "triple"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "host_time/real_time",
+      "readers": [
+        {
+          "id": "real_time",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/briefs/FLOW.md",
+            "quote": "in each, the host's seconds are at most the water's, over the whole script and in every window of 10 s"
+          },
+          "budget": {
+            "quantity": "the host's seconds of processor for one second of the water at 27 composites a side, over a script's 150 s and over each of its windows of 10 s; the largest over nine scripts. The record reads it over 1 in seven of the nine, up to 2.95, and this statement carries no certificate for it",
+            "bound": 1,
+            "unit": "seconds"
+          },
+          "reads": [
+            "host_time"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/FLOW.md",
+            "quote": "the module equals the referee's pins: the chain at every record of every short script and of `refuse`; every record in full, of every script and scene"
+          },
+          "budget": {
+            "quantity": "the digest, the time's bits, the five counts, the 33 accounts, the five ledgers and the hash of every kept array at a record, and in a short script the chain over every call's return, against the referee's for the same record",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5f.json, by holon-kernel-ref's examples/pin5f.rs)",
+            "over": "every record of the brief's 37 scripts: 354 records in full, after 12,352,826 calls"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "ledger",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/FLOW.md",
+            "quote": "the five ledgers summed by the gate in its own integers from the stores, the accounts and the bases in memory are each 0, and `f_book` reads the same"
+          },
+          "budget": {
+            "quantity": "five sums formed by the test in whole numbers from the module's memory: the mass of every composite with the accounts of mass, less the starting mass; the same for the energy; and the momentum on every face along x, along y and along z with its accounts, less the starting momentum; the largest size at 43,988 readings",
+            "bound": 0,
+            "unit": "absolute"
+          },
+          "reads": [
+            "ledger"
+          ]
+        },
+        {
+          "id": "wave",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/briefs/FLOW.md",
+            "quote": "five periods or more after 8 s; their mean within `bar` of `T = 2π/sqrt(G0·κ·tanh(κ·H))`"
+          },
+          "budget": {
+            "quantity": "the mean period of a pushed pool's centre of mass at 9 composites a side, less the wave theory's period of the basin's first standing wave, 45.663 s, as a share of it, its size; the bar is half the square of the wave's phase across one composite",
+            "bound": 0.0609,
+            "unit": "relative"
+          },
+          "reads": [
+            "period"
+          ]
+        },
+        {
+          "id": "triple",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/briefs/FLOW.md",
+            "quote": "every composite is within 0.2 K of 273.16 K"
+          },
+          "budget": {
+            "quantity": "the temperature of a composite at 150 s, with the medium at 0.006 atmospheres and every face held at 273.16 K, less 273.16 K, in kelvin; the largest size over the box of 9 a side",
+            "bound": 0.2,
+            "unit": "absolute"
+          },
+          "reads": [
+            "triple"
+          ]
+        },
+        {
+          "id": "real_time",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/briefs/FLOW.md",
+            "quote": "in each, the host's seconds are at most the water's, over the whole script and in every window of 10 s"
+          },
+          "budget": {
+            "quantity": "the host's seconds of processor for one second of the water at 27 composites a side, over a script's 150 s and over each of its windows of 10 s; the largest over nine scripts. The record reads it over 1 in seven of the nine, up to 2.95, and this statement carries no certificate for it",
+            "bound": 1,
+            "unit": "seconds"
+          },
+          "reads": [
+            "host_time"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5f on the flow module, on the sheet engine/kernel/sheet5.bin (sha256 1a7edd5460cf21d9ff57e40ef3990810b6be1f8758502719f5936c89016d630d): boxes of 1 to 27 composites a side under the brief's declared numbers (the slip, the caps, the squeeze term, the clock of heat); binary64, one operation at a time, and 64-bit integers; the brief's 37 scripts, the scenes at 9 and 15 composites a side; the runs of 2026-12-24 on x86-64 Linux that S5F_RESULTS.md names. The times are one machine's.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5F_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "31fac2f667a79023a4ccb86649b13871d09dbd1a078bcbcc9ee2417e29773dbd"
+          },
+          "quote": "**The kernel equals the referee by bits** at each of the 354 records of the 37 scripts, the pumped column's 12.2 million ticks among them."
+        },
+        {
+          "path": "engine/kernel/S5F_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "31fac2f667a79023a4ccb86649b13871d09dbd1a078bcbcc9ee2417e29773dbd"
+          },
+          "quote": "Nothing below the flow moved: the phases' own gate on this module, with no box laid, reads its P1 to P6 green."
+        },
+        {
+          "gate": "the kernel, S5f: the committed kernel_s5f.wasm meets the referee's pins (pins5f.sha256; S5f 13 tests, F14 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "ledger/ledger",
+        "of": "reader",
+        "reader": "ledger"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5F_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "31fac2f667a79023a4ccb86649b13871d09dbd1a078bcbcc9ee2417e29773dbd"
+          },
+          "quote": "The referee sums five ledgers in 128 bits, of mass, of energy and of the three momenta, after each of 12,352,826 calls of 37 scripts: each is 0."
+        },
+        {
+          "path": "engine/kernel/S5F_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "31fac2f667a79023a4ccb86649b13871d09dbd1a078bcbcc9ee2417e29773dbd"
+          },
+          "quote": "The gate sums them again from the module's memory in its own integers at 43,988 readings: each is 0."
+        },
+        {
+          "gate": "the kernel, S5f: the committed kernel_s5f.wasm meets the referee's pins (pins5f.sha256; S5f 13 tests, F14 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "period/wave",
+        "of": "reader",
+        "reader": "wave"
+      },
+      "bound": {
+        "value": 0.0105,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5F_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "31fac2f667a79023a4ccb86649b13871d09dbd1a078bcbcc9ee2417e29773dbd"
+          },
+          "quote": "A pool pushed for 8 s swings with a period of 45.188 s at 9 composites a side and 45.470 s at 15, against the wave theory's 45.663 s: 1.04% and 0.42% under."
+        },
+        {
+          "gate": "the kernel, S5f: the committed kernel_s5f.wasm meets the referee's pins (pins5f.sha256; S5f 13 tests, F14 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "triple/triple",
+        "of": "reader",
+        "reader": "triple"
+      },
+      "bound": {
+        "value": 0.184,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5F_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "31fac2f667a79023a4ccb86649b13871d09dbd1a078bcbcc9ee2417e29773dbd"
+          },
+          "quote": "ice, water and steam stand in one box, every composite within 0.183 K of the triple point."
+        },
+        {
+          "gate": "the kernel, S5f: the committed kernel_s5f.wasm meets the referee's pins (pins5f.sha256; S5f 13 tests, F14 a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants5f.mjs: 64 in the flow's text, an older module with one byte changed, a tick writing a byte below the flow's words, an entry past the box written, and an idle loop in every tick read with the cost; a fault is caught when any test is red",
+      "planted": 68,
+      "caught": 68,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5F_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "31fac2f667a79023a4ccb86649b13871d09dbd1a078bcbcc9ee2417e29773dbd"
+          },
+          "quote": "**Every planted fault is caught**: 68 of 68, and 55 of them by a test other than the comparison of bits."
+        },
+        {
+          "path": "engine/kernel/S5F_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "31fac2f667a79023a4ccb86649b13871d09dbd1a078bcbcc9ee2417e29773dbd"
+          },
+          "quote": "F1 to F13 green and F14 red in both, with every test line and read line of F1 to F13 equal but one time."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "calls_equal_to_the_referee": {
+      "value": 12352826,
+      "unit": "calls",
+      "source": {
+        "path": "engine/kernel/S5F_RESULTS.md",
+        "quote": "The referee sums five ledgers in 128 bits, of mass, of energy and of the three momenta, after each of 12,352,826 calls of 37 scripts: each is 0."
+      }
+    },
+    "records_equal_to_the_referee": {
+      "value": 354,
+      "unit": "records",
+      "source": {
+        "path": "engine/kernel/S5F_RESULTS.md",
+        "quote": "**The kernel equals the referee by bits** at each of the 354 records of the 37 scripts, the pumped column's 12.2 million ticks among them."
+      }
+    },
+    "wave_period_from_theory_at_9": {
+      "value": 0.0104,
+      "unit": "relative",
+      "source": {
+        "path": "engine/kernel/S5F_RESULTS.md",
+        "quote": "A pool pushed for 8 s swings with a period of 45.188 s at 9 composites a side and 45.470 s at 15, against the wave theory's 45.663 s: 1.04% and 0.42% under."
+      }
+    },
+    "triple_point_spread": {
+      "value": 0.183,
+      "unit": "K",
+      "source": {
+        "path": "engine/kernel/S5F_RESULTS.md",
+        "quote": "ice, water and steam stand in one box, every composite within 0.183 K of the triple point."
+      }
+    },
+    "host_seconds_a_second_of_water_at_27_worst_window": {
+      "value": 2.95,
+      "unit": "host seconds a second of the water",
+      "source": {
+        "path": "engine/kernel/S5F_RESULTS.md",
+        "quote": "At 27, still water and waves run in 0.67 to 0.76 of the water's time. Freezing, boiling, the triple point, ice VI, ice VII, the one fluid and the thaw run over it: 1.04 to 2.01 times over the whole script, and up to 2.95 times in the worst ten seconds, ice VII's."
+      }
+    },
+    "host_seconds_a_second_of_water_at_18_worst_window": {
+      "value": 0.585,
+      "unit": "host seconds a second of the water",
+      "source": {
+        "path": "engine/kernel/S5F_RESULTS.md",
+        "quote": "at 18 a side every script runs under the water's time in every ten seconds, the worst at 0.585, and at 21 a side all but ice VII's worst ten seconds."
+      }
+    }
+  },
+  "not_claimed": [
+    "That the module keeps up with the water at 27 composites a side. The brief's bar is real time in nine scripts there, and the record reads two under it and seven over it, by 1.04 to 2.01 times over a script and up to 2.95 times in a window of 10 s; the reader `real_time` carries no certificate. At 18 a side all nine are under it, on one run.",
+    "That the flow is the model's. The chart, the donor-cell flux, the squeeze term, the tick's bound and the composite filled in part are published methods (PRIOR_ART.md, \"The flow's methods\"), and the slip, the caps, the squeeze term's strength and the clock of heat are declared numbers; the model's own constants are a later brief's.",
+    "That a rate between phases is water's. The sheet reads a state at rest, so water under its melting temperature is ice at once and freezing goes as fast as the heat leaves; a seed, a first bubble and every rate are left out.",
+    "That the page runs this module. The page runs the float prototype (`page.water_cube`); the page on the kernel's modules is a later brief's.",
+    "A clean start of the one fluid at sides over 9: laid at 27 a side, 817 reads leave the sheet and 363 reads at the medium's pressure fail between 1.22 s and 1.52 s of the water; the five ledgers stay 0. At 9 a side, the gate's scene, none.",
+    "Thirteen planted faults are caught by the referee's bits alone.",
+    "The CI gate cited reads thirteen of the fourteen tests on the committed modules. F14, the cost, is a quiet-machine run that no CI gate times.",
+    "The times are one rented machine's on one day; the same script's worst window read 2.87 to 4.28 across four runs.",
+    "TIERS.md fences the cube's dynamics until the rungs beneath certify; the flow stands inside that fence as a declared model."
+  ],
+  "owed": [
+    "The cube's side on the page and what a scene over the water's time does there are the research lead's (S5F_RESULTS.md, \"The research lead's\").",
+    "The capabilities after the flow, each built from its brief (engine/kernel/briefs/): the page on the kernel's modules, the totals and the draw, the allocator's price, the model's own constants."
+  ]
+}

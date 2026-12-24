@@ -1,0 +1,22 @@
+start {"phase":"ice","crystal":"VII","T":440,"rho":1595,"energies":true,"settle":0} | molecules 432 | step 0.002 ps | thermostat off after 1 ps | energy of motion 4796.51 kJ/mol of the box | T 445.6 K
+t 0.20 ps | sum less its start 0.234 kJ/mol | 0.0049% of the energy of motion | T 429.4 K
+t 0.40 ps | sum less its start 0.113 kJ/mol | 0.0024% of the energy of motion | T 426.6 K
+t 0.60 ps | sum less its start 0.071 kJ/mol | 0.0015% of the energy of motion | T 410.5 K
+t 0.80 ps | sum less its start -0.203 kJ/mol | -0.0042% of the energy of motion | T 422.1 K
+t 1.00 ps | sum less its start 2.399 kJ/mol | 0.0500% of the energy of motion | T 410.5 K
+t 1.20 ps | sum less its start 0.312 kJ/mol | 0.0065% of the energy of motion | T 412.4 K
+t 1.40 ps | sum less its start -1.055 kJ/mol | -0.0220% of the energy of motion | T 424.9 K
+t 1.60 ps | sum less its start 1.830 kJ/mol | 0.0381% of the energy of motion | T 413.1 K
+t 1.80 ps | sum less its start 0.244 kJ/mol | 0.0051% of the energy of motion | T 405.1 K
+t 2.00 ps | sum less its start 0.655 kJ/mol | 0.0137% of the energy of motion | T 421.0 K
+t 2.20 ps | sum less its start -1.216 kJ/mol | -0.0254% of the energy of motion | T 420.8 K
+t 2.40 ps | sum less its start -1.229 kJ/mol | -0.0256% of the energy of motion | T 430.0 K
+t 2.60 ps | sum less its start 0.623 kJ/mol | 0.0130% of the energy of motion | T 414.9 K
+t 2.80 ps | sum less its start -0.172 kJ/mol | -0.0036% of the energy of motion | T 429.5 K
+t 3.00 ps | sum less its start 0.821 kJ/mol | 0.0171% of the energy of motion | T 411.9 K
+t 3.20 ps | sum less its start -1.534 kJ/mol | -0.0320% of the energy of motion | T 421.0 K
+t 3.40 ps | sum less its start 1.961 kJ/mol | 0.0409% of the energy of motion | T 400.0 K
+t 3.60 ps | sum less its start 0.622 kJ/mol | 0.0130% of the energy of motion | T 407.7 K
+t 3.80 ps | sum less its start 0.006 kJ/mol | 0.0001% of the energy of motion | T 414.3 K
+t 4.00 ps | sum less its start 0.741 kJ/mol | 0.0154% of the energy of motion | T 412.4 K
+end | the sum stayed within 0.0500% of the energy of motion through 4 ps

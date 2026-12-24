@@ -1,0 +1,22 @@
+start {"phase":"air","T":300,"p":101325,"xw":0.035,"energies":true,"settle":0} | molecules 512 | step 0.002 ps | thermostat off after 1 ps | energy of motion 3051.94 kJ/mol of the box | T 286.2 K
+t 0.20 ps | sum less its start 0.000 kJ/mol | 0.0000% of the energy of motion | T 286.1 K
+t 0.40 ps | sum less its start 0.000 kJ/mol | 0.0000% of the energy of motion | T 286.1 K
+t 0.60 ps | sum less its start 0.000 kJ/mol | 0.0000% of the energy of motion | T 286.1 K
+t 0.80 ps | sum less its start 0.000 kJ/mol | 0.0000% of the energy of motion | T 286.2 K
+t 1.00 ps | sum less its start 0.000 kJ/mol | 0.0000% of the energy of motion | T 286.2 K
+t 1.20 ps | sum less its start 0.000 kJ/mol | 0.0000% of the energy of motion | T 286.3 K
+t 1.40 ps | sum less its start -0.000 kJ/mol | -0.0000% of the energy of motion | T 286.0 K
+t 1.60 ps | sum less its start 0.000 kJ/mol | 0.0000% of the energy of motion | T 286.3 K
+t 1.80 ps | sum less its start 0.000 kJ/mol | 0.0000% of the energy of motion | T 286.4 K
+t 2.00 ps | sum less its start 0.000 kJ/mol | 0.0000% of the energy of motion | T 286.3 K
+t 2.20 ps | sum less its start 0.000 kJ/mol | 0.0000% of the energy of motion | T 286.2 K
+t 2.40 ps | sum less its start 0.000 kJ/mol | 0.0000% of the energy of motion | T 286.2 K
+t 2.60 ps | sum less its start 0.000 kJ/mol | 0.0000% of the energy of motion | T 286.2 K
+t 2.80 ps | sum less its start -0.001 kJ/mol | -0.0000% of the energy of motion | T 286.2 K
+t 3.00 ps | sum less its start -0.001 kJ/mol | -0.0000% of the energy of motion | T 286.3 K
+t 3.20 ps | sum less its start -0.000 kJ/mol | -0.0000% of the energy of motion | T 286.3 K
+t 3.40 ps | sum less its start -0.000 kJ/mol | -0.0000% of the energy of motion | T 286.2 K
+t 3.60 ps | sum less its start -0.000 kJ/mol | -0.0000% of the energy of motion | T 286.3 K
+t 3.80 ps | sum less its start -0.000 kJ/mol | -0.0000% of the energy of motion | T 286.3 K
+t 4.00 ps | sum less its start 0.002 kJ/mol | 0.0001% of the energy of motion | T 286.0 K
+end | the sum stayed within 0.0001% of the energy of motion through 4 ps

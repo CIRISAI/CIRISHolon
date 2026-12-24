@@ -71,6 +71,7 @@ plant() {
     red=$(grep -E "^test .* FAILED$|^error(\[|:)" "$ROOT/$name.log" | sed 's/ \.\.\. FAILED//' | tr '\n' ' ')
     echo "plant $name: caught (${red:-red})"
   fi
+}
 
 # (W) one more in the denominator of the interpolation
 plant w-denominator src/nescape.rs \

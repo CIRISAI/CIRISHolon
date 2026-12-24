@@ -20,6 +20,11 @@ const PLANTS = [
   ['f1_bar', 'F1 read within 0.30 for 0.030', 'if [ "$st" != 1500 ] || ! le "$d" 0.030; then ok=0; fi', 'if [ "$st" != 1500 ] || ! le "$d" 0.30; then ok=0; fi'],
   ['same_score_only', 'the same-seed check reads the score alone', 'if [ -n "$s1" ] && [ "$s1" = "$s2" ] && [ -n "$f1" ]', 'if [ -n "$s1" ] && [ -n "$f1" ]'],
   ['ships_with_red', 'ships GREEN with a line not green', 'if [ "$R" = 0 ] && [ "$N" = 0 ] && [ "$G" -gt 0 ]; then', 'if [ "$R" = 0 ] && [ "$G" -gt 0 ]; then'],
+  ['reader_time_compared', 'the reader\'s time lines compared', "filter((l) => l && JSON.parse(l).kind !== 'time')", "filter((l) => l)"],
+  ['reader_planted_unread', 'the planted set taken as named unread', "const planted = t6.word === 'GREEN' && t6.S12 === 'CLOSED' && t6.m4a === 'BEAT-LAW';", 'const planted = true;'],
+  ['reader_null_unread', 'the null taken as refused unread', "m1.every((o) => o.word !== 'CLOSED')", 'm1.length > 0'],
+  ['gradient_bar', 'the gradient read against 0.1 for 0.01', "awk '$1 + 0 >= 0.01'", "awk '$1 + 0 >= 0.1'"],
+  ['v6_bound', 'v6\'s shape read without its bound', 'lt "$rel" 0.000244140625', 'lt "$rel" 1'],
 ];
 
 const tests = (script) => spawnSync(process.execPath, [TESTS], { encoding: 'utf8', env: { ...process.env, SCORECARD: script, SCORECARD_REASON_DIR: HERE } });

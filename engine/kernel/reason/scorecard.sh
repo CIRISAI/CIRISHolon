@@ -151,6 +151,10 @@ fi
 # ---------------------------------------------------------------- the gradient is right
 GRAD_OUT="$SCR/gradient.out"; GRAD_RC=""
 gradient_run() {
+  if [ -z "$GRAD_RC" ] && [ -n "${SCORECARD_GRADIENT_OUT:-}" ]; then
+    # the tests' hook: a made output of the test and its exit code, read without cargo
+    cp "${SCORECARD_GRADIENT_OUT%%:*}" "$GRAD_OUT"; GRAD_RC="${SCORECARD_GRADIENT_OUT##*:}"
+  fi
   if [ -z "$GRAD_RC" ]; then
     (cd "$ENGINE" && slot env RUSTC_WRAPPER= CARGO_BUILD_JOBS=2 CARGO_INCREMENTAL=0 \
       cargo test --release -p holon-reason-train --test gradient -- --nocapture --test-threads=1) >"$GRAD_OUT" 2>&1
@@ -159,27 +163,29 @@ gradient_run() {
 }
 CMD_GRAD="cargo test --release -p holon-reason-train --test gradient -- --nocapture --test-threads=1"
 if selected gradient; then
-  if ! have cargo; then emit "NOT RUN" gradient "whole-gradient check: cargo is not on PATH" "$CMD_GRAD"
-  elif [ "$QUICK" = 1 ]; then emit "NOT RUN" gradient "whole-gradient check: over a minute with its build, skipped by --quick" "$CMD_GRAD"
+  if [ -z "${SCORECARD_GRADIENT_OUT:-}" ] && ! have cargo; then emit "NOT RUN" gradient "whole-gradient check: cargo is not on PATH" "$CMD_GRAD"
+  elif [ -z "${SCORECARD_GRADIENT_OUT:-}" ] && [ "$QUICK" = 1 ]; then emit "NOT RUN" gradient "whole-gradient check: over a minute with its build, skipped by --quick" "$CMD_GRAD"
   else
     gradient_run
     worst="$(sed -nE 's/^(.*): worst relative error at h = 0\.004 over three directions: (\S+)$/\2 \1/p' "$GRAD_OUT" | sort -g | tail -1)"
     over="$(sed -nE 's/^(.*): worst relative error at h = 0\.004 over three directions: (\S+)$/\2/p' "$GRAD_OUT" | awk '$1 + 0 >= 0.01' | wc -l)"
     k="$(grep -c 'worst relative error at h = 0.004' "$GRAD_OUT")"
-    txt="whole-gradient directional check, $k checks (every arm, F1's engine, the scales and angles): worst ${worst:-none}; bar under 0.01"
-    if [ "$GRAD_RC" = 0 ] && [ "$k" -gt 0 ] && [ "$over" = 0 ] && grep -q '^test arm_gradients \.\.\. ok' "$GRAD_OUT"; then emit GREEN gradient "$txt" "$CMD_GRAD"
+    warm="$(sed -nE 's/^(arm [a-z0-9]+): worst relative error at h = 0\.004 over three directions: (\S+)$/\2 \1/p' "$GRAD_OUT" | sort -g | tail -1)"
+    txt="whole-gradient directional check, $k checks (every arm, F1's engine, the scales and angles): worst ${worst:-none}; worst of the whole arms ${warm:-none}; bar under 0.01"
+    if [ "$GRAD_RC" = 0 ] && [ "$k" -gt 0 ] && [ "$over" = 0 ] && grep -qE '^test result: ok\. [0-9]+ passed; 0 failed' "$GRAD_OUT"; then emit GREEN gradient "$txt" "$CMD_GRAD"
     else emit RED gradient "$txt; $over at or over 0.01 (exit $GRAD_RC)" "$CMD_GRAD"; fi
   fi
 fi
 if selected v6-shape; then
-  if ! have cargo; then emit "NOT RUN" v6-shape "v6's shape against RATCHET's engine: cargo is not on PATH" "$CMD_GRAD"
-  elif [ "$QUICK" = 1 ]; then emit "NOT RUN" v6-shape "v6's shape against RATCHET's engine: skipped by --quick" "$CMD_GRAD"
+  if [ -z "${SCORECARD_GRADIENT_OUT:-}" ] && ! have cargo; then emit "NOT RUN" v6-shape "v6's shape against RATCHET's engine: cargo is not on PATH" "$CMD_GRAD"
+  elif [ -z "${SCORECARD_GRADIENT_OUT:-}" ] && [ "$QUICK" = 1 ]; then emit "NOT RUN" v6-shape "v6's shape against RATCHET's engine: skipped by --quick" "$CMD_GRAD"
   else
     gradient_run
-    loss="$(grep -E "^loss: RATCHET's engine" "$GRAD_OUT" | head -1)"
+    loss="$(grep -oE "loss: RATCHET's engine.*" "$GRAD_OUT" | head -1)"
     grad="$(grep -E '^gradient: largest difference' "$GRAD_OUT" | head -1)"
     txt="v6's shape against RATCHET's engine: ${loss:-no loss line}; ${grad:-no gradient line}; bound 2^-12 relative (the test's)"
-    if grep -q '^test v6_shape_equals_ratchet_engine \.\.\. ok' "$GRAD_OUT" && [ -n "$loss" ]; then emit GREEN v6-shape "$txt" "$CMD_GRAD"
+    rel="$(sed -nE "s/^loss: RATCHET's engine .*relative difference (\S+)$/\1/p" <<<"$loss")"
+    if [ "$GRAD_RC" = 0 ] && grep -qE '^test result: ok\. [0-9]+ passed; 0 failed' "$GRAD_OUT" && [ -n "$rel" ] && lt "$rel" 0.000244140625; then emit GREEN v6-shape "$txt" "$CMD_GRAD"
     else emit RED v6-shape "$txt (exit $GRAD_RC)" "$CMD_GRAD"; fi
   fi
 fi
@@ -278,20 +284,34 @@ reader_run() { # author dir, work dir
 if selected reader-outputs; then
   CMD="fit.mjs synth (planted, null1, null2), t6, charts x2, m1, m4a for each author (reader.md section 2); every jsonl line but kind \"time\" compared by bytes"
   if ! have node; then emit "NOT RUN" reader-outputs "the reader's outputs: node is not on PATH" "$CMD"
-  elif [ "$QUICK" = 1 ]; then emit "NOT RUN" reader-outputs "the reader's outputs: about three minutes an author, skipped by --quick" "$CMD"
+  elif [ "$QUICK" = 1 ] && [ -z "${SCORECARD_READER_OUTS:-}" ]; then emit "NOT RUN" reader-outputs "the reader's outputs: about three minutes an author, skipped by --quick" "$CMD"
   else
-    rm -rf "${SCR:?}/reader_a" "${SCR:?}/reader_b"
-    (reader_run "$HERE/reader_a" "$SCR/reader_a") >"$SCR/reader_a.out" 2>&1 & pa=$!
-    (reader_run "$HERE/reader_b" "$SCR/reader_b") >"$SCR/reader_b.out" 2>&1 & pb=$!
-    wait $pa; ra=$?; wait $pb; rb=$?
+    if [ -n "${SCORECARD_READER_OUTS:-}" ]; then
+      # the tests' hook: two output directories already written, compared without the runs
+      OA="${SCORECARD_READER_OUTS%%:*}"; OB="${SCORECARD_READER_OUTS##*:}"; ra=0; rb=0
+    else
+      OA="$SCR/reader_a/out"; OB="$SCR/reader_b/out"
+      rm -rf "${SCR:?}/reader_a" "${SCR:?}/reader_b"
+      (reader_run "$HERE/reader_a" "$SCR/reader_a") >"$SCR/reader_a.out" 2>&1 & pa=$!
+      (reader_run "$HERE/reader_b" "$SCR/reader_b") >"$SCR/reader_b.out" 2>&1 & pb=$!
+      wait $pa; ra=$?; wait $pb; rb=$?
+    fi
     if [ "$ra" != 0 ] || [ "$rb" != 0 ]; then
       emit RED reader-outputs "the reader's outputs: a run failed (reader_a exit $ra, reader_b exit $rb; $SCR/reader_[ab].out)" "$CMD"
     else
-      rep="$(node - "$SCR/reader_a/out" "$SCR/reader_b/out" <<'EOF'
+      rep="$(node - "$OA" "$OB" <<'EOF'
 const fs = require('fs'), path = require('path');
 const [A, B] = process.argv.slice(2);
 const files = ['planted', 'null1', 'null2', 't6', 't8_charts_null1', 't8_charts_null2', 't8_m1', 't8_m4a'].map((f) => `${f}.jsonl`);
 const keep = (d, f) => fs.readFileSync(path.join(d, f), 'utf8').split('\n').filter((l) => l && JSON.parse(l).kind !== 'time');
+// two values side by side; two lists by the items one holds and the other does not
+const show = (a, b) => {
+  if (Array.isArray(a) && Array.isArray(b)) {
+    const sa = a.map((x) => JSON.stringify(x)), sb = b.map((x) => JSON.stringify(x));
+    return `reader_a ${a.length} items, reader_b ${b.length}; reader_a alone: ${sa.filter((x) => !sb.includes(x)).join(' ') || 'none'}; reader_b alone: ${sb.filter((x) => !sa.includes(x)).join(' ') || 'none'}`;
+  }
+  return `reader_a ${JSON.stringify(a).slice(0, 200)}; reader_b ${JSON.stringify(b).slice(0, 200)}`;
+};
 const eq = [], ne = [];
 let lines = 0, lineEq = 0;
 for (const f of files) {
@@ -303,7 +323,7 @@ for (const f of files) {
     else {
       const ja = JSON.parse(a[i]), jb = JSON.parse(b[i]);
       const keys = [...new Set([...Object.keys(ja), ...Object.keys(jb)])].filter((k) => JSON.stringify(ja[k]) !== JSON.stringify(jb[k]));
-      bad.push(`${f} line ${i + 1} (kind ${ja.kind}) differs in ${keys.join(', ')}`);
+      bad.push(`${f} line ${i + 1} (kind ${ja.kind}) differs in ${keys.map((k) => `${k} (${show(ja[k], jb[k])})`).join(', ')}`);
     }
   }
   (bad.length ? ne : eq).push(...(bad.length ? bad : [f]));

@@ -149,3 +149,74 @@ test('ships: GREEN only when every line above is green; the three counts', () =>
   out = card(['--only', 'beat,ships', '--logs', logs(5, ds.map((d) => -d))]);
   assert.equal(status(out, 'ships'), 'RED');
 });
+
+// two made output directories as the readers write them: one line a kind, a time line in each
+function readerOuts(edit = (o) => o) {
+  const files = {
+    planted: [{ kind: 'synth', sha: 'p' }], null1: [{ kind: 'synth', sha: 'n1' }], null2: [{ kind: 'synth', sha: 'n2' }],
+    t6: [{ kind: 't6', S12: 'CLOSED', m4a: 'BEAT-LAW', word: 'GREEN' }, { kind: 'summary', inputs: [{ file: 'stage_00.f32' }], madds: 5 }],
+    t8_charts_null1: [{ kind: 'chart', name: 'S12' }], t8_charts_null2: [{ kind: 'chart', name: 'S12' }],
+    t8_m1: [{ kind: 'm1', name: 'S12', word: 'OPEN' }, { kind: 'm1', name: 'K12', word: 'OPEN' }],
+    t8_m4a: [{ kind: 'verdict', word: 'NOT-THE-LAW' }],
+  };
+  const dirs = [tmp(), tmp()];
+  dirs.forEach((d, i) => {
+    for (const [f, rows] of Object.entries(files)) {
+      const all = [...rows.map((o) => (i === 1 ? edit(structuredClone(o), f) : o)), { kind: 'time', seconds: 10 + i }];
+      fs.writeFileSync(path.join(d, `${f}.jsonl`), all.map((o) => JSON.stringify(o)).join('\n') + '\n');
+    }
+  });
+  return dirs.join(':');
+}
+test('the reader\'s outputs: equal but for the time lines GREEN; a summary line apart RED naming it; a planted set not named RED', () => {
+  let out = card(['--only', 'reader-outputs'], { SCORECARD_READER_OUTS: readerOuts() });
+  assert.equal(status(out, 'reader-outputs'), 'GREEN');
+  assert.match(line(out, 'reader-outputs'), /10 of 10 lines equal by bytes/);
+  out = card(['--only', 'reader-outputs'], { SCORECARD_READER_OUTS: readerOuts((o) => { if (o.kind === 'summary') o.madds = 6; return o; }) });
+  assert.equal(status(out, 'reader-outputs'), 'RED');
+  assert.match(line(out, 'reader-outputs'), /NOT equal: t6\.jsonl line 2 \(kind summary\) differs in madds \(reader_a 5; reader_b 6\)/);
+  assert.match(line(out, 'reader-outputs'), /equal: planted\.jsonl, null1\.jsonl, null2\.jsonl, t8_charts_null1\.jsonl/);
+  const both = (o) => { if (o.kind === 't6') o.word = 'RED'; return o; };
+  const dirs = readerOuts(both).split(':');
+  fs.copyFileSync(path.join(dirs[1], 't6.jsonl'), path.join(dirs[0], 't6.jsonl'));
+  out = card(['--only', 'reader-outputs'], { SCORECARD_READER_OUTS: dirs.join(':') });
+  assert.equal(status(out, 'reader-outputs'), 'RED');
+  assert.match(line(out, 'reader-outputs'), /the planted set named NOT by both/);
+  out = card(['--only', 'reader-outputs'], { SCORECARD_READER_OUTS: readerOuts((o) => { if (o.kind === 'm1' && o.name === 'K12') o.word = 'CLOSED'; return o; }) });
+  assert.match(line(out, 'reader-outputs'), /the null refused NOT by both/);
+});
+
+// the gradient test's output as cargo prints it with --nocapture (the lines the card reads, from a run on this machine)
+function gradOut(worstA = '1.31e-3', rel = '6.67e-10', result = 'ok. 4 passed; 0 failed') {
+  return [
+    'running 4 tests',
+    'test arm_gradients ... arm a direction 0: gradient . u = -2.636985e-1; central differences -2.6e-1; relative error 5.27e-4 (h 0.004)',
+    `arm a: worst relative error at h = 0.004 over three directions: ${worstA}`,
+    'arm b: worst relative error at h = 0.004 over three directions: 6.09e-4',
+    'ok',
+    'test f1_engine_gradient ... F1 engine direction 0: gradient . u = +2.9e-1',
+    'F1 engine: worst relative error at h = 0.004 over three directions: 9.65e-4',
+    'ok',
+    `test v6_shape_equals_ratchet_engine ... loss: RATCHET's engine 5.583249249, the beat's engine 5.583249252, relative difference ${rel}`,
+    "gradient: largest difference over a tensor's largest entry 8.59e-7 (set3.mlp.ln.weight)",
+    'ok', '', `test result: ${result}; 0 ignored; 0 measured; 0 filtered out; finished in 31.38s`].join('\n') + '\n';
+}
+test('the gradient: every worst under 0.01 GREEN with the worst printed; one at 0.01 RED; v6\'s shape over 2^-12 RED', () => {
+  const dir = tmp(), f = path.join(dir, 'g.out');
+  fs.writeFileSync(f, gradOut());
+  let out = card(['--only', 'gradient,v6-shape'], { SCORECARD_GRADIENT_OUT: `${f}:0` });
+  assert.equal(status(out, 'gradient'), 'GREEN');
+  assert.match(line(out, 'gradient'), /3 checks .*worst 1\.31e-3 arm a/);
+  assert.equal(status(out, 'v6-shape'), 'GREEN');
+  assert.match(line(out, 'v6-shape'), /relative difference 6\.67e-10/);
+  fs.writeFileSync(f, gradOut('1.00e-2'));
+  out = card(['--only', 'gradient'], { SCORECARD_GRADIENT_OUT: `${f}:0` });
+  assert.equal(status(out, 'gradient'), 'RED');
+  fs.writeFileSync(f, gradOut('1.31e-3', '2.45e-4'));
+  out = card(['--only', 'v6-shape'], { SCORECARD_GRADIENT_OUT: `${f}:0` });
+  assert.equal(status(out, 'v6-shape'), 'RED');
+  fs.writeFileSync(f, gradOut('1.31e-3', '6.67e-10', 'FAILED. 3 passed; 1 failed'));
+  out = card(['--only', 'gradient,v6-shape'], { SCORECARD_GRADIENT_OUT: `${f}:101` });
+  assert.equal(status(out, 'gradient'), 'RED');
+  assert.equal(status(out, 'v6-shape'), 'RED');
+});

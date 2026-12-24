@@ -24,7 +24,7 @@
 ;; REFEREE. crates/holon-kernel-ref/src/reason.rs, `Reason::r_law`, `r_reset`, `r_step`, `r_set`, `r_logits`,
 ;;          `r_digest`, `r_why`. Bit for bit after every call.
 ;;
-;; MEMORY IT OWNS (the base is a global of 00_memory.wat). $RSN, 406,592 bytes; f64 unless said:
+;; MEMORY IT OWNS (the base is a global of 00_memory.wat). $RSN, 408,640 bytes; f64 unless said:
 ;;        0 law, 4 k, 8 P, 12 why                             i32
 ;;       16 t, the bytes taken                                i64
 ;;       24 mode, 28 g, 32 n, 36 s                            i32   s: 0 to 14 in mode 0, 0 to P - 1 in mode 1
@@ -39,21 +39,23 @@
 ;;  404,032 lg[256]               the logits last read
 ;;  406,080 x[32]                 scratch: the sub-step's new chart
 ;;  406,336 cwas[32]              scratch: the chart before the call, put back by a refused step
+;;  406,592 y[256]                scratch: the read's sums, copied to lg when all 256 are finite
 ;;   The host writes c0, b, E, A, W and w0, then calls r_law. No byte below $RSN is read or written here.
 ;;
 ;; CALLS.     $m_copy and $m_fnv_on of 99_water5.wat; the global $RSN.
 ;; CALLED BY. none.
 ;; EXPORTS.   r_law, r_reset, r_step, r_set, r_logits, r_digest, r_why.
-;; CERTIFIED. pinsrsn.json, PINSRSN_SHAPE.md, pinsrsn.sha256; check_rsn_pins.mjs reads them.
+;; CERTIFIED. pinsrsn.json, PINSRSN_SHAPE.md, pinsrsn.sha256; gatersn.mjs reads them and plantsrsn.mjs plants its faults here.
 ;;
 ;; THE CONTRACT A REVIEWER MUST NOT BREAK.
 ;;   A row of a sub-step is b[j][i], then E[v][i] in the call's first sub-step only, then the products
 ;;   A[j][i][m] c[m] added one at a time for m = 0 up to k - 1, each product rounded before it is added. The turn
-;;   moves bits and does no arithmetic. A refused r_step leaves c, s and t as they were before the call.
+;;   moves bits and does no arithmetic. A refused r_step leaves c, s and t as they were before the call,
+;;   and a refused r_logits leaves lg.
 ;;
 ;; CONSTANTS.
 ;;   256 = 32 x 8, the bytes of a chart or of a row; 8192 = 32 x 256, the bytes of one map's rate; 2048 =
-;;   256 x 8, the bytes of w0; 2^62 = 4611686018427387904, the most bytes a run takes; 0xcbf29ce484222325, the
+;;   256 x 8, the bytes of w0 and of lg; 2^62 = 4611686018427387904, the most bytes a run takes; 0xcbf29ce484222325, the
 ;;   offset basis of FNV-1a 64.
 ;; =====================================================================================================
 
@@ -61,7 +63,7 @@
 ;; small helpers
 
 ;; $r_refuse(code) -> i32: a refusal (R7): refusals + 1, why <- code, and 0. Nothing else changes.
-;;   code: 1 to 8.
+;;   code: 1 to 9.
 (func $r_refuse (param $code i32) (result i32)
   (i32.store offset=40 (global.get $RSN)
     (i32.add (i32.load offset=40 (global.get $RSN)) (i32.const 1)))  ;; refusals
@@ -316,23 +318,34 @@
   (i32.const 1))
 
 ;; r_logits() -> i32 (export): THE READ. lg[v] = w0[v] + the sum of W[v][m] c[m] for m = 0 up to k - 1, for v = 0
-;; to 255, and 256 (R6). Refused with code 1 with no law. Writes lg only.
+;; to 255, and 256 (R6). Refused with code 1 with no law, 9 when one of the 256 sums is not finite.
+;; Must not break: the sums go to y, the scratch after cwas, and lg takes them only when all are finite, so a
+;; refused read leaves lg as it was.
 (func $r_logits (export "r_logits") (result i32)
-  (local $k i32) (local $o i32) (local $row i32)
+  (local $k i32) (local $o i32) (local $row i32) (local $fin i32) (local $acc f64)
   (if (i32.ne (i32.load offset=0 (global.get $RSN)) (i32.const 1))
     (then (return (call $r_refuse (i32.const 1)))))
   (local.set $k (i32.load offset=4 (global.get $RSN)))
   (local.set $row (i32.add (global.get $RSN) (i32.const 336448)))
+  (local.set $fin (i32.const 1))
   (block $d
     (loop $l
       (br_if $d (i32.ge_s (local.get $o) (i32.const 2048)))
-      (f64.store offset=404032 (i32.add (global.get $RSN) (local.get $o))
+      (local.set $acc
         (call $r_sum
           (f64.load offset=401984 (i32.add (global.get $RSN) (local.get $o)))
-          (local.get $row) (local.get $k)))  ;; lg[v]
+          (local.get $row) (local.get $k)))
+      (local.set $fin (i32.and (local.get $fin) (call $r_fin (local.get $acc))))
+      (f64.store offset=406592 (i32.add (global.get $RSN) (local.get $o)) (local.get $acc))  ;; y[v]
       (local.set $row (i32.add (local.get $row) (i32.const 256)))
       (local.set $o (i32.add (local.get $o) (i32.const 8)))
       (br $l)))
+  (if (i32.eqz (local.get $fin))
+    (then (return (call $r_refuse (i32.const 9)))))
+  (call $m_copy
+    (i32.add (global.get $RSN) (i32.const 404032))
+    (i32.add (global.get $RSN) (i32.const 406592))
+    (i32.const 2048))  ;; lg
   (i32.const 256))
 
 ;; r_digest() -> i64 (export): FNV-1a 64 over the 8 bytes of t, the 4 of s and the 8 of each of c[0 .. k - 1], in

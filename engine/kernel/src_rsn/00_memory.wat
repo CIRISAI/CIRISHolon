@@ -12,8 +12,9 @@
 ;;   RSN  = 0x23B0000     406,080 bytes: R1's table, offset 0 (law) to the end of lg
 ;;   RSN  + 406,080       256 bytes: x, the sub-step's new chart (scratch)
 ;;   RSN  + 406,336       256 bytes: the chart as it was before the call (scratch)
+;;   RSN  + 406,592       2,048 bytes: the read's 256 sums, before they are known to be finite (scratch)
 ;;
-;; ending at RSN + 406,592 = 0x2413440. Seven pages more, 578 in all, end at 0x2420000.
+;; ending at RSN + 408,640 = 0x2413C40. Seven pages more, 578 in all, end at 0x2420000.
 
 (memory (export "memory") 578 578)
 

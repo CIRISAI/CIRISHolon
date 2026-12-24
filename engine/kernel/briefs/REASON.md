@@ -153,8 +153,8 @@ bytes each; the first 2,048 are the fit's and the rest are the read's.
 
 ### 4.2 The kernel: the process
 
-`engine/kernel/src_rsn/9f_reason5.wat`, built by `build_rsn.sh` into `kernel_rsn.wasm` with the water cube's six
-fragments unchanged; its regions stand above the clock's last region in `src_rsn/00_memory.wat`, from `$RSN`.
+`engine/kernel/src_rsn/9f_reason5.wat`, built by `build_rsn.sh` into `kernel_rsn.wasm` with the water cube's five
+code fragments unchanged; its regions stand above the clock's last region in `src_rsn/00_memory.wat`, from `$RSN`.
 `kernel_s5t.wasm`, `kernel.wasm`, `gw.wasm` and every earlier pin stay byte for byte, and `gate5t.mjs --no-cost`
 reads green on the new module. All arithmetic is f64, one operation
 at a time, no fused multiply-add, every sum in the order written.
@@ -175,7 +175,8 @@ at a time, no fused multiply-add, every sum in the order written.
 | 401,984 | 256 | `w0[v]` |
 | 404,032 | 256 | `lg[v]`, the logits last read |
 
-404,032 + 2,048 = 406,080 bytes, 7 pages. The host writes `c0`, `b`, `E`, `A`, `W` and `w0`, then calls `r_law`.
+404,032 + 2,048 = 406,080 bytes, and 2,560 of scratch after them (a step's `x`, the chart saved for a refusal, the
+logits' sums), to 408,640: 7 pages. The host writes `c0`, `b`, `E`, `A`, `W` and `w0`, then calls `r_law`.
 
 **R2. `r_law(mode i32, k i32, P i32, n i32) → i32`.** Refused, by the first that applies: with code 8 unless `mode` is 0 or 1; with code 2 unless `1 ≤ k ≤ 32`,
 `1 ≤ P ≤ 32` and `n` is 1, 5 or 15, and in mode 0 also unless `P = 5` and `k = 3 g` for a whole `g`; with code 4 if any
@@ -247,7 +248,7 @@ The key's reads are the sheet's as it stands on `forward/key-beat1`.
 | T3 the counter | with `k = 1`, `P = 1`, `A = 1`, `E = 0`, `b = 1`, `c0 = 0` the chart reads `t` after every one of 4,096 steps, formed again by the gate in whole numbers |
 | T4 the beat | in mode 0, 15 sub-steps equal the gate's own product `Π^f S_i Π^-f` in order, formed in whole numbers on maps of whole entries; three turns return every group; on maps of whole entries mode 0, turned back by the reader, equals mode 1 at `P = 15` given the fifteen turned maps; a chart set at sub-step 5 steps on by the bits it steps by from sub-step 0, the frame's order being the kernel's own |
 | T4a nothing moved | the water cube's six fragments and `kernel_s5t.wasm` are the committed bytes; `gate5t.mjs --no-cost` on `kernel_rsn.wasm` reads C1 to C6 green, and C7 red on the page count alone (578 for its 571), which the gate reads again with the module's own count |
-| T5 refusals | each code of R2 to R6 is returned on its script and changes no bit of `c` and `t` |
+| T5 refusals | each code, 1 to 9, is returned on a call the gate makes (codes 4 and 5 on tables and a count it writes itself) and changes no byte of `c`, `c0`, `s` and `t` |
 | T6 the fit recovers a planted process | on a stream made by a known chart, rate and read-out with noise, the fit returns the tables within the bound derived from the noise and the count of pairs, and the kernel run on the fitted tables predicts the stream's bytes at the planted process's own bits |
 | T7 the two authors | their fits, defects and key reads are equal by bits on every synthetic set (draft 5's G15) |
 | T8 the reader refuses | on a stream with no closed chart it names none; draft 5's nulls list nothing on their null tables at the stated counts |

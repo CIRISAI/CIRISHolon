@@ -202,20 +202,28 @@ impl Reason {
         1
     }
 
-    /// R6. Returns 256.
+    /// R6. Returns 256, or 0 on a refusal (codes 1, 9): a sum that is not finite leaves `lg` as it was.
     pub fn r_logits(&mut self) -> i32 {
         if self.law != 1 {
             self.refuse(1);
             return 0;
         }
         let k = self.k as usize;
+        let mut x = [0.0f64; 256];
+        let mut fin = true;
         for v in 0..256 {
             let mut acc = self.w0[v];
             for m in 0..k {
                 acc += self.w[v][m] * self.c[m];
             }
-            self.lg[v] = acc;
+            fin &= acc.is_finite();
+            x[v] = acc;
         }
+        if !fin {
+            self.refuse(9);
+            return 0;
+        }
+        self.lg.copy_from_slice(&x);
         256
     }
 
@@ -432,6 +440,12 @@ pub fn scripts() -> Vec<Script> {
             Op::Step(9),
             Op::Reset,
             Op::Step(9),
+            Op::Logits,
+            Op::Set(0, 1.7e308),
+            Op::Set(1, 1.7e308),
+            Op::Set(2, 1.7e308),
+            Op::Logits,
+            Op::Reset,
             Op::Logits,
         ],
     });

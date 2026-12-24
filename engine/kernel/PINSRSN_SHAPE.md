@@ -25,5 +25,6 @@ op = ["law", mode, k, P, n] | ["reset"] | ["step", v] | ["set", i, H] | ["logits
   `r_digest()`, and `lg`, FNV-1a 64 over the 2,048 bytes of the logits' region.
 - **The scripts.** `beat_n1`, `beat_n5`, `beat_n15`, `beat_k30`, `beat_k3`: mode 0. `free_p1`, `free_p5`,
   `free_p15`, `free_p7_n5`, `free_k32_p32`: mode 1. `frame_handover`: `r_set` of every coordinate after each
-  frame, and a reset. `refusals`: every code of R2 to R6 but 4 and 5, at `gain` 100 so that a step overflows.
-  Codes 4 and 5 are the gate's own, on tables and a count it writes.
+  frame, and a reset. `refusals`: every code of R2 to R6 but 4 and 5, at `gain` 100 so that a step overflows
+  (code 6); its last six calls set three coordinates to 1.7e308 so that a logit overflows (code 9, `lg` as it was),
+  reset, and read again. Codes 4 and 5 are the gate's own (`gatersn.mjs`, T5), on tables and a count it writes.

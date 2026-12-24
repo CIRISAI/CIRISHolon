@@ -167,21 +167,21 @@ fn t4_a_frame_on() {
     }
 }
 
-/// T5: each code on its call, and a refusal changes no bit of `c`, `s` and `t`.
+/// T5: each code on its call, and a refusal changes no bit of `c`, `s`, `t` and `lg`.
 #[test]
 fn t5_refusals() {
     let mut r = Reason::new();
     fill(&mut r, 12, 12, 5, 100.0);
-    let want: [(i64, i32); 31] = [
+    let want: [(i64, i32); 37] = [
         (0, 1), (-1, 1), (0, 1), (0, 1), (0, 8), (0, 8), (0, 2), (0, 2), (0, 2), (0, 2), (0, 2), (0, 2), (0, 2),
         (1, 2), (-1, 3), (-1, 3), (1, 3), (0, 7), (0, 7), (0, 7), (0, 7), (1, 7), (2, 7), (256, 7), (1, 7),
-        (1, 7), (-1, 6), (-1, 6), (1, 6), (1, 6), (256, 6),
+        (1, 7), (-1, 6), (-1, 6), (1, 6), (1, 6), (256, 6), (1, 6), (1, 6), (1, 6), (0, 9), (1, 9), (256, 9),
     ];
     let sc = scripts().into_iter().find(|s| s.name == "refusals").unwrap();
     assert_eq!(sc.ops.len(), want.len());
     let mut refusals = 0;
     for (op, (ret, why)) in sc.ops.iter().zip(want) {
-        let (c, s, t) = (r.c, r.s, r.t);
+        let (c, s, t, lg) = (r.c, r.s, r.t, r.lg_digest());
         let row = apply(&mut r, *op);
         assert_eq!((row.ret, row.why), (ret, why), "{op:?}");
         let refused = match op {
@@ -191,7 +191,7 @@ fn t5_refusals() {
         if refused {
             refusals += 1;
             assert!(c.iter().zip(r.c.iter()).all(|(x, y)| x.to_bits() == y.to_bits()), "{op:?}");
-            assert_eq!((s, t), (r.s, r.t), "{op:?}");
+            assert_eq!((s, t, lg), (r.s, r.t, r.lg_digest()), "{op:?}");
         }
         assert_eq!(row.refusals, refusals);
     }
@@ -207,6 +207,15 @@ fn t5_refusals() {
     // code 5: t at 2^62
     r.t = 1 << 62;
     assert_eq!((r.r_step(0), r.why), (-1, 5));
+    // code 9: one sum of the 256 that is not finite, the last; the logits last read stand
+    r.w[9][6] = 0.0;
+    assert_eq!(r.r_law(0, 6, 5, 1), 1);
+    assert_eq!(r.r_logits(), 256);
+    let lg = r.lg.clone();
+    r.w[255][5] = f64::MAX;
+    assert_eq!(r.r_set(5, 2.0), 1);
+    assert_eq!((r.r_logits(), r.why), (0, 9));
+    assert!(lg.iter().zip(r.lg.iter()).all(|(x, y)| x.to_bits() == y.to_bits()));
 }
 
 /// The pins are the referee's values: `pinrsn --print` and the committed file agree (checked by

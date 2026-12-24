@@ -7,19 +7,19 @@
  "kind": "choice",
  "field": "method",
  "found": "2026-12-24",
- "says": "A predictor is on the frontier when no row of the scale with at most its multiply-adds a byte, at most its bytes held and at most its training bytes reads at or under its bits. Any value that puts a predictor on the frontier, or moves the frontier, is pursued at once on the exploring seeds, at the front of the queue, ahead of every line of the order, with no wait for the plan's order or for a freeze; a value on no written line is pursued the same way and its line is written when it is seen. The lines written so far: the 5-byte counted table under arm (a); the process on a table under that table alone; arm (a) gaining from bytes more than five back; the process alone over the counted table of its own bytes held; the process alone under the pair table by 0.3 bits; the share kept at a hand-over every 15 or 5 bytes at one half; arm (f) level with (a) at equal bytes; (a) under (b) on five seeds; the kernel over 20,000 bytes a second steady on a phone with the first page inside 100 ms. Under every pursuit the bar of its confirming read is written before that read, the sealed bytes and the states of seeds 1 to 5 stay unread until RATCHET's plan is frozen, and a push, a post and a freeze are the research lead's.",
+ "says": "A predictor is on the frontier when no row of the scale with at most its multiply-adds a byte, at most its bytes held and at most its training bytes reads at or under its bits. Any value that puts a predictor on the frontier, or moves the frontier, is pursued at once on the exploring seeds, at the front of the queue, ahead of every line of the order, with no wait for the plan's order or for a freeze; a value on no written line is pursued the same way and its line is written when it is seen. The lines written so far: the 5-byte counted table under arm (a); the process on a table under that table alone; arm (a) gaining from bytes more than five back; the process alone over the counted table of its own bytes held; the process alone under the pair table by 0.3 bits; the share kept at a hand-over every 15 or 5 bytes at one half; arm (f) level with (a) at equal bytes; (a) under (b) on five seeds; the kernel over 20,000 bytes a second steady on a phone with the first page inside 100 ms. Under every pursuit the bar of its confirming read is written before that read, the sealed bytes stay unread, the states of seeds 1 to 5 stay unread until RATCHET's plan is frozen, and a push, a post and a freeze are the research lead's.",
  "about": {
   "what": "method",
   "name": "a value at or over its line is pursued at once"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at 1859705b: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at 11d50950: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "grounds": [
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "1859705b678c393fa5ea65598ba6ddf85f90dd3a",
+     "commit": "11d509502fa5a79d1f34f73e375fb2ccb75d9060",
      "path": "engine/kernel/briefs/REASON.md",
      "at": "part 6.3, the pursuit"
     }

@@ -5,7 +5,7 @@ version = "0.1.0"
 edition = "2021"
 license = "AGPL-3.0-or-later"
 publish = false
-description = "Fresh weights for the reasoning tier (engine/kernel/briefs/REASON.md part 6.1): ORIGIN-1's training loop ported from RATCHET, on RATCHET's engine copied by digest (F1), and F2's four arms with their exact reverse passes"
+description = "Fresh weights for the reasoning tier (engine/kernel/briefs/REASON.md parts 6.1 and 6.2): ORIGIN-1's training loop ported from RATCHET, on RATCHET's engine copied by digest (F1); F2's four arms and arm (e) with their exact reverse passes; the recipe at any length, scores at named steps, any training text by its digest and the start saved; pins of every arm keyed by the libm"
 
 # No dependency: std only, as RATCHET's engine itself.
 [dependencies]

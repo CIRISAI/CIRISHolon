@@ -4,23 +4,23 @@
  "id": "reason.tier.basis.published_chart",
  "author": "CIRISHolon forward study, Claude Fable 5.2",
  "held": "reported",
- "kind": "fact",
+ "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-24",
- "says": "On GoldWorm v6's published weights a small chart of the state is closed at the early and middle stages (defect 0.007 at stage 0 and 0.048 at stage 6 against 0.17 and 0.36 for the best of 200 random charts), an untrained control model shows it too, laws of period 1, 3 and 15 read the same to three decimals, and at stage 6 the chart is predicted to 0.57 from the last 16 bytes and to 0.025 from both. The chart read so far is consistent with the position clock alone; the claim that a model trained on the beat holds the beat rests on fresh weights.",
+ "says": "On GoldWorm v6's published weights a small chart of the state is closed at the early and middle stages (defect 0.007 at stage 0 and 0.048 at stage 6 against 0.17 and 0.36 for the best of 200 random charts), an untrained control model shows it too, laws of period 1, 3 and 15 read the same to three decimals, and at stage 6 the chart is predicted to 0.57 from the last 16 bytes and to 0.025 from both. The chart read so far is consistent with the position clock alone; the claim that a model trained on the beat holds the beat rests on fresh weights. These numbers are reported in the bodies of CIRISHolon issue 537 and RATCHET issue 45; no command, commit or output file of the run that made them is in either tree.",
  "about": {
   "what": "model",
   "name": "what the published weights' chart shows"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at 1859705b: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
- "strength": "measured",
+ "when": "The build brief engine/kernel/briefs/REASON.md at 11d50950: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "strength": "open",
  "grounds": [
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "1859705b678c393fa5ea65598ba6ddf85f90dd3a",
+     "commit": "11d509502fa5a79d1f34f73e375fb2ccb75d9060",
      "path": "study/forward/reason.tier/issues/CIRISHolon_537.md",
      "at": "Measured on the published GoldWorm v6 weights"
     }
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "1859705b678c393fa5ea65598ba6ddf85f90dd3a",
+     "commit": "11d509502fa5a79d1f34f73e375fb2ccb75d9060",
      "path": "study/forward/reason.tier/issues/RATCHET_45.md",
      "at": "What is on record against the claim today"
     }

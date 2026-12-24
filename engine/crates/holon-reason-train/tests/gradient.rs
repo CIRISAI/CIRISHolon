@@ -15,8 +15,13 @@ use holon_reason_train::train::{Model, Plain, RECIPE, T};
 
 /// A window of 129 bytes of letters and spaces, from its own stream.
 fn window(seed: u64) -> Vec<u8> {
+    window_n(seed, T + 1)
+}
+
+/// A window of `n` bytes of letters and spaces, from its own stream (arm (f) trains on 385).
+fn window_n(seed: u64, n: usize) -> Vec<u8> {
     let mut r = SplitMix64(seed);
-    (0..T + 1).map(|_| b" abcdefghijklmnopqrstuvwxyz.,"[r.below(29) as usize]).collect()
+    (0..n).map(|_| b" abcdefghijklmnopqrstuvwxyz.,"[r.below(29) as usize]).collect()
 }
 
 fn mean_nats<M: Model>(m: &mut M, win: &[u8]) -> f64 {
@@ -77,9 +82,13 @@ fn directional<M: Model>(m: &mut M, win: &[u8], seed: u64, hs: &[f64], only: Opt
 const HS: [f64; 4] = [0.016, 0.008, 0.004, 0.002];
 
 fn check<M: Model>(name: &str, m: &mut M, only: Option<&[usize]>) {
+    check_n(name, m, only, T + 1)
+}
+
+fn check_n<M: Model>(name: &str, m: &mut M, only: Option<&[usize]>, n: usize) {
     let mut worst = 0.0f64;
     for d in 0..3u64 {
-        let win = window(100 + d);
+        let win = window_n(100 + d, n);
         let (gu, fds) = directional(m, &win, 200 + d, &HS, only);
         let rel: Vec<f64> = fds.iter().map(|fd| (fd - gu).abs() / gu.abs().max(1e-12)).collect();
         println!(
@@ -170,4 +179,19 @@ fn v6_shape_equals_ratchet_engine() {
     }
     println!("gradient: largest difference over a tensor's largest entry {:.2e} ({})", worst.0, worst.1);
     assert!(worst.0 < 1.0 / 4096.0);
+}
+
+/// Arm (f), a read at each frame's close, on its training window of 385 symbols (128 positions, 384 predictions),
+/// and on a scoring window of 129 (43 positions, 128 predictions), with the bound and the steps above: the whole
+/// gradient, then `wte` alone (the start's turned rows, the rows added after reads 0 and 1 and the read-out used
+/// three times a position all reach it), then the scales and the common position table alone.
+#[test]
+fn armf_gradient() {
+    let mut m = Net::new(Arm::Frame, &mut SplitMix64(51));
+    shake(&mut m, &mut SplitMix64(52));
+    check_n("arm f, 385 symbols", &mut m, None, 3 * T + 1);
+    check_n("arm f, 385 symbols, wte alone", &mut m, Some(&[0]), 3 * T + 1);
+    let only = [m.lay.scales.unwrap(), 1];
+    check_n("arm f, 385 symbols, scales and common positions", &mut m, Some(&only), 3 * T + 1);
+    check_n("arm f, 129 symbols", &mut m, None, T + 1);
 }

@@ -1,8 +1,9 @@
 //! The pins of the trainer: two steps of every arm on a made text, so that a change that moves a bit of an arm is red.
 //!
-//! For each arm (a, b, c, d, e and the v6 shape) the net is built as `examples/f2.rs` builds it from seed 7 (start stream (7, "init")), trained two
+//! For each arm (a, b, c, d, e, f and the v6 shape) the net is built as `examples/f2.rs` builds it from seed 7 (start stream (7, "init")), trained two
 //! steps of the unchanged `RECIPE` (batch 16) on a made text (65,536 bytes of a SplitMix64 stream, each byte
-//! `0x20 + below(95)`, printable ASCII), its windows drawn by `draw_full` from the stream (7, "windows"), and the
+//! `0x20 + below(95)`, printable ASCII), its windows drawn by `draw_window` (`draw_full`'s windows for every arm but (f), whose windows of 385 bytes start
+//! where `draw_full`'s do) from the stream (7, "windows"), and the
 //! weights are written by `train::save` and their sha256 taken.
 //!
 //! The bits depend on the system's libm (f32 `exp`, `ln`, `tanh`, `sin_cos`; f64 `ln`, `cos`, `powf`), so the pins are
@@ -17,11 +18,11 @@ use holon_reason_train::beat::{Arm, Net};
 use holon_reason_train::data::{Source, Text};
 use holon_reason_train::rng::{stream_seed, SplitMix64};
 use holon_reason_train::sha256;
-use holon_reason_train::train::{self, draw_full, Adam, Model, RECIPE};
+use holon_reason_train::train::{self, draw_window, Adam, Model, RECIPE};
 use std::hint::black_box;
 
 /// The arms pinned, in order.
-const ARMS: [Arm; 6] = [Arm::Beat, Arm::Plain, Arm::Paper, Arm::BeatRamp, Arm::Shared, Arm::V6];
+const ARMS: [Arm; 7] = [Arm::Beat, Arm::Plain, Arm::Paper, Arm::BeatRamp, Arm::Shared, Arm::Frame, Arm::V6];
 
 /// (platform fingerprint, [(arm tag, sha256 of the weights after two steps)])
 const PINS: &[(&str, &[(&str, &str)])] = &[(
@@ -34,6 +35,9 @@ const PINS: &[(&str, &[(&str, &str)])] = &[(
         ("d", "f664973ccbcd29656529c98a0cf34ba6e4ca8701ee1d09934ab0eb1847e1d18a"),
         // recorded when arm (e) first passed its gradient checks (1.22e-3 whole, 9.96e-4 its scales and positions)
         ("e", "e60d0a6900c7bc3286913c34924ff86cb08639d33c78382f3a8ee6456acc76b5"),
+        // recorded when arm (f) first passed its gradient checks (1.86e-4 whole, 3.99e-3 wte alone, 6.24e-4 its
+        // scales and positions, 1.00e-3 on a scoring window) and its tests of the table [14] and of what it reads
+        ("f", "e780168fba87fc085640782e43d1c3a647e453e886b95c9000a84e4fdfbc513d"),
         ("v6", "79be604ad567a987e9c8e147853540ee91a0adc0bd0a1aa4977fe635398d1396"),
     ],
 )];
@@ -61,7 +65,8 @@ fn two_steps(arm: Arm, text: &Text) -> Net {
     let mut m = Net::new(arm, &mut SplitMix64(stream_seed(7, "init")));
     let mut wr = SplitMix64(stream_seed(7, "windows"));
     let mut adam = Adam::new(&mut m);
-    train::train(&mut m, &RECIPE, &mut adam, 0, 2, || draw_full(text, &mut wr), |_| {});
+    let n = m.window_len();
+    train::train(&mut m, &RECIPE, &mut adam, 0, 2, || draw_window(text, &mut wr, n, 1).0, |_| {});
     m
 }
 

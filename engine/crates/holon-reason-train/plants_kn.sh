@@ -126,6 +126,11 @@ plant h-order src/ntable.rs \
   'order.push((n, (CMAX - l) as u8, l as u32, i as u32));' \
   'order.push((n, l as u8, l as u32, i as u32));'
 
+# (i) the windows counted as arm (a)'s own are drawn from another stream
+plant i-drawn-stream src/ntable.rs \
+  'let mut rng = SplitMix64(stream_seed(seed, "windows"));' \
+  'let mut rng = SplitMix64(stream_seed(seed, "windowz"));'
+
 rm -rf "${ROOT:?}/target" "${WORK:?}"
 echo "$CAUGHT of $N caught"
 [ "$CAUGHT" = "$N" ]

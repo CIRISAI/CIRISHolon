@@ -300,3 +300,28 @@ fn h_cut_by_contexts() {
         assert!((s - 1.0).abs() <= TOL, "{s}");
     }
 }
+
+/// (i) the windows counted as "arm (a)'s own" are the trainer's draws: at lengths 0 and 1 the table of
+/// `Mode::Windows` equals K0's byte and pair counts of the same stream (`table::count_windows`, a second writer of
+/// `f2 train`'s sampler `draw_full` on `(seed, "windows")`), count for count, on a made text.
+#[test]
+fn i_drawn_windows_are_the_trainers() {
+    let tr = text(made_text(17, 40_000));
+    let (seed, steps) = (9u64, 20usize);
+    let tab = ntable::count_mode(&tr, Mode::Windows { seed, steps }, 1);
+    let k0 = holon_reason_train::table::count_windows(&tr, seed, steps);
+    let mut uni = [0u64; 256];
+    let l0 = &tab.levels[0];
+    for k in 0..l0.byte.len() {
+        uni[l0.byte[k] as usize] = l0.count[k] as u64;
+    }
+    assert_eq!(&uni[..], &k0.uni[..], "length 0 against K0's byte counts");
+    let l1 = &tab.levels[1];
+    let mut pair = vec![0u64; 256 * 256];
+    for i in 0..l1.ctx.len() {
+        for k in l1.start[i] as usize..l1.start[i + 1] as usize {
+            pair[256 * l1.ctx[i] as usize + l1.byte[k] as usize] = l1.count[k] as u64;
+        }
+    }
+    assert!(pair == k0.pair, "length 1 against K0's pair counts");
+}

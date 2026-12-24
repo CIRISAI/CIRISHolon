@@ -1,0 +1,32 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.owed.kv",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "Within 4,400,248 bytes at 8 bytes of context, does KQ's table counted on the whole 19,447,282 bytes of TinyStories-valid read under the same table counted on the file's first half on ORIGIN-1's 400 windows by more than three standard errors of the paired difference a window?",
+ "about": {
+  "what": "record",
+  "name": "KV: the text counted"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at 4276482d: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "4276482d7a39b0277e631196e240f4d91db7fabc",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "part 6.3, KV"
+    }
+   },
+   "how": "the bar, written after KQ's builder printed its bar and before any read of KV"
+  }
+ ],
+ "wrong_if": "at this download the table has the text it uses: the next bits are the cut's, the packing's and the reading's, and the counted tier's brief asks 10 MB of text a language"
+}

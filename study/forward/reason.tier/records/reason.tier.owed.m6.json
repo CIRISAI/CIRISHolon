@@ -12,7 +12,7 @@
   "what": "instrument",
   "name": "M6: the delta"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at 5b94ac68: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at 4276482d: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "5b94ac68d6191ee1ee0569526985f490f212c2b1",
+     "commit": "4276482d7a39b0277e631196e240f4d91db7fabc",
      "path": "engine/kernel/briefs/REASON.md",
      "at": "part 6, M6"
     }

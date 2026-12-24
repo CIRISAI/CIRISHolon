@@ -1,0 +1,70 @@
+;; 00_memory.wat of the reasoning module, kernel_rsn.wasm -- engine/kernel/briefs/REASON.md part 4.2, R1.
+;; Hand-written. The module is this fragment, src_s5/99_water5.wat, the two generated tables
+;; src_s5/9a_table5.wat and src_s5/9b_table5b.wat, src_s5w/9c_walk5.wat, src_s5t/9d_clock5.wat and
+;; src_rsn/9f_reason5.wat: the clock module's text with the reasoning process beside it. Every address the clock
+;; module names is the address kernel_s5t.wasm has (src_s5t/00_memory.wat lists them), and the sizes that follow
+;; the molecule count are its sizes: 1,440 molecules, 324 cells.
+;;
+;; The clock's last region is CW5, 157,464 bytes at 0x2381000. Its last byte is 0x23A7717, the clock's regions
+;; end at 0x23A7718, and the clock module's 571 pages end at 0x23B0000. The reasoning process's regions stand
+;; from that page boundary (9f_reason5.wat):
+;;
+;;   RSN  = 0x23B0000     406,080 bytes: R1's table, offset 0 (law) to the end of lg
+;;   RSN  + 406,080       256 bytes: x, the sub-step's new chart (scratch)
+;;   RSN  + 406,336       256 bytes: the chart as it was before the call (scratch)
+;;
+;; ending at RSN + 406,592 = 0x2413440. Seven pages more, 578 in all, end at 0x2420000.
+
+(memory (export "memory") 578 578)
+
+(global $HEAD0    i32 (i32.const 0))
+(global $LEDGER   i32 (i32.const 0x10000))
+
+(global $CONST5   i32 (i32.const 0x1E60000))
+(global $SPECIES5 i32 (i32.const 0x1E60040))
+(global $TERM5    i32 (i32.const 0x1E600C0))
+(global $SCENE0   i32 (i32.const 0x1E61000))
+(global $SCENE1   i32 (i32.const 0x1E66000))
+(global $MOLTYPE5 i32 (i32.const 0x1E8F900))
+
+(global $R5       i32 (i32.const 0x1E90000))
+(global $V5       i32 (i32.const 0x1EAA000))
+(global $F5       i32 (i32.const 0x1EC4000))
+(global $RELV5    i32 (i32.const 0x1EDE000))
+(global $VB5      i32 (i32.const 0x1EF8000))
+(global $MOL5     i32 (i32.const 0x1F12000))
+(global $ELEM5    i32 (i32.const 0x1F1E000))
+(global $CAND5    i32 (i32.const 0x1F21000))
+(global $ORDER5   i32 (i32.const 0x1F32000))
+(global $ROW5     i32 (i32.const 0x1F34000))
+(global $DEG5     i32 (i32.const 0x1F35000))
+(global $MTYPE5   i32 (i32.const 0x1F37000))
+(global $SCR5     i32 (i32.const 0x1F39000))
+(global $MARKS5   i32 (i32.const 0x1F3A000))
+
+;; the walk's regions (Amendment 26 item 1)
+(global $WALK5    i32 (i32.const 0x1F84000))
+(global $GEN5     i32 (i32.const 0x1F86000))
+(global $NEXT5    i32 (i32.const 0x1FEC000))
+(global $BANK5    i32 (i32.const 0x205D000))
+
+;; the clock's regions (briefs/CLOCK.md B1)
+(global $CLK5     i32 (i32.const 0x22E0000))
+(global $CFIN5    i32 (i32.const 0x22E1000))
+(global $CLEV5    i32 (i32.const 0x232E000))
+(global $CFINN5   i32 (i32.const 0x2331000))
+(global $CLEVN5   i32 (i32.const 0x237E000))
+(global $CW5      i32 (i32.const 0x2381000))
+
+;; the reasoning process's regions (briefs/REASON.md R1)
+(global $RSN      i32 (i32.const 0x23B0000))
+
+;; the sizes that follow the molecule count (Amendment 26 item 1): 1,440 molecules, 324 cells
+(global $N_MAX      i32 (i32.const 1440))
+(global $SITE_BYTES i32 (i32.const 103680))
+(global $MOL_BYTES  i32 (i32.const 46080))
+(global $CELLS_MAX  i32 (i32.const 324))
+(global $ELEM_BYTES i32 (i32.const 10368))
+(global $CAND_BYTES i32 (i32.const 69120))
+(global $IDX_BYTES  i32 (i32.const 5760))
+(global $MARK_BYTES i32 (i32.const 302848))

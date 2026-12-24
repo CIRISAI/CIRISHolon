@@ -116,8 +116,9 @@ written here before any run on v6's weights. No number of v6's states has been r
    question KEY-BEAT-1 asked); a byte a frame (the beat is 3 bytes); a byte a beat (15 sub-steps between bytes).
    The kernel runs all three by one number, `n`, the sub-steps a byte: 1, 5 or 15. The controls run in the same
    fragment by its mode: free maps with no turn at periods 1, 5 and 15, and one group (`N = 1`).
-5a. **The module is the water cube's.** `kernel_rsn.wasm` is every fragment of `kernel_s5t.wasm`, unchanged, with
-   `src_rsn/00_memory.wat` and `src_rsn/9f_reason5.wat`, built by `build_rsn.sh` as `build_s5t.sh` builds the
+5a. **The module is the water cube's.** `kernel_rsn.wasm` is the five code fragments of `kernel_s5t.wasm`, unchanged, with
+   `src_rsn/00_memory.wat` (the clock's memory fragment and 7 pages more, 578 in all, `$RSN` at `0x23B0000`) and
+   `src_rsn/9f_reason5.wat`, built by `build_rsn.sh` as `build_s5t.sh` builds the
    clock's. The beat's price fragment `c0_beat2.wat` is in `kernel.wasm` and is not one of the six fragments
    `build_s5t.sh` assembles, so the reasoning fragment carries the beat's schedule in its own text.
 6. **The byte enters the chart through a table of 256 rows**, fitted, and the read-out is fitted by least squares
@@ -179,7 +180,7 @@ at a time, no fused multiply-add, every sum in the order written.
 **R2. `r_law(mode i32, k i32, P i32, n i32) → i32`.** Refused, by the first that applies: with code 8 unless `mode` is 0 or 1; with code 2 unless `1 ≤ k ≤ 32`,
 `1 ≤ P ≤ 32` and `n` is 1, 5 or 15, and in mode 0 also unless `P = 5` and `k = 3 g` for a whole `g`; with code 4 if any
 number in the rows and columns that `k` and `P` use is not finite. Otherwise the four and `g` are stored, `law ← 1`,
-`c ← c0`, `t ← 0`, `s ← 0`, and 1. A refusal returns 0, stores its code in `why` and changes nothing else.
+`c ← c0`, `t ← 0`, `s ← 0`, and 1. A refusal returns 0, stores its code in `why`, adds one to `refusals` and changes nothing else.
 
 **R3. `r_reset() → i32`.** Code 1 unless `law = 1`. `c ← c0`, `t ← 0`, `s ← 0`, returns 1.
 
@@ -199,7 +200,7 @@ If any `x[i]` is not finite the step is refused with code 6 and `c`, `s` and `t`
 This is the frame's hand-over: the host puts the model's state through the chart and sets each coordinate.
 
 **R6. `r_logits() → i32`.** Code 1 unless `law = 1`. For `v = 0 .. 255`: `acc = w0[v]`, then for `m = 0 .. k - 1` in
-order `acc = acc + W[v][m] · c[m]`; `lg[v] = acc`. Returns 256. The bits of a byte are the reader's:
+order `acc = acc + W[v][m] · c[m]`; `x[v] = acc`. If any is not finite the call is refused with code 9 and `lg` stands; otherwise `lg ← x` and 256. The bits of a byte are the reader's:
 `-log2` of the softmax of `lg` at that byte, in the sheet's order.
 
 **R7. `r_digest() → i64`**: FNV-1a 64 over the 8 bytes of `t`, the 4 of `s` and the 8 of each of `c[0 .. k - 1]`, in that order. A refusal adds one to `refusals` (i32 at offset 40), and `why` keeps the last refusal's code, 0 with none. **`r_why() → i32`**: the last code.
@@ -245,7 +246,7 @@ The key's reads are the sheet's as it stands on `forward/key-beat1`.
 | T2 the reference | the model in Rust reads CAL-1's score within 1e-3 of 1.007349040; with a chart of 0 directions removed its log-probabilities do not change by a bit; a removal at a stage leaves every earlier stage's state |
 | T3 the counter | with `k = 1`, `P = 1`, `A = 1`, `E = 0`, `b = 1`, `c0 = 0` the chart reads `t` after every one of 4,096 steps, formed again by the gate in whole numbers |
 | T4 the beat | in mode 0, 15 sub-steps equal the gate's own product `Π^f S_i Π^-f` in order, formed in whole numbers on maps of whole entries; three turns return every group; on maps of whole entries mode 0, turned back by the reader, equals mode 1 at `P = 15` given the fifteen turned maps; a chart set at sub-step 5 steps on by the bits it steps by from sub-step 0, the frame's order being the kernel's own |
-| T4a nothing moved | the water cube's six fragments and `kernel_s5t.wasm` are the committed bytes; `gate5t.mjs --no-cost` on `kernel_rsn.wasm` is green |
+| T4a nothing moved | the water cube's six fragments and `kernel_s5t.wasm` are the committed bytes; `gate5t.mjs --no-cost` on `kernel_rsn.wasm` reads C1 to C6 green, and C7 red on the page count alone (578 for its 571), which the gate reads again with the module's own count |
 | T5 refusals | each code of R2 to R6 is returned on its script and changes no bit of `c` and `t` |
 | T6 the fit recovers a planted process | on a stream made by a known chart, rate and read-out with noise, the fit returns the tables within the bound derived from the noise and the count of pairs, and the kernel run on the fitted tables predicts the stream's bytes at the planted process's own bits |
 | T7 the two authors | their fits, defects and key reads are equal by bits on every synthetic set (draft 5's G15) |

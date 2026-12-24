@@ -1,4 +1,4 @@
-//! Fresh weights for the reasoning tier (`engine/kernel/briefs/REASON.md` part 6.1).
+//! Fresh weights for the reasoning tier (`engine/kernel/briefs/REASON.md` parts 6.1 and 6.2).
 //!
 //! - [`origin_engine`]: RATCHET's kindscope engine (`experiments/kindscope/wasm/src/lib.rs`), copied unchanged; its
 //!   digest, RATCHET's commit and the source path are in `ORIGIN.sha256`, checked by `tests/origin.rs`.

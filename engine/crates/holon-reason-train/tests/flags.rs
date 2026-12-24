@@ -8,7 +8,9 @@ use holon_reason_train::beat::Arm;
 use holon_reason_train::data::{Source, Text, MIN_TRAIN_LEN};
 use holon_reason_train::run::{run, Length, Plan, TrainText};
 use holon_reason_train::sha256;
-use holon_reason_train::train::{rate, recipe_at, Model, RECIPE};
+use holon_reason_train::beat::Net;
+use holon_reason_train::rng::{stream_seed, SplitMix64};
+use holon_reason_train::train::{self, draw_full, rate, recipe_at, Adam, Model, RECIPE};
 use std::path::PathBuf;
 
 fn made() -> Text {
@@ -24,6 +26,7 @@ fn plan(arm: Arm, length: Length, score_at: &[usize]) -> Plan {
         score: None,
         out: None,
         score_at: score_at.to_vec(),
+        save_start: false,
     }
 }
 
@@ -86,7 +89,9 @@ fn the_flags_and_their_refusals() {
     assert!(Plan::parse(&args(&format!("{base} --recipe-steps 101"))).is_ok());
     let p = Plan::parse(&args(&format!("{base} --score s.bin --steps 25 --score-at 25,0,10,10"))).unwrap();
     assert_eq!(p.score_at, vec![0, 10, 25]);
-    assert_eq!(p.train, TrainText::Valid(PathBuf::from("v.txt")));
+    assert_eq!((p.train.clone(), p.save_start), (TrainText::Valid(PathBuf::from("v.txt")), false));
+    let p = Plan::parse(&args(&format!("{base} --save-start --out d"))).unwrap();
+    assert_eq!((p.save_start, p.out), (true, Some(PathBuf::from("d"))));
     let p = Plan::parse(&args(&format!("--arm b --seed 2 --train t.txt --train-sha256 {}", "AB".repeat(32)))).unwrap();
     assert_eq!(p.train, TrainText::Named { path: PathBuf::from("t.txt"), sha256: "ab".repeat(32) });
     for bad in [
@@ -101,6 +106,9 @@ fn the_flags_and_their_refusals() {
         format!("{base} --score-at 2"),
         format!("{base} --score s.bin --steps 25 --score-at 10,26"),
         format!("{base} --score s.bin --score-at 1,x"),
+        format!("{base} --save-start"),
+        format!("{base} --out d --save-start --save-start"),
+        format!("{base} --out --save-start"),
         format!("{base} --train t.txt --train-sha256 {}", "ab".repeat(32)),
         "--arm a --seed 1 --train t.txt".to_string(),
         format!("--arm a --seed 1 --train-sha256 {}", "ab".repeat(32)),
@@ -162,4 +170,28 @@ fn a_training_text_by_its_digest() {
     for _ in 0..10 {
         assert_eq!(holon_reason_train::train::draw_full(&g, &mut r), bytes[..129].to_vec());
     }
+}
+
+/// `--save-start` writes the start, (a)'s draw from (7, "init"), before step 0, and leaves the run's weights the
+/// bits of a run without it; and the command's two-step run is the pins' two steps (`tests/pins.rs`), so the pins
+/// hold for what f2 runs.
+#[test]
+fn the_start_saved() {
+    let text = made();
+    let dir = scratch("start");
+    let mut p = plan(Arm::Beat, Length::Cut(2), &[]);
+    p.out = Some(dir.clone());
+    p.save_start = true;
+    let (lines, with) = run_it(&p, &text, None);
+    let start = sha256::hex(&std::fs::read(dir.join("arm_a.s7.0.bin")).unwrap());
+    let mut fresh = Net::new(Arm::Beat, &mut SplitMix64(stream_seed(7, "init")));
+    assert_eq!(start, saved_digest(fresh.params(), "fresh"), "the start file is not the start");
+    assert_eq!(sha256::hex(&std::fs::read(dir.join("arm_a.s7.2.bin")).unwrap()), with);
+    assert!(lines.iter().any(|l| l.starts_with("start weights: ")));
+    let (_, without) = run_it(&plan(Arm::Beat, Length::Cut(2), &[]), &text, None);
+    assert_eq!(with, without, "--save-start moved a weight");
+    let mut wr = SplitMix64(stream_seed(7, "windows"));
+    let mut adam = Adam::new(&mut fresh);
+    train::train(&mut fresh, &RECIPE, &mut adam, 0, 2, || draw_full(&text, &mut wr), |_| {});
+    assert_eq!(saved_digest(fresh.params(), "direct"), without, "f2's run is not the pins' two steps");
 }

@@ -4,7 +4,7 @@
 //! f2 count                      the five arms' and v6's counts of numbers
 //! f2 train --arm a|b|c|d|e --seed S (--valid TinyStories-valid.txt | --train PATH --train-sha256 HEX)
 //!          [--score SCORE_RANGE] [--out DIR]
-//!          [--steps M | --recipe-steps N] [--score-at S1,S2,...]
+//!          [--steps M | --recipe-steps N] [--score-at S1,S2,...] [--save-start]
 //! ```
 //! The flags are read and run by `holon_reason_train::run`, whose documentation states each.
 
@@ -13,7 +13,7 @@ use holon_reason_train::data::Text;
 use holon_reason_train::rng::SplitMix64;
 use holon_reason_train::run::{run, Plan};
 
-const USAGE: &str = "usage: f2 count | f2 train --arm a|b|c|d|e --seed S (--valid PATH | --train PATH --train-sha256 HEX) [--score PATH] [--out DIR] [--steps M | --recipe-steps N] [--score-at S1,S2,...]";
+const USAGE: &str = "usage: f2 count | f2 train --arm a|b|c|d|e --seed S (--valid PATH | --train PATH --train-sha256 HEX) [--score PATH] [--out DIR] [--steps M | --recipe-steps N] [--score-at S1,S2,...] [--save-start]";
 
 fn main() {
     let a: Vec<String> = std::env::args().collect();

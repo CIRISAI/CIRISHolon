@@ -3,7 +3,7 @@
 //! ```text
 //! f2 train --arm a|b|c|d|e --seed S (--valid TinyStories-valid.txt | --train PATH --train-sha256 HEX)
 //!          [--score SCORE_RANGE] [--out DIR]
-//!          [--steps M | --recipe-steps N] [--score-at S1,S2,...]
+//!          [--steps M | --recipe-steps N] [--score-at S1,S2,...] [--save-start]
 //! ```
 //!
 //! - `--valid PATH`: ORIGIN-1's training text, checked by its digest and length. `--train PATH --train-sha256 HEX`
@@ -18,6 +18,8 @@
 //!   one, on the weights after `S` steps (0 is the start). The run is cut at each `S` and carried on with the same
 //!   Adam state and the same window stream, so every weight bit is the bit of a run without the flag. Needs
 //!   `--score`; a step past the run's end is refused.
+//! - `--save-start` (no value): writes the start weights to `arm_<tag>.s<seed>.0.bin` before step 0. Needs `--out`.
+//!   The run's weights are the bits of a run without it.
 //!
 //! The start is drawn from the stream (`seed`, "init") and the windows from (`seed`, "windows") by `draw_full`, so a
 //! seed's arms see the same windows whatever the arm draws at its start.
@@ -91,9 +93,11 @@ pub struct Plan {
     pub out: Option<PathBuf>,
     /// `--score-at`: the steps after which the run is scored, rising.
     pub score_at: Vec<usize>,
+    /// `--save-start`: the start weights written before step 0.
+    pub save_start: bool,
 }
 
-const FLAGS: [&str; 10] = [
+const FLAGS: [&str; 11] = [
     "--arm",
     "--seed",
     "--valid",
@@ -104,7 +108,11 @@ const FLAGS: [&str; 10] = [
     "--steps",
     "--recipe-steps",
     "--score-at",
+    "--save-start",
 ];
+
+/// The flags that take no value.
+const SWITCHES: [&str; 1] = ["--save-start"];
 
 fn number(name: &str, v: &str) -> Result<usize, String> {
     v.parse().map_err(|_| format!("{name} {v}: not a whole number"))
@@ -120,10 +128,15 @@ impl Plan {
             if !FLAGS.contains(&f) {
                 return Err(format!("unknown flag {f}"));
             }
-            let v = a.get(i + 1).ok_or_else(|| format!("{f} takes a value"))?;
             if got.iter().any(|(g, _)| *g == f) {
                 return Err(format!("{f} given twice"));
             }
+            if SWITCHES.contains(&f) {
+                got.push((f, ""));
+                i += 1;
+                continue;
+            }
+            let v = a.get(i + 1).filter(|v| !FLAGS.contains(&v.as_str())).ok_or_else(|| format!("{f} takes a value"))?;
             got.push((f, v.as_str()));
             i += 2;
         }
@@ -159,7 +172,12 @@ impl Plan {
                 return Err(format!("--score-at {last}: the run makes {} steps", length.steps()));
             }
         }
+        let save_start = get("--save-start").is_some();
+        if save_start && get("--out").is_none() {
+            return Err("--save-start needs --out".into());
+        }
         Ok(Plan {
+            save_start,
             score_at,
             arm,
             seed,
@@ -193,6 +211,13 @@ pub fn run(plan: &Plan, text: &Text, score: Option<&Text>, say: &mut dyn FnMut(S
     let mut m = Net::new(arm, &mut SplitMix64(stream_seed(seed, "init")));
     let mut wr = SplitMix64(stream_seed(seed, "windows"));
     say(format!("F2 arm {tag} s{seed}: {} numbers, {steps} steps of {}", m.count(), r.steps));
+    if plan.save_start {
+        let dir = plan.out.as_ref().expect("--save-start needs --out");
+        std::fs::create_dir_all(dir).unwrap();
+        let f = dir.join(format!("arm_{tag}.s{seed}.0.bin"));
+        train::save(&f, m.params());
+        say(format!("start weights: {}", f.display()));
+    }
     let mut adam = Adam::new(&mut m);
     let t0 = std::time::Instant::now();
     // the run cut at each step to be scored: train carries the step count, Adam's state and the window stream on

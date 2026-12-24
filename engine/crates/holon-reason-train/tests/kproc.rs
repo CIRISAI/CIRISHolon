@@ -328,6 +328,14 @@ fn planted_process_recovered() {
         mean_d - remainder,
         3.0 * se
     );
+    // the standard error of the planted bits a window: a fit near the planted process moves with it window by window,
+    // so its paired differences spread less than the bits themselves; a fit far from it does not, and its standard
+    // error would widen the bound without end
+    let pw: Vec<f64> = wins.iter().map(|w| pl.nats(w) / std::f64::consts::LN_2).collect();
+    let pm = pw.iter().sum::<f64>() / pw.len() as f64;
+    let pse = (pw.iter().map(|x| (x - pm) * (x - pm)).sum::<f64>() / (pw.len() - 1) as f64).sqrt() / (pw.len() as f64).sqrt();
+    println!("the paired standard error {se:.5} against the planted bits' own {pse:.5}");
+    assert!(got.is_finite() && half.is_finite() && se <= pse, "the paired spread {se} is not under the bits' own {pse}");
     assert!((mean_d - remainder).abs() <= bound, "excess {mean_d:+.5} against {remainder:+.5} left to gain: over the bound {bound:.5}");
 }
 

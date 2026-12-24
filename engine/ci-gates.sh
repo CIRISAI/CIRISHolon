@@ -575,6 +575,20 @@ cargo run -q --release -p holon-kernel-ref --example pin5t 2>/dev/null >/dev/nul
   && ok "the kernel, S5t: the committed kernel_s5t.wasm meets the referee's pins (pins5t.sha256; S5t 7 tests, C8 a quiet-machine run)" \
   || no "the kernel, S5t: the committed kernel_s5t.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5t; cd kernel; sha256sum -c pins5t.sha256; node gate5t.mjs --no-cost)"
 
+# S5p (2026-12-24, build mode; kernel/briefs/PHASES.md): the phases, water's state read from a composite's volume and
+# its energy on the sheet kernel/sheet5.bin. A build, with no stake (CLAUDE.md, "How a build runs";
+# kernel/S5P_RESULTS.md; standard/registry/kernel.water_phases.json). The referee's P0 is in the holon-kernel-ref tests
+# above. pin5p writes pins5p.json again; pins5p.sha256 holds it, the sheet and the phases module, kernel_s5p.wasm,
+# which kernel/build_s5p.sh builds from the S5 text, kernel/src_s5w/, kernel/src_s5t/ and kernel/src_s5p/ on a memory
+# of 1,041 pages. gate5p.mjs reads P1 to P7 on the committed modules, the clock's gate on the phases module among
+# them; P8, the cost, is a quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example pin5p 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5p.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate5p.mjs --no-cost 2>/dev/null | grep -q '^S5p kernel tests: 7/7 (P8 not read)$'); } \
+  && ok "the kernel, S5p: the committed kernel_s5p.wasm meets the referee's pins (pins5p.sha256; S5p 7 tests, P8 a quiet-machine run)" \
+  || no "the kernel, S5p: the committed kernel_s5p.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5p; cd kernel; sha256sum -c pins5p.sha256; node gate5p.mjs --no-cost)"
+
 # The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
 # by digest; standard/registry/kernel.stake_s5r.json, kernel.stake_s5m.json and kernel.stake_s5w.json name these). A kernel stake is the
 # last section of SCAFFOLD.md at its freeze commit, and an amendment the last section of kernel/SPEC_S5.md at its

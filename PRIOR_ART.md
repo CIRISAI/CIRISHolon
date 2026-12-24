@@ -377,6 +377,14 @@ its `README.md`.
   London South Bank University water pages, through a web search); its first source was not traced. None
   read: the two packages are third parties' implementations, read as their source text and run. The sheet's
   distance from them is in `PHASES.md` §2, and the build's gate holds IAPWS-95 again in its own text.
+- **The read's arithmetic** (`engine/kernel/briefs/PHASES.md`, B5 and B9; `engine/kernel/S5P_RESULTS.md`). The
+  inverse of a four-corner element's map as the roots of a quadratic, one-to-one where the element is convex, is
+  finite-element practice: Frey, Hall and Porsching, "Some results on the global inversion of bilinear and
+  quadratic isoparametric finite element transformations", Math. Comp. (1978),
+  doi:10.1090/S0025-5718-1978-0474877-4. The roots are formed without cancellation, `q = −(k1 + sgn(k1)·sqrt(w))/2`
+  and then `k0/q` and `q/k2`, as numerical texts give them, and a search looks in a uniform grid of lists. None
+  read, and nothing in the read's arithmetic is claimed as new. Ours: the order of every operation fixed to the
+  bit, and a sheet of one bent element on which both roots pass, so that their order has a test.
 - **The lattice chains and circuits** are tested against the referees named in "The gauge and
   tensor-network lane" and "The exact simulator" below.
 
@@ -641,6 +649,9 @@ record gives them and **not verified**:
   DOI of Wagner, Riethmann, Feistel and Harvey; the point near 5 °C and 2.1 GPa. Written from memory and not
   looked up: that paper's article number 043103; the SESAME library; what Gibbs's paper says of the ruled
   bands and the plane triangle.
+- The read's arithmetic: the title, journal, year and DOI of Frey, Hall and Porsching as a web search returned
+  them on 2026-12-24; the paper was not read, and that it shows the map one-to-one on a convex element is as
+  recalled.
 - Every citation in "The exact simulator", "The gauge and tensor-network lane" and the sweep of
   November 2026 other than those named above: verified by their own sweeps as those sections say,
   not looked up again here.

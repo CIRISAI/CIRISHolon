@@ -284,10 +284,11 @@ node docs/workbench/smoke.mjs
   it, each labelled with what is measured and what is declared.
 - **The water cube** (`docs/water-cube/`): a box of water 1.58 km across and 2.10 km tall, half
   full, cut into 9³, 15³ or 27³ cells and drawn on WebGL2. Its engine is a JavaScript prototype
-  of the next two briefs of the build (`BUILD_MODE.md` §10): each cell reads its phase,
+  of the build's phases and flow (`BUILD_MODE.md` §10): each cell reads its phase,
   temperature and pressure from one table of real water's published values
   (`engine/kernel/sheet5.bin`: steam, water and six ices), and mass, momentum and heat move
-  between cells with the energy's books kept. Heat enters and leaves only through the cube's
+  between cells with the energy's books kept. The kernel's own reader of that table is built
+  (`engine/kernel/S5P_RESULTS.md`) and is not what the page runs. Heat enters and leaves only through the cube's
   six faces, each held at a set temperature or closed. The picture draws what the engine
   holds and adds no effect of its own. The zoom runs from the whole cube to the molecules
   with no cut: the prototype drawn closer down to 58 m; then the kernel's clock module

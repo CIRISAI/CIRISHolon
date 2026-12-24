@@ -31,6 +31,9 @@ use crate::nucleus3::fnv_bytes;
 use holon_chem::scalar::{Dd, Scalar};
 // S5t (kernel/briefs/CLOCK.md): the coarse clock above the window. It reads none of the fields below.
 pub mod clock;
+// S5p (kernel/briefs/PHASES.md): water's state read from a composite's volume and energy on the sheet. It reads
+// none of the fields below.
+pub mod phase;
 // S5w (Amendment 26): the window on the folded cube. A child module, so that it reads and writes the fields
 // below as `$m_walk_*` reads and writes the kernel's memory.
 mod walk;
@@ -1115,6 +1118,9 @@ pub struct Mirror {
     /// The coarse clock above the window (`engine/kernel/briefs/CLOCK.md`). No step of the window reads it and
     /// none of its calls reads the window.
     pub clock: clock::Clock,
+    /// The phases' reader (`engine/kernel/briefs/PHASES.md`). No step of the window and no call of the clock
+    /// reads it, and none of its calls reads them.
+    pub phase: phase::Phases,
 }
 
 /// The referee's readings of Amendment 21 item 8.
@@ -1340,6 +1346,7 @@ impl Mirror {
             mesh: MeshRead::new(),
             walk: Walk::new(),
             clock: clock::Clock::new(),
+            phase: phase::Phases::new(),
             inlist: vec![false; N_CAP * N_CAP],
             listed_at: vec![[0.0; 3]; N_CAP],
             report: Report::default(),

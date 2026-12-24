@@ -12,7 +12,7 @@
   "what": "world",
   "name": "the fluid element, water's carrier"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at 2e330021: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at 9623b3fd: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "strength": "measured",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "2e33002166916d098b1d5794e9488b77c332eda6",
+     "commit": "9623b3fd045862bd82dfb9e32ab224f49e33c1f9",
      "path": "TIERS.md",
      "at": "section 1, the fluid element's row"
     }

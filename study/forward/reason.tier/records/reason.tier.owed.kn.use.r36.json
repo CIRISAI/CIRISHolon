@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.owed.kn.use.r36",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.owed.kn"
+ },
+ "task": "R36",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "KN: the counted tables on ORIGIN-1's windows: what R36 stands on or is asked, by the brief and the plan."
+}

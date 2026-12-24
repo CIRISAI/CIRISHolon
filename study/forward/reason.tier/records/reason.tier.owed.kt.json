@@ -1,0 +1,32 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.owed.kt",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "With its read-out added to the logarithm of a fixed counted table's probability, the table counted on the first 3,072,000 bytes and the process trained on the rest of the file, is the kernel's process at k = 30 under that table alone on the 400 scoring windows by more than three times the standard error of the paired difference a window, at the table of 5 bytes of context or of 3?",
+ "about": {
+  "what": "model",
+  "name": "KT: the kernel's process on a counted table"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at 9623b3fd: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "9623b3fd045862bd82dfb9e32ab224f49e33c1f9",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "part 6.3, KT"
+    }
+   },
+   "how": "the bar, written before the runs"
+  }
+ ],
+ "wrong_if": "level with the table alone: a chart of 30 numbers moved by maps that do not see the byte adds nothing a counted table lacks"
+}

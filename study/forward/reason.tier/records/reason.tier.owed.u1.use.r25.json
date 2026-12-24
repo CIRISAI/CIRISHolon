@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.owed.u1.use.r25",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.owed.u1"
+ },
+ "task": "R25",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "U1: the three-unit code: what R25 stands on or is asked, by the brief and the plan."
+}

@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.issue.owed.use.r29",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.issue.owed"
+ },
+ "task": "R29",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "the runs issue 537 and RATCHET's issue 45 owe: what R29 stands on or is asked, by the brief and the plan."
+}

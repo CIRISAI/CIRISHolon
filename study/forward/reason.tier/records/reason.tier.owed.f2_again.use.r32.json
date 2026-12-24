@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.owed.f2_again.use.r32",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.owed.f2_again"
+ },
+ "task": "R32",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "F2 on a second machine: what R32 stands on or is asked, by the brief and the plan."
+}

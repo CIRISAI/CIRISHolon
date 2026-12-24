@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.choice.sealed_seeds.use.r22",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.choice.sealed_seeds"
+ },
+ "task": "R22",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "seeds 1 to 5 are read for their scores alone until RATCHET's plan is frozen: what R22 stands on or is asked, by the brief and the plan."
+}

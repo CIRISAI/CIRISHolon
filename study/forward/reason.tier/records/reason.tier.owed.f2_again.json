@@ -1,0 +1,32 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.owed.f2_again",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "On this session's machine, on seeds 1 to 5, is arm (a) under arm (b) by more than twice the standard error of the paired differences?",
+ "about": {
+  "what": "model",
+  "name": "F2 on a second machine"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at cacc2980: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "cacc2980d7239cf27a9ac39941fdab6dd9f92894",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "part 6.2, F2 on a second machine"
+    }
+   },
+   "how": "the bar, written before the runs but for seed 1"
+  }
+ ],
+ "wrong_if": "(a) is level with (b) or over it on this machine"
+}

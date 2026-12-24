@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.basis.published_chart.use.r31",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.basis.published_chart"
+ },
+ "task": "R31",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "what the published weights' chart shows: what R31 stands on or is asked, by the brief and the plan."
+}

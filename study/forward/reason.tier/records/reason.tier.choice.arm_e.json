@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.choice.arm_e",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "Arm (e) leaves the groups in place at each frame's close and keeps the sharing, the position clock in the common part and the three scales: (a)'s 1,100,035 numbers, and for one seed (a)'s starting weights and windows. The turn is the one thing removed, so a difference between (a) and (e) is the turn's.",
+ "about": {
+  "what": "instrument",
+  "name": "arm (e) is (a) with the turn alone removed"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at cacc2980: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "cacc2980d7239cf27a9ac39941fdab6dd9f92894",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "part 6.2, the terms"
+    }
+   },
+   "how": "the brief"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "cacc2980d7239cf27a9ac39941fdab6dd9f92894",
+     "path": "conformance/gravity/MISFITS.md",
+     "at": "M-CAUSE-WITHOUT-ITS-CONTROL"
+    }
+   },
+   "how": "a causal sentence needs the run with the tested variable removed"
+  }
+ ]
+}

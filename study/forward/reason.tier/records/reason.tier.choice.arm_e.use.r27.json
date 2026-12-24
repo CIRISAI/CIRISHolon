@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.choice.arm_e.use.r27",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.choice.arm_e"
+ },
+ "task": "R27",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "arm (e) is (a) with the turn alone removed: what R27 stands on or is asked, by the brief and the plan."
+}

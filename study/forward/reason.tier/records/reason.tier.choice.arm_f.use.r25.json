@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.choice.arm_f.use.r25",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.choice.arm_f"
+ },
+ "task": "R25",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "arm (f) takes a read at each frame's close: what R25 stands on or is asked, by the brief and the plan."
+}

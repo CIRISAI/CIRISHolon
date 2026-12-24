@@ -1,0 +1,31 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.basis.u1_source",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "The Bible corpus, github.com/christos-c/bible-corpus at commit 44e5fca1bfb369a5da2ee23ebc6f421c88489c5c (CC0 1.0 for the compilation), holds one XML file a language with verse ids aligned. By sha256: English.xml 1cb70f2b76a003796cc60bbfea31e7adde5970e6f56e0e624bfb667ba95d663b, Greek.xml facf2700ec785ead9f5f4aea9792da0f3b3b9c46e3cba36bdcf9e76813845dd3, Russian.xml 233a57d22a32a344a6a61d0364d9b6621156ef9f42520aebc5325eb66bd5005f, Hebrew.xml 5e05bbf316cf90feed81120afebbe526643bf795156f8bcb961463bc185757a5, Arabic.xml 18a8678bfc9a82b7c50ddd56562bcc0eb5cf7414d9a6e31daf3dbc6bb3810435, Hindi.xml 8a38980a1f5a638e4530c15284ef16e8baebd314ac49fb3d714dcd02570580e1, Chinese.xml e6db6414d58c6a976f413f030c0a138c465a06d6dfded2901a64f15b3bda8ae1. 31,025 verse ids are whole in all seven and 877 of them are John. No file names its translation.",
+ "about": {
+  "what": "record",
+  "name": "U1's source"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at cacc2980: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "cacc2980d7239cf27a9ac39941fdab6dd9f92894",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "part 6.2, U1"
+    }
+   },
+   "how": "the brief names the source; the digests and counts were read from the fetched files on 2026-12-24"
+  }
+ ]
+}

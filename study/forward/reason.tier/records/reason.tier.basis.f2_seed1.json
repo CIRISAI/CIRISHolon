@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.basis.f2_seed1",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "On seed 1, on the first machine, arm (a) reads 1.6291 bits a character and arm (b) 1.6760 on ORIGIN-1's scoring text, and the plain v6 shape by the same script reads 1.6610; the arms hold 1,100,035 and 3,201,024 numbers and take 1.72 and 1.74 seconds a step. One seed, stated as one seed.",
+ "about": {
+  "what": "model",
+  "name": "F2's one seed on the first machine"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at cacc2980: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "cacc2980d7239cf27a9ac39941fdab6dd9f92894",
+     "path": "study/forward/reason.tier/issues/CIRISHolon_537.md",
+     "at": "F2: four arms, same recipe, same windows; the table of checks"
+    }
+   },
+   "how": "the issue's body"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "cacc2980d7239cf27a9ac39941fdab6dd9f92894",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "part 6.2, the head"
+    }
+   },
+   "how": "seed 1 was read before the bars were written"
+  }
+ ]
+}

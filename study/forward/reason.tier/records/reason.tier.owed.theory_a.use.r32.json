@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.owed.theory_a.use.r32",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.owed.theory_a"
+ },
+ "task": "R32",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "Theory A: the lead over steps: what R32 stands on or is asked, by the brief and the plan."
+}

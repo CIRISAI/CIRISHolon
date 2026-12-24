@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.owed.qq.use.r28",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.owed.qq"
+ },
+ "task": "R28",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "quantity against quality: what R28 stands on or is asked, by the brief and the plan."
+}

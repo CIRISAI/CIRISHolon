@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.basis.f2_seed1.use.r21",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.basis.f2_seed1"
+ },
+ "task": "R21",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "F2's one seed on the first machine: what R21 stands on or is asked, by the brief and the plan."
+}

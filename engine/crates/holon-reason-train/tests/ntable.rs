@@ -259,3 +259,44 @@ fn g_cut_keeps_a_probability() {
         assert!((s - 1.0).abs() <= TOL, "{s}");
     }
 }
+
+/// (h) the cut by whole contexts: under its budget, contexts removed smallest `n(s)` first and longest first, every
+/// context kept exactly as it was, length 0 whole, and every distribution sums to 1.
+#[test]
+fn h_cut_by_contexts() {
+    let tab = ntable::count(&[&made_text(15, 60_000)], 0, CMAX);
+    let budget = ntable::packed_size(&tab, CMAX) / 3;
+    let (cut, m) = ntable::cut_contexts(&tab, CMAX, budget);
+    assert!(ntable::packed_size(&cut, CMAX) <= budget);
+    assert!(tab.levels[0] == cut.levels[0], "length 0 is whole");
+    let all: usize = (1..=CMAX).map(|l| tab.levels[l].ctx.len()).sum();
+    let kept: usize = (1..=CMAX).map(|l| cut.levels[l].ctx.len()).sum();
+    assert_eq!(all, kept + m);
+    let mut kept_min = (u64::MAX, 0usize);
+    let mut gone_max = (0u64, 0usize);
+    for l in 1..=CMAX {
+        let (a, b) = (&tab.levels[l], &cut.levels[l]);
+        for i in 0..a.ctx.len() {
+            let key = (a.total[i], CMAX - l);
+            match b.find(a.ctx[i]) {
+                Some(j) => {
+                    kept_min = kept_min.min(key);
+                    let (s, e) = (a.start[i] as usize, a.start[i + 1] as usize);
+                    let (s2, e2) = (b.start[j] as usize, b.start[j + 1] as usize);
+                    assert_eq!(&a.byte[s..e], &b.byte[s2..e2]);
+                    assert_eq!(&a.count[s..e], &b.count[s2..e2]);
+                    assert_eq!(a.total[i], b.total[j], "a kept context keeps n(s)");
+                }
+                None => gone_max = gone_max.max(key),
+            }
+        }
+    }
+    assert!(m > 0 && gone_max <= kept_min, "removed {gone_max:?} after kept {kept_min:?}");
+    let probe = made_text(16, 2_000);
+    for h in (10..probe.len()).step_by(13) {
+        let mut d = [0f64; 256];
+        cut.dist(&probe[h - 10..h], CMAX, &mut d);
+        let s: f64 = d.iter().sum();
+        assert!((s - 1.0).abs() <= TOL, "{s}");
+    }
+}

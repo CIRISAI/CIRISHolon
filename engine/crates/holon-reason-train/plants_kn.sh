@@ -117,6 +117,14 @@ plant g-total src/ntable.rs \
 plant g-order src/ntable.rs \
   'order.push((n, (CMAX - l) as u8, (base[l] + k) as u32));' \
   'order.push((n, l as u8, (base[l] + k) as u32));'
+# (h) the cut by contexts writes n(s) one over
+plant h-total src/ntable.rs \
+  'kept.total.push(lev.total[i]);' \
+  'kept.total.push(lev.total[i] + 1);'
+# (h) the cut by contexts removes the shortest contexts first
+plant h-order src/ntable.rs \
+  'order.push((n, (CMAX - l) as u8, l as u32, i as u32));' \
+  'order.push((n, l as u8, l as u32, i as u32));'
 
 rm -rf "${ROOT:?}/target" "${WORK:?}"
 echo "$CAUGHT of $N caught"

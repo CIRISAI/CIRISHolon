@@ -332,12 +332,16 @@ fn main() {
             let whole = ntable::count_mode(&cx.train, Mode::Whole, CMAX);
             println!("# counted the whole file to {CMAX} bytes in {:.1} s", t0.elapsed().as_secs_f64());
             println!("context\tcounted_on\tcut\tentries\tbytes_held\tbits\tdiff_arm_a_less_table\tse\tratio");
-            for c in [6usize, 7, 8] {
+            for c in [5usize, 6, 7, 8] {
                 let full = whole.upto(c);
                 let mut rows: Vec<(String, NTable, usize)> = vec![("uncut".into(), full.clone(), 0)];
                 for (name, b) in budgets {
                     let (t, m) = ntable::cut(&full, c, b);
-                    rows.push((format!("to {name} ({b} bytes), {m} entries removed"), t, m));
+                    rows.push((format!("by entries to {name} ({b} bytes), {m} entries removed"), t, m));
+                }
+                for (name, b) in budgets {
+                    let (t, m) = ntable::cut_contexts(&full, c, b);
+                    rows.push((format!("by contexts to {name} ({b} bytes), {m} contexts removed"), t, m));
                 }
                 for (name, t, _) in rows {
                     let buf = ntable::pack(&t, c);

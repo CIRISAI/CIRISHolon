@@ -557,3 +557,72 @@ pub fn cut(t: &NTable, c: usize, budget: usize) -> (NTable, usize) {
     }
     (NTable { levels }, m)
 }
+
+/// The cut by whole contexts, beside [`cut`]: every context of length 1 to `c` is ordered by its `n(s)`, smallest
+/// first, then by its length, longest first, then by its place (length, key); the shortest prefix of that order whose
+/// removal brings the packed file to `budget` bytes or under is removed, each context with all its entries. A context
+/// kept keeps every count it had, so its `n(s)` and `u(s)` are those of the uncut table; a context removed passes the
+/// shorter context's `p` on unchanged, as one never counted. Length 0 is never removed. Returns the cut table and the
+/// count of contexts removed.
+pub fn cut_contexts(t: &NTable, c: usize, budget: usize) -> (NTable, usize) {
+    let mut order: Vec<(u64, u8, u32, u32)> = Vec::new();
+    for l in 1..=c {
+        for (i, &n) in t.levels[l].total.iter().enumerate() {
+            order.push((n, (CMAX - l) as u8, l as u32, i as u32));
+        }
+    }
+    order.sort_unstable();
+    // gone_at[l][i]: the rank of context i of length l in the order
+    let mut gone_at: Vec<Vec<u32>> = t.levels[..=c].iter().map(|lev| vec![u32::MAX; lev.ctx.len()]).collect();
+    for (r, &(_, _, l, i)) in order.iter().enumerate() {
+        gone_at[l as usize][i as usize] = r as u32;
+    }
+    let keeps = |l: usize, i: usize, m: usize| gone_at[l][i] == u32::MAX || gone_at[l][i] as usize >= m;
+    let shapes_at = |m: usize| -> Vec<LevelShape> {
+        (0..=c)
+            .map(|l| {
+                let lev = &t.levels[l];
+                let mut s = LevelShape::default();
+                for i in 0..lev.ctx.len() {
+                    if keeps(l, i, m) {
+                        let (a, b) = (lev.start[i] as usize, lev.start[i + 1] as usize);
+                        s.nctx += 1;
+                        s.npairs += b - a;
+                        s.max_total = s.max_total.max(lev.total[i]);
+                        s.max_count = s.max_count.max(lev.count[a..b].iter().copied().max().unwrap_or(0) as u64);
+                    }
+                }
+                s
+            })
+            .collect()
+    };
+    let (mut lo, mut hi) = (0usize, order.len());
+    while lo < hi {
+        let mid = (lo + hi) / 2;
+        if layout(&shapes_at(mid)).1 <= budget {
+            hi = mid;
+        } else {
+            lo = mid + 1;
+        }
+    }
+    let m = lo;
+    let levels = (0..=c)
+        .map(|l| {
+            let lev = &t.levels[l];
+            let mut kept = Level::default();
+            for i in 0..lev.ctx.len() {
+                if keeps(l, i, m) {
+                    let (a, b) = (lev.start[i] as usize, lev.start[i + 1] as usize);
+                    kept.ctx.push(lev.ctx[i]);
+                    kept.start.push(kept.byte.len() as u32);
+                    kept.total.push(lev.total[i]);
+                    kept.byte.extend_from_slice(&lev.byte[a..b]);
+                    kept.count.extend_from_slice(&lev.count[a..b]);
+                }
+            }
+            kept.start.push(kept.byte.len() as u32);
+            kept
+        })
+        .collect();
+    (NTable { levels }, m)
+}

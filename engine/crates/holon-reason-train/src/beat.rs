@@ -69,10 +69,31 @@
 use crate::rng::SplitMix64;
 use crate::train::{Model, T};
 
-pub const D: usize = 192;
+#[cfg(any(
+    all(feature = "d24", any(feature = "d36", feature = "d48", feature = "d96")),
+    all(feature = "d36", any(feature = "d48", feature = "d96")),
+    all(feature = "d48", feature = "d96")
+))]
+compile_error!("one width feature at a time: d24, d36, d48 or d96");
+
+/// The stream's width: 192 in the default build; KA's width switch (REASON.md part 6.3, row KA) cuts it to 24, 36,
+/// 48 or 96 by the cargo feature `d24`, `d36`, `d48` or `d96`, each of which turns on `narrow`. The default build
+/// has none of them and is the build every pin was made on.
+pub const D: usize = if cfg!(feature = "d24") {
+    24
+} else if cfg!(feature = "d36") {
+    36
+} else if cfg!(feature = "d48") {
+    48
+} else if cfg!(feature = "d96") {
+    96
+} else {
+    192
+};
 pub const NH: usize = 4;
 pub const HD: usize = D / NH;
-pub const FF: usize = 768;
+/// The feed-forward's width, `4 D`: 768 in the default build.
+pub const FF: usize = 4 * D;
 pub const V: usize = 256;
 pub const CTX: usize = 256;
 /// A group's width.
@@ -298,7 +319,15 @@ fn acc16(acc: &mut [f32; 16], d: f32, b: &[f32]) {
 /// through the sum over `b` in order; `na % 4 = 0`, `w % 16 = 0`.
 #[allow(clippy::too_many_arguments)]
 fn gemm(c: &mut [f32], am: &[f32], sa: usize, sb: usize, bm: &[f32], na: usize, nb: usize, w: usize) {
+    #[cfg(not(feature = "narrow"))]
     assert!(na % 4 == 0 && w % 16 == 0 && nb > 0);
+    // a narrow width (KA) has tables whose rows are not a multiple of 16: the columns past the last whole 16 are
+    // summed one by one, over `b` in order, as the tiles sum each of theirs
+    #[cfg(feature = "narrow")]
+    assert!(na % 4 == 0 && nb > 0);
+    #[cfg(feature = "narrow")]
+    MADDS.with(|m| m.set(m.get() + (na * nb * w) as u64));
+    let wt = w - w % 16;
     assert!(am.len() > (na - 1) * sa + (nb - 1) * sb && bm.len() >= nb * w && c.len() >= na * w);
     // SAFETY (both `get_unchecked`): the largest index read is (na - 1) sa + (nb - 1) sb, asserted inside `am`
     let a4 = |a0: usize, o: usize| unsafe {
@@ -311,7 +340,7 @@ fn gemm(c: &mut [f32], am: &[f32], sa: usize, sb: usize, bm: &[f32], na: usize, 
     };
     for a0 in (0..na).step_by(4) {
         let mut c0 = 0;
-        while c0 + 32 <= w {
+        while c0 + 32 <= wt {
             let mut acc = [[0f32; 16]; 8];
             for b in 0..nb {
                 let (b0, b1) = bm[b * w + c0..b * w + c0 + 32].split_at(16);
@@ -335,7 +364,7 @@ fn gemm(c: &mut [f32], am: &[f32], sa: usize, sb: usize, bm: &[f32], na: usize, 
             }
             c0 += 32;
         }
-        if c0 < w {
+        if c0 < wt {
             let mut acc = [[0f32; 16]; 4];
             for b in 0..nb {
                 let b0 = &bm[b * w + c0..b * w + c0 + 16];
@@ -353,7 +382,29 @@ fn gemm(c: &mut [f32], am: &[f32], sa: usize, sb: usize, bm: &[f32], na: usize, 
                 }
             }
         }
+        #[cfg(feature = "narrow")]
+        for q in 0..4 {
+            for col in wt..w {
+                let mut acc = 0f32;
+                for b in 0..nb {
+                    acc += am[(a0 + q) * sa + b * sb] * bm[b * w + col];
+                }
+                c[(a0 + q) * w + col] += acc;
+            }
+        }
     }
+}
+
+#[cfg(feature = "narrow")]
+thread_local! {
+    /// KA: the multiply-adds the matrix products of this thread have made (`gemm`'s `na nb w`).
+    static MADDS: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+}
+
+/// KA: the multiply-adds the matrix products of this thread have made since the last call, and the count set to 0.
+#[cfg(feature = "narrow")]
+pub fn madds_take() -> u64 {
+    MADDS.with(|m| m.replace(0))
 }
 
 /// `y[r][j] = x[r] · w[j]` (`x` of `t × k`, `w` of `n × k`), through `wt`, `w` transposed (`k × n`).
@@ -494,6 +545,14 @@ pub struct Net {
     rrf: Vec<Vec<f32>>,
     rhf: Vec<Vec<f32>>,
     rprob: Vec<Vec<f32>>,
+    /// KA (REASON.md part 6.3, row KA): a table's natural-log probabilities added to the read path's logits before
+    /// the soft-max, `(n - 1) x V` for a window of `n` symbols, row `j - 1` for the prediction of symbol `j`; empty
+    /// (the default) adds nothing and leaves every operation of the read path as it was. With it set, each
+    /// prediction's soft-max is formed in f64 on `z + b`, its probabilities kept in f32 for the reverse pass (the
+    /// soft-max of the sum less the one-hot), and its nats in [`Net::pred_nats`].
+    pub bias: Vec<f64>,
+    /// With [`Net::bias`] set: the nats of each prediction of the last forward pass, index `j - 1`.
+    pub pred_nats: Vec<f64>,
 }
 
 /// Head `hh`'s query (`t × HD`), key transposed (`HD × t`) and value (`t × HD`) from the `t × 3D` table.
@@ -572,6 +631,8 @@ impl Net {
             rrf: Vec::new(),
             rhf: Vec::new(),
             rprob: Vec::new(),
+            bias: Vec::new(),
+            pred_nats: Vec::new(),
         };
         net.sync();
         if arm == Arm::Frame {
@@ -921,6 +982,7 @@ impl Net {
         if self.read_path {
             return self.forward_reads(win);
         }
+        assert!(self.bias.is_empty(), "a table under the logits is on the read path alone");
         let t = T;
         self.t = t;
         self.tokens.copy_from_slice(&win[..t]);
@@ -1057,6 +1119,12 @@ impl Net {
         self.syms.clear();
         self.syms.extend_from_slice(win);
         let turns = self.start_turns();
+        let biased = !self.bias.is_empty();
+        if biased {
+            assert_eq!(self.bias.len(), kept * V, "the table's rows: one a prediction");
+            self.pred_nats.clear();
+            self.pred_nats.resize(kept, 0.0);
+        }
         {
             let common = self.shape.common_pos;
             let (wte, wpe) = (&self.w[0], &self.w[1]);
@@ -1104,9 +1172,25 @@ impl Net {
                     continue;
                 }
                 let l = &mut self.rprob[r][p * V..(p + 1) * V];
+                let y = win[j] as usize;
+                if biased {
+                    let b = &self.bias[(j - 1) * V..j * V];
+                    let mut z = [0f64; V];
+                    for v in 0..V {
+                        z[v] = l[v] as f64 + b[v];
+                    }
+                    let mx = z.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
+                    let s: f64 = z.iter().map(|v| (*v - mx).exp()).sum();
+                    let e = -(z[y] - mx - s.ln());
+                    self.pred_nats[j - 1] = e;
+                    nats += e;
+                    for v in 0..V {
+                        l[v] = ((z[v] - mx).exp() / s) as f32;
+                    }
+                    continue;
+                }
                 let mx = l.iter().cloned().fold(f32::NEG_INFINITY, f32::max);
                 let s: f32 = l.iter().map(|v| (*v - mx).exp()).sum();
-                let y = win[j] as usize;
                 nats -= (l[y] - mx - s.ln()) as f64;
                 for v in l.iter_mut() {
                     *v = (*v - mx).exp() / s;

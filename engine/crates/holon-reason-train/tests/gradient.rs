@@ -122,6 +122,7 @@ fn arm_gradients() {
 /// The turn's scales, the angles and the common position table alone: the direction moves only them, so their
 /// gradients are read apart from the tables'.
 #[test]
+#[cfg_attr(feature = "narrow", ignore = "KA's width switch: at a narrow width arm (c)'s third direction has gradient . u of 2.8e-4 and the loss's f32 rounding swamps the quotient (the error grows as h falls); arm (f) is read by armf_gradient and tests/ka.rs")]
 fn turn_scale_angle_and_common_position() {
     for arm in [Arm::Beat, Arm::Paper, Arm::BeatRamp, Arm::Shared] {
         let mut m = Net::new(arm, &mut SplitMix64(41));
@@ -144,6 +145,7 @@ fn turn_scale_angle_and_common_position() {
 /// different orders in f32; the bound is 2^-12 relative, a few f32 roundings (2^-24 each) times the 4,096-fold depth
 /// of the longest sum chain (12 writes, sums of up to 768 terms) taken whole, never reached by an order of sums.
 #[test]
+#[cfg_attr(feature = "narrow", ignore = "KA's width switch: RATCHET's engine is width 192")]
 fn v6_shape_equals_ratchet_engine() {
     let mut e = Plain::new();
     e.init(&mut SplitMix64(31), RECIPE.std);

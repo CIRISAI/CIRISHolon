@@ -84,6 +84,7 @@ fn red_lines(got: &[(String, String)], pins: &[(&str, &str)]) -> Vec<String> {
 }
 
 #[test]
+#[cfg_attr(feature = "narrow", ignore = "KA's width switch: the pins are the default width's")]
 fn two_steps_of_every_arm() {
     let fp = fingerprint();
     let text = Text { bytes: made_text(), source: Source::Valid, offset: 0 };

@@ -121,6 +121,7 @@ fn armf_no_prediction_reads_its_own_or_a_later_symbol() {
 
 /// The count, the start, the scoring window's targets, the training window's start and `--align`.
 #[test]
+#[cfg_attr(feature = "narrow", ignore = "KA's width switch: the count 1,100,035 is the default width's")]
 fn armf_count_targets_windows_align() {
     // (a)'s count and tensors, and for one seed (a)'s start, tensor for tensor
     assert_eq!(tensors(Arm::Frame), tensors(Arm::Beat));

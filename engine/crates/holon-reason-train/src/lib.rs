@@ -15,6 +15,7 @@ pub mod origin_engine;
 pub mod armio;
 pub mod beat;
 pub mod data;
+pub mod ka;
 pub mod kproc;
 pub mod logp;
 pub mod ntable;

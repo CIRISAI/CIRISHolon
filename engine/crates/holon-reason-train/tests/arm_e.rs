@@ -6,6 +6,7 @@ use holon_reason_train::rng::{stream_seed, SplitMix64};
 use holon_reason_train::train::{Model, T};
 
 #[test]
+#[cfg_attr(feature = "narrow", ignore = "KA's width switch: the count 1,100,035 is the default width's")]
 fn same_start_as_a() {
     let ta = tensors(Arm::Beat);
     let te = tensors(Arm::Shared);

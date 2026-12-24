@@ -90,6 +90,7 @@ fn a_text_is_read_by_its_digest() {
 }
 
 #[test]
+#[cfg_attr(feature = "narrow", ignore = "KA's width switch: it loads weights of width 192")]
 fn weights_of_another_arm_are_refused() {
     let d = scratch("weights");
     let mut b = Net::new(Arm::Plain, &mut SplitMix64(3));

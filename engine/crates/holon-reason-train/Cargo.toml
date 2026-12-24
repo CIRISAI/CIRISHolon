@@ -9,3 +9,12 @@ description = "Fresh weights for the reasoning tier (engine/kernel/briefs/REASON
 
 # No dependency: std only, as RATCHET's engine itself.
 [dependencies]
+
+# KA's width switch (REASON.md part 6.3, row KA): the stream's width cut from 192 to 24, 36, 48 or 96, `FF = 4 D`,
+# four heads, three groups. With no feature the build is the one every pin was made on.
+[features]
+narrow = []
+d24 = ["narrow"]
+d36 = ["narrow"]
+d48 = ["narrow"]
+d96 = ["narrow"]

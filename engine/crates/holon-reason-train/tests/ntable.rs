@@ -140,6 +140,7 @@ fn c_nothing_counted_on_the_scoring_text() {
 
 /// (d) arm (a) at seed 9 recomputed on ORIGIN-1's 400 windows prints the trainer's 1.6379.
 #[test]
+#[cfg_attr(feature = "narrow", ignore = "KA's width switch: it loads arm (a)'s weights of width 192")]
 fn d_arm_a_prints_the_trainers_mean() {
     let w = Path::new("/home/user/runs/explore/arm_a.s9.1500.bin");
     let sp = Path::new("/home/user/data/tinystories-score/TinyStories-train.80000000-82000000.bin");

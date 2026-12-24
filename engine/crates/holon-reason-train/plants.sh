@@ -109,6 +109,21 @@ plant forward-madd-in-gelu src/beat.rs \
 plant pins-against-themselves tests/pins.rs \
   'Some(p) if p != d.as_str() =>' \
   'Some(p) if p != p =>'
+plant run-ignores-recipe-length src/run.rs \
+  'let r = plan.length.recipe();' \
+  'let r = RECIPE;'
+plant run-writes-cut-name src/run.rs \
+  'let f = dir.join(plan.length.file_name(tag, seed));' \
+  'let f = dir.join(Length::Cut(steps).file_name(tag, seed));'
+plant score-at-on-training-text src/run.rs \
+  'let text = score.expect("--score-at needs a scoring text");' \
+  'let _sc = score.expect("--score-at needs a scoring text");'
+plant named-takes-scoring-text src/data.rs \
+  'if got == SCORE_SHA256 {' \
+  'if false && got == SCORE_SHA256 {'
+plant pins-against-own tests/pins.rs \
+  'Some(red_lines(got, pins))' \
+  'Some(red_lines(got, &got.iter().map(|(t, d)| (t.as_str(), d.as_str())).collect::<Vec<_>>()))'
 
 echo "$CAUGHT of $N caught"
 [ "$CAUGHT" = "$N" ]

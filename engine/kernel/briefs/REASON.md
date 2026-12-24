@@ -374,33 +374,64 @@ to intelligence": the reasoning runs on the phone a person already holds.
 a byte, numbers held (the download and the memory) and bytes a second in WebAssembly on one core. The bits are
 never reported alone. The counts, from the shapes:
 
-- An attention write at a position with `T` positions behind it is `4 D² + 2 T D` multiply-adds: 196,608 at
-  `D` = 192 and `T` = 128. A feed-forward write is `2 D · 768` = 294,912. A beat of nine attention writes and six
-  feed-forward writes is 3,538,944, and a read-out is `256 D` = 49,152.
-- One sub-step of the kernel's process is `k²` and its read-out is `256 k`: at `k` = 30, 900 and 7,680.
+- An attention write at the `T`-th position of a window, itself counted, is `4 D² + 2 T D` multiply-adds with the
+  keys and values of the earlier positions kept: 196,608 at `D` = 192 and `T` = 128. A feed-forward write is
+  `2 D · 768` = 294,912. A beat of nine attention writes and six feed-forward writes is 3,538,944, and a read-out
+  is `256 D` = 49,152. Averaged over the 128 positions of a window the beat and its read-out are 3,368,640.
+- One sub-step of the kernel's process is `k²` and its read-out is `256 k`: at `k` = 30, 900 and 7,680, the same
+  at every byte of a stream of any length.
 
-| what predicts the next byte | multiply-adds a byte | numbers held | bytes a second, WebAssembly, one core |
-|---|---:|---:|---|
-| arm (b), fifteen writes of their own | 3,588,096 | 3,201,024 | unread: R33 |
-| arms (a) and (e), fifteen writes, five shared | 3,588,096 | 1,100,035 | unread: R33 |
-| arm (f), a byte a frame | 1,228,800 | 1,100,035 | unread: R33 |
-| the kernel's process, `k` = 30, a byte a beat (`n` = 15) | 21,180 | 20,296 | 63,556 |
-| the kernel's process, `k` = 30, a byte a frame (`n` = 5) | 12,180 | 20,296 | 131,905 |
-| the kernel's process, `k` = 30, a byte a sub-step (`n` = 1) | 8,580 | 20,296 | 156,722 |
+| what predicts the next byte | multiply-adds a byte, at the window's 128th place | numbers held | the download | bytes a second, WebAssembly, one core |
+|---|---:|---:|---:|---|
+| arm (b), fifteen writes of their own | 3,588,096 | 3,201,024 | 12.8 MB | unread: R33 |
+| arms (a) and (e), fifteen writes, five shared | 3,588,096 | 1,100,035 | 4.4 MB | unread: R33 |
+| arm (f), a byte a frame | 1,228,800 at 128 positions; 1,130,880 at 128 bytes | 1,100,035 | 4.4 MB | unread: R33 |
+| the kernel's process, `k` = 30, a byte a beat (`n` = 15) | 21,180 | 20,296 | 162 KB | 63,556 |
+| the kernel's process, `k` = 30, a byte a frame (`n` = 5) | 12,180 | 20,296 | 162 KB | 131,905 |
+| the kernel's process, `k` = 30, a byte a sub-step (`n` = 1) | 8,580 | 20,296 | 162 KB | 156,722 |
+
+The download is the numbers at the width they ship in: four bytes a number for an arm, eight for the process.
+Beside its weights an arm holds the keys and values of its nine attention writes for every place of the window,
+442,368 numbers at 128 places; the process holds its chart, `k` numbers. An arm reads every one of its weights once
+a byte, 4.4 MB for (a) and 12.8 MB for (b); the process's whole tables are 162 KB, inside a phone core's own cache.
+
+**On a stream longer than the window** the arms pay more than the table's first rows say, and the process does
+not. An arm adds a learned row for each of its 128 places (`wpe[p]`), so when the window slides every place's stream
+changes and no key or value is kept.
+
+| a stream longer than 128 bytes | multiply-adds a byte | against the process |
+|---|---:|---|
+| arms (a), (b), (e): the window formed again at every byte | 424,943,616 | 20,063 to 49,527 times |
+| arms (a), (b), (e): a fresh window every 128 bytes, the context from 1 to 128 (the scoring windows' own protocol) | 3,368,640 on average | 159 to 393 times |
+| the kernel's process | 8,580 to 21,180 | the same at every byte |
+
+Every arm and the process are scored under the second row's protocol, the arms' own.
 
 The kernel's column is measured: `kernel_rsn.wasm` (sha256 `e791058e986a1e0c1572e1c62f56e01abccba113240c402b84f004d1780317ec`)
 under Node v22.24.0 on one core of this session's machine (a Xeon at 2.10 GHz, three training runs beside it),
 `r_logits` and `r_step` a byte over 300,000 bytes of the scoring text, tables drawn and not trained, so no bits are
 read from it. With the host's softmax and the bits of each byte it reads 47,892, 108,911 and 112,486. The kernel does
-1.3 × 10⁹ multiply-adds a second there. The process pays 169 to 418 times fewer multiply-adds a byte than arm (a).
-What it keeps of arm (a)'s bits is the number this part is ordered to read first.
+1.3 × 10⁹ multiply-adds a second there. That look was one pass with no warm-up; KS's procedure below replaces it.
+At `n` = 1 the read-out is 7,680 of the 8,580 multiply-adds and the host's soft-max adds about a third to a byte's
+time, so the kernel's share and the host's share of a byte's time are reported apart, and a kernel tier with the
+soft-max inside it and two numbers a lane, bit for bit with the referee, is owed as a tier of its own.
+The process pays 169 to 418 times fewer multiply-adds a byte than arm (a) at the window's last place, and 20,063
+to 49,527 times fewer on a stream. What bits it reaches is the number this part is ordered to read first.
+
+**What high speed means here.** A person reads about 25 characters a second, and an arm of this size in
+WebAssembly keeps ahead of that. A thought is not read by a person as it forms: an agent's step is a page or more
+of text that nobody waits on gladly. High speed is a page of 2,000 characters in a tenth of a second, the time
+under which an answer feels instant: 20,000 bytes a second, steady, and the first page inside that tenth from a
+cold start.
 
 **The order.** A line stands above another when its result moves more on the scale.
 
-1. M6 on fresh weights: the kernel's process on a trained arm's chart, alone and framed, run by the kernel
+1. KD, the kernel's tables by descent, and KS, the kernel's speed, on this machine and on a phone. KD needs no
+   trained arm and no hand-over, and it reads what a process of 20,296 numbers reaches at one cost on a stream of
+   any length.
+2. M6 on fresh weights: the kernel's process on a trained arm's chart, alone and framed, run by the kernel
    itself. It is read on the exploring pair as soon as the writer of a set, the reader at sixteen stages and the
    kernel's host stand.
-2. KD, the kernel's tables by descent, and KS, the kernel's speed, on this machine and on a phone.
 3. RF, arm (f): a third of arm (a)'s multiply-adds a byte.
 4. F2 on five seeds: arm (a)'s bits at 0.344 of arm (b)'s numbers.
 5. TB and TA: which part of arm (a) is kept when the model is cut down.
@@ -411,9 +442,9 @@ What it keeps of arm (a)'s bits is the number this part is ordered to read first
 
 | line | what is read | the bar, written now | if the bar is missed |
 |---|---|---|---|
-| KD the kernel's tables by descent | the process's own tables (`c0`, `b`, `E`, `A`, `W`, `w0`) at `k` = 30 in mode 0 at `n` = 1, 5 and 15, and at `k` = 32 in mode 1 with one map, trained by descent on stories with an exact reverse pass, under ORIGIN-1's recipe at 1,500 and at 6,000 steps on seed 9 with the rate chosen on the training text alone, loaded into `kernel_rsn.wasm` by a host and scored by the kernel's own calls on the scoring windows | at one `n` at least the process alone is under K0's byte-pair table on the same windows: issue 537's check "the kernel process alone" | the process alone at `k` ≤ 32 does not carry the text over a pair table by descent: the framed reads of M6 say how often a model is needed, and a wider chart is a kernel tier of its own |
-| KS the kernel's speed | bytes a second of `kernel_rsn.wasm` on KD's tables, read-out, softmax and step, in Node on this machine and in a phone's browser by a page that runs the same module and the same bytes and prints the count and the seconds; beside it an arm's forward compiled to WebAssembly from the trainer's Rust, for the table's first three rows | on this machine within a factor of two of 112,486 at `n` = 1. On the research lead's phone over 20,000 bytes a second at `n` = 1: a page of 2,000 characters read in a tenth of a second | under 20,000 on the phone: the kernel's process is slower there than this part counts on, and the page's own numbers say by how much |
-| M6 on the exploring pair | part 6's M6 on arm (a) at seed 9, with arm (b) at seed 9 as the control: the process fitted on the arm's chart by the reader, run by the kernel through the host, alone and framed every 255, 15, 5 and 1 bytes. For a hand-over every `H` bytes the share kept is `S(H) = (P − B(H)) / (P − M)`: `P` the pair table's bits, `B(H)` the process's, `M` the arm's own | part 6's bar: alone, the process is under the pair table. No bar is set on `S`: it is the number the goal asks for, and its line of pursuit is below | over the pair table alone: the chart does not carry the text by itself, and `S(H)` says how often the arm is needed |
+| KD the kernel's tables by descent | the process's own tables (`c0`, `b`, `E`, `A`, `W`, `w0`) at `k` = 30 in mode 0 at `n` = 1, 5 and 15, and at `k` = 32 in mode 1 with one map, trained by descent on stories with an exact reverse pass, under ORIGIN-1's recipe at 1,500 and at 6,000 steps on seed 9, the rate chosen among four rates the lane names before its sweep, by the bits on windows of the training text that training does not draw; loaded into `kernel_rsn.wasm` by a host and scored by the kernel's own calls on the 400 scoring windows. Eight cells: four shapes at two lengths | at one cell at least the process alone is under K0's byte-pair table on the same 400 windows by more than three times the standard error of the paired difference a window (the pair table's bits less the process's, window by window): issue 537's check "the kernel process alone", with eight cells allowed for | the process alone at `k` ≤ 32 does not carry the text over a pair table by descent: the framed reads of M6 say how often a model is needed, and a wider chart is a kernel tier of its own |
+| KS the kernel's speed | bytes a second of `kernel_rsn.wasm` on KD's tables, read-out, softmax and step, in Node on this machine and in a phone's browser by a page that runs the same module and the same bytes and prints the count and the seconds; beside it an arm's forward compiled to WebAssembly from the trainer's Rust, for the table's first three rows. The procedure, here: 100,000 bytes run and thrown away, then seven readings of 300,000 bytes each on one core, the median and the range printed with the machine's load, the kernel's share and the host's share apart; the same seven on drawn tables of the same shape. On the phone: the steady rate over two seconds a shape, and the cold time from the module's bytes to the first 2,000 bytes scored | on this machine trained tables cost no speed: the median on KD's tables at `n` = 1 is at or over the lowest of the seven readings on drawn tables. On the research lead's phone, at `n` = 1: over 20,000 bytes a second steady, and the first 2,000 bytes inside 100 ms from cold | under the drawn tables' range here: trained tables slow the kernel (numbers near zero that the processor handles slowly are the first suspect), and the cause is found before any speed is claimed. Under 20,000 on the phone, or a cold page over 100 ms: the kernel's process is slower there than this part counts on, and the page's own numbers say by how much |
+| M6 on the exploring pair | part 6's M6 on arm (a) at seed 9, with arm (b) at seed 9 as the control: the process fitted on the arm's chart by the reader, run by the kernel through the host, alone and framed every 255, 15, 5 and 1 bytes. For a hand-over every `H` bytes the share kept is `S(H) = (P − B(H)) / (P − M)`: `P` the pair table's bits, `B(H)` the process's, `M` the arm's own | part 6's bar: alone, the process is under the pair table. No bar is set on `S`: it is the number the goal asks for, and its line of pursuit is below. A hand-over costs what its source costs: an attention arm run to the chart's stage at every byte pays the arm's own multiply-adds, and one formed again at each hand-over pays its window over `H`. So `S(H)` reads what the chart carries and how fast the process loses it, and it is a speed only with a source whose cost falls with `H` | over the pair table alone: the chart does not carry the text by itself, and `S(H)` says how often the arm is needed |
 
 **The pursuit.** A value at or over its line below is pursued at once. Its next run goes to the front of the
 queue, on the exploring seeds (9, then 10, 11 and 12 as needed), ahead of every line under it in the order, with no
@@ -423,10 +454,10 @@ seen and before that read is made.
 | value | its line | the pursuit |
 |---|---|---|
 | the process alone, by M6 or by KD | under the pair table by 0.3 bits or more | `k` at 9, 15 and 30 and `n` at 1, 5 and 15: bits against multiply-adds a byte, each point scored by the kernel |
-| the share kept, `S(15)` or `S(5)` | one half or more | the arm that hands over by its own shape: the model called at the hand-over alone and the kernel's process between; its definition and its bar written then |
+| the share kept, `S(15)` or `S(5)` | one half or more | a source that hands over at a cost a byte that falls with `H` (an arm with no place table and a window that slides by `H`, or a second process of a wider chart), the kernel's process between hand-overs; its definition, its count and its bar written then |
 | RF | (f) level with (a) or under it at equal bytes | five reads a frame, a byte a write: its definition and its bar written then |
 | F2 on five seeds | (a) under (b) | (a) at a smaller width, down to the width at which it is level with (b): the lead turned into multiply-adds |
-| KS on the phone | over 20,000 bytes a second | part 1's page on KD's tables: typed text, the kernel's next byte, the bits |
+| KS on the phone | over 20,000 bytes a second steady and the first page inside 100 ms | part 1's page on KD's tables: typed text, the kernel's next byte, the bits |
 
 Three things stand under every pursuit, because they are what makes its value a result: its bar is written before
 its confirming read; the sealed bytes, and the states of seeds 1 to 5 before RATCHET's plan is frozen, stay unread,

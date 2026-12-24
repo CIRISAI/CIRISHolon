@@ -12,7 +12,7 @@ numbers. Arrays keep the order given. `pin5p` runs under `--release` only and ev
   "tier": "S5p", "brief": "engine/kernel/briefs/PHASES.md",
   "sheet": { "file": "sheet5.bin", "bytes": int, "sha256": str, "nn": int, "ne": int, "digest": H },
   "full_fields": [ "ret", "last", "refusals", "why", "tph", "out x 14", "counts x 5", "kind", "phase x 3" ],
-  "scripts": [ S x 11 ]
+  "scripts": [ S x 12 ]
 }
 ```
 
@@ -23,17 +23,18 @@ numbers. Arrays keep the order given. `pin5p` runs under `--release` only and ev
 
 ```
 S = { "name": str, "calls": int, "ops_fnv": H, "counts": [ D x 5 ], "refusals": int,
-      "full": [ F x calls ] }                            // heat, press, scenes, lines, edge, triple, refuse
+      "full": [ F x calls ] }                            // heat, press, scenes, lines, edge, triple, refuse, bent
   | { "name": str, "calls": int, "ops_fnv": H, "counts": [ D x 5 ], "refusals": int,
       "marks": [ H x (floor(calls / 4096) + 1) ] }       // each, search, corners, chain
 F = [ ret, int, int, int, H, H x 14, D x 5, int, int x 3 ]
 ```
 
-- The 11 scripts are B12's, in this order: `heat`, `press`, `scenes`, `lines`, `each`, `search`, `corners`,
-  `edge`, `chain`, `triple`, `refuse`.
-- Every script but `refuse` runs on a reader that has taken the sheet: the host writes `sheet5.bin` at `p_base()`
-  and `p_boot(2,118,808)` returns 31,098. That boot is no call of the script. `refuse` begins on a reader with no
-  sheet, and its boots are calls.
+- The 12 scripts are B12's, in this order: `heat`, `press`, `scenes`, `lines`, `each`, `search`, `corners`,
+  `edge`, `chain`, `triple`, `refuse`, `bent`.
+- Every script but `refuse` and `bent` runs on a reader that has taken the sheet: the host writes `sheet5.bin` at
+  `p_base()` and `p_boot(2,118,808)` returns 31,098. That boot is no call of the script. `refuse` and `bent` begin
+  on a reader with no sheet, and their boots are calls. `bent` boots a sheet of its own, so the digest in its last
+  record is that sheet's and not `sheet`'s.
 - A script is a program: a later call takes numbers an earlier call gave. As text a call is its name and its
   arguments, an integer in decimal and a double as `H`'s digits without the quotes: `vu V U hint`; `ph P H hint`;
   `c2`; `tp T P`; `lens P mode`; `digest`; `boot len fnv`, where `fnv` is the FNV-1a 64 of the `len` bytes the

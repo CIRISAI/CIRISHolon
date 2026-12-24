@@ -286,15 +286,15 @@ const four = (e) => EN[(4 * e) + 3] >= 0;
 const cornersOf = (e) => (four(e) ? 4 : 3);
 const rangeOf = (e, A) => { let lo = A[EN[4 * e]], hi = lo; for (let j = 1; j < cornersOf(e); j++) { const x = A[EN[(4 * e) + j]]; if (x < lo) lo = x; if (x > hi) hi = x; } return [lo, hi]; };
 // B11's digest, from this file's own products
-function ownDigest() {
+function ownDigest(O = OWN, bytes = SHEET) {
   const h = fnvNew();
-  fnvFeed(h, SHEET);
-  fnvFeed(h, SH);
+  fnvFeed(h, bytes);
+  fnvFeed(h, O.SH);
   const b = new Uint8Array(8), dv = new DataView(b.buffer);
-  for (const A of [HLO, HHI]) for (let e = 0; e < ne; e++) { dv.setFloat64(0, A[e], true); fnvFeed(h, b); }
-  dv.setInt32(0, nn, true); fnvFeed(h, b, 4);
-  dv.setInt32(0, ne, true); fnvFeed(h, b, 4);
-  for (const x of [...OWN.bounds, ...OWN.words]) { dv.setFloat64(0, x, true); fnvFeed(h, b); }
+  for (const A of [O.HLO, O.HHI]) for (let e = 0; e < O.ne; e++) { dv.setFloat64(0, A[e], true); fnvFeed(h, b); }
+  dv.setInt32(0, O.nn, true); fnvFeed(h, b, 4);
+  dv.setInt32(0, O.ne, true); fnvFeed(h, b, 4);
+  for (const x of [...O.bounds, ...O.words]) { dv.setFloat64(0, x, true); fnvFeed(h, b); }
   return fnvHexOf(h);
 }
 const OWN_DIGEST = ownDigest();
@@ -316,8 +316,8 @@ function gen(seed) {
 }
 
 // ---- the scripts (B12), written here, and their records (B13) --------------------------------------
-const SCRIPTS = ['heat', 'press', 'scenes', 'lines', 'each', 'search', 'corners', 'edge', 'chain', 'triple', 'refuse'];
-const FULL = new Set(['heat', 'press', 'scenes', 'lines', 'edge', 'triple', 'refuse']);
+const SCRIPTS = ['heat', 'press', 'scenes', 'lines', 'each', 'search', 'corners', 'edge', 'chain', 'triple', 'refuse', 'bent'];
+const FULL = new Set(['heat', 'press', 'scenes', 'lines', 'edge', 'triple', 'refuse', 'bent']);
 const AUDITED = new Set(['each', 'search', 'corners', 'chain', 'edge']);
 const FIELDS = ['return', 'p_last', 'p_refusals', 'p_why', 'p_tph', ...Array.from({ length: 14 }, (_, i) => `p_out(${i})`), ...Array.from({ length: 5 }, (_, i) => `p_count(${i})`), 'p_kind', 'p_phase(0)', 'p_phase(1)', 'p_phase(2)'];
 const pinOf = Object.fromEntries((pins.scripts ?? []).map((s) => [s.name, s]));
@@ -344,17 +344,27 @@ function smallSheet(nodes, els) {
 }
 const FLAT = smallSheet([[1.0e-3, 0.0, 300.0, 1.0e5], [1.5e-3, 0.0, 300.0, 1.0e5], [1.0e-3, 1.0e3, 300.0, 1.0e5]], [{ n: [0, 1, 2, -1], kind: 2, ph: [0, 1, 2] }]);
 const WIDE = smallSheet([[1.0e-3, 0.0, 300.0, 1.0e5], [1.0e-3, 1.0e6, 310.0, 2.0e5], [1.0, 1.0e6, 310.0, 2.0e5], [1.0, 0.0, 300.0, 1.0e5]], Array.from({ length: 300 }, () => ({ n: [0, 1, 2, 3], kind: 0, ph: [1, -1, -1] })));
+// bent's sheet (B12): one element of the liquid whose corner c lies inside the triangle of the other three, so
+// the places near c are covered twice and B5's inverse has two roots that pass. The place read is 0.33 of the
+// box along each axis: hx = hy = 0.33, k2 = -0.7, k1 = 1, k0 = -0.33, and B5's first root is t = k0 / q.
+const BENT = smallSheet([[1.0e-3, 0.0, 300.0, 1.0e5], [3.0e-3, 0.0, 310.0, 2.0e5], [1.6e-3, 3.0e5, 320.0, 3.0e5], [1.0e-3, 1.0e6, 330.0, 4.0e5]], [{ n: [0, 1, 2, 3], kind: 0, ph: [1, -1, -1] }]);
+const OWN_BENT = ownBoot(BENT);
+if (OWN_BENT.code !== 0) bail(`this file's own B4 refuses bent's sheet with code ${OWN_BENT.code}`);
+const BENT_DIGEST = ownDigest(OWN_BENT, BENT);
+const BENT_ROOT = 0.66 / (1 + Math.sqrt(0.076)), BENT_ROOT2 = (1 + Math.sqrt(0.076)) / 1.4;
 // refuse: every call's return, pwhy after it, and whether it is a refusal (B12). 'L' is the liquid's element.
 const REFUSE_WANT = [[-2, 1, 1], [-2, 1, 1], [-2, 1, 1], [-2, 1, 1], [0.0, 1, 1], [0n, 1, 1],
   [-2, 3, 1], [-2, 3, 1], [-2, 3, 1], [-2, 3, 1], [-2, 4, 1], [-2, 4, 1], [-2, 4, 1], [-2, 5, 1], [-2, 5, 1], [-2, 5, 1], [-2, 5, 1], [-2, 6, 1], [-2, 7, 1], [-2, 8, 1],
   [NE_BRIEF, 8, 0], [-2, 9, 1],
+  ['L', 9, 0],
   [-2, 2, 1], [-2, 2, 1], [-2, 2, 1], [-2, 2, 1], [-2, 2, 1], [-2, 2, 1], [-2, 2, 1],
-  ['L', 2, 0], ['L', 2, 0], ['L', 2, 0], [-1, 2, 0], [0.0, 2, 0], [-1, 2, 0]];
+  ['L', 2, 0], ['L', 2, 0], [-1, 2, 0], [0.0, 2, 0], [-1, 2, 0]];
 const REFUSE_NAMES = ['p_vu with no sheet', 'p_ph with no sheet', 'p_tp with no sheet', 'p_lens with no sheet', 'p_c2 with no sheet', 'p_digest with no sheet',
   'p_boot(15)', 'p_boot(2,118,807)', 'the first byte X', 'nn 65,537', 'node 7\'s v a NaN', 'node 7\'s v -1.0', 'node 7\'s p 0.0', 'element 0\'s kind 3', 'element 0\'s n1 = nn',
   'element 0\'s A 8', 'element 0\'s first neighbour = ne', 'element 0\'s n1 = n0', 'the sheet of three nodes', 'the sheet of 300 elements', 'the sheet', 'the sheet again',
+  'p_vu(1.0e-3, 0.0, -1)',
   'p_vu(NaN, 0.0, -1)', 'p_vu(1.0e-3, +inf, -1)', 'p_ph(NaN, 0.0, -1)', 'p_tp(NaN, 101325.0)', 'p_tp(300.0, -inf)', 'p_lens(NaN, 0)', 'p_lens(101325.0, 2)',
-  'p_vu(1.0e-3, 0.0, -1)', 'the same with the hint 99,999', 'the same with the hint -7', 'p_vu(1.0e9, 0.0, -1)', 'p_c2 after it', 'p_ph(1.0e11, 0.0, -1)'];
+  'p_vu(1.0e-3, 0.0, 99999)', 'p_vu(1.0e-3, 0.0, -7)', 'p_vu(1.0e9, 0.0, -1)', 'p_c2 after it', 'p_ph(1.0e11, 0.0, -1)'];
 
 const PROGRAMS = {
   heat(K) {
@@ -369,7 +379,12 @@ const PROGRAMS = {
   },
   lines(K) {
     let p = 0.5;
-    for (let k = 0; k < 64; k++) { K.lens(p, 0); K.lens(p, 1); p = p * 1.4375; }
+    for (let k = 0; k < 64; k++) {
+      // the dense side of the lens at a pressure a thousandth higher: the step of B7
+      if (K.lens(p, 0) >= 0) { const pp = p * 1.001; K.ph(pp, K.OUT[12] + (pp * K.OUT[9]), -1); }
+      K.lens(p, 1);
+      p = p * 1.4375;
+    }
   },
   each(K, bad, A) {
     for (let e = 0; e < ne; e++) {
@@ -410,6 +425,17 @@ const PROGRAMS = {
           }
         }
       }
+      // a two-phase element: the middle of its side from b to c, and the sound speed there
+      if (EK[e] === 1) {
+        const [v, u] = place4(e, 1.0, 0.5);
+        const q = K.vu(v, u, e), c = K.c2();
+        A.sides++;
+        if (q < 0) bad('P4', 'each: the middle of a two-phase element\'s side is off the sheet', `element ${e}`);
+        else if (EK[q] === 0) bad('P4', 'each: the middle of a two-phase element\'s side is read in an element of one phase', `element ${e} gives ${q}`);
+        if (q >= 0 && EK[q] === 2) A.sidesTri++;
+        if (q === e) A.sidesOwn++;
+        if (f64bits(c) === 0n) { A.sidesHeld++; A.sidesHeldAt.push(q); }
+      }
     }
   },
   search(K) {
@@ -439,6 +465,7 @@ const PROGRAMS = {
         const [s, t] = k === 0 ? [0.5, -dd] : (k === 1 ? [1 + dd, 0.5] : (k === 2 ? [0.5, 1 + dd] : [-dd, 0.5]));
         const [v, u] = place4(e, s, t);
         K.vu(v, u, -1);
+        K.vu(v, u, e);
       }
     }
   },
@@ -465,6 +492,8 @@ const PROGRAMS = {
         K.c2();
         K.ph(p, u + (p * v), -1);
       }
+      // the side from b to c from outside it: the first share is held at 0 (B6)
+      for (const w1 of [0.25, 0.5, 0.75]) { const [v, u] = place3(e, -4.0e-15, w1, (1 - w1) + 4.0e-15); K.vu(v, u, e); }
     }
   },
   refuse(K) {
@@ -481,34 +510,45 @@ const PROGRAMS = {
     K.write(FLAT); K.boot(FLAT.length);
     K.write(WIDE); K.boot(WIDE.length);
     K.write(SHEET); K.boot(SHEET.length); K.boot(SHEET.length);
+    K.vu(1.0e-3, 0.0, -1);                                // a state is read first, for the refused reads to leave
     K.vu(NAN, 0.0, -1); K.vu(1.0e-3, Infinity, -1); K.ph(NAN, 0.0, -1); K.tp(NAN, 101325.0); K.tp(300.0, -Infinity); K.lens(NAN, 0); K.lens(101325.0, 2);
-    K.vu(1.0e-3, 0.0, -1); K.vu(1.0e-3, 0.0, 99999); K.vu(1.0e-3, 0.0, -7); K.vu(1.0e9, 0.0, -1); K.c2(); K.ph(1.0e11, 0.0, -1);
+    K.vu(1.0e-3, 0.0, 99999); K.vu(1.0e-3, 0.0, -7); K.vu(1.0e9, 0.0, -1); K.c2(); K.ph(1.0e11, 0.0, -1);
+  },
+  bent(K) {
+    K.write(BENT); K.boot(BENT.length);
+    K.vu(1.66e-3, 3.3e5, 0);
+    K.c2();
+    const p = K.OUT[1];
+    K.ph(p, 3.3e5 + (p * 1.66e-3), 0);
+    K.vu(1.66e-3, 3.3e5, -1);
+    K.vu(2.2e-3, 6.0e5, -1);
+    K.digest();
   },
 };
 
 // P3 (d): the boot's products in memory against this file's own, by bits
-function productsAre(s, when) {
+function productsAre(s, when, O = OWN) {
   const { u8, d } = s;
   const bad = (what) => fail('P3', `${when}: ${what}`);
-  if (d.getInt32(PH + 16, true) !== nn || d.getInt32(PH + 20, true) !== ne) bad(`nn and ne in memory are ${d.getInt32(PH + 16, true)} and ${d.getInt32(PH + 20, true)}`);
-  for (let i = 0; i < 8; i++) if (d.getBigUint64(PH + 32 + (8 * i), true) !== f64bits(OWN.bounds[i])) { bad(`bound ${i} is ${f64hex(d.getFloat64(PH + 32 + (8 * i), true))}, this file's ${f64hex(OWN.bounds[i])}`); break; }
-  for (let i = 0; i < 7; i++) if (d.getBigUint64(PH + 96 + (8 * i), true) !== f64bits(OWN.words[i])) { bad(`word ${i} of lv0 to hd is ${f64hex(d.getFloat64(PH + 96 + (8 * i), true))}, this file's ${f64hex(OWN.words[i])}`); break; }
-  for (let e = 0; e < ne; e++) if (u8[BASES.PSHP5 + e] !== SH[e]) { bad(`element ${e}'s shape is ${u8[BASES.PSHP5 + e]}, this file's ${SH[e]}`); break; }
-  for (let e = 0; e < ne; e++) if (d.getBigUint64(BASES.PHLO5 + (8 * e), true) !== f64bits(HLO[e])) { bad(`element ${e}'s HLO is ${f64hex(d.getFloat64(BASES.PHLO5 + (8 * e), true))}, this file's ${f64hex(HLO[e])}`); break; }
-  for (let e = 0; e < ne; e++) if (d.getBigUint64(BASES.PHHI5 + (8 * e), true) !== f64bits(HHI[e])) { bad(`element ${e}'s HHI is ${f64hex(d.getFloat64(BASES.PHHI5 + (8 * e), true))}, this file's ${f64hex(HHI[e])}`); break; }
+  if (d.getInt32(PH + 16, true) !== O.nn || d.getInt32(PH + 20, true) !== O.ne) bad(`nn and ne in memory are ${d.getInt32(PH + 16, true)} and ${d.getInt32(PH + 20, true)}`);
+  for (let i = 0; i < 8; i++) if (d.getBigUint64(PH + 32 + (8 * i), true) !== f64bits(O.bounds[i])) { bad(`bound ${i} is ${f64hex(d.getFloat64(PH + 32 + (8 * i), true))}, this file's ${f64hex(O.bounds[i])}`); break; }
+  for (let i = 0; i < 7; i++) if (d.getBigUint64(PH + 96 + (8 * i), true) !== f64bits(O.words[i])) { bad(`word ${i} of lv0 to hd is ${f64hex(d.getFloat64(PH + 96 + (8 * i), true))}, this file's ${f64hex(O.words[i])}`); break; }
+  for (let e = 0; e < O.ne; e++) if (u8[BASES.PSHP5 + e] !== O.SH[e]) { bad(`element ${e}'s shape is ${u8[BASES.PSHP5 + e]}, this file's ${O.SH[e]}`); break; }
+  for (let e = 0; e < O.ne; e++) if (d.getBigUint64(BASES.PHLO5 + (8 * e), true) !== f64bits(O.HLO[e])) { bad(`element ${e}'s HLO is ${f64hex(d.getFloat64(BASES.PHLO5 + (8 * e), true))}, this file's ${f64hex(O.HLO[e])}`); break; }
+  for (let e = 0; e < O.ne; e++) if (d.getBigUint64(BASES.PHHI5 + (8 * e), true) !== f64bits(O.HHI[e])) { bad(`element ${e}'s HHI is ${f64hex(d.getFloat64(BASES.PHHI5 + (8 * e), true))}, this file's ${f64hex(O.HHI[e])}`); break; }
   for (let g = 0; g < 2; g++) {
-    const st = OWN.start[g], li = OWN.list[g];
+    const st = O.start[g], li = O.list[g];
     let ok = true;
     for (let q = 0; q <= 4096 && ok; q++) if (d.getInt32(BASES.PGS5 + (16388 * g) + (4 * q), true) !== st[q]) { bad(`grid ${g}: start[${q}] is ${d.getInt32(BASES.PGS5 + (16388 * g) + (4 * q), true)}, this file's ${st[q]}`); ok = false; }
     for (let k = 0; k < li.length && ok; k++) if (d.getInt32(BASES.PGL5 + (4194304 * g) + (4 * k), true) !== li[k]) { bad(`grid ${g}: entry ${k} of the list is ${d.getInt32(BASES.PGL5 + (4194304 * g) + (4 * k), true)}, this file's ${li[k]}`); ok = false; }
   }
   // the table: every row of the sheet's elements by bits, and no byte set past them
-  if (Buffer.compare(Buffer.from(s.mem, BASES.PTB5, OWN.TB.length), OWN.TB) !== 0) {
+  if (Buffer.compare(Buffer.from(s.mem, BASES.PTB5, O.TB.length), O.TB) !== 0) {
     let i = 0;
-    while (u8[BASES.PTB5 + i] === OWN.TB[i]) i++;
-    bad(`the table's row of element ${Math.floor(i / ROW)} differs from this file's at its byte ${i % ROW}: ${u8[BASES.PTB5 + i]}, this file's ${OWN.TB[i]}`);
+    while (u8[BASES.PTB5 + i] === O.TB[i]) i++;
+    bad(`the table's row of element ${Math.floor(i / ROW)} differs from this file's at its byte ${i % ROW}: ${u8[BASES.PTB5 + i]}, this file's ${O.TB[i]}`);
   }
-  for (let i = BASES.PTB5 + OWN.TB.length; i < BASES.PTB5 + SIZES.PTB5; i++) if (u8[i] !== 0) { bad(`the byte at ${hx(i)}, in the table past the last element's row, is not 0`); break; }
+  for (let i = BASES.PTB5 + O.TB.length; i < BASES.PTB5 + SIZES.PTB5; i++) if (u8[i] !== 0) { bad(`the byte at ${hx(i)}, in the table past the last element's row, is not 0`); break; }
 }
 
 const runs = {}, ms = {};
@@ -518,7 +558,9 @@ function runScript(name) {
   const pin = pinOf[name];
   const s = fresh(name), { X, u8, d } = s;
   const run = { name, diff: null, halted: null, recs: [], marks: [], calls: 0, counts: null, refusals: null, boots: 0,
-    A: { n: 0, rv: 0, ru: 0, rh: 0, rp: 0, sum: 0, sum3: 0, held: 0, tout: 0, sounds: 0, sound: 0, soundAt: '' } };
+    A: { n: 0, rv: 0, ru: 0, rh: 0, rp: 0, sum: 0, sum3: 0, held: 0, tout: 0, sounds: 0, sound: 0, soundAt: '', sides: 0, sidesOwn: 0, sidesTri: 0, sidesHeld: 0, sidesHeldAt: [] } };
+  // the sheet this script boots: bent's own, the brief's for every other
+  const S = name === 'bent' ? { bytes: BENT, own: OWN_BENT, digest: BENT_DIGEST, pinned: false } : { bytes: SHEET, own: OWN, digest: OWN_DIGEST, pinned: true };
   const part = (what, got, want) => { if (run.diff === null && lc(got) !== lc(want)) run.diff = `${what}: the kernel ${got}, the pin ${want}`; };
   if (!pin) { run.diff = 'pins5p.json holds no such script'; return run; }
   const full = FULL.has(name), audited = AUDITED.has(name), A = run.A;
@@ -564,12 +606,12 @@ function runScript(name) {
   function afterBoot() {
     run.boots++;
     upper = Buffer.from(u8.subarray(BASES.PSHP5, P.MEM_END));
-    productsAre(s, `${name}, after the boot`);
+    productsAre(s, `${name}, after the boot`, S.own);
     productReads++;
     if (d.getInt32(PH, true) !== 1 || d.getInt32(PH + 4, true) !== -1) fail('P3', `${name}: after the boot ph5 is ${d.getInt32(PH, true)} and plast ${d.getInt32(PH + 4, true)}`);
     const dg = hex64(X.p_digest());
-    if (dg !== lc(pins.sheet.digest)) fail('P1', `${name}: p_digest after the boot is ${dg}, the pin ${pins.sheet.digest}`);
-    if (dg !== OWN_DIGEST) fail('P3', `${name}: p_digest after the boot is ${dg}, this file's own ${OWN_DIGEST}`);
+    if (S.pinned && dg !== lc(pins.sheet.digest)) fail('P1', `${name}: p_digest after the boot is ${dg}, the pin ${pins.sheet.digest}`);
+    if (dg !== S.digest) fail('P3', `${name}: p_digest after the boot is ${dg}, this file's own ${S.digest}`);
   }
   function done(text, ret, kind) {
     if (run.calls > 0) fnvFeed(ops, SEMI);
@@ -600,7 +642,7 @@ function runScript(name) {
     OUT,
     vu(v, u, hint) { const r = X.p_vu(v, u, hint); done(`vu ${f64digits(v)} ${f64digits(u)} ${hint}`, r, 0); if (audited && r >= 0) audit(0, v, u, r); return r; },
     ph(p, h, hint) { const r = X.p_ph(p, h, hint); done(`ph ${f64digits(p)} ${f64digits(h)} ${hint}`, r, 0); if (audited && r >= 0) audit(1, p, h, r); return r; },
-    c2() { const r = X.p_c2(); done('c2', r, 1); return r; },
+    c2() { const r = X.p_c2(); done('c2', r, 1); if (!(r >= 0)) bad('P4', 'p_c2 is under 0, or no number', `call ${run.calls}: ${r}`); return r; },
     tp(t, p) { const r = X.p_tp(t, p); done(`tp ${f64digits(t)} ${f64digits(p)}`, r, 0); return r; },
     lens(p, mode) { const r = X.p_lens(p, mode); done(`lens ${f64digits(p)} ${mode}`, r, 0); return r; },
     digest() { const r = X.p_digest(); done('digest', r, 2); return r; },
@@ -616,7 +658,8 @@ function runScript(name) {
   };
   const t0 = performance.now();
   try {
-    if (name !== 'refuse') {
+    if (name === 'bent') PROGRAMS.bent(K, bad, A);
+    else if (name !== 'refuse') {
       u8.set(SHEET, BASES.PSH5);
       const r = X.p_boot(SHEET.length);
       if (r !== ne || r !== NE_BRIEF) { run.halted = `p_boot(${SHEET.length}) returns ${r} (p_why ${X.p_why()}), not ${NE_BRIEF}`; return run; }
@@ -640,6 +683,8 @@ function runScript(name) {
         const after = words();
         if (want[2]) {
           for (let i = 0; i < 4096; i++) if (!(i >= 8 && i < 16) && after[i] !== before[i]) { fail('P6', `refuse: ${what} is refused and changes the byte at offset ${i} of the reader's words`); break; }
+          // a refused call made while a state is held: OUT[0], its temperature, is not 0 before it
+          if (before.readDoubleLE(152) !== 0) run.keptState = (run.keptState ?? 0) + 1;
         }
         if (want[1] === 8 && want[2]) {
           for (let i = 0; i < WORDS_END; i++) if (!(i >= 8 && i < 16) && after[i] !== 0) { fail('P6', `refuse: after the boot refused with code 8 the byte at offset ${i} of the reader's words is ${after[i]}`); break; }
@@ -674,8 +719,8 @@ function runScript(name) {
   for (let i = 0; i < 5; i++) part(`p_count(${i}) after the last call`, String(run.counts[i]), pin.counts[i]);
   part('p_refusals after the last call', run.refusals, pin.refusals);
   {
-    const dg = hex64(X.p_digest());
-    if (dg !== lc(pins.sheet.digest)) fail('P1', `${name}: p_digest after the last call is ${dg}, the pin ${pins.sheet.digest}`);
+    const dg = hex64(X.p_digest()), want = S.pinned ? lc(pins.sheet.digest) : S.digest;
+    if (dg !== want) fail('P1', `${name}: p_digest after the last call is ${dg}, ${S.pinned ? 'the pin' : 'this file\'s own'} ${want}`);
   }
   // P2: nothing below the reader's words moved; the sheet is the file's; the boot's products are as the boot left them
   if (Buffer.compare(Buffer.from(s.mem, 0, CLOCK_MEM_END), below) !== 0) {
@@ -683,8 +728,8 @@ function runScript(name) {
     while (u8[i] === below[i]) i++;
     fail('P2', `${name}: a p_* call wrote the byte at ${hx(i)}, below PH5`);
   }
-  if (Buffer.compare(Buffer.from(s.mem, BASES.PSH5, SHEET.length), SHEET) !== 0) fail('P2', `${name}: the sheet's bytes in memory are not the file's after the last call`);
-  for (let i = BASES.PSH5 + SHEET.length; i < BASES.PSHP5; i++) if (u8[i] !== 0) { fail('P2', `${name}: the byte at ${hx(i)}, past the sheet in its region, is not 0`); break; }
+  if (Buffer.compare(Buffer.from(s.mem, BASES.PSH5, S.bytes.length), S.bytes) !== 0) fail('P2', `${name}: the sheet's bytes in memory are not the ones written after the last call`);
+  for (let i = BASES.PSH5 + S.bytes.length; i < BASES.PSHP5; i++) if (u8[i] !== 0) { fail('P2', `${name}: the byte at ${hx(i)}, past the sheet in its region, is not 0`); break; }
   if (upper === null) fail('P2', `${name}: no boot took the sheet`);
   else if (Buffer.compare(Buffer.from(s.mem, BASES.PSHP5, P.MEM_END - BASES.PSHP5), upper) !== 0) {
     let i = 0;
@@ -693,7 +738,7 @@ function runScript(name) {
   }
   for (let i = FIRST_END; i < BASES.PTB5; i++) if (u8[i] !== 0) { fail('P2', `${name}: the byte at ${hx(i)}, between the boot's counts and the table, is not 0`); break; }
   for (let i = WORDS_END; i < 4096; i++) if (u8[PH + i] !== 0) { fail('P2', `${name}: the byte at offset ${i} of the reader's words, which B2 does not name, is not 0`); break; }
-  productsAre(s, `${name}, after the last call`);
+  productsAre(s, `${name}, after the last call`, S.own);
   productReads++;
   pages(X, name, 'after');
   return run;
@@ -705,7 +750,7 @@ for (const name of SCRIPTS) {
 }
 if (!('P1' in fails)) {
   const rows = SCRIPTS.filter((n) => FULL.has(n)).reduce((a, n) => a + runs[n].recs.length, 0), marks = SCRIPTS.filter((n) => !FULL.has(n)).reduce((a, n) => a + runs[n].marks.length, 0);
-  read('P1', `the phases module equals the referee's pins after ${callsBits} calls of ${SCRIPTS.length} scripts: ${rows} records in full of ${FIELDS.length} readings each, ${marks} hashes of the four hashed scripts, the five counts and p_refusals of each, and p_digest ${OWN_DIGEST} after every boot and every last call, which is the pin's and this file's own`);
+  read('P1', `the phases module equals the referee's pins after ${callsBits} calls of ${SCRIPTS.length} scripts: ${rows} records in full of ${FIELDS.length} readings each, ${marks} hashes of the four hashed scripts, the five counts and p_refusals of each, and p_digest ${OWN_DIGEST} after every boot of the sheet and every last call on it, which is the pin's and this file's own; on bent's sheet it is ${BENT_DIGEST}, the pin's in bent's last record and this file's own`);
 }
 
 // ---- P2: nothing moved -----------------------------------------------------------------------------
@@ -803,7 +848,7 @@ if (!('P2' in fails)) read('P2', `in each of the ${SCRIPTS.length} scripts the m
   for (let e = 0; e < ne; e++) { kinds[EK[e]]++; shapes[SH[e]]++; }
   if (!('P3' in fails)) {
     read('P3', `sheet5.bin: ${SHEET.length} bytes, sha256 the brief's; ${nn} nodes and ${ne} elements (${kinds[0]} of one phase, ${kinds[1]} of two, ${kinds[2]} triangles; shapes 0 to 3: ${shapes.join(', ')}); every index and field is B4's; every neighbour is B3's (${shared} sides shared by two elements, ${outline} on the outline, none by more); every corner triangle has an area, of one sign in each element of shape 0 (the least ${ex(least)} of its box); T and p are equal by bits along ${kinds[1]} pairs of tie-lines, at ${kinds[2]} triple points and at ${twinPairs} nodes that are another's place`);
-    read('P3', `the shapes, HLO, HHI, the eight bounds, the seven words, the two grids' starts and their lists (${OWN.list[0].length} and ${OWN.list[1].length} entries) and the table (${OWN.held} rows held of ${ne}, every other byte of its region 0) are this file's own by bits at ${productReads} reads: after the boot and after the last call of every script, refuse's boot after fourteen refused ones among them`);
+    read('P3', `the shapes, HLO, HHI, the eight bounds, the seven words, the two grids' starts and their lists (${OWN.list[0].length} and ${OWN.list[1].length} entries) and the table (${OWN.held} rows held of ${ne}, every other byte of its region 0) are this file's own by bits at ${productReads} reads: after the boot and after the last call of every script, refuse's boot after fourteen refused ones and bent's boot of its own sheet among them`);
   }
   // (e) the steam and liquid nodes against IAPWS-95, and the boiling tie-lines' two Gibbs energies
   const phaseOf = new Int8Array(nn).fill(-1), onLine = new Uint8Array(nn);
@@ -887,20 +932,83 @@ if (!('P2' in fails)) read('P2', `in each of the ${SCRIPTS.length} scripts the m
 }
 
 // ---- P4: the reads -----------------------------------------------------------------------------------
+// lines' calls in turn (B12): at each of the 64 pressures steam's lens, the read a thousandth over its pressure
+// where the lens is found, and the liquid's lens with an ice
+function linesWalk(L) {
+  const a = [], b = [], after = [];
+  let i = 0, p = 0.5;
+  for (let k = 0; k < 64; k++) {
+    const r0 = L.recs[i++];
+    if (r0 && r0.ret >= 0) { a.push(r0.out[0]); after.push({ p, pp: p * 1.001, lens: r0, read: L.recs[i++] }); }
+    const r1 = L.recs[i++];
+    if (r1 && r1.ret >= 0) b.push(r1.out[0]);
+    p = p * 1.4375;
+  }
+  return { a, b, after, used: i };
+}
 {
   const A = { n: 0, rv: 0, ru: 0, rh: 0, rp: 0, sum: 0, sum3: 0, held: 0, tout: 0 };
-  for (const name of AUDITED) {
-    const a = runs[name].A;
-    A.n += a.n; A.held += a.held;
-    for (const k of ['rv', 'ru', 'rh', 'rp', 'sum', 'sum3', 'tout']) if (a[k] > A[k]) A[k] = a[k];
-  }
-  const E = runs.each, G = runs.edge, C = runs.chain;
-  if (!E.halted && E.A.sounds === 0) fail('P4', 'each: no sound speed was read against IAPWS-95');
-  if (!G.halted && !(G.counts[3] > 0n)) fail('P4', `edge: npass2 ends at ${G.counts?.[3]}`);
-  if (!C.halted && !(C.counts[1] > 300000n && C.counts[2] === 0n)) fail('P4', `chain: nnb ends at ${C.counts?.[1]} and nsearch at ${C.counts?.[2]}`);
-  if (!('P4' in fails)) {
-    read('P4', `${A.n} answered reads of each, search, corners, chain and edge: the shares give the volume back within ${ex(A.rv)} of the element's box and the energy within ${ex(A.ru)}; a read by pressure and enthalpy gives the enthalpy back within ${ex(A.rh)} of HHI - HLO and the pressure within ${ex(A.rp)} of the element's range (bar 4.0e-9 each); every share is from 0 to 1 and the three sum to 1 within ${ex(A.sum)} (bar 2^-50 = ${ex(2 ** -50)}), and within ${ex(A.sum3)} in the ${A.held} reads of a triangle whose first share is 0 (bar 1.0e-9 + 2^-50); the temperature is outside its element's nodes' by ${ex(A.tout)} of itself at most (bar 1e-12)`);
-    read('P4', `each: every read with a hint returns the hint, every read with none at a middle returns its element, every read by pressure and enthalpy returns the element the volume and energy gave, p_c2 is above 0 in every element of one phase, and its root is within ${(E.A.sound * 100).toFixed(2)}% of IAPWS-95's sound speed at the ${E.A.sounds} middles of steam and liquid elements under 600 K (bar 10%; the most at ${E.A.soundAt}); edge: npass2 ends at ${G.counts[3]}; chain: nnb ends at ${C.counts[1]} and nsearch at ${C.counts[2]}`);
+  const halted = [...AUDITED, 'lines', 'triple', 'bent'].filter((n) => runs[n].halted);
+  if (halted.length) fail('P4', `${halted.join(', ')} did not run to the end, so the reads are not all read`);
+  else {
+    for (const name of AUDITED) {
+      const a = runs[name].A;
+      A.n += a.n; A.held += a.held;
+      for (const k of ['rv', 'ru', 'rh', 'rp', 'sum', 'sum3', 'tout']) if (a[k] > A[k]) A[k] = a[k];
+    }
+    const E = runs.each, G = runs.edge, C = runs.chain, L = runs.lines, B = runs.bent;
+    if (E.A.sounds === 0) fail('P4', 'each: no sound speed was read against IAPWS-95');
+    // each: the 434 sides of two-phase elements; the sound speed's term is held at 0.0 from below at some
+    if (E.A.sides !== 434) fail('P4', `each: ${E.A.sides} sides of two-phase elements were read, the sheet's 434`);
+    if (!(E.A.sidesHeld >= 1)) fail('P4', 'each: at no side of a two-phase element is p_c2 held at 0.0');
+    // edge: no read is the hint's, each being outside its element by more than the first width; a read with the
+    // hint is the read with none before it, by bits
+    if (!(G.counts[3] > 0n && G.counts[0] === 0n)) fail('P4', `edge: npass2 ends at ${G.counts[3]} and nhint at ${G.counts[0]}`);
+    let pairs = 0;
+    for (let i = 0; i + 1 < G.recs.length; i += 2) {
+      const x = G.recs[i], y = G.recs[i + 1];
+      pairs++;
+      if (x.ret !== y.ret || x.out.some((v, k) => f64bits(v) !== f64bits(y.out[k]))) { fail('P4', `edge: read ${i + 2}, with the hint, is not read ${i + 1}, with none, by bits`); break; }
+    }
+    if (pairs !== 128) fail('P4', `edge: ${pairs} pairs of reads, B12's 128`);
+    if (!(C.counts[1] > 300000n && C.counts[2] === 0n)) fail('P4', `chain: nnb ends at ${C.counts[1]} and nsearch at ${C.counts[2]}`);
+    // lines: the read a thousandth over a lens's pressure, at the lens's dense side (the step of B7)
+    const W = linesWalk(L);
+    let step = 0, past = 0, off = 0;
+    for (const { p, pp, lens, read: r } of W.after) {
+      if (!r) { fail('P4', `lines: no read after the lens at ${p} Pa`); break; }
+      if (r.ret < 0) off++;
+      else if (r.ret === lens.ret) {
+        step++;
+        if (f64bits(r.out[1]) !== f64bits(pp)) fail('P4', `lines: the step at ${p} Pa is answered with ${r.out[1]} Pa, not the ${pp} asked`);
+        if (!(r.out[4] === 1 && r.out[5] === 0 && r.out[6] === 1)) fail('P4', `lines: the step at ${p} Pa is not the dense side alone (t ${r.out[4]}, shares ${r.out[5]} and ${r.out[6]})`);
+        // the place along the line is the lens's own, so the temperature is
+        if (!(Math.abs(r.out[0] - lens.out[0]) <= 1e-9 * lens.out[0])) fail('P4', `lines: the step at ${p} Pa reads ${r.out[0]} K, the lens ${lens.out[0]} K`);
+      } else {
+        past++;
+        if (r.kind !== 0) fail('P4', `lines: past the step at ${p} Pa the read is not of one phase (kind ${r.kind})`);
+      }
+    }
+    if (!(step === 41 && past === 8 && off === 0 && W.after.length === 49)) fail('P4', `lines: of ${W.after.length} reads a thousandth over a lens's pressure ${step} fall in the step, ${past} past it and ${off} off the sheet; B12's 41, 8 and 0 of 49`);
+    // bent: the place covered twice is read at B5's first root by the hint's test and by the search's
+    {
+      const r = B.recs;
+      if (r.length !== 7 || r[0].ret !== 1) fail('P4', `bent: ${r.length} calls, the boot returns ${r[0]?.ret}`);
+      else {
+        for (const k of [1, 4]) {
+          if (!(r[k].ret === 0 && Math.abs(r[k].out[3] - BENT_ROOT) <= 1e-12 && Math.abs(r[k].out[4] - BENT_ROOT) <= 1e-12)) fail('P4', `bent: call ${k + 1} returns ${r[k].ret} at the place (${r[k].out[3]}, ${r[k].out[4]}); B5's first root is ${BENT_ROOT} on each axis, the second ${BENT_ROOT2}`);
+        }
+        if (r[1].out.some((v, k) => f64bits(v) !== f64bits(r[4].out[k]))) fail('P4', 'bent: the read with the hint and the read with none differ in a bit');
+        if (!(r[3].ret === 0 && Math.abs(r[3].out[3] - BENT_ROOT) <= 1e-9 && Math.abs(r[3].out[0] - r[1].out[0]) <= 1e-9)) fail('P4', `bent: the read by the state's own pressure and enthalpy returns ${r[3].ret} at (${r[3].out[3]}, ${r[3].out[4]})`);
+        if (r[5].ret !== -1) fail('P4', `bent: the place past the fold returns ${r[5].ret}, not -1`);
+        if (!(B.counts[0] === 2n && B.counts[2] === 2n && B.counts[4] === 1n)) fail('P4', `bent: the counts end at ${B.counts.join(', ')}`);
+      }
+    }
+    if (!('P4' in fails)) {
+      read('P4', `${A.n} answered reads of each, search, corners, chain and edge: the shares give the volume back within ${ex(A.rv)} of the element's box and the energy within ${ex(A.ru)}; a read by pressure and enthalpy gives the enthalpy back within ${ex(A.rh)} of HHI - HLO and the pressure within ${ex(A.rp)} of the element's range (bar 4.0e-9 each); every share is from 0 to 1 and the three sum to 1 within ${ex(A.sum)} (bar 2^-50 = ${ex(2 ** -50)}), and within ${ex(A.sum3)} in the ${A.held} reads of a triangle whose first share is 0 (bar 1.0e-9 + 2^-50); the temperature is outside its element's nodes' by ${ex(A.tout)} of itself at most (bar 1e-12)`);
+      read('P4', `each: every read with a hint inside its element returns the hint, every read with none at a middle returns its element, every read by pressure and enthalpy returns the element the volume and energy gave, p_c2 is above 0 in every element of one phase, and its root is within ${(E.A.sound * 100).toFixed(2)}% of IAPWS-95's sound speed at the ${E.A.sounds} middles of steam and liquid elements under 600 K (bar 10%; the most at ${E.A.soundAt}); at the middle of the side from b to c of the 434 two-phase elements the read is the hint's own at ${E.A.sidesOwn}, a triangle's at ${E.A.sidesTri} and another two-phase element's at the rest, and p_c2 is 0.0 there at ${E.A.sidesHeld} (in elements ${E.A.sidesHeldAt.join(', ')}), held from below in the two-phase ones; no p_c2 of any script is under 0`);
+      read('P4', `edge: npass2 ends at ${G.counts[3]} and nhint at 0, and each of the 128 reads with a hint is the read with none before it by bits; chain: nnb ends at ${C.counts[1]} and nsearch at ${C.counts[2]}; lines: of the 49 reads a thousandth over a lens's pressure, 41 fall in the step and are the lens's element at its dense side with the pressure asked by bits and the lens's temperature within 1e-9 of itself, and 8 fall past it in an element of one phase; bent: the place covered twice reads (${B.recs[1].out[3].toFixed(15)}, ${B.recs[1].out[4].toFixed(15)}), B5's first root, by the hint's test and by the search's (the second root is ${BENT_ROOT2.toFixed(15)}), and the place past the fold is off the sheet`);
+    }
   }
 }
 
@@ -977,7 +1085,7 @@ const lensOf = (r) => (r.kind === 1 ? `${r.ph[0]},${r.ph[1]}` : '');
     // the table of the brief's section 2, by the three phases: T to three places; p in Pa or MPa to the table's places
     const TABLE = { '0,1,2': ['273.160', 'Pa', '611.655'], '1,2,7': ['251.301', 'MPa', '207.562'], '1,3,7': ['256.437', 'MPa', '349.896'], '1,3,4': ['273.606', 'MPa', '634.060'],
       '1,4,5': ['354.473', 'MPa', '2205.61'], '2,6,7': ['238.238', 'MPa', '209.888'], '3,6,7': ['249.420', 'MPa', '355.504'], '3,4,6': ['201.933', 'MPa', '670.841'] };
-    let k = 0, worst = 0, ok = true;
+    let k = 0, worst = 0, ok = true, sideReads = 0;
     const seenT = new Set();
     for (let e = 0; e < ne; e++) {
       if (four(e)) continue;
@@ -993,19 +1101,29 @@ const lensOf = (r) => (r.kind === 1 ? `${r.ph[0]},${r.ph[1]}` : '');
         if (f64bits(r.out[0]) !== f64bits(NT[a]) || f64bits(r.out[1]) !== f64bits(NP[a])) { fail('P5', `triple: element ${e} reads ${r.out[0]} K and ${r.out[1]} Pa, the triangle's ${NT[a]} and ${NP[a]}`); ok = false; }
         if (f64bits(c.ret) !== 0n) { fail('P5', `triple: element ${e}: p_c2 is ${c.ret}`); ok = false; }
       }
+      // the side from b to c from outside it: the hint answers, with its first share held at 0.0
+      for (let j = 0; j < 3; j++) {
+        const r = Tr.recs[k];
+        k += 1;
+        if (!r) { fail('P5', `triple: element ${e}'s side is not read`); ok = false; break; }
+        if (r.ret !== e) { fail('P5', `triple: a place on element ${e}'s side reads element ${r.ret}`); ok = false; continue; }
+        if (f64bits(r.out[5]) !== 0n || !(r.out[6] > 0 && r.out[7] > 0 && Math.abs((r.out[6] + r.out[7]) - 1) <= 1e-9)) { fail('P5', `triple: on element ${e}'s side the shares are ${r.out[5]}, ${r.out[6]} and ${r.out[7]}`); ok = false; }
+        if (f64bits(r.out[0]) !== f64bits(NT[a]) || f64bits(r.out[1]) !== f64bits(NP[a])) { fail('P5', `triple: on element ${e}'s side the read is ${r.out[0]} K and ${r.out[1]} Pa`); ok = false; }
+        sideReads++;
+      }
       const id = [EPH[3 * e], EPH[(3 * e) + 1], EPH[(3 * e) + 2]].sort((x, y) => x - y).join(','), row = TABLE[id];
       seenT.add(id);
       if (!row) { fail('P5', `triple: element ${e} holds phases ${id}, which the brief's table does not`); ok = false; continue; }
       const tp = NT[a].toFixed(3), pp = row[1] === 'Pa' ? NP[a].toFixed(3) : (NP[a] / 1e6).toFixed(row[2].split('.')[1].length);
       if (tp !== row[0] || pp !== row[2]) { fail('P5', `triple: the triangle of phases ${id} is at ${tp} K and ${pp} ${row[1]}, the brief's ${row[0]} and ${row[2]}`); ok = false; }
     }
-    if (seenT.size !== 8 || k !== Tr.recs.length) { fail('P5', `triple: ${seenT.size} triangles of the table's eight, ${k} records of ${Tr.recs.length}`); ok = false; }
-    if (ok) read('P5', `triple: each of the 24 places reads its own element with shares within ${ex(worst)} of the place's weights (bar 1e-12), T and p the triangle's by bits and p_c2 0.0; the eight triangles' T and p are the brief's table to its digits`);
+    if (seenT.size !== 8 || k !== Tr.recs.length || sideReads !== 24) { fail('P5', `triple: ${seenT.size} triangles of the table's eight, ${k} records of ${Tr.recs.length}, ${sideReads} reads on a side`); ok = false; }
+    if (ok) read('P5', `triple: each of the 24 places reads its own element with shares within ${ex(worst)} of the place's weights (bar 1e-12), T and p the triangle's by bits and p_c2 0.0; each of the 24 places on a side from outside it reads its hint with the first share held at 0.0 and T and p the triangle's by bits; the eight triangles' T and p are the brief's table to its digits`);
   }
   const L = runs.lines;
   if (!L.halted) {
-    const a = [], b = [];
-    for (let k = 0; k < 64; k++) { const r0 = L.recs[2 * k], r1 = L.recs[(2 * k) + 1]; if (r0 && r0.ret >= 0) a.push(r0.out[0]); if (r1 && r1.ret >= 0) b.push(r1.out[0]); }
+    const { a, b, used } = linesWalk(L);
+    if (used !== L.recs.length) fail('P5', `lines: ${L.recs.length} records, B12's program reads ${used}`);
     let rises = 0, falls = 0;
     for (let i = 1; i < a.length; i++) if (a[i] > a[i - 1]) rises++;
     let seq = '';
@@ -1027,7 +1145,8 @@ const lensOf = (r) => (r.kind === 1 ? `${r.ph[0]},${r.ph[1]}` : '');
     [withBytes(N7 + 24, le64(0.0)), 4], [withBytes(E0 + 16, [3]), 5], [withBytes(E0 + 4, le32(nn)), 5], [withBytes(E0 + 17, [8]), 5], [withBytes(E0 + 20, le32(ne)), 5], [withBytes(E0 + 4, SHEET.slice(E0, E0 + 4)), 6], [FLAT, 7], [WIDE, 8]];
   own.forEach(([b, code], i) => { const c = ownBoot(b).code; if (c !== code) fail('P6', `refuse: this file's own B4 gives code ${c} to ${REFUSE_NAMES[6 + i]}, B12 writes ${code}`); });
   if (!Rf.halted && Rf.cleanBoots !== 14) fail('P6', `refuse: the table was read clean after ${Rf.cleanBoots ?? 0} refused boots, B12's fourteen`);
-  if (!Rf.halted && !('P6' in fails)) read('P6', `refuse: ${Rf.calls} calls, ${Rf.refusals} refused, every return, p_why and p_refusals as B12 counts them, and the fourteen refused boots' codes are this file's own B4's on the same bytes; no refused call changes another byte of the reader's words; after the boot refused with code 8 every word but prefusals and pwhy is 0; after each of the ${Rf.cleanBoots ?? 0} refused boots that came before a sheet was taken no byte of the table is set; the answers that are no refusal: element ${Rf.liquid}, the liquid, three times, and -1 twice`);
+  if (!Rf.halted && Rf.keptState !== 7) fail('P6', `refuse: ${Rf.keptState ?? 0} refused calls were made while a state was held, B12's seven`);
+  if (!Rf.halted && !('P6' in fails)) read('P6', `refuse: ${Rf.calls} calls, ${Rf.refusals} refused, every return, p_why and p_refusals as B12 counts them, and the fourteen refused boots' codes are this file's own B4's on the same bytes; no refused call changes another byte of the reader's words; after the boot refused with code 8 every word but prefusals and pwhy is 0; after each of the ${Rf.cleanBoots ?? 0} refused boots that came before a sheet was taken no byte of the table is set; the seven refused reads after the first state is read leave every word of it; the answers that are no refusal: element ${Rf.liquid}, the liquid, three times, and -1 twice`);
 }
 
 // ---- P7: regime --------------------------------------------------------------------------------------

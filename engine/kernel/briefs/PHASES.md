@@ -490,7 +490,7 @@ booted; 2 an argument that is not a finite number, or a mode that is neither 0 n
 counts; 4 a node's number; 5 an element's fields; 6 corners at one place; 7 bounds not in order; 8 a list over its
 region; 9 a sheet booted already.
 
-**B12. The scripts.** Each runs on a module instantiated for it; but for `refuse` the host first writes
+**B12. The scripts.** Each runs on a module instantiated for it; but for `refuse` and `bent` the host first writes
 `sheet5.bin` at `p_base()` and calls `p_boot(2,118,808)`, which returns 31,098. The script reads the nodes and the
 elements from the file. Its numbers are formed with `+ − × ÷` on the literals written here, in the written order.
 *The generator*, the repository's (`src/97_atom4.wat`): `x` starts at the seed; a step is `x ←
@@ -505,23 +505,29 @@ element is `w0·v_a + w1·v_b + w2·v_c`.
   (273.16, 0.006), (305.0, 12000.0), (440.0, 50000.0), (665.0, 260.0), which are the page's seven buttons, then
   (205.0, 0.001), (690.0, 0.001), (205.0, 60000.0), (690.0, 60000.0), then four states off the sheet: (150.0, 1.0),
   (900.0, 1.0), (300.0, 100000.0), (300.0, 1.0e-9); then `p_lens(101325.0, 0)` and `p_lens(101325.0, 1)`. 32 calls.
-- `lines`: `p = 0.5`; 64 times: `p_lens(p, 0)`, `p_lens(p, 1)`, `p ← p·1.4375`.
+- `lines`: `p = 0.5`; 64 times: `e ← p_lens(p, 0)`; if `e ≥ 0`, `pp = p·1.001` and `p_ph(pp, OUT[12] + pp·OUT[9],
+  −1)`, the lens's dense side at a pressure a thousandth higher, where B7's step lies; `p_lens(p, 1)`; `p ←
+  p·1.4375`. 177 calls: steam's lens is found at 49 of the pressures.
 - `each`: every element in the order of its index. A four-node element, at the nine places `s`, `t` in 0.125, 0.5,
   0.875 (`s` outer): `q ← p_vu(v, u, e)`; if `q ≥ 0`, `p_ph(OUT[1], u + OUT[1]·v, q)`; at the place (0.5, 0.5) also
-  `p_vu(v, u, −1)` and `p_c2()`. A three-node element, at the places (0.5, 0.25, 0.25), (0.25, 0.5, 0.25), (0.25,
-  0.25, 0.5): `p_vu(v, u, e)`; at the first also `p_vu(v, u, −1)` and `p_c2()`. 621,840 calls.
+  `p_vu(v, u, −1)` and `p_c2()`. A two-phase element then at the place (1.0, 0.5), the middle of its side from `b`
+  to `c`: `p_vu(v, u, e)` and `p_c2()`; in one element of two ices the sound speed's term is under 0 there and is
+  held. A three-node element, at the places (0.5, 0.25, 0.25), (0.25, 0.5, 0.25), (0.25, 0.25, 0.5): `p_vu(v, u,
+  e)`; at the first also `p_vu(v, u, −1)` and `p_c2()`. 622,708 calls.
 - `search`: seed 5; 20,000 times: `e = below(ne)`, `s = −0.125 + 1.25·frac()`, `t = −0.125 + 1.25·frac()`; the
   place `(s, t)` of a four-node element, or `(1 − s − t·(1 − s), s, t·(1 − s))` of a three-node one; `p_vu(v, u,
   −1)`; for a four-node element also `p_ph(p, u + p·v, −1)` with the place's `p`. 39,993 calls.
 - `corners`: `p_vu(v, u, −1)` at every node in the order of its index. 31,227 calls.
 - `edge`: the first 64 elements, in the order of their index, of shape 0 with a side that has no neighbour; `k` the
   first such side. The side's middle pushed out of the element by `d` = 1.0e-11 and then by 1.0e-7: the place (0.5,
-  −d), (1 + d, 0.5), (0.5, 1 + d) or (−d, 0.5) for `k` = 0, 1, 2, 3; `p_vu(v, u, −1)`.
+  −d), (1 + d, 0.5), (0.5, 1 + d) or (−d, 0.5) for `k` = 0, 1, 2, 3; `p_vu(v, u, −1)`, then `p_vu(v, u, e)`: the
+  place is outside the hint's first width, so no read of the script is the hint's. 256 calls.
 - `chain`: seed 7; `e = below(ne)`, again until it has four nodes; 200,000 times: `k = below(4)`; `prev = e`; if
   the neighbour across side `k` is an element of four nodes, `e` becomes it; the place `(0.25 + 0.5·frac(), 0.25 +
   0.5·frac())` of `e`; `q ← p_vu(v, u, prev)`; if `q ≥ 0`, `p_ph(OUT[1], u + OUT[1]·v, prev)`. 400,000 calls.
 - `triple`: every three-node element, at `each`'s three places: `p_vu(v, u, −1)`, `p_c2()`, `p_ph(OUT[1], u +
-  OUT[1]·v, −1)` with the first call's `OUT[1]`.
+  OUT[1]·v, −1)` with the first call's `OUT[1]`; then at the three places `(−4.0e-15, w, (1 − w) + 4.0e-15)` for `w`
+  = 0.25, 0.5, 0.75, which lie on its side from `b` to `c` from outside it: `p_vu(v, u, e)`. 96 calls.
 - `refuse`, on a module with no sheet: `p_vu(1.0e-3, 0.0, −1)` (−2, why 1); `p_ph(101325.0, 0.0, −1)` (−2, 1);
   `p_tp(300.0, 101325.0)` (−2, 1); `p_lens(101325.0, 0)` (−2, 1); `p_c2()` (0.0, 1); `p_digest()` (0, 1);
   `p_boot(15)` (−2, 3). Then the sheet is written, and before each of the next boots one thing is changed and after
@@ -533,14 +539,27 @@ element is `w0·v_a + w1·v_b + w2·v_c`.
   `p_boot(148)` (−2, 7). A sheet of four nodes `(v, u, T, p)` = (1.0e-3, 0.0, 300.0, 1.0e5), (1.0e-3, 1.0e6, 310.0,
   2.0e5), (1.0, 1.0e6, 310.0, 2.0e5), (1.0, 0.0, 300.0, 1.0e5) and 300 elements of kind 0 and phase 1 on nodes 0,
   1, 2, 3, with no neighbour: `p_boot(10,944)` (−2, 8). The sheet again: `p_boot(2,118,808)` (31,098);
-  `p_boot(2,118,808)` (−2, 9). `p_vu(NaN, 0.0, −1)` (−2, 2); `p_vu(1.0e-3, +∞, −1)` (−2, 2); `p_ph(NaN, 0.0, −1)`
-  (−2, 2); `p_tp(NaN, 101325.0)` (−2, 2); `p_tp(300.0, −∞)` (−2, 2); `p_lens(NaN, 0)` (−2, 2); `p_lens(101325.0,
-  2)` (−2, 2). Then answers that are no refusal: `p_vu(1.0e-3, 0.0, −1)` (an element: the liquid); the same with
-  the hint 99,999 and with the hint −7 (the same element); `p_vu(1.0e9, 0.0, −1)` (−1); `p_c2()` (0.0);
-  `p_ph(1.0e11, 0.0, −1)` (−1). `p_refusals` reads 28.
+  `p_boot(2,118,808)` (−2, 9). A state is read, for the refused reads after it to leave as it is: `p_vu(1.0e-3,
+  0.0, −1)` (an element: the liquid). `p_vu(NaN, 0.0, −1)` (−2, 2); `p_vu(1.0e-3, +∞, −1)` (−2, 2); `p_ph(NaN, 0.0,
+  −1)` (−2, 2); `p_tp(NaN, 101325.0)` (−2, 2); `p_tp(300.0, −∞)` (−2, 2); `p_lens(NaN, 0)` (−2, 2);
+  `p_lens(101325.0, 2)` (−2, 2). Then answers that are no refusal: `p_vu(1.0e-3, 0.0, 99999)` and `p_vu(1.0e-3,
+  0.0, −7)` (the first read's element); `p_vu(1.0e9, 0.0, −1)` (−1); `p_c2()` (0.0); `p_ph(1.0e11, 0.0, −1)` (−1).
+  35 calls; `p_refusals` reads 28.
+- `bent`, on a module with no sheet. Every element of the sheet is convex (P3), so on the sheet the two roots of
+  B5's `inv` never both pass and no read of it shows their order. A sheet of four nodes `(v, u, T, p)` = (1.0e-3,
+  0.0, 300.0, 1.0e5), (3.0e-3, 0.0, 310.0, 2.0e5), (1.6e-3, 3.0e5, 320.0, 3.0e5), (1.0e-3, 1.0e6, 330.0, 4.0e5) and
+  one element of kind 0 and phase 1 on nodes 0, 1, 2, 3, with no neighbour: its corner `c` lies inside the triangle
+  of the other three, and the places near `c` are covered twice. `p_boot(180)` (1). The place (1.66e-3, 3.3e5) is
+  0.33 of the box along each axis: `k2 = −0.7`, `k1 = 1`, `k0 = −0.33`, and the two roots are `t = 0.66/(1 +
+  √0.076)` = 0.5173707 and `(1 + √0.076)/1.4` = 0.9112007, with `s = t` at each. `p_vu(1.66e-3, 3.3e5, 0)` (0, at
+  the first root, by the hint's test); `p_c2()`; `p_ph(OUT[1], 3.3e5 + OUT[1]·1.66e-3, 0)` (0); `p_vu(1.66e-3,
+  3.3e5, −1)` (0, at the first root, by the search's test); `p_vu(2.2e-3, 6.0e5, −1)` (−1: past the fold no root
+  is real); `p_digest()`. 7 calls.
+
+The twelve scripts make 1,102,876 calls.
 
 **B13. The records** (`PINS5P_SHAPE.md`). The sheet's length, sha256, `nn`, `ne` and `p_digest`. *In full*, after
-each call of `heat`, `press`, `scenes`, `lines`, `edge`, `triple` and `refuse`: its return and the readings
+each call of `heat`, `press`, `scenes`, `lines`, `edge`, `triple`, `refuse` and `bent`: its return and the readings
 `p_last`, `p_refusals`, `p_why`, `p_tph`, the fourteen `p_out`, the five `p_count`, `p_kind` and the three
 `p_phase`. *Hashed*, for `each`, `search`, `corners` and `chain`: one FNV-1a 64 (B11's) that takes, after each
 call, its return (four bytes, or `p_c2`'s eight), `p_last` (four bytes), `p_tph` and the fourteen `p_out`, each
@@ -574,13 +593,13 @@ digits).
 
 | test | green iff |
 |---|---|
-| P0 the referee | (a) every pin file from `pins5.json` to `pins5t.json`, written again by the changed referee, is byte-unchanged (`kernel5t_ref`'s C0 on this referee), and `pins5p.json` is what this reader computes; (b) *the two inverses agree*: for every answered read of `each`, the state read by volume and energy and the state read again by its own pressure and enthalpy have temperatures within `4.0e-9·ΔT` and volumes within `4.0e-9·Δv`, `ΔT` and `Δv` the element's own ranges; (c) *the forward map*: at the nine places of every four-node element the read gives back the place: `OUT[3]` and `OUT[4]` within 1.0e-9 of `s` and `t`, in elements of shape 0; (d) no `OUT` is a NaN in any script |
+| P0 the referee | (a) every pin file from `pins5.json` to `pins5t.json`, written again by the changed referee, is byte-unchanged (`kernel5t_ref`'s C0 on this referee), and `pins5p.json` is what this reader computes; (b) *the two inverses agree*: for every answered read of `each`, the state read by volume and energy and the state read again by its own pressure and enthalpy have temperatures within `4.0e-9·ΔT` and volumes within `4.0e-9·Δv`, `ΔT` and `Δv` the element's own ranges; (c) *the forward map*: at the nine places of every four-node element the read gives back the place: `OUT[3]` and `OUT[4]` within 1.0e-9 of `s` and `t`, in elements of shape 0; (d) no `OUT` is a NaN in any script; (e) on `bent`'s sheet the place covered twice is read within 1e-12 of B5's first root, by the hint and by the search |
 | P1 bits | the module equals the referee's pins after every call of every script of B12: each record in full, each hash, the counts, the digest |
 | P2 nothing moved | the four older modules and their fragments are the committed bytes; `gate5t.mjs --no-cost` on `kernel_s5p.wasm` reads C1 to C6 green with no sheet booted; in every script the memory below 0x23B0000 is the same before the boot and after the last call, the sheet's bytes in memory are the file's, the regions from `$PSHP5` up are after the last call what they were after the boot, and every byte of `$PH5`'s region that B2 does not name is 0 |
 | P3 the sheet | from the file's bytes and from memory after the boot, in the gate's own arithmetic: (a) the file's sha256 is §1's; (b) every index and field as B4 demands; a neighbour is what B3 says; no two nodes are the side of more than two elements; in every element of shape 0 the four corner triangles `abd`, `bca`, `cdb`, `dac` have areas of one sign in the plane of volume and energy, none 0, and every three-corner element and triangle has an area that is not 0; (c) by bits: in a two-phase element `T` and `p` are equal at `a` and `d` and at `b` and `c`; in a triangle at all three nodes; and at any two nodes that are one place; (d) the shapes, `HLO`, `HHI`, the bounds and the seven words in memory are the gate's own by bits, and so are both grids' starts and lists and every row of the table, with every byte of the table's region past the last element's row 0, after the boot of every script and after `refuse`'s last boot, which follows fourteen refused ones; (e) at every steam and liquid node the gate's IAPWS-95 at the node's density and temperature gives its `u` within 1e-11 of `abs(u) + R·T` and its `p` within 1e-11 of the sum of the sizes of the terms it is summed from, or within 1e-6 of `p` at a node on a phase line; at the two ends of every boiling tie-line the two phases' Gibbs energies are equal within 1e-9 of `R·T`; (f) *Clapeyron*: in every two-phase element the line's slope between its rows, `(p_b − p_a)/(T_b − T_a)`, is not under the lesser nor over the greater of the two rows' own `Δh/(T·Δv)` by more than 1e-5 of the greater's size; at the dome's top, the one row whose two corners are one place, `Δv` is 0 and the row's own slope is the gate's IAPWS-95 slope of the pressure with the temperature at that volume, a central difference over 2e-4 K; the one element of the liquid with ice VII between 354.473 K and 354.973 K, which holds the declared step, by 1e-3; (g) at the middle of every steam and liquid element of one phase the sheet's temperature is within 0.1 K of the gate's IAPWS-95 solved for the temperature at the same volume and energy; 0.246 K where the element lies between the rows at 646.85 K and 647.096 K |
-| P4 the reads | in the gate's own arithmetic, at every answered call of `each`, `search`, `corners`, `chain` and `edge`: (a) the answer gives the question back: for a read by volume and energy `abs(Σ OUT[5+k]·OUT[8+k] − v) ≤ 4.0e-9·Δv` and the same with the energies and `u`, `Δv` and `Δu` the element's box; for a read by pressure and enthalpy `abs(Σ OUT[5+k]·(OUT[11+k] + p·OUT[8+k]) − h) ≤ 4.0e-9·(HHI − HLO)`, and `OUT[1]` is `p` within 4.0e-9 of the element's range of pressure; (b) each share is from 0 to 1 and the three sum to 1 within 2^−50, or within `1.0e-9 + 2^−50` in a triangle whose first share was held at 0; (c) `OUT[0]` is not under the least nor over the greatest `T` of the element's nodes by more than 1e-12 of it; (d) in `each`, every read with a hint returns the hint, every read with none at a middle returns its element, every read by pressure and enthalpy returns the element the volume and energy gave, and `p_c2` is above 0 in every element of one phase; in steam and the liquid under 600 K its root is within 10% of the gate's IAPWS-95 sound speed; (e) in `edge`, `npass2` ends above 0, and in `chain`, `nnb` ends above 300,000 and `nsearch` at 0. The bar 4.0e-9 is the second width twice over: a point is accepted at most 1e-9 of the box outside, in each of `s` and `t`, and is then brought to the element's edge |
-| P5 the demo | `heat`: every read answers; from one read to the next the temperature never falls by more than 1e-8 K (the second width times the tallest element, 10 K); the reads inside ice Ih with the liquid stand within 1e-9 K of one temperature, which is within 0.1 K of 273.152519 K, and `scenes`' `p_lens(101325.0, 1)` gives a heat of melting, the difference of its two phases' `OUT[11+k] + p·OUT[8+k]`, within 0.5% of 333.43 kJ/kg; the reads inside steam with the liquid stand within 1e-9 K of one temperature, at which the gate's IAPWS-95 gives, at steam's volume, a pressure within 0.5% of 101,325 Pa, gives, solved for the liquid's density at 101,325 Pa, a volume within 1e-4 of the read's, and gives the two phases Gibbs energies equal within `(Δh/T)·0.1 K`. `press`: the liquid for `k` up to 24, ice VI from 25 to 53, ice VII from 54, and the density rises at every step. `scenes`: the first eleven answer within 1e-6 K of the temperature asked, the next four return −1, and the two lenses are steam with the liquid and ice Ih with the liquid. `triple`: each place reads its own element, the three shares within 1e-12 of the place's weights, `T` and `p` the triangle's by bits, `p_c2` 0.0; the eight triangles' `T` and `p` are §2's table to its digits. `lines`: steam's line is found at 49 of the 64 pressures and its temperature rises at every step; the melting line is found at 44, and its temperature falls at the first 35 steps and rises at the last 8 |
-| P6 the refusals | `refuse`: every return, `pwhy` and `prefusals` as B12 counts them; no refused call changes another word; after the boot refused with code 8 every word but those two is 0; after each of the fourteen refused boots no byte of the table is set |
+| P4 the reads | in the gate's own arithmetic, at every answered call of `each`, `search`, `corners`, `chain` and `edge`: (a) the answer gives the question back: for a read by volume and energy `abs(Σ OUT[5+k]·OUT[8+k] − v) ≤ 4.0e-9·Δv` and the same with the energies and `u`, `Δv` and `Δu` the element's box; for a read by pressure and enthalpy `abs(Σ OUT[5+k]·(OUT[11+k] + p·OUT[8+k]) − h) ≤ 4.0e-9·(HHI − HLO)`, and `OUT[1]` is `p` within 4.0e-9 of the element's range of pressure; (b) each share is from 0 to 1 and the three sum to 1 within 2^−50, or within `1.0e-9 + 2^−50` in a triangle whose first share was held at 0; (c) `OUT[0]` is not under the least nor over the greatest `T` of the element's nodes by more than 1e-12 of it; (d) in `each`, every read with a hint inside its element returns the hint, every read with none at a middle returns its element, every read by pressure and enthalpy returns the element the volume and energy gave, and `p_c2` is above 0 in every element of one phase; in steam and the liquid under 600 K its root is within 10% of the gate's IAPWS-95 sound speed; at the middle of the side from `b` to `c` of each of the 434 two-phase elements the read is no one-phase element's, and `p_c2` is 0.0 at one of them at least; no `p_c2` of any script is under 0; (e) in `edge`, `npass2` ends above 0 and `nhint` at 0, and each read with the hint is the read with none before it by bits; in `chain`, `nnb` ends above 300,000 and `nsearch` at 0; (f) in `lines`, of the 49 reads a thousandth over a lens's pressure 41 are answered by the lens's element, with `OUT[1]` the pressure asked by bits, `OUT[4]` 1, the shares 0 and 1 and the lens's temperature within 1e-9 of itself, and the other 8 by an element of one phase; (g) in `bent`, the read with the hint and the read with none are one state by bits, at a place within 1e-12 of B5's first root on each axis; the read by its pressure and enthalpy is that place within 1e-9; the place past the fold returns −1. The bar 4.0e-9 is the second width twice over: a point is accepted at most 1e-9 of the box outside, in each of `s` and `t`, and is then brought to the element's edge |
+| P5 the demo | `heat`: every read answers; from one read to the next the temperature never falls by more than 1e-8 K (the second width times the tallest element, 10 K); the reads inside ice Ih with the liquid stand within 1e-9 K of one temperature, which is within 0.1 K of 273.152519 K, and `scenes`' `p_lens(101325.0, 1)` gives a heat of melting, the difference of its two phases' `OUT[11+k] + p·OUT[8+k]`, within 0.5% of 333.43 kJ/kg; the reads inside steam with the liquid stand within 1e-9 K of one temperature, at which the gate's IAPWS-95 gives, at steam's volume, a pressure within 0.5% of 101,325 Pa, gives, solved for the liquid's density at 101,325 Pa, a volume within 1e-4 of the read's, and gives the two phases Gibbs energies equal within `(Δh/T)·0.1 K`. `press`: the liquid for `k` up to 24, ice VI from 25 to 53, ice VII from 54, and the density rises at every step. `scenes`: the first eleven answer within 1e-6 K of the temperature asked, the next four return −1, and the two lenses are steam with the liquid and ice Ih with the liquid. `triple`: each place reads its own element, the three shares within 1e-12 of the place's weights, `T` and `p` the triangle's by bits, `p_c2` 0.0; each of the 24 places on a side from outside it reads its hint, with the first share 0.0 by bits and `T` and `p` the triangle's by bits; the eight triangles' `T` and `p` are §2's table to its digits. `lines`: steam's line is found at 49 of the 64 pressures and its temperature rises at every step; the melting line is found at 44, and its temperature falls at the first 35 steps and rises at the last 8 |
+| P6 the refusals | `refuse`: every return, `pwhy` and `prefusals` as B12 counts them; no refused call changes another word, and seven of them are made while a state is held; after the boot refused with code 8 every word but those two is 0; after each of the fourteen refused boots no byte of the table is set |
 | P7 regime | no imports; the validator's flags pass; memory `1041 1041`; every base B1's; every region pairwise disjoint and inside the memory; the exports are the clock's and B1's |
 | P8 cost | the median time a read of B15's 2,097,152 of the pool is at most 48 ns |
 
@@ -593,11 +612,14 @@ at the dense side answered with the element's own pressure; `p_c2` with `p·pu +
 below; `p_tp` with 79 halvings; `p_tp` returning the warm end; `p_lens` mode 1 taking steam's elements; a node with
 `p = 0` booted; an element with `n1 = n0` booted; a sheet one byte short booted; a second boot not refused; the
 boot's counts not set to 0 before a grid is counted; a NaN read and not refused; a refused read clearing `OUT`; a
-read writing the clock's first word; the digest without `HHI`. Four of the table: a row's `c1` laid as `ex·fy +
-ey·fx`; the hint's test taking `gy` for `gx` in `k1`; the last element's row not laid; the table laid before a
-grid's list is counted. Three more, so that each part of P2 and P8 has a fault that turns it red: an older module
-with one byte changed; the clock's tick writing `$PH5`, read with `gate5t.mjs`; an idle loop in every read, read
-with the cost.
+read writing the clock's first word; the digest without `HHI`. Eleven of the table and the hint, whose test and
+state B8 writes a second time from the table's row: the hint's discriminant read with a 2; the hint's second root
+tried first; the hint's own width read as 1e-9; the hint's state with steam's pressure interpolated as the others',
+with a two-phase element's shares swapped, with slot 12 written with side `a`'s energy, and with `T_b` taken from
+the row's `u_b`; the hint's test taking `gy` for `gx` in `k1`; a row's `c1` laid as `ex·fy + ey·fx`; the first
+element's row not laid; the table laid before a grid's list is counted. Three more, so that each part of P2 and P8
+has a fault that turns it red: an older module with one byte changed; the clock's tick writing `$PH5`, read with
+`gate5t.mjs`; an idle loop in every read, read with the cost. 41 in all.
 
 ## 6. First measurements
 
@@ -622,5 +644,6 @@ before this brief (§2), on the arithmetic the referee and the kernel are built 
 3. Kernel text, by hand: `src_s5p/00_memory.wat`; `src_s5p/9e_phase5.wat`; `build_s5p.sh`.
 4. Tests: `iapws95.mjs`; `gate5p.mjs` (P1 to P7 in its own arithmetic); `bench5p.wat`, `step_time5p.mjs` and
    `examples/step_time5p.rs`; P8 on a quiet machine.
-5. Planted faults: `plants5p.mjs`, run once.
+5. Planted faults: `plants5p.mjs`, run until every fault is caught: each one that nothing catches is given its
+   test, and B12's scripts and the pins are written again once for all of them.
 6. Ship: `S5P_RESULTS.md`; the CI block; the register's statement; `CAMPAIGNS.md`; the sources read and credited.

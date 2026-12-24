@@ -17,11 +17,11 @@ pub const SHEET_NE: i32 = 31_098;
 pub const NAN_BITS: u64 = 0x7ff8_0000_0000_0000;
 
 /// B12's scripts, in the pins' order.
-pub const SCRIPTS: [&str; 11] = ["heat", "press", "scenes", "lines", "each", "search", "corners", "edge", "chain", "triple", "refuse"];
+pub const SCRIPTS: [&str; 12] = ["heat", "press", "scenes", "lines", "each", "search", "corners", "edge", "chain", "triple", "refuse", "bent"];
 
 /// The scripts recorded in full (B13); the others are hashed.
 pub fn in_full(name: &str) -> bool {
-    matches!(name, "heat" | "press" | "scenes" | "lines" | "edge" | "triple" | "refuse")
+    matches!(name, "heat" | "press" | "scenes" | "lines" | "edge" | "triple" | "refuse" | "bent")
 }
 
 /// A call's return: `p_c2`'s double, `p_digest`'s 64 bits, or an `i32`.
@@ -200,7 +200,8 @@ impl<'a> Run<'a> {
         Run { m: Phases::new(), name, full: in_full(name), calls: 0, ops: FNV0, fnv: FNV0, marks: Vec::new(), rows: Vec::new(), watch: None }
     }
 
-    /// A new reader with the sheet booted, as every script but `refuse` begins (the boot is no call of the script).
+    /// A new reader with the sheet booted, as every script but `refuse` and `bent` begins (the boot is no call of
+    /// the script).
     pub fn booted(name: &'static str, sheet: &Sheet) -> Run<'a> {
         let mut r = Run::new(name);
         let ne = r.m.p_boot(&sheet.bytes);
@@ -352,6 +353,12 @@ pub fn each_elements(r: &mut Run, sheet: &Sheet, range: std::ops::Range<usize>) 
                 }
             }
         }
+        // a two-phase element: the middle of its side from b to c, and the sound speed there
+        if sheet.els[e].kind == 1 {
+            let (v, u, _) = sheet.place4(e, 1.0, 0.5);
+            r.vu(v, u, e as i32);
+            r.c2();
+        }
     }
 }
 
@@ -364,11 +371,15 @@ pub fn script(name: &str, sheet: &Sheet, watch: Option<&mut dyn FnMut(&Call, Ret
 pub fn script_with(name: &str, sheet: &Sheet, plant: u32, watch: Option<&mut dyn FnMut(&Call, Ret, &Phases)>) -> Record {
     let name: &'static str = SCRIPTS.iter().copied().find(|n| *n == name).unwrap_or_else(|| panic!("no script {name}"));
     let ne = sheet.ne();
-    if name == "refuse" {
+    if name == "refuse" || name == "bent" {
         let mut r = Run::new(name);
         r.m.plant = plant;
         r.watch = watch;
-        refuse(&mut r, sheet);
+        if name == "refuse" {
+            refuse(&mut r, sheet);
+        } else {
+            bent(&mut r);
+        }
         return r.finish();
     }
     let mut r = Run::booted(name, sheet);
@@ -399,7 +410,11 @@ pub fn script_with(name: &str, sheet: &Sheet, plant: u32, watch: Option<&mut dyn
         "lines" => {
             let mut p = 0.5;
             for _ in 0..64 {
-                r.lens(p, 0);
+                if r.lens(p, 0) >= 0 {
+                    // the dense side of the lens at a pressure a thousandth higher: the step of B7
+                    let pp = p * 1.001;
+                    r.ph(pp, r.out(12) + pp * r.out(9), -1);
+                }
                 r.lens(p, 1);
                 p *= 1.4375;
             }
@@ -447,6 +462,7 @@ pub fn script_with(name: &str, sheet: &Sheet, plant: u32, watch: Option<&mut dyn
                     };
                     let (v, u, _) = sheet.place4(e, s, t);
                     r.vu(v, u, -1);
+                    r.vu(v, u, e as i32);
                 }
             }
         }
@@ -485,6 +501,11 @@ pub fn script_with(name: &str, sheet: &Sheet, plant: u32, watch: Option<&mut dyn
                     r.c2();
                     r.ph(p, u + p * v, -1);
                 }
+                // the side from b to c from outside it: the first share is held at 0 (B6)
+                for w1 in [0.25, 0.5, 0.75] {
+                    let (v, u) = sheet.place3(e, -4.0e-15, w1, (1.0 - w1) + 4.0e-15);
+                    r.vu(v, u, e as i32);
+                }
             }
         }
         _ => unreachable!(),
@@ -492,21 +513,50 @@ pub fn script_with(name: &str, sheet: &Sheet, plant: u32, watch: Option<&mut dyn
     r.finish()
 }
 
+fn small_head(nn: u32, ne: u32) -> Vec<u8> {
+    let mut b = b"HSHEET05".to_vec();
+    b.extend_from_slice(&nn.to_le_bytes());
+    b.extend_from_slice(&ne.to_le_bytes());
+    b
+}
+
+fn small_node(b: &mut Vec<u8>, n: [f64; 4]) {
+    n.iter().for_each(|x| b.extend_from_slice(&x.to_le_bytes()));
+}
+
+fn small_elem(b: &mut Vec<u8>, n: [i32; 4], kind: u8, ph: [i8; 3]) {
+    n.iter().for_each(|x| b.extend_from_slice(&x.to_le_bytes()));
+    b.push(kind);
+    ph.iter().for_each(|x| b.push(*x as u8));
+    (0..4).for_each(|_| b.extend_from_slice(&(-1i32).to_le_bytes()));
+}
+
+/// The sheet of `bent` (B12): one element of the liquid whose corner `c` lies inside the triangle of the other
+/// three, so that the places near `c` are covered twice and the four-corner inverse has two roots that pass.
+pub fn bent_sheet() -> Vec<u8> {
+    let mut b = small_head(4, 1);
+    for n in [[1.0e-3, 0.0, 300.0, 1.0e5], [3.0e-3, 0.0, 310.0, 2.0e5], [1.6e-3, 3.0e5, 320.0, 3.0e5], [1.0e-3, 1.0e6, 330.0, 4.0e5]] {
+        small_node(&mut b, n);
+    }
+    small_elem(&mut b, [0, 1, 2, 3], 0, [1, -1, -1]);
+    b
+}
+
+/// `bent` (B12): the bent sheet booted, and its covered-twice place read by the hint's test and by the search's.
+fn bent(r: &mut Run) {
+    r.boot(&bent_sheet());
+    r.vu(1.66e-3, 3.3e5, 0);
+    r.c2();
+    let p = r.out(1);
+    r.ph(p, 3.3e5 + p * 1.66e-3, 0);
+    r.vu(1.66e-3, 3.3e5, -1);
+    r.vu(2.2e-3, 6.0e5, -1);
+    r.digest();
+}
+
 /// The two small sheets of `refuse` (B12): one with no volume above `V0`, one whose lists pass their region.
 pub fn small_sheets() -> (Vec<u8>, Vec<u8>) {
-    let head = |nn: u32, ne: u32| {
-        let mut b = b"HSHEET05".to_vec();
-        b.extend_from_slice(&nn.to_le_bytes());
-        b.extend_from_slice(&ne.to_le_bytes());
-        b
-    };
-    let node = |b: &mut Vec<u8>, n: [f64; 4]| n.iter().for_each(|x| b.extend_from_slice(&x.to_le_bytes()));
-    let elem = |b: &mut Vec<u8>, n: [i32; 4], kind: u8, ph: [i8; 3]| {
-        n.iter().for_each(|x| b.extend_from_slice(&x.to_le_bytes()));
-        b.push(kind);
-        ph.iter().for_each(|x| b.push(*x as u8));
-        (0..4).for_each(|_| b.extend_from_slice(&(-1i32).to_le_bytes()));
-    };
+    let (head, node, elem) = (small_head, small_node, small_elem);
     let mut a = head(3, 1);
     for (v, u) in [(1.0e-3, 0.0), (1.5e-3, 0.0), (1.0e-3, 1.0e3)] {
         node(&mut a, [v, u, 300.0, 1.0e5]);
@@ -560,6 +610,8 @@ fn refuse(r: &mut Run, sheet: &Sheet) {
     r.boot(&wide);
     r.boot(b);
     r.boot(b);
+    // a state is read first, so that the refused reads after it have words to leave as they are
+    r.vu(1.0e-3, 0.0, -1);
     r.vu(nan, 0.0, -1);
     r.vu(1.0e-3, f64::INFINITY, -1);
     r.ph(nan, 0.0, -1);
@@ -567,7 +619,6 @@ fn refuse(r: &mut Run, sheet: &Sheet) {
     r.tp(300.0, f64::NEG_INFINITY);
     r.lens(nan, 0);
     r.lens(101325.0, 2);
-    r.vu(1.0e-3, 0.0, -1);
     r.vu(1.0e-3, 0.0, 99_999);
     r.vu(1.0e-3, 0.0, -7);
     r.vu(1.0e9, 0.0, -1);

@@ -8,7 +8,8 @@
 //! range of volume; (c) the forward map: at the nine places of every four-node element of shape 0 the read gives
 //! back the place within 1.0e-9; (d) no `OUT` is a NaN in any script. Beside them: the scripts make B12's numbers
 //! of calls, `refuse` is the brief's list and no refused call moves another word, the demo's readings that need
-//! no second formulation are held to P5's bars on the referee, and the referee's three planted faults are caught.
+//! no second formulation are held to P5's bars on the referee, the bent sheet's covered-twice place is read at
+//! B5's first root, and the referee's four planted faults are caught.
 //!
 //! ```text
 //! cargo test --release -p holon-kernel-ref --test kernel5p_ref -- --nocapture --test-threads=1
@@ -194,9 +195,9 @@ fn p0c_the_forward_map_gives_the_place_back() {
 /// A script's record, the calls after which an `OUT` is a NaN, and the refused calls that moved another word.
 fn played(sheet: &Sheet, name: &str, plant: u32) -> (Record, u64, u64) {
     let (mut nans, mut moved) = (0u64, 0u64);
-    // a script but `refuse` begins on a booted reader: the words before its first call are that reader's
+    // a script but `refuse` and `bent` begins on a booted reader: the words before its first call are that reader's
     let mut first = Phases::new();
-    if name != "refuse" {
+    if name != "refuse" && name != "bent" {
         first.p_boot(&sheet.bytes);
     }
     let mut before: (i32, Vec<u64>) = (0, first.words());
@@ -217,18 +218,19 @@ fn played(sheet: &Sheet, name: &str, plant: u32) -> (Record, u64, u64) {
 }
 
 /// B12's numbers of calls.
-const CALLS: [(&str, u64); 11] = [
+const CALLS: [(&str, u64); 12] = [
     ("heat", 8_194),
     ("press", 151),
     ("scenes", 32),
-    ("lines", 128),
-    ("each", 621_840),
+    ("lines", 177),
+    ("each", 622_708),
     ("search", 39_993),
     ("corners", 31_227),
-    ("edge", 128),
+    ("edge", 256),
     ("chain", 400_000),
-    ("triple", 72),
+    ("triple", 96),
     ("refuse", 35),
+    ("bent", 7),
 ];
 
 /// The scripts whose reads search the whole sheet many times over: left to the release build.
@@ -265,11 +267,17 @@ fn the_scripts_counts_are_the_searches_they_ask_for() {
         return;
     }
     let sheet = sheet();
-    // each: every hinted read is the hint's; every read with none is one search
+    // each: every hinted read inside an element is the hint's; every read with none is one search; the read at
+    // the middle of a two-phase element's side from b to c is the hint's, a neighbour's, or a search's where the
+    // side is one place
     let each = script("each", &sheet, None);
     let four = (0..sheet.ne()).filter(|e| sheet.four(*e)).count() as i64;
     let three = sheet.ne() as i64 - four;
-    assert_eq!(each.counts, [18 * four + 3 * three, 0, four + three, 0, 0], "each");
+    let two = sheet.els.iter().filter(|el| el.kind == 1).count() as i64;
+    assert_eq!(two, 434, "the sheet's two-phase elements");
+    assert_eq!(each.counts[0] + each.counts[1] + each.counts[2], 19 * four + 4 * three + two, "each: {:?}", each.counts);
+    assert!(each.counts[0] >= 18 * four + 3 * three && each.counts[2] >= four + three, "each: {:?}", each.counts);
+    assert_eq!(each.counts[3..], [0, 0], "each: no read at the second width and none off the sheet");
     // chain: no search and no read off the sheet
     let chain = script("chain", &sheet, None);
     assert!(chain.counts[1] > 300_000 && chain.counts[2] == 0 && chain.counts[4] == 0, "chain: {:?}", chain.counts);
@@ -312,6 +320,7 @@ fn refuse_is_the_briefs_list() {
         (i(-2), 8),
         (i(SHEET_NE), 8),
         (i(-2), 9),
+        (None, 9),
         (i(-2), 2),
         (i(-2), 2),
         (i(-2), 2),
@@ -319,7 +328,6 @@ fn refuse_is_the_briefs_list() {
         (i(-2), 2),
         (i(-2), 2),
         (i(-2), 2),
-        (None, 2),
         (None, 2),
         (None, 2),
         (i(-1), 2),
@@ -341,14 +349,20 @@ fn refuse_is_the_briefs_list() {
     let after8 = &rec.full[19];
     assert!(after8.last == -1 && after8.tph == 0.0 && after8.out.iter().all(|x| x.to_bits() == 0) && after8.counts == [0; 5] && after8.kind == -1);
     // the three reads of one place are one element of the liquid
-    let e = match rec.full[29].ret {
+    let e = match rec.full[22].ret {
         Ret::I(e) if e >= 0 => e,
         r => panic!("refuse: p_vu(1.0e-3, 0.0, -1) is {r:?}"),
     };
-    for k in 29..32 {
+    for k in [22, 30, 31] {
         assert_eq!(rec.full[k].ret, Ret::I(e));
         assert_eq!((rec.full[k].kind, rec.full[k].phase), (0, [1, -1, -1]), "the liquid");
     }
+    // the seven refused reads after the first of them leave its state as it is
+    for k in 23..30 {
+        assert_eq!(rec.full[k].ret, Ret::I(-2));
+        assert!(rec.full[k].last == e && rec.full[k].out.iter().zip(&rec.full[22].out).all(|(x, y)| x.to_bits() == y.to_bits()), "refuse: call {k} moved the state");
+    }
+    assert!(rec.full[22].out[0] > 0.0);
     assert_eq!(rec.refusals, 28);
     println!("refuse: 35 calls as B12 lists them; p_refusals reads 28; the liquid's element is {e}");
 }
@@ -417,6 +431,7 @@ fn the_demo_reads_as_p5_writes_it() {
     // triple: the calls of a place are the read, the sound speed and the read by pressure and enthalpy
     let triple = script("triple", &sheet, None);
     let mut k = 0;
+    let mut held = 0;
     let mut worst = 0.0f64;
     for e in (0..sheet.ne()).filter(|e| !sheet.four(*e)) {
         let a = &sheet.nodes[sheet.els[e].n[0] as usize];
@@ -430,16 +445,55 @@ fn the_demo_reads_as_p5_writes_it() {
             assert_eq!(c.ret, Ret::F(0.0), "triple: p_c2 in element {e}");
             k += 3;
         }
+        // the side from b to c from outside it: the hint answers, with its first share held at 0
+        for _ in 0..3 {
+            let f = &triple.full[k];
+            assert_eq!(int(f.ret), e as i32, "triple: a place on element {e}'s side reads another");
+            assert_eq!(f.out[5].to_bits(), 0, "triple: element {e}'s first share on its side is {:e}", f.out[5]);
+            assert!(f.out[6] > 0.0 && f.out[7] > 0.0 && (f.out[6] + f.out[7] - 1.0).abs() <= 1.0e-9, "triple: element {e}'s shares on its side");
+            held += 1;
+            k += 1;
+        }
     }
-    assert_eq!(k, 72);
+    assert_eq!((k, held), (96, 24));
     assert!(worst <= 1.0e-12, "triple: a share is {worst:e} off its weight");
-    println!("triple: eight triangles, each place read in its own element, the shares within {worst:.2e} of the weights, T and p the triangle's by bits, p_c2 0.0");
+    println!("triple: eight triangles, each place read in its own element, the shares within {worst:.2e} of the weights, T and p the triangle's by bits, p_c2 0.0; the 24 places on a side from outside read their hint with the first share 0");
 
     // lines
     let lines = script("lines", &sheet, None);
-    let found = |mode: usize| -> Vec<f64> { lines.full.iter().skip(mode).step_by(2).filter(|f| int(f.ret) >= 0).map(|f| f.out[0]).collect() };
-    let (steam, melt) = (found(0), found(1));
+    let (mut steam, mut melt) = (Vec::new(), Vec::new());
+    // the reads at a pressure a thousandth over a lens's: in the step, past it, and off the sheet
+    let (mut step, mut past, mut off) = (0, 0, 0);
+    let mut it = lines.full.iter();
+    let mut p = 0.5f64;
+    for _ in 0..64 {
+        let l0 = it.next().expect("lines: the lens of steam");
+        if int(l0.ret) >= 0 {
+            steam.push(l0.out[0]);
+            let f = it.next().expect("lines: the read after a lens");
+            let pp = p * 1.001;
+            if int(f.ret) < 0 {
+                off += 1;
+            } else if int(f.ret) == int(l0.ret) {
+                // the step of B7: the lens's element at its dense side, with the pressure asked
+                assert_eq!(f.out[1].to_bits(), pp.to_bits(), "lines: the step's pressure at {p} Pa");
+                assert!(f.out[5] == 0.0 && f.out[6] == 1.0 && f.out[4] == 1.0, "lines: the step's shares at {p} Pa");
+                step += 1;
+            } else {
+                assert!(f.kind == 0, "lines: past the step at {p} Pa the read is of one phase");
+                past += 1;
+            }
+        }
+        let l1 = it.next().expect("lines: the lens of the liquid with an ice");
+        if int(l1.ret) >= 0 {
+            melt.push(l1.out[0]);
+        }
+        p *= 1.4375;
+    }
+    assert!(it.next().is_none(), "lines: a call past the 64 pressures");
     assert_eq!((steam.len(), melt.len()), (49, 44), "lines: the pressures at which a line is found");
+    println!("lines: of the 49 reads a thousandth over a lens's pressure, {step} fall in the step, {past} past it and {off} off the sheet");
+    assert_eq!((step, past, off), (41, 8, 0), "lines: the reads in the step");
     assert!(steam.windows(2).all(|w| w[1] > w[0]), "lines: steam's line does not rise at every step");
     assert!(melt.windows(2).take(35).all(|w| w[1] < w[0]) && melt.windows(2).skip(35).all(|w| w[1] > w[0]), "lines: the melting line");
     assert_eq!(melt.windows(2).skip(35).count(), 8);
@@ -447,6 +501,44 @@ fn the_demo_reads_as_p5_writes_it() {
 }
 
 // ---------------------------------------------------------------------------------------------- the referee's planted faults
+
+// ---------------------------------------------------------------------------------------------- the bent sheet
+
+/// B5's first root at the bent sheet's covered-twice place: `hx = hy = 0.33`, `k2 = -0.7`, `k1 = 1`, `k0 = -0.33`,
+/// so `t = k0 / q = 0.66 / (1 + sqrt(0.076))`, and `s` the same.
+fn bent_first_root() -> f64 {
+    0.66 / (1.0 + 0.076f64.sqrt())
+}
+
+/// `bent` on a reader with `plant`: the two reads by volume and energy at the covered-twice place.
+fn bent_roots(sheet: &Sheet, plant: u32) -> (Record, [f64; 2]) {
+    let rec = script_with("bent", sheet, plant, None);
+    assert_eq!(rec.full.len(), 7);
+    assert_eq!(rec.full[0].ret, Ret::I(1), "bent: the boot");
+    for k in [1, 3, 4] {
+        assert_eq!(rec.full[k].ret, Ret::I(0), "bent: call {k}");
+        assert!((rec.full[k].out[3] - rec.full[k].out[4]).abs() <= 1.0e-12, "bent: call {k}'s place is on the diagonal");
+    }
+    assert_eq!(rec.full[5].ret, Ret::I(-1), "bent: the place past the fold");
+    let roots = [rec.full[1].out[3], rec.full[4].out[3]];
+    (rec, roots)
+}
+
+#[test]
+fn bent_takes_the_first_root() {
+    let sheet = sheet();
+    let (rec, roots) = bent_roots(&sheet, 0);
+    let first = bent_first_root();
+    let second = (1.0 + 0.076f64.sqrt()) / 1.4;
+    assert!(second <= 1.0 && second - first > 0.3, "the two roots {first} and {second} are both a place of the element");
+    for r in roots {
+        assert!((r - first).abs() <= 1.0e-12, "bent: the place read is {r}, B5's first root {first}");
+    }
+    // the read by pressure and enthalpy of the state the first read gave is the same place
+    assert!((rec.full[3].out[3] - first).abs() <= 1.0e-9 && (rec.full[3].out[0] - rec.full[1].out[0]).abs() <= 1.0e-9, "bent: the read by pressure and enthalpy");
+    assert_eq!(rec.refusals, 0);
+    println!("bent: the place covered twice reads s = t = {:.15}, B5's first root (the second is {second:.15}), by the hint and by the search; {:.6} K there; the place past the fold is off the sheet", roots[0], rec.full[1].out[0]);
+}
 
 #[test]
 fn the_referees_planted_faults_are_caught() {
@@ -461,8 +553,12 @@ fn the_referees_planted_faults_are_caught() {
     let name = if release() { "corners" } else { "edge" };
     let (_, nans, _) = played(&sheet, name, 3);
     assert!(nans > 0 || !release(), "plant 3 is not caught");
+    // 4: the second root of the four-corner inverse tried first: the bent sheet's place reads the other root
+    let (_, roots) = bent_roots(&sheet, 4);
+    assert!(roots.iter().all(|r| (r - bent_first_root()).abs() > 0.3), "plant 4 is not caught: {roots:?}");
+    println!("the fourth: the second root tried first reads the bent sheet's place at s = {:.6}, not {:.6}", roots[0], bent_first_root());
     println!(
-        "the referee's three planted faults are caught: steam's pressure interpolated as a solid's (the two inverses: {} of {} states outside the bar, {} off the sheet, {} in another element; the worst temperature {:.3e} of a range), the discriminant with a 2 ({} of {} places not given back), no guard at a doubled corner ({nans} calls of {name} leave a NaN)",
+        "the referee's first three planted faults are caught: steam's pressure interpolated as a solid's (the two inverses: {} of {} states outside the bar, {} off the sheet, {} in another element; the worst temperature {:.3e} of a range), the discriminant with a 2 ({} of {} places not given back), no guard at a doubled corner ({nans} calls of {name} leave a NaN)",
         inv.bad, inv.pairs, inv.off, inv.other, inv.worst_t, f.bad, f.places
     );
 }

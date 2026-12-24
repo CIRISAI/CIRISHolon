@@ -147,7 +147,7 @@ pub struct Phases {
     pub tests: u64,
     /// A fault planted by a test: 0 none; 1 steam's pressure is interpolated as the other phases' are; 2 the
     /// discriminant of the four-corner inverse is read as `k1 k1 - 2 k0 k2`; 3 the place of a three-corner element
-    /// is divided with no guard at its doubled corner.
+    /// is divided with no guard at its doubled corner; 4 the four-corner inverse tries its second root first.
     pub plant: u32,
 }
 
@@ -472,7 +472,7 @@ impl Phases {
         w = w.sqrt();
         let q = -0.5 * (k1 + if k1 < 0.0 { -w } else { w });
         for r in 0..2 {
-            let t = if r == 0 { k0 / q } else { q / k2 };
+            let t = if (r == 0) != (self.plant == 4) { k0 / q } else { q / k2 };
             let (qx, qy) = (ex + gx * t, ey + gy * t);
             let s = if qx.abs() > qy.abs() { (hx - fx * t) / qx } else { (hy - fy * t) / qy };
             if s >= -eps && s <= 1.0 + eps && t >= -eps && t <= 1.0 + eps {

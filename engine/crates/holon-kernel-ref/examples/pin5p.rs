@@ -1,6 +1,6 @@
 //! Writes S5p's pins (`engine/kernel/briefs/PHASES.md`, B13): `engine/kernel/pins5p.json`, the scripts `heat`,
-//! `press`, `scenes`, `lines`, `each`, `search`, `corners`, `edge`, `chain`, `triple` and `refuse` run on the
-//! referee's reader (`holon_kernel_ref::water5::phase`, `water5p`). The shape of the pins is
+//! `press`, `scenes`, `lines`, `each`, `search`, `corners`, `edge`, `chain`, `triple`, `refuse` and `bent` run on
+//! the referee's reader (`holon_kernel_ref::water5::phase`, `water5p`). The shape of the pins is
 //! `kernel/PINS5P_SHAPE.md`.
 //!
 //! ```text

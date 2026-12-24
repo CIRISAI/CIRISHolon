@@ -1,7 +1,38 @@
-//! F2's flags (`src/run.rs`): the recipe at any length, and the refusals.
+//! F2's flags (`src/run.rs`): the recipe at any length, the refusals, and that the scores at named steps leave every
+//! weight bit where a run without them leaves it. Runs are a few steps on the made text (`tests/common`).
 
-use holon_reason_train::run::{Length, Plan};
-use holon_reason_train::train::{rate, recipe_at, RECIPE};
+mod common;
+
+use common::{made_text, saved_digest};
+use holon_reason_train::beat::Arm;
+use holon_reason_train::data::{Source, Text};
+use holon_reason_train::run::{run, Length, Plan};
+use holon_reason_train::train::{rate, recipe_at, Model, RECIPE};
+use std::path::PathBuf;
+
+fn made() -> Text {
+    Text { bytes: made_text(), source: Source::Valid, offset: 0 }
+}
+
+fn plan(arm: Arm, length: Length, score_at: &[usize]) -> Plan {
+    Plan {
+        arm,
+        seed: 7,
+        length,
+        valid: PathBuf::from("unused"),
+        score: None,
+        out: None,
+        score_at: score_at.to_vec(),
+    }
+}
+
+/// A run's printed lines and its weights' digest.
+fn run_it(p: &Plan, text: &Text, score: Option<&Text>) -> (Vec<String>, String) {
+    let mut lines = Vec::new();
+    let mut m = run(p, text, score, &mut |l| lines.push(l));
+    let d = saved_digest(m.params(), "run");
+    (lines, d)
+}
 
 fn args(s: &str) -> Vec<String> {
     s.split_whitespace().map(String::from).collect()
@@ -52,6 +83,8 @@ fn the_flags_and_their_refusals() {
     assert_eq!((p.length, p.length.recipe().steps, p.length.steps()), (Length::Recipe(375), 375, 375));
     assert_eq!(p.length.file_name("e", 3), "arm_e.s3.r375.bin");
     assert!(Plan::parse(&args(&format!("{base} --recipe-steps 101"))).is_ok());
+    let p = Plan::parse(&args(&format!("{base} --score s.bin --steps 25 --score-at 25,0,10,10"))).unwrap();
+    assert_eq!(p.score_at, vec![0, 10, 25]);
     for bad in [
         format!("{base} --recipe-steps 100"),
         format!("{base} --recipe-steps 375 --steps 25"),
@@ -61,7 +94,27 @@ fn the_flags_and_their_refusals() {
         format!("{base} --seed 4"),
         "--arm v6 --seed 1 --valid v.txt".to_string(),
         "--arm a --seed 1".to_string(),
+        format!("{base} --score-at 2"),
+        format!("{base} --score s.bin --steps 25 --score-at 10,26"),
+        format!("{base} --score s.bin --score-at 1,x"),
     ] {
         assert!(Plan::parse(&args(&bad)).is_err(), "{bad}");
     }
+}
+
+/// `--score-at` leaves the weights' bits as a run without it leaves them (cut after step 1 and carried on), and its
+/// score at the last step is the run's final score. A score is 400 forward passes, so one run holds the three.
+#[test]
+fn scores_at_named_steps_move_no_weight() {
+    let (text, sc) = (made(), made());
+    let (_, plain) = run_it(&plan(Arm::Shared, Length::Cut(3), &[]), &text, None);
+    let (lines, scored) = run_it(&plan(Arm::Shared, Length::Cut(3), &[1, 3]), &text, Some(&sc));
+    assert_eq!(scored, plain, "--score-at moved a weight");
+    let at = |s: usize| lines.iter().filter(|l| l.starts_with(&format!("score at step {s}: "))).count();
+    assert_eq!((at(0), at(1), at(2), at(3)), (0, 1, 0, 1), "{lines:?}");
+    let fin = lines.iter().find(|l| l.contains("bits a character on ORIGIN-1's scoring text")).unwrap();
+    let x = fin.rsplit(": ").next().unwrap().split(' ').next().unwrap();
+    let line = lines.iter().find(|l| l.starts_with("score at step 3: ")).unwrap();
+    assert_eq!(line, &format!("score at step 3: {x} bits a character"));
+    println!("{line}; {fin}");
 }

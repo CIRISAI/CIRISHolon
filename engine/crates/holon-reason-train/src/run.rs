@@ -2,7 +2,7 @@
 //!
 //! ```text
 //! f2 train --arm a|b|c|d|e --seed S --valid TinyStories-valid.txt [--score SCORE_RANGE] [--out DIR]
-//!          [--steps M | --recipe-steps N]
+//!          [--steps M | --recipe-steps N] [--score-at S1,S2,...]
 //! ```
 //!
 //! - `--steps M`: the first `M` steps of the 1,500-step recipe (the cosine over 1,500); the weights are written to
@@ -10,6 +10,10 @@
 //! - `--recipe-steps N`: ORIGIN-1's recipe at `N` steps ([`train::recipe_at`]: warm-up 100 steps, the cosine over
 //!   `N`), all `N` steps; the weights are written to `arm_<tag>.s<seed>.r<N>.bin`. Refused with `--steps`, and for
 //!   `N` under 101.
+//! - `--score-at S1,S2,...`: prints `score at step S: X bits a character`, the same 400-window score as the final
+//!   one, on the weights after `S` steps (0 is the start). The run is cut at each `S` and carried on with the same
+//!   Adam state and the same window stream, so every weight bit is the bit of a run without the flag. Needs
+//!   `--score`; a step past the run's end is refused.
 //!
 //! The start is drawn from the stream (`seed`, "init") and the windows from (`seed`, "windows") by `draw_full`, so a
 //! seed's arms see the same windows whatever the arm draws at its start.
@@ -62,9 +66,11 @@ pub struct Plan {
     /// `--score`: ORIGIN-1's scoring text.
     pub score: Option<PathBuf>,
     pub out: Option<PathBuf>,
+    /// `--score-at`: the steps after which the run is scored, rising.
+    pub score_at: Vec<usize>,
 }
 
-const FLAGS: [&str; 7] = ["--arm", "--seed", "--valid", "--score", "--out", "--steps", "--recipe-steps"];
+const FLAGS: [&str; 8] = ["--arm", "--seed", "--valid", "--score", "--out", "--steps", "--recipe-steps", "--score-at"];
 
 fn number(name: &str, v: &str) -> Result<usize, String> {
     v.parse().map_err(|_| format!("{name} {v}: not a whole number"))
@@ -105,7 +111,22 @@ impl Plan {
             }
             (None, None) => Length::Cut(RECIPE.steps),
         };
+        let mut score_at = Vec::new();
+        if let Some(v) = get("--score-at") {
+            for x in v.split(',') {
+                score_at.push(number("--score-at", x)?);
+            }
+            score_at.sort_unstable();
+            score_at.dedup();
+            if get("--score").is_none() {
+                return Err("--score-at needs --score".into());
+            }
+            if let Some(&last) = score_at.last().filter(|&&l| l > length.steps()) {
+                return Err(format!("--score-at {last}: the run makes {} steps", length.steps()));
+            }
+        }
         Ok(Plan {
+            score_at,
             arm,
             seed,
             length,
@@ -128,9 +149,18 @@ pub fn run(plan: &Plan, text: &Text, score: Option<&Text>, say: &mut dyn FnMut(S
     say(format!("F2 arm {tag} s{seed}: {} numbers, {steps} steps of {}", m.count(), r.steps));
     let mut adam = Adam::new(&mut m);
     let t0 = std::time::Instant::now();
-    train::train(&mut m, &r, &mut adam, 0, steps, || draw_full(text, &mut wr), |(s, bits, norm, _)| {
-        say(format!("arm {tag} s{seed} step {s} {bits:.3} bits/byte |g| {norm:.3} {:.0}s", t0.elapsed().as_secs_f64()));
-    });
+    // the run cut at each step to be scored: train carries the step count, Adam's state and the window stream on
+    let mut done = 0;
+    for (j, &cut) in plan.score_at.iter().chain(std::iter::once(&steps)).enumerate() {
+        train::train(&mut m, &r, &mut adam, done, cut, || draw_full(text, &mut wr), |(s, bits, norm, _)| {
+            say(format!("arm {tag} s{seed} step {s} {bits:.3} bits/byte |g| {norm:.3} {:.0}s", t0.elapsed().as_secs_f64()));
+        });
+        done = cut;
+        if j < plan.score_at.len() {
+            let text = score.expect("--score-at needs a scoring text");
+            say(format!("score at step {cut}: {:.4} bits a character", train::score(&mut m, text)));
+        }
+    }
     let secs = t0.elapsed().as_secs_f64();
     say(format!("trained {steps} steps in {secs:.1} s: {:.3} s a step", secs / steps as f64));
     if let Some(i) = m.lay.scales {

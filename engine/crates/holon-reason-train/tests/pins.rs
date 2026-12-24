@@ -10,13 +10,15 @@
 //! platform whose fingerprint is not in the table the test prints the fingerprint and the digests and reports
 //! "no pin for this libm"; on a known platform every arm must have its pin and a digest that differs is red.
 
+mod common;
+
+use common::{made_text, saved_digest};
 use holon_reason_train::beat::{Arm, Net};
 use holon_reason_train::data::{Source, Text};
 use holon_reason_train::rng::{stream_seed, SplitMix64};
 use holon_reason_train::sha256;
 use holon_reason_train::train::{self, draw_full, Adam, Model, RECIPE};
 use std::hint::black_box;
-use std::path::PathBuf;
 
 /// The arms pinned, in order.
 const ARMS: [Arm; 6] = [Arm::Beat, Arm::Plain, Arm::Paper, Arm::BeatRamp, Arm::Shared, Arm::V6];
@@ -36,12 +38,6 @@ const PINS: &[(&str, &[(&str, &str)])] = &[(
     ],
 )];
 
-/// The made text: 65,536 printable bytes from the stream (7, "text").
-pub fn made_text() -> Vec<u8> {
-    let mut r = SplitMix64(stream_seed(7, "text"));
-    (0..65_536).map(|_| 0x20 + r.below(95) as u8).collect()
-}
-
 /// The sha256 of the bits of f32 exp, ln, tanh, sin, cos and f64 ln, cos, powf at 64 fixed inputs each.
 fn fingerprint() -> String {
     let mut b = Vec::new();
@@ -58,15 +54,6 @@ fn fingerprint() -> String {
         }
     }
     sha256::hex(&b)
-}
-
-/// The weights' digest as `train::save` writes them.
-fn saved_digest(params: &[Vec<f32>], name: &str) -> String {
-    let f = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!("pins_{name}.bin"));
-    train::save(&f, params);
-    let d = sha256::hex(&std::fs::read(&f).unwrap());
-    std::fs::remove_file(&f).unwrap();
-    d
 }
 
 /// An arm's net after two steps of the recipe on the made text, seed 7.

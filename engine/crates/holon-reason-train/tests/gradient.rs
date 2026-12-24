@@ -103,7 +103,7 @@ fn f1_engine_gradient() {
 
 #[test]
 fn arm_gradients() {
-    for arm in [Arm::Beat, Arm::Plain, Arm::Paper, Arm::BeatRamp] {
+    for arm in [Arm::Beat, Arm::Plain, Arm::Paper, Arm::BeatRamp, Arm::Shared] {
         let mut m = Net::new(arm, &mut SplitMix64(21));
         shake(&mut m, &mut SplitMix64(22));
         check(&format!("arm {}", arm.tag()), &mut m, None);
@@ -114,7 +114,7 @@ fn arm_gradients() {
 /// gradients are read apart from the tables'.
 #[test]
 fn turn_scale_angle_and_common_position() {
-    for arm in [Arm::Beat, Arm::Paper, Arm::BeatRamp] {
+    for arm in [Arm::Beat, Arm::Paper, Arm::BeatRamp, Arm::Shared] {
         let mut m = Net::new(arm, &mut SplitMix64(41));
         shake(&mut m, &mut SplitMix64(42));
         let mut only = vec![];

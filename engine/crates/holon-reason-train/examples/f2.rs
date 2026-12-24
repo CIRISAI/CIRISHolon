@@ -1,10 +1,10 @@
-//! F2: one arm of REASON.md part 6.1 (`src/beat.rs`) on F1's recipe. One thread.
+//! F2: one arm of REASON.md parts 6.1 and 6.2 (`src/beat.rs`) on F1's recipe. One thread.
 //!
 //! ```text
-//! f2 count                      the four arms' counts of numbers
-//! f2 train --arm a|b|c|d --seed S --valid TinyStories-valid.txt [--score SCORE_RANGE] [--out DIR] [--steps N]
+//! f2 count                      the five arms' and v6's counts of numbers
+//! f2 train --arm a|b|c|d|e --seed S --valid TinyStories-valid.txt [--score SCORE_RANGE] [--out DIR] [--steps N]
 //! ```
-//! A seed's four arms see the same windows: the start is drawn from one SplitMix64 stream (`seed`, key "init") and
+//! A seed's arms see the same windows: the start is drawn from one SplitMix64 stream (`seed`, key "init") and
 //! the windows from another (`seed`, key "windows"), so the start's count of draws does not move the windows.
 
 use holon_reason_train::beat::{Arm, Net};
@@ -21,7 +21,7 @@ fn main() {
     let a: Vec<String> = std::env::args().collect();
     match a.get(1).map(|s| s.as_str()) {
         Some("count") => {
-            for arm in [Arm::Beat, Arm::Plain, Arm::Paper, Arm::BeatRamp, Arm::V6] {
+            for arm in [Arm::Beat, Arm::Plain, Arm::Paper, Arm::BeatRamp, Arm::Shared, Arm::V6] {
                 let n = Net::new(arm, &mut SplitMix64(1));
                 println!("arm {:>2}: {:>9} numbers, {:>9} in the writes' weight sets", arm.tag(), n.count(), n.write_weights());
             }
@@ -59,6 +59,6 @@ fn main() {
                 println!("F2 arm {tag} s{seed} step {steps}: {:.4} bits a character on ORIGIN-1's scoring text", train::score(&mut m, &text));
             }
         }
-        _ => eprintln!("usage: f2 count | f2 train --arm a|b|c|d --seed S --valid PATH [--score PATH] [--out DIR] [--steps N]"),
+        _ => eprintln!("usage: f2 count | f2 train --arm a|b|c|d|e --seed S --valid PATH [--score PATH] [--out DIR] [--steps N]"),
     }
 }

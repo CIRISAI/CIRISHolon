@@ -1,4 +1,5 @@
-//! F2: the four arms of `engine/kernel/briefs/REASON.md` part 6.1, each with its exact reverse pass, on F1's recipe
+//! F2: the four arms of `engine/kernel/briefs/REASON.md` part 6.1 and arm (e) of its part 6.2, each with its exact
+//! reverse pass, on F1's recipe
 //! ([`crate::train`]) at GoldWorm's width: 192 numbers a position, 4 heads, a feed-forward of 768, the byte table tied
 //! to the output.
 //!
@@ -28,6 +29,11 @@
 //!   `theta_l` learned from the ramp `(l + 1) pi / (2 L)`, `L = 6`. The stream is written over, not added to.
 //! - **(d)** ([`Arm::BeatRamp`]): (a), with (c)'s rotation and ramp at the same six places (the angles are not
 //!   shared across frames: the ramp is over depth).
+//! - **(e) the sharing without the turn** ([`Arm::Shared`], REASON.md part 6.2): (a) with the groups left in place
+//!   at each frame's close. The five shared weight sets, the position table in the common part and the three scales
+//!   stay: after writes 4, 9 and 14 each group is multiplied by its own scale, `x[g] <- s_g x[g]`, with no
+//!   permutation. Its tensors are (a)'s, in (a)'s order, so for one seed it starts from (a)'s weights, tensor for
+//!   tensor, and sees (a)'s windows: the turn is the one thing removed.
 //!
 //! Every arm starts as the script starts v6: layer norms 1 and 0, every table normal with spread 0.02, and each
 //! write's projection `P` with `0.02 / sqrt(15)`, `sqrt` of the count of writes into the stream as v6's
@@ -42,7 +48,8 @@
 //! (d); the identity elsewhere). The turn is `x'[g'] = s_(g') x[g]`, `g' = g + 1 mod 3`: a permutation of the 192
 //! numbers followed by a diagonal. Its reverse pass is the transpose: the diagonal (itself), then the inverse
 //! permutation, `dx[g] = s_(g') dx'[g']`; and `d s_(g') = sum over positions and the group's 64 numbers of
-//! dx'[g'] · x[g]`. No number is lost or doubled: the permutation's transpose is its inverse. The rotation's reverse
+//! dx'[g'] · x[g]`; (e)'s close is the diagonal alone, `dx[g] = s_g dx'[g]` and `d s_g = sum dx'[g] · x[g]`. No
+//! number is lost or doubled: the permutation's transpose is its inverse. The rotation's reverse
 //! pass is its transpose, the rotation by minus the angle, and `d theta_l = sum (dx'_(2j+1) x'_(2j) - dx'_(2j) x'_(2j+1))`
 //! over the pairs and positions, `x'` the rotated stream. A weight `w` of set `s` enters the loss at each of its three
 //! uses `k = s, s + 5, s + 10`, so by the chain rule `dL/dw = sum over its uses of the gradient of that use`: the
@@ -84,6 +91,8 @@ pub enum Arm {
     Paper,
     /// (d)
     BeatRamp,
+    /// (e)
+    Shared,
     /// v6's own shape, for the test against RATCHET's engine.
     V6,
 }
@@ -95,8 +104,9 @@ impl Arm {
             "b" | "plain" => Arm::Plain,
             "c" | "paper" => Arm::Paper,
             "d" | "beat_ramp" => Arm::BeatRamp,
+            "e" | "shared" => Arm::Shared,
             "v6" => Arm::V6,
-            _ => panic!("unknown arm {s}: a, b, c, d or v6"),
+            _ => panic!("unknown arm {s}: a, b, c, d, e or v6"),
         }
     }
     pub fn tag(self) -> &'static str {
@@ -105,6 +115,7 @@ impl Arm {
             Arm::Plain => "b",
             Arm::Paper => "c",
             Arm::BeatRamp => "d",
+            Arm::Shared => "e",
             Arm::V6 => "v6",
         }
     }
@@ -119,6 +130,8 @@ pub struct Shape {
     pub n_sets: usize,
     /// The turn with the scales after write `k`.
     pub turn_after: Vec<bool>,
+    /// The scales in place, no turn, after write `k` (arm (e)).
+    pub scale_after: Vec<bool>,
     /// The rotation of block `l` after write `k`.
     pub rot_after: Vec<Option<usize>>,
     pub n_rot: usize,
@@ -134,6 +147,7 @@ impl Shape {
                 set: (0..12).collect(),
                 n_sets: 12,
                 turn_after: vec![false; 12],
+                scale_after: vec![false; 12],
                 rot_after: vec![None; 12],
                 n_rot: 0,
                 common_pos: false,
@@ -141,12 +155,14 @@ impl Shape {
             };
         }
         let kinds: Vec<Kind> = (0..15).map(|k| FRAME[k % 5]).collect();
-        let shared = matches!(arm, Arm::Beat | Arm::BeatRamp);
+        let shared = matches!(arm, Arm::Beat | Arm::BeatRamp | Arm::Shared);
+        let turn = matches!(arm, Arm::Beat | Arm::BeatRamp);
         let rot = matches!(arm, Arm::Paper | Arm::BeatRamp);
         Shape {
             set: (0..15).map(|k| if shared { k % 5 } else { k }).collect(),
             n_sets: if shared { 5 } else { 15 },
-            turn_after: (0..15).map(|k| shared && k % 5 == 4).collect(),
+            turn_after: (0..15).map(|k| turn && k % 5 == 4).collect(),
+            scale_after: (0..15).map(|k| arm == Arm::Shared && k % 5 == 4).collect(),
             rot_after: (0..15)
                 .map(|k| if rot && (k % 5 == 0 || k % 5 == 2) { Some(2 * (k / 5) + (k % 5) / 2) } else { None })
                 .collect(),
@@ -165,10 +181,14 @@ impl Shape {
     pub fn has_turn(&self) -> bool {
         self.turn_after.iter().any(|&t| t)
     }
+    /// Whether the arm has the three group scales: it turns, or it scales in place.
+    pub fn has_scales(&self) -> bool {
+        self.has_turn() || self.scale_after.iter().any(|&t| t)
+    }
 }
 
 /// Tensor indices: 0 `wte`, 1 `wpe`, then four a set (`ln.w`, `ln.b`, the first table, the projection), then
-/// `ln_f.w`, `ln_f.b`, then the scales (3) if the arm turns, then the angles if it rotates.
+/// `ln_f.w`, `ln_f.b`, then the scales (3) if the arm has them, then the angles if it rotates.
 #[derive(Clone, Copy, Debug)]
 pub struct Layout {
     pub sets: usize,
@@ -182,7 +202,7 @@ impl Layout {
     pub fn of(sh: &Shape) -> Layout {
         let lnf = 2 + 4 * sh.n_sets;
         let mut n = lnf + 2;
-        let scales = if sh.has_turn() {
+        let scales = if sh.has_scales() {
             n += 1;
             Some(n - 1)
         } else {
@@ -227,7 +247,7 @@ pub fn tensors(arm: Arm) -> Vec<(String, usize, bool, f64)> {
     }
     v.push(("ln_f.weight".to_string(), D, false, 1.0));
     v.push(("ln_f.bias".to_string(), D, false, 0.0));
-    if sh.has_turn() {
+    if sh.has_scales() {
         v.push(("group_scale".to_string(), 3, false, 1.0));
     }
     if sh.n_rot > 0 {
@@ -545,6 +565,11 @@ impl Net {
         &self.xs[k]
     }
 
+    /// The stream after write `k` and before its close, `T x D`, as the last forward pass left it.
+    pub fn mid(&self, k: usize) -> &[f32] {
+        &self.mid[k]
+    }
+
     /// The probabilities of the last forward pass, `T x V`: row `p` is the next byte's after `win[..= p]`.
     pub fn probs(&self) -> &[f32] {
         &self.prob
@@ -643,6 +668,15 @@ impl Net {
                         }
                     }
                 }
+            } else if self.shape.scale_after[k] {
+                let sc = &self.w[self.lay.scales.unwrap()];
+                for p in 0..t {
+                    for g in 0..3 {
+                        for i in 0..G {
+                            nx[p * D + g * G + i] = sc[g] * mid[p * D + g * G + i];
+                        }
+                    }
+                }
             } else if let Some(l) = self.shape.rot_after[k] {
                 let th = self.w[self.lay.theta.unwrap()][l];
                 for st in 0..3 {
@@ -734,6 +768,21 @@ impl Net {
                             acc += d * mid[p * D + gg * G + i];
                         }
                         g[si][g2] += acc;
+                    }
+                }
+            } else if self.shape.scale_after[k] {
+                let si = self.lay.scales.unwrap();
+                let sc = self.w[si].clone();
+                let mid = &self.mid[k];
+                for p in 0..t {
+                    for gg in 0..3 {
+                        let mut acc = 0f32;
+                        for i in 0..G {
+                            let d = dx[p * D + gg * G + i];
+                            dmid[p * D + gg * G + i] = sc[gg] * d;
+                            acc += d * mid[p * D + gg * G + i];
+                        }
+                        g[si][gg] += acc;
                     }
                 }
             } else if let Some(l) = self.shape.rot_after[k] {

@@ -1,6 +1,6 @@
 //! The pins of the trainer: two steps of every arm on a made text, so that a change that moves a bit of an arm is red.
 //!
-//! For each arm the net is built as `examples/f2.rs` builds it from seed 7 (start stream (7, "init")), trained two
+//! For each arm (a, b, c, d, e and the v6 shape) the net is built as `examples/f2.rs` builds it from seed 7 (start stream (7, "init")), trained two
 //! steps of the unchanged `RECIPE` (batch 16) on a made text (65,536 bytes of a SplitMix64 stream, each byte
 //! `0x20 + below(95)`, printable ASCII), its windows drawn by `draw_full` from the stream (7, "windows"), and the
 //! weights are written by `train::save` and their sha256 taken.
@@ -19,7 +19,7 @@ use std::hint::black_box;
 use std::path::PathBuf;
 
 /// The arms pinned, in order.
-const ARMS: [Arm; 5] = [Arm::Beat, Arm::Plain, Arm::Paper, Arm::BeatRamp, Arm::V6];
+const ARMS: [Arm; 6] = [Arm::Beat, Arm::Plain, Arm::Paper, Arm::BeatRamp, Arm::Shared, Arm::V6];
 
 /// (platform fingerprint, [(arm tag, sha256 of the weights after two steps)])
 const PINS: &[(&str, &[(&str, &str)])] = &[(
@@ -30,6 +30,8 @@ const PINS: &[(&str, &[(&str, &str)])] = &[(
         ("b", "e437684860faf26f3806842bcf91fd91c409f701261408adb40d21c4682c7c35"),
         ("c", "fb3f355686a664b82d928e6537afb485a39a69cdacc8f1dfe39b9a8ff9290bd2"),
         ("d", "f664973ccbcd29656529c98a0cf34ba6e4ca8701ee1d09934ab0eb1847e1d18a"),
+        // recorded when arm (e) first passed its gradient checks (1.22e-3 whole, 9.96e-4 its scales and positions)
+        ("e", "e60d0a6900c7bc3286913c34924ff86cb08639d33c78382f3a8ee6456acc76b5"),
         ("v6", "79be604ad567a987e9c8e147853540ee91a0adc0bd0a1aa4977fe635398d1396"),
     ],
 )];

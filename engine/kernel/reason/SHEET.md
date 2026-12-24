@@ -12,8 +12,9 @@ and the inputs (part A). Section 3 is the charts (part B). Sections 4 to 6 are t
 tests T6 to T8 (part F). Sections 9 and 10 are the output and the commands. Section 11 is the cost (part G). Section 12
 is part E: the key's reads (M4), whose text is the sheet `KEY_BEAT1_SHEET.md` of the branch `forward/key-beat1`,
 restated whole; inside section 12 a reference to "section n" means section E.n. Section 13 lists every decision this
-sheet makes where the brief is silent or wrong. Appendix A derives the bound of T6; appendix B shows why the two
-authors agree by bits.
+sheet makes where the brief is silent or wrong. Section 14 lists, section by section, what changed from the first
+sheet (the one both authors wrote their first readers from), so that an author who holds a reader of the first sheet
+changes exactly that. Appendix A derives the bounds of T6 and T8; appendix B shows why the two authors agree by bits.
 
 ## 0. Before you start
 
@@ -32,8 +33,9 @@ its path and why, appended as you go. Record every question you ask the operator
 `haar.mjs` (section E.13); `LOG.md`; and `SCRIPTS.sha256`, the sha256 of each script in the format of the `sha256sum`
 tool (64 lowercase hexadecimal digits, two spaces, the bare file name, a line feed; lines sorted by file name in byte
 order). Test every reader on files you write yourself in the layouts of section 2 before the operator hands you any
-file. Up to four `worker_threads` are allowed, one stage, one chart or one fit to a thread; the order of every sum stays
-the sheet's whatever the threads. Say in `LOG.md` where the sheet was not enough to decide something and what you chose.
+file. Up to four `worker_threads` are allowed, one stage, one chart or one fit to a thread, their count set by the
+environment variable `READER_THREADS` (1 to 4; 1 when it is not set), never by the command line; the order of every sum
+stays the sheet's whatever the threads. Say in `LOG.md` where the sheet was not enough to decide something and what you chose.
 If the operator later tells you that your output differs, you are told only the command, the line and the first field
 that differs, at most three times; record each such message, what you changed, and the sha256 of the script before
 and after each change.
@@ -42,8 +44,8 @@ and after each change.
 
 ### 1.1 The rules of E.1 and E.2 hold throughout
 
-Every real is an f64; every operation is one of those E.1 lists, with `Math.exp` added (used in sections 3.7, 7.8 and
-8). Sums run in the order written, one accumulator from `+0.0`, never regrouped. Constants are built from their
+Every real is an f64; every operation is one of those E.1 lists, with `Math.exp` added (used in sections 3.7, 7.8, 8 and
+appendix A). Sums run in the order written, one accumulator from `+0.0`, never regrouped. Constants are built from their
 bits. An f32 read from a file becomes the f64 of the same value. SplitMix64, the uniform `U()`, the Gaussian stream and
 the permutation of a list are E.2's, unchanged. HYP, SIGNED, the median and the sample spread are E.1's.
 
@@ -135,6 +137,24 @@ For a chart of `k = 3 g` numbers, in three groups of `g`: the turn `T` is the ke
 `T^e` (section 4.3) is a copy: a matrix `G` becomes `G'[p][q] = G[tau^e(p)][tau^e(q)]`, a vector `v` becomes
 `v'[p] = v[tau^e(p)]`; counts and traces are unchanged.
 
+### 1.8 The polar factor of a small matrix
+
+**POLARK(X)** of a `k x k` matrix `X`: `Hm = MULTN(X, X)` (`X^T X`); `JACOBI(Hm)` (section 1.5; its refusal refuses
+POLARK, cause `jacobi`); `l_i` its eigenvalues and `v_i` its vectors in JACOBI's own index order `i = 0 .. k-1` (not
+sorted, not signed); `lmax` the largest `l_i`, `lmin` the least. If not `lmin > C_JOFF * lmax`, POLARK refuses, cause
+`turn-rank`. Otherwise `Wq[a][c] = sum over i ascending of (v_i[a] * v_i[c]) / Math.sqrt(l_i)` (the product, then the
+root, then the quotient) and `POLARK(X) = MUL(X, Wq)`: the orthogonal factor of `X = R (X^T X)^(1/2)`. Printed beside
+it: the singular values `Math.sqrt(l_i)`, sorted descending.
+
+### 1.9 Turning by an orthogonal matrix
+
+For an orthogonal `k x k` matrix `M` (the turn of section 5.4 or a power of it): a vector `v` turned is
+`(M v)[p] = sum over a ascending of M[p][a] * v[a]`; a moment `G` turned is `G'[p][q] = sum over b ascending of
+U[p][b] * M[q][b]` with `U[p][b] = sum over a ascending of M[p][a] * G[a][b]` (that is `M G M^T`); a cross moment
+`Hm[i][m]` (`z` by `y`, both turned) is turned the same way; counts and traces are unchanged. `R^0` is `I` and turning
+by it is a copy; `R^1 = R`; `R^2 = MUL(R, R)`; `R^-e` is the transpose of `R^e`, and every exponent is taken mod 3.
+When `R` is the copy `T^-1` of section 1.7, turning by `R^-e = T^e` is section 1.7's copy, with no arithmetic.
+
 ## 2. Inputs (part A)
 
 **A set** is one model's states: V6D (the model) or DS (its control, every weight drawn), or a synthetic set of
@@ -150,7 +170,7 @@ before the final norm. (The stages 1 to 13 of `conformance/reasoning/FOLD_THEORY
 the model's states `N = 4,096` and window `w` is the 256 bytes of the text starting at `s_w = 17,764,697 + 410 w`, so
 the fit's windows are the first 2,048 and the read's the next 2,048.
 
-**The log-probability file** `logp.f32`: `N` windows of `256` positions of `256` f32, little-endian, no header; value
+**The log-probability file** `logp.f32` (natural logarithms): `N` windows of `256` positions of `256` f32, little-endian, no header; value
 `v` of position `t` of window `w` at byte `((w * 256 + t) * 256 + v) * 4` is the natural log of the reference's
 probability that the byte after position `t` is `v`. `N` is the file size over 262,144 and equals the stage files'.
 
@@ -176,15 +196,39 @@ orthonormal; row `k` is the chart's mean `mu`. `k` is the file size over 1,536, 
 
 **A tables file**: eight i32 little-endian, `mode`, `k`, `P`, `n`, `g`, `nV`, `0`, `0`, then f64 little-endian: `c0`
 (`k`), `b` (`P x k`), `E` (`256 x k`), `A` (`P x k x k`, `A[j][i][m]`), `W` (`256 x k`), `w0` (`256`); then `nV` i32,
-the bytes of `V` (section 5.1) ascending. It is REASON.md part 4.2's R1 layout of the tables the host writes, in that
+the bytes of `V_0` (section 5.1) ascending. It is REASON.md part 4.2's R1 layout of the tables the host writes, in that
 order, at the sizes used.
+
+**The control model DS.** The reference writes DS's weights (`gwd_states ds <out>`) by the draw of KEY-BEAT-1's stake,
+section 4, at the dense layout: for tensor index `k` and value index `i` within the tensor,
+`u = f32(at(SEED_GW, (k << 32) | i) >> 40) * 2^-23 - 1`, `at` the lane's SplitMix64 at a counter, `SEED_GW =
+474F4C44574F524D`; `wte` and `wpe` take `u * 2^-2`; the four maps of a block (`attn.qkv`, `attn.proj`, `mlp.fc`,
+`mlp.proj`) take `u * 2^-3`; the norm biases `u * 2^-5`; the norm weights `1 + u * 2^-3`. The tensor order `k`:
+`wte` 0, `wpe` 1, `ln_f` weight 2 and bias 3, then block `l = 0 .. 5` from `4 + 8 l`: `ln1` weight, `ln1` bias,
+`attn.qkv`, `attn.proj`, `ln2` weight, `ln2` bias, `mlp.fc`, `mlp.proj`; `head.weight` is a copy of `wte`. The reader
+does not draw DS: it reads DS's states and log-probabilities as a set.
+
+**The position tables.** The reference's subcommand `wpe <weights> <out>` writes a model's position table, `wpe`, as
+a table file of 256 rows of 192 f32 (section E.3), for `tab.mjs power` (POSITION, E.15). V6D's and DS's are written
+from their own weights.
+
+**The reference's removal lines.** The reference's subcommand `remove` (`gwd_states remove <weights> <text> <set dir>
+<stage> <posmean> <chart>...`) is the one tool that writes them. It runs the read's windows only (windows `N/2 .. N-1`;
+the stage file it is given holds, from the stage on, the states after the removal). It prints one JSON object a
+line: first `{"cmd": "remove", "kind": "base", "stage": s, "bits": r}`, then for each chart file given, in the order
+given, `{"cmd": "remove", "kind": "chart", "stage": s, "name": n, "k": k, "bits": r, "rise": r, "sha256": h}`, then
+`{"cmd": "remove", "kind": "summary", ...}`. `name` is the chart file's name without its directory and without its
+last `.chart`; `k` is the chart's row count; `bits` is section 7.4's `bits` of the run's log-probabilities, `rise`
+the chart's `bits` less the base's, both reals in the encoding of section 9 (an object with `d` and `x`); `sha256`
+is the chart file's. The reader reads every real by its `x` field and ignores white space and the summary line.
 
 **Parameters** are given on the command line (section 10): a real as 16 hexadecimal digits of its f64 bits, a seed as
 16 hexadecimal digits, an integer in decimal, a list comma-separated.
 
-Every command exits with an error (non-zero status, message on standard error) when a file's size does not fit its
-layout, when two files of one set disagree on `N`, when the text's sha256 differs from the one given, or when a
-parameter is missing or out of range.
+Every command exits with an error (exit status 2, a message on standard error, no output file written) when a file's
+size does not fit its layout, when two files of one set disagree on `N`, when the text's sha256 differs from the one
+given, when a parameter is missing, out of range, given twice or not one the command takes. A command that ends without
+an error exits with status 0, a refusal inside it included; it makes the directory of `<out>` when that is missing.
 
 ## 3. The charts named before the run (part B)
 
@@ -217,7 +261,8 @@ On the fit's windows as one fit, the lag-1 pairs at the positions `t = 0 .. 254`
 `a_t[c] = (sum over the fit's windows ascending of x_(w,t)[c]) / Nh`, `b_t[c]` the same of `x_(w,t+1)`;
 `P_t[r][c] = sum over the fit's windows ascending of (x_(w,t+1)[r] - b_t[r]) * (x_(w,t)[c] - a_t[c])`, each difference
 formed first; `M = sum over t ascending of P_t`, entry by entry. The key `K = POLAR(M)` by E.5.1 to E.5.4, with every
-quantity of E.5.3 and E.5.4 printed. A refused key (E.5's causes) gives no turn charts at that stage, and its cause is
+quantity of E.5.3 and E.5.4 printed. The key is computed at every stage, stage 0 included, and counted (section 11);
+it is refused only by E.5's own refusals. A refused key gives no turn charts at that stage, and its cause is
 printed. Otherwise `Ssym[i][j] = 0.5 * (K[i][j] + K[j][i])`; `JACOBI(Ssym)`, **ascending** (the most turned planes
 first), each vector signed; `K2`, `K4`, `K8`, `K16`, `K32`: row `i` the vector of rank `i`. The 32 angles
 `acos(d_i)` of the first 32 eigenvalues `d_i`, each clipped to `[-1, 1]` first, are printed.
@@ -234,10 +279,10 @@ first), each vector signed; `K2`, `K4`, `K8`, `K16`, `K32`: row `i` the vector o
 
 ### 3.5 The named charts, the list
 
-At stage 0: `S2` (`W1`), `S4`, `S8`, `S16`, `S32`, `W2`, and the turn charts when the key is not refused. At stages 1
-to 9: those and `K2` to `K32`. At stages 10 to 12: those and `P3`. Every named chart's file holds its rows and the
-stage's `mu`. On a synthetic set, the spread charts are `S<k>` for each `k` of `--ks`, with `W2` and the turn charts at
-`K<k>` for the same `k`.
+At every stage: `S2` (`W1`), `S4`, `S8`, `S16`, `S32`, `W2`, and `K2` to `K32` when the stage's key is not refused. At
+stages 10 to 12 also `P3`. Every named chart's file holds its rows and the
+stage's `mu`. With `--ks` (on any set) the spread charts are `S<k>` and the turn charts `K<k>` for each `k` of the list,
+in its order, with `W2`, and no `P3`.
 
 ### 3.6 The random charts of M1
 
@@ -268,18 +313,27 @@ The 200 matched charts and the stage's position-mean file are the reference's in
 
 ### 4.1 The state's pair moments, for M1 and M1a
 
-For a set, a stage, a half `H` (fit or read) and a part (E or L), with `e = x - mu` and `f = y - mu` of each pair, each
-difference formed first, `mu` the stage's mean of section 3.1 (the same `mu` for both halves), every sum two-level over
-the half's windows and the part's pairs:
+For a set, a stage and a half `H` (fit or read), with `e = x - mu` and `f = y - mu` of each pair, each difference
+formed first, `mu` the stage's mean of section 3.1 (the same `mu` for both halves). The pairs fall in 29 **pair
+classes**: class `(E, t)`, `t = 0 .. 13`, holds the pairs at position `t`; class `(L, j)`, `j = 0 .. 14`, the pairs
+`t >= 14` with `t mod 15 = j`. Over a class, every sum two-level (per window over the class's pairs, `t` ascending,
+then the window sums over the half's windows ascending):
 
 - `Cxx[a][b] = sum of e[a] * e[b]` and `Cyy[a][b] = sum of f[a] * f[b]`, for `a <= b`, the lower halves copied;
-  `Cyx[a][b] = sum of f[a] * e[b]` for every `a, b`; `sx[a] = sum of e[a]`; `sy[a] = sum of f[a]`; `n` the count.
-- **Place sums.** On part L, for each place `a = 1 .. 16` and byte `u`: `Bx[a][u][q] = sum of e[q]` over the pairs whose
-  place-`a` byte is `u`, `By[a][u][q]` the same of `f[q]`, `cnt[a][u]` their count. For `1 <= a < a2 <= 16`:
-  `n2[a][a2][u][u2]`, the count of pairs whose place-`a` byte is `u` and place-`a2` byte is `u2`. On part E, place 1
-  only: `Bx[1][u]`, `By[1][u]`, `cnt[1][u]`.
-- **The whole.** Every moment of part "full" is part E's plus part L's, entry by entry, one addition, part E's first;
-  the counts likewise.
+  `Cyx[a][b] = sum of f[a] * e[b]` for every `a, b`; `sx[a] = sum of e[a]`; `sy[a] = sum of f[a]`; `n` the count;
+- **place 1**: for each byte `u`, over the class's pairs whose next byte is `u`: `Bx1[u][q] = sum of e[q]`,
+  `By1[u][q] = sum of f[q]`, `cnt1[u]` their count.
+
+**Parts.** Part E's moment is the sum of classes `(E, 0)` to `(E, 13)`, in that order, entry by entry; part L's the sum
+of classes `(L, 0)` to `(L, 14)`; part "full" is part E's plus part L's, one addition, part E's first. Place 1 of a
+part is formed the same way from the classes' place-1 sums. **Places 2 to 16 on part L**, two-level directly over the
+part's pairs: for each place `a = 2 .. 16` and byte `u`, `Bx[a][u][q] = sum of e[q]` over the pairs whose place-`a`
+byte is `u`, `By[a][u][q]` the same of `f[q]`, `cnt[a][u]` their count; `Bx[1]`, `By[1]`, `cnt[1]` are part L's place
+1. For `1 <= a < a2 <= 16`: `n2[a][a2][u][u2]`, the count of part-L pairs whose place-`a` byte is `u` and place-`a2`
+byte is `u2`. On part E, place 1 only.
+
+**Residues.** The residue moment `Mr_j`, `j = 0 .. 14`, is class `(E, j)` plus class `(L, j)`, one addition, `(E, j)`
+first, for `j <= 13`; `Mr_14` is class `(L, 14)`. Each holds every moment above with place 1. Section 4.5 projects them.
 
 The counts depend on the bytes alone; they are the same at every stage and for both sets.
 
@@ -288,37 +342,51 @@ The counts depend on the bytes alone; they are the same at every stage and for b
 For a chart `Q` with mean `mu` and a state `x`: `c[i] = sum over a ascending of Q[i][a] * (x[a] - mu[a])`, each
 difference formed first.
 
-### 4.3 Window-residue moments, for the fit of the process (M4a, M6, `fit`, T6)
+### 4.3 Window-residue moments, for the process's fit (M4a, `fit`, M6, T6)
 
 For a chart `Q` of `k` rows and each window `w` of a half, each residue `j = 0 .. 14`, over the pairs `t` with
 `t mod 15 = j`, `t` ascending, with `y = c_t` and `z = c_(t+1)`:
 
 - `G[m][m2] = sum of y[m] * y[m2]` (`m <= m2`, the lower half copied), `gv[m] = sum of y[m]`,
-  `Hm[i][m] = sum of z[i] * y[m]`, `hv[i] = sum of z[i]`, `tz = sum of q` with
-  `q = sum over i ascending of z[i] * z[i]` formed per pair, and `n` the count;
+  `Hm[i][m] = sum of z[i] * y[m]`, `hv[i] = sum of z[i]`, `Z2[i][i2] = sum of z[i] * z[i2]` (`i <= i2`, the
+  lower half copied), `tz = sum of q` with `q = sum over i ascending of z[i] * z[i]` formed per pair, and `n` the
+  count;
 - for each byte `v`, over the pairs whose next byte is `v`: `Bx[v][m] = sum of y[m]`, `Bz[v][i] = sum of z[i]`,
   `cnt[v]`.
 
-This is the window's moment `M(w, j)`. **A law's class moment** for class `r` and a rule `e(w, j)` giving each
-window's residue a turn exponent: for each window `w` ascending, the window's class sum is the sum over the residues
-`j` of the class, ascending, of `M(w, j)` turned by `T^e(w, j)` (section 1.7); the class moment is the sum of the
-window's class sums over windows ascending. (Section 1.2's three levels.) The classes and exponents of each law:
+This is the window's moment `M(w, j)`. **Orders.** `ORD` is the list of the six orders of `[0, 1, 2]` in this order:
+`[0,1,2]`, `[0,2,1]`, `[1,0,2]`, `[1,2,0]`, `[2,0,1]`, `[2,1,0]`. Each window `w` has an order `sig_w`: `[0, 1, 2]`,
+except under a shuffle of section 7.6, where it is the window's permuted list. **The group sums**
+`Mg(o, j) = sum over the windows w ascending with sig_w = ORD[o] of M(w, j)`, entry by entry, for `o = 0 .. 5` and
+`j = 0 .. 14`; a group with no window is not formed.
 
-| law | classes `r` | `j` in class `r` | `e(w, j)` |
-|---|---|---|---|
-| free maps at period `P` (`P` = 1, 5 or 15), `n = 1` | `0 .. P-1` | `j mod P = r` | 0 |
-| the beat at `n = 1` | `0 .. 4` (the sub-step) | `j mod 5 = r` | `sig_w[floor(j / 5)]` |
-| the beat at `n = 5` | one | every `j` | `sig_w[j mod 3]` |
-| the beat at `n = 15`; one group at `n = 5` or `15` | one | every `j` | 0 |
+**A law** gives each `(o, j)` a class `r`, a frame `ph` (which byte table the pair reads, section 5.1) and a turn
+exponent `e`; every class lies in one frame. Its **class moment** of class `r` is the sum over `j` ascending, then `o`
+ascending (one accumulator per entry), over the formed groups with class `r`, of `Mg(o, j)` turned by `R^-e` (section
+1.9: `y` and `z` turned, so `G`, `Hm`, `Z2` by `M G M^T` with `M = R^-e`, `gv`, `hv`, `Bx[v]`, `Bz[v]` by `M v`; `tz`
+and the counts unchanged). With `fr = ORD[o][f]` the shuffled frame, the laws:
 
-`sig_w` is the list `[0, 1, 2]`, except under a shuffle of section 7.6, where it is window `w`'s permuted list. A pair's
-turned `y` and `z` stand in the frame's own order of the kernel: at `n = 1` the pair at `t` is sub-step `t mod 15` of
-the beat, in frame `floor((t mod 15) / 5)`; at `n = 5` the byte at `t` is frame `t mod 3`.
+| law | `f`, the frame of residue `j` | class `r` | frame `ph` | exponent `e` |
+|---|---|---|---|---|
+| free period 1 | | 0 | 0 | 0 |
+| free period 5 | | `j mod 5` | 0 | 0 |
+| free period 15 | `floor(j / 5)` | `5 fr + (j mod 5)` | `fr` | 0 |
+| free period 3 | `j mod 3` | `fr` | `fr` | 0 |
+| the turned law at `n = 1` | `floor(j / 5)` | `j mod 5` | 0 | `fr` |
+| the turned law at `n = 5` | `j mod 3` | 0 | 0 | `fr` |
+
+The free laws are read in the real order only, except free period 15 and free period 3, which section 7.6 also fits
+under each shuffle to find that shuffle's turn. In the real order `fr = f`, so free period 15's class is `j` and free
+period 3's is `j mod 3`. `R` is the turn of section 5.4, or the copy `T^-1` for `fit --turn copy`, for M4a's control and on the
+kernel-form chart of section 5.5. The turned law
+un-turns each pair into the frame the kernel holds: at `n = 1` the pair at `t` is sub-step `t mod 15` of the beat, in
+frame `floor((t mod 15) / 5)`; at `n = 5` the byte at `t` is frame `t mod 3`.
 
 ### 4.4 Position moments, for the read-out and `c0`
 
 For a law of mode `mode` and `n` sub-steps a byte: the frame of position `t` is `ft = floor(((n * t) mod 15) / 5)` in
-mode 0 and `0` in mode 1. Over the fit's windows and positions `0 .. 255`, two-level, with `cc = T^ft c_t` (a copy) and
+mode 0 and `0` in mode 1. Over the fit's windows and positions `0 .. 255`, two-level, with `cc = T^ft c_t` (a copy;
+the chart is the kernel-form chart of section 5.5 when the law's turn is fitted) and
 `ch = [cc[0], .., cc[k-1], 1]` (`k + 1` numbers):
 
 - `GL[p][p2] = sum of ch[p] * ch[p2]` (`p <= p2`, lower half copied);
@@ -326,117 +394,136 @@ mode 0 and `0` in mode 1. Over the fit's windows and positions `0 .. 255`, two-l
 
 `c0[i] = (sum over the fit's windows w ascending of c_(w,0)[i]) / Nh`, the mean chart at position 0 (frame 0, unturned).
 
+### 4.5 Residue moments of a chart, for M1
+
+For a chart `Q` of `k` rows, from 4.1's residue moments `Mr_j` of a half: `G_j = PROJ(Q, Cxx)`, `Hm_j = PROJ(Q, Cyx)`
+(entry `[i][m]` is the sum of `z[i] * y[m]`), `Z2_j = PROJ(Q, Cyy)`, `tz_j = TPROJ(Q, Cyy)`, `gv_j = PV(Q, sx)`, `hv_j = PV(Q, sy)`, `n_j`;
+for each byte `v`: `Bx_j[v] = PV(Q, Bx1[v])`, `Bz_j[v] = PV(Q, By1[v])`, `cnt_j[v]`. These take the place of 4.3's
+group sums with the one order `[0, 1, 2]`: a law's class moment is the sum over `j` ascending, over the residues of the
+class, of the residue moment turned by `R^-e`. (They hold the same pairs as 4.3's moments, summed in another order, so
+a defect M1 reads and one `fit` reads on the same chart and law agree to rounding, not by bits.)
+
 ## 5. The fit (part C)
 
-### 5.1 The byte table and its constraint
+### 5.1 The byte tables and their constraint
 
-`V` is the list of bytes `v` whose count of fit pairs with next byte `v`, summed over the classes, is above 0,
-ascending; `nV` its length; `last = V[nV - 1]`. The table `E` has a row for each of the 256 bytes; its rows sum to zero
-over the 256 bytes: the rows of bytes outside `V` are `+0.0`, the row of `last` is minus the sum of the others. The
-fit's unknowns for `E` are the rows `E[u]`, `u` in `V` without `last`, and the design carries for a pair with next byte
-`v` the contrast `d_u = [v = u] - [v = last]`. This fixes `b`: the intercepts are the fitted maps' offsets at the
-byte table's zero sum. When `nV < 2` the fit refuses (cause `bytes`).
+A law has `F` frames (`F = 3` for `free3` and `free15`, `F = 1` for every other law) and one byte table `E_ph` a frame,
+`ph = 0 .. F-1`. `V_ph` is the list of bytes `v` whose count of fit pairs with next byte `v`, over the classes of frame
+`ph`, is above 0, ascending; `nV_ph` its length; `last_ph = V_ph[nV_ph - 1]`. Each table has a row for each of the 256
+bytes and its rows sum to zero: the rows of bytes outside `V_ph` are `+0.0`, the row of `last_ph` is minus the sum of
+the others. The fit's unknowns for `E_ph` are the rows `E_ph[u]`, `u` in `V_ph` without `last_ph`, and the design
+carries for a pair of frame `ph` with next byte `v` the contrast `d_u = [v = u] - [v = last_ph]`. This fixes `b`: the
+intercepts are the fitted maps' offsets at the tables' zero sums. When an `nV_ph < 2` the fit refuses (cause `bytes`).
+On the read's half a pair of frame `ph` whose next byte is outside `V_ph` carries no contrast.
 
-### 5.2 LSB: one linear least-squares fit with a shared byte table
+### 5.2 LSB: one linear least-squares fit with frame byte tables
 
-For a law of classes `r = 0 .. P-1` with class moments (section 4.3) on the fit's half, the unknowns, in order: the
-contrast rows `u` of `V` without `last`, ascending (`nV - 1` of them); then for each class `r` ascending, the
-coefficients `m = 0 .. k-1` of `y`, then the intercept. `mt = nV - 1 + P (k + 1)`. With `cnt[u]` and `Bz[u]` summed
-over the classes (in class order), the normal matrix `NN` and the right-hand side `RR` (`mt` rows, `k` columns):
+For a law of classes `r = 0 .. P-1`, class `r` in frame `ph(r)`, with class moments (section 4.3 or 4.5) on the fit's
+half, the unknowns, in order: for `ph` ascending, the contrast rows `u` of `V_ph` without `last_ph`, ascending; then for
+each class `r` ascending, the coefficients `m = 0 .. k-1` of `y`, then the intercept.
+`mt = (sum over ph of (nV_ph - 1)) + P (k + 1)`. With `cnt_ph[u]` and `Bz_ph[u]` the sums over the classes of frame `ph`
+(in class order) of the class moments' `cnt[u]` and `Bz[u]`, the normal matrix `NN` and the right-hand side `RR` (`mt`
+rows, `k` columns):
 
-- contrast `u`, contrast `u2`: `(u == u2 ? cnt[u] : 0) + cnt[last]`;
-- contrast `u`, class `r` coefficient `m`: `Bx_r[u][m] - Bx_r[last][m]`; contrast `u`, class `r` intercept:
-  `cnt_r[u] - cnt_r[last]`;
+- contrast `(ph, u)`, contrast `(ph, u2)`: `(u == u2 ? cnt_ph[u] : 0) + cnt_ph[last_ph]`; contrasts of two frames:
+  `+0.0`;
+- contrast `(ph, u)`, class `r` of frame `ph`, coefficient `m`: `Bx_r[u][m] - Bx_r[last_ph][m]`; intercept:
+  `cnt_r[u] - cnt_r[last_ph]`; a class of another frame: `+0.0`;
 - class `r` coefficient `m`, class `r` coefficient `m2`: `G_r[m][m2]`; coefficient `m`, intercept: `gv_r[m]`;
   intercept, intercept: `n_r`; entries of two different classes: `+0.0`;
-- `RR`: contrast `u`: `Bz[u][i] - Bz[last][i]`; class `r` coefficient `m`: `Hm_r[i][m]`; class `r` intercept:
-  `hv_r[i]`.
+- `RR`: contrast `(ph, u)`: `Bz_ph[u][i] - Bz_ph[last_ph][i]`; class `r` coefficient `m`: `Hm_r[i][m]`; class `r`
+  intercept: `hv_r[i]`.
 
 Each entry is formed by the formula as written, both halves of `NN` alike. `L = CHOL(NN)`: a refusal refuses the fit,
-cause `cholesky` and the row. `Th = SOLVE(L, RR)`. The tables: `E[u][i] = Th[u][i]` for `u` in `V` without `last`;
-`E[last][i] = -(sum over u ascending of Th[u][i])`; `E[v][i] = +0.0` for `v` outside `V`;
+cause `cholesky` and the row. `Th = SOLVE(L, RR)`. The tables: `E_ph[u][i] = Th[(ph, u)][i]` for `u` in `V_ph` without
+`last_ph`; `E_ph[last_ph][i] = -(sum over u ascending of Th[(ph, u)][i])`; `E_ph[v][i] = +0.0` for `v` outside `V_ph`;
 `A_r[i][m] = Th[(r, m)][i]`; `b_r[i] = Th[(r, intercept)][i]`.
 
-### 5.3 The laws fitted in closed form (`n = 1`)
+### 5.3 The laws, every one in closed form
 
-- **Free maps at period `P`** (mode 1, `P` = 1, 5 or 15): LSB on the classes `j mod P`, no turn. Map `r` is the
-  kernel's residue `r`.
-- **The beat at `n = 1`** (mode 0): LSB on the five classes of section 4.3, each window's pairs turned by their frame's
-  exponent; map `r` is the kernel's `S_r`, `E` the kernel's, in the frame's order.
+| law | classes | frames | what it is |
+|---|---|---|---|
+| `free1` | one | one | one map, period 1 |
+| `free5` | `j mod 5` | one | five maps, period 5 (kernel tables only, `fit --P 5`) |
+| `free3` | `j mod 3` | three, frame `j mod 3` | three maps, period 3, a table a class |
+| `free15` | `j` | three, frame `floor(j / 5)` | fifteen maps, period 15, a table a frame |
+| `beat1`, the turned law at `n = 1` | `j mod 5` | one | five maps turned by `R` at each frame's close |
+| `beat5`, the turned law at `n = 5` | one | one | one map turned by `R` at each byte |
 
-### 5.4 The alternating fit (`n = 5` and `n = 15`)
+Each is one LSB (section 5.2) on its class moments (section 4.3's table; section 4.5's residues at `M1`). The turned
+laws read the pairs turned by `R^-f` into the frame the kernel holds, so their maps and table are the kernel's in its
+own order. `free15` holds every `beat1` (map `(f, j)` of `free15` is `R^f A_j R^-f`, its frame table `R^f E`), and
+`free3` holds every `beat5`, whatever `R`: a turned law is a free law with its maps and tables tied by one turn.
 
-Here the maps between two bytes are a product, and the fit is alternating least squares. The class moment is one
-class (section 4.3); `NN` and `RR` are LSB's at `P = 1`, of `mt = nV + k` rows, columns in the order: contrast rows
-(`nV - 1`), the `k` coordinates of `y`, the intercept (index `mt - 1`). `tz` is the class's `tz`.
+**Why there is no alternating fit.** The first sheet fitted the beat at `n = 5` and `n = 15` by alternating least
+squares over the five maps of a frame. At `n = 5` a byte sees only the frame's product `M = S_4 .. S_0` (section 7.6),
+so the five maps are not each fixed by the data and the product is one map: the law is `beat5` above, one LSB. At
+`n = 15` the alternating update holds a map's other two occurrences at their old values, its residual is not
+monotone, and on the planted chart it rose from `5.9e5` to `3.9e154` in one sweep with 295 of 300 updates skipped;
+and a byte that is a beat sees one map at period 1, which is `free1`. Both are gone.
 
-**The byte's pipeline**, a list of operations. `map(j)` applies `S_j`; `map(0, E)` applies `S_0` and adds the byte's
-row; `turn(e)` applies `T^e`.
+### 5.4 The turn, found from a free fit
 
-| law | its operations, in order |
-|---|---|
-| the beat at `n = 5` | `map(0, E)`, `map(1)`, `map(2)`, `map(3)`, `map(4)` |
-| the beat at `n = 15`, frame exponents `ep = (ep0, ep1, ep2)` | `turn(ep0)`; then for `f = 0, 1, 2`: `map(0, E)` if `f = 0` else `map(0)`, `map(1)`, `map(2)`, `map(3)`, `map(4)`, `turn(((ep_(f+1) - ep_f) + 3) mod 3)` with `ep3 = 0` |
-| one group at `n = 5` | `map(0, E)`, `map(1)` .. `map(4)` |
-| one group at `n = 15` | `map(0, E)`, `map(1)` .. `map(4)`, then `map(0)` .. `map(4)` twice |
+**The equations.** In the chart's fixed order a turned law's free maps satisfy `A_(r+) R = R A_r` and its frame tables
+`E_(ph+1) = R E_ph`, `r+` the class one frame on (`(r + 5) mod 15` in `free15`, `(r + 1) mod 3` in `free3`). The maps'
+equations alone do not fix `R`: every `R Z` with `Z` commuting with every map solves them, so the least eigenvector of
+their normal matrix is not unique when the maps commute with a turn, and costs a JACOBI of `k^2 + 1` unknowns a chart.
+The offsets do not turn either: the chart is centred by the stage's mean, and `b_(r+) - R b_r = (A_(r+) - I)(R - I) m`
+for the process's mean `m` in the chart. The byte tables do turn exactly, since each sums to zero over its bytes and
+the centring moves only the offsets. So `R` is found from the tables alone, as the orthogonal matrix that best carries
+each frame's table to the next's (orthogonal Procrustes):
 
-The beat's own frame exponents are `(0, 1, 2)`: no first turn and a turn of one place at each frame's close, the
-kernel's beat. At `n = 5` the frame's turn is in the data (section 4.3), and the pipeline ends at `map(4)`.
+`Xr[a][c] = sum over ph = 0 .. F-1 ascending, then v = 0 .. 255 ascending (one accumulator) of E_(ph+1)[v][a] *
+E_ph[v][c]`, with `ph + 1` taken mod `F = 3`; **`R0 = POLARK(Xr)`** (section 1.8), the `R` of least
+`sum over ph, v of |E_(ph+1)[v] - R E_ph[v]|^2` among orthogonal matrices. A refusal of POLARK refuses the turn, its
+cause counted, and every law that needs it is null. When the tables are exactly `R* E_ph`, `Xr = R* S` with
+`S = sum E_ph E_ph^T` positive definite, and `R0 = R*` exactly; appendix A.8 bounds `|R0 - R*|_F` when they are not.
 
-**The state** of the fit: `S_j = (A_j, b_j)`, `j = 0 .. 4`, and the contrast rows `Ec[l]`, `l = 0 .. nV-2` (the rows
-`E[V[l]]`).
+**Printed with `R0`:** `cube = |R0^3 - I|_F` (`R0^3 = MUL(MUL(R0, R0), R0)`, the Frobenius norm a sum over rows, then
+columns, ascending, then `Math.sqrt`); the symmetric part `Rs = 0.5 * (R0 + R0^T)` entry by entry, `JACOBI(Rs)`
+descending, its eigenvalues `rv` and the counts `n_one` of `rv > 1/4`, `n_third` of `-3/4 <= rv <= 1/4` and `n_half` of
+`rv < -3/4` (a turn of order three on `k = 3 g` has `g` eigenvalues 1 and `2 g` of real part `-1/2`, the two cube roots
+of one); the maps' residual `rA = (sum over r of |A_(r+) R0 - R0 A_r|_F^2) / (sum over r of |A_r|_F^2)`, sums over `r`
+ascending, each norm's square a sum over rows then columns ascending; and POLARK's singular values.
 
-**The start.** LSB at `P = 1` on the same class moment gives `A`, `b` and its contrast rows: `S_0 = (A, b)`, `Ec` its
-rows, and `S_1 .. S_4 = (I, 0)`. A refusal of that LSB refuses the alternating fit.
+### 5.5 The kernel-form chart of a found turn
 
-**Composing a prefix.** `Om` (`k x mt`) starts with `Om[i][nV - 1 + i] = 1` and every other entry `+0.0`. Each
-operation in turn: `map(j)`: `Om = MUL(A_j, Om)`, then `Om[i][mt - 1] = Om[i][mt - 1] + b_j[i]` for every `i`;
-`map(0, E)`: the same with `j = 0`, then `Om[i][l] = Om[i][l] + Ec[l][i]` for `l = 0 .. nV-2`; `turn(e)`: row `p` of
-the new `Om` is row `tau^e(p)` of the old.
+The kernel turns by the copy `T` (section 1.7). For `fit --turn fitted` on a chart `Q` of `k = 3 g` rows with turn
+`R0`, the chart is rotated so that its turn is the copy. `JACOBI(Rs)` descending, signed: `e_r`. If `n_one != g`, the
+fit refuses, cause `turn-form`. The fixed rows: `F_i = e_i`, `i = 0 .. g-1`. The planes, from `r = g, g + 1, ..` in
+turn, until `g` planes are held: `v = e_r`; two passes, each over the planes held in order, of `v = v - (p . v) p`, then
+`v = v - (q . v) q` (each dot product a sum over the index ascending); `nr = Math.sqrt(v . v)`; when `nr <= 1/2` the
+next `r`; else `p = v / nr`; `w = R0 p` (`w[a] = sum over c ascending of R0[a][c] * p[c]`); `w' = sum over r2 = g ..
+k-1 ascending of (e_r2 . w) e_r2`; `w' = w' - (p . w') p`; the same two passes against the planes held; `nq =
+Math.sqrt(w' . w')`; when `nq <= 1/2` the fit refuses, cause `turn-form`; `q = w' / nq`; the plane `(p, q)` is held.
+Fewer than `g` planes: refused, cause `turn-form`. With `C3 = Math.sqrt(3)`, `C2 = Math.sqrt(2)`:
 
-**The suffix of an operation.** `Lam = I` (`k x k`), `lv = 0` (`k`); for the operations after it, from the pipeline's
-last back to the one right after it: `turn(e)`: the new `Lam[i][tau^e(p)] = Lam[i][p]` for every `i`, `p` (that is
-`Lam T^e`); `map(j)`: first `lv[i] = (sum over m ascending of Lam[i][m] * b_j[m]) + lv[i]`, then `Lam = MUL(Lam, A_j)`.
+`u_(0,i) = (F_i + C2 p_i) / C3`; `u_(1,i) = (F_i + C2 (-0.5 p_i - (C3 / 2) q_i)) / C3`;
+`u_(2,i) = (F_i + C2 (-0.5 p_i + (C3 / 2) q_i)) / C3`, each entry formed in the order written. Then `u_(f+1,i) =
+R0^T u_(f,i)` when `R0` turns each plane by a third, and the **kernel-form chart** has row `f g + i` equal to
+`sum over c ascending of u_(f,i)[c] * Q[c]` and the chart's mean. In it the turn is `T^-1`: row block `f + 1` is
+carried to block `f`. The laws `beat1` and `beat5` are then fitted on the kernel-form chart with `R = T^-1` (its powers
+are copies, section 1.9).
 
-**One update**, at the map operation of index `s` in the list of map operations (`s = 0 .. n-1`), map `j = s mod 5`:
-
-1. `U` = the prefix composed of every operation before it; `Lam`, `lv` its suffix.
-2. `Gm`, the design of the update: its rows are the `k` rows of `U`; then, for `map(0, E)`, the `nV - 1` unit rows
-   `e_l` (`1` at column `l`); then the unit row `e_(mt - 1)`. `dm` its row count.
-3. `X = MUL(Gm, NN)`; `Gw[p][p2] = sum over q ascending of X[p][q] * Gm[p2][q]`;
-   `Rw[p][i] = sum over l ascending of Gm[p][l] * RR[l][i]`; `sw[p] = sum over l ascending of Gm[p][l] * NN[l][mt - 1]`;
-   `Rt[p][i] = Rw[p][i] - sw[p] * lv[i]`.
-4. `Lg = CHOL(Gw)`; on a refusal the update is **skipped** (the state unchanged, one skip counted). `Y = SOLVE(Lg, Rt)`.
-5. `F[m][m2] = sum over i ascending of Lam[i][m] * Lam[i][m2]`; `Vv[m][p] = sum over i ascending of Lam[i][m] * Y[p][i]`;
-   `Lf = CHOL(F)`; on a refusal the update is skipped. `Th = SOLVE(Lf, Vv)` (`k x dm`).
-6. The new map: `A_j[m][q] = Th[m][q]` for `q < k`; for `map(0, E)` also `Ec[l][m] = Th[m][k + l]`; and
-   `b_j[m] = Th[m][dm - 1]`.
-
-This is the exact least-squares solution for `S_j` at that place with everything else held, `Th = (Lam^T Lam)^-1
-Lam^T R~ Gw^-1`, `R~` the sum of `(z - lv) w^T` (appendix B).
-
-**A sweep** makes the updates at `s = 0, 1, .., n-1` in order, each on the state the earlier ones left. **The in-sample
-residual** of a state: `Oa` the composition of the whole pipeline; `Tc[l][i] = Oa[i][l]` (`mt x k`);
-`rs = NUM(Tc; NN, RR, tz)` (section 6.1). Twenty sweeps. Sweep 0 is the start. **The fit returned** is the state after
-the sweep with the least `rs` among sweeps 0 to 20, the earliest on equal values (a later sweep replaces only when its
-`rs` is strictly less). Printed: the 21 values of `rs`, the sweep returned, the count of skips.
-
-### 5.5 The read-out and `c0`
+### 5.6 The read-out and `c0`
 
 `L = CHOL(GL)`; a refusal refuses the read-out. `Bt = SOLVE(L, RL)` (`k + 1` rows, 256 columns): `W[v][m] = Bt[m][v]`,
 `w0[v] = Bt[k][v]`. `c0` is section 4.4's. The read-out is fitted for the law's mode and `n`, so it reads the chart in
 the frame's order the kernel holds at each position.
 
-### 5.6 The tables for the kernel
+### 5.7 The tables for the kernel
 
 | law | `mode` | `P` | `n` | `b`, `A` | `g` |
 |---|---|---|---|---|---|
-| free maps at period `P` | 1 | `P` | 1 | `b_r`, `A_r`, `r = 0 .. P-1` | 0 |
-| the beat at `n` | 0 | 5 | `n` | `S_0 .. S_4` | `k / 3` |
-| one group at `n` = 5 or 15 | 1 | 5 | `n` | `S_0 .. S_4` | 0 |
+| `free1`, `free5` | 1 | 1 or 5 | 1 | `b_r`, `A_r`, `r = 0 .. P-1` | 0 |
+| `beat1` | 0 | 5 | 1 | `S_r = (A_r, b_r)`, `r = 0 .. 4` | `k / 3` |
+| `beat5` | 0 | 5 | 5 | `S_0 = (A, b)`, `S_1 .. S_4 = (I, 0)` | `k / 3` |
 
-with `E`, `W`, `w0`, `c0`. Mode 0 needs `k = 3 g` and `k <= 30`; a chart of another `k` is refused for mode 0 (cause
-`shape`). The `fit` command writes the tables file of section 2.
+with `E` (the law's one table), `W`, `w0`, `c0`. At `n = 5` the frame's product `M` is written as `S_0` with the byte's
+row, and the four sub-steps after it are the identity, so the kernel's frame of five sub-steps and its turn at
+sub-step 4 run `M` and then the turn: the law `beat5`. Mode 0 needs `k = 3 g` and `k <= 30`; a chart of another `k` is
+refused for mode 0 (cause `shape`). `free3` and `free15` have three tables and are not kernel tables. The `fit` command
+writes the tables file of section 2.
 
 ## 6. The defect (part C)
 
@@ -446,27 +533,42 @@ with `E`, `W`, `w0`, `c0`. Mode 0 needs `k = 3 g` and `k <= 30`; a chart of anot
 `tc = sum over i ascending, then p ascending (one accumulator) of Th[p][i] * RR[p][i]`; `tq` the same of
 `Th[p][i] * Y[p][i]`; `NUM = (tz - 2 * tc) + tq`. It is the sum over the pairs of `|z - prediction|^2`.
 
-**On the read's half**, the moments are formed by section 4.3 on the read's windows with the fit's `V` and `last` (a
-pair whose next byte is outside `V` carries no contrast), and with the law's classes; `tz` is the sum of the classes'
-`tz`, in class order. **The defect** `D = NUM / tz`, both on the read's half: the share of the next chart's size the
-law does not predict, `sum |c_(t+1) - rate(c_t, v_(t+1))|^2 / sum |c_(t+1) - mean|^2`, the chart being centred by the
-fit's mean.
+**On the read's half**, the moments are formed by section 4.3 or 4.5 on the read's windows with the fit's `V_ph` and
+`last_ph`, the law's classes and the same turn; `tz` is the sum of the classes' `tz`, in class order. **The defect**
+`D = NUM / tz`, both on the read's half: the share of the next chart's size the law does not predict,
+`sum |c_(t+1) - rate(c_t, v_(t+1))|^2 / sum |c_(t+1)|^2`, the chart being centred by the fit's mean. A turn does not
+change `|z|`, so every law of one chart has the same `tz`, and the prediction `0` has `D = 1`.
 
-For an LSB law, `Th` is LSB's solution. For an alternating law, `Th` is `Tc` of its returned state.
+### 6.2 The noise bar
+
+For a chart's read under a law, with `np` read pairs, its `NUM` and `tz` (section 6.1), and the read's unturned moments
+`hv`, `Z2` summed over every class (section 4.3 or 4.5), with `nx = Nh * 256` and `k` the chart's rows:
+
+1. `Cz[i][i2] = (Z2[i][i2] - (hv[i] * hv[i2]) / np) / np`; `JACOBI(Cz)`; a refusal makes the bar null, cause `jacobi`;
+   `lmax` its largest eigenvalue; `sh = C_98 * lmax`, `C_98 = 1.125` (`3ff2000000000000`).
+2. When `np < 5000` the bar is null, cause `pairs`.
+3. `xL = 20 * C_LN2` (`ln 2^20`); `a = Math.sqrt(NUM) + Math.sqrt(tz)`; `Qd = a * a`; `rho = 2^-40`;
+   `Lq = (0.5 * Math.log((Qd + rho) / rho)) + xL`; `Mb = Math.sqrt(((2 * sh) * (Qd + rho)) * Lq)`;
+   `E0 = ((np * sh) * ((k + (2 * Math.sqrt(k * xL))) + (2 * xL))) / nx`;
+   `xi = (((2 * Mb) + E0) + (2^-20 * Qd)) / tz`.
+
+`xi` is the most that `1 - D` reaches on a set whose states hold no process, with chance at least `1 - 3 x 2^-20`
+(appendix A.6): `sh` bounds the largest variance of the next chart, `Mb` the noise's share of the fitted prediction,
+`E0` the stage mean's error, `2^-20 Qd` the f32 rounding. A null `xi` makes every clause that reads it false.
 
 ## 7. The reads (part D)
 
 Every read fits on the fit's windows and scores on the read's. "On V6D" and "on DS" mean the same computation on each
 set's own files, with each set's own charts of the same name (section 3).
 
-### 7.1 The least-squares route of M1 and M1a
+### 7.1 The least-squares route of M1a
 
-M1 and M1a fit the next chart from bytes and the chart by one route, done for every chart at the cost of a few
+M1a fits the next chart from bytes and the chart by one route, done for every chart at the cost of a few
 projections: the bytes are taken out first at the state's full width, then the chart is fitted on what is left. It is
 the least-squares solution of the design `[bytes at places 1 .. h, intercept, chart]`, solved by block elimination
 with the byte block first.
 
-**The byte block**, for a part (full or L) and a count of places `h`: for each place `a = 1 .. h`, `V_a` the bytes `u`
+**The byte block**, for part L and a count of places `h`: for each place `a = 1 .. h`, `V_a` the bytes `u`
 with `cnt[a][u] > 0` on the fit's half of the part, ascending, `last_a` its last; when a `V_a` has fewer than 2 bytes
 the route refuses (cause `bytes`). Unknowns: for `a` ascending, the contrasts `u` of `V_a` without `last_a`, ascending;
 then the intercept. `mb` their count. The fit's matrix `Nb`:
@@ -481,7 +583,7 @@ then the intercept. `mb` their count. The fit's matrix `Nb`:
 `By` and `sy`. On the read's half, `Nbr`, `Bxr`, `Byr` are formed by the same formulas from the read's counts and sums,
 with the fit's `V_a` and `last_a`, and with no ridge.
 
-**Once per set, stage, part and `h`:** `Lb = CHOL(Nb)` (a refusal makes every value of this part and `h` null, cause
+**Once per set, stage and `h`:** `Lb = CHOL(Nb)` (a refusal makes every value of this `h` null, cause
 `cholesky`); `Px = SOLVE(Lb, Bx)`, `Py = SOLVE(Lb, By)` (`mb x D` each). The fit's residual moments:
 `XX[p][q] = Cxx[p][q] - (sum over l ascending of Px[l][p] * Bx[l][q])`;
 `YX[p][q] = Cyx[p][q] - (sum over l ascending of By[l][p] * Px[l][q])`. The read's, with `Wx = MUL(Nbr, Px)` and
@@ -495,7 +597,7 @@ with the fit's `V_a` and `last_a`, and with no ridge.
   `YYr[p][q] = ((Cyy_r[p][q] - Y1[p][q]) - Y1[q][p]) + Y2[p][q]`.
 
 **Per chart `Q`** (`k` rows): `Gf = PROJ(Q, XX)`, `Hf = PROJ(Q, YX)`; `Lq = CHOL(Gf)` (a refusal makes the chart's
-values at this part and `h` null, cause `cholesky`); `Ta = SOLVE(Lq, Hf^T)` and `A[i][m] = Ta[m][i]`.
+values at this `h` null, cause `cholesky`); `Ta = SOLVE(Lq, Hf^T)` and `A[i][m] = Ta[m][i]`.
 `Gr = PROJ(Q, XXr)`, `Hr = PROJ(Q, YXr)`, `yy = TPROJ(Q, YYr)`, `Zt = TPROJ(Q, Cyy_r)`.
 `s1 = sum over i ascending, then m ascending (one accumulator) of A[i][m] * Hr[i][m]`; for each `i`,
 `tv[m] = sum over m2 ascending of Gr[m][m2] * A[i][m2]`, and
@@ -506,15 +608,28 @@ values at this part and `h` null, cause `cholesky`); `Ta = SOLVE(Lq, Hf^T)` and 
 
 ### 7.2 M1: closed
 
-For each set, each stage `s`, each named chart and each of the 200 random charts of each `k` of `K_list`:
-`D = Dboth(1)` on part full, the chart's own rate (the chart and the next byte: REASON.md part 4.3's rate at period 1).
-`minR(k, s)` is the least `D` of the 200 random charts of `k` at `s` (nulls left out and counted). A named chart is
-**closed** when its `D` on V6D is under `minR` on V6D, and its namesake's `D` on DS is not under `minR` on DS. A null
-`D` of the chart on either set makes its word `UNRESOLVED`, cause named.
+**The laws.** For each set, each stage `s`, each named chart and each of the 200 random charts of each `k` of
+`K_list`, five laws are fitted on the fit's half and read on the read's, from the chart's residue moments (section 4.5):
+`free1`, `free3`, `free15` (section 5.3), `beat5` and `beat1` (the turned laws at `n = 5` and `n = 1`, each with its own
+turn found by section 5.4 from `free3` and `free15` of the same chart). `D_L` is the defect of law `L` (section 6.1).
+A refused law (its cause counted) has `D_L` null. Every `D` printed names its law.
+
+**The best law** of a named chart is the law of least `D` on V6D among the five, the first in the order written on
+equal values; `D_best` its `D`. `minR(L, k, s)` is the least `D_L` of the 200 random charts of `k` at `s` (nulls left
+out and counted); it is formed on each set. `xi` is the noise bar of section 6.2 for the chart's read under its best law
+on that set.
+
+**The rule.** A named chart is **closed** when, on V6D, `D_best < minR(best, k, s)` (it is under every random chart of
+its `k` under the same law) and `D_best < 1 - xi` (it predicts the next chart beyond what noise reaches, section 6.2);
+and when, on DS, its namesake under the same law does not meet both. A null `D` of the chart under its best law on
+either set makes its word `UNRESOLVED`, cause named; a chart with no random charts of its `k` (W2 under `--ks 12`) is
+`UNRESOLVED`, cause `no-random`; a chart present on one set only, cause `absent`. The second clause is what makes a null
+name nothing (appendix A.6); the first is the stake's rank against random charts, now read under the law the chart
+itself is best at, so a chart that holds a beat is compared under the beat.
 
 ### 7.3 M1a: the text
 
-On part L, for each named chart, on V6D and on DS: `Drate = Dboth(1)`; for `h` in 1, 2, 4, 8, 16: `Dbytes(h)` and
+On part L, for each named chart, on V6D and on DS: `Drate = Dboth(1)` (the free map at period 1 through the byte block, section 7.1); for `h` in 1, 2, 4, 8, 16: `Dbytes(h)` and
 `Dboth(h)`. For each `k` of `K_list` at each stage, over the 200 random charts of M1: `dif_r = Dbytes(16) - Dboth(16)`
 of chart `r`; `sdif`, the sample spread (E.1) of the non-null `dif_r`, and their mean. A named chart **carries what the
 text does not** when its `Dbytes(16) - Dboth(16)` on V6D is above `sdif` of its `k` and stage on V6D: its word is
@@ -522,18 +637,21 @@ text does not** when its `Dbytes(16) - Dboth(16)` on V6D is above `sdif` of its 
 
 ### 7.4 M2: carried, by removal
 
-**Its inputs, written by `match`** for each named chart that M1 reads closed: the chart file; the stage's position-mean
-file; and the 200 matched charts of section 3.7, each a chart file. **The removal the reference makes** with a chart
-file `Q` at stage `s` (its contract, for the record): for every window and position `t`, the state of stage `s` is
-replaced by `x' = x - sum over i of Q[i] c_i` with `c_i = sum over a of Q[i][a] (x[a] - mt[t][a])`: the chart's
-coordinates are set to the position mean's, and the other `D - k` directions are left as they are; the forward then
-runs on from stage `s`, and the reference writes a log-probability file. A chart of 0 rows changes no bit (T2).
+**The removal the reference makes** with a chart file `Q` at stage `s` (its contract, for the record): for every
+read window (windows `N/2 .. N-1`) and position `t`, the state of stage `s` is replaced by
+`x' = x - sum over i of Q[i] c_i` with `c_i = sum over a of Q[i][a] (x[a] - mt[t][a])`: the chart's coordinates are set
+to the position mean's, and the other `D - k` directions are left as they are; the forward then runs on from stage
+`s`, the stage itself holding the state after the removal. A chart of 0 rows changes no bit (T2). For each named chart
+that M1 reads closed, the operator runs the reference's `remove` with that chart, its 200 matched charts (section 3.7,
+written by `match`) and the stage's position-mean file, and saves its output lines (section 2).
 
-**The read.** `bits(F)` of a log-probability file `F` is
+**The read.** From the `remove` lines: `bits_base` is the `base` line's `bits`; for the chart and for each matched chart
+`r`, its `chart` line (found by `name`; the line's `sha256` must equal the file's, else the command exits with an
+error) gives `bits` and `rise`, read by their `x` fields. The reference computes `bits(F)` as
 `((two-level sum over the read's windows and t = 0 .. 254 of term) / (Nh * 255)) / C_LN2` with
-`term = -F[w][t][byte(w, t + 1)]`, the f32 widened then negated. `rise = bits(removed) - bits(base)`, `base` the
-reference's file with nothing removed. `rmax` is the largest rise of the 200 matched charts; the chart is **carried**
-when `rise > rmax`. Printed: the chart's share, the 200 shares and rises, `rmax`.
+`term = -F[w][t][byte(w, t + 1)]`, the f32 log-probability widened then negated, and `rise = bits(removed) -
+bits(base)`. `rmax` is the largest `rise` of the 200 matched charts; the chart is **carried** when `rise > rmax`.
+Printed: the chart's share, the 200 shares (by `TPROJ` with the spread file) and rises, `rmax`.
 
 ### 7.5 M3: the window
 
@@ -546,50 +664,64 @@ is the cheapest carried chart, its lower edge the dearest dropped one:
 - `blo = max` of: the rises of the closed charts not in `C*`, and `rmax_c` for every `c` in `C*` (a random chart of the
   same `k` and share is a dropped sector at that price, and below it no budget separates a chart from chance).
 
-With `C*` empty the read prints `"window": null`. Otherwise `ratio = bhi / blo` when `blo > 0`, and `Infinity` when
-`blo <= 0`; the window is empty when `bhi <= blo`. Water's fluid element is the model: its window `(0.0033, 0.039)` is
-the dearest dropped sector's price and the cheapest carried one's, a decade. The word: `TIER` when `ratio >= 3`, else
-`LEVEL-RELATIVE`.
+A chart is named `"<stage>/<name>"`; a closed chart with no `m2` line makes the word `UNRESOLVED`. With `C*` empty:
+`blo`, `bhi`, `ratio` and `empty` are null and the word is `NONE`. Otherwise `empty = (bhi <= blo)`; when the window is
+empty, `ratio` is null and the word is `LEVEL-RELATIVE`; else `ratio = bhi / blo` when `blo > 0` and `Infinity` (written
+as the real `7ff0000000000000`) when `blo <= 0`. Water's fluid element is the model: its window `(0.0033, 0.039)` is
+the dearest dropped sector's price and the cheapest carried one's, a decade. The word, for a window not empty: `TIER`
+when `ratio >= 3`, else `LEVEL-RELATIVE`.
 
 ### 7.6 M4a: the turned law
 
 **Inputs:** for each set, the chart named on the command line (the carried chart of M1 to M3) and the stage's spread
 file.
 
-**The chart cut in three groups.**
+**The chart's axes.**
 
 1. If `k = 2`, one row is added: for `a = 0, 1, ..` in the spread's descending order, `v = u_a` and the two passes of
    MGS against the chart's rows; the first `v` with `nr > 0.5` is the third row (`v / nr`). Then `k = 3`.
 2. `Sc = PROJ(Q, Sigma)`; `JACOBI(Sc)`, descending, signed: `er_r`, `r = 0 .. k-1`. The chart's own axes:
    `d_r[a] = sum over i ascending of er_r[i] * Q[i][a]`.
-3. `kp = 3 * floor(k / 3)`, `g = kp / 3`; the axes `d_0 .. d_(kp-1)` are kept, the widest first.
-4. Three cuts, each placing axis `d_r` at group `q`, slot `i`, as row `q g + i` of the cut chart (its mean `mu`):
+3. `kp = 3 * floor(k / 3)`, `g = kp / 3`; the **axes chart** has rows `d_0 .. d_(kp-1)`, the widest first, and the
+   chart's mean. It is written as a chart file.
 
-| cut | group `q` of rank `r` | slot `i` | what it does |
-|---|---|---|---|
-| `block` | `floor(r / g)` | `r - q g` | the widest third in group 0, the narrowest in group 2 |
-| `deal` | `r mod 3` | `floor(r / 3)` | ranks dealt round the groups: the groups' sizes close |
-| `snake` | `r mod 3` when `floor(r / 3)` is even, else `2 - (r mod 3)` | `floor(r / 3)` | dealt there and back: the groups' sizes closest |
+The axes chart is also the **control**: the old `block` cut, the widest third in group 0 and the narrowest in group 2,
+whose turn is the kernel's copy `T` on rows `q g + i`. It knows nothing of the data's turn.
 
-The turn carries slot `i` of group `q` to slot `i` of group `q + 1`: in every cut, axes of like rank meet. These three
-are named here, before any run, and computed from the fit's spread alone.
+**The turn is found.** For `n = 1` and `n = 5`, on the axes chart's window moments (section 4.3) in the real order:
+`free1`, `free3` and `free15` (section 5.3); the turn `R0(n)` by section 5.4 from `free15` at `n = 1` and from `free3`
+at `n = 5`; then the turned law at `n` with `R0(n)` (section 5.3), its `D_beat(n)`; and the control, the turned law at
+`n` with the copy turn (`R = T^-1`), its `D_block(n)`. Printed with `R0(n)`: section 5.4's numbers.
 
-**The laws, for each set and cut,** fitted on the fit's half and scored on the read's (section 6): free maps at periods
-1, 5 and 15 (`n = 1`); the beat at `n` = 1, 5 and 15; one group at `n` = 5 and 15, and at `n = 1` one group is free
-maps at period 5 (printed as such). `D_law` each.
+**The shuffles of the frames' order.** A SplitMix64 state seeded `--shuffle-seed`, seeded anew for each set. For shuffle
+`r = 1 .. nshuf` in turn: for each window `w = 0 .. N-1` ascending, the list `[0, 1, 2]` is permuted by E.2 (from the
+identity list each time) into `sig_w`; the same `sig_w` serve both `n`. Shuffle `r` fits, on its group sums (section
+4.3): `free15` shuffled, its turn `R_r(1)`, the turned law at `n = 1` with `R_r(1)` and the shuffled exponents; and
+`free3` shuffled, `R_r(5)`, the turned law at `n = 5`. `D_r(n)` its defect. A shuffle's turn is found from its own
+shuffled fit, so the real order and a shuffle are read by the same steps.
 
-**The shuffles of the frames' order.** A SplitMix64 state seeded `--shuffle-seed`, seeded anew for each set and cut.
-For shuffle `r = 1 .. nshuf` in turn: for each window `w = 0 .. N-1` ascending, the list `[0, 1, 2]` is permuted by
-E.2 (from the identity list each time) into `sig_w`. Shuffle `r` fits and scores: the beat at `n = 1` and at `n = 5`
-with every window's `sig_w` (section 4.3), on both halves; the beat at `n = 15` with the frame exponents
-`ep = sig_0` (window 0's list) for every pair. At `n = 15` the frames lie inside one byte, so a shuffle is one order of
-the three frames, and the 200 shuffles take at most six laws; a law met again is the same bits and is fitted once.
-`spread(n)` is the sample spread (E.1) of `D` over the non-refused shuffles at `n`, `mean(n)` their mean.
+**The read, per set and `n`,** with `xi(n)` the noise bar (section 6.2) of the turned law's read, and `D_ref` the free
+law the turned law lies inside (`free15` at `n = 1`, `free3` at `n = 5`):
 
-**The read, per set, cut and `n`:** `under = (D_free1 - D_beat(n)) > spread(n)`;
-`level = (D_beat(n) - D_free15) <= spread(n)`; `law = under and level`. The beat **is the law** at a cut when, at one
-`n`, `law` holds on V6D and does not on DS. Printed beside it: `D_onegroup(n)`, the skips and the returned sweep of each
-alternating fit, and the three cut charts as chart files (the process of M6 runs on one of them).
+- `signal`: `D_beat(n) < 1 - xi(n)`;
+- `under`: `D_free1 - D_beat(n) > xi(n)`;
+- `level`: `D_beat(n) - D_ref <= xi(n)`;
+- `order`: `D_beat(n) < D_r(n)` for every shuffle `r` (a refused shuffle makes `order` false).
+
+`law(n)` holds when all four hold. The beat **is the law** when, at one `n`, `law(n)` holds on V6D and does not on DS
+(a null counts as not holding). The word: `BEAT-LAW` with the list of every such `n`, ascending, else `NOT-THE-LAW`.
+`signal` is what keeps a null from naming a law: on a set whose states hold no process, it fails with chance at most
+`3 x 2^-20` a read (appendix A.6). `under` and `level` place the turned law against the free laws: better than one map
+by more than noise reaches, and no worse than the free maps that hold every turned law at that `n`, by more than noise
+reaches. `order` sets it against the same law fitted with the frames in shuffled order.
+
+**Why there are two `n` and no `n = 15`.** At `n = 1` a byte is one sub-step: the pair from `t` to `t + 1` is one map
+`S_j`, `j = t mod 5`, in frame `floor((t mod 15) / 5)`, and the frame's turn is between pairs: five maps turned, period
+15. At `n = 5` a byte is one frame: the pair sees only the frame's product `M = S_4 .. S_0` and the turn at the frame's
+close, so in the chart's fixed order the law is `R^f M R^-f`, one map turned, period 3; the five maps inside a byte are
+not seen apart by any byte-level data. At `n = 15` a byte is a beat: the pair sees the beat's product, three frames and
+three turns, one map at period 1 with nothing to set it apart from `free1`. So M4a reads `n = 1` and `n = 5`; the
+kernel's process at `n = 15` stays in the kernel's own tests.
 
 ### 7.7 M5: the ring
 
@@ -600,8 +732,9 @@ with the chart's name, `ov` printed in both.
 
 ### 7.8 M6: the delta
 
-**The process.** The tables of section 5.6 for the chart and law named (the law M4a reads, the period-1 law when the
-beat is not the law), read from a tables file. The reader runs the kernel's own process, REASON.md part 4.2, in f64,
+**The process.** The tables of section 5.7 for the chart and law named, read from a tables file, with the chart they
+were fitted on (for a turned law with a fitted turn, the kernel-form chart `fit` writes, section 5.5): the turned law at
+the least `n` M4a names, `fit --law beat --turn fitted` on M4a's axes chart; `free1` when M4a names none. The reader runs the kernel's own process, REASON.md part 4.2, in f64,
 one operation at a time, in the kernel's order:
 
 - `reset`: `c = c0`, `s = 0`, `t = 0`.
@@ -624,7 +757,8 @@ one operation at a time, in the kernel's order:
 divided by `Nh * 255`. Alone, the process runs from `c0` and is never handed the model's chart; framed at 255, it is
 handed the chart at position 0 only.
 
-**Beside it.** The model's bits `bm = bits(logp)` of section 7.4. The byte-pair table: on the fit's windows,
+**Beside it.** The model's bits `bm = bits(logp)`, by section 7.4's `bits` from the set's own `logp.f32` (natural
+logarithms). The byte-pair table: on the fit's windows,
 `np[u][v]`, the count of positions `t = 0 .. 254` with `byte(w, t) = u` and `byte(w, t + 1) = v`, and `nu[u]` the
 count with `byte(w, t) = u`; on the read's, the table's bits of a pair
 `(Math.log(nu[u] + 128) - Math.log(np[u][v] + 0.5)) / C_LN2` (each sum formed first: `p1 = nu[u] + 128`,
@@ -649,10 +783,12 @@ Krichevsky-Trofimov estimate, a half count on every pair of 256 bytes.
 | `RSNBYTN1` | `52534E4259544E31` | the first null set's byte draws |
 | `RSNNULL2` | `52534E4E554C4C32` | the second null set's Gaussian stream |
 | `RSNBYTN2` | `52534E4259544E32` | the second null set's byte draws |
+| `RSNTABL1` | `52534E5441424C31` | part E's synthetic tables (section E.0) |
+| `KHAAR001` | `4B48414152303031` | `haar.mjs`'s run (section E.0) |
 
 The alphabet `alpha` of the synthetic sets: the byte 32 and the bytes 97 to 127, 32 bytes, ascending. Constants:
 `C_09` = `3feccccccccccccd` (0.9), `C_01` = `3fb999999999999a` (0.1), `C_H` = `3fe0000000000000` (0.5), `C_Q` =
-`3fd0000000000000` (0.25). The sizes of T6 to T8: `N = 256` windows, `k = 12` (`g = 4`), `sigma = 2^-5`
+`3fd0000000000000` (0.25). The sizes of T6 to T8: `N = 256` windows, `k = 12` (`g = 4`), `nh = 24` hidden directions, `sigma = 2^-5`
 (`3fa0000000000000`), `sigmaL = 2^-5`, `sigmap = 2^-4` (`3fb0000000000000`).
 
 **DRAW(lg)** of a byte from logits over `alpha`, with a SplitMix64 byte stream: `mx` the largest `lg[v]` over `v` in
@@ -665,7 +801,8 @@ ascending: `acc = acc + ev`; the first `v` with `tg < acc` is drawn; if none, th
 `synth --kind planted`: a Gaussian stream `gs` from `--seed` (`RSNPLNT1`) and a byte stream from `--useed`
 (`RSNBYTP1`). In this order, every value the next of `gs`:
 
-1. `Q0`, `k` rows of `D`, row-major; `Q = MGS(Q0)`.
+1. `G0`, `k + nh` rows of `D`, row-major; `QH = MGS(G0)`; `Q` its rows `0 .. k-1` (the chart), `H` its rows
+   `k .. k+nh-1` (the hidden directions).
 2. `mu[a] = C_Q * gs`, `a = 0 .. 191`.
 3. For `j = 0 .. 4`: `O`, `k x k` row-major, `O = MGS(O)`, `A_j[i][m] = C_09 * O[i][m]`; then `b_j[i] = C_01 * gs`.
 4. For `v` in `alpha` ascending, `i` ascending: `E[v][i] = C_H * gs`. Then for each `i`:
@@ -675,26 +812,50 @@ ascending: `acc = acc + ev`; the first `v` with `tg < acc` is drawn; if none, th
    `alpha`: `W[v] = +0.0`, `w0[v] = C_M64`.
 6. `c0[i] = C_H * gs`.
 
-Then for each window `w = 0 .. N-1`: `q[i] = c0[i] + sigma * gs`; `byte(w, -1) = 32`; `byte(w, 0) = DRAW(w0)`. For
-`t = 0 .. 255`:
+**Pass 1, the process.** For each window `w = 0 .. N-1`: `q[i] = c0[i] + sigma * gs`; `byte(w, -1) = 32`;
+`byte(w, 0) = DRAW(w0)`. For `t = 0 .. 255`: `q_(w,t) = q` is kept; the logits, in the kernel's order:
+`lg[v] = w0[v]`, then for `m` ascending `lg[v] = lg[v] + W[v][m] * q[m]`. If `t <= 254`: `byte(w, t + 1) = DRAW(lg)`;
+then the step, in the kernel's order with `j = t mod 5` and `v = byte(w, t + 1)`: `x2[i] = b_j[i]`,
+`x2[i] = x2[i] + E[v][i]`, then for `m` ascending `x2[i] = x2[i] + A_j[i][m] * q[m]`, for every `i`; then
+`x2[i] = x2[i] + sigma * gs` for `i` ascending; `q = T x2` when `j = 4`, else `q = x2`. If `t = 255`:
+`byte(w, 256) = DRAW(lg)`.
 
-- `f = floor((t mod 15) / 5)`; the chart `c = T^((3 - f) mod 3) q` (the fixed order).
-- The state: `eta[a] = sigmap * gs` for `a` ascending; `pe = PV(Q, eta)`;
-  `ep[a] = eta[a] - (sum over i ascending of Q[i][a] * pe[i])`;
-  `x[a] = (mu[a] + (sum over i ascending of Q[i][a] * c[i])) + ep[a]`; written as `Math.fround(x[a])`.
-- The logits, in the kernel's order: `lg[v] = w0[v]`, then for `m` ascending `lg[v] = lg[v] + W[v][m] * q[m]`. The
-  log-probability file: `Math.fround(lg[v] + sigmaL * gs)` for `v = 0 .. 255`.
-- If `t <= 254`: `byte(w, t + 1) = DRAW(lg)`; then the step, in the kernel's order with `j = t mod 5` and
-  `v = byte(w, t + 1)`: `x2[i] = b_j[i]`, `x2[i] = x2[i] + E[v][i]`, then for `m` ascending
-  `x2[i] = x2[i] + A_j[i][m] * q[m]`; then `x2[i] = x2[i] + sigma * gs` for `i` ascending; `q = T x2` when `j = 4`,
-  else `q = x2`.
-- If `t = 255`: `byte(w, 256) = DRAW(lg)`.
+**Between the passes, the hidden scale.** The chart in the fixed order: `c_(w,t) = T^((3 - f) mod 3) q_(w,t)`,
+`f = floor((t mod 15) / 5)`. Over the fit's windows and positions `0 .. 255`, two-level, `nc = Nh * 256`:
+`mc[i] = (sum of c[i]) / nc`; `Cc[i][i2] = (sum of (c[i] - mc[i]) * (c[i2] - mc[i2])) / nc` (`i <= i2`, each
+difference first, the lower half copied); `JACOBI(Cc)` ascending; `lmin` the first eigenvalue (a refusal refuses the
+set, cause `jacobi`). `sh = Math.sqrt(0.5 * lmin)`: each hidden direction holds half the chart's least variance, so the
+spread's twelve widest axes are the chart's, and the 24 hidden directions together hold `12 lmin`, the variance of
+twelve directions at the chart's least.
 
-It writes `stage_00.f32`, `logp.f32`, `windows.win`, `windows.ctx` (`r[0] = 32`), `planted.chart` (`Q` and `mu`) and
-`planted.tables` (mode 0, `k`, `P = 5`, `n = 1`, `g`, `nV = 32`, its `c0`, `b`, `E`, `A`, `W`, `w0` and `alpha`). This
-is the beat's process run in the kernel's frame order at a byte a sub-step, with noise of size `sigma` on every step,
-`sigmaL` on the log-probabilities, and states that hold the chart's numbers on `k` directions and noise of size
-`sigmap` on the others.
+**Pass 2, the states and log-probabilities.** For each window `w = 0 .. N-1` and `t = 0 .. 255`, with `c = c_(w,t)`:
+
+- The hidden part, drawn afresh at every position: `h[l] = sh * gs`, `l = 0 .. nh-1`. The state at `t` holds `h_t`,
+  and nothing at `t` or before holds `h_(t+1)`: the hidden part is never predictable.
+- `eta[a] = sigmap * gs` for `a` ascending; `pe = PV(QH, eta)` (`k + nh` numbers);
+  `ep[a] = eta[a] - (sum over i ascending of QH[i][a] * pe[i])`;
+  `x[a] = ((mu[a] + (sum over i ascending of Q[i][a] * c[i])) + (sum over l ascending of H[l][a] * h[l])) + ep[a]`;
+  written as `Math.fround(x[a])`.
+- The logits `lg` of `q_(w,t)` as in pass 1; `mx` the largest `lg[v]` over `v = 0 .. 255` ascending (a strictly larger
+  value replaces); `se = sum over v ascending of Math.exp(lg[v] - mx)`; `lse = mx + Math.log(se)`; the
+  log-probability file: `Math.fround((lg[v] - lse) + sigmaL * gs)` for `v = 0 .. 255`. Natural logarithms of the
+  planted distribution over all 256 bytes, with noise of size `sigmaL`.
+
+It writes `stage_00.f32`, `logp.f32`, `windows.win`, `windows.ctx` (`r[0] = 32`), `planted.chart` (`Q` and `mu`),
+`planted.hidden` (`H` and `mu`, a chart file of `nh` rows), `planted.scale` (`sh`, one f64, little-endian) and `planted.tables` (`beat1` with the copy turn: mode 0,
+`k`, `P = 5`, `n = 1`, `g`, `nV = 32`, its `c0`, `b`, `E`, `A`, `W`, `w0` and `alpha`). This is the beat's process run
+in the kernel's frame order at a byte a sub-step, with noise of size `sigma` on every step and `sigmaL` on the
+log-probabilities; states that hold the chart's numbers on `k` directions, a part of comparable size on `nh` more that
+no state predicts, and noise of size `sigmap` on the rest.
+
+**What a chart reads on it** (appendix A.7). The planted chart under `beat1` or `free15` reads the step noise alone,
+`D` about `k sigma^2 / tr Cc`, `7e-4` at these sizes. A chart `Rr` of 12 rows drawn at random holds, of the hidden part
+and the noise off the chart, `trCu = sh^2 |Rr H^T|_F^2 + sigmap^2 (12 - |Rr Q^T|_F^2 - |Rr H^T|_F^2)`, a fresh part
+of every next state that no law predicts; its `D` under every law is at least `Lr`, about `trCu / tr(Rr Sigma Rr^T)`.
+For rows drawn uniformly the expected `|Rr H^T|_F^2` is `12 x 24 / 192 = 1.5` and `|Rr Q^T|_F^2` is `0.75`, so
+a random chart reads `D` near `0.46`. On a planted set of these sizes drawn with other seeds, the least `Lr` over 200
+random charts was `0.339` and their least `D` under `free1` and `free15` `0.588`, against `0.0015` for `S12` and
+`7.5e-4` for the planted chart.
 
 ### 8.3 The null sets
 
@@ -702,132 +863,202 @@ is the beat's process run in the kernel's frame order at a byte a sub-step, with
 record, `r[0] = 32` and `r[1] .. r[257]` each `alpha[(u * 32) >> 64]` with `u` the byte stream's next output (exact,
 `BigInt`); then for `t = 0 .. 255`: `x[a] = Math.fround(sd_a * gs)` with `sd_a = 1 / (1 + a / 16)`; then for
 `v = 0 .. 255` one value `gl` of `gs` and the log-probability `Math.fround(sigmaL * gl)` for `v` in `alpha`, else
-`C_M64`. No state depends on another, and no byte on any state: the stream has no closed chart. Null 1 is seeded
+`C_M64`. No state depends on another, and no byte on any state: the stream has no closed chart. The
+log-probabilities of a null set are noise and not a distribution; no test reads `bm` on a null. Null 1 is seeded
 `RSNNULL1`, `RSNBYTN1`; null 2 `RSNNULL2`, `RSNBYTN2`.
 
 ### 8.4 The tests
 
-**T6, the fit recovers a planted process.** On the planted set, with `planted.chart`:
+**T6, the reads find the planted process.** On the planted set, with null 1 in DS's place:
 
-1. `fit` at mode 0, `n = 1`. Every fitted entry, `E[v][i]` for `v` in `alpha`, `b_j[i]`, `A_j[i][m]`, `W[v][m]` and
-   `w0[v]` for all 256 `v`, and `c0[i]`, is within its bound of appendix A of the planted entry.
-2. M1 with null 1 in DS's place, `--ks 12`: `S12` is closed (the planted carrier found).
-3. M6 framed at 1 on the read's half, run once on the fitted tables and once on `planted.tables`: the two `bp` differ by
-   at most the bound of appendix A.4.
+1. **The tables.** `fit --law beat --turn copy --n 1` on `planted.chart`. Every fitted entry is within its bound of
+   appendix A of the planted entry: `E[v][i]` for `v` in `alpha`, `b_j[i]`, `A_j[i][m]`, the centred read-out
+   `W[v][m] - Wbar[m]` and `w0[v] - w0bar` for all 256 `v` (`Wbar`, `w0bar` the means over the 256 bytes, sums
+   ascending), and `c0[i]`.
+2. **Closed.** M1 with `--ks 12`: `S12` reads `CLOSED`, and `D_best(S12) < Lmin`, the least over M1's 200 random
+   12-row charts of the floor `Lr` of appendix A.7. Each random chart's `D` under every law is at least its `Lr` with
+   chance at least `1 - 3 x 2^-20`, so `S12` is under every random chart by a derived bound, not by the draw.
+3. **The bits.** M6 framed at 1 on the read's half, once on the fitted tables and once on `planted.tables`: the two
+   `bp` differ by at most the bound of appendix A.4.
+4. **The turn.** `free15` on `planted.chart` and its turn `R0` (section 5.4): `eps = |R0 - T^-1|_F <= Beps` of appendix
+   A.8, and `Beps < 3/4`. Then `n_one = g` (Weyl: the symmetric part's eigenvalues move by at most `eps`), and `R0` is
+   nearer `T^-1` than any other permutation matrix (two permutation matrices differ by at least `2` in this norm): the
+   turn found is the planted turn.
+5. **The beat named.** M4a on `planted.chart` (null 1's `S12` in DS's place): the word is `BEAT-LAW` and its list holds
+   `n = 1`.
 
-T6 is green when all three hold. The bounds are derived in appendix A from `sigma`, `sigmaL`, the count of pairs and
-the run's own sums; none is tuned.
+T6 is green when all five hold. The bounds are derived in appendix A from `sigma`, `sigmaL`, `sigmap`, `sh`, the count
+of pairs and the run's own sums; none is tuned.
 
 **T7, the two authors.** Each author runs every command of section 10 on the planted set and the two null sets (M4a
-with `--nshuf 20`), and the key's commands of section E.13 on the synthetic state files the operator hands over (draft
-5's G12 and G13 sets). Every output line but the summary's wall time is equal by bits. T7 is green when every line is.
+with `--nshuf 20`), `tab.mjs make` and `power` on the tables of section E.0, `haar.mjs`, and the key's commands of
+section E.13 on the synthetic state files the operator hands over (draft 5's G12 and G13 sets). Every line but the
+`time` line is equal by bits, compared as bytes. T7 is green when every line is.
 
-**T8, the reader refuses.** M1 on null 1 with null 2 in DS's place, `--ks 12`: no chart is closed. The key's nulls
-(draft 5's G13 null tables through `tab.mjs power`) read by the stake's own counts (section E.0).
+**T8, the reader names nothing on a null.**
+
+1. M1 on null 1 with null 2 in DS's place, `--ks 12`: no chart is closed. Each chart's `signal` clause fails on a null
+   with chance at least `1 - 3 x 2^-20` (appendix A.6).
+2. M4a on null 1's `S12` with null 2's `S12` in DS's place: `NOT-THE-LAW`, with `signal` false at `n = 1` and `n = 5`
+   on both sets (appendix A.6).
+3. Part E's nulls (section E.0): `tab.mjs power` on the twelve null tables lists a period on at most one (at the
+   exchangeable rate `0.0097` a table, two or more of twelve have chance at most `66 x 0.0097^2 = 0.0063`); on each of
+   the three cosine tables it lists `(15)` alone; `haar.mjs` at `KHAAR001`, 1,000 draws, `--pmax 8`: every `|zm|` and
+   `|zv|` under `3.4205`.
+
+T8 is green when all three hold.
 
 ## 9. Output
 
-Every command writes `<out>.jsonl`, one JSON object a line, as E.12: a real is `{"d": <decimal>, "x": "<hex>"}`, a
-list of reals `{"d": [...], "x": [...]}`, an integer a JSON integer, a word a JSON string, a null `null`. Every line
-carries `cmd`, `label` (from `--label`) and `kind`, then the fields below in the order written. The last line of every
-file is the `summary`: the command line as given, the sha256 of every input file read, the count of refusals by cause,
-`madds` (section 11's formula for the part, evaluated at the command's own sizes, an integer), and the wall seconds
-(informational, left out of T7).
+**The encoding.** Every command writes `<out>.jsonl` (`synth` writes `<dir>.jsonl` beside its directory), one JSON
+object a line, compact (no white space outside strings), UTF-8, a line feed after each line, written only when the
+command ends without an error. A real is `{"d":<decimal>,"x":"<hex>"}` as E.12 defines `d` and `x`; a list of reals
+`{"d":[...],"x":[...]}`, a null element `null` in both lists; a quantity this sheet defines as real is written as a real
+even when its value is whole; an integer a JSON integer; a word a JSON string; a boolean `true` or `false`; an absent
+value `null`. Every field listed is always present, `null` where it does not apply. Every line starts `cmd`, `label`,
+`kind`: `cmd` the command's name, `label` the `--label` given (`null` for a command that takes none), `kind` the line's
+kind; then the fields below in the order written.
+
+**The last two lines.** The `summary`: `command` (the script's base name, then each argument as given with every file
+or directory argument replaced by its base name, joined by single spaces), `inputs` (a list of
+`{"file":<base name>,"sha256":<hex>}`, each input file once, in the order first read), `refusals` (an object, cause to
+count, keys in byte order, `{}` when none), `madds` (`Math.round` of section 11's formula for the command at its own
+sizes, evaluated as written, left to right; 0 where section 11 gives 0); for the commands of E.13 also `keys`,
+`keys_refused`, `det_neg`, `inversions` (an object `inv<n>` to count, keys in byte order). Then the `time` line:
+`seconds`, the wall time, a real. The `time` line is the one line left out of every comparison (T7).
 
 | command | `kind` | fields, in order |
 |---|---|---|
 | `windows` | `windows` | `N`, `text_sha256`, `win_sha256`, `ctx_sha256` |
-| `charts` | `stage` | `stage`, `set`, `trS`, `lam` (192, descending), `off`, `F0` |
+| `charts` | `stage` | `stage`, `set`, `trS`, `lam` (192, descending), `off`, `F0`, `refused` |
 | | `key` | `stage`, `set`, E.12's key-line fields, `angles` (32) |
-| | `place` | `stage`, `set`, `nc` (4), `eig` (the first 8 of `B`, descending) |
-| | `chart` | `stage`, `set`, `name`, `alias`, `k`, `share`, `sha256` of the chart file |
-| `m1` | `route` | `stage`, `set`, `part`, `h`, `mb`, `refused` |
-| | `random` | `stage`, `set`, `k`, `D` (200), `minR`, `nulls`, `dif` (200), `sdif`, `mdif` |
-| | `m1` | `stage`, `name`, `k`, `D_V6D`, `D_DS`, `minR_V6D`, `minR_DS`, `word` (`CLOSED`, `OPEN`, `UNRESOLVED`) |
+| | `place` | `stage`, `set`, `nc` (4), `eig` (the first 8 of `B`, descending), `refused` |
+| | `chart` | `stage`, `set`, `name`, `alias` (`"W1"` on `S2`), `k`, `share`, `sha256` of the chart file |
+| `m1` | `route` | `stage`, `set`, `h`, `mb`, `refused` |
+| | `random` | `stage`, `set`, `k`, `law`, `D` (200), `minR`, `nulls` |
+| | `difs` | `stage`, `set`, `k`, `dif` (200), `sdif`, `mdif` |
+| | `turn` | `stage`, `set`, `name`, `n`, `cube`, `n_one`, `n_third`, `n_half`, `rA`, `sv` (`k`), `refused` |
+| | `m1` | `stage`, `name`, `k`, `law` (the best), `D_V6D` (5, in law order), `D_DS` (5), `minR_V6D`, `minR_DS`, `xi_V6D`, `xi_DS`, `word` (`CLOSED`, `OPEN`, `UNRESOLVED`), `cause` |
 | | `m1a` | `stage`, `name`, `k`, `set`, `Drate`, `Dbytes` (5), `Dboth` (5), `dif16`, `sdif`, `word` (`CHART`, `READ`) |
-| `match` | `match` | `stage`, `name`, `k`, `st`, then per chart `r`: `al`, `she`, `share` (lists of 200) |
-| `m2` | `m2` | `stage`, `name`, `k`, `share`, `bits_base`, `bits_removed`, `rise`, `rises` (200), `shares` (200), `rmax`, `word` (`CARRIED`, `NOT-CARRIED`) |
-| `m3` | `m3` | `Cstar` (names), `blo`, `bhi`, `ratio`, `empty`, `word` (`TIER`, `LEVEL-RELATIVE`, `NONE`) |
-| `m4a` | `cut` | `set`, `cut`, `k`, `kp`, `axes` (the eigenvalues of `Sc`), `sha256` |
-| | `law` | `set`, `cut`, `law`, `n`, `shuffle` (0 for the real order), `D`, `rs` (21 or absent), `sweep`, `skips`, `refused` |
-| | `m4a` | `set`, `cut`, `n`, `D_beat`, `D_free1`, `D_free5`, `D_free15`, `D_onegroup`, `spread`, `mean`, `nok`, `under`, `level`, `law` |
-| | `m4a-word` | `cut`, `word` (`BEAT-LAW`, `NOT-THE-LAW`), the `n` at which it holds |
-| `fit` | `fit` | `law`, `mode`, `P`, `n`, `k`, `nV`, `refused`, `rs`, `sweep`, `skips`, `D`, `tables_sha256` |
+| `match` | `match` | `stage`, `name`, `k`, `st`, `al` (200), `she` (200), `share` (200) |
+| `m2` | `m2` | `stage`, `name`, `k`, `share`, `bits_base`, `bits`, `rise`, `rises` (200), `shares` (200), `rmax`, `word` (`CARRIED`, `NOT-CARRIED`) |
+| `m3` | `m3` | `Cstar` (names `"<stage>/<name>"`, byte order), `blo`, `bhi`, `ratio`, `empty`, `word` (`TIER`, `LEVEL-RELATIVE`, `NONE`, `UNRESOLVED`), `cause` |
+| `m4a` | `axes` | `set`, `k`, `kp`, `axes` (the eigenvalues of `Sc`), `sha256` |
+| | `turn` | `set`, `n`, `shuffle` (0 for the real order), `cube`, `n_one`, `n_third`, `n_half`, `rA`, `sv` (`kp`), `refused` |
+| | `law` | `set`, `law` (`free1`, `free3`, `free15`, `beat`, `block`), `n` (`null` for a free law), `shuffle`, `D`, `refused` |
+| | `m4a` | `set`, `n`, `D_beat`, `D_block`, `D_free1`, `D_ref`, `xi`, `D_shufmin`, `nok`, `signal`, `under`, `level`, `order`, `law` |
+| | `word` | `word` (`BEAT-LAW`, `NOT-THE-LAW`), `n` (the list) |
+| `fit` | `fit` | `law`, `turn` (`copy`, `fitted` or `null`), `mode`, `P`, `n`, `k`, `nV`, `refused`, `D`, `tables_sha256`, `chart_sha256` |
 | `m5` | `m5` | `stage`, `name`, `ov`, `word` (`RING`, `OTHER`) |
-| `m6` | `m6` | `framing` (`alone`, 255, 15, 5, 1), `bp`, `bm`, `diff`, `refusals`; then one line `kind: "pair"` with `bt` and `word` (`UNDER-PAIR`, `OVER-PAIR`) |
-| `synth` | `synth` | `kind`, `N`, `k`, the sha256 of every file written |
-| `t6` | `t6` | per table (`E`, `b`, `A`, `W`, `w0`, `c0`): `maxratio` (largest error over bound), `over` (count above bound); then `S12`, `bits_diff`, `bits_bound`, `word` (`GREEN`, `RED`) |
+| `m6` | `m6` | `framing` (`"alone"`, `255`, `15`, `5`, `1`), `bp`, `bm`, `diff`, `refusals` |
+| | `pair` | `bt`, `word` (`UNDER-PAIR`, `OVER-PAIR`: the process alone against `bt`) |
+| `synth` | `synth` | `set_kind`, `N`, `k`, `sh`, `sha256` (an object, file name to sha256, in the order written) |
+| `t6` | `t6` | `E`, `b`, `A`, `W`, `w0`, `c0` (each `{"maxratio":<real>,"over":<int>}`), `S12` (M1's word), `D_best`, `Lmin`, `bits_diff`, `bits_bound`, `eps`, `Beps`, `n_one`, `m4a` (M4a's word), `m4a_n`, `word` (`GREEN`, `RED`), `cause` |
+| `tab.mjs make` | `table` | `table_kind`, `cos`, `seed`, `rms`, `sha256` |
+
+**The orders of lines.** `charts`: `stage`, `key`, `place` (stages 10 to 12), then a `chart` line for each chart:
+`S<k>` in the list's order, `W2`, `K<k>`, `P3`. `m1`: the `route` lines (V6D, then DS; `h` = 1, 2, 4, 8, 16); the
+`random` lines (set, then `k` in the list's order, then law in the order `free1`, `free3`, `free15`, `beat5`,
+`beat1`); the `difs` lines (set, then `k`); for each named chart in the charts' order, its `turn` lines (V6D then DS,
+`n` = 5 then 1), its `m1` line; then the `m1a` lines (chart, then set). `m4a`: for each set (V6D, DS): `axes`; the real
+order's `turn` lines (`n` = 1, 5) and `law` lines (`free1`, `free3`, `free15`, `beat` 1, `beat` 5, `block` 1, `block`
+5); for each shuffle in turn its `turn` and `law` lines (`n` = 1, then 5); the `m4a` lines (`n` = 1, 5); then the
+`word` line. `m6`: alone, 255, 15, 5, 1, then `pair`. A refused value is `null` and its cause is counted; a word that
+reads a null value is `UNRESOLVED` (M1, M3) or `null` (M1a); M4a's clauses read a null as false. Part E's lines are
+E.12's, with the fields E.0 lists.
 
 ## 10. Commands
 
 Every real is 16 hexadecimal digits; every seed 16 hexadecimal digits; lists comma-separated. A set is a directory
-(section 2).
+(section 2). A flag not listed for the command, or given twice, is an error.
 
 ```
 node fit.mjs windows --text <file> --sha256 <hex> --start <int> --stride <int> --count <N> --label <s> --out <prefix>
 node fit.mjs charts --set <dir> --setname <V6D|DS|name> --ctx <file> --stage <s> [--ks <k,k,..>] --label <s> --out <prefix>
 node fit.mjs m1 --v6d <dir> --ds <dir> --ctx <file> --stage <s> --charts-v6d <prefix> --charts-ds <prefix>
     --seed <seed> [--ks <k,k,..>] --label <s> --out <prefix>
-node fit.mjs match --set <dir> --stage <s> --chart <file> --seed <seed> --label <s> --out <prefix>
-node fit.mjs m2 --ctx <file> --base <logp> --removed <logp> --randoms <logp,logp,..> --chart <file> --spread <file>
-    --matched <prefix> --label <s> --out <prefix>
+node fit.mjs match --set <dir> --stage <s> --chart <file> [--name <s>] --seed <seed> --label <s> --out <prefix>
+node fit.mjs m2 --remove <file> --chart <file> --matched <prefix> --spread <file> [--stage <s>] [--name <s>]
+    --label <s> --out <prefix>
 node fit.mjs m3 --m1 <jsonl,..> --m2 <jsonl,..> --label <s> --out <prefix>
 node fit.mjs m4a --v6d <dir> --ds <dir> --ctx <file> --stage <s> --chart-v6d <file> --chart-ds <file>
     --spread-v6d <file> --spread-ds <file> --shuffle-seed <seed> [--nshuf <n>] --label <s> --out <prefix>
-node fit.mjs fit --set <dir> --ctx <file> --stage <s> --chart <file> --law <free|beat|onegroup> --P <P> --n <n>
-    --label <s> --out <prefix>
+node fit.mjs fit --set <dir> --ctx <file> --stage <s> --chart <file> --law <free|beat> --P <P> --n <n>
+    [--turn <copy|fitted>] --label <s> --out <prefix>
 node fit.mjs m5 --chart <file> --name <s> --stage <s> --w1 <file> --label <s> --out <prefix>
 node fit.mjs m6 --set <dir> --ctx <file> --stage <s> --chart <file> --tables <file> --label <s> --out <prefix>
-node fit.mjs synth --kind <planted|null> --seed <seed> --useed <seed> --N <n> [--k <k> --sigma <real> --sigmaL <real>
-    --sigmap <real>] --out <dir>
+node fit.mjs synth --kind <planted|null> --seed <seed> --useed <seed> --N <n> [--k <k>] --out <dir>
 node fit.mjs t6 --planted <dir> --null <dir> --label <s> --out <prefix>
+node tab.mjs make --kind <indep|shared3|shared8> [--cos] --seed <seed> --out <file>
 ```
 
 `charts` writes `<prefix>_<name>.chart` for each named chart, `<prefix>_posmean.f64` and `<prefix>_spread.f64`.
-`m1` reads the chart files `<prefix>_<name>.chart` of each set and makes its random charts itself. `match` writes
-`<prefix>_<r>.chart`, `r = 0 .. 199`. `m4a` writes `<prefix>_<set>_<cut>.chart`. `fit` writes `<prefix>.tables`. `t6`
-runs `fit`, `m1` (`--ks 12`, `--seed RSNCHRT1`) and `m6` itself on the sets given. `--nshuf` defaults to 200. On the
-model's states: `charts` at every stage of both sets; `m1` at every stage with `--seed RSNCHRT1`; `match` with
-`--seed RSNMTCH1` on each chart `m1` reads closed; `m4a` with `--shuffle-seed RSNSHUF1`. `fit --law free` takes `--P`
-1, 5 or 15 and `--n 1`; `--law beat` takes `--P 5` and `--n` 1, 5 or 15; `--law onegroup` takes `--P 5` and `--n` 5
-or 15. Each command exits with an error on a file or parameter that does not fit (section 2).
+`m1` reads the chart files `<prefix>_<name>.chart` of each set (V6D's list names the charts; a chart missing on DS
+reads `UNRESOLVED`, cause `absent`), takes each set's `mu` from its spread file, and makes its random charts itself.
+`match` writes `<prefix>_<r>.chart`, `r = 0 .. 199`; its `name` is the chart file's base name after its last `_`,
+without `.chart`, unless `--name` is given; `m2` names alike, and its `stage` is `null` without `--stage`. `m2`'s
+`--remove` is the saved output of the reference's `remove` (section 2) for the chart and the 200 files
+`<prefix>_<r>.chart`. `m4a` writes `<prefix>_<set>_axes.chart`. `fit` writes `<prefix>.tables`, and with
+`--turn fitted` also `<prefix>.chart`, the kernel-form chart. `t6` works in memory: it makes the charts of both sets at
+stage 0 with `--ks 12` (setnames V6D and DS), runs M1 (`--seed RSNCHRT1`), `fit`, the turn of T6.4, M6 and M4a
+(`--shuffle-seed RSNSHUF1`, 200 shuffles) itself, with `sigma`, `sigmaL` and `sigmap` of section 8.1 and `sh` from `planted.scale`, and writes only its `.jsonl`. `--nshuf` defaults to 200.
+`READER_THREADS` (1 to 4) sets the threads. On the model's states: `charts` at every stage of both sets; `m1` at every
+stage with `--seed RSNCHRT1`; `match` with `--seed RSNMTCH1` on each chart `m1` reads closed; `m4a` with
+`--shuffle-seed RSNSHUF1`. `fit --law free` takes `--P` 1 or 5 and `--n 1`, no `--turn`; `--law beat` takes `--P 5`,
+`--n` 1 or 5, and `--turn` (`copy` for a chart whose grouping is the kernel's, as `planted.chart`; `fitted` to find the
+turn by section 5.4 and fit on the kernel-form chart of section 5.5). `synth --kind null` writes `k` as `null`. Each
+command exits with status 2 on a file or parameter that does not fit (section 2).
 
 ## 11. The cost (part G)
 
 **Counted** as draft 5 counts (section E.0): a multiply, a divide, a square root, an exponential or a logarithm, and an
 addition that is not part of a multiply-add each count one; forward passes of the reference apart. `N = 4,096`,
-`Nh = 2,048`, `D = 192`, `Ph = Nh * 255 = 522,240` pairs and `Xh = Nh * 256 = 524,288` positions a half, 13 stages,
-two sets. `K_list` sums `sum k = 65`, `sum k^2 = 1,373`, `sum k^3 = 37,475`. A text of at most 128 byte values gives at
-most 127 contrasts a place, so `mb(h) <= 127 h + 1`. One JACOBI of `D` is at most
-`J = 20 (D (D - 1) / 2)(8 D + 16) + D^2 = 569,186,304`. One POLAR is at most `97,738,294` (draft 5's limit of ten
-inversions).
+`Nh = 2,048`, `D = 192`, `Ph = Nh x 255 = 522,240` pairs and `Xh = Nh x 256 = 524,288` positions a half, 13 stages,
+two sets, `nV <= 128` bytes a table (a text of at most 128 byte values). `K_list = (2, 3, 4, 8, 16, 32)`. The named
+charts of a stage on a set: `k` = 2, 4, 8, 16, 32 (the spread's), 2 (`W2`), 2, 4, 8, 16, 32 (the key's), and 3 (`P3`) at
+stages 10 to 12. Shorthands: `J(n) = 20 (n (n - 1) / 2)(8 n + 16) + n^2`, one JACOBI of `n` (`J(192) = 569,186,304`);
+`F(k) = D^2 k + D k^2`, `T(k) = D^2 k + D k`, a projection and a trace; `L(m) = m^3 / 6 + 2 m^2 k`, one LSB of `m`
+unknowns and `k` outputs with its read; one POLAR of E.5 at most `97,738,294` (draft 5's limit of ten inversions).
+For M1 a chart's laws: `MA(k) = 5 (4 F(k) + 2 T(k) + 4.5 k^3)` (M1a's five routes) and
+`LAW(k) = 30 (3 F(k) + 2 D k + 2 nV D k) + L(nV + k) + L(3 (nV - 1) + 3 (k + 1)) + L(3 (nV - 1) + 15 (k + 1)) +
+L(nV - 1 + 5 (k + 1)) + L(nV + k) + 2 (30 (4 k^3 + 2 nV k^2) + 3 nV k^2 + J(k) + 2 k^3)` (the residue moments of both
+halves, the five LSBs, the two turned laws' turning and the two turns). For M4a and `fit`, with `kp` the chart's rows:
+`MS = kp (kp + 1) + kp^2 + 2 kp + 2 + 2 nV kp` (one moment); `TU = 90 (MS + 4 kp^3 + 2 nV kp^2)` (a turned law's class
+sums over the 90 groups); `FR = 3 nV kp^2 + J(kp) + 2 kp^3` (a turn); `L` at `k = kp`.
 
 | part | formula | multiply-adds |
 |---|---|---|
 | R1 the stage's mean, position means, spread | `2 x 13 x Xh (3 D + D (D + 1) / 2)` | 2.6042e11 |
-| R2 the eigen-solves (13 spreads, 12 key turns, 3 place matrices a set) | `2 x 28 J` | 3.1874e10 |
-| R3 the keys of the turn charts, stages 1 to 12 | `2 x 12 (Ph (4 D + D^2) + 255 D^2 + 97,738,294 + D^2)` | 4.7424e11 |
+| R2 the eigen-solves (13 spreads, 13 key turns, 3 place matrices a set) | `2 x 29 J(D)` | 3.3013e10 |
+| R3 the keys of the turn charts, every stage | `2 x 13 (Ph (4 D + D^2) + 255 D^2 + 97,738,294 + D^2)` | 5.1376e11 |
 | R4 the place classes, stages 10 to 12 | `2 x 3 (Xh D + 4 D (D + 1))` | 6.0487e8 |
-| R5 the state's pair moments, both halves, both parts | `2 x 13 x 2 (Xh D + Ph (73,920 + 2 D) + 2 Nh 241 x 32 D + 28 Nh D + 2 Nh (73,920 + 2 D))` | 2.3548e12 |
-| R6 the byte block and the residual moments | `2 x 13 x sum over mb in (128, 128, 255, 509, 1017, 2033) of (mb^3 / 6 + 4 D mb^2 + 9 D^2 mb + 4 mb D)` | 1.8713e11 |
-| R7 the projections of every chart (200 random of each `k`, named) | `2 (13 x 200 x sum over k of (12 (D^2 k + D k^2) + 5 (D^2 k + D k) + 6.5 k^3) + named)`, named `24 (D^2 k + D k^2) + 8 (D^2 k + D k) + 13 k^3` a chart | 2.3395e11 |
-| R8 drawing the random charts | `13 x 200 x sum over k of (2 k^2 D + 4 k D)` | 1.5006e9 |
-| R9 the matched charts, every named chart of V6D at most | `sum over charts of 200 (42 (2 k^2 D + 3 k D) + 2 k D^2 + k D)` | 1.4135e11 |
-| R10 M4a, two sets, three cuts, `kp <= 30`, 200 shuffles | per set and cut: projections `N 256 D (1 + kp)`, window moments `N 255 (kp (kp + 1) / 2 + kp^2 + 4 kp + 2)`, class moments `201 x 2 (N 15 (kp (kp + 1) / 2 + kp^2 + 2 kp + 2) + 4 N 255 kp)`, 205 closed-form fits at `mt^3 / 6 + 5 mt^2 kp`, 202 alternating fits at `n = 5` and 8 at `n = 15`, each `20 (n / 5 x U(kp + 128) + 4 n / 5 x U(kp + 1) + 2 mt^2 kp + n kp^2 mt)`, `U(dm) = dm mt^2 + dm^2 mt + dm^3 / 6 + 3 kp^3`, `mt = kp + 128` | 9.7955e11 |
-| R11 M6, two sets, `k <= 30`, `n <= 15`, five framings | `N 256 D (1 + k) + Xh (k + 1)(256 + (k + 2) / 2) + Ph 5 (15 k^2 + 256 k + 512 + k D)` and one fit, a set | 1.6638e11 |
-| R12 T6 to T8 and T7's second runs on the three synthetic sets (`N = 256`, `k = 12`, 32 bytes, 20 shuffles) | the same formulas at those sizes, six runs | 9.2855e10 |
-| **this sheet's parts** | | **4.9247e12** |
+| R5 the state's pair moments, both halves, in classes | `2 x 13 x 2 (Xh D + Ph (73,920 + 2 D) + 2 Nh 241 x 32 D + 28 Nh D + 2 Nh (73,920 + 2 D) + 44 (73,920 + 2 D + 2 nV D))` | 2.3551e12 |
+| R6 M1a's byte block and residual moments | `2 x 13 x sum over h in (1, 2, 4, 8, 16) of (mb^3 / 6 + 4 D mb^2 + 9 D^2 mb + 4 mb D)`, `mb = (nV - 1) h + 1` | 1.8569e11 |
+| R7 every chart's laws (M1) and routes (M1a) | `2 (13 x 200 x sum over k of K_list of (MA(k) + LAW(k)) + sum over named charts of (MA(k) + LAW(k) + J(k)))` | 4.5639e12 |
+| R8 drawing the random charts | `13 x 200 x sum over k of K_list of (2 k^2 D + 4 k D)` | 1.5006e9 |
+| R9 the matched charts, every named chart of V6D at most | `sum over named charts of 200 (42 (2 k^2 D + 3 k D) + 2 k D^2 + k D)` | 1.4697e11 |
+| R10 M4a, two sets, `kp = 30`, 200 shuffles | `2 (REAL + 201 SHUF)`, `REAL = N 256 D kp + N 255 MS + T(kp) + J(kp) + 90 MS + L(nV + kp) + 2 TU + L(nV - 1 + 5 (kp + 1)) + L(nV + kp) + 2 J(kp)`, `SHUF = 90 MS + L(3 (nV - 1) + 15 (kp + 1)) + FR + TU + L(nV - 1 + 5 (kp + 1)) + 90 MS + L(3 (nV - 1) + 3 (kp + 1)) + FR + TU + L(nV + kp)` | 1.3490e11 |
+| R11 `fit` and M6, two sets, `k = 30`, `n <= 5`, five framings | `2 (FIT + M6)`, `FIT = N 256 D k + N 255 MS + L(3 (nV - 1) + 15 (k + 1)) + L(nV - 1 + 5 (k + 1)) + TU + J(k) + Xh (k + 1)(256 + (k + 2) / 2) + (k + 1)^3 / 6 + 2 (k + 1)^2 256`, `M6 = Nh 256 D k + Ph 5 (5 k^2 + 256 k + 512 + k D)` (`MS`, `TU` at `kp = k`) | 1.4369e11 |
+| R12 T6, T8 and T7's runs on the synthetic sets | `2 S200 + 6 S20 + J(288) + 288^3 + 288^3 / 3 + J(96) + J(13)`: `S200`, `S20` the sum of R1 to R11 at `N = 256`, `nV = 32`, one stage, no place stage, `K_list = (12)`, named `k` = 12, 2, 12, `kp = k = 12`, with 200 and 20 shuffles; the last five terms appendix A's solves | 4.2679e11 |
+| R13 part E's synthetic tables | `15 x 192 (10 x 2,048 x 3 + 256)` | 1.7768e8 |
+| **this sheet's parts** | | **8.7665e12** |
 | the key's reads (M4), draft 5's program on V6D and DS | draft 5's cells: V6D 2.8817e13, DS 2.8817e13 | 5.7634e13 |
 | the key's gates kept (T7 and T8's halves): G12, G13, G15, G17, run 0 with G8 to G10 | 1.0530e13 + 1.3150e13 + 5.1522e12 + 2.0498e12 + 1.0226e12 | 3.1905e13 |
-| **the whole program** | | **9.4463e13** |
+| **the whole program** | | **9.8305e13** |
 
-**The whole program's count is 9.4463e13, under the cap of 1.0e14 by 5.54 %.** Draft 5's lane-GW sets S32 and V6Q32Z
-(4.0082e12) are not read here. The largest of this sheet's parts is R5, the state's pair moments, which every chart's
-reads share. Forward passes, apart: the states of V6D and DS, `2 x 4,096 x 256 x 2,999,424 = 6.29e12`; each removal of M2 on the read's windows from stage `s`, at most
-`Nh x 256 x 2,999,424 = 1.57e12`, 201 a closed chart.
+**The whole program's count is 9.8305e13, under the cap of 1.0e14 by 1.69 %.** Draft 5's lane-GW sets S32 and V6Q32Z
+(4.0082e12) are not read here. The largest of this sheet's parts is R7, the five laws of 1,200 random charts a stage
+and set. Forward passes, apart: the states of V6D and DS, `2 x 4,096 x 256 x 2,999,424 = 6.29e12`; each removal of M2
+on the read's windows from stage `s`, at most `Nh x 256 x 2,999,424 = 1.57e12`, 201 a closed chart.
 
-Each command prints its own `madds` (section 9) from these formulas at its sizes, so the parts are counted by
-themselves, and a count that differs from this table's at the model's sizes stops the run before its read.
+**Each command's `madds`** (section 9) is its part's formula at its own sizes (its `N`, `nV` the largest `nV_ph` of
+its fits, its `k`, `kp`, `nshuf`, its stage's named charts and `K_list`): `charts`, one set and stage, the share of R1
+to R4 (`Xh (3 D + D (D + 1) / 2)`, `J(D)` for each eigen-solve made, the key's term, the place term at stages 10 to
+12); `m1`, one stage, both sets, R5, R6, R7 and R8 without the factor 13; `match` one chart's term of R9; `m4a` R10 with
+`nshuf + 1` for 201; `fit` `FIT`; `m6` `M6` (one set); `t6` the sum of the terms of the commands it runs at its sizes
+and appendix A's five; `tab.mjs make` `192 (10 x 2,048 x 3 + 256)`; `windows`, `m2`, `m3`, `m5`, `synth`, `tab.mjs
+power`, `tab.mjs agree`, `haar.mjs` and the commands of E.13, 0 (the key's reads are counted by draft 5's cells above).
+A count that differs from this table's at the model's sizes stops the run before its read.
 
 ## 12. Part E: the key's reads (M4)
 
@@ -884,6 +1115,51 @@ E.13's commands on them as on V6D's states (T7). A red gate turns every line of 
 **What M4 decides here.** The words of SCHEDULE, CHAIN and JOINT on V6D, with DS beside them through
 ARCHITECTURE-15. M5 (section 7.7) reads the ring from the charts; M4 reads whether the keys of the whole state hold the
 beat's schedule and composition.
+
+**Part E's output, decided here** (E.12 leaves these open; section 9's encoding and its `summary` and `time` lines hold
+for part E's commands too, `madds` 0):
+
+1. A key line puts its identifying fields (`t`, `q`, `fit`, `k`, `w`, `carrier`, `amp`) right after `kind`, then E.12's
+   key-line fields. A refused key's line carries `refused` and every other key field `null`.
+2. `position` with `--carrier` makes the carrier keys only (one set of keys and one stats line an amplitude); the plain
+   keys come from a run without `--carrier`. `--twins` with `--carrier` is an error.
+3. A statistic that reads a refused key is `null`; `s_m`, `s_d` are `null` when any `nu_t` is; `S(p)` is `null` when
+   `n_p <= 0`; a statistic whose series is shorter than `--dwin`, or that needs `eps` or `Gd` beyond position 254, is
+   `null`.
+4. The `position` stats line: `t` (the list `tlo .. 254`), `delta` and `eps` (a real list for each `t`, over `p = 0 ..`
+   while `t + p <= 254` and `p <= 33`), `s_m`, `s_d`; with `--Zu`: `n_p`, `n_unequal`, `n_dip`, `n_repeat` (integer
+   lists over `p = 1 .. 32`), `S`; with `--vshifts`: `E`, `V`, `vmax`, `Er`, `L`, `med_removed_a`, `med_removed_b`,
+   `sb`, `cb`, `Lse`, `kurt`; with `--gshift`: `H`, `Vg`, `gmax`, `pairs`; with `--twins`: `twin_mt`, `twin_mr`,
+   `twin_ratio`. A permutation's stats line adds `perm` (`true`, or its number with `--nperm`).
+5. `compose`: a position whose composition reads a refused key gets the line `{t, refused: "key"}` and the units line
+   reads `null`; per `t`: `e_m`, `beta_m`, `e_t`, `beta_t`, `epsC_t`, `nM2_t`, `dl_t`, `bmin_t`, `tauE_t`,
+   `one_minus_tr`, `m_polar`; the units line, kind `stats`, `units: true`, then `dE`, `rho`, `uE`, `dB`, `rhoB`, `uB`.
+6. `lags`: one stats line a fit (`fit` the identifying field), fields `r`, `def`, `defw`, `h`, each a list over `k`.
+   `between`: one line a key, `aAA`, `aAA_mean`, `aAA_sd`; one line a pair, `l`, `Tst`, `Tdip_lo`, `Tdip_hi`. Twin keys
+   of `lags` and `between` have kind `pooled-twin`.
+7. `tab.mjs power` writes one `table` line: `rows`, `cols`, `En`, `taper`, `scores`, `sweeps`, `frob_diff`, `colnorms`
+   (the last three `null` without `--scores`), `refused`, `nsurr`, `swin`, `nperm` (`null` where not given), `p`
+   (2 .. 33), `Tp`, `maxs`, `nge`. `tab.mjs agree` writes one `agree` line: `N`, `Ab` (`k = 1 .. 33`), `Ab_g` (16
+   lists), `k` (2 .. 32), `kprime`, `L`, `SE`, `zt`. `haar.mjs` writes one `haar` line a `p` (`p`, `mean`, `var`, `zm`,
+   `zv`) and one line `ndraw`, `pmax`, `negdiag`.
+8. A QL failure (sixty passes) exits with status 2 and a message naming the key.
+
+**Part E's synthetic tables.** `tab.mjs make --kind <indep|shared3|shared8> [--cos] --seed <seed> --out <file>` writes
+a table file of 256 rows of 192 f32, from one Gaussian stream `gs` (E.2) seeded `--seed`. A **1/f series** of 2,048:
+for `o = 1 .. 10` in turn, `ro = 1 - 2^-o`, `co = Math.sqrt(1 - ro * ro)`; `s = gs`, `y_o[0] = s`, and for
+`t = 1 .. 2047`: `s = ro * s + co * gs`, `y_o[t] = s`; the series is `x[t] = sum over o ascending of y_o[t]`, and the
+table's rows are its positions `1792 .. 2047` (256 rows cut from a process of 2,048; a sum of ten processes whose times
+double, a spectrum near `1/f`). `indep`: column `c = 0 .. 191` in turn is its own 1/f series. `shared3` and `shared8`:
+`S` = 3 or 8 curves, each a 1/f series, `s = 0 .. S-1` in turn; then the loadings `Lo[c][s] = gs`, `c` ascending, `s`
+ascending; then `tab[t][c] = (sum over s ascending of Lo[c][s] * curve_s[t]) + 0.125 * gs`, `t` ascending, then `c`
+ascending. With `--cos`: `rms = Math.sqrt((sum over t, then c, ascending of tab[t][c] * tab[t][c]) / (256 * 192))`;
+`uc = gs` for `c` ascending; `un = Math.sqrt((sum over c ascending of uc * uc) / 192)`; `tab[t][c] = tab[t][c] +
+(rms * Math.cos((2 * PI * t) / 15)) * (uc / un)`. `PI` is `400921fb54442d18`. Each value written as `Math.fround`. **The tables of T8:**
+table `i = 0 .. 14` takes as its seed the SplitMix64 output number `i + 1` of a state seeded `RSNTABL1`; tables 0 to 11
+are the nulls, kind `indep`, `shared3`, `shared8` for `i mod 3` = 0, 1, 2, without `--cos`; tables 12, 13, 14 are kinds
+`indep`, `shared3`, `shared8` with `--cos`. Each is read by `tab.mjs power --rows 256 --cols 192 --nsurr 3100 --swin 11
+--taper --scores --seed 4B42504F53495431`. **The Haar run:** `haar.mjs --seed 4B48414152303031 --ndraw 1000 --pmax 8`
+(`KHAAR001`; 16 two-sided tests, the count E.15 states for the Haar sampler).
 
 ### E.1 Arithmetic
 
@@ -1462,6 +1738,7 @@ sheet's whatever the threads.
 something and what you chose. If the operator later tells you that your output differs, you will be told only the
 command, the line and the first field that differs, never anyone else's code or values, at most three times; record
 each such message, what you changed, and the sha256 of the changed script before and after each change.
+
 ### E.15 The rules (the stake's section 6, whole)
 
 
@@ -1858,8 +2135,8 @@ Each line is a place where REASON.md is silent or where this sheet chose; the se
    once) and 2, 3 (`W2`).
 6. **The key's turn charts** (section 3.3) take the planes of the symmetric part of the polar key with the least
    eigenvalues: `cos` of the angle is least there, so they are the most turned planes. The key is E.5's POLAR on the
-   lag-1 cross-covariance summed over positions 0 to 254 of the fit's windows, centred per position; stage 0's key,
-   of rank below `D`, is refused by E.5 and gives no turn chart.
+   lag-1 cross-covariance summed over positions 0 to 254 of the fit's windows, centred per position. The key is
+   computed and counted at every stage, stage 0 included, and refused only by E.5's own refusals.
 7. **The place classes** (section 3.4): non-letter, first letter (a one-letter word included), inside letter, last
    letter; ASCII letters only; the neighbours outside a window come from its context record.
 8. **The eigen-solver** (section 1.5): cyclic Jacobi, twenty whole sweeps, no convergence test, a refusal above
@@ -1870,34 +2147,37 @@ Each line is a place where REASON.md is silent or where this sheet chose; the se
 10. **Matched in share** (section 3.7): a random chart drawn in the spread's axes with each axis weighted by
     `lam_a^(al / 2)` relative to the widest, `al` set by forty bisections on `[0, 64]`; `al = 0` when the plain draw
     already holds the share; `al = 64` and the shortfall printed when no `al` reaches it.
-11. **M1's rate** (section 7.2) is the free map at period 1 on the chart and the next byte, fitted at the full width by
-    the bytes taken out first (section 7.1), with a ridge `2^-10` on the byte rows only, so no chart is refused for a
-    byte seen once. The ridge enters the fit's half, never the read's.
+11. **M1's laws** (section 7.2) are five: free maps at periods 1, 3 and 15 and the turned laws at `n = 5` and `n = 1`,
+    each turn found from the chart's own free fit; a chart is closed under its best law against the random charts under
+    the same law, with the noise bar's `signal` clause beside the rank. M1a keeps the free map at period 1 through the
+    byte block at the full width (section 7.1), with a ridge `2^-10` on the byte rows of the fit's half only.
 12. **M1a's split** (section 7.3) reads the pairs `t >= 14` only, where all sixteen place bytes lie in the window, for
     all three predictors at once; random charts at `h = 16` give its spread; its word is `CHART` or `READ`.
-13. **M2's removal** (section 7.4): the chart's coordinates set to the position mean's at the stage, the rest kept,
-    the forward run on by the reference; the rise is read by this reader from the two log-probability files on the
-    read's windows. The rise of a chart is set against the largest of 200 matched charts.
+13. **M2's removal** (section 7.4): the chart's coordinates set to the position mean's at the stage, on the read's
+    windows only, the rest kept, the forward run on by the reference, which writes one `remove` line a chart with its
+    `bits` and `rise`; the reader reads those lines. The rise of a chart is set against the largest of 200 matched
+    charts.
 14. **M3's number** (section 7.5) is the budget `beta` in bits a character; the window's edges are the cheapest
     carried chart and the dearest dropped one, the dropped side including each carried chart's largest random rise.
-15. **The process's tables** (section 5): `E` constrained to sum to zero by contrast coding against the last byte seen;
-    unseen bytes' rows zero; `b` the intercepts at that constraint.
-16. **The beat's fit at `n = 1`** (section 5.3) is closed form: the turn is in the data, each pair turned by its frame.
-    One group at `n = 1` is free maps at period 5 and is printed once.
-17. **The alternating fit** (section 5.4) works on moments, not pairs: each update is the exact least-squares solution
-    for one map with the others held, made from `NN` and `RR`; twenty sweeps; start from the period-1 fit as `S_0` and
-    the identity elsewhere; a refused update is skipped; the state returned is the sweep of least in-sample residual,
-    the earliest on ties.
-18. **At `n = 15`** (section 5.4) one byte holds the whole beat: three frames of five maps with the turn after each
-    frame; the shuffles reorder the frames' turns inside the byte, one order for all pairs.
-19. **The read-out** (section 5.5) is fitted by least squares of the log-probabilities on the chart in the kernel's
+15. **The process's tables** (section 5): each frame's `E` constrained to sum to zero by contrast coding against the
+    last byte seen in that frame; unseen bytes' rows zero; `b` the intercepts at that constraint.
+16. **Every law is closed form** (section 5.3): a turned law turns each pair by its frame and fits one least squares; the
+    free laws at periods 3 and 15 carry a byte table a frame, so they hold every turned law.
+17. **No alternating fit.** At `n = 5` a byte sees one product, so the law is one map turned (`beat5`); at `n = 15` the
+    alternating update diverged on the planted chart and a byte sees one map at period 1. M4a reads `n = 1` and `5`.
+18. **The turn is found from the byte tables** (section 5.4), the orthogonal matrix that best carries each frame's
+    table to the next's: closed form, unique when the tables span the chart, cheap enough for every random chart. The
+    maps' equations alone leave `R` free up to anything commuting with the maps, and the offsets do not turn under a
+    centred chart.
+19. **The read-out** (section 5.6) is fitted by least squares of the log-probabilities on the chart in the kernel's
     frame order and a constant, at all 256 positions of the fit's windows; `c0` is the mean chart at position 0.
-20. **The three cuts** (section 7.6) `block`, `deal` and `snake`, on the chart's own principal axes from the fit's
-    spread; a chart of `k = 2` gains the first spread axis it does not hold; `k` is cut to a multiple of three.
+20. **M4a's chart** (section 7.6) is the chart's own principal axes from the fit's spread, cut to a multiple of three; a
+    chart of `k = 2` gains the first spread axis it does not hold. Its rank order, the old `block` cut with the copy
+    turn, is the control.
 21. **The shuffles** (section 7.6): a permutation of the three frames per window from one stated stream, the same in
-    the fit and the read; at `n = 15` one permutation, window 0's, for all pairs.
-22. **M4a's bar** is read per cut and per `n`, the free periods at `n = 1`; the beat is the law at a cut when one `n`
-    meets it on V6D and not on DS.
+    the fit and the read and at both `n`; each shuffle finds its own turn from its own shuffled free fit.
+22. **M4a's bar** is four clauses per `n` with the noise bar `xi` (section 6.2): `signal`, `under`, `level`,
+    `order`; the beat is the law when one `n` meets them on V6D and not on DS.
 23. **M5** (section 7.7) reads the overlap of the carried chart with the widest plane and whether it is `S2` at stage
     files 1 to 9.
 24. **M6** (section 7.8): the process from `c0` with the hand-over at `t mod H = 0`, turned to the kernel's frame;
@@ -1905,29 +2185,108 @@ Each line is a place where REASON.md is silent or where this sheet chose; the se
 25. **M4** (section 12, E.0) is draft 5's program whole on all 4,096 windows and its own quarters, with its operator
     numbers fixed; S32 and V6Q32Z are dropped to keep the cap.
 26. **The synthetic sets** (section 8): a planted beat in the kernel's own order over 32 bytes, `k = 12`, noise `2^-5`
-    on the process and the log-probabilities and `2^-4` off the chart; null sets of independent states and bytes.
-27. **T8's rate** (section 8.4): with one null as V6D and another as DS, the chance a chart is named closed is at most
-    `1/201` (the chart is under 200 exchangeable random charts), and the sheet reads the run's own count.
-28. **T6's bound** (appendix A) is the self-normalised martingale bound at `delta = 2^-20` a table, with the f32 and
-    f64 rounding added by count; nothing is tuned.
-29. **Output** (section 9) is E.12's encoding; every real carries its bits.
-30. **Cost** (section 11): this sheet's parts and M4's at the model's sizes, 9.4463e13 against the cap 1.0e14;
+    on the process and the log-probabilities, normalised log-probabilities, 24 hidden directions at half the chart's
+    least variance drawn afresh at every position, and `2^-4` on the rest; null sets of independent states and bytes.
+27. **T8** (section 8.4): on a null, M1 and M4a name nothing, each read failing its `signal` clause with chance at
+    least `1 - 3 x 2^-20` (appendix A.6); part E's nulls read by the binomial tail of the stake's rate.
+28. **T6's bounds** (appendix A) are the self-normalised martingale bound at `delta = 2^-20` a table, with the f32 and
+    f64 rounding added by count, Li's bound on the polar factor for the turn, and a fresh-part floor for random
+    charts; every operation's order is stated; nothing is tuned.
+29. **Output** (section 9) is E.12's encoding, compact; every real carries its bits; base names in the summary; the
+    wall time on a last `time` line that no comparison reads.
+30. **Cost** (section 11): this sheet's parts and M4's at the model's sizes, 9.8305e13 against the cap 1.0e14;
     forward passes apart, as draft 5 counts.
 31. **Arithmetic** (section 1): `Math.exp` added to E.1's operations; Cholesky reads the lower half only; every solve's
-    order stated; no FMA.
-32. **Seeds** (section 8.1): nine new seeds, each the ASCII of its name.
+    order stated; no FMA; the polar factor of a small matrix by JACOBI (POLARK).
+32. **Seeds** (section 8.1): eleven seeds, each the ASCII of its name.
+33. **The noise bar** (section 6.2): the zero prediction as the reference, the largest variance of the next chart
+    estimated with the margin `9/8`, `delta = 2^-20`, `rho = 2^-40`, and a floor of 5,000 read pairs under which the
+    variance's margin is not derived.
+34. **The kernel-form chart** (section 5.5): a found turn is brought to the kernel's copy by its symmetric part's
+    fixed space and planes, so the kernel's tables and M6 run unchanged; a turn without `g` eigenvalues near one is
+    refused for the kernel.
+35. **The planted turn in T6** is shown found by a bound on the turn itself, `|R0 - T^-1|_F <= Beps < 3/4` (appendix
+    A.8), and the beat is shown named by M4a's own read. The decision asked for a derived bound of the found turn's `D`
+    against the planted grouping's: that needs a perturbation bound of the least squares in the turn, and the turn
+    bound with Weyl's inequality is the derived statement nearest it: the found turn is the planted turn.
+36. **Part E's synthetic tables and Haar run** (section E.0): a generator and seeds named here; T8 reads twelve null and
+    three cosine tables.
 
-## Appendix A. The bound of T6
+## 14. What changed from the first sheet
+
+An author who holds a reader of the first sheet changes exactly these, by section. Everything not listed stands.
+
+- **Intro and 0.** Section 14 added. Threads are set by `READER_THREADS` (1 to 4, 1 when unset), never by a flag.
+- **1.1.** `Math.exp` is also used in appendix A.
+- **1.8 (new).** POLARK, the polar factor of a `k x k` matrix by JACOBI of `X^T X`; refusal cause `turn-rank`.
+- **1.9 (new).** Turning vectors and moments by an orthogonal matrix and its powers, exponents mod 3; turning by `T^e`
+  stays section 1.7's copy.
+- **2.** DS's draw stated (the reference writes DS; the reader reads its states). The reference's `wpe` subcommand writes
+  each model's position table for `tab.mjs power`. The reference's `remove` lines: the one tool that writes them, the
+  read's windows only, their fields. `logp.f32` holds natural logarithms. Every error exits with status 2 and writes no
+  file; a flag unknown or given twice is an error; missing output directories are made.
+- **3.3, 3.5.** The key is computed and counted at every stage, stage 0 included, refused only by E.5. The turn charts
+  are named at every stage whose key stands. `--ks` sets the spread and turn charts on any set, with no `P3`.
+- **4.1.** The pair moments are kept in 29 pair classes (14 of part E by position, 15 of part L by residue); the parts
+  and the 15 residue moments `Mr_j` are sums of classes. Part E's place sums are place 1 only, as before.
+- **4.3.** The window moment gains `Z2`. Windows are grouped by their order `sig_w` into six groups; a law's class
+  moment sums the turned group sums. The law table is new: `free1`, `free5`, `free15`, `free3`, `beat1`, `beat5`; the
+  turn is `R` (found) in place of the copy; one group and the beat at `n = 15` are gone.
+- **4.4.** For a law fitted with a found turn, the chart is the kernel-form chart.
+- **4.5 (new).** A chart's residue moments for M1, projected from 4.1's residues.
+- **5.1, 5.2.** A byte table a frame for `free3` and `free15` (`V_ph`, `last_ph` a frame); LSB carries the frames'
+  contrasts, each class in one frame.
+- **5.3.** Every law is closed form; the alternating fit (old 5.4) is removed, with its reason.
+- **5.4 (new).** The turn `R0` by POLARK of the tables' cross matrix `Xr`; its printed numbers.
+- **5.5 (new).** The kernel-form chart of a found turn; refusal cause `turn-form`.
+- **5.6, 5.7** (old 5.5, 5.6). `beat5`'s kernel tables: `S_0 = (A, b)` with `E`, `S_1 .. S_4 = (I, 0)`; no tables at
+  `n = 15` or for one group.
+- **6.1.** The read's moments with the fit's `V_ph`; the alternating case removed; `D = 1` for the zero prediction.
+- **6.2 (new).** The noise bar `xi`.
+- **7.1.** The byte block serves M1a only, on part L; the part-full route is gone.
+- **7.2.** M1 reads five laws a chart, its random charts too; closed under the chart's best law against the random
+  charts under that law, and `D_best < 1 - xi`. Causes `no-random`, `absent`.
+- **7.4.** M2 reads the reference's `remove` lines in place of log-probability files; the removal covers the read's
+  windows.
+- **7.5.** M3: an empty window is never `TIER`; names are `"<stage>/<name>"`; no `window` field; a closed chart
+  without an `m2` line reads `UNRESOLVED`.
+- **7.6.** M4a: the three cuts are replaced by the axes chart and a found turn at `n = 1` and `5`; the axes chart with
+  the copy turn is the control; shuffles find their own turns; the clauses `signal`, `under`, `level`, `order` with
+  `xi` replace `spread`-based `under` and `level`; no `n = 15`.
+- **7.8.** M6's law and chart: the least `n` M4a names, through `fit --turn fitted`, else `free1`; `bm` from the set's
+  own `logp`.
+- **8.1.** Seeds `RSNTABL1`, `KHAAR001`; `nh = 24`.
+- **8.2.** The planted set in two passes: 24 hidden directions at `sh = sqrt(lmin / 2)`, drawn afresh at every
+  position; `eta` projected off `Q` and `H`; log-probabilities normalised over the 256 bytes before noise; the
+  files `planted.hidden` and `planted.scale`.
+- **8.4.** T6 has five parts (tables with the read-out centred, closed with `Lmin`, bits, the turn, the beat named);
+  T8 has three (M1, M4a, part E's nulls); T7 compares every line but `time`.
+- **9.** Compact JSON, every field always present, field orders and line orders for every line kind, the summary's
+  base names, `inputs` a list, `refusals` an object, the `time` line last; new and changed line kinds (`difs`, `turn`,
+  `axes`, `m4a`, `word`, `fit`, `synth`, `t6`, `table`).
+- **10.** `m2`, `fit`, `synth`, `match`, `t6` and `tab.mjs make` have new flags; `t6` works in memory.
+- **11.** Every row recomputed; the key at every stage; M1's laws; M4a with the found turn; `madds` for every command.
+- **12, E.0.** Part E's open output fields decided; the generator of the synthetic tables; the Haar run's seed and
+  count.
+- **13.** Decisions 6, 11, 13, 15 to 18, 20 to 22, 26 to 32 changed; 33 to 36 added.
+- **Appendix A.** The planted model under `free15`; the read-out centred over the bytes; the order of every operation
+  (A.5); the null bound (A.6); the random chart's floor (A.7); the turn's bound (A.8).
+- **Appendix B.** B.2's branches; B.3 now says every fit is one solve.
+
+## Appendix A. The bounds of T6 and T8
 
 **A.1 The model the planted set obeys.** On the planted set (section 8.2) with the planted chart, the reader's turned
-pair at `t` (section 4.3, the beat at `n = 1`, `f = floor((t mod 15) / 5)`) is `y = T^f c_t = q_t` and
+pair at `t` under `beat1` with the copy turn (section 4.3, `f = floor((t mod 15) / 5)`) is `y = T^f c_t = q_t` and
 `z = T^f c_(t+1) = x2_t`, the kernel's state before the turn: at `j = t mod 5 < 4`, `c_(t+1) = T^-f q_(t+1)` and
 `q_(t+1) = x2_t`; at `j = 4`, `q_(t+1) = T x2_t` and `c_(t+1) = T^-(f+1) T x2_t = T^-f x2_t`. So, exactly,
 `z = b_j + E[v] + A_j y + sigma e_t`, `v` the pair's next byte, with the reader's `y`, `z` off from these by the
-rounding `dy`, `dz` of A.3. In LSB's unknowns (section 5.2) with design row `phi` of the pair, `z_i = phi^T Th*_i +
-sigma e_(t,i) + rho_i`, `rho_i = dz_i - sum_m A_j[i][m] dy_m`, and `Th*` the planted tables in LSB's coordinates
-(the planted `E` sums to zero over `alpha`, `V = alpha` when all 32 bytes are seen, and then the contrast coding is
-exact).
+rounding `dy`, `dz` of A.3. The hidden part and the noise off the chart lie in directions orthogonal to `Q` (`eta` is
+projected off `Q` and `H`, and `H` is orthogonal to `Q` by MGS), so the chart reads none of them. In LSB's unknowns
+(section 5.2) with design row `phi` of the pair, `z_i = phi^T Th*_i + sigma e_(t,i) + rho_i`,
+`rho_i = dz_i - sum_m A_j[i][m] dy_m`, and `Th*` the planted tables in LSB's coordinates (the planted `E` sums to zero
+over `alpha`, `V_0 = alpha` when all 32 bytes are seen, and then the contrast coding is exact). Under `free15` the same
+holds with map `(f, j)` equal to `T^-f A_j T^f`, offset `T^-f b_j`, frame table `T^-f E`, and noise `T^-f sigma e_t`,
+of the same law.
 
 **A.2 The noise.** Order the pairs by window, then `t`. The pair's `phi` is fixed before its `e_t` is drawn: `y` is
 `q_t`, and the byte `v` is drawn from the logits on `q_t` before the step's noise. So `e_t` is independent of
@@ -1937,42 +2296,125 @@ vector martingales (Abbasi-Yadkori, Pal and Szepesvari, 2011, Theorem 1), for `l
 probability at least `1 - delta`, for output `i`:
 `||sum phi e_i||^2 over (NN + lambda I)^-1 <= 2 sigma'^2 log(det(NN + lambda I)^(1/2) det(lambda I)^(-1/2) / delta)`.
 With `lambda = mu_min(NN)`, the least eigenvalue, `||NN^-1 a||^2 over (NN + lambda I) <= 2 a^T NN^-1 a`; by
-Cauchy-Schwarz in that norm and a union over the `k` outputs, for every direction `a` and output `i`, with probability
-at least `1 - delta` for the table,
+Cauchy-Schwarz in that norm and a union over the `nout` outputs, for every direction `a` and output `i`, with
+probability at least `1 - delta` for the table,
 
-`|a^T (Th_i - Th*_i)| <= sqrt(a^T NN^-1 a) (sqrt(4 sigma'^2 (ld/2 - (m/2) log lambda + log(k / delta))) + sqrt(np) r_i) + s_i`
+`|a^T (Th_i - Th*_i)| <= sqrt(a^T NN^-1 a) (rad + sqrt(np) r_i) + s_i`,
+`rad = sqrt(4 sigma'^2 (ld/2 - (m/2) log lambda + log(nout / delta)))`,
 
-with `ld = log det(NN + lambda I)` (by CHOL, `2 sum log L_jj`), `m` the unknowns, `np` the pairs, `r_i` A.3's bound
-on `|rho_i|` (Cauchy-Schwarz: `|sum (a^T NN^-1 phi) rho_i| <= sqrt(a^T NN^-1 a) sqrt(np) r_i`), and `s_i` A.3's
-solve term. `a` is a unit vector `e_p` for an entry of `b`, `A` or a contrast row of `E`; for `E[last]` it is
-`-sum over u of e_u`. `delta = 2^-20`.
+with `ld = log det(NN + lambda I)`, `m` the unknowns, `np` the pairs, `r_i` A.3's bound on `|rho_i|`
+(Cauchy-Schwarz: `|sum (a^T NN^-1 phi) rho_i| <= sqrt(a^T NN^-1 a) sqrt(np) r_i`), and `s_i` A.3's solve term. `a` is
+a unit vector `e_p` for an entry of `b`, `A` or a contrast row of `E`; for `E[last]` it is `-sum over u of e_u`.
+`delta = 2^-20`. Equivalently, `||Th_i - Th*_i||` measured by `NN` is at most `rad + sqrt(np) r_i` plus the solve term:
+A.8 uses this form.
 
-**A.3 The rounding.** `Xmax` is the largest Euclidean norm of a planted state, `Mn = ||mu||`. A state written as f32
-is off by at most `2^-24 Xmax` in norm, and the chart's f64 arithmetic adds at most `2^-40 (Xmax + Mn)` (192 terms of
-size at most that, `gamma_193 < 2^-45`, and the planted chart's departure from orthonormal, MGS's, under `2^-45`), and
-the noise `eta` projected off `Q` leaves under `2^-45 Xmax` on the chart. So `|dy_m|, |dz_i| <= Dl` with
-`Dl = 2^-24 Xmax (1 + 2^-20) + 2^-40 (Xmax + Mn)`, and `r_i = Dl (1 + max_j sum_m |A_j[i][m]|)`. The solve term:
-`NN` and `RR` are sums of at most `np` terms formed in f64 and turned exactly, and CHOL and SOLVE are backward stable
-(Higham, *Accuracy and Stability of Numerical Algorithms*, 2002, Theorem 10.4); with
+**A.3 The rounding.** `Xmax` is the largest Euclidean norm of a planted state as written to the f32 file, over all
+`N` windows; `Mn = ||mu||` of `planted.chart`. A state written as f32 is off by at most `2^-24 Xmax` in norm, and the
+chart's f64 arithmetic adds at most `2^-40 (Xmax + Mn)` (192 terms of size at most that, `gamma_193 < 2^-45`, and the
+planted chart's departure from orthonormal, MGS's, under `2^-45`), and the noise `eta` projected off `Q` and `H`
+leaves under `2^-45 Xmax` on the chart. So `|dy_m|, |dz_i| <= Dl` with
+`Dl = 2^-24 Xmax (1 + 2^-20) + 2^-40 (Xmax + Mn)`, and `r_i = Dl (1 + max_j sum_m |A_j[i][m]|)` with the planted `A`.
+The solve term: `NN` and `RR` are sums of at most `np` terms formed in f64 and turned exactly, and CHOL and SOLVE are
+backward stable (Higham, *Accuracy and Stability of Numerical Algorithms*, 2002, Theorem 10.4); with
 `ep = gamma_(np + 400 + 3 m) sqrt(m)`, `gamma_j = j u / (1 - j u)`, `u = 2^-53`, and
-`ka = ||NN||_F ||NN^-1||_F` (`NN^-1` by `SOLVE(L, I)`, its norm times `1 + 2^-20`), when `ep ka < 1`:
+`ka = ||NN||_F ||NN^-1||_F (1 + 2^-20)` (`NN^-1 = SOLVE(CHOL(NN), I)`), when `lambda > 0` and `ep ka < 1`:
 `s_i = (2 ep ka / (1 - ep ka)) ||Th_i||_2`, else T6 reads red, cause `conditioning`.
 
-**A.4 The read-out, `c0` and the bits.** The read-out is the same bound with `phi = [q_t; 1]`, `m = k + 1`, the 256
-outputs (`log(256 / delta)`), `sigmaL` in place of `sigma`, the positions `0 .. 255` of the fit's windows as the
-pairs (the noise `sigmaL g` is drawn after `q_t` is fixed), and `r_v = 2^-23 Lm + Dl sum_m |W[v][m]|`, `Lm` the largest
-`|logp|` (the f32 rounding of a log-probability is at most `2^-24` of it). `c0`: the mean of `Nh` values
-`c0 + sigma g` plus rounding: `|c0_fit[i] - c0[i]| <= sigma' sqrt(2 log(2 k / delta) / Nh) + Dl`. The bits: framed at
-1 the two runs hand over the same chart at every byte, so they differ only in the read-out: for every byte,
-`|lse(lg) - lg_b - (lse(lg') - lg'_b)| <= 2 max_v |lg_v - lg'_v|` (log-sum-exp moves by at most the largest change),
-so `|bp - bp'| <= (2 / ln 2) mean over read pairs of max_v (be(w0_v) + sum_m be(W[v][m]) |c_m|)`, `be` the entry
-bounds above, plus `2^-40 (1 + Lg)` a byte for the arithmetic of 256 exponentials, a sum of 256 terms and one
-logarithm, `Lg` the largest `|lg|`. The bound of A.2 holds for every direction of an output at once, so three events carry T6: the process's tables, the read-out (and with it the bits clause), and `c0`. Each holds with probability at least `1 - 2^-20`, all three together at least `1 - 3 x 2^-20`: a false red has a chance under `2.9e-6`. A missing byte of `alpha` in the fit's
-pairs reads red, cause `bytes`.
+**A.4 The read-out, `c0` and the bits.** The log-probabilities are `lg_v - lse(lg) + sigmaL g_v`; `lse` is common to the
+256 bytes, so the centred responses `lp_v - (sum over u of lp_u) / 256` are exactly linear in `[q_t; 1]` with the
+centred planted read-out (`W[v] - Wbar`, `w0[v] - w0bar`) and Gaussian noise `sigmaL (g_v - gbar)` of variance under
+`sigmaL^2`. The fitted read-out centred over the bytes is the least-squares fit of the centred responses (least squares
+is linear in its outputs), so the bound of A.2 holds for it with `phi = [q_t; 1]`, `m = k + 1`, `nout = 256`,
+`sigmaL' = sigmaL (1 + 2^-20)` in place of `sigma'`, the positions `0 .. 255` of the fit's windows as the pairs
+(`np = Nh x 256`; the noise is drawn after `q_t` is fixed), `a^T NN^-1 a` for the entry's row, and
+`r_v = 2^-23 Lm + Dl sum_m |W[v][m] - Wbar[m]|` with the planted `W`, `Lm` the largest `|logp|` over the fit's windows.
+`c0`: the mean of `Nh` values `c0 + sigma g` plus rounding: `|c0_fit[i] - c0[i]| <= sigma' sqrt(2 log(2 k / delta) /
+Nh) + Dl`. The bits: framed at 1 the two runs hand over the same chart at every byte, so they differ only in the
+read-out, and a common shift of the logits moves no bit: for every byte,
+`|lse(lg) - lg_b - (lse(lg') - lg'_b)| <= 2 max_v |lgc_v - lgc'_v|`, `lgc` the logits centred over the bytes, so
+`|bp - bp'| <= (2 / C_LN2) (two-level sum over the read pairs of max_v (be(w0_v) + sum_m be(W[v][m]) |c_m|)) / (Nh x
+255) + 2^-40 (1 + Lg)`, `be` the centred entries' bounds, `c` the chart handed over, `Lg` the largest `|lg_v|` over both
+runs and all read pairs (the arithmetic of 256 exponentials, a sum of 256 terms and one logarithm). Three events carry
+T6.1 and T6.3: the process's tables, the read-out (and with it the bits clause), and `c0`, each at chance at least
+`1 - 2^-20`.
 
-**A.5 Why it is not tuned.** Every number in A.2 to A.4 is a count of the run (`np`, `m`, `k`, `Nh`), a size the
-synthetic set states (`sigma`, `sigmaL`), a quantity the run computes (`NN`, `ld`, `lambda`, the tables) or a
-constant of the arithmetic (`u`, `2^-24`). The bound falls as `sigma sqrt(log np / np)` over the design's spread, so a larger set holds the tables closer by that law and by no chosen factor.
+**A.5 The order of the operations.** Every bound is formed in this order, each sum over its index ascending:
+`lambda` the least eigenvalue of `JACOBI(NN)`; `L2 = CHOL(NN + lambda I)` (`lambda` added to each diagonal entry);
+`ld = 2 * (sum over j of Math.log(L2[j][j]))`; `inner = ((ld / 2) - ((m / 2) * Math.log(lambda))) +
+Math.log(nout / 2^-20)`; `rad = Math.sqrt((4 * (sigma' * sigma')) * inner)`; `NNi = SOLVE(CHOL(NN), I)`;
+`q = sum over the pairs (p, p2) of a's nonzero entries, p then p2 ascending, of (a_p * NNi[p][p2]) * a_p2`;
+`bound = (Math.sqrt(q) * (rad + (Math.sqrt(np) * r_i))) + s_i`; `ka = (||NN||_F * ||NNi||_F) * (1 + 2^-20)`;
+`ep = gamma((np + 400) + (3 * m)) * Math.sqrt(m)` with `gamma(j) = (j * 2^-53) / (1 - (j * 2^-53))`;
+`s_i = (((2 * ep) * ka) / (1 - (ep * ka))) * ||Th_i||_2`. The bits bound:
+`((2 / C_LN2) * S) / (Nh * 255) + 2^-40 * (1 + Lg)` with `S` the two-level sum of the per-pair maxima, each
+`be(w0_v) + (sum over m of be(W[v][m]) * Math.abs(c_m))`. `maxratio` is the largest `error / bound` over a table's
+entries (`error = Math.abs(fitted - planted)`), `over` the count of entries with `error > bound`. Every bound and
+every ratio is computed by `t6` in this order, so two authors print the same bits.
+
+**A.6 Why a null names nothing.** Take a set whose states are independent Gaussian vectors from position to position
+and window to window (any covariance) and whose bytes are independent of the states: the null sets. Fix a chart of
+`k` rows, centred by the fit's mean `mu`, and a law fitted on the fit's half. On the read's half let `P_t` be the law's
+prediction of `z_t = c_(t+1)` in the chart's own coordinates (for a turned law, turned back), `m = E z` and
+`s = ||Cov z||`. `P_t` depends on the fit's half, on `c_t` and on the bytes only, so `z_t` is independent of `P_t` and
+of every earlier pair: `Mt = sum (z_t - m) . P_t` is a martingale with increments Gaussian given the past, of variance
+at most `s |P_t|^2`.
+
+1. `tz - NUM = sum (2 z . P - |P|^2) = 2 Mt + sum (2 m . P - |P|^2) <= 2 Mt + np |m|^2`.
+2. The scalar self-normalised bound (A.2's theorem at one dimension) with `V = sum |P_t|^2` and a fixed
+   `rho > 0`: `|Mt| <= sqrt(2 s (V + rho) (0.5 log((V + rho) / rho) + log(1 / delta)))` with chance at least
+   `1 - delta`. `|P_t| <= |z_t - P_t| + |z_t|`, so `V <= (sqrt(NUM) + sqrt(tz))^2 = Qd`, and the bound grows with `V`.
+3. `m = Q (E x - mu)` is the error of a mean of `nx` independent Gaussian vectors, so `|m|^2 <= s (k + 2 sqrt(k x) +
+   2 x) / nx` with chance at least `1 - e^-x` (Laurent and Massart, 2000, Lemma 1, on `Cov` scaled by `s`).
+4. `sh = (9/8) lmax`: with `v` the top eigenvector of `Cov z`, `np v^T Cz v / s` is a chi-square of `np - 1` degrees
+   of freedom, at least `np - 1 - 2 sqrt((np - 1) x)` with chance at least `1 - e^-x`; at `np >= 5,000` and
+   `x = 20 ln 2` that is above `(8/9) np` with room `0.006`, so `sh >= s`.
+5. The f32 rounding of the states moves each by at most `2^-24` of itself; its share of `Mt` is under `2^-20 Qd`.
+
+So with chance at least `1 - 3 x 2^-20`, `1 - D = (tz - NUM) / tz <= xi` (section 6.2), and `signal`, `D < 1 - xi`,
+fails. This holds for every law and chart, whatever was fitted on the fit's half: M1 names no chart closed and M4a no
+law on a null set, each read failing with chance at most `3 x 2^-20`.
+
+**A.7 The floor of a random chart on the planted set.** For a chart `Rr` (orthonormal rows) on the planted set, the
+next chart is `z = Rr (x_(t+1) - mu_fit) = w_t + u_t` with `u_t = Rr (H^T h_(t+1) + ep_(t+1))`: the hidden part and the
+noise off the chart, drawn afresh at `t + 1`, independent of `w_t`, of `c_t`, of the byte and of the fit's half. Its
+covariance `Cu = Rr (sh^2 H^T H + sigmap^2 Pp) Rr^T`, `Pp` the projection off `Q` and `H`, has trace
+`trCu = sh^2 hR + sigmap^2 (k - qR - hR)` with `hR = |Rr H^T|_F^2` and `qR = |Rr Q^T|_F^2`, and largest eigenvalue at
+most `su = max(sh^2, sigmap^2)`. For any law's prediction `P_t`: `NUM = U + Vw - 2 Mu` with `U = sum |u_t|^2`,
+`Vw = sum |w_t - P_t|^2` and `Mu = sum u_t . (P_t - w_t)` a martingale as in A.6. Then, with chance at least
+`1 - 3 x 2^-20`: `U >= np trCu - 2 su sqrt(k np xL)` and `U <= np trCu + 2 su sqrt(k np xL) + 2 su xL` (Laurent and
+Massart's two tails); `|Mu| <= sqrt(2 su (Vw + rho)
+Lv)`, so `Vw - 2 |Mu| >= -2 su Lv - rho`; hence
+
+`D >= Lr = ((np * trCu - 2 * su * Math.sqrt(k * np * xL)) - 2 * su * Lv - rho) / tz - rt`,
+
+with `Lv = 0.5 * Math.log((Vmax + rho) / rho) + xL`, `Vmax = 2 NUMmax + 2 (np trCu + 2 su sqrt(k np xL) + 2 su xL)` (a
+bound on `Vw`, `NUMmax` the largest `NUM` of the chart's five laws), `xL = 20 ln 2`, `rho = 2^-40`, `tz` the chart's
+read `tz`, and `rt = (2^-23 * Math.sqrt(XS * NUMmax)) / tz` for the f32 rounding, `XS` the sum of `|x|^2` over the read's
+states. `t6` forms `Lr` for each of M1's 200 random charts in this order and prints `Lmin`, their least. T6.2 reads
+`D_best(S12) < Lmin`: then `S12` is under every random chart, under every law, by a derived bound.
+
+**A.8 The bound on the turn.** On `planted.chart`, `free15` is A.1's law with tables `E*_ph = T^-ph E`, so
+`Xr* = sum E*_(ph+1) E*_ph^T = T^-1 S*`, `S* = sum over ph, v of E*_ph[v] E*_ph[v]^T`, and POLARK of `Xr*` is `T^-1`.
+The fitted `Xr` differs by `dX = dA^T B + A*^T dB`, `B` the stack of the fitted rows `E_ph[v]` (`3 x 32` rows of `k`),
+`A*` the stack of the planted rows `E*_(ph+1)[v]`, and `dA`, `dB` the same stack of errors in two orders. By A.2, for
+each output `i`, the errors of the 96 rows are `Ctr dth_i`, `Ctr` the map from the contrast unknowns to the rows (the
+row of `last` minus the sum of the others), and `|Ctr dth_i|^2 <= nuE (rad + sqrt(np) r_i)^2` plus the solve term,
+with `nuE` the largest eigenvalue of `Ctr NNi Ctr^T` (`JACOBI` of `96 x 96`). So
+`|dA|_F = |dB|_F <= dS = Math.sqrt(k * nuE) * (rad + Math.sqrt(np) * rmax) + Math.sqrt(96 * k) * smax` and
+`|dX|_F <= dS (|B|_2 + |A*|_2)`, the spectral norms the square roots of the largest eigenvalues of `MULTN(B, B)` and
+`S*` (`JACOBI` of `k x k`). Li's bound on the polar factor (R.-C. Li, *New perturbation bounds for the unitary polar
+factor*, SIAM J. Matrix Anal. Appl. 16, 1995, Theorem 1), for square nonsingular matrices:
+`|R0 - T^-1|_F <= Beps = 2 |dX|_F / (smin(Xr) + smin(Xr*))`, `smin(Xr)` the least singular value POLARK prints,
+`smin(Xr*)` the least eigenvalue of `S*`. With chance at least `1 - 2^-20`, `eps <= Beps`. On a planted set of these
+sizes drawn with other seeds, `eps = 5.3e-3` and `Beps = 0.584`: the bound holds the found turn within
+`3/4` of the planted one, so the found turn's symmetric part has `g` eigenvalues above `1/4` and `R0` is nearer `T^-1`
+than any other permutation matrix.
+
+**A.9 Why they are not tuned.** Every number in A.2 to A.8 is a count of the run (`np`, `m`, `k`, `Nh`, `nV`), a size
+the synthetic set states (`sigma`, `sigmaL`, `sigmap`, `sh`), a quantity the run computes (`NN`, `ld`, `lambda`, the
+tables, `R0`) or a constant of the arithmetic (`u`, `2^-24`) or of the bounds (`delta = 2^-20`, `rho = 2^-40`, the
+margin `9/8` and its floor of 5,000 pairs). The bounds fall as `sigma sqrt(log np / np)` over the design's spread, so a
+larger set holds the tables and the turn closer by that law and by no chosen factor.
 
 ## Appendix B. Why the two authors agree by bits
 
@@ -1986,21 +2428,15 @@ whole stages or charts and do not split a sum. So each command is one sequence o
 
 **B.2 The branches depend only on bits already equal.** The branches are: a pivot not above 0 in CHOL, a non-finite
 value in the process, `apq == 0` and `|th| > 2^500` in JACOBI, the refusal test after the twentieth sweep, the sign
-and order of eigenvectors, the bisection's comparisons, the best sweep's comparison, the cuts' extra row's test, the
-shuffles' draws, and M2 to M6's bars. Each compares numbers computed earlier in the same fixed order; by induction on
+and order of eigenvectors, the bisection's comparisons, POLARK's rank test, the kernel-form chart's plane tests, the axes
+chart's extra row's test, the shuffles' draws, and M1 to M6's bars and clauses. Each compares numbers computed earlier in the same fixed order; by induction on
 the operations, both authors hold equal bits at each branch and take it alike.
 
-**B.3 The alternating fit (study item).** The alternating fit of section 5.4 is such a program. Its length is fixed:
-twenty sweeps of `n` updates, each update a fixed composition (`Om`, the suffix `Lam`, `lv`), two products, two CHOLs
-and two SOLVEs at fixed sizes. It holds no convergence test, so no tolerance decides how many operations run. Its
-branches are a CHOL refusal (the update skipped), and the choice of the returned sweep, `rs` strictly less, the
-earliest on ties: both are comparisons of bits that B.1 and B.2 make equal. It calls no `Math.exp` or `Math.log`. So
-two authors who follow section 5.4 hold equal bits after every update and return the same sweep and the same tables.
-What the sheet does not claim of it: that it reaches the least-squares optimum of the product. At `n = 5` each update
-is the exact minimiser for its map with the others held, so in exact arithmetic `rs` does not rise from sweep to
-sweep; at `n = 15` a map occurs three times and its update holds its other two occurrences at their old values, so `rs`
-can rise. The smaller thing the sheet states, and that is all M4a and M6 need, is: the tables returned are the
-least-residual of 21 named states, the same bits for both authors.
+**B.3 Every fit is one solve.** Every law of section 5.3 is one LSB: a fixed set of sums, one CHOL and one SOLVE at a
+size fixed by the law and the bytes seen. The turn of section 5.4 is one product of tables, one JACOBI of `k x k` and
+one product. None holds a convergence test, so no tolerance decides how many operations run; the first sheet's
+alternating fit, whose length was fixed but whose result rose without bound at `n = 15`, is gone. The only branches
+are refusals (a pivot, a rank) and comparisons of bits that B.1 and B.2 make equal.
 
 **B.4 Where bits differ.** Two authors who read the same sheet differ only where one of them has not done what it
 says. The operator's message of section 0 names the command, the line and the first field, and the sheet's order

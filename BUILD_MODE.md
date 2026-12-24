@@ -212,7 +212,8 @@ what the clock leaves out: the mass of a composite, its momentum and its pressur
    load and the triple point as a region with three phases in it. Built: `engine/kernel/S5P_RESULTS.md`.
 2. The flow: mass and momentum moved between composites by integer fluxes under gravity, on the fluid element's own
    chart (the density in the composite, the momentum on its faces; `TIERS.md`), with the pressure of 1. It gives
-   waves, steam that rises, and water that boils until it freezes when its vapour is pumped away.
+   waves, steam that rises, and water that boils until it freezes when its vapour is pumped away. Brief:
+   `engine/kernel/briefs/FLOW.md`.
 3. The page: the cube with those four scenes.
 4. The totals and the draw: a composite carried without its members, and molecules drawn for it when the window
    arrives (was campaign 149).
@@ -222,8 +223,8 @@ what the clock leaves out: the mass of a composite, its momentum and its pressur
 **The page stands ahead of the queue**, on the research lead's word of 2026-12-23: `docs/water-cube/` runs a
 JavaScript prototype of items 1 and 2, in floating point, and claims no certified result. Item 1 is built in the
 kernel (`engine/kernel/kernel_s5p.wasm`) on the sheet of published values the page reads
-(`engine/kernel/sheet5.bin`); the page reads that sheet in JavaScript and does not run the module. Item 2 has no
-brief. In the prototype heat enters and leaves through the cube's six
+(`engine/kernel/sheet5.bin`); the page reads that sheet in JavaScript and does not run the module. Item 2 has its
+brief (`engine/kernel/briefs/FLOW.md`) and is not built. In the prototype heat enters and leaves through the cube's six
 faces alone, each held at a temperature or closed, as the clock's faces are. Ice grows down from a top face held at
 213 K, steam forms at a floor held at 640 K, three phases stand together at 273.16 K under 0.006 atm, and ices VI
 and VII form under 12,000 and 50,000 atm. Its waves slosh and do not overturn: a cell is 105 m across. The picture

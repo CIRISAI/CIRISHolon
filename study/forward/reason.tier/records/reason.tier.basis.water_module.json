@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.basis.water_module",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "The water cube runs kernel_s5t.wasm, assembled by build_s5t.sh from six hand-written fragments; the beat's price fragment c0_beat2.wat is in kernel.wasm and is not one of the six.",
+ "about": {
+  "what": "instrument",
+  "name": "the water cube's kernel module"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at 01ba0a43: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01ba0a4321d3876e9c6256f3acc81b2e7b9220e2",
+     "path": "engine/kernel/build_s5t.sh",
+     "at": "the head"
+    }
+   },
+   "how": "the build script"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01ba0a4321d3876e9c6256f3acc81b2e7b9220e2",
+     "path": "docs/water-cube/cube-engine.js",
+     "at": "the module it loads"
+    }
+   },
+   "how": "the page"
+  }
+ ]
+}

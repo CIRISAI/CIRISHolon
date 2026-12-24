@@ -1,0 +1,37 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.basis.price_not_cost",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "lesson",
+ "field": "method",
+ "found": "2026-12-24",
+ "says": "On a language model a price and a realised cost part in both directions (rank correlation 0.14 to 0.61 by layer), so a carried reading is realised by removal.",
+ "about": {
+  "what": "method",
+  "name": "a price is not a cost"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at 01ba0a43: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01ba0a4321d3876e9c6256f3acc81b2e7b9220e2",
+     "path": "LESSONS.md",
+     "at": "rule 18"
+    }
+   },
+   "how": "the lesson as recorded"
+  }
+ ],
+ "lesson": {
+  "spot": "a carried reading on a language model taken from a price",
+  "fix": "realise it by removal and read the consumer's cost",
+  "refuses": {
+   "missing": "no code refuses it yet"
+  }
+ }
+}

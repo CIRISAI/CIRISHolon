@@ -1,0 +1,32 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.owed.m1a",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "Does the chart carry what the text does not: at 16 bytes of history, is the defect from the chart and the bytes under the defect from the bytes alone by more than the spread over 200 random charts?",
+ "about": {
+  "what": "model",
+  "name": "M1a: is the carrier the written byte"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at 01ba0a43: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01ba0a4321d3876e9c6256f3acc81b2e7b9220e2",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "part 6, M1a"
+    }
+   },
+   "how": "the bar, written before any run; the research lead's word 'add that line beside M1'"
+  }
+ ],
+ "wrong_if": "the bytes do as well: the carrier is the read, and the fifteen is read over depth"
+}

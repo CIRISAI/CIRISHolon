@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.owed.m1.use.r11",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.owed.m1"
+ },
+ "task": "R11",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "M1: is a named chart closed: what R11 stands on or is asked, by the brief and the plan."
+}

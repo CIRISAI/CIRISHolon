@@ -1,0 +1,31 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.basis.origin",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "RATCHET's ORIGIN-1 script trains GoldWorm's architecture from an initialisation on one processor thread: 1,500 steps of 16 windows of 128 bytes, with the exact reverse pass of its own engine.",
+ "about": {
+  "what": "instrument",
+  "name": "RATCHET's training script"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at 01ba0a43: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/RATCHET",
+     "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+     "path": "experiments/kindscope/origin_train.py",
+     "at": "the head and RECIPE"
+    }
+   },
+   "how": "read only; never run from RATCHET's tree"
+  }
+ ]
+}

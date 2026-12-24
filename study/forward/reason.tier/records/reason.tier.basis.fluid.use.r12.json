@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.basis.fluid.use.r12",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.basis.fluid"
+ },
+ "task": "R12",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "the fluid element, water's carrier: what R12 stands on or is asked, by the brief and the plan."
+}

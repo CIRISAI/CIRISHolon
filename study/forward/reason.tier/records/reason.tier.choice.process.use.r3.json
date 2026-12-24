@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.choice.process.use.r3",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.choice.process"
+ },
+ "task": "R3",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "the process is the beat's: what R3 stands on or is asked, by the brief and the plan."
+}

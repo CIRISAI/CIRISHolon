@@ -1,0 +1,31 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.lit.three_phase",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "Abu Ayyash, arXiv 2604.14430: the stream in three groups, each turned in place by a learned angle plus i 2 pi / 3. At 123M parameters, seed 42, perplexity 16.06 against 17.31 for 1,536 more parameters; over three seeds three groups 16.1723 +- 0.0954 and one group 16.0945 +- 0.0800. Its groups never change places, and it says the weight-sharing lever is not present in its architecture.",
+ "about": {
+  "what": "model",
+  "name": "the Three-Phase Transformer"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at 01ba0a43: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01ba0a4321d3876e9c6256f3acc81b2e7b9220e2",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "part 2 and part 2.1"
+    }
+   },
+   "how": "the paper read whole on 2026-12-23; quoted in the brief"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.study.origin_range.use.r15",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.study.origin_range"
+ },
+ "task": "R15",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "study item: ORIGIN-1's base range and one run's cost: what R15 stands on or is asked, by the brief and the plan."
+}

@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.basis.counter.use.r6",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.basis.counter"
+ },
+ "task": "R6",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "the cheapest closed view of reasoning chains is a counter: what R6 stands on or is asked, by the brief and the plan."
+}

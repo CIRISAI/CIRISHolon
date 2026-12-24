@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.study.t6_bound.use.r9",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.study.t6_bound"
+ },
+ "task": "R9",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "study item: the bound of T6: what R9 stands on or is asked, by the brief and the plan."
+}

@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.owed.f2.use.r16",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.owed.f2"
+ },
+ "task": "R16",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "F2: fresh weights on the beat: what R16 stands on or is asked, by the brief and the plan."
+}

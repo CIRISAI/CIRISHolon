@@ -1,0 +1,30 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.choice.reference",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "GoldWorm v6 runs in Rust off the kernel and is accepted on its score, not on its bits: the research lead's word, 'not to the bit, existing LLMs are bad at what they do, theoretically a kernel driven process would be good at it, so deltas are expected'.",
+ "about": {
+  "what": "instrument",
+  "name": "the model is the reference and is not equalled"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at 01ba0a43: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01ba0a4321d3876e9c6256f3acc81b2e7b9220e2",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "part 1 and part 3, choice 2"
+    }
+   },
+   "how": "the brief"
+  }
+ ]
+}

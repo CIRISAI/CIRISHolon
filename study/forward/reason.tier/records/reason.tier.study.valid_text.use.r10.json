@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.study.valid_text.use.r10",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.study.valid_text"
+ },
+ "task": "R10",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "study item: TinyStories-valid: what R10 stands on or is asked, by the brief and the plan."
+}

@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.goal.democratize.use.r18",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.goal.democratize"
+ },
+ "task": "R18",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "the goal of the reasoning tier build: what R18 stands on or is asked, by the brief and the plan."
+}

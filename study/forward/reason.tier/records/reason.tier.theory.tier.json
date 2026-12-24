@@ -1,0 +1,54 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.theory.tier",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "definition",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "Reasoning is a tier like the fluid element: a closed view of the tier below that its consumer carries. No tier of biology stands between; a language model uses it directly, and its carrier is found as water's was.",
+ "about": {
+  "what": "model",
+  "name": "reasoning as a tier"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at 01ba0a43: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01ba0a4321d3876e9c6256f3acc81b2e7b9220e2",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "the head and part 1"
+    }
+   },
+   "how": "the research lead's word of 2026-12-23, quoted in the brief"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01ba0a4321d3876e9c6256f3acc81b2e7b9220e2",
+     "path": "TIERS.md",
+     "at": "section 0"
+    }
+   },
+   "how": "what a tier is"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01ba0a4321d3876e9c6256f3acc81b2e7b9220e2",
+     "path": "lean/CIRISHolon/Tier.lean",
+     "at": "Tier, stack"
+    }
+   },
+   "how": "the commuting square and the stacking condition"
+  }
+ ]
+}

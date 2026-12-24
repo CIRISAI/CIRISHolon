@@ -1,0 +1,31 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.lit.platos_key",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "Cheng, Liu, Yau and Re (Hazy Research, November 2026): one rotation and one scale carry one model's state to another's on 12 models; median transfer 41% against 55% for the model's own state; a chain of two keys keeps 99% of the direct one.",
+ "about": {
+  "what": "model",
+  "name": "Plato's Key"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at 01ba0a43: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01ba0a4321d3876e9c6256f3acc81b2e7b9220e2",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "part 2, the literature on thirds"
+    }
+   },
+   "how": "from the published summaries; the post itself is read before it is credited"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.basis.lane",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "The kernel runs GoldWorm's traced forward bit for bit with RATCHET's engine on five hosts; the certificate is of equality, not quality.",
+ "about": {
+  "what": "instrument",
+  "name": "the kernel's GoldWorm lane"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at 01ba0a43: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01ba0a4321d3876e9c6256f3acc81b2e7b9220e2",
+     "path": "engine/kernel/GOLDWORM_LANE_LOG.md",
+     "at": "GW1, GW4"
+    }
+   },
+   "how": "the lane's log"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.basis.keybeat.use.r8",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.basis.keybeat"
+ },
+ "task": "R8",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "KEY-BEAT-1 draft 5: what R8 stands on or is asked, by the brief and the plan."
+}

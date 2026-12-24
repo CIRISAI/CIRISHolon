@@ -1,0 +1,31 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.basis.keybeat",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "The reads of a key's spectrum, their nulls, floors and plants, and the sheet a blind second author works from, stand on the branch forward/key-beat1 at 4ebff411 as draft 5, never frozen: bars z_S 5.3096 over 182,016 tests; cost 9.35e13 multiply-adds against a cap of 1.0e14.",
+ "about": {
+  "what": "record",
+  "name": "KEY-BEAT-1 draft 5"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at 01ba0a43: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01ba0a4321d3876e9c6256f3acc81b2e7b9220e2",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "the head and part 2"
+    }
+   },
+   "how": "the branch is named in the brief; its text is not on this branch"
+  }
+ ]
+}

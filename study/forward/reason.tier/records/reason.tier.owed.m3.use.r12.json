@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.owed.m3.use.r12",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.owed.m3"
+ },
+ "task": "R12",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "M3: the window: what R12 stands on or is asked, by the brief and the plan."
+}

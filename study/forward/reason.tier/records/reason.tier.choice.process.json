@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.choice.process",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "The chart is three groups of g numbers; a frame is five affine maps, the same five in every frame; at a frame's close the groups turn one place; three frames are a beat. The law at step 5 f + i is the i-th map conjugated by f turns: five maps, not fifteen.",
+ "about": {
+  "what": "instrument",
+  "name": "the process is the beat's"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at 01ba0a43: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01ba0a4321d3876e9c6256f3acc81b2e7b9220e2",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "part 3, choice 1; part 4.2, R4"
+    }
+   },
+   "how": "the brief"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01ba0a4321d3876e9c6256f3acc81b2e7b9220e2",
+     "path": "engine/crates/holon-kernel-ref/tests/kernel_rsn_ref.rs",
+     "at": "t4_beat_in_whole_numbers, t4_beat_is_fifteen_turned_maps"
+    }
+   },
+   "how": "the referee's tests, 6 of 6"
+  }
+ ]
+}

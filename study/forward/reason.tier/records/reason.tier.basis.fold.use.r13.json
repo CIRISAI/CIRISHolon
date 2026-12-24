@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.basis.fold.use.r13",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.basis.fold"
+ },
+ "task": "R13",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "GoldWorm v6's ring and place-in-word clusters: what R13 stands on or is asked, by the brief and the plan."
+}

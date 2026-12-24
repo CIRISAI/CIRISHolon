@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.theory.tier.use.r5",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.theory.tier"
+ },
+ "task": "R5",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "reasoning as a tier: what R5 stands on or is asked, by the brief and the plan."
+}

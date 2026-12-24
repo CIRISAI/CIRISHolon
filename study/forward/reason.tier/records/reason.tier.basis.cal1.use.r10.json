@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.basis.cal1.use.r10",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.basis.cal1"
+ },
+ "task": "R10",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "GoldWorm v6's recorded score: what R10 stands on or is asked, by the brief and the plan."
+}

@@ -1,0 +1,31 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.basis.cal1",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "GoldWorm v6 dense, 53 tensors in 11,231,288 bytes, scores 1.007349040 bits a character on CAL-1's protocol; the bar is 1e-3.",
+ "about": {
+  "what": "model",
+  "name": "GoldWorm v6's recorded score"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at 01ba0a43: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/RATCHET",
+     "commit": "8e3ae80b35cd036cf9808e4339863af2457f97e8",
+     "path": "experiments/kindscope/vendor/goldworm-v6/upstream/eval_results.json",
+     "at": "the score"
+    }
+   },
+   "how": "RATCHET's vendored record, read only"
+  }
+ ]
+}

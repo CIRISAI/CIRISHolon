@@ -1,0 +1,30 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.goal.democratize",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "definition",
+ "field": "method",
+ "found": "2026-12-24",
+ "says": "The goal is to democratize access to intelligence: a reasoning process small enough to run in the kernel in a browser, checkable by anyone by its closure, its cost and its window.",
+ "about": {
+  "what": "method",
+  "name": "the goal of the reasoning tier build"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at 01ba0a43: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "01ba0a4321d3876e9c6256f3acc81b2e7b9220e2",
+     "path": "study/forward/reason.tier/plan/GANTT.md",
+     "at": "the head"
+    }
+   },
+   "how": "the research lead's word of 2026-12-23, quoted in the plan"
+  }
+ ]
+}

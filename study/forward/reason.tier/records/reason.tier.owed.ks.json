@@ -12,7 +12,7 @@
   "what": "instrument",
   "name": "KS: the kernel's speed here and on a phone"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at dbda9885: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at b80b42d9: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "dbda9885b215b3ebde612c5a11e85e7d36c83904",
+     "commit": "b80b42d95974ce3fe4615c93f078dd615e9934bc",
      "path": "engine/kernel/briefs/REASON.md",
      "at": "part 6.3, KS"
     }

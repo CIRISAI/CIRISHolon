@@ -12,7 +12,7 @@
   "what": "model",
   "name": "M2: is the chart carried"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at 11d50950: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at eacebcf6: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "11d509502fa5a79d1f34f73e375fb2ccb75d9060",
+     "commit": "eacebcf6e80abf664b5ef6a6b0b58a46777c80ad",
      "path": "engine/kernel/briefs/REASON.md",
      "at": "part 6, M2"
     }

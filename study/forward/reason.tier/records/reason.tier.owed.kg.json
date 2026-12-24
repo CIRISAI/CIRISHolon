@@ -1,0 +1,32 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.owed.kg",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "With the map of a byte chosen by that byte, A_v = A + U diag(g[v]) V at k = 32 and rank 8, 16 or 32, or a whole map for each byte, trained on seed 9 for 1,500 steps under KD's recipe, is the process alone under the counted table that KN packs into at most its bytes held, counted on the first 3,072,000 bytes, on the 400 scoring windows by more than three times the standard error of the paired difference a window, at one cell at least?",
+ "about": {
+  "what": "model",
+  "name": "KG: the kernel's process with its map chosen by the byte"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at b80b42d9: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b80b42d95974ce3fe4615c93f078dd615e9934bc",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "part 6.3, KG"
+    }
+   },
+   "how": "the bar, written after KD's four cells at 1,500 steps were read by the twin and before any read of KG"
+  }
+ ],
+ "wrong_if": "the process alone stays off the frontier at k = 32 with its map chosen by the byte, and its place is on a counted table"
+}

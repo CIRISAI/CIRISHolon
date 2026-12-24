@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.owed.kg.use.r35",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.owed.kg"
+ },
+ "task": "R35",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "KG: the kernel's process with its map chosen by the byte: what R35 stands on or is asked, by the brief and the plan."
+}

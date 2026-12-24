@@ -30,7 +30,7 @@ for n in "${names[@]}"; do
   total=$((total + 1))
   log="$scratch/$n.log"
   (cd "$crate" && SLOTS=2 "$slot" env RUSTC_WRAPPER= CARGO_TARGET_DIR="$scratch/target" CARGO_BUILD_JOBS=2 \
-    CARGO_INCREMENTAL=0 cargo test --release --test arm_f --test pins --test gradient -- --test-threads=1 armf_ two_steps) \
+    CARGO_INCREMENTAL=0 cargo test --release --no-fail-fast --test arm_f --test pins --test gradient -- --test-threads=1 armf_ two_steps) \
     > "$log" 2>&1
   rc=$?
   red="$(grep -E '^test .* FAILED$' "$log" | sed -E 's/^test (.*) \.\.\. FAILED$/\1/' | tr '\n' ' ')"

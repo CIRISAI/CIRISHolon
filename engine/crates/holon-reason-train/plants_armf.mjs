@@ -1,4 +1,5 @@
-// The planted faults of arm (f) (REASON R23). Each is an edit of the crate's text that matches exactly once.
+// The planted faults of arm (f) (REASON R23). Each is one or more edits of a file of the crate (pairs of text and its
+// replacement), each text matching exactly once.
 //   node plants_armf.mjs --list                  the plants' names, one a line
 //   node plants_armf.mjs --apply NAME DIR        applies the plant NAME to the copy of the crate at DIR
 //   node plants_armf.mjs --check DIR             checks that every edit matches exactly once in DIR
@@ -71,24 +72,43 @@ const P = [
   ["window-len", "src/beat.rs",
     "            self.shape.reads.len() * T + 1\n",
     "            self.shape.reads.len() * T - 2\n"],
+  // the start turned the other way in both passes, so the two still agree (the tester's plant)
+  ["turn-flipped-both", "src/beat.rs",
+    "                        let gs = (i / G + 3 - turns[rr - b]) % 3;\n                        v += wte",
+    "                        let gs = (i / G + turns[rr - b]) % 3;\n                        v += wte",
+    "                    let gs = (i / G + 3 - turns[rr - b]) % 3;\n                    g0[0]",
+    "                    let gs = (i / G + turns[rr - b]) % 3;\n                    g0[0]"],
+  // probs() gives its zeros on the read path
+  ["probs-not-refused", "src/beat.rs",
+    "        assert!(!self.read_path, \"probs() holds nothing on the read path: use pred_probs(j) for j in pred_targets()\");\n",
+    ""],
+  // pred_probs reads the prediction one place on
+  ["pred-probs-shifted", "src/beat.rs",
+    "        let (p, r) = ((j - 1) / rr, (j - 1) % rr);",
+    "        let (p, r) = (j / rr, j % rr);"],
 ];
 
 const [mode, a1, a2] = process.argv.slice(2);
 const count = (s, x) => s.split(x).length - 1;
+const pairs = (p) => { const r = []; for (let i = 2; i < p.length; i += 2) r.push([p[i], p[i + 1]]); return r; };
 if (mode === "--list") {
   for (const p of P) console.log(p[0]);
 } else if (mode === "--apply") {
   const p = P.find((q) => q[0] === a1);
   if (!p) { console.error(`no plant ${a1}`); process.exit(2); }
   const f = join(a2, p[1]);
-  const s = readFileSync(f, "utf8");
-  if (count(s, p[2]) !== 1) { console.error(`${a1}: matches ${count(s, p[2])} times in ${p[1]}`); process.exit(2); }
-  writeFileSync(f, s.replace(p[2], p[3]));
+  let s = readFileSync(f, "utf8");
+  for (const [from, to] of pairs(p)) {
+    if (count(s, from) !== 1) { console.error(`${a1}: matches ${count(s, from)} times in ${p[1]}`); process.exit(2); }
+    s = s.replace(from, to);
+  }
+  writeFileSync(f, s);
 } else if (mode === "--check") {
   let bad = 0;
   for (const p of P) {
-    const c = count(readFileSync(join(a1, p[1]), "utf8"), p[2]);
-    if (c !== 1) { console.log(`${p[0]}: matches ${c} times`); bad++; }
+    const s = readFileSync(join(a1, p[1]), "utf8");
+    const cs = pairs(p).map(([from]) => count(s, from));
+    if (cs.some((c) => c !== 1)) { console.log(`${p[0]}: matches ${cs.join(", ")} times`); bad++; }
   }
   console.log(`${P.length - bad} of ${P.length} edits match exactly once`);
   process.exit(bad ? 1 : 0);

@@ -1,39 +1,24 @@
-//! The reasoning tier's reference (`engine/kernel/briefs/REASON.md`, part 5, T2). The first tests need no file: they
-//! run on weights drawn here. The last three read the model and the text from the files that GWD_WEIGHTS and GWD_TEXT
-//! name, and print that they are skipped when either is unset.
+//! The reasoning tier's reference (`engine/kernel/briefs/REASON.md`, part 5, T2) and its files (`engine/kernel/reason/SHEET.md`,
+//! sections 2 and 7.4). The first tests need no file: they run on the control model DS and a text drawn here. The `t2_`
+//! tests read the model and the text from the files that GWD_WEIGHTS and GWD_TEXT name, and print that they are skipped
+//! when either is unset.
 
-use holon_kernel_ref::goldworm_dense::{cal1, in_order, score, window_bits, window_start, Chart, Model, Run, STAGES, TENSORS, WEIGHTS_BYTES};
+use holon_kernel_ref::goldworm::synthetic_core;
+use holon_kernel_ref::goldworm_dense::*;
 use holon_kernel_ref::reason::Mix;
-use std::collections::BTreeMap;
+use holon_unify::splitmix::at;
+use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 use trace_engine::{exp_, gelu, ln, sum_dot, CTX, D, FF, HD, NH, NL, VOC};
 
-type Tensors = BTreeMap<String, (Vec<usize>, Vec<f32>)>;
-
-/// The model's shape with every weight drawn, at the scales a trained model has.
 fn drawn() -> &'static Tensors {
     static T: OnceLock<Tensors> = OnceLock::new();
-    T.get_or_init(|| {
-        let mut m = Mix(20261224);
-        let mut t = Tensors::new();
-        Model::from_tensors(|name, shape| {
-            let (mid, half) = if name.contains("ln") && name.ends_with("weight") { (1.0, 0.3) } else { (0.0, 0.15) };
-            let n = shape.iter().product();
-            let v: Vec<f32> = match name {
-                "head.weight" => t["wte.weight"].1.clone(),
-                _ => (0..n).map(|_| mid + half * m.unit() as f32).collect(),
-            };
-            t.insert(name.into(), (shape.to_vec(), v.clone()));
-            Ok(v)
-        })
-        .unwrap();
-        t
-    })
+    T.get_or_init(control)
 }
 
 fn model() -> &'static Model {
     static M: OnceLock<Model> = OnceLock::new();
-    M.get_or_init(|| Model::from_tensors(|name, _| Ok(drawn()[name].1.clone())).unwrap())
+    M.get_or_init(|| Model::from_safetensors(&safetensors(drawn())).unwrap())
 }
 
 fn bytes(n: usize) -> Vec<u8> {
@@ -46,7 +31,7 @@ fn same(a: &[f32], b: &[f32]) -> bool {
 }
 
 /// `k` orthonormal rows from drawn ones, by Gram and Schmidt in f64, twice over.
-fn rows(k: usize, seed: u64) -> Vec<f32> {
+fn rows(k: usize, seed: u64) -> Vec<f64> {
     let mut m = Mix(seed);
     let mut q: Vec<Vec<f64>> = Vec::new();
     while q.len() < k {
@@ -60,12 +45,22 @@ fn rows(k: usize, seed: u64) -> Vec<f32> {
         let n = v.iter().map(|a| a * a).sum::<f64>().sqrt();
         q.push(v.iter().map(|a| a / n).collect());
     }
-    q.concat().iter().map(|a| *a as f32).collect()
+    q.concat()
 }
 
-fn mean() -> Vec<f32> {
+/// A chart file of these rows, its own mean a row of ones.
+fn chart_bytes(q: &[f64]) -> Vec<u8> {
+    q.iter().chain(&[1.0; D]).flat_map(|v| v.to_le_bytes()).collect()
+}
+
+fn chart(q: &[f64]) -> Chart {
+    Chart::from_bytes(&chart_bytes(q)).unwrap()
+}
+
+/// 256 rows of 192, no two alike.
+fn means() -> Vec<f64> {
     let mut m = Mix(9);
-    (0..D).map(|_| m.unit() as f32).collect()
+    (0..CTX * D).map(|_| m.unit()).collect()
 }
 
 #[test]
@@ -149,30 +144,22 @@ fn no_direction_removed_is_the_identity() {
     let mut x: Vec<f32> = (0..D).map(|i| (i as f32 - 90.0) * 0.37).collect();
     (x[3], x[4], x[5]) = (-0.0, f32::MIN_POSITIVE / 8.0, 3e30);
     let mut y = x.clone();
-    Chart::new(vec![], mean()).unwrap().remove(&mut y);
+    chart(&[]).remove(&mut y, &means()[..D]);
     assert!(same(&x, &y));
 }
 
+/// All 192 directions removed: at position `p` the state is row `p` of the position means.
 #[test]
-fn every_direction_removed_is_the_mean() {
+fn every_direction_removed_is_the_position_mean() {
     let mut m = Mix(31);
+    let mt = means();
     for q in [(0..D * D).map(|i| if i % (D + 1) == 0 { 1.0 } else { 0.0 }).collect(), rows(D, 3)] {
-        let mu = mean();
-        let mut x: Vec<f32> = (0..D).map(|_| 4.0 * m.unit() as f32).collect();
-        // what is left is (I - Q^T Q)(x - mu): at most the size of I - Q Q^T times the size of x - mu
-        let mut gap = 0f64;
-        for (i, a) in q.chunks_exact(D).enumerate() {
-            for (j, b) in q.chunks_exact(D).enumerate() {
-                let dot: f64 = a.iter().zip(b).map(|(a, b)| *a as f64 * *b as f64).sum();
-                gap += (dot - if i == j { 1.0 } else { 0.0 }).powi(2);
-            }
-        }
-        let far = x.iter().zip(&mu).map(|(a, b)| (*a as f64 - *b as f64).powi(2)).sum::<f64>().sqrt();
-        let bound = gap.sqrt() * far + 2f64.powi(-24) + 1e-12;
-        assert!(bound < 1e-4, "the bound is {bound}");
-        Chart::new(q, mu.clone()).unwrap().remove(&mut x);
-        for (a, b) in x.iter().zip(&mu) {
-            assert!((*a as f64 - *b as f64).abs() <= bound, "{a} for {b}, bound {bound}");
+        let mut x: Vec<f32> = (0..CTX * D).map(|_| 4.0 * m.unit() as f32).collect();
+        chart(&q).remove_all(&mut x, &mt);
+        for (a, b) in x.iter().zip(&mt) {
+            // f64 sums of 192 terms of size at most 5, twice, and one rounding to f32
+            let bound = 2.0 * 192.0 * 192.0 * 5.0 * 2f64.powi(-52) + 2f64.powi(-24);
+            assert!((*a as f64 - b).abs() <= bound, "{a} for {b}");
         }
     }
 }
@@ -182,82 +169,205 @@ fn every_direction_removed_is_the_mean() {
 fn a_chart_removed_leaves_the_others() {
     let q = rows(12, 8);
     let (out, kept) = q.split_at(5 * D);
-    let mu = mean();
+    let mt = means();
+    let mu = &mt[7 * D..8 * D];
     let x: Vec<f32> = bytes(D).iter().map(|b| *b as f32 / 64.0 - 2.0).collect();
     let mut y = x.clone();
-    Chart::new(out.to_vec(), mu.clone()).unwrap().remove(&mut y);
-    let at = |r: &[f32], v: &[f32]| -> f64 { r.iter().zip(v).map(|(a, b)| *a as f64 * *b as f64).sum() };
+    chart(out).remove(&mut y, mu);
+    let wide = |v: &[f32]| v.iter().map(|a| *a as f64).collect::<Vec<f64>>();
+    let at = |r: &[f64], v: &[f64]| -> f64 { r.iter().zip(v).map(|(a, b)| a * b).sum() };
+    let (x, y) = (wide(&x), wide(&y));
     for r in out.chunks_exact(D) {
-        assert!((at(r, &y) - at(r, &mu)).abs() < 1e-5);
-        assert!((at(r, &x) - at(r, &mu)).abs() > 1e-2, "the plant is zero");
+        assert!((at(r, &y) - at(r, mu)).abs() < 1e-5);
+        assert!((at(r, &x) - at(r, mu)).abs() > 1e-2, "the plant is zero");
     }
     for r in kept.chunks_exact(D) {
         assert!((at(r, &y) - at(r, &x)).abs() < 1e-5);
     }
 }
 
-/// At each stage: no direction changes no bit; a chart leaves every earlier stage, changes its own and what follows.
+/// At each stage: no direction changes no bit; a chart leaves every earlier stage, changes its own and what follows;
+/// and the forward resumed at the stage is the forward.
 fn removal_at_every_stage(model: &Model, window: &[u8]) {
-    let none = Chart::new(vec![], mean()).unwrap();
-    let chart = Chart::new(rows(8, 77), mean()).unwrap();
+    let (none, some, mt) = (chart(&[]), chart(&rows(8, 77)), means());
     let base = model.forward(window, None);
     let all = |r: &Run| r.states.iter().zip(&base.states).all(|(a, b)| same(a, b)) && same(&r.logp, &base.logp);
     for stage in 0..STAGES {
-        assert!(all(&model.forward(window, Some((&none, stage)))), "0 directions at stage {stage} changed a bit");
-        let r = model.forward(window, Some((&chart, stage)));
+        assert!(all(&model.forward(window, Some((&none, &mt, stage)))), "0 directions at stage {stage} changed a bit");
+        assert!(same(&model.resume(stage, base.states[stage].clone()), &base.logp), "resumed at stage {stage}");
+        let r = model.forward(window, Some((&some, &mt, stage)));
         for s in 0..STAGES {
             assert_eq!(same(&r.states[s], &base.states[s]), s < stage, "stage {s} with the chart removed at {stage}");
         }
         let mut x = base.states[stage].clone();
-        x.chunks_exact_mut(D).for_each(|row| chart.remove(row));
+        for (p, row) in x.chunks_exact_mut(D).enumerate() {
+            some.remove(row, &mt[p * D..][..D]);
+        }
         assert!(same(&x, &r.states[stage]), "stage {stage} is not the stream with the chart removed");
         assert!(!same(&r.logp, &base.logp), "the removal at stage {stage} did not reach the output");
+        assert!(same(&model.resume(stage, x), &r.logp), "resumed at stage {stage} with the chart removed");
     }
 }
 
 #[test]
-fn removal_on_drawn_weights() {
+fn removal_on_the_control_model() {
     removal_at_every_stage(model(), &bytes(24));
 }
 
 #[test]
-fn a_chart_that_is_not_one_is_refused() {
+fn a_file_that_does_not_fit_is_refused() {
     let q = rows(3, 4);
-    assert!(Chart::new(q.iter().map(|v| v * 1.01).collect(), mean()).is_err());
-    assert!(Chart::new(q[..D + 1].to_vec(), mean()).is_err());
-    assert!(Chart::new(vec![], vec![f32::NAN; D]).is_err());
-    let file: Vec<u8> = q.iter().chain(&mean()).flat_map(|v| v.to_le_bytes()).collect();
+    let file = chart_bytes(&q);
     assert_eq!(Chart::from_bytes(&file).unwrap().k(), 3);
-    assert_eq!(Chart::from_bytes(&file[3 * 4 * D..]).unwrap().k(), 0);
-    assert!(Chart::from_bytes(&file[4..]).is_err());
-    // the same chart written as f64 is refused, not read as another chart
-    let wide: Vec<u8> = q.iter().chain(&mean()).flat_map(|v| (*v as f64).to_le_bytes()).collect();
-    assert!(Chart::from_bytes(&wide).is_err());
+    assert_eq!(Chart::from_bytes(&file[3 * 8 * D..]).unwrap().k(), 0);
+    assert!(Chart::from_bytes(&file[8..]).is_err());
+    assert!(Chart::from_bytes(&[]).is_err());
+    assert!(Chart::from_bytes(&chart_bytes(&q.iter().map(|v| v * 1.01).collect::<Vec<_>>())).is_err());
+    let mut nan = file.clone();
+    nan[3 * 8 * D..][..8].copy_from_slice(&f64::NAN.to_le_bytes());
+    assert!(Chart::from_bytes(&nan).is_err(), "a chart's mean that is not finite");
+    let mt: Vec<u8> = means().iter().flat_map(|v| v.to_le_bytes()).collect();
+    assert_eq!(position_means(&mt).unwrap(), means());
+    assert!(position_means(&mt[8 * D..]).is_err());
 }
 
-/// The drawn weights written as a safetensors file read back to the same model; a spoiled file is refused.
+/// DS against lane GW's own cores, whose first ten tensors have the same index, scale and count, and against the rule
+/// written out at tensors past them.
+#[test]
+fn the_control_model_is_the_lanes_draw() {
+    let lane = synthetic_core(32, 192);
+    let mut from = 0;
+    let first = ["ln1.weight", "ln1.bias", "attn.qkv.weight", "attn.proj.weight", "ln2.weight", "ln2.bias"].map(|n| format!("blocks.0.{n}"));
+    for name in ["wte.weight", "wpe.weight", "ln_f.weight", "ln_f.bias"].map(String::from).iter().chain(&first) {
+        let v = &drawn()[name].1;
+        assert!(same(v, &lane[from..from + v.len()]), "{name}");
+        from += v.len();
+    }
+    let u = |k: u64, i: u64| (at(SEED_GW, k << 32 | i) >> 40) as f64 / 8_388_608.0 - 1.0;
+    let end = |name: &str| *drawn()[name].1.last().unwrap() as f64;
+    assert_eq!(end("blocks.0.mlp.fc.weight"), u(10, 147_455) / 8.0);
+    assert_eq!(end("blocks.0.mlp.proj.weight"), u(11, 147_455) / 8.0);
+    assert_eq!(end("blocks.1.ln1.weight"), (1.0 + u(12, 191) / 8.0) as f32 as f64);
+    assert_eq!(end("blocks.5.ln2.bias"), u(49, 191) / 32.0);
+    assert_eq!(end("blocks.5.mlp.proj.weight"), u(51, 147_455) / 8.0);
+    assert!(same(&drawn()["head.weight"].1, &drawn()["wte.weight"].1));
+}
+
+/// The control model's file has v6's own size and count, and a spoiled file is refused.
 #[test]
 fn the_weights_file_is_read() {
-    let write = |t: &Tensors| -> Vec<u8> {
-        let (mut head, mut data) = (vec![], vec![]);
-        for (name, (shape, v)) in t {
-            let from = data.len();
-            data.extend(v.iter().flat_map(|x| x.to_le_bytes()));
-            head.push(format!("\"{name}\": {{\"dtype\":\"F32\", \"shape\":{shape:?}, \"data_offsets\":[{from}, {}]}}", data.len()));
-        }
-        let head = format!("{{{}}}", head.join(","));
-        [&(head.len() as u64).to_le_bytes()[..], head.as_bytes(), &data].concat()
-    };
-    let file = write(drawn());
-    let read = Model::from_safetensors(&file).unwrap();
+    let file = safetensors(drawn());
+    assert_eq!((drawn().len(), file.len()), (TENSORS, WEIGHTS_BYTES));
+    assert_eq!(u64::from_le_bytes(file[..8].try_into().unwrap()), 4656);
+    let read = Model::from_tensors(|name, _| Ok(drawn()[name].1.clone())).unwrap();
     assert!(same(&read.forward(&bytes(9), None).logp, &model().forward(&bytes(9), None).logp));
     assert!(Model::from_safetensors(&file[..file.len() - 4]).is_err());
     assert!(Model::from_safetensors(&file[..100]).is_err());
     let mut t = drawn().clone();
     t.get_mut("head.weight").unwrap().1[0] += 1.0;
-    assert!(Model::from_safetensors(&write(&t)).err().unwrap().contains("tied"));
+    assert!(Model::from_safetensors(&safetensors(&t)).err().unwrap().contains("tied"));
     t.remove("head.weight");
-    assert!(Model::from_safetensors(&write(&t)).is_err());
+    assert!(Model::from_safetensors(&safetensors(&t)).is_err());
+}
+
+/// A directory of this process's own, taken away at the end.
+struct Dir(PathBuf);
+
+impl Dir {
+    fn new(name: &str) -> Dir {
+        let d = std::env::temp_dir().join(format!("gwd_ref_{}_{name}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        Dir(d)
+    }
+}
+
+impl Drop for Dir {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
+fn file(path: &Path) -> Vec<f32> {
+    std::fs::read(path).unwrap().chunks_exact(4).map(|c| f32::from_le_bytes(c.try_into().unwrap())).collect()
+}
+
+/// The sheet's section 3.1: the mean over the fit's windows at each position.
+fn posmean(states: &[f32]) -> Vec<f64> {
+    let half = states.len() / (CTX * D) / 2;
+    (0..CTX * D).map(|a| (0..half).fold(0.0, |s, w| s + states[w * CTX * D + a] as f64) / half as f64).collect()
+}
+
+/// A set of 32 windows of a drawn text, and the removal read on it: resumed or not, the same bits.
+#[test]
+fn a_set_and_the_removal_on_it() {
+    let (n, stage) = (32, 5);
+    let mut m = Mix(12);
+    let text: Vec<u8> = (0..window_start(n)).map(|_| 97 + (m.next() >> 60) as u8).collect();
+    let dir = Dir::new("set");
+    let set = dir.0.join("DS");
+    let text_of = |w: usize| &text[window_start(w)..][..CTX + 1];
+
+    write_set(model(), &text, &set, n, &[0, stage], true, 2).unwrap();
+    let mut names: Vec<_> = std::fs::read_dir(&set).unwrap().map(|e| e.unwrap().file_name().into_string().unwrap()).collect();
+    names.sort();
+    assert_eq!(names, ["logp.f32", "stage_00.f32", "stage_05.f32"]);
+    let (states, logp) = (file(&stage_file(&set, stage)), file(&logp_file(&set)));
+    assert_eq!((states.len(), logp.len()), (n * CTX * D, n * CTX * VOC));
+    for w in [0, 17, n - 1] {
+        let r = model().forward(&text_of(w)[..CTX], None);
+        assert!(same(&r.states[0], &file(&stage_file(&set, 0))[w * CTX * D..][..CTX * D]));
+        assert!(same(&r.states[stage], &states[w * CTX * D..][..CTX * D]));
+        assert!(same(&r.logp, &logp[w * CTX * VOC..][..CTX * VOC]));
+    }
+    // one stage alone, without the log-probabilities: the same file
+    let alone = dir.0.join("alone");
+    write_set(model(), &text, &alone, n, &[stage], false, 1).unwrap();
+    assert!(!logp_file(&alone).exists());
+    assert!(same(&file(&stage_file(&alone, stage)), &states));
+    for (n, stages, logp) in [(31, vec![0], true), (0, vec![0], true), (4128, vec![0], true), (32, vec![13], true), (32, vec![], false)] {
+        assert!(write_set(model(), &text, &alone, n, &stages, logp, 1).is_err());
+    }
+
+    let mt = posmean(&states);
+    let charts = || vec![("none".to_string(), chart(&[])), ("c4".to_string(), chart(&rows(4, 6)))];
+    let out = dir.0.join("out");
+    let read = |set: &Path, stage, mt: &[f64], range, out: Option<&Path>| remove(model(), &text, set, stage, mt, &charts(), range, out, 2);
+    let r = read(&set, stage, &mt, None, Some(&out)).unwrap();
+    assert!(r.resumed && r.windows == n / 2);
+    assert_eq!(r.base.to_bits(), r.bits[0].to_bits());
+    assert_ne!(r.base.to_bits(), r.bits[1].to_bits());
+    // the files hold the read's half at its own place, and the sheet's bits formed from them are the ones returned
+    for (name, bits) in [("none", r.bits[0]), ("c4", r.bits[1])] {
+        let f = file(&out.join(format!("{name}.logp.f32")));
+        assert_eq!(f.len(), logp.len());
+        let (fit, half) = f.split_at(f.len() / 2);
+        assert!(fit.iter().all(|v| v.to_bits() == 0));
+        assert_eq!(same(half, &logp[f.len() / 2..]), name == "none");
+        let mut total = 0.0;
+        for w in n / 2..n {
+            let mut s = 0.0;
+            for t in 0..CTX - 1 {
+                s += -(f[(w * CTX + t) * VOC + text_of(w)[t + 1] as usize] as f64);
+            }
+            total += s;
+        }
+        assert_eq!(((total / (n / 2 * 255) as f64) / std::f64::consts::LN_2).to_bits(), bits.to_bits());
+        let w = n - 3;
+        let c = &charts()[(name == "c4") as usize].1;
+        assert!(same(&f[w * CTX * VOC..][..CTX * VOC], &model().forward(&text_of(w)[..CTX], Some((c, &mt, stage))).logp));
+    }
+    // what must be refused: another stage's means, another stage's file, a range outside the set
+    assert!(read(&set, 0, &mt, None, None).err().unwrap().contains("position means"));
+    assert!(read(&set, stage, &mt, Some(20..33), None).is_err());
+    assert!(read(&set, stage, &mt, Some(4..4), None).is_err());
+    std::fs::copy(stage_file(&set, stage), stage_file(&set, 7)).unwrap();
+    assert!(read(&set, 7, &mt, None, None).err().unwrap().contains("not this model's"));
+    assert!(remove(model(), &text, &set, stage, &mt, &[charts().remove(0), charts().remove(0)], None, Some(&out), 1).is_err());
+    // with no stage file the forward runs from the bytes
+    std::fs::remove_file(stage_file(&set, stage)).unwrap();
+    let again = read(&set, stage, &mt, None, None).unwrap();
+    assert!(!again.resumed);
+    assert_eq!((again.base.to_bits(), again.bits[1].to_bits()), (r.base.to_bits(), r.bits[1].to_bits()));
 }
 
 #[test]
@@ -291,7 +401,7 @@ fn published() -> Option<&'static (Model, Vec<u8>)> {
 #[test]
 fn t2_the_score() {
     let Some((model, text)) = published() else { return };
-    let b = score(model, text, 4).unwrap();
+    let b = score(model, text, 2).unwrap();
     println!("T2 score {b:.9}, {:+.3e} from {:.9}", b - cal1::TARGET, cal1::TARGET);
     assert!((b - cal1::TARGET).abs() <= cal1::BAR);
 }
@@ -303,12 +413,20 @@ fn t2_removal_on_the_published_weights() {
     removal_at_every_stage(model, &text[s..s + CTX]);
 }
 
+/// v6's file written again from its own tensors is v6's file: the layout DS is written in is v6's by bytes.
 #[test]
-fn t2_no_direction_removed_keeps_the_bits_a_character() {
-    let Some((model, text)) = published() else { return };
-    let none = Chart::new(vec![], mean()).unwrap();
-    let base = window_bits(model, text, None, 0, 2, 2).unwrap();
-    let kept = window_bits(model, text, Some((&none, 6)), 0, 2, 2).unwrap();
-    assert_eq!(base.to_bits(), kept.to_bits());
-    assert!(window_bits(model, text, None, 4095, 2, 1).is_err());
+fn t2_the_file_layout_is_v6s() {
+    if published().is_none() {
+        return;
+    }
+    let file = std::fs::read(std::env::var_os("GWD_WEIGHTS").unwrap()).unwrap();
+    let data = &file[8 + 4656..];
+    let mut from = 0;
+    let mut t = Tensors::new();
+    for (name, (shape, _)) in drawn() {
+        let to = from + 4 * shape.iter().product::<usize>();
+        t.insert(name.clone(), (shape.clone(), data[from..to].chunks_exact(4).map(|c| f32::from_le_bytes(c.try_into().unwrap())).collect()));
+        from = to;
+    }
+    assert!(safetensors(&t) == file);
 }

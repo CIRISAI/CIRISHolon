@@ -1,22 +1,37 @@
-//! The reasoning tier's reference at the command line (`engine/kernel/briefs/REASON.md`, part 4.1).
+//! The reasoning tier's reference at the command line (`engine/kernel/briefs/REASON.md`, part 4.1). Its files are the
+//! ones of `engine/kernel/reason/SHEET.md`, section 2.
 //!
-//! `score <weights> <text>`: CAL-1's score, to nine decimals.
-//! `states <weights> <text> <outdir> <first window> <count>`: `stage_00.f32` to `stage_12.f32` (count x 256 x 192) and
-//! `logp.f32` (count x 256 x 256, natural logarithms), little-endian f32, window by window.
-//! `remove <weights> <text> <chart file> <stage> <first window> <count>`: mean bits a character with the chart
-//! removed at the stage. The chart file is little-endian f32: `k` orthonormal rows of 192, then the mean's 192.
+//! `score`: CAL-1's score, to nine decimals.
+//! `states`: a set of `N` windows, `N` a multiple of 32: `stage_00.f32` to `stage_12.f32`, or those of `--stages`, and
+//! `logp.f32` (natural logarithms), unless `--no-logp`.
+//! `remove`: each chart taken out at the stage, its coordinates set to the position means', and the forward run on, over
+//! the set's read half or `--windows <first>,<count>`. A JSON line a chart gives the bits a character and the rise as
+//! the sheet's section 7.4 forms them. With `--out`, each chart's log-probability file `<name>.logp.f32` is written at the
+//! set's size, zeros outside the windows run. The set's stage file is resumed from when it is there.
+//! `ds`: the control model's weights, in v6's own file layout.
 
-use holon_kernel_ref::goldworm_dense::{cal1, in_order, score, window_bits, window_start, Chart, Model, STAGES};
-use std::fs::File;
-use std::io::{BufWriter, Write};
+use holon_kernel_ref::goldworm::sha256;
+use holon_kernel_ref::goldworm_dense::*;
 use std::path::Path;
 use std::time::Instant;
-use trace_engine::CTX;
 
-const THREADS: usize = 4;
-const USAGE: &str = "gwd_states score <weights> <text>\n\
-    gwd_states states <weights> <text> <outdir> <first window> <count>\n\
-    gwd_states remove <weights> <text> <chart file> <stage> <first window> <count>";
+const USAGE: &str = "gwd_states score  <weights> <text>\n\
+    gwd_states states <weights> <text> <set dir> <N> [--stages <s,s,..>] [--no-logp]\n\
+    gwd_states remove <weights> <text> <set dir> <stage> <posmean> <chart>... [--windows <first>,<count>] [--out <dir>]\n\
+    gwd_states ds <out.safetensors>\n\
+    each takes [--threads <1 to 4>]";
+/// TinyStories-valid.txt.
+const TEXT: &str = "94e431816c4cce81ff71e4408ff8d3bda9a42e8d2663986697c3954288cb38b4";
+
+#[derive(Default)]
+struct Options {
+    plain: Vec<String>,
+    stages: Option<Vec<usize>>,
+    windows: Option<Vec<usize>>,
+    out: Option<String>,
+    threads: Option<usize>,
+    no_logp: bool,
+}
 
 fn read(path: &str) -> Result<Vec<u8>, String> {
     std::fs::read(path).map_err(|e| format!("{path}: {e}"))
@@ -26,68 +41,97 @@ fn whole(v: &str) -> Result<usize, String> {
     v.parse().map_err(|_| format!("{v} is not a whole number"))
 }
 
-fn write_states(model: &Model, text: &[u8], dir: &Path, first: usize, count: usize) -> Result<(), String> {
-    if count == 0 || first.checked_add(count).map_or(true, |n| n > 4096) || text.len() != cal1::REGION.1 {
-        return Err("the windows are 0 to 4,095 of TinyStories-valid.txt, 19,447,282 bytes".into());
-    }
-    let io = |e: std::io::Error| format!("{}: {e}", dir.display());
-    std::fs::create_dir_all(dir).map_err(io)?;
-    let names = (0..STAGES).map(|s| format!("stage_{s:02}.f32")).chain(["logp.f32".to_string()]);
-    let mut files = names.map(|n| File::create(dir.join(n)).map(BufWriter::new)).collect::<Result<Vec<_>, _>>().map_err(io)?;
-    let mut done = 0;
-    while done < count {
-        let runs = in_order((count - done).min(64), THREADS, |j| {
-            let s = window_start(first + done + j);
-            model.forward(&text[s..s + CTX], None)
-        });
-        done += runs.len();
-        for run in &runs {
-            for (file, values) in files.iter_mut().zip(run.states.iter().chain([&run.logp])) {
-                let bytes: Vec<u8> = values.iter().flat_map(|v| v.to_le_bytes()).collect();
-                file.write_all(&bytes).map_err(io)?;
-            }
+fn options(mut args: impl Iterator<Item = String>) -> Result<Options, String> {
+    let mut o = Options::default();
+    while let Some(a) = args.next() {
+        let mut value = || args.next().ok_or(format!("{a} takes a value"));
+        let list = |v: String| v.split(',').map(whole).collect::<Result<Vec<_>, _>>();
+        match a.as_str() {
+            "--stages" => o.stages = Some(list(value()?)?),
+            "--windows" => o.windows = Some(list(value()?)?),
+            "--out" => o.out = Some(value()?),
+            "--threads" => o.threads = Some(whole(&value()?)?),
+            "--no-logp" => o.no_logp = true,
+            _ if a.starts_with("--") => return Err(USAGE.into()),
+            _ => o.plain.push(a),
         }
     }
-    files.iter_mut().try_for_each(|f| f.flush()).map_err(io)
+    Ok(o)
 }
 
-fn run(args: &[&str]) -> Result<(), String> {
-    let (command, weights, text, rest) = match args {
-        [c, w, t, rest @ ..] => (*c, *w, *t, rest),
+/// A real as the sheet writes one.
+fn real(v: f64) -> String {
+    format!("{{\"d\": {v:?}, \"x\": \"{:016x}\"}}", v.to_bits())
+}
+
+fn run(o: &Options) -> Result<(), String> {
+    let threads = o.threads.unwrap_or(4);
+    let plain: Vec<&str> = o.plain.iter().map(String::as_str).collect();
+    let extra = [o.stages.is_some() || o.no_logp, o.windows.is_some() || o.out.is_some()];
+    if let (["ds", path], [false, false]) = (&plain[..], extra) {
+        let bytes = safetensors(&control());
+        std::fs::write(path, &bytes).map_err(|e| format!("{path}: {e}"))?;
+        println!("{}  {path}\n{} bytes", sha256(&bytes), bytes.len());
+        return Ok(());
+    }
+    let (command, rest) = match &plain[..] {
+        ["score", _, _] if extra == [false, false] => ("score", &plain[3..]),
+        ["states", _, _, _, _] if !extra[1] => ("states", &plain[3..]),
+        ["remove", _, _, _, _, _, _, ..] if !extra[0] => ("remove", &plain[3..]),
         _ => return Err(USAGE.into()),
     };
-    if !matches!((command, rest.len()), ("score", 0) | ("states", 3) | ("remove", 4)) {
-        return Err(USAGE.into());
+    let (weights, text) = (read(plain[1])?, read(plain[2])?);
+    if sha256(&text) != TEXT {
+        return Err(format!("{}: not TinyStories-valid.txt by its sha256", plain[2]));
     }
-    let model = Model::from_safetensors(&read(weights)?)?;
-    let text = read(text)?;
+    let model = Model::from_safetensors(&weights)?;
     let clock = Instant::now();
-    match (command, rest) {
-        ("states", [dir, first, count]) => {
-            write_states(&model, &text, Path::new(dir), whole(first)?, whole(count)?)?;
-            println!("{count} windows from {first}, {STAGES} stages, {:.1} s", clock.elapsed().as_secs_f64());
-        }
-        ("remove", [chart, stage, first, count]) => {
-            let (chart, stage) = (Chart::from_bytes(&read(chart)?)?, whole(stage)?);
-            if stage >= STAGES {
-                return Err(format!("a stage is 0 to {}", STAGES - 1));
-            }
-            let (first, count) = (whole(first)?, whole(count)?);
-            let b = window_bits(&model, &text, Some((&chart, stage)), first, count, THREADS)?;
-            println!("{b:.9} bits a character, {} directions removed at stage {stage}, {count} windows from {first}", chart.k());
-        }
-        _ => {
-            let b = score(&model, &text, THREADS)?;
+    match command {
+        "score" => {
+            let b = score(&model, &text, threads)?;
             println!("{b:.9}");
             eprintln!("{} positions, {:+.3e} from {:.9}, {:.1} s", cal1::POSITIONS, b - cal1::TARGET, cal1::TARGET, clock.elapsed().as_secs_f64());
+        }
+        "states" => {
+            let stages = o.stages.clone().unwrap_or((0..STAGES).collect());
+            write_set(&model, &text, Path::new(rest[0]), whole(rest[1])?, &stages, !o.no_logp, threads)?;
+            println!("{} windows, stages {stages:?}, logp {}, weights {}, {:.1} s", rest[1], !o.no_logp, sha256(&weights), clock.elapsed().as_secs_f64());
+        }
+        _ => {
+            let (stage, means) = (whole(rest[1])?, read(rest[2])?);
+            let range = match o.windows.as_deref() {
+                None => None,
+                Some(&[first, count]) if first.checked_add(count).is_some() => Some(first..first + count),
+                _ => return Err(USAGE.into()),
+            };
+            let mut charts = Vec::new();
+            let mut digests = Vec::new();
+            for path in &rest[3..] {
+                let bytes = read(path)?;
+                let name = Path::new(path).file_stem().and_then(|n| n.to_str()).ok_or(format!("{path}: no name"))?;
+                digests.push(sha256(&bytes));
+                charts.push((name.to_string(), Chart::from_bytes(&bytes).map_err(|e| format!("{path}: {e}"))?));
+            }
+            let out = o.out.as_deref().map(Path::new);
+            let r = remove(&model, &text, Path::new(rest[0]), stage, &position_means(&means)?, &charts, range, out, threads)?;
+            println!("{{\"cmd\": \"remove\", \"kind\": \"base\", \"stage\": {stage}, \"bits\": {}}}", real(r.base));
+            for (((name, chart), bits), digest) in charts.iter().zip(&r.bits).zip(&digests) {
+                println!(
+                    "{{\"cmd\": \"remove\", \"kind\": \"chart\", \"stage\": {stage}, \"name\": \"{name}\", \"k\": {}, \"bits\": {}, \"rise\": {}, \"sha256\": \"{digest}\"}}",
+                    chart.k(), real(*bits), real(bits - r.base)
+                );
+            }
+            println!(
+                "{{\"cmd\": \"remove\", \"kind\": \"summary\", \"windows\": {}, \"resumed\": {}, \"weights_sha256\": \"{}\", \"posmean_sha256\": \"{}\", \"seconds\": {:.1}}}",
+                r.windows, r.resumed, sha256(&weights), sha256(&means), clock.elapsed().as_secs_f64()
+            );
         }
     }
     Ok(())
 }
 
 fn main() {
-    let args: Vec<String> = std::env::args().skip(1).collect();
-    if let Err(e) = run(&args.iter().map(String::as_str).collect::<Vec<_>>()) {
+    if let Err(e) = options(std::env::args().skip(1)).and_then(|o| run(&o)) {
         eprintln!("{e}");
         std::process::exit(2);
     }

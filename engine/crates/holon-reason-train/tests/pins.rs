@@ -1,0 +1,122 @@
+//! The pins of the trainer: two steps of every arm on a made text, so that a change that moves a bit of an arm is red.
+//!
+//! For each arm the net is built as `examples/f2.rs` builds it from seed 7 (start stream (7, "init")), trained two
+//! steps of the unchanged `RECIPE` (batch 16) on a made text (65,536 bytes of a SplitMix64 stream, each byte
+//! `0x20 + below(95)`, printable ASCII), its windows drawn by `draw_full` from the stream (7, "windows"), and the
+//! weights are written by `train::save` and their sha256 taken.
+//!
+//! The bits depend on the system's libm (f32 `exp`, `ln`, `tanh`, `sin_cos`; f64 `ln`, `cos`, `powf`), so the pins are
+//! keyed by a platform fingerprint: the sha256 of the bits of those functions at a fixed table of inputs. On a
+//! platform whose fingerprint is not in the table the test prints the fingerprint and the digests and reports
+//! "no pin for this libm"; on a known platform every arm must have its pin and a digest that differs is red.
+
+use holon_reason_train::beat::{Arm, Net};
+use holon_reason_train::data::{Source, Text};
+use holon_reason_train::rng::{stream_seed, SplitMix64};
+use holon_reason_train::sha256;
+use holon_reason_train::train::{self, draw_full, Adam, Model, RECIPE};
+use std::hint::black_box;
+use std::path::PathBuf;
+
+/// The arms pinned, in order.
+const ARMS: [Arm; 5] = [Arm::Beat, Arm::Plain, Arm::Paper, Arm::BeatRamp, Arm::V6];
+
+/// (platform fingerprint, [(arm tag, sha256 of the weights after two steps)])
+const PINS: &[(&str, &[(&str, &str)])] = &[(
+    // x86_64 Linux, glibc 2.39, toolchain 1.95.0: recorded from the code at 2b5ac797
+    "95a9a8e323149bbcc797bb823751285e4ed72245c5ecbcbca381afea374c0cee",
+    &[
+        ("a", "a46cce29382a2c74118c7adc98d2ca4014840d53e86a9aabca7079a80aee5a73"),
+        ("b", "e437684860faf26f3806842bcf91fd91c409f701261408adb40d21c4682c7c35"),
+        ("c", "fb3f355686a664b82d928e6537afb485a39a69cdacc8f1dfe39b9a8ff9290bd2"),
+        ("d", "f664973ccbcd29656529c98a0cf34ba6e4ca8701ee1d09934ab0eb1847e1d18a"),
+        ("v6", "79be604ad567a987e9c8e147853540ee91a0adc0bd0a1aa4977fe635398d1396"),
+    ],
+)];
+
+/// The made text: 65,536 printable bytes from the stream (7, "text").
+pub fn made_text() -> Vec<u8> {
+    let mut r = SplitMix64(stream_seed(7, "text"));
+    (0..65_536).map(|_| 0x20 + r.below(95) as u8).collect()
+}
+
+/// The sha256 of the bits of f32 exp, ln, tanh, sin, cos and f64 ln, cos, powf at 64 fixed inputs each.
+fn fingerprint() -> String {
+    let mut b = Vec::new();
+    for j in 0..64u32 {
+        let x32 = black_box(-9.0f32 + 0.290_317_f32 * j as f32);
+        let p32 = black_box(0.013_7f32 + 0.731_9f32 * j as f32);
+        let x64 = black_box(-9.0f64 + 0.290_317_f64 * j as f64);
+        let p64 = black_box(0.013_7f64 + 0.731_9f64 * j as f64);
+        for v in [x32.exp(), p32.ln(), x32.tanh(), x32.sin(), x32.cos()] {
+            b.extend_from_slice(&v.to_bits().to_le_bytes());
+        }
+        for v in [p64.ln(), x64.cos(), black_box(0.95f64).powf(p64), black_box(0.9f64).powf(j as f64 + 1.0)] {
+            b.extend_from_slice(&v.to_bits().to_le_bytes());
+        }
+    }
+    sha256::hex(&b)
+}
+
+/// The weights' digest as `train::save` writes them.
+fn saved_digest(params: &[Vec<f32>], name: &str) -> String {
+    let f = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!("pins_{name}.bin"));
+    train::save(&f, params);
+    let d = sha256::hex(&std::fs::read(&f).unwrap());
+    std::fs::remove_file(&f).unwrap();
+    d
+}
+
+/// An arm's net after two steps of the recipe on the made text, seed 7.
+fn two_steps(arm: Arm, text: &Text) -> Net {
+    let mut m = Net::new(arm, &mut SplitMix64(stream_seed(7, "init")));
+    let mut wr = SplitMix64(stream_seed(7, "windows"));
+    let mut adam = Adam::new(&mut m);
+    train::train(&mut m, &RECIPE, &mut adam, 0, 2, || draw_full(text, &mut wr), |_| {});
+    m
+}
+
+/// The lines that are red: an arm with no pin, or a digest other than its pin.
+fn red_lines(got: &[(String, String)], pins: &[(&str, &str)]) -> Vec<String> {
+    let mut red = Vec::new();
+    for (tag, d) in got {
+        match pins.iter().find(|(t, _)| t == tag).map(|(_, p)| *p) {
+            None => red.push(format!("arm {tag}: no pin")),
+            Some(p) if p != d.as_str() => red.push(format!("arm {tag}: {d}, pinned {p}")),
+            Some(_) => {}
+        }
+    }
+    red
+}
+
+#[test]
+fn two_steps_of_every_arm() {
+    let fp = fingerprint();
+    let text = Text { bytes: made_text(), source: Source::Valid, offset: 0 };
+    let mut got = Vec::new();
+    let mut flipped = String::new();
+    for arm in ARMS {
+        let mut m = two_steps(arm, &text);
+        let d = saved_digest(m.params(), arm.tag());
+        println!("arm {:>2}: {d}", arm.tag());
+        if arm == Arm::Beat {
+            // one bit of one weight moved: the comparison must see it
+            let mut w = m.params().to_vec();
+            w[0][0] = f32::from_bits(w[0][0].to_bits() ^ 1);
+            flipped = saved_digest(&w, "flipped");
+        }
+        got.push((arm.tag().to_string(), d));
+    }
+    println!("platform fingerprint {fp}");
+    // the comparison itself: a digest against itself is green, one moved bit is red, on any platform
+    let own: Vec<(&str, &str)> = got.iter().map(|(t, d)| (t.as_str(), d.as_str())).collect();
+    assert!(red_lines(&got, &own).is_empty());
+    assert_eq!(red_lines(&[("a".to_string(), flipped)], &own).len(), 1, "a moved bit is not seen");
+    let Some((_, pins)) = PINS.iter().find(|(f, _)| *f == fp) else {
+        println!("no pin for this libm: fingerprint {fp}");
+        return;
+    };
+    let red = red_lines(&got, pins);
+    assert!(red.is_empty(), "pins moved:\n{}", red.join("\n"));
+    println!("{} of {} arms equal their pins", got.len(), got.len());
+}

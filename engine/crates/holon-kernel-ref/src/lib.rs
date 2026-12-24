@@ -65,6 +65,8 @@ pub mod x2;
 pub mod exact;
 pub mod exact3;
 pub mod goldworm;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod goldworm_dense;
 pub mod kernel3;
 // LADDER (kernel/SPEC_LADDER.md): the walk on copies and the meeting.
 pub mod ladder;

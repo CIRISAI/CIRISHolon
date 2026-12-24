@@ -25,7 +25,7 @@ brief's part 6 says, with its bar written there before the run. This file is rew
 | R2 | R1 | Write the pins and their shape: the referee's digest and logits after every call of twelve scripts. **Done.** |
 | R3 | R1 | Write by hand the kernel's fragment `src_rsn/9f_reason5.wat` and its memory fragment above the clock's last region, and `build_rsn.sh`, the water cube's six fragments unchanged. **Done.** |
 | R4 | R2, R3 | Write the gate `gatersn.mjs` (T1, T3, T4, T4a, T5, codes 4 and 5 on its own tables) and the planted faults `plantsrsn.mjs`, one for each test. **Done.** |
-| R5 | — | Write GoldWorm v6's dense forward in Rust on the vendored primitives and read its score on CAL-1's protocol against 1.007349040 within 1e-3; write the states, the removal and the log-probabilities. Study item: TinyStories-valid by its recorded digest. **Not started.** |
+| R5 | — | Write GoldWorm v6's dense forward in Rust on the vendored primitives and read its score on CAL-1's protocol against 1.007349040 within 1e-3; write the states, the removal and the log-probabilities. Study item: TinyStories-valid by its recorded digest. **Done.** |
 | R6 | — | Extend the sheet of `forward/key-beat1` with the chart read, the removal, the fit of part 4.3 and M1a's three predictors. Study items: the bound T6 holds the fit to, derived from the noise and the count of pairs; the alternating fit at 5 and 15 sub-steps a byte giving both authors the same bits. **Done.** |
 | R7 | R6 | Write the reader from the sheet: `fit.mjs`, `tab.mjs`, `haar.mjs`. **Not started.** |
 | R8 | R6 | Write the reader a second time from the sheet alone, by an author who sees nothing else. **Not started.** |

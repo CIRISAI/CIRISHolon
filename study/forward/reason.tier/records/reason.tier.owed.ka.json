@@ -12,7 +12,7 @@
   "what": "model",
   "name": "KA: a small arm on the table"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at 00fcae19: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at d6225e55: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "00fcae19ba5faef841fb0a2f986b74145719c183",
+     "commit": "d6225e5532be19d4790e3759d172fe1602072f17",
      "path": "engine/kernel/briefs/REASON.md",
      "at": "part 6.3, KA"
     }

@@ -4,7 +4,9 @@
 // shot name (a picture, written as z_<tag>_<name>.png in the folder OUT, or here); z [label] (the zoom's state and the
 // page's words); col [label] (the ice in the column of the clock's cells through the focus: '#' all ice, '.' all
 // liquid, a digit for tenths; not for the one-file page); until lam X [most seconds] | below X | mol | stage NAME | time X (the cube's own seconds).
-// Set VW, VH and DSF for the window, NOWORKER=1 to block workers, Q for a query string.
+// Set VW, VH and DSF for the window, NOWORKER=1 to block workers, Q for a query string. Set LIVE_URL to a published
+// page's address to read that page in place of the files here (through HTTPS_PROXY where that is set); each file the
+// page loads is then printed with its type, and a file that does not load counts as a page error.
 const { chromium } = require('playwright'); const http = require('http'); const fs = require('fs'); const path = require('path');
 const root = process.argv[2], rel = process.argv[3], tag = process.argv[4], script = process.argv[5] || 'wait 8; shot first';
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.bin': 'application/octet-stream' };
@@ -12,11 +14,14 @@ const single = rel === '-';
 const srv = http.createServer((req, res) => { let p = decodeURIComponent(req.url.split('?')[0]); if (single) { res.writeHead(200, { 'content-type': 'text/html' }); res.end(fs.readFileSync(root)); return; } if (p.endsWith('/')) p += 'index.html';
   const f = path.join(root, p); if (!f.startsWith(root) || !fs.existsSync(f)) { res.writeHead(404); res.end('no'); return; } res.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); res.end(fs.readFileSync(f)); });
 srv.listen(0, async () => {
-  const port = srv.address().port; const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const port = srv.address().port; const live = process.env.LIVE_URL, viaProxy = live && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {};
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'], ...viaProxy });
   const ctx = await b.newContext({ viewport: { width: +(process.env.VW || 1000), height: +(process.env.VH || 760) }, deviceScaleFactor: +(process.env.DSF || 1) }); const page = await ctx.newPage(); const errs = [];
   page.on('pageerror', (e) => errs.push('pageerror ' + String(e))); page.on('console', (m) => { if (m.type() === 'error') errs.push('console ' + m.text().slice(0, 400)); });
   if (process.env.NOWORKER) await page.addInitScript(() => { window.Worker = function () { throw new Error('workers are blocked in this test'); }; });
-  await page.goto(`http://127.0.0.1:${port}/${single ? '' : rel}${process.env.Q || ''}`);
+  if (live) { page.on('requestfailed', (r) => errs.push('not loaded ' + r.url().split('/').pop() + ' ' + (r.failure() ? r.failure().errorText : '')));
+    page.on('response', (r) => { const name = r.url().split('/').pop() || 'index.html'; if (r.status() >= 400) errs.push('http ' + r.status() + ' ' + name); else console.log('loaded', r.status(), name, r.headers()['content-type'] || ''); }); }
+  await page.goto(live || `http://127.0.0.1:${port}/${single ? '' : rel}${process.env.Q || ''}`, { timeout: 120000 });
   const z = () => page.evaluate(() => { const g = (id) => { const e = document.getElementById(id); return e ? e.textContent : null; }; const Zm = window.__zoom, M = window.__mol, cd = document.getElementById('mol-card'), n = window.__walk && window.__walk.num;
     return { lam: +Zm.lam.toFixed(3), stage: Zm.stage, held: Zm.held, part: Zm.part, f: Zm.mesh ? Zm.mesh.f : null, places: Zm.mesh ? Zm.mesh.places : null, sharp: Zm.mesh ? Zm.mesh.sharpened : null, dry: Zm.mesh ? Zm.mesh.dryCells : null, led: Zm.led === null ? null : String(Zm.led), edge: Zm.edge, rate: +Zm.rate.toFixed(1), tickMs: +Zm.tickMs.toFixed(3), err: Zm.err,
       mol: { ready: M.ready, n: M.n, L: +M.L.toFixed(2), kind: M.kind, ps: M.host.read ? +M.host.read.rate.toFixed(2) : 0, failed: M.failed && M.failed.title, onPage: M.host.onPage, lines: [M.ns, M.nb],

@@ -1,58 +1,58 @@
-4.0 time 4.19 ice 10.1% share 0.320 cell 7,7,6 kept ends in a cell 100% ice  
-5.0 time 5.68 ice 15.0% share 0.542 cell 7,7,6 kept ends in a cell 100% ice  
-6.0 time 6.60 ice 18.7% share 0.910 cell 7,7,6 kept ends in a cell 100% ice  
-7.0 time 7.27 ice 19.9% share 1.000 cell 7,7,6 kept ends in a cell 100% ice  
-8.0 time 8.19 ice 19.9% share 1.000 cell 7,7,6 kept ends in a cell 100% ice  
-9.0 time 9.53 ice 20.4% share 0.041 cell 7,7,5 kept ends in a cell 100% ice  
-10.0 time 10.36 ice 21.5% share 0.121 cell 7,7,5 kept ends in a cell 100% ice  
-11.0 time 11.18 ice 22.7% share 0.211 cell 7,7,5 kept ends in a cell 100% ice  
-12.0 time 12.33 ice 24.5% share 0.386 cell 7,7,5 kept ends in a cell 43% ice  
-13.0 time 13.09 ice 25.9% share 0.483 cell 7,7,5 kept ends in a cell 100% ice  
-14.0 time 14.05 ice 27.6% share 0.596 cell 7,7,5 kept ends in a cell 100% ice  
-15.0 time 15.19 ice 29.8% share 0.792 cell 7,7,5 kept ends in a cell 100% ice  
-16.0 time 16.22 ice 32.0% share 0.912 cell 7,7,5 kept ends in a cell 100% ice  
-17.0 time 17.59 ice 33.2% share 1.000 cell 7,7,5 ON A FACE at 20 levels ends in a cell 100% ice  
-18.0 time 18.42 ice 33.2% share 1.000 cell 7,7,5 ON A FACE at 20 levels ends in a cell 100% ice  
-19.0 time 19.11 ice 33.2% share 1.000 cell 7,7,5 ON A FACE at 20 levels ends in a cell 100% ice  
-20.0 time 20.33 ice 33.7% share 0.057 cell 7,7,4 kept ends in a cell 100% ice  
-21.0 time 21.26 ice 34.6% share 0.113 cell 7,7,4 kept ends in a cell 100% ice  
-22.0 time 22.49 ice 35.8% share 0.209 cell 7,7,4 kept ends in a cell 100% ice  
-23.0 time 23.28 ice 36.7% share 0.279 cell 7,7,4 kept ends in a cell 100% ice  
-24.0 time 24.54 ice 38.2% share 0.354 cell 7,7,4 kept ends in a cell 100% ice  
-25.0 time 25.01 ice 38.7% share 0.416 cell 7,7,4 kept ends in a cell 100% ice  
-26.0 time 26.39 ice 40.4% share 0.547 cell 7,7,4 kept ends in a cell 100% ice  
-27.0 time 27.15 ice 41.4% share 0.624 cell 7,7,4 kept ends in a cell 100% ice  
-28.0 time 28.56 ice 43.2% share 0.759 cell 7,7,4 kept ends in a cell 100% ice  
-29.0 time 29.31 ice 44.2% share 0.843 cell 7,7,4 kept ends in a cell 100% ice  
-30.0 time 30.14 ice 45.4% share 0.926 cell 7,7,4 kept ends in a cell 100% ice  
-31.0 time 31.49 ice 46.5% share 1.000 cell 7,7,4 kept ends in a cell 100% ice  
-32.0 time 32.22 ice 46.5% share 1.000 cell 7,7,4 kept ends in a cell 100% ice  
-33.0 time 33.51 ice 46.5% share 1.000 cell 7,7,4 kept ends in a cell 100% ice  
-34.0 time 34.27 ice 46.5% share 0.009 cell 7,7,3 kept ends in a cell 100% ice  
-35.0 time 35.03 ice 46.9% share 0.039 cell 7,7,3 kept ends in a cell 100% ice  
-36.0 time 36.31 ice 47.7% share 0.080 cell 7,7,3 kept ends in a cell 100% ice  
-37.0 time 37.14 ice 48.4% share 0.146 cell 7,7,3 kept ends in a cell 100% ice  
-38.0 time 38.53 ice 49.5% share 0.231 cell 7,7,3 kept ends in a cell 100% ice  
-39.0 time 39.37 ice 50.2% share 0.285 cell 7,7,3 kept ends in a cell 100% ice  
-40.0 time 40.23 ice 51.0% share 0.339 cell 7,7,3 kept ends in a cell 100% ice  
-41.0 time 41.56 ice 52.2% share 0.431 cell 7,7,3 kept ends in a cell 100% ice  
-42.0 time 42.34 ice 53.0% share 0.491 cell 7,7,3 kept ends in a cell 100% ice  
-43.0 time 43.11 ice 53.7% share 0.545 cell 7,7,3 kept ends in a cell 100% ice  
-44.0 time 44.49 ice 55.1% share 0.644 cell 7,7,3 kept ends in a cell 100% ice  
-45.0 time 45.21 ice 55.8% share 0.706 cell 7,7,3 kept ends in a cell 100% ice  
-46.0 time 46.56 ice 57.1% share 0.800 cell 7,7,3 kept ends in a cell 100% ice  
-47.0 time 47.29 ice 57.9% share 0.864 cell 7,7,3 kept ends in a cell 100% ice  
-48.0 time 48.08 ice 58.7% share 0.927 cell 7,7,3 kept ends in a cell 100% ice  
-49.0 time 49.34 ice 59.8% share 0.996 cell 7,7,3 kept ends in a cell 100% ice  
-50.0 time 50.15 ice 59.8% share 1.000 cell 7,7,3 kept ends in a cell 100% ice  
-51.0 time 51.48 ice 59.8% share 1.000 cell 7,7,3 kept ends in a cell 100% ice  
-52.0 time 52.35 ice 59.9% share 0.008 cell 7,7,2 kept ends in a cell 100% ice  
-53.0 time 53.09 ice 60.2% share 0.032 cell 7,7,2 kept ends in a cell 100% ice  
-54.0 time 54.44 ice 60.8% share 0.064 cell 7,7,2 kept ends in a cell 100% ice  
-55.0 time 55.30 ice 61.4% share 0.120 cell 7,7,2 kept ends in a cell 100% ice  
-56.0 time 56.03 ice 61.8% share 0.158 cell 7,7,2 kept ends in a cell 100% ice  
-57.0 time 57.62 ice 62.9% share 0.234 cell 7,7,2 kept ends in a cell 100% ice  
-58.0 time 58.32 ice 63.5% share 0.280 cell 7,7,2 kept ends in a cell 100% ice  
-59.0 time 59.04 ice 64.0% share 0.327 cell 7,7,2 kept ends in a cell 100% ice  
-60.0 time 60.08 ice 64.8% share 0.377 cell 7,7,2 kept ends in a cell 100% ice  
-runs 57 bad 0 with the edge on a face of the view 3 | the focus ends in a cell that is all ice 56 half ice or more 0 less than half ice 1
+4.0 time 4.00 ice 9.6% share 0.224 cell 7,7,6 kept ends in solid ice (molecules of ice)  
+5.0 time 5.00 ice 12.6% share 0.452 cell 7,7,6 kept ends in solid ice (molecules of ice)  
+6.0 time 6.00 ice 16.3% share 0.727 cell 7,7,6 kept ends in solid ice (molecules of ice)  
+7.0 time 7.00 ice 19.9% share 1.000 cell 7,7,6 kept ends in solid ice (molecules of ice)  
+8.0 time 8.00 ice 20.0% share 1.000 cell 7,7,6 kept ends in solid ice (molecules of ice)  
+9.0 time 9.01 ice 19.8% share 1.000 cell 7,7,6 kept ends in solid ice (molecules of ice)  
+10.0 time 10.00 ice 21.0% share 0.085 cell 7,7,5 kept ends in solid ice (molecules of ice)  
+11.0 time 11.00 ice 22.4% share 0.189 cell 7,7,5 kept ends in solid ice (molecules of ice)  
+12.0 time 12.01 ice 24.0% share 0.312 cell 7,7,5 kept ends in solid ice (molecules of ice)  
+13.0 time 13.00 ice 25.8% share 0.439 cell 7,7,5 kept ends in solid ice (molecules of ice)  
+14.0 time 14.00 ice 27.6% share 0.576 cell 7,7,5 kept ends in solid ice (molecules of ice)  
+15.0 time 15.00 ice 29.4% share 0.723 cell 7,7,5 kept ends in solid ice (molecules of ice)  
+16.0 time 16.00 ice 31.5% share 0.868 cell 7,7,5 kept ends in solid ice (molecules of ice)  
+17.0 time 17.00 ice 33.2% share 1.000 cell 7,7,5 ON A FACE at 20 levels ends in solid ice (molecules of ice)  
+18.0 time 18.00 ice 33.2% share 1.000 cell 7,7,5 ON A FACE at 20 levels ends in solid ice (molecules of ice)  
+19.0 time 19.00 ice 33.2% share 1.000 cell 7,7,5 ON A FACE at 20 levels ends in solid ice (molecules of ice)  
+20.0 time 20.00 ice 33.5% share 0.022 cell 7,7,4 kept ends in solid ice (molecules of ice)  
+21.0 time 21.01 ice 34.3% share 0.087 cell 7,7,4 kept ends in solid ice (molecules of ice)  
+22.0 time 22.00 ice 35.3% share 0.160 cell 7,7,4 kept ends in solid ice (molecules of ice)  
+23.0 time 23.01 ice 36.4% share 0.241 cell 7,7,4 kept ends in solid ice (molecules of ice)  
+24.0 time 24.00 ice 37.5% share 0.327 cell 7,7,4 kept ends in solid ice (molecules of ice)  
+25.0 time 25.01 ice 38.7% share 0.416 cell 7,7,4 kept ends in solid ice (molecules of ice)  
+26.0 time 26.00 ice 39.9% share 0.509 cell 7,7,4 kept ends in solid ice (molecules of ice)  
+27.0 time 27.00 ice 41.2% share 0.604 cell 7,7,4 kept ends in solid ice (molecules of ice)  
+28.0 time 28.00 ice 42.5% share 0.701 cell 7,7,4 kept ends in solid ice (molecules of ice)  
+29.0 time 29.00 ice 43.8% share 0.801 cell 7,7,4 kept ends in solid ice (molecules of ice)  
+30.0 time 30.01 ice 45.2% share 0.901 cell 7,7,4 kept ends in solid ice (molecules of ice)  
+31.0 time 31.01 ice 46.5% share 1.000 cell 7,7,4 kept ends in solid ice (molecules of ice)  
+32.0 time 32.00 ice 46.5% share 1.000 cell 7,7,4 kept ends in solid ice (molecules of ice)  
+33.0 time 33.00 ice 46.5% share 1.000 cell 7,7,4 kept ends in solid ice (molecules of ice)  
+34.0 time 34.00 ice 46.5% share 1.000 cell 7,7,4 kept ends in solid ice (molecules of ice)  
+35.0 time 35.01 ice 46.9% share 0.032 cell 7,7,3 kept ends in solid ice (molecules of ice)  
+36.0 time 36.00 ice 47.5% share 0.078 cell 7,7,3 kept ends in solid ice (molecules of ice)  
+37.0 time 37.01 ice 48.3% share 0.133 cell 7,7,3 kept ends in solid ice (molecules of ice)  
+38.0 time 38.00 ice 49.0% share 0.192 cell 7,7,3 kept ends in solid ice (molecules of ice)  
+39.0 time 39.01 ice 49.9% share 0.256 cell 7,7,3 kept ends in solid ice (molecules of ice)  
+40.0 time 40.00 ice 50.8% share 0.323 cell 7,7,3 kept ends in solid ice (molecules of ice)  
+41.0 time 41.00 ice 51.7% share 0.392 cell 7,7,3 kept ends in solid ice (molecules of ice)  
+42.0 time 42.01 ice 52.7% share 0.463 cell 7,7,3 kept ends in solid ice (molecules of ice)  
+43.0 time 43.01 ice 53.6% share 0.535 cell 7,7,3 kept ends in solid ice (molecules of ice)  
+44.0 time 44.00 ice 54.6% share 0.608 cell 7,7,3 kept ends in solid ice (molecules of ice)  
+45.0 time 45.01 ice 55.6% share 0.682 cell 7,7,3 kept ends in solid ice (molecules of ice)  
+46.0 time 46.01 ice 56.6% share 0.758 cell 7,7,3 kept ends in solid ice (molecules of ice)  
+47.0 time 47.01 ice 57.6% share 0.834 cell 7,7,3 kept ends in solid ice (molecules of ice)  
+48.0 time 48.01 ice 58.6% share 0.911 cell 7,7,3 kept ends in solid ice (molecules of ice)  
+49.0 time 49.01 ice 59.7% share 0.989 cell 7,7,3 kept ends in solid ice (molecules of ice)  
+50.0 time 50.00 ice 59.8% share 1.000 cell 7,7,3 kept ends in solid ice (molecules of ice)  
+51.0 time 51.00 ice 59.8% share 1.000 cell 7,7,3 kept ends in solid ice (molecules of ice)  
+52.0 time 52.00 ice 59.8% share 1.000 cell 7,7,3 kept ends in solid ice (molecules of ice)  
+53.0 time 53.01 ice 60.1% share 0.022 cell 7,7,2 kept ends in solid ice (molecules of ice)  
+54.0 time 54.00 ice 60.6% share 0.058 cell 7,7,2 kept ends in the edge's own cell, the view's last on its icy side, 94% ice (molecules of ice)  
+55.0 time 55.00 ice 61.2% share 0.101 cell 7,7,2 kept ends in the edge's own cell, the view's last on its icy side, 73% ice (molecules of ice)  
+56.0 time 56.00 ice 61.8% share 0.147 cell 7,7,2 kept ends in solid ice (molecules of ice)  
+57.0 time 57.00 ice 62.4% share 0.198 cell 7,7,2 kept ends in solid ice (molecules of ice)  
+58.0 time 58.00 ice 63.2% share 0.254 cell 7,7,2 kept ends in solid ice (molecules of ice)  
+59.0 time 59.01 ice 63.9% share 0.311 cell 7,7,2 kept ends in solid ice (molecules of ice)  
+60.0 time 60.01 ice 64.8% share 0.371 cell 7,7,2 kept ends in solid ice (molecules of ice)  
+runs 57 bad 0 with the edge on a face of the view 3 | the focus ends in solid ice 55 in the edge's own cell at the view's end 2 in another partly frozen cell 0 in no ice 0

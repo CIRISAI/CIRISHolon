@@ -758,12 +758,13 @@
       if (st === "mesh") return mol.ready ? Z.lamEnd(mol.L) + Z.LAM_OVER : zoom.kMol;
       return Z.K_MESH;
     }
-    // The molecules, from the clock's finest cell at the place. On a dive to ice or water: ice where half of that cell
-    // or more is ice, at that cell's temperature and the density the cube's cell gives that phase. On a dive to steam
-    // or air: that gas, at that cell's temperature.
+    // The molecules, from the clock's finest cell at the place (Z.molKind). On a dive to ice or water: ice where that
+    // cell is all ice, water where it is all liquid, and the dive's own part where it holds the ice's edge, at that
+    // cell's temperature and the density the cube's cell gives that phase. On a dive to steam or air: that gas, at
+    // that cell's temperature.
     function startMol() {
       const m = zoom.mesh, fc = m.focusCell, cells = zoom.cells, parts = zoom.parts, s0 = zoom.src, gas = zoom.part === "steam" || zoom.part === "air";
-      const kind = gas ? zoom.part : m.ice[fc] >= 0.5 ? "ice" : "water", ci = (s0.cell[2] * s0.n + s0.cell[1]) * s0.n + s0.cell[0];
+      const kind = Z.molKind(zoom.part, m.ice[fc]), ci = (s0.cell[2] * s0.n + s0.cell[1]) * s0.n + s0.cell[0];
       let src;
       if (gas) src = { ...s0, T: m.temp[fc] };
       else {

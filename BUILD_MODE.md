@@ -199,9 +199,23 @@ drawn from the whole sheet it takes 78 to 80 ns, and which of the two the bar is
 first run of the planted faults caught 29 of 35. Each of the six it left was a missing test, and the scripts gained
 the reads that catch them.
 
+**The flow** is the third (`engine/kernel/S5F_RESULTS.md`; `engine/kernel/briefs/FLOW.md`). A composite's mass and
+energy and each face's momentum are 64-bit integers, and every change takes one integer from one place and puts it
+in another or books it to a named account. Five ledgers, of mass, of energy and of the three momenta, are 0 after
+each of 12,352,826 calls of 37 scripts, and the kernel equals the referee by bits at each of 354 records. A pushed
+pool swings at the wave theory's period, 1.04% under at 9 composites a side and 0.42% under at 15. The pool freezes
+from a cold top, melts and boils over a hot floor, stands at the triple point within 0.183 K, and turns to ice VI,
+to ice VII and to one fluid under the medium's pressure. Thirteen of fourteen tests are green on two runs; 68 of 68
+planted faults are caught. The fourteenth, the cost, is red and keeps its bar, real time at 27 composites a side:
+still water and waves run in 0.67 to 0.76 of the water's time, and the other seven scripts run 1.04 to 2.01 times
+over it, up to 2.95 times in a window of 10 s. At 18 a side all nine run under it, and the cube's side on the page
+is the research lead's. The first run of the planted faults caught 62 of 67. Each of the five it left was a missing
+test, and three short scripts and three calls of `refuse` catch them.
+
 **What makes the cube ready for its page** is the research lead's word of 2026-12-23: waves that crest, steam that
 forms, the triple point's dynamics and the dense ices. The clock carries heat and ordinary ice. Each of the four needs
-what the clock leaves out: the mass of a composite, its momentum and its pressure. Under the weight of its own
+what the clock leaves out: the mass of a composite, its momentum and its pressure. The flow carries the three, and
+its scenes are the four; its waves swing and do not overturn. Under the weight of its own
 2,104.8 m of water at Earth's gravity the cube's floor stands at 20.6 MPa; the first dense ice, ice III, forms at
 208.6 MPa, ice VI at 632 MPa and ice VII at 2,216 MPa, so the dense ices need a load that the scene declares.
 
@@ -212,8 +226,8 @@ what the clock leaves out: the mass of a composite, its momentum and its pressur
    load and the triple point as a region with three phases in it. Built: `engine/kernel/S5P_RESULTS.md`.
 2. The flow: mass and momentum moved between composites by integer fluxes under gravity, on the fluid element's own
    chart (the density in the composite, the momentum on its faces; `TIERS.md`), with the pressure of 1. It gives
-   waves, steam that rises, and water that boils until it freezes when its vapour is pumped away. Brief:
-   `engine/kernel/briefs/FLOW.md`.
+   waves, steam that rises, and water that boils until it freezes when its vapour is pumped away. Built:
+   `engine/kernel/S5F_RESULTS.md`.
 3. The page: the cube with those four scenes.
 4. The totals and the draw: a composite carried without its members, and molecules drawn for it when the window
    arrives (was campaign 149).
@@ -223,8 +237,9 @@ what the clock leaves out: the mass of a composite, its momentum and its pressur
 **The page stands ahead of the queue**, on the research lead's word of 2026-12-23: `docs/water-cube/` runs a
 JavaScript prototype of items 1 and 2, in floating point, and claims no certified result. Item 1 is built in the
 kernel (`engine/kernel/kernel_s5p.wasm`) on the sheet of published values the page reads
-(`engine/kernel/sheet5.bin`); the page reads that sheet in JavaScript and does not run the module. Item 2 has its
-brief (`engine/kernel/briefs/FLOW.md`), its referee, its kernel's text, which gives the referee's record at every record of its 37 scripts, and its gate, 13 of 13 tests green without the cost; its planted faults' run, its cost's record and its results are not written. In the prototype heat enters and leaves through the cube's six
+(`engine/kernel/sheet5.bin`); the page reads that sheet in JavaScript and does not run the module. Item 2 is built
+in the kernel as well, in whole numbers (`engine/kernel/kernel_s5f.wasm`), and the page does not run it. In the
+prototype heat enters and leaves through the cube's six
 faces alone, each held at a temperature or closed, as the clock's faces are. Ice grows down from a top face held at
 213 K, steam forms at a floor held at 640 K, three phases stand together at 273.16 K under 0.006 atm, and ices VI
 and VII form under 12,000 and 50,000 atm. Its waves slosh and do not overturn: a cell is 105 m across. The picture

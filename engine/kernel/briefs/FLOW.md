@@ -44,17 +44,18 @@ phases are, and no result of the walk.
 | Integer sums have no order and compose exactly: every flux is one integer taken from one place and put in another, so the ledger closes to the unit | bound 0 | `ScenePopulation.lean`, `pop_comp`; `CLOCK.md` B4 |
 | A composite's temperature, pressure, phases and sound speed read from its volume and energy with no iteration | 32.7 ns a read from a hint; bits equal to the referee on 41 planted faults' gate | `S5P_RESULTS.md` |
 | The prototype of the page's engine, in floating point: the page's nine buttons at 15 composites a side | energy books closed within 3.0e-15 to 1.6e-13 of the most held | `conformance/water_observatory/cube_port/README.md` |
-| This brief's rules run in JavaScript on whole numbers held in doubles: 23 short scripts, 9 scenes and the bench column | 0 in each of the five ledgers after every tick of 21 short scripts, the scenes and the column's 12.2 million ticks. `off5` and `clip5` drive a store past 2^53, where a double no longer holds an integer, and open there | `conformance/water_observatory/cube_port/pages_wip/docs/water-cube-engine/f5/` |
+| This brief's rules run in JavaScript on whole numbers held in doubles: 26 short scripts, 9 scenes and the bench column | 0 in each of the five ledgers after every tick of 24 short scripts, the scenes and the column's 12.2 million ticks. `off5` and `clip5` drive a store past 2^53, where a double no longer holds an integer, and open there | `conformance/water_observatory/cube_port/pages_wip/docs/water-cube-engine/f5/` |
 | `TIERS.md` fences the cube's dynamics until the rungs beneath certify. The flow stands inside that fence as a declared model | none | `TIERS.md`; `BUILD_MODE.md` §10 |
 
 **What is whose.** The chart is Harlow and Welch's 1965 staggered grid. The donor-cell flux is Courant, Isaacson
 and Rees's 1952 upwind difference, and the tick's bound is Courant, Friedrichs and Lewy's 1928. The squeeze term
 is von Neumann and Richtmyer's 1950 viscosity with Landshoff's linear part. A composite the water fills in part
 is Hirt and Nichols's 1981 volume of fluid. Exact conservation by integers in a fluid model is the lattice gas of
-Frisch, Hasslacher and Pomeau 1986, and in this repository the coarse clock's register (`PRIOR_ART.md` C112).
+Frisch, Hasslacher and Pomeau 1986, a dynamics carried in integers is Levesque and Verlet's 1993, and in this
+repository the coarse clock's register came first (`PRIOR_ART.md` C112).
 The first sloshing period is the linear theory of standing waves in a basin (Lamb, *Hydrodynamics*). Water's
-surface is brief 3's sources. These are credited in `PRIOR_ART.md` in the batch that ships the build; none is
-called new here.
+surface is brief 3's sources. These are credited in `PRIOR_ART.md` (row C116, "The flow's methods", "A basin's
+first wave"); none is called new here.
 
 **The arithmetic that sizes it.** The cube is 27 composites of the lattice's level 24 a side, 1,578.6 m, and a
 third taller, 2,104.8 m. A tick is `0.45/(c·kk)`, `c` the fastest signal in the box and `kk` the root of the sum
@@ -627,8 +628,9 @@ the medium's pressure moves as fast in the water's time as in the scene. It reco
 host's seconds a second of the water in windows of 10 s of the water, the time a composite a tick, and the three
 counts `off`, `isoFail` and `bad`. The host's seconds are the process's own processor time, so three scripts can
 be timed at once on a host of four cores: F14 runs three processes, `ice7_9`, `rest9`, `wave9` in one, `freeze9`,
-`boil9`, `sc9` in the next, `ice6_9`, `triple9`, `thaw` in the third. (A script timed alone and with two others
-beside it read within the host's own scatter, a tenth to a fifth.)
+`boil9`, `sc9` in the next, `ice6_9`, `triple9`, `thaw` in the third. (Still water timed alone read 277.6 ns a
+composite a tick, and beside two others 276.4 and 288.7.) `--side n` lays the cube at another side from 3 to 27,
+the pool's depth and the aim's factor taken with it: a probe, and F14 reads 27.
 
 ## 5. Done when
 
@@ -686,8 +688,9 @@ and the readings (B11, B12): `f_medium` not moving a shared composite's energy; 
 refused call changing the lid; the digest without the accounts; `f_book` without the full composites' `QV`. Four
 more, so that each part of F2 and F14 has a fault that turns it red: an older module with one byte changed; a
 tick writing a byte below the flow's words and outside the reader's; an entry past the box written; an idle loop
-in every tick, read with the cost. The idle loop is read against the unplanted module's own cost: it is caught
-when F14 is red and a script the unplanted module runs under the water's time runs over it.
+of 256 turns for each composite of the box in every tick, read with the cost. The idle loop is read against the
+unplanted module's own cost: it is caught when F14 is red and a script the unplanted module runs under the
+water's time runs over it.
 
 The first run of the faults, the idle loop left out, caught 62 of 67. Five were missed, and each was a missing test: the floor's
 touch at full height (no held floor stood under a shared composite); one still layer on each side, the impulse
@@ -706,6 +709,24 @@ alone). `shallow5`, `aloft`, `rise` and three calls of `refuse` are those tests 
 | the referee's F0, wall time | 4 minutes, an estimate: the pump's 12.2 million ticks | none | reported |
 | the gate's wall time | 3 minutes, an estimate | none | reported |
 | the module's bytes over the phases' | 12,000 to 20,000 | none | reported |
+
+**Read** (`S5F_RESULTS.md`; two runs of the gate on one rented machine). A composite's tick in ice VII at 27 a
+side takes 307 to 311 ns, over the estimate, and the script runs at 1.98 to 2.01 of the water's time, 2.87 to
+2.95 in its worst window of 10 s: the bar is missed and stays. Of the other eight, still water and waves run
+under the water's time (0.67 to 0.76) and six run over it (1.04 to 1.69). Of the remedies, the first was made
+wider than written: a layer at rest is left out of every pass (B10a), and with it `N` is one addition where the
+number is under 2^51 (§4); both keep every bit. Timed alone over the first ten seconds at 27 a side, three runs
+each, still water takes 0.64 to 0.65 of the water's time with the layers' rule and 0.86 to 1.09 on the text built
+without it; ice VII's first ten seconds read alike on the two, 1.63 to 2.20 and 1.67 to 2.11. The other two were
+not made: a profile of ice VII at 27 a side
+is flat, the transport 20.2% of the processor, the read 11.6%, the reader of the phases 18.2%, no other function
+8%, so no pass made twice as fast brings the scene to the water's time. The brief's last line for a miss stands:
+the page runs a scene at the ratio read. `step_time5f.mjs --side n` reads what a smaller cube costs: at 18 a
+side every script is under the water's time in every window, the worst at 0.585; at 21, all but ice VII's worst
+window, 1.375; at 24, five of nine over in a window. The wave's mean periods are the reference's, 45.188 s
+and 45.470 s. The ledgers of `off5` and `clip5` are 0 on 64-bit integers. F0 takes 134 s. The gate takes 95 to
+107 s without the phases' run and the cost, the phases' gate on this module 85 to 89 s more, and the cost's three
+processes 815 to 820 s. The module is 23,234 bytes over the phases', above the estimate.
 
 ## 7. Tasks
 

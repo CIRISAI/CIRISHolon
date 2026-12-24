@@ -21,3 +21,6 @@ repool5: every book 0 after every tick; the largest store 2^50.0; off 0 bad 0
 big5: every book 0 after every tick; the largest store 2^50.0; off 0 bad 0
 off5: each tick 89: 0 0 0 0 -25 (off 1475, bad 0, the largest store so far 1.219e+16 = 2^53.4); the largest store 2^53.4; off 8450 bad 0
 clip5: each tick 101: 0 -125 0 -3 3 (off 0, bad 0, the largest store so far 1.853e+18 = 2^60.7); the largest store 2^60.7; off 20565 bad 26
+shallow5: every book 0 after every tick; the largest store 2^50.0; off 0 bad 0
+aloft: every book 0 after every tick; the largest store 2^50.0; off 0 bad 0
+rise: every book 0 after every tick; the largest store 2^50.0; off 0 bad 0

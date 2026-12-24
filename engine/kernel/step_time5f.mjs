@@ -1,5 +1,5 @@
 // The flow module's cost, timed for test F14 of S5f (briefs/FLOW.md B16).
-//   node step_time5f.mjs [path/to/kernel_s5f.wasm] [--only name,name] [--to seconds]
+//   node step_time5f.mjs [path/to/kernel_s5f.wasm] [--only name,name] [--to seconds] [--side n]
 // Lays the cube at 27 a side (19,683 composites) and runs nine scripts for 150 s of the water: the scenes rest9,
 // wave9, freeze9, boil9, triple9, ice6_9, ice7_9 and sc9 with their start at 27 a side, each timed from the end of
 // its settle; and thaw, freeze9's steps to 120 s and then its floor at 640 K, timed from 120 s to 270 s. A scene's
@@ -10,7 +10,8 @@
 // and in every window of 10 s of the water, and the time of a composite's tick. F14 is green when no ratio is over 1.
 // The host's seconds are the seconds of processor this process has used (process.cpuUsage, user and system): a
 // host that pauses the process does not add to them. The wall clock's seconds are printed beside them.
-// --only runs some of the nine; --to stops each at fewer seconds of the water (a probe: F14 reads 150).
+// --only runs some of the nine; --to stops each at fewer seconds of the water (a probe: F14 reads 150); --side lays
+// the cube at another side from 3 to 27 (a probe: F14 reads 27), the aim's factor and the pool's depth taken with it.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,8 +22,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const opt = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
 const wasmPath = args.find((a, i) => a.endsWith('.wasm') && !(i > 0 && args[i - 1].startsWith('--'))) ?? join(here, 'kernel_s5f.wasm');
-const TO = opt('--to') ? Number(opt('--to')) : 150.0, WIN = 10.0, SIDE = 27;
+const TO = opt('--to') ? Number(opt('--to')) : 150.0, WIN = 10.0, SIDE = opt('--side') ? Number(opt('--side')) : 27;
 if (!(TO > 0)) throw new Error('--to seconds');
+if (!(Number.isInteger(SIDE) && SIDE >= 3 && SIDE <= 27)) throw new Error('--side from 3 to 27');
 const NAMES = ['rest9', 'wave9', 'freeze9', 'boil9', 'triple9', 'ice6_9', 'ice7_9', 'sc9', 'thaw'];
 const only = opt('--only') ? opt('--only').split(',') : NAMES;
 for (const n of only) if (!NAMES.includes(n)) throw new Error(`no script ${n}: ${NAMES.join(', ')}`);
@@ -70,4 +72,4 @@ for (const name of only) {
   console.log(`${name}: ${ticks} ticks in ${water.toFixed(3)} s of the water from ${from} s; host ${host.toFixed(2)} s of processor (${wall.toFixed(2)} s by the wall clock); off ${X.f_count(1)}, isoFail ${X.f_count(3)}, bad ${X.f_count(4)}; digest ${hex(X.f_digest())}`);
   console.log(`cost name=${name} ticks=${ticks} water_s=${water.toFixed(6)} host_s=${host.toFixed(3)} ratio=${(host / water).toFixed(4)} worst_window=${Math.max(...ratios).toFixed(4)} composite_ns=${((host * 1e9) / (ticks * SIDE ** 3)).toFixed(2)} windows=${ratios.map((r) => r.toFixed(3)).join(',')}`);
 }
-console.log(`worst_ratio=${worst.toFixed(4)}`);
+console.log(`worst_ratio=${worst.toFixed(4)} side=${SIDE}`);

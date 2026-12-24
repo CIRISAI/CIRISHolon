@@ -58,7 +58,7 @@
   ],
   "not_claimed": [
     "Any certificate. The page's check (docs/water-cube/smoke.mjs, a gate of engine/ci-gates.sh, with sixty planted faults beside the engine's sources) reads the prototype's books, its faces, its picture's text, its zoom on the clock's module, its molecules' start and the logs of the 55 runs behind the molecules' ranges at each run; its numbers are in the cube port's record, and none is a certified result.",
-    "That the engine is the kernel. One kernel module runs on the page, the clock's, in the middle of the zoom. What it is told there comes from the prototype by the page's own rule, and after each hand-down the page deals a partly frozen cell's energy again among its new cells, so nothing the zoom shows is the clock's certified scene. The kernel's reader of the phases is built (`kernel.water_phases`) and the page does not run it: the page reads the same sheet in JavaScript. The flow has no brief (BUILD_MODE.md, the queue).",
+    "That the engine is the kernel. One kernel module runs on the page, the clock's, in the middle of the zoom. What it is told there comes from the prototype by the page's own rule, and after each hand-down the page deals a partly frozen cell's energy again among its new cells, so nothing the zoom shows is the clock's certified scene. The kernel's reader of the phases is built (`kernel.water_phases`) and the page does not run it: the page reads the same sheet in JavaScript. The kernel's flow is built (`kernel.water_flow`) and the page does not run it.",
     "That the table is the model's. It is real water's published values, read through two packages; whether the cube's phases are the published surface or a native one is the research lead's.",
     "That the molecules are the cell's. They are 360 to 512 rigid molecules of published models started at the temperature of the clock's finest cell at the focus, in that cell's phase (the dive's own part where the cell holds the ice's edge), and at the density of that part in the cube's cell. The air's box is sized by the cell's pressure, and its shares of nitrogen, oxygen and argon are the page's own rule: the prototype keeps the air only as a pressure. The kernel sets no molecule from a composite (`kernel.water_clock`).",
     "That the molecule model is real water. In the runs its steam presses 9% to 16% less than real steam of the same weight from 450 K to 640 K, and its ice VII keeps every oxygen on its site at 440 K, where the page's Ice VII scene stands, while 750 of its 864 hydrogens turn to another neighbour.",
@@ -68,6 +68,6 @@
     "Nothing here is derived from the clock's certificate: `below` is context."
   ],
   "owed": [
-    "The page on the kernel's modules (BUILD_MODE.md, the queue, item 3), after the build of the flow; the reader of the phases is built (`kernel.water_phases`)."
+    "The page on the kernel's modules (BUILD_MODE.md, the queue, item 3); the reader of the phases and the flow are built (`kernel.water_phases`, `kernel.water_flow`)."
   ]
 }

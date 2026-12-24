@@ -53,15 +53,17 @@ const before = (name, text) => (s) => {
   return s.slice(0, a) + text + s.slice(a);
 };
 
-// 5,000,000 turns of a multiply and an add, some 5 ms, a tick of still water's cost at 27 a side on the host of the
-// first runs; the sum is kept in a global of the plant's own, so no byte of memory moves
+// 256 turns of a multiply and an add for each composite of the box, more than a tick of still water costs (on
+// the host of the first runs still water at 27 a side read 278 ns a composite a tick, and 644 ns with the loop);
+// the sum is kept in a global of the plant's own, so no byte of memory moves
 const PLANT_IDLE = `(global $plant_s (mut i64) (i64.const 0))
 (func $plant_idle
-  (local $k i32) (local $s i64)
+  (local $k i32) (local $n i32) (local $s i64)
   (local.set $s (global.get $plant_s))
+  (local.set $n (i32.mul (i32.load (i32.const 0x4110018)) (i32.const 256)))  ;; 256 turns for each composite of the box
   (block $d
     (loop $l
-      (br_if $d (i32.ge_u (local.get $k) (i32.const 5000000)))
+      (br_if $d (i32.ge_u (local.get $k) (local.get $n)))
       (local.set $s
         (i64.add (i64.mul (local.get $s) (i64.const 6364136223846793005)) (i64.extend_i32_u (local.get $k))))
       (local.set $k (i32.add (local.get $k) (i32.const 1)))
@@ -242,7 +244,7 @@ const plants = [
     [[FL, within('f_tick1', sub('  (call $f_rest)\n', '  (call $f_rest)\n  (i32.store8 (i32.const 0x23AFFF8) (i32.const 1))\n'))]]],
   ['past_box', 'an entry past the box written',
     [[FL, within('f_tick1', sub('  (call $f_rest)\n', '  (call $f_rest)\n  (i64.store (i32.add (global.get $aM) (i32.const 163832)) (i64.const 1))\n'))]]],
-  ['idle_loop', 'an idle loop in every tick',
+  ['idle_loop', 'an idle loop of 256 turns a composite in every tick',
     [[FL, seq(before('f_tick1', PLANT_IDLE), within('f_tick1', sub('  (call $f_rest)\n', '  (call $f_rest)\n  (call $plant_idle)\n')))]], 'cost'],
 ];
 

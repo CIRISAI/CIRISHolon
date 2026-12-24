@@ -12,25 +12,25 @@ doubles, which hold an integer exactly under 2^53.
 | `flow5.mjs` | the reference: the stores, the passes of a tick, the pool, the settle, the ledgers, the digest, and a counter for every rule |
 | `flow_model.mjs` | the brief's calls (`f_begin` to `f_digest`) and refusals on the reference |
 | `reader_wasm.mjs`, `paths.mjs` | the phases module's own reader (`engine/kernel/kernel_s5p.wasm`) behind the model's interface |
-| `ref5f.mjs` | writes `engine/kernel/ref5f.json`: the digest at every record of every script the reference stands for, on the module's reader: 32 scripts, 314 records |
+| `ref5f.mjs` | writes `engine/kernel/ref5f.json`: the digest at every record of every script the reference stands for, on the module's reader: 35 scripts, 335 records |
 | `t_books5.mjs` | a script with the five ledgers summed after every tick |
 | `t_cover5.mjs` | which rules the scripts reach |
 | `t_scenes5.mjs`, `t_checks5.mjs` | the scenes with their rows, and with their tests |
 | `t_scripts.mjs`, `t_try5.mjs`, `t_refuse5.mjs`, `t_wamp.mjs` | a script's records; a script given as JSON; the refusals; a wave's swing period by period |
 
 The scripts, the refusals and the scenes' readings and tests are the build's own files, beside the kernel:
-`engine/kernel/scripts5f.mjs` (23 short scripts at 5 a side, nine scenes and the bench column), `refuse5f.mjs`
-(71 calls, 54 refused), `scenes5f.mjs` and `checks5f.mjs` (the brief's F4 to F11).
+`engine/kernel/scripts5f.mjs` (26 short scripts, nine scenes and the bench column), `refuse5f.mjs`
+(74 calls, 57 refused), `scenes5f.mjs` and `checks5f.mjs` (the brief's F4 to F11).
 
 Run from this folder, for example `node t_checks5.mjs wave9 freeze9` or `node t_books5.mjs rest5 boil5`. The
 reference reads the sheet through `../k5/phases_model.mjs`; `ref5f.mjs` and `t_scripts.mjs wasm` read it through
 the module. The two readers give the same digest at each of the 161 records of 15 scripts. The referee in Rust
 (`engine/crates/holon-kernel-ref/src/water5/flow.rs`), on 64-bit integers, gives `ref5f.json`'s digest at each of
-the 314 records.
+the 335 records.
 
 ## What the logs hold (`out/`)
 
-- `books.txt`: 21 of the 23 short scripts close all five ledgers (mass, energy, three momenta) to 0 after every
+- `books.txt`: 24 of the 26 short scripts close all five ledgers (mass, energy, three momenta) to 0 after every
   tick. `off5` and `clip5` drive a store past 2^53, 2^53.4 and 2^60.7, and open there: a double no longer holds
   the integer. The kernel and the referee hold 64-bit integers.
 - `cover.txt`: every rule is reached by a script; no counter reads 0.

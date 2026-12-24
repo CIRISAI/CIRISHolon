@@ -90,7 +90,7 @@ fn bin_name(b: usize) -> String {
 }
 
 /// One block of reads: the weights by bin, the predictors against T, and the gate's table; the bars when `bars`.
-fn report(name: &str, fit: &Fit, r: &Reads, held_kept: &[usize; 5], n_held: usize, bars: bool) {
+fn report(name: &str, c: usize, fit: &Fit, r: &Reads, held_kept: &[usize; 5], n_held: usize, bars: bool) {
     println!("== {name}");
     println!("bin\tH range (bits)\theld-out places\tscoring places\tweight on T");
     for b in 0..NBIN {
@@ -133,7 +133,7 @@ fn report(name: &str, fit: &Fit, r: &Reads, held_kept: &[usize; 5], n_held: usiz
     let s25 = r.kept[2] as f64 / r.n_places as f64;
     let tag = if bars { "KM" } else { "beside, no bar:" };
     println!(
-        "{tag} mix bar: table 5 alone {t:.4} bits; mix {:.4} bits; table less mix {:.4} +- {:.4}; ratio {:.2}; bar (ratio over 3): {}",
+        "{tag} mix bar: table {c} alone {t:.4} bits; mix {:.4} bits; table less mix {:.4} +- {:.4}; ratio {:.2}; bar (ratio over 3): {}",
         mix::mean(&r.mix),
         pm.mean,
         pm.se,
@@ -275,7 +275,7 @@ fn main() {
                 let held = mix::combine(&t5h, &aah, &hw);
                 let (fit, r) = mix::km(&held, &s0);
                 println!("regime: seed {SEED}, 1,500 steps, the table counted on the first {FIRST} bytes of TinyStories-valid read at 5 bytes of context, arm (a); weights and thresholds on the 400 held-out windows (51,200 places), read on ORIGIN-1's 400 scoring windows (51,200 places), one text");
-                report("table 5 with arm (a): the row's bars", &fit, &r, &held_kept(&held, &fit), held.places.len(), true);
+                report("table 5 with arm (a): the row's bars", 5, &fit, &r, &held_kept(&held, &fit), held.places.len(), true);
             }
             let (mut nb, sha_b) = load(Arm::Plain, &cx.arm_b);
             let abs = mix::arm_part(&mut nb, &sw);
@@ -288,7 +288,7 @@ fn main() {
                 let held = mix::combine(&t5h, &abh, &hw);
                 let score = mix::combine(&t5s, &abs, &sw);
                 let (fit, r) = mix::km(&held, &score);
-                report("table 5 with arm (b), no bar", &fit, &r, &held_kept(&held, &fit), held.places.len(), false);
+                report("table 5 with arm (b), no bar", 5, &fit, &r, &held_kept(&held, &fit), held.places.len(), false);
             }
             drop((abs, abh, t5s, t5h));
             let t3s = mix::table_part(&tab, 3, &sw);
@@ -299,7 +299,7 @@ fn main() {
                 let held = mix::combine(&t3h, &aah, &hw);
                 let score = mix::combine(&t3s, &aas, &sw);
                 let (fit, r) = mix::km(&held, &score);
-                report("table 3 with arm (a), no bar", &fit, &r, &held_kept(&held, &fit), held.places.len(), false);
+                report("table 3 with arm (a), no bar", 3, &fit, &r, &held_kept(&held, &fit), held.places.len(), false);
             }
             println!("# km read in {:.1} s", t0.elapsed().as_secs_f64());
             let _ = V;

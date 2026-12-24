@@ -1,0 +1,4 @@
+sconce  n 27 +1.4      t    1.4  p 1.906 atm  ice 0.00% {} steam 0.419%  T 299.94..738.67  one phase 12046/19683 three 0  left 1.00000000 out 0.00e+0  off 144 iso 72 bad 0 guards 48 neg 0  led 0,0,0,0,0  host/water 1.652
+sconce  n 27 +2        t    2.0  p 2.514 atm  ice 19.29% {"2":138} steam 11.707%  T 200.24..798.88  one phase 11261/19573 three 32  left 14.65363788 out 0.00e+0  off 84597 iso 81527 bad 1720 guards 16868 neg 8  led 0,0,0,0,0  host/water 5.430
+sconce  n 27 +3        t    3.0  p 3.984 atm  ice 0.03% {"2":38} steam 1.410%  T 203.87..796.47  one phase 9736/19635 three 4  left 0.99986017 out 0.00e+0  off 500804 iso 491492 bad 1872 guards 68334 neg 0  led 0,0,0,0,0  host/water 8.600
+sconce  n 27: 1263 ticks, host 14.2 s for 3.0 s of the water, worst span 8.600

@@ -1,0 +1,7 @@
+cost n=18 water  stages to 0 s; then 150 s: 0.160 of the water's time, worst window 0.210; 12451 ticks; ice 0.0% steam 0.00% T 299.7..300.0 left 1.000000; off 0 iso 0 bad 0 guards 0; ledgers 0,0,0,0,0
+cost n=18 freeze stages to 0 s; then 150 s: 0.272 of the water's time, worst window 0.402; 23552 ticks; ice 100.0% steam 0.00% T 213.6..222.4 left 1.000000; off 0 iso 0 bad 0 guards 0; ledgers 0,0,0,0,0
+cost n=18 boil   stages to 0 s; then 150 s: 0.231 of the water's time, worst window 0.296; 11508 ticks; ice 0.0% steam 0.47% T 391.7..600.4 left 1.000000; off 0 iso 0 bad 0 guards 0; ledgers 0,0,0,0,0
+cost n=18 triple stages to 12 s; then 150 s: 0.448 of the water's time, worst window 0.577; 23809 ticks; ice 11.2% steam 0.00% T 273.0..273.3 left 1.000000; off 0 iso 0 bad 0 guards 0; ledgers 0,0,0,0,0
+cost n=18 ice6   stages to 0 s; then 150 s: 0.275 of the water's time, worst window 0.366; 28507 ticks; ice 100.0% steam 0.00% T 305.0..305.0 left 1.000000; off 0 iso 0 bad 0 guards 0; ledgers 0,0,0,0,0
+cost n=18 ice7   stages to 24 s; then 150 s: 0.341 of the water's time, worst window 0.424; 40967 ticks; ice 100.0% steam 0.00% T 440.0..440.0 left 1.000000; off 0 iso 0 bad 0 guards 0; ledgers 0,0,0,0,0
+cost n=18 sc     stages to 13 s; then 150 s: 0.163 of the water's time, worst window 0.340; 8068 ticks; ice 0.0% steam 0.00% T 664.2..669.0 left 0.979915; off 0 iso 0 bad 0 guards 0; ledgers 0,0,0,0,0

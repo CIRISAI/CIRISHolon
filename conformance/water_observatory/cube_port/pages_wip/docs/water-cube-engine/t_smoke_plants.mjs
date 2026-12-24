@@ -1,5 +1,6 @@
 // The planted faults of the water cube page's check (docs/water-cube/smoke.mjs).
-//   node t_smoke_plants.mjs [a word of the plants' names, to run those alone]
+//   node t_smoke_plants.mjs [a word of the plants' names, to run those alone] [i/n: the plants whose place in the
+//                            list leaves i when divided by n, so that n runs side by side cover the list]
 // It copies the page, the sheet, the engine's sources and the logs of the molecules' runs into a fresh folder of the
 // system's temporary directory, runs the check there clean, then plants one fault at a time and reads that the check fails on the
 // line the fault belongs to. Exit code 1 when a fault passes the check or fails it on another line.
@@ -10,11 +11,12 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('../../../../../../', import.meta.url));
 const ENG = 'conformance/water_observatory/cube_port/pages_wip/docs/water-cube-engine';
-const FILES = ['docs/water-cube/index.html', 'docs/water-cube/cube-draw.js', 'docs/water-cube/cube-engine.js', 'docs/water-cube/cube-molecules.js', 'docs/water-cube/walk-engine.js',
+const FILES = ['docs/water-cube/index.html', 'docs/water-cube/cube-draw.js', 'docs/water-cube/cube-engine.js', 'docs/water-cube/cube-scenes.js', 'docs/water-cube/cube-molecules.js', 'docs/water-cube/walk-engine.js',
   'docs/water-cube/cube-zoom.js', 'docs/water-cube/kernel_s5t.wasm', 'engine/kernel/kernel_s5t.wasm',
+  'docs/water-cube/kernel_s5f.wasm', 'engine/kernel/kernel_s5f.wasm', 'engine/kernel/pins5f.json',
   'docs/water-cube/cube-atoms.js', 'docs/water-cube/water300.bin',
   'docs/water-cube/sheet5.bin', 'docs/water-cube/smoke.mjs', 'engine/kernel/sheet5.bin', `${ENG}/page/build_engine.mjs`, `${ENG}/page/walk_worker_tail.js`,
-  `${ENG}/flow3.mjs`, `${ENG}/cube_ctl.mjs`, `${ENG}/cube_fields.mjs`, `${ENG}/k5/phases_model.mjs`,
+  `${ENG}/cube_k.mjs`, `${ENG}/cube_fields.mjs`,
   `${ENG}/atoms/check_runs.mjs`, `${ENG}/atoms/runs.list`, `${ENG}/atoms/runs_long.list`,
   ...fs.readdirSync(path.join(ROOT, ENG, 'atoms/runs')).filter((f) => f.endsWith('.txt')).map((f) => `${ENG}/atoms/runs/${f}`)];
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cube-smoke-'));
@@ -32,14 +34,54 @@ const PLANTS = [
     () => edit('docs/water-cube/index.html', 'id="faces-rows"', 'id="faces-rows-gone"')],
   ['one byte of the page\'s sheet is changed', /sheet5\.bin is engine\/kernel\/sheet5\.bin/,
     () => { const p = path.join(tmp, 'docs/water-cube/sheet5.bin'), b = fs.readFileSync(p); b[b.length >> 1] ^= 1; fs.writeFileSync(p, b); }],
+  // ---- the kernel under the page (the page's brief, engine/kernel/briefs/PAGE.md, section 5) ----
+  ['one byte of the page\'s flow module is changed', /kernel_s5f\.wasm is engine\/kernel\/kernel_s5f\.wasm/,
+    () => { const p = path.join(tmp, 'docs/water-cube/kernel_s5f.wasm'), b = fs.readFileSync(p); b[b.length - 1] ^= 1; fs.writeFileSync(p, b); }],
+  ['the page names another digest for the flow module', /kernel_s5f\.wasm is engine\/kernel\/kernel_s5f\.wasm/,
+    () => edit('docs/water-cube/cube-engine.js', 'sha256: "22e7', 'sha256: "02e7')],
+  ['the engine calls a name the flow module does not have', /every call the engine makes of the kernel is one of that module's exports/,
+    () => { edit(`${ENG}/cube_k.mjs`, "this.call('f_pull', gz)", "this.call('f_pul', gz)"); rebuild(); }],
   ['the engine\'s source is changed and the page\'s engine is not rebuilt', /walk-engine\.js is what its sources build/,
-    () => edit(`${ENG}/cube_ctl.mjs`, 'const RHEAT = 2.0e10', 'const RHEAT = 2.5e10')],
-  // the old rule in the new engine: with no face held, every cell is still pulled to the set temperature
-  ['with no face held the engine cools every cell wherever it is (the old bath)', /no face held, set to 213 K/,
-    () => { edit(`${ENG}/cube_ctl.mjs`, "if (c.faces === 'bath') {", "if (c.faces === 'bath' || c.faces === 'none') {"); rebuild(); }],
+    () => edit(`${ENG}/cube_k.mjs`, 'export const PUSH_END = 1e-4;', 'export const PUSH_END = 2e-4;')],
+  ['the pool is laid 0.45 of the box deep', /a fresh pool at 9 cells a side is the state the kernel's referee pins/,
+    () => { edit(`${ENG}/cube_k.mjs`, 'reset(T = 300, fill = 0.5) {', 'reset(T = 300, fill = 0.45) {'); rebuild(); }],
+  ['the pool is settled for 299 steps', /a fresh pool at 9 cells a side is the state the kernel's referee pins/,
+    () => { edit(`${ENG}/cube_k.mjs`, "this.call('f_settle', 300, 1700.0);", "this.call('f_settle', 299, 1700.0);"); rebuild(); }],
+  ['the guards are not set', /the cold guard holds/,
+    () => { edit(`${ENG}/cube_k.mjs`, "    this.call('f_guard', GUARD_HOT, GUARD_COLD);\n", ''); rebuild(); }],
+  // the push along the floor is told once as minus zero: no force, and another state by the kernel's digest
+  ['the level push is told as minus zero', /a fresh pool at 9 cells a side is the state the kernel's referee pins/,
+    () => { edit(`${ENG}/cube_k.mjs`, "this.call('f_heat', this.heatRate); this.heatSent = this.heatRate;\n    this.pamb = ATM;", "this.call('f_heat', this.heatRate); this.heatSent = this.heatRate; this.call('f_push', 0, -0);\n    this.pamb = ATM;"); rebuild(); }],
+  ['heat\'s clock runs a quarter faster', /the referee's pin of freeze9/,
+    () => { edit(`${ENG}/cube_k.mjs`, 'export const RHEAT = 2.0e10;', 'export const RHEAT = 2.5e10;'); rebuild(); }],
+  ['a tick is told a step a ten-thousandth longer than the kernel\'s own', /the referee's pin of freeze9/,
+    () => { edit(`${ENG}/cube_k.mjs`, "this.call('f_ticks', 1); this.ticks++;", "this.call('f_tick', dt * 1.0001); this.ticks++;"); rebuild(); }],
   // the held top face is taken for the floor
-  ['the held top face acts at the floor', /the water at the top face is colder/,
-    () => { edit(`${ENG}/cube_ctl.mjs`, 'top: [0, 0, 0, 0, 0, 1]', 'top: [0, 0, 0, 0, 1, 0]'); rebuild(); }],
+  ['the held top face is told to the kernel as the floor', /the water at the top face is colder/,
+    () => { edit(`${ENG}/cube_k.mjs`, 'top: [0, 0, 0, 0, 0, 1]', 'top: [0, 0, 0, 0, 1, 0]'); rebuild(); }],
+  // the prototype's old rule: with no face chosen, the slider's temperature still reaches the water
+  ['with no face chosen the engine holds every face at the slider\'s temperature', /no face held, set to 213 K/,
+    () => { edit(`${ENG}/cube_k.mjs`, 'none: [0, 0, 0, 0, 0, 0] };', 'none: [1, 1, 1, 1, 1, 1] };'); rebuild(); }],
+  ['a cell\'s mass is read from its low word alone', /the kernel's five ledgers read/,
+    () => { edit(`${ENG}/cube_k.mjs`, 'M[c] = (m[q] + m[q + 1] * W32) * k;', 'M[c] = m[q] * k;'); rebuild(); }],
+  ['the engine adds to a cell\'s energy by writing the module\'s memory', /the engine changes the water by those calls alone/,
+    () => { edit(`${ENG}/cube_k.mjs`, "this.call('f_ticks', 1); this.ticks++;", "new BigInt64Array(X.memory.buffer, X.f_base() + A_FIRST + A_STEP, 1)[0] += 1n; this.call('f_ticks', 1); this.ticks++;"); rebuild(); }],
+  ['the air\'s pressure moves twice as fast', /the ice VII scene by its steps/,
+    () => { edit(`${ENG}/cube_k.mjs`, 'PRATE = 0.2,', 'PRATE = 0.4,'); rebuild(); }],
+  ['the air\'s pressure is set at once', /a walk through the scene buttons/,
+    () => { edit(`${ENG}/cube_k.mjs`, 'PRATE = 0.2,', 'PRATE = 1e9,'); rebuild(); }],
+  ['the triple point\'s scene has no step that makes ice', /the triple point's scene by its steps/,
+    () => edit('docs/water-cube/cube-scenes.js', '    { faces: "top", T: 213, until: "ice", say: "Step 2 of 3. The top face is held at 213 K (−60 °C) until some of the water is ice. The engine has no other way to start ice." },\n', '')],
+  ['a step that waits for ice is over at once', /the triple point's scene by its steps/,
+    () => edit('docs/water-cube/cube-scenes.js', 'if (step.until === "ice") return num.ice >= ICE_SHARE;', 'if (step.until === "ice") return true;')],
+  ['a step\'s end is read from numbers taken under other controls', /a step is not over by numbers taken under other controls/,
+    () => edit('docs/water-cube/cube-scenes.js', 'if (!step.until || !stepArrived(step, num)) return false;', 'if (!step.until) return false;')],
+  ['the engine does not stop when the kernel refuses an amount', /the stop: with the kernel's count/,
+    () => { edit(`${ENG}/page/walk_worker_tail.js`, 'if (cube.F.bad > 0 || cube.F.neg > 0) { failed = true;', 'if (cube.F.bad > 1e9 || cube.F.neg > 0) { failed = true;'); rebuild(); }],
+  ['a read that left the sheet stops the engine', /a read that left the sheet stops nothing/,
+    () => { edit(`${ENG}/page/walk_worker_tail.js`, 'if (cube.F.bad > 0 || cube.F.neg > 0) { failed = true;', 'if (cube.F.bad > 0 || cube.F.neg > 0 || cube.F.off > 0) { failed = true;'); rebuild(); }],
+  ['the boiling line is read in the melting line\'s mode, and the melting line in the boiling line\'s', /the lines the engine reports are the kernel's reader's/,
+    () => { edit(`${ENG}/cube_k.mjs`, 'if (X.p_lens(p, 0) >= 0) tb = X.p_out(0);', 'if (X.p_lens(p, 1) >= 0) tb = X.p_out(0);'); edit(`${ENG}/cube_k.mjs`, 'if (X.p_lens(p, 1) >= 0) { tm = X.p_out(0);', 'if (X.p_lens(p, 0) >= 0) { tm = X.p_out(0);'); rebuild(); }],
   // the drawer is given a clock again, as the patterns it once drew by itself had
   ['a clock is put back into the picture', /the picture has no clock and no pattern of its own/,
     () => edit('docs/water-cube/cube-draw.js', 'uniform vec3 uTiltEuler;', 'uniform vec3 uTiltEuler;\nuniform float uTime;')],
@@ -123,7 +165,7 @@ const PLANTS = [
     () => edit('docs/water-cube/cube-zoom.js', 'else { this.read(); for (const [j, code] of plan)', 'else { this.read(); this.a = this.a.map((v, x) => v + 3 ** (f - (x === 2 ? 2 : 1))); this.A = this.a.map((v) => BigInt(v)); for (const [j, code] of plan)')],
   ['water handed to the clock as ice where the water is hot', /started in the water of the still pool/,
     () => edit('docs/water-cube/cube-zoom.js', 'else u = energyOf(cells.T[c], x >= MUSH_HI ? 1 : 0, 0, cells.tMeltZ[k], law);', 'else u = energyOf(cells.T[c], x >= MUSH_HI ? 0 : 1, 0, cells.tMeltZ[k], law);')],
-  ['no cell of the view is marked dry', /at the surface of the still pool the clock's cells above the water are marked dry/,
+  ['no cell of the view is marked dry', /at the surface of the still pool the clock's cells that are not under the water are marked dry/,
     () => edit('docs/water-cube/cube-zoom.js', 'const d = waterAt(cells, cellOf(cells, at), at) ? 0 : 1;', 'const d = 0;')],
   // the engine no longer says where the ice lies inside a partly frozen cell
   ['the engine gives no side for the ice of a partly frozen cell', /the zoom's place for the ice is not the lower edge|the clock is told what the cube's cells hold/,
@@ -168,10 +210,14 @@ const PLANTS = [
   ['the page picks the molecules a dive ends in by a rule of its own', /the molecules a dive ends in/,
     () => edit('docs/water-cube/index.html', 'const kind = Z.molKind(zoom.part, m.ice[fc]),', 'const kind = gas ? zoom.part : m.ice[fc] >= 0.5 ? "ice" : "water",')],
 ];
-const only = process.argv[2];
+const only = process.argv[2], share = /^(\d+)\/(\d+)$/.exec(process.argv[3] || '');
+let at = -1;
 for (const [name, want, plant] of PLANTS) {
+  at++;
   if (only && !name.includes(only)) continue;
-  fresh(); plant(); const r = run();
+  if (share && at % Number(share[2]) !== Number(share[1])) continue;
+  try { fresh(); plant(); } catch (e) { line(false, `${name}: the fault was not planted (${e.message})`); continue; }
+  const r = run();
   const hit = r.fails.some((l) => want.test(l));
   line(r.code === 1 && hit, `${name}: the check fails on its line (${r.fails.length} line(s) failed` + (r.fails.length ? `: ${r.fails.map((l) => l.slice(6, 66)).join(' | ')}` : '') + ')');
 }

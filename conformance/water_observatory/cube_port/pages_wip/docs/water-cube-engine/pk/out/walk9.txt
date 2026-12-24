@@ -1,0 +1,29 @@
+water            t    30  p     1.000 atm  ice   0.0% {} steam 0.00%  T 300.0..300.1  one 324/405 three 0  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.01
+water            t    60  p     1.000 atm  ice   0.0% {} steam 0.00%  T 298.7..300.0  one 331/420 three 0  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.01
+water            t    90  p     1.000 atm  ice   0.0% {} steam 0.00%  T 300.0..300.0  one 324/405 three 0  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.01
+freeze           t   120  p     1.000 atm  ice  38.4% {"2":243} steam 0.00%  T 217.1..295.9  one 243/405 three 0  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.02
+freeze           t   150  p     1.000 atm  ice  60.9% {"2":347} steam 0.00%  T 215.3..280.5  one 256/428 three 0  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.02
+freeze           t   180  p     1.000 atm  ice  81.7% {"2":405} steam 0.00%  T 217.7..272.5  one 243/405 three 0  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.02
+boil             t   210  p     1.000 atm  ice  36.7% {"2":183} steam 0.00%  T 272.1..531.3  one 245/426 three 0  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.02
+boil             t   240  p     1.000 atm  ice   9.4% {"2":126} steam 0.00%  T 273.0..565.2  one 324/450 three 0  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.02
+boil             t   270  p     1.000 atm  ice   0.0% {} steam 0.00%  T 324.7..584.7  one 402/496 three 0  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.01
+triple stage 1   t   349  p     1.000 atm  ice   0.0% {} steam 0.00%  T 300.0..304.9  one 324/405 three 0  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.01
+triple stage 2   t   360  p     1.000 atm  ice  15.8% {"2":162} steam 0.00%  T 221.6..301.8  one 243/405 three 0  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.02
+triple           t   390  p  0.006000 atm  ice  11.6% {"0":34,"2":189} steam 0.00%  T 272.8..280.2  one 264/484 three 75  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.01
+triple           t   420  p  0.006000 atm  ice  10.4% {"0":50,"2":159} steam 0.00%  T 272.8..274.4  one 246/485 three 85  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.01
+triple           t   450  p  0.006000 atm  ice   9.8% {"0":53,"2":176} steam 0.00%  T 272.7..273.3  one 229/485 three 82  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.01
+ice6             t   480  p      6013 atm  ice   0.0% {} steam 0.00%  T 306.9..318.2  one 255/349 three 0  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.01
+ice6             t   510  p  1.200e+4 atm  ice  44.0% {"4":289} steam 0.00%  T 305.4..315.3  one 71/324 three 0  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.02
+ice6             t   540  p  1.200e+4 atm  ice  85.0% {"4":324} steam 0.00%  T 305.1..313.5  one 146/324 three 0  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.02
+ice7 stage 1     t   544  p  5.000e+4 atm  ice 100.0% {"0":1,"5":510} steam 0.00%  T 302.5..380.1  one 176/511 three 0  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.04
+ice7             t   574  p  5.000e+4 atm  ice 100.0% {"0":1,"5":254} steam 0.00%  T 439.9..440.1  one 166/255 three 0  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.04
+ice7             t   604  p  5.000e+4 atm  ice 100.0% {"5":250} steam 0.00%  T 437.9..440.1  one 163/250 three 0  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.03
+ice7             t   634  p  5.000e+4 atm  ice 100.0% {"5":248} steam 0.00%  T 439.9..440.1  one 163/248 three 0  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.03
+sc stage 1       t   646  p     260.0 atm  ice   8.6% {"2":274} steam 0.00%  T 266.9..298.8  one 177/573 three 0  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.03
+sc               t   676  p     260.0 atm  ice   0.0% {} steam 0.00%  T 476.3..662.5  one 502/698 three 0  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.01
+sc               t   706  p     260.0 atm  ice   0.0% {} steam 0.71%  T 625.6..663.1  one 650/729 three 0  left 1.000000  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.01
+sc               t   736  p     260.0 atm  ice   0.0% {} steam 0.00%  T 660.6..670.4  one 729/729 three 0  left 0.999999  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.01
+water            t   766  p     1.000 atm  ice   0.0% {} steam 0.00%  T 300.3..359.4  one 278/717 three 0  left 0.999999  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.02
+water            t   796  p     1.000 atm  ice   0.0% {} steam 0.00%  T 300.1..306.1  one 324/405 three 0  left 0.999999  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.02
+water            t   826  p     1.000 atm  ice   0.0% {} steam 0.00%  T 300.0..301.3  one 324/405 three 0  left 0.999999  +off 0 +iso 0 +bad 0 +guards 0 neg 0  led 0,0,0,0,0  h/w 0.02
+walk n 9: 51650 ticks to 826 s; off 0, iso 0, bad 0, guards 0, negative masses seen 0, out 6.45e-7, ledgers 0,0,0,0,0

@@ -1,0 +1,10 @@
+ok    the page starts on the kernel's module at 15 cells a side, and its panel says: "15³ cells of 105 × 105 × 140 m, moved by the kernel's flow module. The kernel keeps five running sums: the mass, the energy and the push along each of…"
+ok    the Triple point button: the page reached step 3 of 3 by itself, 6.1 s after the click ("Step 3 of 3. Every face is held at 273.16 K (0.01 °C) and th…")
+ok    25 s later the panel reads: ice 13% · steam 0.00% of the mass · the ice 917 kg/m³ · 0.0060 atm
+ok    a hand on the gravity slider leaves the scene lit (1 button), and a hand on the temperature slider ends it (0 buttons)
+ok    the Ice VII button, from the water the triple point left: step 1 of 2, then step 2 of 2 after 34.9 s
+ok    20 s later: the badge reads "ICE VII, SOLID", the panel "ice 100% · steam 0.00% of the mass · the ice 1,596 kg/m³", and "No cell has left the table of water"
+ok    at 27 cells a side the Supercritical button, pressed while the pool was freezing, starts from a fresh pool: "At 27 cells a side each scene starts from a fresh pool. Step 1 of 2. The ai…", and the panel reads "ice 0.0% · steam 0.00% of the mass" (300.0 K (27 °C) on average · 300 K to 30)
+ok    it reached step 2 of 2 after 10.7 s; 15 s later the engine has not stopped, and the panel says "No cell has left the table of water" (Running at 0.9× real time · 20 pictures a second · the engine runs in a worker · heat runs)
+ok    the page raised no error
+the page in a browser: all lines hold

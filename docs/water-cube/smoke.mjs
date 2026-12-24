@@ -3,13 +3,20 @@
 // It stops with exit code 1 when a line fails.
 //   1. The page's files are here, and every element its script asks for by id is in the page.
 //   2. sheet5.bin is engine/kernel/sheet5.bin, byte for byte.
-//   3. walk-engine.js is what its sources build today
-//      (conformance/water_observatory/cube_port/pages_wip/docs/water-cube-engine/page/build_engine.mjs).
-//   4. The engine, run here through the messages the page sends it, at 9 cells a side:
+//   3. The kernel under the page (the page's brief, engine/kernel/briefs/PAGE.md; its tests K1 to K3):
+//      a. kernel_s5f.wasm is engine/kernel/kernel_s5f.wasm, byte for byte, with the size and digest cube-engine.js
+//         names, and every call the engine makes of it is one of its exports (K1);
+//      b. walk-engine.js is what its sources build today, and those are the cube on the kernel, the picture's fields
+//         and the loop (conformance/water_observatory/cube_port/pages_wip/docs/water-cube-engine/page/build_engine.mjs;
+//         K2);
+//      c. a fresh pool at 9 and at 15 cells a side is the state the kernel's referee pins, by the kernel's own
+//         digest (engine/kernel/pins5f.json; K3).
+//   4. The engine, run here through the messages the page sends it, at 9 cells a side (K6):
 //      a. set to 213 K with no face held, it freezes nothing in 40 s of the cube: the cold has no way in;
 //      b. set to 213 K with the top face held, ice forms, heat leaves through the top face and through no other,
 //         and the water at the top face is colder than the water at the floor;
-//      c. in both runs the books close, all the water is kept and no cell leaves the sheet.
+//      c. in both runs the kernel's five ledgers read 0, all the water is kept and no read leaves the sheet;
+//      d. with the top face at 205 K, under the cold guard's 208 K, the guard acts and no cell is colder than it holds.
 //   5. The picture has no clock and no pattern of its own: cube-draw.js holds no time, no wave and no chance, and the
 //      page hands its drawer none.
 //   6. The engine names the cells the page's zoom goes into: with no ice it names none for ice; with the top face held
@@ -60,7 +67,20 @@
 //         pressure), takes it, and at every level down to the finest its ledger reads 0 and its tick is the row's;
 //      m. started in the steam of 6 the clock goes down to the level the steam's box of molecules sets and no finer;
 //         started in the air of 6 its cell at the place is marked dry at every level.
-// 4a is the plant of 4b: an engine that cooled every cell wherever it is would freeze in 4a too.
+//   9. The kernel under the page, run through the page's messages (K4, K5, K7 to K10):
+//      a. the top face at 213 K, then the floor at 640 K: the kernel's digest at each of seven times is the
+//         referee's pin of its script freeze9; the floor at 640 K: boil9's at each of three (K4);
+//      b. over a run that moves every control, the calls the engine makes of the module that change the water, made
+//         again on a fresh module, give the same digest: the engine changes the water by those calls alone (K5);
+//      c. each scene of cube-scenes.js that has steps, from a fresh pool, by the page's own rule for a step's end:
+//         the triple point keeps its ice with ice, water and steam in one cell; ice VI and ice VII fill the pool;
+//         the hot, pressed water is one fluid (K7);
+//      d. a walk through all the scene buttons, each scene from the water the one before left: nothing is refused,
+//         no mass reads under 0, no read leaves the sheet and the ledgers read 0 (K8);
+//      e. the stop: when the kernel counts an amount it refused, the engine says so and the cube's time stands
+//         until a fresh pool; a read that left the sheet stops nothing and is shown (K9);
+//      f. the boiling and the melting temperature the engine reports are the kernel's reader's, to the bit (K10).
+// 4a is the plant of 4b: an engine that held a face the page did not ask for would freeze in 4a too.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 const HERE = new URL('./', import.meta.url), ROOT = new URL('../../', import.meta.url);
@@ -69,58 +89,93 @@ const line = (ok, text) => { console.log(`${ok ? 'ok  ' : 'FAIL'}  ${text}`); if
 const read = (f) => fs.readFileSync(new URL(f, HERE));
 
 // 1
-const files = ['index.html', 'cube-draw.js', 'cube-engine.js', 'cube-molecules.js', 'cube-atoms.js', 'water300.bin', 'cube-zoom.js', 'walk-engine.js', 'sheet5.bin', 'kernel_s5t.wasm'];
+const files = ['index.html', 'cube-draw.js', 'cube-engine.js', 'cube-scenes.js', 'cube-molecules.js', 'cube-atoms.js', 'water300.bin', 'cube-zoom.js', 'walk-engine.js', 'sheet5.bin', 'kernel_s5t.wasm', 'kernel_s5f.wasm'];
 const missing = files.filter((f) => !fs.existsSync(new URL(f, HERE)));
 line(missing.length === 0, `the page's files are here` + (missing.length ? ` (missing: ${missing.join(', ')})` : ` (${files.join(', ')})`));
 if (missing.length) process.exit(1);
 const page = read('index.html').toString('utf8');
 const asked = [...new Set([...page.matchAll(/\$\("([^"]+)"\)/g)].map((m) => m[1]))];
-const optional = new Set(['walk-engine-src', 'walk-sheet-b64', 'atoms-src', 'liquid-b64', 'clock-wasm-b64']);   // only in the one-file preview
+const optional = new Set(['walk-engine-src', 'walk-sheet-b64', 'flow-wasm-b64', 'atoms-src', 'liquid-b64', 'clock-wasm-b64']);   // only in the one-file preview
 const absent = asked.filter((id) => !optional.has(id) && !page.includes(`id="${id}"`));
 line(absent.length === 0, `every element the page's script asks for is in the page (${asked.length} ids)` + (absent.length ? `; not found: ${absent.join(', ')}` : ''));
-for (const f of ['./cube-draw.js', './cube-engine.js', './cube-molecules.js', './cube-zoom.js']) line(page.includes(`from "${f}"`), `the page imports ${f}`);
+for (const f of ['./cube-draw.js', './cube-engine.js', './cube-scenes.js', './cube-molecules.js', './cube-zoom.js']) line(page.includes(`from "${f}"`), `the page imports ${f}`);
 
 // 2
 const sheet = read('sheet5.bin'), kernelSheet = new URL('engine/kernel/sheet5.bin', ROOT);
 const sha = crypto.createHash('sha256').update(sheet).digest('hex');
 line(fs.existsSync(kernelSheet) && Buffer.compare(sheet, fs.readFileSync(kernelSheet)) === 0, `sheet5.bin is engine/kernel/sheet5.bin (${sheet.length} bytes, sha256 ${sha})`);
 
-// 3
+// 3: the kernel under the page
 const engineText = read('walk-engine.js').toString('utf8');
-const { build } = await import(new URL('conformance/water_observatory/cube_port/pages_wip/docs/water-cube-engine/page/build_engine.mjs', ROOT));
-line(build() === engineText, `walk-engine.js is what its sources build (${engineText.length} characters)`);
+const CE = await import(new URL('cube-engine.js', HERE)), SC = await import(new URL('cube-scenes.js', HERE));
+const kernelBytes = read(CE.KERNEL.file), kernelRepo = new URL('engine/kernel/' + CE.KERNEL.file, ROOT), kernelSha = crypto.createHash('sha256').update(kernelBytes).digest('hex');
+const ab = (b) => b.buffer.slice(b.byteOffset, b.byteOffset + b.length);
+{
+  // K1
+  line(fs.existsSync(kernelRepo) && Buffer.compare(kernelBytes, fs.readFileSync(kernelRepo)) === 0 && kernelBytes.length === CE.KERNEL.size && kernelSha === CE.KERNEL.sha256,
+    `${CE.KERNEL.file} is engine/kernel/${CE.KERNEL.file} (${kernelBytes.length} bytes, sha256 ${kernelSha}), and cube-engine.js names that size and digest`);
+  const has = new Set(WebAssembly.Module.exports(new WebAssembly.Module(kernelBytes)).map((x) => x.name));
+  const made = [...new Set([...engineText.matchAll(/\bX\.([a-z]+_?[a-z0-9_]*)\b/g)].map((m) => m[1]).concat([...engineText.matchAll(/this\.call\('([a-z0-9_]+)'/g)].map((m) => m[1])))];
+  const lacking = made.filter((nm) => !has.has(nm));
+  line(made.length >= 20 && lacking.length === 0, `every call the engine makes of the kernel is one of that module's exports (${made.length} names of its ${has.size})` + (lacking.length ? `; not in the module: ${lacking.join(', ')}` : ''));
+  // K2
+  const B5 = await import(new URL('conformance/water_observatory/cube_port/pages_wip/docs/water-cube-engine/page/build_engine.mjs', ROOT));
+  const want = ['cube_k.mjs', 'cube_fields.mjs', 'page/walk_worker_tail.js'];
+  line(B5.build() === engineText && JSON.stringify(B5.SOURCES) === JSON.stringify(want), `walk-engine.js is what its sources build (${engineText.length} characters), and they are ${B5.SOURCES.join(', ')}`);
+}
+const pins = JSON.parse(fs.readFileSync(new URL('engine/kernel/pins5f.json', ROOT), 'utf8'));
+const pinOf = (name) => Object.fromEntries(pins.scripts.find((x) => x.name === name).records.map((r) => [r[0], r[1].slice(2)]));
+// a module of the kernel with the sheet booted, as the engine starts one: for the check's own readings
+const freshKernel = () => { const X = new WebAssembly.Instance(new WebAssembly.Module(kernelBytes), {}).exports; new Uint8Array(X.memory.buffer).set(sheet, X.p_base()); X.p_boot(sheet.length); return X; };
 
 // 4
 (0, eval)(engineText);
-function engine(n) {
-  const scope = {}, e = { s: null, err: null, frames: 0 };
-  const post = (m) => { if (m.t === 'frame') { e.s = m.s; e.frames++; scope.onmessage({ data: { t: 'buf', a: m.a, b: m.b } }); } else if (m.t === 'error') e.err = m.msg; else if (m.t === 'cells') e.cells = m.c; };
+const nap = (ms = 4) => new Promise((r) => setTimeout(r, ms));
+// wrap, where given, stands between the engine and the module it instantiates: it is handed the module's exports and
+// gives back what the engine is to call. The engine's text is the page's own either way.
+function engine(n, wrap) {
+  // fs: the numbers of the last picture of the pool in hand (what the page reads). s: the numbers the lines read.
+  const scope = {}, e = { s: null, fs: null, err: null, frames: 0, ready: false, states: new Map(), ids: 0, pools: 1 };
+  const post = (m) => { if (m.t === 'frame') { if (m.s.pools === e.pools) { e.fs = m.s; e.frames++; } scope.onmessage({ data: { t: 'buf', a: m.a, b: m.b } }); } else if (m.t === 'error') e.err = m.msg; else if (m.t === 'cells') e.cells = m.c; else if (m.t === 'ready') e.ready = true; else if (m.t === 'state') e.states.set(m.id, m); };
   globalThis.walkEngine(post, scope);
   e.send = (m) => scope.onmessage({ data: m });
   e.cellsNow = () => { e.cells = null; e.send({ t: 'cells', id: 1 }); return e.cells; };   // the page's zoom asks for the cells as they stand
-  // The engine runs on its own and shows a frame now and then, so a frame is older than the cells. Its ticks are its
-  // own: their sizes come from the cube's state, not from the clock on the wall, and it runs until it has paid the
-  // seconds it was asked. runTo asks in one message for exactly what is left to t, so the run ends at the engine's
-  // first tick at or past t on any machine, however fast, and the check reads the same cells at every run. It waits
-  // for the frame that shows that tick, and ends with the engine paused and the frame that follows the pause: the
-  // parts of that frame and cellsNow() are of one instant.
+  // the kernel's digest of the water as it stands, with the cube's time, its counts and its numbers
+  e.state = async () => { const id = ++e.ids, w0 = Date.now(); e.send({ t: 'state', id }); while (!e.states.has(id) && !e.err && Date.now() - w0 < 60000) await nap(1); const st = e.states.get(id); e.states.delete(id); return st || { digest: 'none', time: NaN, ticks: 0, counts: {}, ledgers: [], s: null }; };
+  // The engine's ticks are its own: their sizes come from the cube's state, not from the clock on the wall, and it
+  // runs until the cube's time is at the goal its asks have set, then stands. runTo asks in one message for exactly
+  // what is left to t, so the run ends at the engine's first tick at or past t on any machine, however fast, and the
+  // check reads the same cells at every run. It ends with the numbers of a picture taken at that tick (what the page
+  // reads): the parts of that picture and cellsNow() are of one instant. With quick it does not wait for a picture
+  // and takes the same numbers from the engine's answer to `state`.
   e.asked = 0;
-  e.runTo = async (t) => { e.send({ t: 'pause', on: false }); e.send({ t: 'add', dt: t - e.asked }); e.asked = t; const w0 = Date.now();
-    while (!e.err && (!e.s || e.s.time < t)) { if (Date.now() - w0 > 300000) { e.err = `the engine did not reach ${t} s of the cube`; break; } await new Promise((r) => setTimeout(r, 4)); }
-    e.send({ t: 'pause', on: true }); const f0 = e.frames; while (!e.err && e.frames === f0) await new Promise((r) => setTimeout(r, 4)); };
-  e.send({ t: 'init', n, T: 300, sheet: sheet.buffer.slice(sheet.byteOffset, sheet.byteOffset + sheet.length) });
+  e.runTo = async (t, quick) => { e.send({ t: 'pause', on: false }); e.send({ t: 'add', dt: t - e.asked }); e.asked = t; const w0 = Date.now(), late = () => { if (Date.now() - w0 > 300000) e.err = `the engine did not reach ${t} s of the cube`; };
+    if (quick) { for (;;) { const st = await e.state(); if (st.s) e.s = st.s; if (e.err || st.time >= t) break; late(); await nap(1); } return; }
+    while (!e.err && (!e.fs || e.fs.time < t)) { late(); await nap(); }
+    if (e.fs) e.s = e.fs; };
+  // a fresh pool, as the page's Start again asks for one: numbers of the pool before are not read again
+  e.fresh = () => { if (!e.ready) return; e.pools++; e.send({ t: 'reset', T: 300 }); e.asked = 0; e.err = null; e.fs = null; e.s = null; };
+  const real = WebAssembly.instantiate;
+  if (wrap) WebAssembly.instantiate = (bytes, imports) => real.call(WebAssembly, bytes, imports).then((made) => ({ module: made.module, instance: { exports: wrap(made.instance.exports) } }));
+  try { e.send({ t: 'init', n, T: 300, sheet: ab(sheet), kernel: ab(kernelBytes) }); } finally { WebAssembly.instantiate = real; }
   return e;
 }
-const books = (s) => Math.abs(s.gap) / (s.most || 1);
-const closed = (e, name) => line(!e.err && books(e.s) < 1e-9 && s_ok(e.s), `${name}: the books close (the energy is off by ${books(e.s).toExponential(1)} of what is held), ${(100 * e.s.left).toFixed(2)}% of the water is kept, ${e.s.off} cells are off the sheet` + (e.err ? `; the engine stopped: ${e.err}` : ''));
-const s_ok = (s) => s.off === 0 && Math.abs(s.left - 1) < 1e-6;
+const LEVEL = { pressAtm: 1, gravG: 1, tiltXDeg: 0, tiltYDeg: 0 };
+const zeros = (s) => !!s && Array.isArray(s.ledgers) && s.ledgers.length === 5 && s.ledgers.every((x) => x === 0);
+const clean = (s) => !!s && s.off === 0 && s.bad === 0 && s.neg === 0;
+const s_ok = (s) => clean(s) && Math.abs(s.left - 1) < 1e-6;
+const closed = (e, name) => { const s = e.s || {}; line(!e.err && zeros(e.s) && s_ok(e.s), `${name}: the kernel's five ledgers read ${s.ledgers ? s.ledgers.join(', ') : 'nothing'}, ${(100 * s.left).toFixed(2)}% of the water is kept, ${s.off} reads left the sheet and ${s.bad} amounts were refused` + (e.err ? `; the engine stopped: ${String(e.err).split('\n')[0]}` : '')); };
 const F32 = 2 ** -23;   // one unit in the last place of a 32-bit float: the engine's cells are kept in those, its parts in 64 bits
 
-const A = engine(9); A.send({ t: 'set', tempK: 213, pressAtm: 1, gravG: 1, tiltXDeg: 0, tiltYDeg: 0, faces: 'none' }); await A.runTo(40);
+// K3
+for (const [n, script] of [[9, 'rest9'], [15, 'wave15']]) { const e = engine(n), st = await e.state(), pin = pinOf(script).settle;
+  line(!e.err && st.digest === pin && st.time === 0, `a fresh pool at ${n} cells a side is the state the kernel's referee pins: the kernel's digest is ${st.digest} (${script} after its settle: ${pin})` + (e.err ? `; the engine stopped: ${e.err}` : '')); }
+
+const A = engine(9); A.send({ t: 'set', ...LEVEL, tempK: 213, faces: 'none' }); await A.runTo(40);
 line(!A.err && A.s.ice === 0 && A.s.faces.every((f) => f.kind === 0 && f.heat === 0), `no face held, set to 213 K, 40 s: no ice (${(100 * A.s.ice).toFixed(2)}%), no heat through any face, the water at ${A.s.tMean.toFixed(2)} K`);
 closed(A, 'no face held');
 
-const B = engine(9); B.send({ t: 'set', tempK: 213, pressAtm: 1, gravG: 1, tiltXDeg: 0, tiltYDeg: 0, faces: 'top' }); await B.runTo(40);
+const B = engine(9); B.send({ t: 'set', ...LEVEL, tempK: 213, faces: 'top' }); await B.runTo(40);
 const f = B.s ? B.s.faces : [];
 line(!B.err && B.s.ice > 0.2, `the top face held at 213 K, 40 s: ${(100 * B.s.ice).toFixed(1)}% of the water is ice`);
 line(f[5].kind === 1 && f[5].T === 213 && f[5].heat < -1e17, `the heat left through the top face (${f[5].heat.toExponential(3)} J into the water)`);
@@ -143,6 +198,12 @@ line(!!pb && !!pb.ice && !!pb.water && pb.ice.kind === 2 && inGrid(pb.ice) && pb
   `the top face held: the engine names a cell of ordinary ice` + (pb && pb.ice && pb.water ? ` (${pb.ice.T.toFixed(1)} K, below freezing at ${B.s.tMelt.toFixed(2)} K; ${pb.ice.rho.toFixed(1)} kg/m3, lighter than the water's ${pb.water.rho.toFixed(1)})` : ''));
 
 // 6, the heavy ice, the air and the steam
+// the guards the engine sets (780 K and 208 K, the ones the flow's scenes ran under). The page's slider stops at 210 K;
+// the engine takes a face down to 205 K, under the cold guard, and there the guard has to act.
+{ const e = engine(9); e.send({ t: 'set', ...LEVEL, tempK: 200, faces: 'top' }); await e.runTo(180); const s = e.s || {};
+  line(!e.err && s.tSet === 205 && s.guards > 0 && s.guardHeat > 0 && s.tMin > 206.5 && s.tMin < 208.5 && s.ice > 0.999 && zeros(e.s) && clean(e.s),
+    `the cold guard holds: with the top face at ${s.tSet} K, the lowest the engine takes, 180 s: the coldest cell reads ${s.tMin && s.tMin.toFixed(2)} K, nearer the guard's 208 K than the face's 205 K; the guard acted ${(s.guards || 0).toLocaleString('en-US')} times and its heat, ${(s.guardHeat || 0).toExponential(3)} J, is counted apart from the faces; the ledgers read 0`); }
+
 const C6 = engine(9); C6.send({ t: 'set', tempK: 305, pressAtm: 12000, gravG: 1, tiltXDeg: 0, tiltYDeg: 0, faces: 'all' }); await C6.runTo(40);
 const pc = C6.s ? C6.s.parts : {};
 line(!C6.err && !!pc.ice && !!pc.water && pc.ice.kind === 4 && inGrid(pc.ice) && pc.ice.rho > pc.water.rho && pc.ice.T < pc.water.T,
@@ -158,6 +219,91 @@ const pSteam = D.s ? D.s.parts.steam : null, cellsSteam = D.cellsNow();
     `the floor held at 640 K, 60 s: the engine names a cell of air over the water` + (pAir ? ` (a cell with no water in it; the water under it is at ${pAir.T.toFixed(1)} K, and ${(100 * pAir.xw).toFixed(0)} of every 100 molecules of that air are water vapour)` : ''));
   line(!D.err && !!pSteam && pSteam.kind === 0 && inGrid(pSteam) && pSteam.rho > 0 && pSteam.share > 0.5 && cellsSteam.FV[at(cellsSteam, pSteam)] > 0.5 && Math.abs(cellsSteam.RV[at(cellsSteam, pSteam)] / pSteam.rho - 1) < F32,
     `at 80 s it names a cell of steam` + (pSteam ? ` (${pSteam.T.toFixed(1)} K, ${(pSteam.p / 101325).toFixed(2)} atm, ${pSteam.rho.toFixed(3)} kg/m3, ${(100 * pSteam.share).toFixed(0)}% of the cell's room)` : ''));
+}
+
+// 9: the kernel under the page, through the page's messages
+{
+  const cellsOf = (e) => { const c = e.cellsNow(); let water = 0, one = 0, three = 0; const kinds = {};
+    for (let q = 0; q < c.ST.length; q++) { if (c.ST[q] === 0) continue; water++; if (c.FV[q] > 0.999999 || c.D[q] > 0.999999) one++;
+      if (c.XI[q] > 1e-9) { kinds[c.ICE[q]] = (kinds[c.ICE[q]] || 0) + 1; if (c.XV[q] > 1e-12 && 1 - c.XI[q] - c.XV[q] > 1e-9) three++; } }
+    return { water, one, three, kinds }; };
+  // a scene by its own steps, as the page plays it: a step's controls are set, and where the step has an end, the
+  // page's own rule (stepDone) is asked with the cube's numbers under those controls, then after each second of the
+  // cube, until it says the step is over
+  const play = async (e, name) => { const steps = SC.SCENES[name].steps, ends = [];
+    for (const st of steps) { e.send({ t: 'set', tempK: st.T, faces: st.faces, ...(st.p !== undefined ? { pressAtm: st.p } : {}) });
+      if (!st.until) break;
+      let num = (await e.state()).s, k = 0; while (!e.err && !SC.stepDone(st, num) && k < 600) { await e.runTo(e.asked + 1, true); num = e.s; k++; }
+      ends.push({ until: st.until, t: e.asked, ice: num ? num.ice : 0, met: SC.stepDone(st, num) }); }
+    return ends; };
+  const stopText = (e) => e.err ? `; the engine stopped: ${String(e.err).split('\n')[0]}` : '';
+
+  // K4
+  { const e = engine(9), pin = pinOf('freeze9'), got = []; e.send({ t: 'set', ...LEVEL, tempK: 213, faces: 'top' });
+    for (const t of [30, 60, 90, 120]) { await e.runTo(t); got.push([t, (await e.state()).digest]); }
+    e.send({ t: 'set', ...LEVEL, tempK: 640, faces: 'floor' });
+    for (const t of [150, 180, 210]) { await e.runTo(t); got.push([t, (await e.state()).digest]); }
+    const off = got.filter(([t, d]) => d !== pin['until ' + t]);
+    line(!e.err && got.length === 7 && off.length === 0 && zeros(e.s) && clean(e.s) && e.frames >= 7, `the top face at 213 K, then from 120 s the floor at 640 K: the kernel's digest at 30, 60, 90, 120, 150, 180 and 210 s is the referee's pin of freeze9 at each (the last is ${got.length ? got[got.length - 1][1] : 'none'}; ${e.frames} pictures went out on the way)` + (off.length ? `; not at ${off.map(([t, d]) => `${t} s (${d}, pin ${pin['until ' + t]})`).join(', ')}` : '') + stopText(e)); }
+  { const e = engine(9), pin = pinOf('boil9'), got = []; e.send({ t: 'set', ...LEVEL, tempK: 640, faces: 'floor' });
+    for (const t of [90, 120, 150]) { await e.runTo(t); got.push([t, (await e.state()).digest]); }
+    const off = got.filter(([t, d]) => d !== pin['until ' + t]);
+    line(!e.err && got.length === 3 && off.length === 0 && zeros(e.s) && clean(e.s), `the floor at 640 K: the kernel's digest at 90, 120 and 150 s is the referee's pin of boil9 at each (the last is ${got.length ? got[got.length - 1][1] : 'none'})` + (off.length ? `; not at ${off.map(([t, d]) => `${t} s (${d}, pin ${pin['until ' + t]})`).join(', ')}` : '') + stopText(e)); }
+
+  // K5: every call that changes the water, written down as the engine makes it
+  { const CHANGE = ['f_begin', 'f_guard', 'f_lid', 'f_heat', 'f_face', 'f_push', 'f_pull', 'f_medium', 'f_pool', 'f_settle', 'f_tick', 'f_ticks'], log = [];
+    const e = engine(9, (X) => { const o = { ...X }; for (const nm of CHANGE) o[nm] = (...a) => { log.push([nm, a]); return X[nm](...a); }; return o; });
+    const moves = [{ ...LEVEL, tempK: 280, faces: 'all', pressAtm: 0.3 }, { tiltXDeg: 12, tiltYDeg: -7 }, { gravG: 1.6 }, { faces: 'top', tempK: 230 }, { faces: 'floor', tempK: 500, pressAtm: 40 }, { faces: 'wall', tempK: 320, tiltXDeg: 0, tiltYDeg: 0 }, { faces: 'none', gravG: 1 }];
+    let t = 0; for (const mv of moves) { e.send({ t: 'set', ...mv }); if (mv.gravG === 1.6) e.send({ t: 'shove', ax: 2.4, ay: 1.5, az: 0.6 }); t += 3; await e.runTo(t); }
+    e.fresh(); e.send({ t: 'set', ...LEVEL, tempK: 250, faces: 'all' }); e.send({ t: 'shove', ax: -1.2, ay: 0.9, az: 0 }); await e.runTo(4);
+    const st = await e.state(), X = freshKernel(); for (const [nm, a] of log) X[nm](...a);
+    const again = BigInt.asUintN(64, X.f_digest()).toString(16).padStart(16, '0'), names = new Set(log.map((c) => c[0]));
+    const moved = ['f_begin', 'f_guard', 'f_pool', 'f_settle', 'f_heat', 'f_face', 'f_medium', 'f_pull', 'f_push', 'f_ticks'].filter((nm) => !names.has(nm));
+    line(!e.err && st.digest === again && moved.length === 0 && log.filter((c) => c[0] === 'f_begin').length === 2, `over a run that moves the pressure, the tilt, the gravity, the faces and the cube, with a fresh pool on the way, the engine made ${log.length.toLocaleString('en-US')} calls that change the water; the same calls on a fresh module give the same digest (${st.digest}, and ${again}): the engine changes the water by those calls alone` + (moved.length ? `; never called: ${moved.join(', ')}` : '') + stopText(e)); }
+
+  // K7: the scenes that have steps, each from a fresh pool at 9 cells a side
+  { const e = engine(9), ends = await play(e, 'triple'), iceStep = ends.find((x) => x.until === 'ice'); await e.runTo(e.asked + 60); const c = cellsOf(e);
+    line(!e.err && !!iceStep && ends.every((x) => x.met) && iceStep.ice >= SC.ICE_SHARE && e.s.ice > 0.5 * iceStep.ice && c.three >= 1 && e.s.p === 0.006 * SC.ATM && zeros(e.s) && clean(e.s),
+      `the triple point's scene by its steps: the top face made ${iceStep ? (100 * iceStep.ice).toFixed(1) : 'no'}% of the water ice by ${iceStep ? iceStep.t : 0} s (the step waits for ${100 * SC.ICE_SHARE}%); 60 s after every face went to 273.16 K under 0.006 atm, ${(100 * e.s.ice).toFixed(1)}% is ice (over half of what was made), and ice, water and steam are together in ${c.three} cells, at ${e.s.tMin.toFixed(2)} K to ${e.s.tMax.toFixed(2)} K` + stopText(e)); }
+  { const e = engine(9); await play(e, 'ice6'); await e.runTo(200); const c = cellsOf(e), k = Object.keys(c.kinds);
+    line(!e.err && e.s.ice > 0.999 && k.length === 1 && k[0] === '4' && zeros(e.s) && clean(e.s), `the ice VI scene, 200 s: ${(100 * e.s.ice).toFixed(2)}% of the water is ice, and every cell's ice is ice VI (${c.kinds[4] || 0} cells)` + stopText(e)); }
+  { const e = engine(9), ends = await play(e, 'ice7'), t0 = e.asked; await e.runTo(t0 + 40); const c = cellsOf(e), k = Object.keys(c.kinds);
+    line(!e.err && ends.length === 1 && ends[0].met && t0 === 24 && e.s.ice > 0.999 && k.length === 1 && k[0] === '5' && Math.abs(e.s.tMin - 440) < 0.1 && Math.abs(e.s.tMax - 440) < 0.1 && zeros(e.s) && clean(e.s) && e.s.guards === 0,
+      `the ice VII scene by its steps: the air stands at 50,000 atm at ${t0} s (it moves a fifth of a power of ten a second); 40 s after the faces went to 440 K, ${(100 * e.s.ice).toFixed(2)}% of the water is ice VII at ${e.s.tMin.toFixed(2)} K to ${e.s.tMax.toFixed(2)} K, and the guards never acted` + stopText(e)); }
+  { const e = engine(9), ends = await play(e, 'sc'), t0 = e.asked; await e.runTo(t0 + 150); const c = cellsOf(e);
+    line(!e.err && ends.length === 1 && ends[0].met && c.one === c.water && c.water > 0 && e.s.supercrit === true && zeros(e.s) && clean(e.s) && e.s.guards === 0,
+      `the hot, pressed scene by its steps: pressed to 260 atm by ${t0} s, then heated; 150 s after, every one of the ${c.water} cells that hold water holds one phase (${c.one} do), at ${e.s.tMin.toFixed(1)} K to ${e.s.tMax.toFixed(1)} K: one fluid, and the guards never acted` + stopText(e)); }
+
+  // the page's rule reads a step's end only from numbers taken with the step's controls in place: a picture that was
+  // on its way when a scene's button was pressed carries the controls before
+  { const e = engine(9), rest = (await e.state()).s, press = SC.SCENES.ice7.steps[0], cool = SC.SCENES.triple.steps[0];
+    line(!!rest && rest.p === rest.pSet && SC.stepDone(cool, rest) === true && SC.stepArrived(press, rest) === false && SC.stepDone(press, rest) === false,
+      `a step is not over by numbers taken under other controls: a fresh pool's numbers, under 1 atm with the air at rest, end the triple point's first step (to 300 K under 1 atm) and do not end ice VII's first (to 50,000 atm)`); }
+
+  // K8: the walk, as the page starts (one small push) and as its buttons go
+  { const e = engine(9), order = ['water', 'freeze', 'boil', 'triple', 'ice6', 'ice7', 'sc', 'water'], dirty = []; let unmet = 0;
+    e.send({ t: 'shove', ax: 8 * 0.3, ay: 5 * 0.3, az: 0 });
+    for (const name of order) { const ends = await play(e, name); unmet += ends.filter((x) => !x.met).length; await e.runTo(e.asked + 90); if (e.err || !zeros(e.s) || !clean(e.s)) dirty.push(name); }
+    const st = await e.state();
+    line(!e.err && dirty.length === 0 && unmet === 0, `a walk through the scene buttons (${order.join(', ')}; 90 s each after its steps, each from the water the one before left): ${st.ticks.toLocaleString('en-US')} ticks to ${e.asked} s of the cube; at every scene's end no amount was refused, no mass read under 0, no read had left the sheet and the five ledgers read 0` + (dirty.length ? `; not after ${dirty.join(', ')} (off ${e.s.off}, refused ${e.s.bad}, under 0 ${e.s.neg}, ledgers ${e.s.ledgers})` : '') + stopText(e)); }
+
+  // K9: the stop. The module's count of refused amounts is made to read 1 from its 50th tick until the next fresh
+  // pool; and, on another engine, its count of reads off the sheet is made to read 3.
+  { let ticks = 0, armed = true;
+    const e = engine(9, (X) => ({ ...X, f_ticks: (k) => { ticks += k; return X.f_ticks(k); }, f_begin: (...a) => { if (ticks >= 50) armed = false; return X.f_begin(...a); }, f_count: (i) => (i === 4 && armed && ticks >= 50 ? 1n : X.f_count(i)) }));
+    await e.state(); e.send({ t: 'pause', on: false }); e.send({ t: 'add', dt: 30 }); const w0 = Date.now(); while (!e.err && Date.now() - w0 < 20000) await nap();
+    const said = e.err, at = await e.state(); e.send({ t: 'add', dt: 5 }); await nap(300); const later = await e.state();
+    e.fresh(); await e.runTo(2); const after = await e.state();
+    line(!!said && /refused 1 amounts/.test(said) && at.time > 0 && at.time < 30 && later.time === at.time && later.ticks === at.ticks && !e.err && after.time >= 2 && after.counts.bad === 0,
+      `the stop: with the kernel's count of refused amounts reading 1 from its 50th tick, the engine says so (${said ? '"' + String(said).slice(0, 60) + '…"' : 'it said nothing'}), the cube's time stands at ${at.time.toFixed(2)} s however much more is asked (${later.time.toFixed(2)} s after 5 s more were asked), and a fresh pool runs again (to ${after.time.toFixed(2)} s)`); }
+  { const e = engine(9, (X) => ({ ...X, f_count: (i) => (i === 1 ? 3n : X.f_count(i)) })); await e.runTo(3);
+    line(!e.err && e.s.off === 3 && e.s.time >= 3 && e.s.failed === false, `a read that left the sheet stops nothing: with the kernel's count of them reading 3 the engine ran to ${e.s.time.toFixed(2)} s, and its numbers show ${e.s.off}` + stopText(e)); }
+
+  // K10: the lines the page shows are the kernel's reader's
+  { const X = freshKernel(), lens = (p, mode) => (X.p_lens(p, mode) >= 0 ? X.p_out(0) : NaN), same = (a, b) => a === b || (a !== a && b !== b);
+    const p1 = A.s.p, p6 = C6.s.p, rows = [[A.s.tBoil, lens(p1, 0)], [A.s.tMelt, lens(p1, 1)], [C6.s.tBoil, lens(p6, 0)], [C6.s.tMelt, lens(p6, 1)]];
+    line(p1 === SC.ATM && p6 === 12000 * SC.ATM && rows.every(([a, b]) => same(a, b)) && rows[0][0] > 373 && rows[0][0] < 373.3 && rows[1][0] > 273.1 && rows[1][0] < 273.2 && rows[3][0] > 300,
+      `the lines the engine reports are the kernel's reader's, to the bit: under 1 atm water boils at ${A.s.tBoil} K and ice melts at ${A.s.tMelt} K; under 12,000 atm no steam stands beside the water (${C6.s.tBoil}) and ice VI melts at ${C6.s.tMelt} K`); }
 }
 
 // 7
@@ -358,10 +504,14 @@ const liquidBytes = read('water300.bin');
       else {
         const i = 4, j = 4; let k = n - 1; while (k >= 0 && ca.ST[(k * n + j) * n + i] === 0) k--;
         const c = (k * n + j) * n + i, top = (k + Z.denseTop(ca, c)) / n, m = new Z.Mesh(Xs).begin(ca, Z.addressOf([(i + 0.5) / n, (j + 0.5) / n, top]), A.s.faces, ca.tMeltZ[k], false);
-        const q = 3 ** (27 - m.f - Z.P), b = Z.blockIndex(m.kernelA, m.f + Z.P); let wrong = 0;
-        for (let jz = 0; jz < N; jz++) { const above = (b[2] + (jz + 0.5) / N) / q > top; for (let jy = 0; jy < N; jy++) for (let jx = 0; jx < N; jx++) if ((m.dry[(jz * N + jy) * N + jx] === 1) !== above) wrong++; }
+        // The page holds a place for water when it lies under the surface (waterAt). The kernel's still pool stands
+        // at exactly half of its surface cell, and a half is the middle of a cell at every level of thirds, so one
+        // layer of the view has its middle on the surface itself: not under it, so dry. The reading here is the
+        // same rule: a cell is dry when its middle is not under the surface.
+        const q = 3 ** (27 - m.f - Z.P), b = Z.blockIndex(m.kernelA, m.f + Z.P); let wrong = 0, onIt = 0;
+        for (let jz = 0; jz < N; jz++) { const mid = (b[2] + (jz + 0.5) / N) / q, notUnder = mid >= top; if (mid === top) onIt += N * N; for (let jy = 0; jy < N; jy++) for (let jx = 0; jx < N; jx++) if ((m.dry[(jz * N + jy) * N + jx] === 1) !== notUnder) wrong++; }
         line(k >= 0 && ca.LAY[c] === 1 && m.dryCells > 0 && m.dryCells < N ** 3 && wrong === 0,
-          `at the surface of the still pool the clock's cells above the water are marked dry and drawn as nothing: ${m.dryCells.toLocaleString('en-US')} of the view's ${(N ** 3).toLocaleString('en-US')} cells, each of them above the surface and none below (${wrong} are marked wrongly)`);
+          `at the surface of the still pool the clock's cells that are not under the water are marked dry and drawn as nothing: ${m.dryCells.toLocaleString('en-US')} of the view's ${(N ** 3).toLocaleString('en-US')} cells, each of them at or above the surface (${onIt.toLocaleString('en-US')} have their middle on it) and none below (${wrong} are marked wrongly)`);
       }
     }
     // 7e: the molecules' gate

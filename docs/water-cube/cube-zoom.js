@@ -11,15 +11,19 @@
 //                     energy stays exact. One tick of a level is 9 times shorter than one of the level above, and the
 //                     page runs the same number of ticks a second at every level, so the water's time slows 9 times
 //                     for each level down.
-//   lam 23 to the end the molecules (cube-molecules.js), started from the clock's finest cell at the focus.
+//   lam 23 to the end the molecules (cube-molecules.js), started from the clock's finest cell at the focus. A gas's
+//                     box of molecules is wider than that cell, so for steam and air the clock stops at a coarser
+//                     level and the molecules come sooner (molGate).
 // The clock is started from the cube's engine (Mesh.begin): each of its 27 x 27 x 27 cells of the whole cube takes the
 // ice and the temperature of the cube's cell its middle lies in (energyOf), and each held face its temperature; the
 // kernel hands that down three levels; then each of the view's own 27 x 27 x 27 cells takes the cube's cell its middle
 // lies in. From there down every value is the kernel's, but for one rule of this page's: after a hand-down, a partly
 // frozen cell that holds the ice's edge has its 27 new cells' energies dealt again into three slabs, ice first from
 // its icy side, with the group's sum unchanged to the kernel's last unit (Mesh.sharpen). The clock knows heat and
-// ordinary ice and nothing else: no flow, no steam, no air, no pressure, no other ice. So the page goes past lam 3
-// only where the focus is in liquid water or ordinary ice (cube-molecules.js's molVerdict decides), and a place that
+// one ice and nothing else: no flow, no steam, no air, no pressure. Which ice, and how it holds and passes heat, is the
+// row the clock is given (c_law): its declared row WATER where the ice at the focus's pressure is ordinary ice, and
+// for a heavier ice the row the cube's engine reads from the sheet of water's phases at that pressure (lawFor). The
+// page goes past lam 3 only where cube-molecules.js's molVerdict lets molecules be shown at the focus. A place that
 // holds steam or no water is given to the clock as water or ice at that place's temperature. Where the view holds a
 // place with no water, it is marked dry and drawn as nothing (Mesh.markDry).
 //
@@ -44,19 +48,26 @@ export const CALLS = ['c_law', 'c_begin', 'c_face', 'c_paint', 'c_place', 'c_tic
 const TWO40 = 1099511627776;                     // the kernel's unit of energy is 2^-40 kJ/mol
 
 export const edge = (f) => 3 ** (f - 1) * STACK_M;                         // a cell of level f across, in metres
-export const tickSeconds = (f) => FO * edge(f) * edge(f) / (WATER[0] * 1e-8);   // one tick of level f, in seconds of the water
+// one tick of level f, in seconds of the water: the kernel's tick is counted in the faster of the row's two heat spreads (CLOCK.md B2, B4)
+export const tickSeconds = (f, law = WATER) => FO * edge(f) * edge(f) / (Math.max(law[0], law[1]) * 1e-8);
 // The cube's engine runs heat HEAT_RATE times faster than real time. With 27 cells across the cube that is this many
 // of the clock's ticks a second, and the page keeps that number at every level.
-export const TICKS_A_SECOND = HEAT_RATE / tickSeconds(F_TOP);
-export const secondsASecond = (f) => TICKS_A_SECOND * tickSeconds(f);      // = HEAT_RATE * 9^(f - 24)
+export const ticksASecond = (law = WATER) => HEAT_RATE / tickSeconds(F_TOP, law);
+export const TICKS_A_SECOND = ticksASecond();
+export const secondsASecond = (f, law = WATER) => ticksASecond(law) * tickSeconds(f, law);      // = HEAT_RATE * 9^(f - 24)
 export const leavesAt = (f) => N ** 3 + 26 * (27 - f - P);                 // cells the clock keeps (CLOCK.md B8)
-export const fineLevel = (lam) => Math.max(F_MIN, Math.min(F_TOP, F_TOP - Math.floor(lam)));
+export const fineLevel = (lam, fMin = F_MIN) => Math.max(fMin, Math.min(F_TOP, F_TOP - Math.floor(lam)));
 // the last of lam: the window is the molecules' box, boxA angstroms wide (the clock's finest view is 27 stacks wide)
 const STACK_A = STACK_M * 1e10;
 export const lamEnd = (boxA) => K_MOL + Math.log(27 * STACK_A / boxA) / Math.log(3);
 export const LAM_MAX = lamEnd(25);               // where the window is the molecules' box; a box of 512 molecules is 24.6 to 25.2 angstroms
 export const LAM_OVER = 0.6;                     // past the box the picture goes on a little, into the molecules
 export const LAM_TOP = LAM_MAX + LAM_OVER;       // the slider's end
+// The molecules' gate for a box boxA angstroms wide: the last whole lam at which the window is still 3 boxes wide or
+// more (23 for a box of ice or liquid; less for a gas, whose box is wider). The clock's finest level on that dive is
+// fMinFor: at the gate the window is 9 of its cells across.
+export const molGate = (boxA) => Math.max(K_MESH + 2, Math.min(K_MOL, Math.floor(25 - Math.log(boxA / STACK_A) / Math.log(3) + 1e-9)));
+export const fMinFor = (kGate) => F_TOP + 1 - kGate;
 
 // ---- addresses ----
 // An address is a stack and a layer of the cube: [X, Y, Z], X and Y under 3^26, Z under 3^25. A composite of level L
@@ -70,17 +81,18 @@ export const addressOf = (p) => [whole(p[0] * NX, NX), whole(p[1] * NX, NX), who
 
 // ---- the window ----
 // The box the picture shows at lam, given inside the composite of level 27 - k around the address, in that
-// composite's widths (off: its low corner, size: its three sides). k is floor(lam), and 23 past the clock's finest
-// view. At lam = k the window is that composite. At k + 1 it is the composite's child around the address. Past 23 it
-// goes on to the molecules' box (boxA angstroms a side, around the middle of the clock's finest cell at the address),
-// which it reaches at lamEnd(boxA). Past that it shrinks on around the box's middle. The window's width falls by 3
-// for each 1 of lam.
-export function windowAt(a, lam, boxA = 25) {
+// composite's widths (off: its low corner, size: its three sides). k is floor(lam), and kGate (the molecules' gate:
+// 23, or molGate of a gas's box) past the clock's finest view. At lam = k the window is that composite. At k + 1 it is
+// the composite's child around the address. Past the gate it goes on to the molecules' box (boxA angstroms a side,
+// around the middle of the clock's finest cell at the address), which it reaches at lamEnd(boxA). Past that it
+// shrinks on around the box's middle. The window's width falls by 3 for each 1 of lam.
+export function windowAt(a, lam, boxA = 25, kGate = K_MOL) {
   let k = Math.floor(lam), t = lam - k, inOff, inSize, r, over = 0;
-  if (k < K_MOL) { const d = digits(a, 26 - k); inOff = [d[0] / 3, d[1] / 3, d[2] / 3]; inSize = [1 / 3, 1 / 3, 1 / 3]; r = 1 / 3; }
+  if (k < kGate) { const d = digits(a, 26 - k); inOff = [d[0] / 3, d[1] / 3, d[2] / 3]; inSize = [1 / 3, 1 / 3, 1 / 3]; r = 1 / 3; }
   else {
-    k = K_MOL; const end = lamEnd(boxA); t = Math.max(0, Math.min(end, lam) - K_MOL); over = Math.max(0, lam - end);
-    const c = molMiddle(a), b = boxA / (27 * STACK_A), bz = boxA / (9 * 4 * STACK_A);   // the composite of level 4: 27 stacks, 9 layers
+    k = kGate; const end = lamEnd(boxA); t = Math.max(0, Math.min(end, lam) - kGate); over = Math.max(0, lam - end);
+    // the composite of level 27 - kGate: 3^(26 - kGate) stacks across and 3^(25 - kGate) layers, of 4 stacks each, up
+    const c = molMiddle(a, kGate), b = boxA / (3 ** (26 - kGate) * STACK_A), bz = boxA / (3 ** (25 - kGate) * 4 * STACK_A);
     inSize = [b, b, bz]; inOff = c.map((x, i) => x - inSize[i] / 2); r = b;
   }
   if (t === 0) return { k, off: [0, 0, 0], size: [1, 1, 1] };
@@ -88,9 +100,9 @@ export function windowAt(a, lam, boxA = 25) {
   const size = inSize.map((z) => 1 - (1 - z) * s), off = inOff.map((o) => o * s);
   return { k, off: off.map((o, i) => o + size[i] * (1 - g) / 2), size: size.map((z) => z * g) };
 }
-// the middle of the molecules' box, in the widths of the composite of level 4 around the address: the middle of the
-// clock's finest cell (level 2) there
-export const molMiddle = (a) => { const d3 = digits(a, 3), d2 = digits(a, 2); return [0, 1, 2].map((i) => (d3[i] * 3 + d2[i] + 0.5) / 9); };
+// the middle of the molecules' box, in the widths of the composite of level 27 - kGate around the address (level 4
+// for ice and liquid): the middle of the clock's finest cell there (level 2 for ice and liquid)
+export const molMiddle = (a, kGate = K_MOL) => { const f = fMinFor(kGate), d3 = digits(a, f + 1), d2 = digits(a, f); return [0, 1, 2].map((i) => (d3[i] * 3 + d2[i] + 0.5) / 9); };
 // which of the window's six sides are the cube's own sides (x-, x+, y-, y+, floor, top): a plate or the floor's tiles
 // are drawn only there
 export function windowSides(a, w) {
@@ -137,6 +149,15 @@ export function energyOf(T, xi, xv, tMelt, law = WATER) {
   if (xi > 1e-6) return cs * Math.min(0, T - tm);
   if (xl > 1e-6) return ell + cl * Math.max(0, T - tm);
   return faceEnergy(T, tm, law);
+}
+// The clock's row for a dive whose focus lies in layer k of the cube's cells: the declared row WATER where the ice
+// that melts at that layer's pressure is ordinary ice (or the isobar holds no ice beside the liquid), else the row the
+// cube's engine reads from the sheet there (cells.lawZ: cube_ctl.mjs, row), with the heat of melting brought to the
+// nearest 1024th of a kJ/mol, so that it is a whole number of the kernel's units and the page's sums of it are exact.
+export function lawFor(cells, k) {
+  const ice = cells.iceZ ? cells.iceZ[k] : 2; if (!(ice > 2)) return WATER;
+  const r = Array.from(cells.lawZ.subarray(6 * k, 6 * k + 6)); if (!r.every((x) => x > 0 && x < 1e6)) return WATER;
+  r[2] = Math.round(r[2] * 1024) / 1024; return r;
 }
 // a held face: ice-cold or warm, by its kelvins from the melting point
 export function faceEnergy(T, tMelt, law = WATER) { return T <= tMelt ? law[3] * (T - tMelt) : law[2] + law[4] * (T - tMelt); }
@@ -199,35 +220,62 @@ export function iceAt(cells, c, p, half = [0, 0, 0]) {
 }
 
 // ---- where the zoom goes ----
-// The focus for a part of the cube ("ice" or "water"), from the engine's cells and the cells it names (parts).
+// The focus for a part of the cube ("ice", "water", "steam" or "air"), from the engine's cells and the cells it names
+// (parts).
 //   water   the middle of the cell that holds the most liquid.
 //   ice     the edge of the ice under the named cell, where the engine holds one in that column: going down from the
 //           named cell through solid ice, the first cell that is not solid. If that cell is partly frozen with its ice
 //           at the top, the edge is inside it, as far down as its share of ice reaches. If it holds no ice, the edge is
 //           the face between the two cells. The address is one layer of the kernel's cube above the edge, in the ice.
-//           With no edge found, the named cell's middle.
-// Gives the address, the cube's cell it lies in, and whether it is at an edge.
+//           Ice that is solid down to the floor (a heavy ice sinks) is looked at the same way going up, for its upper
+//           edge, and the address is one layer under that edge. With no edge found, the named cell's middle.
+//   steam   the named cell's middle; where that cell is layered (its water below, its steam above), the middle of
+//           its steam.
+//   air     the named cell's middle; where that cell holds water (the last cell under the lid, not full), the middle
+//           of the part above its water.
+// Gives the address, the cube's cell it lies in, whether it is at an edge, and whether that edge is the ice's upper one.
 export function pickFocus(cells, part, parts) {
   const p = parts && parts[part]; if (!p) return null;
   const n = cells.n, SZ = n * n, [i, j, k0] = p.cell, col = j * n + i;
-  const mid = { part, cell: [i, j, k0], edge: false, address: addressOf([(i + 0.5) / n, (j + 0.5) / n, (k0 + 0.5) / n]) };
+  const mid = { part, cell: [i, j, k0], edge: false, up: false, address: addressOf([(i + 0.5) / n, (j + 0.5) / n, (k0 + 0.5) / n]) };
+  if (part === 'steam' || part === 'air') {
+    const c = k0 * SZ + col, wet = cells.ST[c] !== 0;
+    if (wet && (part === 'air' || cells.LAY[c])) { const top = part === 'air' ? Math.min(1, cells.D[c]) : denseTop(cells, c); if (top < 1) mid.address = addressOf([(i + 0.5) / n, (j + 0.5) / n, (k0 + 0.5 * (1 + top)) / n]); }
+    return mid;
+  }
   if (part !== 'ice') return mid;
   const share = (k) => iceShare(cells, k * SZ + col);
   let k = k0; while (k >= 0 && cells.ST[k * SZ + col] !== 0 && share(k) >= MUSH_HI) k--;
-  if (k < 0 || cells.ST[k * SZ + col] === 0) return mid;                    // solid ice down to the floor, or no water under it
+  if (k >= 0 && cells.ST[k * SZ + col] !== 0) {                             // an edge under the ice
+    const x = share(k), fr = frontOf(cells, k * SZ + col);
+    let z = -1;                                                            // the edge's height, in parts of the cube
+    if (x > MUSH_LO && fr && fr.axis === 2 && fr.up) z = (k + denseTop(cells, k * SZ + col) * (1 - x)) / n;   // inside the partly frozen cell
+    else if (k < k0 && x <= MUSH_LO) z = (k + 1) / n;                      // the face between solid ice and water
+    if (z < 0) return mid;
+    const Z = Math.min(NZ - 1, Math.floor(z * NZ) + 1), kz = Math.min(n - 1, Math.floor(Z / NZ * n));
+    return { part, cell: [i, j, kz], edge: true, up: false, address: [whole((i + 0.5) / n * NX, NX), whole((j + 0.5) / n * NX, NX), Z] };
+  }
+  if (k >= 0) return mid;                                                  // no water under the ice
+  k = k0; while (k < n && cells.ST[k * SZ + col] !== 0 && share(k) >= MUSH_HI) k++;
+  if (k >= n || cells.ST[k * SZ + col] === 0) return mid;                   // solid ice from the floor to the top of the water
   const x = share(k), fr = frontOf(cells, k * SZ + col);
-  let z;                                                                   // the edge's height, in parts of the cube
-  if (x > MUSH_LO && fr && fr.axis === 2 && fr.up) z = (k + denseTop(cells, k * SZ + col) * (1 - x)) / n;   // inside the partly frozen cell
-  else if (k < k0 && x <= MUSH_LO) z = (k + 1) / n;                        // the face between solid ice and water
-  else return mid;
-  const Z = Math.min(NZ - 1, Math.floor(z * NZ) + 1), kz = Math.min(n - 1, Math.floor(Z / NZ * n));
-  return { part, cell: [i, j, kz], edge: true, address: [whole((i + 0.5) / n * NX, NX), whole((j + 0.5) / n * NX, NX), Z] };
+  let z = -1;
+  if (x > MUSH_LO && fr && fr.axis === 2 && !fr.up) z = (k + denseTop(cells, k * SZ + col) * x) / n;          // inside the partly frozen cell, its ice at the bottom
+  else if (k > k0 && x <= MUSH_LO) z = k / n;                              // the face between solid ice and the water over it
+  if (z < 0) return mid;
+  const Z = Math.max(0, Math.ceil(z * NZ - 1e-9) - 2), kz = Math.max(0, Math.floor(Z / NZ * n));
+  return { part, cell: [i, j, kz], edge: true, up: true, address: [whole((i + 0.5) / n * NX, NX), whole((j + 0.5) / n * NX, NX), Z] };
 }
 // what the zoom's later engines are started from at the focus: the cube's cell there, as cube-molecules.js's
-// molVerdict reads a part (T, rho, kind), with its pressure and the melting point at its depth
+// molVerdict reads a part (T, rho, kind), with its pressure and the melting point at its depth. Steam: the vapour's own
+// density there. Air: the air's pressure and the temperature the cell stands for (cellTemp: the nearest water's in
+// its column); the page adds the vapour's share from the engine's own part.
 export function focusSource(cells, focus) {
-  const n = cells.n, [i, j, k] = focus.cell, c = (k * n + j) * n + i, ice = focus.part === 'ice';
-  return { T: cells.T[c], p: cells.PT[c], rho: ice ? cells.RI[c] : cells.RL[c], kind: ice ? cells.ICE[c] : 1, cell: [i, j, k], n, tMelt: cells.tMeltZ[k], share: iceShare(cells, c) };
+  const n = cells.n, [i, j, k] = focus.cell, c = (k * n + j) * n + i, part = focus.part, base = { cell: [i, j, k], n, tMelt: cells.tMeltZ[k], share: iceShare(cells, c) };
+  if (part === 'air') return { ...base, T: cellTemp(cells, c), p: cells.pamb, rho: 0, kind: -1 };
+  if (part === 'steam') return { ...base, T: cells.T[c], p: cells.PT[c], rho: cells.RV[c], kind: 0, vapour: cells.FV[c] };
+  const ice = part === 'ice';
+  return { ...base, T: cells.T[c], p: cells.PT[c], rho: ice ? cells.RI[c] : cells.RL[c], kind: ice ? cells.ICE[c] : 1 };
 }
 
 // ---- the clock ----
@@ -239,23 +287,24 @@ export async function loadClock(bytes) {
 }
 // One mesh on one instance of the kernel's module.
 export class Mesh {
-  constructor(X) { this.X = X; this.f = 0; this.a = null; this.A = null; this.shift = 0; this.ice = new Float64Array(N ** 3); this.temp = new Float32Array(N ** 3); this.dry = new Uint8Array(N ** 3);
+  constructor(X) { this.X = X; this.f = 0; this.a = null; this.A = null; this.shift = 0; this.law = WATER; this.fMin = F_MIN; this.ice = new Float64Array(N ** 3); this.temp = new Float32Array(N ** 3); this.dry = new Uint8Array(N ** 3);
     this.side = new Int8Array(N ** 3);                  // where the ice lies inside a partly frozen cell of the view: 0 not known, else as DIR
     this.cells = null; this.places = 0; this.sharpened = 0; this.follow = false; }
   // The clock, started from the engine's cells at an address: start, then descend.
   // tMeltFocus: the melting point at the focus's depth, for the faces and for the temperatures shown. follow: whether
-  // the focus follows the ice's edge from level to level (track).
-  begin(cells, address, faces, tMeltFocus, follow = false) { return this.start(cells, address, faces, tMeltFocus, follow).descend(); }
+  // the focus follows the ice's edge from level to level (track). law: the clock's row for this dive (lawFor).
+  // fMin: the finest level this dive goes to (2, or coarser for a gas: fMinFor).
+  begin(cells, address, faces, tMeltFocus, follow = false, law = WATER, fMin = F_MIN) { return this.start(cells, address, faces, tMeltFocus, follow, law, fMin).descend(); }
   // The whole cube from the engine's cells, 27 cells a side, and its held faces (the engine's: kind 1 is held).
-  start(cells, address, faces, tMeltFocus, follow = false) {
-    this.follow = !!follow; this.cells = cells;
-    const X = this.X, tm = tMeltFocus === tMeltFocus ? tMeltFocus : WATER[5];
-    if (X.c_law(...WATER) !== 1) throw new Error('the clock refused its row');
+  start(cells, address, faces, tMeltFocus, follow = false, law = WATER, fMin = F_MIN) {
+    this.follow = !!follow; this.cells = cells; this.law = law; this.fMin = fMin;
+    const X = this.X, tm = tMeltFocus === tMeltFocus ? tMeltFocus : law[5];
+    if (X.c_law(...law) !== 1) throw new Error('the clock refused its row');
     this.a = address.slice(); this.A = address.map((v) => BigInt(v)); this.kernelA = this.a.slice();
     if (X.c_begin(this.A[0], this.A[1], this.A[2], F_TOP, P, FO, KZ, 0.0) !== N ** 3) throw new Error('the clock refused the scene (code ' + X.c_why() + ')');
-    this.f = F_TOP; this.shift = tm - WATER[5]; this.places = 0; this.sharpened = 0;
+    this.f = F_TOP; this.shift = tm - law[5]; this.places = 0; this.sharpened = 0;
     this.paint(cells);                                   // the whole cube, 27 cells a side
-    if (faces) for (let s = 0; s < 6; s++) if (faces[s] && faces[s].kind === 1 && X.c_face(s, 1, faceEnergy(faces[s].T, tm)) !== 0) throw new Error('the clock refused a face');
+    if (faces) for (let s = 0; s < 6; s++) if (faces[s] && faces[s].kind === 1 && X.c_face(s, 1, faceEnergy(faces[s].T, tm, law)) !== 0) throw new Error('the clock refused a face');
     return this.read();
   }
   // Three hand-downs, to the level the page first shows. The kernel keeps the cube away from the address in coarser
@@ -274,18 +323,18 @@ export class Mesh {
   }
   // every cell of the view takes the cube's cell its middle lies in (the kernel books each change of energy)
   paint(cells) {
-    const X = this.X, f = this.f, n = cells.n, q = 3 ** (27 - f - P), b = blockIndex(this.a, f + P), half = [0.5 / N / q, 0.5 / N / q, 0.5 / N / q];
+    const X = this.X, f = this.f, n = cells.n, q = 3 ** (27 - f - P), b = blockIndex(this.a, f + P), half = [0.5 / N / q, 0.5 / N / q, 0.5 / N / q], law = this.law;
     this.side.fill(0);
     for (let jz = 0; jz < N; jz++) for (let jy = 0; jy < N; jy++) for (let jx = 0; jx < N; jx++) {
       const at = [(b[0] + (jx + 0.5) / N) / q, (b[1] + (jy + 0.5) / N) / q, (b[2] + (jz + 0.5) / N) / q], c = cellOf(cells, at), k = Math.floor(c / (n * n));
       const x = iceShare(cells, c), j = (jz * N + jy) * N + jx; let u;
-      if (cells.ST[c] === 0) u = energyOf(cellTemp(cells, c), 0, 1, cells.tMeltZ[k]);
+      if (cells.ST[c] === 0) u = energyOf(cellTemp(cells, c), 0, 1, cells.tMeltZ[k], law);
       // A partly frozen cell is at the melting point. With its ice at one side: ice, water, or the edge's own cell
       // (which keeps the side). With its ice spread evenly: the cell's own share. (The share is by volume, as the
       // cube's picture reads it.)
       else if (x > MUSH_LO && x < MUSH_HI) {
         let v = x; if (cells.DIR[c]) { v = iceAt(cells, c, at, half); if (v > EDGE_LO && v < EDGE_HI) this.side[j] = cells.DIR[c]; }
-        u = WATER[2] * (1 - v);
+        u = law[2] * (1 - v);
       } else {
         // A cell of the view that reaches up across the face between a cube cell that is all ice and one that is
         // all liquid holds the edge too: the part of it that lies in the icy cell is its ice.
@@ -294,8 +343,8 @@ export class Mesh {
           const cb = c + (kl - k) * n * n, ca = c + (kh - k) * n * n, xb = iceShare(cells, cb), xa = iceShare(cells, ca);
           if (cells.ST[cb] !== 0 && cells.ST[ca] !== 0 && ((xa >= MUSH_HI && xb <= MUSH_LO) || (xb >= MUSH_HI && xa <= MUSH_LO))) { const up = (zh - kh) / (zh - zl); code = xa >= MUSH_HI ? 3 : -3; v = code > 0 ? up : 1 - up; }
         }
-        if (v > EDGE_LO && v < EDGE_HI) { u = WATER[2] * (1 - v); this.side[j] = code; }
-        else u = energyOf(cells.T[c], x >= MUSH_HI ? 1 : 0, 0, cells.tMeltZ[k]);
+        if (v > EDGE_LO && v < EDGE_HI) { u = law[2] * (1 - v); this.side[j] = code; }
+        else u = energyOf(cells.T[c], x >= MUSH_HI ? 1 : 0, 0, cells.tMeltZ[k], law);
       }
       if (X.c_paint(f, j, u) !== 0) throw new Error('the clock refused a cell (code ' + X.c_why() + ')');
     }
@@ -393,7 +442,7 @@ export class Mesh {
   // level). The 27 energies add up to what they added up to before, to the kernel's last unit: every change is a
   // c_paint, which the kernel books. Gives the number of groups changed.
   sharpen(plan) {
-    const X = this.X, f = this.f, HELL = 6597069766656n;   // ell in the kernel's units: 6.0 x 2^40
+    const X = this.X, f = this.f, HELL = BigInt(Math.round(this.law[2] * TWO40));   // ell in the kernel's units (6.0 x 2^40 for the declared row)
     let done = 0;
     for (const [x, y, z, code] of plan || []) {
       const axis = Math.abs(code) - 1, up = code > 0, js = []; let S = 0n;
@@ -433,7 +482,7 @@ export class Mesh {
         const far = Math.abs(i - q0[ax]); if (far >= near) continue;
         const q = q0.slice(); q[ax] = i; const side = this.sideOf(q); if (!side) continue;
         near = far; at = base + i * step[ax];
-        if (f === F_MIN) {                                    // on from the edge's cell to the ice beside it
+        if (f === this.fMin) {                                // on from the edge's cell to the ice beside it
           const sa = Math.abs(side) - 1, r = q.slice(); r[sa] += side > 0 ? 1 : -1;
           if (r[sa] >= 0 && r[sa] < N && ice[(r[2] * N + r[1]) * N + r[0]] >= EDGE_HI) at = (r[2] * N + r[1]) * N + r[0];
         }

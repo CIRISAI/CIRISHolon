@@ -1,0 +1,7 @@
+start {"phase":"water","T":300,"rho":990,"seed":4,"energies":true,"settle":0} | molecules 360 (water, nitrogen, oxygen, argon: 360, 0, 0, 0) | box 22.02 x 22.89 x 21.58 A | density 990.00 kg/m3 | cut 9.00 A | an ideal gas here would press 1353 atm
+t 4 ps | T 302.5 K | P 188.12 atm (0.1391 of the ideal gas's) | hydrogen bonds a molecule 3.65 | 27 parts hold 7..18 (mean 13.3) | largest group 100.0% in the stretch, 100.0% now | groups 1
+t 8 ps | T 302.1 K | P 430.68 atm (0.3184 of the ideal gas's) | hydrogen bonds a molecule 3.68 | 27 parts hold 8..18 (mean 13.3) | largest group 100.0% in the stretch, 100.0% now | groups 1
+t 12 ps | T 297.4 K | P 554.86 atm (0.4102 of the ideal gas's) | hydrogen bonds a molecule 3.73 | 27 parts hold 8..19 (mean 13.3) | largest group 100.0% in the stretch, 100.0% now | groups 1
+t 16 ps | T 297.3 K | P -119.85 atm (-0.0886 of the ideal gas's) | hydrogen bonds a molecule 3.57 | 27 parts hold 8..18 (mean 13.3) | largest group 100.0% in the stretch, 100.0% now | groups 1
+t 20 ps | T 301.9 K | P -48.118 atm (-0.0356 of the ideal gas's) | hydrogen bonds a molecule 3.61 | 27 parts hold 8..18 (mean 13.3) | largest group 100.0% in the stretch, 100.0% now | groups 1
+end 20 ps | T mean 300.2 K | P mean 201.14 atm (0.1487 of the ideal gas's) | hydrogen bonds a molecule 3.57..3.73 | 27 parts hold 7..19 | largest group 100.0%..100.0% of the molecules

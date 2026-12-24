@@ -1725,7 +1725,7 @@ cube around it steps in 10.5 µs a tick against the tick's own 97.4 µs of the w
 On the research lead's word of 2026-12-23 the water cube is in build mode from here: no stake is written, and a
 capability is built from its brief in `engine/kernel/briefs/` (`BUILD_MODE.md`; `CLAUDE.md`, "How a build runs"). On the same word the page
 `docs/water-cube/` runs a JavaScript prototype of the phases and the flow ahead of both builds, with heat passing through the cube's six
-faces alone, and claims no certified result (`BUILD_MODE.md` §10; the brief of the phases is `engine/kernel/briefs/PHASES.md`). Its picture draws what the prototype holds, and its zoom runs from the cube to the molecules with no cut: the prototype drawn closer, then the clock's module (`kernel_s5t.wasm`) begun from the prototype's cells by the page's own rule and placed one level finer at each step, then mW molecules started from the clock's finest cell. The register carries the tiers as
+faces alone, and claims no certified result (`BUILD_MODE.md` §10; the brief of the phases is `engine/kernel/briefs/PHASES.md`). Its picture draws what the prototype holds, and its zoom runs from the cube to the molecules with no cut: the prototype drawn closer, then the clock's module (`kernel_s5t.wasm`) begun from the prototype's cells by the page's own rule and placed one level finer at each step, then molecules with every atom in them (`docs/water-cube/cube-atoms.js`: ordinary ice, ices VI and VII, water, steam and air, each where a run of that engine kept the phase) started from the clock's finest cell. The register carries the tiers as
 statements `holonc` checks (`standard/registry/`): S5a as `kernel.water`, S5r as `kernel.water_rule` and S5m as
 `kernel.water_ground`, each naming its module and each certificate citing its record by digest and, where a CI
 gate reads it, the gate by its line; S5r's stake as `kernel.stake_s5r`, scored at (f); and S5m's as
@@ -1848,8 +1848,8 @@ long-wave viscosity is campaign 27's; the finest clock is the molecular step.
   own step of 2.5 fs at 0.78 to 0.97 ms, `3.1e11` to `3.9e11` times slower than the water they show, and nothing
   sets them from their composite: that hand-down is a later brief's. The page `docs/water-cube/` runs the
   clock's module in the middle of its zoom, begun from its prototype's cells by the page's own rule, and hands the
-  temperature and phase of the clock's finest cell to 512 mW molecules of `holon-render` in JavaScript; no kernel
-  module does that hand-down.
+  temperature and phase of the clock's finest cell to a box of 360 to 512 molecules with every atom in it
+  (`docs/water-cube/cube-atoms.js`), in JavaScript; no kernel module does that hand-down.
   On the research lead's word of 2026-12-23 the
   cube is ready for its page when it shows waves that crest, steam that forms, the triple point's dynamics and the
   dense ices. None of the four is in the kernel: each needs mass, momentum and pressure on the mesh

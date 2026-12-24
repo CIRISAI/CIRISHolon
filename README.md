@@ -245,8 +245,8 @@ Read next:
   enters the battery at that touch.
 - `docs/`: the browser pages. The workbench, the atom viewers and the ladder are built on the
   committed WASM and the `holon-draw` drawing layer; the water cube runs a JavaScript
-  prototype of the cube's engine and, in its zoom, the kernel's clock module and then
-  `holon-render`'s mW molecules.
+  prototype of the cube's engine and, in its zoom, the kernel's clock module and then a
+  JavaScript engine of molecules with every atom in them.
 - `LESSONS.md`: binding design rules distilled from measured failures. Read before writing
   any tier.
 - [GANTT.md](GANTT.md): the dependency graph and parallel work; [archive](archive/README.md) holds the earlier plans and logs
@@ -293,11 +293,12 @@ node docs/workbench/smoke.mjs
   with no cut: the prototype drawn closer down to 58 m; then the kernel's clock module
   (`engine/kernel/kernel_s5t.wasm`), begun from the prototype's cells by the page's own rule
   and placed one level finer 19 times, each level showing 9 times less time a second; then
-  512 mW molecules (`engine/crates/holon-render/src/mw_water.rs`) started from the clock's
-  finest cell: ordinary ice, and liquid water from 264 K to 500 K. The cube's clock stands
-  still while the zoom is closer than 175 m, and the molecules run about a trillion times
-  slower than real time. It is an engineering artifact: not a certified tier, and not the
-  kernel.
+  360 to 512 molecules with every atom in them (`docs/water-cube/cube-atoms.js`: TIP4P/2005
+  water, and nitrogen, oxygen and argon for the air) started from the clock's finest cell:
+  ordinary ice, ice VI, ice VII, liquid water, steam and the air over the water, each where
+  a run of that engine kept the phase. The cube's clock stands still while the zoom is
+  closer than 175 m, and the molecules run about a trillion times slower than real time. It
+  is an engineering artifact: not a certified tier, and not the kernel.
   The 64³ GPU fluid the page ran on before is in `docs/holon-draw/`. Details are in
   `STANCE.md`, "Engineering artifacts".
 

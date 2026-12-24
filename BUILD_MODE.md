@@ -219,9 +219,10 @@ and VII form under 12,000 and 50,000 atm. Its waves slosh and do not overturn: a
 draws what the prototype holds and adds no effect of its own. Its zoom runs from the whole cube to the molecules
 with no cut. Down to 58 m it is the prototype, drawn closer. From there to cells of 1.86 nm it is the clock's own
 module (`engine/kernel/kernel_s5t.wasm`, byte for byte), begun from the prototype's cells and placed one level finer
-19 times. The last step is 512 mW molecules (`engine/crates/holon-render/src/mw_water.rs`) started from the clock's
-finest cell: ordinary ice, and liquid water where the model was checked. What the clock is told, and the hand-down to
-the molecules, are the page's own, in JavaScript; item 4's is the kernel's. The register carries the page as
+19 times. The last step is a box of 360 to 512 molecules with every atom in it (`docs/water-cube/cube-atoms.js`:
+TIP4P/2005 water, and nitrogen, oxygen and argon for the air), started from the clock's finest cell: ordinary ice,
+ice VI, ice VII, liquid water, steam and the air over the water, each where a run of that engine kept the phase. What
+the clock is told, and the hand-down to the molecules, are the page's own, in JavaScript; item 4's is the kernel's. The register carries the page as
 `page.water_cube`, simulated, with no certificate. Item 3 is that page on the kernel's modules.
 
 `TIERS.md` fences the cube's dynamics until the rungs beneath certify. The clock stands inside that fence as a

@@ -1,0 +1,22 @@
+start {"phase":"water","T":300,"rho":997,"energies":true,"settle":0} | molecules 360 | step 0.002 ps | thermostat off after 1 ps | energy of motion 2898.58 kJ/mol of the box | T 323.2 K
+t 0.20 ps | sum less its start -0.121 kJ/mol | -0.0042% of the energy of motion | T 313.9 K
+t 0.40 ps | sum less its start 1.675 kJ/mol | 0.0578% of the energy of motion | T 308.7 K
+t 0.60 ps | sum less its start 1.226 kJ/mol | 0.0423% of the energy of motion | T 310.1 K
+t 0.80 ps | sum less its start 0.998 kJ/mol | 0.0344% of the energy of motion | T 311.2 K
+t 1.00 ps | sum less its start 1.130 kJ/mol | 0.0390% of the energy of motion | T 317.0 K
+t 1.20 ps | sum less its start 1.551 kJ/mol | 0.0535% of the energy of motion | T 304.2 K
+t 1.40 ps | sum less its start 0.151 kJ/mol | 0.0052% of the energy of motion | T 315.3 K
+t 1.60 ps | sum less its start 1.618 kJ/mol | 0.0558% of the energy of motion | T 308.1 K
+t 1.80 ps | sum less its start 0.998 kJ/mol | 0.0344% of the energy of motion | T 306.1 K
+t 2.00 ps | sum less its start 1.534 kJ/mol | 0.0529% of the energy of motion | T 298.9 K
+t 2.20 ps | sum less its start 1.857 kJ/mol | 0.0641% of the energy of motion | T 289.7 K
+t 2.40 ps | sum less its start -0.624 kJ/mol | -0.0215% of the energy of motion | T 317.2 K
+t 2.60 ps | sum less its start 0.405 kJ/mol | 0.0140% of the energy of motion | T 317.5 K
+t 2.80 ps | sum less its start 1.559 kJ/mol | 0.0538% of the energy of motion | T 296.8 K
+t 3.00 ps | sum less its start 0.802 kJ/mol | 0.0277% of the energy of motion | T 312.7 K
+t 3.20 ps | sum less its start 1.445 kJ/mol | 0.0498% of the energy of motion | T 298.4 K
+t 3.40 ps | sum less its start 1.848 kJ/mol | 0.0638% of the energy of motion | T 296.1 K
+t 3.60 ps | sum less its start -0.320 kJ/mol | -0.0110% of the energy of motion | T 321.6 K
+t 3.80 ps | sum less its start 2.880 kJ/mol | 0.0994% of the energy of motion | T 295.4 K
+t 4.00 ps | sum less its start -0.029 kJ/mol | -0.0010% of the energy of motion | T 305.4 K
+end | the sum stayed within 0.0994% of the energy of motion through 4 ps

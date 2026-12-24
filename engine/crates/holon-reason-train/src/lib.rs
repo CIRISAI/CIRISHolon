@@ -16,6 +16,7 @@ pub mod beat;
 pub mod data;
 pub mod kproc;
 pub mod logp;
+pub mod ntable;
 pub mod rng;
 pub mod sha256;
 pub mod split;

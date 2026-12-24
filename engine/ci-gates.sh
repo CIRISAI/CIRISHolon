@@ -1185,9 +1185,12 @@ fi
 # stayed gases, and the page's words on ice VII give the runs' counts. It reads the zoom
 # (docs/water-cube/cube-zoom.js) on the kernel's clock: the page's module is kernel/kernel_s5t.wasm byte for
 # byte, the clock is told what the cube's cells hold, the kernel's ledger reads 0 at every level down to 2 and
-# back up, each hand-down keeps every group's sum, the ice's edge stays at the focus at every level, the
-# cells above the water are drawn as nothing, a heavy ice is given its own row from the sheet, and a dive to
-# steam or to air stops at the level its wider box of molecules asks for.
+# back up, each hand-down keeps every group's sum, the ice's edge stays at the focus at every level, a dive
+# to the ice ends in ice (in solid ice, or in the edge's own cell by the page's one rule for it), the cells
+# above the water are drawn as nothing, a heavy ice is given its own row from the sheet, and a dive to steam
+# or to air stops at the level its wider box of molecules asks for. The check asks its engine in one message
+# for exactly the seconds left to each moment, so a run ends at the engine's first tick at or past it and
+# reads the same cells at every run.
 #
 #     DEMONSTRATED FAILING CASES (t_smoke_plants.mjs beside the engine's sources): an element taken out of
 #     the page, one changed byte of the page's sheet, a changed source with the page's engine not rebuilt, an
@@ -1204,7 +1207,7 @@ fi
 #     than any run that held, another count in the page's note on lighter ice VII, the water's line under
 #     its run, the steam's line over its run, a long run of steam ending in one clump that stays, the air's
 #     range past its runs, a run of air with slow nitrogen, and another count in the page's words on ice
-#     VII's hydrogens. So do the twenty-two plants of the zoom: one changed byte of the page's kernel module,
+#     VII's hydrogens. So do the twenty-four plants of the zoom: one changed byte of the page's kernel module,
 #     another digest named for it, a call the module lacks, heat counted at another rate, a window that
 #     shrinks by 2 for each step, a window around another place, liquid handed to the clock without its heat
 #     of melting, the edge's ice put at the wrong side, a ledger sum that counts a refined cell, a sharpened
@@ -1213,7 +1216,9 @@ fi
 #     engine that gives no side for a partly frozen cell's ice, the molecules' gate one step too close,
 #     heavy ice handed over with ordinary ice's row, its heat of melting not brought to a whole number of
 #     the clock's units, an engine that hands ordinary ice's row at every pressure, a steam dive as fine as
-#     a dive into water, and the air given its own empty cell's temperature.
+#     a dive into water, the air given its own empty cell's temperature, a dive to the ice ending in water
+#     where under half of the edge's own cell is ice, and a page that picks those molecules by a rule of its
+#     own.
 if command -v node >/dev/null 2>&1; then
   node ../docs/water-cube/smoke.mjs >/dev/null 2>&1 \
     && ok "water cube page: its engine, its sheet and its copy of the kernel's clock are their sources', heat passes only through a held face, the picture has no clock, the zoom keeps the kernel's ledger and the ice's edge at every level, and its molecules start from the engine's cell inside what their runs checked" \

@@ -49,7 +49,10 @@
 //      f. down every level to the finest, with 80 ticks at each, and back up: the kernel's ledger of energy reads 0
 //         by the page's own sum, the kernel refuses nothing, and it keeps the cells its brief says;
 //      g. after each hand-down every group of 27 new cells adds up to 27 times the cell it came from;
-//      h. the edge of the ice is in the view at every level, and at the finest the focus is in the ice;
+//      h. the edge of the ice is in the view at every level, and at the finest the focus is in the ice: in solid
+//         ice, or in the edge's own cell where that is the view's last on its icy side; the molecules a dive ends in
+//         are read from that cell by one rule (molKind), which the page calls: a cell that holds the edge gives the
+//         dive's own part;
 //      i. on the way back out the address stays;
 //      j. started from the cells of 4a in the water, every cell of every view is liquid;
 //      k. at the surface of the pool of 4a the clock's cells above the water are marked dry, and none below;
@@ -95,9 +98,15 @@ function engine(n) {
   globalThis.walkEngine(post, scope);
   e.send = (m) => scope.onmessage({ data: m });
   e.cellsNow = () => { e.cells = null; e.send({ t: 'cells', id: 1 }); return e.cells; };   // the page's zoom asks for the cells as they stand
-  // The engine runs on its own and shows a frame now and then, so a frame is older than the cells. runTo ends with the
-  // engine paused and the frame that follows the pause: the parts of that frame and cellsNow() are of one instant.
-  e.runTo = async (t) => { e.send({ t: 'pause', on: false }); while (!e.err && (!e.s || e.s.time < t)) { e.send({ t: 'add', dt: 0.25 }); await new Promise((r) => setTimeout(r, 4)); }
+  // The engine runs on its own and shows a frame now and then, so a frame is older than the cells. Its ticks are its
+  // own: their sizes come from the cube's state, not from the clock on the wall, and it runs until it has paid the
+  // seconds it was asked. runTo asks in one message for exactly what is left to t, so the run ends at the engine's
+  // first tick at or past t on any machine, however fast, and the check reads the same cells at every run. It waits
+  // for the frame that shows that tick, and ends with the engine paused and the frame that follows the pause: the
+  // parts of that frame and cellsNow() are of one instant.
+  e.asked = 0;
+  e.runTo = async (t) => { e.send({ t: 'pause', on: false }); e.send({ t: 'add', dt: t - e.asked }); e.asked = t; const w0 = Date.now();
+    while (!e.err && (!e.s || e.s.time < t)) { if (Date.now() - w0 > 300000) { e.err = `the engine did not reach ${t} s of the cube`; break; } await new Promise((r) => setTimeout(r, 4)); }
     e.send({ t: 'pause', on: true }); const f0 = e.frames; while (!e.err && e.frames === f0) await new Promise((r) => setTimeout(r, 4)); };
   e.send({ t: 'init', n, T: 300, sheet: sheet.buffer.slice(sheet.byteOffset, sheet.byteOffset + sheet.length) });
   return e;
@@ -308,20 +317,27 @@ const liquidBytes = read('water300.bin');
         }
         books(); if (!edgeIn(m)) lost.push(f);
       }
-      const inIce = m.ice[m.focusCell] >= Z.EDGE_HI, aDown = m.a.join(), leavesFine = X.c_leaves();
+      // the zoom's end: solid ice, or the edge's own cell where that is the view's last on its icy side; ice by the page's rule
+      const endOk = (mm) => (mm.ice[mm.focusCell] >= Z.EDGE_HI || mm.edgeAtViewsEnd()) && Z.molKind('ice', mm.ice[mm.focusCell]) === 'ice';
+      const endShare = m.ice[m.focusCell], endLast = m.edgeAtViewsEnd(), inIce = endOk(m), aDown = m.a.join(), leavesFine = X.c_leaves();
       // h, again: a walk on its own clock that starts 5 cells of the first view away from the edge (under it, or over
       // it where the edge is low in the view). The focus has to find the edge at once and keep it at every level.
-      const lost3 = []; let inIce3 = false;
+      const lost3 = []; let inIce3 = false, endShare3 = 0, endLast3 = false;
       { const X3 = await clock(), a3 = fo.address.slice(); a3[2] += (fz0 >= 14 ? -5 : 5) * 3 ** 19;      // a cell of level 21 is 3^19 layers tall
         const m3 = new Z.Mesh(X3).begin(cells, a3, B.s.faces, src.tMelt, true);
         if (!edgeIn(m3) || m3.edgeWhere() !== 'in') lost3.push(21);
         for (let f = 20; f >= Z.F_MIN; f--) { m3.place(f); if (!edgeIn(m3) || m3.edgeWhere() !== 'in') lost3.push(f); }
-        inIce3 = m3.ice[m3.focusCell] >= Z.EDGE_HI; }
+        endShare3 = m3.ice[m3.focusCell]; endLast3 = m3.edgeAtViewsEnd(); inIce3 = endOk(m3); }
       let moved = 0; for (let f = Z.F_MIN + 1; f <= Z.F_TOP - Z.K_MESH; f++) { m.place(f); books(); if (m.a.join() !== aDown) moved++; }
       line(ledgerBad === 0 && leavesBad === 0 && X.c_refusals() === 0,
         `down every level from 21 to ${Z.F_MIN} with 80 ticks at each, and back up: the kernel's ledger of energy reads 0 by the page's own sum at each of ${ledgers} readings (${ledgerBad} do not), the kernel refused ${X.c_refusals()} calls, and it keeps the cells its brief says (${Z.leavesAt(21).toLocaleString('en-US')} at level 21, ${leavesFine.toLocaleString('en-US')} at level ${Z.F_MIN}; ${leavesBad} readings differ)`);
       line(sumsBad === 0 && groups > 0, `after each hand-down every one of the 729 groups of 27 new cells adds up to 27 times the cell it came from, to the kernel's last unit (${sumsBad} of ${729 * (21 - Z.F_MIN)} do not; ${groups} groups were given a sharp edge)`);
-      line(lost.length === 0 && inIce && lost3.length === 0 && inIce3, `the edge of the ice is in the view at the focus at every level from 21 (${Z.lengthText(27 * Z.edge(21))} wide) to ${Z.F_MIN} (${Z.lengthText(27 * Z.edge(Z.F_MIN))} wide)` + (lost.length ? `; not at level ${lost.join(', ')}` : '') + `, and at level ${Z.F_MIN} the focus is in ${inIce ? 'the ice' : 'no ice'}; a zoom started 5 cells of the first view away from the edge finds it at once and keeps it at every level` + (lost3.length ? ` (not at level ${lost3.join(', ')})` : '') + (inIce3 ? '' : ' (and ends in no ice)'));
+      const endText = (g, last) => g >= Z.EDGE_HI ? 'solid ice' : g <= Z.EDGE_LO ? 'no ice' : last ? `the edge's own cell (${(100 * g).toFixed(0)}% of it ice), the view's last on its icy side` : `a partly frozen cell (${(100 * g).toFixed(0)}% ice) that is not the view's last on an icy side`;
+      line(lost.length === 0 && inIce && lost3.length === 0 && inIce3, `the edge of the ice is in the view at the focus at every level from 21 (${Z.lengthText(27 * Z.edge(21))} wide) to ${Z.F_MIN} (${Z.lengthText(27 * Z.edge(Z.F_MIN))} wide)` + (lost.length ? `; not at level ${lost.join(', ')}` : '') + `, and at level ${Z.F_MIN} the focus is in ${endText(endShare, endLast)}; a zoom started 5 cells of the first view away from the edge finds it at once and keeps it at every level` + (lost3.length ? ` (not at level ${lost3.join(', ')})` : '') + `, and ends in ${endText(endShare3, endLast3)}`);
+      { const K = Z.molKind, both = [0.02, 0.5, 0.98];
+        const rule = K('ice', 1) === 'ice' && K('water', 1) === 'ice' && K('ice', 0) === 'water' && K('water', 0) === 'water' && both.every((g) => K('ice', g) === 'ice' && K('water', g) === 'water') && [0, 0.5, 1].every((g) => K('steam', g) === 'steam' && K('air', g) === 'air');
+        const used = page.includes('const kind = Z.molKind(zoom.part, m.ice[fc])');
+        line(rule && used, `the molecules a dive ends in are read from the clock's finest cell at the focus by one rule, and the page calls it: a cell that is all ice gives ice and a cell that is all liquid gives water, whatever the dive; a cell that holds the edge of the ice gives the dive's own part (ice at 2%, 50% and 98% ice on a dive to the ice, water on a dive to the water); a dive to steam or air gives that gas` + (rule ? '' : '; the rule gives another part') + (used ? '' : '; the page does not call the rule')); }
       line(moved === 0, `on the way back out the address stays at every one of the ${21 - Z.F_MIN} levels (the way out is the way in)` + (moved ? `; it moved at ${moved}` : ''));
     }
     // j: the water of 4a

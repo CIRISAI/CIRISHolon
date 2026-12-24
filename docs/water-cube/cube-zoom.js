@@ -203,6 +203,17 @@ export const MUSH_LO = 0.001, MUSH_HI = 0.999;   // a cell of the cube: under th
 // The kernel counts energy in whole units, so a cell of the clock is read more finely: it is partly frozen when its
 // share of ice lies between these two.
 export const EDGE_LO = 1e-9, EDGE_HI = 1 - 1e-9;
+// Which molecules the zoom ends in, from the ice's share of the clock's finest cell at the focus. A cell that is all
+// ice gives ice and a cell that is all liquid gives water, whatever the dive. A cell that holds both holds the edge
+// of the ice, and the dive's own part is shown: ice on a dive to the ice, water on a dive to the water. (The focus
+// moves on to the solid ice beside the edge where that cell is in the finest view, Mesh.track; where the edge's cell
+// is the view's last on its icy side, the focus stays in the edge's own cell.) A dive to steam or air gives that gas.
+export function molKind(part, share) {
+  if (part === 'steam' || part === 'air') return part;
+  if (share >= EDGE_HI) return 'ice';
+  if (share <= EDGE_LO) return 'water';
+  return part === 'ice' ? 'ice' : 'water';
+}
 export function frontOf(cells, c) {
   const d = cells.DIR[c];
   return d ? { axis: Math.abs(d) - 1, up: d > 0 } : null;
@@ -506,6 +517,13 @@ export class Mesh {
     this.a = [(b[0] * N + q[0]) * wide + Math.floor(wide / 2), (b[1] * N + q[1]) * wide + Math.floor(wide / 2), (b[2] * N + q[2]) * high + Math.floor(high / 2)];
     this.A = this.a.map((v) => BigInt(v));
     return true;
+  }
+  // Whether the focus's cell holds the ice's edge with its solid ice outside the view: a partly frozen cell that has a
+  // side (sideOf) and is the view's last cell on that side. A dive to the ice ends there where the edge's cell is the
+  // last, on its icy side, of the fixed part of the view before that the finest view is placed on (track).
+  edgeAtViewsEnd() {
+    const fc = this.focusCell, q = [fc % N, Math.floor(fc / N) % N, Math.floor(fc / (N * N))], side = this.sideOf(q); if (!side) return false;
+    const v = q[Math.abs(side) - 1] + (side > 0 ? 1 : -1); return v < 0 || v >= N;
   }
   // Where the ice's edge is, on the three lines through the focus. 'in': inside the view (a partly frozen cell, or a
   // cell that is all ice touching one that is all liquid). Else the face of the view it lies on, as DIR (-3 the

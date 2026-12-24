@@ -162,6 +162,11 @@ const PLANTS = [
     () => edit('docs/water-cube/cube-zoom.js', 'export const fMinFor = (kGate) => F_TOP + 1 - kGate;', 'export const fMinFor = (kGate) => F_MIN;')],
   ['the air is given the temperature its own empty cell holds', /started in the air/,
     () => edit('docs/water-cube/cube-zoom.js', "if (part === 'air') return { ...base, T: cellTemp(cells, c), p: cells.pamb, rho: 0, kind: -1 };", "if (part === 'air') return { ...base, T: cells.T[c] + 1, p: cells.pamb, rho: 0, kind: -1 };")],
+  // the rule before: a cell that holds the ice's edge was started as water where under half of it was ice
+  ['a dive to the ice ends in water where under half of the edge\'s own cell is ice', /the molecules a dive ends in/,
+    () => edit('docs/water-cube/cube-zoom.js', "return part === 'ice' ? 'ice' : 'water';", "return share >= 0.5 ? 'ice' : 'water';")],
+  ['the page picks the molecules a dive ends in by a rule of its own', /the molecules a dive ends in/,
+    () => edit('docs/water-cube/index.html', 'const kind = Z.molKind(zoom.part, m.ice[fc]),', 'const kind = gas ? zoom.part : m.ice[fc] >= 0.5 ? "ice" : "water",')],
 ];
 const only = process.argv[2];
 for (const [name, want, plant] of PLANTS) {

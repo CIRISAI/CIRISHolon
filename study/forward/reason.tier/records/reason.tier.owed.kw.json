@@ -1,0 +1,32 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.owed.kw",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "Compiled to WebAssembly from the trainer's Rust and run in Node on one core of this machine, does the reader of the packed 5-byte counted table give the whole 256-way distribution at or over 100,000 bytes a second, and the first 2,000 bytes inside 100 ms from the module's and the table's bytes in memory?",
+ "about": {
+  "what": "record",
+  "name": "KW: the counted table's speed in WebAssembly"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at 5b94ac68: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "5b94ac68d6191ee1ee0569526985f490f212c2b1",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "part 6.3, KW"
+    }
+   },
+   "how": "the bar, written after KN's native speeds and before any read of the table in WebAssembly"
+  }
+ ],
+ "wrong_if": "under 100,000 bytes a second: the page reads one byte's probability at every byte and the whole distribution only where it is asked for, and a hashed layout is read against the sorted one; over 100 ms cold: the table is opened in place with no pass over its bytes"
+}

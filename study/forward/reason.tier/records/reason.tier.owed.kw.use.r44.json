@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.owed.kw.use.r44",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.owed.kw"
+ },
+ "task": "R44",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "KW: the counted table's speed in WebAssembly: what R44 stands on or is asked, by the brief and the plan."
+}

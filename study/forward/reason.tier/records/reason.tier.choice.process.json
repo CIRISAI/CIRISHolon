@@ -12,14 +12,14 @@
   "what": "instrument",
   "name": "the process is the beat's"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at eacebcf6: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at ea18d9e8: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "grounds": [
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "eacebcf6e80abf664b5ef6a6b0b58a46777c80ad",
+     "commit": "ea18d9e84d7ec8a9ced66990b012d1a4a8606be0",
      "path": "engine/kernel/briefs/REASON.md",
      "at": "part 3, choice 1; part 4.2, R4"
     }
@@ -31,7 +31,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "eacebcf6e80abf664b5ef6a6b0b58a46777c80ad",
+     "commit": "ea18d9e84d7ec8a9ced66990b012d1a4a8606be0",
      "path": "engine/crates/holon-kernel-ref/tests/kernel_rsn_ref.rs",
      "at": "t4_beat_in_whole_numbers, t4_beat_is_fifteen_turned_maps"
     }

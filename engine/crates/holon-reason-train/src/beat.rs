@@ -538,6 +538,18 @@ impl Net {
         (0..self.shape.n_sets).map(|s| (0..4).map(|q| self.w[self.lay.set(s) + q].len()).sum::<usize>()).sum()
     }
 
+    /// The stream before write `k`, `T x D`, as the last forward pass left it (`k = 0 ..= n_writes`; the last is the
+    /// stream the read-out sees). In a turning arm the groups of `k = 5 .. 9` stand one place on and those of
+    /// `k = 10 .. 14` two places on.
+    pub fn stream(&self, k: usize) -> &[f32] {
+        &self.xs[k]
+    }
+
+    /// The probabilities of the last forward pass, `T x V`: row `p` is the next byte's after `win[..= p]`.
+    pub fn probs(&self) -> &[f32] {
+        &self.prob
+    }
+
     /// The forward pass over `win[..T]`; returns the mean nats of predicting `win[1..=T]`.
     pub fn forward(&mut self, win: &[u8]) -> f64 {
         let t = T;

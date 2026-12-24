@@ -326,14 +326,18 @@ The terms every row uses:
   position clock in the common part and the three scales stay, each group multiplied by its own scale where (a)
   multiplies the group that lands there. It has (a)'s 1,100,035 numbers, and for one seed (a)'s starting weights
   and windows, so the turn is the one thing removed.
-- Arm (f), a read at each frame's close: (a) with a position holding a beat of three symbols `s_0 s_1 s_2`. The
-  stream starts as (a)'s does, on `s_0`. At the close of frame `f`, after the turn and the scales, the read-out
-  (the final norm and the tied symbol table, the same at each close) predicts the next symbol, and for `f` = 0
-  and 1 that symbol's row of the symbol table is then added to the stream. Attention at frame `f` reads earlier
-  positions at frame `f`, which have read their own symbols up to their `f`-th and nothing later, so no prediction
-  reads a later symbol. It has (a)'s 1,100,035 numbers. A training window of 128 positions holds 384 predictions.
-  On a scoring window of 129 bytes it reads 43 positions and its last prediction is dropped, so it is scored on
-  the same 128 bytes as every arm.
+- Arm (f), a read at each frame's close: (a) with a position holding a beat of three symbols `s_0 s_1 s_2`. At
+  the close of frame `f`, after the turn and the scales, the read-out (the final norm and the tied symbol table,
+  the same at each close) predicts the next symbol, and for `f` = 0 and 1 that symbol's row of the symbol table is
+  then added to the stream as it stands. A position's stream starts on the three symbols before its first
+  prediction, each row turned one place for every close since its read: its own `s_0` in place, the symbol before
+  it turned one place and the one before that turned two, which is what three reads with no write between them
+  leave, without the scales. The window's first position starts on `s_0` alone. Attention at frame `f` reads the
+  positions up to its own at frame `f`: their starts hold every symbol up to its `s_0` and its own reads hold the
+  rest, so each prediction reads every symbol before the one it predicts and none after. It has (a)'s 1,100,035
+  numbers. A training window is 128 positions, 385 symbols and 384 predictions, from the start of (a)'s window of
+  that draw. On a scoring window of 129 bytes it reads 43 positions and its last prediction is dropped, so it is
+  scored on the same 128 bytes as every arm.
 - The three-unit code writes a character `c` as three symbols, `c >> 14`, `(c >> 7) & 127` and `c & 127`, each
   under 128. The symbol table keeps its 256 rows in every arm, so every arm of U1 has (a)'s count.
 - The exploring pair is arms (a) and (b) on seed 9, stories, 1,500 steps. Instruments are built on it and it is

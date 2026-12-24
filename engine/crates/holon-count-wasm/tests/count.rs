@@ -116,6 +116,12 @@ fn a_bad_file_is_refused() {
     assert_eq!(cw_order(), 5);
     let p = give(&good);
     assert_eq!(unsafe { cw_open(p.wrapping_add(1), n - 1) }, Refusal::Buffer as i32);
+    // a refused file's bytes stay the host's: the same pointer is refused by the same name again
+    let mut b = good.clone();
+    b[0] = 0;
+    let p = give(&b);
+    assert_eq!(unsafe { cw_open(p, n) }, Refusal::Magic as i32);
+    assert_eq!(unsafe { cw_open(p, n) }, Refusal::Magic as i32);
 }
 
 /// A stream read inside the module gives the sum of the same stream read a call a byte, bit for bit, both ways, and the

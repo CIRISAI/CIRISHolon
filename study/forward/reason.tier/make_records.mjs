@@ -19,7 +19,7 @@ const L = [
     [["source", here("study/forward/reason.tier/plan/GANTT.md", "the head"), "the research lead's word of 2026-12-23, quoted in the plan"]], ["R1", "R3", "R5", "R6", "R14", "R15", "R18", "R19"]],
   ["theory.tier", "definition", "model", "reasoning as a tier",
     "Reasoning is a tier like the fluid element: a closed view of the tier below that its consumer carries. No tier of biology stands between; a language model uses it directly, and its carrier is found as water's was.",
-    [["source", here(BRIEF, "the head and part 1"), "the research lead's word of 2026-12-23, quoted in the brief"], ["rests_on", here("TIERS.md", "section 0"), "what a tier is"], ["proof", here("lean/CIRISHolon/Tier.lean", "Tier, stack"), "the commuting square and the stacking condition"]],
+    [["source", here(BRIEF, "the head and part 1"), "the research lead's word of 2026-12-23, quoted in the brief"], ["mentions", here("TIERS.md", "section 0"), "what a tier is"], ["proof", here("lean/CIRISHolon/Tier.lean", "Tier, stack"), "the commuting square and the stacking condition"]],
     ["R3", "R5", "R6", "R11", "R12", "R14"]],
   ["basis.beat", "proof", "model", "the walk's beat",
     "A frame is five steps and three frames with the directions turned one place make a beat: fifteen steps.",

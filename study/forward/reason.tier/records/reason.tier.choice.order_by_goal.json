@@ -1,0 +1,30 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.choice.order_by_goal",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "method",
+ "found": "2026-12-24",
+ "says": "A line stands above another when its result moves more on the scale: M6 on fresh weights first, read on the exploring pair; then the kernel's tables by descent and its speed here and on a phone; arm (f); F2 on five seeds; Theories B and A; U1; and last K0, D1, the quantity sweep and arms (c) and (d).",
+ "about": {
+  "what": "method",
+  "name": "the order the goal sets"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at cd635f2b: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "cd635f2b9f14eb312dc6b809bee42442799e746d",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "part 6.3, the order"
+    }
+   },
+   "how": "the brief"
+  }
+ ]
+}

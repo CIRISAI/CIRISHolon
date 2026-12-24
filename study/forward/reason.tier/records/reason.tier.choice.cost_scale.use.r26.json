@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.choice.cost_scale.use.r26",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.choice.cost_scale"
+ },
+ "task": "R26",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "a result is bits set against what a phone pays: what R26 stands on or is asked, by the brief and the plan."
+}

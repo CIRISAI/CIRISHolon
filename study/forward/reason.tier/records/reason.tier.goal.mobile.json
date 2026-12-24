@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.goal.mobile",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "definition",
+ "field": "method",
+ "found": "2026-12-24",
+ "says": "The research lead's word of 2026-12-24: the goal is high speed reasoning on a mobile device, and any breakthrough values are pursued in spite of any desire otherwise expressed to not or to stick to the plan. It sharpens the word of 2026-12-23, to democratize access to intelligence: the reasoning runs on the phone a person already holds.",
+ "about": {
+  "what": "method",
+  "name": "the goal the owed runs serve"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at cd635f2b: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "cd635f2b9f14eb312dc6b809bee42442799e746d",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "part 6.3, the head"
+    }
+   },
+   "how": "the research lead's word of 2026-12-24, quoted in the brief"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "cd635f2b9f14eb312dc6b809bee42442799e746d",
+     "path": "study/forward/reason.tier/plan/GANTT.md",
+     "at": "the head"
+    }
+   },
+   "how": "the plan quotes both words"
+  }
+ ]
+}

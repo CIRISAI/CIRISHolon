@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.goal.mobile.use.r35",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.goal.mobile"
+ },
+ "task": "R35",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "the goal the owed runs serve: what R35 stands on or is asked, by the brief and the plan."
+}

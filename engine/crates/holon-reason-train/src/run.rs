@@ -1,10 +1,17 @@
 //! F2's command line (`examples/f2.rs`) as a library, so that its tests run what the command runs.
 //!
 //! ```text
-//! f2 train --arm a|b|c|d|e --seed S (--valid TinyStories-valid.txt | --train PATH --train-sha256 HEX)
+//! f2 train --arm a|b|c|d|e|f --seed S (--valid TinyStories-valid.txt | --train PATH --train-sha256 HEX)
 //!          [--score SCORE_RANGE] [--out DIR]
-//!          [--steps M | --recipe-steps N] [--score-at S1,S2,...] [--save-start]
+//!          [--steps M | --recipe-steps N] [--score-at S1,S2,...] [--save-start] [--align N]
 //! ```
+//!
+//! - `--arm f`: arm (f), a read at each frame's close ([`crate::beat`]). Its training window is 385 symbols, 128
+//!   positions and 384 predictions, from the start of (a)'s window of the same draw ([`train::draw_window`]); it is
+//!   scored on the same 400 windows of 129 bytes as every arm, 43 positions and 128 predictions, bytes 1 to 128.
+//!   Its run prints how many windows were moved back from the text's end (none for 385 symbols).
+//! - `--align N`: every window's start a multiple of `N` symbols (U1's unit streams use 3). With 1, the default,
+//!   the windows are `draw_full`'s, byte for byte.
 //!
 //! - `--valid PATH`: ORIGIN-1's training text, checked by its digest and length. `--train PATH --train-sha256 HEX`
 //!   in its place: any training text named by its digest ([`Text::named`]). Exactly one of the two is given; the
@@ -27,7 +34,7 @@
 use crate::beat::{Arm, Net};
 use crate::data::Text;
 use crate::rng::{stream_seed, SplitMix64};
-use crate::train::{self, draw_full, Adam, Model, Recipe, MIN_RECIPE_STEPS, RECIPE};
+use crate::train::{self, draw_window, Adam, Model, Recipe, MIN_RECIPE_STEPS, RECIPE};
 use std::path::PathBuf;
 
 /// How long a run is.
@@ -95,9 +102,11 @@ pub struct Plan {
     pub score_at: Vec<usize>,
     /// `--save-start`: the start weights written before step 0.
     pub save_start: bool,
+    /// `--align`: every window's start a multiple of this many symbols.
+    pub align: usize,
 }
 
-const FLAGS: [&str; 11] = [
+const FLAGS: [&str; 12] = [
     "--arm",
     "--seed",
     "--valid",
@@ -109,6 +118,7 @@ const FLAGS: [&str; 11] = [
     "--recipe-steps",
     "--score-at",
     "--save-start",
+    "--align",
 ];
 
 /// The flags that take no value.
@@ -142,8 +152,8 @@ impl Plan {
         }
         let get = |f: &str| got.iter().find(|(g, _)| *g == f).map(|(_, v)| v.to_string());
         let arm = match get("--arm").ok_or("--arm is needed")?.as_str() {
-            s @ ("a" | "b" | "c" | "d" | "e") => Arm::parse(s),
-            s => return Err(format!("unknown arm {s}: a, b, c, d or e")),
+            s @ ("a" | "b" | "c" | "d" | "e" | "f") => Arm::parse(s),
+            s => return Err(format!("unknown arm {s}: a, b, c, d, e or f")),
         };
         let seed = get("--seed").ok_or("--seed is needed")?.parse().map_err(|_| "--seed: not a whole number")?;
         let length = match (get("--steps"), get("--recipe-steps")) {
@@ -176,7 +186,15 @@ impl Plan {
         if save_start && get("--out").is_none() {
             return Err("--save-start needs --out".into());
         }
+        let align = match get("--align") {
+            None => 1,
+            Some(v) => match number("--align", &v)? {
+                0 => return Err("--align 0: the least is 1".into()),
+                n => n,
+            },
+        };
         Ok(Plan {
+            align,
             save_start,
             score_at,
             arm,
@@ -222,8 +240,16 @@ pub fn run(plan: &Plan, text: &Text, score: Option<&Text>, say: &mut dyn FnMut(S
     let t0 = std::time::Instant::now();
     // the run cut at each step to be scored: train carries the step count, Adam's state and the window stream on
     let mut done = 0;
+    let (wlen, align) = (m.window_len(), plan.align);
+    let (mut drawn, mut moved) = (0usize, 0usize);
     for (j, &cut) in plan.score_at.iter().chain(std::iter::once(&steps)).enumerate() {
-        train::train(&mut m, &r, &mut adam, done, cut, || draw_full(text, &mut wr), |(s, bits, norm, _)| {
+        let draw = || {
+            let (w, mv) = draw_window(text, &mut wr, wlen, align);
+            drawn += 1;
+            moved += mv as usize;
+            w
+        };
+        train::train(&mut m, &r, &mut adam, done, cut, draw, |(s, bits, norm, _)| {
             say(format!("arm {tag} s{seed} step {s} {bits:.3} bits/byte |g| {norm:.3} {:.0}s", t0.elapsed().as_secs_f64()));
         });
         done = cut;
@@ -233,6 +259,9 @@ pub fn run(plan: &Plan, text: &Text, score: Option<&Text>, say: &mut dyn FnMut(S
         }
     }
     let secs = t0.elapsed().as_secs_f64();
+    if m.on_read_path() || align > 1 {
+        say(format!("windows of {wlen} symbols, starts a multiple of {align}: {moved} of {drawn} moved back from the text's end"));
+    }
     say(format!("trained {steps} steps in {secs:.1} s: {:.3} s a step", secs / steps as f64));
     if let Some(i) = m.lay.scales {
         say(format!("group scales {:?}", m.w[i]));

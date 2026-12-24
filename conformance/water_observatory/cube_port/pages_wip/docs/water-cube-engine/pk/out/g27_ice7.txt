@@ -1,0 +1,8 @@
+ice7    n 27 +2        t    2.0  p 2.513 atm  ice 0.00% {} steam 0.035%  T 299.91..441.44  one phase 2673/17510 three 0  left 1.00000000 out 0.00e+0  off 0 iso 0 bad 0 guards 0 neg 0  led 0,0,0,0,0  host/water 1.738
+ice7    n 27 +5        t    5.0  p 10.03 atm  ice 0.00% {} steam 0.057%  T 301.00..484.66  one phase 9510/19423 three 0  left 0.99999999 out 0.00e+0  off 0 iso 0 bad 0 guards 0 neg 0  led 0,0,0,0,0  host/water 2.131
+ice7    n 27 +10       t   10.0  p 100.1 atm  ice 0.00% {} steam 0.019%  T 308.86..682.84  one phase 10206/17459 three 0  left 0.99999999 out 0.00e+0  off 0 iso 0 bad 0 guards 0 neg 0  led 0,0,0,0,0  host/water 1.881
+ice7    n 27 +20       t   20.0  p 1.002e+4 atm  ice 0.00% {} steam 0.000%  T 387.90..474.17  one phase 8035/8800 three 0  left 0.99999998 out 0.00e+0  off 0 iso 0 bad 0 guards 465403 neg 0  led 0,0,0,0,0  host/water 1.545
+ice7    n 27 +40       t   40.0  p 5.000e+4 atm  ice 100.00% {"5":6633} steam 0.000%  T 439.88..454.50  one phase 5832/6633 three 0  left 0.99999996 out 0.00e+0  off 0 iso 0 bad 0 guards 465403 neg 0  led 0,0,0,0,0  host/water 2.078
+ice7    n 27 +80       t   80.0  p 5.000e+4 atm  ice 100.00% {"5":6561} steam 0.000%  T 440.00..440.00  one phase 5832/6561 three 0  left 0.99999996 out 0.00e+0  off 0 iso 0 bad 0 guards 465403 neg 0  led 0,0,0,0,0  host/water 1.913
+ice7    n 27 +150      t  150.0  p 5.000e+4 atm  ice 100.00% {"5":6561} steam 0.000%  T 440.00..440.00  one phase 5832/6561 three 0  left 0.99999996 out 0.00e+0  off 0 iso 0 bad 0 guards 465403 neg 0  led 0,0,0,0,0  host/water 1.590
+ice7    n 27: 54036 ticks, host 264.1 s for 150.0 s of the water, worst span 2.131

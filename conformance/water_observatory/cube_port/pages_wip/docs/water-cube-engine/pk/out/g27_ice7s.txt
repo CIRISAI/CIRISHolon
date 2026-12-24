@@ -1,0 +1,7 @@
+ice7s   n 27 stage 1   t   24.0  p 5.000e+4 atm  ice 100.00% {"5":6561} steam 0.000%  T 300.27..477.88  one phase 5832/6561 three 0  left 1.00000000 out 0.00e+0  off 0 iso 0 bad 0 guards 0 neg 0  led 0,0,0,0,0  host/water 0.883
+ice7s   n 27 +10       t   34.0  p 5.000e+4 atm  ice 100.00% {"5":6561} steam 0.000%  T 437.60..440.43  one phase 5832/6561 three 0  left 1.00000000 out 0.00e+0  off 0 iso 0 bad 0 guards 0 neg 0  led 0,0,0,0,0  host/water 1.482
+ice7s   n 27 +20       t   44.0  p 5.000e+4 atm  ice 100.00% {"5":6561} steam 0.000%  T 439.69..439.99  one phase 5832/6561 three 0  left 1.00000000 out 0.00e+0  off 0 iso 0 bad 0 guards 0 neg 0  led 0,0,0,0,0  host/water 1.336
+ice7s   n 27 +40       t   64.0  p 5.000e+4 atm  ice 100.00% {"5":6561} steam 0.000%  T 440.00..440.00  one phase 5832/6561 three 0  left 1.00000000 out 0.00e+0  off 0 iso 0 bad 0 guards 0 neg 0  led 0,0,0,0,0  host/water 1.306
+ice7s   n 27 +80       t  104.0  p 5.000e+4 atm  ice 100.00% {"5":6561} steam 0.000%  T 440.00..440.00  one phase 5832/6561 three 0  left 1.00000000 out 0.00e+0  off 0 iso 0 bad 0 guards 0 neg 0  led 0,0,0,0,0  host/water 1.563
+ice7s   n 27 +150      t  174.0  p 5.000e+4 atm  ice 100.00% {"5":6561} steam 0.000%  T 440.00..440.00  one phase 5832/6561 three 0  left 1.00000000 out 0.00e+0  off 0 iso 0 bad 0 guards 0 neg 0  led 0,0,0,0,0  host/water 1.603
+ice7s   n 27: 61624 ticks, host 250.2 s for 174.0 s of the water, worst span 1.603

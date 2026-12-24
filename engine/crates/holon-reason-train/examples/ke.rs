@@ -7,6 +7,7 @@
 //! ke paired    [--out DIR]   KN's reading less each reading, window by window, from DIR/win/; the bar's lines
 //! ke pursuit   [--reading K] the pursuit of a met bar: the whole file at 5 to 8 bytes, uncut and cut to 4.4 MB and
 //!                            12.8 MB by entries and by contexts, the reading beside KN's
+//! ke ablate                  (K) on the tables cut by contexts with the uncut table's continuation counts
 //! ```
 //! Texts: `--train PATH` (TinyStories-valid, checked by digest), `--score PATH` (ORIGIN-1's scoring text, checked by
 //! digest). DIR defaults to /home/user/runs/ke. Nothing is counted on the scoring text.
@@ -297,7 +298,48 @@ fn main() {
                 }
             }
         }
-        _ => die("subcommand: reproduce | score | paired | pursuit [--reading C|D|K]"),
+        Some("ablate") => {
+            // The cause of (K)'s loss on tables cut by contexts: (K) on the cut table with its continuation counts and
+            // their discounts taken from the uncut table instead of formed from the cut levels, one thing changed.
+            let score = Text::score(&score_path);
+            let train = Text::valid(&train_path);
+            let starts: Vec<usize> = score_starts(score.bytes.len(), 400).into_iter().map(|s| s as usize).collect();
+            let budgets = [
+                ("4.4 MB", std::fs::metadata(ARM_A).map(|m| m.len() as usize).unwrap_or(4_400_248)),
+                ("12.8 MB", std::fs::metadata(ARM_B).map(|m| m.len() as usize).unwrap_or(12_804_360)),
+            ];
+            let whole = ntable::count_mode(&train, Mode::Whole, 8);
+            println!("context\tcut\tkn_bits\tk_cont_of_cut\tk_cont_of_uncut\tuncut_cont_bytes\tkn_less_k_uncut_cont\tse\tratio");
+            for c in 5..=8usize {
+                let full = whole.upto(c);
+                let fe = Escape::new(&full);
+                for (name, b) in budgets {
+                    let (t, _) = cut_contexts(&full, c, b);
+                    let own = Escape::new(&t);
+                    let mixed = Escape {
+                        table: &t,
+                        cont: fe.cont.clone(),
+                        disc_raw: own.disc_raw.clone(),
+                        disc_cont: fe.disc_cont.clone(),
+                    };
+                    let bits = |e: &Escape, r: Reading| -> Vec<f64> {
+                        starts.iter().map(|&s| ntable::mean(&e.window_bits(r, &score.bytes, s, c))).collect()
+                    };
+                    let w = bits(&own, Reading::W);
+                    let k_own = bits(&own, Reading::K);
+                    let k_mix = bits(&mixed, Reading::K);
+                    let (m, se, q) = ntable::paired(&w, &k_mix);
+                    println!(
+                        "{c}\tby contexts to {name} ({b} bytes)\t{:.4}\t{:.4}\t{:.4}\t{}\t{m:.4}\t{se:.4}\t{q:.2}",
+                        avg(&w),
+                        avg(&k_own),
+                        avg(&k_mix),
+                        ntable::packed_size(&fe.cont_table(c), c - 1)
+                    );
+                }
+            }
+        }
+        _ => die("subcommand: reproduce | score | paired | pursuit [--reading C|D|K] | ablate"),
     }
 }
 

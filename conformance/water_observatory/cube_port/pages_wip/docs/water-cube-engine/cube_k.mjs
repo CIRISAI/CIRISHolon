@@ -39,7 +39,7 @@ const BYTE_ARRAYS = ['ST', 'ST0', 'SET', 'ICE', 'LPH'];
 // the accounts the page reads (FLOW.md B2)
 const ACC = { outM: 0, lostM: 1, lidM: 2, guard: 6, face: 7, lid: 13 };
 // the words of the flow the page reads and no call returns (FLOW.md B2), in bytes from f_base()
-const W_PAMB = 72, W_G = 80, W_GX = 88, W_GY = 96, W_SIG = 160, W_C2MAX = 168, W_PMAX = 176, W_OFFC = 44;
+const W_OFFC = 44, W_C2MAX = 168, W_PMAX = 176;
 
 // X: the module's exports, with the sheet booted (p_boot). One cube at a time lives in a module.
 export class Cube {

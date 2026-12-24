@@ -95,7 +95,7 @@ test('per weight and per second: GREEN at (b)\'s seconds times 1.05, RED over it
   let out = card(['--only', 'cost', '--logs', logs(5, ds, { pa: '3.255', pb: '3.100' }), '--load-note', 'three trainings at once']);
   assert.equal(status(out, 'cost'), 'GREEN');
   assert.match(line(out, 'cost'), /\(a\) 1100035 numbers, \(b\) 3201024/);
-  assert.match(line(out, 'cost'), /\(a\) 3\.2550, \(b\) 3\.1000; seconds taken under: three trainings at once/);
+  assert.match(line(out, 'cost'), /\(a\) 3\.2550, \(b\) 3\.1000; on each seed: s1 \(a\) 3\.255 \(b\) 3\.100;.* s5 \(a\) 3\.255 \(b\) 3\.100; seconds taken under: three trainings at once/);
   out = card(['--only', 'cost', '--logs', logs(5, ds, { pa: '3.256', pb: '3.100' })]);
   assert.equal(status(out, 'cost'), 'RED');
   out = card(['--only', 'cost', '--logs', logs(5, ds.map((d) => -d), { pa: '3.000', pb: '3.100' })]);
@@ -219,4 +219,133 @@ test('the gradient: every worst under 0.01 GREEN with the worst printed; one at 
   out = card(['--only', 'gradient,v6-shape'], { SCORECARD_GRADIENT_OUT: `${f}:101` });
   assert.equal(status(out, 'gradient'), 'RED');
   assert.equal(status(out, 'v6-shape'), 'RED');
+});
+
+// ---- the kernel's lines on a made engine/kernel: a gate and a plantsrsn.mjs that answer as the real ones print
+// FAKE_CALLS sets the control's T1 count of calls equal (of 6). A fault named *_missed turns nothing red; a fault named
+// byte_* is a one-byte fault (no module, read --from its directory); the others turn T1 or T3 red as named.
+function fakeKernel(names) {
+  const k = tmp(), reason = path.join(k, 'reason');
+  fs.mkdirSync(reason);
+  fs.writeFileSync(path.join(k, 'plantsrsn.mjs'), [
+    'import fs from "node:fs";',
+    'const RS = 0, x = 0;',
+    'const plants = [',
+    ...names.map((n) => `  ['${n}', 'a fault', [[RS, x]]],`),
+    '];',
+    'const a = process.argv.slice(2); const n = a[a.length - 1];',
+    'if (!a.includes("--build-only")) { console.log("the scorecard runs one fault at a time"); process.exit(3); }',
+    'fs.mkdirSync(`build/plantrsn_${n}`, { recursive: true });',
+    'fs.writeFileSync(n.startsWith("byte_") ? `build/plantrsn_${n}/pins.json` : `build/plantrsn_${n}/kernel_rsn.wasm`, n);',
+    'console.log("planted faults built: 1/1");'].join('\n'));
+  fs.writeFileSync(path.join(k, 'gatersn.mjs'), [
+    'const a = process.argv.slice(2), arg = a.join(" ");',
+    'const calls = a.length ? 6 : Number(process.env.FAKE_CALLS ?? 6);',
+    'let t1 = "PASS", t3 = "PASS";',
+    'if (a.length && !/_missed/.test(arg)) { if (/t3/.test(arg)) t3 = "FAIL (t3)"; else t1 = "FAIL (t1)"; }',
+    'console.log(`T1 bits: ${t1}\\n  T1 read: ${calls} of 6 calls of 2 scripts equal the pins\\nT3 the counter: ${t3}`);',
+    'const red = [t1, t3].filter((t) => t !== "PASS").length;',
+    'console.log(`rsn kernel gates: ${3 - red}/3`);',
+    'process.exit(red ? 1 : 0);'].join('\n'));
+  return reason;
+}
+// a PATH dir with node and, when given, a wasm-tools whose --version prints the given text
+function binWith(wasmVersion) {
+  const bin = tmp();
+  fs.symlinkSync(process.execPath, path.join(bin, 'node'));
+  if (wasmVersion) { fs.writeFileSync(path.join(bin, 'wasm-tools'), `#!/bin/sh\necho "${wasmVersion}"\n`); fs.chmodSync(path.join(bin, 'wasm-tools'), 0o755); }
+  return bin;
+}
+// a slot wrapper that writes each command it is given to a file, then runs it
+function fakeSlot() {
+  const d = tmp(), f = path.join(d, 'slot'), calls = path.join(d, 'calls');
+  fs.writeFileSync(f, `#!/bin/sh\necho "$*" >> "${calls}"\nexec "$@"\n`);
+  fs.chmodSync(f, 0o755);
+  return { f, calls: () => (fs.existsSync(calls) ? fs.readFileSync(calls, 'utf8').trim().split('\n') : []) };
+}
+function kcard(args, reason, { standin = true, real = false, extra = {} } = {}) {
+  const bin = binWith(real ? 'wasm-tools 1.219.1' : null);
+  const e = { SCORECARD_REASON_DIR: reason, PATH: `${bin}:/usr/bin:/bin`, ...extra };
+  if (standin) e.SCORECARD_WASM_STANDIN = binWith('wasm-tools shim 0 (jco 1.44.0)');
+  return card(args, e);
+}
+
+test('the kernel\'s planted faults: --quick skips them as NOT RUN; with the stand-in GREEN labelled as the stand-in', () => {
+  const reason = fakeKernel(['p_t1', 'p_t3', 'byte_one']);
+  let out = kcard(['--only', 'plants', '--quick', '--plants'], reason);
+  assert.equal(status(out, 'plants'), 'NOT RUN');
+  assert.match(line(out, 'plants'), /skipped by --quick/);
+  out = kcard(['--only', 'kernel-gate,plants', '--plants'], reason);
+  assert.equal(status(out, 'plants'), 'GREEN with the stand-in (parse and print through jco; validate without the feature list)');
+  assert.match(line(out, 'plants'), /3\/3 caught/);
+  assert.equal(status(out, 'kernel-gate'), 'GREEN with the stand-in (parse and print through jco; validate without the feature list)');
+  assert.match(line(out, 'kernel-gate'), /6 of 6 pinned calls equal; rsn kernel gates 3\/3/);
+});
+
+test('the kernel\'s lines with a wasm-tools that is not the stand-in print plain GREEN', () => {
+  const reason = fakeKernel(['p_t1', 'p_t3']);
+  const out = kcard(['--only', 'kernel-gate,plants', '--plants'], reason, { standin: false, real: true });
+  assert.equal(status(out, 'kernel-gate'), 'GREEN');
+  assert.equal(status(out, 'plants'), 'GREEN');
+});
+
+test('the kernel\'s planted faults: a fault nothing catches RED and named; a test no fault turns red RED; each fault its own slot commands', () => {
+  let out = kcard(['--only', 'plants', '--plants'], fakeKernel(['p_t1', 'p_t3', 'q_missed']));
+  assert.equal(status(out, 'plants'), 'RED');
+  assert.match(line(out, 'plants'), /2\/3 caught.*missed: q_missed \(exit 0, red none\)/);
+  out = kcard(['--only', 'plants', '--plants'], fakeKernel(['p_t1', 'p_t1b']));
+  assert.equal(status(out, 'plants'), 'RED');
+  assert.match(line(out, 'plants'), /2\/2 caught.*no fault turns T3 red/);
+  const slot = fakeSlot();
+  out = kcard(['--only', 'plants', '--plants'], fakeKernel(['p_t1', 'p_t3', 'byte_one']), { extra: { SCORECARD_SLOT: slot.f } });
+  assert.equal(status(out, 'plants').startsWith('GREEN'), true);
+  const calls = slot.calls();
+  // the control, then a build and a gate for each fault: seven commands, none of them the whole suite
+  assert.equal(calls.length, 7, calls.join('\n'));
+  assert.equal(calls.filter((c) => /plantsrsn\.mjs --build-only \S+$/.test(c)).length, 3);
+  assert.ok(calls.includes('node gatersn.mjs --from build/plantrsn_byte_one'), calls.join('\n'));
+  assert.ok(calls.includes('node gatersn.mjs build/plantrsn_p_t1/kernel_rsn.wasm'), calls.join('\n'));
+});
+
+test('the kernel\'s gate: fewer pinned calls equal than pinned is RED, and the planted faults read no verdict on it', () => {
+  const out = kcard(['--only', 'kernel-gate,plants', '--plants'], fakeKernel(['p_t1', 'p_t3']), { extra: { FAKE_CALLS: '5' } });
+  assert.equal(status(out, 'kernel-gate'), 'RED');
+  assert.match(line(out, 'kernel-gate'), /5 of 6 pinned calls equal/);
+  assert.equal(status(out, 'plants'), 'RED');
+  assert.match(line(out, 'plants'), /the control is not green/);
+});
+
+test('the beat counts only the unended runs of (a) and (b) on seeds 1 to 5 at 1,500 steps, in the singular for one', () => {
+  const ds = [469, 300, 512, 410, 380];
+  const dir = logs(4, ds);
+  const head = (arm, seed, n) => `F2 arm ${arm} s${seed}: 1100035 numbers, ${n} steps of ${n}\narm ${arm} s${seed} step 0 8.103 bits/byte |g| 1.0 3s\n`;
+  fs.writeFileSync(path.join(dir, 'b5.log'), head('b', 5, 1500));
+  fs.writeFileSync(path.join(dir, 'x9-f.log'), head('f', 9, 500));
+  fs.writeFileSync(path.join(dir, 'x9-a.log'), head('a', 9, 1500));
+  let out = card(['--only', 'beat', '--logs', dir]);
+  assert.match(line(out, 'beat'), /4 of 5 seeds paired \(1 run of \(a\) or \(b\) on seeds 1 to 5 not ended\)/);
+  fs.writeFileSync(path.join(dir, 'a5.log'), head('a', 5, 1500));
+  out = card(['--only', 'beat', '--logs', dir]);
+  assert.match(line(out, 'beat'), /\(2 runs of \(a\) or \(b\) on seeds 1 to 5 not ended\)/);
+});
+
+test('per weight and per second: the seconds a step printed for each seed beside the mean', () => {
+  const dir = tmp(), ds = [469, 300, 512, 410, 380];
+  for (let s = 1; s <= 5; s++) { log(dir, `a${s}`, 'a', s, 300, `3.${s}00`); log(dir, `b${s}`, 'b', s, 300 + ds[s - 1], `3.${s}50`); }
+  const out = card(['--only', 'cost', '--logs', dir]);
+  assert.match(line(out, 'cost'), /on each seed: s1 \(a\) 3\.100 \(b\) 3\.150; s2 \(a\) 3\.200 \(b\) 3\.250; s3 .* s5 \(a\) 3\.500 \(b\) 3\.550; bits/);
+});
+
+test('the same seed: a log that has not ended is NOT RUN when its step lines so far agree, RED when they differ', () => {
+  const dir = tmp();
+  log(dir, 'r1', 'a', 1, 300);
+  const p = (n) => path.join(dir, `${n}.log`);
+  const full = fs.readFileSync(p('r1'), 'utf8');
+  fs.writeFileSync(p('u1'), full.split('\n').slice(0, 3).join('\n') + '\n');
+  let out = card(['--only', 'same-logs', '--same', p('r1'), p('u1')]);
+  assert.equal(status(out, 'same-logs'), 'NOT RUN');
+  assert.match(line(out, 'same-logs'), /a run has not ended .*first 2 step lines equal/);
+  fs.writeFileSync(p('u2'), full.split('\n').slice(0, 3).join('\n').replace('step 25 4.281', 'step 25 4.282') + '\n');
+  out = card(['--only', 'same-logs', '--same', p('r1'), p('u2')]);
+  assert.equal(status(out, 'same-logs'), 'RED');
 });

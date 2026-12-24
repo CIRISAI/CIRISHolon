@@ -25,9 +25,22 @@ const PLANTS = [
   ['reader_null_unread', 'the null taken as refused unread', "m1.every((o) => o.word !== 'CLOSED')", 'm1.length > 0'],
   ['gradient_bar', 'the gradient read against 0.1 for 0.01', "awk '$1 + 0 >= 0.01'", "awk '$1 + 0 >= 0.1'"],
   ['v6_bound', 'v6\'s shape read without its bound', 'lt "$rel" 0.000244140625', 'lt "$rel" 1'],
+  // the reviewer's faults of 2026-12-24 and the per-fault plants loop
+  ['quick_plants', 'the kernel\'s planted faults run under --quick', 'elif [ "$QUICK" = 1 ]; then emit "NOT RUN" plants', 'elif false; then emit "NOT RUN" plants'],
+  ['standin_plain_green', 'a check made with the stand-in printed plain GREEN', 'greenword() { if [ "$WT_MODE" = standin ]; then', 'greenword() { if false; then'],
+  ['gate_count_unread', 'the gate\'s pinned calls equal not read against the count pinned', '[ "$GATE_RC" = 0 ] && [ -n "$calls" ] && [ "$a" = "$b" ] &&', '[ "$GATE_RC" = 0 ] && [ -n "$calls" ] &&'],
+  ['plants_control_unread', 'the planted faults read on a control that is not green', 'if ! gate_green; then emit RED plants', 'if false; then emit RED plants'],
+  ['plants_first_only', 'only the first planted fault run', 'for nm in "${PNAMES[@]}"; do', 'for nm in "${PNAMES[@]:0:1}"; do'],
+  ['plants_never_unread', 'a test no fault turns red left unread', '[ "$caught" = "$total" ] && [ -z "$never" ]; then', '[ "$caught" = "$total" ]; then'],
+  ['plants_byte_as_module', 'a one-byte fault read as a module', 'garg=(--from "build/plantrsn_$nm")', 'garg=("build/plantrsn_$nm/kernel_rsn.wasm")'],
+  ['beat_unended_all', 'the beat counts every unended log', "UNENDED=\"$(grep -cE '^not ended: .* \\(arm [ab] s[1-5], 1500 steps of 1500,' <<<\"$PAIRED\")\"", "UNENDED=\"$(grep -c '^not ended:' <<<\"$PAIRED\")\""],
+  ['cost_per_seed_absent', 'the seconds a step not printed for each seed', 'on each seed:${per:- none}', ''],
+  ['same_unended_red', 'a pair with an unended log printed RED', 'if [ "$ok" = 1 ] && [ "$open" = 1 ]; then emit "NOT RUN" same-logs', 'if false; then emit "NOT RUN" same-logs'],
 ];
 
-const tests = (script) => spawnSync(process.execPath, [TESTS], { encoding: 'utf8', env: { ...process.env, SCORECARD: script, SCORECARD_REASON_DIR: HERE } });
+// each run of the tests is its own slot command when PLANTS_SLOT names the slot wrapper (SLOTS=2)
+const SLOT = process.env.PLANTS_SLOT ? [process.env.PLANTS_SLOT, process.execPath] : [process.execPath];
+const tests = (script) => spawnSync(SLOT[0], [...SLOT.slice(1), TESTS], { encoding: 'utf8', env: { ...process.env, SLOTS: '2', SCORECARD: script, SCORECARD_REASON_DIR: HERE } });
 const red = (r) => r.stdout.split('\n').filter((l) => /^not ok \d+ - /.test(l)).map((l) => l.replace(/^not ok \d+ - /, ''));
 
 const c = tests(path.join(HERE, 'scorecard.sh'));

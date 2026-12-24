@@ -28,7 +28,9 @@ export const PLANTS = [
     'ws.push(((dec) => whole(a.w[1], dec) - whole(a.w[0], dec) - (whole(b.w[1], dec) - whole(b.w[0], dec)))(Math.max(...[...a.w, ...b.w].map(decimals))));'],
 ];
 
-const tests = (script) => spawnSync(process.execPath, [TESTS], { encoding: 'utf8', env: { ...process.env, F2STATS: script } });
+// each run of the tests is its own slot command when PLANTS_SLOT names the slot wrapper (SLOTS=2)
+const SLOT = process.env.PLANTS_SLOT ? [process.env.PLANTS_SLOT, process.execPath] : [process.execPath];
+const tests = (script) => spawnSync(SLOT[0], [...SLOT.slice(1), TESTS], { encoding: 'utf8', env: { ...process.env, SLOTS: '2', F2STATS: script } });
 const red = (r) => r.stdout.split('\n').filter((l) => /^not ok \d+ - /.test(l)).map((l) => l.replace(/^not ok \d+ - /, ''));
 
 const c = tests(path.join(HERE, 'f2stats.mjs'));

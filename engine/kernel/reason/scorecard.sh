@@ -7,7 +7,7 @@
 #          [--same-weights FILE1 FILE2]... [--valid TinyStories-valid.txt] [--score SCORING_TEXT] [--load-note TEXT]
 #          [--quick] [--plants] [--only ID,ID,...] [--scratch DIR]
 #   --quick   skip every check over a minute (the gate, the rebuilds, the gradient, the reader's runs) as NOT RUN
-#   --plants  run the kernel's planted faults (about 30 minutes; NOT RUN without it)
+#   --plants  run the kernel's planted faults, one slot command a fault (about 50 minutes in all; NOT RUN without it)
 #   --only    print and count only the named lines: kernel-gate kernel-rebuild plants gradient v6-shape f1 beat
 #             cost reader-digests reader-outputs kernel-alone data same-logs same-weights ships
 # environment:
@@ -91,24 +91,33 @@ kcopy() {
   fi
 }
 
+# the gate on the committed module, run once: the kernel-gate line and the planted faults' control read it
+GATE_OUT="$SCR/gatersn.out"; GATE_RC=""
+gate_run() {
+  if [ -z "$GATE_RC" ]; then
+    kcopy
+    (cd "$KCOPY" && PATH="$WT_PATH" slot node gatersn.mjs) >"$GATE_OUT" 2>&1; GATE_RC=$?
+  fi
+}
+# the control is green: exit 0, the T1 count of pinned calls equal of the count pinned, and the gate's tally whole
+gate_green() {
+  local calls tally a b p q
+  calls="$(grep -oE 'T1 read: [0-9]+ of [0-9]+ calls' "$GATE_OUT" | head -1 | grep -oE '[0-9]+ of [0-9]+')"
+  tally="$(grep -oE '^rsn kernel gates: [0-9]+/[0-9]+$' "$GATE_OUT" | tail -1 | grep -oE '[0-9]+/[0-9]+')"
+  a="${calls%% of *}"; b="${calls##* of }"; p="${tally%%/*}"; q="${tally##*/}"
+  GATE_TXT="the kernel's gate: ${calls:-no T1 count} pinned calls equal; rsn kernel gates ${tally:-not reached} (exit $GATE_RC)"
+  [ "$GATE_RC" = 0 ] && [ -n "$calls" ] && [ "$a" = "$b" ] && [ -n "$tally" ] && [ "$p" = "$q" ]
+}
+
 if selected kernel-gate; then
   CMD="node gatersn.mjs (in a scratch copy of engine/kernel)"
   if [ "$WT_MODE" = none ]; then emit "NOT RUN" kernel-gate "the kernel's gate: $WT_WHY" "$CMD"
   elif ! have node; then emit "NOT RUN" kernel-gate "the kernel's gate: node is not on PATH" "$CMD"
   elif [ "$QUICK" = 1 ]; then emit "NOT RUN" kernel-gate "the kernel's gate: over a minute, skipped by --quick" "$CMD"
   else
-    kcopy
-    out="$SCR/gatersn.out"
-    (cd "$KCOPY" && PATH="$WT_PATH" slot node gatersn.mjs) >"$out" 2>&1; rc=$?
-    calls="$(grep -oE 'T1 read: [0-9]+ of [0-9]+ calls' "$out" | head -1 | grep -oE '[0-9]+ of [0-9]+')"
-    tally="$(grep -oE '^rsn kernel gates: [0-9]+/[0-9]+$' "$out" | tail -1 | grep -oE '[0-9]+/[0-9]+')"
-    a="${calls%% of *}"; b="${calls##* of }"; p="${tally%%/*}"; q="${tally##*/}"
-    txt="the kernel's gate: ${calls:-no T1 count} pinned calls equal; rsn kernel gates ${tally:-not reached} (exit $rc)"
-    if [ "$rc" = 0 ] && [ -n "$calls" ] && [ "$a" = "$b" ] && [ -n "$tally" ] && [ "$p" = "$q" ]; then
-      emit "$(greenword)" kernel-gate "$txt" "$CMD"
-    else
-      emit RED kernel-gate "$txt; red: $(grep -E '^T[0-9]+a? [^:]*: FAIL' "$out" | cut -c1-200 | tr '\n' ';')" "$CMD"
-    fi
+    gate_run
+    if gate_green; then emit "$(greenword)" kernel-gate "$GATE_TXT" "$CMD"
+    else emit RED kernel-gate "$GATE_TXT; red: $(grep -E '^T[0-9]+a? [^:]*: FAIL' "$GATE_OUT" | cut -c1-200 | tr '\n' ';')" "$CMD"; fi
   fi
 fi
 
@@ -132,19 +141,41 @@ if selected kernel-rebuild; then
 fi
 
 # ---------------------------------------------------------------- the tests can fail
+# One fault at a time, each its own slot command (a build, then the gate on it), as plantsrsn.mjs makes them:
+# node plantsrsn.mjs --build-only NAME writes build/plantrsn_NAME/, then gatersn.mjs reads the planted module
+# (or, for a one-byte fault, --from that directory). Caught as plantsrsn.mjs reads it: the gate reached its last
+# line, exit 1 and a test red. The control is the gate on the committed module, green before any verdict is read.
 if selected plants; then
-  CMD="node plantsrsn.mjs --jobs 1 (in the scratch copy)"
-  if [ "$PLANTS" != 1 ]; then emit "NOT RUN" plants "the kernel's planted faults: about 30 minutes, run with --plants" "$CMD"
+  CMD="for each fault of plantsrsn.mjs: node plantsrsn.mjs --build-only NAME, then node gatersn.mjs on build/plantrsn_NAME, each through the slot (in the scratch copy)"
+  if [ "$PLANTS" != 1 ]; then emit "NOT RUN" plants "the kernel's planted faults: about 50 minutes, run with --plants" "$CMD"
+  elif [ "$QUICK" = 1 ]; then emit "NOT RUN" plants "the kernel's planted faults: over a minute, skipped by --quick" "$CMD"
   elif [ "$WT_MODE" = none ]; then emit "NOT RUN" plants "the kernel's planted faults: $WT_WHY" "$CMD"
+  elif ! have node; then emit "NOT RUN" plants "the kernel's planted faults: node is not on PATH" "$CMD"
   else
-    kcopy
-    out="$SCR/plantsrsn.out"
-    (cd "$KCOPY" && PATH="$WT_PATH" slot node plantsrsn.mjs --jobs 1) >"$out" 2>&1; rc=$?
-    tally="$(grep -oE '^planted faults caught: [0-9]+/[0-9]+$' "$out" | tail -1 | grep -oE '[0-9]+/[0-9]+')"
-    p="${tally%%/*}"; q="${tally##*/}"
-    txt="the kernel's planted faults: ${tally:-no tally} caught (exit $rc)$(grep -E '^no fault turns' "$out" | sed 's/^/; /')"
-    if [ "$rc" = 0 ] && [ -n "$tally" ] && [ "$p" = "$q" ] && [ "$q" -gt 0 ]; then emit "$(greenword)" plants "$txt" "$CMD"
-    else emit RED plants "$txt; missed: $(grep -E '^MISSED' "$out" | cut -d' ' -f2 | tr '\n' ' ')" "$CMD"; fi
+    gate_run
+    if ! gate_green; then emit RED plants "the kernel's planted faults: the control is not green, no verdict read ($GATE_TXT)" "$CMD"
+    else
+      kcopy
+      PD="$SCR/plants"; mkdir -p "$PD"
+      mapfile -t PNAMES < <(sed -nE "s/^  \['([a-z0-9_]+)', '.*/\1/p" "$KCOPY/plantsrsn.mjs")
+      caught=0; missed=""; seen=" "
+      for nm in "${PNAMES[@]}"; do
+        (cd "$KCOPY" && PATH="$WT_PATH" slot node plantsrsn.mjs --build-only "$nm") >"$PD/$nm.build" 2>&1; brc=$?
+        if [ "$brc" != 0 ]; then missed="$missed $nm (build exit $brc)"; continue; fi
+        if [ -f "$KCOPY/build/plantrsn_$nm/kernel_rsn.wasm" ]; then garg=("build/plantrsn_$nm/kernel_rsn.wasm"); else garg=(--from "build/plantrsn_$nm"); fi
+        (cd "$KCOPY" && PATH="$WT_PATH" slot node gatersn.mjs "${garg[@]}") >"$PD/$nm.gate" 2>&1; grc=$?
+        reds="$(sed -nE 's/^(T[0-9]+a?) [^:]*: FAIL.*/\1/p' "$PD/$nm.gate" | tr '\n' ' ')"
+        if [ "$grc" = 1 ] && grep -qE '^rsn kernel gates: [0-9]+/[0-9]+$' "$PD/$nm.gate" && [ -n "$reds" ]; then
+          caught=$((caught + 1)); for t in $reds; do seen="$seen$t "; done
+        else missed="$missed $nm (exit $grc, red ${reds:-none})"; fi
+      done
+      tests="$(sed -nE 's/^(T[0-9]+a?) [^:]*: (PASS|FAIL).*/\1/p' "$GATE_OUT" | tr '\n' ' ')"
+      never=""; for t in $tests; do [[ "$seen" == *" $t "* ]] || never="$never $t"; done
+      total="${#PNAMES[@]}"
+      txt="the kernel's planted faults: $caught/$total caught, each its own slot command (outputs in $PD)${never:+; no fault turns$never red}"
+      if [ "$total" -gt 0 ] && [ "$caught" = "$total" ] && [ -z "$never" ]; then emit "$(greenword)" plants "$txt" "$CMD"
+      else emit RED plants "$txt; missed:${missed:- none}" "$CMD"; fi
+    fi
   fi
 fi
 
@@ -222,7 +253,9 @@ if selected beat || selected cost; then
     BEAT_ANS="$(sed -nE 's/^answer: //p' <<<"$PAIRED")"
     BEAT_NUM="no seed paired"
     [ "$BEAT_N" -gt 0 ] && BEAT_NUM="mean d $(sed -nE 's/^  mean d = //p' <<<"$PAIRED"), twice the standard error $(sed -nE 's/^  twice the standard error = //p' <<<"$PAIRED"); scores $(sed -nE 's/^  seed ([0-9]+): b_X = (\S+), b_Y = (\S+),.*/s\1 a \2 b \3/p' <<<"$PAIRED" | tr '\n' ';')"
-    UNENDED="$(grep -c '^not ended:' <<<"$PAIRED")"
+    # the unended runs this read waits on: arms (a) and (b), seeds 1 to 5, the 1,500-step recipe
+    UNENDED="$(grep -cE '^not ended: .* \(arm [ab] s[1-5], 1500 steps of 1500,' <<<"$PAIRED")"
+    UNWORD="$( [ "$UNENDED" = 1 ] && echo "1 run of (a) or (b) on seeds 1 to 5 not ended" || echo "$UNENDED runs of (a) or (b) on seeds 1 to 5 not ended")"
   fi
 fi
 if selected beat; then
@@ -230,7 +263,7 @@ if selected beat; then
   if [ "${#LOGS[@]}" = 0 ]; then emit "NOT RUN" beat "the beat pays: no run logs given with --logs" "$CMD"
   elif ! have node; then emit "NOT RUN" beat "the beat pays: node is not on PATH" "$CMD"
   elif [ "$BEAT_N" -lt 5 ]; then
-    emit "NOT RUN" beat "the beat pays: n of 5 seeds: $BEAT_N of 5 seeds paired ($UNENDED logs not ended); so far: ${BEAT_ANS:-none}; $BEAT_NUM" "$CMD"
+    emit "NOT RUN" beat "the beat pays: n of 5 seeds: $BEAT_N of 5 seeds paired ($UNWORD); so far: ${BEAT_ANS:-none}; $BEAT_NUM" "$CMD"
   elif [[ "$BEAT_ANS" == *") at 1500 is under ("* ]]; then emit GREEN beat "the beat pays: $BEAT_ANS; $BEAT_NUM" "$CMD"
   else emit RED beat "the beat pays: $BEAT_ANS; $BEAT_NUM" "$CMD"; fi
 fi
@@ -249,8 +282,10 @@ if selected cost; then
       fc="$( (cd "$ENGINE" && slot env RUSTC_WRAPPER= CARGO_BUILD_JOBS=2 CARGO_INCREMENTAL=0 cargo run -q --release -p holon-reason-train --example f2 -- count) 2>/dev/null | sed -nE 's/^arm +([ab]): +([0-9]+) numbers.*/\1 \2/p' | tr '\n' ' ')"
       fc="; f2 count: ${fc:-none}"
     fi
+    per="$(awk '{ k[$2] = k[$2] + ($1 == "a" ? 1 : 2); t[$1 " " $2] = $4 } END { for (s = 1; s <= 5; s++) if (k[s] == 3) printf " s%d (a) %s (b) %s;", s, t["a " s], t["b " s] }' <<<"$tab")"
+    per="${per%;}"
     load="${LOADNOTE:+; seconds taken under: $LOADNOTE}"
-    txt="per weight and per second: (a) ${na:-?} numbers, (b) ${nb:-?}$fc; seconds a step, mean over the $cnt seeds both arms ended: (a) $sa, (b) $sb$load; bits: ${BEAT_ANS:-none}"
+    txt="per weight and per second: (a) ${na:-?} numbers, (b) ${nb:-?}$fc; seconds a step, mean over the $cnt seeds both arms ended: (a) $sa, (b) $sb; on each seed:${per:- none}$load; bits: ${BEAT_ANS:-none}"
     if [ "$cnt" -lt 5 ]; then emit "NOT RUN" cost "$txt; n of 5 seeds: $cnt of 5 seeds" "$CMD"
     elif [[ "$BEAT_ANS" == *") at 1500 is under ("* ]] && le "$sa" "$(awk -v b="$sb" 'BEGIN { printf "%.6f", b * 1.05 }')"; then emit GREEN cost "$txt; (a)'s seconds at most (b)'s times 1.05" "$CMD"
     else emit RED cost "$txt; the claim is (a) under (b) on bits with (a)'s seconds at most (b)'s times 1.05" "$CMD"; fi
@@ -373,7 +408,7 @@ if selected same-logs; then
   CMD="every step line's bits and the final score of each --same pair compared"
   if [ "${#SAME[@]}" = 0 ]; then emit "NOT RUN" same-logs "the same seed gives the same losses: no pair given with --same" "$CMD"
   else
-    ok=1; txt=""
+    ok=1; txt=""; open=0
     for ((i = 0; i < ${#SAME[@]}; i += 2)); do
       l1="${SAME[$i]}"; l2="${SAME[$((i + 1))]}"
       if [ ! -f "$l1" ] || [ ! -f "$l2" ]; then ok=0; txt="$txt $l1 / $l2: a file is absent;"; continue; fi
@@ -382,10 +417,16 @@ if selected same-logs; then
       f1="$(grep -E 'bits a character' "$l1" | tail -1 | sed -E 's/.*: ([0-9.]+) bits a character.*/\1/')"
       f2="$(grep -E 'bits a character' "$l2" | tail -1 | sed -E 's/.*: ([0-9.]+) bits a character.*/\1/')"
       k="$(grep -c . <<<"$s1")"
-      if [ -n "$s1" ] && [ "$s1" = "$s2" ] && [ -n "$f1" ] && [ "$f1" = "$f2" ]; then txt="$txt $(basename "$l1") = $(basename "$l2"): $k step lines equal, score $f1 = $f2;"
+      if [ -z "$f1" ] || [ -z "$f2" ]; then
+        # a run that has not ended: its step lines so far are compared, line for line, up to the shorter
+        n1="$(grep -c . <<<"$s1")"; n2="$(grep -c . <<<"$s2")"; m=$(( n1 < n2 ? n1 : n2 ))
+        if [ "$(head -n "$m" <<<"$s1")" = "$(head -n "$m" <<<"$s2")" ]; then open=1; txt="$txt $(basename "$l1") / $(basename "$l2"): a run has not ended (score ${f1:-none} against ${f2:-none}), its first $m step lines equal;"
+        else ok=0; txt="$txt $(basename "$l1") / $(basename "$l2"): step lines DIFFER in the first $m, a run has not ended;"; fi
+      elif [ -n "$s1" ] && [ "$s1" = "$s2" ] && [ -n "$f1" ] && [ "$f1" = "$f2" ]; then txt="$txt $(basename "$l1") = $(basename "$l2"): $k step lines equal, score $f1 = $f2;"
       else ok=0; txt="$txt $(basename "$l1") / $(basename "$l2"): step lines $( [ "$s1" = "$s2" ] && echo equal || echo DIFFER), score ${f1:-none} against ${f2:-none};"; fi
     done
-    if [ "$ok" = 1 ]; then emit GREEN same-logs "the same seed gives the same losses:$txt" "$CMD"; else emit RED same-logs "the same seed gives the same losses:$txt" "$CMD"; fi
+    if [ "$ok" = 1 ] && [ "$open" = 1 ]; then emit "NOT RUN" same-logs "the same seed gives the same losses: a run has not ended:$txt" "$CMD"
+    elif [ "$ok" = 1 ]; then emit GREEN same-logs "the same seed gives the same losses:$txt" "$CMD"; else emit RED same-logs "the same seed gives the same losses:$txt" "$CMD"; fi
   fi
 fi
 if selected same-weights; then

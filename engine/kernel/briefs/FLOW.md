@@ -133,7 +133,10 @@ evaluated as written (products and quotients before sums, operations of one rank
 `x − x = 0`, `clamp(x)` is `x < 0 ? 0 : (x > 1 ? 1 : x)`, a comparison with a NaN is false. Added here: the stores,
 the fluxes and the accounts are integers. Integer sums are of 64 bits and wrap. An integer in a floating
 expression is converted first, each on its own (`f64.convert_i64_s`); two integers are compared as integers.
-`N(x)`: when `abs(x) < 2^62` it is `i64.trunc_f64_s(f64.nearest(x))`; otherwise it is 0 and `bad ← bad + 1`. An
+`N(x)`: when `abs(x) < 2^62` it is `i64.trunc_f64_s(f64.nearest(x))`; otherwise it is 0 and `bad ← bad + 1`. The
+kernel takes it by one addition where `abs(x) < 2^51`: `x + 1.5·2^52` lies in `[2^52, 2^53]`, where a double's last
+place is 1, so the sum is rounded to the nearest integer, ties to even, and its bits less those of `1.5·2^52` are
+that integer, the same one for every such `x`. An
 account is an integer of 128 bits in two words, the low one first: `A += x` adds the 64-bit `x` with its sign
 (`lo ← lo + x`; `hi ← hi + (x >>s 63) + (lo <u x ? 1 : 0)`, the comparison after the sum). The only operations are
 `+ − × ÷`, the square root, `floor`, `abs`, `nearest` and the conversions.
@@ -393,6 +396,29 @@ N(q·S18)`; `E[c] += x`; `guard += x`; `guards ← guards + 1`.
 A tick of `dt`: `vel`; `carry(dt)`; `vel`; `read`; `kick(dt)`; `exch(dt)`; `cond(dt)` where `heat > 0`; `guard`;
 `time ← time + dt`; `ticks ← ticks + 1`.
 
+**B10a. The layers at rest** (the kernel's way through a tick; the referee runs every layer, and the two give the
+same bits). A layer is *still* when every composite of it has `M = 0`, `E = 0`, `ST = 0` and `LPH = −1`, and every
+face of it, its lower z faces and its level faces, has momentum 0 and velocity `+0.0`. When a tick begins, a layer
+is *at rest* where it and the two layers on each side of it, those the box has, are still. The tick leaves a layer
+at rest out of every pass and does for it what the passes would: in the read, `P ← pamb` and `PL ← pamb` for each
+of its composites; in the kick, `pw0 += IX` and `pw1 += IX` once for each of its `ny` rows, `pw2 += IY` and
+`pw3 += IY` once for each of its `nx` columns, `pw4 += IZ` once for each composite where it is the floor's layer
+and `pw5 += IZ` where it is the top's, with `IX = N(dt/dx·pamb·S30)`, `IY = N(dt/dy·pamb·S30)` and `IZ =
+N(dt/dz·pamb·S30)`. Two scratch arrays are set for the layers beside it: the fluxes `FMZ` and `FEZ` through its
+lower z faces are 0 where the layer under it is not at rest, and its `IZ` is the value above where the layer over
+it is not at rest. Conduction's `E += HQ` leaves the layer out. The set of layers at rest is in no word of memory
+and is empty outside a tick.
+
+Why no bit moves. A pass at a still composite whose neighbours are still adds 0 to every store and to every
+account but the walls': its faces carry no mass, so every flux, every carried momentum and every medium's term is
+`N(0)`; a thin face's momentum, 0, goes to `tp` with the two impulses of its composites, which are equal and
+cancel; the read writes an empty composite's words again, of which only `P` and `PL` follow the medium; an empty
+composite conducts nothing and no guard holds it. Within one tick water reaches at most two layers past a layer
+that is not still: the transport moves it one layer, and steam leaves a composite the read has just found full
+for the one above. Momentum reaches the faces of those two layers: a composite the read finds full moves half its
+mass to its upper face, and the kick acts on a face with mass on either side. Falling water reaches one layer.
+So a layer with two still layers on each side sees still neighbours through the whole tick.
+
 **B11. The calls.** Each is refused with code 4 unless `fl5 = 1`, but `f_begin` (B3); then with code 3 for an
 integer out of its range; then with code 2 for a number.
 
@@ -590,7 +616,7 @@ brief; its reading is beside it.
 |---|---|
 | F0 the referee | (a) `pins5f.json` is what this flow computes, and `pins5p.json`, written again by the changed referee, is byte-unchanged (the pin files from `pins5.json` to `pins5t.json` are written again by W0, C0 and the CI blocks of their tiers); (b) each of the five ledgers is 0 after every call of every script, scene and `refuse`, in the referee's own 128 bits; (c) at every record of every script and scene but `off5` and `clip5` the digest and the ticks are `ref5f.json`'s; (d) no kept number is a NaN after any call of any script but `off5` and `clip5`. Beside them: `refuse` gives B13's returns and codes and no refused call moves a kept number, and the referee's four planted faults (B15) are caught |
 | F1 bits | the module equals the referee's pins: the chain at every record of every short script and of `refuse`; every record in full, of every script and scene |
-| F2 nothing moved | the five older modules and their fragments are the committed bytes; `gate5p.mjs --no-cost` on `kernel_s5f.wasm` reads P1 to P7 green; in every script the memory below 0x4110000 is, after the last call, what it was after the boot but for the reader's words at `$PH5`; every byte of the flow's words that B2 does not name is 0; every entry of a kept array past the box's is 0 |
+| F2 nothing moved | the five older modules and their fragments are the committed bytes; `gate5p.mjs --no-cost` on `kernel_s5f.wasm` reads P1 to P6 green (its P7 is the phases module's regime, 1,041 pages and its own exports; this module's is F13); in every script the memory below 0x4110000 is, after the last call, what it was after the boot but for the reader's words at `$PH5`; every byte of the flow's words that B2 does not name is 0; every entry of a kept array past the box's is 0 |
 | F3 the ledgers | after every call of every short script, and at every record of every scene: the five ledgers summed by the gate in its own integers from the stores, the accounts and the bases in memory are each 0, and `f_book` reads the same |
 | F4 rest | `rest9` at its end: every `PX` and `PY` is 0; no `PZ` is over 2 units in size (1); `weightLaw ≤ 1e-10` (8.5e-13): a face at rest leaves its two pressures apart by under 1.5 units of impulse a tick, 1.4e-5 Pa, which over the pool's faces is under 1e-10 of the least pressure; every composite within 1e-6 K of 300 K (1.1e-12 K) |
 | F5 waves | `wave9` and `wave15`, with `x` the centre of mass after every tick and `bar = 0.5·(π/n)²`, half the square of the wave's phase across one composite (6.1% and 2.2%): five periods or more after 8 s; their mean within `bar` of `T = 2π/sqrt(G0·κ·tanh(κ·H))`, `κ = π/L`, `L = n·dx`, `H = 0.5·n·dz`, 45.663 s (1.04% and 0.42% under); every period within `bar` of the mean; the greatest `abs(x)` of the first `T` after 8 s within `bar` of `(0.5/G0)·L²/(12·H)·(96/π⁴)·sqrt(2·(1 − cos(2π·8/T)))`, the first mode of a basin pushed for 8 s, 10.372 m (10.321 m and 10.363 m); the greatest of the sixth `T` at least half the first's (0.81 and 0.86); no ice, no steam, every composite within 1 K of 300 K |

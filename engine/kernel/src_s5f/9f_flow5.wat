@@ -19,6 +19,12 @@
 ;; A TICK (B10): the velocities; the transport; the velocities; the read; the kick; the exchange; conduction
 ;; where the clock of heat is over 0; the guards.
 ;;
+;; LAYERS AT REST (B10a): a layer is still when its composites hold no mass and no energy and are empty as a
+;; read left them, and its faces hold no momentum and no velocity. A layer with two still layers on each side
+;; is at rest for the tick: every pass leaves it at its loop's head ($fQ), and does for it only what the pass
+;; would have done: P and PL follow the medium's pressure (the read), and the walls take its composites'
+;; impulses (the kick). The bits are the ones a tick over every layer gives.
+;;
 ;; ARITHMETIC (section 4 of the brief): brief 3's doubles, one IEEE operation at a time, an expression
 ;; evaluated as written. An integer in a floating expression is converted first, each on its own. Integer sums
 ;; are of 64 bits and wrap. N(x) is $f_n: the nearest integer where abs(x) < 2^62, else 0 and bad + 1.
@@ -46,6 +52,8 @@
 ;; a sum of 128 bits in the making (f_book, the pool's bases): the low word and the high. No reading shows them.
 (global $fLo (mut i64) (i64.const 0))
 (global $fHi (mut i64) (i64.const 0))
+;; the layers at rest in the tick that is running (B10a), bit k for layer k; 0 outside a tick. No reading shows it.
+(global $fQ (mut i32) (i32.const 0))
 
 ;; ---------------------------------------------------------------------------------------------
 ;; small helpers
@@ -58,13 +66,21 @@
   (i32.const -2))
 
 ;; $f_n(x) -> i64: N(x). The nearest integer, ties to even, where abs(x) < 2^62; else 0, and bad + 1.
+;; Where abs(x) < 2^51 one addition gives it: x + 1.5 2^52 lies in [2^52, 2^53], where a double's last place is
+;; 1, so the sum is rounded to the nearest integer, ties to even, and its bits are those of 1.5 2^52,
+;; 0x4338000000000000, plus that integer. The same integer as the two operations below give, for every such x.
 (func $f_n (param $x f64) (result i64)
-  (if (result i64) (f64.lt (f64.abs (local.get $x)) (f64.const 4611686018427387904))
-    (then (i64.trunc_f64_s (f64.nearest (local.get $x))))
+  (if (result i64) (f64.lt (f64.abs (local.get $x)) (f64.const 0x1p51))
+    (then
+      (i64.sub (i64.reinterpret_f64 (f64.add (local.get $x) (f64.const 0x1.8p52)))
+        (i64.const 0x4338000000000000)))
     (else
-      (i64.store offset=224 (global.get $FW5)
-        (i64.add (i64.load offset=224 (global.get $FW5)) (i64.const 1)))  ;; bad
-      (i64.const 0))))
+      (if (result i64) (f64.lt (f64.abs (local.get $x)) (f64.const 4611686018427387904))
+        (then (i64.trunc_f64_s (f64.nearest (local.get $x))))
+        (else
+          (i64.store offset=224 (global.get $FW5)
+            (i64.add (i64.load offset=224 (global.get $FW5)) (i64.const 1)))  ;; bad
+          (i64.const 0))))))
 
 ;; $f_add(a, x): account a += x, the 64-bit x with its sign: lo <- lo + x; hi <- hi + (x >>s 63) + (lo <u x),
 ;; the comparison after the sum.
@@ -77,6 +93,14 @@
     (i64.add
       (i64.add (i64.load offset=528 (local.get $p)) (i64.shr_s (local.get $x) (i64.const 63)))
       (i64.extend_i32_u (i64.lt_u (local.get $lo) (local.get $x))))))
+
+;; $f_addn(a, x, n): account a += x, n times over.
+(func $f_addn (param $a i32) (param $x i64) (param $n i32)
+  (block $d (loop $l
+    (br_if $d (i32.eqz (local.get $n)))
+    (call $f_add (local.get $a) (local.get $x))
+    (local.set $n (i32.sub (local.get $n) (i32.const 1)))
+    (br $l))))
 
 ;; $f_wd(c) -> f64: the share of composite c's mass that rides its lower z face: 0.5 where it is full, else 1.0.
 (func $f_wd (param $c i32) (result f64)
@@ -197,6 +221,16 @@
   (local.set $sz8 (i32.shl (local.get $sz) (i32.const 3)))
   (block $kd (loop $kl
     (br_if $kd (i32.ge_u (local.get $k) (local.get $nz)))
+    (if (i32.and (i32.shr_u (global.get $fQ) (local.get $k)) (i32.const 1))
+      (then
+        ;; a layer at rest: its faces hold no momentum and no velocity, and the pass leaves them so
+        (local.set $c (i32.add (local.get $c) (local.get $sz)))
+        (local.set $c8 (i32.add (local.get $c8) (local.get $sz8)))
+        (local.set $fx
+          (i32.add (local.get $fx) (i32.add (local.get $sz8) (i32.shl (local.get $ny) (i32.const 3)))))
+        (local.set $fy (i32.add (local.get $fy) (i32.add (local.get $sz8) (local.get $nx8))))
+        (local.set $k (i32.add (local.get $k) (i32.const 1)))
+        (br $kl)))
     (local.set $j (i32.const 0))
     (block $jd (loop $jl
       (br_if $jd (i32.ge_u (local.get $j) (local.get $ny)))
@@ -375,6 +409,23 @@
   ;; ---- pass A: the fluxes
   (block $kd (loop $kl
     (br_if $kd (i32.ge_u (local.get $k) (local.get $nz)))
+    (if (i32.and (i32.shr_u (global.get $fQ) (local.get $k)) (i32.const 1))
+      (then
+        ;; a layer at rest: no flux through its faces. The layer under it, where that one is not at rest,
+        ;; reads the fluxes through this layer's lower z faces: they are 0
+        (if (local.get $k)
+          (then
+            (if (i32.eqz
+                  (i32.and (i32.shr_u (global.get $fQ) (i32.sub (local.get $k) (i32.const 1))) (i32.const 1)))
+              (then
+                (call $m_zero (i32.add (global.get $aFMZ) (local.get $c8)) (local.get $sz8))
+                (call $m_zero (i32.add (global.get $aFEZ) (local.get $c8)) (local.get $sz8))))))
+        (local.set $c (i32.add (local.get $c) (local.get $sz)))
+        (local.set $c8 (i32.add (local.get $c8) (local.get $sz8)))
+        (local.set $fx (i32.add (local.get $fx) (i32.add (local.get $sz8) (local.get $ny8))))
+        (local.set $fy (i32.add (local.get $fy) (i32.add (local.get $sz8) (local.get $nx8))))
+        (local.set $k (i32.add (local.get $k) (i32.const 1)))
+        (br $kl)))
     (local.set $j (i32.const 0))
     (block $jd (loop $jl
       (br_if $jd (i32.ge_u (local.get $j) (local.get $ny)))
@@ -508,6 +559,14 @@
   (local.set $fy (i32.const 0))
   (block $kd (loop $kl
     (br_if $kd (i32.ge_u (local.get $k) (local.get $nz)))
+    (if (i32.and (i32.shr_u (global.get $fQ) (local.get $k)) (i32.const 1))
+      (then
+        ;; a layer at rest gives nothing
+        (local.set $c8 (i32.add (local.get $c8) (local.get $sz8)))
+        (local.set $fx (i32.add (local.get $fx) (i32.add (local.get $sz8) (local.get $ny8))))
+        (local.set $fy (i32.add (local.get $fy) (i32.add (local.get $sz8) (local.get $nx8))))
+        (local.set $k (i32.add (local.get $k) (i32.const 1)))
+        (br $kl)))
     (local.set $j (i32.const 0))
     (block $jd (loop $jl
       (br_if $jd (i32.ge_u (local.get $j) (local.get $ny)))
@@ -558,6 +617,15 @@
   (local.set $fy (i32.const 0))
   (block $kd (loop $kl
     (br_if $kd (i32.ge_u (local.get $k) (local.get $nz)))
+    (if (i32.and (i32.shr_u (global.get $fQ) (local.get $k)) (i32.const 1))
+      (then
+        ;; a layer at rest: nothing to limit, and no pass reads its faces' WV, CR or DP
+        (local.set $c (i32.add (local.get $c) (local.get $sz)))
+        (local.set $c8 (i32.add (local.get $c8) (local.get $sz8)))
+        (local.set $fx (i32.add (local.get $fx) (i32.add (local.get $sz8) (local.get $ny8))))
+        (local.set $fy (i32.add (local.get $fy) (i32.add (local.get $sz8) (local.get $nx8))))
+        (local.set $k (i32.add (local.get $k) (i32.const 1)))
+        (br $kl)))
     (local.set $j (i32.const 0))
     (block $jd (loop $jl
       (br_if $jd (i32.ge_u (local.get $j) (local.get $ny)))
@@ -705,6 +773,15 @@
   (local.set $fy (i32.const 0))
   (block $kd (loop $kl
     (br_if $kd (i32.ge_u (local.get $k) (local.get $nz)))
+    (if (i32.and (i32.shr_u (global.get $fQ) (local.get $k)) (i32.const 1))
+      (then
+        ;; a layer at rest: its fluxes are 0, they carry no momentum and its stores stand
+        (local.set $c (i32.add (local.get $c) (local.get $sz)))
+        (local.set $c8 (i32.add (local.get $c8) (local.get $sz8)))
+        (local.set $fx (i32.add (local.get $fx) (i32.add (local.get $sz8) (local.get $ny8))))
+        (local.set $fy (i32.add (local.get $fy) (i32.add (local.get $sz8) (local.get $nx8))))
+        (local.set $k (i32.add (local.get $k) (i32.const 1)))
+        (br $kl)))
     (local.set $lo (i32.ne (local.get $k) (i32.const 0)))
     (local.set $hi (i32.lt_u (local.get $k) (i32.sub (local.get $nz) (i32.const 1))))
     (local.set $j (i32.const 0))
@@ -974,6 +1051,14 @@
   (local.set $fy (i32.const 0))
   (block $kd (loop $kl
     (br_if $kd (i32.ge_u (local.get $k) (local.get $nz)))
+    (if (i32.and (i32.shr_u (global.get $fQ) (local.get $k)) (i32.const 1))
+      (then
+        ;; a layer at rest: no momentum came
+        (local.set $c8 (i32.add (local.get $c8) (local.get $sz8)))
+        (local.set $fx (i32.add (local.get $fx) (i32.add (local.get $sz8) (local.get $ny8))))
+        (local.set $fy (i32.add (local.get $fy) (i32.add (local.get $sz8) (local.get $nx8))))
+        (local.set $k (i32.add (local.get $k) (i32.const 1)))
+        (br $kl)))
     (local.set $j (i32.const 0))
     (block $jd (loop $jl
       (br_if $jd (i32.ge_u (local.get $j) (local.get $ny)))
@@ -1134,6 +1219,23 @@
     (i32.and (i32.add (i32.load offset=24 (local.get $o)) (i32.const 7)) (i32.const -8)))
   (block $kd (loop $kl
     (br_if $kd (i32.ge_u (local.get $k) (local.get $nz)))
+    (if (i32.and (i32.shr_u (global.get $fQ) (local.get $k)) (i32.const 1))
+      (then
+        ;; a layer at rest: each composite is empty as the read left it, but for the medium's pressure,
+        ;; which a call can have changed: P <- pamb, PL <- pamb
+        (local.set $p (i32.add (local.get $c8) (local.get $sz8)))
+        (block $qd (loop $ql
+          (br_if $qd (i32.ge_u (local.get $c8) (local.get $p)))
+          (f64.store (i32.add (global.get $aP) (local.get $c8)) (local.get $pamb))
+          (f64.store (i32.add (global.get $aPL) (local.get $c8)) (local.get $pamb))
+          (local.set $c8 (i32.add (local.get $c8) (i32.const 8)))
+          (br $ql)))
+        (local.set $c (i32.add (local.get $c) (local.get $sz)))
+        (local.set $fx
+          (i32.add (local.get $fx) (i32.add (local.get $sz8) (i32.shl (local.get $ny) (i32.const 3)))))
+        (local.set $fy (i32.add (local.get $fy) (i32.add (local.get $sz8) (local.get $nx8))))
+        (local.set $k (i32.add (local.get $k) (i32.const 1)))
+        (br $kl)))
     (local.set $lo (i32.ne (local.get $k) (i32.const 0)))
     (local.set $hi (i32.lt_u (local.get $k) (i32.sub (local.get $nz) (i32.const 1))))
     (local.set $gzk (f64.load offset=304 (i32.add (local.get $o) (i32.shl (local.get $k) (i32.const 3)))))
@@ -1723,6 +1825,45 @@
   (local.set $gy (f64.load offset=96 (local.get $o)))
   (block $kd (loop $kl
     (br_if $kd (i32.ge_u (local.get $k) (local.get $nz)))
+    (if (i32.and (i32.shr_u (global.get $fQ) (local.get $k)) (i32.const 1))
+      (then
+        ;; a layer at rest: every composite of it presses with the medium's pressure, IX = N(dtx pamb S30)
+        ;; and so on. No face of it takes a kick and the two impulses on each cancel in tp; each wall takes
+        ;; the impulses of the composites that stand on it. The layer over it, where that one is not at
+        ;; rest, reads this layer's IZ.
+        (local.set $pl (f64.load offset=72 (local.get $o)))  ;; pamb
+        (local.set $ix
+          (call $f_n (f64.mul (f64.mul (local.get $dtx) (local.get $pl)) (f64.const 1073741824))))
+        (local.set $iy
+          (call $f_n (f64.mul (f64.mul (local.get $dty) (local.get $pl)) (f64.const 1073741824))))
+        (local.set $iz
+          (call $f_n (f64.mul (f64.mul (local.get $dtz) (local.get $pl)) (f64.const 1073741824))))
+        (call $f_addn (i32.const 17) (local.get $ix) (local.get $ny))  ;; pw[0]
+        (call $f_addn (i32.const 18) (local.get $ix) (local.get $ny))  ;; pw[1]
+        (call $f_addn (i32.const 19) (local.get $iy) (local.get $nx))  ;; pw[2]
+        (call $f_addn (i32.const 20) (local.get $iy) (local.get $nx))  ;; pw[3]
+        (if (i32.eqz (local.get $k))
+          (then (call $f_addn (i32.const 21) (local.get $iz) (i32.shr_u (local.get $sz8) (i32.const 3)))))  ;; pw[4]
+        (if (i32.eq (local.get $k) (i32.sub (local.get $nz) (i32.const 1)))
+          (then (call $f_addn (i32.const 22) (local.get $iz) (i32.shr_u (local.get $sz8) (i32.const 3))))  ;; pw[5]
+          (else
+            (if (i32.eqz
+                  (i32.and (i32.shr_u (global.get $fQ) (i32.add (local.get $k) (i32.const 1))) (i32.const 1)))
+              (then
+                (local.set $i (i32.add (local.get $c8) (local.get $sz8)))
+                (local.set $j (local.get $c8))
+                (block $qd (loop $ql
+                  (br_if $qd (i32.ge_u (local.get $j) (local.get $i)))
+                  (i64.store (i32.add (global.get $aIZ) (local.get $j)) (local.get $iz))
+                  (local.set $j (i32.add (local.get $j) (i32.const 8)))
+                  (br $ql)))))))
+        (local.set $c8 (i32.add (local.get $c8) (local.get $sz8)))
+        (local.set $c (i32.add (local.get $c) (i32.shr_u (local.get $sz8) (i32.const 3))))
+        (local.set $fx
+          (i32.add (local.get $fx) (i32.add (local.get $sz8) (i32.shl (local.get $ny) (i32.const 3)))))
+        (local.set $fy (i32.add (local.get $fy) (i32.add (local.get $sz8) (local.get $nx8))))
+        (local.set $k (i32.add (local.get $k) (i32.const 1)))
+        (br $kl)))
     (local.set $j (i32.const 0))
     (block $jd (loop $jl
       (br_if $jd (i32.ge_u (local.get $j) (local.get $ny)))
@@ -1805,6 +1946,13 @@
   (local.set $dtz (f64.div (local.get $dt) (local.get $dz)))
   (block $kd (loop $kl
     (br_if $kd (i32.ge_u (local.get $kb) (local.get $nz)))
+    (if (i32.and (i32.shr_u (global.get $fQ) (local.get $kb)) (i32.const 1))
+      (then
+        ;; a layer at rest holds no full composite
+        (local.set $b (i32.add (local.get $b) (local.get $sz)))
+        (local.set $b8 (i32.add (local.get $b8) (local.get $sz8)))
+        (local.set $kb (i32.add (local.get $kb) (i32.const 1)))
+        (br $kl)))
     (local.set $top (i32.eq (local.get $kb) (i32.sub (local.get $nz) (i32.const 1))))
     (local.set $gzk (f64.load offset=304 (i32.add (local.get $o) (i32.shl (local.get $kb) (i32.const 3)))))
     (local.set $q (i32.const 0))
@@ -2116,6 +2264,13 @@
   (local.set $dz (f64.load offset=64 (local.get $o)))
   (block $kd (loop $kl
     (br_if $kd (i32.ge_u (local.get $k) (local.get $nz)))
+    (if (i32.and (i32.shr_u (global.get $fQ) (local.get $k)) (i32.const 1))
+      (then
+        ;; a layer at rest conducts nothing, and no pass reads its KC, CC, HH or HQ
+        (local.set $c (i32.add (local.get $c) (local.get $sz)))
+        (local.set $c8 (i32.add (local.get $c8) (local.get $sz8)))
+        (local.set $k (i32.add (local.get $k) (i32.const 1)))
+        (br $kl)))
     (local.set $j (i32.const 0))
     (block $jd (loop $jl
       (br_if $jd (i32.ge_u (local.get $j) (local.get $ny)))
@@ -2260,16 +2415,24 @@
                 (local.get $dz)))))
         (local.set $i (i32.add (local.get $i) (i32.const 1)))
         (br $ql)))))
-  ;; E += HQ
+  ;; E += HQ, layer by layer: a layer at rest took no heat, and its HQ was not written
   (local.set $c8 (i32.const 0))
-  (local.set $k (i32.shl (i32.load offset=24 (local.get $o)) (i32.const 3)))
-  (block $cd (loop $cl
-    (br_if $cd (i32.ge_u (local.get $c8) (local.get $k)))
-    (local.set $p (i32.add (global.get $aE) (local.get $c8)))
-    (i64.store (local.get $p)
-      (i64.add (i64.load (local.get $p)) (i64.load (i32.add (global.get $aHQ) (local.get $c8)))))
-    (local.set $c8 (i32.add (local.get $c8) (i32.const 8)))
-    (br $cl))))
+  (local.set $k (i32.const 0))
+  (block $kd (loop $kl
+    (br_if $kd (i32.ge_u (local.get $k) (local.get $nz)))
+    (local.set $i (i32.add (local.get $c8) (local.get $sz8)))
+    (if (i32.and (i32.shr_u (global.get $fQ) (local.get $k)) (i32.const 1))
+      (then (local.set $c8 (local.get $i)))
+      (else
+        (block $cd (loop $cl
+          (br_if $cd (i32.ge_u (local.get $c8) (local.get $i)))
+          (local.set $p (i32.add (global.get $aE) (local.get $c8)))
+          (i64.store (local.get $p)
+            (i64.add (i64.load (local.get $p)) (i64.load (i32.add (global.get $aHQ) (local.get $c8)))))
+          (local.set $c8 (i32.add (local.get $c8) (i32.const 8)))
+          (br $cl)))))
+    (local.set $k (i32.add (local.get $k) (i32.const 1)))
+    (br $kl))))
 
 ;; ---------------------------------------------------------------------------------------------
 ;; the guards and the tick (B10)
@@ -2321,9 +2484,95 @@
     (local.set $c (i32.add (local.get $c) (i32.const 1)))
     (br $cl))))
 
-;; $f_tick1(dt): a tick. The velocities; the transport; the velocities; the read; the kick; the exchange;
-;; conduction where heat > 0; the guards; time + dt; ticks + 1.
+;; $f_still(k) -> i32: 1 where layer k is still: every composite of it holds no mass and no energy, is
+;; empty as a read left it (ST 0, LPH 255), and each of its faces, the lower z faces and the level faces,
+;; holds no momentum and the velocity +0.0. A wall's face holds 0 always, so the level faces are read with
+;; the walls': SZ + ny x faces from k (SZ + ny), SZ + nx y faces from k (SZ + nx).
+(func $f_still (param $k i32) (result i32)
+  (local $o i32) (local $sz i32) (local $n i32) (local $p i32) (local $e i32)
+  (local.set $o (global.get $FW5))
+  (local.set $sz (i32.load offset=28 (local.get $o)))
+  ;; the composites' stores and their lower z faces
+  (local.set $p (i32.shl (i32.mul (local.get $k) (local.get $sz)) (i32.const 3)))
+  (local.set $e (i32.add (local.get $p) (i32.shl (local.get $sz) (i32.const 3))))
+  (block $d (loop $l
+    (br_if $d (i32.ge_u (local.get $p) (local.get $e)))
+    (if (i64.ne
+          (i64.or
+            (i64.or (i64.load (i32.add (global.get $aM) (local.get $p)))
+              (i64.load (i32.add (global.get $aE) (local.get $p))))
+            (i64.or (i64.load (i32.add (global.get $aPZ) (local.get $p)))
+              (i64.load (i32.add (global.get $aUZ) (local.get $p)))))
+          (i64.const 0))
+      (then (return (i32.const 0))))
+    (local.set $p (i32.add (local.get $p) (i32.const 8)))
+    (br $l)))
+  ;; their states
+  (local.set $p (i32.mul (local.get $k) (local.get $sz)))
+  (local.set $e (i32.add (local.get $p) (local.get $sz)))
+  (block $d (loop $l
+    (br_if $d (i32.ge_u (local.get $p) (local.get $e)))
+    (if (i32.or (i32.load8_u (i32.add (global.get $aST) (local.get $p)))
+          (i32.ne (i32.load8_u (i32.add (global.get $aLPH) (local.get $p))) (i32.const 255)))
+      (then (return (i32.const 0))))
+    (local.set $p (i32.add (local.get $p) (i32.const 1)))
+    (br $l)))
+  ;; the x faces
+  (local.set $n (i32.add (local.get $sz) (i32.load offset=16 (local.get $o))))
+  (local.set $p (i32.shl (i32.mul (local.get $k) (local.get $n)) (i32.const 3)))
+  (local.set $e (i32.add (local.get $p) (i32.shl (local.get $n) (i32.const 3))))
+  (block $d (loop $l
+    (br_if $d (i32.ge_u (local.get $p) (local.get $e)))
+    (if (i64.ne
+          (i64.or (i64.load (i32.add (global.get $aPX) (local.get $p)))
+            (i64.load (i32.add (global.get $aUX) (local.get $p))))
+          (i64.const 0))
+      (then (return (i32.const 0))))
+    (local.set $p (i32.add (local.get $p) (i32.const 8)))
+    (br $l)))
+  ;; the y faces
+  (local.set $n (i32.add (local.get $sz) (i32.load offset=12 (local.get $o))))
+  (local.set $p (i32.shl (i32.mul (local.get $k) (local.get $n)) (i32.const 3)))
+  (local.set $e (i32.add (local.get $p) (i32.shl (local.get $n) (i32.const 3))))
+  (block $d (loop $l
+    (br_if $d (i32.ge_u (local.get $p) (local.get $e)))
+    (if (i64.ne
+          (i64.or (i64.load (i32.add (global.get $aPY) (local.get $p)))
+            (i64.load (i32.add (global.get $aUY) (local.get $p))))
+          (i64.const 0))
+      (then (return (i32.const 0))))
+    (local.set $p (i32.add (local.get $p) (i32.const 8)))
+    (br $l)))
+  (i32.const 1))
+
+;; $f_rest: $fQ <- the layers at rest in the tick that begins (B10a): bit k where layer k and the two layers
+;; on each side of it, those the box has, are still. A tick changes no word of such a layer but P and PL,
+;; which the read sets to the medium's pressure, and books nothing for it but its walls' impulses: water
+;; reaches at most two layers past the layers that are not still (the transport one, the steam that rises
+;; one more), and momentum the faces of those two.
+(func $f_rest
+  (local $nz i32) (local $k i32) (local $t i32)
+  (local.set $nz (i32.load offset=20 (global.get $FW5)))
+  (block $kd (loop $kl
+    (br_if $kd (i32.ge_u (local.get $k) (local.get $nz)))
+    (local.set $t (i32.or (local.get $t) (i32.shl (call $f_still (local.get $k)) (local.get $k))))
+    (local.set $k (i32.add (local.get $k) (i32.const 1)))
+    (br $kl)))
+  ;; a layer the box does not have counts as still: the bits from nz up are set
+  (local.set $k (i32.sub (i32.shl (i32.const 1) (local.get $nz)) (i32.const 1)))
+  (local.set $t (i32.or (local.get $t) (i32.xor (local.get $k) (i32.const -1))))
+  (global.set $fQ
+    (i32.and
+      (i32.and
+        (i32.and (local.get $t) (i32.or (i32.shl (local.get $t) (i32.const 1)) (i32.const 1)))
+        (i32.and (i32.or (i32.shl (local.get $t) (i32.const 2)) (i32.const 3))
+          (i32.shr_u (local.get $t) (i32.const 1))))
+      (i32.and (i32.shr_u (local.get $t) (i32.const 2)) (local.get $k)))))
+
+;; $f_tick1(dt): a tick. The layers at rest; the velocities; the transport; the velocities; the read; the
+;; kick; the exchange; conduction where heat > 0; the guards; time + dt; ticks + 1.
 (func $f_tick1 (param $dt f64)
+  (call $f_rest)
   (call $f_vel)
   (call $f_carry (local.get $dt))
   (call $f_vel)
@@ -2333,6 +2582,7 @@
   (if (f64.gt (f64.load offset=120 (global.get $FW5)) (f64.const 0))
     (then (call $f_cond (local.get $dt))))
   (call $f_gpass)
+  (global.set $fQ (i32.const 0))
   (f64.store offset=112 (global.get $FW5)
     (f64.add (f64.load offset=112 (global.get $FW5)) (local.get $dt)))  ;; time
   (i64.store offset=192 (global.get $FW5)

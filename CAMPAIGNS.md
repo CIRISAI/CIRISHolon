@@ -1728,8 +1728,8 @@ composite's temperature, pressure, phases and their shares are one read from its
 of real water's published values over steam, the liquid and six ices (`engine/kernel/sheet5.bin`). The kernel equals
 the referee by bits after 1,102,876 calls, and a read takes 32.7 ns against a bar of 48 ns on records drawn from a
 pool of 1,024 elements. No engine runs on the module: the hand-over of composites to the read is the flow's brief.
-The flow has its brief and its referee, and its kernel is not written (`engine/kernel/briefs/FLOW.md`;
-`engine/crates/holon-kernel-ref/src/water5/flow.rs`): a composite's mass and energy and each face's momentum are
+The flow has its brief, its referee and its kernel's text, and its gate is not written (`engine/kernel/briefs/FLOW.md`;
+`engine/crates/holon-kernel-ref/src/water5/flow.rs`; `engine/kernel/src_s5f/9f_flow5.wat`): a composite's mass and energy and each face's momentum are
 64-bit integers, and every change is one integer moved from one place to another or booked to a named account. Its
 rules, run once in JavaScript with the integers held in doubles, close the ledgers of mass, of energy and of the
 three momenta to 0 after every tick of 21 scripts, nine scenes and a pumped column
@@ -1737,7 +1737,9 @@ three momenta to 0 after every tick of 21 scripts, nine scenes and a pumped colu
 the theory's at 9 composites a side and 0.42% under at 15, and a column of 9 cm whose vapour is let out to 300 Pa
 freezes through in 36 s, 16.26% of its water gone against a heat balance of 16.25%. The referee, on 64-bit integers,
 closes the five ledgers to 0 after each of 12,351,789 calls of 34 scripts, the two that pass 2^53 among them, and
-gives the JavaScript run's digest at each of the 314 records of the other 32.
+gives the JavaScript run's digest at each of the 314 records of the other 32. The kernel's text, written by hand,
+gives the referee's record in full at each of the 333 records of the 34 scripts, the pumped column's 12.2 million
+ticks among them; its tests, its planted faults and its cost are not written.
 On the research lead's word of 2026-12-23 the water cube is in build mode from here: no stake is written, and a
 capability is built from its brief in `engine/kernel/briefs/` (`BUILD_MODE.md`; `CLAUDE.md`, "How a build runs"). On the same word the page
 `docs/water-cube/` runs a JavaScript prototype of the phases and the flow ahead of both builds, with heat passing through the cube's six

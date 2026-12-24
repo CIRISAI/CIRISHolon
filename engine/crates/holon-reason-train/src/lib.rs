@@ -17,6 +17,7 @@ pub mod beat;
 pub mod data;
 pub mod kproc;
 pub mod logp;
+pub mod nmatch;
 pub mod ntable;
 pub mod rng;
 pub mod run;

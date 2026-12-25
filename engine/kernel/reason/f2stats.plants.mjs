@@ -43,6 +43,16 @@ export const PLANTS = [
   ['tl_sign_place', 'TL: the sign change placed at the last checkpoint', 'const p = nz[i - 1], q = nz[i];', 'const p = nz[i - 1], q = nz[nz.length - 1];'],
   ['tl_zero_side', 'TL: an L of 0 taken as a side', 'const nz = ls.filter((x) => x.w !== 0);', 'const nz = ls.filter((x) => x.w >= 0 || x.w < 0);'],
   ['tl_f_turned', 'TL: arm (f) read with X and Y turned', 'const q = paired(R, { arm: \'f\', n: 6000 }, { arm: Y, n: 6000 }, TL_SEEDS);', 'const q = paired(R, { arm: Y, n: 6000 }, { arm: \'f\', n: 6000 }, TL_SEEDS);'],
+  // round 1 of the mend (the attack's faults that no test caught, 2026-12-25)
+  ['tl_seed9_in_f', 'TL: seed 9 in arm (f)\'s statistics', "const q = paired(R, { arm: 'f', n: 6000 }, { arm: Y, n: 6000 }, TL_SEEDS);", "const q = paired(R, { arm: 'f', n: 6000 }, { arm: Y, n: 6000 }, [...TL_SEEDS, TL_APART]);"],
+  ['tl_lead_unit_a', 'TL: L\'s unit taken from (a)\'s score alone', 'const dec = Math.max(decimals(ta), decimals(tb));', 'const dec = decimals(ta);'],
+  ['tl_cp_order', 'TL: the checkpoint lines printed in reverse order', 'cp.push(`TL seed', 'cp.unshift(`TL seed'],
+  ['tl_header_steps', 'TL: a header of N steps of 6000 with N other than 6000 read', 'r.header.steps !== 6000 || ', ''],
+  ['tl_weights_r', 'TL: a weights line not naming arm_<tag>.s<seed>.r6000.bin read', "if (!wm || wm[3] !== 'r' || Number(wm[4]) !== 6000) throw", 'if (!wm) throw'],
+  ['tl_last_step', 'TL: a last F2 line at a step other than 6000 read', 'if (r.score.step !== 6000) throw', 'if (false) throw'],
+  ['tl_cut_beside', 'TL: a cut copy beside its whole copy passed over', 'if (prev) throw new Error(`${u.file}', 'if (false) throw new Error(`${u.file}'],
+  ['tl_cut_inside', 'TL: a log cut inside its last line read as whole', 'if (lastLine === null || !TL_LAST.test(lastLine)) throw', 'if (false) throw'],
+  ['tl_seeds_arg', 'TL: --seeds taken', "if (o.seeds !== SEEDS_DEFAULT) throw new Error('tl reads", "if (false) throw new Error('tl reads"],
 ];
 
 // a planted fault in the kept logs: a copy of logs/f2r6000 with one byte of one log changed, read by the tests

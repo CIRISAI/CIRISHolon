@@ -12,7 +12,10 @@ import { createHash } from 'node:crypto';
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const SCRIPT = process.env.F2STATS ?? path.join(HERE, 'f2stats.mjs');
 
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'f2stats-'));
+// every folder a test makes is removed when the tests end
+const made = [];
+process.on('exit', () => { for (const d of made) fs.rmSync(d, { recursive: true, force: true }); });
+const tmp = () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'f2stats-')); made.push(d); return d; };
 // a score of 1.6000 + w ten-thousandths, printed as the run prints it
 const sc = (w) => (16000 + w) / 1e4;
 const txt = (w) => sc(w).toFixed(4);
@@ -294,22 +297,28 @@ test('lead: Delta decided in one unit when one seed prints five decimals', () =>
 const TLS = [1500, 3000, 4500, 6000];
 // a 6,000-step log as the workers' native builds write it; ws are the four checkpoints in ten-thousandths over 1.6000.
 // o changes one thing: the header's arm, seed, steps, of or numbers; a checkpoint dropped; the last line's score,
-// arm or seed; the weights line's arm or seed; the seconds a step (the text alone)
+// arm or seed; the weights line's arm or seed; the seconds a step (the text alone). o.wR names the weights file's
+// steps (r6000), o.lStep the last line's step, o.dec5 prints every score with a fifth decimal 0, o.cutLast drops the
+// last line, o.cutBytes cuts that many bytes off the end
 function tlLog(dir, name, arm, seed, ws, o = {}) {
+  const t = (w) => `${txt(w)}${o.dec5 ? '0' : ''}`;
   const N = o.numbers ?? (arm === 'b' ? 3201024 : 1100035);
   const L = [`F2 arm ${o.hArm ?? arm} s${o.hSeed ?? seed}: ${N} numbers, ${o.steps ?? 6000} steps of ${o.of ?? 6000}`];
   L.push(`arm ${arm} s${seed} step 0 8.000 bits/byte |g| 1.000 0s`);
-  TLS.forEach((S, i) => { if (o.drop !== S) L.push(`score at step ${S}: ${txt(ws[i])} bits a character`); });
+  TLS.forEach((S, i) => { if (o.drop !== S) L.push(`score at step ${S}: ${t(ws[i])} bits a character`); });
   L.push(`trained 6000 steps in 12000.0 s: ${o.perStep ?? '2.000'} s a step`);
-  L.push(`weights: /root/runs/f2n/arm_${o.wArm ?? arm}.s${o.wSeed ?? seed}.r6000.bin`);
-  L.push(`F2 arm ${o.lArm ?? arm} s${o.lSeed ?? seed} step 6000: ${txt(o.last ?? ws[3])} bits a character on ORIGIN-1's scoring text`);
-  fs.writeFileSync(path.join(dir, `${name}.log`), L.join('\n') + '\n');
+  L.push(`weights: /root/runs/f2n/arm_${o.wArm ?? arm}.s${o.wSeed ?? seed}.${o.wR ?? 'r6000'}.bin`);
+  L.push(`F2 arm ${o.lArm ?? arm} s${o.lSeed ?? seed} step ${o.lStep ?? 6000}: ${t(o.last ?? ws[3])} bits a character on ORIGIN-1's scoring text`);
+  if (o.cutLast) L.pop();
+  const text = L.join('\n') + '\n';
+  fs.writeFileSync(path.join(dir, `${name}.log`), o.cutBytes ? text.slice(0, -o.cutBytes) : text);
 }
 // arm (a) of seed s at the four checkpoints; arm (b) = (a) + L at each; Ls[s - 1] is a number (the same L at every
-// checkpoint) or four numbers, or null (no seed); nine is seed 9's; fd[s - 1] is b_a - b_f at 6000 (null: no f)
+// checkpoint) or four numbers, or null (no seed); nine is seed 9's; fd[s - 1] is b_a - b_f at 6000 (null: no f);
+// f9 is seed 9's b_a - b_f at 6000 (null: no f log on seed 9)
 const aw = (s) => [1500 + 10 * s, 700 + 10 * s, 300 + 10 * s, 10 * s];
 const four = (L) => (Array.isArray(L) ? L : [L, L, L, L]);
-function tlDir(Ls, { nine = [270, -302, -473, -516], fd = [] } = {}) {
+function tlDir(Ls, { nine = [270, -302, -473, -516], fd = [], f9 = null } = {}) {
   const dir = tmp();
   const put = (s, L) => {
     const a = aw(s), l = four(L);
@@ -318,7 +327,9 @@ function tlDir(Ls, { nine = [270, -302, -473, -516], fd = [] } = {}) {
   };
   Ls.forEach((L, i) => { if (L !== null) put(i + 1, L); });
   if (nine) put(9, nine);
-  fd.forEach((d, i) => { if (d !== null) { const a = aw(i + 1); tlLog(dir, `f2n-f-s${i + 1}-r6000`, 'f', i + 1, [a[0] - 100, a[1] - 50, a[2] - d, a[3] - d]); } });
+  const putF = (s, d) => { const a = aw(s); tlLog(dir, `f2n-f-s${s}-r6000`, 'f', s, [a[0] - 100, a[1] - 50, a[2] - d, a[3] - d]); };
+  fd.forEach((d, i) => { if (d !== null) putF(i + 1, d); });
+  if (f9 !== null) putF(9, f9);
   return dir;
 }
 const tlRun = (dir) => {
@@ -343,13 +354,15 @@ test('TL met: (a) under (b) on five seeds; the checkpoint lines in their form; s
   assert.equal(r.code, 0, r.err);
   const b = checkBar(r.out, ds);
   assert.match(b, /^TL bar: \(a\) under \(b\) at 6,000 steps, seeds 1 to 5: .*; answer: \(a\) is under \(b\); bar: MET$/);
+  // the checkpoint lines of seeds 1 to 5, in the order the brief fixes: seed by seed, S = 1500, 3000, 4500, 6000
+  const want = [];
   for (let s = 1; s <= 5; s++) {
     const a = aw(s);
     TLS.forEach((S, i) => {
-      const line = `TL seed ${s} step ${S}: a ${txt(a[i])} b ${txt(a[i] + ds[s - 1])} L +${(ds[s - 1] / 1e4).toFixed(4)}${S < 6000 ? ' (checkpoint inside the recipe, no bar)' : ''}`;
-      assert.ok(r.out.split('\n').includes(line), `no line "${line}" in\n${r.out}`);
+      want.push(`TL seed ${s} step ${S}: a ${txt(a[i])} b ${txt(a[i] + ds[s - 1])} L +${(ds[s - 1] / 1e4).toFixed(4)}${S < 6000 ? ' (checkpoint inside the recipe, no bar)' : ''}`);
     });
   }
+  assert.deepEqual(r.out.split('\n').filter((l) => /^TL seed [1-5] step /.test(l)), want);
   assert.match(r.out, /^TL seed 9 \(the exploring seed, in no statistic\):$/m);
   assert.match(r.out, /^ {2}TL seed 9 step 6000: a 1\.6090 b 1\.5574 L -0\.0516$/m);
 });
@@ -390,6 +403,12 @@ test('TL refuses, naming the file, each broken 6,000-step log and two texts for 
   const cases = [
     [{ drop: 3000 }, /f2-a-s2-r6000\.log: no "score at step 3000" line/],
     [{ of: 24000 }, /f2-a-s2-r6000\.log: the header is not "6000 steps of 6000"/],
+    [{ steps: 1500 }, /f2-a-s2-r6000\.log: the header is not "6000 steps of 6000" \(1500 steps of 6000\)/],
+    [{ wR: '6000' }, /f2-a-s2-r6000\.log: the weights line names \S*arm_a\.s2\.6000\.bin, not arm_<tag>\.s<seed>\.r6000\.bin/],
+    [{ wR: 'r24000' }, /f2-a-s2-r6000\.log: the weights line names \S*arm_a\.s2\.r24000\.bin, not arm_<tag>\.s<seed>\.r6000\.bin/],
+    [{ lStep: 4500 }, /f2-a-s2-r6000\.log: the last "F2 arm" line is at step 4500, not 6000/],
+    [{ cutBytes: 20 }, /f2-a-s2-r6000\.log: the last line is not whole/],
+    [{ cutBytes: 1 }, /f2-a-s2-r6000\.log: the last line is not whole/],
     [{ last: aw(2)[3] + 1 }, /f2-a-s2-r6000\.log: "score at step 6000" reads 1\.6020 and the last line reads 1\.6021/],
     [{ wArm: 'e' }, /f2-a-s2-r6000\.log: the arm differs: header a, weights line e, last line a/],
     [{ lSeed: 7 }, /f2-a-s2-r6000\.log: the seed differs: header 2, weights line 2, last line 7/],
@@ -466,6 +485,66 @@ test('TL arm (f) against (a) and against (b) at 6,000 on the seeds that have it,
   // (f) over (a) when its scores are higher
   const r2 = tlRun(tlDir(ds, { fd: [-263, -216, -165, null, null] }));
   assert.match(r2.out, /^TL \(f\) against \(a\): .*; answer: \(f\) is over \(a\) \(the row's/m);
+});
+
+test('TL seed 9\'s (f) log enters neither (f) read: n, means and answers are the ones of seeds 1 to 3', () => {
+  const ds = [-330, -339, -564, -591, -490], fd = [263, 216, 165, null, null];
+  // on seed 9, b_a - b_f = -900 and b_b - b_f = -900 - 516: counted, either would move its read's mean and answer
+  const r0 = tlRun(tlDir(ds, { fd })), r9 = tlRun(tlDir(ds, { fd, f9: -900 }));
+  assert.equal(r9.code, 0, r9.err);
+  const fl = (out) => out.split('\n').filter((l) => /^TL \(f\) against/.test(l));
+  assert.equal(fl(r9.out).length, 2);
+  assert.deepEqual(fl(r9.out), fl(r0.out));
+  const fa = /^TL \(f\) against \(a\): mean d (\S+) twice the standard error (\S+); n 3 of 5; answer: \(f\) is under \(a\) /m.exec(r9.out);
+  assert.ok(fa, r9.out);
+  near(Number(fa[1]), formed([263, 216, 165]).mean, 'f against a mean');
+  assert.match(r9.out, /^TL \(f\) against \(b\): .*; n 3 of 5; answer: level /m);
+});
+
+test('TL a score printed with five decimals on (b)\'s side: L in the unit of the longer score, its sign kept', () => {
+  const ds = [469, 300, 512, 410, 380];
+  const r4 = tlRun(tlDir(ds));
+  const dir = tlDir(ds);
+  const a = aw(2);
+  tlLog(dir, 'f2-b-s2-r6000', 'b', 2, [a[0] - 177, a[1] + 173, a[2] + 326, a[3] + 300], { dec5: true });
+  const r = tlRun(dir);
+  assert.equal(r.code, 0, r.err);
+  assert.match(r.out, /^TL seed 2 step 1500: a 1\.7520 b 1\.73430 L -0\.01770 \(checkpoint inside the recipe, no bar\)$/m);
+  assert.match(r.out, /^TL seed 2 step 3000: a 1\.6720 b 1\.68930 L \+0\.01730 \(checkpoint inside the recipe, no bar\)$/m);
+  assert.match(r.out, /^TL seed 2 step 6000: a 1\.6020 b 1\.63200 L \+0\.03000$/m);
+  assert.match(r.out, /^TL seed 2: the lead changes sign between steps 1500 and 3000 \(from under 0 to over 0\)$/m);
+  // the step-6000 scores are those of r4, one printed with a fifth decimal 0: the bar line is the same
+  assert.equal(barLine(r.out), barLine(r4.out));
+});
+
+test('TL a cut copy of a log beside its whole copy is refused as two texts for one run; a cut copy alone is passed over', () => {
+  const ds = [469, 300, 512, 410, 380];
+  let dir = tlDir(ds);
+  fs.mkdirSync(path.join(dir, 'extra'));
+  tlLog(path.join(dir, 'extra'), 'f2-a-s2-r6000', 'a', 2, aw(2), { cutLast: true });
+  let r = tlRun(dir);
+  assert.equal(r.code, 2, r.out);
+  assert.match(r.err, /extra\/f2-a-s2-r6000\.log: arm a s2 at 6000 is also .*f2-a-s2-r6000\.log, with different text \(this copy has not ended\)/);
+  // the cut copy first in the listing (aa- sorts before f2-): refused the same way
+  dir = tlDir(ds);
+  tlLog(dir, 'aa-a-s2', 'a', 2, aw(2), { cutLast: true });
+  r = tlRun(dir);
+  assert.equal(r.code, 2, r.out);
+  assert.match(r.err, /aa-a-s2\.log: arm a s2 at 6000 is also .*f2-a-s2-r6000\.log, with different text/);
+  // alone (a run in training): passed over, seed 2 unpaired, the bar not read
+  dir = tlDir(ds);
+  tlLog(dir, 'f2-a-s2-r6000', 'a', 2, aw(2), { cutLast: true });
+  r = tlRun(dir);
+  assert.equal(r.code, 1, r.err);
+  assert.match(checkBar(r.out, [469, 512, 410, 380]), /; bar: NOT READ \(4 of 5 seeds\)$/);
+});
+
+test('TL takes no --seeds: refused, exit 2', () => {
+  const dir = tlDir([469, 300, 512, 410, 380]);
+  const r = spawnSync(process.execPath, [SCRIPT, 'tl', '--logs', dir, '--seeds', '1,2,3,4,5,9'], { encoding: 'utf8' });
+  assert.equal(r.status, 2, r.stdout);
+  assert.match(r.stderr, /tl reads seeds 1 to 5 and seed 9 apart; it takes no --seeds/);
+  assert.equal(r.stdout, '');
 });
 
 // the sixteen logs of the 6,000-step recipe kept in the repository, byte for byte (TL_LOGS reads another copy)

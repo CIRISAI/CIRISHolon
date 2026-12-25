@@ -322,8 +322,12 @@ const TL_APART = 9;
 
 // the 6,000-step logs of arms a, b and f, each checked; a log that breaks a rule is refused by name (an Error).
 // Returns Map "arm|seed" -> { file, arm, seed, numbers, cps: Map step -> text }
+// A log with no weights line or no score line has not ended (a run in training) and is passed over, unless a whole
+// log of the same (arm, seed) stands beside it: two texts for one run, refused. A log whose score line is there and
+// whose last line is not whole (`F2 arm … bits a character on ORIGIN-1's scoring text` and its line end) is cut, refused.
+const TL_LAST = /^F2 arm \S+ s\d+ step \d+: [0-9]+\.[0-9]+ bits a character on ORIGIN-1's scoring text\r?$/;
 export function tlRuns(dirs) {
-  const runs = new Map(), numbers = new Map();
+  const runs = new Map(), numbers = new Map(), unended = [];
   for (const file of listLogs(dirs)) {
     const text = fs.readFileSync(file, 'utf8');
     const r = readLog(file, text);
@@ -333,7 +337,12 @@ export function tlRuns(dirs) {
     if (!is6000) continue;
     const arm = r.header?.arm ?? r.score?.arm ?? (wm && wm[1]);
     if (!TL_ARMS.includes(arm)) continue;
-    if (!r.weights || !r.score) continue; // a run that has not ended: listed by runs, not read
+    if (!(r.weights && r.score)) { // a run that has not ended: listed by runs, not read
+      unended.push({ file, key: `${arm}|${r.header?.seed ?? r.score?.seed ?? (wm && Number(wm[2]))}` });
+      continue;
+    }
+    const lastLine = text.endsWith('\n') ? text.slice(0, -1).split('\n').pop() : null;
+    if (lastLine === null || !TL_LAST.test(lastLine)) throw new Error(`${file}: the last line is not whole (a log cut after its score line)`);
     if (!r.header || r.header.steps !== 6000 || r.header.of !== 6000) {
       throw new Error(`${file}: the header is not "6000 steps of 6000" (${r.header ? `${r.header.steps} steps of ${r.header.of}` : 'no header'})`);
     }
@@ -359,6 +368,10 @@ export function tlRuns(dirs) {
       continue;
     }
     runs.set(key, { file, text, arm: H.arm, seed: H.seed, numbers: H.numbers, cps });
+  }
+  for (const u of unended) {
+    const prev = runs.get(u.key);
+    if (prev) throw new Error(`${u.file}: arm ${prev.arm} s${prev.seed} at 6000 is also ${prev.file}, with different text (this copy has not ended)`);
   }
   return runs;
 }

@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.owed.kl.use.r29",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.owed.kl"
+ },
+ "task": "R29",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "KL: the table on seven scripts: what R29 stands on or is asked, by the brief and the plan."
+}

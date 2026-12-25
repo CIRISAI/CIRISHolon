@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.owed.kv.use.r47",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.owed.kv"
+ },
+ "task": "R47",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "KV: the text counted: what R47 stands on or is asked, by the brief and the plan."
+}

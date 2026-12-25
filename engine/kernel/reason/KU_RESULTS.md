@@ -192,14 +192,14 @@ and stopped at the eighth, whose mutation matched twice after the ablation's cod
 for the ablation reached. The independent check added a 24th, `held-on-counted-text` (`kr held`'s second file counted
 on the counted text in place of TinyStories-valid, which makes the ablated cell the counted text's own cell again;
 test eleven's `dm != 0` is the test that names it), now in `plants_ku.sh` at `2c2750293` with `PLANTS="<name> ..."`
-to plant only the faults named; it is run alone in a clean clone of lane/ku by the queue job `ag-ku-mend-plant`
-(`/home/user/runs/ku/ablation/plant_mend.txt`), since the lane's own tree is mutated in place by the run of the 23.
+to plant only the faults named. Run alone in a clean clone of lane/ku at `2c2750293` (queue job `ag-ku-mend-plant`;
+the lane's own tree is mutated in place by the run of the 23): the unmutated tree green, the fault caught by test
+eleven at its `dm != 0` assertion (`tests/ku.rs:321`), 1 of 1 caught (`/home/user/runs/ku/ablation/plant_mend.txt`).
 
 ## Owed
 
 - The count of `plants_ku.sh`'s 23 planted faults (14 for `kr held`): queue job `ag-ku-abl-plants-r`,
-  `/home/user/runs/ku/ablation/plants2.txt`. The 24th, `held-on-counted-text`, alone: queue job `ag-ku-mend-plant`,
-  `/home/user/runs/ku/ablation/plant_mend.txt`.
+  `/home/user/runs/ku/ablation/plants2.txt`.
 - The next ablation, the first file's cut order (the ablation bar's MISSED branch): the four-times counts cut in the
   order the file alone's costs give, within 4,400,248 bytes; a run of its own with its bar written first.
 - The bar's difference with the 20 copied windows left out is printed above with no bar; a reading of the table on a

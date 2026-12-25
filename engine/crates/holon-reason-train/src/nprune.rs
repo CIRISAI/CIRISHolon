@@ -594,15 +594,25 @@ pub struct Built {
 /// The cut of the uncut table `t` (order `C`) within `budget` bytes, the two files together. Errors: the order breaks
 /// the closure (a row problem), no prefix fits, or the scan and the row's revision disagree.
 pub fn build(t: &NTable, budget: usize) -> Result<Built, String> {
+    build_with_order(t, budget, &context_order(t, t.order()))
+}
+
+/// [`build`] with the order of removals given: every context of lengths 1 to `C` of `t` once, as
+/// `(n(s), CMAX - l, l, index)` (only `l` and the index are read). KQ's path gives KN's [`context_order`]; KR's
+/// (`crate::ncost`) gives the order by cost. The same checks, the same scan and the same files.
+pub fn build_with_order(t: &NTable, budget: usize, order: &[(u64, u8, u32, u32)]) -> Result<Built, String> {
     let c = t.order();
     let kc = k_counts(t);
-    let order = context_order(t, c);
-    let rank = ranks(t, c, &order);
+    let all: usize = t.levels[1..=c].iter().map(|l| l.ctx.len()).sum();
+    if order.len() != all {
+        return Err(format!("the order holds {} contexts, the table {all}", order.len()));
+    }
+    let rank = ranks(t, c, order);
     let breaks = order_breaks(t, c, &rank);
     if breaks > 0 {
         return Err(format!("the order breaks the closure at {breaks} pairs: a row problem; STOP"));
     }
-    let f = find_prefix(t, &kc, &order, budget).ok_or("no prefix of the order fits the budget")?;
+    let f = find_prefix(t, &kc, order, budget).ok_or("no prefix of the order fits the budget")?;
     let mask = removed_mask(t, c, &rank, f.m);
     if mask_breaks(t, c, &mask) > 0 {
         return Err("the removed set breaks the closure: a row problem; STOP".into());

@@ -17,6 +17,7 @@ pub mod beat;
 pub mod data;
 pub mod kproc;
 pub mod logp;
+pub mod ncost;
 pub mod nescape;
 pub mod nprune;
 pub mod ntable;

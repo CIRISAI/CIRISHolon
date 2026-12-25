@@ -9,10 +9,12 @@
 //   node table_time.mjs time <module.wasm> <plain|simd128> <table.knt> <scoring text> <native_table> <out.json>
 //                            [warm 100000] [n 300000] [readings 7]
 //       KS's procedure for each rate, a call a byte from the host and then inside the module, and the native rate read
-//       straight after them by the same procedure. Exit 1 when a count or a sum is not what is printed.
+//       straight after them by the same procedure. Exit 1 when a count, a sum, a rate or a median is not what is printed.
 //   node table_time.mjs cold <module.wasm> <plain|simd128> <table.knt> <scoring text> <out.json> [instances 7]
 //       each instance in a Node process of its own: V8 keeps the code of a module it has compiled for the life of a
-//       process, so a second instance in one process is not cold.
+//       process, so a second instance in one process is not cold. Seven instances score the 2,000 bytes by one byte's
+//       probability a byte, which is what scoring asks and what the bar reads; seven more form the whole distribution
+//       at each of them, printed with no bar.
 //   node table_time.mjs bar <time plain.json> <cold plain.json> <time simd128.json> <cold simd128.json>
 //       the bar lines of row KW, on the 5-byte table.
 //
@@ -35,6 +37,20 @@ const hex = (x) => { f64[0] = x; return u64[0].toString(16).padStart(16, '0'); }
 const unhex = (s) => { u64[0] = BigInt('0x' + s); return f64[0]; };
 const sorted = (xs) => [...xs].sort((a, b) => a - b);
 const median = (xs) => sorted(xs)[(xs.length - 1) / 2];
+const stat = (xs) => ({ median: median(xs), lowest: Math.min(...xs), highest: Math.max(...xs) });
+// The three by what they are, with no sort: each is one of the readings, none lies outside the range, and more than
+// half of an odd number of readings lie at or under the median and more than half at or over it.
+function statFails(s, xs, what) {
+  const count = (f) => xs.filter(f).length, half = xs.length / 2;
+  const ok = xs.length % 2 === 1 && Object.values(s).every((v) => xs.includes(v)) && xs.every((v) => v >= s.lowest && v <= s.highest)
+    && count((v) => v <= s.median) > half && count((v) => v >= s.median) > half;
+  return ok ? [] : [`${what}: median ${s.median}, lowest ${s.lowest} and highest ${s.highest} are not those of ${xs.join(', ')}`];
+}
+// A time printed is held between two brackets read by calls of their own: `outer` opens before the clock and closes
+// after it, `inner` opens after it and closes before it. On one monotonic clock inner <= time <= outer whatever the
+// load does; the slack is one step of the clock, a nanosecond, over the rounding of milliseconds held in f64.
+const STEP_MS = 1e-6;
+const timeFails = (ms, r, what) => (ms <= r.outer + STEP_MS && ms >= r.inner - STEP_MS ? [] : [`${what}: ${ms} ms printed, between ${r.inner} and ${r.outer} by the brackets`]);
 const need = (v, what) => { if (v === undefined) { console.error(`table_time: ${what} is missing; see the head of this file`); process.exit(2); } return v; };
 
 function scoring(path) {
@@ -175,10 +191,10 @@ function time([wasm, build, table, score, native, json, warmS = '100000', nS = '
       did.warm = x.cw_seen() - seen0;
       const rs = [];
       for (let r = 0; r < readings; r++) {
-        const at = warm + r * n, s0 = x.cw_seen(), cpu0 = process.cpuUsage(), t0 = process.hrtime.bigint();
+        const at = warm + r * n, s0 = x.cw_seen(), o0 = performance.now(), cpu0 = process.cpuUsage(), t0 = process.hrtime.bigint(), i0 = performance.now();
         const bits = run(at, at + n);
-        const sec = Number(process.hrtime.bigint() - t0) / 1e9, cpu = process.cpuUsage(cpu0);
-        rs.push({ bytes: n, seconds: sec, cpu: (cpu.user + cpu.system) / 1e6, bits: hex(bits), load: loadavg()[0] });
+        const i1 = performance.now(), sec = Number(process.hrtime.bigint() - t0) / 1e9, cpu = process.cpuUsage(cpu0), o1 = performance.now();
+        rs.push({ bytes: n, seconds: sec, outer: o1 - o0, inner: i1 - i0, cpu: (cpu.user + cpu.system) / 1e6, bits: hex(bits), load: loadavg()[0] });
         if (x.cw_seen() - s0 !== n) fails.push(`${rate} ${way} reading ${r + 1}: ${n} bytes printed, ${x.cw_seen() - s0} read`);
       }
       if (did.warm !== warm) fails.push(`${rate} ${way}: ${warm} bytes printed as thrown away, ${did.warm} read`);
@@ -202,7 +218,10 @@ function time([wasm, build, table, score, native, json, warmS = '100000', nS = '
   for (const [k, rs] of Object.entries(rates)) {
     const per = rs.map((r) => r.bytes / r.seconds);
     const [rate, way] = k.split(' ');
-    const e = { median: median(per), lowest: Math.min(...per), highest: Math.max(...per), load: rs.map((r) => r.load), each: per, bits_a_byte: rs.reduce((s, r) => s + unhex(r.bits), 0) / (n * readings) };
+    const st = stat(per);
+    fails.push(...statFails(st, per, k));
+    rs.forEach((r, i) => fails.push(...timeFails(1e3 * r.bytes / per[i], r, `${k} reading ${i + 1}`)));
+    const e = { ...st, load: rs.map((r) => r.load), each: per, bits_a_byte: rs.reduce((s, r) => s + unhex(r.bits), 0) / (n * readings) };
     if (rs[0].cpu !== undefined) e.cpu_share = rs.reduce((s, r) => s + r.cpu, 0) / rs.reduce((s, r) => s + r.seconds, 0);
     res.rates[k] = e;
     console.log(`c=${c} ${NAME[rate]}, ${WAY[way]}: ${warm} bytes thrown away, ${readings} readings of ${n} bytes: ${per.map(Math.round).join(', ')}; ${show(e)}` +
@@ -225,10 +244,11 @@ function time([wasm, build, table, score, native, json, warmS = '100000', nS = '
 const sumBound = (n, s) => 2 * g(n + 1) * s / (1 - g(n + 1));
 
 // ---- cold -----------------------------------------------------------------------------------------------------
-function cold1([wasm, table, score]) {
+function cold1([wasm, table, score, rate]) {
   const wb = readFileSync(wasm), tb = readFileSync(table), text = readFileSync(score).subarray(0, FIRST);
   const now = () => Number(process.hrtime.bigint()) / 1e6;
-  const t0 = now();
+  performance.now();
+  const o0 = performance.now(), t0 = now(), i0 = performance.now();
   const mod = new WebAssembly.Module(wb);
   const t1 = now();
   const x = new WebAssembly.Instance(mod, {}).exports;
@@ -238,34 +258,55 @@ function cold1([wasm, table, score]) {
   const t3 = now();
   const ok = x.cw_open(p, tb.length);
   const t4 = now();
-  const bits = probByCalls(x, text, 0, FIRST);
-  const t5 = now();
-  console.log(JSON.stringify({ ok, seen: x.cw_seen(), bits, compile: t1 - t0, instantiate: t2 - t1, copy: t3 - t2, open: t4 - t3, score: t5 - t4, total: t5 - t0 }));
+  let bits, v;
+  if (rate === 'dist') {
+    const out = x.cw_alloc(2048);
+    v = new Float64Array(x.memory.buffer, out, 256);
+    bits = distByCalls(x, text, 0, FIRST, out, v);
+  } else bits = probByCalls(x, text, 0, FIRST);
+  const i1 = performance.now(), t5 = now(), o1 = performance.now();
+  console.log(JSON.stringify({ ok, seen: x.cw_seen(), bits, dist_sum: v && v.reduce((s, p) => s + p, 0), outer: o1 - o0, inner: i1 - i0, compile: t1 - t0, instantiate: t2 - t1, copy: t3 - t2, open: t4 - t3, score: t5 - t4, total: t5 - t0 }));
 }
 
+const PARTS = ['compile', 'instantiate', 'copy', 'open', 'score'];
 function cold([wasm, build, table, score, json, instances = '7']) {
   need(json, 'the out file');
   scoring(score);
-  const fails = [], rs = [];
-  for (let i = 0; i < Number(instances); i++) {
-    const p = spawnSync(process.execPath, [fileURLToPath(import.meta.url), 'cold1', wasm, table, score], { encoding: 'utf8' });
-    if (p.status !== 0) throw new Error(p.stderr);
-    const r = JSON.parse(p.stdout);
-    r.load = loadavg()[0];
-    if (r.ok !== 1 || r.seen !== FIRST) fails.push(`instance ${i + 1}: open ${r.ok}, ${r.seen} bytes scored, not ${FIRST}`);
-    if (r.bits !== (rs[0] ?? r).bits) fails.push(`instance ${i + 1}: ${r.bits} bits, not ${rs[0].bits}`);
-    rs.push(r);
-  }
-  const file = readFileSync(table), c = file.readUInt32LE(4), ms = rs.map((r) => r.total);
+  const fails = [], read = {}, file = readFileSync(table), c = file.readUInt32LE(4), L = c + 1;
   console.log(`cold ${wasm} (${build}): sha256 ${sha256(readFileSync(wasm))}; node ${process.version}; table ${table} sha256 ${sha256(file)}, ${file.length} bytes`);
-  const parts = {};
-  for (const k of ['compile', 'instantiate', 'copy', 'open', 'score', 'total']) {
-    const v = rs.map((r) => r[k]);
-    parts[k] = { median: median(v), lowest: Math.min(...v), highest: Math.max(...v) };
+  for (const rate of ['prob', 'dist']) {
+    const rs = [];
+    for (let i = 0; i < Number(instances); i++) {
+      const p = spawnSync(process.execPath, [fileURLToPath(import.meta.url), 'cold1', wasm, table, score, rate], { encoding: 'utf8' });
+      if (p.status !== 0) throw new Error(p.stderr);
+      const r = JSON.parse(p.stdout), what = `${rate} instance ${i + 1}`;
+      r.load = loadavg()[0];
+      if (r.ok !== 1 || r.seen !== FIRST) fails.push(`${what}: open ${r.ok}, ${r.seen} bytes scored, not ${FIRST}`);
+      if (r.bits !== (rs[0] ?? r).bits) fails.push(`${what}: ${r.bits} bits, not ${rs[0].bits}`);
+      // the last place's 256 entries stand in the module's memory and sum to one within the bound of `check`
+      if (rate === 'dist' && !(Math.abs(r.dist_sum - 1) <= g(3 * L + 255))) fails.push(`${what}: the last distribution sums to ${r.dist_sum}`);
+      fails.push(...timeFails(r.total, r, `${what} in all`));
+      // the five parts end to end: six clock readings, each held in f64 milliseconds
+      const sum = PARTS.reduce((s, k) => s + r[k], 0);
+      if (!(Math.abs(sum - r.total) <= STEP_MS)) fails.push(`${what}: ${r.total} ms in all, its parts ${sum} ms`);
+      rs.push(r);
+    }
+    const parts = {};
+    for (const k of [...PARTS, 'total']) {
+      const v = rs.map((r) => r[k]);
+      parts[k] = stat(v);
+      fails.push(...statFails(parts[k], v, `${rate} ${k}`));
+    }
+    read[rate] = { load: rs.map((r) => r.load), each: rs.map((r) => r.total), bits: rs[0].bits, parts };
+    const by = rate === 'prob' ? "one byte's probability a byte" : 'the whole distribution at each byte, no bar', t = parts.total;
+    console.log(`c=${c} cold (${build}), ${rs.length} fresh instances, the first ${FIRST} bytes, ${by}: ${read[rate].each.map((m) => m.toFixed(2)).join(', ')} ms; median ${t.median.toFixed(2)} ms (lowest ${t.lowest.toFixed(2)}, highest ${t.highest.toFixed(2)}; load ${read[rate].load.join(' ')}); ${(rs[0].bits / FIRST).toFixed(4)} bits a byte`);
+    console.log(`c=${c} cold parts, ${by}, medians and ranges in ms: ` + PARTS.map((k) => `${k} ${parts[k].median.toFixed(3)} (${parts[k].lowest.toFixed(3)} to ${parts[k].highest.toFixed(3)})`).join('; '));
   }
-  console.log(`c=${c} cold (${build}), ${rs.length} fresh instances, the first ${FIRST} bytes: ${ms.map((m) => m.toFixed(2)).join(', ')} ms; median ${parts.total.median.toFixed(2)} ms (lowest ${parts.total.lowest.toFixed(2)}, highest ${parts.total.highest.toFixed(2)}; load ${rs.map((r) => r.load).join(' ')}); ${(rs[0].bits / FIRST).toFixed(4)} bits a byte`);
-  console.log(`c=${c} cold parts, medians and ranges in ms: ` + Object.entries(parts).filter(([k]) => k !== 'total').map(([k, v]) => `${k} ${v.median.toFixed(3)} (${v.lowest.toFixed(3)} to ${v.highest.toFixed(3)})`).join('; '));
-  if (!fails.length) writeFileSync(json, JSON.stringify({ build, context: c, wasm_sha256: sha256(readFileSync(wasm)), table_sha256: sha256(file), load: rs.map((r) => r.load), parts }, null, 1) + '\n');
+  // The two sums of bits: each term's two probabilities within the bound of `check`, r of either, so its logarithms
+  // within log2(1 / (1 - r)); and the sums' own rounding.
+  const rel = 2 * g(3 * L) / (1 - g(3 * L)), d = Math.abs(read.prob.bits - read.dist.bits);
+  if (!(d <= sumBound(FIRST, read.prob.bits) + FIRST * rel / (1 - rel) / Math.LN2)) fails.push(`the whole distributions sum ${read.dist.bits} bits, one byte's probabilities ${read.prob.bits}`);
+  if (!fails.length) writeFileSync(json, JSON.stringify({ build, context: c, wasm_sha256: sha256(readFileSync(wasm)), table_sha256: sha256(file), ...read.prob, whole: read.dist }, null, 1) + '\n');
   for (const f of fails) console.log(`FAIL ${f}`);
   console.log(fails.length ? 'RED' : 'GREEN');
   process.exit(fails.length ? 1 : 0);

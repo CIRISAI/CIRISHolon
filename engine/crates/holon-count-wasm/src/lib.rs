@@ -29,8 +29,8 @@
 //!
 //! **The logarithm.** The probabilities are sums, products and quotients of f64, each correctly rounded on both
 //! builds, so they are equal bit for bit. `f64::log2` is a library call: on this machine glibc's and musl's differ in
-//! their bits at 17,403 of the scoring text's 2,000,000 bytes on the 5-byte table. The bits here take `libm::log2`
-//! (FreeBSD's `e_log2.c`, as musl carries it) on both builds.
+//! their bits at 432 of the 400 windows' 51,200 predictions on the 5-byte table (`KW_RESULTS.md`). The bits here take
+//! `libm::log2` (FreeBSD's `e_log2.c`, as musl carries it) on both builds.
 
 use holon_reason_train::ntable::{self, LevelShape, Packed, Predict, CMAX};
 use holon_reason_train::train::T;

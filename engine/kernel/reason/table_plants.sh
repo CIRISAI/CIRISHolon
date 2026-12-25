@@ -87,7 +87,20 @@ plant stream-does-not-move-wasm "$LIB" $'s += bits(d[b as usize]);\n            
 plant fewer-bytes-timed "$HOST" 'const bits = run(at, at + n);' 'const bits = run(at, at + n - 100);' timed
 plant fewer-bytes-printed-by-native crates/holon-count-wasm/examples/native_table.rs 'let s = run(b);' 'let s = run(&b[100..]);' native_timed
 plant no-throw-away "$HOST" 'run(0, warm);' '' timed
-plant cold-scores-fewer "$HOST" 'const bits = probByCalls(x, text, 0, FIRST);' 'const bits = probByCalls(x, text, 0, FIRST - 100);' cold
+plant cold-scores-fewer "$HOST" 'else bits = probByCalls(x, text, 0, FIRST);' 'else bits = probByCalls(x, text, 0, FIRST - 100);' cold
+# The arithmetic between the clock and the printed line: the statistic, the seconds, the rate, the cold time.
+plant median-is-highest-in-time "$HOST" 'sorted(xs)[(xs.length - 1) / 2]' 'sorted(xs)[xs.length - 1]' timed
+plant median-is-highest-in-cold "$HOST" 'sorted(xs)[(xs.length - 1) / 2]' 'sorted(xs)[xs.length - 1]' cold
+plant lowest-is-highest "$HOST" 'lowest: Math.min(...xs)' 'lowest: Math.max(...xs)' timed
+plant seconds-halved "$HOST" 'Number(process.hrtime.bigint() - t0) / 1e9' 'Number(process.hrtime.bigint() - t0) / 2e9' timed
+plant seconds-doubled "$HOST" 'Number(process.hrtime.bigint() - t0) / 1e9' 'Number(process.hrtime.bigint() - t0) / 5e8' timed
+plant rate-doubled "$HOST" 'rs.map((r) => r.bytes / r.seconds)' 'rs.map((r) => 2 * r.bytes / r.seconds)' timed
+plant native-seconds-halved crates/holon-count-wasm/examples/native_table.rs 't0.elapsed().as_secs_f64()' 't0.elapsed().as_secs_f64() / 2.0' native_timed
+plant compile-left-out-of-cold "$HOST" 'total: t5 - t0' 'total: t5 - t1' cold
+plant cold-milliseconds-halved "$HOST" 'Number(process.hrtime.bigint()) / 1e6' 'Number(process.hrtime.bigint()) / 2e6' cold
+plant cold-part-counted-twice "$HOST" 'copy: t3 - t2' 'copy: t3 - t1' cold
+plant cold-whole-by-one-probability "$HOST" 'bits = distByCalls(x, text, 0, FIRST, out, v);' 'bits = probByCalls(x, text, 0, FIRST);' cold
+plant whole-at-every-other-byte "$HOST" 'const b = text[i]; x.cw_dist(out);' 'const b = text[i]; if (i % 2) x.cw_dist(out);' cold
 plant verdict-by-the-inside-rate "$HOST" "if (t.rates['dist calls'].median >= BAR_RATE" "if (t.rates['dist inside'].median >= BAR_RATE" verdicts
 plant verdict-without-the-cold "$HOST" 'BAR_RATE && k.median < BAR_MS)' 'BAR_RATE)' verdicts
 echo "plants caught: $caught of $total (part $PART of $at)"

@@ -9,7 +9,8 @@
 //! `bits` writes `KNW1`, u32 windows, then for each window 130 f64, little-endian: the mean bits with the crate's
 //! `log2` (`cw_window_bits`), with the build's own (`cw_window_bits_std`, which is `ntable::window_bits`), and the bits
 //! of each of the 128 predictions with the crate's.
-//! `time` prints one JSON line a reading: the bytes, the seconds, the sum of the bits as the f64's hex, the load.
+//! `time` prints one JSON line a reading: the bytes, the seconds, the milliseconds of a bracket outside the clock and of
+//! one inside it (the host holds the seconds between them), the sum of the bits as the f64's hex, the load.
 
 use holon_count_wasm::{bits, Counted, Stream};
 use holon_reason_train::data::Text;
@@ -95,13 +96,14 @@ fn main() {
             std::hint::black_box(run(&stream[..warm]));
             for r in 0..readings {
                 let b = &stream[warm + r * n..warm + (r + 1) * n];
-                let t0 = Instant::now();
+                let (o0, t0, i0) = (Instant::now(), Instant::now(), Instant::now());
                 let s = run(b);
-                let sec = t0.elapsed().as_secs_f64();
+                let (i1, sec, o1) = (Instant::now(), t0.elapsed().as_secs_f64(), Instant::now());
+                let ms = |a: Instant, b: Instant| b.duration_since(a).as_nanos() as f64 / 1e6;
                 let load = std::fs::read_to_string("/proc/loadavg").unwrap_or_default();
                 println!(
-                    "{{\"rate\":\"{}\",\"reading\":{},\"bytes\":{},\"seconds\":{sec},\"bits\":\"{:016x}\",\"load\":{}}}",
-                    arg(4), r + 1, b.len(), s.to_bits(), load.split(' ').next().unwrap_or("null")
+                    "{{\"rate\":\"{}\",\"reading\":{},\"bytes\":{},\"seconds\":{sec},\"outer\":{},\"inner\":{},\"bits\":\"{:016x}\",\"load\":{}}}",
+                    arg(4), r + 1, b.len(), ms(o0, o1), ms(i0, i1), s.to_bits(), load.split(' ').next().unwrap_or("null")
                 );
             }
             assert_eq!(t.seen as usize, warm + n * readings);

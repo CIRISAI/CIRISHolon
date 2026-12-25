@@ -203,7 +203,8 @@ fn main() {
             let sha = write_win(&cx.out.join("win").join("kn_cut_c8_b12804360.txt"), &cx.starts, &w8);
             check(&format!("KN's reading (W), whole file, 8 bytes, cut by whole contexts to {n8} bytes ({m8} contexts removed); per-window file sha256 {sha}"), avg(&w8), "1.3096");
             let e = Escape::new(&whole);
-            for (c, want) in [(6usize, "1.3217"), (7, "1.2582"), (8, "1.2167")] {
+            // K's printed digits at lane/ke 94726a7dd (/home/user/runs/ke/pursuit.txt; KE's mend moved 1.3217 to 1.3218 and 1.4140 to 1.4142)
+            for (c, want) in [(6usize, "1.3218"), (7, "1.2582"), (8, "1.2167")] {
                 let b: Vec<f64> = cx.starts.iter().map(|&s| ntable::mean(&e.window_bits(Reading::K, &cx.score.bytes, s, c))).collect();
                 check(&format!("reading K uncut, whole file, {c} bytes"), avg(&b), want);
             }
@@ -211,7 +212,7 @@ fn main() {
             let (cut6, m6) = nprune::cut_contexts(&whole.upto(6), 6, B44);
             let e = Escape::new(&cut6);
             let b: Vec<f64> = cx.starts.iter().map(|&s| ntable::mean(&e.window_bits(Reading::K, &cx.score.bytes, s, 6))).collect();
-            check(&format!("reading K on KN's plain cut by whole contexts, whole file, 6 bytes, to 4,400,248 bytes ({m6} contexts removed)"), avg(&b), "1.4140");
+            check(&format!("reading K on KN's plain cut by whole contexts, whole file, 6 bytes, to 4,400,248 bytes ({m6} contexts removed)"), avg(&b), "1.4142");
             drop(e);
             let f5 = ntable::count_mode(&cx.train, Mode::First(FIRST), 5);
             let e = Escape::new(&f5);

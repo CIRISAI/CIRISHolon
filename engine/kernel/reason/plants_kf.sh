@@ -8,7 +8,8 @@
 # waits for the one before it. STAGGER=<seconds> asks for the items' slots that far apart in place of that, for a
 # machine whose slots are long in coming; GOOD=<dir> takes good.wasm and good_native from a green unmutated run of the
 # same Rust sources, makes no build again, and runs the host's tests on them, the host being the tree's own.
-# ONE=<plant> runs that plant alone, ONE=unmutated the host's tests alone; both need GOOD.
+# ONE=<plant> runs that plant alone, ONE=unmutated the host's tests alone (or those of them
+# TESTS names); both need GOOD, and both run at the caller's own priority.
 #   plants_kf.sh <target dir> <first.knt>,<plain.knt> <native.knw> <windows.u8> <scoring text>
 set -uo pipefail
 TD="${1:?target dir}"; TAB="${2:?table}"; KNW="${3:?native bits}"; WIN="${4:?windows}"; SC="${5:?scoring text}"
@@ -96,8 +97,8 @@ fi
 cp "$GOOD/good.wasm" "$R/m.wasm"; cp "$GOOD/good_native" "$R/native_two"
 if [ "$GOOD" != "$R/good" ] && { [ -z "$ONE" ] || [ "$ONE" = unmutated ]; }; then
   echo "== the unmutated tree's host, $(git rev-parse HEAD), on $(sha256sum "$GOOD/good.wasm" | cut -c1-64)"
-  for t in check timed cold coldheld printed barred verdicts; do
-    if item "$t" > "$R/out.txt" 2>&1; then echo "unmutated $t: green"; else echo "unmutated $t: RED"; tail -20 "$R/out.txt"; exit 1; fi
+  for t in ${TESTS:-check timed cold coldheld printed barred verdicts}; do
+    if { [ -n "$ONE" ] && "$t" || { [ -z "$ONE" ] && item "$t"; }; } > "$R/out.txt" 2>&1; then echo "unmutated $t: green"; else echo "unmutated $t: RED"; tail -20 "$R/out.txt"; exit 1; fi
   done
   [ -z "$ONE" ] || exit 0
 fi

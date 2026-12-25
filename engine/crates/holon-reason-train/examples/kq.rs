@@ -7,6 +7,7 @@
 //! kq read --c C --budget B [--first N] one cell: the whole file (or its first N bytes) at C, the two files within B
 //! kq bar                               the cells C = 6, 7, 8 within 4,400,248 bytes against KN's cut at 7 bytes
 //! kq nobar                             the reads printed with no bar
+//! kq ablate                            the bar's cells with the returns off, the discounts not set again, and both
 //! kq pack                              the bar's cells written as two KNT1 files, read back from the files alone
 //! kq speed --c C                       native speed of the cell at C (written by pack) beside KN's 5-byte table
 //! ```
@@ -76,7 +77,8 @@ fn form(d: &Disc) -> &'static str {
         DiscForm::Modified => "modified",
         DiscForm::Plain => "plain",
         DiscForm::Half => "half",
-        DiscForm::OutOfRange => "plain (out of range)",
+        DiscForm::OutOfRange => "modified (out of range, kept)",
+        DiscForm::OutOfRangePlain => "plain (out of range, gamma at zero or under)",
     }
 }
 
@@ -303,6 +305,48 @@ fn main() {
             bands(&format!("kq_c{}", best.built.kq.c), &best.place);
             bands("kn_cut_c7", &kn7);
         }
+        Some("ablate") => {
+            // one thing removed at a time on each bar cell's own removed set: the returns, the discounts set again
+            let cx = cx(&a);
+            let whole = ntable::count_mode(&cx.train, Mode::Whole, 8);
+            let (kn7, n7, _) = kn_cut(&cx, &whole.upto(7), B44);
+            let kn: Vec<f64> = kn7.iter().map(|w| ntable::mean(w)).collect();
+            println!("# ablation on the bar's cells, each on its own removed set within 4,400,248 bytes; KN's cut at 7 bytes ({n7} bytes) {:.10}", avg(&kn));
+            for c in [6usize, 7, 8] {
+                let t = whole.upto(c);
+                let built = nprune::build(&t, B44).unwrap_or_else(|e| die(&e));
+                let kc = nprune::k_counts(&t);
+                let order = nprune::context_order(&t, c);
+                let rank = nprune::ranks(&t, c, &order);
+                let mask = nprune::removed_mask(&t, c, &rank, built.m);
+                let mut full: Vec<f64> = Vec::new();
+                for (returns, again) in [(true, true), (false, true), (true, false), (false, false)] {
+                    let kq = nprune::cut_ablated(&t, &kc, &mask, returns, again);
+                    let w: Vec<f64> = cx.starts.iter().map(|&s| ntable::mean(&kq.window_bits(&cx.score.bytes, s))).collect();
+                    let first = ntable::packed_size(&kq.first, c);
+                    let tag = format!("kq_ablate_c{c}_r{}_d{}", returns as u8, again as u8);
+                    let sha = write_win(&cx.out.join("win").join(format!("{tag}.txt")), &cx.starts, &w);
+                    let (m, se, r) = ntable::paired(&kn, &w);
+                    let vs_full = if full.is_empty() {
+                        full = w.clone();
+                        String::new()
+                    } else {
+                        let (d, dse, dr) = ntable::paired(&w, &full);
+                        format!("; this less the full cut {d:.4} +- {dse:.4} (ratio {dr:.2})")
+                    };
+                    println!(
+                        "KQ ablate: C={c}, {} contexts removed, returns {}, discounts {}: {:.4} bits ({:.10}); files {first} + {} = {} bytes; KN's less this {m:.4} +- {se:.4} (ratio {r:.2}){vs_full}; per-window sha256 {sha}",
+                        built.m,
+                        if returns { "on" } else { "off" },
+                        if again { "set again" } else { "from the uncut K counts" },
+                        avg(&w),
+                        avg(&w),
+                        built.plain_bytes,
+                        first + built.plain_bytes
+                    );
+                }
+            }
+        }
         Some("pack") => {
             let cx = cx(&a);
             let whole = ntable::count_mode(&cx.train, Mode::Whole, 8);
@@ -409,6 +453,6 @@ fn main() {
                 }
             }
         }
-        _ => die("subcommand: reproduce | read --c C --budget B [--first N] | bar | nobar | pack | speed --c C"),
+        _ => die("subcommand: reproduce | read --c C --budget B [--first N] | bar | nobar | ablate | pack | speed --c C"),
     }
 }

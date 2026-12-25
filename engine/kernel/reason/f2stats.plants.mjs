@@ -26,11 +26,32 @@ export const PLANTS = [
   ['lead_unit_per_seed', 'the lead decided in each seed\'s own unit',
     'ws.push(whole(a.w[1], dec) - whole(a.w[0], dec) - (whole(b.w[1], dec) - whole(b.w[0], dec)));',
     'ws.push(((dec) => whole(a.w[1], dec) - whole(a.w[0], dec) - (whole(b.w[1], dec) - whole(b.w[0], dec)))(Math.max(...[...a.w, ...b.w].map(decimals))));'],
+  // line TL (R54): one plant for each test of the tl command
+  ['tl_lead_turned', 'TL: a checkpoint\'s L taken as a - b', 'const w = whole(tb, dec) - whole(ta, dec);', 'const w = whole(ta, dec) - whole(tb, dec);'],
+  ['tl_level_met', 'TL: the bar met when level', "else barWord = p.c > 0 ? 'MET' : 'MISSED';", "else barWord = p.c >= 0 ? 'MET' : 'MISSED';"],
+  ['tl_over_words', 'TL: the answer\'s under and over turned', 'c > 0 ? `${NAME(X)} is under ${NAME(Y)}` : c < 0 ? `${NAME(X)} is over ${NAME(Y)}`', 'c > 0 ? `${NAME(X)} is over ${NAME(Y)}` : c < 0 ? `${NAME(X)} is under ${NAME(Y)}`'],
+  ['tl_tie_under', 'TL: a tie at exactly twice the standard error read as under', 'if (S * S * (n - 1) > 4 * Q) return S > 0 ? 1 : -1;', 'if (S * S * (n - 1) >= 4 * Q) return S > 0 ? 1 : -1;'],
+  ['tl_four_read', 'TL: the bar read on four seeds', 'if (p.n < TL_SEEDS.length) {', 'if (p.n < 4) {'],
+  ['tl_no_checkpoint', 'TL: a log without one checkpoint line read', 'for (const st of TL_STEPS) if (!cps.has(st)) throw', 'for (const st of TL_STEPS) if (false) throw'],
+  ['tl_header_any', 'TL: a header other than 6000 steps of 6000 read', 'if (!r.header || r.header.steps !== 6000 || r.header.of !== 6000) {', 'if (!r.header) {'],
+  ['tl_last_differs', 'TL: score at step 6000 unlike the last line read', 'if (cps.get(6000) !== S.text) throw', 'if (false) throw'],
+  ['tl_arm_differs', 'TL: an arm that differs between header, weights and last line read', 'if (H.arm !== W.arm || W.arm !== S.arm) throw', 'if (false) throw'],
+  ['tl_seed_differs', 'TL: a seed that differs between header, weights and last line read', 'if (H.seed !== W.seed || W.seed !== S.seed) throw', 'if (false) throw'],
+  ['tl_numbers_differ', 'TL: two numbers counts for one arm read', 'if (had && had.n !== H.numbers) throw', 'if (false) throw'],
+  ['tl_two_texts', 'TL: two texts for one run read', 'if (prev.text !== text) throw', 'if (false) throw'],
+  ['tl_seed9_counted', 'TL: seed 9 in the bar\'s statistic', "const p = paired(R, { arm: 'a', n: 6000 }, { arm: 'b', n: 6000 }, TL_SEEDS);", "const p = paired(R, { arm: 'a', n: 6000 }, { arm: 'b', n: 6000 }, [...TL_SEEDS, TL_APART]);"],
+  ['tl_sign_place', 'TL: the sign change placed at the last checkpoint', 'const p = nz[i - 1], q = nz[i];', 'const p = nz[i - 1], q = nz[nz.length - 1];'],
+  ['tl_zero_side', 'TL: an L of 0 taken as a side', 'const nz = ls.filter((x) => x.w !== 0);', 'const nz = ls.filter((x) => x.w >= 0 || x.w < 0);'],
+  ['tl_f_turned', 'TL: arm (f) read with X and Y turned', 'const q = paired(R, { arm: \'f\', n: 6000 }, { arm: Y, n: 6000 }, TL_SEEDS);', 'const q = paired(R, { arm: Y, n: 6000 }, { arm: \'f\', n: 6000 }, TL_SEEDS);'],
 ];
+
+// a planted fault in the kept logs: a copy of logs/f2r6000 with one byte of one log changed, read by the tests
+// through TL_LOGS; the test of the kept logs must be red
+export const DATA_PLANTS = [['logs_byte', 'one byte of f2-a-s3-r6000.log changed', 'f2-a-s3-r6000.log']];
 
 // each run of the tests is its own slot command when PLANTS_SLOT names the slot wrapper (SLOTS=2)
 const SLOT = process.env.PLANTS_SLOT ? [process.env.PLANTS_SLOT, process.execPath] : [process.execPath];
-const tests = (script) => spawnSync(SLOT[0], [...SLOT.slice(1), TESTS], { encoding: 'utf8', env: { ...process.env, SLOTS: '2', F2STATS: script } });
+const tests = (script, extra = {}) => spawnSync(SLOT[0], [...SLOT.slice(1), TESTS], { encoding: 'utf8', env: { ...process.env, SLOTS: '2', F2STATS: script, ...extra } });
 const red = (r) => r.stdout.split('\n').filter((l) => /^not ok \d+ - /.test(l)).map((l) => l.replace(/^not ok \d+ - /, ''));
 
 const c = tests(path.join(HERE, 'f2stats.mjs'));
@@ -48,6 +69,18 @@ for (const [name, what, from, to] of PLANTS) {
   if (ok) caught++;
   console.log(`${ok ? 'CAUGHT' : 'MISSED'} ${name} (${what}): red ${reds.length ? reds.join('; ') : 'none'}`);
 }
-console.log(`planted faults caught: ${caught}/${PLANTS.length}`);
+for (const [name, what, file] of DATA_PLANTS) {
+  const logs = path.join(dir, name);
+  fs.cpSync(path.join(HERE, 'logs', 'f2r6000'), logs, { recursive: true });
+  const p = path.join(logs, file), b = fs.readFileSync(p);
+  b[100] ^= 1;
+  fs.writeFileSync(p, b);
+  const r = tests(path.join(HERE, 'f2stats.mjs'), { TL_LOGS: logs }), reds = red(r);
+  const ok = r.status !== 0 && reds.length > 0;
+  if (ok) caught++;
+  console.log(`${ok ? 'CAUGHT' : 'MISSED'} ${name} (${what}): red ${reds.length ? reds.join('; ') : 'none'}`);
+}
+const all = PLANTS.length + DATA_PLANTS.length;
+console.log(`planted faults caught: ${caught}/${all}`);
 fs.rmSync(dir, { recursive: true, force: true });
-process.exit(caught === PLANTS.length ? 0 : 1);
+process.exit(caught === all ? 0 : 1);

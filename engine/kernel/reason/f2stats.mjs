@@ -7,6 +7,8 @@
 //   node f2stats.mjs lead   --logs DIR                               L_s(N) = b_b(s) - b_a(s), Delta_s = L_s(375) - L_s(1500)
 //   node f2stats.mjs all    --logs DIR                               every read of part 6.2 the logs allow
 //   node f2stats.mjs runs   --logs DIR                               the runs found, ended and not ended
+//   node f2stats.mjs tl     --logs DIR                               line TL: arms a, b and f at the last step of the
+//                                                                    6,000-step recipe, their checkpoints, the bar
 //
 // --x and --y take an arm, or an arm and a recipe length as "f:500"; a bare arm is at --steps (default 1500).
 // --logs may be given more than once. --seeds 1,2,3,4,5 is the default: the exploring pair's seed 9 is never read.
@@ -66,7 +68,7 @@ function listLogs(dirs) {
 // one log: { file, header, weights, score, steps:[...], secs } or null when it is no F2 run log
 export function readLog(file, text) {
   const lines = text.split('\n');
-  const r = { file, header: null, weights: null, score: null, stepLines: [], trained: null };
+  const r = { file, header: null, weights: null, score: null, stepLines: [], trained: null, checkpoints: [] };
   for (const l of lines) {
     let m;
     if ((m = /^F2 arm (\S+) s(\d+): (\d+) numbers, (\d+) steps of (\d+)/.exec(l))) {
@@ -77,6 +79,8 @@ export function readLog(file, text) {
       r.score = { arm: m[1], seed: Number(m[2]), step: Number(m[3]), text: m[4] };
     } else if ((m = /^arm (\S+) s(\d+) step (\d+) ([0-9.]+) bits\/byte/.exec(l))) {
       r.stepLines.push({ step: Number(m[3]), bits: m[4], line: l });
+    } else if ((m = /^score at step (\d+): ([0-9]+\.[0-9]+) bits a character/.exec(l))) {
+      r.checkpoints.push({ step: Number(m[1]), text: m[2] });
     } else if ((m = /^trained (\d+) steps in ([0-9.]+) s: ([0-9.]+) s a step/.exec(l))) {
       r.trained = { steps: Number(m[1]), secs: m[2], perStep: m[3] };
     }
@@ -310,6 +314,116 @@ export function all(R, seeds) {
   return out;
 }
 
+// ---- line TL: the lead at 6,000 steps (REASON.md part 6.2, row "TL the lead at 6,000 steps")
+const TL_ARMS = ['a', 'b', 'f'];
+const TL_STEPS = [1500, 3000, 4500, 6000];
+const TL_SEEDS = [1, 2, 3, 4, 5];
+const TL_APART = 9;
+
+// the 6,000-step logs of arms a, b and f, each checked; a log that breaks a rule is refused by name (an Error).
+// Returns Map "arm|seed" -> { file, arm, seed, numbers, cps: Map step -> text }
+export function tlRuns(dirs) {
+  const runs = new Map(), numbers = new Map();
+  for (const file of listLogs(dirs)) {
+    const text = fs.readFileSync(file, 'utf8');
+    const r = readLog(file, text);
+    if (!r) continue;
+    const wm = r.weights ? /arm_([A-Za-z0-9]+)\.s(\d+)\.(r?)(\d+)\.bin$/.exec(path.basename(r.weights)) : null;
+    const is6000 = r.header?.of === 6000 || (wm && wm[3] === 'r' && Number(wm[4]) === 6000) || r.score?.step === 6000;
+    if (!is6000) continue;
+    const arm = r.header?.arm ?? r.score?.arm ?? (wm && wm[1]);
+    if (!TL_ARMS.includes(arm)) continue;
+    if (!r.weights || !r.score) continue; // a run that has not ended: listed by runs, not read
+    if (!r.header || r.header.steps !== 6000 || r.header.of !== 6000) {
+      throw new Error(`${file}: the header is not "6000 steps of 6000" (${r.header ? `${r.header.steps} steps of ${r.header.of}` : 'no header'})`);
+    }
+    if (!wm || wm[3] !== 'r' || Number(wm[4]) !== 6000) throw new Error(`${file}: the weights line names ${r.weights}, not arm_<tag>.s<seed>.r6000.bin`);
+    if (r.score.step !== 6000) throw new Error(`${file}: the last "F2 arm" line is at step ${r.score.step}, not 6000`);
+    const H = r.header, W = { arm: wm[1], seed: Number(wm[2]) }, S = r.score;
+    if (H.arm !== W.arm || W.arm !== S.arm) throw new Error(`${file}: the arm differs: header ${H.arm}, weights line ${W.arm}, last line ${S.arm}`);
+    if (H.seed !== W.seed || W.seed !== S.seed) throw new Error(`${file}: the seed differs: header ${H.seed}, weights line ${W.seed}, last line ${S.seed}`);
+    const had = numbers.get(H.arm);
+    if (had && had.n !== H.numbers) throw new Error(`${file}: arm ${H.arm} holds ${H.numbers} numbers by its header, and ${had.file} says ${had.n}`);
+    if (!had) numbers.set(H.arm, { n: H.numbers, file });
+    const cps = new Map();
+    for (const c of r.checkpoints) {
+      if (cps.has(c.step) && cps.get(c.step) !== c.text) throw new Error(`${file}: two "score at step ${c.step}" lines, ${cps.get(c.step)} and ${c.text}`);
+      cps.set(c.step, c.text);
+    }
+    for (const st of TL_STEPS) if (!cps.has(st)) throw new Error(`${file}: no "score at step ${st}" line`);
+    if (cps.get(6000) !== S.text) throw new Error(`${file}: "score at step 6000" reads ${cps.get(6000)} and the last line reads ${S.text}`);
+    const key = `${H.arm}|${H.seed}`;
+    const prev = runs.get(key);
+    if (prev) {
+      if (prev.text !== text) throw new Error(`${file}: arm ${H.arm} s${H.seed} at 6000 is also ${prev.file}, with different text`);
+      continue;
+    }
+    runs.set(key, { file, text, arm: H.arm, seed: H.seed, numbers: H.numbers, cps });
+  }
+  return runs;
+}
+
+// L = b - a in whole units of the last printed decimal of the two scores, printed signed
+function lead1(ta, tb) {
+  const dec = Math.max(decimals(ta), decimals(tb));
+  const w = whole(tb, dec) - whole(ta, dec);
+  const a = String(Math.abs(w)).padStart(dec + 1, '0');
+  const t = `${a.slice(0, a.length - dec)}.${a.slice(a.length - dec)}`;
+  return { w, t: w > 0 ? `+${t}` : w < 0 ? `-${t}` : t };
+}
+
+// the checkpoint lines and the sign-change lines of one seed: { cp, sign }
+function tlSeed(runs, s) {
+  const ra = runs.get(`a|${s}`), rb = runs.get(`b|${s}`);
+  const cp = [], lines = [], ls = [];
+  for (const S of TL_STEPS) {
+    const ta = ra.cps.get(S), tb = rb.cps.get(S), L = lead1(ta, tb);
+    ls.push({ S, w: L.w });
+    cp.push(`TL seed ${s} step ${S}: a ${ta} b ${tb} L ${L.t}${S < 6000 ? ' (checkpoint inside the recipe, no bar)' : ''}`);
+  }
+  for (const x of ls) if (x.w === 0) lines.push(`TL seed ${s}: L is 0 at step ${x.S}`);
+  const nz = ls.filter((x) => x.w !== 0);
+  if (nz.length === TL_STEPS.length && nz.every((x) => x.w < 0)) lines.push(`TL seed ${s}: L is under 0 from step ${TL_STEPS[0]}`);
+  else if (nz.length === TL_STEPS.length && nz.every((x) => x.w > 0)) lines.push(`TL seed ${s}: L is over 0 at every checkpoint`);
+  else if (nz.length && nz.every((x) => x.w > 0)) lines.push(`TL seed ${s}: L is not under 0 at any checkpoint`);
+  else if (nz.length && nz.every((x) => x.w < 0)) lines.push(`TL seed ${s}: L is not over 0 at any checkpoint`);
+  else {
+    for (let i = 1; i < nz.length; i++) {
+      const p = nz[i - 1], q = nz[i];
+      if (p.w > 0 && q.w < 0) lines.push(`TL seed ${s}: the lead changes sign between steps ${p.S} and ${q.S}`);
+      else if (p.w < 0 && q.w > 0) lines.push(`TL seed ${s}: the lead changes sign between steps ${p.S} and ${q.S} (from under 0 to over 0)`);
+    }
+  }
+  return { cp, sign: lines };
+}
+
+// the read of line TL: { lines, code }; code 1 when the bar is not read (fewer than five paired seeds)
+export function tl(dirs) {
+  const runs = tlRuns(dirs);
+  const R = collect(dirs);
+  const out = [];
+  const both = (s) => runs.has(`a|${s}`) && runs.has(`b|${s}`);
+  const read = TL_SEEDS.filter(both).map((s) => tlSeed(runs, s));
+  for (const r of read) out.push(...r.cp);
+  for (const r of read) out.push(...r.sign);
+  const p = paired(R, { arm: 'a', n: 6000 }, { arm: 'b', n: 6000 }, TL_SEEDS);
+  out.push(...p.lines.map((l) => `  ${l}`));
+  const ans = (c, X, Y) => (c === null || c === undefined ? 'none (fewer than two seeds)' : c > 0 ? `${NAME(X)} is under ${NAME(Y)}` : c < 0 ? `${NAME(X)} is over ${NAME(Y)}` : 'level');
+  const ms = (r) => (r.n ? `mean d ${f(r.st.mean)} twice the standard error ${f(r.st.se2)}` : 'no seed');
+  let code = 0, barWord;
+  if (p.n < TL_SEEDS.length) { barWord = `NOT READ (${p.n} of ${TL_SEEDS.length} seeds)`; code = 1; }
+  else barWord = p.c > 0 ? 'MET' : 'MISSED';
+  out.push(`TL bar: (a) under (b) at 6,000 steps, seeds 1 to 5: ${p.n ? `mean L ${f(p.st.mean)} twice the standard error ${f(p.st.se2)}` : 'no seed'}; n ${p.n} of ${TL_SEEDS.length}; answer: ${ans(p.c, 'a', 'b')}; bar: ${barWord}`);
+  out.push(`TL seed ${TL_APART} (the exploring seed, in no statistic):${both(TL_APART) ? '' : ' arms (a) and (b) not both at 6000'}`);
+  if (both(TL_APART)) { const r = tlSeed(runs, TL_APART); out.push(...[...r.cp, ...r.sign].map((l) => `  ${l}`)); }
+  for (const Y of ['a', 'b']) {
+    const q = paired(R, { arm: 'f', n: 6000 }, { arm: Y, n: 6000 }, TL_SEEDS);
+    out.push(...q.lines.map((l) => `  ${l}`));
+    out.push(`TL (f) against (${Y}): ${ms(q)}; n ${q.n} of ${TL_SEEDS.length}; answer: ${ans(q.c, 'f', Y)} (the row's clause for (a) over (b); read complete at n = ${TL_SEEDS.length})`);
+  }
+  return { lines: out, code };
+}
+
 function runsLines(R) {
   const out = [];
   for (const r of [...R.ended.values()].sort((p, q) => (p.arm + p.seed + p.n).localeCompare(q.arm + q.seed + q.n))) {
@@ -326,14 +440,18 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     const o = parseArgs(process.argv.slice(2));
     if (!o.logs.length) throw new Error('--logs DIR is required');
     const R = collect(o.logs);
-    let lines;
-    if (o.cmd === 'paired') lines = paired(R, side(o.x, o.steps), side(o.y, o.steps), o.seeds).lines;
+    let lines, code = 0;
+    if (o.cmd === 'tl') {
+      if (o.seeds !== SEEDS_DEFAULT) throw new Error('tl reads seeds 1 to 5 and seed 9 apart; it takes no --seeds');
+      ({ lines, code } = tl(o.logs));
+    } else if (o.cmd === 'paired') lines = paired(R, side(o.x, o.steps), side(o.y, o.steps), o.seeds).lines;
     else if (o.cmd === 'spread') lines = spread(R, o.arm, o.steps, o.seeds).lines;
     else if (o.cmd === 'lead') lines = lead(R, o.seeds).lines;
     else if (o.cmd === 'all') lines = all(R, o.seeds);
     else if (o.cmd === 'runs') lines = [];
-    else throw new Error(`unknown command ${o.cmd}: paired, spread, lead, all, runs`);
+    else throw new Error(`unknown command ${o.cmd}: paired, spread, lead, all, runs, tl`);
     console.log([...runsLines(R), ...(lines.length ? ['', ...lines] : [])].join('\n'));
+    if (code) process.exit(code);
   } catch (e) {
     console.error(`f2stats: ${e.message}`);
     process.exit(2);

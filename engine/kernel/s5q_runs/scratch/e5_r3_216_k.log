@@ -1,0 +1,19 @@
+rule 3 guard 0.000001 budget 216 carriage rest; 20 starts (W 3..30 by 3, positions 1 and 2); allocation renewed after every close
+unframed uu over all, median: 1:0.129 2:0.250 4:0.449 8:0.742 16:1.189 32:1.857 64:2.881
+read = 1: fu over all, median: 1:0.082 2:0.165 4:0.298 8:0.579 16:1.071 32:1.816 64:2.925; fine 68.8; transitions 244
+
+fu(arm)/fu(read = 1) over ALL molecules: median [starts below 1 of 20] at frames 1, 2, 4, 8, 16, 32, 64
+  vel        0.791 [20]  0.819 [20]  0.856 [18]  0.910 [20]  0.938 [19]  0.976 [15]  0.986 [12]  fine 72.0 trans 650 refus 0
+  ke         0.853 [20]  0.845 [20]  0.872 [18]  0.930 [18]  0.968 [17]  0.974 [13]  1.020 [ 6]  fine 72.0 trans 575 refus 0
+  keObj      0.933 [20]  0.919 [20]  0.961 [15]  0.984 [11]  0.952 [12]  0.979 [12]  0.999 [10]  fine 72.0 trans 613 refus 0
+  keRest     0.853 [20]  0.845 [20]  0.872 [18]  0.930 [18]  0.968 [17]  0.974 [13]  1.020 [ 6]  fine 72.0 trans 575 refus 0
+  disp1      0.839 [20]  0.839 [20]  0.884 [20]  0.924 [20]  0.925 [19]  0.982 [14]  1.004 [ 8]  fine 72.0 trans 668 refus 0
+  ring       1.006 [ 7]  1.044 [ 3]  1.062 [ 3]  1.052 [ 5]  1.013 [ 7]  1.037 [ 7]  1.006 [ 9]  fine 69.6 trans 172.5 refus 0
+
+fu(arm)/fu(read = 1) over the BOX's molecules: median [starts below 1 of 20] at frames 1, 2, 4, 8, 16, 32, 64
+  vel        0.918 [15]  0.881 [14]  0.878 [14]  0.863 [15]  0.916 [15]  0.959 [13]  1.023 [ 7]  fine 72.0 trans 650 refus 0
+  ke         1.001 [10]  0.942 [11]  0.908 [12]  0.868 [14]  0.909 [16]  0.968 [12]  1.028 [ 7]  fine 72.0 trans 575 refus 0
+  keObj      0.981 [11]  0.903 [11]  0.937 [12]  0.893 [12]  0.952 [13]  0.960 [14]  1.012 [ 9]  fine 72.0 trans 613 refus 0
+  keRest     1.001 [10]  0.942 [11]  0.908 [12]  0.868 [14]  0.909 [16]  0.968 [12]  1.028 [ 7]  fine 72.0 trans 575 refus 0
+  disp1      0.913 [11]  0.853 [13]  0.861 [13]  0.897 [14]  0.929 [17]  0.967 [13]  1.026 [ 6]  fine 72.0 trans 668 refus 0
+  ring       0.039 [20]  0.138 [20]  0.274 [20]  0.431 [20]  0.800 [18]  1.000 [10]  1.014 [ 9]  fine 69.6 trans 172.5 refus 0

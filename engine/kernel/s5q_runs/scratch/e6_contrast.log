@@ -1,0 +1,8 @@
+planted contrast: velocities of the 75 molecules below the mean height times 0.5; rule 1 guard 0 budget 216; 20 starts
+unframed uu over all, median: 1:0.123 2:0.238 4:0.428 8:0.718 16:1.149 32:1.691 64:2.537; temperature at the end of the unframed run 269.5 K
+kinetic energy a molecule, the cooled set over the others, in the unframed run: at frames after the start 0:0.767 8:0.801 16:0.847 32:0.911 64:0.939 (median); at the starts of 3 and of 30 frames 0.596 and 0.762; 0.25 when planted
+read = 1: fu over all, median: 1:0.072 2:0.140 4:0.273 8:0.522 16:0.982 32:1.562 64:2.250; cold share of its coarse molecules 0.559
+fu(arm)/fu(read = 1) over all: median [starts below 1 of 20] at frames 1, 2, 4, 8, 16, 32, 64
+  vel      0.905 [20]  0.883 [20]  0.889 [20]  0.903 [20]  0.941 [20]  0.966 [14]  1.013 [ 8]  cold share of coarse 0.587 trans 503
+  disp1    0.918 [20]  0.879 [20]  0.891 [20]  0.911 [20]  0.930 [20]  0.967 [17]  1.010 [ 9]  cold share of coarse 0.604 trans 574
+  g        0.985 [12]  1.001 [10]  1.010 [ 8]  1.005 [ 9]  1.008 [ 8]  1.018 [ 4]  1.000 [10]  cold share of coarse 0.475 trans 160

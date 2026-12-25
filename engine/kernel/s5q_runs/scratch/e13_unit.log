@@ -1,0 +1,29 @@
+100 states of the unframed run, frames 10 to 802 by 8; the candidates not held; a tie is a pair with read_a work_b = read_b work_a
+rule 1, the price as kt: candidates a call 19.0
+  unit 2^-0  kJ/mol: ties a call 3.980; calls with a tie 96 of 100; prices of 0 units 33
+  unit 2^-5  kJ/mol: ties a call 0.090; calls with a tie 8 of 100; prices of 0 units 0
+  unit 2^-10 kJ/mol: ties a call 0.010; calls with a tie 1 of 100; prices of 0 units 0
+  unit 2^-15 kJ/mol: ties a call 0.000; calls with a tie 0 of 100; prices of 0 units 0
+  unit 2^-20 kJ/mol: ties a call 0.000; calls with a tie 0 of 100; prices of 0 units 0
+  unit 2^-25 kJ/mol: ties a call 0.000; calls with a tie 0 of 100; prices of 0 units 0
+rule 1, the price as ke: candidates a call 19.0
+  unit 2^-0  kJ/mol: ties a call 2.420; calls with a tie 89 of 100; prices of 0 units 0
+  unit 2^-5  kJ/mol: ties a call 0.040; calls with a tie 4 of 100; prices of 0 units 0
+  unit 2^-10 kJ/mol: ties a call 0.000; calls with a tie 0 of 100; prices of 0 units 0
+  unit 2^-15 kJ/mol: ties a call 0.000; calls with a tie 0 of 100; prices of 0 units 0
+  unit 2^-20 kJ/mol: ties a call 0.000; calls with a tie 0 of 100; prices of 0 units 0
+  unit 2^-25 kJ/mol: ties a call 0.000; calls with a tie 0 of 100; prices of 0 units 0
+rule 3, the price as kt: candidates a call 64.7
+  unit 2^-0  kJ/mol: ties a call 165.240; calls with a tie 100 of 100; prices of 0 units 718
+  unit 2^-5  kJ/mol: ties a call 5.130; calls with a tie 95 of 100; prices of 0 units 4
+  unit 2^-10 kJ/mol: ties a call 0.260; calls with a tie 20 of 100; prices of 0 units 0
+  unit 2^-15 kJ/mol: ties a call 0.000; calls with a tie 0 of 100; prices of 0 units 0
+  unit 2^-20 kJ/mol: ties a call 0.000; calls with a tie 0 of 100; prices of 0 units 0
+  unit 2^-25 kJ/mol: ties a call 0.000; calls with a tie 0 of 100; prices of 0 units 0
+rule 3, the price as ke: candidates a call 64.7
+  unit 2^-0  kJ/mol: ties a call 109.030; calls with a tie 100 of 100; prices of 0 units 34
+  unit 2^-5  kJ/mol: ties a call 3.260; calls with a tie 93 of 100; prices of 0 units 0
+  unit 2^-10 kJ/mol: ties a call 0.060; calls with a tie 6 of 100; prices of 0 units 0
+  unit 2^-15 kJ/mol: ties a call 0.000; calls with a tie 0 of 100; prices of 0 units 0
+  unit 2^-20 kJ/mol: ties a call 0.000; calls with a tie 0 of 100; prices of 0 units 0
+  unit 2^-25 kJ/mol: ties a call 0.000; calls with a tie 0 of 100; prices of 0 units 0

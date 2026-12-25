@@ -1,0 +1,6 @@
+nudge after 0 frames at site 0: distance over all molecules at frames 1, 8, 64, 128, 256: 6.23e-12 6.08e-12 3.97e-6 1.29e+0 5.52e+0; frames with 1e-9 <= d <= 1e-3: 30 to 88; growth a frame K = 1.2716; first frame at 1 A: 124
+nudge after 40 frames at site 0: distance over all molecules at frames 1, 8, 64, 128, 256: 7.07e-12 1.16e-11 1.26e-6 1.74e+0 5.91e+0; frames with 1e-9 <= d <= 1e-3: 31 to 88; growth a frame K = 1.2755; first frame at 1 A: 116
+nudge after 80 frames at site 150: distance over all molecules at frames 1, 8, 64, 128, 256: 6.67e-12 1.07e-11 6.96e-5 1.88e+0 5.37e+0; frames with 1e-9 <= d <= 1e-3: 25 to 75; growth a frame K = 1.3313; first frame at 1 A: 112
+nudge after 120 frames at site 300: distance over all molecules at frames 1, 8, 64, 128, 256: 6.09e-12 1.41e-11 7.42e-5 2.17e+0 5.51e+0; frames with 1e-9 <= d <= 1e-3: 22 to 73; growth a frame K = 1.3136; first frame at 1 A: 110
+nudge after 160 frames at site 420: distance over all molecules at frames 1, 8, 64, 128, 256: 6.12e-12 1.31e-11 2.86e-4 2.20e+0 5.62e+0; frames with 1e-9 <= d <= 1e-3: 25 to 70; growth a frame K = 1.3788; first frame at 1 A: 104
+K: least 1.2716, most 1.3788

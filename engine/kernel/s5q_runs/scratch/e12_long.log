@@ -1,0 +1,10 @@
+frame  200: energy -3381.118 kJ/mol, kinetic 1027.19, elements 16, molecules in no element 56
+frame  400: energy -3373.967 kJ/mol, kinetic 1069.68, elements 17, molecules in no element 54
+frame  600: energy -3396.763 kJ/mol, kinetic 1000.16, elements 13, molecules in no element 77
+frame  800: energy -3406.533 kJ/mol, kinetic 1048.67, elements 22, molecules in no element 42
+frame 1000: energy -3396.009 kJ/mol, kinetic 1093.03, elements 20, molecules in no element 39
+frame 1200: energy -3390.913 kJ/mol, kinetic 1010.19, elements 23, molecules in no element 29
+frame 1400: energy -3359.768 kJ/mol, kinetic 1072.10, elements 20, molecules in no element 42
+frame 1600: energy -3377.110 kJ/mol, kinetic 1081.81, elements 19, molecules in no element 43
+frame 1642: energy -3399.782 kJ/mol, kinetic 1116.42, elements 11, molecules in no element 88
+molecules in no element: frames 10 to 802 between 9 and 87; frames 810 to 1,602 between 4 and 95

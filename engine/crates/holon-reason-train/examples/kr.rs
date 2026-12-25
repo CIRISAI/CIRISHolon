@@ -13,7 +13,8 @@
 //! kr share                        no bar: the contexts both orders keep at each length, and the bits by place band
 //! kr reform                       no bar: the cost formed again after each tenth of the removals, C = 8, 4,400,248 bytes
 //! ```
-//! Texts: `--train PATH`, `--score PATH`, checked by digest. Outputs under `--out DIR` (default /home/user/runs/kr).
+//! Texts: `--train PATH`, `--score PATH`, checked by digest; `--train PATH --train-sha256 HEX` counts any text named by its
+//! digest (R48, KU; `text_arg/text_arg.rs`), refused before anything is counted when its sha256 differs. Outputs under `--out DIR` (default /home/user/runs/kr).
 //! Nothing is counted on the scoring text.
 
 use holon_reason_train::data::Text;
@@ -24,6 +25,9 @@ use holon_reason_train::ntable::{self, Mode, NTable};
 use holon_reason_train::sha256;
 use holon_reason_train::train::score_starts;
 use std::path::{Path, PathBuf};
+
+#[path = "text_arg/text_arg.rs"]
+mod text_arg;
 use std::time::Instant;
 
 const TRAIN: &str = "/home/user/data/tinystories-valid/TinyStories-valid.txt";
@@ -49,18 +53,37 @@ fn avg(xs: &[f64]) -> f64 {
 
 struct Cx {
     train: Text,
+    /// `None` for TinyStories-valid; the file name of a text named by its digest (`--train PATH --train-sha256 HEX`).
+    named: Option<String>,
     score: Text,
     starts: Vec<usize>,
     out: PathBuf,
 }
 
 fn cx(a: &[String]) -> Cx {
+    let (train, named) = text_arg::train_text(arg(a, "--train"), arg(a, "--train-sha256"), TRAIN).unwrap_or_else(|e| die(&e));
     let out = PathBuf::from(arg(a, "--out").unwrap_or(OUT.into()));
     std::fs::create_dir_all(out.join("win")).unwrap_or_else(|e| die(&e.to_string()));
     let score = Text::score(Path::new(&arg(a, "--score").unwrap_or(SCORE.into())));
-    let train = Text::valid(Path::new(&arg(a, "--train").unwrap_or(TRAIN.into())));
     let starts = score_starts(score.bytes.len(), 400).into_iter().map(|s| s as usize).collect();
-    Cx { train, score, starts, out }
+    Cx { train, named, score, starts, out }
+}
+
+impl Cx {
+    /// What the table is counted on, as a line names it: "whole file" for TinyStories-valid, as before.
+    fn label(&self) -> String {
+        match &self.named {
+            None => "whole file".to_string(),
+            Some(n) => format!("{n} ({} bytes)", self.train.bytes.len()),
+        }
+    }
+    /// A cell name as a per-window file's tag: spaces dropped, as before; a named text by its file name.
+    fn tag_for(&self, name: &str) -> String {
+        match &self.named {
+            Some(n) if name == self.label() => text_arg::tag_of(n),
+            _ => name.replace(' ', ""),
+        }
+    }
 }
 
 fn win_text(starts: &[usize], vals: &[f64]) -> String {
@@ -168,11 +191,12 @@ fn kq_cell(cx: &Cx, t: &NTable, budget: usize) -> Cell {
 }
 
 fn print_cell(cx: &Cx, c: &Cell, beside: Option<&[usize]>) {
-    let tag = format!("{}_wholefile_c{}_b{}", c.who.to_lowercase(), c.c, c.budget);
+    let tag = format!("{}_{}_c{}_b{}", c.who.to_lowercase(), cx.tag_for(&cx.label()), c.c, c.budget);
     let sha = write_win(&cx.out.join("win").join(format!("{tag}.txt")), &cx.starts, &c.win());
     println!(
-        "{} cell: counted on whole file, C={}, within {} bytes: {:.4} bits ({:.10}); files {} + {} = {} bytes; entries {} (first file) + {} (second); contexts removed {} (lengths 1..{}: {:?})",
+        "{} cell: counted on {}, C={}, within {} bytes: {:.4} bits ({:.10}); files {} + {} = {} bytes; entries {} (first file) + {} (second); contexts removed {} (lengths 1..{}: {:?})",
         c.who,
+        cx.label(),
         c.c,
         c.budget,
         c.bits(),
@@ -216,7 +240,7 @@ fn quantile(sorted: &[f64], q: f64) -> f64 {
 fn whole(cx: &Cx, c: usize) -> NTable {
     let t0 = Instant::now();
     let t = ntable::count_mode(&cx.train, Mode::Whole, c);
-    println!("# counted the whole file to {c} bytes in {:.1} s", t0.elapsed().as_secs_f64());
+    println!("# counted the {} to {c} bytes in {:.1} s", cx.label(), t0.elapsed().as_secs_f64());
     t
 }
 

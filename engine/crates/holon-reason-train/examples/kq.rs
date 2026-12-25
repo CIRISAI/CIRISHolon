@@ -10,7 +10,8 @@
 //! kq pack                              the bar's cells written as two KNT1 files, read back from the files alone
 //! kq speed --c C                       native speed of the cell at C (written by pack) beside KN's 5-byte table
 //! ```
-//! Texts: `--train PATH`, `--score PATH`, checked by digest. Outputs under `--out DIR` (default /home/user/runs/kq).
+//! Texts: `--train PATH`, `--score PATH`, checked by digest; `--train PATH --train-sha256 HEX` counts any text named by its
+//! digest (R48, KU; `text_arg/text_arg.rs`), refused before anything is counted when its sha256 differs. Outputs under `--out DIR` (default /home/user/runs/kq).
 //! Nothing is counted on the scoring text.
 
 use holon_reason_train::data::Text;
@@ -20,6 +21,9 @@ use holon_reason_train::ntable::{self, Mode, NTable, Packed, Predict};
 use holon_reason_train::sha256;
 use holon_reason_train::train::{score_starts, T};
 use std::path::{Path, PathBuf};
+
+#[path = "text_arg/text_arg.rs"]
+mod text_arg;
 use std::time::Instant;
 
 const TRAIN: &str = "/home/user/data/tinystories-valid/TinyStories-valid.txt";
@@ -47,18 +51,37 @@ fn avg(xs: &[f64]) -> f64 {
 
 struct Cx {
     train: Text,
+    /// `None` for TinyStories-valid; the file name of a text named by its digest (`--train PATH --train-sha256 HEX`).
+    named: Option<String>,
     score: Text,
     starts: Vec<usize>,
     out: PathBuf,
 }
 
 fn cx(a: &[String]) -> Cx {
+    let (train, named) = text_arg::train_text(arg(a, "--train"), arg(a, "--train-sha256"), TRAIN).unwrap_or_else(|e| die(&e));
     let out = PathBuf::from(arg(a, "--out").unwrap_or(OUT.into()));
     std::fs::create_dir_all(out.join("win")).unwrap_or_else(|e| die(&e.to_string()));
     let score = Text::score(Path::new(&arg(a, "--score").unwrap_or(SCORE.into())));
-    let train = Text::valid(Path::new(&arg(a, "--train").unwrap_or(TRAIN.into())));
     let starts = score_starts(score.bytes.len(), 400).into_iter().map(|s| s as usize).collect();
-    Cx { train, score, starts, out }
+    Cx { train, named, score, starts, out }
+}
+
+impl Cx {
+    /// What the table is counted on, as a line names it: "whole file" for TinyStories-valid, as before.
+    fn label(&self) -> String {
+        match &self.named {
+            None => "whole file".to_string(),
+            Some(n) => format!("{n} ({} bytes)", self.train.bytes.len()),
+        }
+    }
+    /// A cell name as a per-window file's tag: spaces dropped, as before; a named text by its file name.
+    fn tag_for(&self, name: &str) -> String {
+        match &self.named {
+            Some(n) if name == self.label() => text_arg::tag_of(n),
+            _ => name.replace(' ', ""),
+        }
+    }
 }
 
 /// Writes one line a window (start, value as f64 round trip) and returns the file's sha256.
@@ -127,7 +150,7 @@ fn cell(cx: &Cx, t: &NTable, name: &str, budget: usize) -> Cell {
 
 fn print_cell(cx: &Cx, c: &Cell) {
     let k = &c.built.kq;
-    let tag = format!("kq_{}_c{}_b{}", c.name.replace(' ', ""), k.c, c.budget);
+    let tag = format!("kq_{}_c{}_b{}", cx.tag_for(&c.name), k.c, c.budget);
     let sha = write_win(&cx.out.join("win").join(format!("{tag}.txt")), &cx.starts, &c.win());
     println!(
         "KQ cell: counted on {}, C={}, within {} bytes: {:.4} bits ({:.10}); files {} + {} = {} bytes; entries {} (first file) + {} (second); contexts removed {} (lengths 1..{}: {:?})",
@@ -184,7 +207,7 @@ fn main() {
             let cx = cx(&a);
             let t0 = Instant::now();
             let whole = ntable::count_mode(&cx.train, Mode::Whole, 8);
-            println!("# counted the whole file to 8 bytes in {:.1} s", t0.elapsed().as_secs_f64());
+            println!("# counted the {} to 8 bytes in {:.1} s", cx.label(), t0.elapsed().as_secs_f64());
             let mut ok = true;
             let mut check = |what: &str, got: f64, want: &str| {
                 let s = format!("{got:.4}");
@@ -227,8 +250,8 @@ fn main() {
             let c: usize = arg(&a, "--c").and_then(|s| s.parse().ok()).unwrap_or_else(|| die("--c C"));
             let b: usize = arg(&a, "--budget").and_then(|s| s.parse().ok()).unwrap_or_else(|| die("--budget B"));
             let (mode, name) = match arg(&a, "--first").and_then(|s| s.parse::<usize>().ok()) {
-                Some(n) => (Mode::First(n), format!("first {n} bytes")),
-                None => (Mode::Whole, "whole file".to_string()),
+                Some(n) => (Mode::First(n), match &cx.named { None => format!("first {n} bytes"), Some(_) => format!("first {n} bytes of {}", cx.label()) }),
+                None => (Mode::Whole, cx.label()),
             };
             let t = ntable::count_mode(&cx.train, mode, c);
             let cl = cell(&cx, &t, &name, b);
@@ -243,7 +266,7 @@ fn main() {
             let mut met = Vec::new();
             for c in [6usize, 7, 8] {
                 let t = whole.upto(c);
-                let cl = cell(&cx, &t, "whole file", B44);
+                let cl = cell(&cx, &t, &cx.label(), B44);
                 print_cell(&cx, &cl);
                 let (m, _) = bar_line(&cl, &kn);
                 if m {
@@ -264,7 +287,7 @@ fn main() {
             let k8: Vec<f64> = kn8.iter().map(|w| ntable::mean(w)).collect();
             println!("# no bar: within 12,804,360 bytes, against KN's cut by whole contexts at 8 bytes ({n8} bytes) {:.4}", avg(&k8));
             for c in [6usize, 7, 8] {
-                let cl = cell(&cx, &whole.upto(c), "whole file", B128);
+                let cl = cell(&cx, &whole.upto(c), &cx.label(), B128);
                 print_cell(&cx, &cl);
                 let (m, se, r) = ntable::paired(&k8, &cl.win());
                 println!("KQ no bar: C={c} within 12,804,360 bytes: {:.4} bits (files {} + {} = {} bytes); KN's cut at 8 bytes {:.4}; KN's less KQ {m:.4} +- {se:.4}; ratio {r:.2}", cl.bits(), cl.built.first_bytes, cl.built.plain_bytes, cl.total(), avg(&k8));
@@ -289,7 +312,7 @@ fn main() {
             println!("# no bar: places 9 to 128 of each window (places 1 to 8 left out); KN's cut at 7 bytes within 4,400,248 bytes {:.4}", avg(&kn_late));
             let mut best: Option<Cell> = None;
             for c in [6usize, 7, 8] {
-                let cl = cell(&cx, &whole.upto(c), "whole file", B44);
+                let cl = cell(&cx, &whole.upto(c), &cx.label(), B44);
                 let q = late(&cl.place);
                 let (m, se, r) = ntable::paired(&kn_late, &q);
                 println!("KQ no bar: C={c} within 4,400,248 bytes, places 9 to 128: {:.4} bits (all places {:.4}); KN's cut the same way {:.4}; KN's less KQ {m:.4} +- {se:.4}; ratio {r:.2}", avg(&q), cl.bits(), avg(&kn_late));
@@ -307,7 +330,7 @@ fn main() {
             let cx = cx(&a);
             let whole = ntable::count_mode(&cx.train, Mode::Whole, 8);
             for c in [6usize, 7, 8] {
-                let cl = cell(&cx, &whole.upto(c), "whole file", B44);
+                let cl = cell(&cx, &whole.upto(c), &cx.label(), B44);
                 let k = &cl.built.kq;
                 let f1 = ntable::pack(&k.first, c);
                 let f2 = ntable::pack(&k.plain, k.plain.order());

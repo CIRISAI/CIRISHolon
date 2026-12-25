@@ -12,14 +12,14 @@
   "what": "method",
   "name": "a value at or over its line is pursued at once"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at 72350cbf: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at 6ab01d32: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "grounds": [
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "72350cbf78555042bdffac2e76a10d942ebce9ac",
+     "commit": "6ab01d322c9e7e0264d8af9646fff4a361e0582c",
      "path": "engine/kernel/briefs/REASON.md",
      "at": "part 6.3, the pursuit"
     }

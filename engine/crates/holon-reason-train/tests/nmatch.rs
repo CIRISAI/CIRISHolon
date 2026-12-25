@@ -97,6 +97,34 @@ fn the_cap_at_16() {
 }
 
 #[test]
+fn the_cap_comes_before_the_tie() {
+    // The row: "m is the length, 16 at most, of the longest run ... (the latest such place where several give that
+    // length)". The length is capped at 16 first, so every earlier place with a run of 16 or more ties, and the latest
+    // wins. Here R (20 distinct bytes) ends at 20 and is followed by 'X'; its last 16 bytes end again at 40, followed
+    // by 'Y'; R ends the text at t = 64. Capped first: m = 16 at both, the latest, j = 40, b* = 'Y'. The other
+    // reading (the longest uncapped run, 20 at j = 20, then reported as 16) would give b* = 'X'.
+    let r = b"abcdefghijklmnopqrst";
+    let mut w = vec![b'Z'];
+    w.extend_from_slice(r); // ends at 20
+    w.push(b'X');
+    w.extend_from_slice(b"012");
+    w.extend_from_slice(&r[4..]); // ends at 40
+    w.push(b'Y');
+    w.extend_from_slice(b"345");
+    w.extend_from_slice(r); // ends at 64
+    let t = w.len() - 1;
+    assert_eq!((t, w[20], w[40], w[41]), (64, b't', b't', b'Y'));
+    let m = nmatch::match_plain(&w, 0, t, usize::MAX);
+    assert_eq!((m.m, m.j, m.bstar(&w)), (MMAX, 40, Some(b'Y')));
+    let mut mt = Matcher::new(usize::MAX);
+    let mut last = Match { m: 0, j: 0 };
+    for s in 0..=t {
+        last = mt.step(&w, 0, s);
+    }
+    assert_eq!((last.m, last.j), (MMAX, 40));
+}
+
+#[test]
 fn latest_on_a_tie() {
     // "ab" ends at 1 (then 'c') and at 4 (then 'd'); at t = 7 the run "ab" ties: the latest, b* = 'd'
     let w = b"abcabdab";

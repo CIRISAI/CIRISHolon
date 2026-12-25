@@ -73,6 +73,23 @@ plant() {
   fi
 }
 
+# two mutations, both applied, one fault
+plant2() {
+  local name="$1" file="$2" old1="$3" new1="$4" old2="$5" new2="$6"
+  N=$((N + 1))
+  fresh
+  mutate "$file" "$old1" "$new1"
+  mutate "$file" "$old2" "$new2"
+  if tests "$name"; then
+    echo "plant $name: NOT caught (log $ROOT/$name.log)"
+  else
+    CAUGHT=$((CAUGHT + 1))
+    local red
+    red=$(grep -E "^test .* FAILED$|^error(\[|:)" "$ROOT/$name.log" | sed 's/ \.\.\. FAILED//' | tr '\n' ' ')
+    echo "plant $name: caught (${red:-red})"
+  fi
+}
+
 # (a) the leak: the plain search lets j = t, so b* is the byte being predicted
 plant a-leak-plain src/nmatch.rs \
   'for j in (jlo..t).rev() {' \
@@ -174,6 +191,14 @@ plant j-earliest src/nmatch.rs \
 plant j-table-leak src/nmatch.rs \
   'let hist = &w[..=t];' \
   'let hist = &w[..=t + 1];'
+
+# (k) the other reading of the cap: the longest uncapped run chooses the place (the latest among equal uncapped
+# lengths), and its length is then reported as 16
+plant2 k-uncapped-longest src/nmatch.rs \
+  'let mut best = Match { m: 0, j: 0 };' \
+  'let mut best = Match { m: 0, j: 0 }; let mut ub = 0usize;' \
+  'if l > best.m {' \
+  'let mut u = l; while l == MMAX && j >= lo + u && w[j - u] == w[t - u] { u += 1; } if u > ub { ub = u;'
 
 rm -rf "${ROOT:?}/target" "${WORK:?}"
 echo "$CAUGHT of $N caught"

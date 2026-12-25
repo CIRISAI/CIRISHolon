@@ -25,7 +25,7 @@ KT bar: process on table c=3: 1.8738; table alone: 1.8838; paired difference 0.0
 
 **At KD's rate the descent of the sum blows up in every run at `k` = 30, and again after step 500.** The runs log
 the batch's bits at every 25th step and at the last step (`/home/user/runs/kt/train_kt_*.log`). The logged bits leave
-the table's (1.56 at step 0 at 5 bytes, 1.94 at 3 bytes) at step 75 in four runs and at step 50 in seed 11, while the
+the table's (at step 0, 1.45 to 1.62 at 5 bytes and 1.94 at 3 bytes) at step 75 in four runs and at step 50 in seed 11, while the
 warm-up raises the rate to 1e-1. They peak between 1.9e20 (c = 5, seed 11, at step 50) and 1.6e45 (seed 10, at step
 200) bits a byte (c = 3: 9.3e20 at step 100; seed 9: 1.6e24 at step 125; seed 12: 1.6e30 at step 250). They first come
 back under 2 at step 425 (seeds 9 and 10), 450 (c = 3), 350 (seed 12) and 75 (seed 11, which leaves again). Every run
@@ -83,7 +83,7 @@ KT bar: process on table c=5: 1.5120; table alone: 1.5121; paired difference 0.0
 ## The cost
 
 KT pays the process's 8,580 multiply-adds a byte at `k` = 30 (4,065 at 15, 2,385 at 9) and holds its 20,296 numbers
-(162,368 bytes at eight a number; 9,151 and 5,323 at 15 and 9), beside the table: C + 1 lookups a byte (one a length
+(162,368 bytes at eight a number; at `k` = 15 and 9, 9,151 and 5,323 numbers), beside the table: C + 1 lookups a byte (one a length
 of context), and for the whole distribution 256 multiplies and 256 divides a length found; 381,747 entries in
 3,056,704 bytes packed at 5 bytes of context, 44,162 entries in 239,576 bytes at 3 (KNT1, KN's layout). The sum
 `q = p e^(w0 + W c) / Z` written in that product form adds 256 multiplies to the soft-max's 256 exponentials and no
@@ -160,7 +160,7 @@ window on the same 400 windows by `/home/user/runs/kt/mend/frontier_pairs.mjs` (
 | the 5-byte table counted on the first 6,144,000 bytes (this file) | 1.4702 | none | over 3,056,704, not printed | 6,144,000 |
 
 **At 3 bytes** the table counted on 6,144,000 bytes stands at or under KT on all four counts: KT less it 0.0018 +-
-0.0019 a window (ratio 0.95), 7,000 fewer bytes at f64, no multiply-adds, 24,000 fewer training bytes. KT at 3 bytes is
+0.0019 a window (ratio 0.95), 6,960 fewer bytes at f64, no multiply-adds, 24,000 fewer training bytes. KT at 3 bytes is
 off the frontier. That dominance on bytes rests on storing the process at eight bytes a number: at four bytes a number
 KT holds 320,760 bytes, under the table's 394,984, and KT's bits at f32 are not read. KE's reading K at 3 bytes (1.8780)
 reads over KT (KT less K -0.0042 +- 0.0021) and does not dominate it.
@@ -177,8 +177,7 @@ bytes and on at most 3,123,600 training bytes:
   of KC is on this machine, so no paired difference is printed here).
 
 KT at 5 bytes is off the frontier. KE's reading K at 5 bytes reads 1.4651 (KT less K 0.0466 +- 0.0042) but holds
-3,797,008 bytes as built, over KT's 3,219,072; its stream layout holds 2,902,488 and reads the first places
-differently, so that row is a different reading and is left out of the comparison.
+3,797,008 bytes as built, over KT's 3,219,072; its stream layout holds 2,902,488 and does not serve a window's first 5 places (KE_RESULTS.md), so it reads no figure on these windows and is left out of the comparison.
 
 ## Tests and planted faults
 
@@ -198,8 +197,7 @@ differently, so that row is a different reading and is left out of the compariso
   1.5891805895 and 1.9646739369 on those 40 windows, equal in both.
 - (e) the bar's order: the table's bits less KT's, MET on a sum under the table, MISSED with the two swapped.
 
-Two tests added at the mend after the attack (commit below), built and run by queue job `ag-kt-mend-run` (log
-`/home/user/sched/logs/ag-kt-mend-run.log`, test output `/home/user/runs/kt/mend/test2.txt`):
+Two tests added at the mend after the attack (`443c1458c`), queued in job `ag-kt-mend-run` and not read until `/home/user/runs/kt/mend/test2.txt` ends with its `tests/kt.rs exit` line (log `/home/user/sched/logs/ag-kt-mend-run.log`):
 
 - (f) `kt::zero_w`, the ablation `kt score --zero-w` reads: every number of `W` zero after it, every other number the
   trained one bit for bit; on a window under a counted table's offset, the sum's nats with `W` zero equal the mean
@@ -210,14 +208,11 @@ Two tests added at the mend after the attack (commit below), built and run by qu
   at 3), the windows' range bytes 3,072,000 to the end, 64 windows of seed 9 each at or over byte 3,072,000 and the
   file's own bytes, each window's offset at the byte that came the logarithm of KN's reader's probability at context
   C within a bound derived from the roundings, `--zero` the same window with every offset zero, and the 400 scoring
-  windows KD's and KN's file (sha256 `de937a05...9d29`). What is left in the example is the parsing of its arguments
-  and the printing; the runs print the wiring's numbers (381,747 entries, the least start, KN's 1.5121357176 and
-  1.8838467770), which the logs show.
+  windows KD's and KN's file (sha256 `de937a05...9d29`). Left in the example and read by no test: the process's shape, its start's stream and the windows' stream, the recipe and the resume of a span, the 6,144,000-byte table of the comparison, the calls of `score` (the order of the bar's two arguments among them), the files written, the parsing of its arguments and the printing. The runs print the wiring's numbers (381,747 entries, the least start, KN's 1.5121357176 and 1.8838467770), which the logs show.
 
 `plants_kt.sh`, fifteen planted faults, each one mutation of `src/kt.rs` and the whole of `tests/kt.rs` run, one slot
 call a fault. Read: 3 of the first 8, all 3 caught (`/home/user/runs/kt/plants.txt`, the unmutated copy green). The
-builder's run of the other 5 stopped in the slot's queue (its slot call waited from 11:36 UTC and had not started its
-fourth fault at 13:47 UTC). Those 5 and the 7 added at the mend are queued as job `ag-kt-mend-plants`
+builder's run of the other 5 waits in the slot's queue (its slot call has waited from 11:36 UTC and had not started its fourth fault at 13:47 UTC); the mend rewrote `plants_kt.sh` under that running shell, so no line it adds to `/home/user/runs/kt/plants.txt` after its third `plant` line is read. Those 5 and the 7 added at the mend are queued as job `ag-kt-mend-plants`
 (`ONLY=...` names the 12; scratch `/home/user/targets/kt/mend/plants_kt`; output
 `/home/user/runs/kt/mend/plants.txt`, its last line "N of 12 caught"). Until that file has its last line these 12 are
 queued, not read:

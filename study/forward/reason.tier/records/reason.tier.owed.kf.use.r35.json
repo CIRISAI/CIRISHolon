@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.owed.kf.use.r35",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.owed.kf"
+ },
+ "task": "R35",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "KF: the phone's table in WebAssembly: what R35 stands on or is asked, by the brief and the plan."
+}

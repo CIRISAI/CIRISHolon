@@ -1,0 +1,32 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.owed.ky",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "Within 4,400,248 bytes at 8 bytes of context, does the table cut in KR's order (the least cost a byte first, a context's bytes taken from KZ's tree) and written as KZ's two trees read under KR's cell (the same order in KNT1 files, 1.2564) on ORIGIN-1's 400 windows by more than three standard errors of the paired difference a window?",
+ "about": {
+  "what": "record",
+  "name": "KY: the cut by cost on the tree"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at 72350cbf: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "72350cbf78555042bdffac2e76a10d942ebce9ac",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "part 6.3, KY"
+    }
+   },
+   "how": "the bar, written after KR's and KZ's builders printed their bars and before any read of KY"
+  }
+ ],
+ "wrong_if": "the two gains do not add: the phone's table is KR's cut, and the tree is the same table in a smaller download"
+}

@@ -31,6 +31,15 @@ src/armio.rs	if tag != arm.tag() {	if false {
 src/armio.rs	if i >= first {	if i + 1 >= first {
 src/stageset.rs	.filter(|&&b| b).count() % 3	.filter(|&&b| b).count()
 src/stageset.rs	if count == 0 || count % 32 != 0 {	if count == 0 {
+src/f2rcmd.rs	stageset::turned(sh, s)	stageset::turned(sh, s.min(4))
+src/armio.rs	m.push(format!("\"n\": {}", self.n));	m.push(format!("\"n\": {}", self.n + 1));
+src/armio.rs	if sha == SCORE_SHA256 {	if false {
+src/f2rcmd.rs	let Rule::Stride { start, count, .. } = rule else {	io(std::fs::create_dir_all(&out))?; let Rule::Stride { start, count, .. } = rule else {
+src/f2rcmd.rs	bits a character ({:.9}) from forward's nats	nats ({:.9}) from forward's nats
+src/f2rcmd.rs	[s, n] => Ok((s.parse	[n, s] => Ok((s.parse
+src/f2rcmd.rs	command: a.to_vec(),	command: a[1..].to_vec(),
+src/f2rcmd.rs	windows: rule_s.clone(),	windows: String::new(),
+src/f2rcmd.rs	weights: Some((wpath.display().to_string(), wsha)),	weights: Some((wpath.display().to_string(), String::new())),
 EOF
 )
 

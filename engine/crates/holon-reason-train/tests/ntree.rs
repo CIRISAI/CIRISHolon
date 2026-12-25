@@ -313,3 +313,35 @@ fn six_real_cut() {
     }
     assert_eq!(n, 53_200);
 }
+
+/// (7) The scan's sizes, every removal: on a made text in which "q" follows each of the 256 bytes once, after "w" (a parent of
+/// 256 children that the order thins below 255) and stories around it, the first tree's size the scan forms after
+/// each of the first removals of KQ's order equals the size of the cut made with those contexts removed.
+#[test]
+fn seven_scan_every_removal() {
+    let story = made(4602, 6_000);
+    let mut segs: Vec<Vec<u8>> = vec![story];
+    for y in 0..=255u8 {
+        segs.push(vec![b'w', y, b'q', b'z']);
+    }
+    let refs: Vec<&[u8]> = segs.iter().map(|s| s.as_slice()).collect();
+    let t = ntable::count(&refs, 0, 3);
+    let (kc, order, rank) = ntree::prepare(&t).unwrap();
+    let sc = ntree::scan(&t, &kc, &order);
+    let q = kc[1].find(b'q' as u64).unwrap();
+    let kids = ntree::children(&NTable { levels: kc.clone() }).unwrap();
+    assert!(kids[1][q] >= 256, "\"q\" has {} children", kids[1][q]);
+    let mut crossed = false;
+    let mut m = 0;
+    while m <= order.len().min(4_000) {
+        let mask = nprune::removed_mask(&t, 3, &rank, m);
+        let k = nprune::cut_with(&t, &kc, &mask);
+        assert_eq!(sc.sizes[m] as usize, ntree::size(&k.first), "after {m} removals");
+        if let Some(i) = k.first.levels[1].find(b'q' as u64) {
+            crossed |= ntree::children(&k.first).unwrap()[1][i] < 255;
+        }
+        m += 1;
+    }
+    assert!(crossed, "the made text must thin \"q\" below 255 children");
+}
+

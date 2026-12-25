@@ -363,3 +363,75 @@ fn seven_scan_every_removal() {
     assert!(crossed, "the made text must thin \"q\" below 255 children");
 }
 
+
+/// (8) The other refusals of the statement, each with its own error, on the edges' file (lane/kz's mend after the
+/// attacker's findings): bytes after the last part; a `C` over 8; a `W` outside 1..4; a length 0 of two records; sums
+/// that disagree with the records; entries and children that do not add up; a side list that misses a field of all
+/// ones, names a field that is not all ones, or holds a value its field could hold; children of one parent and entries
+/// of one context out of order; a count of 0. None of these files stops the reader with a panic.
+#[test]
+fn eight_more_refusals() {
+    let good = ntree::pack(&edges()).unwrap();
+    let tree = Tree::open(good.clone()).unwrap();
+    fn u32_at(b: &[u8], at: usize) -> u32 {
+        u32::from_le_bytes(b[at..at + 4].try_into().unwrap())
+    }
+    // the layout the flips rely on, formed again here
+    assert_eq!(tree.c, 3);
+    assert_eq!((tree.dir[0].n, tree.dir[0].w, tree.dir[0].sc, tree.dir[0].se), (1, 1, 1, 1));
+    assert_eq!((tree.dir[1].n, tree.dir[1].sc, tree.dir[1].se), (256, 2, 1));
+    assert_eq!((tree.dir[2].n, tree.dir[2].e, tree.dir[2].w, tree.dir[2].sn), (511, 2_555, 1, 2));
+    assert_eq!((tree.dir[3].n, tree.dir[3].e, tree.dir[3].w), (600, 2_400, 2));
+    let sc1 = tree.off[1][3];
+    assert_eq!((u32_at(&good, sc1), u32_at(&good, sc1 + 4), u32_at(&good, sc1 + 8)), (9, 256, 10));
+    let r3 = tree.off[3][0] + 3 * 599; // the last record of length 3: four entries, field 3
+    assert_eq!(good[r3 + 2], 3);
+    let r2 = tree.off[2][0] + 3 * 510; // the last record of length 2: no children
+    assert_eq!(good[r2 + 1], 0);
+    let e2 = tree.off[2][2]; // entry 0 of length 2: byte 0, count 1, in no side list
+    assert_eq!((good[e2], good[e2 + 1]), (0, 1));
+    let flip = |f: &dyn Fn(&mut Vec<u8>)| {
+        let mut b = good.clone();
+        f(&mut b);
+        Tree::open(b).err()
+    };
+    assert_eq!(flip(&|b| b.push(0)), Some(TreeError::Trailing(1)));
+    assert_eq!(flip(&|b| b[4..8].copy_from_slice(&9u32.to_le_bytes())), Some(TreeError::BadHeader("C = 9".into())));
+    assert_eq!(flip(&|b| b[16..20].copy_from_slice(&0u32.to_le_bytes())), Some(TreeError::BadHeader("length 0: W = 0".into())));
+    assert_eq!(flip(&|b| b[88..92].copy_from_slice(&5u32.to_le_bytes())), Some(TreeError::BadHeader("length 3: W = 5".into())));
+    // two records at length 0, the file's parts kept whole (the sums of length 0 are one pair for one or two records)
+    let root0 = tree.off[0][0];
+    assert_eq!(
+        flip(&|b| {
+            b[8..12].copy_from_slice(&2u32.to_le_bytes());
+            b.splice(root0 + 3..root0 + 3, [0u8, 0, 0]).for_each(drop);
+        }),
+        Some(TreeError::Root)
+    );
+    // pair 1 of length 2's sums: one entry more than the records before record 64
+    let p1 = tree.off[2][1] + 8;
+    assert_eq!(
+        flip(&|b| {
+            let v = u32_at(b, p1 + 4) + 1;
+            b[p1 + 4..p1 + 8].copy_from_slice(&v.to_le_bytes())
+        }),
+        Some(TreeError::SumsWrong { length: 2, pair: 1 })
+    );
+    assert_eq!(flip(&|b| b[r3 + 2] = 2), Some(TreeError::CountsWrong(3)));
+    assert_eq!(flip(&|b| b[r2 + 1] = 1), Some(TreeError::CountsWrong(2)));
+    assert_eq!(flip(&|b| b[r3 + 2] = 255), Some(TreeError::SideMismatch { length: 3, list: "entries" }));
+    assert_eq!(flip(&|b| b[e2 + 1] = 255), Some(TreeError::SideMismatch { length: 2, list: "counts" }));
+    assert_eq!(
+        flip(&|b| b[sc1 + 8..sc1 + 12].copy_from_slice(&11u32.to_le_bytes())),
+        Some(TreeError::SideMismatch { length: 1, list: "children" })
+    );
+    assert_eq!(
+        flip(&|b| b[sc1 + 4..sc1 + 8].copy_from_slice(&200u32.to_le_bytes())),
+        Some(TreeError::SideMismatch { length: 1, list: "children" })
+    );
+    let e0 = tree.off[0][2]; // the root's entries 0 and 1 (bytes 0 and 1, count 2 each)
+    assert_eq!(flip(&|b| b.swap(e0, e0 + 2)), Some(TreeError::Order { length: 0, part: "entries" }));
+    let a1 = tree.off[1][0]; // the added bytes of records 0 and 1 of length 1 (0 and 1)
+    assert_eq!(flip(&|b| b.swap(a1, a1 + 3)), Some(TreeError::Order { length: 1, part: "children" }));
+    assert_eq!(flip(&|b| b[e2 + 1] = 0), Some(TreeError::ZeroCount { length: 2, entry: 0 }));
+}

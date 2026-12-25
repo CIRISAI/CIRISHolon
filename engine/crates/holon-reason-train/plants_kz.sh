@@ -122,6 +122,47 @@ plant gamma-third \
 plant gamma-rule \
   '!(0..self.dir[l].n).all(|i| self.gamma(&d, l, i) > 0.0)' \
   '!(0..self.dir[l].n).all(|i| self.gamma(&d, l, i) > -1e300)'
+# the mend after the attacker's findings: each refusal of the statement that had no test (test 8 convicts each)
+# bytes after the last part accepted
+plant trailing-accepted \
+  'if at != buf.len() {' \
+  'if false {'
+# a C over 8 not refused as such
+plant c-unchecked \
+  'return Err(TreeError::BadHeader(format!("C = {c}")));' \
+  '();'
+# a W outside 1..4 not refused
+plant w-unchecked \
+  'if !(1..=4).contains(&d.w) {' \
+  'if false {'
+# a length 0 of more than the root accepted
+plant root-unchecked \
+  'if dir[0].n != 1 {' \
+  'if false {'
+# sums that disagree with the records accepted
+plant sums-wrong-unchecked \
+  'return Err(TreeError::SumsWrong { length: l, pair: i / SUM_EVERY });' \
+  '();'
+# children and entries that do not add up accepted (the guard against running over stays)
+plant counts-unchecked \
+  'if cb != next || eb != d.e {' \
+  'if false {'
+# a side list that does not name exactly the fields of all ones accepted (the reader then panics or reads wrong)
+plant side-mismatch-unchecked \
+  'if !tree.side_matches(l, list) {' \
+  'if false {'
+# children of one parent out of order accepted
+plant order-children-unchecked \
+  'return Err(TreeError::Order { length: l + 1, part: "children" });' \
+  '();'
+# entries of one context out of order accepted
+plant order-entries-unchecked \
+  'return Err(TreeError::Order { length: l, part: "entries" });' \
+  '();'
+# a count of 0 accepted
+plant zero-unchecked \
+  'if let Some(k) = (0..d.e).find(|&k| tree.count(l, k) == 0) {' \
+  'if let Some(k) = None::<usize> {'
 
 echo "$CAUGHT of $N caught"
 [ "$CAUGHT" = "$N" ]

@@ -61,7 +61,12 @@
 //! directory or a part that runs past the file's end, or bytes after the last part; a length 0 that is not the root
 //! alone; sums that fall (or a pair 0 not zero); sums that disagree with the records; children that do not add up to
 //! the next length's contexts or entries to the length's own; a side list out of order (numbers not strictly
-//! increasing, or a number past its part).
+//! increasing, or a number past its part); a side list that does not name exactly the fields of all ones of its part,
+//! each with a value of at least the field's all ones; children of one parent whose added bytes do not strictly
+//! increase, or entries of one context whose bytes do not strictly increase; a count of 0. Every refusal is checked
+//! before any field is read through a side list, so no damaged file stops the reader with a panic. The file has no
+//! checksum: a count, a side-list value, an entry's byte or an added byte changed to another value that keeps these
+//! rules opens, and the reading is wrong with no error.
 //!
 //! What a cut holds. [`pack`] writes any [`NTable`] whose contexts all have their parents and at least one entry; the
 //! sum `n(s)` of a context is not written and is the sum of its counts. The reading ([`TreeKq`]) is KQ's
@@ -358,6 +363,14 @@ pub enum TreeError {
     CountsWrong(usize),
     /// At the length given, the side list named is out of order or names a number past its part.
     SideOrder { length: usize, list: &'static str },
+    /// At the length given, the side list named misses a field of all ones, names a field that is not all ones, or
+    /// holds a value its field could hold.
+    SideMismatch { length: usize, list: &'static str },
+    /// At the length given, the children of one parent do not increase in their added byte (`part` "children"), or
+    /// the entries of one context do not increase in their byte (`part` "entries").
+    Order { length: usize, part: &'static str },
+    /// At the length given, the entry given has a count of 0.
+    ZeroCount { length: usize, entry: usize },
 }
 
 impl std::fmt::Display for TreeError {
@@ -442,6 +455,11 @@ impl Tree {
                     prev = Some(num);
                 }
             }
+            for (list, name) in [(3usize, "children"), (4, "entries"), (5, "counts")] {
+                if !tree.side_matches(l, list) {
+                    return Err(TreeError::SideMismatch { length: l, list: name });
+                }
+            }
             let d = tree.dir[l];
             for b in 0..d.nsums() {
                 let (cb, eb) = tree.sum(l, b);
@@ -450,20 +468,65 @@ impl Tree {
                     return Err(TreeError::SumsFall { length: l, pair: b });
                 }
             }
+            let next = if l < c { tree.dir[l + 1].n } else { 0 };
             let (mut cb, mut eb) = (0usize, 0usize);
             for i in 0..d.n {
                 if i % SUM_EVERY == 0 && tree.sum(l, i / SUM_EVERY) != (cb, eb) {
                     return Err(TreeError::SumsWrong { length: l, pair: i / SUM_EVERY });
                 }
-                cb += tree.kids(l, i);
-                eb += tree.nent(l, i);
+                let (ch, ne) = (tree.kids(l, i), tree.nent(l, i));
+                if cb + ch > next || eb + ne > d.e {
+                    return Err(TreeError::CountsWrong(l));
+                }
+                if (cb + 1..cb + ch).any(|j| tree.added(l + 1, j) <= tree.added(l + 1, j - 1)) {
+                    return Err(TreeError::Order { length: l + 1, part: "children" });
+                }
+                if (eb + 1..eb + ne).any(|k| tree.byte(l, k) <= tree.byte(l, k - 1)) {
+                    return Err(TreeError::Order { length: l, part: "entries" });
+                }
+                cb += ch;
+                eb += ne;
             }
-            let next = if l < c { tree.dir[l + 1].n } else { 0 };
             if cb != next || eb != d.e {
                 return Err(TreeError::CountsWrong(l));
             }
+            if let Some(k) = (0..d.e).find(|&k| tree.count(l, k) == 0) {
+                return Err(TreeError::ZeroCount { length: l, entry: k });
+            }
         }
         Ok(tree)
+    }
+
+    /// Whether side list `list` (3 children, 4 entries less one, 5 counts) of length `l` names exactly the fields of
+    /// all ones of its part, each with a value its field could not hold. The list's numbers are already checked
+    /// strictly increasing and inside the part.
+    fn side_matches(&self, l: usize, list: usize) -> bool {
+        let d = self.dir[l];
+        let (len, lim, top) = match list {
+            3 => (d.sc, d.n, 255u64),
+            4 => (d.se, d.n, 255u64),
+            _ => (d.sn, d.e, ones(d.w)),
+        };
+        let base = self.off[l][list];
+        let mut k = 0usize;
+        for num in 0..lim {
+            let full = match list {
+                3 => self.buf[self.off[l][0] + 3 * num + 1] == 255,
+                4 => self.buf[self.off[l][0] + 3 * num + 2] == 255,
+                _ => rd(&self.buf, self.off[l][2] + (1 + d.w) * num + 1, d.w) == top,
+            };
+            let listed = k < len && rd(&self.buf, base + 8 * k, 4) as usize == num;
+            if full != listed {
+                return false;
+            }
+            if listed {
+                if rd(&self.buf, base + 8 * k + 4, 4) < top {
+                    return false;
+                }
+                k += 1;
+            }
+        }
+        true
     }
 
     #[inline]

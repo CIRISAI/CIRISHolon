@@ -388,7 +388,9 @@ fn main() {
                 let (own, sha) = read_win(&cx, &format!("kq_wholefile_c{c}_b12804360.txt"));
                 pair_line(&format!("against KQ's cell at C={c}, 12,804,360 (sha256 {sha})"), &own, &cl.win);
             }
-            // the smallest tree at C = 8 whose bits are at or under KQ's least cell
+            // the smallest tree at C = 8 whose bits are at or under KQ's least cell. The bisection reads the bits on
+            // ORIGIN-1's 400 scoring windows (cx.starts), so the tree it lands on is chosen on the scoring windows: it is
+            // printed as such and is not a result (the attacker's finding of 2026-12-25).
             let target = avg(&least);
             let (kc, order, rank) = ntree::prepare(&t8).unwrap_or_else(|e| die(&e));
             let sc = ntree::scan(&t8, &kc, &order);
@@ -400,7 +402,7 @@ fn main() {
             };
             let m44 = ntree::prefix_for(&sc, B44).unwrap();
             let (b44, s44) = bits_at(m44);
-            println!("# no bar: the smallest tree at C=8 whose bits are at or under KQ's least cell {target:.10}, by bisection on the number of contexts removed in KQ's order (from {} at 4,400,248 bytes: {b44:.10} bits, {} bytes)", cm(m44), cm(s44));
+            println!("# no bar, chosen on the scoring windows: not a result: the smallest tree at C=8 whose bits are at or under KQ's least cell {target:.10}, by bisection on the number of contexts removed in KQ's order (from {} at 4,400,248 bytes: {b44:.10} bits, {} bytes)", cm(m44), cm(s44));
             let (mut lo, mut hi) = (m44, sc.sizes.len() - 1); // bits(lo) <= target; hi: the whole order
             let (bh, sh) = bits_at(hi);
             println!("  m {} : {bh:.10} bits, {} bytes", cm(hi), cm(sh));
@@ -419,7 +421,7 @@ fn main() {
                 }
                 let (bl, sl) = bits_at(lo);
                 println!(
-                    "KZ no bar: the smallest tree at C=8 with bits at or under KQ's least cell (1.3211): {} bytes ({} contexts removed), {bl:.10} bits; share {:.4} of 4,400,248",
+                    "KZ no bar, chosen on the scoring windows (not a result): the smallest tree at C=8 with bits at or under KQ's least cell (1.3211): {} bytes ({} contexts removed), {bl:.10} bits; share {:.4} of 4,400,248",
                     cm(sl),
                     cm(lo),
                     sl as f64 / B44 as f64

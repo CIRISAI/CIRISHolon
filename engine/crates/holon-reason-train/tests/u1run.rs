@@ -216,7 +216,11 @@ fn the_script_lines_sum_to_the_all_script_line() {
         }
         let l = line(code, Arm::Beat, 1, 25, "all", &all);
         assert!(l.starts_with(&format!("U1 {} a s1 step 25 all: chars {c} windows {n} bits ", code.tag())), "{l}");
-        assert!((all.bits() - bits / c as f64).abs() <= 1e-12 * all.bits(), "the all-script bits are not the characters' weighted mean");
+        // the two sides add the same windows' bits in other orders (one sum of n terms; seven script sums, each
+        // divided and multiplied back, then summed): each rounding is within EPSILON of its value, so they differ by
+        // under (n + 4 * 7) roundings of the total
+        let tol = (n + 4 * 7) as f64 * f64::EPSILON * all.bits();
+        assert!((all.bits() - bits / c as f64).abs() <= tol, "the all-script bits are not the characters' weighted mean");
     }
 }
 

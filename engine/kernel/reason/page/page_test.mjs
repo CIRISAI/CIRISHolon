@@ -65,7 +65,7 @@ for (const [name, ctxOpt] of [['desktop', { viewport: { width: 1280, height: 900
   if (shots) { mkdirSync(shots, { recursive: true }); await page.screenshot({ path: join(shots, `${name}.png`), fullPage: true }); }
   const green = Object.values(checks).every(Boolean);
   if (!green) red++;
-  process.stdout.write(JSON.stringify({ size: name, green, checks, outside, error: ks.error, rates: ks.rates, cold_ms: ks.cold_ms,
+  process.stdout.write(JSON.stringify({ size: name, green, checks, outside, error: ks.error, rates: ks.rates, cold_ms: ks.cold_ms, cold_parts: ks.cold_parts, digest_by: ks.digest_by,
     bar_met: ks.bar_met, bits: ks.bits, bits_x: ks.bits === null ? null : hex(ks.bits), host_bits_x: hb, typed: ty,
     typed_host_x: th, device: ks.device }) + '\n');
   await ctx.close();

@@ -127,18 +127,27 @@ async function main() {
   // cold: from the module's bytes to the first 2,000 bytes scored, the check of its digest included
   const t0 = performance.now();
   const wbytes = b64(WASM_B64);
-  const got = sha256hex(wbytes);
+  const tA = performance.now();
+  // the browser's own digest where it gives one (a secure context), else the page's own
+  const got = (globalThis.crypto && crypto.subtle)
+    ? Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', wbytes)), (x) => x.toString(16).padStart(2, '0')).join('')
+    : sha256hex(wbytes);
+  out.digest_by = (globalThis.crypto && crypto.subtle) ? 'crypto.subtle' : 'the page';
+  const tB = performance.now();
   if (got !== WASM_SHA256) throw new Error('the kernel module is not the one checked: its sha256 is ' + got);
   const mod = await WebAssembly.compile(wbytes);
+  const tC = performance.now();
   const tabs = [parseTables(b64(TABLES[0].b64))];
   {
     const X = (await WebAssembly.instantiate(mod, {})).exports;
     load(X, tabs[0]);
     const lg = new Float64Array(X.memory.buffer, RSN + O.lg, 256);
+    const tD = performance.now();
     let s = 0;
     X.r_reset();
     for (let i = 0; i < 2000; i++) { X.r_logits(); s += bitsOf(lg, text[i]); X.r_step(text[i]); }
     out.cold_ms = performance.now() - t0;
+    out.cold_parts = { decode_ms: tA - t0, sha256_ms: tB - tA, compile_ms: tC - tB, tables_instance_ms: tD - tC, bytes_2000_ms: t0 + out.cold_ms - tD };
     if (!(s > 0)) throw new Error('the cold run read no bits');
   }
   for (let i = 1; i < TABLES.length; i++) tabs.push(parseTables(b64(TABLES[i].b64)));

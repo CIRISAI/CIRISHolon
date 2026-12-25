@@ -12,7 +12,7 @@
 #   k1  ks reads its readings from --start, not after the bytes thrown away -> bits differ from time's
 # page_test.mjs (Playwright's Chromium):
 #   p1  the page's digest of the module off by one hex digit    -> the page refuses the module
-#   p2  the page's bits take log1p(se - 1) in place of log(se)  -> bits differ from the host's in the last bits
+#   p2  the page's pass over the text steps each byte before it reads the logits -> bits differ from the host's
 #   p3  the page's Content-Security-Policy removed and an image from another host added -> a request leaves the page
 set -u
 D="${1:?scratch dir}"
@@ -57,7 +57,7 @@ $SLOT node "$HERE/ks_test.mjs" --host "$P3"; verdict k1 $?
 PG="$HERE/page/kernel_speed.html"
 plant "$PG" "$D/p1.html" "const WASM_SHA256 = 'e791058e986a1e0c" "const WASM_SHA256 = 'e791058e986a1e0d" || exit 3
 $SLOT node "$HERE/page/page_test.mjs" --html "$D/p1.html"; verdict p1 $?
-plant "$PG" "$D/p2.html" "return (Math.log(se) - (lg[b] - mx)) / C_LN2;" "return (Math.log1p(se - 1) - (lg[b] - mx)) / C_LN2;" || exit 3
+plant "$PG" "$D/p2.html" "{ X.r_logits(); bits = bits + bitsOf(lg, text[i]); X.r_step(text[i]); }" "{ X.r_step(text[i]); X.r_logits(); bits = bits + bitsOf(lg, text[i]); }" || exit 3
 $SLOT node "$HERE/page/page_test.mjs" --html "$D/p2.html"; verdict p2 $?
 plant "$PG" "$D/p3a.html" "<meta http-equiv=\"Content-Security-Policy\"" "<meta name=\"planted\"" || exit 3
 plant "$D/p3a.html" "$D/p3.html" "<h1>How fast" "<img src=\"http://127.0.0.1:9/planted.png\" alt=\"\"><h1>How fast" || exit 3

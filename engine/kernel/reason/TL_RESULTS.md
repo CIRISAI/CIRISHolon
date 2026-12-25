@@ -240,7 +240,7 @@ The other commands print what they printed before: `paired` (at 1,500 and 6,000,
 at `5237111d3`, `/home/user/runs/tl/mend2/other_commands.txt`). The attack's 22 cases give the same exit code and the
 same bar line or refusal at `6b0797ceb` as at `5237111d3` and `cac3929d8` (`/home/user/runs/tl/close/attack_cases.txt`).
 `paired --x a --y b` at 6,000 and at 1,500 steps print the same arithmetic as at `5237111d3`; their lists of ended runs
-gain the two new logs.
+gain the two new logs and one line for a log that is no part of this row.
 
 ## Commits
 

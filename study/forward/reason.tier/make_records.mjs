@@ -8,6 +8,8 @@ const [commit, ratchet] = process.argv.slice(2);
 if (!/^[0-9a-f]{40}$/.test(commit || "") || !/^[0-9a-f]{40}$/.test(ratchet || "")) { console.error("usage: make_records.mjs <commit, 40 hex> <ratchet commit, 40 hex>"); process.exit(2); }
 const dir = path.join(path.dirname(new URL(import.meta.url).pathname), "records");
 const X = "reason.tier", AUTHOR = "CIRISHolon forward study, Claude Fable 5.2", FOUND = "2026-12-24";
+// A record found on another day than FOUND carries its own date here: read.tl was read after TL's bar of 2026-12-25 02:04 UTC.
+const FOUND_ON = { "read.tl": "2026-12-25" };
 const BRIEF = "engine/kernel/briefs/REASON.md";
 const I537 = "study/forward/reason.tier/issues/CIRISHolon_537.md", I45 = "study/forward/reason.tier/issues/RATCHET_45.md";
 const here = (p, at) => ({ place: { repo: "CIRISAI/CIRISHolon", commit, path: p, at } });
@@ -261,7 +263,7 @@ let n = 0;
 const put = (r) => { fs.writeFileSync(path.join(dir, r.id + ".json"), JSON.stringify(r, null, 1) + "\n"); n++; };
 for (const [id, kind, what, name, says, grounds, tasks, strength, wrongIf] of L) {
   const rid = `${X}.${id}`;
-  const r = { spec: "ciris/study/0", type: "statement", id: rid, author: AUTHOR, held: "reported", kind, field: what === "method" ? "method" : "nature", found: FOUND, says, about: { what, name }, when: WHEN };
+  const r = { spec: "ciris/study/0", type: "statement", id: rid, author: AUTHOR, held: "reported", kind, field: what === "method" ? "method" : "nature", found: FOUND_ON[id] || FOUND, says, about: { what, name }, when: WHEN };
   if (strength) r.strength = strength;
   r.grounds = grounds.map(([role, ref, how]) => ({ role, ref, how }));
   if (wrongIf) r.wrong_if = wrongIf;

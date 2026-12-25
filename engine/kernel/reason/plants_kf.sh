@@ -57,7 +57,8 @@ verdicts() {
   verdict 99999 200000 0.5 5 200000 "KF bar: MISSED ($P MISSED$Q, the cold time MET)" &&
   verdict 150000 200000 0.5 100 200000 "KF bar: MISSED ($P MET, the cold time MISSED)"
 }
-# the cold file cold() writes, held by barkf: 3 instances refused; the same with 7 loads read; of 1,900 bytes refused
+# the cold file cold() writes, held by barkf: 3 instances refused; the same with 7 loads given a verdict, whichever
+# the machine's load makes it; of 1,900 bytes refused
 coldheld() { cold || return 1
   node -e '
     const fs=require("fs"),{spawnSync}=require("child_process"),[d,host]=process.argv.slice(1);
@@ -69,10 +70,10 @@ coldheld() { cold || return 1
     if(c.load.length!==3)fail("the cold file names "+c.load.length+" loads for 3 instances");
     const ask=(plain,simd,want)=>{
       const p=spawnSync(process.execPath,[host,"barkf",t("plain"),put("k_plain",{...c,...plain}),t("simd128"),put("k_simd",{...c,build:"simd128",...simd})],{encoding:"utf8"});
-      const got=p.status===0?(p.stdout.match(/^KF bar: MET/m)||["no verdict"])[0]:(p.stderr.match(/^Error: (.*)$/m)||[,"no reason"])[1];
+      const got=p.status===0?(/^KF bar: (MET|MISSED) /m.test(p.stdout)?"a verdict":"no verdict"):(p.stderr.match(/^Error: (.*)$/m)||[,"no reason"])[1];
       if(got!==want)fail("barkf gives: "+got+"; wanted: "+want);};
     const good={load:seven,bytes:2000};
-    ask(good,good,"KF bar: MET");
+    ask(good,good,"a verdict");
     ask({bytes:2000},good,"the cold time of the plain build is of 3 fresh instances, not 7");
     ask(good,{bytes:2000},"the cold time of the simd128 build is of 3 fresh instances, not 7");
     ask({load:seven,bytes:1900},good,"the cold time of the plain build is of 1900 bytes, not 2000");

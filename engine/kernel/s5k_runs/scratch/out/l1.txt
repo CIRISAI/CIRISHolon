@@ -1,0 +1,2 @@
+a 4.400 side 30.642 n 896: <T> 60.3, <E>/n -42.4458, <epot>/n -43.9500 kJ/mol; from sites 0.798 A^2, 70 past 1.5 A, stretch in z 1.71%, order 0.609; z -8.95 to 20.85 (start thickness 27.84)
+a 4.450 side 30.990 n 896: <T> 60.4, <E>/n -42.5199, <epot>/n -44.0263 kJ/mol; from sites 0.781 A^2, 71 past 1.5 A, stretch in z -0.87%, order 0.646; z -8.58 to 21.13 (start thickness 28.16)

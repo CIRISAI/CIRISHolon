@@ -1,0 +1,1 @@
+scene 1 n 144 dt 0.00125: energy slope 0.0077 kJ/mol/ps = 0.000054 a molecule (0.0006 K/ps); T at the end 300.2

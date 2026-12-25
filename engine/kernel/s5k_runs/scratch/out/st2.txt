@@ -1,0 +1,6 @@
+strips 315 K at x = 0 and 285 K at x = L/2, half width 3.5 A, L 55.893; 20 ps measured after 10 ps
+column temperature (K): 315.4 311.8 309.8 304.1 299.8 292.8 288.4 283.3 286.5 287.6 289.3 293.2 298.4 303.6 311.8 314.6
+column count (molecules): 72.4 76.4 79.3 80.8 81.0 79.4 80.2 84.2 89.1 90.6 84.9 84.6 83.3 79.9 77.6 72.1
+heat put in at the hot strip 64.99 kJ/mol/ps, taken at the cold strip 43.39; first half 37.20 and 63.27
+slope -1.481 K/A over 8 columns; alpha = P L / (2 N c |slope|) with c 0.075: 10.52 A^2/ps
+slope -1.481 K/A over 8 columns; alpha = P L / (2 N c |slope|) with c 0.088: 8.96 A^2/ps

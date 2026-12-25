@@ -1,0 +1,4 @@
+scene 6: n 1296, side 55.892949, T0 301.18 K, epot -40171.476, ekin 9736.034
+floor -10.815491, ceil 12, bath_on 1 t0 300 tau 0.5
+bath at 300 K for 400 steps: 8.727 ms a step; T 313.43, epot/n -31.1911, elf/n -23.3974
+free for 400 steps: 8.399 ms a step; <T> 305.28 K, <E>/n -23.3763, <epot>/n -30.9819 kJ/mol; E wander 490.5516 kJ/mol over all, drift -151.2973

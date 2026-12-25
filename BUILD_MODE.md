@@ -233,7 +233,9 @@ its scenes are the four; its waves swing and do not overturn. Under the weight o
 4. The totals and the draw: a composite carried without its members, and molecules drawn for it when the window
    arrives (was campaign 149).
 5. The allocator's price for each composite (was campaign 151).
-6. The model's own heat and ice constants, each a first measurement.
+6. The model's own heat and ice constants, each a first measurement. Its brief is
+   `engine/kernel/briefs/BENCH.md`: a bench that lays the kernel's molecules as a column of ice, holds layers of it
+   at set temperatures and counts their heat. Nothing of it is built.
 
 **The page runs the kernel.** `docs/water-cube/` was published on the research lead's word of 2026-12-23 on a
 JavaScript prototype of items 1 and 2, ahead of the queue. Since item 3 the page's water is the kernel's: the flow's

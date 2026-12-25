@@ -3,7 +3,8 @@
 //! protocol (128 predictions a window, the context cut at the window's first byte).
 //!
 //! ```text
-//! kz reproduce                    KQ's cell at C = 8 within 4,400,248 KNT1 bytes: 1.3211056221, 3,895,896 + 504,352
+//! kz reproduce                    KQ's cell at C = 8 within 4,400,248 KNT1 bytes on lane/kq's mend (73222c33b):
+//!                                 1.3211086454, 3,895,896 + 504,352 (1.3211056221 before the mend, at 27d875870)
 //! kz bytes                        the first bar: KQ's cut at 8 bytes written as the two trees, read back bit for bit
 //! kz read --c C --budget B        KZ's cell: KQ's order cut to B bytes of the two trees together
 //! kz bar                          the second bar: KZ at C = 8 within 4,400,248 bytes against KQ's least cell
@@ -27,12 +28,17 @@ use std::time::Instant;
 const TRAIN: &str = "/home/user/data/tinystories-valid/TinyStories-valid.txt";
 const SCORE: &str = "/home/user/data/tinystories-score/TinyStories-train.80000000-82000000.bin";
 const OUT: &str = "/home/user/runs/kz";
-const KQWIN: &str = "/home/user/runs/kq/win";
+const KQWIN: &str = "/home/user/runs/kq/mend/win";
+/// KQ's per-window files as its builder printed them before the mend (27d875870).
+const KQWIN_FIRST: &str = "/home/user/runs/kq/win";
 const B44: usize = 4_400_248;
 const B128: usize = 12_804_360;
 /// KQ's least cell's per-window file and its digest as KQ's builder printed it.
 const KQ_LEAST: &str = "kq_wholefile_c8_b4400248.txt";
-const KQ_LEAST_SHA: &str = "fbf078879a95f2eb60eefa8aa998bc453c1785f9632b70d546e187fb328c402b";
+/// On lane/kq's mend (73222c33b, `kq bar --out /home/user/runs/kq/mend`): 1.3211086454.
+const KQ_LEAST_SHA: &str = "1a45ac8cc1cbccb1d0c13025f6fe4cd1392147e470470504039e7fbb3757d1e8";
+/// Before the mend (27d875870): 1.3211056221.
+const KQ_LEAST_FIRST_SHA: &str = "fbf078879a95f2eb60eefa8aa998bc453c1785f9632b70d546e187fb328c402b";
 
 fn arg(a: &[String], name: &str) -> Option<String> {
     a.iter().position(|x| x == name).and_then(|i| a.get(i + 1).cloned())
@@ -239,7 +245,7 @@ fn main() {
                 cm(e1),
                 cm(e2)
             );
-            let ok = format!("{bits:.10}") == "1.3211056221"
+            let ok = format!("{bits:.10}") == "1.3211086454"
                 && (b.first_bytes, b.plain_bytes, e1, e2) == (3_895_896, 504_352, 785_386, 67_115);
             if ok {
                 println!("reproduced: yes");
@@ -336,6 +342,12 @@ fn main() {
                 die("KQ's least cell's per-window file moved");
             }
             println!("# KQ's least cell: {}/{KQ_LEAST} sha256 {sha}: {:.10}", cx.kq.display(), avg(&kq));
+            let first_cx = Cx { kq: PathBuf::from(KQWIN_FIRST), ..cx };
+            let (kq0, sha0) = read_win(&first_cx, KQ_LEAST);
+            if sha0 != KQ_LEAST_FIRST_SHA {
+                die("KQ's first per-window file moved");
+            }
+            let cx = Cx { kq: PathBuf::from(KQWIN), ..first_cx };
             let t = whole(&cx, 8);
             let cl = cell(&cx, &t, B44);
             let win_sha = print_cell(&cx, &cl);
@@ -354,6 +366,7 @@ fn main() {
                 avg(&kq),
                 if met { "MET" } else { "MISSED" }
             );
+            pair_line(&format!("beside it, against KQ's least cell as printed before its mend, {KQWIN_FIRST}/{KQ_LEAST} (sha256 {sha0})"), &kq0, &cl.win);
             println!("# per-window: {}/win/kz_wholefile_c8_b4400248.txt sha256 {win_sha}; contexts kept and entries kept are the first tree's (the second tree's are on the cell line)", cx.out.display());
         }
         Some("nobar") => {

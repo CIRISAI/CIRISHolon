@@ -116,5 +116,10 @@ plant scan-kids255 \
 plant gamma-third \
   'let gamma = disc.d[0] * ni[0] as f64 + disc.d[1] * ni[1] as f64 + disc.d[2] * ni[2] as f64;' \
   'let gamma = disc.d[0] * ni[0] as f64 + disc.d[1] * ni[1] as f64;'
+# the discounts' rule for a gamma at zero or under not applied by the tree
+plant gamma-rule \
+  '!(0..self.dir[l].n).all(|i| self.gamma(&d, l, i) > 0.0)' \
+  '!(0..self.dir[l].n).all(|i| self.gamma(&d, l, i) > -1e300)'
+
 echo "$CAUGHT of $N caught"
 [ "$CAUGHT" = "$N" ]

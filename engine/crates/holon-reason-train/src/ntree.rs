@@ -67,7 +67,8 @@
 //! sum `n(s)` of a context is not written and is the sum of its counts. The reading ([`TreeKq`]) is KQ's
 //! ([`crate::nprune`]): its place rule and its arithmetic, the same operations in the same order, with the counts of
 //! each context visited by the walk read from its entries, `n(s)` and the counts of `1`, `2` and `3 or more` summed
-//! from them as they are read, and the discounts of each length formed from the file's own counts of counts. KQ's two
+//! from them as they are read, and the discounts of each length formed from the file's own counts of counts by
+//! [`crate::nescape::Disc::of`]'s rule. KQ's two
 //! files are two trees in this layout: the first holds the counts K reads at 0 to `C` bytes, the second the plain
 //! counts at 0 to 3 bytes for a window's first places.
 //!
@@ -76,7 +77,7 @@
 //! tallies a length: contexts, entries, counts at or over 255, 65,535 and 16,777,215, contexts with 255 children or
 //! more, contexts of 256 entries).
 
-use crate::nescape::Disc;
+use crate::nescape::{Disc, DiscForm};
 use crate::nprune::{self, place_rule, Kq};
 use crate::ntable::{Level, NTable, CMAX};
 
@@ -620,7 +621,9 @@ impl Tree {
         NTable { levels }
     }
 
-    /// The discounts of each length from the file's own counts of counts.
+    /// The discounts of each length from the file's own counts of counts, by [`Disc::of`]'s rule (lane/ke at
+    /// 94726a7dd): the modified form, kept when out of range, and the plain form at a length where the kept discounts
+    /// leave some context of the file with `gamma(s) <= 0`.
     pub fn discounts(&self) -> Vec<Disc> {
         (0..=self.c)
             .map(|l| {
@@ -631,9 +634,24 @@ impl Tree {
                         n[v as usize - 1] += 1;
                     }
                 }
-                Disc::from_counts(n)
+                let d = Disc::from_counts(n);
+                if d.form == DiscForm::OutOfRange && !(0..self.dir[l].n).all(|i| self.gamma(&d, l, i) > 0.0) {
+                    let y = n[0] as f64 / (n[0] as f64 + 2.0 * n[1] as f64);
+                    return Disc { d: [y; 3], n, form: DiscForm::OutOfRangePlain };
+                }
+                d
             })
             .collect()
+    }
+
+    /// `gamma(s)` of record `i` of length `l` under the discounts `d`, in the order [`Disc::gamma`] forms it.
+    fn gamma(&self, d: &Disc, l: usize, i: usize) -> f64 {
+        let (_, ea) = self.place(l, i);
+        let mut ni = [0u64; 3];
+        for k in ea..ea + self.nent(l, i) {
+            ni[(self.count(l, k).min(3) - 1) as usize] += 1;
+        }
+        d.d[0] * ni[0] as f64 + d.d[1] * ni[1] as f64 + d.d[2] * ni[2] as f64
     }
 }
 

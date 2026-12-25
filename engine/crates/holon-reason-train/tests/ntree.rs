@@ -7,6 +7,7 @@
 //! need the two texts at their paths and about 2.5 GB.
 
 use holon_reason_train::data::Text;
+use holon_reason_train::nescape::{Disc, DiscForm};
 use holon_reason_train::nprune::{self, KqFiles};
 use holon_reason_train::ntable::{self, ctx_key, Level, Mode, NTable};
 use holon_reason_train::ntree::{self, Node, Tree, TreeError, TreeKq};
@@ -94,7 +95,18 @@ fn made_tables() -> Vec<(&'static str, NTable)> {
     let mut no_top = edges();
     no_top.levels.push(Level { start: vec![0], ..Level::default() }); // length 4 with no context
     let root = table(BTreeMap::from([(vec![], BTreeMap::from([(b'a', 3u32), (b'b', 1)]))]), 2);
+    // length 1: counts of counts n1 = 10, n2 = 1, n3 = 100, so D2 = 2 - 3 Y n3 / n2 is under zero and the context whose
+    // one entry is a 2 gets gamma(s) <= 0: the plain form serves at that length (nescape's Disc::of)
+    let mut g: Map = BTreeMap::new();
+    for y in 0..10u8 {
+        g.insert(vec![y], BTreeMap::from([(1u8, 1u32)]));
+    }
+    g.insert(vec![10], BTreeMap::from([(1u8, 2u32)]));
+    for y in 11..111u8 {
+        g.insert(vec![y], BTreeMap::from([(1u8, 3u32)]));
+    }
     vec![
+        ("gamma at zero", table(g, 1)),
         ("edges", edges()),
         ("a length with no context", no_top),
         ("the root alone", root),
@@ -134,13 +146,19 @@ fn round_trip(name: &str, t: &NTable) -> Vec<u8> {
     bytes
 }
 
-/// (1) Round trip on the made tables: every context's entries and counts out of the tree equal the table's, and the
-/// edges land where the statement puts them (side lists, widths, sums).
+/// (1) Round trip on the made tables: every context's entries and counts out of the tree equal the table's, the
+/// discounts formed from the tree equal nescape's `Disc::of` (one made table reaches its plain form, a context with
+/// `gamma(s) <= 0` under the formula's discounts), and the edges land where the statement puts them (side lists,
+/// widths, sums).
 #[test]
 fn one_round_trip_made() {
     for (name, t) in made_tables() {
-        round_trip(name, &t);
+        let bytes = round_trip(name, &t);
+        let want: Vec<Disc> = t.levels.iter().map(Disc::of).collect();
+        assert_eq!(Tree::open(bytes).unwrap().discounts(), want, "{name}: the discounts from the tree differ from Disc::of");
     }
+    let g = &made_tables()[0].1;
+    assert_eq!(Disc::of(&g.levels[1]).form, DiscForm::OutOfRangePlain, "the made table must reach the plain form");
     let d = ntree::dirs(&edges());
     assert_eq!((d[0].sc, d[0].se), (1, 1), "the root: 256 children and 256 entries go to the side lists");
     assert_eq!((d[1].sc, d[1].se), (2, 1), "[9] with 256 children, [10] with 255, [7] with 256 entries");

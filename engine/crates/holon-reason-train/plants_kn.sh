@@ -131,6 +131,39 @@ plant i-drawn-stream src/ntable.rs \
   'let mut rng = SplitMix64(stream_seed(seed, "windows"));' \
   'let mut rng = SplitMix64(stream_seed(seed, "windowz"));'
 
+# (j) the bar's threshold moved from three standard errors to 0.3
+plant j-threshold src/ntable.rs \
+  'pub const BAR_RATIO: f64 = 3.0;' \
+  'pub const BAR_RATIO: f64 = 0.3;'
+# (j) the bar's sign dropped: a table over the arm by three standard errors is met
+plant j-sign src/ntable.rs \
+  'if m > 0.0 && ratio > BAR_RATIO {' \
+  'if ratio.abs() > BAR_RATIO {'
+# (j) KN's difference taken the table less the arm
+plant j-order src/ntable.rs \
+  'let (m, se, r) = paired(arm, table);' \
+  'let (m, se, r) = paired(table, arm);'
+# (j) the training budget one byte over a 1,500-step run's predictions
+plant j-first src/ntable.rs \
+  'pub const FIRST: usize = 3_072_000;' \
+  'pub const FIRST: usize = 3_072_001;'
+# (j) KN's bar read at 4 bytes of context
+plant j-cell src/ntable.rs \
+  'pub const BAR_CONTEXT: usize = 5;' \
+  'pub const BAR_CONTEXT: usize = 4;'
+# (j) KP's far band starts at place 64
+plant j-gain src/ntable.rs \
+  'band(w, 9, 32) - band(w, 65, 128)' \
+  'band(w, 9, 32) - band(w, 64, 128)'
+# (j) KP's difference taken the table less the arm
+plant j-kp-order src/ntable.rs \
+  'let (m, se, r) = paired(&ga, &gt);' \
+  'let (m, se, r) = paired(&gt, &ga);'
+# (k) the second draw ignores ORIGIN-1's windows
+plant k-avoid src/ntable.rs \
+  'let mut held: Vec<usize> = avoid.to_vec();' \
+  'let mut held: Vec<usize> = Vec::new();'
+
 rm -rf "${ROOT:?}/target" "${WORK:?}"
 echo "$CAUGHT of $N caught"
 [ "$CAUGHT" = "$N" ]

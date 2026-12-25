@@ -7,8 +7,14 @@
 //! p_c(x | s) = (n(s, x) + u(s) p_{c-1}(x | s')) / (n(s) + u(s)),   p_{-1} = 1/256,
 //! ```
 //!
-//! `s'` the nearest `c - 1` bytes, and a context never counted passes `p_{c-1}` on unchanged. This is Cleary and
-//! Witten's PPM (1984) with the escape Witten and Bell analysed (method C, 1991), blended over every length.
+//! `s'` the nearest `c - 1` bytes, and a context never counted passes `p_{c-1}` on unchanged. This is interpolated
+//! Witten-Bell smoothing (Witten and Bell 1991; the name is Chen and Goodman's, 1996): PPM's method-C escape count
+//! `u(s)` (Moffat 1990), blended over every length of context without exclusion, after Cleary and Witten's (1984)
+//! blending.
+//!
+//! What a byte costs to read: for each length found, one multiply, two adds and one divide for one byte's
+//! probability (at most `c + 1` of each), 256 multiplies and 256 divides for the whole distribution; and for each
+//! length a binary search of its keys and one of the context's bytes.
 //!
 //! What is counted: a list of segments of bytes and a first place `j0`. In a segment, the byte at place `j` is counted
 //! after its `l` bytes before for every length `l` with `j - l >= 0` and `j >= j0`: contiguous text has `j0 = 0`, so
@@ -244,6 +250,74 @@ pub fn paired(a: &[f64], b: &[f64]) -> (f64, f64, f64) {
     let v = d.iter().map(|x| (x - m) * (x - m)).sum::<f64>() / (n - 1.0);
     let se = v.sqrt() / n.sqrt();
     (m, se, m / se)
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The bars of rows KN and KP, as REASON.md part 6.3 writes them.
+
+/// The training budget of a 1,500-step run: `RECIPE.steps x RECIPE.batch` windows of `T` predictions, 3,072,000.
+pub const FIRST: usize = 3_072_000;
+/// KN's bar is read on the table at this many bytes of context, counted on the first [`FIRST`] bytes.
+pub const BAR_CONTEXT: usize = 5;
+/// The bar's multiple of the standard error of the paired difference a window.
+pub const BAR_RATIO: f64 = 3.0;
+
+/// Whether a table counted by `mode` and read at `c` bytes of context is the cell KN's bar is read on.
+pub fn is_kn_bar_cell(mode: Mode, c: usize) -> bool {
+    mode == Mode::First(FIRST) && c == BAR_CONTEXT
+}
+
+/// A bar of part 6.3 on a paired difference: met when the difference is over zero by more than [`BAR_RATIO`] times
+/// its standard error.
+pub fn verdict(m: f64, ratio: f64) -> &'static str {
+    if m > 0.0 && ratio > BAR_RATIO {
+        "MET"
+    } else {
+        "MISSED"
+    }
+}
+
+/// KN's bar: the arm's bits less the table's, window by window (the order of the brief), its mean, standard error,
+/// ratio and verdict.
+pub fn kn_bar(arm: &[f64], table: &[f64]) -> (f64, f64, f64, &'static str) {
+    let (m, se, r) = paired(arm, table);
+    (m, se, r, verdict(m, r))
+}
+
+/// A second draw of `n` scoring windows of `T + 1` bytes from a text of `len` bytes, none overlapping another or any
+/// window at `avoid`: starts drawn from `[0, len - T - 2)`, the range of `train::score_starts`, on the stream
+/// `(seed, "kn second draw")`, a start whose window meets one already held drawn again. Returned in the order drawn.
+pub fn second_draw(len: usize, avoid: &[usize], n: usize, seed: u64) -> Vec<usize> {
+    let w = T + 1;
+    let mut rng = SplitMix64(stream_seed(seed, "kn second draw"));
+    let mut held: Vec<usize> = avoid.to_vec();
+    let mut out = Vec::with_capacity(n);
+    while out.len() < n {
+        let s = rng.below((len - T - 2) as u64) as usize;
+        if held.iter().all(|&h| s + w <= h || h + w <= s) {
+            held.push(s);
+            out.push(s);
+        }
+    }
+    out
+}
+
+/// A window's mean bits over the places `lo` to `hi`, both included; place 1 is the window's first prediction.
+pub fn band(w: &[f64; T], lo: usize, hi: usize) -> f64 {
+    w[lo - 1..hi].iter().sum::<f64>() / (hi - lo + 1) as f64
+}
+
+/// A window's gain from far places, `G = m(9..32) - m(65..128)` (row KP).
+pub fn gain(w: &[f64; T]) -> f64 {
+    band(w, 9, 32) - band(w, 65, 128)
+}
+
+/// KP's bar: `G(arm) - G(table)`, window by window, its mean, standard error, ratio and verdict.
+pub fn kp_bar(arm: &[[f64; T]], table: &[[f64; T]]) -> (f64, f64, f64, &'static str) {
+    let ga: Vec<f64> = arm.iter().map(gain).collect();
+    let gt: Vec<f64> = table.iter().map(gain).collect();
+    let (m, se, r) = paired(&ga, &gt);
+    (m, se, r, verdict(m, r))
 }
 
 // ---------------------------------------------------------------------------------------------------------------

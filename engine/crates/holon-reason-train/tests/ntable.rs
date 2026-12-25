@@ -11,7 +11,7 @@ use holon_reason_train::beat::{Arm, V};
 use holon_reason_train::data::{Source, Text};
 use holon_reason_train::ntable::{self, Mode, Packed, Predict, CMAX};
 use holon_reason_train::rng::SplitMix64;
-use holon_reason_train::train::{score_starts, T};
+use holon_reason_train::train::{score_starts, RECIPE, T};
 use holon_reason_train::logp;
 use std::path::Path;
 
@@ -324,4 +324,89 @@ fn i_drawn_windows_are_the_trainers() {
         }
     }
     assert!(pair == k0.pair, "length 1 against K0's pair counts");
+}
+
+/// Made differences `m + s, m - s, ...` (400 of them): mean `m` and standard error `s sqrt(400 / 399) / 20`.
+fn made_pair(m: f64, s: f64) -> (Vec<f64>, Vec<f64>) {
+    let table: Vec<f64> = (0..400).map(|i| 1.5 + 0.001 * (i % 7) as f64).collect();
+    let arm: Vec<f64> = table.iter().enumerate().map(|(i, t)| t + m + if i % 2 == 0 { s } else { -s }).collect();
+    (arm, table)
+}
+
+/// (j) the bars of KN and KP: the threshold is three standard errors (2.99 misses, 3.01 is met), the difference is
+/// the arm's bits less the table's (an arm over the table by 3.01 standard errors is met, the reverse missed), KN's
+/// cell is the table of 5 bytes on the first 3,072,000 bytes, and that budget is a 1,500-step run's predictions.
+#[test]
+fn j_the_bars() {
+    let s = 0.05;
+    let se = s * (400.0f64 / 399.0).sqrt() / 20.0;
+    for (ratio, want) in [(2.99, "MISSED"), (3.01, "MET")] {
+        let (arm, table) = made_pair(ratio * se, s);
+        let (m, se2, r, v) = ntable::kn_bar(&arm, &table);
+        assert!((m - ratio * se).abs() < 1e-9 && (se2 - se).abs() < 1e-9, "{m} {se2}");
+        assert!((r - ratio).abs() < 1e-6, "ratio {r} against {ratio}");
+        assert_eq!(v, want, "ratio {ratio}");
+        let (m, _, _, v) = ntable::kn_bar(&table, &arm);
+        assert!(m < 0.0);
+        assert_eq!(v, "MISSED", "the table over the arm by {ratio} standard errors");
+    }
+    assert_eq!(ntable::verdict(-0.1, 4.0), "MISSED");
+    assert_eq!(ntable::FIRST, RECIPE.steps * RECIPE.batch * T);
+    assert!(ntable::is_kn_bar_cell(Mode::First(3_072_000), 5));
+    for (mode, c) in [(Mode::First(3_072_000), 4), (Mode::First(3_072_000), 6), (Mode::Whole, 5), (Mode::First(3_071_999), 5)] {
+        assert!(!ntable::is_kn_bar_cell(mode, c), "{mode:?} {c}");
+    }
+    assert!(!ntable::is_kn_bar_cell(Mode::Windows { seed: 9, steps: 1500 }, 5));
+    // KP: G(arm) - G(table) on made places; the arm's gain 0.2 over a level table's, the bar met, the reverse missed
+    let mut r = SplitMix64(5);
+    let mk = |g: f64, r: &mut SplitMix64| -> Vec<[f64; T]> {
+        (0..400)
+            .map(|_| {
+                let mut w = [0f64; T];
+                let e = 0.02 * r.normal();
+                for (t, v) in w.iter_mut().enumerate() {
+                    let place = t + 1;
+                    *v = 1.5 + if (9..=32).contains(&place) { g + e } else { 0.0 } + if place <= 8 { 9.0 } else { 0.0 } + if (33..=64).contains(&place) { 7.0 } else { 0.0 };
+                }
+                w
+            })
+            .collect()
+    };
+    let arm = mk(0.2, &mut r);
+    let tab = mk(0.0, &mut r);
+    for w in &arm {
+        let mut a = 0.0;
+        for t in 8..32 {
+            a += w[t];
+        }
+        let mut b = 0.0;
+        for t in 64..128 {
+            b += w[t];
+        }
+        assert!((ntable::gain(w) - (a / 24.0 - b / 64.0)).abs() < 1e-12);
+    }
+    let (m, _, _, v) = ntable::kp_bar(&arm, &tab);
+    assert!((m - 0.2).abs() < 0.01, "{m}");
+    assert_eq!(v, "MET");
+    assert_eq!(ntable::kp_bar(&tab, &arm).3, "MISSED");
+}
+
+/// (k) the second draw: 400 windows inside the scoring range, none meeting another of its own or one of the first
+/// draw's, the same on a second call.
+#[test]
+fn k_second_draw_disjoint() {
+    let len = 2_000_000;
+    let first: Vec<usize> = score_starts(len, 400).into_iter().map(|s| s as usize).collect();
+    let second = ntable::second_draw(len, &first, 400, 9);
+    assert_eq!(second.len(), 400);
+    assert_eq!(second, ntable::second_draw(len, &first, 400, 9));
+    // ORIGIN-1's own windows meet one another (score_starts draws starts, not spans); the second draw's meet none.
+    for (i, &s) in second.iter().enumerate() {
+        for (j, &h) in first.iter().chain(second.iter()).enumerate() {
+            if j != 400 + i {
+                assert!(s + T + 1 <= h || h + T + 1 <= s, "windows at {s} and {h} meet");
+            }
+        }
+    }
+    assert!(second.iter().all(|&s| s < len - T - 2));
 }

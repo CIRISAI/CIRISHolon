@@ -8,6 +8,7 @@
 //! kn pack    --c C [--out DIR]
 //! kn speed   --c C [--out DIR]
 //! kn pursuit [--out DIR]
+//! kn second  [--out DIR]
 //! ```
 //! Texts: `--train PATH` (TinyStories-valid, checked by digest), `--score PATH` (ORIGIN-1's scoring text, checked by
 //! digest); weights `--arm-a PATH`, `--arm-b PATH` (the exploring pair at seed 9). DIR defaults to /home/user/runs/kn.
@@ -15,7 +16,7 @@
 use holon_reason_train::armio;
 use holon_reason_train::beat::{Arm, V};
 use holon_reason_train::data::Text;
-use holon_reason_train::ntable::{self, Mode, NTable, Packed, Predict, CMAX};
+use holon_reason_train::ntable::{self, Mode, NTable, Packed, Predict, CMAX, FIRST};
 use holon_reason_train::train::{score_starts, T};
 use holon_reason_train::{logp, sha256};
 use std::path::PathBuf;
@@ -26,8 +27,6 @@ const SCORE: &str = "/home/user/data/tinystories-score/TinyStories-train.8000000
 const ARM_A: &str = "/home/user/runs/explore/arm_a.s9.1500.bin";
 const ARM_B: &str = "/home/user/runs/explore/arm_b.s9.1500.bin";
 const OUT: &str = "/home/user/runs/kn";
-/// The training budget of a 1,500-step run: 24,000 windows of 128 predictions.
-const FIRST: usize = 3_072_000;
 const SEED: u64 = 9;
 const STEPS: usize = 1_500;
 const LN2: f64 = std::f64::consts::LN_2;
@@ -115,14 +114,6 @@ fn avg(xs: &[f64]) -> f64 {
     xs.iter().sum::<f64>() / xs.len() as f64
 }
 
-fn verdict(ratio: f64, m: f64) -> &'static str {
-    if m > 0.0 && ratio > 3.0 {
-        "MET"
-    } else {
-        "MISSED"
-    }
-}
-
 fn arm_a_checked(cx: &Ctx) -> ArmRead {
     let a = arm_read(Arm::Beat, &cx.arm_a, cx);
     let m = avg(&a.win);
@@ -174,7 +165,7 @@ fn main() {
                 for c in 0..=CMAX {
                     let bits: Vec<f64> =
                         cx.starts.iter().map(|&s| ntable::mean(&ntable::window_bits(&tab, &cx.score.bytes, s, c))).collect();
-                    let (m, se, r) = ntable::paired(&arm.win, &bits);
+                    let (m, se, r, v) = ntable::kn_bar(&arm.win, &bits);
                     let b = avg(&bits);
                     println!(
                         "{}\t{c}\t{}\t{}\t{b:.4}\t{m:.4}\t{se:.4}\t{r:.2}",
@@ -182,17 +173,16 @@ fn main() {
                         tab.entries(c),
                         ntable::packed_size(&tab, c)
                     );
-                    if mode == Mode::First(FIRST) && c == 5 {
-                        bar = Some((b, m, se, r));
+                    if ntable::is_kn_bar_cell(mode, c) {
+                        bar = Some((b, m, se, r, v));
                     }
                 }
                 println!("# counted {} in {secs:.1} s", mode.name());
             }
-            let (b, m, se, r) = bar.unwrap();
+            let (b, m, se, r, v) = bar.unwrap();
             println!(
-                "KN bar: table c=5 on the first 3,072,000 bytes: {b:.4}; arm (a) s9: {:.4}; paired difference {m:.4} +- {se:.4}; ratio {r:.2}; bar (ratio over 3): {}",
-                avg(&arm.win),
-                verdict(r, m)
+                "KN bar: table c=5 on the first 3,072,000 bytes: {b:.4}; arm (a) s9: {:.4}; paired difference {m:.4} +- {se:.4}; ratio {r:.2}; bar (ratio over 3): {v}",
+                avg(&arm.win)
             );
         }
         Some("place") => {
@@ -216,22 +206,20 @@ fn main() {
             std::fs::write(cx.out.join("place.tsv"), &tsv).unwrap();
             println!("place.tsv: 128 rows, sha256 {}", sha256::hex(tsv.as_bytes()));
             let bands = [(1usize, 8usize), (9, 32), (33, 64), (65, 128)];
-            // a window's mean over the places lo..=hi (place 1 is t = 0)
-            let band = |w: &[f64; T], lo: usize, hi: usize| w[lo - 1..hi].iter().sum::<f64>() / (hi - lo + 1) as f64;
-            let g = |p: &Vec<[f64; T]>| -> Vec<f64> { p.iter().map(|w| band(w, 9, 32) - band(w, 65, 128)).collect() };
+            let band = ntable::band;
+            let g = |p: &Vec<[f64; T]>| -> Vec<f64> { p.iter().map(ntable::gain).collect() };
             println!("predictor\tm(1..8)\tm(9..32)\tm(33..64)\tm(65..128)\tG");
             for (name, p) in &preds {
                 let ms: Vec<f64> = bands.iter().map(|&(lo, hi)| avg(&p.iter().map(|w| band(w, lo, hi)).collect::<Vec<_>>())).collect();
                 println!("{name}\t{:.4}\t{:.4}\t{:.4}\t{:.4}\t{:.4}", ms[0], ms[1], ms[2], ms[3], avg(&g(p)));
             }
-            let g5 = g(&t5);
             let far5: Vec<f64> = t5.iter().map(|w| band(w, 65, 128)).collect();
             for (tag, p) in [("a", &pa.place), ("b", &pb.place)] {
-                let (m, se, r) = ntable::paired(&g(p), &g5);
+                let (m, se, r, v) = ntable::kp_bar(p, &t5);
                 let far: Vec<f64> = p.iter().map(|w| band(w, 65, 128)).collect();
                 let (fm, fse, fr) = ntable::paired(&far, &far5);
                 if tag == "a" {
-                    println!("KP bar: G(a) - G(table 5) = {m:.4} +- {se:.4}; ratio {r:.2}; bar (ratio over 3): {}", verdict(r, m));
+                    println!("KP bar: G(a) - G(table 5) = {m:.4} +- {se:.4}; ratio {r:.2}; bar (ratio over 3): {v}");
                 } else {
                     println!("KP beside, no bar: G(b) - G(table 5) = {m:.4} +- {se:.4}; ratio {r:.2}");
                 }
@@ -358,6 +346,78 @@ fn main() {
                 }
             }
         }
-        _ => die("subcommand: windows | score | place | pack --c C | speed --c C | pursuit"),
+        Some("second") => {
+            // The pursuit's rows and KN's bar cell on a second draw of 400 windows of the scoring text, none meeting
+            // ORIGIN-1's 400 (ntable::second_draw): a check of the pick made on ORIGIN-1's windows.
+            let mut cx = ctx(&a, true);
+            let first = cx.starts.clone();
+            cx.starts = ntable::second_draw(cx.score.bytes.len(), &first, 400, SEED);
+            let mut st = String::new();
+            for &s in &cx.starts {
+                st.push_str(&format!("{s}\n"));
+            }
+            std::fs::write(cx.out.join("second_starts.txt"), &st).unwrap();
+            println!("second draw: 400 windows of 129 bytes, none meeting ORIGIN-1's 400; second_starts.txt sha256 {}", sha256::hex(st.as_bytes()));
+            let arm = arm_read(Arm::Beat, &cx.arm_a, &cx);
+            println!("arm (a) s9 sha256 {} on the second draw: log-probability path {:.4} ({:.9}); forward {:.4}", arm.sha, avg(&arm.win), avg(&arm.win), arm.forward);
+            let tab = ntable::count_mode(&cx.train, Mode::First(FIRST), ntable::BAR_CONTEXT);
+            let bits: Vec<f64> = cx
+                .starts
+                .iter()
+                .map(|&s| ntable::mean(&ntable::window_bits(&tab, &cx.score.bytes, s, ntable::BAR_CONTEXT)))
+                .collect();
+            let (m, se, r, v) = ntable::kn_bar(&arm.win, &bits);
+            println!(
+                "KN beside, second draw, no bar: table c=5 on the first 3,072,000 bytes: {:.4}; arm (a) s9: {:.4}; paired difference {m:.4} +- {se:.4}; ratio {r:.2}; over 3: {v}",
+                avg(&bits),
+                avg(&arm.win)
+            );
+            let budgets = [
+                ("4.4 MB", std::fs::metadata(&cx.arm_a).map(|m| m.len() as usize).unwrap_or(4_400_248)),
+                ("12.8 MB", std::fs::metadata(&cx.arm_b).map(|m| m.len() as usize).unwrap_or(12_804_360)),
+            ];
+            let whole = ntable::count_mode(&cx.train, Mode::Whole, CMAX);
+            println!("context\tcounted_on\tcut\tentries\tbytes_held\tbits\tdiff_arm_a_less_table\tse\tratio");
+            // best[b]: (bits, name) of the lowest cut row at budget b
+            let mut best: [(f64, String); 2] = [(f64::INFINITY, String::new()), (f64::INFINITY, String::new())];
+            let mut picked: Vec<String> = Vec::new();
+            for c in [5usize, 6, 7, 8] {
+                let full = whole.upto(c);
+                let mut rows: Vec<(String, Option<usize>, NTable)> = vec![("uncut".into(), None, full.clone())];
+                for (bi, (name, b)) in budgets.iter().enumerate() {
+                    let (t, m) = ntable::cut(&full, c, *b);
+                    rows.push((format!("by entries to {name} ({b} bytes), {m} entries removed"), Some(bi), t));
+                }
+                for (bi, (name, b)) in budgets.iter().enumerate() {
+                    let (t, m) = ntable::cut_contexts(&full, c, *b);
+                    rows.push((format!("by contexts to {name} ({b} bytes), {m} contexts removed"), Some(bi), t));
+                }
+                for (name, bi, t) in rows {
+                    let pk = Packed::open(ntable::pack(&t, c)).unwrap();
+                    let bits: Vec<f64> =
+                        cx.starts.iter().map(|&s| ntable::mean(&ntable::window_bits(&pk, &cx.score.bytes, s, c))).collect();
+                    let (m, se, r, v) = ntable::kn_bar(&arm.win, &bits);
+                    let b = avg(&bits);
+                    let line = format!("{c}\twhole file\t{name}\t{}\t{}\t{b:.4}\t{m:.4}\t{se:.4}\t{r:.2}", t.entries(c), pk.buf.len());
+                    println!("{line}");
+                    if let Some(bi) = bi {
+                        let key = format!("{c} bytes {}", name.split(" (").next().unwrap());
+                        if b < best[bi].0 {
+                            best[bi] = (b, key.clone());
+                        }
+                        if (c == 7 && bi == 0 || c == 8 && bi == 1) && name.starts_with("by contexts") {
+                            picked.push(format!("{key}: {b:.4}, arm (a) less it {m:.4} +- {se:.4}, ratio {r:.2}, over 3: {v}"));
+                        }
+                    }
+                }
+            }
+            for p in &picked {
+                println!("second draw, the pick of ORIGIN-1's windows: {p}");
+            }
+            for (bi, (name, _)) in budgets.iter().enumerate() {
+                println!("second draw, lowest cut row at {name}: {} ({:.4})", best[bi].1, best[bi].0);
+            }
+        }
+        _ => die("subcommand: windows | score | place | pack --c C | speed --c C | pursuit | second"),
     }
 }

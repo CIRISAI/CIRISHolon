@@ -3,8 +3,12 @@
 **The finding.** A table of counts with back-off at 5 bytes of context, counted on the first 3,072,000 bytes of
 TinyStories-valid (the predictions a 1,500-step run trains on), reads **1.5121** bits a character on ORIGIN-1's 400
 scoring windows, against arm (a) at seed 9's **1.6379**: 0.1258 under it, 17.06 standard errors of the paired
-difference a window. It holds 381,747 entries in 3,056,704 bytes, pays no multiply-adds and runs at 1,840,666 bytes a
-second natively on one core here. Arm (a) holds 4,400,248 bytes and pays 3,588,096 multiply-adds a byte. Counted on
+difference a window. It holds 381,747 entries in 3,056,704 bytes and pays 6 multiply-adds and 6 divisions a byte
+for one byte's probability (about 1,536 of each for the 256-way distribution) and about 100 dependent memory reads in
+6 binary searches; it runs at 1,840,666 bytes a second natively on one core here. Arm (a) holds 4,400,248 bytes and
+pays 3,588,096 multiply-adds a byte, at least 2,300 times the table's. Against arm (a) at 1,500 steps, seed 9, on
+ORIGIN-1's 400 windows of 128 predictions, the counted tables stand on the frontier; an arm trained longer is not
+read here. Counted on
 the whole training file and cut by whole contexts to arm (a)'s 4,400,248 bytes, a table of 7 bytes of context reads
 **1.3723**, 0.2656 under arm (a) (38.43 standard errors); cut to arm (b)'s 12,804,360 bytes, a table of 8 bytes of
 context reads **1.3096**, 0.3283 under arm (a) (39.65 standard errors). KN's bar is met. KP's bar is missed: arm (a)'s
@@ -15,8 +19,9 @@ KN bar: table c=5 on the first 3,072,000 bytes: 1.5121; arm (a) s9: 1.6379; pair
 KP bar: G(a) - G(table 5) = 0.0451 +- 0.0187; ratio 2.41; bar (ratio over 3): MISSED
 ```
 
-The method is Cleary and Witten's PPM (1984) with the escape Witten and Bell analysed (method C, 1991), blended
-over every length of context: for a context `s` of `c` bytes, `p_c(x | s) = (n(s, x) + u(s) p_{c-1}(x | s')) / (n(s) +
+The method is interpolated Witten-Bell smoothing (Witten and Bell 1991; the name is Chen and Goodman's, 1996): PPM's
+method-C escape count `u(s)` (Moffat 1990), blended over every length of context without exclusion, after Cleary and
+Witten's (1984) blending. For a context `s` of `c` bytes, `p_c(x | s) = (n(s, x) + u(s) p_{c-1}(x | s')) / (n(s) +
 u(s))`, `p_{-1} = 1/256`, a context never counted passing `p_{c-1}` on unchanged (`src/ntable.rs`).
 
 ## The regime
@@ -73,8 +78,16 @@ u(s))`, `p_{-1} = 1/256`, a context never counted passing `p_{c-1}` on unchanged
 Entries are the (context, byte) pairs with a nonzero count at lengths 0 to `c`. The rows on the first 3,072,000
 bytes at 2 to 5 bytes of context give the critic's look's entries exactly (10,021, 44,162, 148,651, 381,747) and its
 bits to four places on ORIGIN-1's own windows. Counted on the windows arm (a) draws, the bytes arm (a) itself is
-trained on, the 5-byte table reads 1.5124, 18.26 standard errors under the arm. A table's lookups a byte are `c + 1`
-(one for each length 0 to `c`), each a binary search of the length's keys and then of the context's bytes.
+trained on, the 5-byte table reads 1.5124, 18.26 standard errors under the arm.
+
+What a byte costs the table at `c` bytes of context, from `Packed::prob` and `Packed::dist` (`src/ntable.rs`): for
+each length 0 to `c` whose context is found, one multiply, two adds and one divide for one byte's probability, so at
+most `c + 1` multiply-adds and `c + 1` divisions; 256 multiplies and 256 divides for the whole 256-way distribution,
+about 1,536 of each at `c = 5`. Each length is a binary search of its keys and then of the context's bytes. At `c = 5`
+on the first 3,072,000 bytes the lengths hold 1, 93, 1,300, 8,628, 34,141 and 104,489 contexts (`pack.txt`), so the
+key searches take about 0 + 7 + 11 + 14 + 16 + 17 = 65 dependent reads, and start, total, the bytes search and the
+count add about 4 to 7 a length: about 100 dependent memory reads a byte, in a 3,056,704-byte file, larger than a
+phone's L2 cache.
 
 ## The pursuit: the tables cut to an arm's download
 
@@ -117,11 +130,25 @@ Two cuts, each stated exactly:
 (At 5 bytes of context the uncut table, 6,469,376 bytes, is under 12.8 MB, and both cuts to 12.8 MB remove nothing.)
 
 At 4.4 MB the best table is 7 bytes of context cut by whole contexts, **1.3723**; at 12.8 MB, 8 bytes cut by whole
-contexts, **1.3096**, under the uncut 8-byte table's 1.3194 at 67,303,392 bytes. The cut by entries loses to the cut
-by contexts at every cell where it removes anything: removing a context's rare bytes shrinks its `u(s)` and leaves its
-common bytes too sure. The two cuts are an ablation of that one thing, the unit removed, on the same tables, budgets
-and windows. These tables count the whole 19,447,282-byte file, more training bytes than the 3,072,000 predictions
+contexts, **1.3096**, under the uncut 8-byte table's 1.3194 at 67,303,392 bytes. The pick of context and cut (4
+contexts by 2 cuts at each budget) was made on these 400 windows, the windows the result is read on; the second draw
+below reads it on 400 others. The cut by entries loses to the cut by contexts at every cell where it removes
+anything. The two cuts are an ablation of the unit removed, on the same tables, budgets and windows. Why the cut by
+entries loses is owed to a run that cuts by entries while keeping each context's uncut `u(s)`. These tables count the whole 19,447,282-byte file, more training bytes than the 3,072,000 predictions
 arm (a) trains on: on the scale they stand at an arm's download, not at its training budget.
+
+### The pick read on a second draw
+
+Written before the read. `kn second` draws 400 other windows of 129 bytes from the same scoring text, none meeting
+ORIGIN-1's 400 or each other (`ntable::second_draw`, stream `(9, "kn second draw")`, starts in ORIGIN-1's range), and
+reads on them arm (a) at seed 9, KN's bar cell, and all 18 rows of the pursuit. The check: the pick is confirmed when,
+on the second draw, each picked cell (7 bytes cut by contexts at 4.4 MB; 8 bytes cut by contexts at 12.8 MB) is under
+arm (a) by more than three times the standard error of the paired difference a window, and is the lowest cut row at
+its budget. When the first holds and another cell is lowest, the lowest is named and the pick stands as the pick of
+ORIGIN-1's windows. When the first fails, the pick is withdrawn from the pursuit. The bar of KN is not this check: it
+is read on ORIGIN-1's 400 windows, as the brief writes it.
+
+SECOND_DRAW_RESULT
 
 ## KP: the bits by place
 

@@ -1,0 +1,5 @@
+R2:5:2 40 K: E -26418.032 +- 0.114 kJ/mol (-44.0301 a molecule) at 40.01 K; four neighbours 0.957
+R2:5:2 80 K: E -25165.526 +- 0.910 kJ/mol (-41.9425 a molecule) at 80.03 K; four neighbours 0.953
+R2:5:2 120 K: E -23861.996 +- 1.105 kJ/mol (-39.7700 a molecule) at 119.94 K; four neighbours 0.964
+R2:5:2 140 K: E -23148.871 +- 1.357 kJ/mol (-38.5815 a molecule) at 140.03 K; four neighbours 0.922
+R2:5:2: 64000 steps, 5.83 ms a step

@@ -41,6 +41,10 @@ header and arrays there; the build does that work in the kernel). Each number be
 | The step keeps energy, so heat counted at two layers is the heat that crossed between them | −0.00022 kJ/mol a molecule a ps at 2.5 fs and 300 K; at 1,200 molecules 0.26 kJ/mol/ps against a conducted 24 | `s7_drift.mjs` |
 | The slope of the energy against temperature is the heat capacity | liquid film of 144: 0.0887 and 0.0877 kJ/mol/K from 250 to 300 K and 200 to 250 K, 0.0799 from 150 to 200 K; ice column: 0.0509 from 60 to 100 K, where six quadratic freedoms a rigid molecule give `6·K_B` = 0.0499 | `s3_cold.mjs`, `s8_column.mjs` |
 | The model has an ice that holds: ordinary ice, hydrogens by the ice rules | at 160 K the share of molecules with four neighbours stays 0.91 over 60 ps (0.97 inside, 0.70 at the two ends); at 200 K it falls 0.74, 0.61, 0.51 over 20, 40, 60 ps at every height; at 240 K it is 0.43 after 20 ps | `s9_heat.mjs` |
+| The model's ice is soft near its melting: a tenth of its molecules lie more than 1 Å from where they were | an oxygen of the inner three cells of a column of 5 sits 0.34, 0.42 and 0.49 Å from its mean place at 100, 140 and 172 K; 0.5 to 1.4%, 4 to 7% and 9 to 13% of them lie past 1.0 Å after 2 to 14 ps. At 188 K the share past 1.0 Å grows from 15% at 2 ps to 40% at 14 ps and the inner cells' share with four neighbours is 0.85 after 24 ps: that column melts inside | `s10_stay.mjs`, on `kernel_s5k.wasm` by its exports, side 22.15 Å and rise 7.818 Å; read after this brief was first written and before any run of §6 |
+| A column of ice laid by `k_column` takes 20 to 40 ps to come to rest, and its lowest energy lies at a narrower side than the ideal ratios give | a column of 5 at side 21.7 Å: −42.944 kJ/mol a molecule 10 ps after it is laid at 60 K and −42.958 from 20 ps on; at 40 K −43.955, −43.989 and −44.002 at 10, 20 and 30 ps. Settled at 60 K, 60 ps a side: −42.92, −42.99, −42.97, −42.91 and −42.84 at sides 21.3, 21.6, 21.9, 22.2 and 22.5 Å, the cells inside 8.13, 8.02, 7.92, 7.83 and 7.73 Å apart; at 21.0 Å the ice is damaged (0.93 with four neighbours). After 40 ps at 100 K the energy at 40 K is flat to 0.002 over 30 ps. The settled energy differs by up to 0.05 kJ/mol with the column's history | `s11_creep.mjs`, `s12_anneal.mjs`, on `kernel_s5k.wasm` by its exports; read after R1's first run |
+| The bulk's own lowest energy is at the column's side, and its `b` is 1.83 to 1.85 of `a` there, not `√3` | columns of 5 and of 10 cells laid at their own spacing and held at 10 K, 16 ps: `(E_10 − E_5)/600` is −46.423, −46.469, −46.462, −46.399, −46.290 and −46.159 kJ/mol a molecule at sides 21.3 to 22.8 Å by 0.3; the parabolas through three neighbours have their lowest points at 21.71, 21.72 and 21.65 Å, curve 0.26 to 0.31 kJ/mol/Å² a molecule. At 21.657 Å the bulk lies 0.001 kJ/mol over its lowest. The two ends together hold 548 to 613 kJ/mol. The spacing along `b` at 10 K is 7.97 Å at side 21.6 Å and 7.76 Å at 22.2 Å: `b/a` 1.85 and 1.75 | `s12_anneal.mjs` at `10:16`, files `cold5_*` and `cold10_*`; read after R1's second run and before R2 |
+| A settled column's energy differs from laying to laying by more than its blocks say | R1's seven settled columns lie 2 to 21 kJ/mol off the parabola through five of them, and the column at `side*` 12 kJ/mol over it, against block errors of 0.2 to 0.6 kJ/mol; `(E_10 − E_5)/600` at 60 K from one settled laying a side is −43.899, −43.867, −43.901 and −43.914 at sides 21.3 to 22.2 Å, a spread of 0.02 kJ/mol a molecule where the cold columns give a smooth curve. The ends settle by their own path in each laying | R1's second run; `s12_anneal.mjs` at `100:40 60:10 60:20`, files `bulk10_*` |
 | Ice gives up little heat on melting in this model | liquid at 240 K −29.71 kJ/mol, ice at 160 K −37.88; carried to one temperature by the slopes above, 1.2 kJ/mol | `s9_heat.mjs` |
 | The liquid slows as it cools, so ice grows too slowly to see: a molecule's travel in the plane | `D` 1.185, 0.495, 0.100, 0.0039 Å²/ps at 300, 250, 200, 150 K | `s3_cold.mjs` |
 | A wave of temperature laid on the film sets the film moving, so the wave's decay is not the conduction | the wave's kinetic part: 56 K, 0.6 K at 2.8 ps, −36 K at 5.6 ps | `s2_transient.mjs` |
@@ -64,9 +68,11 @@ D` against `1/T`), a front's speed `(D/d)·(1 − exp(−g))`, `d` 3 Å, is 1.1,
 molecules an ångström melt 33, 75 and 149 molecules a ns. The energy is a weak reading of that: 960 molecules at
 180 K wander by `sqrt(K_B·T²·C)` = 135 kJ/mol, the liquid's 69 of it as slowly as its structure, and the melting
 takes in 179 kJ/mol a ns. A molecule's travel is a sharp one: over 100 ps a liquid molecule at 180 K travels 4.5 Å
-and an ice molecule 0.3 Å, so 1.5% of the liquid and none of the ice stay within 1 Å. The count of molecules that
-stayed reads the ice to 7 molecules a reading, the fronts' own roughness in it, and a line through ten readings of
-1 ns reads its slope to 8 molecules a ns. *Growth.* At 140 K the same law gives 0.03 Å/ns, one molecule a ns, and a
+and an ice molecule 0.7 Å at 172 K (`s10_stay.mjs`; this brief first took 0.3 Å), so 1.5% of the liquid stays
+within 1 Å and a tenth of the ice does not. The ice's own share that stays is therefore read in every run, on the
+middle two cells (R6). The count of molecules that stayed reads the ice to 7 molecules a reading by the fronts'
+own roughness and to 7 more by the ice's own leaving, `sqrt(530 × 0.9 × 0.1)`: 10 together, and a line through ten
+readings of 1 ns reads its slope to 11 molecules a ns. *Growth.* At 140 K the same law gives 0.03 Å/ns, one molecule a ns, and a
 liquid molecule there travels 1 Å in 100 ps: growth is not read here. *The cost.* The measurements of §6 are 4.6
 million steps: 1.6 million at 600 molecules, 2.5 million at 960 and 0.5 million at 1,200.
 
@@ -232,58 +238,98 @@ four heats, `kheld`. `W` is `m_set_bath(1, 100.0, 0.05)`, `k_hold(1)`, `k_steps(
   (11); `k_bins(4, 3.0, 3.0)` and `k_bins(4, 3.0, NaN)` (12); `k_steps(1)`, which is taken; `m_set_frame(0.0, 0.0,
   0.0, 4.0)`; `k_steps(1)` and `k_steps(4)` (13). 38 calls, 26 refused.
 
-**B12. The measuring program** (`row5k.mjs <part>`, one process a part from the boot, each part writing
-`s5k_runs/out/<part>.json` and a line a reading; `row5k.mjs read` makes the row from the files). A column is laid
+**B12. The measuring program** (`row5k.mjs <unit>`, one process a unit from the boot, each unit writing
+`s5k_runs/out/<unit>.json` and a line a reading to `<unit>.txt`; `row5k.mjs read` makes the row from the files).
+A unit is one column: R1, R4 and R5 are a unit each, and a part of several columns is a unit a column,
+`R2:5:<k>`, `R2:10:<k>`, `R3:5`, `R3:10`, `R6:<T>` and `R8:<T>` (the colon is written `_` in a file's name). A column is laid
 at `(side*, rise*)` of R1 with `head` 40 Å and held (`k_hold(1)`), with the S5 bath at the temperature named and
 `tau` 0.5 ps, unless a part says otherwise. `E` is `m_e_pot + m_e_kin` read every 8 steps; a mean is over blocks
-of 800 steps and its error is the blocks' standard error. `melt` is 20 ps at 320 K, run on by 10 ps while a layer
-of 16 has a share of four neighbours over 0.45.
+of 800 steps and its error is the blocks' standard error; every span is a whole number of blocks. A slope against
+temperature takes each column's own mean temperature over its read. `melt` is 20 ps at 320 K, run on by 10 ps
+while a layer of 16 has a share of four neighbours over 0.45. A layer's share is its mean over the five readings,
+2 ps apart, of the last 10 ps: a layer of a column of 5 cells holds 37 molecules, and one reading of a liquid
+layer at 0.37 scatters by 0.08. A unit stops with what it read if 30 runs-on do not bring every layer under. A column
+of ice is settled before its part's first span: 40 ps at 100 K (§2: a column laid by `k_column` takes 20 to 40 ps
+to come to rest). The
+16 layers are of equal height between the slab's ends, the 2nd and 98th of a hundred of the oxygens' heights. A
+unit's file holds its readings block by block, the FNV-1a 64 of the text of every call it made and the kernel's
+two digests at its end: a unit run again is the same three numbers. `row5k.mjs read` does every fit from the
+files, so a fit is formed again without a step of the kernel.
 
-- **R1, the lattice.** Columns of 5 cells at 60 K at `side` = 21.6, 21.9, 22.2, 22.5, 22.8, `rise` =
-  `side·√3/5`: 4 ps, then the mean energy of 6 ps. `side*` is the lowest point of the parabola through the three
-  lowest. `rise*` is the mean spacing along z of the cells' centres, the two end cells left out, over a further 6
-  ps at `side*`.
-- **R2, ice's energy and `c_s`.** Columns of 5 and of 10 cells at 40, 80, 120 and 140 K in turn: 10 ps, then 20
-  ps read. `e_s(T) = (E_10 − E_5)/600`. The check of the method is the slope from 40 to 80 K against `6·K_B`.
-  `c_s` is the slope from 120 to 140 K, and `e_s` above 140 K is that line.
+- **R1, the lattice.** Columns of 5 cells at `side` = 21.0, 21.3, 21.6, 21.9, 22.2, 22.5, 22.8, `rise` =
+  `side·√3/5`: the settle, then at 60 K 10 ps and the mean energy of 20 ps. `side*` is the lowest point of the
+  parabola through the three lowest, its error the three energies' errors carried through it (the blocks' errors:
+  the spread between layings, §2, is not in it, and the results give the lowest points of the other parabolas
+  beside). `rise*` is the mean
+  spacing along z of the cells' centres, the two end cells left out, over a further 6 ps at `side*`, after that
+  column's own settle, 10 ps and 20 ps. R1 was first run by this brief's first lines, five sides from 21.6 Å with
+  4 ps and 6 ps and no settle: its files are kept as `R1_first` (the first program's, `.json` and `.log`), with
+  this program's reading by the same lines beside them as `R1_first_again`, the same numbers. `S5K_RESULTS.md`
+  says what the first reading read, and §2 why the lines changed.
+- **R2, ice's energy and `c_s`.** Columns of 5 and of 10 cells, four layings of each: laying `k` = 0 to 3 is laid
+  at `side*·(1 + k·10⁻⁴)`, so that its ends settle by their own path on a lattice that is the same to 0.03% (§2: a
+  settled column's energy differs from laying to laying by more than its blocks say). Each goes through the
+  settle, then 40, 80, 120 and 140 K in turn: 10 ps, then 20 ps read. A laying's `e_s(T) = (E_10 − E_5)/600`,
+  its check of the method the slope from 40 to 80 K and its `c_s` the slope from 120 to 140 K. The part's
+  `e_s`, check and `c_s` are the means over the four, each with the error of that mean from the four's spread; the
+  blocks' own errors are printed beside. `e_s` above 140 K is each laying's own line, the mean and its error taken
+  the same way. This part was first written with one laying and the blocks' errors.
 - **R3, the liquid's energy and `c_l`.** Columns of 5 and of 10 cells: `melt`, then 300, 260, 220, 200 and 180 K
   in turn: a wait of 20 ps at 220 K and over, 100 ps at 200 K, 300 ps at 180 K, then 40 ps read. `e_l(T) = (E_10
   − E_5)/600`. A parabola through the five is `e_l`; the row's `c_l` is the least-squares line's slope from 200 to
-  300 K, and the parabola's slopes at 180 and 300 K are given beside it.
+  300 K, and the parabola's slopes at 180 and 300 K are given beside it. The read at 180 K is settled when the
+  means of its first two and of its last two parts of ten, 4 ps a part, lie within the sum of their two errors,
+  each the standard error of the pair's four blocks.
 - **R4, `α_l`.** A column of 10 cells: `melt`, 20 ps at 300 K, the bath off. The slab's ends `z_b`, `z_t` are the
   2nd and 98th of a hundred of the oxygens' heights. Zone 0 `(z_b − 30, z_b + 8, 330.0, DT)`, zone 1 `(z_t − 8, z_t
   + 30, 270.0, DT)`; `k_bins(24, z_b, z_t)`. 40 ps, the heats and bins set to 0, then 100 ps. `I = (heat_0 −
   heat_1)/(2·t)`. `g` is the least-squares slope of the bins' temperatures over the bins 4 Å or more clear of both
   zones, `ρ` their molecules over their volume. `κ = I/(side²·abs(g))`, `α_l = κ/(ρ·c)`, `c` the slope of `e_l` at
   the bins' mean temperature. A second run goes on from 300 K by 20 ps at 260 K and 40 ps at 220 K, with zones at
-  240 K and 200 K. The row's `α_l` is the second's.
+  240 K and 200 K. The row's `α_l` is the second's. The errors of `I` and of `g` are the standard errors of their
+  values block by block, and `α_l`'s is those two and `c`'s together. The bars are read after each 100 ps; the
+  unit, which does not hold `c`, leaves a twentieth for it, R3's bar.
 - **R5, `α_s`.** A column of 10 cells, 10 ps at 120 K, the bath off, zones at 140 K and 100 K by R4's lines: the
   same reading with `c_s`. It is the conduction over the column's own path, 45 Å, and a lower bound of the
   bulk's: the ice's waves travel a length of that order between meetings.
-- **R6, the fronts.** For each `T` of 172, 176, 180, 184 and 188 K, a column of 8 cells: 10 ps at 100 K; the
+- **R6, the fronts.** For each `T` of 172, 176, 180, 184 and 188 K, a column of 8 cells: the settle; the
   bath off and zones `(z_b − 30, z_b + 14, 300.0, DT)`, `(z_b + 14, z_t − 14, 100.0, DT)`, `(z_t − 14, z_t + 30,
   300.0, DT)` for 20 ps (the ends melt); the three zones at `T` with `tau` 0.5 for 10 ps; the zones off and the
   bath at `T`: a wait of 200 ps, then 1,000 ps read in ten windows of 100 ps. A molecule stayed over a window
   when its oxygen ends within 1.0 Å of where it began, the mean travel of the middle two cells' oxygens taken
-  off. `N_s` is the count that stayed, and the ice is `(N_s − p_f·N)/(1 − p_f)`, `p_f` R8's share of a liquid that
-  stays. `R` is minus the least-squares slope of the ice over the ten windows, its error from their scatter about
-  the line; the front's speed is `v = (R·rise*)/240`. Two more readings of the same motion are kept beside it:
-  `E`'s slope over the read, which is `R·Δe(T)` with `Δe = e_l − e_s`, and the share of molecules with four
-  neighbours in 16 layers every 2 ps. A run whose middle two cells lose more than 3 of their 240 from `N_s` is
-  melting inside and is left out and named.
+  off. `N_s` is the count that stayed. The ice's own share that stays, `p_s`, is the middle two cells' count over
+  their 240, its mean over the run's windows (§2: a tenth of the ice lies past 1 Å at 172 K). The ice is `(N_s −
+  p_f·N)/(p_s − p_f)`, `p_f` R8's share of a liquid that stays. `R` is minus the least-squares slope of the ice
+  over the windows, its error from their scatter about the line; the front's speed is `v = (R·rise*)/240`. `R`
+  and its error are the slope of `N_s` and its error over one number, so a unit reads whether `R` is over three
+  of its errors on `N_s` alone. Two more readings of the same motion are kept beside it: `E`'s slope over the
+  read, which is `R·Δe(T)` with `Δe = e_l − e_s`, and the share of molecules with four neighbours in 16 layers
+  every 2 ps. A run is melting inside and is left out and named when `p_s` is under a half, or when the
+  least-squares line through the middle two cells' counts falls over the run by more than 3 of the 240 and three
+  of the fall's own error. The reading as this brief first had it, `p_s` = 1 and a run left out when a window's
+  middle two cells lose more than 3 of their 240, is printed beside. The oxygens' places at every window's end
+  are kept in the unit's file.
 - **R7, `T_m`.** The bound: the lowest `T` of R6 whose `R` is over three of its errors. The estimate: `v/D = C·(1
   − exp(−g(T)))`, `g(T) = (1/K_B)·∫ Δe(T')/T'² dT'` from `T_m` to `T`, fitted for `C` and `T_m` by least squares
   weighted by the errors; `T_m`'s error is where the sum of squares rises by 1. `Δe` is R3's parabola less R2's
-  line, the liquid's below 180 K from R8.
+  line, the liquid's below 180 K from R8. `T_m` is tried from 100 to 195 K by 0.05 K with `C` the least-squares
+  one at each; the integral is by Simpson's rule on 200 parts; a run's weight is from the errors of its `v` and
+  its `D`.
 - **R8, the liquid beside the fronts.** For each `T` of R6, a column of 5 cells: `melt`, the bath at `T`, a wait
   of 200 ps, then 400 ps read: `D`, a quarter of the slope of the mean square travel in the plane of the oxygens
   that start in the slab's middle half; `p_f`, the share of those oxygens that stay within 1.0 Å over a window of
   100 ps, the slab's mean travel taken off; `E`'s slope, the liquid's own settling; and `E`'s mean, which with
-  R3's ends at 180 K gives `e_l(T)` below 180 K.
+  R3's ends at 180 K gives `e_l(T)` below 180 K. The read is two halves of 200 ps, each with its own oxygens and
+  its own start; the travel is read every 2 ps and its slope is the least-squares line's, and `D`'s error is half
+  the two halves' difference. `p_f` is the mean of the four windows. `E`'s slope and its error are the line's
+  through ten parts of the read. Below 180 K `e_l` is the line from the parabola's value at 180 K with the
+  least-squares slope through that point and R8's at 172 and 176 K.
 - **R9, `ℓ`.** `e_l(T_m) − e_s(T_m)` at R7's estimate, and at its bound.
 - **R10, the clock on the row.** `c_law(α_s, α_l, ℓ, c_s, c_l, T_m)` on the module's clock; the clock gate's
   `front` script with the face 20 K under `T_m` and the water 4 K over it; the ice of a row against Neumann's
-  solution for the row, the root found by the program's own arithmetic.
+  solution for the row, the root found by the program's own arithmetic. Neumann's edge in composites is
+  `2λ·sqrt(rs·ticks/12)`, `rs = α_s/max(α_s, α_l)`: the clock's tick is the larger diffusivity's (`CLOCK.md` B2, `al = f64.max(al_s, al_l)`).
+  On WATER the program reads the clock gate's own numbers, `λ` 0.2363438 and 0.0538 composites at the most.
 
 **B13. The cost's program.** `step_time5k.mjs`: `col10` and 400 more steps at 100 K, then 200 steps by
 `m_advance` and 200 by `k_steps` with the hold, two zones and 24 bins on, in turns of 50 steps of each; the

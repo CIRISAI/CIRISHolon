@@ -1,0 +1,7 @@
+R1 side 21.60 A: E -25765.664 +- 5.293 kJ/mol (-42.9428 a molecule) at 60.09 K
+R1 side 21.90 A: E -25760.225 +- 4.550 kJ/mol (-42.9337 a molecule) at 60.06 K
+R1 side 22.20 A: E -25738.985 +- 2.327 kJ/mol (-42.8983 a molecule) at 59.96 K
+R1 side 22.50 A: E -25692.108 +- 1.973 kJ/mol (-42.8202 a molecule) at 59.91 K
+R1 side 22.80 A: E -25637.667 +- 4.145 kJ/mol (-42.7294 a molecule) at 59.88 K
+R1 side* 21.6467 +- 0.3588 A, the lowest point of the parabola through sides 21.60, 21.90, 22.20; at side* E -25767.357 +- 3.463 kJ/mol
+R1 rise* 7.9888 +- 0.0060 A, 1.0654 of side* sqrt(3)/5 = 7.4986 A; 2.87 ms a step

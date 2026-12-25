@@ -1,567 +1,837 @@
-// The measuring program of S5k (briefs/BENCH.md B12 and section 6): the kernel's own water measured on the bench.
-// usage: node row5k.mjs <part> [selector] [options]      (from engine/kernel)
-//   R1                 the lattice: side* and rise*                       [--sides a,b,c,d,e]
-//   R2 5 | R2 10       the ice's energy, a column of 5 or of 10 cells;    R2 with no selector makes c_s from the two
-//   R3 5 | R3 10       the liquid's energy, the same two columns;         R3 with no selector makes c_l from the two
-//   R4                 the liquid's conduction, at 300 K and at 220 K
-//   R5                 the ice's conduction, at 120 K
-//   R6 <T>             a column of 8 cells with two melted ends at T: the fronts   [--wait ps] [--windows n]
-//                      [--dump file] keeps the memory at the end; R6 <T> --from file --windows n reads n more windows
-//   R8 <T>             the liquid beside the fronts at T                           [--wait ps]
-//   R7, R9             the melting temperature and the heat of melting (from the files)
-//   read               the row beside real water's, every number with its error (from the files)
-// R10, the clock's front on the row, is not written in this file.
-// One process a part, from the boot. A part writes s5k_runs/out/<part>.json and a line a reading, kept in
-// s5k_runs/out/<part>.log too. A part that needs an earlier part reads its file and stops when it is absent.
-// --scale f shortens every time by f (a trial of the program: its files carry the scale, and no later part and no
-// row is made from a file whose scale is not 1); --out dir writes elsewhere; --module path runs another module.
-// The numbers of B12: a step is 2.5 fs; the energy E = m_e_pot + m_e_kin is read every 8 steps; a block is 800
-// steps (2 ps); a mean is over blocks and its error is the blocks' standard error; a column is laid at (side*,
-// rise*) with 40 A of room past each end and held (k_hold), with S5's bath at tau 0.5 ps unless a part says so.
-import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync } from 'node:fs';
-import { dirname, join, basename, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+// The bench's measuring program (briefs/BENCH.md B12): the readings that make the model's own row for the coarse
+// clock, alpha_s, alpha_l, ell, c_s, c_l, T_m, from the kernel's molecules laid as a column by kernel_s5k.wasm.
+//
+//   node row5k.mjs <unit> [--out DIR] [--scale S]      (from engine/kernel)
+//   node row5k.mjs read [--out DIR]                     the row from the files, each number with its error and bar
+//   node row5k.mjs list                                 the units, their molecules and their steps
+//
+// A unit is one process, one column from the boot and one fixed list of the kernel's calls. The host writes nothing
+// into the kernel's memory: it calls the exports and reads the energies, the heats, the bins and the oxygens'
+// places. Each unit writes <out>/<unit>.json and a line a reading to <out>/<unit>.txt; out is s5k_runs/out.
+//   R1                 the lattice: five sides at 60 K, then the rise at side*          (one file, R1.json)
+//   R2:5:k  R2:10:k    ice's energy at 40, 80, 120, 140 K, columns of 5 and 10 cells, layings k = 0 to 3
+//   R3:5  R3:10        the liquid's energy at 300, 260, 220, 200, 180 K
+//   R4                 conduction in the liquid, zones at 330 and 270 K, then at 240 and 200 K
+//   R5                 conduction in the ice, zones at 140 and 100 K
+//   R6:172 ... R6:188  the fronts: a column of 8 cells, its ends melted, held at T for 1,200 ps
+//   R8:172 ... R8:188  the liquid beside the fronts: travel, the share that stays, the energy
+//   R2, R3, R6, R8     every unit of the part in turn, in this process
+// `read` forms R7 (T_m), R9 (ell) and the row from the files and runs R10, the clock's front on the row.
+// --scale S shortens every span by S for a trial of the program; a file made so says so and `read` refuses it.
+//
+// Every span is a whole number of blocks of 800 steps (2 ps at the kernel's step of 2.5 fs). E is m_e_pot +
+// m_e_kin read every 8 steps; a mean is over blocks and its error is the blocks' standard error (B12).
+import fs from 'node:fs';
 import { createHash } from 'node:crypto';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import * as S from './scripts5k.mjs';
 
-const here = dirname(fileURLToPath(import.meta.url));
+const HERE = dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
-const VALUED = new Set(['--module', '--out', '--scale', '--sides', '--wait', '--windows', '--dump', '--from']);
-const opt = (name, dflt = null) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : dflt; };
-const words = argv.filter((a, i) => !a.startsWith('--') && !(i > 0 && VALUED.has(argv[i - 1])));
-const PART = words[0], SEL = words[1] ?? null;
-const SCALE = Number(opt('--scale', '1'));
-const OUT = opt('--out') ? resolve(opt('--out')) : join(here, 's5k_runs', 'out');
-const wasmPath = opt('--module') ?? join(here, 'kernel_s5k.wasm');
-if (!PART || !(SCALE > 0)) { console.log('usage: node row5k.mjs <part> [selector] [options]; the parts are in this file\'s head'); process.exit(2); }
+const flag = (name, dflt) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : dflt; };
+const OUT = flag('--out', join(HERE, 's5k_runs', 'out'));
+const SCALE = Number(flag('--scale', '1'));
+const WASM = flag('--wasm', join(HERE, 'kernel_s5k.wasm'));
+const WAIT_X = argv.includes('--wait-doubled') ? 2 : 1;   // section 6, R8: that temperature's wait is doubled, in R8 and in R6
+const UNIT = argv.find((a, i) => !a.startsWith('--') && !(i > 0 && ['--out', '--scale', '--wasm'].includes(argv[i - 1])));
 
-const STEPS_PS = 400, EVERY = 8, DT = S.DT, K_B = 0.0083144626;
-const BLOCK = Math.max(EVERY, Math.round((800 * SCALE) / EVERY) * EVERY);
-// the steps of t ps, a whole number of blocks
-const ps = (t) => Math.max(BLOCK, Math.round((t * STEPS_PS * SCALE) / BLOCK) * BLOCK);
-const NAME = SEL ? `${PART}_${SEL}` : PART;
-mkdirSync(OUT, { recursive: true });
-const logPath = join(OUT, `${NAME}.log`);
-if (!opt('--from')) writeFileSync(logPath, '');
-const log = (s) => { console.log(s); appendFileSync(logPath, `${s}\n`); };
-const bytes = readFileSync(wasmPath);
-const MOD = new WebAssembly.Module(bytes);
-const MODULE = { file: basename(wasmPath), sha256: createHash('sha256').update(bytes).digest('hex') };
-const save = (o, name = NAME) => writeFileSync(join(OUT, `${name}.json`), `${JSON.stringify({ part: name, module: MODULE, scale: SCALE, ...o })}\n`);
-function load(name) {
-  const p = join(OUT, `${name}.json`);
-  if (!existsSync(p)) { log(`${NAME}: ${name}.json is absent; run that part first`); process.exit(1); }
-  const o = JSON.parse(readFileSync(p, 'utf8'));
-  if (o.scale !== SCALE) { log(`${NAME}: ${name}.json was made at scale ${o.scale}, this run is at ${SCALE}`); process.exit(1); }
-  if (o.module.sha256 !== MODULE.sha256) { log(`${NAME}: ${name}.json was read on another module`); process.exit(1); }
-  return o;
-}
-const f = (x, k = 4) => (typeof x === 'number' && Number.isFinite(x) ? x.toFixed(k) : String(x));
+export const DT = S.DT, KB = 0.0083144626, HEAD = 40.0, BLOCK = 800, EVERY = 8, TRACK = 80, NEAR = 3.3;
+export const SIDES = [21.0, 21.3, 21.6, 21.9, 22.2, 22.5, 22.8];
+export const SETTLE_T = 100.0, SETTLE_PS = 40;   // a column of ice is settled before its part's first span (B12)
+export const LAYINGS = 4, LAY_STEP = 1e-4;       // R2: laying k is laid at side* (1 + k LAY_STEP), the rise as it is
+export const T_ICE = [40, 80, 120, 140];
+export const T_LIQ = [300, 260, 220, 200, 180], WAIT_LIQ = [20, 20, 20, 100, 300];
+export const T_FRONT = [172, 176, 180, 184, 188];
+export const MELT_T = 320, MELT_SHARE = 0.45, MELT_ROUNDS = 30;
+const SQ3 = Math.sqrt(3);
 
-// ---- arithmetic ---------------------------------------------------------------------------------------------------
-const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
-// a mean and its standard error over values taken as independent
-function stat(a) {
-  const mu = mean(a);
-  let v = 0;
-  for (const x of a) v += (x - mu) * (x - mu);
-  return { mean: mu, err: a.length > 1 ? Math.sqrt(v / (a.length - 1) / a.length) : NaN, n: a.length };
-}
-// the least-squares line y = a + b x; the slope's error from the scatter about the line
-function line(xs, ys) {
-  const n = xs.length, mx = mean(xs), my = mean(ys);
-  let sxx = 0, sxy = 0;
-  for (let i = 0; i < n; i++) { sxx += (xs[i] - mx) * (xs[i] - mx); sxy += (xs[i] - mx) * (ys[i] - my); }
-  const b = sxy / sxx, a = my - b * mx;
-  let rss = 0;
-  for (let i = 0; i < n; i++) { const r = ys[i] - (a + b * xs[i]); rss += r * r; }
-  return { a, b, err: n > 2 ? Math.sqrt(rss / (n - 2) / sxx) : NaN, mx, sxx };
-}
-// the slope of the least-squares line with each point's own error carried through
-function slopeWith(xs, ys, es) {
-  const l = line(xs, ys);
-  let v = 0;
-  for (let i = 0; i < xs.length; i++) v += ((xs[i] - l.mx) * es[i]) * ((xs[i] - l.mx) * es[i]);
-  return { ...l, perr: Math.sqrt(v) / l.sxx };
-}
-// the least-squares parabola y = c0 + c1 (x - x0) + c2 (x - x0)^2, x0 the mean of xs (three points: through them)
-function parabola(xs, ys) {
-  const x0 = mean(xs), s = [0, 0, 0, 0, 0], t = [0, 0, 0];
-  for (let i = 0; i < xs.length; i++) { const u = xs[i] - x0; let p = 1; for (let k = 0; k < 5; k++) { s[k] += p; if (k < 3) t[k] += p * ys[i]; p *= u; } }
-  // the normal equations, by Cramer's rule
-  const det3 = (m) => m[0] * (m[4] * m[8] - m[5] * m[7]) - m[1] * (m[3] * m[8] - m[5] * m[6]) + m[2] * (m[3] * m[7] - m[4] * m[6]);
-  const A = [s[0], s[1], s[2], s[1], s[2], s[3], s[2], s[3], s[4]], d = det3(A);
-  const col = (k) => { const m = A.slice(); m[k] = t[0]; m[3 + k] = t[1]; m[6 + k] = t[2]; return det3(m) / d; };
-  const c = [col(0), col(1), col(2)];
-  return { x0, c, at: (x) => c[0] + c[1] * (x - x0) + c[2] * (x - x0) * (x - x0), slope: (x) => c[1] + 2 * c[2] * (x - x0), low: x0 - c[1] / (2 * c[2]) };
-}
+// a span in picoseconds as blocks of 800 steps
+const blocksOf = (ps) => { const b = Math.round((ps * SCALE) / (DT * BLOCK)); return Math.max(1, b); };
 
-// ---- the module's calls ---------------------------------------------------------------------------------------------
-function open() { const m = S.fresh(MOD); m.X.m_boot(); m.X.k_reset(); m.steps = 0; return m; }
-function lay(m, nz, side, rise, head = 40.0) {
-  if (m.X.k_column(nz, side, rise, head, BigInt.asIntN(64, m.env.fnvIce)) !== 1) throw new Error(`k_column refused with code ${m.X.k_why()}`);
-  m.X.k_hold(1);
-  m.nz = nz; m.side = side; m.n = m.X.m_n();
+// ---- the kernel's calls ---------------------------------------------------------------------------------------------
+// The calls that change the kernel's state, each with its arguments' kinds: i an i32, F an f64, L an i64. The text
+// of every such call goes into one FNV-1a 64, the unit's ops_fnv: two runs of a unit made the same calls when their
+// ops_fnv are equal, and gave the same bits when their state digests are.
+const KINDS = { m_boot: '', k_reset: '', k_column: 'iFFFL', k_hold: 'i', m_set_bath: 'iFF', k_zone: 'iiFFFF', k_bins: 'iFF', k_steps: 'i',
+  c_law: 'FFFFFF', c_begin: 'LLLiiFFF', c_face: 'iiF', c_tick: 'L' };
+
+let WASM_BYTES = null, MOD = null;
+function moduleOf() {
+  if (!MOD) { WASM_BYTES = fs.readFileSync(WASM); MOD = new WebAssembly.Module(WASM_BYTES); }
+  return MOD;
 }
-const bath = (m, t, tau = 0.5) => m.X.m_set_bath(1, t, tau);
-const bathOff = (m) => m.X.m_set_bath(0, 300.0, 0.5);
-function step(m, n) { if (m.X.k_steps(n) !== 0) throw new Error(`k_steps refused with code ${m.X.k_why()}`); m.steps += n; }
-function zone(m, i, on, lo, hi, t0, tau) { if (m.X.k_zone(i, on, lo, hi, t0, tau) !== 0) throw new Error(`k_zone refused with code ${m.X.k_why()}`); }
-function setBins(m, nb, lo, hi) { if (m.X.k_bins(nb, lo, hi) !== 0) throw new Error(`k_bins refused with code ${m.X.k_why()}`); }
-const E = (m) => m.X.m_e_pot() + m.X.m_e_kin();
-// `steps` steps with the energy and the temperature read every 8: the blocks' means; each(s) after every 8 steps
-function readE(m, steps, each = null) {
-  const blocks = [], temps = [];
-  let sum = 0, tsum = 0, cnt = 0;
-  for (let s = EVERY; s <= steps; s += EVERY) {
-    step(m, EVERY);
-    sum += E(m); tsum += m.X.m_temp(); cnt++;
-    if (each) each(s);
-    if (cnt === BLOCK / EVERY) { blocks.push(sum / cnt); temps.push(tsum / cnt); sum = 0; tsum = 0; cnt = 0; }
+const wasmSha = () => { moduleOf(); return createHash('sha256').update(WASM_BYTES).digest('hex'); };
+
+export class Col {
+  constructor(boot = true) {
+    this.m = S.fresh(moduleOf()); this.X = this.m.X; this.d = this.m.d;
+    this.h = 0xcbf29ce484222325n; this.calls = 0; this.steps = 0; this.n = 0; this.track = null;
+    if (boot) { this.k('m_boot'); this.k('k_reset'); }
   }
-  return { blocks, ...stat(blocks), temp: mean(temps) };
+  // a call of the kernel that changes its state
+  k(name, ...a) {
+    const kinds = KINDS[name];
+    if (kinds === undefined || kinds.length !== a.length) throw new Error(`row5k: no such call ${name}/${a.length}`);
+    const args = a.map((v, i) => (kinds[i] === 'L' ? BigInt.asIntN(64, BigInt(v)) : v));
+    const text = `${name} ${a.map((v, i) => (kinds[i] === 'F' ? S.f64hex(v) : (kinds[i] === 'L' ? S.hex64(v) : String(v)))).join(' ')};`;
+    const u8 = Buffer.from(text, 'utf8');
+    this.h = S.fnv(u8, 0, u8.length, this.h);
+    this.calls++;
+    return this.X[name](...args);
+  }
+  lay(nz, side, rise) {
+    const r = this.k('k_column', nz, side, rise, HEAD, this.m.env.fnvIce);
+    if (r !== 1) throw new Error(`k_column(${nz}, ${side}, ${rise}, ${HEAD}) refused: code ${this.X.k_why()}`);
+    this.k('k_hold', 1);
+    this.nz = nz; this.side = side; this.rise = rise; this.n = this.X.m_n();
+    if (this.n !== 120 * nz) throw new Error(`the column holds ${this.n} molecules, not ${120 * nz}`);
+  }
+  bath(on, T) { this.k('m_set_bath', on, T, 0.5); }
+  zone(i, on, lo, hi, t0, tau) { if (this.k('k_zone', i, on, lo, hi, t0, tau) !== 0) throw new Error(`k_zone(${i}) refused: code ${this.X.k_why()}`); }
+  bins(nb, lo, hi) { if (this.k('k_bins', nb, lo, hi) !== 0) throw new Error(`k_bins refused: code ${this.X.k_why()}`); }
+  E() { return this.X.m_e_pot() + this.X.m_e_kin(); }
+  // the oxygens' places as the kernel holds them: x, y, z of molecule q at 3q
+  oxygens() {
+    const n = this.n, o = new Float64Array(3 * n), d = this.d;
+    for (let q = 0; q < n; q++) { const at = S.R5 + 72 * q; o[3 * q] = d.getFloat64(at, true); o[3 * q + 1] = d.getFloat64(at + 8, true); o[3 * q + 2] = d.getFloat64(at + 16, true); }
+    return o;
+  }
+  // the oxygens' travel followed without the box's wrap: every 80 steps each oxygen's step across is taken to the
+  // nearest image, so a place that crosses the box's side keeps its count of sides
+  follow() { const o = this.oxygens(); this.track = { last: o, un: Float64Array.from(o) }; }
+  followOn() {
+    const t = this.track, o = this.oxygens(), L = this.side;
+    for (let q = 0; q < this.n; q++) {
+      for (let c = 0; c < 2; c++) { let e = o[3 * q + c] - t.last[3 * q + c]; e -= L * Math.round(e / L); t.un[3 * q + c] += e; }
+      t.un[3 * q + 2] = o[3 * q + 2];
+    }
+    t.last = o;
+  }
+  // nb blocks of 800 steps. Each block: 100 readings of E and of the temperature, 8 steps apart; hook(k) after
+  // block k. Returns the blocks' means.
+  run(nb, hook) {
+    const e = new Array(nb), t = new Array(nb), X = this.X;
+    for (let b = 0; b < nb; b++) {
+      let se = 0.0, st = 0.0;
+      for (let r = 0; r < BLOCK / EVERY; r++) {
+        if (this.k('k_steps', EVERY) !== 0) throw new Error(`k_steps refused: code ${X.k_why()}`);
+        this.steps += EVERY;
+        se += this.E(); st += X.m_temp();
+        if (this.track && (this.steps % TRACK) === 0) this.followOn();
+      }
+      e[b] = se / (BLOCK / EVERY); t[b] = st / (BLOCK / EVERY);
+      if (hook) hook(b);
+    }
+    return { e, t };
+  }
+  // the unit's last words: what was called and what the kernel holds
+  seal() {
+    return { calls: this.calls, steps: this.steps, ops_fnv: S.hex64(this.h), state_digest: S.hex64(this.X.m_state_digest()), k_digest: S.hex64(this.X.k_digest()),
+      refusals: this.X.k_refusals(), n: this.n };
+  }
 }
-// the oxygens' places
-function oxygens(m) {
-  const n = m.n, p = new Float64Array(3 * n), d = m.d;
-  for (let q = 0; q < n; q++) { const at = S.R5 + 72 * q; p[3 * q] = d.getFloat64(at, true); p[3 * q + 1] = d.getFloat64(at + 8, true); p[3 * q + 2] = d.getFloat64(at + 16, true); }
-  return p;
+
+// ---- arithmetic on readings -----------------------------------------------------------------------------------------
+export const mean = (v) => { let s = 0.0; for (const x of v) s += x; return s / v.length; };
+// the standard error of a mean of blocks
+export const sem = (v) => { if (v.length < 2) return NaN; const m = mean(v); let s = 0.0; for (const x of v) s += (x - m) * (x - m); return Math.sqrt(s / (v.length - 1) / v.length); };
+// least squares through (x, y): slope, intercept, the slope's error from the scatter about the line
+export function line(x, y) {
+  const n = x.length, mx = mean(x), my = mean(y);
+  let sxx = 0.0, sxy = 0.0;
+  for (let i = 0; i < n; i++) { sxx += (x[i] - mx) * (x[i] - mx); sxy += (x[i] - mx) * (y[i] - my); }
+  const b = sxy / sxx, a = my - b * mx;
+  let rss = 0.0;
+  for (let i = 0; i < n; i++) { const r = y[i] - (a + b * x[i]); rss += r * r; }
+  return { slope: b, at0: a, err: n > 2 ? Math.sqrt(rss / (n - 2) / sxx) : NaN, mx, sxx };
 }
-// the slab's two ends: the 2nd and the 98th of a hundred of the oxygens' heights
-function ends(p, n) {
-  const zs = Array.from({ length: n }, (_, q) => p[3 * q + 2]).sort((a, b) => a - b);
-  return { zb: zs[Math.floor(0.02 * n)], zt: zs[Math.floor(0.98 * n)] };
+// a least-squares line's slope and its error carried from the points' own errors
+export function lineErr(x, y, s) {
+  const mx = mean(x); let sxx = 0.0; for (const v of x) sxx += (v - mx) * (v - mx);
+  let b = 0.0, e2 = 0.0;
+  for (let i = 0; i < x.length; i++) { const w = (x[i] - mx) / sxx; b += w * y[i]; e2 += w * w * s[i] * s[i]; }
+  return { slope: b, err: Math.sqrt(e2) };
 }
-// every molecule's count of oxygens within 3.3 A, the box closed along x and y
-function neighbours(p, n, side) {
-  const nb = new Uint8Array(n), c2 = 3.3 * 3.3;
+// a least-squares parabola a + b (x - x0) + c (x - x0)^2 through (x, y), x0 the mean of x: by the normal equations
+export function parabola(x, y) {
+  const x0 = mean(x), n = x.length; const M = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], v = [0, 0, 0];
+  for (let i = 0; i < n; i++) { const p = [1.0, x[i] - x0, (x[i] - x0) * (x[i] - x0)]; for (let r = 0; r < 3; r++) { v[r] += p[r] * y[i]; for (let c = 0; c < 3; c++) M[r][c] += p[r] * p[c]; } }
+  const co = solve3(M, v);
+  return { x0, a: co[0], b: co[1], c: co[2], at: (t) => co[0] + co[1] * (t - x0) + co[2] * (t - x0) * (t - x0), slope: (t) => co[1] + 2.0 * co[2] * (t - x0) };
+}
+function solve3(M, v) {
+  const A = M.map((r, i) => [...r, v[i]]);
+  for (let c = 0; c < 3; c++) {
+    let p = c; for (let r = c + 1; r < 3; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+    [A[c], A[p]] = [A[p], A[c]];
+    for (let r = 0; r < 3; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let k = c; k < 4; k++) A[r][k] -= f * A[c][k]; }
+  }
+  return [A[0][3] / A[0][0], A[1][3] / A[1][1], A[2][3] / A[2][2]];
+}
+// the lowest point of the parabola through three points
+export function vertex3(p) {
+  const [[x1, y1], [x2, y2], [x3, y3]] = p;
+  const den = (x1 - x2) * (x1 - x3) * (x2 - x3);
+  const A = (x3 * (y2 - y1) + x2 * (y1 - y3) + x1 * (y3 - y2)) / den;
+  const B = (x3 * x3 * (y1 - y2) + x2 * x2 * (y3 - y1) + x1 * x1 * (y2 - y3)) / den;
+  return { x: -B / (2.0 * A), curve: A };
+}
+
+// ---- structure, read by the host on the kernel's places (BENCH.md choice 9) ----------------------------------------
+// the slab's ends: the 2nd and the 98th of a hundred of the oxygens' heights
+export function ends(o, n) {
+  const z = new Float64Array(n); for (let q = 0; q < n; q++) z[q] = o[3 * q + 2];
+  z.sort();
+  return { zb: z[Math.floor(0.02 * n)], zt: z[Math.floor(0.98 * n)] };
+}
+// each oxygen's count of oxygens within 3.3 A, the box closed across and open along z
+export function neighbours(o, n, L) {
+  const nb = new Int32Array(n), r2 = NEAR * NEAR;
   for (let i = 0; i < n; i++) {
-    const xi = p[3 * i], yi = p[3 * i + 1], zi = p[3 * i + 2];
+    const xi = o[3 * i], yi = o[3 * i + 1], zi = o[3 * i + 2];
     for (let j = i + 1; j < n; j++) {
-      const dz = zi - p[3 * j + 2];
-      if (dz > 3.3 || dz < -3.3) continue;
-      let dx = xi - p[3 * j], dy = yi - p[3 * j + 1];
-      dx -= side * Math.round(dx / side); dy -= side * Math.round(dy / side);
-      if (dx * dx + dy * dy + dz * dz < c2) { nb[i]++; nb[j]++; }
+      const ez = zi - o[3 * j + 2]; if (ez > NEAR || ez < -NEAR) continue;
+      let ex = xi - o[3 * j]; ex -= L * Math.round(ex / L); if (ex > NEAR || ex < -NEAR) continue;
+      let ey = yi - o[3 * j + 1]; ey -= L * Math.round(ey / L);
+      if (ex * ex + ey * ey + ez * ez < r2) { nb[i]++; nb[j]++; }
     }
   }
   return nb;
 }
-// in nl layers of equal height from zb to zt: the molecules and those of them with four neighbours
-function layers(p, n, side, zb, zt, nl = 16) {
-  const nb = neighbours(p, n, side), cnt = new Array(nl).fill(0), four = new Array(nl).fill(0);
-  let all4 = 0;
+// the share of molecules with four neighbours in 16 layers of equal height between the slab's ends; a molecule
+// outside the ends is in no layer
+export function layers16(o, n, L) {
+  const { zb, zt } = ends(o, n), nb = neighbours(o, n, L), w = (zt - zb) / 16.0;
+  const four = new Array(16).fill(0), count = new Array(16).fill(0);
+  let all = 0, in4 = 0;
   for (let q = 0; q < n; q++) {
-    if (nb[q] === 4) all4++;
-    const l = Math.floor(((p[3 * q + 2] - zb) / (zt - zb)) * nl);
-    if (l >= 0 && l < nl) { cnt[l]++; if (nb[q] === 4) four[l]++; }
+    const k = Math.floor((o[3 * q + 2] - zb) / w);
+    if (k < 0 || k >= 16) continue;
+    count[k]++; all++;
+    if (nb[q] === 4) { four[k]++; in4++; }
   }
-  return { cnt, four, all4 };
+  return { zb, zt, four, count, share: four.map((f, k) => (count[k] ? f / count[k] : 0.0)), all: all ? in4 / all : 0.0 };
 }
-// the oxygens' travel since the tracker was made, the box's periods along x and y taken out of every increment
-function tracker(m) {
-  const last = oxygens(m), disp = new Float64Array(3 * m.n), side = m.side;
-  return {
-    disp,
-    update() {
-      const p = oxygens(m);
-      for (let i = 0; i < p.length; i++) {
-        let inc = p[i] - last[i];
-        if (i % 3 !== 2) inc -= side * Math.round(inc / side);
-        disp[i] += inc;
-      }
-      last.set(p);
-      return p;
-    },
+const r4 = (x) => Math.round(x * 1e4) / 1e4;
+
+// ---- the units ------------------------------------------------------------------------------------------------------
+let LOG = null;
+function say(s) { console.log(s); if (LOG) fs.appendFileSync(LOG, s + '\n'); }
+const lapse = (t0, steps) => `${((performance.now() - t0) / Math.max(1, steps)).toFixed(2)} ms a step`;
+const fileOf = (unit) => join(OUT, unit.replaceAll(':', '_') + '.json');
+function begin(unit) {
+  fs.mkdirSync(OUT, { recursive: true });
+  LOG = join(OUT, unit.replaceAll(':', '_') + '.txt');
+  fs.writeFileSync(LOG, '');
+}
+function put(unit, body) {
+  const head = { unit, kernel_sha256: wasmSha(), scale: SCALE, dt: DT, head: HEAD, block_steps: BLOCK, read_every: EVERY };
+  fs.writeFileSync(fileOf(unit), JSON.stringify({ ...head, ...body }, null, 1) + '\n');
+}
+function get(unit, need = true) {
+  const f = fileOf(unit);
+  if (!fs.existsSync(f)) { if (need) throw new Error(`${f} is not written: run ${unit.split(':')[0]} first`); return null; }
+  return JSON.parse(fs.readFileSync(f, 'utf8'));
+}
+// (side*, rise*) of R1
+function star() {
+  const r1 = get('R1');
+  if (r1.scale !== SCALE) throw new Error(`R1.json was made at scale ${r1.scale}, this run is at ${SCALE}`);
+  return { side: r1.side_star, rise: r1.rise_star };
+}
+
+// melt (B12): 20 ps at 320 K, run on by 10 ps while a layer of 16 has a share of four neighbours over 0.45. The
+// share of a layer is its mean over the five readings, 2 ps apart, of the last 10 ps.
+function melt(c) {
+  c.bath(1, MELT_T);
+  const seen = [];
+  const hook = () => { seen.push(layers16(c.oxygens(), c.n, c.side)); };
+  const first = c.run(blocksOf(20), hook), e = [...first.e], t = [...first.t];
+  let rounds = 0;
+  const worst = () => {
+    const last = seen.slice(-Math.min(5, seen.length)), sh = new Array(16).fill(0);
+    for (const s of last) for (let k = 0; k < 16; k++) sh[k] += s.share[k] / last.length;
+    return { top: Math.max(...sh), share: sh.map(r4) };
   };
+  let w = worst();
+  while (w.top > MELT_SHARE) {
+    if (SCALE !== 1 && rounds >= 2) break;   // a trial of the program does not wait for the melt
+    if (rounds >= MELT_ROUNDS) throw new Error(`melt: a layer's share of four neighbours is ${w.top.toFixed(3)} after ${20 + 10 * rounds} ps at ${MELT_T} K`);
+    const more = c.run(blocksOf(10), hook); e.push(...more.e); t.push(...more.t);
+    rounds++; w = worst();
+  }
+  say(`  melt: ${(e.length * BLOCK * DT).toFixed(0)} ps at ${MELT_T} K, ${rounds} runs-on; the largest share of four neighbours in a layer ${w.top.toFixed(3)}; E a molecule ${(e[e.length - 1] / c.n).toFixed(3)} kJ/mol`);
+  return { rounds, ps: e.length * BLOCK * DT, share: w.share, e, t };
 }
-// the mean travel of the molecules of `who`
-function meanTravel(disp, who) {
-  const d = [0, 0, 0];
-  for (const q of who) for (let c = 0; c < 3; c++) d[c] += disp[3 * q + c];
-  return d.map((x) => x / who.length);
+
+// the settle (B12): a column of ice laid by k_column takes 20 to 40 ps to come to rest; 40 ps at 100 K
+function settle(c) { c.bath(1, SETTLE_T); return c.run(blocksOf(SETTLE_PS)); }
+// the mean spacing along z of the cells' centres, the two end cells left out
+function spacing(c) {
+  const o = c.oxygens(), nz = c.nz, zc = new Array(nz).fill(0.0);
+  for (let q = 0; q < c.n; q++) zc[Math.floor(q / 120)] += o[3 * q + 2] / 120.0;
+  return (zc[nz - 2] - zc[1]) / (nz - 3);
 }
-// melt (B12): 20 ps at 320 K, run on by 10 ps while a layer of 16 has a share of four neighbours over 0.45
-function melt(m) {
-  bath(m, 320.0);
-  step(m, ps(20));
-  let more = 0, worst = 0;
+
+// R1, the lattice
+function unitR1() {
+  begin('R1');
+  const t0 = performance.now(); let steps = 0;
+  const col = (side) => {
+    const c = new Col(); c.lay(5, side, (side * SQ3) / 5.0);
+    const set = settle(c);
+    c.bath(1, 60.0);
+    const wait = c.run(blocksOf(10)), rd = c.run(blocksOf(20));
+    steps += c.steps;
+    const l16 = layers16(c.oxygens(), c.n, c.side);
+    const row = { side, rise: (side * SQ3) / 5.0, e: mean(rd.e), e_err: sem(rd.e), t: mean(rd.t), gap: spacing(c), four: r4(l16.all), settle: set, wait, read: rd, ...c.seal() };
+    say(`R1 side ${side.toFixed(2)} A: E ${row.e.toFixed(3)} +- ${row.e_err.toFixed(3)} kJ/mol (${(row.e / c.n).toFixed(4)} a molecule) at ${row.t.toFixed(2)} K; the cells inside ${row.gap.toFixed(3)} A apart; four neighbours ${l16.all.toFixed(3)}`);
+    return { c, row };
+  };
+  const sides = [...SIDES], rows = sides.map((s) => col(s).row);
+  let v = null, three = null, tries = 0;
   for (;;) {
-    const p = oxygens(m), e = ends(p, m.n), L = layers(p, m.n, m.side, e.zb, e.zt);
-    worst = 0;
-    for (let l = 0; l < 16; l++) if (L.cnt[l] >= 8) worst = Math.max(worst, L.four[l] / L.cnt[l]);
-    if (!(worst > 0.45)) break;
-    if (more >= 30) { if (SCALE === 1) throw new Error(`melt: a layer's share of four neighbours is ${f(worst)} after ${20 + 10 * more} ps at 320 K`); break; }
-    step(m, ps(10)); more++;
+    three = [...rows].sort((a, b) => a.e - b.e).slice(0, 3).sort((a, b) => a.side - b.side);
+    v = vertex3(three.map((r) => [r.side, r.e]));
+    const lo = Math.min(...rows.map((r) => r.side)), hi = Math.max(...rows.map((r) => r.side));
+    if (v.curve > 0.0 && v.x >= lo && v.x <= hi) break;
+    // the bar is missed: two sides are added on the side the lowest point lies beyond, and R1 is read again
+    if (++tries > 3) throw new Error(`R1: the lowest point ${v.x} is not inside the sides tried after three additions`);
+    const below = !(v.curve > 0.0) ? rows[0].e < rows[rows.length - 1].e : v.x < lo;
+    const add = below ? [lo - 0.6, lo - 0.3] : [hi + 0.3, hi + 0.6];
+    say(`R1: the parabola's lowest point ${v.x.toFixed(3)} A (curve ${v.curve.toExponential(2)}) is not inside ${lo} to ${hi}: sides ${add.map((s) => s.toFixed(1)).join(' and ')} are added`);
+    for (const s of add) rows.push(col(Math.round(s * 10) / 10).row);
+    rows.sort((a, b) => a.side - b.side);
   }
-  log(`${NAME}: melt: ${20 + 10 * more} ps at 320 K; the largest share of four neighbours in a layer of 16 is ${f(worst)}`);
-  return { ps: 20 + 10 * more, worst };
+  // the error of side*: each of the three energies moved by its error in turn
+  let ve = 0.0;
+  for (let i = 0; i < 3; i++) { const p = three.map((r, k) => [r.side, r.e + (k === i ? r.e_err : 0.0)]); const d = vertex3(p).x - v.x; ve += d * d; }
+  const sideStar = v.x, rise0 = (sideStar * SQ3) / 5.0;
+  // the rise at side*: that column's own settle, 10 ps and 20 ps, then the cells' centres over a further 6 ps
+  const c = new Col(); c.lay(5, sideStar, rise0);
+  const set = settle(c);
+  c.bath(1, 60.0);
+  const wait = c.run(blocksOf(10)), rd = c.run(blocksOf(20));
+  const nb = blocksOf(6), gap = new Array(nb).fill(0.0);
+  for (let b = 0; b < nb; b++) {
+    let sg = 0.0;
+    for (let r = 0; r < BLOCK / EVERY; r++) {
+      if (c.k('k_steps', EVERY) !== 0) throw new Error('k_steps refused'); c.steps += EVERY;
+      sg += spacing(c);
+    }
+    gap[b] = sg / (BLOCK / EVERY);
+  }
+  steps += c.steps;
+  const riseStar = mean(gap), riseErr = sem(gap);
+  say(`R1 side* ${sideStar.toFixed(4)} +- ${Math.sqrt(ve).toFixed(4)} A, the lowest point of the parabola through sides ${three.map((r) => r.side.toFixed(2)).join(', ')}; at side* E ${mean(rd.e).toFixed(3)} +- ${sem(rd.e).toFixed(3)} kJ/mol`);
+  say(`R1 rise* ${riseStar.toFixed(4)} +- ${riseErr.toFixed(4)} A, ${(riseStar / rise0).toFixed(4)} of side* sqrt(3)/5 = ${rise0.toFixed(4)} A; ${lapse(t0, steps)}`);
+  put('R1', { side_star: sideStar, side_star_err: Math.sqrt(ve), rise_star: riseStar, rise_star_err: riseErr, rise_ideal: rise0, three: three.map((r) => r.side), curve: v.curve,
+    sides: rows, at_star: { e: mean(rd.e), e_err: sem(rd.e), t: mean(rd.t), settle: set, wait, read: rd, gap, ...c.seal() } });
 }
 
-// ---- R1: the lattice ----------------------------------------------------------------------------------------------------
-function R1() {
-  const sides = (opt('--sides') ?? '21.6,21.9,22.2,22.5,22.8').split(',').map(Number);
-  const one = (side) => {
-    const m = open(), rise = (side * Math.sqrt(3.0)) / 5.0;
-    lay(m, 5, side, rise);
-    bath(m, 60.0);
-    step(m, ps(4));
-    const r = readE(m, ps(6));
-    return { m, row: { side, rise, e: r.mean / m.n, e_err: r.err / m.n, temp: r.temp, blocks: r.blocks.map((b) => b / m.n) } };
+// R2, ice's energy: a column of nz cells, the settle, then 40, 80, 120 and 140 K in turn: 10 ps, then 20 ps read.
+// Laying k of LAYINGS is the same column laid at side* (1 + k LAY_STEP): its ends settle by their own path
+function unitR2(nz, k) {
+  const unit = `R2:${nz}:${k}`; begin(unit);
+  const st = star(), side = st.side * (1.0 + k * LAY_STEP), rise = st.rise, c = new Col(), t0 = performance.now();
+  c.lay(nz, side, rise);
+  const set = settle(c), temps = [];
+  for (const T of T_ICE) {
+    c.bath(1, T);
+    const wait = c.run(blocksOf(10)), rd = c.run(blocksOf(20));
+    const l16 = layers16(c.oxygens(), c.n, c.side);
+    temps.push({ T, e: mean(rd.e), e_err: sem(rd.e), t: mean(rd.t), four: r4(l16.all), wait, read: rd });
+    say(`${unit} ${T} K: E ${mean(rd.e).toFixed(3)} +- ${sem(rd.e).toFixed(3)} kJ/mol (${(mean(rd.e) / c.n).toFixed(4)} a molecule) at ${mean(rd.t).toFixed(2)} K; four neighbours ${l16.all.toFixed(3)}`);
+  }
+  say(`${unit}: ${c.steps} steps, ${lapse(t0, c.steps)}`);
+  put(unit, { nz, laying: k, side, rise, settle: set, temps, ...c.seal() });
+}
+
+// the liquid has settled when the last two of ten parts of a read agree with the first two within their errors
+export function settled(e) {
+  const k = Math.floor(e.length / 10);
+  if (k < 1) return { ok: true, first: NaN, first_err: NaN, last: NaN, last_err: NaN, apart: NaN, bar: NaN };
+  const first = e.slice(0, 2 * k), last = e.slice(e.length - 2 * k);
+  const d = Math.abs(mean(last) - mean(first)), bar = sem(first) + sem(last);
+  return { ok: d <= bar, first: mean(first), first_err: sem(first), last: mean(last), last_err: sem(last), apart: d, bar };
+}
+
+// R3, the liquid's energy: melt, then 300, 260, 220, 200 and 180 K in turn, a wait and 40 ps read
+function unitR3(nz) {
+  const unit = `R3:${nz}`; begin(unit);
+  const { side, rise } = star(), c = new Col(), t0 = performance.now();
+  c.lay(nz, side, rise);
+  const ml = melt(c), temps = [];
+  for (let i = 0; i < T_LIQ.length; i++) {
+    const T = T_LIQ[i];
+    c.bath(1, T);
+    let wait = c.run(blocksOf(WAIT_LIQ[i])), rd = c.run(blocksOf(40)), st = settled(rd.e), on = 0;
+    const waits = [wait], reads = [rd];
+    // 180 K: run on by 300 ps at a time until the read has settled; 900 ps at most (section 6, R3)
+    while (T === 180 && !st.ok && on < 3) {
+      say(`${unit} ${T} K: the read's last two parts ${st.last.toFixed(2)} +- ${st.last_err.toFixed(2)} and first two ${st.first.toFixed(2)} +- ${st.first_err.toFixed(2)} are ${st.apart.toFixed(2)} apart, over ${st.bar.toFixed(2)}: run on by 300 ps`);
+      wait = c.run(blocksOf(300)); rd = c.run(blocksOf(40)); st = settled(rd.e); on++;
+      waits.push(wait); reads.push(rd);
+    }
+    const l16 = layers16(c.oxygens(), c.n, c.side);
+    temps.push({ T, e: mean(rd.e), e_err: sem(rd.e), t: mean(rd.t), four: r4(l16.all), zb: r4(l16.zb), zt: r4(l16.zt), settled: st, runs_on: on, waits, reads });
+    say(`${unit} ${T} K: E ${mean(rd.e).toFixed(3)} +- ${sem(rd.e).toFixed(3)} kJ/mol (${(mean(rd.e) / c.n).toFixed(4)} a molecule) at ${mean(rd.t).toFixed(2)} K; settled ${st.ok ? 'yes' : 'no'} (${st.apart.toFixed(2)} against ${st.bar.toFixed(2)}); four neighbours ${l16.all.toFixed(3)}; slab ${l16.zb.toFixed(1)} to ${l16.zt.toFixed(1)} A`);
+  }
+  say(`${unit}: ${c.steps} steps, ${lapse(t0, c.steps)}`);
+  put(unit, { nz, side, rise, melt: ml, temps, ...c.seal() });
+}
+
+// the bins as the kernel holds them: n, dof (whole numbers) and ke of each of nb bins
+function binsOf(c, nb) {
+  const n = new Array(nb), dof = new Array(nb), ke = new Array(nb);
+  for (let b = 0; b < nb; b++) { const at = S.KBIN5 + 24 * b; n[b] = Number(c.d.getBigInt64(at, true)); dof[b] = Number(c.d.getBigInt64(at + 8, true)); ke[b] = c.d.getFloat64(at + 16, true); }
+  return { n, dof, ke };
+}
+// one reading of conduction (R4's lines): two zones at the slab's ends held at th and tc with tau = DT, 24 bins
+// between the ends; 40 ps, the heats and the bins set to 0, then 100 ps, carried on by 100 ps at a time to 300 ps
+// while a bar of section 6 is missed. After every block: the two heats, the hold's energy and the bins.
+function conduct(c, unit, th, tc, bars3 = true) {
+  const o = c.oxygens(), { zb, zt } = ends(o, c.n);
+  const z0 = [zb - 30.0, zb + 8.0], z1 = [zt - 8.0, zt + 30.0];
+  c.zone(0, 1, z0[0], z0[1], th, DT); c.zone(1, 1, z1[0], z1[1], tc, DT); c.bins(24, zb, zt);
+  const before = c.run(blocksOf(40));
+  const heat_before = [c.X.k_heat(0), c.X.k_heat(1)];
+  c.zone(0, 1, z0[0], z0[1], th, DT); c.zone(1, 1, z1[0], z1[1], tc, DT); c.bins(24, zb, zt);
+  const held0 = c.X.k_held();
+  const blocks = [], e = [], t = [];
+  const hook = () => { blocks.push({ heat: [c.X.k_heat(0), c.X.k_heat(1)], held: c.X.k_held() - held0, zone_n: [c.X.k_zone_n(0), c.X.k_zone_n(1)], bins: binsOf(c, 24) }); };
+  let spans = 0, bars = null;
+  for (;;) {
+    const r = c.run(blocksOf(100), hook); e.push(...r.e); t.push(...r.t); spans++;
+    bars = conductBars({ blocks, zb, zt, side: c.side, z0, z1 });
+    say(`${unit} zones ${th} and ${tc} K, ${100 * spans} ps: heat in ${bars.heat0.toFixed(2)}, out ${bars.heat1.toFixed(2)} kJ/mol; I ${bars.I.toFixed(3)} +- ${bars.I_err.toFixed(3)} kJ/mol/ps (halves ${bars.I_half[0].toFixed(3)}, ${bars.I_half[1].toFixed(3)}); slope ${bars.g.toFixed(4)} +- ${bars.g_err.toFixed(4)} K/A over ${bars.clear.length} bins at ${bars.t_mean.toFixed(1)} K; rho ${bars.rho.toFixed(5)} /A^3; kappa ${bars.kappa.toExponential(4)}`);
+    // the third bar is alpha's error under a tenth: the unit reads I's and the slope's, and leaves room for c's
+    // at its own bar, a twentieth (R3)
+    const third = !bars3 || Math.hypot(bars.rel_err, 0.05) < 0.1;
+    if ((bars.balance_ok && bars.halves_ok && third) || spans >= 3) break;
+    say(`${unit}: a bar is missed (heats' balance ${bars.balance.toFixed(3)}, halves ${bars.halves.toFixed(3)}, error ${bars.rel_err.toFixed(3)}): carried on by 100 ps`);
+  }
+  return { th, tc, zb, zt, z0, z1, spans, heat_before, before, blocks, e, t };
+}
+// the reading's numbers and the bars of section 6 (R4), from the blocks. The error of I and of the slope are the
+// standard errors of their values block by block.
+export function conductBars(q) {
+  const B = q.blocks, nb = B.length, w = (q.zt - q.zb) / 24.0, last = B[nb - 1];
+  const clear = [];
+  for (let b = 0; b < 24; b++) { const lo = q.zb + b * w, hi = lo + w; if (lo >= q.z0[1] + 4.0 && hi <= q.z1[0] - 4.0) clear.push(b); }
+  const zc = clear.map((b) => q.zb + (b + 0.5) * w);
+  const tOf = (bin, prev) => clear.map((b) => { const ke = bin.ke[b] - (prev ? prev.ke[b] : 0.0), dof = bin.dof[b] - (prev ? prev.dof[b] : 0); return (2.0 * ke) / (KB * dof); });
+  const tb = tOf(last.bins, null), fit = line(zc, tb);
+  const tps = nb * BLOCK * DT, I = (last.heat[0] - last.heat[1]) / (2.0 * tps);
+  const Ik = [], gk = [];
+  for (let k = 0; k < nb; k++) {
+    const p = k ? B[k - 1] : null;
+    Ik.push(((B[k].heat[0] - (p ? p.heat[0] : 0.0)) - (B[k].heat[1] - (p ? p.heat[1] : 0.0))) / (2.0 * BLOCK * DT));
+    gk.push(line(zc, tOf(B[k].bins, p ? p.bins : null)).slope);
+  }
+  const half = B[Math.floor(nb / 2) - 1], th = (nb / 2) * BLOCK * DT;
+  const I1 = (half.heat[0] - half.heat[1]) / (2.0 * th), I2 = ((last.heat[0] - half.heat[0]) - (last.heat[1] - half.heat[1])) / (2.0 * th);
+  let mols = 0; for (const b of clear) mols += last.bins.n[b];
+  const rho = mols / (nb * BLOCK) / (clear.length * w * q.side * q.side);
+  let tm = 0.0, dofs = 0; for (const b of clear) { tm += last.bins.ke[b]; dofs += last.bins.dof[b]; }
+  const kappa = I / (q.side * q.side * Math.abs(fit.slope));
+  const balance = Math.abs(last.heat[0] + last.heat[1]) / (0.5 * (last.heat[0] - last.heat[1]));
+  const halves = Math.abs(I1 - I2) / Math.abs(I);
+  const rel = Math.sqrt((sem(Ik) / I) ** 2 + (sem(gk) / fit.slope) ** 2);
+  return { clear, zc, tb, I, I_err: sem(Ik), I_half: [I1, I2], g: fit.slope, g_err: sem(gk), g_fit_err: fit.err, rho, t_mean: (2.0 * tm) / (KB * dofs), kappa,
+    heat0: last.heat[0], heat1: last.heat[1], held: last.held, ps: tps,
+    balance, balance_ok: balance <= 0.1, halves, halves_ok: halves <= 0.1, rel_err: rel, err_ok: rel < 0.1 };
+}
+
+// R4, conduction in the liquid: melt, 20 ps at 300 K, the bath off, zones at 330 and 270 K; then on from 300 K by
+// 20 ps at 260 K and 40 ps at 220 K, zones at 240 and 200 K
+function unitR4() {
+  begin('R4');
+  const { side, rise } = star(), c = new Col(), t0 = performance.now();
+  c.lay(10, side, rise);
+  const ml = melt(c);
+  c.bath(1, 300.0); const w300 = c.run(blocksOf(20));
+  c.bath(0, 300.0);
+  const first = conduct(c, 'R4', 330.0, 270.0);
+  c.zone(0, 0, 0.0, 1.0, 300.0, DT); c.zone(1, 0, 0.0, 1.0, 300.0, DT);
+  c.bath(1, 260.0); const w260 = c.run(blocksOf(20));
+  c.bath(1, 220.0); const w220 = c.run(blocksOf(40));
+  c.bath(0, 220.0);
+  const second = conduct(c, 'R4', 240.0, 200.0);
+  say(`R4: ${c.steps} steps, ${lapse(t0, c.steps)}`);
+  put('R4', { nz: 10, side, rise, melt: ml, w300, w260, w220, first, second, ...c.seal() });
+}
+
+// R5, conduction in the ice: 10 ps at 120 K, the bath off, zones at 140 and 100 K by R4's lines
+function unitR5() {
+  begin('R5');
+  const { side, rise } = star(), c = new Col(), t0 = performance.now();
+  c.lay(10, side, rise);
+  const set = settle(c);
+  c.bath(1, 120.0); const w120 = c.run(blocksOf(10));
+  c.bath(0, 120.0);
+  const first = conduct(c, 'R5', 140.0, 100.0, false);
+  const l16 = layers16(c.oxygens(), c.n, c.side);
+  say(`R5: four neighbours ${l16.all.toFixed(3)} at the end; ${c.steps} steps, ${lapse(t0, c.steps)}`);
+  put('R5', { nz: 10, side, rise, settle: set, w120, first, four: r4(l16.all), ...c.seal() });
+}
+
+// a picture of the oxygens' followed places, to a tenth of a thousandth of an angstrom
+const picture = (c) => Array.from(c.track.un, r4);
+
+// R6, the fronts at T: a column of 8 cells; the settle; the bath off and three zones, the two ends at 300 K
+// and the middle at 100 K, for 20 ps; the three zones at T with tau 0.5 for 10 ps; the zones off and the bath at
+// T: a wait of 200 ps, then 1,000 ps read in ten windows of 100 ps
+function unitR6(T) {
+  const unit = `R6:${T}`; begin(unit);
+  const { side, rise } = star(), c = new Col(), t0 = performance.now();
+  c.lay(8, side, rise);
+  const cold = settle(c);   // the settle, 40 ps at 100 K, takes the place of the 10 ps at 100 K
+  const { zb, zt } = ends(c.oxygens(), c.n);
+  const Z = [[zb - 30.0, zb + 14.0], [zb + 14.0, zt - 14.0], [zt - 14.0, zt + 30.0]];
+  c.bath(0, 100.0);
+  c.zone(0, 1, Z[0][0], Z[0][1], 300.0, DT); c.zone(1, 1, Z[1][0], Z[1][1], 100.0, DT); c.zone(2, 1, Z[2][0], Z[2][1], 300.0, DT);
+  const hot = c.run(blocksOf(20));
+  const l0 = layers16(c.oxygens(), c.n, c.side);
+  for (let i = 0; i < 3; i++) c.zone(i, 1, Z[i][0], Z[i][1], T, 0.5);
+  const even = c.run(blocksOf(10));
+  for (let i = 0; i < 3; i++) c.zone(i, 0, Z[i][0], Z[i][1], T, 0.5);
+  c.bath(1, T);
+  say(`${unit}: ends ${zb.toFixed(2)} and ${zt.toFixed(2)} A at 100 K; after the ends' 20 ps at 300 K the shares of four neighbours by layer ${l0.share.map((s) => s.toFixed(2)).join(' ')}`);
+  const four = [], hook = () => { const l = layers16(c.oxygens(), c.n, c.side); four.push({ zb: r4(l.zb), zt: r4(l.zt), share: l.share.map(r4), count: l.count, all: r4(l.all) }); };
+  const wait = c.run(blocksOf(200 * WAIT_X), hook);
+  c.follow();
+  const pics = [picture(c)], windows = [], e = [], t = [];
+  const window = () => {
+    const w = windows.length, r = c.run(blocksOf(100), hook); e.push(...r.e); t.push(...r.t);
+    pics.push(picture(c));
+    const st = stayed(pics[w], pics[w + 1], c.n, 360, 600);
+    windows.push(st);
+    say(`${unit} window ${w + 1}: stayed ${st.ns} of ${c.n} (${st.mid} of the middle two cells' 240); E ${mean(r.e).toFixed(2)} kJ/mol at ${mean(r.t).toFixed(2)} K; four neighbours ${four[four.length - 1].all.toFixed(3)}`);
   };
-  const rows = [];
-  for (const side of sides) {
-    const { row } = one(side);
-    rows.push(row);
-    log(`R1: side ${f(side, 3)} A, rise ${f(row.rise)} A: ${f(row.e, 5)} +- ${f(row.e_err, 5)} kJ/mol a molecule over 6 ps at ${f(row.temp, 2)} K`);
+  // the slope of the count that stayed over the windows, a molecule a ns: R and its error are this slope's and its
+  // error's, each over 1 - p_f, so R is over three of its errors when this slope is
+  const slope = () => { const f = line(windows.map((_, w) => (w + 0.5) * 0.1), windows.map((w) => w.ns)); return { r: -f.slope, err: f.err }; };
+  for (let w = 0; w < 10; w++) window();
+  let sl = slope();
+  // section 6, R6: a run under three errors is carried on by 500 ps at a time to 2,500 ps read
+  while (!(sl.r > 3.0 * sl.err) && windows.length < 25) {
+    say(`${unit}: the stayed count falls by ${sl.r.toFixed(1)} +- ${sl.err.toFixed(1)} a ns over ${windows.length} windows, under three of its errors: carried on by 500 ps`);
+    for (let w = 0; w < 5; w++) window();
+    sl = slope();
   }
-  // the parabola through the three lowest
-  const three = [...rows].sort((a, b) => a.e - b.e).slice(0, 3).sort((a, b) => a.side - b.side);
-  const pb = parabola(three.map((r) => r.side), three.map((r) => r.e));
-  const star = pb.low, inside = pb.c[2] > 0 && star >= Math.min(...sides) && star <= Math.max(...sides);
-  log(`R1: the parabola through the three lowest (${three.map((r) => f(r.side, 3)).join(', ')}) has its lowest point at ${f(star)} A: ${inside ? 'inside' : 'NOT inside'} the sides tried`);
-  if (!inside) { save({ sides: rows, three: three.map((r) => r.side), side_star: star, inside }); return; }
-  // at side*: the same 4 ps and 6 ps, then a further 6 ps for the cells' spacing along z, the two end cells left out
-  const { m, row } = one(star);
-  const sp = [];
-  let sum = 0, cnt = 0;
-  for (let s = EVERY; s <= ps(6); s += EVERY) {
-    step(m, EVERY);
-    const p = oxygens(m), c = [0, 0, 0, 0, 0];
-    for (let q = 0; q < m.n; q++) c[Math.floor(q / 120)] += p[3 * q + 2] / 120.0;
-    sum += (c[3] - c[1]) / 2.0; cnt++;
-    if (cnt === BLOCK / EVERY) { sp.push(sum / cnt); sum = 0; cnt = 0; }
+  say(`${unit}: the stayed count falls by ${sl.r.toFixed(1)} +- ${sl.err.toFixed(1)} a ns over ${windows.length} windows; ${c.steps} steps, ${lapse(t0, c.steps)}`);
+  put(unit, { T, nz: 8, side, rise, zb, zt, zones: Z, wait_x: WAIT_X, cold, hot, even, wait, e, t, windows, four, pictures: pics, ...c.seal() });
+}
+// the molecules that stayed over a window: each oxygen's travel between two pictures, less the mean travel of the
+// oxygens of molecules a to b - 1, at most 1.0 A
+export function stayed(p0, p1, n, a, b) {
+  const m = [0.0, 0.0, 0.0];
+  for (let q = a; q < b; q++) for (let k = 0; k < 3; k++) m[k] += (p1[3 * q + k] - p0[3 * q + k]) / (b - a);
+  let ns = 0, mid = 0;
+  for (let q = 0; q < n; q++) {
+    const ex = p1[3 * q] - p0[3 * q] - m[0], ey = p1[3 * q + 1] - p0[3 * q + 1] - m[1], ez = p1[3 * q + 2] - p0[3 * q + 2] - m[2];
+    if (ex * ex + ey * ey + ez * ez <= 1.0) { ns++; if (q >= a && q < b) mid++; }
   }
-  const rs = stat(sp), ideal = (star * Math.sqrt(3.0)) / 5.0;
-  log(`R1: at side* ${f(star)} A: ${f(row.e, 5)} +- ${f(row.e_err, 5)} kJ/mol a molecule; rise* ${f(rs.mean, 5)} +- ${f(rs.err, 5)} A, ${f(rs.mean / ideal, 5)} of side* sqrt(3)/5`);
-  save({ sides: rows, three: three.map((r) => r.side), side_star: star, inside, at_star: row, rise_star: rs.mean, rise_err: rs.err, rise_over_ideal: rs.mean / ideal });
+  return { ns, mid, drift: m.map(r4) };
 }
 
-// ---- R2: the ice's energy -------------------------------------------------------------------------------------------------
-function R2raw(nz) {
-  const r1 = load('R1'), m = open(), rows = [];
-  lay(m, nz, r1.side_star, r1.rise_star);
-  for (const t of [40.0, 80.0, 120.0, 140.0]) {
-    bath(m, t);
-    step(m, ps(10));
-    const r = readE(m, ps(20));
-    rows.push({ t, e: r.mean, e_err: r.err, temp: r.temp, blocks: r.blocks });
-    log(`${NAME}: ${nz} cells at ${t} K: E ${f(r.mean, 3)} +- ${f(r.err, 3)} kJ/mol over ${r.n} blocks, mean temperature ${f(r.temp, 3)} K`);
-  }
-  save({ nz, n: m.n, rows });
-}
-function R2() {
-  const a = load('R2_5'), b = load('R2_10'), dn = b.n - a.n, rows = [];
-  for (let i = 0; i < a.rows.length; i++) rows.push({ t: a.rows[i].t, e: (b.rows[i].e - a.rows[i].e) / dn, err: Math.hypot(b.rows[i].e_err, a.rows[i].e_err) / dn });
-  const at = (t) => rows.find((r) => r.t === t);
-  const low = (at(80).e - at(40).e) / 40.0, lowErr = Math.hypot(at(80).err, at(40).err) / 40.0, six = 6.0 * K_B;
-  const cs = (at(140).e - at(120).e) / 20.0, csErr = Math.hypot(at(140).err, at(120).err) / 20.0;
-  for (const r of rows) log(`R2: e_s(${r.t} K) = ${f(r.e, 5)} +- ${f(r.err, 5)} kJ/mol a molecule`);
-  log(`R2: the slope from 40 to 80 K is ${f(low, 5)} +- ${f(lowErr, 5)} kJ/mol/K, ${f(low / six, 4)} of 6 K_B = ${f(six, 5)}: the bar is within 4%: ${Math.abs(low / six - 1) <= 0.04 ? 'held' : 'MISSED'}`);
-  log(`R2: c_s, the slope from 120 to 140 K, is ${f(cs, 5)} +- ${f(csErr, 5)} kJ/mol/K; its error is ${f(100 * csErr / cs, 2)}% of it: the bar is under 3%: ${csErr / cs < 0.03 ? 'held' : 'MISSED'}`);
-  save({ rows, low, low_err: lowErr, low_over_six: low / six, c_s: cs, c_s_err: csErr, bars: { method: Math.abs(low / six - 1) <= 0.04, error: csErr / cs < 0.03 } });
-}
-
-// ---- R3: the liquid's energy ------------------------------------------------------------------------------------------------
-// the liquid has settled when the last two of the read's ten blocks of 4 ps agree with the first two within their
-// errors: the two means of 8 ps differ by at most the sum of their errors, each the scatter of the read's blocks of
-// 2 ps over the square root of the four blocks in the mean
-function settled(blocks) {
-  const k = Math.floor(blocks.length / 5), first = blocks.slice(0, k), last = blocks.slice(blocks.length - k);
-  const all = stat(blocks), e = (all.err * Math.sqrt(all.n)) / Math.sqrt(k), d = mean(last) - mean(first);
-  return { first: mean(first), last: mean(last), err: e, ok: Math.abs(d) <= 2 * e };
-}
-function R3raw(nz) {
-  const r1 = load('R1'), m = open(), rows = [];
-  lay(m, nz, r1.side_star, r1.rise_star);
-  const ml = melt(m);
-  for (const [t, wait] of [[300.0, 20], [260.0, 20], [220.0, 20], [200.0, 100], [180.0, 300]]) {
-    bath(m, t);
-    step(m, ps(wait));
-    let r = readE(m, ps(40)), st = settled(r.blocks), waited = wait;
-    while (t === 180.0 && !st.ok && waited < wait + 900) {
-      log(`${NAME}: ${nz} cells at 180 K after ${waited} ps: the first 8 ps read ${f(st.first, 2)} and the last ${f(st.last, 2)} +- ${f(st.err, 2)} each: not settled, run on by 300 ps`);
-      step(m, ps(300)); waited += 340;
-      r = readE(m, ps(40)); st = settled(r.blocks);
-    }
-    rows.push({ t, waited, e: r.mean, e_err: r.err, temp: r.temp, blocks: r.blocks, settled: st });
-    log(`${NAME}: ${nz} cells at ${t} K after ${waited} ps: E ${f(r.mean, 3)} +- ${f(r.err, 3)} kJ/mol over ${r.n} blocks, mean temperature ${f(r.temp, 3)} K; first 8 ps ${f(st.first, 2)}, last 8 ps ${f(st.last, 2)}, +- ${f(st.err, 2)} each: ${st.ok ? 'settled' : 'not settled'}`);
-  }
-  save({ nz, n: m.n, melt: ml, rows });
-}
-function R3() {
-  const a = load('R3_5'), b = load('R3_10'), dn = b.n - a.n;
-  let rows = a.rows.map((ra, i) => ({ t: ra.t, e: (b.rows[i].e - ra.e) / dn, err: Math.hypot(b.rows[i].e_err, ra.e_err) / dn, settled: ra.settled.ok && b.rows[i].settled.ok }));
-  for (const r of rows) log(`R3: e_l(${r.t} K) = ${f(r.e, 5)} +- ${f(r.err, 5)} kJ/mol a molecule${r.t === 180 ? (r.settled ? '; settled in both columns' : '; NOT settled: left out') : ''}`);
-  const s180 = rows.find((r) => r.t === 180).settled;
-  if (!s180) rows = rows.filter((r) => r.t !== 180);
-  const pb = parabola(rows.map((r) => r.t), rows.map((r) => r.e));
-  const four = rows.filter((r) => r.t >= 200), ln = slopeWith(four.map((r) => r.t), four.map((r) => r.e), four.map((r) => r.err));
-  log(`R3: c_l, the least-squares slope from 200 to 300 K, is ${f(ln.b, 5)} +- ${f(ln.perr, 5)} kJ/mol/K; its error is ${f(100 * ln.perr / ln.b, 2)}% of it: the bar is under 5%: ${ln.perr / ln.b < 0.05 ? 'held' : 'MISSED'}`);
-  log(`R3: the parabola's slope is ${f(pb.slope(180), 5)} at 180 K and ${f(pb.slope(300), 5)} at 300 K`);
-  // the two columns' energies at the lowest temperature read: the ends' energy, for R8
-  const lowT = rows[rows.length - 1].t, i = a.rows.findIndex((r) => r.t === lowT);
-  save({ rows, parabola: { x0: pb.x0, c: pb.c }, c_l: ln.b, c_l_err: ln.perr, slope180: pb.slope(180), slope300: pb.slope(300),
-    ends: { t: lowT, e5: a.rows[i].e, e5_err: a.rows[i].e_err, e10: b.rows[i].e, e10_err: b.rows[i].e_err, n5: a.n }, bars: { error: ln.perr / ln.b < 0.05, settled: s180 } });
-}
-
-// ---- R4, R5: conduction -------------------------------------------------------------------------------------------------------
-// Two layers at the slab's ends held at two temperatures, the bath off: 40 ps, the heats and the bins set to 0, then
-// 100 ps read, carried on by 100 ps at a time to 300 ps while a bar of R4 is missed.
-function conduct(m, tHot, tCold, label, needError) {
-  const e0 = ends(oxygens(m), m.n), zb = e0.zb, zt = e0.zt, side = m.side;
-  const set = () => { zone(m, 0, 1, zb - 30.0, zb + 8.0, tHot, DT); zone(m, 1, 1, zt - 8.0, zt + 30.0, tCold, DT); setBins(m, 24, zb, zt); };
-  set();
-  step(m, ps(40));
-  set();
-  const chunks = [];
-  let t = 0, steps = 0, out = null;
-  for (let round = 0; round < 3; round++) {
-    for (let c = 0; c < 10; c++) { step(m, ps(10)); steps += ps(10); t += 10 * SCALE; chunks.push([t, m.X.k_heat(0), m.X.k_heat(1)]); }
-    const h0 = m.X.k_heat(0), h1 = m.X.k_heat(1), I = (h0 - h1) / (2.0 * t), half = chunks[chunks.length / 2 - 1];
-    const Ia = (half[1] - half[2]) / (2.0 * half[0]), Ib = ((h0 - half[1]) - (h1 - half[2])) / (2.0 * (t - half[0]));
-    const per = chunks.map((c, i) => { const p = i ? chunks[i - 1] : [0, 0, 0]; return ((c[1] - p[1]) - (c[2] - p[2])) / (2.0 * (c[0] - p[0])); });
-    const Ierr = stat(per).err;
-    // the bins: temperature, and the fit over the bins 4 A or more clear of both zones
-    const bw = (zt - zb) / 24.0, rows = [];
-    for (let b = 0; b < 24; b++) {
-      const at = S.KBIN5 + 24 * b, n = Number(m.d.getBigInt64(at, true)), dof = Number(m.d.getBigInt64(at + 8, true)), ke = m.d.getFloat64(at + 16, true);
-      rows.push({ z: zb + (b + 0.5) * bw, n, t: dof > 0 ? (2.0 * ke) / (K_B * dof) : null, clear: zb + b * bw >= zb + 12.0 && zb + (b + 1) * bw <= zt - 12.0 });
-    }
-    const fit = rows.filter((r) => r.clear && r.t !== null), ln = line(fit.map((r) => r.z), fit.map((r) => r.t));
-    const nclear = rows.filter((r) => r.clear).length, rho = rows.filter((r) => r.clear).reduce((s, r) => s + r.n, 0) / steps / (side * side * bw * nclear);
-    const kappa = I / (side * side * Math.abs(ln.b)), rel = Math.hypot(Ierr / I, ln.err / ln.b);
-    const bars = { balance: Math.abs(h0 + h1) <= 0.1 * 0.5 * (h0 - h1), halves: Math.abs(Ia - Ib) <= 0.1 * Math.abs(I), error: rel < 0.1 };
-    out = { label, t_hot: tHot, t_cold: tCold, zb, zt, read_ps: t, heat0: h0, heat1: h1, I, I_err: Ierr, I_first: Ia, I_second: Ib, chunks,
-      bins: rows, g: ln.b, g_err: ln.err, t_mean: mean(fit.map((r) => r.t)), rho, kappa, kappa_rel_err: rel, bars };
-    log(`${NAME}: ${label}: after ${f(t, 0)} ps read: heat in ${f(h0, 2)}, heat out ${f(h1, 2)} kJ/mol; I ${f(I, 4)} +- ${f(Ierr, 4)} kJ/mol/ps (halves ${f(Ia, 4)}, ${f(Ib, 4)}); slope ${f(ln.b, 4)} +- ${f(ln.err, 4)} K/A over ${fit.length} bins at a mean of ${f(out.t_mean, 2)} K; density ${f(rho, 5)} a cubic A; conductivity ${f(kappa, 6)} kJ/mol/ps/A/K, its error ${f(100 * rel, 1)}% of it`);
-    log(`${NAME}: ${label}: the heats balance within a tenth: ${bars.balance ? 'held' : 'MISSED'}; the two halves agree within a tenth: ${bars.halves ? 'held' : 'MISSED'}; the error under a tenth: ${bars.error ? 'held' : 'MISSED'}`);
-    if (bars.balance && bars.halves && (bars.error || !needError)) break;
-  }
-  for (let i = 0; i < 2; i++) zone(m, i, 0, 0.0, 1.0, 300.0, DT);
-  setBins(m, 0, 0.0, 1.0);
-  return out;
-}
-function R4() {
-  const r1 = load('R1'), m = open();
-  lay(m, 10, r1.side_star, r1.rise_star);
-  const ml = melt(m);
-  bath(m, 300.0); step(m, ps(20)); bathOff(m);
-  const first = conduct(m, 330.0, 270.0, 'at 300 K', true);
-  save({ melt: ml, first });
-  bath(m, 260.0); step(m, ps(20)); bath(m, 220.0); step(m, ps(40)); bathOff(m);
-  const second = conduct(m, 240.0, 200.0, 'at 220 K', true);
-  save({ melt: ml, first, second });
-}
-function R5() {
-  const r1 = load('R1'), m = open();
-  lay(m, 10, r1.side_star, r1.rise_star);
-  bath(m, 120.0); step(m, ps(10)); bathOff(m);
-  save({ ice: conduct(m, 140.0, 100.0, 'at 120 K', false) });
-}
-
-// ---- R6: the fronts ---------------------------------------------------------------------------------------------------------
-function R6(T) {
-  const nwin = Number(opt('--windows', '10')), from = opt('--from');
-  let m, o;
-  if (from) {
-    o = load(NAME);
-    m = open();
-    m.u8.set(readFileSync(resolve(from)));
-    m.nz = 8; m.side = m.d.getFloat64(S.H.side5, true); m.n = m.X.m_n();
-    if (m.d.getBigUint64(S.KB5 + 16, true) !== BigInt(o.steps)) throw new Error('the memory is not the one this part\'s file was written with');
-    m.steps = o.steps;
-    log(`${NAME}: carried on from step ${o.steps} by ${nwin} windows`);
-  } else {
-    const r1 = load('R1'), wait = Number(opt('--wait', '200'));
-    m = open();
-    lay(m, 8, r1.side_star, r1.rise_star);
-    bath(m, 100.0); step(m, ps(10)); bathOff(m);
-    const e0 = ends(oxygens(m), m.n);
-    const zs = [[e0.zb - 30.0, e0.zb + 14.0], [e0.zb + 14.0, e0.zt - 14.0], [e0.zt - 14.0, e0.zt + 30.0]];
-    // the ends melt: 20 ps with the two end layers at 300 K and the middle at 100 K, each set every step
-    zs.forEach(([lo, hi], i) => zone(m, i, 1, lo, hi, i === 1 ? 100.0 : 300.0, DT));
-    step(m, ps(20));
-    // the three layers brought to T, 10 ps
-    zs.forEach(([lo, hi], i) => zone(m, i, 1, lo, hi, T, 0.5));
-    step(m, ps(10));
-    zs.forEach(([lo, hi], i) => zone(m, i, 0, lo, hi, T, 0.5));
-    bath(m, T);
-    step(m, ps(wait));
-    const p = oxygens(m), e1 = ends(p, m.n), L = layers(p, m.n, m.side, e1.zb, e1.zt);
-    o = { t: T, n: m.n, wait, zb: e1.zb, zt: e1.zt, windows: [] };
-    log(`${NAME}: ${m.n} molecules at ${T} K after the wait of ${wait} ps: ${L.all4} with four neighbours; by layer ${L.four.map((x, l) => (L.cnt[l] ? f(x / L.cnt[l], 2) : '-')).join(' ')}`);
-  }
-  const mid = Array.from({ length: 240 }, (_, i) => 120 * (m.nz / 2 - 1) + i), all = Array.from({ length: m.n }, (_, q) => q);
-  for (let w = 0; w < nwin; w++) {
-    const tr = tracker(m), eb = [], four = [], lay16 = [];
-    let sum = 0, cnt = 0;
-    for (let s = EVERY; s <= ps(100); s += EVERY) {
-      step(m, EVERY);
-      sum += E(m); cnt++;
-      if (s % BLOCK === 0) {
-        eb.push(sum / cnt); sum = 0; cnt = 0;
-        const L = layers(tr.update(), m.n, m.side, o.zb, o.zt);
-        four.push(L.all4);
-        if (eb.length % 10 === 0) lay16.push(L.four.map((x, l) => (L.cnt[l] ? Math.round((1000 * x) / L.cnt[l]) / 1000 : null)));
-      }
-    }
-    const drift = meanTravel(tr.disp, mid);
-    const stays = (q) => Math.hypot(tr.disp[3 * q] - drift[0], tr.disp[3 * q + 1] - drift[1], tr.disp[3 * q + 2] - drift[2]) < 1.0;
-    const ns = all.filter(stays).length, ms = mid.filter(stays).length, es = stat(eb);
-    o.windows.push({ w: o.windows.length, n_s: ns, mid_s: ms, e: es.mean, e_err: es.err, four: mean(four), four_end: four[four.length - 1], layers: lay16, drift });
-    o.steps = m.steps;
-    log(`${NAME}: window ${o.windows.length}: ${ns} of ${m.n} stayed within 1.0 A, ${ms} of the middle 240; E ${f(es.mean, 2)} +- ${f(es.err, 2)} kJ/mol; ${f(mean(four), 1)} with four neighbours on the mean; the middle's travel ${drift.map((x) => f(x, 2)).join(', ')} A`);
-    save(o);
-  }
-  if (opt('--dump')) writeFileSync(resolve(opt('--dump')), m.u8);
-}
-
-// ---- R8: the liquid beside the fronts -----------------------------------------------------------------------------------------
-function R8(T) {
-  const r1 = load('R1'), m = open(), wait = Number(opt('--wait', '200'));
-  lay(m, 5, r1.side_star, r1.rise_star);
-  const ml = melt(m);
-  bath(m, T);
-  step(m, ps(wait));
-  const all = Array.from({ length: m.n }, (_, q) => q), wins = [], eb = [];
-  for (let w = 0; w < 4; w++) {
-    const p0 = oxygens(m), e0 = ends(p0, m.n), q4 = (e0.zt - e0.zb) / 4.0;
-    const sel = all.filter((q) => p0[3 * q + 2] >= e0.zb + q4 && p0[3 * q + 2] <= e0.zt - q4);
-    const tr = tracker(m), ts = [], msd = [];
-    let sum = 0, cnt = 0;
-    for (let s = EVERY; s <= ps(100); s += EVERY) {
-      step(m, EVERY);
-      sum += E(m); cnt++;
-      if (s % BLOCK === 0) {
-        eb.push(sum / cnt); sum = 0; cnt = 0;
-        tr.update();
-        const dr = meanTravel(tr.disp, all);
-        let a = 0;
-        for (const q of sel) { const dx = tr.disp[3 * q] - dr[0], dy = tr.disp[3 * q + 1] - dr[1]; a += dx * dx + dy * dy; }
-        ts.push((s / STEPS_PS)); msd.push(a / sel.length);
-      }
-    }
-    const dr = meanTravel(tr.disp, all);
-    const stay = sel.filter((q) => Math.hypot(tr.disp[3 * q] - dr[0], tr.disp[3 * q + 1] - dr[1], tr.disp[3 * q + 2] - dr[2]) < 1.0).length;
-    // D: a quarter of the slope of the mean square travel in the plane, from a fifth of the window to its end
-    const keep = ts.map((t, i) => i).filter((i) => ts[i] >= 0.2 * ts[ts.length - 1]);
-    const D = line(keep.map((i) => ts[i]), keep.map((i) => msd[i])).b / 4.0;
-    wins.push({ w, sel: sel.length, D, p_f: stay / sel.length, msd_end: msd[msd.length - 1], msd: msd.filter((_, i) => (i + 1) % 5 === 0).map((x) => Math.round(1000 * x) / 1000) });
-    log(`${NAME}: window ${w + 1}: ${sel.length} oxygens in the middle half; D ${f(D, 5)} A^2/ps; ${stay} stayed within 1.0 A, a share of ${f(stay / sel.length, 4)}; mean square travel in the plane ${f(msd[msd.length - 1], 2)} A^2 at the end`);
-  }
-  const Ds = stat(wins.map((x) => x.D)), Da = (wins[0].D + wins[1].D) / 2.0, Db = (wins[2].D + wins[3].D) / 2.0, pf = stat(wins.map((x) => x.p_f));
-  // the energy: eight means of 50 ps; their line's slope and its error; their mean and its error
-  const k = eb.length / 8, eight = Array.from({ length: 8 }, (_, i) => mean(eb.slice(i * k, (i + 1) * k)));
-  const ln = line(eight.map((_, i) => (i + 0.5) * 50.0), eight), es = stat(eight);
-  const bars = { halves: Math.abs(Da - Db) <= 0.2 * Ds.mean, slope: Math.abs(ln.b) <= 2.0 * ln.err };
-  log(`${NAME}: D ${f(Ds.mean, 5)} +- ${f(Ds.err, 5)} A^2/ps (halves ${f(Da, 5)}, ${f(Db, 5)}: within a fifth ${bars.halves ? 'held' : 'MISSED'}); p_f ${f(pf.mean, 4)} +- ${f(pf.err, 4)}; E ${f(es.mean, 2)} +- ${f(es.err, 2)} kJ/mol, its slope ${f(ln.b, 4)} +- ${f(ln.err, 4)} kJ/mol/ps (within two errors of 0 ${bars.slope ? 'held' : 'MISSED'})`);
-  save({ t: T, n: m.n, wait, melt: ml, windows: wins, D: Ds.mean, D_err: Ds.err, D_first: Da, D_second: Db, p_f: pf.mean, p_f_err: pf.err, e: es.mean, e_err: es.err, e_slope: ln.b, e_slope_err: ln.err, eight, bars });
-}
-
-// ---- R7, R9: the melting temperature and the heat of melting --------------------------------------------------------------------
-const TS = [172, 176, 180, 184, 188];
-// the two energies a molecule as functions of the temperature, from R2, R3 and R8
-function energies() {
-  const r2 = load('R2'), r3 = load('R3'), r8 = TS.map((t) => load(`R8_${t}`));
-  const s140 = r2.rows.find((r) => r.t === 140);
-  const es = (t) => s140.e + r2.c_s * (t - 140.0);
-  const pb = (t) => r3.parabola.c[0] + r3.parabola.c[1] * (t - r3.parabola.x0) + r3.parabola.c[2] * (t - r3.parabola.x0) * (t - r3.parabola.x0);
-  // the liquid below R3's lowest temperature: R8's column of 5 cells less R3's ends there, a line through the temperatures at and below it
-  const endsE = 2.0 * r3.ends.e5 - r3.ends.e10;
-  const pts = r8.map((r) => ({ t: r.t, e: (r.e - endsE) / r3.ends.n5, err: Math.hypot(r.e_err, 2.0 * r3.ends.e5_err, r3.ends.e10_err) / r3.ends.n5 }));
-  const lowPts = pts.filter((p) => p.t <= r3.ends.t), ln = lowPts.length >= 2 ? line(lowPts.map((p) => p.t), lowPts.map((p) => p.e)) : null;
-  const el = (t) => (t >= r3.ends.t || !ln ? pb(t) : ln.a + ln.b * t);
-  return { r2, r3, r8, es, el, de: (t) => el(t) - es(t), pts, lowLine: ln };
-}
-// g(T) = (1 / K_B) times the integral of de(T') / T'^2 from tm to T, by Simpson's rule in 200 parts
-function drive(de, tm, t) {
-  const n = 200, h = (t - tm) / n;
-  let s = de(tm) / (tm * tm) + de(t) / (t * t);
-  for (let i = 1; i < n; i++) { const x = tm + i * h; s += (i % 2 ? 4.0 : 2.0) * de(x) / (x * x); }
-  return (s * h) / 3.0 / K_B;
-}
-function R7() {
-  const r1 = load('R1'), en = energies(), runs = [];
-  for (const t of TS) {
-    const r6 = load(`R6_${t}`), r8 = en.r8.find((r) => r.t === t), pf = r8.p_f;
-    const xs = r6.windows.map((w) => (w.w + 0.5) * 0.1), ice = r6.windows.map((w) => (w.n_s - pf * r6.n) / (1.0 - pf));
-    const ln = line(xs, ice), R = -ln.b, lost = Math.max(...r6.windows.map((w) => 240 - w.mid_s)), out = lost > 3;
-    const eln = line(xs, r6.windows.map((w) => w.e)), want = R * en.de(t), four = line(xs, r6.windows.map((w) => w.four));
-    const eOk = Math.abs(eln.b - want) <= 3.0 * Math.hypot(eln.err, en.de(t) * ln.err);
-    const v = (R * r1.rise_star) / 240.0, y = v / r8.D, yErr = Math.hypot(((ln.err * r1.rise_star) / 240.0) / r8.D, (Math.abs(y) * r8.D_err) / r8.D);
-    runs.push({ t, windows: r6.windows.length, R, R_err: ln.err, stands: !out && R > 3.0 * ln.err, left_out: out, mid_lost: lost, v, D: r8.D, y, y_err: yErr, p_f: pf, ice,
-      e_slope: eln.b, e_slope_err: eln.err, e_want: want, e_ok: eOk, four_slope: four.b, four_slope_err: four.err, de: en.de(t) });
-    log(`R7: ${t} K: R ${f(R, 1)} +- ${f(ln.err, 1)} molecules a ns over ${r6.windows.length} windows (${f(R / ln.err, 1)} errors)${out ? `; LEFT OUT: the middle lost ${lost}` : ''}; a front's speed ${f(v, 3)} A/ns; E's slope ${f(eln.b, 1)} +- ${f(eln.err, 1)} kJ/mol/ns against R de = ${f(want, 1)}: ${eOk ? 'within' : 'NOT within'} three errors; the four-neighbour count's slope ${f(four.b, 1)} +- ${f(four.err, 1)} a ns`);
-  }
-  const standing = runs.filter((r) => r.stands), bound = standing.length ? Math.min(...standing.map((r) => r.t)) : null;
-  const bars = { four_stand: standing.length >= 4, none_out_below_184: !runs.some((r) => r.left_out && r.t < 184), e_slopes: runs.filter((r) => !r.left_out).every((r) => r.e_ok) };
-  log(`R7: ${standing.length} of the five R stand over three of their errors: the bar is four or more: ${bars.four_stand ? 'held' : 'MISSED'}; no run left out below 184 K: ${bars.none_out_below_184 ? 'held' : 'MISSED'}; E's slopes: ${bars.e_slopes ? 'held' : 'MISSED'}; the bound on T_m is ${bound} K`);
-  // the estimate: v / D = C (1 - exp(-g(T))), fitted for C and T_m over the runs not left out
-  let est = null;
-  const used = runs.filter((r) => !r.left_out);
-  if (standing.length >= 3) {
-    const chi = (tm) => {
-      const fs = used.map((r) => 1.0 - Math.exp(-drive(en.de, tm, r.t)));
-      let a = 0, b = 0;
-      used.forEach((r, i) => { const w = 1.0 / (r.y_err * r.y_err); a += w * r.y * fs[i]; b += w * fs[i] * fs[i]; });
-      const C = a / b;
-      let c2 = 0;
-      used.forEach((r, i) => { const d = (r.y - C * fs[i]) / r.y_err; c2 += d * d; });
-      return { c2, C };
-    };
-    let best = null;
-    const grid = [];
-    for (let tm = 100.0; tm <= 195.0001; tm += 0.05) { const c = chi(tm); grid.push([tm, c.c2]); if (!best || c.c2 < best.c2) best = { tm, ...c }; }
-    const inside = grid.filter(([, c2]) => c2 <= best.c2 + 1.0).map(([tm]) => tm), lo = Math.min(...inside), hi = Math.max(...inside);
-    est = { t_m: best.tm, t_m_err: 0.5 * (hi - lo), lo, hi, C: best.C, chi2: best.c2, points: used.length };
-    log(`R7: the estimate: T_m ${f(best.tm, 2)} K, from ${f(lo, 2)} to ${f(hi, 2)} where the sum of squares is within 1 of its least (${f(best.c2, 2)} over ${used.length} points); C ${f(best.C, 5)}`);
-    bars.estimate = est.t_m_err <= 6.0 && bound !== null && est.t_m < bound;
-    log(`R7: the estimate's error is ${f(est.t_m_err, 2)} K and the bar is 6 K or less, the estimate under the bound: ${bars.estimate ? 'held' : 'MISSED'}`);
-  } else log('R7: fewer than three R stand: the estimate is not made, and the row carries the bound alone');
-  save({ runs, bound, estimate: est, bars, liquid_low: en.pts });
-}
-function R9() {
-  const en = energies(), r7 = load('R7'), out = {};
-  const one = (tm, tmErr) => {
-    const l = en.de(tm), dl = (en.de(tm + 0.5) - en.de(tm - 0.5));
-    const eErr = Math.hypot(en.r3.rows[en.r3.rows.length - 1].err, en.r2.rows.find((r) => r.t === 140).err);
-    return { t_m: tm, l, l_err: Math.hypot(dl * tmErr, eErr), slope: dl };
+// R8, the liquid beside the fronts at T: a column of 5 cells; melt, the bath at T, a wait of 200 ps, then 400 ps
+// read. The oxygens that start a span in the slab's middle half are that span's set; the slab's mean travel is
+// the set's own.
+function unitR8(T) {
+  const unit = `R8:${T}`; begin(unit);
+  const { side, rise } = star(), c = new Col(), t0 = performance.now();
+  c.lay(5, side, rise);
+  const ml = melt(c);
+  c.bath(1, T);
+  const wait = c.run(blocksOf(200 * WAIT_X));
+  c.follow();
+  const pics = [picture(c)], e = [], t = [], msd = [[], []], sets = [];
+  const setOf = (p) => { const o = Float64Array.from(p), { zb, zt } = ends(o, c.n), lo = zb + (zt - zb) / 4.0, hi = zt - (zt - zb) / 4.0, s = []; for (let q = 0; q < c.n; q++) if (p[3 * q + 2] >= lo && p[3 * q + 2] <= hi) s.push(q); return { zb, zt, s }; };
+  // the mean square travel in the plane of a set since a picture, the set's mean travel taken off
+  const travel = (p0, set) => {
+    const u = c.track.un; let mx = 0.0, my = 0.0;
+    for (const q of set) { mx += (u[3 * q] - p0[3 * q]) / set.length; my += (u[3 * q + 1] - p0[3 * q + 1]) / set.length; }
+    let s2 = 0.0; for (const q of set) { const ex = u[3 * q] - p0[3 * q] - mx, ey = u[3 * q + 1] - p0[3 * q + 1] - my; s2 += ex * ex + ey * ey; }
+    return s2 / set.length;
   };
-  if (r7.estimate) { out.estimate = one(r7.estimate.t_m, r7.estimate.t_m_err); log(`R9: at the estimate ${f(r7.estimate.t_m, 2)} K the heat of melting is ${f(out.estimate.l, 4)} +- ${f(out.estimate.l_err, 4)} kJ/mol; the bar is an error under a quarter of it: ${out.estimate.l_err < 0.25 * out.estimate.l ? 'held' : 'MISSED'}`); }
-  if (r7.bound !== null) { out.bound = one(r7.bound, 0.0); log(`R9: at the bound ${r7.bound} K it is ${f(out.bound.l, 4)} +- ${f(out.bound.l_err, 4)} kJ/mol`); }
-  save(out);
+  const windows = [];
+  for (let half = 0; half < 2; half++) {
+    const origin = pics[pics.length - 1], set = setOf(origin); sets.push({ zb: r4(set.zb), zt: r4(set.zt), n: set.s.length });
+    for (let w = 0; w < 2; w++) {
+      const start = pics[pics.length - 1], wset = setOf(start);
+      const r = c.run(blocksOf(100), () => { msd[half].push(travel(origin, set.s)); }); e.push(...r.e); t.push(...r.t);
+      pics.push(picture(c));
+      windows.push(stayedSet(start, pics[pics.length - 1], wset.s));
+    }
+    const tt = msd[half].map((_, k) => (k + 1) * BLOCK * DT), fit = line(tt, msd[half]);
+    say(`${unit} half ${half + 1}: D ${(fit.slope / 4.0).toFixed(5)} A^2/ps from ${set.s.length} oxygens of the slab's middle half (${set.zb.toFixed(1)} to ${set.zt.toFixed(1)} A); the share that stays ${windows.slice(-2).map((x) => x.share.toFixed(4)).join(', ')}`);
+  }
+  const l16 = layers16(c.oxygens(), c.n, c.side);
+  say(`${unit}: E ${mean(e).toFixed(2)} +- ${sem(e).toFixed(2)} kJ/mol at ${mean(t).toFixed(2)} K; four neighbours ${l16.all.toFixed(3)}; ${c.steps} steps, ${lapse(t0, c.steps)}`);
+  put(unit, { T, nz: 5, side, rise, melt: ml, wait_x: WAIT_X, wait, e, t, msd, sets, windows, four: r4(l16.all), pictures: pics, ...c.seal() });
+}
+// the share of a set's oxygens that stay within 1.0 A between two pictures, the set's mean travel taken off
+export function stayedSet(p0, p1, set) {
+  const m = [0.0, 0.0, 0.0];
+  for (const q of set) for (let k = 0; k < 3; k++) m[k] += (p1[3 * q + k] - p0[3 * q + k]) / set.length;
+  let ns = 0;
+  for (const q of set) { const ex = p1[3 * q] - p0[3 * q] - m[0], ey = p1[3 * q + 1] - p0[3 * q + 1] - m[1], ez = p1[3 * q + 2] - p0[3 * q + 2] - m[2]; if (ex * ex + ey * ey + ez * ez <= 1.0) ns++; }
+  return { ns, of: set.length, share: ns / set.length };
 }
 
-// ---- the row -------------------------------------------------------------------------------------------------------------------
+// ---- the row from the files -----------------------------------------------------------------------------------------
 const WATER = [115.0, 14.0, 6.0, 0.0375, 0.075, 273.0];
-function row() {
-  const r2 = load('R2'), r3 = load('R3'), r4 = load('R4'), r5 = load('R5'), r7 = load('R7'), r9 = load('R9');
-  const pb = (t) => r3.parabola.c[1] + 2.0 * r3.parabola.c[2] * (t - r3.parabola.x0);
-  const al = (c) => { const cc = pb(c.t_mean); return { t: c.t_mean, c: cc, alpha: c.kappa / (c.rho * cc), err: (c.kappa / (c.rho * cc)) * Math.hypot(c.kappa_rel_err, r3.c_l_err / r3.c_l) }; };
-  const l1 = al(r4.first), l2 = al(r4.second);
-  const as = r5.ice.kappa / (r5.ice.rho * r2.c_s), asErr = as * Math.hypot(r5.ice.kappa_rel_err, r2.c_s_err / r2.c_s);
-  // T_m and the heat of melting: the estimate's, or the bound's when no estimate was made, or none when no R stood
-  const tm = r7.estimate ? r7.estimate.t_m : r7.bound, ell = (r7.estimate ? r9.estimate : r9.bound) ?? { l: null, l_err: null };
-  return { alpha_s: as, alpha_s_err: asErr, alpha_l: l2.alpha, alpha_l_err: l2.err, alpha_l_300: l1, alpha_l_220: l2, l: ell.l, l_err: ell.l_err, c_s: r2.c_s, c_s_err: r2.c_s_err, c_l: r3.c_l, c_l_err: r3.c_l_err,
-    t_m: tm, t_m_err: r7.estimate ? r7.estimate.t_m_err : null, t_m_bound: r7.bound, from_estimate: !!r7.estimate };
+const fx = (x, k = 4) => (Number.isFinite(x) ? x.toFixed(k) : String(x));
+const verdict = (ok) => (ok ? 'held' : 'MISSED');
+
+// erf by its series (the clock gate's own) under 2, and erfc by its continued fraction from 2 on
+const erfSeries = (x) => { let term = x, sum = x; for (let n = 1; n < 80; n++) { term *= (-x * x) / n; sum += term / ((2 * n) + 1); } return (2.0 / Math.sqrt(Math.PI)) * sum; };
+export const erfc = (x) => {
+  if (x < 2.0) return 1.0 - erfSeries(x);
+  let f = x; for (let k = 120; k >= 1; k--) f = x + (k / 2.0) / f;      // x + (1/2)/(x + 1/(x + (3/2)/(x + ...)))
+  return Math.exp(-x * x) / (Math.sqrt(Math.PI) * f);
+};
+export const erf = (x) => (x < 2.0 ? erfSeries(x) : 1.0 - erfc(x));
+// Neumann's root for a row, a face `under` kelvin under melting and water `over` kelvin over it
+export function neumann(row, under, over) {
+  const [alS, alL, ell, cS, cL] = row;
+  const stS = (cS * under) / ell, stL = (cL * over) / ell, nu = Math.sqrt(alS / alL);
+  const g = (lam) => ((stS * Math.exp(-lam * lam)) / erf(lam)) - (((stL / nu) * Math.exp(-(lam * nu) * (lam * nu))) / erfc(lam * nu)) - (lam * Math.sqrt(Math.PI));
+  let lo = 1e-6, hi = 2.5;
+  if (!(g(lo) > 0.0) || !(g(hi) < 0.0)) return NaN;
+  for (let i = 0; i < 200; i++) { const mid = 0.5 * (lo + hi); if (g(mid) > 0.0) lo = mid; else hi = mid; }
+  return 0.5 * (lo + hi);
 }
-function read() {
-  const r = row(), names = ['alpha_s (A^2/ps)', 'alpha_l (A^2/ps)', 'l (kJ/mol)', 'c_s (kJ/mol/K)', 'c_l (kJ/mol/K)', 'T_m (K)'];
-  const vals = [[r.alpha_s, r.alpha_s_err], [r.alpha_l, r.alpha_l_err], [r.l, r.l_err], [r.c_s, r.c_s_err], [r.c_l, r.c_l_err], [r.t_m, r.t_m_err]];
-  log(`read: the kernel's water on ${MODULE.file} (sha256 ${MODULE.sha256.slice(0, 16)}), beside real water's row`);
-  names.forEach((nm, i) => log(`read: ${nm.padEnd(18)} ${f(vals[i][0], 5).padStart(12)} +- ${f(vals[i][1] ?? NaN, 5).padEnd(10)} real water ${WATER[i]}`));
-  if (r.t_m === null) log('read: no R stood, so the row has no T_m and no heat of melting: it is not a row the clock can run on');
-  log(`read: alpha_l at ${f(r.alpha_l_300.t, 1)} K ${f(r.alpha_l_300.alpha, 3)} +- ${f(r.alpha_l_300.err, 3)}; at ${f(r.alpha_l_220.t, 1)} K ${f(r.alpha_l_220.alpha, 3)} +- ${f(r.alpha_l_220.err, 3)}; T_m's bound ${r.t_m_bound} K${r.from_estimate ? '' : '; the row carries the bound: no estimate was made'}`);
-  save({ row: [r.alpha_s, r.alpha_l, r.l, r.c_s, r.c_l, r.t_m], detail: r, water: WATER }, 'row');
+// R10: the clock's `front` script on a row, the face 20 K under T_m and the water 4 K over it (CLOCK.md B11)
+export function clockFront(row) {
+  const c = new Col(false), X = c.X, P25 = 3n ** 25n, C2 = [P25 + 4n, P25 + 4n, 423644304721n], CFIN5 = 0x22E1000;
+  const law = c.k('c_law', ...row);
+  if (law !== 1) return { refused: 'c_law', why: X.c_why() };
+  const tm = row[5], u0 = X.c_u(tm + 4.0), uf = X.c_u(tm - 20.0);
+  const leaves = c.k('c_begin', C2[0], C2[1], C2[2], 24, 3, 1.0 / 12.0, 0.0, u0);
+  if (leaves < 0) return { refused: 'c_begin', why: X.c_why() };
+  if (c.k('c_face', 0, 1, uf) !== 0) return { refused: 'c_face', why: X.c_why() };
+  const lam = neumann(row, 20.0, 4.0), rs = row[0] / Math.max(row[0], row[1]), reads = [];
+  let worst = 0.0, rowsEqual = true;
+  for (let i = 0; i < 67; i++) {
+    const ticks = Number(c.k('c_tick', 64));
+    if (ticks < 512) continue;
+    const hs = new BigInt64Array(27);
+    for (let jx = 0; jx < 27; jx++) hs[jx] = c.d.getBigInt64(CFIN5 + (16 * jx), true);
+    for (let r = 1; r < 729 && rowsEqual; r++) for (let jx = 0; jx < 27; jx++) if (c.d.getBigInt64(CFIN5 + (16 * ((r * 27) + jx)), true) !== hs[jx]) { rowsEqual = false; break; }
+    let ice = 0.0;
+    for (let jx = 0; jx < 27; jx++) { const u = Number(c.d.getBigInt64(CFIN5 + (16 * ((((13 * 27) + 13) * 27) + jx)), true)) * (1.0 / 1099511627776.0); ice += u <= 0.0 ? 1.0 : (u >= row[2] ? 0.0 : 1.0 - (u / row[2])); }
+    // Neumann's front in composites: 2 lambda sqrt(alpha_s t) / a, t = ticks Fo a^2 / max(alpha_s, alpha_l)
+    const x = 2.0 * lam * Math.sqrt((rs * ticks) / 12.0), dv = Math.abs(ice - x);
+    if (dv > worst) worst = dv;
+    reads.push({ ticks, ice, neumann: x });
+  }
+  return { row, lambda: lam, rs, leaves, reads, worst, rowsEqual, ok: Number.isFinite(lam) && rowsEqual && worst <= 0.5, refusals: X.c_refusals(), c_digest: S.hex64(X.c_digest()), ops_fnv: S.hex64(c.h) };
 }
 
-const T = SEL !== null ? Number(SEL) : null;
-const parts = { R1, R2: () => (SEL ? R2raw(T) : R2()), R3: () => (SEL ? R3raw(T) : R3()), R4, R5, R6: () => R6(T), R8: () => R8(T), R7, R9, read };
-if (!(PART in parts)) { console.log(`no part ${PART}`); process.exit(2); }
-if ((PART === 'R6' || PART === 'R8') && !TS.includes(T)) { console.log(`${PART} takes one of ${TS.join(', ')}`); process.exit(2); }
-if ((PART === 'R2' || PART === 'R3') && SEL && T !== 5 && T !== 10) { console.log(`${PART} takes 5 or 10`); process.exit(2); }
-const t0 = Date.now();
-parts[PART]();
-log(`${NAME}: done in ${((Date.now() - t0) / 1000).toFixed(0)} s of the wall clock`);
-process.exit(0);
+// the whole reading: every number the files give, its error and its bar. `need` false leaves a missing part out.
+export function reading(getUnit) {
+  const R = { bars: [], notes: [] };
+  const bar = (part, what, ok, text) => { R.bars.push({ part, what, ok, text }); };
+  const r1 = getUnit('R1');
+  if (!r1) return R;
+  R.side = r1.side_star; R.rise = r1.rise_star; R.r1 = r1;
+  {
+    const lo = Math.min(...r1.sides.map((r) => r.side)), hi = Math.max(...r1.sides.map((r) => r.side));
+    bar('R1', 'the parabola\'s lowest point lies inside the sides tried', r1.curve > 0 && r1.side_star >= lo && r1.side_star <= hi, `side* ${fx(r1.side_star)} A in ${lo} to ${hi} A; rise* ${fx(r1.rise_star)} A, ${fx(r1.rise_star / r1.rise_ideal)} of side* sqrt(3)/5`);
+  }
+  // R2: each laying's own bulk energy (E_10 - E_5)/600 and its own slopes; the mean over the layings and the
+  // error of that mean from their spread. The blocks' own errors are carried beside.
+  {
+    const lay = [];
+    for (let k = 0; k < LAYINGS; k++) { const p = getUnit(`R2:5:${k}`), q = getUnit(`R2:10:${k}`); if (p && q) lay.push({ k, p, q }); }
+    if (lay.length >= 2) {
+      const per = lay.map(({ k, p, q }) => {
+        const es = T_ICE.map((T, i) => ({ T, t: 0.5 * (p.temps[i].t + q.temps[i].t), e: (q.temps[i].e - p.temps[i].e) / 600.0, blocks: Math.sqrt(q.temps[i].e_err ** 2 + p.temps[i].e_err ** 2) / 600.0, e5: p.temps[i].e, e10: q.temps[i].e }));
+        const sl = (i, j) => (es[j].e - es[i].e) / (es[j].t - es[i].t);
+        return { k, es, method: sl(0, 1), cs: sl(2, 3), blocks_cs: Math.sqrt(es[3].blocks ** 2 + es[2].blocks ** 2) / (es[3].t - es[2].t) };
+      });
+      const over = (f) => { const v = per.map(f); return { mean: mean(v), err: sem(v), each: v }; };
+      const es = T_ICE.map((T, i) => { const e = over((l) => l.es[i].e), t = over((l) => l.es[i].t), e5 = over((l) => l.es[i].e5), e10 = over((l) => l.es[i].e10); return { T, t: t.mean, e: e.mean, err: e.err, each: e.each, blocks: Math.sqrt(mean(per.map((l) => l.es[i].blocks ** 2)) / per.length), spread5: sem(e5.each) * Math.sqrt(per.length), spread10: sem(e10.each) * Math.sqrt(per.length) }; });
+      const chk = over((l) => l.method), cs = over((l) => l.cs);
+      R.layings = per.length; R.es = es; R.c_s = cs.mean; R.c_s_err = cs.err; R.c_s_each = cs.each; R.method = { slope: chk.mean, err: chk.err, each: chk.each };
+      R.c_s_blocks = Math.sqrt(mean(per.map((l) => l.blocks_cs ** 2)) / per.length);
+      const at = (T) => over((l) => l.es[3].e + l.cs * (T - l.es[3].t));
+      R.e_s = (T) => at(T).mean;
+      R.e_s_err = (T) => at(T).err;
+      bar('R2', 'the slope from 40 to 80 K within 4% of 6 K_B', Math.abs(chk.mean / (6 * KB) - 1.0) <= 0.04, `${fx(chk.mean, 5)} +- ${fx(chk.err, 5)} kJ/mol/K over ${per.length} layings (${chk.each.map((v) => fx(v / (6 * KB), 4)).join(', ')} of 6 K_B = ${fx(6 * KB, 5)}): ${fx(chk.mean / (6 * KB), 4)} of it`);
+      bar('R2', 'the error of c_s under 3% of it', cs.err / cs.mean < 0.03, `c_s ${fx(cs.mean, 5)} +- ${fx(cs.err, 5)} kJ/mol/K over ${per.length} layings (${cs.each.map((v) => fx(v, 5)).join(', ')}): ${fx(100 * cs.err / cs.mean, 2)}%; by the blocks alone +- ${fx(R.c_s_blocks, 5)}`);
+      R.notes.push(`R2: the bulk's energy at ${T_ICE.join(', ')} K: ${es.map((x) => `${fx(x.e, 4)} +- ${fx(x.err, 4)}`).join(', ')} kJ/mol a molecule (the error of the mean of ${per.length} layings; by the blocks alone ${es.map((x) => fx(x.blocks, 4)).join(', ')}); one column's energy spreads between layings by ${es.map((x) => fx(x.spread5, 1)).join(', ')} kJ/mol at 5 cells and ${es.map((x) => fx(x.spread10, 1)).join(', ')} at 10`);
+    }
+  }
+  // R3
+  const l5 = getUnit('R3:5'), l10 = getUnit('R3:10');
+  if (l5 && l10) {
+    const el = T_LIQ.map((T, i) => { const p = l5.temps[i], q = l10.temps[i]; return { T, t: 0.5 * (p.t + q.t), e: (q.e - p.e) / 600.0, err: Math.sqrt(q.e_err ** 2 + p.e_err ** 2) / 600.0, settled: p.settled.ok && q.settled.ok, e5: p.e, e5_err: p.e_err, e10: q.e }; });
+    const out180 = !el[4].settled;
+    const use = out180 ? el.slice(0, 4) : el;
+    const par = parabola(use.map((p) => p.t), use.map((p) => p.e));
+    const four = el.slice(0, 4), cl = lineErr(four.map((p) => p.t), four.map((p) => p.e), four.map((p) => p.err));
+    R.el = el; R.par = par; R.c_l = cl.slope; R.c_l_err = cl.err; R.out180 = out180;
+    R.c_l_at = [par.slope(180.0), par.slope(300.0)];
+    bar('R3', 'the error of c_l under 5% of it', cl.err / cl.slope < 0.05, `c_l ${fx(cl.slope, 5)} +- ${fx(cl.err, 5)} kJ/mol/K from 200 to 300 K: ${fx(100 * cl.err / cl.slope, 2)}%; the parabola's slope ${fx(R.c_l_at[0], 5)} at 180 K and ${fx(R.c_l_at[1], 5)} at 300 K`);
+    bar('R3', 'at 180 K the last two parts of ten agree with the first two within their errors', !out180, `columns of 5 and 10: ${[l5, l10].map((u) => `${fx(u.temps[4].settled.apart, 2)} against ${fx(u.temps[4].settled.bar, 2)} after ${u.temps[4].runs_on} runs-on`).join('; ')}`);
+    if (out180) R.notes.push('R3: 180 K did not settle in 900 ps and is left out of the parabola');
+  }
+  // R8 and the liquid below 180 K
+  const r8 = T_FRONT.map((T) => getUnit(`R8:${T}`));
+  if (r8.every(Boolean) && R.el) {
+    // R3's ends at 180 K: the column of five's energy less 600 molecules of the liquid inside (at 200 K when
+    // 180 K is left out)
+    const at180 = R.out180 ? R.el[3] : R.el[4], endsE = at180.e5 - 600.0 * at180.e;
+    if (R.out180) R.notes.push('R8: the ends are R3\'s at 200 K, 180 K being left out');
+    R.r8 = r8.map((u) => {
+      const tt = u.msd[0].map((_, k) => (k + 1) * BLOCK * DT), D = u.msd.map((m) => line(tt, m).slope / 4.0);
+      const pf = u.windows.map((w) => w.share), ts = u.e.map((_, k) => (k + 0.5) * BLOCK * DT * 1e-3), es = line(ts, u.e);
+      // E's slope from ten parts of the read, so that neighbouring blocks' likeness does not shrink its error
+      const k = Math.floor(u.e.length / 10), parts = Array.from({ length: 10 }, (_, i) => mean(u.e.slice(i * k, (i + 1) * k))), pt = parts.map((_, i) => (i + 0.5) * k * BLOCK * DT * 1e-3), ps = line(pt, parts);
+      return { T: u.T, t: mean(u.t), D: 0.5 * (D[0] + D[1]), D_half: D, D_err: 0.5 * Math.abs(D[0] - D[1]), pf: mean(pf), pf_err: sem(pf), e: mean(u.e), e_err: sem(u.e), e_slope: ps.slope, e_slope_err: ps.err, e_slope_blocks: es.slope,
+        el: (mean(u.e) - endsE) / 600.0, el_err: Math.sqrt(sem(u.e) ** 2 + at180.e5_err ** 2 + (600.0 * at180.err) ** 2) / 600.0 };
+    });
+    for (const p of R.r8) {
+      bar('R8', `${p.T} K: D's two halves agree within a fifth`, Math.abs(p.D_half[0] - p.D_half[1]) <= 0.2 * p.D, `D ${fx(p.D_half[0], 5)} and ${fx(p.D_half[1], 5)} A^2/ps; the share that stays ${fx(p.pf, 4)} +- ${fx(p.pf_err, 4)}`);
+      bar('R8', `${p.T} K: the liquid's own slope of E within two of its errors of 0`, Math.abs(p.e_slope) <= 2.0 * p.e_slope_err, `${fx(p.e_slope, 1)} +- ${fx(p.e_slope_err, 1)} kJ/mol/ns`);
+    }
+    // below 180 K the liquid's energy is the line from R3's parabola at 180 K with the least-squares slope through
+    // R8's 172 and 176 K and that point
+    const p180 = R.par.at(180.0), lo = lineErr([R.r8[0].t, R.r8[1].t, 180.0], [R.r8[0].el, R.r8[1].el, p180], [R.r8[0].el_err, R.r8[1].el_err, at180.err]);
+    R.el_low = { slope: lo.slope, err: lo.err, at180: p180, at180_err: at180.err };
+    R.e_l = (T) => (T >= 180.0 ? R.par.at(T) : p180 + lo.slope * (T - 180.0));
+    R.e_l_err = (T) => (T >= 180.0 ? Math.max(...R.el.map((q) => q.err)) : Math.sqrt(at180.err ** 2 + (lo.err * (T - 180.0)) ** 2));
+  } else if (R.par) {
+    R.e_l = (T) => R.par.at(T);
+    R.e_l_err = () => Math.max(...R.el.map((q) => q.err));
+    R.notes.push('R8 is not read: below 180 K the liquid\'s energy is R3\'s parabola carried on');
+  }
+  if (R.e_l && R.e_s) R.de = (T) => R.e_l(T) - R.e_s(T);
+  // R4, R5
+  const r4u = getUnit('R4'), r5u = getUnit('R5');
+  const alpha = (q, side, c, cErr) => { const b = conductBars({ ...q, side }); const a = b.kappa / (b.rho * c), rel = Math.sqrt(b.rel_err ** 2 + (cErr / c) ** 2); return { ...b, c, alpha: a, alpha_err: a * rel, rel }; };
+  if (r4u && R.par) {
+    const A = [r4u.first, r4u.second].map((q) => { const b0 = conductBars({ ...q, side: r4u.side }); return alpha(q, r4u.side, R.par.slope(b0.t_mean), R.c_l_err); });
+    R.alpha_l_300 = A[0]; R.alpha_l = A[1];
+    A.forEach((a, i) => {
+      const nm = i ? 'zones at 240 and 200 K' : 'zones at 330 and 270 K';
+      bar('R4', `${nm}: the heats balance within a tenth`, a.balance_ok, `in ${fx(a.heat0, 2)}, out ${fx(a.heat1, 2)} kJ/mol over ${fx(a.ps, 0)} ps: ${fx(a.balance, 4)}`);
+      bar('R4', `${nm}: the two halves' I agree within a tenth`, a.halves_ok, `${fx(a.I_half[0], 3)} and ${fx(a.I_half[1], 3)} kJ/mol/ps: ${fx(a.halves, 4)}`);
+      bar('R4', `${nm}: the error of alpha_l under a tenth of it`, a.rel < 0.1, `alpha_l ${fx(a.alpha, 3)} +- ${fx(a.alpha_err, 3)} A^2/ps at ${fx(a.t_mean, 1)} K (I ${fx(a.I, 3)} +- ${fx(a.I_err, 3)}, slope ${fx(a.g, 4)} +- ${fx(a.g_err, 4)} K/A, rho ${fx(a.rho, 5)} /A^3, c ${fx(a.c, 5)})`);
+    });
+  }
+  if (r5u && R.c_s) {
+    const a = alpha(r5u.first, r5u.side, R.c_s, R.c_s_err); R.alpha_s = a;
+    bar('R5', 'the heats balance within a tenth', a.balance_ok, `in ${fx(a.heat0, 2)}, out ${fx(a.heat1, 2)} kJ/mol over ${fx(a.ps, 0)} ps: ${fx(a.balance, 4)}`);
+    bar('R5', 'the two halves\' I agree within a tenth', a.halves_ok, `${fx(a.I_half[0], 3)} and ${fx(a.I_half[1], 3)} kJ/mol/ps: ${fx(a.halves, 4)}`);
+    R.notes.push(`R5: alpha_s ${fx(a.alpha, 2)} +- ${fx(a.alpha_err, 2)} A^2/ps at ${fx(a.t_mean, 1)} K is the column's own path's, a lower bound of the bulk's`);
+  }
+  // R6, R7
+  const r6 = T_FRONT.map((T) => getUnit(`R6:${T}`));
+  if (r6.every(Boolean) && R.r8 && R.de) {
+    R.r6 = r6.map((u, i) => {
+      const pf = R.r8[i].pf, N = u.n, nw = u.windows.length, tw = u.windows.map((_, w) => (w + 0.5) * 0.1);
+      // the ice's own share that stays within 1.0 A over a window: the middle two cells' count over their 240, its
+      // mean over the run's windows (BENCH.md B12, R6). At a share of 1 the ice below is the count's (N_s - p_f N)/(1 - p_f).
+      const mid = u.windows.map((w) => w.mid), ps = mean(mid) / 240.0, psErr = sem(mid) / 240.0;
+      const ns = u.windows.map((w) => w.ns), fN = line(tw, ns);
+      const ice = ns.map((x) => (x - pf * N) / (ps - pf));
+      const Rv = -fN.slope / (ps - pf), Rerr = fN.err / (ps - pf);
+      // left out: the middle is not ice (its share that stays is under a half), or the line through the middle two
+      // cells' counts falls over the run by more than 3 of the 240 and three of the fall's own error
+      const fm = line(tw, mid), span = tw[nw - 1] - tw[0], fall = -fm.slope * span, fallErr = fm.err * span;
+      const out = ps < 0.5 || fall > 3.0 + 3.0 * fallErr;
+      // E's slope from ten parts of the read
+      const k = Math.floor(u.e.length / 10), parts = Array.from({ length: 10 }, (_, j) => mean(u.e.slice(j * k, (j + 1) * k))), pt = parts.map((_, j) => (j + 0.5) * k * BLOCK * DT * 1e-3), es = line(pt, parts);
+      const de = R.de(u.T);
+      const last = u.four[u.four.length - 1], first = u.four[u.four.length - 1 - 50 * nw] ?? u.four[0];
+      return { T: u.T, t: mean(u.t), windows: nw, wait_x: u.wait_x ?? 1, ns, mid, ps, ps_err: psErr, pf, ice, R: Rv, R_err: Rerr, v: (Rv * R.rise) / 240.0, v_err: (Rerr * R.rise) / 240.0,
+        fall, fall_err: fallErr, out,
+        as_written: { R: -fN.slope / (1.0 - pf), R_err: fN.err / (1.0 - pf), least: Math.min(...mid), out: Math.min(...mid) < 240 - 3 },
+        e_slope: es.slope, e_slope_err: es.err, de, e_from_R: Rv * de, four: [first.all, last.all], four_first: first.share, four_last: last.share };
+    });
+    const stand = R.r6.filter((p) => !p.out), over3 = stand.filter((p) => p.R > 3.0 * p.R_err);
+    bar('R6', 'four or more of the five R are over three of their errors', over3.length >= 4, R.r6.map((p) => `${p.T} K: ${fx(p.R, 1)} +- ${fx(p.R_err, 1)} a ns over ${p.windows} windows (${fx(p.v, 2)} +- ${fx(p.v_err, 2)} A/ns a front)${p.out ? ' (left out)' : ''}`).join('; '));
+    bar('R6', 'no run is left out below 184 K', !R.r6.some((p) => p.out && p.T < 184), R.r6.map((p) => `${p.T} K: of the middle two cells' 240, ${fx(240 * p.ps, 1)} +- ${fx(240 * p.ps_err, 1)} stay in a window; their line falls ${fx(p.fall, 1)} +- ${fx(p.fall_err, 1)} over the run`).join('; '));
+    R.notes.push('R6 by the rule as first written (the ice counted as all staying, a run left out when a window\'s middle two cells lose more than 3 of 240): ' + R.r6.map((p) => `${p.T} K: R ${fx(p.as_written.R, 1)} +- ${fx(p.as_written.R_err, 1)} a ns, the least kept ${p.as_written.least} of 240${p.as_written.out ? ', left out' : ''}`).join('; '));
+    for (const p of stand) bar('R6', `${p.T} K: E's slope is R times the heat of melting within three of the two errors together`, Math.abs(p.e_slope - p.e_from_R) <= 3.0 * Math.sqrt(p.e_slope_err ** 2 + (p.R_err * p.de) ** 2), `E's slope ${fx(p.e_slope, 1)} +- ${fx(p.e_slope_err, 1)} kJ/mol/ns against ${fx(p.e_from_R, 1)} +- ${fx(p.R_err * p.de, 1)} (the heat of melting ${fx(p.de, 3)} kJ/mol)`);
+    // R7: the bound, and the estimate by the rate law
+    R.bound = over3.length ? Math.min(...over3.map((p) => p.T)) : NaN;
+    if (stand.length >= 3) {
+      const pts = stand.map((p) => { const d = R.r8.find((q) => q.T === p.T); const y = (p.v * 1e-3) / d.D; return { T: p.t, y, s: Math.abs(y) * Math.sqrt((p.v_err / p.v) ** 2 + (d.D_err / d.D) ** 2 + 1e-12) || (p.v_err * 1e-3) / d.D }; });
+      for (const q of pts) if (!(q.s > 0)) q.s = 1e-9;
+      // g(T) = (1/K_B) integral of de(T')/T'^2 from T_m to T, by Simpson's rule on 200 parts
+      const g = (tm, T) => { const n = 200, h = (T - tm) / n; let s = 0.0; for (let i = 0; i <= n; i++) { const x = tm + i * h, w = (i === 0 || i === n) ? 1 : (i % 2 ? 4 : 2); s += w * R.de(x) / (x * x); } return (s * h) / (3.0 * KB); };
+      const chi = (tm) => { let a = 0.0, b = 0.0; const f = pts.map((q) => 1.0 - Math.exp(-g(tm, q.T))); pts.forEach((q, i) => { a += (q.y * f[i]) / (q.s * q.s); b += (f[i] * f[i]) / (q.s * q.s); }); const C = a / b; let c2 = 0.0; pts.forEach((q, i) => { c2 += ((q.y - C * f[i]) / q.s) ** 2; }); return { c2, C }; };
+      let best = { c2: Infinity }, grid = [];
+      for (let tm = 100.0; tm <= 195.0 + 1e-9; tm += 0.05) { const c = chi(tm); grid.push([tm, c.c2]); if (c.C > 0.0 && c.c2 < best.c2) best = { ...c, tm }; }
+      if (Number.isFinite(best.c2)) {
+        const inside = grid.filter(([, c2]) => c2 <= best.c2 + 1.0).map(([tm]) => tm), lo = Math.min(...inside), hi = Math.max(...inside);
+        R.T_m = best.tm; R.T_m_lo = lo; R.T_m_hi = hi; R.T_m_err = 0.5 * (hi - lo); R.C = best.C; R.chi2 = best.c2; R.fit_points = pts;
+        bar('R7', 'the estimate\'s error is 6 K or less', R.T_m_err <= 6.0, `T_m ${fx(R.T_m, 2)} K, the sum of squares within 1 of its least from ${fx(lo, 2)} to ${fx(hi, 2)} K; C ${fx(R.C, 4)} /A; the sum of squares ${fx(R.chi2, 2)} on ${pts.length} runs`);
+        bar('R7', 'the estimate lies under the bound', R.T_m < R.bound, `the bound ${R.bound} K: the lowest T of R6 whose R is over three of its errors`);
+      } else R.notes.push('R7: no T_m with a rate above 0 fits the runs: the estimate is not made');
+    } else R.notes.push('R7: fewer than three runs of R6 stand: the row carries the bound alone and the estimate is not made');
+  }
+  // R9
+  if (R.de && (R.T_m || R.bound)) {
+    const at = (T, tErr) => { const l = R.de(T), dl = (R.de(T + 0.5) - R.de(T - 0.5)); return { T, ell: l, err: Math.sqrt(R.e_l_err(T) ** 2 + R.e_s_err(T) ** 2 + (dl * tErr) ** 2), slope: dl }; };
+    if (R.T_m) { R.ell = at(R.T_m, R.T_m_err); bar('R9', 'the error of ell, with T_m\'s carried through, under a quarter of it', R.ell.err < 0.25 * R.ell.ell, `ell ${fx(R.ell.ell, 3)} +- ${fx(R.ell.err, 3)} kJ/mol at the estimate ${fx(R.T_m, 2)} K`); }
+    if (Number.isFinite(R.bound)) R.ell_bound = at(R.bound, 0.0);
+  }
+  // the row
+  if (R.alpha_s && R.alpha_l && R.ell && R.c_s && R.c_l && R.T_m) R.row = [R.alpha_s.alpha, R.alpha_l.alpha, R.ell.ell, R.c_s, R.c_l, R.T_m];
+  return R;
+}
+
+function unitRead() {
+  const scaled = [];
+  const R = reading((u) => { const j = get(u, false); if (j && j.scale !== 1) scaled.push(u); return j; });
+  if (scaled.length && !argv.includes('--trial')) throw new Error(`made at a scale other than 1: ${scaled.join(', ')}; these are trials of the program and no reading (--trial reads them as a trial)`);
+  begin('read');
+  say(`row5k read: kernel_s5k.wasm sha256 ${wasmSha()}`);
+  if (scaled.length) say(`A TRIAL: ${scaled.length} files were made at a scale other than 1. Nothing below is a reading.`);
+  for (const b of R.bars) say(`${b.part} ${verdict(b.ok)}: ${b.what}. ${b.text}`);
+  for (const n of R.notes) say(`note: ${n}`);
+  const names = ['alpha_s (A^2/ps)', 'alpha_l (A^2/ps)', 'ell (kJ/mol)', 'c_s (kJ/mol/K)', 'c_l (kJ/mol/K)', 'T_m (K)'];
+  const got = [R.alpha_s ? [R.alpha_s.alpha, R.alpha_s.alpha_err] : null, R.alpha_l ? [R.alpha_l.alpha, R.alpha_l.alpha_err] : null, R.ell ? [R.ell.ell, R.ell.err] : null,
+    R.c_s ? [R.c_s, R.c_s_err] : null, R.c_l ? [R.c_l, R.c_l_err] : null, R.T_m ? [R.T_m, R.T_m_err] : null];
+  say('the row            the model\'s            WATER\'s');
+  names.forEach((nm, i) => say(`${nm.padEnd(18)} ${(got[i] ? `${fx(got[i][0], 5)} +- ${fx(got[i][1], 5)}` : 'not read').padEnd(22)} ${WATER[i]}`));
+  if (Number.isFinite(R.bound)) say(`T_m's upper bound ${R.bound} K${R.ell_bound ? `; ell at the bound ${fx(R.ell_bound.ell, 3)} kJ/mol` : ''}`);
+  let front = null;
+  if (R.row) {
+    front = clockFront(R.row);
+    if (front.refused) say(`R10 MISSED: the clock refuses the row at ${front.refused} with code ${front.why}`);
+    else say(`R10 ${verdict(front.ok)}: the ice of a row within 0.5 composites of Neumann's at every read. lambda ${fx(front.lambda, 6)}; ${front.reads.length} reads, ticks ${front.reads[0].ticks} to ${front.reads[front.reads.length - 1].ticks}; the most apart ${fx(front.worst, 4)} composites; the 729 rows ${front.rowsEqual ? 'are' : 'are NOT'} one row by bits; at the last read ${fx(front.reads[front.reads.length - 1].ice, 4)} against ${fx(front.reads[front.reads.length - 1].neumann, 4)}`);
+  } else say('R10 not run: the row is not whole');
+  const held = R.bars.filter((b) => b.ok).length;
+  say(`bars: ${held} of ${R.bars.length} held`);
+  const plain = JSON.parse(JSON.stringify({ ...R, r1: undefined, e_s: undefined, e_l: undefined, de: undefined, e_s_err: undefined, par: R.par ? { x0: R.par.x0, a: R.par.a, b: R.par.b, c: R.par.c } : undefined }));
+  fs.writeFileSync(join(OUT, 'row.json'), JSON.stringify({ kernel_sha256: wasmSha(), water: WATER, ...plain, front }, null, 1) + '\n');
+}
+
+// ---- the units' list ------------------------------------------------------------------------------------------------
+const PARTS = {
+  R1: [['R1', unitR1]],
+  R2: [10, 5].flatMap((nz) => Array.from({ length: LAYINGS }, (_, k) => [`R2:${nz}:${k}`, () => unitR2(nz, k)])),
+  R3: [5, 10].map((nz) => [`R3:${nz}`, () => unitR3(nz)]),
+  R4: [['R4', unitR4]],
+  R5: [['R5', unitR5]],
+  R6: T_FRONT.map((T) => [`R6:${T}`, () => unitR6(T)]),
+  R8: T_FRONT.map((T) => [`R8:${T}`, () => unitR8(T)]),
+};
+if (process.argv[1] && fileURLToPath(import.meta.url) === fs.realpathSync(process.argv[1])) {
+  const all = Object.values(PARTS).flat();
+  if (UNIT === 'list') { for (const [u] of all) console.log(u); process.exit(0); }
+  if (UNIT === 'read') { unitRead(); process.exit(0); }
+  const run = PARTS[UNIT] ?? all.filter(([u]) => u === UNIT || u.startsWith(UNIT + ':'));
+  if (!run.length) { console.log('usage: node row5k.mjs <R1 | R2[:5|:10[:k]] | R3[:5|:10] | R4 | R5 | R6[:T] | R8[:T] | read | list> [--out DIR] [--scale S]'); process.exit(2); }
+  for (const [, f] of run) f();
+  process.exit(0);
+}

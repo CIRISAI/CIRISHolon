@@ -1,0 +1,14 @@
+row5k read: kernel_s5k.wasm sha256 03e34bb347d318cd2760048b362c3b9cbad03c17392ac8eec241e9e2a5121929
+R1 held: the parabola's lowest point lies inside the sides tried. side* 21.6566 A in 21 to 22.8 A; rise* 7.9982 A, 1.0661 of side* sqrt(3)/5
+R2 held: the slope from 40 to 80 K within 4% of 6 K_B. 0.05146 +- 0.00014 kJ/mol/K over 4 layings (1.0306, 1.0326, 1.0246, 1.0386 of 6 K_B = 0.04989): 1.0316 of it
+R2 held: the error of c_s under 3% of it. c_s 0.05660 +- 0.00103 kJ/mol/K over 4 layings (0.05740, 0.05897, 0.05419, 0.05584): 1.81%; by the blocks alone +- 0.00027
+note: R2: the bulk's energy at 40, 80, 120, 140 K: -44.9465 +- 0.0067, -42.8867 +- 0.0103, -40.7253 +- 0.0086, -39.5944 +- 0.0187 kJ/mol a molecule (the error of the mean of 4 layings; by the blocks alone 0.0005, 0.0012, 0.0030, 0.0044); one column's energy spreads between layings by 3.1, 2.4, 4.3, 21.5 kJ/mol at 5 cells and 8.5, 10.4, 10.8, 7.7 at 10
+the row            the model's            WATER's
+alpha_s (A^2/ps)   not read               115
+alpha_l (A^2/ps)   not read               14
+ell (kJ/mol)       not read               6
+c_s (kJ/mol/K)     0.05660 +- 0.00103     0.0375
+c_l (kJ/mol/K)     not read               0.075
+T_m (K)            not read               273
+R10 not run: the row is not whole
+bars: 3 of 3 held

@@ -1,0 +1,9 @@
+5 cells, side 22.8 A, laid at rise 7.562 A, 600 molecules
+   2 ps, bath 10 K: E/n -44.8435 kJ/mol at 17.61 K; spacing 7.5795 A; four neighbours inside 0.994
+   4 ps, bath 10 K: E/n -45.1871 kJ/mol at 11.16 K; spacing 7.5416 A; four neighbours inside 0.994
+   6 ps, bath 10 K: E/n -45.2387 kJ/mol at 10.19 K; spacing 7.5346 A; four neighbours inside 0.994
+   8 ps, bath 10 K: E/n -45.2457 kJ/mol at 10.02 K; spacing 7.5752 A; four neighbours inside 0.994
+  10 ps, bath 10 K: E/n -45.2466 kJ/mol at 9.98 K; spacing 7.5456 A; four neighbours inside 1.000
+  12 ps, bath 10 K: E/n -45.2461 kJ/mol at 10.01 K; spacing 7.5351 A; four neighbours inside 1.000
+  14 ps, bath 10 K: E/n -45.2461 kJ/mol at 10.01 K; spacing 7.5762 A; four neighbours inside 0.994
+  16 ps, bath 10 K: E/n -45.2470 kJ/mol at 10.01 K; spacing 7.5535 A; four neighbours inside 0.994

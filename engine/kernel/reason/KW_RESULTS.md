@@ -192,10 +192,27 @@ and both builds, 6 of 6 green: the largest |sum - 1| is 8.660e-15 (bound 3.031e-
 `dist` and `prob` 3.039e-16 of `prob` (bound 3.997e-15), both on the 5-byte table. `time` holds every count it prints
 against the module's own count of the bytes it read, and every sum against the native build's.
 
+The printed times are held too, since the attack found that no test read them. Every timed reading, WebAssembly's and the
+native build's, and every cold total lies between two brackets read by clock calls of their own, one opened before the
+clock and closed after it, one inside it; the slack is one nanosecond, the clock's step. Every median, lowest and highest
+is held by what it is, with no sort: one of the readings, none outside the range, more than half at or under the median and
+more than half at or over it. A cold total equals the sum of its five parts to the same step. The cold page's two ways
+read the same bits within the bound derived at `cold`. The bar's own readings were printed before these checks stood; the
+modules and the arithmetic are the same, and the quiet machine's readings passed them.
+
 `table_plants.sh`: the unmutated copy green on every test (three times), then 21 of 21 planted faults caught, each by a red
 test and none by a broken build, at cea6312f4. Two of the first run's were not caught, and each named a missing test: the logarithm's
 plant changed the module alone, where the two libraries are one, and changes both builds now; and a refused file's bytes
 stay the host's, which is tested now.
+
+After the attack the script holds 33 plants, and each of the 33 is caught by a red test. The twelve new ones include the
+attack's three (the median is the highest; the seconds halved; the compile left out of the cold time), which the earlier
+host passed as green. They ran in two ways on the 2.80 GHz processor: the 17 that change Rust through the script, one slot
+an item, its unmutated copy green in each of three parts (`mend/plants1.txt` to `plants3.txt`, `plant26.txt`); the 16 that
+change the host alone by the script's own lines on the built module (`mend/hostplants.sh`, `hostplants.txt`). The queue's
+three parts were stopped once their Rust plants were done, so no single run of the script holds all 33. The native tests
+are 4 of 4 green and `check` 6 of 6 on that processor, and both modules rebuilt from the mended tree are the timed
+modules byte for byte.
 
 ## Not claimed
 

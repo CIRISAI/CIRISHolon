@@ -12,7 +12,7 @@
   "what": "record",
   "name": "KE: the same counts read three more ways"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at 6ab01d32: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at 54ebda96: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6ab01d322c9e7e0264d8af9646fff4a361e0582c",
+     "commit": "54ebda96b133feb403be42466ea56a0302acbdb7",
      "path": "engine/kernel/briefs/REASON.md",
      "at": "part 6.3, KE"
     }

@@ -1,0 +1,243 @@
+;; Trial of S4p's pass: H times a state of a closed pair, N strings a spin, the state a symmetric N by N table.
+;; Lists are laid down by the harness; the module holds the pass alone.
+(module
+  (memory (export "memory") 1200)
+  (global $N (mut i32) (i32.const 0))       ;; strings a spin
+  (global $st (mut i32) (i32.const 0))      ;; bytes a row of a state
+  (global $n1 (mut i32) (i32.const 0))      ;; entries a row of the one-spin matrix, a multiple of 4
+  (global $ns (mut i32) (i32.const 0))      ;; singles a string
+  (global $nv (mut i32) (i32.const 0))      ;; empty orbitals a string
+  (global $np (mut i32) (i32.const 0))      ;; pairs of orbitals
+  (global $no (mut i32) (i32.const 0))      ;; orbitals
+  (global $sb (mut i32) (i32.const 0))      ;; bytes a row of slots, a multiple of 112
+  (global $aL (mut i32) (i32.const 0))
+  (global $aV (mut i32) (i32.const 0))
+  (global $aE (mut i32) (i32.const 0))
+  (global $aP (mut i32) (i32.const 0))
+  (global $aM (mut i32) (i32.const 0))
+  (global $aI (mut i32) (i32.const 0))
+  (global $aW (mut i32) (i32.const 0))
+  (global $aA (mut i32) (i32.const 0))
+  (global $aG (mut i32) (i32.const 0))
+  (global $aX (mut i32) (i32.const 0))
+  (global $aE2 (mut i32) (i32.const 0))    ;; the singles in rising i: 8 i u16, pair row bytes u16, sign i32; a row ends past every i
+  (global $eb (mut i32) (i32.const 0))     ;; bytes a row of them
+  (func (export "more") (param i32 i32) (global.set $aE2 (local.get 0)) (global.set $eb (local.get 1)))
+  (func (export "dims") (param i32 i32 i32 i32 i32 i32 i32 i32)
+    (global.set $N (local.get 0)) (global.set $st (local.get 1)) (global.set $n1 (local.get 2))
+    (global.set $ns (local.get 3)) (global.set $nv (local.get 4)) (global.set $np (local.get 5))
+    (global.set $no (local.get 6)) (global.set $sb (local.get 7)))
+  (func (export "bases") (param i32 i32 i32 i32 i32 i32 i32 i32 i32 i32)
+    (global.set $aL (local.get 0)) (global.set $aV (local.get 1)) (global.set $aE (local.get 2))
+    (global.set $aP (local.get 3)) (global.set $aM (local.get 4)) (global.set $aI (local.get 5))
+    (global.set $aW (local.get 6)) (global.set $aA (local.get 7)) (global.set $aG (local.get 8))
+    (global.set $aX (local.get 9)))
+
+  ;; row k of the one-spin part: X[k] = sum over the row's entries of value * C[l], four entries at a time
+  (func $one (param $k i32) (param $c i32)
+    (local $x i32) (local $l i32) (local $v i32) (local $t i32) (local $i i32)
+    (local $p0 i32) (local $p1 i32) (local $p2 i32) (local $p3 i32)
+    (local $v0 v128) (local $v1 v128) (local $v2 v128) (local $v3 v128)
+    (local.set $x (i32.add (global.get $aX) (i32.mul (local.get $k) (global.get $st))))
+    (memory.fill (local.get $x) (i32.const 0) (global.get $st))
+    (local.set $l (i32.add (global.get $aL) (i32.mul (local.get $k) (i32.shl (global.get $n1) (i32.const 1)))))
+    (local.set $v (i32.add (global.get $aV) (i32.mul (local.get $k) (i32.shl (global.get $n1) (i32.const 3)))))
+    (loop $four
+      (local.set $p0 (i32.add (local.get $c) (i32.mul (i32.load16_u (local.get $l)) (global.get $st))))
+      (local.set $p1 (i32.add (local.get $c) (i32.mul (i32.load16_u offset=2 (local.get $l)) (global.get $st))))
+      (local.set $p2 (i32.add (local.get $c) (i32.mul (i32.load16_u offset=4 (local.get $l)) (global.get $st))))
+      (local.set $p3 (i32.add (local.get $c) (i32.mul (i32.load16_u offset=6 (local.get $l)) (global.get $st))))
+      (local.set $v0 (v128.load64_splat (local.get $v)))
+      (local.set $v1 (v128.load64_splat offset=8 (local.get $v)))
+      (local.set $v2 (v128.load64_splat offset=16 (local.get $v)))
+      (local.set $v3 (v128.load64_splat offset=24 (local.get $v)))
+      (local.set $i (i32.const 0))
+      (loop $lane
+        (v128.store (i32.add (local.get $x) (local.get $i))
+          (f64x2.add (f64x2.add (f64x2.add (f64x2.add
+            (v128.load (i32.add (local.get $x) (local.get $i)))
+            (f64x2.mul (local.get $v0) (v128.load (i32.add (local.get $p0) (local.get $i)))))
+            (f64x2.mul (local.get $v1) (v128.load (i32.add (local.get $p1) (local.get $i)))))
+            (f64x2.mul (local.get $v2) (v128.load (i32.add (local.get $p2) (local.get $i)))))
+            (f64x2.mul (local.get $v3) (v128.load (i32.add (local.get $p3) (local.get $i))))))
+        (br_if $lane (i32.lt_u (local.tee $i (i32.add (local.get $i) (i32.const 16))) (global.get $st))))
+      (local.set $l (i32.add (local.get $l) (i32.const 8)))
+      (local.set $v (i32.add (local.get $v) (i32.const 32)))
+      (br_if $four (i32.lt_u (local.tee $t (i32.add (local.get $t) (i32.const 4))) (global.get $n1)))))
+
+  ;; the slots of string k: weights W[pq][slot] and the state's rows G[j][slot]
+  ;; slot 0 is k itself, slot m is its m-th single, pads are zero
+  (func $slots (param $k i32) (param $c i32)
+    (local $e i32) (local $pq i32) (local $w i32) (local $g i32) (local $m i32) (local $s f64) (local $plus i32)
+    (local $o i32) (local $r i32) (local $x i32) (local $a i32) (local $b i32) (local $j i32) (local $d i32)
+    (local $u v128) (local $v v128)
+    (local.set $e (i32.add (global.get $aE) (i32.mul (local.get $k) (i32.shl (global.get $ns) (i32.const 2)))))
+    (local.set $plus (i32.load16_u (i32.add (global.get $aP) (i32.shl (local.get $k) (i32.const 1)))))
+    ;; the weights
+    (local.set $w (global.get $aW))
+    (local.set $g (global.get $aI))
+    (loop $pair
+      (local.set $s (f64.const 0))
+      (local.set $o (i32.const 0))
+      (local.set $x (i32.load16_u (i32.add (global.get $aM) (i32.shl (local.get $k) (i32.const 1)))))
+      (loop $occ
+        (if (i32.and (i32.shr_u (local.get $x) (local.get $o)) (i32.const 1))
+          (then (local.set $s (f64.add (local.get $s) (f64.load (i32.add (local.get $g)
+            (i32.shl (i32.sub (i32.shr_u (i32.mul (i32.add (local.get $o) (i32.const 1)) (i32.add (local.get $o) (i32.const 2)))
+              (i32.const 1)) (i32.const 1)) (i32.const 3))))))))
+        (br_if $occ (i32.lt_u (local.tee $o (i32.add (local.get $o) (i32.const 1))) (global.get $no))))
+      (f64.store (local.get $w) (local.get $s))
+      (local.set $m (i32.const 0))
+      (loop $slot
+        (local.set $s (f64.load (i32.add (local.get $g)
+          (i32.shl (i32.load16_u offset=2 (i32.add (local.get $e) (i32.shl (local.get $m) (i32.const 2)))) (i32.const 3)))))
+        (if (i32.ge_u (local.get $m) (local.get $plus)) (then (local.set $s (f64.neg (local.get $s)))))
+        (f64.store offset=8 (i32.add (local.get $w) (i32.shl (local.get $m) (i32.const 3))) (local.get $s))
+        (br_if $slot (i32.lt_u (local.tee $m (i32.add (local.get $m) (i32.const 1))) (global.get $ns))))
+      (local.set $w (i32.add (local.get $w) (global.get $sb)))
+      (local.set $g (i32.add (local.get $g) (i32.shl (global.get $np) (i32.const 3))))
+      (br_if $pair (i32.lt_u (local.tee $pq (i32.add (local.get $pq) (i32.const 1))) (global.get $np))))
+    ;; the sum of the weights over every orbital, slot by slot
+    (local.set $m (i32.const 0))
+    (loop $slot
+      (local.set $u (v128.const f64x2 0 0))
+      (local.set $o (i32.const 0))
+      (loop $orb
+        (local.set $u (f64x2.add (local.get $u) (v128.load (i32.add (i32.add (global.get $aW) (local.get $m)) (i32.mul (global.get $sb)
+          (i32.sub (i32.shr_u (i32.mul (i32.add (local.get $o) (i32.const 1)) (i32.add (local.get $o) (i32.const 2))) (i32.const 1)) (i32.const 1)))))))
+        (br_if $orb (i32.lt_u (local.tee $o (i32.add (local.get $o) (i32.const 1))) (global.get $no))))
+      (v128.store (i32.add (global.get $aA) (local.get $m)) (local.get $u))
+      (br_if $slot (i32.lt_u (local.tee $m (i32.add (local.get $m) (i32.const 16))) (global.get $sb))))
+    ;; the rows, two slots at a time, two strings at a time
+    (local.set $m (i32.const 0))
+    (loop $two
+      (local.set $a (i32.add (local.get $c) (i32.mul (global.get $st)
+        (if (result i32) (local.get $m) (then (i32.load16_u (i32.add (local.get $e) (i32.shl (i32.sub (local.get $m) (i32.const 1)) (i32.const 2)))))
+          (else (local.get $k))))))
+      (local.set $b (i32.add (local.get $c) (i32.mul (global.get $st)
+        (if (result i32) (i32.lt_u (local.get $m) (global.get $ns)) (then (i32.load16_u (i32.add (local.get $e) (i32.shl (local.get $m) (i32.const 2)))))
+          (else (i32.const 0))))))
+      (local.set $d (i32.add (global.get $aG) (i32.shl (local.get $m) (i32.const 3))))
+      (local.set $j (i32.const 0))
+      (if (i32.lt_u (local.get $m) (global.get $ns))
+        (then
+          (loop $str
+            (local.set $u (v128.load (i32.add (local.get $a) (local.get $j))))
+            (local.set $v (v128.load (i32.add (local.get $b) (local.get $j))))
+            (v128.store (local.get $d) (i8x16.shuffle 0 1 2 3 4 5 6 7 16 17 18 19 20 21 22 23 (local.get $u) (local.get $v)))
+            (v128.store (i32.add (local.get $d) (global.get $sb))
+              (i8x16.shuffle 8 9 10 11 12 13 14 15 24 25 26 27 28 29 30 31 (local.get $u) (local.get $v)))
+            (local.set $d (i32.add (local.get $d) (i32.shl (global.get $sb) (i32.const 1))))
+            (br_if $str (i32.lt_u (local.tee $j (i32.add (local.get $j) (i32.const 16))) (global.get $st)))))
+        (else
+          (loop $str
+            (v128.store (local.get $d) (v128.load64_zero (i32.add (local.get $a) (local.get $j))))
+            (local.set $d (i32.add (local.get $d) (global.get $sb)))
+            (br_if $str (i32.lt_u (local.tee $j (i32.add (local.get $j) (i32.const 8))) (global.get $st))))))
+      (br_if $two (i32.le_u (local.tee $m (i32.add (local.get $m) (i32.const 2))) (global.get $ns)))))
+
+  ;; the two-spin part of row k, strings i up to k, added into the row of S: string j's slots are read once and
+  ;; every single i of j takes them against its pair's weights, three at a time, in rising i
+  (func $two (param $k i32) (param $s i32)
+    (local $j i32) (local $e i32) (local $f i32) (local $g i32) (local $h i32) (local $z i32) (local $sb i32) (local $lim i32)
+    (local $w0 i32) (local $w1 i32) (local $w2 i32) (local $y i32) (local $x i32) (local $q i32) (local $v f64) (local $u v128)
+    (local $g0 v128) (local $g1 v128) (local $g2 v128)
+    (local $a0 v128) (local $a1 v128) (local $a2 v128) (local $b0 v128) (local $b1 v128) (local $b2 v128)
+    (local $c0 v128) (local $c1 v128) (local $c2 v128)
+    (local.set $sb (global.get $sb))
+    (local.set $lim (i32.shl (local.get $k) (i32.const 3)))
+    (local.set $s (i32.add (local.get $s) (i32.mul (local.get $k) (global.get $st))))
+    (memory.fill (local.get $s) (i32.const 0) (global.get $st))
+    (local.set $h (global.get $aG))
+    (local.set $f (global.get $aE2))
+    (loop $str
+      (if (i32.le_u (local.get $j) (local.get $k)) (then
+        (local.set $u (v128.const f64x2 0 0)) (local.set $a0 (local.get $u))
+        (local.set $z (i32.const 0))
+        (loop $slot
+          (local.set $u (v128.load (i32.add (global.get $aA) (local.get $z))))
+          (local.set $x (i32.xor (i32.load16_u (i32.add (global.get $aM) (i32.shl (local.get $j) (i32.const 1))))
+            (i32.sub (i32.shl (i32.const 1) (global.get $no)) (i32.const 1))))
+          (block $done (loop $emp
+            (br_if $done (i32.eqz (local.get $x)))
+            (local.set $q (i32.ctz (local.get $x)))
+            (local.set $x (i32.and (local.get $x) (i32.sub (local.get $x) (i32.const 1))))
+            (local.set $u (f64x2.sub (local.get $u) (v128.load (i32.add (i32.add (global.get $aW) (local.get $z)) (i32.mul (local.get $sb)
+              (i32.sub (i32.shr_u (i32.mul (i32.add (local.get $q) (i32.const 1)) (i32.add (local.get $q) (i32.const 2))) (i32.const 1)) (i32.const 1)))))))
+            (br $emp)))
+          (local.set $a0 (f64x2.add (local.get $a0) (f64x2.mul (local.get $u) (v128.load (i32.add (local.get $h) (local.get $z))))))
+          (br_if $slot (i32.lt_u (local.tee $z (i32.add (local.get $z) (i32.const 16))) (local.get $sb))))
+        (local.set $y (i32.add (local.get $s) (i32.shl (local.get $j) (i32.const 3))))
+        (f64.store (local.get $y) (f64.add (f64.load (local.get $y))
+          (f64.add (f64x2.extract_lane 0 (local.get $a0)) (f64x2.extract_lane 1 (local.get $a0)))))))
+      (local.set $e (local.get $f))
+      (block $past (loop $three
+        (br_if $past (i32.gt_u (i32.load16_u (local.get $e)) (local.get $lim)))
+        (local.set $w0 (i32.add (global.get $aW) (i32.load16_u offset=2 (local.get $e))))
+        (local.set $w1 (i32.add (global.get $aW) (i32.load16_u offset=10 (local.get $e))))
+        (local.set $w2 (i32.add (global.get $aW) (i32.load16_u offset=18 (local.get $e))))
+        (local.set $g (local.get $h))
+        (local.set $z (i32.add (local.get $h) (local.get $sb)))
+        (local.set $a0 (v128.const f64x2 0 0)) (local.set $a1 (v128.const f64x2 0 0)) (local.set $a2 (v128.const f64x2 0 0))
+        (local.set $b0 (v128.const f64x2 0 0)) (local.set $b1 (v128.const f64x2 0 0)) (local.set $b2 (v128.const f64x2 0 0))
+        (local.set $c0 (v128.const f64x2 0 0)) (local.set $c1 (v128.const f64x2 0 0)) (local.set $c2 (v128.const f64x2 0 0))
+        (loop $lane
+          (local.set $g0 (v128.load (local.get $g)))
+          (local.set $g1 (v128.load offset=16 (local.get $g)))
+          (local.set $g2 (v128.load offset=32 (local.get $g)))
+          (local.set $a0 (f64x2.add (local.get $a0) (f64x2.mul (local.get $g0) (v128.load (local.get $w0)))))
+          (local.set $a1 (f64x2.add (local.get $a1) (f64x2.mul (local.get $g1) (v128.load offset=16 (local.get $w0)))))
+          (local.set $a2 (f64x2.add (local.get $a2) (f64x2.mul (local.get $g2) (v128.load offset=32 (local.get $w0)))))
+          (local.set $b0 (f64x2.add (local.get $b0) (f64x2.mul (local.get $g0) (v128.load (local.get $w1)))))
+          (local.set $b1 (f64x2.add (local.get $b1) (f64x2.mul (local.get $g1) (v128.load offset=16 (local.get $w1)))))
+          (local.set $b2 (f64x2.add (local.get $b2) (f64x2.mul (local.get $g2) (v128.load offset=32 (local.get $w1)))))
+          (local.set $c0 (f64x2.add (local.get $c0) (f64x2.mul (local.get $g0) (v128.load (local.get $w2)))))
+          (local.set $c1 (f64x2.add (local.get $c1) (f64x2.mul (local.get $g1) (v128.load offset=16 (local.get $w2)))))
+          (local.set $c2 (f64x2.add (local.get $c2) (f64x2.mul (local.get $g2) (v128.load offset=32 (local.get $w2)))))
+          (local.set $w0 (i32.add (local.get $w0) (i32.const 48)))
+          (local.set $w1 (i32.add (local.get $w1) (i32.const 48)))
+          (local.set $w2 (i32.add (local.get $w2) (i32.const 48)))
+          (br_if $lane (i32.lt_u (local.tee $g (i32.add (local.get $g) (i32.const 48))) (local.get $z))))
+        (local.set $a0 (f64x2.add (f64x2.add (local.get $a0) (local.get $a1)) (local.get $a2)))
+        (local.set $y (i32.add (local.get $s) (i32.load16_u offset=0 (local.get $e))))
+        (local.set $v (f64.mul (f64.convert_i32_s (i32.load offset=4 (local.get $e)))
+          (f64.add (f64x2.extract_lane 0 (local.get $a0)) (f64x2.extract_lane 1 (local.get $a0)))))
+        (f64.store (local.get $y) (f64.add (f64.load (local.get $y)) (local.get $v)))
+        (local.set $b0 (f64x2.add (f64x2.add (local.get $b0) (local.get $b1)) (local.get $b2)))
+        (local.set $y (i32.add (local.get $s) (i32.load16_u offset=8 (local.get $e))))
+        (local.set $v (f64.mul (f64.convert_i32_s (i32.load offset=12 (local.get $e)))
+          (f64.add (f64x2.extract_lane 0 (local.get $b0)) (f64x2.extract_lane 1 (local.get $b0)))))
+        (f64.store (local.get $y) (f64.add (f64.load (local.get $y)) (local.get $v)))
+        (local.set $c0 (f64x2.add (f64x2.add (local.get $c0) (local.get $c1)) (local.get $c2)))
+        (local.set $y (i32.add (local.get $s) (i32.load16_u offset=16 (local.get $e))))
+        (local.set $v (f64.mul (f64.convert_i32_s (i32.load offset=20 (local.get $e)))
+          (f64.add (f64x2.extract_lane 0 (local.get $c0)) (f64x2.extract_lane 1 (local.get $c0)))))
+        (f64.store (local.get $y) (f64.add (f64.load (local.get $y)) (local.get $v)))
+        (local.set $e (i32.add (local.get $e) (i32.const 24)))
+        (br $three)))
+      (local.set $f (i32.add (local.get $f) (global.get $eb)))
+      (local.set $h (i32.add (local.get $h) (local.get $sb)))
+      (br_if $str (i32.lt_u (local.tee $j (i32.add (local.get $j) (i32.const 1))) (global.get $N)))))
+
+  ;; S = H C
+  (func (export "sigma1") (param $c i32) (local $k i32)
+    (loop $r (call $one (local.get $k) (local.get $c))
+      (br_if $r (i32.lt_u (local.tee $k (i32.add (local.get $k) (i32.const 1))) (global.get $N)))))
+  (func (export "sigma2") (param $c i32) (param $s i32) (local $k i32)
+    (loop $r (call $slots (local.get $k) (local.get $c)) (call $two (local.get $k) (local.get $s))
+      (br_if $r (i32.lt_u (local.tee $k (i32.add (local.get $k) (i32.const 1))) (global.get $N)))))
+  (func (export "join") (param $s i32) (local $k i32) (local $i i32) (local $v f64) (local $x i32) (local $y i32) (local $p i32) (local $q i32)
+    (loop $r
+      (local.set $i (i32.const 0))
+      (local.set $x (i32.add (global.get $aX) (i32.mul (local.get $k) (global.get $st))))
+      (local.set $y (i32.add (global.get $aX) (i32.shl (local.get $k) (i32.const 3))))
+      (local.set $p (i32.add (local.get $s) (i32.mul (local.get $k) (global.get $st))))
+      (local.set $q (i32.add (local.get $s) (i32.shl (local.get $k) (i32.const 3))))
+      (loop $c
+        (local.set $v (f64.add (f64.load (local.get $p)) (f64.add (f64.load (local.get $x)) (f64.load (local.get $y)))))
+        (f64.store (local.get $p) (local.get $v))
+        (f64.store (local.get $q) (local.get $v))
+        (local.set $x (i32.add (local.get $x) (i32.const 8))) (local.set $p (i32.add (local.get $p) (i32.const 8)))
+        (local.set $y (i32.add (local.get $y) (global.get $st))) (local.set $q (i32.add (local.get $q) (global.get $st)))
+        (br_if $c (i32.le_u (local.tee $i (i32.add (local.get $i) (i32.const 1))) (local.get $k))))
+      (br_if $r (i32.lt_u (local.tee $k (i32.add (local.get $k) (i32.const 1))) (global.get $N))))))

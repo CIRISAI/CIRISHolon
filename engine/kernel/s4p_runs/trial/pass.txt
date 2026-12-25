@@ -1,0 +1,15 @@
+dense check, 5 orbitals, 3 a spin: worst miss 1.3322676295501878e-15 largest entry 1.5801849191473079
+strings 1001 entries a row 312 singles 40 slot bytes 336 memory MB 27.0
+one-spin ms 79.1 two-spin ms 295.1 join ms 3.9 least pass 369.4
+dense check, 5 orbitals, 3 a spin: worst miss 1.3322676295501878e-15 largest entry 1.5801849191473079
+strings 1001 entries a row 312 singles 40 slot bytes 336 memory MB 27.0
+one-spin ms 77.7 two-spin ms 284.4 join ms 4.0 least pass 359.1
+dense check, 5 orbitals, 3 a spin: worst miss 1.3322676295501878e-15 largest entry 1.5801849191473079
+strings 1001 entries a row 312 singles 40 slot bytes 336 memory MB 27.0
+one-spin ms 76.6 two-spin ms 939.7 join ms 3.9 least pass 992.8
+dense check, 5 orbitals, 3 a spin: worst miss 1.3322676295501878e-15 largest entry 1.5801849191473079
+strings 1001 entries a row 312 singles 40 slot bytes 336 memory MB 27.0
+one-spin ms 74.6 two-spin ms 288.3 join ms 3.8 least pass 358.3
+dense check, 5 orbitals, 3 a spin: worst miss 1.3322676295501878e-15 largest entry 1.5801849191473079
+strings 1001 entries a row 312 singles 40 slot bytes 336 memory MB 27.0
+one-spin ms 79.3 two-spin ms 284.1 join ms 3.9 least pass 362.0

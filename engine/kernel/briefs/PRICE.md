@@ -94,8 +94,9 @@ which stays not run; any change to an earlier module, pin or text.
   reads 0.949 [14] at frame 8 and one made once 0.986 [10], against 0.920 [19] renewed at every close (the whole
   energy as the price, rule 1 at 216 marks: `e4_r1_216_every4.log`, `e4_r1_216_once.log`,
   `e4_r1_216_forms.log`).
-- *Memory.* 1,440 molecules is the flow module's size: 1,440 rows of 64 bytes and 1,440 i32 of order, in two
-  pages above the flow's 1,179.
+- *Memory.* 1,440 molecules is the flow module's size: 1,440 rows of 64 bytes and 1,440 i32 of order, in pages
+  1180 and 1181. Page 1179, between the flow's end and them, is the bench module's (`briefs/BENCH.md`), so one
+  module can hold the flow's three siblings with no address moved.
 
 ## 3. Choices made here
 
@@ -149,17 +150,18 @@ Each is the research lead's to overrule.
 unchanged (`src_s5/99_water5.wat`, `src_s5/9a_table5.wat`, `src_s5/9b_table5b.wat`, `src_s5w/9c_walk5.wat`,
 `src_s5t/9d_clock5.wat`, `src_s5p/9e_phase5.wat`, `src_s5f/9f_flow5.wat`) and `src_s5q/9h_price5.wat`, built by
 `build_s5q.sh` as `build_s5f.sh` builds the flow module. The memory fragment is the flow's with memory
-`1181 1181` and, above the flow's pages:
+`1182 1182` and, above the flow's pages and the page left to the bench:
 
 | base | region | bytes |
 |---|---|---|
-| `$QW5` 0x49B0000 | the price's words (B2) | 4,096 |
-| `$QROW5` 0x49B1000 | the candidates: up to 1,440 rows of 64 bytes (B3) | 92,160 |
-| `$QORD5` 0x49C8000 | the order: up to 1,440 i32 | 5,760 |
+| `$QW5` 0x49C0000 | the price's words (B2) | 4,096 |
+| `$QROW5` 0x49C1000 | the candidates: up to 1,440 rows of 64 bytes (B3) | 92,160 |
+| `$QORD5` 0x49D8000 | the order: up to 1,440 i32 | 5,760 |
 
-ending at 0x49C9680; 1,181 pages end at 0x49D0000. With no `q_*` call every other export does on this module
-what it does on the flow's, to the bit. No `q_*` function writes a byte below 0x49B0000 but the `afine` word
-(offset 24) of MOL5's rows. `m_boot` and the inits do not touch the price's regions. The fragment follows
+ending at 0x49D9680; 1,182 pages end at 0x49E0000. Page 1179, 0x49B0000 to 0x49C0000, is in this module's
+memory, named by no base of it, written by no function of it and all zeros. With no `q_*` call every other
+export does on this module what it does on the flow's, to the bit. No `q_*` function writes a byte below
+0x49C0000 but the `afine` word (offset 24) of MOL5's rows. `m_boot` and the inits do not touch the price's regions. The fragment follows
 `WAT_STYLE.md`; it calls `$m_lowest`, `$m_member`, `$m_after`, `$m_centre`, `$m_image`, `$m_dot`, `$m_beyond`,
 `$m_mol`, `$m_row`, `$m_nsites`, `$m_mass`, `$m_site` and `$m_fnv_on`, and no function of a later fragment.
 
@@ -293,7 +295,7 @@ session's running; the medians are read.
 |---|---|
 | Q0 the referee | (a) every pin file from `pins5.json` to `pins5f.json`, written again by the changed referee, is byte-unchanged, and `pins5q.json` is what this layer computes; (b) for every candidate of every call of `price5`, `rows5` and `book5`, `abs(ke − (kt + kr)) ≤ (18·work + 16)·2^−52·ke`, `kr` the energy of each site's `u` about its member's `U`, formed in the test's own text (three sums of positive terms, at most 36 roundings a site between them at 2^−53 each, and 16 for a member's divisions); (c) B6's comparison is a total order on every call's rows (every pair one way, every triple transitive, in the test's whole numbers) and the library sort's sequence is the selection's |
 | Q1 bits | the module equals the referee's pins after every call of every script of B10 |
-| Q2 nothing moved | the six older modules and their fragments are the committed bytes (`pins5q.sha256`); `gate5f.mjs --no-cost` on `kernel_s5q.wasm` reads F1 to F12 green (its F13 is the flow module's regime, 1,179 pages and its own exports; this module's is Q10); across each `q_alloc` call of `price5`, `rows5` and `refuse` the memory below 0x49B0000 changes in no byte but MOL5's `afine` words, and across a refused call no byte of the memory changes but `qrefusals` and `qwhy` |
+| Q2 nothing moved | the six older modules and their fragments are the committed bytes (`pins5q.sha256`); `gate5f.mjs --no-cost` on `kernel_s5q.wasm` reads F1 to F12 green (its F13 is the flow module's regime, 1,179 pages and its own exports; this module's is Q10); across each `q_alloc` call of `price5`, `rows5` and `refuse` the memory below 0x49C0000 changes in no byte but MOL5's `afine` words, and across a refused call no byte of the memory changes but `qrefusals` and `qwhy`; after every script page 1179 (0x49B0000 to 0x49C0000) and every byte from 0x49D9680 to the memory's end are 0 |
 | Q3 the energy is the hand-over's | `book5`: at each call with a hand-over row, the row's quantity is `Σ ke` over the candidates coarse and taken less `Σ ke` over those fine, not taken and not held, within `(14·n5 + 16)·2^−52·max(abs(ekin5), abs(ekin5 + epot5))`. In units of 2^−53: the hand-over's two kinetic sums and the gate's sum, at most `3·n5` terms each, one rounding a term in the sum and eight in all in a sum's products (`9·n5 + 24`); the momentum a carriage's rounded velocity leaves over, six a site of the largest composite (at most `18·n5`); the two sums with the potential and the rounding of `u` (6). Scratch: 5.27e-12 against 9.68e-10; an oxygen mass of 15.999 for 15.9994 reads 4.9e-3 |
 | Q4 the order and the spend | at every call of `price5`, `rows5`, `book5`, `ends5` and `cap5`, from the module's `first`, `g`, `dist`, `work`, `read`, `held`, in the gate's whole numbers and a sort of its own: the order, every `take`, `qspent`, `qheld`, `qover`, `qtaken` and the return; every molecule's `afine` is its composite's `take` |
 | Q5 the rows | at every call of the same scripts, formed again by the gate from MOL5, the header, R5, V5, RELV5 and the type rows: `first`, `g`, `work`, `coarse`, `held`; `ke` and `kt` in B5's order, equal by bits; `read` |
@@ -301,7 +303,7 @@ session's running; the medians are read.
 | Q7 the two ends | `ends5(r)`: after each of the 16 frames `m_state_digest` is the unframed run's, `qtaken = qn` and `m_transitions` is 0; `q_alloc(1, 0)` takes the held and no other: `qspent = qheld = qover`, 0 under rule 3 |
 | Q8 the cap | `cap5`, on both instances: every call returns; after the write candidate j's `read` is 2^40, `qcap` is 1, j stands first of the candidates not held, and every other candidate's row but `take` is what the first call wrote |
 | Q9 the refusals | `refuse`: every return, `q_why` and `q_refusals` as B10 counts them, and `q_digest` unchanged by each refused call |
-| Q10 regime | no imports; the validator's flags pass; memory `1181 1181`; every base B1's; every region pairwise disjoint and inside the memory; the exports are the flow's 128 and the twelve `q_*` of B8 and B9 |
+| Q10 regime | no imports; the validator's flags pass; memory `1182 1182`; every base B1's; every region pairwise disjoint and inside the memory; the exports are the flow's 128 and the twelve `q_*` of B8 and B9 |
 | Q11 the worth | `worth5`, read once (§6): in every arm `m_refusals` is 0 and P's `q_spent ≤ s` at every call; O(432) under rule 1 reads `d(h) = 0.0` at every read; and at each of the five pairs (r, B): (a) at frame 8 at least 15 of the 20 starts have `d_P < d_O`; (b) on the medians over the starts at frame 8, `d_O(B + 72) < d_O(B)`, and `worth(B)` (§2) is above 0 and above the mean of `q_spent` over P(B)'s 640 calls of selector 1 less its mean over O(B)'s 640 calls |
 | Q12 cost | the median wall time of a `q_alloc(1, s)` call over that of a frame is under `worth(216)/216` of Q11's rule 3: a price that costs more marks than it is worth is no gain |
 
@@ -314,7 +316,7 @@ from the order; the held not counted in `qspent`; the spend stopped at the first
 mark written on the lowest member alone; `dist` without the reduction in x; three sites read for every molecule;
 `mass[1]` read for site 2; rule 2 not refused; a refused call storing the selector; selector 1 reading 1 for every
 candidate. Three more, so that each part of Q2 and Q12 has a fault that turns it red: an older module with one byte
-changed; the price's words placed at the flow's last region, read with `gate5f.mjs`; an idle loop in every call,
+changed; the price's words placed at 0x49B0000, in the page left to the bench; an idle loop in every call,
 read with the cost.
 
 ## 6. First measurements

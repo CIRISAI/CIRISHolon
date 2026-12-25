@@ -604,6 +604,21 @@ cargo run -q --release -p holon-kernel-ref --example pin5f 2>/dev/null >/dev/nul
   && ok "the kernel, S5f: the committed kernel_s5f.wasm meets the referee's pins (pins5f.sha256; S5f 13 tests, F14 a quiet-machine run)" \
   || no "the kernel, S5f: the committed kernel_s5f.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5f; cd kernel; sha256sum -c pins5f.sha256; node gate5f.mjs --no-cost)"
 
+# S5k (2026-12-25, build mode; kernel/briefs/BENCH.md): the bench, the kernel's own molecules laid as a column of ice
+# with layers of it held at set temperatures, their heat counted and the temperature read in bins. A build, with no
+# stake (CLAUDE.md, "How a build runs"; kernel/S5K_RESULTS.md; standard/registry/kernel.water_bench.json). The
+# referee's K0 is in the holon-kernel-ref tests above. pin5k writes pins5k.json and the ice table's fragment again;
+# pins5k.sha256 holds them, the six older modules with their fragments and the bench module, kernel_s5k.wasm, which
+# kernel/build_s5k.sh builds from the flow module's seven fragments, unchanged, and kernel/src_s5k/ on a memory of
+# 1,180 pages. gate5k.mjs reads K1 to K8 and K10 on the committed modules, the flow's gate on the bench module among
+# them; K9, the cost, is a quiet-machine run (--no-cost). The row the bench was built to measure is not read.
+cargo run -q --release -p holon-kernel-ref --example pin5k 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5k.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate5k.mjs --no-cost 2>/dev/null | grep -q '^S5k kernel tests: 9/9 (K9 not read)$'); } \
+  && ok "the kernel, S5k: the committed kernel_s5k.wasm meets the referee's pins (pins5k.sha256; S5k 9 tests, K9 a quiet-machine run)" \
+  || no "the kernel, S5k: the committed kernel_s5k.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5k; cd kernel; sha256sum -c pins5k.sha256; node gate5k.mjs --no-cost)"
+
 # The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
 # by digest; standard/registry/kernel.stake_s5r.json, kernel.stake_s5m.json and kernel.stake_s5w.json name these). A kernel stake is the
 # last section of SCAFFOLD.md at its freeze commit, and an amendment the last section of kernel/SPEC_S5.md at its

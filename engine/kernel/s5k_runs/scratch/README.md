@@ -18,6 +18,7 @@ these files. A program runs from this folder as `node <name> <arguments>`.
 | `s7_drift.mjs <scene> <T> <ps> <dt ...>` | the slope of the energy with the bath off, against the step | `d1.txt` to `d4.txt` |
 | `s8_column.mjs <a> <cells up> <T list> <ps>` | the ice column of 5 by 3 cells across, held cold | `col.txt` |
 | `s9_heat.mjs <a> <cells up> <T to settle> <T> <ps> <every ps>` | the column at a temperature: the share with four neighbours by height over time | `h160.txt`, `h200.txt`, `h240.txt`, `h350.txt` |
+| `s10_bulk.mjs <kernel folder> <T> <ps to settle> <ps read> <side ...>` | written after the build and after R1's reading, and the one program here on the bench module (`kernel_s5k.wasm`, through `scripts5k.mjs`): columns of 5 and of 10 cells at each side, their energy a molecule, the rise each takes, the share with four neighbours inside, and the two columns' difference over 600 molecules, the part without the two ends. Run as `node s10_bulk.mjs ../.. 60 6 6 21.3 21.6 21.9 22.2 22.5 22.8` | `bulk60.txt` |
 
 `look.txt`'s first line prints an energy of -59.779: the film's energy from the scene's init over the slab's count,
 read before any step of the slab. It is no reading of the ice.

@@ -2,7 +2,10 @@
 # KU's planted faults (examples/text_arg/text_arg.rs, examples/held/held.rs, examples/kr.rs, examples/kq.rs; tests/ku.rs): each one must turn a
 # test of tests/ku.rs red.
 #
-# usage: CARGO_TARGET_DIR=<target dir> [SLOT=<slot wrapper>] engine/crates/holon-reason-train/plants_ku.sh
+# usage: CARGO_TARGET_DIR=<target dir> [SLOT=<slot wrapper>] [PLANTS="<name> ..."] engine/crates/holon-reason-train/plants_ku.sh
+#
+# With PLANTS set, only the faults it names are planted (the unmutated tree is still run first) and the count is of
+# those; a name in PLANTS that no fault has stops the script.
 #
 # The files mutated must be committed and clean. The unmutated tree is run first and must be green. For each fault one
 # file is mutated in place (an exact string that must occur exactly once in it, else the script stops); the two
@@ -55,8 +58,11 @@ echo "unmutated tree: green"
 
 N=0
 CAUGHT=0
+SEEN=" "
 plant() {
   local name="$1" file="$2" old="$3" new="$4"
+  SEEN="$SEEN$name "
+  if [ -n "${PLANTS:-}" ] && [[ " $PLANTS " != *" $name "* ]]; then return 0; fi
   N=$((N + 1))
   mutate "$file" "$old" "$new"
   if tests "$name"; then
@@ -164,6 +170,14 @@ plant held-verdict-swapped examples/kr.rs \
 plant held-leftout-none examples/kr.rs \
   '.filter(|&i| !found[i]).collect();' \
   '.collect();'
+# kr held's second file counted on the counted text, not on TinyStories-valid: the ablated cell is the counted text's
+# own cell again
+plant held-on-counted-text examples/kr.rs \
+  'held::second_file(&valid, c)' \
+  'held::second_file(&cx.train, c)'
 
+for p in ${PLANTS:-}; do
+  [[ "$SEEN" == *" $p "* ]] || { echo "PLANTS names $p, which is no fault of this script" >&2; exit 2; }
+done
 echo "$CAUGHT of $N caught"
 [ "$CAUGHT" = "$N" ]

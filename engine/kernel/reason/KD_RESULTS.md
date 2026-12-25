@@ -16,10 +16,13 @@ Bits a character on the 400 scoring windows (128 predicted bytes a window, `trai
 `kernel_rsn.wasm` (sha256 e791058e...317ec). Twin: `kproc::Tables::nats`. Pair: K0's byte-pair table counted on
 TinyStories-valid, each count plus one half, 3.3095585586 on the same windows. `d` is the pair table's bits less the
 kernel's, window by window; SE its standard error. Bytes a second: the kernel's calls with the host's softmax and the
-bits of each byte, the median of seven readings of 300,000 bytes in Node v22.24.0 on one core of this machine at a
-load of 10 to 11 on four cores (KS below); a speed is a shape's, so it is read on the 6,000-step tables.
+bits of each byte (in parentheses the kernel's calls alone), the median of seven readings of 300,000 bytes in Node
+v22.24.0 on one core of the `Intel(R) Xeon(R) Processor @ 2.10GHz` this machine had before the restart of 02:11 UTC
+on 2026-12-25 (its model and stepping were not printed then, and that processor is gone), at a load of 10 to 11 on
+four cores (KS below); a speed is a shape's, so it is read on the 6,000-step tables. The same seven readings on a
+quiet core of the processor the machine has now are printed under KS below.
 
-| shape | steps | bits, kernel | bits, twin | kernel less twin | `d` (SE) | numbers held | multiply-adds a byte | bytes a second (kernel alone) |
+| shape | steps | bits, kernel | bits, twin | kernel less twin | `d` (SE) | numbers held | multiply-adds a byte | bytes a second with softmax (kernel alone), Xeon 2.10 GHz |
 |---|---|---|---|---|---|---|---|---|
 | mode 0, k 30, n 1 | 1,500 | 2.7733468355 | 2.7733468355 | 0 | +0.5362 (0.0086) | 20,296 | 8,580 | |
 | mode 0, k 30, n 1 | 6,000 | 2.7478171148 | 2.7478171148 | 0 | +0.5617 (0.0091) | 20,296 | 8,580 | 76,954 (100,976) |
@@ -29,6 +32,13 @@ load of 10 to 11 on four cores (KS below); a speed is a shape's, so it is read o
 | mode 0, k 30, n 15 | 6,000 | 2.9269607642 | 2.9269607642 | 0 | +0.3826 (0.0065) | 20,296 | 21,180 | 34,730 (38,286) |
 | mode 1, k 32, P 1, n 1 | 1,500 | 2.7242312346 | 2.7242312346 | -4.4e-16 | +0.5853 (0.0093) | 17,728 | 9,216 | |
 | mode 1, k 32, P 1, n 1 | 6,000 | **2.7106818080** | 2.7106818080 | -4.4e-16 | **+0.5989 (0.0095)** | 17,728 | 9,216 | 53,096 (73,734); repeats 54,833 (80,508) and 48,859 (61,839) |
+
+The rate of each shape is the least bits at 300 steps on 400 held-out windows of the training text among the four
+rates named before the sweep, 3e-3, 1e-2, 3e-2 and 1e-1 (`/home/user/runs/kd/sweep_*.txt`): 1e-1 for mode 0 at
+`n` = 1 (2.8511) and for mode 1 (2.7485), 3e-2 at `n` = 5 (2.9337), 1e-2 at `n` = 15 (3.2577; 1e-1 gave NaN there).
+For the two shapes at 1e-1 the chosen rate is the largest named, so their bits are read at the grid's edge and a rate
+above 1e-1 is unread. The sweep at 3e-1 on the training text's held-out windows, for those two shapes, is owed for the
+pursuit. The bar is untouched: the rates were named before the sweep.
 
 The windows file is checked byte for byte against the trainer's 400 scoring windows by `kjoin`. No call was refused
 on any cell (`refusals: step 0, logits 0`). Every one of the 400 windows of every cell is inside its own bound, `e (745 + 518 m)` with `m`
@@ -52,9 +62,25 @@ lower. The process alone is off the frontier; that fired KG (part 6.3, row KG).
 |---|---|---|
 | KD: at one cell at least, the process alone under K0's pair table by more than three times the SE of the paired difference, by the kernel's own calls | part 6.3, row KD | **met at 8 of 8 cells**; the least is 58.4 SE (mode 0, n 15, 1,500 steps), the most 63.1 SE (mode 1, k 32, 6,000 steps) |
 | line of pursuit: the process alone under the pair table by 0.3 bits or more | part 6.3, "The pursuit" | **met at 8 of 8 cells**, 0.3587 to 0.5989. Its pursuit: `k` at 9, 15 and 30 against `n` at 1, 5 and 15, each point scored by the kernel; the orchestrator's to queue |
-| KS here: the median on trained tables at `n` = 1 at or over the lowest of seven readings on drawn tables of the same shape | part 6.3, row KS (fd1d9bf3) | mode 0, k 30: **met**, 76,954 against 57,035 with the softmax (100,976 against 77,959 alone). Mode 1, k 32, three pairs: first pair **missed**, 53,096 against 58,369 (73,734 against 80,559 alone); the two repeats, drawn and trained interleaved, **met**, 54,833 against 33,494 and 48,859 against 40,917. The drawn medians of the same tables read 69,446, 36,231 and 52,398 across the three pairs: the spread is the machine's load (10 to 11 on four cores, three training runs and other lanes beside it), not the tables. No table holds a zero or a subnormal number (17,728 and 20,296 entries checked) |
-| R33's: within a factor of two of 112,486 bytes a second at `n` = 1 (at or over 56,243), with the softmax | the task's brief | mode 0, k 30: **met**, 76,954. Mode 1, k 32: **not met**, 53,096, 54,833 and 48,859, at a load of 10 to 11 where 112,486 was read beside three training runs |
-| the phone: over 20,000 bytes a second steady at `n` = 1, the first 2,000 bytes inside 100 ms from cold | part 6.3, row KS | on this machine's Chromium (HeadlessChrome 159), not a phone: steady 50,382 at a desktop's size and 59,702 under a Pixel 7's emulation, **met**; cold 174 ms and 132 ms, **not met** here, of which compiling the module took 64 and 50 ms and the 2,000 bytes 73 and 62 ms at that load. The research lead's phone reads the page itself |
+| KS here: the median on trained tables at `n` = 1 at or over the lowest of seven readings on drawn tables of the same shape | part 6.3, row KS (fd1d9bf3) | Xeon 2.10 GHz (before the restart), load 10 to 11: mode 0, k 30: **met**, 76,954 against 57,035 with the softmax (100,976 against 77,959 alone). Mode 1, k 32, three pairs: first pair **missed**, 53,096 against 58,369 (73,734 against 80,559 alone); the two repeats, drawn and trained interleaved, **met**, 54,833 against 33,494 and 48,859 against 40,917. The drawn medians of the same tables read 69,446, 36,231 and 52,398 across the three pairs: the spread is the machine's load (10 to 11 on four cores, three training runs and other lanes beside it), not the tables. No table holds a zero or a subnormal number (17,728 and 20,296 entries checked). Beside it, replacing nothing: the orchestrator's quiet readings by the same command on the `Intel(R) Xeon(R) Processor @ 2.80GHz`, model 85, stepping 7, load 0.8 to 1.1 (`/home/user/runs/quiet/1225/ks_kd_m1_k32_P1_n1.s9.6000.ks.json`, `ks_drawn_m1_k32_P1_n1.ks.json`, `ks_kd_m0_k30_P5_n1.s9.6000.ks.json`, `ks_drawn_m0_k30_P5_n1.ks.json`): mode 1, k 32 **met**, 64,855 against the drawn tables' lowest 29,483 (drawn median 58,009); mode 0, k 30 **met**, 70,785 against 30,038 (drawn median 52,127) |
+| R33's: within a factor of two of 112,486 bytes a second at `n` = 1 (at or over 56,243), with the softmax; 112,486 was read on the Xeon 2.10 GHz | the task's brief | Xeon 2.10 GHz, load 10 to 11: mode 0, k 30: **met**, 76,954. Mode 1, k 32: **not met**, 53,096, 54,833 and 48,859. The bar stands as read there. Beside it, on the Xeon 2.80 GHz (model 85, stepping 7) at load 0.8 to 1.1, the orchestrator's quiet medians read against the same 56,243: mode 1, k 32 64,855 and mode 0, k 30 70,785, both over it (a number read on the other processor, so this is no reading of the bar). At a load of 10 or more one table's medians move by about a factor of two between runs: on the 2.10 GHz the drawn mode-1 medians read 69,446, 36,231 and 52,398 (1.9 times from least to most); on the 2.80 GHz the verifier's three trained mode-1 medians at load 11 to 14 read 24,515, 20,454 and 18,517 and the drawn 21,672 (`/tmp/claude-0/s/395866784658/scratchpad/ver2/ks_m1_*.json`), 2.6 to 3.5 times under the quiet 64,855 |
+| the phone: over 20,000 bytes a second steady at `n` = 1, the first 2,000 bytes inside 100 ms from cold | part 6.3, row KS | on this machine's Chromium (HeadlessChrome 159) on the Xeon 2.10 GHz, not a phone: steady 50,382 at a desktop's size and 59,702 under a Pixel 7's emulation, **met**; cold 174 ms and 132 ms, **not met** here, of which compiling the module took 64 and 50 ms and the 2,000 bytes 73 and 62 ms at that load. The research lead's phone reads the page itself |
+
+## Beside it, an arm's forward in WebAssembly (lane/wasmarm, not merged here)
+
+KS's second half is on lane/wasmarm (`engine/crates/holon-reason-wasm`, host `engine/kernel/reason/arm_time.mjs`;
+plain build sha256 774fd8dd..., simd128 c5ad94b6...; findings there in `engine/kernel/reason/ARM_WASM_RESULTS.md`).
+Its `time` runs whole-window forwards on consecutive 129-byte windows: one forward gives 128 predictions, the
+softmax is inside it (the forward returns probabilities), and nothing carries from one window to the next; its rate is
+`128 x forwards / seconds`. Read on the Xeon 2.10 GHz at load 2.7 to 4.6, three readings of 20 s each
+(`/home/user/targets/wasmarm/out/time.log`), medians: arm (a) 1,590.5 bytes a second with simd128 (1,563.9 to
+1,669.0) and 556.7 plain (501.5 to 596.9); arm (b) 1,680.0 with simd128 and 612.4 plain. The kernel with the softmax on
+the same processor reads 112,486 (part 6.3, drawn tables, `k` = 30, `n` = 1): arm (a)'s whole-window rate is 71 times
+under it with simd128 and 202 times plain. On a stream the arm pays 424,943,616 multiply-adds a byte (part 6.3: a
+sliding window keeps nothing), one forward a byte, so a streaming arm (a) in WebAssembly runs at about 1,590.5 / 128 =
+12.4 bytes a second with simd128 and 4.3 plain on that processor, about 9,000 times under the kernel. The verifier's
+readings of arm (a) with simd128 on the same processor at a higher load read 1,146, 1,436 and 1,346
+(`/home/user/sched/logs/ag-verify-kproc-wasm.log`).
 
 ## The phone page
 
@@ -109,7 +135,10 @@ Outputs: `/home/user/runs/kd/join/*.host.json`, `*.join.json`, `*.kernel.f64`; `
 
 - No speed on a phone: the page's numbers here are this machine's Chromium, at a desktop's size and under a Pixel 7's
   emulation. The phone's reading is the research lead's, from the page itself.
-- Every speed here was read at a load of 10 to 11 on four cores. KS's readings on a quiet core are owed as a run.
+- Every speed of this lane was read on the Xeon 2.10 GHz at a load of 10 to 11 on four cores. Quiet readings exist on
+  the 2.80 GHz processor alone (the orchestrator's, printed under KS); a quiet reading on the 2.10 GHz is not possible,
+  since that processor is gone.
 - One seed (9). The tables of seeds 1 to 5 do not exist, and the confirming read on seeds 1 to 5 is owed.
 - The pursuit's sweep (`k` at 9, 15, 30 against `n` at 1, 5, 15, scored by the kernel) is not run.
-- No arm's forward compiled to WebAssembly beside the kernel (KS's second half) is built here.
+- An arm's forward compiled to WebAssembly (KS's second half) is built and timed on lane/wasmarm, not merged here; its
+  readings are whole-window and on the Xeon 2.10 GHz alone. A reading on the 2.80 GHz processor is owed.

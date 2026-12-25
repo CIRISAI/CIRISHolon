@@ -1,62 +1,35 @@
-# Brief 9: the molecule's law from the atom's tier, six columns of its seven
+# Brief 9: the molecule's law from the tiers below, six columns of its seven
 
 Build mode (the research lead's word of 2026-12-23: "We can stop pre-registering stakes etc... since we know it works,
 we are in build mode"). This file is the capability's basis, its exact build and its tests. It is edited in place as
-the build learns. Nothing of the build stands when it is first written; three trial copies of the module's text, typed
-from Part 4 by checkers, are scratch (§2). It is proposed as item 7 of `BUILD_MODE.md` §10; the queue's line is the
-research lead's and is not written here. The research lead's words of 2026-12-25 open it: "We need to migrate from
-waters constants to constants as remainders from the walks tier below, maximally using the kernel", and, asked whether
-to write the brief that closes the cut between the atom's tier and the molecule's, "Yes, write the brief for closing
-the cut".
+the build learns. The research lead's words of 2026-12-25 open it and rule it: "We need to migrate from waters
+constants to constants as remainders from the walks tier below, maximally using the kernel"; asked which tier is
+below, "Hadron, we already derived everything below and at, now we work upwards"; and of the way of working, "move
+properly to build mode please, you are way over-validating" and "Make sure the kernel does this rapidly and natively".
 
 **In short.** The kernel's water molecule becomes a record in a bank, and one call lays a record into the tables the
 step reads. Record 0 is TIP3P, and the module boots on it: no number of water that the kernel, the clock, the phases,
-the flow or the page runs on changes with this build. Record 1 holds the atom's tier's shape and charge for the same
-molecule, and six of the seven columns in which the engine's record keeps the energy between two molecules: the field
-of the charges, three walls that push two sites apart and two contacts that draw two sites together. Its masses are
-the nucleus's declared rows, its cut is declared and its step is TIP3P's. The build shows that the kernel computes the
-engine's own numbers for five of those six on 65 pairs of molecules. The sixth, the field, is cut off in the kernel
-and not in the record, and it agrees once the gate's arithmetic takes the difference out. The build shows nothing of
-water. The seventh column, charge transfer, is the next brief's. Without it record 1 is not the tier's law: it holds
-no hydrogen bond, and no property of water is read under it. The cut between the two tiers closes with that column and
-not with this brief.
+the flow or the page runs on changes with this build. Record 1 is the molecule from the tiers below, and every number
+of it names its tier. Its masses are the hadron's: the count of closed sets of words, 16, 1 and 1
+(`NUCLEUS.md`). Its shape and its charge are the atom's: the exact solve of ten electrons in the field of those three
+nuclei, made in the kernel (`EXACT.md`). Its walls and contacts are the record the engine's exact solves of 65 pairs
+of molecules left. The field, three walls and two contacts are six of the seven columns of that record. The build
+shows that the kernel computes them as the engine does on the 65 pairs. It shows nothing of water: the seventh column,
+charge transfer, is the next brief's, and without it record 1 holds no hydrogen bond.
 
-**What is asked of the research lead**, before any code of the build:
+**What the ruling settles.** The masses are the count's and not S3's declared rows. This part of S5e's swap goes ahead
+of S5c and S5d. The law is built in two briefs, the table second. The swap is read against the engine's record of the
+law. S5's water text is forked, and the older modules keep their bytes. The solves are made in the kernel where the
+molecule is one, and stand as the engine's record where they are two. The bench's unread measurements do not hold the
+build.
 
-| the question | taken here | the other choice |
-|---|---|---|
-| which tier "the walks tier below" names (**Where it stands**) | the atom's, the register's `tiers.chemistry`. No number of record 1 is taken from the walk, and none is a remainder that the tier's row owes upward | the tiers under the atom: the hadron's and the nucleus's tables derived first. Of record 1 they hold the two masses alone, and the path to them is gated at GF2, the hadron box (`TIERS.md`). This brief then waits for them |
-| ahead of the scaffold's order, or in it (§3 item 17) | ahead: this part of S5e's swap goes before S5c and S5d | in it: S5c and S5d, then S5e whole. The kernel's molecule stays TIP3P until then |
-| one brief or two (§3 item 1) | two: six columns now, and the seventh, the charge-transfer table, next | one, with all seven: the cut closes in this build, and nothing ships before the table's spline stands |
-| the test of the swap (§3 item 17) | the kernel's law 1 against the engine's record of it, and the referee's against the engine itself. Nothing is read against TIP3P | the scaffold's, "certified against the input it replaces": a property of water under law 1 beside the same one under law 0. It needs the table |
-| S5's water text (§3 item 10) | a fork of five edits. Two water texts stand | the five edits in S5's own file. One text stands. The eight older modules, two of them the published page's, change and are pinned and read again |
-| where the solves are made (§1) | in the engine. The kernel evaluates | a solve typed into the kernel |
-| what record 1 holds (§3 items 2, 6, 7, 14 and 16) | the gas-phase shape; S3's masses; the field cut off at 14 bohr; the label DECLARED on the walls' and the contacts' rows and on every mark drawn, and not on the charges' rows; a step of 2.5 fs | the liquid's mean shape, which needs a second set of dimers; the natural mix's masses; the lattice sum, which needs a new term and a ledger pass; each of the three labels the other way; the engine's own step, 0.407 fs, 6.1 times the steps a picosecond |
-| the bench's unread measurements, item 6 of the queue (`S5K_RESULTS.md` says which) | the build does not wait for them. The research lead rules when they are run: on TIP3P now and again under the whole law, or once, under the whole law | the build waits until they are read on TIP3P. The research lead's word of 2026-12-24 put item 6 first: "it requires item 6 done so everything comes from the walk" (`BENCH.md`) |
-
-The push of this brief and of its scratch programs waits on the research lead's word (§7 task 1). At the ship the
-research lead rules on the queue's line, the root documents' lines and the pull request to main (§7 task 8), and on
-the word `TIERS.md` keeps of the contacts (§6). How the table is served is the next brief's question (§3 item 1).
-
-**Where it stands.** Items 4, 5 and 6 of the queue are open. Item 6's bench is built; its measurements are on law 0,
-TIP3P, and this brief reads none of them. A row of that bench from the atom's tier needs the charge-transfer table and
-then the bench's measurements made under the whole law. The tier below the molecule is the register's
-`tiers.chemistry`, `TIERS.md`'s row atom → chemistry. What that row carries upward is "exact FCI cores; the derived
-force law (charges, walls, contacts, charge transfer as a table)". Under "the remainder owed upward" the same row
-names "the seam: three-body dispersion" and "charge transfer, the sixth channel". This brief carries neither: the
-first of that row's remainders to come up is the table, in the next brief. Of the force law the shape and the charge
-are the engine's full-CI solve of one water molecule in a minimal basis on declared nuclei. The table is the
-difference of two solves of two molecules, one with the transfer and one without it. The walls are exponentials that
-the record took by weighted least squares from energies the engine computed for dimers. The contacts are exponentials
-taken the same way "on the map's remainder after the table" (`ct3/wall_ct3.json`): what the field, the walls and the
-table leave of the dimers' energies. The H-O contact's amplitude is then held to the largest that the record's test of
-a bounded law takes (`CT3_RESULTS.md`, C1). No number in the law is taken from the walk. `TIERS.md` §5 does not
-license "that any tier's LAW is shared with another (each is forced by its own view)". This brief claims no shared
-law: it lays the numbers of the atom's row into the molecule's tables. It reads "the walks tier below" as that row.
-Whether that row is the tier those words name is the research lead's to say. `COMPARE0_RESULTS.md` reads the largest
-error of this law as its Hamiltonian's and names "a larger basis" as the next step: "more work on the law buys nothing
-a reader outside the programme would credit". This brief lays the law in the kernel and changes no number of it. A law
-of this form from a larger basis is one more record.
+**What each number of record 1 owes.** The count is the first order in the contact, and what the declared masses hold
+over it, 0.78% at hydrogen-1 and −0.032% at oxygen-16, is the binding that tier owes upward (`S3C_RESULTS.md`). The
+shape and the charge are exact in a minimal basis whose nine numbers a shell are declared. The walls are exponentials
+taken by weighted least squares from energies the engine computed for dimers, and the contacts from what the field,
+the walls and the table leave of them (`ct3/wall_ct3.json`). The cut, its band and the step are declared.
+`COMPARE0_RESULTS.md` reads the largest error of this law as its basis's and names "a larger basis" as the next step.
+A law of this form from a larger basis is one more record.
 
 ## 1. What it does
 
@@ -69,34 +42,29 @@ these five the seam columns. The seventh is the charge-transfer table. This capa
 record in a bank, with one call that lays a record into the tables the step already reads. Record 0 is TIP3P. Record 1
 holds the atom's tier's shape, its charge and the first six columns. Under record 1 the kernel reprints the engine's
 record of those six, column by column, on the 65 dimers. The five seam columns reprint as they stand. The field
-reprints once the gate's arithmetic takes out the cut's shift and the record's far term (E5).
+reprints once the gate's arithmetic takes out the cut's shift and the record's far term (L5).
 
-**Who computes what.** The engine solves one molecule for the shape and the charge, and computes for dimers the
-energies that the record's walls and contacts are taken from. The masses are S3's declared rows. The radius at which
-the walls and the contacts are cut off, and its band, are LIQUID-1's declared ones. The same radius for the field is
-declared here (§3 item 7). The step is law 0's word. `pin5l.rs`, the referee's program, writes the shape, the charge,
-the walls, the contacts, the cut and the band into the bank from the engine's own files and functions, and beside them
-the step and each site's `(Z, A)`. The kernel holds the bank, reads record 1's masses in S3's table by that `(Z, A)`,
-multiplies by the unit words, forms the total mass and the H-H length, and evaluates the law at every step. The
-research lead's words ask for the kernel at its most. Here the solves stay in the engine, as those of S4's derived
-curve do (`pin4.rs` writes it): the scaffold keeps "the offline table generators (the exact solves)" in Rust
-(`engine/SCAFFOLD.md` §9). The other choice is a solve typed into the kernel. One molecule's solve gives the shape and
-the charge alone; the walls, the contacts and the table need the dimers' energies too. The choice is the research
-lead's.
+**Who computes what.** The kernel counts the masses from the words (`$c3_count`, S3's tier in this module) and solves
+the molecule for its shape and its charge (`kernel_s4e.wasm`, `EXACT.md`). `pin5l.rs`, the referee's program, lays the
+referee's own run of that solve into the bank, and the gate reads that the kernel's solve gives the same bits. The
+engine's exact solves of two molecules left the walls and the contacts. The radius at which they are cut off, and its
+band, are LIQUID-1's declared ones; the same radius for the field is declared here (§3 item 7). The step is law 0's
+word. The kernel multiplies by the unit words, forms the total mass and the H-H length, and evaluates the law at every
+step.
 
 **The regime of record 1**, stated once and meant at every number of it below: the full-CI solve of one water molecule
 in STO-3G; one fixed charge a site, the charge that reproduces that molecule's dipole; the molecule rigid at the
-gas-phase pin, the shape at which the engine's own energy of one molecule is stationary, O-H 1.9435738400 bohr and an
-angle of 96.7579°; two molecules at a time; six pair columns, without the table.
+shape at which that energy is stationary, O-H 1.94357 bohr and an angle of 96.758°, as the kernel's own solve finds
+it; two molecules at a time; six pair columns, without the table.
 
 - **The demo.** `law5l.mjs nodes` prints the kernel's energy of each of the six pair columns for each of the 65 dimers
   of `compare0/served.json` beside the record's print, in hartree, the field's with the shift and the far term taken
-  out by E5's arithmetic, with the count that agree to the print's last figure. `law5l.mjs words` prints every word of
+  out by L5's arithmetic, with the count that agree to the print's last figure. `law5l.mjs words` prints every word of
   the molecule under both laws with its source.
 - **Exports.** `l_law`, `l_dimer`, `l_exp`; the readings `l_now`, `l_off`, `l_refusals`, `l_why`, `l_digest`.
 - **Law 0 is the kernel as it stands.** The module boots as law 0 with every table byte the bench module's. S5's,
   S5b's and S5r's gates, the flow's and the bench's read law 0 on the new text as on the old, but for the tests each
-  holds of its own module's bytes, memory and exports (E2). No test of this brief runs the mesh's, the walk's, the
+  holds of its own module's bytes, memory and exports (L2). No test of this brief runs the mesh's, the walk's, the
   clock's, the phases' or the price's gate on it.
 - **Any law of this form.** A law is 320 bytes: a rigid molecule of three sites, one charge for the first site and one
   for the other two, Lennard-Jones on the first site, and under one switch a wall for each pair of species, with a
@@ -143,13 +111,13 @@ first measurement of §6.
 | The molecule under law 1 | masses 15.9949146196 and 1.00782503207 u, S3's rows of oxygen-16 and hydrogen-1 ("ATOMIC mass of the isotope", every row declared), together 18.010564683739997 u; O-H 1.0284949838352335 Å and H-H 1.5377109619312077 Å, an angle of 96.758°: the pin, 1.9435738400 bohr and 1.6887434037 rad in `field.rs`, the stationary geometry of the engine's monomer (`embed/pins.json` holds it at thirteen figures, with gradients of 1.9e-7 along the length and 1.1e-7 along the angle in size, the file naming no unit); charges −0.46276 and 0.23138 e, a dipole of 1.518 D | `s1_law.mjs` (3); `SPEC_S3.md` |
 | The pair law's words in the kernel's units | COULOMB 1389.3545764464154 kJ/mol Å (law 0's 1389.354576 lies 3.2e-10 of it under); the cut 7.408480952642 Å, the switch from 6.350126530836 Å; wall O-O 2,489,101.6 kJ/mol at 4.5353 an Å; wall H-O 59,299.68 at 4.1574 with contact −46,323.48 at 4.4598; wall H-H 4,004.008 at 3.3070 with contact −1,956.302 at 4.4220; the largest exponent the tables hold, a rate times the cut, 33.6 | `s1_law.mjs` (3) |
 | Which program formed each print of the record | the five seam columns are the harvest's own sums on the centres' doubles, with no offset; the record's gate `g_c1` holds their sum, with the table's column added, to the engine's `e_seam` within 1e-10 hartree; `served_field` is the engine's `Sim` on centres moved by (15, 15, 10) bohr, less the same sum with the acceptor 40 bohr along x. The record's 65 rows are the 64 nodes of the map, the dimers that the table and the contacts are made from, and one dimer held out of both. `COMPARE0_RESULTS.md` says "Sixty-four of the sixty-five are the served law's own fit set", where `TIERS.md` says "the sixty-five geometries it was built from". The 64 rows of the map hold centres that are decimals of ten places; the held-out row's were formed by the harvest, the program that wrote the record, and are printed to ten places | `holon-render/examples/compare0_harvest.rs` |
-| On the 64 rows of the map the five seam columns reprint to the record's last figure, and the field on 63 | each of the five seam columns lies within half a unit of the print's 13th figure on 64 of 64 rows (0.460 to 0.496 of a unit at the most), at most 0.811 of E5's bar; the field lies within E5's bar on 64 of 64 (0.370 of it at the most), within half a unit on 63 and at 1.374 units on one, where nine terms of both signs sum | `s1_law.mjs` (4) |
+| On the 64 rows of the map the five seam columns reprint to the record's last figure, and the field on 63 | each of the five seam columns lies within half a unit of the print's 13th figure on 64 of 64 rows (0.460 to 0.496 of a unit at the most), at most 0.811 of L5's bar; the field lies within L5's bar on 64 of 64 (0.370 of it at the most), within half a unit on 63 and at 1.374 units on one, where nine terms of both signs sum | `s1_law.mjs` (4) |
 | The columns add up | with none of the six left out, a dimer's energy is its six columns added in the masks' order within 0.97 `u` of the 26 terms' sizes summed, on the 65. | `s1_law.mjs` (4) |
-| The held-out row reprints to its centres' ten decimals | its five seam columns lie within 2.2e-11 to 4.2e-11 of each print, at most 0.103 of E5's bar; its field at 0.009 of its bar | `s1_law.mjs` (4) |
+| The held-out row reprints to its centres' ten decimals | its five seam columns lie within 2.2e-11 to 4.2e-11 of each print, at most 0.103 of L5's bar; its field at 0.009 of its bar | `s1_law.mjs` (4) |
 | The kernel's units and exponential change nothing a print shows | the same five columns in the record's own units with the host's exponential: within 0.499 of a unit on the 64 rows. S4's exponential against the host's on the 1,105 kind-5 arguments of the 65 dimers (21.433 at the largest): 96 differ, each by one unit in the last place | `s1_law.mjs` (4) |
-| **The engine's own `Sim` gives B6's bits** | `Sim` built by `compare0_harvest.rs`'s calls with its six atoms at the table's own doubles, the seam's `r_cut` 14.0 and its table off, against B6's lines in Rust with the unit words 1.0 and the host's exponential: `e_seam` is the lines' sum by bits on 65 of 65 dimers and on 603 of 603 placements of E0 (e), `linear_R2.9` with its acceptor moved 2.00 to 14.00 bohr along z by 0.02 and two corners of the switch, for each of the five seam columns alone and for the five together. A site pair stands in the switch's band on 102 to 300 of the 603. A `Sim` takes centres under zero, and a `Sim` whose atoms are moved gives the bits of one built new, 15 of 15 a column | `s5_engine/`, `s5_engine.txt` |
+| **The engine's own `Sim` gives B6's bits** | `Sim` built by `compare0_harvest.rs`'s calls with its six atoms at the table's own doubles, the seam's `r_cut` 14.0 and its table off, against B6's lines in Rust with the unit words 1.0 and the host's exponential: `e_seam` is the lines' sum by bits on 65 of 65 dimers and on 603 of 603 placements of L0, `linear_R2.9` with its acceptor moved 2.00 to 14.00 bohr along z by 0.02 and two corners of the switch, for each of the five seam columns alone and for the five together. A site pair stands in the switch's band on 102 to 300 of the 603. A `Sim` takes centres under zero, and a `Sim` whose atoms are moved gives the bits of one built new, 15 of 15 a column | `s5_engine/`, `s5_engine.txt` |
 | The engine's `Sim` prints the record again | with the harvest's own offset and far term and the record's law, which has no cut: the field is the print's 13 figures on 64 of the 64 rows of the map, and the five seam columns on 64, 64, 62, 64 and 64 of 64. The two that differ stand 0.504 and 0.515 of a unit off: a seam print is the harvest's own sum, and the record's gate holds a row's total, the table's column with it, to the engine's within 1e-10 hartree (9.0e-16 at the most). The held-out row stands 24 to 136 units off in every column: its centres in the record are prints of the harvest's doubles | `s5_engine.txt` (1) |
-| The switch is exact past the cut and smooth through it | the largest site distance of the 65 dimers is 4.847 Å, under the switch's start, so the map reads no switch; `linear_R2.9` with its acceptor moved 2.00 to 8.00 Å along z by 0.01 Å has a site pair in the switch's band on 315 of 601 placements; its energy and eighteen forces are +0.0 by bits from 5.54 Å on; the force along z is the energy's slope within 0.077 of E6's bar. At two more placements the O-O pair stands 1.0e-6 Å over the switch's start and 3.0e-7 Å under the cut: `sw` is 1.0 by bits at the first and +0.0 by bits at the second | `s1_law.mjs` (5), (6) |
+| The switch is exact past the cut and smooth through it | the largest site distance of the 65 dimers is 4.847 Å, under the switch's start, so the map reads no switch; `linear_R2.9` with its acceptor moved 2.00 to 8.00 Å along z by 0.01 Å has a site pair in the switch's band on 315 of 601 placements; its energy and eighteen forces are +0.0 by bits from 5.54 Å on; the force along z is the energy's slope within 0.077 of L6's bar. At two more placements the O-O pair stands 1.0e-6 Å over the switch's start and 3.0e-7 Å under the cut: `sw` is 1.0 by bits at the first and +0.0 by bits at the second | `s1_law.mjs` (5), (6) |
 | The field's cut | the kernel's field, shifted force at the cut, against the record's open sum: at most 0.419 kJ/mol on the 65 dimers (`twist_R2.7_t180`); the record's far term, the acceptor at 40 bohr, at most 0.0067 kJ/mol | `s1_law.mjs` (4) |
 | **The six pair columns alone hold no hydrogen bond** | by the record's own prints the six summed stand 12.37 mHa RMS (32.48 kJ/mol) from the exact answer on the 65 rows, where the seven stand 2.10; the largest miss is 135.77 kJ/mol, at `linear_R2.3`. The six are under zero on 8 of the 65 rows, the exact answer on 37, those 8 among them. On the 38 rows whose oxygens stand 3.0 Å apart or nearer the six are over zero on all 38, the least +3.53 kJ/mol, and the exact answer is under zero on 20. The six's lowest is −3.884 kJ/mol, at `linear_R3.7` (O-O 3.700 Å); the exact answer's lowest is −18.597, at `tilt_R2.9_t60`, where the six read +12.543. With the table's column the lowest is −21.101 kJ/mol, at `tilt_R2.7_t60` (the six 35.438, the table −56.539, the exact answer −18.244). The table's column runs from −105.2 to −0.19 kJ/mol. The record says why: the two contacts are "CT-3's C1, re-fit on the map's remainder after the table", and at the held-out dimer "E_CT as a share of the remainder `E_CT/(E_exact − E_HL)`" is "**92.1 %**", "the highest in the programme's table" | `s1_law.mjs` (6); `ct3/wall_ct3.json`; `CT3_RESULTS.md` |
 | Each seam slot pushes apart at every distance | a contact over its wall, `r` in bohr: H-O 0.7812·exp(−0.16·r), H-H 0.4886·exp(−0.59·r); each is under 1 from `r` = 0 on, and so is the ratio of their slopes (0.838 and 0.653 at `r` = 0), so each slot's energy is over zero and falls with distance | `s1_law.mjs` (6) |
@@ -174,7 +142,7 @@ The papers named are not read in this session: their hosts are outside its netwo
 paper before `PRIOR_ART.md` takes it at the ship (§7 task 8).
 
 No theorem of the spine is used. Kind 5 enters S5's pass, S5's ledger closes over it as it stands, and the bars of the
-reprint and of the forces are derived below and in E6.
+reprint and of the forces are derived below and in L6.
 
 **The arithmetic that sizes it.** *The units.* The kernel counts in Å, ps, u and kJ/mol; the record counts in bohr and
 hartree. A record of the bank carries its two unit words and the kernel multiplies: one hartree is 2625.499639479163
@@ -197,7 +165,7 @@ and its product with the unit); a component of a displacement carries two coordi
 distance of 4.847 Å or less carries three components' and its own operations', under `13.2·u·C`. A wall of rate `B`
 moves by that distance times `B` of itself, by `3·u·(B·r)` more for the rate's two roundings and the exponent's
 product, 64.3 `u` at the largest exponent, and by 10 `u` for the amplitude, the exponential, their product, the sums
-and the division by the unit. In each of the five columns that is under `((16·B·C) + 32)·u`, the form E5 takes. A
+and the division by the unit. In each of the five columns that is under `((16·B·C) + 32)·u`, the form L5 takes. A
 column's terms are of one sign, so it holds for the sum. With `B` 4.5353 an Å it is 352 `u` a sum, 3.9e-14 of the
 number, 0.39 of a unit of the 13th figure at the most. *The field's bar.* A field term `qq/r` moves by `abs(qq)/(r·r)`
 times its distance's rounding and by `16·u` of its own size for its operations. The kernel's distance is formed from
@@ -232,15 +200,15 @@ Each is the research lead's to overrule.
    `hartree_kj_per_mol`. `unit_l` is the engine's `BOHR_ANGSTROM`, by which the engine itself lays a box in Å. The
    same file holds a bohr of 0.529177210544 Å, 6.8e-10 of it under the engine's. The hartree that keeps law 0's
    COULOMB word by bits is 2625.49963863556 kJ/mol, 3.2e-10 of it under. Each is one word of the record.
-5. **The charge is the solve's double.** The referee calls `water_charge_at_pin()`. The record's print of 13 figures
-   is a print of that double and is not parsed.
-6. **Masses from S3's rows, by (Z, A).** The molecule is oxygen-16 with two hydrogen-1. S3's rows are atomic masses of
-   the isotopes, every one declared; no mass is derived. Law 0's 15.9994 and 1.008 u are the natural mix's, declared,
-   and stay law 0's own words. The engine's carriers move a hydrogen 3.5e-7 of its mass lighter (§2); the kernel takes
-   the nucleus's row. The natural mix's masses are the other choice: `(0, 0)` for a site's `(Z, A)` in the record, and
-   its mass in the declared word. Law 0's molecule of 18.0154 u is 2.7e-4 heavier than law 1's. The masses enter the
-   motion and the push of a wall of the scene on a molecule's centre. No dimer meets such a wall (item 18), so no
-   number of the reprint moves with them.
+5. **The charge is the kernel's own solve's double** (`EXACT.md`), at the shape that solve finds. The record's print
+   of 13 figures is a print of that double and is not parsed.
+6. **Masses from the count.** The molecule is oxygen-16 with two hydrogen-1, and its masses are 16, 1 and 1: the
+   counts of closed sets that `NUCLEUS.md` builds from the words, in protons. S3's declared rows are 0.032% lighter at
+   oxygen and 0.78% heavier at hydrogen, so the molecule's times run 0.34 to 0.39% short of the declared masses' and
+   nothing static moves. The atomic mass unit stands for one count; the walk's own unit is that tier's to carry. Law
+   0's 15.9994 and 1.008 u are the natural mix's, declared, and stay law 0's own words: `(0, 0)` for a site's `(Z, A)`
+   in the record takes the declared word. No dimer meets a wall of the scene (item 18), so no number of the reprint
+   moves with a mass.
 7. **One cut: LIQUID-1's 14 bohr with its switch from 12 for the seam; the field by shifted force at the same
    radius.** S5 holds one cut a site pair. The seam's cut is LIQUID-1's declared radius (its Amendment 2). The record
    of 65 dimers holds none (§2). The field's cut is declared here: shifted force, S5's form for a pair of charges. The
@@ -270,12 +238,12 @@ Each is the research lead's to overrule.
     already. The published page holds two of them byte for byte, the flow's and the clock's, so its copies and the
     digests it names change with them. With the fork no older byte moves and two water texts stand, so a later repair
     of one is made in both. A module built from a fork of its own has precedent in `kernel_h5.wasm` (`SPEC_S5.md`
-    Amendment 2 item 1). At law 0 the fork is green on S5's own gates in S5's place (E2).
+    Amendment 2 item 1). At law 0 the fork is green on S5's own gates in S5's place (a reading of the trial copies).
 11. **A dimer is laid without SHAKE.** The record's molecules lie within 4.2e-11 and 4.5e-11 Å of the type row's two
     lengths. SHAKE's bar is 1e-12 of a length's square, so SHAKE moves them. The reprint is of the record's own sites.
 12. **The dimers are a table in the kernel.** 65 dimers, 144 bytes each, hashed. In a reading the host writes nothing
-    into the kernel's memory, and a reading is calls from the boot. The words a gate writes in `refuse`, `dt1` and
-    `words2` are its tests of the rules.
+    into the kernel's memory, and a reading is calls from the boot. The words a gate writes in `refuse` are its tests
+    of the rules.
 13. **A mask of columns left out.** The reprint is column by column, so `l_law` takes the columns to leave out. With
     none left out record 1 stands with its six columns, which are not the tier's whole law. The boot's zero words are
     law 0 with both of its kinds.
@@ -294,8 +262,7 @@ Each is the research lead's to overrule.
 16. **The step under law 1 is law 0's word**, 0.0025 ps, until FM3 reads the drift at five steps. At that step the
     scratch's stepper reads less drift under law 1 than under law 0 (§2). The other choice is the engine's own rule,
     64 steps a period of the fastest mode: under the tier's whole law 0.407 fs (§2), 6.1 times the steps a picosecond.
-    The step is one word of the record. No pin of a stepped script under law 1 is called final before FM3, FM4 and FM5
-    are read.
+    The step is one word of the record. FM3 reads the drift and rules it.
 17. **The order, against the scaffold.** The scaffold replaces "one declared table at a time", "the hadron and nucleus
     tables first", after S8, and inside S5 it builds S5c and S5d before S5e. This brief takes one part of S5e's swap
     ahead of that order: the rigid molecule's shape, its charge and its six pair columns. Its reason is the research
@@ -309,8 +276,8 @@ Each is the research lead's to overrule.
     row ("the field and `erfc`, the seam, the CT spline, the stochastic thermostat, the rigid handoff") it takes the
     field without `erfc` and the seam without the spline, on rigid water alone. The scaffold's test of the swap is
     "certified against the input it replaces", and what this swap replaces is TIP3P. This brief certifies the
-    referee's five seam columns against the engine (E0 (e)), the kernel against the referee by bits (E1), and the
-    kernel's six columns against the engine's record of that law (E5). It reads no property of water under law 1; a
+    referee's five seam columns against the engine (L0), the kernel against the referee by bits (L1), and the
+    kernel's six columns against the engine's record of that law (L5). It reads no property of water under law 1; a
     reading of such a property against law 0's needs the table and is the next brief's. The other choice is the
     scaffold's order: S5c and S5d, then S5e whole, with the lattice sum, the table and the flexible molecule. The
     kernel's molecule stays TIP3P until then. To derive the hadron's and the nucleus's tables first is a third choice:
@@ -329,15 +296,17 @@ Each is the research lead's to overrule.
 
 **B1. Memory.** `kernel_s5l.wasm` is the bench module's fragments (`build_s5k.sh`'s: `9a_table5.wat`,
 `9b_table5b.wat`, `9c_walk5.wat`, `9d_clock5.wat`, `9e_phase5.wat`, `9f_flow5.wat`, `9i_bench5.wat`,
-`9j_table5k.wat`), unchanged, with `src_s5l/00_memory.wat` (the bench's with 164 pages and six bases added), S3's
-`96_table3n.wat` and S4's `98_table4.wat` as `src_s5/` holds them, unchanged, the fork `src_s5l/99_water5.wat` (B5) in
-the place of S5's text, `9k_law5.wat` and `9l_table5l.wat`, assembled by `build_s5l.sh [out.wasm] [dir]`, `dir` a
-planted copy of `src_s5l/`. S4's text `97_atom4.wat` is not in the module. Memory `1344 1344`. Pages 1,180 to 1,342
-hold nothing in this module.
+`9j_table5k.wat`), unchanged, with `src_s5l/00_memory.wat` (the bench's with 164 pages and seven bases added), S3's
+`96_table3n.wat` and S4's `98_table4.wat` as `src_s5/` holds them, unchanged, S3c's `src_s3c/95c_closed3.wat`,
+whose prefix `c_` the staged copy reads as `c3_`, for six of its functions and three of its exports are namesakes of
+the clock's, the fork `src_s5l/99_water5.wat` (B5) in the place of S5's text, `9k_law5.wat` and `9l_table5l.wat`,
+assembled by `build_s5l.sh [out.wasm] [dir]`, `dir` a planted copy of `src_s5l/`. S4's text `97_atom4.wat` is not in
+the module. Memory `1344 1344`. Pages 1,180 to 1,342 hold nothing in this module.
 
 | base | size (bytes) | name | holds |
 |---|---|---|---|
 | 0x1E20000 | 384 | `$NUC3` | S3's nuclei, by its own fragment: `count` i32 @0, rows of 32 bytes from @64: `Z` i32 @0, `A` i32 @4, `mass_u` f64 @16 |
+| 0x1E21000 | 64 | `$SET3` | S3c's set, by its own fragment; `$c3_count` does not touch it |
 | 0x1E30000 | 16,384 | `$CURVE4` | S4's curve, by its own fragment; not read here |
 | 0x1E34000 | 2,112 | `$EXP4` | S4's exponential table: `INV` f64 @0, `LN2HI` @8, `LN2LO` @16, `C2` to `C5` @24 to @48, rows of 16 bytes from @64: `T` f64 @0, `Tlo` f64 @8 |
 | 0x53F0000 | 256 | `$LW5` | the law's words (B2) |
@@ -359,10 +328,10 @@ record, in its own units:
 | @32, @40 | `unit_e` (kJ/mol), `unit_l` (Å) | 1.0, 1.0 | 2625.499639479163, 0.529177210903 |
 | @48 | `dt` (ps) | 0.0025 | 0.0025 |
 | @56, @64, @72 | `coul`, `rc`, `band` | 1389.354576, 6.0, 0.0 | 1.0, 14.0, 2.0 |
-| @80, @88 | `q0`, `q1` (e) | −0.834, 0.417 | bits `0xbfdd9ddf3d95dae0`, `0x3fcd9ddf3d95dae0` |
+| @80, @88 | `q0`, `q1` (e) | −0.834, 0.417 | `−2.0·q`, `q`: `e_charge` of `EXACT.md`'s water |
 | @96, @104, @112 | `m0`, `m1`, `m2` (u), the declared mass words | 15.9994, 1.008, 1.008 | 0.0 three times |
-| @120 | `oh` | 0.9572 | 1.9435738400 |
-| @128, @136 | `sinh`, `cosh` | bits `0x3fe94e3447de6488`, `0x3fe39627438cdd40` | bits `0x3fe7ebf63f61198e`, `0x3fe54122aa7a45ce` |
+| @120 | `oh` | 0.9572 | `sqrt(x·x + z·z)`, `x` and `z` its arm |
+| @128, @136 | `sinh`, `cosh` | bits `0x3fe94e3447de6488`, `0x3fe39627438cdd40` | `x/oh`, `z/oh` |
 | @144, @152 | `sigma`, `eps` | 3.15061, 0.6364 | 0.0, 0.0 |
 | @160, @168 | `x6`, `x12` | bits `0x3f9577699dd496be`, `0x3f3cccf07412f390` | 0.0, 0.0 |
 | @176 | slot 0, O-O: `a`, `b`, `p`, `c`, four f64 | 0.0 four times | 9.480487358002e2, 2.4, 0.0, 0.0 |
@@ -374,9 +343,12 @@ record, in its own units:
 `cols` holds a bit for each column the record has: bit 0 the field (kind 1), bit 1 Lennard-Jones (kind 2), bits 2, 3
 and 4 the walls of slots 0, 1 and 2, bits 5 and 6 the contacts of slots 1 and 2. Slot 0 has no contact bit, and its
 `p` and `c` are not read. A slot's `a` and `b` are its wall's amplitude and rate; `p` and `c` are its contact's, and a
-contact enters with a minus sign. Law 1's `q0` is `−2.0·q1`. Law 1's `sinh` and `cosh` are the correctly rounded sine
-and cosine of half the pin's angle, 1.6887434037 rad; the host's are the same bits. Law 0's four table words are the
-boot's own (`x6` and `x12` are `(σ/RC)⁶` and its square as the referee's pins hold them).
+contact enters with a minus sign. Law 1's shape and charge are the kernel's own solve of water from (1.5, 1.0),
+`kernel_s4e.wasm`'s doubles, which the referee's `exact4.rs` holds bit for bit. The engine's pin is beside them in the
+referee as `shape_engine()`: `oh` 1.9435738400, `sinh` and `cosh` bits `0x3fe7ebf63f61198e` and `0x3fe54122aa7a45ce`,
+the charge bits `0x3fcd9ddf3d95dae0`. With those four words the record's hash is the trial copies'
+`0x210e1a224b98662e`. Law 0's four table words are the boot's own (`x6` and `x12` are `(σ/RC)⁶` and its square as the
+referee's pins hold them).
 
 **B4. `l_law(k i32, off i32, fnv i64) → i32`.** Refused (B10) with the first code that holds: 1 unless `k` is under
 the bank's `count` (unsigned); 2 when a scene is live (`n5 != 0`); 3 when the FNV-1a 64 of the record's 320 bytes is
@@ -396,8 +368,8 @@ other bound, as S3 and S4 read them; 6 unless type row 0 has three sites and the
    only) in `on`, the row's 64 bytes ← 0. Else `kind` ← 5; `(ta, tb)` ← (0, 0), (0, 1), (1, 1); flags ← `fseam`; `p0 ←
    a·E` with the wall's bit, else 0.0; `p1 ← b/L`; `p2 ← f64.neg(p·E)` with the contact's bit, else 0.0; `p3 ← c/L`
    with the contact's bit, else 0.0; `p4 ← (rc − band)·L`; `p5 ← rc·L`.
-6. MOLTYPE5 row 0: `mass[i]` ← the `mass_u` of the first `$NUC3` row that holds site `i`'s `Z` and `A`, or the
-   record's `m_i` at (0, 0); `mass_total ← ((0.0 + mass[0]) + mass[1]) + mass[2]`; `d_oh = oh·L`; the three
+6. MOLTYPE5 row 0: `mass[i]` ← `f64.convert_i32_s($c3_count(Z, A))` of site `i`'s `Z` and `A`, or the record's `m_i`
+   at (0, 0); `mass_total ← ((0.0 + mass[0]) + mass[1]) + mass[2]`; `d_oh = oh·L`; the three
    constraints' `d` ← `d_oh`, `d_oh`, `(2.0·d_oh)·sinh`. Its counts, flags, species and constraint sites are left.
 7. The text's constants: `$m_MO ← mass[0]`; `$m_MH ← mass[1]`; `$m_OH ← d_oh`; `$m_DT ← dt`.
 8. `llaw ← k`; `loff ← off`.
@@ -522,17 +494,14 @@ MOLTYPE5's words already, so two more fields stand for `$m_MO` and `$m_MH`, read
 law 0's bits from `Mirror::new` on; `l_law` sets them, and `m_boot` leaves them, as it leaves the tables. Its
 exponential is a field `fn(f64) -> f64`: `atom4::exp_k` for the kernel's bits, the host's `f64::exp` for the
 comparison with the engine. `table_refused`, `forces` and the three inits take B5's rules and B6's lines. The Mirror's
-`l_dimer` calls `relist(r_mol)` before `forces()`, as its `k_column` does. Two of the Mirror's assertions stop it in
-`nan1`: `fmax` holds that no argument is a NaN, and `forces` holds that the shadow list has each pair it takes. Both
-are off in that script alone, and there `fmax` gives a NaN where an argument is one, as the kernel's `f64.max` does.
-`$NUC3`'s bytes are `nucleus3::table_bytes()`. `src/water5l.rs` holds the scripts and the runs; `examples/pin5l.rs`
-writes `pins5l.json` and `9l_table5l.wat`; `tests/kernel5l_ref.rs` is E0. `pin5l.rs` takes law 0 from the referee's
+`l_dimer` calls `relist(r_mol)` before `forces()`, as its `k_column` does. `$NUC3`'s bytes are
+`nucleus3::table_bytes()`. `src/water5l.rs` holds the scripts and the runs; `examples/pin5l.rs` writes `pins5l.json`
+and `9l_table5l.wat`; `tests/kernel5l_ref.rs` is L0. `pin5l.rs` takes law 0 from the referee's
 own constants and boot image. For law 1 it takes `unit_e` from the `value` of `compare0/references.json`'s
-`hartree_kj_per_mol`, `unit_l` from `BOHR_ANGSTROM`, the charge from `water_charge_at_pin()`, `oh` from
-`WATER_PIN_R_BOHR`, `sinh` and `cosh` from `WATER_PIN_THETA_RAD` by the referee's `dd_sin_cos` and `dd_round`, `rc`
+`hartree_kj_per_mol`, `unit_l` from `BOHR_ANGSTROM`, the shape and the charge from `exact4`'s water, `rc`
 from the `seam_switch_r_cut_bohr` of `liquid2/door.json` and `band` as that less its `seam_switch_r_on_bohr`, 14.0 and
 2.0 as LIQUID-1 Amendment 2 and `seam.rs`'s `switch` hold them, the ten wall and contact words from
-`ct3/wall_ct3.json`, and from `compare0/served.json` the centres and, for E0 (f), each row's six prints
+`ct3/wall_ct3.json`, and from `compare0/served.json` the centres and each row's six prints
 `served_field`, `wall_oo`, `wall_oh`, `wall_hh`, `contact_ho` and `contact_hh` as text. A scanner of the referee's own
 reads each file (the crate holds no general JSON reader). `PINS5L_SHAPE.md` names every field of the pins.
 `pins5l.sha256` lists the pins, the module, the eight older modules and every fragment.
@@ -547,11 +516,6 @@ writes is written by the gate into the instance's memory, and a hash named with 
 changed bytes.
 
 - `law0`: `l_law(1, 1, lf1)`; `l_law(0, 0, lf0)`; then the bench's `col2` from its `k_column` on.
-- `words2`: record 1's `fseam` written 0, its hash `lf1d`: `l_law(1, 0, lf1d)`; the word written back. Record 0's
-  `unit_e` written 2.0 and its `unit_l` 0.5, its hash `lf0b`: `l_law(0, 0, lf0b)`; the words written back; `l_law(0,
-  0, lf0)`. Then `l_law(1, 0, lf1)` and `l_law(0, 0, lf0)`, each after the gate has written 0x5A into every byte that
-  B4's items 1 to 6 write: CONST5's 32; SPECIES5's two charges and two flags words; TERM5's rows 0 and 1 but their
-  flags words; rows 4 to 6 whole; and in MOLTYPE5 row 0 the three masses, `mass_total` and the three `d`.
 - `nodes`: for `off` = 0, 124, 121, 117, 109, 93, 61 in turn (the six together, then the field, the walls O-O, H-O,
   H-H and the contacts H-O, H-H each alone): `m_boot`; `l_law(1, off, lf1)`; `l_dimer(k, 0.0, 0.0, 0.0, lfn)` for `k`
   = 0 to 64: 455 dimers.
@@ -561,9 +525,6 @@ changed bytes.
   start and 3.0e-7 Å under the cut. 603 placements.
 - `col1`: `l_law(1, 0, lf1)`; `k_column(2, 29.5, 10.22, 30.0, fnv)`; `m_set_bath(1, 60.0, 0.05)`, `k_hold(1)`,
   `k_steps(16)`; `k_steps(8)` three times: the bench's calls on law 1's molecules.
-- `dt1`: record 1's `dt` written 0.002, its hash `lf1b`; `l_law(1, 0, lf1b)`; `k_column(2, 29.5, 10.22, 30.0, fnv)`;
-  `k_zone(0, 1, 0.0, 6.0, 60.0, 0.0022)`, which is taken; `k_steps(4)`; `m_boot`, `k_reset`; the word written back;
-  `l_law(1, 0, lf1)`; the same `k_column` and the same `k_zone`, which the bench refuses with its code 10.
 - `frame1`, two halves. The first: `l_law(1, 0, lf1)`; `k_column(2, 29.5, 10.22, 30.0, fnv)`; `m_set_bath(1, 60.0,
   0.05)`; `k_hold(1)`; `k_steps(16)`; `m_set_bath(0, 60.0, 0.5)`; `m_frame(1)` sixteen times. The second: `m_boot`,
   `k_reset`; the same `k_column`, bath, hold and `k_steps(16)`; `m_set_bath(0, 60.0, 0.5)`; `m_set_frame(14.75, 14.75,
@@ -571,13 +532,6 @@ changed bytes.
   first frame, adds S5's reads at a frame: `m_energy`, `m_work`, `m_wander`, `m_transitions`, `ledger_count`, `l0_5`,
   the ledger's `q` words and `m_marks_digest`. The pins carry `N` with it: the Mirror's count of the second half's
   steps at whose refresh `m_transitions` changed, as `pins5.json` carries `m4.E`.
-- `film1`: `l_law(1, 0, lf1)`; `m_init_m(6, fnv1)`; `m_advance(1)` four times: the window's own scene laid under law
-  1, each molecule SHAKEn from TIP3P's shape to row 0's.
-- `nan1`: `l_law(1, 1, lf1)`; `k_column(2, 29.5, 10.22, 30.0, fnv)`; `m_set_bath(1, NaN, 0.05)`; `m_advance(1)` four
-  times. With the field left out a NaN reaches the energy by kind 5's third way alone. A word that is a NaN is
-  recorded as a NaN. After the bath is set neither `m_state_digest` nor the hash of `$F5` is recorded: WebAssembly
-  leaves a NaN's sign and payload to the engine. `l_digest` and `k_digest` hold no NaN there and are recorded.
-  `m_frame` is not called: under a NaN bath it traps at law 0 already, in S5's own lines.
 - `refuse`: 57 calls after the opening two, 47 of them refused. The code a refused `l_law` or `l_dimer` stores is in
   brackets; an S5 init refuses with no code. Each two codes that stand next to each other are met together in one
   call, so the calls read B4's and B8's order too.
@@ -618,117 +572,61 @@ changed bytes.
   Refused: 14 of `l_law`, 28 of `l_dimer`, 5 of S5's inits. `m_boot` zeroes `init_refusals5`, so each record holds the
   counters as the Mirror counts them.
 
-**B13. The measuring and the cost's programs.** `law5l.mjs <part>`, one process a part from the boot, each writing
-`s5l_runs/out/<part>.json` and a line a reading to `<part>.txt`: `words` (both laws' tables after `l_law`, each word
-beside its source); `nodes` (the demo); `drift` (FM3); `hold` (FM4, FM5); and two that no test reads and no bar holds,
-which read on the kernel, for `S5L_RESULTS.md`, what §2 read on the mirror: `sweep` (the script's 603 placements, a
-line each: the shift, `m_e_pot` and the acceptor's three forces along z summed) and `column` (`k_column(10, side,
-side·√3/5, 30.0, fnv)` under law 1 at the sides 22, 24, 26, 27, 28, 28.5, 29, 29.5, 30, 30.5, 31, 32 and 34 Å,
-`m_e_pot` a molecule under each of `nodes`' seven masks: the static energy of the lattice as laid, before any step,
-and no property of an ice). `step_time5l.mjs`: (a) the bench's `col10` and 400 more steps at 100 K on
-`kernel_s5k.wasm` and on `kernel_s5l.wasm`, then 200 steps by `m_advance` on each in turns of 50; (b) on
-`kernel_s5l.wasm`, `k_column(10, 22.0, 7.62, 30.0, fnv)` under law 0 and under law 1, each with `m_set_bath(1, 1.0,
-DT)` and 8 steps, then 40 steps by `m_advance` on each in turns of 10: the bath at 1 K with `tau = DT` holds the laid
-column in place (on the trial copies the oxygens move 0.30 Å at the most in the 48 steps under law 1 and 0.23 Å under
-law 0, and the site pairs inside the cut rise by 0.6% and by 1.1%). The seconds are the process's own processor
-seconds; five quiet processes one after another, in two runs, each run's median of the ratios and their spread.
+**B13. The measuring programs.** `law5l.mjs <part>`, each part from the boot, writes `s5l_runs/out/<part>.txt`:
+`words` (both laws' tables after `l_law`, each word beside its source); `nodes` (the demo); `drift` (FM3); `column`
+(`k_column(10, side, side·√3/5, 30.0, fnv)` under law 1 at the sides 22, 24, 26, 27, 28, 28.5, 29, 29.5, 30, 30.5, 31,
+32 and 34 Å, `m_e_pot` a molecule: the static energy of the lattice as laid, and no property of an ice).
+`step_time5l.mjs`: the bench's `col10` and 400 more steps at 100 K on `kernel_s5k.wasm` and on `kernel_s5l.wasm`, then
+200 steps by `m_advance` on each in turns of 50, both at law 0; then on `kernel_s5l.wasm` the column of 1,200
+molecules at side 22.0 Å held in place by the bath at 1 K with `tau = DT`, 40 steps under law 0 and under law 1 in
+turns of 10. The seconds are the process's own processor seconds; the median of five processes.
 
 ## 5. Done when
 
-`gate5l.mjs [module] [--no-cost] [--no-older] [--first] [--older-from dir] [--text-from dir]` reads `kernel_s5l.wasm`
-unless another module is named. `--no-cost` leaves E10 unread, `--no-older` leaves out E2's runs of `gate5k.mjs` and
-`gate5r.mjs`, and `--first` stops at the first red test. The two folders are those the older modules and fragments,
-and the fork, are read from in their place. E0 is `cargo test --release -p holon-kernel-ref --test kernel5l_ref`. `u`
-is `2^-53`. A unit is one in the last of a print's 13 figures. `P` is a print parsed. `K` is the kernel's `m_e_pot`.
+`gate5l.mjs [module] [--no-cost] [--no-older]` reads `kernel_s5l.wasm` unless another module is named. `--no-cost`
+leaves L9 unread and `--no-older` leaves out L2's runs of the older gates. L0 is `cargo test --release -p
+holon-kernel-ref --test kernel5l_ref`. `u` is `2^-53`; `P` a print parsed; `K` the kernel's `m_e_pot`.
 
 | test | green iff |
 |---|---|
-| E0 the referee | (a) `pins5l.json` and `9l_table5l.wat` are what the referee computes, and the eleven older pin files (`pins5.json`, `pins5b.json`, `pins5b_h.json`, `pins5r.json`, `pins5m.json`, `pins5w.json`, `pins5t.json`, `pins5p.json`, `pins5f.json`, `pins5q.json`, `pins5k.json`), written again by this referee, are the committed bytes, with `9a_table5.wat`, `9b_table5b.wat` and `9j_table5k.wat`, which the same runs write, and `sheet5.bin`, which two of them read; (b) law 0's record through `l_law(0, 0, lf0)` on the booted Mirror leaves every table byte and the four constants as they were; (c) law 1's record holds B11's sources: each decimal of the three files (`compare0/references.json`, `ct3/wall_ct3.json`, `liquid2/door.json`) its nearest double, `band` the difference of the door's two, the engine's three constants, the solve's double, which prints `ct3/wall_ct3.json`'s `q_h` at 13 figures, the (Z, A) of oxygen-16 and hydrogen-1, and three mass words 0.0; and after `l_law(1, 0, lf1)` type row 0 holds by bits the masses of `nucleus3::rows()` for (8, 16), (1, 1) and (1, 1), their total in B4's order, and the lengths `d_oh`, `d_oh` and `(2.0·d_oh)·sinh` formed by the test; (d) the dimers' table holds `compare0/served.json`'s centres, each decimal its nearest double and each `-0.0000000000` a −0.0, 65 rows in the file's order; (e) against the engine, in bohr and hartree: the test makes its own copy of record 1 with `unit_e` and `unit_l` 1.0 and of the dimers' table with `unit` 1.0, each under a hash the test forms, and gives the Mirror the host's `f64::exp`. It builds `Sim` by `compare0_harvest.rs`'s `engine_dimer` calls (`holon-render/tests/common/quartet.rs` included by `#[path]`, `Dims::Three`, `Boundary::Open`, the field set by `Some(q)` with the bank's charge so that the field runs no solve, `set_seam`, `refresh_pairs`, `compute_forces`), with its six atoms at the test's own doubles, the donor's `c` and the acceptor's `c + s`, and without the harvest's offset of (15, 15, 10), since `(c + 15.0) − (c' + 15.0)` is not `c − c'` by bits. The seam is `ct3/wall_ct3.json`'s ten words with `c6`, `p_ct`, `c_ct` and `lambda_ct` 0.0, `m_ct` and `k_ct` 0, `r_cut` 14.0 and `ct_table_on` false; a column alone is that seam with the other four of `a`, `a_oh`, `a_hh`, `p`, `p_hh` at 0.0. Under each of the masks 121, 117, 109, 93 and 61 (a seam column alone) and 1 (the five together) the Mirror's `m_e_pot` equals `Sim`'s `e_seam` by bits: on the 65 dimers; on `linear_R2.9` with its acceptor moved `2.0 + (f64(i)·0.02)` bohr along z, `i` = 0 to 600; and at the two corners `sz` = bits `0x401a144533f99d33` and `0x40210a2267a62fea`, where the O-O pair stands 1.0e-6 bohr over 12 and 5.0e-7 bohr under 14. On the sweep one `Sim` a mask is built and its atoms are moved by `set_position_3d`, then `refresh_pairs` and `compute_forces`; (f) E5's readings on the Mirror; (g) E6's readings on the Mirror. Beside them the referee's 14 planted faults are caught: `p0` without `L`; a rate times `L`; a contact without its minus; the H-O and H-H slots exchanged; `x` without its division by `w`; `ds` without `dsw·uu`; the third way of B6 item 1 taken for `rs > p4`; the acceptor's shift on the donor; a dimer SHAKEn; hydrogen-1's mass from oxygen's row; the third constraint's `d` with `cosh`; one decimal of a centre changed in the table with the hash made to match; the Mirror's O-H field at the boot record 1's; one wall word read with its last figure one off |
-| E1 bits | the module equals the referee's pins at every record of every script; in `nan1` a word that is a NaN in the pins is a NaN in the module |
-| E2 nothing moved | the eight older modules (`kernel_s5.wasm`, `kernel_s5m.wasm`, `kernel_s5w.wasm`, `kernel_s5t.wasm`, `kernel_s5p.wasm`, `kernel_s5f.wasm`, `kernel_s5q.wasm`, `kernel_s5k.wasm`) and their fragments, S3's and S4's two table fragments among them, are the committed bytes (`pins5l.sha256`); with two lists of lines taken out, from `src_s5/99_water5.wat` the lines that B5's five edits replace and from the fork the lines that they write, the two texts are the same bytes: `gate5l.mjs` holds both lists and names the edit of each line; `gate5k.mjs kernel_s5l.wasm --no-cost` reads every test green but K8, whose memory, exports and data segments above the flow's pages are the bench module's own, so its last line is `S5k kernel tests: 8/9 (K9 not read)` and it exits 1 (its K2 runs `gate5f.mjs --no-cost --no-phases` on the module); a staged copy of `src_s5/` with the fork for its `99_water5.wat`, assembled by `build.sh`, is green on `gate5r.mjs --no-cost`, which runs `gate5b.mjs` and `gate5.mjs` on the same module |
-| E3 law 0 comes back | in `law0`, after `l_law(1, 1, lf1)` and `l_law(0, 0, lf0)`: CONST5's first 32 bytes, SPECIES5's first 32, TERM5's 512 and MOLTYPE5 row 0's 168 are the boot's by bits, `l_off` is 0, and `l_digest`, the one reading of the four constants, is the boot's; every later record's `m_state_digest`, `k_digest`, `m_e_pot` and `m_e_kin` is the bench's own pin for `col2` |
-| E4 the law's words | after each taken `l_law` of `law0`, `words2`, `nodes` and `dt1` the gate forms B4's eight items from the bank's bytes as they stand, `$NUC3`'s rows and its own arithmetic, and every byte of CONST5's first 32, SPECIES5's first 32, TERM5 and MOLTYPE5's row 0 is the gate's; `l_digest` is the gate's own hash, in B9's order, of `$LW5`'s bytes 0 to 7, of those bytes and of the four constants as B4 item 7 forms them. For each of `nodes`' seven masks the rows a mask leaves out are (7, 7) or zero as B4 says. `words2`: the kind-5 rows' flags are 0 under `fseam` 0, and the LJ row's `p0` and `p1` are `sigma·0.5` and `eps·2.0`. `dt1`: a zone's `tau` of 0.0022 ps is taken under a `dt` word of 0.002 and refused under 0.0025, and the sites after its four steps are the referee's |
-| E5 the reprint | `nodes`, 390 numbers. For each seam column alone on each of the 64 rows of the map: `abs(K/unit_e − P) <= 0.5·unit + (2·((16·B·C) + 32))·u·abs(P)`, `B` the column's rate in the kernel's row and `C` the largest size of a coordinate of the table times `unit_l` (§2's arithmetic, once for the kernel's sum and once for the harvest's own). For the field alone the gate forms in its own doubles, over the nine site pairs, `qq` = the COULOMB row's `p0` times the two charges, `shift = Σ qq·(((r − RC)/(RC·RC)) − (1.0/RC))`, `far = Σ qq/r'` with the acceptor moved `40.0·U` along x, `S = Σ abs(qq)/r`, `S2 = Σ abs(qq)/(r·r)`, and `Sf`, `S2f` the same two sums over `r'`; then `abs(((K − shift) − far)/unit_e − P) <= 0.5·unit + ((16·u)·(((((2.0·C) + Ce)·S2) + (3.0·S)) + (((2.0·Cf)·S2f) + (2.0·Sf))))/unit_e`, with `Ce = C + (15.0·unit_l)` and `Cf = C + (55.0·unit_l)`: the kernel's distances, the engine's near distances and the gate's shift through `S2`; the operations of the three sums through `S`; the engine's far sum and the gate's through `S2f` and `Sf`. For the held-out row, whose centres are ten decimals of doubles the harvest formed, so that a distance is the record's within 1.74e-10 bohr: each bar gains `(1.74e-10·b)·abs(P)` for a seam column, `b` its rate a bohr, and `((1.74e-10·unit_l)·(S2 + S2f))/unit_e` for the field. With none of the six left out, `K` is the six columns' `K` added from 0.0 in the masks' order (the field, the walls O-O, H-O, H-H, the contacts H-O, H-H) within `64·u·A`, `A` the sizes summed of the 26 terms, nine of the field, nine walls and eight contacts |
-| E6 the pass again | at every dimer of `nodes` and every placement of `sweep` the six laid sites are the gate's `c·U`, and `(c·U) + s` for molecule 1, by bits. After every dimer of `nodes`, after `refuse`'s `l_dimer(5, 0.0, 0.0, 0.0, lfn)`, and after the same call made on `frame1`'s instance when that script has ended, the header's bytes 640 to 967 hold `n5` 2, `scene5` 8, `side5` 64.0, `floor5` −32.0, `ceil5` 32.0, `bath_on5` 1 with the BATH row's two words, `epot5`, `elf5` and `l0_5` each `m_e_pot`, `init_refusals5` as the script counts it, `maxdeg5` 1, `ext5` the type row's `d_oh`, and 0 in every other byte; each of MOL5's two rows holds `grp` −1 and `cell` −1 and 0 beside them; and `ledger_count` is 0. At every dimer and every placement the gate forms the energy and the eighteen forces again from the laid sites by B6's lines and S5's, in its own doubles with `l_exp` for the exponential, and `m_e_pot` and `$F5` are the gate's by bits. At every placement of `sweep` where the gate's own distances put no site pair inside the cut, the energy and all eighteen forces are +0.0 by bits. At each of `sweep`'s 603 placements the gate lays the dimer again at `sz + h` and `sz − h`, `h = 2^-17` Å, and reads `K₊` and `K₋`: the acceptor's three forces along z summed are `−(K₊ − K₋)/(2.0·h)` within `((h·h)/6)·B³·A + (512·u·A)/h`. `A` is the sum, over the site pairs that have a row and `rs < p5`, of `abs(p0)·exp(−p1·rs) + abs(p2)·exp(−p3·rs)`, before the switch. `B` is the largest rate plus `4.0/(p5 − p4)` plus one over the placement's least distance: each derivative of a term takes a rate, of the switch at most `4.0/(p5 − p4)`, and of a distance one over it. The first part is the third derivative's. The second holds the two energies' roundings, `65·u·A` each, and the laid coordinates', `u·20.5` Å each against a slope of `B·A` at the most. `h` is the power of two nearest the step at which the two parts are equal, 8.1e-6 Å at the largest `B`. At every dimer of `nodes` each axis of the six forces' sum is `16·u·asum` or less in size, `asum` the gate's own sum of the pushes' sizes: a push enters two sites, a site's three pushes round twice as they add, and the gate's six-term sum rounds five times on sizes of `2·asum` at the most, 14 in all |
-| E7 the exponential | `l_exp` at each of `pins4.json`'s 4,101 arguments of `sweep4` is the pin by bits; `l_exp(−745.2)` is +0.0 by bits; `l_exp(709.5)` and `l_exp(NaN)` trap |
-| E8 the refusals | `refuse`: every return, `l_why`, `l_refusals` and `m_init_refusals` as B12 lists them, 47 refused of 57; `l_digest`, `m_state_digest` and `k_digest`, read just before each refused call and after the gate's writes for it, are the same just after it |
-| E9 regime | no imports; the validator's flags pass; memory `1344 1344`; every base B1's; every region pairwise disjoint and inside the memory; after each of the ten scripts `$LW5`'s bytes 16 to 255 and pages 1,180 to 1,342 are 0; S3's and S4's segments at their addresses with their committed bytes; the exports are the bench module's and §1's |
-| E10 cost | `m_advance` at law 0 on this module costs at most 1.05 of the bench module's a step (B13 (a)), by the median of five processes in each of two runs |
-| E11 the kinds in dynamics | `col1`, `dt1`, `frame1`, `film1` and `nan1` are the Mirror's at every record (E1). Beside the bits: every mark of every frame of `frame1` has the DECLARED bit, bit 2 of its `flags`; at each frame of `frame1` `m_work` is the ledger's `q` words summed from left to right by bits, and at its last `ledger_count <= 2·N`, `N` the pins' count of the steps at whose refresh the transition counter changed (`gate5.mjs`'s own lines for `framed5`, its `E`); in `nan1` no call traps and `m_e_pot` is a NaN after each `m_advance(1)` from the second on. Whether the constraints hold, whether the framed balance holds and whether a molecule crosses the frame are first measurements (FM4, FM5). FM5's bar, once read and met, is a line of this test |
+| L0 the referee | `pins5l.json` and `9l_table5l.wat` are what the referee computes, and the older pin files it can write are the committed bytes; law 0's record through `l_law` on the booted Mirror moves no table byte; against the engine, in bohr and hartree with the host's `f64::exp`, the Mirror's `m_e_pot` equals `Sim`'s `e_seam` by bits on the 65 dimers for each seam column alone and the five together (`compare0_harvest.rs`'s `engine_dimer` calls, the seam `ct3/wall_ct3.json`'s ten words, no dispersion, no table) |
+| L1 bits | the module equals the referee's pins at every record of every script |
+| L2 nothing moved | the older modules and fragments are the committed bytes (`pins5l.sha256`); the fork differs from `src_s5/99_water5.wat` in the lines of B5's five edits and in no other; `gate5k.mjs kernel_s5l.wasm --no-cost` reads every test green but K8, which wants the bench module's own memory and exports |
+| L3 law 0 comes back | after `l_law(1, 1, lf1)` and `l_law(0, 0, lf0)` the tables and `l_digest` are the boot's, and every later record of `law0` is the bench's own pin for `col2` |
+| L4 the law's words | after each taken `l_law` the gate forms B4's eight items from the bank's bytes and its own arithmetic, the three masses as `$c_nucleus(Z, A)`'s own count, and every byte of CONST5's first 32, SPECIES5's first 32, TERM5 and MOLTYPE5's row 0 is the gate's; the bank's charge and shape are the bits that `kernel_s4e.wasm` solves (`EXACT.md`) |
+| L5 the reprint | 390 numbers. Each seam column alone on each dimer: `abs(K/unit_e − P)` is half a unit of the print's 13th figure and `2·((16·B·C) + 32)·u·abs(P)` at the most, `B` the column's rate and `C` the largest coordinate. The field alone, with the gate's own doubles taking out the cut's shift, the record's far term and the factor `(q/q_e)²`, `q_e` the engine's own charge that the record was printed with (bits `0x3fcd9ddf3d95dae0`): the same half unit and the rounding of its sums. The six together are the six added |
+| L6 the pass again | at every dimer of `nodes` and every placement of `sweep` the gate forms the energy and the eighteen forces from the laid sites by B6's lines and S5's, in its own doubles with `l_exp`, and `m_e_pot` and `$F5` are the gate's by bits; the acceptor's force along z is the slope of the kernel's own energy, by a central difference of `2^-17` Å, within its third derivative's part and the rounding; `l_exp` is S4's pin at each of `pins4.json`'s arguments |
+| L7 the refusals | `refuse` as B12 lists it, 47 refused of 57; no digest moves over a refused call |
+| L8 regime | no imports; the validator's flags pass; memory `1344 1344`; the regions of B1 are pairwise disjoint; the exports are the bench module's, S3c's and §1's; under `frame1` every mark has the DECLARED bit |
+| L9 cost | `m_advance` at law 0 costs at most 1.05 of the bench module's a step, by the median of five processes |
 
-**Planted faults** (`plants5l.mjs`; caught when any test is red; a plant nothing catches is a missing test). 161 in
-the kernel's text and its files, one at a time, each run with `--no-cost --no-older` but those of an older file and of
-the cost:
+**Planted faults** (`plants5l.mjs`; caught when any test is red; a plant nothing catches is a missing test), one edit
+each, run side by side:
 
-- *The call's words, 40.* `p0 ← coul·E`; `p1 ← rc`; a wall's `p0 ← a·L`; a wall's rate `b·L`; a contact's rate `c·L`;
-  `p2` without `f64.neg`; `p4 ← rc·L`; slot 1's row written at row 6; a wall's bit read at `1 + s`; a contact's bit
-  read at `5 + s`; row `4 + s` left as it was when its bits are out; a kind-5 row's `p0` not 0.0 without the wall's
-  bit; its `p2` not 0.0 without the contact's bit; the kind-5 rows' flags written 1 and not `fseam`; TERM5 row 0's
-  `(ta, tb)` left at (−1, −1) with bit 0 out; left at (7, 7) with bit 0 in; its `p2` to `p5` not written; TERM5 row
-  1's `kind` not written; its `(ta, tb)` left at (0, 0) with bit 1 out; its `p0 ← sigma`; its `p1 ← eps·L`; its `p2 ←
-  rc`; `sinh` not written; `x6` not written; the oxygen's charge not written; the hydrogen's charge from `q0`; the
-  charge rows' flags not written; a site's mass from the row after its own; a declared mass from `m0`; `mass_total ←
-  ((0.0 + mass[1]) + mass[2]) + mass[0]`; `d_oh ← oh`; the second `d` not written; the third with `cosh`; `$m_MO` not
-  written; `$m_MH ← mass[0]`; `$m_OH` not written; `$m_DT` not written; `llaw` not written; `loff` not stored; `off`
-  stored at byte 16 of `$LW5` too.
-- *The refusals, 31.* the record's index not checked; a live scene not refused; the record's hash not checked; the
-  mask's stray bit not refused; code 5 not checked; a nucleus matched on `Z` alone; the type row not checked; the type
-  row's pairs not checked; the type row taken with more than three constraints; the dimer's index, the dimers' hash,
-  the dimers' law, the shift and the box each not checked; `$m_tables_bad` not read by `l_dimer`; `$m_type_bad` not
-  read by it; the box test with `2.0·(p1 + $m_ext(1))`; each two codes that stand next to each other read in the other
-  order; a refused call not counted in `lrefusals`; a refused `l_dimer` not counted in `init_refusals5`; a refused
-  call storing `loff`; an S5 init that the side refuses storing 12.
-- *The pass, 33.* a row's slot taken from `ta` alone; a slot's row read as standing when none does; `vecok` not
-  widened; kind 5's lines run for a site pair that the pass's cut test leaves out; the push on site `b` formed before
-  kind 5 enters `kf`; `rs <= p4` written `rs <= p5`; the third way left out, so that a NaN takes the second; the third
-  way without `e + rs`; `w ← p5`; `x` without `/w`; `x2 ← x`; `x3 ← x2`; `10.0` written `15.0` in `sw`; `15.0` written
-  `10.0` in it; `60.0` written `30.0` in `dsw`; `dsw` without `/w`; `sw == 0.0` not tested and the row's lines run on;
-  `sw == 1.0` not tested and the product taken; `t1` without `p0`; `t2` with `nb1`; `uu ← t1`; `du` without a contact
-  written `t1`; `du` with `nb1` twice; `es ← uu`; `ds ← sw·du`; `kf + (ds/rs)`; `e` not added; kind 5's energy left
-  out of the pair's `u`, so that the ledger's two sums miss it; `C5`'s term dropped from the pass's exponential;
-  `LN2LO`'s term dropped from it; `Tlo[j]` dropped from it; `ki & 63`; `q + 1023` written `q + 1022`.
-- *The rules, 23.* each of B5 item 2's eleven dropped, one at a time; its first without `ta <= tb`; its first without
-  the range; its third written so that a NaN passes; its fourth so written; `$m_side_bad` always 0; without scene 6's
-  3.0; with `$m_ext(1)` in scene 5; with `$m_ext(3)` in every scene; with `ext` for its `2.0·ext`; `m_init`,
-  `m_init_b` and `m_init_m` each without the side read.
-- *The dimer, 15.* the header not zeroed; `$V5` left out of the zeroing, so that the last scene's `v` stands;
-  `ledger_count` not cleared; `scene5 ← 7`; `side5 ← 32.0`; `floor5` not written; SHAKE called; the shift on molecule
-  0; the shift added before the product with `U`; `U` left out; the acceptor's sites from the donor's bytes;
-  `$m_forces` not called; the bath left off; `l0_5` not written; `cell` and `grp` not written.
-- *The readings, 7.* `l_exp` with `$a_exp`'s `C5` term dropped; without its test at −708.0; without its test over
-  709.0; giving 0.0 at a NaN; `l_digest` without CONST5's bytes; without the four constants; with the refusal words.
-- *The marks, 1.* bit 2 cleared on a mark when `llaw` is 1.
-- *The files and the module, 10.* one decimal of a centre changed in the table's bytes, the gate handed the changed
-  table's own hash; an older module with one byte changed; an older fragment with one byte changed; one line of the
-  fork outside the five edits changed; memory `1345 1345`; an import added; `memory.fill` in the place of one of
-  `l_dimer`'s zeroings, built with `KERNEL_SKIP_VALIDATE=1`; `$LW5` at 0x53F0200; one byte of S4's exponential table
-  changed; `l_why` not exported.
-- *The cost, 1.* in the scalar lines, for each site pair past the cut test, an idle loop of 64 turns, each a multiply
-  and an add on an i64 kept in a global of the plant's own. It is read against a control, the unplanted module in the
-  same run, and is caught when E10 is red under the fault and green in the control.
+- *The call's words, 18.* `p0 ← coul·E`; `p1 ← rc`; a wall's `p0 ← a·L`; a wall's rate `b·L`; `p2` without `f64.neg`;
+  `p4 ← rc·L`; slot 1's row written at row 6; a wall's bit read at `1 + s`; a contact's bit read at `5 + s`; the
+  field's `(ta, tb)` left at (−1, −1) with bit 0 out; the oxygen's charge not written; the hydrogen's charge from
+  `q0`; a site's mass from the site after its own; a mass from S3's declared row; `d_oh ← oh`; the third `d` with
+  `cosh`; `$m_DT` not written; `loff` not stored.
+- *The refusals, 10.* The record's index, a live scene, the record's hash, the mask, the nucleus, the type row, the
+  dimers' hash, the shift and the box each not checked; a refused call not counted.
+- *The pass, 14.* A slot from `ta` alone; `vecok` not widened; `rs <= p4` written `rs <= p5`; `x` without `/w`; `10.0`
+  written `15.0` in `sw`; `60.0` written `30.0` in `dsw`; `dsw` without `/w`; `t2` with `nb1`; `du` with `nb1` twice;
+  `ds ← sw·du`; `kf + (ds/rs)`; `e` not added; kind 5's energy left out of the pair's `u`; `ki & 63`.
+- *The rules, 5.* Each of `p1 > 0.0`, `p5 > p4`, the one-cut rule and the exponential's 700.0 dropped; `$m_side_bad`
+  always 0.
+- *The dimer, 5.* `$V5` left out of the zeroing; the shift on molecule 0; `U` left out; the acceptor's sites from the
+  donor's bytes; `$m_forces` not called.
+- *The files, 4.* One decimal of a centre changed with the hash made to match; one line of the fork outside the five
+  edits; memory `1345 1345`; one byte of S4's exponential table.
 
 ## 6. First measurements
 
-Each is read once, FM1 and FM2 in two runs, its log kept in `s5l_runs/out/`. The estimates are §2's; FM1's is counted
-from the lines the fork adds. They and their bars were written before any module held law 1, with two exceptions. The
-mirror's time in FM2's row was read again after the trial copies stood, and FM2's estimate did not move. FM5's measure
-was changed after the copies were read. Its first wording held `abs((m_energy − m_work) − l0_5)` to a bound with the
-first half's `m_wander` for `W`. `k_column` sets `l0_5` before the sixteen bathed steps, so the bath's change stood in
-both, and a copy whose ledger left kind 5's energy out passed at 0.971 of the bound, as the right copies did. By the
-measure below that fault stands at 6.07 to 6.78 times the bound from the fourth frame on. What the copies have shown
-(`trial/`) moves no number of the table. FM1 read 0.994 and 1.007 on copies a and b in one run, and 1.030, 1.025 and
-1.009 on copies a, b and c in a second, each by the median of five processes. Two of the five stand over the table's
-estimate, and all five under its bar. FM4 read 5.41e-13 at the most, in `film1`. FM5 read the whole of its bound at
-the first frame, 0.735 of it at the second and 0.643 at the third, the two halves one motion in all three, and 0.064
-of it at the most from the fourth frame on, with 216 transitions and 8 ledger rows. FM2 and FM3 are unread.
-
 | number | before any run | its bar | if it is missed |
 |---|---|---|---|
-| FM1 law 0's step on the fork (E10), the median of five processes in each of two runs | 1.00 to 1.02 of the bench module's: one test a site pair inside the cut on the scalar lines, never taken, and one test more a site of a pair of molecules. The bench's own cost test read its five ratios from 0.965 to 1.099 in one run and from 0.957 to 1.158 in the other (`S5K_RESULTS.md`), wider than the margin under its bar, so one ratio says nothing and the medians are read | 1.05, the bench's own bar for a step | kind 5 moves into a second copy of the pair lines, chosen once a pass by whether a kind-5 row stands |
-| FM2 a step under law 1 against law 0, the column of 1,200 molecules laid at side 22.0 Å and held in place (B13 (b)) | 2 to 4: 1.80 times the site pairs inside the cut and 517,116 exponentials a pass, and law 0 takes six of its nine site pairs two a lane. The mirror in Node, which takes every site pair alone under both laws, reads 1.63 (§2) | none: the bench under law 1 is not in this capability | reported as read |
-| FM3 the energy's drift under law 1, `law5l.mjs drift`: `l_law(1, 0, lf1)`; `k_column(5, 29.5, 10.22, 10.0, fnv)`; `m_set_bath(1, T, 0.5)`; `m_advance(8000)`; then `m_run(dt, 1.0e30, n)` 200 times, `n` the steps of 0.1 ps, `m_energy − m_work` read after each; the least-squares slope a molecule over the 200. `T` = 60 and 300 K; `dt` = 0.0025, 0.002, 0.001, 0.0005 and 0.0004 ps. Law 0's own, by the same calls after `l_law(0, 0, lf0)` on `k_column(5, 22.0, 7.62, 10.0, fnv)` at 0.0025 ps | under the bar at 0.0025 ps at both temperatures: the scratch's stepper reads law 1's slope at 2.5 fs as 0.02 of law 0's at 60 K and 0.2 of it at 300 K, and 5.7e-7 kJ/mol a molecule a ps or less from 0.5 fs down at side 29.5 Å. The engine's own rigid clock for the whole law is 0.407 fs | at each temperature the size of law 0's slope by the same calls: the scratch's stepper reads 1.6e-4 and 1.7e-4 kJ/mol a molecule a ps, and the bench's brief reads the kernel at 2.2e-4 at 300 K | law 1's `dt` word becomes the largest of the five steps that holds the bar at both temperatures, the pins are made again, `dt1` follows the word (it writes 0.8 of it and asks its zone at 0.88 of it, and E4's three numbers with them), and the result says which step and why. With no step of the five under the bar no step is pinned and the miss goes to the research lead: the stepped scripts under law 1 leave the gate, all but `refuse`, which takes one step, `dt1` without its `k_steps(4)`, `nan1`, and `frame1`'s calls to the end of its first frame |
-| FM4 the constraints under law 1, `law5l.mjs hold`: the largest `abs(d·d − s·s)/(d·d)` over every molecule's three constraints after each call of `col1`, of `film1` and of both halves of `frame1`, `d` the type row's length and `s` the sites' distance in the program's own doubles | 5.2e-13 after an init from TIP3P's sites (the bench module with row 0 written law 1's). The scratch stepper's own SHAKE to the same bar takes 38 sweeps at the most under law 1 and 50 under law 0, against the kernel's cap of 200 | 1.0e-12, SHAKE's own, and `8·u` for the program's own squares | the cap of 200 sweeps was met. The scene and the count, the Mirror's `shake_max_sweeps` for that call, go to the research lead; the cap is a line of S5's text, and until it is ruled on the stepped scripts under law 1 leave the gate, all but the four that FM3's miss keeps |
-| FM5 the framed balance under law 1, `law5l.mjs hold`. With `D = m_energy − m_work` and `D0` its value just before a half's first `m_frame`: at each of the sixteen frames of `frame1`'s second half, `abs(D − D0)` against `W + (W/ke)·Σabs(q)`, `W` the first half's largest `abs(D − D0)` and `ke` its `m_e_kin` at its sixteenth frame, `q` the ledger's words at that frame (the form of `gate5.mjs`'s bound for `framed5`); and `m_transitions` at the sixteenth frame | at law 0 by the same calls: `W` 22.7 kJ/mol; the second half 8.9 kJ/mol off `D0` at the most and 0.199 of the bound at the most; 215 transitions and 4 ledger rows | the bound or less at each frame; and one transition or more | a balance over the bound goes to the research lead with the frame, the half and the counts, and `frame1` leaves the gate but for its calls to the end of its first frame. Two faults of §5 leave their list with its framed half, which alone shows them: kind 5's energy left out of the pair's `u`, and `ledger_count` not cleared. The same two leave it where FM3's or FM4's miss takes that half out. With no transition in sixteen frames the second half takes 64, and the script is pinned again. With none in 64 either the miss goes to the research lead, and E11's ledger lines are read on `frame1`'s calls under law 0 |
+| FM1 law 0's step on the fork (L9) | 1.00 to 1.03 of the bench module's | 1.05 | kind 5 moves into a second copy of the pair lines, chosen once a pass |
+| FM2 a step under law 1 against law 0, the column of 1,200 molecules at side 22.0 Å | 2 to 4: 1.80 times the site pairs inside the cut, and 517,116 exponentials a pass | none | reported as read |
+| FM3 the energy's drift under law 1: `k_column(5, 29.5, 10.22, 10.0, fnv)`, 8,000 bathed steps, then 20 ps free, the slope of `m_energy − m_work` a molecule, at 60 and 300 K, at 0.0025 ps; law 0's by the same calls | under law 0's own: a scratch stepper reads law 1's slope at 2.5 fs as 0.02 of law 0's at 60 K and 0.2 of it at 300 K | the size of law 0's slope, 1.6e-4 and 1.7e-4 kJ/mol a molecule a ps | the step is read at 0.002, 0.001 and 0.0005 ps, and law 1's `dt` word becomes the largest that holds the bar |
 
 **What is not claimed, written before the runs.** Law 1 without the table is not the tier's law. It holds no hydrogen
 bond. No liquid and no bench row is read from it, and of the ice column its static energy alone (B13). The reprint
@@ -739,43 +637,21 @@ chemistry. STO-3G throughout."), and `TIERS.md` §5 does not license "anything a
 derived model, sluggish, with a self-diffusion a quarter of water's)". `TIERS.md` calls the law "derived, not fitted";
 `COMPARE0_RESULTS.md` says of the same law that "C1's two contact amplitudes were fitted on their residual". This
 brief writes neither word of the contacts: it reprints the record's numbers and keeps their rows DECLARED. Which word
-`TIERS.md` keeps is the research lead's. The forces under law 1 are the slope of the kernel's own energy (E6) and are
+`TIERS.md` keeps is the research lead's. The forces under law 1 are the slope of the kernel's own energy (L6) and are
 held to no exact force: "No exact force exists in this tree." (`COMPARE0_PREREG.md`). The molecule is rigid at the
 gas-phase pin, with one fixed charge a site. The field is cut at 14 bohr by shifted force, where the engine takes the
-open sum on a dimer and the lattice sum in a box. The masses are S3's declared rows. No number here is taken from the
-walk, and none is a remainder that the tier's row owes upward. The rows under the molecule's stand as `TIERS.md`
-states them. FM3's drift, FM4's constraints and FM5's balance are the six columns' and are read again with the table.
-The clock, the phases and the flow keep their own numbers. The page's molecules are a third model, TIP4P/2005, and
-stay as they are.
+open sum on a dimer and the lattice sum in a box. The masses are the count's, the first order in the contact, and what
+binds a nucleus is not in them. The shape and the charge are the kernel's own solve; the walls and the contacts are
+the engine's record. The rows under the molecule's stand as `TIERS.md` states them. FM3's drift is the six columns'
+and is read again with the table. The clock, the phases and the flow keep their own numbers. The page's molecules are
+a third model, TIP4P/2005, and stay as they are.
 
 ## 7. Tasks
 
-1. This brief in a commit of its own; then the scratch programs, the trial copies and their logs as
-   `s5l_runs/scratch/`; both pushed to the session branch on the research lead's word.
-2. The referee: `water5/law.rs` (the bank, `l_law`, kind 5 in the pass, the table rules, the side rule, `l_dimer`,
-   `l_exp`, the readings, the refusals), the Mirror's four constants and its exponential as fields, `water5l.rs`
-   (scripts, runs), `pin5l.rs` with the `pins5l.json` it writes, `kernel5l_ref.rs` (E0) with its planted faults; the
-   eleven older pin files written again, unchanged.
-3. The kernel by hand: `src_s5l/00_memory.wat`, the fork `src_s5l/99_water5.wat`, `9k_law5.wat`; the table file from
-   `pin5l.rs`; `build_s5l.sh`, the module `kernel_s5l.wasm` and E2's staged build; `pins5l.sha256`; `PINS5L_SHAPE.md`;
-   `scripts5l.mjs`, `gate5l.mjs`: E1 to E9 and E11.
-4. `plants5l.mjs`; every fault caught, a missed one answered by a test.
-5. `law5l.mjs`: `words`, `nodes`, `sweep`, `column`, `drift`, `hold`; FM3, FM4 and FM5 read before any pin of a
-   stepped script under law 1 is called final.
-6. `step_time5l.mjs` on a quiet machine: E10 and FM2.
-7. `S5L_RESULTS.md`: the 390 numbers against their prints, both laws' words with their sources, what the six columns
-   hold and what they do not, the five first measurements with their bars, what is not claimed.
-8. Ship in one batch. New files: `S5L_RESULTS.md`, the register's statement `kernel.water_law` by the generator and
-   `holonc`, the CI block. A line each, shown to the research lead as text before it is written: `BUILD_MODE.md` §10's
-   queue, `CAMPAIGNS.md`, `engine/SCAFFOLD.md` (the order this brief took), `TIERS.md`, `PRIOR_ART.md`. Kept byte for
-   byte: `SPEC_S5.md`, `src_s5/99_water5.wat`, the S5 results, the statements `kernel.water*` that stand, every older
-   pin and module. Generated again: `standard/HOLONS.md`, `standard/rows/claims.json`. Untouched: the page. The
-   credits `PRIOR_ART.md` owes with it, each read first: Jorgensen et al. 1983 for TIP3P; Allen and Tildesley for the
-   switch; a source for shifted force; Perlin 2002; Born and Mayer 1932; Matsuoka, Clementi and Yoshimine 1976; and
-   two that the tree credits elsewhere and `PRIOR_ART.md` does not hold: Stone, whose book `channel.rs` credits for
-   the field, for charges from a density, and Dahlke and Truhlar 2007, in
-   `conformance/water_observatory/PRIOR_ART_FARFIELD_SEAM.md`, for the many-body ladder in a field of charges. The
-   file's row for the atom's tier (`MB-pol`, `MB-nrg`, `DP_MBpol`) stands. Then the checks before a merge, and the
-   pull request to main on the research lead's word.
-9. The next brief: the table, the seventh column, on TERM5's last row, after the research lead's choice of how it is
-   served.
+1. The referee: `water5/law.rs`, `water5l.rs` (scripts, runs), `pin5l.rs`, `kernel5l_ref.rs` (L0).
+2. The kernel by hand: `src_s5l/`, `build_s5l.sh`, `kernel_s5l.wasm`, `pins5l.sha256`, `PINS5L_SHAPE.md`.
+3. `scripts5l.mjs`, `gate5l.mjs`, `plants5l.mjs`.
+4. `law5l.mjs`, `step_time5l.mjs`, and their readings.
+5. Record 1's charge and shape from `kernel_s4e.wasm`'s solve.
+6. `S5L_RESULTS.md`, the register's statement `kernel.water_law`, the CI block, the Study statements.
+7. The next brief: the table, the seventh column.

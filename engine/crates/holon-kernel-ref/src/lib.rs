@@ -37,6 +37,9 @@ pub mod water5k;
 // S5q's scripts on the referee's price, water5::price (kernel/briefs/PRICE.md, B10).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod water5q;
+// S5l's scripts on the law of the window's molecule, water5::law (kernel/briefs/LAW.md, B11 and B12).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod water5l;
 // BARRINGTON-4 and -5 amendment 1: the twins' transcendentals (uses atom4 and loop1).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod bk_trig;

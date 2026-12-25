@@ -1,0 +1,65 @@
+law 0, by l_law(0, 0) from the bank's record 0: TIP3P, Jorgensen et al. 1983: declared; l_digest 0x13e44ffed9a637ca, the program's own 0x13e44ffed9a637ca
+  unit_e                      1                       0x3ff0000000000000  kJ/mol           the kernel's own units
+  unit_l                      1                       0x3ff0000000000000  angstrom         the kernel's own units
+  charge of O                 -0.834                  0xbfeab020c49ba5e3  e                TIP3P's charge, declared
+  charge of H                 0.417                   0x3fdab020c49ba5e3  e                TIP3P's charge, declared
+  mass of site 0, O           15.9994                 0x402fffb15b573eab  u                the natural mix, declared
+  mass of site 1, H           1.008                   0x3ff020c49ba5e354  u                the natural mix, declared
+  mass of site 2, H           1.008                   0x3ff020c49ba5e354  u                the natural mix, declared
+  mass of the molecule        18.0154                 0x403203f141205bc0  u                the natural mix, declared
+  O-H                         0.9572                  0x3feea161e4f765fe  angstrom         TIP3P's O-H and angle, declared
+  O-H, the second             0.9572                  0x3feea161e4f765fe  angstrom         TIP3P's O-H and angle, declared
+  H-H                         1.5139006545273224      0x3ff838efe48967cf  angstrom         TIP3P's O-H and angle, declared
+  sinh, half the angle        0.790796413773152       0x3fe94e3447de6488                   TIP3P's O-H and angle, declared
+  cosh, half the angle        0.6120792693463173      0x3fe39627438cdd40                   TIP3P's O-H and angle, declared
+  the step, dt                0.0025                  0x3f647ae147ae147b  ps               declared, a word of the record
+  field p0, coul (E L)        1389.354576             0x4095b56b15f88fc9  kJ/mol angstrom  the kernel's own units
+  field p1, the cut           6                       0x4018000000000000  angstrom         S5's cut, declared
+  LJ p0, sigma                3.15061                 0x4009347304039abf  angstrom         TIP3P's sigma and epsilon, declared
+  LJ p1, epsilon              0.6364                  0x3fe45d63886594af  kJ/mol           TIP3P's sigma and epsilon, declared
+  LJ p2, the cut              6                       0x4018000000000000  angstrom         S5's cut, declared
+  LJ p3, x6                   0.020963335283474598    0x3f9577699dd496be                   TIP3P's sigma and epsilon, declared
+  LJ p4, x12                  0.000439461426207371    0x3f3cccf07412f390                   TIP3P's sigma and epsilon, declared
+  kind 5, O-O: no row
+  kind 5, H-O: no row
+  kind 5, H-H: no row
+law 1, by l_law(1, 0) from the bank's record 1: the tier's record; l_digest 0x5c68057d0e20f150, the program's own 0x5c68057d0e20f150
+  unit_e                      2625.499639479163       0x40a482ffd0beed97  kJ/mol           conformance/water_observatory/compare0/references.json hartree_kj_per_mol; holon-render BOHR_ANGSTROM
+  unit_l                      0.529177210903          0x3fe0ef050bd3bd7a  angstrom         conformance/water_observatory/compare0/references.json hartree_kj_per_mol; holon-render BOHR_ANGSTROM
+  charge of O                 -0.46276074423023594    0xbfdd9ddf3d95dae0  e                kernel_s4e.wasm's e_charge (briefs/EXACT.md)
+  charge of H                 0.23138037211511797     0x3fcd9ddf3d95dae0  e                kernel_s4e.wasm's e_charge (briefs/EXACT.md)
+  mass of site 0, O           16                      0x4030000000000000  u                the count of closed sets (briefs/NUCLEUS.md), 16, 1, 1
+  mass of site 1, H           1                       0x3ff0000000000000  u                the count of closed sets (briefs/NUCLEUS.md), 16, 1, 1
+  mass of site 2, H           1                       0x3ff0000000000000  u                the count of closed sets (briefs/NUCLEUS.md), 16, 1, 1
+  mass of the molecule        18                      0x4032000000000000  u                the count of closed sets (briefs/NUCLEUS.md), 16, 1, 1
+  O-H                         1.0284949838352335      0x3ff074b727fac20e  angstrom         kernel_s4e.wasm's arm of water (briefs/EXACT.md)
+  O-H, the second             1.0284949838352335      0x3ff074b727fac20e  angstrom         kernel_s4e.wasm's arm of water (briefs/EXACT.md)
+  H-H                         1.5377109619312077      0x3ff89a76cf431fb2  angstrom         kernel_s4e.wasm's arm of water (briefs/EXACT.md)
+  sinh, half the angle        0.7475539434315566      0x3fe7ebf63f61198e                   kernel_s4e.wasm's arm of water (briefs/EXACT.md)
+  cosh, half the angle        0.6642011003152051      0x3fe54122aa7a45ce                   kernel_s4e.wasm's arm of water (briefs/EXACT.md)
+  the step, dt                0.0025                  0x3f647ae147ae147b  ps               declared, a word of the record
+  field p0, coul (E L)        1389.3545764464154      0x4095b56b16168525  kJ/mol angstrom  conformance/water_observatory/compare0/references.json hartree_kj_per_mol; holon-render BOHR_ANGSTROM
+  field p1, the cut           7.408480952642          0x401da248d4b28b96  angstrom         conformance/water_observatory/liquid2/door.json, LIQUID1_AMENDMENT_2.md: 14 and 12 bohr, declared
+  LJ p0, sigma                0                       0x0000000000000000  angstrom         none: both words 0.0, matched to no pair
+  LJ p1, epsilon              0                       0x0000000000000000  kJ/mol           none: both words 0.0, matched to no pair
+  LJ p2, the cut              7.408480952642          0x401da248d4b28b96  angstrom         conformance/water_observatory/liquid2/door.json, LIQUID1_AMENDMENT_2.md: 14 and 12 bohr, declared
+  LJ p3, x6                   0                       0x0000000000000000                   none: both words 0.0, matched to no pair
+  LJ p4, x12                  0                       0x0000000000000000                   none: both words 0.0, matched to no pair
+  O-O p0, the wall            2489101.614052101       0x4142fd86ce99425e  kJ/mol           conformance/water_observatory/ct3/wall_ct3.json
+  O-O p1, its rate            4.535342699101848       0x40122430e0632de2  1/angstrom       conformance/water_observatory/ct3/wall_ct3.json
+  O-O p2, the contact         0                       0x0000000000000000  kJ/mol           none: the record has no contact O-O
+  O-O p3, its rate            0                       0x0000000000000000  1/angstrom       none: the record has no contact O-O
+  O-O p4, the switch's start  6.3501265308359995      0x4019668791bd9c37  angstrom         conformance/water_observatory/liquid2/door.json, LIQUID1_AMENDMENT_2.md: 14 and 12 bohr, declared
+  O-O p5, the cut             7.408480952642          0x401da248d4b28b96  angstrom         conformance/water_observatory/liquid2/door.json, LIQUID1_AMENDMENT_2.md: 14 and 12 bohr, declared
+  H-O p0, the wall            59299.67565098103       0x40ecf4759eeece61  kJ/mol           conformance/water_observatory/ct3/wall_ct3.json
+  H-O p1, its rate            4.157397474176695       0x4010a12ccdb03f65  1/angstrom       conformance/water_observatory/ct3/wall_ct3.json
+  H-O p2, the contact         -46323.478774087765     0xc0e69e6f521e0924  kJ/mol           conformance/water_observatory/ct3/wall_ct3.json
+  H-O p3, its rate            4.459753654116818       0x4011d6c9a97297c9  1/angstrom       conformance/water_observatory/ct3/wall_ct3.json
+  H-O p4, the switch's start  6.3501265308359995      0x4019668791bd9c37  angstrom         conformance/water_observatory/liquid2/door.json, LIQUID1_AMENDMENT_2.md: 14 and 12 bohr, declared
+  H-O p5, the cut             7.408480952642          0x401da248d4b28b96  angstrom         conformance/water_observatory/liquid2/door.json, LIQUID1_AMENDMENT_2.md: 14 and 12 bohr, declared
+  H-H p0, the wall            4004.0083784193316      0x40af48044a2d1a0b  kJ/mol           conformance/water_observatory/ct3/wall_ct3.json
+  H-H p1, its rate            3.3070207180950977      0x400a74c7473b4d94  1/angstrom       conformance/water_observatory/ct3/wall_ct3.json
+  H-H p2, the contact         -1956.3023985997565     0xc09e9135a7fa813e  kJ/mol           conformance/water_observatory/ct3/wall_ct3.json
+  H-H p3, its rate            4.421959131624302       0x4011b0160dfa4cbc  1/angstrom       conformance/water_observatory/ct3/wall_ct3.json
+  H-H p4, the switch's start  6.3501265308359995      0x4019668791bd9c37  angstrom         conformance/water_observatory/liquid2/door.json, LIQUID1_AMENDMENT_2.md: 14 and 12 bohr, declared
+  H-H p5, the cut             7.408480952642          0x401da248d4b28b96  angstrom         conformance/water_observatory/liquid2/door.json, LIQUID1_AMENDMENT_2.md: 14 and 12 bohr, declared

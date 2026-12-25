@@ -1,0 +1,3 @@
+cost bench_ms=8.4246 law0_ms=8.5524 ratio=1.0152 cold0_ms=8.7374 cold1_ms=20.0384 law1_over_law0=2.2934 same=1
+cost bench_ms=8.4972 law0_ms=8.5501 ratio=1.0062 cold0_ms=8.6838 cold1_ms=19.1799 law1_over_law0=2.2087 same=1
+cost bench_ms=8.2906 law0_ms=8.4303 ratio=1.0169 cold0_ms=8.4418 cold1_ms=18.9025 law1_over_law0=2.2391 same=1

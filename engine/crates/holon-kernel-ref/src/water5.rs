@@ -26,6 +26,11 @@
 //! and 5, `m_alloc` and `m_use_alloc` are the allocator and mode 2, `m_drain` empties the ledger. On a scene of
 //! water alone every expression has S5a's operands in S5a's order, so `examples/pin5.rs` writes the same
 //! `pins5.json`. S5b's scripts are `water5b`.
+//!
+//! S5l (`engine/kernel/briefs/LAW.md`, B5 and B11) is here at six places: water's reach and its step are the fields
+//! [`Mirror`]'s `oh5` and `dt5`, `table_refused` reads the rules of a kind-5 row, the pass takes kind 5, and each of
+//! the three inits refuses a side its reach does not fit. The rest of it is the child module [`law`]. Law 0's words
+//! stand from [`Mirror::new`] on, and under them every expression has S5a's operands in S5a's order.
 
 use crate::nucleus3::fnv_bytes;
 use holon_chem::scalar::{Dd, Scalar};
@@ -42,6 +47,9 @@ pub mod flow;
 pub mod bench;
 // S5q (kernel/briefs/PRICE.md): the allocator's price for each composite. A child module, as the bench is.
 pub mod price;
+// S5l (kernel/briefs/LAW.md): the molecule's law as a record of a bank, the seam's lines of the pass, and the dimers.
+// A child module, as the bench is.
+pub mod law;
 // S5w (Amendment 26): the window on the folded cube. A child module, so that it reads and writes the fields
 // below as `$m_walk_*` reads and writes the kernel's memory.
 mod walk;
@@ -100,7 +108,7 @@ pub const LEDGER_ROWS: usize = 256;
 pub const MARK_BYTES: usize = 52;
 /// Marks `$m_marks` may write (SPEC section 7).
 pub const MARKS_MAX: usize = 576;
-/// The step of `m_frame` and `m_advance` (`tip3p.rs:46`).
+/// The step of `m_frame` and `m_advance` (`tip3p.rs:46`), law 0's.
 pub const DT5: f64 = 0.0025;
 /// Steps a frame (SPEC section 5).
 pub const FSUB5: usize = 8;
@@ -1029,6 +1037,8 @@ struct Law {
     x6: f64,
     x12: f64,
     k_wall: f64,
+    /// `p0` to `p5` of the kind-5 row of each slot `ta + tb` (LAW.md, B6).
+    seam: [Option<[f64; 6]>; 3],
 }
 
 /// SPEC_S5 sections 2 to 7 in Rust.
@@ -1135,6 +1145,12 @@ pub struct Mirror {
     /// The price's words, rows and order (`engine/kernel/briefs/PRICE.md`). No step of the window reads them;
     /// `q_alloc` writes the marks `m_alloc` writes.
     pub price: price::Price,
+    /// `$m_OH` and `$m_DT` (`engine/kernel/briefs/LAW.md`, B5 item 1): the reach of a hydrogen (Å) and the step (ps),
+    /// law 0's from `new` on. `l_law` writes them and no boot clears them.
+    oh5: f64,
+    dt5: f64,
+    /// The law's words, `$m_MO` and `$m_MH`, the bank, the dimers and the exponential of kind 5.
+    pub laws: law::Laws,
 }
 
 /// The referee's readings of Amendment 21 item 8.
@@ -1363,6 +1379,9 @@ impl Mirror {
             phase: phase::Phases::new(),
             bench: bench::Bench::new(),
             price: price::Price::new(),
+            oh5: OH,
+            dt5: DT5,
+            laws: law::Laws::new(),
             inlist: vec![false; N_CAP * N_CAP],
             listed_at: vec![[0.0; 3]; N_CAP],
             report: Report::default(),
@@ -1490,8 +1509,8 @@ impl Mirror {
         get_f64(&self.const5, OFF_COSH)
     }
 
-    /// `m_init`'s table refusal: not exactly one row of each kind 1 to 4 (a row of another kind is ignored), or
-    /// COULOMB_SF's `p1` and LJ_SF's `p2` differing.
+    /// `m_init`'s table refusal: not exactly one row of each kind 1 to 4, COULOMB_SF's `p1` and LJ_SF's `p2`
+    /// differing, or a row of kind 5 that fails a rule of LAW.md's B5 item 2. A row of another kind is ignored.
     fn table_refused(&self) -> bool {
         let rows: Vec<TermRow> = (0..8).map(|i| self.term_row(i)).collect();
         for kind in [COULOMB_SF, LJ_SF, WALL, BATH] {
@@ -1499,7 +1518,7 @@ impl Mirror {
                 return true;
             }
         }
-        self.row_of(COULOMB_SF).p[1] != self.row_of(LJ_SF).p[2]
+        self.row_of(COULOMB_SF).p[1] != self.row_of(LJ_SF).p[2] || self.seam_rows_bad()
     }
 
     /// A row applies to a site pair iff `{ta, tb}` is `{sa, sb}` unordered, or both are -1.
@@ -1534,6 +1553,7 @@ impl Mirror {
             x6: lj.p[3],
             x12: lj.p[4],
             k_wall: wall.p[0],
+            seam: self.seam_slots(),
         }
     }
 
@@ -1650,11 +1670,11 @@ impl Mirror {
             return (get_f64(b, 0), floor, get_f64(b, 16), rows);
         }
         // scenes 2, 3 and 4: side and floor the f64 values SCENE1 holds, ceil SCENE1's (scene 4: 0.3); hydrogens at
-        // OH·sinh, OH·cosh
+        // OH·sinh, OH·cosh, `OH` the law's reach
         let s1 = &self.scene[1];
         let (side, floor) = (get_f64(s1, 0), get_f64(s1, 8));
         let ceil = if scene == 4 { 0.3 } else { get_f64(s1, 16) };
-        let (sh, ch) = (self.sinh(), self.cosh());
+        let (sh, ch, oh) = (self.sinh(), self.cosh(), self.oh5);
         let oxygens: [[f64; 3]; 2] = match scene {
             2 => [[7.2, 9.0, 0.0], [11.6, 9.0, 0.0]],
             3 => [[3.0, 3.0, 12.4], [12.0, 12.0, -11.2]],
@@ -1663,8 +1683,8 @@ impl Mirror {
         let rows = oxygens
             .iter()
             .map(|o| {
-                let h1 = [o[0] + (OH * sh), o[1] + 0.0, o[2] + (OH * ch)];
-                let h2 = [o[0] + ((-OH) * sh), o[1] + 0.0, o[2] + (OH * ch)];
+                let h1 = [o[0] + (oh * sh), o[1] + 0.0, o[2] + (oh * ch)];
+                let h2 = [o[0] + ((-oh) * sh), o[1] + 0.0, o[2] + (oh * ch)];
                 let mut row = [0.0f64; 15];
                 row[0..3].copy_from_slice(o);
                 row[3..6].copy_from_slice(&h1);
@@ -1697,13 +1717,15 @@ impl Mirror {
         }
     }
 
-    /// `m_init(scene, fnv) -> i32` (SPEC section 4 and section 1B's refusals; Amendment 13 item 4's on row 0).
+    /// `m_init(scene, fnv) -> i32` (SPEC section 4 and section 1B's refusals; Amendment 13 item 4's on row 0; the
+    /// side's, LAW.md's B5 item 4, read only when nothing else refuses, here and in the two inits below).
     pub fn m_init(&mut self, scene: i32, fnv: u64) -> i32 {
         let refused = !(0..=3).contains(&scene)
             || (scene < 2 && fnv_bytes(&self.scene[scene as usize]) != fnv)
             || (scene >= 2 && fnv != 0)
             || self.table_refused()
-            || self.type_refused(0);
+            || self.type_refused(0)
+            || self.side_bad(scene);
         if refused {
             self.init_refusals5 += 1;
             return 0;
@@ -1717,7 +1739,8 @@ impl Mirror {
             || (scene == 4 && fnv != 0)
             || (scene == 5 && fnv_bytes(&self.scene[1]) != fnv)
             || self.table_refused()
-            || Self::scene_types(scene).iter().any(|&t| self.type_refused(t));
+            || Self::scene_types(scene).iter().any(|&t| self.type_refused(t))
+            || self.side_bad(scene);
         if refused {
             self.init_refusals5 += 1;
             return 0;
@@ -1732,7 +1755,8 @@ impl Mirror {
             || self.n_max < N_MESH
             || fnv_bytes(&self.scene[1]) != fnv
             || self.table_refused()
-            || self.type_refused(0);
+            || self.type_refused(0)
+            || self.side_bad(scene);
         if refused {
             self.init_refusals5 += 1;
             return 0;
@@ -2515,7 +2539,8 @@ impl Mirror {
                         if r2 >= rc2 {
                             continue;
                         }
-                        let inv = 1.0 / r2.sqrt();
+                        let rs = r2.sqrt();
+                        let inv = 1.0 / rs;
                         let r = r2 * inv;
                         let (mut e, mut k) = (0.0f64, 0.0f64);
                         if law.coul[a][b] {
@@ -2534,6 +2559,10 @@ impl Mirror {
                             if track {
                                 a_pair = a_pair + ((((4.0 * law.eps) * ((s6 * s6) + s6)) + vlj_c.abs()) + ((r + law.rc_lj) * flj_c.abs()));
                             }
+                        }
+                        // kind 5 (LAW.md, B6). `track`'s two sums and the bound they enter are kinds 1 and 2's.
+                        if let Some(p) = &law.seam[(a != 0) as usize + (b != 0) as usize] {
+                            (e, k) = law::seam_lines(p, rs, self.laws.exp, e, k);
                         }
                         if track {
                             g_pair = g_pair + (((k * d[0]).abs() + (k * d[1]).abs()) + (k * d[2]).abs());
@@ -3006,13 +3035,13 @@ impl Mirror {
         }
     }
 
-    /// `m_advance(n)`: `n` steps of `DT` with the current bath setting; no close, no marks.
+    /// `m_advance(n)`: `n` steps of `$m_DT` with the current bath setting; no close, no marks.
     pub fn m_advance(&mut self, n: i32) {
         if self.n5 == 0 {
             return;
         }
         for _ in 0..n {
-            self.step(DT5);
+            self.step(self.dt5);
         }
     }
 
@@ -3023,7 +3052,7 @@ impl Mirror {
         }
         for _ in 0..nf {
             for _ in 0..FSUB5 {
-                self.step(DT5);
+                self.step(self.dt5);
             }
             self.close();
         }

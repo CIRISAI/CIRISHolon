@@ -248,7 +248,7 @@ fn stream_places_take_the_match_of_the_bytes_before() {
     let tab = ntable::count(&[&train], 0, 5);
     let text = made_text(10, 4_000);
     for (hist_lo, lo, reach) in [(0usize, 1_000usize, 200usize), (300, 300, 1_024)] {
-        let (ps, col) = nmatch::stream_places(&tab, 5, &text, hist_lo, lo, 4_000, Some(reach));
+        let (ps, col, _) = nmatch::stream_places(&tab, 5, &text, hist_lo, lo, 4_000, Some(reach));
         assert_eq!(col, 0);
         assert_eq!(ps.len(), 4_000 - lo);
         for (k, q) in ps.iter().enumerate() {
@@ -264,4 +264,87 @@ fn stream_places_take_the_match_of_the_bytes_before() {
             assert_eq!(q.p.to_bits(), tab.prob(ctx, text[i], 5).to_bits(), "byte {i}");
         }
     }
+}
+
+#[test]
+fn the_verdict_at_its_edges() {
+    // the bar is "more than three times the standard error": a ratio of exactly 3 is missed
+    assert_eq!(nmatch::verdict(3.0, 0.01), "MISSED");
+    assert_eq!(nmatch::verdict(3.0 + 1e-9, 0.01), "MET");
+    assert_eq!(nmatch::verdict(6.5, 0.0103), "MET");
+    assert_eq!(nmatch::verdict(2.5, 0.01), "MISSED");
+    // a negative mean is missed whatever its ratio
+    assert_eq!(nmatch::verdict(6.5, -0.01), "MISSED");
+    assert_eq!(nmatch::verdict(-6.5, -0.01), "MISSED");
+}
+
+#[test]
+fn the_weights_come_from_the_held_out_windows_alone() {
+    // two scoring texts whose own fits differ (a made text, and one period of 7 bytes all through, where every long
+    // match hits); KC's weights are the held-out fit both times
+    let train = made_text(21, 40_000);
+    let tab = ntable::count(&[&train[..20_000]], 0, 5);
+    let held: Vec<usize> = (0..12).map(|i| 20_000 + i * 1_500).collect();
+    let score_a = made_text(22, 6_000);
+    let score_b: Vec<u8> = (0..6_000).map(|i| b"qzxjvwk"[i % 7]).collect();
+    let starts: Vec<usize> = (0..12).map(|i| i * 400).collect();
+    let ra = nmatch::kc_read(&tab, 5, &train, &held, &score_a, &starts);
+    let rb = nmatch::kc_read(&tab, 5, &train, &held, &score_b, &starts);
+    let want = nmatch::fit(&nmatch::places_of(&tab, 5, &train, &held).concat()).0;
+    assert_eq!(ra.ks, want);
+    assert_eq!(rb.ks, want, "the scoring text moved the weights");
+    // the test has power: the two scoring sets fitted on themselves give different weights
+    let fa = nmatch::fit(&ra.score.concat()).0;
+    let fb = nmatch::fit(&rb.score.concat()).0;
+    assert_ne!(fa, fb);
+    assert_ne!(fb, want);
+    assert_eq!(rb.score.len(), 12);
+}
+
+#[test]
+fn the_spread_by_hand() {
+    // ten values; sorted -3 -2 -1 0 1 2 3 4 5 20
+    let d = [5.0, -1.0, 20.0, 0.0, 3.0, -3.0, 1.0, 4.0, -2.0, 2.0];
+    let s = nmatch::spread(&d);
+    assert_eq!((s.over, s.under), (6, 3)); // 0 is neither over nor under
+    assert_eq!(s.median, 1.5); // (1 + 2) / 2
+    assert_eq!(s.q05, -3.0); // ceil(0.5) = 1: the first
+    assert_eq!(s.q25, -1.0); // ceil(2.5) = 3: the third
+    assert_eq!(s.q75, 4.0); // ceil(7.5) = 8: the eighth
+    assert_eq!(s.q95, 20.0); // ceil(9.5) = 10
+    assert_eq!(s.max, 20.0);
+    // the largest tenth is one value, 20, of a sum of 29
+    assert_eq!(s.top_tenth_share, 20.0 / 29.0);
+    // an odd count takes the middle value
+    assert_eq!(nmatch::spread(&[3.0, 1.0, 2.0]).median, 2.0);
+}
+
+#[test]
+fn entries_held_by_hand() {
+    // 255 distinct bytes: at length L there are 255 - L + 1 distinct runs, so 16 * 255 - (0 + 1 + ... + 15) = 3,960
+    let distinct: Vec<u8> = (0..=254u8).collect();
+    let mut mt = Matcher::new(usize::MAX);
+    for t in 0..distinct.len() {
+        mt.step(&distinct, 0, t);
+    }
+    assert_eq!(mt.held(), 16 * 255 - 120);
+    // one byte repeated 40 times: one run at each length, 16 in all, at every reach
+    let same = vec![b'x'; 40];
+    for reach in [4usize, usize::MAX] {
+        let mut mt = Matcher::new(reach);
+        for t in 0..same.len() {
+            mt.step(&same, 0, t);
+        }
+        assert_eq!(mt.held(), 16);
+    }
+    // stream_places reports the same count as its matcher
+    let train = made_text(31, 5_000);
+    let tab = ntable::count(&[&train], 0, 5);
+    let text = made_text(32, 3_000);
+    let (_, _, held) = nmatch::stream_places(&tab, 5, &text, 0, 100, 3_000, Some(1_024));
+    let mut mt = Matcher::new(1_024);
+    for t in 0..2_999 {
+        mt.step(&text, 0, t);
+    }
+    assert_eq!(held, mt.held());
 }

@@ -184,6 +184,12 @@ impl Matcher {
         self.prev = found.m;
         found
     }
+
+    /// The entries held: the count of distinct runs kept over the 16 lengths (one entry each). Nothing is removed, so
+    /// the count is the same at every reach.
+    pub fn held(&self) -> usize {
+        self.levels.iter().map(|m| m.len()).sum()
+    }
 }
 
 /// The hashed search over a whole window.
@@ -316,7 +322,7 @@ pub fn stream_places<P: Predict>(
     lo: usize,
     hi: usize,
     reach: Option<usize>,
-) -> (Vec<Place>, u64) {
+) -> (Vec<Place>, u64, usize) {
     let mut mt = reach.map(Matcher::new);
     let mut out = Vec::with_capacity(hi - lo);
     // the match at place t (bytes up to t known) names a byte for t + 1, so the matcher steps over t = i - 1
@@ -340,7 +346,81 @@ pub fn stream_places<P: Predict>(
         let x = text[lo];
         out.insert(0, Place { bm: 0, hit: false, p: tab.prob(&[], x, c), h: 0.0 });
     }
-    (out, mt.map_or(0, |m| m.collisions))
+    let held = mt.as_ref().map_or(0, |m| m.held());
+    (out, mt.map_or(0, |m| m.collisions), held)
+}
+
+/// A bar's verdict: met when the paired mean is over zero and its ratio to the standard error is over 3 (a ratio of
+/// exactly 3 is not over it).
+pub fn verdict(ratio: f64, mean: f64) -> &'static str {
+    if mean > 0.0 && ratio > 3.0 {
+        "MET"
+    } else {
+        "MISSED"
+    }
+}
+
+/// KC on two sets of windows: the weights are fitted on the held-out windows of `train` alone, and the scoring
+/// windows of `score` are only read under them. Nothing of `score` reaches [`fit`].
+pub struct KcRead {
+    pub ks: [usize; NBM],
+    pub empty: Vec<usize>,
+    pub held: Vec<Place>,
+    pub score: Vec<Vec<Place>>,
+}
+
+/// The places of windows of `text` at `starts` under the table at `c` bytes of context.
+pub fn places_of(tab: &NTable, c: usize, text: &[u8], starts: &[usize]) -> Vec<Vec<Place>> {
+    starts.iter().map(|&s| window_places(tab, c, &text[s..s + WIN])).collect()
+}
+
+/// The read of row KC: places on both sets, the weights fitted on the held-out places.
+pub fn kc_read(tab: &NTable, c: usize, train: &[u8], held_starts: &[usize], score: &[u8], score_starts: &[usize]) -> KcRead {
+    let held: Vec<Place> = places_of(tab, c, train, held_starts).concat();
+    let (ks, empty) = fit(&held);
+    let score = places_of(tab, c, score, score_starts);
+    KcRead { ks, empty, held, score }
+}
+
+/// How a paired difference a window is spread over the windows.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Spread {
+    /// Windows with the difference over zero, and under zero.
+    pub over: usize,
+    pub under: usize,
+    /// The median (the mean of the two middle values when the count is even).
+    pub median: f64,
+    /// Nearest-rank quantiles at 5, 25, 75 and 95 per cent (`sorted[ceil(p n) - 1]`), and the largest.
+    pub q05: f64,
+    pub q25: f64,
+    pub q75: f64,
+    pub q95: f64,
+    pub max: f64,
+    /// The share of the summed difference carried by the largest tenth of the windows (`n / 10`, rounded down).
+    pub top_tenth_share: f64,
+}
+
+/// The spread of `d` (at least one value).
+pub fn spread(d: &[f64]) -> Spread {
+    let n = d.len();
+    assert!(n > 0);
+    let mut s = d.to_vec();
+    s.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    let rank = |p: f64| s[((p * n as f64).ceil() as usize).max(1) - 1];
+    let median = if n % 2 == 1 { s[n / 2] } else { (s[n / 2 - 1] + s[n / 2]) / 2.0 };
+    let total: f64 = s.iter().sum();
+    let top: f64 = s[n - n / 10..].iter().sum();
+    Spread {
+        over: d.iter().filter(|&&x| x > 0.0).count(),
+        under: d.iter().filter(|&&x| x < 0.0).count(),
+        median,
+        q05: rank(0.05),
+        q25: rank(0.25),
+        q75: rank(0.75),
+        q95: rank(0.95),
+        max: s[n - 1],
+        top_tenth_share: top / total,
+    }
 }
 
 /// Mean bits a byte of places under one `k` a bin.

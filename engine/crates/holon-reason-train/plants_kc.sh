@@ -138,6 +138,43 @@ plant g-heldout src/nmatch.rs \
   'if s < first {' \
   'if s < first / 2 {'
 
+# (h) the read fits the weights on the scoring windows (the attacker's x1)
+plant h-fit-on-scoring src/nmatch.rs \
+  'let (ks, empty) = fit(&held);' \
+  'let (ks, empty) = fit(&places_of(tab, c, score, score_starts).concat());'
+# (h) the verdict at 2 standard errors (the attacker's x4)
+plant h-verdict-2 src/nmatch.rs \
+  'if mean > 0.0 && ratio > 3.0 {' \
+  'if mean > 0.0 && ratio > 2.0 {'
+# (h) the verdict met at a ratio of exactly 3
+plant h-verdict-at-3 src/nmatch.rs \
+  'ratio > 3.0 {' \
+  'ratio >= 3.0 {'
+# (h) the verdict blind to the sign of the mean
+plant h-verdict-sign src/nmatch.rs \
+  'if mean > 0.0 && ratio' \
+  'if ratio'
+# (i) the median of an even count the upper middle value
+plant i-median src/nmatch.rs \
+  '(s[n / 2 - 1] + s[n / 2]) / 2.0' \
+  's[n / 2]'
+# (i) the largest tenth one window too many
+plant i-top src/nmatch.rs \
+  'let top: f64 = s[n - n / 10..].iter().sum();' \
+  'let top: f64 = s[n - n / 10 - 1..].iter().sum();'
+# (j) the entries held counted at one length
+plant j-held src/nmatch.rs \
+  'self.levels.iter().map(|m| m.len()).sum()' \
+  'self.levels[0].len()'
+# (j) the hashed table keeps the earliest place (the attacker's x3)
+plant j-earliest src/nmatch.rs \
+  'self.levels[l - 1].insert(keys[l - 1], u32::try_from(t).expect("a place fits u32"));' \
+  'self.levels[l - 1].entry(keys[l - 1]).or_insert(u32::try_from(t).expect("a place fits u32"));'
+# (j) the table reads the byte it predicts (the attacker's x2)
+plant j-table-leak src/nmatch.rs \
+  'let hist = &w[..=t];' \
+  'let hist = &w[..=t + 1];'
+
 rm -rf "${ROOT:?}/target" "${WORK:?}"
 echo "$CAUGHT of $N caught"
 [ "$CAUGHT" = "$N" ]

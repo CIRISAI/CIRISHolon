@@ -3,7 +3,8 @@
 //! ```text
 //! kc dev    [--out DIR]   the 400 held-out windows, the weights by bin of m fitted there (lambdas.txt, held_starts.txt)
 //! kc read   [--out DIR]   ORIGIN-1's 400 windows: T and KC window by window, KP's bands, the two bars, arm (a) beside
-//! kc stream [--out DIR]   the scoring text as one stream, the match reaching back 1,024 and 65,536 bytes; speed
+//! kc stream [--no-speed]  the scoring text as one stream, the match reaching back 1,024 and 65,536 bytes, the entries
+//!                         held; speed (skipped with --no-speed)
 //! ```
 //! Texts: `--train PATH` (TinyStories-valid, by digest), `--score PATH` (ORIGIN-1's scoring text, by digest); weights
 //! `--arm-a PATH`; the packed table `--knt PATH` for `stream`. DIR defaults to /home/user/runs/kc.
@@ -11,8 +12,8 @@
 use holon_reason_train::armio;
 use holon_reason_train::beat::{Arm, V};
 use holon_reason_train::data::Text;
-use holon_reason_train::nmatch::{self, Matcher, Place, BIN_NAMES, FIRST, KDEN, NBH, NBM, WIN};
-use holon_reason_train::ntable::{self, Mode, NTable, Packed, Predict};
+use holon_reason_train::nmatch::{self, Matcher, Place, BIN_NAMES, FIRST, KDEN, NBH, NBM};
+use holon_reason_train::ntable::{self, Mode, Packed, Predict};
 use holon_reason_train::rng::{stream_seed, SplitMix64};
 use holon_reason_train::train::{score_starts, T};
 use holon_reason_train::{logp, sha256};
@@ -48,14 +49,6 @@ fn avg(xs: &[f64]) -> f64 {
     xs.iter().sum::<f64>() / xs.len() as f64
 }
 
-fn verdict(ratio: f64, m: f64) -> &'static str {
-    if m > 0.0 && ratio > 3.0 {
-        "MET"
-    } else {
-        "MISSED"
-    }
-}
-
 fn out_dir(a: &[String]) -> PathBuf {
     let out = PathBuf::from(arg(a, "--out").unwrap_or(OUT.into()));
     std::fs::create_dir_all(&out).unwrap_or_else(|e| die(&e.to_string()));
@@ -77,10 +70,6 @@ fn held(train: &Text) -> nmatch::Draw {
         die("a held-out window touches the counted bytes");
     }
     d
-}
-
-fn places_of(tab: &NTable, text: &[u8], starts: &[usize]) -> Vec<Vec<Place>> {
-    starts.iter().map(|&s| nmatch::window_places(tab, C, &text[s..s + WIN])).collect()
 }
 
 fn fit_print(hp: &[Place]) -> [usize; NBM] {
@@ -195,7 +184,7 @@ fn main() {
                 sha256::hex(st.as_bytes())
             );
             let tab = ntable::count_mode(&train, Mode::First(FIRST), C);
-            let hp: Vec<Place> = places_of(&tab, &train.bytes, &d.starts).concat();
+            let hp: Vec<Place> = nmatch::places_of(&tab, C, &train.bytes, &d.starts).concat();
             let ks = fit_print(&hp);
             hit_table("held-out", &[("held-out", &hp)], &ks);
             let tb = avg(&hp.iter().map(|q| -q.p.log2()).collect::<Vec<_>>());
@@ -210,7 +199,22 @@ fn main() {
             let score = score_text(&a);
             let starts: Vec<usize> = score_starts(score.bytes.len(), 400).into_iter().map(|s| s as usize).collect();
             let tab = ntable::count_mode(&train, Mode::First(FIRST), C);
-            let sp = places_of(&tab, &score.bytes, &starts);
+            let d = held(&train);
+            // the weights on the held-out windows alone (nmatch::kc_read), checked against kc dev's lambdas.txt
+            let kr = nmatch::kc_read(&tab, C, &train.bytes, &d.starts, &score.bytes, &starts);
+            for b in &kr.empty {
+                println!("bin m {}: no held-out place; lambda 0", BIN_NAMES[*b]);
+            }
+            let ks = kr.ks;
+            let lpath = out.join("lambdas.txt");
+            let lbuf = std::fs::read(&lpath).unwrap_or_else(|e| die(&format!("{}: {e} (run kc dev first)", lpath.display())));
+            let want = format!("{}\n", ks.iter().map(|k| k.to_string()).collect::<Vec<_>>().join(" "));
+            if lbuf != want.as_bytes() {
+                die(&format!("the refit on the held-out windows ({}) is not kc dev's lambdas.txt", want.trim()));
+            }
+            println!("lambdas.txt sha256 {}: equal to the refit on the held-out windows", sha256::hex(&lbuf));
+            let sp = kr.score;
+            let hp = kr.held;
             let tpl = kc_bits(&sp, |_| 0.0);
             // T through KN's own path, window by window, for the reproduction
             let kn_win: Vec<f64> = starts.iter().map(|&s| ntable::mean(&ntable::window_bits(&tab, &score.bytes, s, C))).collect();
@@ -235,10 +239,6 @@ fn main() {
                 std::process::exit(3);
             }
             println!("reproduced: yes");
-            let d = held(&train);
-            let hw = places_of(&tab, &train.bytes, &d.starts);
-            let hp: Vec<Place> = hw.concat();
-            let ks = fit_print(&hp);
             let kpl = kc_bits(&sp, |q| nmatch::lam_of(ks[q.bm]));
             let k_win = means(&kpl);
             let kb = bands(&kpl);
@@ -252,17 +252,27 @@ fn main() {
                 "KC bits bar: table 5 alone {:.6} bits; with the match {:.6} bits; table less KC {dm:.6} +- {dse:.6}; ratio {dr:.2}; bar (ratio over 3): {}",
                 tmean,
                 avg(&k_win),
-                verdict(dr, dm)
+                nmatch::verdict(dr, dm)
             );
             let (gk, gt, ga) = (gs(&kpl), gs(&tpl), gs(&apl));
             let (fm, fse, fr) = ntable::paired(&gk, &gt);
             println!(
                 "KC far bar: G(KC) - G(table) = {fm:.6} +- {fse:.6}; ratio {fr:.2}; bar (ratio over 3): {}; G(table) = {:.6}, G(KC) = {:.6}, G(arm a) = {:.6}",
-                verdict(fr, fm),
+                nmatch::verdict(fr, fm),
                 avg(&gt),
                 avg(&gk),
                 avg(&ga)
             );
+            let show = |name: &str, x: &nmatch::Spread| {
+                println!(
+                    "beside, no bar: {name} window by window: over zero in {} of 400, under in {}; median {:.6}; quantiles 5% {:.6}, 25% {:.6}, 75% {:.6}, 95% {:.6}; largest {:.6}; the largest tenth (40 windows) carry {:.3} of the sum",
+                    x.over, x.under, x.median, x.q05, x.q25, x.q75, x.q95, x.max, x.top_tenth_share
+                )
+            };
+            let dbits: Vec<f64> = kn_win.iter().zip(&k_win).map(|(t, k)| t - k).collect();
+            show("table less KC", &nmatch::spread(&dbits));
+            let dg: Vec<f64> = gk.iter().zip(&gt).map(|(k, t)| k - t).collect();
+            show("G(KC) - G(table)", &nmatch::spread(&dg));
             let (am, ase, ar) = ntable::paired(&ga, &gk);
             println!("beside, no bar: G(arm a) - G(KC) = {am:.6} +- {ase:.6}; ratio {ar:.2}");
             let (bm, bse, br) = ntable::paired(&awin, &k_win);
@@ -326,9 +336,14 @@ fn main() {
             println!("held-out stream: TinyStories-valid bytes {hlo} .. {hhi}, history from byte {hlo} (no counted byte read even as context)");
             let mut fitted = Vec::new();
             for r in REACHES {
-                let (hp, hc) = nmatch::stream_places(&pk, C, &train.bytes, hlo, hlo, hhi, Some(r));
+                let (hp, hc, hh) = nmatch::stream_places(&pk, C, &train.bytes, hlo, hlo, hhi, Some(r));
                 let ks = fit_print(&hp);
-                let (sp, sc) = nmatch::stream_places(&pk, C, text, 0, lo, hi, Some(r));
+                let (sp, sc, sh) = nmatch::stream_places(&pk, C, text, 0, lo, hi, Some(r));
+                println!(
+                    "reach {r}: entries held at the end (distinct runs over the 16 lengths, one 64-bit key and one 32-bit place each): held-out stream {hh} ({} bytes of history), scoring stream {sh} ({hi} bytes of history); keys and places alone {} bytes on the scoring stream",
+                    hhi - hlo,
+                    sh * 12
+                );
                 hit_table(&format!("reach {r}"), &[("held-out stream", &hp), ("scoring stream", &sp)], &ks);
                 let held_alone = avg(&hp.iter().map(|q| -q.p.log2()).collect::<Vec<_>>());
                 let sbits = nmatch::mean_bits(&sp, &ks);
@@ -342,6 +357,9 @@ fn main() {
                     die("the two stream paths disagree");
                 }
                 fitted.push((r, ks));
+            }
+            if a.iter().any(|x| x == "--no-speed") {
+                return;
             }
             println!("speed, native build as named in the record, one core, the pass that stores nothing over the {SPAN} predicted bytes (history from byte 0), five readings, the median");
             let reading = |reach: Option<usize>, ks: &[usize; NBM]| -> (f64, Vec<f64>) {

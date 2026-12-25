@@ -21,6 +21,7 @@ pub mod ncost;
 pub mod nescape;
 pub mod nprune;
 pub mod ntable;
+pub mod ntree;
 pub mod rng;
 pub mod run;
 pub mod sha256;

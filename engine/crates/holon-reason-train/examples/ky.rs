@@ -9,7 +9,9 @@
 //! ky bar                          KY at C = 8 within 4,400,248 bytes of the tree against KR's cell, window by window
 //! ky nobar [--part P]             P: c67 | b128 | small | kept | krtree (all when no part is named)
 //! ```
-//! Texts: `--train PATH`, `--score PATH`, checked by digest. Outputs under `--out DIR` (default /home/user/runs/ky).
+//! Texts: `--train PATH`, `--score PATH`, checked by digest. KR's and KZ's per-window files: `--kr-win DIR`, `--kz-win DIR`
+//! (default their run folders; each file is checked to hold ORIGIN-1's 400 starts in order, and KR's and KZ's C = 8 cells
+//! by their printed sha256). Outputs under `--out DIR` (default /home/user/runs/ky).
 //! Nothing is counted on the scoring text. Each command ends with its seconds and the process's peak resident memory.
 
 use holon_reason_train::data::Text;
@@ -73,6 +75,8 @@ struct Cx {
     score: Text,
     starts: Vec<usize>,
     out: PathBuf,
+    krwin: String,
+    kzwin: String,
 }
 
 fn cx(a: &[String]) -> Cx {
@@ -81,7 +85,9 @@ fn cx(a: &[String]) -> Cx {
     let score = Text::score(Path::new(&arg(a, "--score").unwrap_or(SCORE.into())));
     let train = Text::valid(Path::new(&arg(a, "--train").unwrap_or(TRAIN.into())));
     let starts = score_starts(score.bytes.len(), 400).into_iter().map(|s| s as usize).collect();
-    Cx { train, score, starts, out }
+    let krwin = arg(a, "--kr-win").unwrap_or(KRWIN.into());
+    let kzwin = arg(a, "--kz-win").unwrap_or(KZWIN.into());
+    Cx { train, score, starts, out, krwin, kzwin }
 }
 
 fn whole(cx: &Cx, c: usize) -> NTable {
@@ -247,7 +253,7 @@ fn main() {
                 let b = &k.built;
                 let win: Vec<f64> = cx.starts.iter().map(|&s| ntable::mean(&b.kq.window_bits(&cx.score.bytes, s))).collect();
                 let txt = win_text(&cx.starts, &win);
-                let (_, file_sha) = read_win(&cx, &format!("{KRWIN}/kr_wholefile_c8_b4400248.txt"), None);
+                let (_, file_sha) = read_win(&cx, &format!("{}/kr_wholefile_c8_b4400248.txt", cx.krwin), None);
                 check("KR C=8 within 4,400,248 bytes, bits", format!("{:.10}", avg(&win)), "1.2563829097".into());
                 check("KR files", format!("{} + {}", b.first_bytes, b.plain_bytes), "3895864 + 504352".into());
                 check("KR entries", format!("{} + {}", b.kq.entries(), b.kq.plain.entries(b.kq.plain.order())), "698492 + 67115".into());
@@ -258,7 +264,7 @@ fn main() {
                 let b = ntree::build(&t, B44).unwrap_or_else(|e| die(&e));
                 let cl = tree_cell(&cx, "KZ", 8, B44, b);
                 let txt = win_text(&cx.starts, &cl.win);
-                let (_, file_sha) = read_win(&cx, &format!("{KZWIN}/kz_wholefile_c8_b4400248.txt"), None);
+                let (_, file_sha) = read_win(&cx, &format!("{}/kz_wholefile_c8_b4400248.txt", cx.kzwin), None);
                 check("KZ C=8 within 4,400,248 bytes of the tree, bits", format!("{:.10}", cl.bits()), "1.2706577472".into());
                 check("KZ trees", format!("{} + {}", cl.t1, cl.t2), "4141143 + 259104".into());
                 check("KZ trees' reading equal by bits to memory, places", cl.equal.to_string(), "51200".into());
@@ -284,8 +290,8 @@ fn main() {
         }
         Some("bar") => {
             let cx = cx(&a);
-            let (kr, sha) = read_win(&cx, &format!("{KRWIN}/kr_wholefile_c8_b4400248.txt"), Some(KR8_SHA));
-            println!("# KR's cell, C=8 within 4,400,248 bytes: {KRWIN}/kr_wholefile_c8_b4400248.txt sha256 {sha}: {:.10}; its 400 starts are ORIGIN-1's, in order", avg(&kr));
+            let (kr, sha) = read_win(&cx, &format!("{}/kr_wholefile_c8_b4400248.txt", cx.krwin), Some(KR8_SHA));
+            println!("# KR's cell, C=8 within 4,400,248 bytes: {}/kr_wholefile_c8_b4400248.txt sha256 {sha}: {:.10}; its 400 starts are ORIGIN-1's, in order", cx.krwin, avg(&kr));
             let t = whole(&cx, 8);
             let (cl, w) = ky_cell(&cx, &t, B44);
             let win_sha = print_cell(&cx, &cl, &w);
@@ -316,7 +322,7 @@ fn main() {
                 for c in [6usize, 7] {
                     let (cl, w) = ky_cell(&cx, &t8.upto(c), B44);
                     print_cell(&cx, &cl, &w);
-                    for (who, dir) in [("KR", KRWIN), ("KZ", KZWIN)] {
+                    for (who, dir) in [("KR", cx.krwin.as_str()), ("KZ", cx.kzwin.as_str())] {
                         let p = format!("{dir}/{}_wholefile_c{c}_b4400248.txt", who.to_lowercase());
                         let (v, sha) = read_win(&cx, &p, None);
                         pair(&format!("{who}'s cell at C={c} within 4,400,248 {:.10} ({p}, sha256 {sha}); {who}'s less KY", avg(&v)), &v, &cl.win);
@@ -330,7 +336,7 @@ fn main() {
                 for c in [6usize, 7, 8] {
                     let (cl, w) = ky_cell(&cx, &t8.upto(c), B128);
                     print_cell(&cx, &cl, &w);
-                    for (who, dir) in [("KR", KRWIN), ("KZ", KZWIN)] {
+                    for (who, dir) in [("KR", cx.krwin.as_str()), ("KZ", cx.kzwin.as_str())] {
                         let p = format!("{dir}/{}_wholefile_c{c}_b12804360.txt", who.to_lowercase());
                         let (v, sha) = read_win(&cx, &p, None);
                         pair(&format!("{who}'s cell at C={c} within 12,804,360 {:.10} ({p}, sha256 {sha}); {who}'s less KY", avg(&v)), &v, &cl.win);
@@ -438,7 +444,7 @@ fn main() {
                     krt.bits(),
                     ky.bits()
                 );
-                let p = format!("{KZWIN}/kz_wholefile_c8_b4400248.txt");
+                let p = format!("{}/kz_wholefile_c8_b4400248.txt", cx.kzwin);
                 let (kz, _) = read_win(&cx, &p, Some(KZ8_SHA));
                 let (m, se, r) = ntable::paired(&kz, &ky.win);
                 println!("KY no bar: KZ's cell {:.10} ({p}); KY {:.10}; KZ's less KY {m:.4} +- {se:.4}; ratio {r:.2}", avg(&kz), ky.bits());

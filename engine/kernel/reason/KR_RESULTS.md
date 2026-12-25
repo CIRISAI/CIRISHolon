@@ -24,6 +24,32 @@ KR bar: C=8 within 4,400,248 bytes: 1.2564 bits (files 3895864 + 504352 = 440021
 KR bar: MET by C=7, 8
 ```
 
+## The reads again under the mended reading of K
+
+lane/ke's mend (`94726a7dd`: a discount out of range kept as Chen and Goodman's formula gives it, the plain form only
+where some context's gamma would be at zero or under) came into this lane with lane/kq (merged at `d489909a7`, and
+lane/kq's own mend `73222c33b` at `ab6edecff`). Every read was made again at `e35eb66e8`, each paired with KQ's file of
+the same rule (`/home/user/runs/kq/mend/win/`, KQ's C = 8 cell 1.3211086454, sha256 1a45ac8c…3757d1e8), into
+`/home/user/runs/kr/mend/`. The mend moves the readings in the sixth decimal and no file byte: every cut removes the
+same contexts, every file has the same bytes and entries, and every printed four-digit number is the same but one
+ratio (the cost formed again, 17.40 against 17.41).
+
+- Reproduced first (`mend/reproduce.txt`): KQ's C = 8 cell 1.3211086454, files 3,895,896 + 504,352, entries
+  785,386 + 67,115; (i) KQ's reader gives KQ's mended per-window file byte for byte; (ii) the cut taken through
+  `build_with_order` with KN's order gives every window within 0 of (i) (bound 1e-9). reproduced: yes.
+- The bar (`mend/bar.txt`), the same three lines and the same verdict: C = 6 1.3352785483 (MISSED, −0.0142 ± 0.0037,
+  ratio −3.82); C = 7 1.2833007236 (MET, 0.0378 ± 0.0033, ratio 11.42); C = 8 1.2563856195 (MET, 0.0647 ± 0.0029,
+  ratio 22.40). **KR bar: MET by C=7, 8.** Per-window files `mend/win/kr_wholefile_c{6,7,8}_b4400248.txt`, sha256
+  7639213c…54cc4f, 1fa3d4c8…30c5f7, 7cf73beb…7c8f46.
+- No bar (`mend/nobar128.txt`), within 12,804,360 bytes against KQ's mended cells there: 1.3360244304, 1.2761882982,
+  1.2377429230 at C = 6, 7, 8 (KQ's less KR 0.0010 ± 0.0004, 0.0060 ± 0.0012, 0.0146 ± 0.0016). The shares both
+  orders keep and the bits by place band (`mend/share.txt`) are the table's below to the last printed digit. The cost
+  formed again after each tenth (`mend/reform.txt`): 1.2827512443, files 3,895,880 + 504,352, 3,330,369 removed (one
+  removal fewer than under the earlier rule: the cost formed again reads the cut's own discounts, which the mend
+  changes), 0.0384 ± 0.0022 under KQ's 1.3211, ratio 17.40.
+- The cost (`mend/cost_c{6,7,8}.txt`) moves in the fifth figure at most (length 1 at C = 6: sum 22,063,792.885 bits
+  against 22,063,772.851): its counts of contexts and of costs under zero are the same at every length.
+
 ## What was built
 
 `src/ncost.rs`. For a context `s` of length `l` and `s'`, `s` less its oldest byte,
@@ -117,6 +143,10 @@ the regime above the read: `kr reproduce` (`reproduce_commit.txt`), `kr bar` (`b
   in the commit after it. Every read above was made by the build of `af6181f96`.
 - lane/kq: the reads stand on KQ's sources at `27d875870`. lane/kq moved to `9d482532a` during the reads, in
   `tests/nprune.rs` alone; `src/nprune.rs`, `src/nescape.rs` and `src/ntable.rs` are the same at both.
+- After the merges: lane/kq at `73222c33b` merged at `ab6edecff`; `e35eb66e8` makes `kr` compare each reading with
+  KQ's file of its own rule (`--kq-rule mended`, the default, or `before`, the files of the first reads) and print
+  part (ii) of the reproduction. The reads under the mended rule (`/home/user/runs/kr/mend/`) are of `e35eb66e8`;
+  lane/kq stood at `a0d71ca87` during them, which differs from `73222c33b` in `examples/kq.rs` alone.
 - Reproduced first (`/home/user/runs/kr/reproduce.txt`, before any change; `reproduce_commit.txt`, on `af6181f96`):
   KQ's C = 8 cell within 4,400,248 bytes, 1.3211056221, files 3,895,896 + 504,352, entries 785,386 + 67,115, its
   per-window file byte for byte (sha256 fbf07887…c402b). KQ's tests (`tests/nprune.rs`, 6 of 6) are green after the
@@ -145,6 +175,11 @@ the regime above the read: `kr reproduce` (`reproduce_commit.txt`), `kr bar` (`b
 The crate's whole suite at `b013fb378` (`/home/user/runs/kr/suite.txt`, the slot taken once a test target): 12 test
 targets, 65 of 65 green (arm_e 2, arm_f 6, f2r 9, flags 5, gradient 5, kproc 8, ncost 6, nescape 5, nprune 6, ntable 7,
 origin 5, pins 1).
+
+After the merge of lane/kq's mend, at `e35eb66e8` on the new processor (Intel Xeon @ 2.80GHz;
+`/home/user/runs/kr/mend/suite.txt`): 12 test targets, 74 of 74 green (arm_e 2, arm_f 6, f2r 9, flags 5, gradient 5,
+kproc 8, ncost 6, nescape 10, nprune 10, ntable 7, origin 5, pins 1); `plants_kr.sh` 11 of 11 caught again
+(`/home/user/runs/kr/mend/plants.txt`).
 
 `plants_kr.sh` (the unmutated tree first; one file mutated in place and restored with `git checkout`): s' taken as s
 less its latest byte; the weight n(s, x) left out; bytes(s) taken as 1; the removable rule ignored; the ratio sorted

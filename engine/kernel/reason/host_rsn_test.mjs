@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // host_rsn_test.mjs: the tests of host_rsn.mjs. Node 22, built-in modules only. Run through the slot wrapper:
-//   SLOTS=2 /home/user/sched/bin/slot node host_rsn_test.mjs [--only a|b|c|d] [--host <file>] [--wasm <file>]
+//   SLOTS=2 /home/user/sched/bin/slot node host_rsn_test.mjs [--only a|b|c|d|e|f|g|h] [--host <file>] [--wasm <file>]
 //       [--work <dir>] [--text <file>]
 // a. The sheet protocol against the reader. On the reader's planted set (reader_a/fit.mjs synth, SHEET.md 8.2) and
 //    three tables files (planted.tables, beat1 with the copy turn, mode 0, n = 1; the reader's fit of free5, mode 1,
@@ -20,8 +20,22 @@
 // d. Refusals. Six tables files the kernel refuses (a NaN in E: code 4; mode 0 with P = 4, n = 2, mode 0 with k = 13,
 //    a header with k = 33: code 2; mode 2: code 8): "law" exits 1 with the code the kernel gives when the test
 //    calls r_law itself, the code R2 names; "score --protocol arm" refuses them alike; an accepted file exits 0.
+// e. The bound --stages. On a set of hard links to the planted set's stage_00.f32 named stage_00, 12, 13, 15 and 16:
+//    stage 12 without --stages and stage 15 with --stages 16 run and print the m6 and pair lines of stage 0 by bits;
+//    stage 13 without --stages, stage 16 with --stages 16 and --stages 4 exit 2 with the bound's message (the files
+//    exist, so the refusal is the bound's, not a missing file's).
+// f. A renamed stage file. With SHA256SUMS naming every stage file of the set by its true digest, stage 10 runs and
+//    the summary says "sums":"checked" with the file's digest; when stage_10.f32's line names another file's digest
+//    (the file at that name is not the one the set's writer wrote) and when no line names it, the host exits 2 with
+//    the refusal's message.
+// g. The bits file's means. "--bits-out" on the planted set: each reading's window sums, added in order and divided
+//    by N/2 x npos (M's then by ln 2), equal the printed bp, bm and bt to the last bit (16 hex digits); each mean
+//    column is its sum over npos by bits (M's over ln 2 too); the mean of each mean column is within 1e-12 of the
+//    printed mean.
+// h. The bits file's lines. One header line and exactly N/2 lines, the windows N/2 .. N-1 in order, each with
+//    npos = T - 1 and 16 fields; no window dropped, repeated or out of order.
 // Exit 0 when every test run is green; 1 otherwise. One JSON line a test.
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, linkSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -51,11 +65,15 @@ function run(cmd, args, { allowFail = false } = {}) {
 const host = (args, o) => run(process.execPath, [HOST, ...args, '--wasm', WASM], o);
 const lines = (s) => s.trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
 
-// ---- a ----------------------------------------------------------------------------------------------------------
-function testA() {
+function planted() {
   const set = join(WORK, 'planted');
   if (!existsSync(join(set, 'planted.tables')))
     run(process.execPath, [READER, 'synth', '--kind', 'planted', '--seed', '52534E504C4E5431', '--useed', '52534E4259545031', '--N', '256', '--out', set]);
+  return set;
+}
+// ---- a ----------------------------------------------------------------------------------------------------------
+function testA() {
+  const set = planted();
   const ctx = join(set, 'windows.ctx'), chart = join(set, 'planted.chart');
   const tag = sha256(readFileSync(READER)).slice(0, 12);
   const tables = [['beat1-planted', join(set, 'planted.tables')]];
@@ -201,7 +219,107 @@ function testD() {
   return { test: 'd', green, first, refused: got };
 }
 
-const TESTS = { a: testA, b: testB, c: testC, d: testD };
+// ---- e, f, g, h ----------------------------------------------------------------------------------------------
+function linkSet(name, stages) {
+  const src = planted(), dir = join(WORK, name);
+  mkdirSync(dir, { recursive: true });
+  const ln = (from, to) => { const t = join(dir, to); if (!existsSync(t)) linkSync(join(src, from), t); };
+  for (const s of stages) ln('stage_00.f32', `stage_${String(s).padStart(2, '0')}.f32`);
+  ln('logp.f32', 'logp.f32');
+  return { src, dir };
+}
+const sheetArgs = (src, dir, stage, extra = []) => ['score', '--protocol', 'sheet', '--set', dir, '--ctx', join(src, 'windows.ctx'), '--stage', String(stage),
+  '--chart', join(src, 'planted.chart'), '--tables', join(src, 'planted.tables'), ...extra];
+const keyLines = (out) => lines(out).filter((l) => l.kind === 'm6' || l.kind === 'pair').map((l) => JSON.stringify([l.kind, l.framing, l.bp?.x, l.bm?.x, l.diff?.x, l.refusals, l.bt?.x, l.word])).join('\n');
+function testE() {
+  const { src, dir } = linkSet('e_set', [0, 12, 13, 15, 16]);
+  let green = true, first = null;
+  const bad = (m) => { green = false; first ??= m; };
+  const base = keyLines(host(sheetArgs(src, dir, 0)).stdout);
+  for (const [stage, extra] of [[12, []], [15, ['--stages', '16']]]) {
+    const r = host(sheetArgs(src, dir, stage, extra), { allowFail: true });
+    if (r.status !== 0) bad(`stage ${stage} ${extra.join(' ')} exited ${r.status}: ${r.stderr.trim()}`);
+    else if (keyLines(r.stdout) !== base) bad(`stage ${stage} ${extra.join(' ')}: the m6 lines differ from stage 0's`);
+  }
+  const refused = [];
+  for (const [stage, extra, re] of [[13, [], /stage 13 refused/], [16, ['--stages', '16'], /stage 16 refused/], [0, ['--stages', '4'], /--stages is 5 to 99/]]) {
+    const r = host(sheetArgs(src, dir, stage, extra), { allowFail: true });
+    if (r.status !== 2 || !re.test(r.stderr)) bad(`stage ${stage} ${extra.join(' ')}: exit ${r.status}, stderr ${r.stderr.trim()}; want exit 2 and ${re}`);
+    else refused.push(`${stage} ${extra.join(' ')}`.trim());
+  }
+  return { test: 'e', green, first, refused };
+}
+function testF() {
+  const { src, dir } = linkSet('f_set', [0, 10]);
+  const h = sha256(readFileSync(join(src, 'stage_00.f32'))), other = sha256(readFileSync(join(src, 'windows.ctx')));
+  let green = true, first = null;
+  const bad = (m) => { green = false; first ??= m; };
+  const sums = join(dir, 'SHA256SUMS');
+  writeFileSync(sums, `${h}  stage_00.f32\n${h}  stage_10.f32\n`);
+  const ok = host(sheetArgs(src, dir, 10, ['--stages', '16']), { allowFail: true });
+  const sm = ok.status === 0 ? lines(ok.stdout).find((l) => l.kind === 'summary') : null;
+  if (!sm || sm.sums !== 'checked' || sm.stage_sha256 !== h) bad(`true SHA256SUMS: exit ${ok.status}, summary ${JSON.stringify(sm)}, ${ok.stderr.trim()}`);
+  const cases = [['renamed', `${h}  stage_00.f32\n${other}  stage_10.f32\n`, /renamed or changed stage file, refused/], ['no line', `${h}  stage_00.f32\n`, /0 lines name stage_10\.f32/]];
+  const refused = [];
+  for (const [name, txt, re] of cases) {
+    writeFileSync(sums, txt);
+    const r = host(sheetArgs(src, dir, 10, ['--stages', '16']), { allowFail: true });
+    if (r.status !== 2 || !re.test(r.stderr)) bad(`${name}: exit ${r.status}, stderr ${r.stderr.trim()}; want exit 2 and ${re}`);
+    else refused.push(name);
+  }
+  writeFileSync(sums, `${h}  stage_00.f32\n${h}  stage_10.f32\n`);
+  return { test: 'f', green, first, checked: sm?.sums ?? null, refused };
+}
+function bitsRun(tag) {
+  const src = planted(), bp = join(WORK, `bits_${tag}.txt`);
+  const out = lines(host(sheetArgs(src, src, 0, ['--bits-out', bp])).stdout);
+  const txt = readFileSync(bp, 'utf8').split('\n');
+  if (txt[txt.length - 1] === '') txt.pop();
+  return { out, txt };
+}
+const hx = (v) => { const d = new DataView(new ArrayBuffer(8)); d.setFloat64(0, v); return d.getBigUint64(0).toString(16).padStart(16, '0'); };
+function testG() {
+  const { out, txt } = bitsRun('g');
+  let green = true, first = null;
+  const bad = (m) => { green = false; first ??= m; };
+  const head = txt[0].replace(/^# /, '').split(' '), rows = txt.slice(1).map((l) => l.split(' ').map(Number));
+  const col = (n) => head.indexOf(n);
+  const sm = out.find((l) => l.kind === 'summary'), Nh = sm.N / 2, np1 = sm.T - 1;
+  const fr = ['alone', np1, 15, 5, 1], names = ['alone', `h${np1}`, 'h15', 'h5', 'h1'];
+  const got = {};
+  const check = (name, sumName, printed, nats) => {
+    let total = +0.0; for (const r of rows) total = total + r[col(sumName)];
+    let m = total / (Nh * np1); if (nats) m = m / Math.LN2;
+    if (hx(m) !== printed.x) bad(`${name}: the file's sums give ${m} (${hx(m)}), printed ${printed.d} (${printed.x})`);
+    let mm = 0; for (const r of rows) { mm += r[col(name)]; const want = nats ? r[col(sumName)] / np1 / Math.LN2 : r[col(sumName)] / np1; if (hx(r[col(name)]) !== hx(want)) bad(`${name}: window ${r[0]}'s mean is not its sum over npos`); }
+    mm /= rows.length;
+    if (!(Math.abs(mm - printed.d) <= 1e-12)) bad(`${name}: the mean of the mean column ${mm} against ${printed.d}`);
+    got[name] = printed.d;
+  };
+  fr.forEach((f, q) => check(names[q], 'sum_' + names[q], out.find((l) => l.kind === 'm6' && l.framing === f).bp, false));
+  check('M', 'sum_M_nats', out.find((l) => l.kind === 'm6' && l.framing === 'alone').bm, true);
+  check('P', 'sum_P', out.find((l) => l.kind === 'pair').bt, false);
+  return { test: 'g', green, first, windows: rows.length, means: got };
+}
+function testH() {
+  const { out, txt } = bitsRun('h');
+  let green = true, first = null;
+  const bad = (m) => { green = false; first ??= m; };
+  const sm = out.find((l) => l.kind === 'summary'), N = sm.N, Nh = N / 2;
+  if (!txt[0].startsWith('# w npos ')) bad('no header line');
+  const rows = txt.slice(1);
+  if (rows.length !== Nh) bad(`${rows.length} window lines, want ${Nh}`);
+  rows.forEach((l, i) => {
+    const f = l.split(' ');
+    if (f.length !== 16) bad(`line ${i + 2} has ${f.length} fields`);
+    if (Number(f[0]) !== Nh + i) bad(`line ${i + 2} is window ${f[0]}, want ${Nh + i}`);
+    if (Number(f[1]) !== sm.T - 1) bad(`line ${i + 2}: npos ${f[1]}`);
+    if (f.slice(2).some((x) => !Number.isFinite(Number(x)))) bad(`line ${i + 2}: a field is not a finite number`);
+  });
+  return { test: 'h', green, first, lines: rows.length, want: Nh, bits_sha256: sm.bits_out?.sha256 ?? null };
+}
+
+const TESTS = { a: testA, b: testB, c: testC, d: testD, e: testE, f: testF, g: testG, h: testH };
 let allGreen = true;
 for (const [name, f] of Object.entries(TESTS)) {
   if (ONLY && ONLY !== name) continue;

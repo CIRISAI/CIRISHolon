@@ -7,6 +7,10 @@
 #   b  A written transposed at R1's strides: A[j][i][m] at 1024 j + 32 m + i
 #   c  the arm protocol steps byte t before it reads the logits that predict byte t
 #   d  law exits 0 on a refusal
+#   e  the bound off by one: a stage equal to --stages accepted (stage > nS in place of stage >= nS)
+#   f  the SHA256SUMS line read and never compared: a renamed stage file runs
+#   g  the bits file's sum columns written one framing over for alone (alone's sums are h<T-1>'s)
+#   h  one window's line dropped from the bits file (the eighth)
 set -u
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 work="${1:-${TMPDIR:-/tmp}/host_rsn_plants}"
@@ -39,5 +43,12 @@ plant step-before-read c '    if (X.r_logits() !== 256) ref.logits++;
     if (X.r_logits() !== 256) ref.logits++;
     onByte(t, lg);'
 plant refusal-exits-0 d 'process.exit(r.ok === 1 ? 0 : 1);' 'process.exit(0);'
+plant bound-off-by-one e 'stage >= nS) die(' 'stage > nS) die('
+plant sums-not-compared f 'if (want[0] !== digest) die(' 'if (false && want[0] !== digest) die('
+plant bits-sums-shifted g '...wsum.map((a) => g17(a[i]))' '...wsum.map((a, q) => g17(wsum[q === 0 ? 1 : q][i]))'
+plant bits-line-dropped h '    for (let i = 0; i < Nh; i++) {
+      const means' '    for (let i = 0; i < Nh; i++) {
+      if (i === 7) continue;
+      const means'
 echo "{\"plants\":$total,\"caught\":$caught}"
 [ "$caught" -eq "$total" ]

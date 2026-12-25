@@ -26,7 +26,18 @@
 //     SHEET.md 7.8's order, r_step(byte t). Prints the mean bits over the N x 128 predicted bytes (a sum a window,
 //     then over windows, then divided by N x 128) and the refusals of each call.
 //   node host_rsn.mjs score --protocol sheet --set <dir> --stage <s> --ctx <file> --chart <file> --tables <file>
-//       [--T <positions, 256 when absent>] [--label <s>]
+//       [--T <positions, 256 when absent>] [--stages <nS, 13 when absent>] [--bits-out <file>] [--label <s>]
+//     --stages nS: the set's count of stages (5 to 99); a stage at or over nS is refused (exit 2). Absent, nS = 13,
+//     stages 0 to 12, the bound this host had before the flag. A stage file has no header and every stage file of a
+//     set has the same size, so a file renamed to another stage's name passes every size check; when <set>/SHA256SUMS
+//     exists (sha256sum's form, "<64 hex>  stage_SS.f32"), the asked stage file must have its own line there and its
+//     sha256 must equal it, else exit 2. The summary says "sums":"checked" or "absent".
+//     --bits-out <file>: the bits of each read window, a text file. Line 1 is a header of column names after "# ";
+//     then one line a window w = N/2 .. N-1 in order: w, npos (= T - 1), the window's mean bits a character for
+//     alone, h<T-1>, h15, h5, h1, M (the set's logp.f32, NaN without it) and P (the pair table), then the window's
+//     sums of the same seven (M's in nats, the others in bits); every real written to 17 significant digits, so it
+//     reads back to the same f64. The printed means are the sums, added over windows in order and divided by
+//     N/2 x npos (M's then divided by ln 2): the file reproduces them to the last bit.
 //     M6 as SHEET.md 7.8 states it, on the read's windows N/2 .. N-1, predicting byte(w, t + 1) at t = 0 .. T - 2:
 //     the process alone from c0, then framed with the model's chart handed over at t mod H = 0 for H = T - 1, 15,
 //     5, 1 (255, 15, 5, 1 at T = 256). A hand-over reads s from the kernel's memory, turns the chart by f = s div 5
@@ -221,13 +232,25 @@ function scoreArm(o) {
 }
 
 // ---- the sheet protocol (SHEET.md 7.8) ------------------------------------------------------------------------
+// the set's SHA256SUMS line for a stage file, checked against the file's own digest (a renamed file is refused)
+function checkSums(dir, name, digest) {
+  let txt;
+  try { txt = readFileSync(join(dir, 'SHA256SUMS'), 'utf8'); } catch (e) { if (e.code === 'ENOENT') return 'absent'; throw e; }
+  const want = [];
+  for (const l of txt.split('\n')) { const m = /^([0-9a-f]{64}) [ *](.+)$/.exec(l); if (m && basename(m[2]) === name) want.push(m[1]); }
+  if (want.length !== 1) die(`${join(dir, 'SHA256SUMS')}: ${want.length} lines name ${name}, want exactly 1: refused`);
+  if (want[0] !== digest) die(`${join(dir, name)}: sha256 ${digest} is not its SHA256SUMS line ${want[0]}: a renamed or changed stage file, refused`);
+  return 'checked';
+}
 function scoreSheet(o) {
-  const Tn = int(o, 'T', 256), stage = int(o, 'stage');
+  const Tn = int(o, 'T', 256), stage = int(o, 'stage'), nS = int(o, 'stages', 13);
   if (Tn < 2) die('--T is at least 2');
-  if (stage < 0 || stage > 12) die('--stage is 0 to 12');
+  if (nS < 5 || nS > 99) die('--stages is 5 to 99');
+  if (stage < 0 || stage >= nS) die(`--stage is 0 to ${nS - 1} (--stages ${nS}): stage ${stage} refused`);
   const dir = need(o, 'set');
-  const sp = join(dir, `stage_${String(stage).padStart(2, '0')}.f32`);
+  const sname = `stage_${String(stage).padStart(2, '0')}.f32`, sp = join(dir, sname);
   const sb = readFile(sp);
+  const stageSha = sha256(sb), sums = checkSums(dir, sname, stageSha);
   const per = Tn * D * 4;
   if (sb.length === 0 || sb.length % per !== 0) die(`${sp}: size ${sb.length} is not a whole count of windows of ${Tn} x ${D} f32`);
   const N = sb.length / per;
@@ -265,13 +288,17 @@ function scoreSheet(o) {
   for (let p = 0; p < k; p++) tau[2][p] = tau[1][tau[1][p]];
   const lines = [];
   let bpAlone = null, bm = null;
+  // the window sums of the seven readings (alone, T - 1, 15, 5, 1, M in nats, P), for --bits-out
+  const wsum = Array.from({ length: 7 }, () => new Float64Array(Nh).fill(NaN));
   if (L) {
     let total = +0.0;
-    for (let w = Nh; w < N; w++) { let ws = +0.0; for (let t = 0; t <= Tn - 2; t++) { const term = -L[(w * Tn + t) * 256 + byteAt(w, t + 1)]; ws = ws + term; } total = total + ws; }
+    for (let w = Nh; w < N; w++) { let ws = +0.0; for (let t = 0; t <= Tn - 2; t++) { const term = -L[(w * Tn + t) * 256 + byteAt(w, t + 1)]; ws = ws + term; } wsum[5][w - Nh] = ws; total = total + ws; }
     bm = (total / (Nh * (Tn - 1))) / C_LN2;
   }
   const t0 = process.hrtime.bigint();
-  for (const Hp of [null, Tn - 1, 15, 5, 1]) {
+  const framings = [null, Tn - 1, 15, 5, 1];
+  for (let q = 0; q < framings.length; q++) {
+    const Hp = framings[q];
     let total = +0.0, refusals = 0, setRefusals = 0, logitRefusals = 0;
     for (let w = Nh; w < N; w++) {
       X.r_reset();
@@ -287,6 +314,7 @@ function scoreSheet(o) {
         ws = ws + bitsOf(lg, b);
         if (X.r_step(b) < 0n) refusals++;
       }
+      wsum[q][w - Nh] = ws;
       total = total + ws;
     }
     const bp = total / (Nh * (Tn - 1));
@@ -302,19 +330,34 @@ function scoreSheet(o) {
   for (let w = Nh; w < N; w++) {
     let ws = +0.0;
     for (let t = 0; t <= Tn - 2; t++) { const u = byteAt(w, t), v = byteAt(w, t + 1); const p1 = nu[u] + 128, p2 = np[u * 256 + v] + 0.5; ws = ws + (Math.log(p1) - Math.log(p2)) / C_LN2; }
+    wsum[6][w - Nh] = ws;
     total = total + ws;
   }
   const bt = total / (Nh * (Tn - 1));
+  let bitsOut = null;
+  if (o['bits-out'] !== undefined) {
+    const np1 = Tn - 1, g17 = (v) => v.toPrecision(17);
+    const names = ['alone', `h${Tn - 1}`, 'h15', 'h5', 'h1', 'M', 'P'];
+    const rows = ['# w npos ' + names.join(' ') + ' ' + names.map((n) => (n === 'M' ? 'sum_M_nats' : 'sum_' + n)).join(' ')];
+    for (let i = 0; i < Nh; i++) {
+      const means = wsum.map((a, q) => (q === 5 ? a[i] / np1 / C_LN2 : a[i] / np1));
+      rows.push([String(Nh + i), String(np1), ...means.map(g17), ...wsum.map((a) => g17(a[i]))].join(' '));
+    }
+    const txt = rows.join('\n') + '\n';
+    mkdirSync(dirname(resolve(o['bits-out'])), { recursive: true });
+    writeFileSync(o['bits-out'], txt);
+    bitsOut = { path: o['bits-out'], windows: Nh, sha256: sha256(txt) };
+  }
   for (const l of lines) emit(l);
   emit({ cmd: 'm6', label: o.label ?? null, kind: 'pair', bt: R(bt), word: bpAlone < bt ? 'UNDER-PAIR' : 'OVER-PAIR' });
   emit({ cmd: 'm6', label: o.label ?? null, kind: 'summary', N, T: Tn, k, mode: T.mode, P: T.P, n: T.n, tables_sha256: T.sha256,
-    chart_sha256: sha256(cb), stage_sha256: sha256(sb), ctx_sha256: sha256(ctx), seconds: sec });
+    chart_sha256: sha256(cb), stage: stage, stages: nS, stage_sha256: stageSha, sums, ctx_sha256: sha256(ctx), bits_out: bitsOut, seconds: sec });
 }
 
 function cmdScore(argv) {
-  const o = flags(argv, ['protocol', 'tables', 'windows', 'label', 'set', 'stage', 'ctx', 'chart', 'T']);
+  const o = flags(argv, ['protocol', 'tables', 'windows', 'label', 'set', 'stage', 'ctx', 'chart', 'T', 'stages', 'bits-out']);
   const p = need(o, 'protocol');
-  if (p === 'arm') { for (const f of ['set', 'stage', 'ctx', 'chart', 'T']) if (f in o) die(`--${f} is not a flag of the arm protocol`); scoreArm(o); }
+  if (p === 'arm') { for (const f of ['set', 'stage', 'ctx', 'chart', 'T', 'stages', 'bits-out']) if (f in o) die(`--${f} is not a flag of the arm protocol`); scoreArm(o); }
   else if (p === 'sheet') { if ('windows' in o) die('--windows is not a flag of the sheet protocol'); scoreSheet(o); }
   else die('--protocol is arm or sheet');
 }

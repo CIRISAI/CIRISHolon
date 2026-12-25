@@ -53,6 +53,8 @@ export const PLANTS = [
   ['tl_cut_beside', 'TL: a cut copy beside its whole copy passed over', 'if (prev) throw new Error(`${u.file}', 'if (false) throw new Error(`${u.file}'],
   ['tl_cut_inside', 'TL: a log cut inside its last line read as whole', 'if (lastLine === null || !TL_LAST.test(lastLine)) throw', 'if (false) throw'],
   ['tl_seeds_arg', 'TL: --seeds taken', "if (o.seeds !== SEEDS_DEFAULT) throw new Error('tl reads", "if (false) throw new Error('tl reads"],
+  // round 2 of the mend: the CR allowed before the last line's end
+  ['tl_crlf_refused', 'TL: a log with CR LF line ends refused as cut', "scoring text\\r?$/;", "scoring text$/;"],
 ];
 
 // a planted fault in the kept logs: a copy of logs/f2r6000 with one byte of one log changed, read by the tests

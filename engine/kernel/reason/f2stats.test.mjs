@@ -299,7 +299,7 @@ const TLS = [1500, 3000, 4500, 6000];
 // o changes one thing: the header's arm, seed, steps, of or numbers; a checkpoint dropped; the last line's score,
 // arm or seed; the weights line's arm or seed; the seconds a step (the text alone). o.wR names the weights file's
 // steps (r6000), o.lStep the last line's step, o.dec5 prints every score with a fifth decimal 0, o.cutLast drops the
-// last line, o.cutBytes cuts that many bytes off the end
+// last line, o.cutBytes cuts that many bytes off the end, o.crlf ends every line with CR LF
 function tlLog(dir, name, arm, seed, ws, o = {}) {
   const t = (w) => `${txt(w)}${o.dec5 ? '0' : ''}`;
   const N = o.numbers ?? (arm === 'b' ? 3201024 : 1100035);
@@ -310,7 +310,8 @@ function tlLog(dir, name, arm, seed, ws, o = {}) {
   L.push(`weights: /root/runs/f2n/arm_${o.wArm ?? arm}.s${o.wSeed ?? seed}.${o.wR ?? 'r6000'}.bin`);
   L.push(`F2 arm ${o.lArm ?? arm} s${o.lSeed ?? seed} step ${o.lStep ?? 6000}: ${t(o.last ?? ws[3])} bits a character on ORIGIN-1's scoring text`);
   if (o.cutLast) L.pop();
-  const text = L.join('\n') + '\n';
+  const eol = o.crlf ? '\r\n' : '\n';
+  const text = L.join(eol) + eol;
   fs.writeFileSync(path.join(dir, `${name}.log`), o.cutBytes ? text.slice(0, -o.cutBytes) : text);
 }
 // arm (a) of seed s at the four checkpoints; arm (b) = (a) + L at each; Ls[s - 1] is a number (the same L at every
@@ -537,6 +538,31 @@ test('TL a cut copy of a log beside its whole copy is refused as two texts for o
   r = tlRun(dir);
   assert.equal(r.code, 1, r.err);
   assert.match(checkBar(r.out, [469, 512, 410, 380]), /; bar: NOT READ \(4 of 5 seeds\)$/);
+});
+
+test('TL a log written with CR LF line ends is read as the same log with LF: the same TL lines, exit 0', () => {
+  const ds = [469, 300, 512, 410, 380];
+  const tlLines = (out) => out.split('\n').filter((l) => /^ *TL /.test(l));
+  const lf = tlRun(tlDir(ds));
+  assert.equal(lf.code, 0, lf.err);
+  // one log of seed 2's arm (a) with CR LF, the others with LF
+  let dir = tlDir(ds);
+  tlLog(dir, 'f2-a-s2-r6000', 'a', 2, aw(2), { crlf: true });
+  assert.ok(fs.readFileSync(path.join(dir, 'f2-a-s2-r6000.log'), 'utf8').endsWith("scoring text\r\n"));
+  let r = tlRun(dir);
+  assert.equal(r.code, 0, r.err);
+  assert.deepEqual(tlLines(r.out), tlLines(lf.out));
+  checkBar(r.out, ds);
+  // every log of seeds 1 to 5 with CR LF
+  dir = tlDir(ds);
+  for (let s = 1; s <= 5; s++) {
+    const a = aw(s);
+    tlLog(dir, `f2-a-s${s}-r6000`, 'a', s, a, { crlf: true });
+    tlLog(dir, `f2-b-s${s}-r6000`, 'b', s, a.map((x) => x + ds[s - 1]), { crlf: true });
+  }
+  r = tlRun(dir);
+  assert.equal(r.code, 0, r.err);
+  assert.deepEqual(tlLines(r.out), tlLines(lf.out));
 });
 
 test('TL takes no --seeds: refused, exit 2', () => {

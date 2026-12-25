@@ -95,7 +95,8 @@ fn form(d: &Disc) -> &'static str {
         DiscForm::Modified => "modified",
         DiscForm::Plain => "plain",
         DiscForm::Half => "half",
-        DiscForm::OutOfRange => "plain (out of range)",
+        DiscForm::OutOfRange => "modified, out of range, kept",
+        DiscForm::OutOfRangePlain => "plain (out of range)",
     }
 }
 

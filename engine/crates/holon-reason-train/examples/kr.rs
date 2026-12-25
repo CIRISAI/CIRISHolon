@@ -13,6 +13,8 @@
 //! kr share                        no bar: the contexts both orders keep at each length, and the bits by place band
 //! kr reform                       no bar: the cost formed again after each tenth of the removals, C = 8, 4,400,248 bytes
 //! ```
+//! KQ's files compared with: `--kq-rule mended` (default: lane/kq 73222c33b, reading K after lane/ke's mend, the rule
+//! this code reads by) or `--kq-rule before` (lane/kq 27d875870, the pins of the first reads).
 //! Texts: `--train PATH`, `--score PATH`, checked by digest. Outputs under `--out DIR` (default /home/user/runs/kr).
 //! Nothing is counted on the scoring text.
 
@@ -29,8 +31,40 @@ use std::time::Instant;
 const TRAIN: &str = "/home/user/data/tinystories-valid/TinyStories-valid.txt";
 const SCORE: &str = "/home/user/data/tinystories-score/TinyStories-train.80000000-82000000.bin";
 const OUT: &str = "/home/user/runs/kr";
-const KQWIN: &str = "/home/user/runs/kq/win";
-const KQ8_SHA: &str = "fbf078879a95f2eb60eefa8aa998bc453c1785f9632b70d546e187fb328c402b";
+/// KQ's per-window files and its C = 8 cell within 4,400,248 bytes, under the rule of reading K each was made with
+/// (`--kq-rule`). "before": lane/kq at 27d875870, reading K before lane/ke's mend 94726a7dd (the pins of the first
+/// reads). "mended": lane/kq at 73222c33b, reading K after the mend (discounts out of range kept as Chen and Goodman's
+/// formula gives them, the plain form only where some context's gamma would be at zero or under), which is the rule
+/// this lane's code reads by since its merge of lane/kq. A reading is compared only with a file of its own rule.
+struct KqRule {
+    name: &'static str,
+    win: &'static str,
+    c8_sha: &'static str,
+    c8_bits: &'static str,
+}
+
+const KQ_BEFORE: KqRule = KqRule {
+    name: "before",
+    win: "/home/user/runs/kq/win",
+    c8_sha: "fbf078879a95f2eb60eefa8aa998bc453c1785f9632b70d546e187fb328c402b",
+    c8_bits: "1.3211056221",
+};
+
+const KQ_MENDED: KqRule = KqRule {
+    name: "mended",
+    win: "/home/user/runs/kq/mend/win",
+    c8_sha: "1a45ac8cc1cbccb1d0c13025f6fe4cd1392147e470470504039e7fbb3757d1e8",
+    c8_bits: "1.3211086454",
+};
+
+/// `--kq-rule mended` (the default: the rule this lane's code reads by) or `--kq-rule before`.
+fn kq_rule(a: &[String]) -> KqRule {
+    match arg(a, "--kq-rule").as_deref() {
+        None | Some("mended") => KQ_MENDED,
+        Some("before") => KQ_BEFORE,
+        Some(x) => die(&format!("--kq-rule {x}: mended | before")),
+    }
+}
 const B44: usize = 4_400_248;
 const B128: usize = 12_804_360;
 
@@ -226,20 +260,32 @@ fn main() {
     match a.get(1).map(|s| s.as_str()) {
         Some("reproduce") => {
             let cx = cx(&a);
+            let rule = kq_rule(&a);
+            println!("# KQ's rule of reading K compared with: {} (per-window files {})", rule.name, rule.win);
             let t = whole(&cx, 8);
             let b = nprune::build(&t, B44).unwrap_or_else(|e| die(&e));
             let win: Vec<f64> = cx.starts.iter().map(|&s| ntable::mean(&b.kq.window_bits(&cx.score.bytes, s))).collect();
             let txt = win_text(&cx.starts, &win);
-            let path = format!("{KQWIN}/kq_wholefile_c8_b4400248.txt");
+            let path = format!("{}/kq_wholefile_c8_b4400248.txt", rule.win);
             let want = std::fs::read_to_string(&path).unwrap_or_else(|e| die(&format!("{path}: {e}")));
+            if sha256::hex(want.as_bytes()) != rule.c8_sha {
+                die(&format!("{path}: sha256 {}, not {}", sha256::hex(want.as_bytes()), rule.c8_sha));
+            }
             let bits = avg(&win);
+            // (ii) this lane's own path to the same cell: nprune's cut taken through build_with_order with KN's order
+            // handed in as an argument (the path ncost::build takes with its own order), each window within 1e-9 of (i).
+            let order = nprune::context_order(&t, 8);
+            let b2 = nprune::build_with_order(&t, B44, &order).unwrap_or_else(|e| die(&e));
+            let win2: Vec<f64> = cx.starts.iter().map(|&s| ntable::mean(&b2.kq.window_bits(&cx.score.bytes, s))).collect();
+            let worst = win.iter().zip(&win2).map(|(x, y)| (x - y).abs()).fold(0f64, f64::max);
+            let mean_gap = (avg(&win2) - bits).abs();
             let checks = [
-                ("bits", format!("{bits:.10}"), "1.3211056221".to_string()),
+                ("bits", format!("{bits:.10}"), rule.c8_bits.to_string()),
                 ("first file bytes", b.first_bytes.to_string(), "3895896".into()),
                 ("second file bytes", b.plain_bytes.to_string(), "504352".into()),
                 ("first file entries", b.kq.entries().to_string(), "785386".into()),
                 ("second file entries", b.kq.plain.entries(b.kq.plain.order()).to_string(), "67115".into()),
-                ("per-window file sha256", sha256::hex(txt.as_bytes()), sha256::hex(want.as_bytes())),
+                ("per-window file sha256 (i), KQ's reader", sha256::hex(txt.as_bytes()), sha256::hex(want.as_bytes())),
             ];
             let mut ok = true;
             for (what, got, want) in &checks {
@@ -247,6 +293,12 @@ fn main() {
                 ok &= good;
                 println!("KQ C=8 within 4,400,248 bytes, {what}: {got}; KQ's {want}; {}", if good { "equal" } else { "DIFFERENT" });
             }
+            let good2 = worst <= 1e-9 && mean_gap <= 1e-9;
+            ok &= good2;
+            println!(
+                "KQ C=8 within 4,400,248 bytes, (ii) build_with_order with KN's order against (i): worst window {worst:e}, mean {mean_gap:e} (bound 1e-9 each); {}",
+                if good2 { "within" } else { "OUTSIDE" }
+            );
             if ok {
                 println!("reproduced: yes");
             } else {
@@ -287,8 +339,15 @@ fn main() {
         }
         Some("bar") => {
             let cx = cx(&a);
-            let kq8 = read_win(&format!("{KQWIN}/kq_wholefile_c8_b4400248.txt"), Some(KQ8_SHA));
-            println!("# KQ's least cell, C=8 within 4,400,248 bytes, from its per-window file (sha256 {KQ8_SHA}): {:.10}", avg(&kq8));
+            let rule = kq_rule(&a);
+            let kq8 = read_win(&format!("{}/kq_wholefile_c8_b4400248.txt", rule.win), Some(rule.c8_sha));
+            println!(
+                "# KQ's least cell, C=8 within 4,400,248 bytes, from its per-window file (rule {}, {}, sha256 {}): {:.10}",
+                rule.name,
+                rule.win,
+                rule.c8_sha,
+                avg(&kq8)
+            );
             let t8 = whole(&cx, 8);
             let mut met = Vec::new();
             for c in [6usize, 7, 8] {
@@ -321,9 +380,11 @@ fn main() {
         }
         Some("nobar128") => {
             let cx = cx(&a);
+            let rule = kq_rule(&a);
+            println!("# KQ's cells within 12,804,360 bytes from its per-window files under rule {} ({})", rule.name, rule.win);
             let t8 = whole(&cx, 8);
             for c in [6usize, 7, 8] {
-                let path = format!("{KQWIN}/kq_wholefile_c{c}_b12804360.txt");
+                let path = format!("{}/kq_wholefile_c{c}_b12804360.txt", rule.win);
                 let kqw = read_win(&path, None);
                 let t = t8.upto(c);
                 let kq_at = {
@@ -394,7 +455,9 @@ fn main() {
                 cl.m,
                 once_bits
             );
-            let kq8 = read_win(&format!("{KQWIN}/kq_wholefile_c8_b4400248.txt"), Some(KQ8_SHA));
+            let rule = kq_rule(&a);
+            let kq8 = read_win(&format!("{}/kq_wholefile_c8_b4400248.txt", rule.win), Some(rule.c8_sha));
+            println!("# KQ's least cell from its per-window file under rule {} ({})", rule.name, rule.win);
             let (m2, se, r) = ntable::paired(&kq8, &cl.win());
             println!("  KQ's least cell less it {m2:.4} +- {se:.4}; ratio {r:.2}");
         }

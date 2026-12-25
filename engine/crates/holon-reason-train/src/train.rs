@@ -80,6 +80,14 @@ pub trait Model {
     fn nats(&mut self, win: &[u8]) -> f64;
     /// Called after the weights were written.
     fn sync(&mut self);
+    /// The symbols of a training window: `T + 1` unless the model reads a longer one (the read path's `R T + 1`).
+    fn window_len(&self) -> usize {
+        T + 1
+    }
+    /// Whether the model runs on the read path.
+    fn on_read_path(&self) -> bool {
+        false
+    }
 }
 
 /// The engine's tensor names, `native.TENSORS`.

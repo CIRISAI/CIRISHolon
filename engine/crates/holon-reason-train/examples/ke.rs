@@ -7,13 +7,15 @@
 //! ke paired    [--out DIR]   KN's reading less each reading, window by window, from DIR/win/; the bar's lines
 //! ke pursuit   [--reading K] the pursuit of a met bar: the whole file at 5 to 8 bytes, uncut and cut to 4.4 MB and
 //!                            12.8 MB by entries and by contexts, the reading beside KN's
+//! ke ablate                  (K) on the tables cut by contexts with the uncut table's continuation counts
+//! ke layout                  the bytes (K) holds as built and on a stream, at every cell
 //! ```
 //! Texts: `--train PATH` (TinyStories-valid, checked by digest), `--score PATH` (ORIGIN-1's scoring text, checked by
 //! digest). DIR defaults to /home/user/runs/ke. Nothing is counted on the scoring text.
 
 use holon_reason_train::data::Text;
-use holon_reason_train::nescape::{DiscForm, Escape, Reading};
-use holon_reason_train::ntable::{self, Level, LevelShape, Mode, NTable, CMAX};
+use holon_reason_train::nescape::{cut_contexts, cut_contexts_with_cont, held_with_cont, DiscForm, Escape, Reading};
+use holon_reason_train::ntable::{self, Mode, NTable};
 use holon_reason_train::sha256;
 use holon_reason_train::train::score_starts;
 use std::path::{Path, PathBuf};
@@ -68,7 +70,8 @@ fn forms(e: &Escape, c: usize) -> String {
         DiscForm::Modified => "m",
         DiscForm::Plain => "plain",
         DiscForm::Half => "half",
-        DiscForm::OutOfRange => "plain-out-of-range",
+        DiscForm::OutOfRange => "m-out-of-range",
+        DiscForm::OutOfRangePlain => "plain-out-of-range",
     };
     let raw = f(e.disc_raw[c].form);
     let cont: Vec<&str> = e.disc_cont[..c].iter().map(|d| f(d.form)).collect();
@@ -270,98 +273,74 @@ fn main() {
                 // together fit the budget, the table's own budget found by bisection on whole bytes.
                 if r == Reading::K {
                     for (name, b) in budgets {
-                        let fits = |bt: usize| -> (bool, NTable) {
-                            let (t, _) = cut_contexts(&full, c, bt);
-                            let e = Escape::new(&t);
-                            let all = ntable::packed_size(&t, c) + ntable::packed_size(&e.cont_table(c), c - 1);
-                            drop(e);
-                            (all <= b, t)
-                        };
-                        let (ok, t) = fits(b);
-                        let t = if ok {
-                            t
-                        } else {
-                            let (mut lo, mut hi) = (b / 8, b);
-                            for _ in 0..14 {
-                                let mid = (lo + hi) / 2;
-                                if fits(mid).0 {
-                                    lo = mid;
-                                } else {
-                                    hi = mid;
-                                }
-                            }
-                            fits(lo).1
-                        };
+                        let (t, lo, hi) = cut_contexts_with_cont(&full, c, b);
+                        println!("# both within {name}: table budget {lo} fits with its continuation counts ({} bytes), {hi} does not", held_with_cont(&t, c));
                         row(&format!("by contexts, table and continuation counts together within {name} ({b} bytes)"), &t);
                     }
                 }
             }
         }
-        _ => die("subcommand: reproduce | score | paired | pursuit [--reading C|D|K]"),
-    }
-}
-
-/// The cut by whole contexts of lane/kn at 52676540 (`ntable::cut_contexts`, which this lane's tree does not hold),
-/// copied unchanged but for the paths: contexts of length 1 to `c` are removed smallest `n(s)` first, then longest
-/// first, then by place, the shortest prefix of that order that brings the packed file to `budget` bytes or under.
-fn cut_contexts(t: &NTable, c: usize, budget: usize) -> (NTable, usize) {
-    let mut order: Vec<(u64, u8, u32, u32)> = Vec::new();
-    for l in 1..=c {
-        for (i, &n) in t.levels[l].total.iter().enumerate() {
-            order.push((n, (CMAX - l) as u8, l as u32, i as u32));
-        }
-    }
-    order.sort_unstable();
-    let mut gone_at: Vec<Vec<u32>> = t.levels[..=c].iter().map(|lev| vec![u32::MAX; lev.ctx.len()]).collect();
-    for (r, &(_, _, l, i)) in order.iter().enumerate() {
-        gone_at[l as usize][i as usize] = r as u32;
-    }
-    let keeps = |l: usize, i: usize, m: usize| gone_at[l][i] == u32::MAX || gone_at[l][i] as usize >= m;
-    let shapes_at = |m: usize| -> Vec<LevelShape> {
-        (0..=c)
-            .map(|l| {
-                let lev = &t.levels[l];
-                let mut s = LevelShape::default();
-                for i in 0..lev.ctx.len() {
-                    if keeps(l, i, m) {
-                        let (a, b) = (lev.start[i] as usize, lev.start[i + 1] as usize);
-                        s.nctx += 1;
-                        s.npairs += b - a;
-                        s.max_total = s.max_total.max(lev.total[i]);
-                        s.max_count = s.max_count.max(lev.count[a..b].iter().copied().max().unwrap_or(0) as u64);
-                    }
-                }
-                s
-            })
-            .collect()
-    };
-    let (mut lo, mut hi) = (0usize, order.len());
-    while lo < hi {
-        let mid = (lo + hi) / 2;
-        if ntable::layout(&shapes_at(mid)).1 <= budget {
-            hi = mid;
-        } else {
-            lo = mid + 1;
-        }
-    }
-    let m = lo;
-    let levels = (0..=c)
-        .map(|l| {
-            let lev = &t.levels[l];
-            let mut kept = Level::default();
-            for i in 0..lev.ctx.len() {
-                if keeps(l, i, m) {
-                    let (a, b) = (lev.start[i] as usize, lev.start[i + 1] as usize);
-                    kept.ctx.push(lev.ctx[i]);
-                    kept.start.push(kept.byte.len() as u32);
-                    kept.total.push(lev.total[i]);
-                    kept.byte.extend_from_slice(&lev.byte[a..b]);
-                    kept.count.extend_from_slice(&lev.count[a..b]);
+        Some("ablate") => {
+            // The cause of (K)'s loss on tables cut by contexts: (K) on the cut table with its continuation counts and
+            // their discounts taken from the uncut table instead of formed from the cut levels, one thing changed.
+            let score = Text::score(&score_path);
+            let train = Text::valid(&train_path);
+            let starts: Vec<usize> = score_starts(score.bytes.len(), 400).into_iter().map(|s| s as usize).collect();
+            let budgets = [
+                ("4.4 MB", std::fs::metadata(ARM_A).map(|m| m.len() as usize).unwrap_or(4_400_248)),
+                ("12.8 MB", std::fs::metadata(ARM_B).map(|m| m.len() as usize).unwrap_or(12_804_360)),
+            ];
+            let whole = ntable::count_mode(&train, Mode::Whole, 8);
+            println!("context\tcut\tkn_bits\tk_cont_of_cut\tk_cont_of_uncut\tuncut_cont_bytes\tkn_less_k_uncut_cont\tse\tratio");
+            for c in 5..=8usize {
+                let full = whole.upto(c);
+                let fe = Escape::new(&full);
+                for (name, b) in budgets {
+                    let (t, _) = cut_contexts(&full, c, b);
+                    let own = Escape::new(&t);
+                    let mixed = Escape::with_cont_from(&t, &fe);
+                    let bits = |e: &Escape, r: Reading| -> Vec<f64> {
+                        starts.iter().map(|&s| ntable::mean(&e.window_bits(r, &score.bytes, s, c))).collect()
+                    };
+                    let w = bits(&own, Reading::W);
+                    let k_own = bits(&own, Reading::K);
+                    let k_mix = bits(&mixed, Reading::K);
+                    let (m, se, q) = ntable::paired(&w, &k_mix);
+                    println!(
+                        "{c}\tby contexts to {name} ({b} bytes)\t{:.4}\t{:.4}\t{:.4}\t{}\t{m:.4}\t{se:.4}\t{q:.2}",
+                        avg(&w),
+                        avg(&k_own),
+                        avg(&k_mix),
+                        ntable::packed_size(&fe.cont_table(c), c - 1)
+                    );
                 }
             }
-            kept.start.push(kept.byte.len() as u32);
-            kept
-        })
-        .collect();
-    (NTable { levels }, m)
+        }
+        Some("layout") => {
+            // The bytes (K) holds: as built (the table at c and its continuation counts at c - 1, both packed) and on a
+            // stream (the table's length c and the continuation counts at 0 to c - 1, one packed table).
+            let train = Text::valid(&train_path);
+            println!("counted_on\tcontext\ttable_bytes\tcont_bytes\tas_built_bytes\tstream_bytes\tstream_less_table\ttable_entries\tstream_entries");
+            for (mode, _, cs) in cells() {
+                let cmax = *cs.iter().max().unwrap();
+                let tab = ntable::count_mode(&train, mode, cmax);
+                let e = Escape::new(&tab);
+                for &c in &cs {
+                    let tb = ntable::packed_size(&tab, c);
+                    let cb = ntable::packed_size(&e.cont_table(c), c - 1);
+                    let st = e.stream_table(c);
+                    let sb = ntable::packed_size(&st, c);
+                    println!(
+                        "{}\t{c}\t{tb}\t{cb}\t{}\t{sb}\t{}\t{}\t{}",
+                        mode.name(),
+                        tb + cb,
+                        sb as i64 - tb as i64,
+                        tab.entries(c),
+                        st.entries(c)
+                    );
+                }
+            }
+        }
+        _ => die("subcommand: reproduce | score | paired | pursuit [--reading C|D|K] | ablate | layout"),
+    }
 }

@@ -12,8 +12,8 @@
 //! The hand values are checked to 1e-12, far over the same bound on one value.
 
 use holon_reason_train::data::Text;
-use holon_reason_train::nescape::{Disc, DiscForm, Escape, Reading};
-use holon_reason_train::ntable::{self, Mode, CMAX};
+use holon_reason_train::nescape::{cut_contexts, cut_contexts_with_cont, held_with_cont, Disc, DiscForm, Escape, Reading};
+use holon_reason_train::ntable::{self, Level, Mode, CMAX};
 use holon_reason_train::rng::SplitMix64;
 use holon_reason_train::train::score_starts;
 use std::path::Path;
@@ -215,10 +215,30 @@ fn four_discounts_by_hand() {
         assert!((got - want).abs() <= HAND_TOL, "{:?}", d.d);
     }
     assert_eq!(Disc::from_counts([0, 3, 1, 1]).form, DiscForm::Half);
-    // n1 4, n2 1, n3 4, n4 1: Y = 4/6 = 2/3, D2 = 2 - 3 (2/3) 4/1 = -6, outside (0, 2]: the plain form, 2/3.
+    // A level of two contexts, A: one byte seen 3 times; B: four bytes once, one twice, two four times. Counts of
+    // counts 4, 1, 1, 2: Y = 2/3, D1 = 2/3, D2 = 2 - 3 (2/3) 1/1 = 0, D3+ = 3 - 4 (2/3) 2/1 = -7/3. At A gamma =
+    // -7/3 * 1 < 0: the formula gives an unseen byte no share there, so the plain form 2/3 serves at the length.
+    let lev = Level {
+        ctx: vec![1, 2],
+        start: vec![0, 1, 8],
+        total: vec![3, 14],
+        byte: vec![0, 0, 1, 2, 3, 4, 5, 6],
+        count: vec![3, 1, 1, 1, 1, 2, 4, 4],
+    };
+    let p = Disc::of(&lev);
+    assert_eq!(p.n, [4, 1, 1, 2]);
+    assert_eq!(p.form, DiscForm::OutOfRangePlain);
+    assert!(p.d.iter().all(|&v| (v - 2.0 / 3.0).abs() <= HAND_TOL), "{:?}", p.d);
+    let f = Disc::from_counts([4, 1, 1, 2]);
+    // at B gamma = 2/3 * 4 + 0 * 1 - 7/3 * 2 = -2
+    assert!((f.gamma(&lev, 0) + 7.0 / 3.0).abs() <= HAND_TOL && (f.gamma(&lev, 1) + 2.0).abs() <= HAND_TOL);
+    // n1 4, n2 1, n3 4, n4 1: Y = 4/6 = 2/3, D1 = 1 - 2 (2/3) 1/4 = 2/3, D2 = 2 - 3 (2/3) 4/1 = -6, outside (0, 2],
+    // D3+ = 3 - 4 (2/3) 1/4 = 7/3: the formula's three values are kept, the form names the range.
     let o = Disc::from_counts([4, 1, 4, 1]);
     assert_eq!(o.form, DiscForm::OutOfRange);
-    assert!(o.d.iter().all(|&v| (v - 2.0 / 3.0).abs() <= HAND_TOL), "{:?}", o.d);
+    for (got, want) in o.d.iter().zip([2.0 / 3.0, -6.0, 7.0 / 3.0]) {
+        assert!((got - want).abs() <= HAND_TOL, "{:?}", o.d);
+    }
 }
 
 /// (5) a reading never gives zero or a number that is not finite, for any byte: every byte after every history of a
@@ -248,4 +268,165 @@ fn five_never_zero_or_not_finite() {
         }
     }
     println!("five: {n} distributions, every value positive and finite");
+}
+
+/// (6) (C), (D) and (K) pinned on ORIGIN-1's 400 windows at c = 5, counted on the first 3,072,000 bytes, the way test 2
+/// pins (W): the means read by this module and, independently, by the blind second author's program and the
+/// attacker's reference (`KE_RESULTS.md`, "Checks"), to nine decimals.
+#[test]
+fn six_c_d_k_pinned_on_the_windows() {
+    let Some((train, score)) = texts() else { return };
+    let tab = ntable::count_mode(&train, Mode::First(3_072_000), 5);
+    let e = Escape::new(&tab);
+    for (r, want) in [(Reading::C, "1.507646467"), (Reading::D, "1.497688462"), (Reading::K, "1.465146342")] {
+        let mut sum = 0.0;
+        for &s in &score_starts(score.bytes.len(), 400) {
+            sum += ntable::mean(&e.window_bits(r, &score.bytes, s as usize, 5));
+        }
+        let m = format!("{:.9}", sum / 400.0);
+        println!("six: {r:?} at c = 5 on the first 3,072,000 bytes: {m}");
+        assert_eq!(m, want, "{r:?}");
+    }
+}
+
+/// (7) a text where the bytes before a byte and the bytes after it differ: "xayaza" counted at c = 1.
+///
+/// Pairs xa, ay, ya, az, za. Length 1: after x: a 1; after a: y 1, z 1; after y: a 1; after z: a 1. Continuation counts
+/// at length 0, the different bytes BEFORE each byte: a 3 (x, y, z), y 1, z 1; x none (sum 5). Counted over the bytes
+/// AFTER (the number of different bytes that follow), a would read 2 and x 1: the two differ here.
+/// Discounts: raw length 1 counts all 1 (n2 0): 1/2; continuation length 0 counts 3, 1, 1 (n2 0): 1/2.
+/// (K) after "a": length 0 on continuation counts, n 5, gamma = 1/2 * 2 + 1/2 * 1 = 3/2: a (3 - 1/2 + (3/2)/256) / 5 =
+/// 1283/2560; y (1/2 + 3/512) / 5 = 259/2560; x (3/512) / 5 = 3/2560. Length 1 "a": y 1, z 1, n 2, gamma 1: y (1/2 +
+/// 259/2560) / 2 = 1539/5120; a 1283/5120; x 3/5120 (sum 2 * 1539 + 1283 + 253 * 3 = 5120). After "y" (a 1, n 1, gamma
+/// 1/2): a 1/2 + 1/2 * 1283/2560 = 3843/5120.
+/// (C) after "a": length 1: y 1/4, z 1/4, escape 1/2; length 0 without y, z: x 1, a 3, n' 4, u' 2: a 1/2 * 3/6 = 1/4,
+/// x 1/12, escape 1/6; the 252 bytes not taken out (y, z, x, a are) share it: 1/1512. (D): length 1: y 1/4, escape 2/4; length 0: a 5/8 * 1/2 =
+/// 5/16, x 1/16, escape 2/8 * 1/2 = 1/8; the rest 1/2016.
+#[test]
+fn seven_before_and_after_differ() {
+    let tab = ntable::count(&[b"xayaza"], 0, 1);
+    let e = Escape::new(&tab);
+    let c0 = &e.cont[0];
+    let i = c0.find(0).unwrap();
+    assert_eq!(c0.get(i, b'a'), (3, 5, 3), "a has three different bytes before it");
+    assert_eq!(c0.get(i, b'x').0, 0, "x has none before it");
+    let cases: [(&[u8], u8, Reading, f64); 11] = [
+        (b"a", b'y', Reading::K, 1539.0 / 5120.0),
+        (b"a", b'a', Reading::K, 1283.0 / 5120.0),
+        (b"a", b'x', Reading::K, 3.0 / 5120.0),
+        (b"y", b'a', Reading::K, 3843.0 / 5120.0),
+        (b"a", b'y', Reading::C, 1.0 / 4.0),
+        (b"a", b'a', Reading::C, 1.0 / 4.0),
+        (b"a", b'x', Reading::C, 1.0 / 12.0),
+        (b"a", b'q', Reading::C, 1.0 / 1512.0),
+        (b"a", b'a', Reading::D, 5.0 / 16.0),
+        (b"a", b'x', Reading::D, 1.0 / 16.0),
+        (b"a", b'q', Reading::D, 1.0 / 2016.0),
+    ];
+    for (h, x, r, want) in cases {
+        let got = e.prob(r, h, x, 1);
+        assert!((got - want).abs() <= HAND_TOL, "{r:?} p({}) after {:?} = {got}, by hand {want}", x as char, h);
+    }
+}
+
+/// (8) a discount outside its range, read by the formula: one context (the empty one) with counts a, b, c, d once, e
+/// twice, f, g, h, i three times, j four times: n 22, counts of counts 4, 1, 4, 1, so D = 2/3, -6, 7/3 (test 4).
+/// Shares: a (1 - 2/3) = 1/3; e (2 + 6) = 8; f (3 - 7/3) = 2/3; j (4 - 7/3) = 5/3; gamma = 2/3 * 4 - 6 * 1 + 7/3 * 5 =
+/// 25/3; 4/3 + 8 + 8/3 + 5/3 + 25/3 = 22 = n. Read at c = 0: p(x) = (share + gamma / 256) / 22: a 281/16896, e
+/// 6169/16896, f 537/16896, j 1305/16896, an unseen byte 25/16896 (4 * 281 + 6169 + 4 * 537 + 1305 + 246 * 25 = 16896).
+#[test]
+fn eight_out_of_range_read_by_the_formula() {
+    let tab = ntable::count(&[b"abcdeefffggghhhiiijjjj"], 0, 0);
+    let e = Escape::new(&tab);
+    assert_eq!(e.disc_raw[0].form, DiscForm::OutOfRange);
+    for (x, num) in [(b'a', 281.0), (b'e', 6169.0), (b'f', 537.0), (b'j', 1305.0), (b'z', 25.0)] {
+        let got = e.prob(Reading::K, b"", x, 0);
+        assert!((got - num / 16896.0).abs() <= HAND_TOL, "p({}) = {got}, by hand {num}/16896", x as char);
+    }
+    check_dist(&e, b"", 0);
+}
+
+/// (9) the refusal: discounts that leave gamma at zero or under give an unseen byte no share, and (K) stops there. On
+/// the table of test 8 with D = 1/2, -10, 1/2: gamma = 1/2 * 4 - 10 * 1 + 1/2 * 5 = -5.5.
+#[test]
+#[should_panic(expected = "no share for an unseen byte")]
+fn nine_gamma_under_zero_is_refused() {
+    let tab = ntable::count(&[b"abcdeefffggghhhiiijjjj"], 0, 0);
+    let mut e = Escape::new(&tab);
+    e.disc_raw[0] = Disc { d: [0.5, -10.0, 0.5], n: [4, 1, 4, 1], form: DiscForm::OutOfRange };
+    e.prob(Reading::K, b"", b'z', 0);
+}
+
+fn made_text(seed: u64, len: usize) -> Vec<u8> {
+    let mut r = SplitMix64(seed);
+    let words = ["the ", "cat ", "sat ", "on ", "a ", "mat. ", "Tom ", "ran ", "big ", "dog, ", "and ", "was happy.\n", "she ", "saw "];
+    let mut tr = Vec::new();
+    while tr.len() < len {
+        tr.extend_from_slice(words[r.below(words.len() as u64) as usize].as_bytes());
+        if r.below(20) == 0 {
+            tr.push(b'a' + r.below(26) as u8);
+        }
+    }
+    tr
+}
+
+/// (10) the example's own reads: the cut by contexts (its budget, its order: every context removed has `n(s)` no
+/// larger than any kept, the kept ones copied whole), the bisection of `ke pursuit`'s rows "both within" (the table and
+/// its continuation counts at or under the budget, the cut at the bracket's upper end over it, the bracket no wider
+/// than 14 halvings of `[b/8, b]` leave: `ceil((b - b/8) / 2^14)`), and `ke ablate`'s swap (the donor's continuation
+/// counts and their discounts, the table's own discounts at the top; a table given its own continuation counts reads
+/// bit for bit as before).
+#[test]
+fn ten_cuts_bisection_and_swap() {
+    let tr = made_text(10, 120_000);
+    let c = 5;
+    let full = ntable::count(&[&tr], 0, c);
+    let b = ntable::packed_size(&full, c) / 2;
+    let (t, m) = cut_contexts(&full, c, b);
+    assert!(m > 0 && ntable::packed_size(&t, c) <= b, "the cut packs {} over {b}", ntable::packed_size(&t, c));
+    let (mut max_gone, mut min_kept) = (0u64, u64::MAX);
+    for l in 1..=c {
+        let (lf, lt) = (&full.levels[l], &t.levels[l]);
+        for i in 0..lf.ctx.len() {
+            match lt.find(lf.ctx[i]) {
+                Some(j) => {
+                    min_kept = min_kept.min(lf.total[i]);
+                    let (a, z) = (lf.start[i] as usize, lf.start[i + 1] as usize);
+                    let (a2, z2) = (lt.start[j] as usize, lt.start[j + 1] as usize);
+                    assert_eq!((&lf.byte[a..z], &lf.count[a..z], lf.total[i]), (&lt.byte[a2..z2], &lt.count[a2..z2], lt.total[j]));
+                }
+                None => max_gone = max_gone.max(lf.total[i]),
+            }
+        }
+    }
+    assert!(max_gone <= min_kept, "a context of n {max_gone} removed while one of n {min_kept} is kept");
+    let (t2, m2) = cut_contexts(&full, c, ntable::packed_size(&t, c) - 1);
+    assert!(m2 > m && ntable::packed_size(&t2, c) < ntable::packed_size(&t, c));
+
+    let (tw, lo, hi) = cut_contexts_with_cont(&full, c, b);
+    assert!(held_with_cont(&tw, c) <= b, "table and continuation {} over {b}", held_with_cont(&tw, c));
+    assert!(lo < hi && hi - lo <= (b - b / 8 + (1 << 14) - 1) >> 14, "bracket [{lo}, {hi}]");
+    assert!(held_with_cont(&cut_contexts(&full, c, hi).0, c) > b, "the cut at {hi} fits: the bisection stopped short");
+    assert_eq!(cut_contexts(&full, c, lo).0.levels.iter().map(|l| l.entries()).sum::<usize>(), tw.levels.iter().map(|l| l.entries()).sum::<usize>());
+
+    let fe = Escape::new(&full);
+    let own = Escape::new(&t);
+    let mixed = Escape::with_cont_from(&t, &fe);
+    assert_eq!(mixed.disc_cont, fe.disc_cont);
+    assert_eq!(mixed.disc_raw, own.disc_raw);
+    for l in 0..c {
+        assert_eq!((&mixed.cont[l].ctx, &mixed.cont[l].count), (&fe.cont[l].ctx, &fe.cont[l].count));
+    }
+    let same = Escape::with_cont_from(&full, &fe);
+    let (mut d1, mut d2) = ([0f64; 256], [0f64; 256]);
+    for j in (12..tr.len()).step_by(997) {
+        same.dist(Reading::K, &tr[j - 12..j], c, &mut d1);
+        fe.dist(Reading::K, &tr[j - 12..j], c, &mut d2);
+        assert!(d1.iter().zip(&d2).all(|(x, y)| x.to_bits() == y.to_bits()));
+    }
+    // (K)'s bytes on a stream: the table's length c and the continuation counts below it.
+    let st = fe.stream_table(c);
+    assert_eq!(st.levels.len(), c + 1);
+    assert_eq!(st.levels[c].count, full.levels[c].count);
+    assert_eq!(st.levels[0].count, fe.cont[0].count);
 }

@@ -331,3 +331,46 @@ fn bar_arithmetic() {
     let (_, _, _, met) = kh::bar(&[0.0, 0.0, 0.0], &[1.0, 1.1, 1.2]);
     assert!(!met);
 }
+
+/// 8. KR's cell is the record's, in two parts (the context file's rule for a reproduction): (i) KR's own reader on
+/// the table KH makes (`kh::kr_cell`, `kh::kr_record_text`) gives KR's pinned per-window file byte for byte (sha256
+/// `132ca4bf…4661`); (ii) the table alone formed from KH's offset array (`kh::fill_offsets`, `kh::table_bits`) is
+/// within 1e-9 of that file at each of the 400 windows and in the mean. The 1e-9 is the context's; the two paths
+/// differ by the order of a window's sum and `ln p / ln 2` against `log2 p`, a few units of 2^-53 of 1.3, 4.4e-16 seen.
+/// An offset moved by 1e-6 at one place of every window moves each window by 1e-6 / (128 ln 2) = 1.1e-8, over 1e-9.
+#[test]
+fn kr_cell_is_the_record() {
+    use holon_reason_train::train::score_starts;
+    use std::path::Path;
+    const KR_WIN: &str = "/home/user/runs/kr/win/kr_wholefile_c8_b4400248.txt";
+    const KR_WIN_SHA: &str = "132ca4bf81565b7168032bbc446a2af61a7d4d12e9827cec81d64105eec54661";
+    let pinned = std::fs::read(KR_WIN).expect("KR's per-window file");
+    assert_eq!(sha256::hex(&pinned), KR_WIN_SHA, "KR's pinned file is its digest");
+    let valid = Text::valid(Path::new("/home/user/data/tinystories-valid/TinyStories-valid.txt"));
+    let score = Text::score(Path::new("/home/user/data/tinystories-score/TinyStories-train.80000000-82000000.bin"));
+    let starts: Vec<usize> = score_starts(score.bytes.len(), 400).into_iter().map(|s| s as usize).collect();
+    let kr = kh::kr_cell(&valid).expect("KR's cell");
+    drop(valid);
+    let kq = &kr.built.kq;
+    // (i)
+    let text = kh::kr_record_text(kq, &score.bytes, &starts);
+    println!("(i) KR's reader on KH's table: sha256 {}; KR's file {KR_WIN_SHA}", sha256::hex(text.as_bytes()));
+    assert!(text.as_bytes() == pinned.as_slice(), "(i) KR's reader on KH's table is not KR's file byte for byte");
+    // (ii)
+    let (st, rec) = kh::read_kr_text(std::str::from_utf8(&pinned).unwrap()).unwrap();
+    assert_eq!(st, starts);
+    let mut offs = vec![0.0; 400 * OFF_LEN];
+    let mut d = |h: &[u8], o: &mut [f64; 256]| kq.dist(h, o);
+    for (i, &s) in starts.iter().enumerate() {
+        kh::fill_offsets(&score.bytes, s, kq.c, &mut d, &mut offs[i * OFF_LEN..(i + 1) * OFF_LEN]).unwrap();
+    }
+    let wins: Vec<&[u8]> = starts.iter().map(|&s| score.window(s, WIN)).collect();
+    let own = kh::table_bits(&offs, &wins);
+    let (wi, w, dm, ok) = kh::within(&own, &rec, kh::REPRO_TOL);
+    println!("(ii) the offsets' table alone against KR's file: largest difference {w:.2e} at window {wi}, means differ by {dm:.2e}");
+    assert!(ok, "(ii) window {wi} off by {w:.3e}, means by {dm:.3e}, over {:e}", kh::REPRO_TOL);
+    // the check itself: one window moved by 2e-9 fails it
+    let mut moved = own.clone();
+    moved[7] += 2e-9;
+    assert!(!kh::within(&moved, &rec, kh::REPRO_TOL).3, "(ii) passes a window moved by 2e-9");
+}

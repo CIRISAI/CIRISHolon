@@ -447,3 +447,61 @@ pub fn kg_from_bytes(b: &[u8]) -> Result<Kg, String> {
         .collect();
     Ok(Kg { shape: sh, x, frozen: false })
 }
+
+/// KR's cell's context length and budget (`examples/kr.rs`, `kr_cell`).
+pub const KR_C: usize = 8;
+/// The two files of KR's cell within 4,400,248 bytes.
+pub const KR_BUDGET: usize = 4_400_248;
+
+/// KR's cell, made as `examples/kr.rs` makes it: the whole of `valid` counted to 8 bytes of context, cut by cost
+/// within 4,400,248 bytes (`ncost::build`), read by the cut's own reading (`nprune::Kq`).
+pub fn kr_cell(valid: &crate::data::Text) -> Result<crate::ncost::KrBuilt, String> {
+    let n = crate::ntable::count_mode(valid, crate::ntable::Mode::Whole, KR_C);
+    crate::ncost::build(&n, KR_BUDGET)
+}
+
+/// Part (i) of the reproduction of KR's cell: KR's own reader on the table (`Kq::window_bits`, each window's mean by
+/// `ntable::mean`, as `examples/kr.rs`'s `cell_of` and `Cell::win` form it) printed in KR's per-window format
+/// (`win_text`: the start, a tab, the value by `{:?}`, a newline). Equal to KR's pinned file byte for byte when the
+/// table is the record's.
+pub fn kr_record_text(kq: &crate::nprune::Kq, text: &[u8], starts: &[usize]) -> String {
+    let mut s = String::new();
+    for &st in starts {
+        let b = crate::ntable::mean(&kq.window_bits(text, st));
+        s.push_str(&format!("{st}\t{b:?}\n"));
+    }
+    s
+}
+
+/// The values of a per-window file in KR's format (start, tab, value).
+pub fn read_kr_text(s: &str) -> Result<(Vec<usize>, Vec<f64>), String> {
+    let mut st = Vec::new();
+    let mut v = Vec::new();
+    for (i, l) in s.lines().enumerate() {
+        let mut f = l.split('\t');
+        let (a, b) = (f.next().unwrap_or(""), f.next().unwrap_or(""));
+        st.push(a.parse::<usize>().map_err(|e| format!("line {}: {l}: {e}", i + 1))?);
+        v.push(b.parse::<f64>().map_err(|e| format!("line {}: {l}: {e}", i + 1))?);
+    }
+    Ok((st, v))
+}
+
+/// The tolerance of part (ii), the context's: each window and the mean within 1e-9 of the record.
+pub const REPRO_TOL: f64 = 1e-9;
+
+/// Part (ii): `own` (the offsets' per-window bits) against `rec` (the record's): the window with the largest
+/// difference, that difference, the difference of the means, and whether every window and the mean are within `tol`.
+pub fn within(own: &[f64], rec: &[f64], tol: f64) -> (usize, f64, f64, bool) {
+    assert_eq!(own.len(), rec.len());
+    let (mut wi, mut w) = (0, 0.0f64);
+    for i in 0..own.len() {
+        let d = (own[i] - rec[i]).abs();
+        if !(d <= w) {
+            wi = i;
+            w = d;
+        }
+    }
+    let n = own.len() as f64;
+    let dm = (own.iter().sum::<f64>() / n - rec.iter().sum::<f64>() / n).abs();
+    (wi, w, dm, w <= tol && dm <= tol)
+}

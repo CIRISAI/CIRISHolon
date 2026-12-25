@@ -7,7 +7,7 @@
 //! kh count                                    the maps' multiply-adds and numbers by kg::KShape against the row's literals
 //! kh sweep  --table T --map M [--k K] --range R --seed S --steps N --heldout-steps H [--rates ...]
 //! kh train  --table T --map M [--k K] --range R --seed S --steps N --rate X
-//! kh score  --tables FILE --table T --rate X [--name NAME]
+//! kh score  --tables FILE --table T --rate X [--name NAME] [--line nobar]   (the line starts "KH cell:" or "KH nobar:")
 //! kh bar
 //! kh place  --tables FILE --table T
 //! kh readout --tables FILE --table T          the size of w0 + W c against the table's logarithms at the scoring places
@@ -29,7 +29,6 @@ use holon_reason_train::data::Text;
 use holon_reason_train::kg::{Form, KShape, Kg};
 use holon_reason_train::kh::{self, Range, OFF_LEN};
 use holon_reason_train::kproc::{self, WIN};
-use holon_reason_train::ncost;
 use holon_reason_train::nprune::Kq;
 use holon_reason_train::ntable::{self, Mode, NTable, Predict};
 use holon_reason_train::rng::{stream_seed, SplitMix64};
@@ -49,7 +48,6 @@ const KR_WIN_SHA: &str = "132ca4bf81565b7168032bbc446a2af61a7d4d12e9827cec81d641
 const ARM_A: &str = "/home/user/runs/explore/arm_a.s9.1500.bin";
 const OUT: &str = "/home/user/runs/kh";
 const FIRST: usize = 3_072_000;
-const B44: usize = 4_400_248;
 const RATES: &str = "3e-3,1e-2,3e-2,1e-1,2e-1";
 const LN2: f64 = std::f64::consts::LN_2;
 
@@ -107,8 +105,7 @@ fn build_table(name: &str, valid: &Text) -> Table {
         "kn_c5" => Table::Kn(ntable::count_mode(valid, Mode::First(FIRST), 5), 5),
         "kn_c3" => Table::Kn(ntable::count_mode(valid, Mode::First(FIRST), 3), 3),
         "kr_c8" => {
-            let n = ntable::count_mode(valid, Mode::Whole, 8);
-            let b = ncost::build(&n, B44).unwrap_or_else(|e| die(&e));
+            let b = kh::kr_cell(valid).unwrap_or_else(|e| die(&e));
             println!(
                 "# kr_c8: files {} + {} = {} bytes; entries {} + {}",
                 b.built.first_bytes,
@@ -291,14 +288,34 @@ fn main() {
             println!("# arm (a) s9 by the log-probability path: {:.9}", avg(&arm));
             let kn_score = std::fs::read_to_string(KN_SCORE).unwrap_or_else(|e| die(&e.to_string()));
             let mut all = true;
+            let only = arg(&a, "--only");
             for name in TABLES {
+                if only.as_deref().map_or(false, |o| o != name) {
+                    continue;
+                }
                 let t = build_table(name, &valid);
                 let t0 = Instant::now();
                 let offs = offsets(&t, &sc.text.bytes, &sc.starts);
                 let bytes = f64s_to_bytes(&offs);
                 let sha = sha256::hex(&bytes);
-                std::fs::write(dir.join("off").join(format!("{name}.f64")), &bytes).unwrap();
-                std::fs::write(dir.join("off").join(format!("{name}.sha256")), format!("{sha}\n")).unwrap();
+                let fp = dir.join("off").join(format!("{name}.f64"));
+                let sp = dir.join("off").join(format!("{name}.sha256"));
+                // a complete offsets file of an earlier run is kept, not made again: the offsets formed now must
+                // equal it byte for byte (its recorded digest), else the table is not the one that wrote it
+                let kept = std::fs::read_to_string(&sp).ok().map(|x| x.trim().to_string());
+                match kept {
+                    Some(k) if std::fs::metadata(&fp).map(|m| m.len() as usize == 400 * OFF_LEN * 8).unwrap_or(false) => {
+                        let fsha = sha256::hex(&std::fs::read(&fp).unwrap());
+                        println!("# {name}: the kept offsets file {} (sha256 {fsha}, recorded {k}); formed again now: {sha}", fp.display());
+                        if fsha != k || sha != k {
+                            die(&format!("{name}: the offsets formed now are not the kept file"));
+                        }
+                    }
+                    _ => {
+                        std::fs::write(&fp, &bytes).unwrap();
+                        std::fs::write(&sp, format!("{sha}\n")).unwrap();
+                    }
+                }
                 drop(bytes);
                 let tb = kh::table_bits(&offs, &wins);
                 std::fs::write(dir.join("win").join(format!("{name}.txt")), kh::win_file(&tb)).unwrap();
@@ -322,13 +339,20 @@ fn main() {
                         println!("  mine:  {mine}\n  KN's:  {want}");
                         mine == want
                     }
-                    Table::Kr(_) => {
-                        let s: String = sc.starts.iter().zip(&tb).map(|(st, b)| format!("{st}\t{b:?}\n")).collect();
+                    Table::Kr(kq) => {
+                        // (i) KR's own reader on this table, in KR's format, against KR's pinned file byte for byte
+                        let s = kh::kr_record_text(kq, &sc.text.bytes, &sc.starts);
                         let got = sha256::hex(s.as_bytes());
                         std::fs::write(dir.join("win").join("kr_c8_krformat.txt"), &s).unwrap();
                         let file = std::fs::read(KR_WIN).unwrap_or_else(|e| die(&e.to_string()));
-                        println!("  in KR's format: sha256 {got}; KR's file {} (recorded {KR_WIN_SHA})", sha256::hex(&file));
-                        got == KR_WIN_SHA && sha256::hex(&file) == KR_WIN_SHA && s.as_bytes() == file.as_slice()
+                        let fsha = sha256::hex(&file);
+                        let one = got == KR_WIN_SHA && fsha == KR_WIN_SHA && s.as_bytes() == file.as_slice();
+                        println!("  (i) KR's reader (Kq::window_bits, ntable::mean, KR's format) on KH's table: sha256 {got}; KR's file {fsha} (recorded {KR_WIN_SHA}): {}", if one { "equal byte for byte" } else { "DIFFERENT" });
+                        // (ii) the offsets' table alone against the pinned values, each window and the mean
+                        let (_, rec) = kh::read_kr_text(std::str::from_utf8(&file).unwrap()).unwrap_or_else(|e| die(&e));
+                        let (wi, w, dm, two) = kh::within(&tb, &rec, kh::REPRO_TOL);
+                        println!("  (ii) the offsets' table alone against KR's file: largest difference {w:.2e} (window {wi}), means differ by {dm:.2e}, tolerance {:e}: {}", kh::REPRO_TOL, if two { "within" } else { "OUTSIDE" });
+                        one && two
                     }
                 };
                 println!("{name} reproduced: {}", if ok { "yes" } else { "no" });
@@ -456,7 +480,8 @@ fn main() {
                 Form::Whole => format!("the whole map, k = {}", t.shape.k),
             };
             println!(
-                "KH cell: {map} on {tname}: sum {:.10}; table alone {:.10}; paired difference {m:.4} +- {se:.4}; ratio {r:.2}; rate {rate}; steps {steps}; seed {seed}; multiply-adds a byte {}; numbers {}",
+                "KH {}: {map} on {tname}: sum {:.10}; table alone {:.10}; paired difference {m:.4} +- {se:.4}; ratio {r:.2}; rate {rate}; steps {steps}; seed {seed}; multiply-adds a byte {}; numbers {}",
+                arg(&a, "--line").unwrap_or("cell".into()),
                 avg(&sum),
                 avg(&tb),
                 t.shape.madds(),

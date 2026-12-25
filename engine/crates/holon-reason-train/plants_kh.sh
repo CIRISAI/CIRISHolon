@@ -126,6 +126,15 @@ plant bar-n src/kh.rs \
   '.sum::<f64>() / (n - 1.0);' \
   '.sum::<f64>() / n;'
 
+# 8. (i) KR's cell: one count of the table changed (the space's count at length 0 of the first file, plus one)
+plant kr-count-changed src/kh.rs \
+  'crate::ncost::build(&n, KR_BUDGET)' \
+  '{ let mut k = crate::ncost::build(&n, KR_BUDGET)?; let l0 = &mut k.built.kq.first.levels[0]; let i = l0.byte.iter().position(|&b| b == 32).unwrap(); l0.count[i] += 1; Ok(k) }'
+# 8. (ii) KR's cell: one offset moved by 1e-6 (the target byte's at place 64 of every window)
+plant offset-moved src/kh.rs \
+  'row[x] = l;' \
+  'row[x] = if t == 64 && x == text[start + t] as usize { l + 1e-6 } else { l };'
+
 rm -rf "${ROOT:?}/target" "${WORK:?}"
 echo "$CAUGHT of $N caught"
 [ "$CAUGHT" = "$N" ]

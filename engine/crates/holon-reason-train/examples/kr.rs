@@ -12,6 +12,11 @@
 //! kr nobar128                     no bar: C = 6, 7, 8 within 12,804,360 bytes beside KQ's cells there
 //! kr share                        no bar: the contexts both orders keep at each length, and the bits by place band
 //! kr reform                       no bar: the cost formed again after each tenth of the removals, C = 8, 4,400,248 bytes
+//! kr held --c C --budget B        R48, KU's ablation (`held/held.rs`): KR's cell on the counted text with the second
+//!   [--alone-win F --alone-sha256 H]  file held to TinyStories-valid's, the first file cut by cost within B less the
+//!   [--full-win F --full-sha256 H]    held file's bytes; with --alone-win the bar's line against the file-alone cell,
+//!                                 with --full-win the no-bar line against the counted text's own cell, each also over
+//!                                 the windows not found whole in the counted text
 //! ```
 //! Texts: `--train PATH`, `--score PATH`, checked by digest; `--train PATH --train-sha256 HEX` counts any text named by its
 //! digest (R48, KU; `text_arg/text_arg.rs`), refused before anything is counted when its sha256 differs. Outputs under `--out DIR` (default /home/user/runs/kr).
@@ -28,6 +33,8 @@ use std::path::{Path, PathBuf};
 
 #[path = "text_arg/text_arg.rs"]
 mod text_arg;
+#[path = "held/held.rs"]
+mod held;
 use std::time::Instant;
 
 const TRAIN: &str = "/home/user/data/tinystories-valid/TinyStories-valid.txt";
@@ -421,6 +428,122 @@ fn main() {
             let (m2, se, r) = ntable::paired(&kq8, &cl.win());
             println!("  KQ's least cell less it {m2:.4} +- {se:.4}; ratio {r:.2}");
         }
-        _ => die("subcommand: reproduce | cost --c C | read --c C --budget B | bar | nobar128 | share | reform"),
+        Some("held") => {
+            let cx = cx(&a);
+            let c: usize = arg(&a, "--c").and_then(|s| s.parse().ok()).unwrap_or_else(|| die("--c C"));
+            let b: usize = arg(&a, "--budget").and_then(|s| s.parse().ok()).unwrap_or_else(|| die("--budget B"));
+            // the per-window files to pair with: each named with its digest, read before anything is counted
+            let pair_with = |win: &str, sha: &str| -> Option<(String, String, Vec<f64>)> {
+                match (arg(&a, win), arg(&a, sha)) {
+                    (None, None) => None,
+                    (Some(p), Some(h)) => {
+                        let s = std::fs::read_to_string(&p).unwrap_or_else(|e| die(&format!("{p}: {e}")));
+                        let got = sha256::hex(s.as_bytes());
+                        if got != h {
+                            die(&format!("{p}: sha256 {got}, not {h}"));
+                        }
+                        let starts: Vec<usize> = s.lines().map(|l| l.split('\t').next().unwrap().parse().unwrap()).collect();
+                        if starts != cx.starts {
+                            die(&format!("{p}: its windows are not ORIGIN-1's 400 starts in the reader's order"));
+                        }
+                        Some((p, h, s.lines().map(|l| l.split('\t').nth(1).unwrap().parse::<f64>().unwrap()).collect()))
+                    }
+                    _ => die(&format!("{win} PATH and {sha} HEX go together")),
+                }
+            };
+            let alone = pair_with("--alone-win", "--alone-sha256");
+            let full = pair_with("--full-win", "--full-sha256");
+            let valid = Text::valid(Path::new(TRAIN));
+            let pc = c.min(nprune::PLAIN_MAX);
+            let hd = held::second_file(&valid, c);
+            drop(valid);
+            let hpack = ntable::pack(&hd, pc);
+            let (hbytes, hsha, hent) = (hpack.len(), sha256::hex(&hpack), hd.entries(pc));
+            drop(hpack);
+            let t = whole(&cx, c);
+            let own = ntable::pack(&t.upto(pc), pc);
+            println!(
+                "# the second file held: TinyStories-valid's plain counts at lengths 0..{pc}, {hbytes} bytes, entries {hent}, sha256 {hsha}; the {}'s own second file {} bytes, sha256 {}",
+                cx.label(),
+                own.len(),
+                sha256::hex(&own)
+            );
+            drop(own);
+            let k = ncost::order_of(&t).0;
+            let built = held::build_held(&t, b, &k, hd).unwrap_or_else(|e| die(&e));
+            let cl = cell_of(&cx, &t, "KRheld", b, built, &k);
+            drop(t);
+            let tag = format!("krheld_{}_c{}_b{}", cx.tag_for(&cx.label()), c, b);
+            let path = cx.out.join("win").join(format!("{tag}.txt"));
+            let win = cl.win();
+            let sha = write_win(&path, &cx.starts, &win);
+            println!(
+                "KU ablation cell: counted on {}, C={}, cut by cost, the second file held to TinyStories-valid's, within {} bytes: {:.4} bits ({:.10}); files {} + {} = {} bytes (the first file's part {}); entries {} + {}; contexts removed {} (lengths 1..{}: {:?})",
+                cx.label(),
+                c,
+                b,
+                cl.bits(),
+                cl.bits(),
+                cl.first_bytes,
+                cl.plain_bytes,
+                cl.total(),
+                b - hbytes,
+                cl.entries.0,
+                cl.entries.1,
+                cl.m,
+                c,
+                &cl.removed_at[1..]
+            );
+            println!("  first file's discounts by length: {}", cl.disc);
+            println!("  second file's discounts by length: {}", cl.disc_plain);
+            println!("  per-window bits: {} sha256 {sha}", path.display());
+            let found = held::found_whole(&cx.train.bytes, &cx.score.bytes, &cx.starts, holon_reason_train::train::T + 1);
+            let left: Vec<usize> = (0..win.len()).filter(|&i| !found[i]).collect();
+            let idx: Vec<String> = (0..win.len()).filter(|&i| found[i]).map(|i| i.to_string()).collect();
+            println!("# windows found whole in {}: {} of {} (0-based: {})", cx.label(), idx.len(), win.len(), idx.join(", "));
+            let sub = |v: &[f64]| left.iter().map(|&i| v[i]).collect::<Vec<f64>>();
+            if let Some((p, h, aw)) = &alone {
+                let (m, se, r) = ntable::paired(aw, &win);
+                let met = r > 3.0 && m > 0.0;
+                println!("# the file-alone cell: {p} (sha256 {h}), {:.10}", avg(aw));
+                println!(
+                    "KU ablation bar: C={c} within {b} bytes, cut by cost, the second file held: counted on the file alone {:.4} bits; on {} with the file alone's second file {:.4} bits; alone less ablated {m:.4} +- {se:.4}; ratio {r:.2}; bar (ratio over 3): {}",
+                    avg(aw),
+                    cx.label(),
+                    cl.bits(),
+                    if met { "MET" } else { "MISSED" }
+                );
+                let (m, se, r) = ntable::paired(&sub(aw), &sub(&win));
+                println!(
+                    "KU ablation no bar, the {} windows not found whole in {}: the file alone {:.4} ({:.10}); ablated {:.4} ({:.10}); alone less ablated {m:.4} +- {se:.4}; ratio {r:.2}",
+                    left.len(),
+                    cx.label(),
+                    avg(&sub(aw)),
+                    avg(&sub(aw)),
+                    avg(&sub(&win)),
+                    avg(&sub(&win))
+                );
+            }
+            if let Some((p, h, fw)) = &full {
+                println!("# the counted text's own cell: {p} (sha256 {h}), {:.10}", avg(fw));
+                let (m, se, r) = ntable::paired(&win, fw);
+                println!(
+                    "KU ablation no bar: ablated {:.4} less the cell with its own second file {:.4}: {m:.4} +- {se:.4}; ratio {r:.2}",
+                    cl.bits(),
+                    avg(fw)
+                );
+                let (m, se, r) = ntable::paired(&sub(&win), &sub(fw));
+                println!(
+                    "KU ablation no bar, the {} windows not found whole in {}: ablated {:.4} ({:.10}) less the cell with its own second file {:.4} ({:.10}): {m:.4} +- {se:.4}; ratio {r:.2}",
+                    left.len(),
+                    cx.label(),
+                    avg(&sub(&win)),
+                    avg(&sub(&win)),
+                    avg(&sub(fw)),
+                    avg(&sub(fw))
+                );
+            }
+        }
+        _ => die("subcommand: reproduce | cost --c C | read --c C --budget B | bar | nobar128 | share | reform | held --c C --budget B"),
     }
 }

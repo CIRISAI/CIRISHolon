@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# KU's planted faults (examples/text_arg/text_arg.rs, examples/kr.rs, examples/kq.rs; tests/ku.rs): each one must turn a
+# KU's planted faults (examples/text_arg/text_arg.rs, examples/held/held.rs, examples/kr.rs, examples/kq.rs; tests/ku.rs): each one must turn a
 # test of tests/ku.rs red.
 #
 # usage: CARGO_TARGET_DIR=<target dir> [SLOT=<slot wrapper>] engine/crates/holon-reason-train/plants_ku.sh
@@ -17,7 +17,7 @@ if [ -z "${SLOT:-}" ] && [ -x /home/user/sched/bin/slot ]; then SLOT=/home/user/
 LOGS="$CARGO_TARGET_DIR/plants_ku"
 mkdir -p "$LOGS"
 cd "$CRATE" || exit 2
-for f in examples/text_arg/text_arg.rs examples/kr.rs examples/kq.rs; do
+for f in examples/text_arg/text_arg.rs examples/held/held.rs examples/kr.rs examples/kq.rs; do
   git diff --quiet HEAD -- "$f" || { echo "$f has uncommitted changes: commit it first" >&2; exit 2; }
 done
 CURRENT=""
@@ -106,6 +106,64 @@ plant kr-tag-fixed examples/kr.rs \
 plant kq-label-fixed examples/kq.rs \
   'None => (Mode::Whole, cx.label()),' \
   'None => (Mode::Whole, "whole file".to_string()),'
+
+# R48, KU's ablation (examples/held/held.rs and kr held; tests 6 to 11)
+# the held second file not put in: the counted text's own stays
+plant held-not-swapped examples/held/held.rs \
+  'b.kq.plain = held;' \
+  'drop(held);'
+# the held second file's discounts not set: the counted text's own stay
+plant held-disc-kept examples/held/held.rs \
+  'b.kq.disc_plain = held.levels.iter().map(Disc::of).collect();' \
+  'let _ = Disc::of;'
+# the scan's budget not given back the counted text's own second file: the prefix is not the shortest
+plant budget-not-shifted examples/held/held.rs \
+  'budget - held_bytes + own, order' \
+  'budget - held_bytes, order'
+# the scan given the whole budget: the first file over its part
+plant budget-whole examples/held/held.rs \
+  'budget - held_bytes + own, order' \
+  'budget, order'
+# the second file's bytes stated as the counted text's own
+plant plain-bytes-own examples/held/held.rs \
+  'b.plain_bytes = held_bytes;' \
+  'b.plain_bytes = own;'
+# a held table of another order taken
+plant held-order-unchecked examples/held/held.rs \
+  'if held.order() != pc {' \
+  'if false {'
+# a held file over the budget taken
+plant held-over-budget examples/held/held.rs \
+  'if held_bytes > budget {' \
+  'if false {'
+# the second file counted to C, not to 3
+plant second-file-to-c examples/held/held.rs \
+  'ntable::count_mode(text, Mode::Whole, c.min(PLAIN_MAX))' \
+  'ntable::count_mode(text, Mode::Whole, c)'
+# a window counted found on its first eight bytes alone
+plant found-on-key examples/held/held.rs \
+  'if !found[i] && text[p..p + len] == score[starts[i]..starts[i] + len] {' \
+  'if !found[i] {'
+# kr held takes a per-window file of another digest
+plant held-win-sha-unchecked examples/kr.rs \
+  'if got != h {' \
+  'if false {'
+# kr held takes a per-window file of other starts
+plant held-win-starts-unchecked examples/kr.rs \
+  'if starts != cx.starts {' \
+  'if false {'
+# kr held's bar paired the wrong way round (ablated less alone)
+plant held-bar-sign examples/kr.rs \
+  'let (m, se, r) = ntable::paired(aw, &win);' \
+  'let (m, se, r) = ntable::paired(&win, aw);'
+# kr held's verdict words swapped
+plant held-verdict-swapped examples/kr.rs \
+  'if met { "MET" } else { "MISSED" }' \
+  'if met { "MISSED" } else { "MET" }'
+# kr held leaves out no window
+plant held-leftout-none examples/kr.rs \
+  '.filter(|&i| !found[i]).collect();' \
+  '.collect();'
 
 echo "$CAUGHT of $N caught"
 [ "$CAUGHT" = "$N" ]

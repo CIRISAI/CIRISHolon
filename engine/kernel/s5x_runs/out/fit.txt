@@ -1,0 +1,20 @@
+the fit of 64 pairs of waters and 48 readings of the exclusion step, the engine's record: 94 ms for the first call, 86 ms for the median of five more
+  number                          the kernel's            the engine's        unit      apart, as a part of it
+  wall O-O                        948.0487385177182       948.0487358002      hartree   2.9e-9
+  its rate                        2.4000000000000004      2.4                 1/bohr    1.9e-16
+  wall H-O                        22.586053612742425      22.58605362549      hartree   5.6e-10
+  its rate                        2.2                     2.2                 1/bohr    0.0e+0
+  wall H-H                        1.5250462496183412      1.525046249564      hartree   3.6e-11
+  its rate                        1.75                    1.75                1/bohr    0.0e+0
+  least O-O of the readings       4.7243153116            4.724315311564      bohr      7.6e-12
+  least H-O                       2.7807414716            2.780741471564      bohr      1.3e-11
+  least H-H                       1.3146058755931513      1.314605875619      bohr      2.0e-11
+  the crossing's rate c0          1.4000000000000001      1.4                 1/bohr    1.6e-16
+  sites of the table              60                      60                            0.0e+0
+  the largest spread of a site    0.0007090642349400003   0.0007090642349     hartree   5.6e-11
+  contact H-O                     17.64369785332031       17.643681255        hartree   9.4e-7
+  its rate                        2.36                    2.36                1/bohr    0.0e+0
+  contact H-H                     0.745113795398933       0.7451162320433     hartree   3.3e-6
+  its rate                        2.34                    2.34                1/bohr    0.0e+0
+  the blend's rate                55.16353128295742       55.16353128         1/bohr    5.4e-11
+  the crossing at the 64 fitted pairs is the record's within 5.0e-15 hartree, at the pair held out within 3.2e-13

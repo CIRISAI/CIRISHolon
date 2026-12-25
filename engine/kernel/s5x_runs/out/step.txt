@@ -1,0 +1,1 @@
+a step of 1,200 molecules under law 2 13.7 ms, 1.44 of law 1's 9.7 ms; law 1's 0.49 of the law module's 19.3 ms; law 0's 5.2 ms; x_fit 89 ms; the medians of five processes

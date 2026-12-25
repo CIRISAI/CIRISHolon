@@ -1,0 +1,4 @@
+two waters, the pair linear_R2.9 drawn along the line of its oxygens from 2.2 to 7.2 angstrom, its orientation held
+  six columns, law 1:         -3.956 kJ/mol, -1.507e-3 hartree, at 3.5970 angstrom
+  seven columns, law 2:       -15.619 kJ/mol, -5.949e-3 hartree, at 2.8620 angstrom
+  at 2.8620 angstrom the crossing holds -27.387 kJ/mol, and the other six columns 11.768

@@ -647,6 +647,21 @@ cargo run -q --release -p holon-kernel-ref --example pin5l 2>/dev/null >/dev/nul
   && ok "the kernel, S5l: the committed kernel_s5l.wasm meets the referee's pins (pins5l.sha256; S5l 8 gates, L9 a quiet-machine run)" \
   || no "the kernel, S5l: the committed kernel_s5l.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5l; cd kernel; sha256sum -c pins5l.sha256; node gate5l.mjs --no-cost)"
 
+# S5x (2026-12-25, build mode; kernel/briefs/CROSSING.md): the law's seventh column, an electron crossing from one
+# molecule to another, and x_fit, which forms every number of the law from 64 pairs of waters and 48 readings of the
+# exclusion step and files them as record 2 of the law's bank. A build, with no stake (kernel/S5X_RESULTS.md). The
+# referee's T0 is in the holon-kernel-ref tests above. map5x writes src_s5x/9y_map5x.wat from the engine's record and
+# pin5x writes pins5x.json, both again; pins5x.sha256 holds the pins, every fragment the module joins, and the module,
+# kernel_s5x.wasm, which kernel/build_s5x.sh builds: 202,095 bytes, 1,354 pages. gate5x.mjs reads T1 to T8, the law's
+# gate on this module among them; T9, the cost, is a quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example map5x 2>/dev/null >/dev/null \
+  && cargo run -q --release -p holon-kernel-ref --example pin5x 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5x.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate5x.mjs --no-cost 2>/dev/null | grep -q '^S5x kernel gates: 8/8 (894 records; '); } \
+  && ok "the kernel, S5x: the committed kernel_s5x.wasm meets the referee's pins (pins5x.sha256; S5x 8 gates, T9 a quiet-machine run)" \
+  || no "the kernel, S5x: the committed kernel_s5x.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example map5x; cargo run --release -p holon-kernel-ref --example pin5x; cd kernel; sha256sum -c pins5x.sha256; node gate5x.mjs --no-cost)"
+
 # The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
 # by digest; standard/registry/kernel.stake_s5r.json, kernel.stake_s5m.json and kernel.stake_s5w.json name these). A kernel stake is the
 # last section of SCAFFOLD.md at its freeze commit, and an amendment the last section of kernel/SPEC_S5.md at its

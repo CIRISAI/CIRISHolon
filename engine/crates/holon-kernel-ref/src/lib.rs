@@ -40,6 +40,9 @@ pub mod water5q;
 // S5l's scripts on the law of the window's molecule, water5::law (kernel/briefs/LAW.md, B11 and B12).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod water5l;
+// S5x's scripts on the crossing of a pair of molecules, water5::cross (kernel/briefs/CROSSING.md, B9).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod water5x;
 // BARRINGTON-4 and -5 amendment 1: the twins' transcendentals (uses atom4 and loop1).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod bk_trig;

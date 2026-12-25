@@ -367,7 +367,8 @@ impl Table5l {
 #[derive(Clone, Debug)]
 pub struct Laws {
     now: i32,
-    off: i32,
+    /// `cross` writes the nine bits of `x_law`'s mask here.
+    pub(super) off: i32,
     refusals: i32,
     why: i32,
     mo: f64,

@@ -12,14 +12,14 @@
   "what": "method",
   "name": "the reader is written twice"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at e12bbbca: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at ea6777ae: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "grounds": [
   {
    "role": "source",
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "e12bbbca4d5751ae217ad3d1104c0738e2456bfc",
+     "commit": "ea6777aeb10edaf07e1567ef4fb6b79a1bcd1ff8",
      "path": "engine/kernel/briefs/REASON.md",
      "at": "part 3, choice 10; part 5, T7"
     }

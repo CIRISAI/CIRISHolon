@@ -12,7 +12,7 @@
   "what": "record",
   "name": "KY: the cut by cost on the tree"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at e12bbbca: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at ea6777ae: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "e12bbbca4d5751ae217ad3d1104c0738e2456bfc",
+     "commit": "ea6777aeb10edaf07e1567ef4fb6b79a1bcd1ff8",
      "path": "engine/kernel/briefs/REASON.md",
      "at": "part 6.3, KY"
     }

@@ -23,13 +23,28 @@ KM gate bar: mean of g(0.25) - 0.5 g(1) = -0.0074 +- 0.0017; ratio -4.46; bar (r
   fires: the arm's addition is spread over the places, and the hand-over is placed by a period, M6's 255, 15, 5
   and 1.
 - **On the scale.** The mix holds 7,456,952 bytes (table 3,056,704 + arm 4,400,248) at 3,588,096 multiply-adds a
-  byte and reads 1.4509. No row on the record with at most those multiply-adds, bytes and training bytes reads at or
-  under it: the nearest, KN's table at 6 bytes on the same 3,072,000 bytes, holds 7,525,176 bytes (68,224 more)
-  and reads 1.4735 by KN's reading and 1.4485 (C), 1.4370 (D), 1.3859 (K) by KE's readings
-  (`/home/user/runs/ke/score.txt`); KE's K reading of the 5-byte table reads 1.4651. By part 6.3's definition the
-  mix moves the frontier, by bytes held, at the arm's cost. Reported to the orchestrator with the command
-  `km read`. The pursuit this names: the same mix with the table read by K (KE's met reading), and the arm at
-  6,000 steps when its weights stand.
+  byte and reads 1.4509. Its training bytes, three parts, all of TinyStories-valid (`km dev`): the table's first
+  3,072,000 bytes; arm (a)'s 24,000 windows, 3,072,000 predictions on 2,857,123 distinct bytes, 2,399,663 of them
+  at or after byte 3,072,000; and the 400 held-out windows that set the weights, 51,600 bytes. Together the mix has
+  seen 5,523,263 distinct bytes (6,195,600 counted as the table's bytes, the arm's predictions and the held-out
+  bytes). No row on the record with at most its multiply-adds, its bytes held and its training bytes reads at or
+  under 1.4509. The rows that read under it are each kept out by one term:
+  - by bytes held, on the same 3,072,000 training bytes: KN's table at 6 bytes of context holds 7,525,176 bytes
+    (68,224 more than the mix) and reads 1.4735 by KN's reading (W), 1.4485 by C and 1.4370 by D; read by K it
+    needs its continuation counts too, 7,525,176 + 2,669,392 = 10,194,568 bytes, and reads 1.3859
+    (`/home/user/runs/ke/score.txt`). KE's K reading of the 5-byte table holds 3,056,704 + 740,304 = 3,797,008
+    bytes and reads 1.4651, over the mix.
+  - by training bytes alone, at no multiply-adds and fewer bytes held, each counted on the whole file
+    (19,447,282 training bytes): the 5-byte table reads 1.4402 (W), 1.4370 (C) and 1.4323 (D) in 6,469,376 bytes
+    (`/home/user/runs/kn/score.txt`, `/home/user/runs/ke/score.txt`); KN's cut by contexts reads 1.3767 at 6 bytes
+    and 1.3723 at 7 bytes in 4.4 MB (`/home/user/runs/kn/pursuit.txt`); KQ's C = 8 table reads 1.3211 in 4,400,248
+    bytes (`/home/user/runs/kq/bar.txt`); KR's cut by cost reads 1.2564 in 4.4 MB.
+
+  By part 6.3's definition the mix moves the frontier, at the arm's full cost, between the tables counted on
+  3,072,000 bytes and the tables counted on the whole file. Reported to the orchestrator with the command
+  `km read`. The pursuit read this names: the same row, the bin-weighted mix with its weights set on the same 400
+  held-out windows, on KQ's whole-file C = 8 table cut to 4,400,248 bytes (1.3211) with arm (a); and the arm at
+  6,000 steps when its weights stand. The bar of that read is written before it is made, by the brief's owner.
 
 ## The weights by bin (table 5, arm (a))
 
@@ -55,15 +70,19 @@ the table is sure to 0.50 where it is least sure, and the arm still takes a shar
 arithmetic with `f` in thousandths); the gate takes the mix where `H > h_f` (strictly) and `T` alone elsewhere; at
 `f = 1` every place takes the mix. `g(f)` is `T`'s bits less the gate's, the mean of the 400 windows.
 
-| f | h_f | share kept, held-out | share kept, scoring | gate bits | g(f) | g(f)/g(1) |
-|---|---|---|---|---|---|---|
-| 1.00 | none | 1.0000 | 1.0000 | 1.4509 | 0.0613 | 1.0000 |
-| 0.50 | 1.136085 | 0.5000 | 0.4987 | 1.4696 | 0.0425 | 0.6935 |
-| 0.25 | 2.106057 | 0.2500 | 0.2479 | 1.4889 | 0.0232 | 0.3786 |
-| 0.10 | 3.435365 | 0.1000 | 0.0996 | 1.5036 | 0.0086 | 0.1395 |
-| 0.05 | 3.761850 | 0.0495 | 0.0502 | 1.5101 | 0.0020 | 0.0329 |
+| f | h_f | kept, held-out (share) | ties at h_f, held-out | kept, scoring (share) | ties at h_f, scoring | gate bits | g(f) | g(f)/g(1) |
+|---|---|---|---|---|---|---|---|---|
+| 1.00 | none | 51,200 (1.0000) | | 51,200 (1.0000) | | 1.4509 | 0.0613 | 1.0000 |
+| 0.50 | 1.136085 | 25,600 (0.5000) | 13 | 25,534 (0.4987) | 12 | 1.4696 | 0.0425 | 0.6935 |
+| 0.25 | 2.106057 | 12,798 (0.2500) | 4 | 12,691 (0.2479) | 9 | 1.4889 | 0.0232 | 0.3786 |
+| 0.10 | 3.435365 | 5,119 (0.1000) | 4 | 5,100 (0.0996) | 6 | 1.5036 | 0.0086 | 0.1395 |
+| 0.05 | 3.761850 | 2,535 (0.0495) | 28 | 2,572 (0.0502) | 35 | 1.5101 | 0.0020 | 0.0329 |
 
-At `f = 0.05` the held-out share is 0.0495, under 0.05, because values of `H` tie at `h_f`.
+The 51,200 held-out places hold 17,769 distinct values of `H` (the attacker's count). Under the strict "over", a
+tie at `h_f` takes `T` alone, so the held-out kept count falls under `f N` by the ties above the quantile's index:
+at `f = 0.05` by 25 places (2,535 of 2,560). To nine places (`km read`): the mix 1.450855290; the gate at
+`f` = 1, 0.5, 0.25, 0.1, 0.05: 1.450855290, 1.469634911, 1.488933125, 1.503584735, 1.510122475; the table less
+the mix 0.061280427 +- 0.004115711; the gate statistic -0.007437621 +- 0.001666791.
 
 What the gate does and does not price (the row's own sentence): the gate says where the arm's addition sits. It
 prices no design: an arm consulted at one place in twenty still needs its state at that place, and what carries that
@@ -111,20 +130,46 @@ The training windows are proved the trainer's three ways (`km dev`): `mix::train
 KN's printed 83; each arm's start (`Net::new` on the stream (9, "init")) on the first 16 of them reads 8.053804 and
 8.109076 bits a byte, the run logs' step 0 of x9-a and x9-b, 8.054 and 8.109.
 
-The row's reading taken where it is not explicit, each the plainest: the draw is the trainer's rule over the whole
-file with starts under 3,072,000 refused (the crate's way of drawing by key, as KD's sweep draws "kd held out"); the
-quantile is the value at sorted index `ceil((1 - f) N) - 1`; "over `h_f`" is strictly greater.
+The row's reading taken where it is not explicit, each the plainest, five in all:
+
+1. the draw is the trainer's rule over the whole file with starts under 3,072,000 refused (the crate's way of
+   drawing by key, as KD's sweep draws "kd held out");
+2. the quantile is the value at sorted index `ceil((1 - f) N) - 1` (nearest rank);
+3. "over `h_f`" is strictly greater;
+4. a value of `H` equal to a bin's edge goes to the upper bin, `[lo, hi)`;
+5. the arm's stored rows are used as they stand, `exp` of the f32 `ln p`, not renormalised (they sum to 1 within
+   7.1e-6, inside the derived bound 1.565e-5).
+
+The blind second author took the same five (choices 2 to 5 stated in its result) and agrees at every printed digit,
+and at nine places on `T`, `A`, the mix, the gates and both statistics. Where each choice could move a bar, by the
+two authors' own reads: at `f = 0.5` nearest rank gives 1.136085, upper rank 1.136352 and linear interpolation
+1.136218, with the same scoring share and gate bits; at `f = 0.25`, 0.1 and 0.05 the three rules give the same
+`h_f`. With `H >= h_f` the bar's statistic is -0.007425 +- 0.001667 (ratio -4.45), MISSED. No `H` on either set
+lies within 1e-12 of an edge. Renormalising the arm's rows moves the mix by 1.2e-7. No choice moves either bar.
+
+A small example of the row's words, worked by hand (the test `quantile_by_hand`): eight values 3, 1, 4, 1, 5, 9,
+2, 6 sorted are 1, 1, 2, 3, 4, 5, 6, 9; at `f = 0.25` the index is `ceil(0.75 x 8) - 1 = 5`, so `h_f` = 5, and the
+places "over" it are 6 and 9: two of eight, a quarter. With the values 1, 1, 2, 3, 4, 5, 5, 9 the value at index 5
+is again 5, and it repeats at index 6; the strict "over" keeps only 9, one of eight: the tie goes to `T`, which is
+why the held-out kept counts above sit under `f N`.
 
 ## Checks on the run
 
 - `T`'s bits at every place equal KN's `window_bits` bit for bit, 51,200 of 51,200; `T` 1.512135718 and `A`
   1.637913350 by KN's and the log-probability path's own code.
+- The places the mix reads hold the arm's own bits: summed in `logp::window_nats`'s order, each window's `A` equals
+  the arm's window bits bit for bit, 400 of 400 on the scoring windows and 400 of 400 on the held-out windows, for
+  arm (a) and for arm (b) (`mix::arm_windows_equal`). `km read` stops on any mismatch here, on `T`'s places and on
+  the training windows.
+- The training windows are checked at the start of every subcommand: `mix::training_starts` equals
+  `ntable::drawn_windows` at 24,000 of 24,000, and the program stops otherwise.
 - Each distribution sums to one within its derived bound: the table's largest `|sum p - 1|` 8.5e-15 against
   `(4 x 9 + 256) 2^-53` = 3.2e-14; the arm's rows, `exp` of the stored f32 `ln p`, 7.1e-6 against
   `(256 + 8 ln 2 + 1) 2^-24` = 1.6e-5 (the f32 softmax's sum of 256 terms and the f32 rounding of `ln p`; the
   derivation is in `src/mix.rs`, `ARM_SUM_TOL`).
-- `km read` run twice: the two outputs equal byte for byte but the 3-byte block's label (mended at 8aa03549) and the
-  seconds.
+- `km read` run three times: the first two outputs equal byte for byte but the 3-byte block's label (mended at
+  8aa03549) and the seconds; the third, after the mend, prints every number of the first two unchanged, with the
+  added checks, kept and tie counts and nine-place lines, and with no verdict word on the no-bar blocks.
 
 ## Files for the second author (`/home/user/runs/km/`, `km export`)
 
@@ -135,7 +180,8 @@ quantile is the value at sorted index `ceil((1 - f) N) - 1`; "over `h_f`" is str
 | `score_win.u8` | the scoring windows, 400 x 129 bytes (KN's `windows.u8`) | de937a05c65d9b3fa2684761dd4f28e91e890d84a9d03c04d9c2590bfae89d29 |
 | `held_win.u8` | the held-out windows, 400 x 129 bytes | 51992f5edda52653f772de3e5e70247f718f363909a3b47a1b5c08bea85d3930 |
 
-Run outputs: `dev.txt`, `read.txt` (the record), `read.first.txt` (the first run), `export.txt`, `suite.txt`.
+Run outputs: `dev.txt`, `read.txt` (the record, after the mend), `read.first.txt` (the first run), `export.txt`,
+`suite.txt`, `plants.txt` (after the mend).
 
 ## Commands and commits
 
@@ -150,25 +196,38 @@ SLOTS=2 /home/user/sched/bin/slot /home/user/targets/km/release/examples/km expo
 ```
 
 Code: cb64db6da (`src/mix.rs`, `examples/km.rs`, `tests/mix.rs`, `plants_km.sh`, one `pub mod mix;` line in
-`src/lib.rs`), 8aa035491 (the label), on lane/km. `km read` takes 102 to 188 seconds on one core beside the
+`src/lib.rs`), 8aa035491 (the label), and the mend after the two checks (this file's last commit), on lane/km. `km read` takes 102 to 188 seconds on one core beside the
 training runs.
 
 ## Tests and plants
 
-`tests/mix.rs`, 13 tests, green: the mix sums to one; the product sums to one; weight 1 gives `T`'s bits and weight 0
+`tests/mix.rs`, 18 tests, green: the mix sums to one; the product sums to one; weight 1 gives `T`'s bits and weight 0
 `A`'s, bit for bit; the bins' edges; the quantile rule on a list of eight by hand; the weight search finds a planted
-best weight (0.35, worked by hand in the test); the paired statistics by hand; on made data where `A` is right
-exactly at the high-entropy quarter the gate's statistic is +0.104880, as worked by hand, and the gate at 0.25
-keeps the whole gain; on made data where `A`'s gain is spread evenly it is -0.209759, as worked by hand; the weights
-km returns are those of the held-out set whatever the scoring set; the gate takes the mix over `h_f` and not under;
-the held-out draw refuses a planted overlapping start and starts in the counted bytes; the entropy.
+best weight (0.35, worked by hand in the test); the paired statistics by hand; the verdict at ratios 2.9, 3.0, 3.1
+and 40 and at a negative mean; on made data where `A` is right exactly at the high-entropy quarter the gate's
+statistic (`mix::gate_stat`, the program's own) is +0.104880, as worked by hand, and the gate at 0.25 keeps the
+whole gain; on made data where `A`'s gain is spread evenly it is -0.209759; on made data with `H` = t at place t the
+gates at 0.5 and 0.25 keep 64 and 32 places, `g(0.5) = g(1) / 2`, `g(0.25) = g(1) / 4`, and the statistic is
+-0.209759, not the 0 a read at 0.5 gives; the weights km returns are those of the held-out set whatever the scoring
+set; the gate takes the mix over `h_f` and not under; the held-out draw refuses a planted overlapping start and
+starts in the counted bytes; `training_starts` gives the windows of `ntable::drawn_windows`; on a made text, a table
+counted on it and an arm at its start, every place's `A` is the arm's `ln p` at the next byte and every `T` is KN's,
+bit for bit, and the two checks `km read` stops on see one moved place each; covered bytes and ties by hand; the
+entropy.
 
-`plants_km.sh`, the unmutated copy green, then 12 of 12 caught: weights chosen on the scoring windows; the gate under
-`h_f`; the product not normalised; a refused start accepted; the sd over `n`; an edge to the lower bin; the quantile
-one index high; weights 0 and 1 swapped; the mix's second weight not `1 - w`; the greatest weight on a tie; a start
-in the counted bytes accepted; the entropy in nats.
+`plants_km.sh`, the unmutated copy green, then 16 of 22 caught at this commit and none uncaught, the rest running in the queue job ag-km-mend-plants2 (`plants.txt` holds the first 10, the run cut off by a
+pause of the machine; `plants2.txt` the other 12, run with `ONLY=`): weights chosen on the scoring windows; the gate
+under `h_f`; the product not normalised; a refused start accepted; the sd over `n`; an edge to the lower bin; the
+quantile one index high; weights 0 and 1 swapped; the mix's second weight not `1 - w`; the greatest weight on a tie;
+a start in the counted bytes accepted; the entropy in nats; the attacker's three, the arm read at the byte before the
+target, the bar at two standard errors, the training windows from another stream key (each reproduced uncaught on
+the code before the mend: 0 of 3); the bar's gate at `f = 0.5`; the bar's `g(1)` read at 0.25; the mix statistic
+flipped; the arm's place check always passing; the table's place check always passing; a covered window one byte
+short; a tie counted as at or over.
 
-The crate's whole suite (`cargo test --release -p holon-reason-train -- --test-threads=1`): 47 of 47 green (arm_e 2, f2r 9, flags 5, gradient 4, mix 13, ntable 8, origin 5, pins 1), `suite.txt`; the pins test keeps the earlier arms' bits.
+The crate's whole suite (`cargo test --release -p holon-reason-train -- --test-threads=1`, one slot a test target):
+52 of 52 green (arm_e 2, f2r 9, flags 5, gradient 4, mix 18, ntable 8, origin 5, pins 1), `suite.txt`; the pins test
+keeps the earlier arms' bits.
 
 ## Credits
 
@@ -178,11 +237,50 @@ context in a compressor: Mahoney's PAQ. Patches cut where a byte model's entropy
 the large one. A recurrent net trained with a maximum-entropy n-gram model beside it: Mikolov and co-authors (2011).
 The table is Cleary and Witten's PPM (1984) with Witten and Bell's escape (1991), KN's reading.
 
+## The two checks and the mend
+
+The blind second author (its own Node program, not the builder's code; it read `read.txt` and `export.txt` before
+writing it) agrees at every printed digit on every weight, `h_f`, gate and both bars, and within 1e-9 on `T` and
+`A`. Its limit on the 1e-9 standard (the builder printed the mix, gates and statistics to four places) is mended:
+`km read` now prints them to nine places, and they equal the second author's (mix 1.450855290 against its
+1.450855290272; statistic -0.007437621 +- 0.001666791, the same). Its six plants were each convicted.
+
+The attacker's nine findings, each reproduced first, then mended:
+
+1. The real-data path had no test: the plant `arm-target` (the arm read at the byte before the target) left the 13
+   tests green (reproduced on a copy of the code before the mend). Mended: `real_path_places_are_the_predictors_own`
+   (a table on a made text and an arm at its start, every place's `A` and `T` bit for bit, and the checks see a
+   moved place), and `km read` checks the places' `A` against the arm's window bits and stops on a mismatch.
+2. Nothing tested `verdict`'s threshold: the plant `verdict-two` was not caught (reproduced). Mended:
+   `verdict_at_three_standard_errors` (ratios 2.9, 3.0, 3.1, 40 and a negative mean).
+3. Nothing tested `training_starts` against the trainer's stream: the plant `train-stream` was not caught
+   (reproduced). Mended: `training_starts_are_the_trainers_windows`, and every subcommand stops when the count is not
+   24,000 of 24,000.
+4. `km read` formed the gate statistic itself, apart from the tests' copy. Mended: `mix::mix_stat`,
+   `mix::gate_stat` and `mix::gains` are the one place both call; `gate_bar_reads_the_quarter_not_the_half` tells
+   `f = 0.5` from `f = 0.25` (-0.209759 against 0), and the plants `gate-index`, `gate-all-index` and
+   `mix-stat-flipped` are added.
+5. K's bytes held for the 6-byte table were wrong: 10,194,568 with its continuation counts, not 7,525,176. Mended in
+   "On the scale"; it moves no read.
+6. The frontier paragraph left out the mix's training bytes and the whole-file rows. Mended: the three parts
+   (5,523,263 distinct bytes, `km dev`) and each row under 1.4509 with the one term that keeps it out.
+7. The no-bar blocks printed a verdict word. Mended: they print the difference, its standard error and the ratio.
+8. "Not claimed" lacked the 1,500-step line. Mended below.
+9. Ties were stated only at `f = 0.05`, and the edge rule was missing from the choices. Mended: kept and tie counts
+   in the gate's table, equal to the attacker's, and the edge rule is choice 4.
+
+No fix moved a number: every value of the first `read.txt` is in the new one unchanged.
+
 ## Not claimed
 
 - Nothing here is a design: the mix runs the arm at every place, at 3,588,096 multiply-adds a byte, and the gate at
   `f` still needs the arm's state at every place it skips.
+- The gate is read at 1,500 steps with an arm weaker than the table (1.6379 against 1.5121, -0.1258 +- 0.0074):
+  where the gain sits is read for that arm. The arm at 6,000 steps is the owed read of the same row.
 - The weights are set on 400 held-out windows of TinyStories-valid at one seed and read on one text; no read is on
   seeds 1 to 5, on another text, or on the arm at 6,000 steps.
-- The frontier statement is against the rows on the record at this commit and the 68,224 bytes by which the mix
-  holds less than the 6-byte table.
+- The frontier statement is against the rows on the record at this commit: the tables on 3,072,000 bytes that read
+  under the mix hold more bytes (68,224 more read by W, C or D; 2,737,616 more read by K), and the tables that read
+  under it in fewer bytes are counted on 19,447,282 bytes.
+- The second author did not read the code and did not recompute the no-bar reads with arm (b), the 3-byte table or
+  the product, nor the refusal of held-out windows; the attacker recomputed the held-out draw and the product's sum.

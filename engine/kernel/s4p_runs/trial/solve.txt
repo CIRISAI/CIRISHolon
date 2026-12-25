@@ -1,0 +1,5 @@
+set up 161 ms, 1001 strings, asymmetry of the product 3.9e-11
+E_HL -150.041414823654 norm 0.9933004280644155
+E_no: E -150.042726294978 residual 2.62e-6 passes 9 in 10.0 s; 3.9e-2 1.4e-2 3.6e-3 1.1e-3 3.7e-4 1.1e-4 3.1e-5 8.3e-6 2.6e-6
+E: E -150.052063074849 residual 1.85e-6 passes 12 in 5.4 s; 9.5e-2 6.4e-2 2.5e-2 8.7e-3 2.8e-3 9.9e-4 3.7e-4 1.5e-4 5.6e-5 1.6e-5 4.7e-6 1.8e-6
+a pass 365 ms, 22 passes, whole 16.3 s

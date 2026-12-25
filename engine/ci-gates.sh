@@ -611,13 +611,41 @@ cargo run -q --release -p holon-kernel-ref --example pin5f 2>/dev/null >/dev/nul
 # pins5k.sha256 holds them, the six older modules with their fragments and the bench module, kernel_s5k.wasm, which
 # kernel/build_s5k.sh builds from the flow module's seven fragments, unchanged, and kernel/src_s5k/ on a memory of
 # 1,180 pages. gate5k.mjs reads K1 to K8 and K10 on the committed modules, the flow's gate on the bench module among
-# them; K9, the cost, is a quiet-machine run (--no-cost). The row the bench was built to measure is not read.
+# them; K9, the cost, is a quiet-machine run (--no-cost). Four of the six numbers of the row the bench was built to
+# measure are read (kernel/S5K_RESULTS.md); no gate reads them.
 cargo run -q --release -p holon-kernel-ref --example pin5k 2>/dev/null >/dev/null \
   && (cd kernel && sha256sum -c --quiet pins5k.sha256 >/dev/null 2>&1) \
   && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
        || (cd kernel && node gate5k.mjs --no-cost 2>/dev/null | grep -q '^S5k kernel tests: 9/9 (K9 not read)$'); } \
   && ok "the kernel, S5k: the committed kernel_s5k.wasm meets the referee's pins (pins5k.sha256; S5k 9 tests, K9 a quiet-machine run)" \
   || no "the kernel, S5k: the committed kernel_s5k.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5k; cd kernel; sha256sum -c pins5k.sha256; node gate5k.mjs --no-cost)"
+
+# S3c (2026-12-25, build mode; kernel/briefs/NUCLEUS.md): the nucleus from the hadron's closed sets of words, its charge,
+# its electrons and its mass counted and not declared. A build, with no stake (CLAUDE.md, "How a build runs";
+# kernel/S3C_RESULTS.md; standard/registry/kernel.nucleus_count.json). The referee's C0 is in the holon-kernel-ref
+# tests above. pin3c writes pins3c.json again; pins3c.sha256 holds it, S3's two fragments and its pins, and the module,
+# kernel_s3c.wasm, which kernel/build_s3c.sh builds from them and kernel/src_s3c/. gate3c.mjs reads C1 to C8, S3's own
+# gate on this module among them.
+cargo run -q --release -p holon-kernel-ref --example pin3c 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins3c.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate3c.mjs 2>/dev/null | grep -q '^S3c kernel gates: 8/8 (4140 records)$'); } \
+  && ok "the kernel, S3c: the committed kernel_s3c.wasm meets the referee's pins (pins3c.sha256; S3c 8 gates)" \
+  || no "the kernel, S3c: the committed kernel_s3c.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin3c; cd kernel; sha256sum -c pins3c.sha256; node gate3c.mjs)"
+
+# S5l (2026-12-25, build mode; kernel/briefs/LAW.md): the kernel's own law of water beside TIP3P, a record of a bank that
+# one call lays into the tables the step reads: masses by the count of S3c, a shape, a charge, a field, three walls and
+# two contacts. A build, with no stake (CLAUDE.md, "How a build runs"; kernel/S5L_RESULTS.md). The referee's L0 is in
+# the holon-kernel-ref tests above. pin5l writes pins5l.json and src_s5l/9l_table5l.wat again; pins5l.sha256 holds
+# them, the older modules, every fragment the module joins, and the module, kernel_s5l.wasm, which
+# kernel/build_s5l.sh builds: 157,859 bytes, 1,344 pages. gate5l.mjs reads L1 to L8, the bench's gate on this module
+# among them; L9, the cost, is a quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example pin5l 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5l.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate5l.mjs --no-cost 2>/dev/null | grep -q '^S5l kernel gates: 8/8 (1205 records; L9 not read; '); } \
+  && ok "the kernel, S5l: the committed kernel_s5l.wasm meets the referee's pins (pins5l.sha256; S5l 8 gates, L9 a quiet-machine run)" \
+  || no "the kernel, S5l: the committed kernel_s5l.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5l; cd kernel; sha256sum -c pins5l.sha256; node gate5l.mjs --no-cost)"
 
 # The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
 # by digest; standard/registry/kernel.stake_s5r.json, kernel.stake_s5m.json and kernel.stake_s5w.json name these). A kernel stake is the

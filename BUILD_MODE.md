@@ -238,9 +238,17 @@ its scenes are the four; its waves swing and do not overturn. Under the weight o
    planted faults, the cost, the first measurement and the results are not made, and it is not shipped.
 6. The model's own heat and ice constants, each a first measurement. Its brief is
    `engine/kernel/briefs/BENCH.md`: a bench that lays the kernel's molecules as a column of ice, holds layers of it
-   at set temperatures and counts their heat. The bench is built, with its gate and its planted faults
-   (`engine/kernel/S5K_RESULTS.md`). Of the ten measurements one is read, the lattice; the six constants are not
-   measured.
+   at set temperatures and counts their heat. The bench is built, with its gate and its planted faults, and seven of
+   its ten measurements are run (`engine/kernel/S5K_RESULTS.md`). Four of the six constants are read: the two heat
+   capacities with their bars held, and the two diffusivities of heat, a finding for the research lead (section 8).
+   The melting temperature, the heat of melting and the clock's front on the model's row are not read.
+7. The molecule's law from the atom's tier. Its brief is `engine/kernel/briefs/LAW.md`: a bank of laws, and one call
+   that lays a record of it into the tables the step reads. Record 0 is TIP3P. Record 1 is the atom's tier's shape,
+   its charge and six of its seven columns, reprinted column by column on the engine's 65 dimers. The seventh, charge
+   transfer, is a brief of its own after it (`CROSSING.md`). Built in the six columns, with its gate and its planted
+   faults: `engine/kernel/S5L_RESULTS.md`. Below it the nucleus is built as a count of the hadron's closed sets
+   (`NUCLEUS.md`; `engine/kernel/S3C_RESULTS.md`), and two briefs stand, the exact solve of one molecule's electrons
+   (`EXACT.md`) and of two molecules at once (`PAIR.md`).
 
 **The page runs the kernel.** `docs/water-cube/` was published on the research lead's word of 2026-12-23 on a
 JavaScript prototype of items 1 and 2, ahead of the queue. Since item 3 the page's water is the kernel's: the flow's

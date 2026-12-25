@@ -1,0 +1,160 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pair_trial.energies",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-25T20:35:09+00:00",
+ "says": "A trial of the kernel's solve of a pair gives the three energies of one hydrogen bond between two waters as the engine's record has them. The largest difference is 5.1e-11 hartree, and the record is printed to 1e-10.",
+ "about": {
+  "what": "model",
+  "name": "one hydrogen bond between two waters, on trial"
+ },
+ "when": "The two waters stand with their oxygens 2.9 Å apart, the record's linear_R2.9, in the basis STO-3G, which is declared. The trial is a JavaScript program round a pass typed by hand in WebAssembly, and no module of the kernel. Each water's own state and the integrals come from the engine's crates, so the trial tests the solve that follows them. It stops at a residual of 2^-18, 3.8e-6 hartree, and the record's solves at 1e-8. An energy's own miss goes as the residual's square. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ab0d612094123fc7f0aa98605f4fb6780c675881d3b9e32e3c23c02b83d0f239"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/s4p_runs/trial/solve.txt"
+   },
+   "how": "the solve's log"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f80a05447c7c25929bc538170e8b3563e3c0175911b8708b0c47fa5f01ed3bdd"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/s4p_runs/trial/solve.mjs"
+   },
+   "how": "the solve"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "724e1c846afdbeb8d221e97084680060e9193a645497624b8fb35232a2e822d9"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/s4p_runs/trial/lib_pass.mjs"
+   },
+   "how": "the lists the pass reads"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "142c7e5188441b752a297bade6962299ba451b52da133b1032f9848ad0b16fa6"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/s4p_runs/trial/pass.wat"
+   },
+   "how": "the pass"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1002e44b1095e3f8b3566574c7467968e82424a08bf33cf2dad2d0f3f1be6af9"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/s4p_runs/trial/start.rs"
+   },
+   "how": "what writes the starting point from the engine's crates"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "955b69e5edc9c36436aa0df20d11c85525b061d1103b08b00f22dc2bd45df188"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 conformance/water_observatory/ct1/sector_linear_R2.9.json"
+   },
+   "how": "the engine's record with no electron crossing"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2111586ab0dcf7072a95bc87acb96991e7eab02eb5cb1af0b138bdb0f448fd12"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 conformance/water_observatory/ct2/gd0_linear_R2.9.json"
+   },
+   "how": "the engine's record of the whole space"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.pair_trial.pass"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.pair_trial.shears"
+   }
+  }
+ ],
+ "wrong_if": "solve.mjs, run again on what start.rs writes for this pair, reads an energy over 1e-10 hartree off the record's.",
+ "numbers": [
+  {
+   "name": "energy, the two clouds brought together unchanged",
+   "value": "-150.041414823654",
+   "unit": "hartree"
+  },
+  {
+   "name": "the two clouds brought together unchanged, its difference from the record",
+   "value": "0.000000000046",
+   "unit": "hartree"
+  },
+  {
+   "name": "energy, no electron crossing",
+   "value": "-150.042726294978",
+   "unit": "hartree"
+  },
+  {
+   "name": "no electron crossing, its difference from the record",
+   "value": "0.000000000022",
+   "unit": "hartree"
+  },
+  {
+   "name": "energy, the lowest of all",
+   "value": "-150.052063074849",
+   "unit": "hartree"
+  },
+  {
+   "name": "the lowest of all, its difference from the record",
+   "value": "0.000000000051",
+   "unit": "hartree"
+  },
+  {
+   "name": "arrangements",
+   "value": "1002001",
+   "unit": "determinants"
+  },
+  {
+   "name": "residual, no electron crossing",
+   "value": "0.0000026",
+   "unit": "hartree"
+  },
+  {
+   "name": "residual, the lowest of all",
+   "value": "0.0000019",
+   "unit": "hartree"
+  }
+ ],
+ "native": {
+  "id": "PAIR.md, section 2",
+  "label": "the whole solve on trial"
+ }
+}

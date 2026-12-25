@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pair_trial.map_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-25T20:35:09+00:00",
+ "says": "What do the engine's 65 pairs of waters read when a module of the kernel solves them, with its own integrals and its own state of each water? One pair is solved on trial and none in a module.",
+ "about": {
+  "what": "model",
+  "name": "the 65 pairs of waters behind the molecule's law"
+ },
+ "when": "The trial's one pair is linear_R2.9. The basis stays declared. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pair_trial.energies"
+   },
+   "how": "what one pair reads"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6bb8bd39e2bff7865e1aac22a72e38baa7a4404b9ab5feabd54f781218eabf9e"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/briefs/PAIR.md"
+   },
+   "how": "the build"
+  }
+ ],
+ "wrong_if": "A module of the kernel on record holds the 65 pairs.",
+ "decided_by": "The module of PAIR.md held to its referee by bits, and its energies of the 65 pairs beside the engine's record.",
+ "native": {
+  "id": "PAIR.md, section 7",
+  "label": "tasks"
+ }
+}

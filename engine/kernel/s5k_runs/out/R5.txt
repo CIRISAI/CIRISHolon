@@ -1,0 +1,6 @@
+R5 zones 140 and 100 K, 100 ps: heat in 2260.25, out -785.63 kJ/mol; I 15.229 +- 2.441 kJ/mol/ps (halves 14.620, 15.838); slope -0.5605 +- 0.0142 K/A over 16 bins at 121.1 K; rho 0.03111 /A^3; kappa 5.7935e-2
+R5: a bar is missed (heats' balance 0.968, halves 0.080, error 0.162): carried on by 100 ps
+R5 zones 140 and 100 K, 200 ps: heat in 4171.12, out -1745.57 kJ/mol; I 14.792 +- 1.829 kJ/mol/ps (halves 15.229, 14.354); slope -0.5719 +- 0.0131 K/A over 16 bins at 120.1 K; rho 0.03112 /A^3; kappa 5.5149e-2
+R5: a bar is missed (heats' balance 0.820, halves 0.059, error 0.126): carried on by 100 ps
+R5 zones 140 and 100 K, 300 ps: heat in 6312.27, out -2741.39 kJ/mol; I 15.089 +- 1.418 kJ/mol/ps (halves 14.447, 15.732); slope -0.5795 +- 0.0096 K/A over 16 bins at 120.1 K; rho 0.03112 /A^3; kappa 5.5518e-2
+R5: four neighbours 0.962 at the end; 156000 steps, 10.03 ms a step

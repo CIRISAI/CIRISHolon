@@ -1,0 +1,131 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.crossing_trial.fit",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-25T20:35:09+00:00",
+ "says": "One fit over the engine's solved pairs of waters gives the constants of the molecule's law again: the three walls within 2.9e-9 of the engine's, the two contacts within 3.3e-6, and the charge transfer at 64 pairs within 5.5e-15 hartree.",
+ "about": {
+  "what": "model",
+  "name": "the constants of the molecule's law, fitted on trial"
+ },
+ "when": "The fit is a JavaScript program in the order the kernel is to take, and no module of the kernel. The energies it is given are the engine's record's, in the declared basis STO-3G, and none is the kernel's own. The walls are taken from the 48 pairs of the engine's own fit, and the contacts and the charge transfer from 64 of its 65. The walls and the contacts are compared by their sizes, at the same rates. The contacts differ by where the engine's own search stops. The table holds 60 distances. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e6daa2215ac85650b21840d2e9cbe4b96172fea579c2f28b2c1605d63c0642d9"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/s5x_runs/trial/fit.txt"
+   },
+   "how": "the fit's log"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "69663446ce67031179017334294138a118712749b521fff875caabf65094353b"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/s5x_runs/trial/fit.mjs"
+   },
+   "how": "the fit"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "615ccc2e8c4797a5745b9a3d6a93972e912dc330d1e91b6f09ff27da8d0a76fc"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 conformance/water_observatory/compare0/served.json"
+   },
+   "how": "the engine's 65 pairs"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2c45ab88751a0ecb6afbfdcb7741dee4f3d008f87b38934ed3a9c8cc85b7b137"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 conformance/water_observatory/ct3/wall_ct3.json"
+   },
+   "how": "the engine's walls and contacts"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "21db300dfe031adedd2327cdf154eaaf4fa2bddb59bd938eee559f9bab441eb5"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 conformance/water_observatory/ct3/ct_table.json"
+   },
+   "how": "the engine's table of charge transfer"
+  }
+ ],
+ "wrong_if": "fit.mjs, run again on the record's files, gives a wall, a contact or a table further off than here.",
+ "numbers": [
+  {
+   "name": "the wall O-O",
+   "value": "948.0487385181191",
+   "unit": "hartree"
+  },
+  {
+   "name": "the wall H-O",
+   "value": "22.58605361274054",
+   "unit": "hartree"
+  },
+  {
+   "name": "the wall H-H",
+   "value": "1.5250462496183543",
+   "unit": "hartree"
+  },
+  {
+   "name": "the contact H-O",
+   "value": "17.643697853318855",
+   "unit": "hartree"
+  },
+  {
+   "name": "the contact H-H",
+   "value": "0.745113795399132",
+   "unit": "hartree"
+  },
+  {
+   "name": "the blend's rate",
+   "value": "55.16353128295742",
+   "unit": "one over bohr"
+  },
+  {
+   "name": "distances in the table",
+   "value": "60",
+   "unit": "distances"
+  },
+  {
+   "name": "walls, largest difference",
+   "value": "0.0000000029",
+   "unit": "of the engine's"
+  },
+  {
+   "name": "contacts, largest difference",
+   "value": "0.0000033",
+   "unit": "of the engine's"
+  },
+  {
+   "name": "charge transfer, largest difference",
+   "value": "0.0000000000000055",
+   "unit": "hartree"
+  }
+ ],
+ "native": {
+  "id": "CROSSING.md, section 2",
+  "label": "the fit on trial"
+ }
+}

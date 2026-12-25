@@ -1,0 +1,13 @@
+# Scratch for briefs/LAW.md: the engine's own solve for the hydrogen charge at the pin, with its bits.
+# A package of its own (the empty [workspace] keeps it out of the engine's). Built offline with the engine's
+# Cargo.lock copied beside this file: cargo run --release --offline
+[package]
+name = "s0_charge"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+holon-render = { path = "../../../../crates/holon-render" }

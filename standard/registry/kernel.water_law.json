@@ -1,0 +1,338 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.water_law",
+  "name": "the kernel's own law of water beside TIP3P, in six of its seven columns",
+  "plain": "S5l holds a bank of laws for the kernel's water, and one call lays a record of it into the tables the step reads. Record 0 is TIP3P, and the module boots on it. Record 1 is a rigid molecule from the tiers below: its masses are the count of closed sets, its shape and its charge are ten electrons solved exactly in a small declared basis, and two molecules act on each other through six columns, one of charges, three walls and two contacts. The six columns give the engine's own record of 65 pairs again. They hold no hydrogen bond: the seventh column, an electron crossing from one molecule to the other, is left out.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "a bank of two records, each a molecule's masses, charges, shape, columns and step; the record laid, in the tables the step reads; and the window's molecules of S5, up to 1,200 rigid waters",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5l.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.nucleus_count",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_bench",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5L_RESULTS.md",
+      "quote": "**The kernel runs a law of water that is not TIP3P's.** Its water is a record in a bank, and one call lays a record into the tables the step reads."
+    },
+    {
+      "path": "engine/kernel/S5L_RESULTS.md",
+      "quote": "**It gives the engine's columns again.** Over the engine's 65 pairs of waters the six columns are 390 numbers."
+    },
+    {
+      "path": "engine/kernel/S5L_RESULTS.md",
+      "quote": "**Record 0 comes back whole.** After record 1 and then record 0 are laid, the whole memory is the boot's."
+    },
+    {
+      "path": "engine/kernel/S5L_RESULTS.md",
+      "quote": "**Six columns hold no hydrogen bond, and that is owed upward.**"
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what a call returns, the digests of the law and of the state, the energies, and a laid pair's coordinates and forces"
+    },
+    {
+      "id": "tables",
+      "reads": "every byte of the module's memory after a law is laid"
+    },
+    {
+      "id": "columns",
+      "reads": "the energy of a laid pair of molecules, a column at a time"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/LAW.md",
+            "quote": "the module equals the referee's pins at every record of every script"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the digest of the law's tables, the digest of the state, the energies and, on a laid pair, its eighteen coordinates and eighteen forces, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5l.json, by holon-kernel-ref's examples/pin5l.rs)",
+            "over": "every record of the brief's six scripts: 1,205 records"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "tables/boot",
+      "readers": [
+        {
+          "id": "boot",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/LAW.md",
+            "quote": "after `l_law(1, 1, lf1)` and `l_law(0, 0, lf0)` the tables and `l_digest` are the boot's"
+          },
+          "budget": {
+            "quantity": "every byte of the module's memory after record 1 and then record 0 are laid, against the memory the boot left",
+            "agrees_with": "the module's own memory at its boot, on TIP3P (engine/kernel/gate5l.mjs, L3)",
+            "over": "the whole memory, 1,344 pages"
+          },
+          "reads": [
+            "tables"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "columns/record",
+      "readers": [
+        {
+          "id": "record",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/LAW.md",
+            "quote": "390 numbers. Each seam column alone on each dimer"
+          },
+          "budget": {
+            "quantity": "a column's energy of a pair of molecules less the engine's record of it, over the bar that the print's last figure and the rounding allow: the largest size of 390 numbers, six columns at 65 pairs",
+            "bound": 1,
+            "unit": "relative"
+          },
+          "reads": [
+            "columns"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/LAW.md",
+            "quote": "the module equals the referee's pins at every record of every script"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the digest of the law's tables, the digest of the state, the energies and, on a laid pair, its eighteen coordinates and eighteen forces, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5l.json, by holon-kernel-ref's examples/pin5l.rs)",
+            "over": "every record of the brief's six scripts: 1,205 records"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "boot",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/LAW.md",
+            "quote": "after `l_law(1, 1, lf1)` and `l_law(0, 0, lf0)` the tables and `l_digest` are the boot's"
+          },
+          "budget": {
+            "quantity": "every byte of the module's memory after record 1 and then record 0 are laid, against the memory the boot left",
+            "agrees_with": "the module's own memory at its boot, on TIP3P (engine/kernel/gate5l.mjs, L3)",
+            "over": "the whole memory, 1,344 pages"
+          },
+          "reads": [
+            "tables"
+          ]
+        },
+        {
+          "id": "record",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/LAW.md",
+            "quote": "390 numbers. Each seam column alone on each dimer"
+          },
+          "budget": {
+            "quantity": "a column's energy of a pair of molecules less the engine's record of it, over the bar that the print's last figure and the rounding allow: the largest size of 390 numbers, six columns at 65 pairs",
+            "bound": 1,
+            "unit": "relative"
+          },
+          "reads": [
+            "columns"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5l on its own module: rigid water at a step of 2.5 fs, two molecules at a time, one fixed charge a site; under record 1 the shape, the charge, the walls and the contacts are the engine's exact solves in the minimal basis STO-3G, kept declared, with no seventh column; binary64, one operation at a time; the brief's six scripts and the engine's 65 pairs; the runs of 2026-12-25 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5L_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "936b190b14764b65828af56689a39fc2b89f0604a697822d4e5c6029b56d9c55"
+          },
+          "quote": "equal to the referee's pins at 1,205 records of six scripts, 23,167 words"
+        },
+        {
+          "gate": "the kernel, S5l: the committed kernel_s5l.wasm meets the referee's pins (pins5l.sha256; S5l 8 gates, L9 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "tables/boot",
+        "of": "reader",
+        "reader": "boot"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5L_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "936b190b14764b65828af56689a39fc2b89f0604a697822d4e5c6029b56d9c55"
+          },
+          "quote": "After record 1 and then record 0 are laid, the whole memory is the boot's."
+        },
+        {
+          "gate": "the kernel, S5l: the committed kernel_s5l.wasm meets the referee's pins (pins5l.sha256; S5l 8 gates, L9 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "columns/record",
+        "of": "reader",
+        "reader": "record"
+      },
+      "bound": {
+        "value": 0.811,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5L_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "936b190b14764b65828af56689a39fc2b89f0604a697822d4e5c6029b56d9c55"
+          },
+          "quote": "Each lies within the bar that its print's last figure and the rounding allow, at most 0.811 of it."
+        },
+        {
+          "gate": "the kernel, S5l: the committed kernel_s5l.wasm meets the referee's pins (pins5l.sha256; S5l 8 gates, L9 a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants5l.mjs: 18 in the words the call writes, 10 in the refusals, 14 in the pass, 5 in the rules, 5 in the laid pair and 4 in the files; a fault is caught when any test is red",
+      "planted": 56,
+      "caught": 56,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5L_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "936b190b14764b65828af56689a39fc2b89f0604a697822d4e5c6029b56d9c55"
+          },
+          "quote": "`node plants5l.mjs`, 56 of 56 caught: 18 in the call's words, 10 in the refusals, 14 in the pass, 5 in the rules, 5 in the dimer and 4 in the files."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "records_equal_to_the_referee": {
+      "value": 1205,
+      "unit": "records",
+      "source": {
+        "path": "engine/kernel/S5L_RESULTS.md",
+        "quote": "equal to the referee's pins at 1,205 records of six scripts, 23,167 words"
+      }
+    },
+    "lowest_pair_in_six_columns": {
+      "value": -3.897,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5L_RESULTS.md",
+        "quote": "Their lowest over the 65 pairs is −3.897 kJ/mol, where the exact answer in the same basis is −18.597."
+      }
+    },
+    "lowest_pair_exact": {
+      "value": -18.597,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5L_RESULTS.md",
+        "quote": "Their lowest over the 65 pairs is −3.897 kJ/mol, where the exact answer in the same basis is −18.597."
+      }
+    },
+    "step_over_tip3p": {
+      "value": 2.24,
+      "unit": "times TIP3P's step",
+      "source": {
+        "path": "engine/kernel/S5L_RESULTS.md",
+        "quote": "A step of 1,200 molecules takes 19.2 ms under record 1 on one thread, 2.24 times TIP3P's, the median of three processes"
+      }
+    }
+  },
+  "not_claimed": [
+    "Any property of water. No constant of the liquid or of the ice is read on record 1, which holds no hydrogen bond.",
+    "The shape, the charge, the walls and the contacts as the kernel's own solves. They are the engine's record in a minimal basis, kept declared until the kernel solves them (briefs/EXACT.md, briefs/PAIR.md).",
+    "The cost at its bar. A step at record 0 is read beside other work and not on a quiet machine, and the drift of the energy under record 1 is not read.",
+    "Agreement with measured water. In this basis the arm is 1.94357 bohr and the angle 96.758 degrees."
+  ],
+  "owed": [
+    "The seventh column, an electron crossing from one molecule to the other (briefs/CROSSING.md).",
+    "The shape and the charge from the kernel's own solve, and the columns from the kernel's own pairs.",
+    "The columns of three molecules together."
+  ]
+}

@@ -1,0 +1,9 @@
+R1 side 21.00 A: E -25618.715 +- 0.565 kJ/mol (-42.6979 a molecule) at 59.98 K; the cells inside 8.240 A apart; four neighbours 0.868
+R1 side 21.30 A: E -25745.938 +- 0.190 kJ/mol (-42.9099 a molecule) at 60.00 K; the cells inside 8.126 A apart; four neighbours 0.951
+R1 side 21.60 A: E -25809.981 +- 0.620 kJ/mol (-43.0166 a molecule) at 60.02 K; the cells inside 8.041 A apart; four neighbours 0.951
+R1 side 21.90 A: E -25798.036 +- 0.175 kJ/mol (-42.9967 a molecule) at 59.99 K; the cells inside 7.934 A apart; four neighbours 0.955
+R1 side 22.20 A: E -25747.725 +- 0.560 kJ/mol (-42.9129 a molecule) at 59.99 K; the cells inside 7.825 A apart; four neighbours 0.951
+R1 side 22.50 A: E -25718.759 +- 0.310 kJ/mol (-42.8646 a molecule) at 60.04 K; the cells inside 7.739 A apart; four neighbours 0.957
+R1 side 22.80 A: E -25648.118 +- 0.248 kJ/mol (-42.7469 a molecule) at 60.00 K; the cells inside 7.562 A apart; four neighbours 0.948
+R1 side* 21.6566 +- 0.0068 A, the lowest point of the parabola through sides 21.60, 21.90, 22.20; at side* E -25783.498 +- 0.264 kJ/mol
+R1 rise* 7.9982 +- 0.0022 A, 1.0661 of side* sqrt(3)/5 = 7.5021 A; 3.18 ms a step

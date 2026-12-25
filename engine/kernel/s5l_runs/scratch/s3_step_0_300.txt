@@ -1,0 +1,4 @@
+s3_step: law 0, 240 molecules of k_column(2, 22, 7.6210, 30.0), periodic on x and y, open on z; T 300 K; laid: -42.270 kJ/mol a molecule, 26628 site pairs inside the cut
+after 4 ps toward T at 1 fs: T 299.95 K, potential -30.650 kJ/mol a molecule, the oxygens' z from -3.7 to 18.5 angstrom, SHAKE's sweeps at most 46; 7.80 ms a step
+  dt 2.5 fs, 3200 steps, no bath: slope -1.657e-4 kJ/mol a molecule a ps (its own standard error 2.1e-5), the energy about its line 2.75e-3 kJ/mol a molecule, end less start -3.38e-3; mean T 300.4 K; potential at the end -30.686; SHAKE's sweeps at most 50
+  dt 1.0 fs, 8000 steps, no bath: slope 3.896e-5 kJ/mol a molecule a ps (its own standard error 2.1e-6), the energy about its line 4.28e-4 kJ/mol a molecule, end less start -6.20e-4; mean T 302.7 K; potential at the end -30.628; SHAKE's sweeps at most 46

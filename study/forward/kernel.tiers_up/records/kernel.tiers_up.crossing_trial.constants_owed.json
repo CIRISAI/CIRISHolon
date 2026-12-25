@@ -1,0 +1,50 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.crossing_trial.constants_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-25T20:35:09+00:00",
+ "says": "Which constants of the molecule's law come out when the kernel fits them on pairs of waters that it has solved itself?",
+ "about": {
+  "what": "model",
+  "name": "the constants of the kernel's water"
+ },
+ "when": "The fit on trial takes the engine's record. The basis stays declared. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.crossing_trial.fit"
+   },
+   "how": "the fit on the engine's pairs"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pair_trial.map_owed"
+   },
+   "how": "the kernel's own pairs"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1674d031c404255d515391e76238d97e9dda93b1a2a22a5d40a2f82ee9614ecc"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/briefs/CROSSING.md"
+   },
+   "how": "the build"
+  }
+ ],
+ "wrong_if": "A module of the kernel on record holds constants fitted on its own pairs.",
+ "decided_by": "The fit's module held to its referee by bits, run on the kernel's own 65 pairs, and the two sets of constants side by side.",
+ "native": {
+  "id": "CROSSING.md, section 7",
+  "label": "tasks"
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.bench.bars",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-25T19:17:52+00:00",
+ "says": "Of the 25 bars formed on the bench's readings 17 are held and 8 are missed: 5 of R4's 6, 1 of R5's 2 and 2 of R6's 2. R1, R2, R3 and R8 hold theirs.",
+ "about": {
+  "what": "instrument",
+  "name": "the bars of the bench's readings"
+ },
+ "when": "R1 is the lattice, R2 and R3 the heat capacities of the ice and of the liquid, R4 and R5 the heat diffusivities of the liquid and of the ice, R6 the fronts and R8 the liquid's diffusion. The bars are the brief's section 6, written before the runs. The bars of the parts that no run reaches are not formed. The law is TIP3P, a fitted model of 1983, cut at 6 Å by shifted force, at zero pressure and a step of 2.5 fs. It is not real water's, and it is not derived from the walk. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ef249bbc735777706f0ed11687d0112d224d58b694add19bb7253edfd59d7e3a"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/s5k_runs/out/row.json"
+   },
+   "how": "the row and its bars, formed from the runs' files"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1b03c146da879080e65ecc555be1b93b05167ce54c29a9fb5f4f2bada84d8afa"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/S5K_RESULTS.md"
+   },
+   "how": "the record of the runs"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "03e34bb347d318cd2760048b362c3b9cbad03c17392ac8eec241e9e2a5121929"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/kernel_s5k.wasm"
+   },
+   "how": "the module that was run"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.bench.bits"
+   }
+  }
+ ],
+ "wrong_if": "row5k.mjs read, on the same runs' files, forms another count of bars held.",
+ "numbers": [
+  {
+   "name": "bars held",
+   "value": "17",
+   "unit": "bars",
+   "out_of": "25"
+  },
+  {
+   "name": "R1, bars held",
+   "value": "1",
+   "unit": "bars",
+   "out_of": "1"
+  },
+  {
+   "name": "R2, bars held",
+   "value": "2",
+   "unit": "bars",
+   "out_of": "2"
+  },
+  {
+   "name": "R3, bars held",
+   "value": "2",
+   "unit": "bars",
+   "out_of": "2"
+  },
+  {
+   "name": "R4, bars held",
+   "value": "1",
+   "unit": "bars",
+   "out_of": "6"
+  },
+  {
+   "name": "R5, bars held",
+   "value": "1",
+   "unit": "bars",
+   "out_of": "2"
+  },
+  {
+   "name": "R6, bars held",
+   "value": "0",
+   "unit": "bars",
+   "out_of": "2"
+  },
+  {
+   "name": "R8, bars held",
+   "value": "10",
+   "unit": "bars",
+   "out_of": "10"
+  }
+ ],
+ "native": {
+  "id": "R1 to R6 and R8"
+ }
+}

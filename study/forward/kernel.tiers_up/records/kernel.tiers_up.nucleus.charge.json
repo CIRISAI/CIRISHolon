@@ -1,0 +1,79 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.nucleus.charge",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-25T20:34:39+00:00",
+ "says": "The charge of a nucleus is the whole number that its words sum to, and its electrons are as many. At each of the 2,144 pairs (Z, A) of 64 nucleons or fewer the kernel reads the charge Z and Z electrons.",
+ "about": {
+  "what": "model",
+  "name": "a nucleus of closed sets in the kernel"
+ },
+ "when": "A nucleus is Z protons and A - Z neutrons, each a closed set of three words, and the pairs with Z = 0 are counted. The electrons are the count that closes the charge, and none is solved for here. The kernel builds any pair, and which nuclei hold together is S3's declared table's to say. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7832c00cbef168a3fd5d6879e768dcde4190801704131184619b3d8e3e273ee2"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/nucleus_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f75d4e6b3cb63ce4bbcb41f571f459fa8ae6537f4c496e982f6f3f12c0d949a8"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/kernel_s3c.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.nucleus.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.nucleus.closing"
+   },
+   "how": "a proton and a neutron are sets that close"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l390.forced_charge"
+   },
+   "how": "a word's charge in closed form, and what of it is measured"
+  }
+ ],
+ "wrong_if": "c_nucleus reads a charge other than Z, or another number of electrons, at one of the pairs.",
+ "numbers": [
+  {
+   "name": "pairs read",
+   "value": "2144",
+   "unit": "pairs"
+  },
+  {
+   "name": "pairs off",
+   "value": "0",
+   "unit": "pairs",
+   "out_of": "2144"
+  }
+ ],
+ "native": {
+  "id": "C4",
+  "label": "the nucleus"
+ }
+}

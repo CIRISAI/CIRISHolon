@@ -37,6 +37,9 @@ pub mod water5k;
 // S5q's scripts on the referee's price, water5::price (kernel/briefs/PRICE.md, B10).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod water5q;
+// S5l's scripts on the law of the window's molecule, water5::law (kernel/briefs/LAW.md, B11 and B12).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod water5l;
 // BARRINGTON-4 and -5 amendment 1: the twins' transcendentals (uses atom4 and loop1).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod bk_trig;
@@ -105,6 +108,8 @@ pub mod h5e;
 pub mod openl;
 pub mod mass8;
 pub mod nucleus3;
+/// The nucleus from the hadron's closed sets (`kernel/briefs/NUCLEUS.md`).
+pub mod closed3;
 pub mod read1r;
 // S1X part M (kernel/SPEC_S1X.md): the mode lane referee; its kernel mode reads L1 sincos (loop1), so the same cfg.
 #[cfg(not(target_arch = "wasm32"))]

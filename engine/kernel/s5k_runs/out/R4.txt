@@ -1,0 +1,12 @@
+  melt: 20 ps at 320 K, 0 runs-on; the largest share of four neighbours in a layer 0.442; E a molecule -23.077 kJ/mol
+R4 zones 330 and 270 K, 100 ps: heat in 2599.74, out -189.65 kJ/mol; I 13.947 +- 6.139 kJ/mol/ps (halves 14.498, 13.395); slope -0.7800 +- 0.0291 K/A over 16 bins at 297.4 K; rho 0.02914 /A^3; kappa 3.8126e-2
+R4: a bar is missed (heats' balance 1.728, halves 0.079, error 0.442): carried on by 100 ps
+R4 zones 330 and 270 K, 200 ps: heat in 5282.38, out -138.84 kJ/mol; I 13.553 +- 4.315 kJ/mol/ps (halves 13.947, 13.159); slope -0.8219 +- 0.0194 K/A over 16 bins at 299.0 K; rho 0.02906 /A^3; kappa 3.5159e-2
+R4: a bar is missed (heats' balance 1.898, halves 0.058, error 0.319): carried on by 100 ps
+R4 zones 330 and 270 K, 300 ps: heat in 7580.33, out -741.60 kJ/mol; I 13.870 +- 3.625 kJ/mol/ps (halves 14.339, 13.401); slope -0.8536 +- 0.0159 K/A over 16 bins at 299.8 K; rho 0.02902 /A^3; kappa 3.4645e-2
+R4 zones 240 and 200 K, 100 ps: heat in 2338.31, out -448.37 kJ/mol; I 13.933 +- 5.029 kJ/mol/ps (halves 12.534, 15.333); slope -0.4854 +- 0.0214 K/A over 16 bins at 217.1 K; rho 0.03176 /A^3; kappa 6.1200e-2
+R4: a bar is missed (heats' balance 1.356, halves 0.201, error 0.364): carried on by 100 ps
+R4 zones 240 and 200 K, 200 ps: heat in 4264.17, out -886.97 kJ/mol; I 12.878 +- 3.429 kJ/mol/ps (halves 13.933, 11.822); slope -0.5519 +- 0.0170 K/A over 16 bins at 218.1 K; rho 0.03177 /A^3; kappa 4.9747e-2
+R4: a bar is missed (heats' balance 1.311, halves 0.164, error 0.268): carried on by 100 ps
+R4 zones 240 and 200 K, 300 ps: heat in 6772.56, out -941.09 kJ/mol; I 12.856 +- 2.879 kJ/mol/ps (halves 14.055, 11.657); slope -0.5987 +- 0.0148 K/A over 16 bins at 218.6 K; rho 0.03174 /A^3; kappa 4.5784e-2
+R4: 312000 steps, 24.93 ms a step

@@ -1,0 +1,22 @@
+{
+ "words": "two[- ]baryon|baryon[- ]baryon|two[- ]nucleon|nucleon[- ]nucleon|deuter|nuclear (?:force|potential|binding)|(?:force|potential|interaction|binding)[^.]{0,60}\\b(?:nucleons|baryons|protons)|between (?:two )?(?:nucleons|baryons|protons|nuclei|closed sets|hadrons)",
+ "records": 12202,
+ "stores": [
+  {
+   "store": "CIRISStudy's holon",
+   "records": 6069
+  },
+  {
+   "store": "CIRISStudy's holon-documents",
+   "records": 259
+  },
+  {
+   "store": "CIRISHolon's study/forward",
+   "records": 5874
+  }
+ ],
+ "hits": [
+  "conformance.crystal.gf2a_qcd2.s19_2.vs.g2_two_baryon_interaction_short_ranged"
+ ],
+ "day": "2026-12-25"
+}

@@ -1,0 +1,6 @@
+T 100 K, side 22.15 A, rise 7.818 A, 600 molecules: 99.7 K at the end; the inner three cells' spread about their mean places, by axis: 0.205 0.201 0.176 A; in all 0.337 A
+  after 2 ps: rms travel 0.477 A; share past 1.0 A 0.0046
+  after 4 ps: rms travel 0.489 A; share past 1.0 A 0.0044
+  after 8 ps: rms travel 0.482 A; share past 1.0 A 0.0069
+  after 14 ps: rms travel 0.522 A; share past 1.0 A 0.0139
+  four neighbours among the inner three cells after 28 ps: 1.000

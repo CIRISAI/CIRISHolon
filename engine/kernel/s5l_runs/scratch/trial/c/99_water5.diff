@@ -1,0 +1,354 @@
+--- src_s5/99_water5.wat
++++ c/99_water5.wat
+@@ -0,0 +1,3 @@
++;; src_s5l/99_water5.wat: S5's text, src_s5/99_water5.wat, forked by the five edits of briefs/LAW.md B5; every
++;; other line is S5's. The law is no longer the text's: l_law (9k_law5.wat) writes the four constants below and
++;; the tables from a record of its bank, and they hold the law laid last, law 0 (TIP3P) at the boot.
+@@ -9,2 +12,3 @@
+-;;   every pair of molecules closer than 7.9144 angstrom pulls or pushes by the charges on their balls
+-;;   and, oxygen on oxygen, by a short push apart; then the balls move a little and are put back onto
++;;   every pair of molecules closer than a reach, 7.9144 angstrom under law 0, pulls or pushes by the
++;;   charges on their balls and, oxygen on oxygen, by a short push apart (law 0; another law can hold a
++;;   push and a pull for each kind of pair of balls); then the balls move a little and are put back onto
+@@ -31,5 +35,7 @@
+-;;   DECLARED here: the charges and the four term rows (SPECIES5, TERM5; TIP3P, Jorgensen et al. 1983),
+-;;   the cell partition, GMIN5 = 2, DWELL5 = 3, FSUB5 = 8; every mark carries the DECLARED bit (TIP3P
+-;;   is a fitted model). COMPUTED here: the motion, the constraints, the energies, the elements, the
+-;;   coarsen and refine, the ledger and the marks. The host's sine, cosine and powers enter only as
+-;;   CONST5's four DECLARED values; the kernel has no imports.
++;;   The tables hold the law laid last, law 0 at the boot (l_law writes them, briefs/LAW.md B4), and a
++;;   row's label is its flags word: bit 0 is the DECLARED bit. Law 0's charges and its rows of SPECIES5
++;;   and TERM5 are DECLARED (TIP3P, Jorgensen et al. 1983, a fitted model). DECLARED here under every
++;;   law: the wall's and the bath's rows, the cell partition, GMIN5 = 2, DWELL5 = 3, FSUB5 = 8; every
++;;   mark carries the DECLARED bit. COMPUTED here: the motion, the constraints, the energies, the
++;;   elements, the coarsen and refine, the ledger and the marks. The host's sine, cosine and powers enter
++;;   only as CONST5's four values, the record's words; the kernel has no imports.
+@@ -60,2 +66,2 @@
+-;;   $CONST5   0x1E60000, generated (9a_table5.wat), read only: sinh f64 @0, cosh @8 (the half angle
+-;;             of H-O-H), x6 @16, x12 @24, fnv0 i64 @32, fnv1 @40.
++;;   $CONST5   0x1E60000, generated (9a_table5.wat) with law 0's words, read only here: sinh f64 @0, cosh
++;;             @8 (the half angle of H-O-H), x6 @16, x12 @24, fnv0 i64 @32, fnv1 @40. l_law writes @0 to @31.
+@@ -65 +71,3 @@
+-;;             RC, x6, x12), 3 WALL (K_WALL), 4 BATH (T0, tau).
++;;             RC, x6, x12), 3 WALL (K_WALL), 4 BATH (T0, tau), 5 the seam, a row a species pair: a wall's
++;;             amplitude p0 and rate p1, a contact's p2 and p3 (p2 0.0: none), the switch's start p4 and
++;;             end p5, the cut. l_law writes rows 0 and 1 and the seam's, 4 to 6; law 0 has no kind 5.
+@@ -87 +95 @@
+-;;             2 a triangle, 3 zero.
++;;             2 a triangle, 3 zero. l_law writes row 0's masses, its total and its three d.
+@@ -103 +111,3 @@
+-;; CALLS.     nothing outside this fragment. Reads globals $HEAD0 $LEDGER and the S5 bases.
++;; CALLS.     nothing outside this fragment. Reads globals $HEAD0 $LEDGER, the S5 bases and $EXP4, S4's
++;;            exponential table (98_table4.wat: INV f64 @0, LN2HI @8, LN2LO @16, C2 to C5 @24 to @48, 128 rows
++;;            of T @0 and Tlo @8 from @64).
+@@ -136 +146 @@
+-;;   Water's own (tip3p.rs:20-47), named globals below:
++;;   Water's own under law 0 (tip3p.rs:20-47), named globals below; l_law writes the masses, OH and DT:
+@@ -153,0 +164,5 @@
++;;   10.0, 15.0, 6.0, 30.0, 60.0  kind 5's switch, 1 - 10 x^3 + 15 x^4 - 6 x^5, and its slope, -30 x^2 + 60 x^3 -
++;;           30 x^4.
++;;   1.0e300, 700.0  the rules of a kind-5 row: the largest amplitude, the largest rate times the cut.
++;;   127, 7, 1023, 52  S4's exponential in the pass: its 128 rows, a double's bias and its mantissa.
++;;   3.0     the slab's sides in scene 6's box (the side rule).
+@@ -169,5 +184,6 @@
+-;; Six immutable globals: water's constants, each read in more than one function (their decimals and
+-;; sources are in CONSTANTS above).
+-(global $m_MO f64 (f64.const 0x1.fffb15b573eabp+3))
+-(global $m_MH f64 (f64.const 0x1.020c49ba5e354p+0))
+-(global $m_OH f64 (f64.const 0x1.ea161e4f765fep-1))
++;; Six globals, each read in more than one function (their decimals and sources are in CONSTANTS above). K_B
++;; and ACCEL are units and never change. The masses, OH and DT are the law's laid last, written by l_law
++;; (9k_law5.wat); the values below are law 0's, the boot's.
++(global $m_MO (mut f64) (f64.const 0x1.fffb15b573eabp+3))
++(global $m_MH (mut f64) (f64.const 0x1.020c49ba5e354p+0))
++(global $m_OH (mut f64) (f64.const 0x1.ea161e4f765fep-1))
+@@ -176 +192 @@
+-(global $m_DT f64 (f64.const 0x1.47ae147ae147bp-9))
++(global $m_DT (mut f64) (f64.const 0x1.47ae147ae147bp-9))
+@@ -700 +716 @@
+-;; Reads n5, side5, floor5, ceil5, framed5, steps5, ext5, R5, MOL5, SPECIES5, TERM5, the type rows.
++;; Reads n5, side5, floor5, ceil5, framed5, steps5, ext5, R5, MOL5, SPECIES5, TERM5, the type rows, EXP4.
+@@ -705,2 +721,3 @@
+-;; (nine on water); the COULOMB_SF row then the LJ_SF row; e and k assigned by the Coulomb row and added to
+-;; by the LJ row; F5 of i then of j after the site pairs; the walls after every pair; an Out pair
++;; (nine on water); the COULOMB_SF row, the LJ_SF row, then the row of kind 5 (briefs/LAW.md B6); e and k
++;; assigned by the Coulomb row and added to by the other two; a site pair with a row of kind 5 on the scalar
++;; lines; F5 of i then of j after the site pairs; the walls after every pair; an Out pair
+@@ -736,0 +754,5 @@
++  (local $srow0 i32) (local $srow1 i32) (local $srow2 i32) (local $srow i32)
++  (local $rs f64) (local $sw f64) (local $dsw f64) (local $w f64) (local $x f64) (local $x2 f64) (local $x3 f64)
++  (local $p2 f64) (local $p4 f64) (local $p5 f64) (local $nb1 f64) (local $nb2 f64) (local $t1 f64) (local $t2 f64)
++  (local $uu f64) (local $du f64) (local $es f64) (local $ds f64)
++  (local $xa f64) (local $xkd f64) (local $xki i64) (local $xr f64) (local $xp f64) (local $xt i32) (local $xy f64)
+@@ -759,0 +782,15 @@
++  ;; kind 5, the seam (briefs/LAW.md B6): srow0, srow1 and srow2 are the addresses of the rows of kind 5 of the
++  ;; slots O-O, H-O and H-H, 0 when a slot has none. one pass: TERM5 row k, 0 to 7; a row of kind 5 is slot ta +
++  ;; tb's
++  (block $sd
++    (loop $sl
++      (br_if $sd (i32.ge_u (local.get $k) (i32.const 8)))
++      (local.set $srow (i32.add (global.get $TERM5) (i32.shl (local.get $k) (i32.const 6))))
++      (if (i32.eq (i32.load offset=0 (local.get $srow)) (i32.const 5))
++        (then
++          (local.set $a (i32.add (i32.load offset=4 (local.get $srow)) (i32.load offset=8 (local.get $srow))))
++          (if (i32.eqz (local.get $a)) (then (local.set $srow0 (local.get $srow))))
++          (if (i32.eq (local.get $a) (i32.const 1)) (then (local.set $srow1 (local.get $srow))))
++          (if (i32.eq (local.get $a) (i32.const 2)) (then (local.set $srow2 (local.get $srow))))))
++      (local.set $k (i32.add (local.get $k) (i32.const 1)))
++      (br $sl)))
+@@ -1066,2 +1103,3 @@
+-                ;; (Amendment 13 item 3) and the LJ_SF row does not apply to (species of a, a site that is not
+-                ;; the first); then the site loop below takes b = 0 alone
++                ;; (Amendment 13 item 3), the LJ_SF row does not apply to (species of a, a site that is not
++                ;; the first) and no row of kind 5 stands for that pair, H-O for the first site and H-H for the
++                ;; others; then the site loop below takes b = 0 alone
+@@ -1069,2 +1107,4 @@
+-                  (i32.and (i32.eq (local.get $nsj) (i32.const 3))
+-                    (i32.eqz (i32.and (i32.shr_u (local.get $lapm) (i32.or (i32.shl (i32.ne (local.get $a) (i32.const 0)) (i32.const 1)) (i32.const 1))) (i32.const 1)))))
++                  (i32.and
++                    (i32.and (i32.eq (local.get $nsj) (i32.const 3))
++                      (i32.eqz (i32.and (i32.shr_u (local.get $lapm) (i32.or (i32.shl (i32.ne (local.get $a) (i32.const 0)) (i32.const 1)) (i32.const 1))) (i32.const 1))))
++                    (i32.eqz (select (local.get $srow1) (local.get $srow2) (i32.eqz (local.get $a))))))
+@@ -1104 +1144,2 @@
+-                      (local.set $inv (f64.div (f64.const 1.0) (f64.sqrt (local.get $r2))))
++                      (local.set $rs (f64.sqrt (local.get $r2)))
++                      (local.set $inv (f64.div (f64.const 1.0) (local.get $rs)))
+@@ -1148,0 +1190,122 @@
++                      ;; kind 5, the seam, on a site pair whose slot sa + sb has a row (briefs/LAW.md B6): a wall and
++                      ;; a contact, each p exp(-(b rs)), under one switch from p4 to p5, the cut
++                      (local.set $srow
++                        (select (local.get $srow0)
++                          (select (local.get $srow1) (local.get $srow2) (i32.eq (i32.add (local.get $sa) (local.get $sb)) (i32.const 1)))
++                          (i32.eqz (i32.add (local.get $sa) (local.get $sb)))))
++                      (if (local.get $srow)
++                        (then
++                          (block $seam
++                            (local.set $p4 (f64.load offset=48 (local.get $srow)))
++                            (local.set $p5 (f64.load offset=56 (local.get $srow)))
++                            ;; 1. the switch, one of three ways: whole up to p4; between p4 and p5 the polynomial 1 - 10
++                            ;; x^3 + 15 x^4 - 6 x^5 and its slope; else a NaN, which goes into e and k as it is
++                            (if (f64.le (local.get $rs) (local.get $p4))
++                              (then
++                                (local.set $sw (f64.const 1.0))
++                                (local.set $dsw (f64.const 0.0)))
++                              (else
++                                (if (f64.le (local.get $rs) (local.get $p5))
++                                  (then
++                                    (local.set $w (f64.sub (local.get $p5) (local.get $p4)))
++                                    (local.set $x (f64.div (f64.sub (local.get $rs) (local.get $p4)) (local.get $w)))
++                                    (local.set $x2 (f64.mul (local.get $x) (local.get $x)))
++                                    (local.set $x3 (f64.mul (local.get $x2) (local.get $x)))
++                                    (local.set $sw
++                                      (f64.sub
++                                        (f64.add
++                                          (f64.sub (f64.const 1.0) (f64.mul (f64.const 10.0) (local.get $x3)))
++                                          (f64.mul (f64.mul (f64.const 15.0) (local.get $x3)) (local.get $x)))
++                                        (f64.mul (f64.mul (f64.const 6.0) (local.get $x3)) (local.get $x2))))
++                                    (local.set $dsw
++                                      (f64.div
++                                        (f64.sub
++                                          (f64.add (f64.mul (f64.const -30.0) (local.get $x2))
++                                            (f64.mul (f64.const 60.0) (local.get $x3)))
++                                          (f64.mul (f64.mul (f64.const 30.0) (local.get $x3)) (local.get $x)))
++                                        (local.get $w))))
++                                  (else
++                                    (local.set $e (f64.add (local.get $e) (local.get $rs)))
++                                    (local.set $kf (f64.add (local.get $kf) (local.get $rs)))
++                                    (br $seam)))))
++                            ;; 2. switched off: no term
++                            (br_if $seam (f64.eq (local.get $sw) (f64.const 0.0)))
++                            ;; 3. the wall t1 = p0 exp(nb1 rs), and with p2 not 0.0 the contact t2 = p2 exp(nb2 rs);
++                            ;; uu their sum and du its slope. The exponential is S4's, its lines written out without
++                            ;; its two range tests: the table rules hold its argument from -700.0 to 0.0
++                            (local.set $nb1 (f64.neg (f64.load offset=24 (local.get $srow))))
++                            (local.set $xa (f64.mul (local.get $nb1) (local.get $rs)))
++                            (local.set $xkd (f64.nearest (f64.mul (local.get $xa) (f64.load offset=0 (global.get $EXP4)))))
++                            (local.set $xki (i64.trunc_f64_s (local.get $xkd)))
++                            (local.set $xr
++                              (f64.sub
++                                (f64.sub (local.get $xa) (f64.mul (local.get $xkd) (f64.load offset=8 (global.get $EXP4))))
++                                (f64.mul (local.get $xkd) (f64.load offset=16 (global.get $EXP4)))))
++                            (local.set $xp
++                              (f64.add (local.get $xr)
++                                (f64.mul (f64.mul (local.get $xr) (local.get $xr))
++                                  (f64.add (f64.load offset=24 (global.get $EXP4))
++                                    (f64.mul (local.get $xr)
++                                      (f64.add (f64.load offset=32 (global.get $EXP4))
++                                        (f64.mul (local.get $xr)
++                                          (f64.add (f64.load offset=40 (global.get $EXP4))
++                                            (f64.mul (local.get $xr) (f64.load offset=48 (global.get $EXP4)))))))))))
++                            (local.set $xt
++                              (i32.add (i32.add (global.get $EXP4) (i32.const 64))
++                                (i32.shl (i32.wrap_i64 (i64.and (local.get $xki) (i64.const 127))) (i32.const 4))))
++                            (local.set $xy
++                              (f64.add (f64.load offset=0 (local.get $xt))
++                                (f64.add (f64.mul (f64.load offset=0 (local.get $xt)) (local.get $xp)) (f64.load offset=8 (local.get $xt)))))
++                            (local.set $t1
++                              (f64.mul (f64.load offset=16 (local.get $srow))
++                                (f64.mul (local.get $xy)
++                                  (f64.reinterpret_i64
++                                    (i64.shl (i64.add (i64.shr_s (local.get $xki) (i64.const 7)) (i64.const 1023)) (i64.const 52))))))
++                            (local.set $p2 (f64.load offset=32 (local.get $srow)))
++                            (if (f64.eq (local.get $p2) (f64.const 0.0))
++                              (then
++                                (local.set $uu (local.get $t1))
++                                (local.set $du (f64.mul (local.get $nb1) (local.get $t1))))
++                              (else
++                                (local.set $nb2 (f64.neg (f64.load offset=40 (local.get $srow))))
++                                (local.set $xa (f64.mul (local.get $nb2) (local.get $rs)))
++                                (local.set $xkd (f64.nearest (f64.mul (local.get $xa) (f64.load offset=0 (global.get $EXP4)))))
++                                (local.set $xki (i64.trunc_f64_s (local.get $xkd)))
++                                (local.set $xr
++                                  (f64.sub
++                                    (f64.sub (local.get $xa) (f64.mul (local.get $xkd) (f64.load offset=8 (global.get $EXP4))))
++                                    (f64.mul (local.get $xkd) (f64.load offset=16 (global.get $EXP4)))))
++                                (local.set $xp
++                                  (f64.add (local.get $xr)
++                                    (f64.mul (f64.mul (local.get $xr) (local.get $xr))
++                                      (f64.add (f64.load offset=24 (global.get $EXP4))
++                                        (f64.mul (local.get $xr)
++                                          (f64.add (f64.load offset=32 (global.get $EXP4))
++                                            (f64.mul (local.get $xr)
++                                              (f64.add (f64.load offset=40 (global.get $EXP4))
++                                                (f64.mul (local.get $xr) (f64.load offset=48 (global.get $EXP4)))))))))))
++                                (local.set $xt
++                                  (i32.add (i32.add (global.get $EXP4) (i32.const 64))
++                                    (i32.shl (i32.wrap_i64 (i64.and (local.get $xki) (i64.const 127))) (i32.const 4))))
++                                (local.set $xy
++                                  (f64.add (f64.load offset=0 (local.get $xt))
++                                    (f64.add (f64.mul (f64.load offset=0 (local.get $xt)) (local.get $xp)) (f64.load offset=8 (local.get $xt)))))
++                                (local.set $t2
++                                  (f64.mul (local.get $p2)
++                                    (f64.mul (local.get $xy)
++                                      (f64.reinterpret_i64
++                                        (i64.shl (i64.add (i64.shr_s (local.get $xki) (i64.const 7)) (i64.const 1023)) (i64.const 52))))))
++                                (local.set $uu (f64.add (local.get $t1) (local.get $t2)))
++                                (local.set $du
++                                  (f64.add (f64.mul (local.get $nb1) (local.get $t1)) (f64.mul (local.get $nb2) (local.get $t2))))))
++                            ;; 4. the switch on both
++                            (local.set $es (local.get $uu))
++                            (local.set $ds (local.get $du))
++                            (if (i32.eqz (f64.eq (local.get $sw) (f64.const 1.0)))
++                              (then
++                                (local.set $es (f64.mul (local.get $sw) (local.get $uu)))
++                                (local.set $ds
++                                  (f64.add (f64.mul (local.get $dsw) (local.get $uu)) (f64.mul (local.get $sw) (local.get $du))))))
++                            ;; 5. e gains es; k gains -ds / rs
++                            (local.set $e (f64.add (local.get $e) (local.get $es)))
++                            (local.set $kf (f64.add (local.get $kf) (f64.div (f64.neg (local.get $ds)) (local.get $rs)))))))
+@@ -3353,0 +3517,51 @@
++;; $m_seam_bad(t) -> i32: 1 iff TERM5 row t, a row of kind 5, is refused (briefs/LAW.md B5 item 2). Eleven rules,
++;; each written so that a NaN fails it: ta and tb each 0 or 1 with ta at or under tb; no other kind-5 row with
++;; its (ta, tb); |p0| and |p2| each 1.0e300 or less; p1 over 0.0; p2 0.0 or p3 over 0.0; p4 0.0 or more; p5 over
++;; p4; p5 the COULOMB_SF row's p1, one cut a site pair; p1 p5 700.0 or less; p2 0.0 or p3 p5 700.0 or less.
++;;   t: the row, 0 to 7. Reads TERM5. Called only when S5's own rules hold, so the COULOMB_SF row stands.
++(func $m_seam_bad (param $t i32) (result i32)
++  (local $row i32) (local $ta i32) (local $tb i32) (local $u i32) (local $o i32)
++  (local $p0 f64) (local $p1 f64) (local $p2 f64) (local $p3 f64) (local $p4 f64) (local $p5 f64)
++  (local.set $row (i32.add (global.get $TERM5) (i32.shl (local.get $t) (i32.const 6))))
++  (local.set $ta (i32.load offset=4 (local.get $row)))
++  (local.set $tb (i32.load offset=8 (local.get $row)))
++  (local.set $p0 (f64.load offset=16 (local.get $row)))
++  (local.set $p1 (f64.load offset=24 (local.get $row)))
++  (local.set $p2 (f64.load offset=32 (local.get $row)))
++  (local.set $p3 (f64.load offset=40 (local.get $row)))
++  (local.set $p4 (f64.load offset=48 (local.get $row)))
++  (local.set $p5 (f64.load offset=56 (local.get $row)))
++  ;; the species pair
++  (if (i32.eqz
++        (i32.and
++          (i32.and (i32.lt_u (local.get $ta) (i32.const 2)) (i32.lt_u (local.get $tb) (i32.const 2)))
++          (i32.le_u (local.get $ta) (local.get $tb))))
++    (then (return (i32.const 1))))
++  ;; one pass: row u, another row of kind 5 with the same pair
++  (block $d
++    (loop $l
++      (br_if $d (i32.ge_u (local.get $u) (i32.const 8)))
++      (local.set $o (i32.add (global.get $TERM5) (i32.shl (local.get $u) (i32.const 6))))
++      (if (i32.and
++            (i32.and (i32.ne (local.get $u) (local.get $t)) (i32.eq (i32.load offset=0 (local.get $o)) (i32.const 5)))
++            (i32.and (i32.eq (i32.load offset=4 (local.get $o)) (local.get $ta))
++              (i32.eq (i32.load offset=8 (local.get $o)) (local.get $tb))))
++        (then (return (i32.const 1))))
++      (local.set $u (i32.add (local.get $u) (i32.const 1)))
++      (br $l)))
++  ;; the words
++  (if (i32.eqz (f64.le (f64.abs (local.get $p0)) (f64.const 1.0e300))) (then (return (i32.const 1))))
++  (if (i32.eqz (f64.le (f64.abs (local.get $p2)) (f64.const 1.0e300))) (then (return (i32.const 1))))
++  (if (i32.eqz (f64.gt (local.get $p1) (f64.const 0.0))) (then (return (i32.const 1))))
++  (if (i32.eqz (i32.or (f64.eq (local.get $p2) (f64.const 0.0)) (f64.gt (local.get $p3) (f64.const 0.0))))
++    (then (return (i32.const 1))))
++  (if (i32.eqz (f64.ge (local.get $p4) (f64.const 0.0))) (then (return (i32.const 1))))
++  (if (i32.eqz (f64.gt (local.get $p5) (local.get $p4))) (then (return (i32.const 1))))
++  (if (i32.eqz (f64.eq (local.get $p5) (f64.load offset=24 (call $m_term (i32.const 1))))) (then (return (i32.const 1))))
++  (if (i32.eqz (f64.le (f64.mul (local.get $p1) (local.get $p5)) (f64.const 700.0))) (then (return (i32.const 1))))
++  (if (i32.eqz
++        (i32.or (f64.eq (local.get $p2) (f64.const 0.0))
++          (f64.le (f64.mul (local.get $p3) (local.get $p5)) (f64.const 700.0))))
++    (then (return (i32.const 1))))
++  (i32.const 0))
++
+@@ -3355 +3569,2 @@
+-;; row of each kind 1 to 4, or the COULOMB_SF p1 and the LJ_SF p2 differing. Reads TERM5.
++;; row of each kind 1 to 4, or the COULOMB_SF p1 and the LJ_SF p2 differing; or, those holding, a row of kind 5
++;; refused ($m_seam_bad). An init judges the tables here: they hold the law laid last. Reads TERM5.
+@@ -3357 +3572 @@
+-  (local $bad i32) (local $kind i32)
++  (local $bad i32) (local $kind i32) (local $t i32)
+@@ -3369,0 +3585,10 @@
++  ;; one pass: row t, when it is of kind 5
++  (block $sd
++    (loop $sl
++      (br_if $sd (i32.or (local.get $bad) (i32.ge_u (local.get $t) (i32.const 8))))
++      (if (i32.eq
++            (i32.load offset=0 (i32.add (global.get $TERM5) (i32.shl (local.get $t) (i32.const 6))))
++            (i32.const 5))
++        (then (local.set $bad (call $m_seam_bad (local.get $t)))))
++      (local.set $t (i32.add (local.get $t) (i32.const 1)))
++      (br $sl)))
+@@ -3435,0 +3661,21 @@
++;; $m_side_bad(scene) -> i32: 1 unless the scene's box holds one image a pair of molecules (briefs/LAW.md B5
++;; item 4): side at or over 2.0 (p1 + (2.0 ext)), side the f64 @0 of the scene's segment (SCENE0 for scene 0,
++;; else SCENE1), times 3.0 in scene 6, p1 the COULOMB_SF row's cut and ext the reach over the types present,
++;; rows 0 to 2 in scene 5 and row 0 in every other scene. k_column's code 2 for the scenes of this fragment.
++;;   scene: 0 to 6, one an init has taken. Reads SCENE0 or SCENE1, TERM5, MOLTYPE5.
++(func $m_side_bad (param $scene i32) (result i32)
++  (local $side f64) (local $ext f64)
++  (local.set $side
++    (f64.load offset=0
++      (if (result i32) (i32.eqz (local.get $scene))
++        (then (global.get $SCENE0))
++        (else (global.get $SCENE1)))))
++  (if (i32.eq (local.get $scene) (i32.const 6))
++    (then (local.set $side (f64.mul (f64.const 3.0) (local.get $side)))))
++  (local.set $ext (call $m_ext (select (i32.const 3) (i32.const 1) (i32.eq (local.get $scene) (i32.const 5)))))
++  (i32.eqz
++    (f64.ge (local.get $side)
++      (f64.mul (f64.const 2.0)
++        (f64.add (f64.load offset=24 (call $m_term (i32.const 1)))  ;; the COULOMB_SF row's p1, the cut
++          (f64.mul (f64.const 2.0) (local.get $ext)))))))
++
+@@ -3628,2 +3874,3 @@
+-;; refused ($m_tables_bad); the type row 0 refused ($m_type_bad, Amendment 13 item 4). A refusal adds one
+-;; to init_refusals5 and changes nothing else. Else $m_start.
++;; refused ($m_tables_bad); the type row 0 refused ($m_type_bad, Amendment 13 item 4); none of these, and the
++;; scene's box too narrow for the law laid ($m_side_bad). A refusal adds one to init_refusals5 and changes
++;; nothing else. Else $m_start.
+@@ -3650,0 +3898 @@
++  (if (call $m_side_bad (local.get $scene)) (then (return (call $m_refuse))))
+@@ -3658,2 +3906,3 @@
+-;; ($m_type_bad: rows 0, 1 and 2 in scene 5, row 0 in scene 4). A refusal adds one to init_refusals5 and
+-;; changes nothing else. Else $m_start.
++;; ($m_type_bad: rows 0, 1 and 2 in scene 5, row 0 in scene 4); none of these, and the scene's box too narrow
++;; for the law laid ($m_side_bad). A refusal adds one to init_refusals5 and changes nothing else. Else
++;; $m_start.
+@@ -3681,0 +3931 @@
++  (if (call $m_side_bad (local.get $scene)) (then (return (call $m_refuse))))
+@@ -3689,2 +3939,3 @@
+-;; refused ($m_tables_bad); the type row 0 refused ($m_type_bad). A refusal adds one to init_refusals5 and
+-;; changes nothing else. Else $m_start.
++;; refused ($m_tables_bad); the type row 0 refused ($m_type_bad); none of these, and the scene's box too narrow
++;; for the law laid ($m_side_bad). A refusal adds one to init_refusals5 and changes nothing else. Else
++;; $m_start.
+@@ -3701,0 +3953 @@
++  (if (call $m_side_bad (local.get $scene)) (then (return (call $m_refuse))))

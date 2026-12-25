@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "kernel.water_bench",
   "name": "the kernel's bench: the kernel's own molecules laid as a column of ice, with layers held at set temperatures and their heat counted",
-  "plain": "S5k is an instrument on the kernel's own water molecules. It lays them as a column of ice, 5 by 3 cells across and 1 to 10 cells up, keeps the column from drifting, holds chosen layers of it at set temperatures, counts the heat each layer takes, and reads the temperature in bins along the column. It was built to measure six numbers of the kernel's own water: how fast heat spreads in its ice and in its liquid, its heat of melting, its two heat capacities and its melting temperature. The instrument is built and tested: the hand-written module equals its referee by bits, a step with the bench's work is the kernel's older step with that work added, and 35 of 35 planted faults are caught. The six numbers are not measured. Of ten measurements one is read, the spacing of the ice.",
+  "plain": "S5k is an instrument on the kernel's own water molecules. It lays them as a column of ice, 5 by 3 cells across and 1 to 10 cells up, keeps the column from drifting, holds chosen layers of it at set temperatures, counts the kinetic energy that holding them gives or takes, and reads the temperature in bins along the column. It was built to measure six numbers of the kernel's own water: how fast heat spreads in its ice and in its liquid, its heat of melting, its two heat capacities and its melting temperature. The instrument is built and tested: the hand-written module equals its referee by bits, a step with the bench's work is the kernel's older step with that work added, and 35 of 35 planted faults are caught. Four of the six numbers are read. The heat capacities of its ice and of its liquid are read with the brief's bars on them held. How fast heat spreads in each is read with bars missed: the heats counted at the two held ends do not balance, and the liquid's errors are over their bar. The heat of melting and the melting temperature are not read: in the five runs made for them the middle of the column kept, on the mean of a run's windows, under a fifth of its molecules within 1 Å of where they stood 100 ps before, where the brief sized nine tenths.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -25,7 +25,7 @@
   "source": [
     {
       "path": "engine/kernel/S5K_RESULTS.md",
-      "quote": "**The bench is built. The six numbers it was built to measure are not measured.**"
+      "quote": "**The bench is built. Of the six numbers it was built to measure, two are read with their bars held, two are read with bars missed and two are not read.**"
     },
     {
       "path": "engine/kernel/S5K_RESULTS.md",
@@ -38,6 +38,18 @@
     {
       "path": "engine/kernel/S5K_RESULTS.md",
       "quote": "**R1, the lattice, is read, and it is off the brief's estimate.**"
+    },
+    {
+      "path": "engine/kernel/S5K_RESULTS.md",
+      "quote": "**The heat capacities are `c_s` = 0.05660 ± 0.00103 and `c_l` = 0.08288 ± 0.00053 kJ/mol/K, with their bars held.**"
+    },
+    {
+      "path": "engine/kernel/S5K_RESULTS.md",
+      "quote": "**The diffusivities of heat read `α_s` = 31.5 ± 3.1 and `α_l` = 16.9 ± 3.8 Å²/ps, with bars missed.**"
+    },
+    {
+      "path": "engine/kernel/S5K_RESULTS.md",
+      "quote": "**No front is read, so the melting temperature and the heat of melting are not.**"
     }
   ],
   "views": [
@@ -187,7 +199,7 @@
       }
     }
   ],
-  "regime": "S5k on the bench module: S5's rigid water at its step of 2.5 fs, laid as a column of ice 5 by 3 cells across and 1 to 10 cells up, 120 molecules a cell of height, closed across and open along the column; binary64, one operation at a time; the brief's six scripts; the runs of 2026-12-24 and 2026-12-25 on x86-64 Linux that S5K_RESULTS.md names. The times are one machine's.",
+  "regime": "S5k on the bench module: S5's rigid water at its step of 2.5 fs, laid as a column of ice 5 by 3 cells across and 1 to 10 cells up, 120 molecules a cell of height, closed across and open along the column, at zero pressure, the ice strained 1% each way across; binary64, one operation at a time; the brief's six scripts; the measuring program's columns of 600, 960 and 1,200 molecules from 40 to 330 K, 21.66 Å across in every part but the lattice's; the runs of 2026-12-24 and 2026-12-25 on x86-64 Linux that S5K_RESULTS.md names. The times are one machine's.",
   "certificates": [
     {
       "kind": "bound",
@@ -206,7 +218,7 @@
           "path": "engine/kernel/S5K_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "139d9034cbe750f66708805e81288d6dd3318eb9c3707caa4dd3d79717909974"
+            "value": "1b03c146da879080e65ecc555be1b93b05167ce54c29a9fb5f4f2bada84d8afa"
           },
           "quote": "**The kernel equals the referee by bits** at each of the 110 call records of the six scripts and at the six last states."
         },
@@ -214,7 +226,7 @@
           "path": "engine/kernel/S5K_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "139d9034cbe750f66708805e81288d6dd3318eb9c3707caa4dd3d79717909974"
+            "value": "1b03c146da879080e65ecc555be1b93b05167ce54c29a9fb5f4f2bada84d8afa"
           },
           "quote": "Nothing below the bench moved: the flow's own gate on this module reads its F1 and F3 to F12 green"
         },
@@ -240,7 +252,7 @@
           "path": "engine/kernel/S5K_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "139d9034cbe750f66708805e81288d6dd3318eb9c3707caa4dd3d79717909974"
+            "value": "1b03c146da879080e65ecc555be1b93b05167ce54c29a9fb5f4f2bada84d8afa"
           },
           "quote": "the places, the velocities, the header, the bench's words and the bins are at each of 130 steps those of a twin stepped by the older `m_advance(1)` with the bench's work done by the gate's own arithmetic, by bits."
         },
@@ -266,7 +278,7 @@
           "path": "engine/kernel/S5K_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "139d9034cbe750f66708805e81288d6dd3318eb9c3707caa4dd3d79717909974"
+            "value": "1b03c146da879080e65ecc555be1b93b05167ce54c29a9fb5f4f2bada84d8afa"
           },
           "quote": "**A step with the bench's work costs 1.047 and 1.024 of the bare step** in two runs, each the median of five processes, against a bar of 1.05 and the brief's estimate of 1.01."
         }
@@ -283,7 +295,7 @@
           "path": "engine/kernel/S5K_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "139d9034cbe750f66708805e81288d6dd3318eb9c3707caa4dd3d79717909974"
+            "value": "1b03c146da879080e65ecc555be1b93b05167ce54c29a9fb5f4f2bada84d8afa"
           },
           "quote": "**Every planted fault is caught**: 35 of 35, each of them by a test other than the comparison of bits, and six of them by no comparison of bits at all."
         }
@@ -324,25 +336,63 @@
       }
     },
     "column_of_five_lowest_energy_side": {
-      "value": 21.647,
+      "value": 21.657,
       "unit": "Å",
       "source": {
         "path": "engine/kernel/S5K_RESULTS.md",
-        "quote": "A column of five cells has its lowest energy at a side of 21.647 Å, where the brief wrote 22.0 to 22.5 Å before the run."
+        "quote": "At 60 K the parabola through the three lowest energies of settled columns of five cells has its lowest point at a side of 21.657 ± 0.007 Å by the blocks alone, where the brief wrote 22.0 to 22.5 Å before the run."
+      }
+    },
+    "ice_heat_capacity": {
+      "value": 0.0566,
+      "unit": "kJ/mol/K",
+      "source": {
+        "path": "engine/kernel/S5K_RESULTS.md",
+        "quote": "**The heat capacities are `c_s` = 0.05660 ± 0.00103 and `c_l` = 0.08288 ± 0.00053 kJ/mol/K, with their bars held.**",
+        "note": "the slope of the energy of a molecule inside from 120 to 140 K, the mean of four layings"
+      }
+    },
+    "ice_heat_capacity_error": {
+      "value": 0.00103,
+      "unit": "kJ/mol/K",
+      "source": {
+        "path": "engine/kernel/S5K_RESULTS.md",
+        "quote": "**The heat capacities are `c_s` = 0.05660 ± 0.00103 and `c_l` = 0.08288 ± 0.00053 kJ/mol/K, with their bars held.**",
+        "note": "the standard error of the mean of the four layings"
+      }
+    },
+    "liquid_heat_capacity": {
+      "value": 0.08288,
+      "unit": "kJ/mol/K",
+      "source": {
+        "path": "engine/kernel/S5K_RESULTS.md",
+        "quote": "**The heat capacities are `c_s` = 0.05660 ± 0.00103 and `c_l` = 0.08288 ± 0.00053 kJ/mol/K, with their bars held.**",
+        "note": "the slope of the energy of a molecule inside from 200 to 300 K, one column of each size"
+      }
+    },
+    "liquid_heat_capacity_error": {
+      "value": 0.00053,
+      "unit": "kJ/mol/K",
+      "source": {
+        "path": "engine/kernel/S5K_RESULTS.md",
+        "quote": "**The heat capacities are `c_s` = 0.05660 ± 0.00103 and `c_l` = 0.08288 ± 0.00053 kJ/mol/K, with their bars held.**",
+        "note": "the blocks' errors carried through the line, the blocks of 2 ps taken as independent; it holds no spread between layings"
       }
     }
   },
   "not_claimed": [
     "The cost's margin. In each run the five ratios spread wider than the margin under the bar, 0.965 to 1.099 and 0.957 to 1.158. Its certificate cites the record alone: it is a quiet-machine run that no CI gate times.",
-    "Any constant of the kernel's own water. The bench was built to measure six: the two diffusivities of heat, the heat of melting, the two heat capacities and the melting temperature. None is measured, and the clock has not run on them; of the brief's ten measurements one is read, the lattice (S5K_RESULTS.md, \"Not built and not measured\").",
-    "That 21.647 Å is where ice without ends has its lowest energy. The reading is a column of five cells with two free ends, it lies under the brief's estimate of 22.0 to 22.5 Å, and a scratch run after it puts the lowest energy of the part without ends at a larger side.",
+    "The heat of melting and the melting temperature of the kernel's own water. They are two of the six numbers the bench was built to measure. Neither is read, no bound on the melting temperature is read, and the clock has not run on the row (S5K_RESULTS.md, \"Not built and not measured\").",
+    "The two diffusivities of heat at the brief's bars. In each of the three runs that read them the two heats miss their balance. The liquid's two miss the bar on the error, and the one at 218.6 K misses the bar on its two halves. The ice's is the column's own path's, which the brief names a lower bound of the bulk's, and with its heats off balance the files do not show on which side of the bulk's it lies (S5K_RESULTS.md, \"The row as read\").",
+    "The heat capacities outside what was run: the ice's from 120 to 140 K on four layings of a column of 5 cells and of 10, the liquid's from 200 to 300 K on one column of each size.",
+    "That 21.657 Å is where ice without ends has its lowest energy. The reading is the lowest point of a parabola through three columns of five cells with two free ends, and the column laid there reads a higher energy than those at 21.6 and 21.9 Å. It lies under the brief's estimate of 22.0 to 22.5 Å, and its error holds no spread between layings.",
     "That the water is real water's or the walk's. The molecules are the kernel's water law's, a fitted model of 1983 cut at 6 Å (`kernel.water`).",
     "The CI gate cited reads nine of the ten tests on the committed modules. K9, the cost, is a quiet-machine run that no CI gate times.",
     "Nothing here is derived from the certificates below: `below` is context. The flow's own tests are read again on this module, and each step is read against the module's older step.",
     "The planted faults were run once. The times are one rented machine's."
   ],
   "owed": [
-    "The measurements R2 to R10 and the row (engine/kernel/briefs/BENCH.md, section 6; engine/kernel/row5k.mjs holds R2 to R9), R10's part of the program, and PRIOR_ART.md's credits for the bench's methods.",
-    "Whether the measurements run on from the lattice as read, and whether the page's cube takes the kernel's own row once it is measured, are the research lead's (S5K_RESULTS.md, \"The research lead's\")."
+    "The melting temperature, the heat of melting, the row and the clock's front on it: R7, R9 and R10 of the brief (engine/kernel/briefs/BENCH.md, section 6). PRIOR_ART.md's credits for the bench's methods.",
+    "What follows from each bar missed in R4, R5 and R6, and whether the page's cube takes the kernel's own row once it is measured, are the research lead's (S5K_RESULTS.md, \"The research lead's\")."
   ]
 }

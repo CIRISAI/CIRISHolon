@@ -1,0 +1,77 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.nucleus.bits",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-25T20:34:39+00:00",
+ "says": "kernel_s3c.wasm equals its Rust referee by bits at 4,140 call records of five scripts. The gate of kernel_s3c.wasm reads 8 of 8 tests green.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s3c.wasm against its Rust referee"
+ },
+ "when": "The module is hand-written WebAssembly text and the referee is Rust, and they share no code. The comparison covers the calls of the scripts and no other call. It is a comparison of bits and not a proof. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "67641a238368cd1a2d255c2cf50f02d07c1ea68a1f6bdcbeb4947c30050c478d"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/S3C_RESULTS.md"
+   },
+   "how": "the record of the gate's reading and of the planted faults"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f75d4e6b3cb63ce4bbcb41f571f459fa8ae6537f4c496e982f6f3f12c0d949a8"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/kernel_s3c.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "38beddb90015295071b119a32cde817aa0717493725fd7dd38685f83b4debe6d"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/pins3c.json"
+   },
+   "how": "what the referee computes at every record"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.nucleus.plants"
+   }
+  }
+ ],
+ "wrong_if": "engine/kernel/gate3c.mjs, run again on these bytes, reads another count of green tests.",
+ "numbers": [
+  {
+   "name": "call records equal by bits",
+   "value": "4140",
+   "unit": "records",
+   "out_of": "4140"
+  },
+  {
+   "name": "tests green",
+   "value": "8",
+   "unit": "tests",
+   "out_of": "8"
+  }
+ ],
+ "native": {
+  "id": "gate3c.mjs",
+  "label": "bits"
+ }
+}

@@ -1,0 +1,35 @@
+   read: 2 ms
+walls {
+  b: [ 2.4000000000000004, 2.2, 1.75 ],
+  a: [ 948.0487385181191, 22.58605361274054, 1.5250462496183543 ]
+} record [ 948.0487358002, 2.4, 22.58605362549, 2.2, 1.525046249564, 1.75 ]
+rmin [ 4.7243153116, 2.7807414716, 1.3146058755931513 ] [ 4.724315311564, 2.780741471564, 1.314605875619 ]
+   walls: 499 ms
+c0 1.4000000000000001 P 1.371043454576181 record 1.4
+   exponent: 11 ms
+sites 60 spread 0.0007090642349400003 record 0.0007090642349
+   table: 18 ms
+the table against ct_table at 64 pairs, worst 5.47e-15 ; held out: [ -0.02312787726794124, -0.02312787726826, -0.02140507471054 ]
+field against served_field, worst 4.31e-15
+radii 47 18
+   deepest readings: 1928 ms
+contacts [
+  1.0803251876928575,
+  2.36,
+  2.34,
+  17.643697853318855,
+  0.745113795399132,
+  17.643697853318855,
+  2.0822525789776085
+] record [ 2.36, 2.34, 17.643681255, 0.7451162320433 ]
+   contacts: 44 ms
+beta 55.16353128295742 twist_R2.7_t120 record 55.16353128 twist_R2.7_t120
+   beta: 2 ms
+at 6 bohr the crossing lies from -5.24e-4 to 0.00e+0 hartree
+at 7 bohr the crossing lies from -8.77e-5 to 2.11e-5 hartree
+at 8 bohr the crossing lies from -1.28e-5 to 1.31e-5 hartree
+at 9 bohr the crossing lies from -1.78e-6 to 5.21e-6 hartree
+at 10 bohr the crossing lies from -5.05e-8 to 1.78e-6 hartree
+at 11 bohr the crossing lies from 0.00e+0 to 5.59e-7 hartree
+at 12 bohr the crossing lies from 0.00e+0 to 1.68e-7 hartree
+at 14 bohr the crossing lies from 0.00e+0 to 1.38e-8 hartree

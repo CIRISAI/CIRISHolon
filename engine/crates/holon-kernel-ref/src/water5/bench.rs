@@ -1,4 +1,6 @@
-//! The bench's referee (`engine/kernel/briefs/BENCH.md`, brief 8): the `k_*` functions on [`Mirror`].
+//! The bench's referee (`engine/kernel/briefs/BENCH.md`, brief 8): the `k_*` functions on [`Mirror`]. The reach of a
+//! hydrogen and the step are the fields `oh5` and `dt5` of the law laid (`engine/kernel/briefs/LAW.md`, B5), law 0's
+//! from `new` on.
 //!
 //! A child of `water5`, so that it reads and writes `Mirror`'s own fields as `src_s5k/9i_bench5.wat` reads and
 //! writes the kernel's memory. No function of the step is changed here: `k_steps` calls the step and then, on
@@ -507,7 +509,7 @@ impl Mirror {
             let w = sub(u[0], u[1]);
             let wl = dot(w, w).sqrt();
             let p = [w[0] / wl, w[1] / wl, w[2] / wl];
-            let reach = if plant == 7 { OH * 1.01 } else { OH };
+            let reach = if plant == 7 { self.oh5 * 1.01 } else { self.oh5 };
             let mut q = [o; 3];
             for c in 0..3 {
                 q[1][c] = (o[c] + (b[c] * (reach * cosh))) + (p[c] * (reach * sinh));
@@ -554,7 +556,7 @@ impl Mirror {
             if !(t0 > 0.0 && t0 <= 1.0e6) {
                 return self.krefuse(9);
             }
-            let least = if self.bench.plant == 8 { f64::MIN_POSITIVE } else { DT5 };
+            let least = if self.bench.plant == 8 { f64::MIN_POSITIVE } else { self.dt5 };
             if !(tau >= least) {
                 return self.krefuse(10);
             }
@@ -605,7 +607,7 @@ impl Mirror {
         let plant = self.bench.plant;
         for _ in 0..n {
             // 1.
-            self.step(DT5);
+            self.step(self.dt5);
             let nm = self.n5;
             // 2. the hold
             if self.bench.khold != 0 {
@@ -656,7 +658,7 @@ impl Mirror {
                 if dof > 0 {
                     tz = (2.0 * ke) / (K_B * ((dof + if plant == 5 { 6 } else { 0 }) as f64));
                     let t = fmax(tz, 1.0, &mut self.report);
-                    let arg = 1.0 + ((DT5 / z.tau) * ((z.t0 / t) - 1.0));
+                    let arg = 1.0 + ((self.dt5 / z.tau) * ((z.t0 / t) - 1.0));
                     let lambda = fmax(arg, 0.0, &mut self.report).sqrt();
                     for m in 0..nm {
                         if !inside(self, m) {

@@ -1,0 +1,39 @@
+row5k read: kernel_s5k.wasm sha256 03e34bb347d318cd2760048b362c3b9cbad03c17392ac8eec241e9e2a5121929
+R1 held: the parabola's lowest point lies inside the sides tried. side* 21.6566 A in 21 to 22.8 A; rise* 7.9982 A, 1.0661 of side* sqrt(3)/5
+R2 held: the slope from 40 to 80 K within 4% of 6 K_B. 0.05146 +- 0.00014 kJ/mol/K over 4 layings (1.0306, 1.0326, 1.0246, 1.0386 of 6 K_B = 0.04989): 1.0316 of it
+R2 held: the error of c_s under 3% of it. c_s 0.05660 +- 0.00103 kJ/mol/K over 4 layings (0.05740, 0.05897, 0.05419, 0.05584): 1.81%; by the blocks alone +- 0.00027
+R3 held: the error of c_l under 5% of it. c_l 0.08288 +- 0.00053 kJ/mol/K from 200 to 300 K: 0.64%; the parabola's slope 0.08776 at 180 K and 0.07962 at 300 K
+R3 held: at 180 K the last two parts of ten agree with the first two within their errors. columns of 5 and 10: 0.67 against 19.24 after 1 runs-on; 28.74 against 47.15 after 1 runs-on
+R8 held: 172 K: D's two halves agree within a fifth. D 0.01455 and 0.01646 A^2/ps; the share that stays 0.0421 +- 0.0054
+R8 held: 172 K: the liquid's own slope of E within two of its errors of 0. 92.8 +- 88.3 kJ/mol/ns
+R8 held: 176 K: D's two halves agree within a fifth. D 0.01388 and 0.01634 A^2/ps; the share that stays 0.0577 +- 0.0093
+R8 held: 176 K: the liquid's own slope of E within two of its errors of 0. -90.8 +- 138.7 kJ/mol/ns
+R8 held: 180 K: D's two halves agree within a fifth. D 0.02491 and 0.02506 A^2/ps; the share that stays 0.0175 +- 0.0043
+R8 held: 180 K: the liquid's own slope of E within two of its errors of 0. -187.5 +- 108.4 kJ/mol/ns
+R8 held: 184 K: D's two halves agree within a fifth. D 0.03591 and 0.03525 A^2/ps; the share that stays 0.0094 +- 0.0029
+R8 held: 184 K: the liquid's own slope of E within two of its errors of 0. -59.7 +- 62.9 kJ/mol/ns
+R8 held: 188 K: D's two halves agree within a fifth. D 0.05396 and 0.04674 A^2/ps; the share that stays 0.0104 +- 0.0071
+R8 held: 188 K: the liquid's own slope of E within two of its errors of 0. -105.4 +- 131.9 kJ/mol/ns
+R4 MISSED: zones at 330 and 270 K: the heats balance within a tenth. in 7580.33, out -741.60 kJ/mol over 300 ps: 1.6435
+R4 held: zones at 330 and 270 K: the two halves' I agree within a tenth. 14.339 and 13.401 kJ/mol/ps: 0.0677
+R4 MISSED: zones at 330 and 270 K: the error of alpha_l under a tenth of it. alpha_l 14.990 +- 3.929 A^2/ps at 299.8 K (I 13.870 +- 3.625, slope -0.8536 +- 0.0159 K/A, rho 0.02902 /A^3, c 0.07963)
+R4 MISSED: zones at 240 and 200 K: the heats balance within a tenth. in 6772.56, out -941.09 kJ/mol over 300 ps: 1.5120
+R4 MISSED: zones at 240 and 200 K: the two halves' I agree within a tenth. 14.055 and 11.657 kJ/mol/ps: 0.1865
+R4 MISSED: zones at 240 and 200 K: the error of alpha_l under a tenth of it. alpha_l 16.941 +- 3.819 A^2/ps at 218.6 K (I 12.856 +- 2.879, slope -0.5987 +- 0.0148 K/A, rho 0.03174 /A^3, c 0.08514)
+R5 MISSED: the heats balance within a tenth. in 6312.27, out -2741.39 kJ/mol over 300 ps: 0.7888
+R5 held: the two halves' I agree within a tenth. 14.447 and 15.732 kJ/mol/ps: 0.0852
+R6 MISSED: four or more of the five R are over three of their errors. 172 K: 1379.4 +- 332.2 a ns over 10 windows (45.97 +- 11.07 A/ns a front) (left out); 176 K: -74.2 +- -172.9 a ns over 25 windows (-2.47 +- -5.76 A/ns a front) (left out); 180 K: 995.1 +- 317.9 a ns over 10 windows (33.16 +- 10.59 A/ns a front) (left out); 184 K: 371.9 +- 346.4 a ns over 25 windows (12.39 +- 11.54 A/ns a front) (left out); 188 K: -348.2 +- -847.3 a ns over 25 windows (-11.60 +- -28.24 A/ns a front) (left out)
+R6 MISSED: no run is left out below 184 K. 172 K: of the middle two cells' 240, 41.9 +- 11.2 stay in a window; their line falls 78.7 +- 24.5 over the run; 176 K: of the middle two cells' 240, 9.5 +- 0.8 stay in a window; their line falls 5.3 +- 2.4 over the run; 180 K: of the middle two cells' 240, 6.8 +- 1.3 stay in a window; their line falls 7.5 +- 3.4 over the run; 184 K: of the middle two cells' 240, 3.0 +- 0.3 stay in a window; their line falls 1.8 +- 0.9 over the run; 188 K: of the middle two cells' 240, 2.2 +- 0.3 stay in a window; their line falls 0.4 +- 1.0 over the run
+note: R2: the bulk's energy at 40, 80, 120, 140 K: -44.9465 +- 0.0067, -42.8867 +- 0.0103, -40.7253 +- 0.0086, -39.5944 +- 0.0187 kJ/mol a molecule (the error of the mean of 4 layings; by the blocks alone 0.0005, 0.0012, 0.0030, 0.0044); one column's energy spreads between layings by 3.1, 2.4, 4.3, 21.5 kJ/mol at 5 cells and 8.5, 10.4, 10.8, 7.7 at 10
+note: R5: alpha_s 31.52 +- 3.06 A^2/ps at 120.1 K is the column's own path's, a lower bound of the bulk's
+note: R6 by the rule as first written (the ice counted as all staying, a run left out when a window's middle two cells lose more than 3 of 240): 172 K: R 190.8 +- 45.9 a ns, the least kept 8 of 240, left out; 176 K: R 1.4 +- 3.3 a ns, the least kept 2 of 240, left out; 180 K: R 11.0 +- 3.5 a ns, the least kept 1 of 240, left out; 184 K: R 1.2 +- 1.1 a ns, the least kept 0 of 240, left out; 188 K: R 0.4 +- 0.9 a ns, the least kept 0 of 240, left out
+note: R7: fewer than three runs of R6 stand: the row carries the bound alone and the estimate is not made
+the row            the model's            WATER's
+alpha_s (A^2/ps)   31.51727 +- 3.06215    115
+alpha_l (A^2/ps)   16.94130 +- 3.81899    14
+ell (kJ/mol)       not read               6
+c_s (kJ/mol/K)     0.05660 +- 0.00103     0.0375
+c_l (kJ/mol/K)     0.08288 +- 0.00053     0.075
+T_m (K)            not read               273
+R10 not run: the row is not whole
+bars: 17 of 25 held

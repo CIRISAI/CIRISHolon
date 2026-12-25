@@ -1,0 +1,85 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pair_trial.steps",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-25T20:35:09+00:00",
+ "says": "In the declared basis this bond holds two waters by -5.480 thousandths of a hartree, -14.39 kJ/mol. The two clouds brought together unchanged give 5.168, each bending to the other -1.311, and an electron crossing between them -9.337.",
+ "about": {
+  "what": "model",
+  "name": "one hydrogen bond between two waters, step by step"
+ },
+ "when": "The two waters stand with their oxygens 2.9 Å apart, the record's linear_R2.9, in the basis STO-3G, which is declared. Each step is the difference of two adjacent energies of the pair, each state allowed one thing more than the one before. The two waters alone are the engine's record's, -75.02329153129 hartree each. A crossing is an electron of one water in an orbital of the other, by the split of the orbitals the record makes. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pair_trial.energies"
+   },
+   "how": "the pair's three energies"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ab0d612094123fc7f0aa98605f4fb6780c675881d3b9e32e3c23c02b83d0f239"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/s4p_runs/trial/solve.txt"
+   },
+   "how": "the solve's log"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "955b69e5edc9c36436aa0df20d11c85525b061d1103b08b00f22dc2bd45df188"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 conformance/water_observatory/ct1/sector_linear_R2.9.json"
+   },
+   "how": "the engine's record with no electron crossing"
+  }
+ ],
+ "wrong_if": "A solve of the same pair in the same basis reads one of the four energies over 1e-9 hartree off.",
+ "numbers": [
+  {
+   "name": "the whole",
+   "value": "-5.480",
+   "unit": "thousandths of a hartree"
+  },
+  {
+   "name": "the whole, a mole",
+   "value": "-14.388",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the clouds unchanged",
+   "value": "5.168",
+   "unit": "thousandths of a hartree"
+  },
+  {
+   "name": "each bending to the other",
+   "value": "-1.311",
+   "unit": "thousandths of a hartree"
+  },
+  {
+   "name": "an electron crossing",
+   "value": "-9.337",
+   "unit": "thousandths of a hartree"
+  },
+  {
+   "name": "an electron crossing, over the whole",
+   "value": "170",
+   "unit": "%"
+  }
+ ],
+ "native": {
+  "id": "PAIR.md, section 1",
+  "label": "the four states and the law's columns"
+ }
+}

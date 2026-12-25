@@ -1,0 +1,239 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.nucleus.mass",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-25T20:34:39+00:00",
+ "says": "The count of closed sets is the mass of each of S3's ten nuclei within 0.78%. The declared mass less the count is 0.7764% of the declared mass at hydrogen-1, the most, and -0.0318% at oxygen-16.",
+ "about": {
+  "what": "model",
+  "name": "the mass of a nucleus by its count of closed sets"
+ },
+ "when": "The count is the first order in the contact, where a closed set's mass is its three words and the neutron weighs what the proton does. The declared masses are S3's ten measured rows, atomic masses in u. The unit is the atomic mass unit, in which carbon-12 is 12 by definition. The walk's own size for a nucleon, a proton of 0.977 GeV against 0.9383 on the lattice's ratio 2.776, is not used. That a nucleus weighs what its nucleons do side by side is the count's reading and no run of a nucleus. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7832c00cbef168a3fd5d6879e768dcde4190801704131184619b3d8e3e273ee2"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/nucleus_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f75d4e6b3cb63ce4bbcb41f571f459fa8ae6537f4c496e982f6f3f12c0d949a8"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/kernel_s3c.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.nucleus.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.nucleus.closing"
+   },
+   "how": "what is counted"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l707.rent_ratio"
+   },
+   "how": "at first order every turning word costs one unit, so the neutron weighs 1"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "conformance.unify.word_cost4.s1_2"
+   },
+   "how": "the neutron's cost over the proton's, read as 1 on the walk"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "engine.kernel.s3.s1"
+   },
+   "how": "the ten declared rows the count is set against"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.masses1.s1_2"
+   },
+   "how": "the walk's own size for a nucleon, not used here"
+  }
+ ],
+ "wrong_if": "c_over reads another remainder at one of the ten nuclei, or a row of S3's table is not that nucleus's measured mass.",
+ "numbers": [
+  {
+   "name": "hydrogen-1, the count",
+   "value": "1",
+   "unit": "u"
+  },
+  {
+   "name": "hydrogen-1, declared less count",
+   "value": "0.00782503",
+   "unit": "u"
+  },
+  {
+   "name": "hydrogen-1, the share left over",
+   "value": "0.7764",
+   "unit": "% of the declared mass"
+  },
+  {
+   "name": "helium-4, the count",
+   "value": "4",
+   "unit": "u"
+  },
+  {
+   "name": "helium-4, declared less count",
+   "value": "0.00260325",
+   "unit": "u"
+  },
+  {
+   "name": "helium-4, the share left over",
+   "value": "0.0650",
+   "unit": "% of the declared mass"
+  },
+  {
+   "name": "lithium-7, the count",
+   "value": "7",
+   "unit": "u"
+  },
+  {
+   "name": "lithium-7, declared less count",
+   "value": "0.01600344",
+   "unit": "u"
+  },
+  {
+   "name": "lithium-7, the share left over",
+   "value": "0.2281",
+   "unit": "% of the declared mass"
+  },
+  {
+   "name": "beryllium-9, the count",
+   "value": "9",
+   "unit": "u"
+  },
+  {
+   "name": "beryllium-9, declared less count",
+   "value": "0.01218307",
+   "unit": "u"
+  },
+  {
+   "name": "beryllium-9, the share left over",
+   "value": "0.1352",
+   "unit": "% of the declared mass"
+  },
+  {
+   "name": "boron-11, the count",
+   "value": "11",
+   "unit": "u"
+  },
+  {
+   "name": "boron-11, declared less count",
+   "value": "0.00930536",
+   "unit": "u"
+  },
+  {
+   "name": "boron-11, the share left over",
+   "value": "0.0845",
+   "unit": "% of the declared mass"
+  },
+  {
+   "name": "carbon-12, the count",
+   "value": "12",
+   "unit": "u"
+  },
+  {
+   "name": "carbon-12, declared less count",
+   "value": "0.00000000",
+   "unit": "u"
+  },
+  {
+   "name": "carbon-12, the share left over",
+   "value": "0.0000",
+   "unit": "% of the declared mass"
+  },
+  {
+   "name": "nitrogen-14, the count",
+   "value": "14",
+   "unit": "u"
+  },
+  {
+   "name": "nitrogen-14, declared less count",
+   "value": "0.00307400",
+   "unit": "u"
+  },
+  {
+   "name": "nitrogen-14, the share left over",
+   "value": "0.0220",
+   "unit": "% of the declared mass"
+  },
+  {
+   "name": "oxygen-16, the count",
+   "value": "16",
+   "unit": "u"
+  },
+  {
+   "name": "oxygen-16, declared less count",
+   "value": "-0.00508538",
+   "unit": "u"
+  },
+  {
+   "name": "oxygen-16, the share left over",
+   "value": "-0.0318",
+   "unit": "% of the declared mass"
+  },
+  {
+   "name": "fluorine-19, the count",
+   "value": "19",
+   "unit": "u"
+  },
+  {
+   "name": "fluorine-19, declared less count",
+   "value": "-0.00159684",
+   "unit": "u"
+  },
+  {
+   "name": "fluorine-19, the share left over",
+   "value": "-0.0084",
+   "unit": "% of the declared mass"
+  },
+  {
+   "name": "neon-20, the count",
+   "value": "20",
+   "unit": "u"
+  },
+  {
+   "name": "neon-20, declared less count",
+   "value": "-0.00755982",
+   "unit": "u"
+  },
+  {
+   "name": "neon-20, the share left over",
+   "value": "-0.0378",
+   "unit": "% of the declared mass"
+  }
+ ],
+ "native": {
+  "id": "C5",
+  "label": "what is left over"
+ }
+}

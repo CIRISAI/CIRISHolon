@@ -1,0 +1,157 @@
+{
+ "reads": "engine/kernel/kernel_s3c.wasm",
+ "module_sha256": "f75d4e6b3cb63ce4bbcb41f571f459fa8ae6537f4c496e982f6f3f12c0d949a8",
+ "word_charges_in_sixths": [
+  -6,
+  -4,
+  -4,
+  -2,
+  -4,
+  -2,
+  -2,
+  0,
+  0,
+  2,
+  2,
+  4,
+  2,
+  4,
+  4,
+  6
+ ],
+ "squares_in_36ths": {
+  "charges": 0,
+  "sixteen": 192,
+  "proton": 36,
+  "neutron": 24
+ },
+ "triples": {
+  "called": 4096,
+  "closed": 48,
+  "charge_not_whole": 0,
+  "by_charge": {
+   "0": 18,
+   "1": 18,
+   "2": 6,
+   "-1": 6
+  }
+ },
+ "pairs": {
+  "nucleons_at_most": 64,
+  "called": 2144,
+  "off": 0
+ },
+ "ten": [
+  {
+   "name": "hydrogen-1",
+   "charge": 1,
+   "electrons": 1,
+   "count_u": 1,
+   "declared_u": 1.00782503207,
+   "over_u": 0.00782503206999996,
+   "over_mev": 7.288971224452327,
+   "over_percent_of_declared": 0.7764276358494399,
+   "binding_mev": 0
+  },
+  {
+   "name": "helium-4",
+   "charge": 2,
+   "electrons": 2,
+   "count_u": 4,
+   "declared_u": 4.00260325413,
+   "over_u": 0.0026032541300002876,
+   "over_mev": 2.4249158691957757,
+   "over_percent_of_declared": 0.06503902497241454,
+   "binding_mev": 28.295662790489413
+  },
+  {
+   "name": "lithium-7",
+   "charge": 3,
+   "electrons": 3,
+   "count_u": 7,
+   "declared_u": 7.0160034366,
+   "over_u": 0.016003436600000143,
+   "over_mev": 14.90710681135251,
+   "over_percent_of_declared": 0.2280990416355256,
+   "binding_mev": 39.245079283565126
+  },
+  {
+   "name": "beryllium-9",
+   "charge": 4,
+   "electrons": 4,
+   "count_u": 9,
+   "declared_u": 9.012183065,
+   "over_u": 0.012183065000000326,
+   "over_mev": 11.34845319689982,
+   "over_percent_of_declared": 0.1351843933054896,
+   "binding_mev": 58.16402222786041
+  },
+  {
+   "name": "boron-11",
+   "charge": 5,
+   "electrons": 5,
+   "count_u": 11,
+   "declared_u": 11.00930536,
+   "over_u": 0.009305360000000817,
+   "over_mev": 8.667887960895733,
+   "over_percent_of_declared": 0.08452268054812875,
+   "binding_mev": 76.20487679370709
+  },
+  {
+   "name": "carbon-12",
+   "charge": 6,
+   "electrons": 6,
+   "count_u": 12,
+   "declared_u": 12,
+   "over_u": 0,
+   "over_mev": 0,
+   "over_percent_of_declared": 0,
+   "binding_mev": 92.16173597905556
+  },
+  {
+   "name": "nitrogen-14",
+   "charge": 7,
+   "electrons": 7,
+   "count_u": 14,
+   "declared_u": 14.0030740044,
+   "over_u": 0.003074004400000163,
+   "over_mev": 2.8634169694132825,
+   "over_percent_of_declared": 0.021952354169050736,
+   "binding_mev": 104.65860833948322
+  },
+  {
+   "name": "oxygen-16",
+   "charge": 8,
+   "electrons": 8,
+   "count_u": 16,
+   "declared_u": 15.9949146196,
+   "over_u": -0.005085380400000616,
+   "over_mev": -4.737001851162835,
+   "over_percent_of_declared": -0.03179373270157407,
+   "binding_mev": 127.61931648990358
+  },
+  {
+   "name": "fluorine-19",
+   "charge": 9,
+   "electrons": 9,
+   "count_u": 19,
+   "declared_u": 18.99840316273,
+   "over_u": -0.001596837270000151,
+   "over_mev": -1.487444499529594,
+   "over_percent_of_declared": -0.008405113084097176,
+   "binding_mev": 147.80136657350113
+  },
+  {
+   "name": "neon-20",
+   "charge": 10,
+   "electrons": 10,
+   "count_u": 20,
+   "declared_u": 19.9924401762,
+   "over_u": -0.0075598238000011975,
+   "over_mev": -7.041931285035469,
+   "over_percent_of_declared": -0.03781341213665749,
+   "binding_mev": 160.6448245834581
+  }
+ ],
+ "day": "2026-12-25"
+}

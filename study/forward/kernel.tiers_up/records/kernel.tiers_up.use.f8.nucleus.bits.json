@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "kernel.tiers_up.use.f8.nucleus.bits",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "kernel.tiers_up.nucleus.bits"
+ },
+ "task": "CIRISHolon GANTT.md F8: Prove implementation equivalence",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "A second implementation in another language that shares no code, held to the kernel by bits, with planted faults: what F8 asks of a kernel tier. No M4 number passes through this tier, and a comparison is what F8 calls a check, not its proof."
+}

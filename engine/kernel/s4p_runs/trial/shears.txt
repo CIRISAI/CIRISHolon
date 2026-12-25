@@ -1,0 +1,4 @@
+2+2 orbitals, 2 a spin, 6 strings: shears 5, rows moved 10; worst miss of the minors 1.11e-16 of 0.42; transpose 5.55e-17
+3+3 orbitals, 4 a spin, 15 strings: shears 12, rows moved 48; worst miss of the minors 5.55e-17 of 0.48; transpose 5.55e-17
+4+3 orbitals, 5 a spin, 21 strings: shears 15, rows moved 75; worst miss of the minors 1.11e-16 of 0.51; transpose 8.33e-17
+7+7 orbitals, 10 a spin, 1001 strings: shears 70, rows moved 15400; worst miss of the minors 2.78e-16 of 0.50; transpose 3.11e-15

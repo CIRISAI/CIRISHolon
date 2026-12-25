@@ -1,0 +1,1084 @@
+// The Study statements of the kernel's tiers up from the hadron, one group a tier: the nucleus, the bench, the exact
+// solve of a molecule's electrons and the molecule's law. Two groups more hold the trials a tier's brief stands on:
+// one pair of molecules solved from end to end, and the fit of the law's numbers. Code only. Each number is read from
+// a module's exports, from a pinned results file or from a trial's log, and none is typed here.
+//
+// usage: node study/forward/kernel.tiers_up/make_records.mjs [options]
+//   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
+//   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
+//   --only a,b      these groups alone, of nucleus, bench, exact, law, pair_trial, crossing_trial
+//   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
+//   --plants g=N/M  a group's caught faults, the same way
+//   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
+//   --search        search the stores again for a force between two nucleons; without it evidence/'s search stands
+//   --kernel DIR    the kernel's folder (default: engine/kernel)
+//   --out DIR       the folder that takes records/, cited/ and evidence/ (default: this one)
+// The records of a group take the place of that group's older ones. A group is left out while its module is absent,
+// or while no count of its gate is on record: a reading of a module with no gate has no control. Its older records
+// stay, and the last line names it.
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, "../../..");
+const EXP = "kernel.tiers_up", REPO = "CIRISAI/CIRISHolon", AUTHOR = "CIRISHolon forward study, Claude";
+const UNREVIEWED = "Unreviewed: no review of this statement is on record.";
+const TODAY = new Date().toISOString().slice(0, 10);
+const TASK = {
+  f8: "CIRISHolon GANTT.md F8: Prove implementation equivalence",
+  f12: "CIRISHolon GANTT.md F12: reconcile the scorecard, campaigns and evidence (CAMPAIGNS.md item 28 and the " +
+    "milestone of the water cube)",
+};
+const TIER = {
+  nucleus: { make: nucleus, module: "kernel_s3c.wasm", tag: "3c", results: "S3C_RESULTS.md" },
+  bench: { make: bench, module: "kernel_s5k.wasm", tag: "5k", results: "S5K_RESULTS.md" },
+  exact: { make: exact, module: "kernel_s4e.wasm", tag: "4e", results: "S4E_RESULTS.md" },
+  law: { make: law, module: "kernel_s5l.wasm", tag: "5l", results: "S5L_RESULTS.md" },
+  pair_trial: { make: pairTrial, trial: "s4p_runs/trial" },
+  crossing_trial: { make: crossingTrial, trial: "s5x_runs/trial" },
+};
+
+// ---- the options
+const OPT = { gates: {}, plants: {} };
+for (let a = process.argv.slice(2), i = 0; i < a.length; i++) {
+  const k = a[i].replace(/^--/, "");
+  if (k === "time" || k === "search") OPT[k] = true;
+  else if (k === "gates" || k === "plants") {
+    const m = /^(\w+)=(\d+)\/(\d+)$/.exec(a[++i] ?? "");
+    if (!m || !TIER[m[1]]) throw new Error(`--${k} takes a group and two counts, as nucleus=8/8`);
+    OPT[k][m[1]] = m.slice(2);
+  } else if (["commit", "store", "only", "kernel", "out"].includes(k) && a[i + 1]) OPT[k] = a[++i];
+  else throw new Error(`no option ${a[i]}`);
+}
+const git = (...a) => execFileSync("git", ["-C", ROOT, ...a],
+  { maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] });
+const COMMIT = git("rev-parse", `${OPT.commit ?? "HEAD"}^{commit}`).toString().trim();
+const FWD = path.dirname(HERE), OUT = path.resolve(OPT.out ?? HERE);
+const KERNEL = path.resolve(OPT.kernel ?? path.join(ROOT, "engine/kernel"));
+const CFG = read(path.join(ROOT, "tools/evidence/config.json"));
+const STORE = path.resolve(ROOT, OPT.store ?? process.env.STUDY_STORE ?? CFG.store_default);
+
+// ---- files and what a ground says of them
+function read(f) { return JSON.parse(fs.readFileSync(f, "utf8")); }
+const kernel = (f) => path.join(KERNEL, f);
+const flat = (f) => fs.readFileSync(f, "utf8").replace(/\s+/g, " ");
+const sha = (f) => createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+const load = (f) => new WebAssembly.Instance(new WebAssembly.Module(fs.readFileSync(f)), {}).exports;
+function write(f, o) {
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, JSON.stringify(o, null, 1) + "\n");
+}
+// where a file is: its commit and path when the commit holds these bytes, else its path alone
+const held = new Map();
+function at(f) {
+  const rel = path.relative(ROOT, f);
+  if (!held.has(rel)) {
+    let blob = null;
+    try { blob = git("show", `${COMMIT}:${rel}`); } catch { /* the commit has no such path */ }
+    held.set(rel, blob !== null && blob.equals(fs.readFileSync(f)));
+  }
+  return held.get(rel) ? `${REPO} ${COMMIT} ${rel}` : rel;
+}
+// when a result was put on record: its file's commit, else the day given
+const since = (f, day) => (fs.existsSync(f) && at(f).startsWith(REPO)
+  ? git("log", "-1", "--format=%cI", COMMIT, "--", path.relative(ROOT, f)).toString().trim() : day);
+// this tool's own reading, kept with its day; the same reading made again keeps its bytes
+function evidence(name, o) {
+  const f = path.join(OUT, "evidence", name), { day, ...old } = fs.existsSync(f) ? read(f) : {};
+  if (JSON.stringify(old) !== JSON.stringify(o)) write(f, { ...o, day: TODAY });
+  return f;
+}
+// a reading that belongs to its day: evidence/'s own stands until it is asked for again or its key changes
+function standing(name, again, key, make) {
+  const f = path.join(OUT, "evidence", name);
+  const stands = !again && fs.existsSync(f) && Object.entries(key).every(([k, v]) => read(f)[k] === v);
+  return stands ? f : evidence(name, { ...key, ...make() });
+}
+
+// ---- words and numbers
+const big = (n) => Number(n).toLocaleString("en-US");
+const WORDS = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+const word = (n) => WORDS[n] ?? big(n);
+const list = (a) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`);
+// a small number in plain decimals, as the format has them, to two figures
+const plain = (x) => (x === 0 ? "0" : x.toFixed(Math.max(0, 1 - Math.floor(Math.log10(Math.abs(x))))));
+const num = (name, value, unit, out_of) =>
+  ({ name, value: String(value), unit, ...(out_of && { out_of: String(out_of) }) });
+function pick(text, re, whose) {
+  const m = re.exec(text);
+  if (!m) throw new Error(`${whose} has no words like ${re}`);
+  return m.slice(1);
+}
+
+// ---- records
+const records = [], left = [];
+const has = (id) => records.some((r) => r.id === id) || fs.existsSync(path.join(OUT, "records", `${id}.json`));
+function put(r) {
+  if (records.some((x) => x.id === r.id)) throw new Error(`two records are named ${r.id}`);
+  records.push(r);
+}
+const file = (role, f, how) =>
+  ({ role, ref: { file: { alg: "sha-256", value: sha(f) }, at: at(f) }, ...(how && { how }) });
+const record = (role, id, how) => ({ role, ref: { record: id }, ...(how && { how }) });
+const own = (role, name, how) => (has(`${EXP}.${name}`) ? record(role, `${EXP}.${name}`, how) : null);
+// an older record this study stands on or names, copied byte for byte into cited/
+function cite(role, id, how) {
+  const copy = path.join(OUT, "cited", `${id}.json`);
+  const home = [...fs.readdirSync(FWD).filter((d) => d !== EXP).map((d) => path.join(FWD, d, "records")),
+    path.join(STORE, "store/records")].map((d) => path.join(d, `${id}.json`)).find((f) => fs.existsSync(f));
+  if (home) { fs.mkdirSync(path.dirname(copy), { recursive: true }); fs.writeFileSync(copy, fs.readFileSync(home)); }
+  else if (!fs.existsSync(copy)) throw new Error(`no store holds ${id}; name the harvested one with --store`);
+  return record(role, id, how);
+}
+const cited = (id) => read(path.join(OUT, "cited", `${id}.json`));
+function statement(name, s) {
+  const kind = s.kind ?? "fact", id = `${EXP}.${name}`;
+  put({ spec: "ciris/study/0", type: "statement", id, author: AUTHOR, held: "asserted", kind, field: "nature",
+    found: s.found, says: s.says, about: { what: s.what ?? "model", name: s.about }, when: `${s.when} ${UNREVIEWED}`,
+    strength: { fact: "measured", question: "open" }[kind], grounds: s.grounds.filter(Boolean), wrong_if: s.wrong_if,
+    ...(s.decided_by && { decided_by: s.decided_by }), ...(s.numbers && { numbers: s.numbers }), native: s.native });
+  for (const [t, [role, why]] of Object.entries(s.use)) {
+    put({ spec: "ciris/study/0", type: "use", id: `${EXP}.use.${t}.${name}`, author: AUTHOR,
+      statement: { record: id }, task: TASK[t], method: { missing: "no signed method yet" }, role, why });
+  }
+}
+const link = (from, relation, to, because) => put({ spec: "ciris/study/0", type: "link",
+  id: `${EXP}.${from}.${relation}.${to.split(".").pop()}`, author: AUTHOR,
+  from: { record: `${EXP}.${from}` }, relation, to: { record: `${EXP}.${to}` }, because });
+
+// ---- the two statements every tier has: its module held to a referee by bits, and the faults its gate catches
+const COUNT = { gates: /`node gate\w+\.mjs[^`]*`[^.|]*?(\d+) of (\d+)/,
+  plants: /(?:`node plants\w+\.mjs[^`]*`[^.|]*?|planted fault is caught\*\*: )(\d+) of (\d+)/i };
+const results = (g) => (fs.existsSync(kernel(TIER[g].results)) ? flat(kernel(TIER[g].results)) : "");
+const counted = (g, what) => OPT[what][g] ?? COUNT[what].exec(results(g))?.slice(1);
+function checks(g, found) {
+  const T = TIER[g], res = kernel(T.results), text = results(g), mod = kernel(T.module);
+  const gate = counted(g, "gates"), caught = counted(g, "plants");
+  const bits = /(?:pins at|each of the) ([\d,]+) (?:call )?records of (?:the )?(\w+) scripts/.exec(text);
+  const records_equal = bits?.[1].replace(/,/g, "");
+  const given = OPT.gates[g] || OPT.plants[g];
+  const run = [text && file("run", res, "the record of the gate's reading and of the planted faults"),
+    given && file("run", evidence(`${g}_counts.json`, { module: T.module, module_sha256: sha(mod),
+      gates: OPT.gates[g], plants: OPT.plants[g] }), "the counts given to make_records.mjs as arguments"),
+    file("run", mod, "the module that was read")];
+  if (caught) {
+    statement(`${g}.plants`, { found, what: "instrument", about: `the planted faults of ${T.module}`,
+      says: `The gate of ${T.module} catches ${caught[0]} of the ${caught[1]} faults planted in the module.`,
+      when: "Each fault is one edit built into a copy of the module, and it is caught when a test of the gate " +
+        "reads red. The count speaks of the listed faults and of no other.",
+      grounds: run, wrong_if: `engine/kernel/plants${T.tag}.mjs, run again, leaves one of the caught faults green.`,
+      numbers: [num("faults caught", caught[0], "faults", caught[1])], native: { id: `plants${T.tag}.mjs` },
+      use: { f8: ["test", "F8 asks for planted faults behind each equality; these are this tier's."] } });
+  } else left.push(`${g}.plants (no count in ${T.results} or in --plants)`);
+  const pins = kernel(`pins${T.tag}.json`), more = /at the (\w+) last states/.exec(text);
+  const states = more ? ` and at the ${more[1]} last states` : "";
+  const where = bits && `at ${bits[1]} call records of ${bits[2]} scripts${states}`;
+  statement(`${g}.bits`, { found, what: "instrument", about: `${T.module} against its Rust referee`,
+    says: (bits ? `${T.module} equals its Rust referee by bits ${where}. ` : "") +
+      `The gate of ${T.module} reads ${gate[0]} of ${gate[1]} tests green.`,
+    when: "The module is hand-written WebAssembly text and the referee is Rust, and they share no code. The " +
+      "comparison covers the calls of the scripts and no other call. It is a comparison of bits and not a proof.",
+    grounds: [...run, fs.existsSync(pins) && file("run", pins, "what the referee computes at every record"),
+      own("control", `${g}.plants`)],
+    wrong_if: `engine/kernel/gate${T.tag}.mjs, run again on these bytes, reads another count of green tests.`,
+    numbers: [bits && num("call records equal by bits", records_equal, "records", records_equal),
+      num("tests green", gate[0], "tests", gate[1])].filter(Boolean),
+    native: { id: `gate${T.tag}.mjs`, label: "bits" },
+    use: { f8: ["premise", "A second implementation in another language that shares no code, held to the kernel by " +
+      "bits, with planted faults: what F8 asks of a kernel tier. No M4 number passes through this tier, and a " +
+      "comparison is what F8 calls a check, not its proof."] } });
+}
+
+// ---- the time of a call, in one process on this machine: the median, the lowest and the highest of some rounds
+function timed(call, rounds, calls) {
+  const load_average = Number(os.loadavg()[0].toFixed(2)), t = [];
+  for (let r = 0; r < rounds; r++) {
+    const s = performance.now();
+    for (let i = 0; i < calls; i++) call();
+    t.push((performance.now() - s) / calls);
+  }
+  t.sort((a, b) => a - b);
+  return { rounds, calls, median_ms: t[rounds >> 1], lowest_ms: t[0], highest_ms: t.at(-1), load_average };
+}
+const machine = () => ({ processor: os.cpus()[0].model.replace(/\s+/g, " ").trim(), processors: os.cpus().length,
+  system: `${os.platform()} ${os.arch()}`, node: process.version, processes: 1 });
+const onMachine = (e) => `One process on one machine on ${e.day}: ${e.processor}, ${e.processors} processors ` +
+  `shared with other work, ${e.system}, Node ${e.node}.`;
+
+// ================================================================ the nucleus: kernel_s3c.wasm
+// The words of a proton and of a neutron, one of each colour: two ups and a down, an up and two downs (NUCLEUS.md,
+// part B4).
+const PROTON = [14, 13, 3], NEUTRON = [14, 5, 3];
+const ELEMENT = [, "hydrogen", "helium", "lithium", "beryllium", "boron", "carbon", "nitrogen", "oxygen",
+  "fluorine", "neon"];
+const FORCE = ["two[- ]baryon", "baryon[- ]baryon", "two[- ]nucleon", "nucleon[- ]nucleon", "deuter",
+  "nuclear (?:force|potential|binding)",
+  "(?:force|potential|interaction|binding)[^.]{0,60}\\b(?:nucleons|baryons|protons)",
+  "between (?:two )?(?:nucleons|baryons|protons|nuclei|closed sets|hadrons)"].join("|");
+
+function nucleus(mod) {
+  const X = load(mod), D = new DataView(X.memory.buffer), S3 = 0x1E20000;   // S3's declared table
+  X.n_init(); X.c_init();
+  const words = Array.from({ length: 16 }, (_, w) => X.c_word(w));
+  const squares = (ws) => ws.reduce((s, q) => s + q * q, 0), of = (ws) => ws.map((w) => words[w]);
+  const triples = { called: 0, closed: 0, charge_not_whole: 0, by_charge: {} };
+  for (let i = 0; i < 4096; i++) {
+    triples.called++;
+    if (X.c_close(i & 15, (i >> 4) & 15, i >> 8) !== 1) continue;
+    const q = X.c_charge6() / 6;
+    triples.closed++;
+    if (!Number.isInteger(q)) triples.charge_not_whole++;
+    triples.by_charge[q] = (triples.by_charge[q] ?? 0) + 1;
+  }
+  const pairs = { nucleons_at_most: 64, called: 0, off: 0 };
+  for (let a = 1; a <= pairs.nucleons_at_most; a++) for (let z = 0; z <= a; z++) {
+    pairs.called++;
+    if (X.c_nucleus(z, a) !== 1 || X.c_charge6() !== 6 * z || X.c_leptons() !== z || X.c_mass() !== a) pairs.off++;
+  }
+  const ten = Array.from({ length: D.getInt32(S3, true) }, (_, k) => {
+    const z = D.getInt32(S3 + 64 + 32 * k, true), a = D.getInt32(S3 + 68 + 32 * k, true);
+    X.n_assemble(z, a);
+    const declared_u = X.n_mass(), binding_mev = X.n_binding();
+    X.c_nucleus(z, a);
+    return { name: `${ELEMENT[z]}-${a}`, charge: X.c_charge6() / 6, electrons: X.c_leptons(), count_u: X.c_mass(),
+      declared_u, over_u: X.c_over(), over_mev: X.c_over_mev(),
+        over_percent_of_declared: 100 * X.c_over() / declared_u,
+      binding_mev };
+  });
+  const sums = { charges: words.reduce((s, q) => s + q, 0), sixteen: squares(words), proton: squares(of(PROTON)),
+    neutron: squares(of(NEUTRON)) };
+  const seen = evidence("nucleus_read.json", { reads: `engine/kernel/${TIER.nucleus.module}`, module_sha256: sha(mod),
+    word_charges_in_sixths: words, squares_in_36ths: sums, triples, pairs, ten });
+  const found = since(kernel(TIER.nucleus.results), read(seen).day);
+  const run = [file("run", seen, "make_records.mjs's reading of the module's exports"),
+    file("run", mod, "the module that was read")];
+  checks("nucleus", found);
+  const control = own("control", "nucleus.bits");
+  const l390 = cite("rests_on", "steelman.l390.forced_charge",
+    "a word's charge in closed form, and what of it is measured");
+
+  statement("nucleus.words", { found, about: "the sixteen words of the walk in the kernel",
+    says: `The kernel's sixteen words carry charges that sum to ${sums.charges}. The charges' squares sum to ` +
+      `${sums.sixteen} in units of 1/36, against ${sums.proton} for a proton's three words and ${sums.neutron} for ` +
+      `a neutron's.`,
+    when: "A word is three colour places and a beat, and its charge is one closed form of the two. A proton is two " +
+      "ups and a down by definition, and a neutron an up and two downs. That the form is the walk's charge is " +
+      "measured on another instrument and carried over.",
+    grounds: [...run, control, l390, cite("rests_on", "steelman.l700.squared_charge",
+      "the three sums of squares, proved")],
+    wrong_if: "c_word reads another charge at one of the sixteen words, or the walk's charge is not the closed form.",
+    numbers: [num("sum of the sixteen charges", sums.charges, "sixths"),
+      num("squares of the sixteen", sums.sixteen, "1/36"),
+      num("squares of a proton's three", sums.proton, "1/36"),
+      num("squares of a neutron's three", sums.neutron, "1/36")],
+    native: { id: "C2", label: "the words" },
+    use: { f12: ["background", "The charges from which every nucleus of the cube's water is summed."] } });
+
+  const by = Object.entries(triples.by_charge).map(([q, n]) => [Number(q), n]).sort((a, b) => a[0] - b[0]);
+  statement("nucleus.closing", { found, about: "the closing of three words in the kernel",
+    says: `Of the ${big(triples.called)} triples of the sixteen words ${triples.closed} close, and each that ` +
+      `closes has a whole charge: ${list(by.map(([q, n]) => `${n} at ${q}`))}.`,
+    when: "Every ordered triple is called once. Three words close when each has two of its three colour places " +
+      "filled and their three empty places differ, which is one word of each colour. The rule is the kernel's, and " +
+      "that a closed set is a bound state is not read here.",
+    grounds: [...run, control, l390,
+      cite("mentions", "conformance.omega.colour1.s0_3", "the rule's basis: a set of one of each colour shifts " +
+        "little"),
+      cite("mentions", "conformance.unify.links1.s2", "the rule's basis: the link's low states are colour singlets")],
+    wrong_if: "c_close takes another number of the triples, or takes one whose charge is not whole.",
+    numbers: [num("triples that close", triples.closed, "triples", triples.called),
+      num("closed triples whose charge is not whole", triples.charge_not_whole, "triples", triples.closed),
+      ...by.map(([q, n]) => num(`closed triples of charge ${q}`, n, "triples", triples.closed))],
+    native: { id: "C3", label: "the closing" },
+    use: { f12: ["premise", "Item 28 asks for the nucleus as a derived quantity, and which sets of words close is " +
+      "its first step."] } });
+
+  statement("nucleus.charge", { found, about: "a nucleus of closed sets in the kernel",
+    says: `The charge of a nucleus is the whole number that its words sum to, and its electrons are as many. At ` +
+      `each of the ${big(pairs.called)} pairs (Z, A) of ${pairs.nucleons_at_most} nucleons or fewer the kernel ` +
+      `reads the charge Z and Z electrons.`,
+    when: "A nucleus is Z protons and A - Z neutrons, each a closed set of three words, and the pairs with Z = 0 " +
+      "are counted. The electrons are the count that closes the charge, and none is solved for here. The kernel " +
+      "builds any pair, and which nuclei hold together is S3's declared table's to say.",
+    grounds: [...run, control, own("rests_on", "nucleus.closing", "a proton and a neutron are sets that close"),
+      l390],
+    wrong_if: "c_nucleus reads a charge other than Z, or another number of electrons, at one of the pairs.",
+    numbers: [num("pairs read", pairs.called, "pairs"), num("pairs off", pairs.off, "pairs", pairs.called)],
+    native: { id: "C4", label: "the nucleus" },
+    use: { f12: ["premise", "Water's charges 8, 1 and 1 and its ten electrons come from words here, where S3 " +
+      "declares them."] } });
+
+  const share = (r) => r.over_percent_of_declared, pct = (r) => share(r).toFixed(4);
+  const most = [...ten].sort((a, b) => Math.abs(share(b)) - Math.abs(share(a)))[0];
+  const O16 = ten.find((r) => r.name === "oxygen-16");
+  const bound = (Math.ceil(Math.abs(share(most)) * 100) / 100).toFixed(2);
+  const walk = cite("mentions", "conformance.unify.masses1.s1_2", "the walk's own size for a nucleon, not used here");
+  const [gev, real, ratio] = pick(cited("conformance.unify.masses1.s1_2").says,
+    /proton mass is ([\d.]+) GeV.*?against ([\d.]+) .*?lattice ratio ([\d.]+?)\.?$/, "masses1.s1_2");
+  statement("nucleus.mass", { found, about: "the mass of a nucleus by its count of closed sets",
+    says: `The count of closed sets is the mass of each of S3's ${word(ten.length)} nuclei within ${bound}%. The ` +
+      `declared mass less the count is ${pct(most)}% of the declared mass at ${most.name}, the most, and ` +
+      `${pct(O16)}% at oxygen-16.`,
+    when: `The count is the first order in the contact, where a closed set's mass is its three words and the ` +
+      `neutron weighs what the proton does. The declared masses are S3's ten measured rows, atomic masses in u. ` +
+      `The unit is the atomic mass unit, in which carbon-12 is 12 by definition. The walk's own size for a ` +
+      `nucleon, a proton of ${gev} GeV against ${real} on the lattice's ratio ${ratio}, is not used. That a ` +
+      `nucleus weighs what its nucleons do side by side is the count's reading and no run of a nucleus.`,
+    grounds: [...run, control, own("rests_on", "nucleus.closing", "what is counted"),
+      cite("rests_on", "steelman.l707.rent_ratio", "at first order every turning word costs one unit, so the " +
+        "neutron weighs 1"),
+      cite("rests_on", "conformance.unify.word_cost4.s1_2", "the neutron's cost over the proton's, read as 1 on " +
+        "the walk"),
+      cite("rests_on", "engine.kernel.s3.s1", "the ten declared rows the count is set against"), walk],
+    wrong_if: "c_over reads another remainder at one of the ten nuclei, or a row of S3's table is not that " +
+      "nucleus's measured mass.",
+    numbers: ten.flatMap((r) => [num(`${r.name}, the count`, r.count_u, "u"),
+      num(`${r.name}, declared less count`, r.over_u.toFixed(8), "u"),
+      num(`${r.name}, the share left over`, pct(r), "% of the declared mass")]),
+    native: { id: "C5", label: "what is left over" },
+    use: { f12: ["premise", "The count gives water's nuclei the masses 16 and 1 in the place of S3's declared " +
+      "rows. That swap is item 28's nucleus path, taken to first order."] } });
+
+  const hunt = standing("nucleus_search.json", OPT.search, { words: FORCE }, search), H = read(hunt);
+  const three = ten.filter((r) => ["helium-4", "carbon-12", "oxygen-16"].includes(r.name));
+  const plan = "conformance.crystal.gf2a_qcd2.s19_2.vs.g2_two_baryon_interaction_short_ranged";
+  statement("nucleus.binding_owed", { found, kind: "question", about: "the binding of a nucleus",
+    says: "Which force between two closed sets in 3+1 dimensions gives what a nucleus's declared mass leaves over " +
+      "its count? No record searched here holds that force, so the binding stays declared.",
+    when: `Searched by words on ${H.day} over ${big(H.records)} records of ${list(H.stores.map((s) => s.store))}: ` +
+      `${word(H.hits.length)} ${H.hits.length === 1 ? "names" : "name"} a force between two nucleons or two baryons` +
+      (H.hits.includes(plan) ? ", a rule of a plan in 1+1 dimensions that was not run" : "") +
+      ". A search by words is no proof of absence. The declared bindings follow from S3's ten measured masses.",
+    grounds: [file("run", hunt, "the search, its words and what it found"),
+      own("rests_on", "nucleus.mass", "what is left over"),
+      cite("rests_on", "engine.kernel.s3.s1", "the declared bindings"),
+      H.hits.includes(plan) && cite("mentions", plan, "the one record found: its rule on two baryons is not run")],
+    wrong_if: "A record of these stores holds the force between two nucleons in 3+1 dimensions.",
+    decided_by: "The force between two closed sets of three words, derived in 3+1 dimensions, and the ten bindings " +
+      "it gives beside S3's.",
+    numbers: three.map((r) => num(`${r.name}, declared binding`, r.binding_mev.toFixed(4), "MeV")),
+    native: { id: "S3C_RESULTS.md, the finding", label: "owed upward" },
+    use: { f12: ["limit", "Past the count the nucleus stays declared, so item 28's nucleus is derived to first " +
+      "order alone."] } });
+  link("nucleus.mass", "led_to", "nucleus.binding_owed", "What the declared mass leaves over the count is what the " +
+    "question asks a force for.");
+
+  const clock = standing("nucleus_time.json", OPT.time, { module_sha256: sha(mod) },
+    () => ({ call: "c_nucleus(8, 16)", ...timed(() => X.c_nucleus(8, 16), 25, 20000), ...machine() }));
+  const t = read(clock), ns = (ms) => (ms * 1e6).toFixed(0);
+  statement("nucleus.time", { found: since(clock, t.day), what: "instrument",
+    about: `${TIER.nucleus.module}, one call`,
+    says: `The kernel builds oxygen-16, sixteen closed sets of three words, in ${ns(t.median_ms)} ns a call.`,
+    when: `${onMachine(t)} The time is the median of ${t.rounds} rounds of ${big(t.calls)} calls of ${t.call} from ` +
+      `the host. It is this machine's on that day and holds for no other.`,
+    grounds: [file("run", clock, "the timing"), file("run", mod, "the module that was timed"), control],
+    wrong_if: "The same rounds on this machine and these bytes, with no other work running, read a median over the " +
+      "highest round here.",
+    numbers: [num("median round", ns(t.median_ms), "ns a call"), num("lowest round", ns(t.lowest_ms), "ns a call"),
+      num("highest round", ns(t.highest_ms), "ns a call"), num("processes", t.processes, "processes")],
+    native: { id: "gate3c.mjs, its last line", label: "cost" },
+    use: { f12: ["background", "What a nucleus costs the kernel under the cube."] } });
+}
+
+// every record of the harvested stores and of the other forward studies, read by code for the words of FORCE
+function search() {
+  const re = new RegExp(FORCE, "i"), hits = [];
+  const kept = (dir) => fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort()
+    .map((f) => read(path.join(dir, f)));
+  const said = (r) => [r.says, r.when, r.clause, r.expected, r.because, r.why, r.task, r.decided_by, r.about?.name];
+  const count = (store, dirs) => {
+    let n = 0;
+    for (const d of dirs.filter((x) => fs.existsSync(x))) for (const r of kept(d)) {
+      n++;
+      if (said(r).some((s) => typeof s === "string" && re.test(s))) hits.push(r.id);
+    }
+    return { store, records: n };
+  };
+  const stores = [count("CIRISStudy's holon", [path.join(STORE, "store/records")]),
+    ...(CFG.also ?? []).map((a) => count(`CIRISStudy's ${path.basename(a)}`, [path.join(STORE, a, "store/records")])),
+    count("CIRISHolon's study/forward", fs.readdirSync(FWD).filter((d) => d !== EXP).sort()
+      .map((d) => path.join(FWD, d, "records")))].filter((s) => s.records);
+  if (!stores.some((s) => s.store === "CIRISStudy's holon"))
+    throw new Error("the harvested store is not there to search; name it with --store");
+  return { records: stores.reduce((s, x) => s + x.records, 0), stores, hits };
+}
+
+// ================================================================ the bench: S5K_RESULTS.md, on kernel_s5k.wasm
+function bench() {
+  const res = kernel(TIER.bench.results), md = fs.readFileSync(res, "utf8").split("\n"),
+    row = read(kernel("s5k_runs/out/row.json"));
+  const table = (head) => {
+    const i = md.findIndex((l) => head.test(l)), out = [];
+    if (i < 0) throw new Error(`${TIER.bench.results} has no table headed ${head}`);
+    for (let k = i + 2; md[k]?.startsWith("|"); k++) out.push(md[k].split("|").slice(1, -1).map((c) => c.trim()));
+    return out;
+  };
+  const asRead = table(/^\| measurement \| before any run \| read \|/);
+  const part = (start) => asRead.find((c) => c[0].startsWith(start)) ?? pick("", /./, `the table's ${start}`);
+  const from = (start, cell, re) => pick(part(start)[cell], re, `${TIER.bench.results}, ${start},`);
+  // a number of the results file is the one of the runs' own row, at the figures it is printed to
+  const same = (printed, x) => {
+    const figures = printed.split(".")[1]?.length ?? 0;
+    if (Number(printed) !== Number(x.toFixed(figures))) throw new Error(`${printed} is printed and the row has ${x}`);
+  };
+  const found = since(res, TODAY);
+  const run = [file("run", kernel("s5k_runs/out/row.json"), "the row and its bars, formed from the runs' files"),
+    file("run", res, "the record of the runs"), file("run", kernel(TIER.bench.module), "the module that was run")];
+  checks("bench", found);
+  const control = own("control", "bench.bits"), about = "the kernel's water, TIP3P cut at 6 Å, on the bench";
+  const LAW = "The law is TIP3P, a fitted model of 1983, cut at 6 Å by shifted force, at zero pressure and a step " +
+    "of 2.5 fs. It is not real water's, and it is not derived from the walk.";
+  const text = flat(res), ROW = "One of the row of six numbers by which the cube's clock freezes water";
+  const again = (p) => `Part ${p} of row5k.mjs, run again on these bytes, reads another number, or more columns ` +
+    `move it by over three of its errors.`;
+  const say = (name, id, s) => statement(`bench.${name}`, { found, about, native: { id }, ...s,
+    when: `${s.when} ${LAW}`, grounds: s.grounds ?? [...run, control] });
+
+  const [side, sideErr, rise, riseErr] = from("R1", 2, /^([\d.]+) ± ([\d.]+) \S+; ([\d.]+) ± ([\d.]+) /);
+  same(side, row.side); same(rise, row.rise);
+  say("lattice", "R1", { says: `The model's ice at 60 K has its lowest energy at a side of ${side} ± ${sideErr} Å, ` +
+    `and its cells stand ${rise} ± ${riseErr} Å apart. Its bar is held.`,
+    when: `Columns of five cells with two free ends, one laying a side. The side is the lowest point of a parabola ` +
+      `through the three lowest of seven sides, and the bar is that it lies inside the sides tried. The errors are ` +
+      `the blocks' and hold no spread between layings. The brief wrote ${part("R1")[1].split(";")[0]} before the ` +
+      `run.`,
+    wrong_if: "Part R1 of row5k.mjs, run again on these bytes, reads another side, or its lowest point lies " +
+      "outside the sides tried.",
+    numbers: [num("side", side, "Å"), num("side, its error", sideErr, "Å"), num("rise of a cell", rise, "Å"),
+      num("rise, its error", riseErr, "Å")],
+    use: { f12: ["premise", "The lattice every later reading of the bench is laid on, under the freezing that item " +
+      "28 names."] } });
+
+  const [cs, csErr, cs0, cs1] = from("R2", 2, /`c_s` ([\d.]+) ± ([\d.]+) \S+ from (\d+) to (\d+) K/);
+  const [csPct] = from("R2", 4, /held, ([\d.]+)%$/), [csBar] = from("R2", 3, /error under (\d+)% of it/);
+  const [slope] = from("R2", 2, /, ([\d.]+) of `6·K_B`/);
+  same(cs, row.c_s);
+  say("heat_ice", "R2", { says: `The heat capacity of the model's ice is ${cs} ± ${csErr} kJ/mol/K from ${cs0} to ` +
+    `${cs1} K. Its bar, an error under ${csBar}%, is held at ${csPct}%.`,
+    when: `The slope of the energy of a molecule inside, the two ends taken off, on columns of 5 and of 10 cells ` +
+      `laid ${word(row.layings)} times each. The same reading from 40 to 80 K gives ${slope} of 6 K_B, the value ` +
+      `of a rigid molecule's six quadratic freedoms. The ice is strained by 1% each way across.`,
+    wrong_if: again("R2"),
+    numbers: [num("heat capacity of the ice", cs, "kJ/mol/K"), num("its error", csErr, "kJ/mol/K"),
+      num("its error, the share of it", csPct, "%")],
+    use: { f12: ["premise", `${ROW}, read on the kernel with its bar held.`] } });
+
+  const [cl, clErr, cl0, cl1] = from("R3", 2, /^([\d.]+) ± ([\d.]+) \S+ from (\d+) to (\d+) K/);
+  const [clPct] = from("R3", 4, /^held, ([\d.]+)%/), [clBar] = from("R3", 3, /error under (\d+)% of it/);
+  same(cl, row.c_l);
+  say("heat_liquid", "R3", { says: `The heat capacity of the model's liquid is ${cl} ± ${clErr} kJ/mol/K from ` +
+    `${cl0} to ${cl1} K. Its bar, an error under ${clBar}%, is held at ${clPct}%.`,
+    when: `The slope of a least-squares line through the energy at four temperatures, on one melted column of 5 ` +
+      `cells and one of 10. A parabola through five temperatures has a slope of ${row.c_l_at[0].toFixed(5)} at 180 ` +
+      `K and ${row.c_l_at[1].toFixed(5)} at 300 K. The error takes the blocks of 2 ps as independent and holds no ` +
+      `spread between columns.`,
+    wrong_if: again("R3"),
+    numbers: [num("heat capacity of the liquid", cl, "kJ/mol/K"), num("its error", clErr, "kJ/mol/K"),
+      num("its error, the share of it", clPct, "%")],
+    use: { f12: ["premise", `${ROW}, read on the kernel with its bar held.`] } });
+
+  const D = table(/^\| `T`, K \| `D` of the halves/)
+    .map((c) => [c[0], ...pick(c[2], /^([\d.]+) ± ([\d.]+)$/, "R8's table")]);
+  D.forEach(([, d], i) => same(d, row.r8[i].D));
+  pick(part("R8")[4], /^(held at all five); held at all five$/, "R8's bars");
+  say("diffusion", "R8", { says: `The model's liquid spreads in the plane at D = ${list(D.map((r) => r[1]))} Å²/ps ` +
+    `at ${list(D.map((r) => r[0]))} K. Its two bars are held at all ${word(D.length)} temperatures.`,
+    when: "One column of 5 cells a temperature, all from one melt, each read for 400 ps in two halves. D is a " +
+      "quarter of the slope of the mean square travel in the plane. The bars are that the halves agree within a " +
+      "fifth and that the energy's own slope lies within two of its errors of 0. An error is half the halves' " +
+      "difference and holds no spread between columns.",
+    wrong_if: again("R8"),
+    numbers: D.flatMap(([T, d, e]) => [num(`D at ${T} K`, d, "Å²/ps"), num(`D at ${T} K, its error`, e, "Å²/ps")]),
+    use: { f12: ["background", "The liquid that a front of ice stands beside, under the freezing that item 28 " +
+      "names."] } });
+
+  // the heat diffusivities: a number, its error, its temperature, and the bars of a tenth it holds and misses
+  const zones = ["R4", "R4", "R5"].map((p) => `${p}, zones at (\\d+) and (\\d+) K`).join(" \\| ");
+  const three = "([\\d.]+), ([\\d.]+) and ([\\d.]+)";
+  const ends = pick(text, new RegExp(zones), "the table of the zones");
+  const alone = pick(text, new RegExp(`hot zone's heat alone \`α\` is ${three} .*? by the cold zone's alone ` +
+    `${three}\\.`), "the zones");
+  const MISS = ["the heats at the two ends are out of balance by", "the two halves of the read differ by",
+    "the error is"];
+  const OF = ["of the heat carried", "of the heat carried", "of the number"];
+  const READ = [["conduct_liquid_warm", "R4 `α_l` at 300 K", "liquid", row.alpha_l_300],
+    ["conduct_liquid_cold", "R4 `α_l` at 220 K", "liquid", row.alpha_l], ["conduct_ice", "R5", "ice", row.alpha_s]];
+  READ.forEach(([name, start, what, x], i) => {
+    const [a, e, T] = from(start, 2, /^([\d.]+) ± ([\d.]+) \S+ at ([\d.]+) K$/);
+    const bars = part(start)[4].split("; ").map((b) => pick(b, /^(held|missed), ([\d.]+)$/, `${start}'s bars`));
+    const missed = bars.map(([s, v], k) => s === "missed" && `${MISS[k]} ${v} ${OF[k]}`).filter(Boolean);
+    const [m, n] = [missed.length, bars.length].map(word), some = m === n ? `all ${n} of its` : `${m} of its ${n}`;
+    same(a, x.alpha); same(bars[0][1], x.balance); same(bars[1][1], x.halves);
+    say(name, start.slice(0, 2), { says: `The heat diffusivity of the model's ${what} reads ${a} ± ${e} Å²/ps at ` +
+      `${T} K, with ${some} bars missed: ${list(missed)}, against a tenth${missed.length > 1 ? " each" : ""}.`,
+      when: `One column of 10 cells with its two ends held at ${ends[2 * i]} and ${ends[2 * i + 1]} K, read for ` +
+        `${x.ps} ps. The error holds the scatter of the read and not what the imbalance does to the number: by the ` +
+        `hot end's heat alone it is ${alone[i]} Å²/ps and by the cold end's alone ${alone[i + 3]}.` +
+        (what === "ice" ? " The number is the column's own path's and not the bulk's." : ""),
+      wrong_if: again(start.slice(0, 2)),
+      numbers: [num("heat diffusivity", a, "Å²/ps"), num("its error", e, "Å²/ps"), num("at", T, "K"),
+        num("the heats' imbalance", bars[0][1], "of the heat carried"),
+        num("the halves' difference", bars[1][1], "of the heat carried")],
+      use: { f12: ["limit", name === "conduct_liquid_warm"
+        ? "The liquid's second reading, away from the row's temperature, with bars missed."
+        : `${ROW}, read with a bar missed.`] } });
+  });
+
+  const kept = table(/^\| `T`, K \| read, ps \| that count's mean/).map((c) => [c[0], c[5], c[1]]);
+  const temps = kept.map((c) => c[0]);
+  if (!kept.every((c) => Number(c[1]) < 0.5) || row.bound !== null)
+    throw new Error("a run of R6 stands: its statement is another one");
+  const six = row.bars.filter((b) => b.part === "R6");
+  say("no_front", "R6", { says: `The bench reads no front between ice and liquid at ${list(temps)} K. In each of ` +
+    `the ${word(kept.length)} runs the ice's middle keeps under half of its molecules in place over 100 ps, and ` +
+    `${six.some((b) => b.ok) ? "a bar is" : "both bars are"} missed.`,
+    when: `One column of 8 cells a temperature with its two ends melted, read for ` +
+      `${list([...new Set(kept.map((c) => c[2]))])} ps. The five are one column for their first 60 ps. A molecule ` +
+      `stays when it ends a window of 100 ps within 1 Å of where it began. The program leaves a run out when the ` +
+      `middle's share is under a half.`,
+    wrong_if: "Part R6 of row5k.mjs, run again on these bytes, reads a run whose ice keeps half of its middle or " +
+      "more.",
+    numbers: [...kept.map(([T, p]) => num(`the middle's share that stays at ${T} K`, p, "of its molecules")),
+      num("bars held", six.filter((b) => b.ok).length, "bars", six.length)],
+    use: { f12: ["limit", "Item 28 asks for freezing. No rate of a front stands on the bench, so none of it is " +
+      "read."] } });
+
+  const parts = [...new Set(row.bars.map((b) => b.part))].sort().map((p) => {
+    const b = row.bars.filter((x) => x.part === p);
+    return { p, of: b.length, missed: b.filter((x) => !x.ok).length };
+  });
+  const [formed, heldBars] = pick(text, /Of the (\d+) bars formed (\d+) are held/, TIER.bench.results).map(Number);
+  if (formed !== row.bars.length || heldBars !== row.bars.filter((b) => b.ok).length)
+    throw new Error("the two counts of the bars differ");
+  say("bars", "R1 to R6 and R8", { what: "instrument", about: "the bars of the bench's readings",
+    says: `Of the ${formed} bars formed on the bench's readings ${heldBars} are held and ${formed - heldBars} are ` +
+      `missed: ${list(parts.filter((x) => x.missed).map((x) => `${x.missed} of ${x.p}'s ${x.of}`))}. ` +
+      `${list(parts.filter((x) => !x.missed).map((x) => x.p))} hold theirs.`,
+    when: "R1 is the lattice, R2 and R3 the heat capacities of the ice and of the liquid, R4 and R5 the heat " +
+      "diffusivities of the liquid and of the ice, R6 the fronts and R8 the liquid's diffusion. The bars are the " +
+      "brief's section 6, written before the runs. The bars of the parts that no run reaches are not formed.",
+    wrong_if: "row5k.mjs read, on the same runs' files, forms another count of bars held.",
+    numbers: [num("bars held", heldBars, "bars", formed), ...parts.map((x) => num(`${x.p}, bars ` +
+      `held`, x.of - x.missed, "bars", x.of))],
+    use: { f12: ["background", "What of the cube's row is read as its brief asks, and what is not."] } });
+
+  say("melting_owed", "R7 and R9", { kind: "question", about: "where the kernel's water, TIP3P cut at 6 Å, melts",
+    says: "At what temperature does the model's ice melt, and what heat does it take? The bench reads neither, so " +
+      "its row of six numbers holds four.",
+    when: `Both are read from fronts between ice and liquid, and none of the ${word(kept.length)} runs holds one.`,
+    grounds: [own("rests_on", "bench.no_front", "why neither is read"), ...run.slice(0, 2)],
+    wrong_if: "A run on record reads the melting temperature or the heat of melting of the kernel's water on this " +
+      "module.",
+    decided_by: "Four runs or more whose ice keeps half of its middle through the read, each with a front's rate " +
+      "over three of its errors.",
+    use: { f12: ["limit", "The cube's clock freezes water by a row of six numbers. Without these two it runs on " +
+      "real water's row."] } });
+  link("bench.no_front", "led_to", "bench.melting_owed", "No run holds a front, so the temperature and the heat " +
+    "that a front gives are left open.");
+}
+
+// ================================================================ the exact solve: kernel_s4e.wasm
+// an electron's charge times a bohr, in debye, by the constants of 2018
+const DEBYE = 1.602176634e-19 * 5.29177210903e-11 * 299792458 / 1e-21;
+function exact(mod) {
+  const X = load(mod), brief = kernel("briefs/EXACT.md");
+  const bent = () => {
+    X.e_init();
+    if (X.e_bent(8, 16, 1, 1, 1.5, 1.0) !== 1) throw new Error(`e_bent is refused with code ${X.e_why()}`);
+  };
+  bent();
+  const x = X.e_arm_x(), z = X.e_arm_z(), dipole = [0, 1, 2].map((k) => X.e_dipole(k));
+  const w = { electrons: X.e_electrons(), orbitals: X.e_orbitals(), determinants: X.e_dets(),
+    energy_hartree: X.e_energy(), residual: X.e_resid(), arm_x_bohr: x, arm_z_bohr: z,
+    arm_bohr: Math.sqrt(x * x + z * z), angle_degrees: 2 * Math.atan2(x, z) * 180 / Math.PI,
+    charge_of_a_hydrogen_e: X.e_charge(), dipole_e_bohr: dipole,
+    dipole_debye: Math.sqrt(dipole.reduce((s, d) => s + d * d, 0)) * DEBYE, solves: X.e_solves() };
+  const seen = evidence("exact_read.json", { reads: `engine/kernel/${TIER.exact.module}`, module_sha256: sha(mod),
+    calls: "e_init(), e_bent(8, 16, 1, 1, 1.5, 1.0)", water: w });
+  const found = since(kernel(TIER.exact.results), read(seen).day);
+  checks("exact", found);
+  const control = own("control", "exact.bits");
+  const run = [file("run", seen, "make_records.mjs's reading of the module's exports"),
+    file("run", mod, "the module that was read"), control];
+  // the measured molecule, as the brief names it
+  const MEASURED = new RegExp(["measured ([\\d.]+) bohr", "its angle [\\d.]+° against ([\\d.]+)°",
+    "and its dipole [\\d.]+ D against ([\\d.]+?)\\.? "].join(", "));
+  const real = fs.existsSync(brief) && MEASURED.exec(flat(brief));
+  const [rArm, rAngle, rDipole] = real ? real.slice(1) : [];
+  const BASIS = "The basis is STO-3G, declared: three Gaussians a shell. The answer is exact in that basis and " +
+    "nowhere else, and the nuclei stand still.";
+  const arm = w.arm_bohr.toFixed(5), angle = w.angle_degrees.toFixed(3);
+  const q = w.charge_of_a_hydrogen_e.toFixed(4), mu = w.dipole_debye.toFixed(3);
+  const ten = own("rests_on", "nucleus.charge", "the nuclei's charges and the count of electrons");
+  const atom = "water's electrons solved in the kernel, in the basis STO-3G";
+
+  statement("exact.electrons", { found, about: atom,
+    says: `The kernel solves water's ${w.electrons} electrons at once over ${w.determinants} arrangements in ` +
+      `${w.orbitals} orbitals, and drops no term of their repulsion. The lowest energy is ` +
+      `${w.energy_hartree.toFixed(9)} hartree in the declared basis.`,
+    when: `${BASIS} The three nuclei stand at the shape the kernel finds. The residual of the state is ` +
+      `${plain(w.residual)}.`,
+    grounds: [...run, ten],
+    wrong_if: "Another solve of the same electrons in the same basis at the same shape finds a lower state, or " +
+      "another energy past the rounding.",
+    numbers: [num("electrons", w.electrons, "electrons"), num("orbitals", w.orbitals, "orbitals"),
+      num("arrangements", w.determinants, "determinants"), num("energy", w.energy_hartree.toFixed(9), "hartree"),
+      num("residual of the state", plain(w.residual), "hartree")],
+    native: { id: "X2, X3", label: "whole numbers; the gate's own matrix" },
+    use: { f12: ["premise", "The atom's tier under the cube's water: ten electrons solved natively in the kernel " +
+      "from the nuclei the words give."] } });
+  statement("exact.shape", { found, about: atom,
+    says: `In the declared basis water's energy is lowest with each hydrogen ${arm} bohr from the oxygen and ` +
+      `${angle} degrees between the two.`,
+    when: `${BASIS} The shape is found by Newton's steps on the kernel's own energy, from (1.5, 1.0) bohr.` +
+      (real ? ` The measured molecule has ${rArm} bohr and ${rAngle} degrees.` : ""),
+    grounds: [...run, ten, real && file("source", brief, "the measured shape")],
+    wrong_if: "e_bent from another start settles on another shape, or a solve at another shape in this basis reads " +
+      "a lower energy.",
+    numbers: [num("arm", arm, "bohr"), num("angle", angle, "degrees"), num("arm, across", x.toFixed(6), "bohr"),
+      num("arm, along the axis", z.toFixed(6), "bohr"),
+      ...(real ? [num("arm, measured", rArm, "bohr"), num("angle, measured", rAngle, "degrees")] : [])],
+    native: { id: "X6", label: "the shape" },
+    use: { f12: ["premise", "The shape the kernel's own law of water takes in the place of TIP3P's."] } });
+  statement("exact.charge", { found, about: atom,
+    says: `In the declared basis each hydrogen of water carries ${q} e and the molecule's dipole is ${mu} debye.`,
+    when: `${BASIS} The charge is the one a site must carry for the three sites to have the solve's dipole, at the ` +
+      "shape the kernel finds." + (real ? ` The measured dipole is ${rDipole} debye.` : ""),
+    grounds: [...run, own("rests_on", "exact.shape", "the shape it is read at"),
+      real && file("source", brief, "the measured dipole")],
+    wrong_if: "Another solve of the same electrons in the same basis at the same shape reads another dipole past " +
+      "the rounding.",
+    numbers: [num("charge of a hydrogen", q, "e"), num("dipole", mu, "debye"),
+      ...(real ? [num("dipole, measured", rDipole, "debye")] : [])],
+    native: { id: "X6", label: "the shape" },
+    use: { f12: ["premise", "The charge the kernel's own law of water takes in the place of TIP3P's."] } });
+  statement("exact.basis_owed", { found, kind: "question", about: "water's electrons outside the declared basis",
+    says: "What shape, charge and dipole do water's ten electrons take without the declared basis? The kernel " +
+      "solves them in STO-3G alone, so the basis stays declared.",
+    when: "The size of the difference is read against the measured molecule" +
+      (real ? `: ${rArm} bohr, ${rAngle} degrees and ${rDipole} debye.` : "."),
+    grounds: [own("rests_on", "exact.shape", "the shape in the basis"),
+      own("rests_on", "exact.charge", "the charge in the basis"), run[0]],
+    wrong_if: "A record holds the kernel's solve of water in a larger basis.",
+    decided_by: "The same solve in larger bases, until the shape and the dipole stand still from one to the next, " +
+      "beside the measured molecule.",
+    native: { id: "EXACT.md, section 2", label: "owed upward" },
+    use: { f12: ["limit", "The atom's tier under the cube's water is exact in a declared basis alone, and the " +
+      "basis is what it owes upward."] } });
+  link("exact.shape", "led_to", "exact.basis_owed", "The shape stands off the measured molecule's, and the basis " +
+    "is what is declared in it.");
+
+  const clock = standing("exact_time.json", OPT.time, { module_sha256: sha(mod) },
+    () => ({ solve: timed(() => X.e_solve(), 25, 1), shape: timed(bent, 5, 1), ...machine() }));
+  const t = read(clock), ms = (v) => v.toFixed(2);
+  statement("exact.time", { found: since(clock, t.day), what: "instrument", about: `${TIER.exact.module}, water`,
+    says: `The kernel solves water's ten electrons in ${ms(t.solve.median_ms)} ms, and finds the molecule's shape ` +
+      `in ${ms(t.shape.median_ms)} ms.`,
+    when: `${onMachine(t)} Each time is a median, of ${t.solve.rounds} solves at the shape found and of ` +
+      `${t.shape.rounds} searches from (1.5, 1.0) bohr. They are this machine's on that day and hold for no other.`,
+    grounds: [file("run", clock, "the timing"), file("run", mod, "the module that was timed"), control],
+    wrong_if: "The same rounds on this machine and these bytes, with no other work running, read medians over the " +
+      "highest here.",
+    numbers: [num("one solve, median", ms(t.solve.median_ms), "ms"),
+      num("one solve, highest", ms(t.solve.highest_ms), "ms"),
+      num("the shape, median", ms(t.shape.median_ms), "ms"), num("the shape, highest", ms(t.shape.highest_ms), "ms")],
+    native: { id: "X9", label: "cost" },
+    use: { f12: ["background", "What water's electrons cost the kernel under the cube."] } });
+}
+
+// ================================================================ the molecule's law: kernel_s5l.wasm
+function law(mod) {
+  const X = load(mod), D = new DataView(X.memory.buffer), B = new Uint8Array(X.memory.buffer);
+  // the bank of molecules and the dimers, where LAW.md's part B1 lays them
+  const BANK = 0x53F0100, DIMERS = 0x53F1000, size = D.getInt32(BANK + 4, true), n = D.getInt32(DIMERS, true);
+  const rec = (k) => BANK + 32 + size * k, f64 = (p) => D.getFloat64(p, true);
+  if (D.getInt32(rec(1) + 4, true) !== 125) throw new Error("record 1 holds other columns than its six");
+  const fnv = (p, len) => BigInt.asIntN(64, B.subarray(p, p + len)
+    .reduce((h, b) => BigInt.asUintN(64, (h ^ BigInt(b)) * 0x100000001b3n), 0xcbf29ce484222325n));
+  const h0 = fnv(rec(0), size), h1 = fnv(rec(1), size), hd = fnv(DIMERS, 64 + 144 * n);
+  const ok = (taken, call) => { if (!taken) throw new Error(`${call} is refused with code ${X.l_why()}`); };
+  const take = (k, off, h) => ok(X.l_law(k, off, h) === 0, `l_law(${k}, ${off})`);
+  const energies = (off) => {   // kJ/mol a dimer, the columns of off left out
+    X.m_boot(); take(1, off, h1);
+    return Array.from({ length: n }, (_, k) => {
+      ok(X.l_dimer(k, 0, 0, 0, hd) === 1, `l_dimer(${k})`);
+      return X.m_e_pot();
+    });
+  };
+  X.m_boot(); X.k_reset();
+  const boot = X.l_digest();
+  take(1, 1, h1); take(0, 0, h0);
+  const back = X.l_digest() === boot;
+  const served = path.join(ROOT, "conformance/water_observatory/compare0/served.json");
+  const rows = read(served).rows, U = f64(rec(1) + 32);
+  if (rows.length !== n) throw new Error(`${n} dimers in the kernel and ${rows.length} in the engine's record`);
+  // a column alone: the mask of the others
+  const ALONE = { wall_oo: 121, wall_oh: 117, wall_hh: 109, contact_ho: 93, contact_hh: 61 };
+  const columns = Object.entries(ALONE).map(([name, off]) => {
+    const e = energies(off), d = e.map((v, k) => Math.abs(v / U - rows[k][name]));
+    return { name, off, largest_difference_hartree: Math.max(...d), at: rows[d.indexOf(Math.max(...d))].node };
+  });
+  const six = energies(0), exactly = rows.map((r) => r.de_exact * U), lowest = (e) => e.indexOf(Math.min(...e));
+  const low = (e) => ({ kj_mol: e[lowest(e)], at: rows[lowest(e)].node });
+  const under_zero = (e) => e.filter((x) => x < 0).length;
+  const sites = [0, 1, 2].map((s) => [D.getInt32(rec(1) + 8 + 8 * s, true), D.getInt32(rec(1) + 12 + 8 * s, true)]);
+  // the masses as the step reads them, from the molecule's table, and as the module's own copy of S3c counts them
+  const masses = [0, 1, 2].map((s) => f64(0x1E8F900 + 32 + 8 * s));
+  sites.forEach(([z, a], s) => {
+    if (X.c3_nucleus(z, a) !== 1 || X.c3_mass() !== masses[s]) throw new Error(`site ${s}'s mass is not the count's`);
+  });
+  const mol = { nuclei: sites, masses_u: masses, charge_of_a_hydrogen_e: f64(rec(1) + 88),
+    arm_bohr: f64(rec(1) + 120), kj_mol_a_hartree: U };
+  const seen = evidence("law_read.json", { reads: `engine/kernel/${TIER.law.module}`, module_sha256: sha(mod),
+    record_1_fnv: BigInt.asUintN(64, h1).toString(16), molecule: mol, law_0_back: back, dimers: n, columns,
+    six: { lowest: low(six), at_the_exact_lowest_kj_mol: six[lowest(exactly)], under_zero: under_zero(six) },
+    exact: { lowest: low(exactly), under_zero: under_zero(exactly) }, six_kj_mol: six });
+  const L = read(seen), found = since(kernel(TIER.law.results), L.day);
+  checks("law", found);
+  const control = own("control", "law.bits");
+  const run = [file("run", seen, "make_records.mjs's reading of the module's exports"),
+    file("run", mod, "the module that was read"), control];
+  const engine = file("source", served, "the engine's record: its seven columns and the exact answer a dimer");
+  const solved = has(`${EXP}.exact.shape`) && has(`${EXP}.exact.charge`);
+  const REGIME = "Record 1 is one rigid molecule at one shape with one fixed charge a site, and two molecules at a " +
+    `time. Its ${solved ? "walls and contacts" : "shape, charge, walls and contacts"} are the engine's record in ` +
+    "the minimal basis STO-3G, kept declared.";
+  const largest = Math.max(...columns.map((c) => c.largest_difference_hartree)), kj = (e) => e.toFixed(3);
+
+  const shape = own("rests_on", "exact.shape", "the arm and the angle");
+  const charge = own("rests_on", "exact.charge", "the charge");
+  if (shape && charge) statement("law.molecule", { found,
+    about: "record 1 of the kernel's bank of molecules, water from the tiers below",
+    says: `The kernel's own water takes its masses, ${list(masses.map(String))}, from the count of closed sets. ` +
+      `Each hydrogen carries ${mol.charge_of_a_hydrogen_e.toFixed(4)} e and stands ${mol.arm_bohr.toFixed(5)} bohr ` +
+      `from the oxygen, as the exact solve gives them.`,
+    when: `${REGIME} The kernel boots on TIP3P, and a call lays this record in its place.`,
+    grounds: [...run, own("rests_on", "nucleus.mass", "the masses by the count"), shape, charge],
+    wrong_if: "The record's charge or shape is not kernel_s4e.wasm's own solve by bits, or a mass is not the " +
+      "count's.",
+    numbers: [num("mass of the oxygen", masses[0], "u"), num("mass of a hydrogen", masses[1], "u"),
+      num("charge of a hydrogen", mol.charge_of_a_hydrogen_e.toFixed(6), "e"),
+      num("arm", mol.arm_bohr.toFixed(6), "bohr")],
+    native: { id: "L4", label: "the law's words" },
+    use: { f12: ["premise", "The cube's water on numbers from the tiers below it: the masses, the shape and the " +
+      "charge."] } });
+  else left.push("law.molecule (its shape and its charge rest on the exact group, which is not on record)");
+  if (back) statement("law.tip3p_back", { found, what: "instrument", about: `${TIER.law.module}, its two records`,
+    says: "TIP3P comes back bit for bit after the kernel's own water has been laid in its place.",
+    when: "The digest of every word the law writes is the boot's after record 1 and then record 0 are laid.",
+    grounds: run, wrong_if: "l_digest after l_law(1) and l_law(0) reads another number than at the boot.",
+    native: { id: "L3", label: "law 0 comes back" },
+    use: { f8: ["test", "The new tier leaves the older law's words as they were, so what was read on them " +
+      "stands."] } });
+  else left.push("law.tip3p_back (the digest is not the boot's)");
+  statement("law.reprint", { found, about: "record 1's walls and contacts",
+    says: `The kernel's three walls and two contacts reprint the engine's record at its ${n} pairs of molecules. ` +
+      `The largest difference over ${columns.length * n} numbers is ${largest.toExponential(1)} hartree.`,
+    when: `${REGIME} Each column is laid alone and read as the energy of the pair, against a print of 13 figures. ` +
+      `The field's column holds a cut here and none in the record, and is not compared by this reading.`,
+    grounds: [...run, engine],
+    wrong_if: "One of the five columns, laid alone, stands further from its print than the difference named.",
+    numbers: columns.map((c) => num(`${c.name}, largest difference`, plain(c.largest_difference_hartree), "hartree")),
+    native: { id: "L5", label: "the reprint" },
+    use: { f12: ["premise", "The kernel computes the engine's pair columns natively, where the cube's water ran on " +
+      "TIP3P's alone."] } });
+  statement("law.six_columns", { found, about: "record 1's six pair columns together",
+    says: `With six of the record's seven pair columns the kernel's own water is lowest at ` +
+      `${kj(L.six.lowest.kj_mol)} kJ/mol over the record's ${n} pairs of molecules. The exact answer in the same ` +
+      `basis is lowest at ${kj(L.exact.lowest.kj_mol)} kJ/mol, and at that pair the six columns read ` +
+      `${kj(L.six.at_the_exact_lowest_kj_mol)}.`,
+    when: `${REGIME} The seventh column, charge transfer, is not in this law. The two lowest pairs are ` +
+      `${L.six.lowest.at} and ${L.exact.lowest.at}. The energies are of two molecules alone and not of a liquid.`,
+    grounds: [...run, engine],
+    wrong_if: "The module's six columns together read another lowest energy over these pairs.",
+    numbers: [num("lowest energy, six columns", kj(L.six.lowest.kj_mol), "kJ/mol"),
+      num("lowest energy, exact in the basis", kj(L.exact.lowest.kj_mol), "kJ/mol"),
+      num("six columns at the exact answer's lowest pair", kj(L.six.at_the_exact_lowest_kj_mol), "kJ/mol"),
+      num("pairs under zero, six columns", L.six.under_zero, "pairs", n),
+      num("pairs under zero, exact in the basis", L.exact.under_zero, "pairs", n)],
+    native: { id: "LAW.md, section 2", label: "the six pair columns alone hold no hydrogen bond" },
+    use: { f12: ["limit", "The six columns are short of the exact answer, so no liquid and no ice of the cube is " +
+      "read on this law."] } });
+  statement("law.transfer_owed", { found, kind: "question", about: "the seventh column of the kernel's own water",
+    says: "What does charge transfer between two molecules add to the kernel's own water? The engine's record " +
+      "holds it as a seventh column and the kernel's law does not.",
+    when: REGIME, grounds: [own("rests_on", "law.six_columns", "what the six columns read"), engine],
+    wrong_if: "The module read here holds the charge-transfer column.",
+    decided_by: `The seventh column in the kernel's pass, and its reprint of the record at the ${n} pairs.`,
+    native: { id: "LAW.md, section 3, item 1", label: "the table next" },
+    use: { f12: ["limit", "The cube's water runs on TIP3P, and this column is what the kernel's own water lacks " +
+      "beside the engine's record."] } });
+  link("law.six_columns", "led_to", "law.transfer_owed", "The six columns are short of the exact answer, and the " +
+    "record's seventh is the one left out.");
+
+  const log = kernel("s5l_runs/out/cost.txt");
+  if (!fs.existsSync(log)) { left.push("law.cost (engine/kernel/s5l_runs/out/cost.txt is absent)"); return; }
+  const runs = fs.readFileSync(log, "utf8").trim().split("\n").map((l) => pick(l,
+    /^cost .*cold0_ms=([\d.]+) cold1_ms=([\d.]+) law1_over_law0=([\d.]+)/, "cost.txt").map(Number));
+  const mid = (k) => runs.map((r) => r[k]).sort((a, b) => a - b)[runs.length >> 1];
+  statement("law.cost", { found: since(log, TODAY), what: "instrument", about: "a step of the kernel's own water",
+    says: `The kernel steps 1,200 molecules of its own water in ${mid(1).toFixed(1)} ms on one thread, ` +
+      `${mid(2).toFixed(2)} times what a step of TIP3P takes.`,
+    when: `${REGIME} The median of ${word(runs.length)} processes, in seconds of processor, on one machine shared ` +
+      `with other work: a column of ice held at 1 K, 40 steps under each law. The law has six of its seven columns.`,
+    grounds: [file("run", log, "the processes' lines"), file("run", kernel("step_time5l.mjs"), "what times them"),
+      file("run", mod, "the module that was timed"), control],
+    wrong_if: "step_time5l.mjs, run again on this machine with no other work running, reads a longer step than the " +
+      "longest here.",
+    numbers: [num("a step, the kernel's own water", mid(1).toFixed(2), "ms"),
+      num("a step, TIP3P", mid(0).toFixed(2), "ms"), num("the first over the second", mid(2).toFixed(3), "times"),
+      num("the longest of the processes", Math.max(...runs.map((r) => r[1])).toFixed(2), "ms")],
+    native: { id: "LAW.md, FM2", label: "cost" },
+    use: { f12: ["background", "What the cube's water costs a step on numbers from the tiers below it."] } });
+}
+
+// ================================================================ the trial of a pair: s4p_runs/trial
+// One hydrogen bond between two waters, solved from end to end in the steps the kernel is to take (PAIR.md). The
+// numbers are the logs' and the engine's record's, in hartree.
+const OBSERVATORY = path.join(ROOT, "conformance/water_observatory");
+function pairTrial(dir) {
+  const T = (f) => path.join(dir, f), text = (f) => flat(T(f)), node = "linear_R2.9";
+  const sectorAt = path.join(OBSERVATORY, `ct1/sector_${node}.json`), wholeAt = path.join(OBSERVATORY,
+    `ct2/gd0_${node}.json`), sector = read(sectorAt), whole = read(wholeAt);
+  const unit = read(path.join(OBSERVATORY, "compare0/references.json")).constants
+    .hartree_kj_per_mol.value;
+  const found = since(T("solve.txt"), TODAY);
+  const S = text("solve.txt"), one = (re) => pick(S, re, "solve.txt");
+  const [strings] = one(/, (\d+) strings/), [hl] = one(/E_HL (-[\d.]+)/);
+  const state = (name) => one(new RegExp(`${name}: E (-[\\d.]+) residual (\\S+) passes (\\d+) in ([\\d.]+) s`));
+  const [no, noLeft, noPasses] = state("E_no"), [ex, exLeft, exPasses] = state("E");
+  const [passMs, passes, wholeS] = one(/a pass (\d+) ms, (\d+) passes, whole ([\d.]+) s/);
+  const E = [["the two clouds brought together unchanged", hl, sector.e_hl_undeformed],
+    ["no electron crossing", no, sector.e_noct], ["the lowest of all", ex, whole.e_full]];
+  const off = Math.max(...E.map(([, a, b]) => Math.abs(Number(a) - b)));
+  if (off > 1e-10) throw new Error(`the trial's energies stand ${off} hartree off the record`);
+  const dets = Number(strings) ** 2;
+  if (dets !== whole.n_det) throw new Error("the trial and the record count other arrangements");
+  const WHERE = `The two waters stand with their oxygens ${sector.r_oo_angstrom} Å apart, the record's ${node}, in ` +
+    `the basis STO-3G, which is declared. `;
+  const WHAT = "The trial is a JavaScript program round a pass typed by hand in WebAssembly, and no module of the " +
+    "kernel. Each water's own state and the integrals come from the engine's crates, so the trial tests the solve " +
+    "that follows them.";
+  const run = [file("run", T("solve.txt"), "the solve's log"), file("run", T("solve.mjs"), "the solve"),
+    file("run", T("lib_pass.mjs"), "the lists the pass reads"), file("run", T("pass.wat"), "the pass"),
+    file("run", T("start.rs"), "what writes the starting point from the engine's crates")];
+  const engine = [file("source", sectorAt, "the engine's record with no electron crossing"),
+    file("source", wholeAt, "the engine's record of the whole space")];
+
+  const P = text("pass.txt"), all = (t, re) => [...t.matchAll(re)].map((m) => Number(m[1]));
+  const least = all(P, /least pass ([\d.]+)/g).sort((a, b) => a - b), median = least[least.length >> 1];
+  const [n, a, miss, entry] = pick(P,
+    /dense check, (\d+) orbitals, (\d+) a spin: worst miss (\S+) largest entry (\S+)/, "pass.txt");
+  statement("pair_trial.pass", { found, what: "instrument", about: "one pass of the pair's Hamiltonian, on trial",
+    says: `One pass of the pair's Hamiltonian over ${big(dets)} arrangements, typed by hand in WebAssembly, takes ` +
+      `${median.toFixed(0)} ms on one thread.`,
+    when: `The median of the ${word(least.length)} processes in the log, on one machine shared with other work. ` +
+      `Against a dense matrix built by the rules for determinants at ${n} orbitals and ${a} electrons a spin the ` +
+      `pass's largest miss is ${Number(miss).toExponential(1)} where the largest entry is ` +
+      `${Number(entry).toFixed(1)}.`,
+    grounds: [file("run", T("pass.txt"), "the timing and the dense check"), file("run", T("pass.wat"), "the pass"),
+      file("run", T("pass.mjs"), "what times and checks it"), file("run", T("lib_pass.mjs"), "the lists it reads")],
+    wrong_if: "pass.mjs, run again on this machine with no other work running, reads a median over the highest " +
+      "here or a miss over 1e-14 on the dense case.",
+    numbers: [num("a pass, median", median.toFixed(1), "ms"), num("a pass, lowest", least[0].toFixed(1), "ms"),
+      num("a pass, highest", least.at(-1).toFixed(1), "ms"), num("arrangements", dets, "determinants"),
+      num("largest miss on the dense case", plain(Number(miss)), "hartree")],
+    native: { id: "PAIR.md, section 2", label: "the pass, on trial" },
+    use: { f12: ["background", "The cost that sizes a pair of waters in the kernel."] } });
+
+  const line = ["(\\d+)\\+(\\d+) orbitals", "(\\d+) a spin", "(\\d+) strings: shears (\\d+)",
+    "rows moved (\\d+); worst miss of the minors (\\S+) of (\\S+); transpose (\\S+)"].join(", ");
+  const rows = [...text("shears.txt").matchAll(new RegExp(line, "g"))].map((m) => m.slice(1));
+  const last = rows.at(-1), worst = Math.max(...rows.map((r) => Number(r[6])));
+  if (Number(last[3]) !== Number(strings)) throw new Error("the shears were not read at the pair's own size");
+  statement("pair_trial.shears", { found, what: "instrument", about: "a change of the pair's orbitals, on trial",
+    says: `A change of the pair's orbitals acts on a state of ${big(last[3])} strings a spin as ${last[4]} shears ` +
+      `of its rows, within ${worst.toExponential(1)} of the determinants' minors.`,
+    when: `Read at ${word(rows.length)} sizes, up to ${last[0]} orbitals a molecule and ${last[2]} electrons a ` +
+      `spin. One application moves ${big(last[5])} rows. The transpose is met within ` +
+      `${Math.max(...rows.map((r) => Number(r[8]))).toExponential(1)}.`,
+    grounds: [file("run", T("shears.txt"), "the reading"), file("run", T("shears.mjs"), "the program")],
+    wrong_if: "shears.mjs, run again, reads a miss over 1e-14 at one of the sizes.",
+    numbers: [num("shears", last[4], "shears"), num("rows moved", last[5], "rows"),
+      num("largest miss of a minor", plain(worst), "of 1")],
+    native: { id: "PAIR.md, choice 2", label: "shears" },
+    use: { f12: ["background", "The step that gives the kernel the product of two waters and the space with no " +
+      "crossing from one triangle."] } });
+
+  statement("pair_trial.energies", { found, about: "one hydrogen bond between two waters, on trial",
+    says: `A trial of the kernel's solve of a pair gives the three energies of one hydrogen bond between two ` +
+      `waters as the engine's record has them. The largest difference is ${off.toExponential(1)} hartree, and the ` +
+      `record is printed to 1e-10.`,
+    when: `${WHERE}${WHAT} It stops at a residual of 2^-18, ${(2 ** -18).toExponential(1)} hartree, and the ` +
+      `record's solves at 1e-8. An energy's own miss goes as the residual's square.`,
+    grounds: [...run, ...engine, own("control", "pair_trial.pass"), own("control", "pair_trial.shears")],
+    wrong_if: "solve.mjs, run again on what start.rs writes for this pair, reads an energy over 1e-10 hartree off " +
+      "the record's.",
+    numbers: [...E.flatMap(([what, x, r]) => [num(`energy, ${what}`, x, "hartree"),
+      num(`${what}, its difference from the record`, plain(Number(x) - r), "hartree")]),
+      num("arrangements", dets, "determinants"), num("residual, no electron crossing", plain(Number(noLeft)),
+        "hartree"), num("residual, the lowest of all", plain(Number(exLeft)), "hartree")],
+    native: { id: "PAIR.md, section 2", label: "the whole solve on trial" },
+    use: { f12: ["premise", "The pair is where the kernel's law of water takes its constants, and this is the " +
+      "solve that is to give them in the kernel."] } });
+
+  const alone = sector.e_a0 + sector.e_b0, mha = (x) => (1e3 * x).toFixed(3);
+  const step = [hl - alone, no - hl, ex - no], sum = ex - alone, share = (100 * step[2] / sum).toFixed(0);
+  statement("pair_trial.steps", { found, about: "one hydrogen bond between two waters, step by step",
+    says: `In the declared basis this bond holds two waters by ${mha(sum)} thousandths of a hartree, ` +
+      `${(sum * unit).toFixed(2)} kJ/mol. The two clouds brought together unchanged give ${mha(step[0])}, each ` +
+      `bending to the other ${mha(step[1])}, and an electron crossing between them ${mha(step[2])}.`,
+    when: `${WHERE}Each step is the difference of two adjacent energies of the pair, each state allowed one thing ` +
+      `more than the one before. The two waters alone are the engine's record's, ${sector.e_a0} hartree each. A ` +
+      `crossing is an electron of one water in an orbital of the other, by the split of the orbitals the record ` +
+      `makes.`,
+    grounds: [own("rests_on", "pair_trial.energies", "the pair's three energies"), run[0], engine[0]],
+    wrong_if: "A solve of the same pair in the same basis reads one of the four energies over 1e-9 hartree off.",
+    numbers: [num("the whole", mha(sum), "thousandths of a hartree"),
+      num("the whole, a mole", (sum * unit).toFixed(3), "kJ/mol"),
+      num("the clouds unchanged", mha(step[0]), "thousandths of a hartree"),
+      num("each bending to the other", mha(step[1]), "thousandths of a hartree"),
+      num("an electron crossing", mha(step[2]), "thousandths of a hartree"),
+      num("an electron crossing, over the whole", share, "%")],
+    native: { id: "PAIR.md, section 1", label: "the four states and the law's columns" },
+    use: { f12: ["premise", "Each step is a kind of column in the kernel's law of water: the field with the walls, " +
+      "the contacts, and charge transfer. The law's constants are remainders of the tier below, read off these " +
+      "steps."] } });
+
+  const cpu = sector.cpu_seconds + whole.cpu_seconds;
+  statement("pair_trial.cost", { found, what: "instrument", about: "one hydrogen bond between two waters, on trial",
+    says: `The trial solves this bond in ${wholeS} s on one thread. The engine's record took ` +
+      `${big(Math.round(cpu))} processor seconds for the same two states.`,
+    when: `The trial makes ${passes} passes of ${passMs} ms, ${noPasses} for the state with no crossing, ` +
+      `${exPasses} for the lowest and one for the product. The record's solves ran on ${sector.threads} threads of ` +
+      `another machine and to a smaller residual, 1e-8 against ${(2 ** -18).toExponential(1)} hartree. The two ` +
+      `differ in method, in stop and in machine. The trial's times are one run's, on a machine shared with other ` +
+      `work.`,
+    grounds: [run[0], ...engine, own("rests_on", "pair_trial.energies", "both give the same energies")],
+    wrong_if: "solve.mjs, run again on this machine with no other work running, takes longer than here.",
+    numbers: [num("the whole solve", wholeS, "s"), num("passes", passes, "passes"), num("a pass", passMs, "ms"),
+      num("the engine's record, no crossing", sector.cpu_seconds, "processor seconds"),
+      num("the engine's record, the whole space", whole.cpu_seconds, "processor seconds")],
+    native: { id: "PAIR.md, section 6", label: "cost" },
+    use: { f12: ["background", "What a pair of waters costs in the kernel's own steps, which sizes the 65 pairs " +
+      "the law is read from."] } });
+
+  const brief = kernel("briefs/PAIR.md");
+  statement("pair_trial.map_owed", { found, kind: "question",
+    about: "the 65 pairs of waters behind the molecule's law",
+    says: "What do the engine's 65 pairs of waters read when a module of the kernel solves them, with its own " +
+      "integrals and its own state of each water? One pair is solved on trial and none in a module.",
+    when: `The trial's one pair is ${node}. The basis stays declared.`,
+    grounds: [own("rests_on", "pair_trial.energies", "what one pair reads"), file("source", brief, "the build")],
+    wrong_if: "A module of the kernel on record holds the 65 pairs.",
+    decided_by: "The module of PAIR.md held to its referee by bits, and its energies of the 65 pairs beside the " +
+      "engine's record.",
+    native: { id: "PAIR.md, section 7", label: "tasks" },
+    use: { f12: ["limit", "Until the kernel solves the pairs, the walls, the contacts and the charge transfer of " +
+      "its water are the engine's record."] } });
+  link("pair_trial.energies", "led_to", "pair_trial.map_owed", "One pair on trial meets the record, and the other " +
+    "64 and the module are what is left.");
+}
+
+// ================================================================ the trial of the fit: s5x_runs/trial
+function crossingTrial(dir) {
+  const log = path.join(dir, "fit.txt"), prog = path.join(dir, "fit.mjs"), F = flat(log);
+  const got = (re) => pick(F, re, "fit.txt").map(Number), found = since(log, TODAY);
+  const three = "\\[? ?([\\d.]+), ([\\d.]+), ([\\d.]+) \\]";
+  const wall = got(new RegExp(`a: ${three.replace("\\[? ?", "\\[ ")} \\} record \\[ ([\\d.]+), [\\d.]+, ([\\d.]+), ` +
+    `[\\d.]+, ([\\d.]+),`));
+  const [nodes, table] = got(/the table against ct_table at (\d+) pairs, worst (\S+) ;/);
+  const [mine, , exact] = got(/held out: \[ (-[\d.]+), (-[\d.]+), (-[\d.]+) \]/);
+  const f = "([\\d.]+)", four = `${f}, ${f}, ${f}, ${f}`;
+  const c = got(new RegExp(`contacts \\[ [\\d.]+, ${four}, [\\d.]+, [\\d.]+ \\] record \\[ ${four} \\]`));
+  const [sites] = got(/sites (\d+) spread/), blend = got(/beta ([\d.]+) \S+ record ([\d.]+)/);
+  const rel = (x, r) => Math.abs(x / r - 1);
+  const walls = Math.max(...[0, 1, 2].map((k) => rel(wall[k], wall[k + 3]))), contacts = Math.max(rel(c[2], c[6]),
+    rel(c[3], c[7]));
+  if (c[0] !== c[4] || c[1] !== c[5]) throw new Error("the contacts' rates are not the record's");
+  const served = path.join(OBSERVATORY, "compare0/served.json"), wallFile = path.join(OBSERVATORY,
+    "ct3/wall_ct3.json"), tableFile = path.join(OBSERVATORY, "ct3/ct_table.json");
+  const engine = [file("source", served, "the engine's 65 pairs"), file("source", wallFile, "the engine's walls " +
+    "and contacts"), file("source", tableFile, "the engine's table of charge transfer")];
+  const run = [file("run", log, "the fit's log"), file("run", prog, "the fit")];
+  const WHAT = "The fit is a JavaScript program in the order the kernel is to take, and no module of the kernel. " +
+    "The energies it is given are the engine's record's, in the declared basis STO-3G, and none is the kernel's own.";
+  statement("crossing_trial.fit", { found, about: "the constants of the molecule's law, fitted on trial",
+    says: `One fit over the engine's solved pairs of waters gives the constants of the molecule's law again: the ` +
+      `three walls within ${walls.toExponential(1)} of the engine's, the two contacts within ` +
+      `${contacts.toExponential(1)}, and the charge transfer at ${nodes} pairs within ${table.toExponential(1)} ` +
+      `hartree.`,
+    when: `${WHAT} The walls are taken from the 48 pairs of the engine's own fit, and the contacts and the charge ` +
+      `transfer from ${nodes} of its 65. The walls and the contacts are compared by their sizes, at the same ` +
+      `rates. The contacts differ by where the engine's own search stops. The table holds ${sites} distances.`,
+    grounds: [...run, ...engine],
+    wrong_if: "fit.mjs, run again on the record's files, gives a wall, a contact or a table further off than here.",
+    numbers: ["O-O", "H-O", "H-H"].map((s, k) => num(`the wall ${s}`, wall[k], "hartree"))
+      .concat([num("the contact H-O", c[2], "hartree"), num("the contact H-H", c[3], "hartree"),
+        num("the blend's rate", blend[0], "one over bohr"), num("distances in the table", sites, "distances"),
+        num("walls, largest difference", plain(walls), "of the engine's"),
+        num("contacts, largest difference", plain(contacts), "of the engine's"),
+        num("charge transfer, largest difference", plain(table), "hartree")]),
+    native: { id: "CROSSING.md, section 2", label: "the fit on trial" },
+    use: { f12: ["premise", "The fit turns the energies of pairs into the constants of the kernel's water, and " +
+      "takes no measured number of water's."] } });
+  statement("crossing_trial.held_out", { found, about: "the charge transfer at the pair kept out of the fit",
+    says: `At the one pair of waters kept out of the fit the law's charge transfer reads ${mine.toFixed(5)} ` +
+      `hartree, where the exact answer in the same basis is ${exact.toFixed(5)}.`,
+    when: `${WHAT} One pair is one reading, and says nothing of a liquid.`,
+    grounds: [own("rests_on", "crossing_trial.fit", "the table it is read from"), ...run, engine[0]],
+    wrong_if: "fit.mjs, run again on the record's files, reads another charge transfer at this pair.",
+    numbers: [num("the law's", mine.toFixed(7), "hartree"), num("the exact answer", exact.toFixed(7), "hartree"),
+      num("their difference", (100 * (mine / exact - 1)).toFixed(1), "% of the exact answer")],
+    native: { id: "CROSSING.md, section 2", label: "the pair held out" },
+    use: { f12: ["limit", "How far the law's seventh column stands off outside the pairs it is made from, at the " +
+      "one pair there is to read it."] } });
+  statement("crossing_trial.constants_owed", { found, kind: "question", about: "the constants of the kernel's water",
+    says: "Which constants of the molecule's law come out when the kernel fits them on pairs of waters that it has " +
+      "solved itself?",
+    when: "The fit on trial takes the engine's record. The basis stays declared.",
+    grounds: [own("rests_on", "crossing_trial.fit", "the fit on the engine's pairs"),
+      own("rests_on", "pair_trial.map_owed", "the kernel's own pairs"),
+      file("source", kernel("briefs/CROSSING.md"), "the build")],
+    wrong_if: "A module of the kernel on record holds constants fitted on its own pairs.",
+    decided_by: "The fit's module held to its referee by bits, run on the kernel's own 65 pairs, and the two sets " +
+      "of constants side by side.",
+    native: { id: "CROSSING.md, section 7", label: "tasks" },
+    use: { f12: ["limit", "Until then the constants of the kernel's water are remainders of the engine's solves " +
+      "and not of the kernel's."] } });
+  link("crossing_trial.fit", "led_to", "crossing_trial.constants_owed", "The fit gives the engine's constants " +
+    "again from the engine's pairs, and the kernel's own pairs are what is left.");
+}
+
+// ================================================================ the run
+let red = 0;
+for (const [g, T] of Object.entries(TIER)) {
+  if (OPT.only && !OPT.only.split(",").includes(g)) continue;
+  const source = T.trial ?? T.module;
+  if (!fs.existsSync(kernel(source))) { left.push(`${g} (engine/kernel/${source} is absent)`); continue; }
+  if (!T.trial && !counted(g, "gates")) {
+    left.push(`${g} (engine/kernel/${T.module} stands, and no ${T.results} or --gates counts its gate)`);
+    continue;
+  }
+  const before = records.length, skipped = left.length;
+  try { T.make(kernel(source)); } catch (e) {
+    records.length = before; left.length = skipped; left.push(`${g} (${e.message})`); red++;
+    continue;
+  }
+  const dir = path.join(OUT, "records"), mine = new RegExp(`^kernel\\.tiers_up\\.(use\\.f\\d+\\.)?${g}\\.`);
+  for (const f of fs.existsSync(dir) ? fs.readdirSync(dir) : []) if (mine.test(f)) fs.rmSync(path.join(dir, f));
+  const made = records.slice(before), count = (t) => made.filter((r) => r.type === t).length;
+  for (const r of made) write(path.join(dir, `${r.id}.json`), r);
+  console.log(`${g}: ${count("statement")} statements, ${count("use")} uses, ${count("link")} links`);
+}
+const loose = [...held].filter(([f, same]) => !same && !path.resolve(ROOT, f).startsWith(OUT + path.sep));
+if (loose.length) {
+  const names = loose.map(([f]) => f).join(", ");
+  console.log(`named by path and digest, their bytes not in ${COMMIT.slice(0, 12)}: ${names}`);
+  console.log("run again once they are committed, and their grounds name the commit");
+}
+console.log(`left out: ${left.join("; ") || "nothing"}`);
+process.exit(red ? 1 : 0);

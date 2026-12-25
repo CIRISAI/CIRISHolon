@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.nucleus.mass.led_to.binding_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.nucleus.mass"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.nucleus.binding_owed"
+ },
+ "because": "What the declared mass leaves over the count is what the question asks a force for."
+}

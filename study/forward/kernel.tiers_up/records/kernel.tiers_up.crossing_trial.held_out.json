@@ -1,0 +1,81 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.crossing_trial.held_out",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-25T20:35:09+00:00",
+ "says": "At the one pair of waters kept out of the fit the law's charge transfer reads -0.02313 hartree, where the exact answer in the same basis is -0.02141.",
+ "about": {
+  "what": "model",
+  "name": "the charge transfer at the pair kept out of the fit"
+ },
+ "when": "The fit is a JavaScript program in the order the kernel is to take, and no module of the kernel. The energies it is given are the engine's record's, in the declared basis STO-3G, and none is the kernel's own. One pair is one reading, and says nothing of a liquid. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.crossing_trial.fit"
+   },
+   "how": "the table it is read from"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e6daa2215ac85650b21840d2e9cbe4b96172fea579c2f28b2c1605d63c0642d9"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/s5x_runs/trial/fit.txt"
+   },
+   "how": "the fit's log"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "69663446ce67031179017334294138a118712749b521fff875caabf65094353b"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/s5x_runs/trial/fit.mjs"
+   },
+   "how": "the fit"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "615ccc2e8c4797a5745b9a3d6a93972e912dc330d1e91b6f09ff27da8d0a76fc"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 conformance/water_observatory/compare0/served.json"
+   },
+   "how": "the engine's 65 pairs"
+  }
+ ],
+ "wrong_if": "fit.mjs, run again on the record's files, reads another charge transfer at this pair.",
+ "numbers": [
+  {
+   "name": "the law's",
+   "value": "-0.0231279",
+   "unit": "hartree"
+  },
+  {
+   "name": "the exact answer",
+   "value": "-0.0214051",
+   "unit": "hartree"
+  },
+  {
+   "name": "their difference",
+   "value": "8.0",
+   "unit": "% of the exact answer"
+  }
+ ],
+ "native": {
+  "id": "CROSSING.md, section 2",
+  "label": "the pair held out"
+ }
+}

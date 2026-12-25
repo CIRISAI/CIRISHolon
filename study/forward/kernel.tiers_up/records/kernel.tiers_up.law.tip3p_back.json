@@ -1,0 +1,52 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.law.tip3p_back",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-25T20:50:51+00:00",
+ "says": "TIP3P comes back bit for bit after the kernel's own water has been laid in its place.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s5l.wasm, its two records"
+ },
+ "when": "The digest of every word the law writes is the boot's after record 1 and then record 0 are laid. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "29b15708dfa49072c712f7319d0d3a81155b33a50a02442ea4afadb3b5cae9a1"
+    },
+    "at": "CIRISAI/CIRISHolon eaf43c6643a2f6d12ab746ad843251be6bb63029 study/forward/kernel.tiers_up/evidence/law_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "72e606dcd9552293bf15af6e3205b12be046ae730c011947f2aca1f33cf731ca"
+    },
+    "at": "CIRISAI/CIRISHolon eaf43c6643a2f6d12ab746ad843251be6bb63029 engine/kernel/kernel_s5l.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.law.bits"
+   }
+  }
+ ],
+ "wrong_if": "l_digest after l_law(1) and l_law(0) reads another number than at the boot.",
+ "native": {
+  "id": "L3",
+  "label": "law 0 comes back"
+ }
+}

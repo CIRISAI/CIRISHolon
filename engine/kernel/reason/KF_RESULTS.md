@@ -115,8 +115,9 @@ three tables' means and all bits equal, both builds (`check_kw.txt`), and KW's b
   69,505 a processor second) and 49,286 with `simd128` (45,734 to 56,467; 109,584). A processor second gave a half to nine
   tenths of the idle machine's rate on KR's files, so a rate a processor second is no reading of an idle core. No
   reading here sets KQ's files against KR's at one load.
-- **The tree's reader.** `ntree::TreeKq` is not timed. lane/kz's worktree was not clean when the bar's timings were done, so lane/kz is not
-  merged here, by the lane's rule; its head has since taken KE's mended discounts, which move the bits this row names.
+- **The tree's reader.** `ntree::TreeKq` is not timed. lane/kz's worktree was not clean when the bar's timings
+  were done, so lane/kz is not merged here, by the lane's rule; its head has since taken KE's mended discounts, which
+  move the bits this row names.
   The crate holds the exports for it (`kt_`, feature `tree`) and the scripts take the word `tree`; without
   `src/ntree.rs` that feature does not build on this branch, and nothing here has compiled or tested it.
 - **Memory:** the node process's largest resident size is 70,840,320 bytes plain and 70,934,528 `simd128`, the scoring
@@ -141,16 +142,21 @@ entry bit for bit; each refusal by its code with the bytes left to the host; a s
 calls; the logarithm. `table_time.mjs check` holds the same through Node. `table_time.mjs again` forms every median,
 lowest and highest again from the printed readings and holds each bar line to them (`again.txt`, green).
 
-`plants_kf.sh`: 27 planted faults. The unmutated tree is green on all ten items, its module equal byte for byte to the timed
-`count_plain.wasm`. Caught so far, 10 of 10 run: the second file read at 8 bytes of history (by the native test and by
-the module's check), and nine on the host (fewer bytes timed, fewer scored cold, the verdict by the inside rate, by the
-`simd128` build, without the cold time, silent on the share, a median off by one, the lowest taken as the first, a bar
-line held to nothing). The other 17 each need a build and wait for the machine's slots (`plants.txt`).
+`plants_kf.sh`: 27 planted faults, 10 run and 10 caught; **17 are not run**, and the tests they are
+planted against have, for this reader's Rust, one conviction so far. The unmutated tree is green on all ten items, its
+module equal byte for byte to the timed `count_plain.wasm`. Caught: the second file read at 8 bytes of history (by the
+native test and by the module's check), and nine on the host (fewer bytes timed, fewer scored cold, the verdict by the
+inside rate, by the `simd128` build, without the cold time, silent on the share, a median off by one, the lowest taken
+as the first, a bar line held to nothing). Not run, each needing a build: the place rule at `C` and at 3, the second file
+ignored, the discount of the shorter length in `dist` and in `prob`, the raw count for the continuation count, the last
+byte skipped, a history of seven bytes, each build's own `log2` (native and module), the window not cut, the stream that
+does not move, four on the refusals, and fewer bytes read by the native example. `plants.txt` holds the lines, the names
+and the command. No build slot came in 3 h 56 min and the job was stopped, the tree restored.
 
 ## Commands and commits
 
-Built at 68fe72dfe, read at eb6964b89, `again` at 401163ddd, the plants at 401163ddd and cfead4d28. Records under `/home/user/runs/kf/`, each
-under its command, commit and load.
+Built at 68fe72dfe, read at eb6964b89, `again` at 401163ddd, the plants at 401163ddd and cfead4d28. Records under
+`/home/user/runs/kf/`, each under its command, commit and load.
 
 ```text
 engine/kernel/reason/two_build.sh <target> <out>;  engine/kernel/reason/table_build.sh <target> <out>
@@ -166,5 +172,5 @@ node table_time.mjs barkf <time plain> <cold plain> <time simd128> <cold simd128
 - A phone's reading: no phone has run it.
 - The tree's reader compiled, checked (1.2706577472 on KZ's trees) and timed the same way, on KZ's trees and KY's.
 - KQ's files and KR's timed at one load.
-- 17 of the 27 planted faults, not run: each needs a build slot, and none came in 165 minutes.
+- The 17 planted faults not run.
 - The same reading under KE's mended discounts, at integration.

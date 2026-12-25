@@ -7,7 +7,11 @@
 //! after `exp`: each value within a few `u` relative, and the sum of 256 within `(256 + 8) u`; the bound used is
 //! `1024 u`, which holds both.
 
-use holon_reason_train::mix::{self, Fit, Place, Set, GATES, KMAX};
+use holon_reason_train::beat::{Arm, Net};
+use holon_reason_train::data::{Source, Text};
+use holon_reason_train::mix::{self, Fit, Paired, Place, Set, GATES, KMAX};
+use holon_reason_train::ntable::{self, Mode, Predict};
+use holon_reason_train::rng::stream_seed;
 use holon_reason_train::rng::SplitMix64;
 use holon_reason_train::train::T;
 
@@ -158,11 +162,9 @@ fn set(places: Vec<Place>) -> Set<'static> {
 }
 
 fn gate_stat(fit: &Fit, r: &mix::Reads) -> (mix::Paired, Vec<f64>, Vec<f64>) {
-    let g = |gi: usize| -> Vec<f64> { r.t.iter().zip(&r.gate[gi]).map(|(x, y)| x - y).collect() };
-    let (g1, g25) = (g(0), g(2));
-    let half: Vec<f64> = g1.iter().map(|x| 0.5 * x).collect();
+    // the program's own statistic (mix::gate_stat), and the two gains it is formed from
     let _ = fit;
-    (mix::paired(&g25, &half), g1, g25)
+    (mix::gate_stat(r), mix::gains(r, mix::GATE_ALL), mix::gains(r, mix::GATE_BAR))
 }
 
 #[test]
@@ -203,7 +205,7 @@ fn gate_spread_gain_is_negative() {
     assert!((p.mean - want).abs() < 1e-9, "{} against {want}", p.mean);
     assert_eq!(mix::verdict(&p), "MISSED");
     // the mix bar on the same data: the mix is under T at every window
-    let pm = mix::paired(&r.t, &r.mix);
+    let pm = mix::mix_stat(&r);
     assert!((pm.mean - (1.0 + (2.0 - 2.5f64.log2())) / 2.0).abs() < 1e-9);
 }
 
@@ -281,4 +283,114 @@ fn entropy_of_uniform_and_point() {
     p[3] = 0.5;
     p[4] = 0.5;
     assert!((mix::entropy_bits(&p) - 1.0).abs() < 1e-15);
+}
+
+#[test]
+fn verdict_at_three_standard_errors() {
+    // the row's bar: the mean over zero and over three times its standard error, strictly
+    let p = |mean: f64, ratio: f64| Paired { mean, sd: 1.0, se: mean / ratio, ratio };
+    assert_eq!(mix::verdict(&p(0.1, 2.9)), "MISSED");
+    assert_eq!(mix::verdict(&p(0.1, 3.0)), "MISSED");
+    assert_eq!(mix::verdict(&p(0.1, 3.1)), "MET");
+    assert_eq!(mix::verdict(&p(0.1, 40.0)), "MET");
+    assert_eq!(mix::verdict(&p(-0.1, -10.0)), "MISSED");
+}
+
+#[test]
+fn gate_bar_reads_the_quarter_not_the_half() {
+    // H = t at place t of every window (0 to 127), A's gain at every place: pa = 1/2 in even windows and 2/5 in odd
+    // ones against T's 1/4, so g(1) is 1 and 2 - log2 2.5 = 0.678072. Places 4 to 127 are bin 7 and every bin's
+    // weight is 0 (A alone). With n windows each value of H appears n times: h_0.5 is sorted index 64 n - 1, the
+    // value 63, and the gate keeps t = 64..127 (64 places); h_0.25 is index 96 n - 1, the value 95, and the gate keeps
+    // t = 96..127 (32 places). So g(0.5) = g(1) / 2, g(0.25) = g(1) / 4, and the bar's statistic is -g(1) / 4:
+    // mean -(1 + 0.678072) / 8 = -0.209759. Read at f = 0.5 it would be 0.
+    let made = |n: usize| -> Vec<Place> {
+        let mut v = Vec::new();
+        for w in 0..n {
+            let pa = if w % 2 == 0 { 0.5f64 } else { 0.4 };
+            for t in 0..T {
+                v.push(Place { h: t as f64, t_p: 0.25, a_ln: pa.ln() });
+            }
+        }
+        v
+    };
+    let (held, score) = (set(made(10)), set(made(10)));
+    let (fit, r) = mix::km(&held, &score);
+    assert_eq!(fit.h[1], Some(63.0));
+    assert_eq!(fit.h[2], Some(95.0));
+    assert_eq!(r.kept[1], 10 * 64);
+    assert_eq!(r.kept[2], 10 * 32);
+    let (g1, g50, g25) = (mix::gains(&r, 0), mix::gains(&r, 1), mix::gains(&r, 2));
+    for w in 0..10 {
+        assert!((g50[w] - g1[w] / 2.0).abs() < 1e-12 && (g25[w] - g1[w] / 4.0).abs() < 1e-12, "window {w}");
+    }
+    let want = -(1.0 + (2.0 - 2.5f64.log2())) / 8.0;
+    let p = mix::gate_stat(&r);
+    assert!((p.mean - want).abs() < 1e-9, "{} against {want}", p.mean);
+}
+
+fn made_text(len: usize, seed: u64) -> Text {
+    // words of a small vocabulary with spaces, so a 5-byte table has structure
+    let words: [&[u8]; 8] = [b"the ", b"cat ", b"sat ", b"on ", b"a ", b"mat. ", b"Tom ", b"ran "];
+    let mut r = SplitMix64(seed);
+    let mut b = Vec::with_capacity(len + 8);
+    while b.len() < len {
+        b.extend_from_slice(words[r.below(8) as usize]);
+    }
+    b.truncate(len);
+    Text { bytes: b, source: Source::Named, offset: 0 }
+}
+
+#[test]
+fn training_starts_are_the_trainers_windows() {
+    // mix::training_starts must give the windows ntable::drawn_windows (the stream run::run draws) gives
+    let text = made_text(50_000, 11);
+    let starts = mix::training_starts(text.bytes.len(), 9, 3);
+    let drawn = ntable::drawn_windows(&text, 9, 3);
+    assert_eq!(starts.len(), drawn.len());
+    for (s, w) in starts.iter().zip(&drawn) {
+        assert_eq!(&text.bytes[*s..*s + mix::WIN], w.as_slice(), "start {s}");
+    }
+    // and a different seed draws different windows (the check is not empty)
+    assert_ne!(mix::training_starts(text.bytes.len(), 10, 3), starts);
+}
+
+#[test]
+fn real_path_places_are_the_predictors_own() {
+    // a table counted on a made text and an arm at its start, both on two windows: each place's A is the arm's ln p
+    // at the window's next byte (its window bits equal logp::window_nats / ln 2 bit for bit), and each place's T is
+    // KN's window_bits bit for bit
+    let text = made_text(20_000, 12);
+    let tab = ntable::count_mode(&text, Mode::First(10_000), 5);
+    let starts = [12_000usize, 15_321];
+    let wins: Vec<&[u8]> = starts.iter().map(|&s| &text.bytes[s..s + mix::WIN]).collect();
+    let tp = mix::table_part(&tab, 5, &wins);
+    let mut net = Net::new(Arm::Beat, &mut SplitMix64(stream_seed(9, "init")));
+    let ap = mix::arm_part(&mut net, &wins);
+    let set = mix::combine(&tp, &ap, &wins);
+    assert_eq!(set.places.len(), 2 * T);
+    assert_eq!(mix::arm_windows_equal(&set, &ap), 2);
+    assert_eq!(mix::table_places_equal(&set, &tab, 5, &text.bytes, &starts), 2 * T);
+    for (i, p) in set.places.iter().enumerate() {
+        let (w, t) = (i / T, i % T);
+        assert_eq!(p.a_ln.to_bits(), (ap.rows[i * 256 + wins[w][t + 1] as usize] as f64).to_bits(), "place {i}");
+        assert_eq!(p.t_p.to_bits(), tab.prob(&wins[w][..=t], wins[w][t + 1], 5).to_bits(), "place {i}");
+    }
+    // the checks see a fault: one place's A or T moved
+    let mut bad = mix::combine(&tp, &ap, &wins);
+    bad.places[200].a_ln -= 1e-3;
+    bad.places[7].t_p *= 0.999;
+    assert_eq!(mix::arm_windows_equal(&bad, &ap), 1);
+    assert_eq!(mix::table_places_equal(&bad, &tab, 5, &text.bytes, &starts), 2 * T - 1);
+}
+
+#[test]
+fn covered_and_ties_by_hand() {
+    // [0, 10) with windows of 129 at 5 and 500: [0, 134) and [500, 629), 134 + 129 = 263 bytes, 253 at or after 10
+    assert_eq!(mix::covered(1000, 10, &[5, 500]), (263, 253));
+    // two overlapping windows at 100 and 150: [100, 279), 179 bytes
+    assert_eq!(mix::covered(1000, 0, &[100, 150]), (179, 179));
+    let ps: Vec<Place> = [1.0, 2.0, 2.0, 3.0].iter().map(|&h| Place { h, t_p: 0.5, a_ln: -1.0 }).collect();
+    assert_eq!(mix::ties(&ps, 2.0), 2);
+    assert_eq!(mix::ties(&ps, 2.5), 0);
 }

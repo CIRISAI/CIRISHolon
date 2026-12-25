@@ -460,3 +460,75 @@ pub fn combine<'a>(tp: &'a TablePart, ap: &'a ArmPart, wins: &[&[u8]]) -> Set<'a
         .collect();
     Set { places, full: Some(Full { ln_t: &tp.ln_t, ln_a: &ap.rows, y }) }
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// The two bars as the row states them, one place for the program and the tests.
+
+/// The index in [`GATES`] of `f = 1` (every place takes the mix).
+pub const GATE_ALL: usize = 0;
+/// The index in [`GATES`] of `f = 0.25`, the gate the row's bar reads.
+pub const GATE_BAR: usize = 2;
+
+/// `g_w(f)` a window: `T`'s bits less the gate's bits at gate index `gi`.
+pub fn gains(r: &Reads, gi: usize) -> Vec<f64> {
+    r.t.iter().zip(&r.gate[gi]).map(|(x, y)| x - y).collect()
+}
+
+/// The mix bar's statistic: `T`'s bits less the mix's, paired window by window.
+pub fn mix_stat(r: &Reads) -> Paired {
+    paired(&r.t, &r.mix)
+}
+
+/// The gate bar's statistic: `g_w(0.25) - 0.5 g_w(1)`, paired window by window.
+pub fn gate_stat(r: &Reads) -> Paired {
+    let half: Vec<f64> = gains(r, GATE_ALL).iter().map(|x| 0.5 * x).collect();
+    paired(&gains(r, GATE_BAR), &half)
+}
+
+/// The places whose `H` equals `h` exactly (the ties at a threshold).
+pub fn ties(places: &[Place], h: f64) -> usize {
+    places.iter().filter(|p| p.h == h).count()
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The checks of the real-data path: the places a set holds are the predictors' own bits.
+
+/// The windows (of `ap.win`) whose places' `A` bits, summed in the order of `logp::window_nats`, equal the arm's own
+/// window bits bit for bit: `s -= ln p` over the 128 places in order, then `/ 128`, then `/ ln 2`.
+pub fn arm_windows_equal(set: &Set, ap: &ArmPart) -> usize {
+    set.places
+        .chunks(T)
+        .zip(&ap.win)
+        .filter(|(ch, &w)| {
+            let mut s = 0.0f64;
+            for p in ch.iter() {
+                s -= p.a_ln;
+            }
+            (s / T as f64 / LN2).to_bits() == w.to_bits()
+        })
+        .count()
+}
+
+/// The places whose `T` bits equal `ntable::window_bits` bit for bit, the windows at `starts` of `text`.
+pub fn table_places_equal(set: &Set, tab: &NTable, c: usize, text: &[u8], starts: &[usize]) -> usize {
+    set.places
+        .chunks(T)
+        .zip(starts)
+        .map(|(ch, &s)| {
+            let kn = crate::ntable::window_bits(tab, text, s, c);
+            ch.iter().zip(kn).filter(|(p, b)| p.t_bits().to_bits() == b.to_bits()).count()
+        })
+        .sum()
+}
+
+/// The count of distinct bytes of a text of `len` bytes covered by `[0, first)` and the windows of `WIN` bytes at
+/// `starts`, and of those the count at or after `first`.
+pub fn covered(len: usize, first: usize, starts: &[usize]) -> (usize, usize) {
+    let mut m = vec![false; len];
+    m[..first].iter_mut().for_each(|x| *x = true);
+    for &s in starts {
+        m[s..s + WIN].iter_mut().for_each(|x| *x = true);
+    }
+    let all = m.iter().filter(|&&x| x).count();
+    (all, all - first)
+}

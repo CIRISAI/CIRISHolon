@@ -54,6 +54,13 @@ fn ctx(a: &[String]) -> Ctx {
     let out = PathBuf::from(arg(a, "--out").unwrap_or(OUT.into()));
     std::fs::create_dir_all(&out).unwrap_or_else(|e| die(&e.to_string()));
     let used = mix::training_starts(train.bytes.len(), SEED, STEPS);
+    let drawn = ntable::drawn_windows(&train, SEED, STEPS);
+    let same = used.iter().zip(&drawn).filter(|(s, w)| train.window(**s, WIN) == w.as_slice()).count();
+    println!("training windows of seed {SEED}, {STEPS} steps: {} starts; {same} of {} equal ntable::drawn_windows", used.len(), drawn.len());
+    if same != drawn.len() || used.len() != drawn.len() || drawn.len() != STEPS * RECIPE.batch {
+        die("the training windows are not the trainer's: STOP");
+    }
+    drop(drawn);
     let held = mix::draw_heldout(train.bytes.len(), FIRST, &used, &mut SplitMix64(stream_seed(SEED, "km dev")), 400);
     assert!(held.starts.iter().all(|&s| s >= FIRST), "a held-out byte inside the counted bytes");
     Ctx {
@@ -89,8 +96,12 @@ fn bin_name(b: usize) -> String {
     format!("[{lo}, {hi})")
 }
 
-/// One block of reads: the weights by bin, the predictors against T, and the gate's table; the bars when `bars`.
-fn report(name: &str, c: usize, fit: &Fit, r: &Reads, held_kept: &[usize; 5], n_held: usize, bars: bool) {
+/// One block of reads: the weights by bin, the predictors against T, and the gate's table with its kept places and
+/// the ties at each `h_f`; the bars, with their verdict, only when `bars` (the row's own two); otherwise the same
+/// statistics with no verdict word.
+fn report(name: &str, c: usize, fit: &Fit, r: &Reads, held: &mix::Set, score: &mix::Set, bars: bool) {
+    let held_kept = held_kept(held, fit);
+    let n_held = held.places.len();
     println!("== {name}");
     println!("bin\tH range (bits)\theld-out places\tscoring places\tweight on T");
     for b in 0..NBIN {
@@ -111,42 +122,49 @@ fn report(name: &str, c: usize, fit: &Fit, r: &Reads, held_kept: &[usize; 5], n_
         row(&format!("product a={:.2} b={:.2}", ia as f64 / 4.0, ib as f64 / 4.0), v);
     }
     row("floor (lower of T and A a place)", &r.floor);
-    let g = |gi: usize| -> Vec<f64> { r.t.iter().zip(&r.gate[gi]).map(|(x, y)| x - y).collect() };
-    let g1 = mix::mean(&g(0));
-    println!("f\th_f\tshare kept held-out\tshare kept scoring\tgate bits\tg(f)\tg(f)/g(1)");
+    let g1 = mix::mean(&mix::gains(r, mix::GATE_ALL));
+    println!("f\th_f\tkept held-out\tshare kept held-out\tties at h_f held-out\tkept scoring\tshare kept scoring\tties at h_f scoring\tgate bits\tg(f)\tg(f)/g(1)");
     for (gi, &m) in GATES.iter().enumerate() {
-        let gf = mix::mean(&g(gi));
-        let h = fit.h[gi].map(|h| format!("{h:.6}")).unwrap_or("none (every place)".into());
+        let gf = mix::mean(&mix::gains(r, gi));
+        let (h, th, ts) = match fit.h[gi] {
+            Some(h) => (format!("{h:.6}"), mix::ties(&held.places, h).to_string(), mix::ties(&score.places, h).to_string()),
+            None => ("none (every place)".into(), "-".into(), "-".into()),
+        };
         println!(
-            "{:.2}\t{h}\t{:.4}\t{:.4}\t{:.4}\t{gf:.4}\t{:.4}",
+            "{:.2}\t{h}\t{}\t{:.4}\t{th}\t{}\t{:.4}\t{ts}\t{:.4}\t{gf:.4}\t{:.4}",
             m as f64 / 1000.0,
+            held_kept[gi],
             held_kept[gi] as f64 / n_held as f64,
+            r.kept[gi],
             r.kept[gi] as f64 / r.n_places as f64,
             mix::mean(&r.gate[gi]),
             gf / g1
         );
     }
-    let pm = mix::paired(&r.t, &r.mix);
-    let g25 = g(2);
-    let half: Vec<f64> = g(0).iter().map(|x| 0.5 * x).collect();
-    let pg = mix::paired(&g25, &half);
-    let s25 = r.kept[2] as f64 / r.n_places as f64;
-    let tag = if bars { "KM" } else { "beside, no bar:" };
+    let gates9: Vec<String> = (0..GATES.len()).map(|gi| format!("{:.9}", mix::mean(&r.gate[gi]))).collect();
+    println!("to nine places: T {t:.9}; A {:.9}; mix {:.9}; gate bits at f = 1, 0.5, 0.25, 0.1, 0.05: {}", mix::mean(&r.a), mix::mean(&r.mix), gates9.join(", "));
+    let pm = mix::mix_stat(r);
+    let pg = mix::gate_stat(r);
+    let g25 = mix::mean(&mix::gains(r, mix::GATE_BAR));
+    let s25 = r.kept[mix::GATE_BAR] as f64 / r.n_places as f64;
+    println!("to nine places: table less mix {:.9} +- {:.9}; gate statistic {:.9} +- {:.9}", pm.mean, pm.se, pg.mean, pg.se);
+    let (tm, tg, vm, vg) = if bars {
+        ("KM mix bar", "KM gate bar", format!("; bar (ratio over 3): {}", mix::verdict(&pm)), format!("; bar (ratio over 3): {}", mix::verdict(&pg)))
+    } else {
+        ("beside, no bar: mix", "beside, no bar: gate", String::new(), String::new())
+    };
     println!(
-        "{tag} mix bar: table {c} alone {t:.4} bits; mix {:.4} bits; table less mix {:.4} +- {:.4}; ratio {:.2}; bar (ratio over 3): {}",
+        "{tm}: table {c} alone {t:.4} bits; mix {:.4} bits; table less mix {:.4} +- {:.4}; ratio {:.2}{vm}",
         mix::mean(&r.mix),
         pm.mean,
         pm.se,
-        pm.ratio,
-        mix::verdict(&pm)
+        pm.ratio
     );
     println!(
-        "{tag} gate bar: mean of g(0.25) - 0.5 g(1) = {:.4} +- {:.4}; ratio {:.2}; bar (ratio over 3): {}; g(1) = {g1:.4}, g(0.25) = {:.4}, share kept at 0.25 on the scoring windows = {s25:.4}",
+        "{tg}: mean of g(0.25) - 0.5 g(1) = {:.4} +- {:.4}; ratio {:.2}{vg}; g(1) = {g1:.4}, g(0.25) = {g25:.4}, share kept at 0.25 on the scoring windows = {s25:.4}",
         pg.mean,
         pg.se,
-        pg.ratio,
-        mix::verdict(&pg),
-        mix::mean(&g25)
+        pg.ratio
     );
 }
 
@@ -163,8 +181,6 @@ fn main() {
             // the trainer's windows: training_starts against ntable::drawn_windows (the stream run::run draws)
             let used = mix::training_starts(cx.train.bytes.len(), SEED, STEPS);
             let drawn = ntable::drawn_windows(&cx.train, SEED, STEPS);
-            let same = used.iter().zip(&drawn).filter(|(s, w)| cx.train.window(**s, WIN) == w.as_slice()).count();
-            println!("training windows of seed {SEED}, {STEPS} steps: {} starts; {same} of {} equal ntable::drawn_windows", used.len(), drawn.len());
             let tab0 = ntable::count_mode(&cx.train, Mode::Windows { seed: SEED, steps: STEPS }, 0);
             println!(
                 "KN's count on them, length 0: {} entries, n() = {} (KN printed 83 entries for the 24,000 windows of seed 9)",
@@ -189,6 +205,17 @@ fn main() {
                 h.refused_trained,
                 h.starts.len(),
                 sorted[0]
+            );
+            let (arm_all, _) = mix::covered(cx.train.bytes.len(), 0, &used);
+            let (_, arm_past_first) = mix::covered(cx.train.bytes.len(), FIRST, &used);
+            let mut both = used.clone();
+            both.extend_from_slice(&h.starts);
+            let (mix_all, _) = mix::covered(cx.train.bytes.len(), FIRST, &both);
+            println!(
+                "training bytes: the table counts the first {FIRST}; arm (a)'s {} windows ({} predictions) cover {arm_all} distinct bytes, {arm_past_first} of them at or after byte {FIRST}; the held-out windows that set the weights {} bytes; the mix has seen {mix_all} distinct bytes of TinyStories-valid in all",
+                used.len(),
+                used.len() * (WIN - 1),
+                h.starts.len() * WIN
             );
             let wins: Vec<&[u8]> = h.starts.iter().map(|&s| cx.train.window(s, WIN)).collect();
             let st = starts_text(&h.starts);
@@ -254,9 +281,19 @@ fn main() {
                 std::process::exit(3);
             }
             let s0 = mix::combine(&t5s, &aas, &sw);
-            let same = s0.places.iter().zip(cx.starts.iter().flat_map(|&s| ntable::window_bits(&tab, &cx.score.bytes, s, 5)))
-                .filter(|(p, b)| p.t_bits().to_bits() == b.to_bits()).count();
+            let same = mix::table_places_equal(&s0, &tab, 5, &cx.score.bytes, &cx.starts);
             println!("T's bits a place in the mix equal KN's window_bits bit for bit at {same} of {} places", s0.places.len());
+            if same != s0.places.len() {
+                die("T's places are not KN's: STOP");
+            }
+            let arm_check = |name: &str, set: &mix::Set, ap: &ArmPart| {
+                let n = mix::arm_windows_equal(set, ap);
+                println!("{name}: the places' A bits equal the arm's window bits (logp::window_nats / ln 2) bit for bit in {n} of {} windows", ap.win.len());
+                if n != ap.win.len() {
+                    die("A's places are not the arm's: STOP");
+                }
+            };
+            arm_check("arm (a), scoring", &s0, &aas);
             println!(
                 "sums to one: table 5 largest |sum p - 1| {:.3e} (scoring), {:.3e} (held-out), bound {:.3e}; arm (a) largest |sum exp(row) - 1| {:.3e}, {:.3e}, bound {:.3e}",
                 t5s.max_dev, t5h.max_dev, mix::TABLE_SUM_TOL, aas.max_dev, aah.max_dev, mix::ARM_SUM_TOL
@@ -273,9 +310,10 @@ fn main() {
             check(&t5h, &aah);
             {
                 let held = mix::combine(&t5h, &aah, &hw);
+                arm_check("arm (a), held-out", &held, &aah);
                 let (fit, r) = mix::km(&held, &s0);
                 println!("regime: seed {SEED}, 1,500 steps, the table counted on the first {FIRST} bytes of TinyStories-valid read at 5 bytes of context, arm (a); weights and thresholds on the 400 held-out windows (51,200 places), read on ORIGIN-1's 400 scoring windows (51,200 places), one text");
-                report("table 5 with arm (a): the row's bars", 5, &fit, &r, &held_kept(&held, &fit), held.places.len(), true);
+                report("table 5 with arm (a): the row's bars", 5, &fit, &r, &held, &s0, true);
             }
             let (mut nb, sha_b) = load(Arm::Plain, &cx.arm_b);
             let abs = mix::arm_part(&mut nb, &sw);
@@ -287,8 +325,10 @@ fn main() {
             {
                 let held = mix::combine(&t5h, &abh, &hw);
                 let score = mix::combine(&t5s, &abs, &sw);
+                arm_check("arm (b), held-out", &held, &abh);
+                arm_check("arm (b), scoring", &score, &abs);
                 let (fit, r) = mix::km(&held, &score);
-                report("table 5 with arm (b), no bar", 5, &fit, &r, &held_kept(&held, &fit), held.places.len(), false);
+                report("table 5 with arm (b), no bar", 5, &fit, &r, &held, &score, false);
             }
             drop((abs, abh, t5s, t5h));
             let t3s = mix::table_part(&tab, 3, &sw);
@@ -299,7 +339,7 @@ fn main() {
                 let held = mix::combine(&t3h, &aah, &hw);
                 let score = mix::combine(&t3s, &aas, &sw);
                 let (fit, r) = mix::km(&held, &score);
-                report("table 3 with arm (a), no bar", 3, &fit, &r, &held_kept(&held, &fit), held.places.len(), false);
+                report("table 3 with arm (a), no bar", 3, &fit, &r, &held, &score, false);
             }
             println!("# km read in {:.1} s", t0.elapsed().as_secs_f64());
             let _ = V;

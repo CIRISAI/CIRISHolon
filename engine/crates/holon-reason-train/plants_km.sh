@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # KM's planted faults (src/mix.rs, tests/mix.rs): each one must turn a test of tests/mix.rs red.
 #
-# usage: CARGO_TARGET_DIR=<target dir> [SLOT=<slot wrapper>] engine/crates/holon-reason-train/plants_km.sh
+# usage: CARGO_TARGET_DIR=<target dir> [SLOT=<slot wrapper>] [ONLY=name,name] engine/crates/holon-reason-train/plants_km.sh
+#
+# ONLY, when set, runs the named plants alone (a comma-separated list); the unmutated copy is always run first.
 #
 # For each fault: the crate is copied to a scratch directory under $CARGO_TARGET_DIR/plants_km (with the engine's
 # rust-toolchain.toml and the workspace's release profile), one mutation is applied (an exact string that must occur
@@ -60,6 +62,7 @@ N=0
 CAUGHT=0
 plant() {
   local name="$1" file="$2" old="$3" new="$4"
+  if [ -n "${ONLY:-}" ] && ! [[ ",$ONLY," == *",$name,"* ]]; then return; fi
   N=$((N + 1))
   fresh
   mutate "$file" "$old" "$new"
@@ -121,6 +124,47 @@ plant first-accepted src/mix.rs \
 plant entropy-nats src/mix.rs \
   's -= x * x.log2();' \
   's -= x * x.ln();'
+# the attacker's plants of 2026-12-25: the arm read at the byte before the target in the real-data path
+plant arm-target src/mix.rs \
+  'a_ln: ap.rows[i * V + y[i] as usize] as f64' \
+  'a_ln: ap.rows[i * V + wins[i / T][i % T] as usize] as f64'
+# the bar at two standard errors in place of three
+plant verdict-two src/mix.rs \
+  'p.ratio > 3.0' \
+  'p.ratio > 2.0'
+# the training windows from another stream key
+plant train-stream src/mix.rs \
+  'stream_seed(seed, "windows")' \
+  'stream_seed(seed, "window")'
+
+# the bar's gate read at f = 0.5 in place of 0.25
+plant gate-index src/mix.rs \
+  'pub const GATE_BAR: usize = 2;' \
+  'pub const GATE_BAR: usize = 1;'
+# the bar's g(1) read at f = 0.25
+plant gate-all-index src/mix.rs \
+  'pub const GATE_ALL: usize = 0;' \
+  'pub const GATE_ALL: usize = 2;'
+# the mix bar's difference taken the wrong way round
+plant mix-stat-flipped src/mix.rs \
+  'paired(&r.t, &r.mix)' \
+  'paired(&r.mix, &r.t)'
+# the check of the arm's places passes whatever the places hold
+plant arm-check-off src/mix.rs \
+  '(s / T as f64 / LN2).to_bits() == w.to_bits()' \
+  'true || (s / T as f64 / LN2).to_bits() == w.to_bits()'
+# the check of the table's places passes whatever the places hold
+plant table-check-off src/mix.rs \
+  'filter(|(p, b)| p.t_bits().to_bits() == b.to_bits())' \
+  'filter(|(p, b)| true || p.t_bits().to_bits() == b.to_bits())'
+# a covered window one byte short
+plant covered-short src/mix.rs \
+  'm[s..s + WIN].iter_mut()' \
+  'm[s..s + WIN - 1].iter_mut()'
+# a tie counted as at or over
+plant ties-over src/mix.rs \
+  'p.h == h).count()' \
+  'p.h >= h).count()'
 
 rm -rf "${ROOT:?}/target" "${WORK:?}"
 echo "$CAUGHT of $N caught"

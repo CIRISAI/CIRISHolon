@@ -13,7 +13,7 @@ use holon_reason_train::rng::{stream_seed, SplitMix64};
 use holon_reason_train::run::{self, Length, Plan, TrainText};
 use holon_reason_train::sha256::{self, Stream};
 use holon_reason_train::train::{self, Model, T};
-use holon_reason_train::{exports, f2rcmd};
+use holon_reason_train::{exports, f2rcmd, gitstate};
 use std::path::{Path, PathBuf};
 
 fn scratch(name: &str) -> PathBuf {
@@ -84,9 +84,12 @@ fn u64s(p: &Path) -> Vec<u64> {
     std::fs::read(p).unwrap().chunks_exact(8).map(|c| u64::from_le_bytes(c.try_into().unwrap())).collect()
 }
 
-/// The commit the test reads itself, by the exporter's rule for the directory.
+/// The commit the test reads itself, with its own git commands, in the directory `build.rs` read when the crate was
+/// built (null when it was built without `build.rs`).
 fn my_commit() -> (String, String) {
-    let dir = std::env::var("HRT_GIT_DIR").unwrap_or_else(|_| env!("CARGO_MANIFEST_DIR").to_string());
+    let Some(dir) = holon_reason_train::gitstate::BUILT_DIR else {
+        return ("null".into(), "null".into());
+    };
     let git = |a: &[&str]| {
         std::process::Command::new("git")
             .arg("-C")
@@ -381,6 +384,29 @@ fn refused_exports_leave_nothing_behind() {
         assert!(!out.exists(), "case {i} ({e}) left {} behind", out.display());
     }
     assert!(!d.join("arm_a.s9.0.bin").exists(), "a refused export wrote its start");
+    // a start correctly named, refused after it is drawn: no start file and no folder for it
+    let start_case = |i: usize, rule: &str, out: &Path, what: &str| {
+        let sp = d.join(format!("st{i}")).join("arm_a.s9.0.bin");
+        let sp = if what == "lies in" { out.join("arm_a.s9.0.bin") } else { sp };
+        let e = f2rcmd::run(&args(&[
+            "export", "--arm", "a", "--seed", "9", "--start", &s(&sp), "--text", &s(&tp), "--sha256", &tsha, "--windows", rule,
+            "--out", &s(out), "--logp", "target",
+        ]))
+        .err()
+        .unwrap_or_else(|| panic!("start case {i} ({what}) is refused"));
+        assert!(e.contains(what), "start case {i}: {e}");
+        assert!(!sp.exists() && !sp.parent().unwrap().join("arm_a.s9.0.bin").exists(), "start case {i} ({e}) wrote its start");
+        if what != "not empty" {
+            assert!(!out.exists(), "start case {i} ({e}) left {} behind", out.display());
+        }
+        if what != "lies in" {
+            assert!(!sp.parent().unwrap().exists(), "start case {i} ({e}) made the start's folder");
+        }
+    };
+    start_case(1, "stride:29800:300:2", &d.join("so1"), "leaves the text");
+    start_case(2, "stride:1:300:2", &full_ok, "not empty");
+    start_case(3, "stride:1:300:2", &d.join("so3"), "lies in");
+    start_case(4, "stride:1:300:2", &d.join("so4").join("..").join("so4"), "lies in");
     let mut a = full(&["--logp", "target"], "a", &wp, "stride:1:300:2");
     a.extend(["--out".to_string(), s(&full_ok)]);
     assert!(f2rcmd::run(&a).unwrap_err().contains("not empty"));
@@ -516,4 +542,80 @@ fn explore_a() {
 #[test]
 fn explore_b() {
     explore(Arm::Plain);
+}
+
+/// Counts the address space cannot hold, and strides that pass 2^64, are refused before anything is allocated
+/// (10^14 starts are 8 x 10^14 bytes, over the 2^47 bytes of an x86-64 process's address space).
+#[test]
+fn rules_too_large_for_memory_or_past_2_64_are_refused() {
+    let len = 30_000usize;
+    for (rule, what) in [
+        ("stride:0:0:100000000000000", "cannot be held in memory"),
+        ("train:9:0:100000000000000", "cannot be held in memory"),
+        ("train:9:18446744073709551615:2", "pass 2^64"),
+        ("stride:1:18446744073709551615:2", "byte 18446744073709551616 leaves the text"),
+        ("stride:1:300:101", "byte 30001 leaves the text"),
+        ("stride:29800:300:2", "byte 29800 leaves the text"),
+    ] {
+        let e = Rule::parse(rule).unwrap().starts(len).unwrap_err();
+        assert!(e.contains(what), "{rule}: {e}");
+    }
+    // the last window that fits is kept, and stride 0 repeats one window
+    assert_eq!(Rule::parse("stride:1:300:100").unwrap().starts(len).unwrap().last(), Some(&29_701));
+    assert_eq!(Rule::parse("stride:29871:0:3").unwrap().starts(len).unwrap(), vec![29_871; 3]);
+    println!("too large or past 2^64: refused");
+}
+
+fn git_in(dir: &Path, a: &[&str]) -> String {
+    let o = std::process::Command::new("git")
+        .arg("-C")
+        .arg(dir)
+        .args(["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"])
+        .args(a)
+        .output()
+        .unwrap();
+    assert!(o.status.success(), "git {a:?}: {}", String::from_utf8_lossy(&o.stderr));
+    String::from_utf8_lossy(&o.stdout).trim().to_string()
+}
+
+/// The checkout reader on a made repository: its HEAD, clean, then not clean once a tracked file changes; and the
+/// manifest names the commit the binary was built from, not the checkout `HRT_GIT_DIR` names when the export runs.
+#[test]
+fn the_manifest_names_the_build_and_a_changed_file_is_not_clean() {
+    let d = scratch("git");
+    let r = d.join("repo");
+    std::fs::create_dir_all(&r).unwrap();
+    git_in(&r, &["init", "-q"]);
+    std::fs::write(r.join("f.txt"), b"one").unwrap();
+    git_in(&r, &["add", "f.txt"]);
+    git_in(&r, &["commit", "-q", "-m", "one"]);
+    std::fs::write(r.join("f.txt"), b"two").unwrap();
+    git_in(&r, &["commit", "-q", "-am", "two"]);
+    let head = git_in(&r, &["rev-parse", "HEAD"]);
+    assert_eq!(gitstate::checkout(&r), Some((head.clone(), true)));
+    std::fs::write(r.join("f.txt"), b"three").unwrap();
+    assert_eq!(gitstate::checkout(&r), Some((head.clone(), false)));
+    assert_eq!(gitstate::checkout(&d), None);
+    // an export run with HRT_GIT_DIR on the made repository
+    let (tp, tsha, _) = text_file(&d, 78, 30_000);
+    let wp = weights(Arm::Plain, 9, &d, "arm_b.s9.1500.bin");
+    let out = d.join("ex");
+    let before = std::env::var_os("HRT_GIT_DIR");
+    std::env::set_var("HRT_GIT_DIR", &r);
+    let res = f2rcmd::run(&args(&[
+        "export", "--arm", "b", "--seed", "9", "--weights", &s(&wp), "--text", &s(&tp), "--sha256", &tsha, "--windows",
+        "stride:1:300:2", "--out", &s(&out), "--logp", "target",
+    ]));
+    match before {
+        Some(v) => std::env::set_var("HRT_GIT_DIR", v),
+        None => std::env::remove_var("HRT_GIT_DIR"),
+    }
+    res.unwrap();
+    let m = members(&out);
+    let (c, clean) = my_commit();
+    assert_eq!(member(&m, "commit"), c);
+    assert_eq!(member(&m, "commit_clean"), clean);
+    assert_ne!(member(&m, "commit"), jstr(&head));
+    let _ = std::fs::remove_dir_all(&d);
+    println!("made repository: {head} clean, then not clean; the manifest names the build: {c}");
 }

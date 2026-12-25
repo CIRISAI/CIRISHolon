@@ -133,14 +133,27 @@ impl Rule {
                 }
                 train::score_starts(len, 400).into_iter().map(|x| x as usize).collect()
             }
-            Rule::Stride { start, stride, count } => (0..count).map(|j| start + stride * j).collect(),
+            Rule::Stride { start, stride, count } => {
+                // the first window that leaves the text, found in 128 bits before anything is allocated
+                if count > 0 {
+                    let (a, b, n, l, w) = (start as u128, stride as u128, count as u128, len as u128, W as u128);
+                    let first_out = if a + w > l { Some(0) } else if b == 0 { None } else { Some((l - w - a) / b + 1) };
+                    if let Some(j) = first_out.filter(|&j| j < n) {
+                        return Err(format!("a window at byte {} leaves the text of {len} bytes", a + b * j));
+                    }
+                }
+                let mut v = room(count)?;
+                v.extend((0..count).map(|j| start + stride * j));
+                v
+            }
             Rule::Train { seed, first, count } => {
                 if len <= 4 * W {
                     return Err(format!("a training text of {len} bytes is too short for the window rule"));
                 }
                 let mut rng = SplitMix64(stream_seed(seed, "windows"));
-                let mut v = Vec::with_capacity(count);
-                for i in 0..first + count {
+                let mut v = room(count)?;
+                let end = first.checked_add(count).ok_or_else(|| format!("train: draws {first} and {count} after it pass 2^64: refused"))?;
+                for i in 0..end {
                     let a = rng.below((len - 4 * W) as u64) as usize;
                     if i >= first {
                         v.push(a);
@@ -154,6 +167,13 @@ impl Rule {
         }
         Ok(v)
     }
+}
+
+/// An empty list with room for `count` starts, or a refusal when that room cannot be had (no abort in the allocator).
+fn room(count: usize) -> Result<Vec<usize>, String> {
+    let mut v = Vec::new();
+    v.try_reserve_exact(count).map_err(|_| format!("{count} windows: their starts ({count} x 8 bytes) cannot be held in memory: refused"))?;
+    Ok(v)
 }
 
 /// A string as JSON.

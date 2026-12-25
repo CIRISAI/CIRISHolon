@@ -6,8 +6,8 @@
 #
 # usage: plants_exports.sh [WORK_DIR]   (WORK_DIR defaults to a new directory under ${TMPDIR:-/tmp})
 # env:   SLOT (default /home/user/sched/bin/slot), SLOTS (default 2), PLANT_TARGET (cargo target directory,
-#        default WORK_DIR/target). HRT_GIT_DIR is set to this crate's directory, so the scratch copy's exports name
-#        this checkout's commit (src/exports.rs, `commit`).
+#        default WORK_DIR/target). HRT_GIT_DIR is set to this crate's directory, so the scratch copy's build.rs bakes
+#        this checkout's commit into its binary (build.rs, src/gitstate.rs).
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ENGINE="$(cd "$HERE/../.." && pwd)"
@@ -33,7 +33,7 @@ src/exports.rs	if s != seed {	if false {
 src/exports.rs	Net::new(arm, &mut SplitMix64(stream_seed(seed, "init")))	Net::new(arm, &mut SplitMix64(stream_seed(seed, "windows")))
 src/exports.rs	if have != bytes {	if false {
 src/exports.rs	m.push(format!("\"seed\": {seed}"));	m.push(format!("\"seed\": {}", seed + 1));
-src/exports.rs	git(&["rev-parse", "HEAD"])?	git(&["rev-parse", "HEAD~1"])?
+src/gitstate.rs	git(&["rev-parse", "HEAD"])?	git(&["rev-parse", "HEAD~1"])?
 src/exports.rs	for f in [ffull, ftgt, f64w].into_iter().flatten() {	for f in [ffull, ftgt].into_iter().flatten() {
 src/exports.rs	self.h.update(b);	self.h.update(&b[..b.len() / 2]);
 src/exports.rs	if logp64 && n < 64 {	if false {
@@ -47,13 +47,20 @@ src/f2rcmd.rs	flat_map(|r| r[1..].iter().copied())	flat_map(|r| r[..129].iter().
 src/f2rcmd.rs	if w != from_ctx()? {	if false {
 src/f2rcmd.rs	(false, true) => from_ctx(),	(false, true) => Err("no win.u8".into()),
 src/sha256.rs	let need = 64 - self.buf.len();	let need = 63 - self.buf.len();
+src/exports.rs	let sha = sha256::hex(&bytes);	if let Some(d) = p.parent() { let _ = std::fs::create_dir_all(d); } let _ = std::fs::write(&p, &bytes); let sha = sha256::hex(&bytes);
+src/exports.rs	if start_bytes.is_some() && lexical(&wpath).starts_with(lexical(&out)) {	if false {
+src/exports.rs	crate::gitstate::built()	crate::gitstate::checkout(Path::new(&std::env::var("HRT_GIT_DIR").unwrap_or_else(|_| env!("CARGO_MANIFEST_DIR").to_string())))
+src/gitstate.rs	Some((head, st.is_empty()))	Some((head, true))
+src/armio.rs	if let Some(j) = first_out.filter(|&j| j < n) {	if let Some(j) = first_out.filter(|&j| j < n).filter(|_| false) {
+src/armio.rs	v.try_reserve_exact(count).map_err	v.reserve_exact(count); Ok::<(), ()>(()).map_err
+src/armio.rs	first.checked_add(count)	Some(first.wrapping_add(count))
 EOF
 )
 
 fresh_copy() {
   rm -rf "${WORK:?}/crate"
   mkdir -p "$WORK/crate"
-  cp -r "$HERE/Cargo.toml" "$HERE/ORIGIN.sha256" "$HERE/src" "$HERE/examples" "$HERE/tests" "$WORK/crate/"
+  cp -r "$HERE/Cargo.toml" "$HERE/build.rs" "$HERE/ORIGIN.sha256" "$HERE/src" "$HERE/examples" "$HERE/tests" "$WORK/crate/"
   cp "$ENGINE/rust-toolchain.toml" "$WORK/crate/"
   printf '\n[workspace]\n' >> "$WORK/crate/Cargo.toml"
 }

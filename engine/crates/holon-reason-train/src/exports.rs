@@ -27,12 +27,12 @@
 //! - **The manifest** `manifest.json`, one member a line: `tool`, `command` (every argument), `arm`, `seed`, `steps`
 //!   (the weights name's field after the seed, a string, or null), `start`, `weights`, `weights_sha256`, `text`,
 //!   `text_sha256`, `windows`, `list` and `list_sha256` (rule `list:` alone), `n`, `positions` (128), `commit` and
-//!   `commit_clean` (the crate's checkout when the export runs, null outside one), `logp`, `logp64`, `stages` (each
+//!   `commit_clean` (the checkout the binary was built from, baked by `build.rs`; null when built outside one), `logp`, `logp64`, `stages` (each
 //!   stage's file, how many places the groups stand turned, its windows), `ctx`, and `files`: every file the command
 //!   wrote in the output directory, in the order above, with its bytes and sha256.
 //!
 //! Every refusal comes before the output directory or the start file is made; an output directory that exists and is
-//! not empty is refused.
+//! not empty is refused, and so is a start file inside the output directory (paths compared by their text).
 
 use crate::armio::{self, read_text, Rule, W};
 use crate::beat::{Arm, Net, D, V};
@@ -176,20 +176,27 @@ pub fn ctx_check(text: &Text, starts: &[usize]) -> Result<(), String> {
     Ok(())
 }
 
-/// The crate's checkout: its commit and whether its tracked files are as committed, or `None` outside a checkout.
-/// The directory is `HRT_GIT_DIR` when set, else the crate's own.
+/// The checkout the binary was built from: its commit and whether its tracked files were as committed
+/// ([`crate::gitstate::built`], baked by `build.rs`), or `None` when it was built outside a checkout. The checkout
+/// as it stands when the export runs is not read.
 pub fn commit() -> Option<(String, bool)> {
-    let dir = std::env::var("HRT_GIT_DIR").unwrap_or_else(|_| env!("CARGO_MANIFEST_DIR").to_string());
-    let git = |args: &[&str]| -> Option<String> {
-        let o = std::process::Command::new("git").arg("-C").arg(&dir).args(args).output().ok()?;
-        o.status.success().then(|| String::from_utf8_lossy(&o.stdout).trim().to_string())
-    };
-    let head = git(&["rev-parse", "HEAD"])?;
-    if head.len() != 40 {
-        return None;
+    crate::gitstate::built()
+}
+
+/// A path made absolute against the working directory, its `.` and `..` taken by their text (no link is followed).
+pub fn lexical(p: &Path) -> PathBuf {
+    let abs = if p.is_absolute() { p.to_path_buf() } else { std::env::current_dir().unwrap_or_default().join(p) };
+    let mut out = PathBuf::new();
+    for c in abs.components() {
+        match c {
+            std::path::Component::ParentDir => {
+                out.pop();
+            }
+            std::path::Component::CurDir => {}
+            c => out.push(c.as_os_str()),
+        }
     }
-    let st = git(&["status", "--porcelain", "--untracked-files=no", "--", "."])?;
-    Some((head, st.is_empty()))
+    out
 }
 
 /// One output file: written through a buffer, its bytes counted and digested as they go.
@@ -338,6 +345,9 @@ pub fn run(a: &[String]) -> Result<String, String> {
     let out = PathBuf::from(need("--out")?);
     if out.exists() && io(std::fs::read_dir(&out))?.next().is_some() {
         return Err(format!("{} exists and is not empty: refused", out.display()));
+    }
+    if start_bytes.is_some() && lexical(&wpath).starts_with(lexical(&out)) {
+        return Err(format!("--start {} lies in --out {}, which holds the listed files alone: refused", wpath.display(), out.display()));
     }
     let plan = Plan { arm, seed, full, target, logp64, stages, stages_first, ctx };
     let cm = commit();

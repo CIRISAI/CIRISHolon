@@ -12,7 +12,7 @@
   "what": "instrument",
   "name": "issue 537's checks on this machine"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at 4276482d: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at fc19d6eb: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "4276482d7a39b0277e631196e240f4d91db7fabc",
+     "commit": "fc19d6eb8915c980d8b57692d552b74b35e79404",
      "path": "study/forward/reason.tier/issues/CIRISHolon_537.md",
      "at": "How success is judged here: as engineering"
     }
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "4276482d7a39b0277e631196e240f4d91db7fabc",
+     "commit": "fc19d6eb8915c980d8b57692d552b74b35e79404",
      "path": "engine/kernel/briefs/REASON.md",
      "at": "part 6.2, the last paragraph"
     }

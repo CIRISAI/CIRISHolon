@@ -6,11 +6,13 @@
 //! - [`beat`]: F2, the four arms of part 6.1 and arms (e) and (f) of part 6.2, each with its exact reverse pass.
 //! - [`run`]: F2's command line (`examples/f2.rs`): the flags, the run and the files it writes.
 //! - [`data`], [`rng`], [`sha256`]: the texts by digest and the sealed range; the random streams; the digest.
+//! - [`d1`]: D1's text, one walk of Webster's Unabridged Dictionary, from its source by digest.
 
 #[allow(warnings, clippy::all)]
 pub mod origin_engine;
 
 pub mod beat;
+pub mod d1;
 pub mod data;
 pub mod rng;
 pub mod run;

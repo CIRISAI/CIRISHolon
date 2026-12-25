@@ -135,3 +135,13 @@ For the exploring arm (a) the stride, T and H exports add `--stages 15 --stages-
 `--stages 15 --stages-first 500` (T and H). Gate C6's trainer file: `f2 train --arm <tag> --seed 9 --valid <valid>
 --steps 0 --save-start --out <dir>` writes `arm_<tag>.s9.0.bin`, which `tests/exports.rs` holds equal to the
 export's `--start` file.
+
+## What the plans ask that `f2r export` does not write
+
+- Arm (f) (BEATQ-3's F1500 and F500): refused, as above.
+- The kernel's process K (BEATQ-3), the counted table T5 (BEATQ-3's gates T5-FAR and T5-MEM), arm (a) with attention
+  masked to 16 bytes (BEATQ-3's A16): no exporter here reads KD's tables files, a counted table, or a masked arm.
+- BEATQ-3's `swap` rule, whose windows are not the text's bytes at their starts: `f2r export` writes every `win.u8`
+  from the text at the rule's starts.
+- The H lists (BEATQ-1 section 3.2, BEATQ-3 section 3.6) are RATCHET's: `list:PATH` reads such a list once it is
+  written in the format of `starts.u64`.

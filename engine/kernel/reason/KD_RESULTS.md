@@ -5,8 +5,9 @@ byte-pair table (3.3096 bits a character) on ORIGIN-1's 400 scoring windows, by 
 63 standard errors of the paired difference a window. The best cell is `k` = 32 in mode 1 with one map at 6,000 steps:
 **2.7107 bits a character, 0.5989 under the pair table (standard error 0.0095)**, for 9,216 multiply-adds a byte and
 17,728 numbers held. That is part 6.3's line of pursuit "the process alone, by M6 or by KD: under the pair table by
-0.3 bits or more", met at all eight cells. The kernel and the Rust twin agree on every cell to 4.4e-16 in the mean and
-4.4e-15 in the worst window, against a derived bound of 7.2e-13.
+0.3 bits or more", met at all eight cells. The kernel and the Rust twin agree on every cell: the worst window differs by 4.4e-15 against
+that window's own bound of 2.4e-13 to 2.5e-13 (at most 1.7 hundredths of it, `kjoin`'s `worst_over_bound`), and the
+mean differs by at most 4.4e-16 against the mean's bound of 7.2e-13 to 7.8e-13.
 
 ## The process alone, by shape and length
 
@@ -30,8 +31,12 @@ load of 10 to 11 on four cores (KS below); a speed is a shape's, so it is read o
 | mode 1, k 32, P 1, n 1 | 6,000 | **2.7106818080** | 2.7106818080 | -4.4e-16 | **+0.5989 (0.0095)** | 17,728 | 9,216 | 53,096 (73,734); repeats 54,833 (80,508) and 48,859 (61,839) |
 
 The windows file is checked byte for byte against the trainer's 400 scoring windows by `kjoin`. No call was refused
-on any cell (`refusals: step 0, logits 0`). Every one of the 400 windows of every cell is inside the bound: the
-largest worst-window difference is 4.4e-15 against 7.2e-13 to 7.8e-13 (1.5 to 1.6 hundredths of the bound). The
+on any cell (`refusals: step 0, logits 0`). Every one of the 400 windows of every cell is inside its own bound, `e (745 + 518 m)` with `m`
+the window's bits and `e = 2^-53`: 1.9e-13 to 2.9e-13 over the 3,200 windows, 2.39e-13 to 2.52e-13 at the eight cells'
+mean bits. The worst window of a cell differs by 3.6e-15 to 4.4e-15, and the largest ratio of a window's difference
+to its own bound is 0.0137 to 0.0173 by cell (1.4 to 1.7 hundredths; `worst_over_bound` in the eight
+`/home/user/runs/kd/join/*.join.json`). The mean differs by 0 or 4.4e-16 against the mean's bound
+`e (745 + 518 M + 4 N M)`, 7.20e-13 to 7.77e-13. The
 kernel and the twin run the same f64 operations in the same order; the difference is the two libraries' `exp` and
 `ln` and the twin's one division by `ln 2` a window against the kernel's one a byte, and the bound counts those
 (`examples/kjoin.rs`, head comment).

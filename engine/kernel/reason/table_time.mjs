@@ -407,7 +407,7 @@ function bar(paths) {
 
 // Row KF's bar: the plain build's whole distribution a call a byte from the host, and the plain build's cold time, on
 // KR's two files (KR_TABLE is their sha256, as kr pack prints them).
-const KR_TABLE = '@KR@';
+const KR_TABLE = '6496476e220219caa5e5ba7790844c194d723fa73cb5def862cd4b40894d27a6 + e1a721f8c331940e48dabb968ea45cf0e2d62ec1abda1af682c801c0ec22d30d';
 function barkf(paths) {
   need(paths[3], 'one of the four files');
   const [tp, cp, ts, cs] = paths.map((p) => JSON.parse(readFileSync(p, 'utf8')));

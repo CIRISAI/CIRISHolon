@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.read.tl.use.r54",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.read.tl"
+ },
+ "task": "R54",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "TL read: the lead at 6,000 steps: what R54 stands on or is asked, by the brief and the plan."
+}

@@ -125,10 +125,34 @@ plant k-d2 src/nescape.rs \
 plant k-half src/nescape.rs \
   'if n[0] == 0 || n[1] == 0 {' \
   'if n[0] == 0 {'
-# (K) a discount out of range kept
-plant k-range src/nescape.rs \
-  'if !(d1 > 0.0 && d1 <= 1.0 && d2 > 0.0 && d2 <= 2.0 && d3 > 0.0 && d3 <= 3.0) {' \
+# (K) a discount out of range replaced by the plain form even where the formula's reading is a distribution
+plant k-range-plain src/nescape.rs \
+  'Disc { d: [d1, d2, d3], n, form }' \
+  'Disc { d: if inside { [d1, d2, d3] } else { [y; 3] }, n, form }'
+# (K) a discount out of range kept where it leaves a context's gamma at zero or under
+plant k-range-unchecked src/nescape.rs \
+  'if d.form == DiscForm::OutOfRange && !(0..lev.ctx.len()).all(|i| d.gamma(lev, i) > 0.0) {' \
   'if false {'
+# (K) no refusal of gamma at zero or under
+plant k-refuse src/nescape.rs \
+  'assert!(gamma > 0.0, ' \
+  'debug_assert!(gamma > 0.0 || true, '
+# (K) continuation counts taken over the bytes AFTER s'x (the different bytes that follow), not the bytes before
+plant k-cont-following src/nescape.rs \
+  'keys.push(((s as u128) << 8) | up.byte[k] as u128);' \
+  'keys.push(up.ctx[i] as u128 + 0 * s as u128);'
+# the cut by contexts takes the largest n(s) first
+plant cut-order src/nescape.rs \
+  '    order.sort_unstable();' \
+  '    order.sort_unstable_by(|a, b| b.cmp(a));'
+# the bisection of the rows "both within": its comparison flipped
+plant bisect-flip src/nescape.rs \
+  '(held_with_cont(&t, c) <= budget, t)' \
+  '(held_with_cont(&t, c) > budget, t)'
+# the ablation's swap keeps the table's own discounts of the continuation counts
+plant swap-disc src/nescape.rs \
+  'disc_cont: donor.disc_cont.clone() }' \
+  'disc_cont: own.disc_cont }'
 
 rm -rf "${ROOT:?}/target" "${WORK:?}"
 echo "$CAUGHT of $N caught"

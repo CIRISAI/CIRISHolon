@@ -140,7 +140,7 @@ definition and by 0.0004 bits, one standard error, level with the table it adds 
 - (e) the bar's order: the table's bits less KT's, MET on a sum under the table, MISSED with the two swapped.
 
 `plants_kt.sh`, eight planted faults, each one mutation of `src/kt.rs` and the whole of `tests/kt.rs` run, one slot
-call a fault (`/home/user/runs/kt/plants.txt`). The unmutated copy is green. Read at 12:40 UTC on 2026-12-25, 3 of 8
+call a fault (`/home/user/runs/kt/plants.txt`). The unmutated copy is green. Read at 12:31 UTC on 2026-12-25, 3 of 8
 are run and 3 of 3 caught; the other 5 are in the same run, which goes on (its slot waits were held with the
 machine's other waiters from 11:36 UTC):
 

@@ -83,6 +83,12 @@ fn red_lines(got: &[(String, String)], pins: &[(&str, &str)]) -> Vec<String> {
     red
 }
 
+/// The red lines of `got` against the table's pins for the platform `fp`; `None` when the table has none for it.
+fn pin_check(got: &[(String, String)], fp: &str) -> Option<Vec<String>> {
+    let (_, pins) = PINS.iter().find(|(f, _)| *f == fp)?;
+    Some(red_lines(got, pins))
+}
+
 #[test]
 fn two_steps_of_every_arm() {
     let fp = fingerprint();
@@ -106,11 +112,20 @@ fn two_steps_of_every_arm() {
     let own: Vec<(&str, &str)> = got.iter().map(|(t, d)| (t.as_str(), d.as_str())).collect();
     assert!(red_lines(&got, &own).is_empty());
     assert_eq!(red_lines(&[("a".to_string(), flipped)], &own).len(), 1, "a moved bit is not seen");
-    let Some((_, pins)) = PINS.iter().find(|(f, _)| *f == fp) else {
+    // the table itself: for every platform in it, its own pins as digests are green, one digest moved is red, and a
+    // platform not in it has no pins
+    for (f, pins) in PINS {
+        let mut as_got: Vec<(String, String)> = pins.iter().map(|(t, d)| (t.to_string(), d.to_string())).collect();
+        assert_eq!(pin_check(&as_got, f), Some(Vec::new()));
+        let last = as_got[0].1.pop().unwrap();
+        as_got[0].1.push(if last == '0' { '1' } else { '0' });
+        assert_eq!(pin_check(&as_got, f).map(|r| r.len()), Some(1), "a moved digest is not seen against the table");
+    }
+    assert_eq!(pin_check(&got, "not a fingerprint"), None);
+    let Some(red) = pin_check(&got, &fp) else {
         println!("no pin for this libm: fingerprint {fp}");
         return;
     };
-    let red = red_lines(&got, pins);
     assert!(red.is_empty(), "pins moved:\n{}", red.join("\n"));
     println!("{} of {} arms equal their pins", got.len(), got.len());
 }

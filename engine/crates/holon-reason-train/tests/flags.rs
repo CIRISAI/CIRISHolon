@@ -1,16 +1,19 @@
 //! F2's flags (`src/run.rs`): the recipe at any length, the refusals, and that the scores at named steps leave every
-//! weight bit where a run without them leaves it. Runs are a few steps on the made text (`tests/common`).
+//! weight bit where a run without them leaves it. Runs of the arms are a few steps on the made text (`tests/common`);
+//! a whole run of a recipe at its least length, its scores on another text and its file are run on a model of one
+//! table of 256 byte logits (`Unigram`), through the same `run_model` the arms run through.
 
 mod common;
 
 use common::{made_text, saved_digest, scratch};
 use holon_reason_train::beat::Arm;
 use holon_reason_train::data::{Source, Text, MIN_TRAIN_LEN};
-use holon_reason_train::run::{run, Length, Plan, TrainText};
+use holon_reason_train::run::{run, run_model, Length, Plan, TrainText};
 use holon_reason_train::sha256;
 use holon_reason_train::beat::Net;
 use holon_reason_train::rng::{stream_seed, SplitMix64};
-use holon_reason_train::train::{self, draw_full, rate, recipe_at, Adam, Model, RECIPE};
+use holon_reason_train::data::SCORE_SHA256;
+use holon_reason_train::train::{self, draw_full, rate, recipe_at, Adam, Model, Recipe, RECIPE, T};
 use std::path::PathBuf;
 
 fn made() -> Text {
@@ -195,4 +198,107 @@ fn the_start_saved() {
     let mut adam = Adam::new(&mut fresh);
     train::train(&mut fresh, &RECIPE, &mut adam, 0, 2, || draw_full(&text, &mut wr), |_| {});
     assert_eq!(saved_digest(fresh.params(), "direct"), without, "f2's run is not the pins' two steps");
+}
+
+/// A model of one table: the next byte's probability is the softmax of 256 logits, whatever came before. Its loss is
+/// the mean nats of a window's 128 predictions and its gradient that mean's, `(p - onehot(next)) / 128` summed.
+struct Unigram {
+    w: Vec<Vec<f32>>,
+}
+
+impl Unigram {
+    fn new() -> Unigram {
+        Unigram { w: vec![vec![0.0; 256]] }
+    }
+    fn probs(&self) -> Vec<f64> {
+        let mx = self.w[0].iter().fold(f32::MIN, |a, &b| a.max(b)) as f64;
+        let e: Vec<f64> = self.w[0].iter().map(|&x| (x as f64 - mx).exp()).collect();
+        let z: f64 = e.iter().sum();
+        e.iter().map(|x| x / z).collect()
+    }
+}
+
+impl Model for Unigram {
+    fn params(&mut self) -> &mut [Vec<f32>] {
+        &mut self.w
+    }
+    fn names(&self) -> Vec<String> {
+        vec!["u.weight".into()]
+    }
+    fn decay(&self) -> Vec<bool> {
+        vec![true]
+    }
+    fn loss_grad(&mut self, win: &[u8], grads: &mut [Vec<f32>]) -> f64 {
+        let p = self.probs();
+        let mut nats = 0.0;
+        for &b in &win[1..=T] {
+            nats -= p[b as usize].ln();
+            for (j, g) in grads[0].iter_mut().enumerate() {
+                *g += ((p[j] - if j == b as usize { 1.0 } else { 0.0 }) / T as f64) as f32;
+            }
+        }
+        nats / T as f64
+    }
+    fn nats(&mut self, win: &[u8]) -> f64 {
+        let p = self.probs();
+        win[1..=T].iter().map(|&b| -p[b as usize].ln()).sum::<f64>() / T as f64
+    }
+    fn sync(&mut self) {}
+}
+
+/// The unigram trained the first `upto` steps of `r` on `text`, windows from (7, "windows"), as a direct loop.
+fn unigram_direct(r: &Recipe, upto: usize, text: &Text) -> Unigram {
+    let mut u = Unigram::new();
+    let mut wr = SplitMix64(stream_seed(7, "windows"));
+    let mut adam = Adam::new(&mut u);
+    train::train(&mut u, r, &mut adam, 0, upto, || draw_full(text, &mut wr), |_| {});
+    u
+}
+
+/// A run of `--recipe-steps 101` as `run_model` makes it: its bits are the direct loop's on `recipe_at(101)` and not
+/// on the 1,500-step recipe, its one file is `arm_u.s7.r101.bin`, and its score at step 50 and its final score are
+/// taken on the scoring text, which is not the training text (bytes 0 to 31, which the training text never holds).
+#[test]
+fn a_recipe_run_whole_its_file_and_its_scores() {
+    let text = made();
+    let mut r = SplitMix64(stream_seed(7, "other text"));
+    let sc = Text { bytes: (0..65_536).map(|_| r.below(32) as u8).collect(), source: Source::Named, offset: 0 };
+    let dir = scratch("recipe");
+    let mut p = plan(Arm::Beat, Length::Recipe(101), &[50]);
+    p.out = Some(dir.clone());
+    let mut lines = Vec::new();
+    let report = |_: &Unigram| vec!["report line".to_string()];
+    let mut m = run_model(&p, "u", Unigram::new(), &text, Some(&sc), &report, &mut |l| lines.push(l));
+    let mut whole = unigram_direct(&recipe_at(101), 101, &text);
+    let want = saved_digest(whole.params(), "whole");
+    assert_eq!(saved_digest(m.params(), "ran"), want, "the run is not 101 steps of recipe_at(101)");
+    let mut cut = unigram_direct(&RECIPE, 101, &text);
+    assert_ne!(saved_digest(cut.params(), "cut"), want, "the recipe's length does not show in the bits");
+    let files: Vec<String> =
+        std::fs::read_dir(&dir).unwrap().map(|e| e.unwrap().file_name().to_string_lossy().into_owned()).collect();
+    assert_eq!(files, vec!["arm_u.s7.r101.bin".to_string()]);
+    assert_eq!(sha256::hex(&std::fs::read(dir.join("arm_u.s7.r101.bin")).unwrap()), want);
+    // the scores: on the scoring text, at step 50 and at the end; on the training text they would read otherwise
+    let mut at50 = unigram_direct(&recipe_at(101), 50, &text);
+    let (s50, t50) = (train::score(&mut at50, &sc), train::score(&mut at50, &text));
+    assert_ne!(format!("{s50:.4}"), format!("{t50:.4}"), "the two texts do not tell the scores apart");
+    assert!(lines.contains(&format!("score at step 50: {s50:.4} bits a character")), "{lines:?}");
+    let fin = format!("F2 arm u s7 step 101: {:.4} bits a character on ORIGIN-1's scoring text", train::score(&mut whole, &sc));
+    assert_eq!(lines.last(), Some(&fin), "{lines:?}");
+    let at = |s: &str| lines.iter().position(|l| l.starts_with(s)).unwrap_or_else(|| panic!("no line {s}: {lines:?}"));
+    assert!(at("trained 101 steps") < at("report line") && at("report line") < at("weights: "), "{lines:?}");
+    println!("score at step 50: {s50:.4} on the scoring text, {t50:.4} on the training text");
+}
+
+/// ORIGIN-1's scoring text is refused as a training text under its own digest (when it is on this machine).
+#[test]
+fn the_scoring_text_is_no_training_text() {
+    let f = PathBuf::from("/home/user/data/tinystories-score/TinyStories-train.80000000-82000000.bin");
+    if !f.exists() {
+        println!("no scoring text at {}: skipped", f.display());
+        return;
+    }
+    assert_eq!(Text::score(&f).bytes.len(), 2_000_000);
+    let e = Text::named(&f, SCORE_SHA256).err().expect("the scoring text was taken as a training text");
+    assert!(e.contains("scoring text"), "{e}");
 }

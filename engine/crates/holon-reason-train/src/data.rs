@@ -3,13 +3,15 @@
 //! ORIGIN-1 trained on `TinyStories-valid.txt` (19,447,282 bytes, `PREREG_ORIGIN1.md`, "Training") and scored on
 //! bytes 80,000,000 to 81,999,999 of `TinyStories-train.txt` (dataset `roneneldan/TinyStories`, revision
 //! `f54c09fd…`). Bytes 84,000,000 to 89,999,999 of `TinyStories-train.txt` are sealed (REASON.md part 6.1): every
-//! window this crate cuts is checked against that range by [`Text::window`], whatever file it comes from, and a text
-//! whose own range meets the sealed one is refused at load.
+//! window this crate cuts from a text of [`Source::Train`] is checked against that range by [`Text::window`], and such
+//! a text whose own range meets the sealed one is refused at load.
 //!
 //! Any other training text is named by its digest ([`Text::named`], `f2 train --train PATH --train-sha256 HEX`): read
-//! whole, refused when its sha256 differs from the one given or when it is shorter than one window rule allows
-//! ([`MIN_TRAIN_LEN`]). Its source is [`Source::Named`], and the sealed range, a range of `TinyStories-train.txt`,
-//! does not apply to it.
+//! whole, refused when its sha256 differs from the one given, when it is ORIGIN-1's scoring text (its digest
+//! [`SCORE_SHA256`]: no arm trains on it), or when it is shorter than the window rule allows ([`MIN_TRAIN_LEN`]). Its
+//! source is [`Source::Named`] and its offset 0. The sealed range is a range of `TinyStories-train.txt`, and a named
+//! text's bytes do not say where in that file they stand, so no window of a named text is checked against it: what a
+//! named text holds is stated by its digest on the run's record.
 
 use crate::sha256;
 use std::path::Path;
@@ -63,13 +65,16 @@ impl Text {
         assert_eq!(t.bytes.len(), VALID_LEN);
         t
     }
-    /// A training text named by its digest: refused when its sha256 is not `sha` or it is shorter than
-    /// [`MIN_TRAIN_LEN`].
+    /// A training text named by its digest: refused when its sha256 is not `sha`, when it is ORIGIN-1's scoring text,
+    /// or when it is shorter than [`MIN_TRAIN_LEN`].
     pub fn named(path: &Path, sha: &str) -> Result<Text, String> {
         let bytes = std::fs::read(path).map_err(|e| format!("{}: {e}", path.display()))?;
         let got = sha256::hex(&bytes);
         if got != sha.to_ascii_lowercase() {
             return Err(format!("{}: sha256 {got}, expected {sha}", path.display()));
+        }
+        if got == SCORE_SHA256 {
+            return Err(format!("{}: ORIGIN-1's scoring text, on which no arm trains", path.display()));
         }
         if bytes.len() < MIN_TRAIN_LEN {
             return Err(format!("{}: {} bytes, the least is {MIN_TRAIN_LEN}", path.display(), bytes.len()));

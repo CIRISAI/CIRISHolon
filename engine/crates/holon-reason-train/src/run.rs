@@ -220,15 +220,42 @@ impl Plan {
 }
 
 /// Runs a plan on the training text `text`, scoring on `score` if given; every line it prints goes to `say`.
-/// Returns the trained net.
+/// Returns the trained net. The net is the arm's, drawn from the stream (`seed`, "init"); the run is [`run_model`]'s.
 pub fn run(plan: &Plan, text: &Text, score: Option<&Text>, say: &mut dyn FnMut(String)) -> Net {
     let (arm, seed) = (plan.arm, plan.seed);
+    let tag = arm.tag();
+    let m = Net::new(arm, &mut SplitMix64(stream_seed(seed, "init")));
+    say(format!("F2 arm {tag} s{seed}: {} numbers, {} steps of {}", m.count(), plan.length.steps(), plan.length.recipe().steps));
+    let report = |m: &Net| {
+        let mut l = Vec::new();
+        if let Some(i) = m.lay.scales {
+            l.push(format!("group scales {:?}", m.w[i]));
+        }
+        if let Some(i) = m.lay.theta {
+            l.push(format!("angles {:?}", m.w[i]));
+        }
+        l
+    };
+    run_model(plan, tag, m, text, score, &report, say)
+}
+
+/// The run of a plan on any model `m` already drawn, under the tag `tag` in the file names: the start saved if asked,
+/// `plan.length.steps()` steps of `plan.length.recipe()` with the windows from (`seed`, "windows"), the scores at
+/// the named steps on `score`, the lines of `report` after the training, the weights written to
+/// `plan.length.file_name`, and the final score on `score`. Returns the trained model.
+pub fn run_model<M: Model>(
+    plan: &Plan,
+    tag: &str,
+    mut m: M,
+    text: &Text,
+    score: Option<&Text>,
+    report: &dyn Fn(&M) -> Vec<String>,
+    say: &mut dyn FnMut(String),
+) -> M {
+    let seed = plan.seed;
     let r = plan.length.recipe();
     let steps = plan.length.steps();
-    let tag = arm.tag();
-    let mut m = Net::new(arm, &mut SplitMix64(stream_seed(seed, "init")));
     let mut wr = SplitMix64(stream_seed(seed, "windows"));
-    say(format!("F2 arm {tag} s{seed}: {} numbers, {steps} steps of {}", m.count(), r.steps));
     if plan.save_start {
         let dir = plan.out.as_ref().expect("--save-start needs --out");
         std::fs::create_dir_all(dir).unwrap();
@@ -267,11 +294,8 @@ pub fn run(plan: &Plan, text: &Text, score: Option<&Text>, say: &mut dyn FnMut(S
         say(format!("windows of {wlen} symbols, starts a multiple of {align}: {moved} of {drawn} moved back from the text's end"));
     }
     say(format!("trained {steps} steps in {secs:.1} s: {:.3} s a step", secs / steps as f64));
-    if let Some(i) = m.lay.scales {
-        say(format!("group scales {:?}", m.w[i]));
-    }
-    if let Some(i) = m.lay.theta {
-        say(format!("angles {:?}", m.w[i]));
+    for l in report(&m) {
+        say(l);
     }
     if let Some(dir) = &plan.out {
         std::fs::create_dir_all(dir).unwrap();

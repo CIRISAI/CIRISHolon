@@ -14,8 +14,10 @@ KL cut8 all: chars 516852 windows 7481 bits 2.679531 se 0.008322
 The bar of row KL (REASON.md part 6.3, written at `72350cbf` before any read) is not formed. It waits for U1's
 UTF-8 arm with a byte a beat (arm (a), seed 1, 1,500 steps), whose seven lines
 `U1 utf8 a s1 step 1500 <script>: chars <C> windows <N> bits <B> se <S>` a training worker sends. The bar is then
-formed by `node engine/kernel/reason/kl_bar.mjs <the lines above> <the arm's lines>`. No arm has read John: this note
-sets the table against no arm.
+formed by `node engine/kernel/reason/kl_bar.mjs <the lines above> <the arm's lines>`. No arm at 1,500 steps has read
+John: this note sets the table against no arm. (Arm (a) at seed 1 after 25 steps read John's English, Greek and Russian
+blocks in lane/d1u1's equality pins, `/home/user/runs/d1u1/pins/score_utf8_a_*.log`, written 02:00 to 02:08 UTC; those
+lines are the kit's pins, not the bar's arm.)
 
 The regime of every number here: bits a character on John (`/home/user/data/u1/u1_held.txt`, sha256 `d567aad4…7143`),
 a script at a time, each script's block cut by `u1::layout(u1::utf8_lens(block), 128, block bytes)` (windows of 129
@@ -70,7 +72,19 @@ Left out, each with its reason:
 
 `src/kl.rs` (blocks checked against the files, the training text refused by the held text's digest, the windows, the
 window sums, the line), `examples/kl.rs` (`reproduce`, `cells`, `nobar uncut|first|alone|seventh|stream`),
-`tests/kl.rs` (8 tests, green), `engine/kernel/reason/kl_bar.mjs` with `kl_bar.test.mjs` (7 cases: six of seven with
+`tests/kl.rs` (9 tests, green), `engine/kernel/reason/kl_bar.mjs` with `kl_bar.test.mjs` (7 cases: six of seven with
 one ratio of exactly 3, five of seven, seven of seven, every ratio exactly 3, chars differ refused, windows differ
-refused, a script missing refused; green). `plants_kl.sh`: 15 of 15 planted faults caught
+refused, a script missing refused; green). `plants_kl.sh`: 15 of 15 planted faults caught at `16b9cc3db`
 (`/home/user/runs/kl/plants.txt`).
+
+The mend after the independent check (`/home/user/runs/kl/check/`) adds two tests and their plants; no number above
+moves. Test 5 now also passes a blocks table with its last row removed and is red unless `kl::blocks` refuses it
+(plant blocks-short: the last check `at != text.len()` weakened to `at > text.len()`). Test 9 reads `kl::win_text`'s
+lines back and compares start, counted characters and `bits.to_bits()` with the sums, on bits no f32 holds (plant
+win-f32: the bits written as f32). The per-window files on disk were written as f64 and stand: the check found all
+7,481 cut8 values equal to its own bit for bit. The plants after the mend: `/home/user/runs/kl/mend/plants.txt`.
+
+## A problem with the row (reported, the row not edited)
+
+Row KL (REASON.md part 6.3) gives the first 438,857 bytes of each script's block as 3,072,000 bytes in all; 7 x 438,857
+is 3,071,999. first8 counts 3,071,999 bytes. It moves no bar.

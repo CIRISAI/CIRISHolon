@@ -190,7 +190,8 @@ fn blocks_are_the_tsv() {
     }
 }
 
-// Test 5. A block one byte late, or a block whose characters are not the row's count, is refused.
+// Test 5. A block one byte late, a block whose characters are not the row's count, or blocks that stop short of the
+// file, are refused.
 #[test]
 fn blocks_refuse_late_and_miscounted() {
     let (blocks, _) = made(41, 10);
@@ -215,6 +216,10 @@ fn blocks_refuse_late_and_miscounted() {
     let off = good.replacen(&format!("\t{}\t1\tx", blocks[1].chars().count()), &format!("\t{}\t1\tx", blocks[1].chars().count() + 1), 1);
     assert_ne!(off, good);
     assert!(kl::blocks(&off, "held", text.as_bytes()).is_err(), "a block whose characters are not the row's is refused");
+    // a table that stops short of the file: its last row removed, every row left whole and right
+    let short = tsv_of("held", &names[..2], &blocks[..2]);
+    assert!(kl::blocks(&short, "held", blocks[..2].concat().as_bytes()).is_ok(), "the two rows fit their own two blocks");
+    assert!(kl::blocks(&short, "held", text.as_bytes()).is_err(), "blocks that end before the file are refused");
 }
 
 // Test 6. The table's counts never include a byte of the held text.
@@ -274,5 +279,35 @@ fn files_read_back() {
         for (x, y) in mem.iter().zip(&files) {
             assert_eq!((x.start, x.chars, x.bits.to_bits()), (y.start, y.chars, y.bits.to_bits()));
         }
+    }
+}
+
+// Test 9. The per-window file holds each window's start, counted characters and bits, the bits as the f64 itself: each
+// line read back gives the Sum bit for bit. The bits are chosen so that no f32 holds them (each differs from its f32
+// rounding), and a start and a count past 2^24.
+#[test]
+fn win_text_round_trip() {
+    let sums = [
+        Sum { start: 0, chars: 30, bits: 0.1 },
+        Sum { start: 129, chars: 41, bits: 61.5 + f64::EPSILON * 64.0 },
+        Sum { start: 16_777_217, chars: 16_777_219, bits: std::f64::consts::PI * 100.0 },
+        Sum { start: 300, chars: 1, bits: 1.0 / 3.0 },
+    ];
+    for s in &sums {
+        assert_ne!((s.bits as f32) as f64, s.bits, "the test's bits are not an f32's");
+    }
+    let text = kl::win_text(&sums);
+    assert!(text.ends_with('\n'));
+    let back: Vec<Sum> = text
+        .lines()
+        .map(|l| {
+            let f: Vec<&str> = l.split('\t').collect();
+            assert_eq!(f.len(), 3, "three fields: {l:?}");
+            Sum { start: f[0].parse().unwrap(), chars: f[1].parse().unwrap(), bits: f[2].parse().unwrap() }
+        })
+        .collect();
+    assert_eq!(back.len(), sums.len());
+    for (x, y) in sums.iter().zip(&back) {
+        assert_eq!((x.start, x.chars, x.bits.to_bits()), (y.start, y.chars, y.bits.to_bits()));
     }
 }

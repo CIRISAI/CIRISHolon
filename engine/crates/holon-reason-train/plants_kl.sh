@@ -121,6 +121,14 @@ plant rust bits-denominator src/kl.rs \
 plant rust pack-count src/ntable.rs \
   'put(&mut buf, counts + k * cw, cw, lev.count[k] as u64);' \
   'put(&mut buf, counts + k * cw, cw, lev.count[k] as u64 | 1);'
+# blocks that stop short of the file accepted
+plant rust blocks-short src/kl.rs \
+  'if at != text.len() {' \
+  'if at > text.len() {'
+# the per-window file's bits written as f32
+plant rust win-f32 src/kl.rs \
+  'x.start, x.chars, x.bits));' \
+  'x.start, x.chars, x.bits as f32));'
 # a ratio of exactly 3 counted
 plant node bar-at-three "$BAR/kl_bar.mjs" \
   'if (d > 0 && r > 3) k += 1;' \

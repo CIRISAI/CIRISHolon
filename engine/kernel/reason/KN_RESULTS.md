@@ -148,7 +148,34 @@ its budget. When the first holds and another cell is lowest, the lowest is named
 ORIGIN-1's windows. When the first fails, the pick is withdrawn from the pursuit. The bar of KN is not this check: it
 is read on ORIGIN-1's 400 windows, as the brief writes it.
 
-SECOND_DRAW_RESULT
+The read (`/home/user/runs/kn/second.txt`, `second_starts.txt` sha256
+`55cd5d90c8a5b7256bd76c3413014c38624e48e1ab23447ca64815690bf22c30`): **the pick is confirmed.** On the second draw arm
+(a) at seed 9 reads 1.5916 (1.591587447). The 7-byte table cut by contexts to 4.4 MB reads **1.3334**, 0.2582 +-
+0.0083 under arm (a), ratio 30.95, the lowest cut row at 4.4 MB; the 8-byte table cut by contexts to 12.8 MB reads
+**1.2747**, 0.3169 +- 0.0101 under arm (a), ratio 31.34, the lowest cut row at 12.8 MB. KN's bar cell on the second
+draw, printed with no bar: the 5-byte table on the first 3,072,000 bytes 1.4822, 0.1093 +- 0.0082 under arm (a), ratio
+13.31.
+
+| context | cut | bits, ORIGIN-1's 400 | bits, second 400 | arm (a) less the table, second 400 | se | ratio |
+|---:|---|---:|---:|---:|---:|---:|
+| 5 | by entries to 4.4 MB | 1.4610 | 1.4247 | 0.1669 | 0.0079 | 21.08 |
+| 5 | by contexts to 4.4 MB | 1.4409 | 1.4041 | 0.1875 | 0.0072 | 26.00 |
+| 6 | by entries to 4.4 MB | 1.6680 | 1.6004 | -0.0088 | 0.0151 | -0.58 |
+| 6 | by contexts to 4.4 MB | 1.3767 | 1.3397 | 0.2519 | 0.0079 | 31.97 |
+| 7 | by entries to 4.4 MB | 2.1454 | 2.0723 | -0.4807 | 0.0260 | -18.50 |
+| 7 | by contexts to 4.4 MB | 1.3723 | 1.3334 | 0.2582 | 0.0083 | 30.95 |
+| 8 | by entries to 4.4 MB | 2.7054 | 2.6401 | -1.0485 | 0.0339 | -30.92 |
+| 8 | by contexts to 4.4 MB | 1.3824 | 1.3463 | 0.2453 | 0.0086 | 28.36 |
+| 6 | by entries to 12.8 MB | 1.3762 | 1.3356 | 0.2560 | 0.0088 | 29.22 |
+| 6 | by contexts to 12.8 MB | 1.3587 | 1.3225 | 0.2691 | 0.0086 | 31.45 |
+| 7 | by entries to 12.8 MB | 1.5071 | 1.4430 | 0.1486 | 0.0131 | 11.34 |
+| 7 | by contexts to 12.8 MB | 1.3207 | 1.2848 | 0.3068 | 0.0093 | 32.92 |
+| 8 | by entries to 12.8 MB | 1.8299 | 1.7458 | -0.1543 | 0.0208 | -7.42 |
+| 8 | by contexts to 12.8 MB | 1.3096 | 1.2747 | 0.3169 | 0.0101 | 31.34 |
+
+The uncut rows on the second draw: 1.4040 (5 bytes, 6,469,376 bytes held, also the 12.8 MB row at 5 bytes, where
+neither cut removes anything), 1.3232 (6), 1.2883 (7), 1.2829 (8). Every table and arm (a) read lower on the second
+draw than on ORIGIN-1's; the check uses the differences, window by window.
 
 ## KP: the bits by place
 
@@ -216,16 +243,20 @@ bits a byte. These are native numbers; the WebAssembly number is read by KS's pr
 
 ## Tests and plants
 
-`tests/ntable.rs`, 8 of 8 green: (a) `p_c` against the definition in exact integers on a made text, 133,632
+`tests/ntable.rs`, 11 of 11 green: (a) `p_c` against the definition in exact integers on a made text, 133,632
 probabilities within 1e-12 (the bound derived in the file's head), the exact values summing to 1 and the f64 values
 to 1 within 1e-12; (b) changing every byte outside a window leaves its bits unchanged bit for bit; (c) the table is
 the same whatever scoring text is given, and the counts at length `l` on `N` contiguous bytes sum to `N - l` (and to
 `129 - max(l, 1)` a window); (d) arm (a) at seed 9 recomputed prints 1.6379 by both paths; (e) pack and read back give
 the same bits and distributions bit for bit, every width exercised; (f) the paired standard error formed again in the
 test's own loop; (g) the cut by entries: under budget, order kept, `n(s)` formed again, sums to 1; (h) the cut by
-contexts: under budget, order kept, kept contexts unchanged, sums to 1. `plants_kn.sh` holds 13 planted faults, one or
-more for each test: 13 of 13 caught (queue job `ag-kn-plants` at commit `52676540a`, log copied to
-`/home/user/runs/kn/plants.txt`).
+contexts: under budget, order kept, kept contexts unchanged, sums to 1; (i) the windows counted as arm (a)'s own are
+the trainer's draws, lengths 0 and 1 count for count against K0's `count_windows`; (j) the bars as the example prints
+them (`ntable::kn_bar`, `kp_bar`, `verdict`, `is_kn_bar_cell`, `gain`): on made differences a ratio of 2.99 misses and
+3.01 is met, the difference is the arm's bits less the table's (the reverse misses), KN's cell is 5 bytes on the first
+`FIRST` bytes and `FIRST` is `RECIPE.steps x RECIPE.batch x T`, and `G` is formed again from the places in the test's
+own loop; (k) the second draw: 400 windows in range, none meeting ORIGIN-1's or each other, the same on a second call.
+`plants_kn.sh` holds PLANTS_N planted faults, one or more for each test: PLANTS_LINE
 
 ## Commands
 
@@ -239,14 +270,17 @@ env SLOTS=2 /home/user/sched/bin/slot $K place
 env SLOTS=2 /home/user/sched/bin/slot $K pack --c 3 ; env SLOTS=2 /home/user/sched/bin/slot $K pack --c 5
 env SLOTS=2 /home/user/sched/bin/slot $K speed --c 3 ; env SLOTS=2 /home/user/sched/bin/slot $K speed --c 5
 env SLOTS=2 /home/user/sched/bin/slot bash -c "ulimit -v 3000000; $K pursuit"
+env SLOTS=2 /home/user/sched/bin/slot bash -c "ulimit -v 3000000; $K second"
 env SLOTS=2 /home/user/sched/bin/slot env RUSTC_WRAPPER= CARGO_TARGET_DIR=/home/user/targets/kn CARGO_BUILD_JOBS=2 CARGO_INCREMENTAL=0 RUSTFLAGS="-C target-cpu=native" cargo test --release -p holon-reason-train --test ntable -- --test-threads=1
 CARGO_TARGET_DIR=/home/user/targets/kn engine/crates/holon-reason-train/plants_kn.sh
 ```
 
 The printed lines are in `/home/user/runs/kn/` (`windows.txt`, `score.txt`, `place.txt`, `pack.txt`, `speed.txt`,
-`pursuit.txt`), each with its command and commit at the top. `windows`, `score`, `place`, `pack` and `speed` ran at
+`pursuit.txt`, `second.txt`), each with its command and commit at the top. `windows`, `pack` and `speed` ran at
 commit `90236eef24f0cc3ba40fd35e3b568fc465332915`; `pursuit` at `52676540a86e4344829ab15b52dac3ddcbbb3419`, which adds
-the cut by contexts and changes nothing the earlier reads use.
+the cut by contexts and changes nothing the earlier reads use. `score`, `place` and `second` ran at
+`c6fcb2f2ec0c47f5b2466ddfa52bfc61096b752c`, which moves the bars' arithmetic into `src/ntable.rs`: `score` and `place`
+print every line they printed at `90236eef2`, byte for byte but the timing lines.
 
 ## Not claimed
 

@@ -1,0 +1,51 @@
+(1) the build
+    copy a: 156199 bytes, the validator's flags pass; its fork takes 8 lines out of src_s5/99_water5.wat and writes 115
+    copy b: 156508 bytes, the validator's flags pass; its fork takes 6 lines out of src_s5/99_water5.wat and writes 187
+    copy c: 156358 bytes, the validator's flags pass; its fork takes 35 lines out of src_s5/99_water5.wat and writes 287
+    the hashes, one set for all: fnv 0xa429e2e1638f0a7b, fnv1 0x339195416623ebe1, lf0 0x0f1a151041a831d6, lf1 0x210e1a224b98662e, lfn 0xa3512de3e0ec95da
+(2) B12's ten scripts, copy a against copy b
+    law0: 11 records, equal by bits; the memory at the end the same bytes
+    words2: 7 records, equal by bits; the memory at the end the same bytes
+    nodes: 471 records, equal by bits; the memory at the end the same bytes
+    sweep: 606 records, equal by bits; the memory at the end the same bytes
+    col1: 10 records, equal by bits; the memory at the end the same bytes
+    dt1: 11 records, equal by bits; the memory at the end the same bytes
+    frame1: 48 records, equal by bits; the memory at the end the same bytes
+    film1: 8 records, equal by bits; the memory at the end the same bytes
+    nan1: 9 records, equal by bits; the memory at the end the same bytes
+    refuse: 59 records, equal by bits; the memory at the end the same bytes
+    in all 1240 records of 23832 words, 0 of the records unlike
+(2) B12's ten scripts, copy a against copy c
+    law0: 11 records, equal by bits; the memory at the end the same bytes
+    words2: 7 records, equal by bits; the memory at the end the same bytes
+    nodes: 471 records, equal by bits; the memory at the end the same bytes
+    sweep: 606 records, equal by bits; the memory at the end the same bytes
+    col1: 10 records, equal by bits; the memory at the end the same bytes
+    dt1: 11 records, equal by bits; the memory at the end the same bytes
+    frame1: 48 records, equal by bits; the memory at the end the same bytes
+    film1: 8 records, equal by bits; the memory at the end the same bytes
+    nan1: 9 records, equal by bits; the memory at the end the same bytes
+    refuse: 59 records, equal by bits; the memory at the end the same bytes
+    in all 1240 records of 23832 words, 0 of the records unlike
+(3) against the mirror of the pass (lib.mjs), equal by bits
+    copy a: nodes, 455 of 455 energies and 8190 of 8190 force components; sweep, 603 of 603 energies and 10854 of 10854 force components
+    copy b: nodes, 455 of 455 energies and 8190 of 8190 force components; sweep, 603 of 603 energies and 10854 of 10854 force components
+    copy c: nodes, 455 of 455 energies and 8190 of 8190 force components; sweep, 603 of 603 energies and 10854 of 10854 force components
+(4) refuse against B12's list
+    copy a: 57 calls, 14 refused of l_law, 28 of l_dimer, 5 of S5's inits, 0 unlike the list; the taken l_dimer of item 12: m_e_kin 0, its m_state_digest nodes'
+    copy b: 57 calls, 14 refused of l_law, 28 of l_dimer, 5 of S5's inits, 0 unlike the list; the taken l_dimer of item 12: m_e_kin 0, its m_state_digest nodes'
+    copy c: 57 calls, 14 refused of l_law, 28 of l_dimer, 5 of S5's inits, 0 unlike the list; the taken l_dimer of item 12: m_e_kin 0, its m_state_digest nodes'
+(5) on copy a, whose records are the others'
+    FM4's reading, the largest abs(d d - s s)/(d d): col1 5.321e-13 (after call 8, k_steps(8); 5040 constraints read); film1 5.405e-13 (after call 7, m_advance(1); 19440 constraints read); frame1 5.367e-13 (after call 20, m_frame(1); 30960 constraints read)
+    FM5's reading: W 4.6877 kJ/mol, ke 151.87; the second half's sixteen frames, each abs(D - D0) as a part of its bound: 1.0000 0.7348 0.6428 0.0383 0.0638 0.0574 0.0368 0.0297 0.0319 0.0373 0.0406 0.0350 0.0289 0.0373 0.0452 0.0334
+    FM5's reading: m_transitions 216 and ledger_count 8 at the last frame, the counter changed at 4 of 16 frames; the sizes of q summed 1249.0 kJ/mol; m_work is the ledger's sum by bits at 32 of 32 frames
+    B13 (b)'s column of 1,200 molecules on copy a, 48 steps at 1 K with tau = DT, read every 8: law 0, the oxygens move 0.2279 angstrom at the most, the site pairs inside the cut 151223 as laid and 152922 at the most, 1.12 % over; law 1, the oxygens move 0.2987 angstrom at the most, the site pairs inside the cut 272793 as laid and 274541 at the most, 0.64 % over
+    B13 (b)'s column of 1,200 molecules on copy b, 48 steps at 1 K with tau = DT, read every 8: law 0, the oxygens move 0.2279 angstrom at the most, the site pairs inside the cut 151223 as laid and 152922 at the most, 1.12 % over; law 1, the oxygens move 0.2987 angstrom at the most, the site pairs inside the cut 272793 as laid and 274541 at the most, 0.64 % over
+    B13 (b)'s column of 1,200 molecules on copy c, 48 steps at 1 K with tau = DT, read every 8: law 0, the oxygens move 0.2279 angstrom at the most, the site pairs inside the cut 151223 as laid and 152922 at the most, 1.12 % over; law 1, the oxygens move 0.2987 angstrom at the most, the site pairs inside the cut 272793 as laid and 274541 at the most, 0.64 % over
+(6) the older gates at law 0
+    gate5k.mjs --no-cost on copy a: "S5k kernel tests: 8/9 (K9 not read)", exit 1; red: K8 regime
+    gate5r.mjs --no-cost on src_s5/ with copy a's fork: "S5r kernel gates: 6/6", exit 0; red: none
+    gate5k.mjs --no-cost on copy b: "S5k kernel tests: 8/9 (K9 not read)", exit 1; red: K8 regime
+    gate5r.mjs --no-cost on src_s5/ with copy b's fork: "S5r kernel gates: 6/6", exit 0; red: none
+    gate5k.mjs --no-cost on copy c: "S5k kernel tests: 8/9 (K9 not read)", exit 1; red: K8 regime
+    gate5r.mjs --no-cost on src_s5/ with copy c's fork: "S5r kernel gates: 6/6", exit 0; red: none

@@ -1,0 +1,70 @@
+(1) the mirror of the pass against the kernel's m_e_pot after k_column, law 0, on kernel_s5k.wasm: 240 molecules equal by bits (0xc0c3d026fc236357); 1200 molecules equal by bits (0xc0ea3f2252a26768); 600 molecules equal by bits (0xc0d9dfb175191a5a)
+(2) law 0's record through l_law's arithmetic: 25 of 25 words are the boot's bits in kernel_s5k.wasm
+    the boot's TERM5 kinds 1 2 3 4 0 0 0 0; row 0 (ta, tb, flags) -1 -1 1; row 1 0 0 1; rows 4 to 7 all zero
+    MOLTYPE5 row 0: nsites 3 ncons 3; constraints (0,1) (0,2) (1,2)
+    law 0's four CONST5 words: sinh 0x3fe94e3447de6488 cosh 0x3fe39627438cdd40 x6 0x3f9577699dd496be x12 0x3f3cccf07412f390
+
+(3) law 1's words by l_law's arithmetic (unit_e 2625.499639479163 kJ/mol 0x40a482ffd0beed97, unit_l 0.529177210903 angstrom 0x3fe0ef050bd3bd7a)
+    charge H                   0.23138037211511797      0x3fcd9ddf3d95dae0  e
+    charge O                   -0.46276074423023594     0xbfdd9ddf3d95dae0  e
+    mass O                     15.9949146196            0x402ffd6572f2fd12  u
+    mass H                     1.00782503207            0x3ff0200d240d4af6  u
+    mass_total                 18.010564683739997       0x403202b45dfb27e7  u
+    O-H                        1.0284949838352335       0x3ff074b727fac20e  angstrom
+    H-H                        1.5377109619312077       0x3ff89a76cf431fb2  angstrom
+    sinh                       0.7475539434315566       0x3fe7ebf63f61198e  
+    cosh                       0.6642011003152051       0x3fe54122aa7a45ce  
+    COULOMB p0                 1389.3545764464154       0x4095b56b16168525  kJ/mol angstrom
+    RC                         7.408480952642           0x401da248d4b28b96  angstrom
+    kind 5 O-O p0 wall         2489101.614052101        0x4142fd86ce99425e  kJ/mol
+    kind 5 O-O p1              4.535342699101848        0x40122430e0632de2  1/angstrom
+    kind 5 O-O p2 contact      0                        0x0000000000000000  kJ/mol
+    kind 5 O-O p3              0                        0x0000000000000000  1/angstrom
+    kind 5 H-O p0 wall         59299.67565098103        0x40ecf4759eeece61  kJ/mol
+    kind 5 H-O p1              4.157397474176695        0x4010a12ccdb03f65  1/angstrom
+    kind 5 H-O p2 contact      -46323.478774087765      0xc0e69e6f521e0924  kJ/mol
+    kind 5 H-O p3              4.459753654116818        0x4011d6c9a97297c9  1/angstrom
+    kind 5 H-H p0 wall         4004.0083784193316       0x40af48044a2d1a0b  kJ/mol
+    kind 5 H-H p1              3.3070207180950977       0x400a74c7473b4d94  1/angstrom
+    kind 5 H-H p2 contact      -1956.3023985997565      0xc09e9135a7fa813e  kJ/mol
+    kind 5 H-H p3              4.421959131624302        0x4011b0160dfa4cbc  1/angstrom
+    kind 5 p4 (switch from)    6.3501265308359995       0x4019668791bd9c37  angstrom
+    kind 5 p5 (cut)            7.408480952642           0x401da248d4b28b96  angstrom
+    p5 - p4                    1.0583544218060004       0x3ff0ef050bd3bd7c  angstrom
+    R_MOL = RC + 2.0 ext = 9.465470920312466; the least side 2.0 R_MOL = 18.930941840624932 angstrom (law 0: 15.828800000000001)
+    the angle from sinh and cosh 96.7579 degrees; the dipole 2 q_h d cosh 1.5184 D
+    the largest kind-5 exponent's size, a rate times the cut: 33.6000
+    the host's sine and cosine of half the pin's angle: 0x3fe7ebf63f61198e 0x3fe54122aa7a45ce
+    unit_e unit_l = 1389.3545764464154 against law 0's COULOMB 1389.354576: 3.21e-10 of it
+    the carriers' masses (sim.rs M_H 1837.152 electron masses, elements.rs M_E_PER_U 1822.888486): H 1.0078246772139632 u against NUC3's 1.00782503207: -3.52e-7 of it
+
+(4) the 65 dimers of compare0/served.json in the kernel's form against the prints. A unit is one in a print's last (13th) figure; u = 2^-53
+    the largest coordinate's size C = 4.407412128331234 angstrom
+    wall_oo     the 64 map rows: within 0.460 of a unit, 64 of 64 within a half, at most 0.682 of the bar 0.5 unit + 2 ((16 B C) + 32) u abs(P), B = 4.5353 per angstrom. The held-out row: within 2.50e-11 of the number, 0.060 of the bar 0.5 unit + (1.74e-10 b) abs(P), b = 2.40 per bohr
+    wall_oh     the 64 map rows: within 0.490 of a unit, 64 of 64 within a half, at most 0.795 of the bar 0.5 unit + 2 ((16 B C) + 32) u abs(P), B = 4.1574 per angstrom. The held-out row: within 2.21e-11 of the number, 0.058 of the bar 0.5 unit + (1.74e-10 b) abs(P), b = 2.20 per bohr
+    wall_hh     the 64 map rows: within 0.496 of a unit, 64 of 64 within a half, at most 0.731 of the bar 0.5 unit + 2 ((16 B C) + 32) u abs(P), B = 3.3070 per angstrom. The held-out row: within 2.52e-11 of the number, 0.083 of the bar 0.5 unit + (1.74e-10 b) abs(P), b = 1.75 per bohr
+    contact_ho  the 64 map rows: within 0.495 of a unit, 64 of 64 within a half, at most 0.811 of the bar 0.5 unit + 2 ((16 B C) + 32) u abs(P), B = 4.4598 per angstrom. The held-out row: within 2.33e-11 of the number, 0.057 of the bar 0.5 unit + (1.74e-10 b) abs(P), b = 2.36 per bohr
+    contact_hh  the 64 map rows: within 0.480 of a unit, 64 of 64 within a half, at most 0.686 of the bar 0.5 unit + 2 ((16 B C) + 32) u abs(P), B = 4.4220 per angstrom. The held-out row: within 4.21e-11 of the number, 0.103 of the bar 0.5 unit + (1.74e-10 b) abs(P), b = 2.34 per bohr
+    served_field, ((kernel - shift) - far)/unit_e: the 64 map rows within 1.374 of a unit, 63 of 64 within a half, at most 0.370 of the bar 0.5 unit + ((16 u) (((2 C) + Ce) S2 + 3 S + (2 Cf) S2f + 2 Sf))/unit_e (Ce = C + 15 bohr = 12.3451, Cf = C + 55 bohr = 33.5122 angstrom; S, S2 the nine pairs' sums of abs(qq)/r and abs(qq)/(r r), Sf, S2f the same with the acceptor 40 bohr along x; 0.540 of the narrower 0.5 unit + (2 ((16 u C) S2 + (16 u) S))/unit_e). The held-out row: within 3.41e-13 of S, 0.009 of the bar 0.5 unit + ((1.74e-10 unit_l) S2)/unit_e, S2 the sum of abs(qq)/(r r)
+    the law whole against the six columns added in the masks' order (field, walls O-O, H-O, H-H, contacts H-O, H-H): within 0.97 u A, A the 26 terms' sizes summed (the bar 64 u A); against the columns' own sizes summed, walls first: 10.84 u
+    the control, the five columns in the record's own units with the host's exponential: the 64 map rows within 0.499 of a unit
+    the cut's weight on the field, shifted force at RC against the open sum: at most 0.4189 kJ/mol (twist_R2.7_t180); the far term at most 0.00674 kJ/mol
+    the S4 exponential against the host's on the 1105 kind-5 arguments (the largest 21.433 in size): 96 differ, by 1 unit in the last place at most (66 over, 30 under)
+    the pair law (field, walls, contacts) in the kernel's form: lowest -3.897 kJ/mol at linear_R3.7 (O-O 3.700 angstrom); highest 421.215 at twist_R2.7_t120; under zero at 8 of 65
+    with the record's table column added: lowest -21.009 kJ/mol at tilt_R2.7_t60: pair 35.530, table -56.539; the exact answer there -18.244
+    the table's column over the 65 rows: -105.215 to -0.193 kJ/mol
+    the six forces' sum, each axis: at most 2.15 u asum (asum the pass's own sum of the pushes' sizes; E6's bar 16 u asum); the largest force 1117.04 kJ/mol/angstrom
+
+(5) linear_R2.9 (row 5) with its acceptor moved 2.00 to 8.00 angstrom along z by 0.01, walls and contacts (the field left out): 315 of 601 placements have a site pair in the switch's band; the energy and the eighteen forces are exactly +0.0 from a move of 5.54 angstrom on (the last that is not: 5.53); the acceptor's force along z against the energy's slope by a step h of 2^-17 angstrom each way: at most 0.077 of the bar ((h h)/6) B^3 A + (512 u A)/h, A the sum of the sizes of the placement's terms, B = the largest rate + 4.0/(p5 - p4) + 1.0/(the placement's least distance), 8.5731 per angstrom at the most (the least distance 3.8715 angstrom)
+
+(6) by the record's own columns (compare0/served.json, hartree), the 65 rows:
+    the six pair columns summed against de_exact: RMS 1.2371e-2 hartree (32.48 kJ/mol); served_total against de_exact: RMS 2.0963e-3 hartree; the largest abs(pair - exact) 135.770 kJ/mol at linear_R2.3
+    the six pair columns summed: lowest -3.884 kJ/mol at linear_R3.7, highest 421.019; under zero at 8 of 65; de_exact under zero at 37 of 65, 8 of the 8 among them; de_exact lowest -18.597 at tilt_R2.9_t60, the pair columns there 12.543
+    served_total lowest -21.101 kJ/mol at tilt_R2.7_t60: the pair columns 35.438, ct_table -56.539, de_exact -18.244; ct_table from -105.215 to -0.193 kJ/mol
+    a contact over its wall: H-O 0.7812 exp(-0.16 r), slope's ratio at r = 0 0.8380; H-H 0.4886 exp(-0.59 r), 0.6533; r in bohr
+    the 38 rows whose oxygens stand 3.0 angstrom apart or nearer: the six pair columns summed over zero on 38, the least 3.532 kJ/mol at twist_R3.0_t0; de_exact under zero on 20
+    the 130 molecules' own lengths against row 0's: O-H within 4.20e-11 angstrom, H-H within 4.51e-11; two sites of different molecules: 0.6957 to 4.8469 angstrom (the largest at linear_R3.7)
+    corner past p4: sz 3.4501275308437966 (0x400b99dc768006d6): the O-O pair's rs 6.350127530836 (0x40196687d4d97aba), rs - p4 1.000e-6, p5 - rs 1.058e+0; sw 0x3ff0000000000000, dsw -2.5306e-11; pairs in the band 6, with sw 0.0 by bits 0, with sw 1.0 by bits 1; energy 0x3efecb0770ba45af; the slope's reading 0.022 of E6's bar
+    corner under p5: sz 4.508480652649798 (0x401208af26f71e54): the O-O pair's rs 7.408480652642001 (0x401da248c09095a3), rs - p4 1.058e+0, p5 - rs 3.000e-7; sw 0x0000000000000000, dsw -2.2793e-12; pairs in the band 4, with sw 0.0 by bits 1, with sw 1.0 by bits 0; energy 0x3e8f284393b4baf7; the slope's reading 0.058 of E6's bar
+    the corners in bohr: sz 6.5197952385999995 (0x401a144533f99d33): rs 12.000001, sw 0x3ff0000000000000, dsw -3.7500e-12, pairs with sw 1.0 by bits in the band 1; sz 8.5197937384 (0x40210a2267a62fea): rs 13.999999499800001, 14.0 - rs 5.002e-7, sw 0x0000000000000000, dsw -9.3969e-13, pairs with sw 0.0 by bits 1
+    the sweep in bohr (unit words 1.0, the host's exponential, the cut 14.0 and the switch from 12.0), linear_R2.9's acceptor moved 2.00 to 14.00 bohr along z by 0.02: a site pair in the band on 298 of 601 placements, a site pair past the cut on 371, all nine past on 177; +0.0 by bits in the energy and the eighteen forces from 10.48 bohr on; pairs with sw 0.0 by bits 0, with sw 1.0 by bits in the band 0

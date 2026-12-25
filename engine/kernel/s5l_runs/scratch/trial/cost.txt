@@ -1,0 +1,3 @@
+copy a: law 0's step over the bench module's 1.0302 1.0257 1.0410 1.0799 1.0257, the median 1.0302; the bench module 9.599 ms a step, the copy 10.367; the last states equal by m_state_digest
+copy b: law 0's step over the bench module's 1.0365 0.9883 1.0171 1.0316 1.0247, the median 1.0247; the bench module 8.859 ms a step, the copy 8.906; the last states equal by m_state_digest
+copy c: law 0's step over the bench module's 0.9618 1.1274 0.9616 1.0089 1.0090, the median 1.0089; the bench module 8.507 ms a step, the copy 8.633; the last states equal by m_state_digest

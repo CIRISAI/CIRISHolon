@@ -1,0 +1,13 @@
+(1) SHAKE to law 1's lengths from the scenes' TIP3P sites, on kernel_s5k.wasm with type row 0 overwritten in this instance
+    m_init(1, fnv1): result 1, 144 molecules; the worst abs(d d - s s)/(d d) over 432 constraints 5.141e-13 (SHAKE's bar 1e-12)
+    m_init_m(6, fnv1): result 1, 1296 molecules; the worst abs(d d - s s)/(d d) over 3888 constraints 5.212e-13 (SHAKE's bar 1e-12)
+
+(2) frame1's two halves at law 0: k_column(2, 29.5, 10.22, 30.0, fnv), m_set_bath(1, 60.0, 0.05), k_hold(1), k_steps(16), m_set_bath(0, 60.0, 0.5), then sixteen m_frame(1)
+    the unframed half: W = the largest abs(D - D0) of its sixteen frames 22.7121 kJ/mol, ke = m_e_kin at the sixteenth 1954.90; m_transitions 0, ledger_count 0; D0 stands 156.90 kJ/mol off l0_5, which k_column sets: the sixteen bathed steps' own
+    m_set_frame(14.75, 14.75, 10.22, 7.375): at the sixteenth frame m_transitions 0, ledger_count 0, the sizes of q summed 0.0000e+0, m_work 0, mark_count 910; m_work is the ledger's sum from left to right by bits at 16 of 16 frames; abs(D - D0) at most 22.712 kJ/mol, and at most 1.0000 of W + (W/ke) (the sizes of q summed), at frame 15
+    m_set_frame(14.75, 14.75, 10.22, 4): at the sixteenth frame m_transitions 215, ledger_count 4, the sizes of q summed 5.0643e+3, m_work 3859.6823773563, mark_count 87; m_work is the ledger's sum from left to right by bits at 16 of 16 frames; abs(D - D0) at most 8.911 kJ/mol, and at most 0.1989 of W + (W/ke) (the sizes of q summed), at frame 3
+
+(3) a NaN bath at law 0: k_column(2, 29.5, 10.22, 30.0, fnv), m_set_bath(1, NaN, 0.05), then
+    m_advance(1) four times: no trap; m_e_pot after each step -4866.986371479226, NaN, NaN, NaN, m_e_kin NaN
+    k_steps(4): no trap; m_e_pot NaN, m_e_kin NaN
+    m_frame(1): a trap (float unrepresentable in integer range)

@@ -1,0 +1,21 @@
+the column of 10 cells, 1,200 molecules, side 22.0, rise 7.62, head 30 angstrom, laid by k_column of kernel_s5k.wasm
+law 0 (TIP3P, cut 6.0): m_e_pot -44.794 kJ/mol a molecule, the mirror equal by bits; 38670 molecule pairs inside R_MOL 7.9144, 348030 site pairs, 151223 inside the cut
+law 1's pair terms (cut 7.4085): 69270 molecule pairs inside R_MOL 9.4655, 623430 site pairs, inside the cut 272793 (O-O 28470, H-O 123819, H-H 120504), 517116 exponentials, 91983 site pairs in the switch's band
+  static energy a molecule 60.678 kJ/mol: field -25.116, walls O-O 22.406 H-O 103.150 H-H 8.732, contacts H-O -48.175 H-H -0.319
+  the mirror's pass in Node, the host's exponential, each time the median of seven passes, five processes one after another: law 0 16.1 18.4 19.5 16.4 18.9 ms, law 1 30.2 29.8 29.9 29.6 30.7 ms, law 1 over law 0 1.87 1.62 1.53 1.81 1.63, the median 1.63
+
+the same column at other sides, rise = side sqrt(3)/5: law 1's pair terms, static, kJ/mol a molecule
+  side 22.0 rise 7.621: 60.640; 272793 site pairs inside the cut, 517116 exponentials; 0.0325 molecules a cubic angstrom
+  side 24.0 rise 8.314: 13.910; 207995 site pairs inside the cut, 390490 exponentials; 0.0251 molecules a cubic angstrom
+  side 26.0 rise 9.007: -0.845; 175899 site pairs inside the cut, 333198 exponentials; 0.0197 molecules a cubic angstrom
+  side 27.0 rise 9.353: -3.691; 154803 site pairs inside the cut, 294426 exponentials; 0.0176 molecules a cubic angstrom
+  side 28.0 rise 9.699: -5.348; 141124 site pairs inside the cut, 267068 exponentials; 0.0158 molecules a cubic angstrom
+  side 28.5 rise 9.873: -5.824; 135016 site pairs inside the cut, 254852 exponentials; 0.0150 molecules a cubic angstrom
+  side 29.0 rise 10.046: -6.087; 130627 site pairs inside the cut, 246074 exponentials; 0.0142 molecules a cubic angstrom
+  side 29.5 rise 10.219: -6.176; 126463 site pairs inside the cut, 237746 exponentials; 0.0135 molecules a cubic angstrom
+  side 30.0 rise 10.392: -6.144; 120373 site pairs inside the cut, 225566 exponentials; 0.0128 molecules a cubic angstrom
+  side 30.5 rise 10.566: -6.028; 117492 site pairs inside the cut, 219804 exponentials; 0.0122 molecules a cubic angstrom
+  side 31.0 rise 10.739: -5.846; 113354 site pairs inside the cut, 211528 exponentials; 0.0116 molecules a cubic angstrom
+  side 32.0 rise 11.085: -5.340; 104264 site pairs inside the cut, 198538 exponentials; 0.0106 molecules a cubic angstrom
+  side 34.0 rise 11.778: -4.744; 74620 site pairs inside the cut, 139250 exponentials; 0.0088 molecules a cubic angstrom
+lowest of those: -6.176 kJ/mol a molecule at side 29.5 angstrom, rise 10.219

@@ -1,0 +1,16 @@
+the charge: 0x3fcd9ddf3d95dae0; the words: wall [[948.0487358002, 2.4], [22.58605362549, 2.2], [1.525046249564, 1.75]] contact [[0.0, 0.0], [17.643681255, 2.36], [0.7451162320433, 2.34]]
+65 dimers; row 5 is linear_R2.9; row 64 is twistbent_R2.7_tw20_t85_d0
+(1) the record again, the harvest's offset and far term, the record's law (r_cut 0), near less far at 13 figures:
+    served_field the print's 13 figures on 64 of 65 rows; the largest relative difference 1.773e-11; the rows that differ: twistbent_R2.7_tw20_t85_d0 (61.249 of a unit)
+    wall_oo      the print's 13 figures on 64 of 65 rows; the largest relative difference 2.496e-11; the rows that differ: twistbent_R2.7_tw20_t85_d0 (113.744 of a unit)
+    wall_oh      the print's 13 figures on 64 of 65 rows; the largest relative difference 2.211e-11; the rows that differ: twistbent_R2.7_tw20_t85_d0 (48.890 of a unit)
+    wall_hh      the print's 13 figures on 62 of 65 rows; the largest relative difference 2.519e-11; the rows that differ: donor_R2.9_b15 (0.504 of a unit), twist_R3.4_t0 (0.515 of a unit), twistbent_R2.7_tw20_t85_d0 (132.745 of a unit)
+    contact_ho   the print's 13 figures on 64 of 65 rows; the largest relative difference 2.331e-11; the rows that differ: twistbent_R2.7_tw20_t85_d0 (24.147 of a unit)
+    contact_hh   the print's 13 figures on 64 of 65 rows; the largest relative difference 4.215e-11; the rows that differ: twistbent_R2.7_tw20_t85_d0 (136.426 of a unit)
+(2) e_seam against B6's lines, no offset, r_cut 14.0, the unit words 1.0, the host's exponential, by bits:
+    off 121 (on   4): the 65 dimers 65 of 65; the 603 placements 603 of 603 (102 with a site pair in the band; +0.0 from sz Some(8.52) on); a Sim built new equals the moved one at 15 of 15
+    off 117 (on   8): the 65 dimers 65 of 65; the 603 placements 603 of 603 (252 with a site pair in the band; +0.0 from sz Some(10.48) on); a Sim built new equals the moved one at 15 of 15
+    off 109 (on  16): the 65 dimers 65 of 65; the 603 placements 603 of 603 (226 with a site pair in the band; +0.0 from sz Some(9.100000000000001) on); a Sim built new equals the moved one at 15 of 15
+    off  93 (on  32): the 65 dimers 65 of 65; the 603 placements 603 of 603 (252 with a site pair in the band; +0.0 from sz Some(10.48) on); a Sim built new equals the moved one at 15 of 15
+    off  61 (on  64): the 65 dimers 65 of 65; the 603 placements 603 of 603 (226 with a site pair in the band; +0.0 from sz Some(9.100000000000001) on); a Sim built new equals the moved one at 15 of 15
+    off   1 (on 124): the 65 dimers 65 of 65; the 603 placements 603 of 603 (300 with a site pair in the band; +0.0 from sz Some(10.48) on); a Sim built new equals the moved one at 15 of 15

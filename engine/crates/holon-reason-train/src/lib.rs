@@ -15,6 +15,7 @@ pub mod armio;
 pub mod beat;
 pub mod data;
 pub mod kproc;
+pub mod kt;
 pub mod logp;
 pub mod ntable;
 pub mod rng;

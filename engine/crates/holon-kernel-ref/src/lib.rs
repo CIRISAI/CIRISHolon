@@ -105,6 +105,8 @@ pub mod h5e;
 pub mod openl;
 pub mod mass8;
 pub mod nucleus3;
+/// The nucleus from the hadron's closed sets (`kernel/briefs/NUCLEUS.md`).
+pub mod closed3;
 pub mod read1r;
 // S1X part M (kernel/SPEC_S1X.md): the mode lane referee; its kernel mode reads L1 sincos (loop1), so the same cfg.
 #[cfg(not(target_arch = "wasm32"))]

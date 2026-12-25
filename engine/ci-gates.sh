@@ -620,6 +620,19 @@ cargo run -q --release -p holon-kernel-ref --example pin5k 2>/dev/null >/dev/nul
   && ok "the kernel, S5k: the committed kernel_s5k.wasm meets the referee's pins (pins5k.sha256; S5k 9 tests, K9 a quiet-machine run)" \
   || no "the kernel, S5k: the committed kernel_s5k.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5k; cd kernel; sha256sum -c pins5k.sha256; node gate5k.mjs --no-cost)"
 
+# S3c (2026-12-25, build mode; kernel/briefs/NUCLEUS.md): the nucleus from the hadron's closed sets of words, its charge,
+# its electrons and its mass counted and not declared. A build, with no stake (CLAUDE.md, "How a build runs";
+# kernel/S3C_RESULTS.md; standard/registry/kernel.nucleus_count.json). The referee's C0 is in the holon-kernel-ref
+# tests above. pin3c writes pins3c.json again; pins3c.sha256 holds it, S3's two fragments and its pins, and the module,
+# kernel_s3c.wasm, which kernel/build_s3c.sh builds from them and kernel/src_s3c/. gate3c.mjs reads C1 to C8, S3's own
+# gate on this module among them.
+cargo run -q --release -p holon-kernel-ref --example pin3c 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins3c.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate3c.mjs 2>/dev/null | grep -q '^S3c kernel gates: 8/8 (4140 records)$'); } \
+  && ok "the kernel, S3c: the committed kernel_s3c.wasm meets the referee's pins (pins3c.sha256; S3c 8 gates)" \
+  || no "the kernel, S3c: the committed kernel_s3c.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin3c; cd kernel; sha256sum -c pins3c.sha256; node gate3c.mjs)"
+
 # The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
 # by digest; standard/registry/kernel.stake_s5r.json, kernel.stake_s5m.json and kernel.stake_s5w.json name these). A kernel stake is the
 # last section of SCAFFOLD.md at its freeze commit, and an amendment the last section of kernel/SPEC_S5.md at its

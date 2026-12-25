@@ -241,11 +241,34 @@ fn main() {
                     for k in 0..7 {
                         let b = block(&u.train, &u.train_rows[k]);
                         let t = ntable::count(&[b], 0, C);
-                        let (kq, fb, pb, m) = cut(&t, budget);
-                        println!("# {name} {}: counted its training block alone ({} bytes), cut by cost within {budget} bytes: {m} contexts removed; files {fb} + {pb} = {} bytes", u.train_rows[k].script, b.len(), fb + pb);
-                        per.push(read_script(&kq, &u, k, false));
+                        match ncost::build(&t, budget) {
+                            Ok(kb) => {
+                                let (fb, pb, m) = (kb.built.first_bytes, kb.built.plain_bytes, kb.built.m);
+                                println!("# {name} {}: counted its training block alone ({} bytes), cut by cost within {budget} bytes: {m} contexts removed; files {fb} + {pb} = {} bytes", u.train_rows[k].script, b.len(), fb + pb);
+                                per.push(Some(read_script(&kb.built.kq, &u, k, false)));
+                            }
+                            Err(e) => {
+                                let pb = ntable::packed_size(&t.upto(nprune::PLAIN_MAX), nprune::PLAIN_MAX);
+                                println!("# {name} {}: counted its training block alone ({} bytes); no cut within {budget} bytes: {e} (the second file, plain counts at 0 to 3 bytes, never cut, holds {pb} bytes alone); left out, and no all-script line", u.train_rows[k].script, b.len());
+                                per.push(None);
+                            }
+                        }
                     }
-                    print_lines(&u, name, &per);
+                    if per.iter().all(|p| p.is_some()) {
+                        let per: Vec<Vec<Sum>> = per.into_iter().map(|p| p.unwrap()).collect();
+                        print_lines(&u, name, &per);
+                    } else {
+                        for (k, p) in per.iter().enumerate() {
+                            if let Some(sums) = p {
+                                let script = &u.held_rows[k].script;
+                                let txt = kl::win_text(sums);
+                                let path = u.out.join("win").join(format!("{name}_{script}.txt"));
+                                std::fs::write(&path, &txt).unwrap_or_else(|e| die(&format!("{}: {e}", path.display())));
+                                println!("{}", kl::line(name, script, sums));
+                                println!("#   per-window file {} sha256 {}", path.display(), sha256::hex(txt.as_bytes()));
+                            }
+                        }
+                    }
                 }
                 "stream" => {
                     let t = kl::count_train(&u.train, &u.held, C).unwrap_or_else(|e| die(&e));

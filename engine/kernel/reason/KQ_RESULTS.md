@@ -15,23 +15,51 @@ size), paired window by window:
 
 | C | KQ bits | files (first + second = together) | KN's less KQ | standard error | ratio | bar (ratio over 3) |
 |---|---|---|---|---|---|---|
-| 6 | 1.3470 | 3,895,888 + 504,352 = 4,400,240 | 0.0253 | 0.0051 | 4.99 | MET |
-| 7 | 1.3224 | 3,895,880 + 504,352 = 4,400,232 | 0.0499 | 0.0038 | 13.10 | MET |
-| 8 | **1.3211** | 3,895,896 + 504,352 = 4,400,248 | **0.0512** | 0.0038 | **13.32** | MET |
+| 6 | 1.3470 (1.3469979786) | 3,895,888 + 504,352 = 4,400,240 | 0.0253 | 0.0051 | 4.99 | MET |
+| 7 | 1.3224 (1.3224273268) | 3,895,880 + 504,352 = 4,400,232 | 0.0499 | 0.0038 | 13.10 | MET |
+| 8 | **1.3211** (1.3211086454) | 3,895,896 + 504,352 = 4,400,248 | **0.0512** | 0.0038 | **13.32** | MET |
 
 ```
 KQ bar: MET by C=6, 7, 8
 ```
+
+These are the reads after the mend (`/home/user/runs/kq/mend/bar.txt`, lane/kq at 73222c33b, lane/ke at 94726a7dd).
+KE's mend keeps a modified discount out of range as the formula gives it, and takes the plain form at a length only
+where some context of it would get `gamma(s) <= 0`. In these cells that changes one length, the first file's length 0
+(below), and moves the ten-digit means by 2.2e-6 (C = 6), 3.3e-6 (C = 7) and 3.0e-6 (C = 8). The reads before the
+mend (1.3469958182, 1.3224240273, 1.3211056221; `/home/user/runs/kq/bar.txt` at 27d875870) give the same four-digit
+lines, the same differences and the same ratios. The second author's program, run on its own with the mended rule,
+gave 1.3224273268 and 1.3211086454, equal to these to the last digit.
 
 At 8 bytes of context the cut table reads 1.3211 bits a character in 4.4 MB: 0.0512 under KN's best in the same
 size, under KN's reading of the uncut 7-byte table (1.3237 on 35.5 MB), and 0.0115 over KN's best in 12.8 MB
 (1.3096). It costs no multiply-adds. Against arm (a) at seed 9 (1.6379 at 3,588,096 multiply-adds a byte and the same
 4.4 MB) it is 0.3168 lower; it is counted on 19.4 MB of text against the arm's 3.07 MB of training bytes.
 
-Before the revision, K on KN's plain cut by whole contexts reads 1.4140 at 6 bytes (KE's pursuit): the returns and
-the discounts set again take the same kind of cut from 1.4140 to 1.3470 at 6 bytes. The harm a cut made for one
-reading does to Kneser and Ney's is Chelba, Brants, Neveitt and Xu's finding (2010), met again here; the remedy is
-Siivola, Hirsimäki and Virpioja's, a convergent finding credited to them.
+**The ablation: the returns carry the gain; setting the discounts again does not.** On each cell's own removed set,
+with one part taken out at a time (`kq ablate`, `/home/user/runs/kq/mend/ablate.txt`, paired window by window):
+
+| C | full cut | returns off, discounts set again | returns on, discounts from the uncut K counts | both off |
+|---|---|---|---|---|
+| 6 | 1.3470 | 1.3708 (+0.0238 +- 0.0013) | 1.3469 (-0.0001 +- 0.0001) | 1.3697 (+0.0227 +- 0.0012) |
+| 7 | 1.3224 | 1.4241 (+0.1017 +- 0.0027) | 1.3224 (-0.0000 +- 0.0001) | 1.4219 (+0.0994 +- 0.0027) |
+| 8 | 1.3211 | 1.4997 (+0.1786 +- 0.0038) | 1.3206 (-0.0005 +- 0.0002) | 1.4955 (+0.1743 +- 0.0038) |
+
+Each value in brackets is that read less the full cut. With the returns off the first file holds K's uncut counts of
+the kept contexts and is smaller (C = 7: 3,359,240 bytes; C = 8: 3,277,600; C = 6: the same 3,895,888), so those
+reads are inside the budget too. The returns lower the bits by 0.0238, 0.1017 and 0.1786 at 6, 7 and 8 bytes, and
+the gain grows with the length cut. Setting the discounts again from the revised counts changes nothing at 6 and 7
+bytes and costs 0.0005 +- 0.0002 at 8 bytes (ratio 2.85): the row's discounts set again are not the source of KQ's
+gain, and at C = 8 the uncut K counts' discounts read 1.3206. That read is printed with no bar; the row fixes the
+discounts set again, and the bar was read with them.
+
+KE's pursuit read K on KN's plain cut by whole contexts at 6 bytes at 1.4142 (lane/ke at 94726a7dd; 1.4140 before
+KE's mend). That read and KQ's 1.3470 differ in five things at once: the removed set (614,141 contexts against
+596,066), the returns, the discounts, the second file of plain counts at 0 to 3 bytes with the place rule at 4 and 5
+bytes known, and the bytes (one file of 4,400,208 against two of 4,400,240); K there forms its continuation counts
+from the cut table. The table above takes the returns and the discounts out one at a time on KQ's own set. The harm a
+cut made for one reading does to Kneser and Ney's is Chelba, Brants, Neveitt and Xu's finding (2010), met again here;
+the remedy, the returns, is Siivola, Hirsimäki and Virpioja's, a convergent finding credited to them.
 
 **What it means for the phone's table.** A phone that downloads 4.4 MB of counts reads text at 1.3211 bits a
 character with no multiply-adds, where the best cut read KN's way gave 1.3723. The pursuit's line for a met KQ moves
@@ -40,15 +68,20 @@ cut ordered by what each context costs the text (Stolcke 1998) is the next read,
 
 ## Reproduced first
 
-`kq reproduce`, through this lane's paths, each to its printed digits (`/home/user/runs/kq/reproduce.txt`):
+`kq reproduce`, through this lane's paths, each to its printed digits. Before the mend (lane/kq at 27d875870, lane/ke's
+code at 43b67113f; `/home/user/runs/kq/reproduce.txt`) and after it (lane/kq at a0d71ca87, lane/ke at 94726a7dd;
+`/home/user/runs/kq/mend/reproduce.txt`). KE's mend moved two of K's printed numbers (lane/ke's
+`/home/user/runs/ke/pursuit.txt` and `score.txt` at 94726a7dd print 1.3218 and 1.4142; its KE_RESULTS.md still quotes
+1.3217 and 1.4140). The first read after the merge (`mend/reproduce_73222c33b.txt`) checked the old digits and stopped
+on those two; the check now takes lane/ke's printed digits at 94726a7dd.
 
-| what | printed | read here |
-|---|---|---|
-| KN's reading (W), whole file, 7 bytes, cut by whole contexts to 4,400,224 bytes (1,623,393 contexts removed) | 1.3723 | 1.3722915281 |
-| KN's reading (W), whole file, 8 bytes, cut by whole contexts to 12,804,352 bytes (3,002,397 contexts removed) | 1.3096 | 1.3095660881 |
-| K uncut, whole file, 6 / 7 / 8 bytes | 1.3217 / 1.2582 / 1.2167 | 1.3217480107 / 1.2581778225 / 1.2167029109 |
-| K on KN's plain cut by whole contexts, 6 bytes, to 4,400,248 bytes (614,141 contexts removed) | 1.4140 | 1.4140267680 |
-| K uncut, first 3,072,000 bytes, 5 bytes | 1.4651 | 1.4651463415 |
+| what | printed | read before the mend | read after it |
+|---|---|---|---|
+| KN's reading (W), whole file, 7 bytes, cut by whole contexts to 4,400,224 bytes (1,623,393 contexts removed) | 1.3723 | 1.3722915281 | 1.3722915281 |
+| KN's reading (W), whole file, 8 bytes, cut by whole contexts to 12,804,352 bytes (3,002,397 contexts removed) | 1.3096 | 1.3095660881 | 1.3095660881 |
+| K uncut, whole file, 6 / 7 / 8 bytes | 1.3217 / 1.2582 / 1.2167 before; 1.3218 / 1.2582 / 1.2167 after | 1.3217480107 / 1.2581778225 / 1.2167029109 | 1.3217503497 / 1.2581801425 / 1.2167052205 |
+| K on KN's plain cut by whole contexts, 6 bytes, to 4,400,248 bytes (614,141 contexts removed) | 1.4140 before; 1.4142 after | 1.4140267680 | 1.4141851807 |
+| K uncut, first 3,072,000 bytes, 5 bytes | 1.4651 | 1.4651463415 | 1.4651463415 |
 
 ```
 reproduced: yes
@@ -59,26 +92,32 @@ KN's per-window values at 7 bytes (the bar's other side) are read from its packe
 
 ## The cells
 
-Whole file, within 4,400,248 bytes (`/home/user/runs/kq/bar.txt`):
+Whole file, within 4,400,248 bytes (`/home/user/runs/kq/mend/bar.txt`; the removed sets, entries and bytes are those
+of the reads before the mend, which changes no count):
 
-| C | entries (first file) | contexts removed, lengths 1 to C | per-window file sha256 |
+| C | entries (first file) | contexts removed, lengths 1 to C | per-window file sha256 (`mend/win/`) |
 |---|---|---|---|
-| 6 | 796,569 | 596,066: 27, 736, 6,148, 32,643, 135,650, 420,862 | `0610a41aa4c8346c66a55be19c5cbb4fb16799ad072f467794c1f01a83fab3ba` |
-| 7 | 766,438 | 1,626,807: 31, 867, 7,304, 38,538, 156,261, 458,721, 965,085 | `5eed1e82aad70514f6cc836bc9a4daa094fc8570f8d77cb82df263caf9a5a467` |
-| 8 | 785,386 | 3,337,968: 33, 924, 7,768, 40,726, 162,492, 468,418, 977,122, 1,680,485 | `fbf078879a95f2eb60eefa8aa998bc453c1785f9632b70d546e187fb328c402b` |
+| 6 | 796,569 | 596,066: 27, 736, 6,148, 32,643, 135,650, 420,862 | `2edac0607a41c64b797ecf36fd986477d6011969cc1aa46c6ac18dac0cacc3e7` |
+| 7 | 766,438 | 1,626,807: 31, 867, 7,304, 38,538, 156,261, 458,721, 965,085 | `338615c2b503c78ebef549a637b90c082a4acb21a96751ad6735b24eb5cd1f46` |
+| 8 | 785,386 | 3,337,968: 33, 924, 7,768, 40,726, 162,492, 468,418, 977,122, 1,680,485 | `1a45ac8cc1cbccb1d0c13025f6fe4cd1392147e470470504039e7fbb3757d1e8` |
 
 The second file is the same in every cell: the uncut table's plain counts at 0 to 3 bytes, 67,115 entries, 504,352
 bytes, sha256 `e1a721f8c331940e48dabb968ea45cf0e2d62ec1abda1af682c801c0ec22d30d`.
 
-The discounts, set again at each length from the first file's own counts of counts: at length 0 (`n1..n4` = 19, 6, 9, 2 at C = 6
-and 7) the modified discounts fall out of range and the plain form serves (`D = n1 / (n1 + 2 n2)` = 0.612903, KenLM's
-refusal of such discounts); at every other length of every cell the modified form serves. At C = 8 the top length
-reads `D1, D2, D3+` = 0.488609, 0.995242, 1.521639 on `n1..n4` = 30,649, 16,039, 10,994, 8,316. Every length's
-values are printed in `bar.txt`. The second file's discounts are KE's on the plain counts (length 0 plain out of range,
-0.538462; lengths 1 to 3 modified).
+The discounts, set again at each length from the first file's own counts of counts, by lane/ke's rule at 94726a7dd: at
+length 0 (`n1..n4` = 19, 6, 9, 2 at C = 6 and 7; 19, 6, 8, 2 at C = 8) `D2` falls below zero (-0.758065 at C = 6 and
+7, -0.451613 at C = 8) and the three modified discounts are kept as the formula gives them, since the one context of
+that length keeps `gamma(s) > 0`; before the mend the plain form `D = n1 / (n1 + 2 n2)` = 0.612903 served there. At
+every other length of every cell the modified form serves, inside its range. At C = 8 the top length reads `D1, D2,
+D3+` = 0.488609, 0.995242, 1.521639 on `n1..n4` = 30,649, 16,039, 10,994, 8,316. Every length's values are printed in
+`mend/bar.txt`. The second file's discounts are KE's on the plain counts (length 0 modified, out of range and kept,
+read at no place of a window; lengths 1 to 3 modified). The files' own discounts (`InPlace::discounts`) follow the same
+rule from the file alone (test 9).
 
-The two files, written and read back from the files alone (`kq pack`, `/home/user/runs/kq/pack.txt`): 400 of 400
-window means equal to the in-memory read bit for bit at every C, the discounts formed from the files equal.
+The two files, written and read back from the files alone (`kq pack`, `/home/user/runs/kq/mend/pack.txt`; before the
+mend `/home/user/runs/kq/pack.txt`): 400 of 400 window means equal to the in-memory read bit for bit at every C
+(1.3469979786, 1.3224273268, 1.3211086454), the discounts formed from the files equal. The files after the mend are
+byte for byte those before it (the same digests below): the mend changes the discounts formed at reading, not a count.
 
 | C | first file | bytes | sha256 |
 |---|---|---|---|
@@ -88,7 +127,10 @@ window means equal to the in-memory read bit for bit at every C, the discounts f
 
 ## Printed with no bar
 
-`/home/user/runs/kq/nobar.txt`.
+`/home/user/runs/kq/mend/nobar.txt` (after the mend; every four-digit number below is the same before it, in
+`/home/user/runs/kq/nobar.txt`). Ten digits after the mend: within 12,804,360 bytes 1.3369929957, 1.2821745524,
+1.2523094966 at C = 6, 7, 8 (before: 1.3369904843, 1.2821721394, 1.2523070684); the 3,072,000-byte cell 1.4031538813,
+unchanged, since its one discount out of range is at the second file's length 0, which no place of a window reads.
 
 **Within 12,804,360 bytes** (arm (b)'s download), against KN's cut at 8 bytes (1.3096):
 
@@ -122,7 +164,9 @@ at 4 to C - 1 bytes known on the first file's counts as they stand, which at tho
 (revised), not plain counts; KE's reading of the uncut table reads that top on plain counts. The read with that one
 thing changed (plain counts at 4 to C - 1 in the second file, inside the budget) is a run owed.
 
-**Native speed**, one core, the scoring text as one stream (200,000 bytes thrown away, five readings of 1,800,000
+**Native speed**, read before the mend on the files of 27d875870 (the mend changes no count, so the files' layout
+and every lookup are the same; one discount value at length 0 differs), on the machine's processor before the
+restart of 02:11 UTC; one core, the scoring text as one stream (200,000 bytes thrown away, five readings of 1,800,000
 bytes, the median), the machine at load 11.7 on 4 cores (training runs and other lanes' plants beside it), KN's
 5-byte table read the same way in the same process (`/home/user/runs/kq/speed_c8.txt`):
 
@@ -152,8 +196,9 @@ are a run owed, and KW reads the tables' speed in WebAssembly.
    first prefix within the budget. The row's revision by lengths from C down is then made on its own and checked
    equal to the scan's counts, and the first file's packed size equal to the scan's.
 4. The revision: for each removed context and each of its entries, `a(s', x) += a(s, x) - 1`, lengths from C down.
-5. The discounts of each length from the first file's counts of counts (`Disc::from_counts`, its own rule out of
-   range); the second file's from its own.
+5. The discounts of each length from the first file's counts of counts (`Disc::of`: the modified form, kept when out
+   of range, and the plain form only at a length where some context would get `gamma(s) <= 0`, lane/ke at
+   94726a7dd); the second file's from its own; the files' from the files alone by the same rule.
 6. The reading: K's formula at every length; at `h >= C` bytes known lengths 0 to C on the first file, a context not
    in it passing the shorter one's `p` on; at `h` of 0 to 3 the top on the second file's plain counts, every length
    under it on the first file; at `h` of 4 to C - 1 the top on the first file.
@@ -163,15 +208,19 @@ are a run owed, and KW reads the tables' speed in WebAssembly.
 Builds: `cd /home/user/wt/kq/engine && env SLOTS=2 /home/user/sched/bin/slot env RUSTC_WRAPPER= CARGO_TARGET_DIR=/home/user/targets/kq CARGO_BUILD_JOBS=2 CARGO_INCREMENTAL=0 RUSTFLAGS="-C target-cpu=native" cargo build --release -p holon-reason-train --example kq`.
 Reads: `/home/user/runs/kq/run.sh NAME ARGS`, which writes the command, the commit, the load and the regime above each
 output: `SLOTS=2 /home/user/sched/bin/slot bash -c 'ulimit -v 3000000; /home/user/targets/kq/release/examples/kq ARGS'`
-with ARGS `reproduce`, `bar`, `nobar`, `pack`, `speed --c 8`.
+with ARGS `reproduce`, `bar`, `nobar`, `ablate`, `pack`, `speed --c 8`; the mend's reads add `--out
+/home/user/runs/kq/mend` (queue jobs ag-kq-mendreads and ag-kq-mendreads2).
 
-- Code: lane/kq at 27d875870 (every read above), then 9d482532a (test 6 widened; no code read changed).
-- lane/ke under the reads: its code (`src/nescape.rs`, `src/ntable.rs`) unchanged since 43b67113f; lane/ke stood at
-  03a56bca4 during `reproduce` and `bar` and at bba39c4a2 (KE_RESULTS.md alone) during `nobar`, `pack` and `speed`.
+- Before the mend: lane/kq at 27d875870 (every read under `/home/user/runs/kq/`), then 9d482532a (test 6 widened);
+  lane/ke's code unchanged since 43b67113f during those reads.
+- The mend: lane/ke at 94726a7dd merged (015bef075; it changes `src/nescape.rs`'s rule for discounts out of range);
+  lane/kq at 73222c33b for `bar`, `nobar` and `ablate`; a0d71ca87 (the reproduce check's digits alone) for `reproduce`
+  and `pack`. lane/ke stood at 94726a7dd during every mend read.
 
 ## Tests and plants
 
-`tests/nprune.rs`, six tests on made texts (stories of a small vocabulary; a text of 64 letters for widths), all green:
+`tests/nprune.rs`, ten tests on made texts (stories of a small vocabulary; a text of 64 letters for widths; a table
+made by hand for the discounts), all green:
 
 1. nothing removed: KQ equals nescape's K on the uncut table bit for bit at every place with at least C bytes known
    and at 0 to 3 bytes known; at 4 bytes known (4 to C - 1) it reads the top on continuation counts and differs (852
@@ -183,10 +232,23 @@ with ARGS `reproduce`, `bar`, `nobar`, `pack`, `speed --c 8`.
    max(a(y s', x), 1)`, `Y(s', x)` the different bytes before `s' x` in the text, the removed set by its own sort of
    KN's order; the first file equals it exactly, with 552 returns passing through a removed context under C;
 4. the closure of the order and of each removed set; the two files within the budget and one context fewer over it,
-   at six budgets;
+   at six budgets; and at the budget's edge, a budget equal to the packed size found stops at the same prefix (the
+   bar's C = 8 cell is exactly 4,400,248 bytes, so "within" is "at or under");
 5. every distribution sums to one within `(8 (C + 1) + 256) 2^-53` at 2,000 places (worst 1.14e-14 against
    3.38e-14), no value zero or not finite, one byte's probability the distribution's entry bit for bit;
-6. the files read back in place equal the in-memory read bit for bit, discounts included.
+6. the files read back in place equal the in-memory read bit for bit, discounts included;
+7. the window's read: each window's 128 bits formed in the test's own loop by KN's protocol (place `t` with exactly the
+   `t + 1` bytes from the window's first known), equal bit for bit to `Kq::window_bits` and `KqFiles::window_bits`
+   at 40 windows, and place 1 read on one byte differs from a read with 4 bytes before the window added at 40 of 40;
+8. KN's cut on the bar's other side (`nprune::cut_contexts`): KN's order formed from the text in the test's own sort,
+   the cut equal to its first `m` contexts removed with every other count as counted, within the budget, and one
+   context fewer over it, at four budgets;
+9. the files' discounts out of range, on a table made by hand (`n1..n4` = 1, 1, 5, 0: `D2 = -3`): kept at a length
+   whose context keeps `gamma > 0`, the plain form at a length with a context at `gamma = -3`, the file's discounts
+   equal to `Disc::of`;
+10. the ablation: with both parts on it equals the cut; with the returns off every kept entry holds its uncut K count
+   and the removed contexts are gone; with the discounts not set again they are `Disc::of` on the uncut K counts; each
+   part changes the bits.
 
 `plants_kq.sh`, the unmutated copy green first, ten plants: the minus one left out of the return; the return not
 chained (a removed context gives its counts from before its own returns); the discounts not set again (taken from
@@ -197,16 +259,17 @@ discounts without the counts of 1; the file's sums read at the count width. On t
 at 9d482532a, catches all ten (`/home/user/runs/kq/plants.log`: "10 of 10 caught"; the first run is
 `plants_first.log`, "9 of 10 caught").
 
-The crate's whole suite at 9d482532a (`/home/user/runs/kq/suite.txt`): 59 tests in 12 files, all green, the pins
-included.
+The crate's whole suite at a0d71ca87, after the merge of lane/ke (`/home/user/runs/kq/mend/suite.txt`, queue job
+ag-kq-mendsuite): 68 tests in 12 files, all green, the pins included (before the mend, at 9d482532a: 59 tests,
+`/home/user/runs/kq/suite.txt`).
 
 ## Credits
 
 Kneser and Ney (1995) for the reading; Chen and Goodman (1999) for its interpolated modified form and the discounts'
 estimate; Siivola, Hirsimäki and Virpioja (2007) for the revision that returns each removed entry's count to the
 shorter context; Chelba, Brants, Neveitt and Xu (2010) for the harm a cut made for one reading does to this one;
-Stolcke (1998) for cutting by what an entry costs, the next read; KenLM (Heafield 2011) for the refusal of discounts
-out of range.
+Stolcke (1998) for cutting by what an entry costs, the next read; KenLM (Heafield 2011), whose estimator stops on a
+discount out of range, where this build keeps the formula's discounts (lane/ke's rule).
 
 ## Not claimed
 

@@ -63,6 +63,11 @@ Idle, the second processor, share 1.00 (`/home/user/runs/quiet/1225/kf_time2.txt
 The median inside the module lies under the median a call a byte in three of the eight pairs of the two tables, so the
 host's share of a call a byte is under the readings' own scatter.
 
+**What the timed stream reads.** The place rule reads the second file at 0 to 3 bytes of history alone: the first 4
+places of a stream, which lie in the 100,000 bytes thrown away. Every timed rate is the first file's; the second serves
+a stream's or a window's first places. The cold time opens both files and reads the second at 4 of its 2,000 places; the
+400 windows read it at 1,200 of their 51,200.
+
 ## The cold time
 
 Seven instances, each in a Node process of its own; ms, the median (lowest to highest).
@@ -112,8 +117,9 @@ three tables' means and all bits equal, both builds (`check_kw.txt`), and KW's b
 - **KQ's two files (1.3211056221), the same reader** (`time_kq8.txt`): the bits equal the native build's at 400 of 400
   windows on both builds and KQ's per-window file byte for byte. Timed on the second processor at load 14 to 19 with a
   third to a half of a core, the whole distribution a call a byte reads 22,866 bytes a second plain (19,648 to 36,295;
-  69,505 a processor second) and 49,286 with `simd128` (45,734 to 56,467; 109,584). A processor second gave a half to nine
-  tenths of the idle machine's rate on KR's files, so a rate a processor second is no reading of an idle core. No
+  69,505 a processor second) and 49,286 with `simd128` (45,734 to 56,467; 109,584). KR's files, plain, read
+  194,095 a processor second at load near 8 on the first processor and 123,259 idle on the second: two processors, so
+  no ratio is drawn between them. KR's files were not timed by the procedure under load on the second processor, and no
   reading here sets KQ's files against KR's at one load.
 - **The tree's reader.** `ntree::TreeKq` is not timed. lane/kz's worktree was not clean when the bar's timings
   were done, so lane/kz is not merged here, by the lane's rule; its head has since taken KE's mended discounts, which
@@ -142,20 +148,32 @@ entry bit for bit; each refusal by its code with the bytes left to the host; a s
 calls; the logarithm. `table_time.mjs check` holds the same through Node. `table_time.mjs again` forms every median,
 lowest and highest again from the printed readings and holds each bar line to them (`again.txt`, green).
 
-`plants_kf.sh`: 27 planted faults, 10 run and 10 caught; **17 are not run**, and the tests they are
-planted against have, for this reader's Rust, one conviction so far. The unmutated tree is green on all ten items, its
-module equal byte for byte to the timed `count_plain.wasm`. Caught: the second file read at 8 bytes of history (by the
-native test and by the module's check), and nine on the host (fewer bytes timed, fewer scored cold, the verdict by the
-inside rate, by the `simd128` build, without the cold time, silent on the share, a median off by one, the lowest taken
-as the first, a bar line held to nothing). Not run, each needing a build: the place rule at `C` and at 3, the second file
-ignored, the discount of the shorter length in `dist` and in `prob`, the raw count for the continuation count, the last
-byte skipped, a history of seven bytes, each build's own `log2` (native and module), the window not cut, the stream that
-does not move, four on the refusals, and fewer bytes read by the native example. `plants.txt` holds the lines, the names
-and the command. No build slot came in 3 h 56 min and the job was stopped, the tree restored.
+`barkf` refuses a time file that is not 100,000 thrown away, 300,000 a reading and seven readings, and a cold file that is
+not seven fresh instances (one load is written for each) of 2,000 bytes. `cold` writes the count of bytes since the mend;
+the bar's own cold files were written before it and have no such count, and their printed lines name seven instances and
+2,000 bytes. On the bar's files `barkf` prints the five lines above unchanged.
+
+`plants_kf.sh`: 30 planted faults, 13 run and 13 caught; **17 are not run**, and five of the six native tests have no
+conviction for this reader's Rust. The unmutated tree was green on its ten items at 401163ddd, its module equal byte for
+byte to the timed `count_plain.wasm`; the crates' sources have not changed since. After the mend the host's six timed and
+bar items are green again and its twelve plants are caught again (`plants_mend_host.txt`, fbab2fac8). Caught: the second
+file read at 8 bytes of history (by the native test and by the module's check, `plants.txt`), and twelve on the host:
+fewer bytes timed, fewer scored cold, the verdict by the inside rate, by the `simd128` build, without the cold time,
+silent on the share, a cold file of three instances let through, one of 1,900 bytes let through, the count of bytes not
+written, a median off by one, the lowest taken as the first, a bar line held to nothing. Not run, each needing a build:
+the place rule at `C` and at 3, the second file ignored, the discount of the shorter length in `dist` and in `prob`, the
+raw count for the continuation count, the last byte skipped, a history of seven bytes, each build's own `log2` (native
+and module), the window not cut, the stream that does not move, four on the refusals, and fewer bytes read by the native
+example. `plants.txt` holds their names and the command; `tools/mend_build.sh` runs those 17 alone. No build slot came
+in 3 h 56 min before the check. The mend's
+job for them stood in the queue from 12:07 to 12:44 UTC, did not start, and was withdrawn: it edits this worktree.
 
 ## Commands and commits
 
-Built at 68fe72dfe, read at eb6964b89, `again` at 401163ddd, the plants at 401163ddd and cfead4d28. Records under
+The builds are of the sources of 68fe72dfe; they were started from the uncommitted tree that became
+that commit, so `pack.txt` names its binaries, `kr` and `native_two`, as f57c087b9 CHANGED. The two files have the digests
+above, and `native_two` built again at eb6964b89 gives the bits file byte for byte. The bar was read at eb6964b89, `again`
+at 401163ddd, the plants at 401163ddd, cfead4d28 and fbab2fac8. Records under
 `/home/user/runs/kf/`, each under its command, commit and load.
 
 ```text
@@ -172,5 +190,6 @@ node table_time.mjs barkf <time plain> <cold plain> <time simd128> <cold simd128
 - A phone's reading: no phone has run it.
 - The tree's reader compiled, checked (1.2706577472 on KZ's trees) and timed the same way, on KZ's trees and KY's.
 - KQ's files and KR's timed at one load.
-- The 17 planted faults not run.
+- The 17 planted faults not run (`/home/user/runs/kf/tools/mend_build.sh`, one slot an item).
+- A timing by a second hand: the independent check got no slot for one.
 - The same reading under KE's mended discounts, at integration.

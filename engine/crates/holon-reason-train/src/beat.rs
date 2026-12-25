@@ -1278,4 +1278,10 @@ impl Model for Net {
     fn sync(&mut self) {
         Net::sync(self);
     }
+    fn window_len(&self) -> usize {
+        Net::window_len(self)
+    }
+    fn on_read_path(&self) -> bool {
+        Net::on_read_path(self)
+    }
 }

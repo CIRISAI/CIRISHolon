@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.owed.kh.use.r53",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.owed.kh"
+ },
+ "task": "R53",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "KH: the byte's map on a counted table: what R53 stands on or is asked, by the brief and the plan."
+}

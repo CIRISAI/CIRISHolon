@@ -1,0 +1,32 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "reason.tier.owed.kh",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-24",
+ "says": "With its read-out added to a fixed counted table's log-probabilities, is KG's process at k = 32 (the factored map at rank 32, or a whole map for each byte), trained on seed 9 for 1,500 steps on text the table has not counted, under its table alone on ORIGIN-1's 400 windows by more than three times the standard error of the paired difference a window: at one of four cells on KN's tables of 5 and 3 bytes of context counted on the first 3,072,000 bytes, and, with the whole map, on KR's cell (8 bytes of context within 4,400,248 bytes, 1.2564)?",
+ "about": {
+  "what": "model",
+  "name": "KH: the byte's map on a counted table"
+ },
+ "when": "The build brief engine/kernel/briefs/REASON.md at 6ab01d32: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6ab01d322c9e7e0264d8af9646fff4a361e0582c",
+     "path": "engine/kernel/briefs/REASON.md",
+     "at": "part 6.3, KH"
+    }
+   },
+   "how": "the two bars, written after KG's builder printed its four cells and before any read of KH and of KT"
+  }
+ ],
+ "wrong_if": "the first missed: a chart of 32 numbers adds nothing a 5-byte table lacks at 1,500 steps, whichever map moves it; the second missed: what the map adds is context a longer table already holds"
+}

@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # The planted faults of holon-reason-train: each one must turn a test of the crate red.
 #
-# usage: CARGO_TARGET_DIR=<target dir> [SLOT=<slot wrapper>] engine/crates/holon-reason-train/plants.sh
+# usage: CARGO_TARGET_DIR=<target dir> [SLOT=<slot wrapper>] [PLANTS="name ..."] engine/crates/holon-reason-train/plants.sh
+# (PLANTS, if set, names the faults to plant; every fault is planted without it)
 #
 # For each fault: the crate is copied to a scratch directory under $CARGO_TARGET_DIR/plants (with the engine's
 # rust-toolchain.toml and the workspace's release profile, so it builds with the same compiler and settings), one
 # mutation is applied (an exact string that must occur exactly once in its file, else the script fails), and the
-# crate's tests are run through the slot wrapper. The fault is caught when any test is red. The unmutated copy is run
+# crate's tests are run through the slot wrapper. The fault is caught when any test is red and the copy builds (a
+# mutation that does not build is a broken plant and is not counted). The unmutated copy is run
 # first and must be green. One line a fault, then "N of N caught"; the exit code is 0 only when every fault is caught.
 set -uo pipefail
 
@@ -63,11 +65,15 @@ N=0
 CAUGHT=0
 plant() {
   local name="$1" file="$2" old="$3" new="$4"
+  if [ -n "${PLANTS:-}" ] && [[ " $PLANTS " != *" $name "* ]]; then return; fi
   N=$((N + 1))
   fresh
   mutate "$file" "$old" "$new"
   if tests "$name"; then
     echo "plant $name: NOT caught (log $ROOT/$name.log)"
+  elif grep -q -E "^error\[E[0-9]+\]|could not compile" "$ROOT/$name.log"; then
+    # a mutation that does not build turns nothing red that a test reads: it is a broken plant, not a catch
+    echo "plant $name: does not build, not counted (log $ROOT/$name.log)"
   else
     CAUGHT=$((CAUGHT + 1))
     local red
@@ -96,7 +102,7 @@ plant recipe-warmup-scaled src/train.rs \
   'Recipe { steps: n, warmup: RECIPE.warmup * n / RECIPE.steps, ..RECIPE }'
 plant score-at-moves-a-weight src/run.rs \
   'say(format!("score at step {cut}: {:.4} bits a character", train::score(&mut m, text)));' \
-  'say(format!("score at step {cut}: {:.4} bits a character", train::score(&mut m, text))); m.w[0][0] += 1e-3; m.sync();'
+  'say(format!("score at step {cut}: {:.4} bits a character", train::score(&mut m, text))); m.params()[0][0] += 1e-3; m.sync();'
 plant text-digest-unchecked src/data.rs \
   'if got != sha.to_ascii_lowercase() {' \
   'if false && got != sha.to_ascii_lowercase() {'

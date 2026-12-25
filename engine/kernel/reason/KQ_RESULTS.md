@@ -259,6 +259,14 @@ discounts without the counts of 1; the file's sums read at the count width. On t
 at 9d482532a, catches all ten (`/home/user/runs/kq/plants.log`: "10 of 10 caught"; the first run is
 `plants_first.log`, "9 of 10 caught").
 
+The checks' attacker found three plants that nothing caught: the stop rule `<= budget` made `< budget`, the window's
+context taken from 4 bytes before the window, and KN's cut's tie broken shortest first. Those were three missing
+tests; tests 4 (the budget's edge), 7 and 8 were added for them. The mend adds six plants: those three (the window's
+plant in `Kq` and in `KqFiles` apart), the files' discounts out of range kept where a context's gamma is at zero or
+under, and the ablation's returns off taken as on. With the crate at a0d71ca87 (`/home/user/runs/kq/mend/plants.log`, queue job
+ag-kq-mendplants2, the slot taken once for each plant): the unmutated copy green, then **16 of 16 caught**. The first
+mend run (`mend/plants_cut_off.log`) was stopped by the machine's restart at 02:11 UTC after three plants, each caught.
+
 The crate's whole suite at a0d71ca87, after the merge of lane/ke (`/home/user/runs/kq/mend/suite.txt`, queue job
 ag-kq-mendsuite): 68 tests in 12 files, all green, the pins included (before the mend, at 9d482532a: 59 tests,
 `/home/user/runs/kq/suite.txt`).

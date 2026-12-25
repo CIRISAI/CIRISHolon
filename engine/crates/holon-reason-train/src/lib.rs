@@ -24,6 +24,7 @@ pub mod d1;
 pub mod data;
 pub mod f2rcmd;
 pub mod kg;
+pub mod kh;
 pub mod kproc;
 pub mod logp;
 pub mod ncost;

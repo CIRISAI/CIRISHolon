@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.crossing.liquid_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-25T22:18:46+00:00",
+ "says": "What do the ice and the liquid of the kernel's own water read on the bench: the two heat capacities, the two diffusivities of heat, the heat of melting and the melting temperature?",
+ "about": {
+  "what": "model",
+  "name": "the constants of the kernel's own water"
+ },
+ "when": "The numbers of the law come from the engine's solved pairs of waters in the minimal basis STO-3G, which is declared. The kernel's own pairs do not stand behind them. The bench has read these on TIP3P alone. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.crossing.ice_at_rest"
+   },
+   "how": "the ice at rest"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.bench.heat_ice"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1e3669e74c10e0e1b60b57ce80842c3e656a9939719e3e742f7c9f5e5f37be40"
+    },
+    "at": "CIRISAI/CIRISHolon e387ca920976dc4c7e74d6b3a488aa4b352eb2ec engine/kernel/briefs/BENCH.md"
+   },
+   "how": "the bench's measurements"
+  }
+ ],
+ "wrong_if": "A record holds the bench's readings under record 2 of the kernel's bank of laws.",
+ "decided_by": "The bench's runs with record 2 laid, by the rules of BENCH.md, each number with its error and bar.",
+ "native": {
+  "id": "CROSSING.md, section 7, task 6",
+  "label": "the bench under law 2"
+ }
+}

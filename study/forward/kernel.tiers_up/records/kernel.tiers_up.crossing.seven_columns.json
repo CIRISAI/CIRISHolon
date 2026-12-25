@@ -1,0 +1,85 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.crossing.seven_columns",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-25T22:18:46+00:00",
+ "says": "Over the record's 65 pairs of waters the kernel's own law stands 5.44 kJ/mol from the exact answer in the same basis. With six columns it stands 32.56.",
+ "about": {
+  "what": "model",
+  "name": "the kernel's own water at the record's pairs"
+ },
+ "when": "The numbers of the law come from the engine's solved pairs of waters in the minimal basis STO-3G, which is declared. The kernel's own pairs do not stand behind them. Each molecule is rigid, and two molecules act on each other at a time. The two numbers are root mean squares. The law is fitted on 64 of these pairs. At the one kept out it reads -13.77 kJ/mol and the exact answer is -7.21. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "82acaffa0b11edbbc08bf13148897bbc03d8dbf670ada40451f2532a6b481a61"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/crossing_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "374da2d3e0100e0d49ff50a0a58e2961a4ac2cddbf8aff40fd230c37c0da3ec0"
+    },
+    "at": "CIRISAI/CIRISHolon e387ca920976dc4c7e74d6b3a488aa4b352eb2ec engine/kernel/kernel_s5x.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.crossing.bits"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "615ccc2e8c4797a5745b9a3d6a93972e912dc330d1e91b6f09ff27da8d0a76fc"
+    },
+    "at": "CIRISAI/CIRISHolon e387ca920976dc4c7e74d6b3a488aa4b352eb2ec conformance/water_observatory/compare0/served.json"
+   },
+   "how": "the engine's record: its seven columns and the exact answer a pair"
+  }
+ ],
+ "wrong_if": "l_dimer under record 2, run again over these pairs, reads another root mean square.",
+ "numbers": [
+  {
+   "name": "seven columns, root mean square",
+   "value": "5.44",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "six columns, root mean square",
+   "value": "32.56",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the pair kept out, the law",
+   "value": "-13.77",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the pair kept out, exact in the basis",
+   "value": "-7.21",
+   "unit": "kJ/mol"
+  }
+ ],
+ "native": {
+  "id": "CROSSING.md, T3",
+  "label": "the reprint"
+ }
+}

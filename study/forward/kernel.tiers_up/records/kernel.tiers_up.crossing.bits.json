@@ -1,0 +1,77 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.crossing.bits",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-25T22:18:46+00:00",
+ "says": "kernel_s5x.wasm equals its Rust referee by bits at 894 call records of seven scripts. The gate of kernel_s5x.wasm reads 9 of 9 tests green.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s5x.wasm against its Rust referee"
+ },
+ "when": "The module is hand-written WebAssembly text and the referee is Rust, and they share no code. The comparison covers the calls of the scripts and no other call. It is a comparison of bits and not a proof. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "fa424ddd7bf0e42f84eb88a49686d2d92a1180e29803b9df70e458ea94bd2d17"
+    },
+    "at": "CIRISAI/CIRISHolon e387ca920976dc4c7e74d6b3a488aa4b352eb2ec engine/kernel/S5X_RESULTS.md"
+   },
+   "how": "the record of the gate's reading and of the planted faults"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "374da2d3e0100e0d49ff50a0a58e2961a4ac2cddbf8aff40fd230c37c0da3ec0"
+    },
+    "at": "CIRISAI/CIRISHolon e387ca920976dc4c7e74d6b3a488aa4b352eb2ec engine/kernel/kernel_s5x.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2c3e27c9f87768e564601ce1ca7262abc0719f574fa02ef32f5eb5505be724b4"
+    },
+    "at": "CIRISAI/CIRISHolon e387ca920976dc4c7e74d6b3a488aa4b352eb2ec engine/kernel/pins5x.json"
+   },
+   "how": "what the referee computes at every record"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.crossing.plants"
+   }
+  }
+ ],
+ "wrong_if": "engine/kernel/gate5x.mjs, run again on these bytes, reads another count of green tests.",
+ "numbers": [
+  {
+   "name": "call records equal by bits",
+   "value": "894",
+   "unit": "records",
+   "out_of": "894"
+  },
+  {
+   "name": "tests green",
+   "value": "9",
+   "unit": "tests",
+   "out_of": "9"
+  }
+ ],
+ "native": {
+  "id": "gate5x.mjs",
+  "label": "bits"
+ }
+}

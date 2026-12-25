@@ -71,6 +71,7 @@ plant() {
     red=$(grep -E "^test .* FAILED$|^error(\[|:)" "$ROOT/$name.log" | sed 's/ \.\.\. FAILED//' | tr '\n' ' ')
     echo "plant $name: caught (${red:-red})"
   fi
+}
 
 # (a) the reverse pass forms the soft-max of the process's logits without the table's offset
 plant a-reverse-no-offset src/kt.rs \

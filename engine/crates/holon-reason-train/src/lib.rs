@@ -11,6 +11,8 @@
 //! - R22, the writers and readers of a trained arm (`examples/f2r.rs`): [`armio`] (texts by digest, weights into a
 //!   net, the window rules, the manifest), [`logp`], [`stageset`], [`split`], [`table`] (K0), [`f2rcmd`] (the
 //!   command line).
+//! - R22, the writers and readers of a trained arm (`examples/f2r.rs`): [`armio`] (texts by digest, weights into a
+//!   net, the window rules, the manifest), [`logp`], [`stageset`], [`split`], [`table`] (K0).
 
 #[allow(warnings, clippy::all)]
 pub mod origin_engine;
@@ -21,7 +23,10 @@ pub mod code3;
 pub mod d1;
 pub mod data;
 pub mod f2rcmd;
+pub mod kg;
+pub mod kproc;
 pub mod logp;
+pub mod ntable;
 pub mod rng;
 pub mod run;
 pub mod sha256;

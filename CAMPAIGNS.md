@@ -1747,15 +1747,19 @@ integers held in doubles (`conformance/water_observatory/cube_port/pages_wip/doc
 referee gives that run's digest at each of the 335 records of the 35 scripts that stay under 2^53.
 On the research lead's word of 2026-12-23 the water cube is in build mode from here: no stake is written, and a
 capability is built from its brief in `engine/kernel/briefs/` (`BUILD_MODE.md`; `CLAUDE.md`, "How a build runs"). The
-queue's items 4, 5 and 6 each have a brief and none is shipped. Item 6, the model's own heat and ice constants
+queue's items 4, 5, 6 and 7 each have a brief and none is shipped. Item 6, the model's own heat and ice constants
 (`engine/kernel/briefs/BENCH.md`), is a bench that lays the kernel's molecules as a column of ice, holds layers of
 it at set temperatures and counts their heat, with each constant a first measurement on it. The bench is built
 (S5k, `engine/kernel/kernel_s5k.wasm`, `engine/kernel/S5K_RESULTS.md`): the kernel's text, written by hand, equals
 the referee by bits at 110 call records of six scripts, 35 of 35 planted faults are caught, and a step with the
-bench's work costs 1.047 and 1.024 of the bare step in two runs against a bar of 1.05. Of its ten measurements one is read: the column of
-five cells has its lowest energy at a side of 21.647 Å, under the brief's estimate of 22.0 to 22.5 Å, with its bar
-held. The six constants are not measured; the measuring program is `engine/kernel/row5k.mjs`, and its part for the
-clock's front on the row is not written. Item 5, the allocator's price (`engine/kernel/briefs/PRICE.md`): the
+bench's work costs 1.047 and 1.024 of the bare step in two runs against a bar of 1.05. Seven of its ten measurements are run, by `engine/kernel/row5k.mjs`.
+At 60 K the parabola through the three lowest energies of settled columns of five cells has its lowest point at a
+side of 21.657 ± 0.007 Å by the blocks alone, under the brief's estimate of 22.0 to 22.5 Å, with its bar held.
+Four of the six constants are read. The heat capacities have their bars held: 0.0566 ± 0.0010 kJ/mol/K for the ice
+between 120 and 140 K and 0.0829 ± 0.0005 for the liquid between 200 and 300 K. The two diffusivities of heat are
+a finding for the research lead (`BUILD_MODE.md`, section 8), and their numbers and their bars stand in the
+results. The melting temperature, the heat of melting and the clock's front on the model's row are not read. Item
+7, the molecule's law from the atom's tier (`engine/kernel/briefs/LAW.md`), is a brief, and nothing of it is built. Item 5, the allocator's price (`engine/kernel/briefs/PRICE.md`): the
 referee, its pins, the kernel by hand (S5q, `engine/kernel/kernel_s5q.wasm`) and the gate are built, and the kernel
 equals the referee by bits at 552 call records; its planted faults, its cost programs, its first measurement and its
 results are not made, and no CI gate reads it. Item 4, the totals and the draw (`engine/kernel/briefs/DRAW.md`): the

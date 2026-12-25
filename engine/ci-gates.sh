@@ -611,7 +611,8 @@ cargo run -q --release -p holon-kernel-ref --example pin5f 2>/dev/null >/dev/nul
 # pins5k.sha256 holds them, the six older modules with their fragments and the bench module, kernel_s5k.wasm, which
 # kernel/build_s5k.sh builds from the flow module's seven fragments, unchanged, and kernel/src_s5k/ on a memory of
 # 1,180 pages. gate5k.mjs reads K1 to K8 and K10 on the committed modules, the flow's gate on the bench module among
-# them; K9, the cost, is a quiet-machine run (--no-cost). The row the bench was built to measure is not read.
+# them; K9, the cost, is a quiet-machine run (--no-cost). Four of the six numbers of the row the bench was built to
+# measure are read (kernel/S5K_RESULTS.md); no gate reads them.
 cargo run -q --release -p holon-kernel-ref --example pin5k 2>/dev/null >/dev/null \
   && (cd kernel && sha256sum -c --quiet pins5k.sha256 >/dev/null 2>&1) \
   && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \

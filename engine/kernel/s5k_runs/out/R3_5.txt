@@ -1,0 +1,8 @@
+  melt: 20 ps at 320 K, 0 runs-on; the largest share of four neighbours in a layer 0.422; E a molecule -22.851 kJ/mol
+R3:5 300 K: E -14653.941 +- 13.185 kJ/mol (-24.4232 a molecule) at 299.87 K; settled no (102.14 against 14.32); four neighbours 0.382; slab -2.0 to 42.1 A
+R3:5 260 K: E -16624.596 +- 14.229 kJ/mol (-27.7077 a molecule) at 260.07 K; settled no (95.06 against 44.00); four neighbours 0.457; slab 0.4 to 40.6 A
+R3:5 220 K: E -18649.237 +- 7.524 kJ/mol (-31.0821 a molecule) at 219.97 K; settled yes (16.48 against 35.75); four neighbours 0.503; slab 0.0 to 39.8 A
+R3:5 200 K: E -19690.042 +- 10.791 kJ/mol (-32.8167 a molecule) at 200.00 K; settled no (35.37 against 20.23); four neighbours 0.543; slab 0.8 to 39.1 A
+R3:5 180 K: the read's last two parts -20906.45 +- 11.34 and first two -20825.11 +- 16.47 are 81.34 apart, over 27.82: run on by 300 ps
+R3:5 180 K: E -20802.729 +- 10.034 kJ/mol (-34.6712 a molecule) at 180.11 K; settled yes (0.67 against 19.24); four neighbours 0.595; slab 0.8 to 39.0 A
+R3:5: 408000 steps, 6.91 ms a step

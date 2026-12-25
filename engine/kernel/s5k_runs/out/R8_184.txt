@@ -1,0 +1,4 @@
+  melt: 20 ps at 320 K, 0 runs-on; the largest share of four neighbours in a layer 0.422; E a molecule -22.851 kJ/mol
+R8:184 half 1: D 0.03591 A^2/ps from 290 oxygens of the slab's middle half (0.8 to 39.0 A); the share that stays 0.0069, 0.0034
+R8:184 half 2: D 0.03525 A^2/ps from 294 oxygens of the slab's middle half (1.0 to 39.8 A); the share that stays 0.0170, 0.0103
+R8:184: E -20575.29 +- 3.10 kJ/mol at 184.00 K; four neighbours 0.618; 248000 steps, 4.78 ms a step

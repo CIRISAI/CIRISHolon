@@ -1,0 +1,30 @@
+R6:176: ends 1.44 and 62.43 A at 100 K; after the ends' 20 ps at 300 K the shares of four neighbours by layer 0.16 0.41 0.32 0.63 0.61 0.98 1.00 1.00 1.00 1.00 1.00 0.78 0.54 0.40 0.45 0.32
+R6:176 window 1: stayed 33 of 960 (11 of the middle two cells' 240); E -33883.62 kJ/mol at 175.99 K; four neighbours 0.661
+R6:176 window 2: stayed 30 of 960 (12 of the middle two cells' 240); E -33935.80 kJ/mol at 175.98 K; four neighbours 0.636
+R6:176 window 3: stayed 30 of 960 (14 of the middle two cells' 240); E -33845.48 kJ/mol at 175.97 K; four neighbours 0.589
+R6:176 window 4: stayed 22 of 960 (9 of the middle two cells' 240); E -33764.83 kJ/mol at 176.01 K; four neighbours 0.609
+R6:176 window 5: stayed 41 of 960 (11 of the middle two cells' 240); E -33894.01 kJ/mol at 176.05 K; four neighbours 0.672
+R6:176 window 6: stayed 26 of 960 (10 of the middle two cells' 240); E -33837.27 kJ/mol at 175.96 K; four neighbours 0.616
+R6:176 window 7: stayed 27 of 960 (11 of the middle two cells' 240); E -33807.99 kJ/mol at 176.04 K; four neighbours 0.615
+R6:176 window 8: stayed 29 of 960 (9 of the middle two cells' 240); E -33920.15 kJ/mol at 176.06 K; four neighbours 0.668
+R6:176 window 9: stayed 32 of 960 (10 of the middle two cells' 240); E -33863.51 kJ/mol at 176.02 K; four neighbours 0.631
+R6:176 window 10: stayed 36 of 960 (14 of the middle two cells' 240); E -33868.77 kJ/mol at 176.04 K; four neighbours 0.621
+R6:176: the stayed count falls by -2.2 +- 6.2 a ns over 10 windows, under three of its errors: carried on by 500 ps
+R6:176 window 11: stayed 45 of 960 (14 of the middle two cells' 240); E -33921.98 kJ/mol at 176.00 K; four neighbours 0.628
+R6:176 window 12: stayed 25 of 960 (9 of the middle two cells' 240); E -33865.72 kJ/mol at 175.97 K; four neighbours 0.614
+R6:176 window 13: stayed 23 of 960 (11 of the middle two cells' 240); E -33842.91 kJ/mol at 175.98 K; four neighbours 0.642
+R6:176 window 14: stayed 14 of 960 (2 of the middle two cells' 240); E -33920.18 kJ/mol at 176.01 K; four neighbours 0.623
+R6:176 window 15: stayed 21 of 960 (5 of the middle two cells' 240); E -33880.46 kJ/mol at 175.99 K; four neighbours 0.617
+R6:176: the stayed count falls by 5.9 +- 4.6 a ns over 15 windows, under three of its errors: carried on by 500 ps
+R6:176 window 16: stayed 43 of 960 (16 of the middle two cells' 240); E -34030.22 kJ/mol at 176.02 K; four neighbours 0.667
+R6:176 window 17: stayed 20 of 960 (5 of the middle two cells' 240); E -33878.05 kJ/mol at 175.98 K; four neighbours 0.612
+R6:176 window 18: stayed 38 of 960 (12 of the middle two cells' 240); E -33923.96 kJ/mol at 175.99 K; four neighbours 0.621
+R6:176 window 19: stayed 49 of 960 (17 of the middle two cells' 240); E -33948.90 kJ/mol at 176.00 K; four neighbours 0.632
+R6:176 window 20: stayed 11 of 960 (4 of the middle two cells' 240); E -33919.92 kJ/mol at 175.99 K; four neighbours 0.617
+R6:176: the stayed count falls by 1.2 +- 4.0 a ns over 20 windows, under three of its errors: carried on by 500 ps
+R6:176 window 21: stayed 22 of 960 (7 of the middle two cells' 240); E -33838.90 kJ/mol at 176.02 K; four neighbours 0.626
+R6:176 window 22: stayed 19 of 960 (8 of the middle two cells' 240); E -33796.22 kJ/mol at 176.04 K; four neighbours 0.645
+R6:176 window 23: stayed 37 of 960 (5 of the middle two cells' 240); E -33886.87 kJ/mol at 175.90 K; four neighbours 0.621
+R6:176 window 24: stayed 9 of 960 (4 of the middle two cells' 240); E -33795.99 kJ/mol at 176.04 K; four neighbours 0.641
+R6:176 window 25: stayed 48 of 960 (8 of the middle two cells' 240); E -33905.67 kJ/mol at 176.04 K; four neighbours 0.631
+R6:176: the stayed count falls by 1.3 +- 3.1 a ns over 25 windows; 1108000 steps, 10.07 ms a step

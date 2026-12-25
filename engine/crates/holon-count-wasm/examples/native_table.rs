@@ -8,7 +8,7 @@
 //! ```
 //! `bits` writes `KNW1`, u32 windows, then for each window 130 f64, little-endian: the mean bits with the crate's
 //! `log2` (`cw_window_bits`), with the build's own (`cw_window_bits_std`, which is `ntable::window_bits`), and the bits
-//! of each of the 128 predictions with the crate's.
+//! of each of the 128 predictions with the crate's. It prints at how many windows and predictions the two logarithms part.
 //! `time` prints one JSON line a reading: the bytes, the seconds, the milliseconds of a bracket outside the clock and of
 //! one inside it (the host holds the seconds between them), the sum of the bits as the f64's hex, the load.
 
@@ -61,7 +61,7 @@ fn main() {
             let n = win.len() / (T + 1);
             let mut out = b"KNW1".to_vec();
             out.extend((n as u32).to_le_bytes());
-            let (mut s, mut s_std, mut same) = (0.0, 0.0, 0);
+            let (mut s, mut s_std, mut same, mut part) = (0.0, 0.0, 0, 0);
             for w in win.chunks(T + 1) {
                 let (x, y) = (t.window_bits(w), t.window_bits_std(w));
                 s += x;
@@ -72,13 +72,15 @@ fn main() {
                 t.st = Stream::new();
                 t.push(w[0]);
                 for &b in &w[1..] {
-                    out.extend(bits(t.prob(b)).to_le_bytes());
+                    let p = t.prob(b);
+                    part += (bits(p).to_bits() != (-p.log2()).to_bits()) as usize;
+                    out.extend(bits(p).to_le_bytes());
                 }
             }
             std::fs::write(arg(4), &out).unwrap();
             println!(
-                "native bits {}: {n} windows (sha256 {}), mean {:.9} with the crate's log2, {:.9} with the build's own (ntable::window_bits); {same} of {n} window means equal bit for bit between the two logarithms",
-                arg(2), sha256::hex(&win), s / n as f64, s_std / n as f64
+                "native bits {}: {n} windows (sha256 {}), mean {:.9} with the crate's log2, {:.9} with the build's own (ntable::window_bits); {same} of {n} window means equal bit for bit between the two logarithms, which part at {part} of {} predictions",
+                arg(2), sha256::hex(&win), s / n as f64, s_std / n as f64, n * T
             );
         }
         "time" => {

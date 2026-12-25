@@ -2,7 +2,7 @@
 
 Built in build mode from its brief, `engine/kernel/briefs/CROSSING.md`; no stake. The module
 `engine/kernel/kernel_s5x.wasm` (`build_s5x.sh`; 202,095 bytes, 0 imports, 1,354 pages, sha256
-`374da2d3e0100e0d49ff50a0a58e2961a4ac2cddbf8aff40fd230c37c0da3ec0`) is the law's module with a fork of its water text,
+`b1a8e2f6351ff53fb88467d3efc21eba8a63876bcf3bc27a9733e43ac32583d4`) is the law's module with a fork of its water text,
 two hand-written fragments, the fit `src_s5x/9w_fit5.wat` and the crossing `src_s5x/9x_cross5.wat`, and the map of the
 pairs, `src_s5x/9y_map5x.wat`, which `map5x.rs` writes.
 
@@ -91,8 +91,10 @@ other work on the machine, and stand in `s5x_runs/out/step.txt`. Six such readin
 | FX4 the bond | −5 thousandths of a hartree at 2.8 Å | none | −5.95 at 2.862 Å |
 | FX5 the step of record 1 over the law module's | 0.7 to 0.85 | 0.9 | 0.49 |
 
-A step of record 0, TIP3P, takes 5.2 ms. FX3 is the slope of the energy a molecule over 10 ps free, 600 molecules near
-300 K after 5 ps in a bath; a slope inside its error counts as its error.
+These readings were taken while the bank's molecule was the engine's solve, 1.7e-7 bohr and 1.5e-8 e from the
+kernel's, which now stands there (`S5L_RESULTS.md`). A step of record 0, TIP3P, takes 5.2 ms. FX3 is the slope of the
+energy a molecule over 10 ps free, 600 molecules near 300 K after 5 ps in a bath; a slope inside its error counts as
+its error.
 
 | record | step, fs | slope, kJ/mol a molecule a ps | its error |
 |---|---|---|---|

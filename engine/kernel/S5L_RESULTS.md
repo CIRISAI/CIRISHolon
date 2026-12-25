@@ -2,7 +2,7 @@
 
 Built in build mode from its brief, `engine/kernel/briefs/LAW.md`; no stake. The module
 `engine/kernel/kernel_s5l.wasm` (`build_s5l.sh`; 157,859 bytes, 0 imports, 1,344 pages, sha256
-`72e606dcd9552293bf15af6e3205b12be046ae730c011947f2aca1f33cf731ca`) is the bench's module with a fork of S5's water
+`22507043890be7c037f16b16637399cd0ffd0041fa48661e1248a92c893c19ff`) is the bench's module with a fork of S5's water
 text, the count of `src_s3c/95c_closed3.wat` and one hand-written fragment, `src_s5l/9k_law5.wat`.
 
 ## The finding
@@ -11,6 +11,11 @@ text, the count of `src_s3c/95c_closed3.wat` and one hand-written fragment, `src
 into the tables the step reads. Record 0 is TIP3P, and the module boots on it. Record 1 is the molecule from the tiers
 below: masses 16, 1 and 1 by the count of closed sets (`S3C_RESULTS.md`), the shape and the charge of ten electrons
 solved exactly in STO-3G, and six columns between two molecules, one of charges, three walls and two contacts.
+
+**Its molecule is the kernel's own, by bits.** `kernel_s4e.wasm` takes the three nuclei from closed sets of words and
+finds where they stand: an arm of 1.943574011 bohr, an angle of 96.75789° and a charge of 0.231380357 e on a hydrogen
+(`S4E_RESULTS.md`). The bank holds those doubles. The engine's own solve of the same water stands 1.7e-7 bohr,
+1.9e-5° and 1.5e-8 e from them.
 
 **It gives the engine's columns again.** Over the engine's 65 pairs of waters the six columns are 390 numbers. Each
 lies within the bar that its print's last figure and the rounding allow, at most 0.811 of it. The kernel's own force
@@ -37,7 +42,7 @@ other, is `briefs/CROSSING.md`'s, in build. No property of water is read under r
 | L1 bits | equal to the referee's pins at 1,205 records of six scripts, 23,167 words |
 | L2 nothing moved | the older modules and fragments are the listed bytes; the fork leaves 100 of S5's 114 forms as they are; the bench's gate on this module is green but for K8, which holds the bench's own memory and exports |
 | L3 law 0 comes back | the whole memory and the law's digest are the boot's, and the bench's column reads the same after it |
-| L4 the law's words | every word of 15 laid laws is the gate's own arithmetic on the record |
+| L4 the law's words | every word of 15 laid laws is the gate's own arithmetic on the record, and the bank's charge and shape are the bits that `kernel_s4e.wasm` solves in the gate |
 | L5 the reprint | 390 numbers; on the map's 64 rows at most 0.811 of the bar, on the row held out 0.103 |
 | L6 the pass again | the gate's own pass gives the energy and eighteen forces by bits at 1,058 dimers, 317 of them with a pair in the switch's band; the slope lies within 0.075 of its bar |
 | L7 the refusals | 47 of 57 calls are refused as listed, and each leaves the state as it was |
@@ -51,10 +56,9 @@ the dimer and 4 in the files.
 
 ## Open
 
-- The shape and the charge in the bank are the engine's own solve, 1.94357 bohr, 96.758° and 0.23138 e. The kernel's
-  own solve of the same ten electrons is `briefs/EXACT.md`'s, in build. When `kernel_s4e.wasm` stands its bits take
-  their place, and L4 reads both.
-- L9 on a quiet machine, and the drift of the energy under record 1 (the brief's FM3).
+- L9 on a quiet machine.
+- The brief's FM3 at 60 K. Near 300 K the drift under record 1 is read in `S5X_RESULTS.md`: −4.7e-4 kJ/mol a molecule
+  a ps at 2.5 fs, its error 2.1e-4, inside record 0's bar.
 
 ## Not claimed
 

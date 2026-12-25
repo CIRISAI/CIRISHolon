@@ -57,9 +57,14 @@ export const PLANTS = [
   ['tl_crlf_refused', 'TL: a log with CR LF line ends refused as cut', "scoring text\\r?$/;", "scoring text$/;"],
 ];
 
-// a planted fault in the kept logs: a copy of logs/f2r6000 with one byte of one log changed, read by the tests
+// planted faults in the kept logs: a copy of logs/f2r6000 with one byte of one log changed or one log taken out, read by the tests
 // through TL_LOGS; the test of the kept logs must be red
-export const DATA_PLANTS = [['logs_byte', 'one byte of f2-a-s3-r6000.log changed', 'f2-a-s3-r6000.log']];
+export const DATA_PLANTS = [
+  ['logs_byte', 'one byte of f2-a-s3-r6000.log changed', 'f2-a-s3-r6000.log'],
+  // the close of R54: each of the two logs of arm (f) at 6,000 steps on seeds 4 and 5 taken out of the copy
+  ['logs_f_s4_gone', 'f2n-f-s4-r6000.log taken out of the kept logs', 'f2n-f-s4-r6000.log', 'drop'],
+  ['logs_f_s5_gone', 'f2n-f-s5-r6000.log taken out of the kept logs', 'f2n-f-s5-r6000.log', 'drop'],
+];
 
 // each run of the tests is its own slot command when PLANTS_SLOT names the slot wrapper (SLOTS=2)
 const SLOT = process.env.PLANTS_SLOT ? [process.env.PLANTS_SLOT, process.execPath] : [process.execPath];
@@ -81,12 +86,12 @@ for (const [name, what, from, to] of PLANTS) {
   if (ok) caught++;
   console.log(`${ok ? 'CAUGHT' : 'MISSED'} ${name} (${what}): red ${reds.length ? reds.join('; ') : 'none'}`);
 }
-for (const [name, what, file] of DATA_PLANTS) {
+for (const [name, what, file, how] of DATA_PLANTS) {
   const logs = path.join(dir, name);
   fs.cpSync(path.join(HERE, 'logs', 'f2r6000'), logs, { recursive: true });
-  const p = path.join(logs, file), b = fs.readFileSync(p);
-  b[100] ^= 1;
-  fs.writeFileSync(p, b);
+  const p = path.join(logs, file);
+  if (how === 'drop') fs.rmSync(p);
+  else { const b = fs.readFileSync(p); b[100] ^= 1; fs.writeFileSync(p, b); }
   const r = tests(path.join(HERE, 'f2stats.mjs'), { TL_LOGS: logs }), reds = red(r);
   const ok = r.status !== 0 && reds.length > 0;
   if (ok) caught++;

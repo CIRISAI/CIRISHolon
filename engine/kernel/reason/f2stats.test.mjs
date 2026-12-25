@@ -573,15 +573,15 @@ test('TL takes no --seeds: refused, exit 2', () => {
   assert.equal(r.stdout, '');
 });
 
-// the sixteen logs of the 6,000-step recipe kept in the repository, byte for byte (TL_LOGS reads another copy)
-test('the kept 6,000-step logs equal SHA256SUMS, and SOURCES.tsv names the same sixteen files', () => {
+// the eighteen logs of the 6,000-step recipe kept in the repository, byte for byte (TL_LOGS reads another copy)
+test('the kept 6,000-step logs equal SHA256SUMS, and SOURCES.tsv names the same eighteen files', () => {
   const dir = process.env.TL_LOGS ?? path.join(HERE, 'logs', 'f2r6000');
   const sums = fs.readFileSync(path.join(dir, 'SHA256SUMS'), 'utf8').trimEnd().split('\n').map((l) => {
     const m = /^([0-9a-f]{64}) {2}(\S+)$/.exec(l);
     assert.ok(m, `not sha256sum's form: ${l}`);
     return [m[2], m[1]];
   });
-  assert.equal(sums.length, 16);
+  assert.equal(sums.length, 18);
   const logs = fs.readdirSync(dir).filter((n) => n.endsWith('.log')).sort();
   assert.deepEqual(sums.map(([n]) => n).sort(), logs);
   for (const [n, h] of sums) assert.equal(createHash('sha256').update(fs.readFileSync(path.join(dir, n))).digest('hex'), h, n);

@@ -113,6 +113,29 @@ plant file-discounts src/nprune.rs \
 plant file-sum-width src/nprune.rs \
   '(a, b, rd(&p.buf, e[7] + i * e[3], e[3]))' \
   '(a, b, rd(&p.buf, e[7] + i * e[3], e[4]))'
+# the budget's edge: a cut of exactly the budget's bytes taken as over it (the bar's C = 8 cell is exactly 4,400,248)
+plant budget-strict src/nprune.rs \
+  'if first + plain_bytes <= budget {' \
+  'if first + plain_bytes < budget {'
+# the window's read: the context taken from 4 bytes before the window's first byte (Kq, then the files)
+plant window-context-uncut src/nprune.rs \
+  'self.dist(&text[start..=start + t], &mut d);' \
+  'self.dist(&text[start - 4..=start + t], &mut d);'
+plant window-context-uncut-files src/nprune.rs \
+  'self.dist(&text[start..start + t + 1], &mut d);' \
+  'self.dist(&text[start - 4..start + t + 1], &mut d);'
+# KN's cut on the bar's other side: its order's tie broken shortest first
+plant kn-cut-tie-shortest src/nprune.rs \
+  'order.push((n, (CMAX - l) as u8, l as u32, i as u32));' \
+  'order.push((n, l as u8, l as u32, i as u32));'
+# the files' discounts out of range kept even where some context's gamma is at zero or under
+plant file-discounts-out-of-range src/nprune.rs \
+  'if d.form == DiscForm::OutOfRange && !(0..self.0.dir[l][0])' \
+  'if false && d.form == DiscForm::OutOfRange && !(0..self.0.dir[l][0])'
+# the ablation: returns off taken as on
+plant ablate-returns src/nprune.rs \
+  'let first = if returns { revise(t, kc, removed) } else { drop_removed(t, kc, removed) };' \
+  'let first = revise(t, kc, removed);'
 
 rm -rf "${ROOT:?}/target" "${WORK:?}"
 echo "$CAUGHT of $N caught"

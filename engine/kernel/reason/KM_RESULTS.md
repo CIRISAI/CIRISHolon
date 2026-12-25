@@ -215,7 +215,7 @@ counted on it and an arm at its start, every place's `A` is the arm's `ln p` at 
 bit for bit, and the two checks `km read` stops on see one moved place each; covered bytes and ties by hand; the
 entropy.
 
-`plants_km.sh`, the unmutated copy green, then 16 of 22 caught at this commit and none uncaught, the rest running in the queue job ag-km-mend-plants2 (`plants.txt` holds the first 10, the run cut off by a
+`plants_km.sh`, the unmutated copy green, then 18 of 22 caught at this commit and none uncaught; the last four (arm-check-off, table-check-off, covered-short, ties-over) wait for a slot in the queue job ag-km-mend-plants2 since 05:52 UTC at a load of 28, and their lines land in `plants2.txt` (`plants.txt` holds the first 10, the run cut off by a
 pause of the machine; `plants2.txt` the other 12, run with `ONLY=`): weights chosen on the scoring windows; the gate
 under `h_f`; the product not normalised; a refused start accepted; the sd over `n`; an edge to the lower bin; the
 quantile one index high; weights 0 and 1 swapped; the mix's second weight not `1 - w`; the greatest weight on a tie;

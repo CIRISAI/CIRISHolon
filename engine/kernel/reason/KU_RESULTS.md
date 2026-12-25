@@ -138,6 +138,9 @@ KU ablation no bar: ablated 1.2642 less the cell with its own second file 1.2677
 KU ablation no bar, the 380 windows not found whole in valid_x4.txt (77789128 bytes): ablated 1.2640 (1.2640154533) less the cell with its own second file 1.2676 (1.2675978900): -0.0036 +- 0.0006; ratio -6.27
 ```
 
+Over the 380 windows not found whole, the standard error is the sample sd with n − 1 over sqrt(380), as in the copy
+share's lines (`ntable::paired` divides by the square root of the number of windows paired, which over all 400 is 20).
+
 The files: the first file 3,895,720 bytes (571,109 entries) against the four-times cell's 3,711,528 (545,617) and the
 file alone's 3,895,864 (698,492); the second file 504,352 bytes, 67,115 entries, sha256 `e1a721f8…c22d30d`, the same
 digest `kr held` prints for the file alone's own second file (four times the text's own: 688,648 bytes, sha256
@@ -150,8 +153,8 @@ and `/home/user/runs/ku/win/kr_valid_x4_c8_b4400248.txt` (`29fef023…6359fa2`),
 400 starts in the reader's order are the ones given. File: `/home/user/runs/ku/ablation/held_x4.txt`.
 
 What it gives: the larger second file of the longer text costs four times the text 0.0036 bits a character within
-4,400,248 bytes, and with it held the longer text still reads 0.0078 over the file alone, so the loss lives mostly in
-the first file's cut.
+4,400,248 bytes, and with it held the longer text still reads 0.0078 over the file alone: 0.0078 of the 0.0114 lives in
+the first file (its counts and its cut), which the next ablation separates.
 
 The replays, through the same binary before the ablated read: `kr read --c 8 --budget 4400248` on the file alone and
 on valid_x4.txt give the lane's per-window files byte for byte (`cmp` equal: `132ca4bf…54661`, `29fef023…6359fa2`;
@@ -185,10 +188,18 @@ on the file alone is KR's cut bit for bit; 9 the refusals; 10 the windows found 
 `plants_ku.sh` holds 23 planted faults (the 9 before and 14 for the ablation): its first run caught the 7 it reached
 and stopped at the eighth, whose mutation matched twice after the ablation's code (`/home/user/runs/ku/ablation/plants.txt`);
 `20149329e` makes it match once, and the whole run of the 23 is the queue job `ag-ku-abl-plants-r`
-(`/home/user/runs/ku/ablation/plants2.txt`).
+(`/home/user/runs/ku/ablation/plants2.txt`): at 17:50 UTC the unmutated tree green and 5 of 5 caught, none of the 14
+for the ablation reached. The independent check added a 24th, `held-on-counted-text` (`kr held`'s second file counted
+on the counted text in place of TinyStories-valid, which makes the ablated cell the counted text's own cell again;
+test eleven's `dm != 0` is the test that names it), now in `plants_ku.sh` at `2c2750293` with `PLANTS="<name> ..."`
+to plant only the faults named; it is run alone in a clean clone of lane/ku by the queue job `ag-ku-mend-plant`
+(`/home/user/runs/ku/ablation/plant_mend.txt`), since the lane's own tree is mutated in place by the run of the 23.
 
 ## Owed
 
+- The count of `plants_ku.sh`'s 23 planted faults (14 for `kr held`): queue job `ag-ku-abl-plants-r`,
+  `/home/user/runs/ku/ablation/plants2.txt`. The 24th, `held-on-counted-text`, alone: queue job `ag-ku-mend-plant`,
+  `/home/user/runs/ku/ablation/plant_mend.txt`.
 - The next ablation, the first file's cut order (the ablation bar's MISSED branch): the four-times counts cut in the
   order the file alone's costs give, within 4,400,248 bytes; a run of its own with its bar written first.
 - The bar's difference with the 20 copied windows left out is printed above with no bar; a reading of the table on a

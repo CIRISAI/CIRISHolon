@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "kernel.tiers_up.use.f12.nucleus.binding_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "kernel.tiers_up.nucleus.binding_owed"
+ },
+ "task": "CIRISHolon GANTT.md F12: reconcile the scorecard, campaigns and evidence (CAMPAIGNS.md item 28 and the milestone of the water cube)",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "limit",
+ "why": "Past the count the nucleus stays declared, so item 28's nucleus is derived to first order alone."
+}

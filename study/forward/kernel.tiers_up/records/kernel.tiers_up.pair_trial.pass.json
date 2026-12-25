@@ -1,0 +1,95 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pair_trial.pass",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-25T20:35:09+00:00",
+ "says": "One pass of the pair's Hamiltonian over 1,002,001 arrangements, typed by hand in WebAssembly, takes 362 ms on one thread.",
+ "about": {
+  "what": "instrument",
+  "name": "one pass of the pair's Hamiltonian, on trial"
+ },
+ "when": "The median of the five processes in the log, on one machine shared with other work. Against a dense matrix built by the rules for determinants at 5 orbitals and 3 electrons a spin the pass's largest miss is 1.3e-15 where the largest entry is 1.6. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3c4f4ce48b1a29501cdf958bbd35658f30ef3f48f1e778babe279711b20979a2"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/s4p_runs/trial/pass.txt"
+   },
+   "how": "the timing and the dense check"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "142c7e5188441b752a297bade6962299ba451b52da133b1032f9848ad0b16fa6"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/s4p_runs/trial/pass.wat"
+   },
+   "how": "the pass"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d6e556e065f4badf99c2d9bdec9e9fb5452187594dbeb81a68f0637e203ecfe7"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/s4p_runs/trial/pass.mjs"
+   },
+   "how": "what times and checks it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "724e1c846afdbeb8d221e97084680060e9193a645497624b8fb35232a2e822d9"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/s4p_runs/trial/lib_pass.mjs"
+   },
+   "how": "the lists it reads"
+  }
+ ],
+ "wrong_if": "pass.mjs, run again on this machine with no other work running, reads a median over the highest here or a miss over 1e-14 on the dense case.",
+ "numbers": [
+  {
+   "name": "a pass, median",
+   "value": "362.0",
+   "unit": "ms"
+  },
+  {
+   "name": "a pass, lowest",
+   "value": "358.3",
+   "unit": "ms"
+  },
+  {
+   "name": "a pass, highest",
+   "value": "992.8",
+   "unit": "ms"
+  },
+  {
+   "name": "arrangements",
+   "value": "1002001",
+   "unit": "determinants"
+  },
+  {
+   "name": "largest miss on the dense case",
+   "value": "0.0000000000000013",
+   "unit": "hartree"
+  }
+ ],
+ "native": {
+  "id": "PAIR.md, section 2",
+  "label": "the pass, on trial"
+ }
+}

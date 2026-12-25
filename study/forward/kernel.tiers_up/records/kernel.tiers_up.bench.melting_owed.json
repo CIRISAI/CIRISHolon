@@ -1,0 +1,53 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.bench.melting_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-25T19:17:52+00:00",
+ "says": "At what temperature does the model's ice melt, and what heat does it take? The bench reads neither, so its row of six numbers holds four.",
+ "about": {
+  "what": "model",
+  "name": "where the kernel's water, TIP3P cut at 6 Å, melts"
+ },
+ "when": "Both are read from fronts between ice and liquid, and none of the five runs holds one. The law is TIP3P, a fitted model of 1983, cut at 6 Å by shifted force, at zero pressure and a step of 2.5 fs. It is not real water's, and it is not derived from the walk. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.bench.no_front"
+   },
+   "how": "why neither is read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ef249bbc735777706f0ed11687d0112d224d58b694add19bb7253edfd59d7e3a"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/s5k_runs/out/row.json"
+   },
+   "how": "the row and its bars, formed from the runs' files"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1b03c146da879080e65ecc555be1b93b05167ce54c29a9fb5f4f2bada84d8afa"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/S5K_RESULTS.md"
+   },
+   "how": "the record of the runs"
+  }
+ ],
+ "wrong_if": "A run on record reads the melting temperature or the heat of melting of the kernel's water on this module.",
+ "decided_by": "Four runs or more whose ice keeps half of its middle through the read, each with a front's rate over three of its errors.",
+ "native": {
+  "id": "R7 and R9"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.law.six_columns.led_to.transfer_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.law.six_columns"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.law.transfer_owed"
+ },
+ "because": "The six columns are short of the exact answer, and the record's seventh is the one left out."
+}

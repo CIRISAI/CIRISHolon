@@ -1,0 +1,74 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.nucleus.time",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-25",
+ "says": "The kernel builds oxygen-16, sixteen closed sets of three words, in 268 ns a call.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s3c.wasm, one call"
+ },
+ "when": "One process on one machine on 2026-12-25: Intel(R) Xeon(R) Processor @ 2.10GHz, 4 processors shared with other work, linux x64, Node v22.24.0. The time is the median of 25 rounds of 20,000 calls of c_nucleus(8, 16) from the host. It is this machine's on that day and holds for no other. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "18fd5417350bdba53741d9ded39c0d922ec004356b397d7dadfc4bf51f72977e"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/nucleus_time.json"
+   },
+   "how": "the timing"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f75d4e6b3cb63ce4bbcb41f571f459fa8ae6537f4c496e982f6f3f12c0d949a8"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/kernel_s3c.wasm"
+   },
+   "how": "the module that was timed"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.nucleus.bits"
+   }
+  }
+ ],
+ "wrong_if": "The same rounds on this machine and these bytes, with no other work running, read a median over the highest round here.",
+ "numbers": [
+  {
+   "name": "median round",
+   "value": "268",
+   "unit": "ns a call"
+  },
+  {
+   "name": "lowest round",
+   "value": "232",
+   "unit": "ns a call"
+  },
+  {
+   "name": "highest round",
+   "value": "509",
+   "unit": "ns a call"
+  },
+  {
+   "name": "processes",
+   "value": "1",
+   "unit": "processes"
+  }
+ ],
+ "native": {
+  "id": "gate3c.mjs, its last line",
+  "label": "cost"
+ }
+}

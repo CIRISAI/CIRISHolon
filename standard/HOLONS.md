@@ -10,6 +10,7 @@
 | `cosmos.frame_join` | the frame's walk joined to dark energy and the neutrino masses | measured | rung | measured | cosmos.frame_walk (context) | joining_ratio_at_fixed_inputs/staked_band: staked_band (2 relative) | bound, realised, 1.92861 relative for staked_band | holds | `2513066c4646038c…` |
 | `cosmos.frame_walk` | the frame's own walk: two step orders on frames of fixed duration | measured | rung | measured | cosmos.frame (context) | order_difference_fixed_duration_walk/predicted_coefficient: predicted_coefficient (0.1 relative) | bound, realised, 0.00478934 relative for predicted_coefficient | holds | `f6f0565a18fbcbd4…` |
 | `cosmos.ledger_wager` | the cosmological rung | wager | recorded | declared | nothing | none | none | holds | `951d6d3141a64429…` |
+| `kernel.nucleus_count` | the kernel's nucleus, counted from closed sets of words | measured | rung | computed | tiers.fold (context) | state/referee: referee (exact); charge/charge: charge (0 absolute); mass/declared_mass: declared_mass (0.0078 absolute); all: referee (exact), charge (0 absolute), declared_mass (0.0078 absolute) | bound, realised, 0 bits for referee; bound, realised, 0 absolute for charge; bound, realised, 0.007764 absolute for declared_mass | holds | `327fbc7286379b71…` |
 | `kernel.water` | rigid water and its fluid element in the kernel | measured | rung | computed | nothing | state/referee: referee (exact); hand_over_ledger/hand_over_closure: hand_over_closure (1.46848e-11 absolute); slab_energy/energy_conservation: energy_conservation (56.904 absolute); step_time/referee_step: referee_step (0.000557 seconds); all: referee (exact), hand_over_closure (1.46848e-11 absolute), energy_conservation (56.904 absolute), referee_step (0.000557 seconds) | bound, realised, 0 bits for referee; bound, realised, 5.57332e-14 absolute for hand_over_closure; bound, realised, 42.4824 absolute for energy_conservation; bound, realised, 0.000538 seconds for referee_step | holds | `5829243cc1a1b427…` |
 | `kernel.water_bench` | the kernel's bench: the kernel's own molecules laid as a column of ice, with layers held at set temperatures and their heat counted | measured | rung | computed | kernel.water (context), kernel.water_flow (context) | state/referee: referee (exact); step/twin: twin (exact); step_time/budget: budget (1.05 relative); all: referee (exact), twin (exact), budget (1.05 relative) | bound, realised, 0 bits for referee; bound, realised, 0 bits for twin; bound, realised, 1.047 relative for budget | holds | `518ed65bb585276d…` |
 | `kernel.water_clock` | the kernel's coarse clock: heat and ordinary ice on the whole cube | measured | rung | computed | kernel.water_walk (shared_edge) | state/referee: referee (exact); ledger/ledger: ledger (0 absolute); convergence/clock_law: clock_law (0.666667 absolute); front/front: front (0.5 absolute); tick_time/real_time: real_time (9.74e-05 seconds); all: referee (exact), ledger (0 absolute), clock_law (0.666667 absolute), front (0.5 absolute), real_time (9.74e-05 seconds) | bound, realised, 0 bits for referee; bound, realised, 0 absolute for ledger; bound, realised, 0.4934 absolute for clock_law; bound, realised, 0.0538 absolute for front; bound, realised, 1.0529e-05 seconds for real_time | holds | `65ee6835ab96d775…` |
@@ -89,7 +90,7 @@
 | `twin.wm_presence` | the twin's layer wm-presence | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `765bc7d82f930a2a…` |
 | `twin.wm_uneven` | the twin's layer wm-uneven | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `1dbf8a4e8d2f2d09…` |
 
-84 declarations: 6 catalogue, 4 declared, 2 illustration, 28 measured, 43 simulated, 1 wager, and 4 statements that are not declarations of a holon (cuts and stakes).
+85 declarations: 6 catalogue, 4 declared, 2 illustration, 29 measured, 43 simulated, 1 wager, and 4 statements that are not declarations of a holon (cuts and stakes).
 
 ## Reads
 
@@ -103,6 +104,10 @@
 | `cosmos.frame` | order_difference_fixed_count_ladder/frame_order_statement_fixed_count | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | frame_order_statement_fixed_count | none | single |
 | `cosmos.frame_join` | joining_ratio_at_fixed_inputs/staked_band | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | staked_band | none | single |
 | `cosmos.frame_walk` | order_difference_fixed_duration_walk/predicted_coefficient | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | predicted_coefficient | none | single |
+| `kernel.nucleus_count` | state/referee | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee | none | single |
+| `kernel.nucleus_count` | charge/charge | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | charge | none | single |
+| `kernel.nucleus_count` | mass/declared_mass | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | declared_mass | none | single |
+| `kernel.nucleus_count` | all | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee, charge, declared_mass | not_stated | not_measured |
 | `kernel.water` | state/referee | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee | none | single |
 | `kernel.water` | hand_over_ledger/hand_over_closure | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | hand_over_closure | none | single |
 | `kernel.water` | slab_energy/energy_conservation | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | energy_conservation | none | single |
@@ -224,6 +229,8 @@
 - `cosmos.frame_walk`: The washout 50 to 60 stake (running, blind).
 - `cosmos.ledger_wager`: What 'DESI DR3 fires' means: the threshold is not stated anywhere in this repository. Until it is, this kill points at a condition held elsewhere.
 - `cosmos.ledger_wager`: TIERS.md section 4, as merged 2026-11-29, now says DESI DR3 can neither kill nor support the wager at the Landauer size and that the one-portion ledger's sharpest kill does not apply to two portions; its live kill is the STAKED, UNREAD bound on the equation of state's departure from a constant (about 0.03). The kill text above predates that and is kept as dated; reconciling it is the owner's.
+- `kernel.nucleus_count`: The binding of a nucleus, from the force between two closed sets.
+- `kernel.nucleus_count`: The unit of mass from the walk's own coupling.
 - `kernel.water`: S5a's stake as a statement of this register: engine/SCAFFOLD.md §15.4 and SPEC_S5.md as commit a148983e froze them, with Amendments 1 to 12.
 - `kernel.water`: S5b's branch, which is not ruled (engine/kernel/S5B_RESULTS.md).
 - `kernel.water_bench`: The melting temperature, the heat of melting, the row and the clock's front on it: R7, R9 and R10 of the brief (engine/kernel/briefs/BENCH.md, section 6). PRIOR_ART.md's credits for the bench's methods.

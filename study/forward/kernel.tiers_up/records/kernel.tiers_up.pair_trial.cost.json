@@ -1,0 +1,91 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pair_trial.cost",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-25T20:35:09+00:00",
+ "says": "The trial solves this bond in 16.3 s on one thread. The engine's record took 2,860 processor seconds for the same two states.",
+ "about": {
+  "what": "instrument",
+  "name": "one hydrogen bond between two waters, on trial"
+ },
+ "when": "The trial makes 22 passes of 365 ms, 9 for the state with no crossing, 12 for the lowest and one for the product. The record's solves ran on 24 threads of another machine and to a smaller residual, 1e-8 against 3.8e-6 hartree. The two differ in method, in stop and in machine. The trial's times are one run's, on a machine shared with other work. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ab0d612094123fc7f0aa98605f4fb6780c675881d3b9e32e3c23c02b83d0f239"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/s4p_runs/trial/solve.txt"
+   },
+   "how": "the solve's log"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "955b69e5edc9c36436aa0df20d11c85525b061d1103b08b00f22dc2bd45df188"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 conformance/water_observatory/ct1/sector_linear_R2.9.json"
+   },
+   "how": "the engine's record with no electron crossing"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2111586ab0dcf7072a95bc87acb96991e7eab02eb5cb1af0b138bdb0f448fd12"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 conformance/water_observatory/ct2/gd0_linear_R2.9.json"
+   },
+   "how": "the engine's record of the whole space"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pair_trial.energies"
+   },
+   "how": "both give the same energies"
+  }
+ ],
+ "wrong_if": "solve.mjs, run again on this machine with no other work running, takes longer than here.",
+ "numbers": [
+  {
+   "name": "the whole solve",
+   "value": "16.3",
+   "unit": "s"
+  },
+  {
+   "name": "passes",
+   "value": "22",
+   "unit": "passes"
+  },
+  {
+   "name": "a pass",
+   "value": "365",
+   "unit": "ms"
+  },
+  {
+   "name": "the engine's record, no crossing",
+   "value": "1639.83",
+   "unit": "processor seconds"
+  },
+  {
+   "name": "the engine's record, the whole space",
+   "value": "1220.4",
+   "unit": "processor seconds"
+  }
+ ],
+ "native": {
+  "id": "PAIR.md, section 6",
+  "label": "cost"
+ }
+}

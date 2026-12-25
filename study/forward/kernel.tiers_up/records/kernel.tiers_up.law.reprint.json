@@ -1,0 +1,90 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.law.reprint",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-25T20:37:46+00:00",
+ "says": "The kernel's three walls and two contacts reprint the engine's record at its 65 pairs of molecules. The largest difference over 325 numbers is 4.9e-13 hartree.",
+ "about": {
+  "what": "model",
+  "name": "record 1's walls and contacts"
+ },
+ "when": "Record 1 is one rigid molecule at one shape with one fixed charge a site, and two molecules at a time. Its shape, charge, walls and contacts are the engine's record in the minimal basis STO-3G, kept declared. Each column is laid alone and read as the energy of the pair, against a print of 13 figures. The field's column holds a cut here and none in the record, and is not compared by this reading. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "29b15708dfa49072c712f7319d0d3a81155b33a50a02442ea4afadb3b5cae9a1"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/law_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "72e606dcd9552293bf15af6e3205b12be046ae730c011947f2aca1f33cf731ca"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/kernel_s5l.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.law.bits"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "615ccc2e8c4797a5745b9a3d6a93972e912dc330d1e91b6f09ff27da8d0a76fc"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 conformance/water_observatory/compare0/served.json"
+   },
+   "how": "the engine's record: its seven columns and the exact answer a dimer"
+  }
+ ],
+ "wrong_if": "One of the five columns, laid alone, stands further from its print than the difference named.",
+ "numbers": [
+  {
+   "name": "wall_oo, largest difference",
+   "value": "0.00000000000011",
+   "unit": "hartree"
+  },
+  {
+   "name": "wall_oh, largest difference",
+   "value": "0.00000000000049",
+   "unit": "hartree"
+  },
+  {
+   "name": "wall_hh, largest difference",
+   "value": "0.00000000000013",
+   "unit": "hartree"
+  },
+  {
+   "name": "contact_ho, largest difference",
+   "value": "0.00000000000024",
+   "unit": "hartree"
+  },
+  {
+   "name": "contact_hh, largest difference",
+   "value": "0.000000000000014",
+   "unit": "hartree"
+  }
+ ],
+ "native": {
+  "id": "L5",
+  "label": "the reprint"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.crossing_trial.fit.led_to.constants_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.crossing_trial.fit"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.crossing_trial.constants_owed"
+ },
+ "because": "The fit gives the engine's constants again from the engine's pairs, and the kernel's own pairs are what is left."
+}

@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.law.transfer_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-25T20:37:46+00:00",
+ "says": "What does charge transfer between two molecules add to the kernel's own water? The engine's record holds it as a seventh column and the kernel's law does not.",
+ "about": {
+  "what": "model",
+  "name": "the seventh column of the kernel's own water"
+ },
+ "when": "Record 1 is one rigid molecule at one shape with one fixed charge a site, and two molecules at a time. Its shape, charge, walls and contacts are the engine's record in the minimal basis STO-3G, kept declared. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.law.six_columns"
+   },
+   "how": "what the six columns read"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "615ccc2e8c4797a5745b9a3d6a93972e912dc330d1e91b6f09ff27da8d0a76fc"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 conformance/water_observatory/compare0/served.json"
+   },
+   "how": "the engine's record: its seven columns and the exact answer a dimer"
+  }
+ ],
+ "wrong_if": "The module read here holds the charge-transfer column.",
+ "decided_by": "The seventh column in the kernel's pass, and its reprint of the record at the 65 pairs.",
+ "native": {
+  "id": "LAW.md, section 3, item 1",
+  "label": "the table next"
+ }
+}

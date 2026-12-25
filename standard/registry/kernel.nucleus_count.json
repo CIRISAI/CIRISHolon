@@ -1,0 +1,334 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.nucleus_count",
+  "name": "the kernel's nucleus, counted from closed sets of words",
+  "plain": "S3c builds a nucleus out of the walk's words. Three words close when they hold one of each colour; two ups and a down are a proton, an up and two downs a neutron. The nucleus's charge is the sum of its words' charges, its electrons are as many, and its mass is its words over the proton's three. The ten declared masses lie within 0.78% of the declared mass, hydrogen the furthest and oxygen-16 0.032% under it. What is left over is the binding, which nothing here derives.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "a set of words that closes, or a nucleus of such sets: its charge in sixths, its count of words, its electrons, S3's row if it has one, and what the declared mass leaves over the count",
+    "unit_log10_m": -15
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s3c.wasm"
+  },
+  "below": [
+    {
+      "id": "tiers.fold",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S3C_RESULTS.md",
+      "quote": "**The kernel builds a nucleus out of words.** Three words close when they hold one of each colour."
+    },
+    {
+      "path": "engine/kernel/S3C_RESULTS.md",
+      "quote": "**The charge is whole and forced.** Of the 4,096 triples of the sixteen words 48 close, and each has a whole charge"
+    },
+    {
+      "path": "engine/kernel/S3C_RESULTS.md",
+      "quote": "**The count is the mass within 0.78%.** At the ten nuclei of S3 the declared mass less the count is 0.7764% of the declared mass at hydrogen-1, the most"
+    },
+    {
+      "path": "engine/kernel/S3C_RESULTS.md",
+      "quote": "**What is left over is the binding, and it is owed upward.**"
+    },
+    {
+      "path": "engine/kernel/S3C_RESULTS.md",
+      "quote": "From the count and the two nucleons' own remainders S3's binding energies form again"
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the set or the nucleus that stands after a call"
+    },
+    {
+      "id": "charge",
+      "reads": "a nucleus's charge and its electrons"
+    },
+    {
+      "id": "mass",
+      "reads": "a nucleus's mass by the count, beside the declared one"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/NUCLEUS.md",
+            "quote": "the module equals the pins at every record of every script"
+          },
+          "budget": {
+            "quantity": "a call's return, the charge in sixths, the words, the electrons, S3's row, the two refusal words, the mass, what the declared mass leaves over in u and in MeV, and the digest, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins3c.json, by holon-kernel-ref's examples/pin3c.rs)",
+            "over": "every call of the brief's five scripts: 4,140 records"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "charge/charge",
+      "readers": [
+        {
+          "id": "charge",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/NUCLEUS.md",
+            "quote": "for every `(z, a)` with `a` from 1 to 64 the charge is `z`, the electrons are `z` and the mass is `a`, by bits"
+          },
+          "budget": {
+            "quantity": "the charge summed over a nucleus's words, in units of the proton's, less its count of protons; and its electrons less the same count, over 2,144 nuclei",
+            "bound": 0,
+            "unit": "absolute"
+          },
+          "reads": [
+            "charge"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "mass/declared_mass",
+      "readers": [
+        {
+          "id": "declared_mass",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/NUCLEUS.md",
+            "quote": "The count is the declared mass to 0.78% at hydrogen"
+          },
+          "budget": {
+            "quantity": "the declared mass of each of S3's ten nuclei less its count of closed sets, over the declared mass, the largest size of ten",
+            "bound": 0.0078,
+            "unit": "absolute"
+          },
+          "reads": [
+            "mass"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/NUCLEUS.md",
+            "quote": "the module equals the pins at every record of every script"
+          },
+          "budget": {
+            "quantity": "a call's return, the charge in sixths, the words, the electrons, S3's row, the two refusal words, the mass, what the declared mass leaves over in u and in MeV, and the digest, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins3c.json, by holon-kernel-ref's examples/pin3c.rs)",
+            "over": "every call of the brief's five scripts: 4,140 records"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "charge",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/NUCLEUS.md",
+            "quote": "for every `(z, a)` with `a` from 1 to 64 the charge is `z`, the electrons are `z` and the mass is `a`, by bits"
+          },
+          "budget": {
+            "quantity": "the charge summed over a nucleus's words, in units of the proton's, less its count of protons; and its electrons less the same count, over 2,144 nuclei",
+            "bound": 0,
+            "unit": "absolute"
+          },
+          "reads": [
+            "charge"
+          ]
+        },
+        {
+          "id": "declared_mass",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/NUCLEUS.md",
+            "quote": "The count is the declared mass to 0.78% at hydrogen"
+          },
+          "budget": {
+            "quantity": "the declared mass of each of S3's ten nuclei less its count of closed sets, over the declared mass, the largest size of ten",
+            "bound": 0.0078,
+            "unit": "absolute"
+          },
+          "reads": [
+            "mass"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S3c on its own module, on S3's ten declared rows, hydrogen-1 to neon-20, atomic masses in u; the count is the first order in the contact, where a closed set's mass is its words; the brief's five scripts, and every nucleus of 64 nucleons or fewer; the runs of 2026-12-25 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S3C_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "67641a238368cd1a2d255c2cf50f02d07c1ea68a1f6bdcbeb4947c30050c478d"
+          },
+          "quote": "equal to the referee's pins at 4,140 records of five scripts"
+        },
+        {
+          "gate": "the kernel, S3c: the committed kernel_s3c.wasm meets the referee's pins (pins3c.sha256; S3c 8 gates)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "charge/charge",
+        "of": "reader",
+        "reader": "charge"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S3C_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "67641a238368cd1a2d255c2cf50f02d07c1ea68a1f6bdcbeb4947c30050c478d"
+          },
+          "quote": "Over the 2,144 nuclei with 64 nucleons or fewer the charge is `Z` and the electrons are `Z`, whole number for whole number."
+        },
+        {
+          "gate": "the kernel, S3c: the committed kernel_s3c.wasm meets the referee's pins (pins3c.sha256; S3c 8 gates)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "mass/declared_mass",
+        "of": "reader",
+        "reader": "declared_mass"
+      },
+      "bound": {
+        "value": 0.007764,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S3C_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "67641a238368cd1a2d255c2cf50f02d07c1ea68a1f6bdcbeb4947c30050c478d"
+          },
+          "quote": "At the ten nuclei of S3 the declared mass less the count is 0.7764% of the declared mass at hydrogen-1, the most, and 0.2281% or less in size at the other nine."
+        },
+        {
+          "gate": "the kernel, S3c: the committed kernel_s3c.wasm meets the referee's pins (pins3c.sha256; S3c 8 gates)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants3c.mjs: 22 in the fragment's text, one byte of S3's table and one page of memory; a fault is caught when any test is red",
+      "planted": 24,
+      "caught": 24,
+      "evidence": [
+        {
+          "path": "engine/kernel/S3C_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "67641a238368cd1a2d255c2cf50f02d07c1ea68a1f6bdcbeb4947c30050c478d"
+          },
+          "quote": "Planted faults: `node plants3c.mjs`, 24 of 24 caught."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "triples_that_close": {
+      "value": 48,
+      "unit": "triples of 4,096",
+      "source": {
+        "path": "engine/kernel/S3C_RESULTS.md",
+        "quote": "Of the 4,096 triples of the sixteen words 48 close"
+      }
+    },
+    "hydrogen_over_the_count": {
+      "value": 0.7764,
+      "unit": "% of the declared mass",
+      "source": {
+        "path": "engine/kernel/S3C_RESULTS.md",
+        "quote": "0.7764% of the declared mass at hydrogen-1, the most"
+      }
+    },
+    "oxygen_over_the_count": {
+      "value": -0.0318,
+      "unit": "% of the declared mass",
+      "source": {
+        "path": "engine/kernel/S3C_RESULTS.md",
+        "quote": "At oxygen-16 it is −0.0318%. The two nuclei of water weigh 16 and 1."
+      }
+    },
+    "records_equal_to_the_referee": {
+      "value": 4140,
+      "unit": "records",
+      "source": {
+        "path": "engine/kernel/S3C_RESULTS.md",
+        "quote": "equal to the referee's pins at 4,140 records of five scripts"
+      }
+    }
+  },
+  "not_claimed": [
+    "A binding energy. No result on the record gives the force between two nucleons in 3+1 dimensions, so what the declared mass leaves over the count stays declared.",
+    "The count beyond first order in the contact; the next order is campaign 139's.",
+    "That a nucleus is its nucleons side by side: it is the count's reading and no run of a nucleus.",
+    "Which nuclei hold together, their spins and their radii. They are S3's declared rows.",
+    "The size of the unit from the walk alone. The walk's proton is 0.977 GeV against 0.9383 (MASSES1), and it carries the lattice's ratio 2.776."
+  ],
+  "owed": [
+    "The binding of a nucleus, from the force between two closed sets.",
+    "The unit of mass from the walk's own coupling."
+  ]
+}

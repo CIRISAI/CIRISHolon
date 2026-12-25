@@ -1,0 +1,111 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.nucleus.closing",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-25T20:34:39+00:00",
+ "says": "Of the 4,096 triples of the sixteen words 48 close, and each that closes has a whole charge: 6 at -1, 18 at 0, 18 at 1 and 6 at 2.",
+ "about": {
+  "what": "model",
+  "name": "the closing of three words in the kernel"
+ },
+ "when": "Every ordered triple is called once. Three words close when each has two of its three colour places filled and their three empty places differ, which is one word of each colour. The rule is the kernel's, and that a closed set is a bound state is not read here. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7832c00cbef168a3fd5d6879e768dcde4190801704131184619b3d8e3e273ee2"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/nucleus_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f75d4e6b3cb63ce4bbcb41f571f459fa8ae6537f4c496e982f6f3f12c0d949a8"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/kernel_s3c.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.nucleus.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l390.forced_charge"
+   },
+   "how": "a word's charge in closed form, and what of it is measured"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.omega.colour1.s0_3"
+   },
+   "how": "the rule's basis: a set of one of each colour shifts little"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "conformance.unify.links1.s2"
+   },
+   "how": "the rule's basis: the link's low states are colour singlets"
+  }
+ ],
+ "wrong_if": "c_close takes another number of the triples, or takes one whose charge is not whole.",
+ "numbers": [
+  {
+   "name": "triples that close",
+   "value": "48",
+   "unit": "triples",
+   "out_of": "4096"
+  },
+  {
+   "name": "closed triples whose charge is not whole",
+   "value": "0",
+   "unit": "triples",
+   "out_of": "48"
+  },
+  {
+   "name": "closed triples of charge -1",
+   "value": "6",
+   "unit": "triples",
+   "out_of": "48"
+  },
+  {
+   "name": "closed triples of charge 0",
+   "value": "18",
+   "unit": "triples",
+   "out_of": "48"
+  },
+  {
+   "name": "closed triples of charge 1",
+   "value": "18",
+   "unit": "triples",
+   "out_of": "48"
+  },
+  {
+   "name": "closed triples of charge 2",
+   "value": "6",
+   "unit": "triples",
+   "out_of": "48"
+  }
+ ],
+ "native": {
+  "id": "C3",
+  "label": "the closing"
+ }
+}

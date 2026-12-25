@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.pair_trial.energies.led_to.map_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.pair_trial.energies"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.pair_trial.map_owed"
+ },
+ "because": "One pair on trial meets the record, and the other 64 and the module are what is left."
+}

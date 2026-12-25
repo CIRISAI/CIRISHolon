@@ -1,0 +1,16 @@
+{
+ "module_sha256": "f75d4e6b3cb63ce4bbcb41f571f459fa8ae6537f4c496e982f6f3f12c0d949a8",
+ "call": "c_nucleus(8, 16)",
+ "rounds": 25,
+ "calls": 20000,
+ "median_ms": 0.00026796255000000144,
+ "lowest_ms": 0.0002324781999999999,
+ "highest_ms": 0.0005090847499999995,
+ "load_average": 5.96,
+ "processor": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "processors": 4,
+ "system": "linux x64",
+ "node": "v22.24.0",
+ "processes": 1,
+ "day": "2026-12-25"
+}

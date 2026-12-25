@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.bench.no_front.led_to.melting_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.bench.no_front"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.bench.melting_owed"
+ },
+ "because": "No run holds a front, so the temperature and the heat that a front gives are left open."
+}

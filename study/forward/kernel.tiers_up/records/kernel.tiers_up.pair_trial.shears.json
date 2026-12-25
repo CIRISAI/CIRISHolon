@@ -1,0 +1,63 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pair_trial.shears",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-25T20:35:09+00:00",
+ "says": "A change of the pair's orbitals acts on a state of 1,001 strings a spin as 70 shears of its rows, within 2.8e-16 of the determinants' minors.",
+ "about": {
+  "what": "instrument",
+  "name": "a change of the pair's orbitals, on trial"
+ },
+ "when": "Read at four sizes, up to 7 orbitals a molecule and 10 electrons a spin. One application moves 15,400 rows. The transpose is met within 3.1e-15. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cd12eb6b533e91390ac30eb4c901ddb9fca9aa1fab77e6448e50eecc2d0eb9ae"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/s4p_runs/trial/shears.txt"
+   },
+   "how": "the reading"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2ce67dc6574dd4e10c98aa7c1055082afcc3a4cfff13bb534492dd58365553e1"
+    },
+    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/s4p_runs/trial/shears.mjs"
+   },
+   "how": "the program"
+  }
+ ],
+ "wrong_if": "shears.mjs, run again, reads a miss over 1e-14 at one of the sizes.",
+ "numbers": [
+  {
+   "name": "shears",
+   "value": "70",
+   "unit": "shears"
+  },
+  {
+   "name": "rows moved",
+   "value": "15400",
+   "unit": "rows"
+  },
+  {
+   "name": "largest miss of a minor",
+   "value": "0.00000000000000028",
+   "unit": "of 1"
+  }
+ ],
+ "native": {
+  "id": "PAIR.md, choice 2",
+  "label": "shears"
+ }
+}

@@ -11,8 +11,9 @@
 use super::*;
 use std::sync::OnceLock;
 
-/// The ice table's bytes at `$KICE5`.
+/// The ice table's bytes at `$KICE5`, and `$KICE5` in `kernel_s5k.wasm` (`src_s5k/00_memory.wat`).
 pub const KICE_BYTES: usize = 4096;
+pub const KICE_BASE: u32 = 0x49B_2000;
 /// The lattice the codes are made on: cells along `a`, `b` and `c` (5, 10 and 3), eight molecules a cell.
 pub const ICE_A: usize = 5;
 pub const ICE_B: usize = 10;
@@ -280,7 +281,7 @@ pub fn ice_table() -> &'static Vec<u8> {
     T.get_or_init(|| ice().bytes())
 }
 
-/// `9j_table5k.wat`: the table as one data segment at `$KICE5`, 32 bytes a line.
+/// `9j_table5k.wat`: the table as one data segment at `$KICE5`'s address, 32 bytes a line.
 pub fn ice_table_wat(bytes: &[u8]) -> String {
     assert_eq!(bytes.len(), KICE_BYTES);
     let used = 128 + ICE_MOLS;
@@ -289,7 +290,7 @@ pub fn ice_table_wat(bytes: &[u8]) -> String {
     s.push_str(";; `cargo run --release -p holon-kernel-ref --example pin5k`. Do not edit: the bytes are the referee's.\n");
     s.push_str(";; Bytes 0 to 127: each type's four bonds (di, dj, dl, t'). Bytes 128 to 1,327: a code a molecule,\n");
     s.push_str(";; k1 + 4 k2, the two bonds its hydrogens lie on. The rest of the 4,096 bytes are zero.\n");
-    s.push_str("(data (global.get $KICE5)\n");
+    s.push_str(&format!("(data (i32.const 0x{KICE_BASE:X})\n"));
     for row in bytes[..used].chunks(32) {
         s.push_str("  \"");
         for b in row {

@@ -2,7 +2,7 @@
 ;; `cargo run --release -p holon-kernel-ref --example pin5k`. Do not edit: the bytes are the referee's.
 ;; Bytes 0 to 127: each type's four bonds (di, dj, dl, t'). Bytes 128 to 1,327: a code a molecule,
 ;; k1 + 4 k2, the two bonds its hydrogens lie on. The rest of the 4,096 bytes are zero.
-(data (global.get $KICE5)
+(data (i32.const 0x49B2000)
   "\ff\00\ff\03\00\00\ff\03\00\00\ff\07\00\00\00\01\ff\00\00\02\00\00\00\00\00\00\00\02\00\00\00\06"
   "\00\ff\00\05\00\00\00\01\00\00\00\03\01\00\00\01\00\ff\01\04\00\00\00\02\00\00\01\00\01\00\01\00"
   "\00\00\ff\07\01\00\ff\07\00\00\00\05\00\01\ff\03\00\00\00\04\00\00\00\06\01\00\00\06\00\01\00\02"

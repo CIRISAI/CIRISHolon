@@ -6,7 +6,11 @@ training bytes, four times F2's) on seeds 1 to 5, the plain arm (b) reads under 
 scoring windows, mean L −0.04628000000 against twice the standard error 0.01098897629, decided in whole units of
 1e-4 at S = −2314, n 5 of 5. The row's clause for (a) over (b) fires: the plain arm is under the beat at length. On
 four of the five seeds the lead changes sign between steps 1,500 and 3,000 of the recipe; on seed 3 L is under 0 from
-step 1,500. Arm (f), the row's next read, is under (a) and level with (b) on the three seeds it has (seeds 1, 2, 3).
+step 1,500. Arm (f), the row's next read, is read on all five seeds: under (a) by mean d 0.02706 against twice the
+standard error 0.007530365197, and over (b) by mean d −0.01922 against twice the standard error 0.01159127258, n 5
+of 5 each. The (f) reads were made after the bar's own read (the bar was read at n 5 of 5 at `421542750` and at each
+mend; the (f) logs of seeds 4 and 5 came in at 12:41 UTC on 2026-12-25), and they carry no bar: the row's bar is the
+(a) against (b) clause, "(a) is under (b) at 6,000 steps", unchanged, and its answer is unchanged by them.
 
 These numbers had been printed by the orchestrator before this lane's read: `f2stats paired --x a --y b --steps 6000`
 on the same logs printed d = −0.0330, −0.0339, −0.0564, −0.0591, −0.0490, mean −0.04628, standard error 0.005494,
@@ -24,10 +28,14 @@ sha256 94e43181…cb38b4), scored on ORIGIN-1's 400 windows of TinyStories-train
 the checkpoints are the log's `score at step S` lines at S = 1,500, 3,000 and 4,500, scores inside the recipe taken
 before the cosine has ended. The builds are the brief's statement, not the logs' (no log carries a build commit):
 native builds of `924c8b9ea957e2b83941ccaede17a7b7ba47f9b9` for arms a and b (worker 1 ran seeds 2 and 3, worker 2
-ran seeds 1, 4, 5 and 9) and of `ade2fa114dc90cafb5e1a613e059ef615048dec0` for arm f (worker 3). The worker of each
-log stands in `/home/user/runs/tl/worker_logs_manifest.tsv`. Each of the sixteen logs is taken in by digest: its sha256 and byte
-count equal the ones its worker stated in its `LOG` line (the manifest's `equal` on all sixteen), and the logs are
-kept byte for byte in `logs/f2r6000/` with `SHA256SUMS` and `SOURCES.tsv` (file, worker, build commit). The
+ran seeds 1, 4, 5 and 9) and of `ade2fa114dc90cafb5e1a613e059ef615048dec0` for arm f (worker 3 ran seeds 1, 2, 3 and
+9; worker 1 ran seeds 4 and 5, its build of that commit checked by the three 25-step weights digests before its runs).
+The worker of each of the first sixteen logs stands in `/home/user/runs/tl/worker_logs_manifest.tsv`, of the last two
+in `/home/user/runs/tl/close/manifest_f6000_s4_s5.tsv`. Each of the eighteen logs is taken in by digest: its sha256
+and byte count equal the ones its worker stated in its `LOG` line (the first manifest's `equal` on the sixteen; on
+the two, `f2n-f-s4-r6000.log` sha256 7ac3c8da…d722 and `f2n-f-s5-r6000.log` sha256 48bfb6ce…eefc, 12,889 bytes each,
+the second manifest's `equal`), and the logs are kept byte for byte in `logs/f2r6000/` with `SHA256SUMS` and
+`SOURCES.tsv` (file, worker, build commit). The
 statistics are by the second instrument, `f2stats.mjs` (Node), on the workers' printed scores: the mean over the
 seeds, the standard deviation dividing by n − 1, its standard error over √n, the answer decided exactly in whole
 units of the scores' last printed decimal by `paired`'s own arithmetic.
@@ -39,9 +47,11 @@ bytes are the brief's for line TL (4,400,248 and 12,804,360).
 
 ## The tool's lines, as printed
 
-`node f2stats.mjs tl --logs /home/user/runs/f2/worker-logs` (`/home/user/runs/tl/mend2/tl.txt`, commit `5237111d3`,
-load 30.15; the same lines from the kept copy in `logs/f2r6000/`, `/home/user/runs/tl/mend2/tl_kept.txt`; the TL lines
-equal the first read's at `421542750`, `/home/user/runs/tl/tl.txt`, line for line):
+`node f2stats.mjs tl --logs /home/user/runs/f2/worker-logs` (`/home/user/runs/tl/close/tl.txt`, commit `6b0797ceb`, the
+two new logs in the directory, load 33.01; the same lines from the kept copy in `logs/f2r6000/`,
+`/home/user/runs/tl/close/tl_kept.txt`). Every TL line but the two (f) lines equals the read at `5237111d3`
+(`/home/user/runs/tl/mend2/tl.txt`) and the first read's at `421542750` (`/home/user/runs/tl/tl.txt`), line for line;
+the two (f) lines are the five-seed read:
 
 ```
 TL seed 1 step 1500: a 1.7483 b 1.7569 L +0.0086 (checkpoint inside the recipe, no bar)
@@ -76,17 +86,21 @@ TL seed 9 (the exploring seed, in no statistic):
   TL seed 9 step 4500: a 1.3700 b 1.3227 L -0.0473 (checkpoint inside the recipe, no bar)
   TL seed 9 step 6000: a 1.3176 b 1.2660 L -0.0516
   TL seed 9: the lead changes sign between steps 1500 and 3000
-TL (f) against (a): mean d 0.02146666667 twice the standard error 0.005659603441; n 3 of 5; answer: (f) is under (a) (the row's clause for (a) over (b); read complete at n = 5)
-TL (f) against (b): mean d -0.01963333333 twice the standard error 0.02052294109; n 3 of 5; answer: level (the row's clause for (a) over (b); read complete at n = 5)
+TL (f) against (a): mean d 0.02706000000 twice the standard error 0.007530365197; n 5 of 5; answer: (f) is under (a) (the row's clause for (a) over (b); read complete at n = 5)
+TL (f) against (b): mean d -0.01922000000 twice the standard error 0.01159127258; n 5 of 5; answer: (f) is over (b) (the row's clause for (a) over (b); read complete at n = 5)
 ```
 
-The paired arithmetic under the bar line (`mend2/tl.txt`): standard deviation (n − 1) 0.01228604900, standard error
+The (f) lines at n 3 of 5, printed at `5237111d3` before the two logs came in and replaced here by the lines above:
+`TL (f) against (a): mean d 0.02146666667 twice the standard error 0.005659603441; n 3 of 5; answer: (f) is under (a)`
+and `TL (f) against (b): mean d -0.01963333333 twice the standard error 0.02052294109; n 3 of 5; answer: level`.
+
+The paired arithmetic under the bar line (`close/tl.txt`, as in `mend2/tl.txt`): standard deviation (n − 1) 0.01228604900, standard error
 0.005494488147, decided in whole units of 1e-4 at S = −2314, n = 5.
 
 ## Seeds and checkpoints
 
 `L = b_b − b_a` in bits a character; the first three columns are checkpoints inside the 6,000-step recipe, with no bar.
-The tool prints L in the unit of the longer of the two scores' last decimals: every score in the sixteen logs has four
+The tool prints L in the unit of the longer of the two scores' last decimals: every score in the eighteen logs has four
 decimals, so every L here has four. A score printed with five gives an L in five (a test holds it), and the bar is
 decided by `paired`'s arithmetic in that same unit.
 
@@ -119,21 +133,33 @@ and reads the bar line unchanged.
 
 ## Arm (f) against both
 
-Arm (f) at step 6,000 is read on seeds 1, 2 and 3: 1.2791, 1.2776 and 1.2767. Against (a), `d = b_a − b_f` is
-0.0263, 0.0216 and 0.0165, mean 0.02146666667 against twice the standard error 0.005659603441: (f) is under (a) on
-n 3 of 5. Against (b), `d = b_b − b_f` is −0.0067, −0.0123 and −0.0399, mean −0.01963333333 against twice the
-standard error 0.02052294109: level on n 3 of 5. Arm (f) on seeds 4 and 5 at 6,000 steps is in training on worker 1
-by the brief; at 08:35 UTC the logs directory holds no (f) log at 6,000 steps for either (`mend2/tl.txt`: n 3 of
-5). No part of this read holds them, and the read is complete at n = 5. On seed 9, (f) reads 1.2809 at step 6,000,
-in no statistic.
+No bar: these reads were made after the bar's own read, and the row's bar is the (a) against (b) clause, unchanged.
+Arm (f) at step 6,000 is read on seeds 1 to 5: 1.2791, 1.2776, 1.2767, 1.2791 and 1.2761 (`/home/user/runs/tl/close/tl.txt`,
+the `paired` lines under the bar line). Against (a), `d = b_a − b_f` is 0.0263, 0.0216, 0.0165, 0.0361 and 0.0348,
+mean 0.02706000000, standard deviation (n − 1) 0.008419204238, standard error 0.003765182598, twice it
+0.007530365197, decided in whole units of 1e-4 at S = 1353: (f) is under (a), n 5 of 5. Against (b),
+`d = b_b − b_f` is −0.0067, −0.0123, −0.0399, −0.0230 and −0.0142, mean −0.01922000000, standard deviation (n − 1)
+0.01295943672, standard error 0.005795636289, twice it 0.01159127258, decided at S = −961: (f) is over (b), n 5 of 5.
+
+The two seeds' lines, as printed:
+
+```
+    seed 4: b_X = 1.2791, b_Y = 1.3152, d = 0.03610000000   (f2n-f-s4-r6000.log, f2-a-s4-r6000.log)
+    seed 5: b_X = 1.2761, b_Y = 1.3109, d = 0.03480000000   (f2n-f-s5-r6000.log, f2-a-s5-r6000.log)
+    seed 4: b_X = 1.2791, b_Y = 1.2561, d = -0.02300000000   (f2n-f-s4-r6000.log, f2-b-s4-r6000.log)
+    seed 5: b_X = 1.2761, b_Y = 1.2619, d = -0.01420000000   (f2n-f-s5-r6000.log, f2-b-s5-r6000.log)
+```
+
+Their checkpoints, read from the logs' `score at step S` lines, with no bar: seed 4 1.6108, 1.4262 and 1.3184, seed 5
+1.6107, 1.4275 and 1.3168 at steps 1,500, 3,000 and 4,500. At three seeds the read stood at (f) under (a) and level
+with (b); at five, (f) is under (a) and over (b). On seed 9, (f) reads 1.2809 at step 6,000, in no statistic.
 
 ## What the missed clause names next
 
 The row's clause for (a) over (b): "the plain arm is under the beat at length, and the shape for a long run is read
 on arm (f) at 6,000 steps on the same seeds against both, with the step at which the lead changes sign printed for
-each seed". The sign changes are printed above. The read owed is arm (f) at 6,000 steps on seeds 4 and 5 (worker 1),
-then the same command, `f2stats.mjs tl`, on the logs directory with those two logs in it, for `TL (f) against (a)` and
-`TL (f) against (b)` at n 5 of 5.
+each seed". The sign changes are printed above, and arm (f) at 6,000 steps is read on the same five seeds against
+both: under the beat, over the plain arm. The clause's reads are complete.
 
 ## Printed beside, no bar
 
@@ -156,12 +182,14 @@ bytes of context reads 1.2564 bits a character within 4,400,248 bytes (arm (a)'s
   shorter recipe, and the step at which the lead changes sign is a step inside this recipe.
 - Seed 9 is in no statistic.
 - Arm (b) holds 2.91 times arm (a)'s numbers (3,201,024 against 1,100,035) at the same 3,588,096 multiply-adds a byte.
-- Arm (f) is read on three of the five seeds.
+- Arm (f) carries no bar: its two reads were made after the bar's own read and are printed as reads, not as a met or
+  missed bar.
 
 ## Commands
 
 From `engine/kernel/reason/`, each through `/home/user/runs/tl/run.sh OUT -- COMMAND`, which writes the command, the
-commit, the date, the load and the processor above the output; the outputs at `5237111d3` are under
+commit, the date, the load and the processor above the output; the outputs at `6b0797ceb` (the close of the row,
+the eighteen logs) are under `/home/user/runs/tl/close/`, those at `5237111d3` (sixteen logs) under
 `/home/user/runs/tl/mend2/`, each opening with those five lines:
 
 ```
@@ -171,7 +199,7 @@ node f2stats.mjs paired --x a --y b --steps 1500 --logs /home/user/runs/f2/worke
 node f2stats.mjs paired --x a --y b --steps 6000 --logs /home/user/runs/f2/worker-logs > paired_6000.txt
 node f2stats.test.mjs                                                             > tests.txt
 node scorecard.test.mjs                                                           > scorecard_tests.txt
-node f2stats.plants.mjs                                                           > plants.txt
+env PLANTS_SLOT=/home/user/sched/bin/slot node f2stats.plants.mjs                 > plants.txt   (queue job ag-tl-close-plants)
 bash /home/user/runs/tl/mend2/other_commands.sh                                   > other_commands.txt
 bash /home/user/runs/tl/mend2/data_digests.sh                                     > data_digests.txt
 bash /home/user/runs/tl/mend2/attack_cases.sh                                     > attack_cases.txt
@@ -179,7 +207,8 @@ bash /home/user/runs/tl/mend2/attack_cases.sh                                   
 
 ## Tests and plants
 
-`f2stats.test.mjs`: 32 of 32 green (`/home/user/runs/tl/mend2/tests.txt`), 16 earlier tests and 16 for `tl`: TL met,
+`f2stats.test.mjs`: 32 of 32 green at `6b0797ceb` (`/home/user/runs/tl/close/tests.txt`; at `5237111d3`,
+`/home/user/runs/tl/mend2/tests.txt`), 16 earlier tests and 16 for `tl`: TL met,
 with the checkpoint lines in the brief's order, level, over;
 a tie at exactly twice the standard error (d = 3, 3, 3, 3, −2 ten-thousandths, S² (n − 1) = 4 Q) read level and one
 ten-thousandth more read under; four of five seeds (bar NOT READ, exit 1); each refusal (a checkpoint line missing,
@@ -192,18 +221,26 @@ refused; seed 9 changed with the bar line unchanged; seed 9's (f) log in neither
 decimals on (b)'s side; a log with CR LF line ends read as the same log with LF (one log, and every log of seeds
 1 to 5); the sign change at each of the three places and none
 either way; an L of exactly 0; arm (f) against both, each number formed again by the test from whole
-ten-thousandths; the kept logs against `SHA256SUMS` and `SOURCES.tsv`. `scorecard.test.mjs`: 17 of 17 green,
-unchanged (`/home/user/runs/tl/mend2/scorecard_tests.txt`). `f2stats.test.mjs` removes every folder it makes;
+ten-thousandths; the eighteen kept logs against `SHA256SUMS` and `SOURCES.tsv`. `scorecard.test.mjs`: 17 of 17 green,
+unchanged (`/home/user/runs/tl/close/scorecard_tests.txt`). `f2stats.test.mjs` removes every folder it makes;
 `scorecard.test.mjs` leaves its `scorecard-*` folders in the temp directory.
 
-`f2stats.plants.mjs`: the control green, then 11 earlier plants and 27 for `tl`, each one edit matching once
-(26 to the script, one byte changed in a copy of the kept logs read through `TL_LOGS`), each turning a named test
-red: 38 of 38 caught (`/home/user/runs/tl/mend2/plants.txt`).
+`f2stats.plants.mjs`: the control green, then 11 earlier plants and 29 for `tl`, each one edit matching once
+(26 to the script; in a copy of the kept logs read through `TL_LOGS`, one byte changed, and at the close each of the
+two new logs, `f2n-f-s4-r6000.log` and `f2n-f-s5-r6000.log`, taken out), each turning a named test red. At `5237111d3`, 38 of 38 caught (`/home/user/runs/tl/mend2/plants.txt`). At `6b0797ceb`, the three
+plants in the kept logs were run one by one, directly: 3 of 3 caught, each turning the kept-logs test red
+(`/home/user/runs/tl/close/data_plants_direct.txt`). The whole suite at `6b0797ceb`, 40 plants, each test run its own slot
+command, is queue job `ag-tl-close-plants` writing `/home/user/runs/tl/close/plants.txt`; at this commit it had printed
+the control green and its first plant caught, and the script and its 37 script plants are the bytes they were at
+`5237111d3`.
 
 The other commands print what they printed before: `paired` (at 1,500 and 6,000, and (f) against (a)), `spread`,
 `lead`, `all` and `runs` on `/home/user/runs/f2/worker-logs` give the same bytes from the script at `31ff7ea92` and at
-`5237111d3` (`/home/user/runs/tl/mend2/other_commands.txt`, 7 of 7 the same). The attack's 22 cases give the same
-exit code and the same bar line or refusal at `5237111d3` as at `cac3929d8` (`/home/user/runs/tl/mend2/attack_cases.txt`).
+`6b0797ceb`, with the eighteen logs in the directory (`/home/user/runs/tl/close/other_commands.txt`, 7 of 7 the same;
+at `5237111d3`, `/home/user/runs/tl/mend2/other_commands.txt`). The attack's 22 cases give the same exit code and the
+same bar line or refusal at `6b0797ceb` as at `5237111d3` and `cac3929d8` (`/home/user/runs/tl/close/attack_cases.txt`).
+`paired --x a --y b` at 6,000 and at 1,500 steps print the same arithmetic as at `5237111d3`; their lists of ended runs
+gain the two new logs.
 
 ## Commits
 
@@ -214,4 +251,7 @@ exit code and the same bar line or refusal at `5237111d3` as at `cac3929d8` (`/h
 - `20b271b4b`: these results, mend 1.
 - `5237111d3`: mend 2, the test of a log with CR LF line ends and its plant. Every read above was made again at that
   commit; every TL line, paired line and other command's output equals the reads at `cac3929d8`.
-- The commit after it: these results, mend 2.
+- `d237fff33`, `74f6cfb9b`: these results, mend 2, and the name of the test file that removes its folders.
+- `6b0797ceb`: the close of the row: the two logs of arm (f) at 6,000 steps on seeds 4 and 5 in `logs/f2r6000/` by
+  digest, the kept-logs test at eighteen, two plants that take each new log out.
+- The commit after it: these results at the close, the (f) reads at n 5 of 5.

@@ -148,16 +148,21 @@ fn l0c_law_0_comes_back() {
         assert_eq!(m.k_column(nz, 22.0, 7.62, 30.0, fnv_bytes(ice_table())), 1);
         record(m, 1, true)
     };
+    let mut w = Mirror::new_law(t, &l);
+    w.m_boot();
+    assert_eq!(w.l_law(1, 0, h.lf1), 0);
     for nz in [2, 10] {
         let boot = column(&mut k, nz);
         assert_eq!(column(&mut m, nz), boot, "the column of {nz} cells under law 0");
-        assert_eq!(m.l_law(1, 0, h.lf1), 0);
-        assert!(column(&mut m, nz) != boot, "the column of {nz} cells under law 1 is law 0's");
-        assert_eq!(m.l_law(0, 0, h.lf0), 0);
+        assert!(column(&mut w, nz) != boot, "the column of {nz} cells under law 1 is law 0's");
         k.m_boot();
         m.m_boot();
+        w.m_boot();
     }
-    println!("L0 (c): law 0's record through l_law moves no byte of the tables; its columns are the bench's");
+    println!(
+        "L0 (c): law 0's record through l_law moves no byte of the tables; its columns are the boot's, and law 1's \
+         are not"
+    );
 }
 
 // ---------------------------------------------------------------------------------------------- (d)

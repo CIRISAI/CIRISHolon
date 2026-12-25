@@ -103,10 +103,17 @@ byte typed, computed on the device. Screenshots: `/home/user/runs/kd/page/deskto
 | `tests/kproc.rs` (KD's, merged) | 8 tests: gradients in every mode and `n`, the turn's reverse, the beat at `n` = 15, a planted process recovered, the file, K0, spans, the pin | 8 of 8, 134.8 s |
 | `host_rsn_test.mjs` a to d (the host's, merged) | the sheet protocol against the reader's m6 (66 of 66 equal); 789 of 789 calls against the referee's pins; the arm protocol's causality; 6 of 6 refusals | 4 of 4 |
 | `kjoin read` | the windows are the trainer's; the kernel's bits of every window within the derived bound of the twin's, and the mean within its bound | 8 of 8 cells |
-| `ks_test.mjs` | three readings; each reading's bits equal `time`'s on the same bytes to the last bit; the median and range are the readings'; each host share in [0, 1) | green |
+| `ks_test.mjs` | three readings; each reading's bits equal `time`'s on the same bytes to the last bit; the median and range are the readings'; each reading's host time is its time with the softmax less its time alone, and its host share that over the time with the softmax, to the last bit, a finite number (the share is not held to [0, 1): from two runs under load it read down to -0.509) | green (after the mend, 07:18 UTC on 2026-12-25, Xeon 2.80 GHz; `/home/user/runs/kd/mend/ks_test.out`) |
 | `page/page_test.mjs` | at a desktop's size and a Pixel 7's: no request leaves the file; the page refuses nothing and prints three rates and the cold time; its bits on the text equal the host's to the last bit (400ae750971f6aa8); 56 typed bytes give the host's mean bits to the last bit (400039a95d89b0d3) and five next bytes | 2 of 2 sizes |
 
-`plants_join.sh` takes the slot once for each plant, 6 of 6 caught (1,380 s with the slot waits): j1 the host scores byte `t - 1` (kjoin red); j2 the host writes
+`plants_join.sh` takes the slot once for each plant (`ONLY=<plant>` runs one), and a plant is caught only when the one
+check it aims at is red. After the mend it holds 13 plants: j1, j2, j3 (a windows file one record shifted: kjoin's
+windows assert), k1, k2 (one reading fewer: `three`), k3 (the mean printed as the median: `median_range`), k4 (the share
+as host over alone: `host_share`), p1, p2, p3, p4 (the typed loop steps before it reads: `typed_equal_host`), p5 (four
+next bytes shown: `five_next`), p6 (`n` = 15 left untimed: `rates`). Read after the mend (`/home/user/runs/kd/mend/`):
+k2, k3, k4 caught, each by its own check. The run stopped at 08:29 UTC with j3 waiting for a slot, because the disk
+stood at 28 GB free, under the floor of 30; j3, p4, p5, p6 and the page test are owed, and j1, j2, k1, p1, p2, p3 are
+owed under the narrower catch rule. Before the mend, 6 of 6 caught (1,380 s with the slot waits): j1 the host scores byte `t - 1` (kjoin red); j2 the host writes
 a window's sum, not its mean (kjoin red); k1 `ks` reads from `--start` and not after the bytes thrown away (ks_test
 red); p1 the page's digest off by one hex digit (the page refuses the module); p2 the page steps each byte before it
 reads the logits (bits differ from the host's); p3 the page's policy removed and an image from another host added (a

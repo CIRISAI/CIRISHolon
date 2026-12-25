@@ -7,14 +7,17 @@
 //! - [`run`]: F2's command line (`examples/f2.rs`): the flags, the run and the files it writes.
 //! - [`data`], [`rng`], [`sha256`]: the texts by digest and the sealed range; the random streams; the digest.
 //! - [`d1`]: D1's text, one walk of Webster's Unabridged Dictionary, from its source by digest.
+//! - [`code3`], [`u1`]: U1's three-unit code, and its text in seven scripts with the windows and the count (R25).
 
 #[allow(warnings, clippy::all)]
 pub mod origin_engine;
 
 pub mod beat;
+pub mod code3;
 pub mod d1;
 pub mod data;
 pub mod rng;
 pub mod run;
 pub mod sha256;
 pub mod train;
+pub mod u1;

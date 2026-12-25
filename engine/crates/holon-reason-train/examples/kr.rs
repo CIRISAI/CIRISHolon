@@ -5,13 +5,15 @@
 //!
 //! ```text
 //! kr reproduce                    KQ's C = 8 cell within 4,400,248 bytes to its ten digits, its files, its entries and
-//!                                 its per-window file; "reproduced: yes" or STOP
+//!                                 its per-window file (part i), the two files read back from disk (part ii);
+//!                                 "reproduced: yes" or STOP
 //! kr cost --c C                   the cost's summary by length
 //! kr read --c C --budget B        one cell of KR beside KQ's on the whole file
 //! kr bar                          the cells C = 6, 7, 8 within 4,400,248 bytes against KQ's C = 8 cell
 //! kr nobar128                     no bar: C = 6, 7, 8 within 12,804,360 bytes beside KQ's cells there
 //! kr share                        no bar: the contexts both orders keep at each length, and the bits by place band
 //! kr reform                       no bar: the cost formed again after each tenth of the removals, C = 8, 4,400,248 bytes
+//! kr order --c C --budget B [--bytes N]  the removed set and its sha256 and the first 200 removals, on the first N bytes
 //! ```
 //! KQ's files compared with: `--kq-rule mended` (default: lane/kq 73222c33b, reading K after lane/ke's mend, the rule
 //! this code reads by) or `--kq-rule before` (lane/kq 27d875870, the pins of the first reads).
@@ -67,6 +69,9 @@ fn kq_rule(a: &[String]) -> KqRule {
 }
 const B44: usize = 4_400_248;
 const B128: usize = 12_804_360;
+/// KQ's packed C = 8 files within 4,400,248 bytes as lane/kq's `kq pack` wrote them (the mend moves no file byte).
+const KQ_C8_FIRST: &str = "/home/user/runs/kq/kq_c8_first.knt";
+const KQ_C8_PLAIN: &str = "/home/user/runs/kq/kq_c8_plain.knt";
 
 fn arg(a: &[String], name: &str) -> Option<String> {
     a.iter().position(|x| x == name).and_then(|i| a.get(i + 1).cloned())
@@ -272,13 +277,32 @@ fn main() {
                 die(&format!("{path}: sha256 {}, not {}", sha256::hex(want.as_bytes()), rule.c8_sha));
             }
             let bits = avg(&win);
-            // (ii) this lane's own path to the same cell: nprune's cut taken through build_with_order with KN's order
-            // handed in as an argument (the path ncost::build takes with its own order), each window within 1e-9 of (i).
-            let order = nprune::context_order(&t, 8);
-            let b2 = nprune::build_with_order(&t, B44, &order).unwrap_or_else(|e| die(&e));
-            let win2: Vec<f64> = cx.starts.iter().map(|&s| ntable::mean(&b2.kq.window_bits(&cx.score.bytes, s))).collect();
-            let worst = win.iter().zip(&win2).map(|(x, y)| (x - y).abs()).fold(0f64, f64::max);
-            let mean_gap = (avg(&win2) - bits).abs();
+            // (ii) another path to the same cell: the cut's two files packed, written to disk, read back from their
+            // bytes alone by nprune::KqFiles (the discounts formed again from the files' counts) and read window by
+            // window by KqFiles::window_bits; each window and the mean within 1e-9 of (i).
+            let (rr, rr_win) = ncost::reread(&b.kq, &cx.out.join("files"), "kq_c8_b4400248", &cx.score.bytes, &cx.starts)
+                .unwrap_or_else(|e| die(&e));
+            let (worst, mean_gap) = ncost::gaps(&win, &rr_win);
+            println!(
+                "# (ii) files written and read back: {} ({} bytes, sha256 {}), {} ({} bytes, sha256 {})",
+                rr.first_path.display(),
+                rr.first_bytes,
+                rr.first_sha,
+                rr.plain_path.display(),
+                rr.plain_bytes,
+                rr.plain_sha
+            );
+            // KQ's own packed files of the first reads (lane/kq's `kq pack`), byte for byte, where they stand
+            for (mine, theirs) in [(&rr.first_sha, KQ_C8_FIRST), (&rr.plain_sha, KQ_C8_PLAIN)] {
+                match std::fs::read(theirs) {
+                    Ok(v) => println!(
+                        "# beside KQ's packed file {theirs} (sha256 {}): {}",
+                        sha256::hex(&v),
+                        if &sha256::hex(&v) == mine { "equal byte for byte" } else { "DIFFERENT" }
+                    ),
+                    Err(e) => println!("# KQ's packed file {theirs}: {e}"),
+                }
+            }
             let checks = [
                 ("bits", format!("{bits:.10}"), rule.c8_bits.to_string()),
                 ("first file bytes", b.first_bytes.to_string(), "3895896".into()),
@@ -296,7 +320,7 @@ fn main() {
             let good2 = worst <= 1e-9 && mean_gap <= 1e-9;
             ok &= good2;
             println!(
-                "KQ C=8 within 4,400,248 bytes, (ii) build_with_order with KN's order against (i): worst window {worst:e}, mean {mean_gap:e} (bound 1e-9 each); {}",
+                "KQ C=8 within 4,400,248 bytes, (ii) the two files read back from disk by KqFiles against (i): worst window {worst:e}, mean {mean_gap:e} (bound 1e-9 each); {}",
                 if good2 { "within" } else { "OUTSIDE" }
             );
             if ok {
@@ -355,8 +379,28 @@ fn main() {
                 let kq = kq_cell(&cx, &t, B44);
                 let kq_at = kq.removed_at.clone();
                 drop(kq);
-                let cl = kr_cell(&cx, &t, B44);
+                let k = ncost::build(&t, B44).unwrap_or_else(|e| die(&e));
+                // the cell's two files written to disk and read back from their bytes alone, each window within 1e-9
+                // of the reading in memory (the bar is read on the files the phone would hold)
+                let (rr, rr_win) = ncost::reread(&k.built.kq, &cx.out.join("files"), &format!("kr_c{c}_b4400248"), &cx.score.bytes, &cx.starts)
+                    .unwrap_or_else(|e| die(&e));
+                let cl = cell_of(&cx, &t, "KR", B44, k.built, &k.order);
                 print_cell(&cx, &cl, Some(&kq_at));
+                let (worst, mean_gap) = ncost::gaps(&cl.win(), &rr_win);
+                let back = worst <= 1e-9 && mean_gap <= 1e-9;
+                println!(
+                    "  files read back from disk by KqFiles: {} ({} bytes, sha256 {}), {} ({} bytes, sha256 {}); against the reading in memory worst window {worst:e}, mean {mean_gap:e} (bound 1e-9 each); {}",
+                    rr.first_path.display(),
+                    rr.first_bytes,
+                    rr.first_sha,
+                    rr.plain_path.display(),
+                    rr.plain_bytes,
+                    rr.plain_sha,
+                    if back { "within" } else { "OUTSIDE; STOP" }
+                );
+                if !back || rr.first_bytes + rr.plain_bytes != cl.total() {
+                    die("the files read back are not the cell read: STOP");
+                }
                 let (m, se, r) = ntable::paired(&kq8, &cl.win());
                 let ok = m > 0.0 && r > 3.0;
                 println!(
@@ -461,6 +505,54 @@ fn main() {
             let (m2, se, r) = ntable::paired(&kq8, &cl.win());
             println!("  KQ's least cell less it {m2:.4} +- {se:.4}; ratio {r:.2}");
         }
-        _ => die("subcommand: reproduce | cost --c C | read --c C --budget B | bar | nobar128 | share | reform"),
+        Some("order") => {
+            // The order itself, for a second author: the cut by cost of the table counted on the first N bytes of the
+            // training text (--bytes N, 0 = the whole file) at C bytes of context within B bytes; the contexts
+            // removed by length, the removed set's sha256 (one line "length:hex" a context, the context's bytes
+            // oldest first, the lines sorted as strings, a newline after each), and the first 200 removals with
+            // n(s), cost(s), bytes(s) and the ratio. Files: order_c<C>_n<N>_b<B>.{removed,first200}.txt under --out.
+            let cx = cx(&a);
+            let c: usize = arg(&a, "--c").and_then(|s| s.parse().ok()).unwrap_or_else(|| die("--c C"));
+            let b: usize = arg(&a, "--budget").and_then(|s| s.parse().ok()).unwrap_or_else(|| die("--budget B"));
+            let n: usize = arg(&a, "--bytes").and_then(|s| s.parse().ok()).unwrap_or(0);
+            let text: &[u8] = if n == 0 { &cx.train.bytes[..] } else { &cx.train.bytes[..n] };
+            println!("# counted bytes {} sha256 {} C {c} budget {b}", text.len(), sha256::hex(text));
+            let t = ntable::count(&[text], 0, c);
+            let k = ncost::build(&t, b).unwrap_or_else(|e| die(&e));
+            let hexof = |l: usize, key: u64| (0..l).rev().map(|j| format!("{:02x}", (key >> (8 * j)) as u8)).collect::<String>();
+            let mut lines: Vec<String> = Vec::new();
+            let mut rows: Vec<String> = Vec::new();
+            for (q, &(nn, _, l, i)) in k.order[..k.built.m].iter().enumerate() {
+                let (l, i) = (l as usize, i as usize);
+                let key = t.levels[l].ctx[i];
+                let line = format!("{l}:{}", hexof(l, key));
+                if q < 200 {
+                    let (cs, bs) = (k.cost[l][i], k.bytes[l][i]);
+                    let r = if bs == 0 { f64::NEG_INFINITY } else { cs / bs as f64 };
+                    rows.push(format!("{} {line} n {nn} cost {cs:?} bytes {bs} ratio {r:?}\n", q + 1));
+                }
+                lines.push(line);
+            }
+            lines.sort();
+            let body: String = lines.iter().map(|s| format!("{s}\n")).collect();
+            let tag = format!("order_c{c}_n{n}_b{b}");
+            std::fs::write(cx.out.join(format!("{tag}.removed.txt")), &body).unwrap_or_else(|e| die(&e.to_string()));
+            std::fs::write(cx.out.join(format!("{tag}.first200.txt")), rows.concat()).unwrap_or_else(|e| die(&e.to_string()));
+            let place: Vec<f64> = cx.starts.iter().map(|&s| ntable::mean(&k.built.kq.window_bits(&cx.score.bytes, s))).collect();
+            println!(
+                "KR order: C={c} on {} bytes within {b} bytes: files {} + {} bytes; entries {} + {}; contexts removed {} (lengths 1..{c}: {:?}); removed set sha256 {}; cell {:.10} bits",
+                text.len(),
+                k.built.first_bytes,
+                k.built.plain_bytes,
+                k.built.kq.entries(),
+                k.built.kq.plain.entries(k.built.kq.plain.order()),
+                k.built.m,
+                &k.built.removed_at[1..],
+                sha256::hex(body.as_bytes()),
+                avg(&place)
+            );
+            println!("  files: {}/{tag}.removed.txt, {}/{tag}.first200.txt", cx.out.display(), cx.out.display());
+        }
+        _ => die("subcommand: reproduce | cost --c C | read --c C --budget B | order --c C --budget B [--bytes N] | bar | nobar128 | share | reform"),
     }
 }

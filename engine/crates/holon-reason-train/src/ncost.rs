@@ -52,7 +52,9 @@
 
 use crate::nescape::{continuation, Disc};
 use crate::nprune::{self, suffix, Built, Kq};
-use crate::ntable::{key_width, width, Level, NTable, CMAX};
+use crate::ntable::{self, key_width, width, Level, NTable, CMAX};
+use crate::sha256;
+use std::path::{Path, PathBuf};
 use std::cmp::{Ordering, Reverse};
 use std::collections::BinaryHeap;
 
@@ -429,4 +431,61 @@ pub fn reformed_order(t: &NTable, m: usize, parts: usize) -> (Vec<(u64, u8, u32,
         out.push(rem.tuple(l, i));
     }
     (out, at)
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Part (ii) of a reproduction: the two files written to disk and read back from their bytes alone.
+
+/// A cut's two files on disk: their paths, sizes and sha256.
+pub struct Files {
+    pub first_path: PathBuf,
+    pub plain_path: PathBuf,
+    pub first_bytes: usize,
+    pub plain_bytes: usize,
+    pub first_sha: String,
+    pub plain_sha: String,
+}
+
+/// Packs `kq`'s first file (lengths 0 to `C`, [`crate::ntable::pack`]) and second file (lengths 0 to 3) and writes
+/// them to `dir` as `<tag>_first.knt` and `<tag>_plain.knt`.
+pub fn write_files(kq: &Kq, dir: &Path, tag: &str) -> Result<Files, String> {
+    std::fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    let first_path = dir.join(format!("{tag}_first.knt"));
+    let plain_path = dir.join(format!("{tag}_plain.knt"));
+    let (fb, pb) = (ntable::pack(&kq.first, kq.c), ntable::pack(&kq.plain, kq.plain.order()));
+    std::fs::write(&first_path, &fb).map_err(|e| format!("{}: {e}", first_path.display()))?;
+    std::fs::write(&plain_path, &pb).map_err(|e| format!("{}: {e}", plain_path.display()))?;
+    Ok(Files {
+        first_bytes: fb.len(),
+        plain_bytes: pb.len(),
+        first_sha: sha256::hex(&fb),
+        plain_sha: sha256::hex(&pb),
+        first_path,
+        plain_path,
+    })
+}
+
+/// Each window's mean bits at `starts` of `text`, read from the two files on disk alone: their bytes read from the
+/// paths, opened by [`nprune::KqFiles`] (the discounts formed again from the files' counts,
+/// [`nprune::InPlace::discounts`]) and read by [`nprune::KqFiles::window_bits`]. Nothing but the paths is given.
+pub fn read_files(first_path: &Path, plain_path: &Path, text: &[u8], starts: &[usize]) -> Result<Vec<f64>, String> {
+    let fb = std::fs::read(first_path).map_err(|e| format!("{}: {e}", first_path.display()))?;
+    let pb = std::fs::read(plain_path).map_err(|e| format!("{}: {e}", plain_path.display()))?;
+    let files = nprune::KqFiles::open(fb, pb)?;
+    Ok(starts.iter().map(|&s| ntable::mean(&files.window_bits(text, s))).collect())
+}
+
+/// [`write_files`] then [`read_files`] on the paths written: the files and each window's mean bits read from them.
+pub fn reread(kq: &Kq, dir: &Path, tag: &str, text: &[u8], starts: &[usize]) -> Result<(Files, Vec<f64>), String> {
+    let f = write_files(kq, dir, tag)?;
+    let win = read_files(&f.first_path, &f.plain_path, text, starts)?;
+    Ok((f, win))
+}
+
+/// The worst window's `|a - b|` and the means' `|mean a - mean b|`.
+pub fn gaps(a: &[f64], b: &[f64]) -> (f64, f64) {
+    assert_eq!(a.len(), b.len(), "two readings of different windows");
+    let worst = a.iter().zip(b).map(|(x, y)| (x - y).abs()).fold(0f64, f64::max);
+    let mean = |v: &[f64]| v.iter().sum::<f64>() / v.len() as f64;
+    (worst, (mean(a) - mean(b)).abs())
 }

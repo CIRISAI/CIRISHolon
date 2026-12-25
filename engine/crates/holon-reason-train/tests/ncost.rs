@@ -182,8 +182,14 @@ fn own_bytes(t: &NTable) -> Vec<Vec<usize>> {
 /// The brute force: at each step every context not removed whose children (contexts one byte longer ending in it) are
 /// all removed is a candidate; the least `(ratio, n(s), longest, key)` must be the order's next. Returns the steps.
 fn brute(t: &NTable, ratio: &[Vec<f64>], order: &[(u64, u8, u32, u32)]) -> usize {
+    let none: Vec<Vec<bool>> = t.levels.iter().map(|l| vec![false; l.ctx.len()]).collect();
+    brute_from(t, ratio, &none, order)
+}
+
+/// [`brute`] from a state with the contexts `gone0` already removed: `order` holds every other context once.
+fn brute_from(t: &NTable, ratio: &[Vec<f64>], gone0: &[Vec<bool>], order: &[(u64, u8, u32, u32)]) -> usize {
     let c = t.order();
-    let mut gone: Vec<Vec<bool>> = t.levels.iter().map(|l| vec![false; l.ctx.len()]).collect();
+    let mut gone: Vec<Vec<bool>> = gone0.to_vec();
     // children by the test's own suffix rule
     let mut kids: Vec<Vec<Vec<usize>>> = t.levels.iter().map(|l| vec![Vec::new(); l.ctx.len()]).collect();
     for l in 2..=c {
@@ -193,8 +199,8 @@ fn brute(t: &NTable, ratio: &[Vec<f64>], order: &[(u64, u8, u32, u32)]) -> usize
             kids[l - 1][j].push(i);
         }
     }
-    let all: usize = (1..=c).map(|l| t.levels[l].ctx.len()).sum();
-    assert_eq!(order.len(), all, "the order holds every context once");
+    let left: usize = (1..=c).map(|l| gone[l].iter().filter(|&&g| !g).count()).sum();
+    assert_eq!(order.len(), left, "the order holds every context not yet removed once");
     for (step, &(_, _, l, i)) in order.iter().enumerate() {
         let mut best: Option<(f64, u64, usize, u64, usize, usize)> = None;
         for ll in 1..=c {
@@ -343,4 +349,155 @@ fn six_sums_and_files() {
         assert!(d.iter().zip(&d2).all(|(x, y)| x.to_bits() == y.to_bits()), "at {p}: the files read back differ");
     }
     println!("2,000 places: worst |sum - 1| {worst:e} against {sum_tol:e}; files read back equal");
+}
+
+/// The cut `kq` with the context of length `l` as the top: its first file, second file and discounts taken to `l`.
+/// At a history of `l` bytes or more KQ's place rule reads lengths 0 to `l` on the first file, a context not in the
+/// file passing the shorter reading on.
+fn cut_to(kq: &nprune::Kq, l: usize) -> nprune::Kq {
+    let pl = l.min(kq.plain.order());
+    nprune::Kq {
+        c: l,
+        first: kq.first.upto(l),
+        plain: kq.plain.upto(pl),
+        disc: kq.disc[..=l].to_vec(),
+        disc_plain: kq.disc_plain[..=pl].to_vec(),
+    }
+}
+
+fn key_bytes(key: u64, l: usize) -> Vec<u8> {
+    (0..l).rev().map(|b| (key >> (8 * b)) as u8).collect()
+}
+
+/// (7) The cost formed again (`kr reform`, no bar). At two prefixes of KR's order (none removed, and two fifths), for
+/// every kept context `s` of length `l`, `costs_on_cut` equals the sum over `s`'s plain entries of
+/// `n(s, x) (log2 Kq_l(x | s) - log2 Kq_{l-1}(x | s'))` read by KQ's own reader on the cut taken to `l` and to `l - 1`
+/// ([`cut_to`]), within `2 gamma_{u+2} sum |terms|` (the module head's bound; the two routes read the same
+/// probabilities, so they part only in their sums); a removed context holds NaN. The text opens on bytes seen once
+/// ("Zq "), so kept contexts with no entry in the cut's first file are read (the pass-on), and contexts of `bytes(s)`
+/// zero go first (`ratio_of` gives minus infinity, checked against the test's own ratio). Then the repricing: from
+/// two fifths on, with the costs formed again, every removal is the least `(ratio, n(s), longest, key)` among the
+/// contexts removable then, by brute force, every context is removed once, and the order stays closed.
+#[test]
+fn seven_cost_formed_again() {
+    const C: usize = 4;
+    let text = made(51, 3_000, "Zq the cat sat on the mat. ");
+    let t = ntable::count(&[&text], 0, C);
+    let kc = nprune::k_counts(&t);
+    let (_, cost, bytes, _) = ncost::order_of(&t);
+    let own = own_bytes(&t);
+    let zero = (1..=C).map(|l| own[l].iter().filter(|&&b| b == 0).count()).sum::<usize>();
+    assert!(zero > 0, "the text's opening must give contexts of zero bytes");
+    let own_ratio: Vec<Vec<f64>> = cost.iter().zip(&own).map(|(c, b)| c.iter().zip(b).map(|(&c, &b)| if b == 0 { f64::NEG_INFINITY } else { c / b as f64 }).collect()).collect();
+    let lib = ncost::ratio_of(&cost, &bytes);
+    for l in 1..=C {
+        for i in 0..lib[l].len() {
+            assert_eq!(lib[l][i].to_bits(), own_ratio[l][i].to_bits(), "ratio at ({l}, {i}), bytes {}", own[l][i]);
+        }
+    }
+    let all: usize = (1..=C).map(|l| t.levels[l].ctx.len()).sum();
+    let mut rem = ncost::Remover::new(&t, lib);
+    let mut seq: Vec<(u64, u8, u32, u32)> = Vec::new();
+    let (mut worst, mut n_kept, mut n_pass) = (0f64, 0usize, 0usize);
+    let mut last = Vec::new();
+    for target in [0usize, all * 2 / 5] {
+        while seq.len() < target {
+            let (l, i) = rem.next().unwrap();
+            seq.push(rem.tuple(l, i));
+        }
+        let removed = rem.done.clone();
+        let kq = nprune::cut_with(&t, &kc, &removed);
+        let again = ncost::costs_on_cut(&t, &kq, &removed);
+        for l in 1..=C {
+            let (top, low) = (cut_to(&kq, l), cut_to(&kq, l - 1));
+            let lev = &t.levels[l];
+            for i in 0..lev.ctx.len() {
+                if removed[l][i] {
+                    assert!(again[l][i].is_nan(), "a removed context's cost formed again is NaN");
+                    continue;
+                }
+                let s = key_bytes(lev.ctx[i], l);
+                n_pass += kq.first.levels[l].find(lev.ctx[i]).is_none() as usize;
+                let (mut sum, mut mag) = (0f64, 0f64);
+                for k in lev.start[i] as usize..lev.start[i + 1] as usize {
+                    let x = lev.byte[k];
+                    let a = top.prob(&s, x).log2();
+                    let b = low.prob(&s[1..], x).log2();
+                    sum += lev.count[k] as f64 * (a - b);
+                    mag += lev.count[k] as f64 * (a.abs() + b.abs());
+                }
+                let u = (lev.start[i + 1] - lev.start[i]) as usize;
+                let bound = 2.0 * gam(u + 2) * mag;
+                let d = (again[l][i] - sum).abs();
+                assert!(d <= bound, "after {target} removals, length {l}, context {i}: formed again {} by KQ's reader {sum}, {d:e} over {bound:e}", again[l][i]);
+                worst = worst.max(d / bound.max(f64::MIN_POSITIVE));
+                n_kept += 1;
+            }
+        }
+        last = again;
+    }
+    assert!(n_pass > 0, "a kept context with no entry in the cut's first file must be read");
+    let gone0 = rem.done.clone();
+    let ratio2 = ncost::ratio_of(&last, &bytes);
+    rem.reprice(ratio2.clone());
+    let mut tail = Vec::new();
+    while let Some((l, i)) = rem.next() {
+        tail.push(rem.tuple(l, i));
+    }
+    let n = brute_from(&t, &ratio2, &gone0, &tail);
+    seq.extend_from_slice(&tail);
+    assert_eq!(seq.len(), all, "every context removed once");
+    let rank = nprune::ranks(&t, C, &seq);
+    assert_eq!(nprune::order_breaks(&t, C, &rank), 0, "the order formed again breaks the closure");
+    println!("{n_kept} costs formed again equal to KQ's reader, worst at {worst:.3} of the bound ({n_pass} read through a context not in the file, {zero} of zero bytes); {n} removals after the repricing checked by brute force");
+}
+
+/// (8) Part (ii) of a reproduction (`kr reproduce`, `kr bar`): the cut's two files written to disk, read back from the
+/// paths alone, give each window within 1e-9 of the reading in memory, the files' sizes on disk are the build's, and a
+/// file on disk with one count changed (the count of an entry the windows read, its context's sum with it) is read
+/// outside 1e-9: the read-back reads the files, not the cut.
+#[test]
+fn eight_files_read_back_from_disk() {
+    const C: usize = 5;
+    let text = made(52, 12_000, "the cat sat on the mat. ");
+    let t = ntable::count(&[&text], 0, C);
+    let k = ncost::build(&t, full_size(&t) / 2).unwrap();
+    let kq = &k.built.kq;
+    let s = made(5252, 20_000, "");
+    let starts: Vec<usize> = (0..40).map(|i| i * 400).collect();
+    let mine: Vec<f64> = starts.iter().map(|&p| ntable::mean(&kq.window_bits(&s, p))).collect();
+    let dir = std::env::temp_dir().join(format!("kr_ncost_eight_{}", std::process::id()));
+    let (f, back) = ncost::reread(kq, &dir, "cut", &s, &starts).unwrap();
+    assert_eq!(std::fs::metadata(&f.first_path).unwrap().len() as usize, k.built.first_bytes, "first file on disk");
+    assert_eq!(std::fs::metadata(&f.plain_path).unwrap().len() as usize, k.built.plain_bytes, "second file on disk");
+    let (w, m) = ncost::gaps(&mine, &back);
+    assert!(w <= 1e-9 && m <= 1e-9, "files read back: worst {w:e}, mean {m:e}");
+    // one count changed in the first file on disk
+    let mut bad = nprune::Kq { c: kq.c, first: kq.first.clone(), plain: kq.plain.clone(), disc: kq.disc.clone(), disc_plain: kq.disc_plain.clone() };
+    let mut changed = None;
+    'find: for &p in &starts {
+        for tt in C..crate_t() {
+            let key = ntable::ctx_key(&s[p + tt + 1 - C..p + tt + 1]);
+            let lev = &mut bad.first.levels[C];
+            if let Some(i) = lev.find(key) {
+                let a = lev.start[i] as usize;
+                lev.count[a] += 1;
+                lev.total[i] += 1;
+                changed = Some((p, tt));
+                break 'find;
+            }
+        }
+    }
+    assert!(changed.is_some(), "an entry the windows read");
+    let bad_files = ncost::write_files(&bad, &dir, "bad").unwrap();
+    std::fs::copy(&bad_files.first_path, &f.first_path).unwrap();
+    let back2 = ncost::read_files(&f.first_path, &f.plain_path, &s, &starts).unwrap();
+    let (w2, _) = ncost::gaps(&mine, &back2);
+    std::fs::remove_dir_all(&dir).unwrap();
+    assert!(w2 > 1e-9, "a file with one count changed is read within 1e-9 ({w2:e}): the read-back does not read the file");
+    println!("40 windows read back from disk within {w:e} (mean {m:e}); one count changed at {changed:?}: worst {w2:e}");
+}
+
+fn crate_t() -> usize {
+    holon_reason_train::train::T
 }

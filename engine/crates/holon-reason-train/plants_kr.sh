@@ -112,5 +112,34 @@ plant file-sum-width src/nprune.rs \
   '(a, b, rd(&p.buf, e[7] + i * e[3], e[3]))' \
   '(a, b, rd(&p.buf, e[7] + i * e[3], e[4]))'
 
+# the attacker's three (2026-12-25): contexts of zero bytes ordered last
+plant zero-bytes-last src/ncost.rs \
+  'f64::NEG_INFINITY } else { c / b as f64 }' \
+  'f64::INFINITY } else { c / b as f64 }'
+# the continuation counts' discounts taken from the plain levels
+plant cont-disc-from-plain src/ncost.rs \
+  'let d = Disc::of(&cont[j]);' \
+  'let d = Disc::of(&t.levels[j]);'
+# the cost formed again: a context not in the cut's file ends the chain at 1/256 in place of passing it on
+plant reform-chain-skip src/ncost.rs \
+  'None => chain(kq, r, j - 1, suffix(key, ju), x),' \
+  'None => 1.0 / 256.0,'
+# the cost formed again: a byte not seen after a kept context read without gamma
+plant reform-gamma src/ncost.rs \
+  '(0.0 + g * chain(kq, r, j - 1, suffix(key, ju), x)) / lev.total[i] as f64' \
+  '(0.0 + chain(kq, r, j - 1, suffix(key, ju), x)) / lev.total[i] as f64'
+# the repricing keeps the old ratios
+plant reprice-unchanged src/ncost.rs \
+  'self.ratio = ratio;' \
+  'let _ = ratio;'
+# part (ii): the second file written in place of the first
+plant files-plain-as-first src/ncost.rs \
+  'let (fb, pb) = (ntable::pack(&kq.first, kq.c), ntable::pack(&kq.plain, kq.plain.order()));' \
+  'let (fb, pb) = (ntable::pack(&kq.plain, kq.plain.order()), ntable::pack(&kq.plain, kq.plain.order()));'
+# part (ii): the comparison blind to the second reading
+plant gaps-blind src/ncost.rs \
+  '.map(|(x, y)| (x - y).abs())' \
+  '.map(|(x, _y)| (x - x).abs())'
+
 echo "$CAUGHT of $N caught"
 [ "$CAUGHT" = "$N" ]

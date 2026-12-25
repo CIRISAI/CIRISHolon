@@ -24,7 +24,7 @@ reads exponentials.
 
 **Six columns hold no hydrogen bond, and that is owed upward.** Their lowest over the 65 pairs is −3.897 kJ/mol, where
 the exact answer in the same basis is −18.597. The seventh column, an electron crossing from one molecule to the
-other, is `briefs/CROSSING.md`'s, and its builders are at work. No property of water is read under record 1.
+other, is `briefs/CROSSING.md`'s, in build. No property of water is read under record 1.
 
 ## The tests
 
@@ -55,8 +55,6 @@ the dimer and 4 in the files.
   own solve of the same ten electrons is `briefs/EXACT.md`'s, in build. When `kernel_s4e.wasm` stands its bits take
   their place, and L4 reads both.
 - L9 on a quiet machine, and the drift of the energy under record 1 (the brief's FM3).
-- `bench.rs`, the referee's column, reads the step and the arm as constants, so `law.rs` holds a second column
-  function beside it. The two are equal by bits at law 0.
 
 ## Not claimed
 

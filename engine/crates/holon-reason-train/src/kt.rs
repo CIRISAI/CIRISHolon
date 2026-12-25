@@ -24,13 +24,55 @@
 
 use crate::data::Text;
 use crate::kproc::{cross_entropy, softmax_grad, turn_back, Adam, Line, Tables, TURN_AT, WIN};
-use crate::ntable::{self, Predict, FIRST};
+use crate::ntable::{self, Mode, NTable, Predict, FIRST};
 use crate::rng::SplitMix64;
-use crate::train::{self, draw_full, Recipe, T};
+use crate::train::{self, draw_full, score_starts, Recipe, T};
 
 /// The training text from byte [`FIRST`] on: the range KT's training windows are drawn from.
 pub fn rest(valid: &Text) -> Text {
     Text { bytes: valid.bytes[FIRST..].to_vec(), source: valid.source, offset: valid.offset + FIRST as u64 }
+}
+
+/// KT's counted table: TinyStories-valid's first [`FIRST`] bytes at lengths 0 to `c` (`Mode::First`), KN's reading.
+pub fn counted(valid: &Text, c: usize) -> NTable {
+    ntable::count_mode(valid, Mode::First(FIRST), c)
+}
+
+/// ORIGIN-1's 400 scoring starts on the scoring text (`train::score_starts`).
+pub fn scoring_starts(score: &Text) -> Vec<usize> {
+    score_starts(score.bytes.len(), 400).into_iter().map(|s| s as usize).collect()
+}
+
+/// The wiring of `kt train` in one place, so that tests/kt.rs (test (g)) reads what the example runs: the table
+/// [`counted`] at `c`, the windows drawn on [`rest`], each window's offsets the table's `ln p` at context `c`, or every
+/// offset zero for the ablation (`--zero`).
+pub struct Wiring {
+    pub table: NTable,
+    pub rest: Text,
+    pub c: usize,
+    pub zero: bool,
+}
+
+impl Wiring {
+    pub fn new(valid: &Text, c: usize, zero: bool) -> Wiring {
+        Wiring { table: counted(valid, c), rest: rest(valid), c, zero }
+    }
+    /// One training window: its first byte's place in the file, its bytes ([`draw`]'s) and its offsets.
+    pub fn item(&self, rng: &mut SplitMix64) -> (u64, Vec<u8>, Vec<f64>) {
+        let (at, w) = draw(&self.rest, rng);
+        let off = if self.zero { vec![0.0; T * 256] } else { offsets(&self.table, &w, self.c) };
+        (at, w, off)
+    }
+}
+
+/// The ablation of trained tables `kt score --zero-w` reads: every number of `W` set to zero after the descent, `w0`,
+/// the chart's tables and the start left as trained. The read-out is then `w0` alone at every place. It is an
+/// ablation of the tables the joint descent left, not a descent with `W` held at zero.
+pub fn zero_w(tb: &mut Tables) {
+    let o = tb.shape.offsets();
+    for v in &mut tb.x[o[4]..o[5]] {
+        *v = 0.0;
+    }
 }
 
 /// One training window from `text` by the trainer's sampler, with its first byte's place in the file

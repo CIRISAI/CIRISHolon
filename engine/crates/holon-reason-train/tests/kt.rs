@@ -207,3 +207,95 @@ fn e_bar_order() {
     let (m2, _, _, v2) = kt::kt_bar(&sum, &table);
     assert!(m2 < 0.0 && v2 == "MISSED");
 }
+
+/// (f) `kt::zero_w`, the ablation `kt score --zero-w` reads: every number of `W` is zero after it and every other
+/// number is the trained one bit for bit; on a window under a counted table's offset the sum's nats with `W` zero equal
+/// the mean cross-entropy of `ln p + w0`, formed here with no chart, bit for bit (`Tables::logits` starts from `w0` and
+/// adds `0 * c`, which leaves `w0` unchanged for a finite chart); and the tables with `W` differ from that.
+#[test]
+fn f_zero_w_removes_w_alone() {
+    let sh = Shape::new(0, 6, 5, 1).unwrap();
+    let t = shaken(sh, 31);
+    let mut z = t.clone();
+    kt::zero_w(&mut z);
+    let o = sh.offsets();
+    for q in 0..t.x.len() {
+        if (o[4]..o[5]).contains(&q) {
+            assert_eq!(z.x[q].to_bits(), 0.0f64.to_bits(), "W's number {} is not zero", q - o[4]);
+            assert!(t.x[q] != 0.0, "the shaken W is not zero at {q}: not a test");
+        } else {
+            assert_eq!(z.x[q].to_bits(), t.x[q].to_bits(), "number {q}, outside W, moved");
+        }
+    }
+    let text = made_text(11, 40_000);
+    let table = ntable::count(&[&text[..]], 0, 3);
+    let win = &made_text(77, 4_000)[500..500 + WIN];
+    let off = kt::offsets(&table, win, 3);
+    let w0 = &t.x[o[5]..o[6]];
+    let mut tot = 0.0;
+    let mut zrow = vec![0.0; 256];
+    for p in 1..WIN {
+        for v in 0..256 {
+            zrow[v] = off[(p - 1) * 256 + v] + w0[v];
+        }
+        tot += kproc::cross_entropy(&zrow, win[p]);
+    }
+    let want = tot / (WIN - 1) as f64;
+    let got = kt::nats(&z, win, &off);
+    let full = kt::nats(&t, win, &off);
+    println!("W zero {got:.12} nats, ln p + w0 alone {want:.12}, with W {full:.12}");
+    assert_eq!(got.to_bits(), want.to_bits(), "with W zero the sum is not ln p + w0");
+    assert!((full - want).abs() > 1e-3, "W moves the sum by {:.3e} only: not a test", (full - want).abs());
+}
+
+/// (g) The example's wiring (`kt::Wiring`, `kt::counted`, `kt::scoring_starts`, which `examples/kt.rs` calls): the
+/// table is counted on TinyStories-valid's first 3,072,000 bytes at lengths 0 to C (KN's entries and packed bytes:
+/// 381,747 and 3,056,704 at 5 bytes, 44,162 and 239,576 at 3); the windows come from bytes 3,072,000 on; each window's
+/// offset at the byte that came is the logarithm of KN's reader's probability at context C; `--zero` gives the same
+/// window with every offset zero; and the scoring windows are KD's and KN's file (sha256 de937a05...9d29).
+///
+/// The bound at one place, in nats: `dist` and `prob` each form `p` through at most `C + 1` steps of four roundings
+/// (relative error under `4 (C + 1) EPS` apiece, test (d)); `ln` adds one rounding of a number of size `L = |ln p|`,
+/// and KN's `-log2` times `ln 2` adds two more of size `L` and one of size `L / ln 2`: under `(8 (C + 1) + 5 L) EPS`.
+#[test]
+fn g_the_examples_wiring() {
+    let valid = Text::valid(Path::new(TRAIN));
+    for (c, entries, bytes) in [(5usize, 381_747usize, 3_056_704usize), (3, 44_162, 239_576)] {
+        let w = kt::Wiring::new(&valid, c, false);
+        assert_eq!(w.table.order(), c, "the table's lengths are 0 to C");
+        assert_eq!(w.table.entries(c), entries, "c {c}: the table's entries");
+        assert_eq!(ntable::packed_size(&w.table, c), bytes, "c {c}: the table's packed bytes");
+        assert_eq!(w.rest.offset, FIRST as u64);
+        assert_eq!(&w.rest.bytes[..], &valid.bytes[FIRST..], "the windows' range is bytes {FIRST} to the end");
+        let wz = kt::Wiring::new(&valid, c, true);
+        let mut rng = SplitMix64(stream_seed(9, "kd windows"));
+        let mut rz = SplitMix64(stream_seed(9, "kd windows"));
+        let mut worst: f64 = 0.0;
+        for _ in 0..64 {
+            let (at, win, off) = w.item(&mut rng);
+            let (az, winz, offz) = wz.item(&mut rz);
+            assert!(at >= FIRST as u64, "a window starts at {at}");
+            assert_eq!(&valid.bytes[at as usize..at as usize + WIN], &win[..]);
+            assert_eq!((az, &winz), (at, &win), "--zero draws the same window");
+            assert!(offz.iter().all(|v| v.to_bits() == 0.0f64.to_bits()), "--zero leaves an offset over zero");
+            let kn = ntable::window_bits(&w.table, &valid.bytes, at as usize, c);
+            for p in 1..WIN {
+                let a = off[(p - 1) * 256 + win[p] as usize];
+                let b = -kn[p - 1] * std::f64::consts::LN_2;
+                let bound = (8.0 * (c + 1) as f64 + 5.0 * a.abs()) * EPS;
+                worst = worst.max((a - b).abs() / bound);
+                assert!((a - b).abs() <= bound, "c {c} window at {at} place {p}: offset {a} against KN's {b}");
+            }
+        }
+        println!("c {c}: {entries} entries, {bytes} bytes; 64 windows, the largest offset difference {worst:.3} of its bound");
+    }
+    let score = Text::score(Path::new(SCORE));
+    let starts = kt::scoring_starts(&score);
+    assert_eq!(starts.len(), 400);
+    let wins: Vec<u8> = starts.iter().flat_map(|&s| score.bytes[s..s + WIN].iter().copied()).collect();
+    assert_eq!(
+        holon_reason_train::sha256::hex(&wins),
+        "de937a05c65d9b3fa2684761dd4f28e91e890d84a9d03c04d9c2590bfae89d29",
+        "the scoring windows are KD's and KN's"
+    );
+}

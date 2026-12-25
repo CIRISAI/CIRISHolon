@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # KT's planted faults (src/kt.rs, tests/kt.rs): each one must turn a test of tests/kt.rs red.
 #
-# usage: CARGO_TARGET_DIR=<target dir> [SLOT=<slot wrapper>] engine/crates/holon-reason-train/plants_kt.sh
+# usage: CARGO_TARGET_DIR=<target dir> [SLOT=<slot wrapper>] [ONLY="<name> <name> ..."] engine/crates/holon-reason-train/plants_kt.sh
+#
+# ONLY, when set, runs the named faults alone (after the unmutated copy) and the count is of those.
 #
 # For each fault: the crate is copied to a scratch directory under $CARGO_TARGET_DIR/plants_kt (with the engine's
 # rust-toolchain.toml and the workspace's release profile), one mutation is applied (an exact string that must occur
@@ -60,6 +62,7 @@ N=0
 CAUGHT=0
 plant() {
   local name="$1" file="$2" old="$3" new="$4"
+  if [ -n "${ONLY:-}" ] && [[ " $ONLY " != *" $name "* ]]; then return 0; fi
   N=$((N + 1))
   fresh
   mutate "$file" "$old" "$new"
@@ -105,6 +108,34 @@ plant d-context src/kt.rs \
 plant e-bar-order src/kt.rs \
   'let (m, se, r) = ntable::paired(table, sum);' \
   'let (m, se, r) = ntable::paired(sum, table);'
+# (f) the ablation zeroes w0 in place of W
+plant f-zero-w-w0 src/kt.rs \
+  'for v in &mut tb.x[o[4]..o[5]] {' \
+  'for v in &mut tb.x[o[5]..o[6]] {'
+# (f) the ablation leaves W's last number
+plant f-zero-w-short src/kt.rs \
+  'for v in &mut tb.x[o[4]..o[5]] {' \
+  'for v in &mut tb.x[o[4]..o[5] - 1] {'
+# (g) the table counted on the first 6,144,000 bytes
+plant g-counted-2first src/kt.rs \
+  'ntable::count_mode(valid, Mode::First(FIRST), c)' \
+  'ntable::count_mode(valid, Mode::First(2 * FIRST), c)'
+# (g) the wiring draws its windows on the whole file
+plant g-rest-whole src/kt.rs \
+  'Wiring { table: counted(valid, c), rest: rest(valid), c, zero }' \
+  'Wiring { table: counted(valid, c), rest: Text { bytes: valid.bytes.clone(), source: valid.source, offset: valid.offset }, c, zero }'
+# (g) the wiring's offsets at one byte of context fewer
+plant g-item-context src/kt.rs \
+  'offsets(&self.table, &w, self.c)' \
+  'offsets(&self.table, &w, self.c - 1)'
+# (g) the wiring ignores --zero
+plant g-zero-ignored src/kt.rs \
+  'if self.zero {' \
+  'if false && self.zero {'
+# (g) 401 scoring starts
+plant g-score-starts src/kt.rs \
+  'score_starts(score.bytes.len(), 400)' \
+  'score_starts(score.bytes.len(), 401)'
 
 rm -rf "${ROOT:?}/target" "${WORK:?}"
 echo "$CAUGHT of $N caught"

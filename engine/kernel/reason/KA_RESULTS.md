@@ -34,10 +34,15 @@ D=48 on the table: 1.5049 bits; table less KA 0.0073 +- 0.0009 (ratio 8.41); G(K
 D=36 alone (no table, the same windows): 2.1207 bits; it less D=36 on the table 0.6118 +- 0.0099 (ratio 62.06)
 D=36 alone against the table: the table under it by 0.6086 +- 0.0099; G(alone) - G(table) = 0.0479 +- 0.0250 (ratio 1.92)
 G(D=36 on the table) - G(D=36 alone) = -0.0430 +- 0.0250 (ratio -1.72)
+D=96 on the table: 1.5085 bits; table less KA 0.0036 +- 0.0005 (ratio 7.22); G(KA) - G(table) = 0.0045 +- 0.0010 (ratio 4.31)
+D=96 against D=48 on the table: D=48 under D=96 by 0.0037 +- 0.0006 (ratio 6.49); G(D=96) - G(D=48) = -0.0053 +- 0.0013
 ```
 
 At 1,500 steps an arm of width 36 alone is 0.61 bits over the table it is set on; on the table it is under the table.
-What the arm adds grows with its width: 0.0003, 0.0032 and 0.0073 bits at 24, 36 and 48.
+What the arm adds grows with its width from 24 to 48: 0.0003, 0.0032 and 0.0073 bits. At 96 it adds 0.0036, less
+than at 48: at 1,500 steps of F2's recipe the widest arm is the less trained one (D = 96's cell was made after the
+02:11 UTC restart, `/home/user/runs/ka/read_f96t.txt` and `read_f96_vs_f48.txt`; its training losses at steps 1,200
+and 1,225 equal those the run cut by the restart printed, 1.497 and 1.483).
 
 ## The cells
 
@@ -48,6 +53,11 @@ What the arm adds grows with its width: 0.0003, 0.0032 and 0.0073 bits at 24, 36
 | D = 36 on the table | 49,011 | 54,792; 73,152 | 1.5089 | 0.0032 +- 0.0006 | -0.0017 | 1.5175 | 1.127 | f318db91... |
 | D = 48 on the table | 81,475 | 89,184; 113,664 | 1.5049 | 0.0073 +- 0.0009 | 0.0031 | 1.5202 | 1.491 | 2d625409... |
 | D = 36 alone | 49,011 | 54,792; 73,152 | 2.1207 | -0.6086 +- 0.0099 | 0.0413 | 8.0038 | 1.304 | 8941cab9... |
+| D = 96 on the table (no bar) | 291,971 | 307,392; 356,352 | 1.5085 | 0.0036 +- 0.0005 | -0.0022 | 1.5320 | 5.313 * | d299c632... |
+
+\* D = 96's seconds a step were read on the processor after the restart (Intel Xeon @ 2.80GHz, model 85, stepping 7)
+at a load of 11 to 17 on 4 cores; the other cells' on the processor before it (Intel Xeon @ 2.10GHz) at a lighter
+load. The two columns are readings on two processors and are not compared.
 
 Bands `m(1..8), m(9..32), m(33..64), m(65..128)` (KP's, as `kn place` forms them): table 1.8962, 1.4753, 1.5040,
 1.4820; D = 24 1.8941, 1.4759, 1.5033, 1.4817; D = 36 1.8947, 1.4753, 1.5016, 1.4770; D = 48 1.8932, 1.4747, 1.4971,
@@ -108,7 +118,14 @@ ka-d24 table                                               # 1.512135718 both wa
 ka-d<D> train --seed 9 --table --steps 1500 --out /home/user/runs/ka/cells   # D = 24, 36, 48 (/home/user/runs/ka/cells.sh)
 ka-d36 train --seed 9 --steps 1500 --out /home/user/runs/ka/cells            # D = 36 alone
 ka-d<D> read --a cells/arm_f<D>t.s9.1500.places --b table_c5.places --bar <D>
+ka-d96 train --seed 9 --table --steps 1500 --out /home/user/runs/ka/cells   # D = 96, no bar (/home/user/runs/ka/cells2r.sh, job ag-ka-cells2-r)
+ka-d96 read --a cells/arm_f96t.s9.1500.places --b table_c5.places            # no --bar: printed with no bar
 ```
+
+Not read: D = 24 and D = 36 on the table at 6,000 steps (`--recipe-steps 6000`). The restart at 02:11 UTC cut the
+first job (ag-ka-cells2) inside D = 96's cell; the job made again (ag-ka-cells2-r) made D = 96 and is training D = 24
+at 6,000 steps (about 2 s a step at a load of 17 to 24 on 4 cores), then D = 36; their logs and places land in
+`/home/user/runs/ka/cells/f24t.r6000.log` and `f36t.r6000.log` and are read by the same `ka read` with no bar.
 
 ## Tests and planted faults
 
@@ -131,6 +148,14 @@ ka-d<D> read --a cells/arm_f<D>t.s9.1500.places --b table_c5.places --bar <D>
   192-wide weights, and `turn_scale_angle_and_common_position`, whose arm (c) direction at a narrow width has
   `gradient . u` of 2.8e-4, where the loss's f32 rounding swamps the quotient (the error grows as `h` falls: 7.4e-3,
   1.7e-2, 5.8e-2).
+  The first run of the suite (job ag-ka-suite, on the processor before the restart) was green for no feature, d24,
+  d36 and d48 at every binary and for d96 at `lib`, `arm_e`, `arm_f` and `f2r` when the restart cut it. Made again
+  from its start on the processor after the restart (job ag-ka-suite-r, logs `/home/user/targets/ka/suite_ka_r/`):
+  green for no feature at every binary (`pins` among them: arms (a), (b) and (f) after 25 steps equal their pins on
+  this processor), for d24 and d36 at every binary, and for d48 through `kproc` at 07:26 UTC. Its remaining items (d48
+  `ntable`, `origin`, `pins`; every d96 binary) wait for a slot at a load of 30 to 36 on 4 cores; their lines land
+  in `/home/user/sched/logs/ag-ka-suite-r.log`. d96's `flags`, `gradient`, `ka`, `kproc`, `ntable`, `origin` and
+  `pins` have no green line on either processor at 07:26 UTC.
 
 ## Credits
 

@@ -245,7 +245,7 @@ stepping 7) is made by this lane.
 
 ## Tests and plants
 
-`tests/ntable.rs`, 11 of 11 green: (a) `p_c` against the definition in exact integers on a made text, 133,632
+`tests/ntable.rs`, 11 of 11 green (also on the 2.80 GHz processor after the restart, `RUSTFLAGS="-C target-cpu=native"`, at commit `3a4a450c8`): (a) `p_c` against the definition in exact integers on a made text, 133,632
 probabilities within 1e-12 (the bound derived in the file's head), the exact values summing to 1 and the f64 values
 to 1 within 1e-12; (b) changing every byte outside a window leaves its bits unchanged bit for bit; (c) the table is
 the same whatever scoring text is given, and the counts at length `l` on `N` contiguous bytes sum to `N - l` (and to
@@ -258,7 +258,7 @@ them (`ntable::kn_bar`, `kp_bar`, `verdict`, `is_kn_bar_cell`, `gain`): on made 
 3.01 is met, the difference is the arm's bits less the table's (the reverse misses), KN's cell is 5 bytes on the first
 `FIRST` bytes and `FIRST` is `RECIPE.steps x RECIPE.batch x T`, and `G` is formed again from the places in the test's
 own loop; (k) the second draw: 400 windows in range, none meeting ORIGIN-1's or each other, the same on a second call.
-`plants_kn.sh` holds PLANTS_N planted faults, one or more for each test: PLANTS_LINE
+`plants_kn.sh` holds 22 planted faults, one or more for each test: 22 of 22 caught (queue job `ag-kn-plants2-r` at commit `3a4a450c8`, on the 2.80 GHz processor after the restart; log copied to `/home/user/runs/kn/plants.txt`). Plant j-threshold moves the bar from a ratio over 3 to a ratio over 0.3 and j-order takes the difference the table less the arm; test (j) catches both.
 
 ## Commands
 
@@ -282,7 +282,7 @@ The printed lines are in `/home/user/runs/kn/` (`windows.txt`, `score.txt`, `pla
 commit `90236eef24f0cc3ba40fd35e3b568fc465332915`; `pursuit` at `52676540a86e4344829ab15b52dac3ddcbbb3419`, which adds
 the cut by contexts and changes nothing the earlier reads use. `score`, `place` and `second` ran at
 `c6fcb2f2ec0c47f5b2466ddfa52bfc61096b752c`, which moves the bars' arithmetic into `src/ntable.rs`: `score` and `place`
-print every line they printed at `90236eef2`, byte for byte but the timing lines.
+print every line they printed at `90236eef2`, byte for byte but the timing lines. On the 2.80 GHz processor after the restart, rebuilt with `-C target-cpu=native` at `3a4a450c8`, `kn score` prints every line of `score.txt` byte for byte but the three timing lines (the KN bar line included).
 
 ## Not claimed
 

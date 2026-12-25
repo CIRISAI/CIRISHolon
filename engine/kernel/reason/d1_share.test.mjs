@@ -38,11 +38,47 @@ test('S is (P - D) / (P - R), formed here', () => {
   assert.ok(Math.abs(s.other - 0.2) < 1e-12);
 });
 
+// P, R, D from bits alone (counts unused by bar())
+const cls = (i, s, o = 2.0) => ({ bits: { inside: i, start: s, other: o } });
+
 test('the bar: S inside at or over 1/2 and the start share under it', () => {
-  assert.equal(bar({ inside: 0.5, start: 0.49 }), true);
-  assert.equal(bar({ inside: 0.5, start: 0.5 }), false, 'level shares miss');
-  assert.equal(bar({ inside: 0.4999, start: 0.1 }), false, 'under one half misses');
-  assert.equal(bar({ inside: 0.9, start: 0.95 }), false);
+  // P (3, 4), R (1, 2): S inside = (3 - d_i) / 2, S start = (4 - d_s) / 2
+  const P = cls(3.0, 4.0), R = cls(1.0, 2.0);
+  assert.equal(bar(P, R, cls(2.0, 3.02)), true, 'inside 0.5, start 0.49');
+  assert.equal(bar(P, R, cls(2.0, 3.0)), false, 'level shares miss');
+  assert.equal(bar(P, R, cls(2.0002, 3.9)), false, 'under one half misses (0.4999)');
+  assert.equal(bar(P, R, cls(1.2, 1.9)), false, 'inside 0.9, start 1.05: the start share over');
+  assert.throws(() => bar(P, R, cls(2.00001, 3.5)), /four decimals/);
+  assert.throws(() => bar(cls(1.0, 4.0), R, cls(2.0, 3.5)), /no sign/);
+});
+
+test('a share of exactly 1/2 is at 1/2: this machine\'s P against R (b)', () => {
+  // P inside 3.3806, R (b) inside 1.3960: D inside 2.3883 gives (3.3806 - 2.3883) / (3.3806 - 1.3960) = 0.9923 / 1.9846
+  // = 1/2 exactly, which doubles form as 0.4999999999999999. Starts: P 4.4726, R (b) 3.4839, D 4.4000: S start
+  // (0.0726 / 0.9887) = 0.0734, under 1/2.
+  const P = cls(3.3806, 4.4726), R = cls(1.3960, 3.4839);
+  assert.ok((3.3806 - 2.3883) / (3.3806 - 1.3960) < 0.5, 'the doubles\' quotient is under one half: the case tests nothing');
+  assert.equal(bar(P, R, cls(2.3883, 4.4)), true, 'S inside exactly 1/2 missed');
+  assert.equal(bar(P, R, cls(2.3884, 4.4)), false, 'one unit over D: under 1/2');
+  // the start share level with the inside share at exactly 1/2: R start 3.4726 (P - R 1.0000), D start 3.9726
+  assert.equal(bar(P, cls(1.3960, 3.4726), cls(2.3883, 3.9726)), false, 'level shares at exactly 1/2 miss');
+  assert.equal(bar(P, cls(1.3960, 3.4726), cls(2.3883, 3.9727)), true, 'the start share one unit under');
+});
+
+test('every exact half on a grid is MET, one unit of D over it MISSED', () => {
+  // P inside p / 1e4, R inside r / 1e4 with p - r even, D inside (p + r) / 2; the start share held far under
+  let n = 0, under = 0;
+  for (let p = 30000; p < 46000; p += 37) {
+    for (let r = 9000 + (p % 2); r < p - 2; r += 2 * 53) {
+      const d = (p + r) / 2;
+      const P = cls(p / 1e4, 4.4726), R = cls(r / 1e4, 3.4839);
+      if ((P.bits.inside - d / 1e4) / (P.bits.inside - R.bits.inside) < 0.5) under++;
+      assert.equal(bar(P, R, cls(d / 1e4, 4.47)), true, `p ${p} r ${r}`);
+      assert.equal(bar(P, R, cls((d + 1) / 1e4, 4.47)), false, `p ${p} r ${r} d + 1`);
+      n++;
+    }
+  }
+  assert.ok(n > 10000 && under > 100, `${n} cases, ${under} under 1/2 in doubles: the grid tests nothing`);
 });
 
 test('the report: one bar line an arm, on the whole-file P, both Ps printed', () => {
@@ -84,5 +120,5 @@ test('the command line', () => {
   assert.match(out, /D1 bar: arm \(a\): S inside 0\.5000, S at a word's start 0\.2500; .*: MET/);
 });
 
-console.log(`${n} of 6 tests green`);
-if (n !== 6) process.exit(1);
+console.log(`${n} of 8 tests green`);
+if (n !== 8) process.exit(1);

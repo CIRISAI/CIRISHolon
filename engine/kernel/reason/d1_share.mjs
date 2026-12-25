@@ -9,7 +9,7 @@
 // R: the exploring pair's (arms (a) and (b), seed 9, stories), D: the dictionary arms' (seed 1, the walk), each from
 //    the lines "inside N predictions X bits a character" that `f2r split` prints.
 // For each class S = (P - D) / (P - R). The bar: S inside at or over 1/2, and the share at a word's start under the
-// share inside. One line for each arm and each P:
+// share inside, decided in whole units of the inputs' fourth decimal (bar()). One line for each arm and each P:
 //   D1 bar: arm (a): S inside X, S at a word's start Y; bar (S inside at or over 1/2, and the share at a start under
 //   the share inside): MET|MISSED
 // A file without its three classes is refused, as is a split whose prediction counts differ from the others'.
@@ -50,14 +50,35 @@ export function shares(P, R, D) {
   return s;
 }
 
-/** The row's bar on the shares. */
-export function bar(s) {
-  return s.inside >= 0.5 && s.start < s.inside;
+/**
+ * A printed four-decimal value in whole units of 1e-4. Every input is printed with four decimals (`f2r table`,
+ * `f2r split`), so x * 1e4 lies within 2.4e-10 of a whole number for x under 100 (two roundings of a double, each
+ * under 1.2e-16 of 1e6); a value with a fifth decimal lies at least 0.1 from one. 1e-6 sits between the two and
+ * refuses a value that is not four decimals.
+ */
+export function units(x) {
+  const u = Math.round(x * 1e4);
+  if (!(x >= 0 && x < 100) || Math.abs(x * 1e4 - u) > 1e-6) throw new Error(`${x} is not a value of four decimals under 100`);
+  return u;
 }
 
-export function barLine(armTag, s) {
+/**
+ * The row's bar, decided in whole units of 1e-4 so that a share of exactly 1/2 is at 1/2 (in doubles
+ * (3.3806 - 2.3883) / (3.3806 - 1.3960) is 0.4999999999999999). With p, r, d the units of P, R, D and P over R in
+ * both classes: S inside at or over 1/2 iff 2 (p_i - d_i) >= p_i - r_i; the share at a start under the share inside
+ * iff (p_s - d_s)(p_i - r_i) < (p_i - d_i)(p_s - r_s). Products stay under 1e6 * 1e6, whole in doubles.
+ */
+export function bar(P, R, D) {
+  const [pi, ri, di] = [units(P.bits.inside), units(R.bits.inside), units(D.bits.inside)];
+  const [ps, rs, ds] = [units(P.bits.start), units(R.bits.start), units(D.bits.start)];
+  if (pi - ri <= 0 || ps - rs <= 0) throw new Error('the table is not over the exploring pair in a class: S has no sign');
+  return 2 * (pi - di) >= pi - ri && (ps - ds) * (pi - ri) < (pi - di) * (ps - rs);
+}
+
+export function barLine(armTag, P, R, D) {
+  const s = shares(P, R, D);
   return `D1 bar: arm (${armTag}): S inside ${s.inside.toFixed(4)}, S at a word's start ${s.start.toFixed(4)}; ` +
-    `bar (S inside at or over 1/2, and the share at a start under the share inside): ${bar(s) ? 'MET' : 'MISSED'}`;
+    `bar (S inside at or over 1/2, and the share at a start under the share inside): ${bar(P, R, D) ? 'MET' : 'MISSED'}`;
 }
 
 /** Every line the tool prints, from parsed inputs. */
@@ -82,7 +103,7 @@ export function report({ P, Pw, R, D }) {
         `S inside ${s.inside.toFixed(4)}, start ${s.start.toFixed(4)}, other ${s.other.toFixed(4)}`);
     }
   }
-  for (const k of ['a', 'b']) out.push(barLine(k, shares(P, R[k], D[k])));
+  for (const k of ['a', 'b']) out.push(barLine(k, P, R[k], D[k]));
   return out;
 }
 

@@ -474,8 +474,72 @@ fn a_scoring_cut_a_script_at_a_time_joins_to_the_same_lines() {
     }
     let mut joined = Vec::new();
     join(&lab, &dir, &mut |l| joined.push(l)).unwrap();
+    // the command's own path: `u1run join` reads the same files under the same label
+    let a: Vec<String> = ["--code", "code3", "--arm", "a", "--seed", "1", "--steps", "25", "--win", &dir.display().to_string()]
+        .iter()
+        .map(|s| s.to_string())
+        .collect();
+    let mut by_command = Vec::new();
+    join_command(&a, &mut |l| by_command.push(l)).unwrap();
+    assert_eq!(by_command, joined, "u1run join's lines differ from join's");
     let lines: Vec<String> = whole.into_iter().filter(|l| l.starts_with("U1 ")).collect();
     assert_eq!(lines.len(), 8);
     assert_eq!(joined, lines, "the joined lines differ from one process's");
     assert!(score_john(&mut Tiny { w: 128 }, &lab, &held, &blocks, Some("Latin"), None, &mut |_| {}).is_err());
+}
+
+// ---------------------------------------------------------------- the command's own path, on the real files
+
+#[test]
+fn the_command_trains_on_the_training_text_alone_and_scores_its_own_weights() {
+    for code in ["utf8", "code3"] {
+        let Some(mut spec) = real_spec(code, "a") else { return };
+        spec.steps = 1;
+        spec.john = false;
+        spec.out = common::scratch(&format!("u1run_command_{code}"));
+        let mut log = Vec::new();
+        command(&spec, &mut |l| log.push(l)).unwrap();
+        // the stream the command trained on is the training text's, of the length the test forms: its bytes under
+        // utf8, three units a character under code3
+        let train = std::fs::read_to_string(&spec.train).unwrap();
+        let want = match spec.code {
+            Code::Utf8 => train.len(),
+            Code::Code3 => 3 * train.chars().count(),
+        };
+        assert!(log.iter().any(|l| l.contains(&format!(", stream {want} symbols, "))), "{code}: the command's stream is not the training text's {want} symbols: {log:?}");
+        // its weights are the trainer's on the training text alone, by the file it wrote and the digest it printed
+        let d = Drawer::new(spec.code, &train, 129);
+        let mut mine = train_on(Arm::Beat, 1, 1, &d, &mut |_| {}, &mut |_| {});
+        let f = spec.out.join(spec.file_name());
+        let wrote = sha256::hex(&std::fs::read(&f).unwrap());
+        assert_eq!(wrote, digest(&mut mine, &format!("command_{code}")), "{code}: the command's weights are not train_on's on the training text");
+        assert!(log.contains(&format!("weights sha256: {wrote}")), "{code}: the printed digest is not the file's");
+        assert!(!log.iter().any(|l| l.starts_with("U1 ")), "{code}: --john no scored John");
+        if spec.code != Code::Utf8 {
+            continue;
+        }
+        // `u1run score` on the weights it wrote, one script, equals score_john on the test's own net, and its windows'
+        // file joins to the same line
+        let win = common::scratch("u1run_command_win");
+        let a: Vec<String> = [
+            "--code", "utf8", "--arm", "a", "--seed", "1", "--steps", "1", "--weights", &f.display().to_string(),
+            "--held", &spec.held.display().to_string(), "--blocks", &spec.blocks.display().to_string(),
+            "--script", "Chinese", "--win", &win.display().to_string(),
+        ]
+        .iter()
+        .map(|s| s.to_string())
+        .collect();
+        let mut by_command = Vec::new();
+        score_command(&a, &mut |l| by_command.push(l)).unwrap();
+        let held = std::fs::read_to_string(&spec.held).unwrap();
+        let blocks = held_blocks(&std::fs::read_to_string(&spec.blocks).unwrap(), &held).unwrap();
+        let lab = Label { code: Code::Utf8, arm: Arm::Beat, seed: 1, steps: 1 };
+        let mut own = Vec::new();
+        score_john(&mut mine, &lab, &held, &blocks, Some("Chinese"), None, &mut |l| own.push(l)).unwrap();
+        let u1 = |v: &[String]| v.iter().filter(|l| l.starts_with("U1 ")).cloned().collect::<Vec<_>>();
+        assert_eq!(u1(&by_command).len(), 1);
+        assert_eq!(u1(&by_command), u1(&own), "u1run score's line differs from score_john's on the same weights");
+        let t = read_windows(&win.join(lab.win_name("Chinese"))).expect("u1run score wrote no windows' file");
+        assert_eq!(line(Code::Utf8, Arm::Beat, 1, 1, "Chinese", &t), u1(&own)[0], "the windows' file does not form the line");
+    }
 }

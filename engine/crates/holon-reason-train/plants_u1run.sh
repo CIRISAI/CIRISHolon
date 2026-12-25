@@ -34,6 +34,9 @@ PLANTS=(
   "a window's bits written to six decimals~t.push_str(&format!(\"{} {} {}\\n\", w.start, c, b));~t.push_str(&format!(\"{} {} {:.6}\\n\", w.start, c, b));"
   "the join leaves English out~for s in &u1::SCRIPTS {~for s in u1::SCRIPTS.iter().skip(1) {"
   "(f)'s prediction read after its own symbol~-(self.pred_probs(j + 1)[win[j + 1] as usize] as f64).ln()~-(self.pred_probs((j + 1 + 3).min(w))[win[j + 1] as usize] as f64).ln()"
+  "the command's training stream with John appended~let mut net = train_on(spec.arm, spec.seed, spec.steps, &p.drawer, &mut |_| {}, say);~let mut net = train_on(spec.arm, spec.seed, spec.steps, &Drawer::new(spec.code, &(String::from_utf8(std::fs::read(&spec.train).unwrap()).unwrap() + &p.held), p.drawer.wlen), &mut |_| {}, say);"
+  "u1run score writes no windows' file~let win = get(\"--win\").map(PathBuf::from);~let win: Option<PathBuf> = None;"
+  "u1run join reads the files of another step count~join(&lab, &dir, say)~join(&Label { steps: 1500, ..lab }, &dir, say)"
 )
 
 copy="$SCRATCH/holon-reason-train"

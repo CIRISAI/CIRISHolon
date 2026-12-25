@@ -31,8 +31,10 @@
 //! build checks the two equal and the first file's packed size equal to the scan's.
 //!
 //! **The discounts** of each length of the first file are set again from its own counts of counts `n1..n4` (the
-//! revised counts of the kept entries) by [`crate::nescape::Disc::from_counts`], with its rule for the cases out of
-//! range; the second file's from its own (the uncut table's plain counts, KE's `disc_raw`).
+//! revised counts of the kept entries) by [`crate::nescape::Disc::of`], with its rule for discounts out of range (kept
+//! as the formula gives them; the plain form at a length only where they would leave some context with `gamma(s) <= 0`,
+//! lane/ke at 94726a7dd); the second file's from its own (the uncut table's plain counts, KE's `disc_raw`).
+//! [`InPlace::discounts`] forms the same rule from a file alone.
 //!
 //! **The reading** ([`dist_with`]): at a place with `h` bytes known, `h >= C`, lengths 0 to `C` are read on the first
 //! file, each by K's formula `p_l = (max(a(s, x) - D(a(s, x)), 0) + gamma(s) p_{l-1}) / a(s)`, `gamma(s) = D1 N1(s) +
@@ -51,7 +53,7 @@
 //!
 //! Arithmetic is f64; counts are u32 and sums u64.
 
-use crate::nescape::{continuation, Disc};
+use crate::nescape::{continuation, Disc, DiscForm};
 use crate::ntable::{self, ctx_key, layout, Level, LevelShape, NTable, Packed, CMAX};
 
 /// The longest context of the second file: plain counts at lengths 0 to 3.
@@ -335,6 +337,19 @@ pub fn cut_with(t: &NTable, kc: &[Level], removed: &[Vec<bool>]) -> Kq {
     Kq { c: t.order(), first, plain, disc, disc_plain }
 }
 
+/// The ablation of the cut's two parts on one removed set (`kq ablate`): `returns` false leaves K's counts of the kept
+/// contexts as they are on the uncut table (the removed contexts leave and give nothing back); `again` false takes the
+/// first file's discounts from K's counts on the uncut table ([`k_counts`]) in place of the first file's own. The
+/// second file and the place rule are the cut's. With both true it is [`cut_with`].
+pub fn cut_ablated(t: &NTable, kc: &[Level], removed: &[Vec<bool>], returns: bool, again: bool) -> Kq {
+    let first = if returns { revise(t, kc, removed) } else { drop_removed(t, kc, removed) };
+    let disc = if again { first.levels.iter().map(Disc::of).collect() } else { kc.iter().map(Disc::of).collect() };
+    let pc = t.order().min(PLAIN_MAX);
+    let plain = t.upto(pc);
+    let disc_plain = plain.levels.iter().map(Disc::of).collect();
+    Kq { c: t.order(), first, plain, disc, disc_plain }
+}
+
 impl Kq {
     pub fn dist(&self, hist: &[u8], out: &mut [f64; 256]) {
         dist_with(&self.first, &self.disc, &self.plain, &self.disc_plain, self.c, hist, out)
@@ -346,7 +361,7 @@ impl Kq {
         let mut d = [0f64; 256];
         (0..crate::train::T)
             .map(|t| {
-                self.dist(&text[start..start + t + 1], &mut d);
+                self.dist(&text[start..=start + t], &mut d);
                 -d[text[start + t + 1] as usize].log2()
             })
             .collect()
@@ -441,7 +456,9 @@ impl InPlace {
     pub fn order(&self) -> usize {
         self.0.dir.len() - 1
     }
-    /// The discounts of each length from the file's own counts of counts.
+    /// The discounts of each length from the file's own counts of counts, by [`Disc::of`]'s rule: the modified form,
+    /// kept when out of range, and the plain form at a length where the kept discounts leave some context of the file
+    /// with `gamma(s) <= 0`.
     pub fn discounts(&self) -> Vec<Disc> {
         (0..=self.order())
             .map(|l| {
@@ -452,9 +469,24 @@ impl InPlace {
                         n[v as usize - 1] += 1;
                     }
                 }
-                Disc::from_counts(n)
+                let d = Disc::from_counts(n);
+                if d.form == DiscForm::OutOfRange && !(0..self.0.dir[l][0]).all(|i| self.gamma(&d, l, i) > 0.0) {
+                    let y = n[0] as f64 / (n[0] as f64 + 2.0 * n[1] as f64);
+                    return Disc { d: [y; 3], n, form: DiscForm::OutOfRangePlain };
+                }
+                d
             })
             .collect()
+    }
+
+    /// `gamma(s)` of context `i` of length `l` in the file under the discounts `d`, in the order [`Disc::gamma`] forms it.
+    fn gamma(&self, d: &Disc, l: usize, i: usize) -> f64 {
+        let (a, b, _) = self.span(l, i);
+        let mut ni = [0u64; 3];
+        for k in a..b {
+            ni[(self.count(l, k).min(3) - 1) as usize] += 1;
+        }
+        d.d[0] * ni[0] as f64 + d.d[1] * ni[1] as f64 + d.d[2] * ni[2] as f64
     }
 }
 

@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 # KZ's planted faults (src/ntree.rs, tests/ntree.rs): each one must turn a test of tests/ntree.rs red.
 #
-# usage: CARGO_TARGET_DIR=<target dir> [SLOT=<slot wrapper>] [ONLY=<plant name>] engine/crates/holon-reason-train/plants_kz.sh
+# usage: CARGO_TARGET_DIR=<target dir> [SLOT=<slot wrapper>] [ONLY=<plant name>] [COPY=<empty or new directory>] engine/crates/holon-reason-train/plants_kz.sh
+#
+# With COPY set, the crate's Cargo.toml, src and tests at the commit (git show HEAD) are written into a one-crate workspace
+# under COPY and every mutation is made there: the worktree is never mutated, so a build or a suite running in the
+# worktree at the same time compiles the committed code (the attacker's finding of 2026-12-25: ag-kz-plant-gamma3
+# mutated src/ntree.rs in place while ag-kz-suite2 compiled in the same worktree).
 #
 # The unmutated tree is run first and must be green. Then for each fault: one or more mutations of src/ntree.rs in
 # place (each an exact string that must occur exactly once, else the script fails), tests/ntree.rs run through the slot
@@ -15,6 +20,14 @@ CRATE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 FILE="$CRATE/src/ntree.rs"
 if [ -z "${SLOT:-}" ] && [ -x /home/user/sched/bin/slot ]; then SLOT=/home/user/sched/bin/slot; fi
 LOGS="$CARGO_TARGET_DIR/plants_kz"
+ROOT="$CRATE/../.."
+if [ -n "${COPY:-}" ]; then
+  ROOT="$COPY"
+  mkdir -p "$COPY/crates/holon-reason-train"
+  printf '[workspace]\nmembers = ["crates/holon-reason-train"]\nresolver = "2"\n\n[profile.release]\ndebug = true\n' > "$COPY/Cargo.toml"
+  (cd "$CRATE" && git archive HEAD Cargo.toml src tests) | tar -x -C "$COPY/crates/holon-reason-train"
+  FILE="$COPY/crates/holon-reason-train/src/ntree.rs"
+fi
 mkdir -p "$LOGS"
 if ! git -C "$CRATE" diff --quiet -- src/ntree.rs tests/ntree.rs; then
   echo "src/ntree.rs or tests/ntree.rs has uncommitted changes: commit them first" >&2
@@ -40,7 +53,7 @@ mutate() {
 }
 
 tests() {
-  (cd "$CRATE/../.." && ${SLOT:+env SLOTS=2 "$SLOT"} env RUSTC_WRAPPER= RUSTFLAGS="-C target-cpu=native" \
+  (cd "$ROOT" && ${SLOT:+env SLOTS=2 "$SLOT"} env RUSTC_WRAPPER= RUSTFLAGS="-C target-cpu=native" \
     CARGO_BUILD_JOBS=2 CARGO_INCREMENTAL=0 bash -c 'ulimit -v 6000000; cargo test --release -p holon-reason-train --test ntree -- --test-threads=1') \
     > "$LOGS/$1.log" 2>&1
 }

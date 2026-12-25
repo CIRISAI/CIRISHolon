@@ -58,6 +58,7 @@
   "67641a238368cd1a2d255c2cf50f02d07c1ea68a1f6bdcbeb4947c30050c478d": "engine/kernel/S3C_RESULTS.md",
   "6dde0e85d5ab58a16615f963fdf9f3f9026260f7318ac326ceb20aa03d13cf51": "engine/crates/holon-baryo/examples/frame_join.rs",
   "710fd7d9c4e20c67477a5047eebad456b8a2e74989b4533d9c3eebadca8b364c": "engine/kernel/S5W_RESULTS.md",
+  "72e606dcd9552293bf15af6e3205b12be046ae730c011947f2aca1f33cf731ca": "engine/kernel/kernel_s5l.wasm",
   "73f4bc99f9953dfd53ad6b48607006592d97b7b03ea2e798a4eac1e0b3c61c86": "engine/crates/holon-baryo/src/lib.rs",
   "74805bcb79112697b98bc66af4b946df8bfdabdb0e1cff1dd21f923d81c204f6": "standard/registry/ladder.earth_moon.json",
   "765bc7d82f930a2a4e13a9502fe5dac3c1d844a2678a88536840d5f6b1c68214": "standard/registry/twin.wm_presence.json",
@@ -72,6 +73,7 @@
   "92258e8e06cdd74207d51062a3b43a8d21292a0b7de09c37554b0fcad46c85cd": "standard/registry/qvm.bit_planes.json",
   "9245ccc57c02dcb62e7bd969226f00f0a75f44c3763fd776285522b8815bb0aa": "standard/registry/reasoning.eleven_plus_one.json",
   "924b0b8e31f139a081f23490bf446b0aa8d88a782cdfa7c94ce13a65e88ffdef": "standard/registry/kernel.stake_s5m.json",
+  "936b190b14764b65828af56689a39fc2b89f0604a697822d4e5c6029b56d9c55": "engine/kernel/S5L_RESULTS.md",
   "951d6d3141a64429bbb1b517b30134bf60a0a0ba74dee2d19a90d608d1ca5195": "standard/registry/cosmos.ledger_wager.json",
   "98ad21888181daf8da9028fe9fc30a17cfa6b85be6c626e4e951c1a2c5170370": "standard/registry/tiers.chemistry.json",
   "9ae7f46aa85b9912b1c5b8d1dc28c8e5cb44aecc1f8b5b90d637f728a42b0013": "engine/crates/holon-baryo/src/walk.rs",
@@ -87,6 +89,7 @@
   "b1769a4f61f446a0f601a9f836adb4b018b910bbcd2cbf3b99a7988315a84da9": "engine/kernel/s5r_runs/b1769a4f61f446a0f601a9f836adb4b018b910bbcd2cbf3b99a7988315a84da9.wasm",
   "b5e6ce8c5084f27c3fc860e7b2e701d81a9c4d862d28cb1a2bd7e90058fec503": "standard/registry/ladder.atoms.json",
   "b708994ac9dc5a8d9bfdc61900be84f68d7e713bccf1fdf21ad5d748e3959404": "conformance/baryo/overshoot1/FRAME_COEFF.md",
+  "b879a8c88392da0029424a307deac284abc640929f32c7aa3db826d25b3ba846": "standard/registry/kernel.water_law.json",
   "bb6a1eb7d317b43e2587a364b6d730980010a2730d45b7bf6dc2133bd9d247b1": "standard/registry/kernel.stake_s5w.json",
   "c038c6f624aa53f69b01ce578deb77aafdb8e023ed80a5d4bd038eac9d7d3373": "standard/registry/qvm.tableau.json",
   "c2d0027e09e3cdded423276c248d611fc6e5b4067aeba3051d57dd14c50c9190": "standard/registry/ladder.the_first_frame.json",
@@ -917,6 +920,84 @@
     "realised": [
      -5,
      132
+    ]
+   }
+  },
+  {
+   "dimension": "holon:claim:v1",
+   "cohort_scope": "federation",
+   "spec": "ciris/hsl/0",
+   "holon": "kernel.water_law",
+   "read": "state/referee",
+   "of": "reader",
+   "reader": "referee",
+   "cut": "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
+   "kind": "bound",
+   "score": 1000000,
+   "declaration": "b879a8c88392da0029424a307deac284abc640929f32c7aa3db826d25b3ba846",
+   "evidence_refs": [
+    "b879a8c88392da0029424a307deac284abc640929f32c7aa3db826d25b3ba846",
+    "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
+    "31cc46bdf62a2402396dcbc4b7d8ed82a5505dc5a86d93eca2f8c1b3df25425a",
+    "72e606dcd9552293bf15af6e3205b12be046ae730c011947f2aca1f33cf731ca",
+    "936b190b14764b65828af56689a39fc2b89f0604a697822d4e5c6029b56d9c55",
+    "ef1d687fba02e7c04bbf0455044a58e7ca7f32b662c7a36dd40d44389384c8bc",
+    "f26701295d61c11c6b817c3ce2f8f17da190176ee3b5c81e7f880c084d17bb76"
+   ]
+  },
+  {
+   "dimension": "holon:claim:v1",
+   "cohort_scope": "federation",
+   "spec": "ciris/hsl/0",
+   "holon": "kernel.water_law",
+   "read": "tables/boot",
+   "of": "reader",
+   "reader": "boot",
+   "cut": "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
+   "kind": "bound",
+   "score": 1000000,
+   "declaration": "b879a8c88392da0029424a307deac284abc640929f32c7aa3db826d25b3ba846",
+   "evidence_refs": [
+    "b879a8c88392da0029424a307deac284abc640929f32c7aa3db826d25b3ba846",
+    "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
+    "31cc46bdf62a2402396dcbc4b7d8ed82a5505dc5a86d93eca2f8c1b3df25425a",
+    "72e606dcd9552293bf15af6e3205b12be046ae730c011947f2aca1f33cf731ca",
+    "936b190b14764b65828af56689a39fc2b89f0604a697822d4e5c6029b56d9c55",
+    "ef1d687fba02e7c04bbf0455044a58e7ca7f32b662c7a36dd40d44389384c8bc",
+    "f26701295d61c11c6b817c3ce2f8f17da190176ee3b5c81e7f880c084d17bb76"
+   ]
+  },
+  {
+   "dimension": "holon:claim:v1",
+   "cohort_scope": "federation",
+   "spec": "ciris/hsl/0",
+   "holon": "kernel.water_law",
+   "read": "columns/record",
+   "of": "reader",
+   "reader": "record",
+   "cut": "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
+   "kind": "bound",
+   "score": 1000000,
+   "declaration": "b879a8c88392da0029424a307deac284abc640929f32c7aa3db826d25b3ba846",
+   "evidence_refs": [
+    "b879a8c88392da0029424a307deac284abc640929f32c7aa3db826d25b3ba846",
+    "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
+    "31cc46bdf62a2402396dcbc4b7d8ed82a5505dc5a86d93eca2f8c1b3df25425a",
+    "72e606dcd9552293bf15af6e3205b12be046ae730c011947f2aca1f33cf731ca",
+    "936b190b14764b65828af56689a39fc2b89f0604a697822d4e5c6029b56d9c55",
+    "ef1d687fba02e7c04bbf0455044a58e7ca7f32b662c7a36dd40d44389384c8bc",
+    "f26701295d61c11c6b817c3ce2f8f17da190176ee3b5c81e7f880c084d17bb76"
+   ],
+   "body": {
+    "bound": [
+     0,
+     1
+    ],
+    "unit": "relative",
+    "basis": "realised",
+    "realised": [
+     -3,
+     811
     ]
    }
   },

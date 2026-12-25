@@ -9,6 +9,10 @@
 # else the script stops) and its test is run through the slot wrapper, taken once for each fault; then the file is
 # restored with `git checkout`. The fault is caught when any test is red. One line a fault, then "N of N caught"; the
 # exit code is 0 only when every fault is caught.
+#
+# PLANTS="<name> <name> ..." runs the unmutated tree and only the faults named (each name must be a plant's, else the
+# script stops before any run); unset, every fault runs. A run of a subset is a whole run for the faults it names: a
+# test added later only adds assertions, so a fault caught before stays caught.
 set -uo pipefail
 
 : "${CARGO_TARGET_DIR:?set CARGO_TARGET_DIR to the cargo target directory of this lane}"
@@ -18,6 +22,11 @@ if [ -z "${SLOT:-}" ] && [ -x /home/user/sched/bin/slot ]; then SLOT=/home/user/
 LOGS="$CARGO_TARGET_DIR/plants_kl"
 mkdir -p "$LOGS"
 cd "$CRATE" || exit 2
+if [ -n "${PLANTS:-}" ]; then
+  for p in $PLANTS; do
+    grep -q -E "^plant (rust|node) $p " "$CRATE/plants_kl.sh" || { echo "PLANTS names $p, which is no plant here" >&2; exit 2; }
+  done
+fi
 for f in src/kl.rs src/u1.rs src/ntable.rs "$BAR/kl_bar.mjs"; do
   git diff --quiet HEAD -- "$f" || { echo "$f has uncommitted changes: commit it first" >&2; exit 2; }
 done
@@ -59,11 +68,13 @@ if ! node_tests unmutated-node; then
   exit 2
 fi
 echo "unmutated tree: green (tests/kl.rs and kl_bar.test.mjs)"
+[ -n "${PLANTS:-}" ] && echo "faults run: $PLANTS"
 
 N=0
 CAUGHT=0
 plant() {
   local kind="$1" name="$2" file="$3" old="$4" new="$5"
+  if [ -n "${PLANTS:-}" ] && ! printf ' %s ' $PLANTS | grep -q -F " $name "; then return 0; fi
   N=$((N + 1))
   mutate "$file" "$old" "$new"
   if "${kind}_tests" "$name"; then

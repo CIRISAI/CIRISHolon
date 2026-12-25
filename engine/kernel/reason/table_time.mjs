@@ -17,6 +17,9 @@
 //       the bar lines of row KW, on the 5-byte table.
 //   node table_time.mjs barkf <time plain.json> <cold plain.json> <time simd128.json> <cold simd128.json>
 //       the bar lines of row KF (REASON R50), on KR's two files.
+//   node table_time.mjs again <text file>...
+//       from the printed files alone (time's, cold's, a bar's): the median, lowest and highest of every line of
+//       readings formed again from the readings that line prints, and every bar line's three among them. Exit 1 when red.
 //
 // Row KF: a table of two files read by Kneser and Ney's reading is named <first file>,<second file> wherever a table
 // stands above. check, time and cold then call the module's kf_ exports (two KNT1 files) or kt_ (two KNT2 trees, a
@@ -429,7 +432,38 @@ function barkf(paths) {
   console.log(`KF bar: ${met(tp) && inside(cp) ? 'MET' : 'MISSED'} (the plain build: the whole distribution a call a byte from the host ${met(tp) ? 'MET' : 'MISSED'}${again(tp)}, the cold time ${inside(cp) ? 'MET' : 'MISSED'})`);
 }
 
+// ---- again ----------------------------------------------------------------------------------------------------
+// The median by what it is, with no sort and no index: the reading with as many readings at or under it as at or over
+// it, itself in both. Rounding keeps order, so the printed readings' median is the median printed, exactly.
+function again(paths) {
+  need(paths[0], 'a text file');
+  const fails = [], formed = new Set(), bars = [];
+  let lines = 0;
+  for (const path of paths) {
+    for (const line of readFileSync(path, 'utf8').split('\n')) {
+      const m = /^c=\d+ .*?(\d+) (?:readings of \d+|fresh instances, the first \d+) bytes: ([\d., ]+?)(?: ms)?; median ([\d.]+) (?:bytes a second|ms) \(lowest ([\d.]+), highest ([\d.]+);/.exec(line);
+      const b = /^K[FW] (?:cold )?bar.*: median ([\d.]+) (?:bytes a second|ms) \((?:lowest )?([\d.]+), (?:highest )?([\d.]+)[;)]/.exec(line);
+      if (b) bars.push([path, b.slice(1, 4).join(' ')]);
+      if (!m) continue;
+      lines++;
+      const xs = m[2].split(', '), n = (f) => xs.filter(f).length;
+      const mid = xs.find((x) => n((y) => +y <= +x) * 2 > xs.length && n((y) => +y >= +x) * 2 > xs.length);
+      const low = xs.find((x) => n((y) => +y >= +x) === xs.length), high = xs.find((x) => n((y) => +y <= +x) === xs.length);
+      const want = `${mid} ${low} ${high}`, got = m.slice(3, 6).join(' ');
+      formed.add(want);
+      if (xs.length !== +m[1]) fails.push(`${path}: ${m[1]} readings named, ${xs.length} printed`);
+      if (want !== got) fails.push(`${path}: median, lowest, highest ${got} printed, ${want} formed from ${m[2]}`);
+    }
+  }
+  for (const [path, b] of bars) if (!formed.has(b)) fails.push(`${path}: the bar line's ${b} is of no line of readings`);
+  if (!lines) fails.push('no line of readings');
+  console.log(`again: ${lines} lines of readings, ${bars.length} bar lines: the medians, the lowest and the highest formed again from the printed readings`);
+  for (const f of fails) console.log(`FAIL ${f}`);
+  console.log(fails.length ? 'RED' : 'GREEN');
+  process.exit(fails.length ? 1 : 0);
+}
+
 const [cmd, ...rest] = process.argv.slice(2);
-const run = { check, time, cold, cold1, bar, barkf }[cmd];
-if (!run) { console.error('usage: table_time.mjs check|time|cold|bar|barkf ...'); process.exit(2); }
+const run = { check, time, cold, cold1, bar, barkf, again }[cmd];
+if (!run) { console.error('usage: table_time.mjs check|time|cold|bar|barkf|again ...'); process.exit(2); }
 run(rest);

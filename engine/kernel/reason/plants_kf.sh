@@ -21,6 +21,10 @@ rust() { CARGO_TARGET_DIR="$TD" cargo test --offline --release -p holon-count-wa
 wasm() { CARGO_TARGET_DIR="$TD/wplain" cargo build --offline --release -p holon-count-wasm --lib --target wasm32-unknown-unknown && cp "$TD/wplain/wasm32-unknown-unknown/release/holon_count_wasm.wasm" "$R/m.wasm"; }
 native() { CARGO_TARGET_DIR="$TD" cargo build --offline --release -p holon-count-wasm --example native_two && cp "$TD/release/examples/native_two" "$R/native_two"; }
 check() { node "$HOST" check "$R/m.wasm" "$TAB" "$KNW" "$WIN" "$SC" $MEAN; }
+# one fault, both judges: red only when the native test panics and the module's check prints FAIL
+twin() { rust "$@" > "$R/a.txt" 2>&1; local a=$?; built_check > "$R/b.txt" 2>&1; local b=$?; cat "$R/b.txt" "$R/a.txt"
+  [ $a -ne 0 ] && grep -q 'panicked at' "$R/a.txt" || { echo "the native test is not red"; return 0; }
+  [ $b -ne 0 ] && grep -q '^FAIL' "$R/b.txt" || { echo "the module's check is not red"; return 0; }; return 1; }
 built_check() { wasm || { echo "BUILD BROKEN"; return 1; }; check; }
 both_check() { wasm && native || { echo "BUILD BROKEN"; return 1; }; "$R/native_two" bits "$TAB" "$WIN" "$R/n.knw" && KNW="$R/n.knw" check; }
 timed() { node "$HOST" time "$R/m.wasm" plain "$TAB" "$SC" "$R/native_two" "$R/time.json" 2000 3000 7; }
@@ -45,11 +49,16 @@ verdicts() {
   verdict 99999 200000 0.5 5 200000 "KF bar: MISSED ($P MISSED$Q, the cold time MET)" &&
   verdict 150000 200000 0.5 100 200000 "KF bar: MISSED ($P MET, the cold time MISSED)"
 }
-item() { SLOTS=2 "$SLOT" bash -c '"$@"' item "$@"; }
+# the printed files read again: time's and cold's own lines, the bar formed from them
+printed() { timed > "$R/p.txt" && cold >> "$R/p.txt" || { cat "$R/p.txt"; echo "FAIL a reading"; return 1; }; node "$HOST" again "$R/p.txt"; }
+barred() { timed > "$R/p.txt" || return 1
+  printf 'KF bar: made up: median 1 bytes a second (lowest 1, highest 1; load 0)\n' >> "$R/p.txt"; ! node "$HOST" again "$R/p.txt" > "$R/q.txt" || { echo "FAIL a bar line of no reading passes"; return 1; }; }
+# a build takes the slot, one an item; the host alone, a second or two of node, does not
+item() { case $1 in rust|wasm|native|built_check|both_check|native_timed|twin) SLOTS=2 "$SLOT" bash -c '"$@"' item "$@";; *) nice -n 19 bash -c '"$@"' item "$@";; esac; }
 export R TD TAB KNW WIN SC MEAN HOST P Q
-export -f rust wasm native check built_check both_check timed native_timed cold verdict verdicts
+export -f twin rust wasm native check built_check both_check timed native_timed cold printed barred verdict verdicts
 echo "== the unmutated tree, $(git rev-parse HEAD)"
-for t in rust wasm native check both_check timed cold verdicts; do
+for t in rust wasm native check both_check timed cold printed barred verdicts; do
   if item "$t" > "$R/out.txt" 2>&1; then echo "unmutated $t: green"; else echo "unmutated $t: RED"; tail -20 "$R/out.txt"; exit 1; fi
 done
 cp "$R/m.wasm" "$R/good.wasm"; cp "$R/native_two" "$R/good_native"
@@ -68,18 +77,14 @@ KQ=the_bits_are_the_trainers_kq
 SUMS=the_distribution_sums_to_one_and_holds_prob
 BAD=a_bad_pair_is_refused_and_its_bytes_stay_the_hosts
 STREAM=a_stream_inside_is_the_stream_by_calls
-plant second-file-at-eight "$NP" $'if h >= c {\n        (c, false)' $'if h >= c {\n        (c.min(PLAIN_MAX), true)' rust $ROWS
-plant second-file-at-eight-wasm "$NP" $'if h >= c {\n        (c, false)' $'if h >= c {\n        (c.min(PLAIN_MAX), true)' built_check
+plant second-file-at-eight "$NP" $'if h >= c {\n        (c, false)' $'if h >= c {\n        (c.min(PLAIN_MAX), true)' twin $ROWS
 plant place-rule-at-c "$NP" 'if h >= c {' 'if h > c {' rust $ROWS
 plant place-rule-at-three "$NP" '(h, h <= PLAIN_MAX)' '(h, h < PLAIN_MAX)' rust $ROWS
-plant second-file-ignored "$NP" '(h, h <= PLAIN_MAX)' '(h, false)' rust $ROWS
-plant second-file-ignored-wasm "$NP" '(h, h <= PLAIN_MAX)' '(h, false)' built_check
+plant second-file-ignored "$NP" '(h, h <= PLAIN_MAX)' '(h, false)' twin $ROWS
 plant discount-of-the-shorter-length "$NP" 'length_dist(first, l, key, &disc[l], out, &mut ax);' 'length_dist(first, l, key, &disc[l.saturating_sub(1)], out, &mut ax);' rust $ROWS
-plant discount-of-the-shorter-length-prob "$NP" 'length_prob(first, l, key, &disc[l], x, p)' 'length_prob(first, l, key, &disc[l.saturating_sub(1)], x, p)' rust $ROWS
-plant discount-of-the-shorter-length-prob-wasm "$NP" 'length_prob(first, l, key, &disc[l], x, p)' 'length_prob(first, l, key, &disc[l.saturating_sub(1)], x, p)' built_check
+plant discount-of-the-shorter-length-prob "$NP" 'length_prob(first, l, key, &disc[l], x, p)' 'length_prob(first, l, key, &disc[l.saturating_sub(1)], x, p)' twin $ROWS
 plant raw-count-for-the-continuation-count "$NP" 'let mut v = continuation(t);' 'let mut v = t.levels[..c].to_vec();' rust $ROWS
-plant last-byte-skipped "$NP" $'let nf = n as f64;\n    for x in 0..256 {' $'let nf = n as f64;\n    for x in 0..255 {' rust $SUMS
-plant last-byte-skipped-wasm "$NP" $'let nf = n as f64;\n    for x in 0..256 {' $'let nf = n as f64;\n    for x in 0..255 {' built_check
+plant last-byte-skipped "$NP" $'let nf = n as f64;\n    for x in 0..256 {' $'let nf = n as f64;\n    for x in 0..255 {' twin $SUMS
 plant history-of-seven "$TWO" 'let p = self.r.prob(self.st.hist(), b);' 'let h = self.st.hist(); let p = self.r.prob(&h[h.len().saturating_sub(7)..], b);' rust $ROWS
 plant each-builds-own-log2 "$LIB" '-libm::log2(p)' '-p.log2()' rust the_logarithm_is_libms
 plant each-builds-own-log2-wasm "$LIB" '-libm::log2(p)' '-p.log2()' both_check
@@ -96,5 +101,8 @@ plant verdict-by-the-inside-rate "$HOST" "const rate = (t) => t.rates['dist call
 plant verdict-by-the-simd-build "$HOST" 'KF bar: ${met(tp) && inside(cp)' 'KF bar: ${met(ts) && inside(cp)' verdicts
 plant verdict-without-the-cold "$HOST" 'KF bar: ${met(tp) && inside(cp)' 'KF bar: ${met(tp)' verdicts
 plant verdict-silent-on-the-share "$HOST" 'cpu_share < 0.9' 'cpu_share < 0.0' verdicts
+plant median-off-by-one "$HOST" 'sorted(xs)[(xs.length - 1) / 2]' 'sorted(xs)[(xs.length + 1) / 2]' printed
+plant lowest-is-the-first "$HOST" 'lowest: Math.min(...per), highest: Math.max(...per), load' 'lowest: per[0], highest: Math.max(...per), load' printed
+plant bar-line-not-held "$HOST" 'if (!formed.has(b)) fails.push' 'if (false) fails.push' barred
 echo "plants caught: $caught of $total; the tree after: $(git status --porcelain -- crates kernel/reason | wc -l) files changed"
 [ "$caught" -eq "$total" ]

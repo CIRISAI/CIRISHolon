@@ -274,7 +274,7 @@ the chart's `bits` less the base's, both reals in the encoding of section 9 (an 
 is the chart file's. The reader reads every real by its `x` field and ignores white space and the summary line.
 
 **Parameters** are given on the command line (section 10): a real as 16 hexadecimal digits of its f64 bits, a seed as
-16 hexadecimal digits, an integer in decimal, a list comma-separated.
+16 hexadecimal digits in either letter case, an integer in decimal, a list comma-separated.
 
 Every command exits with an error (exit status 2, a message on standard error, no output file written) when a file's
 size does not fit its layout, when two files of one set disagree on `N`, when the text's sha256 differs from the one
@@ -1072,25 +1072,37 @@ command ends without an error. A real is `{"d":<decimal>,"x":"<hex>"}` as E.12 d
 `{"d":[...],"x":[...]}`, a null element `null` in both lists; a quantity this sheet defines as real is written as a real
 even when its value is whole; an integer a JSON integer; a word a JSON string; a boolean `true` or `false`; an absent
 value `null`. **A NaN** is written `{"d":"NaN","x":"7ff8000000000000"}`, whatever operation made it and whatever bits the
-machine holds for it (in a list, `"NaN"` and `"7ff8000000000000"` as the elements). Every field listed is always
-present, `null` where it does not apply. Every line starts `cmd`, `label`,
+machine holds for it (in a list, `"NaN"` and `"7ff8000000000000"` as the elements). **A seed** printed as a
+field of a line (`seed` on the `table` line, and a `seed` field of any other line) is a JSON string of its 16 hexadecimal
+digits in lower case, E.12's form for hexadecimal digits, whatever letter case the command line gave. Every field listed
+is always present, `null` where it does not apply. Every line starts `cmd`, `label`,
 `kind`: `cmd` the command's name, `label` the `--label` given (`null` for a command that takes none), `kind` the line's
 kind; then the fields below in the order written.
 
 **The last two lines.** The `summary`: `command` (the script's base name, then each argument as given with every file
 or directory argument replaced by its base name, joined by single spaces; an argument that is a comma list of files,
 as `between`'s `--files` and `m3`'s `--m1` and `--m2`, is split at its commas, each element replaced by its base name,
-and joined by commas again: `--files stage_00.f32,stage_00.f32`), `inputs` (a list of
+and joined by commas again: `--files stage_00.f32,stage_00.f32`; a seed stands here in the letter case the command line
+gave), `inputs` (a list of
 `{"file":<base name>,"sha256":<hex>}`, `sha256` that of the file's bytes on disk, each input file once, in the order
 first read; a file is known by its path as given, so one path named twice is one entry, at its first place, and two paths are
 two entries though their base names or bytes be equal; the files of a comma list stand in the list's order, whatever
 order the program opens them in; `t6`'s list is given below), `refusals` (an object, cause to
 count, keys in byte order, `{}` when none), `madds` (`Math.round` of section 11's formula for the command at its own
-sizes, evaluated as written, left to right; 0 where section 11 gives 0); for the commands of E.13 also `keys`,
-`keys_refused`, `det_neg`, `inversions` (an object `inv<n>` to count, keys in byte order). The flags of section 2's
-shape are arguments like the others: `command` carries `--stages 16` and `--positions 128`
-where they stood on the command line and nothing where they were absent. Then the `time` line:
+sizes, evaluated as written, left to right; 0 where section 11 gives 0); for the commands of E.13 also `keys`
+(an integer), `keys_refused` (an object, cause to count, keys in byte order, `{}` when none), `det_neg` (an integer),
+`inversions` (an object `inv<n>` to count, keys in byte order, `{}` when none), counted as the next
+paragraph says. The flags of section 2's shape are arguments like the others: `command` carries `--stages 16` and
+`--positions 128` where they stood on the command line and nothing where they were absent. Then the `time` line:
 `seconds`, the wall time, a real. The `time` line is the one line left out of every comparison (T7).
+
+**The counts of keys.** What is refused carries no value and is counted only as refused. `keys` counts every key the
+command forms, refused or not, each once. `keys_refused` counts the refused ones by cause. `det_neg` counts the keys that
+are not refused and have `det = -1`, and `inversions` counts the keys that are not refused at each value of
+`inversions`: a refused key has no `det` and no `inversions` (section E.0, item 1), whatever its cause and however far
+its route ran. So in every summary `keys` equals the sum of the counts of `keys_refused` plus the sum of the counts of
+`inversions`. The keys `compose` forms are listed in E.8. A command of E.13 that forms no key (`rms`, `tab.mjs power`,
+`tab.mjs agree`, `haar.mjs`) writes `0`, `{}`, `0`, `{}`.
 
 **The summary of `t6`.** `t6` runs M1 and M4a, and each of these takes one record file for its two sets (`--ctx`, section
 10): in `t6` it is the planted set's, the set in V6D's place, and the null is read as a control on the same windows'
@@ -1127,7 +1139,7 @@ beside these bytes. Nothing `t6` computes reads the null's `windows.ctx`, its `l
 | | `pair` | `bt`, `word` (`UNDER-PAIR`, `OVER-PAIR`: the process alone against `bt`) |
 | `synth` | `synth` | `set_kind`, `N`, `k`, `sh`, `sha256` (an object, file name to sha256, in the order written) |
 | `t6` | `t6` | `E`, `b`, `A`, `W`, `w0`, `c0` (each `{"maxratio":<real>,"over":<int>}`), `S12` (M1's word), `D_best`, `Lmin`, `bits_diff`, `bits_bound`, `eps`, `Beps`, `n_one`, `m4a` (M4a's word), `m4a_n`, `word` (`GREEN`, `RED`), `cause` |
-| `tab.mjs make` | `table` | `table_kind`, `cos`, `seed`, `rms`, `sha256` |
+| `tab.mjs make` | `table` | `table_kind`, `cos`, `seed` (lower case), `rms`, `sha256` |
 
 **The orders of lines.** `charts`: `stage`, `key`, `place` (the place stages, section 3.4), then a `chart` line for each
 chart:
@@ -1144,7 +1156,8 @@ E.12's, with the fields E.0 lists.
 
 ## 10. Commands
 
-Every real is 16 hexadecimal digits; every seed 16 hexadecimal digits; lists comma-separated. A set is a directory
+Every real is 16 hexadecimal digits; every seed 16 hexadecimal digits, accepted in either letter case; lists
+comma-separated. A set is a directory
 (section 2). A flag not listed for the command, or given twice, is an error.
 
 ```
@@ -1312,8 +1325,8 @@ author's sheet), sections 1 to 14, restated whole as sections E.1 to E.14, and t
 `conformance/omega/KEY_BEAT1_STAKE.md`, section 6, with the paragraph of its gate G12 on the schedule carriers of
 record, restated whole as sections E.15 and E.16.** In E.1 to E.14 nothing is changed but the headings' numbers and, in
 E.3, E.4, E.7 to E.10 and E.13, the counts of positions, which are written in `nT` (section 2) and are the first text's
-numbers at `nT = 256`, and, in E.3, E.7, E.9, E.12 and E.13, the one reading of each place section 15 names as left with
-two. E.15 and E.16 are unchanged: the bars, the nulls and the
+numbers at `nT = 256`, and, in E.2, E.3, E.5, E.7, E.8, E.9, E.12 and E.13, the one reading of each place
+section 15 names as left with two. E.15 and E.16 are unchanged: the bars, the nulls and the
 floors are the stake's, and their numbers of positions, writes and windows are the earlier shape's. Inside E.1 to E.14
 "section n" means section E.n. Inside E.15 and E.16, which are
 the stake's own words, "section n" means the stake's section n: its section 7 is the program of E.1 to E.13, "the
@@ -1414,17 +1427,26 @@ for part E's commands too, `madds` 0, at every shape):
    and an element with no value is `null` in it; a list all of whose elements have no value is that list of nulls.
    A permutation's stats line adds `perm` last (`true`, or its number with `--nperm`), and its twin fields are
    `null`; a line that is no permutation's has no `perm` field.
-5. `compose`: a position whose composition reads a refused key gets the line `{t, refused: "key"}` and the units line
-   reads `null`; per `t`: `e_m`, `beta_m`, `e_t`, `beta_t`, `epsC_t`, `nM2_t`, `dl_t`, `bmin_t`, `tauE_t`,
-   `one_minus_tr`, `m_polar`; the units line, kind `stats`, `units: true`, then `dE`, `rho`, `uE`, `dB`, `rhoB`, `uB`.
+5. `compose`: every line but the last two has kind `stats`, one a position `t` and then the units line. With
+   `--carrier` each of them, the units line and a refused position's line included, carries `carrier` and `amp`: right
+   after `t` on a position's line, right after `kind` on the units line. A position is **refused** when its composition
+   reads a refused key, that is, when `K_(t+s)^q` is refused for some `s = 0 .. L-1` and some `q = 0..3`. A refused
+   position gets the line `{t, refused: "key"}`: after `cmd`, `label` and `kind` it holds `t`, with `--carrier` also
+   `carrier` and `amp`, then `refused`, and no other field. The command forms nothing more for that position: no
+   `POLAR(M_t^q)` is formed for that `t` at any `q`, and nothing of the position is printed beside it (E.8). When any
+   position is refused, `dE`, `rho`, `uE`, `dB`, `rhoB` and `uB` of the units line are each `null`. The word `key` is no
+   cause of refusal and is counted in no field of the summary. A position that is not refused, per `t`: `e_m`, `beta_m`,
+   `e_t`, `beta_t`, `epsC_t`, `nM2_t`, `dl_t`, `bmin_t`, `tauE_t`, `one_minus_tr`, `m_polar`; the units line:
+   `units: true`, then `dE`, `rho`, `uE`, `dB`, `rhoB`, `uB`.
 6. `lags`: one stats line a fit (`fit` the identifying field), fields `r`, `def`, `defw`, `h`, each a list over `k`.
    `between`: one line a key, `aAA`, `aAA_mean`, `aAA_sd`; one line a pair, `l`, `Tst`, `Tdip_lo`, `Tdip_hi`. Twin keys
    of `lags` and `between` have kind `pooled-twin`.
 7. `tab.mjs power` writes one `table` line: `rows`, `cols`, `En`, `taper`, `scores`, `sweeps`, `frob_diff`, `colnorms`
    (the last three `null` without `--scores`), `refused`, `nsurr`, `swin`, `nperm` (`null` where not given), `p`
    (2 .. 33), `Tp`, `maxs`, `nge`. `tab.mjs agree` writes one `agree` line: `N`, `Ab` (`k = 1 .. 33`), `Ab_g` (16
-   lists), `k` (2 .. 32), `kprime`, `L`, `SE`, `zt`. `haar.mjs` writes one `haar` line a `p` (`p`, `mean`, `var`, `zm`,
-   `zv`) and one line `ndraw`, `pmax`, `negdiag`.
+   lists, `g = 0 .. 15`, each over `k = 1 .. 33`), `k` (2 .. 32), `kprime`, `L`, `SE`, `zt`. `haar.mjs` writes one
+   `haar` line a `p` (`p`, `mean`, `var`, `zm`, `zv`) and one line `ndraw`, `pmax`, `negdiag`.
+   `rms` writes one line of kind `stats`: `r`, `sg`.
 8. A QL failure (sixty passes) exits with status 2 and a message naming the key.
 
 **Part E's synthetic tables.** `tab.mjs make --kind <indep|shared3|shared8> [--cos] --seed <seed> --out <file>` writes
@@ -1497,7 +1519,8 @@ Constants used below:
 ### E.2 Generators (64-bit unsigned integers, wrapping)
 
 Every `>>` below is a logical shift; every sum and product wraps modulo `2^64` (in JavaScript: `BigInt` with
-`BigInt.asUintN(64, ...)` after each operation). A seed is given on the command line as 16 hexadecimal digits.
+`BigInt.asUintN(64, ...)` after each operation). A seed is given on the command line as 16 hexadecimal
+digits, in either letter case.
 
 - **SplitMix64.** State `s`, set to the seed. `next()`: `s = s + 0x9E3779B97F4A7C15`; `z = s`;
   `z = (z XOR (z >> 30)) * 0xBF58476D1CE4E5B9`; `z = (z XOR (z >> 27)) * 0x94D049BB133111EB`; return `z XOR (z >> 31)`.
@@ -1708,7 +1731,7 @@ If the Cholesky fails at all three factors, the key is **refused**, cause `kabsc
 When `det = +1`, `e_K = e_R` and `kabsch_factor`, `kabsch_res` (`nr`) and `s_v` are `null`.
 
 The **key** `K` is the result in SO(D). Every quantity of sections 6 to 9 reads `K`, never `R`. `det` is printed for
-every key; each command prints the count of keys with `det = -1`.
+every key that is not refused; each command prints the count of those with `det = -1`.
 
 ### E.6 Quantities of one key
 
@@ -1850,7 +1873,17 @@ On one state file, with a length `L` and positions `t = tlo .. nT - 1 - L`, per 
   `emax_t = max over m of Math.abs(e_t^m)`; when `bmin_t > dl_t`,
   `tauE_t = ((dl_t * (1 + emax_t)) / (bmin_t - dl_t)) + ((4 * C_U) * emax_t)`, else `tauE_t = Infinity`. All five
   printed per `t`.
-- **Printed beside it**, per `t` and `q`: `1 - tr(C_t^q) / 192` and `m(C_t^q, POLAR(M_t^q))` (the second through 5.4).
+- **Printed beside it**, per `t` that is not refused and per `q`: `1 - tr(C_t^q) / 192` and `m(C_t^q, POLAR(M_t^q))`
+  (the second through 5.4).
+- **The keys the command forms**, all of them, each formed once and counted once. First the position keys `K_t'^q` at
+  every `t' = tlo .. nT - 2` and `q = 0..3`, `4 (nT - 1 - tlo)` keys, whichever positions `t` are refused and however many
+  compositions read a key. Then, at each position `t` that is not refused, the four keys `POLAR(M_t^q)`, `q = 0..3`. A
+  position `t` is refused when one of the `4 L` position keys `K_(t+s)^q`, `s = 0 .. L-1`, `q = 0..3`, is refused, in
+  order and reversed alike: that key was formed, so it is in the count of keys once and in the refused keys once, however
+  many positions it refuses. At a refused position no `POLAR(M_t^q)` is formed at any `q`, so none is counted, as a key or
+  as refused, and nothing of the position is printed beside it. A refused `POLAR(M_t^q)` at a position that is not refused
+  is counted once, as refused; its `m(C_t^q, POLAR(M_t^q))` is `null`; it refuses no position and changes no other
+  number. So with `P` positions not refused the count of keys is `4 (nT - 1 - tlo) + 4 P`.
 
 The unit reads `3 x (nT - L - tlo)` differences.
 
@@ -1962,7 +1995,7 @@ Also `negdiag`, the count over all draws of `c` with `Rd[c] < 0`.
 
 Every command writes one file `<out>.jsonl`: one JSON object per line, UTF-8, a line feed after each line. The fields of
 each line are those the sections name, in the order the section names them, plus the identifying fields: `cmd`, the
-`label` given on the command line, `kind` (`position`, `twin`, `lag`, `between`, `pooled-twin`, `compose`, `stats`,
+`label` given on the command line, `kind` (`position`, `twin`, `lag`, `between`, `pooled-twin`, `stats`,
 `table`, `agree`, `haar`, `summary`), and as they apply `t`, `q`, `fit` (`"full"` or the group number), `k`, `w`, `p`,
 `carrier` (the schedule file's name), `amp`, `perm`.
 
@@ -1982,15 +2015,19 @@ each line are those the sections name, in the order the section names them, plus
   section 8 per `t` the lists `e_t^m`, `beta_m`, `e_t`, `beta_t`, `epsC_t`, `nM2_t`, `dl_t`, `bmin_t`, `tauE_t` and the printed pair, then `dE`, `rho`, `uE`, `dB`,
   `rhoB`, `uB`; for section 9 the `h_f(k)`, `l_g`, `Tst`, `Tdip`, `aAA_g`.
 - **The last line** of every file is the `summary`: the command line as given, the sha256 of every input file, the count
-  of keys, of refused keys by cause, of keys with `det = -1`, the count of keys at each value of `inversions`, and the seconds from start to end
-  (wall time, a JSON number; informational).
+  of keys (every key the command forms, refused or not), of refused keys by cause, of keys with `det = -1` among the keys
+  that are not refused, the count of the keys that are not refused at each value of `inversions`, and the seconds from
+  start to end (wall time, a JSON number; informational). A refused key has no `det` and no `inversions`: the count of
+  keys is the refused keys plus the sum over the values of `inversions` (section 9 of this sheet, "The counts of keys").
 
 With `--keys <dir>`, every key `K` is also written to `<dir>/<label>_<kind>_<t or k or w>_<q or fit>[_<carrier>_<amp
 hex>].f64`, `D*D` f64 little-endian row-major.
 
 ### E.13 Commands
 
-Every real parameter is 16 hexadecimal digits (f64 bits); every seed 16 hexadecimal digits; lists are comma-separated.
+Every real parameter is 16 hexadecimal digits (f64 bits); every seed 16 hexadecimal digits, accepted in either letter
+case; lists are comma-separated. A seed printed as a field of a line is in lower case, and the summary's `command`
+holds it as given (section 9 of this sheet).
 
 ```
 node fit.mjs position --x <state> --label <s> --tlo <t> --out <prefix>
@@ -2560,6 +2597,14 @@ Each line is a place where REASON.md is silent or where this sheet chose; the se
 51. **The ranges of the positions** (section E.13) are the least that leave every read of the command one position. Past
     them the command refuses, so that a list written for 256 positions and given at 128 leaves no file.
 52. **Two rules for `N`** (section 2): 16 where part E cuts sixteen groups, 32 where this sheet cuts a set in halves.
+53. **A refused key in the summary's counts** (sections 9, E.5.4, E.12): what is refused carries no value and is counted
+    only as refused. `det_neg` and `inversions` count the keys that are not refused; `keys` counts every key formed;
+    `keys` is the refused keys plus the sum over the values of `inversions`.
+54. **A refused position of `compose`** (section E.0, item 5, and E.8): refused by a position key its composition reads
+    and by nothing else. The command forms nothing more there, no `POLAR(M_t^q)` at any `q`, and the summary counts the
+    keys the command forms: every position key once, and four `POLAR(M_t^q)` at each position that is not refused.
+55. **A printed seed** (sections 2, 9, 10, E.2, E.13) is 16 hexadecimal digits in lower case, as E.12 writes the bits of
+    a real; the command line takes either letter case, and the summary's `command` keeps the one it was given.
 
 ## 14. What changed from the first sheet
 
@@ -2625,7 +2670,12 @@ An author who holds a reader of the first sheet changes exactly these, by sectio
 ## 15. What changed from the second sheet
 
 An author who holds a reader of the second sheet changes exactly these, by section. Everything not listed stands. With
-the new flags absent, one output line of a defined run changes: the `summary` line of `t6`.
+the new flags absent, the output lines of a defined run that change are the `summary` line of `t6` (its `inputs` and its
+`madds`, sections 9 and 11), in every reader, and the lines the list below names, in a reader that took the other
+reading there. The result line of `t6` does not change, and no formula of a measured number changes. A line of the list
+changes in its form, its field names or its counts. The items that reach a measured field are the bits of a NaN, the
+`null`s of `position`'s stats line, the empty lag of `rb` and the series with no term: each says what stands in the
+field. A field that holds a number under both readings holds the same number, but for `cb` and `Lse` at an empty lag.
 
 **Where the second sheet left two readings,** this sheet gives one, at every shape. An author whose reader does otherwise
 changes it, flags or none:
@@ -2637,6 +2687,21 @@ changes it, flags or none:
 - `position`'s stats line: every field on every line, `null` for a group without its flag, a list with null elements for
   a group with it, `perm` last and on a permutation's line alone (section E.0, items 3 and 4);
 - an empty lag of `rb` is `+0.0` (E.7); a series with no term gives `null` (section E.0, item 3);
+- the `agree` line of `tab.mjs agree`: `Ab_g` is 16 lists, one a group, each over `k = 1 .. 33`, and not 33 lists of 16
+  (section E.0, item 7);
+- the lines of `compose`: each line a position has kind `stats`, as the units line has, and not `compose` (section E.0,
+  item 5; E.12; E.13);
+- the lines of `compose` under `--carrier`: each carries `carrier` and `amp`, right after `t` on a position's line and
+  right after `kind` on the units line (section E.0, item 5; E.12);
+- the one line of `rms` before its summary has kind `stats`, and not `rms` (section E.0, item 7; E.12);
+- `keys_refused` in the `summary` line of every command of E.13, `tab.mjs power`, `tab.mjs agree` and `haar.mjs` included,
+  is an object, cause to count, `{}` when none, and not an integer (sections 9, E.12);
+- `det_neg` and `inversions` in the `summary` line of `position`, `compose`, `lags` and `between` count the keys that are
+  not refused (sections 9, E.5.4, E.12);
+- `keys`, `keys_refused`, `refusals`, `det_neg` and `inversions` in the `summary` line of `compose`: no `POLAR(M_t^q)` is
+  formed or counted at a refused position (section E.0, item 5; E.8);
+- `seed` on the `table` line of `tab.mjs make` is in lower case; a seed is accepted in either letter case (sections 2, 9,
+  10, E.2, E.13);
 - the ranges of `tlo`, `len`, `kmax`, `tstep`, `tend`, `pmax` and `--twins`, and `tend`'s cap (E.13);
 - `N` a multiple of 16 for part E and `tab.mjs agree`, of 32 for the rest; one `N` for the files of `between` (section
   2).
@@ -2668,19 +2733,37 @@ The rest, by section:
 - **8.4.** T6, T7 and T8 stand. New: T6-128, T8-128, T7-128, and the earlier shape given by its flags.
 - **9.** The form of a NaN; comma lists, repeated files and digests; the `command` field and the shape's flags; **the
   `inputs` of `t6`: eight files, the null's `windows.ctx` not
-  among them, their order given**; `m6`'s framing `nT - 1`; the `place` line at the place stages.
+  among them, their order given**; `m6`'s framing `nT - 1`; the `place` line at the place stages; the counts of keys;
+  the letter case of a printed seed.
 - **10.** The table of the shape's flags; `--stage` in `0 .. nS - 1`; `t6`'s one record file.
 - **11.** `nS` and `nT` in R1 to R5, R6, R7, R8, R10 and R11, and so in every command's `madds`; `M6(q)`; an arm's
   count; **the `madds` of `t6`, `2 CH + M1 + FIT + 2 M6(1) + M4A + AP`: 54,521,920,068 on T6's sets**, for both authors.
 - **12, E.0.** What of part E is carried to another shape and what is not; `position`'s refusal `no-bar`. In "Part E's
   output", items 3 and 4, position 254 is `nT - 2`: the null rule, the stats line's `t` list `tlo .. nT - 2`, and the
-  lengths of its `delta` and `eps` lists; with the rules on nulls and fields named above.
+  lengths of its `delta` and `eps` lists; with the rules on nulls and fields named above. Items 5 and 7: the kinds and
+  fields of the lines of `compose` and `rms`, a refused position, the lists of `Ab_g`.
 - **E.3, E.4.1, E.4.4, E.7, E.8, E.9, E.10.2.** 255 is `nT - 1`, 254 is `nT - 2`, 253 is `nT - 3`, 256 is `nT`. E.10.1's
   `R` was a parameter and stands. E.15 and E.16 stand at the earlier shape.
-- **E.13.** The new flags on the command lines; the table of ranges.
-- **13.** Decisions 2, 3, 4, 6, 19 and 23 written in `nS` and `nT`; 37 to 52 added.
+- **E.2, E.5.4, E.8, E.12.** The letter case of a seed; `det` and its count for the keys that are not refused; the keys
+  `compose` forms; the counts of the summary, and no line of kind `compose`.
+- **E.13.** The new flags on the command lines; the table of ranges; the letter case of a seed.
+- **13.** Decisions 2, 3, 4, 6, 19 and 23 written in `nS` and `nT`; 37 to 55 added.
 - **Appendix A.** `nT` in A.4 and A.5; A.10 (new).
 - **Appendix B.** B.1 names the NaN.
+
+**What the fourth round changed.** An author who already changed its reader to this sheet as it stood before the fourth
+round changes these three things and no other. They change `summary` lines and the `table` line of `tab.mjs make` alone:
+no measured number changes, and no file but the `.jsonl` that holds such a line. The other sentences this round wrote (the
+kinds and fields of the lines of `compose` and `rms`, the lists of `Ab_g`, the object `keys_refused`) name forms the sheet
+already had, and ask nothing new.
+
+1. **The counts of keys** (section 9, "The counts of keys"; E.5.4; E.12; decision 53). In every summary `det_neg` and
+   `inversions` count the keys that are not refused; `keys` counts every key formed, and equals the refused keys plus
+   the sum over the values of `inversions`.
+2. **A refused position of `compose`** (section E.0, item 5; E.8, "The keys the command forms"; decision 54). No
+   `POLAR(M_t^q)` is formed or counted at a position whose line is `{t, refused: "key"}`.
+3. **A printed seed** (section 9, "A seed"; sections 2, 10, E.2 and E.13; decision 55). It is in lower case, whatever
+   letter case the command line gave; the summary's `command` keeps the argument as given.
 
 ## Appendix A. The bounds of T6 and T8
 

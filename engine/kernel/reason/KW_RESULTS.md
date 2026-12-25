@@ -91,9 +91,9 @@ load 15.7 to 15.9 on the 2.10 GHz processor, with its own host, both ways in the
 
 The container restarted at 02:11 UTC on 2026-12-25 on another processor. The orchestrator then ran this line's own
 commands at 9338884e4 on the idle machine: Intel Xeon at 2.80 GHz (model 85, stepping 7), 4 cores, one thread, not
-pinned, Node v22.24.0, load 0.61 to 1.56, processor time over wall time 1.00 in every WebAssembly reading of the rates. The modules and the
-tables are the same bytes. These readings stand beside the ones above and replace none; the two processors' numbers are
-not compared. The bar is met here as well.
+pinned, Node v22.24.0, load 0.61 to 1.56, processor time over wall time 1.00 for every WebAssembly rate. The modules and the tables are the same
+bytes. These readings stand beside the ones above and replace none; the two processors' numbers are not compared. The
+bar is met here as well.
 
 ```text
 KW bar: the 5-byte table's whole distribution in WebAssembly (plain, a call a byte): median 264060 bytes a second (lowest 252339, highest 267632; load 1.48 1.48 1.48 1.48 1.44 1.44 1.44); bar (at or over 100,000): MET
@@ -201,4 +201,7 @@ stay the host's, which is tested now.
 
 - No phone has run it.
 - Kneser and Ney's reading is not timed here; it is read once KQ's reader of its two files stands.
-- The machine was loaded and gave each reading about half a core; no reading was taken on a quiet one.
+- The bar's own readings were taken on a loaded machine that gave each about half a core. The quiet readings are another
+  processor's, so no reading says what the first processor gives when quiet.
+- No reading resolves what the host's call a byte costs.
+- The whole distribution at each byte of the cold page carries no bar.

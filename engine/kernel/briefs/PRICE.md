@@ -267,6 +267,9 @@ the words, then the `qn` rows, then the `qn` entries of the order.
   P(216), P(288). The reading after frame h = 1, 2, 4, 8, 16, 32:
   `d(h) = sqrt(Σ_m abs(o_A(m, h) − o_U(m, h))² / f64(n5))`, the sum from 0.0 over m ascending, a term
   `(dx·dx + dy·dy) + dz·dz`, R5 not reduced: M5's `fu` over every molecule.
+- `arms5`: `worth5`'s calls from two starts that scratch read, so that the arms' calls are tested bit for bit
+  with no read of `worth5`'s starts: U as `worth5`'s, the starts after 10 and 50 frames, eight frames an arm,
+  read after frames 1, 2, 4, 8; rule 1 with O(288) and P(288), rule 3 with O(216) and P(216).
 
 **B11. The records** (`PINS5Q_SHAPE.md`). After each `q_alloc` call of every script but `worth5`: its return,
 `q_why`, `q_refusals`, `q_digest`, `q_spent`, `q_heldmarks`, `q_over`, and an FNV-1a 64 of the `n5` `afine` bytes
@@ -276,11 +279,15 @@ whose `dir` is 1, 2 or 4: `dir`, the quantity's bits, the count. `worth5`: for e
 64 continued from the offset basis over the 8 little-endian bytes of each `q_alloc` return (as i64), each
 `q_digest`, each `m_frame` return (as i64) and each `m_state_digest`, in call order; at each of the six reads
 the chain, `d(h)`'s bits, `q_spent`, `q_heldmarks` and `q_over` of the last call, `m_transitions`, `m_work`'s
-bits and `m_refusals`; and U's `m_state_digest` at every start and read.
+bits and `m_refusals`; and U's `m_state_digest` at every start and read. `arms5` is recorded as `worth5` is. The
+scripts' records and `arms5`'s are `pins5q.json`; `worth5`'s are `pins5q_w.json`, which `pin5q --worth` writes, so
+that §6's read is one run of the referee and one of the gate. The pins hold a record after every call of a
+script, the readings above among them, and beside each arm's chain the sums Q11 reads.
 
 **B12. The referee.** `Mirror` gains the price in `src/water5/price.rs`, written from this brief and held the
 other way: the rows a vector of structures, the order a library sort on B6's comparison, the spend in `i128`.
-`examples/pin5q.rs` writes `kernel/pins5q.json`; `tests/kernel5q_ref.rs` is Q0.
+`examples/pin5q.rs` writes `kernel/pins5q.json` and, with `--worth`, `kernel/pins5q_w.json`;
+`tests/kernel5q_ref.rs` is Q0.
 
 **B13. The cost's programs.** `step_time5q.mjs`: `worth5(3)`'s start 0 and arm P(216); 8 frames not timed; then
 each `q_alloc(1, s)` and each `m_frame(1)` of 24 frames timed apart. `examples/step_time5q.rs`: the same calls on
@@ -289,7 +296,9 @@ session's running; the medians are read.
 
 ## 5. Done when
 
-`gate5q.mjs`; Q0 is `cargo test --release -p holon-kernel-ref --test kernel5q_ref`.
+`gate5q.mjs`; Q0 is `cargo test --release -p holon-kernel-ref --test kernel5q_ref`. `gate5q.mjs --no-worth`
+leaves `worth5` out of Q1 and does not read Q11: every run before §6's read, and the planted faults' runs,
+use it.
 
 | test | green iff |
 |---|---|

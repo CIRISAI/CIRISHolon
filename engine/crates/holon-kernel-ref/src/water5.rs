@@ -40,6 +40,8 @@ pub mod flow;
 // S5k (kernel/briefs/BENCH.md): the bench on the window's molecules. A child module, so that it reads and writes
 // the fields below as `k_*` reads and writes the kernel's memory. No function of the step is changed by it.
 pub mod bench;
+// S5q (kernel/briefs/PRICE.md): the allocator's price for each composite. A child module, as the bench is.
+pub mod price;
 // S5w (Amendment 26): the window on the folded cube. A child module, so that it reads and writes the fields
 // below as `$m_walk_*` reads and writes the kernel's memory.
 mod walk;
@@ -1130,6 +1132,9 @@ pub struct Mirror {
     /// The bench's words, bins and ice table (`engine/kernel/briefs/BENCH.md`). No step of the window reads
     /// them; `k_steps` reads and writes the window's velocities after the step.
     pub bench: bench::Bench,
+    /// The price's words, rows and order (`engine/kernel/briefs/PRICE.md`). No step of the window reads them;
+    /// `q_alloc` writes the marks `m_alloc` writes.
+    pub price: price::Price,
 }
 
 /// The referee's readings of Amendment 21 item 8.
@@ -1357,6 +1362,7 @@ impl Mirror {
             clock: clock::Clock::new(),
             phase: phase::Phases::new(),
             bench: bench::Bench::new(),
+            price: price::Price::new(),
             inlist: vec![false; N_CAP * N_CAP],
             listed_at: vec![[0.0; 3]; N_CAP],
             report: Report::default(),

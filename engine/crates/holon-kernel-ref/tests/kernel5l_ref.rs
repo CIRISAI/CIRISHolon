@@ -141,12 +141,20 @@ fn l0c_law_0_comes_back() {
     assert!(law1.0 != boot.0 && law1.1 != boot.1 && law1.2 != boot.2, "law 1 is laid");
     assert_eq!(m.l_law(0, 0, h.lf0), 0);
     assert!(read(&m) == boot, "law 0's record after law 1's is not the boot's tables");
-    // the law's column at law 0's reach is the bench's
+    // a column laid after law 1 and law 0 is the boot's, and law 1's is not
+    let mut k = Mirror::new_law(t, &l);
+    k.m_boot();
+    let column = |m: &mut Mirror, nz: i32| {
+        assert_eq!(m.k_column(nz, 22.0, 7.62, 30.0, fnv_bytes(ice_table())), 1);
+        record(m, 1, true)
+    };
     for nz in [2, 10] {
-        let mut k = m.clone();
-        assert_eq!(k.k_column(nz, 22.0, 7.62, 30.0, fnv_bytes(ice_table())), 1);
-        assert_eq!(m.l_column(nz, 22.0, 7.62, 30.0, fnv_bytes(ice_table())), 1);
-        assert_eq!(record(&m, 1, true), record(&k, 1, true), "the column of {nz} cells under law 0");
+        let boot = column(&mut k, nz);
+        assert_eq!(column(&mut m, nz), boot, "the column of {nz} cells under law 0");
+        assert_eq!(m.l_law(1, 0, h.lf1), 0);
+        assert!(column(&mut m, nz) != boot, "the column of {nz} cells under law 1 is law 0's");
+        assert_eq!(m.l_law(0, 0, h.lf0), 0);
+        k.m_boot();
         m.m_boot();
     }
     println!("L0 (c): law 0's record through l_law moves no byte of the tables; its columns are the bench's");

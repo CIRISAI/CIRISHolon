@@ -655,56 +655,6 @@ impl Mirror {
         }
     }
 
-    /// The kernel's `k_column` under the law laid. The kernel's lays a hydrogen at `$m_OH`; the bench's method
-    /// (`bench.rs`) lays it at the constant `OH`, law 0's reach. The refusals and the header are that method's; the
-    /// molecules are laid again at the law's reach, by its lines. At law 0 the two are one by bits.
-    pub fn l_column(&mut self, nz: i32, side: f64, rise: f64, head: f64, fnv: u64) -> i32 {
-        use super::bench::{ice_place, Bond, X2, Y6, Z16};
-        if self.k_column(nz, side, rise, head, fnv) == 0 {
-            return 0;
-        }
-        let (n, scene, floor, ceil) = (self.n5, self.scene5, self.floor5, self.ceil5);
-        self.zero_scene_state();
-        self.n5 = n;
-        self.scene5 = scene;
-        self.side5 = side;
-        self.floor5 = floor;
-        self.ceil5 = ceil;
-        self.ext5 = self.ext_of(&[0]);
-        let (sinh, cosh, reach) = (self.sinh(), self.cosh(), self.oh5);
-        // a vector in whole numbers of (a/2, b/6, c/16), on the window's axes
-        let place = |v: [i32; 3]| {
-            [((v[0] as f64) * side) / 10.0, ((v[2] as f64) * side) / 48.0, ((v[1] as f64) * rise) / 6.0]
-        };
-        let norm = |v: [f64; 3]| {
-            let len = dot(v, v).sqrt();
-            [v[0] / len, v[1] / len, v[2] / len]
-        };
-        for m in 0..n {
-            let (i, j, l, t) = ice_place(m);
-            let o = place([2 * (i as i32) + X2[t], 6 * (j as i32) + Y6[t], 16 * (l as i32) + Z16[t]]);
-            let code = self.bench.ice[128 + m] as usize;
-            let u = [code & 3, (code >> 2) & 3].map(|k| {
-                let b = &self.bench.ice[16 * t + 4 * k..][..4];
-                let [di, dj, dl] = [0, 1, 2].map(|c| b[c] as i8 as i32);
-                norm(place(Bond { di, dj, dl, t: b[3] as usize }.vector(t)))
-            });
-            let b = norm([u[0][0] + u[1][0], u[0][1] + u[1][1], u[0][2] + u[1][2]]);
-            let p = norm(sub(u[0], u[1]));
-            let mut q = [o; 3];
-            for c in 0..3 {
-                q[1][c] = (o[c] + (b[c] * (reach * cosh))) + (p[c] * (reach * sinh));
-                q[2][c] = (o[c] + (b[c] * (reach * cosh))) - (p[c] * (reach * sinh));
-            }
-            let mut r = q;
-            let (cons, mass) = self.shake_row(m);
-            shake(&mut r, &q, &cons, &mass, &mut self.report);
-            self.r5[3 * m..3 * m + 3].copy_from_slice(&r);
-        }
-        self.laid();
-        1
-    }
-
     /// `l_exp(x) -> f64` (B7): S4's exponential.
     pub fn l_exp(&self, x: f64) -> f64 {
         exp_k(x)

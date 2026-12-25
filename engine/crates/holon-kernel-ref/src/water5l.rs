@@ -365,7 +365,7 @@ pub fn run_steps(name: &str, steps: &[Step], t: &Table5, l: &Table5l) -> LRun {
                 m.l_law(k, off, fnv)
             }
             Step::Dimer(k, [x, y, z], good) => m.l_dimer(k, x, y, z, if good { h.lfn } else { h.lfn ^ 1 }),
-            Step::Column(nz, side, rise, head) => m.l_column(nz, side, rise, head, h.fnv),
+            Step::Column(nz, side, rise, head) => m.k_column(nz, side, rise, head, h.fnv),
             Step::Bath(on, t0, tau) => {
                 m.m_set_bath(on, t0, tau);
                 0

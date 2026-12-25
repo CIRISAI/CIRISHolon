@@ -5,11 +5,11 @@ TinyStories-valid (the predictions a 1,500-step run trains on), reads **1.5121**
 scoring windows, against arm (a) at seed 9's **1.6379**: 0.1258 under it, 17.06 standard errors of the paired
 difference a window. It holds 381,747 entries in 3,056,704 bytes and pays 6 multiply-adds and 6 divisions a byte
 for one byte's probability (about 1,536 of each for the 256-way distribution) and about 100 dependent memory reads in
-6 binary searches; it runs at 1,840,666 bytes a second natively on one core here. Arm (a) holds 4,400,248 bytes and
+6 binary searches; it runs at 1,840,666 bytes a second natively on one core of the Xeon at 2.10 GHz this machine
+had before the restart of 02:11 UTC on 2026-12-25. Arm (a) holds 4,400,248 bytes and
 pays 3,588,096 multiply-adds a byte, at least 2,300 times the table's. Against arm (a) at 1,500 steps, seed 9, on
 ORIGIN-1's 400 windows of 128 predictions, the counted tables stand on the frontier; an arm trained longer is not
-read here. Counted on
-the whole training file and cut by whole contexts to arm (a)'s 4,400,248 bytes, a table of 7 bytes of context reads
+read here. Counted on the whole training file and cut by whole contexts to arm (a)'s 4,400,248 bytes, a table of 7 bytes of context reads
 **1.3723**, 0.2656 under arm (a) (38.43 standard errors); cut to arm (b)'s 12,804,360 bytes, a table of 8 bytes of
 context reads **1.3096**, 0.3283 under arm (a) (39.65 standard errors). KN's bar is met. KP's bar is missed: arm (a)'s
 gain from far places over the 5-byte table is 0.0451 +- 0.0187, 2.41 standard errors.
@@ -134,8 +134,8 @@ contexts, **1.3096**, under the uncut 8-byte table's 1.3194 at 67,303,392 bytes.
 contexts by 2 cuts at each budget) was made on these 400 windows, the windows the result is read on; the second draw
 below reads it on 400 others. The cut by entries loses to the cut by contexts at every cell where it removes
 anything. The two cuts are an ablation of the unit removed, on the same tables, budgets and windows. Why the cut by
-entries loses is owed to a run that cuts by entries while keeping each context's uncut `u(s)`. These tables count the whole 19,447,282-byte file, more training bytes than the 3,072,000 predictions
-arm (a) trains on: on the scale they stand at an arm's download, not at its training budget.
+entries loses is owed to a run that cuts by entries while keeping each context's uncut `u(s)`. These tables count the
+whole 19,447,282-byte file, more training bytes than the 3,072,000 predictions arm (a) trains on: on the scale they stand at an arm's download, not at its training budget.
 
 ### The pick read on a second draw
 
@@ -229,7 +229,7 @@ means bit for bit.
 
 ## Speed, native
 
-On this machine (Xeon at 2.10 GHz, 4 cores, load 4.28 at the start with three training runs beside it), one core,
+On this machine before the restart of 02:11 UTC on 2026-12-25 (`Intel(R) Xeon(R) Processor @ 2.10GHz`, 4 cores, load 4.28 at the start with three training runs beside it), one core,
 release build with `-C target-cpu=native`, from the packed file, the 2,000,000-byte scoring text read as one stream
 (each byte's context the up to `c` bytes before it), 200,000 bytes thrown away, then five readings of 1,800,000 bytes:
 
@@ -239,7 +239,9 @@ release build with `-C target-cpu=native`, from the packed file, the 2,000,000-b
 | 5 bytes, 3,056,704 bytes held | median 1,840,666; range 1,691,232 to 1,923,184 | median 599,687; range 593,543 to 685,857 |
 
 On that stream, with contexts crossing the windows' edges, the 3-byte table reads 1.8484 and the 5-byte table 1.4657
-bits a byte. These are native numbers; the WebAssembly number is read by KS's procedure.
+bits a byte. These are native numbers on the processor named; the WebAssembly number is read by KS's procedure. No
+reading on the processor this machine has had since the restart (`Intel(R) Xeon(R) Processor @ 2.80GHz`, model 85,
+stepping 7) is made by this lane.
 
 ## Tests and plants
 
@@ -289,4 +291,4 @@ print every line they printed at `90236eef2`, byte for byte but the timing lines
 - Bits on 128-byte windows, the context cut at each window's first byte, on 400 windows of one scoring text.
 - A table carries no context past its bytes: at 5 bytes it reads nothing six or more bytes back.
 - The pursuit's tables count the whole training file, 19,447,282 bytes, and stand on the scale at an arm's download.
-- The speeds are native on this machine; the WebAssembly and phone numbers are KS's.
+- The speeds are native, on the 2.10 GHz processor; the WebAssembly and phone numbers are KS's.

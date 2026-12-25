@@ -311,6 +311,16 @@ its `README.md`.
   flux, is Hirt and Nichols, "Volume of fluid (VOF) method for the dynamics of free boundaries", J. Comput.
   Phys. 39, 201 (1981), doi:10.1016/0021-9991(81)90145-5. None read, and none of them is claimed as new. The
   flow's own numbers, its slip, its caps and the strength of the squeeze term, are declared in the brief's §3.
+- **The counted tables' method** (`engine/crates/holon-reason-train/src/ntable.rs`;
+  `engine/kernel/reason/KN_RESULTS.md`). `p_c(x | s) = (n(s, x) + u(s) p_{c-1}(x | s')) / (n(s) + u(s))`, blended
+  over every length of context without exclusion, is interpolated Witten-Bell smoothing, the name of Chen and
+  Goodman, "An empirical study of smoothing techniques for language modeling", Proc. ACL 1996, 310, and Computer
+  Speech and Language 13, 359 (1999). Its weight `u(s) / (n(s) + u(s))` is the escape of method C, Moffat,
+  "Implementing the PPM data compression scheme", IEEE Trans. Commun. 38, 1917 (1990), analysed among the
+  zero-frequency methods by Witten and Bell, "The zero-frequency problem: estimating the probabilities of novel
+  events in adaptive text compression", IEEE Trans. Inf. Theory 37, 1085 (1991). Prediction by partial match and
+  its blending of contexts are Cleary and Witten, "Data compression using adaptive coding and partial string
+  matching", IEEE Trans. Commun. 32, 396 (1984). None read; none of it is claimed as new.
 - **The simulator's machinery** is credited row by row in "The exact simulator" below.
 
 ## Bounds and data tested against

@@ -1,0 +1,2394 @@
+diff --git a/engine/crates/holon-kernel-ref/src/lib.rs b/engine/crates/holon-kernel-ref/src/lib.rs
+index a856dcd94..ddde643ba 100644
+--- a/engine/crates/holon-kernel-ref/src/lib.rs
++++ b/engine/crates/holon-kernel-ref/src/lib.rs
+@@ -37,6 +37,9 @@ pub mod water5k;
+ // S5q's scripts on the referee's price, water5::price (kernel/briefs/PRICE.md, B10).
+ #[cfg(not(target_arch = "wasm32"))]
+ pub mod water5q;
++// S5h's scripts on the referee's draw, water5::draw (kernel/briefs/DRAW.md, B12).
++#[cfg(not(target_arch = "wasm32"))]
++pub mod water5h;
+ // BARRINGTON-4 and -5 amendment 1: the twins' transcendentals (uses atom4 and loop1).
+ #[cfg(not(target_arch = "wasm32"))]
+ pub mod bk_trig;
+diff --git a/engine/crates/holon-kernel-ref/src/water5.rs b/engine/crates/holon-kernel-ref/src/water5.rs
+index 3baa8d07f..45e406469 100644
+--- a/engine/crates/holon-kernel-ref/src/water5.rs
++++ b/engine/crates/holon-kernel-ref/src/water5.rs
+@@ -42,6 +42,9 @@ pub mod flow;
+ pub mod bench;
+ // S5q (kernel/briefs/PRICE.md): the allocator's price for each composite. A child module, as the bench is.
+ pub mod price;
++// S5h (kernel/briefs/DRAW.md): a stack's totals carried without its members, and molecules drawn for them. A
++// child module, as the bench is; it reads and writes the walk's fields too.
++pub mod draw;
+ // S5w (Amendment 26): the window on the folded cube. A child module, so that it reads and writes the fields
+ // below as `$m_walk_*` reads and writes the kernel's memory.
+ mod walk;
+@@ -1135,6 +1138,9 @@ pub struct Mirror {
+     /// The price's words, rows and order (`engine/kernel/briefs/PRICE.md`). No step of the window reads them;
+     /// `q_alloc` writes the marks `m_alloc` writes.
+     pub price: price::Price,
++    /// The words, the poses, the extensions and the table of the totals and the draw
++    /// (`engine/kernel/briefs/DRAW.md`). No step of the window reads them.
++    pub hand: draw::Hand,
+ }
+ 
+ /// The referee's readings of Amendment 21 item 8.
+@@ -1363,6 +1369,7 @@ impl Mirror {
+             phase: phase::Phases::new(),
+             bench: bench::Bench::new(),
+             price: price::Price::new(),
++            hand: draw::Hand::new(),
+             inlist: vec![false; N_CAP * N_CAP],
+             listed_at: vec![[0.0; 3]; N_CAP],
+             report: Report::default(),
+diff --git a/engine/crates/holon-kernel-ref/src/water5/draw.rs b/engine/crates/holon-kernel-ref/src/water5/draw.rs
+new file mode 100644
+index 000000000..81460dc24
+--- /dev/null
++++ b/engine/crates/holon-kernel-ref/src/water5/draw.rs
+@@ -0,0 +1,1364 @@
++//! The referee of the totals and the draw (`engine/kernel/briefs/DRAW.md`, brief 6): the `d_*` functions on
++//! [`Mirror`].
++//!
++//! A child of `water5`, so that it reads and writes `Mirror`'s own fields and the walk's as
++//! `src_s5h/9g_hand5.wat` reads and writes the kernel's memory. No function of the step or of the fold is changed
++//! here: `d_place` is the fold's placement with its leaving and its arriving written again.
++//!
++//! The referee holds two things the other way from the kernel (B14). The table is a map by address, where the
++//! kernel has 65,536 slots and a probe. And every column's extension is made whole when `d_begin` first needs it
++//! (once in a process: the record is the same after every beginning), where the kernel makes a removal or an
++//! insertion when a draw first needs it; `nrem`, `nins`, `stop` and `searches` are counted here as the kernel's
++//! bytes stand.
++
++use super::walk::{advance, bits9, interior, stack_of, WStack};
++use super::*;
++use std::collections::BTreeMap;
++use std::sync::{Mutex, OnceLock};
++
++/// The generator's constants (B3).
++pub const GOLD: u64 = 0x9E37_79B9_7F4A_7C15;
++pub const MUL1: u64 = 0xBF58_476D_1CE4_E5B9;
++pub const MUL2: u64 = 0x94D0_49BB_1331_11EB;
++/// The key of the poses (B6).
++pub const ORIENT: u64 = 0x6F72_6965_6E74;
++/// The table's slots and the most records it takes (B4).
++pub const HSLOTS: i32 = 65_536;
++pub const HCAP: i32 = 49_152;
++/// The poses (B6), and the envelope's width in molecules (B7).
++pub const POSES: usize = 64;
++pub const ENVELOPE: i32 = 4;
++/// The quantum of a momentum (amu·Å/ps) and of an energy (kJ/mol) is `2^-30`.
++pub const TWO30: f64 = 1_073_741_824.0;
++pub const TWOM30: f64 = 1.0 / 1_073_741_824.0;
++const TWO53: i64 = 1 << 53;
++const COLUMNS: usize = 81;
++
++// ------------------------------------------------------------------------------------- the generator (B3)
++
++pub fn mix(mut z: u64) -> u64 {
++    z = (z ^ (z >> 30)).wrapping_mul(MUL1);
++    z = (z ^ (z >> 27)).wrapping_mul(MUL2);
++    z ^ (z >> 31)
++}
++
++/// `key(s, X, Y, Z, v)`.
++pub fn key(s: u64, x: i64, y: i64, z: i64, v: i64) -> u64 {
++    let mut k = mix(s.wrapping_add(GOLD));
++    for w in [x as u64, y as u64, z as u64, v as u64] {
++        k = mix((k ^ w).wrapping_add(GOLD));
++    }
++    k
++}
++
++/// `word(k, i) = mix(k + GOLD·(i + 1))`.
++pub fn word(k: u64, i: u64) -> u64 {
++    mix(k.wrapping_add(GOLD.wrapping_mul(i.wrapping_add(1))))
++}
++
++/// The sum of the four 16-bit fields of a word.
++pub fn fields(w: u64) -> i64 {
++    ((w & 0xFFFF) + ((w >> 16) & 0xFFFF) + ((w >> 32) & 0xFFFF) + (w >> 48)) as i64
++}
++
++/// `g(k, i)`: the `i`-th variate of a key, a whole number from −262,140 to 262,140.
++pub fn variate(k: u64, i: u64) -> i64 {
++    (fields(word(k, 2 * i)) + fields(word(k, (2 * i) + 1))) - 262_140
++}
++
++/// `N(x)`: the nearest whole number, ties to even.
++pub fn nearest(x: f64) -> i64 {
++    let r = x.round_ties_even();
++    assert!(r.abs() < 9.0e18, "N of {x:e}");
++    r as i64
++}
++
++// --------------------------------------------------------------------------------------------- the types
++
++/// A stack's totals (B5): its count, its momentum and its kinetic energy in quanta of `2^-30`.
++#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
++pub struct Tot {
++    pub n: i32,
++    pub p: [i64; 3],
++    pub k: i64,
++}
++
++impl Tot {
++    /// Word `t`, 0 to 4: `n`, `PX`, `PY`, `PZ`, `K`.
++    pub fn word(&self, t: usize) -> i64 {
++        match t {
++            0 => self.n as i64,
++            1..=3 => self.p[t - 1],
++            _ => self.k,
++        }
++    }
++}
++
++/// A record of the table (B4).
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub struct Rec {
++    pub tot: Tot,
++    pub visit: i64,
++    pub flags: i32,
++}
++
++/// A column's extension (B6). `rem` and `ins` are whole from `d_begin`; `nrem`, `nins` and `stop` are what the
++/// kernel's bytes hold, which a draw or `d_ext` moves.
++#[derive(Clone, Debug, Default)]
++pub struct Ext {
++    pub rem: Vec<i32>,
++    /// The rows put in: `R5` and `cell`.
++    pub ins: Vec<([[f64; 3]; 3], i32)>,
++    /// The referee's own: each removal's and each insertion's energy.
++    pub rem_e: Vec<f64>,
++    pub ins_e: Vec<f64>,
++    /// The referee's own: the points that passed in each insertion's search (one more entry than `ins` when a
++    /// search found none).
++    pub passed: Vec<u32>,
++    pub nrem: i32,
++    pub nins: i32,
++    pub stop: i32,
++}
++
++/// What a placement did with its changing columns: the referee's own count of each case of B9.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub struct Fates {
++    pub drawn: i32,
++    pub generated: i32,
++    pub table: i32,
++    pub bank: i32,
++}
++
++/// `$HND5` and the regions beside it (B1, B2).
++#[derive(Clone, Debug)]
++pub struct Hand {
++    pub on: bool,
++    pub drefusals: i32,
++    pub dwhy: i32,
++    pub hcap: i32,
++    pub seed: u64,
++    pub draws: i64,
++    pub searches: i64,
++    pub g_tot: Vec<Tot>,
++    pub gsum: [i64; 5],
++    /// `$HORI5`: each pose's two rotated vectors.
++    pub poses: Vec<[[f64; 3]; 2]>,
++    pub ext: Vec<Ext>,
++    /// The table, by `[Z, Y, X]`.
++    pub table: BTreeMap<[i64; 3], Rec>,
++    /// `$HROW5`: the rows of the last draw.
++    pub rows: Vec<WRow>,
++    /// The referee's own: the last placement's cases, and the last leaf `d_heat` read (`L`, `j`, `T`).
++    pub fates: Fates,
++    pub leaf: (i32, i32, f64),
++    /// The referee's planted faults (`tests/kernel5h_ref.rs`); 0 is none.
++    pub plant: u32,
++}
++
++impl Hand {
++    pub(super) fn new() -> Hand {
++        Hand {
++            on: false,
++            drefusals: 0,
++            dwhy: 0,
++            hcap: 0,
++            seed: 0,
++            draws: 0,
++            searches: 0,
++            g_tot: vec![Tot::default(); COLUMNS],
++            gsum: [0; 5],
++            poses: Vec::new(),
++            ext: vec![Ext::default(); COLUMNS],
++            table: BTreeMap::new(),
++            rows: Vec::new(),
++            fates: Fates::default(),
++            leaf: (0, 0, 0.0),
++            plant: 0,
++        }
++    }
++}
++
++/// A signed whole number of 192 bits in three words, the lowest first (B11).
++#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
++pub struct W3(pub [u64; 3]);
++
++impl W3 {
++    pub fn from_i64(v: i64) -> W3 {
++        let s = if v < 0 { u64::MAX } else { 0 };
++        W3([v as u64, s, s])
++    }
++    pub fn add(self, o: W3) -> W3 {
++        let mut out = [0u64; 3];
++        let mut carry = 0u128;
++        for i in 0..3 {
++            let s = (self.0[i] as u128) + (o.0[i] as u128) + carry;
++            out[i] = s as u64;
++            carry = s >> 64;
++        }
++        W3(out)
++    }
++    pub fn neg(self) -> W3 {
++        W3([!self.0[0], !self.0[1], !self.0[2]]).add(W3([1, 0, 0]))
++    }
++    pub fn triple(self) -> W3 {
++        self.add(self).add(self)
++    }
++}
++
++fn tkey(a: [i64; 3]) -> [i64; 3] {
++    [a[2], a[1], a[0]]
++}
++
++fn col_of(a: [i64; 3]) -> usize {
++    ((a[1].rem_euclid(9) * 9) + a[0].rem_euclid(9)) as usize
++}
++
++fn on_cube(a: [i64; 3]) -> bool {
++    (0..POW3_26).contains(&a[0]) && (0..POW3_26).contains(&a[1]) && (0..POW3_25).contains(&a[2])
++}
++
++/// The sums of B5 over rows, in binary64.
++fn sums(rows: &[WRow], plant: u32) -> ([f64; 3], f64) {
++    let (mut s, mut sk) = ([0.0f64; 3], 0.0f64);
++    for row in rows {
++        for k in 0..3 {
++            let w = if plant == 3 {
++                row.v[k]
++            } else {
++                [row.v[k][0] + row.relv[k][0], row.v[k][1] + row.relv[k][1], row.v[k][2] + row.relv[k][2]]
++            };
++            for a in 0..3 {
++                s[a] = s[a] + (MASS[k] * w[a]);
++            }
++            sk = sk + (((0.5 * MASS[k]) * (((w[0] * w[0]) + (w[1] * w[1])) + (w[2] * w[2]))) / ACCEL);
++        }
++    }
++    (s, sk)
++}
++
++/// `tot(rows)` (B5).
++pub fn tot_of(rows: &[WRow]) -> Tot {
++    tot_planted(rows, 0)
++}
++
++fn tot_planted(rows: &[WRow], plant: u32) -> Tot {
++    let (s, sk) = sums(rows, plant);
++    Tot { n: rows.len() as i32, p: [nearest(s[0] * TWO30), nearest(s[1] * TWO30), nearest(s[2] * TWO30)], k: nearest(sk * TWO30) }
++}
++
++/// A row's 320 bytes as the kernel holds them (the fold's row, Amendment 26 item 1).
++pub fn row_bytes(row: &WRow) -> Vec<u8> {
++    let mut b = Vec::with_capacity(320);
++    for reg in [&row.r, &row.v, &row.relv, &row.f] {
++        for k in 0..3 {
++            for c in 0..3 {
++                b.extend_from_slice(&reg[k][c].to_le_bytes());
++            }
++        }
++    }
++    let mo = &row.mol;
++    for v in [mo.coarse, mo.cprev, mo.grp, mo.ins, mo.cell, mo.dwell, mo.afine, 0] {
++        b.extend_from_slice(&v.to_le_bytes());
++    }
++    b
++}
++
++/// A row's `grp`, `cell` and `dwell`.
++pub fn row_marks(row: &WRow) -> (i32, i32, i32) {
++    (row.mol.grp, row.mol.cell, row.mol.dwell)
++}
++
++// --------------------------------------------------------------------------- the energy and the extension
++
++/// The constants of `u(A, B)` (B6).
++struct Field {
++    side: f64,
++    rm2: f64,
++    rc2: f64,
++    inv_rc: f64,
++    qq: [[f64; 3]; 3],
++    eps4: f64,
++    sig2: f64,
++    vljc: f64,
++    fljc: f64,
++}
++
++impl Field {
++    fn new(side: f64, x6: f64, x12: f64) -> Field {
++        let rm = RC + (2.0 * OH);
++        let mut qq = [[0.0f64; 3]; 3];
++        for i in 0..3 {
++            for j in 0..3 {
++                qq[i][j] = (COULOMB * CHARGE[i]) * CHARGE[j];
++            }
++        }
++        Field {
++            side,
++            rm2: rm * rm,
++            rc2: RC * RC,
++            inv_rc: 1.0 / RC,
++            qq,
++            eps4: 4.0 * EPSILON,
++            sig2: SIGMA * SIGMA,
++            vljc: (4.0 * EPSILON) * (x12 - x6),
++            fljc: ((24.0 * EPSILON) * ((2.0 * x12) - x6)) / RC,
++        }
++    }
++
++    /// The lateral image of `a − b`'s x or y.
++    fn image(&self, d: f64) -> f64 {
++        self.side * (d / self.side).round_ties_even()
++    }
++
++    /// `u(A, B)`: the energy of two molecules by the frame's law.
++    fn u(&self, a: &[[f64; 3]; 3], b: &[[f64; 3]; 3]) -> f64 {
++        let (ox, oy, oz) = (a[0][0] - b[0][0], a[0][1] - b[0][1], a[0][2] - b[0][2]);
++        let (sx, sy) = (self.image(ox), self.image(oy));
++        let (px, py) = (ox - sx, oy - sy);
++        if ((px * px) + (py * py)) + (oz * oz) >= self.rm2 {
++            return 0.0;
++        }
++        let mut u = 0.0f64;
++        for i in 0..3 {
++            for j in 0..3 {
++                let dx = (a[i][0] - b[j][0]) - sx;
++                let dy = (a[i][1] - b[j][1]) - sy;
++                let dz = a[i][2] - b[j][2];
++                let r2 = ((dx * dx) + (dy * dy)) + (dz * dz);
++                if r2 >= self.rc2 {
++                    continue;
++                }
++                let inv = 1.0 / r2.sqrt();
++                let r = r2 * inv;
++                let mut e = self.qq[i][j] * ((inv - self.inv_rc) + ((r - RC) / self.rc2));
++                if i == 0 && j == 0 {
++                    let s2 = self.sig2 / r2;
++                    let s6 = (s2 * s2) * s2;
++                    e = e + (((self.eps4 * ((s6 * s6) - s6)) - self.vljc) + ((r - RC) * self.fljc));
++                }
++                u = u + e;
++            }
++        }
++        u
++    }
++
++    /// The squared distance from a point to an oxygen, the lateral image the nearest.
++    fn d2(&self, p: &[f64; 3], o: &[f64; 3]) -> f64 {
++        let (ox, oy, dz) = (p[0] - o[0], p[1] - o[1], p[2] - o[2]);
++        let (px, py) = (ox - self.image(ox), oy - self.image(oy));
++        ((px * px) + (py * py)) + (dz * dz)
++    }
++}
++
++/// What a column's extension is made from: the record's places, its columns, the box and the poses.
++struct Ground<'a> {
++    r: Vec<[[f64; 3]; 3]>,
++    first: &'a [usize],
++    count: &'a [usize],
++    e: f64,
++    floor: f64,
++    ceil: f64,
++    poses: &'a [[[f64; 3]; 2]],
++    field: Field,
++    /// Planted (`tests/kernel5h_ref.rs`): 4 the removal takes the least energy.
++    plant: u32,
++}
++
++impl Ground<'_> {
++    /// The record's rows of the 25 columns round column `c`, ascending (B6).
++    fn neighbourhood(&self, c: usize) -> Vec<usize> {
++        let (a, b) = ((c % 9) as i64, (c / 9) as i64);
++        let mut near = [false; COLUMNS];
++        for j in -2..=2i64 {
++            for i in -2..=2i64 {
++                near[(9 * (b + j).rem_euclid(9) + (a + i).rem_euclid(9)) as usize] = true;
++            }
++        }
++        let mut out = Vec::new();
++        for cc in 0..COLUMNS {
++            if near[cc] {
++                out.extend(self.first[cc]..self.first[cc] + self.count[cc]);
++            }
++        }
++        out
++    }
++
++    /// Column `c`'s extension, whole: four removals and four insertions, or as many as there are.
++    fn extension(&self, c: usize) -> Ext {
++        let hood = self.neighbourhood(c);
++        let (first, g) = (self.first[c], self.count[c]);
++        let mut ext = Ext::default();
++        // the removals
++        let mut gone = vec![false; g];
++        for _ in 0..(ENVELOPE as usize).min(g.saturating_sub(1)) {
++            let mut best: Option<(usize, f64)> = None;
++            for k in 0..g {
++                if gone[k] {
++                    continue;
++                }
++                let mut e = 0.0f64;
++                for &q in &hood {
++                    if q == first + k || (q >= first && q < first + g && gone[q - first]) {
++                        continue;
++                    }
++                    e = e + self.field.u(&self.r[first + k], &self.r[q]);
++                }
++                let better = match best {
++                    None => true,
++                    Some((_, be)) => {
++                        if self.plant == 4 {
++                            e < be
++                        } else {
++                            e > be
++                        }
++                    }
++                };
++                if better {
++                    best = Some((k, e));
++                }
++            }
++            let (k, e) = best.expect("a column has a row that stands");
++            gone[k] = true;
++            ext.rem.push(k as i32);
++            ext.rem_e.push(e);
++        }
++        // the insertions
++        let (a, b) = ((c % 9) as f64, (c / 9) as f64);
++        let mut zs = Vec::new();
++        let mut m = 0.0f64;
++        loop {
++            let z = self.floor + ((m + 0.5) * (self.e / 8.0));
++            if !(z <= self.ceil) {
++                break;
++            }
++            zs.push(z);
++            m += 1.0;
++        }
++        let mut put: Vec<[[f64; 3]; 3]> = Vec::new();
++        for _ in 0..ENVELOPE {
++            let mut best: Option<([[f64; 3]; 3], f64)> = None;
++            let mut passed = 0u32;
++            for i in 1..=6 {
++                let x = (a + (((i as f64) + 0.5) / 8.0)) * self.e;
++                for j in 1..=6 {
++                    let y = (b + (((j as f64) + 0.5) / 8.0)) * self.e;
++                    for &z in &zs {
++                        let p = [x, y, z];
++                        let mut d2 = f64::INFINITY;
++                        for &q in &hood {
++                            let d = self.field.d2(&p, &self.r[q][0]);
++                            if d < d2 {
++                                d2 = d;
++                            }
++                        }
++                        for mol in &put {
++                            let d = self.field.d2(&p, &mol[0]);
++                            if d < d2 {
++                                d2 = d;
++                            }
++                        }
++                        if !(6.25 <= d2 && d2 < 12.25) {
++                            continue;
++                        }
++                        passed += 1;
++                        for pose in self.poses {
++                            let mol = [
++                                p,
++                                [p[0] + pose[0][0], p[1] + pose[0][1], p[2] + pose[0][2]],
++                                [p[0] + pose[1][0], p[1] + pose[1][1], p[2] + pose[1][2]],
++                            ];
++                            let mut e = 0.0f64;
++                            for &q in &hood {
++                                e = e + self.field.u(&mol, &self.r[q]);
++                            }
++                            for other in &put {
++                                e = e + self.field.u(&mol, other);
++                            }
++                            let better = match best {
++                                None => true,
++                                Some((_, be)) => e < be,
++                            };
++                            if better {
++                                best = Some((mol, e));
++                            }
++                        }
++                    }
++                }
++            }
++            ext.passed.push(passed);
++            let Some((mol, e)) = best else {
++                break;
++            };
++            let iz = (((mol[0][2] - self.floor) / self.e).floor().max(0.0).min(3.0)) as i32;
++            put.push(mol);
++            ext.ins.push((mol, (81 * iz) + (c as i32)));
++            ext.ins_e.push(e);
++        }
++        ext
++    }
++}
++
++/// The extensions made in this process, by the hash of what they are made from.
++fn ext_cache() -> &'static Mutex<BTreeMap<u64, Vec<Ext>>> {
++    static CACHE: OnceLock<Mutex<BTreeMap<u64, Vec<Ext>>>> = OnceLock::new();
++    CACHE.get_or_init(|| Mutex::new(BTreeMap::new()))
++}
++
++// ------------------------------------------------------------------------------------------- on the mirror
++
++/// A draw's row before its velocities: its place, its marks, and the dwell it had in the record.
++struct BaseRow {
++    r: [[f64; 3]; 3],
++    grp: i32,
++    cell: i32,
++    dwell: i32,
++    name: u32,
++}
++
++impl Mirror {
++    /// A refusal (B11): `drefusals + 1`, the code in `dwhy`, and −1.
++    fn d_refuse(&mut self, code: i32) -> i32 {
++        self.hand.drefusals += 1;
++        self.hand.dwhy = code;
++        -1
++    }
++
++    /// The hand is on: `walk5 = 1` and `hnd5 = 1`.
++    fn d_on(&self) -> bool {
++        self.walk.on && self.hand.on
++    }
++
++    fn d_field(&self) -> Field {
++        Field::new(self.side5, get_f64(&self.const5, OFF_X6), get_f64(&self.const5, OFF_X12))
++    }
++
++    /// The 64 poses (B6).
++    fn d_poses(&self) -> Vec<[[f64; 3]; 2]> {
++        let ko = key(ORIENT, 0, 0, 0, 0);
++        let (sh, ch) = (get_f64(&self.const5, OFF_SINH), get_f64(&self.const5, OFF_COSH));
++        let h = [[OH * sh, 0.0, OH * ch], [-(OH * sh), 0.0, OH * ch]];
++        let mut out = Vec::with_capacity(POSES);
++        for o in 0..POSES as u64 {
++            let mut q = [0.0f64; 4];
++            for j in 0..4 {
++                q[j] = variate(ko, (4 * o) + j as u64) as f64;
++            }
++            let nq = ((((q[0] * q[0]) + (q[1] * q[1])) + (q[2] * q[2])) + (q[3] * q[3])).sqrt();
++            assert!(nq > 0.0, "pose {o} has no direction");
++            let (a, b, c, d) = (q[0] / nq, q[1] / nq, q[2] / nq, q[3] / nq);
++            let rot = [
++                [(((a * a) + (b * b)) - (c * c)) - (d * d), 2.0 * ((b * c) - (a * d)), 2.0 * ((b * d) + (a * c))],
++                [2.0 * ((b * c) + (a * d)), (((a * a) - (b * b)) + (c * c)) - (d * d), 2.0 * ((c * d) - (a * b))],
++                [2.0 * ((b * d) - (a * c)), 2.0 * ((c * d) + (a * b)), (((a * a) - (b * b)) - (c * c)) + (d * d)],
++            ];
++            let mut pose = [[0.0f64; 3]; 2];
++            for v in 0..2 {
++                for r in 0..3 {
++                    pose[v][r] = ((rot[r][0] * h[v][0]) + (rot[r][1] * h[v][1])) + (rot[r][2] * h[v][2]);
++                }
++            }
++            out.push(pose);
++        }
++        out
++    }
++
++    /// Every column's extension, whole (B14): made once in a process for a record, a box and a planted fault.
++    fn d_extensions(&self) -> Vec<Ext> {
++        let w = &self.walk;
++        let mut b = Vec::with_capacity((72 * w.gen.len()) + 128);
++        for row in &w.gen {
++            for k in 0..3 {
++                for c in 0..3 {
++                    b.extend_from_slice(&row.r[k][c].to_le_bytes());
++                }
++            }
++        }
++        for c in 0..COLUMNS {
++            b.extend_from_slice(&(w.gen_count[c] as u32).to_le_bytes());
++        }
++        for v in [self.side5, self.floor5, self.ceil5] {
++            b.extend_from_slice(&v.to_le_bytes());
++        }
++        b.extend_from_slice(&self.const5[..OFF_FNV0]);
++        b.extend_from_slice(&self.hand.plant.to_le_bytes());
++        let h = fnv_bytes(&b);
++        if let Some(e) = ext_cache().lock().expect("the extensions' cache").get(&h) {
++            return e.clone();
++        }
++        let ground = Ground {
++            r: w.gen.iter().map(|row| row.r).collect(),
++            first: &w.gen_first,
++            count: &w.gen_count,
++            e: self.side5 / 9.0,
++            floor: self.floor5,
++            ceil: self.ceil5,
++            poses: &self.hand.poses,
++            field: self.d_field(),
++            plant: self.hand.plant,
++        };
++        let made: Vec<Ext> = (0..COLUMNS).map(|c| ground.extension(c)).collect();
++        ext_cache().lock().expect("the extensions' cache").insert(h, made.clone());
++        made
++    }
++
++    /// The column's extension made toward `n`, held to `g − 4` and `g + 4`: the count it reaches. `nrem`, `nins`,
++    /// `stop` and `searches` move as the kernel's, which makes a removal or an insertion when it is first asked.
++    fn d_reach(&mut self, c: usize, n: i32) -> i32 {
++        let g = self.walk.gen_count[c] as i32;
++        let e = &mut self.hand.ext[c];
++        if n < g {
++            let need = (g - n).min(ENVELOPE).min(e.rem.len() as i32);
++            while e.nrem < need {
++                e.nrem += 1;
++                self.hand.searches += 1;
++            }
++            g - need
++        } else if n > g {
++            let need = (n - g).min(ENVELOPE);
++            while e.nins < need && e.stop == 0 {
++                if (e.nins as usize) < e.ins.len() {
++                    e.nins += 1;
++                } else {
++                    e.stop = 1;
++                }
++                self.hand.searches += 1;
++            }
++            g + e.nins.min(need)
++        } else {
++            g
++        }
++    }
++
++    /// The rows of the record's column `c` at count `n` (B7, 1); the extension reaches `n`.
++    fn d_stand(&self, c: usize, n: i32) -> Vec<BaseRow> {
++        let w = &self.walk;
++        let (first, g) = (w.gen_first[c], w.gen_count[c]);
++        let ext = &self.hand.ext[c];
++        let gone = if (n as usize) < g { &ext.rem[..g - n as usize] } else { &ext.rem[..0] };
++        let mut out = Vec::with_capacity(n as usize);
++        for k in 0..g {
++            if gone.contains(&(k as i32)) {
++                continue;
++            }
++            let row = &w.gen[first + k];
++            out.push(BaseRow { r: row.r, grp: row.mol.grp, cell: row.mol.cell, dwell: row.mol.dwell, name: row.name });
++        }
++        if (n as usize) > g {
++            for (r, cell) in &ext.ins[..n as usize - g] {
++                out.push(BaseRow { r: *r, grp: -1, cell: *cell, dwell: 1, name: u32::MAX });
++            }
++        }
++        out
++    }
++
++    /// The draw of `(X, Y, Z, n, P, K, visit)` (B7): its rows, or code 11 (the totals are out of the envelope) or
++    /// 12 (they are not drawable). A draw that is made stands in `$HROW5` and counts in `draws`.
++    fn d_draw_rows(&mut self, addr: [i64; 3], t: Tot, visit: i64) -> Result<Vec<WRow>, i32> {
++        let c = col_of(addr);
++        let g = self.walk.gen_count[c] as i32;
++        if !((1..=STACK_MAX as i32).contains(&t.n) && (t.n - g).abs() <= ENVELOPE) {
++            return Err(11);
++        }
++        if self.d_reach(c, t.n) != t.n {
++            return Err(11);
++        }
++        let base = self.d_stand(c, t.n);
++        let n = base.len();
++        assert_eq!(n as i32, t.n);
++        let plant = self.hand.plant;
++        let mt = mass_total();
++        // 2 and 3: the variates, and a rigid motion a molecule
++        let k = key(self.hand.seed, addr[0], addr[1], addr[2], visit);
++        let mut w = vec![[[0.0f64; 3]; 3]; n];
++        for (i, row) in base.iter().enumerate() {
++            let mut u = [[0.0f64; 3]; 3];
++            for s in 0..3 {
++                for a in 0..3 {
++                    u[s][a] = (variate(k, ((9 * i) + (3 * s) + a) as u64) as f64) / MASS[s].sqrt();
++                }
++            }
++            let (mut cc, mut cv) = ([0.0f64; 3], [0.0f64; 3]);
++            for s in 0..3 {
++                for a in 0..3 {
++                    cc[a] = cc[a] + ((MASS[s] * row.r[s][a]) / mt);
++                    cv[a] = cv[a] + ((MASS[s] * u[s][a]) / mt);
++                }
++            }
++            let (mut l, mut ii, mut dds) = ([0.0f64; 3], [[0.0f64; 3]; 3], [[0.0f64; 3]; 3]);
++            for s in 0..3 {
++                let (dd, q) = (sub(row.r[s], cc), sub(u[s], cv));
++                let x = [(dd[1] * q[2]) - (dd[2] * q[1]), (dd[2] * q[0]) - (dd[0] * q[2]), (dd[0] * q[1]) - (dd[1] * q[0])];
++                let d2 = dot(dd, dd);
++                for a in 0..3 {
++                    l[a] = l[a] + (MASS[s] * x[a]);
++                    for b in 0..3 {
++                        ii[a][b] = ii[a][b] + (MASS[s] * ((if a == b { d2 } else { 0.0 }) - (dd[a] * dd[b])));
++                    }
++                }
++                dds[s] = dd;
++            }
++            let om = solve3(ii, l);
++            for s in 0..3 {
++                let dd = dds[s];
++                w[i][s] = [
++                    cv[0] + ((om[1] * dd[2]) - (om[2] * dd[1])),
++                    cv[1] + ((om[2] * dd[0]) - (om[0] * dd[2])),
++                    cv[2] + ((om[0] * dd[1]) - (om[1] * dd[0])),
++                ];
++            }
++        }
++        // 4: the move and the scale
++        let m_all = (t.n as f64) * mt;
++        let pt = [(t.p[0] as f64) * TWOM30, (t.p[1] as f64) * TWOM30, (t.p[2] as f64) * TWOM30];
++        let kt = (t.k as f64) * TWOM30;
++        let mut pr = [0.0f64; 3];
++        for i in 0..n {
++            for s in 0..3 {
++                for a in 0..3 {
++                    pr[a] = pr[a] + (MASS[s] * w[i][s][a]);
++                }
++            }
++        }
++        let v_all = [pt[0] / m_all, pt[1] / m_all, pt[2] / m_all];
++        let mut kp = 0.0f64;
++        for i in 0..n {
++            for s in 0..3 {
++                for a in 0..3 {
++                    w[i][s][a] = if plant == 1 { w[i][s][a] - v_all[a] } else { (w[i][s][a] + ((pt[a] - pr[a]) / m_all)) - v_all[a] };
++                }
++                let q = w[i][s];
++                kp = kp + (((0.5 * MASS[s]) * (((q[0] * q[0]) + (q[1] * q[1])) + (q[2] * q[2]))) / ACCEL);
++            }
++        }
++        let kc = ((0.5 * m_all) * (((v_all[0] * v_all[0]) + (v_all[1] * v_all[1])) + (v_all[2] * v_all[2]))) / ACCEL;
++        if !((kt - kc) >= 0.0 && kp > 0.0) {
++            return Err(12);
++        }
++        let lam = ((kt - kc) / kp).sqrt();
++        let mut v = vec![[[0.0f64; 3]; 3]; n];
++        for i in 0..n {
++            for s in 0..3 {
++                for a in 0..3 {
++                    v[i][s][a] = v_all[a] + (lam * w[i][s][a]);
++                }
++            }
++        }
++        // 5 and 6: the composites, and the rest of a row
++        let mut rows: Vec<WRow> = Vec::with_capacity(n);
++        for (i, b) in base.iter().enumerate() {
++            let mol = Mol {
++                coarse: 1,
++                cprev: 1,
++                grp: b.grp,
++                ins: 0,
++                cell: b.cell,
++                dwell: advance(b.dwell, self.closes5, self.walk.gen_closes),
++                afine: 0,
++                done: 0,
++            };
++            rows.push(WRow { r: b.r, v: v[i], relv: [[0.0; 3]; 3], f: [[0.0; 3]; 3], mol, name: b.name });
++        }
++        let mut done = vec![false; n];
++        for i in 0..n {
++            if done[i] {
++                continue;
++            }
++            let members: Vec<usize> =
++                if base[i].grp >= 0 { (i..n).filter(|&j| base[j].grp == base[i].grp).collect() } else { vec![i] };
++            let (mut pc, mut mc) = ([0.0f64; 3], 0.0f64);
++            for &j in &members {
++                for s in 0..3 {
++                    for a in 0..3 {
++                        pc[a] = pc[a] + (MASS[s] * v[j][s][a]);
++                    }
++                    mc = mc + MASS[s];
++                }
++            }
++            let vc = [pc[0] / mc, pc[1] / mc, pc[2] / mc];
++            for &j in &members {
++                done[j] = true;
++                for s in 0..3 {
++                    for a in 0..3 {
++                        rows[j].v[s][a] = vc[a];
++                        rows[j].relv[s][a] = v[j][s][a] - vc[a];
++                    }
++                }
++            }
++        }
++        // 7: the landing
++        if plant != 1 && tot_planted(&rows, plant) != t {
++            return Err(12);
++        }
++        self.hand.draws += 1;
++        self.hand.rows = rows.clone();
++        Ok(rows)
++    }
++
++    /// A stack is in the window when `Z` is the focus's and `X` and `Y` each stand within 4 of the focus's (B4).
++    fn d_in_window(&self, a: [i64; 3]) -> bool {
++        let f = self.walk.focus;
++        a[2] == f[2] && (a[0] - f[0]).abs() <= 4 && (a[1] - f[1]).abs() <= 4
++    }
++
++    /// `d_begin(seed) -> i32` (B8).
++    pub fn d_begin(&mut self, seed: u64) -> i32 {
++        if !self.walk.on {
++            return self.d_refuse(1);
++        }
++        let plant = self.hand.plant;
++        self.hand = Hand::new();
++        self.hand.plant = plant;
++        self.hand.seed = seed;
++        self.hand.hcap = HCAP;
++        self.hand.poses = self.d_poses();
++        for c in 0..COLUMNS {
++            let a = self.walk.gen_first[c];
++            let t = tot_planted(&self.walk.gen[a..a + self.walk.gen_count[c]], plant);
++            self.hand.g_tot[c] = t;
++            for i in 0..5 {
++                self.hand.gsum[i] += t.word(i);
++            }
++        }
++        self.hand.ext = self.d_extensions();
++        self.hand.on = true;
++        0
++    }
++
++    /// `d_place(X, Y, Z) -> i32` (B9): the fold's placement, each leaving stack drawn, generated, to the table
++    /// or to the bank, and each arriving stack from the bank, drawn from its record, or generated.
++    pub fn d_place(&mut self, x: i64, y: i64, z: i64) -> i32 {
++        if !self.d_on() {
++            return self.d_refuse(1);
++        }
++        if self.steps5 != 8 * self.closes5 {
++            return self.d_refuse(2);
++        }
++        if !interior(x, y, z) {
++            return self.d_refuse(3);
++        }
++        let old = self.walk.focus;
++        let new = [x, y, z];
++        let members = self.w_members();
++        let changing: Vec<bool> = (0..COLUMNS).map(|c| stack_of(c, old) != stack_of(c, new)).collect();
++        for c in 0..COLUMNS {
++            if !changing[c] {
++                continue;
++            }
++            for &m in &members[c] {
++                if self.mol[m].coarse == 0 || self.mol[m].cprev == 0 || self.deg5[m] != 0 {
++                    return self.d_refuse(4);
++                }
++            }
++        }
++        if (0..COLUMNS).any(|c| changing[c] && members[c].len() > STACK_MAX) {
++            return self.d_refuse(6);
++        }
++        // each changing column's case: 0 drawn, 1 generated, 2 to the table (its totals, its visit, whether a
++        // record stood), 3 to the bank
++        let mut fate = vec![0u8; COLUMNS];
++        let mut to_table: Vec<Option<(Tot, i64, bool)>> = vec![None; COLUMNS];
++        let mut fates = Fates::default();
++        for c in 0..COLUMNS {
++            if !changing[c] {
++                continue;
++            }
++            let s = stack_of(c, old);
++            let rec = self.hand.table.get(&tkey(s)).copied();
++            let drawn = match rec {
++                Some(r) if r.tot.n as usize == members[c].len() => {
++                    let rows = self.d_draw_rows(s, r.tot, r.visit).expect("a record's draw is made");
++                    members[c].iter().zip(&rows).all(|(&m, d)| {
++                        let row = self.w_row(m);
++                        bits9(&row.r, &d.r)
++                            && bits9(&row.v, &d.v)
++                            && bits9(&row.relv, &d.relv)
++                            && row.mol.grp == d.mol.grp
++                            && row.mol.cell == d.mol.cell
++                            && row.mol.dwell == d.mol.dwell
++                    })
++                }
++                _ => false,
++            };
++            if drawn && self.hand.plant != 5 {
++                fates.drawn += 1;
++                continue;
++            }
++            if rec.is_none() && self.w_generated(c, &members[c]) {
++                fate[c] = 1;
++                fates.generated += 1;
++                continue;
++            }
++            let rows: Vec<WRow> = members[c].iter().map(|&m| self.w_row(m)).collect();
++            let t = tot_planted(&rows, self.hand.plant);
++            let v = rec.map_or(1, |r| r.visit + 1);
++            let sized = t.p.iter().all(|p| p.abs() < TWO53) && (0..TWO53).contains(&t.k);
++            if sized && self.d_draw_rows(s, t, v).is_ok() {
++                fate[c] = 2;
++                to_table[c] = Some((t, v, rec.is_some()));
++                fates.table += 1;
++            } else {
++                fate[c] = 3;
++                fates.bank += 1;
++            }
++        }
++        if fates.bank > self.walk.cap - self.m_walk_bank() {
++            return self.d_refuse(5);
++        }
++        let fresh = to_table.iter().filter(|t| matches!(t, Some((_, _, false)))).count() as i32;
++        if (self.hand.table.len() as i32) + fresh > self.hand.hcap {
++            return self.d_refuse(10);
++        }
++        let mut new_n = 0usize;
++        for c in 0..COLUMNS {
++            new_n += if changing[c] {
++                let s = stack_of(c, new);
++                match (self.walk.cube.get(&s), self.hand.table.get(&tkey(s))) {
++                    (Some(b), _) => b.rows.len(),
++                    (None, Some(r)) => r.tot.n as usize,
++                    (None, None) => self.walk.gen_count[c],
++                }
++            } else {
++                members[c].len()
++            };
++        }
++        if new_n > self.n_max {
++            return self.d_refuse(7);
++        }
++        // (a) the leaving stacks: to the bank as the fold writes them, to the table as totals
++        for c in 0..COLUMNS {
++            if !changing[c] {
++                continue;
++            }
++            let s = stack_of(c, old);
++            if fate[c] == 3 {
++                let rows: Vec<WRow> = members[c].iter().map(|&m| self.w_row(m)).collect();
++                let was = self.walk.cube.insert(s, WStack { rows, closes: self.closes5, generated: false });
++                assert!(was.is_none(), "a stack of the window was also in the bank");
++                if self.hand.plant != 6 {
++                    self.hand.table.remove(&tkey(s));
++                }
++            } else if let Some((t, v, _)) = to_table[c] {
++                self.hand.table.insert(tkey(s), Rec { tot: t, visit: v, flags: 1 });
++            }
++        }
++        // (b) the new window, columns ascending
++        let mut rows: Vec<WRow> = Vec::with_capacity(new_n);
++        let mut since: Vec<bool> = Vec::with_capacity(new_n);
++        for c in 0..COLUMNS {
++            if !changing[c] {
++                for &m in &members[c] {
++                    rows.push(self.w_row(m));
++                    since.push(self.walk.since[m]);
++                }
++                continue;
++            }
++            let s = stack_of(c, new);
++            if let Some(b) = self.walk.cube.remove(&s) {
++                for mut row in b.rows {
++                    row.mol = Mol {
++                        coarse: 1,
++                        cprev: 1,
++                        grp: row.mol.grp,
++                        ins: 0,
++                        cell: row.mol.cell,
++                        dwell: advance(row.mol.dwell, self.closes5, b.closes),
++                        afine: 0,
++                        done: 0,
++                    };
++                    rows.push(row);
++                    since.push(false);
++                }
++            } else if let Some(r) = self.hand.table.get(&tkey(s)).copied() {
++                for row in self.d_draw_rows(s, r.tot, r.visit).expect("a record's draw is made") {
++                    rows.push(row);
++                    since.push(false);
++                }
++            } else {
++                let a = self.walk.gen_first[c];
++                for k in 0..self.walk.gen_count[c] {
++                    let mut row = self.walk.gen[a + k];
++                    row.mol = Mol {
++                        coarse: 1,
++                        cprev: 1,
++                        grp: row.mol.grp,
++                        ins: 0,
++                        cell: row.mol.cell,
++                        dwell: advance(row.mol.dwell, self.closes5, self.walk.gen_closes),
++                        afine: 0,
++                        done: 0,
++                    };
++                    rows.push(row);
++                    since.push(false);
++                }
++            }
++        }
++        assert_eq!(rows.len(), new_n);
++        // (c) the window, its elements and DEG5; (d) the leg closes; (e) the focus
++        self.w_install(&rows, &since);
++        self.walk.walk_work = self.walk.walk_work + self.work5;
++        for a in 0..3 {
++            self.walk.walk_jg[a] = self.walk.walk_jg[a] + self.jg5[a];
++        }
++        self.walk.legs += 1;
++        self.work5 = 0.0;
++        self.jg5 = [0.0; 3];
++        self.epot5 = 0.0;
++        self.walk.focus = new;
++        self.hand.fates = fates;
++        changing.iter().filter(|&&b| b).count() as i32
++    }
++
++    /// The refusals `d_set` and `d_heat` share after their own: 13 and 14.
++    fn d_away(&self, a: [i64; 3]) -> Option<i32> {
++        if self.d_in_window(a) && self.hand.plant != 2 {
++            return Some(13);
++        }
++        if self.walk.cube.contains_key(&a) {
++            return Some(14);
++        }
++        None
++    }
++
++    /// A record written after the two refusals a new total can still meet: 12 unless it is drawable under its
++    /// visit, 10 if the table is full.
++    fn d_write(&mut self, a: [i64; 3], t: Tot, flags: i32) -> i32 {
++        let rec = self.hand.table.get(&tkey(a)).copied();
++        let v = rec.map_or(1, |r| r.visit + 1);
++        if self.d_draw_rows(a, t, v).is_err() {
++            return self.d_refuse(12);
++        }
++        if rec.is_none() && self.hand.table.len() as i32 == self.hand.hcap {
++            return self.d_refuse(10);
++        }
++        self.hand.table.insert(tkey(a), Rec { tot: t, visit: v, flags });
++        0
++    }
++
++    /// `d_set(X, Y, Z, n, px, py, pz, k) -> i32` (B10).
++    #[allow(clippy::too_many_arguments)]
++    pub fn d_set(&mut self, x: i64, y: i64, z: i64, n: i32, px: i64, py: i64, pz: i64, k: i64) -> i32 {
++        if !self.d_on() {
++            return self.d_refuse(1);
++        }
++        let a = [x, y, z];
++        if !on_cube(a) {
++            return self.d_refuse(3);
++        }
++        if let Some(code) = self.d_away(a) {
++            return self.d_refuse(code);
++        }
++        let t = Tot { n, p: [px, py, pz], k };
++        let c = col_of(a);
++        let g = self.walk.gen_count[c] as i32;
++        let sized = t.p.iter().all(|p| p.abs() < TWO53) && (0..TWO53).contains(&k);
++        if !(sized && (1..=STACK_MAX as i32).contains(&n) && (n - g).abs() <= ENVELOPE && self.d_reach(c, n) == n) {
++            return self.d_refuse(11);
++        }
++        self.d_write(a, t, 1)
++    }
++
++    /// The leaf of a stack under the clock's mesh (B10): its level and its cell.
++    pub fn d_leaf(&self, a: [i64; 3]) -> (i32, i32) {
++        let ck = &self.clock;
++        let (f, p) = (ck.f, ck.p);
++        let idx = |s: [i64; 3], l: i32| -> [i64; 3] {
++            if l >= 27 {
++                [0, 0, 0]
++            } else {
++                [s[0] / clock::pow3(l - 1), s[1] / clock::pow3(l - 1), s[2] / clock::pow3(l - 2)]
++            }
++        };
++        let top = f + p;
++        if idx(a, top) == idx(ck.focus, top) {
++            let n = clock::pow3(p);
++            let (i, pp) = (idx(a, f), idx(ck.focus, top));
++            let j = [i[0] - (n * pp[0]), i[1] - (n * pp[1]), i[2] - (n * pp[2])];
++            return (f, (((j[2] * n) + j[1]) * n + j[0]) as i32);
++        }
++        let mut l = top;
++        while idx(a, l + 1) != idx(ck.focus, l + 1) {
++            l += 1;
++        }
++        let (i, pp) = (idx(a, l), idx(ck.focus, l + 1));
++        let j = [i[0] - (3 * pp[0]), i[1] - (3 * pp[1]), i[2] - (3 * pp[2])];
++        (l, (((j[2] * 3) + j[1]) * 3 + j[0]) as i32)
++    }
++
++    /// `d_heat(X, Y, Z) -> i32` (B10).
++    pub fn d_heat(&mut self, x: i64, y: i64, z: i64) -> i32 {
++        if !self.d_on() {
++            return self.d_refuse(1);
++        }
++        if !self.clock.on {
++            return self.d_refuse(15);
++        }
++        let a = [x, y, z];
++        if !on_cube(a) {
++            return self.d_refuse(3);
++        }
++        if let Some(code) = self.d_away(a) {
++            return self.d_refuse(code);
++        }
++        let (l, j) = self.d_leaf(a);
++        let temp = self.clock.c_temp(l, j);
++        self.hand.leaf = (l, j, temp);
++        let from = match self.hand.table.get(&tkey(a)) {
++            Some(r) => r.tot,
++            None => self.hand.g_tot[col_of(a)],
++        };
++        let three = if self.hand.plant == 7 { 2.5 } else { 3.0 };
++        let k = nearest(((three * (from.n as f64)) * (K_B * temp)) * TWO30);
++        self.d_write(a, Tot { n: from.n, p: from.p, k }, 3)
++    }
++
++    /// `d_forget(X, Y, Z) -> i32` (B10).
++    pub fn d_forget(&mut self, x: i64, y: i64, z: i64) -> i32 {
++        if !self.d_on() {
++            return self.d_refuse(1);
++        }
++        let a = [x, y, z];
++        if !on_cube(a) {
++            return self.d_refuse(3);
++        }
++        if self.d_in_window(a) {
++            return self.d_refuse(13);
++        }
++        if self.hand.table.remove(&tkey(a)).is_none() {
++            return self.d_refuse(16);
++        }
++        0
++    }
++
++    /// `d_sweep() -> i32` (B10): the records from the clock whose stacks are not in the window are freed.
++    pub fn d_sweep(&mut self) -> i32 {
++        if !self.d_on() {
++            return self.d_refuse(1);
++        }
++        let gone: Vec<[i64; 3]> = self
++            .hand
++            .table
++            .iter()
++            .filter(|(k, r)| r.flags & 2 != 0 && !self.d_in_window([k[2], k[1], k[0]]))
++            .map(|(k, _)| *k)
++            .collect();
++        for k in &gone {
++            self.hand.table.remove(k);
++        }
++        gone.len() as i32
++    }
++
++    /// `d_cap(k) -> i32` (B10).
++    pub fn d_cap(&mut self, k: i32) -> i32 {
++        if !self.d_on() {
++            return self.d_refuse(1);
++        }
++        if !((1..=HCAP).contains(&k) && k >= self.hand.table.len() as i32) {
++            return self.d_refuse(9);
++        }
++        self.hand.hcap = k;
++        0
++    }
++
++    // ------------------------------------------------------------------------------ the readings (B11)
++
++    /// `d_n() -> i32`: the records in the table.
++    pub fn d_n(&self) -> i32 {
++        if !self.d_on() {
++            return 0;
++        }
++        self.hand.table.len() as i32
++    }
++
++    /// `d_rec(X, Y, Z, w) -> i64`: the record's `n`, `PX`, `PY`, `PZ`, `K`, `visit`, `flags`.
++    pub fn d_rec(&self, x: i64, y: i64, z: i64, w: i32) -> i64 {
++        if !self.d_on() {
++            return 0;
++        }
++        match (self.hand.table.get(&[z, y, x]), w) {
++            (Some(r), 0..=4) => r.tot.word(w as usize),
++            (Some(r), 5) => r.visit,
++            (Some(r), 6) => r.flags as i64,
++            _ => 0,
++        }
++    }
++
++    /// `d_gen(c, t) -> i64`: word `t` of the record's column `c`.
++    pub fn d_gen(&self, c: i32, t: i32) -> i64 {
++        if !self.d_on() || !(0..COLUMNS as i32).contains(&c) || !(0..5).contains(&t) {
++            return 0;
++        }
++        self.hand.g_tot[c as usize].word(t as usize)
++    }
++
++    /// `tot` of the molecules column `c` holds now.
++    fn d_col_tot(&self, members: &[usize]) -> Tot {
++        let rows: Vec<WRow> = members.iter().map(|&m| self.w_row(m)).collect();
++        tot_planted(&rows, self.hand.plant)
++    }
++
++    /// `d_col(c, t) -> i64`: word `t` of `tot` of column `c`'s molecules now.
++    pub fn d_col(&self, c: i32, t: i32) -> i64 {
++        if !self.d_on() || !(0..COLUMNS as i32).contains(&c) || !(0..5).contains(&t) {
++            return 0;
++        }
++        let members = self.w_members();
++        self.d_col_tot(&members[c as usize]).word(t as usize)
++    }
++
++    /// `d_draw(X, Y, Z) -> i32`: the record's draw made in `$HROW5`; its count.
++    pub fn d_draw(&mut self, x: i64, y: i64, z: i64) -> i32 {
++        if !self.d_on() {
++            return self.d_refuse(1);
++        }
++        let Some(r) = self.hand.table.get(&[z, y, x]).copied() else {
++            return self.d_refuse(16);
++        };
++        self.d_draw_rows([x, y, z], r.tot, r.visit).expect("a record's draw is made");
++        r.tot.n
++    }
++
++    /// `d_ext(c, n) -> i32`: column `c`'s extension made toward `n`; the count it reaches.
++    pub fn d_ext(&mut self, c: i32, n: i32) -> i32 {
++        if !self.d_on() {
++            return self.d_refuse(1);
++        }
++        if !(0..COLUMNS as i32).contains(&c) {
++            return self.d_refuse(17);
++        }
++        self.d_reach(c as usize, n)
++    }
++
++    /// A composite's five totals, whole (B11).
++    pub fn d_totals(&self, l: i32, j: i32) -> [W3; 5] {
++        let f = self.walk.focus;
++        let (lo, hi) = if l == 27 {
++            ([0i64; 3], [POW3_26, POW3_26, POW3_25])
++        } else {
++            let (p, pz) = (clock::pow3(l), clock::pow3(l - 1));
++            let (w, wz) = (p / 3, pz / 3);
++            let c = [3 * (f[0] / p) + (j % 3) as i64, 3 * (f[1] / p) + ((j / 3) % 3) as i64, 3 * (f[2] / pz) + (j / 9) as i64];
++            ([c[0] * w, c[1] * w, c[2] * wz], [(c[0] + 1) * w, (c[1] + 1) * w, (c[2] + 1) * wz])
++        };
++        let inside = |s: [i64; 3]| (0..3).all(|a| lo[a] <= s[a] && s[a] < hi[a]);
++        let h = &self.hand;
++        let mut out = [W3::default(); 5];
++        // the generated part
++        if l >= 3 {
++            for t in 0..5 {
++                let mut v = W3::from_i64(h.gsum[t]);
++                for _ in 0..1 + 3 * (l - 3) {
++                    v = v.triple();
++                }
++                out[t] = v;
++            }
++        } else {
++            for sy in 0..3 {
++                for sx in 0..3 {
++                    let g = h.g_tot[col_of([lo[0] + sx, lo[1] + sy, lo[2]])];
++                    for t in 0..5 {
++                        out[t] = out[t].add(W3::from_i64(g.word(t)));
++                    }
++                }
++            }
++        }
++        let differ = |out: &mut [W3; 5], s: [i64; 3], x: Tot| {
++            let g = h.g_tot[col_of(s)];
++            for t in 0..5 {
++                out[t] = out[t].add(W3::from_i64(x.word(t))).add(W3::from_i64(g.word(t)).neg());
++            }
++        };
++        for (k, r) in &h.table {
++            let s = [k[2], k[1], k[0]];
++            if inside(s) && (!self.d_in_window(s) || h.plant == 8) {
++                differ(&mut out, s, r.tot);
++            }
++        }
++        for (s, b) in &self.walk.cube {
++            if inside(*s) {
++                differ(&mut out, *s, tot_planted(&b.rows, h.plant));
++            }
++        }
++        let members = self.w_members();
++        for c in 0..COLUMNS {
++            let s = stack_of(c, f);
++            if inside(s) {
++                differ(&mut out, s, self.d_col_tot(&members[c]));
++            }
++        }
++        out
++    }
++
++    /// `d_tot(L, j, t, w) -> i64`: word `w` of total `t` of composite `(L, j)`.
++    pub fn d_tot(&mut self, l: i32, j: i32, t: i32, w: i32) -> i64 {
++        if !self.d_on() {
++            return self.d_refuse(1) as i64;
++        }
++        let ok = (((2..=26).contains(&l) && (0..27).contains(&j)) || (l == 27 && j == 0)) && (0..5).contains(&t) && (0..3).contains(&w);
++        if !ok {
++            return self.d_refuse(17) as i64;
++        }
++        self.d_totals(l, j)[t as usize].0[w as usize] as i64
++    }
++
++    /// `d_digest() -> i64`: the wrapping sum over the records of FNV-1a 64 over a slot's first 72 bytes.
++    pub fn d_digest(&self) -> u64 {
++        if !self.d_on() {
++            return 0;
++        }
++        let mut sum = 0u64;
++        for (k, r) in &self.hand.table {
++            let mut b = Vec::with_capacity(72);
++            for v in [k[2], k[1], k[0]] {
++                b.extend_from_slice(&v.to_le_bytes());
++            }
++            b.extend_from_slice(&r.tot.n.to_le_bytes());
++            b.extend_from_slice(&r.flags.to_le_bytes());
++            for v in [r.visit, r.tot.p[0], r.tot.p[1], r.tot.p[2], r.tot.k] {
++                b.extend_from_slice(&v.to_le_bytes());
++            }
++            sum = sum.wrapping_add(fnv_bytes(&b));
++        }
++        sum
++    }
++
++    pub fn d_refusals(&self) -> i32 {
++        self.hand.drefusals
++    }
++
++    pub fn d_why(&self) -> i32 {
++        self.hand.dwhy
++    }
++
++    // --------------------------------------------------------------------------------- the referee's own
++
++    /// The record's count of column `c`.
++    pub fn d_gen_count(&self, c: usize) -> i32 {
++        self.walk.gen_count[c] as i32
++    }
++
++    /// The record's rows of column `c`.
++    pub fn d_gen_rows(&self, c: usize) -> &[WRow] {
++        let a = self.walk.gen_first[c];
++        &self.walk.gen[a..a + self.walk.gen_count[c]]
++    }
++
++    /// The rows column `c` holds now, in the window's order.
++    pub fn d_col_rows(&self, c: usize) -> Vec<WRow> {
++        self.w_members()[c].iter().map(|&m| self.w_row(m)).collect()
++    }
++
++    /// The bank's stacks and their rows.
++    pub fn d_bank(&self) -> Vec<([i64; 3], Vec<WRow>)> {
++        self.walk.cube.iter().map(|(k, s)| (*k, s.rows.clone())).collect()
++    }
++
++    /// The energy of two molecules by B6, for the test's own readings.
++    pub fn d_pair(&self, a: &[[f64; 3]; 3], b: &[[f64; 3]; 3]) -> f64 {
++        self.d_field().u(a, b)
++    }
++
++    /// The walk's focus.
++    pub fn d_focus(&self) -> [i64; 3] {
++        self.walk.focus
++    }
++}
+diff --git a/engine/crates/holon-kernel-ref/src/water5/walk.rs b/engine/crates/holon-kernel-ref/src/water5/walk.rs
+index 75a2d090a..4ad0c1dce 100644
+--- a/engine/crates/holon-kernel-ref/src/water5/walk.rs
++++ b/engine/crates/holon-kernel-ref/src/water5/walk.rs
+@@ -32,44 +32,44 @@ pub struct WRow {
+     pub v: [[f64; 3]; 3],
+     pub relv: [[f64; 3]; 3],
+     pub f: [[f64; 3]; 3],
+-    mol: Mol,
++    pub(super) mol: Mol,
+     pub name: u32,
+ }
+ 
+ /// A stack outside the window, as it left: its rows in the window's order, `closes5` then, and whether it was
+ /// its generated form (the kernel banks it only when it was not).
+ #[derive(Clone, Debug)]
+-struct WStack {
+-    rows: Vec<WRow>,
+-    closes: i64,
+-    generated: bool,
++pub(super) struct WStack {
++    pub(super) rows: Vec<WRow>,
++    pub(super) closes: i64,
++    pub(super) generated: bool,
+ }
+ 
+ /// `walk5` @932 and what `$WALK5`, `$GEN5` and the bank hold (Amendment 26 items 2, 5 and 8).
+ #[derive(Clone, Debug)]
+ pub struct Walk {
+-    on: bool,
+-    focus: [i64; 3],
+-    gen_closes: i64,
++    pub(super) on: bool,
++    pub(super) focus: [i64; 3],
++    pub(super) gen_closes: i64,
+     cz: f64,
+-    walk_work: f64,
+-    walk_jg: [f64; 3],
+-    legs: i32,
+-    cap: i32,
++    pub(super) walk_work: f64,
++    pub(super) walk_jg: [f64; 3],
++    pub(super) legs: i32,
++    pub(super) cap: i32,
+     wrefusals: i32,
+     why: i32,
+     /// `G_L` at index `L`, 3 to 27.
+     g: Vec<u128>,
+     /// The record: 1,296 rows in the window's order, each column's first row and count, each cell's homes.
+-    gen: Vec<WRow>,
+-    gen_first: Vec<usize>,
+-    gen_count: Vec<usize>,
++    pub(super) gen: Vec<WRow>,
++    pub(super) gen_first: Vec<usize>,
++    pub(super) gen_count: Vec<usize>,
+     gen_cell: Vec<i32>,
+     /// The referee's own: every stack that has left the window and is outside it now.
+-    cube: BTreeMap<[i64; 3], WStack>,
++    pub(super) cube: BTreeMap<[i64; 3], WStack>,
+     /// The referee's own: each molecule's name, and whether it has stood in the window since the walk began.
+     names: Vec<u32>,
+-    since: Vec<bool>,
++    pub(super) since: Vec<bool>,
+     /// The referee's own, W0 (c): added to the x of every site of every arriving generated row.
+     plant_x: f64,
+ }
+@@ -112,12 +112,12 @@ fn offset(a: i64, f: i64) -> i64 {
+ }
+ 
+ /// The stack column `c` holds under the focus `f` (item 3).
+-fn stack_of(c: usize, f: [i64; 3]) -> [i64; 3] {
++pub(super) fn stack_of(c: usize, f: [i64; 3]) -> [i64; 3] {
+     [f[0] + offset((c % 9) as i64, f[0]), f[1] + offset((c / 9) as i64, f[1]), f[2]]
+ }
+ 
+ /// The cube's interior (item 3).
+-fn interior(x: i64, y: i64, z: i64) -> bool {
++pub(super) fn interior(x: i64, y: i64, z: i64) -> bool {
+     (4..=POW3_26 - 5).contains(&x) && (4..=POW3_26 - 5).contains(&y) && (0..=POW3_25 - 1).contains(&z)
+ }
+ 
+@@ -125,12 +125,12 @@ fn pow3(k: u32) -> i64 {
+     3i64.pow(k)
+ }
+ 
+-fn bits9(a: &[[f64; 3]; 3], b: &[[f64; 3]; 3]) -> bool {
++pub(super) fn bits9(a: &[[f64; 3]; 3], b: &[[f64; 3]; 3]) -> bool {
+     (0..3).all(|s| (0..3).all(|c| a[s][c].to_bits() == b[s][c].to_bits()))
+ }
+ 
+ /// `min(255, d + (now − then))` as i32: a molecule's closes in its cell, advanced.
+-fn advance(d: i32, now: i64, then: i64) -> i32 {
++pub(super) fn advance(d: i32, now: i64, then: i64) -> i32 {
+     ((d as i64) + (now - then)).min(255) as i32
+ }
+ 
+@@ -160,7 +160,7 @@ impl Mirror {
+     }
+ 
+     /// The molecules of each column, ascending in memory.
+-    fn w_members(&self) -> Vec<Vec<usize>> {
++    pub(super) fn w_members(&self) -> Vec<Vec<usize>> {
+         let mut out = vec![Vec::new(); COLUMNS];
+         for m in 0..self.n5 {
+             out[self.w_col(m)].push(m);
+@@ -168,7 +168,7 @@ impl Mirror {
+         out
+     }
+ 
+-    fn w_row(&self, m: usize) -> WRow {
++    pub(super) fn w_row(&self, m: usize) -> WRow {
+         let g = |a: &Vec<[f64; 3]>| [a[3 * m], a[3 * m + 1], a[3 * m + 2]];
+         WRow { r: g(&self.r5), v: g(&self.v5), relv: g(&self.relv5), f: g(&self.f5), mol: self.mol[m], name: self.walk.names[m] }
+     }
+@@ -176,7 +176,7 @@ impl Mirror {
+     /// The window rebuilt from `rows` (item 7 c): `R5`, `V5`, `RELV5`, `F5` and `MOL5` of each row, `n5`, the
+     /// elements from `grp`, `live5`, `DEG5` zeroed whole. The kernel also rebuilds `next` and an element's
+     /// `first`, which this referee does not hold (it finds a composite by `grp`).
+-    fn w_install(&mut self, rows: &[WRow], since: &[bool]) {
++    pub(super) fn w_install(&mut self, rows: &[WRow], since: &[bool]) {
+         let n = rows.len();
+         assert!(n <= self.n_max, "{n} molecules in a window of {}", self.n_max);
+         for (m, row) in rows.iter().enumerate() {
+@@ -227,7 +227,7 @@ impl Mirror {
+     }
+ 
+     /// Whether column `c`, holding `members`, is its generated form (item 7).
+-    fn w_generated(&self, c: usize, members: &[usize]) -> bool {
++    pub(super) fn w_generated(&self, c: usize, members: &[usize]) -> bool {
+         let w = &self.walk;
+         if members.len() != w.gen_count[c] {
+             return false;
+diff --git a/engine/crates/holon-kernel-ref/src/water5h.rs b/engine/crates/holon-kernel-ref/src/water5h.rs
+new file mode 100644
+index 000000000..d4458be21
+--- /dev/null
++++ b/engine/crates/holon-kernel-ref/src/water5h.rs
+@@ -0,0 +1,840 @@
++//! S5h, the totals and the draw (`engine/kernel/briefs/DRAW.md`, brief 6): the scripts of B12 on the referee's
++//! draw (`water5::draw`), and the records `examples/pin5h.rs` writes as `kernel/pins5h.json`
++//! (`kernel/PINS5H_SHAPE.md`).
++//!
++//! A script is a list of calls. The kernel's gate writes the same lists from the brief and reads its own text
++//! of them against `ops_fnv`, so the two are known to run one program.
++
++use crate::nucleus3::fnv_bytes;
++use crate::water5::draw::{row_bytes, Ext, Fates, Rec, Tot, W3};
++use crate::water5::{Mirror, Table5, WRow, POW3_26};
++use std::fmt::Write as _;
++
++/// The addresses of B12.
++pub const H: [i64; 3] = [40, 40, 7];
++pub const FAR: [i64; 3] = [9040, 40, 7];
++pub const F2: [i64; 3] = [40, 9040, 7];
++pub const F3: [i64; 3] = [9040, 9040, 7];
++
++/// `S_i`, `i` 0 to 80: the stacks of the window at `F2`.
++pub fn s_at(i: i64) -> [i64; 3] {
++    [F2[0] + (i % 9) - 4, F2[1] + (i / 9) - 4, F2[2]]
++}
++
++/// A stack's column.
++pub fn col(a: [i64; 3]) -> i32 {
++    (9 * a[1].rem_euclid(9) + a[0].rem_euclid(9)) as i32
++}
++
++fn plus(a: [i64; 3], d: [i64; 3]) -> [i64; 3] {
++    [a[0] + d[0], a[1] + d[1], a[2] + d[2]]
++}
++
++/// A count handed to a call: the column's own count and a difference, or a number as it stands.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum NArg {
++    Rel(i32),
++    Abs(i32),
++}
++
++/// A momentum handed to `d_set`: the column's own and a difference, or three numbers as they stand.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum PArg {
++    Rel([i64; 3]),
++    Abs([i64; 3]),
++}
++
++/// A kinetic energy handed to `d_set`: the column's own; `((kg·n) div g) + dk`; or a number as it stands.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum KArg {
++    Own,
++    Scaled(i64),
++    Raw(i64),
++}
++
++/// One call of a script.
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub enum Op {
++    /// A module instantiated anew.
++    Fresh,
++    /// `m_boot()`.
++    Boot,
++    /// `d_begin(s)` alone.
++    Begin(u64),
++    /// `OPEN(A, s)`: `m_boot; m_init_m(6, fnv1); m_set_rule(3); m_set_guard(side5/9.0); m_walk_begin(A);
++    /// d_begin(s)`. Its return is `d_begin`'s.
++    Open([i64; 3], u64),
++    /// The fold's look at `(u, v)`.
++    Look(u32, u32),
++    /// `m_frame(1)`, then `m_drain()`.
++    Frame,
++    /// `m_walk_away()`.
++    Away,
++    /// `d_place(B)`.
++    Place([i64; 3]),
++    /// `d_set(at, n, p, k)`, its numbers made from the totals `d_gen(src, ·)` of column `src`.
++    Set { at: [i64; 3], src: i32, n: NArg, p: PArg, k: KArg },
++    /// `d_draw(at)`; the flag asks for the rows' own bits in the pins.
++    Draw([i64; 3], bool),
++    /// `d_heat(at)`.
++    Heat([i64; 3]),
++    /// `d_forget(at)`.
++    Forget([i64; 3]),
++    /// `d_sweep()`.
++    Sweep,
++    /// `d_cap(k)`.
++    Cap(i32),
++    /// `d_ext(c, n)`, `n` from column `c`'s count.
++    Ext(i32, NArg),
++    /// `d_tot(L, j, t, w)`.
++    Tot(i32, i32, i32, i32),
++    /// `d_rec(F2 + (9m, 0, 0), w)` for `m` from the first to the second and `w` 0 to 6: the return is the
++    /// FNV-1a 64 of the words.
++    Probe(i64, i64),
++    /// `c_law(115.0, 14.0, 6.0, 0.0375, 0.075, 273.0)`.
++    Law,
++    /// `c_begin(at, 2, 1, 1/12, 0.0, c_u(300.0))`.
++    Clock([i64; 3]),
++    /// `c_paint(2, 9 + s, c_u(t))`.
++    Paint(i32, f64),
++    /// `m_walk_cap(k)`.
++    WalkCap(i32),
++    /// `m_advance(1)`.
++    Advance,
++}
++
++impl Op {
++    /// The call as text; a script's calls joined by `;` are hashed into `ops_fnv`.
++    pub fn text(&self) -> String {
++        let a = |x: &[i64; 3]| format!("{},{},{}", x[0], x[1], x[2]);
++        let nn = |n: &NArg| match n {
++            NArg::Rel(d) => format!("r{d}"),
++            NArg::Abs(v) => format!("a{v}"),
++        };
++        match self {
++            Op::Fresh => "N".to_string(),
++            Op::Boot => "B".to_string(),
++            Op::Begin(s) => format!("Y{s}"),
++            Op::Open(x, s) => format!("O{},{s}", a(x)),
++            Op::Look(u, v) => format!("L{u},{v}"),
++            Op::Frame => "F".to_string(),
++            Op::Away => "A".to_string(),
++            Op::Place(x) => format!("P{}", a(x)),
++            Op::Set { at, src, n, p, k } => {
++                let pp = match p {
++                    PArg::Rel(d) => format!("r{}:{}:{}", d[0], d[1], d[2]),
++                    PArg::Abs(d) => format!("a{}:{}:{}", d[0], d[1], d[2]),
++                };
++                let kk = match k {
++                    KArg::Own => "o".to_string(),
++                    KArg::Scaled(d) => format!("s{d}"),
++                    KArg::Raw(v) => format!("w{v}"),
++                };
++                format!("S{},{src},{},{pp},{kk}", a(at), nn(n))
++            }
++            Op::Draw(x, full) => format!("D{}{}", a(x), if *full { "!" } else { "" }),
++            Op::Heat(x) => format!("H{}", a(x)),
++            Op::Forget(x) => format!("G{}", a(x)),
++            Op::Sweep => "W".to_string(),
++            Op::Cap(k) => format!("C{k}"),
++            Op::Ext(c, n) => format!("E{c},{}", nn(n)),
++            Op::Tot(l, j, t, w) => format!("T{l},{j},{t},{w}"),
++            Op::Probe(from, to) => format!("R{from},{to}"),
++            Op::Law => "K".to_string(),
++            Op::Clock(x) => format!("Q{}", a(x)),
++            Op::Paint(s, t) => format!("I{s},0x{:016x}", t.to_bits()),
++            Op::WalkCap(k) => format!("M{k}"),
++            Op::Advance => "V".to_string(),
++        }
++    }
++}
++
++/// A script's calls as one text.
++pub fn ops_text(ops: &[Op]) -> String {
++    ops.iter().map(|o| o.text()).collect::<Vec<_>>().join(";")
++}
++
++/// The scripts, in the order of the pins.
++pub const NAMES: [&str; 12] = ["back", "seed", "idem", "far", "set", "heat", "thin", "long", "probe", "ext", "cap", "refuse"];
++
++/// The stacks whose drawn rows `set` and `heat` pin bit by bit.
++pub const FULL: [i64; 5] = [0, 20, 40, 60, 80];
++/// `probe`'s records.
++pub const PROBES: i64 = 2000;
++/// The look of `thin` and of `refuse`'s code 5.
++pub const THIN_LOOK: (u32, u32) = (512, 512);
++/// The stacks `refuse` sets four over their columns for its code 7.
++pub const OVER: i64 = 37;
++
++fn frames(v: &mut Vec<Op>, k: usize) {
++    v.extend(std::iter::repeat(Op::Frame).take(k));
++}
++
++/// `L(u, v)`; `k` frames; away; a frame.
++fn looked(v: &mut Vec<Op>, u: u32, w: u32, k: usize) {
++    v.push(Op::Look(u, w));
++    frames(v, k);
++    v.push(Op::Away);
++    v.push(Op::Frame);
++}
++
++fn set_own(at: [i64; 3], dn: i32) -> Op {
++    Op::Set { at, src: col(at), n: NArg::Rel(dn), p: PArg::Rel([0; 3]), k: KArg::Scaled(0) }
++}
++
++/// The clock's two calls of `heat`.
++fn clock(v: &mut Vec<Op>) {
++    v.push(Op::Law);
++    v.push(Op::Clock(F2));
++}
++
++/// `thin`'s calls up to its look's last frame.
++fn thin_head(v: &mut Vec<Op>) {
++    v.push(Op::Open(H, 1));
++    for i in 0..81 {
++        v.push(set_own(s_at(i), -4));
++    }
++    v.push(Op::Place(F2));
++    looked(v, THIN_LOOK.0, THIN_LOOK.1, 24);
++}
++
++/// The calls of a script of B12.
++pub fn script(name: &str) -> Vec<Op> {
++    let mut v = Vec::new();
++    match name {
++        "back" | "seed" => {
++            v.push(Op::Open(H, if name == "back" { 1 } else { 2 }));
++            looked(&mut v, 512, 512, 24);
++            v.extend([Op::Place(FAR), Op::Place(H)]);
++            if name == "back" {
++                looked(&mut v, 512, 512, 8);
++                v.extend([Op::Place(FAR), Op::Place(H)]);
++            }
++        }
++        "idem" => {
++            v.push(Op::Open(H, 1));
++            looked(&mut v, 512, 512, 24);
++            for _ in 0..3 {
++                v.extend([Op::Place(FAR), Op::Place(H)]);
++            }
++        }
++        "far" => {
++            v.push(Op::Open(H, 1));
++            looked(&mut v, 320, 320, 24);
++            v.extend([Op::Place(FAR), Op::Place(H), Op::Place(FAR)]);
++        }
++        "set" => {
++            v.push(Op::Open(H, 1));
++            for i in 0..81i64 {
++                let at = s_at(i);
++                v.push(Op::Set {
++                    at,
++                    src: col(at),
++                    n: NArg::Rel((i % 9) as i32 - 4),
++                    p: PArg::Rel([(i - 40) << 24, -((i - 40) << 23), (((7 * i) % 13) - 6) << 22]),
++                    k: KArg::Scaled((i - 40) << 26),
++                });
++                v.push(Op::Draw(at, FULL.contains(&i)));
++            }
++            v.push(Op::Place(F2));
++            looked(&mut v, 512, 512, 8);
++            v.extend([Op::Place(H), Op::Place(F2)]);
++        }
++        "heat" => {
++            v.push(Op::Open(H, 1));
++            clock(&mut v);
++            for s in 0..9 {
++                v.push(Op::Paint(s, 250.0 + (12.5 * (s as f64))));
++            }
++            for i in 0..81i64 {
++                v.push(Op::Heat(s_at(i)));
++                v.push(Op::Draw(s_at(i), FULL.contains(&i)));
++            }
++            v.push(Op::Heat(F3));
++            v.push(Op::Place(F2));
++            v.push(Op::Sweep);
++            looked(&mut v, 512, 512, 8);
++            v.extend([Op::Place(H), Op::Sweep]);
++        }
++        "thin" => {
++            thin_head(&mut v);
++            v.extend([Op::Place(H), Op::Place(F2)]);
++        }
++        "long" => {
++            v.push(Op::Open(H, 1));
++            let to = [
++                plus(H, [3, 0, 0]),
++                plus(H, [3, 3, 0]),
++                FAR,
++                H,
++                plus(H, [-3, 0, 0]),
++                FAR,
++                H,
++                plus(H, [0, 3, 0]),
++                plus(H, [9, 0, 0]),
++                H,
++                FAR,
++                H,
++            ];
++            for (i, b) in to.iter().enumerate() {
++                let i = i as u32;
++                looked(&mut v, (512 + 128 * i) % 1024, (512 + 384 * i) % 1024, 8);
++                v.push(Op::Place(*b));
++            }
++        }
++        "probe" => {
++            v.push(Op::Open(H, 1));
++            for m in 1..=PROBES {
++                v.push(Op::Set { at: plus(F2, [9 * m, 0, 0]), src: col(F2), n: NArg::Rel(0), p: PArg::Rel([0; 3]), k: KArg::Own });
++            }
++            v.push(Op::Probe(1, PROBES));
++            for m in (3..=PROBES).step_by(3) {
++                v.push(Op::Forget(plus(F2, [9 * m, 0, 0])));
++            }
++            v.push(Op::Probe(1, PROBES));
++        }
++        "ext" => {
++            v.push(Op::Open(H, 1));
++            for c in 0..81 {
++                v.push(Op::Ext(c, NArg::Rel(-4)));
++                v.push(Op::Ext(c, NArg::Rel(4)));
++            }
++        }
++        "cap" => {
++            v.push(Op::Open(H, 1));
++            v.push(Op::Cap(2));
++            looked(&mut v, 512, 512, 24);
++            v.extend([Op::Place(FAR), Op::Cap(49152), Op::Place(FAR), Op::Cap(1), Op::Cap(0), Op::Cap(49153)]);
++        }
++        "refuse" => {
++            let c40 = col(F2);
++            let own = |at: [i64; 3], n: NArg, p: PArg, k: KArg| Op::Set { at, src: c40, n, p, k };
++            let (same, pg) = (NArg::Rel(0), PArg::Rel([0; 3]));
++            // 1: before a walk
++            v.push(Op::Boot);
++            v.extend([
++                Op::Begin(1),
++                Op::Place(H),
++                own(F2, NArg::Abs(16), PArg::Abs([0; 3]), KArg::Raw(1 << 37)),
++                Op::Heat(F2),
++                Op::Forget(F2),
++                Op::Sweep,
++                Op::Cap(8),
++                Op::Draw(F2, false),
++                Op::Ext(0, NArg::Abs(16)),
++                Op::Tot(27, 0, 0, 0),
++            ]);
++            v.push(Op::Open(H, 1));
++            v.extend([
++                // 15, 3, 13
++                Op::Heat(F2),
++                own([POW3_26, 40, 7], same, pg, KArg::Own),
++                own(H, same, pg, KArg::Own),
++                // 11
++                own(F2, NArg::Rel(5), pg, KArg::Own),
++                own(F2, NArg::Abs(0), pg, KArg::Own),
++                own(F2, same, PArg::Abs([1 << 53, 0, 0]), KArg::Own),
++                own(F2, same, pg, KArg::Raw(-1)),
++                // 12
++                own(F2, same, PArg::Abs([1 << 44, 0, 0]), KArg::Raw(1 << 30)),
++                // 16
++                Op::Forget(F2),
++                Op::Draw(F2, false),
++                // 17
++                Op::Tot(1, 0, 0, 0),
++                Op::Tot(27, 1, 0, 0),
++                Op::Tot(27, 0, 5, 0),
++                Op::Tot(27, 0, 0, 3),
++                Op::Ext(81, NArg::Abs(16)),
++                // 3, then 4 and 2 as the fold's own script reaches them
++                Op::Place([3, 40, 7]),
++                Op::Look(512, 512),
++            ]);
++            frames(&mut v, 4);
++            v.extend([Op::Place(FAR), Op::Advance, Op::Place(H)]);
++            // 7: a window of more than N_MAX molecules
++            v.extend([Op::Fresh, Op::Open(H, 1)]);
++            for i in 0..OVER {
++                v.push(set_own(s_at(i), 4));
++            }
++            v.push(Op::Place(F2));
++            // 14: the bank holds the stack
++            v.extend([Op::Fresh, Op::Open(H, 1)]);
++            looked(&mut v, 320, 320, 24);
++            v.extend([Op::Place(FAR), own(H, same, pg, KArg::Own)]);
++            clock(&mut v);
++            v.push(Op::Heat(H));
++            // 5: two stacks or more to a bank of one
++            v.push(Op::Fresh);
++            thin_head(&mut v);
++            v.extend([Op::WalkCap(1), Op::Place(H)]);
++        }
++        _ => panic!("no script {name}"),
++    }
++    v
++}
++
++/// `refuse`'s and `cap`'s refused calls, as (the script, the call's number from 1, its return, its code), read
++/// off the brief's list in the order of the calls.
++pub fn refused(name: &str) -> Vec<(usize, i64, i32)> {
++    let ops = script(name);
++    let codes: Vec<i32> = match name {
++        // m_boot; ten calls before a walk; the opening; then the brief's list
++        "refuse" => {
++            let mut c = vec![0];
++            c.extend([1; 10]);
++            c.push(0);
++            c.extend([15, 3, 13, 11, 11, 11, 11, 12, 16, 16, 17, 17, 17, 17, 17, 3]);
++            c
++        }
++        "cap" => Vec::new(),
++        _ => panic!("no refusals listed for {name}"),
++    };
++    let mut out = Vec::new();
++    for (k, &code) in codes.iter().enumerate() {
++        if code != 0 {
++            out.push((k + 1, -1, code));
++        }
++    }
++    let find = |op: &Op, nth: usize| ops.iter().enumerate().filter(|(_, o)| *o == op).nth(nth).map(|(k, _)| k + 1).expect("the call is in the script");
++    if name == "refuse" {
++        // 4 and 2 after the four frames; 7, 14 twice, 5 on the modules begun again
++        let first_far = ops.iter().position(|o| *o == Op::Place(FAR)).expect("a placement at FAR") + 1;
++        out.push((first_far, -1, 4));
++        out.push((first_far + 2, -1, 2));
++        out.push((find(&Op::Place(F2), 0), -1, 7));
++        let heat_h = find(&Op::Heat(H), 0);
++        out.push((heat_h - 3, -1, 14));
++        out.push((heat_h, -1, 14));
++        out.push((ops.len(), -1, 5));
++    } else {
++        out.push((find(&Op::Place(FAR), 0), -1, 10));
++        out.push((find(&Op::Cap(1), 0), -1, 9));
++        out.push((find(&Op::Cap(0), 0), -1, 9));
++        out.push((find(&Op::Cap(49153), 0), -1, 9));
++    }
++    out.sort();
++    out
++}
++
++/// What a script returned and stood at after one call.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub struct HCall {
++    pub ret: i64,
++    pub why: i32,
++    pub refusals: i32,
++    pub n: i32,
++    pub digest: u64,
++    pub bank: i32,
++    pub bank_digest: u64,
++    pub walk: u64,
++    pub wrefusals: i32,
++    pub draws: i64,
++    pub searches: i64,
++}
++
++/// What a placement left (B13).
++#[derive(Clone, Debug)]
++pub struct HPlace {
++    /// The call's number from 1.
++    pub call: usize,
++    pub addr: [i64; 3],
++    /// The window's molecules.
++    pub n: i32,
++    /// The cube's five totals before the call and after it.
++    pub cube0: [W3; 5],
++    pub cube: [W3; 5],
++    /// The table's records in the order of `Z`, `Y`, `X`: the address and the record.
++    pub table: Vec<([i64; 3], Rec)>,
++    /// `d_col(c, t)`.
++    pub cols: Vec<[i64; 5]>,
++    /// Levels 2 to 26: FNV-1a 64 over the 27 children's five totals, three words each.
++    pub levels: Vec<u64>,
++    /// The referee's own: the changing columns by case.
++    pub fates: Fates,
++}
++
++/// A script's run.
++#[derive(Clone, Debug)]
++pub struct HRun {
++    pub name: String,
++    pub ops: Vec<Op>,
++    pub ops_fnv: u64,
++    pub calls: Vec<HCall>,
++    /// Each `d_set`: the call's number and the five numbers handed over.
++    pub sets: Vec<(usize, [i64; 5])>,
++    /// Each `d_draw` that was made: the call's number, FNV-1a 64 of the rows' bytes, and the rows where asked.
++    pub draws: Vec<(usize, u64, Option<Vec<WRow>>)>,
++    /// Each `d_heat` that read the clock: the call's number, the leaf's level and cell, and its temperature.
++    pub heats: Vec<(usize, i32, i32, f64)>,
++    pub places: Vec<HPlace>,
++    /// After the script: the record's totals by column, the extensions and the poses.
++    pub gen: Vec<Tot>,
++    pub ext: Vec<Ext>,
++    pub poses: Vec<[[f64; 3]; 2]>,
++}
++
++fn call_rec(m: &Mirror, ret: i64) -> HCall {
++    HCall {
++        ret,
++        why: m.d_why(),
++        refusals: m.d_refusals(),
++        n: m.d_n(),
++        digest: m.d_digest(),
++        bank: m.m_walk_bank(),
++        bank_digest: m.m_walk_bank_digest(),
++        walk: m.m_walk_digest(),
++        wrefusals: m.m_walk_refusals(),
++        draws: m.hand.draws,
++        searches: m.hand.searches,
++    }
++}
++
++/// The FNV-1a 64 of a level's 27 children's five totals, three words each.
++pub fn level_fnv(m: &Mirror, l: i32) -> u64 {
++    let mut b = Vec::with_capacity(27 * 5 * 3 * 8);
++    for j in 0..27 {
++        for t in m.d_totals(l, j) {
++            for w in t.0 {
++                b.extend_from_slice(&w.to_le_bytes());
++            }
++        }
++    }
++    fnv_bytes(&b)
++}
++
++fn place_rec(m: &Mirror, call: usize, cube0: [W3; 5]) -> HPlace {
++    HPlace {
++        call,
++        addr: m.d_focus(),
++        n: m.m_n(),
++        cube0,
++        cube: m.d_totals(27, 0),
++        table: m.hand.table.iter().map(|(k, r)| ([k[2], k[1], k[0]], *r)).collect(),
++        cols: (0..81).map(|c| [0, 1, 2, 3, 4].map(|t| m.d_col(c, t))).collect(),
++        levels: (2..=26).map(|l| level_fnv(m, l)).collect(),
++        fates: m.hand.fates,
++    }
++}
++
++/// The five numbers a `d_set` hands over.
++pub fn set_args(m: &Mirror, src: i32, n: NArg, p: PArg, k: KArg) -> [i64; 5] {
++    let g = [0, 1, 2, 3, 4].map(|t| m.d_gen(src, t));
++    let nn = match n {
++        NArg::Rel(d) => g[0] + d as i64,
++        NArg::Abs(v) => v as i64,
++    };
++    let pp = match p {
++        PArg::Rel(d) => [g[1] + d[0], g[2] + d[1], g[3] + d[2]],
++        PArg::Abs(v) => v,
++    };
++    let kk = match k {
++        KArg::Own => g[4],
++        KArg::Scaled(d) => (if g[0] != 0 { (g[4] * nn) / g[0] } else { 0 }) + d,
++        KArg::Raw(v) => v,
++    };
++    [nn, pp[0], pp[1], pp[2], kk]
++}
++
++/// A script on a new mirror of the walk's size, with one of the referee's planted faults (0: none); `see` is
++/// called after each call with its number from 1, the call, its return and the mirror.
++pub fn run_seen(name: &str, t: &Table5, plant: u32, see: &mut dyn FnMut(usize, &Op, i64, &mut Mirror)) -> HRun {
++    let ops = script(name);
++    let fresh = |plant: u32| {
++        let mut m = Mirror::new_walk(t);
++        m.hand.plant = plant;
++        m
++    };
++    let mut m = fresh(plant);
++    let (mut e, mut cz, mut half) = (0.0f64, 0.0f64, 0.0f64);
++    let mut run = HRun {
++        name: name.to_string(),
++        ops_fnv: fnv_bytes(ops_text(&ops).as_bytes()),
++        ops: ops.clone(),
++        calls: Vec::with_capacity(ops.len()),
++        sets: Vec::new(),
++        draws: Vec::new(),
++        heats: Vec::new(),
++        places: Vec::new(),
++        gen: Vec::new(),
++        ext: Vec::new(),
++        poses: Vec::new(),
++    };
++    for (k, op) in ops.iter().enumerate() {
++        let call = k + 1;
++        let ret: i64 = match *op {
++            Op::Fresh => {
++                m = fresh(plant);
++                0
++            }
++            Op::Boot => {
++                m.m_boot();
++                0
++            }
++            Op::Begin(seed) => m.d_begin(seed) as i64,
++            Op::Open(a, seed) => {
++                m.m_boot();
++                assert_eq!(m.m_init_m(6, t.fnv1()), 1, "{name}: m_init_m(6, fnv1)");
++                assert_eq!(m.m_set_rule(3), 0);
++                let g = m.m_side() / 9.0;
++                assert_eq!(m.m_set_guard(g), 0);
++                assert_eq!(m.m_walk_begin(a[0], a[1], a[2]), 1, "{name}: m_walk_begin");
++                e = m.m_side() / 9.0;
++                cz = m.m_walk_cz();
++                half = m.m_side() / 12.0;
++                m.d_begin(seed) as i64
++            }
++            Op::Look(u, v) => m.m_walk_look(((u as f64) / 1024.0) * e, ((v as f64) / 1024.0) * e, cz, half) as i64,
++            Op::Frame => {
++                let r = m.m_frame(1);
++                m.m_drain();
++                r as i64
++            }
++            Op::Away => m.m_walk_away() as i64,
++            Op::Place(a) => {
++                let cube0 = m.d_totals(27, 0);
++                let r = m.d_place(a[0], a[1], a[2]);
++                if r >= 0 {
++                    run.places.push(place_rec(&m, call, cube0));
++                }
++                r as i64
++            }
++            Op::Set { at, src, n, p, k } => {
++                let x = set_args(&m, src, n, p, k);
++                run.sets.push((call, x));
++                m.d_set(at[0], at[1], at[2], x[0] as i32, x[1], x[2], x[3], x[4]) as i64
++            }
++            Op::Draw(a, full) => {
++                let r = m.d_draw(a[0], a[1], a[2]);
++                if r >= 0 {
++                    let mut b = Vec::with_capacity(320 * m.hand.rows.len());
++                    for row in &m.hand.rows {
++                        b.extend_from_slice(&row_bytes(row));
++                    }
++                    run.draws.push((call, fnv_bytes(&b), if full { Some(m.hand.rows.clone()) } else { None }));
++                }
++                r as i64
++            }
++            Op::Heat(a) => {
++                let was = m.d_refusals();
++                let r = m.d_heat(a[0], a[1], a[2]);
++                if r == 0 || (m.d_refusals() > was && (m.d_why() == 12 || m.d_why() == 10)) {
++                    let (l, j, temp) = m.hand.leaf;
++                    run.heats.push((call, l, j, temp));
++                }
++                r as i64
++            }
++            Op::Forget(a) => m.d_forget(a[0], a[1], a[2]) as i64,
++            Op::Sweep => m.d_sweep() as i64,
++            Op::Cap(c) => m.d_cap(c) as i64,
++            Op::Ext(c, n) => {
++                let nn = match n {
++                    NArg::Rel(d) => m.d_gen(c, 0) as i32 + d,
++                    NArg::Abs(v) => v,
++                };
++                m.d_ext(c, nn) as i64
++            }
++            Op::Tot(l, j, tt, w) => m.d_tot(l, j, tt, w),
++            Op::Probe(from, to) => {
++                let mut b = Vec::with_capacity(56 * (to - from + 1) as usize);
++                for q in from..=to {
++                    for w in 0..7 {
++                        b.extend_from_slice(&m.d_rec(F2[0] + (9 * q), F2[1], F2[2], w).to_le_bytes());
++                    }
++                }
++                fnv_bytes(&b) as i64
++            }
++            Op::Law => m.clock.c_law(115.0, 14.0, 6.0, 0.0375, 0.075, 273.0) as i64,
++            Op::Clock(a) => {
++                let u0 = m.clock.c_u(300.0);
++                m.clock.c_begin(a[0], a[1], a[2], 2, 1, 1.0 / 12.0, 0.0, u0) as i64
++            }
++            Op::Paint(s, temp) => {
++                let u = m.clock.c_u(temp);
++                m.clock.c_paint(2, 9 + s, u) as i64
++            }
++            Op::WalkCap(c) => m.m_walk_cap(c) as i64,
++            Op::Advance => {
++                m.m_advance(1);
++                0
++            }
++        };
++        run.calls.push(call_rec(&m, ret));
++        see(call, op, ret, &mut m);
++    }
++    run.gen = m.hand.g_tot.clone();
++    run.ext = m.hand.ext.clone();
++    run.poses = m.hand.poses.clone();
++    run
++}
++
++/// A script with no planted fault and nothing watching.
++pub fn run(name: &str, t: &Table5) -> HRun {
++    run_seen(name, t, 0, &mut |_, _, _, _| {})
++}
++
++/// Every script, in the order of `NAMES`.
++pub fn run_all(t: &Table5) -> Vec<HRun> {
++    NAMES.iter().map(|n| run(n, t)).collect()
++}
++
++// ------------------------------------------------------------------------------------------- the pins' text
++
++fn h(x: f64) -> String {
++    format!("\"0x{:016x}\"", x.to_bits())
++}
++
++fn hd(x: u64) -> String {
++    format!("\"0x{:016x}\"", x)
++}
++
++fn w3(t: &[W3; 5]) -> String {
++    let words: Vec<String> = t.iter().flat_map(|v| v.0.iter().map(|w| hd(*w))).collect();
++    format!("[{}]", words.join(","))
++}
++
++fn call_json(c: &HCall) -> String {
++    format!(
++        "[\"{}\",{},{},{},{},{},{},{},{},\"{}\",\"{}\"]",
++        c.ret,
++        c.why,
++        c.refusals,
++        c.n,
++        hd(c.digest),
++        c.bank,
++        hd(c.bank_digest),
++        hd(c.walk),
++        c.wrefusals,
++        c.draws,
++        c.searches
++    )
++}
++
++/// A row as text: its 36 doubles as bits, then `grp`, `cell` and `dwell`.
++fn row_json(row: &WRow) -> String {
++    let mut parts = Vec::with_capacity(39);
++    for reg in [&row.r, &row.v, &row.relv, &row.f] {
++        for k in 0..3 {
++            for c in 0..3 {
++                parts.push(h(reg[k][c]));
++            }
++        }
++    }
++    let (grp, cell, dwell) = crate::water5::draw::row_marks(row);
++    parts.extend([grp.to_string(), cell.to_string(), dwell.to_string()]);
++    format!("[{}]", parts.join(","))
++}
++
++fn place_json(p: &HPlace) -> String {
++    let table: Vec<String> = p
++        .table
++        .iter()
++        .map(|(a, r)| {
++            format!(
++                "[\"{}\",\"{}\",\"{}\",{},\"{}\",\"{}\",\"{}\",\"{}\",\"{}\",{}]",
++                a[0], a[1], a[2], r.tot.n, r.tot.p[0], r.tot.p[1], r.tot.p[2], r.tot.k, r.visit, r.flags
++            )
++        })
++        .collect();
++    let cols: Vec<String> = p.cols.iter().map(|c| format!("[{},\"{}\",\"{}\",\"{}\",\"{}\"]", c[0], c[1], c[2], c[3], c[4])).collect();
++    let levels: Vec<String> = p.levels.iter().map(|v| hd(*v)).collect();
++    format!(
++        "{{\"call\":{},\"addr\":[\"{}\",\"{}\",\"{}\"],\"n\":{},\"fates\":[{},{},{},{}],\n\"cube0\":{},\n\"cube\":{},\n\"table\":[{}],\n\"cols\":[{}],\n\"levels\":[{}]}}",
++        p.call,
++        p.addr[0],
++        p.addr[1],
++        p.addr[2],
++        p.n,
++        p.fates.drawn,
++        p.fates.generated,
++        p.fates.table,
++        p.fates.bank,
++        w3(&p.cube0),
++        w3(&p.cube),
++        table.join(","),
++        cols.join(","),
++        levels.join(",")
++    )
++}
++
++fn ext_json(e: &Ext) -> String {
++    let rem: Vec<String> = e.rem.iter().take(e.nrem as usize).map(|k| k.to_string()).collect();
++    let rows: Vec<String> = e
++        .ins
++        .iter()
++        .take(e.nins as usize)
++        .map(|(r, cell)| {
++            let mut parts: Vec<String> = r.iter().flat_map(|s| s.iter().map(|x| h(*x))).collect();
++            parts.push(cell.to_string());
++            format!("[{}]", parts.join(","))
++        })
++        .collect();
++    format!("[{},{},{},[{}],[{}]]", e.nrem, e.nins, e.stop, rem.join(","), rows.join(","))
++}
++
++fn run_json(r: &HRun) -> String {
++    let mut o = String::new();
++    write!(o, "{{\"name\":\"{}\",\"ops\":{},\"ops_fnv\":{},\n\"calls\":[\n", r.name, r.ops.len(), hd(r.ops_fnv)).unwrap();
++    o.push_str(&r.calls.iter().map(call_json).collect::<Vec<_>>().join(",\n"));
++    o.push_str("],\n\"sets\":[");
++    let sets: Vec<String> =
++        r.sets.iter().map(|(k, x)| format!("[{k},{},\"{}\",\"{}\",\"{}\",\"{}\"]", x[0], x[1], x[2], x[3], x[4])).collect();
++    o.push_str(&sets.join(","));
++    o.push_str("],\n\"draws\":[");
++    let draws: Vec<String> = r
++        .draws
++        .iter()
++        .map(|(k, f, rows)| match rows {
++            None => format!("[{k},{}]", hd(*f)),
++            Some(rows) => format!("[{k},{},[\n{}]]", hd(*f), rows.iter().map(row_json).collect::<Vec<_>>().join(",\n")),
++        })
++        .collect();
++    o.push_str(&draws.join(","));
++    o.push_str("],\n\"heats\":[");
++    let heats: Vec<String> = r.heats.iter().map(|(k, l, j, temp)| format!("[{k},{l},{j},{}]", h(*temp))).collect();
++    o.push_str(&heats.join(","));
++    o.push_str("],\n\"places\":[\n");
++    o.push_str(&r.places.iter().map(place_json).collect::<Vec<_>>().join(",\n"));
++    o.push_str("]");
++    if r.name == "ext" {
++        o.push_str(",\n\"ext\":[\n");
++        o.push_str(&r.ext.iter().map(ext_json).collect::<Vec<_>>().join(",\n"));
++        o.push_str("],\n\"poses\":[\n");
++        let poses: Vec<String> = r
++            .poses
++            .iter()
++            .map(|p| format!("[{}]", p.iter().flat_map(|v| v.iter().map(|x| h(*x))).collect::<Vec<_>>().join(",")))
++            .collect();
++        o.push_str(&poses.join(",\n"));
++        o.push_str("]");
++    }
++    o.push('}');
++    o
++}
++
++/// `pins5h.json`'s text.
++pub fn pins_json(runs: &[HRun]) -> String {
++    let mut json = String::new();
++    json.push_str("{\n\"tier\":\"S5h\",\n\"brief\":\"engine/kernel/briefs/DRAW.md\",\n");
++    let a = |x: [i64; 3]| format!("[\"{}\",\"{}\",\"{}\"]", x[0], x[1], x[2]);
++    writeln!(json, "\"addresses\":{{\"H\":{},\"FAR\":{},\"F2\":{},\"F3\":{}}},", a(H), a(FAR), a(F2), a(F3)).unwrap();
++    json.push_str(
++        "\"call_fields\":[\"ret\",\"why\",\"refusals\",\"n\",\"digest\",\"bank\",\"bank_digest\",\"walk\",\"wrefusals\",\"draws\",\"searches\"],\n",
++    );
++    json.push_str("\"record_fields\":[\"X\",\"Y\",\"Z\",\"n\",\"PX\",\"PY\",\"PZ\",\"K\",\"visit\",\"flags\"],\n");
++    json.push_str("\"place_fates\":[\"drawn\",\"generated\",\"table\",\"bank\"],\n");
++    let gen: Vec<String> = runs[0]
++        .gen
++        .iter()
++        .map(|t| format!("[{},\"{}\",\"{}\",\"{}\",\"{}\"]", t.n, t.p[0], t.p[1], t.p[2], t.k))
++        .collect();
++    writeln!(json, "\"gen\":[{}],", gen.join(",")).unwrap();
++    for name in ["refuse", "cap"] {
++        let list: Vec<String> = refused(name).iter().map(|(k, ret, code)| format!("[{k},{ret},{code}]")).collect();
++        writeln!(json, "\"refused_{name}\":[{}],", list.join(",")).unwrap();
++    }
++    json.push_str("\"scripts\":[\n");
++    json.push_str(&runs.iter().map(run_json).collect::<Vec<_>>().join(",\n"));
++    json.push_str("\n]\n}\n");
++    json
++}

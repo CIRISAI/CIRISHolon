@@ -1,0 +1,10 @@
+72 members an ensemble; a history of 24 frames; 48 frames read after the return; the frame's centre -5 A from the record's mean oxygen in z
+R   T 290.70 K (sd 17.57; first 8 frames 289.80, last 8 292.00); bonds donated 1.3477 (sd 0.0851); first shell 3.7164 (sd 0.1912) at 2.9216 A (sd 0.0106); fine molecules 27.0
+R2  T 289.64 K (sd 17.58; first 8 frames 287.17, last 8 291.83); bonds donated 1.3620 (sd 0.0822); first shell 3.7066 (sd 0.2106) at 2.9232 A (sd 0.0083); fine molecules 26.2
+D   T 302.97 K (sd 15.86; first 8 frames 311.52, last 8 300.43); bonds donated 1.3456 (sd 0.0648); first shell 3.7325 (sd 0.1412) at 2.9236 A (sd 0.0071); fine molecules 33.6
+P   T 312.36 K (sd 17.18; first 8 frames 318.70, last 8 310.70); bonds donated 1.3106 (sd 0.0751); first shell 3.6777 (sd 0.1352) at 2.9260 A (sd 0.0095); fine molecules 33.0
+kept stacks banked: 998, sum |n - g| 800, with |n - g| over 4: 0; their molecules in no element 8383 of 15839 (52.9 %)
+cost(R2, R) = 0.6604 a member on the joint; on each reading alone 0.2795, 0.0344, 0.0660, 0.0147
+cost(D, R) = 1.7364 a member on the joint; on each reading alone 1.5343, 0.0352, 0.0902, 0.0192
+cost(P, R) = 2.9439 a member on the joint; on each reading alone 2.7070, 0.0742, 0.1054, 0.0250
+D less R2, member by member: T 13.3299 (se 2.3476) K; bonds -0.0164 (se 0.0098); first shell 0.0259 (se 0.0238); its distance 0.0004 (se 0.0012) A

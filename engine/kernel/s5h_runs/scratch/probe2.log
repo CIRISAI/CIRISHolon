@@ -1,0 +1,15 @@
+layer 0: 315 molecules, T 271.17 K
+layer 1: 576 molecules, T 316.01 K
+layer 2: 387 molecules, T 323.91 K
+layer 3: 18 molecules, T 167.02 K
+z from -10.8 to -7.8: 54 molecules, T 281.38 K
+z from -7.8 to -4.8: 216 molecules, T 284.28 K
+z from -4.8 to -1.8: 270 molecules, T 289.44 K
+z from -1.8 to 1.2: 333 molecules, T 327.08 K
+z from 1.2 to 4.2: 234 molecules, T 340.54 K
+z from 4.2 to 7.2: 153 molecules, T 316.90 K
+z from 7.2 to 10.2: 36 molecules, T 110.00 K
+all: T 305.40 K; the 144 of the first tile:
+oxygen within 4.66 A of z = -5.87 (low): 621 molecules, T 284.16 K
+oxygen within 4.66 A of z = -0.87 (mid): 873 molecules, T 314.79 K
+oxygen within 4.66 A of z = 4.13 (top): 585 molecules, T 326.15 K

@@ -1,0 +1,8 @@
+a record molecule's energy against the rest: mean -62.30 kJ/mol, sd 15.95, least -101.30, most -19.91, quartiles -72.95 -63.66 -51.59; half the sum (the potential energy a molecule) -31.15
+removal by the seed: first mean -62.0 (from -74.0 to -25.5); second mean -61.8 (from -102.6 to -35.5)
+removal of the least bound: first mean -29.9 (from -38.3 to -19.9); second mean -40.0 (from -45.1 to -31.9)
+removal nearest -60: first mean -60.1 (from -62.6 to -57.4); second mean -61.6 (from -64.3 to -56.5)
+insertion at the largest cavity under z = 6: first mean -4.2 (from -12.7 to -0.1); second mean -11.2 (from -21.1 to -2.7); z of the first -10.4 -10.4 -10.4 -10.4 -10.4 -10.4 -10.4 -10.4 5.9
+insertion at the least energy, 2.5 A clear: first mean -34.8 (from -44.6 to -25.0); second mean -29.6 (from -34.9 to -24.6); z of the first -7.3 -8.1 7.4 5.9 7.4 -10.4 2.0 8.2 4.3
+insertion at the least energy, 2.3 A clear: first mean -34.8 (from -44.6 to -25.0); second mean -29.6 (from -34.9 to -24.6); z of the first -7.3 -8.1 7.4 5.9 7.4 -10.4 2.0 8.2 4.3
+insertion nearest -60, 2.5 A clear: first mean -34.8 (from -44.6 to -25.0); second mean -29.6 (from -34.9 to -24.6); z of the first -7.3 -8.1 7.4 5.9 7.4 -10.4 2.0 8.2 4.3

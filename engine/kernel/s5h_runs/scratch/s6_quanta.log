@@ -1,0 +1,4 @@
+83 kept stacks of at most 20 molecules: the binary64 sum stands from the exact one by at most 3.979e-13 amu A/ps (momentum) and 5.684e-14 kJ/mol (kinetic energy)
+largest sum of |m v| over a stack's sites 4066.4 amu A/ps; largest kinetic energy 155.72 kJ/mol
+a bound: (3 n + 1) u times the sum of |terms|, n = 32, u = 2^-53: momentum 7.007e-11, kinetic 2.849e-12
+332 draws: the drawn members' sums stand from the totals' quanta by at most 3.695e-13 amu A/ps and 1.137e-13 kJ/mol; half a quantum is 4.657e-10 and 4.657e-10

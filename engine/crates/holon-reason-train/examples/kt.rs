@@ -2,7 +2,7 @@
 //! fixed counted table's probability (`src/kt.rs`). One thread.
 //!
 //! ```text
-//! kt train --c C [--k K] [--seed S] [--steps N] [--rate R] [--until U] [--out DIR]
+//! kt train --c C [--k K] [--seed S] [--steps N] [--rate R] [--until U] [--zero] [--out DIR]
 //! kt score --c C --tables FILE [--out DIR]
 //! ```
 //!
@@ -13,7 +13,8 @@
 //!   (`seed`, "kd windows")), each window's offsets the table's `ln p` with the context cut at the window's first byte;
 //!   KD's recipe (`kproc::recipe(steps, rate)`). A run cut into spans (`--until U`) writes its state (kproc's KDS1
 //!   layout) beside the tables' name and the next call with the same arguments goes on from it. Writes
-//!   `DIR/kt_c<C>_<shape>.s<seed>.<steps>.tables`.
+//!   `DIR/kt_c<C>_<shape>.s<seed>.<steps>.tables`. With `--zero` every offset is zero: the ablation, KD's process alone on the same windows,
+//!   written as `DIR/kt_zero_<shape>.s<seed>.<steps>.tables`.
 //! - `score`: on ORIGIN-1's 400 scoring windows (`train::score_starts`), window by window: KT's bits, the table alone
 //!   by KN's reader, and the table of the same context counted on the first 6,144,000 bytes; the paired differences,
 //!   the bar's line, the cost, and the size of the read-out against the table's `ln p`. Per-window bits go to
@@ -66,6 +67,8 @@ fn main() {
             let steps: usize = num(&a, "--steps", 1_500);
             let rate: f64 = num(&a, "--rate", 1e-1);
             let until: usize = num(&a, "--until", steps);
+            // the ablation: every offset zero, so the run is KD's process alone on the same windows (named apart)
+            let zero = a.iter().any(|x| x == "--zero");
             let sh = Shape::new(0, k, 5, 1).unwrap_or_else(|e| panic!("refused: {e}"));
             let t0 = std::time::Instant::now();
             let tb = table(&valid, FIRST, c);
@@ -77,8 +80,9 @@ fn main() {
                 t0.elapsed().as_secs_f64()
             );
             let rest = kt::rest(&valid);
-            let f = out.join(format!("kt_c{c}_{}.s{seed}.{steps}.tables", sh.tag()));
-            let sf = out.join(format!("kt_c{c}_{}.s{seed}.{steps}.state", sh.tag()));
+            let pre = if zero { "kt_zero".to_string() } else { format!("kt_c{c}") };
+            let f = out.join(format!("{pre}_{}.s{seed}.{steps}.tables", sh.tag()));
+            let sf = out.join(format!("{pre}_{}.s{seed}.{steps}.state", sh.tag()));
             let mut st = match std::fs::read(&sf) {
                 Ok(b) => {
                     let st = State::from_bytes(&b).unwrap_or_else(|e| panic!("{}: {e}", sf.display()));
@@ -108,7 +112,7 @@ fn main() {
                 || {
                     let (at, w) = kt::draw(&rest, &mut wr);
                     least = least.min(at);
-                    let off = kt::offsets(&tb, &w, c);
+                    let off = if zero { vec![0.0; 128 * 256] } else { kt::offsets(&tb, &w, c) };
                     (w, off)
                 },
                 |(s, bits, norm, secs)| {
@@ -170,7 +174,7 @@ fn main() {
             );
             println!("KT c={c}: {bk:.10} bits a character (process on the table counted on the first {FIRST} bytes)");
             println!("table alone c={c} (first {FIRST} bytes, KN's reader): {ba:.10}");
-            println!("table c={c} counted on the first {} bytes: {b2:.10}", 2 * FIRST);
+            println!("table c={c} counted on the first {} bytes: {b2:.10} ({} entries, {} bytes packed)", 2 * FIRST, tb2.entries(c), ntable::packed_size(&tb2, c));
             println!("paired difference, table alone less KT: {m:.10} +- {se:.10}; ratio {r:.4}");
             println!(
                 "KT bar: process on table c={c}: {bk:.4}; table alone: {ba:.4}; paired difference {m:.4} +- {se:.4}; ratio {r:.2}; bar (ratio over 3 at one cell): {v}"

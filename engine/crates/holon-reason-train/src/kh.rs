@@ -189,7 +189,7 @@ pub fn loss_grad_off(t: &Kg, win: &[u8], off: &[f64], grad: &mut [f64]) -> f64 {
         add_off(&off[(p - 1) * 256..p * 256], &lg, &mut z);
         ce[p] = cross_entropy(&z, win[p]);
         softmax_grad(&z, win[p], inv, &mut dl);
-        for v in 0..256 {
+        for v in 0..256usize {
             let d = dl[v];
             grad[o[5] + v] += d;
             let wr = o[4] + v * k;

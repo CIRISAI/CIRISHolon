@@ -21,10 +21,11 @@
 //   node host_rsn.mjs draw --seed <int> --mode <0|1> --k <k> --P <P> --n <n> --gain <real> --out <file>
 //     writes a tables file drawn as PINSRSN_SHAPE.md's fill draws (SplitMix64 from the seed, each entry in [-1, 1)
 //     with 53 bits, an entry of A times gain / k, in the file's own order), g = k / 3 in mode 0, nV = 0.
-//   node host_rsn.mjs score --protocol arm --tables <file> --windows <file> [--label <s>]
+//   node host_rsn.mjs score --protocol arm --tables <file> --windows <file> [--label <s>] [--per <file>]
 //     for each window: r_reset; r_step(byte 0); for t = 1 .. 128: r_logits, the bits of byte t by the softmax in
 //     SHEET.md 7.8's order, r_step(byte t). Prints the mean bits over the N x 128 predicted bytes (a sum a window,
-//     then over windows, then divided by N x 128) and the refusals of each call.
+//     then over windows, then divided by N x 128) and the refusals of each call. With --per, writes each window's
+//     sum divided by 128, N f64 little-endian, the numbers a paired read takes window by window.
 //   node host_rsn.mjs score --protocol sheet --set <dir> --stage <s> --ctx <file> --chart <file> --tables <file>
 //       [--T <positions, 256 when absent>] [--label <s>]
 //     M6 as SHEET.md 7.8 states it, on the read's windows N/2 .. N-1, predicting byte(w, t + 1) at t = 0 .. T - 2:
@@ -43,6 +44,13 @@
 //     the bits of each byte. A first pass of up to 10,000 bytes is not timed. A call that takes a block of bytes is
 //     timed when the module exports one; kernel_rsn.wasm exports none (r_law, r_reset, r_step, r_set, r_logits,
 //     r_digest, r_why), and the line says so.
+//   node host_rsn.mjs ks --tables <file> --text <file> [--warm 100000] [--bytes 300000] [--reps 7] [--start 0]
+//     REASON.md part 6.3's procedure of KS: r_reset, then --warm bytes run and thrown away (r_logits, r_step a
+//     byte); then --reps readings, each of --bytes bytes from --start + --warm after r_reset, every reading twice,
+//     the kernel's calls alone and with the softmax and the bits of each byte, the two in alternating order from one
+//     reading to the next. The host's share of a reading is its time with the softmax less its time alone. Prints
+//     every reading, the median and the range of each rate, the machine's load (os.loadavg) before and after, and
+//     the bits a character of the readings with the softmax.
 //   node host_rsn.mjs calls --tables <file> --script <json file> [--name <script>]
 //     writes the tables and makes the calls of a script in pinsrsn.json's form, ["law", mode, k, P, n], ["reset"],
 //     ["step", v], ["set", i, "0x<hex>"], ["logits"]; for each call one line: op, ret, why, refusals, the kernel's
@@ -53,6 +61,7 @@ import { readFileSync, writeFileSync, openSync, writeSync, closeSync, mkdirSync 
 import { dirname, join, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { loadavg } from 'node:os';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const RSN = 0x23B0000;
@@ -209,12 +218,16 @@ function scoreArm(o) {
   const ref = { step: 0, logits: 0 };
   const t0 = process.hrtime.bigint();
   let total = +0.0, count = 0;
+  const per = new Float64Array(W.N);
   for (let w = 0; w < W.N; w++) {
     const rec = W.w.subarray(129 * w, 129 * w + 129);
     let ws = +0.0;
     armWindow(K, rec, (t, lg) => { ws = ws + bitsOf(lg, rec[t]); count++; }, ref);
     total = total + ws;
+    per[w] = ws / 128;
   }
+  // --per: each window's mean bits over its 128 predicted bytes, N f64 little-endian, for the paired read
+  if (o.per !== undefined) writeFileSync(o.per, Buffer.from(per.buffer));
   const sec = Number(process.hrtime.bigint() - t0) / 1e9;
   emit({ cmd: 'score', label: o.label ?? null, protocol: 'arm', N: W.N, bytes: count, bits: R(total / (W.N * 128)),
     refusals: ref, mode: T.mode, k: T.k, P: T.P, n: T.n, tables_sha256: T.sha256, windows_sha256: W.sha256, seconds: sec });
@@ -312,8 +325,9 @@ function scoreSheet(o) {
 }
 
 function cmdScore(argv) {
-  const o = flags(argv, ['protocol', 'tables', 'windows', 'label', 'set', 'stage', 'ctx', 'chart', 'T']);
+  const o = flags(argv, ['protocol', 'tables', 'windows', 'label', 'set', 'stage', 'ctx', 'chart', 'T', 'per']);
   const p = need(o, 'protocol');
+  if (p === 'sheet' && 'per' in o) die('--per is a flag of the arm protocol');
   if (p === 'arm') { for (const f of ['set', 'stage', 'ctx', 'chart', 'T']) if (f in o) die(`--${f} is not a flag of the arm protocol`); scoreArm(o); }
   else if (p === 'sheet') { if ('windows' in o) die('--windows is not a flag of the sheet protocol'); scoreSheet(o); }
   else die('--protocol is arm or sheet');
@@ -377,6 +391,37 @@ function cmdTime(argv) {
     node: process.version, tables_sha256: T.sha256, wasm_sha256: sha256(readFile(wasmPath(o))) });
 }
 
+// ---- ks (REASON.md part 6.3, row KS: the procedure here) --------------------------------------------------------
+function cmdKs(argv) {
+  const o = flags(argv, ['tables', 'text', 'warm', 'bytes', 'reps', 'start']);
+  const tp = need(o, 'tables'), T = parseTables(readFile(tp), tp);
+  const text = readFile(need(o, 'text'));
+  const warm = int(o, 'warm', 100000), nb = int(o, 'bytes', 300000), reps = int(o, 'reps', 7), start = int(o, 'start', 0);
+  if (warm < 0 || nb < 1 || reps < 1 || start < 0 || start + warm + nb > text.length) die('--start, --warm and --bytes do not fit the text');
+  const K = kernel(wasmPath(o));
+  loadOrDie(K, T, 'ks');
+  const { X, lg } = K;
+  const load0 = loadavg();
+  X.r_reset();
+  for (let i = start; i < start + warm; i++) { X.r_logits(); X.r_step(text[i]); }
+  const a0 = start + warm, a1 = a0 + nb;
+  const alone = () => { X.r_reset(); const t0 = process.hrtime.bigint(); for (let i = a0; i < a1; i++) { X.r_logits(); X.r_step(text[i]); } return Number(process.hrtime.bigint() - t0) / 1e9; };
+  const soft = () => { X.r_reset(); let bits = +0.0; const t0 = process.hrtime.bigint(); for (let i = a0; i < a1; i++) { X.r_logits(); bits = bits + bitsOf(lg, text[i]); X.r_step(text[i]); } return { sec: Number(process.hrtime.bigint() - t0) / 1e9, bits: bits / nb }; };
+  const rows = [];
+  for (let r = 0; r < reps; r++) {
+    let ka, sb;
+    if (r % 2 === 0) { ka = alone(); sb = soft(); } else { sb = soft(); ka = alone(); }
+    rows.push({ kernel_bytes_a_second: Math.round(nb / ka), with_softmax_bytes_a_second: Math.round(nb / sb.sec),
+      kernel_seconds: ka, host_seconds: sb.sec - ka, host_share: (sb.sec - ka) / sb.sec, bits: R(sb.bits) });
+  }
+  const stat = (f) => { const v = rows.map(f).sort((x, y) => x - y); return { median: v[(v.length - 1) >> 1], min: v[0], max: v[v.length - 1] }; };
+  const madds = T.n * T.k * T.k + 256 * T.k;
+  emit({ cmd: 'ks', mode: T.mode, k: T.k, P: T.P, n: T.n, warm, bytes: nb, reps, start, madds_a_byte: madds,
+    kernel: stat((x) => x.kernel_bytes_a_second), with_softmax: stat((x) => x.with_softmax_bytes_a_second),
+    host_share: stat((x) => x.host_share), readings: rows, load_before: load0, load_after: loadavg(),
+    node: process.version, tables_sha256: T.sha256, wasm_sha256: sha256(readFile(wasmPath(o))) });
+}
+
 // ---- calls ----------------------------------------------------------------------------------------------------
 function fnv(bytes, h = 0xcbf29ce484222325n) { for (const x of bytes) h = U64((h ^ BigInt(x)) * 0x100000001b3n); return h; }
 const hex64 = (x) => '0x' + U64(x).toString(16).padStart(16, '0');
@@ -399,6 +444,6 @@ function cmdCalls(argv) {
 }
 
 const [cmd, ...rest] = process.argv.slice(2);
-const CMDS = { law: cmdLaw, draw: cmdDraw, score: cmdScore, logp: cmdLogp, time: cmdTime, calls: cmdCalls };
+const CMDS = { law: cmdLaw, draw: cmdDraw, score: cmdScore, logp: cmdLogp, time: cmdTime, ks: cmdKs, calls: cmdCalls };
 if (!CMDS[cmd]) die(`usage: node ${basename(fileURLToPath(import.meta.url))} <${Object.keys(CMDS).join('|')}> [flags]`);
 CMDS[cmd](rest);

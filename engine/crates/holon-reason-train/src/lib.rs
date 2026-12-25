@@ -19,6 +19,7 @@ pub mod kproc;
 pub mod logp;
 pub mod ncost;
 pub mod nescape;
+pub mod nky;
 pub mod nprune;
 pub mod ntable;
 pub mod ntree;

@@ -56,7 +56,10 @@ The logits from the chart: for `v = 0 .. 255`: `acc = w0[v]`; for `m = 0 .. k �
 `lg[v] = acc`.
 
 The cross-entropy of byte `y`: `mx` the largest of `lg[0 .. 255]`; `se = 0`, then for `v = 0 .. 255`:
-`se = se + exp(lg[v] − mx)`; the value is `ln(se) − (lg[y] − mx)`, in nats.
+`se = se + exp(lg[v] − mx)`; the value is `ln(se) − (lg[y] − mx)`, in nats. The twin's `exp` and `ln` are Rust's
+`f64::exp` and `f64::ln` (the platform's libm, which is not correctly rounded), so this sheet does not fix the last
+bit across languages: a reader in another language agrees with the twin within 1e-9 bits at each window and in the
+mean, and the twin's own reader on the file gives the twin's per-window file byte for byte.
 
 ## 4. The window protocol and the bits
 
@@ -68,9 +71,16 @@ The scoring windows are ORIGIN-1's 400: the starts `origin_measure.py` draws wit
 `np.random.default_rng(20261208).choice(len(text) − 130, 400, replace=False)` on the scoring text
 (`TinyStories-train.txt` bytes 80,000,000 to 81,999,999, sha256
 `325732e6a1c58f4ddb8df8ce5e7243a6b49adb2cef6c8b35aa3caee1d10d7144`), each window the 129 bytes from its start, taken
-in the order drawn. A table's score is the mean of the 400 windows' bits.
+in the order drawn. The 400 windows are also on disk as one file, `/home/user/runs/kd/score_windows.u8` (400 x 129
+bytes in that order, written by `kd score --windows`, sha256 `de937a05c65d9b3fa2684761dd4f28e91e890d84a9d03c04d9c2590bfae89d29`), and a reader may take them from it
+after checking its digest. A table's score is the mean of the 400 windows' bits: the 400 values added in window order,
+divided by 400.
+
+The per-window file (`kg score --bits OUT`) holds 400 lines in window order, each one window's bits as Rust prints
+an f64 with `{:?}` (the shortest decimal that reads back to the same binary64), then a newline.
 
 ## 5. What it costs
 
 A byte costs `k² + 2kr + r + 256k` multiply-adds in the factored form and `k² + 256k` in the whole-map form, the
-read-out's `256 k` included, and the tables hold `N` numbers, `8 N` bytes at the width they are stored in.
+read-out's `256 k` included, and the tables hold `N` numbers, `8 N` bytes held: binary64, the width the twin and the
+kernel hold and the file stores.

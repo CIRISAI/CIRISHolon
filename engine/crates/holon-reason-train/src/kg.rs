@@ -538,3 +538,16 @@ pub fn paired(a: &[f64], b: &[f64]) -> (f64, f64, f64, bool) {
     let (m, se, _) = crate::ntable::paired(a, b);
     (m, se, m / se, m > 3.0 * se)
 }
+
+/// The choice of `kg sweep` (a rate) and of `kg bar` (a context): the index of the least bits, the first of equal
+/// values; a value that is not under every one before it (a NaN, or `+inf`) is never chosen. `None` when no value is
+/// under `+inf`.
+pub fn least(bits: &[f64]) -> Option<usize> {
+    let mut best: Option<usize> = None;
+    for (i, &b) in bits.iter().enumerate() {
+        if b < best.map_or(f64::INFINITY, |j| bits[j]) {
+            best = Some(i);
+        }
+    }
+    best
+}

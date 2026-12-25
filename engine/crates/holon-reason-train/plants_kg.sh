@@ -121,6 +121,34 @@ plant pin-adam-eps src/kg.rs \
 plant not-finite-unchecked src/kg.rs \
   'if !tot.is_finite() {' \
   'if false {'
+# the bar's verdict: the absolute value of the mean against three standard errors (KG over the table would be MET)
+plant paired-verdict-abs src/kg.rs \
+  '(m, se, m / se, m > 3.0 * se)' \
+  '(m, se, m / se, m.abs() > 3.0 * se)'
+# the bar's verdict: the operands turned, every printed difference of the other sign
+plant paired-operands-swapped src/kg.rs \
+  'crate::ntable::paired(a, b);' \
+  'crate::ntable::paired(b, a);'
+# the bar's verdict: two standard errors in place of three
+plant paired-two-se src/kg.rs \
+  '(m, se, m / se, m > 3.0 * se)' \
+  '(m, se, m / se, m > 2.0 * se)'
+# the choice of rate and bar table: the most bits chosen
+plant least-picks-most src/kg.rs \
+  'if b < best.map_or(f64::INFINITY, |j| bits[j]) {' \
+  'if b > best.map_or(f64::NEG_INFINITY, |j| bits[j]) {'
+# the choice: the last of equal values in place of the first
+plant least-tie-last src/kg.rs \
+  'if b < best.map_or(f64::INFINITY, |j| bits[j]) {' \
+  'if b <= best.map_or(f64::INFINITY, |j| bits[j]) {'
+# the sweep's choice made in the example, the most bits
+plant sweep-picks-most examples/kg.rs \
+  'match kg::least(&bits) {' \
+  'match bits.iter().enumerate().max_by(|a, b| a.1.total_cmp(b.1)).map(|x| x.0) {'
+# the bar's choice made in the example, the most bits
+plant bar-picks-most examples/kg.rs \
+  'read.swap_remove(kg::least(&means).expect("a context with finite bits"))' \
+  'read.swap_remove(means.iter().enumerate().max_by(|a, b| a.1.total_cmp(b.1)).unwrap().0)'
 
 rm -rf "${ROOT:?}/target" "${WORK:?}"
 echo "$CAUGHT of $N caught"

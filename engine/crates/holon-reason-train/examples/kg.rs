@@ -4,7 +4,7 @@
 //! kg count
 //! kg sweep  (--rank R | --whole) [--freeze-g] --seed S --steps N [--rates R1,R2,...] --train PATH --train-sha256 HEX
 //! kg train  (--rank R | --whole) [--freeze-g] --seed S --steps N --rate R --train PATH --train-sha256 HEX --out DIR
-//! kg score  --tables FILE --score PATH [--bits OUT]
+//! kg score  --tables FILE --score PATH [--bits OUT] [--train PATH --train-sha256 HEX]
 //! kg bar    --budget B --train PATH --train-sha256 HEX --score PATH [--bits OUT]
 //! kg paired --a FILE --b FILE
 //! kg kd-heldout --tables FILE --seed S --steps N --train PATH --train-sha256 HEX
@@ -19,7 +19,10 @@
 //! - `train` writes `DIR/kg_<tag>[_frozen].s<seed>.<steps>.tables` (`engine/kernel/reason/KG_SHEET.md`) and a line
 //!   every 25 steps; a step whose batch loss is not finite stops it with "not finite at step S" and no file.
 //! - `score` reads a KG tables file ("KGT1") or a KD tables file (kproc's sheet) and gives its bits on ORIGIN-1's 400
-//!   scoring windows (`train::score_starts`) by the twin, each window's bits written one a line to `--bits`.
+//!   scoring windows (`train::score_starts`) by the twin, each window's bits written one a line to `--bits`. Bytes
+//!   held are the numbers times 8 (f64, the width the twin and the kernel hold). Given the training text, it prints
+//!   K0's pair table on the same windows and the pair table's bits less the predictor's, as `kd score` does.
+//! - `sweep` names its rate and `bar` its table by [`kg::least`].
 //! - `bar` counts KN's tables (`ntable`) on the first 3,072,000 bytes of the training text at contexts 0 to 8, cuts each
 //!   whose packed size is over `B` bytes to at most `B` (`ntable::cut`), scores each packed table on the same 400
 //!   windows and names the one with the least bits: the counted table KN packs into at most `B` bytes.
@@ -139,21 +142,24 @@ fn main() {
                 "KG sweep {tag} s{seed}, {steps} steps: 400 held-out windows of the training text, {drawn} drawn, none sharing a byte with the {} training windows",
                 steps * train::RECIPE.batch
             );
-            let mut best = (f64::INFINITY, 0.0);
+            // the rates whose runs stayed finite, with their bits; the choice is kg::least's
+            let mut read: Vec<(f64, f64)> = Vec::new();
             for &rate in &rates {
                 let t0 = std::time::Instant::now();
                 match run(sh, frozen, seed, steps, rate, &text, |_| {}) {
                     Ok(t) => {
                         let b = sweep_bits(&t, &wins);
                         println!("KG sweep {tag} s{seed} rate {rate:e}: {b:.4} bits a character on the held-out windows ({:.1} s)", t0.elapsed().as_secs_f64());
-                        if b < best.0 {
-                            best = (b, rate);
-                        }
+                        read.push((rate, b));
                     }
                     Err(e) => println!("KG sweep {tag} s{seed} rate {rate:e}: {e}: no cell"),
                 }
             }
-            println!("KG sweep {tag} s{seed}: rate {:e} has the least bits, {:.4}", best.1, best.0);
+            let bits: Vec<f64> = read.iter().map(|x| x.1).collect();
+            match kg::least(&bits) {
+                Some(i) => println!("KG sweep {tag} s{seed}: rate {:e} has the least bits, {:.4}", read[i].0, read[i].1),
+                None => println!("KG sweep {tag} s{seed}: no rate gave a finite read: no cell"),
+            }
         }
         Some("train") => {
             let sh = shape(&a);
@@ -213,6 +219,17 @@ fn main() {
                 write_bits(&out, &per);
                 println!("per-window bits: {}", out.display());
             }
+            if arg(&a, "--train").is_some() {
+                // K0's pair table on the same windows, as `kd score` reads it: the pursuit row "the process alone"
+                let c = kproc::Counts::count(&training_text(&a).bytes);
+                let pairs: Vec<f64> = wins.iter().map(|w| c.window_bits(w).1).collect();
+                let (d, se, r, over) = kg::paired(&pairs, &per);
+                println!(
+                    "same windows: pair table {:.4}; pair less this predictor {d:+.4} bits, standard error {se:.4} a window, ratio {r:.2}: {} three standard errors, by the twin",
+                    mean(&pairs),
+                    if over { "over" } else { "not over" }
+                );
+            }
         }
         Some("bar") => {
             let budget: usize = need(&a, "--budget").parse().unwrap();
@@ -222,7 +239,7 @@ fn main() {
             let full = ntable::count_mode(&text, Mode::First(FIRST), ntable::CMAX);
             println!("KG bar at {budget} bytes: KN's tables counted on the first {FIRST} bytes of TinyStories-valid, contexts 0 to {}, each over the budget cut by count to at most it, scored on ORIGIN-1's 400 windows", ntable::CMAX);
             println!("context\tcut\tentries\tbytes_held\tbits");
-            let mut best: Option<(f64, usize, String, usize, Vec<f64>)> = None;
+            let mut read: Vec<(f64, usize, String, usize, Vec<f64>)> = Vec::new();
             for c in 0..=ntable::CMAX {
                 let tc = full.upto(c);
                 let size = ntable::packed_size(&tc, c);
@@ -237,11 +254,11 @@ fn main() {
                 let bits: Vec<f64> = starts.iter().map(|&s| ntable::mean(&ntable::window_bits(&pk, &st.bytes, s, c))).collect();
                 let m = mean(&bits);
                 println!("{c}\t{how}\t{}\t{}\t{m:.4}", t.entries(c), pk.buf.len());
-                if best.as_ref().map_or(true, |b| m < b.0) {
-                    best = Some((m, c, how.split(' ').next().unwrap().to_string(), pk.buf.len(), bits));
-                }
+                read.push((m, c, how.split(' ').next().unwrap().to_string(), pk.buf.len(), bits));
             }
-            let (m, c, how, held, bits) = best.unwrap();
+            // the bar table is kg::least's choice of the contexts' bits
+            let means: Vec<f64> = read.iter().map(|x| x.0).collect();
+            let (m, c, how, held, bits) = read.swap_remove(kg::least(&means).expect("a context with finite bits"));
             println!("KG bar at {budget} bytes: the counted table KN packs into at most {budget} bytes is context {c}, {how}, {held} bytes: {m:.4} bits ({m:.9})");
             if let Some(out) = arg(&a, "--bits").map(PathBuf::from) {
                 write_bits(&out, &bits);

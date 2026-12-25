@@ -1,7 +1,8 @@
 //! KG's tests (`src/kg.rs`, `examples/kg.rs`): the gradient against central differences for every table of the
 //! factored and the whole-map forms; "g frozen is KD"; a planted process known by hand; the counts against the
 //! brief's literals; the tables file; the sweep's held-out windows; `kd-heldout` at 300 steps against KD's own sweep;
-//! the two-step pin of each of the four cells; a run that is not finite stops. Each has a planted fault in
+//! the two-step pin of each of the four cells; a run that is not finite stops; the bar's verdict (`kg::paired`) on
+//! made reads worked by hand; the choice of the rate and of the bar table (`kg::least`). Each has a planted fault in
 //! `plants_kg.sh`.
 
 use holon_reason_train::data::{Source, Text};
@@ -30,6 +31,11 @@ fn made_text(seed: u64) -> Text {
 /// Tables moved off the start: offsets, rows and read-out `0.3 normal()`; the map `0.7 I` plus a spread
 /// `0.03 / sqrt(k)`; `U` and `V` `0.1 normal()`, `g` `0.5 normal()`: every map's spectral radius stays under one.
 fn shaken(sh: KShape, seed: u64) -> Kg {
+    shaken_at(sh, seed, 0.7, 0.1)
+}
+
+/// [`shaken`] with the map's diagonal `diag` and `U`, `V` at `uv normal()`.
+fn shaken_at(sh: KShape, seed: u64, diag: f64, uv: f64) -> Kg {
     let mut r = SplitMix64(seed);
     let mut t = Kg::zero(sh);
     let o = sh.offsets();
@@ -40,10 +46,10 @@ fn shaken(sh: KShape, seed: u64) -> Kg {
     let s = 0.03 / (k as f64).sqrt();
     for q in o[3]..o[4] {
         let ij = (q - o[3]) % (k * k);
-        t.x[q] = s * r.normal() + if ij / k == ij % k { 0.7 } else { 0.0 };
+        t.x[q] = s * r.normal() + if ij / k == ij % k { diag } else { 0.0 };
     }
     for q in o[6]..o[8] {
-        t.x[q] = 0.1 * r.normal();
+        t.x[q] = uv * r.normal();
     }
     for q in o[8]..o[9] {
         t.x[q] = 0.5 * r.normal();
@@ -61,12 +67,10 @@ fn shaken(sh: KShape, seed: u64) -> Kg {
 /// fd(h/2)| + 2 N EPS |L| / h`. The bound holds at every `h`; of `h` = 1e-2, 1e-3, 1e-4 and 1e-5 the one with the
 /// least bound is taken (chosen by the bound, never by the error), and that bound must be under 1e-3 of `|g . u|`,
 /// so it cannot pass a gradient off by a thousandth.
-fn gradient_check(sh: KShape, seed: u64) {
-    let t = shaken(sh, seed);
-    let win = window(seed + 1);
+fn gradient_check(sh: KShape, seed: u64, t: &Kg, win: &[u8], what: &str) {
     let mut g = vec![0.0; t.x.len()];
-    let l = t.loss_grad(&win, &mut g);
-    assert_eq!(l.to_bits(), t.nats(&win).to_bits(), "the forward of the reverse pass is the forward");
+    let l = t.loss_grad(win, &mut g);
+    assert_eq!(l.to_bits(), t.nats(win).to_bits(), "the forward of the reverse pass is the forward");
     let o = sh.offsets();
     let names = ["c0", "b", "E", if sh.form == Form::Whole { "A_v" } else { "A" }, "W", "w0", "U", "V", "g"];
     let nops = (128 * (sh.madds() + 3 * 256)) as f64;
@@ -88,7 +92,7 @@ fn gradient_check(sh: KShape, seed: u64) {
                 p.x[q] = t.x[q] + h * u[q];
                 m.x[q] = t.x[q] - h * u[q];
             }
-            (p.nats(&win) - m.nats(&win)) / (2.0 * h)
+            (p.nats(win) - m.nats(win)) / (2.0 * h)
         };
         let mut best: Option<(f64, f64, f64)> = None;
         for h in [1e-2, 1e-3, 1e-4, 1e-5] {
@@ -101,7 +105,7 @@ fn gradient_check(sh: KShape, seed: u64) {
         let (bound, f1, h) = best.unwrap();
         let err = (f1 - gu).abs();
         println!(
-            "{} {}: g.u {gu:+.12e}, fd {f1:+.12e} at h {h:e}, error {err:.2e}, bound {bound:.2e} ({:.2e} of g.u)",
+            "{what} {} {}: g.u {gu:+.12e}, fd {f1:+.12e} at h {h:e}, error {err:.2e}, bound {bound:.2e} ({:.2e} of g.u)",
             sh.tag(),
             names[tb],
             bound / gu.abs()
@@ -118,17 +122,31 @@ fn gradient_check(sh: KShape, seed: u64) {
             }
         }
     }
-    println!("{}: {checked} tables checked", sh.tag());
+    println!("{what} {}: {checked} tables checked", sh.tag());
+}
+
+/// A window of real text: TinyStories-valid's 129 bytes from offset 1,234,567.
+fn story_window() -> Vec<u8> {
+    let b = std::fs::read(TRAIN).unwrap_or_else(|e| panic!("{TRAIN}: {e}"));
+    b[1_234_567..1_234_567 + WIN].to_vec()
+}
+
+/// Each form is checked twice with the same derived bound: on a window of 29 drawn letters with the map at `0.7 I`
+/// and `U`, `V` at `0.1 normal()`; and on a window of TinyStories-valid with the map at `0.4 I` and `U`, `V` at
+/// `0.2 normal()`, so the real byte statistics and a larger factored part are in the check.
+fn gradient_both(sh: KShape, seed: u64) {
+    gradient_check(sh, seed, &shaken(sh, seed), &window(seed + 1), "drawn letters");
+    gradient_check(sh, seed + 7, &shaken_at(sh, seed + 7, 0.4, 0.2), &story_window(), "TinyStories-valid");
 }
 
 #[test]
 fn gradient_factored_rank8() {
-    gradient_check(KShape::new(32, Form::Factored(8)).unwrap(), 1000);
+    gradient_both(KShape::new(32, Form::Factored(8)).unwrap(), 1000);
 }
 
 #[test]
 fn gradient_whole_map() {
-    gradient_check(KShape::new(32, Form::Whole).unwrap(), 2000);
+    gradient_both(KShape::new(32, Form::Whole).unwrap(), 2000);
 }
 
 /// "g frozen is KD": two descent steps with `g` frozen at ranks 8, 16 and 32 give `c0`, `b`, `E`, `A`, `W`, `w0`
@@ -402,5 +420,70 @@ fn not_finite_stops() {
         assert!(s >= 1, "step 0 starts from finite tables");
         assert_eq!(format!("{}", NotFinite(s)), format!("not finite at step {s}"));
         println!("{}: not finite at step {s}", sh.tag());
+    }
+}
+
+/// Two made reads of 400 windows: `x` (a predictor) at `2 + i / 1024`, and `y = x + d` with `d` = `mean + 1/16` at
+/// even windows and `mean - 1/16` at odd ones. Every value is a binary fraction, so every difference, the mean and
+/// the deviations are exact; the squares sum to 400 / 256 = 1.5625 exactly, and the standard error is
+/// `sqrt(1.5625 / 399) / 20` = 0.0031289135895... with one rounding each in the division, the root and the last
+/// division.
+fn made_pair(mean: f64) -> (Vec<f64>, Vec<f64>) {
+    let x: Vec<f64> = (0..400).map(|i| 2.0 + i as f64 / 1024.0).collect();
+    let y: Vec<f64> = x.iter().enumerate().map(|(i, v)| v + mean + if i % 2 == 0 { 0.0625 } else { -0.0625 }).collect();
+    (x, y)
+}
+
+/// The bar's verdict (`kg::paired`, called as `paired(table, kg)`): the mean of `a - b`, its standard error (sample
+/// deviation, `n - 1`, over 20), the ratio, and MET only when `a - b` is over three standard errors, so only when the
+/// table reads MORE bits than KG. With the operands turned the sign turns and the verdict is never MET.
+#[test]
+fn paired_verdict() {
+    let se = (1.5625f64 / 399.0).sqrt() / 20.0;
+    assert!((se - 0.0031289135895109926).abs() < 1e-15, "the worked standard error {se}");
+    // table over KG by 1/8: ratio 39.95, MET
+    let (kg_bits, table) = made_pair(0.125);
+    let (m, s, r, met) = kg::paired(&table, &kg_bits);
+    assert_eq!(m, 0.125, "mean of table less KG");
+    assert_eq!(s.to_bits(), se.to_bits(), "standard error");
+    assert_eq!(r.to_bits(), (0.125 / se).to_bits(), "ratio");
+    assert!((r - 39.94996871087636).abs() < 1e-12, "ratio {r}");
+    assert!(met, "the table over KG by 40 standard errors is MET");
+    // turned: KG over the table by 1/8, never MET (an absolute value in the verdict would print MET)
+    let (m, s, r, met) = kg::paired(&kg_bits, &table);
+    assert_eq!(m, -0.125, "mean turned");
+    assert_eq!(s.to_bits(), se.to_bits(), "standard error turned");
+    assert!(r < -39.9, "ratio turned {r}");
+    assert!(!met, "the table under KG is not MET");
+    // 2.50 standard errors: under three, not MET
+    let (kg_bits, table) = made_pair(1.0 / 128.0);
+    let (m, _, r, met) = kg::paired(&table, &kg_bits);
+    assert_eq!(m, 1.0 / 128.0);
+    assert!((r - 2.4968730444297726).abs() < 1e-12, "ratio {r}");
+    assert!(!met, "2.50 standard errors is not MET");
+    // 3.75 standard errors: over three, MET
+    let (kg_bits, table) = made_pair(3.0 / 256.0);
+    let (m, _, r, met) = kg::paired(&table, &kg_bits);
+    assert_eq!(m, 3.0 / 256.0);
+    assert!((r - 3.745309566644659).abs() < 1e-12, "ratio {r}");
+    assert!(met, "3.75 standard errors is MET");
+}
+
+/// `kg::least`, the choice of `kg sweep` and `kg bar`: the least bits, the first of equal values, never a NaN or
+/// `+inf`; on the whole map's printed sweep it names 3e-2 (index 2) over the finite 1.4e16 at 2e-1. And
+/// `examples/kg.rs` makes both choices by it: exactly two calls, and no comparison of its own against a best.
+#[test]
+fn least_is_the_choice() {
+    assert_eq!(kg::least(&[2.5, 1.0, 3.0, 1.0, 0.5]), Some(4));
+    assert_eq!(kg::least(&[2.5, 1.0, 3.0, 1.0, f64::NAN]), Some(1), "the first of equal values, a NaN never");
+    assert_eq!(kg::least(&[f64::NAN, 3.0, 2.0]), Some(2));
+    assert_eq!(kg::least(&[f64::INFINITY, f64::NAN]), None);
+    assert_eq!(kg::least(&[]), None);
+    assert_eq!(kg::least(&[2.7133, 2.0333, 1.8250, 4.8697, 14059756550064718.0]), Some(2), "the whole map's sweep");
+    assert_eq!(kg::least(&[4.4619, 3.3107, 2.4482, 1.9054, 2.6627, 3.9347, 4.8009, 5.2353, 5.4731]), Some(3), "the bar at 162,304");
+    let src = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/examples/kg.rs")).unwrap();
+    assert_eq!(src.matches("kg::least(").count(), 2, "examples/kg.rs chooses the rate and the bar table by kg::least");
+    for own in ["< best", "> best", "< b.0", "> b.0"] {
+        assert!(!src.contains(own), "examples/kg.rs makes a choice of its own: {own}");
     }
 }

@@ -1,0 +1,93 @@
+# KU, the text beyond the file (R48): results
+
+Row "KU the text beyond the file" of `engine/kernel/briefs/REASON.md` part 6.3 (written at `370de2917`, before any
+byte of the added text was fetched). Every number below is bits a character on ORIGIN-1's 400 scoring windows
+(TinyStories-train bytes 80,000,000 to 81,999,999; 128 predictions a window, the context cut at the window's first
+byte), 8 bytes of context, reading K, read by `kr` and `kq` built from lane/ku at `48a829f8a` (copies
+`/home/user/runs/ku/bin/kr-48a829f8`, `kq-48a829f8`, sha256 in `/home/user/runs/ku/bin/SHA256SUMS`), release,
+`-C target-cpu=native`, one core, on a machine shared with other runs (load 10 to 11; each read's file gives its load).
+
+## The bar
+
+```
+KU bar: C=8 within 4,400,248 bytes, cut by cost: counted on the file alone 1.2564 bits; on four times the text 1.2677 bits; alone less four times -0.0114 +- 0.0025; ratio -4.56; bar (ratio over 3): MISSED
+```
+
+Within a phone's download of 4,400,248 bytes, KR's cell counted on four times the text (77,789,128 bytes) reads
+1.2677, over the cell counted on TinyStories-valid alone (1.2564) by 0.0114 ± 0.0025 a window (400 windows paired,
+the same starts in the same order, se the sample sd with n − 1 over 20). The bar is missed.
+File: `/home/user/runs/ku/bar.txt`.
+
+## The cells
+
+```
+KU cell: counted on valid_x2.txt (38894564 bytes), C=8, cut by cost, within 4400248 bytes: 1.2467 bits (1.2467006551); files 3810312 + 589896 = 4400208 bytes; entries 716277 + 78992; contexts removed 4617879
+KU cell: counted on valid_x4.txt (77789128 bytes), C=8, cut by cost, within 4400248 bytes: 1.2677 bits (1.2677358513); files 3711528 + 688648 = 4400176 bytes; entries 545617 + 93080; contexts removed 6327654
+```
+
+The file alone: 1.2563829097, files 3,895,864 + 504,352 bytes, entries 698,492 + 67,115, contexts removed 3,335,018.
+Contexts removed at lengths 1 to 8, twice the text: 15, 806, 7,987, 46,356, 197,774, 605,413, 1,342,681, 2,416,847;
+four times: 28, 1,178, 10,715, 60,833, 252,985, 786,256, 1,815,330, 3,400,329. Per-window files
+`/home/user/runs/ku/win/kr_valid_x2_c8_b4400248.txt` (sha256 `954d25cb…1b11bf`) and `kr_valid_x4_c8_b4400248.txt`
+(`29fef023…6359fa2`). File: `/home/user/runs/ku/cells.txt`.
+
+The texts: `valid_x2.txt` = TinyStories-valid then TinyStories-train bytes [0, 19,447,282), sha256 `49612f55…906266`;
+`valid_x4.txt` = TinyStories-valid then train bytes [0, 58,341,846), sha256 `5f6a65fe…4f7353`. Train bytes 0 to
+79,999,999 were fetched in one request by range; the size and the four digests RATCHET's plans recorded (READ-1,
+FOLD-2, FOLD-2B, PARALLAX-2) hold. Files: `/home/user/runs/ku/fetch.txt`, `/home/user/runs/ku/texts.txt`.
+
+## The curve, printed with no bar
+
+| download | the file alone (19.4 MB) | twice (38.9 MB) | four times (77.8 MB) | alone less twice | twice less four times |
+|---|---|---|---|---|---|
+| 4,400,248 bytes, cut by cost (KR) | 1.2564 | 1.2467 | 1.2677 | 0.0097 ± 0.0020 (4.80) | −0.0210 ± 0.0018 (−11.80) |
+| 12,804,360 bytes, cut by cost (KR) | 1.2377 | 1.2127 | 1.2037 | 0.0251 ± 0.0022 (11.25) | 0.0090 ± 0.0017 (5.16) |
+| uncut (63.4, 87.5, 137.7 MB) | 1.2404 | 1.2124 | 1.2002 | 0.0279 ± 0.0027 (10.31) | 0.0122 ± 0.0018 (6.91) |
+| 4,400,248 bytes, KN's order (KQ) | 1.3211 | 1.3157 | 1.3298 | 0.0054 ± 0.0017 (3.17) | −0.0141 ± 0.0017 (−8.33) |
+
+KV's curve for KQ's cell carried on: a sixteenth 1.4687, an eighth 1.3748, a quarter 1.3337, a half 1.3273, the whole
+file 1.3211, twice 1.3157, four times 1.3298. Within 12,804,360 bytes four times the text reads under the file alone
+by 0.0340 ± 0.0024 (ratio 13.92); uncut by 0.0401 ± 0.0029 (13.71). Within 4,400,248 bytes the second file (the plain
+counts at 0 to 3 bytes of context for a window's first places, kept whole) grows from 504,352 to 589,896 and 688,648
+bytes, and the first file's entries go from 698,492 to 716,277 and 545,617. File: `/home/user/runs/ku/nobar.txt`.
+
+## The copy share, no bar
+
+Of ORIGIN-1's 400 windows (starts from the per-window files' first column, `train::score_starts`; the windows equal
+`/home/user/runs/kn/windows.u8` window for window), the share whose 129 bytes occur whole in the counted text: the file
+alone 0 of 400; twice 20 of 400 (0.0500); four times the same 20 (0.0500), all in train bytes [0, 19,447,282). The share
+whose first 32 bytes occur: 39 (0.0975), 65 (0.1625), 71 (0.1775). Over the 380 windows not found whole in the
+four-times text the four-times cell reads 1.2676 and the file alone 1.2553 (alone less four times −0.0123 ± 0.0026,
+ratio −4.76); over the 20 found, 1.2704 and 1.2772 (0.0068 ± 0.0075). File: `/home/user/runs/ku/copyshare.txt`
+(tool `/home/user/runs/ku/tools/copyshare.mjs`, outside the repository).
+
+## Memory
+
+Peak resident memory of the reading process (VmHWM), each read alone in its slot: on the file alone 504,600 kB (`kr
+read`, KQ's and KR's cells both built, 43.6 s) and 431,396 kB (`kq read`); twice the text 785,232 kB (97 s); four times
+1,480,108 kB (172 s); uncut on four times 1,480,108 kB (44 s). Every read ran under `ulimit -v 8000000` (3,000,000 on
+the file alone) and none met its ceiling. File: `/home/user/runs/ku/nobar.txt`.
+
+## The reproductions
+
+Before any code change KR's cell on the file alone read 1.2563829097 with files 3,895,864 + 504,352 bytes and entries
+698,492 + 67,115, its per-window file byte for byte KR's (sha256 `132ca4bf…54661`); after the change the default path
+gives the same, and `kq read --c 8 --budget 4400248` gives KQ's 1.3211056221 with KQ's per-window file (`fbf07887…402b`).
+The 12,804,360-byte and uncut reads on the file alone give KR's and KV's per-window files byte for byte. File:
+`/home/user/runs/ku/reproduce.txt`.
+
+## The code
+
+`examples/kr.rs` and `examples/kq.rs` take `--train PATH --train-sha256 HEX` (`examples/text_arg/text_arg.rs`,
+`data::Text::named`): a digest that differs is refused, exit 2, before anything is counted; with neither option, or
+`--train` alone, TinyStories-valid's digest is asserted and every line prints as before. `src/` is unchanged.
+`tests/ku.rs`: 5 of 5 green; `plants_ku.sh`: 9 of 9 planted faults caught (`/home/user/runs/ku/plants.txt`).
+
+## Owed
+
+- The ablation that names why four times the text reads worse within 4,400,248 bytes while it reads better within
+  12,804,360 bytes and uncut: the four-times cell with the second file held to the file alone's 504,352 bytes (the
+  window's first places read on the file alone's plain counts), so the budget's split between the two files is the one
+  thing changed.
+- The bar's difference with the 20 copied windows left out is printed above with no bar; a reading of the table on a
+  scoring text with no copy in the counted text is a run of its own, with its bar written first.

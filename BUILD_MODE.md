@@ -245,7 +245,10 @@ its scenes are the four; its waves swing and do not overturn. Under the weight o
 7. The molecule's law from the atom's tier. Its brief is `engine/kernel/briefs/LAW.md`: a bank of laws, and one call
    that lays a record of it into the tables the step reads. Record 0 is TIP3P. Record 1 is the atom's tier's shape,
    its charge and six of its seven columns, reprinted column by column on the engine's 65 dimers. The seventh, charge
-   transfer, is a brief of its own after it. Nothing of either is built.
+   transfer, is a brief of its own after it (`CROSSING.md`). Built in the six columns, with its gate and its planted
+   faults: `engine/kernel/S5L_RESULTS.md`. Below it the nucleus is built as a count of the hadron's closed sets
+   (`NUCLEUS.md`; `engine/kernel/S3C_RESULTS.md`), and two briefs stand, the exact solve of one molecule's electrons
+   (`EXACT.md`) and of two molecules at once (`PAIR.md`).
 
 **The page runs the kernel.** `docs/water-cube/` was published on the research lead's word of 2026-12-23 on a
 JavaScript prototype of items 1 and 2, ahead of the queue. Since item 3 the page's water is the kernel's: the flow's

@@ -2,11 +2,11 @@
   "spec": "ciris/hsl/0",
   "id": "tiers.nucleus",
   "name": "the nucleus",
-  "plain": "The nucleus, taken as given: its charge, mass, spin and charge radius are inputs, not derived from the tier below.",
+  "plain": "The nucleus. Its charge and its mass number are counted from the tier below, as closed sets of the walk's words. Its binding, its spin and its charge radius are taken as given, not derived from the tier below.",
   "status": "declared",
   "standing": "input",
   "carrier": {
-    "state": "`Z`, mass, spin, charge radius (TIERS.md, carried)",
+    "state": "`Z`, `N`, the mass number, spin, charge radius (TIERS.md, carried)",
     "unit_log10_m": -15
   },
   "step": {
@@ -21,7 +21,7 @@
   "source": [
     {
       "path": "TIERS.md",
-      "quote": "| **nucleus** | `Z`, `N` (proton and neutron number), mass, spin, charge radius, all declared inputs | none | none | none | DECLARED."
+      "quote": "| **nucleus** | `Z`, `N` (proton and neutron number) and the mass number, counted from the hadron's closed sets (S3c, `engine/kernel/S3C_RESULTS.md`); spin and charge radius, declared inputs | none | the binding: the declared masses stand within `0.78%` of the count, and no record gives the force between nucleons | none | The count is IN THE KERNEL, equal to its referee by bits; the binding, the spin and the radius are DECLARED."
     }
   ],
   "views": [],
@@ -33,11 +33,11 @@
   ],
   "row": {
     "path": "TIERS.md",
-    "quote": "| **nucleus** | `Z`, `N` (proton and neutron number), mass, spin, charge radius, all declared inputs | none | none | none | DECLARED."
+    "quote": "| **nucleus** | `Z`, `N` (proton and neutron number) and the mass number, counted from the hadron's closed sets (S3c, `engine/kernel/S3C_RESULTS.md`); spin and charge radius, declared inputs | none | the binding: the declared masses stand within `0.78%` of the count, and no record gives the force between nucleons | none | The count is IN THE KERNEL, equal to its referee by bits; the binding, the spin and the radius are DECLARED."
   },
-  "remainder": "none",
+  "remainder": "the binding: the declared masses stand within 0.78% of the count, and no record gives the force between nucleons (TIERS.md)",
   "not_claimed": [
-    "Nothing here is derived from the fold below it.",
+    "The binding, the spin and the charge radius are not derived from the fold below.",
     "The engine's nuclear binding readout is a semi-empirical mass formula with an ad hoc shell term: a proxy, not a measurement, and no shell structure is derived (TIERS.md)."
   ]
 }

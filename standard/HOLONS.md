@@ -69,7 +69,7 @@
 | `tiers.fluid_element` | the fluid element | measured | tier | measured | tiers.molecule (function) | staggered_chart/continuity: continuity (0.2 relative); hydrodynamic_block/own_next_state: own_next_state (0.02 relative); all: continuity (0.2 relative), own_next_state (0.02 relative) | closure, realised, 0.18 relative for continuity; price 0.039 ± 0.0073 relative for own_next_state, carried | holds | `cd699def308f2fd3…` |
 | `tiers.fold` | the fold below the atom | measured | recorded | measured | nothing | none | none | holds | `35f73de01e68cc12…` |
 | `tiers.molecule` | the molecule | measured | recorded | measured | tiers.chemistry (function) | none | none | holds | `fb4a8500efe3e252…` |
-| `tiers.nucleus` | the nucleus | declared | input | declared | tiers.fold (context) | none | none | holds | `d88d65a154675f01…` |
+| `tiers.nucleus` | the nucleus | declared | input | declared | tiers.fold (context) | none | none | holds | `905ae5f48cf5f3f5…` |
 | `twin.alm` | the twin's layer alm | simulated | rung | computed | nothing | picture/twin_page: twin_page | none | pending | `2e0e70f2c1fb73f6…` |
 | `twin.arcs` | the twin's layer arcs | simulated | rung | computed | nothing | picture/twin_page: twin_page | none | pending | `154dbe3ae00aa670…` |
 | `twin.calibration` | the twin's layer calibration | simulated | rung | computed | nothing | picture/twin_page: twin_page | none | pending | `c4bb714128068ec5…` |

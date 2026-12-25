@@ -276,14 +276,27 @@ fn five_sums_to_one() {
 /// distribution and probability equal to the in-memory read bit for bit.
 #[test]
 fn six_files_read_back_equal() {
-    let (_, t) = counted();
-    let b = nprune::build(&t, full_size(&t) * 6 / 10).unwrap();
+    // the stories' cut, and a cut of 8,000 bytes drawn from 64 letters: each is counted about 125 times at length 0,
+    // so the empty context's n(s) takes two bytes and its counts one, and a sum read at the count's width is seen
+    let mut r = SplitMix64(4344);
+    let wide: Vec<u8> = (0..8000).map(|_| b'0' + (r.next() % 64) as u8).collect();
+    let more: Vec<u8> = (0..3000).map(|_| b'0' + (r.next() % 64) as u8).collect();
+    let (_, stories) = counted();
+    files_equal(&stories, &places());
+    assert!(files_equal(&ntable::count(&[&wide], 0, C), &more), "the 64-letter cut must hold a length whose two widths differ");
+}
+
+/// Packs a cut of `t`, reads it back in place and compares at every place of `s`; returns whether some length's n(s)
+/// width differs from its count width.
+fn files_equal(t: &NTable, s: &[u8]) -> bool {
+    let b = nprune::build(t, full_size(t) * 6 / 10).unwrap();
     let f1 = ntable::pack(&b.kq.first, C);
     let f2 = ntable::pack(&b.kq.plain, b.kq.plain.order());
+    let dirs = |f: &[u8]| ntable::Packed::open(f.to_vec()).unwrap().dir;
+    let differ = dirs(&f1).iter().chain(dirs(&f2).iter()).any(|e| e[3] != e[4]);
     let back = KqFiles::open(f1, f2).unwrap();
     assert_eq!(back.disc, b.kq.disc);
     assert_eq!(back.disc_plain, b.kq.disc_plain);
-    let s = places();
     let (mut d1, mut d2) = ([0f64; 256], [0f64; 256]);
     for p in 8..s.len() {
         let hist = &s[p - p % 9..p];
@@ -292,4 +305,5 @@ fn six_files_read_back_equal() {
         assert!(d1.iter().zip(&d2).all(|(x, y)| x.to_bits() == y.to_bits()), "at {p}");
         assert_eq!(back.prob(hist, s[p]).to_bits(), d1[s[p] as usize].to_bits());
     }
+    differ
 }

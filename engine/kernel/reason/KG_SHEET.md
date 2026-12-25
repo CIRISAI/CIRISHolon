@@ -72,7 +72,7 @@ The scoring windows are ORIGIN-1's 400: the starts `origin_measure.py` draws wit
 (`TinyStories-train.txt` bytes 80,000,000 to 81,999,999, sha256
 `325732e6a1c58f4ddb8df8ce5e7243a6b49adb2cef6c8b35aa3caee1d10d7144`), each window the 129 bytes from its start, taken
 in the order drawn. The 400 windows are also on disk as one file, `/home/user/runs/kd/score_windows.u8` (400 x 129
-bytes in that order, written by `kd score --windows`, sha256 `de937a05c65d9b3fa2684761dd4f28e91e890d84a9d03c04d9c2590bfae89d29`), and a reader may take them from it
+bytes in that order, written by `kd score --windows`, sha256 `de937a05c65d9b3fa2684761dd4f28e91e890d84a9d03c04d9c2590bfae89d29`), and a reader takes them from it
 after checking its digest. A table's score is the mean of the 400 windows' bits: the 400 values added in window order,
 divided by 400.
 

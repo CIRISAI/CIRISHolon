@@ -120,11 +120,76 @@ Printed beside it with no bar: the ablated cell less the four-times cell (1.2677
 
 Written before any code of the ablation and before any read.
 
+### The ablation's read
+
+```
+KU ablation bar: C=8 within 4400248 bytes, cut by cost, the second file held: counted on the file alone 1.2564 bits; on valid_x4.txt (77789128 bytes) with the file alone's second file 1.2642 bits; alone less ablated -0.0078 +- 0.0025; ratio -3.16; bar (ratio over 3): MISSED
+```
+
+The bar is missed. With the second file held to the file alone's 504,352 bytes, four times the text reads 1.2642
+within 4,400,248 bytes: 0.0036 ± 0.0006 under the four-times cell with its own second file (ratio −6.44), and still
+0.0078 ± 0.0025 over the file alone (ratio −3.16). The split holds 0.0036 of the 0.0114 (31 %); the rest stays with
+the first file.
+
+```
+KU ablation cell: counted on valid_x4.txt (77789128 bytes), C=8, cut by cost, the second file held to TinyStories-valid's, within 4400248 bytes: 1.2642 bits (1.2641735405); files 3895720 + 504352 = 4400072 bytes (the first file's part 3895896); entries 571109 + 67115; contexts removed 6323646 (lengths 1..8: [27, 1161, 10619, 60425, 252097, 785011, 1814352, 3399954])
+KU ablation no bar, the 380 windows not found whole in valid_x4.txt (77789128 bytes): the file alone 1.2553 (1.2552881523); ablated 1.2640 (1.2640154533); alone less ablated -0.0087 +- 0.0026; ratio -3.42
+KU ablation no bar: ablated 1.2642 less the cell with its own second file 1.2677: -0.0036 +- 0.0006; ratio -6.44
+KU ablation no bar, the 380 windows not found whole in valid_x4.txt (77789128 bytes): ablated 1.2640 (1.2640154533) less the cell with its own second file 1.2676 (1.2675978900): -0.0036 +- 0.0006; ratio -6.27
+```
+
+The files: the first file 3,895,720 bytes (571,109 entries) against the four-times cell's 3,711,528 (545,617) and the
+file alone's 3,895,864 (698,492); the second file 504,352 bytes, 67,115 entries, sha256 `e1a721f8…c22d30d`, the same
+digest `kr held` prints for the file alone's own second file (four times the text's own: 688,648 bytes, sha256
+`d3388fd3…27aba90`). The 184,192 bytes the held file frees go to the first file; the cut removes 6,323,646 contexts
+against the four-times cell's 6,327,654. The windows found whole in valid_x4.txt are the copy share's 20 (window
+indices 7, 14, 20, 23, 26, 121, 123, 149, 158, 207, 224, 236, 244, 262, 266, 284, 292, 294, 310, 372); over the other
+380 the split holds 0.0036 of the 0.0123 (29 %). Per-window file `/home/user/runs/ku/ablation/win/krheld_valid_x4_c8_b4400248.txt`
+(sha256 `503d91db…2ea31b38`), paired with `/home/user/runs/kr/win/kr_wholefile_c8_b4400248.txt` (`132ca4bf…54661`)
+and `/home/user/runs/ku/win/kr_valid_x4_c8_b4400248.txt` (`29fef023…6359fa2`), each refused unless its digest and its
+400 starts in the reader's order are the ones given. File: `/home/user/runs/ku/ablation/held_x4.txt`.
+
+What it gives: the larger second file of the longer text costs four times the text 0.0036 bits a character within
+4,400,248 bytes, and with it held the longer text still reads 0.0078 over the file alone, so the loss lives mostly in
+the first file's cut.
+
+The replays, through the same binary before the ablated read: `kr read --c 8 --budget 4400248` on the file alone and
+on valid_x4.txt give the lane's per-window files byte for byte (`cmp` equal: `132ca4bf…54661`, `29fef023…6359fa2`;
+1.2563829097 and 1.2677358513, files 3,895,864 + 504,352 and 3,711,528 + 688,648); `kr held` on the file alone (its
+own second file held) gives KR's file-alone per-window file byte for byte. File: `/home/user/runs/ku/ablation/cmp.txt`.
+
+The reads: binary `/home/user/runs/ku/ablation/bin/kr-31712a5bd` (lane/ku at `31712a5bd`, release, no RUSTFLAGS,
+sha256 `da23520c…615e0cd3`), one slot each, on the `Intel(R) Xeon(R) Processor @ 2.80GHz` (model 85, stepping 7), with
+the machine's 1-minute load at start and end and peak resident memory:
+
+| read | load at start, end | seconds | peak resident |
+|---|---|---|---|
+| replay, the file alone (`replay_alone.txt`) | 35.39, 40.50 | 784 | 504,164 kB |
+| replay, four times (`replay_x4.txt`) | 40.50, 29.73 | 1,705 | 1,479,916 kB |
+| held, the file alone (`held_alone.txt`) | 29.73, 32.73 | 532 | 457,760 kB |
+| held, four times: the ablated cell (`held_x4.txt`) | 32.73, 28.72 | 1,469 | 1,555,784 kB |
+
+Three reads ran past ten minutes in their slot at that load. The planted faults ran beside the reads and mutate the
+example files in place; the reads' headers mark "uncommitted changes" from the second read on for that reason, and every
+read ran the binary copied at `31712a5bd` before the plants began.
+
+The code: `kr held --c C --budget B [--alone-win F --alone-sha256 H] [--full-win F --full-sha256 H]`
+(`examples/kr.rs`, with `examples/held/held.rs`): the second file is TinyStories-valid's plain counts at lengths 0 to
+3, counted by the reader itself (its digest asserted); the first file is KQ's build (`nprune::build_with_order`) in KR's
+order by cost, unchanged, given the budget `B − held + own` (`own` the counted text's own second file), so KQ's exact
+scan stops at the shortest prefix whose first file is within `B − held`; the held table and its discounts then replace
+the second file. Refused: a held file of other lengths, a held file over the budget, a per-window file without its
+digest, of another digest or of other starts. Every earlier subcommand is unchanged and prints as before (the replays
+above). `src/` is unchanged. `tests/ku.rs`: 11 of 11 green (6 the sizes; 7 a made text worked by hand; 8 the held path
+on the file alone is KR's cut bit for bit; 9 the refusals; 10 the windows found whole; 11 `kr held` itself).
+`plants_ku.sh` holds 23 planted faults (the 9 before and 14 for the ablation): its first run caught the 7 it reached
+and stopped at the eighth, whose mutation matched twice after the ablation's code (`/home/user/runs/ku/ablation/plants.txt`);
+`20149329e` makes it match once, and the whole run of the 23 is the queue job `ag-ku-abl-plants-r`
+(`/home/user/runs/ku/ablation/plants2.txt`).
+
 ## Owed
 
-- The ablation that names why four times the text reads worse within 4,400,248 bytes while it reads better within
-  12,804,360 bytes and uncut: the four-times cell with the second file held to the file alone's 504,352 bytes (the
-  window's first places read on the file alone's plain counts), so the budget's split between the two files is the one
-  thing changed.
+- The next ablation, the first file's cut order (the ablation bar's MISSED branch): the four-times counts cut in the
+  order the file alone's costs give, within 4,400,248 bytes; a run of its own with its bar written first.
 - The bar's difference with the 20 copied windows left out is printed above with no bar; a reading of the table on a
   scoring text with no copy in the counted text is a run of its own, with its bar written first.

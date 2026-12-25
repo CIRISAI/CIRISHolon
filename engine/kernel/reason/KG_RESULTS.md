@@ -163,13 +163,13 @@ two-step pin of each of the four cells; a run at rate 1e30 stopping with "not fi
 `kg::least`, the choice of the sweep's rate and of the bar's table (the least, the first of equal values, never a NaN
 or `+inf`, the two printed choices it must give, and its two calls in `examples/kg.rs`).
 
-`plants_kg.sh`: nineteen planted faults; the mend's run through the queue (job `ag-kg-mend-plants`, one slot call a plant, `/home/user/runs/kg/mend/plants.log`): the unmutated copy green and the first twelve caught, 12 of 12, at 06:35 UTC; the seven added by the mend are owed to that run, which waits on the slot (no slot came between 06:35 and 08:45 UTC, load 98 on four cores). Before the commit each of the seven was checked to fail its target test by reading: the made reads and lists in `paired_verdict` and `least_is_the_choice` turn each mutation into a failed assertion. The seven added by the
+`plants_kg.sh`: nineteen planted faults; the mend's run through the queue (job `ag-kg-mend-plants`, one slot call a plant, `/home/user/runs/kg/mend/plants.log`): the unmutated copy green and the first twelve caught, 12 of 12, at 06:35 UTC; the seven added by the mend are owed to that run, which waits on the slot (no slot came to it between 06:35 and 09:40 UTC; load 98 on four cores at 08:25 UTC; at 09:35 UTC its call was sixth of 61 in the slot queue, and each later plant takes a new place at the back). Before the commit each of the seven was checked to fail its target test by reading: the made reads and lists in `paired_verdict` and `least_is_the_choice` turn each mutation into a failed assertion. The seven added by the
 mend: the verdict's absolute value, the operands turned, two standard errors for three (caught by `paired_verdict`);
 the most bits chosen, the last of equal values (caught by `least_is_the_choice`); the sweep's and the bar's choice
 made inside `examples/kg.rs` (caught by `least_is_the_choice`, which reads the example's source: `cargo test --test
 kg` does not build the example).
 
-The crate's whole suite at 212273a47, one slot call a target (`/home/user/runs/kg/mend/suite.log`): green at every target read by 08:45 UTC, 59 tests (arm_e 2, arm_f 6, f2r 9, flags 5, gradient 5, kg 12, kproc 8, ntable 7, origin 5; the library has no unit tests); `pins` and the examples' build are owed to the same run, which waits on the slot. `tests/kg.rs` alone at 212273a47's code, one slot call (03:59 UTC): 12 of 12 green, the four cells' two-step pins equal on the processor of 02:11 UTC.
+The crate's whole suite at 212273a47, one slot call a target (`/home/user/runs/kg/mend/suite.log`): green at every target read by 09:40 UTC, 59 tests (arm_e 2, arm_f 6, f2r 9, flags 5, gradient 5, kg 12, kproc 8, ntable 7, origin 5; the library has no unit tests); `pins` and the examples' build are owed to the same run, which waits on the slot. `tests/kg.rs` alone at 212273a47's code, one slot call (03:59 UTC): 12 of 12 green, the four cells' two-step pins equal on the processor of 02:11 UTC.
 
 ## The two checks and the mend
 

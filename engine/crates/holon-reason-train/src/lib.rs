@@ -21,6 +21,7 @@ pub mod code3;
 pub mod d1;
 pub mod data;
 pub mod f2rcmd;
+pub mod kl;
 pub mod kproc;
 pub mod logp;
 pub mod ncost;

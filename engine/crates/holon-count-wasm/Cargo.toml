@@ -14,3 +14,7 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 holon-reason-train = { path = "../holon-reason-train" }
 libm = "0.2.16"
+
+[features]
+# The reader of KZ's two trees (holon-reason-train, ntree.rs) under the same exports, kt_, for row KF's no-bar timing.
+tree = []

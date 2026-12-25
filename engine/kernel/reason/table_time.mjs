@@ -15,6 +15,14 @@
 //       process, so a second instance in one process is not cold.
 //   node table_time.mjs bar <time plain.json> <cold plain.json> <time simd128.json> <cold simd128.json>
 //       the bar lines of row KW, on the 5-byte table.
+//   node table_time.mjs barkf <time plain.json> <cold plain.json> <time simd128.json> <cold simd128.json>
+//       the bar lines of row KF (REASON R50), on KR's two files.
+//
+// Row KF: a table of two files read by Kneser and Ney's reading is named <first file>,<second file> wherever a table
+// stands above. check, time and cold then call the module's kf_ exports (two KNT1 files) or kt_ (two KNT2 trees, a
+// module built with the crate's feature "tree"); the native side is the example native_two; the mean is given to as
+// many places as it is held to; and time prints beside each rate the same a processor second, and the process's
+// largest resident size at the end.
 //
 // The stream is the scoring text, and after its last byte its first again: 100,000 + 7 x 300,000 bytes are 200,000
 // more than it holds. The seven readings are seven consecutive stretches of it.
@@ -27,7 +35,7 @@ import { loadavg } from 'node:os';
 const SCORE_SHA256 = '325732e6a1c58f4ddb8df8ce5e7243a6b49adb2cef6c8b35aa3caee1d10d7144';
 const W = 129, FIRST = 2000;
 const BAR_RATE = 100000, BAR_MS = 100;
-const REFUSAL = { magic: -1, size: -2, context: -3, buffer: -4 };
+const REFUSAL = { magic: -1, size: -2, context: -3, buffer: -4, noSecond: -5, notAPair: -6, second: -10 };
 
 const sha256 = (b) => createHash('sha256').update(b).digest('hex');
 const f64 = new Float64Array(1), u64 = new BigUint64Array(f64.buffer);
@@ -51,6 +59,21 @@ function put(x, bytes) {
 const load = (wasm) => new WebAssembly.Instance(new WebAssembly.Module(readFileSync(wasm)), {}).exports;
 const open = (x, bytes) => x.cw_open(put(x, bytes), bytes.length);
 
+// A table's files, one or two; the exports that read them, under KW's names; the same calls open and time either.
+const files = (table) => table.split(',').map((p) => readFileSync(p));
+const two = (fs) => fs.length === 2;
+const READS = ['reset', 'prob', 'dist', 'push', 'window_bits', 'window_bits_std', 'stream_prob', 'stream_dist', 'order', 'seen'];
+function reader(x, fs) {
+  if (!two(fs)) return x;
+  const pre = fs[0].toString('latin1', 0, 4) === 'KNT2' ? 'kt' : 'kf';
+  const y = { memory: x.memory, cw_alloc: x.cw_alloc, cw_bits: x.cw_bits, open_two: x[`${pre}_open`] };
+  for (const k of READS) y[`cw_${k}`] = x[`${pre}_${k}`];
+  return y;
+}
+const openAll = (x, fs) => (two(fs) ? x.open_two(put(x, fs[0]), fs[0].length, put(x, fs[1]), fs[1].length) : open(x, fs[0]));
+const shas = (fs) => fs.map(sha256).join(' + ');
+const sizes = (fs) => (two(fs) ? `${fs[0].length} + ${fs[1].length} = ${fs[0].length + fs[1].length}` : `${fs[0].length}`);
+
 // ---- check ----------------------------------------------------------------------------------------------------
 // With u = 2^-53 and g(k) = k u / (1 - k u): `prob` and `dist` each round at most three times a length onto the exact
 // value they share, so after L = C + 1 lengths they differ by at most 2 g(3L) / (1 - g(3L)) of either, and the 256
@@ -59,6 +82,7 @@ const g = (k) => { const ku = k * 2 ** -53; return ku / (1 - ku); };
 
 function check([wasm, table, knw, windows, score, mean]) {
   need(mean, 'the mean bits');
+  if (table.includes(',')) return checkTwo(wasm, table, knw, windows, score, mean);
   const x = load(wasm), file = readFileSync(table), text = scoring(score), win = readFileSync(windows), nat = readFileSync(knw);
   const fails = [];
   // the refusals, before a table is open and after
@@ -132,6 +156,89 @@ function check([wasm, table, knw, windows, score, mean]) {
   process.exit(fails.length ? 1 : 0);
 }
 
+// Row KF's check. The bound on the distribution's sum is g(6L + 255), derived at the crate's tests/two.rs; the byte's
+// probability and the distribution's entry are the same operations, so they are held equal bit for bit with no bound.
+function checkTwo(wasm, table, knw, windows, score, mean) {
+  const fs = files(table), x = reader(load(wasm), fs), text = scoring(score), win = readFileSync(windows), nat = readFileSync(knw);
+  const fails = [], tree = fs[0].toString('latin1', 0, 4) === 'KNT2';
+  const refusals = {};
+  if (!tree) {
+    const bad = (k, f) => { const g = fs.map((b) => Buffer.from(b)); g[k] = f(g[k]); return openAll(x, g); };
+    const magic = (b) => { b[3] = 0x32; return b; }, short = (b) => b.subarray(0, b.length - 1);
+    Object.assign(refusals, {
+      "the first's magic changed": [bad(0, magic), REFUSAL.magic],
+      'the first cut by its last byte': [bad(0, short), REFUSAL.size],
+      'the first of nine bytes of context': [bad(0, (b) => { b.writeUInt32LE(9, 4); return b; }), REFUSAL.context],
+      "the second's magic changed": [bad(1, magic), REFUSAL.magic + REFUSAL.second],
+      'the second cut by its last byte': [bad(1, short), REFUSAL.size + REFUSAL.second],
+      'the second missing': [bad(1, () => Buffer.alloc(0)), REFUSAL.noSecond],
+      'the first in the second\'s place': [bad(1, () => fs[0]), REFUSAL.notAPair],
+    });
+    for (const [name, [got, want]] of Object.entries(refusals)) if (got !== want) fails.push(`${name}: returned ${got}, not ${want}`);
+  }
+  if (x.cw_order() !== -1) fails.push('a refused pair left a table open');
+  const opened = openAll(x, fs);
+  if (opened !== 1) { console.log(`FAIL the two files are refused: ${opened}\nRED`); process.exit(1); }
+  const L = x.cw_order() + 1, n = nat.readUInt32LE(4), T = W - 1, REC = 8 * (2 + 2 * T);
+  if (nat.toString('latin1', 0, 4) !== 'KNW2' || n !== 400 || n * W !== win.length || nat.length !== 8 + REC * n) fails.push(`${knw}: not the native bits of 400 windows`);
+  const wp = x.cw_alloc(W), at = (o) => nat.readBigUInt64LE(o).toString(16).padStart(16, '0');
+  let same = 0, sameStd = 0, sum = 0, each = 0, probs = 0;
+  for (let i = 0; i < n; i++) {
+    new Uint8Array(x.memory.buffer, wp, W).set(win.subarray(i * W, (i + 1) * W));
+    x.cw_push(win[i]); // the stream has read bytes: a window takes none of them
+    const b = x.cw_window_bits(wp), o = 8 + REC * i;
+    sum += b;
+    if (hex(b) === at(o)) same++;
+    if (hex(x.cw_window_bits_std(wp)) === at(o + 8)) sameStd++;
+    x.cw_reset();
+    x.cw_push(win[i * W]);
+    for (let j = 0; j < T; j++) {
+      const p = x.cw_prob(win[i * W + j + 1]);
+      if (hex(p) === at(o + 16 + 8 * (T + j))) probs++;
+      if (hex(x.cw_bits(p)) === at(o + 16 + 8 * j)) each++;
+    }
+  }
+  const m = (sum / n).toFixed(mean.split('.')[1].length);
+  if (same !== n) fails.push(`${n - same} of ${n} window means differ from the native build's in their bits`);
+  if (each !== n * T || probs !== n * T) fails.push(`of ${n * T} predictions ${n * T - probs} probabilities and ${n * T - each} bits differ from the native build's`);
+  if (m !== mean) fails.push(`the mean is ${m}, not ${mean}`);
+  // the distribution at the stream's first 2,000 places, its first 8 among them, against one byte's probability
+  const out = x.cw_alloc(2048);
+  x.cw_reset();
+  let worstSum = 0, equal = 0;
+  for (let i = 0; i < FIRST; i++) {
+    x.cw_dist(out);
+    const v = new Float64Array(x.memory.buffer, out, 256);
+    let s = 0;
+    for (let k = 0; k < 256; k++) s += v[k];
+    worstSum = Math.max(worstSum, Math.abs(s - 1));
+    const d = hex(v[text[i]]);
+    if (hex(x.cw_prob(text[i])) === d) equal++;
+  }
+  const bSum = g(6 * L + 255);
+  if (!(worstSum <= bSum)) fails.push(`a distribution sums off one by ${worstSum.toExponential(3)}, over ${bSum.toExponential(3)}`);
+  if (equal !== FIRST) fails.push(`dist's entry is not prob at ${FIRST - equal} of ${FIRST} places`);
+  // a stream inside the module, and a call a byte
+  const len = 20000, tp = put(x, text.subarray(0, len));
+  let a = 0, b = 0;
+  x.cw_reset(); for (let i = 0; i < len; i++) a += x.cw_bits(x.cw_prob(text[i]));
+  x.cw_reset(); const ia = x.cw_stream_prob(tp, len);
+  x.cw_reset(); for (let i = 0; i < len; i++) { x.cw_dist(out); b += x.cw_bits(new Float64Array(x.memory.buffer, out, 256)[text[i]]); x.cw_push(text[i]); }
+  x.cw_reset(); const ib = x.cw_stream_dist(tp, len);
+  if (hex(a) !== hex(ia)) fails.push(`one byte's probability: the stream inside gives ${ia}, a call a byte ${a}`);
+  if (hex(b) !== hex(ib)) fails.push(`the whole distribution: the stream inside gives ${ib}, a call a byte ${b}`);
+  if (hex(a) !== hex(b)) fails.push(`the stream's bits by prob ${a}, by dist ${b}`);
+  console.log(`check ${wasm} sha256 ${sha256(readFileSync(wasm))}\n  table ${table} sha256 ${shas(fs)}, ${sizes(fs)} bytes, ${L - 1} bytes of context, Kneser and Ney's reading by KQ's place rule; windows sha256 ${sha256(win)}`);
+  console.log(`  equal bits: ${same === n && probs === n * T ? 'yes' : 'no'}, ${same} of ${n} window means equal the native build's bit for bit; mean ${m}; ${probs} of ${n * T} probabilities and ${each} of their bits equal bit for bit`);
+  console.log(`  by the trainer's window_bits (the whole distribution at every place) with each build's own log2: ${sameStd} of ${n} window means equal bit for bit`);
+  console.log(`  ${FIRST} places from the stream's first: largest |sum - 1| ${worstSum.toExponential(3)} (bound ${bSum.toExponential(3)}); dist's entry is prob bit for bit at ${equal}`);
+  console.log(`  a stream of ${len} bytes inside and by calls: prob ${hex(ia)} ${hex(a)}, dist ${hex(ib)} ${hex(b)}`);
+  console.log(`  refusals: ${Object.entries(refusals).map(([k, v]) => `${k} ${v[0]}`).join('; ') || 'not read for trees'}`);
+  for (const f of fails) console.log(`FAIL ${f}`);
+  console.log(fails.length ? 'RED' : 'GREEN');
+  process.exit(fails.length ? 1 : 0);
+}
+
 // ---- time -----------------------------------------------------------------------------------------------------
 // The loops of a call a byte, the host's share with them: the call, the byte, the logarithm and the sum.
 function probByCalls(x, text, from, to) {
@@ -152,16 +259,16 @@ const show = (r) => `median ${Math.round(r.median)} bytes a second (lowest ${Mat
 function time([wasm, build, table, score, native, json, warmS = '100000', nS = '300000', readingsS = '7']) {
   need(json, 'the out file');
   const warm = Number(warmS), n = Number(nS), readings = Number(readingsS);
-  const bytes = readFileSync(wasm), file = readFileSync(table), text = scoring(score);
-  const x = load(wasm);
-  if (open(x, file) !== 1) throw new Error('the table is refused');
+  const bytes = readFileSync(wasm), file = files(table), text = scoring(score), kf = two(file);
+  const x = reader(load(wasm), file);
+  if (openAll(x, file) !== 1) throw new Error('the table is refused');
   const c = x.cw_order(), total = warm + n * readings;
   const stream = new Uint8Array(total);
   for (let i = 0; i < total; i += text.length) stream.set(text.subarray(0, Math.min(text.length, total - i)), i);
   const sp = put(x, stream), out = x.cw_alloc(2048), v = new Float64Array(x.memory.buffer, out, 256);
   const fails = [], rates = {};
   const did = { warm: 0 };
-  console.log(`time ${wasm} (${build}): sha256 ${sha256(bytes)}, ${bytes.length} bytes; node ${process.version}; table ${table} sha256 ${sha256(file)}, ${file.length} bytes, ${c} bytes of context`);
+  console.log(`time ${wasm} (${build}): sha256 ${sha256(bytes)}, ${bytes.length} bytes; node ${process.version}; table ${table} sha256 ${shas(file)}, ${sizes(file)} bytes, ${c} bytes of context`);
   for (const rate of ['prob', 'dist']) {
     const ways = {
       calls: rate === 'prob' ? (a, b) => probByCalls(x, stream, a, b) : (a, b) => distByCalls(x, stream, a, b, out, v),
@@ -198,20 +305,29 @@ function time([wasm, build, table, score, native, json, warmS = '100000', nS = '
       if (!(d <= sumBound(n, unhex(r.bits)))) fails.push(`${rate} reading ${i + 1}: a call a byte sums ${unhex(sums.calls[i])}, the native build ${unhex(r.bits)}`);
     });
   }
-  const res = { build, wasm_sha256: sha256(bytes), wasm_bytes: bytes.length, node: process.version, table_sha256: sha256(file), table_bytes: file.length, context: c, warm, n, readings, rates: {} };
+  const res = { build, wasm_sha256: sha256(bytes), wasm_bytes: bytes.length, node: process.version, table_sha256: shas(file), table_bytes: kf ? file.map((b) => b.length) : file[0].length, context: c, warm, n, readings, rates: {} };
   for (const [k, rs] of Object.entries(rates)) {
     const per = rs.map((r) => r.bytes / r.seconds);
     const [rate, way] = k.split(' ');
     const e = { median: median(per), lowest: Math.min(...per), highest: Math.max(...per), load: rs.map((r) => r.load), each: per, bits_a_byte: rs.reduce((s, r) => s + unhex(r.bits), 0) / (n * readings) };
     if (rs[0].cpu !== undefined) e.cpu_share = rs.reduce((s, r) => s + r.cpu, 0) / rs.reduce((s, r) => s + r.seconds, 0);
+    if (kf) {
+      const per = rs.map((r) => r.bytes / r.cpu);
+      e.a_processor_second = { median: median(per), lowest: Math.min(...per), highest: Math.max(...per), each: per };
+      e.share_each = rs.map((r) => r.cpu / r.seconds);
+    }
     res.rates[k] = e;
     console.log(`c=${c} ${NAME[rate]}, ${WAY[way]}: ${warm} bytes thrown away, ${readings} readings of ${n} bytes: ${per.map(Math.round).join(', ')}; ${show(e)}` +
-      `${e.cpu_share === undefined ? '' : `; processor time over wall time ${e.cpu_share.toFixed(2)}`}; ${e.bits_a_byte.toFixed(4)} bits a byte`);
+      `${e.cpu_share === undefined ? '' : `; processor time over wall time ${e.cpu_share.toFixed(2)}`}${kf ? `; a processor second: median ${Math.round(e.a_processor_second.median)} bytes (lowest ${Math.round(e.a_processor_second.lowest)}, highest ${Math.round(e.a_processor_second.highest)})` : ''}; ${e.bits_a_byte.toFixed(4)} bits a byte`);
   }
   for (const rate of ['prob', 'dist']) {
     const q = (way) => (res.rates[`${rate} ${way}`].median / res.rates[`${rate} native`].median).toFixed(3);
     const calls = res.rates[`${rate} calls`].median, inside = res.rates[`${rate} inside`].median;
     console.log(`c=${c} ${NAME[rate]}: over the native median ${q('calls')} a call a byte, ${q('inside')} inside the module; the host's share ${((1e9 / calls) - (1e9 / inside)).toFixed(0)} ns of ${(1e9 / calls).toFixed(0)} ns a byte`);
+  }
+  if (kf) {
+    res.memory = { max_rss_bytes: process.resourceUsage().maxRSS * 1024, module_memory_bytes: x.memory.buffer.byteLength };
+    console.log(`memory: the node process's largest resident size ${res.memory.max_rss_bytes} bytes, the module's memory ${res.memory.module_memory_bytes} bytes; the scoring text (${text.length} bytes) and the stream (${total} bytes, twice: the host's and the module's) are in the first, the module's stream in the second`);
   }
   if (!fails.length) writeFileSync(json, JSON.stringify(res, null, 1) + '\n');
   for (const f of fails) console.log(`FAIL ${f}`);
@@ -226,17 +342,16 @@ const sumBound = (n, s) => 2 * g(n + 1) * s / (1 - g(n + 1));
 
 // ---- cold -----------------------------------------------------------------------------------------------------
 function cold1([wasm, table, score]) {
-  const wb = readFileSync(wasm), tb = readFileSync(table), text = readFileSync(score).subarray(0, FIRST);
+  const wb = readFileSync(wasm), tbs = files(table), text = readFileSync(score).subarray(0, FIRST);
   const now = () => Number(process.hrtime.bigint()) / 1e6;
   const t0 = now();
   const mod = new WebAssembly.Module(wb);
   const t1 = now();
-  const x = new WebAssembly.Instance(mod, {}).exports;
+  const x = reader(new WebAssembly.Instance(mod, {}).exports, tbs);
   const t2 = now();
-  const p = x.cw_alloc(tb.length);
-  new Uint8Array(x.memory.buffer, p, tb.length).set(tb);
+  const ps = tbs.map((tb) => put(x, tb));
   const t3 = now();
-  const ok = x.cw_open(p, tb.length);
+  const ok = two(tbs) ? x.open_two(ps[0], tbs[0].length, ps[1], tbs[1].length) : x.cw_open(ps[0], tbs[0].length);
   const t4 = now();
   const bits = probByCalls(x, text, 0, FIRST);
   const t5 = now();
@@ -256,8 +371,8 @@ function cold([wasm, build, table, score, json, instances = '7']) {
     if (r.bits !== (rs[0] ?? r).bits) fails.push(`instance ${i + 1}: ${r.bits} bits, not ${rs[0].bits}`);
     rs.push(r);
   }
-  const file = readFileSync(table), c = file.readUInt32LE(4), ms = rs.map((r) => r.total);
-  console.log(`cold ${wasm} (${build}): sha256 ${sha256(readFileSync(wasm))}; node ${process.version}; table ${table} sha256 ${sha256(file)}, ${file.length} bytes`);
+  const file = files(table), c = file[0].readUInt32LE(4), ms = rs.map((r) => r.total);
+  console.log(`cold ${wasm} (${build}): sha256 ${sha256(readFileSync(wasm))}; node ${process.version}; table ${table} sha256 ${shas(file)}, ${sizes(file)} bytes`);
   const parts = {};
   for (const k of ['compile', 'instantiate', 'copy', 'open', 'score', 'total']) {
     const v = rs.map((r) => r[k]);
@@ -265,7 +380,7 @@ function cold([wasm, build, table, score, json, instances = '7']) {
   }
   console.log(`c=${c} cold (${build}), ${rs.length} fresh instances, the first ${FIRST} bytes: ${ms.map((m) => m.toFixed(2)).join(', ')} ms; median ${parts.total.median.toFixed(2)} ms (lowest ${parts.total.lowest.toFixed(2)}, highest ${parts.total.highest.toFixed(2)}; load ${rs.map((r) => r.load).join(' ')}); ${(rs[0].bits / FIRST).toFixed(4)} bits a byte`);
   console.log(`c=${c} cold parts, medians and ranges in ms: ` + Object.entries(parts).filter(([k]) => k !== 'total').map(([k, v]) => `${k} ${v.median.toFixed(3)} (${v.lowest.toFixed(3)} to ${v.highest.toFixed(3)})`).join('; '));
-  if (!fails.length) writeFileSync(json, JSON.stringify({ build, context: c, wasm_sha256: sha256(readFileSync(wasm)), table_sha256: sha256(file), load: rs.map((r) => r.load), parts }, null, 1) + '\n');
+  if (!fails.length) writeFileSync(json, JSON.stringify({ build, context: c, wasm_sha256: sha256(readFileSync(wasm)), table_sha256: shas(file), load: rs.map((r) => r.load), parts }, null, 1) + '\n');
   for (const f of fails) console.log(`FAIL ${f}`);
   console.log(fails.length ? 'RED' : 'GREEN');
   process.exit(fails.length ? 1 : 0);
@@ -290,7 +405,31 @@ function bar(paths) {
   console.log(`KW bar: ${met.length ? 'MET' : 'MISSED'}${met.length ? ` (${met.join(' and ')}, a call a byte from the host)` : ''}`);
 }
 
+// Row KF's bar: the plain build's whole distribution a call a byte from the host, and the plain build's cold time, on
+// KR's two files (KR_TABLE is their sha256, as kr pack prints them).
+const KR_TABLE = '@KR@';
+function barkf(paths) {
+  need(paths[3], 'one of the four files');
+  const [tp, cp, ts, cs] = paths.map((p) => JSON.parse(readFileSync(p, 'utf8')));
+  for (const [t, c, build] of [[tp, cp, 'plain'], [ts, cs, 'simd128']]) {
+    if (t.build !== build || c.build !== build || t.context !== 8 || c.context !== 8 || t.wasm_sha256 !== c.wasm_sha256 || t.table_sha256 !== KR_TABLE || c.table_sha256 !== KR_TABLE) throw new Error(`the files of the ${build} build are not one module on KR's two files`);
+    if (t.warm !== 100000 || t.n !== 300000 || t.readings !== 7) throw new Error("the readings are not KS's procedure");
+  }
+  const rate = (t) => t.rates['dist calls'], cold = (c) => c.parts.total;
+  const met = (t) => rate(t).median >= BAR_RATE, inside = (c) => cold(c).median < BAR_MS;
+  const again = (t) => (!met(t) && rate(t).cpu_share < 0.9 ? " (the processor's share is under 0.9: to be made again on a quiet machine, by the row)" : '');
+  for (const [t, build] of [[tp, 'plain'], [ts, 'simd128']]) {
+    const r = rate(t);
+    console.log(`KF bar: KR's table at 8 bytes of context, Kneser and Ney's reading, the whole distribution in WebAssembly (${build}, a call a byte): median ${Math.round(r.median)} bytes a second (lowest ${Math.round(r.lowest)}, highest ${Math.round(r.highest)}; load ${r.load.join(' ')}; the processor's share ${r.cpu_share.toFixed(2)}); bar (at or over 100,000): ${met(t) ? 'MET' : 'MISSED'}${again(t)}`);
+  }
+  for (const [c, build] of [[cp, 'plain'], [cs, 'simd128']]) {
+    const k = cold(c);
+    console.log(`KF cold bar (${build}): first 2,000 bytes from the bytes in memory: median ${k.median.toFixed(2)} ms (${k.lowest.toFixed(2)}, ${k.highest.toFixed(2)}); bar (inside 100 ms): ${inside(c) ? 'MET' : 'MISSED'}`);
+  }
+  console.log(`KF bar: ${met(tp) && inside(cp) ? 'MET' : 'MISSED'} (the plain build: the whole distribution a call a byte from the host ${met(tp) ? 'MET' : 'MISSED'}${again(tp)}, the cold time ${inside(cp) ? 'MET' : 'MISSED'})`);
+}
+
 const [cmd, ...rest] = process.argv.slice(2);
-const run = { check, time, cold, cold1, bar }[cmd];
-if (!run) { console.error('usage: table_time.mjs check|time|cold|bar ...'); process.exit(2); }
+const run = { check, time, cold, cold1, bar, barkf }[cmd];
+if (!run) { console.error('usage: table_time.mjs check|time|cold|bar|barkf ...'); process.exit(2); }
 run(rest);

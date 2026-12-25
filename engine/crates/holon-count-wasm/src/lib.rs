@@ -27,6 +27,8 @@
 //!
 //! With no table open the probabilities are `NaN`.
 //!
+//! Row KF's reader of a table of two files (Kneser and Ney's reading) stands beside these in [`two`], its exports `kf_`.
+//!
 //! **The logarithm.** The probabilities are sums, products and quotients of f64, each correctly rounded on both
 //! builds, so they are equal bit for bit. `f64::log2` is a library call: on this machine glibc's and musl's differ in
 //! their bits at 17,403 of the scoring text's 2,000,000 bytes on the 5-byte table. The bits here take `libm::log2`
@@ -35,6 +37,8 @@
 use holon_reason_train::ntable::{self, LevelShape, Packed, Predict, CMAX};
 use holon_reason_train::train::T;
 use std::cell::RefCell;
+
+pub mod two;
 
 /// Why a file is refused. The code is what `cw_open` returns.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

@@ -12,6 +12,8 @@
 //! kr nobar128                     no bar: C = 6, 7, 8 within 12,804,360 bytes beside KQ's cells there
 //! kr share                        no bar: the contexts both orders keep at each length, and the bits by place band
 //! kr reform                       no bar: the cost formed again after each tenth of the removals, C = 8, 4,400,248 bytes
+//! kr pack --c C --budget B        (R50) the cell's two KNT1 files, their sizes and sha256, and the files read back
+//!                                 alone at the 400 windows
 //! ```
 //! Texts: `--train PATH`, `--score PATH`, checked by digest. Outputs under `--out DIR` (default /home/user/runs/kr).
 //! Nothing is counted on the scoring text.
@@ -19,7 +21,7 @@
 use holon_reason_train::data::Text;
 use holon_reason_train::ncost;
 use holon_reason_train::nescape::{Disc, DiscForm};
-use holon_reason_train::nprune::{self, Built};
+use holon_reason_train::nprune::{self, Built, KqFiles};
 use holon_reason_train::ntable::{self, Mode, NTable};
 use holon_reason_train::sha256;
 use holon_reason_train::train::score_starts;
@@ -397,6 +399,49 @@ fn main() {
             let (m2, se, r) = ntable::paired(&kq8, &cl.win());
             println!("  KQ's least cell less it {m2:.4} +- {se:.4}; ratio {r:.2}");
         }
-        _ => die("subcommand: reproduce | cost --c C | read --c C --budget B | bar | nobar128 | share | reform"),
+        Some("pack") => {
+            let cx = cx(&a);
+            let c: usize = arg(&a, "--c").and_then(|s| s.parse().ok()).unwrap_or_else(|| die("--c C"));
+            let b: usize = arg(&a, "--budget").and_then(|s| s.parse().ok()).unwrap_or_else(|| die("--budget B"));
+            let t = whole(&cx, c);
+            let built = ncost::build(&t, b).unwrap_or_else(|e| die(&e)).built;
+            let k = &built.kq;
+            let (f1, f2) = (ntable::pack(&k.first, c), ntable::pack(&k.plain, k.plain.order()));
+            assert_eq!((f1.len(), f2.len()), (built.first_bytes, built.plain_bytes));
+            let (p1, p2) = (cx.out.join(format!("kr_c{c}_first.knt")), cx.out.join(format!("kr_c{c}_plain.knt")));
+            for (p, f) in [(&p1, &f1), (&p2, &f2)] {
+                std::fs::write(p, f).unwrap_or_else(|e| die(&format!("{}: {e}", p.display())));
+            }
+            println!(
+                "pack C={c} within {b} bytes: first {} bytes sha256 {} ({}); second {} bytes sha256 {} ({}); together {}; entries {} and {}",
+                f1.len(),
+                sha256::hex(&f1),
+                p1.display(),
+                f2.len(),
+                sha256::hex(&f2),
+                p2.display(),
+                f1.len() + f2.len(),
+                k.entries(),
+                k.plain.entries(k.plain.order())
+            );
+            let mem: Vec<f64> = cx.starts.iter().map(|&s| ntable::mean(&k.window_bits(&cx.score.bytes, s))).collect();
+            let read = |p: &Path| std::fs::read(p).unwrap_or_else(|e| die(&format!("{}: {e}", p.display())));
+            let back = KqFiles::open(read(&p1), read(&p2)).unwrap_or_else(|e| die(&e));
+            let win: Vec<f64> = cx.starts.iter().map(|&s| ntable::mean(&back.window_bits(&cx.score.bytes, s))).collect();
+            let same = win.iter().zip(&mem).filter(|(x, y)| x.to_bits() == y.to_bits()).count();
+            let tag = cx.out.join("win").join(format!("kr_files_c{c}_b{b}.txt"));
+            let sha = write_win(&tag, &cx.starts, &win);
+            println!(
+                "  read back from the files alone by KQ's reader: {:.10} bits; in memory {:.10}; {same} of 400 window means equal bit for bit; per-window values {} sha256 {sha}",
+                avg(&win),
+                avg(&mem),
+                tag.display()
+            );
+            if same != 400 || back.disc != k.disc || back.disc_plain != k.disc_plain {
+                println!("the files do not read as the cut in memory: STOP");
+                std::process::exit(3);
+            }
+        }
+        _ => die("subcommand: reproduce | cost --c C | read --c C --budget B | bar | nobar128 | share | reform | pack --c C --budget B"),
     }
 }

@@ -1,0 +1,102 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.exact.shape",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-25T22:45:10+00:00",
+ "says": "In the declared basis water's energy is lowest with each hydrogen 1.94357 bohr from the oxygen and 96.758 degrees between the two.",
+ "about": {
+  "what": "model",
+  "name": "water's electrons solved in the kernel, in the basis STO-3G"
+ },
+ "when": "The basis is STO-3G, declared: three Gaussians a shell. The answer is exact in that basis and nowhere else, and the nuclei stand still. The shape is found by Newton's steps on the kernel's own energy, from (1.5, 1.0) bohr. The measured molecule has 1.8088 bohr and 104.52 degrees. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f6bd173306feab595afbb852a0fd0ad58ad7e27a4e43a010839d1b927a1cd168"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/exact_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "79f9cb0e32a920b299c55bd60ae3a63450bf6295040b01540feb17e4bac5e139"
+    },
+    "at": "CIRISAI/CIRISHolon b8d2e5fa79a670fa224dbbde114ffff84eff9144 engine/kernel/kernel_s4e.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.exact.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.nucleus.charge"
+   },
+   "how": "the nuclei's charges and the count of electrons"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e5d25df1f7758a48ecc7d63404af779ea066d2bbb768954295fa4ddf5bdcc2f8"
+    },
+    "at": "CIRISAI/CIRISHolon b8d2e5fa79a670fa224dbbde114ffff84eff9144 engine/kernel/briefs/EXACT.md"
+   },
+   "how": "the measured shape"
+  }
+ ],
+ "wrong_if": "e_bent from another start settles on another shape, or a solve at another shape in this basis reads a lower energy.",
+ "numbers": [
+  {
+   "name": "arm",
+   "value": "1.94357",
+   "unit": "bohr"
+  },
+  {
+   "name": "angle",
+   "value": "96.758",
+   "unit": "degrees"
+  },
+  {
+   "name": "arm, across",
+   "value": "1.452927",
+   "unit": "bohr"
+  },
+  {
+   "name": "arm, along the axis",
+   "value": "1.290924",
+   "unit": "bohr"
+  },
+  {
+   "name": "arm, measured",
+   "value": "1.8088",
+   "unit": "bohr"
+  },
+  {
+   "name": "angle, measured",
+   "value": "104.52",
+   "unit": "degrees"
+  }
+ ],
+ "native": {
+  "id": "X6",
+  "label": "the shape"
+ }
+}

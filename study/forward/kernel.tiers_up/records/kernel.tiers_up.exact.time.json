@@ -1,0 +1,74 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.exact.time",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-25",
+ "says": "The kernel solves water's ten electrons in 0.40 ms, and finds the molecule's shape in 20.23 ms.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s4e.wasm, water"
+ },
+ "when": "One process on one machine on 2026-12-25: Intel(R) Xeon(R) Processor @ 2.10GHz, 4 processors shared with other work, linux x64, Node v22.24.0. Each time is a median, of 25 solves at the shape found and of 5 searches from (1.5, 1.0) bohr. They are this machine's on that day and hold for no other. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d7dbab417ee6aa8bae431eaff26c087f0c94d0d5683dd9291048695b139673c0"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/exact_time.json"
+   },
+   "how": "the timing"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "79f9cb0e32a920b299c55bd60ae3a63450bf6295040b01540feb17e4bac5e139"
+    },
+    "at": "CIRISAI/CIRISHolon b8d2e5fa79a670fa224dbbde114ffff84eff9144 engine/kernel/kernel_s4e.wasm"
+   },
+   "how": "the module that was timed"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.exact.bits"
+   }
+  }
+ ],
+ "wrong_if": "The same rounds on this machine and these bytes, with no other work running, read medians over the highest here.",
+ "numbers": [
+  {
+   "name": "one solve, median",
+   "value": "0.40",
+   "unit": "ms"
+  },
+  {
+   "name": "one solve, highest",
+   "value": "2.46",
+   "unit": "ms"
+  },
+  {
+   "name": "the shape, median",
+   "value": "20.23",
+   "unit": "ms"
+  },
+  {
+   "name": "the shape, highest",
+   "value": "32.55",
+   "unit": "ms"
+  }
+ ],
+ "native": {
+  "id": "X9",
+  "label": "cost"
+ }
+}

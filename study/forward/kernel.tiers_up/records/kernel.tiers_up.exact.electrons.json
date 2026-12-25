@@ -1,0 +1,86 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.exact.electrons",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-25T22:45:10+00:00",
+ "says": "The kernel solves water's 10 electrons at once over 441 arrangements in 7 orbitals, and drops no term of their repulsion. The lowest energy is -75.023291531 hartree in the declared basis.",
+ "about": {
+  "what": "model",
+  "name": "water's electrons solved in the kernel, in the basis STO-3G"
+ },
+ "when": "The basis is STO-3G, declared: three Gaussians a shell. The answer is exact in that basis and nowhere else, and the nuclei stand still. The three nuclei stand at the shape the kernel finds. The residual of the state is 0.000000000014. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f6bd173306feab595afbb852a0fd0ad58ad7e27a4e43a010839d1b927a1cd168"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/exact_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "79f9cb0e32a920b299c55bd60ae3a63450bf6295040b01540feb17e4bac5e139"
+    },
+    "at": "CIRISAI/CIRISHolon b8d2e5fa79a670fa224dbbde114ffff84eff9144 engine/kernel/kernel_s4e.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.exact.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.nucleus.charge"
+   },
+   "how": "the nuclei's charges and the count of electrons"
+  }
+ ],
+ "wrong_if": "Another solve of the same electrons in the same basis at the same shape finds a lower state, or another energy past the rounding.",
+ "numbers": [
+  {
+   "name": "electrons",
+   "value": "10",
+   "unit": "electrons"
+  },
+  {
+   "name": "orbitals",
+   "value": "7",
+   "unit": "orbitals"
+  },
+  {
+   "name": "arrangements",
+   "value": "441",
+   "unit": "determinants"
+  },
+  {
+   "name": "energy",
+   "value": "-75.023291531",
+   "unit": "hartree"
+  },
+  {
+   "name": "residual of the state",
+   "value": "0.000000000014",
+   "unit": "hartree"
+  }
+ ],
+ "native": {
+  "id": "X2, X3",
+  "label": "whole numbers; the gate's own matrix"
+ }
+}

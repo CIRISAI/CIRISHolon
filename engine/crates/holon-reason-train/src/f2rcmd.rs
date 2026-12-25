@@ -8,7 +8,11 @@
 //! f2r score --arm X --weights W --text PATH --sha256 HEX
 //! f2r split --logp DIR
 //! f2r table --train PATH --sha256 HEX [--windows SEED:STEPS] --text SCOREPATH --text-sha256 HEX
+//! f2r export ... (R52; the flags are in the head of src/exports.rs)
 //! ```
+//!
+//! `split` reads `win.u8`; in a directory without one (a set of `f2r set`) it reads the same 129 bytes a window from
+//! `windows.ctx`, a record's bytes 1 to 129, and with both present it refuses when they differ.
 //!
 //! Every refusal comes before the output directory is made: a refused command leaves no directory behind.
 
@@ -45,6 +49,32 @@ pub fn parse_seed_steps(w: &str) -> Result<(u64, usize), String> {
     match w.split(':').collect::<Vec<_>>().as_slice() {
         [s, n] => Ok((s.parse::<u64>().map_err(|_| bad())?, n.parse::<usize>().map_err(|_| bad())?)),
         _ => Err(bad()),
+    }
+}
+
+/// The `N x 129` window bytes of a directory: `win.u8`, or, where it is absent, bytes 1 to 129 of each 130-byte record of
+/// `windows.ctx`; with both present they must agree.
+pub fn windows_of(dir: &std::path::Path) -> Result<Vec<u8>, String> {
+    let wp = dir.join("win.u8");
+    let cp = dir.join("windows.ctx");
+    let from_ctx = || -> Result<Vec<u8>, String> {
+        let c = io(std::fs::read(&cp))?;
+        if c.len() % 130 != 0 {
+            return Err(format!("{}: {} bytes is not a whole count of 130-byte records", cp.display(), c.len()));
+        }
+        Ok(c.chunks_exact(130).flat_map(|r| r[1..].iter().copied()).collect())
+    };
+    match (wp.exists(), cp.exists()) {
+        (true, false) => io(std::fs::read(&wp)),
+        (false, true) => from_ctx(),
+        (true, true) => {
+            let w = io(std::fs::read(&wp))?;
+            if w != from_ctx()? {
+                return Err(format!("{} and {} hold different windows: refused", wp.display(), cp.display()));
+            }
+            Ok(w)
+        }
+        (false, false) => Err(format!("{}: neither win.u8 nor windows.ctx", dir.display())),
     }
 }
 
@@ -125,7 +155,7 @@ pub fn run(a: &[String]) -> Result<String, String> {
         }
         Some("split") => {
             let dir = PathBuf::from(need(a, "--logp")?);
-            let win = io(std::fs::read(dir.join("win.u8")))?;
+            let win = windows_of(&dir)?;
             let lp = read_f32(&dir.join("logp.f32"))?;
             let n = win.len() / 129;
             let s = split::split(&win, &lp, n)?;
@@ -166,7 +196,8 @@ pub fn run(a: &[String]) -> Result<String, String> {
                 ));
             }
         }
-        _ => return Err("usage: f2r logp|set|score|split|table (see the head of src/f2rcmd.rs)".into()),
+        Some("export") => return crate::exports::run(a),
+        _ => return Err("usage: f2r logp|set|score|split|table|export (see the head of src/f2rcmd.rs)".into()),
     }
     Ok(o)
 }

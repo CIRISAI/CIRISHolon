@@ -54,3 +54,57 @@ pub fn hex(data: &[u8]) -> String {
     }
     h.iter().map(|x| format!("{x:08x}")).collect()
 }
+
+/// The digest of a byte stream fed in pieces: [`Stream::finish`] gives what [`hex`] gives on the pieces joined.
+pub struct Stream {
+    h: [u32; 8],
+    buf: Vec<u8>,
+    len: u64,
+}
+
+impl Default for Stream {
+    fn default() -> Self {
+        Stream::new()
+    }
+}
+
+impl Stream {
+    pub fn new() -> Stream {
+        Stream {
+            h: [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19],
+            buf: Vec::with_capacity(64),
+            len: 0,
+        }
+    }
+    pub fn update(&mut self, mut data: &[u8]) {
+        self.len += data.len() as u64;
+        if !self.buf.is_empty() {
+            let need = 64 - self.buf.len();
+            let take = need.min(data.len());
+            self.buf.extend_from_slice(&data[..take]);
+            data = &data[take..];
+            if self.buf.len() < 64 {
+                return;
+            }
+            let b = std::mem::take(&mut self.buf);
+            block(&mut self.h, &b);
+        }
+        let full = data.len() / 64 * 64;
+        for c in data[..full].chunks_exact(64) {
+            block(&mut self.h, c);
+        }
+        self.buf.extend_from_slice(&data[full..]);
+    }
+    pub fn finish(mut self) -> String {
+        let mut tail = std::mem::take(&mut self.buf);
+        tail.push(0x80);
+        while tail.len() % 64 != 56 {
+            tail.push(0);
+        }
+        tail.extend_from_slice(&(self.len * 8).to_be_bytes());
+        for c in tail.chunks_exact(64) {
+            block(&mut self.h, c);
+        }
+        self.h.iter().map(|x| format!("{x:08x}")).collect()
+    }
+}

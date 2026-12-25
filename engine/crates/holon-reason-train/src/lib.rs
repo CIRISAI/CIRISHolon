@@ -11,6 +11,7 @@
 //! - R22, the writers and readers of a trained arm (`examples/f2r.rs`): [`armio`] (texts by digest, weights into a
 //!   net, the window rules, the manifest), [`logp`], [`stageset`], [`split`], [`table`] (K0), [`f2rcmd`] (the
 //!   command line).
+//! - R52, the exporter's options RATCHET's plans name: [`exports`] (`f2r export`).
 
 #[allow(warnings, clippy::all)]
 pub mod origin_engine;
@@ -20,6 +21,7 @@ pub mod beat;
 pub mod code3;
 pub mod d1;
 pub mod data;
+pub mod exports;
 pub mod f2rcmd;
 pub mod logp;
 pub mod rng;

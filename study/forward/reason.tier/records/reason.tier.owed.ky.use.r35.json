@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "reason.tier.owed.ky.use.r35",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "reason.tier.owed.ky"
+ },
+ "task": "R35",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "KY: the cut by cost on the tree: what R35 stands on or is asked, by the brief and the plan."
+}

@@ -12,7 +12,7 @@
   "what": "model",
   "name": "M1a: is the carrier the written byte"
  },
- "when": "The build brief engine/kernel/briefs/REASON.md at fc19d6eb: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
+ "when": "The build brief engine/kernel/briefs/REASON.md at e12bbbca: build mode, no stake, nothing frozen. No number of GoldWorm v6's states has been read by this work.",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "fc19d6eb8915c980d8b57692d552b74b35e79404",
+     "commit": "e12bbbca4d5751ae217ad3d1104c0738e2456bfc",
      "path": "engine/kernel/briefs/REASON.md",
      "at": "part 6, M1a"
     }

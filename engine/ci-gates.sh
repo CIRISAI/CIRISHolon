@@ -633,6 +633,20 @@ cargo run -q --release -p holon-kernel-ref --example pin3c 2>/dev/null >/dev/nul
   && ok "the kernel, S3c: the committed kernel_s3c.wasm meets the referee's pins (pins3c.sha256; S3c 8 gates)" \
   || no "the kernel, S3c: the committed kernel_s3c.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin3c; cd kernel; sha256sum -c pins3c.sha256; node gate3c.mjs)"
 
+# S4e (2026-12-25, build mode; kernel/briefs/EXACT.md): a molecule's electrons solved in the kernel, all at once and
+# with nothing dropped, in the declared basis STO-3G: any molecule of S3's ten nuclei with ten orbitals or fewer, and
+# from it water's shape and charge. A build, with no stake (kernel/S4E_RESULTS.md). The referee's X0, against the
+# engine's own solve, is in the holon-kernel-ref tests above. pin4e writes pins4e.json and src_s4e/98e_table4e.wat
+# again; pins4e.sha256 holds them, the four older fragments the module joins, and the module, kernel_s4e.wasm, which
+# kernel/build_s4e.sh builds: 55,837 bytes, 1,883 pages. gate4e.mjs reads X1 to X8; X9, the cost, is a quiet-machine
+# run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example pin4e 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins4e.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate4e.mjs --no-cost 2>/dev/null | grep -q '^S4e kernel gates: 8/8 (918 records)$'); } \
+  && ok "the kernel, S4e: the committed kernel_s4e.wasm meets the referee's pins (pins4e.sha256; S4e 8 gates, X9 a quiet-machine run)" \
+  || no "the kernel, S4e: the committed kernel_s4e.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4e; cd kernel; sha256sum -c pins4e.sha256; node gate4e.mjs --no-cost)"
+
 # S5l (2026-12-25, build mode; kernel/briefs/LAW.md): the kernel's own law of water beside TIP3P, a record of a bank that
 # one call lays into the tables the step reads: masses by the count of S3c, a shape, a charge, a field, three walls and
 # two contacts. A build, with no stake (CLAUDE.md, "How a build runs"; kernel/S5L_RESULTS.md). The referee's L0 is in

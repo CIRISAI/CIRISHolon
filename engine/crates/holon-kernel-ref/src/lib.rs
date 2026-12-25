@@ -43,6 +43,9 @@ pub mod water5l;
 // S5x's scripts on the crossing of a pair of molecules, water5::cross (kernel/briefs/CROSSING.md, B9).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod water5x;
+/// The exact solve of a molecule's electrons (`kernel/briefs/EXACT.md`); it uses atom4's exponential, so the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod exact4;
 // BARRINGTON-4 and -5 amendment 1: the twins' transcendentals (uses atom4 and loop1).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod bk_trig;

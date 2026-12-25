@@ -383,7 +383,7 @@ function cold([wasm, build, table, score, json, instances = '7']) {
   }
   console.log(`c=${c} cold (${build}), ${rs.length} fresh instances, the first ${FIRST} bytes: ${ms.map((m) => m.toFixed(2)).join(', ')} ms; median ${parts.total.median.toFixed(2)} ms (lowest ${parts.total.lowest.toFixed(2)}, highest ${parts.total.highest.toFixed(2)}; load ${rs.map((r) => r.load).join(' ')}); ${(rs[0].bits / FIRST).toFixed(4)} bits a byte`);
   console.log(`c=${c} cold parts, medians and ranges in ms: ` + Object.entries(parts).filter(([k]) => k !== 'total').map(([k, v]) => `${k} ${v.median.toFixed(3)} (${v.lowest.toFixed(3)} to ${v.highest.toFixed(3)})`).join('; '));
-  if (!fails.length) writeFileSync(json, JSON.stringify({ build, context: c, wasm_sha256: sha256(readFileSync(wasm)), table_sha256: shas(file), load: rs.map((r) => r.load), parts }, null, 1) + '\n');
+  if (!fails.length) writeFileSync(json, JSON.stringify({ build, context: c, wasm_sha256: sha256(readFileSync(wasm)), table_sha256: shas(file), bytes: rs[0].seen, load: rs.map((r) => r.load), parts }, null, 1) + '\n');
   for (const f of fails) console.log(`FAIL ${f}`);
   console.log(fails.length ? 'RED' : 'GREEN');
   process.exit(fails.length ? 1 : 0);
@@ -409,7 +409,8 @@ function bar(paths) {
 }
 
 // Row KF's bar: the plain build's whole distribution a call a byte from the host, and the plain build's cold time, on
-// KR's two files (KR_TABLE is their sha256, as kr pack prints them).
+// KR's two files (KR_TABLE is their sha256, as kr pack prints them). A cold file names one load an instance and, since
+// the mend of KF, the bytes each instance scored; one written before it has no such count, and its printed line gives it.
 const KR_TABLE = '6496476e220219caa5e5ba7790844c194d723fa73cb5def862cd4b40894d27a6 + e1a721f8c331940e48dabb968ea45cf0e2d62ec1abda1af682c801c0ec22d30d';
 function barkf(paths) {
   need(paths[3], 'one of the four files');
@@ -417,6 +418,8 @@ function barkf(paths) {
   for (const [t, c, build] of [[tp, cp, 'plain'], [ts, cs, 'simd128']]) {
     if (t.build !== build || c.build !== build || t.context !== 8 || c.context !== 8 || t.wasm_sha256 !== c.wasm_sha256 || t.table_sha256 !== KR_TABLE || c.table_sha256 !== KR_TABLE) throw new Error(`the files of the ${build} build are not one module on KR's two files`);
     if (t.warm !== 100000 || t.n !== 300000 || t.readings !== 7) throw new Error("the readings are not KS's procedure");
+    if (c.load.length !== 7) throw new Error(`the cold time of the ${build} build is of ${c.load.length} fresh instances, not 7`);
+    if (c.bytes !== undefined && c.bytes !== FIRST) throw new Error(`the cold time of the ${build} build is of ${c.bytes} bytes, not ${FIRST}`);
   }
   const rate = (t) => t.rates['dist calls'], cold = (c) => c.parts.total;
   const met = (t) => rate(t).median >= BAR_RATE, inside = (c) => cold(c).median < BAR_MS;

@@ -7,7 +7,8 @@
 # A plant is one item: the edit, its test and the restoring, under one lock, so no two stand at a time. By default each
 # waits for the one before it. STAGGER=<seconds> asks for the items' slots that far apart in place of that, for a
 # machine whose slots are long in coming; GOOD=<dir> takes good.wasm and good_native from a green unmutated run of the
-# same sources and does not make that run again.
+# same Rust sources, makes no build again, and runs the host's tests on them, the host being the tree's own.
+# ONE=<plant> runs that plant alone, ONE=unmutated the host's tests alone; both need GOOD.
 #   plants_kf.sh <target dir> <first.knt>,<plain.knt> <native.knw> <windows.u8> <scoring text>
 set -uo pipefail
 TD="${1:?target dir}"; TAB="${2:?table}"; KNW="${3:?native bits}"; WIN="${4:?windows}"; SC="${5:?scoring text}"
@@ -44,7 +45,7 @@ verdict() {
     const e=(m,s)=>({median:m,lowest:m,highest:m,load:[0],cpu_share:s});
     [["plain",n[0],n[1],n[2],n[3]],["simd128",n[4],n[4],0.95,5]].forEach(([b,c,s,q,ms])=>{
       fs.writeFileSync(`${d}/t_${b}.json`,JSON.stringify({build:b,context:8,warm:100000,n:300000,readings:7,wasm_sha256:b,table_sha256:kr,rates:{"dist calls":e(c,q),"dist inside":e(s,q)}}));
-      fs.writeFileSync(`${d}/c_${b}.json`,JSON.stringify({build:b,context:8,wasm_sha256:b,table_sha256:kr,parts:{total:e(ms)}}));});' "$R" "$HOST" "${@:1:5}"
+      fs.writeFileSync(`${d}/c_${b}.json`,JSON.stringify({build:b,context:8,wasm_sha256:b,table_sha256:kr,bytes:2000,load:[0,0,0,0,0,0,0],parts:{total:e(ms)}}));});' "$R" "$HOST" "${@:1:5}"
   local got; got="$(node "$HOST" barkf "$R/t_plain.json" "$R/c_plain.json" "$R/t_simd128.json" "$R/c_simd128.json" | tail -1)"
   [ "$got" = "$6" ] || { echo "FAIL the verdict is '$got', not '$6'"; return 1; }
 }
@@ -55,6 +56,28 @@ verdicts() {
   verdict 99999 200000 0.5 5 200000 "KF bar: MISSED ($P MISSED$Q, the cold time MET)" &&
   verdict 150000 200000 0.5 100 200000 "KF bar: MISSED ($P MET, the cold time MISSED)"
 }
+# the cold file cold() writes, held by barkf: 3 instances refused; the same with 7 loads read; of 1,900 bytes refused
+coldheld() { cold || return 1
+  node -e '
+    const fs=require("fs"),{spawnSync}=require("child_process"),[d,host]=process.argv.slice(1);
+    const c=JSON.parse(fs.readFileSync(d+"/cold.json","utf8")),e={median:1e6,lowest:1e6,highest:1e6,load:[0],cpu_share:1};
+    const put=(n,o)=>{fs.writeFileSync(d+"/"+n,JSON.stringify(o));return d+"/"+n;},seven=[1,2,3,4,5,6,7];
+    const t=(build)=>put("h_"+build,{build,context:8,warm:100000,n:300000,readings:7,wasm_sha256:c.wasm_sha256,table_sha256:c.table_sha256,rates:{"dist calls":e}});
+    let bad=0;const fail=(s)=>{bad=1;console.log("FAIL "+s);};
+    if(c.bytes!==2000)fail("the cold file names "+c.bytes+" bytes scored, not 2000");
+    if(c.load.length!==3)fail("the cold file names "+c.load.length+" loads for 3 instances");
+    const ask=(plain,simd,want)=>{
+      const p=spawnSync(process.execPath,[host,"barkf",t("plain"),put("k_plain",{...c,...plain}),t("simd128"),put("k_simd",{...c,build:"simd128",...simd})],{encoding:"utf8"});
+      const got=p.status===0?(p.stdout.match(/^KF bar: MET/m)||["no verdict"])[0]:(p.stderr.match(/^Error: (.*)$/m)||[,"no reason"])[1];
+      if(got!==want)fail("barkf gives: "+got+"; wanted: "+want);};
+    const good={load:seven,bytes:2000};
+    ask(good,good,"KF bar: MET");
+    ask({bytes:2000},good,"the cold time of the plain build is of 3 fresh instances, not 7");
+    ask(good,{bytes:2000},"the cold time of the simd128 build is of 3 fresh instances, not 7");
+    ask({load:seven,bytes:1900},good,"the cold time of the plain build is of 1900 bytes, not 2000");
+    ask(good,{load:seven,bytes:1900},"the cold time of the simd128 build is of 1900 bytes, not 2000");
+    process.exit(bad);' "$R" "$HOST"
+}
 # the printed files read again: time's and cold's own lines, the bar formed from them
 printed() { timed > "$R/p.txt" && cold >> "$R/p.txt" || { cat "$R/p.txt"; echo "FAIL a reading"; return 1; }; node "$HOST" again "$R/p.txt"; }
 barred() { timed > "$R/p.txt" || return 1
@@ -62,15 +85,22 @@ barred() { timed > "$R/p.txt" || return 1
 # a build takes the slot, one an item; the host alone, a second or two of node, does not
 item() { case $1 in rust|wasm|native|built_check|both_check|native_timed|twin) SLOTS=2 "$SLOT" bash -c '"$@"' item "$@";; *) nice -n 19 bash -c '"$@"' item "$@";; esac; }
 export R TD TAB KNW WIN SC MEAN HOST P Q
-export -f twin rust wasm native check built_check both_check timed native_timed cold printed barred verdict verdicts
+export -f twin rust wasm native check built_check both_check timed native_timed cold coldheld printed barred verdict verdicts
 if [ -z "$GOOD" ]; then
   echo "== the unmutated tree, $(git rev-parse HEAD)"
-  for t in rust wasm native check both_check timed cold printed barred verdicts; do
+  for t in rust wasm native check both_check timed cold coldheld printed barred verdicts; do
     if item "$t" > "$R/out.txt" 2>&1; then echo "unmutated $t: green"; else echo "unmutated $t: RED"; tail -20 "$R/out.txt"; exit 1; fi
   done
   mkdir "$R/good"; cp "$R/m.wasm" "$R/good/good.wasm"; cp "$R/native_two" "$R/good/good_native"; GOOD="$R/good"
 fi
-[ -z "$ONE" ] || { cp "$GOOD/good.wasm" "$R/m.wasm"; cp "$GOOD/good_native" "$R/native_two"; }
+cp "$GOOD/good.wasm" "$R/m.wasm"; cp "$GOOD/good_native" "$R/native_two"
+if [ "$GOOD" != "$R/good" ] && { [ -z "$ONE" ] || [ "$ONE" = unmutated ]; }; then
+  echo "== the unmutated tree's host, $(git rev-parse HEAD), on $(sha256sum "$GOOD/good.wasm" | cut -c1-64)"
+  for t in check timed cold coldheld printed barred verdicts; do
+    if item "$t" > "$R/out.txt" 2>&1; then echo "unmutated $t: green"; else echo "unmutated $t: RED"; tail -20 "$R/out.txt"; exit 1; fi
+  done
+  [ -z "$ONE" ] || exit 0
+fi
 total=0
 plant() { # name, file, from, to, test...
   if [ -n "$ONE" ]; then [ "$ONE" != "$1" ] || planted "$@"; return; fi
@@ -117,6 +147,9 @@ plant verdict-by-the-inside-rate "$HOST" "const rate = (t) => t.rates['dist call
 plant verdict-by-the-simd-build "$HOST" 'KF bar: ${met(tp) && inside(cp)' 'KF bar: ${met(ts) && inside(cp)' verdicts
 plant verdict-without-the-cold "$HOST" 'KF bar: ${met(tp) && inside(cp)' 'KF bar: ${met(tp)' verdicts
 plant verdict-silent-on-the-share "$HOST" 'cpu_share < 0.9' 'cpu_share < 0.0' verdicts
+plant cold-instances-not-held "$HOST" 'if (c.load.length !== 7) throw' 'if (false) throw' coldheld
+plant cold-bytes-not-held "$HOST" 'if (c.bytes !== undefined && c.bytes !== FIRST) throw' 'if (false) throw' coldheld
+plant cold-bytes-not-written "$HOST" 'bytes: rs[0].seen, load:' 'load:' coldheld
 plant median-off-by-one "$HOST" 'sorted(xs)[(xs.length - 1) / 2]' 'sorted(xs)[(xs.length + 1) / 2]' printed
 plant lowest-is-the-first "$HOST" 'lowest: Math.min(...per), highest: Math.max(...per), load' 'lowest: per[0], highest: Math.max(...per), load' printed
 plant bar-line-not-held "$HOST" 'if (!formed.has(b)) fails.push' 'if (false) fails.push' barred

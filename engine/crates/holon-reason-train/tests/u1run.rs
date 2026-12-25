@@ -415,6 +415,12 @@ fn the_flags() {
     let ok = |v: &[&str]| Spec::parse(&v.iter().map(|s| s.to_string()).collect::<Vec<_>>());
     let base = ["--code", "code3", "--arm", "f", "--seed", "1", "--train", "t", "--held", "h", "--blocks", "b", "--out", "o"];
     let s = ok(&base).unwrap();
+    assert!(s.john && s.win.is_none());
+    let mut v = base.to_vec();
+    v.extend(["--john", "no"]);
+    assert!(!ok(&v).unwrap().john);
+    v[15] = "maybe";
+    assert!(ok(&v).is_err(), "--john maybe was not refused");
     assert_eq!((s.code, s.arm, s.seed, s.steps), (Code::Code3, Arm::Frame, 1, 1500));
     assert_eq!(s.file_name(), "arm_f.u1-code3.s1.1500.bin");
     let mut v = base.to_vec();
@@ -430,4 +436,22 @@ fn the_flags() {
         assert!(ok(&v).is_err(), "{bad:?} was not refused");
     }
     assert!(ok(&base[2..]).is_err(), "no --code");
+}
+
+#[test]
+fn a_scoring_cut_a_script_at_a_time_joins_to_the_same_lines() {
+    let (held, blocks) = made_held();
+    let lab = Label { code: Code::Code3, arm: Arm::Beat, seed: 1, steps: 25 };
+    let dir = common::scratch("u1run_join");
+    let mut whole = Vec::new();
+    score_john(&mut Tiny { w: 128 }, &lab, &held, &blocks, None, None, &mut |l| whole.push(l)).unwrap();
+    for b in &blocks {
+        score_john(&mut Tiny { w: 128 }, &lab, &held, &blocks, Some(&b.script), Some(&dir), &mut |_| {}).unwrap();
+    }
+    let mut joined = Vec::new();
+    join(&lab, &dir, &mut |l| joined.push(l)).unwrap();
+    let lines: Vec<String> = whole.into_iter().filter(|l| l.starts_with("U1 ")).collect();
+    assert_eq!(lines.len(), 8);
+    assert_eq!(joined, lines, "the joined lines differ from one process's");
+    assert!(score_john(&mut Tiny { w: 128 }, &lab, &held, &blocks, Some("Latin"), None, &mut |_| {}).is_err());
 }

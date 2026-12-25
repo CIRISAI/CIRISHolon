@@ -3,8 +3,16 @@
 //!
 //! ```text
 //! u1run train --code utf8|code3 --arm a|f --seed S --train u1_train.txt --held u1_held.txt --blocks u1_blocks.tsv
-//!             [--steps M] --out DIR
+//!             [--steps M] --out DIR [--john yes|no] [--win DIR]
+//! u1run score --code utf8|code3 --arm a|f --seed S --steps M --weights W --held u1_held.txt --blocks u1_blocks.tsv
+//!             [--script NAME] [--win DIR]
+//! u1run join  --code utf8|code3 --arm a|f --seed S --steps M --win DIR
 //! ```
+//!
+//! `train` trains, writes the weights and scores John (the seven lines and the all-script line) unless `--john no`.
+//! `score` scores saved weights on John, every script or the one named; `--win DIR` writes each script's windows
+//! (`start chars bits`, one line a window, [`write_windows`]); `join` forms the seven lines and the all-script line
+//! again from those files, so a scoring cut into one process a script prints the same lines.
 //!
 //! **The training** is the trainer's own: [`Net::new`] at the seed's stream (`seed`, "init"), the windows from the
 //! stream (`seed`, "windows"), [`train::train`] with [`train::RECIPE`] (the first `M` steps of the 1,500-step recipe,
@@ -118,51 +126,74 @@ pub struct Spec {
     pub held: PathBuf,
     pub blocks: PathBuf,
     pub out: PathBuf,
+    /// `--john yes|no` (default yes): John scored after the training.
+    pub john: bool,
+    /// `--win DIR`: each script's windows written there ([`write_windows`]).
+    pub win: Option<PathBuf>,
 }
 
-const FLAGS: [&str; 8] = ["--code", "--arm", "--seed", "--train", "--held", "--blocks", "--steps", "--out"];
+const FLAGS: [&str; 10] = ["--code", "--arm", "--seed", "--train", "--held", "--blocks", "--steps", "--out", "--john", "--win"];
+
+/// The flags `a` as (flag, value) pairs; every flag takes one value, an unknown or repeated flag is refused.
+fn pairs<'a>(a: &'a [String], allowed: &[&str]) -> Result<Vec<(&'a str, &'a str)>, String> {
+    let mut got: Vec<(&str, &str)> = Vec::new();
+    let mut i = 0;
+    while i < a.len() {
+        let f = a[i].as_str();
+        if !allowed.contains(&f) {
+            return Err(format!("unknown flag {f}"));
+        }
+        if got.iter().any(|(g, _)| *g == f) {
+            return Err(format!("{f} given twice"));
+        }
+        let v = a.get(i + 1).filter(|v| !allowed.contains(&v.as_str())).ok_or_else(|| format!("{f} takes a value"))?;
+        got.push((f, v.as_str()));
+        i += 2;
+    }
+    Ok(got)
+}
+
+fn parse_arm(s: &str) -> Result<Arm, String> {
+    match s {
+        "a" => Ok(Arm::Beat),
+        "f" => Ok(Arm::Frame),
+        s => Err(format!("unknown arm {s}: U1's arms are a and f")),
+    }
+}
+
+fn parse_steps(m: Option<String>) -> Result<usize, String> {
+    match m {
+        None => Ok(RECIPE.steps),
+        Some(m) => match m.parse::<usize>() {
+            Ok(0) | Err(_) => Err(format!("--steps {m}: a whole number from 1")),
+            Ok(n) if n > RECIPE.steps => Err(format!("--steps {n}: the recipe has {} steps", RECIPE.steps)),
+            Ok(n) => Ok(n),
+        },
+    }
+}
 
 impl Spec {
     /// Reads the flags after `u1run train`; every flag takes one value, an unknown or repeated flag is refused.
     pub fn parse(a: &[String]) -> Result<Spec, String> {
-        let mut got: Vec<(&str, &str)> = Vec::new();
-        let mut i = 0;
-        while i < a.len() {
-            let f = a[i].as_str();
-            if !FLAGS.contains(&f) {
-                return Err(format!("unknown flag {f}"));
-            }
-            if got.iter().any(|(g, _)| *g == f) {
-                return Err(format!("{f} given twice"));
-            }
-            let v = a.get(i + 1).filter(|v| !FLAGS.contains(&v.as_str())).ok_or_else(|| format!("{f} takes a value"))?;
-            got.push((f, v.as_str()));
-            i += 2;
-        }
+        let got = pairs(a, &FLAGS)?;
         let get = |f: &str| got.iter().find(|(g, _)| *g == f).map(|(_, v)| v.to_string());
         let need = |f: &str| get(f).ok_or_else(|| format!("{f} is needed"));
-        let arm = match need("--arm")?.as_str() {
-            "a" => Arm::Beat,
-            "f" => Arm::Frame,
-            s => return Err(format!("unknown arm {s}: U1's arms are a and f")),
-        };
-        let steps = match get("--steps") {
-            None => RECIPE.steps,
-            Some(m) => match m.parse::<usize>() {
-                Ok(0) | Err(_) => return Err(format!("--steps {m}: a whole number from 1")),
-                Ok(n) if n > RECIPE.steps => return Err(format!("--steps {n}: the recipe has {} steps", RECIPE.steps)),
-                Ok(n) => n,
-            },
+        let john = match get("--john").as_deref() {
+            None | Some("yes") => true,
+            Some("no") => false,
+            Some(v) => return Err(format!("--john {v}: yes or no")),
         };
         Ok(Spec {
             code: Code::parse(&need("--code")?)?,
-            arm,
+            arm: parse_arm(&need("--arm")?)?,
             seed: need("--seed")?.parse().map_err(|_| "--seed: not a whole number".to_string())?,
-            steps,
+            steps: parse_steps(get("--steps"))?,
             train: PathBuf::from(need("--train")?),
             held: PathBuf::from(need("--held")?),
             blocks: PathBuf::from(need("--blocks")?),
             out: PathBuf::from(need("--out")?),
+            john,
+            win: get("--win").map(PathBuf::from),
         })
     }
     /// The weights' file name: `arm_<tag>.u1-<code>.s<seed>.<steps>.bin` (the arm first, as `armio::name_tag` reads it).
@@ -393,16 +424,139 @@ pub fn command(spec: &Spec, say: &mut dyn FnMut(String)) -> Result<Net, String> 
     let wsha = sha256::hex(&std::fs::read(&f).map_err(|e| e.to_string())?);
     say(format!("weights: {}", f.display()));
     say(format!("weights sha256: {wsha}"));
+    if spec.john {
+        score_john(&mut net, &Label { code: spec.code, arm: spec.arm, seed: spec.seed, steps: spec.steps }, &held, &blocks, None, spec.win.as_deref(), say)?;
+    }
+    Ok(net)
+}
+
+/// What a line names: the code, the arm, the seed and the steps.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Label {
+    pub code: Code,
+    pub arm: Arm,
+    pub seed: u64,
+    pub steps: usize,
+}
+
+impl Label {
+    /// The file of one script's windows: `<code>_<arm>_s<seed>_<steps>_<script>.txt`.
+    pub fn win_name(&self, script: &str) -> String {
+        format!("{}_{}_s{}_{}_{}.txt", self.code.tag(), self.arm.tag(), self.seed, self.steps, script)
+    }
+}
+
+/// Writes one script's windows: a line a window, `start chars bits` (the start in symbols from the block's start,
+/// the counted characters, the summed bits in Rust's shortest form that reads back to the same f64).
+pub fn write_windows(path: &Path, s: &Scored) -> Result<(), String> {
+    let mut t = String::new();
+    for (w, (b, c)) in s.windows.iter().zip(s.tally.b.iter().zip(&s.tally.c)) {
+        t.push_str(&format!("{} {} {}\n", w.start, c, b));
+    }
+    std::fs::write(path, t).map_err(|e| format!("{}: {e}", path.display()))
+}
+
+/// Reads what [`write_windows`] wrote, as a tally.
+pub fn read_windows(path: &Path) -> Result<Tally, String> {
+    let t = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let mut out = Tally::default();
+    for l in t.lines() {
+        let f: Vec<&str> = l.split(' ').collect();
+        let bad = || format!("{}: a line not of the form start chars bits: {l:?}", path.display());
+        if f.len() != 3 {
+            return Err(bad());
+        }
+        out.c.push(f[1].parse().map_err(|_| bad())?);
+        out.b.push(f[2].parse().map_err(|_| bad())?);
+    }
+    Ok(out)
+}
+
+/// John scored: each script (or the one named) a line, then the all-script line when every script was scored.
+pub fn score_john(
+    net: &mut dyn Predictor,
+    lab: &Label,
+    held: &str,
+    blocks: &[HeldBlock],
+    only: Option<&str>,
+    win: Option<&Path>,
+    say: &mut dyn FnMut(String),
+) -> Result<(), String> {
+    if let Some(n) = only {
+        if !blocks.iter().any(|b| b.script == n) {
+            return Err(format!("--script {n}: not one of the held blocks"));
+        }
+    }
+    if let Some(d) = win {
+        std::fs::create_dir_all(d).map_err(|e| format!("{}: {e}", d.display()))?;
+    }
     let t0 = std::time::Instant::now();
     let mut all = Tally::default();
-    for b in &blocks {
+    for b in blocks.iter().filter(|b| only.map_or(true, |n| n == b.script)) {
         let ts = std::time::Instant::now();
-        let s = score_block(&mut net, spec.code, &held, b);
-        say(line(spec.code, spec.arm, spec.seed, spec.steps, &b.script, &s.tally));
+        let s = score_block(net, lab.code, held, b);
+        say(line(lab.code, lab.arm, lab.seed, lab.steps, &b.script, &s.tally));
         say(format!("  {} scored in {:.1} s (u1::bits_per_char {:.6})", b.script, ts.elapsed().as_secs_f64(), s.bits_per_char));
+        if let Some(d) = win {
+            write_windows(&d.join(lab.win_name(&b.script)), &s)?;
+        }
         all.extend(&s.tally);
     }
-    say(line(spec.code, spec.arm, spec.seed, spec.steps, "all", &all));
-    say(format!("scored John in seven scripts in {:.1} s", t0.elapsed().as_secs_f64()));
-    Ok(net)
+    if only.is_none() {
+        say(line(lab.code, lab.arm, lab.seed, lab.steps, "all", &all));
+        say(format!("scored John in seven scripts in {:.1} s", t0.elapsed().as_secs_f64()));
+    }
+    Ok(())
+}
+
+/// The seven scripts' lines and the all-script line formed again from the windows' files in `dir` ([`write_windows`]).
+pub fn join(lab: &Label, dir: &Path, say: &mut dyn FnMut(String)) -> Result<(), String> {
+    let mut all = Tally::default();
+    for s in &u1::SCRIPTS {
+        let t = read_windows(&dir.join(lab.win_name(s.name)))?;
+        say(line(lab.code, lab.arm, lab.seed, lab.steps, s.name, &t));
+        all.extend(&t);
+    }
+    say(line(lab.code, lab.arm, lab.seed, lab.steps, "all", &all));
+    Ok(())
+}
+
+const SCORE_FLAGS: [&str; 9] = ["--code", "--arm", "--seed", "--steps", "--weights", "--held", "--blocks", "--script", "--win"];
+const JOIN_FLAGS: [&str; 5] = ["--code", "--arm", "--seed", "--steps", "--win"];
+
+fn label_of(got: &[(&str, &str)]) -> Result<Label, String> {
+    let get = |f: &str| got.iter().find(|(g, _)| *g == f).map(|(_, v)| v.to_string());
+    let need = |f: &str| get(f).ok_or_else(|| format!("{f} is needed"));
+    Ok(Label {
+        code: Code::parse(&need("--code")?)?,
+        arm: parse_arm(&need("--arm")?)?,
+        seed: need("--seed")?.parse().map_err(|_| "--seed: not a whole number".to_string())?,
+        steps: parse_steps(Some(need("--steps")?))?,
+    })
+}
+
+/// `u1run score --code C --arm A --seed S --steps M --weights W --held H --blocks B [--script NAME] [--win DIR]`:
+/// John scored on saved weights (`armio::load_net`), the held text and blocks checked by their pinned digests.
+pub fn score_command(a: &[String], say: &mut dyn FnMut(String)) -> Result<(), String> {
+    let got = pairs(a, &SCORE_FLAGS)?;
+    let lab = label_of(&got)?;
+    let get = |f: &str| got.iter().find(|(g, _)| *g == f).map(|(_, v)| v.to_string());
+    let need = |f: &str| get(f).ok_or_else(|| format!("{f} is needed"));
+    let (hp, bp) = (PathBuf::from(need("--held")?), PathBuf::from(need("--blocks")?));
+    let utf = |b: Vec<u8>, p: &Path| String::from_utf8(b).map_err(|e| format!("{}: not UTF-8: {e}", p.display()));
+    let held = utf(read_checked(&hp, u1::HELD_SHA256)?, &hp)?;
+    let tsv = utf(read_checked(&bp, u1::BLOCKS_SHA256)?, &bp)?;
+    let blocks = held_blocks(&tsv, &held)?;
+    let (mut net, wsha) = crate::armio::load_net(lab.arm, Path::new(&need("--weights")?))?;
+    say(format!("weights sha256: {wsha}"));
+    let win = get("--win").map(PathBuf::from);
+    score_john(&mut net, &lab, &held, &blocks, get("--script").as_deref(), win.as_deref(), say)
+}
+
+/// `u1run join --code C --arm A --seed S --steps M --win DIR`: [`join`].
+pub fn join_command(a: &[String], say: &mut dyn FnMut(String)) -> Result<(), String> {
+    let got = pairs(a, &JOIN_FLAGS)?;
+    let lab = label_of(&got)?;
+    let dir = got.iter().find(|(g, _)| *g == "--win").map(|(_, v)| PathBuf::from(v)).ok_or("--win is needed")?;
+    join(&lab, &dir, say)
 }

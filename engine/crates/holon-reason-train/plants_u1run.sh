@@ -30,6 +30,8 @@ PLANTS=(
   "the training drawn on the held text~let drawer = Drawer::new(spec.code, &train, wlen);~let drawer = Drawer::new(spec.code, &held, wlen);"
   "the training text's digest unchecked~let train = utf(read_checked(&spec.train, u1::TRAIN_SHA256)?, &spec.train)?;~let train = utf(read_checked(&spec.train, &sha256::hex(&std::fs::read(&spec.train).unwrap()))?, &spec.train)?;"
   "held blocks not checked to follow each other~if b.offset != at {~if false {"
+  "a window's bits written to six decimals~t.push_str(&format!(\"{} {} {}\\n\", w.start, c, b));~t.push_str(&format!(\"{} {} {:.6}\\n\", w.start, c, b));"
+  "the join leaves English out~for s in &u1::SCRIPTS {~for s in u1::SCRIPTS.iter().skip(1) {"
 )
 
 copy="$SCRATCH/holon-reason-train"

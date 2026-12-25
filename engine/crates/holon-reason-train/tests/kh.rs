@@ -1,7 +1,8 @@
 //! KH's tests (`src/kh.rs`): the gradient of the sum against central differences under a nonzero offset; with every
 //! offset zero, KG's loss, gradient and descent bit for bit; a silent process gives the table alone; the offset at
 //! place `t` reads only the window's bytes before `t`; the sampler on a range; the held-out windows of a range; the
-//! bar's arithmetic. Each has a planted fault in `plants_kh.sh`.
+//! bar's arithmetic; KR's cell is the record's; the by-place path (`kh place`) is the window's; the bands by hand;
+//! the tables file read back at `k` = 32 and 48. Each has a planted fault in `plants_kh.sh`.
 
 use holon_reason_train::data::{Source, Text};
 use holon_reason_train::kg::{self, Form, KShape, Kg};
@@ -373,4 +374,88 @@ fn kr_cell_is_the_record() {
     let mut moved = own.clone();
     moved[7] += 2e-9;
     assert!(!kh::within(&moved, &rec, kh::REPRO_TOL).3, "(ii) passes a window moved by 2e-9");
+}
+
+/// 9. The by-place path (`kh place`: KP's `G` of each cell less its table's, the bands): on shaken tables with
+/// random offsets, the 128 place cross-entropies of `place_nats_off`, summed in `t` ascending and divided by 128,
+/// equal `nats_off` bit for bit; each place equals the cross-entropy of `off_t + (w0 + W c_t)` formed here from
+/// `readouts` bit for bit (so place `t` reads the offsets of place `t` and the chart after byte `t - 1`); and the
+/// table's place bits of `table_place_bits`, summed the same way, equal `table_bits` bit for bit. Each comparison is
+/// the same operations in the same order, so the tolerance is zero.
+#[test]
+fn place_path_is_the_window() {
+    for (sh, seed) in [(KShape::new(6, Form::Factored(8)).unwrap(), 41u64), (KShape::new(6, Form::Whole).unwrap(), 42)] {
+        let t = shaken(sh, seed);
+        let win = window(seed + 1);
+        let off = random_offsets(seed + 2);
+        let pl = kh::place_nats_off(&t, &win, &off);
+        assert_eq!(pl.len(), POS);
+        let mut s = 0.0;
+        for x in &pl {
+            s += x;
+        }
+        assert_eq!((s / POS as f64).to_bits(), kh::nats_off(&t, &win, &off).to_bits(), "{}: the places' mean is not the window's", sh.tag());
+        let ro = kh::readouts(&t, &win);
+        assert_eq!(ro.len(), OFF_LEN);
+        for p in 0..POS {
+            let z: Vec<f64> = (0..256).map(|v| off[p * 256 + v] + ro[p * 256 + v]).collect();
+            assert_eq!(kproc::cross_entropy(&z, win[p + 1]).to_bits(), pl[p].to_bits(), "{}: place {}", sh.tag(), p + 1);
+        }
+        let tp = kh::table_place_bits(&off, &win);
+        assert_eq!(tp.len(), POS);
+        let mut s = 0.0;
+        for x in &tp {
+            s += x;
+        }
+        assert_eq!((s / POS as f64).to_bits(), kh::table_bits(&off, &[&win[..]])[0].to_bits(), "{}: the table's places", sh.tag());
+    }
+}
+
+/// 10. `by_place` and `bands` on a hand-made array: two windows with place bits `p` and `3 p` at place `p` (1 to 128)
+/// have place means `2 p`; the bands are `2 * 4.5 = 9`, `2 * 20.5 = 41`, `2 * 48.5 = 97`, `2 * 96.5 = 193`, and
+/// KP's `G = m(9..32) - m(65..128) = -152`. Every sum is of integers under 2^53 and every division is by a power of
+/// two or gives an integer, so each value is exact.
+#[test]
+fn bands_by_hand() {
+    let places: Vec<Vec<f64>> = (1..=3).step_by(2).map(|a| (1..=POS).map(|p| (a * p) as f64).collect::<Vec<f64>>()).collect();
+    let (m, g) = kh::by_place(&places);
+    assert_eq!(m.len(), POS);
+    for p in 0..POS {
+        assert_eq!(m[p], 2.0 * (p + 1) as f64, "place {}", p + 1);
+    }
+    assert_eq!(kh::bands(&m), [9.0, 41.0, 97.0, 193.0]);
+    assert_eq!(g, -152.0);
+}
+
+/// 11. `kh::kg_from_bytes` (every `kh score`, `kh place` and `kh readout` loads the tables through it) gives back
+/// what `Kg::to_bytes` wrote: the shape and every number bit for bit, and so `nats_off` bit for bit, at `k` = 32 (the
+/// factored map at rank 32 and the whole map) and at `k` = 48 (the whole map, over `Kg::from_bytes`'s 32). At `k`
+/// up to 32 it equals `Kg::from_bytes`. A wrong magic, a file one number short and a header whose count is not the
+/// shape's are refused.
+#[test]
+fn tables_file_read_back() {
+    let shapes = [KShape::new(32, Form::Factored(32)).unwrap(), KShape::new(32, Form::Whole).unwrap(), KShape { k: 48, form: Form::Whole }];
+    for (i, &sh) in shapes.iter().enumerate() {
+        let t = shaken(sh, 300 + i as u64);
+        let b = t.to_bytes();
+        let u = kh::kg_from_bytes(&b).unwrap_or_else(|e| panic!("{}: {e}", sh.tag()));
+        assert_eq!(u.shape, sh, "{}: the shape", sh.tag());
+        assert_eq!(u.x.len(), t.x.len());
+        let diff = t.x.iter().zip(&u.x).filter(|(a, b)| a.to_bits() != b.to_bits()).count();
+        assert_eq!(diff, 0, "{}: {diff} numbers differ", sh.tag());
+        let win = window(400 + i as u64);
+        let off = random_offsets(500 + i as u64);
+        assert_eq!(kh::nats_off(&t, &win, &off).to_bits(), kh::nats_off(&u, &win, &off).to_bits(), "{}: the sum", sh.tag());
+        if sh.k <= 32 {
+            assert_eq!(Kg::from_bytes(&b).unwrap(), u, "{}: Kg::from_bytes", sh.tag());
+        }
+        let mut bad = b.clone();
+        bad[0] = b'X';
+        assert!(kh::kg_from_bytes(&bad).is_err(), "{}: a wrong magic read", sh.tag());
+        assert!(kh::kg_from_bytes(&b[..b.len() - 8]).is_err(), "{}: a file one number short read", sh.tag());
+        let mut bad = b.clone();
+        let n = i32::from_le_bytes(bad[16..20].try_into().unwrap()) + 1;
+        bad[16..20].copy_from_slice(&n.to_le_bytes());
+        assert!(kh::kg_from_bytes(&bad).is_err(), "{}: a header count off by one read", sh.tag());
+    }
 }

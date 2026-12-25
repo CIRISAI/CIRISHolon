@@ -135,6 +135,35 @@ plant offset-moved src/kh.rs \
   'row[x] = l;' \
   'row[x] = if t == 64 && x == text[start + t] as usize { l + 1e-6 } else { l };'
 
+# 9. the by-place path: place p reads the offsets of place p + 1 (place 128 keeps its own) (the attack's plant A)
+plant offset-place-shift src/kh.rs \
+  'let (mut lg, mut z) = (vec![0.0; 256], vec![0.0; 256]);' \
+  'let (mut lg, mut z) = (vec![0.0; 256], vec![0.0; 256]); let shifted: Vec<f64> = (0..POS).flat_map(|q| { let q = if q + 1 < POS { q + 1 } else { q }; off[q * 256..(q + 1) * 256].to_vec() }).collect(); let off = &shifted[..];'
+# 9. the table's place bits read the byte before the target
+plant table-place-shift src/kh.rs \
+  'win[p] as usize] / std::f64::consts::LN_2).collect()' \
+  'win[p - 1] as usize] / std::f64::consts::LN_2).collect()'
+# 10. the last band from place 64
+plant band-from-64 src/kh.rs \
+  '[band(1, 8), band(9, 32), band(33, 64), band(65, 128)]' \
+  '[band(1, 8), band(9, 32), band(33, 64), band(64, 128)]'
+# 10. KP's G with its first band to place 33
+plant g-band-to-33 src/kh.rs \
+  'let g = band(9, 32) - band(65, 128);' \
+  'let g = band(9, 33) - band(65, 128);'
+# 11. the tables file's numbers read from the last
+plant tables-numbers-reversed src/kh.rs \
+  'f64::from_le_bytes(b[crate::kg::HEADER + 8 * q..crate::kg::HEADER + 8 + 8 * q]' \
+  'f64::from_le_bytes(b[crate::kg::HEADER + 8 * (sh.numbers() - 1 - q)..crate::kg::HEADER + 8 + 8 * (sh.numbers() - 1 - q)]'
+# 11. the header's count and the file's size not checked
+plant tables-size-unchecked src/kh.rs \
+  'if h[3] as usize != sh.numbers() || b.len() != crate::kg::HEADER + 8 * sh.numbers() {' \
+  'if false {'
+# 5. the sampler's start one byte under the range (a window can hold the last byte the table counted) (the attack's plant B)
+plant sampler-one-under-lo src/kh.rs \
+  'lo + rng.below((hi - lo - TAIL) as u64) as usize' \
+  'lo - lo.min(1) + rng.below((hi - lo - TAIL) as u64) as usize'
+
 rm -rf "${ROOT:?}/target" "${WORK:?}"
 echo "$CAUGHT of $N caught"
 [ "$CAUGHT" = "$N" ]

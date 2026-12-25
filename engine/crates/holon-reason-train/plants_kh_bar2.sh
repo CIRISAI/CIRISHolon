@@ -20,5 +20,9 @@ plant() {
 plant n-for-n-minus-1 'const v = q / (n - 1);' 'const v = q / n;'
 plant difference-reversed 'const d = table.map((t, i) => t - sum[i]);' 'const d = table.map((t, i) => sum[i] - t);'
 plant three-is-over-three 'met: m > 0 && r > 3' 'met: m > 0 && r >= 3'
+# the lines with no bar on KR's own per-window files (nobar)
+plant kr-value-from-start-column 'const x = Number(f[1]);' 'const x = Number(f[0]);'
+plant kr-starts-unchecked 'if (a[i] !== b[i]) throw' 'if (false) throw'
+plant kr-pair-reversed 'return { ...bar(k.v, sum), table: avg(k.v) };' 'return { ...bar(sum, k.v), table: avg(k.v) };'
 echo "$C of $N caught"
 [ "$C" = "$N" ]

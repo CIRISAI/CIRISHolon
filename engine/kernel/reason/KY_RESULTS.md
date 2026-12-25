@@ -14,8 +14,8 @@ same 400 starts in the same order (`/home/user/runs/ky/bar2.txt`).
 
 The bar line, the cell and the per-window file: `/home/user/runs/ky/bar.txt`; per-window bits
 `/home/user/runs/ky/win/ky_wholefile_c8_b4400248.txt`, sha256
-`5084f743ed44fe060331e00b7f0ffa8701a3bba2bd537f412a34d4c8dccc6b86` (the same digest from the bar read and from two
-no-bar reads that form the cell again). The pursuit row "KY: its bar met" fires.
+`5084f743ed44fe060331e00b7f0ffa8701a3bba2bd537f412a34d4c8dccc6b86` (the same digest from the bar read and from the
+`krtree` no-bar read; the `kept` read forms the cell and writes no per-window file). The pursuit row "KY: its bar met" fires.
 
 The reading of K here is the rule from before KE's mend (lane/kr at b013fb37), the rule of KR's pinned per-window file
 (sha256 `132ca4bf…4661`, 1.2563829097). Under the mended rule KR's cell reads 1.2563856195; KY under the mended rule
@@ -26,16 +26,46 @@ is formed at integration with the other pinned digests.
 KY cell: whole file, C=8, within 4,400,248 bytes of the tree, cut by cost: 1.2408171773 bits; trees 4,141,122 + 259,104 = 4,400,226 bytes; contexts kept 251,746 + 13,958; entries 1,118,084 + 67,115; contexts removed 3,201,139 (lengths 1..8: [5, 373, 4489, 29966, 133787, 422287, 938569, 1671663]); widths [1, 1, 1, 1, 1, 1, 1, 1, 2]; the trees' reading equal by bits to the reading in memory at 51,200 of 51,200 places
 
 The widths `W_0..W_8` are those ntree's writer takes for the uncut first tree (K's counts, `nprune::k_counts`, on the
-uncut table): one byte at lengths 0 to 7, two bytes at length 8. `bytes(s) = 3 + (1 + W_l) e(s)`.
+uncut table): one byte at lengths 0 to 7, two bytes at length 8. `bytes(s) = 3 + (1 + W_l) e(s)`. They are the cost's
+widths, as the row states them, and not the written trees': the counts a removed context gives back raise the counts of
+the shorter contexts, and ntree's writer takes 1, 2, 2, 2, 2, 2, 2, 2, 2 bytes at lengths 0 to 8 of the cut first tree
+(the `W` of its directory; the second tree's are 3, 3, 3, 2). An entry at 1 to 7 bytes of context is 2 bytes in
+`bytes(s)` and 3 in the file, on 1,001,795 of the first tree's 1,118,084 entries. The stop uses the written trees' true
+size, so the 4,400,226 bytes hold; the order alone rests on the uncut widths. The row is followed as written; this is a
+fact about the row, and the row is unchanged. The cell line's `widths` are the cost's.
+
+The cell's two trees are KNT2 files on disk (each size equal to the KNT2 statement's formula on its own directory):
+
+- `/home/user/runs/ky/trees/ky_wholefile_c8_b4400248.first.knt2`: 4,141,122 bytes, sha256
+  `c96996f8a94280ea661f628fde0c2cc71a12d8f86e7945c7afbd6a2f27191fca`;
+- `/home/user/runs/ky/trees/ky_wholefile_c8_b4400248.second.knt2`: 259,104 bytes, sha256
+  `ee84d523df59d09c4864a364136fde185937e20773f91a34efe67013c3af31aa` (`trees/SHA256SUMS`).
+
+The check wrote them with `ntree::pack` on `nky::build`'s cut, from a program linked to lane/ky's library at f078388b2
+(`/home/user/runs/ky/check/dump.rs`), and its own writer in Node gives both byte for byte. They are
+copied here unchanged. `ky` itself packs the two trees in memory, reads them there and writes no tree file.
 
 ## Reproduced first (before any KY number)
 
 With lane/ky's merged build and no new code (`kr read`, `kz read`; `/home/user/runs/ky/reproduce.txt`, old processor,
 before the restart of 02:11 UTC): KR's cell 1.2563829097, files 3,895,864 + 504,352 bytes, entries 698,492 + 67,115,
 per-window sha256 `132ca4bf…4661` equal to `/home/user/runs/kr/win/kr_wholefile_c8_b4400248.txt`; KZ's cell
-1.2706577472, trees 4,141,143 + 259,104 bytes, per-window sha256 `e0387a6a…0eb5` equal to KZ's file; the crate's tests
-of ncost (6 of 6), ntree (7 of 7) and nprune (6 of 6) green. "reproduced: yes". After the restart, on the new processor,
+1.2706577472, trees 4,141,143 + 259,104 bytes, per-window sha256 `e0387a6a…0eb5` equal to KZ's file (then in `/home/user/runs/kz/win`);
+the crate's tests of ncost (6 of 6), ntree (7 of 7) and nprune (6 of 6) green. "reproduced: yes". After the restart, on the new processor,
 `ky reproduce` gives both cells again with every digest equal (`/home/user/runs/ky/reproduce_ky.txt`).
+
+**Where KZ's per-window files are.** KZ's builder moved its first outputs to `/home/user/runs/kz/first/win` at 02:50 UTC
+on 2026-12-25. `/home/user/runs/kz/win` now holds KZ's cells under KE's mended reading of K: its file at 8 bytes within
+4,400,248 bytes has sha256 `9251063e…a68c` and mean 1.2706598074, not `e0387a6a…0eb5` and 1.2706577472. The reproduce
+and no-bar reads after the restart took KR's and KZ's files from copies, `/home/user/runs/ky/krwin` and
+`/home/user/runs/ky/kzwin`, whose SHA256SUMS are those of `/home/user/runs/kr/win` and `/home/user/runs/kz/first/win`.
+KZ's 8-byte file within 4,400,248 bytes is `e0387a6a…0eb5` in both; the twelve copies' digests are in
+`/home/user/runs/ky/krwin/SHA256SUMS` and `/home/user/runs/ky/kzwin/SHA256SUMS`. Every KZ number here is from before
+the mend. `ky`'s default `--kz-win` is still `/home/user/runs/kz/win`, so `ky reproduce` and `ky nobar` run again with
+`--kr-win /home/user/runs/ky/krwin --kz-win /home/user/runs/ky/kzwin` (or `--kz-win /home/user/runs/kz/first/win`), as
+`/home/user/runs/ky/reads3.sh` ran them. `bar`, `reproduce` and `nobar --part krtree` refuse an 8-byte file of KR or KZ
+whose sha256 is not the pinned one; the no-bar parts at 6 and 7 bytes and within 12,804,360 bytes print each file's
+sha256 and compare it with nothing, so on KZ's present folder they set the two rules side by side with no refusal.
 
 ## Printed with no bar (`/home/user/runs/ky/nobar.txt`)
 
@@ -88,11 +118,12 @@ the tree, KR in bytes of KNT1):
 | all | 251,746 | 117,867 | 271,718 | 1,118,084 | 698,492 | 1,452,911 | 0.4682 | 0.4648 |
 
 KY keeps more contexts than KR at every length from 1 to 8 (the tree's record is three bytes where KNT1's is a key and
-a place), most of them at 5 to 7 bytes; it keeps fewer 7- and 8-byte contexts than KZ and more 1- to 6-byte ones. Under half
-of KY's kept contexts are kept by either KR (0.4682) or KZ (0.4648).
+a place), most of them at 5 to 7 bytes; it keeps fewer 7- and 8-byte contexts than KZ and more 1- to 6-byte ones. KR
+keeps 0.4682 of KY's kept contexts and KZ keeps 0.4648.
 
 **Memory and seconds** (peak resident memory, VmHWM, of the process; seconds of the part, after the count of the whole
-file, 18 to 26 s; machine load 11 to 16 on 4 cores): bar 571,100 kB, 72.6 s; `ky reproduce` 538,288 kB, 89.4 s;
+file, 18 to 26 s; machine load 11 to 16 on 4 cores; Intel(R) Xeon(R) Processor @ 2.80GHz, model 85, stepping 7,
+the processor after the restart): bar 571,100 kB, 72.6 s; `ky reproduce` 538,288 kB, 89.4 s;
 KR's order on the tree 571,060 kB, 91.3 s; kept 571,176 kB, 115.7 s; C = 6 and 7 425,096 kB, 38.8 s; 12,804,360
 bytes 679,600 kB, 103.1 s; smallest trees 570,972 kB, 207.0 s. KY's order, scan and cut at C = 8 within 4,400,248
 bytes: 51.9 s.
@@ -111,7 +142,9 @@ over the budget); the packed trees within the budget read equal by bits to memor
 longer context that ends in it. `plants_ky.sh`: the unmutated tree green (7 tests), 9 of 9 planted faults caught
 (a wrong width, the record's three bytes left out, KNT1's bytes in the order, the tie rule reversed, the cost's sign,
 removable while a longer context is kept, the stop one removal late, the budget against one tree, the tree's reading
-without its third discount; `/home/user/runs/ky/plants.txt`).
+without its third discount; `/home/user/runs/ky/plants.txt`, run at 59d02cf47 on the processor before the restart; `src/`
+and `plants_ky.sh` are unchanged since. The check ran the unmutated tree, green, and the wrong width, caught, again on
+the present processor).
 
 ## The lane
 
@@ -123,4 +156,8 @@ lanes have moved since (lane/kr carries KE's mend); the reads stand on the two h
 ## Owed
 
 - KY under KE's mended reading of K, with every other pinned digest, at integration.
+- `ky` with its default `--kz-win` at `/home/user/runs/kz/first/win`, the sha256 of all twelve of KR's and KZ's files
+  checked, the cell's trees written by `ky` itself and both sets of widths printed (`/home/user/runs/ky/mend/ky_pins_unbuilt.patch`,
+  not built: the slot line held 35 calls ahead of its build from 08:43 to 09:05 UTC), with a planted fault (KZ's folder
+  of the mended rule refused).
 - KY's two trees timed in WebAssembly by KF's module and host (KF's row prints them with no bar when they stand).

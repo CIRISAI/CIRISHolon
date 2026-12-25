@@ -1,0 +1,11 @@
+rule 1 guard 0 budget 216, allocation renewed every 4 frame(s); 20 starts (W 3..30 by 3, positions 1 and 2)
+unframed uu over all, median: 1:0.129 2:0.250 4:0.449 8:0.742 16:1.189 32:1.857 64:2.881
+read = 1 (Bits): fu over all, median: 1:0.074 2:0.154 4:0.301 8:0.547 16:1.043 32:1.762 64:2.698; fine molecules (mean) 69.5; transitions (median) 180.5
+
+fu(arm)/fu(read = 1) over ALL molecules: median over starts [starts below 1 of 20] at frames 1, 2, 4, 8, 16, 32, 64
+  B:relK    0.945 [18]  0.957 [18]  0.983 [12]  0.949 [14]  1.006 [ 9]  1.030 [ 6]  1.020 [ 6]  fine 71.6 trans 284
+  R:one     0.990 [11]  0.989 [13]  1.000 [ 9]  1.024 [ 6]  1.040 [ 3]  1.029 [ 6]  0.999 [10]  fine 70.0 trans 138.5
+
+fu(arm)/fu(read = 1) over the BOX's molecules at the start:
+  B:relK    0.948 [12]  0.979 [12]  1.000 [ 9]  0.920 [15]  0.970 [14]  1.033 [ 8]  1.013 [10]
+  R:one     0.516 [17]  0.507 [17]  0.571 [18]  0.665 [19]  0.908 [17]  1.098 [ 6]  1.053 [ 5]

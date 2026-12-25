@@ -1,0 +1,1 @@
+T 150: <T> 148.7 K, <E>/n -35.903, <epot>/n -39.613 kJ/mol; msd 11.93 A^2 in 60 ps; D in the plane 0.0039 A^2/ps; z of oxygens -10.9 to 4.7

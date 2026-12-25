@@ -1,0 +1,15 @@
+call  0: handed up 13 composites, refined  0; row dir 1, molecules 72; booked -473.915484159 kJ/mol, the sum of ke -473.915484159, difference 3.98e-13, bound 1.53e-9
+call  1: handed up  3 composites, refined  1; row dir 4, molecules 15; booked 0.936251838 kJ/mol, the sum of ke 0.936251838, difference 2.61e-12, bound 1.05e-9
+call  2: handed up  4 composites, refined  4; row dir 4, molecules 53; booked 60.758644907 kJ/mol, the sum of ke 60.758644907, difference 2.72e-12, bound 1.07e-9
+call  3: handed up  2 composites, refined  1; row dir 4, molecules 13; booked 1.871279475 kJ/mol, the sum of ke 1.871279475, difference 3.05e-12, bound 1.08e-9
+call  4: handed up  3 composites, refined  3; row dir 4, molecules 31; booked 18.763976861 kJ/mol, the sum of ke 18.763976861, difference 9.45e-13, bound 1.05e-9
+call  5: no hand-over row (handed up 0, refined 0)
+call  6: handed up  2 composites, refined  2; row dir 4, molecules 18; booked -1.297840093 kJ/mol, the sum of ke -1.297840093, difference 1.62e-12, bound 1.01e-9
+call  7: handed up  1 composites, refined  1; row dir 4, molecules 8; booked 10.138066431 kJ/mol, the sum of ke 10.138066431, difference 9.22e-13, bound 1.00e-9
+call  8: no hand-over row (handed up 0, refined 0)
+call  9: handed up  3 composites, refined  2; row dir 4, molecules 22; booked 11.069639441 kJ/mol, the sum of ke 11.069639441, difference 9.31e-13, bound 9.72e-10
+call 10: handed up  2 composites, refined  2; row dir 4, molecules 16; booked -10.890106278 kJ/mol, the sum of ke -10.890106278, difference 5.27e-12, bound 9.68e-10
+call 11: handed up  2 composites, refined  1; row dir 4, molecules 13; booked -17.981369635 kJ/mol, the sum of ke -17.981369635, difference 1.04e-12, bound 9.93e-10
+(a) 10 rows: largest difference 5.27e-12 kJ/mol, its bound 9.68e-10
+(b) 626 candidates: largest |ke - (kt + kr)| 2.84e-14 kJ/mol, its bound 8.70e-12
+kt / ke over the 285 elements priced: least 0.035, median 0.378, most 0.756; a price unit is 9.54e-7 kJ/mol

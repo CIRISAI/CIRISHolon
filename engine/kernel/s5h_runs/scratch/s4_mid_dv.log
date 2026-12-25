@@ -1,0 +1,6 @@
+72 members an ensemble; a history of 24 frames; 48 frames read after the return; the frame's centre 0 A from the record's mean oxygen in z
+DV: the scale of the peculiar velocities over 564 draws: from 0.7328 to 1.4054, the middle 0.9962
+DV  T 293.42 K (sd 15.67; first 8 frames 295.78, last 8 293.42); bonds donated 1.3881 (sd 0.0622); first shell 3.7413 (sd 0.1205) at 2.9215 A (sd 0.0087); fine molecules 44.5
+cost(R2, R) = 0.5964 a member on the joint; on each reading alone 0.3069, 0.0204, 0.0288, 0.0066
+cost(DV, R) = 0.9973 a member on the joint; on each reading alone 0.8014, 0.0172, 0.0870, 0.0198
+DV less R2, member by member: T -5.7830 (se 1.8158) K; bonds -0.0007 (se 0.0087); first shell -0.0397 (se 0.0167); its distance -0.0029 (se 0.0011) A

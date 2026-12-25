@@ -1,0 +1,348 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.water_bench",
+  "name": "the kernel's bench: the kernel's own molecules laid as a column of ice, with layers held at set temperatures and their heat counted",
+  "plain": "S5k is an instrument on the kernel's own water molecules. It lays them as a column of ice, 5 by 3 cells across and 1 to 10 cells up, keeps the column from drifting, holds chosen layers of it at set temperatures, counts the heat each layer takes, and reads the temperature in bins along the column. It was built to measure six numbers of the kernel's own water: how fast heat spreads in its ice and in its liquid, its heat of melting, its two heat capacities and its melting temperature. The instrument is built and tested: the hand-written module equals its referee by bits, a step with the bench's work is the kernel's older step with that work added, and 35 of 35 planted faults are caught. The six numbers are not measured. Of ten measurements one is read, the spacing of the ice.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the window's molecules of S5 (up to 1,200 rigid waters, a place and a velocity for each of three sites) laid as a column; and the bench's words: whether the hold is on and the energy it took, four zones each with its range of height, its temperature, its time, its count and its heat, up to 64 bins each with a count, a count of freedoms and a sum of kinetic energy, and the count of steps"
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5k.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_flow",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5K_RESULTS.md",
+      "quote": "**The bench is built. The six numbers it was built to measure are not measured.**"
+    },
+    {
+      "path": "engine/kernel/S5K_RESULTS.md",
+      "quote": "**The kernel equals the referee by bits** at each of the 110 call records of the six scripts and at the six last states."
+    },
+    {
+      "path": "engine/kernel/S5K_RESULTS.md",
+      "quote": "**Every planted fault is caught**: 35 of 35, each of them by a test other than the comparison of bits, and six of them by no comparison of bits at all."
+    },
+    {
+      "path": "engine/kernel/S5K_RESULTS.md",
+      "quote": "**R1, the lattice, is read, and it is off the brief's estimate.**"
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "a call's return and refusal, the digests of the state and of the bench, the energies, the zones' heats and the hold's energy after a call; the column, the zones and the bins at a script's end"
+    },
+    {
+      "id": "step",
+      "reads": "the places, the velocities, the header, the bench's words and the bins after one step"
+    },
+    {
+      "id": "step_time",
+      "reads": "the processor time of a step with the bench's work beside that of the bare step"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/BENCH.md",
+            "quote": "the module equals the referee's pins at every record of every script"
+          },
+          "budget": {
+            "quantity": "a call's return, the refusal's code, the two counts of refusals, the digest of the state and the digest of the bench, the two energies, the four zones' heats and the energy the hold took, and at a script's end the column, every zone and every bin, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5k.json, by holon-kernel-ref's examples/pin5k.rs)",
+            "over": "every record of the brief's six scripts: 110 call records and six last states"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "step/twin",
+      "readers": [
+        {
+          "id": "twin",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/BENCH.md",
+            "quote": "after every step the bench's positions, velocities, words and bins are the twin's by bits"
+          },
+          "budget": {
+            "quantity": "the places, the velocities, the header, the bench's words and the bins after a step of k_steps(1), against a second instance of the module that took m_advance(1) and had the hold, the zones, the kinetic energy and the bins done on its memory by the test's own arithmetic",
+            "agrees_with": "the module's own older step, m_advance(1), with the bench's work formed again by the gate (engine/kernel/gate5k.mjs)",
+            "over": "each of 130 single steps of four of the brief's scripts"
+          },
+          "reads": [
+            "step"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "step_time/budget",
+      "readers": [
+        {
+          "id": "budget",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/briefs/BENCH.md",
+            "quote": "`k_steps` with the hold, two zones and 24 bins costs at most 1.05 of `m_advance` a step"
+          },
+          "budget": {
+            "quantity": "the processor time of a step of k_steps with the hold, two zones and 24 bins on a column of 1,200 molecules, over that of a step of m_advance on the same column: the median of five processes' ratios, the larger of two runs",
+            "bound": 1.05,
+            "unit": "relative"
+          },
+          "reads": [
+            "step_time"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/BENCH.md",
+            "quote": "the module equals the referee's pins at every record of every script"
+          },
+          "budget": {
+            "quantity": "a call's return, the refusal's code, the two counts of refusals, the digest of the state and the digest of the bench, the two energies, the four zones' heats and the energy the hold took, and at a script's end the column, every zone and every bin, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5k.json, by holon-kernel-ref's examples/pin5k.rs)",
+            "over": "every record of the brief's six scripts: 110 call records and six last states"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "twin",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/BENCH.md",
+            "quote": "after every step the bench's positions, velocities, words and bins are the twin's by bits"
+          },
+          "budget": {
+            "quantity": "the places, the velocities, the header, the bench's words and the bins after a step of k_steps(1), against a second instance of the module that took m_advance(1) and had the hold, the zones, the kinetic energy and the bins done on its memory by the test's own arithmetic",
+            "agrees_with": "the module's own older step, m_advance(1), with the bench's work formed again by the gate (engine/kernel/gate5k.mjs)",
+            "over": "each of 130 single steps of four of the brief's scripts"
+          },
+          "reads": [
+            "step"
+          ]
+        },
+        {
+          "id": "budget",
+          "kind": "target",
+          "stated": {
+            "path": "engine/kernel/briefs/BENCH.md",
+            "quote": "`k_steps` with the hold, two zones and 24 bins costs at most 1.05 of `m_advance` a step"
+          },
+          "budget": {
+            "quantity": "the processor time of a step of k_steps with the hold, two zones and 24 bins on a column of 1,200 molecules, over that of a step of m_advance on the same column: the median of five processes' ratios, the larger of two runs",
+            "bound": 1.05,
+            "unit": "relative"
+          },
+          "reads": [
+            "step_time"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5k on the bench module: S5's rigid water at its step of 2.5 fs, laid as a column of ice 5 by 3 cells across and 1 to 10 cells up, 120 molecules a cell of height, closed across and open along the column; binary64, one operation at a time; the brief's six scripts; the runs of 2026-12-24 and 2026-12-25 on x86-64 Linux that S5K_RESULTS.md names. The times are one machine's.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5K_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "139d9034cbe750f66708805e81288d6dd3318eb9c3707caa4dd3d79717909974"
+          },
+          "quote": "**The kernel equals the referee by bits** at each of the 110 call records of the six scripts and at the six last states."
+        },
+        {
+          "path": "engine/kernel/S5K_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "139d9034cbe750f66708805e81288d6dd3318eb9c3707caa4dd3d79717909974"
+          },
+          "quote": "Nothing below the bench moved: the flow's own gate on this module reads its F1 and F3 to F12 green"
+        },
+        {
+          "gate": "the kernel, S5k: the committed kernel_s5k.wasm meets the referee's pins (pins5k.sha256; S5k 9 tests, K9 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "step/twin",
+        "of": "reader",
+        "reader": "twin"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5K_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "139d9034cbe750f66708805e81288d6dd3318eb9c3707caa4dd3d79717909974"
+          },
+          "quote": "the places, the velocities, the header, the bench's words and the bins are at each of 130 steps those of a twin stepped by the older `m_advance(1)` with the bench's work done by the gate's own arithmetic, by bits."
+        },
+        {
+          "gate": "the kernel, S5k: the committed kernel_s5k.wasm meets the referee's pins (pins5k.sha256; S5k 9 tests, K9 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "step_time/budget",
+        "of": "reader",
+        "reader": "budget"
+      },
+      "bound": {
+        "value": 1.047,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5K_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "139d9034cbe750f66708805e81288d6dd3318eb9c3707caa4dd3d79717909974"
+          },
+          "quote": "**A step with the bench's work costs 1.047 and 1.024 of the bare step** in two runs, each the median of five processes, against a bar of 1.05 and the brief's estimate of 1.01."
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants5k.mjs: 31 in the bench's text, one code of the ice table changed, an older module with one byte changed, a step writing a byte in the flow's region, and an idle loop in every step read with the cost; a fault is caught when any test is red",
+      "planted": 35,
+      "caught": 35,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5K_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "139d9034cbe750f66708805e81288d6dd3318eb9c3707caa4dd3d79717909974"
+          },
+          "quote": "**Every planted fault is caught**: 35 of 35, each of them by a test other than the comparison of bits, and six of them by no comparison of bits at all."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "records_equal_to_the_referee": {
+      "value": 110,
+      "unit": "call records",
+      "source": {
+        "path": "engine/kernel/S5K_RESULTS.md",
+        "quote": "**The kernel equals the referee by bits** at each of the 110 call records of the six scripts and at the six last states."
+      }
+    },
+    "steps_equal_to_the_twin": {
+      "value": 130,
+      "unit": "steps",
+      "source": {
+        "path": "engine/kernel/S5K_RESULTS.md",
+        "quote": "the places, the velocities, the header, the bench's words and the bins are at each of 130 steps those of a twin stepped by the older `m_advance(1)` with the bench's work done by the gate's own arithmetic, by bits."
+      }
+    },
+    "step_cost_larger_median": {
+      "value": 1.047,
+      "unit": "of the bare step",
+      "source": {
+        "path": "engine/kernel/S5K_RESULTS.md",
+        "quote": "**A step with the bench's work costs 1.047 and 1.024 of the bare step** in two runs, each the median of five processes, against a bar of 1.05 and the brief's estimate of 1.01."
+      }
+    },
+    "step_cost_bar": {
+      "value": 1.05,
+      "unit": "of the bare step",
+      "source": {
+        "path": "engine/kernel/briefs/BENCH.md",
+        "quote": "`k_steps` with the hold, two zones and 24 bins costs at most 1.05 of `m_advance` a step"
+      }
+    },
+    "column_of_five_lowest_energy_side": {
+      "value": 21.647,
+      "unit": "Å",
+      "source": {
+        "path": "engine/kernel/S5K_RESULTS.md",
+        "quote": "A column of five cells has its lowest energy at a side of 21.647 Å, where the brief wrote 22.0 to 22.5 Å before the run."
+      }
+    }
+  },
+  "not_claimed": [
+    "The cost's margin. In each run the five ratios spread wider than the margin under the bar, 0.965 to 1.099 and 0.957 to 1.158. Its certificate cites the record alone: it is a quiet-machine run that no CI gate times.",
+    "Any constant of the kernel's own water. The bench was built to measure six: the two diffusivities of heat, the heat of melting, the two heat capacities and the melting temperature. None is measured, and the clock has not run on them; of the brief's ten measurements one is read, the lattice (S5K_RESULTS.md, \"Not built and not measured\").",
+    "That 21.647 Å is where ice without ends has its lowest energy. The reading is a column of five cells with two free ends, it lies under the brief's estimate of 22.0 to 22.5 Å, and a scratch run after it puts the lowest energy of the part without ends at a larger side.",
+    "That the water is real water's or the walk's. The molecules are the kernel's water law's, a fitted model of 1983 cut at 6 Å (`kernel.water`).",
+    "The CI gate cited reads nine of the ten tests on the committed modules. K9, the cost, is a quiet-machine run that no CI gate times.",
+    "Nothing here is derived from the certificates below: `below` is context. The flow's own tests are read again on this module, and each step is read against the module's older step.",
+    "The planted faults were run once. The times are one rented machine's."
+  ],
+  "owed": [
+    "The measurements R2 to R10 and the row (engine/kernel/briefs/BENCH.md, section 6; engine/kernel/row5k.mjs holds R2 to R9), R10's part of the program, and PRIOR_ART.md's credits for the bench's methods.",
+    "Whether the measurements run on from the lattice as read, and whether the page's cube takes the kernel's own row once it is measured, are the research lead's (S5K_RESULTS.md, \"The research lead's\")."
+  ]
+}

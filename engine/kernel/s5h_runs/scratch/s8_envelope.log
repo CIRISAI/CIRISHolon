@@ -1,0 +1,4 @@
+focus (40, 40, 7), look (320, 320), 24 frames: stack (40, 40, 7) holds 11 against the record's 16
+focus (41, 40, 7), look (640, 384), 24 frames: stack (42, 40, 7) holds 12 against the record's 17
+focus (42, 42, 7), look (128, 896), 24 frames: stack (42, 43, 7) holds 12 against the record's 17
+1121 stacks left changed over 144 looks; 3 outside the envelope; n - g: {"0":282,"1":370,"2":76,"3":17,"4":3,"-5":3,"-4":9,"-3":34,"-2":105,"-1":222}

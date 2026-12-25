@@ -1,0 +1,11 @@
+look frames, focus residue, look offset: stacks banked, of them with a count that is not the record's, net count, sum |n - g|
+    8 frames (8 runs): banked 7.38 (min 5, max 11); count differs in 6.00 (max 8); net 0 0 0 0 0 0 0 0
+   24 frames (8 runs): banked 8.00 (min 5, max 11); count differs in 5.63 (max 7); net 0 0 0 0 0 0 0 0
+   48 frames (8 runs): banked 7.50 (min 4, max 11); count differs in 5.63 (max 10); net 0 0 0 0 0 0 0 0
+   96 frames (8 runs): banked 7.88 (min 4, max 12); count differs in 5.50 (max 9); net 0 0 0 0 0 0 0 0
+  192 frames (8 runs): banked 7.38 (min 4, max 11); count differs in 6.13 (max 9); net 0 0 0 0 0 0 0 0
+all 305 banked stacks: n - g histogram {"0":74,"1":110,"2":17,"3":3,"4":1,"-1":63,"-2":22,"-3":10,"-4":5}; 231 differ (75.7 %), largest |n - g| 4; n from 11 to 21
+largest |P| component 8.501e+2 amu A/ps; K from 66.976 to 167.753 kJ/mol
+the record: column counts {"13":9,"14":9,"15":9,"16":27,"17":9,"18":9,"19":9}; lone molecules 576, in elements 720
+the record: a column's temperature from 229.7 to 355.9 K (mean 306.98); K from 80.228 to 146.739 kJ/mol; largest |P| 5.546e+2
+half k_B T a degree at 300 K: 1.24717 kJ/mol; a 16-molecule stack at 300 K holds 119.728 kJ/mol

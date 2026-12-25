@@ -1,0 +1,1 @@
+T 250: <T> 251.1 K, <E>/n -27.329, <epot>/n -33.593 kJ/mol; msd 173.76 A^2 in 60 ps; D in the plane 0.4947 A^2/ps; z of oxygens -9.0 to 6.1

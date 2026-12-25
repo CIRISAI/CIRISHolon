@@ -1,0 +1,123 @@
+rule 3, guard 1.0e-6: 20 starts w = 10 + 40 i of one unframed run of scene 1 (802 frames run)
+uu, median: 1:0.1292 2:0.2492 4:0.4523 8:0.7630 16:1.2222 32:1.8473
+  O(144): fu, median: 1:0.0918 2:0.1836 4:0.3496 8:0.6315 16:1.1395 32:1.8307; marks a call 140.16; fine molecules a frame 46.72; transitions 194.5; booked 1841.0 kJ/mol; refusals 0
+  O(216): fu, median: 1:0.0799 2:0.1593 4:0.3068 8:0.5837 16:1.0956 32:1.8474; marks a call 207.14; fine molecules a frame 69.05; transitions 187.5; booked 1228.5 kJ/mol; refusals 0
+  O(288): fu, median: 1:0.0652 2:0.1304 4:0.2531 8:0.5028 16:0.9956 32:1.7798; marks a call 277.97; fine molecules a frame 92.66; transitions 176; booked 709.6 kJ/mol; refusals 0
+  O(360): fu, median: 1:0.0470 2:0.0923 4:0.1860 8:0.3826 16:0.8467 32:1.7089; marks a call 350.77; fine molecules a frame 116.92; transitions 111.5; booked 307.9 kJ/mol; refusals 0
+budget 144:
+  P(144): fu, median: 1:0.0809 2:0.1658 4:0.3159 8:0.5815 16:1.0608 32:1.7869; marks a call 144.00; fine molecules a frame 48.00; transitions 513; booked 1583.9 kJ/mol; refusals 0
+  P / O: median [starts below 1 of 20] (least..most) at frames 1, 2, 4, 8, 16, 32:
+     0.8956 [20] (0.815..0.946)  0.9041 [20] (0.809..0.948)  0.9215 [20] (0.814..0.976)  0.9197 [19] (0.857..1.001)  0.9443 [19] (0.875..1.004)  0.9724 [13] (0.929..1.049)
+  at frame 8: the price is worth 75.3 marks (read = 1 at 144 reads 0.6315, at 216 0.5837; the price at 144 0.5815); it spent 3.84 marks a call more than read = 1
+  at frame 16: the price is worth 129.0 marks (read = 1 at 144 reads 1.1395, at 216 1.0956; the price at 144 1.0608); it spent 3.84 marks a call more than read = 1
+  the price's calls: 640; candidates a call 104.5; held marks a call 0.0 (most in a run's mean 0.0); marks over the budget 0; least price 4007, most 69803840 units of 2^-20 kJ/mol; at the cap 0; ties of price a mark 0
+  Pb(144): fu, median: 1:0.0809 2:0.1658 4:0.3147 8:0.5832 16:1.0637 32:1.7894; marks a call 144.00; fine molecules a frame 48.00; transitions 508; booked 1591.4 kJ/mol; refusals 0
+  Pb / O: median [starts below 1 of 20] (least..most) at frames 1, 2, 4, 8, 16, 32:
+     0.8889 [20] (0.815..0.946)  0.8988 [20] (0.809..0.936)  0.9194 [20] (0.814..0.971)  0.9194 [20] (0.862..0.980)  0.9364 [20] (0.867..0.996)  0.9742 [14] (0.929..1.044)
+  D(144): fu, median: 1:0.0915 2:0.1906 4:0.3643 8:0.6622 16:1.1631 32:1.8623; marks a call 144.00; fine molecules a frame 48.00; transitions 158; booked 1906.1 kJ/mol; refusals 0
+  D / O: median [starts below 1 of 20] (least..most) at frames 1, 2, 4, 8, 16, 32:
+     0.9981 [10] (0.940..1.071)  1.0343 [ 5] (0.943..1.100)  1.0489 [ 1] (0.931..1.113)  1.0362 [ 3] (0.990..1.100)  1.0265 [ 4] (0.985..1.058)  1.0276 [ 4] (0.972..1.076)
+  Po(144): fu, median: 1:0.0818 2:0.1645 4:0.3199 8:0.5825 16:1.0642 32:1.8175; marks a call 144.00; fine molecules a frame 48.00; transitions 544; booked 1588.4 kJ/mol; refusals 0
+  Po / O: median [starts below 1 of 20] (least..most) at frames 1, 2, 4, 8, 16, 32:
+     0.8912 [20] (0.815..0.924)  0.8976 [20] (0.809..0.936)  0.9171 [19] (0.826..1.006)  0.9210 [20] (0.873..0.984)  0.9389 [20] (0.872..0.994)  0.9907 [11] (0.926..1.057)
+  Pe(144): fu, median: 1:0.0843 2:0.1691 4:0.3243 8:0.5943 16:1.0573 32:1.8030; marks a call 144.00; fine molecules a frame 48.00; transitions 511; booked 1723.3 kJ/mol; refusals 0
+  Pe / O: median [starts below 1 of 20] (least..most) at frames 1, 2, 4, 8, 16, 32:
+     0.9283 [20] (0.859..0.978)  0.9162 [20] (0.813..0.958)  0.9402 [19] (0.852..1.004)  0.9308 [19] (0.867..1.001)  0.9469 [19] (0.877..1.005)  0.9736 [13] (0.938..1.060)
+    w  10: P/O 0.913 0.948 0.934 0.938 0.920 1.002   marks P 143.8 O 143.7
+    w  50: P/O 0.829 0.848 0.945 0.949 0.928 0.962   marks P 144.0 O 138.8
+    w  90: P/O 0.916 0.900 0.874 0.920 0.943 0.971   marks P 143.7 O 139.1
+    w 130: P/O 0.872 0.876 0.927 0.879 0.955 0.936   marks P 144.0 O 144.0
+    w 170: P/O 0.855 0.873 0.924 0.933 0.936 0.973   marks P 144.0 O 141.1
+    w 210: P/O 0.921 0.921 0.919 0.934 1.004 1.007   marks P 143.2 O 139.5
+    w 250: P/O 0.946 0.908 0.915 0.881 0.889 0.989   marks P 144.0 O 141.1
+    w 290: P/O 0.910 0.896 0.917 0.857 0.875 0.933   marks P 143.8 O 135.5
+    w 330: P/O 0.880 0.882 0.976 1.001 0.972 1.049   marks P 143.3 O 142.1
+    w 370: P/O 0.905 0.913 0.872 0.914 0.952 1.021   marks P 143.5 O 132.7
+    w 410: P/O 0.913 0.941 0.941 0.935 0.954 0.962   marks P 143.9 O 138.1
+    w 450: P/O 0.868 0.869 0.907 0.919 0.954 1.028   marks P 144.0 O 133.5
+    w 490: P/O 0.841 0.869 0.901 0.915 0.945 0.972   marks P 144.0 O 140.9
+    w 530: P/O 0.895 0.925 0.952 0.956 0.919 1.029   marks P 143.7 O 144.0
+    w 570: P/O 0.904 0.931 0.927 0.918 0.985 1.003   marks P 144.0 O 141.0
+    w 610: P/O 0.858 0.914 0.938 0.922 0.982 0.973   marks P 144.0 O 141.2
+    w 650: P/O 0.815 0.809 0.814 0.892 0.907 0.935   marks P 144.0 O 136.1
+    w 690: P/O 0.862 0.864 0.873 0.905 0.913 0.943   marks P 144.0 O 133.4
+    w 730: P/O 0.897 0.914 0.903 0.874 0.905 0.957   marks P 144.0 O 140.8
+    w 770: P/O 0.897 0.914 0.971 0.936 0.952 0.929   marks P 144.0 O 133.2
+budget 216:
+  P(216): fu, median: 1:0.0679 2:0.1349 4:0.2641 8:0.5137 16:1.0159 32:1.7905; marks a call 215.34; fine molecules a frame 71.78; transitions 510; booked 871.5 kJ/mol; refusals 0
+  P / O: median [starts below 1 of 20] (least..most) at frames 1, 2, 4, 8, 16, 32:
+     0.8524 [20] (0.748..0.884)  0.8608 [20] (0.739..0.946)  0.8619 [20] (0.806..0.952)  0.8883 [20] (0.800..0.973)  0.9383 [19] (0.838..1.060)  0.9810 [12] (0.881..1.090)
+  at frame 8: the price is worth 62.3 marks (read = 1 at 216 reads 0.5837, at 288 0.5028; the price at 216 0.5137); it spent 8.20 marks a call more than read = 1
+  at frame 16: the price is worth 57.4 marks (read = 1 at 216 reads 1.0956, at 288 0.9956; the price at 216 1.0159); it spent 8.20 marks a call more than read = 1
+  the price's calls: 640; candidates a call 111.4; held marks a call 0.0 (most in a run's mean 0.0); marks over the budget 0; least price 2047, most 70758622 units of 2^-20 kJ/mol; at the cap 0; ties of price a mark 0
+  Pb(216): fu, median: 1:0.0667 2:0.1321 4:0.2628 8:0.5205 16:1.0326 32:1.8046; marks a call 216.00; fine molecules a frame 72.00; transitions 479; booked 836.7 kJ/mol; refusals 0
+  Pb / O: median [starts below 1 of 20] (least..most) at frames 1, 2, 4, 8, 16, 32:
+     0.8411 [20] (0.732..0.870)  0.8434 [20] (0.734..0.946)  0.8548 [20] (0.803..0.953)  0.8812 [20] (0.811..0.954)  0.9413 [19] (0.834..1.004)  1.0041 [ 9] (0.904..1.060)
+  D(216): fu, median: 1:0.0801 2:0.1638 4:0.3162 8:0.5897 16:1.0964 32:1.8550; marks a call 214.31; fine molecules a frame 71.44; transitions 162; booked 1232.9 kJ/mol; refusals 0
+  D / O: median [starts below 1 of 20] (least..most) at frames 1, 2, 4, 8, 16, 32:
+     0.9829 [15] (0.950..1.058)  1.0132 [ 9] (0.947..1.123)  1.0235 [ 7] (0.932..1.133)  1.0065 [ 9] (0.941..1.073)  1.0023 [10] (0.961..1.068)  1.0178 [ 6] (0.927..1.070)
+  Po(216): fu, median: 1:0.0677 2:0.1386 4:0.2657 8:0.5177 16:1.0410 32:1.8158; marks a call 215.44; fine molecules a frame 71.81; transitions 506; booked 858.3 kJ/mol; refusals 0
+  Po / O: median [starts below 1 of 20] (least..most) at frames 1, 2, 4, 8, 16, 32:
+     0.8480 [20] (0.749..0.897)  0.8696 [20] (0.734..0.927)  0.8689 [19] (0.805..1.014)  0.8928 [20] (0.837..0.955)  0.9584 [18] (0.886..1.026)  0.9973 [11] (0.928..1.119)
+  Pe(216): fu, median: 1:0.0714 2:0.1393 4:0.2689 8:0.5245 16:1.0303 32:1.8287; marks a call 215.25; fine molecules a frame 71.75; transitions 470; booked 964.8 kJ/mol; refusals 0
+  Pe / O: median [starts below 1 of 20] (least..most) at frames 1, 2, 4, 8, 16, 32:
+     0.8884 [20] (0.806..0.945)  0.8779 [20] (0.786..0.921)  0.8790 [20] (0.803..0.991)  0.9013 [20] (0.803..0.998)  0.9447 [18] (0.909..1.027)  1.0047 [ 9] (0.951..1.082)
+    w  10: P/O 0.853 0.946 0.952 0.900 0.927 1.008   marks P 215.0 O 211.7
+    w  50: P/O 0.749 0.779 0.891 0.889 0.920 0.970   marks P 215.6 O 204.3
+    w  90: P/O 0.870 0.812 0.845 0.880 0.928 0.976   marks P 214.3 O 206.3
+    w 130: P/O 0.802 0.815 0.858 0.837 0.936 1.001   marks P 215.7 O 198.9
+    w 170: P/O 0.843 0.869 0.892 0.916 0.954 1.062   marks P 215.6 O 212.0
+    w 210: P/O 0.852 0.855 0.879 0.973 1.060 1.090   marks P 214.9 O 206.5
+    w 250: P/O 0.854 0.843 0.899 0.913 0.936 0.933   marks P 215.4 O 205.6
+    w 290: P/O 0.884 0.836 0.863 0.867 0.838 0.881   marks P 214.6 O 209.9
+    w 330: P/O 0.850 0.868 0.913 0.963 0.963 1.022   marks P 214.6 O 211.1
+    w 370: P/O 0.878 0.838 0.806 0.894 0.941 1.055   marks P 215.3 O 207.8
+    w 410: P/O 0.872 0.884 0.831 0.872 0.947 0.999   marks P 215.4 O 213.2
+    w 450: P/O 0.828 0.843 0.876 0.833 0.983 0.907   marks P 215.6 O 204.7
+    w 490: P/O 0.773 0.868 0.861 0.830 0.967 1.001   marks P 215.3 O 210.1
+    w 530: P/O 0.870 0.840 0.856 0.892 0.964 0.946   marks P 214.4 O 201.0
+    w 570: P/O 0.880 0.893 0.909 0.926 0.948 0.981   marks P 215.3 O 210.0
+    w 610: P/O 0.853 0.866 0.848 0.887 0.988 1.067   marks P 215.6 O 204.3
+    w 650: P/O 0.748 0.739 0.823 0.828 0.896 0.981   marks P 215.8 O 204.8
+    w 690: P/O 0.783 0.873 0.856 0.866 0.865 0.909   marks P 215.6 O 201.4
+    w 730: P/O 0.869 0.867 0.843 0.800 0.888 0.920   marks P 215.4 O 208.9
+    w 770: P/O 0.850 0.873 0.905 0.919 0.867 0.955   marks P 214.9 O 210.7
+budget 288:
+  P(288): fu, median: 1:0.0532 2:0.1047 4:0.2105 8:0.4390 16:0.9912 32:1.8390; marks a call 286.88; fine molecules a frame 95.63; transitions 373; booked 350.2 kJ/mol; refusals 0
+  P / O: median [starts below 1 of 20] (least..most) at frames 1, 2, 4, 8, 16, 32:
+     0.7958 [20] (0.670..0.927)  0.8003 [20] (0.672..0.943)  0.8097 [20] (0.770..0.920)  0.8850 [20] (0.801..0.959)  0.9858 [13] (0.846..1.084)  1.0315 [ 6] (0.943..1.114)
+  at frame 8: the price is worth 38.2 marks (read = 1 at 288 reads 0.5028, at 360 0.3826; the price at 288 0.4390); it spent 8.91 marks a call more than read = 1
+  at frame 16: the price is worth 2.2 marks (read = 1 at 288 reads 0.9956, at 360 0.8467; the price at 288 0.9912); it spent 8.91 marks a call more than read = 1
+  the price's calls: 640; candidates a call 112.0; held marks a call 0.0 (most in a run's mean 0.0); marks over the budget 0; least price 219, most 69322873 units of 2^-20 kJ/mol; at the cap 0; ties of price a mark 0
+  Pb(288): fu, median: 1:0.0511 2:0.0992 4:0.2029 8:0.4341 16:0.9732 32:1.8021; marks a call 288.00; fine molecules a frame 96.00; transitions 367; booked 304.0 kJ/mol; refusals 0
+  Pb / O: median [starts below 1 of 20] (least..most) at frames 1, 2, 4, 8, 16, 32:
+     0.7703 [20] (0.639..0.913)  0.7729 [20] (0.650..0.931)  0.7972 [20] (0.741..0.903)  0.8621 [20] (0.801..0.969)  0.9934 [14] (0.827..1.074)  1.0247 [ 8] (0.898..1.090)
+  D(288): fu, median: 1:0.0658 2:0.1350 4:0.2598 8:0.5091 16:1.0237 32:1.8260; marks a call 283.31; fine molecules a frame 94.44; transitions 164.5; booked 744.6 kJ/mol; refusals 0
+  D / O: median [starts below 1 of 20] (least..most) at frames 1, 2, 4, 8, 16, 32:
+     0.9865 [12] (0.906..1.250)  1.0514 [ 6] (0.875..1.235)  1.0393 [ 6] (0.761..1.159)  1.0007 [10] (0.807..1.190)  1.0173 [ 8] (0.889..1.125)  1.0314 [ 5] (0.934..1.111)
+  Po(288): fu, median: 1:0.0541 2:0.1039 4:0.2077 8:0.4488 16:0.9872 32:1.8427; marks a call 286.88; fine molecules a frame 95.63; transitions 386; booked 332.7 kJ/mol; refusals 0
+  Po / O: median [starts below 1 of 20] (least..most) at frames 1, 2, 4, 8, 16, 32:
+     0.8107 [20] (0.664..0.901)  0.8057 [20] (0.662..0.923)  0.8193 [20] (0.762..0.911)  0.8815 [20] (0.812..0.968)  0.9819 [13] (0.882..1.088)  1.0235 [ 5] (0.929..1.142)
+  Pe(288): fu, median: 1:0.0562 2:0.1077 4:0.2157 8:0.4501 16:0.9907 32:1.8338; marks a call 286.69; fine molecules a frame 95.56; transitions 378; booked 471.3 kJ/mol; refusals 0
+  Pe / O: median [starts below 1 of 20] (least..most) at frames 1, 2, 4, 8, 16, 32:
+     0.8690 [20] (0.724..0.983)  0.8693 [20] (0.694..0.954)  0.8460 [20] (0.746..0.989)  0.8883 [19] (0.788..1.039)  0.9950 [10] (0.897..1.093)  1.0264 [ 6] (0.903..1.167)
+    w  10: P/O 0.927 0.943 0.907 0.923 1.000 1.094   marks P 286.7 O 278.1
+    w  50: P/O 0.712 0.734 0.832 0.937 0.961 1.054   marks P 287.1 O 282.5
+    w  90: P/O 0.756 0.719 0.786 0.907 0.922 0.990   marks P 286.4 O 283.5
+    w 130: P/O 0.737 0.870 0.869 0.913 1.008 1.029   marks P 286.9 O 275.2
+    w 170: P/O 0.871 0.854 0.801 0.807 0.953 0.997   marks P 287.6 O 280.1
+    w 210: P/O 0.771 0.780 0.800 0.857 1.076 1.056   marks P 286.2 O 279.1
+    w 250: P/O 0.796 0.840 0.920 0.895 0.957 0.993   marks P 286.3 O 278.1
+    w 290: P/O 0.861 0.774 0.793 0.801 0.846 1.028   marks P 286.9 O 279.1
+    w 330: P/O 0.852 0.797 0.913 0.959 0.995 1.042   marks P 286.4 O 277.0
+    w 370: P/O 0.892 0.800 0.773 0.853 0.937 1.056   marks P 286.8 O 282.3
+    w 410: P/O 0.789 0.855 0.816 0.940 1.084 1.055   marks P 287.3 O 282.5
+    w 450: P/O 0.839 0.804 0.852 0.863 1.071 1.114   marks P 287.5 O 281.1
+    w 490: P/O 0.670 0.766 0.770 0.801 0.995 1.028   marks P 286.9 O 277.0
+    w 530: P/O 0.814 0.776 0.792 0.905 1.005 1.034   marks P 287.2 O 277.4
+    w 570: P/O 0.837 0.886 0.884 0.890 0.946 0.997   marks P 284.9 O 273.7
+    w 610: P/O 0.796 0.857 0.842 0.882 0.993 1.091   marks P 286.4 O 271.6
+    w 650: P/O 0.672 0.672 0.804 0.888 0.959 0.974   marks P 286.9 O 275.3
+    w 690: P/O 0.748 0.801 0.788 0.818 1.022 1.064   marks P 287.4 O 273.9
+    w 730: P/O 0.860 0.822 0.797 0.863 0.978 1.006   marks P 287.2 O 277.4
+    w 770: P/O 0.790 0.793 0.824 0.844 0.857 0.943   marks P 286.7 O 277.9

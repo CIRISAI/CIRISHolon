@@ -1,0 +1,8 @@
+scene 5: init 1, n 144, frame 1 returns 518: composites 144, elements 0, energy -1926.850 kJ/mol
+scene 5: init 1, n 144, frame 2 returns 518: composites 144, elements 0, energy -1884.839 kJ/mol
+scene 5: init 1, n 144, frame 3 returns 459: composites 85, elements 14, energy -1828.937 kJ/mol
+scene 5: init 1, n 144, frame 4 returns 440: composites 66, elements 16, energy -1864.881 kJ/mol
+scene 5: init 1, n 144, frame 5 returns 450: composites 76, elements 16, energy -1905.381 kJ/mol
+scene 5: init 1, n 144, frame 6 returns 452: composites 78, elements 16, energy -1832.174 kJ/mol
+scene 1: m_fhalf before m_set_focus 0; after 0; mode 0, framed 0
+scene 5 under rule 3 (m_set_rule(1) 0, m_set_rule(3) 0, m_set_guard 0): m_alloc(1, 216) took 74; one framed frame returns 270; coarse molecules 62; transitions 62; refusals 0; energy -1327.248

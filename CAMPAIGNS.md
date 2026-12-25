@@ -1746,13 +1746,27 @@ run under it. The cube's side on the page is the research lead's. The rules were
 integers held in doubles (`conformance/water_observatory/cube_port/pages_wip/docs/water-cube-engine/f5/`), and the
 referee gives that run's digest at each of the 335 records of the 35 scripts that stay under 2^53.
 On the research lead's word of 2026-12-23 the water cube is in build mode from here: no stake is written, and a
-capability is built from its brief in `engine/kernel/briefs/` (`BUILD_MODE.md`; `CLAUDE.md`, "How a build runs"). The page
+capability is built from its brief in `engine/kernel/briefs/` (`BUILD_MODE.md`; `CLAUDE.md`, "How a build runs"). The
+queue's items 4, 5 and 6 each have a brief and none is shipped. Item 6, the model's own heat and ice constants
+(`engine/kernel/briefs/BENCH.md`), is a bench that lays the kernel's molecules as a column of ice, holds layers of
+it at set temperatures and counts their heat, with each constant a first measurement on it. The bench is built
+(S5k, `engine/kernel/kernel_s5k.wasm`, `engine/kernel/S5K_RESULTS.md`): the kernel's text, written by hand, equals
+the referee by bits at 110 call records of six scripts, 35 of 35 planted faults are caught, and a step with the
+bench's work costs 1.047 and 1.024 of the bare step in two runs against a bar of 1.05. Of its ten measurements one is read: the column of
+five cells has its lowest energy at a side of 21.647 Å, under the brief's estimate of 22.0 to 22.5 Å, with its bar
+held. The six constants are not measured; the measuring program is `engine/kernel/row5k.mjs`, and its part for the
+clock's front on the row is not written. Item 5, the allocator's price (`engine/kernel/briefs/PRICE.md`): the
+referee, its pins, the kernel by hand (S5q, `engine/kernel/kernel_s5q.wasm`) and the gate are built, and the kernel
+equals the referee by bits at 552 call records; its planted faults, its cost programs, its first measurement and its
+results are not made, and no CI gate reads it. Item 4, the totals and the draw (`engine/kernel/briefs/DRAW.md`): the
+referee's code is begun and banked as a patch that compiles and has never run
+(`engine/kernel/s5h_runs/begun/`); nothing else of it is built. The page
 `docs/water-cube/`, published on the same word on a JavaScript prototype made ahead of both builds, runs S5f's module since the build of its brief (`engine/kernel/briefs/PAGE.md`, `engine/kernel/PAGE_RESULTS.md`; `BUILD_MODE.md` §10): `docs/water-cube/kernel_s5f.wasm` is the kernel's module byte for byte on S5p's sheet, and the page's controls reach the water through that module's calls alone. Through the page's messages a fresh pool at 9 and at 15 composites a side and two scenes at ten times give the referee's pinned digests; the five ledgers read 0 at the end of every run of the page's check; 79 of 79 planted faults are caught on their own lines; and at the page's first side, 15, every scene runs in 0.074 to 0.211 of the water's time with pictures going out. Heat passes through the cube's six
 faces alone. The flow is a declared model, and the page claims no result of the walk. Its picture draws what the engine holds, and its zoom runs from the cube to the molecules with no cut: the cube's engine drawn closer, then the clock's module (`kernel_s5t.wasm`) begun from the cube's cells by the page's own rule and placed one level finer at each step, then molecules with every atom in them (`docs/water-cube/cube-atoms.js`: ordinary ice, ices VI and VII, water, steam and air, each where a run of that engine kept the phase) started from the clock's finest cell. The register carries the tiers as
 statements `holonc` checks (`standard/registry/`): S5a as `kernel.water`, S5r as `kernel.water_rule` and S5m as
 `kernel.water_ground`, each naming its module and each certificate citing its record by digest and, where a CI
 gate reads it, the gate by its line; S5r's stake as `kernel.stake_s5r`, scored at (f); and S5m's as
-`kernel.stake_s5m`, scored at (h); and S5w as `kernel.water_walk` with its stake `kernel.stake_s5w`, scored at (h); and S5t as `kernel.water_clock`, S5p as `kernel.water_phases` and S5f as `kernel.water_flow`, builds that name no stake; and the page as `page.water_cube`, measured, with certificates for the pinned states by bits, for the ledgers at 0 and for the cost at its first side. A kernel stake's frozen bytes are
+`kernel.stake_s5m`, scored at (h); and S5w as `kernel.water_walk` with its stake `kernel.stake_s5w`, scored at (h); and S5t as `kernel.water_clock`, S5p as `kernel.water_phases`, S5f as `kernel.water_flow` and S5k's bench as `kernel.water_bench`, builds that name no stake; and the page as `page.water_cube`, measured, with certificates for the pinned states by bits, for the ledgers at 0 and for the cost at its first side. A kernel stake's frozen bytes are
 in `engine/kernel/stakes/`, each file its freeze commit's text. Five needs sit inside those campaigns
 and are named where they land: momentum on the composite's faces (149), a law between two coarse elements and a
 certificate across a re-root (150), the locality test and the allocator's price (151). Not part of the

@@ -1,0 +1,1 @@
+T 200: <T> 200.7 K, <E>/n -31.747, <epot>/n -36.753 kJ/mol; msd 66.86 A^2 in 60 ps; D in the plane 0.1001 A^2/ps; z of oxygens -8.7 to 7.9

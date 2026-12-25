@@ -1,0 +1,8 @@
+R1: side 21.600 A, rise 7.4825 A: -42.94277 +- 0.00882 kJ/mol a molecule over 6 ps at 60.09 K
+R1: side 21.900 A, rise 7.5864 A: -42.93371 +- 0.00758 kJ/mol a molecule over 6 ps at 60.06 K
+R1: side 22.200 A, rise 7.6903 A: -42.89831 +- 0.00388 kJ/mol a molecule over 6 ps at 59.96 K
+R1: side 22.500 A, rise 7.7942 A: -42.82018 +- 0.00329 kJ/mol a molecule over 6 ps at 59.91 K
+R1: side 22.800 A, rise 7.8982 A: -42.72945 +- 0.00691 kJ/mol a molecule over 6 ps at 59.88 K
+R1: the parabola through the three lowest (21.600, 21.900, 22.200) has its lowest point at 21.6467 A: inside the sides tried
+R1: at side* 21.6467 A: -42.94559 +- 0.00577 kJ/mol a molecule; rise* 7.98885 +- 0.00595 A, 1.06537 of side* sqrt(3)/5
+R1: done in 100 s of the wall clock

@@ -1,0 +1,8 @@
+rule 1 guard 0: 8 starts (W 4 to 88 by 12), 161 composites, each alone not taken for 32 frames; the carriage one object
+frame | Spearman of the banked energy with the composite's own loss, median over starts (least, most) | the same for the oxygens' form | with g | rest/own, median over composites | (own+rest) against g: exponent
+    1 | 0.92 (0.79, 0.95) | 0.95 (0.93, 0.98) | 0.87 | total: 0.92 | 0.004 | 1.71
+    2 | 0.87 (0.71, 0.95) | 0.90 (0.86, 0.95) | 0.85 | total: 0.88 | 0.042 | 1.61
+    4 | 0.78 (0.64, 0.92) | 0.84 (0.67, 0.91) | 0.81 | total: 0.80 | 0.272 | 1.45
+    8 | 0.70 (0.57, 0.87) | 0.74 (0.58, 0.91) | 0.77 | total: 0.78 | 1.005 | 1.33
+   16 | 0.61 (0.42, 0.84) | 0.64 (0.26, 0.80) | 0.59 | total: 0.75 | 3.546 | 1.00
+   32 | 0.60 (0.44, 0.65) | 0.59 (0.24, 0.65) | 0.65 | total: 0.69 | 17.669 | 0.44

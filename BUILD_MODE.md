@@ -231,9 +231,16 @@ its scenes are the four; its waves swing and do not overturn. Under the weight o
 3. The page: the cube with those four scenes, moved by the flow's module. Built:
    `engine/kernel/PAGE_RESULTS.md`.
 4. The totals and the draw: a composite carried without its members, and molecules drawn for it when the window
-   arrives (was campaign 149).
-5. The allocator's price for each composite (was campaign 151).
-6. The model's own heat and ice constants, each a first measurement.
+   arrives (was campaign 149). Its brief is `engine/kernel/briefs/DRAW.md`. The referee's code is begun and banked
+   as a patch that compiles and has never run (`engine/kernel/s5h_runs/begun/`); nothing else of it is built.
+5. The allocator's price for each composite (was campaign 151). Its brief is `engine/kernel/briefs/PRICE.md`. The
+   referee, its pins, the kernel by hand and the gate are built, and the kernel equals the referee by bits. The
+   planted faults, the cost, the first measurement and the results are not made, and it is not shipped.
+6. The model's own heat and ice constants, each a first measurement. Its brief is
+   `engine/kernel/briefs/BENCH.md`: a bench that lays the kernel's molecules as a column of ice, holds layers of it
+   at set temperatures and counts their heat. The bench is built, with its gate and its planted faults
+   (`engine/kernel/S5K_RESULTS.md`). Of the ten measurements one is read, the lattice; the six constants are not
+   measured.
 
 **The page runs the kernel.** `docs/water-cube/` was published on the research lead's word of 2026-12-23 on a
 JavaScript prototype of items 1 and 2, ahead of the queue. Since item 3 the page's water is the kernel's: the flow's

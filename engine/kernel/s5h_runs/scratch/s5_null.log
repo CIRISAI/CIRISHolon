@@ -1,0 +1,12 @@
+s4_mid.json: as run, cost(R2, R) 0.5964, cost(D, R) 0.5518, cost(P, R) 2.3675
+  two kept halves: mean 0.6822, from 0.4694 to 1.2384, 5th to 95th of a hundred 0.5253 to 0.9440
+  the drawn ensemble against a kept half: mean 0.6516, from 0.4769 to 1.0072, 5th to 95th of a hundred 0.5162 to 0.8215
+  the planted fault against a kept half: mean 2.4073, from 1.9049 to 2.8867, 5th to 95th of a hundred 2.0797 to 2.6806
+s4_top.json: as run, cost(R2, R) 0.6882, cost(D, R) 1.4381, cost(P, R) 1.4171
+  two kept halves: mean 0.9078, from 0.6587 to 1.6838, 5th to 95th of a hundred 0.6909 to 1.3036
+  the drawn ensemble against a kept half: mean 1.4885, from 0.8770 to 2.1751, 5th to 95th of a hundred 1.1088 to 1.8757
+  the planted fault against a kept half: mean 1.3696, from 0.8337 to 2.0220, 5th to 95th of a hundred 1.0396 to 1.7363
+s4_low.json: as run, cost(R2, R) 0.6604, cost(D, R) 1.7364, cost(P, R) 2.9439
+  two kept halves: mean 0.8180, from 0.5594 to 1.5795, 5th to 95th of a hundred 0.6703 to 1.0636
+  the drawn ensemble against a kept half: mean 1.8227, from 1.2215 to 2.3108, 5th to 95th of a hundred 1.5354 to 2.0884
+  the planted fault against a kept half: mean 3.0236, from 2.3929 to 3.5923, 5th to 95th of a hundred 2.7235 to 3.3169

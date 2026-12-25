@@ -193,7 +193,8 @@ decimals on (b)'s side; a log with CR LF line ends read as the same log with LF 
 1 to 5); the sign change at each of the three places and none
 either way; an L of exactly 0; arm (f) against both, each number formed again by the test from whole
 ten-thousandths; the kept logs against `SHA256SUMS` and `SOURCES.tsv`. `scorecard.test.mjs`: 17 of 17 green,
-unchanged (`/home/user/runs/tl/mend2/scorecard_tests.txt`). The tests remove every folder they make.
+unchanged (`/home/user/runs/tl/mend2/scorecard_tests.txt`). `f2stats.test.mjs` removes every folder it makes;
+`scorecard.test.mjs` leaves its `scorecard-*` folders in the temp directory.
 
 `f2stats.plants.mjs`: the control green, then 11 earlier plants and 27 for `tl`, each one edit matching once
 (26 to the script, one byte changed in a copy of the kept logs read through `TL_LOGS`), each turning a named test

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # KZ's planted faults (src/ntree.rs, tests/ntree.rs): each one must turn a test of tests/ntree.rs red.
 #
-# usage: CARGO_TARGET_DIR=<target dir> [SLOT=<slot wrapper>] engine/crates/holon-reason-train/plants_kz.sh
+# usage: CARGO_TARGET_DIR=<target dir> [SLOT=<slot wrapper>] [ONLY=<plant name>] engine/crates/holon-reason-train/plants_kz.sh
 #
 # The unmutated tree is run first and must be green. Then for each fault: one or more mutations of src/ntree.rs in
 # place (each an exact string that must occur exactly once, else the script fails), tests/ntree.rs run through the slot
-# wrapper (taken once for each fault), and src/ntree.rs restored with git checkout. The fault is caught when any test
+# wrapper (taken once for each fault), and src/ntree.rs restored from the commit (git show HEAD). The fault is caught when any test
 # is red. src/ntree.rs must be committed and unmodified at the start; it is restored on any exit. One line a fault,
 # then "N of N caught"; the exit code is 0 only when every fault is caught. Test 6 reads the two texts at their paths.
 set -uo pipefail
@@ -20,7 +20,8 @@ if ! git -C "$CRATE" diff --quiet -- src/ntree.rs tests/ntree.rs; then
   echo "src/ntree.rs or tests/ntree.rs has uncommitted changes: commit them first" >&2
   exit 2
 fi
-restore() { git -C "$CRATE" checkout -- src/ntree.rs; }
+# restored from the commit with git show (no index lock: a git process elsewhere holding the index does not stop it)
+restore() { git -C "$CRATE" show HEAD:./src/ntree.rs > "$FILE.restore" && mv "$FILE.restore" "$FILE"; }
 trap restore EXIT
 
 occurrences() {
@@ -56,6 +57,7 @@ CAUGHT=0
 plant() {
   local name="$1"
   shift
+  if [ -n "${ONLY:-}" ] && [ "$ONLY" != "$name" ]; then return; fi
   N=$((N + 1))
   while [ $# -ge 2 ]; do
     mutate "$1" "$2"

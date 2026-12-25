@@ -48,7 +48,9 @@
 //     REASON.md part 6.3's procedure of KS: r_reset, then --warm bytes run and thrown away (r_logits, r_step a
 //     byte); then --reps readings, each of --bytes bytes from --start + --warm after r_reset, every reading twice,
 //     the kernel's calls alone and with the softmax and the bits of each byte, the two in alternating order from one
-//     reading to the next. The host's share of a reading is its time with the softmax less its time alone. Prints
+//     reading to the next. The host's time in a reading is its time with the softmax less its time alone, and its
+//     share that time over the time with the softmax. The two times come from two runs, so on a loaded machine the
+//     run with the softmax is at times the faster and the share reads below zero. Prints
 //     every reading, the median and the range of each rate, the machine's load (os.loadavg) before and after, and
 //     the bits a character of the readings with the softmax.
 //   node host_rsn.mjs calls --tables <file> --script <json file> [--name <script>]
@@ -412,7 +414,7 @@ function cmdKs(argv) {
     let ka, sb;
     if (r % 2 === 0) { ka = alone(); sb = soft(); } else { sb = soft(); ka = alone(); }
     rows.push({ kernel_bytes_a_second: Math.round(nb / ka), with_softmax_bytes_a_second: Math.round(nb / sb.sec),
-      kernel_seconds: ka, host_seconds: sb.sec - ka, host_share: (sb.sec - ka) / sb.sec, bits: R(sb.bits) });
+      kernel_seconds: ka, with_softmax_seconds: sb.sec, host_seconds: sb.sec - ka, host_share: (sb.sec - ka) / sb.sec, bits: R(sb.bits) });
   }
   const stat = (f) => { const v = rows.map(f).sort((x, y) => x - y); return { median: v[(v.length - 1) >> 1], min: v[0], max: v[v.length - 1] }; };
   const madds = T.n * T.k * T.k + 256 * T.k;

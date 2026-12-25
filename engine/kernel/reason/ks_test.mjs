@@ -6,7 +6,10 @@
 // Drawn tables at k = 30, mode 0, n = 1; ks with 1,000 bytes thrown away, three readings of 20,000 bytes. Checks:
 // three readings; every reading's bits equal, to the last bit, the bits of host_rsn.mjs time on the same 20,000 bytes
 // (the bytes after the ones thrown away, from reset); the printed median and range are the middle, least and most of
-// the readings; each host share lies in [0, 1). Exits 1 on any red check.
+// the readings; each reading's host time is its time with the softmax less its time alone to the last bit, and its
+// host share is that time over the time with the softmax to the last bit, a finite number. The share is not held to
+// [0, 1): its two times come from two runs, and under load the run with the softmax is at times the faster (shares
+// down to -0.509 were read at a load of 10 to 11). Exits 1 on any red check.
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -30,7 +33,8 @@ c.three = ks.readings.length === 3;
 c.bits_equal_time = ks.readings.every((r) => r.bits.x === t.bits.x);
 const v = ks.readings.map((r) => r.kernel_bytes_a_second).sort((x, y) => x - y);
 c.median_range = ks.kernel.median === v[1] && ks.kernel.min === v[0] && ks.kernel.max === v[2];
-c.host_share = ks.readings.every((r) => r.host_share >= 0 && r.host_share < 1);
+c.host_share = ks.readings.every((r) => Number.isFinite(r.host_share) && r.host_seconds === r.with_softmax_seconds - r.kernel_seconds
+  && r.host_share === r.host_seconds / r.with_softmax_seconds);
 const green = Object.values(c).every(Boolean);
 process.stdout.write(JSON.stringify({ test: 'ks', green, checks: c, bits: ks.readings.map((r) => r.bits.x), time_bits: t.bits.x }) + '\n');
 process.exit(green ? 0 : 1);

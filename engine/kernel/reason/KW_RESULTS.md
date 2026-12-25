@@ -3,9 +3,11 @@
 **The bar is met, on both builds.** The 5-byte table (3,056,704 bytes, 1.5121 bits a character) gives its whole
 256-way distribution at every byte at a median of **233,141 bytes a second** with `simd128` (lowest 223,571, highest
 330,616) and **204,539** plain (137,344 to 269,485), a call a byte from the host, the host's logarithm and sum
-included. The bar is 100,000. From the module's bytes and the table's bytes in memory to the first 2,000 bytes scored
-takes a median of **16.94 ms** with `simd128` (13.48 to 30.81) and **18.13 ms** plain (9.22 to 26.76). The bar is
-100 ms. Before any timing the module's bits equal the native build's bit for bit on every table: 400 of 400 window
+included. The bar is 100,000. From the module's bytes and the table's bytes in memory to the first 2,000 bytes scored,
+each by one byte's probability, takes a median of **16.94 ms** with `simd128` (13.48 to 30.81) and **18.13 ms** plain
+(9.22 to 26.76). The bar is 100 ms. With the whole distribution formed at each of the 2,000 bytes, which carries no bar,
+the same page takes 39.75 ms plain and 32.86 ms with `simd128` at load 15.7 to 15.9 (the attack's reading), and 13.48
+and 12.59 ms on the quiet machine below. Before any timing the module's bits equal the native build's bit for bit on every table: 400 of 400 window
 means and 51,200 of 51,200 predictions.
 
 ```text
@@ -18,7 +20,7 @@ KW cold bar (simd128): first 2,000 bytes from the bytes in memory: median 16.94 
 KW bar: MET (plain and simd128, a call a byte from the host)
 ```
 
-**The regime.** 2026-12-25, 00:10 to 00:20 UTC. Intel Xeon at 2.10 GHz (`/proc/cpuinfo`: "Intel(R) Xeon(R) Processor @
+**The regime of the bar's readings.** 2026-12-25, 00:10 to 00:20 UTC. Intel Xeon at 2.10 GHz (`/proc/cpuinfo`: "Intel(R) Xeon(R) Processor @
 2.10GHz"), 4 cores shared, one thread of work, not pinned, `nice` 19, Node v22.24.0, load 9.6 to 11.4. The builds,
 tests, trainings and readers of other lanes ran beside every reading, and this line's own readings of the other two
 tables; each record names what held over a fifth of a core when it began. The readings got 0.46 to 0.63 of a core
@@ -47,7 +49,7 @@ own build. The ratio is the call-a-byte median over the native one.
 | | | simd128 | 219,626 (165,631 to 304,548) | 193,475 (162,086 to 200,883) | 235,476 (209,000 to 370,867) | 0.933 |
 
 By the clock the host's share is under the load's own scatter: at 5 bytes the whole distribution reads faster a call a
-byte than inside on the plain build and slower on `simd128`. The processor's time a byte, over the same readings, parts them:
+byte than inside on the plain build and slower on `simd128`. The processor's time a byte, over the same readings:
 
 | table | rate | plain: a call a byte, inside | simd128: a call a byte, inside |
 |---|---|---|---|
@@ -58,14 +60,16 @@ byte than inside on the plain build and slower on `simd128`. The processor's tim
 | 7 bytes cut | one probability | 1,431, 1,315 ns | 1,232, 1,175 ns |
 | 7 bytes cut | whole distribution | 4,180, 4,212 ns | 2,770, 2,754 ns |
 
-A call a byte costs at most 135 ns of processor time beside the module's own work. `simd128` takes the whole
+A call a byte less the way inside the module runs from -285 to +135 ns over the twelve rows, and three of the twelve are
+under zero, so the cost of the host's call is under the scatter of this reading and no bound on it is read here. `simd128` takes the whole
 distribution in 0.61 to 0.69 of the plain build's processor time: that build holds the two-wide f64 product and quotient and the plain
 one holds neither. KN's own native readings, at load 4.3 with 200,000 bytes thrown away and 1,800,000 read, were 599,687 whole
 distributions and 1,840,666 probabilities a second at 5 bytes.
 
 ## The cold time
 
-Seven instances, each in a Node process of its own, medians in ms (lowest to highest).
+Seven instances, each in a Node process of its own, medians in ms (lowest to highest). The 2,000 bytes are scored by one
+byte's probability a byte, which is what scoring asks; no distribution is formed.
 
 | table | build | in all | compile | instantiate | copy the table in | open | 2,000 bytes scored |
 |---|---|---|---|---|---|---|---|
@@ -78,10 +82,58 @@ Seven instances, each in a Node process of its own, medians in ms (lowest to hig
 
 The table is opened in place: the header and the directory are checked and no pass is made over the arrays.
 
+The same page with the whole distribution formed at each of the 2,000 bytes, no bar. The attack read the 5-byte table at
+load 15.7 to 15.9 on the 2.10 GHz processor, with its own host, both ways in the same minutes: plain 39.75 ms (38.32 to
+49.09) against 24.97 (19.25 to 43.27) by one probability, `simd128` 32.86 ms (27.87 to 41.67) against 24.89 (19.49 to
+32.56). `cold` prints both ways now; its quiet reading of the three tables is in the next section.
+
+## The quiet machine, another processor
+
+The container restarted at 02:11 UTC on 2026-12-25 on another processor. The orchestrator then ran this line's own
+commands at 9338884e4 on the idle machine: Intel Xeon at 2.80 GHz (model 85, stepping 7), 4 cores, one thread, not
+pinned, Node v22.24.0, load 0.61 to 1.56, processor time over wall time 1.00 in every WebAssembly reading of the rates. The modules and the
+tables are the same bytes. These readings stand beside the ones above and replace none; the two processors' numbers are
+not compared. The bar is met here as well.
+
+```text
+KW bar: the 5-byte table's whole distribution in WebAssembly (plain, a call a byte): median 264060 bytes a second (lowest 252339, highest 267632; load 1.48 1.48 1.48 1.48 1.44 1.44 1.44); bar (at or over 100,000): MET
+KW bar: the 5-byte table's whole distribution in WebAssembly (plain, inside the module): median 256057 bytes a second (lowest 251688, highest 257966; load 1.44 1.4 1.4 1.4 1.4 1.4 1.37); bar (at or over 100,000): MET
+KW cold bar (plain): first 2,000 bytes from the bytes in memory: median 8.33 ms (7.78, 8.49); bar (inside 100 ms): MET
+KW bar: the 5-byte table's whole distribution in WebAssembly (simd128, a call a byte): median 384599 bytes a second (lowest 370747, highest 390257; load 1.29 1.29 1.29 1.29 1.29 1.26 1.26); bar (at or over 100,000): MET
+KW bar: the 5-byte table's whole distribution in WebAssembly (simd128, inside the module): median 385396 bytes a second (lowest 380674, highest 390789; load 1.26 1.26 1.26 1.26 1.24 1.24 1.24); bar (at or over 100,000): MET
+KW cold bar (simd128): first 2,000 bytes from the bytes in memory: median 8.22 ms (7.23, 12.04); bar (inside 100 ms): MET
+KW bar: MET (plain and simd128, a call a byte from the host)
+```
+
+| table | rate | build | a call a byte | inside the module | native, just after |
+|---|---|---|---|---|---|
+| 5 bytes | one probability | plain | 564,775 (557,545 to 1,026,059) | 964,607 (693,299 to 1,076,990) | 1,245,958 (1,223,158 to 1,276,206) |
+| 5 bytes | one probability | `simd128` | 1,031,994 (998,339 to 1,064,860) | 1,044,728 (735,801 to 1,095,334) | 1,269,737 (1,219,434 to 1,298,262) |
+| 5 bytes | whole distribution | plain | 264,060 (252,339 to 267,632) | 256,057 (251,688 to 257,966) | 288,430 (264,986 to 390,296) |
+| 5 bytes | whole distribution | `simd128` | 384,599 (370,747 to 390,257) | 385,396 (380,674 to 390,789) | 386,595 (364,239 to 389,321) |
+| 7 bytes cut | one probability | plain | 615,569 (604,381 to 632,631) | 623,049 (416,198 to 631,248) | 763,263 (731,358 to 774,117) |
+| 7 bytes cut | one probability | `simd128` | 610,568 (451,921 to 644,882) | 658,580 (643,672 to 693,152) | 760,558 (711,053 to 804,777) |
+| 7 bytes cut | whole distribution | plain | 188,351 (121,744 to 192,796) | 194,127 (122,259 to 198,517) | 278,053 (274,593 to 279,827) |
+| 7 bytes cut | whole distribution | `simd128` | 273,833 (148,740 to 280,168) | 282,684 (272,096 to 285,803) | 268,757 (261,076 to 277,604) |
+
+| table | build | 2,000 bytes by one probability a byte, ms | by the whole distribution at each byte, ms |
+|---|---|---|---|
+| 3 bytes | plain | 4.72 (4.35 to 5.24) | 9.89 (8.65 to 17.50) |
+| 3 bytes | `simd128` | 4.92 (4.67 to 5.67) | 10.34 (8.53 to 12.13) |
+| 5 bytes | plain | 8.33 (7.78 to 8.49) | 13.48 (12.82 to 18.77) |
+| 5 bytes | `simd128` | 8.22 (7.23 to 12.04) | 12.59 (10.96 to 17.57) |
+| 7 bytes cut | plain | 10.27 (9.09 to 11.37) | 18.28 (15.87 to 20.19) |
+| 7 bytes cut | `simd128` | 11.68 (10.58 to 14.28) | 15.76 (14.47 to 20.92) |
+
+The 3-byte table's rates were not read on this machine. Records: `/home/user/runs/quiet/1225/kw_time2.txt`,
+`kw_time7b.txt`, `kw_cold.txt`, `kw_bar2.txt` and their JSON files.
+
 ## What it means for the phone
 
-The goal is 20,000 bytes a second steady and 2,000 bytes inside 100 ms, and here the 5-byte table gives a whole
-distribution at every byte at 11.7 times that speed (10.2 plain) and its first page in a sixth of that time. The
+The goal is 20,000 bytes a second steady and 2,000 bytes inside 100 ms. Here the 5-byte table gives a whole
+distribution at every byte at 11.7 times that speed (10.2 plain). It scores its first page by one byte's probability a
+byte in a sixth of that time (16.94 and 18.13 ms), and with the whole distribution at every byte of the page in 32.86 to
+39.75 ms at the attack's load, two fifths of it at most. The
 7-byte table in 4.4 MB, 1.3723 bits a character, holds 5.9 times the speed on the plain build and 11.0 with
 `simd128`, and a phone's own reading is the page's.
 
@@ -95,8 +147,8 @@ distribution at every byte at 11.7 times that speed (10.2 plain) and its first p
 
 The first two files are KN's byte for byte. The third gives KN's 1.3723 at KN's 4,400,224 bytes and 781,538 entries.
 The probabilities are sums, products and quotients of f64 and are equal on both builds. The logarithm is a library
-call: `f64::log2` is glibc's natively and musl's in the module, and they part in the last place at 432 of the 51,200
-predictions of the 5-byte table. Read by `ntable::window_bits` with each build's own `log2`, the window means are
+call: `f64::log2` is glibc's natively and musl's in the module, and they part at 423, 432 and 351 of the 51,200
+predictions of the 3-, 5- and 7-byte tables (`native_table bits` prints the counts: `/home/user/runs/kw/mend/check.txt`). Read by `ntable::window_bits` with each build's own `log2`, the window means are
 equal on 399, 400 and 399 of 400 windows. The crate takes `libm::log2` on both builds, and with it every one is
 equal. In every timed reading the module's sum of bits inside equals the native build's bit for bit (84 readings).
 
@@ -117,7 +169,8 @@ node table_time.mjs bar   <time plain> <cold plain> <time simd128> <cold simd128
 ```
 
 The records: `tables.txt`, `check_*.txt`, `time_*.txt`, `cold_*.txt`, `bar.txt`, `cpu.txt`; `reads.sh` and `cpu.mjs`
-there made them.
+there made them. After the attack: `mend/check.txt` (the native bits and the six checks again, made by `mend/owed.sh`),
+`mend/reproduce.txt` (the attack's three faults passing the earlier host), and the quiet machine's records above.
 
 ## Choices the row left
 

@@ -5,7 +5,12 @@ byte of the added text was fetched). Every number below is bits a character on O
 (TinyStories-train bytes 80,000,000 to 81,999,999; 128 predictions a window, the context cut at the window's first
 byte), 8 bytes of context, reading K, read by `kr` and `kq` built from lane/ku at `48a829f8a` (copies
 `/home/user/runs/ku/bin/kr-48a829f8`, `kq-48a829f8`, sha256 in `/home/user/runs/ku/bin/SHA256SUMS`), release,
-`-C target-cpu=native`, one core, on a machine shared with other runs (load 10 to 11; each read's file gives its load).
+`-C target-cpu=native`, one core, on a machine shared with other runs (load 8 to 14, the 1-minute load at the start and
+end of each read; each read's file gives its load). The reads were made before the container's restart at 02:11 UTC on
+2026-12-25, on the `Intel(R) Xeon(R) Processor @ 2.10GHz`; those binary copies die with `Illegal instruction` (exit
+132) on the present `@ 2.80GHz` processor, so a replay rebuilds from lane/ku first. A clean rebuild of lane/ku at
+`edd316b29` on the present processor gives the four-times and file-alone cells and their per-window files byte for byte
+(the independent check's replay, `/home/user/runs/ku/check/replay.log`).
 
 ## The bar
 
@@ -17,6 +22,12 @@ Within a phone's download of 4,400,248 bytes, KR's cell counted on four times th
 1.2677, over the cell counted on TinyStories-valid alone (1.2564) by 0.0114 ± 0.0025 a window (400 windows paired,
 the same starts in the same order, se the sample sd with n − 1 over 20). The bar is missed.
 File: `/home/user/runs/ku/bar.txt`.
+
+The row's sentence for a missed bar ("past its 19 MB the text adds nothing a 4,400,248-byte download holds") does not
+hold at twice the text: 38.9 MB reads 1.2467 within 4,400,248 bytes, 0.0097 ± 0.0020 under the file alone (ratio 4.80,
+no bar); over the 380 windows not found whole in the added text, 0.0082 ± 0.0020 (ratio 4.03, no bar). What the missed
+bar gives is this: four times the text reads over the file alone within 4,400,248 bytes. The row is not edited; this is
+reported to the research lead.
 
 ## The cells
 
@@ -50,6 +61,22 @@ file 1.3211, twice 1.3157, four times 1.3298. Within 12,804,360 bytes four times
 by 0.0340 ± 0.0024 (ratio 13.92); uncut by 0.0401 ± 0.0029 (13.71). Within 4,400,248 bytes the second file (the plain
 counts at 0 to 3 bytes of context for a window's first places, kept whole) grows from 504,352 to 589,896 and 688,648
 bytes, and the first file's entries go from 698,492 to 716,277 and 545,617. File: `/home/user/runs/ku/nobar.txt`.
+
+The same curve over the 380 windows not found whole in the added text (the 20 found are the same 20 in both longer
+texts; see the copy share below), no bar, paired window by window by `/home/user/runs/ku/tools/leftout.mjs` from the
+per-window files above:
+
+| download, 380 windows | the file alone | twice | four times | alone less twice | twice less four times | alone less four times |
+|---|---|---|---|---|---|---|
+| 4,400,248 bytes, cut by cost (KR) | 1.2553 | 1.2471 | 1.2676 | 0.0082 ± 0.0020 (4.03) | −0.0205 ± 0.0018 (−11.24) | −0.0123 ± 0.0026 (−4.76) |
+| 12,804,360 bytes, cut by cost (KR) | 1.2367 | 1.2144 | 1.2037 | 0.0222 ± 0.0021 (10.58) | 0.0107 ± 0.0017 (6.15) | 0.0329 ± 0.0025 (13.15) |
+| uncut | 1.2388 | 1.2168 | 1.2028 | 0.0220 ± 0.0022 (10.13) | 0.0140 ± 0.0018 (7.81) | 0.0360 ± 0.0027 (13.22) |
+| 4,400,248 bytes, KN's order (KQ) | 1.3191 | 1.3147 | 1.3281 | 0.0044 ± 0.0017 (2.59) | −0.0134 ± 0.0018 (−7.63) | −0.0090 ± 0.0023 (−3.90) |
+
+Over the 20 windows found whole, the file alone less the longer text is 0.0380 (twice) and 0.0068 (four times) within
+4,400,248 bytes by KR's cut; 0.0790 and 0.0543 within 12,804,360 bytes; 0.1410 and 0.1185 uncut; 0.0238 and −0.0040
+by KQ's cut. With the 20 left out every difference keeps its sign; the KQ cell's alone less twice falls from 0.0054
+(ratio 3.17) to 0.0044 (ratio 2.59). The commands and their lines: `/home/user/runs/ku/leftout_curve.txt`.
 
 ## The copy share, no bar
 

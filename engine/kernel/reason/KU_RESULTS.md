@@ -110,6 +110,16 @@ The 12,804,360-byte and uncut reads on the file alone give KR's and KV's per-win
 `--train` alone, TinyStories-valid's digest is asserted and every line prints as before. `src/` is unchanged.
 `tests/ku.rs`: 5 of 5 green; `plants_ku.sh`: 9 of 9 planted faults caught (`/home/user/runs/ku/plants.txt`).
 
+## The ablation: the budget's split between the two files
+
+The ablated cell: counted on four times the text (valid_x4.txt, 77,789,128 bytes), C = 8, reading K, cut by cost, with the second file held to the file alone's 504,352 bytes (the file alone's second file, byte for byte) and the first file cut by cost within what is left of 4,400,248 bytes (3,895,896 bytes). Read on ORIGIN-1's 400 scoring windows, paired window by window with the file-alone cell (1.2563829097), the standard error the sample sd with n - 1 over 20.
+
+Bar: the file alone less the ablated cell over three standard errors (ratio over 3). MET: the budget's split between the two files is why four times the text read worse; with the second file held, more text reads better within 4,400,248 bytes. MISSED: the split is not the whole cause; the next ablation is then the first file's cut order (the four-times counts cut in the order the file alone's costs give), a run of its own with its bar written first.
+
+Printed beside it with no bar: the ablated cell less the four-times cell (1.2677358513), which says how much of the 0.0114 the split explains; and the same two differences over the 380 windows not found whole in the added text.
+
+Written before any code of the ablation and before any read.
+
 ## Owed
 
 - The ablation that names why four times the text reads worse within 4,400,248 bytes while it reads better within

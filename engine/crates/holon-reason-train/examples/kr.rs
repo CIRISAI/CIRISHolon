@@ -473,7 +473,8 @@ fn main() {
             let built = held::build_held(&t, b, &k, hd).unwrap_or_else(|e| die(&e));
             let cl = cell_of(&cx, &t, "KRheld", b, built, &k);
             drop(t);
-            let tag = format!("krheld_{}_c{}_b{}", cx.tag_for(&cx.label()), c, b);
+            let name = cx.label();
+            let tag = format!("krheld_{}_c{}_b{}", cx.tag_for(&name), c, b);
             let path = cx.out.join("win").join(format!("{tag}.txt"));
             let win = cl.win();
             let sha = write_win(&path, &cx.starts, &win);

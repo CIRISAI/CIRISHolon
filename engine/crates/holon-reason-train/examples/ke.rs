@@ -274,7 +274,11 @@ fn main() {
                 if r == Reading::K {
                     for (name, b) in budgets {
                         let (t, lo, hi) = cut_contexts_with_cont(&full, c, b);
-                        println!("# both within {name}: table budget {lo} fits with its continuation counts ({} bytes), {hi} does not", held_with_cont(&t, c));
+                        if lo == hi {
+                            println!("# both within {name}: the cut at the budget itself fits with its continuation counts ({} bytes)", held_with_cont(&t, c));
+                        } else {
+                            println!("# both within {name}: table budget {lo} fits with its continuation counts ({} bytes), {hi} does not", held_with_cont(&t, c));
+                        }
                         row(&format!("by contexts, table and continuation counts together within {name} ({b} bytes)"), &t);
                     }
                 }

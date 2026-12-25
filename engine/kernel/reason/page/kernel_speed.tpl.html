@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'">
+<title>The kernel's speed on this device</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0 auto; padding: 16px; max-width: 760px; color: #111; background: #fafafa; font-size: 18px; line-height: 1.45; }
+  h1 { font-size: 1.5em; margin: 0.2em 0 0.4em; }
+  .big { font-size: 2.1em; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 12px 14px; flex: 1 1 200px; }
+  .cap { color: #444; font-size: 0.92em; }
+  .ok { color: #0a6b2d; } .no { color: #a11; }
+  textarea { width: 100%; box-sizing: border-box; font-size: 1.15em; padding: 10px; border-radius: 8px; border: 1px solid #aaa; min-height: 4.5em; }
+  .chips span { display: inline-block; margin: 4px 6px 0 0; padding: 4px 10px; border-radius: 14px; background: #e9eef8; font-family: ui-monospace, monospace; font-size: 1.1em; }
+  .bits span { display: inline-block; margin: 2px; padding: 2px 4px; border-radius: 4px; font-family: ui-monospace, monospace; font-size: 0.95em; text-align: center; min-width: 1.6em; }
+  .bits small { display: block; font-size: 0.7em; color: #333; }
+  #status { font-weight: 600; }
+  .note { background: #fff8d8; border: 1px solid #e5d58a; border-radius: 8px; padding: 8px 12px; }
+</style>
+</head>
+<body>
+<h1>How fast does the kernel think on this device?</h1>
+<p class="note">Everything on this page runs on your device. Nothing you type and no number leaves it: the page makes no network request at all.</p>
+<p class="cap">The kernel is a small program that reads text one byte at a time. A byte is one letter of plain English. After each byte it guesses the next one. Here it guesses its way through a piece of English text for about two seconds in each of three sizes, and counts how many bytes it gets through each second.</p>
+<p id="status">Starting…</p>
+
+<div class="row">
+  <div class="card"><div class="cap">Bytes a second, 1 sub-step a byte</div><div class="big" id="r1">–</div></div>
+  <div class="card"><div class="cap">Bytes a second, 5 sub-steps a byte</div><div class="big" id="r5">–</div></div>
+  <div class="card"><div class="cap">Bytes a second, 15 sub-steps a byte</div><div class="big" id="r15">–</div></div>
+</div>
+<div class="row" style="margin-top:12px">
+  <div class="card"><div class="cap">The goal: 20,000 bytes a second at 1 sub-step</div><div class="big" id="bar">–</div></div>
+  <div class="card"><div class="cap">First 2,000 bytes from a cold start (goal: under 100 ms)</div><div class="big" id="cold">–</div></div>
+  <div class="card"><div class="cap">Bits a character on the English text (fewer is better)</div><div class="big" id="bits">–</div></div>
+</div>
+<p class="cap" id="bitsnote">The kernel learned from children's stories, not from this text. A guess that is always right costs 0 bits; a blind guess among 256 bytes costs 8.</p>
+<p class="cap">This device says it is: <span id="dev">–</span></p>
+
+<h2 style="font-size:1.2em">Type here</h2>
+<p class="cap">As you type, the kernel shows the five bytes it thinks are most likely to come next. Under each byte you typed is how surprised it was, in bits.</p>
+<textarea id="box" placeholder="Once upon a time" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+<div class="chips" id="next"></div>
+<div class="bits" id="typed"></div>
+<p class="cap" id="tsum"></p>
+
+<script>
+'use strict';
+const WASM_SHA256 = '@@WASM_SHA256@@';
+const WASM_B64 = '@@WASM_B64@@';
+const TABLES = @@TABLES_JSON@@;
+const TEXT_B64 = '@@TEXT_B64@@';
+const TEXT_BYTES = @@TEXT_BYTES@@;
+const RSN = 0x23B0000;
+const O = { why: 12, c0: 320, b: 576, E: 8768, A: 74304, W: 336448, w0: 401984, lg: 404032 };
+const C_LN2 = (() => { const d = new DataView(new ArrayBuffer(8)); d.setBigUint64(0, 0x3fe62e42fefa39efn); return d.getFloat64(0); })();
+const $ = (id) => document.getElementById(id);
+const fmt = (x) => Math.round(x).toLocaleString('en-US');
+const out = { done: false, error: null, rates: {}, bits: null, cold_ms: null, bar_met: null, device: null, typed: null };
+window.__ks = out;
+
+function b64(s) { const bin = atob(s); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+
+// sha256 (FIPS 180-4), so the check needs no secure context
+function sha256hex(m) {
+  const K = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+  const H = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+  const L = m.length, nb = ((L + 9 + 63) >> 6) << 6, p = new Uint8Array(nb);
+  p.set(m); p[L] = 0x80;
+  const dv = new DataView(p.buffer); dv.setUint32(nb - 4, (L * 8) >>> 0); dv.setUint32(nb - 8, Math.floor(L / 0x20000000));
+  const w = new Uint32Array(64), r = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let o = 0; o < nb; o += 64) {
+    for (let i = 0; i < 16; i++) w[i] = dv.getUint32(o + 4 * i);
+    for (let i = 16; i < 64; i++) { const a = w[i - 15], b = w[i - 2]; w[i] = (w[i - 16] + (r(a, 7) ^ r(a, 18) ^ (a >>> 3)) + w[i - 7] + (r(b, 17) ^ r(b, 19) ^ (b >>> 10))) >>> 0; }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const t1 = (h + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) >>> 0;
+      const t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H[0] += a; H[1] += b; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += h;
+  }
+  return Array.from(H, (x) => x.toString(16).padStart(8, '0')).join('');
+}
+
+// a tables file (SHEET.md section 2), written at R1's strides of 32 (REASON.md part 4.2)
+function parseTables(u8) {
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+  const h = []; for (let i = 0; i < 8; i++) h.push(dv.getInt32(4 * i, true));
+  const [mode, k, P, n] = h;
+  let off = 32;
+  const get = (cnt) => { const a = new Float64Array(cnt); for (let i = 0; i < cnt; i++, off += 8) a[i] = dv.getFloat64(off, true); return a; };
+  return { mode, k, P, n, c0: get(k), b: get(P * k), E: get(256 * k), A: get(P * k * k), W: get(256 * k), w0: get(256) };
+}
+function load(X, T) {
+  const f = new Float64Array(X.memory.buffer), at = (o, i) => (RSN + o) / 8 + i, { k, P } = T;
+  for (let i = 0; i < k; i++) f[at(O.c0, i)] = T.c0[i];
+  for (let j = 0; j < P; j++) for (let i = 0; i < k; i++) f[at(O.b, 32 * j + i)] = T.b[j * k + i];
+  for (let v = 0; v < 256; v++) for (let i = 0; i < k; i++) f[at(O.E, 32 * v + i)] = T.E[v * k + i];
+  for (let j = 0; j < P; j++) for (let i = 0; i < k; i++) for (let m = 0; m < k; m++) f[at(O.A, 1024 * j + 32 * i + m)] = T.A[(j * k + i) * k + m];
+  for (let v = 0; v < 256; v++) for (let m = 0; m < k; m++) f[at(O.W, 32 * v + m)] = T.W[v * k + m];
+  for (let v = 0; v < 256; v++) f[at(O.w0, v)] = T.w0[v];
+  if (X.r_law(T.mode, T.k, T.P, T.n) !== 1) throw new Error('the kernel refused the tables, code ' + X.r_why());
+}
+// the bits of byte b by the softmax of lg, in SHEET.md 7.8's order (the host's bitsOf)
+function bitsOf(lg, b) {
+  let mx = lg[0];
+  for (let v = 1; v < 256; v++) if (lg[v] > mx) mx = lg[v];
+  let se = +0.0;
+  for (let v = 0; v < 256; v++) se = se + Math.exp(lg[v] - mx);
+  return (Math.log(se) - (lg[b] - mx)) / C_LN2;
+}
+
+const nextFrame = () => new Promise((r) => setTimeout(r, 30));
+const text = b64(TEXT_B64);
+let typeK = null;
+
+async function main() {
+  out.device = navigator.userAgent + ' | cores: ' + (navigator.hardwareConcurrency ?? '?') +
+    (navigator.userAgentData && navigator.userAgentData.platform ? ' | platform: ' + navigator.userAgentData.platform + (navigator.userAgentData.mobile ? ' (mobile)' : '') : '');
+  $('dev').textContent = out.device;
+  if (text.length !== TEXT_BYTES) throw new Error('the text is damaged');
+
+  // cold: from the module's bytes to the first 2,000 bytes scored, the check of its digest included
+  const t0 = performance.now();
+  const wbytes = b64(WASM_B64);
+  const got = sha256hex(wbytes);
+  if (got !== WASM_SHA256) throw new Error('the kernel module is not the one checked: its sha256 is ' + got);
+  const mod = await WebAssembly.compile(wbytes);
+  const tabs = [parseTables(b64(TABLES[0].b64))];
+  {
+    const X = (await WebAssembly.instantiate(mod, {})).exports;
+    load(X, tabs[0]);
+    const lg = new Float64Array(X.memory.buffer, RSN + O.lg, 256);
+    let s = 0;
+    X.r_reset();
+    for (let i = 0; i < 2000; i++) { X.r_logits(); s += bitsOf(lg, text[i]); X.r_step(text[i]); }
+    out.cold_ms = performance.now() - t0;
+    if (!(s > 0)) throw new Error('the cold run read no bits');
+  }
+  for (let i = 1; i < TABLES.length; i++) tabs.push(parseTables(b64(TABLES[i].b64)));
+  $('cold').innerHTML = out.cold_ms.toFixed(1) + ' ms <span class="' + (out.cold_ms < 100 ? 'ok">met' : 'no">not met') + '</span>';
+
+  for (let si = 0; si < 3; si++) {
+    const T = tabs[si];
+    $('status').textContent = 'Running the kernel at ' + T.n + ' sub-step' + (T.n > 1 ? 's' : '') + ' a byte…';
+    await nextFrame();
+    const X = (await WebAssembly.instantiate(mod, {})).exports;
+    load(X, T);
+    const lg = new Float64Array(X.memory.buffer, RSN + O.lg, 256);
+    if (si === 0) {
+      // the bits a character: one pass over the whole text from reset
+      X.r_reset();
+      let bits = +0.0;
+      for (let i = 0; i < text.length; i++) { X.r_logits(); bits = bits + bitsOf(lg, text[i]); X.r_step(text[i]); }
+      out.bits = bits / text.length;
+      $('bits').textContent = out.bits.toFixed(4);
+      typeK = { X, lg };
+    }
+    // steady: half a second thrown away, then about two seconds counted, the text read round and round
+    let i = 0, n = 0;
+    X.r_reset();
+    const runFor = (ms) => {
+      const end = performance.now() + ms; let c = 0, acc = +0.0;
+      while (performance.now() < end) {
+        for (let j = 0; j < 500; j++) { X.r_logits(); acc = acc + bitsOf(lg, text[i]); X.r_step(text[i]); i++; if (i === text.length) { i = 0; X.r_reset(); } }
+        c += 500;
+      }
+      if (!(acc > 0)) throw new Error('the steady run read no bits');
+      return c;
+    };
+    runFor(500);
+    const s0 = performance.now();
+    n = runFor(2000);
+    const sec = (performance.now() - s0) / 1000;
+    const rate = n / sec;
+    out.rates['n' + T.n] = { bytes: n, seconds: sec, bytes_a_second: rate };
+    $('r' + T.n).textContent = fmt(rate);
+    if (si === 0) {
+      out.bar_met = rate >= 20000;
+      $('bar').innerHTML = (out.bar_met ? '<span class="ok">met</span>' : '<span class="no">not met</span>') + ' <span class="cap">(' + fmt(rate) + ')</span>';
+    }
+  }
+  $('status').textContent = 'Done. The numbers above were measured on this device just now.';
+  out.done = true;
+  typed();
+}
+
+function typed() {
+  if (!typeK) return;
+  const { X, lg } = typeK;
+  const u = new TextEncoder().encode($('box').value);
+  X.r_reset();
+  const bits = [];
+  let sum = +0.0;
+  for (let i = 0; i < u.length; i++) { X.r_logits(); const b = bitsOf(lg, u[i]); bits.push(b); sum = sum + b; X.r_step(u[i]); }
+  X.r_logits();
+  const idx = Array.from({ length: 256 }, (_, v) => v).sort((a, b) => lg[b] - lg[a] || a - b).slice(0, 5);
+  let mx = lg[0]; for (let v = 1; v < 256; v++) if (lg[v] > mx) mx = lg[v];
+  let se = 0; for (let v = 0; v < 256; v++) se += Math.exp(lg[v] - mx);
+  const show = (v) => (v === 32 ? '␣' : v === 10 ? '⏎' : v >= 33 && v < 127 ? String.fromCharCode(v) : '\\x' + v.toString(16).padStart(2, '0'));
+  $('next').innerHTML = idx.map((v) => '<span>' + show(v).replace(/&/g, '&amp;').replace(/</g, '&lt;') + ' ' + Math.round(100 * Math.exp(lg[v] - mx) / se) + '%</span>').join('');
+  const last = Math.max(0, u.length - 60);
+  $('typed').innerHTML = bits.slice(last).map((b, j) => {
+    const v = u[last + j], hue = Math.max(0, 120 - 15 * b);
+    return '<span style="background:hsl(' + hue + ',70%,85%)">' + show(v).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '<small>' + b.toFixed(1) + '</small></span>';
+  }).join('');
+  $('tsum').textContent = u.length ? u.length + ' bytes typed, ' + (sum / u.length).toFixed(3) + ' bits a byte on average.' : '';
+  out.typed = { bytes: u.length, mean_bits: u.length ? sum / u.length : null, next: idx };
+}
+$('box').addEventListener('input', typed);
+main().catch((e) => { out.error = String(e && e.message || e); $('status').innerHTML = '<span class="no">Stopped: ' + out.error + '</span>'; });
+</script>
+</body>
+</html>

@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-25T22:18:46+00:00",
+ "found": "2026-12-25T22:55:37+00:00",
  "says": "The kernel's seventh column, an electron crossing from one water to the other, reprints the engine's record at its 65 pairs within 3.2e-13 hartree.",
  "about": {
   "what": "model",
@@ -20,7 +20,7 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "82acaffa0b11edbbc08bf13148897bbc03d8dbf670ada40451f2532a6b481a61"
+     "value": "162d3486fc376b7ca189003dc011f42f70f8b00a32e21a369fc6543bfc314c0f"
     },
     "at": "study/forward/kernel.tiers_up/evidence/crossing_read.json"
    },
@@ -31,9 +31,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "374da2d3e0100e0d49ff50a0a58e2961a4ac2cddbf8aff40fd230c37c0da3ec0"
+     "value": "b1a8e2f6351ff53fb88467d3efc21eba8a63876bcf3bc27a9733e43ac32583d4"
     },
-    "at": "CIRISAI/CIRISHolon e387ca920976dc4c7e74d6b3a488aa4b352eb2ec engine/kernel/kernel_s5x.wasm"
+    "at": "CIRISAI/CIRISHolon a325c654720ee0fed3355d6d6ddb685da8572057 engine/kernel/kernel_s5x.wasm"
    },
    "how": "the module that was read"
   },
@@ -50,7 +50,7 @@
      "alg": "sha-256",
      "value": "615ccc2e8c4797a5745b9a3d6a93972e912dc330d1e91b6f09ff27da8d0a76fc"
     },
-    "at": "CIRISAI/CIRISHolon e387ca920976dc4c7e74d6b3a488aa4b352eb2ec conformance/water_observatory/compare0/served.json"
+    "at": "CIRISAI/CIRISHolon a325c654720ee0fed3355d6d6ddb685da8572057 conformance/water_observatory/compare0/served.json"
    },
    "how": "the engine's record: its seven columns and the exact answer a pair"
   }

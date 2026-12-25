@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-25T20:50:51+00:00",
+ "found": "2026-12-25T22:55:37+00:00",
  "says": "The kernel's three walls and two contacts reprint the engine's record at its 65 pairs of molecules. The largest difference over 325 numbers is 4.9e-13 hartree.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "29b15708dfa49072c712f7319d0d3a81155b33a50a02442ea4afadb3b5cae9a1"
+     "value": "f11f2ec9bbc6f9d38aac1302af5c1a3712bdce23d44a93cf1cdd49177ff4c637"
     },
-    "at": "CIRISAI/CIRISHolon b8d2e5fa79a670fa224dbbde114ffff84eff9144 study/forward/kernel.tiers_up/evidence/law_read.json"
+    "at": "study/forward/kernel.tiers_up/evidence/law_read.json"
    },
    "how": "make_records.mjs's reading of the module's exports"
   },
@@ -31,9 +31,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "72e606dcd9552293bf15af6e3205b12be046ae730c011947f2aca1f33cf731ca"
+     "value": "22507043890be7c037f16b16637399cd0ffd0041fa48661e1248a92c893c19ff"
     },
-    "at": "CIRISAI/CIRISHolon b8d2e5fa79a670fa224dbbde114ffff84eff9144 engine/kernel/kernel_s5l.wasm"
+    "at": "CIRISAI/CIRISHolon a325c654720ee0fed3355d6d6ddb685da8572057 engine/kernel/kernel_s5l.wasm"
    },
    "how": "the module that was read"
   },
@@ -50,7 +50,7 @@
      "alg": "sha-256",
      "value": "615ccc2e8c4797a5745b9a3d6a93972e912dc330d1e91b6f09ff27da8d0a76fc"
     },
-    "at": "CIRISAI/CIRISHolon b8d2e5fa79a670fa224dbbde114ffff84eff9144 conformance/water_observatory/compare0/served.json"
+    "at": "CIRISAI/CIRISHolon a325c654720ee0fed3355d6d6ddb685da8572057 conformance/water_observatory/compare0/served.json"
    },
    "how": "the engine's record: its seven columns and the exact answer a dimer"
   }

@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "question",
  "field": "nature",
- "found": "2026-12-25T22:18:46+00:00",
+ "found": "2026-12-25T22:55:37+00:00",
  "says": "What do the ice and the liquid of the kernel's own water read on the bench: the two heat capacities, the two diffusivities of heat, the heat of melting and the melting temperature?",
  "about": {
   "what": "model",
@@ -35,7 +35,7 @@
      "alg": "sha-256",
      "value": "1e3669e74c10e0e1b60b57ce80842c3e656a9939719e3e742f7c9f5e5f37be40"
     },
-    "at": "CIRISAI/CIRISHolon e387ca920976dc4c7e74d6b3a488aa4b352eb2ec engine/kernel/briefs/BENCH.md"
+    "at": "CIRISAI/CIRISHolon a325c654720ee0fed3355d6d6ddb685da8572057 engine/kernel/briefs/BENCH.md"
    },
    "how": "the bench's measurements"
   }

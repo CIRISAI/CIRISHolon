@@ -336,6 +336,26 @@ fn the_nets_nats_are_its_forward_pass() {
     }
 }
 
+/// The last window of a block is fed padded to the arm's window; no counted prediction reads a pad. A window of 100
+/// symbols padded with zeros and with 255s: its 99 predictions are equal bit for bit, on (a) and on (f).
+#[test]
+fn a_short_windows_predictions_do_not_read_its_pad() {
+    let t = made(41, 2_000);
+    let st = Code::Utf8.stream(&t);
+    for arm in [Arm::Beat, Arm::Frame] {
+        let mut net = Net::new(arm, &mut SplitMix64(stream_seed(1, "init")));
+        let w = Predictor::w(&net);
+        let len = 100;
+        let mut zeros = vec![0u8; w + 1];
+        let mut ones = vec![255u8; w + 1];
+        zeros[..len].copy_from_slice(&st[..len]);
+        ones[..len].copy_from_slice(&st[..len]);
+        let (a, b) = (net.nats(&zeros), net.nats(&ones));
+        assert_eq!(a[..len - 1], b[..len - 1], "{arm:?}: a prediction of the window's own symbols reads the pad");
+        assert_ne!(a[len - 1..], b[len - 1..], "{arm:?}: the pad's own predictions are the same: the test reads nothing");
+    }
+}
+
 // ---------------------------------------------------------------- the training
 
 fn digest(net: &mut Net, name: &str) -> String {

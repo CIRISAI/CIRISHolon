@@ -33,3 +33,16 @@ prediction reads. `B = Σ b_i / Σ c_i`, `se = sqrt(n/(n−1) · Σ (b_i − B c
   steps with their logs, D1's `f2r logp` and `f2r split`, what to send back).
 - The 25-step pins of the six runs on this machine with the workers' build: `/home/user/runs/d1u1/pins25.txt`.
 - D1's `R` on this machine (the exploring pair by class) and `P`: `/home/user/runs/d1u1/d1_here.txt`.
+
+## Choices the rows leave open, as the kit makes them
+
+- D1's `P`: the row does not say which pair table. `d1_share.mjs` prints both, the table counted on the whole of
+  TinyStories-valid (3.3806 inside, 4.4726 at a start, 2.2945 other) and the one counted on seed 1's 24,000 windows
+  (3.3848, 4.4722, 2.2995), and its bar line is the whole-file table's.
+- Arm (f)'s window: 385 symbols (the trainer's `Net::window_len` for (f)), 384 predictions; under `code3` that is 128
+  characters, a character a beat. John is cut by `u1::layout` with `w` = 128 for (a) and 384 for (f).
+- The last window of a block: as long as the block's symbols leave it, fed to the net padded with zero symbols to the
+  arm's window; each counted prediction reads only the symbols before the one it predicts, so no count reads a pad.
+- "Each sampling its own symbols evenly": under `utf8` the trainer's own draw over the bytes (a window may start
+  inside a character, as `f2 train --train` draws); under `code3` `u1::draw_code`, a start drawn evenly over the
+  characters that leave room.

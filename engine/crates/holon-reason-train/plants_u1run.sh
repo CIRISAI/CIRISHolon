@@ -3,7 +3,8 @@
 # plant runs first and must be green; then each plant changes one text of src/u1run.rs (matching exactly once), the
 # test tests/u1run.rs runs through the slot wrapper (each plant takes the slot once), and the file is restored. A
 # plant is caught when any test is red or the copy does not build.
-# usage: plants_u1run.sh [scratch dir]   (cargo target: $PLANT_TARGET, default /home/user/targets/d1u1)
+# usage: plants_u1run.sh [scratch dir]   (cargo target: $PLANT_TARGET, default /home/user/targets/d1u1; PLANTS_FROM=k
+# runs the control and plants k onward alone, for a plant added after a run of the earlier ones)
 set -uo pipefail
 CRATE="$(cd "$(dirname "$0")" && pwd)"
 ENGINE="$(cd "$CRATE/../.." && pwd)"
@@ -32,6 +33,7 @@ PLANTS=(
   "held blocks not checked to follow each other~if b.offset != at {~if false {"
   "a window's bits written to six decimals~t.push_str(&format!(\"{} {} {}\\n\", w.start, c, b));~t.push_str(&format!(\"{} {} {:.6}\\n\", w.start, c, b));"
   "the join leaves English out~for s in &u1::SCRIPTS {~for s in u1::SCRIPTS.iter().skip(1) {"
+  "(f)'s prediction read after its own symbol~-(self.pred_probs(j + 1)[win[j + 1] as usize] as f64).ln()~-(self.pred_probs((j + 1 + 3).min(w))[win[j + 1] as usize] as f64).ln()"
 )
 
 copy="$SCRATCH/holon-reason-train"
@@ -47,8 +49,10 @@ runtest() {
 if runtest "$SCRATCH/plant_0.log"; then echo "control green"; else echo "CONTROL RED: see $SCRATCH/plant_0.log"; exit 2; fi
 caught=0
 idx=0
+from="${PLANTS_FROM:-1}"
 for p in "${PLANTS[@]}"; do
   IFS='~' read -r name old new <<<"$p"
+  if [ $((idx + 1)) -lt "$from" ]; then idx=$((idx + 1)); continue; fi
   n=$(grep -cF -- "$old" "$copy/$FILE")
   if [ "$n" -ne 1 ]; then echo "PLANT TEXT MATCHES $n TIMES: $name"; exit 2; fi
   body="$(cat "$CRATE/$FILE"; printf x)"; body="${body%x}"
@@ -68,5 +72,6 @@ for p in "${PLANTS[@]}"; do
     echo "MISSED: $name"
   fi
 done
-echo "$caught of ${#PLANTS[@]} plants caught"
-[ "$caught" -eq "${#PLANTS[@]}" ]
+ran=$(( ${#PLANTS[@]} - from + 1 ))
+echo "$caught of $ran plants caught (plants $from to ${#PLANTS[@]})"
+[ "$caught" -eq "$ran" ]

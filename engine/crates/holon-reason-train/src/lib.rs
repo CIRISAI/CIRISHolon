@@ -8,6 +8,7 @@
 //! - [`data`], [`rng`], [`sha256`]: the texts by digest and the sealed range; the random streams; the digest.
 //! - [`d1`]: D1's text, one walk of Webster's Unabridged Dictionary, from its source by digest.
 //! - [`code3`], [`u1`]: U1's three-unit code, and its text in seven scripts with the windows and the count (R25).
+//! - [`u1run`]: U1's command (`examples/u1run.rs`): one of the row's four arms trained on U1's text, scored on John.
 //! - R22, the writers and readers of a trained arm (`examples/f2r.rs`): [`armio`] (texts by digest, weights into a
 //!   net, the window rules, the manifest), [`logp`], [`stageset`], [`split`], [`table`] (K0), [`f2rcmd`] (the
 //!   command line).
@@ -30,3 +31,4 @@ pub mod stageset;
 pub mod table;
 pub mod train;
 pub mod u1;
+pub mod u1run;

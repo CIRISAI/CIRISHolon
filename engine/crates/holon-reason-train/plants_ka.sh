@@ -106,6 +106,30 @@ plant count-tiles-only src/beat.rs \
 plant remainder-dropped src/beat.rs \
   'for col in wt..w {' \
   'for col in w..w {'
+# (the mend after the attack) the scorer drops the table: training keeps it, the bar lines' places lose it
+plant bias-out-of-scoring-only src/ka.rs \
+  'net.bias = self.rows[i].clone();' \
+  'net.bias = vec![0f64; self.rows[i].len()];'
+# the scorer's rows one byte late
+plant scoring-rows-one-byte-late src/ka.rs \
+  'net.bias = self.rows[i].clone();' \
+  'net.bias = { let mut r = self.rows[i].clone(); r.rotate_right(V); r };'
+# the scorer with no table reads the probability of the wrong byte
+plant no-table-wrong-byte src/ka.rs \
+  'w[t + 1] as usize' \
+  'w[t] as usize'
+# the table counted on the whole file, the arm's training bytes among them
+plant table-on-whole-file src/ka.rs \
+  'ntable::count_mode(train, Mode::First(FIRST), C)' \
+  'ntable::count_mode(train, Mode::Whole, C)'
+# the cells' draw without the refusal (the window start taken as the trainer draws it)
+plant train-windows-no-refusal src/ka.rs \
+  'let (s, f) = draw_after(self.len, &mut self.rng, self.n, FIRST);' \
+  'let (s, f) = (train::window_start(self.len, &mut self.rng, self.n, 1).0, 0);'
+# the group width held at 64 while D and FF follow the feature
+plant group-not-following-width src/beat.rs \
+  'pub const G: usize = D / 3;' \
+  'pub const G: usize = if cfg!(feature = "narrow") { 64 } else { D / 3 };'
 
 rm -rf "${ROOT:?}/target" "${WORK:?}"
 echo "$CAUGHT of $N caught"

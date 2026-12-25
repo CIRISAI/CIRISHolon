@@ -16,7 +16,7 @@ use holon_reason_train::beat::{Arm, Net, D};
 use holon_reason_train::data::Text;
 use holon_reason_train::ka::{self, OnTable, Scoring, FIRST};
 use holon_reason_train::ntable;
-use holon_reason_train::rng::{stream_seed, SplitMix64};
+use holon_reason_train::rng::SplitMix64;
 use holon_reason_train::sha256;
 use holon_reason_train::train::{self, Adam, Model, RECIPE, T};
 use std::path::PathBuf;
@@ -127,10 +127,8 @@ fn main() {
             let p0 = scoring.places(&mut m.net);
             println!("score at step 0: {:.9} bits a character", avg(&ka::window_means(&p0)));
             let mut adam = Adam::new(&mut m);
-            let mut wr = SplitMix64(stream_seed(seed, "windows"));
             let n = m.net.window_len();
-            let len = tr.bytes.len();
-            let (mut drawn, mut refused, mut least) = (0usize, 0usize, usize::MAX);
+            let mut tw = ka::TrainWindows::new(seed, tr.bytes.len(), n);
             let t0 = std::time::Instant::now();
             train::train(
                 &mut m,
@@ -139,16 +137,13 @@ fn main() {
                 0,
                 steps,
                 || {
-                    let (s, f) = ka::draw_after(len, &mut wr, n, FIRST);
-                    drawn += 1;
-                    refused += f;
-                    least = least.min(s);
+                    let s = tw.next_start();
                     tr.window(s, n).to_vec()
                 },
                 |(s, bits, norm, _)| println!("KA {tag} s{seed} step {s} {bits:.3} bits/byte |g| {norm:.3} {:.0}s", t0.elapsed().as_secs_f64()),
             );
             let secs = t0.elapsed().as_secs_f64();
-            println!("windows of {n} symbols: {drawn} drawn, {refused} starts under {FIRST} refused, least start {least}");
+            println!("windows of {n} symbols: {} drawn, {} starts under {FIRST} refused, least start {}", tw.drawn, tw.refused, tw.least);
             println!("trained {steps} steps in {secs:.1} s: {:.4} s a step", secs / steps as f64);
             let wf = out.join(format!("arm_{tag}.s{seed}.{name}.bin"));
             train::save(&wf, m.params());

@@ -17,8 +17,11 @@
 //!
 //! **The training windows** are the trainer's own: the stream `(seed, "windows")`, arm (f)'s window of 385 symbols by
 //! [`train::window_start`]'s rule; a start under [`FIRST`] is refused and the next draw of the same stream taken
-//! ([`draw_after`]), so no training window holds a byte the table counted. The cell with no table draws its windows
-//! by the same rule, so the two differ in the table alone.
+//! ([`draw_after`], through [`TrainWindows`], which the cells' command calls), so no training window holds a byte
+//! the table counted. The cell with no table draws its windows by the same rule from the same stream and starts from
+//! the same weights. It differs from the cell on the table in the table and in one piece of arithmetic: with no
+//! table the read path keeps the default build's soft-max in f32 and [`Scoring::places`] reads `-log2` of the f32
+//! probabilities; with the table the soft-max of the sum is formed in f64 and the bits are read from the f64 nats.
 //!
 //! **The cost**, from the shapes: an attention write at the `T`-th position is `4 D^2 + 2 T D` multiply-adds with the
 //! earlier keys and values kept, a feed-forward write `8 D^2`, a read-out `256 D`; a position of three symbols is
@@ -84,6 +87,34 @@ pub fn draw_after(len: usize, rng: &mut SplitMix64, n: usize, from: usize) -> (u
     }
 }
 
+/// The training windows of a cell: the stream `(seed, "windows")`, windows of `n` symbols on a text of `len`, each
+/// start by [`draw_after`] from [`FIRST`] on, with the counts the cell's log prints.
+pub struct TrainWindows {
+    rng: SplitMix64,
+    len: usize,
+    n: usize,
+    /// Windows drawn.
+    pub drawn: usize,
+    /// Starts under [`FIRST`] refused.
+    pub refused: usize,
+    /// The least start drawn.
+    pub least: usize,
+}
+
+impl TrainWindows {
+    pub fn new(seed: u64, len: usize, n: usize) -> TrainWindows {
+        TrainWindows { rng: SplitMix64(stream_seed(seed, "windows")), len, n, drawn: 0, refused: 0, least: usize::MAX }
+    }
+    /// The next window's start.
+    pub fn next_start(&mut self) -> usize {
+        let (s, f) = draw_after(self.len, &mut self.rng, self.n, FIRST);
+        self.drawn += 1;
+        self.refused += f;
+        self.least = self.least.min(s);
+        s
+    }
+}
+
 /// Arm (f) with the table under its logits, or with none.
 pub struct OnTable {
     pub net: Net,
@@ -137,6 +168,11 @@ pub struct Scoring {
 impl Scoring {
     pub fn new(score: &Text, table: Option<&NTable>) -> Scoring {
         let starts: Vec<usize> = train::score_starts(score.bytes.len(), 400).into_iter().map(|s| s as usize).collect();
+        Scoring::from_starts(score, starts, table)
+    }
+
+    /// The windows of 129 bytes of `score` at `starts`, with the table's rows when there is a table.
+    pub fn from_starts(score: &Text, starts: Vec<usize>, table: Option<&NTable>) -> Scoring {
         let wins: Vec<Vec<u8>> = starts.iter().map(|&s| score.window(s, T + 1).to_vec()).collect();
         let rows = match table {
             Some(t) => wins.iter().map(|w| rows(t, w, C)).collect(),

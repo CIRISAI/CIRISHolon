@@ -11,6 +11,7 @@
 | `cosmos.frame_walk` | the frame's own walk: two step orders on frames of fixed duration | measured | rung | measured | cosmos.frame (context) | order_difference_fixed_duration_walk/predicted_coefficient: predicted_coefficient (0.1 relative) | bound, realised, 0.00478934 relative for predicted_coefficient | holds | `f6f0565a18fbcbd4…` |
 | `cosmos.ledger_wager` | the cosmological rung | wager | recorded | declared | nothing | none | none | holds | `951d6d3141a64429…` |
 | `kernel.electron_solve` | a molecule's electrons, solved whole in the kernel | measured | rung | computed | kernel.nucleus_count (context), tiers.chemistry (context) | state/referee: referee (exact); energy/engine: engine (1e-09 absolute); energy/matrix: matrix (1e-09 absolute); shape/stationary: stationary (1e-08 absolute); all: referee (exact), engine (1e-09 absolute), matrix (1e-09 absolute), stationary (1e-08 absolute) | bound, realised, 0 bits for referee; bound, realised, 9.7e-13 absolute for engine; bound, realised, 1.4e-13 absolute for matrix; bound, realised, 7.5e-11 absolute for stationary | holds | `4f1078da668e934a…` |
+| `kernel.motion_count` | the nuclei's motion held in counts, read on the walk's own spectrum | measured | rung | computed | kernel.water_grown (context), kernel.nucleus_count (context), tiers.chemistry (context) | state/referee: referee (exact); spectrum/one_frequency: one_frequency (0.005 relative); push/pushes: pushes (0.04 relative); turn/free_turning: free_turning (0.005 absolute); all: referee (exact), one_frequency (0.005 relative), pushes (0.04 relative), free_turning (0.005 absolute) | bound, realised, 0 bits for referee; bound, realised, 0.0021 relative for one_frequency; bound, realised, 0.022 relative for pushes; bound, realised, 0.0012 absolute for free_turning | holds | `db929545d638cec6…` |
 | `kernel.nucleus_count` | the kernel's nucleus, counted from closed sets of words | measured | rung | computed | tiers.fold (context) | state/referee: referee (exact); charge/charge: charge (0 absolute); mass/declared_mass: declared_mass (0.0078 absolute); all: referee (exact), charge (0 absolute), declared_mass (0.0078 absolute) | bound, realised, 0 bits for referee; bound, realised, 0 absolute for charge; bound, realised, 0.007764 absolute for declared_mass | holds | `327fbc7286379b71…` |
 | `kernel.pair_solve` | two molecules' electrons, solved together in the kernel | measured | rung | computed | kernel.electron_solve (context), kernel.nucleus_count (context), tiers.chemistry (context) | state/referee: referee (exact); energies/table: table (1e-10 absolute); map/record: record (2e-09 absolute); all: referee (exact), table (1e-10 absolute), record (2e-09 absolute) | bound, realised, 0 bits for referee; bound, realised, 1.9e-12 absolute for table; bound, realised, 1.5e-10 absolute for record | holds | `833ec0c4fad3477e…` |
 | `kernel.third_solve` | three molecules' electrons, solved together in the kernel | measured | rung | computed | kernel.pair_solve (context), kernel.electron_solve (context), kernel.nucleus_count (context) | state/referee: referee (exact); third/exact: exact (0.1 absolute); third/bending: bending (0.2 relative); all: referee (exact), exact (0.1 absolute), bending (0.2 relative) | bound, realised, 0 bits for referee; bound, realised, 0.078 absolute for exact; bound, realised, 0.014 relative for bending | holds | `53036464bd7c36b9…` |
@@ -96,7 +97,7 @@
 | `twin.wm_presence` | the twin's layer wm-presence | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `765bc7d82f930a2a…` |
 | `twin.wm_uneven` | the twin's layer wm-uneven | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `1dbf8a4e8d2f2d09…` |
 
-91 declarations: 6 catalogue, 4 declared, 2 illustration, 35 measured, 43 simulated, 1 wager, and 4 statements that are not declarations of a holon (cuts and stakes).
+92 declarations: 6 catalogue, 4 declared, 2 illustration, 36 measured, 43 simulated, 1 wager, and 4 statements that are not declarations of a holon (cuts and stakes).
 
 ## Reads
 
@@ -115,6 +116,11 @@
 | `kernel.electron_solve` | energy/matrix | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | matrix | none | single |
 | `kernel.electron_solve` | shape/stationary | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | stationary | none | single |
 | `kernel.electron_solve` | all | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee, engine, matrix, stationary | not_stated | not_measured |
+| `kernel.motion_count` | state/referee | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee | none | single |
+| `kernel.motion_count` | spectrum/one_frequency | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | one_frequency | none | single |
+| `kernel.motion_count` | push/pushes | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | pushes | none | single |
+| `kernel.motion_count` | turn/free_turning | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | free_turning | none | single |
+| `kernel.motion_count` | all | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee, one_frequency, pushes, free_turning | not_stated | not_measured |
 | `kernel.nucleus_count` | state/referee | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee | none | single |
 | `kernel.nucleus_count` | charge/charge | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | charge | none | single |
 | `kernel.nucleus_count` | mass/declared_mass | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | declared_mass | none | single |
@@ -262,6 +268,9 @@
 - `cosmos.ledger_wager`: TIERS.md section 4, as merged 2026-11-29, now says DESI DR3 can neither kill nor support the wager at the Landauer size and that the one-portion ledger's sharpest kill does not apply to two portions; its live kill is the STAKED, UNREAD bound on the equation of state's departure from a constant (about 0.03). The kill text above predates that and is kept as dated; reconciling it is the owner's.
 - `kernel.electron_solve`: A basis whose numbers come from the tier below, or one large enough that its shape no longer moves.
 - `kernel.electron_solve`: The pair of molecules, solved the same way, which the molecule's law is read from.
+- `kernel.motion_count`: The runs under the joined law: ice at four temperatures and liquid at six, four layings each.
+- `kernel.motion_count`: The ring of copies, which reads the liquid's own answer to the count.
+- `kernel.motion_count`: The arms' own counts: the arms are held here.
 - `kernel.nucleus_count`: The binding of a nucleus, from the force between two closed sets.
 - `kernel.nucleus_count`: The unit of mass from the walk's own coupling.
 - `kernel.pair_solve`: A basis whose numbers come from the tier below, or one large enough that a pair's energy no longer moves.

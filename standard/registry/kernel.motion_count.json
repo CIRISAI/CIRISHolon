@@ -1,0 +1,399 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.motion_count",
+  "name": "the nuclei's motion held in counts, read on the walk's own spectrum",
+  "plain": "S5n hears a walk of rigid waters and counts its motions. It keeps the last 256 readings of six motions a molecule, travel along three directions and turning about three axes. How each motion agrees with itself later gives the share of the heat at each frequency. One call weighs each share by what a motion of that frequency holds in counts of its own frequency times Planck's constant, against what a classical body holds, and hands up the free energy, the energy and the heat capacity that the count adds to a molecule. The count is put on the read and not in the force, so the walk keeps its bits. The unit of action is formed from the law's own units and the electron's mass. No number of the cube is moved by it: the long runs are due under the joined law.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the window's molecules of S5, up to 1,200 rigid waters, and the ring of the last 256 readings of their six motions; the sums over the readings, the shares of the heat at 1,024 frequencies",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5n.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_grown",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.nucleus_count",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5N_RESULTS.md",
+      "quote": "**It hears the walk.** Every second step it reads six motions of each molecule named, travel along three directions and turning about the molecule's own three axes, and keeps the last 256 readings, 1.28 ps."
+    },
+    {
+      "path": "engine/kernel/S5N_RESULTS.md",
+      "quote": "**It counts.** `u_count(T)` weighs each share by what a motion of that frequency holds in counts of `hν`, against what a classical body holds."
+    },
+    {
+      "path": "engine/kernel/S5N_RESULTS.md",
+      "quote": "**The walk keeps its bits.** The count is put on the read and not in the force."
+    },
+    {
+      "path": "engine/kernel/S5N_RESULTS.md",
+      "quote": "The runs that move the row are due under the joined law, and none is made; until they stand no number moves."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what a call returns, the digest of the count's words, the ring's bytes, the shares and the five numbers a motion hands up"
+    },
+    {
+      "id": "spectrum",
+      "reads": "the free energy, the energy, the heat capacity and the widths counted on a ring whose motions have one frequency"
+    },
+    {
+      "id": "push",
+      "reads": "the first order of the count in the square of the unit of action, on the walk's velocities and on its forces"
+    },
+    {
+      "id": "turn",
+      "reads": "the free energy counted on waters that never meet"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/COUNT.md",
+            "quote": "the module equals the pins at every record, and the ring's bytes"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the count's sums, shares and results, the digest of its words and of the ring, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5n.json, by holon-kernel-ref's examples/pin5n.rs)",
+            "over": "every record of five scripts: 396 records, with the ring's bytes"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "spectrum/one_frequency",
+      "readers": [
+        {
+          "id": "one_frequency",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/COUNT.md",
+            "quote": "a ring of one cosine reads its closed forms within 0.5% at 200, 600 and 1,000 cm⁻¹"
+          },
+          "budget": {
+            "quantity": "a number the count reads on a ring of one cosine less its closed form, over the closed form: the largest over the reads, at 200, 600 and 1,000 cm⁻¹ and 250 K",
+            "bound": 0.005,
+            "unit": "relative"
+          },
+          "reads": [
+            "spectrum"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "push/pushes",
+      "readers": [
+        {
+          "id": "pushes",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/COUNT.md",
+            "quote": "over 40 frames of liquid the gate's own `(ħ²/24kT)·(F²/M + Σ τ_a²/I_a)` is read 3 within 4%"
+          },
+          "budget": {
+            "quantity": "the first order of the count's free energy by the velocities' spectrum less the same by the forces, over the latter: 217 waters of a liquid at 252 K, 40 frames",
+            "bound": 0.04,
+            "unit": "relative"
+          },
+          "reads": [
+            "push"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "turn/free_turning",
+      "readers": [
+        {
+          "id": "free_turning",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/COUNT.md",
+            "quote": "waters that never meet read `−(ħ²/24)·Σ(2/I_a − I_a/(I_b·I_c))` = −0.033 ± 0.005 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the free energy a molecule counted on 1,200 waters that never meet less the exact number of a free turning body, in kJ/mol",
+            "bound": 0.005,
+            "unit": "absolute"
+          },
+          "reads": [
+            "turn"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/COUNT.md",
+            "quote": "the module equals the pins at every record, and the ring's bytes"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the count's sums, shares and results, the digest of its words and of the ring, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5n.json, by holon-kernel-ref's examples/pin5n.rs)",
+            "over": "every record of five scripts: 396 records, with the ring's bytes"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "one_frequency",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/COUNT.md",
+            "quote": "a ring of one cosine reads its closed forms within 0.5% at 200, 600 and 1,000 cm⁻¹"
+          },
+          "budget": {
+            "quantity": "a number the count reads on a ring of one cosine less its closed form, over the closed form: the largest over the reads, at 200, 600 and 1,000 cm⁻¹ and 250 K",
+            "bound": 0.005,
+            "unit": "relative"
+          },
+          "reads": [
+            "spectrum"
+          ]
+        },
+        {
+          "id": "pushes",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/COUNT.md",
+            "quote": "over 40 frames of liquid the gate's own `(ħ²/24kT)·(F²/M + Σ τ_a²/I_a)` is read 3 within 4%"
+          },
+          "budget": {
+            "quantity": "the first order of the count's free energy by the velocities' spectrum less the same by the forces, over the latter: 217 waters of a liquid at 252 K, 40 frames",
+            "bound": 0.04,
+            "unit": "relative"
+          },
+          "reads": [
+            "push"
+          ]
+        },
+        {
+          "id": "free_turning",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/COUNT.md",
+            "quote": "waters that never meet read `−(ħ²/24)·Σ(2/I_a − I_a/(I_b·I_c))` = −0.033 ± 0.005 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the free energy a molecule counted on 1,200 waters that never meet less the exact number of a free turning body, in kJ/mol",
+            "bound": 0.005,
+            "unit": "absolute"
+          },
+          "reads": [
+            "turn"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5n on S5y's module: rigid water at a step of 2.5 fs under record 3, a take at every second step, 256 readings 5 fs apart; frequencies up to 3,335 cm⁻¹ in 1,024 shares; the count on a spectrum exact at first order in the square of the unit of action and that of springs past it; the walk's places, front and flows classical; the arms held; binary64, one operation at a time; the brief's five scripts; the runs of 2026-12-26 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5N_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "94834a28776d1db0a8b2400d697911152170d286d86361c5f537dbff6ba29453"
+          },
+          "quote": "equal to the referee's pins at 396 records of five scripts, with the ring's bytes"
+        },
+        {
+          "gate": "the kernel, S5n: the committed kernel_s5n.wasm meets the referee's pins (pins5n.sha256; S5n 6 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "spectrum/one_frequency",
+        "of": "reader",
+        "reader": "one_frequency"
+      },
+      "bound": {
+        "value": 0.0021,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5N_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "94834a28776d1db0a8b2400d697911152170d286d86361c5f537dbff6ba29453"
+          },
+          "quote": "at 200, 600 and 1,000 cm⁻¹ and 250 K every read stands within 0.21% of its closed form; the bar is 0.5%"
+        },
+        {
+          "gate": "the kernel, S5n: the committed kernel_s5n.wasm meets the referee's pins (pins5n.sha256; S5n 6 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "push/pushes",
+        "of": "reader",
+        "reader": "pushes"
+      },
+      "bound": {
+        "value": 0.022,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5N_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "94834a28776d1db0a8b2400d697911152170d286d86361c5f537dbff6ba29453"
+          },
+          "quote": "217 waters at 252 K, 40 frames: the forces read 2.078 kJ/mol a molecule and read 3 is 2.124, 2.2% apart; the bar is 4%"
+        },
+        {
+          "gate": "the kernel, S5n: the committed kernel_s5n.wasm meets the referee's pins (pins5n.sha256; S5n 6 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "turn/free_turning",
+        "of": "reader",
+        "reader": "free_turning"
+      },
+      "bound": {
+        "value": 0.0012,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5N_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "94834a28776d1db0a8b2400d697911152170d286d86361c5f537dbff6ba29453"
+          },
+          "quote": "1,200 waters that never meet read −0.0322 kJ/mol a molecule, and the exact number is −0.0334; the bar is 0.005"
+        },
+        {
+          "gate": "the kernel, S5n: the committed kernel_s5n.wasm meets the referee's pins (pins5n.sha256; S5n 6 gates, the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants5n.mjs: 3 in the unit of action, the names and the frame, 3 in the take, 4 in the shares, 2 in the count and 1 in the memory; a fault is caught when any test is red",
+      "planted": 13,
+      "caught": 13,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5N_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "94834a28776d1db0a8b2400d697911152170d286d86361c5f537dbff6ba29453"
+          },
+          "quote": "`node plants5n.mjs`, 13 of 13 caught, the module with no fault green: 3 in the unit of action, the names and the frame"
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "the_unit_of_action": {
+      "value": 0.0635078,
+      "unit": "kJ/mol ps",
+      "source": {
+        "path": "engine/kernel/S5N_RESULTS.md",
+        "quote": "The unit of action is formed from the law's own units and the electron's mass: 0.0635078 kJ/mol·ps."
+      }
+    },
+    "the_takes_over_the_steps": {
+      "value": 0.033,
+      "unit": "relative",
+      "source": {
+        "path": "engine/kernel/S5N_RESULTS.md",
+        "quote": "| FN1 the takes over the steps, a take at every second step | 0.02 to 0.04 | 0.05 | 0.033 |"
+      }
+    },
+    "one_take": {
+      "value": 0.75,
+      "unit": "ms",
+      "source": {
+        "path": "engine/kernel/S5N_RESULTS.md",
+        "quote": "A take is 0.75 ms, a step of law 3 is 10.7 ms and a call of `u_count` is 1.1 ms."
+      }
+    }
+  },
+  "not_claimed": [
+    "Any number of real water. No run that moves the row is made; the waters of the tests stand under law 3, whose space of electrons is minimal.",
+    "That the count is exact past its first order. There it is the count of springs, and a liquid's answer to it is the ring of copies' to read.",
+    "The gate's bar on the pushes at 300 K at the gate's length: there the two sides stand 5.7% apart, and 2.7% when heard three times as long."
+  ],
+  "owed": [
+    "The runs under the joined law: ice at four temperatures and liquid at six, four layings each.",
+    "The ring of copies, which reads the liquid's own answer to the count.",
+    "The arms' own counts: the arms are held here."
+  ]
+}

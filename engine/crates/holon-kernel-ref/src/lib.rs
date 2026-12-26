@@ -46,6 +46,9 @@ pub mod water5x;
 // S5y's scripts on the function of a hydrogen's contact, water5::poly5 (kernel/briefs/GROWN.md, B8).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod water5y;
+// S5n's scripts on the count of the walk's own motions, water5::count5 (kernel/briefs/COUNT.md, B9).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod water5n;
 /// The exact solve of a molecule's electrons (`kernel/briefs/EXACT.md`); it uses atom4's exponential, so the same cfg.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod exact4;

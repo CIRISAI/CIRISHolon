@@ -69,6 +69,9 @@ pub mod fit5y;
 // S5y (kernel/briefs/GROWN.md): the contact's function, a term on a pair of molecules, its row and its calls. A child
 // module, as the crossing is.
 pub mod poly5;
+// S5n (kernel/briefs/COUNT.md): the walk's own motions heard and counted. A child module, as the bench is. It writes
+// none of the fields below but its own.
+pub mod count5;
 // S5w (Amendment 26): the window on the folded cube. A child module, so that it reads and writes the fields
 // below as `$m_walk_*` reads and writes the kernel's memory.
 mod walk;
@@ -1179,6 +1182,8 @@ pub struct Mirror {
     /// The words of the contact's function, its table, its fit's constants and work, and the map of solved pairs
     /// (`engine/kernel/briefs/GROWN.md`, B2).
     pub poly: poly5::Poly,
+    /// The count's words, sums, cosines, shares and kept readings (`engine/kernel/briefs/COUNT.md`, B2).
+    pub count: count5::Count,
 }
 
 /// The referee's readings of Amendment 21 item 8.
@@ -1412,6 +1417,7 @@ impl Mirror {
             laws: law::Laws::new(),
             cross: cross::Cross::new(),
             poly: poly5::Poly::default(),
+            count: count5::Count::default(),
             inlist: vec![false; N_CAP * N_CAP],
             listed_at: vec![[0.0; 3]; N_CAP],
             report: Report::default(),

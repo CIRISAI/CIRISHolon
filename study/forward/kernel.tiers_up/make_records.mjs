@@ -1,15 +1,16 @@
 // The Study statements of the kernel's tiers up from the hadron, one group a tier: the nucleus, the bench, the exact
 // solve of a molecule's electrons, the pair of molecules, the molecule's law, its seventh column with the fit of its
-// numbers, the law grown from the pairs that its own walk visits, three molecules solved at once, and the row of the
-// cube's clock read from the walk of its molecules. Two groups more hold the trials a tier's brief stands on: one pair of molecules solved from end to
-// end, and the fit of the law's numbers. Code only. Each number is read from a module's exports, from a pinned results
-// file or from a run's or a trial's log, and none is typed here.
+// numbers, the law grown from the pairs that its own walk visits, three molecules solved at once, the nuclei's
+// motion held in counts, and the row of the cube's clock read from the walk of its molecules. Two groups more hold
+// the trials a tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's
+// numbers. Code only. Each number is read from a module's exports, from a pinned results file or from a run's or a
+// trial's log, and none is typed here.
 //
 // usage: node study/forward/kernel.tiers_up/make_records.mjs [options]
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
-//   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, row, pair_trial
-//                   and crossing_trial
+//   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, motion, row,
+//                   pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -44,6 +45,7 @@ const TIER = {
   crossing: { make: crossing, module: "kernel_s5x.wasm", tag: "5x", results: "S5X_RESULTS.md" },
   grown: { make: grown, module: "kernel_s5y.wasm", tag: "5y", results: "S5Y_RESULTS.md" },
   third: { make: third, module: "kernel_s4t.wasm", tag: "4t", results: "S4T_RESULTS.md" },
+  motion: { make: motion, module: "kernel_s5n.wasm", tag: "5n", results: "S5N_RESULTS.md" },
   row: { make: row, trial: "s5y_runs/row", results: "ROW_RESULTS.md" },
   pair_trial: { make: pairTrial, trial: "s4p_runs/trial" },
   crossing_trial: { make: crossingTrial, trial: "s5x_runs/trial" },
@@ -1617,6 +1619,87 @@ function third(mod) {
     native: { id: "FT1", label: "cost" },
     use: { f12: ["background", "What three waters cost the kernel, which sizes the map of triples its law is read " +
       "from."] } });
+}
+
+// ================================================================ the nuclei's motion in counts: kernel_s5n.wasm
+// The unit of action and the three moments are read from the module, and the exact number of a free turning body is
+// formed from them here (COUNT.md, N5). A kJ/mol is 100 u Å²/ps².
+async function motion(mod) {
+  const S = await import(pathToFileURL(kernel("scripts5n.mjs")).href);
+  const wasm = new WebAssembly.Module(fs.readFileSync(mod)), at = S.regions(mod);
+  const { X, d } = S.run(wasm, at, "free", S.hashes(wasm)).m;
+  const act = X.u_action(), I = [0, 1, 2].map((a) => d.getFloat64(at.UW5 + 64 + 8 * a, true));
+  const others = (a) => I[(a + 1) % 3] * I[(a + 2) % 3];
+  const exact = -(100 * act * act / 24) * I.reduce((s, x, a) => s + 2 / x - x / others(a), 0);
+  const seen = evidence("motion_read.json", { reads: `engine/kernel/${TIER.motion.module}`, module_sha256: sha(mod),
+    calls: "the script free of pins5n.json", unit_of_action_kj_mol_ps: act, moments_u_angstrom2: I,
+    free_turning_exact_kj_mol: exact });
+  const found = since(kernel(TIER.motion.results), read(seen).day), text = results("motion");
+  checks("motion", found);
+  const res = file("run", kernel(TIER.motion.results), "the record of the gate's readings"), mod_ = file("run", mod,
+    "the module that was read");
+  const run = [file("run", seen, "make_records.mjs's reading of the module's exports"), mod_, own("control", "motion.bits")];
+  const PLACE = "Rigid waters on the walk of S5 under law 3, six motions a molecule read at every second step of 2.5 fs, " +
+    "the last 256 readings kept.";
+
+  statement("motion.counts", { found, about: "the nuclei's motion in the walk, counted in the kernel",
+    says: `The kernel hears its own walk and counts the nuclei's motion in units of its frequency times Planck's ` +
+      `constant. The unit of action it forms from the law's own units and the electron's mass is ${act.toFixed(7)} ` +
+      "kJ/mol·ps.",
+    when: `${PLACE} The count is put on the read and not in the force: the walk ends at the same places, velocities ` +
+      "and forces as the walk unheard. The electron's mass over the unit of mass is measured, and the atom's tier has it.",
+    grounds: [res, ...run, own("rests_on", "nucleus.mass", "the masses that travel and turn"),
+      own("mentions", "grown.step", "the step of the walk that is heard")],
+    wrong_if: "u_action on these bytes reads another number, or a walk that is heard ends at other bytes than the same " +
+      "walk unheard.",
+    numbers: [num("the unit of action", act.toFixed(7), "kJ/mol ps")],
+    native: { id: "COUNT.md, section 1", label: "what it does" },
+    use: { f12: ["premise", "The cube's water has its atoms classical, and this is the read that holds their motion in " +
+      "counts."] } });
+  const [one] = pick(text, /every read stands within ([\d.]+)% of its closed form/, "S5N_RESULTS.md");
+  const [waters, free, said] = pick(text, /([\d,]+) waters that never meet read −([\d.]+) kJ\/mol a molecule, and the exact number is −([\d.]+)/,
+    "S5N_RESULTS.md");
+  if (exact.toFixed(4) !== `-${said}`) throw new Error(`a free turning body reads ${exact.toFixed(4)}, not -${said}`);
+  const [push, third3, apart] = pick(text, /the forces read ([\d.]+) kJ\/mol a molecule and read 3 is ([\d.]+), ([\d.]+)% apart/,
+    "S5N_RESULTS.md");
+  const [warm] = pick(text, /read 3 is 1\.283, ([\d.]+)% apart/, "S5N_RESULTS.md");
+  statement("motion.known", { found, about: "the count where its answer is known",
+    says: `Where the answer is known the kernel's count gives it: -${free} kJ/mol a molecule on ${waters} waters that ` +
+      `never meet, against -${said} exactly, and every number of a motion of one frequency within ${one}%.`,
+    when: `${PLACE} The one frequency is 200, 600 or 1,000 cm⁻¹ at 250 K. In a liquid at 252 K the first order of the ` +
+      `count by the velocities is ${third3} kJ/mol a molecule and by the forces ${push}, ${apart}% apart. At 300 K the ` +
+      `same length of walk leaves them ${warm}% apart.`,
+    grounds: [res, ...run],
+    wrong_if: "gate5n.mjs, run again on these bytes, reads one of these numbers past its bar.",
+    numbers: [num("waters that never meet, counted", `-${free}`, "kJ/mol a molecule"),
+      num("the same, exactly", `-${said}`, "kJ/mol a molecule"), num("one frequency, the largest miss", one, "%"),
+      num("first order by the velocities", third3, "kJ/mol a molecule"),
+      num("first order by the forces", push, "kJ/mol a molecule"), num("these two apart", apart, "%")],
+    native: { id: "COUNT.md, N3 to N5", label: "the known cases" },
+    use: { f12: ["premise", "What shows that the count reads the quantum part of the motion, before it moves a number of " +
+      "the cube."] } });
+  const [share] = pick(text, /\| FN1 [^|]*\| [^|]*\| [\d.]+ \| ([\d.]+) \|/, "S5N_RESULTS.md");
+  statement("motion.cost", { found, what: "instrument", about: `${TIER.motion.module}, the takes beside the steps`,
+    says: `Hearing the walk of 1,200 molecules adds ${share} of the walk's own time.`,
+    when: "Seconds of a processor, the medians of five processes on one machine shared with other work, a take at every " +
+      "second step of law 3. A take at every step doubles the share.",
+    grounds: [res, mod_, own("control", "motion.bits")],
+    wrong_if: "step_time5n.mjs, run again on these bytes on a machine with no other work, reads a larger share.",
+    numbers: [num("the takes over the steps", share, "of the steps' time")],
+    native: { id: "COUNT.md, FN1", label: "cost" },
+    use: { f12: ["background", "What the count costs beside the walk that it reads."] } });
+  statement("motion.cube_owed", { found, kind: "question", about: "the count on the cube's own numbers",
+    says: "By how much does the count of the nuclei's motion move the heat capacities, the heat of melting, the melting " +
+      "temperature and the heat of boiling of the kernel's own water?",
+    when: "The runs are due under the law that joins the wider space of the electrons with the third water, and none is made.",
+    grounds: [own("rests_on", "motion.known", "the count where its answer is known"),
+      own("mentions", "grown.bench_owed", "the same numbers with the atoms classical"),
+      file("source", kernel("briefs/COUNT.md"), "the runs by name")].filter(Boolean),
+    wrong_if: "A record holds the counted row of the kernel's own water.",
+    decided_by: "row5n.mjs's forty units, ice at four temperatures and liquid at six, four layings each, and its row.",
+    native: { id: "COUNT.md, FN2 to FN5", label: "tasks" },
+    use: { f12: ["limit", "Until the runs are made the cube's water has its atoms classical in every number."] } });
+  link("motion.known", "led_to", "motion.cube_owed", "The count gives the known answers, and the cube's numbers are next.");
 }
 
 // ================================================================ the row of the kernel's own water: s5y_runs/row

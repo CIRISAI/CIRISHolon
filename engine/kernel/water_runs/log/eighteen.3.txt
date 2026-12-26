@@ -7,3 +7,6 @@
 501082: -3.52603 -3.40099 -3.39444 -3.40355; CCSD past second order 0.00656, the triples past CCSD -0.00912 kJ/mol; 234.0 s
 502966: 1.74652 1.83346 1.83377 1.86729; CCSD past second order 0.00030, the triples past CCSD 0.03352 kJ/mol; 252.6 s
 501686: -3.16682 -3.12401 -3.09022 -3.11743; CCSD past second order 0.03379, the triples past CCSD -0.02721 kJ/mol; 245.8 s
+504466: 1.22732 1.23728 1.17578 1.14846; CCSD past second order -0.06149, the triples past CCSD -0.02732 kJ/mol; 266.9 s
+501448: -2.01881 -1.98948 -1.95019 -1.95636; CCSD past second order 0.03929, the triples past CCSD -0.00617 kJ/mol; 235.2 s
+505200: 3.94140 3.73864 3.69198 3.65301; CCSD past second order -0.04666, the triples past CCSD -0.03897 kJ/mol; 238.7 s

@@ -1,0 +1,9 @@
+triple 840: -5.35 kJ/mol, its arms answer -1.065; 0 s
+triple 932: 3.18 kJ/mol, its arms answer 0.655; 0 s
+triple 1267: -0.96 kJ/mol, its arms answer -0.149; 0 s
+triple 957: -2.20 kJ/mol, its arms answer -0.609; 79 s
+triple 1411: -0.93 kJ/mol, its arms answer -0.119; 78 s
+triple 1379: -0.43 kJ/mol, its arms answer 0.003; 77 s
+triple 1107: 1.20 kJ/mol, its arms answer 0.132; 88 s
+triple 1104: -0.91 kJ/mol, its arms answer -0.135; 83 s
+S4d thirds: 8 of 8 stand, 95 solves; a third's answer is 0.199 of its mean field's, 0.073 kJ/mol rms left

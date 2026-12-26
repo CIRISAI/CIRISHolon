@@ -1,0 +1,2 @@
+triple 840: -5.35 kJ/mol, its arms answer -0.919; 656 s
+S4d share: 1 of 1 stand, 9 solves; by CCSD a third's answer is 0.863 of second order's

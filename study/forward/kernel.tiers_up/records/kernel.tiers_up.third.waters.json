@@ -1,0 +1,123 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.third.waters",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T03:41:34+00:00",
+ "says": "The kernel solves three waters at once. Among three neighbours of ice the three pairs add to -32.52 kJ/mol, and the three together add -6.41 more that is in none of the pairs.",
+ "about": {
+  "what": "model",
+  "name": "three waters, solved at once in the kernel"
+ },
+ "when": "The basis is STO-3G, declared. The energies are coupled cluster's with single and double excitations, every electron in them, and the nuclei stand still. The oxygens of ice stand 2.79 Å apart along a bond. In a row, where the first water gives to the second and the second to the third, 2.9 Å apart, the pairs add to -30.02 and the third adds -3.42. In a flat ring at 2.9 Å, which is not bound, the pairs add to 47.61 and the third adds -7.83. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5e746788999605b3b03d41e166f2e839113716b009fc5279a91544c9eb7bb03a"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/third_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "212b6a62e32fee256536f3d227c24a5fb00d861082aeeb483c4ad244467b17ca"
+    },
+    "at": "CIRISAI/CIRISHolon 286fcea284df537f131f737887c79a5e31e930cd engine/kernel/kernel_s4t.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.third.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.third.always"
+   },
+   "how": "no reading of the pairs gives it"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.pair.bond"
+   },
+   "how": "one pair, solved exactly"
+  }
+ ],
+ "wrong_if": "Another solve of the same electrons by the same method in the same basis reads another third past the rounding.",
+ "numbers": [
+  {
+   "name": "the third of three of ice",
+   "value": "-6.41",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the three pairs of ice",
+   "value": "-32.52",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the third of a row",
+   "value": "-3.42",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the three pairs of the row",
+   "value": "-30.02",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the third of a ring",
+   "value": "-7.83",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the three pairs of the ring",
+   "value": "47.61",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the third of ice by the mean field",
+   "value": "-6.27",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "electrons",
+   "value": "30",
+   "unit": "electrons"
+  },
+  {
+   "name": "orbitals",
+   "value": "21",
+   "unit": "orbitals"
+  },
+  {
+   "name": "turns of the amplitudes, seven energies",
+   "value": "214",
+   "unit": "turns"
+  },
+  {
+   "name": "residual at the end",
+   "value": "0.00000000085",
+   "unit": "of 1"
+  }
+ ],
+ "native": {
+  "id": "THIRD.md, section 1",
+  "label": "the demo"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.third.always",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-26T03:54:04+00:00",
+ "says": "At every number of bodies there are two worlds in which every smaller set of them holds the same energy and the whole does not. So no rule that takes the energies of the smaller sets returns the energy of the whole.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/Third.lean always_a_third, no_rule, no_rule_of_pairs"
+ },
+ "when": "The bodies are named and an energy is any real number. The theorem says that the smaller sets leave the whole open. It does not say how much three waters hold: that is a solve. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a2252331cc5a4748192879821b11f34ab4a3a1f351cd9607c159db26328b463f"
+    },
+    "at": "CIRISAI/CIRISHolon 286fcea284df537f131f737887c79a5e31e930cd lean/CIRISHolon/Third.lean"
+   },
+   "how": "always_a_third, no_rule, pairs_are_blind and no_rule_of_pairs, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "found.a9a.local_state_2.mend1.proof.third_parity"
+   },
+   "how": "the same in CIRISOntology, on three coins"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "paper.clean.thm.2_30"
+   },
+   "how": "the same for three occupants of a cell of the walk"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "always_a_third",
+  "label": "CIRISHolon.Third"
+ }
+}

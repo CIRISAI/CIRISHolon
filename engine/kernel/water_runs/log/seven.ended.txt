@@ -1,2 +1,4 @@
 exit 0: node run4l.mjs pairs 1/2 --places water_runs/pairs_p.json --runs water_runs/pairs_p
 exit 0: node run4l.mjs pairs 2/2 --places water_runs/pairs_p.json --runs water_runs/pairs_p
+exit 143: node water_runs/past/lanes.mjs a
+exit 143: node water_runs/past/lanes.mjs b

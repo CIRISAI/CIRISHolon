@@ -25,6 +25,8 @@
 //   --join T,T     the slabs that join the builder's fit, by their units' temperatures (SHEET.md, part 6)
 //   --scale S      every span times S, for a trial. A unit's file at one scale is no reading at another
 //   --block N      a block of N steps, a multiple of 80, for a trial; 800
+//   --count        the walk is heard while it is read (COUNTED.md, B2), on a module of build_s5n.sh: the unit's file
+//                  gains `counted`, a row a place of what the nuclei's counts add. No step of the walk changes
 //   --steps N      the most steps the process takes, for a trial: it stops there and writes no file
 // A law's program that exports CLOCK steps by its own clocks: a block is 2 ps of whole beats, and a reading ends a beat.
 // Means are over blocks of 800 steps, 2 ps, and errors over parts of 10 ps. The module's address of the book is
@@ -34,6 +36,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gauges, MPA } from './scripts5v.mjs';
+import { Ear, between, inBox, inColumn, told as heardSay } from './hear5v.mjs';
 import { state, TC, RHOC, R as R_WATER } from './iapws95.mjs';
 
 const me = fileURLToPath(import.meta.url), HERE = dirname(me), argv = process.argv.slice(2);
@@ -42,7 +45,7 @@ const KB = 0.0083144626, NA = 0.602214076, PART = 5;
 let DT = 0.0025, BLOCK = Number(flag('--block', 800)), EVERY = 8;   // a law's CLOCK takes their place
 const ITS = flag('--places', null) ? JSON.parse(fs.readFileSync(resolve(flag('--places')), 'utf8')) : {};
 const T0 = Number(flag('--t0', ITS.t0 ?? 310.0)), T0_TRIAL = ITS.places ? T0 : 310.0, SCALE = Number(flag('--scale', 1)), RHO0 = 0.30;
-const MOST = Number(flag('--steps', Infinity)), OUT = resolve(flag('--out', join(HERE, 's5v_runs', 'press')));
+const MOST = Number(flag('--steps', Infinity)), OUT = resolve(flag('--out', join(HERE, 's5v_runs', 'press'))), COUNT = argv.includes('--count');
 const warm = (T) => T * (T0 / T0_TRIAL), blocksOf = (ps) => Math.max(1, Math.round((ps * SCALE) / (DT * BLOCK)));
 
 // ---- the numbers of the units (B5) -----------------------------------------------------------------------------------
@@ -97,10 +100,15 @@ async function columns() {
       this.lo = this.d.getFloat64(S.H.floor5, true); this.hi = this.d.getFloat64(S.H.ceil5, true);
       this.mass = this.d.getFloat64(S.MOLTYPE5 + 64, true);
       this.height = this.hi - this.lo;
+      if (COUNT) this.ear = new Ear(this, DT);
     }
+    // with --count a reading of `ps` is heard, `who` its molecules, and ends as a row of the place it is of
+    hear(who, ps) { this.ear?.begin(who, blocksOf(ps) * BLOCK * DT); }
+    heard(unit, where) { if (this.ear) say(`${unit}: ${heardSay(this.ear.end(where()))}`); }
     more(n) { this.steps += n; if (this.steps >= MOST) throw new Stop(`${this.steps} steps taken, --steps ${MOST}`); }
     // a wait: blocks without the book
-    wait1() { if (this.k('k_steps', EVERY) !== 0) this.no('k_steps'); this.more(EVERY); }
+    step(k) { if (this.k('k_steps', k) !== 0) this.no('k_steps'); }
+    wait1() { if (this.ear) this.ear.walk((k) => this.step(k), EVERY); else this.step(EVERY); this.more(EVERY); }
     wait(ps) { for (let r = (blocksOf(ps) * BLOCK) / EVERY; r > 0; r--) this.wait1(); }
     no(name) { throw new Error(`${name} refused: code ${this.X.k_why()}`); }
     // blocks under the book, nb bins between lo and hi: each block's five sums, its bins' three counts, and its
@@ -110,7 +118,7 @@ async function columns() {
       for (let b = blocksOf(ps); b > 0; b--) {
         X.v_reset(); this.bins(nb, lo, hi);
         let e = 0.0, t = 0.0;
-        for (let r = BLOCK / EVERY; r > 0; r--) { this.told('v_steps', EVERY); this.more(EVERY); e += this.E(); t += X.m_temp(); }
+        for (let r = BLOCK / EVERY; r > 0; r--) { if (this.ear) this.ear.walk((k) => this.told('v_steps', k), EVERY); else this.told('v_steps', EVERY); this.more(EVERY); e += this.E(); t += X.m_temp(); }
         const row = (i) => S.KBIN5 + (24 * i), all = Array.from({ length: nb }, (_, i) => i);
         out.push({ s: [0, 1, 2, 3, 4].map((i) => X.v_sum(i)), e: (e * EVERY) / BLOCK, t: (t * EVERY) / BLOCK,
           n: all.map((i) => Number(d.getBigInt64(row(i), true))), dof: all.map((i) => Number(d.getBigInt64(row(i) + 8, true))),
@@ -156,12 +164,14 @@ function place(c, put, key) {
   temps.forEach((at, i) => {
     const T = warm(at);
     c.bath(1, T); c.wait(at === COLD ? WAIT[2] : WAIT[i ? 1 : 0]);
+    c.hear(inBox(c.lo, c.hi), READ);
     let B = c.read(READ, QUARTERS, c.lo, c.hi), p = pressed(B, side, c.height);
     const good = () => under(quieter(p).err, barOf(Number(key), quieter(p).mean)) && agree(p);
     if (SCALE === 1 && !good()) { say(`W1:${key} ${fx(T, 1)} K: ${both(p)}: a bar is missed, 40 ps more`); B = B.concat(c.read(READ, QUARTERS, c.lo, c.hi)); p = pressed(B, side, c.height); }
     const rho = over(B.map((b) => density(b.n, BLOCK, side, c.height, c.mass)));
     rows.push({ T, ...p, rho, good: good(), blocks: B });
     say(`W1:${key} ${fx(T, 1)} K: ${both(p)} over an arm of ${fx(p.arm, 2)} Å; ${fx(rho.mean, 4)} ± ${fx(rho.err, 4)} g/cm³ in the middle half; ${fx(p.t, 1)} K`);
+    c.heard(`W1:${key} ${fx(T, 1)} K`, () => ({ of: 'fluid', T, rho: [rho.mean, rho.err] }));
     put({ side, height: c.height, mass: c.mass, rows });
   });
 }
@@ -170,11 +180,15 @@ function slab(c, put, at) {
   c.lay(5, side, rise, SLAB.head, true);
   c.bath(1, warm(SLAB.melt[0])); c.wait(SLAB.melt[1]);
   c.bath(1, T); c.wait(SLAB.wait);
+  // the bins whose density is read: the slab's eight middle ones
+  c.hear(between(c.lo + ((16 * c.height) / nb), c.lo + ((24 * c.height) / nb)), SLAB.read);
   const B = c.read(SLAB.read, nb, c.lo, c.hi), p = pressed(B, side, c.height);
   // the density of each bin over the read, and of the slab's eight middle bins
   const gram = (n, bins) => (n * c.mass) / (B.length * BLOCK * side * side * ((bins * c.height) / nb) * NA);
   const n = Array.from({ length: nb }, (_, i) => B.reduce((s, b) => s + b.n[i], 0)), rho = n.map((x) => gram(x, 1));
   say(`W2:${at} ${fx(T, 1)} K: ${both(p)} over an arm of ${fx(p.arm, 2)} Å; ${fx(gram(n.slice(16, 24).reduce((a, b) => a + b, 0), 8), 4)} g/cm³ in the middle; ${fx(p.t, 1)} K`);
+  const mids = over(B.map((b) => gram(b.n.slice(16, 24).reduce((a, x) => a + x, 0), 8) * B.length));
+  c.heard(`W2:${at} ${fx(T, 1)} K`, () => ({ of: 'fluid', T, rho: [mids.mean, mids.err] }));
   put({ side, height: c.height, mass: c.mass, rows: [{ T, ...p, profile: rho, middle: gram(n.slice(16, 24).reduce((a, b) => a + b, 0), 8), blocks: B }] });
 }
 // the conduction from the blocks: what crosses, the fall of the temperature along the bins, W/m/K, and the errors
@@ -213,6 +227,7 @@ function ice(c, put) {
   c.lay(ICE.cells, side, rise, ICE.head, true);
   for (const at of ICE.at) {
     const T = warm(at); c.bath(1, T); c.wait(ICE.wait);
+    c.hear(inColumn(c), ICE.read);
     const gap = [], t = [];
     for (let b = blocksOf(ICE.read); b > 0; b--) {
       let g = 0.0, k = 0.0; const n = BLOCK / (10 * EVERY);
@@ -221,6 +236,7 @@ function ice(c, put) {
     }
     rows.push({ T, t: mean(t), gap: mean(gap), gap_err: sem(parts(gap).map(mean)), blocks: gap });
     say(`W4 ${fx(T, 1)} K: the cells inside ${fx(rows.at(-1).gap, 4)} ± ${fx(rows.at(-1).gap_err, 4)} Å apart at ${fx(rows.at(-1).t, 1)} K`);
+    c.heard(`W4 ${fx(T, 1)} K`, () => ({ of: 'ice', T, side, rise: [rows.at(-1).gap, rows.at(-1).gap_err], v: (side * side * rows.at(-1).gap) / 120 }));
     put({ side, mass: c.mass, rows });
   }
 }
@@ -229,7 +245,7 @@ async function unit(name) {
   const { Booked, sha } = await columns(), c = new Booked(), t0 = process.cpuUsage();
   begin(name);
   say(`${name}: ${c.X.v_base().toString(16)} is the book's page, record ${c.law.k} the law's; T0 ${T0} K, scale ${SCALE}`);
-  const put = (body) => fs.writeFileSync(fileOf(name), `${JSON.stringify({ unit: name, kernel_sha256: sha, law: c.law, t0: T0, scale: SCALE, dt: DT, block_steps: BLOCK, own: c.own, ...body, ...c.seal() })}\n`);
+  const put = (body) => fs.writeFileSync(fileOf(name), `${JSON.stringify({ unit: name, kernel_sha256: sha, law: c.law, t0: T0, scale: SCALE, dt: DT, block_steps: BLOCK, own: c.own, ...body, ...(c.ear ? { counted: c.ear.rows } : {}), ...c.seal() })}\n`);
   const [w, at] = name.split(':');
   try { ({ W1: place, W2: slab, W3: gas, W4: ice })[w](c, put, w === 'W2' ? Number(at) : at); } catch (e) { if (!(e instanceof Stop)) throw e; say(`${name}: stopped, ${e.message}`); }
   const u = process.cpuUsage(t0);

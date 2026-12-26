@@ -853,6 +853,18 @@ cargo run -q --release -p holon-kernel-ref --example pin5h 2>/dev/null >/dev/nul
   && ok "the kernel, S5h: the committed kernel_s5h.wasm meets the referee's pins (pins5h.sha256; S5h 7 gates, the cost a quiet-machine run and red in four of its nine scenes)" \
   || no "the kernel, S5h: the committed kernel_s5h.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5h; cd kernel; sha256sum -c pins5h.sha256; node gate5h.mjs --no-cost)"
 
+# The sheet in counts (2026-12-26, build mode; kernel/briefs/COUNTED.md): the nuclei's counts heard at the places that
+# the sheet is made from, one free energy added for the fluid and one for ice, and the readings moved by their slopes.
+# No new kernel text and no new module: build_s5n.sh lays the count past a law's last page, and with no argument it
+# gives kernel_s5n.wasm by bytes. count5v.mjs reads D0 to D4 with no walk, and its faults plants nine, each caught by
+# one of those. D0's walk, D4 on heard rows and D5 are the runs' (kernel/COUNTED_RESULTS.md).
+{ _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+     || { c_dir=$(mktemp -d) && (cd kernel && bash build_s5n.sh "$c_dir/default.wasm" >/dev/null 2>&1 && cmp -s "$c_dir/default.wasm" kernel_s5n.wasm); c_ok=$?; rm -rf "$c_dir"; [ "$c_ok" = 0 ] \
+          && (cd kernel && node count5v.mjs test 2>/dev/null | grep -q '^count5v: 5 of 5$') \
+          && (cd kernel && node count5v.mjs faults 2>/dev/null | grep -q '^count5v faults: 9 of 9 caught$'); }; } \
+  && ok "the kernel, the sheet in counts: build_s5n.sh's default is kernel_s5n.wasm, count5v.mjs D0 to D4 with no walk, 9 of 9 faults caught" \
+  || no "the kernel, the sheet in counts (cd engine/kernel; bash build_s5n.sh /tmp/s5n.wasm; cmp /tmp/s5n.wasm kernel_s5n.wasm; node count5v.mjs test; node count5v.mjs faults)"
+
 # The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
 # by digest; standard/registry/kernel.stake_s5r.json, kernel.stake_s5m.json and kernel.stake_s5w.json name these). A kernel stake is the
 # last section of SCAFFOLD.md at its freeze commit, and an amendment the last section of kernel/SPEC_S5.md at its

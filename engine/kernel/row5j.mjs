@@ -28,6 +28,8 @@
 //   --fronts T,T   R6's temperatures, K
 //   --press DIR    pass's folder for press5v.mjs; --places FILE its places, s5j_runs/press/places5j.json
 //   --nice N       pass's units run at nice N; 5
+//   --count        R1's sides, R2 and R3 are heard while they are read, and in a pass so are press5v.mjs's units
+//                  (COUNTED.md, B2): --wasm is then a module of build_s5n.sh. No step of a walk changes
 //   --ones         clocks of one at the law's own step, for the test
 // press5v.mjs takes this file by --law, and its --row names the folder of clock.json and R1.json.
 import fs from 'node:fs';
@@ -39,12 +41,13 @@ import * as S from './scripts5k.mjs';
 import * as J from './scripts5j.mjs';
 import * as O from './scripts5o.mjs';
 import { gauges } from './scripts5v.mjs';
+import { ALSO, Ear, inColumn, told as heardSay } from './hear5v.mjs';
 
 const me = fileURLToPath(import.meta.url), HERE = dirname(me), argv = process.argv.slice(2);
 const isMe = process.argv[1] && fs.realpathSync(process.argv[1]) === me;
 const flag = (name, dflt) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : dflt; };
 const ROW = resolve(isMe ? flag('--out', join(HERE, 's5j_runs', 'row')) : flag('--row', join(HERE, 's5j_runs', 'row')));
-const SCALE = Number(flag('--scale', '1')), ONES = argv.includes('--ones');
+const SCALE = Number(flag('--scale', '1')), ONES = argv.includes('--ones'), COUNT = argv.includes('--count');
 if (!process.argv.includes('--wasm')) process.argv.push('--wasm', join(ROW, 'kernel_row5j.wasm'));
 const WASM = process.argv[process.argv.indexOf('--wasm') + 1];
 const K = await import('./row5k.mjs');   // it reads --wasm when it is loaded
@@ -93,7 +96,12 @@ export class Own extends K.Col {
     if (clock.m > 1 || clock.tau !== ONE.tau) this.told('o_beat', clock.tau, clock.m, clock.j);
     this.k('k_hold', 1);
     this.nz = nz; this.side = side; this.rise = rise; this.head = head; this.n = this.X.m_n(); this.own = this.X.j_own();
+    if (COUNT) this.ear = new Ear(this, clock.tau);
   }
+  // with --count nb blocks are heard, the column's inner molecules named, and end as a row of the place they are of
+  hear(nb, also) { this.ear?.begin(inColumn(this), nb * PS, also); }
+  heard(what, where) { if (!this.ear) return undefined; const row = this.ear.end(where()); say(`${what}: ${heardSay(row)}`); return row; }
+  step(n) { if (this.k('k_steps', n) !== 0) throw new Error(`k_steps refused: code ${this.X.k_why()}`); }
   // the energy at a whole beat: the whole's potential at the look, and the motion's half a step before it
   E() { const e = super.E(); this.lost += (this.X.k_heat(0) + this.X.k_heat(1)) - e; this.seen++; return e; }
   left() { const l = this.lost / this.seen; this.lost = 0.0; this.seen = 0; return l; }
@@ -103,7 +111,7 @@ export class Own extends K.Col {
     for (let b = 0; b < nb; b++) {
       let se = 0.0, st = 0.0;
       for (let r = 0; r < BLOCK / EVERY; r++) {
-        if (this.k('k_steps', EVERY) !== 0) throw new Error(`k_steps refused: code ${this.X.k_why()}`);
+        if (this.ear) this.ear.walk((n) => this.step(n), EVERY); else this.step(EVERY);
         this.steps += EVERY; se += this.E(); st += this.X.m_temp();
       }
       e.push((se * EVERY) / BLOCK); t.push((st * EVERY) / BLOCK);
@@ -129,7 +137,7 @@ function begin(unit) {
   sha = createHash('sha256').update(fs.readFileSync(WASM)).digest('hex'); return cpu();
 }
 function put(unit, c, t0, body) {
-  fs.writeFileSync(fileOf(unit), `${JSON.stringify({ unit, kernel_sha256: sha, law: c.law, scale: SCALE, clock: CLOCK, own: c.own, ...body, ...c.seal() })}\n`);
+  fs.writeFileSync(fileOf(unit), `${JSON.stringify({ unit, kernel_sha256: sha, law: c.law, scale: SCALE, clock: CLOCK, own: c.own, ...body, ...(c.ear && !body.counted ? { counted: c.ear.rows } : {}), ...c.seal() })}\n`);
   say(`${unit}: ${c.steps} steps of ${1000 * DT} fs, ${((cpu() - t0) / Math.max(1, c.steps)).toFixed(2)} ms of processor a step`);
 }
 function get(unit, need = true) {
@@ -145,6 +153,8 @@ function spacing(c) {
   for (let q = 0; q < c.n; q++) z[Math.floor(q / 120)] += o[(3 * q) + 2] / 120.0;
   return (z[c.nz - 2] - z[1]) / (c.nz - 3);
 }
+// a place of ice with its volume, Å³ a molecule: a cell holds 120
+const volume = (p) => ({ ...p, v: (p.side * p.side * p.rise[0]) / 120 });
 
 // ---- the clocks' unit ----------------------------------------------------------------------------------------------
 const LOOK = 0.00125, LOOKED = 400;
@@ -208,10 +218,11 @@ function unitR1(one = null) {
     const kept = get(`R1:${side.toFixed(1)}`, false);
     if (kept && kept.row.side === side) { say(`R1 side ${side.toFixed(4)} Å stands in its own file`); return kept.row; }
     const c = new Own(); c.lay(5, side, (side * SQ3) / 5.0);
-    settle(c); at(c, REST, PSS.r1[0]); c.bath(1, REST); const rd = c.run(readsOf(PSS.r1[1])), gap = [];
+    settle(c); at(c, REST, PSS.r1[0]); c.bath(1, REST); c.hear(readsOf(PSS.r1[1]), ALSO); const rd = c.run(readsOf(PSS.r1[1])), gap = [];
     for (let b = 0; b < readsOf(PSS.r1[2]); b++) { let g = 0.0; for (let i = 0; i < 10; i++) { c.k('k_steps', BLOCK / 10); c.steps += BLOCK / 10; g += spacing(c) / 10; } gap.push(g); }
     steps += c.steps; last = c;
     const row = { side, e: mean(rd.e), e_err: err(rd.e), t: mean(rd.t), gap: mean(gap), gap_err: sem(gap), four: r4(four(c).all), read: rd.e };
+    if (c.ear) row.counted = c.heard(`R1 side ${side.toFixed(4)} Å`, () => volume({ of: 'ice', T: REST, side, rise: [row.gap, row.gap_err] }));
     say(`R1 side ${side.toFixed(4)} Å: ${((row.e / c.n) + c.own).toFixed(5)} ± ${(row.e_err / c.n).toFixed(5)} kJ/mol a molecule at ${row.t.toFixed(1)} K; the cells inside ${row.gap.toFixed(4)} Å apart; four neighbours ${row.four.toFixed(3)}`);
     return row;
   };
@@ -232,7 +243,7 @@ function unitR1(one = null) {
   const ve = Math.hypot(...rows.map((r, i) => low(parabola(rows.map((q) => q.side), rows.map((q, k) => q.e + (k === i ? r.e_err : 0.0)))) - x)), s = col(x);
   say(`R1 side* ${x.toFixed(4)} ± ${ve.toFixed(4)} Å (${v.x.toFixed(4)} by the least three), rise* ${s.gap.toFixed(4)} ± ${s.gap_err.toFixed(4)} Å, ${(s.gap / ((x * SQ3) / 5.0)).toFixed(4)} of side*·√3/5`);
   last.steps = steps;
-  put('R1', last, t0, { side_star: x, side_star_err: ve, rise_star: s.gap, rise_star_err: s.gap_err, curve: p.c, sides: rows, at_star: s });
+  put('R1', last, t0, { side_star: x, side_star_err: ve, rise_star: s.gap, rise_star_err: s.gap_err, curve: p.c, sides: rows, at_star: s, ...(COUNT ? { counted: [...rows, s].map((r) => r.counted).filter(Boolean) } : {}) });
 }
 
 const laid = (k) => { const [side, rise] = star(); return [side * (1.0 + (k * LAY_STEP)), rise]; };
@@ -240,9 +251,10 @@ function unitR2(nz, k) {
   const unit = `R2:${nz}:${k}`, t0 = begin(unit), [side, rise] = laid(k), c = new Own(), temps = [];
   c.lay(nz, side, rise); settle(c);
   for (const T of T_ICE) {
-    at(c, T, PSS.r2[0]); c.bath(1, T); const rd = c.run(readsOf(PSS.r2[1])), l = four(c);
+    at(c, T, PSS.r2[0]); c.bath(1, T); c.hear(readsOf(PSS.r2[1])); const gap = [], rd = c.run(readsOf(PSS.r2[1]), c.ear && (() => gap.push(spacing(c)))), l = four(c);
     temps.push({ T, e: mean(rd.e), e_err: err(rd.e), t: mean(rd.t), four: r4(l.all), read: rd.e });
     say(`${unit} ${T} K: ${((mean(rd.e) / c.n) + c.own).toFixed(4)} ± ${(err(rd.e) / c.n).toFixed(4)} kJ/mol a molecule at ${mean(rd.t).toFixed(1)} K; four neighbours ${l.all.toFixed(3)}`);
+    c.heard(`${unit} ${T} K`, () => volume({ of: 'ice', T, side, rise: [mean(gap), sem(gap)] }));
   }
   put(unit, c, t0, { nz, laying: k, side, rise, temps });
 }
@@ -260,9 +272,10 @@ function unitR3(nz, k) {
   c.lay(nz, side, rise, HEAD_LIQ[nz]); const ml = melt(c);
   for (const T of T_LIQ) {
     const [wait, span] = T < 300 ? PSS.r3cold : PSS.r3;
-    at(c, T, wait); const rho = []; c.bath(1, T); const rd = c.run(readsOf(span), () => rho.push(middle(c))), o = out(c);
+    at(c, T, wait); const rho = []; c.bath(1, T); c.hear(readsOf(span)); const rd = c.run(readsOf(span), () => rho.push(middle(c))), o = out(c);
     temps.push({ T, e: mean(rd.e), e_err: err(rd.e), t: mean(rd.t), rho: mean(rho), rho_err: err(rho), out: o.n, four: r4(four(c).all), read: rd.e });
     say(`${unit} ${T} K: ${((mean(rd.e) / c.n) + c.own).toFixed(4)} ± ${(err(rd.e) / c.n).toFixed(4)} kJ/mol a molecule at ${mean(rd.t).toFixed(1)} K; ${mean(rho).toFixed(3)} g/cm³ inside; ${o.n} past the ends`);
+    c.heard(`${unit} ${T} K`, () => ({ of: 'fluid', T, rho: [mean(rho), err(rho)] }));
   }
   put(unit, c, t0, { nz, laying: k, side, rise, melt: ml, temps });
 }
@@ -458,7 +471,7 @@ async function test() {
 // that stops goes on from there. A unit that needs R1 waits for it
 async function pass() {
   const press = resolve(flag('--press', join(HERE, 's5j_runs', 'press'))), places = resolve(flag('--places', join(HERE, 's5j_runs', 'press', 'places5j.json')));
-  const own = ['--wasm', WASM, '--scale', String(SCALE)], its = ['--module', WASM, '--law', me, '--row', ROW, '--places', places, '--out', press, '--scale', String(SCALE)];
+  const heard = COUNT ? ['--count'] : [], own = ['--wasm', WASM, '--scale', String(SCALE), ...heard], its = ['--module', WASM, '--law', me, '--row', ROW, '--places', places, '--out', press, '--scale', String(SCALE), ...heard];
   const P = JSON.parse(fs.readFileSync(places, 'utf8')), file = (dir, u) => join(dir, `${u.replaceAll(':', '_')}.json`);
   const row = (u, need = true) => ({ u, need, file: file(ROW, u), args: [me, u, '--out', ROW, '--layings', '4', '--fronts', T_FRONT.join(), ...own] });
   const walk = (u, need = false) => ({ u, need, file: file(press, u), args: [join(HERE, 'press5v.mjs'), u, ...its] });

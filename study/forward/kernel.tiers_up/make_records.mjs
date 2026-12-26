@@ -2,16 +2,17 @@
 // solve of a molecule's electrons, the pair of molecules, the molecule's law, its seventh column with the fit of its
 // numbers, the law grown from the pairs that its own walk visits, three molecules solved at once, what the third adds
 // in the law of the step, a clock for each part of the force, one, two and three waters in a wider space, the law that
-// joins that space, the nuclei's motion held in counts, the chain that lays the cube's sheet from a walk, and the row
-// of the cube's clock read from the walk of its molecules. Two groups more hold the trials a tier's brief stands on: one pair of molecules solved
-// from end to end, and the fit of the law's numbers. Code only. Each number is read from a module's exports, from a
-// pinned results file or from a run's or a trial's log, and none is typed here.
+// joins that space, the nuclei's motion held in counts, the chain that lays the cube's sheet from a walk, that sheet in
+// counts, and the row of the cube's clock read from the walk of its molecules. Two groups more hold the trials a tier's
+// brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only. Each
+// number is read from a module's exports, from a pinned results file or from a run's or a trial's log, and none is
+// typed here.
 //
 // usage: node study/forward/kernel.tiers_up/make_records.mjs [options]
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
-//                   wide, joined, motion, sheet, row, pair_trial and crossing_trial
+//                   wide, limit, joined, motion, sheet, counted, cells, row, pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -53,6 +54,7 @@ const TIER = {
   joined: { make: joined, module: "kernel_s5j.wasm", tag: "5j", results: "S5J_RESULTS.md" },
   motion: { make: motion, module: "kernel_s5n.wasm", tag: "5n", results: "S5N_RESULTS.md" },
   sheet: { make: sheet, module: "kernel_s5v.wasm", tag: "5v", results: "S5V_RESULTS.md" },
+  counted: { make: countedSheet, trial: "count5v.mjs", results: "COUNTED_RESULTS.md" },
   cells: { make: cells, module: "kernel_s5h.wasm", tag: "5h", results: "S5H_RESULTS.md" },
   row: { make: row, trial: "s5y_runs/row", results: "ROW_RESULTS.md" },
   pair_trial: { make: pairTrial, trial: "s4p_runs/trial" },
@@ -2481,6 +2483,68 @@ function sheet(mod) {
     native: { id: "SHEET.md, W1 to W4", label: "the runs" },
     use: { f12: ["limit", "Until the runs are made the page's cube has published water under it."] } });
   link("sheet.known", "led_to", "sheet.runs_owed", "The program gives a known water back, and the kernel's own is next.");
+}
+
+// ================================================================ the cube's sheet in counts: hear5v.mjs and count5v.mjs
+// No module of its own: the count is kernel_s5n.wasm's, laid past a law's last page. The numbers are COUNTED_RESULTS.md's.
+function countedSheet(program) {
+  const whose = TIER.counted.results, text = results("counted"), found = since(kernel(whose), TODAY);
+  const run = [file("run", kernel(whose), "the record of the tests' readings"),
+    file("run", program, "the program that forms the two functions and runs the tests"),
+    file("run", kernel("hear5v.mjs"), "the ear of a run")];
+
+  const [caught, planted] = pick(text, /`node count5v\.mjs faults`: (\d+) of (\d+) caught/, whose);
+  statement("counted.plants", { found, what: "instrument", about: "the planted faults of count5v.mjs",
+    says: `The tests of the sheet in counts catch ${caught} of the ${planted} faults planted in its programs.`,
+    when: "Each fault is one switch in the program or in the ear, and it is caught when a test that is green without it " +
+      "reads red. The tests that catch them make no walk. The count speaks of the listed faults and of no other.",
+    grounds: run, wrong_if: "node count5v.mjs faults, run again, leaves one of the caught faults green.",
+    numbers: [num("faults caught", caught, "faults", planted)], native: { id: "count5v.mjs faults" },
+    use: { f8: ["test", "F8 asks for planted faults behind each equality; these are the counted sheet's."] } });
+
+  const [n, steps, side, more] = pick(text, /\| D0 the walk \| (\d+) molecules under law 5, ([\d,]+) steps: .*? are the unheard walk's; so are R1's side of ([\d.]+) Å over ([\d,]+) steps/, whose);
+  const [least, most, low, high] = pick(text, /cost ([\d.]+) to ([\d.]+) ms of processor a step of ([\d.]+) to ([\d.]+) ms/, whose);
+  statement("counted.heard", { found, about: "the walks from which the cube's sheet is laid, heard while they are made",
+    says: "What the nuclei's motion adds is heard in the same steps from which the cube's sheet is read, and the hearing " +
+      `moves nothing: ${n} waters end ${steps} steps on the bytes of the walk that nobody hears, and so does a column of ice ` +
+      `after ${more}.`,
+    when: "Rigid waters under law 5, one box between two walls and one column of ice of " + `${side} Å a side. It is a ` +
+      "comparison of bits over those two walks and not a proof. The count is of a walk's own motions, one molecule at a time.",
+    grounds: [...run, own("control", "counted.plants"), own("mentions", "motion.counts", "the count itself")],
+    wrong_if: "node count5v.mjs test --module, run again, ends the heard walk on other bytes than the unheard one's.",
+    numbers: [num("steps heard, the box", steps.replace(",", ""), "steps"), num("steps heard, the ice", more.replace(",", ""), "steps"),
+      num("the hearing's time at the most", most, "ms of a processor a step"), num("a step's time at the least", low, "ms of a processor")],
+    native: { id: "COUNTED.md, D0", label: "the ear" },
+    use: { f12: ["premise", "The sheet of the cube and what the nuclei's motion adds to it come from one and the same walk."] } });
+
+  const [push, energy] = pick(text, /the pushes within ([\d.]+)e-10 MPa, the energies within [\d.]+e-12 kJ\/mol; ten sets with 0\.3% of scatter and a wild row: [\d.]+ MPa and ([\d.]+) kJ\/mol/, whose);
+  const [rough] = pick(text, /ten sets with 0\.3% of scatter and a wild row: ([\d.]+) MPa/, whose), [fine] = pick(text, /the energies within ([\d.]+)e-12 kJ\/mol/, whose);
+  const [meet, under] = pick(text, /within ([\d.]+)e-12 K of the functions' crossing, ([\d.]+) K under the classical front/, whose);
+  statement("counted.known", { found, about: "the program that moves the cube's sheet by the nuclei's motion, on an answer that is known",
+    says: `From rows whose answer is declared the program gives the added push back within ${plain(Number(push) * 1e-10)} MPa and the ` +
+      `added energy within ${plain(Number(fine) * 1e-12)} kJ/mol. It finds the place where ice and liquid balance ${under} K under the ` +
+      `classical one, where the declared functions cross, within ${plain(Number(meet) * 1e-12)} K.`,
+    when: `With a scatter of 0.3% and one wild row, ten sets come back within ${rough} MPa and ${energy} kJ/mol, root mean square. The ` +
+      "rows are drawn from functions of the program's own form, so the test holds the arithmetic and not the form.",
+    grounds: [...run, own("control", "counted.plants")],
+    wrong_if: "node count5v.mjs test, run again, reads one of D1 to D4 past its bar.",
+    numbers: [num("the push given back, with the scatter", rough, "MPa rms"), num("the energy given back, with the scatter", energy, "kJ/mol rms"),
+      num("the declared balance under the classical one", under, "K")],
+    native: { id: "COUNTED.md, D1 to D3", label: "the functions" },
+    use: { f12: ["premise", "The density, the boiling and the melting of the cube's water move together by one function, and by its slopes."] } });
+
+  statement("counted.runs_owed", { found, kind: "question", about: "the cube's own water with its nuclei's motion held in counts",
+    says: "How much lighter is the kernel's water, and how much sooner does it boil and melt, once the motion of its nuclei is held " +
+      "in counts at every place its sheet is laid from?",
+    when: "The runs are due under the law that every molecule answers in, near and far. The short trial that ran the line from end to " +
+      "end is no reading of water. The structure's own answer to the count is not in it.",
+    grounds: [own("rests_on", "counted.known", "the program on a known answer"), own("rests_on", "counted.heard", "the ear"),
+      own("mentions", "sheet.runs_owed", "the same runs, for the classical sheet"), file("source", kernel("briefs/COUNTED.md"), "the runs by name")],
+    wrong_if: "A record holds the counted sheet of the kernel's own water with its errors.",
+    decided_by: "count5v.mjs readings and count5v.mjs read on the units heard under law 6, with sheet5v's sheet from the counted readings.",
+    native: { id: "COUNTED.md, FD1 to FD5", label: "the runs" },
+    use: { f12: ["limit", "Until the runs are made the cube's own water is classical in its nuclei."] } });
+  link("counted.known", "led_to", "counted.runs_owed", "The program gives a declared answer back, and the kernel's own water is next.");
 }
 
 // ---- the cells' own clock and size (S5h): what a cube of water costs once its slow parts wait and a like direction is held once

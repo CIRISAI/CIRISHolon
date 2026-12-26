@@ -1,0 +1,4 @@
+exit 0: node water_runs/arms3/run4d.mjs shifts 2/4 --runs water_runs/arms3/runs
+exit 0: node water_runs/arms3/run4d.mjs shifts 1/4 --runs water_runs/arms3/runs
+exit 0: node water_runs/arms3/run4d.mjs shifts 4/4 --runs water_runs/arms3/runs
+exit 0: node water_runs/arms3/run4d.mjs shifts 3/4 --runs water_runs/arms3/runs

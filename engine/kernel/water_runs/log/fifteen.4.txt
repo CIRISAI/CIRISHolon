@@ -2,3 +2,8 @@
 40040: the way to the limit at thirteen places, 99 s
 40030: the way to the limit at thirteen places, 103 s
 40176: the way to the limit at thirteen places, 144 s
+40204: the way to the limit at thirteen places, 154 s
+40341: the way to the limit at thirteen places, 149 s
+40344: the way to the limit at thirteen places, 125 s
+40009: the way to the limit at thirteen places, 141 s
+40199: the way to the limit at thirteen places, 161 s

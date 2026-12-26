@@ -1,18 +1,18 @@
 // The Study statements of the kernel's tiers up from the hadron, one group a tier: the nucleus, the bench, the exact
 // solve of a molecule's electrons, the pair of molecules, the molecule's law, its seventh column with the fit of its
 // numbers, the law grown from the pairs that its own walk visits, three molecules solved at once, what the third adds
-// in the law of the step, a clock for each part of the force, one, two and three waters in a wider space, the law that
-// joins that space, the nuclei's motion held in counts, the chain that lays the cube's sheet from a walk, that sheet in
-// counts, and the row of the cube's clock read from the walk of its molecules. Two groups more hold the trials a tier's
-// brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only. Each
-// number is read from a module's exports, from a pinned results file or from a run's or a trial's log, and none is
-// typed here.
+// in the law of the step, a clock for each part of the force, one, two and three waters in a wider space and at that
+// space's limit, what their arms give back to a neighbour, the law that joins that space, the nuclei's motion held in
+// counts, the chain that lays the cube's sheet from a walk, that sheet in counts, and the row of the cube's clock
+// read from the walk of its molecules. Two groups more hold the trials a tier's brief stands on: one pair of
+// molecules solved from end to end, and the fit of the law's numbers. Code only. Each number is read from a module's
+// exports, from a pinned results file or from a run's or a trial's log, and none is typed here.
 //
 // usage: node study/forward/kernel.tiers_up/make_records.mjs [options]
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
-//                   wide, limit, joined, motion, sheet, counted, cells, row, pair_trial and crossing_trial
+//                   wide, limit, arms, joined, motion, sheet, counted, cells, row, pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -51,6 +51,7 @@ const TIER = {
   looks: { make: looks, module: "kernel_s5o.wasm", tag: "5o", results: "S5O_RESULTS.md" },
   wide: { make: wide, module: "kernel_s4b.wasm", tag: "4b", results: "S4B_RESULTS.md" },
   limit: { make: limit, module: "kernel_s4l.wasm", tag: "4l", results: "S4L_RESULTS.md" },
+  arms: { make: arms, module: "kernel_s4d.wasm", tag: "4d", results: "S4D_RESULTS.md" },
   joined: { make: joined, module: "kernel_s5j.wasm", tag: "5j", results: "S5J_RESULTS.md" },
   motion: { make: motion, module: "kernel_s5n.wasm", tag: "5n", results: "S5N_RESULTS.md" },
   sheet: { make: sheet, module: "kernel_s5v.wasm", tag: "5v", results: "S5V_RESULTS.md" },
@@ -2040,6 +2041,112 @@ function wide(mod) {
   link("exact.basis_owed", "led_to", "wide.water", "The question asked for the molecule without the declared basis, and a wider one closes " +
     "most of the difference.", "wide");
   link("third.waters", "led_to", "wide.three", "Three waters were solved in the minimal space, and now in a wider one.", "wide");
+}
+
+// ================================================================ what a water's arms give back: kernel_s4d.wasm
+// The numbers are S4D_RESULTS.md's, which run4d.mjs and gate4d.mjs print from the solves in s4d_runs.
+function arms(mod) {
+  const whose = TIER.arms.results, told = results("arms").replaceAll("−", "-"), found = since(kernel(whose), TODAY);
+  checks("arms", found);
+  const res = file("run", kernel(whose), "the record of the solves"), wasm = file("run", mod, "the module that finds the counts");
+  const kept = file("run", kernel("arms4d.json"), "the function, the shares and the held water, formed from the solves");
+  const run = [res, file("run", kernel("run4d.mjs"), "the program that solves and prints them"), kept, wasm, own("control", "arms.bits")];
+  const bare = (x) => x.replace("-", "");
+  const HELD = "The arms and the angle are held in their lowest count, and the slow bodies stand still.";
+
+  const lean = path.join(ROOT, "lean/CIRISHolon/Fast.lean");
+  if (fs.existsSync(lean)) statement("arms.floor", { found: since(lean, TODAY), kind: "proof",
+    about: "lean/CIRISHolon/Fast.lean slow_never_negative, length_moves_less, floor, held",
+    says: "Slow bodies walked on the lowest count of the fast ones have an energy that is a floor of the whole's. A whole whose fast " +
+      "part does not turn as the slow bodies move meets that floor.",
+    when: "The places of the slow bodies and the states of the fast ones are finite in number. The slow motion's own energy is a sum of " +
+      "squares of differences between places. The theorem says nothing of how far over the floor a given liquid stands.",
+    grounds: [file("proof", lean, "slow_never_negative, length_moves_less, floor and held, with no sorry; the axioms are propext, " +
+      "Classical.choice and Quot.sound")],
+    wrong_if: "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+    native: { id: "floor", label: "CIRISHolon.Fast" },
+    use: { f12: ["premise", "Why the cube's waters can hold their arms in the lowest count and still answer a neighbour."] } });
+
+  const one = (what) => pick(told, new RegExp(`\\| (?:\\*\\*)?${what}(?:\\*\\*)? \\| (?:\\*\\*)?([\\d.]+) Å(?:\\*\\*)? \\| (?:\\*\\*)?([\\d.]+)°(?:\\*\\*)? \\| (?:\\*\\*)?(\\d+)(?:\\*\\*)? \\| (?:\\*\\*)?(\\d+), (\\d+)(?:\\*\\*)? \\|`), whose);
+  const at = one("at the limit"), narrow = one("aug-cc-pVDZ"), real = one("real water");
+  const [short] = pick(told, /There an arm rests ([\d.]+) bohr shorter than aug-cc-pVDZ puts it/, whose);
+  const [dipole, rigid] = pick(told, /a water's dipole is (\d+\.\d+) D, where rigid it is (\d+\.\d+)/, whose);
+  statement("arms.water", { found, about: "one water at the limit of its electrons' space, with its arms in their count",
+    says: `The kernel's own water rests with its hydrogens ${at[0]} Å from the oxygen and ${at[1]} degrees apart. Its arms and its angle ring ` +
+      `at ${at[3]}, ${at[4]} and ${at[2]} a centimetre.`,
+    when: `The measured molecule has ${real[0]} Å, ${real[1]} degrees, and ${real[3]}, ${real[4]} and ${real[2]}. The energies are coupled ` +
+      `cluster's with single and double excitations and the triples by perturbation, each oxygen's inner pair held, at 196 places of the ` +
+      `arms and the angle, and two spaces carry them to their limit. The masses are the nuclei's counts, 16, 1 and 1. No number of real ` +
+      `water is read by the solves.`,
+    grounds: [...run, own("rests_on", "wide.water", "the same molecule in the narrower space"), own("rests_on", "limit.bond", "the module that solves the wider space"),
+      own("rests_on", "nucleus.charge", "the charges of the three nuclei")],
+    wrong_if: "run4d.mjs lone, run again on these bytes, or another program with the same spaces and method, reads another arm, angle or colour.",
+    numbers: [num("arm at rest", at[0], "Å"), num("angle at rest", at[1], "degrees"), num("the bend", at[2], "per cm"), num("the lower stretch", at[3], "per cm"),
+      num("the upper stretch", at[4], "per cm"), num("measured arm", real[0], "Å"), num("measured angle", real[1], "degrees"), num("measured bend", real[2], "per cm"),
+      num("measured lower stretch", real[3], "per cm"), num("measured upper stretch", real[4], "per cm"), num("dipole with the arms in their count", dipole, "D"),
+      num("dipole at rest in the narrower space", rigid, "D")],
+    native: { id: "ARMS.md, choice 5", label: "the lone water" },
+    use: { f12: ["premise", "The molecule of the cube's water, near the real one in its shape and in its colours."] } });
+
+  const bond = pick(told, /A bond of ([\d.]+) kJ\/mol gains ([\d.]+), and the arm that gives it grows by ([\d.]+) Å/, whose);
+  statement("arms.bond", { found, about: "one hydrogen bond with the arms of its two waters free to answer",
+    says: `Two waters in a bond of ${bond[0]} kJ/mol gain ${bond[1]} more when their arms answer each other, and the arm that gives the bond ` +
+      `grows by ${bond[2]} Å.`,
+    when: `${HELD} A neighbour's pull lengthens an arm and softens it, so the arm's count falls. The pair is solved by coupled cluster in ` +
+      "aug-cc-pVDZ, each arm and each angle moved to both sides, and the lone water is the one at the limit of its space.",
+    grounds: [...run, fs.existsSync(lean) && own("rests_on", "arms.floor", "the count that falls is a floor of the whole"),
+      own("rests_on", "arms.water", "the water whose count falls")].filter(Boolean),
+    wrong_if: "run4d.mjs bond, run again on these bytes, reads another gain or another arm.",
+    numbers: [num("the bond, arms held", `-${bond[0]}`, "kJ/mol"), num("what the arms add", `-${bond[1]}`, "kJ/mol"), num("the giving arm grows", bond[2], "Å")],
+    native: { id: "ARMS.md, FV2", label: "one bond" },
+    use: { f12: ["premise", "What a rigid molecule leaves out of the cube's water, read at one bond."] } });
+
+  const [share, left, whole] = pick(told, /There the arms answer ([\d.]+) times what they answer in aug-cc-pVDZ, ([\d.]+) kJ\/mol rms left of ([\d.]+)/, whose);
+  const [many, most] = pick(told, /\| V5 the function \|[^|]*a bound pair left out of the (\d+) stands within ([\d.]+) kJ\/mol rms/, whose);
+  const [atLimit] = pick(told, /\| FV3 [^|]*\|[^|]*\|[^|]*\| [\d.]+: met; ([\d.]+) with the answers at the limit \|/, whose);
+  const near = pick(told, /\| 2\.7 to 2\.9 \| (\d+) \| (-[\d.]+) \| (-[\d.]+) \|/, whose);
+  statement("arms.pairs", { found, about: "what the arms of two waters answer, as one function of where they stand",
+    says: `One function of two waters' places gives what their arms answer. It is formed from ${many} solved pairs, and a bound pair left out of ` +
+      `it stands within ${atLimit} kJ/mol.`,
+    when: `The distance is a root mean square. The pairs are places of the joined law's own walk, solved by coupled cluster in aug-cc-pVDZ. On ` +
+      `twelve of them solved at the limit of their space the arms answer ${share} times as much, ${left} kJ/mol left of ${whole}, and that one ` +
+      `number carries the rest. The ${near[0]} bound pairs whose oxygens stand 2.7 to 2.9 Å apart answer ${bare(near[2])} kJ/mol in the mean, ` +
+      `on ${bare(near[1])} that they hold.`,
+    grounds: [...run, own("rests_on", "arms.water", "the water whose count falls"), own("rests_on", "joined.fit", "the law whose walk gave the places")],
+    wrong_if: "run4d.mjs form, run again on these solves and bytes, reads a larger distance.",
+    numbers: [num("a bound pair left out, at the limit", atLimit, "kJ/mol"), num("the same as solved", most, "kJ/mol"), num("pairs", many, "pairs"),
+      num("answer at the limit over the narrower space's", share, "1"), num("mean answer from 2.7 to 2.9 Å", near[2], "kJ/mol")],
+    native: { id: "ARMS.md, FV3", label: "the function" },
+    use: { f12: ["premise", "The arms' part of every pair of the cube's next law, with no new solve for a new pair."] } });
+
+  const third = pick(told, /(\w+) triples are solved with every part in the three's functions, by second order\. Their arms answer ([\d.]+) times the mean field's third, ([\d.]+) kJ\/mol rms left of ([\d.]+)\. On four of them CCSD keeps ([\d.]+) of second order's answer, so the share is (\d+\.\d+)/, whose);
+  statement("arms.third", { found, about: "what the arms of three waters answer past their pairs",
+    says: `Three waters hold what no pair of them shows, and their arms add ${third[5]} of it again.`,
+    when: `It is a mean share over 60 triples of the joined law's own walk, solved by second order with nothing borrowed. ${third[2]} kJ/mol is left ` +
+      `of ${third[3]}, root mean square, so one triple can stand off the share by that. Four of them are solved by coupled cluster too, which keeps ` +
+      `${third[4]} of second order's answer.`,
+    grounds: [...run, own("rests_on", "third.always", "no reading of the pairs gives it"), own("rests_on", "limit.third", "the solve with nothing borrowed")],
+    wrong_if: "run4d.mjs form, run again on these solves and bytes, reads another share.",
+    numbers: [num("the arms' share of a third", third[5], "1"), num("the same by second order", third[1], "1"), num("left", third[2], "kJ/mol"),
+      num("the answers themselves", third[3], "kJ/mol"), num("coupled cluster's part of second order's", third[4], "1"), num("triples", "60", "triples")],
+    native: { id: "ARMS.md, FV4", label: "the third's share" },
+    use: { f12: ["premise", "The arms' part of what a third water adds to the cube's next law."] } });
+
+  const [deep, again] = pick(told, /FV2's -([\d.]+) is read on the lone water of aug-cc-pVDZ, as it was foretold; on the lone water at its limit the same solves answer -(\d+\.\d+)/, whose);
+  statement("arms.shape", { found, about: "how far one water's arms stand from where the limit of its space puts them",
+    says: `One water's arms rest ${short} bohr shorter at the limit of its space than in the space its pairs are solved in. With that shape taken ` +
+      `in, the deepest bond gains ${again} kJ/mol from its arms and not ${deep}.`,
+    when: `The longer arm of the narrower space makes a pair and a third a little too strong, and the kernel takes that off in the arms' answer, ` +
+      `whose lone water stands at the limit. At the limit the arm is ${at[0]} Å, still over the measured ${real[0]}.`,
+    grounds: [...run, own("rests_on", "arms.water", "the shape at the limit"), own("rests_on", "arms.bond", "the bond it is read on")],
+    wrong_if: "run4d.mjs lone and bond, run again on these bytes, read another arm or another gain.",
+    numbers: [num("the arm is shorter by", short, "bohr"), num("gain on the lone water at its limit", `-${again}`, "kJ/mol"),
+      num("gain on the narrower space's", `-${deep}`, "kJ/mol")],
+    native: { id: "ARMS.md, choice 5", label: "the shape" },
+    use: { f12: ["premise", "The cube's next law holds its waters with arms that stand where the space's limit puts them."] } });
+  link("limit.shape_owed", "led_to", "arms.shape", "The question asked where the limit puts the arms, and what the pairs and the thirds lose by it.", "arms");
+  link("limit.shape_owed", "led_to", "arms.third", "The thirds' answer is read on the water whose arms stand at the limit.", "arms");
+  link("arms.bond", "led_to", "arms.pairs", "The same moves on every pair of the walk that was kept.", "arms");
 }
 
 // ================================================================ a pair at its space's limit, a third with nothing borrowed: kernel_s4l.wasm

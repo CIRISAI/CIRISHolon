@@ -21,9 +21,11 @@ it is reported here.
 | W3 | the charges' reach | a charge pulls past the walk's edge, and the cloud round a molecule answers it | `FieldCloud.lean` | the cloud is in the kernel, S5j, and holds a liquid 29 MPa too tightly; on trial a sum over waves gives back what it leaves out |
 | W4 | the nuclei's motion | heat held in counts and not as a classical body holds it | none in the tree | in the kernel, S5n; its runs wait for the wires above them |
 | W5 | four waters and more | what is left when pairs and thirds are taken out | `Bodies.lean` | on trial the bending shared by all neighbours holds it: 160 fours of the liquid miss by 0.07 ± 0.22 kJ/mol a molecule |
-| W6 | the arms' answer | a molecule's arms lengthen where a neighbour pulls | none in the tree | typed in the kernel, `briefs/ARMS.md`; its solves are running |
+| W6 | the arms' answer | a molecule's arms lengthen where a neighbour pulls | `Fast.lean` | in the kernel: S4d solves it on 120 pairs and 60 triples; the next law walks it |
 | W7 | the space's own limit | what a space wider than 41 functions a molecule still adds | `KeptSpace.lean`, `Squares.lean` | in the kernel: S4l solves every pair and third of law 5's map at its limit; the next law walks them |
 | W8 | the third at a distance | the far pull's own third, and a nearer form of what close waters add | none in the tree | named, on trial |
+| W9 | the wall | what two waters hold where they are pushed closer than a map's walk reached | none in the tree | 104 places are solved by the kernel; the next law holds them |
+| W10 | the molecule's own shape | an arm 0.0103 bohr shorter, at the limit of its space | none in the tree | in the kernel: S4d's lone water rests there, and the arms' answer carries it to the pairs and the thirds |
 
 ## 2. The waters
 

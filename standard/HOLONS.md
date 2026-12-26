@@ -10,6 +10,7 @@
 | `cosmos.frame_join` | the frame's walk joined to dark energy and the neutrino masses | measured | rung | measured | cosmos.frame_walk (context) | joining_ratio_at_fixed_inputs/staked_band: staked_band (2 relative) | bound, realised, 1.92861 relative for staked_band | holds | `2513066c4646038c…` |
 | `cosmos.frame_walk` | the frame's own walk: two step orders on frames of fixed duration | measured | rung | measured | cosmos.frame (context) | order_difference_fixed_duration_walk/predicted_coefficient: predicted_coefficient (0.1 relative) | bound, realised, 0.00478934 relative for predicted_coefficient | holds | `f6f0565a18fbcbd4…` |
 | `cosmos.ledger_wager` | the cosmological rung | wager | recorded | declared | nothing | none | none | holds | `951d6d3141a64429…` |
+| `kernel.arms_answer` | what a water's two arms and its bend give back to a neighbour, in the kernel | measured | rung | computed | kernel.limit_solve (context), kernel.wide_solve (context), kernel.third_solve (context), kernel.nucleus_count (context), tiers.chemistry (context) | state/referee: referee (exact); springs/closed_form: closed_form (1e-09 absolute); turned/the_turn: the_turn (1e-06 absolute); function/left_out: left_out (0.15 absolute); all: referee (exact), closed_form (1e-09 absolute), the_turn (1e-06 absolute), left_out (0.15 absolute) | bound, realised, 0 bits for referee; bound, realised, 5e-12 absolute for closed_form; bound, realised, 6.4e-10 absolute for the_turn; bound, realised, 0.128 absolute for left_out | holds | `43edb77c0fc5e4d3…` |
 | `kernel.electron_solve` | a molecule's electrons, solved whole in the kernel | measured | rung | computed | kernel.nucleus_count (context), tiers.chemistry (context) | state/referee: referee (exact); energy/engine: engine (1e-09 absolute); energy/matrix: matrix (1e-09 absolute); shape/stationary: stationary (1e-08 absolute); all: referee (exact), engine (1e-09 absolute), matrix (1e-09 absolute), stationary (1e-08 absolute) | bound, realised, 0 bits for referee; bound, realised, 9.7e-13 absolute for engine; bound, realised, 1.4e-13 absolute for matrix; bound, realised, 7.5e-11 absolute for stationary | holds | `4f1078da668e934a…` |
 | `kernel.limit_solve` | two waters at the limit of their electrons' space, and a third with nothing borrowed, in the kernel | measured | rung | computed | kernel.wide_solve (context), kernel.third_solve (context), kernel.pair_solve (context), kernel.nucleus_count (context), tiers.chemistry (context) | state/referee: referee (exact); bond/two_ways: two_ways (0.3 absolute); turned/the_turn: the_turn (0.03 absolute); three/far_apart: far_apart (0.001 absolute); all: referee (exact), two_ways (0.3 absolute), the_turn (0.03 absolute), far_apart (0.001 absolute) | bound, realised, 0 bits for referee; bound, realised, 0.253 absolute for two_ways; bound, realised, 0.0046 absolute for the_turn; bound, realised, 4.3e-08 absolute for far_apart | holds | `ffa6eb7a908515d9…` |
 | `kernel.motion_count` | the nuclei's motion held in counts, read on the walk's own spectrum | measured | rung | computed | kernel.water_grown (context), kernel.nucleus_count (context), tiers.chemistry (context) | state/referee: referee (exact); spectrum/one_frequency: one_frequency (0.005 relative); push/pushes: pushes (0.04 relative); turn/free_turning: free_turning (0.005 absolute); all: referee (exact), one_frequency (0.005 relative), pushes (0.04 relative), free_turning (0.005 absolute) | bound, realised, 0 bits for referee; bound, realised, 0.0021 relative for one_frequency; bound, realised, 0.022 relative for pushes; bound, realised, 0.0012 absolute for free_turning | holds | `db929545d638cec6…` |
@@ -105,7 +106,7 @@
 | `twin.wm_presence` | the twin's layer wm-presence | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `765bc7d82f930a2a…` |
 | `twin.wm_uneven` | the twin's layer wm-uneven | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `1dbf8a4e8d2f2d09…` |
 
-100 declarations: 6 catalogue, 4 declared, 2 illustration, 44 measured, 43 simulated, 1 wager, and 4 statements that are not declarations of a holon (cuts and stakes).
+101 declarations: 6 catalogue, 4 declared, 2 illustration, 45 measured, 43 simulated, 1 wager, and 4 statements that are not declarations of a holon (cuts and stakes).
 
 ## Reads
 
@@ -119,6 +120,11 @@
 | `cosmos.frame` | order_difference_fixed_count_ladder/frame_order_statement_fixed_count | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | frame_order_statement_fixed_count | none | single |
 | `cosmos.frame_join` | joining_ratio_at_fixed_inputs/staked_band | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | staked_band | none | single |
 | `cosmos.frame_walk` | order_difference_fixed_duration_walk/predicted_coefficient | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | predicted_coefficient | none | single |
+| `kernel.arms_answer` | state/referee | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee | none | single |
+| `kernel.arms_answer` | springs/closed_form | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | closed_form | none | single |
+| `kernel.arms_answer` | turned/the_turn | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | the_turn | none | single |
+| `kernel.arms_answer` | function/left_out | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | left_out | none | single |
+| `kernel.arms_answer` | all | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee, closed_form, the_turn, left_out | not_stated | not_measured |
 | `kernel.electron_solve` | state/referee | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee | none | single |
 | `kernel.electron_solve` | energy/engine | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | engine | none | single |
 | `kernel.electron_solve` | energy/matrix | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | matrix | none | single |
@@ -317,6 +323,8 @@
 - `cosmos.frame_walk`: The washout 50 to 60 stake (running, blind).
 - `cosmos.ledger_wager`: What 'DESI DR3 fires' means: the threshold is not stated anywhere in this repository. Until it is, this kill points at a condition held elsewhere.
 - `cosmos.ledger_wager`: TIERS.md section 4, as merged 2026-11-29, now says DESI DR3 can neither kill nor support the wager at the Landauer size and that the one-portion ledger's sharpest kill does not apply to two portions; its live kill is the STAKED, UNREAD bound on the equation of state's departure from a constant (about 0.03). The kill text above predates that and is kept as dated; reconciling it is the owner's.
+- `kernel.arms_answer`: The law of the step formed with the arms' answer in its pairs and thirds.
+- `kernel.arms_answer`: One water in a third space, with its inner electrons, which the arm's last 0.0066 bohr waits for.
 - `kernel.electron_solve`: A basis whose numbers come from the tier below, or one large enough that its shape no longer moves.
 - `kernel.electron_solve`: The pair of molecules, solved the same way, which the molecule's law is read from.
 - `kernel.limit_solve`: The law of the step formed from the shifted pairs and thirds.

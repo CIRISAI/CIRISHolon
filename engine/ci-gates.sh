@@ -752,6 +752,20 @@ cargo run -q --release -p holon-kernel-ref --example pin4l 2>/dev/null >/dev/nul
   && ok "the kernel, S4l: the committed kernel_s4l.wasm meets the referee's pins (pins4l.sha256; S4l 7 gates, the 24 pairs of the map and the cost a quiet-machine run)" \
   || no "the kernel, S4l: the committed kernel_s4l.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4l; cd kernel; sha256sum -c pins4l.sha256; node gate4l.mjs)"
 
+# S4d (2026-12-26, build mode; kernel/briefs/ARMS.md): one water's two arms and its bend held in their lowest count,
+# what that count loses to one neighbour and to two, and the answers of 120 pairs as one function of the two places. A
+# build, with no stake (kernel/S4D_RESULTS.md; standard/registry/kernel.arms_answer.json). The referee's V0 is in the
+# holon-kernel-ref tests above. pin4d writes pins4d.json again; pins4d.sha256 holds it, the fragments and the module,
+# kernel_s4d.wasm, which kernel/build_s4d.sh builds: 85,645 bytes, 24,380 pages. gate4d.mjs reads seven tests: the
+# records by bits, the refusals, the regime, known levels, no pull and a turn, the net, and the function over the
+# solves that s4d_runs keeps. --no-cost leaves the times out.
+cargo run -q --release -p holon-kernel-ref --example pin4d 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins4d.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate4d.mjs --no-cost 2>/dev/null | grep -Eq '^S4d kernel gates: 7/7 \([0-9]+ records\)$'); } \
+  && ok "the kernel, S4d: the committed kernel_s4d.wasm meets the referee's pins (pins4d.sha256; S4d 7 gates, the solves of the pairs and triples kept in s4d_runs)" \
+  || no "the kernel, S4d: the committed kernel_s4d.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4d; cd kernel; sha256sum -c pins4d.sha256; node gate4d.mjs --no-cost)"
+
 # S5n (2026-12-26, build mode; kernel/briefs/COUNT.md): the nuclei's motion held in counts. The walk is heard, not
 # touched: six motions a molecule, their last 256 readings, how each agrees with itself later, and from that the share
 # of the heat at each frequency; u_count weighs each share by its count over the classical heat. A build, with no stake

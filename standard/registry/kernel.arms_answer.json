@@ -1,0 +1,431 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.arms_answer",
+  "name": "what a water's two arms and its bend give back to a neighbour, in the kernel",
+  "plain": "A water's two arms and its bend stand in their lowest quantum count. A neighbour pulls an arm, the arm grows and softens, and that count falls, so the pair holds more. S4d solves one water at 196 places of its arms and its angle and finds its lowest count. Then it moves each arm and each angle of a pair, or of three waters, and reads how far the count falls. The answers of 120 pairs form one function of the two places. The one water stands at the limit of its electrons' space, where it rings within 8 per centimetre of real water, and no number of real water is read.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "one, two or three sets of nuclei with their electrons, each water's arms and angle on seven places a coordinate, and the ten lowest counts of one water",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s4d.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.limit_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.wide_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.third_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.nucleus_count",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S4D_RESULTS.md",
+      "quote": "**A neighbour pulls an arm, the arm grows and softens, and the pair holds more.** The kernel solves one water at 196"
+    },
+    {
+      "path": "engine/kernel/S4D_RESULTS.md",
+      "quote": "Then it moves each arm and each angle of a pair and reads how far that count falls."
+    },
+    {
+      "path": "engine/kernel/S4D_RESULTS.md",
+      "quote": "There an arm rests 0.0103 bohr shorter than aug-cc-pVDZ puts it, and one water rings as real water does within 8 cm⁻¹"
+    },
+    {
+      "path": "engine/kernel/S4D_RESULTS.md",
+      "quote": "Three waters hold what no pair shows, and their arms answer to that too."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the levels of a line and of a water, the answers of a pair and a third, and the function, that stand after a call"
+    },
+    {
+      "id": "springs",
+      "reads": "the lowest count of three springs"
+    },
+    {
+      "id": "turned",
+      "reads": "the arms' answer to the same bond, turned, exchanged and its hydrogens renamed"
+    },
+    {
+      "id": "function",
+      "reads": "a pair's answer as the function gives it from the other pairs' answers"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/ARMS.md",
+            "quote": "the referee's own checks; the module equals its pins at every record; refusals; no imports; memory"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the levels, widths, answers and the function's numbers, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4d.json, by holon-kernel-ref's examples/pin4d.rs)",
+            "over": "every record of five scripts: 267 records of 42 fields"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "springs/closed_form",
+      "readers": [
+        {
+          "id": "closed_form",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/ARMS.md",
+            "quote": "three springs give `½ħΣω` within 1e-9 hartree, Morse's curve its closed form within 1e-7"
+          },
+          "budget": {
+            "quantity": "the lowest level of three springs less half of what they swing with, in hartree",
+            "bound": 1e-9,
+            "unit": "absolute"
+          },
+          "reads": [
+            "springs"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "turned/the_turn",
+      "readers": [
+        {
+          "id": "the_turn",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/ARMS.md",
+            "quote": "no pull answers 0 by bits; a pair turned or exchanged, a third with a far water: 1e-6 kJ/mol"
+          },
+          "budget": {
+            "quantity": "a bond's answer less the same bond's turned, exchanged and renamed, in kJ/mol, the largest",
+            "bound": 0.000001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "turned"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "function/left_out",
+      "readers": [
+        {
+          "id": "left_out",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/ARMS.md",
+            "quote": "a bound pair left out of the 120 stands within 0.15 kJ/mol rms; a far pair answers as its charges"
+          },
+          "budget": {
+            "quantity": "a bound pair's answer less the function's, formed without that pair, in kJ/mol, the root of the mean square",
+            "bound": 0.15,
+            "unit": "absolute"
+          },
+          "reads": [
+            "function"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/ARMS.md",
+            "quote": "the referee's own checks; the module equals its pins at every record; refusals; no imports; memory"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the levels, widths, answers and the function's numbers, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4d.json, by holon-kernel-ref's examples/pin4d.rs)",
+            "over": "every record of five scripts: 267 records of 42 fields"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "closed_form",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/ARMS.md",
+            "quote": "three springs give `½ħΣω` within 1e-9 hartree, Morse's curve its closed form within 1e-7"
+          },
+          "budget": {
+            "quantity": "the lowest level of three springs less half of what they swing with, in hartree",
+            "bound": 1e-9,
+            "unit": "absolute"
+          },
+          "reads": [
+            "springs"
+          ]
+        },
+        {
+          "id": "the_turn",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/ARMS.md",
+            "quote": "no pull answers 0 by bits; a pair turned or exchanged, a third with a far water: 1e-6 kJ/mol"
+          },
+          "budget": {
+            "quantity": "a bond's answer less the same bond's turned, exchanged and renamed, in kJ/mol, the largest",
+            "bound": 0.000001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "turned"
+          ]
+        },
+        {
+          "id": "left_out",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/ARMS.md",
+            "quote": "a bound pair left out of the 120 stands within 0.15 kJ/mol rms; a far pair answers as its charges"
+          },
+          "budget": {
+            "quantity": "a bound pair's answer less the function's, formed without that pair, in kJ/mol, the root of the mean square",
+            "bound": 0.15,
+            "unit": "absolute"
+          },
+          "reads": [
+            "function"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S4d on its own module, with the solves of kernel_s4b.wasm and kernel_s4l.wasm: nuclei at rest at the places of a water's arms and angle; pairs by CCSD(T) and thirds by second order in aug-cc-pVDZ, each oxygen's inner pair held; the lone water and twelve pairs carried on to the limit of their space by the cube rule; masses 16, 1 and 1; binary64, one operation at a time; the runs of 2026-12-26 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4D_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "cfd008ed86692f4ddd3e1596e6b310418f07944fab25bc19cf4f5eb9b40d3bf7"
+          },
+          "quote": "equal to the pins, 42 fields a record; 33 of S4b's own calls as they stand"
+        },
+        {
+          "gate": "the kernel, S4d: the committed kernel_s4d.wasm meets the referee's pins (pins4d.sha256; S4d 7 gates, the solves of the pairs and triples kept in s4d_runs)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "springs/closed_form",
+        "of": "reader",
+        "reader": "closed_form"
+      },
+      "bound": {
+        "value": 5e-12,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4D_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "cfd008ed86692f4ddd3e1596e6b310418f07944fab25bc19cf4f5eb9b40d3bf7"
+          },
+          "quote": "three springs 5.0e-12 hartree off, bar 1e-9; Morse 1.9e-11, bar 1e-7"
+        },
+        {
+          "gate": "the kernel, S4d: the committed kernel_s4d.wasm meets the referee's pins (pins4d.sha256; S4d 7 gates, the solves of the pairs and triples kept in s4d_runs)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "turned/the_turn",
+        "of": "reader",
+        "reader": "the_turn"
+      },
+      "bound": {
+        "value": 6.4e-10,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4D_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "cfd008ed86692f4ddd3e1596e6b310418f07944fab25bc19cf4f5eb9b40d3bf7"
+          },
+          "quote": "a bond turned, exchanged and renamed moves by 6.4e-10 kJ/mol at the most, bar 1e-6"
+        },
+        {
+          "gate": "the kernel, S4d: the committed kernel_s4d.wasm meets the referee's pins (pins4d.sha256; S4d 7 gates, the solves of the pairs and triples kept in s4d_runs)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "function/left_out",
+        "of": "reader",
+        "reader": "left_out"
+      },
+      "bound": {
+        "value": 0.128,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4D_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "cfd008ed86692f4ddd3e1596e6b310418f07944fab25bc19cf4f5eb9b40d3bf7"
+          },
+          "quote": "a bound pair left out of the 120 stands within 0.128 kJ/mol rms, bar 0.15"
+        },
+        {
+          "gate": "the kernel, S4d: the committed kernel_s4d.wasm meets the referee's pins (pins4d.sha256; S4d 7 gates, the solves of the pairs and triples kept in s4d_runs)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants4d.mjs, one edit each; a fault is caught when a test that is green with no fault is red",
+      "planted": 20,
+      "caught": 20,
+      "evidence": [
+        {
+          "path": "engine/kernel/S4D_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "cfd008ed86692f4ddd3e1596e6b310418f07944fab25bc19cf4f5eb9b40d3bf7"
+          },
+          "quote": "`node plants4d.mjs`, 20 of 20 planted faults caught, the text without a fault green"
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "answer_of_the_deepest_bond": {
+      "value": -0.4,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4D_RESULTS.md",
+        "quote": "A bond of 20.95 kJ/mol gains 0.40, and the arm that gives it grows by 0.0062 Å."
+      }
+    },
+    "answer_at_the_limit_over_the_narrower_space": {
+      "value": 1.206,
+      "unit": "1",
+      "source": {
+        "path": "engine/kernel/S4D_RESULTS.md",
+        "quote": "There the arms answer 1.206 times what they answer in aug-cc-pVDZ, 0.056 kJ/mol rms left of 0.550"
+      }
+    },
+    "arm_of_one_water_at_rest": {
+      "value": 0.9611,
+      "unit": "Å",
+      "source": {
+        "path": "engine/kernel/S4D_RESULTS.md",
+        "quote": "| **at the limit** | **0.9611 Å** | **104.10°** | **1601** | **3652, 3748** |"
+      }
+    },
+    "symmetric_stretch_of_one_water": {
+      "value": 3652,
+      "unit": "cm^-1",
+      "source": {
+        "path": "engine/kernel/S4D_RESULTS.md",
+        "quote": "| **at the limit** | **0.9611 Å** | **104.10°** | **1601** | **3652, 3748** |"
+      }
+    },
+    "bend_of_one_water": {
+      "value": 1601,
+      "unit": "cm^-1",
+      "source": {
+        "path": "engine/kernel/S4D_RESULTS.md",
+        "quote": "| **at the limit** | **0.9611 Å** | **104.10°** | **1601** | **3652, 3748** |"
+      }
+    },
+    "dipole_with_the_arms_in_their_count": {
+      "value": 1.8521,
+      "unit": "D",
+      "source": {
+        "path": "engine/kernel/S4D_RESULTS.md",
+        "quote": "With its arms in their count a water's dipole is 1.8521 D, where rigid it is 1.8584."
+      }
+    }
+  },
+  "not_claimed": [
+    "Any reading of a liquid or of ice, and any heat of boiling.",
+    "Arms that walk, or a longer arm that turns the water.",
+    "A third's answer at the limit of its space.",
+    "An arm at real water's own length: at the limit it rests 0.0066 bohr longer."
+  ],
+  "owed": [
+    "The law of the step formed with the arms' answer in its pairs and thirds.",
+    "One water in a third space, with its inner electrons, which the arm's last 0.0066 bohr waits for."
+  ]
+}

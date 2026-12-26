@@ -1,0 +1,8 @@
+triple 20005: 0.00 kJ/mol, its arms answer -0.074; 82 s
+triple 20017: 0.00 kJ/mol, its arms answer 0.079; 69 s
+triple 20029: 0.00 kJ/mol, its arms answer -0.243; 69 s
+triple 20041: 0.00 kJ/mol, its arms answer -0.502; 104 s
+triple 20053: 0.00 kJ/mol, its arms answer 0.016; 75 s
+triple 20065: 0.00 kJ/mol, its arms answer -0.555; 74 s
+triple 20077: 0.00 kJ/mol, its arms answer -0.054; 86 s
+triple 20089: 0.00 kJ/mol, its arms answer -0.005; 69 s

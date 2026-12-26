@@ -58,6 +58,9 @@ pub mod phase;
 // S5f (kernel/briefs/FLOW.md): mass, energy and momentum moved between composites as whole numbers, each
 // composite's state read through `phase`. It reads none of the fields below.
 pub mod flow;
+// S5h (kernel/briefs/CELLS.md, B2 to B8): the beat on that flow, its looks and its fold. It reads none of the fields
+// below.
+pub mod beat5;
 // S5k (kernel/briefs/BENCH.md): the bench on the window's molecules. A child module, so that it reads and writes
 // the fields below as `k_*` reads and writes the kernel's memory. No function of the step is changed by it.
 pub mod bench;

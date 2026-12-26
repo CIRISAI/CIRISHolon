@@ -1,0 +1,559 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.water_cells",
+  "name": "the clock and the size that the cube's water reads for its own cells",
+  "plain": "S5h gives the cube two clocks and lets it hold a like direction once. The sound keeps its tick. Mass, energy and the push move once a beat, and three looks at the cube, set against what the reader asks to see, say how long a beat is. Where every cell is its neighbour's equal to the last bit, the box holds one slice for all of them. Still water, waves, freezing, boiling and the thaw at 27 cells a side then take the host 0.0002 to 0.0027 s for a second of the water. Ice VI, ice VII, the triple point and the one fluid gain little, and their bar of real time is missed.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the flow's box, up to 27 composites a side of about 1 cm, held whole or as one slice of a like direction; its amounts, energies and momenta as whole numbers; 61 pages of looks and of the sound's walk; the reader's three bars",
+    "unit_log10_m": -2
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5h.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_sheet",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_flow",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_phases",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_looks",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5H_RESULTS.md",
+      "quote": "is S5v's module with the beat, `src_s5h/9h_beat5.wat`, and a fork of its flow, `src_s5h/9f_flow5.wat`. With no beat made it gives S5v's bits."
+    },
+    {
+      "path": "engine/kernel/S5H_RESULTS.md",
+      "quote": "**The third look gives the cube a clock.** At 27 composites a side, held whole, a beat takes 5.7 to 7.2 ticks in the wave, the freezing, the boiling and under a medium let down"
+    },
+    {
+      "path": "engine/kernel/S5H_RESULTS.md",
+      "quote": "**The fold is worth more.** Where a direction tells nothing the box holds one slice of it, to the bit."
+    },
+    {
+      "path": "engine/kernel/S5H_RESULTS.md",
+      "quote": "**In four of nine scripts little or nothing is gained, and FH1 is missed there.**"
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what a call returns, every cell, count, account and ledger of the box, folded or not, the beat's head and the state's digest after it is opened"
+    },
+    {
+      "id": "sums",
+      "reads": "the five ledgers of mass, of energy and of momentum along three ways, summed by the gate from the kernel's memory"
+    },
+    {
+      "id": "one_tick",
+      "reads": "the temperature and the density of a composite after 500 beats of one tick, beside the older flow's ticks"
+    },
+    {
+      "id": "picked",
+      "reads": "the temperature of the wet composites after a stretch at the beat the kernel picks, beside the older flow's at every tick"
+    },
+    {
+      "id": "picked_density",
+      "reads": "the density of the wet composites after the same stretches"
+    },
+    {
+      "id": "opened",
+      "reads": "the kept arrays and the accounts of a box that was folded, moved and opened"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/CELLS.md",
+            "quote": "the module equals its pins at every record; the files are the bytes `pins5h.sha256` lists; S5v's gate is green on it but for its export list and its pages"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the cells, the counts, the accounts, the ledgers, the head and the digest, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5h.json, by holon-kernel-ref's examples/pin5h.rs)",
+            "over": "every record of 37 scripts: 157 records over 4,006 steps"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "sums/gate",
+      "readers": [
+        {
+          "id": "gate",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/CELLS.md",
+            "quote": "the gate sums the five from memory: 0 after every beat, folded and opened"
+          },
+          "budget": {
+            "quantity": "a ledger summed from memory, in the kernel's whole units, against 0",
+            "agrees_with": "0, what a ledger with nothing lost reads",
+            "over": "2,648 places, 1,062 of them on a folded box and its whole"
+          },
+          "reads": [
+            "sums"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "one_tick/older_flow",
+      "readers": [
+        {
+          "id": "older_flow",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/CELLS.md",
+            "quote": "500 beats of `m` = 1 from `wave9` and `freeze9`: every composite within 0.05 K and 0.5 kg/m³ of S5f"
+          },
+          "budget": {
+            "quantity": "a composite's temperature after 500 beats of one tick less the older flow's, in kelvin: the largest over the wave and the freezing",
+            "bound": 0.05,
+            "unit": "absolute"
+          },
+          "reads": [
+            "one_tick"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "picked/older_flow_at_its_tick",
+      "readers": [
+        {
+          "id": "older_flow_at_its_tick",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/CELLS.md",
+            "quote": "FH2 the pick against S5f, part 2's scenes of real water, unfolded, root mean square"
+          },
+          "budget": {
+            "quantity": "the root mean square over the wet composites of the temperature at the picked beat less the older flow's, in kelvin: the largest of eight stretches",
+            "bound": 0.3,
+            "unit": "absolute"
+          },
+          "reads": [
+            "picked"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "picked_density/older_flow_in_density",
+      "readers": [
+        {
+          "id": "older_flow_in_density",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/CELLS.md",
+            "quote": "FH2 the pick against S5f, part 2's scenes of real water, unfolded, root mean square"
+          },
+          "budget": {
+            "quantity": "the root mean square over the wet composites of the density at the picked beat less the older flow's, over its bar, 4 kg/m³ for boiling with steam on the floor and 1 for the rest: the largest of eight stretches",
+            "bound": 1,
+            "unit": "relative"
+          },
+          "reads": [
+            "picked_density"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "opened/whole_box",
+      "readers": [
+        {
+          "id": "whole_box",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/CELLS.md",
+            "quote": "folded, beaten and opened, every kept array and account is the unfolded run's by bits"
+          },
+          "budget": {
+            "quantity": "the kept arrays, the accounts, the counts and the bases of a box folded, beaten, broken by calls and opened, against those of the same box held whole",
+            "agrees_with": "the same box beaten whole, never folded",
+            "over": "43 arrays and 33 accounts in the freezing, the boiling and the wave"
+          },
+          "reads": [
+            "opened"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/CELLS.md",
+            "quote": "the module equals its pins at every record; the files are the bytes `pins5h.sha256` lists; S5v's gate is green on it but for its export list and its pages"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the cells, the counts, the accounts, the ledgers, the head and the digest, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5h.json, by holon-kernel-ref's examples/pin5h.rs)",
+            "over": "every record of 37 scripts: 157 records over 4,006 steps"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "gate",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/CELLS.md",
+            "quote": "the gate sums the five from memory: 0 after every beat, folded and opened"
+          },
+          "budget": {
+            "quantity": "a ledger summed from memory, in the kernel's whole units, against 0",
+            "agrees_with": "0, what a ledger with nothing lost reads",
+            "over": "2,648 places, 1,062 of them on a folded box and its whole"
+          },
+          "reads": [
+            "sums"
+          ]
+        },
+        {
+          "id": "older_flow",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/CELLS.md",
+            "quote": "500 beats of `m` = 1 from `wave9` and `freeze9`: every composite within 0.05 K and 0.5 kg/m³ of S5f"
+          },
+          "budget": {
+            "quantity": "a composite's temperature after 500 beats of one tick less the older flow's, in kelvin: the largest over the wave and the freezing",
+            "bound": 0.05,
+            "unit": "absolute"
+          },
+          "reads": [
+            "one_tick"
+          ]
+        },
+        {
+          "id": "older_flow_at_its_tick",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/CELLS.md",
+            "quote": "FH2 the pick against S5f, part 2's scenes of real water, unfolded, root mean square"
+          },
+          "budget": {
+            "quantity": "the root mean square over the wet composites of the temperature at the picked beat less the older flow's, in kelvin: the largest of eight stretches",
+            "bound": 0.3,
+            "unit": "absolute"
+          },
+          "reads": [
+            "picked"
+          ]
+        },
+        {
+          "id": "older_flow_in_density",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/CELLS.md",
+            "quote": "FH2 the pick against S5f, part 2's scenes of real water, unfolded, root mean square"
+          },
+          "budget": {
+            "quantity": "the root mean square over the wet composites of the density at the picked beat less the older flow's, over its bar, 4 kg/m³ for boiling with steam on the floor and 1 for the rest: the largest of eight stretches",
+            "bound": 1,
+            "unit": "relative"
+          },
+          "reads": [
+            "picked_density"
+          ]
+        },
+        {
+          "id": "whole_box",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/CELLS.md",
+            "quote": "folded, beaten and opened, every kept array and account is the unfolded run's by bits"
+          },
+          "budget": {
+            "quantity": "the kept arrays, the accounts, the counts and the bases of a box folded, beaten, broken by calls and opened, against those of the same box held whole",
+            "agrees_with": "the same box beaten whole, never folded",
+            "over": "43 arrays and 33 accounts in the freezing, the boiling and the wave"
+          },
+          "reads": [
+            "opened"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5h on S5v's module: S5f's nine scenes at up to 27 composites a side on published water's sheet; a beat of 1 to 8 ticks of the sound; the reader's bars 0.3 K, a thousandth of the density and 3% of the pressure's span; times by a processor's own clock on a machine at other work, two processes at a time; binary64 for the sound's walk and whole numbers for the ledgers; the runs of 2026-12-26 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5H_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "1f9ce8f78ef401e69c8cd9f067ce47eaceaecc2c1c52bb49fb9ef4eefb0b328a"
+          },
+          "quote": "pins at 157 records of 37 scripts, 4,006 steps"
+        },
+        {
+          "gate": "the kernel, S5h: the committed kernel_s5h.wasm meets the referee's pins (pins5h.sha256; S5h 7 gates, the cost a quiet-machine run and red in four of its nine scenes)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "sums/gate",
+        "of": "reader",
+        "reader": "gate"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5H_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "1f9ce8f78ef401e69c8cd9f067ce47eaceaecc2c1c52bb49fb9ef4eefb0b328a"
+          },
+          "quote": "the five summed from memory are 0 at each of 2,648 places, 1,062 of them on a folded box and its whole"
+        },
+        {
+          "gate": "the kernel, S5h: the committed kernel_s5h.wasm meets the referee's pins (pins5h.sha256; S5h 7 gates, the cost a quiet-machine run and red in four of its nine scenes)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "one_tick/older_flow",
+        "of": "reader",
+        "reader": "older_flow"
+      },
+      "bound": {
+        "value": 0.000047,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5H_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "1f9ce8f78ef401e69c8cd9f067ce47eaceaecc2c1c52bb49fb9ef4eefb0b328a"
+          },
+          "quote": "500 beats of one tick: the wave within 4.7e-5 K and 4.4e-4 kg/m³ of S5f, the freezing within 1.4e-5 of each (bars 0.05 and 0.5)"
+        },
+        {
+          "gate": "the kernel, S5h: the committed kernel_s5h.wasm meets the referee's pins (pins5h.sha256; S5h 7 gates, the cost a quiet-machine run and red in four of its nine scenes)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "picked/older_flow_at_its_tick",
+        "of": "reader",
+        "reader": "older_flow_at_its_tick"
+      },
+      "bound": {
+        "value": 0.237,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5H_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "1f9ce8f78ef401e69c8cd9f067ce47eaceaecc2c1c52bb49fb9ef4eefb0b328a"
+          },
+          "quote": "| boiling with steam on the floor, 15, 61 s, 20 s | 2.3 | 0.237, 0.66 | 2.91, 9.4 | 0.080, 0.044 |"
+        },
+        {
+          "gate": "the kernel, S5h: the committed kernel_s5h.wasm meets the referee's pins (pins5h.sha256; S5h 7 gates, the cost a quiet-machine run and red in four of its nine scenes)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "picked_density/older_flow_in_density",
+        "of": "reader",
+        "reader": "older_flow_in_density"
+      },
+      "bound": {
+        "value": 0.7275,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5H_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "1f9ce8f78ef401e69c8cd9f067ce47eaceaecc2c1c52bb49fb9ef4eefb0b328a"
+          },
+          "quote": "| boiling with steam on the floor, 15, 61 s, 20 s | 2.3 | 0.237, 0.66 | 2.91, 9.4 | 0.080, 0.044 |"
+        },
+        {
+          "gate": "the kernel, S5h: the committed kernel_s5h.wasm meets the referee's pins (pins5h.sha256; S5h 7 gates, the cost a quiet-machine run and red in four of its nine scenes)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "opened/whole_box",
+        "of": "reader",
+        "reader": "whole_box"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5H_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "1f9ce8f78ef401e69c8cd9f067ce47eaceaecc2c1c52bb49fb9ef4eefb0b328a"
+          },
+          "quote": "`freeze9`, `boil9` and `wave9`, folded, beaten, broken by calls and opened: 43 arrays and 33 accounts are the whole box's by bits"
+        },
+        {
+          "gate": "the kernel, S5h: the committed kernel_s5h.wasm meets the referee's pins (pins5h.sha256; S5h 7 gates, the cost a quiet-machine run and red in four of its nine scenes)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants5h.mjs, one edit each, in the sound's walk, the push, the slow pressure, the slip, the looks, the clock, the acuity and the fold; a fault is caught when a test that is green with no fault is red",
+      "planted": 19,
+      "caught": 19,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5H_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "1f9ce8f78ef401e69c8cd9f067ce47eaceaecc2c1c52bb49fb9ef4eefb0b328a"
+          },
+          "quote": "`node plants5h.mjs --jobs 2`: 19 of 19 planted faults, and the module with no fault is green."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "ticks_a_beat_boiling_27_a_side": {
+      "value": 6.1,
+      "unit": "1",
+      "source": {
+        "path": "engine/kernel/S5H_RESULTS.md",
+        "quote": "| boiling, 27, 10.4 s, 2 s | 5 to 7, 6.1 | 0.102, 0.221 | 0.444, 1.18 | 0.525, 0.111 |"
+      }
+    },
+    "a_second_of_boiling_water_27_a_side": {
+      "value": 0.0012,
+      "unit": "s of the host",
+      "source": {
+        "path": "engine/kernel/S5H_RESULTS.md",
+        "quote": "| boiling, `boil9` | under 0.02 | 0.0012, 0.0021 | 1.45 | 1.274, 1.573 | |"
+      }
+    },
+    "a_second_of_waves_27_a_side": {
+      "value": 0.0027,
+      "unit": "s of the host",
+      "source": {
+        "path": "engine/kernel/S5H_RESULTS.md",
+        "quote": "| waves, `wave9` | under 0.04 | 0.0027, 0.0041 | 7.99 | 0.764, 0.874 | |"
+      }
+    },
+    "a_second_of_ice_vii_27_a_side": {
+      "value": 1.276,
+      "unit": "s of the host",
+      "source": {
+        "path": "engine/kernel/S5H_RESULTS.md",
+        "quote": "| ice VII, `ice7_9` | 0.3 to 0.6 | **1.276**, **2.270** | 1.19 | 2.010, 2.868 | 1.301, 2.000 |"
+      }
+    },
+    "a_composite_s_tick_at_8_a_beat": {
+      "value": 31.9,
+      "unit": "ns",
+      "source": {
+        "path": "engine/kernel/S5H_RESULTS.md",
+        "quote": "half full, 27 a side: 31.9 ns in still water, and 30.0 in the gate (said 40 to 51, bar 60)"
+      }
+    }
+  },
+  "not_claimed": [
+    "Real time in ice VI, ice VII, the triple point and the one fluid at 27 composites a side: their worst 10 s take the host 1.15, 2.27, 1.11 and 1.61 s a second of the water, over the brief's bar of 1.",
+    "The phase of a ringing sound, or that a single composite stays under the bars: they hold the root mean square.",
+    "The ledgers of a beat that a caller holds longer than the pick. Ice VII at 5 a side held at 8 leaves the sheet and opens the ledger of energy.",
+    "Anything new of water. The scenes stand on published water's sheet, and the module takes the kernel's own by the same call."
+  ],
+  "owed": [
+    "A clock that goes by place, so that one loud place does not hold the whole box.",
+    "The page's cube on this module, and the kernel's own water on it."
+  ]
+}

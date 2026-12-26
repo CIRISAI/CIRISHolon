@@ -52,6 +52,7 @@ const TIER = {
   joined: { make: joined, module: "kernel_s5j.wasm", tag: "5j", results: "S5J_RESULTS.md" },
   motion: { make: motion, module: "kernel_s5n.wasm", tag: "5n", results: "S5N_RESULTS.md" },
   sheet: { make: sheet, module: "kernel_s5v.wasm", tag: "5v", results: "S5V_RESULTS.md" },
+  cells: { make: cells, module: "kernel_s5h.wasm", tag: "5h", results: "S5H_RESULTS.md" },
   row: { make: row, trial: "s5y_runs/row", results: "ROW_RESULTS.md" },
   pair_trial: { make: pairTrial, trial: "s4p_runs/trial" },
   crossing_trial: { make: crossingTrial, trial: "s5x_runs/trial" },
@@ -2339,6 +2340,89 @@ function sheet(mod) {
     native: { id: "SHEET.md, W1 to W4", label: "the runs" },
     use: { f12: ["limit", "Until the runs are made the page's cube has published water under it."] } });
   link("sheet.known", "led_to", "sheet.runs_owed", "The program gives a known water back, and the kernel's own is next.");
+}
+
+// ---- the cells' own clock and size (S5h): what a cube of water costs once its slow parts wait and a like direction is held once
+function cells(mod) {
+  const whose = TIER.cells.results, text = results("cells").replaceAll("−", "-"), found = since(kernel(whose), TODAY);
+  checks("cells", found);
+  const res = file("run", kernel(whose), "the record of the scenes and of the times"), wasm = file("run", mod, "the module that ran");
+  const run = [res, file("run", kernel("cells5h.mjs"), "the program that sets the beat beside the older flow"), wasm, own("control", "cells.bits")];
+  const timed_ = [res, file("run", kernel("step_time5h.mjs"), "what times them"), wasm, own("control", "cells.bits")];
+  const scene = (name) => pick(text, new RegExp(`\\| ${name} \\| [^|]*?([\\d.]+) \\| ([\\d.e-]+), ([\\d.e-]+) \\| ([\\d.]+), ([\\d.]+) \\| ([\\d.]+), ([\\d.]+) \\|`), whose).map(Number);
+  const wave = scene("wave, 27, 5\\.4 s, 2 s"), cold = scene("freezing, 27, 10\\.2 s, 1\\.5 s"), hot = scene("boiling, 27, 10\\.4 s, 2 s");
+  const fall = scene("the medium let down, 27, 7\\.6 s, 2 s"), steam = scene("boiling with steam on the floor, 15, 61 s, 20 s"), four = [wave, cold, hot, fall];
+  const least = Math.min(...four.map((s) => s[0])), most = Math.max(...four.map((s) => s[0])), worst = (i) => Math.max(...four.map((s) => s[i]));
+  statement("cells.clock", { found, about: "how long the slow parts of the cube's water can wait for its sound",
+    says: `The kernel reads from three looks at the cube how long its water can move between two exchanges of mass and heat. At 27 ` +
+      `cells a side that is ${least} to ${most} ticks of the sound, and the water ends within ${worst(1).toFixed(2)} K and ` +
+      `${worst(3).toFixed(2)} kg/m³ of the same water moved at every tick.`,
+    when: `A wave, a freezing pool, a boiling pool and a medium let down, 1.5 to 2 s each, the box held whole; the distances are root ` +
+      `mean squares over the wet cells. Speed and pressure keep the sound's tick. The bars are the reader's: 0.3 K, a thousandth of ` +
+      `the density and 3% of the pressure's span. Boiling with steam on the floor, 15 cells a side, takes ${steam[0]} ticks and ends ` +
+      `within ${steam[1]} K and ${steam[3]} kg/m³ after 20 s.`,
+    grounds: [...run, own("rests_on", "looks.third", "what three looks say")],
+    wrong_if: "cells5h.mjs, run again on these bytes, ends one of these scenes farther than 0.3 K or 1 kg/m³ from the older flow.",
+    numbers: [num("ticks a beat, the wave", wave[0], "ticks"), num("freezing", cold[0], "ticks"), num("boiling", hot[0], "ticks"),
+      num("the medium let down", fall[0], "ticks"), num("the farthest in temperature", worst(1), "K"), num("the farthest in density", worst(3), "kg/m³"),
+      num("boiling with steam on the floor", steam[0], "ticks")],
+    native: { id: "CELLS.md, B3 to B6", label: "the beat and its looks" },
+    use: { f12: ["premise", "The cube's step in time is read from its own water, as the walk's is."] } });
+
+  const [places, folded] = pick(text, /the five summed from memory are 0 at each of ([\d,]+) places, ([\d,]+) of them on a folded box/, whose).map((x) => Number(x.replace(/,/g, "")));
+  const [arrays, accounts] = pick(text, /(\d+) arrays and (\d+) accounts are the whole box's by bits/, whose);
+  statement("cells.fold", { found, about: "a direction of the cube along which every cell is its neighbour's equal",
+    says: "Where every cell equals its neighbour along a direction to the last bit, the kernel holds that direction once. Opened again, " +
+      `the box is the whole box's own in ${arrays} arrays and ${accounts} accounts, by bits.`,
+    when: `Freezing, boiling and a wave at 27 cells a side, folded, moved, broken by a call and opened. Still water, freezing, boiling ` +
+      `and the thaw hold 27 cells for 19,683 and the wave 729. A held wall or a push along the direction keeps the box whole. The ` +
+      `ledgers of mass, energy and momentum summed from memory are 0 at each of ${big(places)} places, ${big(folded)} of them folded.`,
+    grounds: run, wrong_if: "gate5h.mjs, run again on these bytes, reads an array or an account that is not the whole box's.",
+    numbers: [num("arrays equal by bits", arrays, "arrays", arrays), num("accounts equal by bits", accounts, "accounts", accounts),
+      num("places with every ledger at 0", places, "places", places), num("cells held for 19,683", 27, "cells")],
+    native: { id: "CELLS.md, B7", label: "the fold" },
+    use: { f12: ["premise", "The cube's coarse cells are exact where its water is alike, so nothing is lost by them."] } });
+
+  const cost = (name) => pick(text, new RegExp(`\\| ${name} \\| [^|]+ \\| \\**([\\d.]+)\\**, \\**([\\d.]+)\\** \\| ([\\d.]+) \\|`), whose).map(Number);
+  const quick = { "still water": cost("still, `rest9`"), waves: cost("waves, `wave9`"), freezing: cost("freezing, `freeze9`"), boiling: cost("boiling, `boil9`"), "the thaw": cost("the thaw, `thaw`") };
+  const slow = { "ice VI": cost("ice VI, `ice6_9`"), "the triple point": cost("the triple point, `triple9`"), "the one fluid": cost("the one fluid, `sc9`"), "ice VII": cost("ice VII, `ice7_9`") };
+  const of = (o, i) => Object.values(o).map((x) => x[i]), BAR = 1;
+  if (Math.max(...of(quick, 1)) >= BAR || Math.min(...of(slow, 1)) <= BAR) throw new Error(`${whose}: the scenes have changed sides of the bar`);
+  statement("cells.speed", { found, what: "instrument", about: "the time that a second of the cube's water takes the host",
+    says: `Still water, waves, freezing, boiling and the thaw at 27 cells a side take the host ${Math.min(...of(quick, 0))} to ` +
+      `${Math.max(...of(quick, 0))} s for a second of the water.`,
+    when: `Seconds of one processor over 150 s of the water, with ${Math.max(...of(quick, 1))} in the worst 10 s. The machine did other ` +
+      "work beside it. Each of these scenes is alike along one direction or two, and the kernel holds such a direction once. They stand on " +
+      "published water, and the module takes the kernel's own by the same call.",
+    grounds: [...timed_, own("rests_on", "cells.clock"), own("rests_on", "cells.fold")],
+    wrong_if: "step_time5h.mjs, run again on these bytes, reads one of the five over 1 s of the host in any 10 s of the water.",
+    numbers: [...Object.entries(quick).map(([k, v]) => num(k, v[0], "s of the host a second")), num("the worst 10 s", Math.max(...of(quick, 1)), "s of the host a second")],
+    native: { id: "CELLS.md, FH1", label: "cost" },
+    use: { f12: ["background", "The cube's water runs far under its own time where the scene has a like direction."] } });
+  statement("cells.slow", { found, what: "instrument", about: "the scenes of the cube that the cells' clock does not free",
+    says: `Ice VI, ice VII, the triple point and the one fluid at 27 cells a side miss the bar of ${BAR} s of the host a second of the ` +
+      `water: their worst 10 s read ${Object.values(slow).map((x) => x[1]).sort((a, b) => a - b).map((x) => x.toFixed(2)).join(", ").replace(/, ([^,]*)$/, " and $1")}.`,
+    when: `Over 150 s ice VII takes ${slow["ice VII"][0]} and the other three ${Math.min(...of(slow, 0).filter((x) => x < BAR))} to ` +
+      `${Math.max(...of(slow, 0).filter((x) => x < BAR))}. Their six walls are held, so no direction is alike, and one loud place holds ` +
+      `the whole box at ${Math.min(...of(slow, 2)).toFixed(1)} to ${Math.max(...of(slow, 2)).toFixed(1)} ticks a beat. The machine did other work beside it.`,
+    grounds: timed_, wrong_if: "step_time5h.mjs, run again on these bytes, reads all four under 1 s of the host in every 10 s of the water.",
+    numbers: Object.entries(slow).flatMap(([k, v]) => [num(k, v[0], "s of the host a second"), num(`${k}, the worst 10 s`, v[1], "s of the host a second")]),
+    native: { id: "S5H_RESULTS.md, FH1", label: "red" },
+    use: { f12: ["limit", "Four of the cube's scenes are not in real time at 27 cells a side on this machine."] } });
+  statement("cells.place_owed", { found, kind: "question", about: "a clock of the cube's cells that goes by place",
+    says: "Does a clock that goes by place, and not one for the whole box, bring ice VI, ice VII, the triple point and the one fluid under " +
+      "a second of the host for a second of the water?",
+    when: "27 cells a side with six held walls. One loud place now sets the beat of every cell. A clock by place needs a register of what " +
+      "crosses between two beats, so that the ledgers stay at 0.",
+    grounds: [own("rests_on", "cells.slow", "where the one clock holds back"), own("rests_on", "cells.clock", "the looks that would set it"),
+      file("source", kernel("briefs/CELLS.md"), "what the brief leaves out")],
+    wrong_if: "A record holds the four scenes' times with a clock by place.",
+    decided_by: "step_time5h.mjs's four scenes on a module whose beat goes by place, with every ledger at 0.",
+    native: { id: "CELLS.md, 3.1", label: "by part, not by place" },
+    use: { f12: ["limit", "Until it is answered the four scenes run behind their own time."] } });
+  link("looks.third", "led_to", "cells.clock", "The same three looks that set the walk's clocks set the cube's.", "cells");
+  link("cells.slow", "qualifies", "cells.speed", "The five fast scenes have a like direction, and these four have none.");
+  link("cells.slow", "led_to", "cells.place_owed", "One loud place holds the whole box back.");
 }
 
 // ================================================================ the row of the kernel's own water: s5y_runs/row

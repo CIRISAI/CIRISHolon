@@ -6,6 +6,10 @@
 //! the ledgers in `i128`. The two must give the same bits. Every floating number is one double formed by
 //! `+ - * /`, the square root, `floor`, `abs` and `nearest`, one operation at a time in the brief's order; every
 //! store is an `i64` whose sums wrap; an integer enters a floating expression by its own conversion.
+//!
+//! S5h (`engine/kernel/briefs/CELLS.md`, brief 24, B2) reads this flow from the outside, in `beat5.rs`: the read
+//! leaves the square of the sound's speed in `c2`, conduction's cap is `f_cap`, an eighth outside a beat, the
+//! scratch is laid by a function of its own, and the passes are open to the beat. No bit of a tick turns on it.
 
 use super::phase::{fin, Phases};
 
@@ -13,10 +17,10 @@ pub const EMPTY: u8 = 0;
 pub const SHARED: u8 = 1;
 pub const FULL: u8 = 2;
 
-const S40: f64 = 1_099_511_627_776.0;
+pub(super) const S40: f64 = 1_099_511_627_776.0;
 const S30: f64 = 1_073_741_824.0;
-const S18: f64 = 262_144.0;
-const R40: f64 = 1.0 / S40;
+pub(super) const S18: f64 = 262_144.0;
+pub(super) const R40: f64 = 1.0 / S40;
 const R30: f64 = 1.0 / S30;
 const R22: f64 = 1.0 / 4_194_304.0;
 const R18: f64 = 1.0 / S18;
@@ -33,7 +37,8 @@ const SLIP: f64 = 0.35;
 pub const TYPED: [f64; 6] = [2.2, 0.6, 0.03, 2100.0, 4186.0, 1900.0];
 /// `f_law` takes a number over 0.0 and under this one.
 pub const LAW_MAX: f64 = 1.0e6;
-const LIM: f64 = 0.125;
+/// The most of what evens a pair that conduction gives it a tick.
+pub(super) const LIM: f64 = 0.125;
 const SURF_MIN: f64 = 0.05;
 const CFL: f64 = 0.45;
 const SFLOOR: f64 = 300.0;
@@ -106,7 +111,7 @@ impl Fnv {
 /// `N(x)` of the brief: the nearest integer, ties to even; an amount of 2^62 or more, or not finite, moves
 /// nothing and is counted.
 #[inline]
-fn nn(bad: &mut i64, x: f64) -> i64 {
+pub(super) fn nn(bad: &mut i64, x: f64) -> i64 {
     if !(x.abs() < 4_611_686_018_427_387_904.0) {
         *bad += 1;
         0
@@ -128,7 +133,7 @@ fn clamp(x: f64) -> f64 {
 
 /// A pass's amounts: scratch of one tick, never read by a test.
 #[derive(Default)]
-struct Scratch {
+pub(super) struct Scratch {
     fmx: Vec<i64>,
     fmy: Vec<i64>,
     fmz: Vec<i64>,
@@ -138,9 +143,9 @@ struct Scratch {
     dpx: Vec<i64>,
     dpy: Vec<i64>,
     dpz: Vec<i64>,
-    wvx: Vec<f64>,
-    wvy: Vec<f64>,
-    wvz: Vec<f64>,
+    pub(super) wvx: Vec<f64>,
+    pub(super) wvy: Vec<f64>,
+    pub(super) wvz: Vec<f64>,
     crx: Vec<i64>,
     cry: Vec<i64>,
     crz: Vec<i64>,
@@ -152,7 +157,7 @@ struct Scratch {
     ix: Vec<i64>,
     iy: Vec<i64>,
     iz: Vec<i64>,
-    st0: Vec<u8>,
+    pub(super) st0: Vec<u8>,
 }
 
 /// The flow on its own reader.
@@ -239,7 +244,11 @@ pub struct Flow {
     /// The six numbers, in [`TYPED`]'s order, and whether they stand: with none handed `f_begin` refuses.
     pub law: [f64; 6],
     pub handed: bool,
-    s: Scratch,
+    /// S5h: the square of the sound's speed as the last read used it, and the most of what evens a pair that a pass
+    /// of conduction gives it.
+    pub c2: Vec<f64>,
+    pub f_cap: f64,
+    pub(super) s: Scratch,
     /// The referee's planted faults (`tests/kernel5f_ref.rs`): 0 none; 1 a full composite found empty books
     /// nothing; 2 the sideways carry of z momentum rounds its fourth part on its own; 3 a thin face's velocity is
     /// formed all the same; 4 the heavy phase sinks with a slip of 0.5.
@@ -329,6 +338,8 @@ impl Flow {
             lph: Vec::new(),
             law: TYPED,
             handed: true,
+            c2: Vec::new(),
+            f_cap: LIM,
             s: Scratch::default(),
             plant: 0,
         }
@@ -351,7 +362,7 @@ impl Flow {
         0
     }
 
-    fn refuse(&mut self, code: i32) -> i32 {
+    pub(super) fn refuse(&mut self, code: i32) -> i32 {
         self.refusals += 1;
         self.why = code;
         -2
@@ -359,7 +370,7 @@ impl Flow {
 
     /// The share of a composite's mass that rides its lower z face (B1).
     #[inline]
-    fn wd(&self, c: usize) -> f64 {
+    pub(super) fn wd(&self, c: usize) -> f64 {
         if self.st[c] == FULL {
             0.5
         } else {
@@ -421,7 +432,7 @@ impl Flow {
         for a in [
             &mut self.p, &mut self.pt, &mut self.pl, &mut self.q, &mut self.t, &mut self.vs, &mut self.phi, &mut self.vw, &mut self.ks, &mut self.fl,
             &mut self.fi, &mut self.fv, &mut self.xv, &mut self.xi, &mut self.xl, &mut self.vl, &mut self.ul, &mut self.xh, &mut self.vh, &mut self.uh,
-            &mut self.ml, &mut self.mh,
+            &mut self.ml, &mut self.mh, &mut self.c2,
         ] {
             *a = vec![0.0; nc];
         }
@@ -431,6 +442,15 @@ impl Flow {
         self.set = vec![0; nc];
         self.ice = vec![0; nc];
         self.lph = vec![-1; nc];
+        self.lay_scratch();
+        self.lid_return();
+        0
+    }
+
+    /// The passes' scratch at 0, of the box's own size.
+    pub(super) fn lay_scratch(&mut self) {
+        let (nx, ny, nz, nc) = (self.nx, self.ny, self.nz, self.nc);
+        let (nfx, nfy, nfz) = ((nx + 1) * ny * nz, nx * (ny + 1) * nz, nx * ny * (nz + 1));
         let s = &mut self.s;
         s.fmx = vec![0; nfx];
         s.fex = vec![0; nfx];
@@ -456,8 +476,6 @@ impl Flow {
         s.iy = vec![0; nc];
         s.iz = vec![0; nc];
         s.st0 = vec![0; nc];
-        self.lid_return();
-        0
     }
 
     /// The lid's return (B11): the dense phase's enthalpy where it stands with its steam at the medium's pressure.
@@ -471,7 +489,7 @@ impl Flow {
     }
 
     /// The velocities (B4).
-    fn vel(&mut self) {
+    pub(super) fn vel(&mut self) {
         let (nx, ny, nz, sz) = (self.nx, self.ny, self.nz, self.sz);
         for k in 0..nz {
             for j in 0..ny {
@@ -519,7 +537,7 @@ impl Flow {
     }
 
     /// The transport (B5).
-    fn carry(&mut self, dt: f64) {
+    pub(super) fn carry(&mut self, dt: f64) {
         let (nx, ny, nz, sz) = (self.nx, self.ny, self.nz, self.sz);
         let xw = nx + 1;
         let (dtx, dty, dtz) = (dt / self.dx, dt / self.dy, dt / self.dz);
@@ -1016,7 +1034,7 @@ impl Flow {
     }
 
     /// The read (B6): every composite's state from its volume and its energy, in the order of the index.
-    fn read(&mut self) {
+    pub(super) fn read(&mut self) {
         let (nx, ny, nz, sz) = (self.nx, self.ny, self.nz, self.sz);
         let (dx, dy, dz, pamb, g, qv) = (self.dx, self.dy, self.dz, self.pamb, self.g, self.qv);
         self.s.st0.copy_from_slice(&self.st);
@@ -1098,6 +1116,7 @@ impl Flow {
                         } else if st == 2 {
                             let div = (ub - ua) / dx + (vb - va) / dy + (wb - wa) / dz;
                             let c2 = self.ph.p_c2();
+                            self.c2[c] = c2;
                             if c2 > c2max {
                                 c2max = c2;
                             }
@@ -1135,6 +1154,7 @@ impl Flow {
                             now = FULL;
                         } else {
                             let c2 = self.ph.p_c2();
+                            self.c2[c] = c2;
                             if c2 > c2max {
                                 c2max = c2;
                             }
@@ -1253,7 +1273,7 @@ impl Flow {
     }
 
     /// The kick (B7): pressure, the pull and the push on every face's momentum, and the work of each.
-    fn kick(&mut self, dt: f64) {
+    pub(super) fn kick(&mut self, dt: f64) {
         let (nx, ny, nz, sz, nc) = (self.nx, self.ny, self.nz, self.sz, self.nc);
         let xw = nx + 1;
         let (dtx, dty, dtz) = (dt / self.dx, dt / self.dy, dt / self.dz);
@@ -1345,7 +1365,7 @@ impl Flow {
     }
 
     /// The exchange (B8): steam rises out of a full composite, and a heavy phase sinks under a light one.
-    fn exch(&mut self, dt: f64) {
+    pub(super) fn exch(&mut self, dt: f64) {
         let (nz, sz) = (self.nz, self.sz);
         let (dx, dz, g, pamb) = (self.dx, self.dz, self.g, self.pamb);
         let dtz = dt / dz;
@@ -1448,7 +1468,7 @@ impl Flow {
             return;
         }
         let mut q = tau * geo * dt / (da / ka + db / kb);
-        let cap = LIM * dt.abs() * self.s.cc[a] * self.s.cc[b] / (self.s.cc[a] + self.s.cc[b]);
+        let cap = self.f_cap * dt.abs() * self.s.cc[a] * self.s.cc[b] / (self.s.cc[a] + self.s.cc[b]);
         if q > cap {
             q = cap;
         } else if q < -cap {
@@ -1470,7 +1490,7 @@ impl Flow {
             return;
         }
         let mut q = tau * geo * kc * dt / d;
-        let cap = LIM * dt.abs() * self.s.cc[c];
+        let cap = self.f_cap * dt.abs() * self.s.cc[c];
         if q > cap {
             q = cap;
         } else if q < -cap {
@@ -1501,7 +1521,7 @@ impl Flow {
     }
 
     /// Conduction (B9).
-    fn cond(&mut self, dt: f64) {
+    pub(super) fn cond(&mut self, dt: f64) {
         let tau = self.heat * dt;
         if !(tau > 0.0) {
             return;
@@ -1588,7 +1608,7 @@ impl Flow {
     }
 
     /// The guards (B10): a composite past a guard's temperature gives or takes the heat that brings it back.
-    fn guard(&mut self) {
+    pub(super) fn guard(&mut self) {
         let (hot, cold) = (self.guard_hot, self.guard_cold);
         if !(hot > 0.0 || cold > 0.0) {
             return;
@@ -1963,7 +1983,11 @@ impl Flow {
         if !self.laid {
             return [0; 5];
         }
-        let (s, a, b) = (self.sums(), &self.acc, &self.base);
+        self.books_of(&self.sums(), &self.acc, &self.base)
+    }
+
+    /// The five ledgers on sums, accounts and bases that are handed.
+    pub(super) fn books_of(&self, s: &[i128; 6], a: &[i128; N_ACC], b: &[i128; 5]) -> [i128; 5] {
         let faces: i128 = a[FACE..FACE + 6].iter().sum();
         let qv = self.qv as i128 * s[5];
         [
@@ -2057,6 +2081,12 @@ impl Flow {
     /// The state hash (B14): FNV-1a 64 over the box's entries of the kept arrays, in B12's order.
     pub fn state_hash(&self) -> u64 {
         let mut h = Fnv::default();
+        self.state_into(&mut h);
+        h.0
+    }
+
+    /// The kept arrays into a hash that goes on.
+    pub(super) fn state_into(&self, h: &mut Fnv) {
         for a in [&self.m, &self.e, &self.px, &self.py, &self.pz] {
             a.iter().for_each(|&x| h.i64(x));
         }
@@ -2069,7 +2099,6 @@ impl Flow {
         h.bytes(&self.set);
         h.bytes(&self.ice);
         self.lph.iter().for_each(|&x| h.u8(x as u8));
-        h.0
     }
 
     /// The kept doubles that are NaN, as (array, index).

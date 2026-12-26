@@ -53,6 +53,9 @@ pub mod water5n;
 // (kernel/briefs/SHEET.md, B4).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod water5v;
+// S5h's scripts on the beat of the flow, water5::beat5 (kernel/briefs/CELLS.md, B9).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod water5h;
 // S5z's scripts on what a third water adds, water5::sum5 (kernel/briefs/THIRD.md, B8).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod water5z;

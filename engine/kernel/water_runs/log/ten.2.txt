@@ -18,3 +18,9 @@ pair 30200: 0.00 kJ/mol, its arms answer -0.418; 103 s
 pair 30212: 0.00 kJ/mol, its arms answer 0.022; 98 s
 pair 30224: 0.00 kJ/mol, its arms answer -1.286; 115 s
 pair 30236: 0.00 kJ/mol, its arms answer -0.135; 115 s
+pair 30248: 0.00 kJ/mol, its arms answer -0.007; 94 s
+pair 30260: 0.00 kJ/mol, its arms answer -0.052; 95 s
+pair 30272: 0.00 kJ/mol, its arms answer -0.242; 100 s
+pair 30284: 0.00 kJ/mol, its arms answer 0.009; 89 s
+pair 30296: 0.00 kJ/mol, its arms answer -0.018; 85 s
+pair 30308: 0.00 kJ/mol, its arms answer 0.026; 138 s

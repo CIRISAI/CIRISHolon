@@ -4,3 +4,6 @@ triple 855: -4.01 kJ/mol, its arms answer -0.797; 78 s
 triple 968: 1.75 kJ/mol, its arms answer 0.318; 80 s
 triple 1148: -0.62 kJ/mol, its arms answer -0.033; 69 s
 triple 1110: 0.32 kJ/mol, its arms answer -0.008; 71 s
+triple 1253: -0.43 kJ/mol, its arms answer -0.097; 74 s
+triple 1165: -0.39 kJ/mol, its arms answer 0.095; 74 s
+S4d thirds: 8 of 8 stand, 114 solves; a third's answer is 0.202 of its mean field's, 0.093 kJ/mol rms left

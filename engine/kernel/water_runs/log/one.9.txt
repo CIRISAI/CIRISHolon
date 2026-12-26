@@ -4,3 +4,5 @@ triple 921: 3.82 kJ/mol, its arms answer 0.766; 78 s
 triple 1070: -1.45 kJ/mol, its arms answer -0.233; 81 s
 triple 1520: -0.58 kJ/mol, its arms answer -0.046; 70 s
 triple 1292: -3.34 kJ/mol, its arms answer -0.571; 74 s
+triple 1175: -3.22 kJ/mol, its arms answer -0.589; 73 s
+S4d thirds: 7 of 7 stand, 95 solves; a third's answer is 0.174 of its mean field's, 0.096 kJ/mol rms left

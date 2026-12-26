@@ -1,0 +1,3 @@
+101290: the third 0.13733 0.13231 0.00502, wider 0.13307 0.12753 0.00555, the shift -0.00387 kJ/mol; 1569 of 2422 columns; 46.3 s
+100497: the third 3.43385 3.06797 0.36588, wider 3.47118 3.03788 0.43329, the shift 0.08789 kJ/mol; 1537 of 2380 columns; 49.5 s
+102111: the third 0.54049 0.54037 0.00012, wider 0.51912 0.52895 -0.00983, the shift -0.02883 kJ/mol; 1557 of 2400 columns; 46.5 s

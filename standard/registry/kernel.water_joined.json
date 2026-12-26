@@ -1,0 +1,418 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.water_joined",
+  "name": "the kernel's law of water on the pairs and the thirds of its wider solves",
+  "plain": "S5j joins the wider space to the walk. Every part of the law comes from what the kernel solved in 41 functions a molecule: the molecule's own shape, a negative charge that sits 0.4988 bohr up the bisector, the pull of far pairs, 953 pairs and 442 triples. Its ice at rest has real ice's energy within 1% and its density, and no number of real water is read. Its liquid at 300 K is 10% too dense, and its ice at 240 K melts within 10 picoseconds. Two of its tests are red, the nearest triples of its own walk and the reach of its charges across a liquid, and the entry says so.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the window's molecules of S5, up to 1,200 rigid waters of the wider solve's shape, the seat of each one's negative charge; maps of up to 2,048 pairs and 1,536 triples of waters, each energy kept in its named parts",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5j.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_third",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_looks",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.wide_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.nucleus_count",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5J_RESULTS.md",
+      "quote": "Law 5 is formed on 953 pairs and 442 triples that the kernel solved in aug-cc-pVDZ. No measured number of water is in it."
+    },
+    {
+      "path": "engine/kernel/S5J_RESULTS.md",
+      "quote": "`map5j.mjs` reads the molecule: arm 1.8264 bohr, 103.94°, 1.858 D, the negative charge on a seat 0.4988 bohr up the bisector, 0.58358 e a hydrogen."
+    },
+    {
+      "path": "engine/kernel/S5J_RESULTS.md",
+      "quote": "`C6` is 57.46 ± 0.56 hartree bohr⁶ by 40 pairs at 18 bohr."
+    },
+    {
+      "path": "engine/kernel/S5J_RESULTS.md",
+      "quote": "The third fit earns nothing on a triple left out, and it waits for more triples by CCSD."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what a call returns, the digests of the law, of the fits' steps and of the state, the energies, the forces, and the bytes the two fits write"
+    },
+    {
+      "id": "back",
+      "reads": "the same calls on the older maps laid in the new head, with no seat, no far pull and no cloud"
+    },
+    {
+      "id": "far",
+      "reads": "the energy of two waters whose oxygens stand 18 bohr apart"
+    },
+    {
+      "id": "unseen",
+      "reads": "the energy of a pair that the law's own walk visits and that the numbers were not formed from"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/JOINED.md",
+            "quote": "the module is its pins; the force is the slope within 1e-9; B3's codes; no imports"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the digests of the law's tables and of the fits' steps, the energies and the forces, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5j.json, by holon-kernel-ref's examples/pin5j.rs)",
+            "over": "every record of six scripts: 885 records, and every byte the fits write"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "back/law_four",
+      "readers": [
+        {
+          "id": "law_four",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/JOINED.md",
+            "quote": "S5z's maps in the new head, `d` 0, `C6` 0, cut 8, no cloud, give S5z's records by bits"
+          },
+          "budget": {
+            "quantity": "the records of S5z's fit, lay, box and back scripts on this module, against S5z's own pins",
+            "agrees_with": "the pins of the tier before it (engine/kernel/pins5z.json)",
+            "over": "2,374 records of four scripts"
+          },
+          "reads": [
+            "back"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "far/solved_pairs",
+      "readers": [
+        {
+          "id": "solved_pairs",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/JOINED.md",
+            "quote": "the charges give the solve's dipole; the 40 far pairs stand within 0.01 kJ/mol rms"
+          },
+          "budget": {
+            "quantity": "the charges' and the far pull's energy of a pair less the solved one, in kJ/mol: the root mean square over 40 pairs at 18 bohr",
+            "bound": 0.01,
+            "unit": "absolute"
+          },
+          "reads": [
+            "far"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "unseen/own_walk",
+      "readers": [
+        {
+          "id": "own_walk",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/JOINED.md",
+            "quote": "a round's 120 pairs, solved after, stand within 0.40 kJ/mol rms, its triples within 0.25"
+          },
+          "budget": {
+            "quantity": "the law's energy of a pair less the solved one, in kJ/mol: the root mean square over 120 pairs that the law's own walk visited and the kernel solved after it",
+            "bound": 0.4,
+            "unit": "absolute"
+          },
+          "reads": [
+            "unseen"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/JOINED.md",
+            "quote": "the module is its pins; the force is the slope within 1e-9; B3's codes; no imports"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the digests of the law's tables and of the fits' steps, the energies and the forces, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5j.json, by holon-kernel-ref's examples/pin5j.rs)",
+            "over": "every record of six scripts: 885 records, and every byte the fits write"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "law_four",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/JOINED.md",
+            "quote": "S5z's maps in the new head, `d` 0, `C6` 0, cut 8, no cloud, give S5z's records by bits"
+          },
+          "budget": {
+            "quantity": "the records of S5z's fit, lay, box and back scripts on this module, against S5z's own pins",
+            "agrees_with": "the pins of the tier before it (engine/kernel/pins5z.json)",
+            "over": "2,374 records of four scripts"
+          },
+          "reads": [
+            "back"
+          ]
+        },
+        {
+          "id": "solved_pairs",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/JOINED.md",
+            "quote": "the charges give the solve's dipole; the 40 far pairs stand within 0.01 kJ/mol rms"
+          },
+          "budget": {
+            "quantity": "the charges' and the far pull's energy of a pair less the solved one, in kJ/mol: the root mean square over 40 pairs at 18 bohr",
+            "bound": 0.01,
+            "unit": "absolute"
+          },
+          "reads": [
+            "far"
+          ]
+        },
+        {
+          "id": "own_walk",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/JOINED.md",
+            "quote": "a round's 120 pairs, solved after, stand within 0.40 kJ/mol rms, its triples within 0.25"
+          },
+          "budget": {
+            "quantity": "the law's energy of a pair less the solved one, in kJ/mol: the root mean square over 120 pairs that the law's own walk visited and the kernel solved after it",
+            "bound": 0.4,
+            "unit": "absolute"
+          },
+          "reads": [
+            "unseen"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5j on S5o's module: rigid waters of the solve's own shape at a step of 2.5 fs under law 5, or at the clocks that o_pick sets; CCSD(T) for a pair and the mean field with CCSD for a third, all in aug-cc-pVDZ, 41 functions a molecule; a pair's part ends at 10 bohr, a charge's field at 14; no fourth body but by the charges' bending; the nuclei classical; binary64, one operation at a time; the runs of 2026-12-26 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5J_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f"
+          },
+          "quote": "equal to the referee's pins at 885 records of six scripts"
+        },
+        {
+          "gate": "the kernel, S5j: the committed kernel_s5j.wasm meets the referee's pins (pins5j.sha256; S5j 4 of 5 gates, J5 red as reported, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "back/law_four",
+        "of": "reader",
+        "reader": "law_four"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5J_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f"
+          },
+          "quote": "2,374 records are S5z's by bits, on the older maps in the new head"
+        },
+        {
+          "gate": "the kernel, S5j: the committed kernel_s5j.wasm meets the referee's pins (pins5j.sha256; S5j 4 of 5 gates, J5 red as reported, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "far/solved_pairs",
+        "of": "reader",
+        "reader": "solved_pairs"
+      },
+      "bound": {
+        "value": 0.0049,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5J_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f"
+          },
+          "quote": "40 pairs at 18 bohr within 0.0049 kJ/mol rms, the bar 0.01"
+        },
+        {
+          "gate": "the kernel, S5j: the committed kernel_s5j.wasm meets the referee's pins (pins5j.sha256; S5j 4 of 5 gates, J5 red as reported, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "unseen/own_walk",
+        "of": "reader",
+        "reader": "own_walk"
+      },
+      "bound": {
+        "value": 0.237,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5J_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f"
+          },
+          "quote": "120 pairs of the first round, solved after, stand within 0.237 kJ/mol rms, the bar 0.40"
+        },
+        {
+          "gate": "the kernel, S5j: the committed kernel_s5j.wasm meets the referee's pins (pins5j.sha256; S5j 4 of 5 gates, J5 red as reported, the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants5j.mjs, one edit each, in the seat, the walls, the far pull, the sheets, the fit and the cloud; a fault is caught when a test that is green with no fault is red",
+      "planted": 12,
+      "caught": 12,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5J_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f"
+          },
+          "quote": "**The planted faults**, `node plants5j.mjs`: 12 of 12 caught. J0 is red at every one, and alone at nine."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "ice_at_rest": {
+      "value": -59.45,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S5J_RESULTS.md",
+        "quote": "| ice at rest, kJ/mol a molecule; g/cm³ | −72.8; 1.210 | −59.45; 0.934 | −58.9; 0.934 | −0.5; 0.000 |"
+      }
+    },
+    "liquid_density_at_300_k": {
+      "value": 1.097,
+      "unit": "g/cm^3",
+      "source": {
+        "path": "engine/kernel/S5J_RESULTS.md",
+        "quote": "| liquid at 300 K, kJ/mol a molecule; g/cm³ | −50.7; 1.05, and it moves | −43.25; 1.097 | −41.5; 0.997 | −1.7; +0.100 |"
+      }
+    },
+    "floor_of_a_pair": {
+      "value": 2.937,
+      "unit": "angstrom",
+      "source": {
+        "path": "engine/kernel/S5J_RESULTS.md",
+        "quote": "| the pair's floor, no cut on its field | 2.784 Å, −21.6 kJ/mol | 2.937 Å, −21.8 | 2.912 Å, −21.0 | +0.025 Å, −0.8 |"
+      }
+    },
+    "step_over_law_4": {
+      "value": 1.29,
+      "unit": "the time of a step under law 4",
+      "source": {
+        "path": "engine/kernel/S5J_RESULTS.md",
+        "quote": "| FJ1 the step over law 4's, 1,200 molecules | 1.2 to 1.35 | 1.5 | 1.29, 1.29 and 1.31: 21.2 ms against 16.3 |"
+      }
+    }
+  },
+  "not_claimed": [
+    "Real water's liquid. The law's own at 300 K is 1.097 g/cm³ and −43.25 kJ/mol a molecule, 10% too dense and 1.7 too deep.",
+    "A melting point. The brief foretold an ice that stands at 240 K, and the law's ice melts there within 10 ps.",
+    "The brief's bar on the triples of the law's own walk, 0.25 kJ/mol: 200 of them stand within 0.305, and that test is red.",
+    "The brief's bar on the reach of the charges, 6 MPa: the cloud holds a liquid 28.9 MPa tighter than the whole sum of the same charges, and that test of the gate is red. Across an ice it is 2.5.",
+    "The brief's bar on the drift at 2.5 fs, what law 0's own walks read: under law 5 the energy moves by 2.4e-4 ± 3.2e-4 kJ/mol a molecule a picosecond, inside its error and 3.35 times that bar."
+  ],
+  "owed": [
+    "The rest of the charges past the cloud, by a sum over waves.",
+    "What a pair and a third gain from their own functions in this space (briefs/LIMIT.md), and what the arms answer (briefs/ARMS.md).",
+    "The nearest triples: a third's form with more of the two waters' angles in it, and more solves.",
+    "The count of the nuclei's own motion under this law, and the cube's sheet from its walks."
+  ]
+}

@@ -1,0 +1,5 @@
+steam over a slab: 600 molecules under law 5, 10 ps at 500 K, then the means of 50 ps, 1 walks; the liquid is the largest set joined by oxygens under 3.5 angstrom
+  the liquid holds 0.979 of the molecules, its middle half 0.925 g/cm3, at 500 K
+  beside it stand 3.650e-4 molecules an angstrom^3 in 3.386e-4 sets
+  a molecule's clouds hold -1.214 kJ/mol among neighbours and nothing in steam: the walk's steam is 1.339 times too dense, and it is divided by that
+  FJ5: the steam pushes with 1.75 MPa

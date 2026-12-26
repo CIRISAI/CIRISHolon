@@ -3,7 +3,11 @@
 //! triples left out are least. `sum5.rs` has the term and its table, and its own lines form the 18 numbers read here.
 //!
 //! `src_s5z/9t_fit5z.wat` is this file typed by hand, operation for operation. The factor, the two triangles, the
-//! errors and `down` are `fit5y`'s text over 57 numbers for 136.
+//! errors and `down` are `fit5y`'s text over 57 numbers for 136. `src_s5j/9t_fit5z.wat` is typed from it with the
+//! wide head ([`JOINED`]): the head of 128 bytes, 1,536 rows, the shape and the seat from the head, and the second
+//! fit
+//! (`seat5.rs`, 1 to 5). The table below names the regions for S5z's 1,024 rows; [`Form::new`] has the places for any
+//! number of them.
 //!
 //! **`$ZMAP5`**, 262,208 bytes. The head is 64: the rows laid `n` i32 @0, `source` i32 @4, 0 for the mean field's
 //! thirds and 1 for the kernel's; f64 the hydrogen's charge `q` @8 (e), and how far one water bends along its x, y
@@ -81,7 +85,9 @@
 //! | 6 | `LB` by columns |
 //! | 7 | `XB`, 57; `EB` and `FB`, `n` each |
 
-use super::sum5::{lines, numbers, Served, AT, CON_BYTES, LEN, MATRIX, MOL, OFF, PHI, RATE_B, TAB_BYTES};
+use super::fit5y;
+use super::seat5::Head;
+use super::sum5::{lines, numbers, seat_of, Served, AT, CON_BYTES, LEN, MATRIX, MOL, OFF, PHI, RATE_B, TAB_BYTES};
 use crate::nucleus3::fnv_bytes;
 
 /// The bytes of the map's head and of a row of it, the rows the region holds, and the words of a row.
@@ -98,31 +104,106 @@ pub const RATES: usize = 5;
 pub const RIDGES: usize = 5;
 pub const DIGESTS: usize = 8;
 
-// The regions of the work area, in f64 from its base.
-pub const YV: usize = 0;
-pub const ZR: usize = 1_024;
-pub const S: usize = 60_416;
-pub const NM: usize = 60_474;
-pub const GV: usize = 63_838;
-pub const LF: usize = 63_896;
-pub const XV: usize = 67_260;
-pub const EV: usize = 67_318;
-pub const FV: usize = 68_342;
-pub const SB: usize = 69_366;
-pub const LB: usize = 69_424;
-pub const XB: usize = 72_788;
-pub const EB: usize = 72_846;
-pub const FB: usize = 73_870;
-pub const SK: usize = 74_894;
-pub const LK: usize = 74_952;
-pub const FK: usize = 78_316;
-pub const VS: usize = 79_340;
-pub const PR: usize = 79_398;
-pub const ML: usize = 79_514;
-pub const PP: usize = 79_730;
-pub const NN: usize = 79_838;
-pub const CN: usize = 79_862;
-pub const WORDS: usize = 79_990;
+/// The regions of the work area, in f64 from its base, for a map's form.
+#[derive(Clone, Copy, Debug)]
+pub struct Form {
+    pub form: fit5y::Layout,
+    pub rows: usize,
+    pub yv: usize,
+    pub zr: usize,
+    pub s: usize,
+    pub nm: usize,
+    pub gv: usize,
+    pub lf: usize,
+    pub xv: usize,
+    pub ev: usize,
+    pub fv: usize,
+    pub sb: usize,
+    pub lb: usize,
+    pub xb: usize,
+    pub eb: usize,
+    pub fb: usize,
+    pub sk: usize,
+    pub lk: usize,
+    pub fk: usize,
+    pub vs: usize,
+    pub pr: usize,
+    pub ml: usize,
+    pub pp: usize,
+    pub nn: usize,
+    pub cn: usize,
+    pub c1: usize,
+    pub c2: usize,
+    pub words: usize,
+}
+
+impl Form {
+    pub const fn new(form: fit5y::Layout) -> Form {
+        let rows = form.rows;
+        let (yv, zr, s) = (0, rows, 59 * rows);
+        let nm = s + WIDE;
+        let gv = nm + SQUARE;
+        let lf = gv + WIDE;
+        let xv = lf + SQUARE;
+        let ev = xv + WIDE;
+        let fv = ev + rows;
+        let sb = fv + rows;
+        let lb = sb + WIDE;
+        let xb = lb + SQUARE;
+        let eb = xb + WIDE;
+        let fb = eb + rows;
+        let sk = fb + rows;
+        let lk = sk + WIDE;
+        let fk = lk + SQUARE;
+        let vs = fk + rows;
+        let pr = vs + WIDE;
+        let ml = pr + (2 * WIDE);
+        let pp = ml + (3 * MOL);
+        let nn = pp + (6 * PHI);
+        let cn = nn + 24;
+        let c1 = cn + 128;
+        let c2 = c1 + WIDE;
+        let words = if form.joined { c2 + WIDE } else { c1 };
+        Form {
+            form, rows, yv, zr, s, nm, gv, lf, xv, ev, fv, sb, lb, xb, eb, fb, sk, lk, fk, vs, pr, ml, pp, nn, cn, c1, c2,
+            words,
+        }
+    }
+    /// Row `i` of the map's bytes. In the wide head's rows word 27 is the first word of the fit, and the flag and the
+    /// second word stand beside it (`seat5.rs`, 2).
+    pub fn at(&self, map: &[u8], i: usize) -> Third {
+        let at = self.form.head + (ROW * i);
+        let w = |k: usize| f64::from_le_bytes(map[at + 8 * k..][..8].try_into().unwrap());
+        let mut words: Row = std::array::from_fn(w);
+        if !self.form.joined {
+            return Third { words, flag: false, second: 0.0 };
+        }
+        words[27] = (w(27) + w(30)) + w(31);
+        let flag = i32::from_le_bytes(map[at + 228..][..4].try_into().unwrap()) != 0;
+        Third { words, flag, second: w(29) }
+    }
+    /// What the fit reads of the head. S5z's gives the charge and the bending; `shape` is then record 3's.
+    fn charges(&self, map: &[u8], [arm, sine, cosine]: [f64; 3]) -> Head {
+        if self.form.joined {
+            return Head::read(map);
+        }
+        let w = |k: usize| f64::from_le_bytes(map[8 * k..][..8].try_into().unwrap());
+        Head { q: w(1), alpha: [w(2), w(3), w(4)], arm, sine, cosine, d: 0.0, c6: 0.0, cut: 0.0 }
+    }
+}
+
+/// A row as the fits read it: its words, whether CCSD solved it, and what CCSD adds.
+#[derive(Clone, Copy, Debug)]
+pub struct Third {
+    pub words: Row,
+    pub flag: bool,
+    pub second: f64,
+}
+
+/// S5z's map and its work, and those of the wide head (`seat5.rs`).
+pub const NARROW: Form = Form::new(fit5y::Layout { head: HEAD, row: ROW, rows: ROWS, joined: false });
+pub const JOINED: Form = Form::new(fit5y::Layout { head: 128, row: ROW, rows: 1536, joined: true });
+pub const CN: usize = NARROW.cn;
 /// A square of the fit, in f64.
 const SQUARE: usize = WIDE * WIDE;
 
@@ -133,8 +214,7 @@ pub type Row = [f64; WORDS_ROW];
 
 /// Row `i` of the map's bytes.
 pub fn row(map: &[u8], i: usize) -> Row {
-    let at = HEAD + (ROW * i);
-    std::array::from_fn(|k| f64::from_le_bytes(map[at + 8 * k..][..8].try_into().unwrap()))
+    NARROW.at(map, i).words
 }
 
 /// The six lots of 18 numbers of a triple, into `pp`: the pairs (0, 1), (0, 2) and (1, 2), 36 words each. `ml` takes
@@ -146,9 +226,10 @@ fn gathered(t: &Served, r: &Row, ml: &mut [f64], pp: &mut [f64], nn: &mut [f64])
         }
         lines(t, &mut ml[MOL * m..][..MOL]);
     }
-    numbers(t, &ml[0..MOL], &ml[MOL..2 * MOL], nn, &mut pp[0..36]);
-    numbers(t, &ml[0..MOL], &ml[2 * MOL..3 * MOL], nn, &mut pp[36..72]);
-    numbers(t, &ml[MOL..2 * MOL], &ml[2 * MOL..3 * MOL], nn, &mut pp[72..108]);
+    let s = [0, 1, 2].map(|m| seat_of(t, &ml[MOL * m..][..MOL]));
+    numbers(t, (&ml[0..MOL], &s[0]), (&ml[MOL..2 * MOL], &s[1]), nn, &mut pp[0..36]);
+    numbers(t, (&ml[0..MOL], &s[0]), (&ml[2 * MOL..3 * MOL], &s[2]), nn, &mut pp[36..72]);
+    numbers(t, (&ml[MOL..2 * MOL], &s[1]), (&ml[2 * MOL..3 * MOL], &s[2]), nn, &mut pp[72..108]);
 }
 
 /// Where the two lots of molecule `k` stand in `pp`: molecule 0's are lane 0 of pairs 0 and 1, molecule 1's lane 1 of
@@ -192,11 +273,21 @@ fn remainder(third: f64, pp: &[f64], alpha: &[f64; 3]) -> f64 {
 // ------------------------------------------------------------------------------------------- the fit
 
 /// `$ZWORK5` as one flat array; empty before the first fit.
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug)]
 pub struct Work {
     pub w: Vec<f64>,
-    /// The table's words 1 to 6 as the last call laid them: the rate, `b`, `q`, `kx`, `kz`, `ka`.
-    head: [f64; 6],
+    /// The map's form and the regions' places.
+    pub o: Form,
+    /// The table's words 1 to 7 as the last call laid them: the rate, `b`, `q`, `kx`, `kz`, `ka`, the seat's weight.
+    head: [f64; 7],
+    /// The last call had flagged rows, so a number is the sum of two.
+    two: bool,
+}
+
+impl Default for Work {
+    fn default() -> Work {
+        Work { w: Vec::new(), o: NARROW, head: [0.0; 7], two: false }
+    }
 }
 
 impl Work {
@@ -204,19 +295,20 @@ impl Work {
     /// reach of a hydrogen (bohr) and the sine and the cosine of its half angle. False is code 4, and then `SK`, `LK`
     /// and `FK` hold what they held.
     pub fn fit(&mut self, map: &[u8], n: usize, shape: [f64; 3], exp: fn(f64) -> f64) -> bool {
-        self.w.resize(WORDS, 0.0);
-        self.w[CN..CN + 128].fill(0.0);
-        let word = |k: usize| f64::from_le_bytes(map[8 * k..][..8].try_into().unwrap());
-        let (q, alpha) = (word(1), [word(2), word(3), word(4)]);
-        let [arm, sine, cosine] = shape;
+        let o = self.o;
+        self.w.resize(o.words, 0.0);
+        self.w[o.cn..o.cn + 128].fill(0.0);
+        let h = o.charges(map, shape);
+        let (q, alpha, w) = (h.q, h.alpha, h.weight());
+        let (arm, sine, cosine) = (h.arm, h.sine, h.cosine);
         let two = 2.0 * arm;
         let (kx, kz, ka) = (1.0 / (two * sine), 1.0 / (two * cosine), 1.0 / arm);
-        let mut t = Served { a: 0.0, b: RATE_B, q, kx, kz, ka, c: [0.0; MATRIX], p: [0.0; 6], exp };
-        self.w[CN] = n as f64;
-        self.w[CN + 6] = f64::from(i32::from_le_bytes(map[4..8].try_into().unwrap()));
-        self.w[CN + 7] = q;
+        let mut t = Served { a: 0.0, b: RATE_B, q, kx, kz, ka, w, c: [0.0; MATRIX], p: [0.0; 6], exp };
+        self.w[o.cn] = n as f64;
+        self.w[o.cn + 6] = f64::from(i32::from_le_bytes(map[4..8].try_into().unwrap()));
+        self.w[o.cn + 7] = q;
         for c in 0..3 {
-            self.w[CN + 33 + c] = alpha[c];
+            self.w[o.cn + 33 + c] = alpha[c];
         }
         let mut best = f64::INFINITY;
         let mut won = 0.0;
@@ -225,7 +317,7 @@ impl Work {
             self.triples(map, n, &t, &alpha, i == 0);
             self.scales(n);
             self.normal(n);
-            self.digest(1 + i, &[(S, NUMS)], Some(NM), &[(GV, NUMS)]);
+            self.digest(1 + i, &[(o.s, NUMS)], Some(o.nm), &[(o.gv, NUMS)]);
             let mut tens = 1.0e6;
             for l in 0..RIDGES {
                 let ridge = 1.0 / tens;
@@ -234,16 +326,16 @@ impl Work {
                 }
                 self.solve();
                 let [left, at] = self.errors(n);
-                self.w[CN + 8 + ((RIDGES * i) + l)] = left;
+                self.w[o.cn + 8 + ((RIDGES * i) + l)] = left;
                 if left < best {
                     best = left;
                     won = t.a;
                     self.winner(n);
-                    self.w[CN + 1] = t.a;
-                    self.w[CN + 2] = ridge;
-                    self.w[CN + 3] = left.sqrt();
-                    self.w[CN + 4] = at.sqrt();
-                    self.w[CN + 5] = ((RIDGES * i) + l) as f64;
+                    self.w[o.cn + 1] = t.a;
+                    self.w[o.cn + 2] = ridge;
+                    self.w[o.cn + 3] = left.sqrt();
+                    self.w[o.cn + 4] = at.sqrt();
+                    self.w[o.cn + 5] = ((RIDGES * i) + l) as f64;
                 }
                 tens = tens / 10.0;
             }
@@ -251,44 +343,108 @@ impl Work {
         if !(best < f64::INFINITY) {
             return false;
         }
-        self.digest(6, &[], Some(LB), &[]);
-        self.digest(7, &[(XB, NUMS), (EB, n), (FB, n)], None, &[]);
+        self.digest(6, &[], Some(o.lb), &[]);
+        self.digest(7, &[(o.xb, NUMS), (o.eb, n), (o.fb, n)], None, &[]);
+        self.two = false;
+        if o.form.joined {
+            t.a = won;
+            if !self.second(map, n, &t) {
+                return false;
+            }
+        }
         // the last fit that stood is this one
-        self.w.copy_within(SB..SB + WIDE, SK);
-        self.w.copy_within(LB..LB + SQUARE, LK);
-        self.w.copy_within(FB..FB + n, FK);
-        self.head = [won, t.b, q, kx, kz, ka];
+        self.w.copy_within(o.sb..o.sb + WIDE, o.sk);
+        self.w.copy_within(o.lb..o.lb + SQUARE, o.lk);
+        self.w.copy_within(o.fb..o.fb + n, o.fk);
+        self.head = [won, t.b, q, kx, kz, ka, w];
         true
+    }
+
+    /// The second fit (`seat5.rs`, 5): the flagged rows' second words at the first fit's rate, no bending taken off.
+    /// It writes no region a reading of the first fit reads. False is code 4.
+    fn second(&mut self, map: &[u8], n: usize, t: &Served) -> bool {
+        let o = self.o;
+        for j in 0..NUMS {
+            self.w[o.c1 + j] = self.w[o.xb + j] * self.w[o.sb + j];
+        }
+        let (mut m, mut sum) = (0, 0.0f64);
+        for g in 0..n {
+            let r = o.at(map, g);
+            if !r.flag {
+                continue;
+            }
+            let (low, high) = self.w.split_at_mut(o.ml);
+            let (ml, high) = high.split_at_mut(o.pp - o.ml);
+            let (pp, nn) = high.split_at_mut(o.nn - o.pp);
+            gathered(t, &r.words, ml, pp, nn);
+            columns(pp, &mut low[o.zr + (WIDE * m)..][..WIDE]);
+            low[o.yv + m] = r.second;
+            sum = sum + (r.second * r.second);
+            m += 1;
+        }
+        if m == 0 {
+            return true;
+        }
+        self.two = true;
+        self.scales(m);
+        self.normal(m);
+        let (mut best, mut tens) = (f64::INFINITY, 1.0e6);
+        for l in 0..RIDGES {
+            let ridge = 1.0 / tens;
+            if !self.factor(ridge * (m as f64)) {
+                return false;
+            }
+            self.solve();
+            let [left, at] = self.errors(m);
+            self.w[o.cn + 43 + l] = left;
+            if left < best {
+                best = left;
+                for j in 0..NUMS {
+                    self.w[o.c2 + j] = self.w[o.xv + j] * self.w[o.s + j];
+                }
+                self.w[o.cn + 39] = ridge;
+                self.w[o.cn + 40] = left.sqrt();
+                self.w[o.cn + 41] = at.sqrt();
+                self.w[o.cn + 42] = l as f64;
+            }
+            tens = tens / 10.0;
+        }
+        self.w[o.cn + 38] = m as f64;
+        self.w[o.cn + 48] = (sum / (m as f64)).sqrt();
+        self.digest(8, &[(o.yv, m), (o.c2, NUMS)], None, &[]);
+        best < f64::INFINITY
     }
 
     /// The rows at a rate, and with the first of them the remainders, whose three numbers read no rate.
     fn triples(&mut self, map: &[u8], n: usize, t: &Served, alpha: &[f64; 3], first: bool) {
+        let o = self.o;
         let (mut thirds, mut lefts) = (0.0f64, 0.0f64);
         for g in 0..n {
-            let r = row(map, g);
-            let (low, high) = self.w.split_at_mut(ML);
-            let (ml, high) = high.split_at_mut(PP - ML);
-            let (pp, nn) = high.split_at_mut(NN - PP);
+            let r = o.at(map, g).words;
+            let (low, high) = self.w.split_at_mut(o.ml);
+            let (ml, high) = high.split_at_mut(o.pp - o.ml);
+            let (pp, nn) = high.split_at_mut(o.nn - o.pp);
             gathered(t, &r, ml, pp, nn);
-            columns(pp, &mut low[ZR + (WIDE * g)..][..WIDE]);
+            columns(pp, &mut low[o.zr + (WIDE * g)..][..WIDE]);
             if first {
                 let y = remainder(r[27], pp, alpha);
-                low[YV + g] = y;
+                low[o.yv + g] = y;
                 thirds = thirds + (r[27] * r[27]);
                 lefts = lefts + (y * y);
             }
         }
         if first {
-            self.w[CN + 36] = (thirds / (n as f64)).sqrt();
-            self.w[CN + 37] = (lefts / (n as f64)).sqrt();
-            self.digest(0, &[(YV, n)], None, &[]);
+            self.w[o.cn + 36] = (thirds / (n as f64)).sqrt();
+            self.w[o.cn + 37] = (lefts / (n as f64)).sqrt();
+            self.digest(0, &[(o.yv, n)], None, &[]);
         }
     }
 
     /// `s_j = 1 / sqrt((sum over the triples of v_j v_j) / n)`, 1.0 where the sum is 0; then `z = v s` in place.
     fn scales(&mut self, n: usize) {
-        let (low, high) = self.w.split_at_mut(S);
-        let (z, s) = (&mut low[ZR..], &mut high[..WIDE]);
+        let o = self.o;
+        let (low, high) = self.w.split_at_mut(o.s);
+        let (z, s) = (&mut low[o.zr..], &mut high[..WIDE]);
         s.fill(0.0);
         for i in 0..n {
             let v = &z[WIDE * i..][..WIDE];
@@ -309,13 +465,14 @@ impl Work {
 
     /// The lower half of `ZᵀZ` and `Zᵀy`, triple by triple.
     fn normal(&mut self, n: usize) {
-        let (low, high) = self.w.split_at_mut(NM);
+        let o = self.o;
+        let (low, high) = self.w.split_at_mut(o.nm);
         let (nm, high) = high.split_at_mut(SQUARE);
         let gv = &mut high[..WIDE];
         nm.fill(0.0);
         gv.fill(0.0);
         for i in 0..n {
-            let (z, y) = (&low[ZR + (WIDE * i)..][..WIDE], low[YV + i]);
+            let (z, y) = (&low[o.zr + (WIDE * i)..][..WIDE], low[o.yv + i]);
             for j in 0..NUMS {
                 let zj = z[j];
                 gv[j] = gv[j] + (zj * y);
@@ -330,8 +487,9 @@ impl Work {
     /// Cholesky's factor of the normal matrix with `add` on its diagonal, column by column. False where a pivot is
     /// not over 0, and a NaN is not.
     fn factor(&mut self, add: f64) -> bool {
-        let (low, high) = self.w.split_at_mut(LF);
-        let (nm, lf) = (&low[NM..][..SQUARE], &mut high[..SQUARE]);
+        let o = self.o;
+        let (low, high) = self.w.split_at_mut(o.lf);
+        let (nm, lf) = (&low[o.nm..][..SQUARE], &mut high[..SQUARE]);
         for j in 0..NUMS {
             let (done, col) = lf.split_at_mut(WIDE * j);
             let col = &mut col[..WIDE];
@@ -360,8 +518,9 @@ impl Work {
 
     /// The two triangles, the forward one column by column, the back one row by row.
     fn solve(&mut self) {
-        let (low, high) = self.w.split_at_mut(XV);
-        let (gv, lf, x) = (&low[GV..][..NUMS], &low[LF..][..SQUARE], &mut high[..NUMS]);
+        let o = self.o;
+        let (low, high) = self.w.split_at_mut(o.xv);
+        let (gv, lf, x) = (&low[o.gv..][..NUMS], &low[o.lf..][..SQUARE], &mut high[..NUMS]);
         x.copy_from_slice(gv);
         for k in 0..NUMS {
             let col = &lf[WIDE * k..][..NUMS];
@@ -384,16 +543,17 @@ impl Work {
     /// Each triple's error, and its error left out of the fit, two triples at a time. Returns the mean square of the
     /// second and of the first, each summed in the map's order.
     fn errors(&mut self, n: usize) -> [f64; 2] {
-        let (low, high) = self.w.split_at_mut(EV);
-        let (ev, high) = high.split_at_mut(ROWS);
-        let (fv, high) = high.split_at_mut(ROWS);
-        let u = &mut high[PR - (FV + ROWS)..][..2 * WIDE];
-        let (x, lf) = (&low[XV..][..NUMS], &low[LF..][..SQUARE]);
+        let o = self.o;
+        let (low, high) = self.w.split_at_mut(o.ev);
+        let (ev, high) = high.split_at_mut(o.rows);
+        let (fv, high) = high.split_at_mut(o.rows);
+        let u = &mut high[o.pr - (o.fv + o.rows)..][..2 * WIDE];
+        let (x, lf) = (&low[o.xv..][..NUMS], &low[o.lf..][..SQUARE]);
         let mut i = 0;
         while i < n {
             // past an odd n the last triple stands in both lanes
             let two = [i, if i + 1 < n { i + 1 } else { i }];
-            let (z0, z1) = (&low[ZR + (WIDE * two[0])..][..NUMS], &low[ZR + (WIDE * two[1])..][..NUMS]);
+            let (z0, z1) = (&low[o.zr + (WIDE * two[0])..][..NUMS], &low[o.zr + (WIDE * two[1])..][..NUMS]);
             let mut at = [0.0f64; 2];
             for j in 0..NUMS {
                 u[2 * j] = z0[j];
@@ -403,7 +563,7 @@ impl Work {
             }
             let h = down(lf, u);
             for l in 0..2 {
-                let e = at[l] - low[YV + two[l]];
+                let e = at[l] - low[o.yv + two[l]];
                 ev[two[l]] = e;
                 fv[two[l]] = e / (1.0 - h[l]);
             }
@@ -419,16 +579,18 @@ impl Work {
 
     /// The place's scales, factor, answer and errors, kept as the winner's.
     fn winner(&mut self, n: usize) {
-        self.w.copy_within(S..S + WIDE, SB);
-        self.w.copy_within(LF..LF + SQUARE, LB);
-        self.w.copy_within(XV..XV + WIDE, XB);
-        self.w.copy_within(EV..EV + n, EB);
-        self.w.copy_within(FV..FV + n, FB);
+        let o = self.o;
+        self.w.copy_within(o.s..o.s + WIDE, o.sb);
+        self.w.copy_within(o.lf..o.lf + SQUARE, o.lb);
+        self.w.copy_within(o.xv..o.xv + WIDE, o.xb);
+        self.w.copy_within(o.ev..o.ev + n, o.eb);
+        self.w.copy_within(o.fv..o.fv + n, o.fb);
     }
 
     /// Digest `s`: the runs `(from, f64)` before, the lower half of a square by columns, the runs after. It lands in
     /// `CN`.
     fn digest(&mut self, s: usize, before: &[(usize, usize)], square: Option<usize>, after: &[(usize, usize)]) {
+        let o = self.o;
         let mut b = Vec::new();
         let mut lay = |from: usize, n: usize| {
             for g in from..from + n {
@@ -440,20 +602,21 @@ impl Work {
             (0..NUMS).for_each(|j| lay((from + (WIDE * j)) + j, NUMS - j));
         }
         after.iter().for_each(|&(from, n)| lay(from, n));
-        self.w[CN + 64 + s] = f64::from_bits(fnv_bytes(&b));
+        self.w[o.cn + 64 + s] = f64::from_bits(fnv_bytes(&b));
     }
 
     /// `|L⁻¹z|²` of a row of the map under the last fit that stood, `t` its table. It is the number the errors take
     /// for a triple of the fit.
     pub fn doubt(&mut self, r: &Row, t: &Served) -> f64 {
-        let (low, high) = self.w.split_at_mut(ML);
-        let (ml, high) = high.split_at_mut(PP - ML);
-        let (pp, nn) = high.split_at_mut(NN - PP);
+        let o = self.o;
+        let (low, high) = self.w.split_at_mut(o.ml);
+        let (ml, high) = high.split_at_mut(o.pp - o.ml);
+        let (pp, nn) = high.split_at_mut(o.nn - o.pp);
         gathered(t, r, ml, pp, nn);
-        let (low, high) = low.split_at_mut(VS);
+        let (low, high) = low.split_at_mut(o.vs);
         let v = &mut high[..WIDE];
         columns(pp, v);
-        let (s, lk) = (&low[SK..][..NUMS], &low[LK..][..SQUARE]);
+        let (s, lk) = (&low[o.sk..][..NUMS], &low[o.lk..][..SQUARE]);
         // the row stands in both lanes
         let mut u = [0.0f64; 2 * WIDE];
         for j in 0..NUMS {
@@ -467,16 +630,21 @@ impl Work {
     /// `$ZTAB5`'s bytes from the winner: `n`, the six words, and the matrix. Number `j` = `X_j S_j` stands at its two
     /// places, and each corner holds the bending with its sign turned.
     pub fn table(&self, n: i32) -> Vec<u8> {
+        let o = self.o;
         let mut c = [0.0f64; MATRIX];
         let mut j = 0;
         for q in 0..4 {
             for m in 0..LEN[q] {
                 for k in m..LEN[q] {
                     let x = if q != 3 && m == LEN[q] - 1 {
-                        -self.w[CN + 33 + [2, 0, 1][q]]
+                        -self.w[o.cn + 33 + [2, 0, 1][q]]
                     } else {
                         j += 1;
-                        self.w[XB + j - 1] * self.w[SB + j - 1]
+                        if self.two {
+                            self.w[o.c1 + j - 1] + self.w[o.c2 + j - 1]
+                        } else {
+                            self.w[o.xb + j - 1] * self.w[o.sb + j - 1]
+                        }
                     };
                     c[AT[q] + ((LEN[q] * m) + k)] = x;
                     c[AT[q] + ((LEN[q] * k) + m)] = x;
@@ -485,7 +653,7 @@ impl Work {
         }
         let mut b = vec![0u8; TAB_BYTES];
         b[0..4].copy_from_slice(&n.to_le_bytes());
-        for k in 0..6 {
+        for k in 0..7 {
             b[8 + (8 * k)..][..8].copy_from_slice(&self.head[k].to_le_bytes());
         }
         for k in 0..MATRIX {
@@ -496,9 +664,10 @@ impl Work {
 
     /// `$ZCON5`'s bytes.
     pub fn constants(&self) -> Vec<u8> {
+        let o = self.o;
         let mut b = vec![0u8; CON_BYTES];
         for k in 0..CON_BYTES / 8 {
-            b[8 * k..][..8].copy_from_slice(&self.w[CN + k].to_le_bytes());
+            b[8 * k..][..8].copy_from_slice(&self.w[o.cn + k].to_le_bytes());
         }
         b
     }
@@ -524,4 +693,4 @@ fn down(lf: &[f64], u: &mut [f64]) -> [f64; 2] {
     h
 }
 
-const _: () = assert!(PHI == 18 && WORDS == CN + 128);
+const _: () = assert!(PHI == 18 && NARROW.words == 79_990 && JOINED.words == 112_874);

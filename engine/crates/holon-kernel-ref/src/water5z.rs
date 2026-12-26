@@ -405,7 +405,7 @@ fn hex(x: u64) -> String {
     format!("0x{x:016x}")
 }
 
-fn cell_json(c: &Cell) -> String {
+pub fn cell_json(c: &Cell) -> String {
     match c {
         Cell::Int(x) => x.to_string(),
         Cell::Bits(x) => format!("\"{}\"", hex(*x)),
@@ -429,7 +429,7 @@ fn arg_json(a: &Arg) -> String {
     }
 }
 
-fn step_json(s: &Step) -> String {
+pub fn step_json(s: &Step) -> String {
     let args = s.args.iter().map(arg_json).collect::<Vec<_>>().join(",");
     let reads = match s.reads {
         Reads::Plain => "",

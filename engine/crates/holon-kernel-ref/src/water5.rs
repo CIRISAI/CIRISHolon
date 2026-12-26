@@ -93,6 +93,9 @@ pub mod fit5z;
 // S5z (kernel/briefs/THIRD.md): what a third water adds, a term on the sums a molecule gathers, its row and its calls.
 // A child module, as the contact's function is.
 pub mod sum5;
+// S5j (kernel/briefs/JOINED.md): law 5's head, the negative charge's seat, the field's cloud, the far pull and its
+// sheets. A child module, as the third water's term is.
+pub mod seat5;
 // S5o (kernel/briefs/LOOKS.md): the three parts of the force, each with a clock of its own, read from three looks at
 // its power. A child module, as the bench is.
 pub mod look5;
@@ -1091,6 +1094,8 @@ struct Law {
     poly: Option<Box<poly5::Served>>,
     /// Kind 8: its row and its table (THIRD.md, B7).
     third: Option<Box<sum5::Served>>,
+    /// Law 5's: kind 1's lines, the seat's weight and the far pull (JOINED.md, B4 to B6).
+    joined: seat5::Pass,
 }
 
 /// SPEC_S5 sections 2 to 7 in Rust.
@@ -1215,6 +1220,9 @@ pub struct Mirror {
     /// The words of the third water's term, its row, its table, its fit's constants and work, the map of solved
     /// triples and the run's regions (`engine/kernel/briefs/THIRD.md`, B1).
     pub sum: sum5::Sum,
+    /// Law 5's words, its two rows, the sheets' table and grid (`engine/kernel/briefs/JOINED.md`, B2 to B6). All are
+    /// empty in every earlier tier, and then the pass is its own.
+    pub joined: seat5::Joined,
     /// The looks, the weights of a pass and the beat (`engine/kernel/briefs/LOOKS.md`, B1). `m` and `split` are 0 in
     /// every earlier tier, and then the pass and the step are its own.
     pub look: look5::Look,
@@ -1454,6 +1462,7 @@ impl Mirror {
             count: count5::Count::default(),
             press: press::Press::default(),
             sum: sum5::Sum::default(),
+            joined: seat5::Joined::default(),
             look: look5::Look::new(),
             inlist: vec![false; N_CAP * N_CAP],
             listed_at: vec![[0.0; 3]; N_CAP],
@@ -1584,8 +1593,8 @@ impl Mirror {
 
     /// `m_init`'s table refusal: not exactly one row of each kind 1 to 4, COULOMB_SF's `p1` and LJ_SF's `p2`
     /// differing, a row of kind 5 that fails a rule of LAW.md's B5 item 2, a row of kind 6 that fails one of
-    /// CROSSING.md's, or a row of kind 7 or 8 that fails one of GROWN.md's or THIRD.md's. A row of another kind is
-    /// ignored.
+    /// CROSSING.md's, a row of kind 7 or 8 that fails one of GROWN.md's or THIRD.md's, or one of law 5's that fails
+    /// JOINED.md's. A row of another kind is ignored.
     fn table_refused(&self) -> bool {
         let rows: Vec<TermRow> = (0..8).map(|i| self.term_row(i)).collect();
         for kind in [COULOMB_SF, LJ_SF, WALL, BATH] {
@@ -1597,6 +1606,7 @@ impl Mirror {
             || self.seam_rows_bad()
             || self.cross_rows_bad()
             || self.sum_rows_bad()
+            || self.joined_rows_bad()
     }
 
     /// A row applies to a site pair iff `{ta, tb}` is `{sa, sb}` unordered, or both are -1.
@@ -1635,6 +1645,7 @@ impl Mirror {
             cross: self.crossing(),
             poly: self.grown(),
             third: self.third(),
+            joined: self.joins(),
         }
     }
 
@@ -2569,6 +2580,12 @@ impl Mirror {
         let has_third = weights.map_or(true, |w| w.w3 != 0.0);
         let stands = self.epot5;
         self.epot5 = 0.0;
+        // law 5 (`seat5.rs`, 7): every molecule's seat (Å), where its row stands
+        let mut held_at = vec![[0.0f64; 3]; 0];
+        if let Some(w) = law.joined.w {
+            let of = |m: usize| [self.r5[3 * m], self.r5[3 * m + 1], self.r5[3 * m + 2]];
+            held_at = (0..n).map(|m| seat5::seat(&of(m), w)).collect();
+        }
         for i in 0..n {
             for j in i + 1..n {
                 let o = sub(self.r5[3 * i], self.r5[3 * j]);
@@ -2644,6 +2661,7 @@ impl Mirror {
                 let mut fj = [[0.0f64; 3]; 3];
                 let mut near2 = f64::INFINITY; // the probe's: the pair's smallest site-site distance, squared
                 let (mut a_pair, mut g_pair) = (0.0f64, 0.0f64); // item 6's `a` and `G`
+                let seated = law.joined.w.filter(|_| (ns_i, ns_j) == (3, 3));
                 for a in 0..ns_i {
                     for b in 0..ns_j {
                         let ra = self.r5[3 * i + a];
@@ -2660,7 +2678,9 @@ impl Mirror {
                         let inv = 1.0 / rs;
                         let r = r2 * inv;
                         let (mut e, mut k) = (0.0f64, 0.0f64);
-                        if law.coul[a][b] {
+                        if law.coul[a][b] && law.joined.field.cloud && !(seated.is_some() && (a == 0 || b == 0)) {
+                            (e, k) = law.joined.field.at(law.qq[a][b], r2);
+                        } else if law.coul[a][b] && !(seated.is_some() && (a == 0 || b == 0)) {
                             let qq = law.qq[a][b];
                             e = qq * ((inv - (1.0 / rc)) + ((r - rc) / rc2));
                             k = (qq * inv) * ((inv * inv) - (1.0 / rc2));
@@ -2697,6 +2717,19 @@ impl Mirror {
                         }
                     }
                 }
+                // law 5: the seats' five site pairs (`seat5.rs`, 7)
+                if let Some(w) = seated.filter(|_| law.coul[0][0]) {
+                    let sites = |m: usize| [self.r5[3 * m], self.r5[3 * m + 1], self.r5[3 * m + 2]];
+                    let (ri, rj, sh) = (sites(i), sites(j), [shift[0], shift[1]]);
+                    let (si, sj) = (&held_at[i], &held_at[j]);
+                    let f = &law.joined.field;
+                    let (e, size) = seat5::seats(f, w, &law.qq, (&ri, si), (&rj, sj), sh, out, &mut fi, &mut fj);
+                    if !out {
+                        self.epot5 = self.epot5 + e;
+                        asum_step = asum_step + size;
+                    }
+                    u = u + e;
+                }
                 // kind 6 (CROSSING.md, B5 item 1): the pair's crossing, after its site pairs and before its energy is
                 // booked, on two molecules of three sites
                 if let Some(x) = law.cross.as_deref().filter(|_| (ns_i, ns_j) == (3, 3)) {
@@ -2717,6 +2750,19 @@ impl Mirror {
                     if !out {
                         self.epot5 = self.epot5 + e;
                         asum_step = asum_step + size;
+                    }
+                    u = u + e;
+                }
+                // kind 9 (`seat5.rs`, 8): the far pull between the oxygens
+                if let Some(p) = law.joined.pull.filter(|p| dot(oo, oo) < p.cut2 && (ns_i, ns_j) == (3, 3)) {
+                    let (e, k) = p.at(dot(oo, oo));
+                    if !out {
+                        self.epot5 = self.epot5 + e;
+                        for c in 0..3 {
+                            fi[0][c] = fi[0][c] + (k * oo[c]);
+                            fj[0][c] = fj[0][c] - (k * oo[c]);
+                        }
+                        asum_step = asum_step + (((k * oo[0]).abs() + (k * oo[1]).abs()) + (k * oo[2]).abs());
                     }
                     u = u + e;
                 }
@@ -2849,6 +2895,13 @@ impl Mirror {
         }
         if pushed {
             self.report.wall_passes += 1;
+        }
+        // law 5's sheets (`seat5.rs`, 9), a part of the far pairs' force
+        let wf = weights.map(|w| w.wf);
+        if law.joined.pull.is_some() && self.scene5 == bench::SCENE_COLUMN && wf != Some(0.0) {
+            let (e, size) = self.sheets(wf);
+            self.epot5 = self.epot5 + e;
+            asum_step = asum_step + size;
         }
         // kind 8: the term over the pairs kept; what the In and the Out pairs change of it is the ledger's
         let mut third_moved = None;

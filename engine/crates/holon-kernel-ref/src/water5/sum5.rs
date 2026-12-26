@@ -2,7 +2,8 @@
 //! memory, the row that lays it and the calls `z_*` on the Mirror. `fit5z` forms its 57 numbers.
 //!
 //! A child of `water5`, as the contact's function is. `src_s5z/9s_sum5.wat` is this file typed by hand, operation for
-//! operation. All of it is in bohr and hartree. A [`Two`] is one v128, lane 0 first.
+//! operation, and `src_s5j/9s_sum5.wat` is typed from it with the seat of the negative charge (`seat5.rs`, 6). All of
+//! it is in bohr and hartree. A [`Two`] is one v128, lane 0 first.
 //!
 //! **What a molecule gathers.** A pair gives molecule `i` the 18 numbers `φ_ij` and molecule `j` the 18 numbers
 //! `φ_ji`, each in the gatherer's own frame. The two stand side by side: lane 0 is `i`'s, lane 1 is `j`'s.
@@ -35,8 +36,9 @@
 //! its cut (Å).
 //!
 //! **`$ZTAB5`**, 880 bytes, the table the term reads: `n` i32 @0; f64 the rate `a` @8, `b` @16, the hydrogen's charge
-//! `q` @24, `kx` @32, `kz` @40, `ka` @48; 0.0 @56. From @64 the matrix, 102 f64, every block full, row after row:
-//! 8 by 8, 5 by 5, 3 by 3, 2 by 2. A molecule's lines are `X = kx (H1 - H2)`, `Z = kz ((H1 + H2) - (O + O))`,
+//! `q` @24, `kx` @32, `kz` @40, `ka` @48; the seat's weight @56 (`seat5.rs`, 6), 0.0 in S5z. From @64 the matrix, 102
+//! f64, every block full, row after row: 8 by 8, 5 by 5, 3 by 3, 2 by 2. A molecule's lines are `X = kx (H1 - H2)`,
+//! `Z = kz ((H1 + H2) - (O + O))`,
 //! `Y = Z x X`, and an arm is `ka (H - O)`: with the law's shape each has length 1.
 //!
 //! **`$ZMOL5`**, 576 bytes a molecule, 72 f64:
@@ -83,6 +85,8 @@
 //! | 6 | a reading | it is out of its range, or no fit stands |
 //! | 7 | `z_law` | a mask for law 4 past nine bits |
 //! | 8 | `z_lay` | the law's rows or the type's fail a rule |
+//!
+//! Law 5's module reads the triples' and their rows from the wide head, and has codes 9 and 10 (`seat5.rs`, 14).
 
 use super::fit5z::{self, Work as Fit};
 use super::law::{self, Record, DIMER_HALF, DIMER_SIDE, LREC_BYTES};
@@ -263,6 +267,8 @@ pub struct Served {
     pub kx: f64,
     pub kz: f64,
     pub ka: f64,
+    /// A hydrogen's weight in the seat of the negative charge (`seat5.rs`, 3), 0.0 where the oxygen holds it.
+    pub w: f64,
     pub c: [f64; MATRIX],
     pub p: [f64; 6],
     pub exp: fn(f64) -> f64,
@@ -272,7 +278,7 @@ impl Served {
     pub fn new(tab: &[u8], p: [f64; 6], exp: fn(f64) -> f64) -> Served {
         let w = |k: usize| get_f64(tab, 8 * k);
         let c = std::array::from_fn(|k| get_f64(tab, 64 + (8 * k)));
-        Served { a: w(1), b: w(2), q: w(3), kx: w(4), kz: w(5), ka: w(6), c, p, exp }
+        Served { a: w(1), b: w(2), q: w(3), kx: w(4), kz: w(5), ka: w(6), w: w(7), c, p, exp }
     }
 }
 
@@ -305,9 +311,35 @@ struct Field {
     e: [Two; 3],
 }
 
-/// The line from charge `k` of the other molecule to a molecule's oxygen, both lanes.
+/// A molecule's nine places and lines, and its seat (bohr).
+pub(super) type Seated<'a> = (&'a [f64], &'a [f64]);
+
+/// The seat of a molecule's record, `S = ((v O) + (w H1)) + (w H2)` (bohr).
 #[inline(always)]
-fn from_charge(mi: &[f64], mj: &[f64], sh: [f64; 2], k: usize) -> [Two; 3] {
+pub(super) fn seat_of(t: &Served, m: &[f64]) -> [f64; 3] {
+    super::seat5::seat(&[[m[0], m[1], m[2]], [m[3], m[4], m[5]], [m[6], m[7], m[8]]], t.w)
+}
+
+/// The line from `j`'s oxygen to `i`'s, less the shift, and its other lane.
+#[inline(always)]
+fn from_oxygen(mi: &[f64], mj: &[f64], sh: [f64; 2]) -> [Two; 3] {
+    [
+        (Two(mi[0], mj[0]) - Two(mj[0], mi[0])) - Two(sh[0], -sh[0]),
+        (Two(mi[1], mj[1]) - Two(mj[1], mi[1])) - Two(sh[1], -sh[1]),
+        Two(mi[2], mj[2]) - Two(mj[2], mi[2]),
+    ]
+}
+
+/// The line from charge `k` of the other molecule to a molecule's oxygen, both lanes. Charge 0 stands at the seat.
+#[inline(always)]
+fn from_charge((mi, si): Seated, (mj, sj): Seated, sh: [f64; 2], k: usize) -> [Two; 3] {
+    if k == 0 {
+        return [
+            (Two(mi[0], mj[0]) - Two(sj[0], si[0])) - Two(sh[0], -sh[0]),
+            (Two(mi[1], mj[1]) - Two(sj[1], si[1])) - Two(sh[1], -sh[1]),
+            Two(mi[2], mj[2]) - Two(sj[2], si[2]),
+        ];
+    }
     [
         (Two(mi[0], mj[0]) - Two(mj[3 * k], mi[3 * k])) - Two(sh[0], -sh[0]),
         (Two(mi[1], mj[1]) - Two(mj[(3 * k) + 1], mi[(3 * k) + 1])) - Two(sh[1], -sh[1]),
@@ -315,31 +347,28 @@ fn from_charge(mi: &[f64], mj: &[f64], sh: [f64; 2], k: usize) -> [Two; 3] {
     ]
 }
 
-/// The roots of a pair, formed once and kept: the two oxygens' distance, and one over the length of each line of
-/// [`from_charge`], a length under 1e-9 read as 1e-9.
+/// The roots of a pair, formed once and kept: the two oxygens' distance and one over it, and one over the length of
+/// each line of [`from_charge`], a length under 1e-9 read as 1e-9.
 #[inline(always)]
-fn roots(mi: &[f64], mj: &[f64], sh: [f64; 2]) -> (f64, [Two; 3]) {
+fn roots(i: Seated, j: Seated, sh: [f64; 2]) -> (f64, f64, [Two; 3]) {
     let mut ir = [Two::default(); 3];
-    let mut oo = 0.0;
     for k in 0..3 {
-        let d = from_charge(mi, mj, sh, k);
-        let r = dot2(&d, &d).root().over(LEAST);
-        ir[k] = Two::splat(1.0) / r;
-        if k == 0 {
-            oo = r.0;
-        }
+        let d = from_charge(i, j, sh, k);
+        ir[k] = Two::splat(1.0) / dot2(&d, &d).root().over(LEAST);
     }
-    (oo, ir)
+    let d = from_oxygen(i.0, j.0, sh);
+    let r = dot2(&d, &d).root().over(LEAST).0;
+    (r, 1.0 / r, ir)
 }
 
 /// `$z_field(mi, mj, k)`: the field from the lines and the roots kept.
 #[inline(always)]
-fn field(t: &Served, mi: &[f64], mj: &[f64], sh: [f64; 2], ir: &[Two; 3]) -> Field {
+fn field(t: &Served, i: Seated, j: Seated, sh: [f64; 2], ir: &[Two; 3]) -> Field {
     let charge = [-(2.0 * t.q), t.q, t.q];
     let none = Two::default();
     let mut o = Field { d: [[none; 3]; 3], i2: [none; 3], f: [none; 3], e: [none; 3] };
     for k in 0..3 {
-        let [x, y, z] = from_charge(mi, mj, sh, k);
+        let [x, y, z] = from_charge(i, j, sh, k);
         let i2 = ir[k] * ir[k];
         let f = (Two::splat(charge[k]) * ir[k]) * i2;
         o.d[k] = [x, y, z];
@@ -389,10 +418,20 @@ fn given(t: &Served, g: &[f64], a: &[f64], sh: [f64; 2], n: &mut [f64]) -> bool 
 /// `$z_near(k, mi, mj)`: a pair under 10 bohr: number 6 and its slope over `R` into its record of the pairs, and its
 /// contacts into the near record `n`. Returns the two bits of who gives.
 #[inline(always)]
-fn near(t: &Served, mi: &[f64], mj: &[f64], r: f64, s: Two, ds: Two, k: &mut Kept, n: &mut [f64]) -> i32 {
+#[allow(clippy::too_many_arguments)]
+fn near(
+    t: &Served,
+    mi: &[f64],
+    mj: &[f64],
+    (r, over): (f64, f64),
+    s: Two,
+    ds: Two,
+    k: &mut Kept,
+    n: &mut [f64],
+) -> i32 {
     let ex = (t.exp)(-(t.b * (r - B_FROM)));
     k.e6 = s.1 * ex;
-    k.d6 = ((ds.1 - (t.b * s.1)) * ex) * k.ir[0].0;
+    k.d6 = ((ds.1 - (t.b * s.1)) * ex) * over;
     let i = given(t, mi, mj, [k.shx, k.shy], &mut n[0..GIVEN]);
     let j = given(t, mj, mi, [-k.shx, -k.shy], &mut n[GIVEN..NEAR]);
     (i as i32) | ((j as i32) << 1)
@@ -487,17 +526,24 @@ pub(super) fn lines(t: &Served, m: &mut [f64]) {
 
 /// The 18 numbers of a pair, whatever its distance, for the fit: words `2 m + lane` of `out`. `n` is room for a near
 /// record.
-pub(super) fn numbers(t: &Served, mi: &[f64], mj: &[f64], n: &mut [f64], out: &mut [f64]) {
+pub(super) fn numbers(
+    t: &Served,
+    (mi, si): (&[f64], &[f64; 3]),
+    (mj, sj): (&[f64], &[f64; 3]),
+    n: &mut [f64],
+    out: &mut [f64],
+) {
     let mut k = Kept::default();
-    let (r, ir) = roots(mi, mj, [0.0, 0.0]);
+    let (i, j) = ((mi, &si[..]), (mj, &sj[..]));
+    let (r, over, ir) = roots(i, j, [0.0, 0.0]);
     let (s, ds) = switch2(Two::splat(r), Two(FIELD_ON, NEAR_ON));
     k.s = s.0;
     k.ir = ir;
     let mut flags = 0;
     if r < NEAR_CUT {
-        flags = near(t, mi, mj, r, s, ds, &mut k, n);
+        flags = near(t, mi, mj, (r, over), s, ds, &mut k, n);
     }
-    let f = field(t, mi, mj, [0.0, 0.0], &ir);
+    let f = field(t, i, j, [0.0, 0.0], &ir);
     let mut v = [Two::default(); PHI];
     four(mi, mj, &f, &k, &mut v);
     if flags != 0 {
@@ -535,10 +581,12 @@ pub struct Read {
     pub moved: f64,
 }
 
-/// `$ZMOL5`, `$ZDIF5`, `$ZPAIR5` and `$ZNEAR5`. `pairs` and `near` are as long as the run made them.
+/// `$ZMOL5`, the seats in bohr (`$SEAT5` in law 5's module), `$ZDIF5`, `$ZPAIR5` and `$ZNEAR5`. `pairs` and `near`
+/// are as long as the run made them.
 #[derive(Clone, Debug, Default)]
 pub struct Work {
     pub mol: Vec<f64>,
+    pub seat: Vec<f64>,
     pub dif: Vec<f64>,
     pub pairs: Vec<Kept>,
     pub near: Vec<f64>,
@@ -556,6 +604,7 @@ impl Work {
         self.pairs.clear();
         if self.mol.len() < MOL * n {
             self.mol.resize(MOL * n, 0.0);
+            self.seat.resize(3 * n, 0.0);
             self.dif.resize(PHI * n, 0.0);
         }
     }
@@ -579,6 +628,7 @@ impl Work {
         for i in 0..n {
             let m = &mut self.mol[MOL * i..][..MOL];
             lines(t, m);
+            self.seat[3 * i..][..3].copy_from_slice(&seat_of(t, m));
             m[G..CP].fill(0.0);
         }
         if framed {
@@ -623,11 +673,12 @@ impl Work {
             let k = self.pairs[at];
             let (i, j) = (k.i as usize, k.j as usize);
             let (mi, mj) = two_of(&self.mol, i, j);
-            let (r, ir) = roots(mi, mj, [k.shx, k.shy]);
+            let (pi, pj) = ((mi, &self.seat[3 * i..][..3]), (mj, &self.seat[3 * j..][..3]));
+            let (r, over, ir) = roots(pi, pj, [k.shx, k.shy]);
             let (s, ds) = switch2(Two::splat(r), Two(FIELD_ON, NEAR_ON));
             let kept = &mut self.pairs[at];
             kept.s = s.0;
-            kept.ds = ds.0 * ir[0].0;
+            kept.ds = ds.0 * over;
             kept.ir = ir;
             let mut v = [Two::default(); PHI];
             let mut gives = 0;
@@ -637,7 +688,7 @@ impl Work {
                     self.near.resize(NEAR * (nears + 256), 0.0);
                 }
                 let rec = &mut self.near[NEAR * nears..][..NEAR];
-                gives = near(t, mi, mj, r, s, ds, kept, rec);
+                gives = near(t, mi, mj, (r, over), s, ds, kept, rec);
                 if gives != 0 {
                     kept.flags = kept.flags | gives;
                     kept.near = nears as i32;
@@ -645,7 +696,7 @@ impl Work {
                     numbers_of(t, mi, mj, rec, gives, &mut v);
                 }
             }
-            let f = field(t, mi, mj, [k.shx, k.shy], &ir);
+            let f = field(t, pi, pj, [k.shx, k.shy], &ir);
             four(mi, mj, &f, kept, &mut v);
             if k.flags & OUT == 0 {
                 add_numbers(&mut self.mol[(MOL * i) + PH..], &v, gives != 0, 0);
@@ -668,7 +719,9 @@ impl Work {
             let k = self.pairs[at];
             let (i, j) = (k.i as usize, k.j as usize);
             let (mi, mj) = two_of(&self.mol, i, j);
-            let f = field(t, mi, mj, [k.shx, k.shy], &k.ir);
+            let (pi, pj) = ((mi, &self.seat[3 * i..][..3]), (mj, &self.seat[3 * j..][..3]));
+            let f = field(t, pi, pj, [k.shx, k.shy], &k.ir);
+            let line = from_oxygen(mi, mj, [k.shx, k.shy]);
             let (lx, ly, lz) = (line2(mi, mj, X), line2(mi, mj, Y), line2(mi, mj, Z));
             let sw = Two::splat(k.s);
             // the own part, and the weights w = C Φ - C φ
@@ -726,11 +779,18 @@ impl Work {
                     on[(3 * q) + c] = -a.turned();
                 }
             }
+            // charge 0's slope, from the seat to its molecule's sites
+            for c in 0..3 {
+                let b = on[c];
+                on[c] = Two::splat(1.0 - (2.0 * t.w)) * b;
+                on[3 + c] = on[3 + c] + (Two::splat(t.w) * b);
+                on[6 + c] = on[6 + c] + (Two::splat(t.w) * b);
+            }
             // along R: the field's switch, and number 6
             let ge = dot2(&g, &f.e);
             let along = (k.ds * (ge.0 + ge.1)) + (k.d6 * (w[6].0 + w[6].1));
             for c in 0..3 {
-                let x = along * f.d[0][c].0;
+                let x = along * line[c].0;
                 on[c] = on[c] + (centre[c] + Two(x, -x));
             }
             // on the lines through the field
@@ -927,16 +987,17 @@ impl Mirror {
     /// The pass's reading of the row and the table.
     pub(super) fn third(&self) -> Option<Box<Served>> {
         let (kind, p) = self.sum_row();
-        (kind == SUM).then(|| Box::new(Served::new(&self.sum.tab, p, self.laws.exp)))
+        let of = || Served { w: self.seat_weight(), ..Served::new(&self.sum.tab, p, self.laws.exp) };
+        (kind == SUM).then(|| Box::new(of()))
     }
 
     /// The rows of kinds 7 and 8 fail one of their rules, each written so that a NaN fails it. Kind 8 stands in
     /// `$ZROW5` alone and under law 4 alone: its unit of energy is no larger than a kind-5 row's amplitude, its three
     /// rates are over 0, its switch starts at 0 or over, and its cut is over that start and at the COULOMB row's or
-    /// under. Under law 4 kind 7 keeps law 3's own rules (`poly_rows_bad`).
+    /// under. Under law 4 kind 7 keeps law 3's own rules (`poly_rows_bad`). Law 5 takes law 4's (`seat5.rs`, 13).
     pub(super) fn sum_rows_bad(&self) -> bool {
         let cut = self.row_of(COULOMB_SF).p[1];
-        let four = self.l_now() == 4;
+        let four = self.l_now() == 4 || (self.l_now() == 5 && self.joined.here());
         let (kind, [p0, p1, p2, p3, p4, p5]) = self.sum_row();
         let bad = kind == SUM
             && !(four
@@ -1013,12 +1074,15 @@ impl Mirror {
         if get_i32(&self.laws.bank, 0) < 4 {
             return self.zrefuse(5);
         }
-        if n < fit5z::LEAST as i32 || n > fit5z::ROWS as i32 {
+        if n < fit5z::LEAST as i32 || n > self.sum.fit.o.rows as i32 {
             return self.zrefuse(3);
         }
-        let map = &self.sum.map[..fit5z::HEAD + (fit5z::ROW * n as usize)];
+        let map = &self.sum.map[..self.sum.fit.o.form.head + (fit5z::ROW * n as usize)];
         if fnv_bytes(map) != fnv {
             return self.zrefuse(2);
+        }
+        if self.heads_differ() {
+            return self.zrefuse(9);
         }
         let r = Record::read(&self.laws.bank[REC3..]);
         if !self.sum.fit.fit(map, n as usize, [r.oh, r.sinh, r.cosh], self.laws.exp) {
@@ -1034,21 +1098,29 @@ impl Mirror {
         put_i32(bank, REC4, 4);
         put_i32(bank, REC4 + 4, COLS4);
         put_i32(bank, 0, 5);
+        self.record5();
         0
     }
 
     /// `z_law(k, off, fnv) -> i32` (B7): `y_law` for any `k` but 4, and then no row of kind 8. For 4,
     /// `l_law(4, off & 127, fnv)`, the mask's nine bits, TERM5's row 7 as `y_law` lays it, and `$ZROW5`.
     pub fn z_law(&mut self, k: i32, off: i32, fnv: u64) -> i32 {
+        if k == 5 && self.joined.here() {
+            return if off & !4095 != 0 { self.zrefuse(7) } else { self.law_five(off, fnv) };
+        }
         if k != 4 {
             let ret = self.y_law(k, off, fnv);
             if ret == 0 {
                 self.sum.row.fill(0);
+                self.joined.row.fill(0);
             }
             return ret;
         }
         if off & !511 != 0 {
             return self.zrefuse(7);
+        }
+        if self.head_is_wide() {
+            return self.zrefuse(10);
         }
         if self.l_law(4, off & 127, fnv) != 0 {
             return -1;
@@ -1065,6 +1137,7 @@ impl Mirror {
             put_row(&mut self.const5[at..at + 64], POLY, r.fseam, p);
         }
         self.sum.row.fill(0);
+        self.joined.row.fill(0);
         if off & COL_SUM == 0 {
             let (a, b) = (get_f64(&self.sum.tab, 8), get_f64(&self.sum.tab, 16));
             put_row(&mut self.sum.row, SUM, r.fseam, [r.unit_e, 1.0 / l, a, b, FIELD_ON * l, FIELD_CUT * l]);
@@ -1082,13 +1155,13 @@ impl Mirror {
     }
 
     /// `z_triple(i) -> f64`: the term's energy of the map's row `i` (hartree), by the run's own lines on three
-    /// molecules and three pairs. Any of the region's 1,024 rows is read, so the host lays a triple past the fit's.
+    /// molecules and three pairs. Any of the region's rows is read, so the host lays a triple past the fit's.
     pub fn z_triple(&mut self, i: i32) -> f64 {
-        if !self.z_in(i, fit5z::ROWS as i32) {
+        if !self.z_in(i, self.sum.fit.o.rows as i32) {
             return 0.0;
         }
         let t = Served::new(&self.sum.tab, [0.0; 6], self.laws.exp);
-        let row = fit5z::row(&self.sum.map, i as usize);
+        let row = self.sum.fit.o.at(&self.sum.map, i as usize).words;
         let w = &mut self.sum.work;
         w.open(3);
         for m in 0..3 {
@@ -1106,7 +1179,7 @@ impl Mirror {
     /// a side of 64 Å, three molecules at rest, one pass, the bath at its row's values. It takes the place of a live
     /// scene. Refused with 0 and code 6 or 8.
     pub fn z_lay(&mut self, i: i32) -> i32 {
-        if !self.z_in(i, fit5z::ROWS as i32) {
+        if !self.z_in(i, self.sum.fit.o.rows as i32) {
             return 0;
         }
         if self.table_refused() || self.type_refused(0) {
@@ -1114,7 +1187,7 @@ impl Mirror {
             self.init_refusals5 += 1;
             return 0;
         }
-        let row = fit5z::row(&self.sum.map, i as usize);
+        let row = self.sum.fit.o.at(&self.sum.map, i as usize).words;
         let unit = Record::read(&self.laws.bank[REC3..]).unit_l;
         self.zero_scene_state();
         self.scene5 = SCENE_TRIPLE;
@@ -1150,11 +1223,12 @@ impl Mirror {
 
     /// `z_doubt(i) -> f64`: `|L⁻¹z|²` of the map's row `i` under the last fit, `z` its scaled products.
     pub fn z_doubt(&mut self, i: i32) -> f64 {
-        if !self.z_in(i, fit5z::ROWS as i32) {
+        if !self.z_in(i, self.sum.fit.o.rows as i32) {
             return 0.0;
         }
         let t = Served::new(&self.sum.tab, [0.0; 6], self.laws.exp);
-        self.sum.fit.doubt(&fit5z::row(&self.sum.map, i as usize), &t)
+        let row = self.sum.fit.o.at(&self.sum.map, i as usize).words;
+        self.sum.fit.doubt(&row, &t)
     }
 
     /// `z_left(i) -> f64`: the error (hartree) the last fit makes on its triple `i` left out of it.
@@ -1162,7 +1236,7 @@ impl Mirror {
         if !self.z_in(i, self.sum.n) {
             return 0.0;
         }
-        self.sum.fit.w[fit5z::FK + i as usize]
+        self.sum.fit.w[self.sum.fit.o.fk + i as usize]
     }
 
     /// `z_number(j) -> f64`: word `j` of the matrix's 102 (hartree), in the order of `$ZTAB5`.
@@ -1207,7 +1281,7 @@ impl Mirror {
 }
 
 /// A row in TERM5's form on no site pair: its kind, species 7 and 7, its flags word, `p0` to `p5`.
-fn put_row(b: &mut [u8], kind: i32, flags: i32, p: [f64; 6]) {
+pub(super) fn put_row(b: &mut [u8], kind: i32, flags: i32, p: [f64; 6]) {
     for (o, x) in [(0, kind), (4, 7), (8, 7), (12, flags)] {
         put_i32(b, o, x);
     }

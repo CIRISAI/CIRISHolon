@@ -1,0 +1,24 @@
+one round, seed 18: 600 molecules under law 5, 2 ps at 450 K and 5 at 300 K, and 600 of its ice, 4 ps at 240 K, in a bath of 0.05 ps
+  the liquid: -43.45 kJ/mol a molecule in the mean of 5 frames, -3.32 of it the third water's, at 302 K; no two oxygens under 2.37 angstrom
+  the ice: -49.02 kJ/mol a molecule in the mean of 2 frames, -5.81 of it the third water's, at 243 K; no two oxygens under 2.43 angstrom
+  320 solves by kernel_s4b.wasm, sha-256 321653d3aa75d3be, in 8926 s by 2 processes
+  the law's energy of a lone pair less the solved one, by the oxygens' distance:
+    0 to 2.75 angstrom:  20, 11.683 kJ/mol rms; within 0.398, 0.012 in the mean; a molecule meets 0.28 of them, 0.003 kJ/mol a molecule
+    2.75 to 3.1 angstrom:  20, 13.577 kJ/mol rms; within 0.240, -0.081 in the mean; a molecule meets 1.36 of them, -0.110 kJ/mol a molecule
+    3.1 to 3.6 angstrom:  20, 7.882 kJ/mol rms; within 0.259, -0.074 in the mean; a molecule meets 1.56 of them, -0.116 kJ/mol a molecule
+    3.6 to 4.5 angstrom:  20, 3.645 kJ/mol rms; within 0.173, -0.009 in the mean; a molecule meets 2.76 of them, -0.024 kJ/mol a molecule
+    4.5 to 6 angstrom:  20, 1.709 kJ/mol rms; within 0.141, 0.052 in the mean; a molecule meets 7.88 of them, 0.408 kJ/mol a molecule
+    6 to 7.4 angstrom:  20, 0.635 kJ/mol rms; within 0.059, 0.043 in the mean; a molecule meets 12.07 of them, 0.524 kJ/mol a molecule
+  the term less the solved third, by the middle side of the three oxygens'; a third by the mean field is read as it is:
+    0.1 to 3 angstrom:  70, 2.719 kJ/mol rms; within 0.421, 0.136 in the mean; a molecule meets 2.54 of them, 0.345 kJ/mol a molecule
+    3 to 3.4 angstrom:  54, 1.394 kJ/mol rms; within 0.302, 0.179 in the mean; a molecule meets 7.77 of them, 1.388 kJ/mol a molecule
+    3.4 to 3.9 angstrom:  36, 0.652 kJ/mol rms; within 0.172, -0.009 in the mean; a molecule meets 14.20 of them, -0.124 kJ/mol a molecule
+    3.9 to 4.6 angstrom:  23, 0.283 kJ/mol rms; within 0.078, -0.027 in the mean; a molecule meets 32.27 of them, -0.857 kJ/mol a molecule
+    4.6 to 5.6 angstrom:  17, 0.139 kJ/mol rms; within 0.038, -0.008 in the mean; a molecule meets 117.17 of them, -0.986 kJ/mol a molecule
+  what CCSD adds to the mean field's third over 40 triples: 0.166 kJ/mol rms; the term within 0.234 of CCSD's
+  J3 FAIL: 120 pairs within 0.237 kJ/mol rms, the bar 0.40; 200 triples within 0.305, the bar 0.25; the mean misses times what a molecule meets 0.686 and -0.233, 0.453 kJ/mol a molecule together, the bar 1
+  the fit before: 871 pairs: rate 0.5 a bohr, ridge 0.000001; the error 0.209 kJ/mol at them, 0.305 on each left out
+  the fit now:    991 pairs: rate 0.5 a bohr, ridge 0.000001; the error 0.208 kJ/mol at them, 0.289 on each left out
+  the fit before: 438 triples: rate 1.1 a bohr, ridge 0.00001; the error 0.167 kJ/mol at them, 0.237 on each left out
+  the fit now:    638 triples: rate 1.1 a bohr, ridge 0.0001; the error 0.182 kJ/mol at them, 0.224 on each left out
+  the maps are in map5j.json, 991 pairs and 638 triples, and over map_rounds.json; map5j.mjs --lay writes their fragments

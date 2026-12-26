@@ -3,15 +3,15 @@
 Build mode. The machinery of the third water (`THIRD.md`), with a clock for each part of the force (`LOOKS.md`), reads
 the molecule, the pairs and the thirds that S4b solves in aug-cc-pVDZ (`WIDE.md`), and law 5 comes out. A number "on
 trial" was computed outside the tree, with a published program as a calculator, and the build reads none. This file is
-edited in place as the build learns.
+edited in place as the build learns. What the kernel's own solves read stands in `S5J_RESULTS.md`.
 
 ## 1. What it does
 - **It lays the wider molecule**: arm 1.8264 bohr, 103.94°, 1.858 D, its negative charge on a seat 0.50 bohr up the
   bisector. Three charges then carry the second moments with the dipole. On the oxygen they leave them 45% short.
 - **It reads any space's maps.** A map's head carries the shape, the charge, the seat, the bending, the far pull and
   the cut. No text holds a number of water.
-- **Its charges reach every distance.** Each wears a cloud of the opposite charge that ends at 14 bohr, and the push
-  that a cut field leaves across liquid and ice goes.
+- **Its charges reach past the cut.** Each wears a cloud of the opposite charge that ends at 14 bohr. The push that a
+  cut field leaves goes across ice, and in part across the liquid (J5).
 - **Its far pull goes on past the switch**, as the pull of even sheets.
 - **It grows.** The walk under law 5 hands its own pairs and triples to `kernel_s4b.wasm`, and the fits read them.
 - **What it hands up.** Law 5, with laws 4 and 3 beside it, for the units of `ROW.md`. **The demo**, `node grow5j.mjs
@@ -38,7 +38,7 @@ nothing.
 | charge on the oxygen, on the seat; cut 8 bohr, 456 pairs | 1.03; 0.57 left out | trial |
 | the seat with the far pull, cut 8, 9, 10, 11, all the pairs | 0.38, 0.30, 0.29, 0.28 left out | trial |
 | the first round's 120 pairs and 60 triples, solved after | 0.31 of 9.84; 0.25 of 1.80 rms | trial |
-| the push off the whole sum's, liquid; ice, by the shifted force and by the cloud, MPa | 42.7, −0.1; 82.5, −1.9 | trial |
+| the push off the whole sum's at law 3's charge, liquid; ice, by the shifted force and by the cloud, MPa | 42.7, −0.1; 82.5, −1.9 | trial |
 | the far pull past its switch: energy a molecule; push | −0.6 kJ/mol; 76 MPa | trial |
 
 **The finding.** A liquid stands at 260 to 400 K, and its ice floats. The heat of boiling carries the slab's steam
@@ -62,7 +62,10 @@ the other wires.
 3. **Nothing is turned to a measured number of water.** The left-out error alone picks the rates and the ridges.
 4. **The cloud `(1 − x²)²`, not a wider cut.** The shifted force at 12 Å meets 4.2 times the pairs and leaves 26 MPa
    in the ice. The first power of `(1 − x²)` leaves 11, the third the same push with more of the force off. The choice
-   is made against the whole sum of the same charges alone. A lone pair keeps a field with no cut in the map's fit.
+   is made against the whole sum of the same charges alone. At the wider charges the cloud holds a liquid 29 to 36 MPa
+   too tightly, and every power from 1 to 6 leaves 20 to 38. Even sheets of the rest take 15 to 25 of it off and put
+   10 on the ice. Waves of the rest to 0.8 an Å, 217 of them, leave 7 to 9: they are the next wire. A lone pair keeps
+   a field with no cut in the map's fit.
 5. **A steam's reading takes the clouds' own energy out.** Among neighbours a molecule's three clouds are filled, and
    in steam they are not, so the walk's steam is too dense by `exp(−own/kT)`: 1.3 at 500 K, `own` = −1.12 kJ/mol.
    `j_own` gives the number, and the host's reading of a steam divides by it.
@@ -77,7 +80,8 @@ the other wires.
 
 ## 4. Build, precisely
 - **B1, the module.** `kernel_s5j.wasm`, by `build_s5j.sh`: S5o's fragments, the edits below in `src_s5j/`, the maps
-  `9r_map5j.wat` and `9u_map5j.wat`, their regions in fresh pages past S5o's last.
+  `9r_map5j.wat` and `9u_map5j.wat`, which `map5j.mjs --lay` writes from `map5j.json`, their regions in fresh pages
+  past S5o's last.
 - **B2, the head**, 128 bytes, one form for both maps, rows after it: `n`, `source` i32 @0; f64 the charge `q` @8, the
   bending x, y, z @16 to @32, the arm @40, the half angle's sine and cosine @48 and @56, the seat `d` @64, `C6` @72,
   the cut @80. Bohr and hartree. A pair's row is 176 bytes, its energy in three words, the parts of choice 7. A
@@ -121,12 +125,15 @@ k = qq·(inv·(inv·inv) − irc3·(4.375 − u·(5.25 − u·1.875)))
   ridges, the term's own cuts and its own field's switch stand.
 - **B9, the referee** is `water5/seat5.rs`, whose head has the order of the operations and the addresses, with
   `poly5.rs`, `fit5y.rs`, `sum5.rs` and `fit5z.rs` reading the head. `PINS5J_SHAPE.md` has the scripts: S5z's own, its
-  maps in the new head, against `pins5z.json`; the same under law 5; two wide maps, 300 pairs and 100 triples; a pair
-  turned; slabs apart; the refusals. A fit takes 137 pairs and 58 triples at the least.
-- **B10, the maps, `map5j.mjs`**, from `map4b.json`. `d` is the length whose three charges stand nearest the solved
-  second moments. `kernel_s4b.wasm` adds 40 pairs at 18 bohr, which form `C6`, and 180 nearer. Each of the 40 is taken
-  less what its two waters gain in each other's functions, a third of the pull there. What the charges miss of the
-  quadrupole and of the octupole is taken out by least squares, for over all turns it averages to nothing.
+  maps in the new head, against `pins5z.json`; the same under law 5; the module's own maps; two wide maps, 300 pairs
+  and 100 triples; a pair turned; slabs apart; the refusals. A map that has grown asks for `pin5j` again. A fit takes
+  137 pairs and 58 triples at the least.
+- **B10, the maps, `map5j.mjs`**, from `map4b.json` and a folder of places solved one by one, those that stand. `d` is
+  the length whose three charges stand nearest the solved second moments. `kernel_s4b.wasm` adds 40 pairs at 18 bohr,
+  which form `C6`, and 180 nearer. Each of the 40 is taken less what its two waters gain in each other's functions, a
+  third of the pull there. What the charges miss of the quadrupole and of the octupole is taken out by least squares,
+  for over all turns it averages to nothing. Where a descent of J4 ends in a floor of its own, the pair there and
+  eleven near it are solved and join the map.
 - **B11, the loop, `grow5j.mjs`.** A round: both fits; 600 molecules, 2 ps at 450 K, 5 at 300, and ice, 4 at 240; 120
   pairs, twenty a shell to 2.75, 3.1, 3.6, 4.5, 6.0, 7.4 Å; 200 triples by the mean field, 40 of them by CCSD; the
   solves; the miss in the mean and rms, a shell at a time, times what a molecule meets of each; the rows added.
@@ -140,6 +147,9 @@ k = qq·(inv·(inv·inv) − irc3·(4.375 − u·(5.25 − u·1.875)))
 | J3 the walk's own | a round's 120 pairs, solved after, stand within 0.40 kJ/mol rms, its triples within 0.25, and the mean miss times what a molecule meets is under 1 kJ/mol |
 | J4 no hole | the least of 4,000 pairs at 2.2 Å is over 0 kJ/mol; 12 descents end in one place |
 | J5 the reach | the push on both columns is under 6 MPa off the gate's own whole sum of the charges; the sheet's push is its energy's slope within 1e-9, and two even slabs feel the integral's pull within 1% |
+
+As built, J0, J1, J2 and J4 are green, and J3 and J5 are red: a triple misses by 0.305, the liquid's
+push by 29 MPa.
 
 **Planted faults**, one edit each: the seat on the other side; `w` for `2w`; the push left on the seat; the walls read
 at the seat; the oxygen's field left in a fit; the far pull's sign; the 8 left in the fit; one of the texts left
@@ -156,6 +166,9 @@ shifted; 5.25 made 5.0; `j_own` without its pairs; the sheet's own molecule left
 
 **What is not claimed**, with its size on trial. The space's limit: part 2's two ends. The nuclei's motion: +10 kJ/mol
 at 250 K. The flexing: −0.4 to −1.1 kJ/mol. Bodies past three: 0.02 to 0.38 kJ/mol.
+
+Read on the kernel's own solves, FJ1 is 1.29, FJ2 inside its error and over its bar, FJ3 1.097 g/cm³ at −43.25,
+and FJ5 1.75 MPa. FJ4 is missed: the ice melts at 240 K inside 10 ps. At rest it reads −59.45 at 0.934.
 
 ## 7. Tasks
 1. The referee, J1. 2. The texts, the gate, its faults, `Seat.lean`, `Sheet.lean`. 3. The maps from S4b's runs. 4. The

@@ -802,6 +802,25 @@ cargo run -q --release -p holon-kernel-ref --example pin5o 2>/dev/null >/dev/nul
   && ok "the kernel, S5o: the committed kernel_s5o.wasm meets the referee's pins (pins5o.sha256; S5o 7 gates, the cost a quiet-machine run)" \
   || no "the kernel, S5o: the committed kernel_s5o.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5o; cd kernel; sha256sum -c pins5o.sha256; node gate5o.mjs --no-cost)"
 
+# S5j (2026-12-26, build mode; kernel/briefs/JOINED.md): the law of the step on the kernel's wider solves. The molecule
+# has the solve's own shape and its negative charge a seat of its own, each charge wears a cloud that ends at 14 bohr,
+# the oxygens pull past the pairs' cut, and one call forms the law from 953 pairs and 442 triples. A build, with no
+# stake (kernel/S5J_RESULTS.md; standard/registry/kernel.water_joined.json). The referee's tests are in the
+# holon-kernel-ref tests above. pin5j writes pins5j.json again; pins5j.sha256 holds it, the maps, the fragments and the
+# module, kernel_s5j.wasm, which kernel/build_s5j.sh builds: 533,003 bytes, 1,679 pages. gate5j.mjs reads five tests:
+# the records by bits, S5z's records on this module, the molecule and the far pairs, no hole, and the reach. Four are
+# green. The fifth, J5, is red: the clouds hold a liquid 28.9 MPa tighter than the whole sum of the same charges, and
+# the brief's bar is 6. The line holds that reading, and any other red test turns it red. The cost and S5z's gate on
+# this module are quiet-machine runs (--no-cost, --no-older).
+cargo run -q --release -p holon-kernel-ref --example pin5j 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5j.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || { j_out=$(cd kernel && node gate5j.mjs --no-cost --no-older 2>/dev/null || true); \
+            grep -q '^S5j kernel gates: 4/5 (3259 records)' <<<"$j_out" \
+            && grep -q "^J5 the reach: FAIL .* push is -28\.9 MPa " <<<"$j_out"; }; } \
+  && ok "the kernel, S5j: the committed kernel_s5j.wasm meets the referee's pins (pins5j.sha256; S5j 4 of 5 gates, J5 red as reported, the cost a quiet-machine run)" \
+  || no "the kernel, S5j: the committed kernel_s5j.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5j; cd kernel; sha256sum -c pins5j.sha256; node gate5j.mjs --no-cost; J5 alone is red, at -28.9 MPa)"
+
 # The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
 # by digest; standard/registry/kernel.stake_s5r.json, kernel.stake_s5m.json and kernel.stake_s5w.json name these). A kernel stake is the
 # last section of SCAFFOLD.md at its freeze commit, and an amendment the last section of kernel/SPEC_S5.md at its

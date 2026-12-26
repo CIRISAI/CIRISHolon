@@ -14,9 +14,9 @@ it is reported here.
 | | the wire | what it brings | its theorem, in `lean/CIRISHolon/` | where it stands |
 |---|---|---|---|---|
 | W1 | the third water | what a third molecule adds to three pairs, which no pair shows | `Third.lean`, `Bodies.lean` | in the kernel: solved by S4t, walked by S5z |
-| W2 | the wider space | room for a molecule's electrons to lean toward a neighbour, 41 functions a molecule for 7 | `KeptSpace.lean` | the solver is in the kernel, S4b (`S4B_RESULTS.md`); the joined law on its solves is in build, Brief 18 |
-| W3 | the charges' reach | a charge pulls past the walk's edge, and the cloud round a molecule answers it | `FieldCloud.lean` | in build, in the joined law, Brief 18 |
-| W4 | the nuclei's motion | heat held in counts and not as a classical body holds it | none in the tree | in the kernel, S5n; its runs wait for the joined law |
+| W2 | the wider space | room for a molecule's electrons to lean toward a neighbour, 41 functions a molecule for 7 | `KeptSpace.lean` | in the kernel: solved by S4b, walked by S5j (`S5J_RESULTS.md`) |
+| W3 | the charges' reach | a charge pulls past the walk's edge, and the cloud round a molecule answers it | `FieldCloud.lean` | the cloud is in the kernel, S5j, and holds a liquid 29 MPa too tightly; a sum over waves of what it leaves out is on trial |
+| W4 | the nuclei's motion | heat held in counts and not as a classical body holds it | none in the tree | in the kernel, S5n; its runs wait for the wires above them |
 | W5 | four waters and more | what is left when pairs and thirds are taken out | `Bodies.lean` | named |
 | W6 | the arms' answer | a molecule's arms lengthen where a neighbour pulls | none in the tree | named, on trial |
 | W7 | the space's own limit | what a space wider than 41 functions a molecule still adds | `KeptSpace.lean` | named, on trial |

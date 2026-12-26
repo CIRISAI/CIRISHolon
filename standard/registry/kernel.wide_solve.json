@@ -1,0 +1,424 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.wide_solve",
+  "name": "one, two and three waters' electrons, solved in the kernel in a wider space",
+  "plain": "S4b solves water in a space of 41 functions a molecule, where the tiers before it have 7. It takes one oxygen and two hydrogens and finds the molecule's shape by steps on its own energy: an arm of 1.8264 bohr, an angle of 103.94 degrees, a dipole of 1.858 debye. Real water has 1.8088, 104.52 and 1.855. The same calls solve two waters and three. The method is coupled cluster with single and double excitations and the triples by perturbation, held to the kernel's own exact pairs where those exist. The space is declared.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "up to three sets of nuclei with their electrons, in up to 123 functions, with the energies of each alone, each two and the three by four methods",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s4b.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.third_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.pair_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.electron_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.nucleus_count",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S4B_RESULTS.md",
+      "quote": "**The molecule comes out of its three nuclei as real water stands.**"
+    },
+    {
+      "path": "engine/kernel/S4B_RESULTS.md",
+      "quote": "The kernel takes one oxygen and two hydrogens in aug-cc-pVDZ, 41 functions, and Newton's steps on its own energy find the shape."
+    },
+    {
+      "path": "engine/kernel/S4B_RESULTS.md",
+      "quote": "The arm's debt of 7.45% falls to 0.97%, the angle's of 7.76° to 0.58°, the dipole's of 18% to 0.2%."
+    },
+    {
+      "path": "engine/kernel/S4B_RESULTS.md",
+      "quote": "What two waters gain alone, by standing in each other's functions, is an error of the space."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the counts, the energies by four methods, the steps, the residuals, the shape, the bending and the digests of whole stages that stand after a call"
+    },
+    {
+      "id": "pairs",
+      "reads": "the energy of two waters less the two alone, in the space where the kernel holds the exact one"
+    },
+    {
+      "id": "known",
+      "reads": "the energy of two electrons in the wide space"
+    },
+    {
+      "id": "molecule",
+      "reads": "the shape of one water at its least energy"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/WIDE.md",
+            "quote": "the module equals its pins at every record; B2's codes; no imports; no relaxed instruction; regions disjoint"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the energies by four methods, the steps, the shape, the bending and twelve digests of whole stages, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4b.json, by holon-kernel-ref's examples/pin4b.rs)",
+            "over": "every record of eight scripts: 227 records of 79 fields"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "pairs/exact",
+      "readers": [
+        {
+          "id": "exact",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/WIDE.md",
+            "quote": "in STO-3G the 65 pairs of `map4p.json` and the 456 of `map5y.json` stand within 0.15 kJ/mol rms, 0.40 at the most"
+          },
+          "budget": {
+            "quantity": "a pair's energy by CCSD(T) less the kernel's exact one in STO-3G, in kJ/mol: the root mean square over 456 pairs",
+            "bound": 0.15,
+            "unit": "absolute"
+          },
+          "reads": [
+            "pairs"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "known/hydrogen",
+      "readers": [
+        {
+          "id": "hydrogen",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/WIDE.md",
+            "quote": "H2 in aug-cc-pVDZ is `fci.rs`'s within 1e-9 hartree"
+          },
+          "budget": {
+            "quantity": "the energy of H2 in aug-cc-pVDZ less its exact energy in that space, in hartree",
+            "bound": 1e-9,
+            "unit": "absolute"
+          },
+          "reads": [
+            "known"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "molecule/two_starts",
+      "readers": [
+        {
+          "id": "two_starts",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/WIDE.md",
+            "quote": "two starts end in one shape within `2^-18` bohr"
+          },
+          "budget": {
+            "quantity": "the largest difference between the shapes that Newton's steps reach from two starts, in bohr",
+            "bound": 0.0000038,
+            "unit": "absolute"
+          },
+          "reads": [
+            "molecule"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/WIDE.md",
+            "quote": "the module equals its pins at every record; B2's codes; no imports; no relaxed instruction; regions disjoint"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the energies by four methods, the steps, the shape, the bending and twelve digests of whole stages, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4b.json, by holon-kernel-ref's examples/pin4b.rs)",
+            "over": "every record of eight scripts: 227 records of 79 fields"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "exact",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/WIDE.md",
+            "quote": "in STO-3G the 65 pairs of `map4p.json` and the 456 of `map5y.json` stand within 0.15 kJ/mol rms, 0.40 at the most"
+          },
+          "budget": {
+            "quantity": "a pair's energy by CCSD(T) less the kernel's exact one in STO-3G, in kJ/mol: the root mean square over 456 pairs",
+            "bound": 0.15,
+            "unit": "absolute"
+          },
+          "reads": [
+            "pairs"
+          ]
+        },
+        {
+          "id": "hydrogen",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/WIDE.md",
+            "quote": "H2 in aug-cc-pVDZ is `fci.rs`'s within 1e-9 hartree"
+          },
+          "budget": {
+            "quantity": "the energy of H2 in aug-cc-pVDZ less its exact energy in that space, in hartree",
+            "bound": 1e-9,
+            "unit": "absolute"
+          },
+          "reads": [
+            "known"
+          ]
+        },
+        {
+          "id": "two_starts",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/WIDE.md",
+            "quote": "two starts end in one shape within `2^-18` bohr"
+          },
+          "budget": {
+            "quantity": "the largest difference between the shapes that Newton's steps reach from two starts, in bohr",
+            "bound": 0.0000038,
+            "unit": "absolute"
+          },
+          "reads": [
+            "molecule"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S4b on its own module: nuclei at rest; aug-cc-pVDZ, declared, and STO-3G for the exact answers it stands against; oxygen's inner pair held in the wide space; closed shells of one, two or three molecules; no function without a nucleus but in the reading of the gain; binary64, one operation at a time; the runs of 2026-12-26 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "3aa4f7c9faf33987958661644de8c922540100cd5b4873181eab3db0489c6004"
+          },
+          "quote": "equal to the referee's pins at 227 records of eight scripts, 79 fields a record, twelve of them digests of whole stages"
+        },
+        {
+          "gate": "the kernel, S4b: the committed kernel_s4b.wasm meets the referee's pins (pins4b.sha256; S4b 7 gates, the whole of the exact pairs and the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "pairs/exact",
+        "of": "reader",
+        "reader": "exact"
+      },
+      "bound": {
+        "value": 0.067,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "3aa4f7c9faf33987958661644de8c922540100cd5b4873181eab3db0489c6004"
+          },
+          "quote": "| the law's map, `map5y.json` | 456 | **0.067** | 0.352 | 0.428 | 2.457 | 1.673 |"
+        },
+        {
+          "gate": "the kernel, S4b: the committed kernel_s4b.wasm meets the referee's pins (pins4b.sha256; S4b 7 gates, the whole of the exact pairs and the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "known/hydrogen",
+        "of": "reader",
+        "reader": "hydrogen"
+      },
+      "bound": {
+        "value": 2.1e-11,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "3aa4f7c9faf33987958661644de8c922540100cd5b4873181eab3db0489c6004"
+          },
+          "quote": "H2 2.1e-11 hartree off its exact energy, bar 1e-9"
+        },
+        {
+          "gate": "the kernel, S4b: the committed kernel_s4b.wasm meets the referee's pins (pins4b.sha256; S4b 7 gates, the whole of the exact pairs and the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "molecule/two_starts",
+        "of": "reader",
+        "reader": "two_starts"
+      },
+      "bound": {
+        "value": 2.7e-10,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "3aa4f7c9faf33987958661644de8c922540100cd5b4873181eab3db0489c6004"
+          },
+          "quote": "two starts end 2.7e-10 bohr apart, bar 3.8e-6"
+        },
+        {
+          "gate": "the kernel, S4b: the committed kernel_s4b.wasm meets the referee's pins (pins4b.sha256; S4b 7 gates, the whole of the exact pairs and the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants4b.mjs, one edit each, eighteen of them the products of the amplitudes left out in turn; a fault is caught when a test that is green with no fault is red",
+      "planted": 28,
+      "caught": 28,
+      "evidence": [
+        {
+          "path": "engine/kernel/S4B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "3aa4f7c9faf33987958661644de8c922540100cd5b4873181eab3db0489c6004"
+          },
+          "quote": "`node plants4b.mjs`, 28 of 28 caught, the text without a fault green"
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "arm_of_the_molecule": {
+      "value": 1.8264,
+      "unit": "bohr",
+      "source": {
+        "path": "engine/kernel/S4B_RESULTS.md",
+        "quote": "| the arm, bohr | 1.9436 | 1.8264 | 1.8088 | +0.97% |"
+      }
+    },
+    "angle_of_the_molecule": {
+      "value": 103.94,
+      "unit": "degrees",
+      "source": {
+        "path": "engine/kernel/S4B_RESULTS.md",
+        "quote": "| the angle | 96.76° | 103.94° | 104.52° | −0.58° |"
+      }
+    },
+    "dipole_of_the_molecule": {
+      "value": 1.858,
+      "unit": "debye",
+      "source": {
+        "path": "engine/kernel/S4B_RESULTS.md",
+        "quote": "| the dipole, D | 1.518 | 1.858 | 1.855 | +0.2% |"
+      }
+    },
+    "bending_in_a_field": {
+      "value": 9.24,
+      "unit": "cubic bohr",
+      "source": {
+        "path": "engine/kernel/S4B_RESULTS.md",
+        "quote": "| the bending in a field, bohr³ | 2.82 | 9.24 | 9.63, 9.83 | −4%, −6% |"
+      }
+    },
+    "gain_in_each_others_functions_at_a_bond": {
+      "value": 3.64,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4B_RESULTS.md",
+        "quote": "| 2.9 | −14.39 | 17.39 | −18.04 | 3.64 | −14.40 |"
+      }
+    }
+  },
+  "not_claimed": [
+    "An exact answer in the wide space, or a limit of spaces. CCSD(T) holds the exact pairs in STO-3G; that it holds them in the wide space is not measured.",
+    "That the space is the walk's. aug-cc-pVDZ is declared, as STO-3G is.",
+    "Four waters at once, an unpaired electron, or nuclei that move.",
+    "Any constant of liquid water or of ice."
+  ],
+  "owed": [
+    "The space's own limit: the bond still gains 3.64 kJ/mol from its neighbour's functions.",
+    "The law of the step formed from these pairs and thirds (briefs/JOINED.md).",
+    "Functions of the kernel's own, handed up by its atoms."
+  ]
+}

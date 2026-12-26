@@ -65,6 +65,12 @@ pub mod exact4;
 // S4p (kernel/briefs/PAIR.md): two molecules solved together, on S4e's integrals.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod pair4;
+/// One, two and three molecules in a wide space by coupled cluster (`kernel/briefs/WIDE.md`): the calls, the
+/// integrals, the mean field and the turn in `wide4`, the amplitudes and the triples in `amps4`.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod wide4;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod amps4;
 // S4t (kernel/briefs/THIRD.md): three molecules solved together, on S4e's integrals.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod triple4;

@@ -1,0 +1,5 @@
+pair 40010: 0.00 kJ/mol, its arms answer -0.461; 106 s
+pair 40022: 0.00 kJ/mol, its arms answer -0.058; 116 s
+pair 40034: 0.00 kJ/mol, its arms answer -0.495; 101 s
+pair 40046: 0.00 kJ/mol, its arms answer -0.325; 99 s
+pair 40058: 0.00 kJ/mol, its arms answer -0.110; 96 s

@@ -1,0 +1,4 @@
+exit 0: node water_runs/deep/deep.mjs water_runs/deep/places_g.json water_runs/deep/runs_g 8/12
+exit 0: node water_runs/deep/deep.mjs water_runs/deep/places_g.json water_runs/deep/runs_g 7/12
+exit 0: node water_runs/deep/deep.mjs water_runs/deep/places_g.json water_runs/deep/runs_g 5/12
+exit 0: node water_runs/deep/deep.mjs water_runs/deep/places_g.json water_runs/deep/runs_g 6/12

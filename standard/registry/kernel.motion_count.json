@@ -255,7 +255,7 @@
           "path": "engine/kernel/S5N_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "94834a28776d1db0a8b2400d697911152170d286d86361c5f537dbff6ba29453"
+            "value": "c33a2160a446410a5c13bc9bc8c96f273045c4a4ff45c74984f295754f168192"
           },
           "quote": "equal to the referee's pins at 396 records of five scripts, with the ring's bytes"
         },
@@ -281,7 +281,7 @@
           "path": "engine/kernel/S5N_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "94834a28776d1db0a8b2400d697911152170d286d86361c5f537dbff6ba29453"
+            "value": "c33a2160a446410a5c13bc9bc8c96f273045c4a4ff45c74984f295754f168192"
           },
           "quote": "at 200, 600 and 1,000 cm⁻¹ and 250 K every read stands within 0.21% of its closed form; the bar is 0.5%"
         },
@@ -307,7 +307,7 @@
           "path": "engine/kernel/S5N_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "94834a28776d1db0a8b2400d697911152170d286d86361c5f537dbff6ba29453"
+            "value": "c33a2160a446410a5c13bc9bc8c96f273045c4a4ff45c74984f295754f168192"
           },
           "quote": "217 waters at 252 K, 40 frames: the forces read 2.078 kJ/mol a molecule and read 3 is 2.124, 2.2% apart; the bar is 4%"
         },
@@ -333,7 +333,7 @@
           "path": "engine/kernel/S5N_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "94834a28776d1db0a8b2400d697911152170d286d86361c5f537dbff6ba29453"
+            "value": "c33a2160a446410a5c13bc9bc8c96f273045c4a4ff45c74984f295754f168192"
           },
           "quote": "1,200 waters that never meet read −0.0322 kJ/mol a molecule, and the exact number is −0.0334; the bar is 0.005"
         },
@@ -353,7 +353,7 @@
           "path": "engine/kernel/S5N_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "94834a28776d1db0a8b2400d697911152170d286d86361c5f537dbff6ba29453"
+            "value": "c33a2160a446410a5c13bc9bc8c96f273045c4a4ff45c74984f295754f168192"
           },
           "quote": "`node plants5n.mjs`, 13 of 13 caught, the module with no fault green: 3 in the unit of action, the names and the frame"
         }

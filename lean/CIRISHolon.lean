@@ -190,3 +190,15 @@ import CIRISHolon.ChainPremised
 import CIRISHolon.BeatNodesComplete
 import CIRISHolon.PeriodsExclusion
 import CIRISHolon.WalkCurrent
+import CIRISHolon.Bodies
+import CIRISHolon.Third
+import CIRISHolon.KeptSpace
+import CIRISHolon.Squares
+import CIRISHolon.Seat
+import CIRISHolon.FieldCloud
+import CIRISHolon.Looks
+import CIRISHolon.Fast
+import CIRISHolon.FarThird
+import CIRISHolon.WholeWater
+import CIRISHolon.Sheet
+import CIRISHolon.Count

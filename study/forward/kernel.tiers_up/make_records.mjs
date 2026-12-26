@@ -2730,6 +2730,18 @@ async function motion(mod) {
     native: { id: "COUNT.md, section 1", label: "what it does" },
     use: { f12: ["premise", "The cube's water has its atoms classical, and this is the read that holds their motion in " +
       "counts."] } });
+  const bounds = path.join(ROOT, "lean/CIRISHolon/Count.lean");
+  if (fs.existsSync(bounds)) statement("motion.bounds", { found: since(bounds, TODAY), kind: "proof",
+    about: "lean/CIRISHolon/Count.lean free_le, energy_ge_half, energy_ge_one, heat_lt_one, spectrum_free, spectrum_heat",
+    says: "A motion held in counts has a free energy over the classical one's, and never past the first order in the square of the " +
+      "unit of action. It holds at least half a count, and takes less heat than the classical motion does.",
+    when: "The motion is a spring of one frequency, or any shares over any frequencies, at any temperature. The theorem says nothing of " +
+      "how a liquid whose motions are no springs answers the count.",
+    grounds: [file("proof", bounds, "free_pos, free_le, free_slope, energy_ge_half, energy_ge_one, heat_pos, heat_lt_one, spectrum_free " +
+      "and spectrum_heat, with no sorry; the axioms are propext, Classical.choice and Quot.sound")],
+    wrong_if: "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+    native: { id: "free_le", label: "CIRISHolon.Count" },
+    use: { f12: ["premise", "The count can move the cube's water one way alone: more energy, more push, less heat taken up."] } });
   const [one] = pick(text, /every read stands within ([\d.]+)% of its closed form/, "S5N_RESULTS.md");
   const [waters, free, said] = pick(text, /([\d,]+) waters that never meet read −([\d.]+) kJ\/mol a molecule, and the exact number is −([\d.]+)/,
     "S5N_RESULTS.md");

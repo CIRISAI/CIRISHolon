@@ -45,6 +45,11 @@ and `row5n.mjs --law` takes the program that lays the law. S5y's law alone is bu
 outside the gate, the two read 1.243 and 1.277, 2.7% apart. Of that, 0.019 kJ/mol, 1.5%, is the free turning's own
 part of read 3, which no push holds.
 
+**The theorem.** `lean/CIRISHolon/Count.lean` proves which way the count goes, at every frequency and temperature. Its
+free energy lies over 0 and never past its first order. Its energy is at least half a count and at least the classical
+heat, and is the free energy's own slope. Its heat lies between 0 and the classical one. The same holds for any shares
+of any spectrum. It has no `sorry` and no axiom past the standard three.
+
 ## The cost
 
 `node step_time5n.mjs`, seconds of processor, the medians of five processes, 1,200 molecules.
@@ -70,7 +75,6 @@ alone at the first share left whole. The regime alone finds a page more.
   module, by the example `pin5n`, since three scripts step its walk.
 - **The ring of copies.** Eight copies joined in imaginary time read the liquid's own answer, at eight passes a step.
 - **The arms' own counts.** The arms are held; the wider space reads how their half counts move between phases.
-- **The theorem.** `CIRISHolon/Count.lean` stands in no file of this tree.
 
 ## Not claimed
 

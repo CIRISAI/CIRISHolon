@@ -42,6 +42,11 @@
 //! S5z (`engine/kernel/briefs/THIRD.md`, B7) is here at three places: the pass keeps the pairs the third water's term
 //! reads and runs the term after the walls, `table_refused` reads the rules of its row, and the ledger's row takes
 //! what the In and the Out pairs change of it. The rest of it is the child modules [`sum5`] and [`fit5z`].
+//!
+//! S5o (`engine/kernel/briefs/LOOKS.md`, B2 to B4) is here at four places: the pass weighs a pair by its oxygens'
+//! distance and the third water whole where `split` is 1, the step takes its pass from its place in the beat and
+//! reads the level of the look it leaves, a frame's steps are counted, and a scene or a frame laid ends the beat. The
+//! rest of it is the child module [`look5`].
 
 use crate::nucleus3::fnv_bytes;
 use holon_chem::scalar::{Dd, Scalar};
@@ -88,6 +93,9 @@ pub mod fit5z;
 // S5z (kernel/briefs/THIRD.md): what a third water adds, a term on the sums a molecule gathers, its row and its calls.
 // A child module, as the contact's function is.
 pub mod sum5;
+// S5o (kernel/briefs/LOOKS.md): the three parts of the force, each with a clock of its own, read from three looks at
+// its power. A child module, as the bench is.
+pub mod look5;
 // S5w (Amendment 26): the window on the folded cube. A child module, so that it reads and writes the fields
 // below as `$m_walk_*` reads and writes the kernel's memory.
 mod walk;
@@ -1207,6 +1215,9 @@ pub struct Mirror {
     /// The words of the third water's term, its row, its table, its fit's constants and work, the map of solved
     /// triples and the run's regions (`engine/kernel/briefs/THIRD.md`, B1).
     pub sum: sum5::Sum,
+    /// The looks, the weights of a pass and the beat (`engine/kernel/briefs/LOOKS.md`, B1). `m` and `split` are 0 in
+    /// every earlier tier, and then the pass and the step are its own.
+    pub look: look5::Look,
 }
 
 /// The referee's readings of Amendment 21 item 8.
@@ -1443,6 +1454,7 @@ impl Mirror {
             count: count5::Count::default(),
             press: press::Press::default(),
             sum: sum5::Sum::default(),
+            look: look5::Look::new(),
             inlist: vec![false; N_CAP * N_CAP],
             listed_at: vec![[0.0; 3]; N_CAP],
             report: Report::default(),
@@ -1681,6 +1693,8 @@ impl Mirror {
         self.mesh = MeshRead::new();
         // walk5 @932 goes with the header; `$WALK5`, `$GEN5` and the bank are not S5 regions and stay
         self.walk.boot();
+        // S5o: a new scene has no beat, and the law's own step
+        self.clears_look();
         // every S5 region but the tables (CONST5, SCENE0, SCENE1, MOLTYPE5)
         for s in 0..3 * N_CAP {
             self.r5[s] = [0.0; 3];
@@ -1918,6 +1932,7 @@ impl Mirror {
 
     /// `m_set_frame(cx, cy, cz, half)`: the box; `framed5 <- 1`; `mode5 <- 1`; `bath_on5 <- 0`.
     pub fn m_set_frame(&mut self, cx: f64, cy: f64, cz: f64, half: f64) {
+        self.frames_look();
         self.fc = [cx, cy, cz];
         self.fhalf = half;
         self.framed5 = 1;
@@ -1939,6 +1954,7 @@ impl Mirror {
 
     /// `m_use_alloc()`: `framed5 <- 1`; `mode5 <- 2`; `bath_on5 <- 0`.
     pub fn m_use_alloc(&mut self) {
+        self.frames_look();
         self.framed5 = 1;
         self.mode5 = 2;
         self.bath_on5 = 0;
@@ -2487,7 +2503,6 @@ impl Mirror {
         for s in 0..3 * N_CAP {
             self.f5[s] = [0.0; 3];
         }
-        self.epot5 = 0.0;
         let (mut pe_in, mut pe_out, mut nio) = (0.0f64, 0.0f64, 0i32);
         let mut asum_step = 0.0f64;
         for d in self.deg5.iter_mut() {
@@ -2549,6 +2564,11 @@ impl Mirror {
             }
             None => 0.0,
         };
+        // S5o: the weights of the three parts where the pass is split; none and S5z's lines where it is not
+        let weights = self.weights();
+        let has_third = weights.map_or(true, |w| w.w3 != 0.0);
+        let stands = self.epot5;
+        self.epot5 = 0.0;
         for i in 0..n {
             for j in i + 1..n {
                 let o = sub(self.r5[3 * i], self.r5[3 * j]);
@@ -2601,7 +2621,7 @@ impl Mirror {
                 }
                 let (ns_i, ns_j) = (self.nsites(i), self.nsites(j));
                 // a pair whose oxygens stand inside the cut; without the row the cut is 0
-                if dot(oo, oo) < third_cut2 && (ns_i, ns_j) == (3, 3) {
+                if has_third && dot(oo, oo) < third_cut2 && (ns_i, ns_j) == (3, 3) {
                     let p1 = law.third.as_deref().map_or(0.0, |t| t.p[1]);
                     let moved = match kind {
                         PairKind::In => 4,
@@ -2609,6 +2629,15 @@ impl Mirror {
                         _ => 0,
                     };
                     kept.keep(i, j, [shift[0] * p1, shift[1] * p1], moved);
+                }
+                // S5o: the pair's weight; at 0 it is not made. Its sizes are summed from 0.0 and weighed after it
+                let share = weights.map(|w| w.of(dot(oo, oo)));
+                if share.is_some_and(|s| s.w == 0.0) {
+                    continue;
+                }
+                let held = asum_step;
+                if share.is_some() {
+                    asum_step = 0.0;
                 }
                 let mut u = 0.0f64;
                 let mut fi = [[0.0f64; 3]; 3];
@@ -2690,6 +2719,10 @@ impl Mirror {
                         asum_step = asum_step + size;
                     }
                     u = u + e;
+                }
+                if let Some(s) = share {
+                    let slope = s.weigh(u, oo, &mut fi, &mut fj);
+                    asum_step = (held + (s.w * asum_step)) + slope;
                 }
                 match kind {
                     PairKind::Out => {
@@ -2806,6 +2839,7 @@ impl Mirror {
             } else {
                 0.0
             };
+            let push = weights.map_or(push, |w| push * w.wn);
             if push != 0.0 {
                 pushed = true;
                 for k in 0..ns {
@@ -2818,13 +2852,30 @@ impl Mirror {
         }
         // kind 8: the term over the pairs kept; what the In and the Out pairs change of it is the ledger's
         let mut third_moved = None;
-        if let Some(t) = law.third.as_deref() {
+        if let Some(t) = law.third.as_deref().filter(|_| has_third) {
+            // S5o: the term's own forces on cleared sites, `0 - (g unit)`, so that a weight takes them alone. The
+            // bits are those of `F5 - ((g unit) w3)`, for no word of F5 is -0
+            let before = weights.map(|w| (w.w3, std::mem::replace(&mut self.f5, vec![[0.0; 3]; 3 * N_CAP])));
             let r = self.third_run(t, &mut kept);
             self.epot5 = self.epot5 + r.e;
-            asum_step = asum_step + r.size;
+            let mut size = r.size;
+            if let Some((w3, f)) = before {
+                let own = std::mem::replace(&mut self.f5, f);
+                for s in 0..3 * n {
+                    for c in 0..3 {
+                        self.f5[s][c] = self.f5[s][c] + (own[s][c] * w3);
+                    }
+                }
+                size = r.size * w3;
+            }
+            asum_step = asum_step + size;
             third_moved = Some(r.moved);
         }
         self.sum.work = kept;
+        // S5o: a pass that leaves a part out leaves the potential as it stood
+        if weights.is_some_and(|w| !w.whole()) {
+            self.epot5 = stands;
+        }
         if track && self.rule5 >= 2 {
             for m in 0..n {
                 if self.mol[m].coarse == 0 {
@@ -2937,6 +2988,8 @@ impl Mirror {
         let n = self.n5;
         // rules 1 and 2 under a frame (Amendment 18 item 2): the hand-over is in step 4
         let ruled = self.framed5 != 0 && self.rule5 != 0;
+        // S5o: whether this step leaves a common look
+        let common = self.leaves_look();
         // 1.
         if self.framed5 != 0 && !ruled {
             self.refresh();
@@ -3048,10 +3101,11 @@ impl Mirror {
                 self.rr.b_k = self.rr.b_k + ((4096.0 * (kpre + self.ekin5)) + (2.0 * self.epot5.abs()));
             }
         }
-        let asum_step = self.forces();
+        let asum_step = self.beat_pass();
         self.asum5 = self.asum5 + (dt * asum_step);
         self.ekin5 = self.ekin();
         self.ekmean5 = self.ekmean();
+        self.reads_level(common);
         self.etest5 = self.epot5 + self.ekmean5;
         self.elf5 = self.epot5 + (0.5 * (self.kb5 + self.ekin5));
         self.bsum5 = self.bsum5 + (bsum_step / dt);
@@ -3175,7 +3229,7 @@ impl Mirror {
             return 0;
         }
         for _ in 0..nf {
-            for _ in 0..FSUB5 {
+            for _ in 0..self.frame_steps() {
                 self.step(self.dt5);
             }
             self.close();

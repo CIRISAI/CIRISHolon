@@ -1,0 +1,413 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.water_looks",
+  "name": "the clock that the kernel reads for each part of its water's force",
+  "plain": "S5o gives each part of the force between waters a clock of its own, and reads it from the walk. Three looks at the power of a part, one step apart, say what a step twice as long loses, and no two looks can. The near pairs, the far pairs and the third water each take the longest clock whose third look stays under a bar in kT. Under the law with the third water the far pairs push every 10 fs and the rest every 3.33 fs, and a picosecond costs three fifths of what it did.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the window's molecules of S5, up to 1,200 rigid waters; the pushes of three parts of the force; a table of up to 4,096 looks at their powers",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5o.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_third",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_grown",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_clock",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5O_RESULTS.md",
+      "quote": "The first look, less twice the middle one, and the last say what a step twice as long loses."
+    },
+    {
+      "path": "engine/kernel/S5O_RESULTS.md",
+      "quote": "Under law 4 a beat is 10 fs in three steps. The far pairs push once a beat, three times over. The near pairs and the third water push at each step of 3.33 fs."
+    },
+    {
+      "path": "engine/kernel/S5O_RESULTS.md",
+      "quote": "`o_level` takes the potential and the kinetic energy at the same look."
+    },
+    {
+      "path": "engine/kernel/S5O_RESULTS.md",
+      "quote": "A third look says what a longer step loses, not where a walk begins to heat: the two bars are read on walks"
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what a call returns, the powers of the parts, the third looks, the pick, the level of the energy, the digests of the walk"
+    },
+    {
+      "id": "looks",
+      "reads": "the third look of a part of the force at a step, and the clocks picked from it"
+    },
+    {
+      "id": "back",
+      "reads": "the places of the molecules after a walk of beats out and the same walk back"
+    },
+    {
+      "id": "level",
+      "reads": "the slope of the energy of a walk that no bath touches, at the clocks picked"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/LOOKS.md",
+            "quote": "the module equals its pins at every record; S5z's gate is on it what it is on its own module, but for its export list"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the powers, the third looks, the clocks, the level and the digests of the walk, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5o.json, by holon-kernel-ref's examples/pin5o.rs)",
+            "over": "every record of four scripts: 406 records"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "looks/gate",
+      "readers": [
+        {
+          "id": "gate",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/LOOKS.md",
+            "quote": "on 400 looks the gate's own sums over the powers are `o_third`'s, and the pick is its own pick"
+          },
+          "budget": {
+            "quantity": "the parts' forces at a look, added, less the whole force, over the largest force",
+            "bound": 1e-9,
+            "unit": "relative"
+          },
+          "reads": [
+            "looks"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "back/turned",
+      "readers": [
+        {
+          "id": "turned",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/LOOKS.md",
+            "quote": "40 beats, each velocity turned to `−(V5 + F5·a·tau)`, `a` the unit of force over the site's mass, 40 beats: each site within 1e-6 Å of where it stood"
+          },
+          "budget": {
+            "quantity": "the largest distance of a site from where it stood, after 40 beats out and 40 back, in Å",
+            "bound": 0.000001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "back"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "level/free_walk",
+      "readers": [
+        {
+          "id": "free_walk",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/LOOKS.md",
+            "quote": "600 molecules of law 4, 4 ps at the pick: slope under 8 J/mol a molecule a ps, noise 0.5 to 2 of the third looks in squares"
+          },
+          "budget": {
+            "quantity": "the slope of the energy of 600 molecules over 4 ps free at the pick of law 4, in J/mol a molecule a picosecond over 8",
+            "bound": 1,
+            "unit": "relative"
+          },
+          "reads": [
+            "level"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/LOOKS.md",
+            "quote": "the module equals its pins at every record; S5z's gate is on it what it is on its own module, but for its export list"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the powers, the third looks, the clocks, the level and the digests of the walk, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5o.json, by holon-kernel-ref's examples/pin5o.rs)",
+            "over": "every record of four scripts: 406 records"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "gate",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/LOOKS.md",
+            "quote": "on 400 looks the gate's own sums over the powers are `o_third`'s, and the pick is its own pick"
+          },
+          "budget": {
+            "quantity": "the parts' forces at a look, added, less the whole force, over the largest force",
+            "bound": 1e-9,
+            "unit": "relative"
+          },
+          "reads": [
+            "looks"
+          ]
+        },
+        {
+          "id": "turned",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/LOOKS.md",
+            "quote": "40 beats, each velocity turned to `−(V5 + F5·a·tau)`, `a` the unit of force over the site's mass, 40 beats: each site within 1e-6 Å of where it stood"
+          },
+          "budget": {
+            "quantity": "the largest distance of a site from where it stood, after 40 beats out and 40 back, in Å",
+            "bound": 0.000001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "back"
+          ]
+        },
+        {
+          "id": "free_walk",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/LOOKS.md",
+            "quote": "600 molecules of law 4, 4 ps at the pick: slope under 8 J/mol a molecule a ps, noise 0.5 to 2 of the third looks in squares"
+          },
+          "budget": {
+            "quantity": "the slope of the energy of 600 molecules over 4 ps free at the pick of law 4, in J/mol a molecule a picosecond over 8",
+            "bound": 1,
+            "unit": "relative"
+          },
+          "reads": [
+            "level"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5o on S5z's module: rigid waters, no frame; clocks read from 1,600 looks at 1.25 fs on 600 molecules at 300 K under laws 4, 3 and 0; a beat of 2.5 to 20 fs; the bars a sixth and a sixteenth of kT over the root of the molecules' number; atoms classical; binary64, one operation at a time; the runs of 2026-12-26 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5O_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "3f834f40bb1c77dfc8de7d2c1545d97f82ee4965690ccddcb735366eef7f8813"
+          },
+          "quote": "equal to the referee's pins at 406 records of four scripts"
+        },
+        {
+          "gate": "the kernel, S5o: the committed kernel_s5o.wasm meets the referee's pins (pins5o.sha256; S5o 7 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "looks/gate",
+        "of": "reader",
+        "reader": "gate"
+      },
+      "bound": {
+        "value": 4e-16,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5O_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "3f834f40bb1c77dfc8de7d2c1545d97f82ee4965690ccddcb735366eef7f8813"
+          },
+          "quote": "the parts' forces add to the whole's within 4.0e-16 of the largest"
+        },
+        {
+          "gate": "the kernel, S5o: the committed kernel_s5o.wasm meets the referee's pins (pins5o.sha256; S5o 7 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "back/turned",
+        "of": "reader",
+        "reader": "turned"
+      },
+      "bound": {
+        "value": 3.1e-9,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5O_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "3f834f40bb1c77dfc8de7d2c1545d97f82ee4965690ccddcb735366eef7f8813"
+          },
+          "quote": "120 waters, 40 beats out and 40 back: within 3.1e-9 Å at 3 steps and 3 looks"
+        },
+        {
+          "gate": "the kernel, S5o: the committed kernel_s5o.wasm meets the referee's pins (pins5o.sha256; S5o 7 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "level/free_walk",
+        "of": "reader",
+        "reader": "free_walk"
+      },
+      "bound": {
+        "value": 0.19,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5O_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "3f834f40bb1c77dfc8de7d2c1545d97f82ee4965690ccddcb735366eef7f8813"
+          },
+          "quote": "4 ps of law 4 at the pick: a slope of 1.5 J/mol a molecule a ps, bar 8"
+        },
+        {
+          "gate": "the kernel, S5o: the committed kernel_s5o.wasm meets the referee's pins (pins5o.sha256; S5o 7 gates, the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants5o.mjs: each one edit of the fork of the water's text, of the term or of the looks; a fault is caught when a test that is green with no fault is red",
+      "planted": 15,
+      "caught": 15,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5O_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "3f834f40bb1c77dfc8de7d2c1545d97f82ee4965690ccddcb735366eef7f8813"
+          },
+          "quote": "`node plants5o.mjs`, 15 of 15 caught: 6 in the pushes and their weights, 5 in the looks and the bars, 2 in the beat, 1 in the list of a beat's pairs and 1 in the files."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "temperature_of_the_walk_at_the_pick_under_a_bath_at_300_k": {
+      "value": 295.7,
+      "unit": "K",
+      "source": {
+        "path": "engine/kernel/S5O_RESULTS.md",
+        "quote": "So a bath at 300 K holds this water at 297.8 K at 2.5 fs, and at 295.7 K at the pick."
+      }
+    },
+    "a_picosecond_at_the_clocks_picked_over_one_at_2_5_fs": {
+      "value": 0.6,
+      "unit": "1",
+      "source": {
+        "path": "engine/kernel/S5O_RESULTS.md",
+        "quote": "| FO1 a picosecond of 1,200 molecules of law 4 at its pick, over the same at 2.5 fs | 0.55 to 0.62 | 0.70 | 0.60 |"
+      }
+    },
+    "the_same_under_the_law_of_pairs": {
+      "value": 0.4,
+      "unit": "1",
+      "source": {
+        "path": "engine/kernel/S5O_RESULTS.md",
+        "quote": "| FO3 the pick of law 3, and FO1 for it | 10 fs in 2 steps; 0.38 to 0.45 | it stands level | the same; 0.40; slope 0.3 |"
+      }
+    },
+    "slope_of_the_energy_at_the_pick_of_law_4": {
+      "value": 6.22,
+      "unit": "J/mol a molecule a ps",
+      "source": {
+        "path": "engine/kernel/S5O_RESULTS.md",
+        "quote": "| 4 | 10 fs in 3 steps, 3 looks of the third water | 8.65, 17.44 | 3.21, 6.54 | 6.22 | 9.90 | 0.58 |"
+      }
+    }
+  },
+  "not_claimed": [
+    "That a bath's temperature is the walk's: it reads the velocities between two looks, and the walk stands a third of the way from there to the looks.",
+    "Where a walk begins to heat. A third look says what a longer step loses, and the two bars are read on walks.",
+    "TIP3P at its pick: the bars pass 10 fs in two steps, and its energy goes up by 11.4 J/mol a molecule a picosecond, over the gate's bar of 8.",
+    "A clock under a frame. There every clock is one.",
+    "Anything of real water."
+  ],
+  "owed": [
+    "The liquid's energy at the pick less at clocks of one, settled: three pairs of walks read -0.31 +- 0.17 kJ/mol a molecule, and twelve forks of one walk -0.03 +- 0.02.",
+    "The clocks of the joined law, read on its own walk (Brief 18).",
+    "The clock and the size of a coarse cell of the cube (briefs/CELLS.md)."
+  ]
+}

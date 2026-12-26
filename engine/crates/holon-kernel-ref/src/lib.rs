@@ -56,6 +56,9 @@ pub mod water5v;
 // S5z's scripts on what a third water adds, water5::sum5 (kernel/briefs/THIRD.md, B8).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod water5z;
+// S5o's scripts on the looks and the clocks they pick, water5::look5 (kernel/briefs/LOOKS.md, B8).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod water5o;
 /// The exact solve of a molecule's electrons (`kernel/briefs/EXACT.md`); it uses atom4's exponential, so the same cfg.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod exact4;

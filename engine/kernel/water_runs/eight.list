@@ -1,0 +1,28 @@
+bash water_runs/law6/walk.sh base 6
+bash water_runs/law6/walk.sh rigid 6
+bash water_runs/law6/walk.sh armst15 6
+bash water_runs/law6/walk.sh armsp15 6
+bash water_runs/law6/walk.sh arms15 6
+bash water_runs/law6/walk.sh bend105 6
+bash water_runs/law6/walk.sh far05 6
+bash water_runs/law6/walk.sh bond2 6
+bash water_runs/law6/walk.sh base 7
+bash water_runs/law6/walk.sh rigid 7
+bash water_runs/law6/walk.sh armst15 7
+bash water_runs/law6/walk.sh armsp15 7
+bash water_runs/law6/walk.sh arms15 7
+bash water_runs/law6/walk.sh bend105 7
+bash water_runs/law6/walk.sh far05 7
+bash water_runs/law6/walk.sh bond2 7
+node water_runs/wide/runw.mjs water_runs/wide/places.json water_runs/wide/runs 1/12
+node water_runs/wide/runw.mjs water_runs/wide/places.json water_runs/wide/runs 2/12
+node water_runs/wide/runw.mjs water_runs/wide/places.json water_runs/wide/runs 3/12
+node water_runs/wide/runw.mjs water_runs/wide/places.json water_runs/wide/runs 4/12
+node water_runs/arms/run4d.mjs thirds 1/12 --runs water_runs/arms/runs
+node water_runs/arms/run4d.mjs thirds 2/12 --runs water_runs/arms/runs
+node water_runs/arms/run4d.mjs thirds 3/12 --runs water_runs/arms/runs
+node water_runs/arms/run4d.mjs thirds 4/12 --runs water_runs/arms/runs
+node water_runs/arms/run4d.mjs pairs 1/12 --runs water_runs/arms/runs
+node water_runs/arms/run4d.mjs pairs 2/12 --runs water_runs/arms/runs
+node water_runs/arms/run4d.mjs pairs 3/12 --runs water_runs/arms/runs
+node water_runs/arms/run4d.mjs pairs 4/12 --runs water_runs/arms/runs

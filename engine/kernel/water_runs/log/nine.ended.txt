@@ -1,0 +1,4 @@
+exit 0: node water_runs/deep/deep.mjs water_runs/deep/places.json water_runs/deep/runs 4/8
+exit 0: node water_runs/deep/deep.mjs water_runs/deep/places.json water_runs/deep/runs 1/8
+exit 0: node water_runs/deep/deep.mjs water_runs/deep/places.json water_runs/deep/runs 2/8
+exit 0: node water_runs/deep/deep.mjs water_runs/deep/places.json water_runs/deep/runs 3/8

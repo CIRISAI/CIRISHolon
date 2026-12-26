@@ -1,0 +1,84 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.motion.counts",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T05:21:25+00:00",
+ "says": "The kernel hears its own walk and counts the nuclei's motion in units of its frequency times Planck's constant. The unit of action it forms from the law's own units and the electron's mass is 0.0635078 kJ/mol·ps.",
+ "about": {
+  "what": "model",
+  "name": "the nuclei's motion in the walk, counted in the kernel"
+ },
+ "when": "Rigid waters on the walk of S5 under law 3, six motions a molecule read at every second step of 2.5 fs, the last 256 readings kept. The count is put on the read and not in the force: the walk ends at the same places, velocities and forces as the walk unheard. The electron's mass over the unit of mass is measured, and the atom's tier has it. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "94834a28776d1db0a8b2400d697911152170d286d86361c5f537dbff6ba29453"
+    },
+    "at": "CIRISAI/CIRISHolon 00d16f750917f398ff29f525fff75aad69ce1cf9 engine/kernel/S5N_RESULTS.md"
+   },
+   "how": "the record of the gate's readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "286eef36c6effc99111c4cb8b9039964d67e64d288b699ea61ad934e035ab7cb"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/motion_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "886fa8ee491d9e5cc580f5866431afef20d005c4d57fe44d392eca0b2d978630"
+    },
+    "at": "CIRISAI/CIRISHolon 00d16f750917f398ff29f525fff75aad69ce1cf9 engine/kernel/kernel_s5n.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.motion.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.nucleus.mass"
+   },
+   "how": "the masses that travel and turn"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.grown.step"
+   },
+   "how": "the step of the walk that is heard"
+  }
+ ],
+ "wrong_if": "u_action on these bytes reads another number, or a walk that is heard ends at other bytes than the same walk unheard.",
+ "numbers": [
+  {
+   "name": "the unit of action",
+   "value": "0.0635078",
+   "unit": "kJ/mol ps"
+  }
+ ],
+ "native": {
+  "id": "COUNT.md, section 1",
+  "label": "what it does"
+ }
+}

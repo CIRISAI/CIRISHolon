@@ -1,0 +1,95 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.motion.known",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T05:21:25+00:00",
+ "says": "Where the answer is known the kernel's count gives it: -0.0322 kJ/mol a molecule on 1,200 waters that never meet, against -0.0334 exactly, and every number of a motion of one frequency within 0.21%.",
+ "about": {
+  "what": "model",
+  "name": "the count where its answer is known"
+ },
+ "when": "Rigid waters on the walk of S5 under law 3, six motions a molecule read at every second step of 2.5 fs, the last 256 readings kept. The one frequency is 200, 600 or 1,000 cm⁻¹ at 250 K. In a liquid at 252 K the first order of the count by the velocities is 2.124 kJ/mol a molecule and by the forces 2.078, 2.2% apart. At 300 K the same length of walk leaves them 5.7% apart. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "94834a28776d1db0a8b2400d697911152170d286d86361c5f537dbff6ba29453"
+    },
+    "at": "CIRISAI/CIRISHolon 00d16f750917f398ff29f525fff75aad69ce1cf9 engine/kernel/S5N_RESULTS.md"
+   },
+   "how": "the record of the gate's readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "286eef36c6effc99111c4cb8b9039964d67e64d288b699ea61ad934e035ab7cb"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/motion_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "886fa8ee491d9e5cc580f5866431afef20d005c4d57fe44d392eca0b2d978630"
+    },
+    "at": "CIRISAI/CIRISHolon 00d16f750917f398ff29f525fff75aad69ce1cf9 engine/kernel/kernel_s5n.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.motion.bits"
+   }
+  }
+ ],
+ "wrong_if": "gate5n.mjs, run again on these bytes, reads one of these numbers past its bar.",
+ "numbers": [
+  {
+   "name": "waters that never meet, counted",
+   "value": "-0.0322",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the same, exactly",
+   "value": "-0.0334",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "one frequency, the largest miss",
+   "value": "0.21",
+   "unit": "%"
+  },
+  {
+   "name": "first order by the velocities",
+   "value": "2.124",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "first order by the forces",
+   "value": "2.078",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "these two apart",
+   "value": "2.2",
+   "unit": "%"
+  }
+ ],
+ "native": {
+  "id": "COUNT.md, N3 to N5",
+  "label": "the known cases"
+ }
+}

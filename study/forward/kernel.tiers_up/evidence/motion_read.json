@@ -1,0 +1,13 @@
+{
+ "reads": "engine/kernel/kernel_s5n.wasm",
+ "module_sha256": "886fa8ee491d9e5cc580f5866431afef20d005c4d57fe44d392eca0b2d978630",
+ "calls": "the script free of pins5n.json",
+ "unit_of_action_kj_mol_ps": 0.0635077992885752,
+ "moments_u_angstrom2": [
+  0.8296232750715218,
+  2.011901325571971,
+  1.1822780505004493
+ ],
+ "free_turning_exact_kj_mol": -0.033411517414017364,
+ "day": "2026-12-26"
+}

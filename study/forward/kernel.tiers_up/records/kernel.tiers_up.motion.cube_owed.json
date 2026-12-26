@@ -1,0 +1,50 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.motion.cube_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-26T05:21:25+00:00",
+ "says": "By how much does the count of the nuclei's motion move the heat capacities, the heat of melting, the melting temperature and the heat of boiling of the kernel's own water?",
+ "about": {
+  "what": "model",
+  "name": "the count on the cube's own numbers"
+ },
+ "when": "The runs are due under the law that joins the wider space of the electrons with the third water, and none is made. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.motion.known"
+   },
+   "how": "the count where its answer is known"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.grown.bench_owed"
+   },
+   "how": "the same numbers with the atoms classical"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d66312e8981e7beffa484415a2004795c85348c2f6a19b533b7cad6c75ce7eb6"
+    },
+    "at": "CIRISAI/CIRISHolon 00d16f750917f398ff29f525fff75aad69ce1cf9 engine/kernel/briefs/COUNT.md"
+   },
+   "how": "the runs by name"
+  }
+ ],
+ "wrong_if": "A record holds the counted row of the kernel's own water.",
+ "decided_by": "row5n.mjs's forty units, ice at four temperatures and liquid at six, four layings each, and its row.",
+ "native": {
+  "id": "COUNT.md, FN2 to FN5",
+  "label": "tasks"
+ }
+}

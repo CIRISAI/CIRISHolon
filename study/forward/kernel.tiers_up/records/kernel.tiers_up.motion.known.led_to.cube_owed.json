@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.motion.known.led_to.cube_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.motion.known"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.motion.cube_owed"
+ },
+ "because": "The count gives the known answers, and the cube's numbers are next."
+}

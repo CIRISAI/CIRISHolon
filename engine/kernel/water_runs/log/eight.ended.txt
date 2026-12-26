@@ -16,3 +16,5 @@ exit 0: bash water_runs/law6/walk.sh far05 7
 exit 0: bash water_runs/law6/walk.sh bond2 7
 exit 0: node water_runs/wide/runw.mjs water_runs/wide/places.json water_runs/wide/runs 3/12
 exit 0: node water_runs/wide/runw.mjs water_runs/wide/places.json water_runs/wide/runs 1/12
+exit 0: node water_runs/wide/runw.mjs water_runs/wide/places.json water_runs/wide/runs 2/12
+exit 0: node water_runs/wide/runw.mjs water_runs/wide/places.json water_runs/wide/runs 4/12

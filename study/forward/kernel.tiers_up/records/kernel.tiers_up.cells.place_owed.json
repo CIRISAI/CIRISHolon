@@ -1,0 +1,50 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.cells.place_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-26T11:18:18+00:00",
+ "says": "Does a clock that goes by place, and not one for the whole box, bring ice VI, ice VII, the triple point and the one fluid under a second of the host for a second of the water?",
+ "about": {
+  "what": "model",
+  "name": "a clock of the cube's cells that goes by place"
+ },
+ "when": "27 cells a side with six held walls. One loud place now sets the beat of every cell. A clock by place needs a register of what crosses between two beats, so that the ledgers stay at 0. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.cells.slow"
+   },
+   "how": "where the one clock holds back"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.cells.clock"
+   },
+   "how": "the looks that would set it"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e895b55ad6e1e5b2ae2295d3ef4ea4efcf894c7e54a36aa02bfc48b5e1dde368"
+    },
+    "at": "CIRISAI/CIRISHolon 56f109b03c9f4851c23d5c3af92058f1b54eea02 engine/kernel/briefs/CELLS.md"
+   },
+   "how": "what the brief leaves out"
+  }
+ ],
+ "wrong_if": "A record holds the four scenes' times with a clock by place.",
+ "decided_by": "step_time5h.mjs's four scenes on a module whose beat goes by place, with every ledger at 0.",
+ "native": {
+  "id": "CELLS.md, 3.1",
+  "label": "by part, not by place"
+ }
+}

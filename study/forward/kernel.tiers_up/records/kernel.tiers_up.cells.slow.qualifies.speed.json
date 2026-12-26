@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.cells.slow.qualifies.speed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.cells.slow"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.cells.speed"
+ },
+ "because": "The five fast scenes have a like direction, and these four have none."
+}

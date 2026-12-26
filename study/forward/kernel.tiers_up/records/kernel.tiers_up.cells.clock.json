@@ -1,0 +1,107 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.cells.clock",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T11:18:18+00:00",
+ "says": "The kernel reads from three looks at the cube how long its water can move between two exchanges of mass and heat. At 27 cells a side that is 5.7 to 7.2 ticks of the sound, and the water ends within 0.10 K and 0.44 kg/m³ of the same water moved at every tick.",
+ "about": {
+  "what": "model",
+  "name": "how long the slow parts of the cube's water can wait for its sound"
+ },
+ "when": "A wave, a freezing pool, a boiling pool and a medium let down, 1.5 to 2 s each, the box held whole; the distances are root mean squares over the wet cells. Speed and pressure keep the sound's tick. The bars are the reader's: 0.3 K, a thousandth of the density and 3% of the pressure's span. Boiling with steam on the floor, 15 cells a side, takes 2.3 ticks and ends within 0.237 K and 2.91 kg/m³ after 20 s. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1f9ce8f78ef401e69c8cd9f067ce47eaceaecc2c1c52bb49fb9ef4eefb0b328a"
+    },
+    "at": "CIRISAI/CIRISHolon 56f109b03c9f4851c23d5c3af92058f1b54eea02 engine/kernel/S5H_RESULTS.md"
+   },
+   "how": "the record of the scenes and of the times"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7f4d4af431b9fd0eb02252d9740a7b3fde368732256dbc7c40836c34dafca096"
+    },
+    "at": "CIRISAI/CIRISHolon 56f109b03c9f4851c23d5c3af92058f1b54eea02 engine/kernel/cells5h.mjs"
+   },
+   "how": "the program that sets the beat beside the older flow"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1820bfe11fd4debc2b1ff888efe451356e57785b3a78509d83373afcf62d9a82"
+    },
+    "at": "CIRISAI/CIRISHolon 56f109b03c9f4851c23d5c3af92058f1b54eea02 engine/kernel/kernel_s5h.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.cells.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.looks.third"
+   },
+   "how": "what three looks say"
+  }
+ ],
+ "wrong_if": "cells5h.mjs, run again on these bytes, ends one of these scenes farther than 0.3 K or 1 kg/m³ from the older flow.",
+ "numbers": [
+  {
+   "name": "ticks a beat, the wave",
+   "value": "7.2",
+   "unit": "ticks"
+  },
+  {
+   "name": "freezing",
+   "value": "5.7",
+   "unit": "ticks"
+  },
+  {
+   "name": "boiling",
+   "value": "6.1",
+   "unit": "ticks"
+  },
+  {
+   "name": "the medium let down",
+   "value": "6.9",
+   "unit": "ticks"
+  },
+  {
+   "name": "the farthest in temperature",
+   "value": "0.102",
+   "unit": "K"
+  },
+  {
+   "name": "the farthest in density",
+   "value": "0.444",
+   "unit": "kg/m³"
+  },
+  {
+   "name": "boiling with steam on the floor",
+   "value": "2.3",
+   "unit": "ticks"
+  }
+ ],
+ "native": {
+  "id": "CELLS.md, B3 to B6",
+  "label": "the beat and its looks"
+ }
+}

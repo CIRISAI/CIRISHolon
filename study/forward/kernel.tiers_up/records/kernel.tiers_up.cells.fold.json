@@ -1,0 +1,88 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.cells.fold",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T11:18:18+00:00",
+ "says": "Where every cell equals its neighbour along a direction to the last bit, the kernel holds that direction once. Opened again, the box is the whole box's own in 43 arrays and 33 accounts, by bits.",
+ "about": {
+  "what": "model",
+  "name": "a direction of the cube along which every cell is its neighbour's equal"
+ },
+ "when": "Freezing, boiling and a wave at 27 cells a side, folded, moved, broken by a call and opened. Still water, freezing, boiling and the thaw hold 27 cells for 19,683 and the wave 729. A held wall or a push along the direction keeps the box whole. The ledgers of mass, energy and momentum summed from memory are 0 at each of 2,648 places, 1,062 of them folded. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1f9ce8f78ef401e69c8cd9f067ce47eaceaecc2c1c52bb49fb9ef4eefb0b328a"
+    },
+    "at": "CIRISAI/CIRISHolon 56f109b03c9f4851c23d5c3af92058f1b54eea02 engine/kernel/S5H_RESULTS.md"
+   },
+   "how": "the record of the scenes and of the times"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7f4d4af431b9fd0eb02252d9740a7b3fde368732256dbc7c40836c34dafca096"
+    },
+    "at": "CIRISAI/CIRISHolon 56f109b03c9f4851c23d5c3af92058f1b54eea02 engine/kernel/cells5h.mjs"
+   },
+   "how": "the program that sets the beat beside the older flow"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1820bfe11fd4debc2b1ff888efe451356e57785b3a78509d83373afcf62d9a82"
+    },
+    "at": "CIRISAI/CIRISHolon 56f109b03c9f4851c23d5c3af92058f1b54eea02 engine/kernel/kernel_s5h.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.cells.bits"
+   }
+  }
+ ],
+ "wrong_if": "gate5h.mjs, run again on these bytes, reads an array or an account that is not the whole box's.",
+ "numbers": [
+  {
+   "name": "arrays equal by bits",
+   "value": "43",
+   "unit": "arrays",
+   "out_of": "43"
+  },
+  {
+   "name": "accounts equal by bits",
+   "value": "33",
+   "unit": "accounts",
+   "out_of": "33"
+  },
+  {
+   "name": "places with every ledger at 0",
+   "value": "2648",
+   "unit": "places",
+   "out_of": "2648"
+  },
+  {
+   "name": "cells held for 19,683",
+   "value": "27",
+   "unit": "cells"
+  }
+ ],
+ "native": {
+  "id": "CELLS.md, B7",
+  "label": "the fold"
+ }
+}

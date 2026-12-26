@@ -1,0 +1,107 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.cells.speed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T11:18:18+00:00",
+ "says": "Still water, waves, freezing, boiling and the thaw at 27 cells a side take the host 0.0002 to 0.0027 s for a second of the water.",
+ "about": {
+  "what": "instrument",
+  "name": "the time that a second of the cube's water takes the host"
+ },
+ "when": "Seconds of one processor over 150 s of the water, with 0.0041 in the worst 10 s. The machine did other work beside it. Each of these scenes is alike along one direction or two, and the kernel holds such a direction once. They stand on published water, and the module takes the kernel's own by the same call. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1f9ce8f78ef401e69c8cd9f067ce47eaceaecc2c1c52bb49fb9ef4eefb0b328a"
+    },
+    "at": "CIRISAI/CIRISHolon 56f109b03c9f4851c23d5c3af92058f1b54eea02 engine/kernel/S5H_RESULTS.md"
+   },
+   "how": "the record of the scenes and of the times"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "959b5e03e505c21b17c178f44995083eba6b1b0d17247e33042fecefc43358e0"
+    },
+    "at": "CIRISAI/CIRISHolon 56f109b03c9f4851c23d5c3af92058f1b54eea02 engine/kernel/step_time5h.mjs"
+   },
+   "how": "what times them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1820bfe11fd4debc2b1ff888efe451356e57785b3a78509d83373afcf62d9a82"
+    },
+    "at": "CIRISAI/CIRISHolon 56f109b03c9f4851c23d5c3af92058f1b54eea02 engine/kernel/kernel_s5h.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.cells.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.cells.clock"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.cells.fold"
+   }
+  }
+ ],
+ "wrong_if": "step_time5h.mjs, run again on these bytes, reads one of the five over 1 s of the host in any 10 s of the water.",
+ "numbers": [
+  {
+   "name": "still water",
+   "value": "0.0002",
+   "unit": "s of the host a second"
+  },
+  {
+   "name": "waves",
+   "value": "0.0027",
+   "unit": "s of the host a second"
+  },
+  {
+   "name": "freezing",
+   "value": "0.0007",
+   "unit": "s of the host a second"
+  },
+  {
+   "name": "boiling",
+   "value": "0.0012",
+   "unit": "s of the host a second"
+  },
+  {
+   "name": "the thaw",
+   "value": "0.0013",
+   "unit": "s of the host a second"
+  },
+  {
+   "name": "the worst 10 s",
+   "value": "0.0041",
+   "unit": "s of the host a second"
+  }
+ ],
+ "native": {
+  "id": "CELLS.md, FH1",
+  "label": "cost"
+ }
+}

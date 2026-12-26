@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.cells.slow.led_to.place_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.cells.slow"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.cells.place_owed"
+ },
+ "because": "One loud place holds the whole box back."
+}

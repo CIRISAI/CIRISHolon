@@ -1,3 +1,4 @@
 exit 0: node water_runs/arms2/run4d.mjs pairs 9/12 --runs water_runs/arms2/runs
 exit 0: node water_runs/arms2/run4d.mjs pairs 10/12 --runs water_runs/arms2/runs
 exit 0: node water_runs/arms2/run4d.mjs pairs 11/12 --runs water_runs/arms2/runs
+exit 0: node water_runs/arms2/run4d.mjs pairs 12/12 --runs water_runs/arms2/runs

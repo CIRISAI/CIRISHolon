@@ -1,0 +1,25 @@
+S4l pairs 7/8: 204 of 204 to solve
+pairs 1 of 204: 1.600 angstrom, 763.145 as solved, 739.347 at the limit, the shift -23.798, the cube ways 738.454 and 747.017 kJ/mol; 7.5 s
+pairs 2 of 204: 1.800 angstrom, 357.095 as solved, 344.966 at the limit, the shift -12.129, the cube ways 344.985 and 349.870 kJ/mol; 7.6 s
+pairs 3 of 204: 2.595 angstrom, 9.893 as solved, 8.378 at the limit, the shift -1.515, the cube ways 7.524 and 9.767 kJ/mol; 7.0 s
+pairs 4 of 204: 2.665 angstrom, -16.811 as solved, -16.359 at the limit, the shift 0.452, the cube ways -17.434 and -15.337 kJ/mol; 7.3 s
+pairs 5 of 204: 1.400 angstrom, 2075.001 as solved, 596.336 at the limit, the shift -1478.665, the cube ways 569.236 and 588.780 kJ/mol; 8.3 s
+pairs 6 of 204: 2.728 angstrom, 135.621 as solved, 135.429 at the limit, the shift -0.192, the cube ways 133.522 and 136.884 kJ/mol; 7.2 s
+pairs 7 of 204: 2.702 angstrom, 26.375 as solved, 25.494 at the limit, the shift -0.881, the cube ways 24.273 and 26.803 kJ/mol; 7.5 s
+pairs 8 of 204: 2.693 angstrom, 9.106 as solved, 8.225 at the limit, the shift -0.881, the cube ways 7.299 and 9.401 kJ/mol; 7.2 s
+pairs 9 of 204: 2.665 angstrom, -14.922 as solved, -14.636 at the limit, the shift 0.286, the cube ways -15.588 and -13.730 kJ/mol; 7.1 s
+pairs 10 of 204: 2.760 angstrom, 137.103 as solved, 137.325 at the limit, the shift 0.222, the cube ways 135.618 and 138.891 kJ/mol; 7.1 s
+pairs 11 of 204: 2.718 angstrom, 26.949 as solved, 26.163 at the limit, the shift -0.786, the cube ways 24.927 and 27.483 kJ/mol; 7.1 s
+pairs 12 of 204: 2.650 angstrom, 8.978 as solved, 7.815 at the limit, the shift -1.162, the cube ways 6.929 and 9.073 kJ/mol; 7.3 s
+pairs 13 of 204: 2.663 angstrom, -14.941 as solved, -14.715 at the limit, the shift 0.225, the cube ways -15.688 and -13.780 kJ/mol; 7.3 s
+pairs 14 of 204: 2.669 angstrom, -11.957 as solved, -11.433 at the limit, the shift 0.523, the cube ways -12.488 and -10.399 kJ/mol; 7.4 s
+pairs 15 of 204: 2.721 angstrom, 2.975 as solved, 2.820 at the limit, the shift -0.155, the cube ways 1.993 and 3.673 kJ/mol; 7.5 s
+pairs 16 of 204: 2.706 angstrom, -5.612 as solved, -5.228 at the limit, the shift 0.383, the cube ways -5.831 and -4.482 kJ/mol; 7.6 s
+pairs 17 of 204: 2.955 angstrom, -1.837 as solved, -1.369 at the limit, the shift 0.468, the cube ways -1.691 and -1.106 kJ/mol; 7.5 s
+pairs 18 of 204: 2.904 angstrom, -7.722 as solved, -7.356 at the limit, the shift 0.366, the cube ways -8.358 and -6.638 kJ/mol; 7.9 s
+pairs 19 of 204: 3.530 angstrom, -5.430 as solved, -4.806 at the limit, the shift 0.624, the cube ways -4.960 and -4.616 kJ/mol; 7.2 s
+pairs 20 of 204: 3.471 angstrom, 0.570 as solved, 1.311 at the limit, the shift 0.741, the cube ways 1.088 and 1.497 kJ/mol; 7.1 s
+pairs 21 of 204: 3.131 angstrom, -0.403 as solved, -0.214 at the limit, the shift 0.190, the cube ways -0.538 and 0.041 kJ/mol; 7.3 s
+pairs 22 of 204: 4.363 angstrom, -4.519 as solved, -4.192 at the limit, the shift 0.327, the cube ways -4.265 and -4.147 kJ/mol; 6.9 s
+pairs 23 of 204: 4.292 angstrom, -3.211 as solved, -2.868 at the limit, the shift 0.344, the cube ways -2.932 and -2.831 kJ/mol; 7.0 s
+pairs 24 of 204: 5.683 angstrom, -1.467 as solved, -1.338 at the limit, the shift 0.128, the cube ways -1.357 and -1.335 kJ/mol; 6.7 s

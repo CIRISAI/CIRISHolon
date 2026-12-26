@@ -1,0 +1,4 @@
+pair 30009: 0.00 kJ/mol, its arms answer -0.036; 120 s
+pair 30021: 0.00 kJ/mol, its arms answer -0.405; 138 s
+pair 30033: 0.00 kJ/mol, its arms answer 0.000; 113 s
+pair 30045: 0.00 kJ/mol, its arms answer -0.289; 154 s

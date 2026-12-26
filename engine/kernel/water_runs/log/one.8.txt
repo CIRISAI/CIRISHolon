@@ -1,0 +1,6 @@
+triple 937: -4.06 kJ/mol, its arms answer -0.979; 0 s
+triple 1041: -2.48 kJ/mol, its arms answer -0.465; 0 s
+triple 855: -4.01 kJ/mol, its arms answer -0.797; 78 s
+triple 968: 1.75 kJ/mol, its arms answer 0.318; 80 s
+triple 1148: -0.62 kJ/mol, its arms answer -0.033; 69 s
+triple 1110: 0.32 kJ/mol, its arms answer -0.008; 71 s

@@ -1,0 +1,2 @@
+triple 921: 3.82 kJ/mol, its arms answer 0.689; 1465 s
+S4d share: 1 of 1 stand, 19 solves; by CCSD a third's answer is 0.880 of second order's

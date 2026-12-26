@@ -1,0 +1,2 @@
+triple 1292: -3.34 kJ/mol, its arms answer -0.488; 1447 s
+S4d share: 1 of 1 stand, 19 solves; by CCSD a third's answer is 0.849 of second order's

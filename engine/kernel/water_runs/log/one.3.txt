@@ -1,0 +1,2 @@
+triple 856: 1.87 kJ/mol, its arms answer 0.236; 1421 s
+S4d share: 1 of 1 stand, 19 solves; by CCSD a third's answer is 0.809 of second order's

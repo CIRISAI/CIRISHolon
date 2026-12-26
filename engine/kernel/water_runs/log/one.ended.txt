@@ -1,2 +1,6 @@
 exit 0: node run4d.mjs share 1/4
 exit 0: node run4d.mjs thirds 1/8
+exit 0: node run4d.mjs share 3/4
+exit 0: node run4d.mjs share 2/4
+exit 0: node run4d.mjs share 4/4
+exit 0: node run4d.mjs thirds 2/8

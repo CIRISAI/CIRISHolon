@@ -1,0 +1,35 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.limit.squares",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-26T15:37:04+00:00",
+ "says": "A repulsion between clouds of charge can be taken down one column at a time as a sum of squares, and what is left is again a repulsion. Where no cloud keeps more than a bar of its own, no two keep more than that bar of each other.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/Squares.lean rest_nonneg, rest_push, rest_small"
+ },
+ "when": "The repulsion is a symmetric form, linear in each cloud and never negative on a cloud with itself. The bar read on the diagonal then bounds every number that is never formed. The rounding of a program is not in the theorem. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "95c3d28de1780f3fc8955b8e3236130ad586ccc38374f6f15691075f84386371"
+    },
+    "at": "CIRISAI/CIRISHolon 4643c8e5b673d62758a6ae44636f3648855ed1bb lean/CIRISHolon/Squares.lean"
+   },
+   "how": "rest_nonneg, rest_push and rest_small, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "rest_small",
+  "label": "CIRISHolon.Squares"
+ }
+}

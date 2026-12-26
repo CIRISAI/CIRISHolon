@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-26T10:56:27+00:00",
+ "found": "2026-12-26T15:37:04+00:00",
  "says": "On a sheet laid from walks of the joined law the cube's pool at 300 K and one atmosphere is liquid, and liquid is its stable form there. All of it stands after 180 s. It boils at 400 ± 3 K, and real water at 373.1 K.",
  "about": {
   "what": "model",
@@ -22,7 +22,7 @@
      "alg": "sha-256",
      "value": "b1bf9673959901c1904f7acc1ad0a5452ca98d57e753d213c0bc1f4bf91a5b23"
     },
-    "at": "CIRISAI/CIRISHolon c7112560ef31a8d29c0be92946eb4d38a3462f53 engine/kernel/cube_trials/deltas5.json"
+    "at": "CIRISAI/CIRISHolon 4643c8e5b673d62758a6ae44636f3648855ed1bb engine/kernel/cube_trials/deltas5.json"
    },
    "how": "the readings and the scenes"
   },
@@ -31,9 +31,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "8d9069d3fdbfa81d6df6ff56b356d8d11f7f52cd9004860a44ecf11febfaa6fa"
+     "value": "4cbab37502cdfe3fbf09d0d4dcac7229d31cd79879c62d0fccb5c1d3eb25d989"
     },
-    "at": "CIRISAI/CIRISHolon c7112560ef31a8d29c0be92946eb4d38a3462f53 engine/kernel/DELTAS.md"
+    "at": "CIRISAI/CIRISHolon 4643c8e5b673d62758a6ae44636f3648855ed1bb engine/kernel/DELTAS.md"
    },
    "how": "every difference beside real water"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "d782bd844fc9900f4d4342d650f1736158d7742a4a9e2e063c6eac12b4e99ff3"
     },
-    "at": "CIRISAI/CIRISHolon c7112560ef31a8d29c0be92946eb4d38a3462f53 engine/kernel/cube5.mjs"
+    "at": "CIRISAI/CIRISHolon 4643c8e5b673d62758a6ae44636f3648855ed1bb engine/kernel/cube5.mjs"
    },
    "how": "the program that runs the two cubes"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "1820bfe11fd4debc2b1ff888efe451356e57785b3a78509d83373afcf62d9a82"
     },
-    "at": "CIRISAI/CIRISHolon c7112560ef31a8d29c0be92946eb4d38a3462f53 engine/kernel/kernel_s5h.wasm"
+    "at": "CIRISAI/CIRISHolon 4643c8e5b673d62758a6ae44636f3648855ed1bb engine/kernel/kernel_s5h.wasm"
    },
    "how": "the engine of the cube"
   },

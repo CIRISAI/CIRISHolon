@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-26T10:56:27+00:00",
+ "found": "2026-12-26T15:37:04+00:00",
  "says": "Two calls of the kernel form the whole law of the step from 953 pairs and 442 triples that the kernel solved in the wider space. A pair left out of the fit is read within 0.303 kJ/mol, and a third within 0.242.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f"
+     "value": "297ab44b286d0bc2ae6795cb489baa46268e4ebe1553b897a8802f10e494e7ff"
     },
-    "at": "CIRISAI/CIRISHolon c7112560ef31a8d29c0be92946eb4d38a3462f53 engine/kernel/S5J_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 4643c8e5b673d62758a6ae44636f3648855ed1bb engine/kernel/S5J_RESULTS.md"
    },
    "how": "the fits' table"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "438843fa976702f997d959a5792f3ffd7784e22eb021c6d72297bdbd9546b35c"
     },
-    "at": "CIRISAI/CIRISHolon c7112560ef31a8d29c0be92946eb4d38a3462f53 engine/kernel/map5j.json"
+    "at": "CIRISAI/CIRISHolon 4643c8e5b673d62758a6ae44636f3648855ed1bb engine/kernel/map5j.json"
    },
    "how": "the solved pairs and triples"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "17fb96ce04b930ac93243573741d01cadb1dad9840f85a037e8a8e28661c6041"
     },
-    "at": "CIRISAI/CIRISHolon c7112560ef31a8d29c0be92946eb4d38a3462f53 engine/kernel/grow5j.mjs"
+    "at": "CIRISAI/CIRISHolon 4643c8e5b673d62758a6ae44636f3648855ed1bb engine/kernel/grow5j.mjs"
    },
    "how": "the program that ran it"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "364b782ea42089f9c9455dcf7abce6aa32328fe2ae1a3a9e826a262bca9945b6"
     },
-    "at": "CIRISAI/CIRISHolon c7112560ef31a8d29c0be92946eb4d38a3462f53 engine/kernel/kernel_s5j.wasm"
+    "at": "CIRISAI/CIRISHolon 4643c8e5b673d62758a6ae44636f3648855ed1bb engine/kernel/kernel_s5j.wasm"
    },
    "how": "the module that ran"
   },

@@ -1,0 +1,35 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.limit.two_ways",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-26T15:37:04+00:00",
+ "says": "A bond solved over a finite set of states has two numbers: against each body in its own states, and against each in the pair's. The first is never the shallower, the two differ by what the bodies gain, and no body gains more than its own set still owes.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/KeptSpace.lean bond_split, bond_le, gain_le_debt, lowest_reaches"
+ },
+ "when": "An energy is any function on the states that is bounded below, and a solve takes its lowest value over the states kept. What a set owes goes to nothing as the sets grow and leave no state out, so the two numbers go to one limit. The theorem speaks of a lowest energy, which the mean field is and second order is not. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d8eda0dce929fb1d43a8d6d0ee29fde0db540c2145962614f0b04c9bb7df0459"
+    },
+    "at": "CIRISAI/CIRISHolon 4643c8e5b673d62758a6ae44636f3648855ed1bb lean/CIRISHolon/KeptSpace.lean"
+   },
+   "how": "bond_split, bond_le, gain_le_debt and lowest_reaches, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "bond_le",
+  "label": "CIRISHolon.KeptSpace"
+ }
+}

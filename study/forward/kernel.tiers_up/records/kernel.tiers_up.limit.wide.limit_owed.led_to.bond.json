@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.limit.wide.limit_owed.led_to.bond",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.wide.limit_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.limit.bond"
+ },
+ "because": "The question asked how far a pair stands from its space's limit, and the two ways meet there."
+}

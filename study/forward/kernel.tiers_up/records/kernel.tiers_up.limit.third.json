@@ -1,0 +1,99 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.limit.third",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T15:37:04+00:00",
+ "says": "Three waters in a ring, their oxygens 2.91 Å apart, hold 6.42 kJ/mol past their pairs when every part is solved in the three's functions. With each part in its own functions they held 5.90.",
+ "about": {
+  "what": "model",
+  "name": "three waters solved with nothing borrowed"
+ },
+ "when": "The space is aug-cc-pVDZ, declared, and the solve is by second order, the nuclei at rest. 6.40 of it is the mean field's. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "235b41369a36ec1964813abf427ce583e5dafee13e20f9994e3c2446dc42f162"
+    },
+    "at": "CIRISAI/CIRISHolon 4643c8e5b673d62758a6ae44636f3648855ed1bb engine/kernel/S4L_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ec021ab36eeea265e6629fc68fbb6bfeefd4eb7f0f24f4f87c7f5a40196e65f1"
+    },
+    "at": "CIRISAI/CIRISHolon 4643c8e5b673d62758a6ae44636f3648855ed1bb engine/kernel/limit4l.mjs"
+   },
+   "how": "the program that prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6e5dc9ce60a3b4459069b7ac3d60e19aba9c22e7f25a9d3b415330a7a209e936"
+    },
+    "at": "CIRISAI/CIRISHolon 4643c8e5b673d62758a6ae44636f3648855ed1bb engine/kernel/kernel_s4l.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.limit.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.third.always"
+   },
+   "how": "no reading of the pairs gives it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.wide.three"
+   },
+   "how": "the same ring, each part in its own functions"
+  }
+ ],
+ "wrong_if": "limit4l.mjs, run again on these bytes, reads another third.",
+ "numbers": [
+  {
+   "name": "the third",
+   "value": "-6.42",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "as solved in its own functions",
+   "value": "-5.90",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "of the mean field",
+   "value": "-6.40",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the oxygens apart",
+   "value": "2.91",
+   "unit": "Å"
+  }
+ ],
+ "native": {
+  "id": "LIMIT.md, section 1",
+  "label": "the demo"
+ }
+}

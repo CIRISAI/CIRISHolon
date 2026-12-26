@@ -2130,7 +2130,7 @@ function limit(mod) {
     when: `${BASIS} All ${mapped} pairs of the map whose oxygens stand under 14 bohr apart are solved both ways in both spaces. A pair is bound ` +
       `at 6 kJ/mol and more. Half the gap between the two ways, carried on by the cube rule, is ${gapRms} kJ/mol rms and ${gapMost} at the ` +
       `most, past the bar of ${gapBar} set before the runs, so one pair's limit is known to about that.`,
-    grounds: [res, file("data", kernel("limit4l.json"), "the shift of every pair and third"), wasm, own("control", "limit.bits"),
+    grounds: [res, file("run", kernel("limit4l.json"), "the shift of every pair and third"), wasm, own("control", "limit.bits"),
       own("rests_on", "joined.fit", "the map whose pairs these are")],
     wrong_if: "run4l.mjs, run again on these pairs and bytes, reads another mean shift.",
     numbers: [num("mean shift of a bound pair", shift, "kJ/mol"), num("foretold", foretold, "kJ/mol"), num("bound pairs", bound, "pairs"),

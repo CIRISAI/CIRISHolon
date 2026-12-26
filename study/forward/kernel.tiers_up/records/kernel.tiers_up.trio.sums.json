@@ -22,7 +22,7 @@
      "alg": "sha-256",
      "value": "7d1adef75b48c4c816dbaba68f78bfbb62ca6e6519d18cee176127c4ca6fe973"
     },
-    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef lean/CIRISHolon/Bodies.lean"
+    "at": "CIRISAI/CIRISHolon c7112560ef31a8d29c0be92946eb4d38a3462f53 lean/CIRISHolon/Bodies.lean"
    },
    "how": "bend_two, bend_three and bend_sums, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "9e487565aaba1f60b16c13a20c8163faffa9813a4f3ea6fdf4e69f768b0b9687"
     },
-    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/S5Z_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon c7112560ef31a8d29c0be92946eb4d38a3462f53 engine/kernel/S5Z_RESULTS.md"
    },
    "how": "the gate's reading of the sum"
   },

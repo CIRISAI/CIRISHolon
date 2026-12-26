@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "question",
  "field": "nature",
- "found": "2026-12-26T11:18:18+00:00",
+ "found": "2026-12-26T17:41:40+00:00",
  "says": "Does a clock that goes by place, and not one for the whole box, bring ice VI, ice VII, the triple point and the one fluid under a second of the host for a second of the water?",
  "about": {
   "what": "model",
@@ -34,9 +34,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "e895b55ad6e1e5b2ae2295d3ef4ea4efcf894c7e54a36aa02bfc48b5e1dde368"
+     "value": "02fa3f1fd3826dc0b89e65cc5fca76d937ec35058f80f17ac7988327e32d565c"
     },
-    "at": "CIRISAI/CIRISHolon 56f109b03c9f4851c23d5c3af92058f1b54eea02 engine/kernel/briefs/CELLS.md"
+    "at": "CIRISAI/CIRISHolon 10eaf100fd390ca3d1373acd6fde2b471c21b64a engine/kernel/briefs/CELLS.md"
    },
    "how": "what the brief leaves out"
   }

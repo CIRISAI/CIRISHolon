@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-26T11:18:18+00:00",
+ "found": "2026-12-26T17:41:40+00:00",
  "says": "Still water, waves, freezing, boiling and the thaw at 27 cells a side take the host 0.0002 to 0.0027 s for a second of the water.",
  "about": {
   "what": "instrument",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "1f9ce8f78ef401e69c8cd9f067ce47eaceaecc2c1c52bb49fb9ef4eefb0b328a"
+     "value": "353094688716cdfc4bd6d382897b921d1909a3574859f502ec4a322759a17915"
     },
-    "at": "CIRISAI/CIRISHolon 56f109b03c9f4851c23d5c3af92058f1b54eea02 engine/kernel/S5H_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 10eaf100fd390ca3d1373acd6fde2b471c21b64a engine/kernel/S5H_RESULTS.md"
    },
    "how": "the record of the scenes and of the times"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "959b5e03e505c21b17c178f44995083eba6b1b0d17247e33042fecefc43358e0"
     },
-    "at": "CIRISAI/CIRISHolon 56f109b03c9f4851c23d5c3af92058f1b54eea02 engine/kernel/step_time5h.mjs"
+    "at": "CIRISAI/CIRISHolon 10eaf100fd390ca3d1373acd6fde2b471c21b64a engine/kernel/step_time5h.mjs"
    },
    "how": "what times them"
   },
@@ -42,9 +42,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "1820bfe11fd4debc2b1ff888efe451356e57785b3a78509d83373afcf62d9a82"
+     "value": "01630de9f38096e27a5f8837db0dcc9302c8c6fe4e38579f46bf0e644d040f7f"
     },
-    "at": "CIRISAI/CIRISHolon 56f109b03c9f4851c23d5c3af92058f1b54eea02 engine/kernel/kernel_s5h.wasm"
+    "at": "CIRISAI/CIRISHolon 10eaf100fd390ca3d1373acd6fde2b471c21b64a engine/kernel/kernel_s5h.wasm"
    },
    "how": "the module that ran"
   },

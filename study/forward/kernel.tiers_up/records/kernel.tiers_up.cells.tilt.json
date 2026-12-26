@@ -1,0 +1,101 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.cells.tilt",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T17:41:40+00:00",
+ "says": "A beat ends where the water's surface crosses a layer of cells, and single ticks walk the crossing. A pool tilted by 10 degrees then sloshes at 2.7 to 3.4 ticks a beat, for 2.0 to 3.0 times less of the host's time.",
+ "about": {
+  "what": "model",
+  "name": "a pool whose surface crosses the layers of the cube's cells"
+ },
+ "when": "15 cells a side over 30 s and 27 over 8 s, six walls held. The pool ends 4.07 and 2.06 kg/m³ from the older flow, root mean square over the wet cells. The slosh spreads by itself: over five tilts the older flow ends 1.9 from itself in the mean when its ticks are a thousandth shorter, and the kernel's pick ends 1.8 from it. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "353094688716cdfc4bd6d382897b921d1909a3574859f502ec4a322759a17915"
+    },
+    "at": "CIRISAI/CIRISHolon 10eaf100fd390ca3d1373acd6fde2b471c21b64a engine/kernel/S5H_RESULTS.md"
+   },
+   "how": "the record of the scenes and of the times"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5b332acd0ade13d2b60df66bd5b5d31c440125df4d1ef0659373a13aba0ac454"
+    },
+    "at": "CIRISAI/CIRISHolon 10eaf100fd390ca3d1373acd6fde2b471c21b64a engine/kernel/cells5h.mjs"
+   },
+   "how": "the program that sets the beat beside the older flow"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "01630de9f38096e27a5f8837db0dcc9302c8c6fe4e38579f46bf0e644d040f7f"
+    },
+    "at": "CIRISAI/CIRISHolon 10eaf100fd390ca3d1373acd6fde2b471c21b64a engine/kernel/kernel_s5h.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.cells.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.cells.clock"
+   }
+  }
+ ],
+ "wrong_if": "Over the same five tilts the pick ends farther from the older flow in the mean than twice what the older flow ends from itself.",
+ "numbers": [
+  {
+   "name": "ticks a beat, 15 cells a side",
+   "value": "2.7",
+   "unit": "ticks"
+  },
+  {
+   "name": "ticks a beat, 27 cells a side",
+   "value": "3.4",
+   "unit": "ticks"
+  },
+  {
+   "name": "from the older flow at the end, 15 a side",
+   "value": "4.07",
+   "unit": "kg/m³"
+  },
+  {
+   "name": "from the older flow at the end, 27 a side",
+   "value": "2.06",
+   "unit": "kg/m³"
+  },
+  {
+   "name": "the older flow from itself, five tilts",
+   "value": "1.9",
+   "unit": "kg/m³"
+  },
+  {
+   "name": "the pick from the older flow, five tilts",
+   "value": "1.8",
+   "unit": "kg/m³"
+  }
+ ],
+ "native": {
+  "id": "S5H_RESULTS.md, FH2",
+  "label": "the tilted pools"
+ }
+}

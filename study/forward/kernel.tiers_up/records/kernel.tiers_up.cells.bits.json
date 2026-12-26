@@ -6,8 +6,8 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-26T11:18:18+00:00",
- "says": "kernel_s5h.wasm equals its Rust referee by bits at 157 call records of 37 scripts. The gate of kernel_s5h.wasm reads 6 of 7 tests green.",
+ "found": "2026-12-26T17:41:40+00:00",
+ "says": "kernel_s5h.wasm equals its Rust referee by bits at 162 call records of 38 scripts. The gate of kernel_s5h.wasm reads 6 of 7 tests green.",
  "about": {
   "what": "instrument",
   "name": "kernel_s5h.wasm against its Rust referee"
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "1f9ce8f78ef401e69c8cd9f067ce47eaceaecc2c1c52bb49fb9ef4eefb0b328a"
+     "value": "353094688716cdfc4bd6d382897b921d1909a3574859f502ec4a322759a17915"
     },
-    "at": "CIRISAI/CIRISHolon 56f109b03c9f4851c23d5c3af92058f1b54eea02 engine/kernel/S5H_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 10eaf100fd390ca3d1373acd6fde2b471c21b64a engine/kernel/S5H_RESULTS.md"
    },
    "how": "the record of the gate's reading and of the planted faults"
   },
@@ -31,9 +31,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "1820bfe11fd4debc2b1ff888efe451356e57785b3a78509d83373afcf62d9a82"
+     "value": "01630de9f38096e27a5f8837db0dcc9302c8c6fe4e38579f46bf0e644d040f7f"
     },
-    "at": "CIRISAI/CIRISHolon 56f109b03c9f4851c23d5c3af92058f1b54eea02 engine/kernel/kernel_s5h.wasm"
+    "at": "CIRISAI/CIRISHolon 10eaf100fd390ca3d1373acd6fde2b471c21b64a engine/kernel/kernel_s5h.wasm"
    },
    "how": "the module that was read"
   },
@@ -42,9 +42,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "18955c230905ae1e1e7c15719e6736849ff203d2006068510d9939946b9bb425"
+     "value": "bb54bfca649f58483d17954ee6a091e89d11af2c8bb411f247256e9216b68a6a"
     },
-    "at": "CIRISAI/CIRISHolon 56f109b03c9f4851c23d5c3af92058f1b54eea02 engine/kernel/pins5h.json"
+    "at": "CIRISAI/CIRISHolon 10eaf100fd390ca3d1373acd6fde2b471c21b64a engine/kernel/pins5h.json"
    },
    "how": "what the referee computes at every record"
   },
@@ -59,9 +59,9 @@
  "numbers": [
   {
    "name": "call records equal by bits",
-   "value": "157",
+   "value": "162",
    "unit": "records",
-   "out_of": "157"
+   "out_of": "162"
   },
   {
    "name": "tests green",

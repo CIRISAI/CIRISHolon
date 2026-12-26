@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.cells.cells.clock.led_to.tilt",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.cells.clock"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.cells.tilt"
+ },
+ "because": "The clock misread a surface that crosses a layer, and the beat ends there now."
+}

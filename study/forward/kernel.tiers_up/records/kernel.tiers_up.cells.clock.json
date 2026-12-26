@@ -6,13 +6,13 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-26T11:18:18+00:00",
+ "found": "2026-12-26T17:41:40+00:00",
  "says": "The kernel reads from three looks at the cube how long its water can move between two exchanges of mass and heat. At 27 cells a side that is 5.7 to 7.2 ticks of the sound, and the water ends within 0.10 K and 0.44 kg/m³ of the same water moved at every tick.",
  "about": {
   "what": "model",
   "name": "how long the slow parts of the cube's water can wait for its sound"
  },
- "when": "A wave, a freezing pool, a boiling pool and a medium let down, 1.5 to 2 s each, the box held whole; the distances are root mean squares over the wet cells. Speed and pressure keep the sound's tick. The bars are the reader's: 0.3 K, a thousandth of the density and 3% of the pressure's span. Boiling with steam on the floor, 15 cells a side, takes 2.3 ticks and ends within 0.237 K and 2.91 kg/m³ after 20 s. Unreviewed: no review of this statement is on record.",
+ "when": "A wave, a freezing pool, a boiling pool and a medium let down, 1.5 to 2 s each, the box held whole; the distances are root mean squares over the wet cells. Speed and pressure keep the sound's tick. The bars are the reader's: 0.3 K, a thousandth of the density and 3% of the pressure's span. Boiling with steam on the floor, 15 cells a side, takes 2.2 ticks and ends within 0.201 K and 2.71 kg/m³ after 20 s. Unreviewed: no review of this statement is on record.",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "1f9ce8f78ef401e69c8cd9f067ce47eaceaecc2c1c52bb49fb9ef4eefb0b328a"
+     "value": "353094688716cdfc4bd6d382897b921d1909a3574859f502ec4a322759a17915"
     },
-    "at": "CIRISAI/CIRISHolon 56f109b03c9f4851c23d5c3af92058f1b54eea02 engine/kernel/S5H_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 10eaf100fd390ca3d1373acd6fde2b471c21b64a engine/kernel/S5H_RESULTS.md"
    },
    "how": "the record of the scenes and of the times"
   },
@@ -31,9 +31,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "7f4d4af431b9fd0eb02252d9740a7b3fde368732256dbc7c40836c34dafca096"
+     "value": "5b332acd0ade13d2b60df66bd5b5d31c440125df4d1ef0659373a13aba0ac454"
     },
-    "at": "CIRISAI/CIRISHolon 56f109b03c9f4851c23d5c3af92058f1b54eea02 engine/kernel/cells5h.mjs"
+    "at": "CIRISAI/CIRISHolon 10eaf100fd390ca3d1373acd6fde2b471c21b64a engine/kernel/cells5h.mjs"
    },
    "how": "the program that sets the beat beside the older flow"
   },
@@ -42,9 +42,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "1820bfe11fd4debc2b1ff888efe451356e57785b3a78509d83373afcf62d9a82"
+     "value": "01630de9f38096e27a5f8837db0dcc9302c8c6fe4e38579f46bf0e644d040f7f"
     },
-    "at": "CIRISAI/CIRISHolon 56f109b03c9f4851c23d5c3af92058f1b54eea02 engine/kernel/kernel_s5h.wasm"
+    "at": "CIRISAI/CIRISHolon 10eaf100fd390ca3d1373acd6fde2b471c21b64a engine/kernel/kernel_s5h.wasm"
    },
    "how": "the module that ran"
   },
@@ -96,7 +96,7 @@
   },
   {
    "name": "boiling with steam on the floor",
-   "value": "2.3",
+   "value": "2.2",
    "unit": "ticks"
   }
  ],

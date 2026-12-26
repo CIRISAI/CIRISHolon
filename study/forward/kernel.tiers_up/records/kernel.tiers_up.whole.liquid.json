@@ -12,7 +12,7 @@
   "what": "model",
   "name": "the liquid of the kernel's own water at 300 K, under the sixth law"
  },
- "when": "Each molecule is rigid and of the solve's own shape, and the nuclei are classical. The reading is the middle half of a slab of 600 molecules with two free sides, over 200 ps less its first quarter. It is one walk. It is bound by 45.19 kJ/mol a molecule, and the nuclei's own motion takes 3.5 to 3.9 of that off. Real water's numbers are from published tables, with that motion in them. Unreviewed: no review of this statement is on record.",
+ "when": "Each molecule is rigid and of the solve's own shape, and the nuclei are classical. The reading is the middle half of a slab of 600 molecules with two free sides, over 200 ps less its first three tenths. It is one walk. It is bound by 45.19 kJ/mol a molecule, and the nuclei's own motion takes 3.5 to 3.9 of that off. Real water's numbers are from published tables, with that motion in them. Unreviewed: no review of this statement is on record.",
  "strength": "measured",
  "grounds": [
   {
@@ -70,6 +70,13 @@
    "ref": {
     "record": "kernel.tiers_up.whole.fit"
    }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.whole.known"
+   },
+   "how": "the same walk on a published water"
   }
  ],
  "wrong_if": "grow5u.mjs --slab, run again on these bytes, reads the slab at another density past its error.",

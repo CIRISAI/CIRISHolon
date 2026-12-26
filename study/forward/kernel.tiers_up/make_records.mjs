@@ -2508,7 +2508,7 @@ function whole(mod) {
   statement("whole.liquid", { found, about: "the liquid of the kernel's own water at 300 K, under the sixth law",
     says: `At 300 K the liquid of the kernel's sixth law is ${(100 * (rho / realRho - 1)).toFixed(1)}% denser than real water: ` +
       `${Number(rho).toFixed(3)} g/cm³ beside ${realRho}. The law before it stood 10% over.`,
-    when: `${BASIS} The reading is the middle half of a slab of 600 molecules with two free sides, over 200 ps less its first quarter. ` +
+    when: `${BASIS} The reading is the middle half of a slab of 600 molecules with two free sides, over 200 ps less its first three tenths. ` +
       `It is one walk. It is bound by ${bare(e)} kJ/mol a molecule, and the nuclei's own motion takes 3.5 to 3.9 of that off. Real water's ` +
       `numbers are from published tables, with that motion in them.`,
     grounds: [ran("liquid300", "the slab"), res, ...run, own("rests_on", "whole.fit"), own("control", "whole.known", "the same walk on a published water")],
@@ -2523,7 +2523,7 @@ function whole(mod) {
     says: `The kernel's fit, clocks and slab, given a published rigid water in the place of every solve, read its liquid at ` +
       `${Number(k6).toFixed(3)} g/cm³. Its published density is 0.997.`,
     when: "The water is TIP4P/2005 at 300 K, on the places of the law's own map, with 600 pairs of its own wall beside them. The " +
-      "slab has 600 molecules, and the walk is 100 ps less its first quarter. The law's own map holds no number of that water.",
+      "slab has 600 molecules, and the walk is 100 ps less its first three tenths. The law's own map holds no number of that water.",
     grounds: [ran("known", "the slab"), file("run", kernel("map5u.mjs"), "what lays the published water"), res, ...run],
     wrong_if: "grow5u.mjs --slab on a map of map5u.mjs --known reads that water past its error from its published density.",
     numbers: [num("density read", k6, "g/cm³"), num("its error", k6off, "g/cm³"), num("the published density", 0.997, "g/cm³")],

@@ -23824,6 +23824,7 @@
 {"from":"kernel.tiers_up.whole.known","to":"sha-256:a9cc4354ec9bad1e942fabb10525c97e79c2c4c5da027d71df27ea62ad54a015","kind":"run","role":"the program that ran it","source":"kernel.tiers_up.whole.known"}
 {"from":"kernel.tiers_up.whole.known","to":"task:F8","kind":"use","role":"premise","source":"kernel.tiers_up.use.f8.whole.known"}
 {"from":"kernel.tiers_up.whole.liquid","to":"kernel.tiers_up.whole.bits","kind":"control","role":"record","source":"kernel.tiers_up.whole.liquid"}
+{"from":"kernel.tiers_up.whole.liquid","to":"kernel.tiers_up.whole.known","kind":"control","role":"record","source":"kernel.tiers_up.whole.liquid"}
 {"from":"kernel.tiers_up.whole.liquid","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.whole.liquid"}
 {"from":"kernel.tiers_up.whole.liquid","to":"kernel.tiers_up.whole.fit","kind":"rests_on","role":"record","source":"kernel.tiers_up.whole.liquid"}
 {"from":"kernel.tiers_up.whole.liquid","to":"sha-256:4fb772fbf4b08ca7bbff9421034159ff84f9ddb416c6ec9d04b066c859b25356","kind":"run","role":"the slab","source":"kernel.tiers_up.whole.liquid"}

@@ -3,3 +3,9 @@ pair 40012: 0.00 kJ/mol, its arms answer 0.082; 103 s
 pair 40024: 0.00 kJ/mol, its arms answer -0.751; 110 s
 pair 40036: 0.00 kJ/mol, its arms answer -0.066; 101 s
 pair 40048: 0.00 kJ/mol, its arms answer -0.762; 110 s
+pair 40060: 0.00 kJ/mol, its arms answer -0.303; 90 s
+pair 40072: 0.00 kJ/mol, its arms answer -0.228; 96 s
+pair 40084: 0.00 kJ/mol, its arms answer -0.491; 88 s
+pair 40096: 0.00 kJ/mol, its arms answer -0.245; 92 s
+pair 40108: 0.00 kJ/mol, its arms answer -0.648; 108 s
+pair 40120: 0.00 kJ/mol, its arms answer -0.102; 96 s

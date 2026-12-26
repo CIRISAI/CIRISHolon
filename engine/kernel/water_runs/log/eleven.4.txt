@@ -3,3 +3,9 @@ pair 40015: 0.00 kJ/mol, its arms answer -0.371; 99 s
 pair 40027: 0.00 kJ/mol, its arms answer -0.718; 99 s
 pair 40039: 0.00 kJ/mol, its arms answer -0.143; 101 s
 pair 40051: 0.00 kJ/mol, its arms answer -0.125; 91 s
+pair 40063: 0.00 kJ/mol, its arms answer -0.007; 90 s
+pair 40075: 0.00 kJ/mol, its arms answer -0.600; 90 s
+pair 40087: 0.00 kJ/mol, its arms answer 0.078; 94 s
+pair 40099: 0.00 kJ/mol, its arms answer -0.375; 90 s
+pair 40111: 0.00 kJ/mol, its arms answer -0.117; 118 s
+pair 40123: 0.00 kJ/mol, its arms answer -0.124; 101 s

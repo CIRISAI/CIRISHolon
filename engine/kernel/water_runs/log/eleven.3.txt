@@ -22,3 +22,10 @@ pair 40242: 0.00 kJ/mol, its arms answer -0.506; 86 s
 pair 40254: 0.00 kJ/mol, its arms answer -0.148; 91 s
 pair 40266: 0.00 kJ/mol, its arms answer -1.049; 98 s
 pair 40278: 0.00 kJ/mol, its arms answer -0.843; 105 s
+pair 40290: 0.00 kJ/mol, its arms answer -0.671; 114 s
+pair 40302: 0.00 kJ/mol, its arms answer -0.237; 92 s
+pair 40314: 0.00 kJ/mol, its arms answer -0.263; 94 s
+pair 40326: 0.00 kJ/mol, its arms answer -0.750; 111 s
+pair 40338: 0.00 kJ/mol, its arms answer -0.221; 96 s
+pair 40350: 0.00 kJ/mol, its arms answer -0.565; 94 s
+S4d pairs: 30 of 30 stand, 390 solves; the answers -0.379 kJ/mol in the mean, -1.049 the lowest

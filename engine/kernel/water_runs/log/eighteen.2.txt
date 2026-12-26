@@ -1,0 +1,2 @@
+505631: 0.90265 0.90138 0.88709 0.89313; CCSD past second order -0.01429, the triples past CCSD 0.00604 kJ/mol; 240.8 s
+502207: 0.71831 0.86353 0.87540 0.91394; CCSD past second order 0.01187, the triples past CCSD 0.03854 kJ/mol; 289.4 s

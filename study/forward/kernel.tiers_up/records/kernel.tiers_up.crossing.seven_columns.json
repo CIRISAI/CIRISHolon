@@ -22,7 +22,7 @@
      "alg": "sha-256",
      "value": "8e929a5e98a4f6a84fb15eace21bf74446f6ce9923f31ac778a1b11482585f3a"
     },
-    "at": "study/forward/kernel.tiers_up/evidence/crossing_read.json"
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 study/forward/kernel.tiers_up/evidence/crossing_read.json"
    },
    "how": "make_records.mjs's reading of the module's exports"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "1f973b4a9bf925daeb67baff24e41fd09aa58d93c7fa3e1ff8e23faf21c6534c"
     },
-    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f engine/kernel/kernel_s5x.wasm"
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/kernel_s5x.wasm"
    },
    "how": "the module that was read"
   },
@@ -50,7 +50,7 @@
      "alg": "sha-256",
      "value": "615ccc2e8c4797a5745b9a3d6a93972e912dc330d1e91b6f09ff27da8d0a76fc"
     },
-    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f conformance/water_observatory/compare0/served.json"
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 conformance/water_observatory/compare0/served.json"
    },
    "how": "the engine's record: its seven columns and the exact answer a pair"
   }

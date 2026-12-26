@@ -1,0 +1,85 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.bench.zones_lose",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T01:03:21+00:00",
+ "says": "A zone whose temperature is reset at every step, as the bench's were, gives heat that the column does not keep: 14.675 ± 0.049 kJ/mol a picosecond on the model's ice. With the reset spread over 0.2 ps the column keeps it all, to 0.010 ± 0.013.",
+ "about": {
+  "what": "model",
+  "name": "the kernel's water, TIP3P cut at 6 Å, on the bench"
+ },
+ "when": "Two zones of 8 Å stand at the ends of a column of 5 cells, both at 150 K with the bath off, for 40 ps. The number is the slope in time of the two heats less the column's energy. It says why the heats at the two ends of the bench's runs are out of balance, and it corrects none of the diffusivities read there. The law is TIP3P, a fitted model of 1983, cut at 6 Å by shifted force, at zero pressure and a step of 2.5 fs. It is not real water's, and it is not derived from the walk. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9c031cfdf725a19f58037cefaa75b4186cbe51b7986eb9a6d051f0b7d6383dc5"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/s5y_runs/trial/phases.txt"
+   },
+   "how": "the two readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8fd82caa8b5195c9c297d97373ffc253c6bca454206a76f696a84619f1877070"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/rowgate5y.mjs"
+   },
+   "how": "what reads them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "52e02ab25ddcf9a26536b50175aaf441c230ed102868d5b292888c6dd0545517"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/kernel_s5y.wasm"
+   },
+   "how": "the module that ran, with TIP3P laid"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.bench.conduct_ice"
+   },
+   "how": "a run whose heats are out of balance"
+  }
+ ],
+ "wrong_if": "rowgate5y.mjs --zones 0.0025,0.2 --law 0, run again on these bytes, reads two numbers that agree.",
+ "numbers": [
+  {
+   "name": "not kept, a reset at every step",
+   "value": "14.675",
+   "unit": "kJ/mol a ps"
+  },
+  {
+   "name": "its error",
+   "value": "0.049",
+   "unit": "kJ/mol a ps"
+  },
+  {
+   "name": "not kept, a reset over 0.2 ps",
+   "value": "0.010",
+   "unit": "kJ/mol a ps"
+  },
+  {
+   "name": "its error",
+   "value": "0.013",
+   "unit": "kJ/mol a ps"
+  }
+ ],
+ "native": {
+  "id": "R4 and R5, the heats' balance"
+ }
+}

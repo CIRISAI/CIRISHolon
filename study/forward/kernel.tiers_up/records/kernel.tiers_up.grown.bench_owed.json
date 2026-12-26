@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.grown.bench_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-26T01:03:21+00:00",
+ "says": "What do the ice and the liquid of the kernel's grown law read on the bench: the two heat capacities, the two diffusivities of heat, the heat of melting and the melting temperature?",
+ "about": {
+  "what": "model",
+  "name": "the constants of the kernel's own water"
+ },
+ "when": "The pairs are exact in the minimal basis STO-3G, which is declared, and the law is that basis's. The bench has read these on TIP3P alone. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.grown.ice_at_rest"
+   },
+   "how": "the ice at rest"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.grown.thins"
+   },
+   "how": "the slab at 300 K"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.bench.heat_ice"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1e3669e74c10e0e1b60b57ce80842c3e656a9939719e3e742f7c9f5e5f37be40"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/briefs/BENCH.md"
+   },
+   "how": "the bench's measurements"
+  }
+ ],
+ "wrong_if": "A record holds the bench's readings under record 3 of the kernel's bank of laws.",
+ "decided_by": "The bench's runs with record 3 laid, at temperatures where this ice and this liquid both stand, each number with its error and its bar.",
+ "native": {
+  "id": "GROWN.md, section 1",
+  "label": "what it hands up"
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.grown.thins",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26",
+ "says": "At 300 K a slab of the kernel's own water thins to 0.38 g/cm³ in its middle half, 0.43 of the density of its own ice at rest.",
+ "about": {
+  "what": "model",
+  "name": "a slab of the kernel's own water at 300 K"
+ },
+ "when": "The pairs are exact in the minimal basis STO-3G, which is declared, and the law is that basis's. Each molecule is rigid, and two molecules act on each other at a time. The slab has 600 molecules and two free sides, so nothing presses on it. It is held at 500 K for 10 ps and at 300 K for 10, and read over the 10 ps after. It is one run, and the slab may thin further. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a65dee67cb7aa9e2f71090fe7c4111ba228af8e1953c303f18b1623a540f367c"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/grown_slab.json"
+   },
+   "how": "the slab's reading"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "52e02ab25ddcf9a26536b50175aaf441c230ed102868d5b292888c6dd0545517"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/kernel_s5y.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.grown.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.grown.ice_at_rest"
+   },
+   "how": "the ice it is set beside"
+  }
+ ],
+ "wrong_if": "The same run on these bytes reads another density, or a longer one reads a slab as dense as its ice.",
+ "numbers": [
+  {
+   "name": "density of the middle half",
+   "value": "0.383",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "energy a molecule",
+   "value": "-13.57",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "temperature read",
+   "value": "300",
+   "unit": "K"
+  }
+ ],
+ "native": {
+  "id": "GROWN.md, section 6",
+  "label": "what is not claimed"
+ }
+}

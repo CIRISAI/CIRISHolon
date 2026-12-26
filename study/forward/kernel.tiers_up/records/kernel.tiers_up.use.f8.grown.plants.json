@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "kernel.tiers_up.use.f8.grown.plants",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "kernel.tiers_up.grown.plants"
+ },
+ "task": "CIRISHolon GANTT.md F8: Prove implementation equivalence",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "F8 asks for planted faults behind each equality; these are this tier's."
+}

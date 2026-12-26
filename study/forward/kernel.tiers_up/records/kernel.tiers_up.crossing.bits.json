@@ -22,7 +22,7 @@
      "alg": "sha-256",
      "value": "0395a44718b541ad3421d59b3fb5953f7bac633c31afcf967bc0db65fc5704eb"
     },
-    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f engine/kernel/S5X_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/S5X_RESULTS.md"
    },
    "how": "the record of the gate's reading and of the planted faults"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "1f973b4a9bf925daeb67baff24e41fd09aa58d93c7fa3e1ff8e23faf21c6534c"
     },
-    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f engine/kernel/kernel_s5x.wasm"
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/kernel_s5x.wasm"
    },
    "how": "the module that was read"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "d74c946236c39e346d51951f4c0f07fb7810f7cf4c9d5b5ab038ce5a49cfb4d2"
     },
-    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f engine/kernel/pins5x.json"
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/pins5x.json"
    },
    "how": "what the referee computes at every record"
   },

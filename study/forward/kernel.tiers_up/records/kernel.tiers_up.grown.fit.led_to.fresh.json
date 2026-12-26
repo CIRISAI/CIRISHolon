@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.grown.fit.led_to.fresh",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.grown.fit"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.grown.fresh"
+ },
+ "because": "The law was formed before the walk, and the walk tries it."
+}

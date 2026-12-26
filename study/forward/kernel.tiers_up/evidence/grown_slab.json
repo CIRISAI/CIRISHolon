@@ -1,0 +1,13 @@
+{
+ "module_sha256": "52e02ab25ddcf9a26536b50175aaf441c230ed102868d5b292888c6dd0545517",
+ "molecules": 600,
+ "melted_k": 500,
+ "melted_ps": 10,
+ "held_k": 300,
+ "held_ps": 10,
+ "frames": 10,
+ "energy_kj_mol": -13.574744330122542,
+ "kelvin": 300.3245717761703,
+ "middle_half_g_cm3": 0.3831008296604039,
+ "day": "2026-12-26"
+}

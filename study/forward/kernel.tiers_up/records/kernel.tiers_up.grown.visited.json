@@ -1,0 +1,98 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.grown.visited",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T01:03:21+00:00",
+ "says": "Formed on 336 pairs, the kernel's own law reads the 120 pairs that its walks visited afterwards within 0.47 kJ/mol. The law of seven columns reads the same pairs within 1.82.",
+ "about": {
+  "what": "model",
+  "name": "the kernel's own law on pairs that its walks visit"
+ },
+ "when": "The pairs are exact in the minimal basis STO-3G, which is declared, and the law is that basis's. Each molecule is rigid, and two molecules act on each other at a time. Both are root mean squares of the pass's own energy, its field cut at 14 Å, less the exact energy of the pair. The walks were the trial's. The law as the module lays it is formed on the visited pairs too. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e3fe8acbdc5efc20b60d5fc9411aa85200809b7c8702221ef63b9969f53be951"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/grown_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "52e02ab25ddcf9a26536b50175aaf441c230ed102868d5b292888c6dd0545517"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/kernel_s5y.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.grown.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.grown.fit"
+   },
+   "how": "the function and its map"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.crossing.seven_columns"
+   },
+   "how": "the law it is set beside"
+  }
+ ],
+ "wrong_if": "y_fit on the first pairs of the map, run again on these bytes, reads the later ones otherwise.",
+ "numbers": [
+  {
+   "name": "the grown law, root mean square",
+   "value": "0.466",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the grown law, largest miss",
+   "value": "1.45",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the law of seven columns, root mean square",
+   "value": "1.820",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the law of seven columns, largest miss",
+   "value": "10.21",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "pairs visited",
+   "value": "120",
+   "unit": "pairs"
+  },
+  {
+   "name": "pairs the numbers are formed on",
+   "value": "336",
+   "unit": "pairs"
+  }
+ ],
+ "native": {
+  "id": "GROWN.md, Y4",
+  "label": "the walks' pairs"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.grown.crossing.liquid_owed.led_to.bench_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.crossing.liquid_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.grown.bench_owed"
+ },
+ "because": "The grown law takes the place of the seven columns, at a step four times as long."
+}

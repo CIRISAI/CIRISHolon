@@ -1,13 +1,14 @@
 // The Study statements of the kernel's tiers up from the hadron, one group a tier: the nucleus, the bench, the exact
-// solve of a molecule's electrons, the pair of molecules, the molecule's law, and its seventh column with the fit of
-// its numbers. Two groups more hold the trials a tier's brief stands on: one pair of molecules solved from end to end,
-// and the fit of the law's numbers. Code only. Each number is read from a module's exports, from a pinned results
-// file or from a trial's log, and none is typed here.
+// solve of a molecule's electrons, the pair of molecules, the molecule's law, its seventh column with the fit of its
+// numbers, and the law grown from the pairs that its own walk visits. Two groups more hold the trials a tier's brief
+// stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only. Each number is
+// read from a module's exports, from a pinned results file or from a trial's log, and none is typed here.
 //
 // usage: node study/forward/kernel.tiers_up/make_records.mjs [options]
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
-//   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, pair_trial, crossing_trial
+//   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, pair_trial and
+//                   crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -40,6 +41,7 @@ const TIER = {
   pair: { make: pair, module: "kernel_s4p.wasm", tag: "4p", results: "S4P_RESULTS.md" },
   law: { make: law, module: "kernel_s5l.wasm", tag: "5l", results: "S5L_RESULTS.md" },
   crossing: { make: crossing, module: "kernel_s5x.wasm", tag: "5x", results: "S5X_RESULTS.md" },
+  grown: { make: grown, module: "kernel_s5y.wasm", tag: "5y", results: "S5Y_RESULTS.md" },
   pair_trial: { make: pairTrial, trial: "s4p_runs/trial" },
   crossing_trial: { make: crossingTrial, trial: "s5x_runs/trial" },
 };
@@ -582,6 +584,28 @@ function bench() {
       "real water's row."] } });
   link("bench.no_front", "led_to", "bench.melting_owed", "No run holds a front, so the temperature and the heat " +
     "that a front gives are left open.");
+
+  // why the two ends' heats are out of balance, read since on the same ice with both ends at one temperature
+  const why = kernel("s5y_runs/trial/phases.txt"), log = flat(why), here = log.slice(log.lastIndexOf("TIP3P's ice"));
+  const lost = (ps) => pick(here, new RegExp(`reset over ${ps} ps: (-?[\\d.]+) \\+- ([\\d.]+) kJ/mol a ps`), "phases.txt");
+  const [[each, eachErr], [slow, slowErr]] = [lost("0.0025"), lost("0.2")];
+  say("zones_lose", "R4 and R5, the heats' balance", {
+    says: `A zone whose temperature is reset at every step, as the bench's were, gives heat that the column does not ` +
+      `keep: ${each} ± ${eachErr} kJ/mol a picosecond on the model's ice. With the reset spread over 0.2 ps the ` +
+      `column keeps it all, to ${slow} ± ${slowErr}.`,
+    when: `Two zones of 8 Å stand at the ends of a column of 5 cells, both at 150 K with the bath off, for 40 ps. ` +
+      `The number is the slope in time of the two heats less the column's energy. It says why the heats at the two ` +
+      `ends of the bench's runs are out of balance, and it corrects none of the diffusivities read there.`,
+    grounds: [file("run", why, "the two readings"), file("run", kernel("rowgate5y.mjs"), "what reads them"),
+      file("run", kernel(TIER.grown.module), "the module that ran, with TIP3P laid"),
+      own("mentions", "bench.conduct_ice", "a run whose heats are out of balance")],
+    wrong_if: "rowgate5y.mjs --zones 0.0025,0.2 --law 0, run again on these bytes, reads two numbers that agree.",
+    numbers: [num("not kept, a reset at every step", each, "kJ/mol a ps"), num("its error", eachErr, "kJ/mol a ps"),
+      num("not kept, a reset over 0.2 ps", slow, "kJ/mol a ps"), num("its error", slowErr, "kJ/mol a ps")],
+    use: { f12: ["premise", "The cube's two diffusivities of heat are read again with zones that lose nothing."] } });
+  for (const name of ["conduct_liquid_warm", "conduct_liquid_cold", "conduct_ice"])
+    link("bench.zones_lose", "qualifies", `bench.${name}`, "The zones of this run were reset at every step, and " +
+      "that is where the heats' balance is lost.");
 }
 
 // ================================================================ the exact solve: kernel_s4e.wasm
@@ -962,6 +986,29 @@ function law(mod) {
     use: { f12: ["background", "What the cube's water costs a step on numbers from the tiers below it."] } });
 }
 
+// ---- ice at rest under a law: a molecule's energy inside it, ten cells less five over the 600 between, at the side of
+// the cell where it is least. start gives an instance with the law laid, and hash the digest that a column asks for.
+// The density is by the masses the step reads, the count's, and the mole's 6.02214076e23
+function iceAtRest(start, hash) {
+  const cells = (nz, side) => {
+    const m = start(), r = m.X.k_column(nz, side, side * Math.sqrt(3) / 5, 40, hash(m));
+    if (r !== 1) throw new Error(`k_column(${nz}, ${side}) is refused with code ${m.X.k_why()}`);
+    m.X.k_steps(0);
+    return m.X.m_e_pot();
+  };
+  const inside = (side) => (cells(10, side) - cells(5, side)) / 600;
+  let lo = 21, hi = 24;
+  for (const s = (Math.sqrt(5) - 1) / 2; hi - lo > 1e-3;) {
+    const x = hi - s * (hi - lo), y = lo + s * (hi - lo);
+    if (inside(x) < inside(y)) hi = y; else lo = x;
+  }
+  const side = (lo + hi) / 2, volume = side ** 3 * Math.sqrt(3) / 5 / 120, mass = massOf(start());
+  return { side_angstrom: side, energy_inside_kj_mol: inside(side), volume_angstrom3: volume, mass_u: mass,
+    density_g_cm3: mass / (volume * 0.602214076) };
+}
+// a molecule's mass as the step reads it, u
+const massOf = (m) => [0, 1, 2].reduce((s, k) => s + m.d.getFloat64(0x1E8F900 + 32 + 8 * k, true), 0);
+
 // ================================================================ the seventh column and the fit: kernel_s5x.wasm
 async function crossing(mod) {
   const C = await import(pathToFileURL(kernel("cross5x.mjs")).href);
@@ -979,28 +1026,12 @@ async function crossing(mod) {
   const E = { six: kj(six), seven: kj(seven), exact: rows.map((r) => r.de_exact * U) };
   const bond = [1, 2].map((k) => C.bond(C.start(M, k, 0), 2.2, 7.2));
   const apart = C.dimer(C.start(M, 2, C.OFF), C.BOND, [0, 0, bond[1].r - C.BOND_OO]);
-  // ice at rest: a molecule's energy inside it, ten cells less five over the 600 between, against the side
-  const cells = (nz, side) => {
-    const m = C.start(M, 2, 0), r = m.X.k_column(nz, side, side * Math.sqrt(3) / 5, 40, C.ice(m));
-    if (r !== 1) throw new Error(`k_column(${nz}, ${side}) is refused with code ${m.X.k_why()}`);
-    m.X.k_steps(0);
-    return m.X.m_e_pot();
-  };
-  const inside = (side) => (cells(10, side) - cells(5, side)) / 600;
-  let lo = 21, hi = 24;
-  for (const s = (Math.sqrt(5) - 1) / 2; hi - lo > 1e-3;) {
-    const x = hi - s * (hi - lo), y = lo + s * (hi - lo);
-    if (inside(x) < inside(y)) hi = y; else lo = x;
-  }
-  // the density by the masses the step reads, the count's, and the mole's 6.02214076e23
-  const side = (lo + hi) / 2, volume = side ** 3 * Math.sqrt(3) / 5 / 120;
-  const mass = [0, 1, 2].reduce((s, k) => s + g.d.getFloat64(0x1E8F900 + 32 + 8 * k, true), 0);
+  const ice = iceAtRest(() => C.start(M, 2, 0), C.ice);
   const seen = evidence("crossing_read.json", { reads: `engine/kernel/${TIER.crossing.module}`,
     module_sha256: sha(mod), source: f.X.x_source(), fit,
     crossing_hartree: { record: pairs.map((p) => p[0]), shortest: pairs.map((p) => p[1]), blend },
     pairs_kj_mol: E, bond: { six: bond[0], seven: bond[1], six_at_the_seven_kj_mol: apart },
-    ice_at_rest: { side_angstrom: side, energy_inside_kj_mol: inside(side), volume_angstrom3: volume,
-      mass_u: mass, density_g_cm3: mass / (volume * 0.602214076) } });
+    ice_at_rest: ice });
   const L = read(seen), found = since(kernel(TIER.crossing.results), L.day);
   if (L.source !== 1) throw new Error("the module's map is not the kernel's own pairs, which these statements name");
   checks("crossing", found);
@@ -1198,6 +1229,249 @@ async function crossing(mod) {
       num("the first over the second", over, "times"), num("the fit", fitMs, "ms")],
     native: { id: "CROSSING.md, FX1, FX2, FX5", label: "cost" },
     use: { f12: ["background", "What the cube's water costs a step on the kernel's own law, whole."] } });
+}
+
+// ================================================================ the law grown where its walk goes: kernel_s5y.wasm
+// The module's own readings are made here: the fit, the pairs its walks visited, the bond, the ice at rest, and a
+// slab at 300 K. A fresh round of the loop, the drift and the cost are grow5y.mjs's, in s5y_runs/out.
+async function grown(mod) {
+  const at5 = (f) => import(pathToFileURL(kernel(f)).href), M = new WebAssembly.Module(fs.readFileSync(mod));
+  const [C, G, L5, S5] = await Promise.all(["cross5x.mjs", "grow5y.mjs", "law5l.mjs", "scripts5y.mjs"].map(at5));
+  const m = G.start(M, 3), { X } = m, n = G.laidRows(m), { E: unit, L: bohr } = L5.bankRecord(m.d, 1);
+  const rows = Array.from({ length: n }, (_, i) => G.rowOf(m, i)), most = (a) => Math.max(...a.map(Math.abs));
+  const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length, rms = (a) => Math.sqrt(mean(a.map((x) => x * x)));
+  // the fit, and its error on each pair left out, by where the pairs come from
+  const errors = rows.map((_, i) => X.y_left(i) * unit), of = (on) => errors.filter((_, i) => on(rows[i]));
+  const kinds = G.KINDS.map((name, k) => ({ name, pairs: rows.filter((p) => p.k === k).length }));
+  const fit = { source: X.y_const(6), pairs: n, numbers: 136, rate_one_over_bohr: X.y_const(1), ridge: X.y_const(2),
+    at_the_pairs_kj_mol: X.y_const(4) * unit, left_out_kj_mol: X.y_const(3) * unit, kinds,
+    bound_left_out_kj_mol: rms(of((p) => p.e < 0)) };
+  // the pairs that the law's own walks visited, by the numbers formed before them and by the older law, both by the
+  // pass with its field's cut. A pair stands as the last of the list of pairs, in angstrom
+  const last = S5.LNODE5 + S5.NODE_BYTES - 144, first = rows.findIndex((p) => p.k === G.KINDS.length - 1);
+  const energies = (v) => rows.slice(first).map(({ c }) => {
+    v.d.setFloat64(S5.LNODE5 + 8, 1, true);
+    c.forEach((x, q) => v.d.setFloat64(last + 8 * q, x * bohr, true));
+    if (v.X.l_dimer(64, 0, 0, 0, C.hashAt(v, S5.LNODE5, S5.NODE_BYTES)) !== 1) throw new Error("a pair is refused");
+    return v.X.m_e_pot();
+  });
+  const early = G.lay(G.fitted(G.start(M, 3), first), 3), exact = rows.slice(first).map((p) => p.e * unit);
+  const miss = (v) => energies(v).map((e, i) => e - exact[i]), [mine, before] = [miss(early), miss(G.start(M, 2))];
+  const visited = { pairs: n - first, formed_on: first, law3_rms_kj_mol: rms(mine), law3_largest_kj_mol: most(mine),
+    law2_rms_kj_mol: rms(before), law2_largest_kj_mol: most(before) };
+  // the engine's 65 pairs, the bond drawn apart, and the ice at rest
+  const served = C.engine("compare0/served.json").rows, law3 = G.start(M, 3), two = G.start(M, 2);
+  const over = (v) => rms(served.map((r, k) => C.dimer(v, k) - r.de_exact * unit));
+  const seen = evidence("grown_read.json", { reads: `engine/kernel/${TIER.grown.module}`, module_sha256: sha(mod), fit,
+    visited, record_pairs: { pairs: served.length, law3_rms_kj_mol: over(law3), law2_rms_kj_mol: over(two) },
+    bond: C.bond(G.start(M, 3), 2.2, 7.2), ice_at_rest: iceAtRest(() => G.start(M, 3), C.ice) });
+  const L = read(seen), found = since(kernel(TIER.grown.results), L.day);
+  if (L.fit.source !== 1) throw new Error("the module's map is not the kernel's own pairs, as these statements say");
+  checks("grown", found);
+  const control = own("control", "grown.bits");
+  const run = [file("run", seen, "make_records.mjs's reading of the module's exports"),
+    file("run", mod, "the module that was read"), control];
+  const BASIS = "The pairs are exact in the minimal basis STO-3G, which is declared, and the law is that basis's.";
+  const RIGID = "Each molecule is rigid, and two molecules act on each other at a time.";
+  const to = (x, k = 2) => x.toFixed(k), F = L.fit, V = L.visited;
+
+  statement("grown.fit", { found, about: "the kernel's own law of water, grown from the pairs its walks visit",
+    says: `One call of the kernel forms its law of water from ${F.pairs} pairs of waters that the kernel solved ` +
+      `itself: one function of a hydrogen's contact with an oxygen, ${F.numbers} numbers. A pair left out of the fit ` +
+      `is read within ${to(F.left_out_kj_mol)} kJ/mol.`,
+    when: `${BASIS} The error is a root mean square by the fit's own weight, 1 for a bound pair and less for one ` +
+      `pushed apart. Over the bound pairs it is ${to(F.bound_left_out_kj_mol)}. The function takes what the field ` +
+      `and the walls leave. Its form, its cut and the grid of its two scales are declared. By where they come from ` +
+      `the pairs are: ${F.kinds.filter((k) => k.pairs).map((k) => `${k.name}, ${k.pairs}`).join("; ")}.`,
+    grounds: [...run, own("rests_on", "pair.record", "the solve of a pair"),
+      own("rests_on", "crossing.fit", "the walls that the function stands on")],
+    wrong_if: "y_fit, run again on these bytes, or a second arithmetic on the same pairs, reads another error on the " +
+      "pairs left out.",
+    numbers: [num("error of a pair left out", to(F.left_out_kj_mol, 3), "kJ/mol"),
+      num("the same over the bound pairs", to(F.bound_left_out_kj_mol, 3), "kJ/mol"),
+      num("error at the pairs", to(F.at_the_pairs_kj_mol, 3), "kJ/mol"), num("pairs", F.pairs, "pairs"),
+      num("numbers of the function", F.numbers, "numbers"),
+      num("the function's rate", F.rate_one_over_bohr, "one over bohr"), num("the ridge", F.ridge.toFixed(-Math.floor(Math.log10(F.ridge))), "of 1")],
+    native: { id: "GROWN.md, Y3", label: "the fit" },
+    use: { f12: ["premise", "The cube's water has its constants from the tier below, as remainders of the pairs' " +
+      "energies at places its own walk goes to."] } });
+  statement("grown.visited", { found, about: "the kernel's own law on pairs that its walks visit",
+    says: `Formed on ${V.formed_on} pairs, the kernel's own law reads the ${V.pairs} pairs that its walks visited ` +
+      `afterwards within ${to(V.law3_rms_kj_mol)} kJ/mol. The law of seven columns reads the same pairs within ` +
+      `${to(V.law2_rms_kj_mol)}.`,
+    when: `${BASIS} ${RIGID} Both are root mean squares of the pass's own energy, its field cut at 14 Å, less the ` +
+      `exact energy of the pair. The walks were the trial's. The law as the module lays it is formed on the visited ` +
+      `pairs too.`,
+    grounds: [...run, own("rests_on", "grown.fit", "the function and its map"),
+      own("mentions", "crossing.seven_columns", "the law it is set beside")],
+    wrong_if: "y_fit on the first pairs of the map, run again on these bytes, reads the later ones otherwise.",
+    numbers: [num("the grown law, root mean square", to(V.law3_rms_kj_mol, 3), "kJ/mol"),
+      num("the grown law, largest miss", to(V.law3_largest_kj_mol), "kJ/mol"),
+      num("the law of seven columns, root mean square", to(V.law2_rms_kj_mol, 3), "kJ/mol"),
+      num("the law of seven columns, largest miss", to(V.law2_largest_kj_mol), "kJ/mol"),
+      num("pairs visited", V.pairs, "pairs"), num("pairs the numbers are formed on", V.formed_on, "pairs")],
+    native: { id: "GROWN.md, Y4", label: "the walks' pairs" },
+    use: { f12: ["premise", "How near the law of the cube's water stands to the exact solve where the water goes."] } });
+  const B = L.bond, R = L.record_pairs, I = L.ice_at_rest;
+  statement("grown.bond", { found, about: "two waters under the kernel's grown law",
+    says: `Under its grown law the kernel holds two waters together by ${to(-B.e)} kJ/mol, with their oxygens ` +
+      `${B.r.toFixed(3)} Å apart.`,
+    when: `${BASIS} ${RIGID} One pair of the engine's record, linear_R2.9, is drawn along the line of its oxygens ` +
+      `with its orientation held. Over the record's ${R.pairs} pairs the grown law stands ` +
+      `${to(R.law3_rms_kj_mol)} kJ/mol from the exact answers and the law of seven columns ` +
+      `${to(R.law2_rms_kj_mol)}, as root mean squares.`,
+    grounds: [...run, own("rests_on", "grown.fit"), own("mentions", "pair.bond", "the exact answer at 2.9 Å"),
+      file("source", path.join(OBSERVATORY, "compare0/served.json"), "the engine's record")],
+    wrong_if: "The same walk on these bytes reads another least energy or another distance.",
+    numbers: [num("least energy", B.e.toFixed(3), "kJ/mol"), num("oxygens apart", B.r.toFixed(4), "Å"),
+      num("the record's pairs, root mean square", to(R.law3_rms_kj_mol), "kJ/mol"),
+      num("the same by the law of seven columns", to(R.law2_rms_kj_mol), "kJ/mol")],
+    native: { id: "GROWN.md, section 2", label: "the bond" },
+    use: { f12: ["premise", "The bond that holds the cube's ice and its liquid, on the kernel's own numbers."] } });
+  statement("grown.ice_at_rest", { found, about: "ice of the kernel's own water under its grown law, at rest",
+    says: `The kernel's grown law holds an ice lattice together at ${to(-I.energy_inside_kj_mol)} kJ/mol a ` +
+      `molecule. The energy is lowest at a density of ${I.density_g_cm3.toFixed(3)} g/cm³.`,
+    when: `${BASIS} ${RIGID} The molecules stand at rest on the bench's lattice of ice, whose three sides grow ` +
+      `together. A molecule inside the ice is read, ten cells less five. Nothing moves, so this is no ice at a ` +
+      `temperature.`,
+    grounds: [...run, own("rests_on", "grown.bond", "the bond that holds it"),
+      own("mentions", "crossing.ice_at_rest", "the same ice under seven columns")],
+    wrong_if: "The same lattice on these bytes has a lower energy at another side between 21 and 24 Å.",
+    numbers: [num("energy a molecule inside", I.energy_inside_kj_mol.toFixed(3), "kJ/mol"),
+      num("density", I.density_g_cm3.toFixed(4), "g/cm³"), num("side of the cell", I.side_angstrom.toFixed(3), "Å"),
+      num("volume a molecule", I.volume_angstrom3.toFixed(3), "Å³")],
+    native: { id: "BENCH.md, R1", label: "the lattice, at rest" },
+    use: { f12: ["premise", "The cube's ice on constants from the tier below."] } });
+
+  // a slab with two free sides at 300 K, after 10 ps at 500 K as grow5y.mjs walks it: ten frames a picosecond apart
+  const SLAB = { molecules: 600, melted_k: 500, melted_ps: 10, held_k: 300, held_ps: 10, frames: 10 };
+  const wet = standing("grown_slab.json", OPT.time, { module_sha256: sha(mod) }, () => {
+    const w = G.start(M, 3), steps = (ps) => Math.round(ps / L5.bankRecord(w.d, 3).dt), got = [];
+    if (w.X.k_column(5, 29.5, 10.22, 10, C.ice(w)) !== 1) throw new Error("the slab's column is refused");
+    const go = (kelvin, ps) => {
+      w.X.m_set_bath(1, kelvin, 0.05); w.X.k_hold(1);
+      w.X.k_steps(steps(ps));
+      w.X.k_hold(0);
+    };
+    go(SLAB.melted_k, SLAB.melted_ps); go(SLAB.held_k, SLAB.held_ps);
+    for (let q = 0; q < SLAB.frames; q++) {
+      go(SLAB.held_k, 1);
+      const N = w.X.m_n(), z = Array.from({ length: N }, (_, i) => w.d.getFloat64(S5.R5 + 72 * i + 16, true));
+      z.sort((a, b) => a - b);
+      const thick = z[Math.floor(0.75 * N)] - z[Math.floor(0.25 * N)], area = w.X.m_side() ** 2;
+      got.push([w.X.m_e_pot() / N, w.X.m_temp(), 0.5 * N * massOf(w) / (area * thick * 0.602214076)]);
+    }
+    const [energy_kj_mol, kelvin, middle_half_g_cm3] = [0, 1, 2].map((k) => mean(got.map((g) => g[k])));
+    return { ...SLAB, energy_kj_mol, kelvin, middle_half_g_cm3 };
+  });
+  const W = read(wet);
+  statement("grown.thins", { found: since(wet, W.day), about: "a slab of the kernel's own water at 300 K",
+    says: `At ${W.held_k} K a slab of the kernel's own water thins to ${to(W.middle_half_g_cm3)} g/cm³ in its middle ` +
+      `half, ${to(W.middle_half_g_cm3 / I.density_g_cm3)} of the density of its own ice at rest.`,
+    when: `${BASIS} ${RIGID} The slab has ${W.molecules} molecules and two free sides, so nothing presses on it. It ` +
+      `is held at ${W.melted_k} K for ${W.melted_ps} ps and at ${W.held_k} K for ${W.held_ps}, and read over the ` +
+      `${W.frames} ps after. It is one run, and the slab may thin further.`,
+    grounds: [file("run", wet, "the slab's reading"), file("run", mod, "the module that ran"), control,
+      own("rests_on", "grown.ice_at_rest", "the ice it is set beside")],
+    wrong_if: "The same run on these bytes reads another density, or a longer one reads a slab as dense as its ice.",
+    numbers: [num("density of the middle half", to(W.middle_half_g_cm3, 3), "g/cm³"),
+      num("energy a molecule", to(W.energy_kj_mol), "kJ/mol"), num("temperature read", W.kelvin.toFixed(0), "K")],
+    native: { id: "GROWN.md, section 6", label: "what is not claimed" },
+    use: { f12: ["limit", "At 300 K the cube's water on constants from below is far thinner than water. What a third " +
+      "molecule adds, and the basis, are left out of it."] } });
+  statement("grown.bench_owed", { found, kind: "question", about: "the constants of the kernel's own water",
+    says: "What do the ice and the liquid of the kernel's grown law read on the bench: the two heat capacities, the " +
+      "two diffusivities of heat, the heat of melting and the melting temperature?",
+    when: `${BASIS} The bench has read these on TIP3P alone.`,
+    grounds: [own("rests_on", "grown.ice_at_rest", "the ice at rest"),
+      own("rests_on", "grown.thins", "the slab at 300 K"), own("mentions", "bench.heat_ice"),
+      file("source", kernel("briefs/BENCH.md"), "the bench's measurements")],
+    wrong_if: "A record holds the bench's readings under record 3 of the kernel's bank of laws.",
+    decided_by: "The bench's runs with record 3 laid, at temperatures where this ice and this liquid both stand, " +
+      "each number with its error and its bar.",
+    native: { id: "GROWN.md, section 1", label: "what it hands up" },
+    use: { f12: ["limit", "The coarse clock of the cube takes these numbers, and it has TIP3P's until they are " +
+      "read on the kernel's own water."] } });
+  link("crossing.liquid_owed", "led_to", "grown.bench_owed", "The grown law takes the place of the seven columns, at " +
+    "a step four times as long.", "grown");
+
+  const out = (f) => kernel(`s5y_runs/out/${f}`), absent = (name, f) => left.push(`grown.${name} (${f} is absent)`);
+  if (!fs.existsSync(out("walk.txt"))) absent("fresh", "engine/kernel/s5y_runs/out/walk.txt");
+  else {
+    const text = flat(out("walk.txt"));
+    const [off, solved, worst] = pick(text, new RegExp("the law stood within ([\\d.]+) kJ/mol rms of the (\\d+) " +
+      "pairs before it saw them, the largest miss ([\\d.]+)"), "walk.txt");
+    const [stood, energy, kelvin] = pick(text, new RegExp("the walk stands (\\d+) ps: (-?[\\d.]+) kJ/mol a " +
+      "molecule at (\\d+) K"), "walk.txt");
+    const [seconds, hands] = pick(text, /in (\d+) s by (\d+) processes/, "walk.txt");
+    statement("grown.fresh", { found: since(out("walk.txt"), TODAY), about: "the kernel's own law on a new walk",
+      says: `The kernel walks its own water, picks ${solved} pairs that the walk visits, reads each by its law and ` +
+        `then solves it exactly. The law stands within ${off} kJ/mol of the answers, which it had not seen.`,
+      when: `${BASIS} The error is a root mean square, and a quarter of kT at 293 K is 0.61. The walk is ` +
+        `${stood} ps of 600 molecules, and the pairs are drawn alike from five shells of the oxygens' distance up to ` +
+        `6 Å. One round is one walk.`,
+      grounds: [file("run", out("walk.txt"), "the round's log"), file("run", kernel("grow5y.mjs"), "the loop"),
+        file("run", mod, "the module that walked"), file("run", kernel(TIER.pair.module), "the module that solved"),
+        own("rests_on", "grown.fit"), own("rests_on", "pair.bits", "the solve against its referee")],
+      wrong_if: "grow5y.mjs --walk, run again on these bytes, or with another seed, reads an error over 0.61.",
+      numbers: [num("root mean square", off, "kJ/mol"), num("largest miss", worst, "kJ/mol"),
+        num("pairs solved after the law read them", solved, "pairs"),
+        num("the pairs' solves", seconds, `s in ${word(Number(hands))} processes`),
+        num("energy a molecule on the walk", energy, "kJ/mol"), num("temperature read", kelvin, "K")],
+      native: { id: "GROWN.md, FY4", label: "a new walk" },
+      use: { f12: ["premise", "The loop between the tiers is closed: the molecule's walk says which pairs of the " +
+        "tier below it needs, and the kernel solves them."] } });
+    link("grown.fit", "led_to", "grown.fresh", "The law was formed before the walk, and the walk tries it.");
+  }
+  if (!fs.existsSync(out("drift.txt"))) absent("step", "engine/kernel/s5y_runs/out/drift.txt");
+  else {
+    const text = flat(out("drift.txt")), arm = (law) => {
+      const [slope, error] = pick(text, new RegExp(`law ${law}, a step of 2.500 fs: (\\S+) \\+- (\\S+) kJ/mol a ` +
+        "molecule a ps"), "drift.txt");
+      return { slope: Number(slope), error: Number(error) };
+    };
+    const [ours, tip] = [arm(3), arm(0)];
+    const [free, walks] = pick(text, /then (\d+) ps free, (\d+) walks a law/, "drift.txt");
+    statement("grown.step", { found: since(out("drift.txt"), TODAY), about: "the step in time of the grown law",
+      says: `At a step of 2.5 fs the energy of the kernel's grown law moves by ${ours.slope.toExponential(1)} ± ` +
+        `${ours.error.toExponential(1)} kJ/mol a molecule a picosecond. The law of seven columns needs a quarter of ` +
+        `that step.`,
+      when: `${BASIS} The slope is the mean of ${word(Number(walks))} walks and its error is from their spread. A ` +
+        `walk is ${free} ps free of any bath, 600 molecules after 5 ps or more at 300 K. TIP3P's walks, read alike, ` +
+        `move by ${tip.slope.toExponential(1)} ± ${tip.error.toExponential(1)}.`,
+      grounds: [file("run", out("drift.txt"), "the slopes"), file("run", kernel("grow5y.mjs"), "what reads them"),
+        file("run", mod, "the module that ran"), own("mentions", "crossing.step", "the seven columns' step")],
+      wrong_if: "grow5y.mjs --drift on these bytes, over more walks, reads a slope over 1e-3 kJ/mol a molecule a " +
+        "picosecond.",
+      numbers: [num("the climb at 2.5 fs", ours.slope, "kJ/mol a molecule a ps"),
+        num("its error", ours.error, "kJ/mol a molecule a ps"),
+        num("TIP3P's climb beside it", tip.slope, "kJ/mol a molecule a ps"),
+        num("TIP3P's error", tip.error, "kJ/mol a molecule a ps"), num("a walk", free, "ps"),
+        num("walks a law", walks, "walks")],
+      native: { id: "GROWN.md, FY3", label: "drift" },
+      use: { f12: ["premise", "A picosecond of the cube on constants from below costs as many steps as one on " +
+        "TIP3P."] } });
+    link("crossing.smooth_owed", "led_to", "grown.step", "The question asked for a form that keeps the energy at " +
+      "2.5 fs, and the contacts added one by one keep it.", "grown");
+  }
+  if (!fs.existsSync(out("step.txt"))) { absent("cost", "engine/kernel/s5y_runs/out/step.txt"); return; }
+  const cost = flat(out("step.txt")), got = (re) => Number(pick(cost, re, "step.txt")[0]);
+  const step3 = got(/under law 3 ([\d.]+) ms/), over2 = got(/([\d.]+) of law 2's [\d.]+ ms/);
+  const step2 = got(/of law 2's ([\d.]+) ms/), fitMs = got(/y_fit ([\d.]+) ms/);
+  statement("grown.cost", { found: since(out("step.txt"), TODAY), what: "instrument",
+    about: "a step of the kernel's own water under its grown law",
+    says: `The kernel steps 1,200 molecules of its own water in ${step3.toFixed(1)} ms on one thread under its grown ` +
+      `law, and forms the law from ${F.pairs} pairs in ${fitMs.toFixed(0)} ms. A picosecond costs ` +
+      `${(4 * step2 / step3).toFixed(1)} times less than under the law of seven columns.`,
+    when: `The medians of five processes, in seconds of processor, on one machine: a column of ice held at 1 K. The ` +
+      `step is ${over2} of the older law's on the same module, and it is four times as long in time.`,
+    grounds: [file("run", out("step.txt"), "the medians"), file("run", kernel("step_time5y.mjs"), "what times them"),
+      file("run", mod, "the module that was timed"), control, own("rests_on", "grown.step", "the step in time")],
+    wrong_if: "step_time5y.mjs, run again on this machine with no other work running, reads longer medians.",
+    numbers: [num("a step, the grown law", step3.toFixed(1), "ms"),
+      num("a step, the law of seven columns", step2.toFixed(1), "ms"), num("the fit", fitMs, "ms")],
+    native: { id: "GROWN.md, FY1, FY2", label: "cost" },
+    use: { f12: ["background", "What the cube's water costs a step on the kernel's grown law."] } });
 }
 
 // ================================================================ the trial of a pair: s4p_runs/trial

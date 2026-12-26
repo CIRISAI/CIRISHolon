@@ -1,0 +1,87 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.grown.cost",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T01:03:21+00:00",
+ "says": "The kernel steps 1,200 molecules of its own water in 10.1 ms on one thread under its grown law, and forms the law from 456 pairs in 34 ms. A picosecond costs 5.5 times less than under the law of seven columns.",
+ "about": {
+  "what": "instrument",
+  "name": "a step of the kernel's own water under its grown law"
+ },
+ "when": "The medians of five processes, in seconds of processor, on one machine: a column of ice held at 1 K. The step is 0.74 of the older law's on the same module, and it is four times as long in time. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1561c060c5e27fa04c6a204484ba5e597e833f203ab1339423212ae65e5fa1d1"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/s5y_runs/out/step.txt"
+   },
+   "how": "the medians"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e9d8d391daa1ebfdb51904eddbe20265877e995737aa8d3fa10d9d3e5c3063f6"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/step_time5y.mjs"
+   },
+   "how": "what times them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "52e02ab25ddcf9a26536b50175aaf441c230ed102868d5b292888c6dd0545517"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/kernel_s5y.wasm"
+   },
+   "how": "the module that was timed"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.grown.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.grown.step"
+   },
+   "how": "the step in time"
+  }
+ ],
+ "wrong_if": "step_time5y.mjs, run again on this machine with no other work running, reads longer medians.",
+ "numbers": [
+  {
+   "name": "a step, the grown law",
+   "value": "10.1",
+   "unit": "ms"
+  },
+  {
+   "name": "a step, the law of seven columns",
+   "value": "13.8",
+   "unit": "ms"
+  },
+  {
+   "name": "the fit",
+   "value": "34",
+   "unit": "ms"
+  }
+ ],
+ "native": {
+  "id": "GROWN.md, FY1, FY2",
+  "label": "cost"
+ }
+}

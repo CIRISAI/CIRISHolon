@@ -1,0 +1,1 @@
+pair 30000: 0.00 kJ/mol, its arms answer -0.049; 100 s

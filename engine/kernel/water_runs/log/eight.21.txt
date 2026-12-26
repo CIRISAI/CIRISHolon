@@ -64,3 +64,5 @@ triple 20744: 0.00 kJ/mol, its arms answer 0.030; 75 s
 triple 20756: 0.00 kJ/mol, its arms answer -0.594; 77 s
 triple 20768: 0.00 kJ/mol, its arms answer 0.639; 79 s
 triple 20780: 0.00 kJ/mol, its arms answer -0.422; 83 s
+triple 20792: 0.00 kJ/mol, its arms answer 0.032; 77 s
+S4d thirds: 67 of 67 stand, 1278 solves; a third's answer is 0.176 of its mean field's, 0.158 kJ/mol rms left

@@ -18,3 +18,7 @@ exit 0: node water_runs/wide/runw.mjs water_runs/wide/places.json water_runs/wid
 exit 0: node water_runs/wide/runw.mjs water_runs/wide/places.json water_runs/wide/runs 1/12
 exit 0: node water_runs/wide/runw.mjs water_runs/wide/places.json water_runs/wide/runs 2/12
 exit 0: node water_runs/wide/runw.mjs water_runs/wide/places.json water_runs/wide/runs 4/12
+exit 0: node water_runs/arms/run4d.mjs thirds 2/12 --runs water_runs/arms/runs
+exit 0: node water_runs/arms/run4d.mjs thirds 1/12 --runs water_runs/arms/runs
+exit 0: node water_runs/arms/run4d.mjs thirds 4/12 --runs water_runs/arms/runs
+exit 0: node water_runs/arms/run4d.mjs thirds 3/12 --runs water_runs/arms/runs

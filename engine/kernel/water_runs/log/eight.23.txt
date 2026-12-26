@@ -64,3 +64,5 @@ triple 20746: 0.00 kJ/mol, its arms answer -0.098; 82 s
 triple 20758: 0.00 kJ/mol, its arms answer -0.005; 71 s
 triple 20770: 0.00 kJ/mol, its arms answer -0.008; 73 s
 triple 20782: 0.00 kJ/mol, its arms answer -0.631; 78 s
+triple 20794: 0.00 kJ/mol, its arms answer 0.103; 74 s
+S4d thirds: 67 of 67 stand, 1273 solves; a third's answer is 0.169 of its mean field's, 0.146 kJ/mol rms left

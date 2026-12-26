@@ -31,3 +31,4 @@ triple 20352: 0.00 kJ/mol, its arms answer 0.549; 79 s
 triple 20364: 0.00 kJ/mol, its arms answer -0.049; 71 s
 triple 20376: 0.00 kJ/mol, its arms answer 0.030; 69 s
 triple 20388: 0.00 kJ/mol, its arms answer -0.608; 88 s
+triple 20400: 0.00 kJ/mol, its arms answer -0.719; 71 s

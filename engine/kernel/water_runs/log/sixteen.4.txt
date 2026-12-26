@@ -30,3 +30,4 @@ triple 20343: 0.00 kJ/mol, its arms answer -0.021; 70 s
 triple 20355: 0.00 kJ/mol, its arms answer 0.338; 75 s
 triple 20367: 0.00 kJ/mol, its arms answer 0.215; 73 s
 triple 20379: 0.00 kJ/mol, its arms answer 0.062; 72 s
+triple 20391: 0.00 kJ/mol, its arms answer 0.041; 76 s

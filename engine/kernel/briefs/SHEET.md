@@ -101,6 +101,9 @@ trial at 290 K. The surface's tension needs a call of its own, two passes at a s
   The line is where two densities have one pressure and one Gibbs energy. A slab marked `join` adds its pressure at
   its liquid's density and the equal Gibbs energies. The builder draws the readings again within their errors 20
   times, and the spread is each number's error.
+  A liquid that reaches from under its ice's melting to past twice that needs more: law 5's does. Then `fit_wide` tries
+  three wider forms, of 50, 55 and 80 terms `n_ijc δ^i τ^j exp(−δ^c)`, each with sixteen ridges and four smoothings
+  over the critical point, and takes the one that gives each reading best from all the others.
 - **B7, ice.** `g = e + c·(T − T_m) − T·(s + c·ln(T/T_m)) + v·(1 + b·(T − 60))·(p − p²/2K)`. R2's two warmest give `e`
   and `c`. R1 gives `v` and `K`, 0.909 g/cm³ at 60 K and 13.4 ± 0.9 GPa by its finished file. Its spacings fall by
   `r`, 0.95, of what its sides are strained by; its energies' curve `M` a volume then gives `K = 2M/(3(2 − r))`. W4

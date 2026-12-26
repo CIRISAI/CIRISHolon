@@ -1,0 +1,5 @@
+ice at 40 K: 40.04 K between the looks, 38.17 K at them, 1.87 ± 0.03 apart; c 0.98444 ± 0.00026
+the liquid at 250 K: 253.46 K between the looks, 242.89 K at them, 10.57 ± 0.08 apart; c 0.98610 ± 0.00010
+the one fluid at 750 K: 746.37 K between the looks, 729.37 K at them, 17.00 ± 0.28 apart; c 0.99241 ± 0.00012
+the walk stands at 0.98765 ± 0.00243 of the bath's temperature
+warm: 2400 steps of 5 fs, 31.52 ms of processor a step

@@ -19,11 +19,14 @@
 //   --law FILE     the program whose class Own lays the law; row5y.mjs
 //   --row DIR      the folder of that program's R1.json, the lattice's side and rise; s5y_runs/row
 //   --t0 T         where a slab goes to one fluid, K; 310. Every temperature named above is multiplied by T/310
+//   --places FILE  a law's own places, slabs, zones, bars and region, one JSON, in the place of the table below. Its
+//                  temperatures are taken as they stand, and its t0 is T0
 //   --out DIR      s5v_runs/press
 //   --join T,T     the slabs that join the builder's fit, by their units' temperatures (SHEET.md, part 6)
 //   --scale S      every span times S, for a trial. A unit's file at one scale is no reading at another
 //   --block N      a block of N steps, a multiple of 80, for a trial; 800
 //   --steps N      the most steps the process takes, for a trial: it stops there and writes no file
+// A law's program that exports CLOCK steps by its own clocks: a block is 2 ps of whole beats, and a reading ends a beat.
 // Means are over blocks of 800 steps, 2 ps, and errors over parts of 10 ps. The module's address of the book is
 // v_base's answer, and no number of this file is read from water.
 import fs from 'node:fs';
@@ -35,26 +38,28 @@ import { state, TC, RHOC, R as R_WATER } from './iapws95.mjs';
 
 const me = fileURLToPath(import.meta.url), HERE = dirname(me), argv = process.argv.slice(2);
 const flag = (name, dflt) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : dflt; };
-const DT = 0.0025, KB = 0.0083144626, NA = 0.602214076, BLOCK = Number(flag('--block', 800)), EVERY = 8, PART = 5;
-const T0_TRIAL = 310.0, T0 = Number(flag('--t0', T0_TRIAL)), SCALE = Number(flag('--scale', 1)), RHO0 = 0.30;
+const KB = 0.0083144626, NA = 0.602214076, PART = 5;
+let DT = 0.0025, BLOCK = Number(flag('--block', 800)), EVERY = 8;   // a law's CLOCK takes their place
+const ITS = flag('--places', null) ? JSON.parse(fs.readFileSync(resolve(flag('--places')), 'utf8')) : {};
+const T0 = Number(flag('--t0', ITS.t0 ?? 310.0)), T0_TRIAL = ITS.places ? T0 : 310.0, SCALE = Number(flag('--scale', 1)), RHO0 = 0.30;
 const MOST = Number(flag('--steps', Infinity)), OUT = resolve(flag('--out', join(HERE, 's5v_runs', 'press')));
 const warm = (T) => T * (T0 / T0_TRIAL), blocksOf = (ps) => Math.max(1, Math.round((ps * SCALE) / (DT * BLOCK)));
 
 // ---- the numbers of the units (B5) -----------------------------------------------------------------------------------
 // g/cm³: the cells, the side and the rise (Å), the temperatures in turn (K)
-export const PLACES = {
+export const PLACES = ITS.places ?? {
   '0.03': [5, 80.0, 14.68, [500, 400, 290]], '0.10': [5, 46.0, 12.95, [500, 400, 330]],
   '0.22': [5, 36.0, 8.58, [500, 400, 330]], '0.38': [5, 28.0, 8.04, [500, 400, 330]],
   '0.55': [5, 24.0, 7.32, [500, 400, 330]], '0.70': [5, 21.3, 7.29, [400, 330, 290]],
   '0.80': [8, 21.1, 7.57, [400, 330, 290, 250]], '0.88': [10, 20.9, 7.33, [330, 250]],
 };
-const HEAD = 10.0, WAIT = [15, 10, 20], READ = 40, COLD = 250;
-export const SLABS = [250, 265, 280, 295], SLAB = { head: 25.0, melt: [330, 10], wait: 20, read: 200 };
-const GAS = { cells: 3, side: 60.0, rise: 40.0, head: 20.0, deep: 25.0, zones: [500, 320], tau: 0.2, mix: [410, 15], wait: 25, read: 360, more: 200, bins: 16 };
-const ICE = { cells: 5, head: 40.0, at: [100, 160, 220], wait: 10, read: 20, share: 1.9 };
+const HEAD = 10.0, WAIT = ITS.wait ?? [15, 10, 20], READ = ITS.read ?? 40, COLD = ITS.cold ?? 250;
+export const SLABS = ITS.slabs ?? [250, 265, 280, 295], SLAB = ITS.slab ?? { head: 25.0, melt: [330, 10], wait: 20, read: 200 };
+const GAS = ITS.gas ?? { cells: 3, side: 60.0, rise: 40.0, head: 20.0, deep: 25.0, zones: [500, 320], tau: 0.2, mix: [410, 15], wait: 25, read: 360, more: 200, bins: 16 };
+const ICE = ITS.ice ?? { cells: 5, head: 40.0, at: [100, 160, 220], wait: 10, read: 20, share: 1.9 };
 export const UNITS = [...Object.keys(PLACES).map((r) => `W1:${r}`), ...SLABS.map((t) => `W2:${t}`), 'W3', 'W4'];
 // the bars of part 6: a place's pressure by its density, MPa or a part of it
-const barOf = (rho, p) => (rho < 0.05 ? 0.02 * Math.abs(p) : rho < 0.5 ? 1.0 : 2.0);
+const barOf = (rho, p) => (ITS.bars ? ITS.bars.filter(([from]) => rho >= from).map(([, mpa, part]) => mpa ?? part * Math.abs(p)).at(-1) : rho < 0.05 ? 0.02 * Math.abs(p) : rho < 0.5 ? 1.0 : 2.0);
 
 // ---- arithmetic on readings ------------------------------------------------------------------------------------------
 const mean = (v) => v.reduce((a, b) => a + b, 0.0) / v.length;
@@ -82,8 +87,9 @@ class Stop extends Error {}
 async function columns() {
   const wasm = resolve(flag('--module', join(HERE, 'kernel_s5v.wasm')));
   if (!process.argv.includes('--wasm')) process.argv.push('--wasm', wasm);   // the law's program reads it when it is loaded
-  const S = await import('./scripts5k.mjs'), { Own } = await import(pathToFileURL(resolve(flag('--law', join(HERE, 'row5y.mjs')))));
+  const S = await import('./scripts5k.mjs'), { Own, CLOCK } = await import(pathToFileURL(resolve(flag('--law', join(HERE, 'row5y.mjs')))));
   const sha = createHash('sha256').update(fs.readFileSync(wasm)).digest('hex');
+  if (CLOCK) [DT, BLOCK, EVERY] = [CLOCK.tau, CLOCK.block, CLOCK.every];
   class Booked extends Own {
     lay(cells, side, rise, head, hold) {
       super.lay(cells, side, rise, head);
@@ -209,8 +215,8 @@ function ice(c, put) {
     const T = warm(at); c.bath(1, T); c.wait(ICE.wait);
     const gap = [], t = [];
     for (let b = blocksOf(ICE.read); b > 0; b--) {
-      let g = 0.0, k = 0.0; const n = BLOCK / 80;
-      for (let r = 0; r < n; r++) { for (let i = 80 / EVERY; i > 0; i--) c.wait1(); g += spacing(c) / n; k += c.X.m_temp() / n; }
+      let g = 0.0, k = 0.0; const n = BLOCK / (10 * EVERY);
+      for (let r = 0; r < n; r++) { for (let i = 10; i > 0; i--) c.wait1(); g += spacing(c) / n; k += c.X.m_temp() / n; }
       gap.push(g); t.push(k);
     }
     rows.push({ T, t: mean(t), gap: mean(gap), gap_err: sem(parts(gap).map(mean)), blocks: gap });
@@ -223,7 +229,7 @@ async function unit(name) {
   const { Booked, sha } = await columns(), c = new Booked(), t0 = process.cpuUsage();
   begin(name);
   say(`${name}: ${c.X.v_base().toString(16)} is the book's page, record ${c.law.k} the law's; T0 ${T0} K, scale ${SCALE}`);
-  const put = (body) => fs.writeFileSync(fileOf(name), `${JSON.stringify({ unit: name, kernel_sha256: sha, law: c.law, t0: T0, scale: SCALE, dt: DT, block_steps: BLOCK, ...body, ...c.seal() })}\n`);
+  const put = (body) => fs.writeFileSync(fileOf(name), `${JSON.stringify({ unit: name, kernel_sha256: sha, law: c.law, t0: T0, scale: SCALE, dt: DT, block_steps: BLOCK, own: c.own, ...body, ...c.seal() })}\n`);
   const [w, at] = name.split(':');
   try { ({ W1: place, W2: slab, W3: gas, W4: ice })[w](c, put, w === 'W2' ? Number(at) : at); } catch (e) { if (!(e instanceof Stop)) throw e; say(`${name}: stopped, ${e.message}`); }
   const u = process.cpuUsage(t0);
@@ -232,6 +238,9 @@ async function unit(name) {
 
 // ---- the readings, each beside its bar --------------------------------------------------------------------------------
 function read() {
+  // a law whose clouds stay empty in steam makes a steam too dense by exp(-own/kT), own kJ/mol a molecule: a slab's
+  // push is divided by that (JOINED.md, choice 5), and the push as it was read stands beside it
+  const filled = (j, t) => Math.exp(-(j.own ?? 0.0) / (KB * t));
   const get = (u) => { const f = fileOf(u); if (!fs.existsSync(f)) return null; const j = JSON.parse(fs.readFileSync(f, 'utf8')); return j.scale === SCALE && j.t0 === T0 ? j : null; };
   const gasR = 8.3144626, out = { t0: T0, scale: SCALE, kernel_sha256: null, law: null, mass: null, places: [], slabs: [], conduct: null, ice: null };
   let bars = 0, met = 0;
@@ -258,8 +267,9 @@ function read() {
     const [r] = j.rows, p = quieter(r);
     // the middle's error from the blocks' own counts in its eight bins
     const n = over(r.blocks.map((b) => b.n.slice(16, 24).reduce((a, x) => a + x, 0)));
-    out.slabs.push({ unit: j.unit, T: r.T, t: r.t, p: p.mean, p_err: p.err, walls: r.walls, molecules: r.molecules, middle: r.middle, middle_err: r.middle * (n.err / n.mean), profile: r.profile, height: j.height });
-    console.log(`${j.unit} ${fx(r.t, 1)} K: ${both(r)}; ${fx(r.middle, 4)} g/cm³ in the slab's middle`);
+    const by = filled(j, r.t);
+    out.slabs.push({ unit: j.unit, T: r.T, t: r.t, p: p.mean / by, p_err: p.err / by, ...(j.own ? { read: p, filled: by } : {}), walls: r.walls, molecules: r.molecules, middle: r.middle, middle_err: r.middle * (n.err / n.mean), profile: r.profile, height: j.height });
+    console.log(`${j.unit} ${fx(r.t, 1)} K: ${both(r)}; ${fx(r.middle, 4)} g/cm³ in the slab's middle${j.own ? `; the steam pushes with ${fx(p.mean / by)} ± ${fx(p.err / by)} MPa where its clouds' own energy is taken out` : ''}`);
     console.log(`  ${bar(agree(r), `the two gauges ${fx(Math.abs(r.walls.mean - r.molecules.mean))} MPa apart, three errors ${fx(3.0 * Math.hypot(r.walls.err, r.molecules.err))}`)}; the function's line is the builder's bar`);
   }
   const g = get('W3'), i = get('W4');
@@ -294,23 +304,36 @@ export function atRest(r1, mass) {
   const M = ((r1.curve * s * s) / ((r1.n * mass) / (rho * NA))) * GPA, K = (2.0 * M) / (3.0 * (2.0 - r));
   return { rho, rho_err: rho * Math.hypot(r1.rise_star_err / h, (2.0 * r1.side_star_err) / s), K, K_err: (K * dr) / (2.0 - r), share: 1.0 + r };
 }
+// the walk's own temperature where the bath's is t: t times c, by lines through a row's `cool`, [t, c, error] in order of t
+const walks = (rows, t) => {
+  if (!rows) return t;
+  const k = rows.findIndex((q) => t <= q[0]), [a, b] = k < 0 ? [rows.at(-1), rows.at(-1)] : [rows[Math.max(0, k - 1)], rows[k]];
+  return t * (a === b ? a[1] : a[1] + (((t - a[0]) / (b[0] - a[0])) * (b[1] - a[1])));
+};
 // press is read's own, row is the row program's row.json and r1 its R1.json; join names the slabs of the fit
 export function readingsOf(press, row, r1, join = []) {
-  const none = [...press.missing, ...['el', 'rho', 'es', 'T_m', 'alpha_l', 'alpha_s'].filter((k) => !row[k]).map((k) => `the row's ${k}`)];
+  const none = [...press.missing, ...['el', 'rho', 'es', 'alpha_l', 'alpha_s'].filter((k) => !row[k]).map((k) => `the row's ${k}`)];
+  if (!row.T_m && !row.T_below) none.push("the row's T_m");
   if (none.length) throw new Error(`no readings without ${none.join(', ')}`);
   if (JSON.stringify(press.law) !== JSON.stringify(r1.law)) throw new Error("the row was read under another law's numbers");
-  const near = press.t0 / T0_TRIAL, ice = atRest(r1, press.mass), kappa = (a) => [a.kappa * WMK, a.kappa * WMK * a.rel_err];
+  // the row's numbers hold it already
+  const near = press.t0 / T0_TRIAL, cool = (t) => walks(row.cool, t), hot = cool(640.0) / 640.0, ice = atRest(r1, press.mass), kappa = (a) => [a.kappa * WMK, a.kappa * WMK * a.rel_err];
   const out = { law: `law ${press.law.k} of the module ${press.kernel_sha256.slice(0, 12)}`, T0: press.t0, mass: press.mass,
-    W1: press.places.map((q) => ({ T: q.t, rho: [q.rho, q.rho_err], p: [q.p, q.p_err] })),
+    W1: press.places.map((q) => ({ T: cool(q.t), rho: [q.rho, q.rho_err], p: [q.p, q.p_err] })),
     R3: row.el.map((q, i) => ({ T: q.t, rho: [row.rho[i].mean, row.rho[i].err], e: [q.mean, q.err] })),
-    W2: press.slabs.map((q) => ({ T: q.t, p: [q.p, q.p_err], rhoL: [q.middle, q.middle_err], join: join.includes(q.unit.split(':')[1]) })),
-    R1: { T: r1.at_star.t, rho: [ice.rho, ice.rho_err], K: [ice.K, ice.K_err] }, R2: row.es.map((q) => ({ T: q.t, e: [q.mean, q.err] })),
-    W4: { share: ice.share, rows: press.ice.rows.map((q) => ({ T: q.t, rise: [q.gap, q.gap_err] })) }, R7: [row.T_m.mean, row.T_m.err],
-    flow: { kIce: kappa(row.alpha_s), kLiq: kappa(row.alpha_l), kVap: [press.conduct.kappa, press.conduct.err], cIce: null, cLiq: null, cVap: null },
+    W2: press.slabs.map((q) => ({ T: cool(q.t), p: [q.p, q.p_err], rhoL: [q.middle, q.middle_err], join: join.includes(q.unit.split(':')[1]) })),
+    R1: { T: cool(r1.at_star.t), rho: [ice.rho, ice.rho_err], K: [ice.K, ice.K_err] }, R2: row.es.map((q) => ({ T: q.t, e: [q.mean, q.err] })),
+    W4: { share: ice.share, rows: press.ice.rows.map((q) => ({ T: cool(q.t), rise: [q.gap, q.gap_err] })) }, R7: row.T_m ? [row.T_m.mean, row.T_m.err] : null,
+    flow: { kIce: kappa(row.alpha_s), kLiq: kappa(row.alpha_l), kVap: [press.conduct.kappa / hot, press.conduct.err / hot], cIce: null, cLiq: null, cVap: null },
     // the cold end stands a fifth under ice's melting, 200 K under 250; the hot one with T0
-    region: { Tmin: 5 * Math.round((0.8 * row.T_m.mean) / 5), Tmax: 10 * Math.round((500 * near) / 10), pmax: 60 } };
+    region: { Tmin: 5 * Math.round((0.8 * (row.T_m ? row.T_m.mean : 250.0)) / 5), Tmax: 10 * Math.round((500 * near) / 10), pmax: 60, ...ITS.region } };
+  if (row.cool) out.cool = row.cool;
+  if (row.own) out.own = row.own;   // kJ/mol: R2's and R3's energies hold it, W1's boxes do not
+  // where no front of ice grows, R7 stands open and the coldest one that melts is its bound: the sheet's builder refuses it
+  if (!row.T_m) out.R7_below = row.T_below;
+  if (row.ice_over) out.ice_over = row.ice_over;   // kJ/mol: the ice's free energy less the liquid's, with no push
   const bad = [];
-  const see = (v, at) => { if (typeof v === 'number' ? !Number.isFinite(v) : v === null && !at.includes('.flow.c')) bad.push(at); else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => see(x, `${at}.${k}`)); };
+  const see = (v, at) => { if (typeof v === 'number' ? !Number.isFinite(v) : v === null && !at.includes('.flow.c') && at !== 'readings.R7') bad.push(at); else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => see(x, `${at}.${k}`)); };
   see(out, 'readings');
   if (bad.length) throw new Error(`no number stands at ${bad.slice(0, 5).join(', ')}`);
   return out;
@@ -319,6 +342,7 @@ function readings() {
   const dir = resolve(flag('--row', join(HERE, 's5y_runs', 'row'))), get = (f) => { const p = join(dir, f); if (!fs.existsSync(p)) throw new Error(`${p} is not written: the law's row program writes it`); return JSON.parse(fs.readFileSync(p, 'utf8')); };
   const out = readingsOf(read(), get('row.json'), get('R1.json'), flag('--join', '').split(',').filter(Boolean)), to = join(OUT, 'readings.json');
   fs.writeFileSync(to, `${JSON.stringify(out, null, 1)}\n`);
+  if (!out.R7) console.log(`press5v: R7 stands open: the ice melts at ${out.R7_below.toFixed(0)} K and no front has grown`);
   console.log(`press5v: ${to}; the sheet: cargo run --release -p holon-kernel-ref --example sheet5v -- ${to}`);
 }
 

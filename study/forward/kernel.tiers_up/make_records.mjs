@@ -2180,6 +2180,33 @@ function joined(mod) {
     native: { id: "Seat.lean", label: "CIRISHolon.Seat" },
     use: { f12: ["premise", "Why the kernel can seat a charge off the atoms and keep its step."] } });
 
+  const trial = kernel("cube_trials/deltas5.json"), ledger = kernel("DELTAS.md");
+  if (!fs.existsSync(trial) || !fs.existsSync(ledger)) left.push("joined.cube (engine/kernel/cube_trials/deltas5.json is absent)");
+  else {
+    const T = read(trial), pool = T.scenes.oneatm.last.law5, of = (w) => T.properties.find((p) => p.what === w), still = T.beats27.scenes.find((x) => x.scene === "still");
+    const all = (s) => pick(s.replace(/,/g, ""), /(-?[\d.]+)(?: ± ([\d.]+))?/, "deltas5.json").map(Number), first = (s) => all(s)[0];
+    const [boils, boilsBy] = all(of("liquid boils at 1 atm").law5), [dense, denseBy] = all(of("density of the liquid, 300 K and 1 atm").law5);
+    const real = { boils: first(of("liquid boils at 1 atm").real), dense: first(of("density of the liquid, 300 K and 1 atm").real) };
+    const melts = Number(pick(of("ice melts at 1 atm").law5, /at (\d+) K or under: a bound/, "deltas5.json")[0]);
+    if (pool.ice !== 0 || pool.steam > 1e-6 || Math.abs(pool.left - 1) > 1e-6) throw new Error("deltas5.json: the pool at one atmosphere is not whole and liquid");
+    statement("joined.cube", { found, about: "the cube on a sheet of the kernel's own water under the joined law",
+      says: `On a sheet laid from walks of the joined law the cube's pool at 300 K and one atmosphere is liquid, and liquid is ` +
+        `its stable form there. All of it stands after ${Math.round(pool.t)} s. It boils at ${boils} ± ${boilsBy} K, and real water at ${real.boils} K.`,
+      when: `It is a trial, on a first pass of the walks: a quarter of each span and one laying. The liquid is ${big(dense)} ± ${denseBy} ` +
+        `kg/m³ and real water ${real.dense}. The ice melts at ${melts} K or under, and the sheet's ice is tied at that bound. The sheet is ` +
+        "red in its gate at the cold end.",
+      grounds: [file("run", trial, "the readings and the scenes"), file("run", ledger, "every difference beside real water"),
+        file("run", kernel("cube5.mjs"), "the program that runs the two cubes"), file("run", kernel("kernel_s5h.wasm"), "the engine of the cube"),
+        own("rests_on", "joined.fit"), own("rests_on", "cells.speed", "the clock it runs on"), own("mentions", "sheet.known", "the program that lays the sheet")],
+      wrong_if: "The cube on a certified sheet of this law boils away or freezes at 300 K and one atmosphere.",
+      numbers: [num("the liquid boils", boils, "K"), num("its error", boilsBy, "K"), num("real water boils", real.boils, "K"),
+        num("the liquid's density", dense, "kg/m³"), num("real water's", real.dense, "kg/m³"), num("the ice melts at this or under", melts, "K"),
+        num("a second of it at rest, 27 composites a side", still.law5[0], "s of host")],
+      native: { id: "DELTAS.md, parts 2 and 3", label: "the ledger" },
+      use: { f12: ["premise", "The cube on the kernel's own water with its ice on the sheet, and what is left beside real water."] } });
+    link("trio.cube", "led_to", "joined.cube", "The first cube on the third's law named the wider space as its next wire, and this cube stands on it.", "joined");
+  }
+
   statement("joined.gap_owed", { found, kind: "question", about: "the liquid of the kernel's own water beside real water",
     says: "Which of the parts that the joined law leaves out carry its liquid's extra density and its ice's early melting?",
     when: "Four are named: the charges past their clouds, the limit of the electrons' space, the arms held rigid, and the nuclei's own motion.",

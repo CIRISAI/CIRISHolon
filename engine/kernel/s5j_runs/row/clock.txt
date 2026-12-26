@@ -1,0 +1,4 @@
+ice at 40 K: a beat of 5.0 fs in 1 steps, 1 looks of the third water; the third looks at 2.5, 5 and 10 fs, J/mol a molecule: near 0.11 0.85 5.81; far 0.02 0.12 0.92; third 0.05 0.41 2.96; kT/√n 13
+the liquid at 250 K: a beat of 10.0 fs in 2 steps, 2 looks of the third water; the third looks at 2.5, 5 and 10 fs, J/mol a molecule: near 0.83 6.32 41.48; far 0.06 0.47 3.34; third 0.17 1.33 9.34; kT/√n 89
+the liquid at 500 K: a beat of 10.0 fs in 2 steps, 2 looks of the third water; the third looks at 2.5, 5 and 10 fs, J/mol a molecule: near 1.63 12.26 79.03; far 0.08 0.62 4.39; third 0.23 1.75 11.96; kT/√n 171
+the runs step by 5.000 fs, 1 a beat, 1 looks of the third water

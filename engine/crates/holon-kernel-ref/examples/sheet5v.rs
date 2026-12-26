@@ -1,9 +1,10 @@
-//! Makes the cube's sheet from the walk's readings (`engine/kernel/briefs/SHEET.md`, B6 to B8): the fluid's 20
+//! Makes the cube's sheet from the walk's readings (`engine/kernel/briefs/SHEET.md`, B6 to B8): the fluid's
 //! numbers, ice tied to the fluid's line, `sheet5v.bin` in the format of S5p's reader, and `sheet5v.json`, the
 //! water's own numbers with their errors.
 //!
 //! ```text
-//! cargo run --release -p holon-kernel-ref --example sheet5v -- <readings.json> [--out DIR] [--draws 20] [--no-sheet]
+//! cargo run --release -p holon-kernel-ref --example sheet5v -- <readings.json>
+//!     [--out DIR] [--draws 20] [--no-sheet] [--wide]
 //! ```
 //!
 //! **The readings**, one JSON file. A pair `[x, dx]` is a value and its error. No reading is a number of real
@@ -13,7 +14,9 @@
 //! { "law":  "law 3",                     the law's name, copied to the numbers
 //!   "T0":   310,                         K, where a slab goes to one fluid
 //!   "mass": 18.0,                        g/mol, the molecule's
-//!   "W1": [ {"T": 500, "rho": [0.03, 0.0001], "p": [6.1, 0.1]}, ... ],               g/cm³, MPa
+//!   "W1": [ {"T": 500, "rho": [0.03, 0.0001], "p": [6.1, 0.1], "e": [5.2, 0.1]}, ... ],   g/cm³, MPa, kJ/mol; the
+//!                                                                                    energy where it is read
+//!   "B":  [ {"T": 500, "B": [-169, 2]}, ... ],               cm³/mol, the pairs' own second virial; left out or read
 //!   "R3": [ {"T": 270, "rho": [0.72, 0.006], "e": [-20.1, 0.08], "p": 1.0}, ... ],   kJ/mol; without a p, 1 MPa
 //!   "W2": [ {"T": 250, "p": [0.6, 0.1], "rhoL": [0.81, 0.01], "join": false}, ... ], slabs; "join": one of the fit's
 //!   "R1": {"T": 60, "rho": [0.908, 0.002], "K": [12.9, 0.5]},                        ice at no pressure: g/cm³, GPa
@@ -26,6 +29,12 @@
 //! ```
 //!
 //! The coldest row stands higher than `Tmin` where steam on its line is thinner than the reader can hold, 1e-7 kg/m³.
+//!
+//! **The form.** The brief's 20 numbers stand where they hold the readings left out of the fit within 1.5 errors, and
+//! for every water whose `R3` spans less than 1.5 times its coldest temperature. Another water takes one of the wider
+//! forms of `fluid5v::WIDE`: the form and the ridge whose error on the readings left out is the least, of those that
+//! leave the fluid one dome and one sound sheet. Where none does, the 20 stand if they can. `--wide` takes the wider
+//! forms with no trial of the 20.
 //!
 //! An energy is a molecule's whole energy, its motion's with it, and 0 is molecules at rest far from each other.
 //!
@@ -121,6 +130,7 @@ struct Place {
     t: f64,
     rho: Pair,
     p: Pair,
+    e: Option<Pair>,
 }
 #[derive(Clone)]
 struct Bulk {
@@ -145,6 +155,8 @@ struct Readings {
     places: Vec<Place>,
     bulk: Vec<Bulk>,
     slabs: Vec<Slab>,
+    /// The pairs' second virial, K and cm³/mol.
+    virial: Vec<(f64, Pair)>,
     ice_t: f64,
     ice_rho: Pair,
     ice_k: Pair,
@@ -171,7 +183,12 @@ impl Readings {
             mass: j.at("mass").num(),
             places: rows("W1")
                 .iter()
-                .map(|q| Place { t: q.at("T").num(), rho: q.at("rho").pair(), p: q.at("p").pair() })
+                .map(|q| Place {
+                    t: q.at("T").num(),
+                    rho: q.at("rho").pair(),
+                    p: q.at("p").pair(),
+                    e: q.get("e").map(Json::pair),
+                })
                 .collect(),
             bulk: rows("R3")
                 .iter()
@@ -191,6 +208,7 @@ impl Readings {
                     join: matches!(q.get("join"), Some(Json::Bool(true))),
                 })
                 .collect(),
+            virial: j.get("B").map_or(vec![], |b| line(b.list(), "B")),
             ice_t: ice.at("T").num(),
             ice_rho: ice.at("rho").pair(),
             ice_k: ice.at("K").pair(),
@@ -205,7 +223,10 @@ impl Readings {
     fn drawn(&self, d: &mut Draw) -> Readings {
         let mut r = self.clone();
         let mut move_it = |x: &mut Pair| x[0] += x[1] * d.normal();
-        r.places.iter_mut().for_each(|q| [&mut q.rho, &mut q.p].into_iter().for_each(&mut move_it));
+        r.places
+            .iter_mut()
+            .for_each(|q| [&mut q.rho, &mut q.p].into_iter().chain(q.e.as_mut()).for_each(&mut move_it));
+        r.virial.iter_mut().for_each(|q| move_it(&mut q.1));
         r.bulk.iter_mut().for_each(|q| [&mut q.rho, &mut q.e].into_iter().for_each(&mut move_it));
         r.slabs.iter_mut().for_each(|q| [&mut q.p, &mut q.rho].into_iter().for_each(&mut move_it));
         [&mut r.ice_rho, &mut r.ice_k, &mut r.melt].into_iter().for_each(&mut move_it);
@@ -241,8 +262,27 @@ fn line_through(q: &[(f64, Pair)], t: f64) -> (f64, f64) {
 
 // ------------------------------------------------------------------------------------------- the water
 
-/// B6 and B7: the two functions from the readings, ice tied at R7's temperature. kJ/mol to J/kg is `1e6 / mass`.
-fn water(r: &Readings, pmax: f64) -> Result<(Water, f64), String> {
+/// What a water is asked to stand on: the region's ends, and whether the wider forms are taken with no trial of the
+/// 20.
+#[derive(Clone, Copy)]
+struct Region {
+    tmin: f64,
+    tmax: f64,
+    pmax: f64,
+    wide: bool,
+}
+/// The two functions, the ridge and the smoothness asked, and the error of the readings left out.
+type Found = (Water, [f64; 2], f64);
+
+/// What `f` gives, or a refusal where a function that is no water asks a logarithm or an exponential past its reach.
+fn refused<T>(f: impl FnOnce() -> Result<T, String>) -> Result<T, String> {
+    std::panic::catch_unwind(std::panic::AssertUnwindSafe(f))
+        .unwrap_or_else(|_| Err("the function leaves the reach of the logarithm".into()))
+}
+/// B6 and B7: the two functions from the readings, ice tied at R7's temperature. kJ/mol to J/kg is `1e6 / mass`. A
+/// wider form is taken where `also` holds on its water.
+fn water(r: &Readings, o: Region, also: &dyn Fn(&Water) -> Result<(), String>) -> Result<Found, String> {
+    let pmax = o.pmax;
     let (rg, mole) = (GAS / r.mass * 1e3, 1e6 / r.mass);
     let mut q = vec![];
     for x in &r.places {
@@ -253,6 +293,12 @@ fn water(r: &Readings, pmax: f64) -> Result<(Water, f64), String> {
             dp: (1e6 * x.p[1]).max(LEAST_DP),
             drho: 1e3 * x.rho[1],
         });
+        if let Some(e) = x.e {
+            q.push(Reading::Energy { rho: 1e3 * x.rho[0], t: x.t, u: mole * e[0], du: (mole * e[1]).max(1.0) });
+        }
+    }
+    for (t, b) in &r.virial {
+        q.push(Reading::Virial { t: *t, b: 1e-3 * b[0] / r.mass, db: 1e-3 * b[1].max(1e-3 * b[0].abs()) / r.mass });
     }
     for x in &r.bulk {
         let rho = 1e3 * x.rho[0];
@@ -277,22 +323,57 @@ fn water(r: &Readings, pmax: f64) -> Result<(Water, f64), String> {
         b: 3.0 * grow / rise / r.share,
         k: 1e9 * r.ice_k[0],
     };
-    let mut why = String::new();
-    for ridge in RIDGES {
+    let mut read: Vec<(f64, f64)> = r.bulk.iter().map(|x| (x.t, 1e3 * x.rho[0])).collect();
+    read.sort_by(|a, b| a.0.total_cmp(&b.0));
+    // a wider form is for a water whose liquid is read over a wide span
+    let wide = read.len() > 2 && read[read.len() - 1].0 > SPAN * read[0].0;
+    let (mut why, mut held) = (String::new(), None);
+    for ridge in if o.wide { &[] } else { &RIDGES[..] }.iter().copied() {
         match fit(&q, r.t0, rg, ridge).and_then(|f| Water::new(f, ice, pmax)).and_then(|w| w.whole().map(|_| w)) {
-            Ok(w) => return Ok((w, ridge)),
+            Ok(w) => {
+                let x = left_out(&q, &w.fluid, ridge);
+                if x <= HELD || !wide {
+                    return Ok((w, [ridge, 0.0], x));
+                }
+                why = format!("the 20 numbers miss the readings left out by {x:.1} of their errors");
+                held = Some((w, [ridge, 0.0], x));
+                break;
+            }
             Err(e) => why = e,
         }
     }
-    Err(why)
+    if !wide {
+        return Err(why);
+    }
+    for f in fit_wide(&q, r.t0, rg) {
+        let w = refused(|| {
+            let w = Water::beside(f.fluid, ice, pmax, read.clone())?;
+            w.whole()?;
+            w.sound(w.coldest(o.tmin)?, o.tmax)?;
+            also(&w).map(|_| w)
+        });
+        match w {
+            Ok(w) => return Ok((w, [f.ridge, f.smooth], f.left_out)),
+            Err(e) => why = format!("{why}; {e}"),
+        }
+    }
+    held.ok_or(why)
 }
+/// The most that the 20 numbers miss the readings left out by, in the readings' errors.
+const HELD: f64 = 1.5;
+/// The liquid's hottest reading over its coldest, past which a wider form is tried.
+const SPAN: f64 = 1.5;
 /// The ridges on the fit's columns, each of length 1. The least that leaves the fluid one dome is taken.
 const RIDGES: [f64; 9] = [1e-4, 2e-4, 3e-4, 5e-4, 7e-4, 1e-3, 2e-3, 3e-3, 1e-2];
 /// The least error of a pressure in the fit, Pa.
 const LEAST_DP: f64 = 1e3;
 
-/// The temperatures of the line's table: every 10 K from 200 K, or the same share of another water's `T0`.
-fn line_at(t0: f64) -> Vec<f64> {
+/// The temperatures of the line's table: every 10 K from 200 K, or the same share of another water's `T0`. For a
+/// wider form, every 25 K from 250 K.
+fn line_at(t0: f64, wide: bool) -> Vec<f64> {
+    if wide {
+        return (0..18).map(|k| 250.0 + 25.0 * k as f64).collect();
+    }
     (0..12).map(|k| (200.0 + 10.0 * k as f64) * if t0 > 400.0 || t0 < 280.0 { t0 / 310.0 } else { 1.0 }).collect()
 }
 
@@ -302,7 +383,7 @@ fn numbers(r: &Readings, w: &Water, tmin: f64) -> Result<Vec<(String, &'static s
     let mut out: Vec<(String, &'static str, f64)> = vec![];
     let mut put = |name: &str, unit: &'static str, x: f64| out.push((name.to_string(), unit, x));
     let (t, p) = (w.ice.tm, w.pt);
-    let iso = w.fluid.at(t);
+    let (iso, wide) = (w.fluid.at(t), w.fluid.n.len() > TERMS);
     let (s, l, ice) = (w.steam(p, t)?, w.liquid(p, t)?, 1.0 / w.ice.volume(p, t));
     put("critical temperature", "K", w.tc);
     put("critical pressure", "MPa", w.pc / 1e6);
@@ -336,14 +417,37 @@ fn numbers(r: &Readings, w: &Water, tmin: f64) -> Result<Vec<(String, &'static s
     put("ice's expansion", "1/K", w.ice.b);
     put("ice's stiffness", "GPa", w.ice.k / 1e9);
     put("sound in ice", "m/s", (w.ice.k / ice).sqrt());
-    let bulk: Vec<(f64, Pair)> = r.bulk.iter().map(|x| (x.t, x.e)).collect();
+    if wide {
+        // the liquid at one atmosphere, and at the pressure of the still cube
+        for (at, name) in [(101_325.0, "1 atm"), (600.0 * 101_325.0, "600 atm")] {
+            for t in [260.0, 280.0, 300.0, 350.0] {
+                let has = at <= w.pmax && w.boil(t)? < at;
+                let rho = if has { w.liquid(at, t)? } else { f64::NAN };
+                let q = w.fluid.at(t).slopes(rho);
+                for (what, unit, x) in [
+                    ("density", "g/cm3", rho / 1e3),
+                    ("heat at constant pressure", "J/kg/K", q.cp),
+                    ("expansion", "1/K", q.expansion),
+                    ("stiffness", "GPa", q.stiffness / 1e9),
+                    ("sound", "m/s", if has { q.sound } else { f64::NAN }),
+                ] {
+                    put(&format!("liquid at {t} K and {name}: {what}"), unit, x);
+                }
+            }
+        }
+        let boils = w.steam_at(101_325.0, tmin)?.filter(|x| x.1).map(|x| w.heat_of_boiling(x.0)).transpose()?;
+        put("heat of boiling at 1 atm", "kJ/mol", boils.map_or(f64::NAN, |x| x / mole));
+    }
+    // the liquid's own heat is the slope of its energies; over a wide range, of those up to 1.4 of the melting's K
+    let near = |x: &&Bulk| !wide || x.t <= 1.4 * t || r.bulk.iter().filter(|x| x.t <= 1.4 * t).count() < 3;
+    let bulk: Vec<(f64, Pair)> = r.bulk.iter().filter(near).map(|x| (x.t, x.e)).collect();
     let formed = [None, None, None, Some(w.ice.c), Some(mole * line_through(&bulk, t).0), Some(v.cp)];
     for (k, name) in FLOW.iter().enumerate() {
         let x =
             r.flow[k].map(|x| x[0]).or(formed[k]).ok_or(format!("the flow's {name} is not among the readings"))?;
         put(&format!("flow {name}"), if k < 3 { "W/m/K" } else { "J/kg/K" }, x);
     }
-    for t in line_at(r.t0) {
+    for t in line_at(r.t0, wide) {
         let has = t < w.tc && w.boil(t).is_ok();
         let x = if has {
             [
@@ -379,6 +483,13 @@ fn beside(r: &Readings, w: &Water) -> Vec<(String, f64, f64, f64, f64, f64)> {
             (x.p[1] * x.p[1] + by * by).sqrt(),
             iso.p(1e3 * x.rho[0]) / 1e6,
         ));
+        if let Some(e) = x.e {
+            out.push(("W1 e, kJ/mol".into(), x.t, x.rho[0], e[0], e[1], iso.u(1e3 * x.rho[0]) / mole));
+        }
+    }
+    for (t, b) in &r.virial {
+        let own = (w.fluid.at(*t).p(1e-5) / (1e-5 * w.fluid.rg * t) - 1.0) / 1e-5 * 1e3 * r.mass;
+        out.push(("B, cm3/mol".into(), *t, 0.0, b[0], b[1].max(1e-3 * b[0].abs()), own));
     }
     for x in &r.bulk {
         let iso = w.fluid.at(x.t);
@@ -428,10 +539,17 @@ fn json(x: f64) -> String {
 }
 
 fn main() {
+    // a candidate that `refused` turns away says nothing
+    let said = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |x| {
+        if x.location().is_some_and(|l| !l.file().ends_with("fluid5v.rs")) {
+            said(x)
+        }
+    }));
     let args: Vec<String> = std::env::args().skip(1).collect();
     let after = |flag: &str| args.iter().position(|a| a == flag).map(|i| args[i + 1].clone());
     let Some(file) = args.first().filter(|a| !a.starts_with("--")) else {
-        println!("usage: sheet5v <readings.json> [--out DIR] [--draws 20] [--no-sheet]");
+        println!("usage: sheet5v <readings.json> [--out DIR] [--draws 20] [--no-sheet] [--wide]");
         std::process::exit(2);
     };
     let refuse = |why: String| -> ! {
@@ -448,20 +566,33 @@ fn main() {
         after("--out").unwrap_or_else(|| std::path::Path::new(file).parent().unwrap().to_str().unwrap().to_string());
     let draws: usize = after("--draws").map_or(20, |x| x.parse().unwrap());
 
-    let (w, ridge) = water(&r, pmax).unwrap_or_else(|e| refuse(e));
+    let wide = args.iter().any(|a| a == "--wide");
+    let near = Region { tmin: o.tmin, tmax: o.tmax, pmax, wide };
+    let no_sheet = args.iter().any(|a| a == "--no-sheet");
+    // the sheet itself is the last trial of a wider form
+    let laid = std::cell::RefCell::new(None);
+    let also = |w: &Water| {
+        if !no_sheet {
+            *laid.borrow_mut() = Some(lay(w, Laying { tmin: w.coldest(o.tmin)?, ..o.wider() })?);
+        }
+        Ok(())
+    };
+    let (w, [ridge, smooth], missed) = water(&r, near, &also).unwrap_or_else(|e| refuse(e));
     let o = Laying { tmin: w.coldest(o.tmin).unwrap_or_else(|e| refuse(e)), ..o };
     let own = numbers(&r, &w, o.tmin).unwrap_or_else(|e| refuse(e));
     // the draws
     let (mut d, mut all, mut lost) = (Draw(19), vec![], vec![]);
     for _ in 0..draws {
         let q = r.drawn(&mut d);
-        match water(&q, pmax).and_then(|w| numbers(&q, &w.0, o.tmin)) {
+        match water(&q, near, &|_| Ok(())).and_then(|w| numbers(&q, &w.0, o.tmin)) {
             Ok(x) => all.push(x),
             Err(e) => lost.push(e),
         }
     }
     let spread = |k: usize| {
-        let x: Vec<f64> = all.iter().map(|q| q[k].2).filter(|x| x.is_finite()).collect();
+        // by the name, for a draw whose critical point stands lower has fewer places of the line
+        let its = |q: &Vec<_>| q.iter().find(|x: &&(String, &str, f64)| x.0 == own[k].0).map(|x| x.2);
+        let x: Vec<f64> = all.iter().filter_map(its).filter(|x| x.is_finite()).collect();
         let m = x.iter().sum::<f64>() / x.len() as f64;
         (
             if x.len() < 2 {
@@ -474,8 +605,8 @@ fn main() {
     };
 
     let mut s = format!("{{\n\"law\": \"{}\",\n", j.at("law").text());
-    if !args.iter().any(|a| a == "--no-sheet") {
-        let sheet = lay(&w, o).unwrap_or_else(|e| refuse(e));
+    if !no_sheet {
+        let sheet = laid.take().map_or_else(|| lay(&w, o), Ok).unwrap_or_else(|e| refuse(e));
         let bytes = sheet.bytes();
         let at = format!("{out}/sheet5v.bin");
         std::fs::write(&at, &bytes).unwrap_or_else(|e| refuse(format!("{at}: {e}")));
@@ -526,7 +657,7 @@ fn main() {
         }
         let _ = writeln!(s, "  {{\"what\": \"{what}\", \"T\": {t:?}, \"rho\": {rho:?}, \"read\": {x:?}, \"error\": {dx:?}, \"function\": {}, \"errors_apart\": {}}}{}", json(*f), json(z), if k + 1 < side.len() { "," } else { "" });
     }
-    println!("{} readings, {far} of them over 3 errors from the function, by the ridge {ridge:?}; {} of {draws} draws stood", side.len(), all.len());
+    println!("{} readings, {far} of them over 3 errors from the function, by {} numbers, the ridge {ridge:?} and the smoothness {smooth:?}; the readings left out are missed by {missed:.2} errors; {} of {draws} draws stood", side.len(), w.fluid.n.len(), all.len());
     s += "],\n";
     if let Some((t, c, f)) = clapeyron(&r, &w) {
         println!(
@@ -541,7 +672,14 @@ fn main() {
         );
     }
     let n: Vec<String> = w.fluid.n.iter().map(|x| format!("{x:?}")).collect();
-    let _ = writeln!(s, "\"fluid\": {{\"n\": [{}], \"T0\": {:?}, \"ridge\": {ridge:?}, \"rho1\": {RHO_1:?}, \"Rg\": {:?}, \"Tc\": {:?}, \"rhoc\": {:?}, \"pc\": {:?}, \"pt\": {:?}}},", n.join(", "), w.fluid.t0, w.fluid.rg, w.tc, w.rc, w.pc, w.pt);
+    // a wider form names its terms, `[i, j, c]` each
+    let terms = if w.fluid.n.len() > TERMS {
+        let t: Vec<String> = w.fluid.terms.iter().map(|t| format!("[{}, {}, {}]", t.0, t.1, t.2)).collect();
+        format!(" \"terms\": [{}],", t.join(", "))
+    } else {
+        String::new()
+    };
+    let _ = writeln!(s, "\"fluid\": {{\"n\": [{}],{terms} \"left_out\": {missed:?}, \"T0\": {:?}, \"ridge\": {ridge:?}, \"smooth\": {smooth:?}, \"rho1\": {RHO_1:?}, \"Rg\": {:?}, \"Tc\": {:?}, \"rhoc\": {:?}, \"pc\": {:?}, \"pt\": {:?}}},", n.join(", "), w.fluid.t0, w.fluid.rg, w.tc, w.rc, w.pc, w.pt);
     let i = w.ice;
     let _ = writeln!(s, "\"ice\": {{\"tm\": {:?}, \"e\": {:?}, \"c\": {:?}, \"s\": {:?}, \"v\": {:?}, \"t1\": {:?}, \"b\": {:?}, \"k\": {:?}}}\n}}", i.tm, i.e, i.c, i.s, i.v, i.t1, i.b, i.k);
     let at = format!("{out}/sheet5v.json");

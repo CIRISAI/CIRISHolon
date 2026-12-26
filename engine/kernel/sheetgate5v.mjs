@@ -61,8 +61,10 @@ function state(F, rho, T) {
   const de = rho / 300, ta = F.T0 / T, RT = F.Rg * T;
   let p = 1, u = 3, a = 0, s = 1, ps = 1, us = 3;
   F.n.forEach((n, k) => {
-    const i = (k >> 2) + 1, j = k & 3, x = n * (de ** i) * (ta ** j);
-    p += i * x; u += j * x; a += x; s += i * (i + 1) * x; ps += Math.abs(i * x); us += Math.abs(j * x);
+    // a wider form's terms are named, `[i, j, c]` each: `δ^i τ^j exp(−δ^c)`, with no factor where c is 0
+    const [i, j, c] = F.terms ? F.terms[k] : [(k >> 2) + 1, k & 3, 0], dc = c ? de ** c : 0, y = i - (c * dc);
+    const x = n * (de ** i) * (ta ** j) * Math.exp(-dc);
+    p += y * x; u += j * x; a += x; s += ((y * (y + 1)) - (c * c * dc)) * x; ps += Math.abs(y * x); us += Math.abs(j * x);
   });
   return { p: rho * RT * p, u: RT * u, g: RT * (Math.log(rho) - (3 * Math.log(T)) + a + p), slope: s, ps: rho * RT * ps, us: RT * us };
 }

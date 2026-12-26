@@ -14,7 +14,12 @@
 //! | name | function |
 //! |---|---|
 //! | the fluid, `a/RT` | `ln ρ − 3 ln T + Σ n_ij δ^i τ^j`, `δ = ρ/300`, `τ = T0/T`, `i` 1 to 5, `j` 0 to 3 |
+//! | the wider fluid, `a/RT` | `ln ρ − 3 ln T + Σ n_ijc δ^i τ^j w_c`, `w_0 = 1`, `w_c = exp(−δ^c)` |
 //! | ice, `g` | `e + c (T − T_m) − T (s + c ln(T/T_m)) + v (1 + b (T − T_1)) (p − p²/2K)` |
+//!
+//! **The wider fluid.** A liquid that reaches from under its ice's melting to twice that needs more of `τ` than 20
+//! numbers hold. [`WIDE`] names the forms. [`fit_wide`] takes the form and the ridge by the error of each reading as
+//! the fit to all the others gives it, so the readings alone choose.
 //!
 //! **The sheet.** A band between two rows holds a sequence of slots in the order of rising pressure: steam, the
 //! liquid, ice. A slot has the same number of columns on every row, so two bands meet node on node. A column past its
@@ -166,25 +171,54 @@ fn least(f: impl Fn(f64) -> f64, mut a: f64, mut b: f64) -> f64 {
 
 // ------------------------------------------------------------------------------------------- the fluid
 
+/// A term `δ^i τ^j`, times `exp(−δ^c)` where `c` is over 0: `(i, j, c)`.
+pub type Term = (usize, usize, usize);
+
+/// A form as blocks: each `(I, J, c)` is every term of `i` from 1 to `I` and `j` from 0 to `J` under one `c`.
+pub type Form = &'static [Term];
+/// The brief's 20 terms.
+pub const NARROW: Form = &[(PI, PJ - 1, 0)];
+/// The wider forms, of 50, 55 and 80 terms.
+pub const WIDE: [Form; 3] = [&[(5, 3, 0), (5, 5, 2)], &[(5, 3, 0), (5, 6, 2)], &[(4, 3, 0), (4, 5, 1), (5, 7, 2)]];
+
+pub fn terms(form: Form) -> Vec<Term> {
+    let mut out = vec![];
+    for &(most_i, most_j, c) in form {
+        for i in 1..=most_i {
+            out.extend((0..=most_j).map(|j| (i, j, c)));
+        }
+    }
+    out
+}
+/// The most of `c`, and one more.
+const KINDS: usize = 3;
+
 /// The fluid's function.
 #[derive(Clone, Debug)]
 pub struct Fluid {
-    pub n: [f64; TERMS],
+    pub terms: Vec<Term>,
+    pub n: Vec<f64>,
     pub t0: f64,
     /// The gas constant a kilogram, J/kg/K.
     pub rg: f64,
 }
 
-/// The fluid's function at one temperature: for each power of `δ`, the sum over the powers of `τ` of `n τ^j`, of
+/// The terms of one `c` at one temperature: for each power of `δ`, the sum over the powers of `τ` of `n τ^j`, of
 /// `j n τ^j` and of `j (1 − j) n τ^j`.
+#[derive(Clone, Copy, Debug)]
+struct Part {
+    has: bool,
+    a: [f64; PI],
+    b: [f64; PI],
+    c: [f64; PI],
+}
+/// The fluid's function at one temperature.
 #[derive(Clone, Copy, Debug)]
 pub struct Iso {
     pub t: f64,
     pub rt: f64,
     rg: f64,
-    a: [f64; PI],
-    b: [f64; PI],
-    c: [f64; PI],
+    parts: [Part; KINDS],
 }
 
 /// The slopes of a state: the heats at constant volume and pressure (J/kg/K), the expansion (1/K), the stiffness
@@ -201,51 +235,53 @@ pub struct Slopes {
 impl Fluid {
     pub fn at(&self, t: f64) -> Iso {
         let ta = self.t0 / t;
-        let mut q = Iso { t, rt: self.rg * t, rg: self.rg, a: [0.0; PI], b: [0.0; PI], c: [0.0; PI] };
-        for i in 0..PI {
-            let mut w = 1.0;
-            for j in 0..PJ {
-                let (x, jf) = (self.n[PJ * i + j] * w, j as f64);
-                q.a[i] += x;
-                q.b[i] += jf * x;
-                q.c[i] += jf * (1.0 - jf) * x;
-                w *= ta;
-            }
+        let none = Part { has: false, a: [0.0; PI], b: [0.0; PI], c: [0.0; PI] };
+        let mut q = Iso { t, rt: self.rg * t, rg: self.rg, parts: [none; KINDS] };
+        for (&(i, j, c), &n) in self.terms.iter().zip(&self.n) {
+            let (x, jf, q) = (n * pow(ta, j), j as f64, &mut q.parts[c]);
+            q.has = true;
+            q.a[i - 1] += x;
+            q.b[i - 1] += jf * x;
+            q.c[i - 1] += jf * (1.0 - jf) * x;
         }
         q
     }
 }
 
 impl Iso {
-    /// `Σ f(i) k_i δ^i`.
-    fn sum(&self, k: &[f64; PI], rho: f64, f: impl Fn(f64) -> f64) -> f64 {
+    /// `Σ f(i, x, c) k_i δ^i w_c` over every part, `x = c δ^c`.
+    fn sum(&self, k: impl Fn(&Part) -> &[f64; PI], rho: f64, f: impl Fn(f64, f64, f64) -> f64) -> f64 {
         let de = rho / RHO_1;
-        let mut y = 0.0;
-        for i in (0..PI).rev() {
-            y = (y + f((i + 1) as f64) * k[i]) * de;
+        let mut all = 0.0;
+        for (c, q) in self.parts.iter().enumerate().filter(|x| x.1.has) {
+            let (cf, dc, k) = (c as f64, if c == 0 { 0.0 } else { pow(de, c) }, k(q));
+            let mut y = 0.0;
+            for i in (0..PI).rev() {
+                y = (y + f((i + 1) as f64, cf * dc, cf) * k[i]) * de;
+            }
+            all += if c == 0 { y } else { y * exp(-dc) };
         }
-        y
+        all
     }
     pub fn p(&self, rho: f64) -> f64 {
-        rho * self.rt * (1.0 + self.sum(&self.a, rho, |i| i))
+        rho * self.rt * (1.0 + self.sum(|q| &q.a, rho, |i, x, _| i - x))
     }
     /// `dp/dρ` over `RT`.
     pub fn slope(&self, rho: f64) -> f64 {
-        1.0 + self.sum(&self.a, rho, |i| i * (i + 1.0))
+        1.0 + self.sum(|q| &q.a, rho, |i, x, c| (i - x) * (i + 1.0 - x) - c * x)
     }
     pub fn u(&self, rho: f64) -> f64 {
-        self.rt * (3.0 + self.sum(&self.b, rho, |_| 1.0))
+        self.rt * (3.0 + self.sum(|q| &q.b, rho, |_, _, _| 1.0))
     }
     pub fn g(&self, rho: f64) -> f64 {
-        self.rt * (ln(rho) - 3.0 * ln(self.t) + self.sum(&self.a, rho, |i| i + 1.0) + 1.0)
+        self.rt * (ln(rho) - 3.0 * ln(self.t) + self.sum(|q| &q.a, rho, |i, x, _| i + 1.0 - x) + 1.0)
     }
     pub fn slopes(&self, rho: f64) -> Slopes {
         let pr = self.rt * self.slope(rho);
-        let de = |i: usize| i as f64 + 1.0;
         let pt = rho
             * self.rg
-            * (1.0 + (0..PI).map(|i| de(i) * (self.a[i] - self.b[i]) * pow(rho / RHO_1, i + 1)).sum::<f64>());
-        let cv = self.rg * (3.0 + self.sum(&self.c, rho, |_| 1.0));
+            * (1.0 + self.sum(|q| &q.a, rho, |i, x, _| i - x) - self.sum(|q| &q.b, rho, |i, x, _| i - x));
+        let cv = self.rg * (3.0 + self.sum(|q| &q.c, rho, |_, _, _| 1.0));
         let x = self.t * pt * pt / (rho * rho);
         Slopes {
             cv,
@@ -269,74 +305,154 @@ pub enum Reading {
     Pressure { rho: f64, t: f64, p: f64, dp: f64, drho: f64 },
     /// An energy at a density and a temperature.
     Energy { rho: f64, t: f64, u: f64, du: f64 },
+    /// The second coefficient of the pressure in the density, m³/kg.
+    Virial { t: f64, b: f64, db: f64 },
     /// Vapour at pressure `p` in balance with the liquid of density `rho`.
     Balance { rho: f64, t: f64, p: f64, dp: f64 },
 }
 
-/// The 20 numbers by least squares, each reading over its error. A density's error is the pressure that it moves by
-/// the function's own stiffness, so the fit is made four times, the first with the stiffness of a gas.
-pub fn fit(readings: &[Reading], t0: f64, rg: f64, ridge: f64) -> Res<Fluid> {
-    let mut now: Option<Fluid> = None;
-    for _ in 0..4 {
-        let mut rows: Vec<[f64; TERMS + 1]> = vec![];
-        for q in readings {
-            let mut add = |rho: f64, t: f64, w: &dyn Fn(f64, f64) -> f64, y: f64, dy: f64| {
-                let (de, ta) = (rho / RHO_1, t0 / t);
-                let mut r = [0.0; TERMS + 1];
-                for (k, x) in r.iter_mut().take(TERMS).enumerate() {
-                    let (i, j) = (k / PJ + 1, k % PJ);
-                    *x = w(i as f64, j as f64) * pow(de, i) * pow(ta, j) / dy;
+/// A reading as rows of the least squares: the weight of each term, and what is due, each over the reading's error. A
+/// density's error is the pressure that it moves by the stiffness of the function `now`, or of a gas.
+fn rows(readings: &[Reading], terms: &[Term], t0: f64, rg: f64, now: Option<&Fluid>) -> Vec<Vec<f64>> {
+    let mut rows: Vec<Vec<f64>> = vec![];
+    let near = |de: f64, c: usize| if c == 0 { 1.0 } else { exp(-pow(de, c)) };
+    for q in readings {
+        // `w` of the powers of `δ`, less `c δ^c` for the first, and of `τ`
+        let mut add = |rho: f64, t: f64, w: &dyn Fn(f64, f64) -> f64, y: f64, dy: f64| {
+            let (de, ta) = (rho / RHO_1, t0 / t);
+            let mut r: Vec<f64> = terms
+                .iter()
+                .map(|&(i, j, c)| {
+                    let x = if c == 0 { i as f64 } else { i as f64 - c as f64 * pow(de, c) };
+                    w(x, j as f64) * pow(de, i) * pow(ta, j) * near(de, c) / dy
+                })
+                .collect();
+            r.push(y / dy);
+            rows.push(r);
+        };
+        match *q {
+            Reading::Pressure { rho, t, p, dp, drho } => {
+                let k = rho * rg * t;
+                let stiff = now.map_or(k, |f| (k * f.at(t).slope(rho)).abs());
+                let by = drho / rho * if stiff > k { stiff } else { k };
+                add(rho, t, &|i, _| i, p / k - 1.0, (dp * dp + by * by).sqrt() / k);
+            }
+            Reading::Energy { rho, t, u, du } => add(rho, t, &|_, j| j, u / (rg * t) - 3.0, du / (rg * t)),
+            Reading::Virial { t, b, db } => {
+                let k = |&(i, j, _): &Term| if i == 1 { pow(t0 / t, j) / RHO_1 / db } else { 0.0 };
+                rows.push(terms.iter().map(k).chain([b / db]).collect());
+            }
+            Reading::Balance { rho, t, p, dp } => {
+                let Some(f) = now else { continue };
+                // the vapour's density at `p`, and one Gibbs energy at the two places
+                let iso = f.at(t);
+                let mut rv = p / iso.rt;
+                for _ in 0..40 {
+                    rv = p / iso.rt / (iso.p(rv) / (rv * iso.rt)).clamp(0.4, 1.0);
                 }
-                r[TERMS] = y / dy;
-                rows.push(r);
-            };
-            match *q {
-                Reading::Pressure { rho, t, p, dp, drho } => {
-                    let k = rho * rg * t;
-                    let stiff = now.as_ref().map_or(k, |f| (k * f.at(t).slope(rho)).abs());
-                    let by = drho / rho * if stiff > k { stiff } else { k };
-                    add(rho, t, &|i, _| i, p / k - 1.0, (dp * dp + by * by).sqrt() / k);
-                }
-                Reading::Energy { rho, t, u, du } => add(rho, t, &|_, j| j, u / (rg * t) - 3.0, du / (rg * t)),
-                Reading::Balance { rho, t, p, dp } => {
-                    let Some(f) = &now else { continue };
-                    // the vapour's density at `p`, and one Gibbs energy at the two places
-                    let iso = f.at(t);
-                    let mut rv = p / iso.rt;
-                    for _ in 0..40 {
-                        rv = p / iso.rt / (iso.p(rv) / (rv * iso.rt)).clamp(0.4, 1.0);
-                    }
-                    let (dv, dl, ta) = (rv / RHO_1, rho / RHO_1, t0 / t);
-                    let mut r = [0.0; TERMS + 1];
-                    let dy = dp / p;
-                    for (k, x) in r.iter_mut().take(TERMS).enumerate() {
-                        let (i, j) = (k / PJ + 1, k % PJ);
-                        *x = (pow(dv, i) - pow(dl, i)) * pow(ta, j) / dy;
-                    }
-                    r[TERMS] = (ln(rho / rv) + p / iso.rt * (1.0 / rho - 1.0 / rv)) / dy;
-                    rows.push(r);
-                }
+                let (dv, dl, ta, dy) = (rv / RHO_1, rho / RHO_1, t0 / t, dp / p);
+                let k = |&(i, j, c): &Term| (pow(dv, i) * near(dv, c) - pow(dl, i) * near(dl, c)) * pow(ta, j) / dy;
+                let y = (ln(rho / rv) + p / iso.rt * (1.0 / rho - 1.0 / rv)) / dy;
+                rows.push(terms.iter().map(k).chain([y]).collect());
             }
         }
-        now = Some(Fluid { n: solve(rows, ridge)?, t0, rg });
+    }
+    rows
+}
+
+/// The 20 numbers by least squares, each reading over its error. The fit is made four times, for the errors of the
+/// densities stand on the function's own stiffness, the first time on a gas's.
+pub fn fit(readings: &[Reading], t0: f64, rg: f64, ridge: f64) -> Res<Fluid> {
+    let terms = terms(NARROW);
+    let mut now: Option<Fluid> = None;
+    for _ in 0..4 {
+        let rows = rows(readings, &terms, t0, rg, now.as_ref());
+        if rows.len() < TERMS {
+            return Err(format!("{} readings for the function's {TERMS} numbers", rows.len()));
+        }
+        now = Some(Fluid { terms: terms.clone(), n: solve(rows, vec![], ridge).0, t0, rg });
     }
     Ok(now.unwrap())
 }
 
-/// Least squares by reflections, each column over its own length, with `ridge` as a row for each column.
-fn solve(mut a: Vec<[f64; TERMS + 1]>, ridge: f64) -> Res<[f64; TERMS]> {
-    if a.len() < TERMS {
-        return Err(format!("{} readings for the function's {TERMS} numbers", a.len()));
+/// A function with the error of the readings left out: the root of the mean of the squares of what each row misses
+/// by, in its own errors, when the fit is made to every other row.
+pub struct Judged {
+    pub fluid: Fluid,
+    pub ridge: f64,
+    /// The smoothness asked over the critical point, 0 where none is.
+    pub smooth: f64,
+    pub left_out: f64,
+}
+/// The error of the readings left out of a fit that stands.
+pub fn left_out(readings: &[Reading], f: &Fluid, ridge: f64) -> f64 {
+    solve(rows(readings, &f.terms, f.t0, f.rg, Some(f)), vec![], ridge).1
+}
+/// How smooth a fluid is where it is one: rows that hold the fourth difference of `p/(ρ_1 R T)`, on steps of 0.2 of
+/// `δ`, to 0 within `by`. They stand from `δ` 0.4 to 2.4 and from `T0` to 1.25 of it. A loop that a reading's scatter
+/// makes over the critical point is a wave between the readings, and only these rows see it.
+fn smooth(terms: &[Term], by: f64) -> Vec<Vec<f64>> {
+    let mut rows = vec![];
+    for ta in [1.0, 1.0 / 1.05, 1.0 / 1.12, 1.0 / 1.25] {
+        for k in 0..11 {
+            let mid = 0.4 + 0.2 * k as f64;
+            let one = |&(i, j, c): &Term| {
+                let z = |de: f64| {
+                    let (dc, w) = if c == 0 { (0.0, 1.0) } else { (pow(de, c), exp(-pow(de, c))) };
+                    (i as f64 - c as f64 * dc) * pow(de, i + 1) * w
+                };
+                let sum: f64 = (0..5).map(|m| [1.0, -4.0, 6.0, -4.0, 1.0][m] * z(mid + 0.2 * (m as f64 - 2.0))).sum();
+                sum * pow(ta, j) / by
+            };
+            rows.push(terms.iter().map(one).chain([0.0]).collect());
+        }
     }
-    let mut size = [0.0; TERMS];
+    rows
+}
+/// The wider forms, each with three ridges a decade from 1e-7 to 1e-2, with no smoothness asked and with three, the
+/// least error of the readings left out first.
+pub fn fit_wide(readings: &[Reading], t0: f64, rg: f64) -> Vec<Judged> {
+    // the stiffness that turns a density's error into a pressure's is one function's for every form
+    let first = terms(WIDE[0]);
+    let mut now: Option<Fluid> = None;
+    for _ in 0..4 {
+        let n = solve(rows(readings, &first, t0, rg, now.as_ref()), vec![], 1e-3).0;
+        now = Some(Fluid { terms: first.clone(), n, t0, rg });
+    }
+    let mut out = vec![];
+    for terms in WIDE.map(terms) {
+        let rows = rows(readings, &terms, t0, rg, now.as_ref());
+        for by in [0.0, 0.1, 0.03, 0.01] {
+            let more = if by > 0.0 { smooth(&terms, by) } else { vec![] };
+            for ridge in (0..16).map(|k| 1e-7 * [1.0, 2.0, 5.0][k % 3] * pow(10.0, k / 3)) {
+                let (n, left_out) = solve(rows.clone(), more.clone(), ridge);
+                out.push(Judged { fluid: Fluid { terms: terms.clone(), n, t0, rg }, ridge, smooth: by, left_out });
+            }
+        }
+    }
+    out.sort_by(|a, b| a.left_out.total_cmp(&b.left_out));
+    out
+}
+
+/// Least squares by reflections, each column over its own length, with `ridge` as a row for each column: the numbers,
+/// and the error of the rows left out, each by its own share in the fit. `more` are rows that are asked and not read:
+/// they stand in the fit, and none of them is left out.
+fn solve(mut a: Vec<Vec<f64>>, more: Vec<Vec<f64>>, ridge: f64) -> (Vec<f64>, f64) {
+    let (m, n) = (a.len(), a[0].len() - 1);
+    let mut size = vec![0.0; n];
     for (j, s) in size.iter_mut().enumerate() {
         *s = a.iter().map(|r| r[j] * r[j]).sum::<f64>().sqrt();
         a.iter_mut().for_each(|r| r[j] /= *s);
     }
-    for j in 0..TERMS {
-        a.push(std::array::from_fn(|k| if k == j { ridge } else { 0.0 }));
+    let own = a.clone();
+    a.extend(more.into_iter().map(|mut r| {
+        r.iter_mut().zip(&size).for_each(|(x, s)| *x /= s);
+        r
+    }));
+    for j in 0..n {
+        a.push((0..=n).map(|k| if k == j { ridge } else { 0.0 }).collect());
     }
-    for c in 0..TERMS {
+    for c in 0..n {
         let mut h = a[c..].iter().map(|r| r[c] * r[c]).sum::<f64>().sqrt();
         if a[c][c] > 0.0 {
             h = -h;
@@ -344,17 +460,36 @@ fn solve(mut a: Vec<[f64; TERMS + 1]>, ridge: f64) -> Res<[f64; TERMS]> {
         let mut v: Vec<f64> = a[c..].iter().map(|r| r[c]).collect();
         v[0] -= h;
         let vv: f64 = v.iter().map(|x| x * x).sum();
-        for j in c..=TERMS {
-            let t = 2.0 / vv * v.iter().zip(&a[c..]).map(|(x, r)| x * r[j]).sum::<f64>();
-            v.iter().zip(&mut a[c..]).for_each(|(x, r)| r[j] -= t * x);
+        // the rows' sums first, then the rows: each row is one run of the memory
+        let mut t = vec![0.0; n + 1];
+        for (x, r) in v.iter().zip(&a[c..]) {
+            t[c..].iter_mut().zip(&r[c..]).for_each(|(t, y)| *t += x * y);
+        }
+        t.iter_mut().for_each(|t| *t *= 2.0 / vv);
+        for (x, r) in v.iter().zip(&mut a[c..]) {
+            r[c..].iter_mut().zip(&t[c..]).for_each(|(y, t)| *y -= t * x);
         }
     }
-    let mut x = [0.0; TERMS];
-    for i in (0..TERMS).rev() {
-        let t: f64 = (i + 1..TERMS).map(|j| a[i][j] * x[j]).sum();
-        x[i] = (a[i][TERMS] - t) / a[i][i];
+    let mut x = vec![0.0; n];
+    for i in (0..n).rev() {
+        let t: f64 = (i + 1..n).map(|j| a[i][j] * x[j]).sum();
+        x[i] = (a[i][n] - t) / a[i][i];
     }
-    Ok(std::array::from_fn(|j| x[j] / size[j]))
+    // a row's share is the square of its length over the triangle
+    let mut all = 0.0;
+    for r in &own {
+        let mut z = r.clone();
+        for i in 0..n {
+            z[i] /= a[i][i];
+            let y = z[i];
+            z[i + 1..n].iter_mut().zip(&a[i][i + 1..n]).for_each(|(z, t)| *z -= t * y);
+        }
+        let share: f64 = z[..n].iter().map(|z| z * z).sum();
+        let miss = r[n] - r[..n].iter().zip(&x).map(|(r, x)| r * x).sum::<f64>();
+        let y = miss / (1.0 - share).max(1e-3);
+        all += y * y / m as f64;
+    }
+    (x.iter().zip(&size).map(|(x, s)| x / s).collect(), all.sqrt())
 }
 
 // ------------------------------------------------------------------------------------------- ice
@@ -410,15 +545,24 @@ pub struct Water {
     /// The pressure where the three phases meet, at `ice.tm`.
     pub pt: f64,
     pub pmax: f64,
+    /// Places of the liquid beside or near its vapour that were read, `(T, ρ)` in the order of `T`: a wider form's
+    /// liquid is followed from them. With none, it is followed from steam's side.
+    read: Vec<(f64, f64)>,
     known: RefCell<HashMap<(u8, u64), f64>>,
 }
 
 impl Water {
     /// The critical point from the function, and ice tied to the fluid's line at `ice.tm`: `ice.s` is formed here.
     pub fn new(fluid: Fluid, ice: Ice, pmax: f64) -> Res<Water> {
+        Water::beside(fluid, ice, pmax, vec![])
+    }
+    /// The same, its liquid followed from places that were read. No reading lies under the dome, and there a wider
+    /// form swings: its liquid's end is the first place down from the liquid where the isotherm falls. Within a
+    /// hundredth of the critical temperature readings stand on both sides, and it is followed from steam's side.
+    pub fn beside(fluid: Fluid, ice: Ice, pmax: f64, read: Vec<(f64, f64)>) -> Res<Water> {
         let (tc, rc) = critical(&fluid)?;
         let pc = fluid.at(tc).p(rc);
-        let mut w = Water { fluid, ice, tc, rc, pc, pt: 0.0, pmax, known: RefCell::default() };
+        let mut w = Water { fluid, ice, tc, rc, pc, pt: 0.0, pmax, read, known: RefCell::default() };
         let tm = ice.tm;
         if tm >= tc {
             return Err(format!(
@@ -458,10 +602,30 @@ impl Water {
     pub fn liquid_end(&self, t: f64) -> Res<f64> {
         self.keep(1, t, || {
             let iso = self.fluid.at(t);
+            if let Some(from) = self.place(t).filter(|_| t < 0.99 * self.tc) {
+                let mut r = from;
+                while iso.slope(r) > 0.0 {
+                    r /= STEP;
+                    if r < 0.8 * self.rc {
+                        return Err(format!("at {t} K the liquid has no end down to the critical density"));
+                    }
+                }
+                if r == from {
+                    return Err(format!("at {t} K the isotherm falls at the liquid's own {r} kg/m3"));
+                }
+                return root("the liquid's end", |r| Ok(iso.slope(r)), r, r * STEP);
+            }
             let mut last = self.turned(t)?;
             self.climb(t, last, |r| last = if iso.slope(r) < 0.0 { r } else { last })?;
             root("the liquid's end", |r| Ok(iso.slope(r)), last, last * STEP)
         })
+    }
+    /// The liquid's density at `t` by the line between the two places that were read about it.
+    fn place(&self, t: f64) -> Option<f64> {
+        let q = &self.read;
+        let k = q.iter().skip(1).take(q.len().checked_sub(2)?).take_while(|x| x.0 < t).count();
+        let ((a, x), (b, y)) = (q[k], q[k + 1]);
+        Some(x + (y - x) * (t - a) / (b - a))
     }
     /// A density where the isotherm falls, the first from steam's side.
     fn turned(&self, t: f64) -> Res<f64> {
@@ -495,9 +659,9 @@ impl Water {
             let iso = self.fluid.at(t);
             let from = if t >= self.tc { self.rc } else { self.liquid_end(t)? };
             let mut fell = false;
-            let b = self.climb(t, from, |r| fell |= iso.slope(r) < 0.0 && t >= self.tc)?;
+            let b = self.climb(t, from, |r| fell |= iso.slope(r) < 0.0 && (t >= self.tc || !self.read.is_empty()))?;
             if fell {
-                return Err(format!("the isotherm at {t} K falls over the critical temperature {} K", self.tc));
+                return Err(format!("the isotherm at {t} K falls in the dense fluid, Tc {} K", self.tc));
             }
             if b == from {
                 Ok(b)
@@ -510,8 +674,37 @@ impl Water {
     pub fn whole(&self) -> Res<()> {
         (0..50).try_for_each(|k| self.one_dome(self.ice.tm + (self.tc - self.ice.tm) * k as f64 / 50.0))
     }
-    /// Whether the line at `t` is the fluid's only one: no density between vapour and liquid stands better.
+    /// Whether a sheet between the two temperatures stands on the function: at 40 rows and at 24 densities of steam
+    /// and of the liquid a row, the pressure rises with the density, and the heat at constant volume is over 0.
+    pub fn sound(&self, tmin: f64, tmax: f64) -> Res<()> {
+        for k in 0..=40 {
+            let t = tmin + (tmax - tmin) * k as f64 / 40.0;
+            let (iso, a) = (self.fluid.at(t), self.dense_from(t)?);
+            let s = if t >= self.tc { self.rc } else { self.steam(a, t)? };
+            let mut places: Vec<f64> = (0..24).map(|i| s * (0.001 + 0.999 * pow(i as f64 / 23.0, 2))).collect();
+            for i in 0..24 {
+                let p = a + (self.pmax - a) * i as f64 / 23.0;
+                if t >= self.tc || self.ice_wins(p, t)? <= 0.0 {
+                    places.push(self.liquid(p, t)?);
+                }
+            }
+            for r in places {
+                {
+                    let cv = iso.slopes(r).cv;
+                    if !(cv > 0.0 && iso.slope(r) > 0.0) && (r / self.rc - 1.0).abs() > 0.05 {
+                        return Err(format!("at {t} K and {r} kg/m3 the function's heat is {cv} J/kg/K"));
+                    }
+                }
+            }
+        }
+        Ok(())
+    }
+    /// Whether the line at `t` is the fluid's only one: no density between vapour and liquid stands better. A wider
+    /// form is asked within a twentieth of the critical temperature, where readings stand over the dome.
     fn one_dome(&self, t: f64) -> Res<()> {
+        if !self.read.is_empty() && t < 0.95 * self.tc {
+            return Ok(());
+        }
         let (iso, p) = (self.fluid.at(t), self.boil(t)?);
         let (s, l) = (self.steam(p, t)?, self.liquid(p, t)?);
         let g = iso.g(s);
@@ -571,6 +764,9 @@ impl Water {
         let mut lo = 1e-3 * hi;
         while f(lo)? > 0.0 {
             lo *= 0.05;
+            if lo < 1e-60 * hi {
+                return Err(format!("at {t} K no steam balances the dense phase"));
+            }
         }
         root("steam's line", f, lo, hi)
     }
@@ -591,9 +787,14 @@ impl Water {
     pub fn sublime(&self, t: f64) -> Res<f64> {
         self.keep(4, t, || self.steam_less(|p| Ok(self.ice.g(p, t)), t))
     }
-    /// Over 0 where ice is the stable one of the two dense phases.
+    /// Over 0 where ice is the stable one of the two dense phases. Under ice's melting and under every place that was
+    /// read, a wider form's liquid falls apart: ice stands there with no rival.
     fn ice_wins(&self, p: f64, t: f64) -> Res<f64> {
-        Ok(self.fluid.at(t).g(self.liquid(p, t)?) - self.ice.g(p, t))
+        let l = match self.liquid(p, t) {
+            Err(_) if t < self.ice.tm && self.read.first().is_some_and(|x| t < x.0) => return Ok(1.0),
+            l => l?,
+        };
+        Ok(self.fluid.at(t).g(l) - self.ice.g(p, t))
     }
     pub fn heat_of_melting(&self) -> Res<f64> {
         let (t, p) = (self.ice.tm, self.pt);
@@ -757,6 +958,12 @@ impl Laying {
             thin: 1e-5,
             ice: 4,
         }
+    }
+    /// The same for a wider form, whose water has more rows and more columns: a read takes longer where the nodes
+    /// outgrow the processor's near memory, so they stand as far apart as the bar on an element's middle lets them.
+    pub fn wider(self) -> Laying {
+        let steps = self.steps.map(|x| 1.35 * x);
+        Laying { steps, ratio: 1.1, root: 1.2 * self.root, step: 1.2 * self.step, ..self }
     }
 }
 
@@ -987,7 +1194,9 @@ fn lay_once(w: &Water, o: Laying) -> Res<Sheet> {
     }
 
     // the rows: every event is one; between two of them the steps are the laying's, closing in on the critical point
-    let near = tc * (1.0 - CAP);
+    // a wider form's dome is the flatter one at its top, and its last row stands closer
+    let cap = if w.read.is_empty() { CAP } else { 0.6 * CAP };
+    let near = tc * (1.0 - cap);
     let mut events: Vec<f64> =
         [Some(o.tmin), melt_top, Some(tt), turn.map(|x| x.0), Some(near), Some(tc), Some(o.tmax)]
             .into_iter()
@@ -1009,7 +1218,7 @@ fn lay_once(w: &Water, o: Laying) -> Res<Sheet> {
             let base: f64 = if t < tc - 30.0 { cold } else { mid };
             (base.min(if fast > 0.0 { THIN / fast } else { base }), 0.4 * (tc - t))
         } else {
-            (if t < tc + 25.0 { mid } else { hot }, 0.5 * (t - tc) + CAP * tc)
+            (if t < tc + 25.0 { mid } else { hot }, 0.5 * (t - tc) + cap * tc)
         };
         if base < edge {
             base

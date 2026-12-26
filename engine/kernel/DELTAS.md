@@ -1,9 +1,12 @@
 # The cube on the kernel's own water beside real water: each difference, and the wire that closes it
 
-One engine, `kernel_s5f.wasm`, runs the cube on three sheets of water's phases. One is laid from published water, and
-the page's cube stands on it. Two are laid from walks of the kernel's own molecules: law 3 holds pairs of waters alone
-(`S5Y_RESULTS.md`), and law 4 holds what a third water adds as well (`S5Z_RESULTS.md`). The two sheets are trials and
-not certified builds; `cube_trials/deltas.json` holds their numbers.
+One engine runs the cube on four sheets of water's phases. One is laid from published water, and the page's cube
+stands on it. Three are laid from walks of the kernel's own molecules: law 3 holds pairs of waters alone
+(`S5Y_RESULTS.md`), law 4 holds what a third water adds as well (`S5Z_RESULTS.md`), and law 5 joins the wider space,
+the charges' reach and more solved places (`S5J_RESULTS.md`). The three sheets are trials and not certified builds;
+`cube_trials/deltas.json` and `cube_trials/deltas5.json` hold their numbers. Laws 3 and 4 ran on `kernel_s5f.wasm`,
+law 5 on `kernel_s5v.wasm`. On the beats of `kernel_s5h.wasm` law 5's cube stands within 0.5 K of that, in the mean of
+its water at each second of the six scenes (`node cube5.mjs --water DIR`).
 
 A difference from real water is read as a wire that is missing. The wire is named, built, and the cube is run again.
 No number is moved toward measured water. A difference that stands when every wire is in counts against the walk, and
@@ -13,57 +16,83 @@ it is reported here.
 
 | | the wire | what it brings | its theorem, in `lean/CIRISHolon/` | where it stands |
 |---|---|---|---|---|
-| W1 | the third water | what a third molecule adds to three pairs, which no pair shows | `Third.lean`, `Bodies.lean` | in the kernel: solved by S4t, walked by S5z |
-| W2 | the wider space | room for a molecule's electrons to lean toward a neighbour, 41 functions a molecule for 7 | `KeptSpace.lean` | in the kernel: solved by S4b, walked by S5j (`S5J_RESULTS.md`) |
-| W3 | the charges' reach | a charge pulls past the walk's edge, and the cloud round a molecule answers it | `FieldCloud.lean` | the cloud is in the kernel, S5j, and holds a liquid 29 MPa too tightly; a sum over waves of what it leaves out is on trial |
+| W1 | the third water | what a third molecule adds to three pairs, which no pair shows | `Third.lean`, `Bodies.lean` | in the kernel: solved by S4t, walked by S5z and S5j |
+| W2 | the wider space | room for a molecule's electrons to lean toward a neighbour, 41 functions a molecule for 7 | `KeptSpace.lean` | in the kernel: solved by S4b, walked by S5j |
+| W3 | the charges' reach | a charge pulls past the walk's edge, and the cloud round a molecule answers it | `FieldCloud.lean` | the cloud is in the kernel, S5j, and holds a liquid 29 MPa too tightly; on trial a sum over waves gives back what it leaves out |
 | W4 | the nuclei's motion | heat held in counts and not as a classical body holds it | none in the tree | in the kernel, S5n; its runs wait for the wires above them |
-| W5 | four waters and more | what is left when pairs and thirds are taken out | `Bodies.lean` | named |
-| W6 | the arms' answer | a molecule's arms lengthen where a neighbour pulls | none in the tree | named, on trial |
-| W7 | the space's own limit | what a space wider than 41 functions a molecule still adds | `KeptSpace.lean` | named, on trial |
+| W5 | four waters and more | what is left when pairs and thirds are taken out | `Bodies.lean` | on trial the bending shared by all neighbours holds it: 160 fours of the liquid miss by 0.07 ± 0.22 kJ/mol a molecule |
+| W6 | the arms' answer | a molecule's arms lengthen where a neighbour pulls | none in the tree | typed in the kernel, `briefs/ARMS.md`; its solves are running |
+| W7 | the space's own limit | what a space wider than 41 functions a molecule still adds | `KeptSpace.lean` | on trial, the largest one left |
+| W8 | the third at a distance | the far pull's own third, and a nearer form of what close waters add | none in the tree | named, on trial |
 
 ## 2. The waters
 
-| reading | pairs alone, law 3 | with the third, law 4 | real water | waits for |
-|---|---|---|---|---|
-| water at 300 K and 1 atm | steam | a liquid that stands; its ice lies 6.5 kJ/mol lower | liquid | W2 |
-| the liquid boils at 1 atm | no liquid at 1 atm | 345.5 K | 373.1 K | W2, W4, W6 |
-| steam over the liquid, 300 K | 8.6 MPa | 4.9 kPa | 3.54 kPa | W2, W3 |
-| the liquid's density, 300 K | 741 kg/m³ at 600 atm | 1,131 kg/m³ at 1 atm | 996.6 kg/m³ at 1 atm | W2, W7 |
-| heat of boiling | 23.6 kJ/mol at 250 K | 57.6 kJ/mol at 300 K | 43.9 kJ/mol at 300 K | W2, W4, W6 |
-| the ice at rest | −40.8 kJ/mol | −75.8 kJ/mol | −58.9 kJ/mol | W2, W5, W7 |
-| the ice's density | 879 kg/m³ at 250 K | 1,203 kg/m³ at 300 K | 917 kg/m³ at 273 K | W2 |
-| the ice melts | 250 K, taken and not read | 514 K at 50 MPa | 273.15 K | W2, W4 |
-| critical point | 306 K, 10.8 MPa | 502 K, 35 ± 12 MPa | 647.1 K, 22.06 MPa | W2, W3 |
-| the liquid's heat capacity | 10,700 J/kg/K at 250 K | 4,060 ± 250 J/kg/K | 4,181 J/kg/K | W2, W4 |
-| sound in the liquid, 300 K and 600 atm | 879 m/s | 1,950 m/s | 1,603 m/s | W2 |
+| reading | pairs alone, law 3 | with the third, law 4 | the joined law, law 5 | real water | waits for |
+|---|---|---|---|---|---|
+| water at 300 K and 1 atm | steam | a liquid that stands; its ice lies 6.5 kJ/mol lower | liquid | liquid | – |
+| the liquid boils at 1 atm | no liquid at 1 atm | 345.5 K | 400 ± 3 K | 373.1 K | W7, W4, W6 |
+| steam over the liquid, 300 K | 8.6 MPa | 4.9 kPa | 0.85 ± 0.04 kPa | 3.54 kPa | W7, W4, W6 |
+| the liquid's density, 300 K | 741 kg/m³ at 600 atm | 1,131 kg/m³ at 1 atm | 1,136 ± 2 kg/m³ at 1 atm | 996.6 kg/m³ at 1 atm | W7, W8, open |
+| heat of boiling | 23.6 kJ/mol at 250 K | 57.6 kJ/mol at 300 K | 49.9 ± 0.1 kJ/mol at 300 K | 43.9 kJ/mol at 300 K | W4, W7, W6 |
+| the ice at rest | −40.8 kJ/mol | −75.8 kJ/mol | −60.5 kJ/mol | −58.9 kJ/mol | W7, W6, W5 |
+| the ice's density | 879 kg/m³ at 250 K | 1,203 kg/m³ at 300 K | 945 ± 6 kg/m³ at 60 K, 914 ± 7 at 197 K | 934 kg/m³ at rest, 917 at 273 K | W4 |
+| the ice melts | 250 K, taken and not read | 514 K at 50 MPa | at 197 K or under: a bound | 273.15 K | W7, open |
+| critical point | 306 K, 10.8 MPa | 502 K, 35 ± 12 MPa | 705 ± 8 K, 28.2 ± 2.6 MPa | 647.1 K, 22.06 MPa | W7, W4, W6 |
+| the liquid's heat capacity | 10,700 J/kg/K at 250 K | 4,060 ± 250 J/kg/K | 4,553 ± 84 J/kg/K, 247 to 492 K | 4,181 J/kg/K | W4 |
+| sound in the liquid, 300 K and 600 atm | 879 m/s | 1,950 m/s | 2,079 ± 158 m/s | 1,603 m/s | W7 |
 
 **What the third does.** With pairs alone the pool boils away at one atmosphere. With the third it stands. The steam
-over it falls 1,700 times, and the boiling point comes within 28 K of real water's.
+over it falls 1,700 times, and the boiling point comes within 28 K of real water's. Law 4's solves stand in the least
+space, 7 functions a molecule, where a third water's share is too large: it binds the ice 17 kJ/mol too hard.
 
-**What it leaves.** The binding goes from 18 kJ/mol too weak in the ice to 17 too strong. Law 4's solves stand in the
-least space, 7 functions a molecule, where a third water's share is too large. The next wire is the wider space.
+**What the joined law does.** The liquid at 300 K and one atmosphere is the stable form, with the ice on the sheet.
+The ice at rest comes from 17 kJ/mol too strong to 1.6, and the ice's density from 31% too high to within 1.5%.
+
+**What it leaves.** The liquid binds too hard, by 6.0 kJ/mol in the heat of boiling at 300 K, and is 14% too dense.
+The ice melts at 197 K or under, 76 K or more under real ice.
+
+**What the next wires do on trial**, in a slab of 600 molecules at 300 K and no push. With the space's limit on 2,013
+pairs, a richer form of the third on 2,888 solved ones, the bending shared by all neighbours, the far pull's third and
+the charges' whole reach, the liquid stands at 1.051 ± 0.002 g/cm³ and −42.1 kJ/mol a molecule, beside 0.997 and −41.5
+in real water. The same programs walk a published model of water, whose density is known, to within 0.6% of it. So 5%
+is left to the law, and it is open.
 
 ## 3. The cube under the same buttons, 15 composites a side
 
-| buttons | pairs alone | with the third, its ice left out | published water |
-|---|---|---|---|
-| 1 atm, 300 K, lid open, 180 s | boils from 10 s, and 0.5% is left | all of it liquid at 300.0 K | all of it liquid at 300.0 K |
-| 20 atm, floor at 560 K, 120 s | steam from 2 s, 9.8% by mass in the mean | steam from 20 s, 1.0% in the mean | no steam |
-| 600 atm, 300 K, a wave, 300 s | swings in 45.49 ± 0.06 s | 45.48 ± 0.06 s | 45.48 ± 0.06 s |
+| buttons | pairs alone | with the third, its ice left out | the joined law | published water |
+|---|---|---|---|---|
+| 1 atm, 300 K, lid open, 180 s | boils from 10 s, and 0.5% is left | all of it liquid at 300.0 K | all of it liquid at 300.0 K | all of it liquid at 300.0 K |
+| 20 atm, floor at 560 K, 120 s | steam from 2 s, 9.8% by mass in the mean | steam from 20 s, 1.0% in the mean | under 0.01% steam; 283.0 to 478.9 K | no steam; 283.0 to 449.9 K |
+| 20 atm, top 60 K under melting, 120 s | 65% ice | no ice; 283.0 to 253.1 K | no ice; 283.0 to 232.2 K | all of it ice; 283.0 to 227.9 K |
+| 600 atm, 300 K, a wave, 300 s | swings in 45.49 ± 0.06 s | 45.48 ± 0.06 s | 45.48 ± 0.06 s | 45.48 ± 0.06 s |
 
 No read leaves a sheet in these scenes, no guard acts and every ledger stays at 0. With law 4's ice kept on its sheet
-the same pool at one atmosphere is laid as ice and stays ice.
+the same pool at one atmosphere is laid as ice and stays ice. The joined law's top face stands at 205 K in the third
+scene, over its own melting, so that scene cannot freeze it.
 
-**The speed**, 27 composites a side, seconds of one processor a second of water: 0.70 still, 0.75 boiling and 0.64 at
-one atmosphere on law 4's water, against 0.52, 0.48 and 0.52 on published water. Sound in it is 1.22 times as fast,
-and a tick is as long as the fastest sound allows.
+**The speed**, 27 composites a side, seconds of one processor a second of water, on the beats of `kernel_s5h.wasm`:
+
+| scene | the joined law | published water |
+|---|---|---|
+| still | 0.142 ± 0.002 | 0.088 ± 0.001 |
+| a floor at 560 K, from 20 s | 0.0004 ± 0.0002 | 0.0002 |
+| 1 atm, every face at 300 K, from 40 s | 0.121 ± 0.006 | 0.094 ± 0.010 |
+
+Sound in this liquid is 1.3 times as fast as in real water, and a tick is as long as the fastest sound allows. On the
+ticks alone the joined law's cube costs 0.62 to 0.71 s a second (`cube_trials/deltas5.json`).
 
 ## 4. What is weak
 
-- Law 4 in this trial is formed from the first 360 triples. The module that stands has 540, and it lays the same
+- **The joined law's numbers stand on a first pass**, a quarter of each span and one laying. Its melting point is a
+  bound and its sheet's ice is tied there, 197.4 K. That sheet is red in `sheetgate5v.mjs`: ice at 3 and at 18.5 MPa
+  melts under its cold end, one element at 196.7 K is not read as its own phases, and the gate's freeze asks for faces
+  off the sheet.
+- 9 of its 46 readings lie over three errors from the function. Law 5 binds 3 of 20 close pairs of steam 7 to 12
+  kJ/mol too hard, so its second virials are left out of the sheet. With them it boils at 395 K.
+- Law 4 in its trial is formed from the first 360 triples. The module that stands has 540, and it lays the same
   places higher: the ice at rest by 2.7 kJ/mol a molecule, the liquid at 420 K by 1.1 to 1.3.
-- The liquid's rows are slopes and places of one function through 31 short walks, 13 second virials and 2 slabs. Its
-  misses add to 206 in squares of the errors over 62 readings, with 14 numbers.
-- Law 4's liquid at 300 K is close to a glass: its oxygens travel 0.1 Å² in 24 ps.
-- Its third term binds the ice 3.2 ± 1.7 kJ/mol more than the solver binds the same triples.
-- The conductivities are stand-ins in both trials. The nuclei are classical and the molecule is rigid.
+- Law 4's liquid at 300 K is close to a glass: its oxygens travel 0.1 Å² in 24 ps. Its third term binds the ice
+  3.2 ± 1.7 kJ/mol more than the solver binds the same triples.
+- A bath holds the molecules' motion between two looks, and the water stands a little under it. Law 5's temperatures
+  are its own (`briefs/RUNS.md`, choice 7). Those of laws 3 and 4 are the bath's, 0.7% high.
+- The conductivities of laws 3 and 4 are stand-ins. The nuclei are classical and the molecule is rigid in all three.

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.crossing.step.led_to.smooth_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.crossing.step"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.crossing.smooth_owed"
+ },
+ "because": "The blend turns faster than a step can follow."
+}

@@ -1,0 +1,25 @@
+{
+ "reads": "engine/kernel/kernel_s4e.wasm",
+ "module_sha256": "79f9cb0e32a920b299c55bd60ae3a63450bf6295040b01540feb17e4bac5e139",
+ "calls": "e_init(), e_bent(8, 16, 1, 1, 1.5, 1.0)",
+ "water": {
+  "electrons": 10,
+  "orbitals": 7,
+  "determinants": 441,
+  "energy_hartree": -75.02329153128855,
+  "residual": 1.4206473066403943e-11,
+  "arm_x_bohr": 1.4529266259526175,
+  "arm_z_bohr": 1.2909237600611063,
+  "arm_bohr": 1.9435740106032398,
+  "angle_degrees": 96.75788835144465,
+  "charge_of_a_hydrogen_e": 0.23138035672040885,
+  "dipole_e_bohr": [
+   -5.127009927718973e-13,
+   -3.698018387840895e-13,
+   0.5973888002035805
+  ],
+  "dipole_debye": 1.5184108760430925,
+  "solves": 56
+ },
+ "day": "2026-12-25"
+}

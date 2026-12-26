@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "kernel.water_law",
   "name": "the kernel's own law of water beside TIP3P, in six of its seven columns",
-  "plain": "S5l holds a bank of laws for the kernel's water, and one call lays a record of it into the tables the step reads. Record 0 is TIP3P, and the module boots on it. Record 1 is a rigid molecule from the tiers below: its masses are the count of closed sets, its shape and its charge are ten electrons solved exactly in a small declared basis, and two molecules act on each other through six columns, one of charges, three walls and two contacts. The six columns give the engine's own record of 65 pairs again. They hold no hydrogen bond: the seventh column, an electron crossing from one molecule to the other, is left out.",
+  "plain": "S5l holds a bank of laws for the kernel's water, and one call lays a record of it into the tables the step reads. Record 0 is TIP3P, and the module boots on it. Record 1 is a rigid molecule from the tiers below: its masses are the count of closed sets, its shape and its charge are the kernel's own exact solve of ten electrons in a small declared basis, and two molecules act on each other through six columns, one of charges, three walls and two contacts. The six columns give the engine's own record of 65 pairs again. They hold no hydrogen bond: the seventh column, an electron crossing from one molecule to the other, is left out.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -19,6 +19,10 @@
       "relation": "context"
     },
     {
+      "id": "kernel.electron_solve",
+      "relation": "context"
+    },
+    {
       "id": "tiers.chemistry",
       "relation": "context"
     },
@@ -31,6 +35,10 @@
     {
       "path": "engine/kernel/S5L_RESULTS.md",
       "quote": "**The kernel runs a law of water that is not TIP3P's.** Its water is a record in a bank, and one call lays a record into the tables the step reads."
+    },
+    {
+      "path": "engine/kernel/S5L_RESULTS.md",
+      "quote": "**Its molecule is the kernel's own, by bits.** `kernel_s4e.wasm` takes the three nuclei from closed sets of words"
     },
     {
       "path": "engine/kernel/S5L_RESULTS.md",
@@ -192,7 +200,7 @@
       }
     }
   ],
-  "regime": "S5l on its own module: rigid water at a step of 2.5 fs, two molecules at a time, one fixed charge a site; under record 1 the shape, the charge, the walls and the contacts are the engine's exact solves in the minimal basis STO-3G, kept declared, with no seventh column; binary64, one operation at a time; the brief's six scripts and the engine's 65 pairs; the runs of 2026-12-25 on x86-64 Linux.",
+  "regime": "S5l on its own module: rigid water at a step of 2.5 fs, two molecules at a time, one fixed charge a site; under record 1 the shape and the charge are the kernel's own exact solve and the walls and the contacts are read from the engine's, all in the minimal basis STO-3G, kept declared, with no seventh column; binary64, one operation at a time; the brief's six scripts and the engine's 65 pairs; the runs of 2026-12-25 on x86-64 Linux.",
   "certificates": [
     {
       "kind": "bound",
@@ -211,7 +219,7 @@
           "path": "engine/kernel/S5L_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "936b190b14764b65828af56689a39fc2b89f0604a697822d4e5c6029b56d9c55"
+            "value": "ad0823ac27cd7ccbe4d1a69a315c7b4a80c864db144a50998bb8cf20252789bb"
           },
           "quote": "equal to the referee's pins at 1,205 records of six scripts, 23,167 words"
         },
@@ -237,7 +245,7 @@
           "path": "engine/kernel/S5L_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "936b190b14764b65828af56689a39fc2b89f0604a697822d4e5c6029b56d9c55"
+            "value": "ad0823ac27cd7ccbe4d1a69a315c7b4a80c864db144a50998bb8cf20252789bb"
           },
           "quote": "After record 1 and then record 0 are laid, the whole memory is the boot's."
         },
@@ -263,7 +271,7 @@
           "path": "engine/kernel/S5L_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "936b190b14764b65828af56689a39fc2b89f0604a697822d4e5c6029b56d9c55"
+            "value": "ad0823ac27cd7ccbe4d1a69a315c7b4a80c864db144a50998bb8cf20252789bb"
           },
           "quote": "Each lies within the bar that its print's last figure and the rounding allow, at most 0.811 of it."
         },
@@ -283,7 +291,7 @@
           "path": "engine/kernel/S5L_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "936b190b14764b65828af56689a39fc2b89f0604a697822d4e5c6029b56d9c55"
+            "value": "ad0823ac27cd7ccbe4d1a69a315c7b4a80c864db144a50998bb8cf20252789bb"
           },
           "quote": "`node plants5l.mjs`, 56 of 56 caught: 18 in the call's words, 10 in the refusals, 14 in the pass, 5 in the rules, 5 in the dimer and 4 in the files."
         }
@@ -315,6 +323,22 @@
         "quote": "Their lowest over the 65 pairs is −3.897 kJ/mol, where the exact answer in the same basis is −18.597."
       }
     },
+    "step_at_record_0_over_the_bench": {
+      "value": 1.009,
+      "unit": "times the bench module's step",
+      "source": {
+        "path": "engine/kernel/S5L_RESULTS.md",
+        "quote": "on a quiet machine the step under record 0 takes 1.009 of the bench's, the median of five processes, against a bar of 1.05"
+      }
+    },
+    "drift_near_300_kelvin": {
+      "value": 0.0001,
+      "unit": "kJ/mol a molecule a ps",
+      "source": {
+        "path": "engine/kernel/S5L_RESULTS.md",
+        "quote": "Under record 1 the energy a molecule moves by 5.8e-6 kJ/mol a ps at 60 K and by 1.0e-4 at 300 K."
+      }
+    },
     "step_over_tip3p": {
       "value": 2.24,
       "unit": "times TIP3P's step",
@@ -326,13 +350,10 @@
   },
   "not_claimed": [
     "Any property of water. No constant of the liquid or of the ice is read on record 1, which holds no hydrogen bond.",
-    "The shape, the charge, the walls and the contacts as the kernel's own solves. They are the engine's record in a minimal basis, kept declared until the kernel solves them (briefs/EXACT.md, briefs/PAIR.md).",
-    "The cost at its bar. A step at record 0 is read beside other work and not on a quiet machine, and the drift of the energy under record 1 is not read.",
+    "The walls and the contacts of record 1 as the kernel's own solves. They are the engine's record in a minimal basis, kept declared. Record 2 forms them from pairs that the kernel solved (engine/kernel/S5X_RESULTS.md).",
     "Agreement with measured water. In this basis the arm is 1.94357 bohr and the angle 96.758 degrees."
   ],
   "owed": [
-    "The seventh column, an electron crossing from one molecule to the other (briefs/CROSSING.md).",
-    "The shape and the charge from the kernel's own solve, and the columns from the kernel's own pairs.",
     "The columns of three molecules together."
   ]
 }

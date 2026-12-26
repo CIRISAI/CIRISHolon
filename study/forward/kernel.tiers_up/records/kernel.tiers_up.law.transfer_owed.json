@@ -6,13 +6,13 @@
  "held": "asserted",
  "kind": "question",
  "field": "nature",
- "found": "2026-12-25T20:50:51+00:00",
+ "found": "2026-12-26T00:04:38+00:00",
  "says": "What does charge transfer between two molecules add to the kernel's own water? The engine's record holds it as a seventh column and the kernel's law does not.",
  "about": {
   "what": "model",
   "name": "the seventh column of the kernel's own water"
  },
- "when": "Record 1 is one rigid molecule at one shape with one fixed charge a site, and two molecules at a time. Its shape, charge, walls and contacts are the engine's record in the minimal basis STO-3G, kept declared. Unreviewed: no review of this statement is on record.",
+ "when": "Record 1 is one rigid molecule at one shape with one fixed charge a site, and two molecules at a time. Its walls and contacts are the engine's record in the minimal basis STO-3G, kept declared. Unreviewed: no review of this statement is on record.",
  "strength": "open",
  "grounds": [
   {
@@ -29,7 +29,7 @@
      "alg": "sha-256",
      "value": "615ccc2e8c4797a5745b9a3d6a93972e912dc330d1e91b6f09ff27da8d0a76fc"
     },
-    "at": "CIRISAI/CIRISHolon eaf43c6643a2f6d12ab746ad843251be6bb63029 conformance/water_observatory/compare0/served.json"
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f conformance/water_observatory/compare0/served.json"
    },
    "how": "the engine's record: its seven columns and the exact answer a dimer"
   }

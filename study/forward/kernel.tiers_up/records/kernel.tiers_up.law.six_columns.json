@@ -6,13 +6,13 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-25T20:50:51+00:00",
+ "found": "2026-12-26T00:04:38+00:00",
  "says": "With six of the record's seven pair columns the kernel's own water is lowest at -3.897 kJ/mol over the record's 65 pairs of molecules. The exact answer in the same basis is lowest at -18.597 kJ/mol, and at that pair the six columns read 12.622.",
  "about": {
   "what": "model",
   "name": "record 1's six pair columns together"
  },
- "when": "Record 1 is one rigid molecule at one shape with one fixed charge a site, and two molecules at a time. Its shape, charge, walls and contacts are the engine's record in the minimal basis STO-3G, kept declared. The seventh column, charge transfer, is not in this law. The two lowest pairs are linear_R3.7 and tilt_R2.9_t60. The energies are of two molecules alone and not of a liquid. Unreviewed: no review of this statement is on record.",
+ "when": "Record 1 is one rigid molecule at one shape with one fixed charge a site, and two molecules at a time. Its walls and contacts are the engine's record in the minimal basis STO-3G, kept declared. The seventh column, charge transfer, is not in this law. The two lowest pairs are linear_R3.7 and tilt_R2.9_t60. The energies are of two molecules alone and not of a liquid. Unreviewed: no review of this statement is on record.",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "29b15708dfa49072c712f7319d0d3a81155b33a50a02442ea4afadb3b5cae9a1"
+     "value": "f11f2ec9bbc6f9d38aac1302af5c1a3712bdce23d44a93cf1cdd49177ff4c637"
     },
-    "at": "CIRISAI/CIRISHolon eaf43c6643a2f6d12ab746ad843251be6bb63029 study/forward/kernel.tiers_up/evidence/law_read.json"
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f study/forward/kernel.tiers_up/evidence/law_read.json"
    },
    "how": "make_records.mjs's reading of the module's exports"
   },
@@ -31,9 +31,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "72e606dcd9552293bf15af6e3205b12be046ae730c011947f2aca1f33cf731ca"
+     "value": "22507043890be7c037f16b16637399cd0ffd0041fa48661e1248a92c893c19ff"
     },
-    "at": "CIRISAI/CIRISHolon eaf43c6643a2f6d12ab746ad843251be6bb63029 engine/kernel/kernel_s5l.wasm"
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f engine/kernel/kernel_s5l.wasm"
    },
    "how": "the module that was read"
   },
@@ -50,7 +50,7 @@
      "alg": "sha-256",
      "value": "615ccc2e8c4797a5745b9a3d6a93972e912dc330d1e91b6f09ff27da8d0a76fc"
     },
-    "at": "CIRISAI/CIRISHolon eaf43c6643a2f6d12ab746ad843251be6bb63029 conformance/water_observatory/compare0/served.json"
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f conformance/water_observatory/compare0/served.json"
    },
    "how": "the engine's record: its seven columns and the exact answer a dimer"
   }

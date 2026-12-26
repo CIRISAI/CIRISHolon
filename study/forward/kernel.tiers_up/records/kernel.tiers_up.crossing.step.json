@@ -1,0 +1,84 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.crossing.step",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T00:04:38+00:00",
+ "says": "At a step of 2.5 fs the energy of the kernel's own water climbs by 1.8e-2 kJ/mol a molecule a picosecond. At 0.625 fs it holds within 2.9e-4.",
+ "about": {
+  "what": "model",
+  "name": "the step in time of the kernel's own water"
+ },
+ "when": "The numbers of the law come from pairs of waters that the kernel solved in the minimal basis STO-3G, which is declared. The pairs stand at the places of the engine's record. The energy is read over 10 ps free of any bath, 600 molecules near 300 K after 5 ps in one, one run a step, and the climb is its least-squares slope. A pair's crossing is a blend of four contacts, which turns from one to the next over 0.0096 Å. A hydrogen at 300 K moves 0.029 Å along an axis in 2.5 fs. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "60c9ce692b306fe07525fac284278d10ac61d64134a44033d57a51e7e2d78a47"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/s5x_runs/out/drift.txt"
+   },
+   "how": "the slopes"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "eeec9f71c96e57ad91aae8ece8bd2f3187d9a912126368e7c8cbbf982436b94c"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/cross5x.mjs"
+   },
+   "how": "what reads them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1f973b4a9bf925daeb67baff24e41fd09aa58d93c7fa3e1ff8e23faf21c6534c"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/kernel_s5x.wasm"
+   },
+   "how": "the module that ran"
+  }
+ ],
+ "wrong_if": "cross5x.mjs --drift on these bytes reads a slope at 2.5 fs under three of its errors, or one at 0.625 fs over three of its own.",
+ "numbers": [
+  {
+   "name": "the climb at 2.5 fs",
+   "value": "0.0184",
+   "unit": "kJ/mol a molecule a ps"
+  },
+  {
+   "name": "its error",
+   "value": "0.0011",
+   "unit": "kJ/mol a molecule a ps"
+  },
+  {
+   "name": "the climb at 0.625 fs",
+   "value": "0.000152",
+   "unit": "kJ/mol a molecule a ps"
+  },
+  {
+   "name": "its error at 0.625 fs",
+   "value": "0.00029",
+   "unit": "kJ/mol a molecule a ps"
+  },
+  {
+   "name": "TIP3P's error at 2.5 fs, the bar",
+   "value": "0.001",
+   "unit": "kJ/mol a molecule a ps"
+  }
+ ],
+ "native": {
+  "id": "CROSSING.md, FX3",
+  "label": "drift"
+ }
+}

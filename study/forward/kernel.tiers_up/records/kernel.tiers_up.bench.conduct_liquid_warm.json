@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-25T19:17:52+00:00",
+ "found": "2026-12-26T01:03:21+00:00",
  "says": "The heat diffusivity of the model's liquid reads 14.990 ± 3.929 Å²/ps at 299.8 K, with two of its three bars missed: the heats at the two ends are out of balance by 1.64 of the heat carried and the error is 0.262 of the number, against a tenth each.",
  "about": {
   "what": "model",
@@ -22,7 +22,7 @@
      "alg": "sha-256",
      "value": "ef249bbc735777706f0ed11687d0112d224d58b694add19bb7253edfd59d7e3a"
     },
-    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/s5k_runs/out/row.json"
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/s5k_runs/out/row.json"
    },
    "how": "the row and its bars, formed from the runs' files"
   },
@@ -31,9 +31,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "1b03c146da879080e65ecc555be1b93b05167ce54c29a9fb5f4f2bada84d8afa"
+     "value": "a20719a39c76b44f4ad81ed82af686c86c8f52ebb7901b1a89eb59d9e3ce7085"
     },
-    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/S5K_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/S5K_RESULTS.md"
    },
    "how": "the record of the runs"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "03e34bb347d318cd2760048b362c3b9cbad03c17392ac8eec241e9e2a5121929"
     },
-    "at": "CIRISAI/CIRISHolon daa268a5928b5fcf6e21f8fb96e9f41332fb3c22 engine/kernel/kernel_s5k.wasm"
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/kernel_s5k.wasm"
    },
    "how": "the module that was run"
   },

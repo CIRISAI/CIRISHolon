@@ -1,0 +1,95 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.law.molecule",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T00:04:38+00:00",
+ "says": "The kernel's own water takes its masses, 16, 1 and 1, from the count of closed sets. Each hydrogen carries 0.2314 e and stands 1.94357 bohr from the oxygen, as the exact solve gives them.",
+ "about": {
+  "what": "model",
+  "name": "record 1 of the kernel's bank of molecules, water from the tiers below"
+ },
+ "when": "Record 1 is one rigid molecule at one shape with one fixed charge a site, and two molecules at a time. Its walls and contacts are the engine's record in the minimal basis STO-3G, kept declared. The kernel boots on TIP3P, and a call lays this record in its place. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f11f2ec9bbc6f9d38aac1302af5c1a3712bdce23d44a93cf1cdd49177ff4c637"
+    },
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f study/forward/kernel.tiers_up/evidence/law_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "22507043890be7c037f16b16637399cd0ffd0041fa48661e1248a92c893c19ff"
+    },
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f engine/kernel/kernel_s5l.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.law.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.nucleus.mass"
+   },
+   "how": "the masses by the count"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.exact.shape"
+   },
+   "how": "the arm and the angle"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.exact.charge"
+   },
+   "how": "the charge"
+  }
+ ],
+ "wrong_if": "The record's charge or shape is not kernel_s4e.wasm's own solve by bits, or a mass is not the count's.",
+ "numbers": [
+  {
+   "name": "mass of the oxygen",
+   "value": "16",
+   "unit": "u"
+  },
+  {
+   "name": "mass of a hydrogen",
+   "value": "1",
+   "unit": "u"
+  },
+  {
+   "name": "charge of a hydrogen",
+   "value": "0.231380",
+   "unit": "e"
+  },
+  {
+   "name": "arm",
+   "value": "1.943574",
+   "unit": "bohr"
+  }
+ ],
+ "native": {
+  "id": "L4",
+  "label": "the law's words"
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.exact.charge",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-25T22:45:10+00:00",
+ "says": "In the declared basis each hydrogen of water carries 0.2314 e and the molecule's dipole is 1.518 debye.",
+ "about": {
+  "what": "model",
+  "name": "water's electrons solved in the kernel, in the basis STO-3G"
+ },
+ "when": "The basis is STO-3G, declared: three Gaussians a shell. The answer is exact in that basis and nowhere else, and the nuclei stand still. The charge is the one a site must carry for the three sites to have the solve's dipole, at the shape the kernel finds. The measured dipole is 1.855 debye. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f6bd173306feab595afbb852a0fd0ad58ad7e27a4e43a010839d1b927a1cd168"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/exact_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "79f9cb0e32a920b299c55bd60ae3a63450bf6295040b01540feb17e4bac5e139"
+    },
+    "at": "CIRISAI/CIRISHolon b8d2e5fa79a670fa224dbbde114ffff84eff9144 engine/kernel/kernel_s4e.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.exact.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.exact.shape"
+   },
+   "how": "the shape it is read at"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e5d25df1f7758a48ecc7d63404af779ea066d2bbb768954295fa4ddf5bdcc2f8"
+    },
+    "at": "CIRISAI/CIRISHolon b8d2e5fa79a670fa224dbbde114ffff84eff9144 engine/kernel/briefs/EXACT.md"
+   },
+   "how": "the measured dipole"
+  }
+ ],
+ "wrong_if": "Another solve of the same electrons in the same basis at the same shape reads another dipole past the rounding.",
+ "numbers": [
+  {
+   "name": "charge of a hydrogen",
+   "value": "0.2314",
+   "unit": "e"
+  },
+  {
+   "name": "dipole",
+   "value": "1.518",
+   "unit": "debye"
+  },
+  {
+   "name": "dipole, measured",
+   "value": "1.855",
+   "unit": "debye"
+  }
+ ],
+ "native": {
+  "id": "X6",
+  "label": "the shape"
+ }
+}

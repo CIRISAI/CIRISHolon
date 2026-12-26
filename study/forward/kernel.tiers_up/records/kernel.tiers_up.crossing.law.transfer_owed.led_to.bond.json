@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.crossing.law.transfer_owed.led_to.bond",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.law.transfer_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.crossing.bond"
+ },
+ "because": "The question asked for the seventh column in the kernel's pass, and this module holds it."
+}

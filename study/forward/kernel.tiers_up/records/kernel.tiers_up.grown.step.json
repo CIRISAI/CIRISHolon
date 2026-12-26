@@ -1,0 +1,96 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.grown.step",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T01:03:21+00:00",
+ "says": "At a step of 2.5 fs the energy of the kernel's grown law moves by 4.1e-6 ± 3.7e-5 kJ/mol a molecule a picosecond. The law of seven columns needs a quarter of that step.",
+ "about": {
+  "what": "model",
+  "name": "the step in time of the grown law"
+ },
+ "when": "The pairs are exact in the minimal basis STO-3G, which is declared, and the law is that basis's. The slope is the mean of eight walks and its error is from their spread. A walk is 40 ps free of any bath, 600 molecules after 5 ps or more at 300 K. TIP3P's walks, read alike, move by -4.1e-6 ± 5.4e-5. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ba68e7f7e8c128889517216809009a8d6f3fdf14dbd9e01b604d71b48d991c17"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/s5y_runs/out/drift.txt"
+   },
+   "how": "the slopes"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "98b2605a4604efa1b770e7ca0da2012bdb61abba6a078e6985cbf43a89069110"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/grow5y.mjs"
+   },
+   "how": "what reads them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "52e02ab25ddcf9a26536b50175aaf441c230ed102868d5b292888c6dd0545517"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/kernel_s5y.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.crossing.step"
+   },
+   "how": "the seven columns' step"
+  }
+ ],
+ "wrong_if": "grow5y.mjs --drift on these bytes, over more walks, reads a slope over 1e-3 kJ/mol a molecule a picosecond.",
+ "numbers": [
+  {
+   "name": "the climb at 2.5 fs",
+   "value": "0.00000414",
+   "unit": "kJ/mol a molecule a ps"
+  },
+  {
+   "name": "its error",
+   "value": "0.000037",
+   "unit": "kJ/mol a molecule a ps"
+  },
+  {
+   "name": "TIP3P's climb beside it",
+   "value": "-0.00000408",
+   "unit": "kJ/mol a molecule a ps"
+  },
+  {
+   "name": "TIP3P's error",
+   "value": "0.000054",
+   "unit": "kJ/mol a molecule a ps"
+  },
+  {
+   "name": "a walk",
+   "value": "40",
+   "unit": "ps"
+  },
+  {
+   "name": "walks a law",
+   "value": "8",
+   "unit": "walks"
+  }
+ ],
+ "native": {
+  "id": "GROWN.md, FY3",
+  "label": "drift"
+ }
+}

@@ -1,0 +1,7 @@
+the energy's drift: k_column(5,29.5,10.22,10), 5 ps at 300 K with a bath of 0.05 ps, then 10 ps free; the least-squares slope of m_energy - m_work
+  law 0, a step of 2.500 fs: -2.67e-4 kJ/mol a molecule a ps, its error 1.0e-3, 4.2e-2 kJ/mol about the line; 600 molecules at 300 K in the mean
+  law 1, a step of 2.500 fs: -2.20e-4 kJ/mol a molecule a ps, its error 2.2e-4, 8.9e-3 kJ/mol about the line; 600 molecules at 296 K in the mean
+  law 2, a step of 0.625 fs: 1.52e-4 kJ/mol a molecule a ps, its error 2.9e-4, 1.2e-2 kJ/mol about the line; 600 molecules at 298 K in the mean
+  law 2, a step of 1.250 fs: 1.48e-3 kJ/mol a molecule a ps, its error 5.5e-4, 2.2e-2 kJ/mol about the line; 600 molecules at 301 K in the mean
+  law 2, a step of 2.500 fs: 1.84e-2 kJ/mol a molecule a ps, its error 1.1e-3, 4.3e-2 kJ/mol about the line; 600 molecules at 301 K in the mean
+  FX3: law 2's slope at its own step is 1.3 of law 1's and 0.3 of law 0's, each the larger of its size and its error; at twice the step 6.7 of law 1's and 1.4 of law 0's; at four times 83.5 of law 1's and 17.7 of law 0's

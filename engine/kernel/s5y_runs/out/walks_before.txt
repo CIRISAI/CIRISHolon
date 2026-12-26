@@ -1,0 +1,3 @@
+FY4 of the two builds before the shipped one, one walk each, their pairs solved by kernel_s4p.wasm after: the first build's map held the trial's energies and the second the kernel's, both on the engine's pairs in x_fit
+  FY4: the law stood within 0.276 kJ/mol rms of the 60 pairs before it saw them, the largest miss 0.63; the bar is 0.61, a quarter of kT
+  FY4: the law stood within 0.282 kJ/mol rms of the 60 pairs before it saw them, the largest miss 1.23; the bar is 0.61, a quarter of kT; law 2 reads them within 1.833, the largest miss 6.84

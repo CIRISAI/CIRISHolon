@@ -1,0 +1,170 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.crossing.fit",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T00:04:38+00:00",
+ "says": "One call of the kernel forms every number of its law of water from 64 pairs of waters and 48 readings of the exclusion step that the kernel solved itself: three walls, two contacts, and the crossing of an electron at 60 sites. None of them is typed. They are the engine's own fit within 3.0e-6 of each number.",
+ "about": {
+  "what": "model",
+  "name": "the numbers of the kernel's own law of water"
+ },
+ "when": "The numbers of the law come from pairs of waters that the kernel solved in the minimal basis STO-3G, which is declared. The pairs stand at the places of the engine's record. The rules of the fit are the engine's, and so are the choices it declares: the grids of rates, the floor of the weights, the cuts, and the 293 K whose kT the contacts may give up. The largest difference is in the contact H-H, which the engine finds by halving an interval to 1e-6. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8e929a5e98a4f6a84fb15eace21bf74446f6ce9923f31ac778a1b11482585f3a"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 study/forward/kernel.tiers_up/evidence/crossing_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1f973b4a9bf925daeb67baff24e41fd09aa58d93c7fa3e1ff8e23faf21c6534c"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/kernel_s5x.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.crossing.bits"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "615ccc2e8c4797a5745b9a3d6a93972e912dc330d1e91b6f09ff27da8d0a76fc"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 conformance/water_observatory/compare0/served.json"
+   },
+   "how": "the engine's record: its seven columns and the exact answer a pair"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pair.record"
+   },
+   "how": "the kernel's own pairs"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "52e12ac0224894fc408831265e87256f6c6eba5c10778b9addcf9bb730fa5fe8"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/map4p.json"
+   },
+   "how": "the pairs as the kernel solved them"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.crossing_trial.fit"
+   },
+   "how": "the same fit on trial"
+  }
+ ],
+ "wrong_if": "x_const, read again after x_fit on these bytes, stands further from the engine's number than here.",
+ "numbers": [
+  {
+   "name": "wall O-O",
+   "value": "948.0491122335106",
+   "unit": "hartree"
+  },
+  {
+   "name": "wall O-O, its rate",
+   "value": "2.4000000000000004",
+   "unit": "one over bohr"
+  },
+  {
+   "name": "wall H-O",
+   "value": "22.5860516927166",
+   "unit": "hartree"
+  },
+  {
+   "name": "wall H-O, its rate",
+   "value": "2.2",
+   "unit": "one over bohr"
+  },
+  {
+   "name": "wall H-H",
+   "value": "1.5250462558914561",
+   "unit": "hartree"
+  },
+  {
+   "name": "wall H-H, its rate",
+   "value": "1.75",
+   "unit": "one over bohr"
+  },
+  {
+   "name": "least O-O of the readings",
+   "value": "4.7243153116",
+   "unit": "bohr"
+  },
+  {
+   "name": "least H-O",
+   "value": "2.7807414716",
+   "unit": "bohr"
+  },
+  {
+   "name": "least H-H",
+   "value": "1.3146058755931513",
+   "unit": "bohr"
+  },
+  {
+   "name": "the crossing's rate c0",
+   "value": "1.4000000000000001",
+   "unit": "one over bohr"
+  },
+  {
+   "name": "the largest spread of a site",
+   "value": "0.0007090642312164164",
+   "unit": "hartree"
+  },
+  {
+   "name": "contact H-O",
+   "value": "17.64369557200166",
+   "unit": "hartree"
+  },
+  {
+   "name": "contact H-O, its rate",
+   "value": "2.36",
+   "unit": "one over bohr"
+  },
+  {
+   "name": "contact H-H",
+   "value": "0.7451140048646211",
+   "unit": "hartree"
+  },
+  {
+   "name": "contact H-H, its rate",
+   "value": "2.34",
+   "unit": "one over bohr"
+  },
+  {
+   "name": "the blend's rate",
+   "value": "55.1635314722819",
+   "unit": "one over bohr"
+  }
+ ],
+ "native": {
+  "id": "CROSSING.md, T0",
+  "label": "the fit"
+ }
+}

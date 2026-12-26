@@ -1,0 +1,370 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.water_grown",
+  "name": "the kernel's law of water, grown from the pairs of waters that its own walk visits",
+  "plain": "S5y closes a loop between two tiers. The kernel walks its own water, takes pairs of molecules that the walk visits, solves each of them exactly, and forms its law again from all of them. The law is one function of a hydrogen's contact with an oxygen, added over the four contacts of a pair: 136 numbers that one call forms from 456 pairs, with its two free scales chosen by the error on each pair left out. It holds all that the field and the walls leave of a pair's energy. Its force is smooth, so its step in time is 2.5 fs, four times that of the law with an electron's crossing blended. The pairs are the kernel's own solves, exact in a small declared basis.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "a map of 456 pairs of waters, eighteen coordinates and an energy each; the 136 numbers the fit forms from it, filed with record 3 of the law's bank; and the window's molecules of S5, up to 1,200 rigid waters",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5y.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_crossing",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.pair_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.nucleus_count",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5Y_RESULTS.md",
+      "quote": "**The law stands 0.27 kJ/mol from the exact answer at pairs its own walk visits, before it saw them.**"
+    },
+    {
+      "path": "engine/kernel/S5Y_RESULTS.md",
+      "quote": "The loop draws 60 pairs of the last ten frames, twelve a shell of the oxygens' distance, and `kernel_s4p.wasm` solves them after."
+    },
+    {
+      "path": "engine/kernel/S5Y_RESULTS.md",
+      "quote": "**One function carries all that the field and the walls leave of a pair.** It is a function of a hydrogen's contact with an oxygen, 34 monomials times four powers, added over a pair's four contacts. None of its 136 numbers is typed."
+    },
+    {
+      "path": "engine/kernel/S5Y_RESULTS.md",
+      "quote": "The round closes in the kernel: a walk, its pairs, their exact answers, the next law."
+    },
+    {
+      "path": "engine/kernel/S5Y_RESULTS.md",
+      "quote": "**The step is 2.5 fs again, four times law 2's.** No contact hands over to the next, so the force has no sharp turn, and the energy does not drift"
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what a call returns, the digests of the law, of the fit's steps and of the state, the energies, and a laid pair's coordinates and forces"
+    },
+    {
+      "id": "pairs",
+      "reads": "the energy of a pair of waters under the law, at places the law's own walks visited"
+    },
+    {
+      "id": "force",
+      "reads": "the eighteen forces of a laid pair and its energy at places beside it"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/GROWN.md",
+            "quote": "the module equals the pins at every record of every script"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the digest of the law's tables, the digests of the fit's steps, the energies and, on a laid pair, its eighteen coordinates and eighteen forces, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5y.json, by holon-kernel-ref's examples/pin5y.rs)",
+            "over": "every record of the brief's seven scripts, 2,369 records, and every byte the fit writes"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "pairs/visited",
+      "readers": [
+        {
+          "id": "visited",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/GROWN.md",
+            "quote": "the numbers formed on the first 336 rows read the last 120 within 0.61 kJ/mol rms, a quarter of `kT`, the field without its cut"
+          },
+          "budget": {
+            "quantity": "the law's energy of a pair of waters less its exact energy in the declared basis, over kT at 293 K, 2.436 kJ/mol: the root mean square over the 120 pairs that the law's walks visited, by the numbers formed on the 336 pairs before them",
+            "bound": 0.25,
+            "unit": "relative"
+          },
+          "reads": [
+            "pairs"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "force/slope",
+      "readers": [
+        {
+          "id": "slope",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/GROWN.md",
+            "quote": "the eighteen forces are the slope of the kernel's own energy by central differences"
+          },
+          "budget": {
+            "quantity": "a force on a site less the slope of the kernel's own energy there, over the bar that the third derivative and the rounding allow: the largest over the pairs of three scripts",
+            "bound": 1,
+            "unit": "relative"
+          },
+          "reads": [
+            "force"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/GROWN.md",
+            "quote": "the module equals the pins at every record of every script"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the digest of the law's tables, the digests of the fit's steps, the energies and, on a laid pair, its eighteen coordinates and eighteen forces, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5y.json, by holon-kernel-ref's examples/pin5y.rs)",
+            "over": "every record of the brief's seven scripts, 2,369 records, and every byte the fit writes"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "visited",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/GROWN.md",
+            "quote": "the numbers formed on the first 336 rows read the last 120 within 0.61 kJ/mol rms, a quarter of `kT`, the field without its cut"
+          },
+          "budget": {
+            "quantity": "the law's energy of a pair of waters less its exact energy in the declared basis, over kT at 293 K, 2.436 kJ/mol: the root mean square over the 120 pairs that the law's walks visited, by the numbers formed on the 336 pairs before them",
+            "bound": 0.25,
+            "unit": "relative"
+          },
+          "reads": [
+            "pairs"
+          ]
+        },
+        {
+          "id": "slope",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/GROWN.md",
+            "quote": "the eighteen forces are the slope of the kernel's own energy by central differences"
+          },
+          "budget": {
+            "quantity": "a force on a site less the slope of the kernel's own energy there, over the bar that the third derivative and the rounding allow: the largest over the pairs of three scripts",
+            "bound": 1,
+            "unit": "relative"
+          },
+          "reads": [
+            "force"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5y on its own module: rigid water at a step of 2.5 fs under record 3, two molecules at a time, one fixed charge a site; the pairs are the kernel's own exact solves (S4p) in the minimal basis STO-3G, kept declared; the contact's function cut at 8 bohr with a band of 2, the field and the walls at 14; the grid of the fit's two scales declared; binary64, one operation at a time; the brief's seven scripts; the runs of 2026-12-26 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5Y_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4649f44dd4aab8c56f79bacff518092ea335e8ef92c88dca1a8d2ef38415f988"
+          },
+          "quote": "equal to the referee's pins at 2,369 records of seven scripts, and at every byte the fit writes"
+        },
+        {
+          "gate": "the kernel, S5y: the committed kernel_s5y.wasm meets the referee's pins (pins5y.sha256; S5y 7 gates, Y8 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "pairs/visited",
+        "of": "reader",
+        "reader": "visited"
+      },
+      "bound": {
+        "value": 0.124,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5Y_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4649f44dd4aab8c56f79bacff518092ea335e8ef92c88dca1a8d2ef38415f988"
+          },
+          "quote": "the first 336 pairs' numbers read the last 120 within 0.301 kJ/mol, 1.31 at the most; the bar is 0.61"
+        },
+        {
+          "gate": "the kernel, S5y: the committed kernel_s5y.wasm meets the referee's pins (pins5y.sha256; S5y 7 gates, Y8 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "force/slope",
+        "of": "reader",
+        "reader": "slope"
+      },
+      "bound": {
+        "value": 0.49,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5Y_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4649f44dd4aab8c56f79bacff518092ea335e8ef92c88dca1a8d2ef38415f988"
+          },
+          "quote": "at 514 pairs the eighteen forces are the slope of the kernel's energy within 3.2e-9 kJ/mol an Å, at most 0.49 of the bar"
+        },
+        {
+          "gate": "the kernel, S5y: the committed kernel_s5y.wasm meets the referee's pins (pins5y.sha256; S5y 7 gates, Y8 a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants5y.mjs: 21 in the fit, 7 in the term, 4 in the law's row and the fork of the water text, and 2 in the files; a fault is caught when any test is red",
+      "planted": 34,
+      "caught": 34,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5Y_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4649f44dd4aab8c56f79bacff518092ea335e8ef92c88dca1a8d2ef38415f988"
+          },
+          "quote": "`node plants5y.mjs`, 34 of 34 caught: 21 in the fit, 7 in the term, 4 in the law's row and the fork and 2 in the files."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "miss_on_the_pairs_of_a_new_walk": {
+      "value": 0.267,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5Y_RESULTS.md",
+        "quote": "The miss is 0.267 kJ/mol, the root mean square, a ninth of `kT`, and 0.78 at the most."
+      }
+    },
+    "the_crossing_laws_miss_on_them": {
+      "value": 2.52,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5Y_RESULTS.md",
+        "quote": "Law 2, the crossing's, misses the same 60 by 2.52, and by 13.50 at the most."
+      }
+    },
+    "error_of_a_pair_left_out": {
+      "value": 0.433,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5Y_RESULTS.md",
+        "quote": "is 0.247 kJ/mol at the pairs and 0.433 on a pair left out"
+      }
+    },
+    "least_energy_of_a_pair": {
+      "value": -21.07,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5Y_RESULTS.md",
+        "quote": "Twelve descents from random places end together, the oxygens 2.786 Å apart, at −21.07 kJ/mol with the field's cut."
+      }
+    },
+    "the_fit": {
+      "value": 34,
+      "unit": "ms",
+      "source": {
+        "path": "engine/kernel/S5Y_RESULTS.md",
+        "quote": "**One call fits it, in 34 ms.** `y_fit` reads 456 pairs that the kernel solved"
+      }
+    },
+    "step_of_1200_molecules": {
+      "value": 10.1,
+      "unit": "ms a step",
+      "source": {
+        "path": "engine/kernel/S5Y_RESULTS.md",
+        "quote": "A step of 1,200 molecules takes 10.1 ms on one thread, 0.74 of law 2's 13.8"
+      }
+    },
+    "drift_near_300_kelvin": {
+      "value": 4e-06,
+      "unit": "kJ/mol a molecule a ps",
+      "source": {
+        "path": "engine/kernel/S5Y_RESULTS.md",
+        "quote": "Eight walks of 40 ps a law read −0.04e-4 ± 0.54e-4 kJ/mol a molecule a ps under law 0 and 0.04e-4 ± 0.37e-4 under law 3, the error from the walks' spread."
+      }
+    }
+  },
+  "not_claimed": [
+    "Anything of real water. The basis is minimal and declared, the molecule is rigid, and two molecules act at a time.",
+    "An average over a liquid's pairs. The 60 pairs are one walk's, the same number a shell of the oxygens' distance.",
+    "That the form is found and not chosen. The function's form, its cut of 8 bohr, the weights and the grid of its two scales are declared.",
+    "Any constant of ice or of the liquid. No bench is run under record 3."
+  ],
+  "owed": [
+    "A larger basis in the solve of a pair, from which the same calls make the law.",
+    "Three molecules at once: what a third water adds to a pair.",
+    "The bench under record 3: the heat capacities, the diffusivities, the heat of melting and the front (briefs/ROW.md)."
+  ]
+}

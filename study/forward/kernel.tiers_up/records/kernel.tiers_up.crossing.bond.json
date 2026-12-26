@@ -1,0 +1,98 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.crossing.bond",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T00:04:38+00:00",
+ "says": "Under its own law the kernel holds two waters together by 15.62 kJ/mol, with their oxygens 2.862 Å apart. Without the seventh column it holds them by 3.96, at 3.597 Å.",
+ "about": {
+  "what": "model",
+  "name": "two waters under the kernel's own law"
+ },
+ "when": "The numbers of the law come from pairs of waters that the kernel solved in the minimal basis STO-3G, which is declared. The pairs stand at the places of the engine's record. Each molecule is rigid, and two molecules act on each other at a time. One pair of the record, linear_R2.9, is drawn along the line of its oxygens with its orientation held. The lowest of the record's pairs, tilt_R2.7_t60, reads -21.01. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8e929a5e98a4f6a84fb15eace21bf74446f6ce9923f31ac778a1b11482585f3a"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 study/forward/kernel.tiers_up/evidence/crossing_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1f973b4a9bf925daeb67baff24e41fd09aa58d93c7fa3e1ff8e23faf21c6534c"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/kernel_s5x.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.crossing.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.crossing.reprint"
+   },
+   "how": "the seventh column"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.law.reprint"
+   },
+   "how": "the other columns"
+  }
+ ],
+ "wrong_if": "The same walk on these bytes reads another least energy or another distance.",
+ "numbers": [
+  {
+   "name": "least energy, seven columns",
+   "value": "-15.619",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "oxygens apart, seven columns",
+   "value": "2.8620",
+   "unit": "Å"
+  },
+  {
+   "name": "least energy, six columns",
+   "value": "-3.956",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "oxygens apart, six columns",
+   "value": "3.5970",
+   "unit": "Å"
+  },
+  {
+   "name": "the crossing at the bond",
+   "value": "-27.387",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the other six columns at the bond",
+   "value": "11.768",
+   "unit": "kJ/mol"
+  }
+ ],
+ "native": {
+  "id": "CROSSING.md, T7",
+  "label": "the bond"
+ }
+}

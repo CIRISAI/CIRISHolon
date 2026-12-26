@@ -1,0 +1,368 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.water_crossing",
+  "name": "the kernel's law of water with an electron's crossing, every number of it formed in the kernel from pairs of waters the kernel solved",
+  "plain": "S5x adds the seventh column to the kernel's law of water: an electron crossing from one molecule to the other. One call reads 64 pairs of waters and 48 readings of the exclusion step, and forms every number of the law from them: three walls, two contacts, the crossing's rate and its 60 sites, and the rate that blends the four contacts of a pair. It files them as record 2 of the law's bank, which another call lays into the tables the step reads. With the crossing two waters hold a hydrogen bond. The pairs are the kernel's own solves, exact in a small declared basis.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "a map of 65 pairs of waters and 48 readings, eighteen coordinates and two energies each; the numbers the fit forms from it, filed as record 2 of the law's bank; and the window's molecules of S5, up to 1,200 rigid waters",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5x.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_law",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.pair_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.nucleus_count",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5X_RESULTS.md",
+      "quote": "**The kernel forms every number of its law of water from pairs of waters it solved itself.** One call, `x_fit`, reads 64 pairs and 48 readings of the exclusion step, which `kernel_s4p.wasm` solved from the nuclei"
+    },
+    {
+      "path": "engine/kernel/S5X_RESULTS.md",
+      "quote": "The kernel's pairs stand within 1.6e-10 hartree of the engine's record, where both solves stop."
+    },
+    {
+      "path": "engine/kernel/S5X_RESULTS.md",
+      "quote": "**With the crossing two waters hold a hydrogen bond.**"
+    },
+    {
+      "path": "engine/kernel/S5X_RESULTS.md",
+      "quote": "**The force is the energy's slope at every place read.** The law runs on a blend of a pair's four contacts."
+    },
+    {
+      "path": "engine/kernel/S5X_RESULTS.md",
+      "quote": "**Its step is 0.625 fs, a quarter of the older laws'.**"
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what a call returns, the digests of the law, of the fit's steps and of the state, the energies, and a laid pair's coordinates and forces"
+    },
+    {
+      "id": "numbers",
+      "reads": "the constants the fit forms from the map"
+    },
+    {
+      "id": "force",
+      "reads": "the eighteen forces of a laid pair and its energy at places beside it"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/CROSSING.md",
+            "quote": "the module equals the pins at every record of every script"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the digest of the law's tables, the digests of the fit's five steps, the energies and, on a laid pair, its eighteen coordinates and eighteen forces, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5x.json, by holon-kernel-ref's examples/pin5x.rs)",
+            "over": "every record of the brief's seven scripts, 894 records, and every byte the fit writes"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "numbers/record",
+      "readers": [
+        {
+          "id": "record",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/CROSSING.md",
+            "quote": "on the kernel's own pairs every rate is the record's and every other number of the fit stands within 7e-6 of it"
+          },
+          "budget": {
+            "quantity": "a number of the law as the kernel forms it less the engine's record of it, over the engine's number: the largest of seventeen",
+            "bound": 7e-06,
+            "unit": "relative"
+          },
+          "reads": [
+            "numbers"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "force/slope",
+      "readers": [
+        {
+          "id": "slope",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/CROSSING.md",
+            "quote": "the eighteen forces are the slope of the kernel's own energy by central differences"
+          },
+          "budget": {
+            "quantity": "a force on a site less the slope of the kernel's own energy there, over the bar that the third derivative and the rounding allow: the largest size over 638 pairs",
+            "bound": 1,
+            "unit": "relative"
+          },
+          "reads": [
+            "force"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/CROSSING.md",
+            "quote": "the module equals the pins at every record of every script"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the digest of the law's tables, the digests of the fit's five steps, the energies and, on a laid pair, its eighteen coordinates and eighteen forces, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5x.json, by holon-kernel-ref's examples/pin5x.rs)",
+            "over": "every record of the brief's seven scripts, 894 records, and every byte the fit writes"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "record",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/CROSSING.md",
+            "quote": "on the kernel's own pairs every rate is the record's and every other number of the fit stands within 7e-6 of it"
+          },
+          "budget": {
+            "quantity": "a number of the law as the kernel forms it less the engine's record of it, over the engine's number: the largest of seventeen",
+            "bound": 7e-06,
+            "unit": "relative"
+          },
+          "reads": [
+            "numbers"
+          ]
+        },
+        {
+          "id": "slope",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/CROSSING.md",
+            "quote": "the eighteen forces are the slope of the kernel's own energy by central differences"
+          },
+          "budget": {
+            "quantity": "a force on a site less the slope of the kernel's own energy there, over the bar that the third derivative and the rounding allow: the largest size over 638 pairs",
+            "bound": 1,
+            "unit": "relative"
+          },
+          "reads": [
+            "force"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5x on its own module: rigid water at a step of 0.625 fs under record 2, two molecules at a time, one fixed charge a site; the pairs are the kernel's own exact solves (S4p) in the minimal basis STO-3G, kept declared, at the places of the engine's record; the crossing cut at 10 bohr with a band of 2, the other columns at 14; binary64, one operation at a time; the brief's seven scripts; the runs of 2026-12-25 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5X_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "0395a44718b541ad3421d59b3fb5953f7bac633c31afcf967bc0db65fc5704eb"
+          },
+          "quote": "equal to the referee's pins at 894 records of seven scripts, and at every byte the fit writes"
+        },
+        {
+          "gate": "the kernel, S5x: the committed kernel_s5x.wasm meets the referee's pins (pins5x.sha256; S5x 8 gates, T9 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "numbers/record",
+        "of": "reader",
+        "reader": "record"
+      },
+      "bound": {
+        "value": 3e-06,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5X_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "0395a44718b541ad3421d59b3fb5953f7bac633c31afcf967bc0db65fc5704eb"
+          },
+          "quote": "with no other number of the table below over 3.0e-6 of itself off the engine's"
+        },
+        {
+          "gate": "the kernel, S5x: the committed kernel_s5x.wasm meets the referee's pins (pins5x.sha256; S5x 8 gates, T9 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "force/slope",
+        "of": "reader",
+        "reader": "slope"
+      },
+      "bound": {
+        "value": 0.5,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5X_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "0395a44718b541ad3421d59b3fb5953f7bac633c31afcf967bc0db65fc5704eb"
+          },
+          "quote": "at 638 pairs the eighteen forces are the slope of the kernel's energy within 1.1e-7 kJ/mol an Å, at most 0.50 of the bar"
+        },
+        {
+          "gate": "the kernel, S5x: the committed kernel_s5x.wasm meets the referee's pins (pins5x.sha256; S5x 8 gates, T9 a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants5x.mjs: 14 in the fit, 15 in the term, 10 in the law's row and the fork of the water text, and 2 in the files; a fault is caught when any test is red",
+      "planted": 41,
+      "caught": 41,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5X_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "0395a44718b541ad3421d59b3fb5953f7bac633c31afcf967bc0db65fc5704eb"
+          },
+          "quote": "`node plants5x.mjs`, 41 of 41 caught: 14 in the fit, 15 in the term, 10 in the law's row and the fork and 2 in the files."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "bond_with_the_crossing": {
+      "value": -15.62,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5X_RESULTS.md",
+        "quote": "A pair drawn along the line of its oxygens is lowest at 2.862 Å, at −15.62 kJ/mol. Without the crossing it is lowest at 3.597 Å, at −3.96."
+      }
+    },
+    "bond_length_with_the_crossing": {
+      "value": 2.862,
+      "unit": "angstrom",
+      "source": {
+        "path": "engine/kernel/S5X_RESULTS.md",
+        "quote": "A pair drawn along the line of its oxygens is lowest at 2.862 Å, at −15.62 kJ/mol. Without the crossing it is lowest at 3.597 Å, at −3.96."
+      }
+    },
+    "bond_without_the_crossing": {
+      "value": -3.96,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5X_RESULTS.md",
+        "quote": "A pair drawn along the line of its oxygens is lowest at 2.862 Å, at −15.62 kJ/mol. Without the crossing it is lowest at 3.597 Å, at −3.96."
+      }
+    },
+    "off_the_exact_answer": {
+      "value": 5.44,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5X_RESULTS.md",
+        "quote": "The law stands 5.44 kJ/mol from the exact answer in its basis"
+      }
+    },
+    "off_the_exact_answer_in_six_columns": {
+      "value": 32.56,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5X_RESULTS.md",
+        "quote": "Six columns stand 32.56 from it."
+      }
+    },
+    "the_fit": {
+      "value": 85,
+      "unit": "ms",
+      "source": {
+        "path": "engine/kernel/S5X_RESULTS.md",
+        "quote": "It takes 85 ms, the median of five processes."
+      }
+    },
+    "step_of_1200_molecules": {
+      "value": 13.5,
+      "unit": "ms a step",
+      "source": {
+        "path": "engine/kernel/S5X_RESULTS.md",
+        "quote": "A step of 1,200 molecules takes 13.5 ms on one thread with all seven columns and 9.4 ms with six."
+      }
+    }
+  },
+  "not_claimed": [
+    "Anything of real water. The basis is minimal and declared, the molecule is rigid, and two molecules act at a time.",
+    "Pairs of the walk's own choosing. The places of the 65 pairs and of the 48 readings are the engine's record's.",
+    "Prediction away from the fitted pairs. At the pair held out the law reads -13.77 kJ/mol where the exact answer in the basis is -7.21.",
+    "Any constant of ice or of the liquid. No bench is run under record 2."
+  ],
+  "owed": [
+    "The bench under a law from the tiers below: the heat capacities, the diffusivities and the front. It goes to the law grown on the pairs of its own walk (kernel.water_grown)."
+  ]
+}

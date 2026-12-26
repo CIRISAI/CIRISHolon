@@ -1,0 +1,86 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pair.steps",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T00:04:38+00:00",
+ "says": "The kernel splits the bond into the four kinds of column its law of water has. The two clouds as they stand hold -6.927 thousandths of a hartree, the walls between them 12.095, each cloud bending to the other -1.311, and an electron crossing -9.337.",
+ "about": {
+  "what": "model",
+  "name": "one hydrogen bond between two waters, step by step in the kernel"
+ },
+ "when": "The basis is STO-3G, declared. The energies are exact in it and nowhere else, and the nuclei stand still. Each step is the difference of two energies of the pair, each state allowed one thing more than the one before. The split is this decomposition's, and another draws the line between the last two elsewhere. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "85e7181bb75c855eba5957657622267c746f159eb2752d32fb17828c2a65d23a"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/pair_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4e93ac2886b476d05152daccd8af4430db718025a204145b0453370ba3409601"
+    },
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f engine/kernel/kernel_s4p.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.pair.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pair.bond"
+   },
+   "how": "the pair's energies"
+  }
+ ],
+ "wrong_if": "p_step on these bytes, read again at this pair, gives another step.",
+ "numbers": [
+  {
+   "name": "the clouds as they stand",
+   "value": "-6.927",
+   "unit": "thousandths of a hartree"
+  },
+  {
+   "name": "the walls",
+   "value": "12.095",
+   "unit": "thousandths of a hartree"
+  },
+  {
+   "name": "each cloud bending",
+   "value": "-1.311",
+   "unit": "thousandths of a hartree"
+  },
+  {
+   "name": "an electron crossing",
+   "value": "-9.337",
+   "unit": "thousandths of a hartree"
+  },
+  {
+   "name": "the whole",
+   "value": "-5.480",
+   "unit": "thousandths of a hartree"
+  }
+ ],
+ "native": {
+  "id": "PAIR.md, section 1",
+  "label": "the four states and the law's columns"
+ }
+}

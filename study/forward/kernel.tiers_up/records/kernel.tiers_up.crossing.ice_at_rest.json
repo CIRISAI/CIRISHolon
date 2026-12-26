@@ -1,0 +1,81 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.crossing.ice_at_rest",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T00:04:38+00:00",
+ "says": "The kernel's own water holds an ice lattice together at 42.87 kJ/mol a molecule. The energy is lowest at a density of 0.902 g/cm³.",
+ "about": {
+  "what": "model",
+  "name": "ice of the kernel's own water, at rest"
+ },
+ "when": "The numbers of the law come from pairs of waters that the kernel solved in the minimal basis STO-3G, which is declared. The pairs stand at the places of the engine's record. Each molecule is rigid, and two molecules act on each other at a time. The molecules stand at rest on the bench's lattice of ice, whose three sides grow together. A molecule inside the ice is read, ten cells less five. The density is by the masses the closed sets count, 18 a molecule. Nothing moves, so this is no ice at a temperature. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8e929a5e98a4f6a84fb15eace21bf74446f6ce9923f31ac778a1b11482585f3a"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 study/forward/kernel.tiers_up/evidence/crossing_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1f973b4a9bf925daeb67baff24e41fd09aa58d93c7fa3e1ff8e23faf21c6534c"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/kernel_s5x.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.crossing.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.crossing.bond"
+   },
+   "how": "the bond that holds it"
+  }
+ ],
+ "wrong_if": "The same lattice on these bytes has a lower energy at another side between 21 and 24 Å.",
+ "numbers": [
+  {
+   "name": "energy a molecule inside",
+   "value": "-42.868",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "density",
+   "value": "0.9023",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "side of the cell",
+   "value": "22.555",
+   "unit": "Å"
+  },
+  {
+   "name": "volume a molecule",
+   "value": "33.125",
+   "unit": "Å³"
+  }
+ ],
+ "native": {
+  "id": "BENCH.md, R1",
+  "label": "the lattice, at rest"
+ }
+}

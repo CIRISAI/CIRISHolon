@@ -23,20 +23,20 @@ law 0, by l_law(0, 0) from the bank's record 0: TIP3P, Jorgensen et al. 1983: de
   kind 5, O-O: no row
   kind 5, H-O: no row
   kind 5, H-H: no row
-law 1, by l_law(1, 0) from the bank's record 1: the tier's record; l_digest 0x5c68057d0e20f150, the program's own 0x5c68057d0e20f150
+law 1, by l_law(1, 0) from the bank's record 1: the tier's record; l_digest 0xcb64dc4b5fe74605, the program's own 0xcb64dc4b5fe74605
   unit_e                      2625.499639479163       0x40a482ffd0beed97  kJ/mol           conformance/water_observatory/compare0/references.json hartree_kj_per_mol; holon-render BOHR_ANGSTROM
   unit_l                      0.529177210903          0x3fe0ef050bd3bd7a  angstrom         conformance/water_observatory/compare0/references.json hartree_kj_per_mol; holon-render BOHR_ANGSTROM
-  charge of O                 -0.46276074423023594    0xbfdd9ddf3d95dae0  e                kernel_s4e.wasm's e_charge (briefs/EXACT.md)
-  charge of H                 0.23138037211511797     0x3fcd9ddf3d95dae0  e                kernel_s4e.wasm's e_charge (briefs/EXACT.md)
+  charge of O                 -0.4627607134408177     0xbfdd9ddf1c86862e  e                kernel_s4e.wasm's e_charge (briefs/EXACT.md)
+  charge of H                 0.23138035672040885     0x3fcd9ddf1c86862e  e                kernel_s4e.wasm's e_charge (briefs/EXACT.md)
   mass of site 0, O           16                      0x4030000000000000  u                the count of closed sets (briefs/NUCLEUS.md), 16, 1, 1
   mass of site 1, H           1                       0x3ff0000000000000  u                the count of closed sets (briefs/NUCLEUS.md), 16, 1, 1
   mass of site 2, H           1                       0x3ff0000000000000  u                the count of closed sets (briefs/NUCLEUS.md), 16, 1, 1
   mass of the molecule        18                      0x4032000000000000  u                the count of closed sets (briefs/NUCLEUS.md), 16, 1, 1
-  O-H                         1.0284949838352335      0x3ff074b727fac20e  angstrom         kernel_s4e.wasm's arm of water (briefs/EXACT.md)
-  O-H, the second             1.0284949838352335      0x3ff074b727fac20e  angstrom         kernel_s4e.wasm's arm of water (briefs/EXACT.md)
-  H-H                         1.5377109619312077      0x3ff89a76cf431fb2  angstrom         kernel_s4e.wasm's arm of water (briefs/EXACT.md)
-  sinh, half the angle        0.7475539434315566      0x3fe7ebf63f61198e                   kernel_s4e.wasm's arm of water (briefs/EXACT.md)
-  cosh, half the angle        0.6642011003152051      0x3fe54122aa7a45ce                   kernel_s4e.wasm's arm of water (briefs/EXACT.md)
+  O-H                         1.0284950741145802      0x3ff074b74036b51e  angstrom         kernel_s4e.wasm's arm of water (briefs/EXACT.md)
+  O-H, the second             1.0284950741145802      0x3ff074b74036b51e  angstrom         kernel_s4e.wasm's arm of water (briefs/EXACT.md)
+  H-H                         1.5377113191366247      0x3ff89a772f2617d9  angstrom         kernel_s4e.wasm's arm of water (briefs/EXACT.md)
+  sinh, half the angle        0.7475540514671026      0x3fe7ebf679616468                   kernel_s4e.wasm's arm of water (briefs/EXACT.md)
+  cosh, half the angle        0.6642009787218928      0x3fe5412269329d76                   kernel_s4e.wasm's arm of water (briefs/EXACT.md)
   the step, dt                0.0025                  0x3f647ae147ae147b  ps               declared, a word of the record
   field p0, coul (E L)        1389.3545764464154      0x4095b56b16168525  kJ/mol angstrom  conformance/water_observatory/compare0/references.json hartree_kj_per_mol; holon-render BOHR_ANGSTROM
   field p1, the cut           7.408480952642          0x401da248d4b28b96  angstrom         conformance/water_observatory/liquid2/door.json, LIQUID1_AMENDMENT_2.md: 14 and 12 bohr, declared

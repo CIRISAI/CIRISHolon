@@ -1,0 +1,22 @@
+the fit of the contact's function, 136 numbers: 33 ms for the first call, 34 ms for the median of five more
+  456 pairs; rate 0.5 a bohr, ridge 1e-7; the weighted error 0.247 kJ/mol at the pairs, 0.433 on each pair left out
+  the 282 bound pairs left out: 0.319 kJ/mol; and by where the pairs come from, solved by the kernel: left out, by its weight; at the pairs, without it; law 2 there
+      65 the engine's record            0.362   0.723   5.506
+      80 visited under earlier laws     0.434   0.619  32.948
+     160 most doubt                     0.565   0.855  17.610
+      30 before a fall                  0.280   0.639   6.715
+       1 the law's lowest               0.151   0.121   2.397
+     120 visited by the law             0.266   0.193   1.796
+  the law's lowest pair, the oxygens 2.784 angstrom apart: -21.76 kJ/mol exact, -21.64 by the law, -21.61 with it left out, -24.16 by law 2
+  the pair that x_fit holds out, the oxygens 2.700 angstrom apart: -7.21 kJ/mol exact, -7.24 by the law, -7.40 with it left out, -13.99 by law 2
+  the 78 pairs that the trial's walks visited afterwards, in no fit: the law within 0.288, the largest miss 1.64; law 2 reads them within 1.492, the largest miss 5.35
+  39 pairs have no contact inside the cut of 8 bohr: the field and the walls alone read them within 0.062 kJ/mol
+  the error of a pair left out over the grid, kJ/mol: a row a rate, a column a ridge
+    rate    1e-10    1e-9    1e-8    1e-7    1e-6    1e-5
+    0.4     0.461   0.457   0.444   0.437   0.464   0.546
+    0.5     0.487   0.481   0.458   0.433   0.444   0.515
+    0.6     0.533   0.524   0.490   0.445   0.446   0.527
+    0.7     0.599   0.586   0.533   0.459   0.456   0.557
+    0.8     0.670   0.651   0.574   0.473   0.476   0.600
+    0.9     0.735   0.714   0.612   0.494   0.518   0.651
+    1.0     0.813   0.781   0.647   0.537   0.591   0.708

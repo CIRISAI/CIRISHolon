@@ -10,8 +10,10 @@
 
 use super::*;
 use crate::atom4::exp_k;
+use crate::exact4::Exact4;
 use crate::{closed3, nucleus3};
 use holon_render::waterbox::BOHR_ANGSTROM;
+use std::sync::OnceLock;
 
 /// The seam's kind (B6): two exponentials under one switch.
 pub const SEAM: i32 = 5;
@@ -68,9 +70,17 @@ pub fn shape_engine() -> Shape {
     }
 }
 
-/// Record 1's shape and charge. This one line names the solve.
+/// Record 1's shape and charge: the kernel's own solve of ten electrons (`EXACT.md`), Newton's steps from (1.5, 1.0)
+/// bohr. These are `kernel_s4e.wasm`'s doubles, which `exact4` holds bit for bit.
 pub fn shape() -> Shape {
-    shape_engine()
+    static WATER: OnceLock<Shape> = OnceLock::new();
+    *WATER.get_or_init(|| {
+        let mut k = Exact4::new();
+        assert_eq!(k.bent(8, 16, 1, 1, 1.5, 1.0), 1, "the solve finds no water: code {}", k.head.why);
+        let [x, z] = k.head.arm;
+        let arm = ((x * x) + (z * z)).sqrt();
+        Shape { arm, sine: x / arm, cosine: z / arm, charge: k.head.charge }
+    })
 }
 
 // ------------------------------------------------------------------------------------------- the record's files
@@ -367,7 +377,8 @@ impl Table5l {
 #[derive(Clone, Debug)]
 pub struct Laws {
     now: i32,
-    off: i32,
+    /// `cross` writes the nine bits of `x_law`'s mask here.
+    pub(super) off: i32,
     refusals: i32,
     why: i32,
     mo: f64,

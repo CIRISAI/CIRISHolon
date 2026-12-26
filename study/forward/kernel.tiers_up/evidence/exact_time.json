@@ -1,0 +1,25 @@
+{
+ "module_sha256": "79f9cb0e32a920b299c55bd60ae3a63450bf6295040b01540feb17e4bac5e139",
+ "solve": {
+  "rounds": 25,
+  "calls": 1,
+  "median_ms": 0.4011019999999803,
+  "lowest_ms": 0.3587089999999762,
+  "highest_ms": 2.464336000000003,
+  "load_average": 4.31
+ },
+ "shape": {
+  "rounds": 5,
+  "calls": 1,
+  "median_ms": 20.229203000000012,
+  "lowest_ms": 18.89601300000001,
+  "highest_ms": 32.552234,
+  "load_average": 4.31
+ },
+ "processor": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "processors": 4,
+ "system": "linux x64",
+ "node": "v22.24.0",
+ "processes": 1,
+ "day": "2026-12-25"
+}

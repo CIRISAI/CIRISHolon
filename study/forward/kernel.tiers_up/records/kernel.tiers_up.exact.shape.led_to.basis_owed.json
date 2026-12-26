@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.exact.shape.led_to.basis_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.exact.shape"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.exact.basis_owed"
+ },
+ "because": "The shape stands off the measured molecule's, and the basis is what is declared in it."
+}

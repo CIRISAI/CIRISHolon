@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.crossing.crossing_trial.constants_owed.led_to.fit",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.crossing_trial.constants_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.crossing.fit"
+ },
+ "because": "The question asked which constants come out when the kernel fits them on pairs it has solved itself, and these are they."
+}

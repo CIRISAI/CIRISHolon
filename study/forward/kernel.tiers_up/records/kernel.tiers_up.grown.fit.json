@@ -1,0 +1,103 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.grown.fit",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T01:03:21+00:00",
+ "says": "One call of the kernel forms its law of water from 456 pairs of waters that the kernel solved itself: one function of a hydrogen's contact with an oxygen, 136 numbers. A pair left out of the fit is read within 0.43 kJ/mol.",
+ "about": {
+  "what": "model",
+  "name": "the kernel's own law of water, grown from the pairs its walks visit"
+ },
+ "when": "The pairs are exact in the minimal basis STO-3G, which is declared, and the law is that basis's. The error is a root mean square by the fit's own weight, 1 for a bound pair and less for one pushed apart. Over the bound pairs it is 0.32. The function takes what the field and the walls leave. Its form, its cut and the grid of its two scales are declared. By where they come from the pairs are: the engine's record, 65; visited under earlier laws, 80; most doubt, 160; before a fall, 30; the law's lowest, 1; visited by the law, 120. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e3fe8acbdc5efc20b60d5fc9411aa85200809b7c8702221ef63b9969f53be951"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/grown_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "52e02ab25ddcf9a26536b50175aaf441c230ed102868d5b292888c6dd0545517"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/kernel_s5y.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.grown.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pair.record"
+   },
+   "how": "the solve of a pair"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.crossing.fit"
+   },
+   "how": "the walls that the function stands on"
+  }
+ ],
+ "wrong_if": "y_fit, run again on these bytes, or a second arithmetic on the same pairs, reads another error on the pairs left out.",
+ "numbers": [
+  {
+   "name": "error of a pair left out",
+   "value": "0.433",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the same over the bound pairs",
+   "value": "0.319",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "error at the pairs",
+   "value": "0.247",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "pairs",
+   "value": "456",
+   "unit": "pairs"
+  },
+  {
+   "name": "numbers of the function",
+   "value": "136",
+   "unit": "numbers"
+  },
+  {
+   "name": "the function's rate",
+   "value": "0.5",
+   "unit": "one over bohr"
+  },
+  {
+   "name": "the ridge",
+   "value": "0.0000001",
+   "unit": "of 1"
+  }
+ ],
+ "native": {
+  "id": "GROWN.md, Y3",
+  "label": "the fit"
+ }
+}

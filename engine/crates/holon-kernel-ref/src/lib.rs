@@ -40,6 +40,18 @@ pub mod water5q;
 // S5l's scripts on the law of the window's molecule, water5::law (kernel/briefs/LAW.md, B11 and B12).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod water5l;
+// S5x's scripts on the crossing of a pair of molecules, water5::cross (kernel/briefs/CROSSING.md, B9).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod water5x;
+// S5y's scripts on the function of a hydrogen's contact, water5::poly5 (kernel/briefs/GROWN.md, B8).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod water5y;
+/// The exact solve of a molecule's electrons (`kernel/briefs/EXACT.md`); it uses atom4's exponential, so the same cfg.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod exact4;
+// S4p (kernel/briefs/PAIR.md): two molecules solved together, on S4e's integrals.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod pair4;
 // BARRINGTON-4 and -5 amendment 1: the twins' transcendentals (uses atom4 and loop1).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod bk_trig;

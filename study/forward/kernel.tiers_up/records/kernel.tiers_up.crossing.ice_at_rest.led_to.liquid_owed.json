@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.crossing.ice_at_rest.led_to.liquid_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.crossing.ice_at_rest"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.crossing.liquid_owed"
+ },
+ "because": "The lattice holds at rest, and the bench reads it in motion."
+}

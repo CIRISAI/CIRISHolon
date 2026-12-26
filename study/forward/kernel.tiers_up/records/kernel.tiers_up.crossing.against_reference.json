@@ -1,0 +1,109 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.crossing.against_reference",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T00:04:38+00:00",
+ "says": "Over the 39 of the record's pairs that the reference water MB-pol binds, the kernel's own law stands 5.0 kJ/mol from it. The exact answer in the declared basis stands 4.5.",
+ "about": {
+  "what": "model",
+  "name": "the kernel's own water beside a reference water"
+ },
+ "when": "The two numbers are root mean squares. MB-pol is another group's potential, fitted to CCSD(T) energies of two waters, and is no measurement. All three are read at the record's own molecule, whose arm and angle are the declared basis's. The exact answer's distance is the basis's own. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8e929a5e98a4f6a84fb15eace21bf74446f6ce9923f31ac778a1b11482585f3a"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 study/forward/kernel.tiers_up/evidence/crossing_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1f973b4a9bf925daeb67baff24e41fd09aa58d93c7fa3e1ff8e23faf21c6534c"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/kernel_s5x.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.crossing.bits"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "615ccc2e8c4797a5745b9a3d6a93972e912dc330d1e91b6f09ff27da8d0a76fc"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 conformance/water_observatory/compare0/served.json"
+   },
+   "how": "the engine's record: its seven columns and the exact answer a pair"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "894f19eb92dad80f425216ab11f056ea790e8ac00f7389fc57e2662c91325ffd"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 conformance/water_observatory/compare0/references.json"
+   },
+   "how": "MB-pol at the same pairs"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "67bea58c558d0c2836f2ee2f207ef046a31834fe53e820472bc1f9601339a1ae"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 conformance/water_observatory/COMPARE0_PREREG.md"
+   },
+   "how": "what MB-pol is fitted to"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.crossing.seven_columns"
+   }
+  }
+ ],
+ "wrong_if": "The same root mean squares, formed again from these two files, read otherwise.",
+ "numbers": [
+  {
+   "name": "the kernel's own law, root mean square",
+   "value": "4.95",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the exact answer in the basis, root mean square",
+   "value": "4.51",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "pairs that the reference binds",
+   "value": "39",
+   "unit": "pairs",
+   "out_of": "65"
+  }
+ ],
+ "native": {
+  "id": "CROSSING.md, section 6",
+  "label": "what is not claimed"
+ }
+}

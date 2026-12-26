@@ -1,0 +1,66 @@
+{
+ "reads": "engine/kernel/kernel_s5y.wasm",
+ "module_sha256": "52e02ab25ddcf9a26536b50175aaf441c230ed102868d5b292888c6dd0545517",
+ "fit": {
+  "source": 1,
+  "pairs": 456,
+  "numbers": 136,
+  "rate_one_over_bohr": 0.5,
+  "ridge": 1e-7,
+  "at_the_pairs_kj_mol": 0.2467911886403917,
+  "left_out_kj_mol": 0.432932030070151,
+  "kinds": [
+   {
+    "name": "the engine's record",
+    "pairs": 65
+   },
+   {
+    "name": "visited under earlier laws",
+    "pairs": 80
+   },
+   {
+    "name": "most doubt",
+    "pairs": 160
+   },
+   {
+    "name": "before a fall",
+    "pairs": 30
+   },
+   {
+    "name": "the law's lowest",
+    "pairs": 1
+   },
+   {
+    "name": "visited by the law",
+    "pairs": 120
+   }
+  ],
+  "bound_left_out_kj_mol": 0.319093591855748
+ },
+ "visited": {
+  "pairs": 120,
+  "formed_on": 336,
+  "law3_rms_kj_mol": 0.466463478088234,
+  "law3_largest_kj_mol": 1.4458984604614535,
+  "law2_rms_kj_mol": 1.8203553165627018,
+  "law2_largest_kj_mol": 10.213891982274562
+ },
+ "record_pairs": {
+  "pairs": 65,
+  "law3_rms_kj_mol": 0.7492471742492554,
+  "law2_rms_kj_mol": 5.4386662832665955
+ },
+ "bond": {
+  "r": 2.8838476832345084,
+  "e": -14.530014634613003,
+  "inside": true
+ },
+ "ice_at_rest": {
+  "side_angstrom": 22.69497440517326,
+  "energy_inside_kj_mol": -38.466368310156945,
+  "volume_angstrom3": 33.74414812917693,
+  "mass_u": 18,
+  "density_g_cm3": 0.8857744191587715
+ },
+ "day": "2026-12-26"
+}

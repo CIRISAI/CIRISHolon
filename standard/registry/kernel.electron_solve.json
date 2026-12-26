@@ -1,0 +1,424 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.electron_solve",
+  "name": "a molecule's electrons, solved whole in the kernel",
+  "plain": "S4e takes nuclei, sets them at points in space, and finds the lowest state of all their electrons at once. No electron is averaged over another, and no part of their repulsion is left out. In the basis it is given the energy is exact. From three nuclei it finds water's shape and the charge that gives back its dipole. Those numbers go up to the law of the molecule. The basis is small and declared, and it is what holds the shape off the measured one.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "up to ten nuclei and ten orbitals of the declared basis, with the lowest state of all their electrons, its energy, its density and its dipole",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s4e.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.nucleus_count",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S4E_RESULTS.md",
+      "quote": "**The kernel solves a molecule's electrons itself.** It takes nuclei built from closed sets of words, sets them at points in space, and finds the lowest state of all their electrons at once, over every way they fill the orbitals."
+    },
+    {
+      "path": "engine/kernel/S4E_RESULTS.md",
+      "quote": "In the basis it is given, STO-3G, the energy is exact."
+    },
+    {
+      "path": "engine/kernel/S4E_RESULTS.md",
+      "quote": "**Water's shape and its charge come out of its three nuclei.**"
+    },
+    {
+      "path": "engine/kernel/S4E_RESULTS.md",
+      "quote": "The solve is exact in its basis, so the basis owes all three."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the counts, the state, the density and the readings that stand after a call"
+    },
+    {
+      "id": "energy",
+      "reads": "the energy of the lowest state"
+    },
+    {
+      "id": "shape",
+      "reads": "water's arm, its angle and the charge of a hydrogen, found from its three nuclei"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/EXACT.md",
+            "quote": "the module equals the pins at every record of every script"
+          },
+          "budget": {
+            "quantity": "a call's return, the counts, the energies, the dipole, the trace, the shape, the slopes, the charge, the two refusal words and nine digests of whole stages, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4e.json, by holon-kernel-ref's examples/pin4e.rs)",
+            "over": "every call of the brief's six scripts: 918 records of 30 fields"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "energy/engine",
+      "readers": [
+        {
+          "id": "engine",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/EXACT.md",
+            "quote": "against the engine's own solve the energies of `atoms`, LiH, HF, N2 and `many` agree within 1e-9 hartree"
+          },
+          "budget": {
+            "quantity": "the energy of an atom or a molecule less the engine's own solve of it in the same basis, hartree, the largest size of 19",
+            "bound": 1e-09,
+            "unit": "absolute"
+          },
+          "reads": [
+            "energy"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "energy/matrix",
+      "readers": [
+        {
+          "id": "matrix",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/EXACT.md",
+            "quote": "no state lies lower by 1e-9: the matrix less that energy has no negative pivot"
+          },
+          "budget": {
+            "quantity": "the energy of the state less the energy the gate's own whole matrix gives it, hartree, the largest size of water, LiH, HF, NH2 and CH2, where no state of that matrix lies 1e-9 lower",
+            "bound": 1e-09,
+            "unit": "absolute"
+          },
+          "reads": [
+            "energy"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "shape/stationary",
+      "readers": [
+        {
+          "id": "stationary",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/EXACT.md",
+            "quote": "the gate's own slopes at that point, at a step of `2^-7`, are under 1e-8"
+          },
+          "budget": {
+            "quantity": "the slope of water's energy at the shape it finds, along the two coordinates of a hydrogen, hartree a bohr, the larger size",
+            "bound": 1e-08,
+            "unit": "absolute"
+          },
+          "reads": [
+            "shape"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/EXACT.md",
+            "quote": "the module equals the pins at every record of every script"
+          },
+          "budget": {
+            "quantity": "a call's return, the counts, the energies, the dipole, the trace, the shape, the slopes, the charge, the two refusal words and nine digests of whole stages, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4e.json, by holon-kernel-ref's examples/pin4e.rs)",
+            "over": "every call of the brief's six scripts: 918 records of 30 fields"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "engine",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/EXACT.md",
+            "quote": "against the engine's own solve the energies of `atoms`, LiH, HF, N2 and `many` agree within 1e-9 hartree"
+          },
+          "budget": {
+            "quantity": "the energy of an atom or a molecule less the engine's own solve of it in the same basis, hartree, the largest size of 19",
+            "bound": 1e-09,
+            "unit": "absolute"
+          },
+          "reads": [
+            "energy"
+          ]
+        },
+        {
+          "id": "matrix",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/EXACT.md",
+            "quote": "no state lies lower by 1e-9: the matrix less that energy has no negative pivot"
+          },
+          "budget": {
+            "quantity": "the energy of the state less the energy the gate's own whole matrix gives it, hartree, the largest size of water, LiH, HF, NH2 and CH2, where no state of that matrix lies 1e-9 lower",
+            "bound": 1e-09,
+            "unit": "absolute"
+          },
+          "reads": [
+            "energy"
+          ]
+        },
+        {
+          "id": "stationary",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/EXACT.md",
+            "quote": "the gate's own slopes at that point, at a step of `2^-7`, are under 1e-8"
+          },
+          "budget": {
+            "quantity": "the slope of water's energy at the shape it finds, along the two coordinates of a hydrogen, hartree a bohr, the larger size",
+            "bound": 1e-08,
+            "unit": "absolute"
+          },
+          "reads": [
+            "shape"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S4e on its own module, in the basis STO-3G, whose numbers are declared; S3's ten nuclei, hydrogen-1 to neon-20, at rest; ten orbitals and ten nuclei or fewer; the brief's six scripts; the runs of 2026-12-25 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4E_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "c2a18c0e71f42e83476ceb992a5468d581f35c0fa43b8ac09cff78fba2356b09"
+          },
+          "quote": "equal to the referee's pins at 918 records of six scripts, 30 fields a record, nine of them digests of whole stages"
+        },
+        {
+          "gate": "the kernel, S4e: the committed kernel_s4e.wasm meets the referee's pins (pins4e.sha256; S4e 8 gates, X9 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "energy/engine",
+        "of": "reader",
+        "reader": "engine"
+      },
+      "bound": {
+        "value": 9.7e-13,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4E_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "c2a18c0e71f42e83476ceb992a5468d581f35c0fa43b8ac09cff78fba2356b09"
+          },
+          "quote": "the energies of 19 atoms and molecules are the engine's own solve's, 9.7e-13 hartree off at the most"
+        },
+        {
+          "gate": "the kernel, S4e: the committed kernel_s4e.wasm meets the referee's pins (pins4e.sha256; S4e 8 gates, X9 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "energy/matrix",
+        "of": "reader",
+        "reader": "matrix"
+      },
+      "bound": {
+        "value": 1.4e-13,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4E_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "c2a18c0e71f42e83476ceb992a5468d581f35c0fa43b8ac09cff78fba2356b09"
+          },
+          "quote": "water of 441 determinants, LiH of 225, HF of 36, NH2 of 735, CH2 of 1,225: the energy 1.4e-13 hartree off at the most, the residual 1.4e-11 at the most, every pivot over 0"
+        },
+        {
+          "gate": "the kernel, S4e: the committed kernel_s4e.wasm meets the referee's pins (pins4e.sha256; S4e 8 gates, X9 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "shape/stationary",
+        "of": "reader",
+        "reader": "stationary"
+      },
+      "bound": {
+        "value": 7.5e-11,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4E_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "c2a18c0e71f42e83476ceb992a5468d581f35c0fa43b8ac09cff78fba2356b09"
+          },
+          "quote": "the gate's own slopes at the shape are −1.2e-11 and 7.5e-11 hartree a bohr, against a bar of 1e-8"
+        },
+        {
+          "gate": "the kernel, S4e: the committed kernel_s4e.wasm meets the referee's pins (pins4e.sha256; S4e 8 gates, X9 a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants4e.mjs, each one edit of the module's text; a fault is caught when any test is red",
+      "planted": 39,
+      "caught": 39,
+      "evidence": [
+        {
+          "path": "engine/kernel/S4E_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "c2a18c0e71f42e83476ceb992a5468d581f35c0fa43b8ac09cff78fba2356b09"
+          },
+          "quote": "`node plants4e.mjs`, 39 of 39 caught, in two runs."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "arm": {
+      "value": 1.943574011,
+      "unit": "bohr",
+      "source": {
+        "path": "engine/kernel/S4E_RESULTS.md",
+        "quote": "The arm is 1.943574011 bohr, the angle between the arms is 96.75789 degrees"
+      }
+    },
+    "angle": {
+      "value": 96.75789,
+      "unit": "degrees",
+      "source": {
+        "path": "engine/kernel/S4E_RESULTS.md",
+        "quote": "The arm is 1.943574011 bohr, the angle between the arms is 96.75789 degrees"
+      }
+    },
+    "charge_of_a_hydrogen": {
+      "value": 0.231380357,
+      "unit": "e",
+      "source": {
+        "path": "engine/kernel/S4E_RESULTS.md",
+        "quote": "the charge of a hydrogen is 0.231380357 e"
+      }
+    },
+    "energy_of_water": {
+      "value": -75.023291531288,
+      "unit": "hartree",
+      "source": {
+        "path": "engine/kernel/S4E_RESULTS.md",
+        "quote": "| water's energy at the engine's pin, hartree | −75.023291531288 |"
+      }
+    },
+    "one_solve": {
+      "value": 0.35,
+      "unit": "ms",
+      "source": {
+        "path": "engine/kernel/S4E_RESULTS.md",
+        "quote": "One solve of water from its nuclei takes 0.35 ms, and its whole shape, 56 solves, takes 22.5 ms."
+      }
+    },
+    "arm_over_the_measured": {
+      "value": 7.45,
+      "unit": "%",
+      "source": {
+        "path": "engine/kernel/S4E_RESULTS.md",
+        "quote": "| the arm | 1.943574 bohr, 1.02850 Å | 1.8088 bohr, 0.9572 Å | +7.45% |"
+      }
+    },
+    "records_equal_to_the_referee": {
+      "value": 918,
+      "unit": "records",
+      "source": {
+        "path": "engine/kernel/S4E_RESULTS.md",
+        "quote": "equal to the referee's pins at 918 records of six scripts, 30 fields a record"
+      }
+    }
+  },
+  "not_claimed": [
+    "An energy outside the declared basis. STO-3G gives each orbital of an atom one shape of one size, and its numbers are declared.",
+    "Water's measured shape and dipole. The arm stands 7.45% over the measured one, the angle 7.76 degrees under it and the dipole 18.1% under it.",
+    "Nuclei that move. They stand still while the electrons are solved.",
+    "A charge at an atom. The charge is the one number a site that gives back the molecule's dipole.",
+    "Two molecules at once, more than ten orbitals, an element past neon, or a property of liquid water."
+  ],
+  "owed": [
+    "A basis whose numbers come from the tier below, or one large enough that its shape no longer moves.",
+    "The pair of molecules, solved the same way, which the molecule's law is read from."
+  ]
+}

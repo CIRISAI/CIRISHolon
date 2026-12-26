@@ -1,0 +1,23 @@
+the fit on trial, by node form.mjs from pairs.json
+
+456 pairs: 65 the engine's record, 80 visited under earlier laws, 160 most doubt, 30 before a fall, 1 the law's lowest, 120 visited by the law
+136 numbers; rate 0.5 a bohr, ridge 1e-7; the weighted error of a pair left out 0.433 kJ/mol, 0.437 at 0.4 and 0.473 at 0.8 with the ridge 1e-7
+the 282 bound pairs: 0.197 at the pairs, 0.319 left out
+numbers formed on the 336 pairs before the last walks (rate 0.5, ridge 1e-7) read the 120 pairs those walks visited within 0.301 kJ/mol, the largest miss 1.31
+21 of them have no contact inside the cut: field and walls alone miss by 0.055
+the numbers of all 456 pairs read the 78 pairs their own walks visited afterwards within 0.288 kJ/mol, the largest miss 1.64
+  oxygens 0 to 2.75 angstrom apart: 16 pairs, -12.5 kJ/mol in the mean; within 0.479, -0.216 in the mean
+  oxygens 2.75 to 3.1 angstrom apart: 16 pairs, -12.9 kJ/mol in the mean; within 0.292, 0.107 in the mean
+  oxygens 3.1 to 3.6 angstrom apart: 16 pairs, -6.1 kJ/mol in the mean; within 0.201, -0.023 in the mean
+  oxygens 3.6 to 4.5 angstrom apart: 15 pairs, -0.9 kJ/mol in the mean; within 0.219, 0.085 in the mean
+  oxygens 4.5 to 6 angstrom apart: 15 pairs, -0.1 kJ/mol in the mean; within 0.075, 0.036 in the mean
+
+read by a copy of the S5x module whose term reads the function, all four contacts added, the same numbers
+
+the bond, linear_R2.9 drawn apart: -14.530 kJ/mol at 2.8839 angstrom; the engine's exact answers beside it: -11.342 at 2.7, -14.388 at 2.9, -12.490 at 3.1
+the lowest pair: 60 seeded descents from under 30 kJ/mol end in one place, O-O 2.782 angstrom; under the numbers of 335 pairs it read -21.455 kJ/mol, and solved after that -21.758
+placed at random, 20,000 a shell, the least energy: 1.6 to 1.8 angstrom 185.8 kJ/mol, 1.8 to 2.0 83.8, to 2.1 47.0, to 2.2 24.3, to 2.3 12.6, to 2.4 4.5; from 2.4 to 2.5 -3.2, to 2.6 -12.8, to 2.8 -19.5, to 3.2 -21.3, to 4 -12.5, to 6 -4.0
+the drift at 2.5 fs, 600 molecules, 10 ps free after 20 ps in a bath: 6.2e-4 kJ/mol a molecule a ps with error 8.2e-4 after 500 K, -5.6e-4 with 7.9e-4 at 300 K, 8.8e-4 with 9.0e-4 at 240 K
+a step of 600 molecules 2.88 ms, law 2's 3.42, one process on a machine shared with other work; with a cut of 10 bohr 5.13
+the slab at no pressure: at 300 K -13.4 kJ/mol a molecule and 0.34 to 0.45 g/cm3 in its middle half; at 240 K -24.4 and 0.80; the ice at rest -38.5 and 0.887
+the same form fitted on 336 pairs reads the 120 pairs its walks visited, by the distance of the oxygens: under 2.75 angstrom within 0.47 kJ/mol, to 3.1 0.35, to 3.6 0.33, to 4.5 0.32, to 6.0 0.26 (the pass's field, with its cut); law 2 reads them within 3.34, 1.66, 1.55, 0.44 and 0.26, 1.82 over all

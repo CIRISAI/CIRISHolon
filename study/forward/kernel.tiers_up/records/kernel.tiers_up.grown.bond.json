@@ -1,0 +1,98 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.grown.bond",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T01:03:21+00:00",
+ "says": "Under its grown law the kernel holds two waters together by 14.53 kJ/mol, with their oxygens 2.884 Å apart.",
+ "about": {
+  "what": "model",
+  "name": "two waters under the kernel's grown law"
+ },
+ "when": "The pairs are exact in the minimal basis STO-3G, which is declared, and the law is that basis's. Each molecule is rigid, and two molecules act on each other at a time. One pair of the engine's record, linear_R2.9, is drawn along the line of its oxygens with its orientation held. Over the record's 65 pairs the grown law stands 0.75 kJ/mol from the exact answers and the law of seven columns 5.44, as root mean squares. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e3fe8acbdc5efc20b60d5fc9411aa85200809b7c8702221ef63b9969f53be951"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/grown_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "52e02ab25ddcf9a26536b50175aaf441c230ed102868d5b292888c6dd0545517"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/kernel_s5y.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.grown.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.grown.fit"
+   }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.pair.bond"
+   },
+   "how": "the exact answer at 2.9 Å"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "615ccc2e8c4797a5745b9a3d6a93972e912dc330d1e91b6f09ff27da8d0a76fc"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 conformance/water_observatory/compare0/served.json"
+   },
+   "how": "the engine's record"
+  }
+ ],
+ "wrong_if": "The same walk on these bytes reads another least energy or another distance.",
+ "numbers": [
+  {
+   "name": "least energy",
+   "value": "-14.530",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "oxygens apart",
+   "value": "2.8838",
+   "unit": "Å"
+  },
+  {
+   "name": "the record's pairs, root mean square",
+   "value": "0.75",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the same by the law of seven columns",
+   "value": "5.44",
+   "unit": "kJ/mol"
+  }
+ ],
+ "native": {
+  "id": "GROWN.md, section 2",
+  "label": "the bond"
+ }
+}

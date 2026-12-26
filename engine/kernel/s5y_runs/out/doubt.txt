@@ -1,0 +1,10 @@
+the 12 pairs of most doubt, one by one, among 6000 placements, seed 14, the oxygens 2.25 to 5.85 angstrom apart, the field and the walls under 120 kJ/mol
+  y_doubt of the first 6.74e+0, of the last 1.57e+0
+  12 pairs solved by kernel_s4p.wasm, sha-256 4e93ac2886b476d0, in 11 s by 4 processes
+  the law's energy, the field without its cut, less the exact one:
+  oxygens 0 to 2.75 angstrom apart: 9 pairs, 4.4 kJ/mol in the mean; the law within 0.880, 0.093 in the mean; law 2 within 16.371
+  oxygens 2.75 to 3.1 angstrom apart: 3 pairs, -0.4 kJ/mol in the mean; the law within 0.597, -0.342 in the mean; law 2 within 1.862
+  the law stood within 0.819 kJ/mol rms of the 12 pairs before it saw them, the largest miss 1.46; law 2 reads them within 14.208, the largest miss 44.46
+  the fit before: 456 pairs; rate 0.5 a bohr, ridge 1e-7; the weighted error 0.247 kJ/mol at the pairs, 0.433 on each pair left out
+  the fit now: 468 pairs; rate 0.5 a bohr, ridge 1e-7; the weighted error 0.251 kJ/mol at the pairs, 0.426 on each pair left out
+  the map is in pairs.json, for the example map5y with --pairs and --source 1

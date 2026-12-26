@@ -1,0 +1,113 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.grown.fresh",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T01:03:21+00:00",
+ "says": "The kernel walks its own water, picks 60 pairs that the walk visits, reads each by its law and then solves it exactly. The law stands within 0.267 kJ/mol of the answers, which it had not seen.",
+ "about": {
+  "what": "model",
+  "name": "the kernel's own law on a new walk"
+ },
+ "when": "The pairs are exact in the minimal basis STO-3G, which is declared, and the law is that basis's. The error is a root mean square, and a quarter of kT at 293 K is 0.61. The walk is 30 ps of 600 molecules, and the pairs are drawn alike from five shells of the oxygens' distance up to 6 Å. One round is one walk. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "62fc797c2a0221dd1e05b2427cad756c5eb225a06a57036231905568bcf01b50"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/s5y_runs/out/walk.txt"
+   },
+   "how": "the round's log"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "98b2605a4604efa1b770e7ca0da2012bdb61abba6a078e6985cbf43a89069110"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/grow5y.mjs"
+   },
+   "how": "the loop"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "52e02ab25ddcf9a26536b50175aaf441c230ed102868d5b292888c6dd0545517"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/kernel_s5y.wasm"
+   },
+   "how": "the module that walked"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4e93ac2886b476d05152daccd8af4430db718025a204145b0453370ba3409601"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/kernel_s4p.wasm"
+   },
+   "how": "the module that solved"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.grown.fit"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pair.bits"
+   },
+   "how": "the solve against its referee"
+  }
+ ],
+ "wrong_if": "grow5y.mjs --walk, run again on these bytes, or with another seed, reads an error over 0.61.",
+ "numbers": [
+  {
+   "name": "root mean square",
+   "value": "0.267",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "largest miss",
+   "value": "0.78",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "pairs solved after the law read them",
+   "value": "60",
+   "unit": "pairs"
+  },
+  {
+   "name": "the pairs' solves",
+   "value": "87",
+   "unit": "s in two processes"
+  },
+  {
+   "name": "energy a molecule on the walk",
+   "value": "-13.57",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "temperature read",
+   "value": "300",
+   "unit": "K"
+  }
+ ],
+ "native": {
+  "id": "GROWN.md, FY4",
+  "label": "a new walk"
+ }
+}

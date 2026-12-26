@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.grown.crossing.smooth_owed.led_to.step",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.crossing.smooth_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.grown.step"
+ },
+ "because": "The question asked for a form that keeps the energy at 2.5 fs, and the contacts added one by one keep it."
+}

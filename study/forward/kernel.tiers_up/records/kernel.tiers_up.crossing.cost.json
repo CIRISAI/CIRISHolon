@@ -1,0 +1,85 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.crossing.cost",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T00:04:38+00:00",
+ "says": "The kernel steps 1,200 molecules of its own water in 13.5 ms on one thread with all seven columns, and forms every number of the law in 85 ms.",
+ "about": {
+  "what": "instrument",
+  "name": "a step of the kernel's own water, all seven columns"
+ },
+ "when": "The medians of five processes, in seconds of processor, on one machine shared with other work: a column of ice held at 1 K. Six columns take 9.4 ms on this module, 0.5 of what they took on kernel_s5l.wasm. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "159682fb279c3ba9ecdc21815ccb7eab13c1bf31f12907bf0b58f1ab72cc0edd"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/s5x_runs/out/step.txt"
+   },
+   "how": "the medians"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bfd98adeabfd1bc328f692d1e64b4bd0b7b753ce16900fecc9b6eb3f9a1fb245"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/step_time5x.mjs"
+   },
+   "how": "what times them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1f973b4a9bf925daeb67baff24e41fd09aa58d93c7fa3e1ff8e23faf21c6534c"
+    },
+    "at": "CIRISAI/CIRISHolon 1dc2ac491b150939f4eb73c80ea5a56284b98e69 engine/kernel/kernel_s5x.wasm"
+   },
+   "how": "the module that was timed"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.crossing.bits"
+   }
+  }
+ ],
+ "wrong_if": "step_time5x.mjs, run again on this machine with no other work running, reads longer medians.",
+ "numbers": [
+  {
+   "name": "a step, seven columns",
+   "value": "13.5",
+   "unit": "ms"
+  },
+  {
+   "name": "a step, six columns",
+   "value": "9.4",
+   "unit": "ms"
+  },
+  {
+   "name": "the first over the second",
+   "value": "1.4",
+   "unit": "times"
+  },
+  {
+   "name": "the fit",
+   "value": "85",
+   "unit": "ms"
+  }
+ ],
+ "native": {
+  "id": "CROSSING.md, FX1, FX2, FX5",
+  "label": "cost"
+ }
+}

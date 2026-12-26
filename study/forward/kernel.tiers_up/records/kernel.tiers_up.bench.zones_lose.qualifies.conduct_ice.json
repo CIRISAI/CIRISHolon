@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.bench.zones_lose.qualifies.conduct_ice",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.bench.zones_lose"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.bench.conduct_ice"
+ },
+ "because": "The zones of this run were reset at every step, and that is where the heats' balance is lost."
+}

@@ -2,3 +2,11 @@ exit 0: bash water_runs/law6/walk.sh rigid 6
 exit 0: bash water_runs/law6/walk.sh armsp15 6
 exit 0: bash water_runs/law6/walk.sh base 6
 exit 0: bash water_runs/law6/walk.sh armst15 6
+exit 0: bash water_runs/law6/walk.sh arms15 6
+exit 0: bash water_runs/law6/walk.sh bend105 6
+exit 0: bash water_runs/law6/walk.sh bond2 6
+exit 0: bash water_runs/law6/walk.sh far05 6
+exit 0: bash water_runs/law6/walk.sh rigid 7
+exit 0: bash water_runs/law6/walk.sh base 7
+exit 0: bash water_runs/law6/walk.sh armsp15 7
+exit 0: bash water_runs/law6/walk.sh armst15 7

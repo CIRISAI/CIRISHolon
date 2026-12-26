@@ -4,3 +4,4 @@ pair 30034: 0.00 kJ/mol, its arms answer -0.159; 109 s
 pair 30046: 0.00 kJ/mol, its arms answer -0.457; 88 s
 pair 30058: 0.00 kJ/mol, its arms answer -0.270; 114 s
 pair 30070: 0.00 kJ/mol, its arms answer -0.063; 111 s
+pair 30082: 0.00 kJ/mol, its arms answer -0.642; 121 s

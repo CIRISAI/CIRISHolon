@@ -10,3 +10,5 @@
 101993: the third -2.58388 -2.47169 -0.11219, wider -2.62859 -2.51335 -0.11525, the shift -0.04700 kJ/mol; 1541 of 2401 columns; 48.1 s
 100883: the third 0.64249 0.56010 0.08239, wider 0.65811 0.57751 0.08060, the shift 0.01427 kJ/mol; 1557 of 2390 columns; 57.5 s
 100832: the third -0.53510 -0.54977 0.01467, wider -0.53797 -0.55811 0.02014, the shift 0.00123 kJ/mol; 1555 of 2415 columns; 52.3 s
+100460: the third -3.73552 -3.84755 0.11202, wider -3.75388 -3.85755 0.10368, the shift -0.02461 kJ/mol; 1546 of 2408 columns; 66.3 s
+101003: the third 0.03817 -0.03577 0.07394, wider 0.06109 -0.02314 0.08423, the shift 0.03063 kJ/mol; 1554 of 2395 columns; 56.8 s

@@ -1,14 +1,15 @@
 // The Study statements of the kernel's tiers up from the hadron, one group a tier: the nucleus, the bench, the exact
 // solve of a molecule's electrons, the pair of molecules, the molecule's law, its seventh column with the fit of its
-// numbers, and the law grown from the pairs that its own walk visits. Two groups more hold the trials a tier's brief
-// stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only. Each number is
-// read from a module's exports, from a pinned results file or from a trial's log, and none is typed here.
+// numbers, the law grown from the pairs that its own walk visits, three molecules solved at once, and the row of the
+// cube's clock read from the walk of its molecules. Two groups more hold the trials a tier's brief stands on: one pair of molecules solved from end to
+// end, and the fit of the law's numbers. Code only. Each number is read from a module's exports, from a pinned results
+// file or from a run's or a trial's log, and none is typed here.
 //
 // usage: node study/forward/kernel.tiers_up/make_records.mjs [options]
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
-//   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, pair_trial and
-//                   crossing_trial
+//   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, row, pair_trial
+//                   and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -42,6 +43,8 @@ const TIER = {
   law: { make: law, module: "kernel_s5l.wasm", tag: "5l", results: "S5L_RESULTS.md" },
   crossing: { make: crossing, module: "kernel_s5x.wasm", tag: "5x", results: "S5X_RESULTS.md" },
   grown: { make: grown, module: "kernel_s5y.wasm", tag: "5y", results: "S5Y_RESULTS.md" },
+  third: { make: third, module: "kernel_s4t.wasm", tag: "4t", results: "S4T_RESULTS.md" },
+  row: { make: row, trial: "s5y_runs/row", results: "ROW_RESULTS.md" },
   pair_trial: { make: pairTrial, trial: "s4p_runs/trial" },
   crossing_trial: { make: crossingTrial, trial: "s5x_runs/trial" },
 };
@@ -144,7 +147,7 @@ function statement(name, s) {
   const kind = s.kind ?? "fact", id = `${EXP}.${name}`;
   put({ spec: "ciris/study/0", type: "statement", id, author: AUTHOR, held: "asserted", kind, field: "nature",
     found: s.found, says: s.says, about: { what: s.what ?? "model", name: s.about }, when: `${s.when} ${UNREVIEWED}`,
-    strength: { fact: "measured", question: "open" }[kind], grounds: s.grounds.filter(Boolean), wrong_if: s.wrong_if,
+    strength: { fact: "measured", question: "open", proof: "proved" }[kind], grounds: s.grounds.filter(Boolean), wrong_if: s.wrong_if,
     ...(s.decided_by && { decided_by: s.decided_by }), ...(s.numbers && { numbers: s.numbers }), native: s.native });
   for (const [t, [role, why]] of Object.entries(s.use)) {
     put({ spec: "ciris/study/0", type: "use", id: `${EXP}.use.${t}.${name}`, author: AUTHOR,
@@ -1472,6 +1475,276 @@ async function grown(mod) {
       num("a step, the law of seven columns", step2.toFixed(1), "ms"), num("the fit", fitMs, "ms")],
     native: { id: "GROWN.md, FY1, FY2", label: "cost" },
     use: { f12: ["background", "What the cube's water costs a step on the kernel's grown law."] } });
+}
+
+// ================================================================ three molecules at once: kernel_s4t.wasm
+// The places are the pins' own calls, played on the module: three waters in a ring, in a row, as ice has them and far
+// apart, four rows of HF, and one water in a field. The rows' exact thirds are read out of SEAM_RESULTS.md's table.
+function third(mod) {
+  const X = load(mod), calls = read(kernel("pins4t.json")).calls, cell = new DataView(new ArrayBuffer(8));
+  const unit = read(path.join(OBSERVATORY, "compare0/references.json")).constants.hartree_kj_per_mol.value;
+  const arg = (a) => (typeof a === "string" ? (cell.setBigUint64(0, BigInt(a)), cell.getFloat64(0)) : a);
+  const rest = (e) => e[6] - e[3] - e[4] - e[5] + e[0] + e[1] + e[2];
+  const seven = (f) => [0, 1, 2, 3, 4, 5, 6].map((k) => f(k)), PAIR = [[0, 1], [0, 2], [1, 2]];
+  // what stands after each solve of a script
+  const scenes = (name) => calls[name].flatMap(([call, ...a]) => {
+    const said = X[call](...a.map(arg));
+    if (call !== "t_solve") return [];
+    if (said !== 1) throw new Error(`a scene of the script ${name} is refused, code ${X.t_why()}`);
+    const energies = seven(X.t_energy);
+    return [{ electrons: X.t_electrons(), orbitals: X.t_orbitals(), energies_hartree: energies,
+      third_hartree: X.t_third(), mean_field_third_hartree: rest(seven(X.t_mean)),
+      pairs_kj_mol: PAIR.map(([a1, b1], k) => unit * (energies[3 + k] - energies[a1] - energies[b1])),
+      sweeps: X.t_sweeps(), turns: X.t_turns(), residual_hartree: X.t_resid() }];
+  });
+  const [ring, row3, ice, far] = scenes("waters"), rows = scenes("rows");
+  for (const [call, ...a] of calls.bent) {
+    if (X[call](...a.map(arg)) === 0 && call === "t_bend") throw new Error(`t_bend refuses, code ${X.t_why()}`);
+  }
+  const bends = [0, 1, 2].map((k) => X.t_alpha(k)), CUBE = 0.529177210903 ** 3;
+  const seam = path.join(OBSERVATORY, "SEAM_RESULTS.md"), text = fs.readFileSync(seam, "utf8");
+  const APART = ["2.6", "2.8", "3.0", "3.5"], exactRow = APART.map((r) =>
+    Number(pick(text, new RegExp(`^\\| ${r} \\| \\w+ \\| (\\S+) \\|`, "m"), "SEAM_RESULTS.md")[0]));
+  const missed = rows.map((r, i) => unit * (r.third_hartree - exactRow[i]));
+  const seen = evidence("third_read.json", { reads: `engine/kernel/${TIER.third.module}`, module_sha256: sha(mod),
+    calls: "the scripts waters, rows and bent of pins4t.json", ring, row: row3, ice, far,
+    hydrogen_fluoride_rows: rows.map((r, i) => ({ angstrom: Number(APART[i]), third_hartree: r.third_hartree,
+      exact_hartree: exactRow[i], off_kj_mol: missed[i] })), bending_bohr3: bends });
+  const found = since(kernel(TIER.third.results), read(seen).day);
+  checks("third", found);
+  const control = own("control", "third.bits"), brief = kernel("briefs/THIRD.md");
+  const kj = (x) => (unit * x).toFixed(2), sum = (r) => r.pairs_kj_mol.reduce((s, x) => s + x, 0).toFixed(2);
+  const run = [file("run", seen, "make_records.mjs's reading of the module's exports"),
+    file("run", mod, "the module that was read"), control];
+  const BASIS = "The basis is STO-3G, declared. The energies are coupled cluster's with single and double " +
+    "excitations, every electron in them, and the nuclei stand still.";
+
+  const lean = path.join(ROOT, "lean/CIRISHolon/Third.lean");
+  if (fs.existsSync(lean)) statement("third.always", { found: since(lean, read(seen).day), kind: "proof",
+    about: "lean/CIRISHolon/Third.lean always_a_third, no_rule, no_rule_of_pairs",
+    says: "At every number of bodies there are two worlds in which every smaller set of them holds the same energy " +
+      "and the whole does not. So no rule that takes the energies of the smaller sets returns the energy of the whole.",
+    when: "The bodies are named and an energy is any real number. The theorem says that the smaller sets leave the " +
+      "whole open. It does not say how much three waters hold: that is a solve.",
+    grounds: [file("proof", lean, "always_a_third, no_rule, pairs_are_blind and no_rule_of_pairs, with no sorry; the " +
+        "axioms are propext, Classical.choice and Quot.sound"),
+      cite("rests_on", "found.a9a.local_state_2.mend1.proof.third_parity",
+        "the same in CIRISOntology, on three coins"),
+      cite("mentions", "paper.clean.thm.2_30", "the same for three occupants of a cell of the walk")],
+    wrong_if: "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+    native: { id: "always_a_third", label: "CIRISHolon.Third" },
+    use: { f12: ["premise", "Why no law of pairs of the cube's water closes on real water, whatever its numbers."] } });
+  statement("third.waters", { found, about: "three waters, solved at once in the kernel",
+    says: `The kernel solves three waters at once. Among three neighbours of ice the three pairs add to ${sum(ice)} ` +
+      `kJ/mol, and the three together add ${kj(ice.third_hartree)} more that is in none of the pairs.`,
+    when: `${BASIS} The oxygens of ice stand 2.79 Å apart along a bond. In a row, where the first water gives to the ` +
+      `second and the second to the third, 2.9 Å apart, the pairs add to ${sum(row3)} and the third adds ` +
+      `${kj(row3.third_hartree)}. In a flat ring at 2.9 Å, which is not bound, the pairs add to ${sum(ring)} and the ` +
+      `third adds ${kj(ring.third_hartree)}.`,
+    grounds: [...run, own("rests_on", "third.always", "no reading of the pairs gives it"),
+      own("mentions", "pair.bond", "one pair, solved exactly")],
+    wrong_if: "Another solve of the same electrons by the same method in the same basis reads another third past the " +
+      "rounding.",
+    numbers: [num("the third of three of ice", kj(ice.third_hartree), "kJ/mol"),
+      num("the three pairs of ice", sum(ice), "kJ/mol"), num("the third of a row", kj(row3.third_hartree), "kJ/mol"),
+      num("the three pairs of the row", sum(row3), "kJ/mol"), num("the third of a ring", kj(ring.third_hartree), "kJ/mol"),
+      num("the three pairs of the ring", sum(ring), "kJ/mol"),
+      num("the third of ice by the mean field", kj(ice.mean_field_third_hartree), "kJ/mol"),
+      num("electrons", ice.electrons, "electrons"), num("orbitals", ice.orbitals, "orbitals"),
+      num("turns of the amplitudes, seven energies", ice.turns, "turns"),
+      num("residual at the end", plain(ice.residual_hartree), "of 1")],
+    native: { id: "THIRD.md, section 1", label: "the demo" },
+    use: { f12: ["premise", "The part of water's energy that no law of pairs has, as a remainder of the tier below, " +
+      "solved by the kernel."] } });
+  link("pair.third_owed", "led_to", "third.waters", "The question asked how much a third water changes what two hold, " +
+    "and the kernel now solves three.", "third");
+  const worst = Math.max(...missed.map(Math.abs));
+  statement("third.exact", { found, about: "the third of four rows of hydrogen fluoride, beside the exact one",
+    says: `On four rows of three hydrogen fluorides the kernel's third stands within ${worst.toFixed(3)} kJ/mol of ` +
+      `the exact one on record, which is ${kj(exactRow[0])} kJ/mol in the nearest row.`,
+    when: `${BASIS} The rows stand ${list(APART)} Å from one to the next. The exact thirds are the engine's record, ` +
+      "every arrangement of the electrons in the same basis. Three waters are past an exact solve.",
+    grounds: [...run, file("source", seam, "the engine's exact solve of the rows")],
+    wrong_if: "The four rows, solved again on these bytes, read a third further from the record than here.",
+    numbers: [num("largest miss", worst.toFixed(3), "kJ/mol"),
+      ...missed.map((x, i) => num(`miss at ${APART[i]} Å`, x.toFixed(3), "kJ/mol"))],
+    native: { id: "THIRD.md, T2", label: "the exact third" },
+    use: { f12: ["premise", "How near the method behind the water's third stands to the exact answer, where one " +
+      "exists."] } });
+  statement("third.bends", { found, about: "one water in a field, solved in the kernel",
+    says: `A water bends to a field by ${(bends[0] * CUBE).toFixed(3)} Å³ across its arms, ` +
+      `${(bends[1] * CUBE).toFixed(4)} out of its plane and ${(bends[2] * CUBE).toFixed(3)} along its bisector. Far ` +
+      `waters hold their third by this bending.`,
+    when: `${BASIS} The field is 1/128 of an atomic unit, each way along each axis. The basis holds a part of a real ` +
+      "water's bending, and a wider one is owed.",
+    grounds: [...run, own("rests_on", "exact.electrons", "one water's own electrons")],
+    wrong_if: "t_bend on these bytes reads another bending.",
+    numbers: ["across the arms", "out of the plane", "along the bisector"].map((n, k) =>
+      num(n, bends[k].toFixed(4), "cubic bohr")),
+    native: { id: "THIRD.md, FT2", label: "one water's bending" },
+    use: { f12: ["premise", "The far part of what a third water adds, handed up to the law and formed from no " +
+      "triple."] } });
+  statement("third.fourth_owed", { found, kind: "question", about: "four waters at once",
+    says: "How much do four waters hold together that no three of them hold? The kernel solves three molecules at " +
+      "once and no more.",
+    when: "Asked in the declared basis. No energies of ones, pairs and threes settle it, by the theorem of the third.",
+    grounds: [own("rests_on", "third.waters", "what three hold"), own("mentions", "third.always", "the count has no last"),
+      file("source", brief, "what the third leaves out")].filter(Boolean),
+    wrong_if: "A record holds the kernel's energy of four waters less those of their threes, pairs and ones.",
+    decided_by: "The kernel's energy of four waters less their threes and pairs and ones, at places a walk of the " +
+      "liquid visits.",
+    native: { id: "THIRD.md, section 6", label: "what is not claimed" },
+    use: { f12: ["limit", "The cube's water has its molecules act three at a time, and this is what that leaves " +
+      "out."] } });
+  link("third.waters", "led_to", "third.fourth_owed", "Three are solved, and a liquid has more.");
+
+  const clock = standing("third_time.json", OPT.time, { module_sha256: sha(mod) }, () => {
+    const until = calls.waters.findIndex(([c]) => c === "t_solve");
+    for (const [call, ...a] of calls.waters.slice(0, until)) X[call](...a.map(arg));
+    return { solve: timed(() => X.t_solve(), 9, 1), ...machine() };
+  });
+  const c = read(clock), sec = (v) => (v / 1000).toFixed(3);
+  statement("third.time", { found: since(clock, c.day), what: "instrument", about: `${TIER.third.module}, three waters`,
+    says: `The kernel solves three waters, their three pairs and each alone in ${sec(c.solve.median_ms)} s on one ` +
+      "thread.",
+    when: `${onMachine(c)} The time is the median of ${c.solve.rounds} solves of the ring, all seven energies each ` +
+      "time. It is this machine's on that day and holds for no other.",
+    grounds: [file("run", clock, "the timing"), file("run", mod, "the module that was timed"), control],
+    wrong_if: "The same solves on this machine and these bytes, with no other work running, read a median over the " +
+      "highest here.",
+    numbers: [num("three waters, median", sec(c.solve.median_ms), "s"),
+      num("three waters, highest", sec(c.solve.highest_ms), "s")],
+    native: { id: "FT1", label: "cost" },
+    use: { f12: ["background", "What three waters cost the kernel, which sizes the map of triples its law is read " +
+      "from."] } });
+}
+
+// ================================================================ the row of the kernel's own water: s5y_runs/row
+// The six numbers of the cube's clock, with their errors and bars, as `row5y.mjs read` forms them from the files of
+// ROW.md's 24 units. A number is printed at the figures its error has.
+function row(dir) {
+  const at5 = (f) => path.join(dir, f), mod = kernel(TIER.grown.module), R = read(at5("row.json")), r1 = read(at5("R1.json"));
+  if (R.scale !== 1) throw new Error("the row on file is a trial's");
+  if (R.kernel_sha256 !== sha(mod)) throw new Error("the row on file is another module's");
+  const found = since(at5("row.json"), TODAY), about = "the kernel's own water under its grown law, on the bench";
+  const run = [file("run", at5("row.json"), "the row and its bars, formed from the runs' files"),
+    file("run", kernel(TIER.row.results), "the record of the runs"),
+    file("run", kernel("row5y.mjs"), "the program that runs and reads"), file("run", mod, "the module that ran"),
+    own("control", "row.program"), own("rests_on", "grown.fit", "the law, from pairs the kernel solved")];
+  const LAW = "The law is the kernel's own, from pairs solved exactly in the minimal basis STO-3G, two molecules at a " +
+    "time. Each molecule is rigid and its atoms are classical. Nothing presses on the column, and the step is 2.5 fs. " +
+    "It is not real water's.";
+  const figures = (e) => Math.max(0, 1 - Math.floor(Math.log10(e))), at = ({ mean, err }) =>
+    [mean.toFixed(figures(err)), err.toFixed(figures(err))];
+  const barsOf = (part) => R.bars.filter((b) => b.part === part);
+  // the bars of a number, in words: all held, or which are missed
+  const stand = (...parts) => {
+    const b = parts.flatMap(barsOf), missed = b.filter((x) => !x.ok), n = word(b.length);
+    if (!b.length) throw new Error(`no bar is formed for ${parts}`);
+    return missed.length ? `${missed.length === b.length ? `${b.length > 1 ? "All " : ""}${n} of its bars` :
+      `${word(missed.length)} of its ${n} bars`} missed: ${missed.map((x) => x.what).join("; ")}.`
+      : `Its ${b.length > 1 ? `${n} bars are` : "bar is"} held.`;
+  };
+  const [aS, aL, L0, cS, cL, tM] = R.water, again = (p) => `Part ${p} of row5y.mjs, run again on these bytes, reads ` +
+    "another number, or more layings move it by over three of its errors.";
+  const ROW = "One of the row of six numbers by which the cube's clock freezes water, on constants from the tier below";
+  const say = (name, id, s) => statement(`row.${name}`, { found, about, native: { id: `ROW.md, ${id}` },
+    grounds: [...run, ...(s.more ?? [])], ...s, when: `${s.when} ${LAW}` });
+
+  const gate = flat(kernel(TIER.row.results));
+  const [green, tests] = pick(gate, /`node rowgate5y\.mjs`[^.|]*?(\d+) of (\d+)/, TIER.row.results);
+  const [caught, faults] = pick(gate, /`node rowgate5y\.mjs --plants`[^.|]*?(\d+) of (\d+)/, TIER.row.results);
+  statement("row.program", { found, what: "instrument", about: "the program that reads the row of the cube's clock",
+    says: `The program that reads the six numbers gives back a known row and its errors from files made of it. Its ` +
+      `gate reads ${green} of ${tests} tests green and catches ${caught} of ${faults} planted faults.`,
+    when: "A unit run twice writes one and the same file, and two zones and a column at one temperature keep what " +
+      "the zones give. The count speaks of the listed faults and of no other.",
+    grounds: [file("run", kernel(TIER.row.results), "the record of the gate's reading"),
+      file("run", kernel("rowgate5y.mjs"), "the gate and its faults"), file("run", kernel("row5y.mjs"), "the program"),
+      own("control", "grown.bits", "the module against its referee")],
+    wrong_if: "rowgate5y.mjs, run again on these bytes, reads another count of green tests or of faults caught.",
+    numbers: [num("tests green", green, "tests", tests), num("faults caught", caught, "faults", faults)],
+    native: { id: "ROW.md, Q1 to Q3" },
+    use: { f8: ["test", "F8 asks for planted faults behind each equality; these are the measuring program's."] } });
+
+  const [side, sideErr] = at({ mean: r1.side_star, err: r1.side_star_err });
+  const [rise, riseErr] = at({ mean: r1.rise_star, err: r1.rise_star_err });
+  say("lattice", "R1", { says: `The ice of the kernel's own water has its lowest energy at 60 K at a side of ${side} ` +
+    `± ${sideErr} Å, and its cells stand ${rise} ± ${riseErr} Å apart. ${stand("R1")}`,
+    when: `Columns of five cells with two free ends, one laying a side, ${r1.sides.length} sides. The side is the ` +
+      `lowest point of a parabola through the three lowest. The errors are the blocks' and hold no spread between ` +
+      `layings. The brief foretold 22.6 to 22.9 Å.`, wrong_if: again("R1"),
+    numbers: [num("side", side, "Å"), num("side, its error", sideErr, "Å"), num("rise of a cell", rise, "Å"),
+      num("rise, its error", riseErr, "Å")],
+    use: { f12: ["premise", "The lattice that the cube's ice is laid on, on constants from the tier below."] } });
+
+  const [cs, csErr] = at(R.c_s), [cl, clErr] = at(R.c_l), K6 = R.method.mean / (6.0 * 0.00831446261815324);
+  say("heat_ice", "R2", { says: `The heat capacity of the ice of the kernel's own water is ${cs} ± ${csErr} kJ/mol/K ` +
+    `from 160 to 200 K. ${stand("R2")}`,
+    when: `The slope of the energy of a molecule inside, the two ends taken off, on columns of 5 and of 10 cells laid ` +
+      `${word(R.c_s.each.length)} times each. The same reading from 40 to 80 K gives ${K6.toFixed(3)} of 6 K_B, the ` +
+      `value of a rigid classical molecule's six motions. Real water's is ${cS} near melting.`, wrong_if: again("R2"),
+    numbers: [num("heat capacity of the ice", cs, "kJ/mol/K"), num("its error", csErr, "kJ/mol/K"),
+      num("the slope from 40 to 80 K", K6.toFixed(3), "of 6 K_B")],
+    use: { f12: ["premise", `${ROW}.`] } });
+  say("heat_liquid", "R3", { says: `The heat capacity of the liquid of the kernel's own water is ${cl} ± ${clErr} ` +
+    `kJ/mol/K from 230 to 270 K. ${stand("R3")}`,
+    when: `The least-squares slope of the energy of a molecule inside at five temperatures, on melted columns of 5 and ` +
+      `of 10 cells laid ${word(R.c_l.each.length)} times each. The liquid stands at ` +
+      `${list(R.rho.map((x) => x.mean.toFixed(2)))} g/cm³ at ${list(R.rho.map((x) => x.T))} K. Real water's heat ` +
+      `capacity is ${cL}.`, wrong_if: again("R3"),
+    numbers: [num("heat capacity of the liquid", cl, "kJ/mol/K"), num("its error", clErr, "kJ/mol/K"),
+      ...R.rho.map((x) => num(`density at ${x.T} K`, x.mean.toFixed(3), "g/cm³"))],
+    use: { f12: ["premise", `${ROW}.`] } });
+
+  for (const [name, part, what, x, real] of [["conduct_liquid", "R4", "liquid", R.alpha_l, aL],
+    ["conduct_ice", "R5", "ice", R.alpha_s, aS]]) {
+    const [a, e] = at(x);
+    say(name, part, { says: `The heat diffusivity of the ${what} of the kernel's own water is ${a} ± ${e} Å²/ps at ` +
+      `${x.T.toFixed(0)} K. ${stand(part)}`,
+      when: `One column of 10 cells between two zones of 8 Å, each reset over 0.2 ps, read for ${x.ps.toFixed(0)} ps. ` +
+        `The error is the scatter of one column and holds no spread between columns.` +
+        (what === "ice" ? " The number is the column's own path's, a lower bound of the bulk's." : "") +
+        ` Real water's is ${real}.`, wrong_if: again(part),
+      numbers: [num("heat diffusivity", a, "Å²/ps"), num("its error", e, "Å²/ps"), num("at", x.T.toFixed(1), "K")],
+      more: [own("mentions", "bench.zones_lose", "why the zones are reset slowly")],
+      use: { f12: [barsOf(part).every((b) => b.ok) ? "premise" : "limit", `${ROW}.`] } });
+  }
+
+  if (R.T_m && R.ell) {
+    const [tm, tmErr] = at(R.T_m), [l, lErr] = at(R.ell);
+    say("melting", "R6 and R7", { says: `The kernel's own water melts at ${tm} ± ${tmErr} K: there its front between ` +
+      `ice and liquid stands still. ${stand("R6", "R7")}`,
+      when: `A column of 8 cells whose two ends are melted, one at each of ${list(R.r6.map((x) => x.T))} K, read for ` +
+        `200 ps. The rate is the energy's slope over what a molecule takes to melt, and the number is the zero of a ` +
+        `line through the five rates. Real water's is ${tM}.`, wrong_if: again("R6"),
+      numbers: [num("melting temperature", tm, "K"), num("its error", tmErr, "K"),
+        ...R.r6.flatMap((x) => [num(`rate at ${x.T} K`, x.rate.toFixed(3), "molecules a ps"),
+          num(`rate at ${x.T} K, its error`, x.rate_err.toFixed(3), "molecules a ps")])],
+      use: { f12: ["premise", `Item 28 asks for freezing. ${ROW}.`] } });
+    say("heat_of_melting", "R9", { says: `The kernel's own water takes ${l} ± ${lErr} kJ/mol to melt at ` +
+      `${tm} K. ${stand("R9")}`,
+      when: `The energy of a molecule inside the liquid less that of one inside the ice, each carried to the melting ` +
+        `temperature by its own readings. Real water's is ${L0}.`, wrong_if: again("R2 or R3"),
+      numbers: [num("heat of melting", l, "kJ/mol"), num("its error", lErr, "kJ/mol")],
+      use: { f12: ["premise", `${ROW}.`] } });
+  } else left.push("row.melting and row.heat_of_melting (no melting temperature is formed)");
+  if (R.front && !R.front.refused) say("clock", "R10", { says: `The cube's clock freezes water on the row that the ` +
+    `kernel reads from its own molecules. Its ice stands within ${R.front.worst.toFixed(2)} composites of Neumann's at ` +
+    `all ${R.front.reads.length} reads. ${stand("R10").trim()}`.replace(" Its bar is held.", ""),
+    when: `The clock is kernel_s5t.wasm's, 20 K under the row's melting temperature and 4 K over it. Neumann's is the ` +
+      `known answer for one front in a half space. It says that the clock runs on this row, and nothing of real water.`,
+    grounds: [...run, file("run", kernel("kernel_s5t.wasm"), "the clock")],
+    wrong_if: "row5y.mjs read, run again on the same files, reads the clock's ice 0.5 composites or more from Neumann's.",
+    numbers: [num("the farthest from Neumann's", R.front.worst.toFixed(3), "composites"),
+      num("reads", R.front.reads.length, "reads")],
+    use: { f12: ["premise", "The clock runs on constants that are remainders of the molecules' own walk, and on no " +
+      "number of real water's."] } });
+  else left.push("row.clock (the clock refuses the row, or the row is not whole)");
+  if (has(`${EXP}.row.melting`)) link("grown.bench_owed", "led_to", "row.melting", "The question asked what the bench " +
+    "reads under the grown law, and the 24 runs read it.", "row");
+  link("grown.bench_owed", "led_to", "row.heat_ice", "The question asked what the bench reads under the grown law, " +
+    "and the 24 runs read it.", "row");
 }
 
 // ================================================================ the trial of a pair: s4p_runs/trial

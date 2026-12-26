@@ -277,3 +277,26 @@ thirds 275 of 300: 2.906 angstrom, the third -2.9946, the field's -3.0185 kJ/mol
 thirds 276 of 300: 2.873 angstrom, the third -3.4311, the field's -3.5920 kJ/mol; 3.8 s
 thirds 277 of 300: 4.141 angstrom, the third -0.0069, the field's -0.0112 kJ/mol; 4.0 s
 thirds 278 of 300: 3.822 angstrom, the third 1.2823, the field's 1.2427 kJ/mol; 5.9 s
+thirds 279 of 300: 3.737 angstrom, the third -0.7766, the field's -0.7905 kJ/mol; 4.3 s
+thirds 280 of 300: 3.385 angstrom, the third -0.6456, the field's -0.7045 kJ/mol; 3.0 s
+thirds 281 of 300: 7.211 angstrom, the third 0.0428, the field's 0.0408 kJ/mol; 3.3 s
+thirds 282 of 300: 4.707 angstrom, the third 0.2106, the field's 0.2250 kJ/mol; 3.7 s
+thirds 283 of 300: 3.795 angstrom, the third -0.6251, the field's -0.5791 kJ/mol; 6.3 s
+thirds 284 of 300: 6.158 angstrom, the third -0.2781, the field's -0.2781 kJ/mol; 5.1 s
+thirds 285 of 300: 4.110 angstrom, the third -0.6686, the field's -0.6845 kJ/mol; 4.0 s
+thirds 286 of 300: 3.078 angstrom, the third -2.4401, the field's -2.4157 kJ/mol; 3.9 s
+thirds 287 of 300: 4.698 angstrom, the third 0.0988, the field's 0.0983 kJ/mol; 3.5 s
+thirds 288 of 300: 7.333 angstrom, the third -0.0046, the field's -0.0054 kJ/mol; 4.7 s
+thirds 289 of 300: 3.887 angstrom, the third -0.2064, the field's -0.2042 kJ/mol; 6.3 s
+thirds 290 of 300: 6.828 angstrom, the third -0.0915, the field's -0.0927 kJ/mol; 4.9 s
+thirds 291 of 300: 7.190 angstrom, the third 0.0946, the field's 0.0983 kJ/mol; 3.2 s
+thirds 292 of 300: 2.712 angstrom, the third -1.5659, the field's -1.5477 kJ/mol; 4.5 s
+thirds 293 of 300: 3.445 angstrom, the third -0.2303, the field's -0.2729 kJ/mol; 3.8 s
+thirds 294 of 300: 4.296 angstrom, the third -0.8426, the field's -0.8580 kJ/mol; 3.6 s
+thirds 295 of 300: 6.059 angstrom, the third -0.2866, the field's -0.2726 kJ/mol; 3.6 s
+thirds 296 of 300: 5.843 angstrom, the third -0.2018, the field's -0.2016 kJ/mol; 3.5 s
+thirds 297 of 300: 7.090 angstrom, the third 0.1566, the field's 0.1650 kJ/mol; 3.4 s
+thirds 298 of 300: 4.814 angstrom, the third -0.5772, the field's -0.5619 kJ/mol; 6.4 s
+thirds 299 of 300: 3.942 angstrom, the third -0.1325, the field's -0.1260 kJ/mol; 5.9 s
+thirds 300 of 300: 7.455 angstrom, the third 0.0222, the field's 0.0216 kJ/mol; 5.9 s
+S4l thirds 2/4: 300 solved, 0 refused

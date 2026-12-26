@@ -1,0 +1,8 @@
+node run4l.mjs thirds 1/4 --places water_runs/limit_thirds.json --runs water_runs/limit
+node run4l.mjs thirds 2/4 --places water_runs/limit_thirds.json --runs water_runs/limit
+node run4l.mjs thirds 3/4 --places water_runs/limit_thirds.json --runs water_runs/limit
+node run4l.mjs thirds 4/4 --places water_runs/limit_thirds.json --runs water_runs/limit
+node run4l.mjs pairs 5/8 --places water_runs/limit_pairs.json --runs water_runs/limit
+node run4l.mjs pairs 6/8 --places water_runs/limit_pairs.json --runs water_runs/limit
+node run4l.mjs pairs 7/8 --places water_runs/limit_pairs.json --runs water_runs/limit
+node run4l.mjs pairs 8/8 --places water_runs/limit_pairs.json --runs water_runs/limit

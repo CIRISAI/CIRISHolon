@@ -1,0 +1,107 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.looks.heat",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T07:51:51+00:00",
+ "says": "A step of finite length holds the kernel's water a little colder than its bath. The water stands a third of the way from the temperature read between two looks to the one read at them: under a bath at 300 K, 297.8 K at 2.5 fs and 295.7 K at the clocks that it reads.",
+ "about": {
+  "what": "model",
+  "name": "the temperature that the kernel's own water stands at while a bath holds it"
+ },
+ "when": "The law with the third water, 600 molecules in a bath of 0.2 ps. The rule holds to the second order of the step, for any smooth force. At 5 fs in one step the molecules' own motion and their turning read 22.2 K apart between the looks, 28.1 K at them, and 5.4 K a third of the way, with errors of about 1 K. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3f834f40bb1c77dfc8de7d2c1545d97f82ee4965690ccddcb735366eef7f8813"
+    },
+    "at": "CIRISAI/CIRISHolon 0ae7dacbdd33ab509dc9ad7884493bff54de2fe7 engine/kernel/S5O_RESULTS.md"
+   },
+   "how": "the record of the walks and of the times"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "74f8adea1c7ae8e26de634f4306f84c048ee43cc818348dc1269bc506edb25fc"
+    },
+    "at": "CIRISAI/CIRISHolon 0ae7dacbdd33ab509dc9ad7884493bff54de2fe7 engine/kernel/looks5o.json"
+   },
+   "how": "the third looks and the clocks, a line a law"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2613cb415f2b250a563a8d98a4b460c36f7dbfd1461dab21b956c2b028d3192f"
+    },
+    "at": "CIRISAI/CIRISHolon 0ae7dacbdd33ab509dc9ad7884493bff54de2fe7 engine/kernel/look5o.mjs"
+   },
+   "how": "the program that reads them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c68db594e86017a7f1c28b80ad112b447efff5f838d179adb4088b6bd3c9e023"
+    },
+    "at": "CIRISAI/CIRISHolon 0ae7dacbdd33ab509dc9ad7884493bff54de2fe7 engine/kernel/kernel_s5o.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.looks.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.looks.clocks"
+   }
+  }
+ ],
+ "wrong_if": "look5o.mjs --heat --law 4 --ps 8, run again on these bytes, leaves the two motions as far apart a third of the way as between the looks.",
+ "numbers": [
+  {
+   "name": "the water under a bath at 300 K, at 2.5 fs",
+   "value": "297.8",
+   "unit": "K"
+  },
+  {
+   "name": "the same at the clocks that it reads",
+   "value": "295.7",
+   "unit": "K"
+  },
+  {
+   "name": "the two motions apart between the looks, at 5 fs",
+   "value": "22.2",
+   "unit": "K"
+  },
+  {
+   "name": "at the looks",
+   "value": "28.1",
+   "unit": "K"
+  },
+  {
+   "name": "a third of the way",
+   "value": "5.4",
+   "unit": "K"
+  }
+ ],
+ "native": {
+  "id": "S5O_RESULTS.md, Where the walk's temperature stands",
+  "label": "look5o.mjs --heat"
+ }
+}

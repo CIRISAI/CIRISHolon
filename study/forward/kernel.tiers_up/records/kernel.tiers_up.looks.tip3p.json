@@ -1,0 +1,97 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.looks.tip3p",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T07:51:51+00:00",
+ "says": "The two bars let TIP3P heat. At the clocks that they pass, 10 fs in two steps, its energy goes up by 11.4 J/mol a molecule a picosecond, over the gate's bar of 8.",
+ "about": {
+  "what": "model",
+  "name": "TIP3P walked at the clocks that the kernel reads for it"
+ },
+ "when": "600 molecules at 300 K, 20 ps free. At 5 fs in one step the same walk is level. The bars were read on walks of the kernel's own laws, and TIP3P is outside what they hold. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3f834f40bb1c77dfc8de7d2c1545d97f82ee4965690ccddcb735366eef7f8813"
+    },
+    "at": "CIRISAI/CIRISHolon 0ae7dacbdd33ab509dc9ad7884493bff54de2fe7 engine/kernel/S5O_RESULTS.md"
+   },
+   "how": "the record of the walks and of the times"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "74f8adea1c7ae8e26de634f4306f84c048ee43cc818348dc1269bc506edb25fc"
+    },
+    "at": "CIRISAI/CIRISHolon 0ae7dacbdd33ab509dc9ad7884493bff54de2fe7 engine/kernel/looks5o.json"
+   },
+   "how": "the third looks and the clocks, a line a law"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2613cb415f2b250a563a8d98a4b460c36f7dbfd1461dab21b956c2b028d3192f"
+    },
+    "at": "CIRISAI/CIRISHolon 0ae7dacbdd33ab509dc9ad7884493bff54de2fe7 engine/kernel/look5o.mjs"
+   },
+   "how": "the program that reads them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c68db594e86017a7f1c28b80ad112b447efff5f838d179adb4088b6bd3c9e023"
+    },
+    "at": "CIRISAI/CIRISHolon 0ae7dacbdd33ab509dc9ad7884493bff54de2fe7 engine/kernel/kernel_s5o.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.looks.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.looks.clocks"
+   }
+  }
+ ],
+ "wrong_if": "look5o.mjs --law 0 --ps 20, run again on these bytes, reads a gain under the bar.",
+ "numbers": [
+  {
+   "name": "the gain",
+   "value": "11.4",
+   "unit": "J/mol a molecule a ps"
+  },
+  {
+   "name": "the bar",
+   "value": "8",
+   "unit": "J/mol a molecule a ps"
+  },
+  {
+   "name": "the parts' third looks in squares",
+   "value": "9.054",
+   "unit": "J/mol a molecule"
+  }
+ ],
+ "native": {
+  "id": "S5O_RESULTS.md, The finding",
+  "label": "law 0"
+ }
+}

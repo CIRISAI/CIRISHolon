@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.whole.arms.pairs.led_to.arms_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.arms.pairs"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.whole.arms_owed"
+ },
+ "because": "The function of the arms, read where the liquid goes."
+}

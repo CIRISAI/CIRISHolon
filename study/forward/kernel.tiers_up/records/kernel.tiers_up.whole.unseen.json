@@ -1,0 +1,107 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.whole.unseen",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T21:47:27+00:00",
+ "says": "The kernel's sixth law reads 299 triples of its own walk, solved after it, within 1.23 times the error of their shell. The bar set before the run was 1.5.",
+ "about": {
+  "what": "model",
+  "name": "the sixth law on triples that its own walk visits"
+ },
+ "when": "Six shells by the middle side, to 5.6 Å, and the least miss is 0.72. In the mean the misses are -0.37 kJ/mol a molecule of the liquid. It is the second round. The first, on 2,742 triples, missed the nearest shell by 1.6 times its error over 299 triples, and they joined the map. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3da88bd0de66b2d84a192423bd0c17f9a05f7efa0374ae45efbe61717aae1d87"
+    },
+    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/s5u_runs/round.json"
+   },
+   "how": "the round's shells"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "872c8a46c63945ccad987b0a723fe59dfc972fd16b7064c69022f81214e0d205"
+    },
+    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/S5U_RESULTS.md"
+   },
+   "how": "the record of the tier"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a9cc4354ec9bad1e942fabb10525c97e79c2c4c5da027d71df27ea62ad54a015"
+    },
+    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/grow5u.mjs"
+   },
+   "how": "the program that ran it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "79950139b21c4c1eb0d79cc9692df44ad2665f3504026668899993f773f35807"
+    },
+    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/kernel_s5u.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.whole.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.whole.fit"
+   }
+  }
+ ],
+ "wrong_if": "gate5u.mjs, run again on these bytes, reads a shell past the bar, or a new round does.",
+ "numbers": [
+  {
+   "name": "the largest miss",
+   "value": "1.23",
+   "unit": "of the shell's own error"
+  },
+  {
+   "name": "the bar",
+   "value": "1.5",
+   "unit": "of the shell's own error"
+  },
+  {
+   "name": "triples",
+   "value": "299",
+   "unit": "triples"
+  },
+  {
+   "name": "the mean miss",
+   "value": "-0.37",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "its push",
+   "value": "-2",
+   "unit": "MPa"
+  }
+ ],
+ "native": {
+  "id": "WHOLE.md, U5",
+  "label": "the walk's own"
+ }
+}

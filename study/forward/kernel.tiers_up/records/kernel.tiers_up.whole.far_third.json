@@ -1,0 +1,35 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.whole.far_third",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-26T21:47:27+00:00",
+ "says": "What three far molecules hold past their pairs has one number, and the pull of a pair with the bending of one molecule gives it: three quarters of the bending times that pull. Two molecules alone show nothing of it.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/FarThird.lean root_third, pair_has_none, flat, walk_home, c9_of_c6"
+ },
+ "when": "Each molecule is one cloud that answers a field evenly at one frequency, and the third look at their shared rest energy is taken. Three steps from cloud to cloud come home only among three. The theorem says nothing of near molecules. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ba1ba5711d285677e3e49528b746c30033df182fcd18f45d28ce88913c421c36"
+    },
+    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 lean/CIRISHolon/FarThird.lean"
+   },
+   "how": "the five theorems, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "c9_of_c6",
+  "label": "CIRISHolon.FarThird"
+ }
+}

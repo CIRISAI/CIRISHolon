@@ -1,0 +1,61 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.whole.arms_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-26T21:47:27+00:00",
+ "says": "How much do the arms of two and of three close water molecules answer to one another in the liquid of the kernel's own water, and how far does it move the liquid's density?",
+ "about": {
+  "what": "model",
+  "name": "what the arms of two and of three close water molecules answer in the liquid"
+ },
+ "when": "The words of the arms in the law come from a function of 120 pairs of an older law's walk, and from one share of a triple's third. 25 fresh pairs of the liquid under 3.2 Å miss theirs by 0.54 kJ/mol, where they ask 0.62. 336 fresh triples miss theirs by 0.14, of 0.36. Formed anew in two ways, the pairs' words move the liquid of trial walks of 75 ps to 1.025 and to 1.034 g/cm³, from 1.029. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cce270d76e66c3a875a3a37fb953a3c97f2885aaa862879258408c3308a21aa3"
+    },
+    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/s5u_runs/arms_fresh.json"
+   },
+   "how": "the fresh pairs and triples, their answers and their words"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "872c8a46c63945ccad987b0a723fe59dfc972fd16b7064c69022f81214e0d205"
+    },
+    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/S5U_RESULTS.md"
+   },
+   "how": "the record of the tier"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.arms.pairs"
+   },
+   "how": "the function"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.arms.third"
+   },
+   "how": "the share"
+  }
+ ],
+ "wrong_if": "The fresh pairs and triples, solved again, stand at their words.",
+ "decided_by": "The arms' answers of 360 pairs that the law's doubt chooses and of 592 twins drawn from its liquid, solved by the kernel, and a walk on the words formed from them.",
+ "native": {
+  "id": "S5U_RESULTS.md",
+  "label": "what is left, by name"
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.whole.cost",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T21:47:27+00:00",
+ "says": "The kernel walks 1,200 molecules a picosecond under its sixth law in 8.24 s of a processor. The bar was 7, and it is missed. The law before it takes 3.75.",
+ "about": {
+  "what": "instrument",
+  "name": "a picosecond of the kernel's water under the sixth law"
+ },
+ "when": "The clocks are those the kernel picks for itself. A look at the whole field takes 48.7 ms and a near one 24.6, and a beat of 10 fs has one of each. The medians of five processes on one machine with other work running beside them. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "415f7bc463aa8ddf9fa0e5e18f81edb00d7e9d3b66bb79a4cfcf345e31d403f8"
+    },
+    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/s5u_runs/out/step.txt"
+   },
+   "how": "the medians"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d81d408908fce84c9f2e3fa77db420f3f6575a180e7f55cebd6194f083e39c7b"
+    },
+    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/step_time5u.mjs"
+   },
+   "how": "what times them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "79950139b21c4c1eb0d79cc9692df44ad2665f3504026668899993f773f35807"
+    },
+    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/kernel_s5u.wasm"
+   },
+   "how": "the module that was timed"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.whole.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.looks.clocks"
+   },
+   "how": "the clocks"
+  }
+ ],
+ "wrong_if": "step_time5u.mjs, run again on this machine with no other work running, reads a longer median.",
+ "numbers": [
+  {
+   "name": "a picosecond under the sixth law",
+   "value": "8.24",
+   "unit": "s"
+  },
+  {
+   "name": "the bar",
+   "value": "7",
+   "unit": "s"
+  },
+  {
+   "name": "a picosecond under the law before",
+   "value": "3.75",
+   "unit": "s"
+  },
+  {
+   "name": "a whole look",
+   "value": "48.7",
+   "unit": "ms"
+  },
+  {
+   "name": "a near look",
+   "value": "24.6",
+   "unit": "ms"
+  }
+ ],
+ "native": {
+  "id": "WHOLE.md, FU1",
+  "label": "cost"
+ }
+}

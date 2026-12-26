@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.whole.joined.reach.led_to.reach",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.joined.reach"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.whole.reach"
+ },
+ "because": "The red reading asked for the waves, and they are in the law."
+}

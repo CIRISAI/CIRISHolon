@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.whole.joined.gap_owed.led_to.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.joined.gap_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.whole.liquid"
+ },
+ "because": "The question named the wires; this liquid has them."
+}

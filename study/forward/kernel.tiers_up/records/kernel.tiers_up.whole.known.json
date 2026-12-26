@@ -1,0 +1,102 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.whole.known",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T21:47:27+00:00",
+ "says": "The kernel's fit, clocks and slab, given a published rigid water in the place of every solve, read its liquid at 0.996 g/cm³. Its published density is 0.997.",
+ "about": {
+  "what": "instrument",
+  "name": "the kernel's fit and walk on a published rigid water"
+ },
+ "when": "The water is TIP4P/2005 at 300 K, on the places of the law's own map, with 600 pairs of its own wall beside them. The slab has 600 molecules, and the walk is 100 ps less its first quarter. The law's own map holds no number of that water. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "101f6b929ca3223573f514eeb3230d3e03490d92ab136cbb883dcd779a4397aa"
+    },
+    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/s5u_runs/out/known.txt"
+   },
+   "how": "the slab"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "60ead3dc8f5a2bf2c97f3cc960ff1a84ac0c7ad0aea2d05fc40fff9c9bc03b5a"
+    },
+    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/map5u.mjs"
+   },
+   "how": "what lays the published water"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "872c8a46c63945ccad987b0a723fe59dfc972fd16b7064c69022f81214e0d205"
+    },
+    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/S5U_RESULTS.md"
+   },
+   "how": "the record of the tier"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a9cc4354ec9bad1e942fabb10525c97e79c2c4c5da027d71df27ea62ad54a015"
+    },
+    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/grow5u.mjs"
+   },
+   "how": "the program that ran it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "79950139b21c4c1eb0d79cc9692df44ad2665f3504026668899993f773f35807"
+    },
+    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/kernel_s5u.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.whole.bits"
+   }
+  }
+ ],
+ "wrong_if": "grow5u.mjs --slab on a map of map5u.mjs --known reads that water past its error from its published density.",
+ "numbers": [
+  {
+   "name": "density read",
+   "value": "0.996",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "its error",
+   "value": "0.004",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the published density",
+   "value": "0.997",
+   "unit": "g/cm³"
+  }
+ ],
+ "native": {
+  "id": "WHOLE.md, B13",
+  "label": "the control"
+ }
+}

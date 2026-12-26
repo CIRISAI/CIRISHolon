@@ -1759,12 +1759,18 @@ Four of the six constants are read. The heat capacities have their bars held: 0.
 between 120 and 140 K and 0.0829 ± 0.0005 for the liquid between 200 and 300 K. The two diffusivities of heat are
 a finding for the research lead (`BUILD_MODE.md`, section 8), and their numbers and their bars stand in the
 results. The melting temperature, the heat of melting and the clock's front on the model's row are not read. Item
-7, the molecule's law from the atom's tier (`engine/kernel/briefs/LAW.md`), is built in six of its seven columns
-(S5l, `engine/kernel/kernel_s5l.wasm`, `engine/kernel/S5L_RESULTS.md`): the kernel's text equals the referee by bits
-at 1,205 call records of six scripts, 56 of 56 planted faults are caught, and the columns reprint the engine's record
-at its 65 dimers, 390 numbers within the bar of the print. Below it the nucleus is a count of the hadron's closed
+7, the molecule's law from the atom's tier (`engine/kernel/briefs/LAW.md`), is built from the hadron up, a module a
+tier, each equal to its referee by bits with every planted fault caught. The nucleus is a count of the hadron's closed
 sets (S3c, `engine/kernel/S3C_RESULTS.md`): the count is the mass of ten nuclei within 0.78%, and the binding is owed.
-No property of water is read on the kernel's own law. Item 5, the allocator's price (`engine/kernel/briefs/PRICE.md`): the
+The kernel solves the electrons of one molecule exactly in the declared basis STO-3G (S4e,
+`engine/kernel/S4E_RESULTS.md`), and of two waters at once, the engine's answer at 113 pairs within 1.5e-10 hartree
+(S4p, `engine/kernel/S4P_RESULTS.md`). The law stands on those solves: six columns (S5l,
+`engine/kernel/S5L_RESULTS.md`); the seventh, an electron's crossing, with every number of the law formed by the
+kernel's own fit (S5x, `engine/kernel/S5X_RESULTS.md`); and the law grown on the pairs that its own walk visits (S5y,
+`engine/kernel/S5Y_RESULTS.md`), within 0.27 kJ/mol of the exact answer at 60 pairs of a new walk, solved after it. No
+constant of ice or of the liquid is read on the kernel's own law: the program and its gate are built
+(`engine/kernel/briefs/ROW.md`), and the runs wait for the research lead's word.
+Item 5, the allocator's price (`engine/kernel/briefs/PRICE.md`): the
 referee, its pins, the kernel by hand (S5q, `engine/kernel/kernel_s5q.wasm`) and the gate are built, and the kernel
 equals the referee by bits at 552 call records; its planted faults, its cost programs, its first measurement and its
 results are not made, and no CI gate reads it. Item 4, the totals and the draw (`engine/kernel/briefs/DRAW.md`): the

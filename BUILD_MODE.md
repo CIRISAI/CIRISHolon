@@ -244,11 +244,14 @@ its scenes are the four; its waves swing and do not overturn. Under the weight o
    The melting temperature, the heat of melting and the clock's front on the model's row are not read.
 7. The molecule's law from the atom's tier. Its brief is `engine/kernel/briefs/LAW.md`: a bank of laws, and one call
    that lays a record of it into the tables the step reads. Record 0 is TIP3P. Record 1 is the atom's tier's shape,
-   its charge and six of its seven columns, reprinted column by column on the engine's 65 dimers. The seventh, charge
-   transfer, is a brief of its own after it (`CROSSING.md`). Built in the six columns, with its gate and its planted
-   faults: `engine/kernel/S5L_RESULTS.md`. Below it the nucleus is built as a count of the hadron's closed sets
-   (`NUCLEUS.md`; `engine/kernel/S3C_RESULTS.md`), and two briefs stand, the exact solve of one molecule's electrons
-   (`EXACT.md`) and of two molecules at once (`PAIR.md`).
+   its charge and six of its seven columns, reprinted column by column on the engine's 65 dimers. Record 2 adds the
+   seventh, charge transfer (`CROSSING.md`). Record 3 is the law grown on the pairs that its own walk visits
+   (`GROWN.md`). The kernel's own fit forms the numbers of both. Built: `engine/kernel/S5L_RESULTS.md`,
+   `engine/kernel/S5X_RESULTS.md` and `engine/kernel/S5Y_RESULTS.md`. Built below it: the nucleus as a count of the
+   hadron's closed sets (`NUCLEUS.md`; `engine/kernel/S3C_RESULTS.md`), and the exact solve of one molecule's
+   electrons (`EXACT.md`; `engine/kernel/S4E_RESULTS.md`) and of two molecules at once (`PAIR.md`;
+   `engine/kernel/S4P_RESULTS.md`). The bench of item 6 under record 3 is `ROW.md`: its program and its gate are
+   built, and its runs wait for the research lead's word.
 
 **The page runs the kernel.** `docs/water-cube/` was published on the research lead's word of 2026-12-23 on a
 JavaScript prototype of items 1 and 2, ahead of the queue. Since item 3 the page's water is the kernel's: the flow's

@@ -1,0 +1,4 @@
+exit 0: bash water_runs/law6/walk.sh rigid 6
+exit 0: bash water_runs/law6/walk.sh armsp15 6
+exit 0: bash water_runs/law6/walk.sh base 6
+exit 0: bash water_runs/law6/walk.sh armst15 6

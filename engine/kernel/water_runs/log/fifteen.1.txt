@@ -1,0 +1,5 @@
+40025: the way to the limit at thirteen places, 102 s
+40055: the way to the limit at thirteen places, 103 s
+40162: the way to the limit at thirteen places, 101 s
+40298: the way to the limit at thirteen places, 128 s
+40092: the way to the limit at thirteen places, 138 s

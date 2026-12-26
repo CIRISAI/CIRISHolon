@@ -1,0 +1,5 @@
+40160: the way to the limit at thirteen places, 100 s
+40336: the way to the limit at thirteen places, 102 s
+40259: the way to the limit at thirteen places, 99 s
+40065: the way to the limit at thirteen places, 120 s
+40248: the way to the limit at thirteen places, 155 s

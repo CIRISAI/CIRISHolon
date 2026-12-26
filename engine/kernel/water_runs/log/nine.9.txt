@@ -6,3 +6,10 @@ triple 20052: 0.00 kJ/mol, its arms answer 0.020; 81 s
 triple 20064: 0.00 kJ/mol, its arms answer -0.709; 91 s
 triple 20076: 0.00 kJ/mol, its arms answer -0.070; 77 s
 triple 20088: 0.00 kJ/mol, its arms answer -0.006; 85 s
+triple 20100: 0.00 kJ/mol, its arms answer -0.043; 86 s
+triple 20112: 0.00 kJ/mol, its arms answer -0.123; 98 s
+triple 20124: 0.00 kJ/mol, its arms answer -0.737; 85 s
+triple 20136: 0.00 kJ/mol, its arms answer 0.024; 85 s
+triple 20148: 0.00 kJ/mol, its arms answer 0.001; 78 s
+triple 20160: 0.00 kJ/mol, its arms answer 0.982; 92 s
+triple 20172: 0.00 kJ/mol, its arms answer -0.074; 103 s

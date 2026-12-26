@@ -59,7 +59,7 @@ test('H1', () => {
 // ---- H2 -----------------------------------------------------------------------------------------------------------
 test('H2', () => {
   // the scenes with their medium moving and their walls held, by the pick and at 8, and each opened at its end
-  for (const [name, held, n] of [['wave', 0, 90], ['freeze', 0, 120], ['boil', 0, 120], ['triple', 0, 120], ['ice7', 8, 60], ['fall', 0, 120], ['sc', 3, 60]]) {
+  for (const [name, held, n] of [['wave', 0, 90], ['freeze', 0, 120], ['boil', 0, 120], ['triple', 0, 120], ['ice7', 8, 60], ['fall', 0, 120], ['tilt', 0, 160], ['sc', 3, 60]]) {
     const m = S.fresh(mod), r = new S.Run(m, S.scene(name, 5, 1e9), { held, each: (x) => { book(x, `${name}, beat ${r.beats}`); if (r.beats >= n) throw r; } });
     try { r.go(1e9); } catch (e) { if (e !== r) throw e; }
     S.must(m, 'f_open'); book(m, `${name}, opened`);
@@ -102,6 +102,18 @@ test('H4', () => {
       read('H4', `${name}, ${side} a side, ${from} s to ${to} s: ${n.toFixed(1)} ticks a beat; ${p3(o.rmsT)}, ${p3(o.mostT)} K and ${p3(o.rmsR)}, ${p3(o.mostR)} kg/m3 from S5f (bars ${K} and ${R} rms)`);
     } catch (e) { want('H4', false, `${name} at ${side} a side stopped: ${e.message}`); }
   }
+  // a surface that passes from layer to layer: a pool tilted by 10 degrees, from its rest on. Both runs stop at each
+  // of the times. The bars are 0.05 K at every one, and in kg/m3 2 at the last and 3.5 on the way
+  for (const [side, stops, K, R, way] of [[15, [2.0, 5.0, 10.0, 20.0, 30.0], 0.05, 2.0, 3.5], [27, [2.0, 4.0, 6.0, 8.0], 0.05, 2.0, 3.5]]) {
+    try {
+      const a = new S.Run(S.fresh(mod), S.scene('tilt', side, stops.at(-1)), { ticks: true }); a.go(0.0);
+      const b = a.branch(S.fresh(mod), {}), at = stops.map((t) => { for (const r of [a, b]) r.go(t, true); return S.apart(S.state(b.m), S.state(a.m)); });
+      const h = S.head(b.m), T = at.map((o) => o.rmsT), D = at.map((o) => o.rmsR), off = [...S.open(a.m), ...S.open(b.m)];
+      want('H4', !off.length, `tilt at ${side} a side: ${off[0]}`);
+      want('H4', Math.max(...T) <= K && Math.max(...D) <= way && D.at(-1) <= R, `tilt at ${side} a side, at ${stops.join(', ')} s: ${T.map(p3).join(', ')} K and ${D.map(p3).join(', ')} kg/m3 rms from S5f (bars ${K}, and ${R} at the end)`);
+      read('H4', `tilt, ${side} a side, at ${stops.join(', ')} s: ${(h.sticks / h.beats).toFixed(1)} ticks a beat; ${T.map(p3).join(', ')} K and ${D.map(p3).join(', ')} kg/m3 rms from S5f (bars ${K}, and ${R} at the end)`);
+    } catch (e) { want('H4', false, `tilt at ${side} a side stopped: ${e.message}`); }
+  }
   // S5f's own period at 15 a side is S5F_RESULTS.md's
   const series = [], w = new S.Run(S.fresh(mod), S.scene('wave', 15, 300.0), { each: (m) => { series.push([m.X.f_time(), xCentre(S.view(m))]); } });
   w.go(300.0);
@@ -116,8 +128,11 @@ test('H4', () => {
 
 // ---- H5 -----------------------------------------------------------------------------------------------------------
 // the gate's own three looks: its own copies of temperature and mass at the last two beats' ends, and the pressure
-// that the walk did not foresee as the module keeps it. Gives what the next beat is
+// that the walk did not foresee as the module keeps it; and its own reading of the crossing: the time until a
+// tick before a composite fills by its last gain, or a full one opens, and the six single ticks after one has turned.
+// Gives what the next beat is
 function looker(m) {
+  let ST0 = S.bytes(m, 'ST').slice(), free = 0, single = 0;
   let last = null, before = null, Dp = 0.0, sticks = S.head(m).sticks, time = m.X.f_time();
   return () => {
     const h = S.head(m), ticks = h.sticks - sticks, T = S.reals(m, 'T').slice(), M = S.ints(m, 'M').slice(), ST = S.bytes(m, 'ST'), VS = S.reals(m, 'VS'), miss = S.reals(m, 'MISS');
@@ -132,8 +147,27 @@ function looker(m) {
       }
       if (span > 0.0) take(Math.abs(miss[c]) / (h.aP * span), 3);
     }
-    const n = Math.max(1, Math.min(8, ticks + 1, look > 0.0 ? Math.floor(ticks * Math.sqrt(1.0 / look)) : 8, h.cour > 0.0 ? Math.floor(0.4 / h.cour) : 8));
-    const o = { ticks, look, who, next: n, has: h, D, moved: now - time };
+    const { NC, SZ } = S.dims(m), PT = S.reals(m, 'PT'), C2 = S.reals(m, 'C2'), PHI = S.reals(m, 'PHI'), pamb = S.word(m, 72);
+    let cross = Infinity, turned = false;
+    const dtn = m.X.f_dt(), gain = (c, by) => (((Number(M[c] - last.M[c]) * (2 ** -40)) * by[c]) / D);
+    for (let c = 0; c < NC; c++) {
+      if ((ST[c] === 2) !== (ST0[c] === 2)) turned = true;
+      if (!last || !ST[c]) continue;
+      const up = c + SZ, over = up < NC ? ST[up] : 0;
+      let t = Infinity;
+      if (ST[c] === 1) { const g = gain(c, VS); if (g > 0.0) t = ((1.0 - ((Number(M[c]) * (2 ** -40)) * VS[c])) / g) - dtn; } else if (over !== 2) {
+        const g = gain(c, C2), h2 = over === 1 && PHI[up] >= 0.02 ? gain(up, VS) : null;
+        t = PT[c] <= pamb ? 0.0 : g < 0.0 ? (0.5 * (PT[c] - pamb)) / -g : Infinity;
+        if (h2 !== null) t = Math.max(t, h2 < 0.0 ? (PHI[up] - 0.02) / -h2 : Infinity);
+      }
+      if (t < cross) cross = t;
+    }
+    ST0 = ST.slice();
+    const n = Math.max(1, Math.min(8, Math.max(free, ticks) + 1, look > 0.0 ? Math.floor(ticks * Math.sqrt(1.0 / look)) : 8, h.cour > 0.0 ? Math.floor(0.4 / h.cour) : 8));
+    single = turned ? 6 : Math.max(0, single - ticks);
+    const next = single ? 1 : Math.max(1, Math.min(n, Math.floor(cross / dtn)));
+    free = next < n ? n : 0;
+    const o = { ticks, look, who, next, free, single, cut: next < n, has: h, D, moved: now - time };
     before = last; last = { T, M }; Dp = D; sticks = h.sticks; time = now;
     return o;
   };
@@ -146,19 +180,20 @@ function beats(run, n, see) {
   run.each = null;
 }
 test('H5', () => {
-  let n = 0, worst = 0.0; const hist = Array(9).fill(0), who = [0, 0, 0, 0];
-  for (const steps of [laid(9, ['heat', HEAT], ['face', 0, 1, 213.0], ['face', 4, 1, 640.0], ['until', 1e9]), S.scene('freeze', 9, 1e9), S.scene('boil', 9, 1e9), S.scene('fall', 9, 1e9)]) {
-    const r = new S.Run(S.fresh(mod), steps); r.go(0.0);
+  let n = 0, cut = 0, worst = 0.0; const hist = Array(9).fill(0), who = [0, 0, 0, 0];
+  for (const steps of [laid(9, ['heat', HEAT], ['face', 0, 1, 213.0], ['face', 4, 1, 640.0], ['until', 1e9]), S.scene('freeze', 9, 1e9), S.scene('boil', 9, 1e9), S.scene('fall', 9, 1e9), S.scene('tilt', 9, 1e9)]) {
+    const r = new S.Run(S.fresh(mod), steps); r.go(0.0); S.must(r.m, 'f_fold');   // the looker reads the box as the beats hold it
     const see = looker(r.m);
-    beats(r, 100, () => {
+    beats(r, steps.some((s) => s[0] === 'push') ? 200 : 100, () => {
       const o = see(), off = Math.abs((o.look - o.has.look) / (o.has.look || 1.0));
-      n++; hist[o.ticks]++; who[o.has.who]++; if (off > worst) worst = off;
-      want('H5', o.next === o.has.mnext && r.m.X.f_cell(0) === o.next, `beat ${o.has.beats} of ${o.ticks} ticks: the looks give ${o.next}, the module ${o.has.mnext}`);
+      n++; cut += o.cut; hist[o.ticks]++; who[o.has.who]++; if (off > worst) worst = off;
+      want('H5', o.next === o.has.mnext && r.m.X.f_cell(0) === o.next && o.free === o.has.free && o.single === o.has.single, `beat ${o.has.beats} of ${o.ticks} ticks: the looks and the crossing give ${[o.next, o.free, o.single]}, the module ${[o.has.mnext, o.has.free, o.has.single]}`);
       want('H5', off <= 1e-12 && o.who === o.has.who, `beat ${o.has.beats}: the greatest look is ${o.look} of ${o.who}, the module's ${o.has.look} of ${o.has.who}`);
       want('H5', Math.abs((o.moved / o.D) - 1.0) <= 1e-9, `beat ${o.has.beats} moved the time by ${o.moved} s, its length is ${o.D}`);
     });
   }
-  read('H5', `the gate's own looks give the next beat at each of ${n}, the greatest within ${p3(worst)}; ${hist.map((x, i) => (x ? `${i}: ${x}` : '')).filter(Boolean).join(', ')} ticks; led by temperature ${who[1]}, density ${who[2]}, pressure ${who[3]}, none ${who[0]}`);
+  want('H5', cut > 0, 'no beat is cut by a crossing');
+  read('H5', `the gate's own looks and its own crossing give the next beat at each of ${n}, ${cut} of them cut by the crossing, the greatest look within ${p3(worst)}; ${hist.map((x, i) => (x ? `${i}: ${x}` : '')).filter(Boolean).join(', ')} ticks; led by temperature ${who[1]}, density ${who[2]}, pressure ${who[3]}, none ${who[0]}`);
   // a still pool rests at 8; its floor is turned to 640 K
   const q = new S.Run(S.fresh(mod), laid(9, ['heat', HEAT], ['until', 1e9])), after = []; q.go(0.0);
   beats(q, 40, () => {});

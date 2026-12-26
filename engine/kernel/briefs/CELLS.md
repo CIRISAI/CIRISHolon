@@ -14,6 +14,9 @@ is edited in place as the build learns.
   speed and pressure. Each amount is one whole number, as before, so the five ledgers close to the unit.
 - **It reads the clock.** Three beats' ends of temperature and density, and the pressure that the walk did not
   foresee, say what a longer beat loses. The next beat is the longest that keeps it under the reader's bar.
+- **It ends a beat at a crossing.** A surface that rises or falls fills one composite and opens the next, and what a
+  beat holds still turns there. The kernel foresees it from the masses. The beat ends before it, single ticks walk
+  it, and the next beat is as long as the looks allow.
 - **The acuity is handed.** `f_acuity` lays the reader's three bars: kelvins, a share of the density, a share of the
   pressure's span. Where a reader asks for less, the cube rests longer.
 - **It lays a direction once.** Where every composite is its neighbour's equal along x or y, the look across space is
@@ -49,6 +52,18 @@ wet composites, root mean square and most. "Half" is S5f at half its tick. The t
 | freezing, 15, 60.5 s, 20 s | 7.8 | 0.021, 0.036 | 0.10, 0.22 | 0.002, 0.019 | 0.102, 0.022 |
 | boiling with steam on the floor, 15, 61 s, 20 s | 2.3 | 0.24, 0.57 | 3.0, 9.2 | 0.12, 0.22 | 0.068, 0.048 |
 
+**A surface that crosses layers.** A pool at rest is tilted by 10 degrees, 15 a side, all walls held, and sloshes for
+30 s. Beats by the three looks alone part from S5f by 10 to 30 kg/m³ root mean square from 10 s on. The beats that
+part are few, and each holds a crossing of one of two kinds. A composite that shares its room fills inside the beat:
+it overfills, and its new pressure pushes for the whole beat. Or a full composite loses its cover inside the beat: its
+pressure falls to the medium's, and the walk goes on without the air that enters. A composite that empties has a full
+one or a wall under it, and needs no bound of its own: the full one's opening is the bound.
+
+**The slosh spreads by itself.** S5f with its ticks a thousandth shorter ends 0.7, 4.2, 0.7, 3.1 and 0.7 kg/m³ from
+S5f after 30 s, at tilts of 9.6 to 10.4 degrees in steps of 0.2. The pick with its crossing ends 0.7, 1.1, 4.1, 2.2
+and 1.1 from it. The means are 1.9 and 1.8. The places where a run is cut move its end as much: at 10 degrees the
+gate's five stops end the pick at 1.8, and six equal ones at 4.1.
+
 The first freezing ends with 0.2721 of the water as ice, S5f's 0.2724. Held at 8, the last scene parts by 3.1 K.
 
 **The arithmetic that sizes it.** A beat costs the passes once, 229 to 286 ns a composite, 20 to set up, 10 counted
@@ -68,11 +83,17 @@ for the work and the looks; each tick 5.2 for the walk and 2.5 to 7 for the slip
    20 s; slipped at each tick, by 0.19 and 1.2. Its caps are a call's, and no third look showed the loss.
 5. **The bars are the reader's acuity**: 0.3 K, a thousandth of the density and 3% of the pressure's span until a call
    hands others. With the first and last at a third, boiling with steam ends within 0.10 K and beats at 1.3, not 2.3.
-6. **Eight ticks at most.** Conduction gives a pair at most an eighth of what evens it a tick; 8 can give all.
+6. **Eight ticks at most**, and one tick at a time for six ticks after a composite turns full or opens. The sound goes
+   through a composite and back in some 4.5 ticks, and the composite can turn again on its return. Conduction
+   gives a pair at most an eighth of what evens it a tick; 8 can give all.
 7. **No blocks of 27.** They are quiet where the beat and the fold gain most already, and never where a scene is slow.
 8. **The fold asks for equal bits**, so nothing adds up. **S5f's calls keep theirs**: the beats are a new call.
 9. **It stands on S5v's module**, whose flow is handed its water's six numbers. One module then runs published water
    and the kernel's own, under any law.
+10. **The crossing counts every composite**, not only those with a full one under them: part 2's scenes keep their
+    ticks a beat, and boiling with steam at 15 a side gives up 2 in a hundred. **The bound stands on the last beat's
+    gain a second**, not a tick, for a beat that a span cuts has shorter ticks. **The length is handed over**: a beat
+    after a crossing does not grow from 1 again.
 
 ## 4. Build, precisely
 
@@ -90,13 +111,14 @@ for the work and the looks; each tick 5.2 for the walk and 2.5 to 7 for the slip
 | 0x3C0000, the head, i32 @0 to @24 | `mnext`, 1 after a box is laid; `seen`, beats since the looks began, at most 2; `who`, 0 none, 1 temperature, 2 density, 3 pressure; `fold`, bit 0 x, bit 1 y; `ask`, 1 where a fold is to be tried; `fnx`, `fny`, the sides as laid |
 | the head, i64 @32, @40; f64 @48, @56, @64 | `beats`; `sticks`, the sound's ticks; `Dp`, the last beat, s; `look`, the greatest look over its bar; `cour`, the most of a composite crossed in a tick |
 | the head, f64 @72, @80, @88 | `aT`, `aR`, `aP`, the reader's acuity; 0.0 before one stands |
+| the head, i32 @28, @96 | `free`, the length the looks allowed where a crossing cut it, else 0; `single`, the single ticks still to walk |
 | the head, @512, @1040, @1120 | `held`: 33 accounts, five bases and five counts, as they stood when the box was folded |
 
 - **B2, the fork of the flow.** Four edits. `f_begin` clears the beat's pages with the flow's, but for the acuity,
   sets `mnext`, `ask` = 1, and lays 0.3, 1e-3 and 0.03 where no acuity stands. The read stores `c2`, as it uses it, in
   `C2`. The eighth in a pair's and a touch's cap is the global `$fCap`, 0.125 outside a beat. The calls of B7 open or
-  read a folded box as it says. A tick of `f_tick`, `f_ticks` or `f_settle` sets `seen` = 0 and `SL` = 0; so does
-  `f_pool`, which opens the box and sets `mnext` = 1. While no beat is made the text gives S5v's bits.
+  read a folded box as it says. A tick of `f_tick`, `f_ticks` or `f_settle` sets `seen`, `free`, `single` and `SL` to
+  0; so does `f_pool`, which opens the box and sets `mnext` = 1. While no beat is made the text gives S5v's bits.
 - **The order of every rounding** in B3 to B8 stands at the head of the referee, `water5/beat5.rs`.
 - **B3 to B6, a beat** of `m` ticks: `dt = f_dt()`, `left = tmax − time`. Where `left < 2·m·dt`, `dt = left/m` if
   `left ≤ m·dt`, and `time` ends at `tmax` itself; else `dt = left/(2·m)`. So no sliver of a beat ends a span, by
@@ -114,8 +136,9 @@ for the work and the looks; each tick 5.2 for the walk and 2.5 to 7 for the slip
 | 3 | `vel`; `read` |
 | 4, B5 the pressure | `Q ← 0`. Where a composite was full and is full: `miss = PT − RP`; `P`, `PL ← SP + ((m + 1)/(2·m))·miss`; `SL += miss/Dp`; `MISS ← miss`. Elsewhere `SL`, `MISS ← 0`. In a first beat `Dp` counts `D` and `MISS` is 0 |
 | 5 | `kick(D)`; `exch(dt)`, `m` times; `cond(D)` where `heat > 0`, with `$fCap` = 0.125·`m`; `guard`; `time += D`; `ticks`, `beats += 1`; `sticks += m` |
-| 6, B6 the looks | for every composite with water, `r = D/Dp`: `a = abs((T − T1) − (T1 − T0)·r)/aT`; `b = abs((M − D1) − (D1 − D0)·r)·R40·VS/aR`, the differences of `M` whole; `e = abs(MISS)/(aP·(pmax − pamb))`, 0 where that span is not over 0; `a`, `b` are 0 until `seen` is 2. `look` is the greatest, `who` its kind. `T0 ← T1 ← T`; `D0 ← D1 ← M`; `Dp ← D` |
-| 7, the next beat | `mnext` is the least of 8, `m + 1`, `floor(m·sqrt(1/look))` and `floor(0.4/cour)`, and at least 1; a `look` or `cour` of 0 sets no bound. A look on a curve grows as the square of the step (`on_a_curve`) |
+| 6, B6 the crossing | `turned`: a composite was full before the read or is after it, not both. `cross`, s, is the least over the composites with water, once `seen` is 1, by what each gained a second, `g = (M − D1)·R40/D`. One that shares its room and gains: `(1 − M·R40·VS)/(g·VS)`, less the next tick, `f_dt()`. A full one with no full one over it: half of `(PT − pamb)/(−g·C2)` where it loses, 0 where `PT` is at most `pamb`; and where the one over it, `a`, holds `PHI` of 0.02 or more, no less than `(PHI[a] − 0.02)/(−g[a]·VS[a])`, the time in which it bares the lower one. No bound where the divisor is not over 0 |
+| 7, the looks | for every composite with water, `r = D/Dp`: `a = abs((T − T1) − (T1 − T0)·r)/aT`; `b = abs((M − D1) − (D1 − D0)·r)·R40·VS/aR`, the differences of `M` whole; `e = abs(MISS)/(aP·(pmax − pamb))`, 0 where that span is not over 0; `a`, `b` are 0 until `seen` is 2. `look` is the greatest, `who` its kind. `T0 ← T1 ← T`; `D0 ← D1 ← M`; `Dp ← D` |
+| 8, the next beat | `n` is the least of 8, `max(free, m) + 1`, `floor(m·sqrt(1/look))` and `floor(0.4/cour)`, and at least 1; a `look` or `cour` of 0 sets no bound. A look on a curve grows as the square of the step (`on_a_curve`). `single` is 6 where `turned`, else it loses `m`, down to 0. `mnext` is 1 while `single` is over 0, else the least of `n` and `floor(cross/f_dt())`, and at least 1. `free` is `n` where `mnext` is less, else 0 |
 
 - **B7, the fold, and B8, the calls.** A refusal gives −2. `f_acc`, `f_book` and `f_count` read `held` too while
   folded; `f_digest` opens first. `f_face`, `f_push`, `f_pool`, `f_settle` and an opening by a call set `ask` = 1.
@@ -125,7 +148,7 @@ for the work and the looks; each tick 5.2 for the walk and 2.5 to 7 for the slip
 | `f_fold() → i32` | tries y, then x, and gives `fold`. A direction folds where it holds over one composite, both its walls are free, its push is 0, no face across it holds momentum or speed, and every kept array of `FLOW.md` B12 and of B1 is, place by place, its lower neighbour's to the bit. The first slice is packed to the front of each array, the side becomes 1, `NC` and `SZ` follow. Accounts, bases and the four counts after `ticks` go to `held`; accounts and counts start from 0, bases from the slice's own sums; `ticks` runs on. The flow's scratch is cleared. It sets `ask` = 0 |
 | `f_open() → i32` | writes the slice back over the box and adds the slice's own to `held`, times the slices folded; the two walls across a folded direction, `pw` and `face`, do not count that direction. It gives 0. `f_push` along a folded direction and `f_face` holding a wall across one call it first |
 | `f_beats(n, m i32; tmax f64) → i32` | tries a fold where `ask` = 1 and sets it 0; then up to `n` beats while `time < tmax`, of `mnext` ticks where `m` = 0, else of `m`; gives the beats made. Code 4 with no box laid; 3 for `n` under 0 or `m` outside 0 to 8; 2 for a `tmax` that is a NaN |
-| `f_acuity(dT, dR, dP f64) → i32` | lays the reader's acuity, which stands through `f_begin`, and sets `seen` = 0 and `mnext` = 1. Code 6 unless each is over 0 and under 1e6, each test written so that a NaN fails it; a refused call leaves the three |
+| `f_acuity(dT, dR, dP f64) → i32` | lays the reader's acuity, which stands through `f_begin`, and sets `seen`, `free`, `single` = 0 and `mnext` = 1. Code 6 unless each is over 0 and under 1e6, each test written so that a NaN fails it; a refused call leaves the three |
 | `f_next() → f64`; `f_cell(i) → f64` | the time `mnext·f_dt()`, by which a host sizes its step of the medium; `mnext`, `look`, `who`, `fold`, `beats`, `sticks`, `cour`, `aT`, `aR`, `aP` by `i` from 0, and 0 out of range |
 | `f_at(i, j, k) → i32` | the place in the arrays of a composite of the box as laid; −1 out of range |
 
@@ -133,9 +156,11 @@ for the work and the looks; each tick 5.2 for the walk and 2.5 to 7 for the slip
   S5f's `rest5`, `slosh5`, `freeze5`, `boil5`, `triple5`, `ice7_5`, `vent5`, `walls5`, `odd`, 200 beats each at 1, 3,
   8 and the pick, but no 8 where the box leaves the sheet at it (`ice7_5`, `walls5`, `odd`); `span`: `freeze5` to a
   list of times; `fold`: `freeze5` folded, then opened by a held wall; `slab`: `slosh5` folded along y, then opened by
-  a push; `refuse`: every code. A record is S5f's, the kept arrays and the head (`PINS5H_SHAPE.md`). The pins carry
-  the calls, so the gate repeats them from the pins.
-- **B10, the host**, `cells5h.mjs scene [--side n] [--to s]`, runs S5f's script and the beats' in turns, moves the
+  a push; `tilt`: a pool at rest, 7 a side, pulled 10 degrees off the upright, 300 beats at the pick; `refuse`: every
+  code. A record is S5f's, the kept arrays and the head (`PINS5H_SHAPE.md`). The pins carry the calls, so the gate
+  repeats them from the pins.
+- **B10, the host**, `cells5h.mjs scene [--side n] [--to s]`, whose scenes `tilt` and `tiltfloor` are part 2's tilted
+  pool with every wall held and with the floor alone, runs S5f's script and the beats' in turns, moves the
   medium by its factor to the power of the next beat's ticks, and prints part 2's table.
 
 **The pair of kernels.** The walk hands a block up by the same rule: the means of its temperature, density and
@@ -152,16 +177,16 @@ forgotten one another: the bar says how long a block walks. The fold says how ma
 | H1 bits | the module equals its pins at every record; the files are the bytes `pins5h.sha256` lists; S5v's gate is green on it but for its export list and its pages |
 | H2 the ledgers | the gate sums the five from memory: 0 after every beat, folded and opened |
 | H3 one is one | 500 beats of `m` = 1 from `wave9` and `freeze9`: every composite within 0.05 K and 0.5 kg/m³ of S5f |
-| H4 the beat is the flow's | FH2; the wave's period at 15 a side within 0.5% of S5f's 45.470 s; `freeze9` all ice at 120 s |
-| H5 the clock | the gate's own looks give `mnext` at 400 beats; a floor turned to 640 K brings it to 2 or less within 4 beats; with a hundredth of the acuity every beat from the fifth is 1 over a boiling floor, and at most 2 in a freezing pool |
+| H4 the beat is the flow's | FH2; the wave's period at 15 a side within 0.5% of S5f's 45.470 s; `freeze9` all ice at 120 s; the tilted pool from its rest, 15 a side to 30 s and 27 a side to 8 s, within 0.05 K at each of five and four places, and within 2 kg/m³ at the end and 3.5 on the way, root mean square |
+| H5 the clock | the gate's own looks and its own crossing give `mnext`, `free` and `single` at 600 beats, 200 of them of the tilted pool; a floor turned to 640 K brings it to 2 or less within 4 beats; with a hundredth of the acuity every beat from the fifth is 1 over a boiling floor, and at most 2 in a freezing pool |
 | H6 the fold | `freeze9`, `boil9`, `wave9`: folded, beaten and opened, every kept array and account is the unfolded run's by bits |
 | H7 the rest | refusals as B8 says; no imports; memory's minimum its maximum; FH1's bar |
 
 **Planted faults**, one edit each: the walk's last speed for its mean; its last pressure for its mean; no squeeze; the
 push before the pressure; the donor downwind; no `src`; `src` by `D` for `Dp`; `miss` at weight 1; the work after the
 read; `Q` kept; the slip once a beat; the cap an eighth at every `m`; the middle look taken once; unequal beats not
-weighed; `mnext` never falling; an acuity left at its first; a fold with a wall held; a fold one bit apart; a page
-more.
+weighed; `mnext` never falling; the crossing not foreseen; an opening not foreseen; the handed length ignored; the
+handed length never cleared; an acuity left at its first; a fold with a wall held; a fold one bit apart; a page more.
 
 ## 6. First measurements
 

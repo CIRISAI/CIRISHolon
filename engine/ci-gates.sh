@@ -853,17 +853,18 @@ cargo run -q --release -p holon-kernel-ref --example pin5j 2>/dev/null >/dev/nul
 
 # S5h (2026-12-26, build mode; kernel/briefs/CELLS.md): the cube's own clock and size of cell. The sound keeps its
 # tick; mass, energy and the push move once a beat, whose length is read from three looks at the cube against the
-# reader's acuity; and a direction along which every composite is its neighbour's equal by bits is held once. A build,
-# with no stake (kernel/S5H_RESULTS.md; standard/registry/kernel.water_cells.json). The referee's H0 is in the
-# holon-kernel-ref tests above. pin5h writes pins5h.json again; pins5h.sha256 holds it, the fragments and the module,
-# kernel_s5h.wasm, which kernel/build_s5h.sh builds: 302,100 bytes, 1,449 pages. gate5h.mjs reads seven tests: the
-# records by bits, the ledgers from memory, one tick against S5f's, the pick's distance from S5f, the clock against
-# the gate's own looks, the fold by bits, and the refusals. All seven are green with the cost left out. The cost is a
-# quiet-machine run, and four of its nine scenes are red there, as the results say (--no-cost, --no-older).
+# reader's acuity; a beat ends where the surface crosses a layer of composites; and a direction along which every
+# composite is its neighbour's equal by bits is held once. A build, with no stake (kernel/S5H_RESULTS.md;
+# standard/registry/kernel.water_cells.json). The referee's H0 is in the holon-kernel-ref tests above. pin5h writes
+# pins5h.json again; pins5h.sha256 holds it, the fragments and the module, kernel_s5h.wasm, which kernel/build_s5h.sh
+# builds: 302,945 bytes, 1,449 pages. gate5h.mjs reads seven tests: the records by bits, the ledgers from memory, one
+# tick against S5f's, the pick's distance from S5f, the clock against the gate's own looks, the fold by bits, and the
+# refusals. All seven are green with the cost left out. The cost is a quiet-machine run, and four of its nine scenes
+# are red there, as the results say (--no-cost, --no-older).
 cargo run -q --release -p holon-kernel-ref --example pin5h 2>/dev/null >/dev/null \
   && (cd kernel && sha256sum -c --quiet pins5h.sha256 >/dev/null 2>&1) \
   && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
-       || (cd kernel && node gate5h.mjs --no-cost --no-older 2>/dev/null | grep -q '^S5h kernel gates: 7/7 (157 records)'); } \
+       || (cd kernel && node gate5h.mjs --no-cost --no-older 2>/dev/null | grep -q '^S5h kernel gates: 7/7 (162 records)'); } \
   && ok "the kernel, S5h: the committed kernel_s5h.wasm meets the referee's pins (pins5h.sha256; S5h 7 gates, the cost a quiet-machine run and red in four of its nine scenes)" \
   || no "the kernel, S5h: the committed kernel_s5h.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5h; cd kernel; sha256sum -c pins5h.sha256; node gate5h.mjs --no-cost)"
 

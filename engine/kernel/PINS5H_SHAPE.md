@@ -35,6 +35,7 @@ step that begins with `@` is no call and takes no part in the chain; its last nu
 | `span` | `freeze5` by the pick to ten times one after another, two of them already past |
 | `fold` | `freeze5` folded along both, with beats, ticks, a step of the medium, a pull, a settling and an acuity while folded; opened by a held wall |
 | `slab` | `slosh5` pushed along x alone, folded along y; opened by a push along y |
+| `tilt` | a pool at rest, 7 a side, every wall held, its pull turned by 10 degrees along x: 300 beats at the pick, 60 a record |
 | `refuse` | every code of the calls the beat brings, what a refused call leaves, and the readings with no box laid |
 
 Where a script's medium moves, `f_medium` is called before each beat with S5f's step taken as many times as the beat
@@ -60,8 +61,8 @@ stands, folded or not.
 | 10 `chain` | the chain so far, `H` |
 
 The head begins at `$BW5` + 0x3C0000, and its words are the brief's B1: i32 `mnext` 0, `seen` 4, `who` 8, `fold` 12,
-`ask` 16, `fnx` 20, `fny` 24; i64 `beats` 32, `sticks` 40; f64 `Dp` 48, `look` 56, `cour` 64, `aT` 72, `aR` 80, `aP`
-88.
+`ask` 16, `fnx` 20, `fny` 24, `free` 28, `single` 96; i64 `beats` 32, `sticks` 40; f64 `Dp` 48, `look` 56,
+`cour` 64, `aT` 72, `aR` 80, `aP` 88.
 
 **The state** is one FNV-1a 64 (`FLOW.md`, B12) over the box's entries of the kept arrays, each in its little-endian
 bytes: first S5f's 36 arrays in `PINS5F_SHAPE.md`'s order and counts, `M` to `LPH`; then the beat's seven, `C2`, `SL`,

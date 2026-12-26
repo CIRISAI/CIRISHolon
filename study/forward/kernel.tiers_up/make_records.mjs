@@ -2732,6 +2732,25 @@ function cells(mod) {
     decided_by: "step_time5h.mjs's four scenes on a module whose beat goes by place, with every ledger at 0.",
     native: { id: "CELLS.md, 3.1", label: "by part, not by place" },
     use: { f12: ["limit", "Until it is answered the four scenes run behind their own time."] } });
+  // a pool whose surface crosses the layers of the cells
+  const pool = (side) => scene(`tilted by 10 degrees, ${side}, 0 s, ${side === 15 ? 30 : 8} s`), [near, wide] = [pool(15), pool(27)];
+  const [own_, picks] = pick(text, /The means are ([\d.]+) and ([\d.]+)\. Where/, whose).map(Number);
+  const [m15, m27] = [/\| tilted by 10 degrees, 15, 0 s, 30 s \|(?: [^|]* \|){3} ([\d.]+), ([\d.]+) \|/, /\| tilted by 10 degrees, 27, 0 s, 8 s \|(?: [^|]* \|){3} ([\d.]+), ([\d.]+) \|/].map((re) => pick(text, re, whose).map(Number));
+  statement("cells.tilt", { found, about: "a pool whose surface crosses the layers of the cube's cells",
+    says: `A beat ends where the water's surface crosses a layer of cells, and single ticks walk the crossing. A pool tilted by 10 ` +
+      `degrees then sloshes at ${near[0]} to ${wide[0]} ticks a beat, for ${plain(Number((m15[0] / m15[1]).toFixed(1)))} to ${plain(Number((m27[0] / m27[1]).toFixed(1)))} times less of the host's time.`,
+    when: `15 cells a side over 30 s and 27 over 8 s, six walls held. The pool ends ${near[3]} and ${wide[3]} kg/m³ from the older ` +
+      `flow, root mean square over the wet cells. The slosh spreads by itself: over five tilts the older flow ends ${own_} from itself ` +
+      `in the mean when its ticks are a thousandth shorter, and the kernel's pick ends ${picks} from it.`,
+    grounds: [...run, own("rests_on", "cells.clock")],
+    wrong_if: "Over the same five tilts the pick ends farther from the older flow in the mean than twice what the older flow ends from itself.",
+    numbers: [num("ticks a beat, 15 cells a side", near[0], "ticks"), num("ticks a beat, 27 cells a side", wide[0], "ticks"),
+      num("from the older flow at the end, 15 a side", near[3], "kg/m³"), num("from the older flow at the end, 27 a side", wide[3], "kg/m³"),
+      num("the older flow from itself, five tilts", own_, "kg/m³"), num("the pick from the older flow, five tilts", picks, "kg/m³")],
+    native: { id: "S5H_RESULTS.md, FH2", label: "the tilted pools" },
+    use: { f12: ["premise", "A tilted or sloshing cube keeps its water's own answer, and runs faster for it."] } });
+
+  link("cells.clock", "led_to", "cells.tilt", "The clock misread a surface that crosses a layer, and the beat ends there now.", "cells");
   link("looks.third", "led_to", "cells.clock", "The same three looks that set the walk's clocks set the cube's.", "cells");
   link("cells.slow", "qualifies", "cells.speed", "The five fast scenes have a like direction, and these four have none.");
   link("cells.slow", "led_to", "cells.place_owed", "One loud place holds the whole box back.");

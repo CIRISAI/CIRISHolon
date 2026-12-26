@@ -6,7 +6,8 @@
 ;;   Water in a box of small cells moves at the pace of its sound, and most of what it does is slower. This fragment
 ;;   walks the sound alone for up to eight ticks, two cells at a time, and lets the rest move once for all of them:
 ;;   the water that crosses, the read of every cell, the push, the heat. After each beat it looks at how far the
-;;   cells turned from their last step and picks how many ticks the next beat takes. A box whose slices are all the
+;;   cells turned from their last step and picks how many ticks the next beat takes. A beat ends before the surface
+;;   fills a cell or leaves one, and the ticks at that crossing are walked one by one. A box whose slices are all the
 ;;   same to the last bit is folded to one slice, and each beat then does the work of one.
 ;;
 ;; WHY IT EXISTS.
@@ -39,9 +40,9 @@
 ;;       a row's arrays stand together, so the arrays of one pass share no line of the cache's sets. Entry 28 of MR,
 ;;       AU, U is the 0 at the start of the next. The record after the last, at 0x3BDBE0, is of zeros: the row and the
 ;;       layer past the box. $b_slip lists its pairs here, 48 bytes each, and an opening lays a slice aside here.
-;;     0x3C0000 the head, i32: 0 mnext, 4 seen, 8 who, 12 fold, 16 ask, 20 fnx, 24 fny; i64: 32 beats, 40 sticks;
-;;       f64: 48 Dp, 56 look, 64 cour, 72 aT, 80 aR, 88 aP; held: 512 + 16 a account a, 1040 + 16 i base i,
-;;       1120 + 8 i count i, whose first stays 0
+;;     0x3C0000 the head, i32: 0 mnext, 4 seen, 8 who, 12 fold, 16 ask, 20 fnx, 24 fny, 28 free, 96 single; i64:
+;;       32 beats, 40 sticks; f64: 48 Dp, 56 look, 64 cour, 72 aT, 80 aR, 88 aP; held: 512 + 16 a account a,
+;;       1040 + 16 i base i, 1120 + 8 i count i, whose first stays 0
 ;;     0x3C1000, 0x3C2900, 0x3C4200, 0x3C5B00 FY, QY, FZ, QZ: speed times mass through the lower y and z faces, and
 ;;       the pressures under them, a row of 224 bytes for each j; FY's and QY's row j is written by row j - 1
 ;;     0x3C8000 the slice's accounts and bases while $b_book reads
@@ -61,7 +62,9 @@
 ;;   integer, which holds the five ledgers at 0. The scratch of the flow is 0 after a side changes.
 ;;
 ;; CONSTANTS. 0.3 K, 0.001, 0.03, the acuity before a call hands one; 0.3 and 2.0, the squeeze's two shares; 2^-20
-;;   kg/m3, the least mass of a face; 8 ticks at most; 0.4 of a composite a tick at most; $f_exch's own, in $b_slip:
+;;   kg/m3, the least mass of a face; 8 ticks at most; 0.4 of a composite a tick at most; 6 single ticks at a
+;;   crossing; 0.02, the share under which a composite leaves the one under it open, as in the read; a half of the way
+;;   to an opening; $f_exch's own, in $b_slip:
 ;;   1.3, 0.5, 0.25, 1.02, 0.35; 2^40, 2^-40, 2^18 the units; 0x1.8p52 and its bits, the nearest integer by one sum.
 ;; =====================================================================================================
 
@@ -99,10 +102,16 @@
 (func $b_ask
   (i32.store offset=0x3C0010 (global.get $BW5) (i32.const 1)))
 
-;; $b_ended(): the looks begin again and no slow pressure is foreseen: seen <- 0, SL <- 0 (B2). A tick outside a beat
+;; $b_unseen(): no beat is behind: seen, free and single <- 0.
+(func $b_unseen
+  (i32.store offset=0x3C0004 (global.get $BW5) (i32.const 0))
+  (i32.store offset=0x3C001C (global.get $BW5) (i32.const 0))
+  (i32.store offset=0x3C0060 (global.get $BW5) (i32.const 0)))
+
+;; $b_ended(): the looks begin again and no slow pressure is foreseen: $b_unseen, SL <- 0 (B2). A tick outside a beat
 ;; and a new pool call it.
 (func $b_ended
-  (i32.store offset=0x3C0004 (global.get $BW5) (i32.const 0))
+  (call $b_unseen)
   (call $m_zero (i32.add (global.get $BW5) (i32.const 0x28000))
     (i32.shl (i32.load offset=24 (global.get $FW5)) (i32.const 3))))
 
@@ -1122,14 +1131,121 @@
     (local.set $c (i32.add (local.get $c) (i32.const 2)))
     (br $cl))))
 
-;; $b_pick(fm): the next beat's ticks (B6; referee step 10): the least of 8, fm + 1, floor(fm sqrt(1/look)) and
-;; floor(0.4/cour), and at least 1; a look or a cour of 0 sets no bound. A look on a curve grows as the square of
-;; the step. Writes the head's mnext.
-(func $b_pick (param $fm f64)
+;; $b_gain(c8, f, D) -> f64: what composite c8/8 gained a second over the beat that ended, its mass since D1 times the
+;; double at f, ((M - D1) 2^-40 f)/D: a part of its room where f is VS, a pressure where f is C2.
+;;   D: the beat's length, s.
+(func $b_gain (param $c8 i32) (param $f i32) (param $D f64) (result f64)
+  (f64.div
+    (f64.mul
+      (f64.mul
+        (f64.convert_i64_s
+          (i64.sub (i64.load (i32.add (global.get $aM) (local.get $c8)))
+            (i64.load offset=0xF0000 (i32.add (global.get $BW5) (local.get $c8)))))
+        (f64.const 0x1p-40))
+      (f64.load (local.get $f)))
+    (local.get $D)))
+
+;; $b_cross(D, fm, dt) -> f64: THE CROSSING (B6; referee step 9): the time, s, for which a beat of many ticks stands,
+;; by the gains of the beat that ended: the least over the box, infinite where nothing fills or opens. It reads the
+;; masses of the last beat's end, D1, so it runs before $b_looks turns them over; before a first beat's end there are
+;; none, and it is infinite.
+;;   one that shares its room and gains: the time in which its condensed water fills it, less a tick
+;;   a full one with no full one over it opens at the medium's pressure once the one over it holds less than 0.02 of a
+;;   composite: half the time in which its pressure falls to there, or the time in which the one over it runs down to
+;;   0.02, whichever is the longer
+;; Lays the head's single: 6 where a composite was full before the read or after it, and not both; else the last count
+;; less the beat's ticks, and at least 0. No NaN is among the terms, so the order is free.
+;;   D: the length of the beat that ended, s. fm: its ticks. dt: the next tick, s.
+(func $b_cross (param $D f64) (param $fm f64) (param $dt f64) (result f64)
+  (local $h i32) (local $nc i32) (local $sz i32) (local $c i32) (local $c8 i32) (local $st i32) (local $up i32)
+  (local $over i32) (local $turned i32) (local $seen i32)
+  (local $cross f64) (local $g f64) (local $t f64) (local $bare f64) (local $pamb f64)
+  (local.set $h (global.get $BW5))
+  (local.set $nc (i32.load offset=24 (global.get $FW5)))
+  (local.set $sz (i32.load offset=28 (global.get $FW5)))
+  (local.set $pamb (f64.load offset=72 (global.get $FW5)))
+  (local.set $seen (i32.load offset=0x3C0004 (local.get $h)))
+  (local.set $cross (f64.const inf))
+  (block $cd (loop $cl
+    (br_if $cd (i32.ge_u (local.get $c) (local.get $nc)))
+    (local.set $st (i32.load8_u (i32.add (global.get $aST) (local.get $c))))
+    (local.set $turned
+      (i32.or (local.get $turned)
+        (i32.ne (i32.eq (local.get $st) (i32.const 2))
+          (i32.eq (i32.load8_u (i32.add (global.get $aST0) (local.get $c))) (i32.const 2)))))
+    (block $next
+      (br_if $next (i32.or (i32.eqz (local.get $seen)) (i32.eqz (local.get $st))))
+      (local.set $c8 (i32.shl (local.get $c) (i32.const 3)))
+      (local.set $t (f64.const inf))
+      (if (i32.eq (local.get $st) (i32.const 2))
+        (then
+          ;; what stands over it: 0 where nothing does
+          (local.set $up (i32.add (local.get $c) (local.get $sz)))
+          (local.set $over (i32.const 0))
+          (if (i32.lt_u (local.get $up) (local.get $nc))
+            (then (local.set $over (i32.load8_u (i32.add (global.get $aST) (local.get $up))))))
+          (br_if $next (i32.eq (local.get $over) (i32.const 2)))
+          (local.set $g
+            (call $b_gain (local.get $c8) (i32.add (local.get $h) (local.get $c8)) (local.get $D)))
+          (if (f64.le (f64.load (i32.add (global.get $aPT) (local.get $c8))) (local.get $pamb))
+            (then (local.set $t (f64.const 0)))
+            (else
+              (if (f64.lt (local.get $g) (f64.const 0))
+                (then
+                  (local.set $t
+                    (f64.div
+                      (f64.mul (f64.const 0.5)
+                        (f64.sub (f64.load (i32.add (global.get $aPT) (local.get $c8))) (local.get $pamb)))
+                      (f64.neg (local.get $g))))))))
+          (local.set $up (i32.shl (local.get $up) (i32.const 3)))
+          (if (local.get $over)
+            (then
+              (local.set $bare (f64.load (i32.add (global.get $aPHI) (local.get $up))))
+              (if (f64.ge (local.get $bare) (f64.const 0x1.47ae147ae147bp-6))
+                (then
+                  (local.set $g
+                    (call $b_gain (local.get $up) (i32.add (global.get $aVS) (local.get $up)) (local.get $D)))
+                  (local.set $bare
+                    (select
+                      (f64.div (f64.sub (local.get $bare) (f64.const 0x1.47ae147ae147bp-6)) (f64.neg (local.get $g)))
+                      (f64.const inf) (f64.lt (local.get $g) (f64.const 0))))
+                  (if (f64.gt (local.get $bare) (local.get $t)) (then (local.set $t (local.get $bare)))))))))
+        (else
+          (local.set $g
+            (call $b_gain (local.get $c8) (i32.add (global.get $aVS) (local.get $c8)) (local.get $D)))
+          (if (f64.gt (local.get $g) (f64.const 0))
+            (then
+              (local.set $t
+                (f64.sub
+                  (f64.div
+                    (f64.sub (f64.const 1)
+                      (f64.mul
+                        (f64.mul (f64.convert_i64_s (i64.load (i32.add (global.get $aM) (local.get $c8))))
+                          (f64.const 0x1p-40))
+                        (f64.load (i32.add (global.get $aVS) (local.get $c8)))))
+                    (local.get $g))
+                  (local.get $dt)))))))
+      (if (f64.lt (local.get $t) (local.get $cross)) (then (local.set $cross (local.get $t)))))
+    (local.set $c (i32.add (local.get $c) (i32.const 1)))
+    (br $cl)))
+  (local.set $c (i32.sub (i32.load offset=0x3C0060 (local.get $h)) (i32.trunc_f64_s (local.get $fm))))
+  (i32.store offset=0x3C0060 (local.get $h)
+    (select (i32.const 6)
+      (select (local.get $c) (i32.const 0) (i32.gt_s (local.get $c) (i32.const 0)))
+      (local.get $turned)))
+  (local.get $cross))
+
+;; $b_pick(fm, cross, dt): the next beat's ticks (B6; referee step 10). n, what the looks allow: the least of 8,
+;; max(free, fm) + 1, floor(fm sqrt(1/look)) and floor(0.4/cour), and at least 1; a look or a cour of 0 sets no bound.
+;; A look on a curve grows as the square of the step. The next beat is of n ticks, or of the whole ticks in the time
+;; cross where they are less, at least 1; and of 1 while the head's single is over 0. Writes the head's mnext, and
+;; free: n where the crossing cut it, else 0, so that the beat after a crossing has the length the looks allow.
+(func $b_pick (param $fm f64) (param $cross f64) (param $dt f64)
   (local $h i32) (local $n f64) (local $x f64)
   (local.set $h (global.get $BW5))
   (local.set $n (f64.const 8))
-  (local.set $x (f64.add (local.get $fm) (f64.const 1)))
+  (local.set $x
+    (f64.add (f64.max (f64.convert_i32_s (i32.load offset=0x3C001C (local.get $h))) (local.get $fm)) (f64.const 1)))
   (if (f64.lt (local.get $x) (local.get $n)) (then (local.set $n (local.get $x))))
   (local.set $x (f64.load offset=0x3C0038 (local.get $h)))
   (if (f64.gt (local.get $x) (f64.const 0))
@@ -1142,6 +1258,13 @@
       (local.set $x (f64.floor (f64.div (f64.const 0x1.999999999999ap-2) (local.get $x))))
       (if (f64.lt (local.get $x) (local.get $n)) (then (local.set $n (local.get $x))))))
   (if (f64.lt (local.get $n) (f64.const 1)) (then (local.set $n (f64.const 1))))
+  ;; the crossing's cut
+  (local.set $x (f64.floor (f64.div (local.get $cross) (local.get $dt))))
+  (if (i32.load offset=0x3C0060 (local.get $h)) (then (local.set $x (f64.const 1))))
+  (if (f64.lt (local.get $x) (f64.const 1)) (then (local.set $x (f64.const 1))))
+  (if (f64.lt (local.get $x) (local.get $n))
+    (then (i32.store offset=0x3C001C (local.get $h) (i32.trunc_f64_s (local.get $n))) (local.set $n (local.get $x)))
+    (else (i32.store offset=0x3C001C (local.get $h) (i32.const 0))))
   (i32.store offset=0x3C0000 (local.get $h) (i32.trunc_f64_s (local.get $n))))
 
 ;; $b_beat(m, tmax): THE BEAT, m ticks of the sound and one of every pass of the flow (B3 to B6; referee, "A beat of
@@ -1152,7 +1275,7 @@
 (func $b_beat (param $m i32) (param $tmax f64)
   (local $o i32) (local $w i32) (local $K i32) (local $last i32)
   (local $fm f64) (local $dt f64) (local $left f64) (local $D f64) (local $h f64)
-  (local $dx f64) (local $dy f64) (local $dz f64) (local $tx f64) (local $ty f64) (local $tz f64)
+  (local $dx f64) (local $dy f64) (local $dz f64) (local $tx f64) (local $ty f64) (local $tz f64) (local $cross f64)
   (local.set $o (global.get $FW5))
   (local.set $w (global.get $BW5))
   (local.set $fm (f64.convert_i32_s (local.get $m)))
@@ -1212,14 +1335,16 @@
   (i64.store offset=0x3C0020 (local.get $w) (i64.add (i64.load offset=0x3C0020 (local.get $w)) (i64.const 1)))
   (i64.store offset=0x3C0028 (local.get $w)
     (i64.add (i64.load offset=0x3C0028 (local.get $w)) (i64.extend_i32_u (local.get $m))))
-  ;; 6. the looks, and 7. the next beat
+  ;; 6. the crossing and the looks, and 7. the next beat
+  (local.set $dt (call $f_dt))
+  (local.set $cross (call $b_cross (local.get $D) (local.get $fm) (local.get $dt)))
   (call $b_looks (f64.div (local.get $D) (local.get $h)))
   (if (i32.lt_u (i32.load offset=0x3C0004 (local.get $w)) (i32.const 2))
     (then
       (i32.store offset=0x3C0004 (local.get $w)
         (i32.add (i32.load offset=0x3C0004 (local.get $w)) (i32.const 1)))))
   (f64.store offset=0x3C0030 (local.get $w) (local.get $D))
-  (call $b_pick (local.get $fm)))
+  (call $b_pick (local.get $fm) (local.get $cross) (local.get $dt)))
 
 ;; ---------------------------------------------------------------------------------------------
 ;; the fold (B7)
@@ -1632,7 +1757,7 @@
   (f64.store offset=0x3C0048 (local.get $h) (local.get $dT))
   (f64.store offset=0x3C0050 (local.get $h) (local.get $dR))
   (f64.store offset=0x3C0058 (local.get $h) (local.get $dP))
-  (i32.store offset=0x3C0004 (local.get $h) (i32.const 0))
+  (call $b_unseen)
   (i32.store offset=0x3C0000 (local.get $h) (i32.const 1))
   (i32.const 0))
 

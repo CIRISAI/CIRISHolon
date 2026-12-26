@@ -70,13 +70,30 @@
 //! 8. `kick(D)`. `exch(dt)`, `m` times. Where `heat > 0`: `cond(D)` with `$fCap = 0.125·fm`, which is 0.125 again
 //!    after it. `guard`. `time ← time + D`, but `time ← tmax` where the beat ends the span. `ticks += 1`, `beats +=
 //!    1`, `sticks += m`.
-//! 9. *The looks.* `r = D/h`; `sp = pmax − pamb`; `look = 0`, `who = 0`. For every composite not empty, in this
+//! 9. *The crossing.* A surface that passes from one layer of composites to the next is foreseen from the masses,
+//!    before the looks turn them over. `turned`: a composite was full before the read and is not after it, or is and
+//!    was not. `dtn = f_dt()`, the next beat's tick. `cross`, in seconds, begins infinite and is the least, by `<`,
+//!    of every composite's `t` where `seen > 0`, with `gain(c, f) = ((fl(M − D1)·R40)·f)/D`:
+//!    - one that shares its room, where `g = gain(c, VS) > 0`: `t = (1 − (fl(M)·R40)·VS)/g − dtn`. It is full a tick
+//!      after that.
+//!    - a full one in the top layer or under one that is not full, `a`. It opens at the medium's pressure once `a`
+//!      holds less than 0.02 of a composite. `t = 0` where `PT ≤ pamb`; else, where `g = gain(c, C2) < 0`, `(0.5·(PT
+//!      − pamb))/(−g)`, half the way, for the fall gathers speed; else infinite. Where `a` shares its room and
+//!      `PHI[a] ≥ 0.02`, `t` is `(PHI[a] − 0.02)/(−g)` where that is over it, with `g = gain(a, VS)`, and infinite
+//!      where that `g` is not under 0.
+//!
+//!    *The looks.* `r = D/h`; `sp = pmax − pamb`; `look = 0`, `who = 0`. For every composite not empty, in this
 //!    order, each taking the two where it is `>` the look: where `seen = 2`, `abs((T − T1) − (T1 − T0)·r)/aT`, who 1,
 //!    and `((abs(fl(M − D1) − fl(D1 − D0)·r)·R40)·VS)/aR`, who 2; where `sp > 0`, `abs(MISS)/(aP·sp)`, who 3. For
 //!    every composite, empty ones too: `T0 ← T1`, `T1 ← T`, `D0 ← D1`, `D1 ← M`. `seen` gains 1 to 2 at most. `Dp ←
 //!    D`.
-//! 10. *The next beat.* `n = 8`; `fm + 1` where less; where `look > 0`, `floor(fm·sqrt(1/look))` where less; where
-//!     `cour > 0`, `floor(0.4/cour)` where less; 1 where `n < 1`. `mnext ← n`.
+//! 10. *The next beat.* `n = 8`; `max(free, fm) + 1` where less; where `look > 0`, `floor(fm·sqrt(1/look))` where
+//!     less; where `cour > 0`, `floor(0.4/cour)` where less; 1 where `n < 1`. `n` is what the looks allow. `single ←
+//!     6` where `turned`, else `single − m`, and 0 where that is under 0. `c = 1` where `single > 0`; else `n`, but
+//!     `floor(cross/dtn)` where that is less, and 1 where that is under 1. `mnext ← c`; `free ← n` where `c < n`,
+//!     else 0. So a beat ends before a composite fills, the crossing is walked by single ticks, and the beat after it
+//!     has the length that the looks allow. With no crossing `free` is 0 and `mnext` is `n`. Where `seen` is laid 0,
+//!     `free` and `single` are.
 //!
 //! # The fold
 //!
@@ -106,7 +123,7 @@
 //! its refusals 4 and 2, opens, then lays `seen = 0`, `SL = 0`, `mnext = 1`. `f_face`, `f_push`, `f_pool`, `f_settle`
 //! that are taken lay `ask = 1`. `f_face(s, 1, T)` on a wall across a folded direction, and `f_push` with a push
 //! along one that is not 0, open first. `f_digest` opens first. `f_fold`, `f_open`, `f_beats` give code 4 with no box
-//! laid.
+//! laid. `f_acuity` lays `seen = 0` and `mnext = 1`.
 
 use super::flow::{nn, Flow, Fnv, EMPTY, FACE, FULL, LIM, MMIN, N_ACC, PW, R40, S18, SHARED};
 use super::phase::Phases;
@@ -118,6 +135,11 @@ const CL: f64 = 0.3;
 /// The most ticks of a beat, and the most of a composite that a beat crosses.
 pub const MOST: i32 = 8;
 const CROSS: f64 = 0.4;
+/// The single ticks after a composite has turned full or open: the sound crosses one there and back in some four and
+/// a half, and the composite can turn again on its return.
+const SINGLE: i32 = 6;
+/// A composite whose condensed water fills less of its room than this leaves the one under it open (the read's own).
+const THIN: f64 = 0.02;
 /// The acuity until a call hands another: kelvins, a share of the density, a share of the pressure's span.
 pub const ACUITY: [f64; 3] = [0.3, 1e-3, 0.03];
 /// `f_acuity` takes a number over 0.0 and under this one.
@@ -133,6 +155,8 @@ pub struct Head {
     pub ask: i32,
     pub fnx: i32,
     pub fny: i32,
+    pub free: i32,
+    pub single: i32,
     pub beats: i64,
     pub sticks: i64,
     pub dp: f64,
@@ -173,7 +197,7 @@ pub struct Cells {
     pub w: Walk,
     /// The referee's planted faults (`tests/kernel5h_ref.rs`): 0 none; 1 the walk's last speed for its mean; 2 the
     /// pressure of the last tick for the mean; 3 the read's own push kept in the work (`Q`); 4 a fold that asks no
-    /// likeness of the energies.
+    /// likeness of the energies; 5 the crossing not foreseen.
     pub plant: u32,
 }
 
@@ -470,10 +494,67 @@ impl Cells {
         self.flow.ticks += 1;
         self.head.beats += 1;
         self.head.sticks += m as i64;
-        // 9 and 10: the looks and the next beat
+        // 9 and 10: the crossing, the looks and the next beat
+        let dtn = self.flow.f_dt();
+        let (cross, turned) = if self.plant == 5 { (f64::INFINITY, false) } else { self.crossing(d, dtn) };
+        let cross = (cross / dtn).floor();
         self.looks(d, h);
-        self.head.dp = d;
-        self.head.mnext = next(fm, self.head.look, cour);
+        let hd = &mut self.head;
+        hd.dp = d;
+        let n = next(fm, hd.free, hd.look, cour);
+        hd.single = if turned { SINGLE } else { (hd.single - m).max(0) };
+        hd.mnext = if hd.single > 0 {
+            1
+        } else if cross < n as f64 {
+            cross.max(1.0) as i32
+        } else {
+            n
+        };
+        hd.free = if hd.mnext < n { n } else { 0 };
+    }
+
+    /// The seconds until a tick before a composite fills, or until one opens, by the last beat's gains, and whether one
+    /// did in this beat.
+    fn crossing(&self, d: f64, dtn: f64) -> (f64, bool) {
+        let f = &self.flow;
+        let gain = |c: usize, by: f64| f.m[c].wrapping_sub(self.d1[c]) as f64 * R40 * by / d;
+        let (mut cross, mut turned) = (f64::INFINITY, false);
+        for c in 0..f.nc {
+            turned |= (f.s.st0[c] == FULL) != (f.st[c] == FULL);
+            if self.head.seen == 0 || f.st[c] == EMPTY {
+                continue;
+            }
+            let mut t = f64::INFINITY;
+            if f.st[c] == SHARED {
+                let g = gain(c, f.vs[c]);
+                if g > 0.0 {
+                    t = (1.0 - f.m[c] as f64 * R40 * f.vs[c]) / g - dtn;
+                }
+            } else {
+                let a = c + f.sz;
+                let over = if a < f.nc { f.st[a] } else { EMPTY };
+                if over == FULL {
+                    continue;
+                }
+                let g = gain(c, f.c2[c]);
+                if f.pt[c] <= f.pamb {
+                    t = 0.0;
+                } else if g < 0.0 {
+                    t = 0.5 * (f.pt[c] - f.pamb) / -g;
+                }
+                if over == SHARED && f.phi[a] >= THIN {
+                    let g = gain(a, f.vs[a]);
+                    let bare = if g < 0.0 { (f.phi[a] - THIN) / -g } else { f64::INFINITY };
+                    if bare > t {
+                        t = bare;
+                    }
+                }
+            }
+            if t < cross {
+                cross = t;
+            }
+        }
+        (cross, turned)
     }
 
     /// The three looks: what a beat twice as long loses, over the reader's bars.
@@ -619,9 +700,14 @@ impl Cells {
 
     // ------------------------------------------------------------------------------------------ the calls (B8)
 
+    /// No beat is behind.
+    fn unseen(&mut self) {
+        (self.head.seen, self.head.free, self.head.single) = (0, 0, 0);
+    }
+
     /// The looks begin again: no beat is behind, and no slow pressure is known.
     fn afresh(&mut self) {
-        self.head.seen = 0;
+        self.unseen();
         self.sl.iter_mut().for_each(|x| *x = 0.0);
     }
 
@@ -781,7 +867,7 @@ impl Cells {
             return self.flow.refuse(6);
         }
         self.head.acuity = [dt, dr, dp];
-        self.head.seen = 0;
+        self.unseen();
         self.head.mnext = 1;
         0
     }
@@ -911,15 +997,16 @@ impl Cells {
     }
 }
 
-/// The next beat's ticks (B6): the least of the bounds, and at least 1.
-pub fn next(fm: f64, look: f64, cour: f64) -> i32 {
+/// The ticks that the looks allow the next beat (B6): the least of the bounds, and at least 1. `free` is what they
+/// allowed the last one where the crossing cut it, else 0.
+pub fn next(fm: f64, free: i32, look: f64, cour: f64) -> i32 {
     let mut n = MOST as f64;
     let mut take = |x: f64| {
         if x < n {
             n = x;
         }
     };
-    take(fm + 1.0);
+    take((free as f64).max(fm) + 1.0);
     if look > 0.0 {
         take((fm * (1.0 / look).sqrt()).floor());
     }

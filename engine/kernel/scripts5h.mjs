@@ -74,7 +74,7 @@ export const bytes = (m, n) => new Uint8Array(m.buf, at(m, n), dims(m).NC);
 export const word = (m, off) => m.d.getFloat64(FW + off, true);   // an f64 of the flow's words
 export const head = (m) => {
   const b = m.BW + HEAD, i = (o) => m.d.getInt32(b + o, true), f = (o) => m.d.getFloat64(b + o, true), l = (o) => Number(m.d.getBigInt64(b + o, true));
-  return { mnext: i(0), seen: i(4), who: i(8), fold: i(12), ask: i(16), fnx: i(20), fny: i(24), beats: l(32), sticks: l(40), Dp: f(48), look: f(56), cour: f(64), aT: f(72), aR: f(80), aP: f(88) };
+  return { mnext: i(0), seen: i(4), who: i(8), fold: i(12), ask: i(16), fnx: i(20), fny: i(24), free: i(28), single: i(96), beats: l(32), sticks: l(40), Dp: f(48), look: f(56), cour: f(64), aT: f(72), aR: f(80), aP: f(88) };
 };
 // no fold is tried until a call asks for one: the unfolded runs write the head's `ask`, which no export lays
 export const dontFold = (m) => m.d.setInt32(m.BW + HEAD + 16, 0, true);
@@ -158,12 +158,16 @@ export function open(m) {
 // ---- the scenes ---------------------------------------------------------------------------------------------------
 // S5f's own by their names without the side, and the medium that falls: a pool at 300 K under 600 atmospheres in a
 // vented box with every face at 300 K, its medium let down to 5 from the first second by 0.2 of a decade a second.
-// An aim's factor is a tick's at 9 a side, and it is taken as far a second at every side.
+// An aim's factor is a tick's at 9 a side, and it is taken as far a second at every side. And a pool at 300 K whose
+// pull is turned by 10 degrees along x, so that it sloshes from layer to layer: with every wall held at 300 K
+// (tilt), or the floor alone (tiltfloor).
 export const SCENES = { still: 'rest9', wave: 'wave9', freeze: 'freeze9', boil: 'boil9', triple: 'triple9', ice6: 'ice6_9', ice7: 'ice7_9', sc: 'sc9' };
 const FALLS = [['heat', 2.0e10], ['lid', 2], ['faces', '111111', 300.0], ['until', 1.0, 0], ['aim', 5.0 * ATM, 1.0128]];
-export const NAMES = [...Object.keys(SCENES), 'fall'];
+const LEAN = Math.PI / 18, tilted = (held) => [['heat', 2.0e10], ['faces', held, 300.0], ['pull', G0 * Math.cos(LEAN)], ['push', G0 * Math.sin(LEAN), 0.0]];
+const OWN = { fall: FALLS, tilt: tilted('111111'), tiltfloor: tilted('000010') };
+export const NAMES = [...Object.keys(SCENES), ...Object.keys(OWN)];
 export function scene(name, side, to, { medium = name === 'fall' ? 600.0 * ATM : ATM, T = 300.0 } = {}) {
-  const steps = name === 'fall' ? FALLS : SCRIPTS[SCENES[name] ?? name]?.slice(3);
+  const steps = OWN[name] ?? SCRIPTS[SCENES[name] ?? name]?.slice(3);
   if (!steps) throw new Error(`no scene ${name}: ${NAMES.join(', ')}`);
   const out = [['box', ...cube(side), medium], ['pool', T, 0.5 * side], ['settle', 300, 1700.0]];
   let last = 0.0;

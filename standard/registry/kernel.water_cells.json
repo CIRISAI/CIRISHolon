@@ -47,6 +47,10 @@
     {
       "path": "engine/kernel/S5H_RESULTS.md",
       "quote": "**In four of nine scripts little or nothing is gained, and FH1 is missed there.**"
+    },
+    {
+      "path": "engine/kernel/S5H_RESULTS.md",
+      "quote": "**A surface that crosses a layer ends the beat.** A composite that fills inside a beat overfills and pushes for the whole of it, and one that opens stays shut in the walk."
     }
   ],
   "views": [
@@ -89,7 +93,7 @@
           "budget": {
             "quantity": "a call's return and refusal, the cells, the counts, the accounts, the ledgers, the head and the digest, against the referee's for the same call",
             "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5h.json, by holon-kernel-ref's examples/pin5h.rs)",
-            "over": "every record of 37 scripts: 157 records over 4,006 steps"
+            "over": "every record of 38 scripts: 162 records over 4,083 steps"
           },
           "reads": [
             "state"
@@ -113,7 +117,7 @@
           "budget": {
             "quantity": "a ledger summed from memory, in the kernel's whole units, against 0",
             "agrees_with": "0, what a ledger with nothing lost reads",
-            "over": "2,648 places, 1,062 of them on a folded box and its whole"
+            "over": "2,660 places, 970 of them on a folded box and its whole"
           },
           "reads": [
             "sums"
@@ -233,7 +237,7 @@
           "budget": {
             "quantity": "a call's return and refusal, the cells, the counts, the accounts, the ledgers, the head and the digest, against the referee's for the same call",
             "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5h.json, by holon-kernel-ref's examples/pin5h.rs)",
-            "over": "every record of 37 scripts: 157 records over 4,006 steps"
+            "over": "every record of 38 scripts: 162 records over 4,083 steps"
           },
           "reads": [
             "state"
@@ -249,7 +253,7 @@
           "budget": {
             "quantity": "a ledger summed from memory, in the kernel's whole units, against 0",
             "agrees_with": "0, what a ledger with nothing lost reads",
-            "over": "2,648 places, 1,062 of them on a folded box and its whole"
+            "over": "2,660 places, 970 of them on a folded box and its whole"
           },
           "reads": [
             "sums"
@@ -347,9 +351,9 @@
           "path": "engine/kernel/S5H_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "1f9ce8f78ef401e69c8cd9f067ce47eaceaecc2c1c52bb49fb9ef4eefb0b328a"
+            "value": "353094688716cdfc4bd6d382897b921d1909a3574859f502ec4a322759a17915"
           },
-          "quote": "pins at 157 records of 37 scripts, 4,006 steps"
+          "quote": "pins at 162 records of 38 scripts, 4,083 steps"
         },
         {
           "gate": "the kernel, S5h: the committed kernel_s5h.wasm meets the referee's pins (pins5h.sha256; S5h 7 gates, the cost a quiet-machine run and red in four of its nine scenes)"
@@ -373,9 +377,9 @@
           "path": "engine/kernel/S5H_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "1f9ce8f78ef401e69c8cd9f067ce47eaceaecc2c1c52bb49fb9ef4eefb0b328a"
+            "value": "353094688716cdfc4bd6d382897b921d1909a3574859f502ec4a322759a17915"
           },
-          "quote": "the five summed from memory are 0 at each of 2,648 places, 1,062 of them on a folded box and its whole"
+          "quote": "the five summed from memory are 0 at each of 2,660 places, 970 of them on a folded box and its whole"
         },
         {
           "gate": "the kernel, S5h: the committed kernel_s5h.wasm meets the referee's pins (pins5h.sha256; S5h 7 gates, the cost a quiet-machine run and red in four of its nine scenes)"
@@ -399,7 +403,7 @@
           "path": "engine/kernel/S5H_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "1f9ce8f78ef401e69c8cd9f067ce47eaceaecc2c1c52bb49fb9ef4eefb0b328a"
+            "value": "353094688716cdfc4bd6d382897b921d1909a3574859f502ec4a322759a17915"
           },
           "quote": "500 beats of one tick: the wave within 4.7e-5 K and 4.4e-4 kg/m³ of S5f, the freezing within 1.4e-5 of each (bars 0.05 and 0.5)"
         },
@@ -416,7 +420,7 @@
         "reader": "older_flow_at_its_tick"
       },
       "bound": {
-        "value": 0.237,
+        "value": 0.201,
         "unit": "absolute"
       },
       "basis": "realised",
@@ -425,9 +429,9 @@
           "path": "engine/kernel/S5H_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "1f9ce8f78ef401e69c8cd9f067ce47eaceaecc2c1c52bb49fb9ef4eefb0b328a"
+            "value": "353094688716cdfc4bd6d382897b921d1909a3574859f502ec4a322759a17915"
           },
-          "quote": "| boiling with steam on the floor, 15, 61 s, 20 s | 2.3 | 0.237, 0.66 | 2.91, 9.4 | 0.080, 0.044 |"
+          "quote": "| boiling with steam on the floor, 15, 61 s, 20 s | 2.2 | 0.201, 0.54 | 2.71, 8.7 | 0.090, 0.046 |"
         },
         {
           "gate": "the kernel, S5h: the committed kernel_s5h.wasm meets the referee's pins (pins5h.sha256; S5h 7 gates, the cost a quiet-machine run and red in four of its nine scenes)"
@@ -442,7 +446,7 @@
         "reader": "older_flow_in_density"
       },
       "bound": {
-        "value": 0.7275,
+        "value": 0.6775,
         "unit": "relative"
       },
       "basis": "realised",
@@ -451,9 +455,9 @@
           "path": "engine/kernel/S5H_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "1f9ce8f78ef401e69c8cd9f067ce47eaceaecc2c1c52bb49fb9ef4eefb0b328a"
+            "value": "353094688716cdfc4bd6d382897b921d1909a3574859f502ec4a322759a17915"
           },
-          "quote": "| boiling with steam on the floor, 15, 61 s, 20 s | 2.3 | 0.237, 0.66 | 2.91, 9.4 | 0.080, 0.044 |"
+          "quote": "| boiling with steam on the floor, 15, 61 s, 20 s | 2.2 | 0.201, 0.54 | 2.71, 8.7 | 0.090, 0.046 |"
         },
         {
           "gate": "the kernel, S5h: the committed kernel_s5h.wasm meets the referee's pins (pins5h.sha256; S5h 7 gates, the cost a quiet-machine run and red in four of its nine scenes)"
@@ -477,7 +481,7 @@
           "path": "engine/kernel/S5H_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "1f9ce8f78ef401e69c8cd9f067ce47eaceaecc2c1c52bb49fb9ef4eefb0b328a"
+            "value": "353094688716cdfc4bd6d382897b921d1909a3574859f502ec4a322759a17915"
           },
           "quote": "`freeze9`, `boil9` and `wave9`, folded, beaten, broken by calls and opened: 43 arrays and 33 accounts are the whole box's by bits"
         },
@@ -490,16 +494,16 @@
   "plants": [
     {
       "what": "the faults planted by plants5h.mjs, one edit each, in the sound's walk, the push, the slow pressure, the slip, the looks, the clock, the acuity and the fold; a fault is caught when a test that is green with no fault is red",
-      "planted": 19,
-      "caught": 19,
+      "planted": 23,
+      "caught": 23,
       "evidence": [
         {
           "path": "engine/kernel/S5H_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "1f9ce8f78ef401e69c8cd9f067ce47eaceaecc2c1c52bb49fb9ef4eefb0b328a"
+            "value": "353094688716cdfc4bd6d382897b921d1909a3574859f502ec4a322759a17915"
           },
-          "quote": "`node plants5h.mjs --jobs 2`: 19 of 19 planted faults, and the module with no fault is green."
+          "quote": "`node plants5h.mjs --jobs 2`: 23 of 23 planted faults, and the module with no fault is green."
         }
       ]
     }
@@ -518,7 +522,7 @@
       "unit": "s of the host",
       "source": {
         "path": "engine/kernel/S5H_RESULTS.md",
-        "quote": "| boiling, `boil9` | under 0.02 | 0.0012, 0.0021 | 1.45 | 1.274, 1.573 | |"
+        "quote": "| boiling, `boil9` | under 0.02 | 0.0012, 0.0021 | 1.43 | 1.274, 1.573 | |"
       }
     },
     "a_second_of_waves_27_a_side": {
@@ -529,12 +533,20 @@
         "quote": "| waves, `wave9` | under 0.04 | 0.0027, 0.0041 | 7.99 | 0.764, 0.874 | |"
       }
     },
+    "ticks_a_beat_of_a_pool_tilted_by_10_degrees_27_a_side": {
+      "value": 3.4,
+      "unit": "1",
+      "source": {
+        "path": "engine/kernel/S5H_RESULTS.md",
+        "quote": "| tilted by 10 degrees, 27, 0 s, 8 s | 3.4 | 0.002, 0.051 | 2.06, 23 | 0.700, 0.231 |"
+      }
+    },
     "a_second_of_ice_vii_27_a_side": {
       "value": 1.276,
       "unit": "s of the host",
       "source": {
         "path": "engine/kernel/S5H_RESULTS.md",
-        "quote": "| ice VII, `ice7_9` | 0.3 to 0.6 | **1.276**, **2.270** | 1.19 | 2.010, 2.868 | 1.301, 2.000 |"
+        "quote": "| ice VII, `ice7_9` | 0.3 to 0.6 | **1.276**, **2.270** | 1.18 | 2.010, 2.868 | 1.301, 2.000 |"
       }
     },
     "a_composite_s_tick_at_8_a_beat": {
@@ -548,6 +560,7 @@
   },
   "not_claimed": [
     "Real time in ice VI, ice VII, the triple point and the one fluid at 27 composites a side: their worst 10 s take the host 1.15, 2.27, 1.11 and 1.61 s a second of the water, over the brief's bar of 1.",
+    "That a sloshing pool ends within 2 kg/m³ of the older flow in every run: the older flow's own ticks, a thousandth shorter, do not.",
     "The phase of a ringing sound, or that a single composite stays under the bars: they hold the root mean square.",
     "The ledgers of a beat that a caller holds longer than the pick. Ice VII at 5 a side held at 8 leaves the sheet and opens the ledger of energy.",
     "Anything new of water. The scenes stand on published water's sheet, and the module takes the kernel's own by the same call."

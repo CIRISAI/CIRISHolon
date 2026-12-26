@@ -67,7 +67,16 @@ const FOREVER: f64 = f64::INFINITY;
 /// Every script in the pins' order.
 pub fn names() -> Vec<String> {
     let scenes = SCENES.iter().flat_map(|s| HELD.iter().filter(move |&&m| m != 8 || !LOUD.contains(s)).map(move |m| format!("{s}.{m}")));
-    scenes.chain(["span", "fold", "slab", "refuse"].map(String::from)).collect()
+    scenes.chain(["span", "fold", "slab", "tilt", "refuse"].map(String::from)).collect()
+}
+
+/// The opening of a tilted pool, half full: every wall held at 300 K, and the pull turned by 10 degrees along x.
+pub fn tilted(side: i32) -> Vec<Step> {
+    let c = cube(side);
+    // the pull's parts, m/s²: 9.80665 times the cosine and the sine of 10 degrees
+    let (down, along) = (9.657_665, 1.702_908);
+    let pool = Step::Pool(300.0, 0.5 * side as f64);
+    vec![Step::Box(c.0, c.1, c.2, c.3, c.4, c.5), pool, Step::Settle(300, 1700.0), Step::Heat(HEAT), Step::Faces("111111", 300.0), Step::Pull(down), Step::Push(along, 0.0)]
 }
 
 /// A script's run.
@@ -371,6 +380,21 @@ impl<'a> Run<'a> {
         self.rec("pushed along y");
     }
 
+    /// A pool of 7 a side, every wall held, pushed along x until its surface has passed from its layer to the one over
+    /// it at one wall and to the one under it at the other, and back.
+    fn tilt(&mut self) {
+        self.hand();
+        for s in tilted(7) {
+            self.step(s, &mut Medium::still(), &mut cube(7).5.clone());
+        }
+        for k in 1..=5 {
+            for _ in 0..6 {
+                self.pick(10);
+            }
+            self.rec(format!("beat {}", 60 * k));
+        }
+    }
+
     fn refuse(&mut self) {
         let (nan, inf) = (f64::NAN, FOREVER);
         let c = cube(5);
@@ -437,6 +461,7 @@ impl<'a> Run<'a> {
             "span" => self.span(),
             "fold" => self.fold(),
             "slab" => self.slab(),
+            "tilt" => self.tilt(),
             "refuse" => self.refuse(),
             _ => {
                 let (scene, m) = name.split_once('.').unwrap_or_else(|| panic!("no script {name}"));

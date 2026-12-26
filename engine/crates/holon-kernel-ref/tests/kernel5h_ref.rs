@@ -4,7 +4,8 @@
 //! (a) `pins5h.json` is what this referee computes; (b) the five ledgers are 0 after every beat of every scene, and
 //! no kept double is a NaN; (c) with no slow pressure the walk's sum of `RP/C2` keeps still in a full closed box; (d)
 //! a box folded, beaten and opened is the unfolded run's to the bit; (e) beats of one tick are the flow's own ticks
-//! within H3's bars, and the same bars find three faults planted in the beat.
+//! within H3's bars, and the same bars find three faults planted in the beat; (f) in a pool tilted from its rest the
+//! picked beats stand near the flow's ticks at every second of 20, and a pick that does not foresee a crossing does not.
 //!
 //! ```text
 //! cargo test --release -p holon-kernel-ref --test kernel5h_ref -- --nocapture --test-threads=1
@@ -76,9 +77,14 @@ fn c_the_walks_sum() {
 
 /// The opening of a scene of S5f on the beat.
 fn opened(scene: &str) -> Cells {
+    laid(steps(scene))
+}
+
+/// The box that a scene's first steps lay, up to its first tick.
+fn laid(steps: Vec<Step>) -> Cells {
     let mut b = Cells::new(Flow::new(booted(sheet())));
     let mut dz = 0.0;
-    for s in steps(scene) {
+    for s in steps {
         let r = match s {
             Step::Box(nx, ny, nz, dx, dy, dzz) => {
                 dz = dzz;
@@ -89,10 +95,11 @@ fn opened(scene: &str) -> Cells {
             Step::Heat(rate) => b.f_heat(rate),
             Step::Faces(mask, t) => mask.bytes().enumerate().map(|(s, d)| b.f_face(s as i32, (d == b'1') as i32, t)).sum(),
             Step::Push(x, y) => b.f_push(x, y),
+            Step::Pull(g) => b.f_pull(g),
             Step::Ticks(..) | Step::Until(..) => break,
             other => panic!("{other:?} is in no opening here"),
         };
-        assert_eq!(r, 0, "{scene}: {s:?}");
+        assert_eq!(r, 0, "{s:?}");
     }
     b
 }
@@ -185,4 +192,35 @@ fn e_one_is_one() {
         let [t, r] = apart(scene, 0, 0);
         println!("H0 (e): {scene}, the pick's beats: at most {t:.5} K and {r:.5} kg/m³");
     }
+}
+
+#[test]
+fn f_the_crossing() {
+    // a tilted pool of 9 a side, whose surface passes from one layer to the next: how far the pick's beats end from
+    // the flow's own ticks, the root mean square over the composites wet in both, kg/m³
+    let apart = |plant: u32| {
+        let mut f = laid(tilted(9));
+        let mut b = laid(tilted(9));
+        b.plant = plant;
+        let (mut most, mut before) = (0.0f64, None);
+        for t in 1..=20 {
+            let t = t as f64;
+            b.f_beats(1_000_000, 0, t);
+            while f.f_time() < t - 1e-9 {
+                f.f_tick(f.f_dt().min(t - f.f_time()));
+            }
+            assert_eq!(b.books(), [0; 5]);
+            let (x, y) = (&f.flow, &b.flow);
+            let wet: Vec<usize> = (0..x.nc).filter(|&c| x.st[c] != EMPTY && y.st[c] != EMPTY).collect();
+            let sum: f64 = wet.iter().map(|&c| ((x.m[c] - y.m[c]) as f64 / 1_099_511_627_776.0).powi(2)).sum();
+            most = most.max((sum / wet.len() as f64).sqrt());
+            before.get_or_insert(b.head.beats);
+        }
+        (most, b.head.sticks as f64 / b.head.beats as f64)
+    };
+    let (seen, blind) = (apart(0), apart(5));
+    println!("H0 (f): a tilted pool of 9 a side, 20 s: {:.3} kg/m³ from the flow at {:.2} ticks a beat", seen.0, seen.1);
+    println!("H0 (f): planted, the crossing not foreseen: {:.3} kg/m³ at {:.2} ticks a beat", blind.0, blind.1);
+    assert!(seen.0 <= 6.0, "the crossing is not the flow's");
+    assert!(blind.0 > 12.0, "a crossing not foreseen is not found");
 }

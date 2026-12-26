@@ -2,7 +2,8 @@
 //   node cells5h.mjs scene[,scene] [kernel_s5h.wasm] [--side n] [--from s] [--to s] [--m n] [--acuity dT,dR,dP]
 //        [--unfolded] [--sheet DIR] [--medium atm] [--pool K]
 // A scene is S5f's script of that name at any side from 3 to 27: still, wave, freeze, boil, triple, ice6, ice7, sc;
-// and fall, a pool under 600 atmospheres in a vented box whose medium is let down to 5 from the first second.
+// fall, a pool under 600 atmospheres in a vented box whose medium is let down to 5 from the first second; and tilt, a
+// pool whose pull is turned by 10 degrees along x, with every wall held, or in tiltfloor the floor alone.
 // S5f's ticks bring the scene to `from` seconds of the water, and both runs start from that one state in memory. They
 // run in turns, a sixth of the stretch at a time, on the module's own f_tick and its f_beats, so that a busy host is
 // the same for both, and each ends at `to` itself. The medium moves by the scene's factor before every tick, and by
@@ -31,7 +32,7 @@ if (odd.length || names.some((n) => !NAMES.includes(n)) || !(Number.isInteger(SI
   process.exit(2);
 }
 // part 2's stretches of the water's time, s; another scene's is its first ten
-const STRETCH = { wave: [5.4, 7.4], freeze: [10.2, 11.7], boil: [10.4, 12.4], fall: [7.6, 9.6] };
+const STRETCH = { wave: [5.4, 7.4], freeze: [10.2, 11.7], boil: [10.4, 12.4], fall: [7.6, 9.6], tilt: [0.0, 8.0], tiltfloor: [0.0, 8.0] };
 const here = dirname(fileURLToPath(import.meta.url)), W = water(opt('--sheet'));
 const mod = new WebAssembly.Module(readFileSync(free.find((a) => a.endsWith('.wasm')) ?? join(here, 'kernel_s5h.wasm')));
 const p3 = (x) => (x === 0 ? '0' : x >= 1e-3 && x < 1e4 ? String(Number(x.toPrecision(3))) : x.toExponential(1));

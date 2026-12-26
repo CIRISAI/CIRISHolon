@@ -1,0 +1,64 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.counted.plants",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T16:47:33+00:00",
+ "says": "The tests of the sheet in counts catch 9 of the 9 faults planted in its programs.",
+ "about": {
+  "what": "instrument",
+  "name": "the planted faults of count5v.mjs"
+ },
+ "when": "Each fault is one switch in the program or in the ear, and it is caught when a test that is green without it reads red. The tests that catch them make no walk. The count speaks of the listed faults and of no other. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "601a5df2d2afb55353580026e90f54995afbb1b66c0c7a597388fe15f95dd5e3"
+    },
+    "at": "CIRISAI/CIRISHolon 16f3970530ab38edc4dc520c0b94f3136667a97c engine/kernel/COUNTED_RESULTS.md"
+   },
+   "how": "the record of the tests' readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5e4b5da22d661c94d8ab48c68b14aaae45ca2663b2ef61db9bfae32b531a68dd"
+    },
+    "at": "CIRISAI/CIRISHolon 16f3970530ab38edc4dc520c0b94f3136667a97c engine/kernel/count5v.mjs"
+   },
+   "how": "the program that forms the two functions and runs the tests"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a6e86f76801e9c387e2b4d856e752ae1729117ebab1511d2fc26103ccd419986"
+    },
+    "at": "CIRISAI/CIRISHolon 16f3970530ab38edc4dc520c0b94f3136667a97c engine/kernel/hear5v.mjs"
+   },
+   "how": "the ear of a run"
+  }
+ ],
+ "wrong_if": "node count5v.mjs faults, run again, leaves one of the caught faults green.",
+ "numbers": [
+  {
+   "name": "faults caught",
+   "value": "9",
+   "unit": "faults",
+   "out_of": "9"
+  }
+ ],
+ "native": {
+  "id": "count5v.mjs faults"
+ }
+}

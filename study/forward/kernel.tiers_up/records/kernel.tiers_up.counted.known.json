@@ -1,0 +1,80 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.counted.known",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T16:47:33+00:00",
+ "says": "From rows whose answer is declared the program gives the added push back within 0.00000000056 MPa and the added energy within 0.0000000000086 kJ/mol. It finds the place where ice and liquid balance 18.3 K under the classical one, where the declared functions cross, within 0.0000000000066 K.",
+ "about": {
+  "what": "model",
+  "name": "the program that moves the cube's sheet by the nuclei's motion, on an answer that is known"
+ },
+ "when": "With a scatter of 0.3% and one wild row, ten sets come back within 0.27 MPa and 0.006 kJ/mol, root mean square. The rows are drawn from functions of the program's own form, so the test holds the arithmetic and not the form. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "601a5df2d2afb55353580026e90f54995afbb1b66c0c7a597388fe15f95dd5e3"
+    },
+    "at": "CIRISAI/CIRISHolon 16f3970530ab38edc4dc520c0b94f3136667a97c engine/kernel/COUNTED_RESULTS.md"
+   },
+   "how": "the record of the tests' readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5e4b5da22d661c94d8ab48c68b14aaae45ca2663b2ef61db9bfae32b531a68dd"
+    },
+    "at": "CIRISAI/CIRISHolon 16f3970530ab38edc4dc520c0b94f3136667a97c engine/kernel/count5v.mjs"
+   },
+   "how": "the program that forms the two functions and runs the tests"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a6e86f76801e9c387e2b4d856e752ae1729117ebab1511d2fc26103ccd419986"
+    },
+    "at": "CIRISAI/CIRISHolon 16f3970530ab38edc4dc520c0b94f3136667a97c engine/kernel/hear5v.mjs"
+   },
+   "how": "the ear of a run"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.counted.plants"
+   }
+  }
+ ],
+ "wrong_if": "node count5v.mjs test, run again, reads one of D1 to D4 past its bar.",
+ "numbers": [
+  {
+   "name": "the push given back, with the scatter",
+   "value": "0.27",
+   "unit": "MPa rms"
+  },
+  {
+   "name": "the energy given back, with the scatter",
+   "value": "0.006",
+   "unit": "kJ/mol rms"
+  },
+  {
+   "name": "the declared balance under the classical one",
+   "value": "18.3",
+   "unit": "K"
+  }
+ ],
+ "native": {
+  "id": "COUNTED.md, D1 to D3",
+  "label": "the functions"
+ }
+}

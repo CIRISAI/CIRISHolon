@@ -1,0 +1,12 @@
+node water_runs/deep/deep.mjs water_runs/deep/places_g.json water_runs/deep/runs_g 1/12
+node water_runs/deep/deep.mjs water_runs/deep/places_g.json water_runs/deep/runs_g 2/12
+node water_runs/deep/deep.mjs water_runs/deep/places_g.json water_runs/deep/runs_g 3/12
+node water_runs/deep/deep.mjs water_runs/deep/places_g.json water_runs/deep/runs_g 4/12
+node water_runs/wide/runw.mjs water_runs/wide/map.json water_runs/wide/map_runs 1/12
+node water_runs/wide/runw.mjs water_runs/wide/map.json water_runs/wide/map_runs 2/12
+node water_runs/wide/runw.mjs water_runs/wide/map.json water_runs/wide/map_runs 3/12
+node water_runs/wide/runw.mjs water_runs/wide/map.json water_runs/wide/map_runs 4/12
+node water_runs/arms/run4d.mjs thirds 9/12 --runs water_runs/arms/runs
+node water_runs/arms/run4d.mjs thirds 10/12 --runs water_runs/arms/runs
+node water_runs/arms/run4d.mjs thirds 11/12 --runs water_runs/arms/runs
+node water_runs/arms/run4d.mjs thirds 12/12 --runs water_runs/arms/runs

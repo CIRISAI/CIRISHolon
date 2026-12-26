@@ -23,3 +23,11 @@ triple 20258: 0.00 kJ/mol, its arms answer -0.023; 71 s
 triple 20270: 0.00 kJ/mol, its arms answer -0.535; 73 s
 triple 20282: 0.00 kJ/mol, its arms answer -0.001; 66 s
 triple 20294: 0.00 kJ/mol, its arms answer -0.054; 70 s
+triple 20306: 0.00 kJ/mol, its arms answer -0.021; 67 s
+triple 20318: 0.00 kJ/mol, its arms answer -0.166; 72 s
+triple 20330: 0.00 kJ/mol, its arms answer 0.004; 68 s
+triple 20342: 0.00 kJ/mol, its arms answer -0.027; 65 s
+triple 20354: 0.00 kJ/mol, its arms answer 0.408; 72 s
+triple 20366: 0.00 kJ/mol, its arms answer 0.252; 83 s
+triple 20378: 0.00 kJ/mol, its arms answer 0.073; 73 s
+triple 20390: 0.00 kJ/mol, its arms answer 0.050; 82 s

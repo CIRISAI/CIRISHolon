@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.trio.grown.thins.led_to.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.grown.thins"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.trio.liquid"
+ },
+ "because": "Pairs alone thin at 300 K, and what they leave out holds the slab."
+}

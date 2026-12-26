@@ -1,0 +1,57 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.trio.row_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-26T06:32:45+00:00",
+ "says": "Where do the ice, the liquid and the steam of this law stand with each other, and how far does a wider space of the electrons move them?",
+ "about": {
+  "what": "model",
+  "name": "the constants of the kernel's own water with the third in its law"
+ },
+ "when": "The law's ice is bound more strongly than its liquid by far, and a third solved in the minimal space is too strong for close waters. The page's cube keeps published water until the row is read. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.trio.ice"
+   },
+   "how": "the ice"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.trio.liquid"
+   },
+   "how": "the liquid"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.sheet.runs_owed"
+   },
+   "how": "the sheet that waits for the same law"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ea474a6d96e868baf2191430783a81bfe828af050dc0e0506f550850930976c9"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/briefs/THIRD.md"
+   },
+   "how": "what is owed upward"
+  }
+ ],
+ "wrong_if": "A record holds the row of the kernel's own water with the third and a wider space in its law.",
+ "decided_by": "The pairs and the thirds solved in the wider space, one law formed from them by the same calls, and its row and its sheet read by the programs that stand.",
+ "native": {
+  "id": "THIRD.md, section 1",
+  "label": "what it hands up"
+ }
+}

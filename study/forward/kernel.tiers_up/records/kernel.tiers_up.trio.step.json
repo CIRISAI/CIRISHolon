@@ -1,0 +1,133 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.trio.step",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T06:32:45+00:00",
+ "says": "At a step of 2.5 fs the energy of the kernel's water under the third moves by 5.8e-4 ± 1.2e-4 kJ/mol a molecule a picosecond. In 100 ps that is 2.3% of kT at 300 K. The bar was TIP3P's own reading, and it is not met.",
+ "about": {
+  "what": "model",
+  "name": "the step in time of the law with the third water"
+ },
+ "when": "The slope is the mean of eight walks and its error is from their spread. A walk is 40 ps free of any bath, 600 molecules after 5 ps or more at 300 K. TIP3P's walks, read alike, move by -4.1e-6 ± 5.4e-5. The slab still gathers in these walks: four more after 40 ps or longer at 300 K read 1.5e-4 ± 1.4e-4, and four at half the step 1.2e-4 ± 3.0e-5. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e22e0b5d2b639a63232be49d29f7a9db5a541e0dc87b9122e7949cf9515cf0fb"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/s5z_runs/out/drift.txt"
+   },
+   "how": "the slopes"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9a3dd68610ec553d7fac095ffd0a7988d4af1849b66b6370dce3e4b7b054e48a"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/s5z_runs/out/drift_more.txt"
+   },
+   "how": "the settled walks and those at half the step"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "816fb70f68bc95677d5ed315e7a237f946bc48307bdc26f827e449abc104de15"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/grow5z.mjs"
+   },
+   "how": "the program that ran it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "aff61f4a9e6aaf466ab56d59b2eeb669c3583c02e6c4c8dfc9d62c89b77026c0"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/kernel_s5z.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.trio.bits"
+   }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.grown.step"
+   },
+   "how": "the step of the law of pairs"
+  }
+ ],
+ "wrong_if": "grow5z.mjs --drift on these bytes, over more walks, reads another slope past its error.",
+ "numbers": [
+  {
+   "name": "the climb at 2.5 fs",
+   "value": "0.000578",
+   "unit": "kJ/mol a molecule a ps"
+  },
+  {
+   "name": "its error",
+   "value": "0.00012",
+   "unit": "kJ/mol a molecule a ps"
+  },
+  {
+   "name": "TIP3P's climb beside it",
+   "value": "-0.00000408",
+   "unit": "kJ/mol a molecule a ps"
+  },
+  {
+   "name": "TIP3P's error",
+   "value": "0.000054",
+   "unit": "kJ/mol a molecule a ps"
+  },
+  {
+   "name": "the climb of settled walks",
+   "value": "0.00015",
+   "unit": "kJ/mol a molecule a ps"
+  },
+  {
+   "name": "its error, settled",
+   "value": "0.00014",
+   "unit": "kJ/mol a molecule a ps"
+  },
+  {
+   "name": "the climb at half the step",
+   "value": "0.00012",
+   "unit": "kJ/mol a molecule a ps"
+  },
+  {
+   "name": "its error, half the step",
+   "value": "0.00003",
+   "unit": "kJ/mol a molecule a ps"
+  },
+  {
+   "name": "walks a law",
+   "value": "8",
+   "unit": "walks"
+  },
+  {
+   "name": "a walk",
+   "value": "40",
+   "unit": "ps"
+  }
+ ],
+ "native": {
+  "id": "THIRD.md, FZ2",
+  "label": "drift"
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.trio.unseen",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T06:32:45+00:00",
+ "says": "The law misses what the third water adds to 60 triples of its own walk by 0.636 kJ/mol. They carry 11.7, so the miss is one part in 18 of it. The bar set before the run was 0.61, and it is not met.",
+ "about": {
+  "what": "model",
+  "name": "the law of the third water on triples that its own walk visits"
+ },
+ "when": "The thirds are solved by coupled cluster with singles and doubles in the minimal space STO-3G, which is declared, and each molecule is rigid. No fourth water is in the law. Both are root mean squares, and the bar is a quarter of kT at 293 K. No fit had seen the triples. Half of them have both arms under 3.0 Å, so the miss is no average over a liquid's triples. It is the third of three rounds; the first two read 0.684 and 0.705. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a486dc722aa8489900966b0cba630b3e463b247dc44e7e3ef2e59a6d63415ec3"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/s5z_runs/out/round3.txt"
+   },
+   "how": "the round's log"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d31837d522308fc4f09288ba18f2e4410cd181c332ec809384fa729949aaa6dc"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/s5z_runs/out/round1.txt"
+   },
+   "how": "the first round's"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b6979535755e5a4feea8ffe25b27335371c875fa290cd9febc48ac8bde8c8b25"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/s5z_runs/out/round2.txt"
+   },
+   "how": "the second's"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "816fb70f68bc95677d5ed315e7a237f946bc48307bdc26f827e449abc104de15"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/grow5z.mjs"
+   },
+   "how": "the program that ran it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "aff61f4a9e6aaf466ab56d59b2eeb669c3583c02e6c4c8dfc9d62c89b77026c0"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/kernel_s5z.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.trio.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.trio.fit"
+   }
+  }
+ ],
+ "wrong_if": "grow5z.mjs --round, run again on these bytes, reads another miss, or a fit on more triples meets the bar.",
+ "numbers": [
+  {
+   "name": "the miss, root mean square",
+   "value": "0.636",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the miss, mean",
+   "value": "0.026",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the largest miss",
+   "value": "1.86",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the thirds of these triples",
+   "value": "11.688",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the bar",
+   "value": "0.61",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "triples",
+   "value": "60",
+   "unit": "triples"
+  }
+ ],
+ "native": {
+  "id": "THIRD.md, FZ3",
+  "label": "a new walk"
+ }
+}

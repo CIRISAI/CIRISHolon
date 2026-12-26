@@ -1,0 +1,114 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.trio.fit",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T06:32:45+00:00",
+ "says": "One call of the kernel forms what a third water adds from 540 triples that the kernel solved itself: 57 numbers. A triple left out of the fit is read within 0.470 kJ/mol.",
+ "about": {
+  "what": "model",
+  "name": "what a third water adds to its pairs, as the kernel's own law of the step"
+ },
+ "when": "The thirds are solved by coupled cluster with singles and doubles in the minimal space STO-3G, which is declared, and each molecule is rigid. No fourth water is in the law. The error is a root mean square over triples whose thirds are 6.514 kJ/mol. The kinds of number, their cuts and the grid of the two scales are declared. How far one water bends in a field is a solve too, and is not fitted. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a486dc722aa8489900966b0cba630b3e463b247dc44e7e3ef2e59a6d63415ec3"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/s5z_runs/out/round3.txt"
+   },
+   "how": "the fit's line"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "816fb70f68bc95677d5ed315e7a237f946bc48307bdc26f827e449abc104de15"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/grow5z.mjs"
+   },
+   "how": "the program that ran it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "aff61f4a9e6aaf466ab56d59b2eeb669c3583c02e6c4c8dfc9d62c89b77026c0"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/kernel_s5z.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.trio.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.third.waters"
+   },
+   "how": "the solve of three waters"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.grown.fit"
+   },
+   "how": "the law of pairs that it is added to"
+  }
+ ],
+ "wrong_if": "z_fit, run again on these bytes, or a second arithmetic on the same triples, reads another error on the triples left out.",
+ "numbers": [
+  {
+   "name": "error of a triple left out",
+   "value": "0.470",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "error at the triples",
+   "value": "0.333",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the thirds themselves, root mean square",
+   "value": "6.514",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "triples",
+   "value": "540",
+   "unit": "triples"
+  },
+  {
+   "name": "numbers formed",
+   "value": "57",
+   "unit": "numbers"
+  },
+  {
+   "name": "the term's rate",
+   "value": "1.3",
+   "unit": "one over bohr"
+  },
+  {
+   "name": "the ridge",
+   "value": "0.00001",
+   "unit": "of 1"
+  }
+ ],
+ "native": {
+  "id": "THIRD.md, B4 to B6",
+  "label": "the term and its fit"
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.trio.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T06:32:45+00:00",
+ "says": "At 300 K the third water holds the kernel's liquid together. After 200 ps the middle half of a slab of 1,200 molecules holds 0.801 g/cm³, and 0.453 under the law of pairs alone.",
+ "about": {
+  "what": "model",
+  "name": "a slab of the kernel's own water at 300 K, with the third water in its law"
+ },
+ "when": "The thirds are solved by coupled cluster with singles and doubles in the minimal space STO-3G, which is declared, and each molecule is rigid. No fourth water is in the law. The two slabs start alike, are held at 500 K for 4 ps and have two free sides, so nothing presses on them. The last five means of 10 ps under the third lie from 0.801 to 0.802 g/cm³. The third holds 29.9 of the 50.3 kJ/mol a molecule. It is one run a law, and no balance with a steam is claimed. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d6e84703a0271d95c020acf0062ed4535027b4c06a16fbe8eabc851d642aa021"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/s5z_runs/out/slab.txt"
+   },
+   "how": "the two slabs"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "816fb70f68bc95677d5ed315e7a237f946bc48307bdc26f827e449abc104de15"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/grow5z.mjs"
+   },
+   "how": "the program that ran it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "aff61f4a9e6aaf466ab56d59b2eeb669c3583c02e6c4c8dfc9d62c89b77026c0"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/kernel_s5z.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.trio.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.trio.fit"
+   }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.grown.thins"
+   },
+   "how": "the slab under pairs alone that thinned"
+  }
+ ],
+ "wrong_if": "The same runs on these bytes read otherwise, or a longer one reads the slab under the third thinner by more than 0.04 g/cm³.",
+ "numbers": [
+  {
+   "name": "middle half, with the third",
+   "value": "0.801",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "middle half, pairs alone",
+   "value": "0.453",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "energy with the third",
+   "value": "-50.29",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "of it the third's",
+   "value": "-29.87",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "energy, pairs alone",
+   "value": "-14.42",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "molecules",
+   "value": "1200",
+   "unit": "molecules"
+  }
+ ],
+ "native": {
+  "id": "THIRD.md, FZ4",
+  "label": "the slab"
+ }
+}

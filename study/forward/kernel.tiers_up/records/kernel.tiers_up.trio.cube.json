@@ -1,0 +1,102 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.trio.cube",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T06:32:45+00:00",
+ "says": "On a sheet laid from walks of this law the cube's pool at 300 K and one atmosphere stands: 100% of it is there after 180 s. On a sheet of pairs alone 0.5% is left. The pool boils at 345.5 K, and real water at 373.1 K.",
+ "about": {
+  "what": "model",
+  "name": "the cube on a sheet of the kernel's own water with the third in its law"
+ },
+ "when": "It is a trial. The sheet is one function through 31 short walks, the walks' law is formed from the first 360 triples, and the conductivities are stand-ins. The law's ice is left out: with it the pool is laid as ice and stays ice. The liquid is 1,131 kg/m³ and real water 996.6. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4ca4cd829191d9e97a41fba6aeef4de8d68aec93fda4fc82789ef3d428f11d70"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/cube_trials/deltas.json"
+   },
+   "how": "the readings and the scenes"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ff1f33abccc70164be6b14623556ed7ee90fa45bfed712380a4ca3f40bc6b136"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/DELTAS.md"
+   },
+   "how": "every difference beside real water"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "22e72426dcba35b926616f35099651bbd07112cba21f41326d3ead4e912bda76"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/kernel_s5f.wasm"
+   },
+   "how": "the engine of the cube"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.trio.fit"
+   }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.sheet.known"
+   },
+   "how": "the program that lays the next sheet"
+  }
+ ],
+ "wrong_if": "The cube on a certified sheet of this law boils away or freezes at 300 K and one atmosphere.",
+ "numbers": [
+  {
+   "name": "of the pool, with the third",
+   "value": "100",
+   "unit": "%"
+  },
+  {
+   "name": "of the pool, pairs alone",
+   "value": "0.5",
+   "unit": "%"
+  },
+  {
+   "name": "the liquid boils, with the third",
+   "value": "345.5",
+   "unit": "K"
+  },
+  {
+   "name": "real water boils",
+   "value": "373.1",
+   "unit": "K"
+  },
+  {
+   "name": "the liquid's density, with the third",
+   "value": "1131",
+   "unit": "kg/m³"
+  },
+  {
+   "name": "real water's",
+   "value": "996.6",
+   "unit": "kg/m³"
+  }
+ ],
+ "native": {
+  "id": "DELTAS.md, parts 2 and 3",
+  "label": "the ledger"
+ }
+}

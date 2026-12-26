@@ -1,0 +1,53 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.trio.sums",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-26T06:32:45+00:00",
+ "says": "What every two neighbours do together to a body that answers in proportion is one constant times the square of the neighbours' sum less the sum of their squares. So a step forms the sum over every triple of waters from sums over pairs.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/Bodies.lean bend_two, bend_three, bend_sums"
+ },
+ "when": "The theorem has one answer along one direction, and the law's form in 18 numbers is a sum of such terms. In the kernel the pass over 120 waters is the plain sum over every triple within 0.0000000000000057 kJ/mol a molecule. The theorem says nothing of how well the form holds the solved thirds. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7d1adef75b48c4c816dbaba68f78bfbb62ca6e6519d18cee176127c4ca6fe973"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef lean/CIRISHolon/Bodies.lean"
+   },
+   "how": "bend_two, bend_three and bend_sums, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9e487565aaba1f60b16c13a20c8163faffa9813a4f3ea6fdf4e69f768b0b9687"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/S5Z_RESULTS.md"
+   },
+   "how": "the gate's reading of the sum"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.third.bends"
+   },
+   "how": "the bending of one water, solved"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or gate5z.mjs reads the pass off the sum over every triple.",
+ "native": {
+  "id": "bend_sums",
+  "label": "CIRISHolon.Bodies"
+ }
+}

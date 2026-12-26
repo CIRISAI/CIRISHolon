@@ -1,0 +1,97 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.trio.cost",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T06:32:45+00:00",
+ "says": "The kernel steps 1,200 molecules with the third water in their law in 14.6 ms on one thread, 1.42 times the time under pairs alone. It forms the third's part of the law from 540 triples in 12 ms.",
+ "about": {
+  "what": "instrument",
+  "name": "a step of the kernel's own water with the third in its law"
+ },
+ "when": "The medians of five processes, in seconds of processor, on one machine: a column of ice held at 1 K. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "889c80d3bd80227636ef15f96d3ff80ff372d175aa9e70002c7d4643bffde93b"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/s5z_runs/out/step.txt"
+   },
+   "how": "the medians"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "637c8ebd7a451983d455177e967ea12128b27d454745e4157a07b0ef38270d73"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/step_time5z.mjs"
+   },
+   "how": "what times them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "aff61f4a9e6aaf466ab56d59b2eeb669c3583c02e6c4c8dfc9d62c89b77026c0"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/kernel_s5z.wasm"
+   },
+   "how": "the module that was timed"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.trio.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.trio.sums"
+   },
+   "how": "why it costs as pairs do"
+  }
+ ],
+ "wrong_if": "step_time5z.mjs, run again on this machine with no other work running, reads longer medians.",
+ "numbers": [
+  {
+   "name": "a step with the third",
+   "value": "14.6",
+   "unit": "ms"
+  },
+  {
+   "name": "of it the third's",
+   "value": "4.2",
+   "unit": "ms"
+  },
+  {
+   "name": "a step under pairs alone",
+   "value": "10.2",
+   "unit": "ms"
+  },
+  {
+   "name": "the fit",
+   "value": "11.6",
+   "unit": "ms"
+  },
+  {
+   "name": "pairs that the third reads",
+   "value": "28233",
+   "unit": "pairs"
+  }
+ ],
+ "native": {
+  "id": "THIRD.md, FZ1",
+  "label": "cost"
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.trio.hole",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T06:32:45+00:00",
+ "says": "Formed on 360 triples that walks under pairs alone visit, the law has a hole: 600 molecules fall into it in 0.60 ps at 500 K. Sixty triples solved from the last frame before the fall close it.",
+ "about": {
+  "what": "model",
+  "name": "a law of three waters formed on triples that walks of pairs visit"
+ },
+ "when": "The thirds are solved by coupled cluster with singles and doubles in the minimal space STO-3G, which is declared, and each molecule is rigid. No fourth water is in the law. Walks under pairs alone bring no three waters close together, so nothing held the numbers there. The triples are the ones of most doubt in each twenty drawn. After them no walk of the law has fallen. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2040ad4b582026197fd6d1ed5b15bfae17b492cf14b92baf1d482f0c62cf3ebb"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/s5z_runs/out/fall.txt"
+   },
+   "how": "the walk that falls"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d31837d522308fc4f09288ba18f2e4410cd181c332ec809384fa729949aaa6dc"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/s5z_runs/out/round1.txt"
+   },
+   "how": "the first that stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "816fb70f68bc95677d5ed315e7a237f946bc48307bdc26f827e449abc104de15"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/grow5z.mjs"
+   },
+   "how": "the program that ran it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "aff61f4a9e6aaf466ab56d59b2eeb669c3583c02e6c4c8dfc9d62c89b77026c0"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/kernel_s5z.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.trio.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.trio.fit"
+   }
+  }
+ ],
+ "wrong_if": "A walk of the law as it stands falls, or one on the first triples alone does not.",
+ "numbers": [
+  {
+   "name": "the fall",
+   "value": "0.60",
+   "unit": "ps"
+  },
+  {
+   "name": "triples before it",
+   "value": "360",
+   "unit": "triples"
+  },
+  {
+   "name": "triples that close it",
+   "value": "60",
+   "unit": "triples"
+  }
+ ],
+ "native": {
+  "id": "THIRD.md, B9",
+  "label": "the loop"
+ }
+}

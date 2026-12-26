@@ -1,0 +1,108 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.trio.ice",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T06:32:45+00:00",
+ "says": "With the third water in the law the kernel's ice is bound by 72.8 kJ/mol a molecule at rest, at 1.210 g/cm³. At 240 K a column of it keeps every place of its middle half through 60 ps.",
+ "about": {
+  "what": "model",
+  "name": "ice of the kernel's own water with the third water in its law"
+ },
+ "when": "The thirds are solved by coupled cluster with singles and doubles in the minimal space STO-3G, which is declared, and each molecule is rigid. No fourth water is in the law. The lattice is the bench's, its side 20.37 Å at the least, and the energy is that of the inside of a column at 1 K. The column that is held at 240 K has 600 molecules and two free ends. The minimal space binds a third too strongly and bends a molecule too little, and this ice is that space's. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "00f4311717aa223fd0e10ada0750ad5af8c2f279d6a2e562885466260dfa36d0"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/s5z_runs/out/ice.txt"
+   },
+   "how": "the sides and the column"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "816fb70f68bc95677d5ed315e7a237f946bc48307bdc26f827e449abc104de15"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/grow5z.mjs"
+   },
+   "how": "the program that ran it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "aff61f4a9e6aaf466ab56d59b2eeb669c3583c02e6c4c8dfc9d62c89b77026c0"
+    },
+    "at": "CIRISAI/CIRISHolon 6db6e318df78fff8c0feedb94a083fd9952bf0ef engine/kernel/kernel_s5z.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.trio.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.trio.fit"
+   }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.grown.ice_at_rest"
+   },
+   "how": "the same lattice under pairs alone"
+  }
+ ],
+ "wrong_if": "grow5z.mjs --ice, run again on these bytes, reads another least or a column that loses its places.",
+ "numbers": [
+  {
+   "name": "energy at rest",
+   "value": "-72.82",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "density at rest",
+   "value": "1.210",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "side at the least",
+   "value": "20.37",
+   "unit": "Å"
+  },
+  {
+   "name": "energy near 240 K",
+   "value": "-63.41",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "temperature read",
+   "value": "240",
+   "unit": "K"
+  },
+  {
+   "name": "places kept",
+   "value": "1.00",
+   "unit": "of 1"
+  }
+ ],
+ "native": {
+  "id": "THIRD.md, FZ5",
+  "label": "the ice"
+ }
+}

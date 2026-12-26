@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.deep.deep.far.supports.far_third",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.deep.far"
+ },
+ "relation": "supports",
+ "to": {
+  "record": "kernel.tiers_up.whole.far_third"
+ },
+ "because": "The kernel's own triples hold the third that the theorem gives, at its strength."
+}

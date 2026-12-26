@@ -1,0 +1,85 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.deep.time",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T22:04:44+00:00",
+ "says": "The kernel takes three waters to their space's limit in 49 s of one processor, and solves them by CCSD(T) in 223 s.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s4w.wasm and kernel_s4c.wasm, a third in seven parts"
+ },
+ "when": "Each time is the median of three processes, in seconds of processor, on one machine under other work. The bars were 90 and 360. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cbda89929d431105a6e376fdd26a4eb4e496778ca7f4cd5eeae1437a9091198a"
+    },
+    "at": "CIRISAI/CIRISHolon 90a85affdfdf5cca187c1f2b70b05def2bc905d6 engine/kernel/S4W_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "828ac96200e38f11fdbf506757b48f4b0749467a7940d44742fea95ea8084c2d"
+    },
+    "at": "CIRISAI/CIRISHolon 90a85affdfdf5cca187c1f2b70b05def2bc905d6 engine/kernel/kernel_s4w.wasm"
+   },
+   "how": "the module of the squares"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ca9ebba448c3ec7a3c2863ee89f724aaa3254d2a87eb537149ada06a67cc83c5"
+    },
+    "at": "CIRISAI/CIRISHolon 90a85affdfdf5cca187c1f2b70b05def2bc905d6 engine/kernel/kernel_s4c.wasm"
+   },
+   "how": "the module of the whole integrals"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.deep.bits"
+   }
+  }
+ ],
+ "wrong_if": "The same solves on this machine and these bytes, with no other work running, read longer times.",
+ "numbers": [
+  {
+   "name": "the limit of a third, median",
+   "value": "49",
+   "unit": "s"
+  },
+  {
+   "name": "its bar",
+   "value": "90",
+   "unit": "s"
+  },
+  {
+   "name": "a third by CCSD(T), median",
+   "value": "223",
+   "unit": "s"
+  },
+  {
+   "name": "its bar",
+   "value": "360",
+   "unit": "s"
+  }
+ ],
+ "native": {
+  "id": "DEEP.md, FW1 and FW2",
+  "label": "cost"
+ }
+}

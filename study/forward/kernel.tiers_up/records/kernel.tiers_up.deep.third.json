@@ -1,0 +1,108 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.deep.third",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T22:04:44+00:00",
+ "says": "Three waters in a ring hold 6.422 kJ/mol past their pairs by second order. At the limit of their electrons' space they hold 6.376. By CCSD(T), in the narrower space, they hold 6.209.",
+ "about": {
+  "what": "model",
+  "name": "three waters in a ring, at the limit of their space and past second order"
+ },
+ "when": "The three waters, each two and each one are solved in the functions of all three, each oxygen's inner pair held, the nuclei at rest. Their oxygens stand 2.91 Å apart. The limit is a declared rule on aug-cc-pVDZ and aug-cc-pVTZ, both by second order. CCSD alone gives 6.212. The two corrections are not added to each other. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cbda89929d431105a6e376fdd26a4eb4e496778ca7f4cd5eeae1437a9091198a"
+    },
+    "at": "CIRISAI/CIRISHolon 90a85affdfdf5cca187c1f2b70b05def2bc905d6 engine/kernel/S4W_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "10ba85386d93ba3438142980e321f1237bbee5937460a5ab241573fef79d4434"
+    },
+    "at": "CIRISAI/CIRISHolon 90a85affdfdf5cca187c1f2b70b05def2bc905d6 engine/kernel/run4w.mjs"
+   },
+   "how": "the program that prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "828ac96200e38f11fdbf506757b48f4b0749467a7940d44742fea95ea8084c2d"
+    },
+    "at": "CIRISAI/CIRISHolon 90a85affdfdf5cca187c1f2b70b05def2bc905d6 engine/kernel/kernel_s4w.wasm"
+   },
+   "how": "the module of the squares"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ca9ebba448c3ec7a3c2863ee89f724aaa3254d2a87eb537149ada06a67cc83c5"
+    },
+    "at": "CIRISAI/CIRISHolon 90a85affdfdf5cca187c1f2b70b05def2bc905d6 engine/kernel/kernel_s4c.wasm"
+   },
+   "how": "the module of the whole integrals"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.deep.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.limit.third"
+   },
+   "how": "a ring by second order in the narrower space, nothing borrowed"
+  }
+ ],
+ "wrong_if": "run4w.mjs show, run again on these bytes, reads another third.",
+ "numbers": [
+  {
+   "name": "the third by second order",
+   "value": "-6.422",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "at the limit of the space",
+   "value": "-6.376",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "by CCSD",
+   "value": "-6.212",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "by CCSD(T)",
+   "value": "-6.209",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the oxygens apart",
+   "value": "2.91",
+   "unit": "Å"
+  }
+ ],
+ "native": {
+  "id": "DEEP.md, section 1",
+  "label": "the demo"
+ }
+}

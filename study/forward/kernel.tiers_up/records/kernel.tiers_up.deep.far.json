@@ -1,0 +1,112 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.deep.far",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T22:04:44+00:00",
+ "says": "Most of what CCSD(T) adds to three waters of the walked liquid is the far pull's own third. Over 78 triples it adds 0.0638 kJ/mol rms, and the third that the pull of a pair gives, with nothing formed on them, leaves 0.0274.",
+ "about": {
+  "what": "model",
+  "name": "what CCSD(T) adds to three waters past second order, beside the far pull's own third"
+ },
+ "when": "The three waters, each two and each one are solved in the functions of all three, each oxygen's inner pair held, the nuclei at rest. The space is aug-cc-pVDZ, declared. The bar was 0.05. A strength formed on the triples is 0.911 of the pair's, and it leaves 0.0268. Second order holds no such third. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cbda89929d431105a6e376fdd26a4eb4e496778ca7f4cd5eeae1437a9091198a"
+    },
+    "at": "CIRISAI/CIRISHolon 90a85affdfdf5cca187c1f2b70b05def2bc905d6 engine/kernel/S4W_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "10ba85386d93ba3438142980e321f1237bbee5937460a5ab241573fef79d4434"
+    },
+    "at": "CIRISAI/CIRISHolon 90a85affdfdf5cca187c1f2b70b05def2bc905d6 engine/kernel/run4w.mjs"
+   },
+   "how": "the program that prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b335048b14738aca81f7217ed77cbf47a69d5ccf9dbaef135fccd4c34dc144dd"
+    },
+    "at": "CIRISAI/CIRISHolon 90a85affdfdf5cca187c1f2b70b05def2bc905d6 engine/kernel/s4w_runs/deep_1of1.jsonl"
+   },
+   "how": "the triples and their seven parts"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ca9ebba448c3ec7a3c2863ee89f724aaa3254d2a87eb537149ada06a67cc83c5"
+    },
+    "at": "CIRISAI/CIRISHolon 90a85affdfdf5cca187c1f2b70b05def2bc905d6 engine/kernel/kernel_s4c.wasm"
+   },
+   "how": "the module of the whole integrals"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.deep.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.whole.far_third"
+   },
+   "how": "why the pull of a pair gives it"
+  }
+ ],
+ "wrong_if": "run4w.mjs read, run again on more triples of the liquid, leaves more than the bar.",
+ "numbers": [
+  {
+   "name": "what CCSD(T) adds, rms",
+   "value": "0.0638",
+   "unit": "kJ/mol",
+   "out_of": "78"
+  },
+  {
+   "name": "left by the far third, rms",
+   "value": "0.0274",
+   "unit": "kJ/mol",
+   "out_of": "78"
+  },
+  {
+   "name": "its bar",
+   "value": "0.05",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the strength formed on them",
+   "value": "0.911",
+   "unit": "of the pair's",
+   "out_of": "78"
+  },
+  {
+   "name": "left by it",
+   "value": "0.0268",
+   "unit": "kJ/mol",
+   "out_of": "78"
+  }
+ ],
+ "native": {
+  "id": "DEEP.md, FW4",
+  "label": "the far third"
+ }
+}

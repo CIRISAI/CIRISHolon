@@ -72,6 +72,12 @@ pub mod poly5;
 // S5n (kernel/briefs/COUNT.md): the walk's own motions heard and counted. A child module, as the bench is. It writes
 // none of the fields below but its own.
 pub mod count5;
+// S5v (kernel/briefs/SHEET.md, B2): the book of the push along z after each of the bench's steps. A child module, as
+// the bench is.
+pub mod press;
+// S5v (kernel/briefs/SHEET.md, B6 to B8): the water of the cube's sheet and its laying. It reads none of the fields
+// below.
+pub mod fluid5v;
 // S5w (Amendment 26): the window on the folded cube. A child module, so that it reads and writes the fields
 // below as `$m_walk_*` reads and writes the kernel's memory.
 mod walk;
@@ -1184,6 +1190,8 @@ pub struct Mirror {
     pub poly: poly5::Poly,
     /// The count's words, sums, cosines, shares and kept readings (`engine/kernel/briefs/COUNT.md`, B2).
     pub count: count5::Count,
+    /// The book of the push along `z` (`engine/kernel/briefs/SHEET.md`, B2). No step reads it.
+    pub press: press::Press,
 }
 
 /// The referee's readings of Amendment 21 item 8.
@@ -1418,6 +1426,7 @@ impl Mirror {
             cross: cross::Cross::new(),
             poly: poly5::Poly::default(),
             count: count5::Count::default(),
+            press: press::Press::default(),
             inlist: vec![false; N_CAP * N_CAP],
             listed_at: vec![[0.0; 3]; N_CAP],
             report: Report::default(),

@@ -28,13 +28,11 @@ const MMIN_F: f64 = 1_048_576.0;
 const CQ: f64 = 2.0;
 const CL: f64 = 0.3;
 const SLIP: f64 = 0.35;
-const K_ICE: f64 = 2.2;
-const K_LIQ: f64 = 0.6;
-const K_VAP: f64 = 0.03;
-const C_ICE: f64 = 2100.0;
-const C_LIQ: f64 = 4186.0;
-const C_VAP: f64 = 1900.0;
-const C_G: f64 = 4186.0;
+/// The flow's six numbers as brief 4 types them, W/m/K and J/kg/K: the conductivities of ice, liquid and vapour, then
+/// the heats of the three. The modules before S5v stand on them. S5v's takes six from `f_law` (briefs/SHEET.md, B3).
+pub const TYPED: [f64; 6] = [2.2, 0.6, 0.03, 2100.0, 4186.0, 1900.0];
+/// `f_law` takes a number over 0.0 and under this one.
+pub const LAW_MAX: f64 = 1.0e6;
 const LIM: f64 = 0.125;
 const SURF_MIN: f64 = 0.05;
 const CFL: f64 = 0.45;
@@ -238,6 +236,9 @@ pub struct Flow {
     pub set: Vec<u8>,
     pub ice: Vec<u8>,
     pub lph: Vec<i8>,
+    /// The six numbers, in [`TYPED`]'s order, and whether they stand: with none handed `f_begin` refuses.
+    pub law: [f64; 6],
+    pub handed: bool,
     s: Scratch,
     /// The referee's planted faults (`tests/kernel5f_ref.rs`): 0 none; 1 a full composite found empty books
     /// nothing; 2 the sideways carry of z momentum rounds its fourth part on its own; 3 a thin face's velocity is
@@ -326,9 +327,28 @@ impl Flow {
             set: Vec::new(),
             ice: Vec::new(),
             lph: Vec::new(),
+            law: TYPED,
+            handed: true,
             s: Scratch::default(),
             plant: 0,
         }
+    }
+
+    /// S5v's flow with no box laid: it has no number until `f_law` hands it six (briefs/SHEET.md, B3).
+    pub fn new_unhanded(ph: Phases) -> Flow {
+        Flow { law: [0.0; 6], handed: false, ..Flow::new(ph) }
+    }
+
+    /// `f_law` (briefs/SHEET.md, B3): the conductivities of ice, liquid and vapour, W/m/K, and their heats, J/kg/K.
+    /// Refused with code 6 unless each is over 0.0 and under 1.0e6. No box is asked for, and a box laid stays.
+    pub fn f_law(&mut self, k_ice: f64, k_liq: f64, k_vap: f64, c_ice: f64, c_liq: f64, c_vap: f64) -> i32 {
+        let law = [k_ice, k_liq, k_vap, c_ice, c_liq, c_vap];
+        if !law.iter().all(|&x| x > 0.0 && x < LAW_MAX) {
+            return self.refuse(6);
+        }
+        self.law = law;
+        self.handed = true;
+        0
     }
 
     fn refuse(&mut self, code: i32) -> i32 {
@@ -353,6 +373,9 @@ impl Flow {
         if !self.ph.booted {
             return self.refuse(1);
         }
+        if !self.handed {
+            return self.refuse(7);
+        }
         for n in [nx, ny, nz] {
             if !(1..=27).contains(&n) {
                 return self.refuse(3);
@@ -365,8 +388,9 @@ impl Flow {
         let (nc, sz) = (nx * ny * nz, nx * ny);
         let (nfx, nfy, nfz) = ((nx + 1) * ny * nz, nx * (ny + 1) * nz, nx * ny * (nz + 1));
         let ph = std::mem::take(&mut self.ph);
-        let (refusals, why, plant) = (self.refusals, self.why, self.plant);
+        let (refusals, why, plant, law) = (self.refusals, self.why, self.plant, self.law);
         *self = Flow::new(ph);
+        self.law = law;
         self.refusals = refusals;
         self.why = why;
         self.plant = plant;
@@ -1482,6 +1506,7 @@ impl Flow {
         if !(tau > 0.0) {
             return;
         }
+        let [k_ice, k_liq, k_vap, c_ice, c_liq, c_vap] = self.law;
         let (nx, ny, nz, sz, nc) = (self.nx, self.ny, self.nz, self.sz, self.nc);
         let (dx, dy, dz) = (self.dx, self.dy, self.dz);
         for c in 0..nc {
@@ -1494,8 +1519,8 @@ impl Flow {
             }
             let (fl, fi, fv) = (self.fl[c], self.fi[c], self.fv[c]);
             let s = fl + fi + fv;
-            self.s.kc[c] = if s > 0.0 { (fl * K_LIQ + fi * K_ICE + fv * K_VAP) / s } else { 0.0 };
-            self.s.cc[c] = self.m[c] as f64 * R40 * (self.xi[c] * C_ICE + self.xv[c] * C_VAP + (1.0 - self.xi[c] - self.xv[c]) * C_LIQ);
+            self.s.kc[c] = if s > 0.0 { (fl * k_liq + fi * k_ice + fv * k_vap) / s } else { 0.0 };
+            self.s.cc[c] = self.m[c] as f64 * R40 * (self.xi[c] * c_ice + self.xv[c] * c_vap + (1.0 - self.xi[c] - self.xv[c]) * c_liq);
             self.s.hh[c] = if self.st[c] == FULL { 1.0 } else { self.phi[c] };
         }
         for k in 0..nz {
@@ -1568,15 +1593,16 @@ impl Flow {
         if !(hot > 0.0 || cold > 0.0) {
             return;
         }
+        let c_liq = self.law[4];
         for c in 0..self.nc {
             if self.st[c] == EMPTY {
                 continue;
             }
             let t = self.t[c];
             let q = if hot > 0.0 && t > hot {
-                self.m[c] as f64 * R40 * C_G * (hot - t)
+                self.m[c] as f64 * R40 * c_liq * (hot - t)
             } else if cold > 0.0 && t < cold {
-                self.m[c] as f64 * R40 * C_G * (cold - t)
+                self.m[c] as f64 * R40 * c_liq * (cold - t)
             } else {
                 0.0
             };

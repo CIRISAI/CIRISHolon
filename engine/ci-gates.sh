@@ -735,6 +735,23 @@ cargo run -q --release -p holon-kernel-ref --example pin5n 2>/dev/null >/dev/nul
   && ok "the kernel, S5n: the committed kernel_s5n.wasm meets the referee's pins (pins5n.sha256; S5n 6 gates, the cost a quiet-machine run)" \
   || no "the kernel, S5n: the committed kernel_s5n.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5n; cd kernel; sha256sum -c pins5n.sha256; node gate5n.mjs --no-cost)"
 
+# S5v (2026-12-26, build mode; kernel/briefs/SHEET.md): the chain from a law of water to the cube's own sheet. v_steps
+# steps the walk and keeps a book of the push along the column, from which two gauges read one pressure; sheet5v, an
+# example of the referee, puts one function through the readings, ties ice to it and lays the file that the reader of
+# phases takes with no change; f_law hands the flow its three conductivities and three heats. A build, with no stake
+# (kernel/S5V_RESULTS.md; standard/registry/kernel.water_sheet.json). The referee's V0 is in the holon-kernel-ref
+# tests above. pin5v writes pins5v.json again; pins5v.sha256 holds it, the fragments and the module, kernel_s5v.wasm,
+# which kernel/build_s5v.sh builds from S5y's fragments and its own: 289,129 bytes, 1,388 pages. gate5v.mjs reads V1
+# and V2, the law's own records and S5f's among them; the cost is a quiet-machine run (--no-cost). sheetgate5v.mjs
+# reads V3 to V5: the builder on waters whose answer is known, the sheet by the kernel's readers, the flow on it.
+cargo run -q --release -p holon-kernel-ref --example pin5v 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5v.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || { (cd kernel && node gate5v.mjs --no-cost 2>/dev/null | grep -q '^S5v kernel gates: 2/2 green') \
+            && (cd kernel && node sheetgate5v.mjs 2>/dev/null | grep -q '^green: V3, V4 and V5'); }; } \
+  && ok "the kernel, S5v: the committed kernel_s5v.wasm meets the referee's pins (pins5v.sha256; S5v 2 kernel gates and the sheet's 3, the cost a quiet-machine run)" \
+  || no "the kernel, S5v: the committed kernel_s5v.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5v; cd kernel; sha256sum -c pins5v.sha256; node gate5v.mjs --no-cost; node sheetgate5v.mjs)"
+
 # The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
 # by digest; standard/registry/kernel.stake_s5r.json, kernel.stake_s5m.json and kernel.stake_s5w.json name these). A kernel stake is the
 # last section of SCAFFOLD.md at its freeze commit, and an amendment the last section of kernel/SPEC_S5.md at its

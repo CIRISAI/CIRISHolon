@@ -1,16 +1,16 @@
 // The Study statements of the kernel's tiers up from the hadron, one group a tier: the nucleus, the bench, the exact
 // solve of a molecule's electrons, the pair of molecules, the molecule's law, its seventh column with the fit of its
 // numbers, the law grown from the pairs that its own walk visits, three molecules solved at once, the nuclei's
-// motion held in counts, and the row of the cube's clock read from the walk of its molecules. Two groups more hold
-// the trials a tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's
-// numbers. Code only. Each number is read from a module's exports, from a pinned results file or from a run's or a
+// motion held in counts, the chain that lays the cube's sheet from a walk, and the row of the cube's clock read from
+// the walk of its molecules. Two groups more hold the trials a tier's brief stands on: one pair of molecules solved
+// from end to end, and the fit of the law's numbers. Code only. Each number is read from a module's exports, from a pinned results file or from a run's or a
 // trial's log, and none is typed here.
 //
 // usage: node study/forward/kernel.tiers_up/make_records.mjs [options]
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
-//   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, motion, row,
-//                   pair_trial and crossing_trial
+//   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, motion, sheet,
+//                   row, pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -46,6 +46,7 @@ const TIER = {
   grown: { make: grown, module: "kernel_s5y.wasm", tag: "5y", results: "S5Y_RESULTS.md" },
   third: { make: third, module: "kernel_s4t.wasm", tag: "4t", results: "S4T_RESULTS.md" },
   motion: { make: motion, module: "kernel_s5n.wasm", tag: "5n", results: "S5N_RESULTS.md" },
+  sheet: { make: sheet, module: "kernel_s5v.wasm", tag: "5v", results: "S5V_RESULTS.md" },
   row: { make: row, trial: "s5y_runs/row", results: "ROW_RESULTS.md" },
   pair_trial: { make: pairTrial, trial: "s4p_runs/trial" },
   crossing_trial: { make: crossingTrial, trial: "s5x_runs/trial" },
@@ -1700,6 +1701,74 @@ async function motion(mod) {
     native: { id: "COUNT.md, FN2 to FN5", label: "tasks" },
     use: { f12: ["limit", "Until the runs are made the cube's water has its atoms classical in every number."] } });
   link("motion.known", "led_to", "motion.cube_owed", "The count gives the known answers, and the cube's numbers are next.");
+}
+
+// ================================================================ the cube's own sheet from a walk: kernel_s5v.wasm
+function sheet(mod) {
+  const whose = "S5V_RESULTS.md", text = results("sheet"), found = since(kernel(TIER.sheet.results), TODAY);
+  checks("sheet", found);
+  const res = file("run", kernel(TIER.sheet.results), "the record of the gates' readings");
+  const run = [res, file("run", mod, "the module that was read"), own("control", "sheet.bits")];
+
+  const [gas, box] = pick(text, /moves by the book's sums, but for ([\d.]+)e-11 of what moved in the gas and ([\d.]+)e-12 in the box/, whose);
+  const [half, whole] = pick(text, /`v_steps` takes ([\d.]+) of `k_steps` \(bar ([\d.]+)\)/, whose);
+  statement("sheet.book", { found, about: "the pressure of a walked water, read in the kernel by two gauges",
+    says: "The kernel keeps a book of the push along the column as its water walks, and two gauges read one pressure " +
+      "from it: what the walls feel and what the molecules carry. The book misses " +
+      `${plain(Number(gas) * 1e-11)} of what moved in a gas and ${plain(Number(box) * 1e-12)} in a dense box.`,
+    when: "Rigid waters between two walls along one axis, 400 steps of 2.5 fs under law 3 with no bath. The sums are " +
+      "over molecules: no force crosses an edge along the open axis.",
+    grounds: run, wrong_if: "gate5v.mjs, run again on these bytes, reads more than 0.0000000001 of what moved out of the book.",
+    numbers: [num("what moved and is not in the book, a gas", plain(Number(gas) * 1e-11), "of what moved"),
+      num("the same, a dense box", plain(Number(box) * 1e-12), "of what moved"),
+      num("the steps with the book over the steps without", half, "of the steps' time")],
+    native: { id: "SHEET.md, B2", label: "the book" },
+    use: { f12: ["premise", "The pressures from which the cube's own sheet is made."] } });
+
+  const [p, v, l, h] = pick(text, /its boiling pressure comes back within ([\d.]+)%, vapour ([\d.]+)%, liquid ([\d.]+)%, heat of boiling ([\d.]+)%/, whose);
+  const [p2, v2, l2, h2] = pick(text, /from 20 sets with their scatter within ([\d.]+), ([\d.]+), ([\d.]+) and ([\d.]+)% rms/, whose);
+  statement("sheet.known", { found, about: "the program that lays the cube's sheet, on a water whose answer is known",
+    says: `From the exact readings of a declared water the program gives its boiling line back: the pressure within ${p}%, ` +
+      `the vapour within ${v}%, the liquid within ${l}% and the heat of boiling within ${h}%.`,
+    when: `With the scatter of the runs put on the readings, 20 sets come back within ${p2}, ${v2}, ${l2} and ${h2}% rms from ` +
+      "230 to 290 K. The declared water is of the program's own form, one function of 20 numbers, so the test holds the " +
+      "arithmetic and the readings asked for, and not the form.",
+    grounds: run, wrong_if: "sheetgate5v.mjs, run again, reads one of these past its bar of 1% or, with the scatter, 7%.",
+    numbers: [num("the boiling pressure, from exact readings", p, "%"), num("the vapour's density", v, "%"),
+      num("the liquid's density", l, "%"), num("the heat of boiling", h, "%"),
+      num("the boiling pressure, with the runs' scatter", p2, "% rms")],
+    native: { id: "SHEET.md, V3", label: "the builder" },
+    use: { f12: ["premise", "What shows that the walk's readings are enough to lay the sheet."] } });
+
+  const [mid, mid2] = pick(text, /middles within ([\d.]+) K, and ([\d.]+) K at twice the `T0`/, whose);
+  const [apart, tie] = pick(text, /Where ice and liquid stand together under the medium they stand within ([\d.]+) K of the functions' ([\d.]+) K/, whose);
+  const [records] = pick(text, /At each of (\d+) records no read is off the sheet, no amount is refused, and the five ledgers are 0/, whose);
+  statement("sheet.flow", { found, about: "the kernel's flow on a sheet laid from the walk's own readings",
+    says: "The kernel's reader of phases takes the laid sheet with no change, and the flow freezes and boils on it. Where " +
+      `ice and liquid stand together they stand within ${apart} K of the function's ${tie} K.`,
+    when: `Six waters were laid, and an element's middle stands within ${mid} K of its function, ${mid2} K for a water of ` +
+      "twice the temperatures. The flow ran on law 3's sheet from short walks on trial, 5 composites a side, with six " +
+      `numbers handed that no text types. At each of ${records} records no read left the sheet and the five ledgers were 0.`,
+    grounds: run, wrong_if: "sheetgate5v.mjs, run again on these bytes, reads a middle, a place of two phases or a ledger " +
+      "past its bar.",
+    numbers: [num("an element's middle off its function", mid, "K"), num("ice with liquid off the function's line", apart, "K"),
+      num("records with every ledger at 0", records, "records", records)],
+    native: { id: "SHEET.md, V4 and V5", label: "the sheet and the flow on it" },
+    use: { f12: ["premise", "The cube can stand on the kernel's own water as soon as the runs give it."] } });
+
+  statement("sheet.runs_owed", { found, kind: "question", about: "the cube's sheet and its flow's numbers from the kernel's own water",
+    says: "Where do the kernel's own ice, water and steam stand with each other, and what do they conduct and hold, by its " +
+      "own walk?",
+    when: "The runs are due under the law that joins the wider space of the electrons with the third water, and none is " +
+      "made. The page's cube stands on published water until they are.",
+    grounds: [own("rests_on", "sheet.known", "the program on a known water"), own("rests_on", "sheet.flow", "the flow on a laid sheet"),
+      own("mentions", "grown.bench_owed", "the row of the same molecules"), file("source", kernel("briefs/SHEET.md"), "the runs by name")]
+      .filter(Boolean),
+    wrong_if: "A record holds the sheet of the kernel's own water with its errors.",
+    decided_by: "press5v.mjs's fourteen units under the joined law after its row, sheet5v's file from them, and sheetgate5v.mjs on it.",
+    native: { id: "SHEET.md, W1 to W4", label: "the runs" },
+    use: { f12: ["limit", "Until the runs are made the page's cube has published water under it."] } });
+  link("sheet.known", "led_to", "sheet.runs_owed", "The program gives a known water back, and the kernel's own is next.");
 }
 
 // ================================================================ the row of the kernel's own water: s5y_runs/row

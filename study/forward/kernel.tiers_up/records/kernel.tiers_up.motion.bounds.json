@@ -1,0 +1,35 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.motion.bounds",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-26T22:59:33+00:00",
+ "says": "A motion held in counts has a free energy over the classical one's, and never past the first order in the square of the unit of action. It holds at least half a count, and takes less heat than the classical motion does.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/Count.lean free_le, energy_ge_half, energy_ge_one, heat_lt_one, spectrum_free, spectrum_heat"
+ },
+ "when": "The motion is a spring of one frequency, or any shares over any frequencies, at any temperature. The theorem says nothing of how a liquid whose motions are no springs answers the count. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "afa84fb0cbc5b58fbf077fc0297fff2e847a2ebc6cdb701734aa7dd74ac4a8a7"
+    },
+    "at": "CIRISAI/CIRISHolon a9349eaf8f63f5e3c8c80758f865c41dca20309f lean/CIRISHolon/Count.lean"
+   },
+   "how": "free_pos, free_le, free_slope, energy_ge_half, energy_ge_one, heat_pos, heat_lt_one, spectrum_free and spectrum_heat, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "free_le",
+  "label": "CIRISHolon.Count"
+ }
+}

@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "question",
  "field": "nature",
- "found": "2026-12-26T05:21:25+00:00",
+ "found": "2026-12-26T22:59:33+00:00",
  "says": "By how much does the count of the nuclei's motion move the heat capacities, the heat of melting, the melting temperature and the heat of boiling of the kernel's own water?",
  "about": {
   "what": "model",
@@ -36,7 +36,7 @@
      "alg": "sha-256",
      "value": "d66312e8981e7beffa484415a2004795c85348c2f6a19b533b7cad6c75ce7eb6"
     },
-    "at": "CIRISAI/CIRISHolon 00d16f750917f398ff29f525fff75aad69ce1cf9 engine/kernel/briefs/COUNT.md"
+    "at": "CIRISAI/CIRISHolon a9349eaf8f63f5e3c8c80758f865c41dca20309f engine/kernel/briefs/COUNT.md"
    },
    "how": "the runs by name"
   }

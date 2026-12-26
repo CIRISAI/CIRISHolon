@@ -1,0 +1,114 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.joined.ice_at_rest",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T10:56:27+00:00",
+ "says": "At rest the ice of the kernel's own water is bound by 59.5 kJ/mol a molecule at 0.93 g/cm³. Real ice at rest has 58.9 and 0.93.",
+ "about": {
+  "what": "model",
+  "name": "ice of the kernel's own water at rest, under the joined law"
+ },
+ "when": "The solves are CCSD(T) for a pair and the mean field with CCSD for a third, in aug-cc-pVDZ, 41 functions a molecule. Each molecule is rigid and of the solve's own shape, and the nuclei are classical. The lattice is ice's with its hydrogens laid by the bench, its side 22.23 Å at the least of nine, and the energy is the inside of a column at 1 K. Real ice's column is from published tables, its nuclei's own motion taken out. No number of it was read by the law. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "eb2dc0c199de059e5465e418638aecc9cf2f6beb074743753653b00d4939f619"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/s5j_runs/out/ice.txt"
+   },
+   "how": "the sides"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/S5J_RESULTS.md"
+   },
+   "how": "real ice's numbers beside it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "17fb96ce04b930ac93243573741d01cadb1dad9840f85a037e8a8e28661c6041"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/grow5j.mjs"
+   },
+   "how": "the program that ran it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "364b782ea42089f9c9455dcf7abce6aa32328fe2ae1a3a9e826a262bca9945b6"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/kernel_s5j.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.joined.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.joined.fit"
+   }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.trio.ice"
+   },
+   "how": "the same lattice on the least space"
+  }
+ ],
+ "wrong_if": "grow5j.mjs --ice, run again on these bytes, reads another least.",
+ "numbers": [
+  {
+   "name": "energy at rest",
+   "value": "-59.45",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "density at rest",
+   "value": "0.934",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "side at the least",
+   "value": "22.23",
+   "unit": "Å"
+  },
+  {
+   "name": "real ice's energy at rest",
+   "value": "-58.9",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "real ice's density at rest",
+   "value": "0.934",
+   "unit": "g/cm³"
+  }
+ ],
+ "native": {
+  "id": "JOINED.md, FJ4",
+  "label": "the ice at rest"
+ }
+}

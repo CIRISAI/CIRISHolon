@@ -1,0 +1,162 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.joined.fit",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T10:56:27+00:00",
+ "says": "Two calls of the kernel form the whole law of the step from 953 pairs and 442 triples that the kernel solved in the wider space. A pair left out of the fit is read within 0.303 kJ/mol, and a third within 0.242.",
+ "about": {
+  "what": "model",
+  "name": "the kernel's law of water formed from its solves in the wider space"
+ },
+ "when": "The solves are CCSD(T) for a pair and the mean field with CCSD for a third, in aug-cc-pVDZ, 41 functions a molecule. Each molecule is rigid and of the solve's own shape, and the nuclei are classical. The errors are root mean squares, the thirds' of 1.88 kJ/mol. The molecule's shape, its dipole of 1.858 D, the seat of its negative charge and the far pull between two molecules are solves too: 40 pairs at 18 bohr stand within 0.0049 kJ/mol. The kinds of number, their cuts and the grids of the rates are declared, and no measured number of water is read. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/S5J_RESULTS.md"
+   },
+   "how": "the fits' table"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "438843fa976702f997d959a5792f3ffd7784e22eb021c6d72297bdbd9546b35c"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/map5j.json"
+   },
+   "how": "the solved pairs and triples"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "17fb96ce04b930ac93243573741d01cadb1dad9840f85a037e8a8e28661c6041"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/grow5j.mjs"
+   },
+   "how": "the program that ran it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "364b782ea42089f9c9455dcf7abce6aa32328fe2ae1a3a9e826a262bca9945b6"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/kernel_s5j.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.joined.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.wide.water"
+   },
+   "how": "the molecule out of its three nuclei"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.wide.exact"
+   },
+   "how": "the method held to exact pairs"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.trio.fit"
+   },
+   "how": "the form of the third"
+  }
+ ],
+ "wrong_if": "y_fit and z_fit, run again on these bytes, or a second arithmetic on the same rows, read other errors on the rows left out.",
+ "numbers": [
+  {
+   "name": "error of a pair left out",
+   "value": "0.303",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "error at the pairs",
+   "value": "0.213",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "pairs",
+   "value": "953",
+   "unit": "pairs"
+  },
+  {
+   "name": "error of a third left out",
+   "value": "0.242",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "error at the thirds",
+   "value": "0.170",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "triples",
+   "value": "442",
+   "unit": "triples"
+  },
+  {
+   "name": "the molecule's arm",
+   "value": "1.8264",
+   "unit": "bohr"
+  },
+  {
+   "name": "its angle",
+   "value": "103.94",
+   "unit": "degrees"
+  },
+  {
+   "name": "its dipole",
+   "value": "1.858",
+   "unit": "D"
+  },
+  {
+   "name": "the seat of its negative charge",
+   "value": "0.4988",
+   "unit": "bohr up the bisector"
+  },
+  {
+   "name": "the charge of a hydrogen",
+   "value": "0.58358",
+   "unit": "e"
+  },
+  {
+   "name": "the far pull",
+   "value": "57.46",
+   "unit": "hartree bohr^6"
+  },
+  {
+   "name": "its error",
+   "value": "0.56",
+   "unit": "hartree bohr^6"
+  }
+ ],
+ "native": {
+  "id": "JOINED.md, B2 to B10",
+  "label": "the head, the maps and the fits"
+ }
+}

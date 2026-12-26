@@ -22836,6 +22836,84 @@
 {"from":"kernel.tiers_up.grown.visited","to":"sha-256:52e02ab25ddcf9a26536b50175aaf441c230ed102868d5b292888c6dd0545517","kind":"run","role":"the module that was read","source":"kernel.tiers_up.grown.visited"}
 {"from":"kernel.tiers_up.grown.visited","to":"sha-256:e3fe8acbdc5efc20b60d5fc9411aa85200809b7c8702221ef63b9969f53be951","kind":"run","role":"make_records.mjs's reading of the module's exports","source":"kernel.tiers_up.grown.visited"}
 {"from":"kernel.tiers_up.grown.visited","to":"task:F12","kind":"use","role":"premise","source":"kernel.tiers_up.use.f12.grown.visited"}
+{"from":"kernel.tiers_up.joined.bits","to":"kernel.tiers_up.joined.plants","kind":"control","role":"record","source":"kernel.tiers_up.joined.bits"}
+{"from":"kernel.tiers_up.joined.bits","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.joined.bits"}
+{"from":"kernel.tiers_up.joined.bits","to":"sha-256:14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f","kind":"run","role":"the record of the gate's reading and of the planted faults","source":"kernel.tiers_up.joined.bits"}
+{"from":"kernel.tiers_up.joined.bits","to":"sha-256:364b782ea42089f9c9455dcf7abce6aa32328fe2ae1a3a9e826a262bca9945b6","kind":"run","role":"the module that was read","source":"kernel.tiers_up.joined.bits"}
+{"from":"kernel.tiers_up.joined.bits","to":"sha-256:4dd249a687ece6d25e699838783ba1f1b008c0c26f7d7aa2161bf2257452df26","kind":"run","role":"what the referee computes at every record","source":"kernel.tiers_up.joined.bits"}
+{"from":"kernel.tiers_up.joined.bits","to":"task:F8","kind":"use","role":"premise","source":"kernel.tiers_up.use.f8.joined.bits"}
+{"from":"kernel.tiers_up.joined.cost","to":"kernel.tiers_up.joined.bits","kind":"control","role":"record","source":"kernel.tiers_up.joined.cost"}
+{"from":"kernel.tiers_up.joined.cost","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.joined.cost"}
+{"from":"kernel.tiers_up.joined.cost","to":"kernel.tiers_up.looks.clocks","kind":"rests_on","role":"record","source":"kernel.tiers_up.joined.cost"}
+{"from":"kernel.tiers_up.joined.cost","to":"sha-256:364b782ea42089f9c9455dcf7abce6aa32328fe2ae1a3a9e826a262bca9945b6","kind":"run","role":"the module that was timed","source":"kernel.tiers_up.joined.cost"}
+{"from":"kernel.tiers_up.joined.cost","to":"sha-256:bf97f3dd4a78154830309894455e434944f0203e4ba037f78e160b0638a4adbd","kind":"run","role":"the medians","source":"kernel.tiers_up.joined.cost"}
+{"from":"kernel.tiers_up.joined.cost","to":"sha-256:ccda477124e72078cea574e36eab252347f462258f0067f353c695206c3bdd71","kind":"run","role":"what times them","source":"kernel.tiers_up.joined.cost"}
+{"from":"kernel.tiers_up.joined.cost","to":"task:F12","kind":"use","role":"background","source":"kernel.tiers_up.use.f12.joined.cost"}
+{"from":"kernel.tiers_up.joined.fit","to":"kernel.tiers_up.joined.bits","kind":"control","role":"record","source":"kernel.tiers_up.joined.fit"}
+{"from":"kernel.tiers_up.joined.fit","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.joined.fit"}
+{"from":"kernel.tiers_up.joined.fit","to":"kernel.tiers_up.trio.fit","kind":"rests_on","role":"record","source":"kernel.tiers_up.joined.fit"}
+{"from":"kernel.tiers_up.joined.fit","to":"kernel.tiers_up.wide.exact","kind":"rests_on","role":"record","source":"kernel.tiers_up.joined.fit"}
+{"from":"kernel.tiers_up.joined.fit","to":"kernel.tiers_up.wide.water","kind":"rests_on","role":"record","source":"kernel.tiers_up.joined.fit"}
+{"from":"kernel.tiers_up.joined.fit","to":"sha-256:14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f","kind":"run","role":"the fits' table","source":"kernel.tiers_up.joined.fit"}
+{"from":"kernel.tiers_up.joined.fit","to":"sha-256:17fb96ce04b930ac93243573741d01cadb1dad9840f85a037e8a8e28661c6041","kind":"run","role":"the program that ran it","source":"kernel.tiers_up.joined.fit"}
+{"from":"kernel.tiers_up.joined.fit","to":"sha-256:364b782ea42089f9c9455dcf7abce6aa32328fe2ae1a3a9e826a262bca9945b6","kind":"run","role":"the module that ran","source":"kernel.tiers_up.joined.fit"}
+{"from":"kernel.tiers_up.joined.fit","to":"sha-256:438843fa976702f997d959a5792f3ffd7784e22eb021c6d72297bdbd9546b35c","kind":"run","role":"the solved pairs and triples","source":"kernel.tiers_up.joined.fit"}
+{"from":"kernel.tiers_up.joined.fit","to":"task:F12","kind":"use","role":"premise","source":"kernel.tiers_up.use.f12.joined.fit"}
+{"from":"kernel.tiers_up.joined.gap_owed","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.joined.gap_owed"}
+{"from":"kernel.tiers_up.joined.gap_owed","to":"kernel.tiers_up.joined.ice_melts","kind":"rests_on","role":"record","source":"kernel.tiers_up.joined.gap_owed"}
+{"from":"kernel.tiers_up.joined.gap_owed","to":"kernel.tiers_up.joined.liquid","kind":"rests_on","role":"record","source":"kernel.tiers_up.joined.gap_owed"}
+{"from":"kernel.tiers_up.joined.gap_owed","to":"kernel.tiers_up.joined.reach","kind":"rests_on","role":"record","source":"kernel.tiers_up.joined.gap_owed"}
+{"from":"kernel.tiers_up.joined.gap_owed","to":"sha-256:14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f","kind":"source","role":"what is owed upward","source":"kernel.tiers_up.joined.gap_owed"}
+{"from":"kernel.tiers_up.joined.gap_owed","to":"task:F12","kind":"use","role":"limit","source":"kernel.tiers_up.use.f12.joined.gap_owed"}
+{"from":"kernel.tiers_up.joined.ice_at_rest","to":"kernel.tiers_up.joined.bits","kind":"control","role":"record","source":"kernel.tiers_up.joined.ice_at_rest"}
+{"from":"kernel.tiers_up.joined.ice_at_rest","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.joined.ice_at_rest"}
+{"from":"kernel.tiers_up.joined.ice_at_rest","to":"kernel.tiers_up.trio.ice","kind":"mentions","role":"record","source":"kernel.tiers_up.joined.ice_at_rest"}
+{"from":"kernel.tiers_up.joined.ice_at_rest","to":"kernel.tiers_up.joined.fit","kind":"rests_on","role":"record","source":"kernel.tiers_up.joined.ice_at_rest"}
+{"from":"kernel.tiers_up.joined.ice_at_rest","to":"sha-256:14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f","kind":"run","role":"real ice's numbers beside it","source":"kernel.tiers_up.joined.ice_at_rest"}
+{"from":"kernel.tiers_up.joined.ice_at_rest","to":"sha-256:17fb96ce04b930ac93243573741d01cadb1dad9840f85a037e8a8e28661c6041","kind":"run","role":"the program that ran it","source":"kernel.tiers_up.joined.ice_at_rest"}
+{"from":"kernel.tiers_up.joined.ice_at_rest","to":"sha-256:364b782ea42089f9c9455dcf7abce6aa32328fe2ae1a3a9e826a262bca9945b6","kind":"run","role":"the module that ran","source":"kernel.tiers_up.joined.ice_at_rest"}
+{"from":"kernel.tiers_up.joined.ice_at_rest","to":"sha-256:eb2dc0c199de059e5465e418638aecc9cf2f6beb074743753653b00d4939f619","kind":"run","role":"the sides","source":"kernel.tiers_up.joined.ice_at_rest"}
+{"from":"kernel.tiers_up.joined.ice_at_rest","to":"task:F12","kind":"use","role":"premise","source":"kernel.tiers_up.use.f12.joined.ice_at_rest"}
+{"from":"kernel.tiers_up.joined.ice_melts","to":"kernel.tiers_up.joined.bits","kind":"control","role":"record","source":"kernel.tiers_up.joined.ice_melts"}
+{"from":"kernel.tiers_up.joined.ice_melts","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.joined.ice_melts"}
+{"from":"kernel.tiers_up.joined.ice_melts","to":"kernel.tiers_up.joined.fit","kind":"rests_on","role":"record","source":"kernel.tiers_up.joined.ice_melts"}
+{"from":"kernel.tiers_up.joined.ice_melts","to":"kernel.tiers_up.joined.ice_at_rest","kind":"rests_on","role":"record","source":"kernel.tiers_up.joined.ice_melts"}
+{"from":"kernel.tiers_up.joined.ice_melts","to":"sha-256:17fb96ce04b930ac93243573741d01cadb1dad9840f85a037e8a8e28661c6041","kind":"run","role":"the program that ran it","source":"kernel.tiers_up.joined.ice_melts"}
+{"from":"kernel.tiers_up.joined.ice_melts","to":"sha-256:364b782ea42089f9c9455dcf7abce6aa32328fe2ae1a3a9e826a262bca9945b6","kind":"run","role":"the module that ran","source":"kernel.tiers_up.joined.ice_melts"}
+{"from":"kernel.tiers_up.joined.ice_melts","to":"sha-256:eb2dc0c199de059e5465e418638aecc9cf2f6beb074743753653b00d4939f619","kind":"run","role":"the column at 240 K","source":"kernel.tiers_up.joined.ice_melts"}
+{"from":"kernel.tiers_up.joined.ice_melts","to":"task:F12","kind":"use","role":"limit","source":"kernel.tiers_up.use.f12.joined.ice_melts"}
+{"from":"kernel.tiers_up.joined.liquid","to":"kernel.tiers_up.joined.bits","kind":"control","role":"record","source":"kernel.tiers_up.joined.liquid"}
+{"from":"kernel.tiers_up.joined.liquid","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.joined.liquid"}
+{"from":"kernel.tiers_up.joined.liquid","to":"kernel.tiers_up.trio.liquid","kind":"mentions","role":"record","source":"kernel.tiers_up.joined.liquid"}
+{"from":"kernel.tiers_up.joined.liquid","to":"kernel.tiers_up.joined.fit","kind":"rests_on","role":"record","source":"kernel.tiers_up.joined.liquid"}
+{"from":"kernel.tiers_up.joined.liquid","to":"sha-256:0d0073095862396d4af36eb02c72539028eb8f3b329ed5022acaf51c29d563e1","kind":"run","role":"the slab","source":"kernel.tiers_up.joined.liquid"}
+{"from":"kernel.tiers_up.joined.liquid","to":"sha-256:14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f","kind":"run","role":"real water's numbers beside it","source":"kernel.tiers_up.joined.liquid"}
+{"from":"kernel.tiers_up.joined.liquid","to":"sha-256:17fb96ce04b930ac93243573741d01cadb1dad9840f85a037e8a8e28661c6041","kind":"run","role":"the program that ran it","source":"kernel.tiers_up.joined.liquid"}
+{"from":"kernel.tiers_up.joined.liquid","to":"sha-256:364b782ea42089f9c9455dcf7abce6aa32328fe2ae1a3a9e826a262bca9945b6","kind":"run","role":"the module that ran","source":"kernel.tiers_up.joined.liquid"}
+{"from":"kernel.tiers_up.joined.liquid","to":"task:F12","kind":"use","role":"premise","source":"kernel.tiers_up.use.f12.joined.liquid"}
+{"from":"kernel.tiers_up.joined.plants","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.joined.plants"}
+{"from":"kernel.tiers_up.joined.plants","to":"sha-256:14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f","kind":"run","role":"the record of the gate's reading and of the planted faults","source":"kernel.tiers_up.joined.plants"}
+{"from":"kernel.tiers_up.joined.plants","to":"sha-256:364b782ea42089f9c9455dcf7abce6aa32328fe2ae1a3a9e826a262bca9945b6","kind":"run","role":"the module that was read","source":"kernel.tiers_up.joined.plants"}
+{"from":"kernel.tiers_up.joined.plants","to":"task:F8","kind":"use","role":"test","source":"kernel.tiers_up.use.f8.joined.plants"}
+{"from":"kernel.tiers_up.joined.reach","to":"kernel.tiers_up.joined.plants","kind":"control","role":"record","source":"kernel.tiers_up.joined.reach"}
+{"from":"kernel.tiers_up.joined.reach","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.joined.reach"}
+{"from":"kernel.tiers_up.joined.reach","to":"sha-256:364b782ea42089f9c9455dcf7abce6aa32328fe2ae1a3a9e826a262bca9945b6","kind":"run","role":"the module that ran","source":"kernel.tiers_up.joined.reach"}
+{"from":"kernel.tiers_up.joined.reach","to":"sha-256:662c2d41101ef5447127a275b09249fc30013ed1d4241f7c6034299adc5d704e","kind":"run","role":"the whole sum","source":"kernel.tiers_up.joined.reach"}
+{"from":"kernel.tiers_up.joined.reach","to":"sha-256:b00791fe778b17fed55dcc37aaa5713df23114cc54c7241bdefdc3b4f7eb0689","kind":"run","role":"the gate's reading","source":"kernel.tiers_up.joined.reach"}
+{"from":"kernel.tiers_up.joined.reach","to":"task:F12","kind":"use","role":"limit","source":"kernel.tiers_up.use.f12.joined.reach"}
+{"from":"kernel.tiers_up.joined.seat","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.joined.seat"}
+{"from":"kernel.tiers_up.joined.seat","to":"sha-256:437ce3526a149da288fb31dd0a0d703c4d982d8dc17ec466d69c10722fc22931","kind":"proof","role":"with no sorry; the axioms are propext, Classical.choice and Quot.sound","source":"kernel.tiers_up.joined.seat"}
+{"from":"kernel.tiers_up.joined.seat","to":"sha-256:14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f","kind":"run","role":"the force as the energy's slope in the module","source":"kernel.tiers_up.joined.seat"}
+{"from":"kernel.tiers_up.joined.seat","to":"task:F12","kind":"use","role":"premise","source":"kernel.tiers_up.use.f12.joined.seat"}
+{"from":"kernel.tiers_up.joined.trio.row_owed.led_to.fit","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.joined.trio.row_owed.led_to.fit"}
+{"from":"kernel.tiers_up.joined.unseen","to":"kernel.tiers_up.joined.bits","kind":"control","role":"record","source":"kernel.tiers_up.joined.unseen"}
+{"from":"kernel.tiers_up.joined.unseen","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.joined.unseen"}
+{"from":"kernel.tiers_up.joined.unseen","to":"kernel.tiers_up.joined.fit","kind":"rests_on","role":"record","source":"kernel.tiers_up.joined.unseen"}
+{"from":"kernel.tiers_up.joined.unseen","to":"sha-256:17fb96ce04b930ac93243573741d01cadb1dad9840f85a037e8a8e28661c6041","kind":"run","role":"the program that ran it","source":"kernel.tiers_up.joined.unseen"}
+{"from":"kernel.tiers_up.joined.unseen","to":"sha-256:338d249d489fd00e46c42d66a5ceb9c920b1b48c138e8779f801f4f7f5439218","kind":"run","role":"the round's log","source":"kernel.tiers_up.joined.unseen"}
+{"from":"kernel.tiers_up.joined.unseen","to":"sha-256:364b782ea42089f9c9455dcf7abce6aa32328fe2ae1a3a9e826a262bca9945b6","kind":"run","role":"the module that ran","source":"kernel.tiers_up.joined.unseen"}
+{"from":"kernel.tiers_up.joined.unseen","to":"task:F12","kind":"use","role":"premise","source":"kernel.tiers_up.use.f12.joined.unseen"}
+{"from":"kernel.tiers_up.joined.wide.exact.led_to.fit","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.joined.wide.exact.led_to.fit"}
 {"from":"kernel.tiers_up.law.bits","to":"kernel.tiers_up.law.plants","kind":"control","role":"record","source":"kernel.tiers_up.law.bits"}
 {"from":"kernel.tiers_up.law.bits","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.law.bits"}
 {"from":"kernel.tiers_up.law.bits","to":"sha-256:16f506dfbc3a64097279730e24017fe1092ebecbe14297c9a398c50e13afe3a9","kind":"run","role":"what the referee computes at every record","source":"kernel.tiers_up.law.bits"}
@@ -23256,6 +23334,7 @@
 {"from":"kernel.tiers_up.trio.plants","to":"sha-256:aff61f4a9e6aaf466ab56d59b2eeb669c3583c02e6c4c8dfc9d62c89b77026c0","kind":"run","role":"the module that was read","source":"kernel.tiers_up.trio.plants"}
 {"from":"kernel.tiers_up.trio.plants","to":"task:F8","kind":"use","role":"test","source":"kernel.tiers_up.use.f8.trio.plants"}
 {"from":"kernel.tiers_up.trio.row_owed","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.trio.row_owed"}
+{"from":"kernel.tiers_up.trio.row_owed","to":"kernel.tiers_up.joined.fit","kind":"link","role":"led_to","source":"kernel.tiers_up.joined.trio.row_owed.led_to.fit"}
 {"from":"kernel.tiers_up.trio.row_owed","to":"kernel.tiers_up.sheet.runs_owed","kind":"mentions","role":"record","source":"kernel.tiers_up.trio.row_owed"}
 {"from":"kernel.tiers_up.trio.row_owed","to":"kernel.tiers_up.trio.ice","kind":"rests_on","role":"record","source":"kernel.tiers_up.trio.row_owed"}
 {"from":"kernel.tiers_up.trio.row_owed","to":"kernel.tiers_up.trio.liquid","kind":"rests_on","role":"record","source":"kernel.tiers_up.trio.row_owed"}
@@ -23322,6 +23401,15 @@
 {"from":"kernel.tiers_up.use.f12.grown.step","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.grown.step"}
 {"from":"kernel.tiers_up.use.f12.grown.thins","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.grown.thins"}
 {"from":"kernel.tiers_up.use.f12.grown.visited","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.grown.visited"}
+{"from":"kernel.tiers_up.use.f12.joined.cost","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.joined.cost"}
+{"from":"kernel.tiers_up.use.f12.joined.fit","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.joined.fit"}
+{"from":"kernel.tiers_up.use.f12.joined.gap_owed","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.joined.gap_owed"}
+{"from":"kernel.tiers_up.use.f12.joined.ice_at_rest","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.joined.ice_at_rest"}
+{"from":"kernel.tiers_up.use.f12.joined.ice_melts","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.joined.ice_melts"}
+{"from":"kernel.tiers_up.use.f12.joined.liquid","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.joined.liquid"}
+{"from":"kernel.tiers_up.use.f12.joined.reach","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.joined.reach"}
+{"from":"kernel.tiers_up.use.f12.joined.seat","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.joined.seat"}
+{"from":"kernel.tiers_up.use.f12.joined.unseen","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.joined.unseen"}
 {"from":"kernel.tiers_up.use.f12.law.cost","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.law.cost"}
 {"from":"kernel.tiers_up.use.f12.law.molecule","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.law.molecule"}
 {"from":"kernel.tiers_up.use.f12.law.reprint","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.law.reprint"}
@@ -23388,6 +23476,8 @@
 {"from":"kernel.tiers_up.use.f8.exact.plants","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f8.exact.plants"}
 {"from":"kernel.tiers_up.use.f8.grown.bits","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f8.grown.bits"}
 {"from":"kernel.tiers_up.use.f8.grown.plants","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f8.grown.plants"}
+{"from":"kernel.tiers_up.use.f8.joined.bits","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f8.joined.bits"}
+{"from":"kernel.tiers_up.use.f8.joined.plants","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f8.joined.plants"}
 {"from":"kernel.tiers_up.use.f8.law.bits","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f8.law.bits"}
 {"from":"kernel.tiers_up.use.f8.law.plants","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f8.law.plants"}
 {"from":"kernel.tiers_up.use.f8.law.tip3p_back","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f8.law.tip3p_back"}
@@ -23422,6 +23512,7 @@
 {"from":"kernel.tiers_up.wide.bond","to":"task:F12","kind":"use","role":"premise","source":"kernel.tiers_up.use.f12.wide.bond"}
 {"from":"kernel.tiers_up.wide.exact","to":"kernel.tiers_up.wide.bits","kind":"control","role":"record","source":"kernel.tiers_up.wide.exact"}
 {"from":"kernel.tiers_up.wide.exact","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.wide.exact"}
+{"from":"kernel.tiers_up.wide.exact","to":"kernel.tiers_up.joined.fit","kind":"link","role":"led_to","source":"kernel.tiers_up.joined.wide.exact.led_to.fit"}
 {"from":"kernel.tiers_up.wide.exact","to":"kernel.tiers_up.grown.visited","kind":"rests_on","role":"record","source":"kernel.tiers_up.wide.exact"}
 {"from":"kernel.tiers_up.wide.exact","to":"sha-256:321653d3aa75d3be51faaaa2a4925ccab7810cdc66c9fa96cb69d217a31162b9","kind":"run","role":"the module that solved them","source":"kernel.tiers_up.wide.exact"}
 {"from":"kernel.tiers_up.wide.exact","to":"sha-256:3aa4f7c9faf33987958661644de8c922540100cd5b4873181eab3db0489c6004","kind":"run","role":"the record of the solves","source":"kernel.tiers_up.wide.exact"}
@@ -27031,6 +27122,7 @@
 {"from":"sha-256:0cdc4647ff5a1f1f93f0c7c7564d0f95adc0d8f5d301a4b2168de59b6f829c8c","to":"path:engine/crates/holon-unify/examples/one_content1.rs","kind":"file","role":"named at e9b449dbd914","source":"holon/files.jsonl"}
 {"from":"sha-256:0ce2e4a981c7d7d54ae087a2476e7f07d3ed93273c6adebfb4db5f3efffb5c3b","to":"path:conformance/rank/STABFID3_RESULTS.md","kind":"file","role":"named at f105cbeadbb9","source":"holon/files.jsonl"}
 {"from":"sha-256:0ce6920b85476108d26e9130062e8481c0705a2a27b85e87c91ed469f07bda36","to":"path:conformance/water_observatory/RESPONSE1_RESULTS.md","kind":"file","role":"named at dc7607ef1aae","source":"holon/files.jsonl"}
+{"from":"sha-256:0d0073095862396d4af36eb02c72539028eb8f3b329ed5022acaf51c29d563e1","to":"path:engine/kernel/s5j_runs/out/slab.txt","kind":"file","role":"named at 218d93203201","source":"kernel.tiers_up.joined.liquid"}
 {"from":"sha-256:0d0f4be8b866c081f6bbc3860b9b14d3c7de5948e7c6a9eb8515def3beee5d09","to":"path:conformance/atomworld/CARRIER_V2_PREREG.md","kind":"file","role":"named at 7bd3df064cc8","source":"holon/files.jsonl"}
 {"from":"sha-256:0d2c73b7d9b16216b83c6b9b20861d3c7aaad40cd6f25b03011e899c688e243c","to":"path:conformance/crystal/schwinger4_rs_plant.log","kind":"file","role":"named at a56c46139a95","source":"holon/files.jsonl"}
 {"from":"sha-256:0d302f7a375960b6e6de0cd80fca7670dfdb6d784504fd38df76e04b7be83aa5","to":"path:conformance/omega/ARRAY_DRIVE1_AMEND14.md","kind":"file","role":"named at 90565184f49b","source":"holon/files.jsonl"}
@@ -27132,6 +27224,7 @@
 {"from":"sha-256:1488f2af8da42062b4f713daacd57e29465cc2db328eb78245d33ec6fa7c8960","to":"path:conformance/rank/STAB_ALIGN_PREREG.md","kind":"file","role":"named at f13e617e8c97","source":"holon/files.jsonl"}
 {"from":"sha-256:14bddd1715bc4e9f6519600eb7a7aba13c67462df18b05f37bd582fba94514f7","to":"path:conformance/water_observatory/seam/run.log","kind":"file","role":"named at 6f9a154c9cfd","source":"holon/files.jsonl"}
 {"from":"sha-256:14d8e1ad829640c1de35c723fe9bffb922f19a25778e8eb07da904307680e380","to":"path:conformance/unify/lorentz1_runs/B1_mu0.05_rho2_t5.txt","kind":"file","role":"named at e8b89f3e98ea","source":"holon/files.jsonl"}
+{"from":"sha-256:14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f","to":"path:engine/kernel/S5J_RESULTS.md","kind":"file","role":"named at 218d93203201","source":"kernel.tiers_up.joined.bits"}
 {"from":"sha-256:15092452a392acebf3ca8be43709107874f8ac21acfa658eef546ebd72edad71","to":"path:conformance/omega/DIAL1_STAKE.md","kind":"file","role":"named at 32ced29d2578","source":"holon/files.jsonl"}
 {"from":"sha-256:1524500a6908015afaf2d9d107228a891b9784367a025ba7597e4e86623c71a3","to":"path:conformance/water_observatory/RUNG2_AMENDMENT_3.md","kind":"file","role":"named at 7a24c607c799","source":"holon/files.jsonl"}
 {"from":"sha-256:1529eae6f2d65a69fd6f572b404fd7121ea3fb31b54c3c99bdc21db4920648fa","to":"path:conformance/atomworld/CRYO_HO_RESULTS.md","kind":"file","role":"named at 10bb2303ef53","source":"holon/files.jsonl"}
@@ -27187,6 +27280,7 @@
 {"from":"sha-256:17e9db871dc1357084a83b025385a7d3ab9ac84704f56cd6ec445e8891cd2b04","to":"path:conformance/m1/PASS_EQUALITY.tsv","kind":"file","role":"named","source":"m1.closeout.replay.i.beat_exact"}
 {"from":"sha-256:17ef055e80409d9ab78aee771569c4496df70460b36bbc83b6abed81f2a77498","to":"path:conformance/atomworld/MIXTURES1_RESULTS.md","kind":"file","role":"named at b02fe6823e3f","source":"holon/files.jsonl"}
 {"from":"sha-256:17f75134808505bfc2061dce1eceee780ec06cfdcdaf747d3b6617ae05cb20d0","to":"path:conformance/crystal/vacuum_gap1/python_abandoned/pilot_ed_x0.5.log","kind":"file","role":"named at 978d9e182e5f","source":"holon/files.jsonl"}
+{"from":"sha-256:17fb96ce04b930ac93243573741d01cadb1dad9840f85a037e8a8e28661c6041","to":"path:engine/kernel/grow5j.mjs","kind":"file","role":"named at 218d93203201","source":"kernel.tiers_up.joined.fit"}
 {"from":"sha-256:17fd3f305e5d9999c3001895ccd4c22f8140d68b52652da4f2c231c12d327066","to":"path:conformance/water_observatory/RUNG1_RESULTS.md","kind":"file","role":"named at f5206be8cef4","source":"holon/files.jsonl"}
 {"from":"sha-256:18198cdda345f64628eb87403f99de87d0435b5e8bbeb445e77976e3f9b8b8ee","to":"path:engine/kernel/pins3p.json","kind":"file","role":"named at e61976756e25","source":"holon/files.jsonl"}
 {"from":"sha-256:181c46090611019e37bd2a9bd8121aa72e8050c0397c76ef8dcf15c3aa93b604","to":"path:conformance/unify/turn_one1_runs/logs/gturn_L15.txt","kind":"file","role":"named at fdc8b761acda","source":"holon/files.jsonl"}
@@ -27566,6 +27660,7 @@
 {"from":"sha-256:336e8c0c7dc03454537887c49c15a15ab969a2b0b391a007693df220004e08da","to":"path:conformance/water_observatory/RESPONSE1_RESULTS.md","kind":"file","role":"named at 1c7bc069541a","source":"holon/files.jsonl"}
 {"from":"sha-256:33729fc60cd45d4035119805328b104bca0e604b56e8e556f03f2cd2754e448a","to":"path:conformance/atomworld/reaper_d10b/d10b_ozone.run1_4policy.jsonl","kind":"file","role":"named at c30d607c7a0e","source":"holon/files.jsonl"}
 {"from":"sha-256:338b5d08fd68d92739f4dd5b23b37f812be28f2d8efefc965a3b7ffaf4d823b7","to":"path:conformance/rank/WORDSTAB1_RESULTS.md","kind":"file","role":"named at f4388b334d3a","source":"holon/files.jsonl"}
+{"from":"sha-256:338d249d489fd00e46c42d66a5ceb9c920b1b48c138e8779f801f4f7f5439218","to":"path:engine/kernel/s5j_runs/out/round_1.txt","kind":"file","role":"named at 218d93203201","source":"kernel.tiers_up.joined.unseen"}
 {"from":"sha-256:338ea90fc9f90f5461d035e13e75996e64137f2adb8b730de7b47de9c8165032","to":"path:conformance/water_observatory/liquid1/screen/POINT_COLD/arm.log","kind":"file","role":"named at 74bac4ed60ac","source":"holon/files.jsonl"}
 {"from":"sha-256:339ce5863d6facdd916adf9059ecc04a13f7dcd424b6b4c9de041079e74675de","to":"path:engine/kernel/SPEC_HAND5_DRIVE.md","kind":"file","role":"named at d6e7ed652da7","source":"holon/files.jsonl"}
 {"from":"sha-256:339d6078d3d4c7a14a0b9d663eb280a11d4988b68947cc84c1adc1111ccbddeb","to":"path:conformance/unify/higgs1_runs/PLANT_READ_P-T2.txt","kind":"file","role":"named at e72e9ffe1803","source":"holon/files.jsonl"}
@@ -27602,6 +27697,7 @@
 {"from":"sha-256:3629e0b9158cd6067df4436c83427a56e183743d4692262d9bc9f0af3a38dbc5","to":"path:conformance/unify/HAND_CARRIER1_STAKE.md","kind":"file","role":"named","source":"unify.hand_carrier1.read1.lines_a_b_as_held"}
 {"from":"sha-256:363492cead621a35e729208d5012984cac0441dd83fa7b21b045c5aeb859026c","to":"path:conformance/unify/word_cost/run.txt","kind":"file","role":"named at b80ffc33d4e0","source":"holon/files.jsonl"}
 {"from":"sha-256:3641a7154fdab3f99ce6fd83e92b66148e7c9b56156a63ce7f4e3f674bfcc565","to":"path:conformance/water_observatory/seam/hf3_R8.0.json","kind":"file","role":"named at 6f9a154c9cfd","source":"holon/files.jsonl"}
+{"from":"sha-256:364b782ea42089f9c9455dcf7abce6aa32328fe2ae1a3a9e826a262bca9945b6","to":"path:engine/kernel/kernel_s5j.wasm","kind":"file","role":"named at 218d93203201","source":"kernel.tiers_up.joined.bits"}
 {"from":"sha-256:365c9f4b04cbf00acda457e06ed3cb7effd8d9ea478e6c5dd96721d9381ae89d","to":"path:conformance/water_observatory/ct2/node_tilt_R3.1_t120.json","kind":"file","role":"named at f4fd86f24cf6","source":"holon/files.jsonl"}
 {"from":"sha-256:3673a0b2882aed8537f23c99083a8a7fc901575e1aedecde0016cf87ede3dcec","to":"path:conformance/water_observatory/b2_engine_full.log","kind":"file","role":"named at a9fbdd9a7262","source":"holon/files.jsonl"}
 {"from":"sha-256:368d935cf8fc608d29f7fc83a0f7d3a85a76ebc691df9da2979592e71eb5e1d6","to":"path:papers/IV.md","kind":"file","role":"named at 3a3d40f216ca","source":"holon-documents/files.jsonl"}
@@ -27805,8 +27901,10 @@
 {"from":"sha-256:436558290ff141e075da68551c6c7dffb4bf561096a23e696270b2d840d79363","to":"path:conformance/unify/KEPT_READ1_AMEND1.md","kind":"file","role":"named at 3a48b2f78942","source":"holon/files.jsonl"}
 {"from":"sha-256:43700d8d6d01db07506bb2e4c389a0601439837ab1b761daaef086112ca6a884","to":"path:conformance/unify/HAND1_STAGE1_RESULTS.md","kind":"file","role":"named at d6e7ed652da7","source":"holon/files.jsonl"}
 {"from":"sha-256:437ba38596a0f435db353e1eadb648edd7974fc9e9ce2ddd8a10a856e2186c59","to":"path:conformance/gravity/PT2OI_PREREG.md","kind":"file","role":"named at e890694d4b8a","source":"holon/files.jsonl"}
+{"from":"sha-256:437ce3526a149da288fb31dd0a0d703c4d982d8dc17ec466d69c10722fc22931","to":"path:lean/CIRISHolon/Seat.lean","kind":"file","role":"named at 218d93203201","source":"kernel.tiers_up.joined.seat"}
 {"from":"sha-256:43806f22de26b836fa6b35f3712114c038d7584c0c3a342026aa5920fea9bf9f","to":"path:conformance/unify/split_spectrum1_runs/PLANT_P-QFIX.txt","kind":"file","role":"named at e386291c3766","source":"holon/files.jsonl"}
 {"from":"sha-256:438568abd0258d56bad0d2e286c98e3e03d855848969465af79914971bb0a418","to":"path:conformance/scene/household0/twin_household_hist.json","kind":"file","role":"named at bb937d872ad0","source":"holon/files.jsonl"}
+{"from":"sha-256:438843fa976702f997d959a5792f3ffd7784e22eb021c6d72297bdbd9546b35c","to":"path:engine/kernel/map5j.json","kind":"file","role":"named at 218d93203201","source":"kernel.tiers_up.joined.fit"}
 {"from":"sha-256:43ac30d5361dc0429ce15a281b3d91e9256fc539cb3d01969b1618c24f444b50","to":"path:conformance/water_observatory/replace0/response1_T200_seed0/response1.read.txt","kind":"file","role":"named at 1c7bc069541a","source":"holon/files.jsonl"}
 {"from":"sha-256:43c8ddc5fdd312352dd5e006dc63a78f67e46c0a0df9f29a5f673b21f5b526fe","to":"path:holon/store/experiments/conformance.gravity.pt2oi.json","kind":"file","role":"named","source":"holon/files.jsonl"}
 {"from":"sha-256:43d8b9d10da718a9aaac85a983cbd647622297e16bfba75e1224313bed19f1b7","to":"path:conformance/unify/break_rank_one3_run/logs/gturn.txt","kind":"file","role":"named at 2a467e67eede","source":"holon/files.jsonl"}
@@ -27935,6 +28033,7 @@
 {"from":"sha-256:4d9ca6dbea38862549f2194a036c36f5532d547ee15b4857b20eac0910e1fc88","to":"path:holon/store/experiments/conformance.gravity.bridge6.json","kind":"file","role":"named","source":"holon/files.jsonl"}
 {"from":"sha-256:4dc755bb46f67ebc203ab2bf8a6d126131f37ed5cbbd608151c9e963094ad21b","to":"path:conformance/unify/PARTNER_SPEED1_STAKE.md","kind":"file","role":"named at 62e5015f4006","source":"holon/files.jsonl"}
 {"from":"sha-256:4dc9f4bb214e4c233b05e9392c6d6d56af9625813f1fa607f90d866b22547972","to":"path:conformance/baryo/overshoot1/ORDER_K261_STAKE.md","kind":"file","role":"named at 98af40091822","source":"holon/files.jsonl"}
+{"from":"sha-256:4dd249a687ece6d25e699838783ba1f1b008c0c26f7d7aa2161bf2257452df26","to":"path:engine/kernel/pins5j.json","kind":"file","role":"named at 218d93203201","source":"kernel.tiers_up.joined.bits"}
 {"from":"sha-256:4e0ad60589bd3366869a34f8c2e5cda7e7b45def8b1689e3b6721e87f87765fd","to":"path:holon/store/experiments/conformance.water_observatory.embed3.json","kind":"file","role":"named","source":"holon/files.jsonl"}
 {"from":"sha-256:4e1b0dbb464c3dc68b1c6a47c52b6843bd6ca46bd1051b43e5aee95b231461d5","to":"path:engine/crates/sphere-demo/viewer/simulation.json","kind":"file","role":"named at 4588d07eb775","source":"holon/files.jsonl"}
 {"from":"sha-256:4e4b55f7e779e9e1744512f01c383c87572958196eb6ab86886290cba76daff3","to":"path:conformance/unify/carry_wall1_runs/PLANT_c2b.txt","kind":"file","role":"named at 4868a9111641","source":"holon/files.jsonl"}
@@ -28285,6 +28384,7 @@
 {"from":"sha-256:65f55bedd0b79924a27b540c1a6ce2cd597c8ccc2e1888f4c94784f83d2fe1ec","to":"path:conformance/water_observatory/longrange_hydrogen.log","kind":"file","role":"named at e1ae67ae7f2b","source":"holon/files.jsonl"}
 {"from":"sha-256:66178c2046a98498cbdbd9cf618d24b2257c98a70a1b4ce06256703f2cca80a1","to":"path:conformance/unify/SPECTRUM1_RUN.txt","kind":"file","role":"named at 92bf6d51b679","source":"holon/files.jsonl"}
 {"from":"sha-256:66211b1f4657ada39a9852a318d57d5dc4e75807605b3ee6ec1eb6a7dce24a1b","to":"path:conformance/selector/primary.json","kind":"file","role":"named at deb0370f5f4b","source":"holon/files.jsonl"}
+{"from":"sha-256:662c2d41101ef5447127a275b09249fc30013ed1d4241f7c6034299adc5d704e","to":"path:engine/kernel/gate5j.mjs","kind":"file","role":"named at 218d93203201","source":"kernel.tiers_up.joined.reach"}
 {"from":"sha-256:662ef61085489eb36c9e01f90fb51c7fde37cdc93b6cee5c84beec7ecdbd2ee1","to":"path:conformance/unify/b14a_runs/logs/GATES_run2_plug.txt","kind":"file","role":"named at c41b9a82ea32","source":"cone.b14a.species.result.extend"}
 {"from":"sha-256:664494d7efd68122bf7bd5568b42278b4b1fcb050c8d543476184ba0d4a1ca09","to":"path:conformance/water_observatory/RUNG2_AMENDMENT_1.md","kind":"file","role":"named at b03534d59b36","source":"holon/files.jsonl"}
 {"from":"sha-256:664ed8908289fb34488126fc1a4067020e49b67e7fd90e207f430796b32302aa","to":"path:conformance/water_observatory/TSCAN1_PREREG.md","kind":"file","role":"named at 7a24c607c799","source":"holon/files.jsonl"}
@@ -29265,6 +29365,7 @@
 {"from":"sha-256:aff1b1ce3988c91e92a8b598dff66318b8eaecb16e6baf7a83a0d11184e7c367","to":"path:conformance/water_observatory/MOLSEARCH1_RESULTS.md","kind":"file","role":"named at dcce6fa23b69","source":"holon/files.jsonl"}
 {"from":"sha-256:aff61f4a9e6aaf466ab56d59b2eeb669c3583c02e6c4c8dfc9d62c89b77026c0","to":"path:engine/kernel/kernel_s5z.wasm","kind":"file","role":"named at 6db6e318df78","source":"kernel.tiers_up.trio.bits"}
 {"from":"sha-256:affdf8549260304ba7452f2c59db8fb0c858cc8d59d384c44fe2d6dfdbff5fd7","to":"path:conformance/scene/HOUSEHOLD0_DE_RESULTS.md","kind":"file","role":"named at cd5a31060cf7","source":"holon/files.jsonl"}
+{"from":"sha-256:b00791fe778b17fed55dcc37aaa5713df23114cc54c7241bdefdc3b4f7eb0689","to":"path:engine/kernel/s5j_runs/out/gate.txt","kind":"file","role":"named at 218d93203201","source":"kernel.tiers_up.joined.reach"}
 {"from":"sha-256:b00807fad07807939f87b59a328b07a9063c1c22aab3e435a007e8b2e24b03f3","to":"path:conformance/omega/FIRST_HEAT1_AMEND1_RESULTS.md","kind":"file","role":"named at ac85480316cd","source":"holon/files.jsonl"}
 {"from":"sha-256:b0268089af83ce2b3a90c76b5364e51d5f0abda5dcafbaade65f544a9bc531e0","to":"path:conformance/unify/END_TO_END.md","kind":"file","role":"named at ecc90932fa7a","source":"holon-documents/files.jsonl"}
 {"from":"sha-256:b02c62f756c448a28452629d1d1e3a091427534bbb80ef7520c71f79004ef3bb","to":"path:conformance/unify/b14a_runs/logs/local_route_plug.log","kind":"file","role":"named at c41b9a82ea32","source":"cone.b14a.species.result.lean"}
@@ -29468,6 +29569,7 @@
 {"from":"sha-256:bf322066a7c00eee6b9cc3193d5afc5766b892a997be42cded4fa57ea8e9c8b3","to":"path:conformance/omega/DRIFT2_RESULTS.md","kind":"file","role":"named at 91758a920330","source":"holon/files.jsonl"}
 {"from":"sha-256:bf733d4ef28d86d1780a057bf7624c36ed5d536436fa5f44e7985ac223667871","to":"path:conformance/scene/presence0/results.json","kind":"file","role":"named at 274a5df92da7","source":"holon/files.jsonl"}
 {"from":"sha-256:bf979dd96cf01b30454c6b0d64c03db9b4b40ee4eaa57e6125cd3be3de7f96be","to":"path:conformance/water_observatory/census_de4_off.log","kind":"file","role":"named at db02264b0602","source":"holon/files.jsonl"}
+{"from":"sha-256:bf97f3dd4a78154830309894455e434944f0203e4ba037f78e160b0638a4adbd","to":"path:engine/kernel/s5j_runs/out/step.txt","kind":"file","role":"named at 218d93203201","source":"kernel.tiers_up.joined.cost"}
 {"from":"sha-256:bf9f2f4dae692314b0d388db0673e7ad23fc26b7827c78d9455449b38c720e08","to":"path:conformance/water_observatory/B1B_PREREG.md","kind":"file","role":"named at 52c02635b058","source":"holon/files.jsonl"}
 {"from":"sha-256:bfa3174b590c16391f762942e6f448b4d2a42a5d796e0a74e07ee507613ed8d0","to":"path:holon/store/experiments/engine.kernel.s3.json","kind":"file","role":"named","source":"holon/files.jsonl"}
 {"from":"sha-256:bfacf838e9f8109f35f8225616391814aff82571b90e29f53a243bb6ed7c68ba","to":"path:conformance/baryo/overshoot1/ORDER_K261_RUN.txt","kind":"file","role":"named at ac7aec21d541","source":"holon/files.jsonl"}
@@ -29637,6 +29739,7 @@
 {"from":"sha-256:ccb770422d8f42a658f15aa1aac3a27c3ffdab9452f3ed8ec004c34fd8718e98","to":"path:conformance/unify/PARTNER_READ1_AMEND3.md","kind":"file","role":"named at e386291c3766","source":"holon/files.jsonl"}
 {"from":"sha-256:ccc19bdaa244ea323cfaddb9ba9c452b4e1bb975200aaded9fffd6f3d6a2eed4","to":"path:conformance/bigqvm/mesh_profile.py","kind":"file","role":"named at 94ee8e2538c1","source":"holon/files.jsonl"}
 {"from":"sha-256:ccd7bf0b712400e97dfd6bb9082eed9b0759333ed6c296b67b30936ced702a64","to":"path:conformance/unify/WEAK1_STAKE.md","kind":"file","role":"named at e12be0fc6d55","source":"holon/files.jsonl"}
+{"from":"sha-256:ccda477124e72078cea574e36eab252347f462258f0067f353c695206c3bdd71","to":"path:engine/kernel/step_time5j.mjs","kind":"file","role":"named at 218d93203201","source":"kernel.tiers_up.joined.cost"}
 {"from":"sha-256:cce1985d1c9ea8969430577f5e22ad1a58f671ced7e650b2f7d96df2190b1193","to":"path:holon/store/experiments/conformance.omega.mass_period1.json","kind":"file","role":"named","source":"holon/files.jsonl"}
 {"from":"sha-256:ccf18027e916448f333eafcea57261c120e73a4e8c9dbd7ad2fda54a9ef9a572","to":"path:engine/kernel/SPEC_COPIES.md","kind":"file","role":"named at a614040b3824","source":"holon/files.jsonl"}
 {"from":"sha-256:cd02002c85252632ea24455cec9ee80ce417d65bdc36b0a31f8ab4972f9c6730","to":"path:conformance/unify/nu_dose1_amend5_review.txt","kind":"file","role":"named at 3a48b2f78942","source":"holon/files.jsonl"}
@@ -30088,6 +30191,7 @@
 {"from":"sha-256:eb0a13e523d8e3b705828e48be70f791463d11db6d2b1c9e6d0647b9e34d28bd","to":"path:holon/store/experiments/conformance.water_observatory.field8.json","kind":"file","role":"named","source":"holon/files.jsonl"}
 {"from":"sha-256:eb14bee42182a1484363dc9e8d0f122d78d6f6ccf3a887535db0e357a610d8ec","to":"path:holon-documents/store/experiments/papers.iv.json","kind":"file","role":"named","source":"holon-documents/files.jsonl"}
 {"from":"sha-256:eb1603a9af9f50e14c5beac8ffc6cba84a09d31782aaec16ecb59d12488d8465","to":"path:conformance/unify/kept_hand/KEPT_FLOW.txt","kind":"file","role":"named at 3a48b2f78942","source":"holon/files.jsonl"}
+{"from":"sha-256:eb2dc0c199de059e5465e418638aecc9cf2f6beb074743753653b00d4939f619","to":"path:engine/kernel/s5j_runs/out/ice.txt","kind":"file","role":"named at 218d93203201","source":"kernel.tiers_up.joined.ice_at_rest"}
 {"from":"sha-256:eb38148b3334bba59a6bdbd5bacbf0f07e5ca52d489211c9141c744ef1a16c1f","to":"path:conformance/atomworld/s2_runs/regen_budget5000.ABANDONED.log","kind":"file","role":"named at 40ed5baa02d1","source":"holon/files.jsonl"}
 {"from":"sha-256:eb4e57b185708e795d2b015a4050ff845d558f758c483cca2f6867ac5602c2a9","to":"path:conformance/water_observatory/slow3/provenance.txt","kind":"file","role":"named at 101f2a7c9963","source":"holon/files.jsonl"}
 {"from":"sha-256:eb5460d61c69f65c658ff100ecdb87f7c493cccb120d8e63972dc5371143314f","to":"path:conformance/unify/lorentz1p_runs/B2_eight_mu0.025_t3e-6.txt","kind":"file","role":"named at 85e20317ac66","source":"holon/files.jsonl"}

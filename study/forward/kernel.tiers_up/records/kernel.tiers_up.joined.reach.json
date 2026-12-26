@@ -1,0 +1,80 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.joined.reach",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T10:56:27+00:00",
+ "says": "The clouds that end the joined law's charges at 14 bohr hold a liquid 29 MPa tighter than the whole sum of the same charges. The bar was 6, and it is not met.",
+ "about": {
+  "what": "model",
+  "name": "the reach of the charges in the joined law"
+ },
+ "when": "Across an ice the same reading is 2.5 MPa. The whole sum is the gate's own arithmetic over 600 molecules in four frames each. The form was chosen at a smaller charge, where it left 0.1 MPa. The liquid's stiffness makes the push about one part in a hundred of its density. A sum over waves of what the clouds leave out brings it to 7 to 9 MPa on trial, and it is not in the kernel. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b00791fe778b17fed55dcc37aaa5713df23114cc54c7241bdefdc3b4f7eb0689"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/s5j_runs/out/gate.txt"
+   },
+   "how": "the gate's reading"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "662c2d41101ef5447127a275b09249fc30013ed1d4241f7c6034299adc5d704e"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/gate5j.mjs"
+   },
+   "how": "the whole sum"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "364b782ea42089f9c9455dcf7abce6aa32328fe2ae1a3a9e826a262bca9945b6"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/kernel_s5j.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.joined.plants"
+   }
+  }
+ ],
+ "wrong_if": "gate5j.mjs, run again on these bytes, reads the push inside the bar.",
+ "numbers": [
+  {
+   "name": "the push off the whole sum, liquid",
+   "value": "-28.9",
+   "unit": "MPa"
+  },
+  {
+   "name": "the push off the whole sum, ice",
+   "value": "-2.5",
+   "unit": "MPa"
+  },
+  {
+   "name": "the bar",
+   "value": "6",
+   "unit": "MPa"
+  }
+ ],
+ "native": {
+  "id": "JOINED.md, J5",
+  "label": "the reach"
+ }
+}

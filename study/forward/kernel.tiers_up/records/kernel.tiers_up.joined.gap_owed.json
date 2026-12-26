@@ -1,0 +1,57 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.joined.gap_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-26T10:56:27+00:00",
+ "says": "Which of the parts that the joined law leaves out carry its liquid's extra density and its ice's early melting?",
+ "about": {
+  "what": "model",
+  "name": "the liquid of the kernel's own water beside real water"
+ },
+ "when": "Four are named: the charges past their clouds, the limit of the electrons' space, the arms held rigid, and the nuclei's own motion. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.joined.liquid"
+   },
+   "how": "the liquid"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.joined.ice_melts"
+   },
+   "how": "the ice"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.joined.reach"
+   },
+   "how": "the reach"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/S5J_RESULTS.md"
+   },
+   "how": "what is owed upward"
+  }
+ ],
+ "wrong_if": "A record holds the liquid and the ice of a law with the four parts in it.",
+ "decided_by": "Each part solved by the kernel, laid in the law's maps under its own name, and the same walks run again.",
+ "native": {
+  "id": "S5J_RESULTS.md, Owed upward",
+  "label": "the gap"
+ }
+}

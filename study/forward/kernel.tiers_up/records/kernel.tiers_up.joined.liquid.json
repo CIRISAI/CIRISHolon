@@ -1,0 +1,119 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.joined.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T10:56:27+00:00",
+ "says": "At 300 K the liquid of the joined law is 10% denser than real water: 1.10 g/cm³ beside 0.997. It is bound by 43.3 kJ/mol a molecule, and real water by 41.5.",
+ "about": {
+  "what": "model",
+  "name": "the liquid of the kernel's own water at 300 K, under the joined law"
+ },
+ "when": "The solves are CCSD(T) for a pair and the mean field with CCSD for a third, in aug-cc-pVDZ, 41 functions a molecule. Each molecule is rigid and of the solve's own shape, and the nuclei are classical. The reading is the middle half of a slab of 600 molecules with two free sides, the mean from 100 to 200 ps, and its error of 0.001 g/cm³ is the spread of means of 10 ps. It is one walk. Real water's numbers are from published tables, with its nuclei's own motion in them. The law's known misses are stated beside it: the reach of its charges, the space's own limit and the arms held rigid. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0d0073095862396d4af36eb02c72539028eb8f3b329ed5022acaf51c29d563e1"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/s5j_runs/out/slab.txt"
+   },
+   "how": "the slab"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/S5J_RESULTS.md"
+   },
+   "how": "real water's numbers beside it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "17fb96ce04b930ac93243573741d01cadb1dad9840f85a037e8a8e28661c6041"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/grow5j.mjs"
+   },
+   "how": "the program that ran it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "364b782ea42089f9c9455dcf7abce6aa32328fe2ae1a3a9e826a262bca9945b6"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/kernel_s5j.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.joined.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.joined.fit"
+   }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.trio.liquid"
+   },
+   "how": "the slab under the law of the least space"
+  }
+ ],
+ "wrong_if": "grow5j.mjs --slab, run again on these bytes, reads the slab at another density past its error.",
+ "numbers": [
+  {
+   "name": "density",
+   "value": "1.097",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "its error",
+   "value": "0.001",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water's density",
+   "value": "0.997",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "energy",
+   "value": "-43.25",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "real water's energy",
+   "value": "-41.5",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "molecules",
+   "value": "600",
+   "unit": "molecules"
+  }
+ ],
+ "native": {
+  "id": "JOINED.md, FJ3",
+  "label": "the slab"
+ }
+}

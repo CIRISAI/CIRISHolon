@@ -1,0 +1,92 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.joined.cost",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T10:56:27+00:00",
+ "says": "The kernel steps 1,200 molecules under the joined law in 21.2 ms, 1.29 times the law before it. At the clocks that the kernel picks for itself a picosecond takes 3.55 s of processor, and 2.78 under the law before.",
+ "about": {
+  "what": "instrument",
+  "name": "a step of the kernel's water under the joined law"
+ },
+ "when": "The medians of five processes, in seconds of processor, on one machine with other work running beside them. The picked clocks push the far pairs every 10 fs, and the near pairs and the third water every 5. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bf97f3dd4a78154830309894455e434944f0203e4ba037f78e160b0638a4adbd"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/s5j_runs/out/step.txt"
+   },
+   "how": "the medians"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ccda477124e72078cea574e36eab252347f462258f0067f353c695206c3bdd71"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/step_time5j.mjs"
+   },
+   "how": "what times them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "364b782ea42089f9c9455dcf7abce6aa32328fe2ae1a3a9e826a262bca9945b6"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/kernel_s5j.wasm"
+   },
+   "how": "the module that was timed"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.joined.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.looks.clocks"
+   },
+   "how": "the clocks"
+  }
+ ],
+ "wrong_if": "step_time5j.mjs, run again on this machine with no other work running, reads longer medians.",
+ "numbers": [
+  {
+   "name": "a step under the joined law",
+   "value": "21.2",
+   "unit": "ms"
+  },
+  {
+   "name": "a step under the law before",
+   "value": "16.3",
+   "unit": "ms"
+  },
+  {
+   "name": "a picosecond at the picked clocks",
+   "value": "3.55",
+   "unit": "s"
+  },
+  {
+   "name": "a picosecond under the law before",
+   "value": "2.78",
+   "unit": "s"
+  }
+ ],
+ "native": {
+  "id": "JOINED.md, FJ1",
+  "label": "cost"
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.joined.ice_melts",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T10:56:27+00:00",
+ "says": "At 240 K the ice of the joined law melts. After 10 ps 8 in 100 molecules of its middle half stand where they were laid, and after 60 ps the column holds 1.13 g/cm³. The brief foretold an ice that stands.",
+ "about": {
+  "what": "model",
+  "name": "ice of the kernel's own water at 240 K, under the joined law"
+ },
+ "when": "The solves are CCSD(T) for a pair and the mean field with CCSD for a third, in aug-cc-pVDZ, 41 functions a molecule. Each molecule is rigid and of the solve's own shape, and the nuclei are classical. The column has 600 molecules and two free ends, and it is one walk. No melting point is read. Real ice melts at 273 K. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "eb2dc0c199de059e5465e418638aecc9cf2f6beb074743753653b00d4939f619"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/s5j_runs/out/ice.txt"
+   },
+   "how": "the column at 240 K"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "17fb96ce04b930ac93243573741d01cadb1dad9840f85a037e8a8e28661c6041"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/grow5j.mjs"
+   },
+   "how": "the program that ran it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "364b782ea42089f9c9455dcf7abce6aa32328fe2ae1a3a9e826a262bca9945b6"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/kernel_s5j.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.joined.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.joined.fit"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.joined.ice_at_rest"
+   },
+   "how": "the lattice it starts from"
+  }
+ ],
+ "wrong_if": "grow5j.mjs --ice, run again on these bytes, keeps the column's places at 240 K.",
+ "numbers": [
+  {
+   "name": "places kept at 10 ps",
+   "value": "0.08",
+   "unit": "of 1"
+  },
+  {
+   "name": "places kept at the end",
+   "value": "0.01",
+   "unit": "of 1"
+  },
+  {
+   "name": "the walk",
+   "value": "60",
+   "unit": "ps"
+  },
+  {
+   "name": "density at the end",
+   "value": "1.130",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "energy at the end",
+   "value": "-47.88",
+   "unit": "kJ/mol a molecule"
+  }
+ ],
+ "native": {
+  "id": "JOINED.md, FJ4",
+  "label": "the ice at 240 K"
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.joined.unseen",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T10:56:27+00:00",
+ "says": "The joined law reads 120 pairs of its own walk, solved after it, within 0.237 kJ/mol, and 200 triples within 0.305. The bars set before the run were 0.40 and 0.25, so the pairs meet theirs and the triples do not.",
+ "about": {
+  "what": "model",
+  "name": "the joined law on pairs and triples that its own walk visits"
+ },
+ "when": "The solves are CCSD(T) for a pair and the mean field with CCSD for a third, in aug-cc-pVDZ, 41 functions a molecule. Each molecule is rigid and of the solve's own shape, and the nuclei are classical. Both are root mean squares, over a liquid at 300 K and an ice at 240 K. The nearest triples carry the miss: 70 of the 200 have their middle side under 3.0 Å, and there it is 0.42 of 2.72 kJ/mol. The round walked on the first map of the wider pairs, 871 of them. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "338d249d489fd00e46c42d66a5ceb9c920b1b48c138e8779f801f4f7f5439218"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/s5j_runs/out/round_1.txt"
+   },
+   "how": "the round's log"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "17fb96ce04b930ac93243573741d01cadb1dad9840f85a037e8a8e28661c6041"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/grow5j.mjs"
+   },
+   "how": "the program that ran it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "364b782ea42089f9c9455dcf7abce6aa32328fe2ae1a3a9e826a262bca9945b6"
+    },
+    "at": "CIRISAI/CIRISHolon 218d93203201c5015f92ef86e281c057cffa75b6 engine/kernel/kernel_s5j.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.joined.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.joined.fit"
+   }
+  }
+ ],
+ "wrong_if": "grow5j.mjs --round, run again on these bytes, reads other misses, or a law with more of the near waters' angles meets the bar.",
+ "numbers": [
+  {
+   "name": "the miss on pairs",
+   "value": "0.237",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the bar on pairs",
+   "value": "0.4",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "pairs",
+   "value": "120",
+   "unit": "pairs"
+  },
+  {
+   "name": "the miss on triples",
+   "value": "0.305",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the bar on triples",
+   "value": "0.25",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "triples",
+   "value": "200",
+   "unit": "triples"
+  }
+ ],
+ "native": {
+  "id": "JOINED.md, J3",
+  "label": "a new walk"
+ }
+}

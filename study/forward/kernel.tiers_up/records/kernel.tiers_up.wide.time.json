@@ -1,0 +1,64 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.wide.time",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T08:27:00+00:00",
+ "says": "The kernel solves two waters and each alone in the wider space in 7.0 s of one processor, and three with their pairs in 58.6 s.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s4b.wasm, a pair and three waters"
+ },
+ "when": "The first is the median of five processes and the second one process, in seconds of processor, on one machine under other work. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3aa4f7c9faf33987958661644de8c922540100cd5b4873181eab3db0489c6004"
+    },
+    "at": "CIRISAI/CIRISHolon 0c7c7b771f73eb4ab51e5c75097073b881ab1733 engine/kernel/S4B_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "321653d3aa75d3be51faaaa2a4925ccab7810cdc66c9fa96cb69d217a31162b9"
+    },
+    "at": "CIRISAI/CIRISHolon 0c7c7b771f73eb4ab51e5c75097073b881ab1733 engine/kernel/kernel_s4b.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.wide.bits"
+   }
+  }
+ ],
+ "wrong_if": "The same solves on this machine and these bytes, with no other work running, read longer times.",
+ "numbers": [
+  {
+   "name": "a pair, median",
+   "value": "7.0",
+   "unit": "s"
+  },
+  {
+   "name": "three waters",
+   "value": "58.6",
+   "unit": "s"
+  }
+ ],
+ "native": {
+  "id": "WIDE.md, FB1 and FB3",
+  "label": "cost"
+ }
+}

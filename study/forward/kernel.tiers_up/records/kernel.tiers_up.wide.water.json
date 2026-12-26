@@ -1,0 +1,119 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.wide.water",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T08:27:00+00:00",
+ "says": "In a space of 41 functions the kernel's water has its hydrogens 1.8264 bohr from the oxygen and 103.94 degrees apart, and a dipole of 1.858 debye.",
+ "about": {
+  "what": "model",
+  "name": "one water, solved by the kernel in a wider space"
+ },
+ "when": "The space is aug-cc-pVDZ, declared, 41 functions a water. The energies are coupled cluster's with single and double excitations and the triples by perturbation, oxygen's inner pair held, and the nuclei stand still. The measured molecule has 1.8088 bohr, 104.52 degrees and 1.855 debye. The arm is 0.97% long and the bending in a field 9.24 cubic bohr, 4 to 6% short. No number of real water is read, and nothing is tuned to one. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3aa4f7c9faf33987958661644de8c922540100cd5b4873181eab3db0489c6004"
+    },
+    "at": "CIRISAI/CIRISHolon 0c7c7b771f73eb4ab51e5c75097073b881ab1733 engine/kernel/S4B_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9d8db0afbb6165b705606088015b84fd4b5a605e2c323cca405b78e5ddeae9a6"
+    },
+    "at": "CIRISAI/CIRISHolon 0c7c7b771f73eb4ab51e5c75097073b881ab1733 engine/kernel/wide4b.mjs"
+   },
+   "how": "the program that prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "321653d3aa75d3be51faaaa2a4925ccab7810cdc66c9fa96cb69d217a31162b9"
+    },
+    "at": "CIRISAI/CIRISHolon 0c7c7b771f73eb4ab51e5c75097073b881ab1733 engine/kernel/kernel_s4b.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.wide.bits"
+   }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.exact.shape"
+   },
+   "how": "the same molecule, exact in the minimal space"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.nucleus.charge"
+   },
+   "how": "the charges of the three nuclei"
+  }
+ ],
+ "wrong_if": "wide4b.mjs, run again on these bytes, or another program with the same space and method, reads another shape or dipole.",
+ "numbers": [
+  {
+   "name": "arm",
+   "value": "1.8264",
+   "unit": "bohr"
+  },
+  {
+   "name": "angle",
+   "value": "103.94",
+   "unit": "degrees"
+  },
+  {
+   "name": "dipole",
+   "value": "1.858",
+   "unit": "D"
+  },
+  {
+   "name": "bending in a field",
+   "value": "9.24",
+   "unit": "cubic bohr"
+  },
+  {
+   "name": "charge of a hydrogen",
+   "value": "0.3249",
+   "unit": "e"
+  },
+  {
+   "name": "arm of the measured molecule",
+   "value": "1.8088",
+   "unit": "bohr"
+  },
+  {
+   "name": "its angle",
+   "value": "104.52",
+   "unit": "degrees"
+  },
+  {
+   "name": "its dipole",
+   "value": "1.855",
+   "unit": "D"
+  }
+ ],
+ "native": {
+  "id": "WIDE.md, FB2",
+  "label": "the molecule"
+ }
+}

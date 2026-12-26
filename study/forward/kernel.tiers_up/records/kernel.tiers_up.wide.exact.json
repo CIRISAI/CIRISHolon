@@ -1,0 +1,113 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.wide.exact",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T08:27:00+00:00",
+ "says": "On 456 pairs of waters the method of the wider space stands within 0.067 kJ/mol of the kernel's exact energies, and within 0.352 at the most.",
+ "about": {
+  "what": "instrument",
+  "name": "the wider water's method beside the kernel's exact pairs"
+ },
+ "when": "The first is a root mean square. Both are read in the minimal space STO-3G, where the kernel holds exact energies of the same pairs. Without the triples the miss is 0.428, by second order 2.457 and by the mean field 1.673. No exact pair of the wider space exists to stand against. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3aa4f7c9faf33987958661644de8c922540100cd5b4873181eab3db0489c6004"
+    },
+    "at": "CIRISAI/CIRISHolon 0c7c7b771f73eb4ab51e5c75097073b881ab1733 engine/kernel/S4B_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9d8db0afbb6165b705606088015b84fd4b5a605e2c323cca405b78e5ddeae9a6"
+    },
+    "at": "CIRISAI/CIRISHolon 0c7c7b771f73eb4ab51e5c75097073b881ab1733 engine/kernel/wide4b.mjs"
+   },
+   "how": "the program that prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "321653d3aa75d3be51faaaa2a4925ccab7810cdc66c9fa96cb69d217a31162b9"
+    },
+    "at": "CIRISAI/CIRISHolon 0c7c7b771f73eb4ab51e5c75097073b881ab1733 engine/kernel/kernel_s4b.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.wide.bits"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4c6ed1d37c68fe77344f753918d62d330f66d7d6d3a0d445fe04df6cb28ee8b2"
+    },
+    "at": "CIRISAI/CIRISHolon 0c7c7b771f73eb4ab51e5c75097073b881ab1733 engine/kernel/map5y.json"
+   },
+   "how": "the exact pairs"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.grown.visited"
+   },
+   "how": "the pairs that the walk visited, solved exactly"
+  }
+ ],
+ "wrong_if": "gate4b.mjs, run again on these bytes, reads a larger miss.",
+ "numbers": [
+  {
+   "name": "miss, root mean square",
+   "value": "0.067",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "largest miss",
+   "value": "0.352",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "without the triples",
+   "value": "0.428",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "by second order",
+   "value": "2.457",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "by the mean field",
+   "value": "1.673",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "pairs",
+   "value": "456",
+   "unit": "pairs"
+  }
+ ],
+ "native": {
+  "id": "WIDE.md, Z2",
+  "label": "the exact answers"
+ }
+}

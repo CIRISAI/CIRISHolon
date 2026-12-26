@@ -1,0 +1,94 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.wide.three",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T08:27:00+00:00",
+ "says": "Three waters in a ring, their oxygens 2.91 Å apart, hold 46.44 kJ/mol in their three pairs and 5.74 more that is in none of them.",
+ "about": {
+  "what": "model",
+  "name": "three waters solved at once in the wider space"
+ },
+ "when": "The space is aug-cc-pVDZ, declared. The third is coupled cluster's with single and double excitations, and the nuclei stand still. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3aa4f7c9faf33987958661644de8c922540100cd5b4873181eab3db0489c6004"
+    },
+    "at": "CIRISAI/CIRISHolon 0c7c7b771f73eb4ab51e5c75097073b881ab1733 engine/kernel/S4B_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9d8db0afbb6165b705606088015b84fd4b5a605e2c323cca405b78e5ddeae9a6"
+    },
+    "at": "CIRISAI/CIRISHolon 0c7c7b771f73eb4ab51e5c75097073b881ab1733 engine/kernel/wide4b.mjs"
+   },
+   "how": "the program that prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "321653d3aa75d3be51faaaa2a4925ccab7810cdc66c9fa96cb69d217a31162b9"
+    },
+    "at": "CIRISAI/CIRISHolon 0c7c7b771f73eb4ab51e5c75097073b881ab1733 engine/kernel/kernel_s4b.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.wide.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.third.always"
+   },
+   "how": "no reading of the pairs gives it"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.third.waters"
+   },
+   "how": "three waters in the minimal space"
+  }
+ ],
+ "wrong_if": "wide4b.mjs, run again on these bytes, reads another third.",
+ "numbers": [
+  {
+   "name": "the three pairs",
+   "value": "-46.44",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the third",
+   "value": "-5.74",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the oxygens apart",
+   "value": "2.91",
+   "unit": "Å"
+  }
+ ],
+ "native": {
+  "id": "WIDE.md, section 1",
+  "label": "the demo"
+ }
+}

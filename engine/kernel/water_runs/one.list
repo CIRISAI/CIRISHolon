@@ -1,0 +1,16 @@
+node run4d.mjs share 1/4
+node run4d.mjs share 2/4
+node run4d.mjs share 3/4
+node run4d.mjs share 4/4
+node run4d.mjs thirds 1/8
+node run4d.mjs thirds 2/8
+node run4d.mjs thirds 3/8
+node run4d.mjs thirds 4/8
+node run4d.mjs thirds 5/8
+node run4d.mjs thirds 6/8
+node run4d.mjs thirds 7/8
+node run4d.mjs thirds 8/8
+node run4l.mjs thirds 1/4 --places water_runs/triples_b.json --runs water_runs/triples_b
+node run4l.mjs thirds 2/4 --places water_runs/triples_b.json --runs water_runs/triples_b
+node run4l.mjs thirds 3/4 --places water_runs/triples_b.json --runs water_runs/triples_b
+node run4l.mjs thirds 4/4 --places water_runs/triples_b.json --runs water_runs/triples_b

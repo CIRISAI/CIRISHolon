@@ -10,3 +10,8 @@ pair 40101: 0.00 kJ/mol, its arms answer -0.062; 100 s
 pair 40113: 0.00 kJ/mol, its arms answer -0.187; 97 s
 pair 40125: 0.00 kJ/mol, its arms answer -0.815; 101 s
 pair 40137: 0.00 kJ/mol, its arms answer -0.031; 112 s
+pair 40149: 0.00 kJ/mol, its arms answer -0.066; 114 s
+pair 40161: 0.00 kJ/mol, its arms answer -0.000; 96 s
+pair 40173: 0.00 kJ/mol, its arms answer -0.619; 103 s
+pair 40185: 0.00 kJ/mol, its arms answer -0.438; 98 s
+pair 40197: 0.00 kJ/mol, its arms answer -0.496; 104 s

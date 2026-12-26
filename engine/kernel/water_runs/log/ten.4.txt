@@ -2,3 +2,8 @@ pair 30009: 0.00 kJ/mol, its arms answer -0.036; 120 s
 pair 30021: 0.00 kJ/mol, its arms answer -0.405; 138 s
 pair 30033: 0.00 kJ/mol, its arms answer 0.000; 113 s
 pair 30045: 0.00 kJ/mol, its arms answer -0.289; 154 s
+pair 30057: 0.00 kJ/mol, its arms answer -0.644; 120 s
+pair 30069: 0.00 kJ/mol, its arms answer -0.195; 112 s
+pair 30081: 0.00 kJ/mol, its arms answer -0.542; 135 s
+pair 30093: 0.00 kJ/mol, its arms answer -0.065; 131 s
+pair 30105: 0.00 kJ/mol, its arms answer 0.015; 127 s

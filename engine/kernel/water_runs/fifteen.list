@@ -1,0 +1,16 @@
+node water_runs/arms3/run4d.mjs shifts 1/4 --runs water_runs/arms3/runs
+node water_runs/arms3/run4d.mjs shifts 2/4 --runs water_runs/arms3/runs
+node water_runs/arms3/run4d.mjs shifts 3/4 --runs water_runs/arms3/runs
+node water_runs/arms3/run4d.mjs shifts 4/4 --runs water_runs/arms3/runs
+node water_runs/deep/deep.mjs water_runs/deep/places_g.json water_runs/deep/runs_g 5/12
+node water_runs/deep/deep.mjs water_runs/deep/places_g.json water_runs/deep/runs_g 6/12
+node water_runs/deep/deep.mjs water_runs/deep/places_g.json water_runs/deep/runs_g 7/12
+node water_runs/deep/deep.mjs water_runs/deep/places_g.json water_runs/deep/runs_g 8/12
+node water_runs/wide/runw.mjs water_runs/wide/places.json water_runs/wide/runs 9/12
+node water_runs/wide/runw.mjs water_runs/wide/places.json water_runs/wide/runs 10/12
+node water_runs/wide/runw.mjs water_runs/wide/places.json water_runs/wide/runs 11/12
+node water_runs/wide/runw.mjs water_runs/wide/places.json water_runs/wide/runs 12/12
+node water_runs/arms/run4d.mjs pairs 1/12 --runs water_runs/arms/runs
+node water_runs/arms/run4d.mjs pairs 2/12 --runs water_runs/arms/runs
+node water_runs/arms/run4d.mjs pairs 3/12 --runs water_runs/arms/runs
+node water_runs/arms/run4d.mjs pairs 4/12 --runs water_runs/arms/runs

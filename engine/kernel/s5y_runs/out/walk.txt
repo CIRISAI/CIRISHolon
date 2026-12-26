@@ -1,0 +1,14 @@
+one round: k_column(5,29.5,10.22,10), 600 molecules under law 3, 10 ps at 500 K and 10 ps at 300 K in a bath of 0.05 ps, then 10 frames a picosecond apart
+  the walk stands 30 ps: -13.57 kJ/mol a molecule at 300 K in the frames' mean, no two oxygens under 2.29 angstrom
+  60 of the frames' 34355 pairs under 6 angstrom, 12 a shell, seed 14
+  60 pairs solved by kernel_s4p.wasm, sha-256 4e93ac2886b476d0, in 87 s by 2 processes
+  the law's energy, the field without its cut, less the exact one:
+  oxygens 0 to 2.75 angstrom apart: 12 pairs, -10.9 kJ/mol in the mean; the law within 0.366, -0.065 in the mean; law 2 within 5.378
+  oxygens 2.75 to 3.1 angstrom apart: 12 pairs, -12.7 kJ/mol in the mean; the law within 0.340, -0.085 in the mean; law 2 within 1.370
+  oxygens 3.1 to 3.6 angstrom apart: 12 pairs, -4.1 kJ/mol in the mean; the law within 0.286, -0.007 in the mean; law 2 within 0.959
+  oxygens 3.6 to 4.5 angstrom apart: 12 pairs, -0.4 kJ/mol in the mean; the law within 0.132, 0.100 in the mean; law 2 within 0.162
+  oxygens 4.5 to 6 angstrom apart: 12 pairs, -0.2 kJ/mol in the mean; the law within 0.085, 0.034 in the mean; law 2 within 0.061
+  FY4: the law stood within 0.267 kJ/mol rms of the 60 pairs before it saw them, the largest miss 0.78; the bar is 0.61, a quarter of kT; law 2 reads them within 2.520, the largest miss 13.50
+  the fit before: 456 pairs; rate 0.5 a bohr, ridge 1e-7; the weighted error 0.247 kJ/mol at the pairs, 0.433 on each pair left out
+  the fit now: 516 pairs; rate 0.5 a bohr, ridge 1e-7; the weighted error 0.242 kJ/mol at the pairs, 0.408 on each pair left out
+  the map is in pairs.json, for the example map5y with --pairs and --source 1

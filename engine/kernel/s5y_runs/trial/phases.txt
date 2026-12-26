@@ -1,0 +1,48 @@
+the phases of this water on trial, at no pressure: a copy of the S5x module whose term reads the function of form.mjs, all 456 pairs; one run a line; the step 2.5 fs
+
+ice, a column of 5 cells, 600 molecules, 22.7 angstrom, two free ends, 60 ps in a bath: every 10 ps the energy in kJ/mol a molecule, then the share within 1 angstrom of its place, of the middle half and of the whole, then the density of the middle half in g/cm3
+  100 K: 10: -36.91 1.00/1.00 0.88 | 20: -36.83 1.00/0.99 0.87 | 30: -36.81 1.00/1.00 0.88 | 40: -36.84 1.00/1.00 0.87 | 50: -36.85 1.00/0.99 0.87 | 60: -36.83 1.00/1.00 0.87  (4.93 ms a step)
+  120 K: 10: -36.39 1.00/0.99 0.88 | 20: -36.28 1.00/1.00 0.87 | 30: -36.26 1.00/1.00 0.87 | 40: -36.25 1.00/1.00 0.87 | 50: -36.21 1.00/1.00 0.87 | 60: -36.25 1.00/1.00 0.87  (4.90 ms a step)
+  140 K: 10: -35.83 1.00/0.99 0.88 | 20: -35.65 1.00/1.00 0.87 | 30: -35.68 1.00/1.00 0.87 | 40: -35.69 1.00/1.00 0.87 | 50: -35.68 1.00/1.00 0.87 | 60: -35.70 1.00/0.99 0.87  (4.94 ms a step)
+  160 K: 10: -35.29 1.00/1.00 0.88 | 20: -35.06 1.00/1.00 0.87 | 30: -35.04 1.00/1.00 0.87 | 40: -35.01 1.00/0.99 0.87 | 50: -35.07 1.00/1.00 0.87 | 60: -35.04 1.00/1.00 0.87  (4.93 ms a step)
+  180 K: 10: -34.66 1.00/0.97 0.88 | 20: -34.39 1.00/0.99 0.87 | 30: -34.39 1.00/0.99 0.87 | 40: -34.42 1.00/1.00 0.87 | 50: -34.38 1.00/1.00 0.87 | 60: -34.41 1.00/0.99 0.87  (4.96 ms a step)
+  200 K: 10: -34.04 1.00/1.00 0.88 | 20: -33.70 1.00/0.99 0.87 | 30: -33.70 1.00/0.97 0.87 | 40: -33.73 1.00/1.00 0.87 | 50: -33.71 1.00/1.00 0.87 | 60: -33.72 1.00/0.99 0.87  (4.94 ms a step)
+  220 K: 10: -33.41 1.00/0.99 0.88 | 20: -32.90 1.00/0.96 0.87 | 30: -32.92 1.00/0.98 0.87 | 40: -32.91 1.00/0.98 0.87 | 50: -32.88 1.00/0.95 0.87 | 60: -32.85 1.00/0.96 0.87  (4.96 ms a step)
+  240 K: 10: -32.63 1.00/0.89 0.87 | 20: -31.97 1.00/0.94 0.87 | 30: -31.98 1.00/0.93 0.87 | 40: -31.79 0.99/0.91 0.87 | 50: -31.80 1.00/0.88 0.87 | 60: -31.64 1.00/0.87 0.87  (5.26 ms a step)
+  260 K: 10: -31.73 0.98/0.77 0.87 | 20: -31.03 1.00/0.84 0.87 | 30: -30.76 1.00/0.78 0.87 | 40: -30.32 0.89/0.70 0.87 | 50: -29.73 0.67/0.42 0.87 | 60: -29.26 0.29/0.27 0.87  (4.89 ms a step)
+  280 K: 10: -30.81 1.00/0.71 0.87 | 20: -28.63 0.98/0.54 0.87 | 30: -27.27 0.42/0.18 0.87 | 40: -25.85 0.02/0.05 0.87 | 50: -24.11 0.52/0.02 0.87 | 60: -22.14 0.28/0.00 0.85  (5.01 ms a step)
+
+ice whose two ends of 14 angstrom were held at 285 K for 20 ps with the middle at 100 K, a column of 8 cells, 960 molecules, then all at one temperature: the potential energy a molecule, the temperature, the ends, and the share of four neighbours in 16 layers from end to end
+T 230, ends at 285 K: -31.37 kJ/mol, 197 K, -22.0 to 71.5; .00 .00 .00 .00 .40 .90 .00 .00 .00 .00 .00 .00 .98 .50 .03 .00
+  even: -30.27 kJ/mol, 230 K, -5.5 to 72.1; .00 .41 .75 .99 .98 .92 .97 .98 .95 .96 .00 .94 .78 .41 .00 .00
+  20 ps: -30.64 kJ/mol, 229 K, 0.0 to 63.7; .33 .79 .85 .97 .00 .98 .97 .98 .00 .97 .00 .00 .00 .93 .61 .28
+  40 ps: -31.10 kJ/mol, 230 K, -0.2 to 63.2; .45 .62 .88 .98 .00 .00 .00 .00 .97 .00 .93 .00 .95 .90 .64 .48
+  60 ps: -31.32 kJ/mol, 231 K, 0.4 to 62.6; .56 .65 .97 .00 .98 .98 .00 .00 .98 .95 .97 .00 .00 .80 .56 .55
+  80 ps: -31.57 kJ/mol, 231 K, 0.2 to 62.9; .61 .87 .93 .00 .98 .98 .95 .98 .00 .00 .00 .00 .00 .88 .78 .53
+  100 ps: -31.42 kJ/mol, 229 K, -0.0 to 62.3; .52 .71 .97 .97 .00 .00 .00 .98 .98 .97 .00 .97 .00 .00 .76 .33
+T 245, ends at 285 K: -31.37 kJ/mol, 197 K, -22.0 to 71.5; .00 .00 .00 .00 .40 .90 .00 .00 .00 .00 .00 .00 .98 .50 .03 .00
+  even: -29.82 kJ/mol, 246 K, -2.8 to 66.7; .14 .44 .83 .93 .00 .00 .00 .95 .98 .97 .94 .00 .92 .60 .37 .24
+  20 ps: -30.03 kJ/mol, 244 K, -1.1 to 63.4; .26 .57 .77 .85 .93 .00 .00 .00 .95 .98 .00 .00 .93 .87 .52 .28
+  40 ps: -30.14 kJ/mol, 246 K, -1.1 to 63.7; .41 .48 .81 .98 .00 .97 .98 .95 .00 .98 .98 .95 .98 .92 .58 .38
+  60 ps: -30.25 kJ/mol, 245 K, -0.6 to 64.3; .41 .54 .86 .95 .97 .00 .97 .97 .00 .97 .93 .97 .97 .81 .53 .26
+  80 ps: -30.22 kJ/mol, 246 K, -1.0 to 64.0; .39 .60 .85 .90 .00 .00 .00 .98 .98 .00 .97 .00 .00 .93 .63 .25
+  100 ps: -30.47 kJ/mol, 246 K, -0.5 to 63.7; .51 .49 .92 .87 .93 .98 .97 .00 .90 .00 .97 .00 .95 .79 .48 .24
+  120 ps: -30.30 kJ/mol, 245 K, -1.1 to 63.4; .33 .64 .89 .98 .97 .00 .97 .93 .90 .93 .97 .00 .97 .81 .49 .44
+
+the liquid, 600 molecules melted at 300 K, 20 ps of wait and 40 read at each: the energy with the kinetic part, the density of the middle half, the molecules past the slab's ends
+melt 300 K: E -12.420 kJ/mol a molecule, middle 0.753 g/cm3, 11 of 600 far out, four neighbours 0.24
+285 K: E -10.117 kJ/mol a molecule, middle 0.650 g/cm3, 45 of 600 far out, four neighbours 0.25
+270 K: E -12.749 kJ/mol a molecule, middle 0.737 g/cm3, 52 of 600 far out, four neighbours 0.30
+260 K: E -14.203 kJ/mol a molecule, middle 0.744 g/cm3, 38 of 600 far out, four neighbours 0.36
+250 K: E -16.326 kJ/mol a molecule, middle 0.781 g/cm3, 48 of 600 far out, four neighbours 0.46
+240 K: E -18.253 kJ/mol a molecule, middle 0.793 g/cm3, 46 of 600 far out, four neighbours 0.51
+220 K: E -21.204 kJ/mol a molecule, middle 0.815 g/cm3, 44 of 600 far out, four neighbours 0.65
+
+two zones of 8 angstrom at the two ends of the ice, a column of 5 cells, and the column between them, all at 150 K, the bath off: what the zones give and the column does not keep, the slope in time of the two heats less the column's energy over 40 ps, by the time over which a zone is reset; read on kernel_s5y.wasm under law 3
+reset over 0.0025 ps: 16.644 +- 0.060 kJ/mol a ps
+reset over 0.05 ps: 0.257 +- 0.027 kJ/mol a ps
+reset over 0.2 ps: -0.011 +- 0.020 kJ/mol a ps
+reset over 0.5 ps: 0.017 +- 0.017 kJ/mol a ps
+the same column of TIP3P's ice of the bench, law 0, a side of 21.657 and a rise of 7.998 angstrom; engine/kernel/rowgate5y.mjs --zones 0.0025,0.2 --law 0
+reset over 0.0025 ps: 14.675 +- 0.049 kJ/mol a ps
+reset over 0.2 ps: 0.010 +- 0.013 kJ/mol a ps

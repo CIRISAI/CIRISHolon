@@ -34,6 +34,10 @@
 //!
 //! S5x (`engine/kernel/briefs/CROSSING.md`, B5) is here at two places: the pass takes the row of kind 6 after a
 //! pair's site pairs, and `table_refused` reads its rules. The rest of it is the child modules [`cross`] and [`fit5`].
+//!
+//! S5y (`engine/kernel/briefs/GROWN.md`, B5) is here at the same two places: the pass takes the row of kind 7 where
+//! kind 6 stands under law 2, and `table_refused` reads its rules. The rest of it is the child modules [`poly5`] and
+//! [`fit5y`].
 
 use crate::nucleus3::fnv_bytes;
 use holon_chem::scalar::{Dd, Scalar};
@@ -59,6 +63,12 @@ pub mod fit5;
 // S5x (kernel/briefs/CROSSING.md): the crossing, a term on a pair of molecules, its row and its calls. A child
 // module, as the law is.
 pub mod cross;
+// S5y (kernel/briefs/GROWN.md, B3): the fit of the contact's function from the map of solved pairs. It reads none of
+// the fields below.
+pub mod fit5y;
+// S5y (kernel/briefs/GROWN.md): the contact's function, a term on a pair of molecules, its row and its calls. A child
+// module, as the crossing is.
+pub mod poly5;
 // S5w (Amendment 26): the window on the folded cube. A child module, so that it reads and writes the fields
 // below as `$m_walk_*` reads and writes the kernel's memory.
 mod walk;
@@ -1050,6 +1060,8 @@ struct Law {
     seam: [Option<[f64; 6]>; 3],
     /// Kind 6: its row, its rule and its table (CROSSING.md, B5).
     cross: Option<Box<cross::Served>>,
+    /// Kind 7: its row and its numbers (GROWN.md, B5).
+    poly: Option<Box<poly5::Served>>,
 }
 
 /// SPEC_S5 sections 2 to 7 in Rust.
@@ -1164,6 +1176,9 @@ pub struct Mirror {
     pub laws: law::Laws,
     /// The crossing's words, its table, the fit's constants and the map (`engine/kernel/briefs/CROSSING.md`, B1).
     pub cross: cross::Cross,
+    /// The words of the contact's function, its table, its fit's constants and work, and the map of solved pairs
+    /// (`engine/kernel/briefs/GROWN.md`, B2).
+    pub poly: poly5::Poly,
 }
 
 /// The referee's readings of Amendment 21 item 8.
@@ -1396,6 +1411,7 @@ impl Mirror {
             dt5: DT5,
             laws: law::Laws::new(),
             cross: cross::Cross::new(),
+            poly: poly5::Poly::default(),
             inlist: vec![false; N_CAP * N_CAP],
             listed_at: vec![[0.0; 3]; N_CAP],
             report: Report::default(),
@@ -1524,8 +1540,8 @@ impl Mirror {
     }
 
     /// `m_init`'s table refusal: not exactly one row of each kind 1 to 4, COULOMB_SF's `p1` and LJ_SF's `p2`
-    /// differing, a row of kind 5 that fails a rule of LAW.md's B5 item 2, or a row of kind 6 that fails one of
-    /// CROSSING.md's. A row of another kind is ignored.
+    /// differing, a row of kind 5 that fails a rule of LAW.md's B5 item 2, a row of kind 6 that fails one of
+    /// CROSSING.md's, or a row of kind 7 that fails one of GROWN.md's. A row of another kind is ignored.
     fn table_refused(&self) -> bool {
         let rows: Vec<TermRow> = (0..8).map(|i| self.term_row(i)).collect();
         for kind in [COULOMB_SF, LJ_SF, WALL, BATH] {
@@ -1533,7 +1549,10 @@ impl Mirror {
                 return true;
             }
         }
-        self.row_of(COULOMB_SF).p[1] != self.row_of(LJ_SF).p[2] || self.seam_rows_bad() || self.cross_rows_bad()
+        self.row_of(COULOMB_SF).p[1] != self.row_of(LJ_SF).p[2]
+            || self.seam_rows_bad()
+            || self.cross_rows_bad()
+            || self.poly_rows_bad()
     }
 
     /// A row applies to a site pair iff `{ta, tb}` is `{sa, sb}` unordered, or both are -1.
@@ -1570,6 +1589,7 @@ impl Mirror {
             k_wall: wall.p[0],
             seam: self.seam_slots(),
             cross: self.crossing(),
+            poly: self.grown(),
         }
     }
 
@@ -2602,6 +2622,17 @@ impl Mirror {
                     let sites = |m: usize| [self.r5[3 * m], self.r5[3 * m + 1], self.r5[3 * m + 2]];
                     let sh = [shift[0], shift[1]];
                     let (e, size) = cross::x_term(x, &sites(i), &sites(j), sh, out, &mut fi, &mut fj);
+                    if !out {
+                        self.epot5 = self.epot5 + e;
+                        asum_step = asum_step + size;
+                    }
+                    u = u + e;
+                }
+                // kind 7 (GROWN.md, B5): the contact's function, in the place of the crossing
+                if let Some(y) = law.poly.as_deref().filter(|_| (ns_i, ns_j) == (3, 3)) {
+                    let sites = |m: usize| [self.r5[3 * m], self.r5[3 * m + 1], self.r5[3 * m + 2]];
+                    let sh = [shift[0], shift[1]];
+                    let (e, size) = poly5::y_term(y, &sites(i), &sites(j), sh, out, &mut fi, &mut fj);
                     if !out {
                         self.epot5 = self.epot5 + e;
                         asum_step = asum_step + size;

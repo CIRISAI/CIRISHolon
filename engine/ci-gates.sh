@@ -690,6 +690,23 @@ cargo run -q --release -p holon-kernel-ref --example map5x -- --pairs kernel/map
   && ok "the kernel, S5x: the committed kernel_s5x.wasm meets the referee's pins (pins5x.sha256; S5x 8 gates, T9 a quiet-machine run)" \
   || no "the kernel, S5x: the committed kernel_s5x.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example map5x -- --pairs kernel/map4p.json; cargo run --release -p holon-kernel-ref --example pin5x; cd kernel; sha256sum -c pins5x.sha256; node gate5x.mjs --no-cost)"
 
+# S5y (2026-12-26, build mode; kernel/briefs/GROWN.md): the law grown where its walk goes. One function of a hydrogen's
+# contact with an oxygen, added over a pair's four contacts, holds all that the field and the walls leave, and y_fit
+# forms its 136 numbers from 456 pairs of waters and files record 3 of the law's bank. grow5y.mjs closes the loop: a
+# walk, the pairs it visits, their exact answers by kernel_s4p.wasm, the next law. A build, with no stake
+# (kernel/S5Y_RESULTS.md; standard/registry/kernel.water_grown.json). The referee's Y0 is in the holon-kernel-ref tests
+# above. map5y writes src_s5y/9r_map5y.wat from the pairs S4p solved (kernel/map5y.json) and pin5y writes pins5y.json,
+# both again; pins5y.sha256 holds the pins, every fragment the module joins, and the module, kernel_s5y.wasm, which
+# kernel/build_s5y.sh builds: 287,876 bytes, 1,387 pages. gate5y.mjs reads Y1 to Y7, S5x's gate on this module among
+# them; Y8, the cost, is a quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example map5y -- --pairs kernel/map5y.json 2>/dev/null >/dev/null \
+  && cargo run -q --release -p holon-kernel-ref --example pin5y 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5y.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate5y.mjs --no-cost 2>/dev/null | grep -q '^S5y kernel gates: 7/7 (2369 records; '); } \
+  && ok "the kernel, S5y: the committed kernel_s5y.wasm meets the referee's pins (pins5y.sha256; S5y 7 gates, Y8 a quiet-machine run)" \
+  || no "the kernel, S5y: the committed kernel_s5y.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example map5y -- --pairs kernel/map5y.json; cargo run --release -p holon-kernel-ref --example pin5y; cd kernel; sha256sum -c pins5y.sha256; node gate5y.mjs --no-cost)"
+
 # The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
 # by digest; standard/registry/kernel.stake_s5r.json, kernel.stake_s5m.json and kernel.stake_s5w.json name these). A kernel stake is the
 # last section of SCAFFOLD.md at its freeze commit, and an amendment the last section of kernel/SPEC_S5.md at its

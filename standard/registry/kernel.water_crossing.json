@@ -363,7 +363,6 @@
     "Any constant of ice or of the liquid. No bench is run under record 2."
   ],
   "owed": [
-    "A law fitted on pairs that its own walk visits, whose force a step of 2.5 fs can follow (briefs/GROWN.md).",
-    "The bench under a law from the tiers below: the heat capacities, the diffusivities and the front."
+    "The bench under a law from the tiers below: the heat capacities, the diffusivities and the front. It goes to the law grown on the pairs of its own walk (kernel.water_grown)."
   ]
 }

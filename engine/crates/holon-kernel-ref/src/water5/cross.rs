@@ -118,7 +118,7 @@ pub struct Served {
     pub exp: fn(f64) -> f64,
 }
 
-fn floored(x: f64) -> f64 {
+pub(super) fn floored(x: f64) -> f64 {
     if x < FLOOR {
         FLOOR
     } else {
@@ -126,7 +126,7 @@ fn floored(x: f64) -> f64 {
     }
 }
 
-fn cross(a: [f64; 3], b: [f64; 3]) -> [f64; 3] {
+pub(super) fn cross(a: [f64; 3], b: [f64; 3]) -> [f64; 3] {
     [(a[1] * b[2]) - (a[2] * b[1]), (a[2] * b[0]) - (a[0] * b[2]), (a[0] * b[1]) - (a[1] * b[0])]
 }
 
@@ -404,8 +404,9 @@ fn x_contact(
 pub struct Cross {
     refusals: i32,
     why: i32,
-    fitted: i32,
-    argmin: i32,
+    /// `poly5` reads the first and lays the second.
+    pub(super) fitted: i32,
+    pub(super) argmin: i32,
     /// `$XTAB5`, `$XCON5` and `$XMAP5`; zero in a module that holds no map. The gate writes into them.
     pub tab: Vec<u8>,
     pub con: Vec<u8>,

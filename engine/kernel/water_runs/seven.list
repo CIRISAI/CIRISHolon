@@ -1,0 +1,4 @@
+node water_runs/past/lanes.mjs a
+node run4l.mjs pairs 1/2 --places water_runs/pairs_p.json --runs water_runs/pairs_p
+node water_runs/past/lanes.mjs b
+node run4l.mjs pairs 2/2 --places water_runs/pairs_p.json --runs water_runs/pairs_p

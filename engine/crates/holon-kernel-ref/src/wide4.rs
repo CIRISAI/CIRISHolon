@@ -62,6 +62,9 @@
 //! are these coefficients on the Hermite integrals `R` of `hermite`, `R(0, 0, 0)` being `F_0`. With `K2 / p` in each
 //! pair the repulsion of two of them is `R` times `sqrt(1 / (p + q))` at the exponent `p q / (p + q)`.
 //!
+//! **The limits** are a field of `Wide4`: `S4B` where none is named, and `S4C` for S4w's second module
+//! (`kernel/briefs/DEEP.md`, Brief 28), whose text is `src_s4c/`. The sizes above are S4b's.
+//!
 //! **The codes.** 1 and 2 the words, 3 the side, 4 the place, 5 no electron, 7 a pivot of the overlap under 1e-8, 9
 //! no shape in 12 steps, 11 past a limit or an odd electron, 12 a mean field and 13 amplitudes not settled in 100
 //! steps.
@@ -72,7 +75,7 @@ use crate::closed3::Closed3;
 use crate::exact4::lanes::V2;
 use crate::exact4::{CLOSE, PIVOT};
 
-/// The limits: sides, nuclei of a side, nuclei, functions, filled orbitals, empty ones, the two together.
+/// The limits: sides, nuclei of a side, nuclei; then S4b's: functions, filled orbitals, empty ones, the two together.
 pub const SIDES: usize = 3;
 pub const SIDE: usize = 10;
 pub const NUCLEI: usize = 30;
@@ -86,6 +89,28 @@ pub const SHELLS: usize = 70;
 pub const BLOCKS: usize = 1248;
 /// The most numbers of stage 1: five oxygens of aug-cc-pVDZ on one spot would have 117,842.
 pub const ROOM: usize = 120_000;
+/// The limits of a tier's solves, each as the constants above name it.
+#[derive(Clone, Copy, Debug)]
+pub struct Limits {
+    pub functions: usize,
+    pub filled: usize,
+    pub empty: usize,
+    pub active: usize,
+    pub shells: usize,
+    pub blocks: usize,
+    pub room: usize,
+}
+pub const S4B: Limits = Limits {
+    functions: FUNCTIONS,
+    filled: FILLED,
+    empty: EMPTY,
+    active: ACTIVE,
+    shells: SHELLS,
+    blocks: BLOCKS,
+    room: ROOM,
+};
+/// S4w's second module: one water's electrons in the functions of three leave 118 empty and one frozen.
+pub const S4C: Limits = Limits { empty: 118, active: 122, ..S4B };
 /// The steps a mean field takes at the most, and the steps it combines.
 pub const STEPS: i32 = 100;
 pub const RING: usize = 8;
@@ -632,6 +657,8 @@ pub struct Wide4 {
     len: [usize; 8],
     amped: bool,
     pub work: Work,
+    /// What bounds a solve.
+    pub limits: Limits,
     // the mean field: Cholesky's factor by panels, the one-electron numbers, the density, square and as a triangle
     // with a pair of two functions twice, the repulsion's two parts, the matrix, the rings of matrices and residuals
     low: Vec<f64>,
@@ -669,6 +696,11 @@ fn clear(v: &mut Vec<f64>, n: usize) {
 
 impl Wide4 {
     pub fn new() -> Wide4 {
+        Wide4::within(S4B)
+    }
+
+    /// A tier with other limits.
+    pub fn within(limits: Limits) -> Wide4 {
         let mut k = Wide4 {
             head: Head::default(),
             basis: 1,
@@ -687,7 +719,7 @@ impl Wide4 {
             zs: [0; NUCLEI],
             r: [0.0; 3 * NUCLEI],
             shells: 0,
-            sh: vec![[0; 3]; SHELLS],
+            sh: vec![[0; 3]; limits.shells],
             n: 0,
             st: 0,
             n4: 0,
@@ -697,9 +729,9 @@ impl Wide4 {
             v: 0,
             sp: 0,
             blocks: 0,
-            bl: vec![[0; 3]; BLOCKS],
-            pr: vec![[NONE; 2]; BLOCKS],
-            map: vec![NONE; 50 * BLOCKS],
+            bl: vec![[0; 3]; limits.blocks],
+            pr: vec![[NONE; 2]; limits.blocks],
+            map: vec![NONE; 50 * limits.blocks],
             rows: vec![],
             one: vec![],
             two: vec![],
@@ -708,7 +740,8 @@ impl Wide4 {
             g: vec![],
             len: [0; 8],
             amped: false,
-            work: Work::new(),
+            work: Work::within([limits.filled, limits.empty]),
+            limits,
             low: vec![],
             core: vec![],
             d: vec![],
@@ -911,7 +944,7 @@ impl Wide4 {
                 }
                 let [first, many] = self.of[self.basis][if z > 1 { 1 } else { 0 }];
                 for k in first..first + many {
-                    if s < SHELLS {
+                    if s < self.limits.shells {
                         self.sh[s] = [m, k, n];
                     }
                     s += 1;
@@ -932,12 +965,13 @@ impl Wide4 {
         self.w = row(n);
         self.nf = if self.basis == 1 { heavy } else { 0 };
         let full = (e / 2) - self.nf.min(e / 2);
+        let most = &self.limits;
         if ((e & 1) == 1)
-            || (s > SHELLS)
-            || (n > FUNCTIONS)
-            || (full > FILLED)
-            || (n > ((full + EMPTY) + self.nf))
-            || (n > (ACTIVE + self.nf))
+            || (s > most.shells)
+            || (n > most.functions)
+            || (full > most.filled)
+            || (n > ((full + most.empty) + self.nf))
+            || (n > (most.active + self.nf))
         {
             return 11;
         }
@@ -1022,7 +1056,7 @@ impl Wide4 {
                 let key = ((65 * kind) + 64) - nr;
                 let p = many[key];
                 many[key] += 1;
-                self.pr[p / 2][p & 1] = (SHELLS * a) + b;
+                self.pr[p / 2][p & 1] = (self.limits.shells * a) + b;
                 if (p & 1) == 0 {
                     self.bl[p / 2] = [kind, nr, 0];
                 }
@@ -1058,7 +1092,7 @@ impl Wide4 {
             }
             return;
         }
-        let (a, b) = (self.pr[block][lane] / SHELLS, self.pr[block][lane] % SHELLS);
+        let (a, b) = (self.pr[block][lane] / self.limits.shells, self.pr[block][lane] % self.limits.shells);
         let ([ca, ka, fa], [cb, kb, fb]) = (self.sh[a], self.sh[b]);
         let ([la, nca, na, xa], [lb, ncb, nb, xb]) = (self.kept[ka], self.kept[kb]);
         let (wa, wb) = (MANY[la], MANY[lb]);
@@ -1945,6 +1979,23 @@ impl Wide4 {
         ret
     }
 
+    /// `w_solve`, S4w's: the three sides alone by the mean field, for the starts; then alone, two by two and all
+    /// together, each in the functions of the three, to `reach`. The export takes the reach that stands.
+    pub fn deep_third(&mut self, reach: u32) -> i32 {
+        if self.head.electrons == 0 {
+            return self.refuse(5, 0);
+        }
+        if self.solves(&[[1, 1], [2, 2], [4, 4]], 0) == 0 {
+            return 0;
+        }
+        let ret = self.solves(&[[7, 1], [7, 2], [7, 4], [7, 3], [7, 5], [7, 6], [7, 7]], reach);
+        if ret == 1 {
+            let e = self.head.energy;
+            self.head.third = (((((e[6] - e[3]) - e[4]) - e[5]) + e[0]) + e[1]) + e[2];
+        }
+        ret
+    }
+
     /// `t_bend`: side 0 in fields of `2^-7` along each axis and against it, then at rest, no further than CCSD.
     pub fn bend(&mut self) -> i32 {
         if self.count[0] == 0 {
@@ -2238,6 +2289,7 @@ pub enum Call {
     Init(char),
     Atom(char, At),
     Solve(char, i32),
+    Deep,
     Bend,
     Bent([i32; 4], [f64; 2]),
 }
@@ -2276,6 +2328,18 @@ pub fn ring() -> Vec<At> {
         }
     }
     out
+}
+
+/// Three of hydrogen's pairs, each 1.4 bohr long, a side each. No plane holds two of them.
+pub fn three_pairs() -> Vec<At> {
+    vec![
+        (0, 1, 1, [0.0, 0.0, 0.0]),
+        (0, 1, 1, [0.6, 0.4, 1.2]),
+        (1, 1, 1, [4.0, 0.3, 0.7]),
+        (1, 1, 1, [4.4, 1.5, 1.3]),
+        (2, 1, 1, [0.5, 4.5, -0.7]),
+        (2, 1, 1, [-0.7, 4.9, -0.1]),
+    ]
 }
 
 /// A molecule or more on their sides, from a tier's `init` to its solve.
@@ -2423,6 +2487,37 @@ pub fn scripts() -> Vec<(&'static str, Vec<Call>)> {
     out
 }
 
+/// The scripts of `kernel/briefs/DEEP.md`, B3, on S4w's second module.
+pub fn scripts_w() -> Vec<(&'static str, Vec<Call>)> {
+    use Call::*;
+    let near = |m: &[At]| -> Vec<Call> { m.iter().map(|&n| Atom('t', n)).collect() };
+    let mut out = Vec::new();
+    // three of hydrogen's pairs in aug-cc-pVDZ and three waters in STO-3G, at every reach past the mean field
+    for (name, basis, m) in [("three", 1, three_pairs()), ("ring", 0, ring())] {
+        let mut c = vec![Basis(basis)];
+        c.extend(near(&m));
+        c.extend([Reach(1), Deep, Reach(2), Deep, Reach(3), Deep]);
+        out.push((name, c));
+    }
+    // no nucleus, 5; two sides, whose third has no electron, 5; a lone hydrogen on it, 11; a field without an end, 12
+    let m = three_pairs();
+    let mut c = vec![Basis(0), Deep];
+    c.extend(near(&m[..4]));
+    c.push(Deep);
+    c.extend(near(&m[4..5]));
+    c.push(Deep);
+    c.extend(near(&m[5..]));
+    c.extend([Field([0.0, 0.0, f64::INFINITY, 0.0, 0.0, 0.0]), Deep]);
+    // two pairs across each other in 1/64 of a bohr, 7
+    c.push(Init('t'));
+    let r = [[0.0078125, 0.0], [-0.0078125, 0.0], [0.0, 0.0078125], [0.0, -0.0078125]];
+    c.extend((0..4).map(|i| Atom('t', ((i / 2) as i32, 1, 1, [r[i][0], r[i][1], 0.0]))));
+    c.extend(near(&hydrogen(2, [6.0, 0.0, 0.0])));
+    c.push(Deep);
+    out.push(("refuse", c));
+    out
+}
+
 /// Run one call; one that returns nothing has 0 in its record.
 pub fn run(k: &mut Wide4, c: Call) -> i32 {
     match c {
@@ -2447,6 +2542,7 @@ pub fn run(k: &mut Wide4, c: Call) -> i32 {
         Call::Solve('e', _) => k.solve_one(),
         Call::Solve('p', depth) => k.solve_pair(depth),
         Call::Solve(..) => k.solve_three(),
+        Call::Deep => k.deep_third(k.reach),
         Call::Bend => k.bend(),
         Call::Bent(n, x) => k.bent(n[0], n[1], n[2], n[3], x[0], x[1]),
     }
@@ -2494,6 +2590,7 @@ fn call_json(c: Call) -> String {
         Call::Atom(t, (s, z, a, r)) => format!("[\"{t}_atom\",{s},{z},{a},{}]", three(r)),
         Call::Solve('p', depth) => format!("[\"p_solve\",{depth}]"),
         Call::Solve(t, _) => format!("[\"{t}_solve\"]"),
+        Call::Deep => "[\"w_solve\"]".to_string(),
         Call::Bend => "[\"t_bend\"]".to_string(),
         Call::Bent(n, x) => format!("[\"e_bent\",{},{},{},{},{},{}]", n[0], n[1], n[2], n[3], hex(x[0]), hex(x[1])),
     }
@@ -2501,7 +2598,12 @@ fn call_json(c: Call) -> String {
 
 /// A script's records, one after every call.
 pub fn records(calls: &[Call]) -> String {
-    let mut k = Wide4::new();
+    records_in(S4B, calls)
+}
+
+/// The same within other limits.
+pub fn records_in(limits: Limits, calls: &[Call]) -> String {
+    let mut k = Wide4::within(limits);
     let list: Vec<String> = calls
         .iter()
         .map(|&c| {
@@ -2514,7 +2616,11 @@ pub fn records(calls: &[Call]) -> String {
 
 /// `engine/kernel/pins4b.json` from the records of every script.
 pub fn pins_json(records: &[String]) -> String {
-    let all = scripts();
+    pins_of(&scripts(), records)
+}
+
+/// The object of some scripts and their records: a script's name with its records, then `"calls"`.
+pub fn pins_of(all: &[(&'static str, Vec<Call>)], records: &[String]) -> String {
     let mut out = String::from("{\n");
     for ((name, _), r) in all.iter().zip(records) {
         out.push_str(&format!("\"{name}\":[\n{r}\n],\n"));

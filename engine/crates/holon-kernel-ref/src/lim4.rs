@@ -104,16 +104,21 @@
 //! - **5**: none.
 //! - **7**, `b`: `o nk4 v4` numbers, from reach 1 on.
 //!
-//! **The codes.** S4b's 1 to 5, 7, 9, 11 and 12, and 14 past 1,536 columns.
+//! **The codes.** S4b's 1 to 5, 7, 9, 11 and 12, and 14 past the columns' limit.
+//!
+//! **The limits** are a field of `Lim4`: `S4L` where none is named, and `S4W` for tier S4w (`kernel/briefs/DEEP.md`,
+//! Brief 28), whose text is `src_s4w/`. The sizes above are S4l's. No limit moves a bit of a solve that passes none.
 
 use crate::atom4::exp_k;
 use crate::closed3::Closed3;
 use crate::exact4::lanes::V2;
 use crate::exact4::{CLOSE, PIVOT};
 use crate::wide4::{panel, place, product, row, Shell};
-pub use crate::wide4::{bond, clock, hydrogen, ring, water, At, KNOTS, NONE, NUCLEI, RING, SIDE, SIDES, STEPS};
+pub use crate::wide4::{
+    bond, clock, hydrogen, ring, three_pairs, water, At, KNOTS, NONE, NUCLEI, RING, SIDE, SIDES, STEPS,
+};
 
-/// The limits: functions, filled orbitals, empty ones, the two together. The sides and their nuclei are S4b's.
+/// S4l's limits: functions, filled orbitals, empty ones, the two together. The sides and their nuclei are S4b's.
 pub const FUNCTIONS: usize = 184;
 pub const FILLED: usize = 12;
 pub const EMPTY: usize = 179;
@@ -124,8 +129,42 @@ pub const SHELLS: usize = 70;
 pub const BLOCKS: usize = 1250;
 /// The most numbers of stage 1: four oxygens of aug-cc-pVTZ on one spot, 184 functions, have 402,024.
 pub const ROOM: usize = 420_000;
-/// The most columns of the repulsion, of the density's factor, and of the repulsion in one product.
+/// The most columns of the repulsion.
 pub const COLUMNS: usize = 1536;
+/// The limits of a tier's solves, each as the constants above name it.
+#[derive(Clone, Copy, Debug)]
+pub struct Limits {
+    pub functions: usize,
+    pub filled: usize,
+    pub empty: usize,
+    pub active: usize,
+    pub shells: usize,
+    pub blocks: usize,
+    pub room: usize,
+    pub columns: usize,
+}
+pub const S4L: Limits = Limits {
+    functions: FUNCTIONS,
+    filled: FILLED,
+    empty: EMPTY,
+    active: ACTIVE,
+    shells: SHELLS,
+    blocks: BLOCKS,
+    room: ROOM,
+    columns: COLUMNS,
+};
+/// S4w's: three waters in aug-cc-pVTZ, 276 functions, of which one water's electrons leave 271 empty and one frozen.
+pub const S4W: Limits = Limits {
+    functions: 276,
+    filled: 12,
+    empty: 271,
+    active: 275,
+    shells: 93,
+    blocks: 2193,
+    room: 905_000,
+    columns: 2048,
+};
+/// The most columns of the density's factor, and of the repulsion in one product.
 pub const RANK: usize = 32;
 pub const TURN: usize = 24;
 /// The most functions of a pair of shells: seven by seven, or STO-3G's and aug-cc's two s by two s.
@@ -462,9 +501,10 @@ fn over(x: f64) -> f64 {
 }
 
 /// `y -= sum over the columns k of f(k) L_k`, one column after another, for each row of `y`; `pick` names the row of
-/// `f` that a row takes. The triangle goes 512 numbers at a time and the columns by four, which moves no bit.
+/// `f` that a row takes, `wide` numbers each. The triangle goes 512 numbers at a time and the columns by four, which
+/// moves no bit.
 #[inline(never)]
-fn take(l: &[f64], nk: usize, w: usize, f: &[f64], pick: &[usize], y: &mut [f64]) {
+fn take(l: &[f64], nk: usize, w: usize, (f, wide): (&[f64], usize), pick: &[usize], y: &mut [f64]) {
     for o in (0..w).step_by(512) {
         let len = (w - o).min(512);
         let at = |k: usize| &l[(k * w) + o..((k * w) + o) + len];
@@ -472,7 +512,7 @@ fn take(l: &[f64], nk: usize, w: usize, f: &[f64], pick: &[usize], y: &mut [f64]
         while (k + 4) <= nk {
             let (l0, l1, l2, l3) = (at(k), at(k + 1), at(k + 2), at(k + 3));
             for (p, &c) in pick.iter().enumerate() {
-                let f = &f[(c * COLUMNS) + k..((c * COLUMNS) + k) + 4];
+                let f = &f[(c * wide) + k..((c * wide) + k) + 4];
                 let y = &mut y[(p * w) + o..((p * w) + o) + len];
                 for ((((y, a), b), c), d) in y.iter_mut().zip(l0).zip(l1).zip(l2).zip(l3) {
                     *y = (((*y - (f[0] * *a)) - (f[1] * *b)) - (f[2] * *c)) - (f[3] * *d);
@@ -482,7 +522,7 @@ fn take(l: &[f64], nk: usize, w: usize, f: &[f64], pick: &[usize], y: &mut [f64]
         }
         while k < nk {
             for (p, &c) in pick.iter().enumerate() {
-                let f = f[(c * COLUMNS) + k];
+                let f = f[(c * wide) + k];
                 for (y, a) in y[(p * w) + o..((p * w) + o) + len].iter_mut().zip(at(k)) {
                     *y = *y - (f * *a);
                 }
@@ -626,6 +666,8 @@ struct Left {
 
 pub struct Lim4 {
     pub head: Head,
+    /// What bounds a solve, and what the arrays hold.
+    pub limits: Limits,
     /// `b_basis`, `b_reach`, `b_field`: the space, how far a solve goes, the field `F` and its slopes `G`.
     pub basis: usize,
     pub reach: u32,
@@ -734,8 +776,14 @@ fn third(e: impl Fn(usize) -> f64) -> f64 {
 
 impl Lim4 {
     pub fn new() -> Lim4 {
+        Lim4::within(S4L)
+    }
+
+    /// A tier with other limits.
+    pub fn within(limits: Limits) -> Lim4 {
         let mut k = Lim4 {
             head: Head::default(),
+            limits,
             basis: 1,
             reach: 1,
             field: [0.0; 6],
@@ -752,7 +800,7 @@ impl Lim4 {
             zs: [0; NUCLEI],
             r: [0.0; 3 * NUCLEI],
             shells: 0,
-            sh: vec![[0; 3]; SHELLS],
+            sh: vec![[0; 3]; limits.shells],
             n: 0,
             st: 0,
             n4: 0,
@@ -761,21 +809,21 @@ impl Lim4 {
             o: 0,
             v: 0,
             blocks: 0,
-            bl: vec![[0; 3]; BLOCKS],
-            pr: vec![[NONE; 2]; BLOCKS],
-            map: vec![NONE; 98 * BLOCKS],
+            bl: vec![[0; 3]; limits.blocks],
+            pr: vec![[NONE; 2]; limits.blocks],
+            map: vec![NONE; 98 * limits.blocks],
             rows: vec![],
             one: vec![],
-            vec: vec![0.0; COLUMNS * row(FUNCTIONS)],
+            vec: vec![0.0; limits.columns * row(limits.functions)],
             orb: vec![],
             eps: vec![],
-            b: vec![0.0; ((FILLED * COLUMNS) * (EMPTY + 3)) & !3],
+            b: vec![0.0; ((limits.filled * limits.columns) * (limits.empty + 3)) & !3],
             len: [0; 8],
             columns: 0,
             looked: 0,
             laid: 0,
             rest: vec![],
-            f: vec![0.0; WIDE * COLUMNS],
+            f: vec![0.0; WIDE * limits.columns],
             low: vec![],
             core: vec![],
             d: vec![],
@@ -784,10 +832,10 @@ impl Lim4 {
             fock: vec![],
             ring: vec![],
             miss: vec![],
-            push: vec![0.0; 6 * row(FUNCTIONS)],
+            push: vec![0.0; 6 * row(limits.functions)],
             root: vec![],
-            x: vec![0.0; RANK * FUNCTIONS],
-            z: vec![0.0; (TURN * RANK) * FUNCTIONS],
+            x: vec![0.0; RANK * limits.functions],
+            z: vec![0.0; (TURN * RANK) * limits.functions],
             pc: vec![],
             pm: vec![],
             ph: vec![],
@@ -983,7 +1031,7 @@ impl Lim4 {
                 }
                 let [first, many] = self.of[self.basis][if z > 1 { 1 } else { 0 }];
                 for k in first..first + many {
-                    if s < SHELLS {
+                    if s < self.limits.shells {
                         self.sh[s] = [m, k, n];
                     }
                     s += 1;
@@ -1004,12 +1052,13 @@ impl Lim4 {
         self.w = row(n);
         self.nf = if self.basis > 0 { heavy } else { 0 };
         let full = (e / 2) - self.nf.min(e / 2);
+        let most = &self.limits;
         if ((e & 1) == 1)
-            || (s > SHELLS)
-            || (n > FUNCTIONS)
-            || (full > FILLED)
-            || (n > ((full + EMPTY) + self.nf))
-            || (n > (ACTIVE + self.nf))
+            || (s > most.shells)
+            || (n > most.functions)
+            || (full > most.filled)
+            || (n > ((full + most.empty) + self.nf))
+            || (n > (most.active + self.nf))
         {
             return 11;
         }
@@ -1092,7 +1141,7 @@ impl Lim4 {
                 let key = ((65 * kind) + 64) - nr;
                 let p = many[key];
                 many[key] += 1;
-                self.pr[p / 2][p & 1] = (SHELLS * a) + b;
+                self.pr[p / 2][p & 1] = (self.limits.shells * a) + b;
                 if (p & 1) == 0 {
                     self.bl[p / 2] = [kind, nr, 0];
                 }
@@ -1128,7 +1177,7 @@ impl Lim4 {
             }
             return;
         }
-        let (a, b) = (self.pr[block][lane] / SHELLS, self.pr[block][lane] % SHELLS);
+        let (a, b) = (self.pr[block][lane] / self.limits.shells, self.pr[block][lane] % self.limits.shells);
         let ([ca, ka, fa], [cb, kb, fb]) = (self.sh[a], self.sh[b]);
         let ([la, nca, na, xa], [lb, ncb, nb, xb]) = (self.kept[ka], self.kept[kb]);
         let (wa, wb) = (MANY[la], MANY[lb]);
@@ -1359,9 +1408,9 @@ impl Lim4 {
     /// Stage 3, the repulsion's columns: `(ij|kl)` is the sum over them of a column's `(ij)` by its `(kl)`. While the
     /// largest number of a pair of functions with itself is over `BAR`, its pair of shells is taken. That pair's own
     /// square says which of its members will stand over `low` and in which order; those columns alone are formed. The
-    /// code 14 past `COLUMNS` of them, or 0.
+    /// code 14 past the limit of them, or 0.
     fn lay_squares(&mut self) -> i32 {
-        let w = self.w;
+        let (w, wide) = (self.w, self.limits.columns);
         let mut acc = [V2::both(0.0); WIDE * WIDE];
         self.columns = 0;
         self.looked = 0;
@@ -1416,7 +1465,7 @@ impl Lim4 {
             let nk = self.columns;
             for c in 0..nc {
                 for k in 0..nk {
-                    self.f[(c * COLUMNS) + k] = self.vec[(k * w) + at[c]];
+                    self.f[(c * wide) + k] = self.vec[(k * w) + at[c]];
                 }
             }
             // what is left of the members with each other, and the order in which it is taken off
@@ -1426,7 +1475,7 @@ impl Lim4 {
                 for e in 0..nc {
                     let v = acc[(of[c] * nf) + of[e]];
                     let mut s = if lane == 0 { v.lo() } else { v.hi() };
-                    let (x, y) = (&self.f[c * COLUMNS..(c * COLUMNS) + nk], &self.f[e * COLUMNS..(e * COLUMNS) + nk]);
+                    let (x, y) = (&self.f[c * wide..(c * wide) + nk], &self.f[e * wide..(e * wide) + nk]);
                     for k in 0..nk {
                         s = s - (x[k] * y[k]);
                     }
@@ -1466,7 +1515,7 @@ impl Lim4 {
                     }
                 }
             }
-            if (nk + np) > COLUMNS {
+            if (nk + np) > wide {
                 return 14;
             }
             // the picked columns, as the integrals have them; the last one written is the one that stands
@@ -1496,7 +1545,7 @@ impl Lim4 {
             }
             // less the squares that stand
             let (kept, new) = self.vec.split_at_mut(nk * w);
-            take(kept, nk, w, &self.f, &pick[..np], new);
+            take(kept, nk, w, (&self.f, wide), &pick[..np], new);
             for p in 0..np {
                 let m = at[pick[p]];
                 let (y, later) = new[p * w..].split_at_mut(w);
@@ -1765,7 +1814,7 @@ impl Lim4 {
                 break;
             }
             let s = 1.0 / best.sqrt();
-            let mut v = [0.0f64; FUNCTIONS];
+            let mut v = vec![0.0f64; n];
             for i in 0..n {
                 v[i] = self.a[(i * st) + at] * s;
                 self.root[panel(i, r, n4)] = v[i];
@@ -2279,6 +2328,43 @@ impl Lim4 {
         ret
     }
 
+    /// `w_third`, tier S4w's: the three sides as `l_third` solves them, in aug-cc-pVDZ and then in aug-cc-pVTZ,
+    /// whatever the space and the reach stand at, and the rule that takes the two to the limit. The space stands
+    /// again at the end.
+    pub fn wide_third(&mut self) -> i32 {
+        if self.count.contains(&0) {
+            return self.refuse(5, 0);
+        }
+        let stood = self.basis;
+        // a row a space: the third, the field's, the correlation's
+        let mut p = [[0.0f64; 3]; 2];
+        for s in 0..2 {
+            self.basis = s + 1;
+            let mut ret = self.solves(&[[1, 1], [2, 2], [4, 4]], 0, false);
+            if ret == 1 {
+                ret = self.solves(&[[7, 1], [7, 2], [7, 4], [7, 3], [7, 5], [7, 6], [7, 7]], 1, true);
+            }
+            if ret == 0 {
+                self.basis = stood;
+                return 0;
+            }
+            let e = self.head.level;
+            p[s] = [third(|j| e[j][1]), third(|j| e[j][0]), third(|j| e[j][1] - e[j][0])];
+        }
+        self.basis = stood;
+        let [d, t] = p;
+        let part = &mut self.head.part;
+        *part = [0.0; 12];
+        part[1] = t[1] + (t[2] + (0.75 * (t[2] - d[2])));
+        part[0] = part[1] - d[0];
+        for k in 0..3 {
+            part[2 + k] = d[k];
+            part[5 + k] = t[k];
+        }
+        self.head.third = part[1];
+        1
+    }
+
     /// `t_bend`: side 0 in fields of `2^-7` along each axis and against it, then at rest.
     pub fn bend(&mut self) -> i32 {
         if self.count[0] == 0 {
@@ -2526,6 +2612,7 @@ pub enum Call {
     Solve(char, i32),
     Pair,
     Third,
+    Wide,
     Bend,
     Bent([i32; 4], [f64; 2]),
 }
@@ -2694,6 +2781,57 @@ pub fn scripts() -> Vec<(&'static str, Vec<Call>)> {
     out
 }
 
+/// The scripts of `kernel/briefs/DEEP.md`, B3, on S4w's limits.
+pub fn scripts_w() -> Vec<(&'static str, Vec<Call>)> {
+    use Call::*;
+    let near = |m: &[At]| -> Vec<Call> { m.iter().map(|&n| Atom('t', n)).collect() };
+    let mut out = Vec::new();
+    // three of hydrogen's pairs as they are, moved, turned
+    let mut c = Vec::new();
+    for k in 0..3 {
+        let m: Vec<At> = three_pairs()
+            .into_iter()
+            .map(|(s, z, a, r)| match k {
+                1 => (s, z, a, [r[0] + 1.25, r[1] - 0.5, r[2] + 3.0]),
+                2 => (s, z, a, crate::exact4::turned(r)),
+                _ => (s, z, a, r),
+            })
+            .collect();
+        c.push(Init('t'));
+        c.extend(near(&m));
+        c.push(Wide);
+    }
+    out.push(("three", c));
+    // STO-3G and reach 0 stand before `w_third` and after it: `t_solve` reads them, then S4l's two calls
+    let mut c = vec![Basis(0), Reach(0)];
+    c.extend(near(&three_pairs()));
+    c.extend([Wide, Solve('t', 0), Pair, Third]);
+    out.push(("after", c));
+    // no nucleus, 5; no third side, 5; a lone hydrogen on it, 11; a field without an end, 12
+    let m = three_pairs();
+    let mut c = vec![Init('t'), Wide];
+    c.extend(near(&m[..4]));
+    c.push(Wide);
+    c.extend(near(&m[4..5]));
+    c.push(Wide);
+    c.extend(near(&m[5..]));
+    c.extend([Field([0.0, 0.0, f64::INFINITY, 0.0, 0.0, 0.0]), Wide]);
+    // two pairs across each other in 1/64 of a bohr, 7
+    c.push(Init('t'));
+    let r = [[0.0078125, 0.0], [-0.0078125, 0.0], [0.0, 0.0078125], [0.0, -0.0078125]];
+    c.extend((0..4).map(|i| Atom('t', ((i / 2) as i32, 1, 1, [r[i][0], r[i][1], 0.0]))));
+    c.extend(near(&hydrogen(2, [6.0, 0.0, 0.0])));
+    c.push(Wide);
+    // six pairs have 108 shells in aug-cc-pVTZ: refused in the second space, 11
+    c.push(Init('t'));
+    for i in 0..6 {
+        c.extend(near(&hydrogen(i / 2, [5.0 * f64::from(i), 0.0, 0.0])));
+    }
+    c.push(Wide);
+    out.push(("refuse", c));
+    out
+}
+
 /// Run one call; one that returns nothing has 0 in its record.
 pub fn run(k: &mut Lim4, c: Call) -> i32 {
     match c {
@@ -2720,6 +2858,7 @@ pub fn run(k: &mut Lim4, c: Call) -> i32 {
         Call::Solve(..) => k.solve_three(),
         Call::Pair => k.limit_pair(),
         Call::Third => k.limit_third(),
+        Call::Wide => k.wide_third(),
         Call::Bend => k.bend(),
         Call::Bent(n, x) => k.bent(n[0], n[1], n[2], n[3], x[0], x[1]),
     }
@@ -2771,6 +2910,7 @@ fn call_json(c: Call) -> String {
         Call::Solve(t, _) => format!("[\"{t}_solve\"]"),
         Call::Pair => "[\"l_pair\"]".to_string(),
         Call::Third => "[\"l_third\"]".to_string(),
+        Call::Wide => "[\"w_third\"]".to_string(),
         Call::Bend => "[\"t_bend\"]".to_string(),
         Call::Bent(n, x) => format!("[\"e_bent\",{},{},{},{},{},{}]", n[0], n[1], n[2], n[3], hex(x[0]), hex(x[1])),
     }
@@ -2778,7 +2918,12 @@ fn call_json(c: Call) -> String {
 
 /// A script's records, one after every call.
 pub fn records(calls: &[Call]) -> String {
-    let mut k = Lim4::new();
+    records_in(S4L, calls)
+}
+
+/// The same within other limits.
+pub fn records_in(limits: Limits, calls: &[Call]) -> String {
+    let mut k = Lim4::within(limits);
     let list: Vec<String> = calls
         .iter()
         .map(|&c| {
@@ -2791,7 +2936,11 @@ pub fn records(calls: &[Call]) -> String {
 
 /// `engine/kernel/pins4l.json` from the records of every script.
 pub fn pins_json(records: &[String]) -> String {
-    let all = scripts();
+    pins_of(&scripts(), records)
+}
+
+/// The object of some scripts and their records: a script's name with its records, then `"calls"`.
+pub fn pins_of(all: &[(&'static str, Vec<Call>)], records: &[String]) -> String {
     let mut out = String::from("{\n");
     for ((name, _), r) in all.iter().zip(records) {
         out.push_str(&format!("\"{name}\":[\n{r}\n],\n"));

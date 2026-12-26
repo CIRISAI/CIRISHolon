@@ -108,7 +108,7 @@ pub const COLS: usize = 512;
 /// The amplitudes mixed at the most, and the cycles a solve takes at the most.
 pub const SLOTS: usize = 8;
 pub const CYCLES: i32 = 100;
-/// The limits of B1.
+/// The limits of B1, S4b's. `Work` holds them, and another tier's in their place.
 pub const FILLED: usize = 15;
 pub const EMPTY: usize = 108;
 /// The codes: past a limit, not settled.
@@ -176,7 +176,19 @@ pub struct Work {
     /// The products of the slots' steps, `[8][8]`.
     pub gram: Vec<f64>,
     reach: u32,
+    /// The most filled and the most empty orbitals.
+    limits: Limits,
     pub spent: [f64; 4],
+}
+
+/// The most filled orbitals and the most empty ones, S4b's where none is named.
+#[derive(Clone, Copy)]
+struct Limits([usize; 2]);
+
+impl Default for Limits {
+    fn default() -> Self {
+        Limits([FILLED, EMPTY])
+    }
 }
 
 /// The packed sides of `prod`.
@@ -209,6 +221,11 @@ fn lay(v: &mut Vec<f64>, n: usize) {
 impl Work {
     pub fn new() -> Work {
         Work::default()
+    }
+
+    /// A tier with other limits: the most filled orbitals, the most empty ones.
+    pub fn within(limits: [usize; 2]) -> Work {
+        Work { limits: Limits(limits), ..Work::default() }
     }
 
     /// The regions for `o` filled and `v` empty orbitals, all 0, those of a reach that asks for them.
@@ -501,12 +518,13 @@ fn spent() -> f64 {
 /// molecule's stop. Past a limit the regions stay as they are.
 pub fn amps(o: usize, v: usize, eps: &[f64], g: &[f64], reach: u32, tight: bool, w: &mut Work) -> Amps {
     let mut r = Amps::default();
-    if (o > FILLED) || (v > EMPTY) {
+    let Limits([filled, empty]) = w.limits;
+    if (o > filled) || (v > empty) {
         r.code = PAST;
         return r;
     }
     if (o == 0) || (v == 0) {
-        *w = Work::default();
+        *w = Work::within([filled, empty]);
         return r;
     }
     w.size(o, v, reach);

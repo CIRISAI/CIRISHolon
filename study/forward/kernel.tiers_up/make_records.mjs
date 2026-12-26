@@ -3,17 +3,17 @@
 // numbers, the law grown from the pairs that its own walk visits, three molecules solved at once, what the third adds
 // in the law of the step, a clock for each part of the force, one, two and three waters in a wider space and at that
 // space's limit, what their arms give back to a neighbour, the law that joins that space, the law in which the whole
-// liquid answers, the nuclei's motion held in counts, the chain that lays the cube's sheet from a walk, that sheet in
-// counts, and the row of the cube's clock read from the walk of its molecules. Two groups more hold the trials a
-// tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only.
-// Each number is read from a module's exports, from a pinned results file or from a run's or a trial's log, and none
-// is typed here.
+// liquid answers, three waters at their own space's limit and past second order, the nuclei's motion held in counts,
+// the chain that lays the cube's sheet from a walk, that sheet in counts, and the row of the cube's clock read from the
+// walk of its molecules. Two groups more hold the trials a tier's brief stands on: one pair of molecules solved from
+// end to end, and the fit of the law's numbers. Code only. Each number is read from a module's exports, from a pinned
+// results file or from a run's or a trial's log, and none is typed here.
 //
 // usage: node study/forward/kernel.tiers_up/make_records.mjs [options]
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
-//                   wide, limit, arms, joined, whole, motion, sheet, counted, cells, row, pair_trial and
+//                   wide, limit, arms, joined, whole, deep, motion, sheet, counted, cells, row, pair_trial and
 //                   crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
@@ -56,6 +56,7 @@ const TIER = {
   arms: { make: arms, module: "kernel_s4d.wasm", tag: "4d", results: "S4D_RESULTS.md" },
   joined: { make: joined, module: "kernel_s5j.wasm", tag: "5j", results: "S5J_RESULTS.md" },
   whole: { make: whole, module: "kernel_s5u.wasm", tag: "5u", results: "S5U_RESULTS.md" },
+  deep: { make: deep, module: "kernel_s4w.wasm", beside: "kernel_s4c.wasm", tag: "4w", results: "S4W_RESULTS.md" },
   motion: { make: motion, module: "kernel_s5n.wasm", tag: "5n", results: "S5N_RESULTS.md" },
   sheet: { make: sheet, module: "kernel_s5v.wasm", tag: "5v", results: "S5V_RESULTS.md" },
   counted: { make: countedSheet, trial: "count5v.mjs", results: "COUNTED_RESULTS.md" },
@@ -181,33 +182,34 @@ const results = (g) => (fs.existsSync(kernel(TIER[g].results)) ? flat(kernel(TIE
 const counted = (g, what) => OPT[what][g] ?? COUNT[what].exec(results(g))?.slice(1);
 function checks(g, found) {
   const T = TIER[g], res = kernel(T.results), text = results(g), mod = kernel(T.module);
-  const gate = counted(g, "gates"), caught = counted(g, "plants");
+  const gate = counted(g, "gates"), caught = counted(g, "plants"), two = T.beside;
+  const names = two ? `${T.module} and ${two}` : T.module, module = two ? "modules" : "module";
   const bits = /(?:pins at|each of the) ([\d,]+) (?:call )?records of (?:the )?(\w+) scripts/.exec(text);
   const records_equal = bits?.[1].replace(/,/g, "");
   const given = OPT.gates[g] || OPT.plants[g];
   const run = [text && file("run", res, "the record of the gate's reading and of the planted faults"),
     given && file("run", evidence(`${g}_counts.json`, { module: T.module, module_sha256: sha(mod),
       gates: OPT.gates[g], plants: OPT.plants[g] }), "the counts given to make_records.mjs as arguments"),
-    file("run", mod, "the module that was read")];
+    file("run", mod, "the module that was read"), two && file("run", kernel(two), "the module beside it")];
   if (caught) {
-    statement(`${g}.plants`, { found, what: "instrument", about: `the planted faults of ${T.module}`,
-      says: `The gate of ${T.module} catches ${caught[0]} of the ${caught[1]} faults planted in the module.`,
+    statement(`${g}.plants`, { found, what: "instrument", about: `the planted faults of ${names}`,
+      says: `The gate of ${names} catches ${caught[0]} of the ${caught[1]} faults planted in the ${module}.`,
       when: "Each fault is one edit built into a copy of the module, and it is caught when a test of the gate " +
         "reads red. The count speaks of the listed faults and of no other.",
-      grounds: run, wrong_if: `engine/kernel/plants${T.tag}.mjs, run again, leaves one of the caught faults green.`,
+      grounds: run.filter(Boolean), wrong_if: `engine/kernel/plants${T.tag}.mjs, run again, leaves one of the caught faults green.`,
       numbers: [num("faults caught", caught[0], "faults", caught[1])], native: { id: `plants${T.tag}.mjs` },
       use: { f8: ["test", "F8 asks for planted faults behind each equality; these are this tier's."] } });
   } else left.push(`${g}.plants (no count in ${T.results} or in --plants)`);
   const pins = kernel(`pins${T.tag}.json`), more = /at the (\w+) last states/.exec(text);
   const states = more ? ` and at the ${more[1]} last states` : "";
   const where = bits && `at ${bits[1]} call records of ${bits[2]} scripts${states}`;
-  statement(`${g}.bits`, { found, what: "instrument", about: `${T.module} against its Rust referee`,
-    says: (bits ? `${T.module} equals its Rust referee by bits ${where}. ` : "") +
-      `The gate of ${T.module} reads ${gate[0]} of ${gate[1]} tests green.`,
-    when: "The module is hand-written WebAssembly text and the referee is Rust, and they share no code. The " +
+  statement(`${g}.bits`, { found, what: "instrument", about: `${names} against ${two ? "their" : "its"} Rust referee`,
+    says: (bits ? `${names} ${two ? "equal their" : "equals its"} Rust referee by bits ${where}. ` : "") +
+      `The gate of ${names} reads ${gate[0]} of ${gate[1]} tests green.`,
+    when: `The ${module} ${two ? "are" : "is"} hand-written WebAssembly text and the referee is Rust, and they share no code. The ` +
       "comparison covers the calls of the scripts and no other call. It is a comparison of bits and not a proof.",
     grounds: [...run, fs.existsSync(pins) && file("run", pins, "what the referee computes at every record"),
-      own("control", `${g}.plants`)],
+      own("control", `${g}.plants`)].filter(Boolean),
     wrong_if: `engine/kernel/gate${T.tag}.mjs, run again on these bytes, reads another count of green tests.`,
     numbers: [bits && num("call records equal by bits", records_equal, "records", records_equal),
       num("tests green", gate[0], "tests", gate[1])].filter(Boolean),
@@ -1003,6 +1005,81 @@ function law(mod) {
       num("the longest of the processes", Math.max(...runs.map((r) => r[1])).toFixed(2), "ms")],
     native: { id: "LAW.md, FM2", label: "cost" },
     use: { f12: ["background", "What the cube's water costs a step on numbers from the tiers below it."] } });
+}
+
+// ---- three waters in a wider space, and past second order (S4w)
+function deep(mod) {
+  const whose = TIER.deep.results, told = results("deep").replaceAll("−", "-"), found = since(kernel(whose), TODAY);
+  checks("deep", found);
+  const res = file("run", kernel(whose), "the record of the solves"), wide = file("run", mod, "the module of the squares"),
+    amps = file("run", kernel(TIER.deep.beside), "the module of the whole integrals"), bare = (x) => x.replace("-", "");
+  const host = file("run", kernel("run4w.mjs"), "the program that prints them"), held = own("control", "deep.bits");
+  const lines = (part, what) => file("run", kernel(`s4w_runs/${part}_1of1.jsonl`), what);
+  const PARTS = "The three waters, each two and each one are solved in the functions of all three, each oxygen's inner pair held, " +
+    "the nuclei at rest.";
+
+  const row = (name) => pick(told, new RegExp(`\\| ${name} \\| (-[\\d.]+) \\| ([-+][\\d.]+) \\| (?:\\*\\*)?(-[\\d.]+)(?:\\*\\*)? \\|`), whose);
+  const second = row("squares, aug-cc-pVDZ, 123 functions"), limit = row("\\*\\*the limit, by the rule\\*\\*"), ccsd = row("the same by CCSD");
+  const last = row("\\*\\*the same by CCSD\\(T\\)\\*\\*"), [apart] = pick(told, /their oxygens ([\d.]+) Å apart, by `node run4w\.mjs show`/, whose);
+  statement("deep.third", { found, about: "three waters in a ring, at the limit of their space and past second order",
+    says: `Three waters in a ring hold ${bare(second[2])} kJ/mol past their pairs by second order. At the limit of their electrons' space they ` +
+      `hold ${bare(limit[2])}. By CCSD(T), in the narrower space, they hold ${bare(last[2])}.`,
+    when: `${PARTS} Their oxygens stand ${apart} Å apart. The limit is a declared rule on aug-cc-pVDZ and aug-cc-pVTZ, both by second order. ` +
+      `CCSD alone gives ${bare(ccsd[2])}. The two corrections are not added to each other.`,
+    grounds: [res, host, wide, amps, held, own("rests_on", "limit.third", "a ring by second order in the narrower space, nothing borrowed")],
+    wrong_if: "run4w.mjs show, run again on these bytes, reads another third.",
+    numbers: [num("the third by second order", second[2], "kJ/mol"), num("at the limit of the space", limit[2], "kJ/mol"),
+      num("by CCSD", ccsd[2], "kJ/mol"), num("by CCSD(T)", last[2], "kJ/mol"), num("the oxygens apart", apart, "Å")],
+    native: { id: "DEEP.md, section 1", label: "the demo" },
+    use: { f12: ["premise", "How far a triple of the cube's law stands from its space's limit and from a higher method."] } });
+
+  const [many, asked, left] = pick(told, new RegExp("On (\\d+) triples of the walked liquid the far pull's third takes what " +
+    "CCSD\\(T\\) adds from ([\\d.]+) kJ/mol rms to ([\\d.]+)\\."), whose);
+  const [strength, least] = pick(told, /Formed on the \d+, the strength is ([\d.]+) and leaves ([\d.]+)\./, whose);
+  const [bar] = pick(told, /\| FW4 [^|]*\|[^|]*\| none; ([\d.]+) \|/, whose);
+  statement("deep.far", { found, about: "what CCSD(T) adds to three waters past second order, beside the far pull's own third",
+    says: `Most of what CCSD(T) adds to three waters of the walked liquid is the far pull's own third. Over ${many} triples it adds ${asked} ` +
+      `kJ/mol rms, and the third that the pull of a pair gives, with nothing formed on them, leaves ${left}.`,
+    when: `${PARTS} The space is aug-cc-pVDZ, declared. The bar was ${bar}. A strength formed on the triples is ${strength} of the pair's, and it leaves ` +
+      `${least}. Second order holds no such third.`,
+    grounds: [res, host, lines("deep", "the triples and their seven parts"), amps, held, own("rests_on", "whole.far_third", "why the pull of a pair gives it")],
+    wrong_if: "run4w.mjs read, run again on more triples of the liquid, leaves more than the bar.",
+    numbers: [num("what CCSD(T) adds, rms", asked, "kJ/mol", many), num("left by the far third, rms", left, "kJ/mol", many), num("its bar", bar, "kJ/mol"),
+      num("the strength formed on them", strength, "of the pair's", many), num("left by it", least, "kJ/mol", many)],
+    native: { id: "DEEP.md, FW4", label: "the far third" },
+    use: { f12: ["premise", "Why the cube's law lays the far pull's own third on triples solved by second order."] } });
+
+  const [twins] = pick(told, /(\d+) triples are drawn from a walk at 300 K as a molecule meets them, each at two spreads/, whose);
+  const [energy, doubt, push, pushDoubt] = pick(told, new RegExp("The limit moves a molecule by (-[\\d.]+) ± ([\\d.]+) kJ/mol and " +
+    "its push by (-\\d+) ± (\\d+) MPa"), whose);
+  const [near, nearOf, away, awayOf] = pick(told, /\| FW3 (?:[^|]*\|){3} ([\d.]+) over (\d+) triples; ([\d.]+) over (\d+) \|/, whose);
+  statement("deep.liquid", { found, about: "the triples of the kernel's liquid at the limit of their electrons' space",
+    says: `Carried to the limit of their electrons' space, the triples of the kernel's liquid read no thinning of it. They hold a molecule ` +
+      `${bare(energy)} ± ${doubt} kJ/mol harder, and their push moves ${bare(push)} ± ${pushDoubt} MPa inward.`,
+    when: `${twins} triples are drawn from a walk at 300 K as a molecule meets them, each at two spreads, and solved by second order in ` +
+      `aug-cc-pVDZ and aug-cc-pVTZ. Both readings are under one and a half of their own error. The shift of a triple is ${near} kJ/mol rms ` +
+      `where its middle side is under 3.3 Å, and ${away} past 4.6.`,
+    grounds: [res, host, lines("wide", "the triples, solved in both spaces"), file("run", kernel("s4w_runs/twins.json"), "what each stands for"), wide, held,
+      own("rests_on", "limit.two_ways", "parts solved in one space have one limit")],
+    wrong_if: "run4w.mjs read, with the last twins solved, reads a push outward past its own error.",
+    numbers: [num("the energy of a molecule moves by", energy, "kJ/mol", twins), num("its error", doubt, "kJ/mol"), num("the push moves by", push, "MPa", twins),
+      num("its error", pushDoubt, "MPa"), num("shift under 3.3 Å, rms", near, "kJ/mol", nearOf), num("shift past 4.6 Å, rms", away, "kJ/mol", awayOf)],
+    native: { id: "DEEP.md, FW3", label: "the shift in the liquid" },
+    use: { f12: ["limit", "The cube's law holds its triples without this shift, and none of its excess density is read in it."] } });
+
+  const cost = (row) => pick(told, new RegExp(`\\| ${row} [^|]*\\|[^|]*\\| (\\d+) s \\| (\\d+) s,`), whose);
+  const [threeBar, threeS] = cost("FW1"), [deepBar, deepS] = cost("FW2");
+  statement("deep.time", { found, what: "instrument", about: `${TIER.deep.module} and ${TIER.deep.beside}, a third in seven parts`,
+    says: `The kernel takes three waters to their space's limit in ${threeS} s of one processor, and solves them by CCSD(T) in ${deepS} s.`,
+    when: `Each time is the median of three processes, in seconds of processor, on one machine under other work. The bars were ${threeBar} and ${deepBar}.`,
+    grounds: [res, wide, amps, held],
+    wrong_if: "The same solves on this machine and these bytes, with no other work running, read longer times.",
+    numbers: [num("the limit of a third, median", threeS, "s"), num("its bar", threeBar, "s"),
+      num("a third by CCSD(T), median", deepS, "s"), num("its bar", deepBar, "s")],
+    native: { id: "DEEP.md, FW1 and FW2", label: "cost" },
+    use: { f12: ["background", "What a triple past the law's own costs."] } });
+  link("limit.third", "led_to", "deep.third", "The same way of solving, in a wider space and past second order.", "deep");
+  link("deep.far", "supports", "whole.far_third", "The kernel's own triples hold the third that the theorem gives, at its strength.", "deep");
 }
 
 // ---- ice at rest under a law: a molecule's energy inside it, ten cells less five over the 600 between, at the side of

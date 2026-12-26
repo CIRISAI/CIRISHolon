@@ -707,6 +707,20 @@ cargo run -q --release -p holon-kernel-ref --example map5y -- --pairs kernel/map
   && ok "the kernel, S5y: the committed kernel_s5y.wasm meets the referee's pins (pins5y.sha256; S5y 7 gates, Y8 a quiet-machine run)" \
   || no "the kernel, S5y: the committed kernel_s5y.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example map5y -- --pairs kernel/map5y.json; cargo run --release -p holon-kernel-ref --example pin5y; cd kernel; sha256sum -c pins5y.sha256; node gate5y.mjs --no-cost)"
 
+# S4t (2026-12-26, build mode; kernel/briefs/THIRD.md): three molecules at rest, the electrons of all three solved at
+# once, of each two and of each alone, by coupled cluster with single and double excitations in the declared basis
+# STO-3G; what the three hold that no pair of them holds, and how far one molecule bends to a field. A build, with no
+# stake (kernel/S4T_RESULTS.md; standard/registry/kernel.third_solve.json). The referee's T0 is in the holon-kernel-ref
+# tests above. pin4t writes pins4t.json again; pins4t.sha256 holds it, the fragments and the module, kernel_s4t.wasm,
+# which kernel/build_s4t.sh builds: 73,899 bytes, 2,048 pages. gate4t.mjs reads T1 to T4, the exact thirds and S4e's
+# gate on this module among them; the cost is a quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example pin4t 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins4t.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate4t.mjs --no-cost 2>/dev/null | grep -q '^S4t kernel gates: 4/4 (154 records)$'); } \
+  && ok "the kernel, S4t: the committed kernel_s4t.wasm meets the referee's pins (pins4t.sha256; S4t 4 gates, the cost a quiet-machine run)" \
+  || no "the kernel, S4t: the committed kernel_s4t.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4t; cd kernel; sha256sum -c pins4t.sha256; node gate4t.mjs --no-cost)"
+
 # The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
 # by digest; standard/registry/kernel.stake_s5r.json, kernel.stake_s5m.json and kernel.stake_s5w.json name these). A kernel stake is the
 # last section of SCAFFOLD.md at its freeze commit, and an amendment the last section of kernel/SPEC_S5.md at its

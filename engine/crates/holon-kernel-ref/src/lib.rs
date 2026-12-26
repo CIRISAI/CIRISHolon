@@ -52,6 +52,9 @@ pub mod exact4;
 // S4p (kernel/briefs/PAIR.md): two molecules solved together, on S4e's integrals.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod pair4;
+// S4t (kernel/briefs/THIRD.md): three molecules solved together, on S4e's integrals.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod triple4;
 // BARRINGTON-4 and -5 amendment 1: the twins' transcendentals (uses atom4 and loop1).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod bk_trig;

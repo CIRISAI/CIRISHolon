@@ -16,3 +16,4 @@ triple 20178: 0.00 kJ/mol, its arms answer 0.134; 60 s
 triple 20190: 0.00 kJ/mol, its arms answer 0.092; 66 s
 triple 20202: 0.00 kJ/mol, its arms answer 0.021; 61 s
 triple 20214: 0.00 kJ/mol, its arms answer 0.024; 57 s
+triple 20226: 0.00 kJ/mol, its arms answer 0.097; 62 s

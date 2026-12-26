@@ -1,0 +1,105 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.arms.shape",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T17:19:53+00:00",
+ "says": "One water's arms rest 0.0103 bohr shorter at the limit of its space than in the space its pairs are solved in. With that shape taken in, the deepest bond gains 0.401 kJ/mol from its arms and not 0.582.",
+ "about": {
+  "what": "model",
+  "name": "how far one water's arms stand from where the limit of its space puts them"
+ },
+ "when": "The longer arm of the narrower space makes a pair and a third a little too strong, and the kernel takes that off in the arms' answer, whose lone water stands at the limit. At the limit the arm is 0.9611 Å, still over the measured 0.9572. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cfd008ed86692f4ddd3e1596e6b310418f07944fab25bc19cf4f5eb9b40d3bf7"
+    },
+    "at": "CIRISAI/CIRISHolon 45d3919e960160b8239205119e0aa432edfb928a engine/kernel/S4D_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "174b40dca48d72e410b39384050efd6adf3b03bb5d96a714c888e38c0640602d"
+    },
+    "at": "CIRISAI/CIRISHolon 45d3919e960160b8239205119e0aa432edfb928a engine/kernel/run4d.mjs"
+   },
+   "how": "the program that solves and prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5d54c180f8e7e16903f2417f6f477de6d64accf73d2fbf58a45efe758b464c0b"
+    },
+    "at": "CIRISAI/CIRISHolon 45d3919e960160b8239205119e0aa432edfb928a engine/kernel/arms4d.json"
+   },
+   "how": "the function, the shares and the held water, formed from the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "79faea1d96143b85f8909d0c40ab69765144801c5f89a0a7fa779111dd14ee97"
+    },
+    "at": "CIRISAI/CIRISHolon 45d3919e960160b8239205119e0aa432edfb928a engine/kernel/kernel_s4d.wasm"
+   },
+   "how": "the module that finds the counts"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.arms.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.arms.water"
+   },
+   "how": "the shape at the limit"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.arms.bond"
+   },
+   "how": "the bond it is read on"
+  }
+ ],
+ "wrong_if": "run4d.mjs lone and bond, run again on these bytes, read another arm or another gain.",
+ "numbers": [
+  {
+   "name": "the arm is shorter by",
+   "value": "0.0103",
+   "unit": "bohr"
+  },
+  {
+   "name": "gain on the lone water at its limit",
+   "value": "-0.401",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "gain on the narrower space's",
+   "value": "-0.582",
+   "unit": "kJ/mol"
+  }
+ ],
+ "native": {
+  "id": "ARMS.md, choice 5",
+  "label": "the shape"
+ }
+}

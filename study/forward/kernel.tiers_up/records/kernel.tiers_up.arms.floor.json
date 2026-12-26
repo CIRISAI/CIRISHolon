@@ -1,0 +1,35 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.arms.floor",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-26T17:19:53+00:00",
+ "says": "Slow bodies walked on the lowest count of the fast ones have an energy that is a floor of the whole's. A whole whose fast part does not turn as the slow bodies move meets that floor.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/Fast.lean slow_never_negative, length_moves_less, floor, held"
+ },
+ "when": "The places of the slow bodies and the states of the fast ones are finite in number. The slow motion's own energy is a sum of squares of differences between places. The theorem says nothing of how far over the floor a given liquid stands. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "98acc7446c371002c34369328847525b4f84a765ba4882c53e419d5c616bd46e"
+    },
+    "at": "CIRISAI/CIRISHolon 45d3919e960160b8239205119e0aa432edfb928a lean/CIRISHolon/Fast.lean"
+   },
+   "how": "slow_never_negative, length_moves_less, floor and held, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "floor",
+  "label": "CIRISHolon.Fast"
+ }
+}

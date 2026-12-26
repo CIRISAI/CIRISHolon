@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.arms.limit.shape_owed.led_to.third",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.limit.shape_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.arms.third"
+ },
+ "because": "The thirds' answer is read on the water whose arms stand at the limit."
+}

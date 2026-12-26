@@ -1,0 +1,105 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.arms.bond",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T17:19:53+00:00",
+ "says": "Two waters in a bond of 20.95 kJ/mol gain 0.40 more when their arms answer each other, and the arm that gives the bond grows by 0.0062 Å.",
+ "about": {
+  "what": "model",
+  "name": "one hydrogen bond with the arms of its two waters free to answer"
+ },
+ "when": "The arms and the angle are held in their lowest count, and the slow bodies stand still. A neighbour's pull lengthens an arm and softens it, so the arm's count falls. The pair is solved by coupled cluster in aug-cc-pVDZ, each arm and each angle moved to both sides, and the lone water is the one at the limit of its space. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cfd008ed86692f4ddd3e1596e6b310418f07944fab25bc19cf4f5eb9b40d3bf7"
+    },
+    "at": "CIRISAI/CIRISHolon 45d3919e960160b8239205119e0aa432edfb928a engine/kernel/S4D_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "174b40dca48d72e410b39384050efd6adf3b03bb5d96a714c888e38c0640602d"
+    },
+    "at": "CIRISAI/CIRISHolon 45d3919e960160b8239205119e0aa432edfb928a engine/kernel/run4d.mjs"
+   },
+   "how": "the program that solves and prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5d54c180f8e7e16903f2417f6f477de6d64accf73d2fbf58a45efe758b464c0b"
+    },
+    "at": "CIRISAI/CIRISHolon 45d3919e960160b8239205119e0aa432edfb928a engine/kernel/arms4d.json"
+   },
+   "how": "the function, the shares and the held water, formed from the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "79faea1d96143b85f8909d0c40ab69765144801c5f89a0a7fa779111dd14ee97"
+    },
+    "at": "CIRISAI/CIRISHolon 45d3919e960160b8239205119e0aa432edfb928a engine/kernel/kernel_s4d.wasm"
+   },
+   "how": "the module that finds the counts"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.arms.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.arms.floor"
+   },
+   "how": "the count that falls is a floor of the whole"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.arms.water"
+   },
+   "how": "the water whose count falls"
+  }
+ ],
+ "wrong_if": "run4d.mjs bond, run again on these bytes, reads another gain or another arm.",
+ "numbers": [
+  {
+   "name": "the bond, arms held",
+   "value": "-20.95",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "what the arms add",
+   "value": "-0.40",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the giving arm grows",
+   "value": "0.0062",
+   "unit": "Å"
+  }
+ ],
+ "native": {
+  "id": "ARMS.md, FV2",
+  "label": "one bond"
+ }
+}

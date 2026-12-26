@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.arms.limit.shape_owed.led_to.shape",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.limit.shape_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.arms.shape"
+ },
+ "because": "The question asked where the limit puts the arms, and what the pairs and the thirds lose by it."
+}

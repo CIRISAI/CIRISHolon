@@ -1,0 +1,157 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.arms.water",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T17:19:53+00:00",
+ "says": "The kernel's own water rests with its hydrogens 0.9611 Å from the oxygen and 104.10 degrees apart. Its arms and its angle ring at 3652, 3748 and 1601 a centimetre.",
+ "about": {
+  "what": "model",
+  "name": "one water at the limit of its electrons' space, with its arms in their count"
+ },
+ "when": "The measured molecule has 0.9572 Å, 104.52 degrees, and 3657, 3756 and 1595. The energies are coupled cluster's with single and double excitations and the triples by perturbation, each oxygen's inner pair held, at 196 places of the arms and the angle, and two spaces carry them to their limit. The masses are the nuclei's counts, 16, 1 and 1. No number of real water is read by the solves. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cfd008ed86692f4ddd3e1596e6b310418f07944fab25bc19cf4f5eb9b40d3bf7"
+    },
+    "at": "CIRISAI/CIRISHolon 45d3919e960160b8239205119e0aa432edfb928a engine/kernel/S4D_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "174b40dca48d72e410b39384050efd6adf3b03bb5d96a714c888e38c0640602d"
+    },
+    "at": "CIRISAI/CIRISHolon 45d3919e960160b8239205119e0aa432edfb928a engine/kernel/run4d.mjs"
+   },
+   "how": "the program that solves and prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5d54c180f8e7e16903f2417f6f477de6d64accf73d2fbf58a45efe758b464c0b"
+    },
+    "at": "CIRISAI/CIRISHolon 45d3919e960160b8239205119e0aa432edfb928a engine/kernel/arms4d.json"
+   },
+   "how": "the function, the shares and the held water, formed from the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "79faea1d96143b85f8909d0c40ab69765144801c5f89a0a7fa779111dd14ee97"
+    },
+    "at": "CIRISAI/CIRISHolon 45d3919e960160b8239205119e0aa432edfb928a engine/kernel/kernel_s4d.wasm"
+   },
+   "how": "the module that finds the counts"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.arms.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.wide.water"
+   },
+   "how": "the same molecule in the narrower space"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.limit.bond"
+   },
+   "how": "the module that solves the wider space"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.nucleus.charge"
+   },
+   "how": "the charges of the three nuclei"
+  }
+ ],
+ "wrong_if": "run4d.mjs lone, run again on these bytes, or another program with the same spaces and method, reads another arm, angle or colour.",
+ "numbers": [
+  {
+   "name": "arm at rest",
+   "value": "0.9611",
+   "unit": "Å"
+  },
+  {
+   "name": "angle at rest",
+   "value": "104.10",
+   "unit": "degrees"
+  },
+  {
+   "name": "the bend",
+   "value": "1601",
+   "unit": "per cm"
+  },
+  {
+   "name": "the lower stretch",
+   "value": "3652",
+   "unit": "per cm"
+  },
+  {
+   "name": "the upper stretch",
+   "value": "3748",
+   "unit": "per cm"
+  },
+  {
+   "name": "measured arm",
+   "value": "0.9572",
+   "unit": "Å"
+  },
+  {
+   "name": "measured angle",
+   "value": "104.52",
+   "unit": "degrees"
+  },
+  {
+   "name": "measured bend",
+   "value": "1595",
+   "unit": "per cm"
+  },
+  {
+   "name": "measured lower stretch",
+   "value": "3657",
+   "unit": "per cm"
+  },
+  {
+   "name": "measured upper stretch",
+   "value": "3756",
+   "unit": "per cm"
+  },
+  {
+   "name": "dipole with the arms in their count",
+   "value": "1.8521",
+   "unit": "D"
+  },
+  {
+   "name": "dipole at rest in the narrower space",
+   "value": "1.8584",
+   "unit": "D"
+  }
+ ],
+ "native": {
+  "id": "ARMS.md, choice 5",
+  "label": "the lone water"
+ }
+}

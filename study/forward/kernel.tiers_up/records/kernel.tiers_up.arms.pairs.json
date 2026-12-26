@@ -1,0 +1,115 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.arms.pairs",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T17:19:53+00:00",
+ "says": "One function of two waters' places gives what their arms answer. It is formed from 120 solved pairs, and a bound pair left out of it stands within 0.155 kJ/mol.",
+ "about": {
+  "what": "model",
+  "name": "what the arms of two waters answer, as one function of where they stand"
+ },
+ "when": "The distance is a root mean square. The pairs are places of the joined law's own walk, solved by coupled cluster in aug-cc-pVDZ. On twelve of them solved at the limit of their space the arms answer 1.206 times as much, 0.056 kJ/mol left of 0.550, and that one number carries the rest. The 24 bound pairs whose oxygens stand 2.7 to 2.9 Å apart answer 0.61 kJ/mol in the mean, on 14.78 that they hold. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cfd008ed86692f4ddd3e1596e6b310418f07944fab25bc19cf4f5eb9b40d3bf7"
+    },
+    "at": "CIRISAI/CIRISHolon 45d3919e960160b8239205119e0aa432edfb928a engine/kernel/S4D_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "174b40dca48d72e410b39384050efd6adf3b03bb5d96a714c888e38c0640602d"
+    },
+    "at": "CIRISAI/CIRISHolon 45d3919e960160b8239205119e0aa432edfb928a engine/kernel/run4d.mjs"
+   },
+   "how": "the program that solves and prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5d54c180f8e7e16903f2417f6f477de6d64accf73d2fbf58a45efe758b464c0b"
+    },
+    "at": "CIRISAI/CIRISHolon 45d3919e960160b8239205119e0aa432edfb928a engine/kernel/arms4d.json"
+   },
+   "how": "the function, the shares and the held water, formed from the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "79faea1d96143b85f8909d0c40ab69765144801c5f89a0a7fa779111dd14ee97"
+    },
+    "at": "CIRISAI/CIRISHolon 45d3919e960160b8239205119e0aa432edfb928a engine/kernel/kernel_s4d.wasm"
+   },
+   "how": "the module that finds the counts"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.arms.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.arms.water"
+   },
+   "how": "the water whose count falls"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.joined.fit"
+   },
+   "how": "the law whose walk gave the places"
+  }
+ ],
+ "wrong_if": "run4d.mjs form, run again on these solves and bytes, reads a larger distance.",
+ "numbers": [
+  {
+   "name": "a bound pair left out, at the limit",
+   "value": "0.155",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the same as solved",
+   "value": "0.128",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "pairs",
+   "value": "120",
+   "unit": "pairs"
+  },
+  {
+   "name": "answer at the limit over the narrower space's",
+   "value": "1.206",
+   "unit": "1"
+  },
+  {
+   "name": "mean answer from 2.7 to 2.9 Å",
+   "value": "-0.61",
+   "unit": "kJ/mol"
+  }
+ ],
+ "native": {
+  "id": "ARMS.md, FV3",
+  "label": "the function"
+ }
+}

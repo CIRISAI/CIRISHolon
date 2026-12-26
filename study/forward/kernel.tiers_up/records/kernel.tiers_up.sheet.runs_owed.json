@@ -1,0 +1,57 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.sheet.runs_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-26T05:42:17+00:00",
+ "says": "Where do the kernel's own ice, water and steam stand with each other, and what do they conduct and hold, by its own walk?",
+ "about": {
+  "what": "model",
+  "name": "the cube's sheet and its flow's numbers from the kernel's own water"
+ },
+ "when": "The runs are due under the law that joins the wider space of the electrons with the third water, and none is made. The page's cube stands on published water until they are. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.sheet.known"
+   },
+   "how": "the program on a known water"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.sheet.flow"
+   },
+   "how": "the flow on a laid sheet"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.grown.bench_owed"
+   },
+   "how": "the row of the same molecules"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6ed41fc080fe030e5bf2b5851df0ede1ddd8353f0721b8db4505964aede2d550"
+    },
+    "at": "CIRISAI/CIRISHolon e75bbbca7c747e2998b0ce956405d89800409a83 engine/kernel/briefs/SHEET.md"
+   },
+   "how": "the runs by name"
+  }
+ ],
+ "wrong_if": "A record holds the sheet of the kernel's own water with its errors.",
+ "decided_by": "press5v.mjs's fourteen units under the joined law after its row, sheet5v's file from them, and sheetgate5v.mjs on it.",
+ "native": {
+  "id": "SHEET.md, W1 to W4",
+  "label": "the runs"
+ }
+}

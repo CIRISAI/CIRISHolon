@@ -2,17 +2,19 @@
 // solve of a molecule's electrons, the pair of molecules, the molecule's law, its seventh column with the fit of its
 // numbers, the law grown from the pairs that its own walk visits, three molecules solved at once, what the third adds
 // in the law of the step, a clock for each part of the force, one, two and three waters in a wider space and at that
-// space's limit, what their arms give back to a neighbour, the law that joins that space, the nuclei's motion held in
-// counts, the chain that lays the cube's sheet from a walk, that sheet in counts, and the row of the cube's clock
-// read from the walk of its molecules. Two groups more hold the trials a tier's brief stands on: one pair of
-// molecules solved from end to end, and the fit of the law's numbers. Code only. Each number is read from a module's
-// exports, from a pinned results file or from a run's or a trial's log, and none is typed here.
+// space's limit, what their arms give back to a neighbour, the law that joins that space, the law in which the whole
+// liquid answers, the nuclei's motion held in counts, the chain that lays the cube's sheet from a walk, that sheet in
+// counts, and the row of the cube's clock read from the walk of its molecules. Two groups more hold the trials a
+// tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only.
+// Each number is read from a module's exports, from a pinned results file or from a run's or a trial's log, and none
+// is typed here.
 //
 // usage: node study/forward/kernel.tiers_up/make_records.mjs [options]
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
-//                   wide, limit, arms, joined, motion, sheet, counted, cells, row, pair_trial and crossing_trial
+//                   wide, limit, arms, joined, whole, motion, sheet, counted, cells, row, pair_trial and
+//                   crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -53,6 +55,7 @@ const TIER = {
   limit: { make: limit, module: "kernel_s4l.wasm", tag: "4l", results: "S4L_RESULTS.md" },
   arms: { make: arms, module: "kernel_s4d.wasm", tag: "4d", results: "S4D_RESULTS.md" },
   joined: { make: joined, module: "kernel_s5j.wasm", tag: "5j", results: "S5J_RESULTS.md" },
+  whole: { make: whole, module: "kernel_s5u.wasm", tag: "5u", results: "S5U_RESULTS.md" },
   motion: { make: motion, module: "kernel_s5n.wasm", tag: "5n", results: "S5N_RESULTS.md" },
   sheet: { make: sheet, module: "kernel_s5v.wasm", tag: "5v", results: "S5V_RESULTS.md" },
   counted: { make: countedSheet, trial: "count5v.mjs", results: "COUNTED_RESULTS.md" },
@@ -2441,6 +2444,178 @@ function joined(mod) {
     use: { f12: ["limit", "Until then the cube's water is denser than real water by this law's own miss."] } });
   link("wide.exact", "led_to", "joined.fit", "Waters solved in the wider space give the pairs and the thirds that two calls make a law of the step.", "joined");
   link("trio.row_owed", "led_to", "joined.fit", "The question of a wider space is answered in part: the law stands on it.", "joined");
+}
+
+// ================================================================ the whole liquid answers: kernel_s5u.wasm
+// The readings are S5U_RESULTS.md's; the walks are s5u_runs/out's logs.
+function whole(mod) {
+  const log = (f) => kernel(`s5u_runs/out/${f}.txt`), whose = TIER.whole.results;
+  const told = results("whole").replaceAll("−", "-"), found = since(kernel(whose), TODAY), bare = (x) => x.replace("-", "");
+  checks("whole", found);
+  const ran = (f, what) => file("run", log(f), what), res = file("run", kernel(whose), "the record of the tier");
+  const run = [file("run", kernel("grow5u.mjs"), "the program that ran it"), file("run", mod, "the module that ran"), own("control", "whole.bits")];
+  const BASIS = "Each molecule is rigid and of the solve's own shape, and the nuclei are classical.";
+  const row = (what) => pick(told, new RegExp(`\\| ${what} \\| [^|]* \\| (\\d+\\.\\d+)(?: ± (\\d+\\.\\d+))? \\| (-\\d+\\.\\d+)(?: ± (\\d+\\.\\d+))? \\| (\\d+\\.\\d+); (-\\d+\\.\\d+) \\|`), whose);
+
+  const [pairs, thirds] = pick(told, /holds ([\d,]+) pairs and ([\d,]+) triples, each solved by the kernel/, whose).map((x) => x.replace(/,/g, ""));
+  const [doubt, push] = pick(told, /\| U7 the doubt \| (\d+\.\d+) kJ\/mol and (\d+\.\d+) MPa/, whose);
+  statement("whole.fit", { found, about: "the kernel's sixth law of water, formed from its own solves",
+    says: `One call of the kernel forms its law of water from ${big(pairs)} pairs and ${big(thirds)} triples that it solved. Every ` +
+      `molecule of a liquid bends once, in the field of all the others, and the charges and the far pull have no end. The law ` +
+      `says its own doubt: ${doubt} kJ/mol a molecule of the liquid.`,
+    when: `${BASIS} The pairs are by CCSD(T) with their space's limit. The triples are by second order, and the far pull's own third ` +
+      `stands for what CCSD(T) adds to them. Both hold what the molecules' arms answer, from an older function. The doubt is what the ` +
+      `triples leave open in the near third, and ${push} MPa of push goes with it. The kinds of number and their cuts are declared, ` +
+      `and no measured number of water is read.`,
+    grounds: [res, file("run", kernel("map5u.json"), "the solved pairs and triples"), ran("fit", "the fits' lines"), ...run,
+      own("rests_on", "joined.fit", "the law before it"), own("rests_on", "limit.rows", "the space's limit of the pairs"),
+      own("rests_on", "arms.pairs", "what the arms answer")],
+    wrong_if: "u_fit, run again on these bytes, or a second arithmetic on the same rows, reads another doubt.",
+    numbers: [num("pairs", pairs, "pairs"), num("triples", thirds, "triples"), num("the doubt of the energy", doubt, "kJ/mol a molecule"),
+      num("the doubt of the push", push, "MPa")],
+    native: { id: "WHOLE.md, B3 to B9", label: "the law and its fits" },
+    use: { f12: ["premise", "The law of the cube's water, with no cut on its field, as a remainder of the tier below."] } });
+
+  const [fresh, least, most, mean, lean] = pick(told, /(\d+) triples of a walk, solved after it, miss each shell by (\d+\.\d+) to (\d+\.\d+) of the shell's own error, the bar 1\.5; in the mean (-\d+\.\d+) kJ\/mol a molecule and (-?\d+) MPa/, whose);
+  const [first, of, red] = pick(told, /Law 6 on ([\d,]+) triples read (\d+) of its own walk's next ones, and the nearest shell missed by (\d+\.\d+) times its own error/, whose);
+  statement("whole.unseen", { found, about: "the sixth law on triples that its own walk visits",
+    says: `The kernel's sixth law reads ${fresh} triples of its own walk, solved after it, within ${most} times the error of their ` +
+      `shell. The bar set before the run was 1.5.`,
+    when: `Six shells by the middle side, to 5.6 Å, and the least miss is ${least}. In the mean the misses are ${mean} kJ/mol a molecule of ` +
+      `the liquid. It is the second round. The first, on ${first} triples, missed the nearest shell by ${red} times its error over ` +
+      `${of} triples, and they joined the map.`,
+    grounds: [file("run", kernel("s5u_runs/round.json"), "the round's shells"), res, ...run, own("rests_on", "whole.fit")],
+    wrong_if: "gate5u.mjs, run again on these bytes, reads a shell past the bar, or a new round does.",
+    numbers: [num("the largest miss", most, "of the shell's own error"), num("the bar", 1.5, "of the shell's own error"),
+      num("triples", fresh, "triples"), num("the mean miss", mean, "kJ/mol a molecule"), num("its push", lean, "MPa")],
+    native: { id: "WHOLE.md, U5", label: "the walk's own" },
+    use: { f12: ["premise", "How near the law of the cube's water stands to its solves, where the water goes."] } });
+
+  const [liq, ice] = pick(told, /the charges' push is off the whole sum by (\d+\.\d+) MPa in the liquid and (\d+\.\d+) in the ice, the bar 3/, whose);
+  statement("whole.reach", { found, about: "the reach of the charges under the sixth law",
+    says: `The kernel's near clouds and its few waves hold the push of the charges within ${liq} MPa of their whole sum across a ` +
+      `liquid, and within ${ice} across an ice. The bar was 3. The law before it stood 28.9 off.`,
+    when: "Four frames of 600 molecules each. The whole sum is the gate's own arithmetic, with waves up to 0.62 a bohr. The kernel keeps " +
+      "those under 0.36.",
+    grounds: [res, file("run", kernel("gate5u.mjs"), "the whole sum"), file("run", mod, "the module that ran"), own("control", "whole.plants"),
+      own("mentions", "joined.reach", "the same reading under the law before it")],
+    wrong_if: "gate5u.mjs, run again on these bytes, reads the push past the bar.",
+    numbers: [num("the push off the whole sum, liquid", liq, "MPa"), num("the push off the whole sum, ice", ice, "MPa"), num("the bar", 3, "MPa")],
+    native: { id: "WHOLE.md, U3", label: "the reach" },
+    use: { f12: ["premise", "The cut of the field no longer moves the density of the cube's water."] } });
+
+  const [rho, rhoOff, e, eOff, realRho, realE] = row("liquid at 300 K");
+  statement("whole.liquid", { found, about: "the liquid of the kernel's own water at 300 K, under the sixth law",
+    says: `At 300 K the liquid of the kernel's sixth law is ${(100 * (rho / realRho - 1)).toFixed(1)}% denser than real water: ` +
+      `${Number(rho).toFixed(3)} g/cm³ beside ${realRho}. The law before it stood 10% over.`,
+    when: `${BASIS} The reading is the middle half of a slab of 600 molecules with two free sides, over 200 ps less its first quarter. ` +
+      `It is one walk. It is bound by ${bare(e)} kJ/mol a molecule, and the nuclei's own motion takes 3.5 to 3.9 of that off. Real water's ` +
+      `numbers are from published tables, with that motion in them.`,
+    grounds: [ran("liquid300", "the slab"), res, ...run, own("rests_on", "whole.fit"), own("control", "whole.known", "the same walk on a published water")],
+    wrong_if: "grow5u.mjs --slab, run again on these bytes, reads the slab at another density past its error.",
+    numbers: [num("density", rho, "g/cm³"), num("its error", rhoOff, "g/cm³"), num("real water's density", realRho, "g/cm³"),
+      num("energy", e, "kJ/mol a molecule"), num("its error", eOff, "kJ/mol a molecule"), num("real water's energy", realE, "kJ/mol a molecule")],
+    native: { id: "WHOLE.md, FU2", label: "the slab" },
+    use: { f12: ["premise", "The liquid that the cube's next sheet is laid from, and how far it stands from real water."] } });
+
+  const [k6, k6off] = pick(told, /It reads (\d+\.\d+) ± (\d+\.\d+) g\/cm³ under law 6 at 300 K over 100 ps, and its published density is 0\.997/, whose);
+  statement("whole.known", { found, what: "instrument", about: "the kernel's fit and walk on a published rigid water",
+    says: `The kernel's fit, clocks and slab, given a published rigid water in the place of every solve, read its liquid at ` +
+      `${Number(k6).toFixed(3)} g/cm³. Its published density is 0.997.`,
+    when: "The water is TIP4P/2005 at 300 K, on the places of the law's own map, with 600 pairs of its own wall beside them. The " +
+      "slab has 600 molecules, and the walk is 100 ps less its first quarter. The law's own map holds no number of that water.",
+    grounds: [ran("known", "the slab"), file("run", kernel("map5u.mjs"), "what lays the published water"), res, ...run],
+    wrong_if: "grow5u.mjs --slab on a map of map5u.mjs --known reads that water past its error from its published density.",
+    numbers: [num("density read", k6, "g/cm³"), num("its error", k6off, "g/cm³"), num("the published density", 0.997, "g/cm³")],
+    native: { id: "WHOLE.md, B13", label: "the control" },
+    use: { f8: ["premise", "A control with a known answer: what the slab reads is the law's and not the walk's."] } });
+
+  const [iceRho, iceOff, iceE, , realIce] = row("ice at 240 K");
+  statement("whole.ice", { found, about: "ice of the kernel's own water at 240 K, under the sixth law",
+    says: `At 240 K the ice of the kernel's sixth law stands through 50 ps, at ${Number(iceRho).toFixed(3)} g/cm³. Real ice has ` +
+      `${Number(realIce).toFixed(2)}. The ice of the law before it melted there.`,
+    when: `${BASIS} The column has 600 molecules and two free ends, and it is one walk. It is bound by ${bare(iceE)} kJ/mol a molecule. No melting ` +
+      `point is read.`,
+    grounds: [ran("ice240", "the column"), res, ...run, own("rests_on", "whole.fit"), own("mentions", "joined.ice_melts", "the ice of the law before it")],
+    wrong_if: "grow5u.mjs --slab --ice, run again on these bytes, melts at 240 K within 50 ps.",
+    numbers: [num("density", iceRho, "g/cm³"), num("its error", iceOff, "g/cm³"), num("real ice's density", realIce, "g/cm³"), num("energy", iceE, "kJ/mol a molecule")],
+    native: { id: "WHOLE.md, FU4", label: "the ice at 240 K" },
+    use: { f12: ["premise", "The cube's ice can be laid from this law at a temperature of real ice."] } });
+
+  const [restRho, , restE, , realRest, realRestE] = row("ice at rest");
+  statement("whole.ice_at_rest", { found, about: "ice of the kernel's own water at rest, under the sixth law",
+    says: `At rest the ice of the kernel's sixth law has ${Number(restRho).toFixed(3)} g/cm³, and real ice ${Number(realRest).toFixed(3)}. It is ` +
+      `bound by ${bare(restE)} kJ/mol a molecule, and real ice by ${bare(realRestE)}.`,
+    when: `${BASIS} The energy is the inside of a column, the difference of two heights at five sides. The law holds what the molecules' arms ` +
+      `answer, and their zero-point motion softens in it. Real ice's column has its nuclei's own motion taken out, so the two energies ` +
+      `do not hold the same.`,
+    grounds: [ran("cold", "the sides"), res, ...run, own("rests_on", "whole.fit"), own("mentions", "joined.ice_at_rest", "the same lattice under the law before it")],
+    wrong_if: "grow5u.mjs --cold, run again on these bytes, reads another least.",
+    numbers: [num("density at rest", restRho, "g/cm³"), num("energy at rest", restE, "kJ/mol a molecule"), num("real ice's density at rest", realRest, "g/cm³"),
+      num("real ice's energy at rest", realRestE, "kJ/mol a molecule")],
+    native: { id: "WHOLE.md, FU5", label: "the ice at rest" },
+    use: { f12: ["premise", "The bench's ice under the whole law."] } });
+
+  const [ps6, ps5] = pick(told, /\| 7 \| \*\*missed\*\*: (\d+\.\d+) beside law 5's (\d+\.\d+) \|/, whose);
+  const [wholeMs, nearMs] = pick(told, /A whole look is (\d+\.\d+) ms with 145 waves, a near one (\d+\.\d+), and a beat of 10 fs has one of each/, whose);
+  statement("whole.cost", { found, what: "instrument", about: "a picosecond of the kernel's water under the sixth law",
+    says: `The kernel walks 1,200 molecules a picosecond under its sixth law in ${ps6} s of a processor. The bar was 7, and it is ` +
+      `missed. The law before it takes ${ps5}.`,
+    when: `The clocks are those the kernel picks for itself. A look at the whole field takes ${wholeMs} ms and a near one ${nearMs}, and a beat of ` +
+      `10 fs has one of each. The medians of five processes on one machine with other work running beside them.`,
+    grounds: [ran("step", "the medians"), file("run", kernel("step_time5u.mjs"), "what times them"), file("run", mod, "the module that was timed"),
+      own("control", "whole.bits"), own("rests_on", "looks.clocks", "the clocks")],
+    wrong_if: "step_time5u.mjs, run again on this machine with no other work running, reads a longer median.",
+    numbers: [num("a picosecond under the sixth law", ps6, "s"), num("the bar", 7, "s"), num("a picosecond under the law before", ps5, "s"),
+      num("a whole look", wholeMs, "ms"), num("a near look", nearMs, "ms")],
+    native: { id: "WHOLE.md, FU1", label: "cost" },
+    use: { f12: ["background", "What a picosecond of the cube's water costs with its field whole."] } });
+
+  const [many, miss, asked] = pick(told, /the (\d+) of them under 3\.2 Å miss it by (\d+\.\d+) kJ\/mol rms, of (\d+\.\d+) asked/, whose);
+  const [one, two] = pick(told, /the words move the liquid of trial walks of 75 ps from 1\.029 to (\d+\.\d+) and to (\d+\.\d+) g\/cm³/, whose);
+  const [three, missed, wanted] = pick(told, /and (\d+) fresh triples miss it by (\d+\.\d+) kJ\/mol rms, of (\d+\.\d+)\./, whose);
+  statement("whole.arms_owed", { kind: "question", found, about: "what the arms of two and of three close water molecules answer in the liquid",
+    says: "How much do the arms of two and of three close water molecules answer to one another in the liquid of the kernel's own water, " +
+      "and how far does it move the liquid's density?",
+    when: `The words of the arms in the law come from a function of 120 pairs of an older law's walk, and from one share of a triple's third. ` +
+      `${many} fresh pairs of the liquid under 3.2 Å miss theirs by ${miss} kJ/mol, where they ask ${asked}. ${three} fresh triples miss theirs ` +
+      `by ${missed}, of ${wanted}. Formed anew in two ways, the pairs' words move the liquid of trial walks of 75 ps to ${one} and to ${two} ` +
+      `g/cm³, from 1.029.`,
+    grounds: [file("run", kernel("s5u_runs/arms_fresh.json"), "the fresh pairs and triples, their answers and their words"), res, own("rests_on", "arms.pairs", "the function"),
+      own("rests_on", "arms.third", "the share")],
+    wrong_if: "The fresh pairs and triples, solved again, stand at their words.",
+    decided_by: "The arms' answers of 360 pairs that the law's doubt chooses and of 592 twins drawn from its liquid, solved by the kernel, and a walk on the words formed from them.",
+    native: { id: "S5U_RESULTS.md", label: "what is left, by name" },
+    use: { f12: ["limit", "The least tested piece of the law that the cube's next sheet is laid from."] } });
+
+  const far = path.join(ROOT, "lean/CIRISHolon/FarThird.lean");
+  if (fs.existsSync(far)) statement("whole.far_third", { found: since(far, TODAY), kind: "proof",
+    about: "lean/CIRISHolon/FarThird.lean root_third, pair_has_none, flat, walk_home, c9_of_c6",
+    says: "What three far molecules hold past their pairs has one number, and the pull of a pair with the bending of one molecule " +
+      "gives it: three quarters of the bending times that pull. Two molecules alone show nothing of it.",
+    when: "Each molecule is one cloud that answers a field evenly at one frequency, and the third look at their shared rest energy is taken. " +
+      "Three steps from cloud to cloud come home only among three. The theorem says nothing of near molecules.",
+    grounds: [file("proof", far, "the five theorems, with no sorry; the axioms are propext, Classical.choice and Quot.sound")],
+    wrong_if: "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+    native: { id: "c9_of_c6", label: "CIRISHolon.FarThird" },
+    use: { f12: ["premise", "Why the far third of the cube's water has a strength and no choice in it."] } });
+  const sums = path.join(ROOT, "lean/CIRISHolon/WholeWater.lean");
+  if (fs.existsSync(sums)) statement("whole.counted_once", { found: since(sums, TODAY), kind: "proof",
+    about: "lean/CIRISHolon/WholeWater.lean two, three, whole, blind",
+    says: "A law may take its pairs from solves and let the whole liquid answer at once, and count nothing twice. Two molecules then " +
+      "read their solve, whatever the answer is, and any set reads its pairs and the answer's own parts of three and more.",
+    when: "The answer is any number of a finite set that is nothing on one molecule, and the law of a set is its pairs' solves less their " +
+      "own answers and then the set's answer. The theorem says nothing of how good an answer is.",
+    grounds: [file("proof", sums, "two, three, whole and blind, with no sorry; the axioms are propext, Classical.choice and Quot.sound"),
+      file("run", kernel("gate5u.mjs"), "the pass read beside the solves in the module")],
+    wrong_if: "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+    native: { id: "whole", label: "CIRISHolon.WholeWater" },
+    use: { f12: ["premise", "Why the kernel can bend its whole liquid at once and still hold every pair to its solve."] } });
+
+  link("joined.reach", "led_to", "whole.reach", "The red reading asked for the waves, and they are in the law.", "whole");
+  link("joined.gap_owed", "led_to", "whole.liquid", "The question named the wires; this liquid has them.", "whole");
+  link("arms.pairs", "led_to", "whole.arms_owed", "The function of the arms, read where the liquid goes.", "whole");
+  link("whole.ice", "qualifies", "joined.ice_melts", "The same lattice at the same temperature stands under the next law.", "whole");
 }
 
 // ================================================================ the nuclei's motion in counts: kernel_s5n.wasm

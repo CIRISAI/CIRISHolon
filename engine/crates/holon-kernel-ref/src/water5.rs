@@ -99,6 +99,12 @@ pub mod sum5;
 // S5j (kernel/briefs/JOINED.md): law 5's head, the negative charge's seat, the field's cloud, the far pull and its
 // sheets. A child module, as the third water's term is.
 pub mod seat5;
+// S5u (kernel/briefs/WHOLE.md, B2, B3, B9 and B10): the fits of law 6 from both maps, its record, its laying and the
+// doubt of a walked liquid's energy and push. Its state stands beside the Mirror, whose fields it reads and writes.
+pub mod fit5u;
+// S5u (kernel/briefs/WHOLE.md, B4 to B8 and B11): law 6's pass but for its pairs' function and far pull. A child module,
+// as law 5's seat is.
+pub mod whole5;
 // S5o (kernel/briefs/LOOKS.md): the three parts of the force, each with a clock of its own, read from three looks at
 // its power. A child module, as the bench is.
 pub mod look5;
@@ -1226,6 +1232,8 @@ pub struct Mirror {
     /// Law 5's words, its two rows, the sheets' table and grid (`engine/kernel/briefs/JOINED.md`, B2 to B6). All are
     /// empty in every earlier tier, and then the pass is its own.
     pub joined: seat5::Joined,
+    /// Law 6's form where it stands (`engine/kernel/briefs/WHOLE.md`); none under every earlier law.
+    pub whole: whole5::Whole,
     /// The looks, the weights of a pass and the beat (`engine/kernel/briefs/LOOKS.md`, B1). `m` and `split` are 0 in
     /// every earlier tier, and then the pass and the step are its own.
     pub look: look5::Look,
@@ -1466,6 +1474,7 @@ impl Mirror {
             press: press::Press::default(),
             sum: sum5::Sum::default(),
             joined: seat5::Joined::default(),
+            whole: whole5::Whole::default(),
             look: look5::Look::new(),
             inlist: vec![false; N_CAP * N_CAP],
             listed_at: vec![[0.0; 3]; N_CAP],
@@ -1608,8 +1617,11 @@ impl Mirror {
         self.row_of(COULOMB_SF).p[1] != self.row_of(LJ_SF).p[2]
             || self.seam_rows_bad()
             || self.cross_rows_bad()
-            || self.sum_rows_bad()
-            || self.joined_rows_bad()
+            || match self.whole.form {
+                // law 6 has rules of its own for the rows of kinds 7 to 10 (`whole5.rs`)
+                Some(_) => self.whole_rows_bad(),
+                None => self.sum_rows_bad() || self.joined_rows_bad(),
+            }
     }
 
     /// A row applies to a site pair iff `{ta, tb}` is `{sa, sb}` unordered, or both are -1.
@@ -2906,6 +2918,12 @@ impl Mirror {
             self.epot5 = self.epot5 + e;
             asum_step = asum_step + size;
         }
+        // law 6 (`whole5.rs`, 11): the rest of its force
+        if self.whole.form.is_some() {
+            let (e, size) = self.whole_pass(weights.map_or(1.0, |w| w.wn), weights.map_or(1.0, |w| w.wf));
+            self.epot5 = self.epot5 + e;
+            asum_step = asum_step + size;
+        }
         // kind 8: the term over the pairs kept; what the In and the Out pairs change of it is the ledger's
         let mut third_moved = None;
         if let Some(t) = law.third.as_deref().filter(|_| has_third) {
@@ -2929,7 +2947,9 @@ impl Mirror {
         }
         self.sum.work = kept;
         // S5o: a pass that leaves a part out leaves the potential as it stood
-        if weights.is_some_and(|w| !w.whole()) {
+        // (law 6 has no third part: its near and its far one are the whole)
+        let six = self.whole.form.is_some();
+        if weights.is_some_and(|w| !(w.whole() || (six && w.wn != 0.0 && w.wf != 0.0))) {
             self.epot5 = stands;
         }
         if track && self.rule5 >= 2 {

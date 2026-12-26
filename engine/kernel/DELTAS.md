@@ -3,10 +3,11 @@
 One engine runs the cube on four sheets of water's phases. One is laid from published water, and the page's cube
 stands on it. Three are laid from walks of the kernel's own molecules: law 3 holds pairs of waters alone
 (`S5Y_RESULTS.md`), law 4 holds what a third water adds as well (`S5Z_RESULTS.md`), and law 5 joins the wider space,
-the charges' reach and more solved places (`S5J_RESULTS.md`). The three sheets are trials and not certified builds;
-`cube_trials/deltas.json` and `cube_trials/deltas5.json` hold their numbers. Laws 3 and 4 ran on `kernel_s5f.wasm`,
-law 5 on `kernel_s5v.wasm`. On the beats of `kernel_s5h.wasm` law 5's cube stands within 0.5 K of that, in the mean of
-its water at each second of the six scenes (`node cube5.mjs --water DIR`).
+the charges' reach and more solved places (`S5J_RESULTS.md`). A sixth law, in which the whole liquid answers, walks
+and has no sheet (`S5U_RESULTS.md`). The three sheets are trials and not certified builds; `cube_trials/deltas.json`
+and `cube_trials/deltas5.json` hold their numbers. Laws 3 and 4 ran on `kernel_s5f.wasm`, law 5 on `kernel_s5v.wasm`.
+On the beats of `kernel_s5h.wasm` law 5's cube stands within 0.5 K of that, in the mean of its water at each second of
+the six scenes (`node cube5.mjs --water DIR`).
 
 A difference from real water is read as a wire that is missing. The wire is named, built, and the cube is run again.
 No number is moved toward measured water. A difference that stands when every wire is in counts against the walk, and
@@ -18,13 +19,13 @@ it is reported here.
 |---|---|---|---|---|
 | W1 | the third water | what a third molecule adds to three pairs, which no pair shows | `Third.lean`, `Bodies.lean` | in the kernel: solved by S4t, walked by S5z and S5j |
 | W2 | the wider space | room for a molecule's electrons to lean toward a neighbour, 41 functions a molecule for 7 | `KeptSpace.lean` | in the kernel: solved by S4b, walked by S5j |
-| W3 | the charges' reach | a charge pulls past the walk's edge, and the cloud round a molecule answers it | `FieldCloud.lean` | the cloud is in the kernel, S5j, and holds a liquid 29 MPa too tightly; on trial a sum over waves gives back what it leaves out |
-| W4 | the nuclei's motion | heat held in counts and not as a classical body holds it | none in the tree | in the kernel, S5n; its runs wait for the wires above them |
-| W5 | four waters and more | what is left when pairs and thirds are taken out | `Bodies.lean` | on trial the bending shared by all neighbours holds it: 160 fours of the liquid miss by 0.07 ± 0.22 kJ/mol a molecule |
-| W6 | the arms' answer | a molecule's arms lengthen where a neighbour pulls | `Fast.lean` | in the kernel: S4d solves it on 120 pairs and 60 triples; the next law walks it |
-| W7 | the space's own limit | what a space wider than 41 functions a molecule still adds | `KeptSpace.lean`, `Squares.lean` | in the kernel: S4l solves every pair and third of law 5's map at its limit; the next law walks them |
-| W8 | the third at a distance | the far pull's own third, and a nearer form of what close waters add | none in the tree | named, on trial |
-| W9 | the wall | what two waters hold where they are pushed closer than a map's walk reached | none in the tree | 104 places are solved by the kernel; the next law holds them |
+| W3 | the charges' reach | a charge pulls past the walk's edge, and the cloud round a molecule answers it | `FieldCloud.lean` | in the kernel: clouds near and 145 waves far hold a liquid within 0.3 MPa of the whole sum, S5u |
+| W4 | the nuclei's motion | heat held in counts and not as a classical body holds it | none in the tree | in the kernel, S5n, and its count moves the sheet (`COUNTED_RESULTS.md`); its runs wait for the wires above them |
+| W5 | four waters and more | what is left when pairs and thirds are taken out | `Bodies.lean`, `WholeWater.lean` | in the kernel, S5u: every molecule bends in the field of all the others. On trial ten clusters of the liquid leave −0.02 ± 0.02 kJ/mol a molecule |
+| W6 | the arms' answer | a molecule's arms lengthen where a neighbour pulls | `Fast.lean` | in the kernel: S5u walks what S4d's function of 120 pairs says. 25 close pairs of the liquid miss it by 0.54 kJ/mol of 0.62, so it is formed anew on 952 more solves, which are running |
+| W7 | the space's own limit | what a space wider than 41 functions a molecule still adds | `KeptSpace.lean`, `Squares.lean` | in the kernel: S5u walks the limit of 3,239 pairs. A triple in a wider space is the next tier's (`briefs/DEEP.md`) |
+| W8 | the third at a distance | the far pull's own third, and a nearer form of what close waters add | `FarThird.lean` | in the kernel, S5u: the far third at the strength that the pair's pull gives it |
+| W9 | the wall | what two waters hold where they are pushed closer than a map's walk reached | none in the tree | in the kernel: S5u's map holds 188 places of the wall |
 | W10 | the molecule's own shape | an arm 0.0103 bohr shorter, at the limit of its space | none in the tree | in the kernel: S4d's lone water rests there, and the arms' answer carries it to the pairs and the thirds |
 
 ## 2. The waters
@@ -53,11 +54,13 @@ The ice at rest comes from 17 kJ/mol too strong to 1.6, and the ice's density fr
 **What it leaves.** The liquid binds too hard, by 6.0 kJ/mol in the heat of boiling at 300 K, and is 14% too dense.
 The ice melts at 197 K or under, 76 K or more under real ice.
 
-**What the next wires do on trial**, in a slab of 600 molecules at 300 K and no push. With the space's limit on 2,013
-pairs, a richer form of the third on 2,888 solved ones, the bending shared by all neighbours, the far pull's third and
-the charges' whole reach, the liquid stands at 1.051 ± 0.002 g/cm³ and −42.1 kJ/mol a molecule, beside 0.997 and −41.5
-in real water. The same programs walk a published model of water, whose density is known, to within 0.6% of it. So 5%
-is left to the law, and it is open.
+**What the sixth law does**, in a slab of 600 molecules at 300 K and no push. With the whole field, the whole bending,
+the far pull's third, the space's limit in the pairs and what the arms answer, the liquid stands at 1.032 ± 0.002
+g/cm³ and −45.19 kJ/mol a molecule, beside 0.997 and −41.5 in real water. The nuclei's own motion takes 3.5 to 3.9
+kJ/mol off the energy, and the walk does not hold it. The same programs walk a published model of water to 0.996 ±
+0.004, and its published density is 0.997. So 3.5% is left to the law. Its least tested piece is W6. Formed anew in
+two ways, the words of the pairs' arms move the density by 0.4% down and by 0.5% up. Those of the triples ask for 2.3
+± 2.5% less, on 168 fresh twins. The solves that settle both are running.
 
 ## 3. The cube under the same buttons, 15 composites a side
 
@@ -91,10 +94,10 @@ ticks alone the joined law's cube costs 0.62 to 0.71 s a second (`cube_trials/de
   off the sheet.
 - 9 of its 46 readings lie over three errors from the function. Law 5 binds 3 of 20 close pairs of steam 7 to 12
   kJ/mol too hard, so its second virials are left out of the sheet. With them it boils at 395 K.
-- Law 4 in its trial is formed from the first 360 triples. The module that stands has 540, and it lays the same
-  places higher: the ice at rest by 2.7 kJ/mol a molecule, the liquid at 420 K by 1.1 to 1.3.
-- Law 4's liquid at 300 K is close to a glass: its oxygens travel 0.1 Å² in 24 ps. Its third term binds the ice
-  3.2 ± 1.7 kJ/mol more than the solver binds the same triples.
+- Law 4 in its trial is formed from the first 360 triples. The module that stands has 540, and it lays the same places
+  higher: the ice at rest by 2.7 kJ/mol a molecule, the liquid at 420 K by 1.1 to 1.3.
+- Law 4's liquid at 300 K is close to a glass: its oxygens travel 0.1 Å² in 24 ps. Its third term binds the ice 3.2 ±
+  1.7 kJ/mol more than the solver binds the same triples.
 - A bath holds the molecules' motion between two looks, and the water stands a little under it. Law 5's temperatures
   are its own (`briefs/RUNS.md`, choice 7). Those of laws 3 and 4 are the bath's, 0.7% high.
 - The conductivities of laws 3 and 4 are stand-ins. The nuclei are classical and the molecule is rigid in all three.

@@ -851,6 +851,23 @@ cargo run -q --release -p holon-kernel-ref --example pin5j 2>/dev/null >/dev/nul
   && ok "the kernel, S5j: the committed kernel_s5j.wasm meets the referee's pins (pins5j.sha256; S5j 4 of 5 gates, J5 red as reported, the cost a quiet-machine run)" \
   || no "the kernel, S5j: the committed kernel_s5j.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5j; cd kernel; sha256sum -c pins5j.sha256; node gate5j.mjs --no-cost; J5 alone is red, at -28.9 MPa)"
 
+# S5u (2026-12-26, build mode; kernel/briefs/WHOLE.md): the whole liquid answers. Under law 6 every molecule bends
+# once, in the field of all the others, the charges reach their end by clouds near and by waves far, and the far pull
+# has its own third. One call forms the law from the 3,358 pairs and 3,040 triples of map5u.json. A build, with no
+# stake (kernel/S5U_RESULTS.md; standard/registry/kernel.water_whole.json). The referee's tests are in the
+# holon-kernel-ref tests above. pin5u writes pins5u.json again; pins5u.sha256 holds it, the map, the fragments and the
+# module, kernel_s5u.wasm, which kernel/build_s5u.sh builds: 1,691,018 bytes, 2,806 pages. gate5u.mjs reads nine
+# tests: the records by bits, S5j's records on this module, the slope, the solves, the reach against the whole sum,
+# the wall, a round of its own walk, that it stands, the doubt, and the refusals. All nine are green. The cost is a
+# quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example pin5u 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5u.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || { u_out=$(cd kernel && node gate5u.mjs --no-cost 2>/dev/null || true); \
+            grep -q '^S5u kernel gates: 9/9 (1477 records)' <<<"$u_out"; }; } \
+  && ok "the kernel, S5u: the committed kernel_s5u.wasm meets the referee's pins (pins5u.sha256; S5u 9 of 9 gates, the cost a quiet-machine run)" \
+  || no "the kernel, S5u: the committed kernel_s5u.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5u; cd kernel; sha256sum -c pins5u.sha256; node gate5u.mjs --no-cost)"
+
 # S5h (2026-12-26, build mode; kernel/briefs/CELLS.md): the cube's own clock and size of cell. The sound keeps its
 # tick; mass, energy and the push move once a beat, whose length is read from three looks at the cube against the
 # reader's acuity; a beat ends where the surface crosses a layer of composites; and a direction along which every

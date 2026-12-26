@@ -1,0 +1,421 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.water_whole",
+  "name": "the kernel's law of water in which the whole liquid answers, near and far",
+  "plain": "S5u is the sixth law of the kernel's water. Every molecule bends once, in the field of all the others. The charges and the far pull have no end, by clouds near and waves far, and the far pull has its own third. One call forms the law from 3,358 pairs and 3,040 triples that the kernel solved, and it says which triple would tell it most. No number of real water is read. Its liquid at 300 K is 3.5% too dense, where the law before it was 10%. Its ice stands at 240 K, where the ice of the law before it melted. The least tested piece is what the molecules' arms answer to a close bent neighbour.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the window's molecules of S5, up to 1,200 rigid waters of the wider solve's shape, the field at three sites of each and its answer; maps of up to 4,096 pairs and 3,072 triples of waters, each energy kept in its named parts",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5u.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_joined",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.limit_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.arms_answer",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_looks",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.wide_solve",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5U_RESULTS.md",
+      "quote": "Its map `map5u.json` holds 3,358 pairs and 3,040 triples, each solved by the kernel."
+    },
+    {
+      "path": "engine/kernel/S5U_RESULTS.md",
+      "quote": "and the map holds the pairs and the triples that the liquid itself visits. No measured number of water is in it."
+    },
+    {
+      "path": "engine/kernel/S5U_RESULTS.md",
+      "quote": "A pair's word of the arms comes from S4d's function, formed on 120 pairs of law 5's walk."
+    },
+    {
+      "path": "engine/kernel/S5U_RESULTS.md",
+      "quote": "the 25 of them under 3.2 Å miss it by 0.54 kJ/mol rms, of 0.62 asked"
+    },
+    {
+      "path": "engine/kernel/S5U_RESULTS.md",
+      "quote": "A triple's word is one share of its third, and 336 fresh triples miss it by 0.14 kJ/mol rms, of 0.36."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what a call returns, the digests of the law, of the fits' steps and of the state, the energies, the forces, and the bytes the fits write"
+    },
+    {
+      "id": "back",
+      "reads": "the calls of laws 3 to 5 on this module"
+    },
+    {
+      "id": "reach",
+      "reads": "the push of the charges across a liquid and across an ice of 600 molecules"
+    },
+    {
+      "id": "unseen",
+      "reads": "the near third of a triple that the law's own walk visits and that the numbers were not formed from"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/WHOLE.md",
+            "quote": "the module is its pins at every record"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the digests of the law's tables and of the fits' steps, the energies and the forces, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5u.json, by holon-kernel-ref's examples/pin5u.rs)",
+            "over": "every record of eight scripts: 651 records, and every byte the fits write"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "back/law_five",
+      "readers": [
+        {
+          "id": "law_five",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/WHOLE.md",
+            "quote": "laws 3 to 5 give S5j's records by bits"
+          },
+          "budget": {
+            "quantity": "the records of S5j's same, wide, turn, slabs and refuse scripts on this module, against S5j's own pins",
+            "agrees_with": "the pins of the tier before it (engine/kernel/pins5j.json)",
+            "over": "826 records of five scripts"
+          },
+          "reads": [
+            "back"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "reach/whole_sum",
+      "readers": [
+        {
+          "id": "whole_sum",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/WHOLE.md",
+            "quote": "the charges' push on both columns is within 3 MPa of the gate's own whole sum"
+          },
+          "budget": {
+            "quantity": "the push of the charges less the whole sum's, in MPa: the largest of a liquid and an ice of 600 molecules",
+            "bound": 3,
+            "unit": "absolute"
+          },
+          "reads": [
+            "reach"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "unseen/own_walk",
+      "readers": [
+        {
+          "id": "own_walk",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/WHOLE.md",
+            "quote": "the thirds of a round, solved after, miss a shell by under 1.5 of its own error"
+          },
+          "budget": {
+            "quantity": "the law's third of a triple less the solved one: the root mean square of a shell of the middle side over that shell's own error with a row left out, the largest of six shells",
+            "bound": 1.5,
+            "unit": "relative"
+          },
+          "reads": [
+            "unseen"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/WHOLE.md",
+            "quote": "the module is its pins at every record"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the digests of the law's tables and of the fits' steps, the energies and the forces, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5u.json, by holon-kernel-ref's examples/pin5u.rs)",
+            "over": "every record of eight scripts: 651 records, and every byte the fits write"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "law_five",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/WHOLE.md",
+            "quote": "laws 3 to 5 give S5j's records by bits"
+          },
+          "budget": {
+            "quantity": "the records of S5j's same, wide, turn, slabs and refuse scripts on this module, against S5j's own pins",
+            "agrees_with": "the pins of the tier before it (engine/kernel/pins5j.json)",
+            "over": "826 records of five scripts"
+          },
+          "reads": [
+            "back"
+          ]
+        },
+        {
+          "id": "whole_sum",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/WHOLE.md",
+            "quote": "the charges' push on both columns is within 3 MPa of the gate's own whole sum"
+          },
+          "budget": {
+            "quantity": "the push of the charges less the whole sum's, in MPa: the largest of a liquid and an ice of 600 molecules",
+            "bound": 3,
+            "unit": "absolute"
+          },
+          "reads": [
+            "reach"
+          ]
+        },
+        {
+          "id": "own_walk",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/WHOLE.md",
+            "quote": "the thirds of a round, solved after, miss a shell by under 1.5 of its own error"
+          },
+          "budget": {
+            "quantity": "the law's third of a triple less the solved one: the root mean square of a shell of the middle side over that shell's own error with a row left out, the largest of six shells",
+            "bound": 1.5,
+            "unit": "relative"
+          },
+          "reads": [
+            "unseen"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5u on S5j's module: rigid waters of the solve's own shape under law 6, at the clocks that o_pick sets; pairs by CCSD(T) in aug-cc-pVDZ with their space's limit and what their arms answer; triples by second order in the three's functions with what their arms answer; clouds of 14 and of 18 bohr and waves to 0.36 a bohr; the nuclei classical; binary64, one operation at a time; the runs of 2026-12-26 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5U_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "872c8a46c63945ccad987b0a723fe59dfc972fd16b7064c69022f81214e0d205"
+          },
+          "quote": "pins at 651 records of 8 scripts, equal by bits"
+        },
+        {
+          "gate": "the kernel, S5u: the committed kernel_s5u.wasm meets the referee's pins (pins5u.sha256; S5u 9 of 9 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "back/law_five",
+        "of": "reader",
+        "reader": "law_five"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5U_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "872c8a46c63945ccad987b0a723fe59dfc972fd16b7064c69022f81214e0d205"
+          },
+          "quote": "S5j's 826 records under laws 3 to 5, equal by bits"
+        },
+        {
+          "gate": "the kernel, S5u: the committed kernel_s5u.wasm meets the referee's pins (pins5u.sha256; S5u 9 of 9 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "reach/whole_sum",
+        "of": "reader",
+        "reader": "whole_sum"
+      },
+      "bound": {
+        "value": 1.87,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5U_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "872c8a46c63945ccad987b0a723fe59dfc972fd16b7064c69022f81214e0d205"
+          },
+          "quote": "the charges' push is off the whole sum by 0.29 MPa in the liquid and 1.87 in the ice, the bar 3"
+        },
+        {
+          "gate": "the kernel, S5u: the committed kernel_s5u.wasm meets the referee's pins (pins5u.sha256; S5u 9 of 9 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "unseen/own_walk",
+        "of": "reader",
+        "reader": "own_walk"
+      },
+      "bound": {
+        "value": 1.23,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5U_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "872c8a46c63945ccad987b0a723fe59dfc972fd16b7064c69022f81214e0d205"
+          },
+          "quote": "299 triples of a walk, solved after it, miss each shell by 0.72 to 1.23 of the shell's own error, the bar 1.5"
+        },
+        {
+          "gate": "the kernel, S5u: the committed kernel_s5u.wasm meets the referee's pins (pins5u.sha256; S5u 9 of 9 gates, the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants5u.mjs, one edit each, in the own part of the contacts, the answer's rounds, the clouds, the waves, the far third and the doubt; a fault is caught when a test that is green with no fault is red",
+      "planted": 14,
+      "caught": 14,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5U_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "872c8a46c63945ccad987b0a723fe59dfc972fd16b7064c69022f81214e0d205"
+          },
+          "quote": "**The planted faults**, `node plants5u.mjs`: 14 of 14 caught."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "liquid_density_at_300_k": {
+      "value": 1.032,
+      "unit": "g/cm^3",
+      "source": {
+        "path": "engine/kernel/S5U_RESULTS.md",
+        "quote": "| liquid at 300 K | 600 molecules, 200 ps | 1.032 ± 0.002 | −45.19 ± 0.02 | 0.997; −41.5 |"
+      }
+    },
+    "ice_density_at_240_k": {
+      "value": 0.941,
+      "unit": "g/cm^3",
+      "source": {
+        "path": "engine/kernel/S5U_RESULTS.md",
+        "quote": "| ice at 240 K | 600 molecules, 50 ps | 0.941 ± 0.001 | −53.56 ± 0.02 | 0.920; −49.1 |"
+      }
+    },
+    "doubt_of_the_energy": {
+      "value": 0.135,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S5U_RESULTS.md",
+        "quote": "| U7 the doubt | 0.135 kJ/mol and 21.5 MPa, the gate's own inverse within 2.2e-12;"
+      }
+    },
+    "picosecond_of_1200_molecules": {
+      "value": 8.24,
+      "unit": "s of a processor",
+      "source": {
+        "path": "engine/kernel/S5U_RESULTS.md",
+        "quote": "| 4.5 to 6; law 5's is 3.55 | 7 | **missed**: 8.24 beside law 5's 3.75 |"
+      }
+    }
+  },
+  "not_claimed": [
+    "Real water's liquid. The law's own at 300 K is 3.5% too dense.",
+    "A melting point or a critical point. The row of RUNS.md reads them.",
+    "The nuclei's own motion: the walk is classical, and the count takes 0.8 to 1.3% off the density at 300 K.",
+    "The brief's bar on the cost, 7 s a picosecond of 1,200 molecules: it is missed at 8.24.",
+    "The liquid at 260, 350 and 400 K and the steam at 450 K: they wait for the map's next edition."
+  ],
+  "owed": [
+    "The arms' answers of the liquid's own pairs and triples, as the second edition of the map.",
+    "The wider space's word on the triples (briefs/DEEP.md).",
+    "The row of RUNS.md under this law with the count of the nuclei's motion, and the cube's sheet from it."
+  ]
+}

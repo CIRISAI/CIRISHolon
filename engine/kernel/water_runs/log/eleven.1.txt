@@ -1,0 +1,5 @@
+pair 40000: 0.00 kJ/mol, its arms answer -0.136; 157 s
+pair 40012: 0.00 kJ/mol, its arms answer 0.082; 103 s
+pair 40024: 0.00 kJ/mol, its arms answer -0.751; 110 s
+pair 40036: 0.00 kJ/mol, its arms answer -0.066; 101 s
+pair 40048: 0.00 kJ/mol, its arms answer -0.762; 110 s

@@ -2,3 +2,7 @@ exit 0: node water_runs/deep/deep.mjs water_runs/deep/places.json water_runs/dee
 exit 0: node water_runs/deep/deep.mjs water_runs/deep/places.json water_runs/deep/runs 1/8
 exit 0: node water_runs/deep/deep.mjs water_runs/deep/places.json water_runs/deep/runs 2/8
 exit 0: node water_runs/deep/deep.mjs water_runs/deep/places.json water_runs/deep/runs 3/8
+exit 0: node water_runs/wide/runw.mjs water_runs/wide/places.json water_runs/wide/runs 6/12
+exit 0: node water_runs/wide/runw.mjs water_runs/wide/places.json water_runs/wide/runs 5/12
+exit 0: node water_runs/wide/runw.mjs water_runs/wide/places.json water_runs/wide/runs 7/12
+exit 0: node water_runs/wide/runw.mjs water_runs/wide/places.json water_runs/wide/runs 8/12

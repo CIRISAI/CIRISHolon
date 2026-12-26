@@ -38,6 +38,10 @@
 //! S5y (`engine/kernel/briefs/GROWN.md`, B5) is here at the same two places: the pass takes the row of kind 7 where
 //! kind 6 stands under law 2, and `table_refused` reads its rules. The rest of it is the child modules [`poly5`] and
 //! [`fit5y`].
+//!
+//! S5z (`engine/kernel/briefs/THIRD.md`, B7) is here at three places: the pass keeps the pairs the third water's term
+//! reads and runs the term after the walls, `table_refused` reads the rules of its row, and the ledger's row takes
+//! what the In and the Out pairs change of it. The rest of it is the child modules [`sum5`] and [`fit5z`].
 
 use crate::nucleus3::fnv_bytes;
 use holon_chem::scalar::{Dd, Scalar};
@@ -78,6 +82,12 @@ pub mod press;
 // S5v (kernel/briefs/SHEET.md, B6 to B8): the water of the cube's sheet and its laying. It reads none of the fields
 // below.
 pub mod fluid5v;
+// S5z (kernel/briefs/THIRD.md, B6): the fit of the third water's term from the map of solved triples. It reads none
+// of the fields below.
+pub mod fit5z;
+// S5z (kernel/briefs/THIRD.md): what a third water adds, a term on the sums a molecule gathers, its row and its calls.
+// A child module, as the contact's function is.
+pub mod sum5;
 // S5w (Amendment 26): the window on the folded cube. A child module, so that it reads and writes the fields
 // below as `$m_walk_*` reads and writes the kernel's memory.
 mod walk;
@@ -1071,6 +1081,8 @@ struct Law {
     cross: Option<Box<cross::Served>>,
     /// Kind 7: its row and its numbers (GROWN.md, B5).
     poly: Option<Box<poly5::Served>>,
+    /// Kind 8: its row and its table (THIRD.md, B7).
+    third: Option<Box<sum5::Served>>,
 }
 
 /// SPEC_S5 sections 2 to 7 in Rust.
@@ -1192,6 +1204,9 @@ pub struct Mirror {
     pub count: count5::Count,
     /// The book of the push along `z` (`engine/kernel/briefs/SHEET.md`, B2). No step reads it.
     pub press: press::Press,
+    /// The words of the third water's term, its row, its table, its fit's constants and work, the map of solved
+    /// triples and the run's regions (`engine/kernel/briefs/THIRD.md`, B1).
+    pub sum: sum5::Sum,
 }
 
 /// The referee's readings of Amendment 21 item 8.
@@ -1427,6 +1442,7 @@ impl Mirror {
             poly: poly5::Poly::default(),
             count: count5::Count::default(),
             press: press::Press::default(),
+            sum: sum5::Sum::default(),
             inlist: vec![false; N_CAP * N_CAP],
             listed_at: vec![[0.0; 3]; N_CAP],
             report: Report::default(),
@@ -1556,7 +1572,8 @@ impl Mirror {
 
     /// `m_init`'s table refusal: not exactly one row of each kind 1 to 4, COULOMB_SF's `p1` and LJ_SF's `p2`
     /// differing, a row of kind 5 that fails a rule of LAW.md's B5 item 2, a row of kind 6 that fails one of
-    /// CROSSING.md's, or a row of kind 7 that fails one of GROWN.md's. A row of another kind is ignored.
+    /// CROSSING.md's, or a row of kind 7 or 8 that fails one of GROWN.md's or THIRD.md's. A row of another kind is
+    /// ignored.
     fn table_refused(&self) -> bool {
         let rows: Vec<TermRow> = (0..8).map(|i| self.term_row(i)).collect();
         for kind in [COULOMB_SF, LJ_SF, WALL, BATH] {
@@ -1567,7 +1584,7 @@ impl Mirror {
         self.row_of(COULOMB_SF).p[1] != self.row_of(LJ_SF).p[2]
             || self.seam_rows_bad()
             || self.cross_rows_bad()
-            || self.poly_rows_bad()
+            || self.sum_rows_bad()
     }
 
     /// A row applies to a site pair iff `{ta, tb}` is `{sa, sb}` unordered, or both are -1.
@@ -1605,6 +1622,7 @@ impl Mirror {
             seam: self.seam_slots(),
             cross: self.crossing(),
             poly: self.grown(),
+            third: self.third(),
         }
     }
 
@@ -2522,6 +2540,15 @@ impl Mirror {
         let rc2 = rc * rc;
         let l = self.side5;
         let r_mol2 = r_mol * r_mol;
+        // kind 8 (THIRD.md, B7): the pairs its run reads, kept in the pass's order
+        let mut kept = std::mem::take(&mut self.sum.work);
+        let third_cut2 = match law.third.as_deref() {
+            Some(t) => {
+                kept.open(n);
+                t.p[5] * t.p[5]
+            }
+            None => 0.0,
+        };
         for i in 0..n {
             for j in i + 1..n {
                 let o = sub(self.r5[3 * i], self.r5[3 * j]);
@@ -2573,6 +2600,16 @@ impl Mirror {
                     }
                 }
                 let (ns_i, ns_j) = (self.nsites(i), self.nsites(j));
+                // a pair whose oxygens stand inside the cut; without the row the cut is 0
+                if dot(oo, oo) < third_cut2 && (ns_i, ns_j) == (3, 3) {
+                    let p1 = law.third.as_deref().map_or(0.0, |t| t.p[1]);
+                    let moved = match kind {
+                        PairKind::In => 4,
+                        PairKind::Out => 8,
+                        _ => 0,
+                    };
+                    kept.keep(i, j, [shift[0] * p1, shift[1] * p1], moved);
+                }
                 let mut u = 0.0f64;
                 let mut fi = [[0.0f64; 3]; 3];
                 let mut fj = [[0.0f64; 3]; 3];
@@ -2779,6 +2816,15 @@ impl Mirror {
         if pushed {
             self.report.wall_passes += 1;
         }
+        // kind 8: the term over the pairs kept; what the In and the Out pairs change of it is the ledger's
+        let mut third_moved = None;
+        if let Some(t) = law.third.as_deref() {
+            let r = self.third_run(t, &mut kept);
+            self.epot5 = self.epot5 + r.e;
+            asum_step = asum_step + r.size;
+            third_moved = Some(r.moved);
+        }
+        self.sum.work = kept;
         if track && self.rule5 >= 2 {
             for m in 0..n {
                 if self.mol[m].coarse == 0 {
@@ -2789,9 +2835,13 @@ impl Mirror {
             self.mesh.reach_passes += 1;
         }
         if framed {
-            self.work5 = self.work5 + (pe_in - pe_out);
+            let moved = match third_moved {
+                Some(x) => (pe_in - pe_out) + x,
+                None => pe_in - pe_out,
+            };
+            self.work5 = self.work5 + moved;
             if nio > 0 {
-                self.post(3, pe_in - pe_out, nio as f64);
+                self.post(3, moved, nio as f64);
                 if track {
                     self.rr.b_3 = self.rr.b_3 + (((64 + nio) as f64) * row_a);
                 }

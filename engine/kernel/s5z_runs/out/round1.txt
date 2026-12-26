@@ -1,0 +1,10 @@
+one round: 600 molecules under law 4, 10 ps at 500 K and 10 ps at 300 K in a bath of 0.05 ps, then 10 frames a picosecond apart; seed 13
+  in the frames' mean -44.46 kJ/mol a molecule, -25.81 of it the third water's, at 299 K; no two oxygens under 2.20 angstrom
+  60 triples solved by kernel_s4t.wasm, sha-256 212b6a62e32fee25, coupled cluster with singles and doubles, in 8.9 s by 2 processes, 0.224 s a triple in the median
+  the longer arm from 0.1 to 3 angstrom: 30 triples of 15.310 kJ/mol rms; the term within 0.708, 0.045 in the mean, the largest miss 1.48
+  the longer arm from 3 to 3.4 angstrom: 15 triples of 7.352 kJ/mol rms; the term within 0.491, 0.079 in the mean, the largest miss 1.23
+  the longer arm from 3.4 to 4.6 angstrom: 15 triples of 8.737 kJ/mol rms; the term within 0.792, 0.187 in the mean, the largest miss 2.96
+  FZ3: before it saw them the term reads 60 triples of 12.239 kJ/mol rms; the term within 0.684, 0.089 in the mean, the largest miss 2.96; the bar is 0.61, a quarter of kT, and it is missed: a round runs again
+  the fit before: 420 triples of 4.246 kJ/mol rms; rate 1.3 a bohr, ridge 0.00001; the error 0.246 kJ/mol at the triples, 0.369 on each left out
+  the fit now: 480 triples of 5.873 kJ/mol rms; rate 1.3 a bohr, ridge 0.00001; the error 0.293 kJ/mol at the triples, 0.436 on each left out
+  the map is in map5z.json, for examples/map5z.rs

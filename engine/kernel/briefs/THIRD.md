@@ -42,7 +42,8 @@ With the larger basis's third on law 3's pairs the trial's slab reads 0.97 g/cm�
 million multiply-adds, and 30 turns are 0.03 s at the rate of the pair's pass, 1.28 thousand million in 0.20 s. The
 term in plain C, its distances its own, takes 2.7 to 3.1 ms at the trial's 600 molecules: 5.3 to 6.1 at 1,200, beside
 10.1. From 120, 240 and 360 triples the 57 numbers miss 60 others by 0.39, 0.30 and 0.26 kJ/mol. The trial's fits
-stand on the mean field's thirds, 0.38 kJ/mol rms from coupled cluster's over the 20.
+stand on the mean field's thirds, 0.38 kJ/mol rms from coupled cluster's over the 20. On the first map's 360 triples
+solved by coupled cluster, 3.51 kJ/mol rms, the fit misses one left out by 0.25.
 
 ## 3. Choices made here
 
@@ -58,10 +59,12 @@ stand on the mean field's thirds, 0.38 kJ/mol rms from coupled cluster's over th
 ## 4. Build, precisely
 
 - **B1, the modules.** `kernel_s4t.wasm`: `src_s4t/00_memory.wat`, S4e's fragments after its memory unchanged, and
-  `97t_triple4.wat`, which needs no table of its own. Its limits: three sides, 21 orbitals, 9 nuclei, 12 shells.
-  `kernel_s5z.wasm`: S5y's fragments with `src_s5z/00_memory.wat`, the fork `99_water5.wat`, the term `9s_sum5.wat`,
-  the fit `9t_fit5z.wat` and 1,024 triples, `9u_map5z.wat`. The sums and the lists, 46,080 pairs and 40,320 contacts,
-  stand past 0x56B0000.
+  `97t_triple4.wat`. Its limits: three sides, 21 orbitals, 9 nuclei, 12 shells. `kernel_s5z.wasm`: S5y's fragments
+  with `src_s5z/00_memory.wat`, 1,587 pages, the fork `99_water5.wat`, the term `9s_sum5.wat`, the fit `9t_fit5z.wat`
+  and 1,024 triples, `9u_map5z.wat`. Its regions stand past 0x56B0000, and the heads of `sum5.rs` and `fit5z.rs` lay
+  out their bytes. The lists hold 57,600 pairs, 112 bytes each, and 23,040 with a contact, 192 more. Past either the
+  pass stops at `unreachable`. The map is a head of 64 bytes, with the count, the source, the charge and the three
+  bendings, then rows of 256: 27 coordinates in bohr, the third in hartree, the kind. `map5z.json` holds the same.
   `kernel_s4t.wasm` has 2,048 pages, its minimum and its maximum. S4e's regions stand before these, from 0x7000000
   on; `src_s4t/00_memory.wat` has every layout. The regions of `kernel_s4t.wasm`:
 
@@ -98,7 +101,8 @@ stand on the mean field's thirds, 0.38 kJ/mol rms from coupled cluster's over th
   over a filled and an empty orbital and two ladders are four fifths of a turn's work.
 - **B4, what molecule `i` gathers from `j`**, `φ_ij`, in `i`'s frame: x across its arms, y out of its plane, z along
   its bisector. A contact has `s = sw(r)·e^(−a·r)`, switched off from 6 to 8 bohr, `GROWN.md`'s `c` and `p`, and its
-  unit line `n` away from `i`. The field is that of `j`'s three charges at `i`'s oxygen, off from 12 to 14.
+  unit line `n` away from `i`. The field is that of `j`'s three charges at `i`'s oxygen, off from 12 to 14. A charge
+  is law 3's own, 0.231380 e. A pair without a contact has numbers 6, 7, 12 and 15 alone.
 
 | kind | the numbers | count |
 |---|---|---|
@@ -109,37 +113,54 @@ stand on the mean field's thirds, 0.38 kJ/mol rms from coupled cluster's over th
 
 - **B5, the term.** `E = Σ_i ½(Φ_iᵀ C Φ_i − Σ_j φ_ijᵀ C φ_ij)`, `Φ_i = Σ_j φ_ij`. Water's two mirrors forbid a number
   that joins two kinds, so `C` has 36, 15, 6 and 3: three of them are `−α`, and 57 are formed.
-- **B6, `z_fit(n, fnv)`** is `y_fit` on triples, with its refusals: the remainder is the third less the bending, each
-  triple weighs 1, the ridge adds `λ·n`, the rates are 0.7 to 1.5 by 0.2 a bohr and `λ` 1e-6 to 1e-2 by tens.
-- **B7, the pass.** Law 3's pass adds each pair's two `φ` to the sums and keeps the pair. `C·Φ` is formed once a
-  molecule. One run over the kept pairs sets `C(Φ_i − φ_ij)` against the slopes of `φ_ij`, on the sites and on `i`'s
-  frame. An Out pair gathers nothing. `z_law(4, off, fnv)` lays record 4 at law 3's step in time.
-- **B8, the referee** is `triple4.rs`, `water5/sum5.rs` and `water5/fit5z.rs`. The scripts: three H2; H2 and helium;
-  two HF and H2, as laid and turned; the four rows of HF; waters in a ring, a row, of ice, 16 bohr apart; one bent;
-  the fits; every fourth triple; S5x's 120 waters, 2 ps; laws 4 to 0; each code.
+- **B6, `z_fit(n, fnv)`** is `y_fit` on triples: the remainder is the third less the bending, each triple weighs 1,
+  the ridge adds `λ·n`, the rates are 0.7 to 1.5 by 0.2 a bohr and `λ` 1e-6 to 1e-2 by tens. It takes 58 to 1,024
+  rows, stands after `x_fit` and `y_fit`, and writes a table, record 4 and eight digests. The readings: `z_triple(i)`
+  the term on row `i`, `z_left(i)` the error on the triple left out, `z_doubt(i)`, `z_number(j)` word `j` of the 102
+  that hold `C` in full blocks, `z_const(k)`, `z_energy()`, `z_kept(k)`, `z_hash()`, `z_refusals()`, `z_why()`. The
+  codes: 1 a live scene, 2 the hash, 3 the count, 4 no pivot, 5 no record 3, 6 a reading out of its range or without a
+  fit, 7 the mask, 8 a row `z_lay` finds bad.
+- **B7, the pass.** Law 3's pass keeps each pair under 14 bohr. The term runs after the pass's pairs and walls: the
+  pairs' `φ` go to the sums, `C·Φ` is formed once a molecule, and one more run over the pairs sets `C(Φ_i − φ_ij)`
+  against the slopes of `φ_ij`, on the sites and on `i`'s frame. An Out pair gathers nothing. What the In and the Out
+  pairs change of the term joins the pass's own on the ledger's row of kind 3. `z_law(4, off, fnv)` lays record 4 at
+  law 3's step in time, and the term's row, kind 8, in `$ZROW5`, since TERM5's eight are taken. Bit 256 of `off`
+  leaves the term out and bit 128 the contact's function. Under laws 0 to 3 no bit moves. `z_lay(i)` lays the map's
+  row `i` as a scene of three.
+- **B8, the referee** is `triple4.rs`, `water5/sum5.rs` and `water5/fit5z.rs`. The triple's
+  scripts: three H2; two HF and H2, as laid and turned; the four rows of HF; waters in a ring, a row, of ice, 16 bohr
+  apart; one bent; each code. The term's, in `pins5z.json`: `fit`, the fits and every reading; `lay`, every fourth
+  triple with the term and without; `box`, S5x's 120 waters, 2 ps; `back`, laws 4 to 0; `refuse`, each code. A record
+  is S5y's 29 fields, eight of this tier, and the eight of a frame.
 - **B9, the loop, `grow5z.mjs`.** The first map is 300 triples of law 3's liquid at 280 K and 60 of its ice at 200 K.
   A round: the fit; 600 molecules under law 4, 10 ps at 500 K and 10 at 300 K; 60 triples of ten frames, 30 with the
-  longer arm under 3.0 Å, 15 to 3.4, 15 to 4.6; `t_solve` on each; the term's miss on them; the rows added.
+  longer arm under 3.0 Å, 15 to 3.4, 15 to 4.6; `t_solve` on each; the term's miss on them; the rows added. A walk
+  whose energy falls to −65 kJ/mol a molecule, or that brings two oxygens under 2.2 Å, ends there. Its triples are the
+  last frame's before the fall, the one of most `z_doubt` in each twenty drawn, and FZ3 is not read on it.
+- **The map that stands** has 540 rows: the first map, one walk's 60 before its fall, and two rounds' 60 each. The
+  first map alone makes a law that falls at 500 K, so no pins stand on it. The third round's 60 stand in
+  `walk5z.json`, outside every fit.
 
 ## 5. Done when
 
 | test | green iff |
 |---|---|
-| T0, Z0 the referees | the spin-orbital equations give the energies within 1e-9 hartree; a QR gives the fit |
+| T0, Z0 the referees | the spin-orbital equations give the energies, and a QR the fit, within 1e-9 hartree |
 | T1, Z1 bits | each module equals its pins at every record; S5y's gate is green on the second but for its regime |
 | T2 the exact third | three H2, two HF and H2: `kernel_s4p`'s within 0.02 kJ/mol; HF's rows: the record's, 0.1 |
 | T3 far, and turned | at 16 bohr the bending gives the third in a fifth; turned or moved, the same in 1e-9 hartree |
-| Z2 the walk's triples | the numbers formed without a round's 60 read them within 0.61 kJ/mol, a quarter of `kT` |
-| Z3 the sum | over 120 waters the term is the gate's own sum over every triple; the force is the slope |
+| Z2 the walk's triples | the module's numbers read `walk5z.json`'s 60 within 0.61 kJ/mol, a quarter of `kT` |
+| Z3 the sum | over 120 waters the term is the gate's own sum over every triple, moved pairs too; the force its slope |
 | Z4 no hole | 12 seeded descents of three waters and 4 of eight end with no two oxygens under 2.4 Å |
 | T4, Z5 the rest | refusals as B2 and B6 say; no imports; memory's minimum its maximum; part 6's bars of time |
 
 **Planted faults**, one edit each: an exchange left out of a ring; a ladder twice; the stop at 2^-10; AB read for AC;
 a one's sign; `α` left in the remainder; the second arm's sign; the ridge left out; a neighbour's own part left on;
 the frame's turning left out; a switch's slope; an Out pair that gathers; the term left under law 3; one page more.
+
 `plants4t.mjs` has the six of these that are the triple's, and nine more: the pull of one side's nuclei, the repulsion
 between two sides' nuclei, the product of two singles and the doubles' mirror, each left out; a step's sign; one field
-twice; the energy at rest once; an electron without its pair taken; a refusal not counted.
+twice; the energy at rest once; an electron without its pair taken; a refusal not counted. `plants5z.mjs` has 36.
 
 ## 6. First measurements
 
@@ -154,7 +175,10 @@ twice; the energy at rest once; an electron without its pair taken; a refusal no
 | FZ5 the ice at rest | −51 to −53 kJ/mol a molecule | it stands at 240 K | `ROW.md` keeps law 3 |
 
 **Read.** FT1 is 0.052 s, the thread's processor time, the median of five processes. FT2 is 0.8054, 0.0066 and 0.4390
-Å³. T0 to T4 are green, and all 15 of the triple's faults are caught (`S4T_RESULTS.md`).
+Å³. T0 to T4 are green, and all 15 of the triple's faults are caught (`S4T_RESULTS.md`). FZ1 is 1.42. FZ2 is 10.7 and
+red: the step in time sets the drift, not the switches, so their bands stand. FZ3 is 0.684, 0.705 and 0.636 in three
+rounds and red. FZ4 is 0.801 and level. FZ5 is −72.82, and the ice stands. Z0 to Z6 are green, Z7 is FZ3's, and all 36
+of the term's faults are caught (`S5Z_RESULTS.md`).
 
 **What is not claimed.** Nothing of real water: the bodies past three, the basis, the rigid molecule and the classical
 atoms are owed. The term's kinds, its cuts and its grid are declared.
@@ -162,5 +186,5 @@ atoms are owed. The term's kinds, its cuts and its grid are declared.
 ## 7. Tasks
 
 1. The triple's referee, its text, its gate with its faults, FT1 and FT2. 2. The first map. 3. The term's and the
-fit's, the same way. 4. The rounds, FZ1 to FZ5. 5. The results, the statements. 6. The research lead's word on
-`ROW.md` under law 4.
+fit's, the same way. 4. The rounds, FZ1 to FZ5. 5. The results. Tasks 1 to 5 are done but for FZ2 and FZ3. 6. The
+research lead's word on `ROW.md` under law 4.

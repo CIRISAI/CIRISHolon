@@ -1,0 +1,13 @@
+readings past FZ2, by a program of the same calls that is not in the tree: 600 molecules under law 4, laid and bathed as
+--drift lays them, then 40 ps free; the least-squares slope of m_energy - m_work, kJ/mol a molecule a ps, the energy's
+rms about it, and the temperature at the end, K
+  at 2.5 fs, after 40, 46, 43 and 49 ps in the bath: 1.5e-4 +- 1.4e-4
+    law 4 dt 2.5 off 0: slope 4.68e-4 rms 7.7e-2 T 323
+    law 4 dt 2.5 off 0: slope -1.77e-4 rms 7.6e-2 T 311
+    law 4 dt 2.5 off 0: slope 3.04e-4 rms 7.9e-2 T 302
+    law 4 dt 2.5 off 0: slope 3.75e-6 rms 7.6e-2 T 317
+  at 1.25 fs, after 5, 7, 9 and 11 ps in the bath, two side by side, in the order they ended: 1.2e-4 +- 0.3e-4
+    law 4 dt 1.25 off 0: slope 1.16e-4 rms 4.4e-2 T 366
+    law 4 dt 1.25 off 0: slope 7.94e-5 rms 4.4e-2 T 366
+    law 4 dt 1.25 off 0: slope 1.92e-4 rms 4.3e-2 T 348
+    law 4 dt 1.25 off 0: slope 7.64e-5 rms 4.2e-2 T 345

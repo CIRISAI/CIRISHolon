@@ -1,0 +1,23 @@
+the ice under law 4: columns of 2 and of 5 cells side by side at nine sides or more, 6 ps in a bath at 1 K; the energy inside is the difference of the two over their 360 molecules
+  side 20.0: -59.69 kJ/mol a molecule as laid, -72.50 at rest, -59.30 of it the third water's; a cell 7.249 angstrom tall, 1.238 g/cm3; 1.00 of the middle half in its places, no two oxygens under 2.42 angstrom
+  side 20.3: -62.96 kJ/mol a molecule as laid, -72.81 at rest, -55.68 of it the third water's; a cell 7.171 angstrom tall, 1.215 g/cm3; 1.00 of the middle half in its places, no two oxygens under 2.42 angstrom
+  side 20.6: -64.68 kJ/mol a molecule as laid, -72.70 at rest, -52.33 of it the third water's; a cell 7.088 angstrom tall, 1.193 g/cm3; 1.00 of the middle half in its places, no two oxygens under 2.44 angstrom
+  side 20.9: -65.18 kJ/mol a molecule as laid, -72.20 at rest, -48.55 of it the third water's; a cell 7.024 angstrom tall, 1.170 g/cm3; 1.00 of the middle half in its places, no two oxygens under 2.45 angstrom
+  side 21.2: -64.68 kJ/mol a molecule as laid, -71.35 at rest, -43.95 of it the third water's; a cell 6.997 angstrom tall, 1.142 g/cm3; 1.00 of the middle half in its places, no two oxygens under 2.46 angstrom
+  side 21.5: -63.39 kJ/mol a molecule as laid, -70.18 at rest, -39.86 of it the third water's; a cell 6.975 angstrom tall, 1.113 g/cm3; 1.00 of the middle half in its places, no two oxygens under 2.48 angstrom
+  side 21.8: -61.59 kJ/mol a molecule as laid, -68.77 at rest, -36.81 of it the third water's; a cell 6.903 angstrom tall, 1.094 g/cm3; 1.00 of the middle half in its places, no two oxygens under 2.50 angstrom
+  side 22.1: -59.43 kJ/mol a molecule as laid, -67.15 at rest, -34.85 of it the third water's; a cell 6.778 angstrom tall, 1.084 g/cm3; 0.89 of the middle half in its places, no two oxygens under 2.51 angstrom
+  side 22.4: -57.05 kJ/mol a molecule as laid, -65.32 at rest, -32.64 of it the third water's; a cell 6.683 angstrom tall, 1.070 g/cm3; 0.71 of the middle half in its places, no two oxygens under 2.53 angstrom
+  side 22.7: -54.53 kJ/mol a molecule as laid, -66.17 at rest, -44.71 of it the third water's; a cell 6.939 angstrom tall, 1.004 g/cm3; 0.50 of the middle half in its places, no two oxygens under 2.48 angstrom
+  side 23.0: -51.94 kJ/mol a molecule as laid, -63.94 at rest, -35.94 of it the third water's; a cell 6.867 angstrom tall, 0.988 g/cm3; 0.42 of the middle half in its places, no two oxygens under 2.48 angstrom
+  side 23.3: -49.33 kJ/mol a molecule as laid, -63.18 at rest, -34.38 of it the third water's; a cell 6.831 angstrom tall, 0.968 g/cm3; 0.34 of the middle half in its places, no two oxygens under 2.45 angstrom
+  side 23.6: -46.70 kJ/mol a molecule as laid, -62.11 at rest, -42.27 of it the third water's; a cell 6.902 angstrom tall, 0.934 g/cm3; 0.20 of the middle half in its places, no two oxygens under 2.45 angstrom
+  FZ5: the least is -72.82 kJ/mol a molecule at the side 20.37 angstrom, 1.210 g/cm3
+  the column of 5 cells at that side, 600 molecules, two free ends, at 240 K:
+    10 ps: -63.41 kJ/mol a molecule, 1.00 of the middle half within 1 angstrom of its places as laid, 1.176 g/cm3, 248 K
+    20 ps: -63.40 kJ/mol a molecule, 1.00 of the middle half within 1 angstrom of its places as laid, 1.177 g/cm3, 244 K
+    30 ps: -63.40 kJ/mol a molecule, 1.00 of the middle half within 1 angstrom of its places as laid, 1.182 g/cm3, 247 K
+    40 ps: -63.39 kJ/mol a molecule, 1.00 of the middle half within 1 angstrom of its places as laid, 1.190 g/cm3, 234 K
+    50 ps: -63.39 kJ/mol a molecule, 1.00 of the middle half within 1 angstrom of its places as laid, 1.186 g/cm3, 234 K
+    60 ps: -63.41 kJ/mol a molecule, 1.00 of the middle half within 1 angstrom of its places as laid, 1.204 g/cm3, 240 K
+  it stands: 1.00 after 60 ps

@@ -1,0 +1,10 @@
+the liquid over temperature: 600 molecules under law 4, 4 ps at 500 K, 10 ps at each temperature and the means of 20 ps more; the liquid is the largest set joined by oxygens under 3.5 angstrom
+      K  middle half  its halves     both  the third  out of it     steam
+            g/cm3       g/cm3       kJ/mol a molecule  molecules     g/cm3
+    250      0.908  0.897 0.918   -47.70   -27.54      26.66    0.02168
+    275      0.869  0.858 0.880   -47.20   -27.26      17.96    0.01526
+    300      0.923  0.917 0.930   -46.60   -26.61      25.28    0.02104
+    325      0.898  0.874 0.922   -45.02   -25.08      26.49    0.02295
+    350      0.939  0.930 0.948   -44.71   -25.20      22.45    0.01991
+    400      0.932  0.915 0.948   -41.10   -22.16      41.34    0.03400
+    450      0.764  0.747 0.781   -28.27   -13.07      86.92    0.09679

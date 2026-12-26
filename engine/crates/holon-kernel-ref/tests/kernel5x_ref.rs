@@ -7,6 +7,10 @@
 //! its total once the field's cut is taken out; (d) the term is the engine's `serve_blend`, energy and force, with
 //! the host's exponential on both sides.
 //!
+//! (b) and (c) hold the fit to the engine's record on either map (`x_source`). On the engine's own pairs the bars are
+//! its print's. The kernel's own pairs stand within 1.6e-10 hartree of the engine's, where both solves stop, and the
+//! walls and the contacts answer such a change by 4e-7 of themselves: their bars are set over that.
+//!
 //! ```text
 //! cargo test --release -p holon-kernel-ref --test kernel5x_ref -- --nocapture --test-threads=1
 //! ```
@@ -95,30 +99,32 @@ fn t0b_the_fit_is_the_records() {
     let (wall, table, beta) =
         (record_file("ct3/wall_ct3.json"), record_file("ct3/ct_table.json"), record_file("ct3/smooth/beta.json"));
     let w = |k: &str| number(&wall, k);
-    // a constant of the fit, the record's, and the most they differ by, as a part of the record's: the coordinates
-    // are printed to 1e-10 bohr, and the engine finds a contact's amplitude by bisection to 1e-6 of itself
+    // a constant of the fit, the record's, and the most they differ by, as a part of the record's: on the engine's
+    // pairs, then on the kernel's own. The coordinates are printed to 1e-10 bohr, and the engine finds a contact's
+    // amplitude by bisection to 1e-6 of itself
+    let own = s.m.x_source() as usize;
     let lines = [
-        (0, "the wall O-O, a", w("a"), 1.0e-8),
-        (1, "its rate", w("b"), 1.0e-12),
-        (2, "the wall H-O, a", w("a_oh"), 1.0e-8),
-        (3, "its rate", w("b_oh"), 1.0e-12),
-        (4, "the wall H-H, a", w("a_hh"), 1.0e-8),
-        (5, "its rate", w("b_hh"), 1.0e-12),
-        (6, "the least distance O-O", w("r_min_oo"), 1.0e-10),
-        (7, "the least distance H-O", w("r_min_oh"), 1.0e-10),
-        (8, "the least distance H-H", w("r_min_hh"), 1.0e-10),
-        (10, "c0", number(&table, "c0_per_bohr"), 1.0e-12),
-        (13, "the sites", number(&table, "knots"), 0.0),
-        (14, "the largest spread", number(&beta, "resolution_floor_hartree"), 1.0e-9),
-        (15, "the contact H-O, p", w("p"), 1.0e-6),
-        (16, "its rate", w("c"), 1.0e-12),
+        (0, "the wall O-O, a", w("a"), [1.0e-8, 1.0e-6]),
+        (1, "its rate", w("b"), [1.0e-12; 2]),
+        (2, "the wall H-O, a", w("a_oh"), [1.0e-8, 1.0e-6]),
+        (3, "its rate", w("b_oh"), [1.0e-12; 2]),
+        (4, "the wall H-H, a", w("a_hh"), [1.0e-8, 1.0e-6]),
+        (5, "its rate", w("b_hh"), [1.0e-12; 2]),
+        (6, "the least distance O-O", w("r_min_oo"), [1.0e-10; 2]),
+        (7, "the least distance H-O", w("r_min_oh"), [1.0e-10; 2]),
+        (8, "the least distance H-H", w("r_min_hh"), [1.0e-10; 2]),
+        (10, "c0", number(&table, "c0_per_bohr"), [1.0e-12; 2]),
+        (13, "the sites", number(&table, "knots"), [0.0; 2]),
+        (14, "the largest spread", number(&beta, "resolution_floor_hartree"), [1.0e-9, 1.0e-7]),
+        (15, "the contact H-O, p", w("p"), [1.0e-6, 2.0e-6]),
+        (16, "its rate", w("c"), [1.0e-12; 2]),
         // it answers the H-O amplitude in one least square: a part of that one's moves it by 3.5 parts of its own
-        (17, "the contact H-H, p", w("p_hh"), 3.5e-6),
-        (18, "its rate", w("c_hh"), 1.0e-12),
-        (24, "beta", number(&beta, "beta_per_bohr"), 1.0e-9),
+        (17, "the contact H-H, p", w("p_hh"), [3.5e-6, 7.0e-6]),
+        (18, "its rate", w("c_hh"), [1.0e-12; 2]),
+        (24, "beta", number(&beta, "beta_per_bohr"), [1.0e-9, 1.0e-7]),
     ];
-    for (k, name, theirs, bar) in lines {
-        let mine = s.m.x_const(k);
+    for (k, name, theirs, bars) in lines {
+        let (mine, bar) = (s.m.x_const(k), bars[own]);
         let off = (mine / theirs - 1.0).abs();
         println!("T0 (b): {name}: {mine:.13e}, the record's {theirs:.13e}, {off:.1e} of it apart");
         assert!(off <= bar, "{name}: {mine:e} against {theirs:e}, over {bar:e}");
@@ -140,7 +146,7 @@ fn t0b_the_fit_is_the_records() {
     }
     assert_eq!(taken.iter().filter(|&&on| on).count(), x.n);
     println!("T0 (b): the {} sites are the record's within {apart:.1e}, their values within {miss:.1e} hartree", x.n);
-    assert!(apart <= 1.0e-9 && miss <= 1.0e-11);
+    assert!(apart <= 1.0e-9 && miss <= [1.0e-11, 1.0e-9][own]);
 }
 
 /// The table's energy at four coordinates (hartree), the test's own reading of the spline.
@@ -209,8 +215,9 @@ fn t0c_the_65_pairs() {
     println!("T0 (c): pass within {alone:.1e}. The columns without the field are served_seam within {seam:.1e}, and");
     println!("T0 (c): all seven served_total within {total:.1e}, once two known parts are out: the contacts'");
     println!("T0 (c): amplitudes, which move a pair by {amplitudes:.1e} at the most, and the field's cut, {cut:.1e}");
-    assert!(pair <= 1.0e-11 && alone <= 1.0e-11, "the crossing");
-    assert!(seam <= 1.0e-10 && total <= 1.0e-10, "the columns");
+    let (crossing, columns) = [(1.0e-11, 1.0e-10), (1.0e-9, 1.0e-8)][s.m.x_source() as usize];
+    assert!(pair <= crossing && alone <= crossing, "the crossing");
+    assert!(seam <= columns && total <= columns, "the columns");
 }
 
 // ---------------------------------------------------------------------------------------------- (d)

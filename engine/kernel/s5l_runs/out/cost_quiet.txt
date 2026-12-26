@@ -1,0 +1,1 @@
+node gate5l.mjs, L9 on a quiet machine, 2026-12-25: a step of 1,200 molecules at law 0 7.9785 ms, 1.009 of the bench module's; under law 1 2.2572 of law 0's on the held column; the medians of five processes

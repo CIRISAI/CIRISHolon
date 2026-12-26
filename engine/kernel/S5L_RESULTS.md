@@ -24,16 +24,16 @@ is the slope of its own energy at 1,058 placements.
 **Record 0 comes back whole.** After record 1 and then record 0 are laid, the whole memory is the boot's.
 
 **It is fast.** A step of 1,200 molecules takes 19.2 ms under record 1 on one thread, 2.24 times TIP3P's, the median
-of three processes (`s5l_runs/out/cost.txt`): 1.80 times the pairs of sites stand inside its longer cut, and each
-reads exponentials.
+of three processes beside other work (`s5l_runs/out/cost.txt`): 1.80 times the pairs of sites stand inside its longer
+cut, and each reads exponentials.
 
 **Six columns hold no hydrogen bond, and that is owed upward.** Their lowest over the 65 pairs is −3.897 kJ/mol, where
 the exact answer in the same basis is −18.597. The seventh column, an electron crossing from one molecule to the
-other, is `briefs/CROSSING.md`'s, in build. No property of water is read under record 1.
+other, is record 2's (`S5X_RESULTS.md`). No property of water is read under record 1.
 
 ## The tests
 
-`PATH` holds `wasm-tools`. `node gate5l.mjs --no-cost`, 8 of 8. L0 is
+`PATH` holds `wasm-tools`. `node gate5l.mjs`, 9 of 9. L0 is
 `cargo test --release -p holon-kernel-ref --test kernel5l_ref`, 5 of 5.
 
 | test | reading |
@@ -47,21 +47,22 @@ other, is `briefs/CROSSING.md`'s, in build. No property of water is read under r
 | L6 the pass again | the gate's own pass gives the energy and eighteen forces by bits at 1,058 dimers, 317 of them with a pair in the switch's band; the slope lies within 0.075 of its bar |
 | L7 the refusals | 47 of 57 calls are refused as listed, and each leaves the state as it was |
 | L8 regime | hand-written text, no import, no relaxed or fused instruction |
-| L9 cost | not read as the brief asks, on a quiet machine; three processes beside other work read 1.015, 1.006 and 1.017 of the bench's step at law 0, against a bar of 1.05 (`s5l_runs/out/cost.txt`) |
+| L9 cost | on a quiet machine the step under record 0 takes 1.009 of the bench's, the median of five processes, against a bar of 1.05 (`s5l_runs/out/cost_quiet.txt`) |
 
 ## The planted faults
 
 `node plants5l.mjs`, 56 of 56 caught: 18 in the call's words, 10 in the refusals, 14 in the pass, 5 in the rules, 5 in
 the dimer and 4 in the files.
 
-## Open
+## The drift
 
-- L9 on a quiet machine.
-- The brief's FM3 at 60 K. Near 300 K the drift under record 1 is read in `S5X_RESULTS.md`: −4.7e-4 kJ/mol a molecule
-  a ps at 2.5 fs, its error 2.1e-4, inside record 0's bar.
+`node law5l.mjs drift`, FM3: 600 molecules, 20 ps free after 20 in a bath, a step of 2.5 fs
+(`s5l_runs/out/drift.txt`). Under record 1 the energy a molecule moves by 5.8e-6 kJ/mol a ps at 60 K and by 1.0e-4 at
+300 K. These are 0.04 and 0.60 of the bars, which are record 0's slopes on trial. The step stands.
 
 ## Not claimed
 
 Nothing of water. The basis is minimal and declared, and the record's 65 pairs are the ones its law was made from but
-for one. The walls and the contacts are the engine's record, kept DECLARED, until the kernel solves the pairs itself
-(`briefs/PAIR.md`). The molecule is rigid, with one fixed charge a site. The cut, its band and the step are declared.
+for one. The walls and the contacts of record 1 are the engine's, kept DECLARED; record 2's come from pairs that the
+kernel solved itself. The molecule is rigid, with one fixed charge a site. The cut, its band and the step are
+declared.

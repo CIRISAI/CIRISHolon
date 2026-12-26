@@ -199,8 +199,9 @@ function solve(A, b) {
 test('T3', () => {
   L.need(table && K.pair[256].length === 65 && [0, 256, 125, 381].every((off) => K.node[off]?.length === 65), 'the 65 pairs are not read');
   const X = table.X, rec = L.bankRecord(table.d, 2), E = rec.E, w = C.engine('ct3/wall_ct3.json'), rc = rec.rc;
-  // the fit's amplitudes over the record's: the engine finds a contact's by bisection to 1e-6 of itself
-  const part = { wall_oo: X.x_const(0) / w.a, wall_oh: X.x_const(2) / w.a_oh, wall_hh: X.x_const(4) / w.a_hh, contact_ho: X.x_const(15) / w.p, contact_hh: X.x_const(17) / w.p_hh };
+  // the fit's amplitudes over the record's, and the field's, whose charge is the map's: the engine finds a contact's
+  // amplitude by bisection to 1e-6 of itself
+  const part = { served_field: (rec.q[1] / w.q_h) ** 2, wall_oo: X.x_const(0) / w.a, wall_oh: X.x_const(2) / w.a_oh, wall_hh: X.x_const(4) / w.a_hh, contact_ho: X.x_const(15) / w.p, contact_hh: X.x_const(17) / w.p_hh };
   const alone = [], pass = [], total = [], plain = [];
   served.forEach((row, k) => {
     // the field that the record leaves out of its print: the cut's shift and the far copy, the acceptor 40 bohr on
@@ -209,11 +210,12 @@ test('T3', () => {
       const r = len(less(x, y)), far = len(less(x, [y[0] + 40.0, y[1], y[2]]));
       cut += (rec.q[a ? 1 : 0] * rec.q[b ? 1 : 0]) * ((((r - rc) / (rc * rc)) - (1.0 / rc)) + (1.0 / far));
     }
-    const columns = row.served_field + row.ct_table + Object.entries(part).reduce((s, [c, q]) => s + (q * row[c]), 0.0), got = K.node[256][k] / E;
+    const columns = row.ct_table + Object.entries(part).reduce((s, [c, q]) => s + (q * row[c]), 0.0), got = K.node[256][k] / E;
     alone.push(Math.abs(K.pair[256][k] - row.ct_table)); pass.push(Math.abs((K.node[381][k] / E) - row.ct_table));
     total.push(Math.abs((got - cut) - columns)); plain.push(Math.abs(got - row.served_total));
   });
-  const bar = (k) => (k < C.FITTED ? 1e-13 : 1e-11), over = (v) => v.findIndex((x, k) => !(x <= bar(k)));
+  // on the engine's own pairs the bar is its print's; the kernel's stand within 1.6e-10 of them, where both solves stop
+  const bar = (k) => (X.x_source() ? 1e-9 : k < C.FITTED ? 1e-13 : 1e-11), over = (v) => v.findIndex((x, k) => !(x <= bar(k)));
   for (const [what, v] of [['x_pair', alone], ['the crossing in the pass', pass], ['the seven columns', total]]) want('T3', over(v) < 0, `${served[Math.max(over(v), 0)].node}: ${what} is ${sci(v[over(v)] ?? 0)} hartree off the record`);
   const split = (v) => `${sci(most(v.slice(0, C.FITTED)))} and ${sci(v[C.FITTED])}`;
   read('T3', `hartree off the record at the 64 pairs and at the one held out: the crossing ${split(alone)}, in the pass ${split(pass)}; the seven columns ${split(total)} with the field's cut out and the contacts' amplitudes the fit's, ${split(plain)} with both in`);

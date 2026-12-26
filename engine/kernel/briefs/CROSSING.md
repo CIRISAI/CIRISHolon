@@ -3,8 +3,8 @@
 Build mode. It is the fifth step up from the hadron. `LAW.md` lays a law of molecules with six columns, and its walls
 and contacts are numbers the Rust engine fitted. `PAIR.md` has the kernel solve pairs of waters. This brief adds the
 seventh column, an electron crossing from one molecule to the other, and has the kernel fit every number of the law on
-the pairs it was handed. After it no constant of the molecule's law is typed. This file is edited in place as the
-build learns. `S5X_RESULTS.md` holds the readings.
+the pairs it solved. After it no constant of the molecule's law is typed. This file is edited in place as the build
+learns. `S5X_RESULTS.md` holds the readings.
 
 ## 1. What it does
 
@@ -53,8 +53,9 @@ a step at 2.5 GHz. The fit's deepest readings are 6.5 million readings of the sp
    turn it: `x_law`'s mask has a bit for it, and one test reads both.
 2. **The crossing's own cut is 10 bohr, its band 2.** Past 8 bohr the table is its tail and no solved pair. The six
    columns keep 14. A contact whose `β·(r_k − r_min)` is over 37 is not read, and its weight is 0.
-3. **The kernel fits by the engine's rules, and first on the engine's own map.** Then every number of the fit has a
-   record to meet. When `PAIR.md`'s 65 pairs stand, the same call runs on them, and the difference is the finding.
+3. **The kernel fits by the engine's rules, on the kernel's own pairs.** The fit was first built on the engine's
+   record, where every number of it has one to meet. `PAIR.md`'s module solves the same 65 pairs and 48 readings
+   (`map4p.json`), and the same call runs on them. `S5X_RESULTS.md` holds what moved.
 4. **The amplitude a walk admits is a quotient.** The class's potential is linear in it. The engine finds it by
    bisection to 1e-6 of itself; the kernel forms it.
 5. **The fit writes a record of the law's bank**, and `l_law` lays it with its text unchanged.
@@ -62,7 +63,7 @@ a step at 2.5 GHz. The fit's deepest readings are 6.5 million readings of the sp
    hartree, the cuts with their bands, and the 9.278758e-4 hartree the walk allows, `kT` at 293 K.
 7. **The step under law 2 is a quarter of law 1's**, 0.625 fs, and `x_fit` writes it. The blend turns the force from
    one contact to the next over `1/β`, 0.0096 Å. A hydrogen at 300 K moves 0.029 Å along an axis in 2.5 fs, and
-   0.0072 Å in 0.625 fs. Part 6 halves the step while FX3 is over its bar: the drift is 14.6 of law 0's at 2.5 fs, 2.5
+   0.0072 Å in 0.625 fs. Part 6 halves the step while FX3 is over its bar: the drift is 17.7 of law 0's at 2.5 fs, 1.4
    of it at 1.25 fs and 0.3 of it at 0.625 fs. A picosecond then takes four times the steps. The other choice is 2.5
    fs with a bath on, for a reading that takes no heat from the ledger. The step is one word of record 2.
 
@@ -163,8 +164,8 @@ counts in the law's own words.
 
 **B8. The referee.** `holon-kernel-ref/src/water5/fit5.rs` is the fit, from the map's bytes to `$XTAB5`, `$XCON5` and
 record 2; `src/water5/cross.rs` is the term, the law's row and the Mirror's part; `src/water5x.rs` the scripts and the
-runs. `examples/map5x.rs` writes `9y_map5x.wat`, from the engine's record or, with `--pairs map4p.json`, from the
-kernel's; `examples/pin5x.rs` writes `pins5x.json`.
+runs. `examples/map5x.rs` writes `9y_map5x.wat`, with `--pairs map4p.json` from the kernel's pairs, which is the map
+that stands, and without it from the engine's record; `examples/pin5x.rs` writes `pins5x.json`.
 
 **B9. The scripts**, a record after every call, 894 in all. Each opens with `m_boot`, `k_reset` and, but for `refuse`,
 the fit. `pins5x.json` carries every call with its arguments, so the gate repeats the scripts from the pins
@@ -184,10 +185,10 @@ the fit. `pins5x.json` carries every call with its arguments, so the gate repeat
 
 | test | green iff |
 |---|---|
-| T0 the referee | on the engine's map every number of the fit is the record's: the walls, `c0`, the 60 sites and `β` within the print of the map's coordinates, the H-O contact within the engine's bisection, 1e-6, and the H-H one, which answers it, within 3.5e-6; `pins5x.json` is what the referee computes |
+| T0 the referee | on the engine's map every number of the fit is the record's: the walls, `c0`, the 60 sites and `β` within the print of the map's coordinates, the H-O contact within the engine's bisection, 1e-6, and the H-H one, which answers it, within 3.5e-6; on the kernel's own pairs every rate is the record's and every other number of the fit stands within 7e-6 of it; `pins5x.json` is what the referee computes |
 | T1 bits | the module equals the pins at every record of every script |
 | T2 nothing moved | the law's own gate reads every test green on this module but its regime; the fork differs from the law's text in B5's three edits |
-| T3 the reprint | the crossing alone at the 65 pairs, by the shortest contact as the record reads it, is `served.json`'s `ct_table`, and all seven columns its total, within the print and the field's cut |
+| T3 the reprint | the crossing alone at the 65 pairs, by the shortest contact as the record reads it, is `served.json`'s `ct_table`, and all seven columns its total, within the print and the field's cut on the engine's map, and within 1e-9 hartree on the kernel's |
 | T4 the force | at `nodes`, `turn` and `sweep` the eighteen forces are the slope of the kernel's own energy by central differences, within the third derivative's part; they sum to 0 within the rounding |
 | T5 the tie | through `turn` the blend's energy has no step over the slope's own, and the argmin's has |
 | T6 the sites | at each of the 60 sites the spline is the site's value within 1e-12 hartree; the gate solves the system itself |
@@ -212,11 +213,11 @@ places past the last molecule taken; one byte of the map; one page more.
 
 | number | before any run | its bar | if it is missed | as read |
 |---|---|---|---|---|
-| FX1 the step under law 2 over law 1, 1,200 molecules | 1.3 to 1.8 | 2 | the pair of molecules whose crossing is under 1e-6 hartree is skipped by its O-O distance | 1.44: 13.7 ms over 9.7 |
-| FX2 `x_fit` | 0.5 to 0.9 s | 1.5 s | the deepest readings are formed on fewer points, and the contacts are read again | 0.089 s |
-| FX3 the drift under law 2 | law 1's within a factor of 2 | law 0's | the step is halved for this law | missed at 2.5 fs, 14.6 of law 0's, and at 1.25 fs, 2.5 of it; held at 0.625 fs, 0.3 of it (choice 7) |
+| FX1 the step under law 2 over law 1, 1,200 molecules | 1.3 to 1.8 | 2 | the pair of molecules whose crossing is under 1e-6 hartree is skipped by its O-O distance | 1.40; 13.5 ms and 9.4 |
+| FX2 `x_fit` | 0.5 to 0.9 s | 1.5 s | the deepest readings are formed on fewer points, and the contacts are read again | 0.085 s |
+| FX3 the drift under law 2 | law 1's within a factor of 2 | law 0's | the step is halved for this law | missed at 2.5 fs, 17.7 of law 0's, and at 1.25 fs, 1.4 of it; held at 0.625 fs, 0.3 of it (choice 7) |
 | FX4 the bond's depth and length | −5 thousandths of a hartree at 2.8 Å | none | a finding | −5.95 thousandths at 2.862 Å |
-| FX5 the step under law 1 on this module over the law module's | 0.7 to 0.85; the law module's is 19.4 ms at 1,200 molecules | 0.9 | B5's third edit is taken out | 0.49: 9.7 ms over 19.3 |
+| FX5 the step under law 1 on this module over the law module's | 0.7 to 0.85; the law module's is 19.4 ms at 1,200 molecules | 0.9 | B5's third edit is taken out | 0.50; 9.4 ms and 18.6 |
 
 FX3 is the slope of `m_energy − m_work` a molecule over 10 ps free, 600 molecules, after 5 ps in a bath at 300 K. A
 slope inside its error counts as its error, and law 0's does: 1.0e-3 kJ/mol a molecule a ps.
@@ -228,7 +229,7 @@ are not in it. A liquid's constants are the bench's to read, and none is read he
 ## 7. Tasks
 
 1. The referee: the fits, the term, the pins and T0. 2. The kernel's text by hand, the module, `PINS5X_SHAPE.md`. 3.
-`gate5x.mjs`, `plants5x.mjs`, `cross5x.mjs`. These three stand, and of 5 the results. 4. The fit on the kernel's own
-pairs (`PAIR.md`, P6), and what moves. 5. `S5X_RESULTS.md`, the register's statement, the CI block, the Study
-statements. 6. The bench under law 2: heat capacities, diffusivities, the front. They are the liquid's numbers, and
-the walk's rows above take them.
+`gate5x.mjs`, `plants5x.mjs`, `cross5x.mjs`. 4. The fit on the kernel's own pairs (`PAIR.md`, P6), and what moves. 5.
+`S5X_RESULTS.md`, the register's statement, the CI block, the Study statements. These five stand. 6. The bench under
+the law: heat capacities, diffusivities, the front. They are the liquid's numbers, and the walk's rows above take
+them.

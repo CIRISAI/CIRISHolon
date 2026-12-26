@@ -1,0 +1,361 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.pair_solve",
+  "name": "two molecules' electrons, solved together in the kernel",
+  "plain": "S4p takes two molecules at rest beside each other and solves the electrons of both at once. It finds four states of the pair, each allowed one thing more than the one before: the two clouds as they stand, the same clouds with no two electrons of one spin in one place, each cloud bent to the other, and an electron let across. The four steps between them are the four kinds of column in the molecule's law. In the declared basis the energies are exact. The law's numbers are read off these pairs.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "two sets of nuclei with their electrons, up to 14 orbitals and 1,001 strings a spin, 1,002,001 determinants for two waters, with four states of the pair and their energies",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s4p.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.electron_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.nucleus_count",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S4P_RESULTS.md",
+      "quote": "The kernel solves pairs of waters exactly."
+    },
+    {
+      "path": "engine/kernel/S4P_RESULTS.md",
+      "quote": "Two waters have twenty electrons, and their state runs over 1,002,001 determinants."
+    },
+    {
+      "path": "engine/kernel/S4P_RESULTS.md",
+      "quote": "The kernel solves all 113, and no energy is further than 1.5e-10 hartree from the record"
+    },
+    {
+      "path": "engine/kernel/S4P_RESULTS.md",
+      "quote": "A hydrogen bond is four steps, and the last one holds it."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the counts, the energies, the steps and the digests that stand after a call"
+    },
+    {
+      "id": "energies",
+      "reads": "the six energies: the two molecules alone, their charges in each other's field, the product, the lowest state with no crossing and the lowest of all"
+    },
+    {
+      "id": "map",
+      "reads": "the energies of the 65 pairs of waters and of the 48 geometries of the walls, as map4p.mjs writes them"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PAIR.md",
+            "quote": "the module equals the pins at every record of every script"
+          },
+          "budget": {
+            "quantity": "a call's return, the counts, the six energies, the four steps, the residual, the norm, the two refusal words and six digests of whole stages, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4p.json, by holon-kernel-ref's examples/pin4p.rs)",
+            "over": "every record of the brief's five scripts: 155 records of 26 fields"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "energies/table",
+      "readers": [
+        {
+          "id": "table",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PAIR.md",
+            "quote": "in its own arithmetic: all six energies and the product's length are the module's within 1e-10"
+          },
+          "budget": {
+            "quantity": "the six energies of a pair less those the gate's own whole matrix gives it, hartree, the largest size over two H2 and HF with H2",
+            "bound": 1e-10,
+            "unit": "absolute"
+          },
+          "reads": [
+            "energies"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "map/record",
+      "readers": [
+        {
+          "id": "record",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PAIR.md",
+            "quote": "at the 65 pairs of waters `E_A`, `E_B`, `E_HL`, `E_no` and `E` are the record's within 2e-9 hartree"
+          },
+          "budget": {
+            "quantity": "an energy of a pair of waters less the engine's record of it, hartree, the largest size over 65 pairs and 48 readings of the walls",
+            "bound": 2e-09,
+            "unit": "absolute"
+          },
+          "reads": [
+            "map"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PAIR.md",
+            "quote": "the module equals the pins at every record of every script"
+          },
+          "budget": {
+            "quantity": "a call's return, the counts, the six energies, the four steps, the residual, the norm, the two refusal words and six digests of whole stages, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4p.json, by holon-kernel-ref's examples/pin4p.rs)",
+            "over": "every record of the brief's five scripts: 155 records of 26 fields"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "table",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PAIR.md",
+            "quote": "in its own arithmetic: all six energies and the product's length are the module's within 1e-10"
+          },
+          "budget": {
+            "quantity": "the six energies of a pair less those the gate's own whole matrix gives it, hartree, the largest size over two H2 and HF with H2",
+            "bound": 1e-10,
+            "unit": "absolute"
+          },
+          "reads": [
+            "energies"
+          ]
+        },
+        {
+          "id": "record",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PAIR.md",
+            "quote": "at the 65 pairs of waters `E_A`, `E_B`, `E_HL`, `E_no` and `E` are the record's within 2e-9 hartree"
+          },
+          "budget": {
+            "quantity": "an energy of a pair of waters less the engine's record of it, hartree, the largest size over 65 pairs and 48 readings of the walls",
+            "bound": 2e-09,
+            "unit": "absolute"
+          },
+          "reads": [
+            "map"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S4p on its own module, in the basis STO-3G, whose numbers are declared; two molecules at rest, every electron of each paired; 14 orbitals and 1,001 strings a spin or fewer; the brief's scripts and its 113 pairs of waters; the runs of 2026-12-25 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4P_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "5433ad09197363087c2ef56cf26229cdb9fd8f739a0a69410a93561be8772247"
+          },
+          "quote": "equal to the referee's pins at 155 records of five scripts, 26 fields a record, six of them digests of whole stages"
+        },
+        {
+          "gate": "the kernel, S4p: the committed kernel_s4p.wasm meets the referee's pins (pins4p.sha256; S4p 8 gates, P9 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "energies/table",
+        "of": "reader",
+        "reader": "table"
+      },
+      "bound": {
+        "value": 1.9e-12,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4P_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "5433ad09197363087c2ef56cf26229cdb9fd8f739a0a69410a93561be8772247"
+          },
+          "quote": "the six energies 1.9e-12 hartree off at the most"
+        },
+        {
+          "gate": "the kernel, S4p: the committed kernel_s4p.wasm meets the referee's pins (pins4p.sha256; S4p 8 gates, P9 a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "map/record",
+        "of": "reader",
+        "reader": "record"
+      },
+      "bound": {
+        "value": 1.5e-10,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4P_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "5433ad09197363087c2ef56cf26229cdb9fd8f739a0a69410a93561be8772247"
+          },
+          "quote": "no energy is further than 1.5e-10 hartree from the record"
+        },
+        {
+          "gate": "the kernel, S4p: the committed kernel_s4p.wasm meets the referee's pins (pins4p.sha256; S4p 8 gates, P9 a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants4p.mjs, each one edit of the module's text; a fault is caught when any test is red",
+      "planted": 29,
+      "caught": 29,
+      "evidence": [
+        {
+          "path": "engine/kernel/S4P_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "5433ad09197363087c2ef56cf26229cdb9fd8f739a0a69410a93561be8772247"
+          },
+          "quote": "`node plants4p.mjs`, 29 of 29 caught, in two runs: one edit of the text each, built, and put to `gate4p.mjs --small`."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "records_equal_to_the_referee": {
+      "value": 155,
+      "unit": "records",
+      "source": {
+        "path": "engine/kernel/S4P_RESULTS.md",
+        "quote": "equal to the referee's pins at 155 records of five scripts, 26 fields a record, six of them digests of whole stages"
+      }
+    },
+    "determinants_of_two_waters": {
+      "value": 1002001,
+      "unit": "determinants",
+      "source": {
+        "path": "engine/kernel/S4P_RESULTS.md",
+        "quote": "Two waters have twenty electrons, and their state runs over 1,002,001 determinants."
+      }
+    },
+    "one_pair_of_waters": {
+      "value": 2.9,
+      "unit": "s",
+      "source": {
+        "path": "engine/kernel/S4P_RESULTS.md",
+        "quote": "One pair takes 2.9 s in one thread, and the engine's two solves of it took 2,860 s."
+      }
+    },
+    "the_113_solves": {
+      "value": 213,
+      "unit": "s of the processors",
+      "source": {
+        "path": "engine/kernel/S4P_RESULTS.md",
+        "quote": "The 113 solves take 213 s of the processors, 79 s by the clock on four processes."
+      }
+    },
+    "the_113_solves_by_the_engine": {
+      "value": 230043,
+      "unit": "s of the processors",
+      "source": {
+        "path": "engine/kernel/S4P_RESULTS.md",
+        "quote": "The engine's record gives 230,043 s, 63.9 hours."
+      }
+    },
+    "charge_transfer_at_the_hydrogen_bond": {
+      "value": -24.5,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4P_RESULTS.md",
+        "quote": "An electron let across takes 24.5 off, and the pair stands 14.4 under."
+      }
+    },
+    "the_hydrogen_bond": {
+      "value": -14.4,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4P_RESULTS.md",
+        "quote": "An electron let across takes 24.5 off, and the pair stands 14.4 under."
+      }
+    }
+  },
+  "not_claimed": [
+    "An energy outside the declared basis. STO-3G gives each orbital of an atom one shape of one size, and its numbers are declared.",
+    "Where the line between two steps falls. The four steps are this decomposition's; another draws the line between the contacts and the crossing elsewhere.",
+    "Three molecules at once, a pair with an unpaired electron, more than 14 orbitals, or nuclei that move while the electrons are solved.",
+    "A property of liquid water."
+  ],
+  "owed": [
+    "A basis whose numbers come from the tier below, or one large enough that a pair's energy no longer moves.",
+    "Three molecules at once: what a third does to a pair."
+  ]
+}

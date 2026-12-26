@@ -46,6 +46,9 @@ pub mod water5x;
 /// The exact solve of a molecule's electrons (`kernel/briefs/EXACT.md`); it uses atom4's exponential, so the same cfg.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod exact4;
+// S4p (kernel/briefs/PAIR.md): two molecules solved together, on S4e's integrals.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod pair4;
 // BARRINGTON-4 and -5 amendment 1: the twins' transcendentals (uses atom4 and loop1).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod bk_trig;

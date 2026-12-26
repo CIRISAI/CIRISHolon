@@ -1,0 +1,6 @@
+the energy's drift, k_column(5, 29.5, 10.22, 10.0, fnv), 8,000 bathed steps with tau 0.5 ps, then 20 ps free: the least-squares slope of m_energy - m_work
+  law 0, 60 K, a step of 0.0025 ps: -1.135e-5 kJ/mol a molecule a ps over 8000 steps; 600 molecules at 63.4 K in the mean
+  law 0, 300 K, a step of 0.0025 ps: 3.816e-4 kJ/mol a molecule a ps over 8000 steps; 600 molecules at 299.9 K in the mean
+  law 1, 60 K, a step of 0.0025 ps: 5.767e-6 kJ/mol a molecule a ps over 8000 steps; 600 molecules at 60.3 K in the mean; 0.036 of the bar 1.6e-4
+  law 1, 300 K, a step of 0.0025 ps: 1.026e-4 kJ/mol a molecule a ps over 8000 steps; 600 molecules at 300.1 K in the mean; 0.603 of the bar 1.7e-4
+law 1 is inside its bar at both temperatures: its dt word stands

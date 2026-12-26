@@ -7,3 +7,8 @@ pair 30068: 0.00 kJ/mol, its arms answer -0.160; 128 s
 pair 30080: 0.00 kJ/mol, its arms answer -0.553; 127 s
 pair 30092: 0.00 kJ/mol, its arms answer -0.065; 133 s
 pair 30104: 0.00 kJ/mol, its arms answer 0.024; 127 s
+pair 30116: 0.00 kJ/mol, its arms answer -0.036; 102 s
+pair 30128: 0.00 kJ/mol, its arms answer -0.678; 139 s
+pair 30140: 0.00 kJ/mol, its arms answer 0.001; 105 s
+pair 30152: 0.00 kJ/mol, its arms answer -0.551; 118 s
+pair 30164: 0.00 kJ/mol, its arms answer -0.123; 133 s

@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pair.third_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-26T00:04:38+00:00",
+ "says": "How much does a third water change the energy that two waters hold between them? The kernel solves two molecules at once and no more.",
+ "about": {
+  "what": "model",
+  "name": "three waters at once"
+ },
+ "when": "Asked in the declared basis. Three waters have 30 electrons in 21 orbitals there, which the exact solve of a pair does not reach. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pair.bond"
+   },
+   "how": "what two hold"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cb9bf4bbd8dd5956c834a72642f871a1e204d0d5fb15d3ea5150e08a53a723ba"
+    },
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f engine/kernel/briefs/PAIR.md"
+   },
+   "how": "what the pair leaves out"
+  }
+ ],
+ "wrong_if": "A record holds the kernel's energy of three waters less the energies of its three pairs.",
+ "decided_by": "The kernel's energy of three waters less the three pairs and the three waters alone, at places a walk of the liquid visits.",
+ "native": {
+  "id": "PAIR.md, section 6",
+  "label": "what is not claimed"
+ }
+}

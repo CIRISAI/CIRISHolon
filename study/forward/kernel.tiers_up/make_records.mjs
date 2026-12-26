@@ -1,13 +1,13 @@
 // The Study statements of the kernel's tiers up from the hadron, one group a tier: the nucleus, the bench, the exact
-// solve of a molecule's electrons, the molecule's law, and its seventh column with the fit of its numbers. Two groups
-// more hold the trials a tier's brief stands on:
-// one pair of molecules solved from end to end, and the fit of the law's numbers. Code only. Each number is read from
-// a module's exports, from a pinned results file or from a trial's log, and none is typed here.
+// solve of a molecule's electrons, the pair of molecules, the molecule's law, and its seventh column with the fit of
+// its numbers. Two groups more hold the trials a tier's brief stands on: one pair of molecules solved from end to end,
+// and the fit of the law's numbers. Code only. Each number is read from a module's exports, from a pinned results
+// file or from a trial's log, and none is typed here.
 //
 // usage: node study/forward/kernel.tiers_up/make_records.mjs [options]
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
-//   --only a,b      these groups alone, of nucleus, bench, exact, law, crossing, pair_trial, crossing_trial
+//   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, pair_trial, crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -37,6 +37,7 @@ const TIER = {
   nucleus: { make: nucleus, module: "kernel_s3c.wasm", tag: "3c", results: "S3C_RESULTS.md" },
   bench: { make: bench, module: "kernel_s5k.wasm", tag: "5k", results: "S5K_RESULTS.md" },
   exact: { make: exact, module: "kernel_s4e.wasm", tag: "4e", results: "S4E_RESULTS.md" },
+  pair: { make: pair, module: "kernel_s4p.wasm", tag: "4p", results: "S4P_RESULTS.md" },
   law: { make: law, module: "kernel_s5l.wasm", tag: "5l", results: "S5L_RESULTS.md" },
   crossing: { make: crossing, module: "kernel_s5x.wasm", tag: "5x", results: "S5X_RESULTS.md" },
   pair_trial: { make: pairTrial, trial: "s4p_runs/trial" },
@@ -692,6 +693,129 @@ function exact(mod) {
     use: { f12: ["background", "What water's electrons cost the kernel under the cube."] } });
 }
 
+// ================================================================ the pair of molecules: kernel_s4p.wasm
+// The bond is the engine's record's linear_R2.9, solved here; the 65 pairs and the 48 walls are map4p.json's, which
+// map4p.mjs wrote with the same module.
+async function pair(mod) {
+  const Map4 = await import(pathToFileURL(kernel("map4p.mjs")).href), mapFile = kernel("map4p.json");
+  const X = load(mod), map = read(mapFile), list = Map4.jobs(), node = "linear_R2.9";
+  if (map.module !== sha(mod)) throw new Error("map4p.json is another module's");
+  const unit = read(path.join(OBSERVATORY, "compare0/references.json")).constants.hartree_kj_per_mol.value;
+  const job = list.pairs.find((j) => j.node === node), { energies, passes } = Map4.solve(X, job);
+  const steps = [0, 1, 2, 3].map((k) => X.p_step(k)), whole = steps.reduce((s, x) => s + x, 0);
+  // the record's five energies of a pair, and its four of a wall's geometry
+  const file2 = (name) => read(path.join(ROOT, "engine", name));
+  const five = ({ row }) => {
+    const s = file2(row.sector_source), { e_a0, e_b0, e_hl_undeformed } = s.sector ?? s;
+    return [e_a0, e_b0, e_hl_undeformed, row.e_noct, row.e_exact];
+  };
+  const four = ({ row }) => [row.e_a0, row.e_b0, row.e_hl, row.e_es];
+  const most = (rows, jobs, mine, theirs) => Math.max(...rows.flatMap((r, i) => {
+    const e = r.energies_hartree, due = theirs(jobs[i]);
+    return mine(e).map((x, k) => Math.abs(x - due[k]));
+  }));
+  const off = { pairs: most(map.pairs, list.pairs, ([a, b, , hl, no, e]) => [a, b, hl, no, e], five),
+    walls: most(map.walls, list.walls, ([a, b, es, hl]) => [a, b, hl, es], four) };
+  const seen = evidence("pair_read.json", { reads: `engine/kernel/${TIER.pair.module}`, module_sha256: sha(mod),
+    calls: `p_init(), p_atom() for the six nuclei of ${node}, p_solve(3)`,
+    bond: { node, energies_hartree: energies, steps_hartree: steps, passes, residual_hartree: X.p_resid(),
+      electrons: X.p_electrons(), strings: X.p_strings(), determinants: X.p_dets() },
+    map: { file: "engine/kernel/map4p.json", pairs: map.pairs.length, walls: map.walls.length, passes: map.passes,
+      off_the_record_hartree: off } });
+  const found = since(kernel(TIER.pair.results), read(seen).day);
+  checks("pair", found);
+  const control = own("control", "pair.bits"), brief = kernel("briefs/PAIR.md");
+  const run = [file("run", seen, "make_records.mjs's reading of the module's exports"),
+    file("run", mod, "the module that was read"), control];
+  const BASIS = "The basis is STO-3G, declared. The energies are exact in it and nowhere else, and the nuclei stand " +
+    "still.";
+  const mha = (x) => (1e3 * x).toFixed(3), kj = (x) => (unit * x).toFixed(2);
+  const [es, wall, bend, across] = steps, dets = big(X.p_dets());
+  const water = own("rests_on", "exact.electrons", "each water's own electrons, by the same text");
+
+  statement("pair.bond", { found, about: "one hydrogen bond between two waters, solved in the kernel",
+    says: `The kernel solves two waters at one hydrogen bond whole: ${X.p_electrons()} electrons at once, over ` +
+      `${dets} arrangements. In the declared basis the bond holds them by ${kj(-whole)} kJ/mol.`,
+    when: `${BASIS} The oxygens stand 2.9 Å apart, the engine's record's ${node}. The two waters alone are the ` +
+      `kernel's own, ${energies[0].toFixed(9)} hartree each.`,
+    grounds: [...run, water],
+    wrong_if: "Another solve of the same electrons in the same basis at the same places reads another energy past " +
+      "the rounding.",
+    numbers: [num("energy of the bond", (unit * whole).toFixed(3), "kJ/mol"),
+      num("energy of the pair", energies[5].toFixed(9), "hartree"),
+      num("energy of a water alone", energies[0].toFixed(9), "hartree"),
+      num("arrangements", X.p_dets(), "determinants"), num("electrons", X.p_electrons(), "electrons"),
+      num("residual of the state", plain(X.p_resid()), "hartree")],
+    native: { id: "PAIR.md, section 1", label: "the demo" },
+    use: { f12: ["premise", "The pair is where the kernel's law of water takes its constants, and the kernel now " +
+      "solves it."] } });
+  statement("pair.steps", { found, about: "one hydrogen bond between two waters, step by step in the kernel",
+    says: `The kernel splits the bond into the four kinds of column its law of water has. The two clouds as they ` +
+      `stand hold ${mha(es)} thousandths of a hartree, the walls between them ${mha(wall)}, each cloud bending to ` +
+      `the other ${mha(bend)}, and an electron crossing ${mha(across)}.`,
+    when: `${BASIS} Each step is the difference of two energies of the pair, each state allowed one thing more than ` +
+      `the one before. The split is this decomposition's, and another draws the line between the last two elsewhere.`,
+    grounds: [...run, own("rests_on", "pair.bond", "the pair's energies")],
+    wrong_if: "p_step on these bytes, read again at this pair, gives another step.",
+    numbers: [num("the clouds as they stand", mha(es), "thousandths of a hartree"),
+      num("the walls", mha(wall), "thousandths of a hartree"),
+      num("each cloud bending", mha(bend), "thousandths of a hartree"),
+      num("an electron crossing", mha(across), "thousandths of a hartree"),
+      num("the whole", mha(whole), "thousandths of a hartree")],
+    native: { id: "PAIR.md, section 1", label: "the four states and the law's columns" },
+    use: { f12: ["premise", "The law's constants are remainders of the tier below, and these are the remainders, " +
+      "read off by the kernel."] } });
+  statement("pair.record", { found, about: "the 65 pairs of waters behind the molecule's law, solved in the kernel",
+    says: `The kernel solves the ${map.pairs.length} pairs of waters behind its law again, and each pair's five ` +
+      `energies stand within ${off.pairs.toExponential(1)} hartree of the engine's record.`,
+    when: `${BASIS} The places are the record's, and nothing else is taken from it. At the ${map.walls.length} ` +
+      `geometries that the walls are read at, four energies stand within ${off.walls.toExponential(1)}. The record ` +
+      `is printed to 1e-10.`,
+    grounds: [file("run", mapFile, "the pairs and the walls as the kernel solved them"),
+      file("run", kernel("map4p.mjs"), "the program"), ...run,
+      file("source", path.join(OBSERVATORY, "compare0/served.json"), "the engine's record")],
+    wrong_if: "map4p.mjs, run again on these bytes, reads an energy further from the record than here.",
+    numbers: [num("largest difference, the pairs", plain(off.pairs), "hartree"),
+      num("largest difference, the walls", plain(off.walls), "hartree"),
+      num("pairs", map.pairs.length, "pairs"), num("geometries of the walls", map.walls.length, "geometries"),
+      num("passes in all", map.passes, "passes")],
+    native: { id: "P6", label: "the engine's record" },
+    use: { f12: ["premise", "The walls, the contacts and the crossing of the cube's water can be formed from pairs " +
+      "that the kernel solved."] } });
+  link("pair_trial.map_owed", "led_to", "pair.record", "The question asked what the 65 pairs read when a module of " +
+    "the kernel solves them.", "pair");
+  statement("pair.third_owed", { found, kind: "question", about: "three waters at once",
+    says: "How much does a third water change the energy that two waters hold between them? The kernel solves two " +
+      "molecules at once and no more.",
+    when: "Asked in the declared basis. Three waters have 30 electrons in 21 orbitals there, which the exact solve " +
+      "of a pair does not reach.",
+    grounds: [own("rests_on", "pair.bond", "what two hold"), file("source", brief, "what the pair leaves out")],
+    wrong_if: "A record holds the kernel's energy of three waters less the energies of its three pairs.",
+    decided_by: "The kernel's energy of three waters less the three pairs and the three waters alone, at places a " +
+      "walk of the liquid visits.",
+    native: { id: "PAIR.md, section 6", label: "what is not claimed" },
+    use: { f12: ["limit", "The cube's water has its molecules act two at a time, and this is what that leaves " +
+      "out."] } });
+  link("pair.bond", "led_to", "pair.third_owed", "Two are solved whole, and a liquid has more.");
+
+  const clock = standing("pair_time.json", OPT.time, { module_sha256: sha(mod) },
+    () => ({ solve: timed(() => Map4.solve(X, job), 3, 1), passes, ...machine() }));
+  const c = read(clock), s = (v) => (v / 1000).toFixed(1);
+  statement("pair.time", { found: since(clock, c.day), what: "instrument", about: `${TIER.pair.module}, two waters`,
+    says: `The kernel solves a pair of waters in ${s(c.solve.median_ms)} s on one thread, ${dets} arrangements and ` +
+      `${c.passes} passes over them.`,
+    when: `${onMachine(c)} The time is the median of ${c.solve.rounds} solves of ${node}, all five energies each ` +
+      `time. It is this machine's on that day and holds for no other.`,
+    grounds: [file("run", clock, "the timing"), file("run", mod, "the module that was timed"), control],
+    wrong_if: "The same solves on this machine and these bytes, with no other work running, read a median over the " +
+      "highest here.",
+    numbers: [num("a pair, median", s(c.solve.median_ms), "s"), num("a pair, highest", s(c.solve.highest_ms), "s"),
+      num("passes", c.passes, "passes")],
+    native: { id: "P9", label: "cost" },
+    use: { f12: ["background", "What a pair of waters costs the kernel, which sizes the map its law is read " +
+      "from."] } });
+}
+
 // ================================================================ the molecule's law: kernel_s5l.wasm
 function law(mod) {
   const X = load(mod), D = new DataView(X.memory.buffer), B = new Uint8Array(X.memory.buffer);
@@ -878,15 +1002,15 @@ async function crossing(mod) {
     ice_at_rest: { side_angstrom: side, energy_inside_kj_mol: inside(side), volume_angstrom3: volume,
       mass_u: mass, density_g_cm3: mass / (volume * 0.602214076) } });
   const L = read(seen), found = since(kernel(TIER.crossing.results), L.day);
-  if (L.source !== 0) throw new Error("the module's map is not the engine's record, which these statements name");
+  if (L.source !== 1) throw new Error("the module's map is not the kernel's own pairs, which these statements name");
   checks("crossing", found);
   const control = own("control", "crossing.bits");
   const run = [file("run", seen, "make_records.mjs's reading of the module's exports"),
     file("run", mod, "the module that was read"), control];
   const engine = file("source", path.join(OBSERVATORY, "compare0/served.json"),
     "the engine's record: its seven columns and the exact answer a pair");
-  const BASIS = "The numbers of the law come from the engine's solved pairs of waters in the minimal basis STO-3G, " +
-    "which is declared. The kernel's own pairs do not stand behind them.";
+  const BASIS = "The numbers of the law come from pairs of waters that the kernel solved in the minimal basis " +
+    "STO-3G, which is declared. The pairs stand at the places of the engine's record.";
   const RIGID = "Each molecule is rigid, and two molecules act on each other at a time.";
   const gap = (x) => Math.abs(x.mine / x.theirs - 1), largest = L.fit.reduce((a, b) => (gap(b) > gap(a) ? b : a));
   const off = (a) => Math.max(...L.crossing_hartree.record.map((r, k) => Math.abs(a[k] - r)));
@@ -898,21 +1022,25 @@ async function crossing(mod) {
   const deep = P.seven.indexOf(Math.min(...P.seven));
 
   statement("crossing.fit", { found, about: "the numbers of the kernel's own law of water",
-    says: `One call of the kernel forms every number of its law of water from ${n - 1} solved pairs of waters and ` +
-      `48 ` +
-      `readings of the exclusion step: three walls, two contacts, and the crossing of an electron at 60 sites. ` +
-      `None of them is typed. They are the engine's own fit within ${gap(largest).toExponential(1)} of each number.`,
+    says: `One call of the kernel forms every number of its law of water from ${n - 1} pairs of waters and 48 ` +
+      `readings of the exclusion step that the kernel solved itself: three walls, two contacts, and the crossing of ` +
+      `an electron at 60 sites. None of them is typed. They are the engine's own fit within ` +
+      `${gap(largest).toExponential(1)} of each number.`,
     when: `${BASIS} The rules of the fit are the engine's, and so are the choices it declares: the grids of rates, ` +
       `the ` +
       `floor of the weights, the cuts, and the 293 K whose kT the contacts may give up. The largest difference is ` +
       `in the ${largest.name}, which the engine finds by halving an interval to 1e-6.`,
-    grounds: [...run, engine, own("rests_on", "crossing_trial.fit", "the same fit on trial")],
+    grounds: [...run, engine, own("rests_on", "pair.record", "the kernel's own pairs"),
+      file("run", kernel("map4p.json"), "the pairs as the kernel solved them"),
+      own("rests_on", "crossing_trial.fit", "the same fit on trial")],
     wrong_if: "x_const, read again after x_fit on these bytes, stands further from the engine's number than here.",
     numbers: L.fit.filter((x) => x.unit !== "").map((x) =>
       num(x.name, x.mine, x.unit === "1/bohr" ? "one over bohr" : x.unit)),
     native: { id: "CROSSING.md, T0", label: "the fit" },
     use: { f12: ["premise", "The cube's water has its constants from the tier below, as remainders of the pairs' " +
       "energies, and the kernel forms them."] } });
+  link("crossing_trial.constants_owed", "led_to", "crossing.fit", "The question asked which constants come out when " +
+    "the kernel fits them on pairs it has solved itself, and these are they.", "crossing");
   statement("crossing.reprint", { found, about: "the seventh column of the kernel's own water",
     says: `The kernel's seventh column, an electron crossing from one water to the other, reprints the engine's ` +
       `record at its ${n} pairs within ${off(L.crossing_hartree.shortest).toExponential(1)} hartree.`,

@@ -1,0 +1,38 @@
+{
+ "reads": "engine/kernel/kernel_s4p.wasm",
+ "module_sha256": "4e93ac2886b476d05152daccd8af4430db718025a204145b0453370ba3409601",
+ "calls": "p_init(), p_atom() for the six nuclei of linear_R2.9, p_solve(3)",
+ "bond": {
+  "node": "linear_R2.9",
+  "energies_hartree": [
+   -75.02329153128859,
+   -75.02329153128855,
+   -0.0069271820457146305,
+   -150.0414148236631,
+   -150.04272629499488,
+   -150.05206307487057
+  ],
+  "steps_hartree": [
+   -0.0069271820457146305,
+   0.0120954209597528,
+   -0.0013114713317747828,
+   -0.009336779875695811
+  ],
+  "passes": 20,
+  "residual_hartree": 0.000002283831303272668,
+  "electrons": 20,
+  "strings": 1001,
+  "determinants": 1002001
+ },
+ "map": {
+  "file": "engine/kernel/map4p.json",
+  "pairs": 65,
+  "walls": 48,
+  "passes": 1391,
+  "off_the_record_hartree": {
+   "pairs": 1.3781686902802903e-10,
+   "walls": 1.4804868442297447e-10
+  }
+ },
+ "day": "2026-12-26"
+}

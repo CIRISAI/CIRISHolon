@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "question",
  "field": "nature",
- "found": "2026-12-25T22:55:37+00:00",
+ "found": "2026-12-26T00:04:38+00:00",
  "says": "What does charge transfer between two molecules add to the kernel's own water? The engine's record holds it as a seventh column and the kernel's law does not.",
  "about": {
   "what": "model",
@@ -29,7 +29,7 @@
      "alg": "sha-256",
      "value": "615ccc2e8c4797a5745b9a3d6a93972e912dc330d1e91b6f09ff27da8d0a76fc"
     },
-    "at": "CIRISAI/CIRISHolon a325c654720ee0fed3355d6d6ddb685da8572057 conformance/water_observatory/compare0/served.json"
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f conformance/water_observatory/compare0/served.json"
    },
    "how": "the engine's record: its seven columns and the exact answer a dimer"
   }

@@ -6,13 +6,13 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-25T22:18:46+00:00",
- "says": "The kernel steps 1,200 molecules of its own water in 13.7 ms on one thread with all seven columns, and forms every number of the law in 89 ms.",
+ "found": "2026-12-26T00:04:38+00:00",
+ "says": "The kernel steps 1,200 molecules of its own water in 13.5 ms on one thread with all seven columns, and forms every number of the law in 85 ms.",
  "about": {
   "what": "instrument",
   "name": "a step of the kernel's own water, all seven columns"
  },
- "when": "The medians of five processes, in seconds of processor, on one machine shared with other work: a column of ice held at 1 K. Six columns take 9.7 ms on this module, 0.49 of what they took on kernel_s5l.wasm. Unreviewed: no review of this statement is on record.",
+ "when": "The medians of five processes, in seconds of processor, on one machine shared with other work: a column of ice held at 1 K. Six columns take 9.4 ms on this module, 0.5 of what they took on kernel_s5l.wasm. Unreviewed: no review of this statement is on record.",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "601bc94716ac06558bb4cf217e99c1c625308cc0fba1104341eb27981bdf88d4"
+     "value": "159682fb279c3ba9ecdc21815ccb7eab13c1bf31f12907bf0b58f1ab72cc0edd"
     },
-    "at": "CIRISAI/CIRISHolon a325c654720ee0fed3355d6d6ddb685da8572057 engine/kernel/s5x_runs/out/step.txt"
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f engine/kernel/s5x_runs/out/step.txt"
    },
    "how": "the medians"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "bfd98adeabfd1bc328f692d1e64b4bd0b7b753ce16900fecc9b6eb3f9a1fb245"
     },
-    "at": "CIRISAI/CIRISHolon a325c654720ee0fed3355d6d6ddb685da8572057 engine/kernel/step_time5x.mjs"
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f engine/kernel/step_time5x.mjs"
    },
    "how": "what times them"
   },
@@ -42,9 +42,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "b1a8e2f6351ff53fb88467d3efc21eba8a63876bcf3bc27a9733e43ac32583d4"
+     "value": "1f973b4a9bf925daeb67baff24e41fd09aa58d93c7fa3e1ff8e23faf21c6534c"
     },
-    "at": "CIRISAI/CIRISHolon a325c654720ee0fed3355d6d6ddb685da8572057 engine/kernel/kernel_s5x.wasm"
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f engine/kernel/kernel_s5x.wasm"
    },
    "how": "the module that was timed"
   },
@@ -59,22 +59,22 @@
  "numbers": [
   {
    "name": "a step, seven columns",
-   "value": "13.7",
+   "value": "13.5",
    "unit": "ms"
   },
   {
    "name": "a step, six columns",
-   "value": "9.7",
+   "value": "9.4",
    "unit": "ms"
   },
   {
    "name": "the first over the second",
-   "value": "1.44",
+   "value": "1.4",
    "unit": "times"
   },
   {
    "name": "the fit",
-   "value": "89",
+   "value": "85",
    "unit": "ms"
   }
  ],

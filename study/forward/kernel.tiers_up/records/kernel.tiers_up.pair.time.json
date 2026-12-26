@@ -1,0 +1,69 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pair.time",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26",
+ "says": "The kernel solves a pair of waters in 3.3 s on one thread, 1,002,001 arrangements and 20 passes over them.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s4p.wasm, two waters"
+ },
+ "when": "One process on one machine on 2026-12-26: Intel(R) Xeon(R) Processor @ 2.10GHz, 4 processors shared with other work, linux x64, Node v22.24.0. The time is the median of 3 solves of linear_R2.9, all five energies each time. It is this machine's on that day and holds for no other. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "830a6e080229deea4f57f0390d6eac100b212f54b101c8973d812093bee4b1f8"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/pair_time.json"
+   },
+   "how": "the timing"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4e93ac2886b476d05152daccd8af4430db718025a204145b0453370ba3409601"
+    },
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f engine/kernel/kernel_s4p.wasm"
+   },
+   "how": "the module that was timed"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.pair.bits"
+   }
+  }
+ ],
+ "wrong_if": "The same solves on this machine and these bytes, with no other work running, read a median over the highest here.",
+ "numbers": [
+  {
+   "name": "a pair, median",
+   "value": "3.3",
+   "unit": "s"
+  },
+  {
+   "name": "a pair, highest",
+   "value": "3.4",
+   "unit": "s"
+  },
+  {
+   "name": "passes",
+   "value": "20",
+   "unit": "passes"
+  }
+ ],
+ "native": {
+  "id": "P9",
+  "label": "cost"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.pair.pair_trial.map_owed.led_to.record",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.pair_trial.map_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.pair.record"
+ },
+ "because": "The question asked what the 65 pairs read when a module of the kernel solves them."
+}

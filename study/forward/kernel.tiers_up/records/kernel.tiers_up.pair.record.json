@@ -1,0 +1,112 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pair.record",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T00:04:38+00:00",
+ "says": "The kernel solves the 65 pairs of waters behind its law again, and each pair's five energies stand within 1.4e-10 hartree of the engine's record.",
+ "about": {
+  "what": "model",
+  "name": "the 65 pairs of waters behind the molecule's law, solved in the kernel"
+ },
+ "when": "The basis is STO-3G, declared. The energies are exact in it and nowhere else, and the nuclei stand still. The places are the record's, and nothing else is taken from it. At the 48 geometries that the walls are read at, four energies stand within 1.5e-10. The record is printed to 1e-10. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "52e12ac0224894fc408831265e87256f6c6eba5c10778b9addcf9bb730fa5fe8"
+    },
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f engine/kernel/map4p.json"
+   },
+   "how": "the pairs and the walls as the kernel solved them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "12295ba2dc0ae4ddea43854a28ef3d4eec34350a39f694f8a21133a95549fad6"
+    },
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f engine/kernel/map4p.mjs"
+   },
+   "how": "the program"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "85e7181bb75c855eba5957657622267c746f159eb2752d32fb17828c2a65d23a"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/pair_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4e93ac2886b476d05152daccd8af4430db718025a204145b0453370ba3409601"
+    },
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f engine/kernel/kernel_s4p.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.pair.bits"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "615ccc2e8c4797a5745b9a3d6a93972e912dc330d1e91b6f09ff27da8d0a76fc"
+    },
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f conformance/water_observatory/compare0/served.json"
+   },
+   "how": "the engine's record"
+  }
+ ],
+ "wrong_if": "map4p.mjs, run again on these bytes, reads an energy further from the record than here.",
+ "numbers": [
+  {
+   "name": "largest difference, the pairs",
+   "value": "0.00000000014",
+   "unit": "hartree"
+  },
+  {
+   "name": "largest difference, the walls",
+   "value": "0.00000000015",
+   "unit": "hartree"
+  },
+  {
+   "name": "pairs",
+   "value": "65",
+   "unit": "pairs"
+  },
+  {
+   "name": "geometries of the walls",
+   "value": "48",
+   "unit": "geometries"
+  },
+  {
+   "name": "passes in all",
+   "value": "1391",
+   "unit": "passes"
+  }
+ ],
+ "native": {
+  "id": "P6",
+  "label": "the engine's record"
+ }
+}

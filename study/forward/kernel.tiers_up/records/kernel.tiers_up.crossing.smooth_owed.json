@@ -6,13 +6,13 @@
  "held": "asserted",
  "kind": "question",
  "field": "nature",
- "found": "2026-12-25T22:18:46+00:00",
+ "found": "2026-12-26T00:04:38+00:00",
  "says": "What form of the crossing keeps the energy of the kernel's water at a step of 2.5 fs, and stands as near the exact pairs as the blend of the four contacts?",
  "about": {
   "what": "model",
   "name": "the form of the crossing between two waters"
  },
- "when": "The numbers of the law come from the engine's solved pairs of waters in the minimal basis STO-3G, which is declared. The kernel's own pairs do not stand behind them. Unreviewed: no review of this statement is on record.",
+ "when": "The numbers of the law come from pairs of waters that the kernel solved in the minimal basis STO-3G, which is declared. The pairs stand at the places of the engine's record. Unreviewed: no review of this statement is on record.",
  "strength": "open",
  "grounds": [
   {

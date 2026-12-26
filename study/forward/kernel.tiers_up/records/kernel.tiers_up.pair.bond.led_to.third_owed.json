@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.pair.bond.led_to.third_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.pair.bond"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.pair.third_owed"
+ },
+ "because": "Two are solved whole, and a liquid has more."
+}

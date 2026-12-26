@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-25T22:55:37+00:00",
+ "found": "2026-12-26T00:04:38+00:00",
  "says": "Over the 39 of the record's pairs that the reference water MB-pol binds, the kernel's own law stands 5.0 kJ/mol from it. The exact answer in the declared basis stands 4.5.",
  "about": {
   "what": "model",
@@ -20,7 +20,7 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "162d3486fc376b7ca189003dc011f42f70f8b00a32e21a369fc6543bfc314c0f"
+     "value": "8e929a5e98a4f6a84fb15eace21bf74446f6ce9923f31ac778a1b11482585f3a"
     },
     "at": "study/forward/kernel.tiers_up/evidence/crossing_read.json"
    },
@@ -31,9 +31,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "b1a8e2f6351ff53fb88467d3efc21eba8a63876bcf3bc27a9733e43ac32583d4"
+     "value": "1f973b4a9bf925daeb67baff24e41fd09aa58d93c7fa3e1ff8e23faf21c6534c"
     },
-    "at": "CIRISAI/CIRISHolon a325c654720ee0fed3355d6d6ddb685da8572057 engine/kernel/kernel_s5x.wasm"
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f engine/kernel/kernel_s5x.wasm"
    },
    "how": "the module that was read"
   },
@@ -50,7 +50,7 @@
      "alg": "sha-256",
      "value": "615ccc2e8c4797a5745b9a3d6a93972e912dc330d1e91b6f09ff27da8d0a76fc"
     },
-    "at": "CIRISAI/CIRISHolon a325c654720ee0fed3355d6d6ddb685da8572057 conformance/water_observatory/compare0/served.json"
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f conformance/water_observatory/compare0/served.json"
    },
    "how": "the engine's record: its seven columns and the exact answer a pair"
   },
@@ -61,7 +61,7 @@
      "alg": "sha-256",
      "value": "894f19eb92dad80f425216ab11f056ea790e8ac00f7389fc57e2662c91325ffd"
     },
-    "at": "CIRISAI/CIRISHolon a325c654720ee0fed3355d6d6ddb685da8572057 conformance/water_observatory/compare0/references.json"
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f conformance/water_observatory/compare0/references.json"
    },
    "how": "MB-pol at the same pairs"
   },
@@ -72,7 +72,7 @@
      "alg": "sha-256",
      "value": "67bea58c558d0c2836f2ee2f207ef046a31834fe53e820472bc1f9601339a1ae"
     },
-    "at": "CIRISAI/CIRISHolon a325c654720ee0fed3355d6d6ddb685da8572057 conformance/water_observatory/COMPARE0_PREREG.md"
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f conformance/water_observatory/COMPARE0_PREREG.md"
    },
    "how": "what MB-pol is fitted to"
   },

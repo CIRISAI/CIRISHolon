@@ -6,13 +6,13 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-25T22:55:37+00:00",
+ "found": "2026-12-26T00:04:38+00:00",
  "says": "The kernel's own water holds an ice lattice together at 42.87 kJ/mol a molecule. The energy is lowest at a density of 0.902 g/cm³.",
  "about": {
   "what": "model",
   "name": "ice of the kernel's own water, at rest"
  },
- "when": "The numbers of the law come from the engine's solved pairs of waters in the minimal basis STO-3G, which is declared. The kernel's own pairs do not stand behind them. Each molecule is rigid, and two molecules act on each other at a time. The molecules stand at rest on the bench's lattice of ice, whose three sides grow together. A molecule inside the ice is read, ten cells less five. The density is by the masses the closed sets count, 18 a molecule. Nothing moves, so this is no ice at a temperature. Unreviewed: no review of this statement is on record.",
+ "when": "The numbers of the law come from pairs of waters that the kernel solved in the minimal basis STO-3G, which is declared. The pairs stand at the places of the engine's record. Each molecule is rigid, and two molecules act on each other at a time. The molecules stand at rest on the bench's lattice of ice, whose three sides grow together. A molecule inside the ice is read, ten cells less five. The density is by the masses the closed sets count, 18 a molecule. Nothing moves, so this is no ice at a temperature. Unreviewed: no review of this statement is on record.",
  "strength": "measured",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "162d3486fc376b7ca189003dc011f42f70f8b00a32e21a369fc6543bfc314c0f"
+     "value": "8e929a5e98a4f6a84fb15eace21bf74446f6ce9923f31ac778a1b11482585f3a"
     },
     "at": "study/forward/kernel.tiers_up/evidence/crossing_read.json"
    },
@@ -31,9 +31,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "b1a8e2f6351ff53fb88467d3efc21eba8a63876bcf3bc27a9733e43ac32583d4"
+     "value": "1f973b4a9bf925daeb67baff24e41fd09aa58d93c7fa3e1ff8e23faf21c6534c"
     },
-    "at": "CIRISAI/CIRISHolon a325c654720ee0fed3355d6d6ddb685da8572057 engine/kernel/kernel_s5x.wasm"
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f engine/kernel/kernel_s5x.wasm"
    },
    "how": "the module that was read"
   },

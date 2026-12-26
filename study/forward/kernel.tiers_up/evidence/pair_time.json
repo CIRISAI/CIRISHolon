@@ -1,0 +1,18 @@
+{
+ "module_sha256": "4e93ac2886b476d05152daccd8af4430db718025a204145b0453370ba3409601",
+ "solve": {
+  "rounds": 3,
+  "calls": 1,
+  "median_ms": 3267.0580240000004,
+  "lowest_ms": 3251.898443,
+  "highest_ms": 3360.65766,
+  "load_average": 2.4
+ },
+ "passes": 20,
+ "processor": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "processors": 4,
+ "system": "linux x64",
+ "node": "v22.24.0",
+ "processes": 1,
+ "day": "2026-12-26"
+}

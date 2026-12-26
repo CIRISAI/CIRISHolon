@@ -6,13 +6,13 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-25T22:55:37+00:00",
- "says": "One call of the kernel forms every number of its law of water from 64 solved pairs of waters and 48 readings of the exclusion step: three walls, two contacts, and the crossing of an electron at 60 sites. None of them is typed. They are the engine's own fit within 3.3e-6 of each number.",
+ "found": "2026-12-26T00:04:38+00:00",
+ "says": "One call of the kernel forms every number of its law of water from 64 pairs of waters and 48 readings of the exclusion step that the kernel solved itself: three walls, two contacts, and the crossing of an electron at 60 sites. None of them is typed. They are the engine's own fit within 3.0e-6 of each number.",
  "about": {
   "what": "model",
   "name": "the numbers of the kernel's own law of water"
  },
- "when": "The numbers of the law come from the engine's solved pairs of waters in the minimal basis STO-3G, which is declared. The kernel's own pairs do not stand behind them. The rules of the fit are the engine's, and so are the choices it declares: the grids of rates, the floor of the weights, the cuts, and the 293 K whose kT the contacts may give up. The largest difference is in the contact H-H, which the engine finds by halving an interval to 1e-6. Unreviewed: no review of this statement is on record.",
+ "when": "The numbers of the law come from pairs of waters that the kernel solved in the minimal basis STO-3G, which is declared. The pairs stand at the places of the engine's record. The rules of the fit are the engine's, and so are the choices it declares: the grids of rates, the floor of the weights, the cuts, and the 293 K whose kT the contacts may give up. The largest difference is in the contact H-H, which the engine finds by halving an interval to 1e-6. Unreviewed: no review of this statement is on record.",
  "strength": "measured",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "162d3486fc376b7ca189003dc011f42f70f8b00a32e21a369fc6543bfc314c0f"
+     "value": "8e929a5e98a4f6a84fb15eace21bf74446f6ce9923f31ac778a1b11482585f3a"
     },
     "at": "study/forward/kernel.tiers_up/evidence/crossing_read.json"
    },
@@ -31,9 +31,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "b1a8e2f6351ff53fb88467d3efc21eba8a63876bcf3bc27a9733e43ac32583d4"
+     "value": "1f973b4a9bf925daeb67baff24e41fd09aa58d93c7fa3e1ff8e23faf21c6534c"
     },
-    "at": "CIRISAI/CIRISHolon a325c654720ee0fed3355d6d6ddb685da8572057 engine/kernel/kernel_s5x.wasm"
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f engine/kernel/kernel_s5x.wasm"
    },
    "how": "the module that was read"
   },
@@ -50,9 +50,27 @@
      "alg": "sha-256",
      "value": "615ccc2e8c4797a5745b9a3d6a93972e912dc330d1e91b6f09ff27da8d0a76fc"
     },
-    "at": "CIRISAI/CIRISHolon a325c654720ee0fed3355d6d6ddb685da8572057 conformance/water_observatory/compare0/served.json"
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f conformance/water_observatory/compare0/served.json"
    },
    "how": "the engine's record: its seven columns and the exact answer a pair"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pair.record"
+   },
+   "how": "the kernel's own pairs"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "52e12ac0224894fc408831265e87256f6c6eba5c10778b9addcf9bb730fa5fe8"
+    },
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f engine/kernel/map4p.json"
+   },
+   "how": "the pairs as the kernel solved them"
   },
   {
    "role": "rests_on",
@@ -66,7 +84,7 @@
  "numbers": [
   {
    "name": "wall O-O",
-   "value": "948.0487385177182",
+   "value": "948.0491122335106",
    "unit": "hartree"
   },
   {
@@ -76,7 +94,7 @@
   },
   {
    "name": "wall H-O",
-   "value": "22.586053612742425",
+   "value": "22.5860516927166",
    "unit": "hartree"
   },
   {
@@ -86,7 +104,7 @@
   },
   {
    "name": "wall H-H",
-   "value": "1.5250462496183412",
+   "value": "1.5250462558914561",
    "unit": "hartree"
   },
   {
@@ -116,12 +134,12 @@
   },
   {
    "name": "the largest spread of a site",
-   "value": "0.0007090642349400003",
+   "value": "0.0007090642312164164",
    "unit": "hartree"
   },
   {
    "name": "contact H-O",
-   "value": "17.64369785332031",
+   "value": "17.64369557200166",
    "unit": "hartree"
   },
   {
@@ -131,7 +149,7 @@
   },
   {
    "name": "contact H-H",
-   "value": "0.745113795398933",
+   "value": "0.7451140048646211",
    "unit": "hartree"
   },
   {
@@ -141,7 +159,7 @@
   },
   {
    "name": "the blend's rate",
-   "value": "55.16353128295742",
+   "value": "55.1635314722819",
    "unit": "one over bohr"
   }
  ],

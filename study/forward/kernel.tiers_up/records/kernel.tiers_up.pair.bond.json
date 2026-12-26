@@ -1,0 +1,91 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pair.bond",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T00:04:38+00:00",
+ "says": "The kernel solves two waters at one hydrogen bond whole: 20 electrons at once, over 1,002,001 arrangements. In the declared basis the bond holds them by 14.39 kJ/mol.",
+ "about": {
+  "what": "model",
+  "name": "one hydrogen bond between two waters, solved in the kernel"
+ },
+ "when": "The basis is STO-3G, declared. The energies are exact in it and nowhere else, and the nuclei stand still. The oxygens stand 2.9 Å apart, the engine's record's linear_R2.9. The two waters alone are the kernel's own, -75.023291531 hartree each. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "85e7181bb75c855eba5957657622267c746f159eb2752d32fb17828c2a65d23a"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/pair_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4e93ac2886b476d05152daccd8af4430db718025a204145b0453370ba3409601"
+    },
+    "at": "CIRISAI/CIRISHolon 9f71c24b91332428c56ddafa0aff40d53f0bf29f engine/kernel/kernel_s4p.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.pair.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.exact.electrons"
+   },
+   "how": "each water's own electrons, by the same text"
+  }
+ ],
+ "wrong_if": "Another solve of the same electrons in the same basis at the same places reads another energy past the rounding.",
+ "numbers": [
+  {
+   "name": "energy of the bond",
+   "value": "-14.388",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "energy of the pair",
+   "value": "-150.052063075",
+   "unit": "hartree"
+  },
+  {
+   "name": "energy of a water alone",
+   "value": "-75.023291531",
+   "unit": "hartree"
+  },
+  {
+   "name": "arrangements",
+   "value": "1002001",
+   "unit": "determinants"
+  },
+  {
+   "name": "electrons",
+   "value": "20",
+   "unit": "electrons"
+  },
+  {
+   "name": "residual of the state",
+   "value": "0.0000023",
+   "unit": "hartree"
+  }
+ ],
+ "native": {
+  "id": "PAIR.md, section 1",
+  "label": "the demo"
+ }
+}

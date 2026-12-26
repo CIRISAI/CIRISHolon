@@ -1,0 +1,423 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.limit_solve",
+  "name": "two waters at the limit of their electrons' space, and a third with nothing borrowed, in the kernel",
+  "plain": "Two waters solved in a finite set of functions borrow each other's functions, and the bond between them comes out too deep. S4l solves a pair both ways, each water alone in its own functions and in the pair's, in a space of 41 functions a molecule and in one of 92. The two ways lie on two sides of one number, and a declared rule takes them to where they meet: a bond of 20.96 kJ/mol, where real water's is 21.0. It solves three waters with every part in the three's functions, so nothing is borrowed in a third. The repulsion of the electrons is kept as a sum of squares, which makes the wider space cheap. The method is second order, and what coupled cluster adds stands as the tier before solved it.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "two or three sets of nuclei with their electrons, in up to 184 functions, with every part's energy in its own functions and in the whole's, and the columns whose squares are the repulsion",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s4l.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.wide_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.third_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.pair_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.nucleus_count",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S4L_RESULTS.md",
+      "quote": "**The bond stands at −20.96 kJ/mol.** Two waters solved in a finite set of functions borrow each other's functions."
+    },
+    {
+      "path": "engine/kernel/S4L_RESULTS.md",
+      "quote": "The kernel solves the pair both ways in two spaces, and one rule takes the two ways to where they meet."
+    },
+    {
+      "path": "engine/kernel/S4L_RESULTS.md",
+      "quote": "With all seven parts in the three's functions they hold −6.42, and −6.40 of it is the mean field's."
+    },
+    {
+      "path": "engine/kernel/S4L_RESULTS.md",
+      "quote": "The repulsion between four functions is a sum of squares, formed once a set of functions: 1,054 columns for a pair's 17,020 rows in the wider space"
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the counts, the columns, the energies of every part, the shift, the limit and eight digests of whole stages that stand after a call"
+    },
+    {
+      "id": "bond",
+      "reads": "the energy of two waters less the two alone, at the limit that the two ways meet in"
+    },
+    {
+      "id": "turned",
+      "reads": "the same pair of waters turned as one body, and its two sides exchanged"
+    },
+    {
+      "id": "three",
+      "reads": "what three waters hold past their pairs, every part in the three's functions"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/LIMIT.md",
+            "quote": "the module equals its pins at every record; B2's codes; no imports; no relaxed instruction; regions disjoint"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the energies of every part, the columns, the shift, the limit and eight digests of whole stages, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4l.json, by holon-kernel-ref's examples/pin4l.rs)",
+            "over": "every record of nine scripts: 250 records of 89 fields"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "bond/two_ways",
+      "readers": [
+        {
+          "id": "two_ways",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/LIMIT.md",
+            "quote": "where bound, the cube ways' gap is under 0.7 of aug-cc-pVDZ's, and the rule is within 0.30 kJ/mol of their middle"
+          },
+          "budget": {
+            "quantity": "the limit by the rule less the middle of the two ways carried on by the cube rule, in kJ/mol: the largest over the map's 285 bound pairs",
+            "bound": 0.3,
+            "unit": "absolute"
+          },
+          "reads": [
+            "bond"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "turned/the_turn",
+      "readers": [
+        {
+          "id": "the_turn",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/LIMIT.md",
+            "quote": "a pair turned is itself within 0.03 kJ/mol, its sides exchanged within 1e-4 in aug-cc-pVDZ and 1e-3 in aug-cc-pVTZ"
+          },
+          "budget": {
+            "quantity": "the limit of one bond less the same bond's turned as one body, in kJ/mol",
+            "bound": 0.03,
+            "unit": "absolute"
+          },
+          "reads": [
+            "turned"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "three/far_apart",
+      "readers": [
+        {
+          "id": "far_apart",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/LIMIT.md",
+            "quote": "three waters 200 bohr apart have none, within 1e-3 kJ/mol; its waters in another order give it within 1e-3"
+          },
+          "budget": {
+            "quantity": "what three waters 200 bohr apart hold past their pairs, in kJ/mol",
+            "bound": 0.001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "three"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/LIMIT.md",
+            "quote": "the module equals its pins at every record; B2's codes; no imports; no relaxed instruction; regions disjoint"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the energies of every part, the columns, the shift, the limit and eight digests of whole stages, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4l.json, by holon-kernel-ref's examples/pin4l.rs)",
+            "over": "every record of nine scripts: 250 records of 89 fields"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "two_ways",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/LIMIT.md",
+            "quote": "where bound, the cube ways' gap is under 0.7 of aug-cc-pVDZ's, and the rule is within 0.30 kJ/mol of their middle"
+          },
+          "budget": {
+            "quantity": "the limit by the rule less the middle of the two ways carried on by the cube rule, in kJ/mol: the largest over the map's 285 bound pairs",
+            "bound": 0.3,
+            "unit": "absolute"
+          },
+          "reads": [
+            "bond"
+          ]
+        },
+        {
+          "id": "the_turn",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/LIMIT.md",
+            "quote": "a pair turned is itself within 0.03 kJ/mol, its sides exchanged within 1e-4 in aug-cc-pVDZ and 1e-3 in aug-cc-pVTZ"
+          },
+          "budget": {
+            "quantity": "the limit of one bond less the same bond's turned as one body, in kJ/mol",
+            "bound": 0.03,
+            "unit": "absolute"
+          },
+          "reads": [
+            "turned"
+          ]
+        },
+        {
+          "id": "far_apart",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/LIMIT.md",
+            "quote": "three waters 200 bohr apart have none, within 1e-3 kJ/mol; its waters in another order give it within 1e-3"
+          },
+          "budget": {
+            "quantity": "what three waters 200 bohr apart hold past their pairs, in kJ/mol",
+            "bound": 0.001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "three"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S4l on its own module: nuclei at rest; aug-cc-pVDZ and aug-cc-pVTZ, declared; second order, each oxygen's inner pair held; closed shells of one, two or three molecules; the rule's 3/4 declared; binary64, one operation at a time; the runs of 2026-12-26 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4L_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "235b41369a36ec1964813abf427ce583e5dafee13e20f9994e3c2446dc42f162"
+          },
+          "quote": "the module is its pins, 89 fields a record; 85 refused calls, each with its code"
+        },
+        {
+          "gate": "the kernel, S4l: the committed kernel_s4l.wasm meets the referee's pins (pins4l.sha256; S4l 7 gates, the 24 pairs of the map and the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "bond/two_ways",
+        "of": "reader",
+        "reader": "two_ways"
+      },
+      "bound": {
+        "value": 0.253,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4L_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "235b41369a36ec1964813abf427ce583e5dafee13e20f9994e3c2446dc42f162"
+          },
+          "quote": "the rule is 0.107 rms off their middle, 0.253 at the most, bar 0.30"
+        },
+        {
+          "gate": "the kernel, S4l: the committed kernel_s4l.wasm meets the referee's pins (pins4l.sha256; S4l 7 gates, the 24 pairs of the map and the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "turned/the_turn",
+        "of": "reader",
+        "reader": "the_turn"
+      },
+      "bound": {
+        "value": 0.0046,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4L_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "235b41369a36ec1964813abf427ce583e5dafee13e20f9994e3c2446dc42f162"
+          },
+          "quote": "the bond turned 0.0046 off itself, bar 0.03; its sides exchanged 3.7e-10 in aug-cc-pVDZ, bar 1e-4"
+        },
+        {
+          "gate": "the kernel, S4l: the committed kernel_s4l.wasm meets the referee's pins (pins4l.sha256; S4l 7 gates, the 24 pairs of the map and the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "three/far_apart",
+        "of": "reader",
+        "reader": "far_apart"
+      },
+      "bound": {
+        "value": 4.3e-8,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4L_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "235b41369a36ec1964813abf427ce583e5dafee13e20f9994e3c2446dc42f162"
+          },
+          "quote": "three waters 200 bohr apart hold 4.3e-8; a bent ring in another order is 2.1e-9 off"
+        },
+        {
+          "gate": "the kernel, S4l: the committed kernel_s4l.wasm meets the referee's pins (pins4l.sha256; S4l 7 gates, the 24 pairs of the map and the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants4l.mjs, one edit each; a fault is caught when a test that is green with no fault is red",
+      "planted": 13,
+      "caught": 13,
+      "evidence": [
+        {
+          "path": "engine/kernel/S4L_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "235b41369a36ec1964813abf427ce583e5dafee13e20f9994e3c2446dc42f162"
+          },
+          "quote": "`node plants4l.mjs`, 13 of 13 planted faults caught."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "bond_at_its_limit": {
+      "value": -20.96,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4L_RESULTS.md",
+        "quote": "| **the limit, by the rule** | **−20.96** | | real water −21.0 at 2.912 Å |"
+      }
+    },
+    "bond_as_solved_in_the_narrower_space": {
+      "value": -21.9,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4L_RESULTS.md",
+        "quote": "| aug-cc-pVDZ, 41 functions a water | −21.90 | −18.44 | 3.46 |"
+      }
+    },
+    "bond_as_solved_in_the_wider_space": {
+      "value": -21.71,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4L_RESULTS.md",
+        "quote": "| aug-cc-pVTZ, 92 | −21.71 | −19.77 | 1.94 |"
+      }
+    },
+    "mean_shift_of_a_bound_pair": {
+      "value": 0.55,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4L_RESULTS.md",
+        "quote": "**A bond of the map is 0.55 weaker at its limit.**"
+      }
+    },
+    "third_of_a_ring_with_nothing_borrowed": {
+      "value": -6.42,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4L_RESULTS.md",
+        "quote": "With all seven parts in the three's functions they hold −6.42, and −6.40 of it is the mean field's."
+      }
+    }
+  },
+  "not_claimed": [
+    "CCSD(T)'s own limit. A pair keeps S4b's CCSD(T) less second order, as solved in the narrower space.",
+    "What CCSD adds to a third, solved in the three's functions.",
+    "The rule's 3/4 as a theorem. It is declared, and it was read outside the tree on 18 pairs against the next space.",
+    "Any constant of liquid water or of ice."
+  ],
+  "owed": [
+    "The law of the step formed from the shifted pairs and thirds.",
+    "The molecule's own shape in the wider space."
+  ]
+}

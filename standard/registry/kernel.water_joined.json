@@ -263,7 +263,7 @@
           "path": "engine/kernel/S5J_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f"
+            "value": "297ab44b286d0bc2ae6795cb489baa46268e4ebe1553b897a8802f10e494e7ff"
           },
           "quote": "equal to the referee's pins at 885 records of six scripts"
         },
@@ -289,7 +289,7 @@
           "path": "engine/kernel/S5J_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f"
+            "value": "297ab44b286d0bc2ae6795cb489baa46268e4ebe1553b897a8802f10e494e7ff"
           },
           "quote": "2,374 records are S5z's by bits, on the older maps in the new head"
         },
@@ -315,7 +315,7 @@
           "path": "engine/kernel/S5J_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f"
+            "value": "297ab44b286d0bc2ae6795cb489baa46268e4ebe1553b897a8802f10e494e7ff"
           },
           "quote": "40 pairs at 18 bohr within 0.0049 kJ/mol rms, the bar 0.01"
         },
@@ -341,7 +341,7 @@
           "path": "engine/kernel/S5J_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f"
+            "value": "297ab44b286d0bc2ae6795cb489baa46268e4ebe1553b897a8802f10e494e7ff"
           },
           "quote": "120 pairs of the first round, solved after, stand within 0.237 kJ/mol rms, the bar 0.40"
         },
@@ -361,7 +361,7 @@
           "path": "engine/kernel/S5J_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "14e341f24c3b4534b4de24d20099fd5a9b760ff6a308476f8133775269f8715f"
+            "value": "297ab44b286d0bc2ae6795cb489baa46268e4ebe1553b897a8802f10e494e7ff"
           },
           "quote": "**The planted faults**, `node plants5j.mjs`: 12 of 12 caught. J0 is red at every one, and alone at nine."
         }

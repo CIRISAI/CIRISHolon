@@ -77,6 +77,9 @@ pub mod pair4;
 pub mod wide4;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod amps4;
+// S4l (kernel/briefs/LIMIT.md): the limit of a pair and the third in the three's functions, by squares.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod lim4;
 // S4t (kernel/briefs/THIRD.md): three molecules solved together, on S4e's integrals.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod triple4;

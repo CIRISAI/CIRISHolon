@@ -15,6 +15,8 @@ what the kernel's solves stand on when the space of states is widened:
 * `bond_error` — the bond's own error is the pair's debt less the two bodies'
   debts. Nothing here gives it a sign: a bond read in a finite space bounds
   the true bond on neither side, so it is reported with its space.
+* `gain_le_debt` — a body gains no more than its own debt, so the two ways of
+  a bond meet where the space leaves nothing out.
 
 No `sorry`, no new axiom, no `native_decide`.
 -/
@@ -112,5 +114,14 @@ theorem bond_error {Y : Type*} (EP : Y → ℝ) (EA EB : X → ℝ) (KP : Set Y)
       debt EP KP - debt EA KA - debt EB KB := by
   unfold debt
   ring
+
+/-- **What a body gains is never more than what its own space still owes.**
+    By `lowest_reaches` the debt goes to nothing as the space grows, so the
+    two ways of a bond go to one limit. -/
+theorem gain_le_debt (E : X → ℝ) {K L : Set X} (hL : L.Nonempty) (hb : BddBelow (range E)) :
+    gain E K L ≤ debt E K := by
+  have := lowest_anti E hL (subset_univ L) (by rwa [image_univ])
+  unfold gain debt
+  linarith
 
 end CIRISHolon.KeptSpace

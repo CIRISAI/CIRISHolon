@@ -736,6 +736,22 @@ cargo run -q --release -p holon-kernel-ref --example pin4b 2>/dev/null >/dev/nul
   && ok "the kernel, S4b: the committed kernel_s4b.wasm meets the referee's pins (pins4b.sha256; S4b 7 gates, the whole of the exact pairs and the cost a quiet-machine run)" \
   || no "the kernel, S4b: the committed kernel_s4b.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4b; cd kernel; sha256sum -c pins4b.sha256; node gate4b.mjs)"
 
+# S4l (2026-12-26, build mode; kernel/briefs/LIMIT.md): two waters solved as they stand and in the pair's functions,
+# in aug-cc-pVDZ and in aug-cc-pVTZ, and the limit that the two ways meet in; three waters with every part solved in
+# the three's functions. The electrons' repulsion is a sum of squares, formed once a set of functions. A build, with
+# no stake (kernel/S4L_RESULTS.md; standard/registry/kernel.limit_solve.json). The referee's L0 is in the
+# holon-kernel-ref tests above. pin4l writes pins4l.json and the table of the spaces again; pins4l.sha256 holds them,
+# the fragments, the module, kernel_s4l.wasm, which kernel/build_s4l.sh builds: 81,692 bytes, 5,664 pages, and the
+# shifts of the joined law's rows, limit4l.json. gate4l.mjs reads seven tests: the records by bits, the refusals, the
+# regime, S4b's own numbers, known answers, the two ways over every kept pair, and thirds that are known. It takes two
+# of the 24 pairs here (--small leaves the times and three scripts out too).
+cargo run -q --release -p holon-kernel-ref --example pin4l 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins4l.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate4l.mjs --small 2>/dev/null | grep -Eq '^S4l kernel gates: 7/7 \([0-9]+ records\)$'); } \
+  && ok "the kernel, S4l: the committed kernel_s4l.wasm meets the referee's pins (pins4l.sha256; S4l 7 gates, the 24 pairs of the map and the cost a quiet-machine run)" \
+  || no "the kernel, S4l: the committed kernel_s4l.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4l; cd kernel; sha256sum -c pins4l.sha256; node gate4l.mjs)"
+
 # S5n (2026-12-26, build mode; kernel/briefs/COUNT.md): the nuclei's motion held in counts. The walk is heard, not
 # touched: six motions a molecule, their last 256 readings, how each agrees with itself later, and from that the share
 # of the heat at each frequency; u_count weighs each share by its count over the classical heat. A build, with no stake

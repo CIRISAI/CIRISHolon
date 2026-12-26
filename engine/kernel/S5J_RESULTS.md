@@ -89,9 +89,10 @@ and it catches none.
 ## Owed upward
 
 - **The waves past the cloud**, for J5, and **the borrowed functions**, whose word is 0.0 in every row today.
-- **The rounds.** The first adds 120 pairs and 200 triples: 1,073 and 642 leave out 0.289 and 0.226. The second walks:
-  `node grow5j.mjs --round --map <maps> --keep --solver kernel_s4b.wasm --workers 2 --seed 19 --out <dir>`. Then
-  `map5j.mjs --lay`, `build_s5j.sh` and `pin5j` make the module of the grown maps.
+- **The rounds.** The first adds 120 pairs and 200 triples: 1,073 and 642 leave out 0.289 and 0.226. The second was
+  stopped at 114 of its 320 rows, for the next law takes the place of this law's map. A round is `node grow5j.mjs
+  --round --map <maps> --keep --solver kernel_s4b.wasm --workers 2 --seed 19 --out <dir>`, and `map5j.mjs --lay`,
+  `build_s5j.sh` and `pin5j` make the module of the grown maps.
 
 ## Not claimed
 

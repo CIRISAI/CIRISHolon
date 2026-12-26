@@ -49,6 +49,7 @@ const TIER = {
   trio: { make: trio, module: "kernel_s5z.wasm", tag: "5z", results: "S5Z_RESULTS.md" },
   looks: { make: looks, module: "kernel_s5o.wasm", tag: "5o", results: "S5O_RESULTS.md" },
   wide: { make: wide, module: "kernel_s4b.wasm", tag: "4b", results: "S4B_RESULTS.md" },
+  limit: { make: limit, module: "kernel_s4l.wasm", tag: "4l", results: "S4L_RESULTS.md" },
   joined: { make: joined, module: "kernel_s5j.wasm", tag: "5j", results: "S5J_RESULTS.md" },
   motion: { make: motion, module: "kernel_s5n.wasm", tag: "5n", results: "S5N_RESULTS.md" },
   sheet: { make: sheet, module: "kernel_s5v.wasm", tag: "5v", results: "S5V_RESULTS.md" },
@@ -2037,6 +2038,119 @@ function wide(mod) {
   link("exact.basis_owed", "led_to", "wide.water", "The question asked for the molecule without the declared basis, and a wider one closes " +
     "most of the difference.", "wide");
   link("third.waters", "led_to", "wide.three", "Three waters were solved in the minimal space, and now in a wider one.", "wide");
+}
+
+// ================================================================ a pair at its space's limit, a third with nothing borrowed: kernel_s4l.wasm
+// The numbers are S4L_RESULTS.md's, which limit4l.mjs, gate4l.mjs and run4l.mjs print.
+function limit(mod) {
+  const whose = TIER.limit.results, told = results("limit").replaceAll("−", "-"), found = since(kernel(whose), TODAY);
+  checks("limit", found);
+  const res = file("run", kernel(whose), "the record of the solves"), wasm = file("run", mod, "the module that solved them");
+  const run = [res, file("run", kernel("limit4l.mjs"), "the program that prints them"), wasm, own("control", "limit.bits")];
+  const bare = (x) => x.replace("-", "");
+  const BASIS = "The solves are by second order, each oxygen's inner pair held, in aug-cc-pVDZ and aug-cc-pVTZ, 41 and 92 functions " +
+    "a water, both declared. The nuclei stand still.";
+
+  const lean = path.join(ROOT, "lean/CIRISHolon/KeptSpace.lean");
+  if (fs.existsSync(lean)) statement("limit.two_ways", { found: since(lean, TODAY), kind: "proof",
+    about: "lean/CIRISHolon/KeptSpace.lean bond_split, bond_le, gain_le_debt, lowest_reaches",
+    says: "A bond solved over a finite set of states has two numbers: against each body in its own states, and against each in the " +
+      "pair's. The first is never the shallower, the two differ by what the bodies gain, and no body gains more than its own set " +
+      "still owes.",
+    when: "An energy is any function on the states that is bounded below, and a solve takes its lowest value over the states kept. " +
+      "What a set owes goes to nothing as the sets grow and leave no state out, so the two numbers go to one limit. The theorem " +
+      "speaks of a lowest energy, which the mean field is and second order is not.",
+    grounds: [file("proof", lean, "bond_split, bond_le, gain_le_debt and lowest_reaches, with no sorry; the axioms are propext, " +
+      "Classical.choice and Quot.sound")],
+    wrong_if: "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+    native: { id: "bond_le", label: "CIRISHolon.KeptSpace" },
+    use: { f12: ["premise", "Why a pair of the cube's water is solved two ways, and where the two have to meet."] } });
+
+  const two = (what) => pick(told, new RegExp(`\\| ${what} \\| (-[\\d.]+) \\| (-[\\d.]+) \\| ([\\d.]+) \\|`), whose);
+  const narrow = two("aug-cc-pVDZ, 41 functions a water"), wider = two("aug-cc-pVTZ, 92"), cube = two("these two carried on by the cube rule");
+  const [meet, real, realAt] = pick(told, /\| \*\*the limit, by the rule\*\* \| \*\*(-[\d.]+)\*\* \| \| real water (-[\d.]+) at ([\d.]+) Å/, whose);
+  statement("limit.bond", { found, about: "one hydrogen bond between two waters at the limit of its space",
+    says: `Two waters whose oxygens stand 2.92 Å apart along a bond hold ${bare(meet)} kJ/mol where the kernel's two ways of solving ` +
+      `them meet. In the narrower space the same bond had ${bare(narrow[0])} as solved and ${bare(narrow[1])} in the pair's functions.`,
+    when: `${BASIS} In the wider space the two ways give ${bare(wider[0])} and ${bare(wider[1])}, and a declared rule takes both ` +
+      `spaces to where they meet. The bond of real water is ${bare(real)} at ${realAt} Å, and it is not read by the solves or by the rule.`,
+    grounds: [...run, fs.existsSync(lean) && own("rests_on", "limit.two_ways", "the two ways have one limit"),
+      own("rests_on", "wide.bond", "the same bond in the narrower space, and what it borrows")].filter(Boolean),
+    wrong_if: "limit4l.mjs, run again on these bytes, or a solve in a still wider space, reads another limit of the bond.",
+    numbers: [num("the bond at the limit", meet, "kJ/mol"), num("narrower space, as solved", narrow[0], "kJ/mol"),
+      num("narrower space, in the pair's functions", narrow[1], "kJ/mol"), num("wider space, as solved", wider[0], "kJ/mol"),
+      num("wider space, in the pair's functions", wider[1], "kJ/mol"), num("by the cube rule, as solved", cube[0], "kJ/mol"),
+      num("by the cube rule, in the pair's functions", cube[1], "kJ/mol"), num("the measured bond", real, "kJ/mol")],
+    native: { id: "LIMIT.md, FL2", label: "one bond" },
+    use: { f12: ["premise", "The bond that the cube's water is held by, with nothing borrowed from the space."] } });
+
+  const ring = pick(told, /their oxygens ([\d.]+) Å apart, hold (-[\d.]+) kJ\/mol past their pairs with each part in its own functions\. With all seven parts in the three's functions they hold (-[\d.]+), and (-[\d.]+) of it is the mean field's/, whose);
+  statement("limit.third", { found, about: "three waters solved with nothing borrowed",
+    says: `Three waters in a ring, their oxygens ${ring[0]} Å apart, hold ${bare(ring[2])} kJ/mol past their pairs when every part is solved ` +
+      `in the three's functions. With each part in its own functions they held ${bare(ring[1])}.`,
+    when: `The space is aug-cc-pVDZ, declared, and the solve is by second order, the nuclei at rest. ${bare(ring[3])} of it is the mean ` +
+      `field's.`,
+    grounds: [...run, own("rests_on", "third.always", "no reading of the pairs gives it"),
+      own("rests_on", "wide.three", "the same ring, each part in its own functions")],
+    wrong_if: "limit4l.mjs, run again on these bytes, reads another third.",
+    numbers: [num("the third", ring[2], "kJ/mol"), num("as solved in its own functions", ring[1], "kJ/mol"), num("of the mean field", ring[3], "kJ/mol"),
+      num("the oxygens apart", ring[0], "Å")],
+    native: { id: "LIMIT.md, section 1", label: "the demo" },
+    use: { f12: ["premise", "What a third water adds to the cube's water, with nothing borrowed."] } });
+
+  const squares = path.join(ROOT, "lean/CIRISHolon/Squares.lean");
+  if (fs.existsSync(squares)) statement("limit.squares", { found: since(squares, TODAY), kind: "proof",
+    about: "lean/CIRISHolon/Squares.lean rest_nonneg, rest_push, rest_small",
+    says: "A repulsion between clouds of charge can be taken down one column at a time as a sum of squares, and what is left is again " +
+      "a repulsion. Where no cloud keeps more than a bar of its own, no two keep more than that bar of each other.",
+    when: "The repulsion is a symmetric form, linear in each cloud and never negative on a cloud with itself. The bar read on the " +
+      "diagonal then bounds every number that is never formed. The rounding of a program is not in the theorem.",
+    grounds: [file("proof", squares, "rest_nonneg, rest_push and rest_small, with no sorry; the axioms are propext, Classical.choice and Quot.sound")],
+    wrong_if: "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+    native: { id: "rest_small", label: "CIRISHolon.Squares" },
+    use: { f12: ["premise", "Why the wider space's solves keep a small part of the electrons' repulsion and lose none that counts."] } });
+
+  const [pairS] = pick(told, /\| FL1 [^|]*\|[^|]*\|[^|]*\| ([\d.]+) s/, whose), [threeS] = pick(told, /\| FL4 [^|]*\|[^|]*\|[^|]*\| ([\d.]+) s/, whose);
+  const [columns, rowsAll] = pick(told, /([\d,]+) columns for a pair's ([\d,]+) rows in the wider space/, whose).map((x) => x.replace(",", ""));
+  statement("limit.time", { found, what: "instrument", about: `${TIER.limit.module}, a pair at the limit and a third in seven parts`,
+    says: `The kernel takes a pair of waters to its space's limit in ${pairS} s of one processor, and solves a third's seven parts in ${threeS} s. ` +
+      `It keeps the repulsion of the electrons as a sum of ${columns} squares, where the wider space has ${rowsAll} rows.`,
+    when: "Each time is the median of five processes, in seconds of processor, on one machine under other work.",
+    grounds: [res, wasm, own("control", "limit.bits"), fs.existsSync(squares) && own("rests_on", "limit.squares", "what the squares leave out is bounded")].filter(Boolean),
+    wrong_if: "The same solves on this machine and these bytes, with no other work running, read longer times.",
+    numbers: [num("a pair, median", pairS, "s"), num("a third, median", threeS, "s"), num("squares kept", columns, "squares"), num("rows in the wider space", rowsAll, "rows")],
+    native: { id: "LIMIT.md, FL1 and FL4", label: "cost" },
+    use: { f12: ["background", "What a map of pairs and of triples with nothing borrowed costs."] } });
+  const [mapped, bound] = pick(told, /All (\d+) pairs of the joined law's map under 14 bohr are solved, and (\d+) are bound/, whose);
+  const [shift, gapRms, gapMost] = pick(told, /\| FL3 [^|]*\|[^|]*\|[^|]*\| \+([\d.]+); ([\d.]+); \*\*missed at the most\*\*, ([\d.]+) \|/, whose);
+  const [foretold, gapBar] = pick(told, /\| FL3 [^|]*\| \+([\d.]+); [\d.]+ \| [\d.]+; ([\d.]+) at the most \|/, whose);
+  statement("limit.rows", { found, about: "the pairs of the joined law's map at the limit of their space",
+    says: `At the limit of the space the ${bound} bound pairs of the joined law's map hold ${shift} kJ/mol less than as solved, in the mean. ` +
+      `Before the runs ${foretold} was foretold.`,
+    when: `${BASIS} All ${mapped} pairs of the map whose oxygens stand under 14 bohr apart are solved both ways in both spaces. A pair is bound ` +
+      `at 6 kJ/mol and more. Half the gap between the two ways, carried on by the cube rule, is ${gapRms} kJ/mol rms and ${gapMost} at the ` +
+      `most, past the bar of ${gapBar} set before the runs, so one pair's limit is known to about that.`,
+    grounds: [res, file("data", kernel("limit4l.json"), "the shift of every pair and third"), wasm, own("control", "limit.bits"),
+      own("rests_on", "joined.fit", "the map whose pairs these are")],
+    wrong_if: "run4l.mjs, run again on these pairs and bytes, reads another mean shift.",
+    numbers: [num("mean shift of a bound pair", shift, "kJ/mol"), num("foretold", foretold, "kJ/mol"), num("bound pairs", bound, "pairs"),
+      num("pairs solved", mapped, "pairs"), num("half the two ways' gap, rms", gapRms, "kJ/mol"), num("the same, at the most", gapMost, "kJ/mol"),
+      num("its bar", gapBar, "kJ/mol")],
+    native: { id: "LIMIT.md, FL3", label: "the map's shifts" },
+    use: { f12: ["premise", "The cube's next law takes these shifts, so its waters hold each other less hard."] } });
+  statement("limit.shape_owed", { found, kind: "question", about: "one water's own shape at the limit of its electrons' space",
+    says: "How far do the arms of one water stand from where the limit of the space puts them, and what do its pairs and thirds lose by it?",
+    when: "Every pair and every third is solved with the arm that the narrower space gives one water, and a wider space gives a shorter one. The " +
+      "limit of a pair is taken at that arm.",
+    grounds: [own("rests_on", "wide.water", "the arm of the narrower space, beside the measured one"), own("rests_on", "limit.bond", "the limit, at that arm"),
+      file("source", kernel("briefs/LIMIT.md"), "what the tier does not claim, with its size at one bond")],
+    wrong_if: "A record holds one water's arm at the limit of its space, and what it takes from the pairs and the thirds.",
+    decided_by: "One water solved at many shapes in both spaces, its least place at the limit, and the solved pairs and thirds read at that shape.",
+    native: { id: "LIMIT.md, section 6", label: "what is not claimed" },
+    use: { f12: ["limit", "Until it is answered the cube's next law holds its thirds with arms that are too long."] } });
+  link("wide.limit_owed", "led_to", "limit.bond", "The question asked how far a pair stands from its space's limit, and the two ways meet there.", "limit");
+  link("wide.three", "led_to", "limit.third", "The same three waters, with nothing borrowed.", "limit");
+  link("limit.bond", "led_to", "limit.rows", "The same solve on every near pair of the law's map.", "limit");
 }
 
 // ================================================================ the law on the wider solves: kernel_s5j.wasm

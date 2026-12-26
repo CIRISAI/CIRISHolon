@@ -22,7 +22,7 @@ it is reported here.
 | W4 | the nuclei's motion | heat held in counts and not as a classical body holds it | none in the tree | in the kernel, S5n; its runs wait for the wires above them |
 | W5 | four waters and more | what is left when pairs and thirds are taken out | `Bodies.lean` | on trial the bending shared by all neighbours holds it: 160 fours of the liquid miss by 0.07 ± 0.22 kJ/mol a molecule |
 | W6 | the arms' answer | a molecule's arms lengthen where a neighbour pulls | none in the tree | typed in the kernel, `briefs/ARMS.md`; its solves are running |
-| W7 | the space's own limit | what a space wider than 41 functions a molecule still adds | `KeptSpace.lean` | on trial, the largest one left |
+| W7 | the space's own limit | what a space wider than 41 functions a molecule still adds | `KeptSpace.lean`, `Squares.lean` | in the kernel: S4l solves every pair and third of law 5's map at its limit; the next law walks them |
 | W8 | the third at a distance | the far pull's own third, and a nearer form of what close waters add | none in the tree | named, on trial |
 
 ## 2. The waters

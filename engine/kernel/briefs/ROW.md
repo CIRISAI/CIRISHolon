@@ -1,6 +1,6 @@
 # Brief 15: the cube's constants from the kernel's own water
 
-Build mode for the program; the runs are a campaign and wait for the research lead's word. It is the seventh step up
+Build mode for the program; the runs are a campaign, on the research lead's word of 2026-12-26. It is the seventh step up
 from the hadron. `GROWN.md` gives the kernel a law of water fitted on pairs that it solved itself. `BENCH.md` gives it
 a bench that reads the six constants of the cube's clock from ice and liquid of its own molecules, and has read
 TIP3P's. This brief reads the kernel's own. This file is edited in place as the runs teach. `ROW_RESULTS.md` holds the

@@ -1769,7 +1769,8 @@ The kernel solves the electrons of one molecule exactly in the declared basis ST
 kernel's own fit (S5x, `engine/kernel/S5X_RESULTS.md`); and the law grown on the pairs that its own walk visits (S5y,
 `engine/kernel/S5Y_RESULTS.md`), within 0.27 kJ/mol of the exact answer at 60 pairs of a new walk, solved after it. No
 constant of ice or of the liquid is read on the kernel's own law: the program and its gate are built
-(`engine/kernel/briefs/ROW.md`), and the runs wait for the research lead's word.
+(`engine/kernel/briefs/ROW.md`), and its runs are under way on `claude/water-bench-row`, on the research lead's word
+of 2026-12-26.
 Item 5, the allocator's price (`engine/kernel/briefs/PRICE.md`): the
 referee, its pins, the kernel by hand (S5q, `engine/kernel/kernel_s5q.wasm`) and the gate are built, and the kernel
 equals the referee by bits at 552 call records; its planted faults, its cost programs, its first measurement and its

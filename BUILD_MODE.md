@@ -251,7 +251,7 @@ its scenes are the four; its waves swing and do not overturn. Under the weight o
    hadron's closed sets (`NUCLEUS.md`; `engine/kernel/S3C_RESULTS.md`), and the exact solve of one molecule's
    electrons (`EXACT.md`; `engine/kernel/S4E_RESULTS.md`) and of two molecules at once (`PAIR.md`;
    `engine/kernel/S4P_RESULTS.md`). The bench of item 6 under record 3 is `ROW.md`: its program and its gate are
-   built, and its runs wait for the research lead's word.
+   built, and its runs are under way on the research lead's word of 2026-12-26.
 
 **The page runs the kernel.** `docs/water-cube/` was published on the research lead's word of 2026-12-23 on a
 JavaScript prototype of items 1 and 2, ahead of the queue. Since item 3 the page's water is the kernel's: the flow's

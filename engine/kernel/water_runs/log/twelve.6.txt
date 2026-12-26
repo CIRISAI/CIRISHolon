@@ -1,0 +1,1 @@
+pair 30001: 0.00 kJ/mol, its arms answer -0.056; 8 s

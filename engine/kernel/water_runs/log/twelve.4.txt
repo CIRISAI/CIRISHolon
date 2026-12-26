@@ -27,3 +27,5 @@ pair 40307: 0.00 kJ/mol, its arms answer -0.048; 98 s
 pair 40319: 0.00 kJ/mol, its arms answer -0.560; 99 s
 pair 40331: 0.00 kJ/mol, its arms answer -0.194; 95 s
 pair 40343: 0.00 kJ/mol, its arms answer -0.277; 99 s
+pair 40355: 0.00 kJ/mol, its arms answer -0.222; 99 s
+S4d pairs: 30 of 30 stand, 390 solves; the answers -0.327 kJ/mol in the mean, -1.722 the lowest

@@ -88,8 +88,12 @@ function jacobi(A) {
       if (Math.abs(a[p][q]) < 1e-300) continue;
       const th = (a[q][q] - a[p][p]) / (2 * a[p][q]), t = Math.sign(th || 1) / (Math.abs(th) + Math.hypot(th, 1));
       const c = 1 / Math.hypot(t, 1), s = t * c;
-      for (let k = 0; k < n; k++) { const x = a[k][p], y = a[k][q]; a[k][p] = (c * x) - (s * y); a[k][q] = (s * x) + (c * y); }
-      for (let k = 0; k < n; k++) { const x = a[p][k], y = a[q][k]; a[p][k] = (c * x) - (s * y); a[q][k] = (s * x) + (c * y); }
+      for (let k = 0; k < n; k++) {
+        const x = a[k][p], y = a[k][q]; a[k][p] = (c * x) - (s * y); a[k][q] = (s * x) + (c * y);
+      }
+      for (let k = 0; k < n; k++) {
+        const x = a[p][k], y = a[q][k]; a[p][k] = (c * x) - (s * y); a[q][k] = (s * x) + (c * y);
+      }
     }
   }
   return a.map((r, i) => r[i]);
@@ -147,7 +151,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const d = depthOf(w, run);
     Object.assign(out, { run: { ...run, from: undefined }, ...d });
     console.log(`${name}: the depth with all its motion ${d.depth.toFixed(1)} ± ${d.err.toFixed(1)} cm-1; `
-      + `${run.walkers} copies, ${run.ps} ps of imaginary time at ${run.step} ps a step, ${d.copies} copies at the end, `
+      + `${run.walkers} copies, ${run.ps} ps of imaginary time at ${run.step} ps a step, `
+      + `${d.copies} copies at the end, `
       + `${d.far} left past 12 A`);
   }
   const dir = join(here, 'water_runs', 'heavy', 'pair');

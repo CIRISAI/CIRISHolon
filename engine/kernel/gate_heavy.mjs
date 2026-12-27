@@ -47,7 +47,9 @@ rmSync(B, { recursive: true, force: true }); mkdirSync(B, { recursive: true });
 const stage = (name, from, over) => {
   const to = join(B, name);
   mkdirSync(to, { recursive: true });
-  for (const f of readdirSync(join(here, from)).filter((x) => x.endsWith('.wat'))) cpSync(join(here, from, f), join(to, f));
+  for (const f of readdirSync(join(here, from)).filter((x) => x.endsWith('.wat'))) {
+    cpSync(join(here, from, f), join(to, f));
+  }
   for (const f of over) cpSync(f, join(to, f.split('/').pop()));
   return to;
 };
@@ -182,7 +184,8 @@ const unit = (a) => times(a, 1.0 / Math.sqrt(dot(a, a)));
 function frameOf(r, mass) {
   const M = mass[0] + mass[1] + mass[2], mid = times(r.map((p, s) => times(p, mass[s])).reduce(add), 1 / M);
   const d = r.map((p) => less(p, mid)), x = unit(less(r[1], r[2])), z = unit(less(add(r[1], r[2]), times(r[0], 2)));
-  const e = [x, cross(z, x), z], I = e.map((ax) => d.reduce((s, v, k) => s + (mass[k] * (dot(v, v) - (dot(v, ax) ** 2))), 0));
+  const e = [x, cross(z, x), z];
+  const I = e.map((ax) => d.reduce((s, v, k) => s + (mass[k] * (dot(v, v) - (dot(v, ax) ** 2))), 0));
   return { M, d, e, I };
 }
 const nine = (m, base, q) => [0, 1, 2].map((s) => [0, 1, 2].map((x) => m.d.getFloat64(base + (72 * q) + (24 * s)
@@ -241,7 +244,8 @@ await test('H5', () => {
   const deep = (x) => depth * ((1 - Math.exp(-steep * x)) ** 2);
   want('H5', line(0, deep) === 1, 'Morse\'s curve is refused');
   const morse = (X.v_level(0, 0) + least(0, deep)) - ((a / 2) - (b / 4));
-  want('H5', Math.abs(morse) < 1e-7, `Morse's lowest level at twice the mass is ${morse} hartree off its closed form`);
+  want('H5', Math.abs(morse) < 1e-7, `Morse's lowest level at twice the mass is ${morse} hartree off `
+    + 'its closed form');
   read('H5', `at twice hydrogen's mass three springs stand ${sci(springs)} hartree off their closed form (bar 1e-9) `
     + `and Morse's lowest level ${sci(morse)} (bar 1e-7)`);
 });
@@ -287,7 +291,8 @@ await test('H6', () => {
     const again = upTo(4, (a) => recount(X, a, temp, 0.005)[0] * (plant && a === 0 ? 3 : 1));
     const far = Math.max(...again.map((x, a) => Math.abs(x - X.u_read(0, a))));
     want('H6', far < 1e-9, `the host's recount of the shares is ${sci(far)} kT off read 0`);
-    said.push(`${w}, ${list.length} waters of ${n} at ${temp.toFixed(0)} K: the pushes ${whole.toFixed(3)} kJ/mol and `
+    said.push(`${w}, ${list.length} waters of ${n} at ${temp.toFixed(0)} K: the pushes ${whole.toFixed(3)} `
+      + 'kJ/mol and '
       + `read 3 ${(whole * (1 + off)).toFixed(3)}, ${(100 * off).toFixed(1)}% apart (bar 4%); by motion `
       + `${mine.map((x) => x.toFixed(3)).join(', ')} and ${theirs.slice(0, 4).map((x) => x.toFixed(3)).join(', ')}; `
       + `the host's recount within ${sci(far)} kT`);
@@ -295,7 +300,7 @@ await test('H6', () => {
   read('H6', said.join('. '));
 });
 
-// ---- H7: the pair's walk in imaginary time, at a hundred times the masses ------------------------------------------
+// ---- H7: the pair's walk in imaginary time, at a hundred times the masses ----------------------------------------
 // There the pair's six springs hold it: its depth is the well less their half quanta, and what the springs' own
 // bending adds falls as one over the mass, to 1.1 cm-1 of the light pair's 113. The bar is 3 cm-1 and 3 errors.
 await test('H7', () => {
@@ -303,7 +308,8 @@ await test('H7', () => {
   const d = depthOf(w, { walkers: 500, ps: 30, step: 0.002, seed: 5, from: well.at,
     still: process.env.HEAVY_PLANT === 'still' });
   const known = (well.well - well.half) * CM, off = d.depth - known;
-  want('H7', Math.abs(off) <= 3.0 + (3 * d.err), `the pair of a hundred times the masses stands ${d.depth.toFixed(1)} `
+  want('H7', Math.abs(off) <= 3.0 + (3 * d.err), `the pair of a hundred times the masses stands `
+    + `${d.depth.toFixed(1)} `
     + `± ${d.err.toFixed(1)} cm-1 deep and its well less its half quanta is ${known.toFixed(1)}`);
   read('H7', `the well ${(well.well * CM).toFixed(1)} cm-1, less the six half quanta ${known.toFixed(1)}; the walk `
     + `reads ${d.depth.toFixed(1)} ± ${d.err.toFixed(1)}, ${off.toFixed(1)} off (bar 3 and 3 errors)`);

@@ -48,3 +48,6 @@
   47.0 ps  1.0178 g/cm3  U -47.292  K 9.649 kJ/mol  speeds 295.6 K  the H's spread 0.0788 A, the centre's 0.02703  push -68.0 MPa  1853 s
   48.0 ps  1.0073 g/cm3  U -47.396  K 9.496 kJ/mol  speeds 296.8 K  the H's spread 0.0783 A, the centre's 0.02707  push -85.8 MPa  1890 s
   49.0 ps  1.0079 g/cm3  U -47.648  K 9.776 kJ/mol  speeds 295.7 K  the H's spread 0.0782 A, the centre's 0.02685  push -77.2 MPa  1928 s
+  50.0 ps  1.0139 g/cm3  U -47.481  K 9.737 kJ/mol  speeds 295.6 K  the H's spread 0.0784 A, the centre's 0.02696  push -98.5 MPa  1965 s
+{"name":"q_liq300_p8_b","law":"q","P":8,"T":300,"side":29.5,"count":600,"ps":50,"settle":10,"rho":[0.9981561660679749,0.00831434887394954],"U":[-47.42633797653187,0.05903432321792066],"K":[9.644664786657524,0.03658520741964487],"push":[-70.6378687501302,5.83579013899354],"cpu":2010.832043}
+ended

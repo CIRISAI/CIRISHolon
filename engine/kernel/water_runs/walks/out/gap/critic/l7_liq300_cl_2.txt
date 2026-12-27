@@ -1,0 +1,2 @@
+600 waters, law 7, cl at 300 K, 5 fs, the turnings 1 times as heavy, bath 5 and 10 a ps, side 29.5; moments 0.6348 1.8032 1.1684; widths 0.0273 0.1457 0.0864 0.1074; the taps' 1.001
+   1.0 ps  0.9478 g/cm3  U -42.729 kJ/mol  heats 305.6 304.2 300.6 302.8 K  baths 300 300 300 300 K  push - MPa, by the spread force on the same places -  the spread adds -, first by the pushes -  5 s, 5 s on the clock

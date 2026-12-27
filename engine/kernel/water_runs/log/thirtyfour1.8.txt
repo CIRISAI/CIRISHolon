@@ -1,0 +1,1 @@
+3: the third 0.64533 0.54555 0.09978, wider 0.68949 0.61476 0.07473, the shift 0.02537 kJ/mol; 1541 of 2396 columns; 52.8 s

@@ -1,0 +1,2 @@
+S4h pairs 7/8: 179 of 179 to solve
+pairs 1 of 179: 4.198 angstrom, -5.069 at the limit, 0.003 from LIMIT.md's, -5.130 by the cubes as solved kJ/mol; 69.7 s

@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "question",
  "field": "nature",
- "found": "2026-12-26T21:47:27+00:00",
+ "found": "2026-12-27T05:59:03+00:00",
  "says": "How much do the arms of two and of three close water molecules answer to one another in the liquid of the kernel's own water, and how far does it move the liquid's density?",
  "about": {
   "what": "model",
@@ -22,7 +22,7 @@
      "alg": "sha-256",
      "value": "cce270d76e66c3a875a3a37fb953a3c97f2885aaa862879258408c3308a21aa3"
     },
-    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/s5u_runs/arms_fresh.json"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/s5u_runs/arms_fresh.json"
    },
    "how": "the fresh pairs and triples, their answers and their words"
   },
@@ -31,9 +31,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "872c8a46c63945ccad987b0a723fe59dfc972fd16b7064c69022f81214e0d205"
+     "value": "809a7c66b40bf0485b80f80c3cde3bec3602ab02235b01d70c5bd7a92a873318"
     },
-    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/S5U_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/S5U_RESULTS.md"
    },
    "how": "the record of the tier"
   },

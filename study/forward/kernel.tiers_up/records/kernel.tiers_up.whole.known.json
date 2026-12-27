@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-26T21:47:27+00:00",
+ "found": "2026-12-27T05:59:03+00:00",
  "says": "The kernel's fit, clocks and slab, given a published rigid water in the place of every solve, read its liquid at 0.996 g/cm³. Its published density is 0.997.",
  "about": {
   "what": "instrument",
@@ -22,7 +22,7 @@
      "alg": "sha-256",
      "value": "101f6b929ca3223573f514eeb3230d3e03490d92ab136cbb883dcd779a4397aa"
     },
-    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/s5u_runs/out/known.txt"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/s5u_runs/out/known.txt"
    },
    "how": "the slab"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "60ead3dc8f5a2bf2c97f3cc960ff1a84ac0c7ad0aea2d05fc40fff9c9bc03b5a"
     },
-    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/map5u.mjs"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/map5u.mjs"
    },
    "how": "what lays the published water"
   },
@@ -42,9 +42,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "872c8a46c63945ccad987b0a723fe59dfc972fd16b7064c69022f81214e0d205"
+     "value": "809a7c66b40bf0485b80f80c3cde3bec3602ab02235b01d70c5bd7a92a873318"
     },
-    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/S5U_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/S5U_RESULTS.md"
    },
    "how": "the record of the tier"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "a9cc4354ec9bad1e942fabb10525c97e79c2c4c5da027d71df27ea62ad54a015"
     },
-    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/grow5u.mjs"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/grow5u.mjs"
    },
    "how": "the program that ran it"
   },
@@ -66,7 +66,7 @@
      "alg": "sha-256",
      "value": "79950139b21c4c1eb0d79cc9692df44ad2665f3504026668899993f773f35807"
     },
-    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/kernel_s5u.wasm"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/kernel_s5u.wasm"
    },
    "how": "the module that ran"
   },

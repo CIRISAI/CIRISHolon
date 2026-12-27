@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.limit.limit.next_owed.qualifies.rows",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.limit.next_owed"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.limit.rows"
+ },
+ "because": "The shifts hold the rule, and on trial the next space puts it too deep."
+}

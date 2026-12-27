@@ -22,7 +22,7 @@
      "alg": "sha-256",
      "value": "ba1ba5711d285677e3e49528b746c30033df182fcd18f45d28ce88913c421c36"
     },
-    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 lean/CIRISHolon/FarThird.lean"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 lean/CIRISHolon/FarThird.lean"
    },
    "how": "the five theorems, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
   }

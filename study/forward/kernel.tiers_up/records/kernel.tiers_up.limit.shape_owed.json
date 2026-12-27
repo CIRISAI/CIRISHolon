@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "question",
  "field": "nature",
- "found": "2026-12-26T15:37:04+00:00",
+ "found": "2026-12-27T05:59:03+00:00",
  "says": "How far do the arms of one water stand from where the limit of the space puts them, and what do its pairs and thirds lose by it?",
  "about": {
   "what": "model",
@@ -36,7 +36,7 @@
      "alg": "sha-256",
      "value": "e9cfdabbdf2297cd03dc35a3c9078e730a07826674e4dd56effb17db0c13cadb"
     },
-    "at": "CIRISAI/CIRISHolon 4643c8e5b673d62758a6ae44636f3648855ed1bb engine/kernel/briefs/LIMIT.md"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/briefs/LIMIT.md"
    },
    "how": "what the tier does not claim, with its size at one bond"
   }

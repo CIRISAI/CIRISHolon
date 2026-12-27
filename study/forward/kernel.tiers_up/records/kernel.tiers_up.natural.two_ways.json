@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-27T04:28:44+00:00",
+ "found": "2026-12-27T05:59:03+00:00",
  "says": "In the wider space the two ways of counting what CCSD(T) adds to a pair of waters come within 0.047 kJ/mol of each other. In the narrower space they stand 0.064 to 0.363 apart.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "4d7d69cb35ce915a97c71124fe932b3dcc326dcf64ac078d4f593199bb84ed82"
+     "value": "c269c0b060c96851b1a800f89966b787d497334f78673a3f3eeee4341d9fb73e"
     },
-    "at": "CIRISAI/CIRISHolon ae393a2502e8f15dca4164826a0a18c63888821a engine/kernel/S4N_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/S4N_RESULTS.md"
    },
    "how": "the record of the solves"
   },
@@ -31,9 +31,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "b64b6ba5c0d76ab05c9180f18304ab353687dc07dfdcd248cae72ed627262ae0"
+     "value": "0af1d4a9b4abcba15549ce597f18db9c0dbcb19a4348150c4d052fa44ffaa9f0"
     },
-    "at": "CIRISAI/CIRISHolon ae393a2502e8f15dca4164826a0a18c63888821a engine/kernel/run4n.mjs"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/run4n.mjs"
    },
    "how": "the program that prints them"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "3f7a2d1855d90b2a45004222b4a1d64e1a77da1a22b45c96290b6c09de0bb9fe"
     },
-    "at": "CIRISAI/CIRISHolon ae393a2502e8f15dca4164826a0a18c63888821a engine/kernel/s4n_runs/pairs_1of1.jsonl"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/s4n_runs/pairs_1of1.jsonl"
    },
    "how": "the pairs and their parts"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "83db75407f377004e14a56d79d0ca4c7aaff136c93b081dc22b18bafdb941c69"
     },
-    "at": "CIRISAI/CIRISHolon ae393a2502e8f15dca4164826a0a18c63888821a engine/kernel/s4n_runs/held.json"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/s4n_runs/held.json"
    },
    "how": "the same pairs in the narrower space"
   },
@@ -66,7 +66,7 @@
      "alg": "sha-256",
      "value": "682cf5048c3d038b40d495c5368a0f8961ed5321e5d553fd6c631a8c84288d46"
     },
-    "at": "CIRISAI/CIRISHolon ae393a2502e8f15dca4164826a0a18c63888821a engine/kernel/kernel_s4n.wasm"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/kernel_s4n.wasm"
    },
    "how": "the module that solved them"
   },

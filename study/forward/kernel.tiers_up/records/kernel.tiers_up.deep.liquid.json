@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-26T22:04:44+00:00",
+ "found": "2026-12-27T05:59:03+00:00",
  "says": "Carried to the limit of their electrons' space, the triples of the kernel's liquid read no thinning of it. They hold a molecule 0.25 ± 0.19 kJ/mol harder, and their push moves 36 ± 27 MPa inward.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "cbda89929d431105a6e376fdd26a4eb4e496778ca7f4cd5eeae1437a9091198a"
+     "value": "ce873cf345894d6f617d46477669992318c38287a7bb58c0584ceb19fc12611f"
     },
-    "at": "CIRISAI/CIRISHolon 90a85affdfdf5cca187c1f2b70b05def2bc905d6 engine/kernel/S4W_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/S4W_RESULTS.md"
    },
    "how": "the record of the solves"
   },
@@ -31,9 +31,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "10ba85386d93ba3438142980e321f1237bbee5937460a5ab241573fef79d4434"
+     "value": "973711b288ee30e673dd21348050ff97470ba054df80e429d0e97e595bea0584"
     },
-    "at": "CIRISAI/CIRISHolon 90a85affdfdf5cca187c1f2b70b05def2bc905d6 engine/kernel/run4w.mjs"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/run4w.mjs"
    },
    "how": "the program that prints them"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "e8ae5c76d2fe3c7798a149830036c2a0903aba5036fe758d251223229399123f"
     },
-    "at": "CIRISAI/CIRISHolon 90a85affdfdf5cca187c1f2b70b05def2bc905d6 engine/kernel/s4w_runs/wide_1of1.jsonl"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/s4w_runs/wide_1of1.jsonl"
    },
    "how": "the triples, solved in both spaces"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "d3ef6f21401ba98379db7d2bfa39e8ed2a982578e9c89070f4f157ca81616179"
     },
-    "at": "CIRISAI/CIRISHolon 90a85affdfdf5cca187c1f2b70b05def2bc905d6 engine/kernel/s4w_runs/twins.json"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/s4w_runs/twins.json"
    },
    "how": "what each stands for"
   },
@@ -66,7 +66,7 @@
      "alg": "sha-256",
      "value": "828ac96200e38f11fdbf506757b48f4b0749467a7940d44742fea95ea8084c2d"
     },
-    "at": "CIRISAI/CIRISHolon 90a85affdfdf5cca187c1f2b70b05def2bc905d6 engine/kernel/kernel_s4w.wasm"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/kernel_s4w.wasm"
    },
    "how": "the module of the squares"
   },

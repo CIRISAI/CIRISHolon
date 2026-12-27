@@ -1,0 +1,140 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.deep.push",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T05:59:03+00:00",
+ "says": "The sixth law's far third is somewhat too strong. Past second order CCSD(T) takes 0.09 ± 0.14 kJ/mol off the bond of a molecule of the kernel's liquid and pushes outward by 35 ± 19 MPa. The law's far third takes 0.31 ± 0.11 and pushes by 51 ± 18.",
+ "about": {
+  "what": "model",
+  "name": "the push of what CCSD(T) adds to three waters of the kernel's liquid"
+ },
+ "when": "The three waters, each two and each one are solved in the functions of all three, each oxygen's inner pair held, the nuclei at rest. The space is aug-cc-pVDZ, declared. 100 triples with a middle side under 4.6 Å are drawn from a walk at 300 K as a molecule meets them, each at two spreads. The far third is damped by 2.3 a bohr, as the law holds it. The one less the other is 0.22 ± 0.08 kJ/mol and 16 ± 10 MPa, toward a denser liquid. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ce873cf345894d6f617d46477669992318c38287a7bb58c0584ceb19fc12611f"
+    },
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/S4W_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "973711b288ee30e673dd21348050ff97470ba054df80e429d0e97e595bea0584"
+    },
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/run4w.mjs"
+   },
+   "how": "the program that prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "513e7e0ad30a3ef1a5bae131edc4589dd6dc431f6e1c76810420f58540a25b50"
+    },
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/s4w_runs/deep_1of1.jsonl"
+   },
+   "how": "the triples and their seven parts"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e4b85d8c0ef60fe2b1a12203100c85c5a2aa1a72c44432c57833e1a2f73bd084"
+    },
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/s4w_runs/twins_deep.json"
+   },
+   "how": "what each stands for"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ca9ebba448c3ec7a3c2863ee89f724aaa3254d2a87eb537149ada06a67cc83c5"
+    },
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/kernel_s4c.wasm"
+   },
+   "how": "the module of the whole integrals"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.deep.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.deep.far"
+   },
+   "how": "the far third on the same triples"
+  }
+ ],
+ "wrong_if": "run4w.mjs read, run again on more triples at two spreads, reads the law's far third too weak past its own error.",
+ "numbers": [
+  {
+   "name": "CCSD(T) past second order, a molecule",
+   "value": "0.09",
+   "unit": "kJ/mol",
+   "out_of": "100"
+  },
+  {
+   "name": "its error",
+   "value": "0.14",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "its push",
+   "value": "35",
+   "unit": "MPa",
+   "out_of": "100"
+  },
+  {
+   "name": "its error",
+   "value": "19",
+   "unit": "MPa"
+  },
+  {
+   "name": "the law's far third, a molecule",
+   "value": "0.31",
+   "unit": "kJ/mol",
+   "out_of": "100"
+  },
+  {
+   "name": "its push",
+   "value": "51",
+   "unit": "MPa",
+   "out_of": "100"
+  },
+  {
+   "name": "the one less the other",
+   "value": "-0.22",
+   "unit": "kJ/mol",
+   "out_of": "100"
+  },
+  {
+   "name": "its push",
+   "value": "-16",
+   "unit": "MPa",
+   "out_of": "100"
+  }
+ ],
+ "native": {
+  "id": "DEEP.md, FW4",
+  "label": "the push of the far third"
+ }
+}

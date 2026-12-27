@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-27T04:28:44+00:00",
+ "found": "2026-12-27T05:59:03+00:00",
  "says": "kernel_s4n.wasm equals its Rust referee by bits at 152 call records of 7 scripts. The gate of kernel_s4n.wasm reads 8 of 8 tests green.",
  "about": {
   "what": "instrument",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "4d7d69cb35ce915a97c71124fe932b3dcc326dcf64ac078d4f593199bb84ed82"
+     "value": "c269c0b060c96851b1a800f89966b787d497334f78673a3f3eeee4341d9fb73e"
     },
-    "at": "CIRISAI/CIRISHolon ae393a2502e8f15dca4164826a0a18c63888821a engine/kernel/S4N_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/S4N_RESULTS.md"
    },
    "how": "the record of the gate's reading and of the planted faults"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "682cf5048c3d038b40d495c5368a0f8961ed5321e5d553fd6c631a8c84288d46"
     },
-    "at": "CIRISAI/CIRISHolon ae393a2502e8f15dca4164826a0a18c63888821a engine/kernel/kernel_s4n.wasm"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/kernel_s4n.wasm"
    },
    "how": "the module that was read"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "aed1ad79a8fbf443b235812ab5027f0abb57120159504ed6b68b20fa552d026b"
     },
-    "at": "CIRISAI/CIRISHolon ae393a2502e8f15dca4164826a0a18c63888821a engine/kernel/pins4n.json"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/pins4n.json"
    },
    "how": "what the referee computes at every record"
   },

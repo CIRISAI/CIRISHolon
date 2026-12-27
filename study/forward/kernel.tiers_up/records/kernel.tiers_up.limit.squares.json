@@ -22,7 +22,7 @@
      "alg": "sha-256",
      "value": "95c3d28de1780f3fc8955b8e3236130ad586ccc38374f6f15691075f84386371"
     },
-    "at": "CIRISAI/CIRISHolon 4643c8e5b673d62758a6ae44636f3648855ed1bb lean/CIRISHolon/Squares.lean"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 lean/CIRISHolon/Squares.lean"
    },
    "how": "rest_nonneg, rest_push and rest_small, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
   }

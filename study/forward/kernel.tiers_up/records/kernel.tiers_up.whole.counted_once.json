@@ -22,7 +22,7 @@
      "alg": "sha-256",
      "value": "c93edba6d6ef7e57edc5065e3c3544358d82d7db88187de1c926cd95bb82ff22"
     },
-    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 lean/CIRISHolon/WholeWater.lean"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 lean/CIRISHolon/WholeWater.lean"
    },
    "how": "two, three, whole and blind, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "f6905715461a0aee089c3580f99285463c603895753a49d1d6fc778108e54450"
     },
-    "at": "CIRISAI/CIRISHolon 666c65127bbd98e8c4ca2aa7bea733ea3e049517 engine/kernel/gate5u.mjs"
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/gate5u.mjs"
    },
    "how": "the pass read beside the solves in the module"
   }

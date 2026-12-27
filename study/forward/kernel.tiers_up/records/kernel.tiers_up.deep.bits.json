@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-27T05:59:03+00:00",
+ "found": "2026-12-27T06:17:53+00:00",
  "says": "kernel_s4w.wasm and kernel_s4c.wasm equal their Rust referee by bits at 119 call records of 6 scripts. The gate of kernel_s4w.wasm and kernel_s4c.wasm reads 8 of 8 tests green.",
  "about": {
   "what": "instrument",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "ce873cf345894d6f617d46477669992318c38287a7bb58c0584ceb19fc12611f"
+     "value": "51d1389c948a1146687a6be240534558ebe3f335b13355fb0b415013ea2977a8"
     },
-    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/S4W_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/S4W_RESULTS.md"
    },
    "how": "the record of the gate's reading and of the planted faults"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "828ac96200e38f11fdbf506757b48f4b0749467a7940d44742fea95ea8084c2d"
     },
-    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/kernel_s4w.wasm"
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/kernel_s4w.wasm"
    },
    "how": "the module that was read"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "ca9ebba448c3ec7a3c2863ee89f724aaa3254d2a87eb537149ada06a67cc83c5"
     },
-    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/kernel_s4c.wasm"
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/kernel_s4c.wasm"
    },
    "how": "the module beside it"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "930e6b2a68cb3ea991378473ae9c6f168a08f6ff3f6ffd182a33e1c8a555f7f9"
     },
-    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/pins4w.json"
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/pins4w.json"
    },
    "how": "what the referee computes at every record"
   },

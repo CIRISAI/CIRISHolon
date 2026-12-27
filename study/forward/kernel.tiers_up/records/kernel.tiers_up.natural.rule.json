@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-27T05:59:03+00:00",
+ "found": "2026-12-27T06:17:53+00:00",
  "says": "Three numbers of a pair's older solves carry the shift to the pairs that are not solved again. Over 156 pairs of the kernel's liquid, each read with the three formed on the others, they leave 0.0251 kJ/mol rms of 0.0724.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "c269c0b060c96851b1a800f89966b787d497334f78673a3f3eeee4341d9fb73e"
+     "value": "68d22cd80c1cb78dbe94260dcef4cfa967971dfe86e65f39387f7d3f779d031f"
     },
-    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/S4N_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/S4N_RESULTS.md"
    },
    "how": "the record of the solves"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "0af1d4a9b4abcba15549ce597f18db9c0dbcb19a4348150c4d052fa44ffaa9f0"
     },
-    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/run4n.mjs"
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/run4n.mjs"
    },
    "how": "the program that prints them"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "a6f17995492a00ec9b0043f4214a26a9f4f40c3a5a1d595977b93e95aebe8a15"
     },
-    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/s4n_runs/pairs_deep.jsonl"
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/s4n_runs/pairs_deep.jsonl"
    },
    "how": "the pairs, each solved both ways"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "0ee914e5692019660922158d58b7aa1b40f16a6efa9cb257934615ad9f88becb"
     },
-    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/s4n_runs/held_deep.json"
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/s4n_runs/held_deep.json"
    },
    "how": "the older solves of the same pairs"
   },
@@ -66,7 +66,7 @@
      "alg": "sha-256",
      "value": "682cf5048c3d038b40d495c5368a0f8961ed5321e5d553fd6c631a8c84288d46"
     },
-    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/kernel_s4n.wasm"
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/kernel_s4n.wasm"
    },
    "how": "the module that solved them"
   },

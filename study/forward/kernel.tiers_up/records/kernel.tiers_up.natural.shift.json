@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-27T05:59:03+00:00",
+ "found": "2026-12-27T06:17:53+00:00",
  "says": "The cube's law takes what CCSD(T) adds to a pair from the narrower space, and that word is 0.059 kJ/mol rms off the wider one. It binds a pair at 2.60 Å by 0.128 too little, and one at 3.93 Å by 0.096 too much.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "c269c0b060c96851b1a800f89966b787d497334f78673a3f3eeee4341d9fb73e"
+     "value": "68d22cd80c1cb78dbe94260dcef4cfa967971dfe86e65f39387f7d3f779d031f"
     },
-    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/S4N_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/S4N_RESULTS.md"
    },
    "how": "the record of the solves"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "0af1d4a9b4abcba15549ce597f18db9c0dbcb19a4348150c4d052fa44ffaa9f0"
     },
-    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/run4n.mjs"
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/run4n.mjs"
    },
    "how": "the program that prints them"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "3f7a2d1855d90b2a45004222b4a1d64e1a77da1a22b45c96290b6c09de0bb9fe"
     },
-    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/s4n_runs/pairs_1of1.jsonl"
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/s4n_runs/pairs_1of1.jsonl"
    },
    "how": "the pairs and their parts"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "83db75407f377004e14a56d79d0ca4c7aaff136c93b081dc22b18bafdb941c69"
     },
-    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/s4n_runs/held.json"
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/s4n_runs/held.json"
    },
    "how": "the same pairs in the narrower space"
   },
@@ -66,7 +66,7 @@
      "alg": "sha-256",
      "value": "682cf5048c3d038b40d495c5368a0f8961ed5321e5d553fd6c631a8c84288d46"
     },
-    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/kernel_s4n.wasm"
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/kernel_s4n.wasm"
    },
    "how": "the module that solved them"
   },

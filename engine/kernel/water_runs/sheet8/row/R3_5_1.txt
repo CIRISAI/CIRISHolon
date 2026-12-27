@@ -6,3 +6,5 @@ R3:5:1 380 K: -30.4485 ± 0.0457 kJ/mol a molecule at 380.0 K; 0.981 g/cm³ insi
 R3:5:1 380 K: the count adds 1.993 ± 0.010 kJ/mol to the free energy, 2.179 ± 0.011 at first order, 3.840 ± 0.018 to the energy with the spectrum held, -0.00834 ± 0.00004 kJ/mol/K to its heat; 6 parts, 360 molecules named, 30.00 ps
 R3:5:1 320 K: -36.0326 ± 0.0797 kJ/mol a molecule at 320.2 K; 1.011 g/cm³ inside; 0 past the ends
 R3:5:1 320 K: the count adds 2.692 ± 0.007 kJ/mol to the free energy, 2.994 ± 0.008 at first order, 5.057 ± 0.012 to the energy with the spectrum held, -0.01194 ± 0.00003 kJ/mol/K to its heat; 6 parts, 360 molecules named, 30.00 ps
+R3:5:1 280 K: -40.1202 ± 0.0492 kJ/mol a molecule at 280.2 K; 1.027 g/cm³ inside; 0 past the ends
+R3:5:1 280 K: the count adds 3.396 ± 0.007 kJ/mol to the free energy, 3.860 ± 0.009 at first order, 6.232 ± 0.012 to the energy with the spectrum held, -0.01538 ± 0.00002 kJ/mol/K to its heat; 8 parts, 360 molecules named, 40.00 ps

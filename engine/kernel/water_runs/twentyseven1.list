@@ -1,0 +1,14 @@
+node run4l.mjs thirds 1/4 --places water_runs/triples_m.json --runs water_runs/triples_m --most 1500
+node run4l.mjs thirds 2/4 --places water_runs/triples_m.json --runs water_runs/triples_m --most 1500
+node run4l.mjs thirds 3/4 --places water_runs/triples_m.json --runs water_runs/triples_m --most 1500
+node run4l.mjs thirds 4/4 --places water_runs/triples_m.json --runs water_runs/triples_m --most 1500
+node run4l.mjs thirds 1/4 --places water_runs/triples_w.json --runs water_runs/triples_w
+node run4l.mjs thirds 2/4 --places water_runs/triples_w.json --runs water_runs/triples_w
+node run4l.mjs thirds 3/4 --places water_runs/triples_w.json --runs water_runs/triples_w
+node run4l.mjs thirds 4/4 --places water_runs/triples_w.json --runs water_runs/triples_w
+node water_runs/arms2/arms1.mjs 1/6 --places water_runs/arms2/places_u.json --runs water_runs/arms1
+node water_runs/arms2/arms1.mjs 2/6 --places water_runs/arms2/places_u.json --runs water_runs/arms1
+node run4l.mjs thirds 1/4 --places water_runs/triples_m.json --runs water_runs/triples_m
+node run4l.mjs thirds 2/4 --places water_runs/triples_m.json --runs water_runs/triples_m
+node run4l.mjs thirds 3/4 --places water_runs/triples_m.json --runs water_runs/triples_m
+node run4l.mjs thirds 4/4 --places water_runs/triples_m.json --runs water_runs/triples_m

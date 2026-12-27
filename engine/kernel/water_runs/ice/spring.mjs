@@ -94,10 +94,25 @@ async function read() {
     c.lawThirds += I.lawOf(e3[i]); c.arms3 += a3[i]; c.lawFar += KJ * I.farOf(head, p.x);
     if (w) c.third += KJ * I.thirdOf(w.said); else c.whole = false;
   });
+  // the whole law on the five waters alone: the pass as it walks, waves off, in the box of 64 angstrom. A move leaves
+  // the neighbours' own pairs and triples still, so its second slope less the central water's pairs and triples is
+  // the slope of the law's answer among four and five
+  const GZ = await import(join(K, 'grow5z.mjs')), S = await import(join(K, 'scripts5s.mjs'));
+  const five = G.lay(G.opened(new WebAssembly.Module(readFileSync(join(K, 'kernel_s5s.wasm')))), 7, S.OFF.waves);
+  const kept = five.u8.slice(0, S.REGIONS.find(([n]) => n === 'SROOM5')[1]);
+  for (const k of at.keys()) {
+    const [w, move] = k.split(' '), ps = [0, 1, 2, 3].map((j) => two.find((p) => p.id === `s${w}.${move}.p${j}`).x);
+    const waters = [ps[0].slice(0, 9), ...ps.map((x) => x.slice(9, 18))].map((v) => v.map((x) => x * BOHR));
+    five.u8.set(kept); GZ.layWaters(five, waters);
+    const flat = Float64Array.from(waters.flat());
+    five.u8.set(new Uint8Array(flat.buffer), S.R5);
+    at.get(k).lawWhole = G.passAt(five).X.m_e_pot() - five.X.j_sheet();   // kJ/mol
+  }
   const RAD = Math.PI / 180.0, PARTS = { 'solved: pairs\' limit': (c) => c.limit, 'solved: triples': (c) => c.third,
     'solved: arms\' words': (c) => c.arms2 + c.arms3, 'solved, no step': (c) => c.limit + c.third + c.arms2 + c.arms3,
     'law: pairs': (c) => c.lawPairs, 'law: three-water part': (c) => c.lawThirds, 'law: far third': (c) => c.lawFar,
-    'law': (c) => c.lawPairs + c.lawThirds + c.lawFar };
+    'law: among four, five': (c) => c.lawWhole - (c.lawPairs + c.lawThirds + c.lawFar),
+    'law: the five whole': (c) => c.lawWhole, 'law': (c) => c.lawPairs + c.lawThirds + c.lawFar };
   say('the second slope of the energy of a water of ice at rest among its four neighbours: a turning in kJ/mol a '
     + 'radian squared, a travel in kJ/mol an angstrom squared; a mean over the waters that stand, with its error');
   const rows = [];
@@ -115,6 +130,16 @@ async function read() {
         per.push({ w, step, ...Object.fromEntries(Object.entries(PARTS).map(([n, f]) => [n, curve(f)])),
           coarse: kind === 'turn' ? curve3(cells.map(PARTS['solved, no step']), h) : null });
       }
+      // the law's own slopes need no solve: every water, every axis
+      const LAW = Object.keys(PARTS).filter((n) => n.startsWith('law')), own = [];
+      for (let w = 0; w < WATERS; w++) {
+        const cells = moves.map((mv) => at.get(`${w} ${mv === 0 ? 'rest' : `${kind}.${axis}.${mv}`}`));
+        own.push(Object.fromEntries(LAW.map((n) => [n, kind === 'turn' ? curve5(cells.map(PARTS[n]), h)
+          : ((PARTS[n](cells[0]) - (2.0 * PARTS[n](cells[1]))) + PARTS[n](cells[2])) / (h * h)])));
+      }
+      say(`${kind} about ${axis}`.replace('go about', 'travel along') + ', the law alone, five waters');
+      for (const n of LAW) say(`  ${n.padEnd(24)} ${mean(own.map((p) => p[n])).toFixed(1)} ± ${sem(own.map((p) => p[n])).toFixed(1)}`
+        + `   each: ${own.map((p) => p[n].toFixed(1)).join(', ')}`);
       if (!per.length) continue;
       const pm = (v) => (v.length > 1 ? `${mean(v).toFixed(1)} ± ${sem(v).toFixed(1)}` : v.length ? v[0].toFixed(1) : 'none');
       say(`${kind} about ${axis}`.replace('go about', 'travel along') + `, ${per.length} waters`);

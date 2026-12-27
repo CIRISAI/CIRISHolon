@@ -12,7 +12,7 @@ here is read by `ice9.mjs`, `apart.mjs` and `check.mjs` in this folder, on the m
 | 3 the strain and the push | the same list, a place at three volumes |
 | 4 the liquid's control | the same list |
 | 5 past triples | read: the kernel solves three waters at the most |
-| 6 ice at rest laid apart | running, `node apart.mjs read` |
+| 6 ice at rest laid apart | read: the table below |
 | the turning's spring (the leading session's task) | in the list, a water's block before every third round; its bars below |
 | 7 published values | waits for 1 to 6 |
 | 8 the rows for law 8 | waits for task 3's push |
@@ -104,6 +104,61 @@ orbitals and 164 functions in aug-cc-pVDZ, and the limits are 15 filled (`src_s4
 
 So a cage is not read against a solve here. Law 7's own answer past triples in ice is read in task 6: the whole law
 less its pairs and its triples.
+
+## Task 6. Law 7's ice at rest, laid apart
+
+`node apart.mjs side S` rests a column of ice Ih of 600 molecules for 6 ps at 1 K, periodic across at side S, its
+ends free, and a column of 240 beside it. The energy inside is the difference of the two over 360 molecules. The
+column's height rests by itself, so the density is read, not set. The pairs and the triples are summed over the middle
+cell by the law's own readings (`pairsBy`, `thirdsBy`), the pairs to 11 Å with the tail of the head's C6 past it,
+the triples to 8.6 Å, a triple shared by the waters that see it. All in kJ/mol a molecule.
+
+| side, Å | density, g/cm³ | pairs alone | pairs and triples | pairs and the whole answer, no near third | the whole law |
+|---|---|---|---|---|---|
+| 21.30 | 0.9948 | −45.15 | −62.41 | −58.66 | −62.80 |
+| 21.60 | 0.9799 | −45.77 | −62.51 | −58.99 | −63.03 |
+| 21.90 | 0.9691 | −46.31 | −62.70 | −59.10 | −63.09 |
+| 22.20 | 0.9654 | −46.28 | −62.41 | −59.09 | −62.98 |
+| 22.50 | 0.9528 | −46.64 | −62.08 | −58.99 | −62.75 |
+| the least, by a parabola | | −46.6 at 0.953 or under, the end of the sides | −62.70 at 0.970 | −59.11 at 0.966 | −63.09 at 0.970 |
+
+- **The whole law** rests at −63.09 kJ/mol a molecule at 0.970 g/cm³, 30.8 Å³ a molecule. This holds the arms'
+  zero-point part: the map's rows hold the arms' words.
+- **Pairs alone** hold −46.3 kJ/mol at the whole law's place and rest at a lower density than any side here: the
+  pairs' sum falls to the widest side. The triples and the field pull the lattice in from under 0.953 to 0.970 g/cm³.
+- **Pairs and triples** hold −62.70 kJ/mol at the same place as the whole law. The whole law is 0.38 kJ/mol under
+  them at side 21.90 Å, and 0.39 to 0.67 across the sides: this is law 7's answer past triples in ice (task 5).
+  The triples' sum moves by −0.20 kJ/mol at its last widening, 7.6 to 8.6 Å, at side 21.90 Å, so the answer past
+  triples stands between −0.4 and −0.2 kJ/mol with that sum open. The pairs' sum stands within 0.02 kJ/mol from
+  9 to 11 Å with its tail.
+- **With the liquid's whole answer and no near third** the lattice holds −59.10 kJ/mol at 0.966 g/cm³: the near third
+  is −4.52 kJ/mol at the whole law's place and takes the density from 0.966 to 0.970 g/cm³.
+- **Against the leading session's numbers**: its lattice at rest without the arms' zero-point part is −59.0 kJ/mol at
+  31.7 Å³, and its arms' zero-point part −3.95 kJ/mol at 0.92 g/cm³, taking the volume to 30.64 Å³. The two sum to
+  −62.95 kJ/mol at 30.64 Å³. This build reads −63.09 kJ/mol at 30.8 Å³ with that part in. The energies differ by
+  0.14 kJ/mol and the volumes by 0.2 Å³. The arms' part is read there at 0.92 g/cm³ and here it stands at 0.970.
+  This build does not form law 7 without the arms' part: that is machine 6's map.
+
+The parts of the whole law's own pass at side 21.90 Å: the near third −4.52, the bending −23.94, the far third
++0.54, the charges −65.90 kJ/mol a molecule.
+
+## The turning's spring: the law's own slopes
+
+These need no solve (`node spring.mjs read`). A turning in kJ/mol a radian squared, a travel in kJ/mol an Å squared,
+the mean of five waters with its error.
+
+| move | pairs | three-water part | among four and five | the five whole |
+|---|---|---|---|---|
+| turn about x | 111.6 ± 2.5 | 16.3 ± 0.3 | 1.8 ± 0.5 | 129.7 ± 2.6 |
+| turn about y | 189.9 ± 6.8 | 59.3 ± 1.2 | 2.8 ± 0.8 | 252.0 ± 7.2 |
+| turn about z | 219.7 ± 8.5 | 38.9 ± 0.5 | 2.5 ± 0.3 | 261.1 ± 8.9 |
+| travel along x | 421.6 ± 6.3 | −34.3 ± 0.4 | −3.0 ± 0.1 | 383.8 ± 6.5 |
+| travel along y | 381.5 ± 7.9 | 2.5 ± 1.0 | −1.5 ± 0.2 | 382.2 ± 8.6 |
+| travel along z | 368.7 ± 4.9 | 53.0 ± 2.0 | 5.2 ± 0.6 | 426.5 ± 6.4 |
+
+The law's three-water part holds 13 to 24% of a turning's spring. Its answer among four and five holds 1%. So the
+pairs and the triples, which the kernel solves, carry the turning's spring of a water among its four neighbours.
+The law's own slopes of the five waters lie 14% apart about x, 17% about y and 18% about z, lowest to highest.
 
 ## The turning's spring: its bars, written before its solves
 

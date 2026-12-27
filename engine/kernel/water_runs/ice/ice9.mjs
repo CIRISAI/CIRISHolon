@@ -218,8 +218,13 @@ function draw() {
 // a tier: its module, what a process of it takes, GB, and which places it solves
 export const TIERS = { h: { wasm: 'kernel_s4h.wasm', gb: 1.6 }, n: { wasm: 'kernel_s4n.wasm', gb: 3.6 },
   w: { wasm: 'kernel_s4w.wasm', gb: 1.0 }, c: { wasm: 'kernel_s4c.wasm', gb: 1.8 } };
-const LINES = () => join(DIR, 'runs', 'solves.jsonl');
-export function linesOf(file = LINES()) {
+// a share's solves stand in a folder of its own, shares/K/, and the first list's in runs/; a reading takes them all
+const SHARE = flag('--share', null);
+const LINES = () => (SHARE === null ? join(DIR, 'runs', 'solves.jsonl') : join(DIR, 'shares', SHARE, 'solves.jsonl'));
+export const lineFiles = (dir = DIR) => [join(dir, 'runs', 'solves.jsonl'), ...(existsSync(join(dir, 'shares'))
+  ? readdirSync(join(dir, 'shares')).sort().map((k) => join(dir, 'shares', k, 'solves.jsonl')) : [])];
+export function linesOf(file = null) {
+  if (file === null) return lineFiles().flatMap((f) => linesOf(f));
   if (!existsSync(file)) return [];
   return readFileSync(file, 'utf8').split('\n').flatMap((l) => { try { return l ? [JSON.parse(l)] : []; } catch {
     return []; } });
@@ -278,7 +283,7 @@ async function one(id, tier) {
   const got = tier === 'h' ? H.nextOf(X, H.sidesOf(p.x)) : tier === 'n' ? N.solved(X, p.x) : tier === 'w'
     ? W.wide(X, p.x) : W.deep(X, p.x);
   const line = { id, tier, module, why: got.why, said: got.why ? null : got.said, seconds: +(cpu() - from).toFixed(1) };
-  mkdirSync(join(DIR, 'runs'), { recursive: true });
+  mkdirSync(dirname(LINES()), { recursive: true });
   appendFileSync(LINES(), JSON.stringify(line) + '\n');
 }
 function solve() {
@@ -287,7 +292,10 @@ function solve() {
   const done = new Set(linesOf().filter((l) => l.why === 0 && l.module === digestOf(join(K, TIERS[l.tier].wasm)))
     .map((l) => l.id + ' ' + l.tier));
   const spring = existsSync(join(DIR, 'spring.json')) ? json(join(DIR, 'spring.json')).places : [];
-  const todo = listOf(places, spring).filter((j) => only.includes(j.tier) && !done.has(j.id + ' ' + j.tier)).slice(0, most);
+  const mine = SHARE === null ? null : new Set(readFileSync(join(DIR, 'shares', 'share_' + SHARE + '.list'), 'utf8')
+    .split('\n').filter(Boolean));
+  const todo = listOf(places, spring).filter((j) => only.includes(j.tier) && !done.has(j.id + ' ' + j.tier)
+    && (!mine || mine.has(j.id + ' ' + j.tier))).slice(0, most);
   say('the list: ' + todo.length + ' solves to go, ' + done.size + ' stand');
   const running = new Set();
   let used = 0.0, ended = 0;
@@ -296,7 +304,7 @@ function solve() {
       const k = todo.findIndex((j) => used + TIERS[j.tier].gb <= room);
       if (running.size >= width || k < 0) break;
       const [j] = todo.splice(k, 1), kid = spawn('nice', ['-n', '19', process.execPath, me, 'one', j.id, j.tier,
-        '--dir', DIR], { stdio: 'inherit' });
+        '--dir', DIR, ...(SHARE === null ? [] : ['--share', SHARE])], { stdio: 'inherit' });
       used += TIERS[j.tier].gb; running.add(kid);
       kid.on('exit', (code) => {
         used -= TIERS[j.tier].gb; running.delete(kid); ended++;
@@ -338,7 +346,7 @@ export async function readings(dir = DIR) {
   const r = R.FRESH(new WebAssembly.Module(readFileSync(join(K, 'kernel_s4r.wasm'))));
   r.X.m_boot(); r.X.k_reset();
   const by = new Map();
-  for (const l of linesOf(join(dir, 'runs', 'solves.jsonl'))) {
+  for (const l of lineFiles(dir).flatMap((f) => linesOf(f))) {
     if (l.why === 0 && l.module === MODULES()[l.tier]) by.set(l.id + ' ' + l.tier, l);
   }
   const two = places.filter(pair), three = places.filter((p) => !pair(p));

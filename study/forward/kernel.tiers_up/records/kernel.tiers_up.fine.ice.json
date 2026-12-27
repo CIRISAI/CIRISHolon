@@ -1,0 +1,174 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.fine.ice",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T14:19:57+00:00",
+ "says": "The ice of the kernel's seventh law stands at 240 K at 0.927 g/cm³, where real ice has 0.920. At rest it has 0.970, and real ice 0.934. It is lighter than the law's own liquid at both.",
+ "about": {
+  "what": "model",
+  "name": "ice of the kernel's own water at 240 K and at rest, under the seventh law"
+ },
+ "when": "Each molecule is rigid and of the solve's own shape, and the nuclei are classical. Three columns of 600 molecules with two free ends stand 50 ps at 240 K, each at a width of its own. A column twice as tall takes off what the free ends pull, and the ice is told at the width where nothing pushes on its sides. It is bound by 53.54 kJ/mol a molecule. The ice at rest is the inside of a column at five sides, at 1 K, bound by 63.09. No melting point is read. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cd049b7612f10466b671ddd0d4cc03fbe9229fc9d119d08c92e382fef4920502"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/walks/i240w219_1.txt"
+   },
+   "how": "the walk i240w219_1"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0004885a30bbb8b867084ca6303d1cc6b8c4dfd5543ad99bea9077053d42f0da"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/walks/i240w221_1.txt"
+   },
+   "how": "the walk i240w221_1"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "93e5cf33040f7ab5e930f94151215bfeefe5d6b8729ebd2221a70143c9335603"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/walks/i240w223_1.txt"
+   },
+   "how": "the walk i240w223_1"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "96197d89c4d52070aba8216699ae91985820f6771e127b1243cf889861ec8971"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/walks/i240w221t_1.txt"
+   },
+   "how": "the walk i240w221t_1"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "fca05b30041719cd26b2a5680b6c71604bd93f36fd26d6e080b0b24edc6ac554"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/out/cold.txt"
+   },
+   "how": "the sides of the ice at rest"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/S5S_RESULTS.md"
+   },
+   "how": "the record of the tier"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bad54a7c30af53d636de90996bebe9cb46ad6357c00218d8c4e835d7e2252aea"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/walk5s.mjs"
+   },
+   "how": "the program that walks and pools them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/kernel_s5s.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.fine.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.fit"
+   }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.whole.ice"
+   },
+   "how": "the ice of the law before it"
+  }
+ ],
+ "wrong_if": "walk5s.mjs --ice, run again on these bytes, melts at 240 K within 50 ps, or grow5s.mjs --cold reads another least.",
+ "numbers": [
+  {
+   "name": "density at 240 K",
+   "value": "0.927",
+   "unit": "g/cm³",
+   "out_of": "3"
+  },
+  {
+   "name": "its error",
+   "value": "0.001",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real ice at 240 K",
+   "value": "0.920",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "energy at 240 K",
+   "value": "-53.54",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "density at rest",
+   "value": "0.970",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "energy at rest",
+   "value": "-63.09",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "real ice at rest",
+   "value": "0.934",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real ice's energy at rest",
+   "value": "-58.9",
+   "unit": "kJ/mol a molecule"
+  }
+ ],
+ "native": {
+  "id": "FINE.md, FS4 and FS5",
+  "label": "the ice"
+ }
+}

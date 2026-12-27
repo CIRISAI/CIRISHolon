@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.fine.pulls.liquid.led_to.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.pulls.liquid"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.fine.liquid"
+ },
+ "because": "The arms' answers stand in the law that the liquid walks by."
+}

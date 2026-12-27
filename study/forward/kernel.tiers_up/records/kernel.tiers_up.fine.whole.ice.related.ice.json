@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.fine.whole.ice.related.ice",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.whole.ice"
+ },
+ "relation": "related",
+ "to": {
+  "record": "kernel.tiers_up.fine.ice"
+ },
+ "because": "The same lattice at the same temperature under the law before."
+}

@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-27T08:09:07+00:00",
+ "found": "2026-12-27T14:19:57+00:00",
  "says": "Three waters in a ring, their oxygens 2.91 Å apart, hold 6.42 kJ/mol past their pairs when every part is solved in the three's functions. With each part in its own functions they held 5.90.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "ca86ae9d21b85594d88d25bad9817ce417b8af3e99a1380a07fbf8b1a4a35b5b"
+     "value": "c846fa7f89d59368f619026643a790457f85385cc30abc00588c0af0fb05e43c"
     },
-    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/S4L_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/S4L_RESULTS.md"
    },
    "how": "the record of the solves"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "ec021ab36eeea265e6629fc68fbb6bfeefd4eb7f0f24f4f87c7f5a40196e65f1"
     },
-    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/limit4l.mjs"
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/limit4l.mjs"
    },
    "how": "the program that prints them"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "6e5dc9ce60a3b4459069b7ac3d60e19aba9c22e7f25a9d3b415330a7a209e936"
     },
-    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/kernel_s4l.wasm"
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/kernel_s4l.wasm"
    },
    "how": "the module that solved them"
   },

@@ -1,0 +1,79 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pulls.time",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T14:19:57+00:00",
+ "says": "The kernel forms the pulls in 22.7 s of one processor, and reads the arms' words of 56,000 triples and 8,000 pairs in 1.8 s.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s4r.wasm, the forming of the pulls and the arms' words"
+ },
+ "when": "Seconds of processor on a machine under other work. The bars set before the run were 120 and 60. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e8d268ec04698298b0bd7b5b14351e255c4246d7a0c33c537bdf96b62f06b278"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/S4R_RESULTS.md"
+   },
+   "how": "the record of the forming"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d39061f3e75093efca69a14b5a4b8689f80135fd626e62be07e11397de7ab8ce"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/gate4r.mjs"
+   },
+   "how": "the gate that reads the times"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "276b868fbdc43cbcbadd7b63207cedbb5ab2d657e4f2067794684b13a382c0ed"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/kernel_s4r.wasm"
+   },
+   "how": "the module that forms and answers"
+  }
+ ],
+ "wrong_if": "gate4r.mjs on such a machine and these bytes, with no other work running, reads longer times.",
+ "numbers": [
+  {
+   "name": "the forming",
+   "value": "22.7",
+   "unit": "s"
+  },
+  {
+   "name": "the words",
+   "value": "1.8",
+   "unit": "s"
+  },
+  {
+   "name": "bar of the forming",
+   "value": "120",
+   "unit": "s"
+  },
+  {
+   "name": "bar of the words",
+   "value": "60",
+   "unit": "s"
+  }
+ ],
+ "native": {
+  "id": "PULLS.md, FR5",
+  "label": "cost"
+ }
+}

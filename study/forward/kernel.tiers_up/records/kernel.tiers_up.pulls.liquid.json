@@ -1,0 +1,149 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pulls.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T14:19:57+00:00",
+ "says": "In the kernel's own liquid the arms' answers bind a molecule by 1.290 ± 0.052 kJ/mol in its pairs and by 1.339 ± 0.115 more in its triples. They pull the liquid together by 98 and 220 MPa at the places where it stands.",
+ "about": {
+  "what": "model",
+  "name": "what the arms' answers hold of the kernel's liquid at 300 K"
+ },
+ "when": "Each water answers by the lowest of ten states of its two arms and its angle, and the slow bodies stand still. The rows are the kernel's own solves. The sums are over twins of pairs and of triples drawn from walks of the liquid, each at two spreads. The triples' own words alone hold 1.420 ± 0.086 kJ/mol and 248 ± 13 MPa. The places stand still, so the push says nothing alone of the density. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e8d268ec04698298b0bd7b5b14351e255c4246d7a0c33c537bdf96b62f06b278"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/S4R_RESULTS.md"
+   },
+   "how": "the record of the forming"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "44866b1626eaacd27075eb4ee26c369ff20c390ba287543c62483b642285d284"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/run4r.mjs"
+   },
+   "how": "the program that forms and prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "46d1ce24d593f98c3eb11b89f5fded6e3c8593e853cd4e4a2174682da4231ecc"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s4r_runs/rows4r.json"
+   },
+   "how": "the rows it is formed of, with the digests of their solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "276b868fbdc43cbcbadd7b63207cedbb5ab2d657e4f2067794684b13a382c0ed"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/kernel_s4r.wasm"
+   },
+   "how": "the module that forms and answers"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.pulls.bits"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9e0f89c85e060a6872bfdf857804b7383e07f16f34a08a4a0e78eb564f3862f2"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/map5s.json"
+   },
+   "how": "the drawn pairs and triples"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pulls.pair"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pulls.own"
+   }
+  }
+ ],
+ "wrong_if": "run4r.mjs words, run on other twins of the liquid, reads another sum by three of these errors.",
+ "numbers": [
+  {
+   "name": "the pairs' words",
+   "value": "-1.290",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "their error",
+   "value": "0.052",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the pairs' push",
+   "value": "-98",
+   "unit": "MPa"
+  },
+  {
+   "name": "its error",
+   "value": "4",
+   "unit": "MPa"
+  },
+  {
+   "name": "the triples' words",
+   "value": "-1.339",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "error of the triples' words",
+   "value": "0.115",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the triples' push",
+   "value": "-220",
+   "unit": "MPa"
+  },
+  {
+   "name": "error of the triples' push",
+   "value": "16",
+   "unit": "MPa"
+  },
+  {
+   "name": "the own words alone",
+   "value": "-1.420",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the own words' push",
+   "value": "-248",
+   "unit": "MPa"
+  }
+ ],
+ "native": {
+  "id": "PULLS.md, FR4",
+  "label": "the liquid"
+ }
+}

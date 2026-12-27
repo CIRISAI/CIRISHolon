@@ -1,0 +1,96 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.fine.unseen",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T14:19:57+00:00",
+ "says": "The kernel's seventh law reads 168 pair twins and 297 triple twins of its own walk, solved after it, within 1.41 times what its forming leaves out at their distance. The bar set before the run was 1.5.",
+ "about": {
+  "what": "model",
+  "name": "the seventh law on pairs and triples that its own walk visits"
+ },
+ "when": "Eighteen shells by distance, and the least miss is 0.67. The first 120 pair twins alone went over the bar in two far shells of 22 and 12 rows, by 0.006 kJ/mol, and 48 more were drawn there by another seed. The triples carry no solve in the wider space. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4fba19dd420ca9873df8434a6ed71861a79ef705acc74cde65aaef9beb5e57aa"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/fresh.json"
+   },
+   "how": "the fresh twins and their solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e1b265ab9122c089835b5215dd7a66bc847b0cedd611ae948da42f84d686dafb"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/gate5s.mjs"
+   },
+   "how": "the test that reads them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/S5S_RESULTS.md"
+   },
+   "how": "the record of the tier"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/kernel_s5s.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.fit"
+   }
+  }
+ ],
+ "wrong_if": "gate5s.mjs, run again on these bytes, reads a shell past the bar, or a new draw does.",
+ "numbers": [
+  {
+   "name": "the largest miss",
+   "value": "1.41",
+   "unit": "of what the folds leave out"
+  },
+  {
+   "name": "the bar",
+   "value": "1.5",
+   "unit": "of what the folds leave out"
+  },
+  {
+   "name": "pair twins",
+   "value": "168",
+   "unit": "twins"
+  },
+  {
+   "name": "triple twins",
+   "value": "297",
+   "unit": "twins"
+  }
+ ],
+ "native": {
+  "id": "FINE.md, S5",
+  "label": "the walk's own"
+ }
+}

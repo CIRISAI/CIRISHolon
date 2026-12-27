@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.pulls.arms.third.led_to.own",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.arms.third"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.pulls.own"
+ },
+ "because": "The share that stood for a triple's answer gives way to a function of its own."
+}

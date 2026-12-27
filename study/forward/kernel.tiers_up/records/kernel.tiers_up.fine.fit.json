@@ -1,0 +1,179 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.fine.fit",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T14:19:57+00:00",
+ "says": "The kernel forms its law of water from 7,837 pairs and 28,085 triples that it solved, by its own arithmetic. Of the liquid's energy the pairs leave 0.004 ± 0.007 kJ/mol a molecule open, and the triples 0.057 ± 0.043.",
+ "about": {
+  "what": "model",
+  "name": "the kernel's seventh law of water, formed from its own solves"
+ },
+ "when": "Each molecule is rigid and of the solve's own shape, and the nuclei are classical. The pairs are by CCSD(T) with the next space's limit and the step in the wider space, and the triples by second order with their shift in the wider space. Both hold what the molecules' arms answer. The openness is what ten folds leave of 1,355 twins of pairs and 7,644 of triples of walked liquids, and 13.4 ± 8.8 MPa of push goes with it. The form is declared, 748 and 396 numbers, and no measured number of water is read. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/S5S_RESULTS.md"
+   },
+   "how": "the record of the tier"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9e0f89c85e060a6872bfdf857804b7383e07f16f34a08a4a0e78eb564f3862f2"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/map5s.json"
+   },
+   "how": "the solved rows' head"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "49358186ddd9613353f33c90067e33f2b5fc97c10c2482d1167a8d78cfc86246"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/map5s.bin"
+   },
+   "how": "the solved rows"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "11c5547af3b9e58af9194ce46f20555c36e044225ae3969a51289dbade2432ed"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/map5s.mjs"
+   },
+   "how": "the program that forms and lays them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/kernel_s5s.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.fine.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.whole.fit"
+   },
+   "how": "the law before it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.next.shift"
+   },
+   "how": "the pairs' next space"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.natural.shift"
+   },
+   "how": "CCSD(T)'s step"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.deep.third"
+   },
+   "how": "the triples' shift"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pulls.pair"
+   },
+   "how": "what a pair's arms answer"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pulls.own"
+   },
+   "how": "what three waters do to an arm"
+  }
+ ],
+ "wrong_if": "s_form, run again on these rows, or a second arithmetic, leaves more of the liquid open.",
+ "numbers": [
+  {
+   "name": "pairs",
+   "value": "7837",
+   "unit": "pairs"
+  },
+  {
+   "name": "triples",
+   "value": "28085",
+   "unit": "triples"
+  },
+  {
+   "name": "the pairs leave of the energy",
+   "value": "0.004",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "its error, pairs",
+   "value": "0.007",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the pairs leave of the push",
+   "value": "-0.2",
+   "unit": "MPa"
+  },
+  {
+   "name": "its error, the pairs' push",
+   "value": "2.4",
+   "unit": "MPa"
+  },
+  {
+   "name": "the triples leave of the energy",
+   "value": "0.057",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "its error, triples",
+   "value": "0.043",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the triples leave of the push",
+   "value": "13.4",
+   "unit": "MPa"
+  },
+  {
+   "name": "its error, the triples' push",
+   "value": "8.8",
+   "unit": "MPa"
+  }
+ ],
+ "native": {
+  "id": "FINE.md, B4 to B11",
+  "label": "the law and its forming"
+ }
+}

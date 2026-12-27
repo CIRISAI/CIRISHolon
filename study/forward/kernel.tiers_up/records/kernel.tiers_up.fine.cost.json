@@ -1,0 +1,118 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.fine.cost",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T14:19:57+00:00",
+ "says": "The kernel walks 1,200 molecules a picosecond under its seventh law in 18.5 s of one processor, and the law before it takes 10.9 in the same processes. The bar of 18 s is missed. With every look whole two walks with no bath gain 0.4 and 0.4 J/mol a molecule a picosecond.",
+ "about": {
+  "what": "instrument",
+  "name": "a picosecond of the kernel's water under the seventh law, and how level it walks"
+ },
+ "when": "The step is 5 fs, the kernel's own pick. The host ran a third slower than at the sixth law's own reading, 8.2 s. The bar of the gain was 8 J/mol, read over 24 ps of 600 molecules. Looked at whole at every second step alone, which the pick allows, three such walks gain 5.3 to 9.2, and one is past the bar. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/S5S_RESULTS.md"
+   },
+   "how": "the record of the tier"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c2fa91e723725c63036c10b8c99ec7ba89334e1e6ba7123d4e43133e2793227f"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/step_time5s.mjs"
+   },
+   "how": "what times the steps"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e1b265ab9122c089835b5215dd7a66bc847b0cedd611ae948da42f84d686dafb"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/gate5s.mjs"
+   },
+   "how": "the free walk"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/kernel_s5s.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.fine.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.looks.clocks"
+   },
+   "how": "the clocks"
+  }
+ ],
+ "wrong_if": "step_time5s.mjs, run again on such a machine with no other work running, reads a longer median, or a longer walk with no bath gains more.",
+ "numbers": [
+  {
+   "name": "a picosecond under the seventh law",
+   "value": "18.5",
+   "unit": "s"
+  },
+  {
+   "name": "its bar",
+   "value": "18",
+   "unit": "s"
+  },
+  {
+   "name": "a picosecond under the law before",
+   "value": "10.9",
+   "unit": "s"
+  },
+  {
+   "name": "one free walk gains",
+   "value": "0.4",
+   "unit": "J/mol a molecule a ps"
+  },
+  {
+   "name": "another gains",
+   "value": "0.4",
+   "unit": "J/mol a molecule a ps"
+  },
+  {
+   "name": "bar of the gain",
+   "value": "8",
+   "unit": "J/mol a molecule a ps"
+  },
+  {
+   "name": "most at every second step",
+   "value": "9.2",
+   "unit": "J/mol a molecule a ps"
+  }
+ ],
+ "native": {
+  "id": "FINE.md, FS1 and S6",
+  "label": "cost"
+ }
+}

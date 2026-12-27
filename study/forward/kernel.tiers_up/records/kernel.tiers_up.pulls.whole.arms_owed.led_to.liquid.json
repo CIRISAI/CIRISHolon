@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.pulls.whole.arms_owed.led_to.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.whole.arms_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.pulls.liquid"
+ },
+ "because": "The question asked what the arms answer in the law's own liquid, and the kernel now forms the word of every pair and triple."
+}

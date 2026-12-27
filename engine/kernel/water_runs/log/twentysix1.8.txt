@@ -1,1 +1,7 @@
 S4l thirds 3/4: 667 of 667 to solve
+thirds 1 of 667: 5.457 angstrom, the third 0.1189, the field's 0.1084 kJ/mol; 3.7 s
+thirds 2 of 667: 7.329 angstrom, the third 0.0083, the field's 0.0082 kJ/mol; 3.1 s
+thirds 3 of 667: 4.632 angstrom, the third -0.0437, the field's -0.0417 kJ/mol; 3.5 s
+thirds 4 of 667: 6.561 angstrom, the third -0.0033, the field's -0.0022 kJ/mol; 3.3 s
+thirds 5 of 667: 4.461 angstrom, the third -0.5710, the field's -0.5675 kJ/mol; 5.4 s
+thirds 6 of 667: 4.827 angstrom, the third 0.0051, the field's 0.0018 kJ/mol; 3.5 s

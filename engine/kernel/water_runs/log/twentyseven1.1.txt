@@ -1,0 +1,3 @@
+S4l thirds 1/4: 2550 of 2977 to solve
+thirds 1 of 2550: 3.494 angstrom, the third -1.0885, the field's -1.1604 kJ/mol; 3.8 s
+thirds 2 of 2550: 5.912 angstrom, the third 0.0512, the field's 0.0492 kJ/mol; 4.9 s

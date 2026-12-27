@@ -1,0 +1,25 @@
+bash water_runs/sheet7/pass.sh 1
+until [ -f /tmp/passed7 ]; do sleep 5; done; FAR=$PWD/water_runs/fresh node water_runs/fresh/solve.mjs water_runs/fresh/fresh_pairs.json water_runs/fresh/solved_1.jsonl 1/12
+until [ -f /tmp/passed7 ]; do sleep 5; done; FAR=$PWD/water_runs/fresh node water_runs/fresh/solve.mjs water_runs/fresh/fresh_pairs.json water_runs/fresh/solved_2.jsonl 2/12
+until [ -f /tmp/passed7 ]; do sleep 5; done; FAR=$PWD/water_runs/fresh node water_runs/fresh/solve.mjs water_runs/fresh/fresh_pairs.json water_runs/fresh/solved_3.jsonl 3/12
+FAR=$PWD/water_runs/fresh node water_runs/fresh/solve.mjs water_runs/fresh/fresh_pairs.json water_runs/fresh/solved_4.jsonl 4/12
+node run4l.mjs pairs 1/12 --places water_runs/fresh/fresh_pairs.json --runs water_runs/fresh/limit
+node run4l.mjs pairs 2/12 --places water_runs/fresh/fresh_pairs.json --runs water_runs/fresh/limit
+node run4l.mjs pairs 3/12 --places water_runs/fresh/fresh_pairs.json --runs water_runs/fresh/limit
+node run4l.mjs pairs 4/12 --places water_runs/fresh/fresh_pairs.json --runs water_runs/fresh/limit
+node run4l.mjs thirds 1/12 --places water_runs/fresh/fresh_thirds.json --runs water_runs/fresh/thirds
+node run4l.mjs thirds 2/12 --places water_runs/fresh/fresh_thirds.json --runs water_runs/fresh/thirds
+node run4l.mjs thirds 3/12 --places water_runs/fresh/fresh_thirds.json --runs water_runs/fresh/thirds
+node run4l.mjs thirds 4/12 --places water_runs/fresh/fresh_thirds.json --runs water_runs/fresh/thirds
+node water_runs/next/run4h.mjs pairs 1/12 --places water_runs/fresh/fresh_pairs.json --runs water_runs/fresh/next
+node water_runs/next/run4h.mjs pairs 2/12 --places water_runs/fresh/fresh_pairs.json --runs water_runs/fresh/next
+node water_runs/next/run4h.mjs pairs 3/12 --places water_runs/fresh/fresh_pairs.json --runs water_runs/fresh/next
+node water_runs/next/run4h.mjs pairs 4/12 --places water_runs/fresh/fresh_pairs.json --runs water_runs/fresh/next
+node run4l.mjs thirds 1/4 --places water_runs/triples_m.json --runs water_runs/triples_m
+node run4l.mjs thirds 2/4 --places water_runs/triples_m.json --runs water_runs/triples_m
+node run4l.mjs thirds 3/4 --places water_runs/triples_m.json --runs water_runs/triples_m
+node run4l.mjs thirds 4/4 --places water_runs/triples_m.json --runs water_runs/triples_m
+node water_runs/wide/runw.mjs water_runs/wide/wide_m.json water_runs/wide/runs_m 1/4
+node water_runs/wide/runw.mjs water_runs/wide/wide_m.json water_runs/wide/runs_m 2/4
+node water_runs/wide/runw.mjs water_runs/wide/wide_m.json water_runs/wide/runs_m 3/4
+node water_runs/wide/runw.mjs water_runs/wide/wide_m.json water_runs/wide/runs_m 4/4

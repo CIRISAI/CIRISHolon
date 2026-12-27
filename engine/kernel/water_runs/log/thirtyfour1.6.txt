@@ -12,3 +12,16 @@
 45: the third -0.47961 -0.40664 -0.07297, wider -0.46220 -0.40069 -0.06151, the shift 0.02601 kJ/mol; 1549 of 2367 columns; 48.6 s
 49: the third 0.47774 0.45916 0.01858, wider 0.48945 0.47013 0.01931, the shift 0.01226 kJ/mol; 1562 of 2434 columns; 49.8 s
 53: the third 0.15979 0.17268 -0.01289, wider 0.13323 0.15389 -0.02066, the shift -0.03238 kJ/mol; 1581 of 2448 columns; 45.7 s
+57: the third -4.04943 -4.03675 -0.01268, wider -4.07620 -4.07994 0.00374, the shift -0.01445 kJ/mol; 1546 of 2456 columns; 47.8 s
+61: the third -0.00130 -0.00115 -0.00015, wider -0.00147 -0.00126 -0.00021, the shift -0.00021 kJ/mol; 1581 of 2451 columns; 38.9 s
+65: the third -0.21322 -0.22114 0.00792, wider -0.20997 -0.21833 0.00836, the shift 0.00358 kJ/mol; 1560 of 2428 columns; 45.6 s
+69: the third 3.69934 3.48577 0.21357, wider 3.71583 3.43367 0.28216, the shift 0.06794 kJ/mol; 1539 of 2391 columns; 49.6 s
+73: the third -0.41204 -0.44888 0.03684, wider -0.41968 -0.45728 0.03760, the shift -0.00707 kJ/mol; 1556 of 2404 columns; 45.5 s
+77: the third 0.07317 0.07263 0.00053, wider 0.07459 0.07378 0.00081, the shift 0.00163 kJ/mol; 1578 of 2430 columns; 44.9 s
+81: the third 0.00753 0.00821 -0.00067, wider 0.00697 0.00793 -0.00096, the shift -0.00078 kJ/mol; 1580 of 2425 columns; 41.5 s
+85: the third -3.86255 -3.90990 0.04735, wider -3.86353 -3.91059 0.04707, the shift -0.00118 kJ/mol; 1536 of 2418 columns; 48.6 s
+89: the third 0.50793 0.41665 0.09129, wider 0.53469 0.43926 0.09543, the shift 0.02986 kJ/mol; 1559 of 2419 columns; 47.4 s
+93: the third -0.75840 -0.79907 0.04068, wider -0.76833 -0.80417 0.03584, the shift -0.01356 kJ/mol; 1558 of 2391 columns; 46.3 s
+97: the third 0.12829 0.03964 0.08865, wider 0.12586 0.02893 0.09692, the shift 0.00377 kJ/mol; 1545 of 2425 columns; 46.4 s
+101: the third -2.18778 -2.02833 -0.15945, wider -2.24265 -2.06060 -0.18205, the shift -0.07182 kJ/mol; 1548 of 2386 columns; 48.6 s
+105: the third 0.00481 0.00576 -0.00095, wider 0.00559 0.00615 -0.00056, the shift 0.00108 kJ/mol; 1577 of 2391 columns; 47.3 s

@@ -1,1 +1,16 @@
 S4l thirds 1/4: 1660 of 2977 to solve
+thirds 1 of 1660: 2.788 angstrom, the third 4.2120, the field's 4.4210 kJ/mol; 3.4 s
+thirds 2 of 1660: 3.890 angstrom, the third 0.2997, the field's 0.2728 kJ/mol; 3.4 s
+thirds 3 of 1660: 2.752 angstrom, the third -6.4333, the field's -6.5547 kJ/mol; 3.8 s
+thirds 4 of 1660: 5.700 angstrom, the third 0.0807, the field's 0.0822 kJ/mol; 3.5 s
+thirds 5 of 1660: 2.799 angstrom, the third -4.3811, the field's -4.3272 kJ/mol; 3.9 s
+thirds 6 of 1660: 3.809 angstrom, the third -1.9211, the field's -1.8995 kJ/mol; 3.7 s
+thirds 7 of 1660: 6.930 angstrom, the third -0.0387, the field's -0.0441 kJ/mol; 3.4 s
+thirds 8 of 1660: 2.917 angstrom, the third -3.4830, the field's -3.5303 kJ/mol; 3.7 s
+thirds 9 of 1660: 3.827 angstrom, the third 0.0534, the field's -0.0534 kJ/mol; 3.6 s
+thirds 10 of 1660: 5.116 angstrom, the third 0.1264, the field's 0.1388 kJ/mol; 3.0 s
+thirds 11 of 1660: 2.853 angstrom, the third -3.7184, the field's -3.8286 kJ/mol; 3.5 s
+thirds 12 of 1660: 3.106 angstrom, the third 1.6642, the field's 1.5615 kJ/mol; 3.4 s
+thirds 13 of 1660: 4.854 angstrom, the third 0.0478, the field's 0.0525 kJ/mol; 3.5 s
+thirds 14 of 1660: 4.303 angstrom, the third 0.2468, the field's 0.2432 kJ/mol; 3.4 s
+thirds 15 of 1660: 3.054 angstrom, the third 1.0183, the field's 1.1585 kJ/mol; 3.8 s

@@ -1,1 +1,17 @@
 S4l thirds 2/4: 1941 of 2977 to solve
+thirds 1 of 1941: 5.377 angstrom, the third -0.0087, the field's -0.0088 kJ/mol; 3.3 s
+thirds 2 of 1941: 6.976 angstrom, the third 0.0165, the field's 0.0187 kJ/mol; 3.5 s
+thirds 3 of 1941: 6.894 angstrom, the third -0.1407, the field's -0.1360 kJ/mol; 3.5 s
+thirds 4 of 1941: 6.779 angstrom, the third -0.0282, the field's -0.0296 kJ/mol; 3.6 s
+thirds 5 of 1941: 2.703 angstrom, the third -2.4306, the field's -2.7210 kJ/mol; 3.5 s
+thirds 6 of 1941: 3.748 angstrom, the third 0.0493, the field's 0.0948 kJ/mol; 3.3 s
+thirds 7 of 1941: 3.253 angstrom, the third 0.1952, the field's 0.0585 kJ/mol; 3.5 s
+thirds 8 of 1941: 7.007 angstrom, the third -0.0115, the field's -0.0140 kJ/mol; 3.5 s
+thirds 9 of 1941: 3.253 angstrom, the third 0.4134, the field's 0.3643 kJ/mol; 3.9 s
+thirds 10 of 1941: 5.850 angstrom, the third -0.2294, the field's -0.2220 kJ/mol; 3.4 s
+thirds 11 of 1941: 4.761 angstrom, the third -0.1273, the field's -0.1444 kJ/mol; 3.3 s
+thirds 12 of 1941: 4.599 angstrom, the third -0.2385, the field's -0.2209 kJ/mol; 3.2 s
+thirds 13 of 1941: 3.975 angstrom, the third -0.9932, the field's -0.9953 kJ/mol; 3.6 s
+thirds 14 of 1941: 3.032 angstrom, the third -2.1247, the field's -2.1547 kJ/mol; 3.7 s
+thirds 15 of 1941: 4.400 angstrom, the third -0.4206, the field's -0.4200 kJ/mol; 3.6 s
+thirds 16 of 1941: 5.268 angstrom, the third -0.0246, the field's -0.0208 kJ/mol; 3.4 s

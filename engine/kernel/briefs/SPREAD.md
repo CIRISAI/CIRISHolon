@@ -11,13 +11,14 @@ trial" was computed outside the tree, and the build reads none. Tier S5g, export
 - **It asks twice.** The law's pass runs on each side. The mean push and the mean turning moment go back on the
   molecule's own place, and the mean of the two potentials is the walk's potential.
 - **It holds four heats.** Travel and the three turnings each have a bath's factor, and each holds its own half-step
-  heat at the bath's temperature.
+  heat at the bath's temperature. Each bath is steered, so that the kind's mean heat is the bath's.
 - **It reads its own gap.** At every k-th step a third look at the middle reads `V_s − V`, on the spread walk and on
   the classical one, for the free energy by the mean of two ends.
 - **It keeps widths.** First one width a kind, from the host. Then each molecule's own four widths, from the springs
-  that its two sides' pushes show.
-- **The demo.** `node walk5g.mjs ice240 240 36 --ice --side 22.0 --law q`: a published ice walked classical and
-  spread, side by side.
+  that its two sides' pushes show, on the spread walk and on the classical one.
+- **The demo.** `node walk5g.mjs sq240w220_1 240 60 10 --ice --side 22.0 --map map5g.json --widths
+  0.000908,0.02083,0.00776,0.01161`, and the same with `cq240w220_1` and `--mode classical`: a published ice walked
+  spread and classical, side by side. `node walk5g.mjs read` tells both.
 - **Not in it.** No ring of copies (brief 35). No flow number is read from this walk under its baths.
 
 ## 2. Basis and justification
@@ -32,7 +33,8 @@ trial" was computed outside the tree, and the build reads none. Tier S5g, export
 
 **Prior art.** The spread potential with a width found on the walk is Feynman and Kleinert's (1986), and the free
 width is Feynman and Hibbs's. A published rigid water made for path integrals, TIP4PQ/2005 (McBride, Vega, Noya,
-Ramírez and Sesé, 2009), is laid as a map for law 6 by the tree's own arithmetic (`map5q.json`), a control.
+Ramírez and Sesé, 2009), is laid as a map for law 6 by the tree's own arithmetic (`map5g.json`), a control. The
+map's 3,724 pairs of places are a trial's draw. `map5g.mjs` holds each pair's energy to the published formula.
 
 **On trial**, the published water, ice of 600 molecules at 240 K, a host's mover on the kernel's pass:
 
@@ -57,20 +59,24 @@ over it. Coins with one bath heat the four kinds by 3.6, 4.7, 1.9 and 4.4% at 10
    no division by the turn stands in them, and a turn of zero moves no bit.
 4. **The moment goes back as site pushes** that sum to nothing: `m_a (α × d_a)`, `α` the moment over the molecule's
    own moments of inertia.
-5. **The baths rescale**, as S5s's does, each kind by its own factor. No noise is drawn for them.
+5. **The baths rescale**, as S5s's does, each kind by its own factor. No noise is drawn for them. A factor alone
+   leaves a kind's heat at the bath's plus `τ` times its heating by the draws: the turnings stand 7 K over a bath of
+   300 K at 5 fs. So each bath is steered: its own temperature moves by `(dt/hold)(T − heat)` a step.
 6. **The push is the host's**, at two strained boxes, as `walk5s.mjs` reads it. The kernel lays the sides for it with
    each molecule carried whole by its middle: the spread is not stretched.
 7. **A molecule with no spring read has the free width.** A spring at or under zero has it too.
-8. **The four wells are the gate's**, in its own arithmetic, with the kernel's draws and the kernel's width.
+8. **The four wells are the gate's**, in its own arithmetic (`wells5g.mjs`), with the kernel's draws and the
+   kernel's width. A weak wall of 25 kJ/mol/Å⁴ keeps the bond, as the trial's walked wells have it. A copy meets no
+   other, so the wells' bath has noise, 10 a ps on each kind, steered over 1 ps.
 9. **Refusals**, counted, with the last code kept: 1 no rigid water alone, 2 the kind of draw, 3 no start for the
    scene as it stands, 4 a width or a mode out of its bounds, 5 a temperature, 6 a count of steps, 8 law 0.
 
 ## 4. Build, precisely
 **B1. The module.** `build_s5g.sh` stages what `build_s5s.sh` stages, then `src_s5g/` and `src_s5n/9v_count5.wat`.
 `src_s5g/` holds `00_memory.wat`, the fork `99_water5.wat` and the new `9z_spread5.wat`. The memory is 5,300 pages:
-S5s's 5,058, 16 of `$GW5` at `0x13C20000`, 226 of the count at `0x13D20000`. The fork has three edits. The pass
-`$m_forces` is named `$m_pass0`. A new `$m_forces` calls `$g_pass` where the spread stands and `$m_pass0` elsewhere.
-The step's bath runs where `$g_bath` has not.
+S5s's 5,058, 16 of `$GW5` at `0x13C20000`, 226 of the count at `0x13D20000`. The fork has two edits. The pass
+`$m_forces` is named `$m_pass0`, and the step's bath runs where `$g_bath` has not. A new `$m_forces` stands in
+`9z_spread5.wat`: it calls `$g_pass` where the spread stands and `$m_pass0` elsewhere.
 
 **B2. The draw.** `mix(z)`: `z ^= z >> 30`, `z *= 0xBF58476D1CE4E5B9`, `z ^= z >> 27`, `z *= 0x94D049BB133111EB`,
 `z ^= z >> 31`, in 64 bits. The word of a key is `mix(mix(seed + 0x9E3779B97F4A7C15 (step + 1)) ^
@@ -92,21 +98,25 @@ the two sides. The potential is half the sum of the two sides', and the pass ret
 
 **B6. The pass.** Mode 1, the spread walk: the places kept, the draws, the two sides, the places back, then at a
 k-th step that is a whole look the middle's pass for `V`, then B5. Mode 2, the classical walk: at such a step the two
-sides for `V_s`, and always the middle's pass last, whose pushes move the walk. The gap's sums take `V_s − V` once a
-step. Mode 0 and a scene of another size than the start's give `$m_pass0` alone.
+sides for `V_s`, then B7's reading of the springs, and always the middle's pass last, whose pushes move the walk.
+The gap's sums take `V_s − V` once a step. Mode 0 and a scene of another size than the start's give `$m_pass0`
+alone.
 
 **B7. The widths.** `g_widths` takes four squares, Å² and rad², each at or over zero, the turnings' sum at most
 1/9. `g_wide(k, m, T)` is a spring's: `ħ² ACCEL/(12 m kT)` at `k ≤ 0`; else `ω = √(k ACCEL/m)`, `f = ħω/2kT`,
 `(kT/k)(f (1 + e)/(1 − e) − 1)` with `e = exp(−2f)`, and under `f = 1/32` the free width times
 `1 − (f²/15)(1 − 2f²/21)`. Under `g_own` each molecule keeps four sums of `c (P⁻ − P⁺)/(2 w)` and four of `c²`,
 travel's over its three draws. `P` is the side's whole push along the box's axes or its whole moment about the
-molecule's own. Each step the sums are multiplied by `1 − 1/keep` and take the step's. The width is `g_wide` of
-their ratio, with the molecule's mass or moment.
+molecule's own. At each reading the sums are multiplied by `1 − 1/keep` and take the step's. The spread walk reads
+at every step, and the classical walk at the gap's steps. The width is `g_wide` of their ratio, with the molecule's
+mass or moment.
 
 **B8. The baths.** With `g_baths` and S5s's bath both on, after the step's forces: `V` is a molecule's
 mass-weighted velocity, `L = Σ m_a d_a × (v_a − V)`, `ω_k = (L·e_k)/I_k`. The heats are `M Σ|V|²/(ACCEL k_B D)`
 with `D = 3n`, or `3n − 3` where the bench holds the drift, and `I_k Σ ω_k²/(ACCEL k_B n)`. Each factor is S5s's
-`λ` on its own heat. A site's velocity gains `(λ_0 − 1) V + Σ (λ_k − 1) ω_k (e_k × d_a)`.
+`λ` on its own heat, with the bath at `T` plus the kind's shift. A site's velocity gains
+`(λ_0 − 1) V + Σ (λ_k − 1) ω_k (e_k × d_a)`. Under `g_baths(on, hold)` with a hold over zero, ps, a kind's shift
+gains `(dt/hold)(T − heat)` at each step, from the heat that its factor is formed on. `g_baths` clears the shifts.
 
 **B9. The sides for the push.** `g_side(σ, sx)` writes the sites of side σ, or of the middle at 0, each molecule
 moved whole by `(sx − 1)` times its middle's centre along x and y.
@@ -114,10 +124,12 @@ moved whole by `(sx − 1)` times its middle's centre along x and y.
 **B10. T2's spring.** `g_spring(K)` keeps every centre as a home. Each pass then adds `½K|R − home|²` on the centre
 that stands, laid or not, and its push by the masses.
 
-**B11. Calls.** `g_start(kind, seed)`, `g_mode`, `g_widths`, `g_own(on, T, keep)`, `g_baths`, `g_every`, `g_spring`,
-`g_side`, `g_fill(step, n)`, `g_draw(step, molecule, motion)`, `g_wide`, `g_width(molecule, motion)`, `g_read`,
-`g_digest`, `g_base`, `g_refusals`, `g_why`. The referee is `water5/spread5g.rs` on `Mirror`, and `pin5g` writes
-`pins5g.json`: the scripts `zero`, `spread`, `three`, `own`, `spring`, `refuse`.
+**B11. Calls.** `g_start(kind, seed)`, `g_mode`, `g_widths`, `g_own(on, T, keep)`, `g_baths(on, hold)`, `g_every`,
+`g_spring`, `g_side`, `g_fill(step, n)`, `g_draw(step, molecule, motion)`, `g_wide`, `g_width(molecule, kind)`,
+`g_read`, `g_digest`, `g_base`, `g_refusals`, `g_why`. `g_read(k)` gives the looks at the gap, its sum and its
+squares' sum, the last `V_s` and `V`, the four heats, their sums and count, the widths given, the unit of action,
+the moments and the mass, the four shifts and the hold. The referee is `water5/spread5g.rs` on `Mirror`, and `pin5g`
+writes `pins5g.json`: the scripts `zero`, `spread`, `three`, `own`, `spring`, `refuse` (`PINS5G_SHAPE.md`).
 
 ## 5. Done when
 `node gate5g.mjs` is green twice with equal lines but the cost's, and `node plants5g.mjs` catches every fault.
@@ -125,18 +137,20 @@ that stands, laid or not, and its push by the masses.
 | test | the bar, written before the kernel's build |
 |---|---|
 | T0 bits | every script's records are the pins'; 4,096 draws of each kind are the gate's own whole numbers'; of 360,000 draws a kind each value's count stands within 3 of its error |
-| T1 zero | 120 waters of law 7, 40 steps, widths of zero: places, velocities, pushes and both energies are `kernel_s5s.wasm`'s by bits, on every look and on a beat of 2; mode 0 the same |
-| T2 a spring | 120 waters free of each other, each in its own spring, 240 K, `ħω/kT` of 1, 3 and 5: the spread of the place and the potential within 1% of `(ħ/2Mω) coth f` and `(3ħω/4) coth f`, by a given width and by the molecule's own |
-| T3 the wells | the trial's four joined wells against exact grid states, coins and three values: the free energy added and the outward move over the exact, with errors; three values are kept where both stand nearer the exact by more than two errors on the four wells' mean, else coins |
-| T4 a published ice | `map5q.json`'s pairs are the published formula's within 1e-9 hartree; a side's sites keep their shape within 1e-9 Å at a stretch of 0.002; 600 molecules at 240 K read 0.925 ± 0.002 g/cm³ where nothing pushes and −55.03 ± 0.05 kJ/mol at 22.0 Å |
-| T5 the heats | 120 waters of law 7 at 300 K, 2 ps past 1 ps: each kind's mean heat within 1 K of the bath; the same on every long walk |
-| T6 the cost | a step of the spread walk with a third look at every 20th step costs at most 2.2 of S5s's, 600 molecules, the median of five processes |
+| T1 zero | 120 waters of law 7, 40 steps, widths of zero: places, velocities, pushes and both energies are `kernel_s5s.wasm`'s by bits, on every look, on a beat of 4 steps, with the sides read, and with the spread off. The slope: the push and the moment on three molecules are minus the slope of the spread potential under a move and a turn of 1e-4, within 1e-5 of the largest, by each kind of draw |
+| T2 a spring | 120 waters free of each other, each in its own spring, 240 K, `ħω/kT` of 1, 3 and 5: the spread of the place and the potential within 1% of `(3ħ/2Mω) coth f` and `(3ħω/4) coth f`, and `V_s − V` within 1% of `3Ks²/2`, by a given width, by the molecule's own, and by its own under the classical walk, whose potential is `3kT/2` |
+| T3 the wells | the trial's four joined wells, with the wall, against exact grid states, coins and three values: the free energy added and the outward move over the exact, with errors; three values are kept where both stand nearer the exact by more than two errors on the four wells' mean, else coins. The gate's own checks: the grid's states within 0.002 kJ/mol of Morse's levels and a pendulum's where the two are apart; each kind's sums within 8% of the exact on the four wells' mean; each walk's outward move within 15% of the exact and its heats within 1 K; the classical walk at the classical sum within 4 errors |
+| T4 a published ice | `map5g.json`'s pairs are the published formula's within 1e-9 hartree; a side's sites keep their shape within 1e-9 Å at a stretch of 0.002, and its centre is carried with its middle's within 1e-9 Å; a side's sites are the turn of B4 in the gate's own arithmetic within 1e-9 Å; 600 molecules at 240 K, by coins and the trial's four widths, read 0.925 ± 0.002 g/cm³ where nothing pushes and −55.03 ± 0.05 kJ/mol at 22.0 Å |
+| T5 the heats | 120 waters of law 7 at 300 K, their own widths, the kind of draw that T3 keeps, a step of 5 fs, a hold of 0.25 ps, 20 ps past 2 ps: each kind's mean heat within 1 K of the bath; the same on every long walk past 10 ps; law 7's long walks are by the kind that T3 keeps |
+| T6 the cost | a step of the spread walk with a third look at every 20th step costs at most 2.2 of S5s's: a column of ice of 600 molecules of law 7 at 22.0 Å, 5 fs, each molecule's own widths, the median of five processes |
 
 A reading meets a bar `x ± y` where it stands within `y` of `x`. T4's walks and the long walks' T5 are read from
 their logs in `s5g_runs/`.
 
-**Planted faults**, each an edit of one match: one side only; the free width for all; one bath for all; the push
-with the spread stretched; a draw's key used twice; the moment not sent back; the gap read at every pass.
+**Planted faults**, each an edit of texts of one match: one side only; the moment not sent back; the turns about two
+axes with their widths changed over; the free width for all; the classical walk's own springs not read; one bath for
+all (the turnings take travel's factor); a draw's key used twice; the push with the spread stretched; the gap read at
+every pass.
 
 ## 6. First measurements
 | reading | estimate | bar | built if missed |
@@ -144,7 +158,7 @@ with the spread stretched; a draw's key used twice; the moment not sent back; th
 | law 7's liquid, a bath of 300 K, four slabs of 600 molecules, each molecule's own widths | 0.996 ± 0.003 g/cm³ on trial's foretelling | its error at most 0.003 | more walks |
 | law 7's ice at 240 K, sides of 22.1 and 22.3 Å, where nothing pushes | 0.902 ± 0.003 g/cm³ foretold at 235 K | its error at most 0.003 | a third side |
 | the classical walks beside both, the same baths | the liquid 1.007 ± 0.001, the ice 0.927 ± 0.001 by S5s's bath | | |
-| the molecules' own widths in the ice, their mean a kind, over the count's on the same walk | 1 | within 0.2 of 1 | the count's widths stay the host's |
+| the molecules' own widths in the published ice, their mean a kind, over the trial's four, which its count gave | 1 | within 0.2 of 1 | the count's widths stay the host's |
 | the free energy the spread adds, by the mean of two ends, liquid and ice | none | its error told | |
 
 Real water is looked at once, when these stand, and is told met or missed.
@@ -152,6 +166,28 @@ Real water is looked at once, when these stand, and is told met or missed.
 ## 7. Tasks
 1. The referee `spread5g.rs`, its test and `pin5g`.
 2. `src_s5g/`, `build_s5g.sh`, the kernel by the pins' bits.
-3. `gate5g.mjs`, `scripts5g.mjs`, `plants5g.mjs`, `step_time5g.mjs`, `map5q.mjs`.
+3. `gate5g.mjs`, `scripts5g.mjs`, `wells5g.mjs`, `plants5g.mjs`, `step_time5g.mjs`, `map5g.mjs`, `PINS5G_SHAPE.md`.
 4. `walk5g.mjs`, T4's walks, then the first measurements.
 5. `S5G_RESULTS.md`, the register's statement, `CAMPAIGNS.md`, the CI block.
+
+## 8. What the build changed in this brief
+Each line is a change of this text made while the kernel was built, with its reason. No bar of part 5 moved.
+1. **The baths steer** (choice 5, B8, `g_baths(on, hold)`). A scratch walk of 120 waters under the four factors alone
+   read the turnings 7 K over a bath of 300 K. T5's bar of 1 K stood before it and stands.
+2. **T5's walk** is 20 ps past 2 ps at 5 fs, where the first text has 2 ps past 1 ps. The long walks step at 5 fs,
+   and a mean over 2 ps of 120 waters scatters by more than the bar.
+3. **T1 gains the slope**, and T2 gains `V_s − V` and the classical walk's own width. Their bars were written after
+   scratch looks read 9e-8 and 8e-14, and before the gate's first run. T2's closed form of the place counts its three
+   ways, `(3ħ/2Mω) coth f`. T1's beat is 4 steps with the third water's looks twice a beat.
+4. **T3's wells have the wall and a bath with noise** (choice 8). With a factor alone the classical walk of the wells
+   read the place 0.028 of the exact move off, and a copy left the second well. T3's own checks of the gate were
+   written after scratch looks of the sums and the walks, and before the gate's first run.
+5. **The classical walk reads its own springs** (B6, B7). Without it the classical end of the free energy reads
+   `V_s − V` at the free widths, which are not the spread walk's.
+6. **The control's map is `map5g.json`**: tier S5q names the price module. `--map` stands for the first text's
+   `--law q`.
+7. **The first form's widths are the host's** (`g_widths`). Their renewal from the count's width on the walk waits
+   for S5c, which mends the count's step. Part 6 reads the molecules' own widths against the trial's four in its
+   place.
+8. **Nine faults are planted**, the first seven, the classical walk's own springs not read, and the turns about two
+   axes with their widths changed over. T4 forms the turn again in the gate's own arithmetic.

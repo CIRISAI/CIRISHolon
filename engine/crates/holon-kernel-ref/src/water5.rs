@@ -116,6 +116,9 @@ pub mod pull4;
 // S5o (kernel/briefs/LOOKS.md): the three parts of the force, each with a clock of its own, read from three looks at
 // its power. A child module, as the bench is.
 pub mod look5;
+// S5g (kernel/briefs/SPREAD.md): the spread walk, each molecule laid to both sides of its place. A child module, as
+// the count is.
+pub mod spread5g;
 // S5w (Amendment 26): the window on the folded cube. A child module, so that it reads and writes the fields
 // below as `$m_walk_*` reads and writes the kernel's memory.
 mod walk;
@@ -1232,6 +1235,9 @@ pub struct Mirror {
     pub poly: poly5::Poly,
     /// The count's words, sums, cosines, shares and kept readings (`engine/kernel/briefs/COUNT.md`, B2).
     pub count: count5::Count,
+    /// The spread walk's words and regions (`engine/kernel/briefs/SPREAD.md`, B1). A pass reads them where a start
+    /// and a mode stand, and nowhere else.
+    pub spread: spread5g::Spread,
     /// The book of the push along `z` (`engine/kernel/briefs/SHEET.md`, B2). No step reads it.
     pub press: press::Press,
     /// The words of the third water's term, its row, its table, its fit's constants and work, the map of solved
@@ -1481,6 +1487,7 @@ impl Mirror {
             cross: cross::Cross::new(),
             poly: poly5::Poly::default(),
             count: count5::Count::default(),
+            spread: spread5g::Spread::default(),
             press: press::Press::default(),
             sum: sum5::Sum::default(),
             joined: seat5::Joined::default(),
@@ -2532,6 +2539,14 @@ impl Mirror {
 
     /// `$m_forces` (`tip3p.rs:298`, SPEC section 3). Returns `asum_step`.
     fn forces(&mut self) -> f64 {
+        if self.g_stands() {
+            return self.g_pass();
+        }
+        self.forces0()
+    }
+
+    /// The pass of the law as it stood before the spread (`$m_pass0`).
+    fn forces0(&mut self) -> f64 {
         let n = self.n5;
         let framed = self.framed5 != 0;
         let r_mol = self.r_mol();
@@ -3204,7 +3219,7 @@ impl Mirror {
         let w = ((self.elf5 - self.work5) - self.l0_5).abs();
         self.wander5 = fmax(self.wander5, w, &mut self.report);
         // 5. the bath
-        if self.bath_on5 != 0 {
+        if self.bath_on5 != 0 && !self.g_bath(dt) {
             let t = fmax(self.temp(), 1.0, &mut self.report);
             let arg = 1.0 + ((dt / self.bath_tau) * ((self.bath_t0 / t) - 1.0));
             let lambda = fmax(arg, 0.0, &mut self.report).sqrt();

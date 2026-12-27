@@ -4,6 +4,7 @@
 //   node water_runs/pass/count7.mjs faults   the two planted faults, each read by the whole test
 //   node water_runs/pass/count7.mjs print    every row: the free energy, the energy, the heat and the push, as read,
 //                                            right, and right over read; rows.tsv beside this file
+//   node water_runs/pass/count7.mjs sheet    the table of COUNTED_RESULTS.md: on main, with the step right, the difference
 //   node water_runs/pass/count7.mjs rows --out DIR   the tree's units with every counted row stated with the step
 //                                            right: DIR/press and DIR/row, for `count5v.mjs readings`
 // options:
@@ -211,6 +212,32 @@ function write() {
   console.log(`${out}: ${done.length} units with the step right: ${done.join(' ')}`);
 }
 
+// ---- the counted sheet, on main and with the step right ----------------------------------------------------------
+// The rows of the table in COUNTED_RESULTS.md. Real water's column is copied from that table and steers nothing
+const TABLE = [['the liquid at 280 K and one atmosphere, g/cm³', 'liquid at 280 K and 1 atm: density', 1, 4, '1.000'],
+  ['at 300 K', 'liquid at 300 K and 1 atm: density', 1, 4, '0.997'], ['at 350 K', 'liquid at 350 K and 1 atm: density', 1, 4, '0.9737'],
+  ['at 300 K and 600 atm', 'liquid at 300 K and 600 atm: density', 1, 4, '1.022'], ['it boils at one atmosphere, K', 'the liquid boils at 1 atm', 1, 1, '373.1'],
+  ['its heat of boiling at 300 K, kJ/mol', 'line at 300 K: heat', 1, 2, '43.91'], ['the same where it boils at one atmosphere', 'heat of boiling at 1 atm', 1, 2, '40.65'],
+  ['its steam at 300 K, kPa', 'line at 300 K: pressure', 1000, 2, '3.54'], ['its heat at 300 K, J/kg/K', 'liquid at 300 K and 1 atm: heat at constant pressure', 1, 0, '4,181'],
+  ['its expansion at 300 K, 1e-4 a K', 'liquid at 300 K and 1 atm: expansion', 1e4, 2, '2.7'], ['its stiffness at 300 K, GPa', 'liquid at 300 K and 1 atm: stiffness', 1, 2, '2.22'],
+  ['the critical point, K', 'critical temperature', 1, 0, '647.1'], ['its pressure, MPa', 'critical pressure', 1, 1, '22.1'], ['ice melts, K', 'triple temperature', 1, 1, '273.2'],
+  ['the heat of melting, kJ/mol', 'heat of melting', 1, 2, '6.01'], ['ice where it melts, g/cm³', 'ice at the triple point', 1, 4, '0.917'],
+  ["ice's heat, J/kg/K", "ice's heat", 1, 0, '1,476'], ["ice's expansion, 1e-4 a K", "ice's expansion", 1e4, 2, '0.99']];
+function sheet() {
+  const get = (f) => JSON.parse(fs.readFileSync(f, 'utf8')).numbers, right = get(join(resolve(flag('--counted', join(HERE, 'counted'))), 'sheet5v.json'));
+  const main = get(join(TREE, 'press', 'counted', 'sheet5v.json')), classical = get(join(TREE, 'press', 'sheet5v.json'));
+  const out = ['| | classical | counted on main | counted, the step right | right less main | real water |', '|---|---|---|---|---|---|'];
+  const pm = (q, by, k) => (q && q.value !== null ? `${(by * q.value).toFixed(k)} ± ${(by * q.error).toFixed(k)}` : 'none');
+  for (const [name, key, by, k, real] of TABLE) {
+    const d = right[key]?.value !== null && main[key]?.value !== null ? `${(by * (right[key].value - main[key].value)).toFixed(k)}` : 'none';
+    out.push(`| ${name} | ${pm(classical[key], by, k)} | ${pm(main[key], by, k)} | ${pm(right[key], by, k)} | ${d} | ${real} |`);
+  }
+  const all = ['number\tunit\tclassical\tits error\tcounted on main\tits error\tcounted, the step right\tits error\tright less main'];
+  for (const key of Object.keys(main)) { const v = (q) => `${q?.value ?? ''}\t${q?.error ?? ''}`; all.push(`${key}\t${main[key].unit}\t${v(classical[key])}\t${v(main[key])}\t${v(right[key])}\t${right[key]?.value != null && main[key].value != null ? right[key].value - main[key].value : ''}`); }
+  fs.writeFileSync(join(HERE, 'sheet.tsv'), `${all.join('\n')}\n`); fs.writeFileSync(join(HERE, 'sheet.md'), `${out.join('\n')}\n`);
+  console.log(out.join('\n')); console.log(`${join(HERE, 'sheet.tsv')}: ${all.length - 1} numbers of the two counted sheets`);
+}
+
 const what = argv[0];
-if (what === 'test') test(); else if (what === 'faults') faults(); else if (what === 'print') print(); else if (what === 'rows') write();
+if (what === 'test') test(); else if (what === 'faults') faults(); else if (what === 'print') print(); else if (what === 'rows') write(); else if (what === 'sheet') sheet();
 else console.log('usage: node water_runs/pass/count7.mjs <test | faults | print | rows --out DIR> [--spectra DIR] [--tree DIR] [--more]');

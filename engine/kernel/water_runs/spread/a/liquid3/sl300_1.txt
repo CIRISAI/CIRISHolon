@@ -6,3 +6,13 @@
   12.5 ps  0.9842 g/cm3  -47.432 kJ/mol  299.1 K  places at 294.2 K  heats 299.4 300.3 299.8 300.4 K  gap 2.7355 kJ/mol  widths 0.0272 0.1374 0.0829 0.1023  springs 0.1605 kJ/mol  180 s
   15.0 ps  1.0011 g/cm3  -47.371 kJ/mol  299.9 K  places at 294.8 K  heats 300.1 302.7 299.6 299.2 K  gap 2.7325 kJ/mol  widths 0.0272 0.1374 0.0830 0.1023  springs 0.1606 kJ/mol  202 s
   17.5 ps  0.9981 g/cm3  -47.500 kJ/mol  299.3 K  places at 294.4 K  heats 299.6 299.7 299.7 299.3 K  gap 2.7042 kJ/mol  widths 0.0272 0.1375 0.0829 0.1023  springs 0.1597 kJ/mol  224 s
+  20.0 ps  0.9944 g/cm3  -47.457 kJ/mol  300.7 K  places at 295.6 K  heats 300.5 299.4 299.5 300.7 K  gap 2.6861 kJ/mol  widths 0.0272 0.1375 0.0829 0.1024  springs 0.1592 kJ/mol  252 s
+  22.5 ps  0.9929 g/cm3  -47.287 kJ/mol  300.7 K  places at 295.8 K  heats 299.5 301.6 301.1 300.0 K  gap 2.6722 kJ/mol  widths 0.0272 0.1375 0.0830 0.1023  springs 0.1591 kJ/mol  280 s
+  25.0 ps  1.0020 g/cm3  -47.397 kJ/mol  299.5 K  places at 294.6 K  heats 300.0 298.5 299.3 301.4 K  gap 2.7334 kJ/mol  widths 0.0272 0.1375 0.0830 0.1024  springs 0.1586 kJ/mol  303 s
+  27.5 ps  1.0009 g/cm3  -47.307 kJ/mol  299.4 K  places at 294.5 K  heats 300.0 299.9 298.1 299.0 K  gap 2.7043 kJ/mol  widths 0.0272 0.1375 0.0829 0.1024  springs 0.1591 kJ/mol  326 s
+  30.0 ps  0.9931 g/cm3  -47.261 kJ/mol  300.9 K  places at 296.0 K  heats 300.1 300.7 302.5 299.3 K  gap 2.6750 kJ/mol  widths 0.0272 0.1375 0.0830 0.1024  springs 0.1584 kJ/mol  346 s
+  32.5 ps  0.9859 g/cm3  -47.535 kJ/mol  299.4 K  places at 294.6 K  heats 300.0 298.2 300.6 299.6 K  gap 2.7065 kJ/mol  widths 0.0272 0.1375 0.0829 0.1023  springs 0.1605 kJ/mol  369 s
+  35.0 ps  0.9807 g/cm3  -47.543 kJ/mol  300.6 K  places at 295.6 K  heats 300.1 302.1 299.6 299.1 K  gap 2.7171 kJ/mol  widths 0.0272 0.1374 0.0829 0.1023  springs 0.1618 kJ/mol  390 s
+  37.5 ps  0.9874 g/cm3  -47.570 kJ/mol  300.4 K  places at 295.3 K  heats 299.6 299.4 302.2 298.4 K  gap 2.7075 kJ/mol  widths 0.0272 0.1374 0.0829 0.1023  springs 0.1619 kJ/mol  412 s
+  40.0 ps  0.9808 g/cm3  -47.439 kJ/mol  300.2 K  places at 295.3 K  heats 300.9 299.6 298.8 300.5 K  gap 2.6903 kJ/mol  widths 0.0272 0.1374 0.0829 0.1024  springs 0.1600 kJ/mol  436 s
+ended

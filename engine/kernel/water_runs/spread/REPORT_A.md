@@ -1,6 +1,6 @@
 # Spread A (machine 12): the kernel's spread walk on the published water, the control
 
-**A3 and A4 stand** (27 December 2026). A1 and A2 stand. A5 and A6 are walking. A7 and A8 are read on A3.
+**A3 and A4 stand** (27 December 2026). A1 to A8 stand: every walk of the note has ended and is read below.
 
 - **A3, T4, coins: the energy is met and the density is missed.** At 22.0 A the walk reads
   -55.037 +- 0.004 kJ/mol against the bar -55.03 +- 0.05. Where nothing pushes it reads 0.9195 +- 0.0002 g/cm3 at
@@ -17,11 +17,19 @@
   22.0 A 0.9252 +- 0.0002 g/cm3 against the trial's 0.93011 +- 0.00068, and at 22.3 A 0.9167 +- 0.0001 against
   0.91958 +- 0.00038. The push at 22.3 A is -33 +- 4 MPa against the trial's -72.3 +- 2.7. The energies at both
   sides and the push at 22.0 A (+69 +- 5 against +64.8 +- 8.0 MPa) agree with the trial.
+- **A6, the liquid at 300 K, coins, own widths, four slabs:** 0.9960 +- 0.0034 g/cm3 meets the bar
+  0.997 +- 0.004. -47.262 +- 0.064 kJ/mol misses the bar -47.35 +- 0.06 by 0.028 over, inside its own error.
+  Three values, two slabs: 0.9952 +- 0.0029 g/cm3 and -47.309 +- 0.063 kJ/mol, both met.
+- **A5, own widths in the ice:** the four means stand within 0.009 of the trial's as ratios, met. The density
+  where nothing pushes is 0.9199 +- 0.0004 g/cm3: it misses T4's bar as the given widths do.
+- **A7:** the four heats stand within 0.26 K of the bath on all 31 long walks. No walk is walked again.
+- **A8:** with four walks at once the spread walk costs 1.89 of the classical walk on the ice and 1.71 on the
+  liquid.
 
 The module is `kernel_s5g.wasm`, sha256 `5b2bbf2f6832b701cc588287ef78094376f7da54e5f7e879253d82b3d282eb5d`, on
 every walk of this report. The map is `map5g.json`, sha256
-`3c613bb409d61db52c2cdc0daf26f33c29be9677df2c781320648a2f0167316c`. No file of the tier is changed. The queue is
-`water_runs/spread/queue_a.sh`. Every walk is of 600 molecules at a step of 5 fs unless its row says otherwise.
+`3c613bb409d61db52c2cdc0daf26f33c29be9677df2c781320648a2f0167316c`. No file of the tier is changed. The queues are
+`queue_a.sh` and `queue_a2.sh` under `water_runs/spread/`. Every walk is of 600 molecules at a step of 5 fs unless its row says otherwise.
 
 ## A1. The referee and the host
 - The build `cargo build --release -p holon-kernel-ref --example pin5g --test kernel5g_ref` ends clean, with
@@ -132,3 +140,77 @@ hot, seed 1001, read as A3's.
   missed, 0.0051 under: the own widths read the density that the trial's four widths read (0.9195 ± 0.0002).
 - At 22.3 A the own widths' energy stands 0.098 kJ/mol under the given widths' (-54.891 ± 0.009 against
   -54.793 ± 0.019), 4.7 joint errors. At 22.0 A the two agree (-55.007 ± 0.024 against -55.037 ± 0.004).
+
+## A6. The published liquid at 300 K
+Slabs of 600 molecules, side 29.5 A, 40 ps past the hot start, `--widths own` over 200 steps. Each walk reads
+its last 30 ps. The density is that of the middle half of the slab's height. A group of four walks has the
+spread of its walks' means as its error, and a group of fewer the spread of blocks of 10 ps.
+
+A fault of this line's first queue, mended: walks of one hot start differ by the draws' seed alone, so the four
+classical walks of the first queue are one walk (their lines are equal but for `V_s - V`). Slabs 2, 3 and 4 are
+walked again from hot starts of 11, 12 and 13 ps (`queue_a2.sh`), spread and classical. The first queue's walks
+are kept: `a/liquid_twin` (the classical walk three times), `a/liquid_seed` and `a/liquid3_seed` (spread walks
+of slab 1's start with other seeds). For the building line: `walk5g.mjs`'s first lines say that HOT and `--seed`
+set a group's walks apart; a classical group needs HOT.
+
+| group | walks, hot ps | density, g/cm3 | energy, kJ/mol | four heats, K | V_s - V, kJ/mol |
+|---|---|---|---|---|---|
+| liquid/sl300 coins | 4: 10, 11, 12, 13 | 0.9960±0.0034 | -47.262±0.064 | 300.02 299.96 300.03 299.97 | 2.710±0.004 |
+| liquid3/sl300 three values | 2: 10, 11 | 0.9952±0.0029 | -47.309±0.063 | 300.00 300.18 299.97 299.82 | 2.697±0.005 |
+| liquid/cl300 classical | 4: 10, 11, 12, 13 | 1.0067±0.0007 | -51.795±0.085 | 299.98 300.12 299.91 299.99 | 3.383±0.007 |
+| liquid_seed/sl300 coins | 3: 10, 10, 10 | 0.9912±0.0009 | -47.376±0.030 | 299.99 300.13 299.95 299.98 | 2.717±0.004 |
+
+Each walk's own means, density in g/cm3 and energy in kJ/mol:
+- coins, slabs 1 to 4: 1.0032, -47.327; 0.9892, -47.072; 1.0004, -47.311; 0.9911, -47.338.
+- three values, slabs 1 and 2: 0.9918, -47.425; 0.9986, -47.192.
+- classical, slabs 1 to 4: 1.0085, -51.681; 1.0052, -51.634; 1.0059, -52.003; 1.0073, -51.863.
+- coins from slab 1's start, seeds 1002 to 1004: 0.9899, -47.362; 0.9901, -47.473; 0.9936, -47.292.
+- three values from slab 1's start, seed 1002: 0.9911, -47.396.
+
+| the bar, from the trial | coins, four slabs | three values, two slabs |
+|---|---|---|
+| 0.997 ± 0.004 g/cm3 | 0.9960 ± 0.0034: met | 0.9952 ± 0.0029: met |
+| -47.35 ± 0.06 kJ/mol | -47.262 ± 0.064: missed, 0.028 over the bar's edge | -47.309 ± 0.063: met |
+
+- The coins' energy stands 0.088 kJ/mol over the bar's middle, 1.4 of its own errors. Slab 2 alone carries it:
+  -47.072 kJ/mol at 0.9892 g/cm3, where the other three stand at -47.325 ± 0.008.
+- All seven coins' walks together, three of them of slab 1's start: 0.9939 ± 0.0021 g/cm3 and
+  -47.311 ± 0.046 kJ/mol, both inside the bars.
+- Coins and three values agree in the liquid: the densities differ by 0.0008 ± 0.0045 g/cm3 and the energies by
+  0.047 ± 0.090 kJ/mol. A4's difference in the ice (0.096 kJ/mol) is under this reading's error.
+- The mean own widths: 0.0272 A and 0.1374, 0.0829, 0.1023 rad on the spread walk; 0.0274 A and 0.1486, 0.0876,
+  0.1084 rad as read on the classical walk.
+- The free energy that the spread adds, `liquid/sl300` beside `liquid/cl300`, by `read`: 3.210 ± 0.004 kJ/mol a
+  molecule, of `V_s - V` 3.383 ± 0.007 on the classical walk and 2.710 ± 0.004 on the spread walk and the
+  springs' own counts 0.163. The spread walk's density stands 1.07% under the classical walk's.
+
+## A7. T5, the heats, on every long walk
+The bar: each kind's mean heat within 1 K of the bath. The reading is `read_a.mjs`'s, a walk a line, past 10 ps.
+- The ice at 240 K, 14 walks of 60 ps (A3's twelve and A5's two): the largest distance of a kind's mean heat from
+  the bath is 0.11 K. Met on all.
+- The liquid at 300 K, 17 walks of 40 ps (A6's ten and the seven kept beside them): the largest is 0.26 K, on
+  `liquid3/sl300_1`'s turning about z. Met on all.
+- The planted walk of A2, 20 ps: 0.65 K. Met.
+- No walk misses, so none is walked again with `--hold 0.2`.
+- Every row above carries its group's four mean heats: travel, then the turnings about x, y and z.
+
+## A8. The cost, as the logs give it
+This is not the brief's T6. It is the processor's seconds a ps of 600 molecules with four walks at once on four
+processors of this machine, a walk's median over its lines of 2.5 ps, then the mean of a group's walks. An
+ice's seconds hold the push's passes on its two strained twins, four a reading under the spread walk and two
+under the classical.
+
+| walks | spread, s a ps | classical, s a ps | spread over classical |
+|---|---|---|---|
+| the ice, coins, given widths | 8.50 | 4.50 | 1.89 |
+| the ice, three values, given widths | 8.30 | 4.50 | 1.84 |
+| the ice, coins, own widths | 8.40 | 4.50 | 1.87 |
+| the liquid, coins, own widths | 8.70 | 5.10 | 1.71 |
+| the liquid, three values, own widths | 8.60 | 5.10 | 1.69 |
+
+Every ratio stands under the brief's 2.2. The classical walk here reads the two sides at every 20th step.
+
+## Not done
+- Real water is not set beside these numbers by this line.
+- No second seed of the ice is walked: A3's and A5's errors are of blocks of 10 ps of one walk a side.
+- `pins5g.json` as this machine's referee writes it is not committed: it is the building line's file.

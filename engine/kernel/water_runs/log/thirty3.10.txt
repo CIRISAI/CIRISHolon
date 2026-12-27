@@ -150,3 +150,11 @@ thirds 148 of 2625: 4.453 angstrom, the third -0.0251, the field's -0.0318 kJ/mo
 thirds 149 of 2625: 5.876 angstrom, the third 0.2742, the field's 0.2756 kJ/mol; 3.4 s
 thirds 150 of 2625: 2.822 angstrom, the third -2.5650, the field's -2.5296 kJ/mol; 3.8 s
 thirds 151 of 2625: 4.604 angstrom, the third 0.2948, the field's 0.2909 kJ/mol; 3.8 s
+thirds 152 of 2625: 2.881 angstrom, the third -3.9488, the field's -3.9676 kJ/mol; 3.8 s
+thirds 153 of 2625: 3.314 angstrom, the third 0.8567, the field's 0.8589 kJ/mol; 3.6 s
+thirds 154 of 2625: 3.203 angstrom, the third -0.7386, the field's -0.6982 kJ/mol; 3.7 s
+thirds 155 of 2625: 4.138 angstrom, the third -0.7000, the field's -0.7007 kJ/mol; 3.6 s
+thirds 156 of 2625: 4.989 angstrom, the third -0.1905, the field's -0.1674 kJ/mol; 3.1 s
+thirds 157 of 2625: 4.685 angstrom, the third 0.1006, the field's 0.0882 kJ/mol; 2.9 s
+thirds 158 of 2625: 6.498 angstrom, the third -0.0091, the field's -0.0086 kJ/mol; 2.6 s
+thirds 159 of 2625: 3.313 angstrom, the third 2.2301, the field's 2.0544 kJ/mol; 3.0 s

@@ -564,3 +564,9 @@ thirds 562 of 2993: 3.211 angstrom, the third 0.4042, the field's 0.1913 kJ/mol;
 thirds 563 of 2993: 2.954 angstrom, the third -1.4983, the field's -1.5020 kJ/mol; 4.8 s
 thirds 564 of 2993: 5.619 angstrom, the third -0.0075, the field's -0.0071 kJ/mol; 4.4 s
 thirds 565 of 2993: 5.289 angstrom, the third -0.0485, the field's -0.0464 kJ/mol; 3.6 s
+thirds 566 of 2993: 2.851 angstrom, the third 4.3802, the field's 4.6666 kJ/mol; 4.6 s
+thirds 567 of 2993: 4.668 angstrom, the third -0.0682, the field's -0.0631 kJ/mol; 3.3 s
+thirds 568 of 2993: 7.024 angstrom, the third 0.0050, the field's 0.0051 kJ/mol; 3.3 s
+thirds 569 of 2993: 4.548 angstrom, the third -0.1609, the field's -0.1284 kJ/mol; 3.8 s
+thirds 570 of 2993: 3.679 angstrom, the third -1.3676, the field's -1.4051 kJ/mol; 3.6 s
+thirds 571 of 2993: 3.922 angstrom, the third 0.1319, the field's 0.1024 kJ/mol; 3.7 s

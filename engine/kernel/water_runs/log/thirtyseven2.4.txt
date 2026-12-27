@@ -1,0 +1,24 @@
+S4l thirds 3/3: 2950 of 3968 to solve
+thirds 1 of 2950: 2.947 angstrom, the third 0.8948, the field's 0.6917 kJ/mol; 6.8 s
+thirds 2 of 2950: 4.418 angstrom, the third 0.0532, the field's 0.0509 kJ/mol; 6.4 s
+thirds 3 of 2950: 2.900 angstrom, the third -2.6668, the field's -2.6657 kJ/mol; 6.6 s
+thirds 4 of 2950: 6.991 angstrom, the third 0.0277, the field's 0.0309 kJ/mol; 6.2 s
+thirds 5 of 2950: 5.311 angstrom, the third -0.4795, the field's -0.4736 kJ/mol; 6.2 s
+thirds 6 of 2950: 2.890 angstrom, the third -2.0285, the field's -2.0941 kJ/mol; 6.2 s
+thirds 7 of 2950: 7.129 angstrom, the third 0.0000, the field's 0.0001 kJ/mol; 5.3 s
+thirds 8 of 2950: 6.706 angstrom, the third 0.0354, the field's 0.0352 kJ/mol; 5.4 s
+thirds 9 of 2950: 5.730 angstrom, the third 0.0190, the field's 0.0193 kJ/mol; 5.3 s
+thirds 10 of 2950: 4.487 angstrom, the third -0.5744, the field's -0.5608 kJ/mol; 5.7 s
+thirds 11 of 2950: 2.861 angstrom, the third -3.2003, the field's -3.2099 kJ/mol; 4.8 s
+thirds 12 of 2950: 6.318 angstrom, the third -0.1673, the field's -0.1766 kJ/mol; 5.2 s
+thirds 13 of 2950: 5.116 angstrom, the third 0.0791, the field's 0.0771 kJ/mol; 5.0 s
+thirds 14 of 2950: 2.956 angstrom, the third 3.2853, the field's 3.4558 kJ/mol; 6.2 s
+thirds 15 of 2950: 6.210 angstrom, the third -0.1258, the field's -0.1320 kJ/mol; 5.6 s
+thirds 16 of 2950: 6.971 angstrom, the third 0.0116, the field's 0.0118 kJ/mol; 6.2 s
+thirds 17 of 2950: 4.581 angstrom, the third 0.1745, the field's 0.1876 kJ/mol; 6.3 s
+thirds 18 of 2950: 4.481 angstrom, the third -0.3809, the field's -0.3512 kJ/mol; 6.6 s
+thirds 19 of 2950: 2.922 angstrom, the third -2.3505, the field's -2.3118 kJ/mol; 6.7 s
+thirds 20 of 2950: 3.521 angstrom, the third 0.7439, the field's 0.7725 kJ/mol; 6.6 s
+thirds 21 of 2950: 5.641 angstrom, the third 0.0048, the field's 0.0043 kJ/mol; 5.1 s
+thirds 22 of 2950: 4.481 angstrom, the third 0.0701, the field's 0.0922 kJ/mol; 6.8 s
+thirds 23 of 2950: 2.813 angstrom, the third 2.7172, the field's 2.4336 kJ/mol; 6.4 s

@@ -1,3 +1,13 @@
 S4h far 3/3: 13 of 13 to solve
 far 1 of 13: 9.525 angstrom, -0.235 at the limit, -0.002 from LIMIT.md's, -0.235 by the cubes as solved kJ/mol; 59.6 s
 far 2 of 13: 9.525 angstrom, -0.212 at the limit, -0.002 from LIMIT.md's, -0.213 by the cubes as solved kJ/mol; 62.1 s
+far 3 of 13: 9.525 angstrom, -0.012 at the limit, 0.001 from LIMIT.md's, -0.012 by the cubes as solved kJ/mol; 62.8 s
+far 4 of 13: 9.525 angstrom, -0.251 at the limit, -0.003 from LIMIT.md's, -0.252 by the cubes as solved kJ/mol; 61.9 s
+far 5 of 13: 9.525 angstrom, -0.309 at the limit, -0.004 from LIMIT.md's, -0.311 by the cubes as solved kJ/mol; 61.6 s
+far 6 of 13: 9.525 angstrom, 0.159 at the limit, 0.001 from LIMIT.md's, 0.159 by the cubes as solved kJ/mol; 62.0 s
+far 7 of 13: 9.525 angstrom, 0.131 at the limit, 0.002 from LIMIT.md's, 0.131 by the cubes as solved kJ/mol; 62.0 s
+far 8 of 13: 9.525 angstrom, -0.396 at the limit, -0.005 from LIMIT.md's, -0.395 by the cubes as solved kJ/mol; 59.3 s
+far 9 of 13: 9.525 angstrom, -0.376 at the limit, -0.004 from LIMIT.md's, -0.377 by the cubes as solved kJ/mol; 59.9 s
+far 10 of 13: 9.525 angstrom, -0.028 at the limit, 0.000 from LIMIT.md's, -0.028 by the cubes as solved kJ/mol; 61.0 s
+far 11 of 13: 9.525 angstrom, -0.220 at the limit, -0.002 from LIMIT.md's, -0.219 by the cubes as solved kJ/mol; 65.8 s
+far 12 of 13: 9.525 angstrom, -0.381 at the limit, -0.004 from LIMIT.md's, -0.381 by the cubes as solved kJ/mol; 68.7 s

@@ -1,6 +1,7 @@
 //! The spread walk (`engine/kernel/briefs/SPREAD.md`, brief 34, tier S5g): each molecule laid to both sides of its
 //! place by a width times a draw, the law's pass on each side, the mean push and the mean turning moment back on the
-//! molecule's own place, a bath's factor for each of four kinds of motion, and the gap `V_s - V` read at a third look.
+//! molecule's own place, a bath for each of four kinds of motion, and the gap `V_s - V` read at a third look. A bath
+//! is a factor on its kind's heat, or under `g_noise` a step of its own that draws noise (B8').
 //!
 //! A child of `water5`, as the count is. `src_s5g/9z_spread5.wat` is typed from this file, operation for operation.
 //! The pass of the law is [`Mirror::forces0`], which no line here changes.
@@ -10,6 +11,7 @@
 //!                       d = S (w x arm) + C (w (w.arm) - (w.w) arm),  S = sin|w| / |w|,  C = (1 - cos|w|) / |w|^2
 //! the way back          dN = sum d x f,  alpha = sum e_k (e_k.dN) / I_k,  a site takes f + m (alpha x arm)
 //! a spring's width      (kT / k) (f coth f - 1),  f = hbar omega / 2kT;  hbar^2 / (12 m kT) where k is not over 0
+//! a bath with noise     v' = e v + sqrt((1 - e^2) kB T ACCEL / m) xi,  e = exp(-rate dt),  xi one of three values
 //! ```
 
 use super::law::{Record, LBANK_HEAD, LREC_BYTES};
@@ -30,6 +32,8 @@ pub const GSIDE: usize = 0x70000;
 pub const GDRAW: usize = 0x90000;
 pub const GOWN: usize = 0xB0000;
 pub const GHOME: usize = 0xD0000;
+/// The baths' draws, six f64 a molecule: travel's three along the box's axes, then the three turnings'.
+pub const GNOISE: usize = 0xE0000;
 /// The words of the first 512 bytes.
 pub const WORDS: usize = 512;
 pub const REFUSALS: usize = 0;
@@ -66,6 +70,13 @@ pub const SHARE: usize = 312;
 pub const STARTED: usize = 320;
 pub const HOLD: usize = 328;
 pub const SHIFT: usize = 336;
+/// The two rates of the baths' noise, a ps: travel's, then the three turnings' (B8').
+pub const NOISE: usize = 368;
+/// The largest rate that `g_noise` takes, a ps.
+pub const RATE_MAX: f64 = 1000.0;
+/// The plane of the baths' keys: a bath's key is a side's with bit 32 of its number set, so no draw of a side
+/// shares a word with a bath's.
+pub const PLANE: u64 = 1 << 32;
 /// The root of three, the nearest double.
 pub const ROOT3: f64 = 1.7320508075688772;
 const GOLD: u64 = 0x9E37_79B9_7F4A_7C15;
@@ -82,6 +93,7 @@ pub struct Spread {
     pub draws: Vec<f64>,
     pub own: Vec<f64>,
     pub homes: Vec<[f64; 3]>,
+    pub noise: Vec<f64>,
 }
 
 impl Default for Spread {
@@ -95,6 +107,7 @@ impl Default for Spread {
             draws: Vec::new(),
             own: Vec::new(),
             homes: Vec::new(),
+            noise: Vec::new(),
         }
     }
 }
@@ -135,6 +148,12 @@ pub fn step_word(seed: u64, step: i64) -> u64 {
 }
 pub fn word(of_step: u64, molecule: u32, motion: u32) -> u64 {
     mix(of_step ^ KEY.wrapping_mul(u64::from(molecule.wrapping_mul(6).wrapping_add(motion).wrapping_add(1))))
+}
+
+/// The word of a bath's draw (B8'): the step's word, the molecule and the motion, 6 to 8 travel along x, y, z of the
+/// box and 9 to 11 the turnings about the molecule's own x, y, z, in the baths' plane of keys.
+pub fn bath_word(of_step: u64, molecule: u32, motion: u32) -> u64 {
+    mix(of_step ^ KEY.wrapping_mul(PLANE | u64::from(molecule.wrapping_mul(6).wrapping_add(motion).wrapping_add(1))))
 }
 
 /// A draw of a kind from a word (B2): a coin, or one of three values.
@@ -299,6 +318,7 @@ impl Mirror {
         g.draws = vec![0.0; 6 * n];
         g.own = vec![0.0; 8 * n];
         g.homes = vec![[0.0; 3]; n];
+        g.noise = vec![0.0; 6 * n];
         n as i32
     }
 
@@ -380,6 +400,50 @@ impl Mirror {
         g.put_f(HOLD, hold);
         (0..4).for_each(|q| g.put_f(SHIFT + 8 * q, 0.0));
         0
+    }
+
+    /// `g_noise(g0, g1) -> i32` (B8'): the rates of the baths' noise, a ps: `g0` for travel, `g1` for the three
+    /// turnings. A kind whose rate is over 0.0 has a bath that draws its own noise in the place of its factor.
+    pub fn g_noise(&mut self, g0: f64, g1: f64) -> i32 {
+        if !self.g_started() {
+            return self.grefuse(3);
+        }
+        if !((g0 >= 0.0 && g0 <= RATE_MAX) && (g1 >= 0.0 && g1 <= RATE_MAX)) {
+            return self.grefuse(4);
+        }
+        self.spread.put_f(NOISE, g0);
+        self.spread.put_f(NOISE + 8, g1);
+        0
+    }
+
+    /// The rate of the noise of kind `q`, a ps.
+    fn g_rate(&self, q: usize) -> f64 {
+        self.spread.f(NOISE + 8 * (q != 0) as usize)
+    }
+
+    /// The baths' draws of the step that stands (B8'), into the noise's region: six a molecule, each one of three
+    /// values; where `held`, travel's draws less their mean over the molecules, axis by axis.
+    fn g_noises(&mut self, held: bool) {
+        let n = self.n5;
+        let of_step = step_word(self.spread.long(SEED) as u64, self.steps5);
+        let z = &mut self.spread.noise;
+        for m in 0..n {
+            for q in 0..6 {
+                z[6 * m + q] = draw(2, bath_word(of_step, m as u32, 6 + q as u32));
+            }
+        }
+        if held {
+            for c in 0..3 {
+                let mut s = 0.0f64;
+                for m in 0..n {
+                    s = s + z[6 * m + c];
+                }
+                let mean = s / f64::from(n as i32);
+                for m in 0..n {
+                    z[6 * m + c] = z[6 * m + c] - mean;
+                }
+            }
+        }
     }
 
     /// `g_every(k) -> i32` (B6): a third look at every k-th step, 0 for none.
@@ -664,8 +728,12 @@ impl Mirror {
         (v, [dot(l, fr.x) * g.f(INV), dot(l, fr.y) * g.f(INV + 8), dot(l, fr.z) * g.f(INV + 16)])
     }
 
-    /// `$g_bath(dt) -> i32` (B8): the four factors in the place of the step's one; false where they do not stand. A
-    /// kind's bath stands at the step's bath plus the kind's shift, and the shift gains `(dt / hold) (T - heat)`.
+    /// `$g_bath(dt) -> i32` (B8, B8'): the four baths in the place of the step's one; false where they do not stand.
+    /// A kind's bath stands at the step's bath plus the kind's shift. A kind whose rate of noise is 0.0 has its
+    /// factor, and its shift gains `(dt / hold) (T - heat)` from the heat that the factor is formed on. A kind whose
+    /// rate is over 0.0 has `v' = e v + a xi`: `e = exp(-rate dt)`, `a = sqrt((1 - e^2) kB T_k ACCEL / m)` with
+    /// `T_k` at 0.0 where it is under 0.0; its heat is the mean of the heats before the step and after it, and its
+    /// shift gains from that.
     pub(super) fn g_bath(&mut self, dt: f64) -> bool {
         if self.spread.i(BATHS) == 0 || self.bath_on5 == 0 || !self.g_started() {
             return false;
@@ -684,13 +752,23 @@ impl Mirror {
         let unit = ACCEL * K_B;
         let mass = self.g_masses();
         let hold = self.spread.f(HOLD);
+        let rate: [f64; 4] = std::array::from_fn(|q| self.g_rate(q));
+        let degs: [i32; 4] = std::array::from_fn(|q| if q == 0 { (3 * n as i32) - held } else { n as i32 });
         let mut lam = [0.0f64; 4];
+        let (mut keep, mut amp, mut before) = ([0.0f64; 4], [0.0f64; 4], [0.0f64; 4]);
         for q in 0..4 {
-            let deg = if q == 0 { (3 * n as i32) - held } else { n as i32 };
-            let heat = (mass[q] * sum[q]) / (unit * f64::from(deg));
-            let t = if heat > 1.0 { heat } else { 1.0 };
+            let heat = (mass[q] * sum[q]) / (unit * f64::from(degs[q]));
             let shift = self.spread.f(SHIFT + 8 * q);
             let goal = self.bath_t0 + shift;
+            if rate[q] > 0.0 {
+                let tk = if goal > 0.0 { goal } else { 0.0 };
+                let e = exp_k(-(rate[q] * dt));
+                keep[q] = e;
+                amp[q] = (((1.0 - (e * e)) * (unit * tk)) / mass[q]).sqrt();
+                before[q] = heat;
+                continue;
+            }
+            let t = if heat > 1.0 { heat } else { 1.0 };
             let tb = if goal > 1.0 { goal } else { 1.0 };
             let arg = 1.0 + ((dt / self.bath_tau) * ((tb / t) - 1.0));
             lam[q] = (if arg > 0.0 { arg } else { 0.0 }).sqrt();
@@ -703,15 +781,54 @@ impl Mirror {
         }
         let count = self.spread.long(HCOUNT) + 1;
         self.spread.put_long(HCOUNT, count);
+        if rate[0] > 0.0 || rate[1] > 0.0 {
+            self.g_noises(held != 0);
+        }
+        let mut after = [0.0f64; 4];
         for m in 0..n {
             let fr = self.g_frame(&self.r5, m);
             let (v, om) = self.g_motion(m, &fr);
-            let turn = along((lam[1] - 1.0) * om[0], fr.x, (lam[2] - 1.0) * om[1], fr.y, (lam[3] - 1.0) * om[2], fr.z);
+            let mut dv = [0.0f64; 3];
+            let mut dom = [0.0f64; 3];
+            if rate[0] > 0.0 {
+                let mut to = [0.0f64; 3];
+                for c in 0..3 {
+                    to[c] = (keep[0] * v[c]) + (amp[0] * self.spread.noise[6 * m + c]);
+                    dv[c] = to[c] - v[c];
+                }
+                after[0] = after[0] + dot(to, to);
+            } else {
+                for c in 0..3 {
+                    dv[c] = (lam[0] - 1.0) * v[c];
+                }
+            }
+            for k in 0..3 {
+                if rate[1 + k] > 0.0 {
+                    let to = (keep[1 + k] * om[k]) + (amp[1 + k] * self.spread.noise[6 * m + 3 + k]);
+                    dom[k] = to - om[k];
+                    after[1 + k] = after[1 + k] + (to * to);
+                } else {
+                    dom[k] = (lam[1 + k] - 1.0) * om[k];
+                }
+            }
+            let turn = along(dom[0], fr.x, dom[1], fr.y, dom[2], fr.z);
             for a in 0..3 {
                 let e = cross(turn, fr.d[a]);
                 for c in 0..3 {
-                    self.v5[3 * m + a][c] = self.v5[3 * m + a][c] + (((lam[0] - 1.0) * v[c]) + e[c]);
+                    self.v5[3 * m + a][c] = self.v5[3 * m + a][c] + (dv[c] + e[c]);
                 }
+            }
+        }
+        for q in 0..4 {
+            if !(rate[q] > 0.0) {
+                continue;
+            }
+            let heat = 0.5 * (before[q] + ((mass[q] * after[q]) / (unit * f64::from(degs[q]))));
+            let g = &mut self.spread;
+            g.put_f(HEAT + 8 * q, heat);
+            g.put_f(HSUM + 8 * q, g.f(HSUM + 8 * q) + heat);
+            if hold > 0.0 {
+                g.put_f(SHIFT + 8 * q, g.f(SHIFT + 8 * q) + ((dt / hold) * (self.bath_t0 - heat)));
             }
         }
         self.ekin5 = self.ekin();
@@ -744,7 +861,8 @@ impl Mirror {
 
     /// `g_read(k) -> f64`: 0 the looks; 1 and 2 the gap's sum and its squares'; 3 and 4 the last `V_s` and `V`; 5 to
     /// 8 the four heats; 9 to 12 their sums; 13 their count; 14 to 17 the widths given; 18 the unit of action; 19 to
-    /// 21 the moments; 22 the molecule's mass; 23 to 26 the four baths' shifts, K; 27 the hold, ps. 0.0 elsewhere.
+    /// 21 the moments; 22 the molecule's mass; 23 to 26 the four baths' shifts, K; 27 the hold, ps; 28 and 29 the
+    /// rates of the noise, a ps, travel's and the turnings'. 0.0 elsewhere.
     pub fn g_read(&self, k: i32) -> f64 {
         let g = &self.spread;
         match k {
@@ -762,6 +880,7 @@ impl Mirror {
             22 => g.f(MT),
             23..=26 => g.f(SHIFT + 8 * (k as usize - 23)),
             27 => g.f(HOLD),
+            28 | 29 => g.f(NOISE + 8 * (k as usize - 28)),
             _ => 0.0,
         }
     }
@@ -775,7 +894,7 @@ impl Mirror {
     }
 
     /// `g_digest() -> i64`: FNV-1a 64 over whole words: the page past its refusals, then, after a start, the draws,
-    /// the own sums and `F5` of the scene's molecules.
+    /// the own sums and `F5` of the scene's molecules, and where a rate of the noise is over 0.0 the baths' draws.
     pub fn g_digest(&self) -> u64 {
         let g = &self.spread;
         let mut h = 0xcbf2_9ce4_8422_2325u64;
@@ -788,6 +907,9 @@ impl Mirror {
             g.draws[..6 * n].iter().for_each(|x| eat(x.to_bits()));
             g.own[..8 * n].iter().for_each(|x| eat(x.to_bits()));
             self.f5[..3 * n].iter().flatten().for_each(|x| eat(x.to_bits()));
+            if g.f(NOISE) > 0.0 || g.f(NOISE + 8) > 0.0 {
+                g.noise[..6 * n].iter().for_each(|x| eat(x.to_bits()));
+            }
         }
         h
     }
@@ -805,6 +927,10 @@ impl Mirror {
     /// The gate's write of a place's words from the word `at` of `$R5` on, and the words found there.
     pub fn write_r5(&mut self, at: usize, x: &[f64]) -> Vec<f64> {
         x.iter().enumerate().map(|(i, &x)| std::mem::replace(&mut self.r5[(at + i) / 3][(at + i) % 3], x)).collect()
+    }
+    /// The baths' draws as the last bath's step left them, six a molecule, for the tests.
+    pub fn g_noise_draws(&self) -> &[f64] {
+        &self.spread.noise[..6 * self.n5]
     }
     /// The places, the velocities and the pushes of the scene's sites, for the tests.
     pub fn g_sites(&self) -> (&[[f64; 3]], &[[f64; 3]], &[[f64; 3]]) {

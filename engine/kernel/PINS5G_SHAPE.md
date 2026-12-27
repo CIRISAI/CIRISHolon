@@ -11,14 +11,15 @@ a new mirror of this tier's module (the spread in `water5::spread5g`). The contr
   "tier": "S5g", "brief": "engine/kernel/briefs/SPREAD.md",
   "hashes": { name: H, ... 3 },
   "fields": [ str x 9 ],
-  "calls": { name: [ STEP ] x 6 },
-  "scripts": { name: [ RECORD ] x 6 }
+  "calls": { name: [ STEP ] x 7 },
+  "scripts": { name: [ RECORD ] x 7 }
 }
 ```
 
 - `hashes` is what the scripts hand the calls: `fnv`, an FNV-1a 64 over the ice table's 4,096 bytes; `lf1`, the
   same over the bank's record 1; `sf7`, the digest of law 7's numbers that `s_hash` returns.
-- The scripts are `zero`, `spread`, `three`, `own`, `spring` and `refuse`, 288 records in all.
+- The scripts are `zero`, `spread`, `three`, `own`, `spring`, `refuse` and `noise`, 373 records in all. The first six
+  are the second edition's 288 records, which the third edition's module and referee hold by bits.
 
 ## The scripts
 
@@ -30,6 +31,7 @@ a new mirror of this tier's module (the spread in `water5::spread5g`). The contr
 | `own` | each molecule's own widths, kept over 50 steps and over 2, their widths read; then the classical walk reading its own springs |
 | `spring` | 120 waters that push on nothing, each centre in a spring of 1,600 kJ/mol/Å², a given width and the molecule's own |
 | `refuse` | every refusal, codes 1, 2, 3, 4, 5, 6 and 8; numbers that are no numbers; a scene of another size |
+| `noise` | the third edition (B8'): coins, the trial's four widths, the baths' noise at 10 and 40 a ps over 40 steps; one kind's rate at 0; the classical walk; the drift free; the rates' bounds, code 4, and no start, code 3 |
 
 ## A step
 

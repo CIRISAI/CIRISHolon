@@ -1,8 +1,8 @@
 // Walks of the spread walk beside the classical one, and what they read together (briefs/SPREAD.md, T4, T5 and
 // part 6). The slab, its hot start and its lines are walk5s.mjs's.
 // usage: node walk5g.mjs NAME KELVIN PS HOT [--mode spread|classical] [--kind 1|2] [--widths own|a,b,c,d]
-//          [--keep n] [--hold ps] [--gap n] [--count n] [--ice] [--side A] [--map FILE] [--every ps] [--tau fs]
-//          [--seed n] [--wasm FILE] [--out DIR]
+//          [--keep n] [--hold ps] [--bath g0,g1] [--gap n] [--count n] [--ice] [--side A] [--map FILE] [--every ps]
+//          [--tau fs] [--seed n] [--wasm FILE] [--out DIR]
 //        node walk5g.mjs read [--from ps] [--out DIR]
 //   NAME is a group and a number, s300_1; its lines go to DIR/NAME.txt, s5g_runs/walks. A slab of --count molecules,
 //   600, stands HOT ps at 500 K and 1 ps at KELVIN as the classical walk has it; --ice lays the crystal at --side,
@@ -10,6 +10,9 @@
 //   whole, the step --tau, 5 fs. HOT and --seed set the walks of a group apart.
 //   --mode spread walks under the two sides' mean. --mode classical walks as it stood and reads the two sides at the
 //   gap's steps. Both stand in the four baths, each steered over --hold ps, 1.
+//   --bath gives the rates of the baths' noise, a ps: travel's, then the three turnings' (BATHS.md, B8'). A kind
+//   whose rate is over 0 has a bath that draws its own noise in the place of its factor. Where the flag is not
+//   given the spread walk has 10,40 and the classical walk 0,0, the factors alone.
 //   --widths own keeps each molecule's own four widths, from its own springs over --keep steps, 200; four numbers
 //   give one width a kind, their squares in angstrom^2 and rad^2. --kind is the draw: 1 coins, 2 three values.
 //   --gap is the steps from one reading of V_s - V to the next, 20.
@@ -78,6 +81,8 @@ function walk(name, kelvin, ps, hot) {
   const mode = flag('--mode', 'spread'), kind = Number(flag('--kind', 1)), given = flag('--widths', 'own');
   const widths = given === 'own' ? 'own' : given.split(',').map(Number), keep = Number(flag('--keep', 200));
   const hold = Number(flag('--hold', 1)), gap = Number(flag('--gap', 20));
+  const bath = flag('--bath', mode === 'spread' ? '10,40' : '0,0').split(',').map(Number);
+  S.need(bath.length === 2 && bath.every((x) => x >= 0 && x <= 1000), `--bath ${bath}`);
   const seed = Number(flag('--seed', 1000 + Number(/_(\d+)$/.exec(name)?.[1] ?? 0)));
   S.need(['spread', 'classical'].includes(mode), `--mode ${mode}`);
   G.column(m, cells, side, up);
@@ -91,7 +96,7 @@ function walk(name, kelvin, ps, hot) {
   else { bathed(500.0, hot, G.HOT); bathed(Math.min(kelvin, 350.0), 1.0, G.HOT); }
   S.need(X.o_beat(tau, 1, 1) === 0, 'o_beat', m);
   X.m_set_bath(1, kelvin, G.TAU); X.k_hold(1);
-  S.spread(m, { kind, seed, widths, kelvin, keep, hold, every: gap, mode: mode === 'spread' ? 1 : 2 });
+  S.spread(m, { kind, seed, widths, kelvin, keep, hold, every: gap, mode: mode === 'spread' ? 1 : 2, bath });
   const n = X.m_n(), chunk = Math.max(1, Math.round(0.05 / tau)), step = chunk * tau, base = X.g_base();
   const drawn = () => (X.m_temp() * (2.0 + ((X.m_e_test() - X.m_e_pot()) / X.m_e_kin()))) / 3.0;
   const cpu = () => { const q = process.cpuUsage(); return (q.user + q.system) / 1e6; };
@@ -114,8 +119,9 @@ function walk(name, kelvin, ps, hot) {
   const law = map ? `law 6 of ${basename(mapFile)}` : 'law 7';
   writeFileSync(file, `${n} waters, ${law} on ${basename(wasm)}, ${mode}, ${kelvin} K, side ${side}, `
     + `${(1000 * tau).toFixed(1)} fs, ${kind === 1 ? 'coins' : 'three values'}, seed ${seed}, widths `
-    + `${widths === 'own' ? `own over ${keep} steps` : widths.join(' ')}, four baths held over ${hold} ps, the gap `
-    + `every ${gap} steps${ice ? ', the density by its cells' : ''}\n`);
+    + `${widths === 'own' ? `own over ${keep} steps` : widths.join(' ')}, four baths held over ${hold} ps, the `
+    + `baths' noise ${bath[0]} and ${bath[1]} a ps, the gap every ${gap} steps`
+    + `${ice ? ', the density by its cells' : ''}\n`);
   for (let q = 1; q <= Math.round(ps / every); q++) {
     const at = [], push = [], from = S.marks(m), [looks, sum] = [X.g_read(S.READ.looks), X.g_read(S.READ.gap)];
     for (let i = 1; i <= Math.round(every / step); i++) {

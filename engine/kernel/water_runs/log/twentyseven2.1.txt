@@ -48,3 +48,11 @@ thirds 46 of 2572: 5.180 angstrom, the third -0.3424, the field's -0.3308 kJ/mol
 thirds 47 of 2572: 3.601 angstrom, the third 1.1554, the field's 1.0880 kJ/mol; 3.7 s
 thirds 48 of 2572: 6.543 angstrom, the third -0.0146, the field's -0.0151 kJ/mol; 3.4 s
 thirds 49 of 2572: 2.731 angstrom, the third 3.3358, the field's 3.0512 kJ/mol; 4.6 s
+thirds 50 of 2572: 7.166 angstrom, the third -0.2346, the field's -0.2372 kJ/mol; 5.4 s
+thirds 51 of 2572: 4.047 angstrom, the third 0.9702, the field's 0.9895 kJ/mol; 6.4 s
+thirds 52 of 2572: 6.758 angstrom, the third -0.0188, the field's -0.0178 kJ/mol; 4.9 s
+thirds 53 of 2572: 6.670 angstrom, the third -0.0044, the field's -0.0043 kJ/mol; 3.7 s
+thirds 54 of 2572: 6.453 angstrom, the third -0.0319, the field's -0.0326 kJ/mol; 3.2 s
+thirds 55 of 2572: 5.344 angstrom, the third -0.0332, the field's -0.0326 kJ/mol; 3.3 s
+thirds 56 of 2572: 4.764 angstrom, the third -0.0194, the field's -0.0164 kJ/mol; 3.4 s
+thirds 57 of 2572: 2.843 angstrom, the third -3.0491, the field's -3.1544 kJ/mol; 3.7 s

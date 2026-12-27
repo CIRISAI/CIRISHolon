@@ -49,3 +49,13 @@ thirds 47 of 2764: 6.192 angstrom, the third -0.0039, the field's -0.0031 kJ/mol
 thirds 48 of 2764: 6.700 angstrom, the third -0.2540, the field's -0.2501 kJ/mol; 3.5 s
 thirds 49 of 2764: 6.720 angstrom, the third -0.2158, the field's -0.2106 kJ/mol; 3.7 s
 thirds 50 of 2764: 7.146 angstrom, the third 0.0200, the field's 0.0187 kJ/mol; 3.8 s
+thirds 51 of 2764: 6.038 angstrom, the third 0.2300, the field's 0.2317 kJ/mol; 4.0 s
+thirds 52 of 2764: 5.796 angstrom, the third 0.1686, the field's 0.1705 kJ/mol; 3.6 s
+thirds 53 of 2764: 5.128 angstrom, the third -0.4251, the field's -0.4152 kJ/mol; 4.5 s
+thirds 54 of 2764: 5.048 angstrom, the third 0.0458, the field's 0.0444 kJ/mol; 3.5 s
+thirds 55 of 2764: 6.978 angstrom, the third -0.0125, the field's -0.0131 kJ/mol; 3.2 s
+thirds 56 of 2764: 4.318 angstrom, the third -0.4166, the field's -0.3898 kJ/mol; 3.7 s
+thirds 57 of 2764: 4.306 angstrom, the third 0.0834, the field's 0.0792 kJ/mol; 3.8 s
+thirds 58 of 2764: 4.545 angstrom, the third 0.6044, the field's 0.5751 kJ/mol; 3.6 s
+thirds 59 of 2764: 4.998 angstrom, the third -0.3801, the field's -0.3574 kJ/mol; 3.5 s
+thirds 60 of 2764: 5.612 angstrom, the third -0.0138, the field's -0.0124 kJ/mol; 3.4 s

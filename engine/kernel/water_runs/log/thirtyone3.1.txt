@@ -1,0 +1,9 @@
+S4h pairs 9/12: 50 of 50 to solve
+pairs 1 of 50: 5.568 angstrom, -0.870 at the limit, -0.000 from LIMIT.md's, -0.879 by the cubes as solved kJ/mol; 66.9 s
+pairs 2 of 50: 5.238 angstrom, -2.408 at the limit, -0.008 from LIMIT.md's, -2.431 by the cubes as solved kJ/mol; 68.4 s
+pairs 3 of 50: 6.114 angstrom, -0.265 at the limit, 0.002 from LIMIT.md's, -0.269 by the cubes as solved kJ/mol; 65.2 s
+pairs 4 of 50: 4.400 angstrom, -1.037 at the limit, 0.043 from LIMIT.md's, -1.090 by the cubes as solved kJ/mol; 66.7 s
+pairs 5 of 50: 5.868 angstrom, -0.525 at the limit, 0.011 from LIMIT.md's, -0.531 by the cubes as solved kJ/mol; 69.3 s
+pairs 6 of 50: 4.782 angstrom, -2.942 at the limit, -0.001 from LIMIT.md's, -2.962 by the cubes as solved kJ/mol; 69.3 s
+pairs 7 of 50: 2.939 angstrom, -13.415 at the limit, 0.247 from LIMIT.md's, -13.807 by the cubes as solved kJ/mol; 73.2 s
+pairs 8 of 50: 3.592 angstrom, 5.228 at the limit, 0.130 from LIMIT.md's, 5.139 by the cubes as solved kJ/mol; 66.8 s

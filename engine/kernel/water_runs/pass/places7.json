@@ -1,0 +1,112 @@
+{
+ "what": "the six boxes of water_runs/notes/PASS.md, task 4, in the form of places5s.json: 0.97 and 1.05 g/cm3 at baths of 300, 280 and 265 K, each after 350 K as the boxes of the pass begin; every other number is places5s.json's",
+ "t0": 610,
+ "places": {
+  "0.97": [
+   10,
+   22.9,
+   5.09,
+   [
+    350,
+    300,
+    280,
+    265
+   ]
+  ],
+  "1.05": [
+   10,
+   22.9,
+   4.52,
+   [
+    350,
+    300,
+    280,
+    265
+   ]
+  ]
+ },
+ "wait": [
+  20,
+  8,
+  16
+ ],
+ "cold": 300,
+ "read": 30,
+ "bars": [
+  [
+   0,
+   null,
+   0.04
+  ],
+  [
+   0.05,
+   1.5,
+   null
+  ],
+  [
+   0.6,
+   3,
+   null
+  ],
+  [
+   0.9,
+   5,
+   null
+  ]
+ ],
+ "slabs": [
+  420,
+  480,
+  530,
+  570
+ ],
+ "slab": {
+  "head": 25,
+  "melt": [
+   600,
+   16
+  ],
+  "wait": 30,
+  "read": 120
+ },
+ "gas": {
+  "cells": 2,
+  "side": 45,
+  "rise": 85,
+  "head": 20,
+  "deep": 25,
+  "zones": [
+   720,
+   560
+  ],
+  "tau": 0.2,
+  "mix": [
+   640,
+   15
+  ],
+  "wait": 20,
+  "read": 200,
+  "more": 200,
+  "bins": 16
+ },
+ "ice": {
+  "cells": 5,
+  "head": 40,
+  "at": [
+   100,
+   160,
+   220
+  ],
+  "wait": 10,
+  "read": 40,
+  "share": 1.9,
+  "warm": [
+   250,
+   270
+  ]
+ },
+ "region": {
+  "Tmax": 750,
+  "pmax": 100
+ }
+}

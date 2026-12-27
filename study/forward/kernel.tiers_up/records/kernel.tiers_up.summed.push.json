@@ -1,0 +1,146 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.summed.push",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T23:39:52+00:00",
+ "says": "What the pairs' and the triples' words miss of a water's answer pulls the kernel's liquid together by 13.5 ± 5.3 MPa at 300 K and its ice by 64.9 ± 4.4 MPa at 240 K, each at 1 g/cm³ and at places that stand still.",
+ "about": {
+  "what": "model",
+  "name": "how what the words miss of a water's answer pushes the kernel's liquid and its ice"
+ },
+ "when": "A water answers the sum of what every neighbour and every triple pull on it by the lowest of twenty states of its two arms and its angle, and the slow bodies stand still. The words are S4r's: its answer to one neighbour, and to two with the triple's own pull, on ten states. Each kept frame is read twice more, its waters carried whole from the origin by e^−0.015 and e^+0.015, and the push is the slope of what the words miss between the two readings. At its own density ice's push is 0.93 of this one. Frames walked at two densities are not read, so the push says nothing alone of the density. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4c89424529c94634f9111c5ecf80e9488562cad4555190403adcabf3d3f55be9"
+    },
+    "at": "CIRISAI/CIRISHolon bf91cf20189fc23d725d9090ffcebc024589daa4 engine/kernel/S4M_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4e58dcb8fc9594f9727bbb5d3d69c3c530589b26bf18c8574612b4da613d230f"
+    },
+    "at": "CIRISAI/CIRISHolon bf91cf20189fc23d725d9090ffcebc024589daa4 engine/kernel/run4m.mjs"
+   },
+   "how": "the program that reads the kept frames and tells the means"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "68eb5272ffda1a4fa4b689757f16a93d85732e70ab1e42a79a640edd2483b65f"
+    },
+    "at": "CIRISAI/CIRISHolon bf91cf20189fc23d725d9090ffcebc024589daa4 engine/kernel/s4m_runs/liq300_1of2.jsonl"
+   },
+   "how": "a line a molecule, from one half of the kept frames"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "183646333bef71fc30df34724b092c29857780a68e450223bec10e75392788f1"
+    },
+    "at": "CIRISAI/CIRISHolon bf91cf20189fc23d725d9090ffcebc024589daa4 engine/kernel/s4m_runs/liq300_2of2.jsonl"
+   },
+   "how": "a line a molecule, from one half of the kept frames"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4bea11484abfae29a161ccbcd8bc7e94f38630f76b92ea780a7b0b395db7cc75"
+    },
+    "at": "CIRISAI/CIRISHolon bf91cf20189fc23d725d9090ffcebc024589daa4 engine/kernel/s4m_runs/ice240_1of2.jsonl"
+   },
+   "how": "a line a molecule, from one half of the kept frames"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8dc166d08414c21511974845d9f49163433c951877936effddaff5c33572762e"
+    },
+    "at": "CIRISAI/CIRISHolon bf91cf20189fc23d725d9090ffcebc024589daa4 engine/kernel/s4m_runs/ice240_2of2.jsonl"
+   },
+   "how": "a line a molecule, from one half of the kept frames"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4c1d68b17684c5202f5e0db6ed965827522a0d784a1db4002f60b8e1f4fbbda3"
+    },
+    "at": "CIRISAI/CIRISHolon bf91cf20189fc23d725d9090ffcebc024589daa4 engine/kernel/kernel_s4m.wasm"
+   },
+   "how": "the module that sums the pulls and answers"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.summed.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.summed.liquid"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.summed.ice"
+   }
+  }
+ ],
+ "wrong_if": "run4m.mjs tell, run again on the kept lines, tells another push, or run4m.mjs read --spread, run again on the walk's kept frames and these bytes, writes other lines.",
+ "numbers": [
+  {
+   "name": "the liquid's push",
+   "value": "-13.5",
+   "unit": "MPa"
+  },
+  {
+   "name": "its error",
+   "value": "5.3",
+   "unit": "MPa"
+  },
+  {
+   "name": "the ice's push",
+   "value": "-64.9",
+   "unit": "MPa"
+  },
+  {
+   "name": "error of the ice's push",
+   "value": "4.4",
+   "unit": "MPa"
+  },
+  {
+   "name": "the ice's push at its own density, of the one at 1 g/cm³",
+   "value": "0.93",
+   "unit": "ratio"
+  }
+ ],
+ "native": {
+  "id": "SUMMED.md, FM1 and FM2",
+  "label": "the push"
+ }
+}

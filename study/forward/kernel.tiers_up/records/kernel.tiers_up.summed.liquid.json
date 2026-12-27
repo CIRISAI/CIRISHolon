@@ -1,0 +1,177 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.summed.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T23:39:52+00:00",
+ "says": "In the kernel's own liquid at 300 K a water that answers all of its neighbours at once gains 2.635 ± 0.084 kJ/mol. The words of its pairs and its triples hold 2.600 ± 0.069 of that. They miss 0.036 ± 0.021 kJ/mol a molecule, which is under the 0.047 that the form of a triple's own pull leaves in doubt.",
+ "about": {
+  "what": "model",
+  "name": "what the pairs' and the triples' words miss of a water's answer in the kernel's liquid at 300 K"
+ },
+ "when": "A water answers the sum of what every neighbour and every triple pull on it by the lowest of twenty states of its two arms and its angle, and the slow bodies stand still. The words are S4r's: its answer to one neighbour, and to two with the triple's own pull, on ten states. The mean is over 216 molecules of 24 kept frames of law 7's own walk of the liquid in a bath at 300 K, and an error is that of the mean. A molecule has 55.7 neighbours under 14 bohr and 3,054 triples in the mean. The form's doubt is the jackknife of ten forms that each leave a tenth of the 482 solved triples out, and the ten read 0.024 to 0.074 kJ/mol. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4c89424529c94634f9111c5ecf80e9488562cad4555190403adcabf3d3f55be9"
+    },
+    "at": "CIRISAI/CIRISHolon bf91cf20189fc23d725d9090ffcebc024589daa4 engine/kernel/S4M_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4e58dcb8fc9594f9727bbb5d3d69c3c530589b26bf18c8574612b4da613d230f"
+    },
+    "at": "CIRISAI/CIRISHolon bf91cf20189fc23d725d9090ffcebc024589daa4 engine/kernel/run4m.mjs"
+   },
+   "how": "the program that reads the kept frames and tells the means"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "68eb5272ffda1a4fa4b689757f16a93d85732e70ab1e42a79a640edd2483b65f"
+    },
+    "at": "CIRISAI/CIRISHolon bf91cf20189fc23d725d9090ffcebc024589daa4 engine/kernel/s4m_runs/liq300_1of2.jsonl"
+   },
+   "how": "a line a molecule, from one half of the kept frames"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "183646333bef71fc30df34724b092c29857780a68e450223bec10e75392788f1"
+    },
+    "at": "CIRISAI/CIRISHolon bf91cf20189fc23d725d9090ffcebc024589daa4 engine/kernel/s4m_runs/liq300_2of2.jsonl"
+   },
+   "how": "a line a molecule, from one half of the kept frames"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "27e2ed17dc023a0d2083077e3774a8de15b606ef6054fb9c5af4956922cff027"
+    },
+    "at": "CIRISAI/CIRISHolon bf91cf20189fc23d725d9090ffcebc024589daa4 engine/kernel/s4m_runs/form4m.json"
+   },
+   "how": "the form of a triple's own pull, with what its folds leave out"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4c1d68b17684c5202f5e0db6ed965827522a0d784a1db4002f60b8e1f4fbbda3"
+    },
+    "at": "CIRISAI/CIRISHolon bf91cf20189fc23d725d9090ffcebc024589daa4 engine/kernel/kernel_s4m.wasm"
+   },
+   "how": "the module that sums the pulls and answers"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.summed.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pulls.pair"
+   },
+   "how": "what a neighbour pulls, and the pairs' words"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pulls.own"
+   },
+   "how": "the triples' words"
+  }
+ ],
+ "wrong_if": "run4m.mjs tell, run again on the kept lines, tells another mean, or run4m.mjs read, run again on the walk's kept frames and these bytes, writes other lines.",
+ "numbers": [
+  {
+   "name": "what the words miss",
+   "value": "-0.036",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "its error",
+   "value": "0.021",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the form's own doubt of it",
+   "value": "0.047",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the answer to the sum",
+   "value": "-2.635",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "error of the answer",
+   "value": "0.084",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "what the words hold",
+   "value": "-2.600",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "error of what they hold",
+   "value": "0.069",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the ten forms read from",
+   "value": "-0.024",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the ten forms read to",
+   "value": "-0.074",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "molecules",
+   "value": "216",
+   "unit": "molecules"
+  },
+  {
+   "name": "frames",
+   "value": "24",
+   "unit": "frames"
+  },
+  {
+   "name": "neighbours a molecule",
+   "value": "55.7",
+   "unit": "waters"
+  },
+  {
+   "name": "triples a molecule",
+   "value": "3054",
+   "unit": "triples"
+  }
+ ],
+ "native": {
+  "id": "SUMMED.md, FM1",
+  "label": "the liquid"
+ }
+}

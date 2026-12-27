@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.summed.summed.ice.qualifies.ice",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.summed.ice"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.fine.ice"
+ },
+ "because": "Law 7 holds the arms' answer of its ice in the words of pairs and triples, and a water that answers all of its neighbours at once gains more than those words hold."
+}

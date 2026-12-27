@@ -3,9 +3,10 @@
 // numbers, the law grown from the pairs that its own walk visits, three molecules solved at once, what the third adds
 // in the law of the step, a clock for each part of the force, one, two and three waters in a wider space and at that
 // space's limit, what their arms give back to a neighbour, the law that joins that space, the law in which the whole
-// liquid answers, three waters at their own space's limit and past second order, what pulls a water's arm, the law that
-// sees a neighbour finer, the nuclei's motion held in counts, the chain that lays the cube's sheet from a walk, that
-// sheet in counts, and the row of the cube's clock read from the walk of its molecules. Two groups more hold the trials
+// liquid answers, three waters at their own space's limit and past second order, what pulls a water's arm, what a
+// water answers to all of its neighbours at once, the law that sees a neighbour finer, the nuclei's motion held in
+// counts, the chain that lays the cube's sheet from a walk, that sheet in counts, and the row of the cube's clock read
+// from the walk of its molecules. Two groups more hold the trials
 // a tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only. Each number is read from a module's exports, from a pinned
 // results file or from a run's or a trial's log, and none is typed here.
 //
@@ -13,8 +14,8 @@
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
-//                   wide, limit, arms, joined, whole, deep, natural, next, pulls, fine, motion, sheet, counted,
-//                   cells, row, pair_trial and crossing_trial
+//                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, fine, motion, sheet,
+//                   counted, cells, row, pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -60,6 +61,7 @@ const TIER = {
   natural: { make: natural, module: "kernel_s4n.wasm", tag: "4n", results: "S4N_RESULTS.md" },
   next: { make: nextSpace, module: "kernel_s4h.wasm", tag: "4h", results: "S4H_RESULTS.md" },
   pulls: { make: pulls, module: "kernel_s4r.wasm", tag: "4r", results: "S4R_RESULTS.md" },
+  summed: { make: summed, module: "kernel_s4m.wasm", tag: "4m", results: "S4M_RESULTS.md" },
   fine: { make: fine, module: "kernel_s5s.wasm", tag: "5s", results: "S5S_RESULTS.md" },
   motion: { make: motion, module: "kernel_s5n.wasm", tag: "5n", results: "S5N_RESULTS.md" },
   sheet: { make: sheet, module: "kernel_s5v.wasm", tag: "5v", results: "S5V_RESULTS.md" },
@@ -1375,6 +1377,83 @@ function pulls(mod) {
   link("whole.arms_owed", "led_to", "pulls.liquid", "The question asked what the arms answer in the law's own liquid, and the kernel now forms the word of every pair and triple.", "pulls");
   link("arms.pairs", "led_to", "pulls.pair", "The same answer, formed by the pull itself on every solved pair in the place of 14 numbers on 120.", "pulls");
   link("arms.third", "led_to", "pulls.own", "The share that stood for a triple's answer gives way to a function of its own.", "pulls");
+}
+
+// ================================================================ the level in the summed pull: kernel_s4m.wasm
+// The numbers are S4M_RESULTS.md's, which run4m.mjs tell prints from the kept lines in s4m_runs.
+function summed(mod) {
+  const whose = TIER.summed.results, told = results("summed").replaceAll("−", "-"), found = since(kernel(whose), TODAY);
+  checks("summed", found);
+  const res = file("run", kernel(whose), "the record of the readings"), wasm = file("run", mod, "the module that sums the pulls and answers");
+  const host = file("run", kernel("run4m.mjs"), "the program that reads the kept frames and tells the means");
+  const form = file("run", kernel("s4m_runs/form4m.json"), "the form of a triple's own pull, with what its folds leave out");
+  const lines = (name) => [1, 2].map((k) => file("run", kernel(`s4m_runs/${name}_${k}of2.jsonl`), "a line a molecule, from one half of the kept frames"));
+  const words = [own("rests_on", "pulls.pair", "what a neighbour pulls, and the pairs' words"), own("rests_on", "pulls.own", "the triples' words")];
+  const control = own("control", "summed.bits"), bare = (x) => x.replace("-", ""), plainOf = (x) => x.replace(/,/g, "");
+  const two = (what) => pick(told, new RegExp(`\\| ${what} \\| \\**(-[\\d.]+) ± ([\\d.]+)\\** \\| \\**(-[\\d.]+) ± ([\\d.]+)\\** \\|`), whose);
+  const level = two("the answer to the sum, twenty states"), holds = two("what the words hold of it"), miss = two("\\*\\*what the words miss\\*\\*");
+  const push = two("its push at 1 g/cm3, at places that stand still, MPa");
+  const doubt = pick(told, /\| the form's own doubt of that \| ([\d.]+) \| ([\d.]+) \|/, whose);
+  const n = pick(told, /\| molecules, frames \| (\d+), (\d+) \| (\d+), (\d+) \|/, whose);
+  const near = pick(told, /\| neighbours and triples a molecule \| ([\d.]+), ([\d,]+) \| ([\d.]+), ([\d,]+) \|/, whose);
+  const ten = pick(told, /the ten read (-[\d.]+) to (-[\d.]+) in the liquid and (-[\d.]+) to (-[\d.]+) in ice\./, whose);
+  const [reach] = pick(told, /the pull of every neighbour under (\d+) bohr/, whose), [solved] = pick(told, /The own pull stands on (\d+) triples\./, whose);
+  const [doubts] = pick(told, /In ice the words miss a fifth of a kJ\/mol, (\w+) of the form's doubts from 0\./, whose);
+  const [down, up] = pick(told, /carried whole from the origin by e\^-([\d.]+) and e\^\+([\d.]+)/, whose);
+  const [dense] = pick(told, /Ice's push at its own density is ([\d.]+) of the row's\./, whose);
+  const HOW = "A water answers the sum of what every neighbour and every triple pull on it by the lowest of twenty states of its two arms and its angle, and " +
+    "the slow bodies stand still. The words are S4r's: its answer to one neighbour, and to two with the triple's own pull, on ten states.";
+  const regime = (k, where, bath) => `${HOW} The mean is over ${n[k]} molecules of ${n[k + 1]} kept frames of law 7's own walk of ${where} ${bath}, and an error is ` +
+    `that of the mean. A molecule has ${near[k]} neighbours under ${reach} bohr and ${big(plainOf(near[k + 1]))} triples in the mean. The form's doubt is the jackknife of ` +
+    `ten forms that each leave a tenth of the ${solved} solved triples out, and the ten read ${bare(ten[k])} to ${bare(ten[k + 1])} kJ/mol.`;
+  const numbersOf = (k) => [num("what the words miss", miss[k], "kJ/mol a molecule"), num("its error", miss[k + 1], "kJ/mol a molecule"),
+    num("the form's own doubt of it", doubt[k / 2], "kJ/mol a molecule"), num("the answer to the sum", level[k], "kJ/mol a molecule"),
+    num("error of the answer", level[k + 1], "kJ/mol a molecule"), num("what the words hold", holds[k], "kJ/mol a molecule"),
+    num("error of what they hold", holds[k + 1], "kJ/mol a molecule"), num("the ten forms read from", ten[k], "kJ/mol a molecule"),
+    num("the ten forms read to", ten[k + 1], "kJ/mol a molecule"), num("molecules", n[k], "molecules"), num("frames", n[k + 1], "frames"),
+    num("neighbours a molecule", near[k], "waters"), num("triples a molecule", plainOf(near[k + 1]), "triples")];
+  const WRONG = "run4m.mjs tell, run again on the kept lines, tells another mean, or run4m.mjs read, run again on the walk's kept frames and these bytes, writes " +
+    "other lines.";
+
+  statement("summed.liquid", { found, about: "what the pairs' and the triples' words miss of a water's answer in the kernel's liquid at 300 K",
+    says: `In the kernel's own liquid at 300 K a water that answers all of its neighbours at once gains ${bare(level[0])} ± ${level[1]} kJ/mol. The words of its pairs ` +
+      `and its triples hold ${bare(holds[0])} ± ${holds[1]} of that. They miss ${bare(miss[0])} ± ${miss[1]} kJ/mol a molecule, which is under the ${doubt[0]} that the ` +
+      "form of a triple's own pull leaves in doubt.",
+    when: regime(0, "the liquid", "in a bath at 300 K"),
+    grounds: [res, host, ...lines("liq300"), form, wasm, control, ...words],
+    wrong_if: WRONG,
+    numbers: numbersOf(0),
+    native: { id: "SUMMED.md, FM1", label: "the liquid" },
+    use: { f12: ["premise", "What the words of the cube's law leave out of a water's answer to all of its neighbours, in the liquid."] } });
+
+  statement("summed.ice", { found, about: "what the pairs' and the triples' words miss of a water's answer in the kernel's ice at 240 K",
+    says: `In the kernel's own ice at 240 K a water that answers all of its neighbours at once gains ${bare(level[2])} ± ${level[3]} kJ/mol. The words of its pairs and ` +
+      `its triples hold ${bare(holds[2])} ± ${holds[3]} of that. They miss ${bare(miss[2])} ± ${miss[3]} kJ/mol a molecule, ${doubts} of the form's own doubts of ` +
+      `${doubt[1]} from 0.`,
+    when: regime(2, "ice", "at 240 K"),
+    grounds: [res, host, ...lines("ice240"), form, wasm, control, ...words],
+    wrong_if: WRONG,
+    numbers: numbersOf(2),
+    native: { id: "SUMMED.md, FM2", label: "ice" },
+    use: { f12: ["premise", "What the words of the cube's law leave out of a water's answer to all of its neighbours, in ice."] } });
+
+  statement("summed.push", { found, about: "how what the words miss of a water's answer pushes the kernel's liquid and its ice",
+    says: `What the pairs' and the triples' words miss of a water's answer pulls the kernel's liquid together by ${bare(push[0])} ± ${push[1]} MPa at 300 K and its ` +
+      `ice by ${bare(push[2])} ± ${push[3]} MPa at 240 K, each at 1 g/cm³ and at places that stand still.`,
+    when: `${HOW} Each kept frame is read twice more, its waters carried whole from the origin by e^−${down} and e^+${up}, and the push is the slope of what the ` +
+      `words miss between the two readings. At its own density ice's push is ${dense} of this one. Frames walked at two densities are not read, so the push says ` +
+      "nothing alone of the density.",
+    grounds: [res, host, ...lines("liq300"), ...lines("ice240"), wasm, control, own("rests_on", "summed.liquid"), own("rests_on", "summed.ice")],
+    wrong_if: "run4m.mjs tell, run again on the kept lines, tells another push, or run4m.mjs read --spread, run again on the walk's kept frames and these " +
+      "bytes, writes other lines.",
+    numbers: [num("the liquid's push", push[0], "MPa"), num("its error", push[1], "MPa"), num("the ice's push", push[2], "MPa"),
+      num("error of the ice's push", push[3], "MPa"), num("the ice's push at its own density, of the one at 1 g/cm³", dense, "ratio")],
+    native: { id: "SUMMED.md, FM1 and FM2", label: "the push" },
+    use: { f12: ["background", "Which way the words' miss pushes the cube's water, at places that stand still."] } });
+  link("pulls.liquid", "led_to", "summed.liquid", "The pairs' and the triples' words of the liquid are taken off what a water answers to all of its neighbours at once, and " +
+    "what they miss is read.", "summed");
+  link("summed.ice", "qualifies", "fine.ice", "Law 7 holds the arms' answer of its ice in the words of pairs and triples, and a water that answers all of its neighbours " +
+    "at once gains more than those words hold.", "summed");
 }
 
 // ================================================================ the fine law: kernel_s5s.wasm

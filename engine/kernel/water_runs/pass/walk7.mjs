@@ -19,7 +19,7 @@ const RUN = resolve(flag('--run')), MORE = argv.includes('--more'), ROW = join(R
 const PRESS = join(RUN, MORE ? 'more' : 'press'), TREE = join(KERNEL, 's5s_runs');
 const SPECTRA = join(HERE, MORE ? 'spectra_more' : 'spectra'), TSV = join(HERE, MORE ? 'units_more.tsv' : 'units.tsv');
 const WASM = join(ROW, 'kernel_row5s.wasm'), KEEP = join(HERE, 'keep.mjs');
-const places = MORE ? join(HERE, 'places7.json') : join(TREE, 'press', 'places5s.json');
+const places = resolve(flag('--places', MORE ? join(HERE, 'places7.json') : join(TREE, 'press', 'places5s.json')));
 const name = (u) => `${u.replaceAll(':', '_')}.json`;
 const row = (u) => ({ u, dir: 'row', file: join(ROW, name(u)), args: [join(KERNEL, 'row5s.mjs'), u, '--out', ROW,
   '--layings', '2', '--wasm', WASM, '--scale', '1', '--count'] });

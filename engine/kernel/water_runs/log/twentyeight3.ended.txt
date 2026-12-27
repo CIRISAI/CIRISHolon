@@ -1,0 +1,4 @@
+exit 0: node water_runs/walks/walk.mjs n12_11 n12_12 300 75 8.5
+exit 0: node water_runs/walks/walk.mjs n12_9 n12_12 300 75 7.5
+exit 0: node water_runs/walks/walk.mjs n12_12 n12_12 300 75 9.5
+exit 0: node water_runs/walks/walk.mjs n12_10 n12_12 300 75 8.0

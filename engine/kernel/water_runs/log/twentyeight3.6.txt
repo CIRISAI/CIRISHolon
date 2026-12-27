@@ -1,0 +1,6 @@
+S4l thirds 2/4: 2630 of 2977 to solve
+thirds 1 of 2630: 4.023 angstrom, the third -0.7136, the field's -0.7285 kJ/mol; 3.7 s
+thirds 2 of 2630: 3.747 angstrom, the third -0.2394, the field's -0.2600 kJ/mol; 3.7 s
+thirds 3 of 2630: 2.847 angstrom, the third 2.4700, the field's 2.3411 kJ/mol; 3.7 s
+thirds 4 of 2630: 6.299 angstrom, the third -0.0027, the field's -0.0024 kJ/mol; 2.7 s
+thirds 5 of 2630: 3.621 angstrom, the third -1.4418, the field's -1.4791 kJ/mol; 3.3 s

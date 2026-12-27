@@ -27,7 +27,9 @@ import { wellOf, depthOf } from './heavy_pair.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url)), args = process.argv.slice(2);
 const flag = (name, or) => (args.includes(name) ? args[args.indexOf(name) + 1] : or);
-const FORKS = resolve(flag('--forks', here)), QUICK = args.includes('--quick'), B = join(here, 'build', 'gate_heavy');
+const FORKS = resolve(flag('--forks', here)), QUICK = args.includes('--quick');
+// the planted faults' gate builds in a folder of its own, so that both run at once
+const B = join(here, 'build', args.includes('--forks') ? 'gate_heavy_forks' : 'gate_heavy');
 const NAMES = { H0: 'earlier bytes', H1: 'the light chain', H2: 'bits', H3: 'the forks\' text', H4: 'the masses',
   H5: 'known levels', H6: 'the pushes', H7: 'the pair\'s walk' };
 const fails = {}, reads = {};

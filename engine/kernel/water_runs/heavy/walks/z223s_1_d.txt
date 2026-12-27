@@ -1,0 +1,14 @@
+360 waters, law 7, the heavy fork, 30 K, side 22.3, 5 fs x 1; the pick was 5.00 fs; the density by its cells
+   2.5 ps  Infinity g/cm3  -57.340 kJ/mol  30.0 K  places at 29.7 K  push -Infinity MPa  other -1.1380 kJ/mol NaN MPa
+   5.0 ps  Infinity g/cm3  -57.343 kJ/mol  30.1 K  places at 29.8 K  push -Infinity MPa  other -1.1435 kJ/mol NaN MPa  count 10.025
+   7.5 ps  Infinity g/cm3  -57.340 kJ/mol  29.9 K  places at 29.5 K  push -Infinity MPa  other -1.1432 kJ/mol NaN MPa  count 10.025
+  10.0 ps  Infinity g/cm3  -57.341 kJ/mol  29.9 K  places at 29.6 K  push -Infinity MPa  other -1.1394 kJ/mol NaN MPa  count 10.037
+  12.5 ps  Infinity g/cm3  -57.340 kJ/mol  30.0 K  places at 29.6 K  push -Infinity MPa  other -1.1400 kJ/mol NaN MPa  count 10.037
+  15.0 ps  Infinity g/cm3  -57.342 kJ/mol  30.0 K  places at 29.6 K  push -Infinity MPa  other -1.1429 kJ/mol NaN MPa  count 9.996
+  17.5 ps  Infinity g/cm3  -57.341 kJ/mol  30.0 K  places at 29.6 K  push -Infinity MPa  other -1.1409 kJ/mol NaN MPa  count 9.996
+  20.0 ps  Infinity g/cm3  -57.342 kJ/mol  30.0 K  places at 29.6 K  push -Infinity MPa  other -1.1402 kJ/mol NaN MPa  count 10.021
+  22.5 ps  Infinity g/cm3  -57.341 kJ/mol  29.9 K  places at 29.5 K  push -Infinity MPa  other -1.1434 kJ/mol NaN MPa  count 10.021
+  25.0 ps  Infinity g/cm3  -57.342 kJ/mol  30.0 K  places at 29.6 K  push -Infinity MPa  other -1.1416 kJ/mol NaN MPa  count 10.059
+  27.5 ps  Infinity g/cm3  -57.342 kJ/mol  30.1 K  places at 29.7 K  push -Infinity MPa  other -1.1382 kJ/mol NaN MPa  count 10.059
+  30.0 ps  Infinity g/cm3  -57.347 kJ/mol  30.0 K  places at 29.6 K  push -Infinity MPa  other -1.1381 kJ/mol NaN MPa  count 10.003
+ended

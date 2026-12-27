@@ -1,0 +1,14 @@
+600 waters, law 7, 30 K, side 22.5, 5 fs x 1; the pick was 5.00 fs; the density by its cells
+   2.5 ps  0.9417 g/cm3  -59.767 kJ/mol  30.1 K  places at 29.6 K  push -440 MPa  other 1.1838 kJ/mol 134.1 MPa
+   5.0 ps  0.9437 g/cm3  -59.764 kJ/mol  30.0 K  places at 29.5 K  push -507 MPa  other 1.1673 kJ/mol 130.3 MPa  count 14.507
+   7.5 ps  0.9355 g/cm3  -59.748 kJ/mol  30.0 K  places at 29.4 K  push -498 MPa  other 1.1690 kJ/mol 130.8 MPa  count 14.507
+  10.0 ps  0.9461 g/cm3  -59.765 kJ/mol  30.0 K  places at 29.3 K  push -462 MPa  other 1.1770 kJ/mol 132.7 MPa  count 14.473
+  12.5 ps  0.9364 g/cm3  -59.756 kJ/mol  30.0 K  places at 29.4 K  push -516 MPa  other 1.1629 kJ/mol 129.4 MPa  count 14.473
+  15.0 ps  0.9447 g/cm3  -59.764 kJ/mol  30.0 K  places at 29.4 K  push -472 MPa  other 1.1788 kJ/mol 133.2 MPa  count 14.385
+  17.5 ps  0.9391 g/cm3  -59.760 kJ/mol  29.9 K  places at 29.3 K  push -521 MPa  other 1.1631 kJ/mol 129.5 MPa  count 14.385
+  20.0 ps  0.9419 g/cm3  -59.764 kJ/mol  30.1 K  places at 29.4 K  push -474 MPa  other 1.1762 kJ/mol 132.7 MPa  count 14.430
+  22.5 ps  0.9418 g/cm3  -59.766 kJ/mol  30.1 K  places at 29.4 K  push -503 MPa  other 1.1663 kJ/mol 130.2 MPa  count 14.430
+  25.0 ps  0.9399 g/cm3  -59.762 kJ/mol  30.1 K  places at 29.4 K  push -486 MPa  other 1.1720 kJ/mol 131.8 MPa  count 14.368
+  27.5 ps  0.9439 g/cm3  -59.761 kJ/mol  29.9 K  places at 29.2 K  push -497 MPa  other 1.1706 kJ/mol 131.1 MPa  count 14.368
+  30.0 ps  0.9388 g/cm3  -59.759 kJ/mol  30.0 K  places at 29.3 K  push -496 MPa  other 1.1701 kJ/mol 131.1 MPa  count 14.376
+ended

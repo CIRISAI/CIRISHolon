@@ -44,6 +44,9 @@ Kirkwood's. A difference of free energies from two walks of two laws is Zwanzig'
   same places.
 - `heavy_virial.mjs` puts both waters on one list of pairs and reads the classical coefficient of each, and the
   count's first order for travel and for the turnings.
+- `heavy_pair.mjs` walks two rigid waters in imaginary time under the module's pair energy and reads the depth.
+- Cold columns of ice at 30 K at six sides give the lattice at rest and its half quanta, and a parabola the least.
+- The electrons' lag is the leading session's on trial for light water, halved for the heavy.
 - `heavy_read.mjs` forms the table.
 
 **The differences.** `d` is the heavy liquid's free energy beside its steam less the light one's, a molecule.
@@ -71,10 +74,11 @@ with each row's error and its parts apart.
 | H4 the masses | the row 16, 2, 2; the count's and the virial's moments within 1e-9 and 1e-6 of the gate's own |
 | H5 known levels | springs within 1e-9 hartree and Morse's level within 1e-7 at twice the mass |
 | H6 the pushes | the count's first order within 4% of the gate's own from the forces; the recount within 1e-9 kT |
+| H7 the pair's walk | at 100 times the masses, within 3 cm⁻¹ and 3 errors of the well less its half quanta |
 
 Planted faults, `plants_heavy.mjs`: the arms at hydrogen's mass; the deuteron at 3; site 1 at 1; site 2 by the count;
 the (Z, A) kept; the light numbers in the heavy walk; the light record in the heavy pulls; travel taken three times;
-the virial's heavy water with the light masses.
+the virial's heavy water with the light masses; the pair's walk with the turnings left out.
 
 ## 6. Numbers nobody has read
 Each is a first reading. The bar is issue #550's rule on the steams' pressures, set by the research lead. This
@@ -88,10 +92,13 @@ build sets no bar of its own on a sealed number and moves nothing by a reading.
 | the shift of melting | ice and liquid counted where the heavy ice melts |
 | the density at 300 K | boxes at two densities under the heavy count |
 | the second virial coefficient at 423 K | the count past first order on the pair |
+| the lone pair's depth with all its motion | the pair's walk on the leading machine's method |
+| ice at 0 K, energy and volume a molecule | the lattice's own springs in the place of the cold walk's spectrum |
 
 ## 7. Tasks
 1. The forks, the chain, the referee, the pins.
 2. The walk and virial hosts.
 3. The gate and its plants.
 4. The walks: 4 seeds at 300 K, 3 at 350 K, 3 at 260 K, 2 of ice at 240 K, light and heavy; slabs of 3 and 10 cells.
-5. The table, `water_runs/heavy/REPORT.md`.
+5. The pair's walk, the cold columns of ice, the lag: the leading session's three rows.
+6. The table, `water_runs/heavy/REPORT.md`.

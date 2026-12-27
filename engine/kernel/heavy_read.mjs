@@ -223,6 +223,28 @@ if (zero.h && zero.d) {
   table.zero = zero;
 }
 
+// ---- the faces' part of the arms' words in boiling and in melting ------------------------------------------------
+// The liquid's words at no faces over the 5 cells' are one scale, read at 300 K. Ice's are another, read on the cold
+// columns of 3, 5 and 10 cells at 22.3 A. Each scale is put on its words at every temperature.
+{
+  const cool = ['z223s_1', 'z223_1', 'z223b_1'].map((nm) => { const [h, d] = [read(nm, 'h'), read(nm, 'd')];
+    return h && d ? 0.5 * (h.other - d.other) : null; });
+  if (table.depth && table.boiling && table.melting && cool.every((x) => x !== null)) {
+    const xs = [1 / 3, 1 / 5, 1 / 10], mx = mean(xs), my = mean(cool);
+    const slope = xs.reduce((a, x, i) => a + ((x - mx) * (cool[i] - my)), 0)
+      / xs.reduce((a, x) => a + ((x - mx) ** 2), 0);
+    const wet = table.depth.end / mean(L300.arms), dry = (my - (slope * mx)) / cool[1];
+    const boil = table.boiling.shift + ((wet - 1) * table.boiling.parts.arms);
+    const m = table.melting, melt = m.shift + ((((wet - 1) * m.liquid.arms[0]) - ((dry - 1) * m.ice.arms[0]))
+      * (MELTS / HEAT_M));
+    say(`the faces in the arms' words: the liquid's words at no faces are ${wet.toFixed(3)} of the 5 cells', and `
+      + `cold ice's ${dry.toFixed(3)} (3, 5, 10 cells: ${cool.map((x) => x.toFixed(3)).join(', ')} kJ/mol); with `
+      + 'those '
+      + `scales boiling moves ${boil.toFixed(2)} K and melting ${melt.toFixed(1)} K`);
+    table.faces = { wet, dry, boiling: boil, melting: melt };
+  }
+}
+
 // ---- the lone pair's depth ----------------------------------------------------------------------------------------
 const pairOf = (nm) => { const f = join(here, 'water_runs', 'heavy', 'pair', `${nm}.json`);
   return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null; };
@@ -269,6 +291,9 @@ const bondOf = (v) => Math.cbrt((3 * Math.sqrt(3) * v) / 8);   // ice's oxygens 
   if (table.depth) say(`  the same on the line to no faces: ${table.depth.together.toFixed(3)} and `
     + `${(table.depth.together + liq).toFixed(3)}; the pressures ${table.depth.ratio.toFixed(3)} and `
     + `${Math.exp((table.depth.together + liq) / (R * 300)).toFixed(3)}`);
+  if (table.faces) say(`  at no faces: boiling ${(table.faces.boiling - ((liq * BOILS) / HEAT_B)).toFixed(2)} K and `
+    + 'melting '
+    + `${(table.faces.melting + (((liq - ice) * MELTS) / HEAT_M)).toFixed(1)} K with it`);
   if (table.boiling) say(`  boiling: ${table.boiling.shift.toFixed(2)} K without it and `
     + `${(table.boiling.shift - ((liq * BOILS) / HEAT_B)).toFixed(2)} K with it`);
   if (table.melting) say(`  melting: ${table.melting.shift.toFixed(1)} K without it and `

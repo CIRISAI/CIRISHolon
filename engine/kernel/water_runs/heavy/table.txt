@@ -1,12 +1,53 @@
-the liquid at 300 K, 2 seeds, past 20 ps, kJ/mol a molecule:
-  the count beside the lone molecule, frequencies put right: light 2.921 ± 0.001, heavy 1.559 ± 0.001
-  the same as read at 5 fs: light 3.039 ± 0.001, heavy 1.590 ± 0.001; with the step's 0.95: light 2.887, heavy 1.510
-  heavy less light, frequencies put right: travel -0.038 ± 0.000, the turnings -1.352 ± 0.002, the free turning's part taken off 0.029 ± 0.000; the count -1.361 ± 0.002
-  heavy less light, the count as read -1.449 ± 0.002; with the step's 0.95 -1.377; with 0.88 of it, the step's and the far end's, -1.275
-  the arms' words: 0.699 ± 0.001 (from the light walk 0.715 ± 0.000, from the heavy walk 0.684 ± 0.002)
-  together and the steams' pressures, heavy over light: as read -0.750 and 0.740; with 0.95 -0.678 and 0.762; frequencies put right -0.662 ± 0.003 and 0.767 ± 0.001; with 0.88 -0.576 and 0.794
-  the density: light 1.0122 ± 0.0031, heavy 1.0007 ± 0.0033 in the light water's g/cm3 (18.015 u a molecule); heavy less light -1.13 ± 0.03% in molecules a volume; the heavy law's push on the slab's sides less the light law's 76 ± 0 MPa at the light walk's places and 71 ± 0 MPa at the heavy walk's
-the liquid at 350 K: no pair of walks has ended
-the liquid at 260 K: no pair of walks has ended
-ice at 240 K: no pair of walks has ended
-the density at 300 K: the arms' words move it -1.13 ± 0.03% in molecules a volume; the heavy count's first order is 0.499 ± 0.000 of the light one's, and the light count takes 2% off the density, so by that scale the heavy count takes 1.00% off and gives back 1.00%
+the liquid at 300 K, 4 seeds, past 20 ps, kJ/mol a molecule:
+  the count beside the lone molecule, frequencies put right: light 2.921 ± 0.005, heavy 1.561 ± 0.001
+  the same as read at 5 fs: light 3.040 ± 0.005, heavy 1.592 ± 0.001; with the step's 0.95: light 2.888, heavy 1.512
+  heavy less light, frequencies put right: travel -0.038 ± 0.001, the turnings -1.351 ± 0.005, the free turning's part taken off 0.029 ± 0.000; the count -1.360 ± 0.006
+  heavy less light, the count as read -1.448 ± 0.006; with the step's 0.95 -1.376; with 0.88 of it, the step's and the far end's, -1.274
+  the arms' words: 0.700 ± 0.001 (from the light walk 0.715 ± 0.001, from the heavy walk 0.685 ± 0.001)
+  together and the steams' pressures, heavy over light: as read -0.748 and 0.741; with 0.95 -0.676 and 0.763; frequencies put right -0.660 ± 0.005 and 0.767 ± 0.002; with 0.88 -0.574 and 0.794
+  the density: light 1.0100 ± 0.0020, heavy 1.0011 ± 0.0015 in the light water's g/cm3 (18.015 u a molecule); heavy less light -0.89 ± 0.15% in molecules a volume; the heavy law's push on the slab's sides less the light law's 76 ± 0 MPa at the light walk's places and 71 ± 0 MPa at the heavy walk's
+the liquid at 350 K, 3 seeds, past 20 ps, kJ/mol a molecule:
+  the count beside the lone molecule, frequencies put right: light 2.215 ± 0.002, heavy 1.174 ± 0.004
+  the same as read at 5 fs: light 2.302 ± 0.002, heavy 1.197 ± 0.004; with the step's 0.95: light 2.187, heavy 1.137
+  heavy less light, frequencies put right: travel -0.029 ± 0.001, the turnings -1.041 ± 0.002, the free turning's part taken off 0.029 ± 0.000; the count -1.041 ± 0.003
+  heavy less light, the count as read -1.105 ± 0.003; with the step's 0.95 -1.050; with 0.88 of it, the step's and the far end's, -0.973
+  the arms' words: 0.604 ± 0.000 (from the light walk 0.617 ± 0.000, from the heavy walk 0.591 ± 0.000)
+  together and the steams' pressures, heavy over light: as read -0.501 and 0.842; with 0.95 -0.446 and 0.858; frequencies put right -0.436 ± 0.003 and 0.861 ± 0.001; with 0.88 -0.368 and 0.881
+  the density: light 0.9890 ± 0.0009, heavy 0.9784 ± 0.0009 in the light water's g/cm3 (18.015 u a molecule); heavy less light -1.08 ± 0.04% in molecules a volume; the heavy law's push on the slab's sides less the light law's 62 ± 0 MPa at the light walk's places and 58 ± 0 MPa at the heavy walk's
+the liquid at 260 K, 3 seeds, past 20 ps, kJ/mol a molecule:
+  the count beside the lone molecule, frequencies put right: light 3.717 ± 0.003, heavy 2.002 ± 0.002
+  the same as read at 5 fs: light 3.872 ± 0.003, heavy 2.043 ± 0.003; with the step's 0.95: light 3.678, heavy 1.940
+  heavy less light, frequencies put right: travel -0.050 ± 0.000, the turnings -1.694 ± 0.001, the free turning's part taken off 0.029 ± 0.000; the count -1.715 ± 0.001
+  heavy less light, the count as read -1.829 ± 0.001; with the step's 0.95 -1.738; with 0.88 of it, the step's and the far end's, -1.610
+  the arms' words: 0.785 ± 0.002 (from the light walk 0.803 ± 0.002, from the heavy walk 0.767 ± 0.002)
+  together and the steams' pressures, heavy over light: as read -1.044 and 0.617; with 0.95 -0.953 and 0.644; frequencies put right -0.930 ± 0.001 and 0.650 ± 0.000; with 0.88 -0.825 and 0.683
+  the density: light 0.9984 ± 0.0062, heavy 0.9939 ± 0.0012 in the light water's g/cm3 (18.015 u a molecule); heavy less light -0.45 ± 0.57% in molecules a volume; the heavy law's push on the slab's sides less the light law's 86 ± 1 MPa at the light walk's places and 82 ± 0 MPa at the heavy walk's
+ice at 240 K, 2 seeds, past 20 ps, kJ/mol a molecule:
+  the count beside the lone molecule, frequencies put right: light 4.912 ± 0.003, heavy 2.749 ± 0.005
+  the same as read at 5 fs: light 5.138 ± 0.003, heavy 2.812 ± 0.004; with the step's 0.95: light 4.881, heavy 2.671
+  heavy less light, frequencies put right: travel -0.056 ± 0.004, the turnings -2.136 ± 0.003, the free turning's part taken off 0.029 ± 0.000; the count -2.163 ± 0.008
+  heavy less light, the count as read -2.327 ± 0.007; with the step's 0.95 -2.210; with 0.88 of it, the step's and the far end's, -2.048
+  the arms' words: 0.974 ± 0.001 (from the light walk 0.988 ± 0.001, from the heavy walk 0.961 ± 0.002)
+  together and the steams' pressures, heavy over light: as read -1.352 and 0.508; with 0.95 -1.236 and 0.538; frequencies put right -1.189 ± 0.007 and 0.551 ± 0.002; with 0.88 -1.073 and 0.584
+  the density: light 0.9302 ± 0.0001, heavy 0.9240 ± 0.0001 in the light water's g/cm3 (18.015 u a molecule); heavy less light -0.67 ± 0.01% in molecules a volume; the heavy law's push on the slab's sides less the light law's 102 ± 0 MPa at the light walk's places and 98 ± 0 MPa at the heavy walk's
+boiling at one atmosphere: the light water boils at 365.8 K with 38.7 kJ/mol; along the line through 300 K and 350 K the difference there is -0.366 ± 0.003 kJ/mol, so the heavy water boils 3.46 ± 0.03 K from the light: travel 0.24, the turnings 8.91, the free turning's part -0.28, the arms' words -5.42
+melting: the light ice melts at 253 K with 5.58 kJ/mol; there the liquid's difference less ice's is 0.142 ± 0.005 kJ/mol, so the heavy ice melts 6.4 ± 0.2 K from the light: travel 0.1 ± 0.1, the turnings 14.3 ± 0.2, the arms' words -7.9 ± 0.1
+  ice at 253 K, heavy less light, kJ/mol: travel -0.054 ± 0.002, the turnings -2.068 ± 0.003, the arms' words 0.974 ± 0.001; the liquid there: travel -0.052 ± 0.000, the turnings -1.754 ± 0.001, the arms' words 0.800 ± 0.002
+the density at 300 K: the arms' words move it -0.89 ± 0.15% in molecules a volume; the heavy count's first order is 0.500 ± 0.001 of the light one's, and the light count takes 2% off the density, so by that scale the heavy count takes 1.00% off and gives back 1.00%
+the arms' words by the slab's depth at 300 K, kJ/mol: 3 cells 0.664, 5 cells 0.700, 10 cells 0.726; the line's end at no faces 0.752, the three within 0.000 of the line; with it the liquid's difference is -0.608 kJ/mol and the steams' pressures stand at 0.784
+light ice at 0 K: the lattice at rest -63.02 kJ/mol at 30.80 A3 a molecule; with half a quantum in each rigid mode -44.25 kJ/mol at 31.04 A3; the half quanta near there: travel 3.89, the turnings 14.87 kJ/mol; the faces' step -2.22 kJ/mol (3, 5, 10 cells: -59.25, -60.66, -61.81); the parabolas within 0.003 and 0.025 kJ/mol of the 6 sides
+heavy ice at 0 K: the lattice at rest -61.70 kJ/mol at 31.11 A3 a molecule; with half a quantum in each rigid mode -47.73 kJ/mol at 31.57 A3; the half quanta near there: travel 3.53, the turnings 10.35 kJ/mol; the faces' step -2.16 kJ/mol (3, 5, 10 cells: -58.08, -59.45, -60.56); the parabolas within 0.002 and 0.018 kJ/mol of the 6 sides
+ice at 0 K, heavy less light: the energy -3.48 kJ/mol a molecule (the lattice at rest 1.32, travel -0.35, the turnings -4.52); the volume 0.53 A3 a molecule, 1.72% (the lattice at rest 0.30 A3)
+the faces in the arms' words: the liquid's words at no faces are 1.075 of the 5 cells', and cold ice's 1.055 (3, 5, 10 cells: 1.149, 1.187, 1.223 kJ/mol); with those scales boiling moves 3.05 K and melting 6.7 K
+the lone light pair: the well 1800.3 cm-1 at 2.908 A; less its springs' half quanta 990.5; the depth with all its motion 1109.5 ± 0.6 at 0.0005 ps a step and 1105.4 ± 0.3 at 0.00025; at no step 1101.3 ± 0.9 cm-1
+the lone heavy pair: the well 1783.6 cm-1 at 2.910 A; less its springs' half quanta 1182.8; the depth with all its motion 1246.4 ± 0.4 at 0.0005 ps a step and 1243.6 ± 0.5 at 0.00025; at no step 1240.7 ± 1.0 cm-1
+the lone pair, heavy less light: 139.5 ± 1.3 cm-1 (the wells -16.7, the arms' words alone)
+the electrons' lag, heavy less light, kJ/mol a molecule: the liquid 0.060; ice 0.073, two bonded pairs at 2.722 A
+  the liquid beside steam at 300 K: -0.660 without it and -0.600 with it; the steams' pressures 0.767 and 0.786
+  the same on the line to no faces: -0.608 and -0.548; the pressures 0.784 and 0.803
+  at no faces: boiling 2.48 K and melting 6.1 K with it
+  boiling: 3.46 K without it and 2.89 K with it
+  melting: 6.4 K without it and 5.8 K with it
+  ice at 0 K: light -44.25 and -44.39, heavy -47.73 and -47.80 kJ/mol
+  the lone light pair: 1101.3 cm-1 without it and 1105.9 with it, 4.7 cm-1 at the well's 2.908 A
+  the lone heavy pair: 1240.7 cm-1 without it and 1243.1 with it, 2.3 cm-1 at the well's 2.910 A

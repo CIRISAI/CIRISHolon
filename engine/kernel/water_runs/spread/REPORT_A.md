@@ -156,9 +156,9 @@ set a group's walks apart; a classical group needs HOT.
 
 | group | walks, hot ps | density, g/cm3 | energy, kJ/mol | four heats, K | V_s - V, kJ/mol |
 |---|---|---|---|---|---|
-| liquid/sl300 coins | 4: 10 to 13 | 0.9960±0.0034 | -47.262±0.064 | 300.02 299.96 300.03 299.97 | 2.710±0.004 |
+| liquid/sl300 coins | 4: 10-13 | 0.9960±0.0034 | -47.262±0.064 | 300.02 299.96 300.03 299.97 | 2.710±0.004 |
 | liquid3/sl300 three | 2: 10, 11 | 0.9952±0.0029 | -47.309±0.063 | 300.00 300.18 299.97 299.82 | 2.697±0.005 |
-| liquid/cl300 classical | 4: 10 to 13 | 1.0067±0.0007 | -51.795±0.085 | 299.98 300.12 299.91 299.99 | 3.383±0.007 |
+| liquid/cl300 classical | 4: 10-13 | 1.0067±0.0007 | -51.795±0.085 | 299.98 300.12 299.91 299.99 | 3.383±0.007 |
 | liquid_seed/sl300 coins | 3: all 10 | 0.9912±0.0009 | -47.376±0.030 | 299.99 300.13 299.95 299.98 | 2.717±0.004 |
 
 Each walk's own means, density in g/cm3 and energy in kJ/mol:

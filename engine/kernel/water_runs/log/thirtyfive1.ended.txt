@@ -1,0 +1,13 @@
+exit 0: bash water_runs/sheet7/pass.sh 1
+exit 0: until [ -f /tmp/passed7 ]; do sleep 5; done; FAR=$PWD/water_runs/fresh node water_runs/fresh/solve.mjs water_runs/fresh/fresh_pairs.json water_runs/fresh/solved_2.jsonl 2/12
+exit 0: FAR=$PWD/water_runs/fresh node water_runs/fresh/solve.mjs water_runs/fresh/fresh_pairs.json water_runs/fresh/solved_4.jsonl 4/12
+exit 0: until [ -f /tmp/passed7 ]; do sleep 5; done; FAR=$PWD/water_runs/fresh node water_runs/fresh/solve.mjs water_runs/fresh/fresh_pairs.json water_runs/fresh/solved_1.jsonl 1/12
+exit 0: until [ -f /tmp/passed7 ]; do sleep 5; done; FAR=$PWD/water_runs/fresh node water_runs/fresh/solve.mjs water_runs/fresh/fresh_pairs.json water_runs/fresh/solved_3.jsonl 3/12
+exit 0: node run4l.mjs pairs 1/12 --places water_runs/fresh/fresh_pairs.json --runs water_runs/fresh/limit
+exit 0: node run4l.mjs pairs 3/12 --places water_runs/fresh/fresh_pairs.json --runs water_runs/fresh/limit
+exit 0: node run4l.mjs pairs 2/12 --places water_runs/fresh/fresh_pairs.json --runs water_runs/fresh/limit
+exit 0: node run4l.mjs pairs 4/12 --places water_runs/fresh/fresh_pairs.json --runs water_runs/fresh/limit
+exit 0: node run4l.mjs thirds 4/12 --places water_runs/fresh/fresh_thirds.json --runs water_runs/fresh/thirds
+exit 0: node run4l.mjs thirds 2/12 --places water_runs/fresh/fresh_thirds.json --runs water_runs/fresh/thirds
+exit 0: node run4l.mjs thirds 1/12 --places water_runs/fresh/fresh_thirds.json --runs water_runs/fresh/thirds
+exit 0: node run4l.mjs thirds 3/12 --places water_runs/fresh/fresh_thirds.json --runs water_runs/fresh/thirds

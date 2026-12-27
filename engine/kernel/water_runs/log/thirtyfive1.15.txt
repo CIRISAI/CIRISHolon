@@ -1,0 +1,2 @@
+S4h pairs 2/12: 20 of 20 to solve
+pairs 1 of 20: 2.689 angstrom, -14.655 at the limit, 0.085 from LIMIT.md's, -15.265 by the cubes as solved kJ/mol; 74.9 s

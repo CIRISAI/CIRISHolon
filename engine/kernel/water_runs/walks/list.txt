@@ -38,3 +38,10 @@ l7_ice200_s2230_sp|node spread_l.mjs l7_ice200_s2230_sp sp 200 30 --law 7 --ice 
 l7_ice200_s2230_cl|node spread_l.mjs l7_ice200_s2230_cl cl 200 30 --law 7 --ice 22.30 --tune 3
 l7_ice200_s2245_sp|node spread_l.mjs l7_ice200_s2245_sp sp 200 30 --law 7 --ice 22.45 --tune 3
 l7_ice200_s2245_cl|node spread_l.mjs l7_ice200_s2245_cl cl 200 30 --law 7 --ice 22.45 --tune 3
+# task 2, more seeds: the two rings of eight differ by 3.8 of their own errors
+q_liq300_p8_3|node ring.mjs q_liq300_p8_3 8 300 50 --law q --settle 10 --seed 3
+q_liq300_p8_4|node ring.mjs q_liq300_p8_4 8 300 50 --law q --settle 10 --seed 4
+q_liq300_p8_5|node ring.mjs q_liq300_p8_5 8 300 50 --law q --settle 10 --seed 5
+q_liq300_p8_6|node ring.mjs q_liq300_p8_6 8 300 50 --law q --settle 10 --seed 6
+q_liq300_p4_2|node ring.mjs q_liq300_p4_2 4 300 50 --law q --settle 10 --seed 2
+q_liq300_p4_3|node ring.mjs q_liq300_p4_3 4 300 50 --law q --settle 10 --seed 3

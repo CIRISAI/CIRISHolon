@@ -43,9 +43,34 @@ The published ice (TIP4PQ/2005) at 240 K, side 22.0 A, 5 ps of settling and 20 p
 - The spread walk's energy repeats with the widths heard: -54.985 against -55.034, 1.2 of the two errors together.
   With the widths as laid it reads 1.13 kJ/mol higher, so the known row is of the heard widths, and every walk of
   law 7 below takes `--tune 3`.
-- The density where nothing pushes waits for the walks at sides 22.08 and 22.16 A, which are in the list.
+- The density where nothing pushes. The heard walk at three sides (`q_ice240_s220_spt`, `q_ice240_s2208_spt`,
+  `q_ice240_s2216_spt`: 22.00, 22.08 and 22.16 A) reads 0.9324, 0.9295 and 0.9269 g/cm3 at pushes of 91 +- 12,
+  48 +- 8 and 0 +- 7 MPa. The straight line through them reads 0.9268 +- 0.0011 g/cm3 and -54.871 +- 0.029 kJ/mol
+  at no push (`node table.mjs q_ice`). The known row is 0.9251 +- 0.0006: the two differ by 0.0017, 1.4 of the two
+  errors together. The classical walk at no push is 0.9520 - 0.0004 = 0.9516, so the spread takes off 2.61 +- 0.13 %
+  where the rings carried to all copies take off 2.87 +- 0.15 (eight) and 2.97 +- 0.14 (four).
 - The planted fault is caught. Under one side's push the turnings stand at 922, 645 and 652 K in a bath of 240 K,
   the energy reads 19.5 kJ/mol higher and the density 0.9 % higher than the spread walk's.
+
+## Task 2: the referee on the published liquid at 300 K
+
+Rings of P copies, 600 waters in the slab of side 29.5 A, 10 ps of settling and 40 ps, `ring.mjs --law q`.
+
+| walk | copies | seed | g/cm3 | potential, kJ/mol | the nuclei's motion, kJ/mol |
+|---|---|---|---|---|---|
+| `q_liq300_p1_a` | 1 | 1 | 1.0029 +- 0.0045 | -51.956 +- 0.063 | 7.483 |
+| `q_liq300_p4_a` | 4 | 1 | 0.9945 +- 0.0041 | -47.946 +- 0.040 | 9.473 +- 0.016 |
+| `q_liq300_p8_a` | 8 | 1 | 0.9964 +- 0.0078 | -47.181 +- 0.024 | 9.556 +- 0.032 |
+| `q_liq300_p8_b` | 8 | 2 | 0.9982 +- 0.0083 | -47.426 +- 0.059 | 9.645 +- 0.037 |
+
+- The two rings of eight differ by 0.245 kJ/mol, 3.8 of their own errors together: five blocks of 8 ps do not hold
+  the liquid's slow motion. By the two seeds' own scatter the ring of eight reads -47.30 +- 0.12 kJ/mol and
+  0.9973 +- 0.0009 g/cm3.
+- **The bar of +- 0.08 kJ/mol is missed at two seeds.** Four more seeds of eight copies and two of four are in the
+  list (`q_liq300_p8_3` to `_6`, `q_liq300_p4_2`, `_3`); six seeds at this scatter give +- 0.07.
+- At this writing the ring of eight stands 0.05 +- 0.12 kJ/mol over the spread walk's -47.35 +- 0.03, and the
+  density 0.9973 beside the spread walk's 0.997 +- 0.004. Carried to all copies by one over P squared from four and
+  eight, the energy is -47.09 +- 0.17.
 
 ## Task 6: the way a few lone waters are read
 `cluster.mjs` and `lowest.mjs` read K lone waters by the walk's own pass: the column is laid at side 60 A, the

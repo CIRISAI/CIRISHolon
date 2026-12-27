@@ -5,3 +5,5 @@ the list: 2288 solves to go, 32 stand
 20 solves ended, 2265 to go
 40 solves ended, 2245 to go
 60 solves ended, 2225 to go
+80 solves ended, 2205 to go
+100 solves ended, 2185 to go

@@ -1,1 +1,5 @@
 S4h far 2/3: 13 of 13 to solve
+far 1 of 13: 9.525 angstrom, 0.081 at the limit, 0.001 from LIMIT.md's, 0.082 by the cubes as solved kJ/mol; 59.7 s
+far 2 of 13: 9.525 angstrom, -0.322 at the limit, -0.002 from LIMIT.md's, -0.322 by the cubes as solved kJ/mol; 59.7 s
+far 3 of 13: 9.525 angstrom, 0.078 at the limit, 0.001 from LIMIT.md's, 0.078 by the cubes as solved kJ/mol; 59.8 s
+far 4 of 13: 9.525 angstrom, -0.313 at the limit, -0.004 from LIMIT.md's, -0.313 by the cubes as solved kJ/mol; 60.5 s

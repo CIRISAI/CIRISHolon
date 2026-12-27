@@ -67,9 +67,11 @@ kJ/mol off the energy, and the walk does not hold it. The same programs walk a p
 
 **What closes it, on trial.** The pairs' limit is the largest piece. Put right by W11, it takes the slab from 1.023 ±
 0.002 to 0.998 ± 0.001 g/cm³. With every piece of W6 to W15 laid, ten walks read 1.010 ± 0.001 g/cm³ and −45.05 ± 0.02
-kJ/mol. Two things are not counted in that. A slab this thin reads 0.3 to 0.6% under the bulk. The nuclei's motion
-takes 1.0 to 1.5% off, by a published model of water made to be walked with it. No piece moves toward measured water,
-and none of them walks in the kernel before the law's next edition.
+kJ/mol. All of these walks look at W14's three-water part every 10 fs, and at that beat the trial law gains 0.5 kJ/mol
+a molecule a ps when it walks free; the bath takes it out. Every 5 fs, the beat that the kernel's own clock picks, the
+law is level, and the walks are run again at it. Two things are not counted in the numbers. A slab this thin reads 0.3
+to 0.6% under the bulk. The nuclei's motion takes 1.0 to 1.5% off, by a published model of water made to be walked
+with it. No piece moves toward measured water, and none of them walks in the kernel before the law's next edition.
 
 **The same pair holds steam**, on trial. Its second virial coefficient, the nuclei's motion counted to first order, is
 within 3% of real steam's from 400 to 800 K.

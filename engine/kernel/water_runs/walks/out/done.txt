@@ -4,3 +4,6 @@ q_ice240_s220_sp
 q_ice240_s220_spt
 q_liq300_p1_a
 q_liq300_p4_a
+q_ice240_s2208_spt
+q_ice240_s2216_spt
+q_liq300_p8_a

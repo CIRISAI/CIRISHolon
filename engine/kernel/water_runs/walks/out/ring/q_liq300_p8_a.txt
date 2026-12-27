@@ -32,3 +32,22 @@
   31.0 ps  0.9991 g/cm3  U -47.038  K 9.685 kJ/mol  speeds 295.0 K  the H's spread 0.0783 A, the centre's 0.02693  push -116.6 MPa  1243 s
   32.0 ps  1.0171 g/cm3  U -47.396  K 9.688 kJ/mol  speeds 296.2 K  the H's spread 0.0777 A, the centre's 0.02692  push -25.5 MPa  1286 s
   33.0 ps  1.0225 g/cm3  U -47.199  K 9.847 kJ/mol  speeds 294.9 K  the H's spread 0.0783 A, the centre's 0.02684  push 27.7 MPa  1325 s
+  34.0 ps  1.0066 g/cm3  U -47.452  K 9.465 kJ/mol  speeds 296.8 K  the H's spread 0.0780 A, the centre's 0.02709  push -39.4 MPa  1366 s
+  35.0 ps  1.0009 g/cm3  U -47.141  K 9.157 kJ/mol  speeds 299.1 K  the H's spread 0.0785 A, the centre's 0.02708  push -111.3 MPa  1402 s
+  36.0 ps  0.9922 g/cm3  U -46.922  K 9.638 kJ/mol  speeds 296.2 K  the H's spread 0.0784 A, the centre's 0.02678  push -73.4 MPa  1439 s
+  37.0 ps  1.0031 g/cm3  U -46.948  K 9.662 kJ/mol  speeds 296.1 K  the H's spread 0.0786 A, the centre's 0.02681  push -16.7 MPa  1472 s
+  38.0 ps  1.0063 g/cm3  U -47.071  K 9.817 kJ/mol  speeds 294.7 K  the H's spread 0.0792 A, the centre's 0.02673  push -103.3 MPa  1511 s
+  39.0 ps  1.0013 g/cm3  U -47.466  K 9.590 kJ/mol  speeds 295.0 K  the H's spread 0.0779 A, the centre's 0.02698  push -68.6 MPa  1548 s
+  40.0 ps  1.0035 g/cm3  U -47.302  K 9.633 kJ/mol  speeds 295.7 K  the H's spread 0.0786 A, the centre's 0.02702  push -75.4 MPa  1585 s
+  41.0 ps  1.0132 g/cm3  U -47.259  K 9.486 kJ/mol  speeds 297.2 K  the H's spread 0.0785 A, the centre's 0.02718  push -78.9 MPa  1620 s
+  42.0 ps  1.0125 g/cm3  U -47.280  K 9.606 kJ/mol  speeds 296.3 K  the H's spread 0.0786 A, the centre's 0.02699  push -103.5 MPa  1657 s
+  43.0 ps  1.0063 g/cm3  U -47.078  K 9.678 kJ/mol  speeds 295.6 K  the H's spread 0.0784 A, the centre's 0.02688  push -58.1 MPa  1692 s
+  44.0 ps  1.0152 g/cm3  U -47.118  K 9.728 kJ/mol  speeds 296.4 K  the H's spread 0.0782 A, the centre's 0.02712  push 46.7 MPa  1727 s
+  45.0 ps  0.9805 g/cm3  U -47.049  K 9.488 kJ/mol  speeds 297.4 K  the H's spread 0.0785 A, the centre's 0.02706  push -100.3 MPa  1762 s
+  46.0 ps  0.9811 g/cm3  U -47.150  K 9.513 kJ/mol  speeds 296.7 K  the H's spread 0.0788 A, the centre's 0.02710  push -118.3 MPa  1798 s
+  47.0 ps  1.0100 g/cm3  U -47.349  K 9.450 kJ/mol  speeds 297.3 K  the H's spread 0.0788 A, the centre's 0.02701  push -55.3 MPa  1834 s
+  48.0 ps  1.0107 g/cm3  U -47.373  K 9.561 kJ/mol  speeds 296.7 K  the H's spread 0.0791 A, the centre's 0.02689  push -105.5 MPa  1873 s
+  49.0 ps  1.0032 g/cm3  U -47.166  K 9.877 kJ/mol  speeds 295.0 K  the H's spread 0.0786 A, the centre's 0.02701  push -78.2 MPa  1911 s
+  50.0 ps  1.0066 g/cm3  U -47.495  K 9.302 kJ/mol  speeds 296.9 K  the H's spread 0.0789 A, the centre's 0.02713  push -21.6 MPa  1947 s
+{"name":"q_liq300_p8_a","law":"q","P":8,"T":300,"side":29.5,"count":600,"ps":50,"settle":10,"rho":[0.9963747970313784,0.007799096799681301],"U":[-47.18077491576538,0.023990533200513194],"K":[9.55588226159259,0.031923753347517],"push":[-60.7653339281296,5.245656705679174],"cpu":1988.636699}
+ended

@@ -28,3 +28,24 @@ thirds 26 of 49: 6.501 angstrom, the third -0.1225, the field's -0.1128 kJ/mol; 
 thirds 27 of 49: 3.221 angstrom, the third -0.2607, the field's -0.2674 kJ/mol; 5.4 s
 thirds 28 of 49: 4.041 angstrom, the third 0.1522, the field's 0.1536 kJ/mol; 4.6 s
 thirds 29 of 49: 6.940 angstrom, the third 0.0098, the field's 0.0105 kJ/mol; 4.2 s
+thirds 30 of 49: 5.147 angstrom, the third 0.2891, the field's 0.2947 kJ/mol; 6.0 s
+thirds 31 of 49: 5.904 angstrom, the third -0.0457, the field's -0.0490 kJ/mol; 3.7 s
+thirds 32 of 49: 3.326 angstrom, the third 1.0706, the field's 1.0083 kJ/mol; 4.1 s
+thirds 33 of 49: 3.296 angstrom, the third 0.7864, the field's 0.8128 kJ/mol; 4.3 s
+thirds 34 of 49: 7.171 angstrom, the third 0.0167, the field's 0.0168 kJ/mol; 4.0 s
+thirds 35 of 49: 6.021 angstrom, the third 0.0020, the field's -0.0007 kJ/mol; 5.5 s
+thirds 36 of 49: 3.088 angstrom, the third 1.0611, the field's 0.8428 kJ/mol; 4.6 s
+thirds 37 of 49: 4.259 angstrom, the third -0.7116, the field's -0.7194 kJ/mol; 5.6 s
+thirds 38 of 49: 2.811 angstrom, the third -1.4967, the field's -1.4324 kJ/mol; 5.2 s
+thirds 39 of 49: 6.439 angstrom, the third 0.0043, the field's 0.0050 kJ/mol; 4.8 s
+thirds 40 of 49: 6.260 angstrom, the third -0.1082, the field's -0.0945 kJ/mol; 5.2 s
+thirds 41 of 49: 4.696 angstrom, the third 0.1541, the field's 0.1686 kJ/mol; 5.1 s
+thirds 42 of 49: 2.853 angstrom, the third -3.2857, the field's -3.1851 kJ/mol; 5.3 s
+thirds 43 of 49: 2.740 angstrom, the third -2.9183, the field's -3.1599 kJ/mol; 5.9 s
+thirds 44 of 49: 3.256 angstrom, the third 0.0061, the field's -0.1097 kJ/mol; 5.4 s
+thirds 45 of 49: 4.344 angstrom, the third -0.6598, the field's -0.6336 kJ/mol; 4.5 s
+thirds 46 of 49: 5.472 angstrom, the third 0.0730, the field's 0.0638 kJ/mol; 3.4 s
+thirds 47 of 49: 4.577 angstrom, the third 0.0014, the field's -0.0007 kJ/mol; 5.6 s
+thirds 48 of 49: 3.151 angstrom, the third -3.0072, the field's -3.0730 kJ/mol; 4.3 s
+thirds 49 of 49: 3.891 angstrom, the third 1.6969, the field's 1.6408 kJ/mol; 4.8 s
+S4l thirds 11/12: 49 solved, 0 refused

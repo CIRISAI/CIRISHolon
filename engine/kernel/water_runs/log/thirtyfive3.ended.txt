@@ -7,3 +7,7 @@ exit 0: node run4l.mjs pairs 10/12 --places water_runs/fresh/fresh_pairs.json --
 exit 0: node run4l.mjs pairs 9/12 --places water_runs/fresh/fresh_pairs.json --runs water_runs/fresh/limit
 exit 0: node run4l.mjs pairs 11/12 --places water_runs/fresh/fresh_pairs.json --runs water_runs/fresh/limit
 exit 0: node run4l.mjs pairs 12/12 --places water_runs/fresh/fresh_pairs.json --runs water_runs/fresh/limit
+exit 0: node run4l.mjs thirds 9/12 --places water_runs/fresh/fresh_thirds.json --runs water_runs/fresh/thirds
+exit 0: node run4l.mjs thirds 11/12 --places water_runs/fresh/fresh_thirds.json --runs water_runs/fresh/thirds
+exit 0: node run4l.mjs thirds 10/12 --places water_runs/fresh/fresh_thirds.json --runs water_runs/fresh/thirds
+exit 0: node run4l.mjs thirds 12/12 --places water_runs/fresh/fresh_thirds.json --runs water_runs/fresh/thirds

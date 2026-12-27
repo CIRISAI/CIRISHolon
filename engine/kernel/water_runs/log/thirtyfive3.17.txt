@@ -1,0 +1,6 @@
+S4h pairs 12/12: 20 of 20 to solve
+pairs 1 of 20: 2.557 angstrom, -8.528 at the limit, 0.272 from LIMIT.md's, -9.403 by the cubes as solved kJ/mol; 91.1 s
+pairs 2 of 20: 6.829 angstrom, -1.120 at the limit, -0.012 from LIMIT.md's, -1.129 by the cubes as solved kJ/mol; 76.6 s
+pairs 3 of 20: 2.741 angstrom, -15.275 at the limit, 0.136 from LIMIT.md's, -15.638 by the cubes as solved kJ/mol; 89.4 s
+pairs 4 of 20: 2.884 angstrom, -14.827 at the limit, 0.233 from LIMIT.md's, -15.234 by the cubes as solved kJ/mol; 78.8 s
+pairs 5 of 20: 2.695 angstrom, -15.495 at the limit, 0.157 from LIMIT.md's, -16.152 by the cubes as solved kJ/mol; 91.9 s

@@ -29,7 +29,8 @@
 The module is `kernel_s5g.wasm`, sha256 `5b2bbf2f6832b701cc588287ef78094376f7da54e5f7e879253d82b3d282eb5d`, on
 every walk of this report. The map is `map5g.json`, sha256
 `3c613bb409d61db52c2cdc0daf26f33c29be9677df2c781320648a2f0167316c`. No file of the tier is changed. The queues are
-`queue_a.sh` and `queue_a2.sh` under `water_runs/spread/`. Every walk is of 600 molecules at a step of 5 fs unless its row says otherwise.
+`queue_a.sh` and `queue_a2.sh` under `water_runs/spread/`. Every walk is of 600 molecules at a step of 5 fs
+unless its row says otherwise.
 
 ## A1. The referee and the host
 - The build `cargo build --release -p holon-kernel-ref --example pin5g --test kernel5g_ref` ends clean, with
@@ -155,10 +156,10 @@ set a group's walks apart; a classical group needs HOT.
 
 | group | walks, hot ps | density, g/cm3 | energy, kJ/mol | four heats, K | V_s - V, kJ/mol |
 |---|---|---|---|---|---|
-| liquid/sl300 coins | 4: 10, 11, 12, 13 | 0.9960±0.0034 | -47.262±0.064 | 300.02 299.96 300.03 299.97 | 2.710±0.004 |
-| liquid3/sl300 three values | 2: 10, 11 | 0.9952±0.0029 | -47.309±0.063 | 300.00 300.18 299.97 299.82 | 2.697±0.005 |
-| liquid/cl300 classical | 4: 10, 11, 12, 13 | 1.0067±0.0007 | -51.795±0.085 | 299.98 300.12 299.91 299.99 | 3.383±0.007 |
-| liquid_seed/sl300 coins | 3: 10, 10, 10 | 0.9912±0.0009 | -47.376±0.030 | 299.99 300.13 299.95 299.98 | 2.717±0.004 |
+| liquid/sl300 coins | 4: 10 to 13 | 0.9960±0.0034 | -47.262±0.064 | 300.02 299.96 300.03 299.97 | 2.710±0.004 |
+| liquid3/sl300 three | 2: 10, 11 | 0.9952±0.0029 | -47.309±0.063 | 300.00 300.18 299.97 299.82 | 2.697±0.005 |
+| liquid/cl300 classical | 4: 10 to 13 | 1.0067±0.0007 | -51.795±0.085 | 299.98 300.12 299.91 299.99 | 3.383±0.007 |
+| liquid_seed/sl300 coins | 3: all 10 | 0.9912±0.0009 | -47.376±0.030 | 299.99 300.13 299.95 299.98 | 2.717±0.004 |
 
 Each walk's own means, density in g/cm3 and energy in kJ/mol:
 - coins, slabs 1 to 4: 1.0032, -47.327; 0.9892, -47.072; 1.0004, -47.311; 0.9911, -47.338.

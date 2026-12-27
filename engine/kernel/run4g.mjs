@@ -107,68 +107,91 @@ if (what === 'pairs') {
     console.log(`${String(t.i).padStart(4)}  ${t.r.map((v) => v.toFixed(2)).join(' ')}  ${say.join('   ')}`);
   }
 } else if (what === 'fit') {
-  // The form (LAG.md, part 6): the pair's part is a sum over the sites of the two waters, one falling term a kind
-  // of site pair, a exp(-k (r - 2)), r in A, apart for the oxygens' squares (over twice 16 u) and for the
-  // hydrogens' (over twice 1 u). Six strengths by least squares at each draw of the three rates, the rates by a
-  // walk downhill, and ten folds say what the form leaves out. s4g_runs/form.json holds it.
+  // The form (LAG.md, part 6): the pair's part is a sum over the sites of the two waters. A kind of site pair,
+  // oxygen with oxygen, oxygen with hydrogen, hydrogen with hydrogen, has one falling term, a exp(-k (r - 2)), and
+  // one far term, b / r, r in A. The oxygens' squares (over twice 16 u) and the hydrogens' (over twice 1 u) are
+  // formed apart, so a mass is put in after. Six strengths by least squares at each draw of the three rates, the
+  // rates by a walk downhill on what ten folds leave out, a pair whole in one fold by its place in the file.
+  // s4g_runs/form.json holds the form and, by shell of the oxygens' distance, what the folds leave: the mean and
+  // the rms over the shell's pairs.
   const KJ = 2625.4996394799, U = 1822.888486209, rows = lines(join(out, 'pairs_1.jsonl'));
   const part = (p, heavy) => KJ * ['33', '31', '32'].reduce((s, k, j) => s + ((j ? -1 : 1)
     * p[k].reduce((t, x, m) => t + ((m % 3 === 0) === heavy ? x / (2.0 * U * (heavy ? 16.0 : 1.0)) : 0.0), 0.0)), 0.0);
-  const KINDS = [[0, 0], [0, 1], [1, 1]];   // oxygen with oxygen, oxygen with hydrogen, hydrogen with hydrogen
-  const sums = (x, k) => KINDS.map(([a, b], q) => {
-    let s = 0.0;
-    for (let i = 0; i < 3; i++) for (let j = 3; j < 6; j++) {
-      if ([Math.min(i % 3 ? 1 : 0, j % 3 ? 1 : 0), Math.max(i % 3 ? 1 : 0, j % 3 ? 1 : 0)].join() !== [a, b].join()) continue;
-      const r = Math.hypot(x[3 * i] - x[3 * j], x[3 * i + 1] - x[3 * j + 1], x[3 * i + 2] - x[3 * j + 2]) * BOHR;
-      s += Math.exp(-k[q] * (r - 2.0));
+  const D = rows.map(({ x }) => {
+    const d = [[], [], []];
+    for (let i = 0; i < 3; i++) {
+      for (let j = 3; j < 6; j++) {
+        d[(i % 3 ? 1 : 0) + (j % 3 ? 1 : 0)].push(Math.hypot(x[3 * i] - x[3 * j], x[(3 * i) + 1] - x[(3 * j) + 1],
+          x[(3 * i) + 2] - x[(3 * j) + 2]) * BOHR);
+      }
     }
-    return s;
+    return d;
   });
-  const solve3 = (A, b) => {   // three unknowns by elimination with the greatest pivot
-    const M = A.map((r, i) => [...r, b[i]]);
-    for (let c = 0; c < 3; c++) {
+  const feats = (k) => D.map((d) => [...[0, 1, 2].map((q) => d[q].reduce((s, r) => s + Math.exp(-k[q] * (r - 2.0)), 0.0)),
+    ...[0, 1, 2].map((q) => d[q].reduce((s, r) => s + (1.0 / r), 0.0))]);
+  const solve = (A, b) => {   // by elimination with the greatest pivot
+    const n = b.length, M = A.map((r, i) => [...r, b[i]]);
+    for (let c = 0; c < n; c++) {
       let p = c;
-      for (let r = c + 1; r < 3; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+      for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
       [M[c], M[p]] = [M[p], M[c]];
-      for (let r = 0; r < 3; r++) if (r !== c) { const f = M[r][c] / M[c][c]; for (let q = c; q < 4; q++) M[r][q] -= f * M[c][q]; }
+      for (let r = 0; r < n; r++) {
+        if (r === c) continue;
+        const f = M[r][c] / M[c][c];
+        for (let q = c; q <= n; q++) M[r][q] -= f * M[c][q];
+      }
     }
-    return M.map((r, i) => r[3] / r[i]);
+    return M.map((r, i) => r[n] / r[i]);
   };
-  const least = (set, y, k) => {
-    const F = set.map((l) => sums(l.x, k)), A = [0, 1, 2].map((i) => [0, 1, 2].map((j) => F.reduce((s, f) => s + (f[i] * f[j]), 0.0)));
-    return solve3(A, [0, 1, 2].map((i) => F.reduce((s, f, n) => s + (f[i] * y[n]), 0.0)));
+  const all = rows.map((_, i) => i), SIX = [0, 1, 2, 3, 4, 5];
+  const least = (F, y, set) => solve(SIX.map((i) => SIX.map((j) => set.reduce((s, q) => s + (F[q][i] * F[q][j]), 0.0))),
+    SIX.map((i) => set.reduce((s, q) => s + (F[q][i] * y[q]), 0.0)));
+  const at = (F, a, i) => F[i].reduce((t, v, j) => t + (a[j] * v), 0.0);
+  // what the folds leave of each pair
+  const left = (F, y) => {
+    const r = new Array(rows.length);
+    for (let f = 0; f < 10; f++) {
+      const a = least(F, y, all.filter((i) => i % 10 !== f));
+      all.filter((i) => i % 10 === f).forEach((i) => { r[i] = at(F, a, i) - y[i]; });
+    }
+    return r;
   };
-  const miss = (set, y, k, a) => Math.sqrt(set.reduce((s, l, n) => s + ((sums(l.x, k).reduce((t, f, i) => t + (a[i] * f), 0.0) - y[n]) ** 2), 0.0) / set.length);
-  const form = {};
+  const rms = (v) => Math.sqrt(v.reduce((s, x) => s + (x * x), 0.0) / v.length);
+  const SHELLS = [2.4, 3.4, 4.0, 5.0, 6.0, 7.5], form = {};
   for (const heavy of [true, false]) {
     const y = rows.map((l) => part(l.parts, heavy));
-    let k = [2.0, 2.0, 2.0], best = miss(rows, y, k, least(rows, y, k));
-    for (let step = 1.0; step > 1e-3; step *= 0.5) {
+    let k = [2.0, 2.0, 2.0], best = rms(left(feats(k), y));
+    for (let step = 1.0; step > 0.02; step *= 0.5) {
       for (let moved = true; moved;) {
         moved = false;
-        for (let q = 0; q < 3; q++) for (const s of [step, -step]) {
-          const t = k.slice(); t[q] += s;
-          if (t[q] < 0.3 || t[q] > 8.0) continue;
-          const e = miss(rows, y, t, least(rows, y, t));
-          if (e < best) { best = e; k = t; moved = true; }
+        for (let q = 0; q < 3; q++) {
+          for (const s of [step, -step]) {
+            const t = k.slice();
+            t[q] += s;
+            if (t[q] < 0.5 || t[q] > 8.0) continue;
+            const e = rms(left(feats(t), y));
+            if (e < best) { best = e; k = t; moved = true; }
+          }
         }
       }
     }
-    // ten folds, a pair whole in one by its place in the file: the strengths formed without it, the rates held
-    let left = 0.0;
-    for (let f = 0; f < 10; f++) {
-      const inn = rows.filter((_, n) => n % 10 !== f), a = least(inn, y.filter((_, n) => n % 10 !== f), k);
-      rows.forEach((l, n) => { if (n % 10 === f) left += (sums(l.x, k).reduce((t, v, i) => t + (a[i] * v), 0.0) - y[n]) ** 2; });
-    }
-    const rms = Math.sqrt(y.reduce((s, v) => s + (v * v), 0.0) / y.length);
-    form[heavy ? 'oxygens' : 'hydrogens'] = { rates: k, strengths: least(rows, y, k), miss: best, folds: Math.sqrt(left / rows.length), rms };
-    console.log(`${heavy ? "the oxygens'" : "the hydrogens'"} squares: rates ${k.map((v) => v.toFixed(3)).join(' ')} 1/A, strengths `
-      + `${least(rows, y, k).map((v) => v.toExponential(4)).join(' ')} kJ/mol, misses ${best.toExponential(2)}, by ten folds `
-      + `${Math.sqrt(left / rows.length).toExponential(2)}, of an rms of ${rms.toExponential(2)} kJ/mol on ${rows.length} pairs`);
+    const F = feats(k), a = least(F, y, all), r = left(F, y);
+    const shells = SHELLS.slice(0, -1).map((lo, s) => {
+      const set = all.filter((i) => rows[i].r >= lo && rows[i].r < SHELLS[s + 1]), v = set.map((i) => r[i]);
+      return { from: lo, to: SHELLS[s + 1], pairs: set.length, mean: v.reduce((t, x) => t + x, 0.0) / v.length,
+        rms: rms(v), of: rms(set.map((i) => y[i])) };
+    });
+    form[heavy ? 'oxygens' : 'hydrogens'] = { rates: k, strengths: a.slice(0, 3), far: a.slice(3),
+      miss: rms(all.map((i) => at(F, a, i) - y[i])), folds: best, rms: rms(y), shells };
+    console.log(`${heavy ? "the oxygens'" : "the hydrogens'"} squares, ${rows.length} pairs: rates `
+      + `${k.map((v) => v.toFixed(3)).join(' ')} 1/A; ten folds leave ${best.toExponential(2)} of an rms of `
+      + `${rms(y).toExponential(2)} kJ/mol; by shell, mean and rms: `
+      + `${shells.map((s) => `${s.from}-${s.to} A ${s.mean.toFixed(5)} ${s.rms.toFixed(5)}`).join(', ')}`);
   }
-  writeFileSync(join(out, 'form.json'), `${JSON.stringify({ what: 'the pair\'s part of the electrons\' lag, kJ/mol: a sum over '
-    + 'the sites of two waters of strength exp(-rate (r - 2)), r in A; kinds O-O, O-H, H-H; the oxygens\' squares by '
-    + 'the mass 16 u and the hydrogens\' by 1 u (halved for deuterium); aug-cc-pVDZ, each water in the pair\'s functions',
+  writeFileSync(join(out, 'form.json'), `${JSON.stringify({ what: 'the pair\'s part of the electrons\' lag, kJ/mol: a sum '
+    + 'over the sites of two waters of strength exp(-rate (r - 2)) + far / r, r in A; kinds O-O, O-H, H-H; the '
+    + 'oxygens\' squares by the mass 16 u and the hydrogens\' by 1 u (halved for deuterium); the mean field, '
+    + 'aug-cc-pVDZ, each water in the pair\'s functions; shells: what ten folds leave, by the oxygens\' distance',
   module: digest, pairs: rows.length, ...form })}\n`);
 } else if (what === 'list') {
   console.log(`near: ${near().map((p) => `${p.i}:${p.r.toFixed(3)}`).join(' ')}`);

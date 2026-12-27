@@ -3,3 +3,7 @@ R1 side 21.6000 Å stands in its own file
 R1 side 21.9000 Å stands in its own file
 R1 side 22.2000 Å stands in its own file
 R1 side 22.5000 Å stands in its own file
+R1 side 21.8593 Å: the count adds 12.217 ± 0.021 kJ/mol to the free energy, 29.199 ± 0.070 at first order, 16.093 ± 0.028 to the energy with the spectrum held, -0.04092 ± 0.00013 kJ/mol/K to its heat; 3 parts, 360 molecules named, 15.00 ps
+R1 side 21.8593 Å: -57.79696 ± 0.00084 kJ/mol a molecule at 60.0 K; the cells inside 7.7542 Å apart; four neighbours 0.951
+R1 side* 21.8593 ± 0.0006 Å (21.8556 by the least three), rise* 7.7542 ± 0.0117 Å, 1.0240 of side*·√3/5
+R1: 10000 steps of 5 fs, 44.44 ms of processor a step

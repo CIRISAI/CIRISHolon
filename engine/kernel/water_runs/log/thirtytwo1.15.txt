@@ -271,3 +271,6 @@ thirds 269 of 2216: 4.983 angstrom, the third -0.3885, the field's -0.3848 kJ/mo
 thirds 270 of 2216: 5.572 angstrom, the third 0.1529, the field's 0.1496 kJ/mol; 3.5 s
 thirds 271 of 2216: 4.335 angstrom, the third -0.7002, the field's -0.6806 kJ/mol; 3.6 s
 thirds 272 of 2216: 7.319 angstrom, the third -0.0029, the field's -0.0031 kJ/mol; 3.1 s
+thirds 273 of 2216: 3.105 angstrom, the third 1.2835, the field's 1.0953 kJ/mol; 3.5 s
+thirds 274 of 2216: 2.874 angstrom, the third 3.3215, the field's 3.5014 kJ/mol; 3.8 s
+thirds 275 of 2216: 4.865 angstrom, the third 0.0297, the field's 0.0239 kJ/mol; 3.1 s

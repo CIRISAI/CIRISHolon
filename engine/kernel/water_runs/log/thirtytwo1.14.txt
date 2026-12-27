@@ -504,3 +504,6 @@ thirds 502 of 2168: 4.621 angstrom, the third -0.1377, the field's -0.1427 kJ/mo
 thirds 503 of 2168: 6.322 angstrom, the third 0.0090, the field's 0.0083 kJ/mol; 2.5 s
 thirds 504 of 2168: 7.166 angstrom, the third 0.0737, the field's 0.0746 kJ/mol; 2.7 s
 thirds 505 of 2168: 7.031 angstrom, the third 0.0079, the field's 0.0080 kJ/mol; 3.1 s
+thirds 506 of 2168: 2.790 angstrom, the third -3.9831, the field's -4.0513 kJ/mol; 3.7 s
+thirds 507 of 2168: 5.973 angstrom, the third 0.0959, the field's 0.0907 kJ/mol; 2.9 s
+thirds 508 of 2168: 2.916 angstrom, the third -2.9746, the field's -3.0164 kJ/mol; 3.5 s

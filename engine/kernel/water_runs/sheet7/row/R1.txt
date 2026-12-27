@@ -1,0 +1,6 @@
+R1 side 22.9000 Å stands in its own file
+R1 side 23.1000 Å stands in its own file
+R1 side 23.3000 Å stands in its own file
+R1 side 23.5000 Å stands in its own file
+R1 side 23.7000 Å stands in its own file
+R1 the ice's least side is under 22.9 Å, the narrowest column: the ice stands at 22.9 Å, its cells 7.4663 ± 0.0104 Å apart

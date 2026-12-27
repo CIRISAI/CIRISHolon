@@ -4,3 +4,4 @@ thirds 2 of 667: 7.329 angstrom, the third 0.0077, the field's 0.0076 kJ/mol; 3.
 thirds 3 of 667: 4.632 angstrom, the third -0.0421, the field's -0.0402 kJ/mol; 3.5 s
 thirds 4 of 667: 6.561 angstrom, the third -0.0031, the field's -0.0021 kJ/mol; 3.8 s
 thirds 5 of 667: 4.461 angstrom, the third -0.4822, the field's -0.4757 kJ/mol; 6.6 s
+thirds 6 of 667: 4.827 angstrom, the third 0.0054, the field's 0.0026 kJ/mol; 6.1 s

@@ -1,0 +1,9 @@
+R2:5:0 40 K: -57.9938 ± 0.0576 kJ/mol a molecule at 41.5 K; four neighbours 0.939
+R2:5:0 40 K: the count adds 13.419 ± 0.102 kJ/mol to the free energy, 44.895 ± 1.420 at first order, 16.707 ± 0.050 to the energy with the spectrum held, -0.04467 ± 0.00007 kJ/mol/K to its heat; 2 parts, 360 molecules named, 6.00 ps
+R2:5:0 80 K: -56.0591 ± 0.0397 kJ/mol a molecule at 79.1 K; four neighbours 0.938
+R2:5:0 80 K: the count adds 10.767 ± 0.099 kJ/mol to the free energy, 22.804 ± 0.410 at first order, 14.848 ± 0.098 to the energy with the spectrum held, -0.03768 ± 0.00018 kJ/mol/K to its heat; 2 parts, 360 molecules named, 6.00 ps
+R2:5:0 160 K: -51.8587 ± 0.0943 kJ/mol a molecule at 157.9 K; four neighbours 0.941
+R2:5:0 160 K: the count adds 7.368 ± 0.101 kJ/mol to the free energy, 10.722 ± 0.215 at first order, 11.721 ± 0.121 to the energy with the spectrum held, -0.02874 ± 0.00022 kJ/mol/K to its heat; 2 parts, 360 molecules named, 6.00 ps
+R2:5:0 220 K: -48.4863 ± 0.0910 kJ/mol a molecule at 218.1 K; four neighbours 0.944
+R2:5:0 220 K: the count adds 5.682 ± 0.030 kJ/mol to the free energy, 7.330 ± 0.057 at first order, 9.681 ± 0.035 to the energy with the spectrum held, -0.02323 ± 0.00012 kJ/mol/K to its heat; 2 parts, 360 molecules named, 6.00 ps
+R2:5:0: 7600 steps of 5 fs, 33.72 ms of processor a step

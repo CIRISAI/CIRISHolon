@@ -22,3 +22,8 @@
 11:23:40 R2:10:1 begins, process 23721
 11:26:34 W2:480 is read
 11:26:34 R2:5:0 begins, process 24691
+11:29:55 W1:1.00 is read
+11:29:55 R6:245 begins, process 25948
+11:30:52 R2:5:0 is read
+11:30:52 R6:290 begins, process 26276
+11:32:43 R2:10:1 is read

@@ -1,0 +1,8 @@
+node water_runs/pairs2/lanes.mjs 2a
+node water_runs/pairs2/lanes.mjs 2b
+node water_runs/pairs2/lanes.mjs 2c
+node water_runs/pairs2/lanes.mjs 2d
+node run4l.mjs pairs 5/12 --places water_runs/pairs2/limit.json --runs water_runs/pairs2/limit
+node run4l.mjs pairs 6/12 --places water_runs/pairs2/limit.json --runs water_runs/pairs2/limit
+node run4l.mjs pairs 7/12 --places water_runs/pairs2/limit.json --runs water_runs/pairs2/limit
+node run4l.mjs pairs 8/12 --places water_runs/pairs2/limit.json --runs water_runs/pairs2/limit

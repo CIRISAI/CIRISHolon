@@ -376,3 +376,10 @@ thirds 374 of 2447: 3.832 angstrom, the third 0.0184, the field's 0.0239 kJ/mol;
 thirds 375 of 2447: 4.425 angstrom, the third -0.7258, the field's -0.7475 kJ/mol; 3.5 s
 thirds 376 of 2447: 5.241 angstrom, the third 0.0423, the field's 0.0216 kJ/mol; 3.3 s
 thirds 377 of 2447: 6.912 angstrom, the third 0.0213, the field's 0.0204 kJ/mol; 3.4 s
+thirds 378 of 2447: 6.653 angstrom, the third -0.0053, the field's -0.0044 kJ/mol; 3.0 s
+thirds 379 of 2447: 3.501 angstrom, the third -0.5948, the field's -0.6064 kJ/mol; 3.1 s
+thirds 380 of 2447: 4.603 angstrom, the third 0.2037, the field's 0.2010 kJ/mol; 4.2 s
+thirds 381 of 2447: 3.279 angstrom, the third 0.5716, the field's 0.5370 kJ/mol; 3.6 s
+thirds 382 of 2447: 5.083 angstrom, the third -0.0383, the field's -0.0382 kJ/mol; 3.3 s
+thirds 383 of 2447: 6.139 angstrom, the third -0.0091, the field's -0.0093 kJ/mol; 3.2 s
+thirds 384 of 2447: 5.833 angstrom, the third -0.0122, the field's -0.0157 kJ/mol; 3.5 s

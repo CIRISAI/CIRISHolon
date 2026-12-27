@@ -156,3 +156,10 @@ thirds 154 of 2466: 6.925 angstrom, the third -0.0538, the field's -0.0575 kJ/mo
 thirds 155 of 2466: 6.906 angstrom, the third 0.0038, the field's 0.0034 kJ/mol; 2.9 s
 thirds 156 of 2466: 4.417 angstrom, the third 0.0751, the field's 0.0779 kJ/mol; 3.4 s
 thirds 157 of 2466: 4.914 angstrom, the third 0.0321, the field's 0.0357 kJ/mol; 3.4 s
+thirds 158 of 2466: 3.207 angstrom, the third 2.2571, the field's 2.0991 kJ/mol; 3.3 s
+thirds 159 of 2466: 6.212 angstrom, the third -0.0270, the field's -0.0259 kJ/mol; 3.3 s
+thirds 160 of 2466: 4.899 angstrom, the third 0.4682, the field's 0.4724 kJ/mol; 3.4 s
+thirds 161 of 2466: 5.767 angstrom, the third 0.0011, the field's -0.0002 kJ/mol; 3.2 s
+thirds 162 of 2466: 2.892 angstrom, the third -2.3148, the field's -2.5270 kJ/mol; 3.8 s
+thirds 163 of 2466: 3.297 angstrom, the third 0.4686, the field's 0.4487 kJ/mol; 3.7 s
+thirds 164 of 2466: 4.782 angstrom, the third -0.0734, the field's -0.0815 kJ/mol; 3.1 s

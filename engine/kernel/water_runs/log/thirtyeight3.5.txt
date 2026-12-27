@@ -1492,3 +1492,13 @@ thirds 1490 of 1670: 4.839 angstrom, the third 0.2414, the field's 0.2332 kJ/mol
 thirds 1491 of 1670: 7.303 angstrom, the third -0.0958, the field's -0.0919 kJ/mol; 3.5 s
 thirds 1492 of 1670: 5.151 angstrom, the third 0.0958, the field's 0.0949 kJ/mol; 3.3 s
 thirds 1493 of 1670: 6.987 angstrom, the third 0.1975, the field's 0.1947 kJ/mol; 3.3 s
+thirds 1494 of 1670: 3.898 angstrom, the third 0.8890, the field's 0.8620 kJ/mol; 3.7 s
+thirds 1495 of 1670: 6.990 angstrom, the third -0.0078, the field's -0.0092 kJ/mol; 3.4 s
+thirds 1496 of 1670: 4.349 angstrom, the third -0.6460, the field's -0.6532 kJ/mol; 3.6 s
+thirds 1497 of 1670: 7.133 angstrom, the third 0.0977, the field's 0.1003 kJ/mol; 3.4 s
+thirds 1498 of 1670: 5.971 angstrom, the third 0.1783, the field's 0.1639 kJ/mol; 3.5 s
+thirds 1499 of 1670: 7.340 angstrom, the third 0.0254, the field's 0.0235 kJ/mol; 3.3 s
+thirds 1500 of 1670: 4.796 angstrom, the third -0.0226, the field's -0.0244 kJ/mol; 3.4 s
+thirds 1501 of 1670: 3.018 angstrom, the third -3.4156, the field's -3.4953 kJ/mol; 3.7 s
+thirds 1502 of 1670: 3.419 angstrom, the third -1.6197, the field's -1.7164 kJ/mol; 3.8 s
+thirds 1503 of 1670: 6.632 angstrom, the third 0.1550, the field's 0.1563 kJ/mol; 3.4 s

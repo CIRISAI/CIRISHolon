@@ -11,3 +11,5 @@ exit 0: node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm w350_3 350 75 
 exit 0: node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm i240_3 240 50 5.0 --ice
 exit 0: node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm w400_3 400 75 5.0
 exit 0: node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm w400_4 400 75 5.5
+exit 0: node water_runs/fine/walk.mjs water_runs/fine/k/core7.wasm c300_7 300 75 7.0
+exit 0: node water_runs/fine/walk.mjs water_runs/fine/k/core7.wasm c300_8 300 75 7.5

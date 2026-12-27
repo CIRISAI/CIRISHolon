@@ -30,7 +30,7 @@ const file = join(here, 'pins5e.json');
 export const pins = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
 export const NAMES = pins ? Object.keys(pins.calls) : [];
 
-const hex = (x) => '0x' + BigInt.asUintN(64, BigInt(x)).toString(16).padStart(16, '0');
+export const hex = (x) => '0x' + BigInt.asUintN(64, BigInt(x)).toString(16).padStart(16, '0');
 // FNV-1a 64 over n words of 64 bits
 export function fnvWords(d, at, n) {
   let h = 0xcbf29ce484222325n;

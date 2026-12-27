@@ -80,7 +80,10 @@ The lead's choices on the design's eight open points stand in `water_runs/notes/
 12. **`B`** is drawn pair by pair as `virial5s.mjs` draws it. At each place both molecules' widths are found from the
     two sides' pushes by `g_wide`, three rounds from the free width over eight draws, and the weight is choice 2.7's.
 13. **Refusals of the host**: a slab or a front with one width for all; a unit whose count of spread passes is not
-    its steps.
+    its steps, or whose mode is not the one asked.
+14. **A column that has taken no step walks 4 ps as it stood** under its first bath of 200 K or over, and the spread
+    begins then. A lattice heated at once to 750 K under the spread falls at its 44th step; after the 4 ps it walks
+    15 ps there. While a column is laid, and where `row5s.mjs` lets its walls in at 500 K, no spread begins.
 
 ## 4. Build, precisely
 **B1. The fork.** `src_s5e/` holds `00_memory.wat` and `99_water5.wat`, `src_s5g/`'s by bytes, and `9z_spread5.wat`
@@ -122,14 +125,15 @@ springs' scene is T2's of `SPREAD.md`: 120 waters free of each other, each in it
 
 | test | the bar |
 |---|---|
-| E0 bits | every script's records are `pins5e.json`'s; `src_s5g/`, `kernel_s5g.wasm`, `kernel_s5s.wasm` and `pin5g --print`'s records keep their digests |
+| E0 bits | every script's records are `pins5e.json`'s; `src_s5g/`, `kernel_s5g.wasm` and `kernel_s5s.wasm` keep their digests (`pins5e.sha256`); the referee's S5g records with the sums clear are `cargo test --test kernel5e_ref`'s |
 | S1 the spring's energy | `(m_e_kin + m_e_pot + K)/N` within 1% of `3kT f coth f + (3/2)kT` at `ħω/kT` of 1, 3 and 5, by a given width and by the molecule's own |
 | S2 the spring's free energy | half the sum of the gap's two ends a molecule plus `Φ` within 1% of `3kT ln(sinh f/f)` at the three |
 | S3 one function | widths of a spring twice as stiff at `ħω/kT` of 3: the energy with the term of `M_q` is the slope of `F/T` in `1/T` by two temperatures 5 K apart, within 1% |
-| S4 zero | widths of zero: places, velocities, pushes and both energies are `kernel_s5s.wasm`'s by bits over 40 steps of 120 waters of law 7; a unit under `--spread zero` writes the classical unit's file but for its calls; `sheet5v` on the classical readings with this pass's record in them writes `s5s_runs/press/sheet5v.bin`'s bytes |
+| S4 zero | widths of zero: places, velocities, pushes and both energies are `kernel_s5s.wasm`'s by bits over 40 steps of 120 waters of law 7; a unit under `--spread zero` writes the file of `--spread off` but for its calls. The builder's bytes on the classical readings with this pass's record in them are read with the sheet, task 6, and not in the gate |
 | S4g the fork | with widths given and with the molecules' own, 40 steps: the state's digest is `kernel_s5g.wasm`'s |
 | S5 the thin end | 240 molecules at 0.03 g/cm³ and 750 K, 4 ps past 2: `K` a molecule under 1% of `kT`. On the pass: `W1:0.03`'s pressure stands on `ρRT(1 + Bρ)` with the `B` handed, within three joint errors |
 | S6 the book | the walk of 240 molecules under the book on the pass's module is `kernel_s5e.wasm`'s by bits; in a full box, 600 molecules at 1.00 g/cm³, 4 ps, the two gauges agree within three joint errors |
+| H1 a refusal | a slab under one width a kind for all is refused by the host |
 | S7 the widths stand still | on every row of the pass, kind by kind, `k_q` over the spring of the mean width is 1 within 0.05; in the gate on the springs' scene, within 0.01 |
 | S8 the cost | a step of the pass's module under the spread with no third look, 600 molecules, at most 2.2 of `kernel_s5s.wasm`'s, the median of five processes each |
 

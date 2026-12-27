@@ -1,1 +1,15 @@
 S4l thirds 3/4: 2776 of 2976 to solve
+thirds 1 of 2776: 3.061 angstrom, the third -0.2159, the field's -0.2561 kJ/mol; 3.5 s
+thirds 2 of 2776: 6.769 angstrom, the third -0.0051, the field's -0.0076 kJ/mol; 3.5 s
+thirds 3 of 2776: 6.367 angstrom, the third -0.0499, the field's -0.0449 kJ/mol; 3.5 s
+thirds 4 of 2776: 6.063 angstrom, the third 0.0707, the field's 0.0695 kJ/mol; 3.5 s
+thirds 5 of 2776: 6.640 angstrom, the third 0.1263, the field's 0.1179 kJ/mol; 3.4 s
+thirds 6 of 2776: 6.009 angstrom, the third 0.2023, the field's 0.1915 kJ/mol; 3.6 s
+thirds 7 of 2776: 2.913 angstrom, the third -1.6313, the field's -1.6430 kJ/mol; 4.2 s
+thirds 8 of 2776: 4.308 angstrom, the third -0.9889, the field's -0.9721 kJ/mol; 3.5 s
+thirds 9 of 2776: 4.562 angstrom, the third 0.1021, the field's 0.1005 kJ/mol; 3.6 s
+thirds 10 of 2776: 5.543 angstrom, the third 0.0013, the field's 0.0017 kJ/mol; 3.4 s
+thirds 11 of 2776: 6.696 angstrom, the third 0.1401, the field's 0.1297 kJ/mol; 3.5 s
+thirds 12 of 2776: 6.675 angstrom, the third -0.0171, the field's -0.0212 kJ/mol; 3.4 s
+thirds 13 of 2776: 4.676 angstrom, the third 0.0310, the field's 0.0277 kJ/mol; 3.3 s
+thirds 14 of 2776: 4.889 angstrom, the third 0.5636, the field's 0.5489 kJ/mol; 3.5 s

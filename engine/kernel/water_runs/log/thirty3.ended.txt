@@ -4,3 +4,5 @@ exit 0: node water_runs/walks/walk.mjs n13_11 n13_12 300 75 8.5 --map map6.json 
 exit 0: node water_runs/walks/walk.mjs n13_12 n13_12 300 75 9.5 --map map6.json --more d7sw.json --c9 322
 exit 0: node water_runs/arms2/arms1.mjs 5/12 --places water_runs/arms2/places_u.json --runs water_runs/arms1
 exit 0: node water_runs/arms2/arms1.mjs 11/12 --places water_runs/arms2/places_u.json --runs water_runs/arms1
+exit 143: node run4l.mjs thirds 4/4 --places water_runs/triples_m.json --runs water_runs/triples_m --most 1500
+exit 143: node run4l.mjs thirds 3/4 --places water_runs/triples_m.json --runs water_runs/triples_m --most 1500

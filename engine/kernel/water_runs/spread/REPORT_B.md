@@ -1,10 +1,15 @@
 # Line spread B (machine 13): the kernel's spread walk on law 7, the brief's part 6
 
-**Where it stands.** B1 and B2 stand. B3's four classical twins are walking. B4 to B8 wait in the queue
-(`b_queue.txt`, 28 walks, four at once). This line is kept current as the walks end.
+**Where it stands.** B2 and B3 stand: law 7's liquid in a bath of 300 K reads 0.9982 ± 0.0007 g/cm3 under the
+spread walk and 1.0091 ± 0.0009 g/cm3 under the classical walk, four slabs of 50 ps each. B1 stands. B4's four
+ice walks are walking; B5, the slabs again at 120 ps, and B7 follow in the queue (`b_queue2.txt`).
 
-The module is `kernel_s5g.wasm`, sha256 `5b2bbf2f6832b701cc588287ef78094376f7da54e5f7e879253d82b3d282eb5d`, for
-every walk here. No file of the tier is changed. Real water is not set beside these numbers.
+Two editions of `kernel_s5g.wasm` walk here. The first is sha256
+`5b2bbf2f6832b701cc588287ef78094376f7da54e5f7e879253d82b3d282eb5d`: B1, B2 (`s300_1` to `_4`) and B3 (`c300_1`
+to `_4`). The second is `78735eee2dfeab9b0470dc678b2075f49dcfc0310280e5f861808264c4128496`, taken from the
+leading line at commit 556707e7 (`notes/SPREADK2.md`): every later walk. From there on `b/logs/NAME.sha256` holds
+the module's sha256 as the walk began. No file of the tier is changed by this line. Real water is not set beside
+these numbers.
 
 ## What every walk has
 600 molecules of law 7, a step of 5 fs, coins (`--kind 1`), each molecule's own widths over 200 steps
@@ -25,7 +30,7 @@ The brief's bar: the density's error at most 0.003 g/cm3. Foretold on trial: 0.9
 **The reading: 0.9982 ± 0.0007 g/cm3, the potential -39.756 ± 0.063 kJ/mol a molecule, four walks of 50 ps.** The
 error is 0.0007 g/cm3: met. The reading stands 0.0022 g/cm3 over the foretold number, inside its 0.003.
 
-| walk | hot, ps | density, g/cm3 | potential, kJ/mol | heats: travel, x, y, z, K | V_s - V, kJ/mol | springs, kJ/mol |
+| walk | hot, ps | density, g/cm3 | potential, kJ/mol | heats: travel, x, y, z, K | V_s - V | springs |
 |---|---|---|---|---|---|---|
 | s300_1 | 10 | 0.9967 ± 0.0028 | -39.579 ± 0.057 | 300.01 299.94 299.97 300.19 | 2.2667 ± 0.0044 | 0.1157 |
 | s300_2 | 11 | 0.9973 ± 0.0032 | -39.765 ± 0.084 | 300.00 300.01 299.85 300.19 | 2.2858 ± 0.0056 | 0.1174 |
@@ -39,14 +44,39 @@ error is 0.0007 g/cm3: met. The reading stands 0.0022 g/cm3 over the foretold nu
 - **The potential still falls over the 50 ps read.** Its slope by least squares on a walk's lines is -0.0083,
   -0.0116, -0.0024 and -0.0082 kJ/mol a ps, a fall of 0.1 to 0.6 kJ/mol over the 50 ps. The four walks' last lines
   stand at -40.09, -40.08, -40.01 and -40.14 kJ/mol. The slab's potential is not at rest 10 ps past its hot start.
-  B3's classical twins say whether the fall is the slab's or the spread's.
+  B3's twins fall alike, so the fall is the slab's. The four slabs and their twins walk again to 120 ps on the
+  second edition (`s300L`, `c300L`, the same seeds and hot starts), and the last 50 ps are told beside the first.
 - The cost, four walks at once on this machine (not the brief's T6): 17.2 s of processor a ps on s300_1.
 
-## B3 to B8
-Walking or queued. Their rows come here as they end.
+## B3, the classical twins of B2: stand
+The same slabs, hot starts and baths under `--mode classical`, on the first edition.
+
+**The reading: 1.0091 ± 0.0009 g/cm3, the potential -44.335 ± 0.056 kJ/mol a molecule, four walks of 50 ps.** The
+brief names 1.007 ± 0.001 g/cm3 by S5s's bath, with no bar: the reading stands 0.0021 g/cm3 over it. The spread
+walk's density stands 1.08% under the classical walk's, 0.0109 ± 0.0011 g/cm3.
+
+| walk | hot, ps | density, g/cm3 | potential, kJ/mol | heats: travel, x, y, z, K | slope, kJ/mol a ps |
+|---|---|---|---|---|---|
+| c300_1 | 10 | 1.0113 ± 0.0041 | -44.265 ± 0.078 | 300.00 300.08 299.93 300.00 | -0.0091 |
+| c300_2 | 11 | 1.0090 ± 0.0029 | -44.480 ± 0.091 | 299.99 300.07 300.13 299.86 | -0.0115 |
+| c300_3 | 12 | 1.0070 ± 0.0033 | -44.364 ± 0.073 | 300.01 300.05 300.00 299.95 | -0.0059 |
+| c300_4 | 13 | 1.0091 ± 0.0032 | -44.230 ± 0.126 | 300.01 299.97 299.88 300.09 | -0.0151 |
+| the four | | 1.0091 ± 0.0009 | -44.335 ± 0.056 | 300.00 300.04 299.98 299.98 | |
+
+- T5 (B8): each of the sixteen mean heats stands within 0.14 K of 300 K. Met.
+- The classical slabs' potential falls as the spread slabs' does: the fall is the slab's own, not the spread's.
+- **These twins' `V_s - V` does not stand.** On the first edition a classical twin under `--widths own` keeps the
+  free widths (0.0274 angstrom; 0.1462, 0.0868, 0.1078 rad), and its gap, 2.9162 ± 0.0061 kJ/mol, is read at
+  them. So the line that `walk5g.mjs read` prints for `s300` beside `c300` (2.717 ± 0.004 kJ/mol) is not B6's
+  number. B6's liquid is read from `s300L` beside `c300L` on the second edition.
+- The cost, four walks at once: 10.4 s of processor a ps on c300_1; the spread walk's 17.2 s is 1.66 of it.
+
+## B4 to B8
+Walking or queued on the second edition. Their rows come here as they end.
 
 ## Files
-- `b_queue.txt`, `b_queue.sh`, `b_walk.sh`: the walks and their order; each walk's record is committed as it ends.
+- `b_queue1.txt`, `b_queue2.txt`, `b_queue.sh`, `b_walk.sh`: the walks and their order; a walk's record is committed
+  as it ends.
 - `b_table.mjs`: a row a walk, by `walk5g.mjs`'s own reading of the lines.
 - `b_count.mjs`: B5's host, each molecule's own widths beside the count's widths on one walk.
 - `b/`: the walks' lines; `b/logs/`: what a walk wrote besides them, empty where nothing failed.

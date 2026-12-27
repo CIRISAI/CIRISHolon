@@ -226,10 +226,10 @@ export function linesOf(file = LINES()) {
 }
 const pair = (p) => p.kind === 'bond' || p.kind === 'second';
 // The list in its order (briefs/ICE.md, B4), by rounds, so that what stands at any time is whole places: round k
-// takes bond k and second neighbour k of each source and, at every third round, a triple of each class. A bond of
+// takes bond k and second neighbour k of each source and, in the first ten rounds, a triple of each class; rounds 10
+// to 19 take ice's triples past second order. A bond of
 // ice has its limit and its step at three volumes, a second neighbour its limit at three and its step at one, a
-// triple its third at three. After the rounds come the strained second neighbours' steps and ice's triples past
-// second order
+// triple its third at three. After the rounds come the strained second neighbours' steps
 export function listOf(places) {
   const jobs = [], at = new Map(places.map((p) => [p.id, p]));
   const add = (tier, src, kind, k, strains) => strains.forEach((s) => {
@@ -240,14 +240,14 @@ export function listOf(places) {
     for (const src of ['rest', 'i240']) {
       add('h', src, 'bond', k, ['0', 'm', 'p']); add('n', src, 'bond', k, ['0', 'm', 'p']);
       add('h', src, 'second', k, ['0', 'm', 'p']); add('n', src, 'second', k, ['0']);
-      if (k % 3 === 0) for (const c of CLASSES) add('w', src, c, k / 3, ['0', 'm', 'p']);
+      for (const c of CLASSES) add('w', src, c, k, ['0', 'm', 'p']);
+      if (k >= 10 && k < 20) for (const c of CLASSES) add('c', src, c, k - 10, ['0']);
     }
     add('h', 'l300', 'bond', k, ['0']); add('n', 'l300', 'bond', k, ['0']);
     add('h', 'l300', 'second', k, ['0']); add('n', 'l300', 'second', k, ['0']);
-    if (k % 3 === 0) for (const c of CLASSES) add('w', 'l300', c, k / 3, ['0']);
+    for (const c of CLASSES) add('w', 'l300', c, k, ['0']);
   }
   for (let k = 0; k < 30; k++) for (const src of ['rest', 'i240']) add('n', src, 'second', k, ['m', 'p']);
-  for (let k = 0; k < 10; k++) for (const src of ['rest', 'i240']) for (const c of CLASSES) add('c', src, c, k, ['0']);
   return jobs;
 }
 async function one(id, tier) {

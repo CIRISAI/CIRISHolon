@@ -1,0 +1,6 @@
+S4l thirds 8/12: 49 of 49 to solve
+thirds 1 of 49: 2.991 angstrom, the third -1.5759, the field's -1.6622 kJ/mol; 4.0 s
+thirds 2 of 49: 3.884 angstrom, the third -0.2058, the field's -0.1974 kJ/mol; 4.0 s
+thirds 3 of 49: 3.026 angstrom, the third -1.5707, the field's -1.6462 kJ/mol; 3.8 s
+thirds 4 of 49: 5.515 angstrom, the third -0.1480, the field's -0.1565 kJ/mol; 4.1 s
+thirds 5 of 49: 6.841 angstrom, the third 0.0005, the field's 0.0060 kJ/mol; 3.5 s

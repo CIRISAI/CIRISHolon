@@ -1,0 +1,13 @@
+S4l thirds 5/12: 50 of 50 to solve
+thirds 1 of 50: 7.069 angstrom, the third -0.2468, the field's -0.2465 kJ/mol; 3.5 s
+thirds 2 of 50: 5.778 angstrom, the third -0.0177, the field's -0.0194 kJ/mol; 3.6 s
+thirds 3 of 50: 6.003 angstrom, the third 0.0113, the field's 0.0098 kJ/mol; 3.6 s
+thirds 4 of 50: 2.913 angstrom, the third -3.2770, the field's -3.1044 kJ/mol; 3.9 s
+thirds 5 of 50: 2.907 angstrom, the third -2.1466, the field's -2.2570 kJ/mol; 3.9 s
+thirds 6 of 50: 6.003 angstrom, the third -0.3139, the field's -0.3092 kJ/mol; 4.4 s
+thirds 7 of 50: 3.046 angstrom, the third -0.2932, the field's -0.2297 kJ/mol; 3.8 s
+thirds 8 of 50: 4.547 angstrom, the third 0.0352, the field's 0.0276 kJ/mol; 3.5 s
+thirds 9 of 50: 5.827 angstrom, the third -0.0781, the field's -0.0715 kJ/mol; 3.7 s
+thirds 10 of 50: 4.264 angstrom, the third -0.5172, the field's -0.5172 kJ/mol; 3.8 s
+thirds 11 of 50: 4.010 angstrom, the third 0.0080, the field's 0.0106 kJ/mol; 3.9 s
+thirds 12 of 50: 3.425 angstrom, the third -0.0512, the field's -0.0815 kJ/mol; 4.1 s

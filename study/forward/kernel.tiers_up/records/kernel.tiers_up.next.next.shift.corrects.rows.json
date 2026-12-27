@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.next.next.shift.corrects.rows",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.next.shift"
+ },
+ "relation": "corrects",
+ "to": {
+  "record": "kernel.tiers_up.limit.rows"
+ },
+ "because": "The shifts of the law's map stand on that rule, and it binds the liquid's pairs too hard."
+}

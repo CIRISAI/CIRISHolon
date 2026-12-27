@@ -1,0 +1,76 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.next.time",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T08:09:07+00:00",
+ "says": "The kernel solves a pair of waters by second order in 344 functions, both ways and in both spaces, in 67 s of one processor.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s4h.wasm, a pair of waters by second order in 344 functions"
+ },
+ "when": "The time is the median of 600 pairs, in seconds of processor, on machines under other work. The bar was 420. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8989dd96c7cd8fee377570cd5761fbb7336d9b6c4b392400e6dcad35bc7f0dbe"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/S4H_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1e81a0a1a29222540c40dfbe34c44fde38d06053bb380d8e926eb7df2279012d"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/s4h_runs/pairs_liquid.jsonl"
+   },
+   "how": "the pairs, each solved both ways in both spaces"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1668df6cf2fc7d8e5e220394ae469abb9e95d9f075306c9e95629dbee1818842"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/kernel_s4h.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.next.bits"
+   }
+  }
+ ],
+ "wrong_if": "The same solve on such a machine and these bytes, with no other work running, reads a longer time.",
+ "numbers": [
+  {
+   "name": "a pair, median",
+   "value": "67",
+   "unit": "s",
+   "out_of": "600"
+  },
+  {
+   "name": "its bar",
+   "value": "420",
+   "unit": "s"
+  }
+ ],
+ "native": {
+  "id": "NEXT.md, FH1",
+  "label": "cost"
+ }
+}

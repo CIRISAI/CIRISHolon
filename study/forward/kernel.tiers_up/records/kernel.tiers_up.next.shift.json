@@ -1,0 +1,126 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.next.shift",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T08:09:07+00:00",
+ "says": "The rule that took the pairs of the cube's law to their limit binds them too hard. In the next space a molecule of the kernel's own liquid is bound 0.88 ± 0.04 kJ/mol less, and the same places push outward by 100 ± 4 MPa more.",
+ "about": {
+  "what": "model",
+  "name": "the pairs of the cube's liquid at the limit of the next space, beside the rule of the cube's law"
+ },
+ "when": "The solves are by second order, each oxygen's inner pair held, in aug-cc-pVTZ and aug-cc-pVQZ, 92 and 172 functions a water, both declared. The nuclei stand still. 600 pairs are solved: 300 drawn from walks of the liquid at 300 K, each at two spreads of it. Each is weighed by how many such pairs a molecule has. By distance and by kind the shift was foretold from a published program's solves, and 6 of 10 rows lie within their bar. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8989dd96c7cd8fee377570cd5761fbb7336d9b6c4b392400e6dcad35bc7f0dbe"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/S4H_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e103688352646801719d25781979daf4bd0e18f94fc81168185c28ea17b4543a"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/run4h.mjs"
+   },
+   "how": "the program that prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1e81a0a1a29222540c40dfbe34c44fde38d06053bb380d8e926eb7df2279012d"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/s4h_runs/pairs_liquid.jsonl"
+   },
+   "how": "the pairs, each solved both ways in both spaces"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ff19a9dd1ba3bbca23ff6d764d12a0203392f9effe2897686dee3653671b884f"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/s4h_runs/twins.json"
+   },
+   "how": "how many such pairs a molecule has"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1668df6cf2fc7d8e5e220394ae469abb9e95d9f075306c9e95629dbee1818842"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/kernel_s4h.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.next.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.next.bond"
+   },
+   "how": "the same limit at one bond"
+  }
+ ],
+ "wrong_if": "run4h.mjs rule, run again on other pairs of the liquid, reads a shift of another size, or of the other sign.",
+ "numbers": [
+  {
+   "name": "less bound, a molecule",
+   "value": "0.88",
+   "unit": "kJ/mol",
+   "out_of": "600"
+  },
+  {
+   "name": "its error",
+   "value": "0.04",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the push outward",
+   "value": "100",
+   "unit": "MPa",
+   "out_of": "600"
+  },
+  {
+   "name": "its error, the push",
+   "value": "4",
+   "unit": "MPa"
+  },
+  {
+   "name": "rows within their bar",
+   "value": "6",
+   "unit": "rows"
+  },
+  {
+   "name": "rows foretold",
+   "value": "10",
+   "unit": "rows"
+  }
+ ],
+ "native": {
+  "id": "NEXT.md, FH3",
+  "label": "the shift"
+ }
+}

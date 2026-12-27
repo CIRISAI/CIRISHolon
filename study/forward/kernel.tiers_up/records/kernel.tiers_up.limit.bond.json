@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-27T06:17:53+00:00",
+ "found": "2026-12-27T08:09:07+00:00",
  "says": "Two waters whose oxygens stand 2.92 Å apart along a bond hold 20.96 kJ/mol where the kernel's two ways of solving them meet. In the narrower space the same bond had 21.90 as solved and 18.44 in the pair's functions.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "0ef3b8d4269cb69c4dc9085272a710010db022546e2887dbf8f52db0ce6e1f47"
+     "value": "ca86ae9d21b85594d88d25bad9817ce417b8af3e99a1380a07fbf8b1a4a35b5b"
     },
-    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/S4L_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/S4L_RESULTS.md"
    },
    "how": "the record of the solves"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "ec021ab36eeea265e6629fc68fbb6bfeefd4eb7f0f24f4f87c7f5a40196e65f1"
     },
-    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/limit4l.mjs"
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/limit4l.mjs"
    },
    "how": "the program that prints them"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "6e5dc9ce60a3b4459069b7ac3d60e19aba9c22e7f25a9d3b415330a7a209e936"
     },
-    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/kernel_s4l.wasm"
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/kernel_s4l.wasm"
    },
    "how": "the module that solved them"
   },

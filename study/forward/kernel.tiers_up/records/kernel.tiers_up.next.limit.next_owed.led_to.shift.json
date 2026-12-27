@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.next.limit.next_owed.led_to.shift",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.limit.next_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.next.shift"
+ },
+ "because": "The question asked how much too hard the rule binds a pair, and the kernel's own solves answer it."
+}

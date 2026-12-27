@@ -22,7 +22,7 @@
      "alg": "sha-256",
      "value": "d8eda0dce929fb1d43a8d6d0ee29fde0db540c2145962614f0b04c9bb7df0459"
     },
-    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb lean/CIRISHolon/KeptSpace.lean"
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb lean/CIRISHolon/KeptSpace.lean"
    },
    "how": "bond_split, bond_le, gain_le_debt and lowest_reaches, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
   }

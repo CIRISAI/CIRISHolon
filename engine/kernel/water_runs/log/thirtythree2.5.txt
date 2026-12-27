@@ -195,3 +195,10 @@ thirds 193 of 609: 4.743 angstrom, the third 0.0401, the field's 0.0453 kJ/mol; 
 thirds 194 of 609: 2.861 angstrom, the third -2.9225, the field's -2.9182 kJ/mol; 3.7 s
 thirds 195 of 609: 2.844 angstrom, the third -2.3932, the field's -2.3849 kJ/mol; 3.8 s
 thirds 196 of 609: 5.805 angstrom, the third -0.0025, the field's -0.0034 kJ/mol; 3.5 s
+thirds 197 of 609: 4.023 angstrom, the third -0.2607, the field's -0.2625 kJ/mol; 3.5 s
+thirds 198 of 609: 5.951 angstrom, the third -0.1740, the field's -0.1691 kJ/mol; 3.5 s
+thirds 199 of 609: 6.576 angstrom, the third 0.0038, the field's 0.0030 kJ/mol; 3.3 s
+thirds 200 of 609: 6.874 angstrom, the third 0.0003, the field's 0.0001 kJ/mol; 3.1 s
+thirds 201 of 609: 3.065 angstrom, the third -2.5841, the field's -2.5613 kJ/mol; 3.7 s
+thirds 202 of 609: 2.997 angstrom, the third 2.6600, the field's 2.9142 kJ/mol; 3.7 s
+thirds 203 of 609: 4.192 angstrom, the third 0.2182, the field's 0.2232 kJ/mol; 3.4 s

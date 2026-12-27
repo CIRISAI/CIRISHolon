@@ -196,3 +196,10 @@ thirds 194 of 667: 6.963 angstrom, the third 0.0031, the field's 0.0042 kJ/mol; 
 thirds 195 of 667: 4.833 angstrom, the third -0.2686, the field's -0.2690 kJ/mol; 3.5 s
 thirds 196 of 667: 6.177 angstrom, the third -0.1010, the field's -0.1000 kJ/mol; 3.4 s
 thirds 197 of 667: 7.378 angstrom, the third 0.0201, the field's 0.0205 kJ/mol; 3.3 s
+thirds 198 of 667: 3.642 angstrom, the third -0.3177, the field's -0.3050 kJ/mol; 3.5 s
+thirds 199 of 667: 3.792 angstrom, the third 1.4315, the field's 1.3815 kJ/mol; 3.7 s
+thirds 200 of 667: 6.481 angstrom, the third -0.0048, the field's -0.0047 kJ/mol; 3.4 s
+thirds 201 of 667: 4.314 angstrom, the third -0.0197, the field's -0.0146 kJ/mol; 3.4 s
+thirds 202 of 667: 2.948 angstrom, the third 2.8579, the field's 2.6190 kJ/mol; 3.6 s
+thirds 203 of 667: 3.730 angstrom, the third -1.0487, the field's -1.0395 kJ/mol; 3.6 s
+thirds 204 of 667: 5.426 angstrom, the third 0.0603, the field's 0.0654 kJ/mol; 3.4 s

@@ -1,0 +1,8 @@
+600 waters, law 7, cl at 240 K, 5 fs, the turnings 1 times as heavy, bath 5 and 10 a ps, side 22.15; moments 0.6348 1.8032 1.1684; widths 0.0306 0.1629 0.0966 0.1201; the taps' 1.002
+   1.0 ps  0.9461 g/cm3  U -52.958 kJ/mol  heats 238.3 245.5 249.3 245.0 K  baths 240 240 240 240 K  push - MPa, by the spread force on the same places -  the spread adds -, first by the pushes -  6 s, 6 s on the clock
+   2.0 ps  0.9333 g/cm3  U -53.186 kJ/mol  heats 238.0 241.3 239.5 241.9 K  baths 240 240 240 240 K  push - MPa, by the spread force on the same places -  the spread adds -, first by the pushes -  12 s, 12 s on the clock
+   3.0 ps  0.9279 g/cm3  U -53.205 kJ/mol  heats 238.0 242.0 241.7 244.6 K  baths 240 240 240 240 K  push - MPa, by the spread force on the same places -  the spread adds -, first by the pushes -  19 s, 19 s on the clock
+   heard: the count 5.108, its energy 9.053, first 6.073 kJ/mol; widths now 0.0301 0.1410 0.0869 0.1032; 35 s
+   4.0 ps  0.9297 g/cm3  U -53.337 kJ/mol  heats 238.0 238.4 235.4 241.3 K  baths 240 240 240 240 K  push - MPa, by the spread force on the same places -  the spread adds -, first by the pushes -  41 s, 41 s on the clock
+   5.0 ps  0.9378 g/cm3  U -53.434 kJ/mol  heats 233.6 244.9 238.4 239.0 K  baths 240 240 240 240 K  push - MPa, by the spread force on the same places -  the spread adds -, first by the pushes -  46 s, 47 s on the clock
+   6.0 ps  0.9398 g/cm3  U -53.395 kJ/mol  heats 239.2 237.2 243.7 236.6 K  baths 240 240 240 240 K  push 3.2 MPa, by the spread force on the same places 399.6  the spread adds 5.022, first by the pushes 0.492 1.894 1.243 1.987  54 s, 54 s on the clock

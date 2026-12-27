@@ -683,3 +683,136 @@ try 680: -201.5268 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, l
 try 681: -197.1795 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 0 2 0 0, largest push 9.8e-5 after 5610 steps
 try 682: -197.6394 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 0 2 0 0, largest push 9.6e-5 after 11508 steps
 try 683: -201.1326 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0, largest push 9.2e-5 after 13756 steps
+try 684: -197.6391 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 0 2 0 0, largest push 9.5e-5 after 21116 steps
+try 685: -188.0680 kJ/mol, 7 bonds, waters' 422222, rings of 3 4 5 6: 1 1 0 0, largest push 9.3e-5 after 5638 steps
+try 686: -197.6383 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 0 2 0 0, largest push 8.9e-5 after 7825 steps
+try 687: -201.1323 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0, largest push 9.0e-5 after 28373 steps
+try 688: -188.0680 kJ/mol, 7 bonds, waters' 422222, rings of 3 4 5 6: 1 1 0 0, largest push 9.2e-5 after 19190 steps
+try 689: -196.6088 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.7e-5 after 11965 steps
+try 690: -201.1314 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0, largest push 9.5e-5 after 14456 steps
+try 691: -197.6388 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 0 2 0 0, largest push 9.3e-5 after 5647 steps
+try 692: -191.7704 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 2 0 2 0, largest push 9.8e-5 after 9941 steps
+try 693: -196.6088 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.8e-5 after 15979 steps
+try 694: -201.5268 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.9e-5 after 21486 steps
+try 695: -188.0647 kJ/mol, 7 bonds, waters' 422222, rings of 3 4 5 6: 1 1 0 0, largest push 9.9e-5 after 503 steps
+try 696: -197.1782 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 0 2 0 0, largest push 8.6e-5 after 4884 steps
+try 697: -191.7710 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 2 0 2 0, largest push 9.7e-5 after 9630 steps
+try 698: -201.5268 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.8e-5 after 39958 steps
+try 699: -183.0069 kJ/mol, 8 bonds, waters' 433222, rings of 3 4 5 6: 2 1 0 0, largest push 9.0e-5 after 27017 steps
+try 700: -180.7997 kJ/mol, 8 bonds, waters' 433222, rings of 3 4 5 6: 2 1 0 0, largest push 9.8e-5 after 18734 steps
+try 701: -197.6388 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 0 2 0 0, largest push 9.9e-5 after 5284 steps
+try 702: -191.2669 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 2 0 2 0, largest push 9.8e-5 after 23022 steps
+try 703: -201.5269 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.6e-5 after 21140 steps
+try 704: -197.1781 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 0 2 0 0, largest push 8.9e-5 after 4737 steps
+try 705: -201.5268 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.8e-5 after 24113 steps
+try 706: -196.6087 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.9e-5 after 6311 steps
+try 707: -197.6384 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 0 2 0 0, largest push 9.4e-5 after 8346 steps
+try 708: -201.5268 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 8.9e-5 after 32128 steps
+try 709: -196.0445 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 1 2 1 0, largest push 9.8e-5 after 18566 steps
+try 710: -191.2682 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 2 0 2 0, largest push 9.6e-5 after 31469 steps
+try 711: -197.1791 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 0 2 0 0, largest push 8.8e-5 after 15522 steps
+try 712: -201.5268 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 8.2e-5 after 22471 steps
+try 713: -200.8113 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0, largest push 7.4e-5 after 14125 steps
+try 714: -201.5269 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.6e-5 after 21060 steps
+try 715: -201.1319 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0, largest push 8.1e-5 after 20427 steps
+try 716: -201.5268 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.9e-5 after 18283 steps
+try 717: -196.6088 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.6e-5 after 5170 steps
+try 718: -188.0671 kJ/mol, 7 bonds, waters' 422222, rings of 3 4 5 6: 1 1 0 0, largest push 9.7e-5 after 7337 steps
+try 719: -201.1316 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0, largest push 9.9e-5 after 7265 steps
+try 720: -188.0068 kJ/mol, 7 bonds, waters' 422222, rings of 3 4 5 6: 1 1 0 0, largest push 9.8e-5 after 10511 steps
+try 721: -191.2689 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 2 0 2 0, largest push 9.8e-5 after 41486 steps
+try 722: -188.0678 kJ/mol, 7 bonds, waters' 422222, rings of 3 4 5 6: 1 1 0 0, largest push 9.6e-5 after 26013 steps
+try 723: -187.2803 kJ/mol, 7 bonds, waters' 422222, rings of 3 4 5 6: 1 1 0 0, largest push 1.0e-4 after 679 steps
+try 724: -201.5268 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.8e-5 after 20630 steps
+try 725: -182.6806 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 2 1 0 0, largest push 9.4e-5 after 25161 steps
+try 726: -191.5540 kJ/mol, 6 bonds, waters' 222222, rings of 3 4 5 6: 0 0 0 1, largest push 1.0e-4 after 24044 steps
+try 727: -188.0067 kJ/mol, 7 bonds, waters' 422222, rings of 3 4 5 6: 1 1 0 0, largest push 9.8e-5 after 25172 steps
+try 728: -187.2823 kJ/mol, 7 bonds, waters' 422222, rings of 3 4 5 6: 1 1 0 0, largest push 9.4e-5 after 7754 steps
+try 729: -201.5254 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.9e-5 after 9178 steps
+try 730: -201.5269 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.9e-5 after 15770 steps
+try 731: -196.0445 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 1 2 1 0, largest push 9.7e-5 after 17539 steps
+try 732: -201.5269 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.4e-5 after 18712 steps
+try 733: -201.5268 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.9e-5 after 6474 steps
+try 734: -187.0311 kJ/mol, 7 bonds, waters' 422222, rings of 3 4 5 6: 1 1 0 0, largest push 9.6e-5 after 24477 steps
+try 735: -188.0680 kJ/mol, 7 bonds, waters' 422222, rings of 3 4 5 6: 1 1 0 0, largest push 9.8e-5 after 23136 steps
+try 736: -191.7710 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 2 0 2 0, largest push 9.1e-5 after 18824 steps
+try 737: -188.0673 kJ/mol, 7 bonds, waters' 422222, rings of 3 4 5 6: 1 1 0 0, largest push 9.2e-5 after 6320 steps
+try 738: -201.5268 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 8.5e-5 after 10064 steps
+try 739: -197.6394 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 0 2 0 0, largest push 9.9e-5 after 20811 steps
+try 740: -200.8109 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0, largest push 9.8e-5 after 21730 steps
+try 741: -201.5268 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.8e-5 after 11024 steps
+try 742: -201.1325 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0, largest push 9.7e-5 after 23451 steps
+try 743: -196.0438 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 1 2 1 0, largest push 1.0e-4 after 9562 steps
+try 744: -197.6382 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 0 2 0 0, largest push 9.2e-5 after 6954 steps
+try 745: -201.1323 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0, largest push 9.4e-5 after 16954 steps
+try 746: -187.2829 kJ/mol, 7 bonds, waters' 422222, rings of 3 4 5 6: 1 1 0 0, largest push 9.7e-5 after 28987 steps
+try 747: -201.5254 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.9e-5 after 14817 steps
+try 748: -201.5268 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.7e-5 after 21695 steps
+try 749: -200.4284 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0, largest push 9.9e-5 after 25588 steps
+try 750: -201.5268 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.1e-5 after 30834 steps
+try 751: -196.0445 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 1 2 1 0, largest push 9.2e-5 after 19271 steps
+try 752: -201.5252 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 1.0e-4 after 5507 steps
+try 753: -201.5269 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.6e-5 after 10816 steps
+try 754: -197.1796 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 0 2 0 0, largest push 9.1e-5 after 14447 steps
+try 755: -188.0680 kJ/mol, 7 bonds, waters' 422222, rings of 3 4 5 6: 1 1 0 0, largest push 9.9e-5 after 36738 steps
+try 756: -189.1064 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 1 0 1 0, largest push 9.7e-5 after 16890 steps
+try 757: -201.1325 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0, largest push 9.8e-5 after 11271 steps
+try 758: -196.0440 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 1 2 1 0, largest push 9.9e-5 after 6107 steps
+try 759: -201.1322 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0, largest push 9.6e-5 after 9893 steps
+try 760: -200.8113 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0, largest push 9.3e-5 after 19498 steps
+try 761: -194.4458 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 0 1 2 0, largest push 9.3e-5 after 2970 steps
+try 762: -201.5269 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 8.1e-5 after 17399 steps
+try 763: -196.6088 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 7.6e-5 after 14736 steps
+try 764: -201.5269 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.8e-5 after 23116 steps
+try 765: -201.1325 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0, largest push 9.2e-5 after 29596 steps
+try 766: -200.8096 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0, largest push 9.8e-5 after 369 steps
+try 767: -201.1322 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0, largest push 8.9e-5 after 33059 steps
+try 768: -197.6388 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 0 2 0 0, largest push 9.8e-5 after 5350 steps
+try 769: -197.6388 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 0 2 0 0, largest push 9.6e-5 after 14492 steps
+try 770: -196.6104 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.9e-5 after 14391 steps
+try 771: -191.5540 kJ/mol, 6 bonds, waters' 222222, rings of 3 4 5 6: 0 0 0 1, largest push 9.7e-5 after 19984 steps
+try 772: -188.0071 kJ/mol, 7 bonds, waters' 422222, rings of 3 4 5 6: 1 1 0 0, largest push 9.6e-5 after 11457 steps
+try 773: -189.7270 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 1 0 1 0, largest push 9.7e-5 after 16998 steps
+try 774: -191.7708 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 2 0 2 0, largest push 9.9e-5 after 9894 steps
+try 775: -201.5268 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.6e-5 after 23313 steps
+try 776: -201.5268 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 8.4e-5 after 24049 steps
+try 777: -201.5268 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.0e-5 after 14266 steps
+try 778: -191.2689 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 2 0 2 0, largest push 9.4e-5 after 21443 steps
+try 779: -196.6104 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.4e-5 after 14690 steps
+try 780: -186.5005 kJ/mol, 7 bonds, waters' 422222, rings of 3 4 5 6: 1 1 0 0, largest push 9.8e-5 after 733 steps
+try 781: -201.5254 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.9e-5 after 16985 steps
+try 782: -188.0071 kJ/mol, 7 bonds, waters' 422222, rings of 3 4 5 6: 1 1 0 0, largest push 9.9e-5 after 17174 steps
+try 783: -197.6387 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 0 2 0 0, largest push 9.1e-5 after 19372 steps
+try 784: -201.1317 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0, largest push 7.9e-5 after 7644 steps
+try 785: -189.0543 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 1 0 1 0, largest push 1.0e-4 after 6282 steps
+try 786: -201.5268 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.9e-5 after 19819 steps
+try 787: -188.0679 kJ/mol, 7 bonds, waters' 422222, rings of 3 4 5 6: 1 1 0 0, largest push 9.9e-5 after 15674 steps
+try 788: -196.0438 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 1 2 1 0, largest push 9.9e-5 after 18769 steps
+try 789: -201.5254 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.5e-5 after 14856 steps
+try 790: -201.5269 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.0e-5 after 4807 steps
+try 791: -197.1793 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 0 2 0 0, largest push 9.8e-5 after 14300 steps
+try 792: -201.1318 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0, largest push 1.0e-4 after 7392 steps
+try 793: -201.1316 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0, largest push 9.2e-5 after 12897 steps
+try 794: -186.5256 kJ/mol, 7 bonds, waters' 422222, rings of 3 4 5 6: 1 1 0 0, largest push 1.0e-4 after 6585 steps
+try 795: -188.0069 kJ/mol, 7 bonds, waters' 422222, rings of 3 4 5 6: 1 1 0 0, largest push 1.0e-4 after 7523 steps
+try 796: -201.1322 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0, largest push 8.9e-5 after 21271 steps
+try 797: -201.5254 kJ/mol, 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0, largest push 9.3e-5 after 5578 steps
+try 798: -200.8113 kJ/mol, 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0, largest push 8.9e-5 after 28648 steps
+try 799: -186.1400 kJ/mol, 7 bonds, waters' 332222, rings of 3 4 5 6: 0 2 0 0, largest push 9.5e-5 after 28247 steps
+the forms, least first (3074 s):
+  -201.5269 kJ/mol, met 270 times: 9 bonds, waters' 333333, rings of 3 4 5 6: 2 3 0 0
+  -201.1326 kJ/mol, met 111 times: 8 bonds, waters' 333322, rings of 3 4 5 6: 0 5 0 0
+  -198.1830 kJ/mol, met 20 times: 8 bonds, waters' 333322, rings of 3 4 5 6: 1 2 1 0
+  -197.6394 kJ/mol, met 122 times: 7 bonds, waters' 332222, rings of 3 4 5 6: 0 2 0 0
+  -194.6460 kJ/mol, met 18 times: 7 bonds, waters' 332222, rings of 3 4 5 6: 0 1 2 0
+  -191.7710 kJ/mol, met 39 times: 8 bonds, waters' 333322, rings of 3 4 5 6: 2 0 2 0
+  -191.5542 kJ/mol, met 31 times: 6 bonds, waters' 222222, rings of 3 4 5 6: 0 0 0 1
+  -189.7587 kJ/mol, met 20 times: 7 bonds, waters' 332222, rings of 3 4 5 6: 1 0 1 0
+  -188.0680 kJ/mol, met 148 times: 7 bonds, waters' 422222, rings of 3 4 5 6: 1 1 0 0
+  -187.1865 kJ/mol, met 7 times: 8 bonds, waters' 433222, rings of 3 4 5 6: 2 1 0 0
+  -186.0238 kJ/mol, met 1 times: 8 bonds, waters' 433222, rings of 3 4 5 6: 1 3 0 0
+  -182.7179 kJ/mol, met 5 times: 7 bonds, waters' 432221, rings of 3 4 5 6: 0 3 0 0
+  -182.6814 kJ/mol, met 3 times: 8 bonds, waters' 333322, rings of 3 4 5 6: 2 1 0 0
+  -176.7520 kJ/mol, met 1 times: 8 bonds, waters' 433321, rings of 3 4 5 6: 2 2 0 0
+  -168.8681 kJ/mol, met 2 times: 8 bonds, waters' 433222, rings of 3 4 5 6: 3 0 0 0
+  -155.8466 kJ/mol, met 2 times: apart, 5 bonds, waters' 222220, rings of 3 4 5 6: 0 0 1 0

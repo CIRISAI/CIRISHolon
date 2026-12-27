@@ -1,0 +1,1 @@
+plain (arm 0.96651 A), step 10 a.u., 4000 steps, 3000 walkers, seed 1: the pair stands at 1102.5 +- 1.2 cm-1 = 13.189 +- 0.014 kJ/mol; the lowest place met -21.52 kJ/mol; 64 s

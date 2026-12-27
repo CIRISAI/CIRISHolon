@@ -1,0 +1,5 @@
+600 waters, law 7, 8 copies at 300 K, 5 fs, 4 inner, each copy 8 times its own mass, bath 2 a ps, side 29.5; walls -10.0 to 61.1; moments 0.6348 1.8032 1.1684
+   1.0 ps  1.0074 g/cm3  U -40.041  K 19.206 kJ/mol  speeds 239.8 K  the H's spread 0.0708 A, the centre's 0.02417  push - MPa  46 s
+   2.0 ps  1.0065 g/cm3  U -39.964  K 10.717 kJ/mol  speeds 288.8 K  the H's spread 0.0781 A, the centre's 0.02651  push - MPa  92 s
+   3.0 ps  1.0006 g/cm3  U -39.786  K 9.603 kJ/mol  speeds 293.9 K  the H's spread 0.0791 A, the centre's 0.02687  push - MPa  142 s
+   4.0 ps  1.0013 g/cm3  U -39.828  K 9.019 kJ/mol  speeds 296.7 K  the H's spread 0.0792 A, the centre's 0.02706  push - MPa  198 s

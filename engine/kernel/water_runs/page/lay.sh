@@ -7,8 +7,7 @@
 # It does, in turn, and stops at the first that fails:
 #   1. the builder: sheet5v.bin and sheet5v.json, into engine/kernel/live5h/own/ (the .bin is not kept in the tree);
 #   2. waters.mjs: docs/water-cube/waters.js and docs/water-cube/sheet5v.bin, from them;
-#   3. docs/water-cube/smoke.mjs, which runs smoke-waters.mjs; until the page stands in docs/water-cube/index.html
-#      it runs smoke-waters.mjs alone on PAGE;
+#   3. docs/water-cube/smoke.mjs, which runs smoke-waters.mjs;
 #   4. live5h/check.mjs: the engine on beats against the engine on ticks, both waters, and its cost;
 #   5. live5h/plants.mjs: the planted faults of smoke-waters.mjs;
 #   6. the page in Chromium, on a server of this machine and as one file: live5h/browser.cjs, with pictures into
@@ -17,7 +16,7 @@
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/../../../.." && pwd)"; live="$root/engine/kernel/live5h"; site="$root/docs/water-cube"
 src="${1:?usage: lay.sh READINGS.json|DIR [--no-browser]}"; browser=1; [ "${2:-}" = "--no-browser" ] && browser=0
-PAGE="$site/index.html"; grep -q 'from "./waters.js"' "$PAGE" || PAGE="$live/live.html"
+PAGE="$site/index.html"
 own="$live/own"; mkdir -p "$own" "$here/shots"
 
 echo "== 1. the sheet"
@@ -30,8 +29,7 @@ fi
 echo "== 2. waters.js"
 (cd "$live" && node waters.mjs --own "$own" | cut -c1-160)
 echo "== 3. the smoke test"
-if [ "$PAGE" = "$site/index.html" ]; then node "$site/smoke.mjs" | grep -v '^ok' || true; node "$site/smoke.mjs" > /dev/null
-else node "$site/smoke-waters.mjs" --page "$PAGE"; fi
+node "$site/smoke.mjs" > "$here/shots/smoke.txt" || { grep -v '^ok' "$here/shots/smoke.txt"; exit 1; }; tail -1 "$here/shots/smoke.txt"
 echo "== 4. the engine's check"
 (cd "$live" && nice -n 19 node check.mjs | tee "$here/shots/check.txt" | grep -v '^      ')
 echo "== 5. the planted faults"

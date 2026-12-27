@@ -19,6 +19,10 @@ const FILES = ['docs/water-cube/index.html', 'docs/water-cube/cube-draw.js', 'do
   `${ENG}/cube_k.mjs`, `${ENG}/cube_fields.mjs`,
   `${ENG}/atoms/check_runs.mjs`, `${ENG}/atoms/runs.list`, `${ENG}/atoms/runs_long.list`,
   ...fs.readdirSync(path.join(ROOT, ENG, 'atoms/runs')).filter((f) => f.endsWith('.txt')).map((f) => `${ENG}/atoms/runs/${f}`)];
+// the two waters' files, which the check's item 10 (smoke-waters.mjs) reads
+for (const f of [...['beat-engine.js', 'beat-side.js', 'own-scenes.js', 'waters.js', 'sheet5v.bin', 'kernel_s5h.wasm', 'smoke-waters.mjs'].map((x) => `docs/water-cube/${x}`),
+  ...fs.readdirSync(path.join(ROOT, 'engine/kernel')).filter((x) => x.endsWith('.mjs')).map((x) => `engine/kernel/${x}`),
+  'engine/kernel/kernel_s5h.wasm', 'engine/kernel/pins5h.sha256', 'engine/kernel/live5h/waters.mjs', 'engine/kernel/live5h/own/sheet5v.json']) if (!FILES.includes(f)) FILES.push(f);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cube-smoke-'));
 const fresh = () => { for (const f of FILES) { const to = path.join(tmp, f); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), to); } };
 const run = () => { const r = spawnSync(process.execPath, [path.join(tmp, 'docs/water-cube/smoke.mjs')], { encoding: 'utf8' }); return { code: r.status, fails: r.stdout.split('\n').filter((l) => l.startsWith('FAIL')) }; };

@@ -32,11 +32,15 @@ const asks = mol.match(/^import \{([^}]*)\} from "\.\/cube-atoms\.js";\n/m);
 if (!asks) throw new Error("the molecules' import of their engine was not found");
 mol = once(once(mol, asks[0], `const { ${asks[1].trim()} } = ATOMS;\n`), 'new Worker(new URL("./cube-atoms.js", import.meta.url), { type: "module" })', 'null');
 const plays = once(once(theirs('own-scenes.js'), 'import { SCENES, stepDone } from "./cube-scenes.js";\n', ''), 'export { stepDone };\n', '');
+const html = readFileSync(PAGE, 'utf8');
+// the names the page takes from cube-molecules.js, read from the page's own import
+const molAsk = html.match(/import \{([^}]*)\} from "\.\/cube-molecules\.js";/);
+if (!molAsk) throw new Error("the page's import of cube-molecules.js was not found");
+const molNames = molAsk[1].split(',').map((x) => x.trim()).filter(Boolean);
 const modules = wrap('{ createCubeDrawer, createMoleculeDrawer }', theirs('cube-draw.js'), ['createCubeDrawer', 'createMoleculeDrawer'])
-  + wrap('ATOMS', atoms, atomNames) + wrap('{ molVerdict, startOf, boxWidth, iceName, createMolecules }', mol, ['molVerdict', 'startOf', 'boxWidth', 'iceName', 'createMolecules'])
+  + wrap('ATOMS', atoms, atomNames) + wrap(`{ ${molNames.join(', ')} }`, mol, molNames)
   + wrap('{ startEngine, KERNEL, GRIDS }', side, ['startEngine', 'KERNEL', 'GRIDS']) + wrap('{ SCENES, stepDone }', theirs('cube-scenes.js'), ['SCENES', 'stepDone'])
   + wrap('{ scenesOf, GOES_ON }', plays, ['scenesOf', 'GOES_ON']) + `    const WATERS = ${JSON.stringify(waters)};\n` + wrap('Z', theirs('cube-zoom.js'), await names(site, 'cube-zoom.js'));
-const html = readFileSync(PAGE, 'utf8');
 let page = html;
 const a = page.indexOf('    /*MODULES*/'), b = page.indexOf('    /*END MODULES*/');
 if (a < 0 || b < a) throw new Error("the page's imports were not found");

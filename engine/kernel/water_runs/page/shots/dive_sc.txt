@@ -1,0 +1,18 @@
+green phone, real water: the dive into the water of the scene sc ends in 1080 atoms' worth of molecules, at level 23.18
+      z-size: 2.61 nm wide
+      z-eng: 360 molecules of liquid water · every atom
+      z-what: The picture shows a part of the cube 2.61 nm wide and 2.61 nm tall, around the liquid water (column 8, row 8, layer 3 of 15 from the floor). It is drawn by the kernel's heat clock: the module kernel_s5t.wasm, 80,704 bytes, checked on this page against the digest the repository's gates hold. The view is 27 cells across, each 1.86 nm wide. That is level 2 of the kernel's mesh; level 2 is its finest. The mesh keeps 20,255 cells for the whole cube, and the page has had it placed 19 times.
+      m-what: 360 molecules of liquid water in a box 2.51 by 2.61 by 2.46 nm. Every atom is drawn: 360 red oxygens and 720 white hydrogens. They stand for the water in the heat clock's finest cell at the middle of the view. That cell is 1.86 nm wide and at 618.4 K (345 °C). The cube's cell around it (column 8, row 8, layer 3 of 15 from the floor) is under 340 atm, and its water weighs 669 kg/m³. The molecules are run at that temperature and that weight.
+      m-num: Hydrogen bonds each molecule has now: 2.06 (4 in ice). All 360 molecules hang together in one piece. Their own temperature now: 609 K (so few molecules swing some kelvins around the cell's). Time shown so far: 3.71 ps.
+      m-clock: One second on your screen is 0.30 picoseconds here (asked 1.00; this device gives 0.30). Time runs 3.3 trillion times slower than real time. At this pace one second of the cube would take 100,000 years to watch. The model of water is TIP4P/2005: each molecule is stiff, and they move by Newton's law in steps of 2 femtoseconds.
+      mol-say: You are zoomed in, and the cube's clock stands still. Tap Whole cube, or zoom out, to go back.
+green phone, real: the cube's ledgers 0 0 0 0 0; 0 errors 
+green wide, real water: the dive into the water of the scene sc ends in the page's own refusal, at level 2.12
+      z-size: 58.5 m wide
+      z-eng: The cube's own engine · cells 105 m wide
+      z-what: The picture shows a part of the cube 58.5 m wide and 78.0 m tall, around the liquid water (column 8, row 8, layer 6 of 15 from the floor). It is the cube's own engine, drawn closer. The cube's clock stands still.
+      m-what: Getting the molecules…
+      mol-card: The zoom stops at 58 m hereCloser in, the kernel's heat clock and then a model of molecules draw the picture. The page goes on only where a run has checked that model. No molecules are shown for this water. The molecule model was checked for liquid water from 250 K to 620 K, from just under the weight real water has beside its steam (580 kg/m³ at this temperature) up to 1,300 kg/m³, and from 650 K as the one fluid that water and steam are there. This cell's water is at 645.6 K and weighs 579 kg/m³. That is outside what was checked, so the page does not show it.
+      mol-say: You are zoomed in, and the cube's clock stands still. Tap Whole cube, or zoom out, to go back.
+green wide, real: the cube's ledgers 0 0 0 0 0; 0 errors 
+all green

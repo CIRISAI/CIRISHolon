@@ -7,7 +7,8 @@
 //   W3. waters.js is what engine/kernel/live5h/waters.mjs writes today from real water's sheet, the own water's sheet
 //       (sheet5v.bin) and the builder's numbers (engine/kernel/live5h/own/sheet5v.json). So every number of the own
 //       water on the page is the builder's, and none is typed.
-//   W4. The page writes its words on the own water from waters.js: the two places for them are empty in the file,
+//   W4. The page shows no molecules of the one fluid (cube-molecules.js, RANGES.fluid) for the own water.
+//       The page writes its words on the own water from waters.js: the two places for them are empty in the file,
 //       the page has the switch's two buttons; and where the own water's zoom ends in molecules the page says what
 //       they are.
 //   W5. The own water's scenes (own-scenes.js): one for each scene of real water; every step inside that water's
@@ -70,6 +71,13 @@ const sheets = { real: read(WATERS.real.sheet.file), own: read(WATERS.own.sheet.
   line(empty.length === 0 && fills.length === 0, `W4 the page's words on the own water are written from waters.js, and their two places are empty in the file` + (empty.length || fills.length ? ` (not so: ${[...empty, ...fills].join(', ')})` : ''));
   const named = (page.match(/TIP4P\/2005, a published model of real water/g) || []).length;
   line(named >= 2 && page.includes('if (waterOn === "own" && kind !== "air") $("m-what").textContent += '), `W4 where the own water's zoom ends in molecules, the page says that they are TIP4P/2005, a published model of real water, and not the kernel's own`);
+  // the molecules of the one fluid over real water's critical point are not shown for the own water
+  const MOL = await import(new URL('cube-molecules.js', HERE)), i0 = page.indexOf('const molSays = '), i1 = page.indexOf('\n    };', i0);
+  let says = null; try { says = new Function('waterOn', 'isFluid', 'WATERS', 'molVerdict', page.slice(i0, i1 + 7) + ' return molSays;'); } catch (e) { says = null; }
+  const hot = { T: MOL.RANGES.fluid.tLo + 10, rho: 500 }, cool = { T: 300, rho: 997 }, uses = page.split('molVerdict(').length - 1;
+  const v = says && i0 > 0 ? [says('own', MOL.isFluid, WATERS, MOL.molVerdict)('water', { water: hot }), says('real', MOL.isFluid, WATERS, MOL.molVerdict)('water', { water: hot }), says('own', MOL.isFluid, WATERS, MOL.molVerdict)('water', { water: cool })] : null;
+  line(!!v && !v[0].ok && v[1].ok && v[2].ok && uses === 1 && /\d K/.test(v[0].why || ''), `W4 the page shows no molecules of the one fluid for the own water: at ${hot.T} K it refuses the own water and shows real water, at 300 K it shows both, and the page asks the model's verdict in that one place`
+    + ` (the own water's slider ends at ${WATERS.own.thi} K; the model's fluid begins at ${MOL.RANGES.fluid.tLo} K)`);
   line(buttons.length === 0, `W4 the page has the switch's two buttons, real water and the kernel's own` + (buttons.length ? ` (missing: ${buttons.join(', ')})` : ''));
 }
 

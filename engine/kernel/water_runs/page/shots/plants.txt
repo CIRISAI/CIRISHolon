@@ -1,4 +1,6 @@
 ok    clean copy: the check passes
+ok    the page shows the one fluid's molecules for the own water: caught (W4)
+ok    the zoom's start asks the model's verdict past the own water's rule: caught (W4)
 ok    the page no longer imports waters.js: caught (W1)
 ok    one byte of the page's kernel is changed: caught (W2)
 ok    beat-side.js names another digest for the kernel: caught (W2)
@@ -18,4 +20,4 @@ ok    the engine hands the kernel the six numbers in another order: caught (W6)
 ok    the engine reports the melting 1 K higher than the sheet has it: caught (W6)
 ok    the freeze scene says the own water stays liquid: caught (W6)
 ok    the engine lays the own water with no guards: caught (W6)
-19 of 19 planted faults caught
+21 of 21 planted faults caught

@@ -19,6 +19,8 @@ const edit = (f, from, to) => { const p = path.join(tmp, f), s = fs.readFileSync
 const flip = (f) => { const p = path.join(tmp, f), b = fs.readFileSync(p); b[b.length >> 1] ^= 1; fs.writeFileSync(p, b); };
 
 const PLANTS = [
+  ["the page shows the one fluid's molecules for the own water", () => edit(`${D}/index.html`, 'if (waterOn === "own" && p && isFluid(part, p.T)) return', 'if (false) return')],
+  ["the zoom's start asks the model's verdict past the own water's rule", () => edit(`${D}/index.html`, 'v = molSays(part, { [part]: src });', 'v = molVerdict(part, { [part]: src });')],
   ['the page no longer imports waters.js', () => edit(`${D}/index.html`, 'import WATERS from "./waters.js";', 'const WATERS = { real: {}, own: {} };')],
   ["one byte of the page's kernel is changed", () => flip(`${D}/kernel_s5h.wasm`)],
   ['beat-side.js names another digest for the kernel', () => edit(`${D}/beat-side.js`, 'sha256: "0', 'sha256: "1')],

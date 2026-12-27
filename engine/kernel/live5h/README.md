@@ -3,10 +3,10 @@
 The page is one HTML file that opens with no server. It runs two cubes of water side by side under the same buttons,
 real water and the kernel's own, and draws the one the switch names.
 
-- **Build the page:** `node build_live.mjs OUT.html --page live.html`. The file is 3.54 MB on law 7's counted sheet.
-  The page is `live.html`. Every other part is read from `docs/water-cube`: `beat-engine.js`, `beat-side.js` (the
+- **Build the page:** `node build_live.mjs OUT.html`. The file is 3.54 MB on law 7's counted sheet.
+  The page is `docs/water-cube/index.html`. Every other part is read from the same folder: `beat-engine.js`, `beat-side.js` (the
   page's side of one engine), `own-scenes.js`, `waters.js`, the sheets, the kernel, the picture, the zoom and the
-  molecules. The same `live.html` runs unpacked from a server that serves `docs/water-cube`.
+  molecules. The same page runs unpacked from a server that serves `docs/water-cube`.
 - **Check the page:** `node browser.cjs OUT.html DIR` or `node browser.cjs URL DIR`, in Chromium at a phone's and a
   desktop's size and, for a file, in a frame that refuses workers. It writes pictures into `DIR`.
 - **The kernel's own water, in the page.** Its sliders' ends, its scenes' steps and every word on it are made from
@@ -24,8 +24,8 @@ points and the sheets' SHA-256.
 
 - **Build:** `node waters.mjs --own DIR`. `DIR` is the folder `sheet5v` wrote (`sheet5v.json`, `sheet5v.bin`). It
   writes `docs/water-cube/waters.js` and `docs/water-cube/sheet5v.bin`, and keeps `own/sheet5v.json`.
-- **Check:** `node check.mjs`, 40 s of processor. `node ../../../docs/water-cube/smoke-waters.mjs --page live.html`
-  is the page's smoke test, and `node plants.mjs` lays its 19 planted faults.
+- **Check:** `node check.mjs`, 40 s of processor. `node ../../../docs/water-cube/smoke-waters.mjs`
+  is the page's smoke test, and `node plants.mjs` lays its 21 planted faults.
 - **New messages:** `init` carries `water`, and takes `pace` and `whole`. `{ t: 'pace', x }` takes 1, 5, 20, `'max'`,
   or `null` for the page's own asks by `add`. `{ t: 'draw', every, slice }` sets the least milliseconds between
   pictures.

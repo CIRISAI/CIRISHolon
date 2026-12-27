@@ -7,3 +7,4 @@ thirds 5 of 2551: 5.133 angstrom, the third 0.0007, the field's -0.0012 kJ/mol; 
 thirds 6 of 2551: 4.031 angstrom, the third 0.0261, the field's -0.0144 kJ/mol; 3.7 s
 thirds 7 of 2551: 4.635 angstrom, the third 0.2008, the field's 0.1966 kJ/mol; 3.8 s
 thirds 8 of 2551: 6.602 angstrom, the third -0.0005, the field's -0.0008 kJ/mol; 3.2 s
+thirds 9 of 2551: 5.787 angstrom, the third -0.0123, the field's -0.0117 kJ/mol; 4.0 s

@@ -32,3 +32,5 @@ l7_liq350_sp_1
 l7_ice200_s2215_cl
 l7_ice200_s2230_cl
 l7_ice200_s2230_sp
+l7_ice200_s2245_cl
+l7_ice200_s2245_sp

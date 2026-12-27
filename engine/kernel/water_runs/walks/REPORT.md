@@ -72,6 +72,75 @@ Rings of P copies, 600 waters in the slab of side 29.5 A, 10 ps of settling and 
   density 0.9973 beside the spread walk's 0.997 +- 0.004. Carried to all copies by one over P squared from four and
   eight, the energy is -47.09 +- 0.17.
 
+## Task 3: law 7 by the spread walk, beside its classical twin
+
+Every walk: 600 waters, seed 1 where no seed is named (the last figure of a liquid's name is its seed), `--tune 3`.
+The liquid: `spread_liquid.mjs`, 10 ps of settling and 60 ps. Ice: `spread_l.mjs`, 5 ps and 30 ps, the last four
+figures of `s2215` its side, 22.15 A. `sp` is the spread walk and `cl` its classical twin. The temperature in a
+name is the bath's. The heats are of travel and of the three turnings, by the half steps' speeds; the spread walk's
+four baths hold them at the bath's temperature, and the classical walk's bath is not steered. The count is heard in
+the quiet 5.12 ps at the walk's end: on `cl` it is the near end of the road, on `sp` the far end.
+
+| walk | g/cm3 | potential, kJ/mol | push across, MPa | heats, K | the count heard, its energy, kJ/mol |
+|---|---|---|---|---|---|
+| `l7_ice200_s2215_cl` | 0.9384 +- 0.0005 | -55.055 +- 0.023 | -50 +- 2 | 198.7 199.8 199.7 200.2 | 5.986, 10.224 |
+| `l7_ice200_s2215_sp` | 0.9153 +- 0.0009 | -49.320 +- 0.022 | 76 +- 4 | 200.0 199.9 200.1 199.9 | 5.053, 8.809 |
+| `l7_ice200_s2230_cl` | 0.9316 +- 0.0005 | -54.897 +- 0.015 | -144 +- 5 | 198.7 199.4 199.5 199.6 | 5.946, 10.162 |
+| `l7_ice200_s2230_sp` | 0.9090 +- 0.0010 | -49.323 +- 0.019 | 14 +- 4 | 200.0 199.9 200.1 200.1 | 5.012, 8.746 |
+| `l7_ice200_s2245_cl` | 0.9247 +- 0.0005 | -54.872 +- 0.018 | -234 +- 2 | 198.7 199.9 199.5 200.5 | 5.883, 10.067 |
+| `l7_ice200_s2245_sp` | 0.9026 +- 0.0010 | -49.281 +- 0.005 | -51 +- 7 | 200.1 199.9 200.0 199.9 | 5.011, 8.740 |
+| `l7_ice240_s2215_cl` | 0.9332 +- 0.0006 | -53.482 +- 0.025 | -37 +- 3 | 238.9 240.4 239.5 240.6 | 5.059, 8.976 |
+| `l7_ice240_s2215_sp` | 0.9129 +- 0.0011 | -48.357 +- 0.023 | 89 +- 5 | 240.2 239.8 240.1 240.0 | 4.311, 7.779 |
+| `l7_ice240_s2230_cl` | 0.9265 +- 0.0006 | -53.401 +- 0.026 | -111 +- 9 | 238.9 240.8 239.5 240.3 | 5.031, 8.931 |
+| `l7_ice240_s2230_sp` | 0.9066 +- 0.0011 | -48.316 +- 0.022 | 17 +- 3 | 239.9 239.8 240.2 240.0 | 4.277, 7.725 |
+| `l7_ice240_s2245_cl` | 0.9196 +- 0.0005 | -53.437 +- 0.020 | -180 +- 5 | 239.0 240.8 239.7 240.4 | 4.982, 8.855 |
+| `l7_ice240_s2245_sp` | 0.9002 +- 0.0012 | -48.277 +- 0.016 | -38 +- 8 | 240.1 239.9 240.1 240.1 | 4.254, 7.686 |
+| `l7_liq260_cl_1` | 1.0028 +- 0.0062 | -47.273 +- 0.169 | -89 +- 10 | 259.3 260.5 259.7 261.2 | 3.809, 6.962 |
+| `l7_liq260_sp_1` | 1.0234 +- 0.0038 | -42.049 +- 0.041 | -59 +- 4 | 260.0 259.9 259.9 260.0 | 2.972, 5.539 |
+| `l7_liq280_cl_1` | 1.0049 +- 0.0090 | -46.135 +- 0.130 | -81 +- 3 | 279.0 280.5 279.9 281.0 | 3.447, 6.387 |
+| `l7_liq280_sp_1` | 1.0032 +- 0.0027 | -40.940 +- 0.063 | -67 +- 6 | 280.1 280.0 279.9 280.0 | 2.772, 5.224 |
+| `l7_liq300_cl_1` | 0.9967 +- 0.0054 | -44.521 +- 0.032 | -64 +- 5 | 297.8 301.2 299.6 301.2 | 2.946, 5.547 |
+| `l7_liq300_cl_2` | 1.0124 +- 0.0012 | -44.346 +- 0.017 | -64 +- 1 | 298.3 300.4 299.3 300.6 | 2.922, 5.504 |
+| `l7_liq300_cl_3` | 1.0115 +- 0.0040 | -44.324 +- 0.047 | -79 +- 2 | 300.1 300.6 299.3 300.9 | 2.972, 5.594 |
+| `l7_liq300_cl_4` | 1.0052 +- 0.0046 | -44.393 +- 0.011 | -81 +- 8 | 299.0 301.2 298.8 300.9 | 3.009, 5.659 |
+| `l7_liq300_sp_1` | 1.0007 +- 0.0019 | -39.758 +- 0.057 | -67 +- 7 | 300.0 300.0 300.0 300.2 | 2.409, 4.603 |
+| `l7_liq300_sp_2` | 0.9953 +- 0.0015 | -39.857 +- 0.033 | -76 +- 7 | 300.0 300.1 300.0 300.0 | 2.443, 4.666 |
+| `l7_liq300_sp_3` | 1.0006 +- 0.0034 | -39.857 +- 0.042 | -64 +- 2 | 300.0 300.1 299.9 299.8 | 2.432, 4.646 |
+| `l7_liq300_sp_4` | 1.0041 +- 0.0047 | -39.864 +- 0.017 | -61 +- 4 | 299.9 300.1 300.0 300.0 | 2.426, 4.635 |
+| `l7_liq350_cl_1` | 0.9972 +- 0.0041 | -40.854 +- 0.064 | -52 +- 4 | 347.7 351.2 349.2 351.1 | 2.234, 4.325 |
+| `l7_liq350_sp_1` | 0.9698 +- 0.0030 | -36.952 +- 0.067 | -58 +- 4 | 350.0 349.9 350.0 349.8 | 1.937, 3.790 |
+
+**The liquid at a bath of 300 K, four seeds, the error by the seeds' scatter** (`node means.mjs`):
+
+| | g/cm3 | potential, kJ/mol | the count heard | its energy |
+|---|---|---|---|---|
+| classical | 1.0064 +- 0.0036 | -44.396 +- 0.044 | 2.963 +- 0.019 | 5.576 +- 0.033 |
+| the spread walk | 1.0002 +- 0.0018 | -39.834 +- 0.025 | 2.428 +- 0.007 | 4.637 +- 0.013 |
+
+- The spread takes 0.62 +- 0.40 % off the liquid's density and lifts its potential by 4.56 +- 0.05 kJ/mol.
+- **The far-end count** is 0.819 of the near end's (2.428 against 2.963 kJ/mol). The mean of the two ends is 0.910
+  of the count as read on the classical walk, and 0.864 with the step's 0.95. `COMMON.md` has 0.88 +- 0.02.
+- **The liquid by temperature, one seed a bath.** The spread walk reads 1.0234 +- 0.0038, 1.0032 +- 0.0027,
+  1.0002 +- 0.0018 (four seeds) and 0.9698 +- 0.0030 g/cm3 at baths of 260, 280, 300 and 350 K; the classical walk
+  1.0028, 1.0049, 1.0064 and 0.9972. The four seeds at 300 K scatter by 0.0036 (spread) and 0.0072 (classical), so
+  one seed does not part 260 from 280 K, and the density's peak is not read.
+
+**Ice where nothing pushes across the column**, the straight line through three sides (`node table.mjs l7_ice`):
+
+| bath | walk | g/cm3 | potential, kJ/mol | the pushes at 22.15, 22.30, 22.45 A, MPa |
+|---|---|---|---|---|
+| 240 K | classical | 0.9368 +- 0.0009 | -53.476 +- 0.030 | -37, -111, -181 |
+| 240 K | the spread walk | 0.9043 +- 0.0009 | -48.303 +- 0.012 | 90, 17, -38 |
+| 200 K | classical | 0.9422 +- 0.0007 | -55.084 +- 0.027 | -50, -144, -235 |
+| 200 K | the spread walk | 0.9076 +- 0.0007 | -49.304 +- 0.008 | 76, 15, -51 |
+
+- The spread takes 3.47 +- 0.14 % off law 7's ice at 240 K and 3.67 +- 0.11 % at 200 K, where it takes 2.61 % off
+  the published ice at 240 K (task 1).
+- The classical ice's no push lies outside its three sides, 37 MPa past the nearest; its line is carried that far.
+- From 200 to 240 K the spread walk's ice grows by 0.91 +- 0.31 in 1e-4 a K, the classical one by 1.44 +- 0.30.
+- At 200 K the spread walk's heats stand at 199.9 to 200.1 K with baths of 5 and 10 a ps: the stronger baths of the
+  cold are not needed there.
+
 ## Task 6: the way a few lone waters are read
 `cluster.mjs` and `lowest.mjs` read K lone waters by the walk's own pass: the column is laid at side 60 A, the
 module's count of molecules is set to K, and the pass sums over the K waters. Eight seeded pairs between 3.07 and
@@ -85,6 +154,14 @@ Committed before any solved or measured number of these clusters is looked up.
 **The lone pair's lowest state, repeated.** `dimer3.mjs 10 4000 3000 1 plain`: the pair stands at
 1102.5 +- 1.2 cm-1 (13.189 +- 0.014 kJ/mol). The known row is 1103.7 +- 1.2: they differ by 0.7 of the two errors
 together. It repeats.
+
+**Three waters in their ring: the energy that takes one water off.** `lowest.mjs` walks the lowest state as
+`dimer3.mjs` does, with the walk's own pass for a walker's energy: step 10 a.u., 4,000 steps after 1,200, 3,000
+walkers, seed 1. The pair stands at 1103.4 +- 0.8 cm-1 by the pass (`low2_a`), 0.9 from the row's reading above.
+Three waters stand at 3784.4 +- 2.5 cm-1 (45.271 +- 0.030 kJ/mol) under three lone waters (`low3_a`). **One water
+comes off the ring of three for 2681.0 +- 2.6 cm-1 (32.07 +- 0.03 kJ/mol).** Of the ring's 68.942 kJ/mol at rest
+the three waters' own travel and turning take up 23.67, where they take 8.33 of the pair's 21.528. The same walks at
+half the step are in the list of this line (`low2_b`, `low3_b`).
 
 **The least forms.** `cluster.mjs`: K waters at seeded places, cooled from 150 K to 0 K over 24 ps, then brought to
 rest until no push is over 1e-4 kJ/mol/A. Tries: 20, 40, 150, 300 and 800 for two to six waters. A form is told by
@@ -141,6 +218,12 @@ cage, book and ring. They hold no zero-point motion, so law 7 without the arms' 
   deeper, where the liquid's free energy and ice ask law 7 for more binding (`COMMON.md`, 5), so the lone
   clusters do not show the electrons' missing pieces that the liquid shows; they show law 7's third at the short
   bonds of a lone ring (2.7 to 2.8 A between oxygens), places that the liquid's and the ice's rows hold few of.
+- **Three waters, measured.** Read in a web search's summary of the paper of Ch'ng, Samanta, Wang, Bowman and
+  Reisler: one water comes off the ring of three for 2650 +- 150 cm-1 by experiment, and an earlier calculation
+  gives 2726 +- 30. Law 7 with its waters' travel and turning kept gives 2681.0 +- 2.6 cm-1 (its walk's own error,
+  at a step of 10 a.u.): 31 over the measured number, a fifth of its error, and 45 under the calculated one. The
+  pair's measured 1105 +- 10 stands beside law 7's 1103.4 +- 0.8. The measured depths do not part law 7 from the
+  truth at three waters: 0.5 kJ/mol a bond is 125 cm-1 on the ring, under the experiment's 150.
 - The order of the six's forms is the solved one, prism, cage, book, ring. Law 7 parts the prism and the ring by
   9.4 kJ/mol where the solved ones are parted by 7.9 +- 1.8.
 

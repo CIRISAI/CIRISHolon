@@ -1,0 +1,1 @@
+S610b: law {"k":7,"rows":35922,"hash":"0x7f9d1a3a6df4f7e3"}, 600 molecules, side 21.8593 Å, 118.771 Å between the walls, the bath at 616.59 K for places at 610 K; 119 bins of 0.9981 Å

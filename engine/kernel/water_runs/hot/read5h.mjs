@@ -4,7 +4,8 @@
 //   node read5h.mjs water                  the universal law's reader on real water's own densities (IAPWS-95)
 //   node read5h.mjs law [--runs DIR]       law 7's critical point by that reader, from the slabs of 5 cells
 //
-// The profile's reader: over a part of 10 ps the oxygens' heights in bins of 1 angstrom are met by
+// The profile's reader: the first 200 ps of a walk's read are left out, for near the critical point the steam fills
+// slower than the walk's wait. Over a part of 50 ps the oxygens' heights in bins of 1 angstrom are met by
 //   rho(z) = rho_v + (rho_l - rho_v)/2 * (tanh((z - z1)/w) - tanh((z - z2)/w)),
 // the bins within WALL of a wall left out. A slab's number is the mean over its parts, its error their scatter.
 // The universal law's reader: rho_l - rho_v = B (1 - T/Tc)^BETA, so (rho_l - rho_v)^(1/BETA) is a line in T that
@@ -19,11 +20,14 @@ const me = fileURLToPath(import.meta.url), HERE = dirname(me), KERNEL = resolve(
 const flag = (name, dflt) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : dflt; };
 const { state, TC, RHOC } = await import(pathToFileURL(join(KERNEL, 'iapws95.mjs')));
 const { gauges, MPA } = await import(pathToFileURL(join(KERNEL, 'scripts5v.mjs')));
-export const BETA = 0.326, NA = 0.602214076, WALL = 8.0, PART = 5;
+export const BETA = 0.326, NA = 0.602214076, WALL = 8.0, PART = 25, SKIP = 100;
 
 const mean = (v) => v.reduce((a, b) => a + b, 0.0) / v.length;
 const sem = (v) => { if (v.length < 2) return NaN; const m = mean(v); return Math.sqrt(v.reduce((s, x) => s + ((x - m) ** 2), 0.0) / (v.length - 1) / v.length); };
-const over = (v) => ({ mean: mean(v), err: sem(v) });
+// a mean and its error: the scatter of the parts, or of their means by threes or by sixes where that is more, for
+// near the critical point a slab's density moves slower than a part
+const by = (v, k) => Array.from({ length: Math.floor(v.length / k) }, (_, i) => mean(v.slice(i * k, (i + 1) * k)));
+export const over = (v) => ({ mean: mean(v), err: Math.max(sem(v), ...[3, 6].filter((k) => v.length >= 4 * k).map((k) => sem(by(v, k)))) });
 
 // ---- a line by the errors' squares: y = a + b (x - x0), x0 the weighted mean of x ------------------------------------
 // returns a, b, their errors (a and b are not correlated about x0), and chi2 a degree of freedom
@@ -112,28 +116,59 @@ function solve(M, g) {
 // counts in bins of `width` over `takes` takes into g/cm3
 export const gram = (count, takes, side, width, mass) => (count * mass) / (takes * side * side * width * NA);
 
-// ---- a slab's file read -----------------------------------------------------------------------------------------------
-// j is slab5h.mjs's file. Parts of PART blocks, 10 ps: each part's profile is read, and its push by the two gauges
-export function slabOf(j) {
-  const { side, height, mass, bins, blocks, block_steps: BLOCK, every, lo } = j, width = height / bins, takes = BLOCK / every;
-  const z = Array.from({ length: bins }, (_, i) => (i + 0.5) * width), keep = z.map((x) => x > WALL && x < height - WALL), zk = z.filter((_, i) => keep[i]);
-  const parts = Array.from({ length: Math.floor(blocks.length / PART) }, (_, k) => blocks.slice(k * PART, (k + 1) * PART));
-  const fits = parts.map((P) => profile(zk, z.map((_, i) => gram(P.reduce((s, b) => s + b.z[i], 0), PART * takes, side, width, mass)).filter((_, i) => keep[i])));
-  const push = parts.map((P) => gauges([0, 1, 2, 3, 4].map((i) => P.reduce((s, b) => s + b.s[i], 0.0)), PART * BLOCK, side, height));
-  // the kernel's own bins, counted at every step from the molecules' own places: the whole read's middle against the
-  // oxygens' bins over the same heights
-  const kw = height / j.kbins, mid = 0.5 * mean(fits.map((f) => f.z1 + f.z2)), a = mid - 6.0, b = mid + 6.0;
+// ---- a slab's files read ----------------------------------------------------------------------------------------------
+// J is the files of slab5h.mjs of one slab, a walk each. The first SKIP blocks of each are left out. Parts of PART
+// blocks, 50 ps. A part whose profile is no slab's (a steam under 0, a liquid over 1.5 g/cm³, or a skin wider than
+// half the slab) is counted in `none` and enters no mean. Each block's bins are moved by
+// whole bins so that the slab's middle stands at one place, for a slab wanders; a part's profile is
+// read from the bins that every block of it covers, and its push by the two gauges. The parts of every walk are one
+// list in the walks' order.
+export function centred(P, bins, keep) {
+  const A = new Array(3 * bins).fill(0), C = new Array(3 * bins).fill(0);
+  for (const b of P) {
+    // the slab's middle: of the bins over the half between the 20 fullest and the 20 emptiest, by what they hold
+    // over the emptiest. The middle of all the molecules is not it, for the steam's own mass holds that back
+    const sorted = b.z.filter((_, i) => keep[i]).sort((x, y) => x - y), lo = mean(sorted.slice(0, 20)), half = 0.5 * (lo + mean(sorted.slice(-20)));
+    let n = 0, m = 0; for (let i = 0; i < bins; i++) if (keep[i] && b.z[i] > half) { n += b.z[i] - lo; m += (b.z[i] - lo) * i; }
+    const c = Math.round(m / n) - Math.floor(bins / 2);
+    for (let i = 0; i < bins; i++) if (keep[i]) { A[i - c + bins] += b.z[i]; C[i - c + bins]++; }
+  }
+  const at = []; for (let k = 0; k < 3 * bins; k++) if (C[k] === P.length) at.push(k);
+  return { index: at.map((k) => k - bins), count: at.map((k) => A[k]) };
+}
+export function slabOf(J) {
+  const j = J[0], { side, height, mass, bins, block_steps: BLOCK, every } = j, width = height / bins, takes = BLOCK / every;
+  const keep = Array.from({ length: bins }, (_, i) => (i + 0.5) * width > WALL && (i + 0.5) * width < height - WALL);
+  const every_ = [], push = [], blocks = J.flatMap((q) => q.blocks.slice(SKIP));
+  for (const q of J) {
+    for (let k = SKIP; k + PART <= q.blocks.length; k += PART) {
+      const P = q.blocks.slice(k, k + PART), c = centred(P, bins, keep);
+      every_.push(profile(c.index.map((i) => (i + 0.5) * width), c.count.map((n) => gram(n, PART * takes, side, width, mass))));
+      push.push(gauges([0, 1, 2, 3, 4].map((i) => P.reduce((s, b) => s + b.s[i], 0.0)), PART * BLOCK, side, height));
+    }
+  }
+  const isSlab = (f) => f.rhoV > 0.0 && f.rhoL < 1.5 && f.w < 0.5 * f.thick, fits = every_.filter(isSlab);
+  // the kernel's own bins, counted at every step from the molecules' own places: the whole read's 20 Å about the
+  // column's middle against the oxygens' bins over the same heights
+  const kw = height / j.kbins, a = (0.5 * height) - 10.0, b = (0.5 * height) + 10.0;
   const inside = (w, n, of) => { let s = 0.0, len = 0.0; for (let i = 0; i < n; i++) { const x0 = i * w, x1 = x0 + w; if (x0 >= a && x1 <= b) { s += of(i); len += w; } } return [s, len]; };
   const [ks, kl] = inside(kw, j.kbins, (i) => blocks.reduce((s, q) => s + q.kn[i], 0)), [os, ol] = inside(width, bins, (i) => blocks.reduce((s, q) => s + q.z[i], 0));
   const half = Math.floor(fits.length / 2), col = (k, v = fits) => over(v.map((f) => f[k]));
   const all = gauges([0, 1, 2, 3, 4].map((i) => blocks.reduce((s, q) => s + q.s[i], 0.0)), blocks.length * BLOCK, side, height);
-  return { unit: j.unit, T: j.T, bath: j.bath, n: j.n, cells: j.cells, ps: blocks.length * BLOCK * j.dt, parts: fits.length, t: mean(blocks.map((q) => q.t)),
-    rhoL: col('rhoL'), rhoV: col('rhoV'), thick: col('thick'), w: col('w'), rms: mean(fits.map((f) => f.rms)),
+  return { unit: j.unit, walks: J.length, T: j.T, bath: j.bath, n: j.n, cells: j.cells, ps: blocks.length * BLOCK * j.dt, parts: every_.length, none: every_.length - fits.length, t: mean(blocks.map((q) => q.t)),
+    rhoL: col('rhoL'), rhoV: col('rhoV'), thick: col('thick'), w: col('w'), rms: mean(fits.map((f) => f.rms)), each: every_.map((f) => [f.rhoL, f.rhoV, f.w, f.thick]),
     halves: { rhoL: [col('rhoL', fits.slice(0, half)), col('rhoL', fits.slice(half))], rhoV: [col('rhoV', fits.slice(0, half)), col('rhoV', fits.slice(half))] },
     walls: { ...over(push.map((g) => g.walls)), mean: all.walls }, molecules: { ...over(push.map((g) => g.molecules)), mean: all.molecules }, arm: all.arm,
-    kernel_mid: gram(ks, blocks.length * BLOCK, side, kl, mass), oxygen_mid: gram(os, blocks.length * takes, side, ol, mass), height, lo };
+    kernel_mid: gram(ks, blocks.length * BLOCK, side, kl, mass), oxygen_mid: gram(os, blocks.length * takes, side, ol, mass), height };
 }
-export const runsOf = (dir) => fs.readdirSync(dir).filter((f) => /^S\d+(x\d+)?\.json$/.test(f)).map((f) => slabOf(JSON.parse(fs.readFileSync(join(dir, f), 'utf8')))).sort((a, b) => (a.cells - b.cells) || (a.T - b.T));
+// every slab of a folder: S<T>[x<cells>][<letter>].json, the walks of one slab read together
+export function runsOf(dir) {
+  const by = new Map();
+  for (const f of fs.readdirSync(dir).filter((x) => /^S\d+(x\d+)?[a-z]?\.json$/.test(x)).sort()) { const k = f.replace(/[a-z]?\.json$/, ''); by.set(k, [...(by.get(k) ?? []), JSON.parse(fs.readFileSync(join(dir, f), 'utf8'))]); }
+  return [...by.values()].map(slabOf).sort((a, b) => (a.cells - b.cells) || (a.T - b.T));
+}
+// the slabs that the law reads: of 5 cells, every part a slab
+export const ofLaw = (S) => S.filter((s) => s.cells === 5 && s.none === 0);
 // the slabs as the law's rows, kg/m3 and MPa; the places' temperature is the named one
 export const rowsOf = (slabs) => slabs.map((s) => ({ T: s.T, rhoL: [1000 * s.rhoL.mean, 1000 * s.rhoL.err], rhoV: [1000 * s.rhoV.mean, 1000 * s.rhoV.err], p: [s.walls.mean, s.walls.err] }));
 
@@ -146,14 +181,14 @@ if (process.argv[1] && resolve(process.argv[1]) === me) {
     const S = runsOf(RUNS);
     for (const s of S) {
       const w = saturation(s.T);
-      console.log(`${s.unit}: ${s.n} molecules, ${fx(s.ps, 0)} ps in ${s.parts} parts, the bath's ${fx(s.t, 1)} K, the places at ${s.T} K`);
+      console.log(`${s.unit}: ${s.n} molecules, ${s.walks} walks, ${fx(s.ps, 0)} ps in ${s.parts} parts, ${s.none} of them no slab, the bath's ${fx(s.t, 1)} K, the places at ${s.T} K`);
       console.log(`  liquid ${pm(s.rhoL, 4)}, steam ${pm(s.rhoV, 4)} g/cm³; the slab ${pm(s.thick, 1)} Å thick, its skin's width ${pm(s.w, 2)} Å; the profile is met within ${fx(s.rms, 4)} g/cm³`);
       console.log(`  the steam pushes with ${pm(s.walls, 2)} MPa on the walls, ${pm(s.molecules, 2)} by the molecules, over an arm of ${fx(s.arm, 1)} Å`);
-      console.log(`  halves: liquid ${pm(s.halves.rhoL[0], 4)} then ${pm(s.halves.rhoL[1], 4)}; steam ${pm(s.halves.rhoV[0], 4)} then ${pm(s.halves.rhoV[1], 4)}; the kernel's own bins ${fx(s.kernel_mid, 4)}, the oxygens' ${fx(s.oxygen_mid, 4)} in the middle 12 Å`);
+      console.log(`  halves: liquid ${pm(s.halves.rhoL[0], 4)} then ${pm(s.halves.rhoL[1], 4)}; steam ${pm(s.halves.rhoV[0], 4)} then ${pm(s.halves.rhoV[1], 4)}; the kernel's own bins ${fx(s.kernel_mid, 4)}, the oxygens' ${fx(s.oxygen_mid, 4)} in the middle 20 Å`);
       console.log(`  real water at ${s.T} K: ${fx(w.rhoL / 1000, 4)} and ${fx(w.rhoV / 1000, 4)} g/cm³, ${fx(w.p, 2)} MPa`);
     }
     if (what === 'law') {
-      const five = S.filter((s) => s.cells === 5), c = critical(rowsOf(five));
+      const five = ofLaw(S), c = critical(rowsOf(five));
       console.log(`law 7, classical, from ${five.map((s) => s.T).join(', ')} K by the exponent ${BETA}: ${told(c)}`);
       fs.writeFileSync(join(HERE, 'critical.json'), `${JSON.stringify({ slabs: S, critical: c }, null, 1)}\n`);
     }

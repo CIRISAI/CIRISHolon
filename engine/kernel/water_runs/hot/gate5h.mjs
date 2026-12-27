@@ -1,6 +1,7 @@
 // Line hot (issue #552): the one gate of the hot slabs' readers. A line a test, and a last line with the count.
 //
-//   node gate5h.mjs [--reader FILE] [--runs DIR] [--no-runs]      (from engine/kernel/water_runs/hot)
+//   node gate5h.mjs [--reader FILE] [--hold FILE] [--builder FILE] [--runs DIR] [--no-runs]
+//                                                           (from engine/kernel/water_runs/hot)
 //
 // H1 real water's two densities: equal push and equal Gibbs energy; one atmosphere at 373.124 K
 // H2 the universal law's reader on real water at 590, 610, 625 and 635 K: within 3 K of 647.096 K (HOT.md, task 2)
@@ -9,16 +10,21 @@
 // H5 the bins: a declared count is its density
 // H6 the walked slabs: the kernel's own bins against the oxygens', the two gauges, the two halves of each read
 // H7 the slab of twice the molecules against the slab of 5 cells at its temperature
+// H8 the sheet's function, held by hold5h.mjs and laid by the builder, against the slabs' critical point
+// H5 also: the error of a mean of parts that hold their neighbours' share is no less than 0.6 of the true one.
 // Bars: H1 1e-9 and 0.1%; H2 3 K; H3 1e-9 and a ratio of 0.7 to 1.4; H4 1e-7 and 3 of the scatter's own errors;
 // H5 1e-12; H6 2% for the bins, for they are counted by two sites, and 3 errors for the rest; H7 3 errors.
 // plants5h.mjs plants a fault in a copy of read5h.mjs and runs this whole gate on it.
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import fs from 'node:fs';
+import os from 'node:os';
+import { spawnSync } from 'node:child_process';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), argv = process.argv.slice(2);
 const flag = (name, dflt) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : dflt; };
 const R = await import(pathToFileURL(resolve(flag('--reader', join(HERE, 'read5h.mjs')))));
+const HOLD = await import(pathToFileURL(resolve(flag('--hold', join(HERE, 'hold5h.mjs')))));
 const RUNS = resolve(flag('--runs', join(HERE, 'runs'))), WALKED = !argv.includes('--no-runs');
 let tests = 0, green = 0;
 function test(name, body) {
@@ -79,6 +85,22 @@ test('H4 a declared slab', (want) => {
   want(Math.abs(mean(fits.map((f) => f.thick)) - 44.0) <= 3.0 * (sd(fits.map((f) => f.thick)) / Math.sqrt(60)), 'the thickness under scatter');
   return `its five numbers back within ${off.toExponential(1)} (bar 1e-7); under a scatter of 0.02 g/cm³ a bin, 60 draws: liquid ${(mean(l) - p[0]).toExponential(1)} ± ${el.toExponential(1)}, steam ${(mean(v) - p[1]).toExponential(1)} ± ${ev.toExponential(1)} g/cm³ off (bar 3 errors)`;
 });
+test('H5 the errors', (want) => {
+  // 4,800 parts that hold their neighbours' share 0.8: the scatter of single parts is a third of the mean's error
+  let x = 0.0; const v = Array.from({ length: 4800 }, () => { x = (0.8 * x) + normal(); return x; });
+  const means = Array.from({ length: 200 }, (_, k) => R.over(v.slice(24 * k, 24 * (k + 1)))), scatter = sd(means.map((m) => m.mean)), said = Math.sqrt(mean(means.map((m) => m.err ** 2)));
+  const one = Math.sqrt(mean(Array.from({ length: 200 }, (_, k) => { const q = v.slice(24 * k, 24 * (k + 1)); return (sd(q) ** 2) / 24; })));
+  want(said / scatter >= 0.6, `the stated error ${said.toFixed(3)}, the means' scatter ${scatter.toFixed(3)}`);
+  return `of parts that hold 0.8 of their neighbour, 24 to a read: the stated error is ${(said / scatter).toFixed(2)} of the scatter of 200 reads' means (bar 0.6), where single parts alone give ${(one / scatter).toFixed(2)}`;
+});
+test('H4 a slab that wanders', (want) => {
+  // 15 blocks of a declared slab whose middle steps 2 bins a block: centred, the skin's width is the declared one
+  const bins = 119, p = [0.55, 0.12, 4.5], keep = Array.from({ length: bins }, (_, i) => i >= 8 && i < bins - 8);
+  const P = Array.from({ length: 15 }, (_, k) => { const mid = 45.0 + (2.0 * k); return { z: Array.from({ length: bins }, (_, i) => Math.round(1e6 * (p[1] + (0.5 * (p[0] - p[1]) * (Math.tanh((i + 0.5 - mid + 20.0) / p[2]) - Math.tanh((i + 0.5 - mid - 20.0) / p[2]))))) ) }; });
+  const c = R.centred(P, bins, keep), f = R.profile(c.index.map((i) => i + 0.5), c.count.map((n) => n / (15 * 1e6)));
+  want(Math.abs(f.w - p[2]) <= 0.1 && Math.abs(f.rhoL - p[0]) <= 1e-3 && Math.abs(f.rhoV - p[1]) <= 1e-3 && Math.abs(f.thick - 40.0) <= 0.2, `a wandering slab reads ${f.rhoL.toFixed(4)}, ${f.rhoV.toFixed(4)} g/cm³, a skin of ${f.w.toFixed(2)} Å and ${f.thick.toFixed(1)} Å`);
+  return `a slab that steps 2 Å a block reads its skin ${f.w.toFixed(3)} Å wide for a declared 4.5 (bar 0.1), its densities within ${Math.max(Math.abs(f.rhoL - p[0]), Math.abs(f.rhoV - p[1])).toExponential(1)} g/cm³ (bar 1e-3)`;
+});
 test('H5 the bins', (want) => {
   // 1 g/cm³ is 6.02214076e23 amu a cm³, 0.602214076 amu an Å³: 33.4563375... molecules of 18 amu in 1,000 Å³
   const count = 602214076, got = R.gram(count, 1e6, 100.0, 180.0, 18.0), mine = (count * 18.0) / (1e6 * 100.0 * 100.0 * 180.0 * 0.602214076);
@@ -89,6 +111,7 @@ if (WALKED) {
   const S = fs.existsSync(RUNS) ? R.runsOf(RUNS) : [];
   test('H6 the walked slabs', (want) => {
     want(S.filter((s) => s.cells === 5).length >= 4, `${S.length} slabs stand in ${RUNS}`);
+    want(R.ofLaw(S).length >= 3, `${R.ofLaw(S).length} slabs of 5 cells hold two densities in every part`);
     let bins = 0.0, gaps = 0.0, halves = 0.0;
     for (const s of S) {
       const b = Math.abs((s.kernel_mid / s.oxygen_mid) - 1.0), g = Math.abs(s.walls.mean - s.molecules.mean) / Math.hypot(s.walls.err, s.molecules.err);
@@ -99,7 +122,7 @@ if (WALKED) {
       want(h <= 3.0, `${s.unit}: the halves ${h.toFixed(1)} errors apart`);
       want(s.rhoL.mean > s.rhoV.mean && s.rhoV.mean > 0.0, `${s.unit}: no two densities`);
     }
-    R.critical(R.rowsOf(S.filter((s) => s.cells === 5)));
+    R.critical(R.rowsOf(R.ofLaw(S)));
     return `${S.length} slabs: the kernel's bins within ${(100 * bins).toFixed(2)}% of the oxygens' (bar 2%), the gauges ${gaps.toFixed(1)} errors apart at the most, the halves ${halves.toFixed(1)} (bars 3)`;
   });
   test('H7 twice the molecules', (want) => {
@@ -113,6 +136,43 @@ if (WALKED) {
       said.push(`at ${t.T} K liquid ${(t.rhoL.mean - o.rhoL.mean).toFixed(4)} ± ${Math.hypot(t.rhoL.err, o.rhoL.err).toFixed(4)}, steam ${(t.rhoV.mean - o.rhoV.mean).toFixed(4)} ± ${Math.hypot(t.rhoV.err, o.rhoV.err).toFixed(4)} g/cm³, push ${(t.walls.mean - o.walls.mean).toFixed(2)} ± ${Math.hypot(t.walls.err, o.walls.err).toFixed(2)} MPa`);
     }
     return `twice the molecules less the slab of 5 cells: ${said.join('; ')}; ${worst.toFixed(1)} errors at the most (bar 3)`;
+  });
+}
+// H8 the hold (task 4): main's readings held by hold5h.mjs, laid by the builder examples/sheet5h, and the function's
+// own critical point beside the slabs'. Bars: without a critical reading the builder gives main's sheet5v.json by
+// bytes; Tc within 3 K, or one of the slabs' errors where that is more; the pressure and the density within 2 of the
+// slabs' errors; by the gate's own sum of the function's terms, the isotherm at the slabs' point has a slope under
+// 3 times (9/4) dTc/Tc of RT and a curve under 3 times (27/8) dρc/ρc of RT/ρc, a van der Waals fluid's at those
+// errors; the hot slabs' liquids and pushes within 3 errors of the function's line.
+if (WALKED) {
+  test('H8 the hold', (want) => {
+    const KERNEL = resolve(HERE, '..', '..'), tmp = fs.mkdtempSync(join(os.tmpdir(), 'hot5h_'));
+    const bin = [flag('--builder', null), process.env.CARGO_TARGET_DIR && join(process.env.CARGO_TARGET_DIR, 'release', 'examples', 'sheet5h'), join(KERNEL, '..', 'target', 'release', 'examples', 'sheet5h')].find((f) => f && fs.existsSync(f));
+    if (!bin) throw new Error('no builder: cargo build --release -p holon-kernel-ref --example sheet5h, or --builder FILE');
+    const lay = (file) => { const run = spawnSync(bin, [file, '--out', tmp], { encoding: 'utf8' }); if (run.status !== 0) throw new Error(`the builder refuses ${file}: ${(run.stderr || run.stdout).trim().split('\n').at(-1)}`); return fs.readFileSync(join(tmp, 'sheet5v.json'), 'utf8'); };
+    const main = join(KERNEL, 's5s_runs', 'press');
+    want(lay(join(main, 'readings.json')) === fs.readFileSync(join(main, 'sheet5v.json'), 'utf8'), "without a critical reading the builder does not give main's sheet5v.json");
+    const S = R.ofLaw(R.runsOf(RUNS)), c = R.critical(R.rowsOf(S));
+    const r = HOLD.held(JSON.parse(fs.readFileSync(join(main, 'readings.json'), 'utf8')), S, c);
+    want(r.W2.filter((q) => q.join).length === S.length && r.T0 === c.Tc, `${r.W2.filter((q) => q.join).length} slabs join, T0 ${r.T0}`);
+    fs.writeFileSync(join(tmp, 'readings.json'), JSON.stringify(r));
+    const w = JSON.parse(lay(join(tmp, 'readings.json'))), n = (k) => w.numbers[k].value;
+    fs.rmSync(tmp, { recursive: true });
+    const dT = Math.abs(n('critical temperature') - c.Tc), barT = Math.max(3.0, c.Tc_err);
+    const dp = Math.abs(n('critical pressure') - c.pc) / c.pc_err, dr = Math.abs((1000 * n('critical density')) - c.rhoc) / c.rhoc_err;
+    want(dT <= barT, `the function's critical temperature ${n('critical temperature').toFixed(1)} K, the slabs' ${c.Tc.toFixed(1)} ± ${c.Tc_err.toFixed(1)} K`);
+    want(dp <= 2.0, `the function's critical pressure ${n('critical pressure').toFixed(2)} MPa, the slabs' ${c.pc.toFixed(2)} ± ${c.pc_err.toFixed(2)}`);
+    want(dr <= 2.0, `the function's critical density ${(1000 * n('critical density')).toFixed(0)} kg/m³, the slabs' ${c.rhoc.toFixed(0)} ± ${c.rhoc_err.toFixed(0)}`);
+    // the gate's own sum: p/(ρ1 R T) at δ is δ (1 + Σ n (i − c δ^c) δ^i τ^j exp(−δ^c)), its slopes by central steps
+    const F = w.fluid, tau = F.T0 / c.Tc, push = (de) => de * (1.0 + F.terms.reduce((a, [i, k, cc], m) => a + (F.n[m] * (i - (cc ? cc * (de ** cc) : 0)) * (de ** i) * (tau ** k) * (cc ? Math.exp(-(de ** cc)) : 1.0)), 0.0));
+    const de = c.rhoc / F.rho1, h = 1e-3 * de, slope = (push(de + h) - push(de - h)) / (2.0 * h), curve = (push(de + h) - (2.0 * push(de)) + push(de - h)) / (h * h);
+    const bs = 3.0 * 2.25 * (c.Tc_err / c.Tc), bc = 3.0 * 3.375 * (F.rho1 / c.rhoc) * (c.rhoc_err / c.rhoc);
+    want(Math.abs(slope) <= bs, `the isotherm's slope at the slabs' point ${slope.toExponential(2)}, its bar ${bs.toExponential(2)}`);
+    want(Math.abs(curve) <= bc, `the isotherm's curve at the slabs' point ${curve.toExponential(2)}, its bar ${bc.toExponential(2)}`);
+    const hot = w.readings.filter((q) => q.what.startsWith('W2') && S.some((x) => x.T === q.T)), far = Math.max(...hot.map((q) => Math.abs(q.errors_apart)));
+    want(hot.length === 2 * S.length, `${hot.length} readings of the hot slabs stand beside the function`);
+    want(far <= 3.0, `a hot slab stands ${far.toFixed(1)} errors from the function's line`);
+    return `without a critical reading the builder gives main's sheet5v.json by bytes; the held function's critical point ${n('critical temperature').toFixed(1)} K, ${n('critical pressure').toFixed(2)} MPa, ${(1000 * n('critical density')).toFixed(0)} kg/m³; the slabs' ${c.Tc.toFixed(1)} ± ${c.Tc_err.toFixed(1)} K, ${c.pc.toFixed(2)} ± ${c.pc_err.toFixed(2)} MPa, ${c.rhoc.toFixed(0)} ± ${c.rhoc_err.toFixed(0)} kg/m³: ${dT.toFixed(1)} K apart (bar ${barT.toFixed(1)}), ${dp.toFixed(1)} and ${dr.toFixed(1)} errors (bars 2); at the slabs' point the isotherm's slope ${slope.toExponential(1)} (bar ${bs.toExponential(1)}) and curve ${curve.toExponential(1)} (bar ${bc.toExponential(1)}); the hot slabs within ${far.toFixed(1)} errors of its line (bar 3)`;
   });
 }
 console.log(`hot gate: ${green}/${tests}${WALKED ? '' : ', the walked slabs not read'}`);

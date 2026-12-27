@@ -11,6 +11,7 @@
 //   --head H       the room over and under the ice, angstrom; 8 a cell
 //   --melt PS  --wait PS  --read PS     16, 80 and 300 ps
 //   --out DIR      runs/
+//   --tag X        a letter after the unit's name: a second walk of a slab, with another wait, is read with the first
 //   --steps N      the most steps, for a trial: it stops there
 // No number of this file is read from water.
 import fs from 'node:fs';
@@ -40,7 +41,7 @@ export function coolAt(rows, t) {
 export function bathOf(rows, T) { let t = T; for (let i = 0; i < 60; i++) t = T / coolAt(rows, t); return t; }
 const BATH = bathOf(cool, AT);
 
-const name = `S${AT}${CELLS === 5 ? '' : `x${CELLS}`}`, file = join(OUT, `${name}.json`), log = join(OUT, `${name}.txt`);
+const name = `S${AT}${CELLS === 5 ? '' : `x${CELLS}`}${flag('--tag', '')}`, file = join(OUT, `${name}.json`), log = join(OUT, `${name}.txt`);
 fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(log, '');
 const say = (s) => { console.log(s); fs.appendFileSync(log, `${s}\n`); };
 const blocksOf = (ps) => Math.max(1, Math.round(ps / (DT * BLOCK)));

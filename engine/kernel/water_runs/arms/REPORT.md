@@ -111,3 +111,15 @@ The difference in the liquid, -0.071 +- 0.019 kJ/mol a molecule, is over the not
 One thing stands open beside it. The own word of `own6`'s form pushes 19 MPa more than S4r's built form in the
 liquid and 58 MPa more in ice. S4r's form is formed on twins' slopes and `own6`'s is not. The level whole needs the
 own pull as slopes and curves, which S4r's form does not hold, so the tier forms it anew on twins.
+
+## Task 4. The measured band positions: the bars, written before the look
+
+The walked numbers are final. An uncoupled OH stretch is one arm's own, so the walked number beside it is the mean
+of the water's two stretches. A band is met where the walked number stands within 25 cm^-1 of the measured one, and
+missed else, of either sign.
+
+| band | walked, cm^-1 |
+|---|---|
+| the bonded pair's bonded stretch | 3546.1 |
+| the liquid's uncoupled OH stretch at 300 K | 3469.2 +- 6.4 |
+| ice's uncoupled OH stretch at 240 K | 3365.9 +- 4.2 |

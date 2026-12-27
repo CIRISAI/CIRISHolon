@@ -1,11 +1,12 @@
-// The live cube's engine: the water cube page's engine (docs/water-cube/walk-engine.js) on the kernel's beats, for
-// either water. It answers the same messages with the same two drawn pictures, and a few more (README.md beside it).
+// docs/water-cube/beat-engine.js: the water cube page's engine (walk-engine.js) on the kernel's beats, for either
+// water. It answers the same messages with the same two drawn pictures, and a few more (engine/kernel/live5h/
+// README.md). It is edited by hand, and engine/kernel/live5h/check.mjs checks it against walk-engine.js.
 // The water is the kernel's: this script starts the module (engine/kernel/kernel_s5h.wasm), hands it a water's sheet
 // of phases and its six numbers, and changes the water through the module's calls alone. It holds no flow and no
 // reader of the sheet of its own. The flow is a declared model, and the page claims no certified result.
-// It runs in a worker (new Worker('live-engine.js')) or on the page's thread (self.walkEngine(post, scope)). Its
+// It runs in a worker (new Worker('beat-engine.js')) or on the page's thread (self.walkEngine(post, scope)). Its
 // first message is { t: 'init', kernel: <the bytes of kernel_s5h.wasm>, sheet: <the bytes of the water's sheet>,
-// water: <the water's entry of waters.json>, n, T, slice, pace, whole }. A true whole keeps the box from folding.
+// water: <the water's entry of waters.js>, n, T, slice, pace, whole }. A true whole keeps the box from folding.
 'use strict';
 (function (root) {
 // a triple point's name, from the set of its three phase numbers (0 vapour, 1 liquid, 2 ice Ih, 3 V, 4 VI, 5 VII, 6
@@ -20,7 +21,7 @@ function triplesOf(b) {
   return out;
 }
 // X: the module's exports with the sheet booted. TRIPLE: the point where ordinary ice, water and steam meet. WATER:
-// the water's entry of waters.json. pools: how many pools the page has asked for before this one.
+// the water's entry of waters.js. pools: how many pools the page has asked for before this one.
 function defineEngine(X, TRIPLE, WATER, pools, postMessage) {
 // The cube on the kernel: the water cube page's controls on the kernel's flow and its beats
 // (engine/kernel/kernel_s5h.wasm, its briefs engine/kernel/briefs/FLOW.md and CELLS.md). The water is the module's.
@@ -183,7 +184,7 @@ class Cube {
   // a shove: metres a second squared along x, y and up, dying away over about a second and a half
   shove(ax, ay, az = 0) { this.push[0] += ax; this.push[1] += ay; this.push[2] += az; }
   // The kernel's looks read a composite's temperature, density and pressure. They do not foresee a composite that
-  // fills to its top or runs empty, and a beat of two ticks over that moves the wave (README.md). This reads it from
+  // fills to its top or runs empty, and a beat of two ticks over that moves the wave (live5h/README.md). This reads it from
   // the fills: `loud` counts the ticks for which a beat is held at one. A layer that is alike throughout has no wave,
   // so a folded box and the same box held whole keep one clock.
   watch(ticks) {

@@ -1,5 +1,5 @@
-// The live cube's engine checked and measured in Node (README.md).
-//   node check.mjs --sheets DIR [--only scenes,fold,own,speed,read,talk] [--scene still,tilt]
+// The page's engine on the kernel's beats (docs/water-cube/beat-engine.js) checked and measured in Node (README.md).
+//   node check.mjs [--only scenes,fold,own,speed,read,talk] [--scene still,tilt]
 //           page's walk-engine.js at the same time: within 0.3 K and 4 kg/m3 root mean square over the composites wet
 //           in both, and the five ledgers 0;
 //   fold    the same scenes with the box kept whole: the same two pictures, cells and digest to the bit;
@@ -11,14 +11,13 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url)), opt = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
-const sheets = opt('--sheets'), only = opt('--only')?.split(',') ?? ['scenes', 'fold', 'own', 'speed', 'read', 'talk'], page = join(here, '../../../docs/water-cube');
-if (!sheets) { console.log('usage: node check.mjs --sheets DIR [--only scenes,fold,own,speed,read,talk]'); process.exit(2); }
-const waters = JSON.parse(readFileSync(join(here, 'waters.json'), 'utf8')), ATM = 101325;
-const bytes = { real: readFileSync(join(page, 'sheet5.bin')), own: readFileSync(join(sheets, 'sheet_own.bin')) };
-for (const k of ['real', 'own']) if (createHash('sha256').update(bytes[k]).digest('hex') !== waters[k].sheet.sha256) throw new Error(`${k}: the sheet is not the one waters.json was read from`);
-const beats = { text: readFileSync(join(here, 'live-engine.js'), 'utf8'), kernel: readFileSync(join(here, '../kernel_s5h.wasm')) };
+const only = opt('--only')?.split(',') ?? ['scenes', 'fold', 'own', 'speed', 'read', 'talk'], page = join(here, '../../../docs/water-cube');
+const waters = (await import(pathToFileURL(join(page, 'waters.js')).href)).default, ATM = 101325;
+const bytes = { real: readFileSync(join(page, waters.real.sheet.file)), own: readFileSync(join(page, waters.own.sheet.file)) };
+for (const k of ['real', 'own']) if (createHash('sha256').update(bytes[k]).digest('hex') !== waters[k].sheet.sha256) throw new Error(`${k}: the sheet is not the one waters.js was read from`);
+const beats = { text: readFileSync(join(page, 'beat-engine.js'), 'utf8'), kernel: readFileSync(join(page, 'kernel_s5h.wasm')) };
 const ticks = { text: readFileSync(join(page, 'walk-engine.js'), 'utf8'), kernel: readFileSync(join(page, 'kernel_s5f.wasm')) };
 const PICK = opt('--scene')?.split(',') ?? null;
 const cpu = () => { const u = process.cpuUsage(); return (u.user + u.system) / 1e6; };

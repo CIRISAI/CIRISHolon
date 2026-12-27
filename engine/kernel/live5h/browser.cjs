@@ -1,5 +1,6 @@
-// The one file in Chromium: node browser.cjs FILE.html DIR [--only phone,desk,frame]
-// It opens the file with no server at a phone's size (390 x 844) and a desktop's (1280 x 900), and in a sandboxed
+// The page in Chromium: node browser.cjs FILE.html|URL DIR [--only phone,desk,frame]
+// A URL is the page on a server (serve.mjs beside the report), and the frame is then passed over, for it is the one
+// file's. It opens the file with no server at a phone's size (390 x 844) and a desktop's (1280 x 900), and in a sandboxed
 // frame that refuses workers. It presses the page's own buttons and reads what the page says. DIR gets phone_own.png,
 // phone_real.png, desk_own.png and desk_real.png. The picture is drawn in software here and is slow, so the drawing
 // is held while the water runs and let go for a picture. The driver's own word that a screenshot reads the picture
@@ -13,18 +14,20 @@ const OFF = 1000;
 // The kernel's own water's numbers, as waters.mjs read them from its sheet. Where its ice melts 20 K or more over the
 // freeze scene's cold top, it freezes there. The bar on its ice is a third of real water's 0.3 of the mass: by
 // Stefan's rule its ice grows 0.7 times as thick as real water's in the same time (REPORT.md).
-const OWN = require('./waters.json').own, FREEZES = OWN.melt !== undefined && OWN.melt - 20 >= 213;
+let OWN, FREEZES;
 let red = 0; const say = (ok, ...a) => { if (!ok) red++; console.log(ok ? 'green' : 'RED  ', ...a); };
 const hold = () => { window.__draw = false; const p = WebGL2RenderingContext.prototype, d = p.drawArrays; p.drawArrays = function (...a) { if (window.__draw) d.apply(this, a); }; };
 const SIZES = { phone: { width: 390, height: 844 }, desk: { width: 1280, height: 900 } };
 
 (async () => {
+  OWN = (await import(pathToFileURL(path.join(__dirname, '../../../docs/water-cube/waters.js')).href)).default.own; FREEZES = OWN.melt !== undefined && OWN.melt - 20 >= 213;
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const url = pathToFileURL(path.resolve(file)).href;
+  const served = /^https?:/.test(file), url = served ? file : pathToFileURL(path.resolve(file)).href, origin = served ? new URL(file).origin + '/' : null;
   const open = async (name, viewport, more = {}) => {
     const p = await b.newPage({ viewport, ...more }), bad = []; p.setDefaultTimeout(120000);
     p.on('pageerror', (e) => bad.push(e.message)); p.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && !/GL Driver Message.*ReadPixels/.test(m.text())) bad.push(m.text()); });
-    p.on('request', (q) => { if (!/^(file|blob|data):/.test(q.url()) || (q.url().startsWith('file:') && q.url().split('?')[0] !== url)) bad.push('asks for ' + q.url()); });
+    p.on('request', (q) => { if (served ? !/^(blob|data):/.test(q.url()) && !q.url().startsWith(origin) : !/^(file|blob|data):/.test(q.url()) || (q.url().startsWith('file:') && q.url().split('?')[0] !== url)) bad.push('asks for ' + q.url()); });
+    p.on('response', (r) => { if (r.status() >= 400) bad.push(r.status() + ' for ' + r.url()); });
     await p.addInitScript(hold); return [p, bad];
   };
   const nums = (p) => p.evaluate(() => Object.fromEntries(['own', 'real'].map((k) => { const n = window.__walks[k].num; return [k, { time: n.time, ice: n.ice, vapour: n.vapour, tMean: n.tMean, rate: n.rate, off: n.off, failed: n.failed, ledgers: n.ledgers.join(' '), pools: n.pools, onPage: window.__walks[k].onPage }]; })));
@@ -68,7 +71,7 @@ const SIZES = { phone: { width: 390, height: 844 }, desk: { width: 1280, height:
     say(!bad.length, `${name}: ${bad.length} errors or warnings`, bad.join(' ; ')); await p.close();
   }
 
-  if (only.includes('frame')) {
+  if (only.includes('frame') && !served) {
     const [p, bad] = await open('frame', { width: 420, height: 800 });
     // an app's side panel: a frame with scripts and nothing else, whose rules allow no worker, no eval and no request
     const text = fs.readFileSync(file, 'utf8').replace('<head>', () => `<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; worker-src 'none'">`);

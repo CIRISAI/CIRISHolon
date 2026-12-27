@@ -1,4 +1,6 @@
-{
+// docs/water-cube/waters.js: the two waters of the page. engine/kernel/live5h/waters.mjs writes this file from the
+// sheets, and it is not edited by hand.
+export default {
  "real": {
   "name": "real water",
   "six": [
@@ -28,6 +30,7 @@
    4186
   ],
   "sheet": {
+   "file": "sheet5.bin",
    "bytes": 2118808,
    "sha256": "1a7edd5460cf21d9ff57e40ef3990810b6be1f8758502719f5936c89016d630d",
    "span": [
@@ -85,6 +88,7 @@
    3341.1506817631443
   ],
   "sheet": {
+   "file": "sheet5v.bin",
    "bytes": 2684244,
    "sha256": "865d6fa0a6b13249c1be223dcc75f2b0f7e821dfd796c9efd3f70e958ee0ac03",
    "span": [
@@ -94,4 +98,4 @@
    ]
   }
  }
-}
+};

@@ -78,5 +78,54 @@ kg/m³ is at 1 atm.
 **Pictures**, `live7c/`: `phone_own.png`, `phone_real.png`, `desk_own.png`, `desk_real.png`, `desk_own_boil.png`.
 The built file, 3.54 MB, stays out of the tree, as the live cube's README says.
 
+## 2. The design of the site's page (task 2)
+
+**What a visitor gets.** The page opens on the kernel's own water, running. A switch of two buttons, "Real water" and
+"The kernel's own water", stands first in the controls. Both cubes run all the time under the same buttons, so the
+switch is at once and with no reload. The badge at the top names the water drawn. A table, "Side by side, now",
+holds the two waters' temperature, phases, density, boiling, melting and clock from the two engines, so the place
+where they differ is read off it. A paragraph, "Whose water this is", says what the drawn water is: the kernel's law
+and its numbers with their errors, or a table of measured numbers.
+
+**One page, two forms.** The page is the live cube's page. It becomes `docs/water-cube/index.html` and asks the
+server for its parts. `engine/kernel/live5h/build_live.mjs` packs the same file and the same parts into the one file
+that opens with no server. No text is kept twice.
+
+**The files, all in `docs/water-cube/`.**
+
+| file | what | from |
+|---|---|---|
+| `index.html` | the page of two waters | `live5h/live.html`, with the zoom's commit taken in |
+| `beat-engine.js` | the engine on the kernel's beats, either water | moved from `live5h/live-engine.js` |
+| `beat-side.js` | the page's side of one engine | moved from `live5h/live-side.js` |
+| `own-scenes.js` | the own water's scenes, made from its numbers | moved from `live5h/live-scenes.js` |
+| `waters.js` | both waters' numbers | written by `live5h/waters.mjs` from the sheets |
+| `kernel_s5h.wasm` | the cells' own clock, byte for byte | `engine/kernel/` |
+| `sheet5v.bin` | the own water's sheet | the referee's builder |
+| `walk-engine.js`, `cube-engine.js`, `kernel_s5f.wasm` | the engine on single ticks | unchanged, byte for byte |
+
+**The cube runs on the cells' own clock**, `kernel_s5h.wasm`, for both waters: it is faster in every scene read
+(section 1: 0.30 to 0.37 s of processor against 1.56 to 2.61 for 30 s of three scenes, and 2.12 against 2.15 in a
+slosh). The engine on single ticks stays in the folder byte for byte. The page does not load it. It is what
+`live5h/check.mjs` reads the new engine against, and the smoke test's lines on it stand.
+
+**The molecules stay the model in JavaScript, named as that.** Law 7's own module, `kernel_s5s.wasm`, moves 360
+molecules at 3.00 s of processor a picosecond (`mol_cost.mjs`, below). The page's pace is one picosecond a second, so
+the kernel's own law is three times too slow at the zoom's smallest box, on a server's processor, before a phone.
+The zoom to molecules is therefore offered while real water is drawn, as in the live cube, and the page says that its
+molecules are TIP4P/2005, a published model of real water, in JavaScript, and not the kernel's.
+
+**Every number on the page** comes from `waters.js` (written from `sheet5v.json` and the sheets' nodes) or from the
+engines' pictures. The own water's scenes take their steps and words from `waters.js`. A new sheet is one command,
+`lay.sh`, which makes the sheet, writes `waters.js`, and runs the checks.
+
+**The smoke test** gains one file, `smoke-waters.mjs`, with its planted faults, and `smoke.mjs` calls it.
+
+**What the page loads.** 2.12 MB of real water's sheet, 2.68 MB of the own water's and 0.30 MB of the kernel, where
+it loaded 2.12 and 0.12 MB before.
+
+**Choices here, for the research lead to overrule.** The page opens on the own water. The zoom is real water's alone.
+The engine on single ticks stays in the folder unloaded.
+
 ## Not done
 Tasks 2 to 5 of the note. The planted faults of the new parts come with the site page's smoke test (task 3).

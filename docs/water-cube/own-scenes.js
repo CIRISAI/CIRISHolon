@@ -1,6 +1,6 @@
-// The live cube's scenes. Real water plays the site's scenes (docs/water-cube/cube-scenes.js) as they stand. The
+// docs/water-cube/own-scenes.js: the scenes of the two waters. Real water plays cube-scenes.js as it stands. The
 // kernel's own water plays the same buttons, with steps it can take and words that are so for it. Every number of
-// those steps and words is read from that water's entry of waters.json, which waters.mjs reads from its sheet: where
+// those steps and words is read from that water's entry of waters.js, which waters.mjs reads from its sheet: where
 // its ice melts and where it boils under 1 atm, its triple and its critical point, the ends of its sheet and of its
 // sliders. A new sheet gives new scenes with no edit here.
 //
@@ -15,7 +15,7 @@ const ATM = 101325, K = (x) => `${Math.round(x)} K`, C = (x) => `${Math.round(x 
 // atmospheres in three figures, with commas
 const atm = (pa) => { const a = pa / ATM, d = a >= 100 ? 0 : a >= 1 ? 1 : Math.max(0, 2 - Math.floor(Math.log10(a))); return `${Number(a.toPrecision(3)).toLocaleString("en-US", { maximumFractionDigits: d })} atm`; };
 
-// the kernel's own water's scenes, from its entry W of waters.json, real water's entry R and the site's scenes
+// the kernel's own water's scenes, from its entry W of waters.js, real water's entry R and the site's scenes
 export function ownScenes(W, R, real = SCENES) {
   const T = (scene, i) => real[scene].steps[i].T, P = (scene, i) => real[scene].steps[i].p;
   const top = W.ptop / ATM, end = `The sheet of the kernel's own water ends at ${atm(W.sheet.span[2])} and holds no such ice. Its air stops at ${atm(W.ptop)}`;

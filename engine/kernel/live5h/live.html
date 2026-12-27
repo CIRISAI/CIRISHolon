@@ -411,9 +411,9 @@
     /*MODULES*/
     import { createCubeDrawer, createMoleculeDrawer } from "./cube-draw.js";
     import { molVerdict, startOf, boxWidth, iceName, createMolecules } from "./cube-molecules.js";
-    import { startEngine, GRIDS } from "./live-side.js";
-    import { scenesOf, GOES_ON, stepDone } from "./live-scenes.js";
-    import WATERS from "./waters.json";
+    import { startEngine, KERNEL, GRIDS } from "./beat-side.js";
+    import { scenesOf, GOES_ON, stepDone } from "./own-scenes.js";
+    import WATERS from "./waters.js";
     import * as Z from "./cube-zoom.js";
     /*END MODULES*/
     const SCENES_OF = scenesOf(WATERS);
@@ -443,9 +443,12 @@
     let drawer;
     try { drawer = createCubeDrawer(gl); } catch (e) { fail("The cube's picture did not start: " + e.message); throw e; }
 
-    // ---- the packed parts: every binary of the page stands in it, gzip in base64 ----
-    if (typeof DecompressionStream === "undefined") { fail("This browser cannot open the page's packed tables: it has no DecompressionStream. The page opens in Chrome 80, Safari 16.4, Firefox 113 and newer ones."); throw new Error("no DecompressionStream"); }
-    async function bytesOf(id) {
+    // ---- the page's parts. The page as one file carries each inside itself, gzip in base64 (engine/kernel/live5h/
+    // build_live.mjs). The page on a server asks for the file beside it. ----
+    const textOf = (id) => { const el = $(id); return el ? el.textContent : null; };
+    async function bytesOf(id, file) {
+      if (!$(id)) { const r = await fetch(new URL("./" + file, import.meta.url)); if (!r.ok) throw new Error(file + ": answer " + r.status); return r.arrayBuffer(); }
+      if (typeof DecompressionStream === "undefined") { fail("This browser cannot open the page's packed tables: it has no DecompressionStream. The page opens in Chrome 80, Safari 16.4, Firefox 113 and newer ones."); throw new Error("no DecompressionStream"); }
       const s = atob($(id).textContent.trim()), b = new Uint8Array(s.length);
       for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
       return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
@@ -457,15 +460,19 @@
     body.classList.toggle("own", waterOn === "own");
     const errors = { own: null, real: null }, seen = { own: false, real: false }, walks = {};
     try {
-      const [kernel, own, real] = await Promise.all(["kernel-gz", "sheet-own-gz", "sheet-real-gz"].map(bytesOf)), sheets = { own, real };
+      const [kernel, own, real, source] = await Promise.all([bytesOf("kernel-gz", KERNEL.file), bytesOf("sheet-own-gz", WATERS.own.sheet.file), bytesOf("sheet-real-gz", WATERS.real.sheet.file),
+        textOf("engine-src") ?? fetch(new URL("./beat-engine.js", import.meta.url)).then((r) => { if (!r.ok) throw new Error("beat-engine.js: answer " + r.status); return r.text(); })]), sheets = { own, real };
+      // the parts are the ones this page's numbers were read from
+      if (kernel.byteLength !== KERNEL.size) throw new Error("the kernel module here is " + kernel.byteLength + " bytes, and the repository's is " + KERNEL.size);
+      for (const k of KINDS) if (sheets[k].byteLength !== WATERS[k].sheet.bytes) throw new Error("the sheet of " + WATERS[k].name + " here is " + sheets[k].byteLength + " bytes, and its numbers were read from one of " + WATERS[k].sheet.bytes);
       for (const k of KINDS) walks[k] = startEngine({
-        water: WATERS[k], sheet: sheets[k], kernel, n: cells, source: $("engine-src").textContent,
+        water: WATERS[k], sheet: sheets[k], kernel, n: cells, source,
         onFrame: (a, b) => { if (k === waterOn) { drawer.upload(a, b); $("loading").style.display = "none"; } seen[k] = true; },
         // before the first picture an error means the engine did not start: this page has no other engine to fall
         // back on
         onError: (m) => { errors[k] = m; console.error(WATERS[k].name + ": " + m); if (k === waterOn && !seen[k]) fail("The water's engine did not start. " + String(m).split("\n")[0]); },
       });
-    } catch (e) { fail("The page's packed parts did not open (" + e.message + ")."); throw e; }
+    } catch (e) { fail("The page's parts did not open (" + e.message + ")."); throw e; }
     let walk = walks[waterOn];
     window.__walks = walks;
     $("sel-grid").value = String(cells);
@@ -857,11 +864,10 @@
     // of another molecule within 30 degrees, the two oxygens closer than 3.5 angstroms.
     const ATOM_LOOK = [[0.85, 0.10, 0.07, 0.62], [0.90, 0.92, 0.95, 0.38], [0.16, 0.34, 0.98, 0.62], [0.25, 0.85, 0.50, 0.80]];   // oxygen, hydrogen, nitrogen, argon: colour, radius in angstroms
     const STICK_A = 0.17, HBOND_A = 0.06, HBOND_FAR = 2.7;
-    const textOf = (id) => { const el = $(id); return el ? el.textContent : null; };
     const mol = { host: null, src: null, d: null, kind: "water", ready: false, failed: null, L: 0, box: null, n: 0,
       looks: new Float32Array(4 * 4096), sticks: new Float32Array(6 * 4096), ns: 0, bonds: new Float32Array(6 * 4096), nb: 0, seen: -1 };
     mol.host = createMolecules({ source: textOf("atoms-src"),
-      liquid: () => bytesOf("liquid-gz") });
+      liquid: () => bytesOf("liquid-gz", "water300.bin") });
     window.__mol = mol;
     let molDrawer = null;
     try { molDrawer = createMoleculeDrawer(gl); } catch (e) { fail("The molecules' picture did not start: " + e.message); throw e; }
@@ -874,7 +880,7 @@
     // can hash, its digest too.
     function loadClock() {
       if (!zoom.clockLoading) zoom.clockLoading = (async () => {
-        const bytes = await bytesOf("clock-gz");
+        const bytes = await bytesOf("clock-gz", Z.KERNEL.file);
         if (bytes.byteLength !== Z.KERNEL.size) throw new Error("the kernel module here is " + bytes.byteLength + " bytes, and the repository's is " + Z.KERNEL.size);
         if (window.crypto && crypto.subtle) {
           const h = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))).map((x) => x.toString(16).padStart(2, "0")).join("");

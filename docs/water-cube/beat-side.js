@@ -1,9 +1,9 @@
-// The live cube's page side of one water: a fork of the site's docs/water-cube/cube-engine.js, for live-engine.js.
+// docs/water-cube/beat-side.js: the page's side of one water, for beat-engine.js. A fork of cube-engine.js.
 // The page starts two, real water and the kernel's own, and draws one of them. Each runs in a worker of its own.
 // Where a browser gives the page no worker, the same script runs on the page's thread, in shorter turns.
 //
 // startEngine(opts) starts it. opts:
-//   water            the water's entry of waters.json
+//   water            the water's entry of waters.js
 //   sheet            the bytes of that water's sheet of phases (an ArrayBuffer)
 //   kernel           the bytes of kernel_s5h.wasm (an ArrayBuffer)
 //   n                cells across the cube: 9, 15, 18 or 27
@@ -22,7 +22,7 @@
 //   cells(), state(), reset(tempK), setGrid(n), shove(ax, ay, az), num and current, as on the site's page
 //   last             the last two pictures, [a, b], or null
 const SHOVE = 0.3;   // one unit of the page's push is 0.3 m/s2
-// the kernel's module as the repository holds it; build_live.mjs reads this against engine/kernel/
+// the kernel's module as the repository holds it; smoke-waters.mjs reads this against engine/kernel/
 export const KERNEL = { file: "kernel_s5h.wasm", size: 302945, sha256: "01630de9f38096e27a5f8837db0dcc9302c8c6fe4e38579f46bf0e644d040f7f" };
 // the sides the page offers, in cells
 export const GRIDS = [9, 15, 18, 27];
@@ -40,6 +40,8 @@ export function startEngine(opts) {
     let dead = false;
     host.terminate = () => { dead = true; };
     host.postMessage = (m) => setTimeout(() => { if (dead) return; try { scope.onmessage({ data: m }); } catch (e) { if (host.onerror) host.onerror(e); } }, 0);
+    // the page as one file carries the engine as a script of its own; the page on a server makes it from its text here
+    if (typeof self.walkEngine !== "function") (0, eval)(opts.source);
     self.walkEngine((m) => setTimeout(() => { if (!dead && host.onmessage) host.onmessage({ data: m }); }, 0), scope);
     return host;
   };

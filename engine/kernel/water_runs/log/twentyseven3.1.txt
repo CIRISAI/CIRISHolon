@@ -1,0 +1,7 @@
+S4l thirds 1/4: 2632 of 2977 to solve
+thirds 1 of 2632: 4.627 angstrom, the third -0.0378, the field's -0.0334 kJ/mol; 3.5 s
+thirds 2 of 2632: 4.851 angstrom, the third 0.0395, the field's 0.0426 kJ/mol; 3.5 s
+thirds 3 of 2632: 3.902 angstrom, the third -0.8503, the field's -0.8741 kJ/mol; 3.7 s
+thirds 4 of 2632: 3.638 angstrom, the third -0.2764, the field's -0.3069 kJ/mol; 3.6 s
+thirds 5 of 2632: 2.762 angstrom, the third 3.1234, the field's 2.9473 kJ/mol; 3.8 s
+thirds 6 of 2632: 6.114 angstrom, the third -0.0034, the field's -0.0031 kJ/mol; 3.0 s

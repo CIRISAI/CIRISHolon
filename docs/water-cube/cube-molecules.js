@@ -9,6 +9,9 @@
 //   water   360 molecules of liquid (a saved liquid, water300.bin, made by melting the model's own ice) at the cell's
 //           temperature and the water's own density there;
 //   steam   512 molecules at the cell's temperature and the steam's own density there;
+//   fluid   water hot enough that liquid and steam are one fluid: begun from the saved liquid where it is as heavy as
+//           water at its critical point or heavier, from a gas where it is lighter, at the cell's temperature and
+//           density. A run begun from the other side comes to the same pressure (atoms/check_runs.mjs);
 //   air     512 molecules. The cube's engine keeps the air as a pressure and nothing more, so what is in the box is
 //           this page's rule: dry air (nitrogen, oxygen and argon as 78.084, 20.946 and 0.934 of every 100 molecules)
 //           with as much water vapour as air holds when it has stood over water (the share xw the engine hands over:
@@ -30,7 +33,10 @@ export const iceName = (kind) => ICE_SAY[kind] || "this ice";
 //           beside its steam, read straight between them) and no heavier than rhoHi;
 //   steam   from tLo to tHi, no heavier than `line` at its temperature (up to 620 K, points just over the weight of
 //           real steam beside its water or its ice; read straight in 1/T and the logarithm of the weight);
-//   air     from tLo to tHi and from pLo to pHi.
+//   air     from tLo to tHi and from pLo to pHi;
+//   fluid   from tLo, over real water's critical temperature (647.1 K) and the model's own (639.7 K, PubMed Central
+//           PMC4457660, table 2), to tHi, and from rhoLo to rhoHi. split: the weight that parts the two starts, real
+//           water's at its critical point.
 // Ice VII also names three runs whose hydrogens the page's words give (told), the run of lighter ice VII that lost
 // its crystal (lost) and what the page says of it where it refuses lighter ice VII (note). atoms/check_runs.mjs
 // reads every number here, and the note, against the runs' logs.
@@ -42,7 +48,10 @@ export const RANGES = {
   water: { tLo: 250, tHi: 620, rhoHi: 1300, line: [[250, 990], [300, 990], [373.15, 950], [450, 880], [500, 820], [585, 680], [620, 580]] },
   steam: { tLo: 208, tHi: 640, line: [[208, 1e-5], [273.16, 0.0055], [373.15, 0.65], [450, 5.2], [500, 14], [585, 58], [600, 76], [620, 112], [640, 58]] },
   air: { tLo: 208, tHi: 640, pLo: 0.001, pHi: 100 },
+  fluid: { tLo: 650, tHi: 690, rhoLo: 1, rhoHi: 1300, split: 322 },
 };
+// whether the cube's water or steam at this temperature is the one fluid that the range `fluid` speaks of
+export const isFluid = (part, T) => (part === "water" || part === "steam") && T >= RANGES.fluid.tLo;
 // a line through points, read at t (flat past its ends): straight, or straight in 1/t and the logarithm
 const along = (line, t, log = false) => {
   if (t <= line[0][0]) return line[0][1];
@@ -60,6 +69,12 @@ const no = (title, why) => ({ ok: false, title, why });
 // are not: { ok } or { ok: false, title, why }.
 export function molVerdict(part, parts) {
   const p = parts && parts[part];
+  if (p && isFluid(part, p.T)) {
+    const R = RANGES.fluid;
+    if (!(p.T <= R.tHi && p.rho >= R.rhoLo && p.rho <= R.rhoHi)) return no("No molecules are shown for this fluid",
+      `Over 647 K water and steam are one fluid. The molecule model was checked for it from ${R.tLo} K to ${R.tHi} K, weighing ${R.rhoLo} to ${thousands(R.rhoHi)} kg/m³. This cell's fluid is at ${p.T.toFixed(1)} K and weighs ${weight(p.rho)} kg/m³. That is outside what was checked, so the page does not show it.`);
+    return { ok: true };
+  }
   if (part === "ice") {
     if (!p) return no("No ice in the cube now", "Press Freeze, then tap Ice again when ice has formed.");
     const name = iceName(p.kind), c = ICE_OF[p.kind];
@@ -73,7 +88,7 @@ export function molVerdict(part, parts) {
     if (!p) return no("No liquid water in the cube now", "All of the cube's water is ice or steam. Tap Ice or Steam.");
     const R = RANGES.water, lo = waterLeast(p.T);
     if (!(p.T >= R.tLo && p.T <= R.tHi && p.rho >= lo && p.rho <= R.rhoHi)) return no("No molecules are shown for this water",
-      `The molecule model was checked for liquid water from ${R.tLo} K to ${R.tHi} K, from just under the weight real water has beside its steam (${thousands(lo)} kg/m³ at this temperature) up to ${thousands(R.rhoHi)} kg/m³. This cell's water is at ${p.T.toFixed(1)} K and weighs ${thousands(p.rho)} kg/m³. That is outside what was checked, so the page does not show it.`);
+      `The molecule model was checked for liquid water from ${R.tLo} K to ${R.tHi} K, from just under the weight real water has beside its steam (${thousands(lo)} kg/m³ at this temperature) up to ${thousands(R.rhoHi)} kg/m³, and from ${RANGES.fluid.tLo} K as the one fluid that water and steam are there. This cell's water is at ${p.T.toFixed(1)} K and weighs ${thousands(p.rho)} kg/m³. That is outside what was checked, so the page does not show it.`);
     return { ok: true };
   }
   if (part === "steam") {
@@ -97,6 +112,7 @@ export function molVerdict(part, parts) {
 // the water vapour's share of its molecules.
 export function startOf(part, src, seed = 1) {
   if (part === "ice") return { phase: "ice", crystal: ICE_OF[src.kind], T: src.T, rho: src.rho, seed };
+  if (isFluid(part, src.T)) return { phase: src.rho >= RANGES.fluid.split ? "water" : "steam", T: src.T, rho: src.rho, seed };
   if (part === "water") return { phase: "water", T: src.T, rho: src.rho, seed };
   if (part === "steam") return { phase: "steam", T: src.T, rho: src.rho, seed };
   return { phase: "air", T: src.T, p: src.p, xw: Math.max(0, Math.min(1, src.xw || 0)), seed };

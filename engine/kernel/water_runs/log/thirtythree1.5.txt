@@ -382,3 +382,10 @@ thirds 380 of 526: 3.913 angstrom, the third 0.1538, the field's 0.1835 kJ/mol; 
 thirds 381 of 526: 6.149 angstrom, the third -0.2017, the field's -0.2054 kJ/mol; 3.2 s
 thirds 382 of 526: 6.723 angstrom, the third -0.2302, the field's -0.2325 kJ/mol; 3.3 s
 thirds 383 of 526: 6.355 angstrom, the third 0.0132, the field's 0.0131 kJ/mol; 3.0 s
+thirds 384 of 526: 5.296 angstrom, the third 0.3625, the field's 0.4118 kJ/mol; 3.3 s
+thirds 385 of 526: 3.031 angstrom, the third 2.2712, the field's 2.0496 kJ/mol; 3.5 s
+thirds 386 of 526: 6.805 angstrom, the third -0.1631, the field's -0.1699 kJ/mol; 3.2 s
+thirds 387 of 526: 6.349 angstrom, the third -0.1096, the field's -0.1009 kJ/mol; 3.3 s
+thirds 388 of 526: 4.152 angstrom, the third -0.0179, the field's -0.0177 kJ/mol; 3.3 s
+thirds 389 of 526: 2.666 angstrom, the third -4.8566, the field's -4.9243 kJ/mol; 3.5 s
+thirds 390 of 526: 6.836 angstrom, the third 0.0210, the field's 0.0229 kJ/mol; 2.9 s

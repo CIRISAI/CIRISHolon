@@ -382,3 +382,11 @@ thirds 380 of 638: 3.574 angstrom, the third -1.1168, the field's -1.0724 kJ/mol
 thirds 381 of 638: 4.449 angstrom, the third 0.2971, the field's 0.2930 kJ/mol; 3.5 s
 thirds 382 of 638: 3.524 angstrom, the third -0.4014, the field's -0.4298 kJ/mol; 3.5 s
 thirds 383 of 638: 3.112 angstrom, the third 0.3033, the field's 0.2204 kJ/mol; 3.3 s
+thirds 384 of 638: 3.498 angstrom, the third 0.9829, the field's 1.0093 kJ/mol; 3.3 s
+thirds 385 of 638: 3.075 angstrom, the third 1.2221, the field's 1.0565 kJ/mol; 3.3 s
+thirds 386 of 638: 5.347 angstrom, the third 0.4343, the field's 0.4485 kJ/mol; 3.4 s
+thirds 387 of 638: 3.163 angstrom, the third 2.2458, the field's 2.2515 kJ/mol; 3.6 s
+thirds 388 of 638: 2.570 angstrom, the third 6.2864, the field's 5.9617 kJ/mol; 3.6 s
+thirds 389 of 638: 4.930 angstrom, the third 0.4288, the field's 0.4565 kJ/mol; 3.4 s
+thirds 390 of 638: 6.649 angstrom, the third 0.0097, the field's 0.0089 kJ/mol; 2.8 s
+thirds 391 of 638: 6.628 angstrom, the third 0.0247, the field's 0.0262 kJ/mol; 3.1 s

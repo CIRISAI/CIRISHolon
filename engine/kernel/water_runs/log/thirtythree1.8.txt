@@ -388,3 +388,10 @@ thirds 386 of 660: 6.089 angstrom, the third -0.0091, the field's -0.0082 kJ/mol
 thirds 387 of 660: 4.423 angstrom, the third 0.0681, the field's 0.0677 kJ/mol; 3.4 s
 thirds 388 of 660: 7.408 angstrom, the third 0.0586, the field's 0.0552 kJ/mol; 3.4 s
 thirds 389 of 660: 6.894 angstrom, the third -0.1615, the field's -0.1650 kJ/mol; 3.4 s
+thirds 390 of 660: 6.143 angstrom, the third -0.0490, the field's -0.0457 kJ/mol; 3.6 s
+thirds 391 of 660: 5.131 angstrom, the third 0.3954, the field's 0.4148 kJ/mol; 3.5 s
+thirds 392 of 660: 4.379 angstrom, the third -0.0943, the field's -0.0801 kJ/mol; 3.3 s
+thirds 393 of 660: 5.772 angstrom, the third 0.0875, the field's 0.0840 kJ/mol; 3.2 s
+thirds 394 of 660: 2.984 angstrom, the third 2.0375, the field's 2.1456 kJ/mol; 3.3 s
+thirds 395 of 660: 4.881 angstrom, the third 0.1283, the field's 0.1026 kJ/mol; 3.3 s
+thirds 396 of 660: 4.310 angstrom, the third 0.0797, the field's 0.0774 kJ/mol; 3.2 s

@@ -1,0 +1,2 @@
+rest 6 ps: -60.815 kJ/mol a molecule, 0.9 K, a cell 7.7459 angstrom tall, 0.9707 g/cm3; 78 s
+1 frames of rest are in frames/rest.json

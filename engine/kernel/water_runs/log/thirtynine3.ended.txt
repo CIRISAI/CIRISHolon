@@ -6,3 +6,7 @@ exit 0: node water_runs/wide/runw.mjs water_runs/wide/wide_m.json water_runs/wid
 exit 0: node water_runs/wide/runw.mjs water_runs/wide/wide_m.json water_runs/wide/runs_m 2/4
 exit 0: node water_runs/wide/runw.mjs water_runs/wide/wide_m.json water_runs/wide/runs_m 4/4
 exit 0: node water_runs/wide/runw.mjs water_runs/wide/wide_m.json water_runs/wide/runs_m 3/4
+exit 0: node water_runs/next/run4h.mjs pairs 6/8 --places water_runs/next/u_rest.json --runs water_runs/next/runs_u
+exit 0: node water_runs/next/run4h.mjs pairs 7/8 --places water_runs/next/u_rest.json --runs water_runs/next/runs_u
+exit 0: node water_runs/next/run4h.mjs pairs 8/8 --places water_runs/next/u_rest.json --runs water_runs/next/runs_u
+exit 0: node water_runs/next/run4h.mjs pairs 5/8 --places water_runs/next/u_rest.json --runs water_runs/next/runs_u

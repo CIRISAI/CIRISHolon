@@ -948,6 +948,22 @@ cargo run -q --release -p holon-kernel-ref --example pin4r 2>/dev/null >/dev/nul
   && ok "the kernel, S4r: the committed kernel_s4r.wasm meets the referee's pins (pins4r.sha256; S4r 8 of 8 gates, the cost a quiet-machine run)" \
   || no "the kernel, S4r: the committed kernel_s4r.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4r; cd kernel; sha256sum -c pins4r.sha256; node gate4r.mjs --no-cost)"
 
+# S4m (2026-12-27, build mode; kernel/briefs/SUMMED.md): the level in the summed pull. Every neighbour's pull and
+# every triple's own pull of one molecule are added, the water answers the sum on twenty of the lone water's states,
+# and what S4r's words hold of it is taken off: what is left is what the pairs' and the triples' words miss. A build,
+# with no stake (kernel/S4M_RESULTS.md; standard/registry/kernel.arms_summed.json). The module is S4r's with the
+# memory's map forked and two new fragments. The referee's tests are in the holon-kernel-ref tests above. pin4m writes
+# pins4m.json again; pins4m.sha256 holds it, the three fragments, the record, the gate's rows and the module,
+# kernel_s4m.wasm, which kernel/build_s4m.sh builds: 2,026,424 bytes, 5,068 pages. gate4m.mjs reads seven tests, S4r's
+# own bits on this module among them. The cost is a quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example pin4m 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins4m.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || { m_out=$(cd kernel && node gate4m.mjs --no-cost 2>/dev/null || true); \
+            grep -q '^S4m kernel gates: 7/7$' <<<"$m_out"; }; } \
+  && ok "the kernel, S4m: the committed kernel_s4m.wasm meets the referee's pins (pins4m.sha256; S4m 7 of 7 gates, the cost a quiet-machine run)" \
+  || no "the kernel, S4m: the committed kernel_s4m.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4m; cd kernel; sha256sum -c pins4m.sha256; node gate4m.mjs --no-cost)"
+
 # S5h (2026-12-26, build mode; kernel/briefs/CELLS.md): the cube's own clock and size of cell. The sound keeps its
 # tick; mass, energy and the push move once a beat, whose length is read from three looks at the cube against the
 # reader's acuity; a beat ends where the surface crosses a layer of composites; and a direction along which every

@@ -1776,6 +1776,10 @@ answering (S5u, S5s), and a thin slab of that liquid at 300 K, its nuclei classi
 cube's sheet is laid from it twice, classical and with the nuclei's motion counted: 1.012 and 0.992 g/cm³ at 300 K and
 one atmosphere, where real water has 0.997 (`engine/kernel/S5V_RESULTS.md`, `engine/kernel/COUNTED_RESULTS.md`). The
 count takes more than path integrals take of a published water, and a ring of copies is owed.
+On law 7's own places a water answers all of its neighbours at once (S4m, `engine/kernel/S4M_RESULTS.md`). The words
+of its pairs and its triples, which S4r forms, miss −0.036 ± 0.021 kJ/mol a molecule of that answer in the liquid at
+300 K, under the 0.047 that the own pull's form leaves in doubt. In ice at 240 K they miss −0.198 ± 0.015, where the
+doubt is 0.058. The places stand still in both readings, and no term of law 7 takes what is missed.
 `engine/kernel/DELTAS.md` lists each difference of that water from real water, with the wire that closes it. The six
 constants of the cube's clock are read on record 3's grown law (`engine/kernel/briefs/ROW.md`,
 `engine/kernel/ROW_RESULTS.md`), five with every bar held: its ice and its liquid balance at 244.0 ± 0.5 K, and its

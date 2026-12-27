@@ -137,7 +137,8 @@ export function spread(m, { kind = 1, seed = 1, widths = [0, 0, 0, 0], kelvin = 
   if (widths === 'own') need(X.g_own(1, kelvin, keep) === 0, 'g_own', m);
   else need(X.g_widths(...(widths === 'free' ? freeWidths(m, kelvin) : widths)) === 0, 'g_widths', m);
   need(X.g_baths(1, hold) === 0, 'g_baths', m);
-  need(X.g_noise(...bath) === 0, 'g_noise', m);
+  // a module of the second edition has no g_noise, and its baths are the rates of zero
+  if (X.g_noise || bath.some((x) => x !== 0)) need(X.g_noise(...bath) === 0, 'g_noise', m);
   need(X.g_every(every) === 0, 'g_every', m);
   need(X.g_mode(mode) === 0, 'g_mode', m);
   return m;

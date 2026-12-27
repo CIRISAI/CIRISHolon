@@ -10,8 +10,9 @@ trial" was computed outside the tree, and the build reads none. Tier S5g, export
   draw along the box's axes, and turned by plus and minus a width times a draw about its own three axes.
 - **It asks twice.** The law's pass runs on each side. The mean push and the mean turning moment go back on the
   molecule's own place, and the mean of the two potentials is the walk's potential.
-- **It holds four heats.** Travel and the three turnings each have a bath's factor, and each holds its own half-step
-  heat at the bath's temperature. Each bath is steered, so that the kind's mean heat is the bath's.
+- **It holds four heats.** Travel and the three turnings each have a bath, and each holds its own half-step heat
+  at the bath's temperature. A bath is a factor, or under `g_noise` a step of its own that draws noise (B8'). Each
+  bath is steered, so that the kind's mean heat is the bath's.
 - **It reads its own gap.** At every k-th step a third look at the middle reads `V_s − V`, on the spread walk and on
   the classical one, for the free energy by the mean of two ends.
 - **It keeps widths.** First one width a kind, from the host. Then each molecule's own four widths, from the springs
@@ -59,9 +60,15 @@ over it. Coins with one bath heat the four kinds by 3.6, 4.7, 1.9 and 4.4% at 10
    no division by the turn stands in them, and a turn of zero moves no bit.
 4. **The moment goes back as site pushes** that sum to nothing: `m_a (α × d_a)`, `α` the moment over the molecule's
    own moments of inertia.
-5. **The baths rescale**, as S5s's does, each kind by its own factor. No noise is drawn for them. A factor alone
-   leaves a kind's heat at the bath's plus `τ` times its heating by the draws: the turnings stand 7 K over a bath of
-   300 K at 5 fs. So each bath is steered: its own temperature moves by `(dt/hold)(T − heat)` a step.
+5. **The baths draw noise** (third edition, `water_runs/notes/BATHS.md`). The sides' draws push: the two sides' mean
+   push differs from its own mean over the draws by the cross terms of two motions, and that heats, more as the step
+   grows. It does not heat every motion alike, and a factor cools every motion of a kind alike. So under factors
+   alone the motions that the draws heat most stand hot and the others cold, with each kind's mean heat on its bar.
+   On the published ice at 240 K the factors alone read 0.9195 ± 0.0002 g/cm³ where nothing pushes, under T4's bar.
+   A bath that draws its own noise brings every motion to its temperature at the bath's rate. `g_noise(g0, g1)`
+   gives the rates a ps, travel's and the turnings'; the host has 10 and 40. With both at zero each bath is its
+   factor, as S5s's is, and the walk is the second edition's by bits. Each bath is steered: its own temperature moves
+   by `(dt/hold)(T − heat)` a step. A bath's draw is one of three values in every walk, by a key that no side has.
 6. **The push is the host's**, at two strained boxes, as `walk5s.mjs` reads it. The kernel lays the sides for it with
    each molecule carried whole by its middle: the spread is not stretched.
 7. **A molecule with no spring read has the free width.** A spring at or under zero has it too.
@@ -118,18 +125,34 @@ with `D = 3n`, or `3n − 3` where the bench holds the drift, and `I_k Σ ω_k²
 `(λ_0 − 1) V + Σ (λ_k − 1) ω_k (e_k × d_a)`. Under `g_baths(on, hold)` with a hold over zero, ps, a kind's shift
 gains `(dt/hold)(T − heat)` at each step, from the heat that its factor is formed on. `g_baths` clears the shifts.
 
+**B8'. The baths' noise.** `g_noise(g0, g1)` keeps two rates a ps, each from 0 to 1,000: `g0` for travel, `g1` for
+the three turnings. A kind whose rate is 0.0 has B8's factor and B8's steer. A kind whose rate is over 0.0 has a step
+of the bath's own in the place of its factor, in this order. `e = exp(−g dt)` by the law's exponential. `T_k` is `T`
+plus the kind's shift, and 0.0 where that is under 0.0. `a = √(((1 − e²)(ACCEL k_B T_k))/m)`, `m` the molecule's mass
+or the moment. The draws: `ξ` is −√3, +√3 or 0 by the word modulo 6, as B2's three values, whatever the sides' kind.
+Its word is B2's with the key's number `2³² + 6 molecule + motion + 1`, the motions 6 to 8 travel along x, y, z and 9
+to 11 the turnings: bit 32 stands in no side's key, so no bath's draw is a side's. The step is `steps5` as the bath
+finds it. Where the bench holds the drift, travel's draws lose their mean over the molecules, axis by axis: the sum
+from 0.0 over the molecules ascending, over `n`. Then for each molecule `V' = (e V) + (a ξ)` on each axis and
+`ω_k' = (e ω_k) + (a_k ξ_k)`, and a site's velocity gains `(V' − V) + Σ (ω_k' − ω_k)(e_k × d_a)`. The kind's heat is
+half the sum of its heat before the step and its heat after it, the second formed on `Σ|V'|²` and `Σ ω_k'²`. That
+heat is what `g_read` gives and what the steer takes. `g_start` sets both rates to 0.0. The draws stand in a region
+of their own, six a molecule, and `g_digest` takes them where a rate is over 0.0.
+
 **B9. The sides for the push.** `g_side(σ, sx)` writes the sites of side σ, or of the middle at 0, each molecule
 moved whole by `(sx − 1)` times its middle's centre along x and y.
 
 **B10. T2's spring.** `g_spring(K)` keeps every centre as a home. Each pass then adds `½K|R − home|²` on the centre
 that stands, laid or not, and its push by the masses.
 
-**B11. Calls.** `g_start(kind, seed)`, `g_mode`, `g_widths`, `g_own(on, T, keep)`, `g_baths(on, hold)`, `g_every`,
+**B11. Calls.** `g_start(kind, seed)`, `g_mode`, `g_widths`, `g_own(on, T, keep)`, `g_baths(on, hold)`,
+`g_noise(g0, g1)`, `g_every`,
 `g_spring`, `g_side`, `g_fill(step, n)`, `g_draw(step, molecule, motion)`, `g_wide`, `g_width(molecule, kind)`,
 `g_read`, `g_digest`, `g_base`, `g_refusals`, `g_why`. `g_read(k)` gives the looks at the gap, its sum and its
 squares' sum, the last `V_s` and `V`, the four heats, their sums and count, the widths given, the unit of action,
-the moments and the mass, the four shifts and the hold. The referee is `water5/spread5g.rs` on `Mirror`, and `pin5g`
-writes `pins5g.json`: the scripts `zero`, `spread`, `three`, `own`, `spring`, `refuse` (`PINS5G_SHAPE.md`).
+the moments and the mass, the four shifts, the hold and the two rates. The referee is `water5/spread5g.rs` on
+`Mirror`, and `pin5g` writes `pins5g.json`: the scripts `zero`, `spread`, `three`, `own`, `spring`, `refuse` and
+`noise` (`PINS5G_SHAPE.md`).
 
 ## 5. Done when
 `node gate5g.mjs` is green twice with equal lines but the cost's, and `node plants5g.mjs` catches every fault.
@@ -147,10 +170,23 @@ writes `pins5g.json`: the scripts `zero`, `spread`, `three`, `own`, `spring`, `r
 A reading meets a bar `x ± y` where it stands within `y` of `x`. T4's walks and the long walks' T5 are read from
 their logs in `s5g_runs/`.
 
+**The baths' noise**, each bar written in `water_runs/notes/BATHS.md` before its run. The control is the published
+ice at 240 K, 600 molecules, coins, the trial's four widths. T4's walks are N3's at 5 fs.
+
+| test | what | the bar |
+|---|---|---|
+| N0 the second edition | the second edition's 288 records on this module, the rates at zero | by bits, every record |
+| N1 the noise by bits | the script `noise`, 120 waters, 40 steps, rates of 10 and 40 a ps; the baths' draws by their keys in the gate's whole numbers; the sides' draws beside a walk with rates of zero | by bits |
+| N2 the noise's heats | 120 waters of law 7 at 300 K, widths of zero, rates of 10 and 40, no steer, 20 ps past 2 ps | each kind's mean heat within 1.5 K of 300 K; each kind's fourth moment of velocity over its squared second within 3 errors of 3 |
+| N3 the control | sides of 22.0 and 22.3 Å, 60 ps past 10 ps hot, read from 10 ps: at 5 fs, at 2.5 fs, and at 5 fs with rates of 20 and 80 | 0.925 ± 0.002 g/cm³ where nothing pushes at 5 fs; the three agree within two joint errors, pair by pair; −55.03 ± 0.05 kJ/mol at 22.0 Å |
+| N4 the control's heats | the gate's own walk of T5 under the noise, and T5 on every walk of N3 | each kind's mean heat within 1 K of the bath |
+| N5 the noise's cost | a step of 600 waters under the noise over a step of the second edition's, the median of five processes | at most 1.05 |
+
 **Planted faults**, each an edit of texts of one match: one side only; the moment not sent back; the turns about two
 axes with their widths changed over; the free width for all; the classical walk's own springs not read; one bath for
 all (the turnings take travel's factor); a draw's key used twice; the push with the spread stretched; the gap read at
-every pass.
+every pass. For the noise: a rate of zero that still draws; the turnings' draws keyed as travel's; the factor kept
+beside the noise; rates of zero, where the control's reading stands under the bar; a steer with the sign turned.
 
 ## 6. First measurements
 | reading | estimate | bar | built if missed |
@@ -191,3 +227,10 @@ Each line is a change of this text made while the kernel was built, with its rea
    place.
 8. **Nine faults are planted**, the first seven, the classical walk's own springs not read, and the turns about two
    axes with their widths changed over. T4 forms the turn again in the gate's own arithmetic.
+9. **The baths draw noise** (choice 5, B8', N0 to N5), by the leading session's word in
+   `water_runs/notes/BATHS.md`. The second edition's 288 records hold by bits at rates of zero. No bar of T0 to T6
+   moved. T6 reads its cost under the noise.
+10. **A bath's key has bit 32 of its number set** (B8'). The motions 6 to 11 with B2's number `6 molecule + motion +
+   1` are the next molecule's sides: under three values a bath's draw on one molecule is its neighbour's lay.
+11. **Five faults are planted for the noise**, fourteen in all. The fault of N3 edits no text: the gate reads the
+   control's walks with rates of zero.

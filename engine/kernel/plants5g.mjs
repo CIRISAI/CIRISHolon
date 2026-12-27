@@ -1,8 +1,12 @@
-// The planted faults of the spread walk (briefs/SPREAD.md, part 5), nine: the sides, 3; the widths, 2; the baths,
-// 1; the draw, 1; the readings, 2. A fault is an edit of a copy of src_s5g/, each text of it of one match. The module
-// is built under its own name and gate5g.mjs is run on it, without the cost and the long walks. A fault is caught
-// when any test is red. A plant that nothing catches is a missing test. The module with no fault is built and read
-// first, and it is green.
+// The planted faults of the spread walk (briefs/SPREAD.md, part 5), fourteen: the sides, 3; the widths, 2; the
+// baths, 1; the draw, 1; the readings, 2; the baths' noise, 5 (water_runs/notes/BATHS.md, N0 to N4). A fault is an
+// edit of a copy of src_s5g/, each text of it of one match. The module is built under its own name and gate5g.mjs is
+// run on it, without the cost and the long walks. A fault is caught when any test is red. A plant that nothing
+// catches is a missing test. The module with no fault is built and read first. Where it reads a test red
+// (water_runs/baths/REPORT.md), a fault is caught by a test that the module with no fault reads green, or by a red
+// test whose words are not the words that the module with no fault leaves there.
+// The fault of N3 edits no text: the gate reads N3's walks at 5 fs from s5g_runs/n3_zero, the same walks with rates
+// of zero.
 // usage: node plants5g.mjs [name ...]
 // A row is the fault's name, the brief's words, the file, and the edit: each text as it stands and the text in its
 // place. A row whose text does not match once is told as NO EDIT and is not caught. One module is gated at a time.
@@ -17,6 +21,9 @@ const CARRY = (at) => '(f64.mul (f64.sub (local.get $sx) (f64.const 1.0)) '
 const TURN = (width, draw) => `(f64.mul (f64.mul (local.get $sg) (f64.load offset=${width} (global.get $g_WV))) `
   + `(f64.load offset=${draw} (local.get $c)))`;
 const FACTOR = (at) => `(f64.sub (f64.load offset=${at} (global.get $g_LAM)) (f64.const 1.0))`;
+const RATE = '(f64.load offset=368 (i32.add (global.get $GW5) (i32.shl (i32.ne (local.get $q) (i32.const 0)) '
+  + '(i32.const 3))))';
+const SHIFT = '(f64.load offset=336 (i32.add (local.get $g) (i32.shl (local.get $q) (i32.const 3))))';
 const PLANTS = [
   // the sides
   ['one_side', 'one side only', Z,
@@ -52,6 +59,25 @@ const PLANTS = [
   ['gap_every_pass', 'the gap read at every pass', Z,
     '(i32.and (i64.eqz (i64.rem_s (local.get $step) (local.get $every))) (local.get $whole))',
     '(i32.and (i32.const 1) (local.get $whole))'],
+  // the baths' noise (BATHS.md): a rate of 0.0 is read as 1 a ps
+  ['zero_draws', 'a rate of zero that still draws', Z, RATE, `(f64.add (f64.const 1.0) ${RATE})`],
+  // a turning's draw has the key of travel's along the axis of its number
+  ['turn_keys', 'the turnings\' draws keyed as travel\'s', Z,
+    '(i32.add (i32.mul (local.get $m) (i32.const 6)) (i32.add (local.get $q) (i32.const 7)))',
+    '(i32.add (i32.mul (local.get $m) (i32.const 6)) (i32.add (i32.rem_u (local.get $q) (i32.const 3)) '
+    + '(i32.const 7)))'],
+  // a kind under the noise runs its factor's lines too, and travel takes the factor beside its draw
+  ['factor_kept', 'the factor kept beside the noise', Z,
+    '(local.get $heat)))\n      (else\n        (local.set $t (select',
+    '(local.get $heat)))\n      (else (nop)))\n    (block\n      (block\n        (local.set $t (select',
+    '(f64.sub (local.get $to) (f64.load (i32.add (global.get $g_VC) (local.get $i))))',
+    '(f64.add (f64.sub (local.get $to) (f64.load (i32.add (global.get $g_VC) (local.get $i)))) '
+    + '(f64.mul (f64.sub (f64.load offset=0 (global.get $g_LAM)) (f64.const 1.0)) '
+    + '(f64.load (i32.add (global.get $g_VC) (local.get $i)))))'],
+  ['rates_zero', 'rates of zero: the reading stands under the bar', null,
+    { gate: ['--logs', '--walks5', join(here, 's5g_runs', 'n3_zero')] }],
+  // under the noise a kind's shift loses what it gains
+  ['steer_turned', 'a steer with the sign turned', Z, `(f64.add ${SHIFT}`, `(f64.sub ${SHIFT}`],
 ];
 const run = (cmd, a) => {
   try {
@@ -59,6 +85,7 @@ const run = (cmd, a) => {
   } catch (e) { return { code: e.status ?? 'stopped', out: String(e.stdout ?? ''), e2: String(e.stderr ?? '') }; }
 };
 function plant([name, words, file, ...edits]) {
+  const more = file ? [] : (edits.shift()?.gate ?? []);
   const own = `plant5g_${name}`, dir = join(here, 'build', own);
   const clear = () => {
     fs.rmSync(dir, { recursive: true, force: true });
@@ -84,24 +111,39 @@ function plant([name, words, file, ...edits]) {
   }
   const wasm = join(dir, `${own}.wasm`), b = run('bash', ['build_s5g.sh', wasm, dir]);
   if (b.code) { clear(); return { name, say: `NO BUILD ${name}: ${String(b.e2).trim().split('\n').pop()}` }; }
-  const g = run(process.execPath, ['gate5g.mjs', wasm, '--no-cost', '--no-walks']);
-  const red = [...g.out.matchAll(/^(T\d) [^:]*: FAIL/gm)].map((m) => m[1]);
+  const g = run(process.execPath, ['gate5g.mjs', wasm, '--no-cost', '--no-walks', ...more]);
+  const red = [...g.out.matchAll(/^([TN]\d) [^:]*: FAIL \((.*)\)$/gm)].map((m) => [m[1], m[2]]);
   clear();
   if (!/^S5g kernel gates: /m.test(g.out)) {
     return { name, say: `NO GATE ${name}: ${String(g.e2 || g.out || g.code).trim().split('\n').pop()}` };
   }
-  const say = red.length ? `CAUGHT ${name}: red ${red.join(',')}` : `MISSED ${name}: ${words}`;
-  return { name, red, out: g.out, say };
+  return { name, words, red, out: g.out, more: more.join(' ') };
 }
 const todo = PLANTS.filter((p) => !args.length || args.includes(p[0]));
 const unknown = args.filter((n) => !PLANTS.some((p) => p[0] === n));
 if (unknown.length) { console.log(`plants5g: no fault is named ${unknown.join(', ')}`); process.exit(1); }
-const control = plant(['control', 'no fault', null]);
-if (!control.red || control.red.length) {
-  console.log(`the module with no fault is not green: ${control.say}\n${control.out ?? ''}`);
-  process.exit(1);
-}
-const out = todo.map((p) => { const o = plant(p); console.log(o.say); return o; });
+// the module with no fault, read once for each list of the gate's flags that a fault adds
+const controls = new Map();
+const controlOf = (more) => {
+  if (!controls.has(more)) {
+    const c = plant(['control', 'no fault', null, { gate: more ? more.split(' ') : [] }]);
+    if (!c.red) { console.log(`the module with no fault is not read: ${c.say}`); process.exit(1); }
+    console.log(`the module with no fault${more ? ` under ${more.split(' ')[0]}` : ''}: `
+      + `${c.red.length ? `red ${c.red.map((r) => r[0]).join(',')}` : 'green'}`);
+    controls.set(more, new Map(c.red));
+  }
+  return controls.get(more);
+};
+const out = todo.map((p) => {
+  const o = plant(p);
+  if (o.red) {
+    const clean = controlOf(o.more);
+    o.red = o.red.filter(([g, why]) => clean.get(g) !== why).map(([g]) => g);
+    o.say = o.red.length ? `CAUGHT ${o.name}: red ${o.red.join(',')}` : `MISSED ${o.name}: ${o.words}`;
+  }
+  console.log(o.say);
+  return o;
+});
 const caught = out.filter((o) => o.red?.length), sole = {};
 for (const o of caught) if (o.red.length === 1) sole[o.red[0]] = (sole[o.red[0]] ?? 0) + 1;
 const alone = Object.entries(sole).sort().map(([g, n]) => `${g} ${n}`).join(', ');

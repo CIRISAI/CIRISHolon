@@ -1,12 +1,19 @@
-// The gate of the spread walk (briefs/SPREAD.md, part 5, T0 to T6).
-// usage: node gate5g.mjs [kernel_s5g.wasm] [--no-cost] [--no-walks] [--older kernel_s5s.wasm]
-//   --no-cost leaves T6 unread; --no-walks leaves T3's walks and the long walks' logs unread, and T3 reads its sums
-//   alone (the planted faults' runs); --older names the module whose walk T1 and T6 hold this one to.
+// The gate of the spread walk (briefs/SPREAD.md, part 5, T0 to T6, and N0 to N5 of the baths' noise).
+// usage: node gate5g.mjs [kernel_s5g.wasm] [--no-cost] [--no-walks] [--older kernel_s5s.wasm] [--second FILE]
+//          [--logs] [--walks5 DIR]
+//   --no-cost leaves T6 and N5 unread; --no-walks leaves T3's walks and the long walks' logs unread, and T3 reads
+//   its sums alone (the planted faults' runs); --older names the module whose walk T1 and T6 hold this one to.
+//   --second names a module of the second edition, which N5 times beside this one at rates of zero. --logs reads
+//   N3 and N4 from the long walks' logs under --no-walks too. --walks5 names the folder of N3's walks at 5 fs in the
+//   place of s5g_runs/walks (the planted fault of N3).
 // The referee's own test comes first (cargo test --release -p holon-kernel-ref --test kernel5g_ref).
 // T0 repeats the pins' calls (scripts5g.mjs) and forms the draws again in whole numbers. T1 to T5 hold the module to
 // this file's own arithmetic: the older module's walk, the slope of the spread potential, a spring's closed forms,
 // the wells' exact states (wells5g.mjs), a published water's formula (map5g.mjs), and the walks' logs in
 // s5g_runs/walks (walk5g.mjs). A test that traps is red and the tests after it still run.
+// N0 holds the second edition's records at rates of zero. N1 repeats the script of the noise and forms the baths'
+// draws again in whole numbers. N2 reads the heats and the velocities' fourth moments under the noise in this
+// file's own arithmetic. N3 and N4 read the control's walks in s5g_runs/. N5 times a step under the noise.
 import { existsSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -20,11 +27,15 @@ import * as W from './wells5g.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url)), args = process.argv.slice(2), t0 = performance.now();
 const oi = args.indexOf('--older'), olderPath = resolve(oi < 0 ? join(here, 'kernel_s5s.wasm') : args[oi + 1]);
-const wasmPath = resolve(args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--older')
+const wasmPath = resolve(args.find((a, i) => !a.startsWith('--')
+  && !['--older', '--second', '--walks5'].includes(args[i - 1]))
   ?? join(here, 'kernel_s5g.wasm'));
 const COST = !args.includes('--no-cost'), WALKS = !args.includes('--no-walks');
+const LOGS = WALKS || args.includes('--logs'), named = (f) => (args.includes(f) ? args[args.indexOf(f) + 1] : null);
+const secondPath = named('--second'), walks5 = resolve(named('--walks5') ?? join(here, 's5g_runs', 'walks'));
 const NAMES = { T0: 'bits', T1: 'zero', T2: 'a spring', T3: 'the wells', T4: 'a published ice', T5: 'the heats',
-  T6: 'the cost' };
+  T6: 'the cost', N0: 'the second edition', N1: 'the noise by bits', N2: 'the noise\'s heats',
+  N3: 'the control', N4: 'the control\'s heats', N5: 'the noise\'s cost' };
 const GATES = Object.keys(NAMES), fails = {}, reads = {};
 const want = (g, ok, msg) => { if (!ok && !(g in fails)) fails[g] = msg; return ok; };
 const read = (g, msg) => { (reads[g] ??= []).push(msg); };
@@ -116,8 +127,8 @@ test('T0', () => {
 });
 test('T0', () => {
   const names = (x) => WebAssembly.Module.exports(x).map((e) => e.name), got = names(mod);
-  const all = ['start', 'mode', 'widths', 'own', 'baths', 'every', 'spring', 'fill', 'draw', 'wide', 'width', 'side',
-    'read', 'digest', 'base', 'refusals', 'why'];
+  const all = ['start', 'mode', 'widths', 'own', 'baths', 'noise', 'every', 'spring', 'fill', 'draw', 'wide', 'width',
+    'side', 'read', 'digest', 'base', 'refusals', 'why'];
   const lost = [...names(older), ...all.map((x) => `g_${x}`)].filter((x) => !got.includes(x));
   want('T0', lost.length === 0, `the module does not export ${lost.join(', ')}`);
   want('T0', WebAssembly.Module.imports(mod).length === 0, 'the module imports');
@@ -498,10 +509,185 @@ if (COST) test('T6', () => {
 });
 else read('T6', 'not read (--no-cost)');
 
+// ---- N0 to N5: the baths' noise (water_runs/notes/BATHS.md, B8') ---------------------------------------------------
+// N0: the second edition's six scripts, by the digest of their calls and records, and this module on them
+const SECOND = 'bf995d56d453ddbb753b3483a0569cecf3054d19b8dc9e760ad9b3f03aea2f25', SIX = 288;
+if (!S.pins) want('N0', false, 'pins5g.json is absent');
+else test('N0', () => {
+  const six = S.NAMES.slice(0, 6), text = JSON.stringify(six.map((n) => [n, S.pins.calls[n], S.pins.scripts[n]]));
+  want('N0', createHash('sha256').update(text).digest('hex') === SECOND, 'the pins of the first six scripts are '
+    + 'not the second edition\'s');
+  let n = 0;
+  for (const nm of six) {
+    const { recs } = S.run(mod, nm, S.pins.hashes), apart = S.apart(nm, recs);
+    want('N0', apart === null, apart);
+    n += recs.length;
+  }
+  want('N0', n === SIX, `${n} records, the second edition's ${SIX}`);
+  read('N0', `the second edition's ${n} records of six scripts by bits, the rates of the noise at zero`);
+});
+// N1: the script of the noise, and the baths' draws by their keys in whole numbers
+const bathWord = (seed, step, molecule, motion) => {
+  const ofStep = mix(BigInt(seed >>> 0) + ((0x9E3779B97F4A7C15n * BigInt.asUintN(64, BigInt(step) + 1n)) & M64));
+  return mix(ofStep ^ ((0xD1B54A32D192ED03n * ((1n << 32n) | BigInt((6 * molecule) + motion + 1))) & M64));
+};
+const TRIAL = [0.000908, 0.02083, 0.00776, 0.01161];
+if (!S.pins?.calls.noise) want('N1', false, 'pins5g.json holds no script of the noise');
+else test('N1', () => {
+  const { recs } = S.run(mod, 'noise', S.pins.hashes), apart = S.apart('noise', recs);
+  want('N1', apart === null, apart);
+  let off = 0, moved = 0, drift = 0.0;
+  for (const [kind, seed, hold] of [[1, 31, 1], [2, -77, 1], [1, 5, 0]]) {
+    const pair = [C.RATES, [0, 0]].map((bath) => {
+      const m = S.column(S.seven(mod), 1, 300.0, { hold });
+      S.spread(m, { kind, seed, widths: TRIAL, hold: 0.25, every: 4, mode: 1, bath });
+      S.need(m.X.k_steps(3) === 0, 'k_steps', m);
+      return m;
+    });
+    const [m, still] = pair, n = m.X.m_n(), step = m.X.m_steps(), z = S.region(m, S.NOISE, 6);
+    // a bath's draw is one of three values by its key, and travel's lose their mean where the drift is held
+    const raw = Array.from({ length: 6 * n }, (_, i) => drawOf(2, bathWord(seed, step, Math.floor(i / 6),
+      6 + (i % 6))));
+    for (let x = 0; x < 3 && hold; x++) {
+      let sumOf = 0.0;
+      for (let q = 0; q < n; q++) sumOf += raw[(6 * q) + x];
+      const off0 = sumOf / n;
+      for (let q = 0; q < n; q++) raw[(6 * q) + x] -= off0;
+      drift = Math.max(drift, Math.abs(sum(Array.from({ length: n }, (_, q) => z[(6 * q) + x]))));
+    }
+    off += raw.filter((x, i) => !Object.is(x, z[i])).length;
+    // no draw of the sides moves: the sides' draws are those of the walk with rates of zero
+    const [a, b] = [S.region(m, S.DRAW, 6), S.region(still, S.DRAW, 6)];
+    moved += Array.from(a).filter((x, i) => !Object.is(x, b[i]) || !Object.is(x, drawOf(kind, wordOf(seed,
+      Number(step), Math.floor(i / 6), i % 6)))).length;
+    want('N1', S.region(still, S.NOISE, 6).every((x) => x === 0.0), 'a walk with rates of zero draws for its '
+      + 'baths');
+  }
+  want('N1', off === 0, `${off} of the baths' draws are not their keys'`);
+  want('N1', moved === 0, `${moved} of the sides' draws move under the baths' noise`);
+  want('N1', drift <= 1e-9, `travel's draws sum to ${sci(drift)} over the molecules where the drift is held`);
+  read('N1', `${recs.length} records of the script noise by bits; 2,160 of the baths' draws are their keys' in `
+    + `whole numbers, travel's sum to ${sci(drift)} where the drift is held, and no draw of the sides moves`);
+});
+// a molecule's travel and its turnings about its own axes from its sites' places and velocities, in this file's
+// arithmetic: [Vx, Vy, Vz, wx, wy, wz]
+const motionOf = (p, v, w, inertia) => {
+  const c = centre(p, w), vc = centre(v, w), unit = (a) => a.map((x) => x / size(a));
+  const ex = unit(less(p[1], p[2])), ez = unit(less(p[1].map((x, i) => 0.5 * (x + p[2][i])), p[0]));
+  const own = [ex, over(ez, ex), ez], l = [0, 0, 0];
+  for (let a = 0; a < 3; a++) over(less(p[a], c), less(v[a], vc)).forEach((x, i) => { l[i] += w[a] * x; });
+  return [...vc, ...own.map((e, k) => dot(l, e) / inertia[k])];
+};
+// N2: 120 waters of law 7 at 300 K under the noise alone: widths of zero and no steer
+test('N2', () => {
+  const m = liquid(mod), { X } = m, TAU = 0.005, n = X.m_n(), BLOCKS = 10, EACH = 40, GAP = 10;
+  S.need(X.o_beat(TAU, 1, 1) === 0 && X.k_steps(200) === 0, 'the start', m);
+  S.spread(m, { kind: 1, seed: 9, widths: [0, 0, 0, 0], hold: 0.0, every: 0, mode: 1, bath: C.RATES });
+  S.need(X.k_steps(Math.round(2.0 / TAU)) === 0, 'k_steps', m);
+  const from = S.marks(m), w = masses(m), inertia = S.READ.moments.map((k) => X.g_read(k));
+  const ratios = [[], [], [], []];
+  for (let b = 0; b < BLOCKS; b++) {
+    const s2 = [0, 0, 0, 0], s4 = [0, 0, 0, 0], count = [0, 0, 0, 0];
+    for (let i = 0; i < EACH; i++) {
+      S.need(X.k_steps(GAP) === 0, 'k_steps', m);
+      const [r, v] = [S.nine(m, S.R5), S.nine(m, S.V5)];
+      for (let q = 0; q < n; q++) {
+        motionOf(sites(r, q), sites(v, q), w, inertia).forEach((x, j) => {
+          const k = j < 3 ? 0 : j - 2;
+          s2[k] += x * x; s4[k] += x ** 4; count[k]++;
+        });
+      }
+    }
+    ratios.forEach((list, k) => list.push((s4[k] / count[k]) / ((s2[k] / count[k]) ** 2)));
+  }
+  const heats = S.heats(m, from), sem = (v) => Math.sqrt(sum(v.map((x) => (x - mean(v)) ** 2)) / (v.length
+    * (v.length - 1)));
+  const fourth = ratios.map((v) => [mean(v), sem(v)]);
+  const told = `120 waters of law 7 at 300 K, widths of zero, rates of ${C.RATES.join(' and ')} a ps, no steer, 20 `
+    + `ps past 2 at a step of 5 fs: the heats ${heats.map((h) => h.toFixed(2)).join(', ')} K (the bar 1.5 K of 300 `
+    + `K); the fourth moments over the squared seconds ${fourth.map(([x, e]) => `${x.toFixed(3)} ± ${e.toFixed(3)}`)
+      .join(', ')} (the bar 3 within 3 errors, by ten blocks of 2 ps)`;
+  want('N2', heats.every((h) => Math.abs(h - 300.0) <= 1.5) && fourth.every(([x, e]) => Math.abs(x - 3.0)
+    <= 3.0 * e), told);
+  read('N2', told);
+});
+// N3: the control, the published ice at 240 K: at 5 fs, at 2.5 fs, and at 5 fs with the rates doubled
+const N3 = [['at 5 fs', walks5, 5.0], ['at 2.5 fs', join(here, 's5g_runs', 'n3_half'), 2.5],
+  ['at 5 fs with rates of 20 and 80 a ps', join(here, 's5g_runs', 'n3_double'), 5.0]];
+const head = (dir, name) => readFileSync(join(dir, `${name}_1.txt`), 'utf8').split('\n')[0];
+const control = () => N3.map(([what, dir, fs]) => {
+  const all = [...K.groupsOf(dir, FROM)];
+  const ice = all.filter(([name, g]) => g && name.startsWith('sq240') && g.mode === 'spread');
+  const first = ice.length ? head(dir, ice[0][0]) : '';
+  const rates = (/noise (\S+) and (\S+) a ps/.exec(first) ?? []).slice(1).join(' and ');
+  const steps = ice.every(([name]) => head(dir, name).includes(`, ${fs.toFixed(1)} fs, coins, `));
+  return { what, dir, all, ice: ice.map(([, g]) => g), rates, steps };
+});
+if (LOGS) test('N3', () => {
+  const sets = control(), say = (v, k) => `${v[0].toFixed(k)} ± ${v[1].toFixed(k)}`;
+  for (const s of sets) {
+    want('N3', s.ice.length >= 2 && s.steps, `${s.dir} holds ${s.ice.length} sides of the control ${s.what}`);
+  }
+  if ('N3' in fails) return;
+  const rest = sets.map((s) => K.atRest(s.ice)), e = sets.map((s) => K.told(s.ice.find((g) => g.side === 22.0), 2));
+  want('N3', Math.abs(rest[0].rho[0] - 0.925) <= 0.002, `the control reads ${say(rest[0].rho, 4)} g/cm3 where `
+    + 'nothing pushes at 5 fs, the bar 0.925 ± 0.002');
+  for (const [i, j] of [[0, 1], [0, 2], [1, 2]]) {
+    const [d, joint] = [rest[i].rho[0] - rest[j].rho[0], Math.hypot(rest[i].rho[1], rest[j].rho[1])];
+    want('N3', Math.abs(d) <= 2.0 * joint, `the control ${sets[i].what} and ${sets[j].what} stand `
+      + `${d.toFixed(4)} g/cm3 apart, ${(Math.abs(d) / joint).toFixed(1)} joint errors, the bar 2`);
+  }
+  want('N3', Math.abs(e[0][0] + 55.03) <= 0.05, `at 22.0 angstrom the control reads ${say(e[0], 3)} kJ/mol at 5 fs, `
+    + 'the bar -55.03 ± 0.05');
+  read('N3', sets.map((s, i) => `${s.what} (the noise ${s.rates} a ps) ${say(rest[i].rho, 4)} g/cm3 where nothing `
+    + `pushes, at a side of ${say(rest[i].side, 3)} angstrom, and ${say(e[i], 3)} kJ/mol at 22.0 angstrom`)
+    .join('; ') + '; the bars 0.925 ± 0.002 g/cm3 at 5 fs, two joint errors pair by pair, and -55.03 ± 0.05 kJ/mol');
+});
+else read('N3', 'not read (--no-walks)');
+// N4: the heats under the noise and the steer: the gate's own walk, and every walk of N3
+test('N4', () => {
+  const m = liquid(mod), { X } = m, TAU = 0.005;
+  S.need(X.o_beat(TAU, 1, 1) === 0 && X.k_steps(200) === 0, 'the start', m);
+  S.spread(m, { kind: 1, seed: 5, widths: 'own', kelvin: 300.0, keep: 200, hold: 0.25, every: 20, mode: 1,
+    bath: C.RATES });
+  S.need(X.k_steps(Math.round(2.0 / TAU)) === 0, 'k_steps', m);
+  const from = S.marks(m);
+  S.need(X.k_steps(Math.round(20.0 / TAU)) === 0, 'k_steps', m);
+  const heats = S.heats(m, from);
+  want('N4', heats.every((h) => Math.abs(h - 300.0) <= 1.0), `the four heats ${heats.map((h) => h.toFixed(2))} K `
+    + 'under the noise and the steer in a bath of 300 K');
+  read('N4', `120 waters of law 7 at 300 K, own widths, the noise and a hold of 0.25 ps, 20 ps past 2: the heats `
+    + `${heats.map((h) => h.toFixed(2)).join(', ')} K, the bar 1 K`);
+});
+if (LOGS) test('N4', () => {
+  let most = 0.0, walks = 0;
+  for (const s of control()) {
+    for (const [name, g] of s.all) {
+      if (!want('N4', g, `${name.trim()} of ${s.dir} has not ended`)) continue;
+      const off = [5, 6, 7, 8].map((c) => K.told(g, c)[0] - g.kelvin);
+      most = Math.max(most, ...off.map(Math.abs)); walks += g.walks.length;
+      want('N4', off.every((x) => Math.abs(x) <= 1.0), `${name} ${s.what}: the four heats stand `
+        + `${off.map((x) => x.toFixed(2))} K from the bath`);
+    }
+  }
+  read('N4', `${walks} walks of N3 past ${FROM} ps: every kind's mean heat within ${most.toFixed(2)} K of 240 K`);
+});
+// N5: a step under the noise over a step at rates of zero, which is the second edition's by bits
+let noise = 'not read (--no-cost)';
+if (COST) test('N5', () => {
+  const c = C.costs(wasmPath, secondPath ? resolve(secondPath) : wasmPath, 1, C.RATES, true);
+  want('N5', c.ratio <= C.BAR_NOISE, `a step under the noise costs ${c.ratio.toFixed(3)} of a step at rates of `
+    + `zero, the bar ${C.BAR_NOISE}`);
+  noise = C.noiseLine(c);
+  read('N5', `a step under the noise is within ${C.BAR_NOISE} of ${secondPath ? 'the second edition\'s module\'s'
+    : 'this module\'s at rates of zero'}, 600 molecules, the median of five processes`);
+});
+else read('N5', 'not read (--no-cost)');
+
 for (const g of GATES) {
   console.log(`${g} ${NAMES[g]}: ${g in fails ? `FAIL (${fails[g]})` : `PASS (${(reads[g] ?? []).join('; ')})`}`);
 }
 const green = GATES.filter((g) => !(g in fails)).length;
 console.log(`S5g kernel gates: ${green}/${GATES.length} (${records} records)`);
-console.log(`cost: ${cost}; the gate ${((performance.now() - t0) / 1000).toFixed(0)} s`);
+console.log(`cost: ${cost}; ${noise}; the gate ${((performance.now() - t0) / 1000).toFixed(0)} s`);
 process.exit(green === GATES.length ? 0 : 1);

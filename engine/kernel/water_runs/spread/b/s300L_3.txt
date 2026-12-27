@@ -1,0 +1,4 @@
+600 waters, law 7 on kernel_s5g.wasm, spread, 300 K, side 29.5, 5.0 fs, coins, seed 1003, widths own over 200 steps, four baths held over 1 ps, the gap every 20 steps
+   2.5 ps  0.9629 g/cm3  -38.576 kJ/mol  302.8 K  places at 298.7 K  heats 300.8 307.4 302.2 305.6 K  gap 2.2271 kJ/mol  widths 0.0272 0.1377 0.0834 0.1017  springs 0.1133 kJ/mol  185 s
+   5.0 ps  0.9817 g/cm3  -39.149 kJ/mol  299.3 K  places at 295.3 K  heats 299.2 300.5 298.6 301.3 K  gap 2.2526 kJ/mol  widths 0.0272 0.1376 0.0833 0.1017  springs 0.1145 kJ/mol  214 s
+   7.5 ps  1.0061 g/cm3  -39.538 kJ/mol  301.2 K  places at 297.2 K  heats 299.7 300.4 301.5 301.1 K  gap 2.2543 kJ/mol  widths 0.0272 0.1375 0.0833 0.1016  springs 0.1151 kJ/mol  251 s

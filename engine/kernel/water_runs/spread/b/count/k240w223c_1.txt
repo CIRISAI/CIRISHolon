@@ -5,3 +5,12 @@
   20.0 ps  361 named  count 0.0302 0.1414 0.0872 0.1036  own 0.0302 0.1430 0.0878 0.1049  all 0.0302 0.1441 0.0884 0.1059  root of squares 0.0302 0.1430 0.0878 0.1049  241.7 K
   25.0 ps  361 named  count 0.0302 0.1414 0.0872 0.1036  own 0.0302 0.1430 0.0878 0.1049  all 0.0302 0.1440 0.0884 0.1059  root of squares 0.0302 0.1430 0.0878 0.1049  246.2 K
   30.0 ps  361 named  count 0.0302 0.1414 0.0872 0.1036  own 0.0302 0.1430 0.0878 0.1049  all 0.0302 0.1440 0.0883 0.1059  root of squares 0.0302 0.1430 0.0878 0.1049  242.2 K
+  35.0 ps  361 named  count 0.0302 0.1415 0.0872 0.1037  own 0.0302 0.1430 0.0878 0.1049  all 0.0302 0.1440 0.0884 0.1058  root of squares 0.0302 0.1430 0.0878 0.1049  240.5 K
+  40.0 ps  361 named  count 0.0302 0.1415 0.0873 0.1037  own 0.0302 0.1430 0.0878 0.1049  all 0.0302 0.1440 0.0884 0.1059  root of squares 0.0302 0.1430 0.0878 0.1049  236.7 K
+over 6 parts past 10 ps, travel and the turnings about x, y, z:
+the count's widths: 0.0302 ± 0.0000, 0.1415 ± 0.0000, 0.0872 ± 0.0000, 0.1036 ± 0.0000
+the named molecules' mean own widths: 0.0302 ± 0.0000, 0.1430 ± 0.0000, 0.0878 ± 0.0000, 0.1049 ± 0.0000
+the mean own width over the count's: 0.9996 ± 0.0001, 1.0106 ± 0.0001, 1.0062 ± 0.0001, 1.0121 ± 0.0001
+the root of the mean square of the own widths over the count's: 0.9996 ± 0.0001, 1.0107 ± 0.0001, 1.0062 ± 0.0001, 1.0121 ± 0.0001
+all molecules' mean own width over the count's: 1.0007 ± 0.0000, 1.0183 ± 0.0001, 1.0129 ± 0.0002, 1.0216 ± 0.0002
+ended

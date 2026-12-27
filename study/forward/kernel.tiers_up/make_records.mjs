@@ -3554,7 +3554,7 @@ function row(dir) {
   } else left.push("row.melting and row.heat_of_melting (no melting temperature is formed)");
   if (R.front && !R.front.refused) say("clock", "R10", { says: `The cube's clock freezes water on the row that the ` +
     `kernel reads from its own molecules. Its ice stands within ${R.front.worst.toFixed(2)} composites of Neumann's at ` +
-    `all ${R.front.reads.length} reads. ${stand("R10").trim()}`.replace(" Its bar is held.", ""),
+    `all ${R.front.reads.length} reads.${R.front.ok ? "" : " Its bar of 0.5 is missed."}`,
     when: `The clock is kernel_s5t.wasm's, 20 K under the row's melting temperature and 4 K over it. Neumann's is the ` +
       `known answer for one front in a half space. It says that the clock runs on this row, and nothing of real water.`,
     grounds: [...run, file("run", kernel("kernel_s5t.wasm"), "the clock")],

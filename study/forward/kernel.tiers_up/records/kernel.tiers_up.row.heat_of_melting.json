@@ -1,0 +1,86 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.row.heat_of_melting",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T17:35:23+00:00",
+ "says": "The kernel's own water takes 7.62 ± 0.13 kJ/mol to melt at 243.96 K. Its bar is held.",
+ "about": {
+  "what": "model",
+  "name": "the kernel's own water under its grown law, on the bench"
+ },
+ "when": "The energy of a molecule inside the liquid less that of one inside the ice, each carried to the melting temperature by its own readings. Real water's is 6. The law is the kernel's own, from pairs solved exactly in the minimal basis STO-3G, two molecules at a time. Each molecule is rigid and its atoms are classical. Nothing presses on the column, and the step is 2.5 fs. It is not real water's. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7ae2e4d9a4bcc6b0e340db46645f4cf033499738a816af040e4363ed72649e93"
+    },
+    "at": "CIRISAI/CIRISHolon a4798cdbd7a10c57a87bb8ab573f3c9e08dc60bc engine/kernel/s5y_runs/row/row.json"
+   },
+   "how": "the row and its bars, formed from the runs' files"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cc487c9c95df42d601270a67c529d87d6dc460ce5584b2f7b99833c7c14bd74c"
+    },
+    "at": "CIRISAI/CIRISHolon a4798cdbd7a10c57a87bb8ab573f3c9e08dc60bc engine/kernel/ROW_RESULTS.md"
+   },
+   "how": "the record of the runs"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e4e204279e1d54a83cfdd4d18fc7978b5b2385f78cf992ae2dd191e3d878d45e"
+    },
+    "at": "CIRISAI/CIRISHolon a4798cdbd7a10c57a87bb8ab573f3c9e08dc60bc engine/kernel/row5y.mjs"
+   },
+   "how": "the program that runs and reads"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "52e02ab25ddcf9a26536b50175aaf441c230ed102868d5b292888c6dd0545517"
+    },
+    "at": "CIRISAI/CIRISHolon a4798cdbd7a10c57a87bb8ab573f3c9e08dc60bc engine/kernel/kernel_s5y.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.grown.fit"
+   },
+   "how": "the law, from pairs the kernel solved"
+  }
+ ],
+ "wrong_if": "Part R2 or R3 of row5y.mjs, run again on these bytes, reads another number, or more layings move it by over three of its errors.",
+ "numbers": [
+  {
+   "name": "heat of melting",
+   "value": "7.62",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "its error",
+   "value": "0.13",
+   "unit": "kJ/mol"
+  }
+ ],
+ "native": {
+  "id": "ROW.md, R9"
+ }
+}

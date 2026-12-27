@@ -124,14 +124,17 @@ export function column(m, nz, kelvin, { side = BOX[0], rise = BOX[1], head = BOX
   X.m_set_bath(1, kelvin, tau); X.k_hold(hold);
   return m;
 }
-// the spread begun on the scene that stands: { kind, seed, widths: four squares or 'own', kelvin, keep, hold, every,
-// mode }
+// the squares of the free widths of the molecule that a start has read, at a kelvin: travel's and the three turnings'
+export const freeWidths = ({ X }, kelvin) => [READ.mass, ...READ.moments]
+  .map((k) => X.g_wide(0.0, X.g_read(k), kelvin));
+// the spread begun on the scene that stands: { kind, seed, widths: four squares, 'free' or 'own', kelvin, keep, hold,
+// every, mode }
 export function spread(m, { kind = 1, seed = 1, widths = [0, 0, 0, 0], kelvin = 300, keep = 200, hold = 1.0,
   every = 0, mode = 1 } = {}) {
   const { X } = m;
   need(X.g_start(kind, seed) === X.m_n(), 'g_start', m);
   if (widths === 'own') need(X.g_own(1, kelvin, keep) === 0, 'g_own', m);
-  else need(X.g_widths(...widths) === 0, 'g_widths', m);
+  else need(X.g_widths(...(widths === 'free' ? freeWidths(m, kelvin) : widths)) === 0, 'g_widths', m);
   need(X.g_baths(1, hold) === 0, 'g_baths', m);
   need(X.g_every(every) === 0, 'g_every', m);
   need(X.g_mode(mode) === 0, 'g_mode', m);

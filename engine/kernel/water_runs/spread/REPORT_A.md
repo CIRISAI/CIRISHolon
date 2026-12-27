@@ -32,6 +32,23 @@ every walk of this report. The map is `map5g.json`, sha256
 `queue_a.sh` and `queue_a2.sh` under `water_runs/spread/`. Every walk is of 600 molecules at a step of 5 fs
 unless its row says otherwise.
 
+## The module's two editions
+- The first edition is `kernel_s5g.wasm` sha256 `5b2bbf2f6832b701cc588287ef78094376f7da54e5f7e879253d82b3d282eb5d`.
+  It walks A1 to A8: the folders `setup`, `check`, `coins`, `three`, `own`, `liquid`, `liquid3` and the three kept
+  beside them.
+- The second edition is sha256 `78735eee2dfeab9b0470dc678b2075f49dcfc0310280e5f861808264c4128496`, 1,817,465
+  bytes, with six more files of the tier, taken from `claude/water-runs-s5g` at commit `2c94801cb3`
+  (`notes/SPREADK2.md` there). It walks `step25`, `step125`, `step25_three` and `liquid_ed2` (`queue_a3.sh`).
+- On the first edition a classical twin under `--widths own` keeps the free widths, and its `V_s - V` is read at
+  them. A6's classical slabs' `V_s - V`, and the free energy read from it, do not stand on the first edition.
+  Their densities, energies and heats stand. Every spread walk of the first edition stands.
+- The referee on the second edition: the build ends clean; `pin5g` writes 65,081 bytes, 288 records of 6
+  scripts, sha256 `385431cfc44b74050c188195a362ca4d929a724651b6bbc60577639f8714538f`, kept as
+  `a/setup2/pins5g_machine12_ed2.json`; `kernel5g_ref` passes 6 of 6 with the first edition's readings in (b),
+  (c), (d), (e) and (f). In (b) the count stands at the same -3.00 errors.
+- **Every reading of A3 to A6 is under factor baths**: the four baths rescale and draw no noise. The leading
+  session traces A3's miss of the density to them, on trial.
+
 ## A1. The referee and the host
 - The build `cargo build --release -p holon-kernel-ref --example pin5g --test kernel5g_ref` ends clean, with
   warnings of unused names in earlier files and none in `spread5g.rs`.
@@ -60,6 +77,7 @@ unless its row says otherwise.
   can fail.
 
 ## A3. T4 on the published ice, 240 K
+The readings are under factor baths: the four baths rescale and draw no noise.
 Twelve walks, each 60 ps past 10 ps hot, seed 1001, the trial's four widths' squares 0.000908 A^2 and 0.02083,
 0.00776, 0.01161 rad^2 (widths 0.0301 A and 0.1443, 0.0881, 0.1077 rad). Each row reads the last 50 ps
 (`read --from 10`). An error is the spread of five blocks of 10 ps of the one walk. The density is by the rise
@@ -107,7 +125,8 @@ Where nothing pushes, by `read`'s line through the four sides:
   springs' own counts are 0.453 kJ/mol of each.
 
 ## A4. Coins against three values
-The bar, written before the run: the two kinds agree within two joint errors; over three is news.
+The bar, written before the run: the two kinds agree within two joint errors; over three is news. The readings
+are under factor baths.
 
 | reading | coins | three values | coins less three | joint errors |
 |---|---|---|---|---|

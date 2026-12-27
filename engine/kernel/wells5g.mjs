@@ -17,7 +17,8 @@ export const WELLS = [
 // the grids: the states' in u and in t, and the classical sum's
 export const GRID = { lo: -0.5, hi: 1.35, h: 0.05, nt: 24, fine: 741, turns: 400 };
 // the two kinds of draw as their values and weights
-export const DRAWS = { 1: [[-1.0, 0.5], [1.0, 0.5]], 2: [[-Math.sqrt(3.0), 1 / 6], [0.0, 2 / 3], [Math.sqrt(3.0), 1 / 6]] };
+const ROOT3 = Math.sqrt(3.0);
+export const DRAWS = { 1: [[-1.0, 0.5], [1.0, 0.5]], 2: [[-ROOT3, 1 / 6], [0.0, 2 / 3], [ROOT3, 1 / 6]] };
 
 export function well({ D = 25.0, wR = 200.0, mu = 9.0, wT = 700.0, I = 0.6146, b = 3.0, n = 2, w4 = 25.0 } = {}) {
   const kR = (mu / ACCEL) * ((wR * WAVE) ** 2), a = Math.sqrt(kR / (2.0 * D)), k0 = (I / ACCEL) * ((wT * WAVE) ** 2);
@@ -123,7 +124,8 @@ export function exactF(w, kelvin, hbar, eps = 0.0) {
 }
 // the exact free energy and the stretch's mean place, which is the free energy's slope by eps
 export function exact(w, kelvin, hbar, eps = 0.02) {
-  return { F: exactF(w, kelvin, hbar), R: (exactF(w, kelvin, hbar, eps) - exactF(w, kelvin, hbar, -eps)) / (2 * eps) };
+  const [below, at, above] = [-eps, 0.0, eps].map((x) => exactF(w, kelvin, hbar, x));
+  return { F: at, R: (above - below) / (2 * eps) };
 }
 
 // ---- the classical sum, plain and spread --------------------------------------------------------------------------
@@ -131,8 +133,8 @@ export function exact(w, kelvin, hbar, eps = 0.02) {
 // free energy, the stretch's mean, the mean potential, the mean of V_s - V and the springs that the two sides' pushes
 // show, a motion: the mean of c (G(q + s c) - G(q - s c)) / 2 s over the mean of c^2
 export function classical(w, kelvin, hbar, s = [0.0, 0.0], kind = 1) {
-  const { lo, hi, fine, turns } = GRID, kt = KB * kelvin, du = (hi - lo) / (fine - 1), dt = (2 * Math.PI) / (w.n * turns);
-  const values = DRAWS[kind], on = s[0] > 0.0 || s[1] > 0.0, pats = [];
+  const { lo, hi, fine, turns } = GRID, kt = KB * kelvin, du = (hi - lo) / (fine - 1);
+  const dt = (2 * Math.PI) / (w.n * turns), values = DRAWS[kind], on = s[0] > 0.0 || s[1] > 0.0, pats = [];
   if (on) for (const [c0, w0] of values) for (const [c1, w1] of values) pats.push([c0, c1, w0 * w1]);
   const vs = new Float64Array(fine * turns), v = new Float64Array(fine * turns), ku = new Float64Array(fine * turns);
   const kt2 = new Float64Array(fine * turns);
@@ -153,8 +155,8 @@ export function classical(w, kelvin, hbar, s = [0.0, 0.0], kind = 1) {
   for (let at = 0; at < v.length; at++) low = Math.min(low, v[at]);
   for (let i = 0; i < fine; i++) for (let j = 0; j < turns; j++) {
     const at = (i * turns) + j, p = Math.exp(-(vs[at] - least) / kt), p0 = Math.exp(-(v[at] - low) / kt);
-    z += p; r += p * (lo + (i * du)); pot += p * vs[at]; gap += p * (vs[at] - v[at]); k0 += p * ku[at]; k1 += p * kt2[at];
-    z0 += p0; gap0 += p0 * (vs[at] - v[at]);
+    z += p; r += p * (lo + (i * du)); pot += p * vs[at]; gap += p * (vs[at] - v[at]);
+    k0 += p * ku[at]; k1 += p * kt2[at]; z0 += p0; gap0 += p0 * (vs[at] - v[at]);
   }
   const lam = (Math.sqrt((w.m[0] * kt) / (2 * Math.PI)) * Math.sqrt((w.m[1] * kt) / (2 * Math.PI))) / (hbar * hbar);
   return { F: least - (kt * Math.log(z * du * dt * lam)), R: r / z, U: pot / z, gap: gap / z, k: [k0 / z, k1 / z],
@@ -163,12 +165,15 @@ export function classical(w, kelvin, hbar, s = [0.0, 0.0], kind = 1) {
 // copies drawn of the classical ensemble under V: the stretch by its own sum over the turnings, then the turning at
 // that stretch, each by the place where the summed weights pass a uniform number
 export function drawn(w, kelvin, copies, uniform) {
-  const { lo, hi, fine, turns } = GRID, kt = KB * kelvin, du = (hi - lo) / (fine - 1), dt = (2 * Math.PI) / (w.n * turns);
-  const rows = [], sums = new Float64Array(fine);
+  const { lo, hi, fine, turns } = GRID, kt = KB * kelvin, du = (hi - lo) / (fine - 1);
+  const dt = (2 * Math.PI) / (w.n * turns), rows = [], sums = new Float64Array(fine);
   let low = Infinity;
   for (let i = 0; i < fine; i++) {
     const row = new Float64Array(turns);
-    for (let j = 0; j < turns; j++) { row[j] = w.V(lo + (i * du), (-Math.PI / w.n) + (j * dt)); low = Math.min(low, row[j]); }
+    for (let j = 0; j < turns; j++) {
+      row[j] = w.V(lo + (i * du), (-Math.PI / w.n) + (j * dt));
+      low = Math.min(low, row[j]);
+    }
     rows.push(row);
   }
   for (let i = 0; i < fine; i++) {

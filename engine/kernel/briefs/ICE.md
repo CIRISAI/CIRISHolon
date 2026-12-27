@@ -86,3 +86,32 @@ Written before any solve of this build.
 1. What the map holds of ice, one table. 2. The frames, the draw, the solves, the miss by kind and summed.
 3. The strained places and the push. 4. The liquid's control. 5. Past triples. 6. Ice at rest laid apart.
 7. The published values, looked at once. 8. The rows for the map's next edition, if I3 reads over 50 MPa.
+
+## 8. The turning's spring (a task of the leading session, 27 December 2026)
+Written before any of its solves. On trial on the leading machine, law 7's ice at 0 K with no count in it stands
+2.4 kJ/mol a molecule short, and its lattice at rest without the arms' zero-point part within 0.5. Its rigid motions
+hold 18.05 kJ/mol a molecule as half quanta, 14.7 of them in the three turnings, 584 to 1,113 cm⁻¹. A turning's
+spring 10% too stiff is 1.4 kJ/mol. This part reads that spring against fresh solves.
+
+- **The places** (`water_runs/ice/spring.mjs draw`, seed 551): five middle waters of ice at rest whose proton
+  surroundings differ. Each is turned as a rigid body about its own three axes through its centre of mass by −20,
+  −10, +10 and +20°, and moved along each by −0.15 and +0.15 Å, its four bonded neighbours standing still. `x` runs
+  from the second hydrogen to the first, `z` is the bisector, `y` is `z × x`. A place is one of the four pairs or of
+  the six triples that hold the central water: 950 places.
+- **The solves** are the twins' own: `h_pair` of every pair and `w_third` of every triple at the rest and the 18
+  moves; `d_pair` at the rest and at ±20°, so the step's second slope is read of three points. The travels' steps
+  come last in the list.
+- **The readings** (`spring.mjs read`): the second slope at the rest, of five points for a turning and of three for
+  a travel, solved and by law 7, part by part: the pairs, the three-water part (`s_three`), the far third, and the
+  arms' words apart. The ratio is the law's slope over the solved one, with its error over the waters.
+- **What is not in it**: neighbours past the four, which a turning also moves against; the whole answer among four
+  and more, for which no module solves (part 5 of the report).
+
+| number | before any run | its bar | if it is missed |
+|---|---|---|---|
+| I6 the solved slopes of the five waters, an axis | they agree | within 10% of their mean, an axis | waters are added |
+| I7 the law's turning spring over the solved one | 1.10 to 1.25 if ice's offset sits here; 1.00 ± 0.05 clears the turnings | its error under 0.05 | reported as read |
+| I8 the same for a travel, the control | 1.00 ± 0.10 | | reported as read |
+
+**Planted fault**: law 7 read with its three-water part left out moves the ratio by more than its error; the reading
+prints that ratio beside the whole one.

@@ -230,13 +230,15 @@ const pair = (p) => p.kind === 'bond' || p.kind === 'second';
 // to 19 take ice's triples past second order. A bond of
 // ice has its limit and its step at three volumes, a second neighbour its limit at three and its step at one, a
 // triple its third at three. After the rounds come the strained second neighbours' steps
-export function listOf(places) {
+export function listOf(places, spring = []) {
   const jobs = [], at = new Map(places.map((p) => [p.id, p]));
   const add = (tier, src, kind, k, strains) => strains.forEach((s) => {
     const id = src + '.' + kind + '.' + k + ':' + s;
     if (at.has(id)) jobs.push({ id, tier });
   });
   for (let k = 0; k < 30; k++) {
+    // a water of the turning's spring before every third round of the first fifteen
+    if (k % 3 === 0 && k < 15) jobs.push(...springOf(spring, k / 3));
     for (const src of ['rest', 'i240']) {
       add('h', src, 'bond', k, ['0', 'm', 'p']); add('n', src, 'bond', k, ['0', 'm', 'p']);
       add('h', src, 'second', k, ['0', 'm', 'p']); add('n', src, 'second', k, ['0']);
@@ -248,10 +250,27 @@ export function listOf(places) {
     for (const c of CLASSES) add('w', 'l300', c, k, ['0']);
   }
   for (let k = 0; k < 30; k++) for (const src of ['rest', 'i240']) add('n', src, 'second', k, ['m', 'p']);
+  for (let w = 0; w < 5; w++) jobs.push(...springOf(spring, w, true));
+  return jobs;
+}
+// the places of the lattice's list and of the turning's spring (spring.mjs)
+const everyPlace = () => [...json(join(DIR, 'places.json')).places, ...(existsSync(join(DIR, 'spring.json'))
+  ? json(join(DIR, 'spring.json')).places : [])];
+// The spring's solves of one water: every pair's limit and every triple's third at the rest and the 18 moves, and
+// the pairs' step at the rest and at the turnings of 20 degrees. The travels' steps come last of all
+export function springOf(places, w, last = false) {
+  const jobs = [], mine = places.filter((p) => p.w === w);
+  if (last) {
+    for (const p of mine) if (p.kind === 'bond' && p.move.startsWith('go.')) jobs.push({ id: p.id, tier: 'n' });
+    return jobs;
+  }
+  for (const p of mine) jobs.push({ id: p.id, tier: p.kind === 'bond' ? 'h' : 'w' });
+  for (const p of mine) if (p.kind === 'bond' && (p.move === 'rest' || /^turn\..\.-?20$/.test(p.move))) jobs.push({
+    id: p.id, tier: 'n' });
   return jobs;
 }
 async function one(id, tier) {
-  const { places } = json(join(DIR, 'places.json')), p = places.find((q) => q.id === id), wasm = join(K, TIERS[tier].wasm);
+  const p = everyPlace().find((q) => q.id === id), wasm = join(K, TIERS[tier].wasm);
   need(p, 'no place ' + id);
   const module = digestOf(wasm), from = cpu();
   const [H, N, W] = await Promise.all(['scripts4h', 'scripts4n', 'scripts4w'].map((f) => import(join(K, f + '.mjs'))));
@@ -267,7 +286,8 @@ function solve() {
   const most = Number(flag('--most', Infinity)), width = Number(flag('--jobs', 4)), room = Number(flag('--gb', 13));
   const done = new Set(linesOf().filter((l) => l.why === 0 && l.module === digestOf(join(K, TIERS[l.tier].wasm)))
     .map((l) => l.id + ' ' + l.tier));
-  const todo = listOf(places).filter((j) => only.includes(j.tier) && !done.has(j.id + ' ' + j.tier)).slice(0, most);
+  const spring = existsSync(join(DIR, 'spring.json')) ? json(join(DIR, 'spring.json')).places : [];
+  const todo = listOf(places, spring).filter((j) => only.includes(j.tier) && !done.has(j.id + ' ' + j.tier)).slice(0, most);
   say('the list: ' + todo.length + ' solves to go, ' + done.size + ' stand');
   const running = new Set();
   let used = 0.0, ended = 0;

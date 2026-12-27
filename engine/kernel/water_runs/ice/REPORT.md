@@ -13,6 +13,7 @@ here is read by `ice9.mjs`, `apart.mjs` and `check.mjs` in this folder, on the m
 | 4 the liquid's control | the same list |
 | 5 past triples | read: the kernel solves three waters at the most |
 | 6 ice at rest laid apart | running, `node apart.mjs read` |
+| the turning's spring (the leading session's task) | in the list, a water's block before every third round; its bars below |
 | 7 published values | waits for 1 to 6 |
 | 8 the rows for law 8 | waits for task 3's push |
 
@@ -103,6 +104,18 @@ orbitals and 164 functions in aug-cc-pVDZ, and the limits are 15 filled (`src_s4
 
 So a cage is not read against a solve here. Law 7's own answer past triples in ice is read in task 6: the whole law
 less its pairs and its triples.
+
+## The turning's spring: its bars, written before its solves
+
+The leading session's task of 27 December (`briefs/ICE.md`, part 8). Five waters of ice at rest are turned about
+their own axes by ±10 and ±20° and moved along them by ±0.15 Å among their four bonded neighbours. The four pairs and
+six triples of the central water are solved as the twins are, and read by law 7. `node spring.mjs read`.
+
+| number | its bar | foretold | reading |
+|---|---|---|---|
+| I6 the solved slopes of the five waters | within 10% of their mean, an axis | they agree | not read |
+| I7 the law's turning spring over the solved one | its error under 0.05 | 1.10 to 1.25 if the offset sits here; 1.00 ± 0.05 clears it | not read |
+| I8 the same for a travel | | 1.00 ± 0.10 | not read |
 
 ## What is not done, and why
 

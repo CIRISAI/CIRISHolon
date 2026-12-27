@@ -1,0 +1,10 @@
+# task 1: the published ice at 240 K by the spread walk, the widths as laid and the widths heard at 3 ps; the plant
+q_ice240_s220_sp|node spread_l.mjs q_ice240_s220_sp sp 240 20 --ice 22.0
+q_ice240_s220_spt|node spread_l.mjs q_ice240_s220_spt sp 240 20 --ice 22.0 --tune 3
+q_ice240_s220_one|node spread_l.mjs q_ice240_s220_one sp 240 20 --ice 22.0 --oneside
+q_ice240_s220_cl|node spread_l.mjs q_ice240_s220_cl cl 240 20 --ice 22.0
+# task 2: the published liquid at 300 K by rings of eight, four and one copies, 10 ps of settling then 40 ps
+q_liq300_p8_a|node ring.mjs q_liq300_p8_a 8 300 50 --law q --settle 10 --seed 1
+q_liq300_p8_b|node ring.mjs q_liq300_p8_b 8 300 50 --law q --settle 10 --seed 2
+q_liq300_p4_a|node ring.mjs q_liq300_p4_a 4 300 50 --law q --settle 10 --seed 1
+q_liq300_p1_a|node ring.mjs q_liq300_p1_a 1 300 50 --law q --settle 10 --seed 1

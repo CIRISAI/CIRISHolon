@@ -8,11 +8,11 @@ const S0 = (process.env.TRIAL_ROOT ?? '.') + '/', K = `${S0}wt/tip/engine/kernel
 const [G, U, S5, SU] = await Promise.all(['grow5s.mjs', 'grow5u.mjs', 'scripts5k.mjs', 'scripts5u.mjs'].map((f) => import(K + f)));
 const a = process.argv.slice(2), flag = (n, o) => (a.includes(n) ? a[a.indexOf(n) + 1] : o), [name, MODE, T_, PS_] = a, T = Number(T_), PS = Number(PS_);
 const law = flag('--law', 'q'), dt = Number(flag('--tau', 5)) / 1000, gamma = Number(flag('--gamma', 5)), gammaR = Number(flag('--gammaR', 10)), HEAVY = Number(flag('--heavy', 1)), tune = Number(flag('--tune', 0)), count = Number(flag('--count', 600)), every = Number(flag('--every', 1)), ice = Number(flag('--ice', 22)), settle = Number(flag('--settle', 5)), quiet = Number(flag('--quiet', 5.12)), GAUSS = a.includes('--gauss'), cut = Number(flag('--cut', 1300));
-if (law !== 'q') throw new Error('the published water alone: law 7 waits for the lead');
+if (law !== 'q' && law !== '7') throw new Error('law q or 7'); const ONE = a.includes('--oneside'); // law 7 is opened on the lead's word and started as ring.mjs starts it; --oneside is the planted fault, the push of one side alone
 let s0 = (Number(flag('--seed', 1)) * 0x9E3779B1) >>> 0, s1 = 0x7F4A7C15, s2 = 0x12345678, s3 = 0x9ABCDEF1;
 const next = () => { const t = (s1 << 9) >>> 0; let r = Math.imul(s1, 5) >>> 0; r = Math.imul(((r << 7) | (r >>> 25)) >>> 0, 9) >>> 0; s2 = (s2 ^ s0) >>> 0; s3 = (s3 ^ s1) >>> 0; s1 = (s1 ^ s2) >>> 0; s0 = (s0 ^ s3) >>> 0; s2 = (s2 ^ t) >>> 0; s3 = ((s3 << 11) | (s3 >>> 21)) >>> 0; return r; };
 let keep = null; const nor = () => { if (keep !== null) { const k = keep; keep = null; return k; } const u = (next() + 0.5) / 4294967296, v = (next() + 0.5) / 4294967296, r = Math.sqrt(-2 * Math.log(u)); keep = r * Math.sin(2 * Math.PI * v); return r * Math.cos(2 * Math.PI * v); };
-const mod = new WebAssembly.Module(readFileSync(`${S0}tmp/fine7w/count7.wasm`)), map = SU.readMaps(`${S0}tmp/quantum/tip4pq.json`), make = () => U.start(mod, 6, 0, map), m = make(), Q = U;
+const mod = new WebAssembly.Module(readFileSync(`${S0}tmp/fine7w/count7.wasm`)), map = law === 'q' ? SU.readMaps(`${S0}tmp/quantum/tip4pq.json`) : null, make = () => (law === 'q' ? U.start(mod, 6, 0, map) : G.start(mod, 7)), m = make(), Q = law === 'q' ? U : G;
 const nz = Math.round(count / 120), [side, up] = G.MELT; Q.column(m, nz, side, up); const n = m.X.m_n();
 const HB = 0.0635078, KB = 0.0083144626, ACC = 100.0, F5 = 0x1EC4000, MO = 15.9994, MH = 1.008, M = MO + 2 * MH, kT = KB * T;
 const f64 = (at, w = m) => new Float64Array(w.u8.buffer, at, 9 * n);
@@ -38,7 +38,7 @@ const look = (sg, w, Fo, Wo) => { lay(rr, sg); f64(S5.R5).set(rr); Q.passAt(m); 
   const h0 = f[q + 3] + f[q + 6], h1 = f[q + 4] + f[q + 7], h2 = f[q + 5] + f[q + 8], a0 = g.zo * f[q] + g.zh * h0, a1 = g.zo * f[q + 1] + g.zh * h1, a2 = g.zo * f[q + 2] + g.zh * h2, b0 = g.x * (f[q + 3] - f[q + 6]), b1 = g.x * (f[q + 4] - f[q + 7]), b2 = g.x * (f[q + 5] - f[q + 8]);
   Fo[p] += w * (f[q] + h0); Fo[p + 1] += w * (f[q + 1] + h1); Fo[p + 2] += w * (f[q + 2] + h2);
   const t0 = z1 * a2 - z2 * a1 + x1 * b2 - x2 * b1, t1 = z2 * a0 - z0 * a2 + x2 * b0 - x0 * b2, t2 = z0 * a1 - z1 * a0 + x0 * b1 - x1 * b0; for (let k = 0; k < 3; k++) Wo[p + k] += w * (A[q + 3 * k] * t0 + A[q + 3 * k + 1] * t1 + A[q + 3 * k + 2] * t2); } return m.X.m_e_pot() / n; };
-let ev = 0; const force = (fresh = true) => { F.fill(0); W.fill(0); if (MODE === 'sp') { if (fresh) spreadOf(); ev = 0.5 * (look(1, 0.5, F, W) + look(-1, 0.5, F, W)); } else ev = look(0, 1, F, W); };
+let ev = 0; const force = (fresh = true) => { F.fill(0); W.fill(0); if (MODE === 'sp') { if (fresh) spreadOf(); ev = ONE ? look(1, 1, F, W) : 0.5 * (look(1, 0.5, F, W) + look(-1, 0.5, F, W)); } else ev = look(0, 1, F, W); };
 const kick = (h) => { const s = h * ACC; for (let i = 0; i < N3; i++) { V[i] += s / M * F[i]; L[i] += s * W[i]; } };
 const turn = (k, t) => { const k1 = (k + 1) % 3, k2 = (k + 2) % 3, w = t / J[k]; for (let i = 0; i < n; i++) { const p = 3 * i, q = 9 * i, th = L[p + k] * w, cs = Math.cos(th), sn = Math.sin(th), l1 = L[p + k1], l2 = L[p + k2]; L[p + k1] = cs * l1 + sn * l2; L[p + k2] = cs * l2 - sn * l1;
   for (let x = 0; x < 3; x++) { const u = A[q + 3 * k1 + x], v = A[q + 3 * k2 + x]; A[q + 3 * k1 + x] = cs * u + sn * v; A[q + 3 * k2 + x] = cs * v - sn * u; } } };

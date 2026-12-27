@@ -1,0 +1,4 @@
+exit 0: node water_runs/step/k/walk5s.mjs x300_10 300 75 6.50 --tau 2.5 --wasm water_runs/step/k/count7.wasm --out water_runs/step/out
+exit 0: node water_runs/step/k/walk5s.mjs x300_11 300 75 6.85 --tau 2.5 --wasm water_runs/step/k/count7.wasm --out water_runs/step/out
+exit 0: node water_runs/step/k/walk5s.mjs x300_9 300 75 6.15 --tau 2.5 --wasm water_runs/step/k/count7.wasm --out water_runs/step/out
+exit 0: node water_runs/step/k/walk5s.mjs x300_12 300 75 7.20 --tau 2.5 --wasm water_runs/step/k/count7.wasm --out water_runs/step/out

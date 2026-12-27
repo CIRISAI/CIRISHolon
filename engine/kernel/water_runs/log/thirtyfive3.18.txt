@@ -1,0 +1,13 @@
+S4l thirds 1/4: 1800 of 2977 to solve
+thirds 1 of 1800: 4.671 angstrom, the third -0.1972, the field's -0.2191 kJ/mol; 3.5 s
+thirds 2 of 1800: 6.665 angstrom, the third -0.1031, the field's -0.1083 kJ/mol; 3.5 s
+thirds 3 of 1800: 5.755 angstrom, the third -0.0871, the field's -0.0805 kJ/mol; 3.5 s
+thirds 4 of 1800: 5.037 angstrom, the third -0.0429, the field's -0.0444 kJ/mol; 3.5 s
+thirds 5 of 1800: 4.489 angstrom, the third 0.0303, the field's 0.0178 kJ/mol; 3.6 s
+thirds 6 of 1800: 4.715 angstrom, the third 0.2043, the field's 0.1982 kJ/mol; 4.7 s
+thirds 7 of 1800: 7.109 angstrom, the third -0.1136, the field's -0.1163 kJ/mol; 3.4 s
+thirds 8 of 1800: 3.196 angstrom, the third 0.0234, the field's 0.0280 kJ/mol; 3.9 s
+thirds 9 of 1800: 4.926 angstrom, the third -0.0867, the field's -0.0805 kJ/mol; 4.1 s
+thirds 10 of 1800: 6.710 angstrom, the third -0.0604, the field's -0.0543 kJ/mol; 3.7 s
+thirds 11 of 1800: 6.765 angstrom, the third -0.0075, the field's -0.0059 kJ/mol; 3.9 s
+thirds 12 of 1800: 7.041 angstrom, the third -0.0454, the field's -0.0408 kJ/mol; 4.4 s

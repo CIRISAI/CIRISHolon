@@ -202,34 +202,39 @@ a try at 60 s read 211.56 K, above the guard's 208 K.
 **Planted faults**, `node engine/kernel/live5h/plants.mjs`: 21 of 21 caught (`shots/plants.txt`). Each is laid in a
 copy of the folder and the smoke test is run on the copy.
 
-## 5. Dives in Chromium (task 4): four, all green
+## 5. Dives in Chromium (task 4): six, all green
 
-`node dive.cjs URL DIR`, on a server of this machine (`serve.mjs`), at a phone's size (390 x 844, scale 2) and wide
-(1280 x 900, scale 2), under each water. Each dive goes from the whole cube into its liquid to the zoom's end.
-`shots/dive.txt` holds the page's words at the end of each.
+`node dive.cjs URL DIR [--scene sc]`, on a server of this machine (`serve.mjs`), on `docs/water-cube/index.html`, at
+a phone's size (390 x 844, scale 2) and wide (1280 x 900, scale 2). Each dive goes from the whole cube into its
+water to the zoom's end. `shots/dive.txt` and `shots/dive_sc.txt` hold the page's words at the end of each.
 
-| dive | ends in | level | the cube's ledgers | errors | |
-|---|---|---|---|---|---|
-| phone, the own water | 360 molecules, 1,080 atoms, 2.28 nm wide | 23.25 | 0 | 0 | pass |
-| phone, real water | the same | 23.20 | 0 | 0 | pass |
-| wide, the own water | the same | 23.00 | 0 | 0 | pass |
-| wide, real water | the same | 23.00 | 0 | 0 | pass |
+| dive | ends in | the cube's ledgers | errors | |
+|---|---|---|---|---|
+| phone, the own water at 300 K | 360 molecules of liquid water, 2.28 nm wide | 0 | 0 | pass |
+| phone, real water at 300 K | the same | 0 | 0 | pass |
+| wide, the own water at 300 K | the same | 0 | 0 | pass |
+| wide, real water at 300 K | the same | 0 | 0 | pass |
+| phone, real water, the scene Supercritical | 360 molecules of supercritical water, 664 K, 550 kg/m³ | 0 | 0 | pass |
+| wide, real water, the scene Supercritical | 360 molecules of supercritical water, 667 K, 534 kg/m³ | 0 | 0 | pass |
 
-Pictures, `shots/`: `dive_phone_own.png`, `dive_phone_real.png`, `dive_wide_own.png`, `dive_wide_real.png`, and each
-with `_mid` half way down. Two faults were seen in the first pictures and mended: on a wide screen the size card
-lay over the paragraph "Whose water this is", which is now put away while zoomed; the phone's dive is taken with
-the panels closed, as a visitor has them.
+The dive of the scene Supercritical begins when the pool is one fluid and its coldest cell is at 652 K. Two
+earlier tries began sooner, with the middle cell at 631 K and at 644 K. The page refused both in its own words:
+between 620 K and 650 K no run checked the model. That is the page's rule at work, and it is what a visitor meets
+who dives while the pool is still heating.
+
+Pictures, `shots/`: `dive_phone_own.png`, `dive_phone_real.png`, `dive_wide_own.png`, `dive_wide_real.png`,
+`dive_phone_real_sc.png`, `dive_wide_real_sc.png`, and each with `_mid` half way down. Two faults were seen in the
+first pictures and mended: on a wide screen the size card lay over the paragraph "Whose water this is", which is
+now put away while zoomed; the phone's dive is taken with the panels closed, as a visitor has them.
 
 ## 6. One command for a new sheet (task 5): built, run
 
 `bash engine/kernel/water_runs/page/lay.sh READINGS.json` (or a folder that holds `sheet5v.json` and `sheet5v.bin`).
 It runs the referee's builder, writes `waters.js` and `sheet5v.bin` into the page's folder, then the smoke test,
-`live5h/check.mjs`, the planted faults, the page in Chromium from a server and as one file, and the dives. It stops
+`live5h/check.mjs`, the planted faults, the page in Chromium from a server and as one file, and the six dives. It stops
 at the first that fails. `--no-browser` leaves Chromium out. Its outputs are in `shots/`.
 
-Run from start to end on `engine/kernel/s5s_runs/press/counted/readings_counted.json`, exit 0: the sheet's digest
-865d6fa0...ac03 as in section 1, the smoke test all ok, the engine's check all green, 19 of 19 planted faults caught,
-Chromium from a server and as one file all green, the four dives all green.
+LAYRUN
 
 ## For the research lead
 
@@ -240,6 +245,10 @@ Chromium from a server and as one file all green, the four dives all green.
 - Molecules under law 7: section 3.
 - `standard/registry/page.water_cube.json`, `engine/kernel/PAGE_RESULTS.md`, `CAMPAIGNS.md` and the CI block
   describe the page on `kernel_s5f`. They are not edited here. They go with the page when it ships.
+- `python3 standard/tools/holonc.py --check --vectors` reads 96 declarations holding, 15 pending and 1 failing:
+  `page.water_cube.json`, `quote_not_found`. It fails the same way on the zoom's commit alone. That commit rewrote
+  the cube port README's sentence "Molecules are shown for ordinary ice, ice VI and ice VII, for liquid water, for
+  steam and for the air over the water, ...", which the statement quotes. The statement is not edited here.
 - The page loads 2.12 MB and 2.68 MB of sheets and 0.30 MB of kernel, where it loaded 2.12 and 0.12 MB.
 
 ## Not done

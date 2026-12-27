@@ -38,9 +38,10 @@ if [ "$browser" = 1 ]; then
   echo "== 6. the page in Chromium"
   out="$(mktemp -d)"; port=8765
   (cd "$live" && node build_live.mjs "$out/water-cube.html" --page "$PAGE")
-  node "$here/serve.mjs" "$site" "$port" --index "$PAGE" > "$out/serve.log" & server=$!; trap 'kill "$server" 2>/dev/null || true' EXIT; sleep 1
+  node "$here/serve.mjs" "$site" "$port" > "$out/serve.log" & server=$!; trap 'kill "$server" 2>/dev/null || true' EXIT; sleep 1
   (cd "$live" && nice -n 19 node browser.cjs "http://127.0.0.1:$port/" "$here/shots" | tee "$here/shots/browser_served.txt" | grep -v '^      ')
   mkdir -p "$out/file"; (cd "$live" && nice -n 19 node browser.cjs "$out/water-cube.html" "$out/file" --only frame,phone | tee "$here/shots/browser_file.txt" | grep -v '^      ')
-  node "$here/dive.cjs" "http://127.0.0.1:$port/" "$here/shots" | tee "$here/shots/dive.txt"
+  node "$here/dive.cjs" "http://127.0.0.1:$port/" "$here/shots" | tee "$here/shots/dive.txt" | grep -v '^      '
+  node "$here/dive.cjs" "http://127.0.0.1:$port/" "$here/shots" --scene sc --only real | tee "$here/shots/dive_sc.txt" | grep -v '^      '
 fi
 echo "== laid: $(node -e 'import("'"$site"'/waters.js").then((m) => console.log(m.default.own.law, m.default.own.sheet.sha256))')"

@@ -1,7 +1,7 @@
 // A dive from the whole cube to the molecules, for each water, at a phone's size and wide.
 //   node dive.cjs URL DIR [--only own,real] [--part water] [--scene sc] [--sizes phone,wide]
 // With --scene the scene's button is pressed first, at the page's fastest pace, and the dive begins when the scene's
-// water is one fluid at 655 K or hotter (the scene sc); the pictures then carry the scene's name.
+// water is one fluid and its coldest cell is at 652 K or hotter (the scene sc); the pictures then carry the scene's name.
 // URL is the page on a server (serve.mjs). For each water and each size it opens the page on that water, presses the
 // part's button (Water where none is named), and waits until the molecules stand and have run, or until the page
 // says why it shows none. DIR gets dive_<size>_<water>_mid.png, in the kernel's heat clock, and
@@ -27,7 +27,7 @@ const SIZES = { phone: { width: 390, height: 844 }, wide: { width: 1280, height:
     await p.waitForFunction((k) => window.__walks && window.__walks[k].num && window.__walks[k].num.time > 2, water, { polling: 200 });
     if (scene) {
       await p.click('[data-pace="max"]'); await p.click(`[data-scene="${scene}"]`);
-      await p.waitForFunction((k) => { const n = window.__walks[k].num; const q = n.parts || {}, hot = (x) => !!x && x.T >= 655; return (n.supercrit && (hot(q.water) || hot(q.steam))) || n.time > 20000; }, water, { polling: 500, timeout: 900000 });
+      await p.waitForFunction((k) => { const n = window.__walks[k].num; return (n.supercrit && n.tMin >= 652) || n.time > 60000; }, water, { polling: 500, timeout: 900000 });
       await p.click('[data-pace="1"]');
     }
     await p.click(`[data-part="${part}"]`);

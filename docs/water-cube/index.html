@@ -1228,7 +1228,7 @@
         const s = mol.src, r = H.read, info = H.info, N = info.molecules, kind = mol.kind, nm = (x) => (x / 10).toFixed(x >= 100 ? 1 : 2), num = (x) => Math.round(x).toLocaleString("en-US");
         const boxText = Math.max(...info.box) - Math.min(...info.box) < 0.02 * info.box[0] ? `${nm(info.box[0])} nm wide` : `${nm(info.box[0])} by ${nm(info.box[1])} by ${nm(info.box[2])} nm`;
         const cellText = `the heat clock's ${zoom.fMin === Z.F_MIN ? "finest " : ""}cell at the middle of the view. That cell is ${Z.lengthText(Z.edge(zoom.fMin))} wide and at ${s.T.toFixed(1)} K (${celsius(s.T)})`;
-        $("phase-badge").textContent = `MOLECULES OF ${what.toUpperCase()}` + (state.paused ? " · PAUSED" : ps > 0 ? ` · ${ps.toFixed(ps < 1 ? 2 : 1)} ps A SECOND` : "");
+        $("phase-badge").textContent = `MOLECULES OF ${what.toUpperCase()}` + (state.paused ? " · PAUSED" : ps > 0 ? ` · ${ps.toFixed(ps < 1 ? 2 : 1)} ${what.length > 13 && innerWidth < 520 ? "ps/s" : "ps A SECOND"}` : "");
         $("ui-info-open").style.setProperty("--tone", kind === "ice" ? "#e2f7ff" : fluid ? "#d5b4ff" : kind === "water" ? "#8ee0ff" : "#f1f5f8");
         if (kind === "air") {
           const [nw, nn, no, na] = info.counts;

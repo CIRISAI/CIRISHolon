@@ -158,7 +158,7 @@ no conflict. The two-water page is now `docs/water-cube/index.html`; `engine/ker
   and the sheet's nodes. `live5h/own/sheet5v.json` is the builder's file, kept so the test forms `waters.js` again.
 - `kernel_s5h.wasm`: `engine/kernel/kernel_s5h.wasm` byte for byte.
 - `smoke.mjs`: its line on the page's imports names `beat-side.js`, `own-scenes.js` and `waters.js`, and a new item
-  10 runs `smoke-waters.mjs`. `node docs/water-cube/smoke.mjs`: all lines hold, 96 ok, 41 s.
+  10 runs `smoke-waters.mjs`. `node docs/water-cube/smoke.mjs`: all lines hold, 97 ok, 41 s.
 - `cube-molecules.js`, `check_runs.mjs`, `runs.list`, `runs/`: as the zoom's commit left them. `check_runs.mjs`:
   all lines hold.
 - `t_smoke_plants.mjs` copies the two waters' files beside the others. All 85 of its planted faults are caught on
@@ -214,8 +214,8 @@ water to the zoom's end. `shots/dive.txt` and `shots/dive_sc.txt` hold the page'
 | phone, real water at 300 K | the same | 0 | 0 | pass |
 | wide, the own water at 300 K | the same | 0 | 0 | pass |
 | wide, real water at 300 K | the same | 0 | 0 | pass |
-| phone, real water, the scene Supercritical | 360 molecules of supercritical water, 664 K, 550 kg/m³ | 0 | 0 | pass |
-| wide, real water, the scene Supercritical | 360 molecules of supercritical water, 667 K, 534 kg/m³ | 0 | 0 | pass |
+| phone, real water, the scene Supercritical | 360 molecules of supercritical water, 666 K, 425 kg/m³ | 0 | 0 | pass |
+| wide, real water, the scene Supercritical | 360 molecules of supercritical water, 673 K, 454 kg/m³ | 0 | 0 | pass |
 
 The dive of the scene Supercritical begins when the pool is one fluid and its coldest cell is at 652 K. Two
 earlier tries began sooner, with the middle cell at 631 K and at 644 K. The page refused both in its own words:
@@ -231,10 +231,18 @@ now put away while zoomed; the phone's dive is taken with the panels closed, as 
 
 `bash engine/kernel/water_runs/page/lay.sh READINGS.json` (or a folder that holds `sheet5v.json` and `sheet5v.bin`).
 It runs the referee's builder, writes `waters.js` and `sheet5v.bin` into the page's folder, then the smoke test,
-`live5h/check.mjs`, the planted faults, the page in Chromium from a server and as one file, and the six dives. It stops
-at the first that fails. `--no-browser` leaves Chromium out. Its outputs are in `shots/`.
+`live5h/check.mjs`, the planted faults, the page in Chromium from a server and as one file, and the six dives. It
+stops at the first that fails. `--no-browser` leaves Chromium out. Its outputs are in `shots/`.
 
-LAYRUN
+Run from start to end on `engine/kernel/s5s_runs/press/counted/readings_counted.json` with the page in
+`docs/water-cube/index.html`, exit 0: the sheet's digest 865d6fa0...ac03 as in section 1; the smoke test, all lines
+hold, 97 ok (`shots/smoke.txt`); the engine's check all green, 40.8 s of processor; 21 of 21 planted faults caught;
+Chromium from a server and as one file all green; the six dives all green. The run before it stopped red at the
+packed file, on the builder's fault that section 4 names.
+
+After that run one line of the page was changed: at a phone's width the badge over the molecules of supercritical
+water ran off the screen, and now ends in "ps/s" there. The smoke test and the phone's dive of that scene were run
+again, green (`shots/dive_sc_phone.txt`; the phone's row in section 5 is that run).
 
 ## For the research lead
 

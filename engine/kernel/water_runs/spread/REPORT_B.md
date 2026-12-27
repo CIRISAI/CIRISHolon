@@ -1,8 +1,8 @@
 # Line spread B (machine 13): the kernel's spread walk on law 7, the brief's part 6
 
 **Where it stands.** B2 and B3 stand: law 7's liquid in a bath of 300 K reads 0.9982 ± 0.0007 g/cm3 under the
-spread walk and 1.0091 ± 0.0009 g/cm3 under the classical walk, four slabs of 50 ps each. B1 stands. B4 stands: law 7's
-ice at 240 K rests at 0.9024 ± 0.0003 g/cm3 under the spread walk and 0.9349 ± 0.0003 g/cm3 under the classical
+spread walk and 1.0091 ± 0.0009 g/cm3 under the classical walk, four slabs of 50 ps each. B1 stands. B4 stands: the
+ice of law 7 at 240 K rests at 0.9024 ± 0.0003 g/cm3 under the spread walk and 0.9349 ± 0.0003 g/cm3 under the classical
 walk. B5 stands: the own widths over the count's are 0.998 to
 1.013. **B2's and B4's spread densities are read under factor baths** and carry the baths' bias that the
 leading line found on the published ice (0.9252 g/cm3 at 5 fs, 0.9281 at 2.5 fs, 0.9310 by a line to a step of
@@ -99,10 +99,10 @@ walk's ice at rest stands 3.48% under the classical walk's, 0.0325 ± 0.0004 g/c
 
 | walk | side, A | density, g/cm3 | potential, kJ/mol | push, MPa | heats: travel, x, y, z, K | V_s - V, kJ/mol |
 |---|---|---|---|---|---|---|
-| s240w221_1 | 22.1 | 0.9110 ± 0.0005 | -48.556 ± 0.033 | 110 ± 2 | 240.00 240.02 240.00 240.02 | 3.8359 ± 0.0060 |
+| s240w221_1| 22.1 | 0.9110 ± 0.0005 | -48.556 ± 0.033 | 110 ± 2 | 240.00 240.02 240.00 240.02 | 3.8359 ± 0.0060 |
 | s240w223_1 | 22.3 | 0.9030 ± 0.0004 | -48.358 ± 0.019 | 8 ± 3 | 239.99 240.04 239.97 240.02 | 3.7790 ± 0.0050 |
 | c240w221_1 | 22.1 | 0.9349 ± 0.0001 | -53.700 ± 0.040 | 0 ± 3 | 240.01 240.00 239.95 240.05 | 4.1128 ± 0.0046 |
-| c240w223_1 | 22.3 | 0.9255 ± 0.0003 | -53.427 ± 0.035 | -123 ± 6 | 240.01 240.00 239.94 240.05 | 4.0467 ± 0.0072 |
+| c240w223_1| 22.3 | 0.9255 ± 0.0003 | -53.427 ± 0.035 | -123 ± 6 | 240.01 240.00 239.94 240.05 | 4.0467 ± 0.0072 |
 
 - The mean own widths, travel in angstrom and the turnings about x, y, z in rad. The spread walk: 0.0302, 0.1450,
   0.0887, 0.1065 at 22.1 A and 0.0302, 0.1452, 0.0888, 0.1066 at 22.3 A. The classical walk: 0.0302, 0.1438,

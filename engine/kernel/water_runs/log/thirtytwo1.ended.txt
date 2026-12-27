@@ -10,3 +10,4 @@ exit 0: node water_runs/arms2/arms1.mjs 7/12 --places water_runs/arms2/places_u.
 exit 0: node water_runs/next/run4h.mjs pairs 4/12 --places water_runs/next/moved_h.json --runs water_runs/next/moved
 exit 0: node water_runs/next/run4h.mjs far 1/3 --map map5j.json --runs water_runs/next/far
 exit 0: node water_runs/arms2/arms1.mjs 2/12 --places water_runs/arms2/places_u.json --runs water_runs/arms1
+exit 0: node water_runs/arms2/arms1.mjs 8/12 --places water_runs/arms2/places_u.json --runs water_runs/arms1

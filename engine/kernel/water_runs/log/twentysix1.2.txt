@@ -2,3 +2,5 @@ S4n pairs 2/3: 14 of 17 to solve
 pair 309: 5.97 angstrom, the step -0.0002 kJ/mol, 0.0008 as solved and -0.0011 in the pair's functions; 174 orbitals; 341.9 s
 pair 67: 3.15 angstrom, the step -0.2177 kJ/mol, -0.2148 as solved and -0.2206 in the pair's functions; 174 orbitals; 336.5 s
 pair 129: 4.83 angstrom, the step -0.0775 kJ/mol, -0.0768 as solved and -0.0783 in the pair's functions; 174 orbitals; 357.5 s
+pair 90: 3.22 angstrom, the step -0.6594 kJ/mol, -0.6595 as solved and -0.6594 in the pair's functions; 174 orbitals; 383.2 s
+pair 19: 2.66 angstrom, the step 0.2183 kJ/mol, 0.2377 as solved and 0.1990 in the pair's functions; 174 orbitals; 384.8 s

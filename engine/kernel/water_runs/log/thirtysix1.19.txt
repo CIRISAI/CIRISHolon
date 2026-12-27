@@ -196,3 +196,4 @@ thirds 194 of 2751: 3.171 angstrom, the third 0.8132, the field's 0.5979 kJ/mol;
 thirds 195 of 2751: 6.510 angstrom, the third 0.0327, the field's 0.0341 kJ/mol; 4.9 s
 thirds 196 of 2751: 5.484 angstrom, the third 0.0452, the field's 0.0443 kJ/mol; 4.6 s
 thirds 197 of 2751: 6.642 angstrom, the third 0.0892, the field's 0.0970 kJ/mol; 4.9 s
+thirds 198 of 2751: 2.971 angstrom, the third 2.3222, the field's 2.4998 kJ/mol; 6.3 s

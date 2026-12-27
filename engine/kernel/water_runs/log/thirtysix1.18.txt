@@ -209,3 +209,5 @@ thirds 207 of 2706: 4.274 angstrom, the third -0.0403, the field's -0.0359 kJ/mo
 thirds 208 of 2706: 3.702 angstrom, the third -0.7309, the field's -0.7029 kJ/mol; 9.3 s
 thirds 209 of 2706: 3.587 angstrom, the third -0.0131, the field's -0.0436 kJ/mol; 7.4 s
 thirds 210 of 2706: 4.543 angstrom, the third -0.5677, the field's -0.5096 kJ/mol; 5.7 s
+thirds 211 of 2706: 5.572 angstrom, the third 0.3559, the field's 0.3913 kJ/mol; 5.5 s
+thirds 212 of 2706: 4.827 angstrom, the third -0.0230, the field's -0.0212 kJ/mol; 4.1 s

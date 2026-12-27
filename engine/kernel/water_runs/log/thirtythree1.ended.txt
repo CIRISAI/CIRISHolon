@@ -2,3 +2,7 @@ exit 0: node water_runs/arms2/arms1.mjs 2/12 --places water_runs/arms2/places_u.
 exit 0: node water_runs/arms2/arms1.mjs 1/12 --places water_runs/arms2/places_u.json --runs water_runs/arms1
 exit 0: node water_runs/arms2/arms1.mjs 7/12 --places water_runs/arms2/places_u.json --runs water_runs/arms1
 exit 0: node water_runs/arms2/arms1.mjs 8/12 --places water_runs/arms2/places_u.json --runs water_runs/arms1
+exit 0: node water_runs/arms2/arms1.mjs 2/12 --places water_runs/arms2/places_u.json --runs water_runs/arms1
+exit 0: node water_runs/arms2/arms1.mjs 1/12 --places water_runs/arms2/places_u.json --runs water_runs/arms1
+exit 0: node water_runs/arms2/arms1.mjs 7/12 --places water_runs/arms2/places_u.json --runs water_runs/arms1
+exit 0: node water_runs/arms2/arms1.mjs 8/12 --places water_runs/arms2/places_u.json --runs water_runs/arms1

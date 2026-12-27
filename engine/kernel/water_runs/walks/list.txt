@@ -38,6 +38,12 @@ l7_ice200_s2230_sp|node spread_l.mjs l7_ice200_s2230_sp sp 200 30 --law 7 --ice 
 l7_ice200_s2230_cl|node spread_l.mjs l7_ice200_s2230_cl cl 200 30 --law 7 --ice 22.30 --tune 3
 l7_ice200_s2245_sp|node spread_l.mjs l7_ice200_s2245_sp sp 200 30 --law 7 --ice 22.45 --tune 3
 l7_ice200_s2245_cl|node spread_l.mjs l7_ice200_s2245_cl cl 200 30 --law 7 --ice 22.45 --tune 3
+# task 4: law 7 by rings of eight, begun from the spread walks' frames; the level over the last two thirds
+l7_liq300_p8_1|node ring2.mjs l7_liq300_p8_1 8 300 60 --law 7 --settle 20 --seed 1 --from /root/trial/tmp/gap/critic/l7_liq300_sp_1.frame.json
+l7_liq300_p8_2|node ring2.mjs l7_liq300_p8_2 8 300 60 --law 7 --settle 20 --seed 2 --from /root/trial/tmp/gap/critic/l7_liq300_sp_2.frame.json
+l7_ice240_s2215_p8|node ring2.mjs l7_ice240_s2215_p8 8 240 30 --law 7 --ice 22.15 --settle 10 --from /root/trial/tmp/gap/walk/l7_ice240_s2215_sp.frame.json
+l7_ice240_s2230_p8|node ring2.mjs l7_ice240_s2230_p8 8 240 30 --law 7 --ice 22.30 --settle 10 --from /root/trial/tmp/gap/walk/l7_ice240_s2230_sp.frame.json
+l7_ice240_s2245_p8|node ring2.mjs l7_ice240_s2245_p8 8 240 30 --law 7 --ice 22.45 --settle 10 --from /root/trial/tmp/gap/walk/l7_ice240_s2245_sp.frame.json
 # task 2, more seeds: the two rings of eight differ by 3.8 of their own errors
 q_liq300_p8_3|node ring.mjs q_liq300_p8_3 8 300 50 --law q --settle 10 --seed 3
 q_liq300_p8_4|node ring.mjs q_liq300_p8_4 8 300 50 --law q --settle 10 --seed 4

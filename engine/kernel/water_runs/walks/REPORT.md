@@ -78,5 +78,44 @@ module's count of molecules is set to K, and the pass sums over the K waters. Ei
 4.72 A read within 0.06 kJ/mol of the pair's own row (`s_two`), at sides 40 and 60 A alike. One water alone reads
 0.066 kJ/mol, its own images, and K times that is taken off.
 
+## Task 6: law 7's least energies of two to six lone waters
+
+Committed before any solved or measured number of these clusters is looked up.
+
+**The lone pair's lowest state, repeated.** `dimer3.mjs 10 4000 3000 1 plain`: the pair stands at
+1102.5 +- 1.2 cm-1 (13.189 +- 0.014 kJ/mol). The known row is 1103.7 +- 1.2: they differ by 0.7 of the two errors
+together. It repeats.
+
+**The least forms.** `cluster.mjs`: K waters at seeded places, cooled from 150 K to 0 K over 24 ps, then brought to
+rest until no push is over 1e-4 kJ/mol/A. Tries: 20, 40, 150, 300 and 800 for two to six waters. A form is told by
+its bonds (a hydrogen within 2.45 A of another water's oxygen), each water's count of them and its rings with no
+chord. The energy is under K lone waters, kJ/mol, of rigid waters at rest.
+
+`arms.mjs` splits off the arms' zero-point part. Law 7's rows hold the arms' word of each pair and triple, what a
+water's two arms and angle answer to its neighbours by the lowest of the lone water's ten states (`PULLS.md`). The
+host asks `kernel_s4r.wasm` for each water's slopes and curves in every pair and triple of a form, forms the kept
+answer again from the module's record (it equals the module's own within 2e-13 kJ/mol; a pair's word equals its two
+waters' answers within 1e-16), and forms the answer of the same water with its nuclei at rest, to second order in
+the pull by the lone water's own yielding. The zero-point part is the kept answer less that one.
+
+| waters, form | bonds | met | law 7, kJ/mol | arms' words: pairs, triples | zero-point part | without it, kJ/mol |
+|---|---|---|---|---|---|---|
+| 2 | 1 | 20 of 20 | -21.528 | -0.587, 0 | -0.511 | -21.018 |
+| 3, ring | 3 | 40 of 40 | -68.942 | -1.759, -1.891 | -1.515 | -67.427 |
+| 4, ring | 4 | 148 of 150 | -119.679 | -2.834, -3.992 | -2.565 | -117.114 |
+| 5, ring | 5 | 224 of 300 | -155.787 | -3.223, -4.962 | -2.867 | -152.920 |
+| 6, prism (two rings of three, three of four) | 9 | 270 of 800 | -201.527 | -4.474, -5.971 | -3.767 | -197.759 |
+| 6, cage (five rings of four) | 8 | 111 of 800 | -201.133 | -4.545, -6.728 | -4.108 | -197.024 |
+| 6, book (two rings of four) | 7 | 122 of 800 | -197.639 | -4.449, -6.267 | -3.953 | -193.687 |
+| 6, ring | 6 | 31 of 800 | -191.554 | -3.563, -5.723 | -3.155 | -188.400 |
+
+- Law 7 orders the six waters prism, cage, book, ring, with and without the arms' zero-point part: 0.39, 3.89 and
+  9.97 kJ/mol over the prism with it, 0.74, 4.07 and 9.36 without it.
+- The zero-point part is the pairs' almost alone: the triples hold 0.01 to 0.08 kJ/mol of it.
+- What these numbers are not: the walk's pass reads a pair within 0.06 kJ/mol of its own row; the heavy answer leaves
+  out the arms' unevenness past second order; the rest of each form is law 7's own, with the arms' part in it, and
+  the energy without the zero-point part is read at that rest; what a water's arms answer to three and more
+  neighbours past their pairs and triples is in neither column (`PULLS.md`, "Not in it").
+
 ## Not done at this writing
 Tasks 2 to 5 and the rest of task 6: their walks are in the list or wait for it.

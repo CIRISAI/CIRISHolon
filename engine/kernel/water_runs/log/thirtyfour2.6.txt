@@ -32,3 +32,4 @@
 125: the third -1.34970 -1.38515 0.03545, wider -1.36385 -1.41756 0.05371, the shift -0.00046 kJ/mol; 1539 of 2412 columns; 57.8 s
 129: the third 0.08842 0.11585 -0.02743, wider 0.08463 0.11743 -0.03279, the shift -0.00781 kJ/mol; 1566 of 2420 columns; 53.8 s
 133: the third 0.27649 0.25968 0.01681, wider 0.28367 0.25721 0.02646, the shift 0.01442 kJ/mol; 1566 of 2429 columns; 55.0 s
+137: the third -0.04341 -0.04364 0.00023, wider -0.04620 -0.04678 0.00058, the shift -0.00252 kJ/mol; 1586 of 2439 columns; 51.7 s

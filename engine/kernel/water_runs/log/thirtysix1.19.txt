@@ -182,3 +182,17 @@ thirds 180 of 2751: 2.769 angstrom, the third 2.9423, the field's 3.2280 kJ/mol;
 thirds 181 of 2751: 4.099 angstrom, the third -0.6435, the field's -0.6640 kJ/mol; 6.0 s
 thirds 182 of 2751: 7.332 angstrom, the third -0.0114, the field's -0.0115 kJ/mol; 4.7 s
 thirds 183 of 2751: 3.242 angstrom, the third 1.7450, the field's 1.5540 kJ/mol; 6.5 s
+thirds 184 of 2751: 6.211 angstrom, the third -0.1671, the field's -0.1608 kJ/mol; 4.7 s
+thirds 185 of 2751: 3.467 angstrom, the third 0.0477, the field's 0.0261 kJ/mol; 6.1 s
+thirds 186 of 2751: 3.799 angstrom, the third 0.9369, the field's 0.9571 kJ/mol; 6.2 s
+thirds 187 of 2751: 3.629 angstrom, the third -1.5682, the field's -1.5172 kJ/mol; 6.6 s
+thirds 188 of 2751: 4.639 angstrom, the third 0.0064, the field's 0.0120 kJ/mol; 6.2 s
+thirds 189 of 2751: 3.527 angstrom, the third 0.2497, the field's 0.2636 kJ/mol; 6.0 s
+thirds 190 of 2751: 3.189 angstrom, the third -1.9070, the field's -1.8190 kJ/mol; 4.4 s
+thirds 191 of 2751: 6.580 angstrom, the third 0.0021, the field's 0.0026 kJ/mol; 4.9 s
+thirds 192 of 2751: 4.722 angstrom, the third -0.0661, the field's -0.0671 kJ/mol; 5.1 s
+thirds 193 of 2751: 4.328 angstrom, the third 0.7720, the field's 0.7798 kJ/mol; 5.9 s
+thirds 194 of 2751: 3.171 angstrom, the third 0.8132, the field's 0.5979 kJ/mol; 5.6 s
+thirds 195 of 2751: 6.510 angstrom, the third 0.0327, the field's 0.0341 kJ/mol; 4.9 s
+thirds 196 of 2751: 5.484 angstrom, the third 0.0452, the field's 0.0443 kJ/mol; 4.6 s
+thirds 197 of 2751: 6.642 angstrom, the third 0.0892, the field's 0.0970 kJ/mol; 4.9 s

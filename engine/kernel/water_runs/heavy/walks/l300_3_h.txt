@@ -20,3 +20,5 @@
   47.5 ps  1.0024 g/cm3  -44.696 kJ/mol  299.3 K  places at 294.1 K  other 0.7144 kJ/mol 75.4 MPa  count 3.019
   50.0 ps  0.9962 g/cm3  -44.512 kJ/mol  299.2 K  places at 294.2 K  other 0.7112 kJ/mol 74.5 MPa  count 3.014
   52.5 ps  1.0120 g/cm3  -44.372 kJ/mol  299.6 K  places at 294.4 K  other 0.7006 kJ/mol 73.3 MPa  count 3.014
+  55.0 ps  1.0142 g/cm3  -44.177 kJ/mol  300.7 K  places at 295.6 K  other 0.7012 kJ/mol 74.4 MPa  count 2.978
+  57.5 ps  1.0246 g/cm3  -44.480 kJ/mol  300.4 K  places at 295.3 K  other 0.7135 kJ/mol 76.8 MPa  count 2.978

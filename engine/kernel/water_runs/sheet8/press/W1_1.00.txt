@@ -4,3 +4,6 @@ W1:1.00 350.0 K: the count adds 2.335 ± 0.001 kJ/mol to the free energy, 2.571 
 W1:1.00 300.0 K: the walls 23.569 ± 3.215, the molecules 24.117 ± 3.135 MPa over an arm of 69.01 Å; 1.0260 ± 0.0042 g/cm³ in the middle half; 299.9 K
 W1:1.00 300.0 K: the count adds 3.053 ± 0.007 kJ/mol to the free energy, 3.429 ± 0.009 at first order, 5.670 ± 0.012 to the energy with the spectrum held, -0.01368 ± 0.00003 kJ/mol/K to its heat; 6 parts, 1011 molecules named, 30.00 ps
 W1:1.00 270.0 K: the walls 21.204 ± 7.158, the molecules 20.560 ± 8.366 MPa: a bar is missed, 40 ps more
+W1:1.00 270.0 K: the walls 27.452 ± 4.359, the molecules 26.874 ± 4.720 MPa over an arm of 68.98 Å; 1.0266 ± 0.0055 g/cm³ in the middle half; 270.2 K
+W1:1.00 270.0 K: the count adds 3.612 ± 0.008 kJ/mol to the free energy, 4.136 ± 0.010 at first order, 6.583 ± 0.014 to the energy with the spectrum held, -0.01639 ± 0.00003 kJ/mol/K to its heat; 12 parts, 1021 molecules named, 60.00 ps
+W1:1.00: 1200 molecules, 32800 steps, 125.14 ms of processor a step, 277 K at the end

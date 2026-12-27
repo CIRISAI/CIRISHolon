@@ -218,3 +218,45 @@ oxygens' distance, for each number of neighbours.
 
 Foretold on the leading machine if ice's offset sits here: the solved slope is 1.3 to 1.6 times the word's at four
 neighbours and near 1.0 at one. If it is 1.0 +- 0.1 at four, the arms are cleared and the turnings are next.
+
+## The arms in a crowd: the reading
+
+`crowd6.mjs`. The water stands rigid, and its neighbours stand along the four lines of a regular tetrahedron: D1
+and D2 take a bond from it, A1 and A2 give it one. One neighbour is D1; two D1, A1; three D1, A1, D2; four all.
+The kernel's own solves reach every pair and every triple of the crowd: 260 solves of pairs by second order in
+aug-cc-pVDZ (`p_solve` of `kernel_s4b.wasm`), 570 of triples (`l_third` of `kernel_s4l.wasm`), each at rest and at
+the moves of every water. No module solves four waters or five, so what three and four neighbours do that no two
+of them do is left out of every column.
+
+- **solved**: the water's lowest level on all 343 states under the sum of the solved pulls: each pair's gain at the
+  water's six moves, with what S4r's forms say of CCSD(T)'s step and of the limit's part, and each triple's third.
+- **summed**: the answer to the law's summed pull, by `kernel_s4m.wasm` on twenty states.
+- **word**: what S4r's words of the crowd's pairs and triples hold, as law 7's rows have them.
+
+The level, kJ/mol, at 2.65, 2.70, 2.76, 2.83 and 2.90 angstrom, and the slope of the least line through the five,
+kJ/mol an angstrom:
+
+| neighbours | | 2.65 | 2.70 | 2.76 | 2.83 | 2.90 | slope | over the word's |
+|---|---|---|---|---|---|---|---|---|
+| one | solved | -0.805 | -0.763 | -0.718 | -0.668 | -0.617 | 0.744 | 0.92 |
+| | summed | -0.812 | -0.771 | -0.721 | -0.663 | -0.609 | 0.815 | 1.01 |
+| | word | -0.809 | -0.768 | -0.719 | -0.662 | -0.608 | 0.806 | |
+| two | solved | -1.518 | -1.395 | -1.263 | -1.125 | -0.999 | 2.068 | 0.98 |
+| | summed | -1.499 | -1.381 | -1.244 | -1.097 | -0.968 | 2.130 | 1.01 |
+| | word | -1.491 | -1.374 | -1.240 | -1.093 | -0.966 | 2.104 | |
+| three | solved | -2.070 | -1.915 | -1.761 | -1.605 | -1.461 | 2.410 | 0.78 |
+| | summed | -1.914 | -1.794 | -1.661 | -1.512 | -1.377 | 2.146 | 0.69 |
+| | word | -2.246 | -2.049 | -1.846 | -1.640 | -1.466 | 3.106 | |
+| four | solved | -3.320 | -3.038 | -2.738 | -2.428 | -2.147 | 4.669 | 0.82 |
+| | summed | -3.085 | -2.851 | -2.578 | -2.279 | -2.016 | 4.292 | 0.75 |
+| | word | -3.571 | -3.224 | -2.849 | -2.466 | -2.145 | 5.701 | |
+
+**Against the bar: neither foretold case.** At one neighbour the solved slope is 0.92 of the word's and at two
+0.98. At four it is 0.82 of the word's, not 1.3 to 1.6 and not 1.0 +- 0.1. The word is the steeper: in a bare
+crowd of four the words hold 0.25 kJ/mol more than the level whole at 2.65 angstrom, 0.11 at 2.76 and nothing at
+2.90. The words add a term a pair and a term a triple, and from three neighbours on those terms hold more than the
+one answer to all the pulls at once. The law's summed pull says the same with its own forms, 0.75.
+
+The arms' words do not hold ice too loosely at its first shell. They hold it more tightly than the level whole
+does, by a fifth of the slope. In the walked ice of task 2, with all 49 neighbours, the level whole stands under
+the words by 0.20 kJ/mol: the words' surplus of the first shell is there, and the farther neighbours turn the sum.

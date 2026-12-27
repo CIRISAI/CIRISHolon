@@ -23,7 +23,7 @@
 //   last             the last two pictures, [a, b], or null
 const SHOVE = 0.3;   // one unit of the page's push is 0.3 m/s2
 // the kernel's module as the repository holds it; build_live.mjs reads this against engine/kernel/
-export const KERNEL = { file: "kernel_s5h.wasm", size: 302100, sha256: "1820bfe11fd4debc2b1ff888efe451356e57785b3a78509d83373afcf62d9a82" };
+export const KERNEL = { file: "kernel_s5h.wasm", size: 302945, sha256: "01630de9f38096e27a5f8837db0dcc9302c8c6fe4e38579f46bf0e644d040f7f" };
 // the sides the page offers, in cells
 export const GRIDS = [9, 15, 18, 27];
 // an engine's turn before it looks at its messages again, milliseconds: in a worker; on the page's thread, drawn

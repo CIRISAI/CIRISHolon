@@ -10,6 +10,10 @@ if (!file || !dir) { console.log('usage: node browser.cjs FILE.html DIR [--only 
 // a boil loses a read of the sheet now and then: the kernel leaves that cell as it was for the tick, and the page
 // counts it. The bar is 1,000 of the 10 million and more that a scene here asks
 const OFF = 1000;
+// The kernel's own water's numbers, as waters.mjs read them from its sheet. Where its ice melts 20 K or more over the
+// freeze scene's cold top, it freezes there. The bar on its ice is a third of real water's 0.3 of the mass: by
+// Stefan's rule its ice grows 0.7 times as thick as real water's in the same time (REPORT.md).
+const OWN = require('./waters.json').own, FREEZES = OWN.melt !== undefined && OWN.melt - 20 >= 213;
 let red = 0; const say = (ok, ...a) => { if (!ok) red++; console.log(ok ? 'green' : 'RED  ', ...a); };
 const hold = () => { window.__draw = false; const p = WebGL2RenderingContext.prototype, d = p.drawArrays; p.drawArrays = function (...a) { if (window.__draw) d.apply(this, a); }; };
 const SIZES = { phone: { width: 390, height: 844 }, desk: { width: 1280, height: 900 } };
@@ -49,12 +53,12 @@ const SIZES = { phone: { width: 390, height: 844 }, desk: { width: 1280, height:
     // the cold top, then the slider at its coldest; the hot floor
     await p.click('[data-scene=freeze]'); await p.click('[data-pace="20"]');
     n = await until(p, (q) => q.own.time > 100 && q.real.time > 100 && q.own.pools > 1 && q.real.pools > 1, 60000);
-    say(n.real.ice > 0.3 && n.own.ice === 0, `${name}: freeze, at ${n.real.time.toFixed(0)} s: real water ${(100 * n.real.ice).toFixed(1)}% ice, the kernel's own ${(100 * n.own.ice).toFixed(1)}%`);
+    say(n.real.ice > 0.3 && (FREEZES ? n.own.ice > 0.1 : n.own.ice === 0), `${name}: freeze, at ${n.real.time.toFixed(0)} s: real water ${(100 * n.real.ice).toFixed(1)}% ice, the kernel's own ${(100 * n.own.ice).toFixed(1)}%`);
     await p.click('[data-pace="1"]'); console.log('      ' + await words(p));
     if (name === 'phone') await shot(p, 'phone_real.png');
     await p.evaluate(() => { document.querySelector('[data-water=own]').click(); const s = document.getElementById('sl-temp'); s.value = s.min; s.dispatchEvent(new Event('input')); }); await p.click('[data-pace="20"]');
-    n = await until(p, (q) => q.own.ice > 0.005, 40000);
-    say(n.own.ice > 0.005 && n.own.off === 0, `${name}: the top at the slider's coldest, 196 K, at ${n.own.time.toFixed(0)} s: the kernel's own ${(100 * n.own.ice).toFixed(1)}% ice, ${n.own.off} reads off its sheet`);
+    const ice0 = FREEZES ? n.own.ice : 0.005; n = await until(p, (q) => q.own.ice > ice0 + 0.005, 40000);
+    say(n.own.ice > ice0 && n.own.off === 0, `${name}: the top at the slider's coldest, ${OWN.tlo} K, at ${n.own.time.toFixed(0)} s: the kernel's own ${(100 * n.own.ice).toFixed(1)}% ice, ${n.own.off} reads off its sheet`);
     const pools = n.own.pools; await p.click('[data-scene=boil]');
     n = await until(p, (q) => q.own.pools > pools && q.own.time > 125 && q.real.time > 125, 60000);
     say(n.real.vapour > 0.001 && n.own.vapour > 0.0005, `${name}: boil, at ${n.own.time.toFixed(0)} s: steam ${(100 * n.real.vapour).toFixed(2)}% of real water, ${(100 * n.own.vapour).toFixed(2)}% of the kernel's own`);

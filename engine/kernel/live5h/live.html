@@ -183,8 +183,7 @@
     </div>
     <div id="whose">
       <p class="whose of-own">Whose water this is. Every number of its law is solved by the kernel from the electrons of
-        one, two and three molecules. No measured number of water is in it. It is a first pass from short walks: 14% too
-        dense at 300 K, it boils at about 400 K, and its ice melts at 197 K or lower.</p>
+        one, two and three molecules. No measured number of water is in it. <span id="whose-own"></span></p>
       <p class="whose of-real">Whose water this is. Real water's phases are read from a table of measured numbers. The
         kernel moves it by the same rules as its own.</p>
     </div>
@@ -277,7 +276,7 @@
       class="of-real">Each cell looks up its state (steam, water or one of six kinds of ice) in a table of real
       water's measured numbers.</span><span class="of-own">Each cell looks up its state (steam, water or ice) in a
       table of the kernel's own water. That table is laid from walks of the kernel's law of pairs and thirds, and no
-      measured number of water is in it. It ends at 196 K, 750 K and 987 atm.</span> Heat is run 20 billion times
+      measured number of water is in it. <span id="sheet-own"></span></span> Heat is run 20 billion times
       faster than the waves, so that a kilometre of ice forms while you watch.</p>
     <p class="note">The picture adds no effects of its own. The water, the ice and the steam are drawn where the
       engine holds them, and nothing moves unless the engine moves it. Water that holds steam is drawn whiter, by how
@@ -413,10 +412,11 @@
     import { createCubeDrawer, createMoleculeDrawer } from "./cube-draw.js";
     import { molVerdict, startOf, boxWidth, iceName, createMolecules } from "./cube-molecules.js";
     import { startEngine, GRIDS } from "./live-side.js";
-    import { SCENES_OF, GOES_ON, stepDone } from "./live-scenes.js";
+    import { scenesOf, GOES_ON, stepDone } from "./live-scenes.js";
     import WATERS from "./waters.json";
     import * as Z from "./cube-zoom.js";
     /*END MODULES*/
+    const SCENES_OF = scenesOf(WATERS);
 
     const $ = (id) => document.getElementById(id);
     const canvas = $("c"), body = document.body;
@@ -471,6 +471,13 @@
     $("sel-grid").value = String(cells);
 
     const ATM = 101325;
+    // the words on the kernel's own water, from its entry of waters.json: nothing of it is typed here
+    {
+      const W = WATERS.own, law = (W.law || "").match(/law (\d+)/), pm = (x, e, u) => `${Math.round(x)} ${u}, give or take ${e >= 1 ? Math.round(e) : e.toPrecision(1)}`;
+      $("whose-own").textContent = (law ? `It is the kernel's law ${law[1]}` + (/in counts/.test(W.law) ? ", with the quantum motion of its nuclei counted and added. " : ", with nuclei that move by Newton's law. ") : "")
+        + (W.melt !== undefined ? `Under 1 atm it weighs ${pm(W.rho300[0], W.rho300[1], "kg/m³")}, at 300 K; it boils at ${pm(W.boil, W.errors.boil, "K")}; and its ice melts at ${pm(W.melt, W.errors.melt, "K")}. The table has real water's numbers beside these.` : `Its ice melts at ${W.tlo} K or lower.`);
+      $("sheet-own").textContent = `It ends at ${W.sheet.span[0]} K, ${W.sheet.span[1]} K and ${Math.round(W.sheet.span[2] / ATM)} atm.`;
+    }
     // The cube's own numbers come with each of the engine's pictures. Before the first picture: the start state.
     const START = { time: 0, n: cells, p: ATM, pSet: ATM, tMean: 300, tMin: 300, tMax: 300, mass: 0, left: 1, ice: 0, vapour: 0, rhoIce: 0, iceKind: 0, steamVol: 0, liquid: 1,
       tBoil: NaN, tMelt: NaN, boilSet: NaN, meltSet: NaN, rhoLiq: 0, rhoVap: 0, rate: 0, asked: 0, gap: 0, ledgers: [0, 0, 0, 0, 0], off: 0, isoFail: 0, bad: 0, neg: 0, pools: 0, guards: 0, guardHeat: 0, supercrit: false, dx: 0, dz: 0, failed: false, bubbles: 0, lidRate: 0, faces: null, heatRate: 0, parts: null };
@@ -770,7 +777,7 @@
       $("s-press").textContent = `${atmText(livePNow)} atm` + (Math.abs(Math.log10(livePNow / h.pressAtm)) > 0.01 ? ` → ${atmText(h.pressAtm)}` : "");
       const lines = [];
       if (c.tBoil === c.tBoil) lines.push(`boils at ${Math.round(c.tBoil)} K`);
-      if (c.tMelt === c.tMelt) lines.push(own ? `its ice melts at ${Math.round(c.tMelt)} K or lower` : `freezes at ${Math.round(c.tMelt)} K`);
+      if (c.tMelt === c.tMelt) lines.push(own ? `its ice melts at ${Math.round(c.tMelt)} K${W.melt === undefined ? " or lower" : ""}` : `freezes at ${Math.round(c.tMelt)} K`);
       $("s-tboil").textContent = lines.length ? `· at the surface water ${lines.join(", ")}` : "· above the critical pressure: no boiling";
       $("s-metric").textContent = `ice ${icePct.toFixed(icePct < 10 ? 1 : 0)}% · steam ${steamPct.toFixed(steamPct < 1 ? 2 : 1)}% of the mass` + (hasIce ? ` · the ice ${Math.round(c.rhoIce).toLocaleString("en-US")} kg/m³` : "");
       if (c.faces) for (const r of rows) {
@@ -800,7 +807,7 @@
       // of the form that most of its mass is in
       ["Density", (c) => { const [n, x] = [["liquid", c.liquid, c.rhoLiq], ["ice", c.ice, c.rhoIce], ["steam", c.vapour, c.rhoVap]].sort((a, b) => b[1] - a[1]).map((q) => [q[0], q[2]])[0]; return x > 0 ? `${weight(x)}${c.liquid < 0.9995 && !c.supercrit ? ", " + n : ""}` : "–"; }],
       ["Boils at", (c) => c.boilSet === c.boilSet ? `${Math.round(c.boilSet)} K` : "does not boil"],
-      ["Melts at", (c, k) => k === "own" ? (c.meltSet === c.meltSet ? `${Math.round(c.meltSet)} K or lower` : "under 196 K") : c.meltSet === c.meltSet ? `${Math.round(c.meltSet)} K` : "–"],
+      ["Melts at", (c, k) => c.meltSet === c.meltSet ? `${Math.round(c.meltSet)} K${k === "own" && WATERS.own.melt === undefined ? " or lower" : ""}` : k === "own" ? `under ${WATERS.own.tlo} K` : "–"],
       ["Its clock", (c) => `${clockText(c.time)}, at ${paceText(c.rate)}×`],
     ];
     const cmpCells = CMP.map(([name]) => {

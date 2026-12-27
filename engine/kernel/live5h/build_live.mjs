@@ -35,7 +35,7 @@ const plays = once(once(mine('live-scenes.js'), 'import { SCENES, stepDone } fro
 const modules = wrap('{ createCubeDrawer, createMoleculeDrawer }', theirs('cube-draw.js'), ['createCubeDrawer', 'createMoleculeDrawer'])
   + wrap('ATOMS', atoms, atomNames) + wrap('{ molVerdict, startOf, boxWidth, iceName, createMolecules }', mol, ['molVerdict', 'startOf', 'boxWidth', 'iceName', 'createMolecules'])
   + wrap('{ startEngine, GRIDS }', side, ['startEngine', 'GRIDS']) + wrap('{ SCENES, stepDone }', theirs('cube-scenes.js'), ['SCENES', 'stepDone'])
-  + wrap('{ SCENES_OF, GOES_ON }', plays, ['SCENES_OF', 'GOES_ON']) + `    const WATERS = ${JSON.stringify(waters)};\n` + wrap('Z', theirs('cube-zoom.js'), await names(site, 'cube-zoom.js'));
+  + wrap('{ scenesOf, GOES_ON }', plays, ['scenesOf', 'GOES_ON']) + `    const WATERS = ${JSON.stringify(waters)};\n` + wrap('Z', theirs('cube-zoom.js'), await names(site, 'cube-zoom.js'));
 let page = mine('live.html');
 const a = page.indexOf('    /*MODULES*/'), b = page.indexOf('    /*END MODULES*/');
 if (a < 0 || b < a) throw new Error("the page's imports were not found");

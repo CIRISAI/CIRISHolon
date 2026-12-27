@@ -54,7 +54,7 @@ class Engine {
   end() { this.tell({ t: 'pause', on: true }); this.scope.onmessage = () => {}; }
 }
 const scenes = (w) => {
-  const W = waters[w], melt = w === 'real' ? 273.16 : W.tlo;
+  const W = waters[w], melt = w === 'real' ? 273.16 : W.melt ?? W.tlo;
   const all = { still: { faces: 'floor', tempK: 300, pressAtm: 1 }, 'cold top': { faces: 'top', tempK: Math.max(W.tlo, melt - 60), pressAtm: 20 }, 'hot floor': { faces: 'floor', tempK: 560, pressAtm: 20 }, tilt: { faces: 'all', tempK: 300, pressAtm: 1, tiltXDeg: 10 } };
   return Object.fromEntries(Object.entries(all).filter(([k]) => !PICK || PICK.includes(k)));
 };

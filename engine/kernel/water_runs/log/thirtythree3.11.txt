@@ -1,0 +1,3 @@
+S4l thirds 3/4: 662 of 667 to solve
+thirds 1 of 662: 2.843 angstrom, the third 2.5051, the field's 2.0995 kJ/mol; 4.0 s
+thirds 2 of 662: 2.869 angstrom, the third -3.8067, the field's -3.7810 kJ/mol; 3.8 s

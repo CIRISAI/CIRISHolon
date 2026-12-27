@@ -1,0 +1,4 @@
+node run4l.mjs thirds 9/12 --places water_runs/triples_j.json --runs water_runs/triples_j
+node run4l.mjs thirds 10/12 --places water_runs/triples_j.json --runs water_runs/triples_j
+node run4l.mjs thirds 11/12 --places water_runs/triples_j.json --runs water_runs/triples_j
+node run4l.mjs thirds 12/12 --places water_runs/triples_j.json --runs water_runs/triples_j

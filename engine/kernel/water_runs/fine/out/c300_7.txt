@@ -1,0 +1,2 @@
+600 waters, law 7 of core7.wasm, C6 57.66, C9 319.5, 300 K, side 29.5, 5.0 fs x 2, j 1
+   2.5 ps  1.0023 g/cm3  -43.580 kJ/mol  302.0 K  parts -1.456 -12.739 0.608 -41.771  174 s

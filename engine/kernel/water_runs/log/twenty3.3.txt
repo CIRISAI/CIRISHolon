@@ -790,3 +790,13 @@ thirds 788 of 800: 3.828 angstrom, the third -0.1666, the field's -0.1566 kJ/mol
 thirds 789 of 800: 2.820 angstrom, the third -4.0055, the field's -4.1071 kJ/mol; 4.0 s
 thirds 790 of 800: 3.807 angstrom, the third 0.4360, the field's 0.4023 kJ/mol; 3.7 s
 thirds 791 of 800: 3.028 angstrom, the third -0.5417, the field's -0.5110 kJ/mol; 3.8 s
+thirds 792 of 800: 2.992 angstrom, the third 0.5289, the field's 0.4656 kJ/mol; 3.9 s
+thirds 793 of 800: 2.911 angstrom, the third -1.7817, the field's -1.7030 kJ/mol; 3.9 s
+thirds 794 of 800: 3.190 angstrom, the third 1.1890, the field's 1.2296 kJ/mol; 3.9 s
+thirds 795 of 800: 3.473 angstrom, the third 0.3402, the field's 0.3574 kJ/mol; 3.7 s
+thirds 796 of 800: 2.991 angstrom, the third 2.5162, the field's 2.3801 kJ/mol; 4.0 s
+thirds 797 of 800: 3.763 angstrom, the third -0.1427, the field's -0.1389 kJ/mol; 3.7 s
+thirds 798 of 800: 2.862 angstrom, the third -2.3139, the field's -2.2741 kJ/mol; 3.8 s
+thirds 799 of 800: 3.256 angstrom, the third 0.4860, the field's 0.5159 kJ/mol; 3.8 s
+thirds 800 of 800: 3.495 angstrom, the third 0.1991, the field's 0.1523 kJ/mol; 3.6 s
+S4l thirds 11/12: 800 solved, 0 refused

@@ -125,21 +125,30 @@ export function pulled(lone, p, rest = [0.0, 0.0, 0.0], keep = lone.levels.lengt
   for (let k = 0; k < 3; k++) k0 += (p[k] * rest[k]) + (0.5 * p[3 + k] * rest[k] * rest[k]);
   return { levels, states, a: (levels[0] - lone.levels[0]) + k0 };
 }
-// The bend and the two stretches of a pulled water, a cm: the steps from its lowest state to the states that hold
-// the most of the lone water's first bend (its state 1) and of its two stretches (the two lone states that hold one
-// step of an arm, by their own levels). A stretch that is spread over two states stands at their weighed mean
+// The bend and the two stretches of a pulled water, a cm, as light would find them: the steps from its lowest state,
+// each weighed by how far the step moves a coordinate. With d_a(i) the element of coordinate a between state i and
+// the lowest, the bend is the mean step by d_angle squared over the steps of 1,000 to 2,400 a cm. The two stretches
+// are the two levels of the same mean taken as a square of two rows, the two arms, over the steps of 2,400 to 4,600
+// a cm: two arms that ring apart, one bonded and one free, are told apart, two that ring together give the lone
+// water's two, and a stretch that the bend's second step shares stands at the middle of what the two hold
 export function coloursOf(lone, { levels, states }) {
-  const lonely = lone.colours ??= (() => {
-    const steps = lone.levels.slice(1, 6).map((l) => CM * (l - lone.levels[0])), off = steps.slice(1).map((v) => (
-      Math.abs(v - (2 * steps[0]))));
-    return [1, ...[2, 3, 4, 5].filter((_, j) => j !== off.indexOf(Math.min(...off)))].slice(0, 3);
-  })();
-  return lonely.map((n) => {
-    let sum = 0.0, all = 0.0;
-    for (let i = 1; i < states.length; i++) {
-      const wgt = states[i][n] ** 2;
-      if (wgt > 0.02) { sum += wgt * (levels[i] - levels[0]); all += wgt; }
-    }
-    return (CM * sum) / all;
-  });
+  const keep = states.length, zero = new Float64Array(343), M = [0, 0, 0], S = [0, 0, 0];
+  for (let m = 0; m < keep; m++) { const c = states[0][m], u = lone.states[m]; for (let g = 0; g < 343; g++) zero[g] += c * u[g]; }
+  const by = [0, 1, 2].map((a) => { const v = new Float64Array(keep);   // coordinate a on the lowest state, in the lone states
+    for (let m = 0; m < keep; m++) { const u = lone.states[m]; let s = 0.0;
+      for (let g = 0; g < 343; g++) s += u[g] * lone.x[g][a] * zero[g];
+      v[m] = s; }
+    return v; });
+  let bend = 0.0, all = 0.0;
+  for (let i = 1; i < keep; i++) {
+    const e = CM * (levels[i] - levels[0]);
+    if (e > 4600.0) break;
+    const d = by.map((v) => { let s = 0.0; for (let m = 0; m < keep; m++) s += states[i][m] * v[m]; return s; });
+    if (e > 1000.0 && e <= 2400.0) { bend += d[2] * d[2] * e; all += d[2] * d[2]; }
+    if (e > 2400.0) [d[0] * d[0], d[0] * d[1], d[1] * d[1]].forEach((x, k) => { M[k] += x * e; S[k] += x; });
+  }
+  // the levels of M by S, two rows: det(M - x S) = 0
+  const qa = (S[0] * S[2]) - (S[1] * S[1]), qb = -((M[0] * S[2]) + (M[2] * S[0])) + (2.0 * M[1] * S[1]);
+  const qc = (M[0] * M[2]) - (M[1] * M[1]), root = Math.sqrt(Math.max(0.0, (qb * qb) - (4.0 * qa * qc)));
+  return [bend / all, (-qb - root) / (2.0 * qa), (-qb + root) / (2.0 * qa)];
 }

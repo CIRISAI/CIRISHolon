@@ -381,7 +381,10 @@ test('T4', () => {
   want('T4', r.ok, Q.line(r));
   read('T4', `map5g.json's ${r.pairs} pairs are the published formula's within ${sci(r.energy)} hartree`);
 });
-// a side keeps a molecule's shape, and the stretch carries each molecule whole by its middle's centre
+// A side keeps a molecule's shape, and the stretch carries each molecule whole by its middle's centre. A side's
+// sites are the middle's, carried by the width times three draws along the box and turned about the centre by the
+// vector of three widths times three draws on the molecule's own axes: x along the two hydrogens, z from the oxygen
+// to their middle, y their cross
 test('T4', () => {
   const m = liquid(mod, 20), { X } = m, n = X.m_n(), w = masses(m);
   S.spread(m, { kind: 2, seed: 4, widths: 'free', kelvin: 300.0, hold: 1.0, every: 0, mode: 1 });
@@ -389,7 +392,8 @@ test('T4', () => {
   S.need(X.k_steps(10) === 0, 'k_steps', m);
   const r = S.nine(m, S.R5), step = Number(X.m_steps()), SX = 1.002, pairs = [[0, 1], [0, 2], [1, 2]];
   const laid = (sg, sx) => { S.need(X.g_side(sg, sx) === n, 'g_side', m); return S.region(m, S.SIDE, 9); };
-  let shape = 0.0, carried = 0.0, travel = 0.0;
+  const unit = (a) => a.map((x) => x / size(a));
+  let shape = 0.0, carried = 0.0, travel = 0.0, turned = 0.0;
   for (const sg of [1, -1, 0]) {
     const [at, wide] = [laid(sg, 1.0), laid(sg, SX)];
     for (let q = 0; q < n; q++) {
@@ -402,13 +406,29 @@ test('T4', () => {
         carried = Math.max(carried, Math.abs((c2[x] - c1[x]) - (x < 2 ? (SX - 1.0) * c0[x] : 0.0)));
         travel = Math.max(travel, Math.abs((c1[x] - c0[x]) - (sg * Math.sqrt(widths[0]) * X.g_draw(step, q, x))));
       }
+      // the turn: its vector on the molecule's own axes, and each arm about it by Rodrigues's form
+      const ex = unit(less(p0[1], p0[2])), ez = unit(less(p0[1].map((v, x) => 0.5 * (v + p0[2][x])), p0[0]));
+      const own = [ex, over(ez, ex), ez];
+      const u = own.map((_, k) => sg * Math.sqrt(widths[1 + k]) * X.g_draw(step, q, 3 + k));
+      const by = [0, 1, 2].map((x) => (own[0][x] * u[0]) + (own[1][x] * u[1]) + (own[2][x] * u[2])), th = size(by);
+      const axis = by.map((x) => (th > 0.0 ? x / th : 0.0));
+      for (let a = 0; a < 3; a++) {
+        const arm = less(p0[a], c0), side = over(axis, arm), on = dot(axis, arm);
+        for (let x = 0; x < 3; x++) {
+          const at1 = (arm[x] * Math.cos(th)) + (side[x] * Math.sin(th)) + (axis[x] * on * (1.0 - Math.cos(th)));
+          turned = Math.max(turned, Math.abs(p1[a][x] - (c1[x] + at1)));
+        }
+      }
     }
   }
   want('T4', shape <= 1e-9, `a side's molecule stands ${sci(shape)} angstrom from its shape, the bar 1e-9`);
   want('T4', carried <= 1e-9, `a stretch moves a side's centre ${sci(carried)} angstrom from its middle's carry`);
   want('T4', travel <= 1e-9, `a side's centre stands ${sci(travel)} angstrom from its width times its draw`);
+  want('T4', turned <= 1e-9, `a side's sites stand ${sci(turned)} angstrom from the turn by its widths times its `
+    + 'draws');
   read('T4', `at a stretch of 0.002 a side's sites keep their shape within ${sci(shape)} angstrom and its centre is `
-    + `carried with its middle's within ${sci(carried)}`);
+    + `carried with its middle's within ${sci(carried)}; a side's sites are the turn by the widths times the draws `
+    + `on the molecule's own axes within ${sci(turned)} angstrom`);
 });
 // the walks of the published ice at 240 K, 600 molecules, by coins and the widths of the brief
 if (WALKS) test('T4', () => {

@@ -123,10 +123,11 @@ test('I0', () => {
 // n molecules that never meet, each nucleus held to its seat by m w^2 / ACCEL, w = x kT / hbar: the centre swings
 // at w in three directions and the molecule turns about its seat at w. The bath's rate is twice the middle's own
 // frequency, w over the root of P. 200 steps bring the ring to rest and `takes` readings follow, 5 steps apart.
+// The softest spring is the loudest: it has twice the molecules and 200 readings.
 const T2 = 300.0, held = {};
 function spring(x, P) {
-  const { X: I } = RI.ringOf(wasmPath), { hbar } = rigid(law, P), kT = KB * T2, w = (x * kT) / hbar, n = 600;
-  const takes = x === 1 ? 200 : 120;
+  const { X: I } = RI.ringOf(wasmPath), { hbar } = rigid(law, P), kT = KB * T2, w = (x * kT) / hbar;
+  const n = x === 1 ? 1200 : 600, takes = x === 1 ? 200 : 120;
   if (I.i_law(...law) !== 0 || I.i_open(P, n, T2, RI.STEP, 8, (2 * w) / Math.sqrt(P), (100 * x) + P) !== 0) {
     throw new Error(`the ring of ${P} is refused, code ${I.i_why()}`);
   }
@@ -144,7 +145,7 @@ test('I2', () => {
       most = Math.max(most, off(I.i_part(x, P, kind), part(x, P, kind)), off(I.i_all(x, kind), all(x, kind)));
     }
     const closed = 3 * kT * (1 + part(x, P, 1)), exact = 3 * kT * (x / 2) / Math.tanh(x / 2);
-    const whole = e + (3 * kT * (I.i_all(x, 1) - I.i_part(x, P, 1)));
+    const whole = RI.whole(3 * kT, e, I.i_part(x, P, 1) / I.i_all(x, 1));
     const at = `hbar w/kT ${x}, ${P} copies`;
     want('I2', within(e, closed, 0.01), `the centre's energy, ${at}: ${e.toFixed(3)} ± ${de.toFixed(3)} against `
       + `${closed.toFixed(3)} kJ/mol (${pct(e, closed)})`);
@@ -155,8 +156,9 @@ test('I2', () => {
   }
   want('I2', most <= 1e-12, `a part of the count is ${most.toExponential(1)} from this file's own sum`);
   read('I2', `nine walks at 300 K and 5 fs, hbar w/kT of 1, 3, 5 with 4, 8, 16 copies: the centre's energy is the `
-    + `closed form for P copies within 1%, the worst ${worst[1]}; read whole it is the exact within 1%, the worst `
-    + `${far[1]}; the count's parts are this file's sums within ${most.toExponential(1)}`);
+    + `closed form for P copies within 1%, the worst ${worst[1]}; carried to all copies by the count's own share `
+    + `it is the exact within 1%, the worst ${far[1]}; the count's parts are this file's sums within `
+    + `${most.toExponential(1)}`);
 });
 
 // ---- I1: a free molecule ------------------------------------------------------------------------------------------

@@ -90,6 +90,8 @@ Law 7 and its map stay byte for byte. What follows is read outside the tree on c
   rest the reading is @@FI7B@@. The bar did not move.
 - **Four planted faults** joined the brief's eleven with the gate, each for a clause that no fault of the eleven
   turned red.
+- **I6's lines.** The gate solves three kept lines again: the strongest word, the middle one and the weakest. The
+  brief's first text had two.
 
 ## What the build changed in the brief
 
@@ -97,6 +99,17 @@ The light's two numbers, a function at a nucleus and the four new calls stand in
 `97i_inner4.wat`. The rows' room is 200,000 numbers. `run4i.mjs gather` is new. A pair's word joins the third word of
 a map's row, CCSD(T)'s step, for a row has four words. CCSD(T)'s share of the inner part was read in the triple space
 without oxygen's f functions, on trial: @@SHARE@@
+
+## The theorem
+
+`lean/CIRISHolon/FirstOrder.lean` holds the theorem that the brief owed. A solve's field is the least energy over
+the states it keeps. With a share of a second quantity joined, the least value lies under a line: the least at no
+share, and the share times that quantity where the least stands (`least_le_line`). So the slope ahead is at most
+that mean and the slope behind is at least it, and the slope by a share each way is the mean within half the bend
+(`centred_slope_near_mean`). Where the least value has a slope at no share, the slope is the mean
+(`deriv_eq_mean`). I4 holds the kernel to it: the light's slope of a field by a quarter each way against the
+light's mean on the field's own density. The file checks with no `sorry`, and its eleven names stand on the three
+standard axioms alone.
 
 ## The files
 

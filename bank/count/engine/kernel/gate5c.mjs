@@ -1,10 +1,12 @@
 // The gate of the count with the walk's step right (briefs/STEP.md, part 5, G1 to G6).
-// usage: node gate5c.mjs [kernel_s5c.wasm] [--walk MODULE [--heard FILE]] [--no-walk] [--no-cost]
+// usage: node gate5c.mjs [kernel_s5c.wasm] [--walk MODULE [--heard FILE] [--ps N]] [--no-walk] [--no-cost]
 //   --walk MODULE  law 7's module with this count past its book: `bash build_s5c.sh MODULE "" s5v --law DIR`, DIR
 //                  what `node row5s.mjs fold DIR` writes. G1 and G2 walk it. Without it they are red: no walk is made
 //   --heard FILE   with --walk: what the walks leave, each part's sums and the pushes' squares, is kept in FILE. A
 //                  walk that stands in FILE is not made again: its sums are laid into MODULE's count and weighed
 //                  there. So a planted count is weighed on the sums that the count with no fault heard
+//   --ps N         with --walk: each walk is heard N ps, a multiple of 5 from 10 on. Without it 60, G2's span.
+//                  The brief's part 6 names 120 for a G2 that 60 misses (FS3). A FILE of another span is refused
 //   --no-walk      G1 and G2 are left out and named so: the gate of every push
 //   --no-cost      part 6's bar of time is left unread
 // G0 is the referee's own test (cargo test --release -p holon-kernel-ref --test kernel5c_ref).
@@ -21,7 +23,7 @@ import * as G from './grow5y.mjs';
 import * as S from './scripts5c.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url)), args = process.argv.slice(2), t0 = performance.now();
-const VALUED = ['--walk', '--heard'], flag = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null);
+const VALUED = ['--walk', '--heard', '--ps'], flag = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null);
 const wasmPath = resolve(args.find((a, i) => !a.startsWith('--') && !VALUED.includes(args[i - 1]))
   ?? join(here, 'kernel_s5c.wasm'));
 const WALK = flag('--walk') ? resolve(flag('--walk')) : null;
@@ -99,7 +101,9 @@ function forms(hb, tones, step, kT) {
 // 240 waters of the melt, 3 ps at 500 K, 2 ps at 300 K, 5 ps under their bath at their step, then heard under it in
 // parts of 5 ps, a take every 5 fs. Each bath gives places at 294.7 K by COUNTED.md's thermometer. The walk at 5 fs
 // is G1's too: the gate reads its pushes at every take, and G1 stands on the first two parts, 10 ps.
-const WALKS = [[5.0, 300.0], [2.5, 296.03], [1.25, 295.03]], HEAR = 60.0, PUSHED = 2, PART = 1000, KEEP = 0x4000;
+const WALKS = [[5.0, 300.0], [2.5, 296.03], [1.25, 295.03]], PUSHED = 2, PART = 1000, KEEP = 0x4000;
+const HEAR = Number(flag('--ps') ?? 60.0);
+if (!(HEAR >= 10.0) || HEAR % 5.0) { console.log('gate5c: --ps takes a multiple of 5 from 10 on'); process.exit(1); }
 const key = ([fs]) => `${fs} fs`;
 async function walked(mod7, [fs, bath], heard) {
   const G7 = await import('./grow5s.mjs');
@@ -162,7 +166,11 @@ if (!NO_WALK) {
       heard = S.regions(WALK).UW5;
       if (HEARD && existsSync(HEARD)) kept = JSON.parse(readFileSync(HEARD, 'utf8'));
       for (const w of WALKS) {
-        if (kept.walks[key(w)]) continue;
+        const had = kept.walks[key(w)];
+        if (had && had.parts.length !== Math.round(HEAR / 5.0)) {
+          throw new Error(`the kept walk at ${key(w)} holds ${5 * had.parts.length} ps, not ${HEAR}`);
+        }
+        if (had) continue;
         kept.walks[key(w)] = await walked(mod7, w, heard); fresh++;
         if (HEARD) writeFileSync(HEARD, `${JSON.stringify(kept)}\n`);
       }

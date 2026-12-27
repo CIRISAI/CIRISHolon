@@ -1,4 +1,4 @@
-// The planted faults of the spread walk (briefs/SPREAD.md, part 5), eight: the sides, 2; the widths, 2; the baths,
+// The planted faults of the spread walk (briefs/SPREAD.md, part 5), nine: the sides, 3; the widths, 2; the baths,
 // 1; the draw, 1; the readings, 2. A fault is an edit of a copy of src_s5g/, each text of it of one match. The module
 // is built under its own name and gate5g.mjs is run on it, without the cost and the long walks. A fault is caught
 // when any test is red. A plant that nothing catches is a missing test. The module with no fault is built and read
@@ -14,6 +14,8 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url)), args = process.argv.slice(2), Z = '9z_spread5.wat';
 const CARRY = (at) => '(f64.mul (f64.sub (local.get $sx) (f64.const 1.0)) '
   + `(f64.load offset=${at} (global.get $g_FR)))`;
+const TURN = (width, draw) => `(f64.mul (f64.mul (local.get $sg) (f64.load offset=${width} (global.get $g_WV))) `
+  + `(f64.load offset=${draw} (local.get $c)))`;
 const FACTOR = (at) => `(f64.sub (f64.load offset=${at} (global.get $g_LAM)) (f64.const 1.0))`;
 const PLANTS = [
   // the sides
@@ -23,6 +25,9 @@ const PLANTS = [
     '  (call $m_zero (i32.add (local.get $out) (i32.const 72)) (i32.const 48))',
     '  (call $m_zero (i32.add (local.get $out) (i32.const 72)) (i32.const 48))\n'
     + '  (call $m_zero (global.get $g_AL) (i32.const 24))'],
+  // the turns about y and about z take each other's widths
+  ['turn_changed', 'the turns about two axes with their widths changed over', Z,
+    TURN(16, 32), TURN(24, 32), TURN(24, 40), TURN(16, 40)],
   // the widths
   ['free_width', 'the free width for all', Z,
     '      (then (local.set $k (f64.div (local.get $num) (local.get $den)))))',

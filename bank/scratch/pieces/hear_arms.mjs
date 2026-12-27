@@ -21,9 +21,9 @@ export function machine() {
   return { m, X, d0, lay };
 }
 // the frame's waters in the law's own shape, bohr; the middle half; each one's neighbours to 14 bohr; its triples to 4.6 A
-export function scene(f) {
+export function scene(f, list = null) {   // list: the waters heard; the middle half where none is given
   const side = f.side / B, n = f.r.length / 9, w = Array.from({ length: n }, (_, i) => { const r = f.r.slice(9 * i, (9 * i) + 9), O = r.slice(0, 3), a = unit([0, 1, 2].map((k) => r[3 + k] - O[k])), b = unit([0, 1, 2].map((k) => r[6 + k] - O[k])); const z = unit(a.map((x, k) => x + b[k])), x = unit(a.map((v, k) => v - b[k])); return { O: O.map((v) => v / B), a: z.map((v, k) => ARM * ((COS * v) + (SIN * x[k]))), b: z.map((v, k) => ARM * ((COS * v) - (SIN * x[k]))) }; });
-  const { mid } = L.middleOf(f);
+  const mid = list ?? L.middleOf(f).mid;
   const near = mid.map((i) => { const l = []; for (let j = 0; j < n; j++) { if (j === i) continue; const d = [0, 1, 2].map((k) => w[j].O[k] - w[i].O[k]); d[0] -= side * Math.round(d[0] / side); d[1] -= side * Math.round(d[1] / side); const r = Math.hypot(...d); if (r < 14) l.push({ j, d, r }); } return l.sort((a, b) => a.r - b.r); });
   const cut = 4.6 / B, tri = []; mid.forEach((i, u) => { const l = near[u]; for (let a = 0; a < l.length; a++) { if (l[a].r >= cut) break; for (let b = a + 1; b < l.length; b++) { const c = Math.hypot(...[0, 1, 2].map((k) => l[a].d[k] - l[b].d[k])), s = [l[a].r, l[b].r, c].sort((x, y) => x - y); if (s[1] < cut) tri.push([u, a, b]); } } });
   return { w, mid, near, tri };

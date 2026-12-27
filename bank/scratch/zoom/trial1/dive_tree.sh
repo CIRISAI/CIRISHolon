@@ -13,3 +13,7 @@ if mkdir $Z/claims/tree 2>/dev/null; then say "tree begins"
 if mkdir $Z/claims/plants 2>/dev/null; then say "plants begin"
   (cd $E && node t_smoke_plants.mjs fluid; echo "EXIT $?") > $Z/logs/plants_c.txt 2>&1; say "plants end"; fi
 say "runner done"
+# added while this runner was at its plants: the dive by the tree's own program, in the same slot
+if mkdir $Z/claims/tree2 2>/dev/null; then say "tree2 begins (first runner)"
+  (cd $E && OUT=$Z/shots_tree node t_zoom.cjs $W/docs water-cube/ sc "scene sc; until time 300 1500; z cube; shot cube; part water; until mol - 600; wait 30; z mol; shot mol"; echo "EXIT $?") > $Z/logs/dive_tree_run.txt 2>&1; say "tree2 ends"; fi
+say "runner done 2"

@@ -1,0 +1,8 @@
+q8_220_dense: 600 molecules, law q, 8 copies at 240 K, 5 fs, 8 inner steps, bath 0.5 a ps, side 22 A, heights times 1, seed 1, hbar 0.0635077992885752 kJ/mol ps
+   1 ps  0.9567 g/cm3  U -57.249  K 8.293 (springs 25.477) kJ/mol  speeds 161.3 K  push 129.6 MPa  44 s  the H's spread 0.1131 A
+   2 ps  0.9385 g/cm3  U -56.614  K 8.737 (springs 19.201) kJ/mol  speeds 190.2 K  push 55.5 MPa  88 s  the H's spread 0.1258 A
+   3 ps  0.9285 g/cm3  U -56.192  K 9.031 (springs 15.377) kJ/mol  speeds 208.1 K  push 45.2 MPa  133 s  the H's spread 0.1333 A
+   4 ps  0.9328 g/cm3  U -55.703  K 9.215 (springs 12.978) kJ/mol  speeds 220.7 K  push 86.5 MPa  176 s  the H's spread 0.1377 A
+   5 ps  0.9345 g/cm3  U -55.571  K 9.343 (springs 11.726) kJ/mol  speeds 227.5 K  push 112.8 MPa  219 s  the H's spread 0.1406 A
+   6 ps  0.9339 g/cm3  U -55.503  K 9.366 (springs 11.282) kJ/mol  speeds 230.4 K  push 89.4 MPa  263 s  the H's spread 0.1414 A
+   7 ps  0.9345 g/cm3  U -55.525  K 9.417 (springs 10.509) kJ/mol  speeds 233.8 K  push 104.2 MPa  306 s  the H's spread 0.1425 A

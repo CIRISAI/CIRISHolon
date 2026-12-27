@@ -18,5 +18,7 @@ console.log(`the moment by the field ${zero[0].toFixed(6)}, with the outer sum $
   + `${zero[2].toFixed(6)} atomic units`);
 console.log(`the inner electrons add ${pc((zero[2] - zero[1]) / zero[0])} of the field's moment; the light adds `
   + `${pc(light[2] / zero[0])} with the whole sum and ${pc(light[0] / zero[0])} on the field alone`);
-console.log(`twice each, as two waters far apart hold it of their field: inner ${(2 * (zero[2] - zero[1]) / zero[0]).toFixed(5)}, `
-  + `light ${(2 * light[2] / zero[0]).toFixed(5)}, the word ${(2 * ((zero[2] - zero[1]) + light[2]) / zero[0]).toFixed(5)}`);
+// two waters far apart hold the product of their moments: each part of the word as a share of the field's product
+const f2 = zero[0] * zero[0], inner = ((zero[2] * zero[2]) - (zero[1] * zero[1])) / f2, lit = (2 * zero[2] * light[2]) / f2;
+console.log(`the product of two such moments, as a share of the field's: the inner electrons ${inner.toFixed(5)}, the light `
+  + `${lit.toFixed(5)}, the word ${(inner + lit).toFixed(5)}`);

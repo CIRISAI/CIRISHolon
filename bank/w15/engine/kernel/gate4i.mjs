@@ -13,10 +13,11 @@
 // I1 holds the module to its pins (PINS4I_SHAPE.md), to B2's words on a refused call, and to the regime. I2 holds a
 // lone water to a published program's numbers. I3 holds the outer sum to kernel_s4h.wasm's second order in
 // aug-cc-pVDZ, and i_part to the levels of the solves that i_pair is made of. I4 holds the light's slope of the mean
-// field to its mean. I5 solves pairs whose answers are known. I6 reads every line, and solves two of them again. The
-// cost is the median of the five solves of two waters, each in a process of its own. A part runs in a process of
-// its own, for a module's memory leaves with it; a trap or a dead process is its part's red, and the rest still
-// run. wasm-tools stands on the path.
+// field to its mean. I5 solves pairs whose answers are known. I6 reads every line, and solves three of them again:
+// the strongest word, the middle one and the weakest. The cost is the median of five solves of two waters, each in a
+// process of its own, and the third line solved again is no part of it. A part runs in a process of its own, for a
+// module's memory leaves with it; a trap or a dead process is its part's red, and the rest still run. wasm-tools
+// stands on the path.
 import { readFileSync } from 'node:fs';
 import { fork, spawnSync } from 'node:child_process';
 import { join } from 'node:path';
@@ -305,7 +306,7 @@ const watersKnown = (how) => {
   return known(how, 'two waters', sidesOf(x), line?.said);
 };
 
-// ---- I6: every line is its module's, and two are solved again
+// ---- I6: every line is its module's, and three are solved again
 const kindsOf = { pairs: [18, 8], water: [9, 6] };
 const every = () => {
   const mine = module(), all = Object.keys(kindsOf).flatMap((part) => lines(runs, part));
@@ -318,19 +319,19 @@ const every = () => {
   return { lines: all.length };
 };
 const again = (k) => {
-  const list = stood(), line = list.length > k ? list[k ? list.length >> 1 : 0] : null;
+  const list = stood(), line = list.length > k ? list[[0, list.length >> 1, list.length - 1][k]] : null;
   if (!line) return { none: true };
   const { got, seconds } = timed(() => pair(fresh(), sidesOf(line.x)));
   const at = `the pair at ${oxygens(line.x).toFixed(3)} angstrom`;
   want(same(got.said, line.said) && key(got.columns) === key(line.columns), `${at} is not its line again: `
     + `${got.said} against ${line.said}`);
-  return { again: at, cost: [seconds] };
+  return { again: at, cost: k < 2 ? [seconds] : [] };
 };
 
 // ---- the parts: a test's name, a part's, its work, and whether it solves two waters. The longest come first.
 const PARTS = [
   ...(small ? [] : [['I5 known', 'waters turned', () => watersKnown('turned'), true],
-    ...upTo(2, (k) => ['I6 runs', `again ${k + 1}`, () => again(k), true]),
+    ...upTo(3, (k) => ['I6 runs', `again ${k + 1}`, () => again(k), true]),
     ['I5 known', 'waters far', () => watersKnown('far'), true],
     ['I4 slope', 'two waters', () => slopeOf('two waters', sidesOf(BOND)), true],
     ['I3 two sums', 'two waters', () => frozen('the five solves of two waters', sidesOf(BOND))]]),

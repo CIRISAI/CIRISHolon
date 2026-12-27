@@ -4,11 +4,11 @@
 // red, and its row names the tests that are red for it: a row whose named tests are not all red is told as NOT AS
 // NAMED and counts as missed. A plant that nothing catches is a missing test. The module with no fault is built and
 // read first, and it is green.
-// usage: node plants5c.mjs [name ...] [--walks DIR FILE] [--one]
+// usage: node plants5c.mjs [name ...] [--walks DIR FILE [--ps N]] [--one]
 //   --walks DIR FILE  G1 and G2 too: DIR is the folder of `node row5s.mjs fold DIR`, and FILE the walks that
 //                     `node gate5c.mjs --walk MODULE --heard FILE` kept. Each fault is built once more on law 7 and
 //                     weighs the kept sums. Without it the gate runs with --no-walk, and the tests named G1 and G2
-//                     in a row are not asked of it.
+//                     in a row are not asked of it. --ps N is the span of FILE's walks where it is not 60 ps.
 // A row is the fault's name, the brief's words, the tests that are red for it, and the edit: each text as it stands
 // and the text in its place. Two modules are gated side by side, and with --one a single one at a time.
 import fs from 'node:fs';
@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url)), args = process.argv.slice(2), wi = args.indexOf('--walks');
 const FOLD = wi < 0 ? null : resolve(args[wi + 1]), HEARD = wi < 0 ? null : resolve(args[wi + 2]);
+const pi = args.indexOf('--ps'), PS = pi < 0 ? [] : ['--ps', args[pi + 1]];
 const V = '9v_count5.wat', STEPPED = '(if (f64.ne (local.get $step) (f64.const 0.0))';
 const PLANTS = [
   // the step
@@ -89,7 +90,7 @@ async function plant([name, words, due, ...edits]) {
   let b = await run('bash', ['build_s5c.sh', wasm, dir]);
   if (!b.code && FOLD) {
     b = await run('bash', ['build_s5c.sh', seven, dir, 's5v', '--law', FOLD]);
-    walk.push('--walk', seven, '--heard', HEARD);
+    walk.push('--walk', seven, '--heard', HEARD, ...PS);
   } else walk.push('--no-walk');
   if (b.code) { clear(); return { name, say: `NO BUILD ${name}: ${b.e2.trim().split('\n').pop()}` }; }
   const g = await run(process.execPath, ['gate5c.mjs', wasm, '--no-cost', ...walk]);
@@ -105,7 +106,8 @@ async function plant([name, words, due, ...edits]) {
   const say = red.length ? `CAUGHT ${name}: red ${red.join(',')}; ${as}` : `MISSED ${name}: ${words}`;
   return { name, red, out: g.out, say, ok: red.length > 0 && !lost.length };
 }
-const named = args.filter((a, i) => !a.startsWith('--') && (wi < 0 || (i !== wi + 1 && i !== wi + 2)));
+const named = args.filter((a, i) => !a.startsWith('--') && (wi < 0 || (i !== wi + 1 && i !== wi + 2))
+  && (pi < 0 || i !== pi + 1));
 const todo = PLANTS.filter((p) => !named.length || named.includes(p[0]));
 const unknown = named.filter((n) => !PLANTS.some((p) => p[0] === n));
 if (unknown.length) { console.log(`plants5c: no fault is named ${unknown.join(', ')}`); process.exit(1); }

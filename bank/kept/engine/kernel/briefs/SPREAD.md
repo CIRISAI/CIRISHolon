@@ -140,16 +140,17 @@ writes `pins5g.json`: the scripts `zero`, `spread`, `three`, `own`, `spring`, `r
 | T1 zero | 120 waters of law 7, 40 steps, widths of zero: places, velocities, pushes and both energies are `kernel_s5s.wasm`'s by bits, on every look, on a beat of 4 steps, with the sides read, and with the spread off. The slope: the push and the moment on three molecules are minus the slope of the spread potential under a move and a turn of 1e-4, within 1e-5 of the largest, by each kind of draw |
 | T2 a spring | 120 waters free of each other, each in its own spring, 240 K, `ħω/kT` of 1, 3 and 5: the spread of the place and the potential within 1% of `(3ħ/2Mω) coth f` and `(3ħω/4) coth f`, and `V_s − V` within 1% of `3Ks²/2`, by a given width, by the molecule's own, and by its own under the classical walk, whose potential is `3kT/2` |
 | T3 the wells | the trial's four joined wells, with the wall, against exact grid states, coins and three values: the free energy added and the outward move over the exact, with errors; three values are kept where both stand nearer the exact by more than two errors on the four wells' mean, else coins. The gate's own checks: the grid's states within 0.002 kJ/mol of Morse's levels and a pendulum's where the two are apart; each kind's sums within 8% of the exact on the four wells' mean; each walk's outward move within 15% of the exact and its heats within 1 K; the classical walk at the classical sum within 4 errors |
-| T4 a published ice | `map5g.json`'s pairs are the published formula's within 1e-9 hartree; a side's sites keep their shape within 1e-9 Å at a stretch of 0.002, and its centre is carried with its middle's within 1e-9 Å; 600 molecules at 240 K, by coins and the trial's four widths, read 0.925 ± 0.002 g/cm³ where nothing pushes and −55.03 ± 0.05 kJ/mol at 22.0 Å |
+| T4 a published ice | `map5g.json`'s pairs are the published formula's within 1e-9 hartree; a side's sites keep their shape within 1e-9 Å at a stretch of 0.002, and its centre is carried with its middle's within 1e-9 Å; a side's sites are the turn of B4 in the gate's own arithmetic within 1e-9 Å; 600 molecules at 240 K, by coins and the trial's four widths, read 0.925 ± 0.002 g/cm³ where nothing pushes and −55.03 ± 0.05 kJ/mol at 22.0 Å |
 | T5 the heats | 120 waters of law 7 at 300 K, their own widths, the kind of draw that T3 keeps, a step of 5 fs, a hold of 0.25 ps, 20 ps past 2 ps: each kind's mean heat within 1 K of the bath; the same on every long walk past 10 ps; law 7's long walks are by the kind that T3 keeps |
 | T6 the cost | a step of the spread walk with a third look at every 20th step costs at most 2.2 of S5s's: a column of ice of 600 molecules of law 7 at 22.0 Å, 5 fs, each molecule's own widths, the median of five processes |
 
 A reading meets a bar `x ± y` where it stands within `y` of `x`. T4's walks and the long walks' T5 are read from
 their logs in `s5g_runs/`.
 
-**Planted faults**, each an edit of texts of one match: one side only; the moment not sent back; the free width for
-all; the classical walk's own springs not read; one bath for all (the turnings take travel's factor); a draw's key
-used twice; the push with the spread stretched; the gap read at every pass.
+**Planted faults**, each an edit of texts of one match: one side only; the moment not sent back; the turns about two
+axes with their widths changed over; the free width for all; the classical walk's own springs not read; one bath for
+all (the turnings take travel's factor); a draw's key used twice; the push with the spread stretched; the gap read at
+every pass.
 
 ## 6. First measurements
 | reading | estimate | bar | built if missed |
@@ -188,4 +189,15 @@ Each line is a change of this text made while the kernel was built, with its rea
 7. **The first form's widths are the host's** (`g_widths`). Their renewal from the count's width on the walk waits
    for S5c, which mends the count's step. Part 6 reads the molecules' own widths against the trial's four in its
    place.
-8. **Eight faults are planted**, the first seven and the classical walk's own springs not read.
+8. **Nine faults are planted**, the first seven, the classical walk's own springs not read, and the turns about two
+   axes with their widths changed over. T4 forms the turn again in the gate's own arithmetic.
+9. **T4's density is missed, and the baths' form is its cause.** The published ice rests at 22.202 ± 0.009 Å and
+   0.9195 ± 0.0003 g/cm³ on this module at 5 fs, against the bar of 0.925 ± 0.002. The energy's bar is met. No bar
+   moved. The fresh draws heat every molecule, 4.4 kJ/mol a molecule a ps at 5 fs with the baths off, and a factor
+   takes that heat from all molecules of a kind in one share. Under the four factors the two faces of T4's slab stand
+   at 232 K and its four inner layers at 242 K (scratch looks). On trial, with an exchange of noise on each molecule
+   made by the host in the factors' place (5 a ps on travel, 10 a ps on the turnings, each kind's bath steered over
+   1 ps), the same module at the same step reads 0.9313 ± 0.0011 g/cm³ at 22.0 Å, and 0.9298 ± 0.0004 by a second
+   form of the exchange. The four factors read 0.9252 ± 0.0002 there, and the trial's mover 0.9299 ± 0.0008 at 5 fs.
+   Choice 5's four factors do not carry the spread walk of a slab at 5 fs. The exchange is not in this module, and
+   part 6's first measurements wait for it.

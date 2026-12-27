@@ -204,8 +204,9 @@ impl Ring {
         Ring {
             p: 0, n: 0, inner: 0, why: 0, refusals: 0, open: 0, s: [0; 4], steps: 0, hold: false, lawed: false,
             t: 0.0, dt: 0.0, di: 0.0, gamma: 0.0, mo: 0.0, mh: 0.0, oh: 0.0, hh: 0.0, hbar: 0.0, mu: 0.0, ko: 0.0,
-            kh: 0.0, c1: 0.0, c2o: 0.0, c2h: 0.0, w2: 0.0, cs: 0.0, cc: 0.0, cg: 0.0, cp: 0.0, i1: 0.0, i2: 0.0, i3: 0.0, xg: 0.0,
-            zo: 0.0, zh: 0.0, mt: 0.0, pf: 0.0, kt: 0.0, u: [0.0; 4], wo: 0.0, wh: 0.0, r: z(), v: z(), f: z(), e: [0.0; PMAX], ec: [0.0; PMAX],
+            kh: 0.0, c1: 0.0, c2o: 0.0, c2h: 0.0, w2: 0.0, cs: 0.0, cc: 0.0, cg: 0.0, cp: 0.0, i1: 0.0, i2: 0.0,
+            i3: 0.0, xg: 0.0, zo: 0.0, zh: 0.0, mt: 0.0, pf: 0.0, kt: 0.0, u: [0.0; 4], wo: 0.0, wh: 0.0,
+            r: z(), v: z(), f: z(), e: [0.0; PMAX], ec: [0.0; PMAX],
             w: vec![0.0; 9 * NMAX], a: vec![0.0; 9 * NMAX],
         }
     }
@@ -590,7 +591,8 @@ impl Ring {
         for i in 0..self.n {
             let c = [a * (i % 16) as f64, a * ((i / 16) % 16) as f64, a * (i / 256) as f64];
             let o = 9 * i;
-            let seat = [c[0], c[1], c[2] + self.zo, c[0] + self.xg, c[1], c[2] + self.zh, c[0] - self.xg, c[1], c[2] + self.zh];
+            let (xg, zo, zh) = (self.xg, self.zo, self.zh);
+            let seat = [c[0], c[1], c[2] + zo, c[0] + xg, c[1], c[2] + zh, c[0] - xg, c[1], c[2] + zh];
             self.a[o..o + 9].copy_from_slice(&seat);
             for s in 0..self.p {
                 self.r[s][o..o + 9].copy_from_slice(&seat);
@@ -981,7 +983,9 @@ pub fn script() -> Vec<Call> {
     use Arg::{F, I};
     let mut c: Vec<Call> = Vec::new();
     let mut add = |name: &'static str, args: Vec<Arg>| c.push((name, args));
-    let open = |p: i32, n: i32, t: f64, inner: i32, g: f64, seed: i32| vec![I(p), I(n), F(t), F(0.005), I(inner), F(g), I(seed)];
+    let open = |p: i32, n: i32, t: f64, inner: i32, g: f64, seed: i32| {
+        vec![I(p), I(n), F(t), F(0.005), I(inner), F(g), I(seed)]
+    };
     add("i_move", vec![]);
     add("i_why", vec![]);
     add("i_open", open(4, 8, 240.0, 4, 2.0, 1));

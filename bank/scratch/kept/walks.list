@@ -1,20 +1,16 @@
 job_plants
 job_ref2
 sq240w220_1 240 60 10 --ice --side 22.0 --map map5g.json --widths 0.000908,0.02083,0.00776,0.01161
+job_trial5
 sq240w223_1 240 60 10 --ice --side 22.3 --map map5g.json --widths 0.000908,0.02083,0.00776,0.01161
-tq240w220_1 240 30 10 --ice --side 22.0 --map map5g.json --widths 0.000908,0.02083,0.00776,0.01161 --tau 2.5
-s300_1 300 60 4 --kind 2
-si240w221_1 240 50 10 --ice --side 22.1 --kind 2
+job_trial5b
+job_noise220
+job_noise220b
+job_layers5
 cq240w220_1 240 60 10 --mode classical --ice --side 22.0 --map map5g.json --widths 0.000908,0.02083,0.00776,0.01161
-s300_2 300 60 5 --kind 2
-si240w223_1 240 50 10 --ice --side 22.3 --kind 2
-cq240w223_1 240 60 10 --mode classical --ice --side 22.3 --map map5g.json --widths 0.000908,0.02083,0.00776,0.01161
-c300_1 300 60 4 --mode classical --kind 2
-ci240w221_1 240 50 10 --mode classical --ice --side 22.1 --kind 2
-s300_3 300 60 6 --kind 2
-c300_2 300 60 5 --mode classical --kind 2
-ci240w223_1 240 50 10 --mode classical --ice --side 22.3 --kind 2
-s300_4 300 60 7 --kind 2
-c300_3 300 60 6 --mode classical --kind 2
-c300_4 300 60 7 --mode classical --kind 2
 oq240w220_1 240 30 10 --ice --side 22.0 --map map5g.json
+job_plants2
+s300_1 300 60 4 --kind 2
+c300_1 300 60 4 --mode classical --kind 2
+job_gate1
+job_gate2

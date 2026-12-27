@@ -96,7 +96,8 @@ fn b_the_series_and_the_part_of_p_copies() {
     near(i_part(1.0, 4, 0) / i_all(1.0, 0), 0.9322, 1e-4, "what four copies hold at x = 1");
     assert_eq!(i_part(1.0, 2, 0), 0.0, "a ring of two has no part");
     assert_eq!(i_part(1.0, 17, 1), 0.0);
-    println!("I0 (b): the series within {most:.1e}; four copies hold {:.4} at x = 1", i_part(1.0, 4, 0) / i_all(1.0, 0));
+    let held = i_part(1.0, 4, 0) / i_all(1.0, 0);
+    println!("I0 (b): the series within {most:.1e}; four copies hold {held:.4} at x = 1");
 }
 
 #[test]
@@ -122,7 +123,8 @@ fn c_the_unit_of_action_and_the_rigid_constants() {
     near(r.i_read(1), 3.0 * K_B * 240.0 + r.cc, 1e-13, "a free molecule read by the middle");
     near(r.ko, LAW[0] * (3.0 * K_B * 240.0 / r.hbar).powi(2) / ACCEL, 1e-13, "the oxygen's spring");
     near(r.mu, 3.0, 0.0, "a copy walks at P times its mass");
-    println!("I0 (c): hbar {} kJ/mol ps; cs {:.5}, cc {:.5}, the rigid part at three copies {rigid:.5} kJ/mol", r.hbar, r.cs, r.cc);
+    let (hbar, cs, cc) = (r.hbar, r.cs, r.cc);
+    println!("I0 (c): hbar {hbar} kJ/mol ps; cs {cs:.5}, cc {cc:.5}, the rigid part at three copies {rigid:.5}");
 }
 
 #[test]
@@ -203,7 +205,8 @@ fn f_both_travels_hold_the_arms_and_agree() {
             for (q, w) in [(&a, 1e-11), (&b, 1e-11)] {
                 let at = |k: usize, x: usize| q.r[s][9 * i + 3 * k + x];
                 let d = |k: usize, l: usize| (0..3).map(|x| (at(k, x) - at(l, x)).powi(2)).sum::<f64>().sqrt();
-                let off = (d(0, 1) / LAW[2] - 1.0).abs().max((d(0, 2) / LAW[2] - 1.0).abs()).max((d(1, 2) / LAW[3] - 1.0).abs());
+                let arm = |a: usize, b: usize, len: f64| (d(a, b) / len - 1.0).abs();
+                let off = arm(0, 1, LAW[2]).max(arm(0, 2, LAW[2])).max(arm(1, 2, LAW[3]));
                 assert!(off < w, "an arm is {off:e} off");
                 most = most.max(off);
             }
@@ -238,7 +241,8 @@ fn g_the_middles_sums_in_a_known_spring() {
     for i in 0..n {
         let mut d = vec![[[0.0f64; 3]; 3]; p];
         for s in 0..p {
-            let c: Vec<f64> = (0..3).map(|x| (0..3).map(|k| m[k] * r.r[s][9 * i + 3 * k + x]).sum::<f64>() / mt).collect();
+            let at = |x: usize| (0..3).map(|k| m[k] * r.r[s][9 * i + 3 * k + x]).sum::<f64>() / mt;
+            let c: Vec<f64> = (0..3).map(at).collect();
             for k in 0..3 {
                 for x in 0..3 {
                     d[s][k][x] = r.r[s][9 * i + 3 * k + x] - c[x];
@@ -255,8 +259,10 @@ fn g_the_middles_sums_in_a_known_spring() {
     let twist = r.mid()[1];
     near(twist, -(w2 / ACCEL) * sum, 0.03, "the twist against the turnings' spread");
     let whole = r.i_read(1);
-    near(whole, 3.0 * kt - (r.mid()[0] + twist) / (2.0 * (p * n) as f64) + r.cc, 1e-12, "the kinetic energy by the middle");
-    println!("I0 (g): the centre's part {:.4} kJ/mol; the twist {twist:.4} against {:.4}", r.i_read(4), -(w2 / ACCEL) * sum);
+    let by_the_middle = 3.0 * kt - (r.mid()[0] + twist) / (2.0 * (p * n) as f64) + r.cc;
+    near(whole, by_the_middle, 1e-12, "the kinetic energy by the middle");
+    let (centre, spread) = (r.i_read(4), -(w2 / ACCEL) * sum);
+    println!("I0 (g): the centre's part {centre:.4} kJ/mol; the twist {twist:.4} against {spread:.4}");
 }
 
 #[test]
@@ -279,7 +285,8 @@ fn h_the_copy_laid_for_the_push() {
     }
     let (ep, em, rho) = (-55.10, -55.30, 0.93);
     let v = 18.015 * 1.66053907 / rho;
-    near(r.i_push(ep, em, k, rho), (2.0 * K_B * 240.0 - (ep - em) / (2.0 * k)) / (2.0 * v) * 1660.53906717, 1e-12, "the push");
+    let push = (2.0 * K_B * 240.0 - (ep - em) / (2.0 * k)) / (2.0 * v) * 1660.53906717;
+    near(r.i_push(ep, em, k, rho), push, 1e-12, "the push");
     println!("I0 (h): the push of the script's two energies {:.2} MPa", r.i_push(ep, em, k, rho));
 }
 

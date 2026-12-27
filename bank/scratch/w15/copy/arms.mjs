@@ -32,7 +32,8 @@ if (args[0] === '--read') {
       return { nm, x: Math.log(RHO[nm]), y: m, s: Math.sqrt(sum(b.map((v) => (v - m) ** 2)) / (b.length - 1) / b.length),
         blocks: b.length };
     });
-    const w = at.map((p) => 1 / (p.s * p.s)), sw = sum(w), xm = sum(at.map((p, i) => w[i] * p.x)) / sw;
+    // a density whose blocks are all alike has no error of its own: it takes a floor, so its weight stays a number
+    const w = at.map((p) => 1 / (Math.max(p.s, 1e-7) ** 2)), sw = sum(w), xm = sum(at.map((p, i) => w[i] * p.x)) / sw;
     const sx = sum(at.map((p, i) => w[i] * ((p.x - xm) ** 2))), d = sum(at.map((p, i) => w[i] * (p.x - xm) * p.y)) / sx;
     const e = 1 / Math.sqrt(sx);
     out[what] = { at, slope: d, error: e, density: (-100 * N * d) / KT, densityError: (100 * N * e) / KT };

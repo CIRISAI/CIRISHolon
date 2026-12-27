@@ -47,5 +47,22 @@ test("G6 the jackknife's doubt", 'ten numbers, each left out in turn: the doubt 
   const v = [0.49, -2.7, 2.21, -0.3, 3.27, -0.38, 0.39, -2.66, 4.63, -2.9], t = v.map((_, k) => L.mean(v.filter((__, i) => i !== k))), d = L.jack(t), bad = L.jack(t, 1);
   return { pass: Math.abs(d - L.sem(v)) < 1e-12, read: `doubt ${d.toFixed(6)}, standard error ${L.sem(v).toFixed(6)}`, fault: `the factor (g − 1) / g left out (${bad.toFixed(6)})`, caught: !(Math.abs(bad - L.sem(v)) < 1e-12) };
 });
+// G7 a record given as a file is heard as the forming's doubt heard it
+const HR = await import('./hear_record.mjs'), Dm = await import('./doubt.mjs'), S5 = await import(`${L.K}scripts5s.mjs`), fsn = await import('node:fs');
+test("G7 a new record heard from a file", "law 7's record without fold 0 of both kinds, written to a file and read back, reads on three kept frames what heard/doubt.jsonl holds for them within 1e-9 kJ/mol; law 7's own record reads 0", () => {
+  const lines = L.heardOf('doubt'), pick = ['zero_0', 'mid_0', 'hi_0'].map((b, k) => lines.find((l) => l.box === b && l.q === 3 + (4 * k))), frames = pick.map((l) => L.framesOf(`${L.FRAMES}box_${l.box}.json`)[l.q]);
+  const all = Dm.records(), tmp = `${L.HERE}gate_record.bin`, rec = (v) => { fsn.writeFileSync(tmp, all.subarray(v * S5.RECORD_BYTES, (v + 1) * S5.RECORD_BYTES)); const r = new Uint8Array(fsn.readFileSync(tmp)); fsn.unlinkSync(tmp); return r; };
+  const e7 = HR.under(HR.law7(), frames), e1 = HR.under(rec(1), frames), e2 = HR.under(rec(2), frames);
+  const worst = Math.max(...pick.map((l, k) => Math.abs((e1[k] - e7[k]) - l.u['both 0']))), own = Math.max(...pick.map((l, k) => Math.abs(e7[k] - l.base))), off = Math.max(...pick.map((l, k) => Math.abs((e2[k] - e7[k]) - l.u['both 0'])));
+  return { pass: worst < 1e-9 && own < 1e-9, read: `the furthest of three frames ${worst.toExponential(1)} kJ/mol from the doubt's own line; law 7's own record ${own.toExponential(1)} from its own energy`, fault: `the record without fold 1 given for fold 0 (${off.toExponential(1)} kJ/mol off)`, caught: !(off < 1e-9) };
+});
+// G8 a rule of the pairs' sums put in the map's pairs' rows comes back out of the formed record
+const FR = await import('./form_rule.mjs');
+test("G8 the map's pairs' lines hold W15's rule", "law 7's map formed with W15's rule added to its pairs' rows reads, on three kept frames, law 7's energy and the rule's own within 1e-4 kJ/mol a molecule", () => {
+  const rule = JSON.parse(readFileSync(`${L.HERE}w15rule.json`, 'utf8')), two = JSON.parse(readFileSync(`${L.HERE}tworule.json`, 'utf8')), file = `${L.HERE}record_w15.bin`;
+  const rec = fsn.existsSync(file) ? new Uint8Array(fsn.readFileSync(file)) : FR.formedWith([rule]).rec, frames = [['zero_1', 5], ['mid_2', 9], ['hi_3', 14]].map(([b, q]) => L.framesOf(`${L.FRAMES}box_${b}.json`)[q]);
+  const e7 = HR.under(HR.law7(), frames), e = HR.under(rec, frames), d = frames.map((f, k) => (e[k] - e7[k]) - FR.wholeBox([rule], f)), bad = frames.map((f, k) => (e[k] - e7[k]) - FR.wholeBox([rule, two], f)), worst = Math.max(...d.map(Math.abs)), off = Math.max(...bad.map(Math.abs));
+  return { pass: worst < 1e-4, read: `the record less the rule on three frames: ${d.map((x) => x.toExponential(1)).join(', ')} kJ/mol a molecule; the record's piece ${(e[0] - e7[0]).toFixed(4)} on the first`, fault: `the rule of two waters' arms counted in the rule and not in the record (${off.toExponential(1)} kJ/mol off)`, caught: !(off < 1e-4) };
+});
 const ok = out.every((r) => r.pass && r.caught);
 console.log(ok ? `\ngate pieces: ok (${out.length} tests, each with its planted fault caught)` : `\ngate pieces: MISS (${out.filter((r) => !(r.pass && r.caught)).map((r) => r.name).join('; ')})`);

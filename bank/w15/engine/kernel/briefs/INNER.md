@@ -55,9 +55,11 @@ second order. So the sum as solved stands for CCSD(T) at the limit within 3%, an
 **A push at places that stand still is no reading of the density.** The places answer it: of 38 MPa the liquid keeps 6
 at one density. What counts is how the word goes with the density, over places that law 7 has walked.
 
-**One theorem is owed**, `FirstOrder.lean`: of a least value over a set, the slope in a small share is the mean of
-what is added, taken where the least stands. It is why the light can be read on the field's own density, and the gate
-holds the slope and the mean together. `Bodies.lean` splits a pair into its wholes, as for every pair before.
+**One theorem was owed, and it stands with the build**, `FirstOrder.lean`: of a least value over a set, the slope in
+a small share is the mean of what is added, taken where the least stands (`deriv_eq_mean`). The slope by a share each
+way is that mean within half the bend (`centred_slope_near_mean`). It is why the light is read on the field's own
+density, and the gate holds the slope and the mean together. `Bodies.lean` splits a pair into its wholes, as for
+every pair before.
 
 ## 3. Choices made here
 1. **Tight functions of the triple space, on oxygen alone.** The double space holds half of the part. Hydrogen's wider
@@ -142,7 +144,7 @@ holds the slope and the mean together. `Bodies.lean` splits a pair into its whol
 | I3 one solve, two sums | the outer sum is that of a solve with the inner orbitals frozen, `kernel_s4h.wasm`'s in aug-cc-pVDZ, within 1e-9 hartree; `i_part` is the levels of its solves, by bits at no share and within 1e-10 hartree in a slope; two hydrogen pairs hold no inner part |
 | I4 the slope and the mean | the light's slope of the field is its mean on the field's density within 2e-6 hartree |
 | I5 turned, apart | a pair turned keeps its word within 0.002 kJ/mol; two waters 200 bohr apart hold none within 1e-4 |
-| I6 the runs | every line is its module's; two are solved again to their bits |
+| I6 the runs | every line is its module's; three are solved again to their bits |
 
 **Planted faults**, one edit each: `12b²` as `6b²`; the products of two axes once and not twice; the mass with the
 contact's sign; `α` for `α²`; a nucleus with no charge in the contact; the inner orbitals taken by their place, the

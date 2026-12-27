@@ -331,9 +331,10 @@ function blocksOrOne(v) {
 
 // ---- every ring beside its classical walk (briefs/RING.md, choice 7) ----------------------------------------------
 // The rows are grouped by law, temperature, P and ice or liquid. At each side the ring's walks are pooled and the
-// classical walk of that place stands beside them. The share of the energy is the count's energy for P copies over
-// the count's whole. The share of the push is the same ratio of the free energy's move from one side to the other,
-// where two sides stand, and the share of the energy where one place stands. `rest` is where nothing pushes.
+// classical walk of that place stands beside them. The copies' share is the count's energy for P copies over the
+// count's whole: a spring's push is its energy times how its frequency moves with the volume, so the share carries
+// the density and the push too where the frequencies move alike. `sharePush` is the check of that where two sides
+// stand: the same ratio of the free energy's move from one side to the other. `rest` is where nothing pushes.
 const pm = ([x, dx], k = 4) => `${x.toFixed(k)} ± ${Number.isFinite(dx) ? dx.toFixed(k) : 'none'}`;
 const less = ([a, da], [b, db]) => [a - b, Math.hypot(da, db)];
 const shareOf = ([lack, dl], [all, da]) => [1 - (lack / all), Math.hypot(dl / all, (lack * da) / (all * all))];
@@ -353,8 +354,10 @@ export function beside(rows) {
       if (!c || !c.heard[`lack${P}`]) return s;
       s.classical = { name: c.name, rho: c.rho, push: c.push, E: [c.U[0] + (3 * kT), c.U[1]], a: c.heard.a,
         lack: c.heard[`lack${P}`] };
-      s.shareE = shareOf(s.classical.lack[1], c.heard.e);
-      s.wholeE = wholeOf(s.classical.E, s.E, s.shareE);
+      s.share = shareOf(s.classical.lack[1], c.heard.e);
+      s.wholeE = wholeOf(s.classical.E, s.E, s.share);
+      s.wholeRho = wholeOf(c.rho, s.rho, s.share);
+      s.wholePush = wholeOf(c.push, s.push, s.share);
       return s;
     });
     const g = { law, T, P, liquid, sides }, [A, B] = sides;
@@ -363,11 +366,11 @@ export function beside(rows) {
       if (A.classical && B.classical) {
         const [ca, cb] = [A.classical, B.classical];
         g.classicalRest = rest(ca.rho, ca.push, cb.rho, cb.push);
+        g.share = [(A.share[0] + B.share[0]) / 2, Math.hypot(A.share[1], B.share[1]) / 2];
         g.sharePush = shareOf(less(cb.lack[0], ca.lack[0]), less(cb.a, ca.a));
-        g.wholeRest = wholeOf(g.classicalRest, g.rest, g.sharePush);
-        for (const s of sides) s.wholePush = wholeOf(s.classical.push, s.push, g.sharePush);
+        g.wholeRest = wholeOf(g.classicalRest, g.rest, g.share);
       }
-    } else for (const s of sides) if (s.classical) s.wholeRho = wholeOf(s.classical.rho, s.rho, s.shareE);
+    }
     return g;
   });
 }
@@ -383,20 +386,17 @@ function readAll(out) {
       const c = s.classical;
       console.log(`    classical (${c.name}): ${pm(c.rho)} g/cm3, push ${pm(c.push, 1)} MPa, energy ${pm(c.E, 3)} `
         + 'kJ/mol');
-      console.log(`    the copies hold ${pm(s.shareE, 3)} of the count's energy; read whole the energy is `
-        + `${pm(s.wholeE, 3)} kJ/mol, ${pm(less(s.wholeE, c.E), 3)} over the classical walk`);
-      if (s.wholeRho) {
-        console.log(`    read whole by the energy's share the density is ${pm(s.wholeRho)} g/cm3, `
-          + `${(100 * ((s.wholeRho[0] / c.rho[0]) - 1)).toFixed(2)}% from the classical walk`);
-      }
-      if (s.wholePush) console.log(`    read whole the push is ${pm(s.wholePush, 1)} MPa`);
+      console.log(`    the copies hold ${pm(s.share, 3)} of the count's energy; read whole: energy `
+        + `${pm(s.wholeE, 3)} kJ/mol, ${pm(less(s.wholeE, c.E), 3)} over the classical walk; density `
+        + `${pm(s.wholeRho)} g/cm3, ${(100 * ((s.wholeRho[0] / c.rho[0]) - 1)).toFixed(2)}% from the classical walk; `
+        + `push ${pm(s.wholePush, 1)} MPa`);
     }
     if (g.rest) console.log(`  where nothing pushes: ${pm(g.rest)} g/cm3`);
     if (g.wholeRest) {
       const move = (100 * ((g.wholeRest[0] / g.classicalRest[0]) - 1)).toFixed(2);
-      console.log(`  classical, where nothing pushes: ${pm(g.classicalRest)} g/cm3; the copies hold `
-        + `${pm(g.sharePush, 3)} of the count's push; read whole ${pm(g.wholeRest)} g/cm3, ${move}% from the `
-        + 'classical');
+      console.log(`  classical, where nothing pushes: ${pm(g.classicalRest)} g/cm3; read whole ${pm(g.wholeRest)} `
+        + `g/cm3, ${move}% from the classical; the check of the share by the free energy's move from side to side: `
+        + `${pm(g.sharePush, 3)} against ${pm(g.share, 3)}`);
     }
   }
 }

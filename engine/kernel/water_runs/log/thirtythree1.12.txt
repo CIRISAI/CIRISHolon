@@ -1,0 +1,3 @@
+S4l thirds 4/4: 264 of 667 to solve
+thirds 1 of 264: 5.550 angstrom, the third 0.0107, the field's 0.0176 kJ/mol; 3.5 s
+thirds 2 of 264: 7.315 angstrom, the third 0.0031, the field's 0.0031 kJ/mol; 3.0 s

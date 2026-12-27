@@ -1,0 +1,6 @@
+S4l thirds 2/4: 247 of 667 to solve
+thirds 1 of 247: 2.703 angstrom, the third -4.4721, the field's -4.4079 kJ/mol; 3.8 s
+thirds 2 of 247: 3.907 angstrom, the third 0.3499, the field's 0.3136 kJ/mol; 3.5 s
+thirds 3 of 247: 4.037 angstrom, the third 0.4478, the field's 0.4460 kJ/mol; 3.6 s
+thirds 4 of 247: 5.697 angstrom, the third 0.0035, the field's 0.0030 kJ/mol; 3.4 s
+thirds 5 of 247: 2.753 angstrom, the third -4.9064, the field's -4.8073 kJ/mol; 3.6 s

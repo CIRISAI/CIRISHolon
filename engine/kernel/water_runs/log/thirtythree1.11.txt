@@ -1,0 +1,5 @@
+S4l thirds 3/4: 270 of 667 to solve
+thirds 1 of 270: 5.131 angstrom, the third 0.4471, the field's 0.4759 kJ/mol; 3.6 s
+thirds 2 of 270: 4.379 angstrom, the third -0.1176, the field's -0.1006 kJ/mol; 3.7 s
+thirds 3 of 270: 5.772 angstrom, the third 0.0937, the field's 0.0906 kJ/mol; 3.4 s
+thirds 4 of 270: 2.984 angstrom, the third 2.4528, the field's 2.6240 kJ/mol; 3.8 s

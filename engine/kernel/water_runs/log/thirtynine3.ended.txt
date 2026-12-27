@@ -1,0 +1,4 @@
+exit 0: node water_runs/deep/deep.mjs water_runs/deep/owed_f.json water_runs/deep/runs_f 2/4
+exit 0: node water_runs/deep/deep.mjs water_runs/deep/owed_f.json water_runs/deep/runs_f 4/4
+exit 0: node water_runs/deep/deep.mjs water_runs/deep/owed_f.json water_runs/deep/runs_f 3/4
+exit 0: node water_runs/deep/deep.mjs water_runs/deep/owed_f.json water_runs/deep/runs_f 1/4

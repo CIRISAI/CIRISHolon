@@ -1,0 +1,28 @@
+s300_1 300 60 10
+s300_2 300 60 11
+s300_3 300 60 12
+s300_4 300 60 13
+c300_1 300 60 10 --mode classical
+c300_2 300 60 11 --mode classical
+c300_3 300 60 12 --mode classical
+c300_4 300 60 13 --mode classical
+s240w221_1 240 60 10 --ice --side 22.1
+s240w223_1 240 60 10 --ice --side 22.3
+c240w221_1 240 60 10 --ice --side 22.1 --mode classical
+c240w223_1 240 60 10 --ice --side 22.3 --mode classical
+s260_1 260 60 10
+s260_2 260 60 11
+s280_1 280 60 10
+s280_2 280 60 11
+s350_1 350 60 10
+s350_2 350 60 11
+s200w221_1 200 60 10 --ice --side 22.1
+s200w223_1 200 60 10 --ice --side 22.3
+c260_1 260 60 10 --mode classical
+c260_2 260 60 11 --mode classical
+c280_1 280 60 10 --mode classical
+c280_2 280 60 11 --mode classical
+c350_1 350 60 10 --mode classical
+c350_2 350 60 11 --mode classical
+c200w221_1 200 60 10 --ice --side 22.1 --mode classical
+c200w223_1 200 60 10 --ice --side 22.3 --mode classical

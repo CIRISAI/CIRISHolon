@@ -1,0 +1,24 @@
+11:16:51 R1:22.9 begins, process 21320
+11:16:51 R1:23.1 begins, process 21326
+11:16:51 R1:23.3 begins, process 21327
+11:16:51 R1:23.5 begins, process 21328
+11:19:08 R1:23.5 is read
+11:19:08 R1:23.7 begins, process 22163
+11:19:09 R1:23.1 is read
+11:19:09 W1:1.00 begins, process 22175
+11:19:10 R1:22.9 is read
+11:19:10 W1:0.78 begins, process 22187
+11:19:12 R1:23.3 is read
+11:19:12 W1:0.35 begins, process 22207
+11:21:00 R1:23.7 is read
+11:21:00 R1 begins, process 22807
+11:21:00 R1 is read
+11:21:00 R3:10:1 begins, process 22814
+11:21:06 W1:0.35 is read
+11:21:06 W1:0.10 begins, process 22854
+11:21:39 W1:0.10 is read
+11:21:39 W2:480 begins, process 23047
+11:23:40 W1:0.78 is read
+11:23:40 R2:10:1 begins, process 23721
+11:26:34 W2:480 is read
+11:26:34 R2:5:0 begins, process 24691

@@ -1,0 +1,2 @@
+R3:10:1 500 K: -20.0525 ± 0.9957 kJ/mol a molecule at 487.1 K; 0.710 g/cm³ inside; 0 past the ends
+R3:10:1 500 K: the count adds 1.275 ± 0.095 kJ/mol to the free energy, 1.451 ± 0.105 at first order, 2.470 ± 0.178 to the energy with the spectrum held, -0.00435 ± 0.00035 kJ/mol/K to its heat; 2 parts, 720 molecules named, 8.00 ps

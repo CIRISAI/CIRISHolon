@@ -207,3 +207,14 @@ the liquid is under 0.05 and under its form's doubt. In ice the words miss 0.2 k
 - **Arms moved together.** A colour here is one water's. Two waters' arms that ring together are in none.
 - **`CAMPAIGNS.md`, the register and the CI block** for S4m are the research lead's to word. None is changed.
 - **A pull request.** None is opened.
+
+## The arms in a crowd: the bar, written before the solves
+
+A message of the leading session, read after the tasks above were pushed, asks for one more reading. One water
+stands among one, two, three and four of its bonded neighbours at ice's places, the oxygens 2.65, 2.70, 2.76, 2.83
+and 2.90 angstrom apart. Its arms' lowest level under the neighbours' pull is read on the kernel's own surface of
+the lone molecule, beside the arms' word as law 7 holds it for the same places: the size, and the slope with the
+oxygens' distance, for each number of neighbours.
+
+Foretold on the leading machine if ice's offset sits here: the solved slope is 1.3 to 1.6 times the word's at four
+neighbours and near 1.0 at one. If it is 1.0 +- 0.1 at four, the arms are cleared and the turnings are next.

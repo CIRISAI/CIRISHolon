@@ -1,0 +1,4 @@
+node water_runs/pairs4n/run4n.mjs pairs 1/3 --places water_runs/pairs4n/places.json --runs water_runs/pairs4n/runs
+node water_runs/pairs4n/run4n.mjs pairs 2/3 --places water_runs/pairs4n/places.json --runs water_runs/pairs4n/runs
+node water_runs/pairs4n/run4n.mjs pairs 3/3 --places water_runs/pairs4n/places.json --runs water_runs/pairs4n/runs
+node run4l.mjs thirds 1/3 --places water_runs/triples_k1.json --runs water_runs/triples_k

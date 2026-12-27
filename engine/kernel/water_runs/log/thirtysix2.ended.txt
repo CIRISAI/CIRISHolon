@@ -2,3 +2,5 @@ exit 0: node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm w260_3 260 100
 exit 0: node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm w260_4 260 100 5.5
 exit 0: node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm t300_3 300 60 5.0 --count 1200
 exit 0: node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm t300_4 300 60 5.5 --count 1200
+exit 0: node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm w300_6 300 75 6.5 --frames 4
+exit 0: node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm w300_7 300 75 7.0

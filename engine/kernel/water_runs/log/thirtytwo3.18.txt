@@ -1,1 +1,6 @@
 S4l thirds 1/4: 424 of 667 to solve
+thirds 1 of 424: 2.599 angstrom, the third -4.4130, the field's -4.9631 kJ/mol; 4.2 s
+thirds 2 of 424: 5.935 angstrom, the third 0.0119, the field's 0.0125 kJ/mol; 3.3 s
+thirds 3 of 424: 2.857 angstrom, the third 1.8898, the field's 1.6956 kJ/mol; 3.8 s
+thirds 4 of 424: 6.096 angstrom, the third -0.0111, the field's -0.0090 kJ/mol; 3.3 s
+thirds 5 of 424: 2.851 angstrom, the third -6.2495, the field's -6.3400 kJ/mol; 3.8 s

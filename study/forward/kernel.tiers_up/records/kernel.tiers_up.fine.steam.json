@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-27T14:19:57+00:00",
+ "found": "2026-12-27T15:30:28+00:00",
  "says": "By the kernel's seventh law two waters of steam pull each other 2.7 to 4.8% less than in real steam, from 400 to 800 K. No number of steam is in the law.",
  "about": {
   "what": "model",
@@ -22,7 +22,7 @@
      "alg": "sha-256",
      "value": "245736b7c0c504119d4b4fa3803f842535f08047356f8619cf5dcc1d0012f991"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/out/steam.txt"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/s5s_runs/out/steam.txt"
    },
    "how": "the reading at eleven temperatures"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "374f9ebeaffd41f76f579813998d8ebed5e7f25c0e0844428fcf711fd2796ec0"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/virial5s.mjs"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/virial5s.mjs"
    },
    "how": "the program that reads it"
   },
@@ -42,9 +42,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af"
+     "value": "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/S5S_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/S5S_RESULTS.md"
    },
    "how": "the record of the tier"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/kernel_s5s.wasm"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/kernel_s5s.wasm"
    },
    "how": "the module that ran"
   },

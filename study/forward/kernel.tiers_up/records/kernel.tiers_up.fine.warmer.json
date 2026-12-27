@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-27T14:19:57+00:00",
+ "found": "2026-12-27T15:30:28+00:00",
  "says": "The liquid of the kernel's seventh law reads 0.998 g/cm³ at 260 K, 0.992 g/cm³ at 350 K and 0.954 g/cm³ at 400 K. Real water has 0.997, 0.974 and 0.937.",
  "about": {
   "what": "model",
@@ -22,7 +22,7 @@
      "alg": "sha-256",
      "value": "3f460f35863231b3390fd808a7bc228b7ab69c44db45ad20c2f24f94b5e90ab7"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/walks/w260_1.txt"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/s5s_runs/walks/w260_1.txt"
    },
    "how": "the walk w260_1"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "bd04cc038bc974a83c1d2393d9ac8300506c0899137746e75694f247cb67dbd2"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/walks/w260_2.txt"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/s5s_runs/walks/w260_2.txt"
    },
    "how": "the walk w260_2"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "49f9a59686f5ed4582a2f5e2ab6a245ae66d3799c74ed787416a7ea912ce38db"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/walks/w260_3.txt"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/s5s_runs/walks/w260_3.txt"
    },
    "how": "the walk w260_3"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "4338dce4cbf755d0e11ca98aba58530edd9d7af3b1ebbf7190b322507129b089"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/walks/w260_4.txt"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/s5s_runs/walks/w260_4.txt"
    },
    "how": "the walk w260_4"
   },
@@ -66,7 +66,7 @@
      "alg": "sha-256",
      "value": "70ec2772651dd4d85c0e450b6a1f3feb17bd38112d766286469491344ce8a69e"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/walks/w350_1.txt"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/s5s_runs/walks/w350_1.txt"
    },
    "how": "the walk w350_1"
   },
@@ -77,7 +77,7 @@
      "alg": "sha-256",
      "value": "a7e163027492607ef2acc3f1d20ab3a5acb188d49cf5ea141487fecddc0c6522"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/walks/w350_2.txt"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/s5s_runs/walks/w350_2.txt"
    },
    "how": "the walk w350_2"
   },
@@ -88,7 +88,7 @@
      "alg": "sha-256",
      "value": "311b460b4861ee35e50dbaf612f734a6b989c573cfa80e89d2d5e28e2395d054"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/walks/w350_3.txt"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/s5s_runs/walks/w350_3.txt"
    },
    "how": "the walk w350_3"
   },
@@ -99,7 +99,7 @@
      "alg": "sha-256",
      "value": "3a99c2b4f7b7d32713384a77f0ff698ae913a675280859ca8a47c2437b32b536"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/walks/w350_4.txt"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/s5s_runs/walks/w350_4.txt"
    },
    "how": "the walk w350_4"
   },
@@ -110,7 +110,7 @@
      "alg": "sha-256",
      "value": "eaf2927c605462084579f01a1d94e98469238b38e23b8b5d2adcfce16be0a38b"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/walks/w400_1.txt"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/s5s_runs/walks/w400_1.txt"
    },
    "how": "the walk w400_1"
   },
@@ -121,7 +121,7 @@
      "alg": "sha-256",
      "value": "eab29ff7d7dccc739d1377aa93c74ee6b8c1206145ed403fd44486b56a07e6a1"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/walks/w400_2.txt"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/s5s_runs/walks/w400_2.txt"
    },
    "how": "the walk w400_2"
   },
@@ -132,7 +132,7 @@
      "alg": "sha-256",
      "value": "2c73d84a4074a74199a9cf5694a015b32f9d22647d7b0fd6b39dc5f58dbbfba2"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/walks/w400_3.txt"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/s5s_runs/walks/w400_3.txt"
    },
    "how": "the walk w400_3"
   },
@@ -143,7 +143,7 @@
      "alg": "sha-256",
      "value": "eb9399a0e67e4ca734ae1bf3bf95fb4875b4bbf3cf940ba9a69eab5cdd9c7cae"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/walks/w400_4.txt"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/s5s_runs/walks/w400_4.txt"
    },
    "how": "the walk w400_4"
   },
@@ -152,9 +152,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af"
+     "value": "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/S5S_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/S5S_RESULTS.md"
    },
    "how": "the record of the tier"
   },
@@ -163,9 +163,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "bad54a7c30af53d636de90996bebe9cb46ad6357c00218d8c4e835d7e2252aea"
+     "value": "e589e3153dd07325930fc4f6604c1babcffa95c64e45a6e8672186d359310b35"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/walk5s.mjs"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/walk5s.mjs"
    },
    "how": "the program that walks and pools them"
   },
@@ -176,7 +176,7 @@
      "alg": "sha-256",
      "value": "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/kernel_s5s.wasm"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/kernel_s5s.wasm"
    },
    "how": "the module that ran"
   },

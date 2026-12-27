@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-27T14:19:57+00:00",
+ "found": "2026-12-27T15:30:28+00:00",
  "says": "The ice of the kernel's seventh law stands at 240 K at 0.927 g/cm³, where real ice has 0.920. At rest it has 0.970, and real ice 0.934. It is lighter than the law's own liquid at both.",
  "about": {
   "what": "model",
@@ -22,7 +22,7 @@
      "alg": "sha-256",
      "value": "cd049b7612f10466b671ddd0d4cc03fbe9229fc9d119d08c92e382fef4920502"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/walks/i240w219_1.txt"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/s5s_runs/walks/i240w219_1.txt"
    },
    "how": "the walk i240w219_1"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "0004885a30bbb8b867084ca6303d1cc6b8c4dfd5543ad99bea9077053d42f0da"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/walks/i240w221_1.txt"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/s5s_runs/walks/i240w221_1.txt"
    },
    "how": "the walk i240w221_1"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "93e5cf33040f7ab5e930f94151215bfeefe5d6b8729ebd2221a70143c9335603"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/walks/i240w223_1.txt"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/s5s_runs/walks/i240w223_1.txt"
    },
    "how": "the walk i240w223_1"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "96197d89c4d52070aba8216699ae91985820f6771e127b1243cf889861ec8971"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/walks/i240w221t_1.txt"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/s5s_runs/walks/i240w221t_1.txt"
    },
    "how": "the walk i240w221t_1"
   },
@@ -66,7 +66,7 @@
      "alg": "sha-256",
      "value": "fca05b30041719cd26b2a5680b6c71604bd93f36fd26d6e080b0b24edc6ac554"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s5s_runs/out/cold.txt"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/s5s_runs/out/cold.txt"
    },
    "how": "the sides of the ice at rest"
   },
@@ -75,9 +75,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af"
+     "value": "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/S5S_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/S5S_RESULTS.md"
    },
    "how": "the record of the tier"
   },
@@ -86,9 +86,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "bad54a7c30af53d636de90996bebe9cb46ad6357c00218d8c4e835d7e2252aea"
+     "value": "e589e3153dd07325930fc4f6604c1babcffa95c64e45a6e8672186d359310b35"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/walk5s.mjs"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/walk5s.mjs"
    },
    "how": "the program that walks and pools them"
   },
@@ -99,7 +99,7 @@
      "alg": "sha-256",
      "value": "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59"
     },
-    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/kernel_s5s.wasm"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/kernel_s5s.wasm"
    },
    "how": "the module that ran"
   },

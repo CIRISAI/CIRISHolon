@@ -28,6 +28,7 @@ const PLANTS = [
   ["one byte of the own water's sheet is changed", () => flip(`${D}/sheet5v.bin`)],
   ["the builder's critical temperature is changed after waters.js was written", () => { const p = path.join(tmp, K, 'live5h/own/sheet5v.json'), s = fs.readFileSync(p, 'utf8'), m = s.match(/"critical temperature": \{"value": ([\d.]+)/); fs.writeFileSync(p, s.replace(m[0], `"critical temperature": {"value": ${Number(m[1]) + 5}`)); }],
   ['words on the own water are typed into the page', () => edit(`${D}/index.html`, '<span id="whose-own"></span>', '<span id="whose-own">It boils at about 400 K.</span>')],
+  ["the own water's molecules are no longer named as a model of real water", () => edit(`${D}/index.html`, 'if (waterOn === "own" && kind !== "air") $("m-what").textContent += ', 'if (false) $("m-what").textContent += ')],
   ["the switch's button for real water is taken out", () => edit(`${D}/index.html`, '<button data-water="real">Real water</button>', '')],
   ["the own water's ice VI scene asks for real water's pressure", () => edit(`${D}/own-scenes.js`, '{ faces: "all", T: T("ice6", 0), p: top,', '{ faces: "all", T: T("ice6", 0), p: P("ice6", 0),')],
   ["the boil scene's words read a number the water does not have", () => edit(`${D}/own-scenes.js`, 'boils at ${K(W.boil)}.', 'boils at ${K(W.boils)}.')],

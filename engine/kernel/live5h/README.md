@@ -3,27 +3,29 @@
 The page is one HTML file that opens with no server. It runs two cubes of water side by side under the same buttons,
 real water and the kernel's own, and draws the one the switch names.
 
-- **Build the page:** `node build_live.mjs OUT.html --sheets DIR`. The file is 3.54 MB on law 7's counted sheet. Its sources are `live.html`,
-  `live-side.js` (the page's side of one engine) and `live-scenes.js`. The picture, the zoom and the molecules are
-  read from `docs/water-cube` as they stand.
-- **Check the page:** `node browser.cjs OUT.html DIR`, in Chromium at a phone's and a desktop's size and in a frame
-  that refuses workers, in about 90 s. It writes four pictures into `DIR`.
+- **Build the page:** `node build_live.mjs OUT.html --page live.html`. The file is 3.54 MB on law 7's counted sheet.
+  The page is `live.html`. Every other part is read from `docs/water-cube`: `beat-engine.js`, `beat-side.js` (the
+  page's side of one engine), `own-scenes.js`, `waters.js`, the sheets, the kernel, the picture, the zoom and the
+  molecules. The same `live.html` runs unpacked from a server that serves `docs/water-cube`.
+- **Check the page:** `node browser.cjs OUT.html DIR` or `node browser.cjs URL DIR`, in Chromium at a phone's and a
+  desktop's size and, for a file, in a frame that refuses workers. It writes pictures into `DIR`.
 - **The kernel's own water, in the page.** Its sliders' ends, its scenes' steps and every word on it are made from
-  `waters.json`, which `waters.mjs` reads from the sheet's own folder (`live-scenes.js`; the block under `ATM` in
-  `live.html`). On law 7's counted sheet its slider runs from 205 to 640 K and its air stops at 691 atm. A held face
-  moves by 10 K in each second of the cube: `waters.mjs` says why.
+  `docs/water-cube/waters.js`, which `waters.mjs` writes from the sheet's own folder. On law 7's counted sheet its
+  slider runs from 205 to 640 K and its air stops at 691 atm. A held face moves by 10 K in each second of the cube:
+  `waters.mjs` says why.
 - **A new sheet** is one command: `bash ../water_runs/page/lay.sh READINGS.json` (`water_runs/page/REPORT.md`).
 
 ## The engine
 
-`live-engine.js` is a fork of the site's `docs/water-cube/walk-engine.js`. It takes the same messages and gives the
-same two pictures, on `kernel_s5h.wasm` (`briefs/CELLS.md`), for real water or the kernel's own. It is edited by hand.
-`waters.json` holds both waters: names, six numbers, guards, slider ends, critical points and the sheets' SHA-256.
+`docs/water-cube/beat-engine.js` is a fork of the site's `docs/water-cube/walk-engine.js`. It takes the same messages
+and gives the same two pictures, on `kernel_s5h.wasm` (`briefs/CELLS.md`), for real water or the kernel's own. It is
+edited by hand. `docs/water-cube/waters.js` holds both waters: names, six numbers, guards, slider ends, critical
+points and the sheets' SHA-256.
 
-- **Build:** `node waters.mjs --own DIR --to OUT`. `DIR` is the folder `sheet5v` wrote (`sheet5v.json`,
-  `sheet5v.bin`), or a page folder on the kernel's own water. It writes
-  `waters.json`, and the sheets `sheet_real.bin` and `sheet_own.bin` into `OUT`, which stays out of the tree.
-- **Check:** `node check.mjs --sheets OUT`, 50 s of processor.
+- **Build:** `node waters.mjs --own DIR`. `DIR` is the folder `sheet5v` wrote (`sheet5v.json`, `sheet5v.bin`). It
+  writes `docs/water-cube/waters.js` and `docs/water-cube/sheet5v.bin`, and keeps `own/sheet5v.json`.
+- **Check:** `node check.mjs`, 40 s of processor. `node ../../../docs/water-cube/smoke-waters.mjs --page live.html`
+  is the page's smoke test, and `node plants.mjs` lays its 19 planted faults.
 - **New messages:** `init` carries `water`, and takes `pace` and `whole`. `{ t: 'pace', x }` takes 1, 5, 20, `'max'`,
   or `null` for the page's own asks by `add`. `{ t: 'draw', every, slice }` sets the least milliseconds between
   pictures.

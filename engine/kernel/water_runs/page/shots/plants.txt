@@ -8,6 +8,7 @@ ok    real water's conductivity is typed anew in waters.js: caught (W3, W6)
 ok    one byte of the own water's sheet is changed: caught (W3, W6)
 ok    the builder's critical temperature is changed after waters.js was written: caught (W3)
 ok    words on the own water are typed into the page: caught (W4)
+ok    the own water's molecules are no longer named as a model of real water: caught (W4)
 ok    the switch's button for real water is taken out: caught (W4)
 ok    the own water's ice VI scene asks for real water's pressure: caught (W5)
 ok    the boil scene's words read a number the water does not have: caught (W5)
@@ -17,5 +18,4 @@ ok    the engine hands the kernel the six numbers in another order: caught (W6)
 ok    the engine reports the melting 1 K higher than the sheet has it: caught (W6)
 ok    the freeze scene says the own water stays liquid: caught (W6)
 ok    the engine lays the own water with no guards: caught (W6)
-18 of 18 planted faults caught
-exit 0
+19 of 19 planted faults caught

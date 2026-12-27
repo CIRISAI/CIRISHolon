@@ -18,17 +18,19 @@ for byte (`cmp`). `sheet5v.bin` has 2,684,244 bytes, sha256 865d6fa0...ac03, 39,
 - `waters.mjs` takes the builder's own folder (`sheet5v.json`, `sheet5v.bin`). Before, it took a page folder with a
   hand-edited `walk-engine.js`, and no program in the tree makes that folder. The six numbers are `flow` of
   `sheet5v.json`; the critical point, the triple point, where ice melts and the liquid boils at 1 atm, and the
-  liquid's density at 300 K come from its `numbers`, with their errors. The older folder is still taken.
-- `live-scenes.js` makes the own water's scenes from `waters.json`. Before, its steps and words were typed for law
+  liquid's density at 300 K come from its `numbers`, with their errors.
+- `live-scenes.js` (now `docs/water-cube/own-scenes.js`) makes the own water's scenes from the waters' numbers.
+  Before, its steps and words were typed for law
   5's water (ice at 197 K, a sheet to 987 atm).
-- `live.html` writes its words on the own water from `waters.json`: the law, the density, the boiling and the
+- `live.html` writes its words on the own water from the waters' numbers: the law, the density, the boiling and the
   melting with their errors, the sheet's ends.
 - `live-side.js` names the module on main: `kernel_s5h.wasm`, 302,945 bytes, sha256 01630de9...0f7f. It named an
   older one of 302,100 bytes.
 - `check.mjs` lays the own water's cold top under its own melting. `browser.cjs` expects ice of the own water where
   its ice melts 20 K or more over the freeze scene's 213 K.
 
-**Law 7's counted water, as `waters.json` holds it** (every number from `sheet5v.json` or from the sheet's nodes):
+**Law 7's counted water, as `docs/water-cube/waters.js` holds it**
+(every number from `sheet5v.json` or from the sheet's nodes):
 
 | what | value | error |
 |---|---|---|
@@ -40,20 +42,20 @@ for byte (`cmp`). `sheet5v.bin` has 2,684,244 bytes, sha256 865d6fa0...ac03, 39,
 | the sheet's span | 200 to 750 K, to 100 MPa | |
 | the sliders | 205 to 640 K; the air to 70 MPa (691 atm) | |
 
-**The engine's check**, `node check.mjs --sheets DIR`, 37.5 s of processor: all green (`live7c/check.txt`).
+**The engine's check**, `node check.mjs`, 37.5 s of processor: all green (`live7c/check.txt`).
 
 | test | bar | reading | |
 |---|---|---|---|
-| four scenes, real water, against the site's engine, 15 a side, 30 s | 0.3 K and 4 kg/m³ rms; ledgers 0 | at most 0.127 K and 1.66 kg/m³; 0 | pass |
+| four scenes, real water, against the site's engine, 30 s | 0.3 K, 4 kg/m³ rms; ledgers 0 | 0.127 K, 1.66 kg/m³; 0 | pass |
 | the same with the box kept whole | pictures, cells and digest equal by bits | equal in all four | pass |
 | four scenes on the own water | no read off the sheet, none refused, ledgers 0 | 0, 0, 0 | pass |
 | the cost, 15 and 27 a side, both waters | ledgers 0, none refused | 0, 0; table in `live5h/README.md` | pass |
-| paces 1, 5, 20, as fast as it goes; the change of water | each pace taken, the other water laid | 0.97, 4.94, 20.0, 1,710 s a second | pass |
+| paces 1, 5, 20, as fast as it goes; the other water | each taken, the other water laid | 0.97, 4.94, 20.0, 1,710 | pass |
 
 With all six walls held at 330 K the own water's cube runs at 12 to 13 times real time at 27 a side and 99 to 120
 times at 15 a side, one process, one reading.
 
-**The page's check in Chromium**, `node browser.cjs live.html DIR`: all green (`live7c/browser.txt`), at a phone's
+**The page's check in Chromium**, `node browser.cjs PAGE DIR`: all green (`live7c/browser.txt`), at a phone's
 size (390 x 844, scale 2), a desktop's (1280 x 900) and in a frame that refuses workers.
 
 | test | bar | reading | |
@@ -109,11 +111,10 @@ that opens with no server. No text is kept twice.
 slosh). The engine on single ticks stays in the folder byte for byte. The page does not load it. It is what
 `live5h/check.mjs` reads the new engine against, and the smoke test's lines on it stand.
 
-**The molecules stay the model in JavaScript, named as that.** Law 7's own module, `kernel_s5s.wasm`, moves 360
-molecules at 3.00 s of processor a picosecond (`mol_cost.mjs`, below). The page's pace is one picosecond a second, so
-the kernel's own law is three times too slow at the zoom's smallest box, on a server's processor, before a phone.
-The zoom to molecules is therefore offered while real water is drawn, as in the live cube, and the page says that its
-molecules are TIP4P/2005, a published model of real water, in JavaScript, and not the kernel's.
+**The molecules stay the model in JavaScript, named as that.** Section 3 holds the measurement. Under either water
+the zoom ends in molecules of TIP4P/2005, a published model of real water, run at the cell's weight and temperature.
+The page says so beside the molecules and under the zoom's buttons, and says that the kernel's own law moves
+molecules at about three quarters of this model's speed and is not built into the page.
 
 **Every number on the page** comes from `waters.js` (written from `sheet5v.json` and the sheets' nodes) or from the
 engines' pictures. The own water's scenes take their steps and words from `waters.js`. A new sheet is one command,
@@ -124,8 +125,105 @@ engines' pictures. The own water's scenes take their steps and words from `water
 **What the page loads.** 2.12 MB of real water's sheet, 2.68 MB of the own water's and 0.30 MB of the kernel, where
 it loaded 2.12 and 0.12 MB before.
 
-**Choices here, for the research lead to overrule.** The page opens on the own water. The zoom is real water's alone.
-The engine on single ticks stays in the folder unloaded.
+## 3. The cost of molecules under law 7 (task 2): measured, the bar missed
+
+The bar, written before the run: the page's pace, one picosecond of the molecules in one second, so at most 1.00 s
+of processor a picosecond. Each reading is the median of five processes, in Node, one processor, on this machine.
+
+| what | step | s of processor a picosecond | file | |
+|---|---|---|---|---|
+| law 7, `kernel_s5s.wasm`, 360 molecules | 5 fs | 3.00 (2.93 to 3.01) | `mol_cost_first.txt` | miss |
+| law 7, 480 molecules | 5 fs | 4.55 (4.34 to 4.68) | `mol_cost_480.txt` | miss |
+| law 7, 600 molecules | 5 fs | 4.76 (4.72 to 4.84) | `mol_cost_first.txt` | miss |
+| the page's model in JavaScript, 360 molecules | 2 fs | 2.23 (2.23 to 2.42) | `mol_cost_js.txt` | miss |
+
+The first reading at 480 molecules, 4.32, was taken while a browser check ran; 4.55 is the reading on the machine
+with nothing else running. The view's box holds 360 molecules.
+
+Law 7 is too slow for the page's pace by 3.00 times at 360 molecules. The page's own model misses the same bar on
+this machine by 2.23 times, and in Chromium here it shows 0.34 picoseconds a second where 1.00 is asked; the page
+already says that number to the visitor. Law 7 costs 1.35 times the model. So, by the note, the model in JavaScript
+stays and is named on the page. Molecules under law 7 at 0.74 of the model's speed are a build of their own, with a
+brief; that is the research lead's to order.
+
+## 4. The page's parts in `docs/water-cube/`, and their smoke test (task 3): built beside the old page
+
+Built in new files, as the note orders while the zoom's commit is awaited. The page itself is still
+`engine/kernel/live5h/live.html`; it reads every part from `docs/water-cube/` and runs from a server or packed.
+
+- `beat-engine.js`, `beat-side.js`, `own-scenes.js`: moved from `live5h/` with `git mv`.
+- `waters.js`, `sheet5v.bin`: written by `node engine/kernel/live5h/waters.mjs --own DIR`. `waters.js` has no number
+  typed by hand: real water's are read from `walk-engine.js` and `sheet5.bin`, the own water's from `sheet5v.json`
+  and the sheet's nodes. `live5h/own/sheet5v.json` is the builder's file, kept so the test forms `waters.js` again.
+- `kernel_s5h.wasm`: `engine/kernel/kernel_s5h.wasm` byte for byte.
+- The zoom runs under both waters, to the molecules.
+- `docs/water-cube/smoke.mjs` as it stands, with the new files beside it: exit 0, 76 lines ok.
+
+**`node docs/water-cube/smoke-waters.mjs [--page FILE]`**, 2 s: all ok.
+
+| test | bar | reading | |
+|---|---|---|---|
+| W1 every file the page imports is in the folder | all | all | pass |
+| W2 the kernel is the repository's; the engine calls exports only | equal bytes, digest pinned | equal | pass |
+| W3 `waters.js` is what the sheets give | equal to `watersOf` formed again; sizes and digests | equal | pass |
+| W4 the page's words on the own water | no number in the file; the molecules named as a model | so | pass |
+| W5 the own water's scenes | each real scene covered, steps inside the sliders | so | pass |
+| W6a beats against ticks, real water, cold top, 30 s | 0.3 K and 4 kg/m³ rms | 0.118 K, 0.462 kg/m³ | pass |
+| W6b the engine's melting and boiling against the builder's | 0.5 K | 0.000 K, 0.048 K | pass |
+| W6c the first step of each own scene, 20 s | no read off the sheet, ledgers 0 | clean in all seven | pass |
+| W6d the own water's top at 205 K, 400 s | the cold guard acts, 0 reads off | 349,272 acts, 207.91 K, 0 | pass |
+
+W6d was added after a planted fault, the own water laid with no guards, passed every test. Its 400 s were set after
+a try at 60 s read 211.56 K, above the guard's 208 K.
+
+**Planted faults**, `node engine/kernel/live5h/plants.mjs`: 19 of 19 caught (`shots/plants.txt`). Each is laid in a
+copy of the folder and the smoke test is run on the copy.
+
+## 5. Dives in Chromium (task 4): four, all green
+
+`node dive.cjs URL DIR`, on a server of this machine (`serve.mjs`), at a phone's size (390 x 844, scale 2) and wide
+(1280 x 900, scale 2), under each water. Each dive goes from the whole cube into its liquid to the zoom's end.
+`shots/dive.txt` holds the page's words at the end of each.
+
+| dive | ends in | level | the cube's ledgers | errors | |
+|---|---|---|---|---|---|
+| phone, the own water | 360 molecules, 1,080 atoms, 2.28 nm wide | 23.25 | 0 | 0 | pass |
+| phone, real water | the same | 23.20 | 0 | 0 | pass |
+| wide, the own water | the same | 23.00 | 0 | 0 | pass |
+| wide, real water | the same | 23.00 | 0 | 0 | pass |
+
+Pictures, `shots/`: `dive_phone_own.png`, `dive_phone_real.png`, `dive_wide_own.png`, `dive_wide_real.png`, and each
+with `_mid` half way down. Two faults were seen in the first pictures and mended: on a wide screen the size card
+lay over the paragraph "Whose water this is", which is now put away while zoomed; the phone's dive is taken with
+the panels closed, as a visitor has them.
+
+## 6. One command for a new sheet (task 5): built, run
+
+`bash engine/kernel/water_runs/page/lay.sh READINGS.json` (or a folder that holds `sheet5v.json` and `sheet5v.bin`).
+It runs the referee's builder, writes `waters.js` and `sheet5v.bin` into the page's folder, then the smoke test,
+`live5h/check.mjs`, the planted faults, the page in Chromium from a server and as one file, and the dives. It stops
+at the first that fails. `--no-browser` leaves Chromium out. Its outputs are in `shots/`.
+
+Run from start to end on `engine/kernel/s5s_runs/press/counted/readings_counted.json`, exit 0: the sheet's digest
+865d6fa0...ac03 as in section 1, the smoke test all ok, the engine's check all green, 19 of 19 planted faults caught,
+Chromium from a server and as one file all green, the four dives all green.
+
+## For the research lead
+
+- The page opens on the kernel's own water.
+- The engine on single ticks (`walk-engine.js`, `cube-engine.js`, `kernel_s5f.wasm`) stays in the folder byte for
+  byte and is not loaded by the new page. The old smoke test's items 3, 4, 6, 8 and 9 read it.
+- Molecules under law 7: section 3.
+- `standard/registry/page.water_cube.json`, `engine/kernel/PAGE_RESULTS.md`, `CAMPAIGNS.md` and the CI block
+  describe the page on `kernel_s5f`. They are not edited here. Nothing they quote is changed.
+- The page loads 2.12 MB and 2.68 MB of sheets and 0.30 MB of kernel, where it loaded 2.12 and 0.12 MB.
 
 ## Not done
-Tasks 2 to 5 of the note. The planted faults of the new parts come with the site page's smoke test (task 3).
+
+- **The move into `docs/water-cube/index.html`, the edit of `smoke.mjs` and the cube port's checks.** They wait for
+  the supercritical zoom's commit on this branch, as the note orders. `index.html`, `cube-molecules.js`, `smoke.mjs`
+  and the cube port's files are untouched. After the commit: its changes to `index.html` are taken into the page,
+  the page is moved, `smoke.mjs` reads the new imports and calls `smoke-waters.mjs`, the cube port's planted faults
+  are run, and `lay.sh` and the dives are run again.
+- **Law 8's sheet.** `lay.sh` is run on its readings when they are announced.
+- Nothing is on the site.

@@ -25,7 +25,7 @@ if [ -d "$src" ]; then
   [ "$(cd "$src" && pwd)" = "$own" ] || cp "$src/sheet5v.json" "$src/sheet5v.bin" "$own/"
 else
   src="$(cd "$(dirname "$src")" && pwd)/$(basename "$src")"
-  (cd "$root/engine" && RUSTC_WRAPPER= CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0 nice -n 19 cargo run -q --release -p holon-kernel-ref --example sheet5v -- "$src" --out "$own" | tail -3)
+  (cd "$root/engine" && RUSTC_WRAPPER= CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0 nice -n 19 cargo run -q --release -p holon-kernel-ref --example sheet5v -- "$src" --out "$own" 2> "$here/shots/builder.log" | tail -3) || { tail -20 "$here/shots/builder.log"; exit 1; }
 fi
 echo "== 2. waters.js"
 (cd "$live" && node waters.mjs --own "$own" | cut -c1-160)

@@ -8,7 +8,8 @@
 //       (sheet5v.bin) and the builder's numbers (engine/kernel/live5h/own/sheet5v.json). So every number of the own
 //       water on the page is the builder's, and none is typed.
 //   W4. The page writes its words on the own water from waters.js: the two places for them are empty in the file,
-//       and the page has the switch's two buttons.
+//       the page has the switch's two buttons; and where the own water's zoom ends in molecules the page says what
+//       they are.
 //   W5. The own water's scenes (own-scenes.js): one for each scene of real water; every step inside that water's
 //       sliders; every word free of a missing number.
 //   W6. The engine on the kernel's beats (beat-engine.js), run here through the messages the page sends it, 9 cells
@@ -67,6 +68,8 @@ const sheets = { real: read(WATERS.real.sheet.file), own: read(WATERS.own.sheet.
   const empty = ['whose-own', 'sheet-own'].filter((id) => !page.includes(`<span id="${id}"></span>`)), buttons = ['real', 'own'].filter((k) => !new RegExp(`<button[^>]*data-water="${k}"`).test(page));
   const fills = ['whose-own', 'sheet-own'].filter((id) => !page.includes(`$("${id}").textContent = `));
   line(empty.length === 0 && fills.length === 0, `W4 the page's words on the own water are written from waters.js, and their two places are empty in the file` + (empty.length || fills.length ? ` (not so: ${[...empty, ...fills].join(', ')})` : ''));
+  const named = (page.match(/TIP4P\/2005, a published model of real water/g) || []).length;
+  line(named >= 2 && page.includes('if (waterOn === "own" && kind !== "air") $("m-what").textContent += '), `W4 where the own water's zoom ends in molecules, the page says that they are TIP4P/2005, a published model of real water, and not the kernel's own`);
   line(buttons.length === 0, `W4 the page has the switch's two buttons, real water and the kernel's own` + (buttons.length ? ` (missing: ${buttons.join(', ')})` : ''));
 }
 

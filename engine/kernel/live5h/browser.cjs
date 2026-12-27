@@ -40,7 +40,7 @@ const SIZES = { phone: { width: 390, height: 844 }, desk: { width: 1280, height:
 
   for (const name of ['phone', 'desk']) {
     if (!only.includes(name)) continue;
-    const [p, bad] = await open(name, SIZES[name], { deviceScaleFactor: name === 'phone' ? 2 : 1, colorScheme: name === 'phone' ? 'light' : 'dark' });
+    const [p, bad] = await open(name, SIZES[name], { deviceScaleFactor: 2, colorScheme: name === 'phone' ? 'light' : 'dark' });
     await p.goto(url); await both(p);
     let n = await until(p, (q) => q.own.time > 6 && q.real.time > 6, 30000);
     say(n.own.time > 6 && n.real.time > 6 && !n.own.onPage, `${name}: both waters step in workers, ${n.own.time.toFixed(1)} s and ${n.real.time.toFixed(1)} s`);

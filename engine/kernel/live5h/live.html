@@ -162,6 +162,8 @@
     @media (min-width: 900px) {
       #cmp-side { display: block; left: 8px; top: 8px; transform: none; width: 352px; padding: 12px 13px; max-height: calc(100vh - var(--dock-h, 0px) - 76px); }
       #cmp-fold { display: none; }
+      /* in the zoom the size card stands under the table, so the table's paragraph gives it its room */
+      body.zoomed #whose { display: none; }
       canvas { margin-left: 368px; width: calc(100% - 368px); -webkit-mask-image: linear-gradient(to right, transparent, #000 90px); mask-image: linear-gradient(to right, transparent, #000 90px); }
     }
 
@@ -197,7 +199,7 @@
       <span id="z-time"></span>
       <div id="z-ruler"></div>
     </div>
-    <div class="z-btns of-real">
+    <div class="z-btns">
       <button id="b-dive" title="Flies in from the whole cube down to the molecules, with no cut. The cube's engine draws it first, then the kernel's heat clock on a mesh that goes finer at every step, then a model of molecules.">⤓ Zoom in</button>
       <button id="b-rise" title="Flies back out to the whole cube">⤒ Back out</button>
       <button id="b-rows" title="Turns the view to look straight down the crystal's rows, through a long lens, so that atoms in a row stand one behind the other. Tap again for the corner view.">▦ Along the rows</button>
@@ -284,16 +286,17 @@
       ruler: each is 158 m across. Colours are labels: a held face is blue when it is cold and red when it is hot.
       Ordinary ice is drawn white<span class="of-real">, the ices heavier than water blue, and ice VII, the heaviest,
       amber, so that you can tell them apart</span>. The real crystals are clear.</p>
-    <p class="note of-own">The zoom down to molecules is shown for real water only. The molecules at its end are a
-      published model of real water, and they are not the kernel's own.</p>
-    <p class="note of-real">Zoom in and the picture goes from the whole cube down to molecules with no cut. Each step
+    <p class="note of-own">The zoom goes down through the kernel's own water as far as the kernel's cells go. The
+      molecules at its end are not the kernel's own water. They are TIP4P/2005, a published model of real water, run
+      in JavaScript at the weight and the temperature of the kernel's cell. The kernel's own law moves molecules too,
+      at about three quarters of this model's speed. It is not built into this page.</p>
+    <p class="note">Zoom in and the picture goes from the whole cube down to molecules with no cut. Each step
       in shows 3 times the detail and slows the water's time 9 times: from 20 billion times faster than real time for
       the whole cube to about a trillion times slower among the molecules.</p>
     <p class="note">The water is moved by the kernel's flow module (kernel_s5h.wasm). It keeps each cell's mass,
       energy and push as whole numbers, and its five running sums close to the last unit. The sound keeps its small
       step, and the slow parts take steps of up to 8 of those. A direction in which the box is alike is held once. The
-      flow is a model the project declares, not a result of the walk, and the page claims no certified result.<span
-      class="of-real"> The middle of the zoom runs the kernel's clock module, and what that clock is told comes from
+      flow is a model the project declares, not a result of the walk, and the page claims no certified result.<span> The middle of the zoom runs the kernel's clock module, and what that clock is told comes from
       the cube's cells, by this page's own rule.</span></p>
     <div class="row"><span class="grow"></span><button id="ui-info-close" title="Hide the readout">✕ Hide</button></div>
   </section>
@@ -377,15 +380,15 @@
           <input id="sl-zoom" type="range" min="0" max="1" step="0.001" value="0.2" />
           <span class="val" id="v-zoom">3.0 km</span>
         </div>
-        <div class="seg of-real" id="mol-seg" title="Where the zoom goes: to the edge of the ice, into the cell that holds the most liquid water, into the cell that holds the most steam, or into the air over the water.">
+        <div class="seg" id="mol-seg" title="Where the zoom goes: to the edge of the ice, into the cell that holds the most liquid water, into the cell that holds the most steam, or into the air over the water.">
           <button data-part="cube" class="on">Whole cube</button>
           <button data-part="ice">Ice</button>
           <button data-part="water">Water</button>
           <button data-part="steam">Steam</button>
           <button data-part="air">Air</button>
         </div>
-        <p id="mol-only-real" class="of-own" style="font-size: 12px; color: #b9cedb; margin: 2px 0 6px; line-height: 1.4">The zoom to molecules shows a published model of real water, so it is here only while real water is drawn.</p>
-        <p id="mol-say" class="of-real">Tap Ice, Water, Steam or Air, or zoom in, to fly from the whole cube down to the molecules. The picture never cuts, and time slows at every step.</p>
+        <p id="mol-only-real" class="of-own" style="font-size: 12px; color: #b9cedb; margin: 2px 0 6px; line-height: 1.4">The molecules at the zoom's end are a published model of real water, not the kernel's own.</p>
+        <p id="mol-say">Tap Ice, Water, Steam or Air, or zoom in, to fly from the whole cube down to the molecules. The picture never cuts, and time slows at every step.</p>
         <div class="ctrl zoom-only" title="In the zoom it speeds the heat clock up or slows it down. Among the molecules it is picoseconds a second. The engine gives what this device can.">
           <label for="sl-speed">Zoom's time</label>
           <input id="sl-speed" type="range" min="0.05" max="10" step="0.05" value="1" />
@@ -572,7 +575,7 @@
     const KM_PER_UNIT = 0.15786;   // the cube's 1.5786 km across is 10 units of the picture
     // the slider's place; the picture follows it in the frame loop (zoomStep), never faster than it can show
     function setZoom(z, byHand = true) {
-      state.zoom = Math.max(0, Math.min(waterOn === "own" ? Z_WIN : 1, z));   // the zoom past the whole cube is real water's
+      state.zoom = Math.max(0, Math.min(1, z));
       $("sl-zoom").value = state.zoom.toFixed(3);
       if (byHand) { zoom.dive = 0; zoom.after = null; }   // a hand on the zoom ends the page's own flight
     }
@@ -1237,6 +1240,7 @@
           $("m-what").textContent = `${N} molecules of ${what} in a box ${boxText}. Every atom is drawn: ${N} red oxygens and ${2 * N} white hydrogens. They stand for the ${kind === "ice" ? "ice" : "water"} in ${cellText}`
             + (s.share > 0.001 && s.share < 0.999 ? `, and ${(100 * s.share).toFixed(0)}% of it is ice` : "") + `. The cube's cell around it (${spot}) is under ${atmText(s.p / ATM)} atm, and its ${kind === "ice" ? "ice" : "water"} weighs ${num(s.rho)} kg/m³. The molecules are run at that temperature and that weight.`;
         }
+        if (waterOn === "own" && kind !== "air") $("m-what").textContent += " These molecules are TIP4P/2005, a published model of real water. They are not the kernel's own water: they are run at its cell's weight and temperature.";
         const tail = ` Their own temperature now: ${r.T.toFixed(0)} K (so few molecules swing some kelvins around the cell's). Time shown so far: ${r.time.toFixed(r.time < 10 ? 2 : 1)} ps.`;
         if (kind === "ice") {
           const lost = r.turned > 0.05 * 2 * N;

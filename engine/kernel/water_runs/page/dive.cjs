@@ -21,7 +21,7 @@ const SIZES = { phone: { width: 390, height: 844 }, wide: { width: 1280, height:
     p.on('pageerror', (e) => bad.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/GL Driver Message/.test(m.text())) bad.push(m.text()); });
     await p.addInitScript(hold);
     const shot = async (name) => { await p.evaluate(() => { window.__draw = true; }); await p.waitForTimeout(2500); await p.screenshot({ path: path.join(dir, name), timeout: 170000 }); await p.evaluate(() => { window.__draw = false; }); };
-    await p.goto(`${url}?water=${water}&ui=1`);
+    await p.goto(`${url}?water=${water}${size === 'wide' ? '&ui=1' : ''}`);
     await p.waitForFunction((k) => window.__walks && window.__walks[k].num && window.__walks[k].num.time > 2, water, { polling: 200 });
     await p.click(`[data-part="${part}"]`);
     const see = () => p.evaluate(() => ({ lam: window.__zoom.lam, stage: window.__zoom.stage, dive: window.__zoom.dive, ready: window.__mol.ready, failed: window.__mol.failed, n: window.__mol.n, card: document.getElementById('mol-card').textContent }));
@@ -29,7 +29,7 @@ const SIZES = { phone: { width: 390, height: 844 }, wide: { width: 1280, height:
     do { await p.waitForTimeout(300); s = await see(); if (!mid && s.lam > 6) { mid = true; await shot(`dive_${size}_${water}_mid.png`); } } while (Date.now() < end && !(s.ready && s.n > 0) && s.stage !== 'refused' && s.stage !== 'failed' && !s.failed);
     if (s.ready) await p.waitForTimeout(4000);
     await shot(`dive_${size}_${water}.png`);
-    const words = await p.evaluate(() => ['z-size', 'z-eng', 'z-what', 'm-what', 'm-num', 'm-clock', 'mol-card', 'mol-say'].map((id) => { const e = document.getElementById(id); return e && e.offsetParent !== null && e.textContent.trim() ? `${id}: ${e.textContent.trim().replace(/\s+/g, ' ')}` : null; }).filter(Boolean).join('\n      '));
+    const words = await p.evaluate(() => ['z-size', 'z-eng', 'z-what', 'm-what', 'm-num', 'm-clock', 'mol-card', 'mol-say'].map((id) => { const e = document.getElementById(id); return e && e.textContent.trim() ? `${id}: ${e.textContent.trim().replace(/\s+/g, ' ')}` : null; }).filter(Boolean).join('\n      '));
     const led = await p.evaluate((k) => window.__walks[k].num.ledgers.join(' '), water);
     const ends = s.ready && s.n > 0 ? `in ${s.n} atoms' worth of molecules` : s.stage === 'refused' ? "in the page's own refusal" : `nowhere (stage ${s.stage}${s.failed ? ', ' + s.failed : ''})`;
     say((s.ready && s.n > 0) || s.stage === 'refused', `${size}, ${water === 'own' ? "the kernel's own water" : 'real water'}: the dive into the ${part} ends ${ends}, at level ${s.lam.toFixed(2)}`);

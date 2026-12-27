@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.counted.counted.water.led_to.ring_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.counted.water"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.counted.ring_owed"
+ },
+ "because": "The count is known to take too much, and the ring reads by how much."
+}

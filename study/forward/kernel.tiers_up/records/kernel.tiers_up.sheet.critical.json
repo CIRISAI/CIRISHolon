@@ -1,0 +1,129 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.sheet.critical",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T18:29:57+00:00",
+ "says": "The liquid and the steam of the kernel's own water become one at 691 ± 14 K and 30.3 ± 3.4 MPa. In real water they do at 647.1 K and 22.1 MPa.",
+ "about": {
+  "what": "model",
+  "name": "the critical point of the kernel's own water, under the seventh law"
+ },
+ "when": "It is the place of the function that goes through the walks, and no walk stands on it: at 694 K no box lies between 0.226 and 0.397 g/cm³. The nuclei are classical. It is the least known number of the sheet. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f8cabbe89d3e3e2aaec797ce98787de2130988cc700f1345356664b1ae15283f"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/press/readings.json"
+   },
+   "how": "the readings joined"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "138de627380ee6b565ffe85cefada062bcb0d4c9dcfb67633ea6fd0206d488da"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/press/sheet5v.json"
+   },
+   "how": "the function and the water's own numbers"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "22e7dbaf9e8116f4b66366015fedad2722e43473931fa211be28b8b1896c8282"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/press5v.mjs"
+   },
+   "how": "the program that walks and joins them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a809c0c4bafed922bb9df36bcfb84842b5c34d7f1c11c39269b47cf6e120bc07"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/S5V_RESULTS.md"
+   },
+   "how": "the record of the gates' readings"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.fit"
+   },
+   "how": "the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.sheet.known"
+   },
+   "how": "the program on a known water"
+  }
+ ],
+ "wrong_if": "Boxes walked between 0.23 and 0.39 g/cm³ and 640 to 700 K move it by over three of its errors.",
+ "numbers": [
+  {
+   "name": "the critical temperature",
+   "value": "691",
+   "unit": "K"
+  },
+  {
+   "name": "its error",
+   "value": "14",
+   "unit": "K"
+  },
+  {
+   "name": "real water's",
+   "value": "647.1",
+   "unit": "K"
+  },
+  {
+   "name": "the critical pressure",
+   "value": "30.3",
+   "unit": "MPa"
+  },
+  {
+   "name": "its error, the pressure",
+   "value": "3.4",
+   "unit": "MPa"
+  },
+  {
+   "name": "real water's pressure",
+   "value": "22.1",
+   "unit": "MPa"
+  },
+  {
+   "name": "the critical density",
+   "value": "0.279",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "its error, the density",
+   "value": "0.019",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water's density there",
+   "value": "0.322",
+   "unit": "g/cm³"
+  }
+ ],
+ "native": {
+  "id": "S5V_RESULTS.md, the critical point",
+  "label": "the critical point"
+ }
+}

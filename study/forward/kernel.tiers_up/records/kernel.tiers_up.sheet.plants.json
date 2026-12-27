@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-27T14:35:13+00:00",
+ "found": "2026-12-27T18:29:57+00:00",
  "says": "The gate of kernel_s5v.wasm catches 13 of the 13 faults planted in the module.",
  "about": {
   "what": "instrument",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "a2bcc0f4aef0c366f49b1eb398ef4ccdc6e84e734f393af81290d293e90e3da5"
+     "value": "a809c0c4bafed922bb9df36bcfb84842b5c34d7f1c11c39269b47cf6e120bc07"
     },
-    "at": "CIRISAI/CIRISHolon fbcb24808f5d3f0f862eab5f9ae3f490dc65c533 engine/kernel/S5V_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/S5V_RESULTS.md"
    },
    "how": "the record of the gate's reading and of the planted faults"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "e45f653fe0b78eef0d2f4a51e76068509740f49645c3c098f12dbf34dd761f6f"
     },
-    "at": "CIRISAI/CIRISHolon fbcb24808f5d3f0f862eab5f9ae3f490dc65c533 engine/kernel/kernel_s5v.wasm"
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/kernel_s5v.wasm"
    },
    "how": "the module that was read"
   }

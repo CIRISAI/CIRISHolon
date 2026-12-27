@@ -1,0 +1,113 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.fine.heats",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T18:29:57+00:00",
+ "says": "A molecule of the kernel's own water takes 0.10003 ± 0.00141 kJ/mol to warm by a degree at 300 K and one of its ice 0.05521 ± 0.00027. The liquid carries heat at 0.78 ± 0.09 W/m/K and the ice at 1.57 ± 0.14.",
+ "about": {
+  "what": "model",
+  "name": "how the kernel's own ice and water hold heat and carry it, under the seventh law"
+ },
+ "when": "Each molecule is rigid and of the solve's own shape, and the nuclei are classical. Real water takes 0.075, and real ice 0.0270 over the same span, 160 to 220 K. The liquid's conduction misses two of its bars: its error is 13% where 10% was set, and its two halves stand 11% apart. Real water carries 0.61. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "08af4d34c89f21ac6b25b93ae9f029227ae68acc009d1bf14f53c02261f08c78"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/row/row.json"
+   },
+   "how": "the row and its bars"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a06022c9ef630b92e042e7bcaad5706893f663c8db72d751fb50e03be60f00c0"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/row5s.mjs"
+   },
+   "how": "the program that runs and reads"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7ebd239969271e9146d30b140989442bf4335491bf328d0bf4f16d3afc6cd03d"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/S5S_RESULTS.md"
+   },
+   "how": "the record of the tier"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/kernel_s5s.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.fit"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.row.program"
+   },
+   "how": "the older law's row, read by the same parts"
+  }
+ ],
+ "wrong_if": "row5s.mjs's units, run again on these bytes from other starts, read one of them past three of its errors.",
+ "numbers": [
+  {
+   "name": "the liquid's heat",
+   "value": "0.10003",
+   "unit": "kJ/mol a molecule a K"
+  },
+  {
+   "name": "the ice's heat",
+   "value": "0.05521",
+   "unit": "kJ/mol a molecule a K"
+  },
+  {
+   "name": "the liquid's conduction",
+   "value": "0.78",
+   "unit": "W/m/K"
+  },
+  {
+   "name": "its error, the liquid's",
+   "value": "0.09",
+   "unit": "W/m/K"
+  },
+  {
+   "name": "the ice's conduction",
+   "value": "1.57",
+   "unit": "W/m/K"
+  },
+  {
+   "name": "its error, the ice's",
+   "value": "0.14",
+   "unit": "W/m/K"
+  }
+ ],
+ "native": {
+  "id": "RUNS.md, R2 to R5",
+  "label": "the heats"
+ }
+}

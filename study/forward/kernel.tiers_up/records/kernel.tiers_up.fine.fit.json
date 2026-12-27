@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-27T15:30:28+00:00",
+ "found": "2026-12-27T18:29:57+00:00",
  "says": "The kernel forms its law of water from 7,837 pairs and 28,085 triples that it solved, by its own arithmetic. Of the liquid's energy the pairs leave 0.004 ± 0.007 kJ/mol a molecule open, and the triples 0.057 ± 0.043.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8"
+     "value": "7ebd239969271e9146d30b140989442bf4335491bf328d0bf4f16d3afc6cd03d"
     },
-    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/S5S_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/S5S_RESULTS.md"
    },
    "how": "the record of the tier"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "9e0f89c85e060a6872bfdf857804b7383e07f16f34a08a4a0e78eb564f3862f2"
     },
-    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/map5s.json"
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/map5s.json"
    },
    "how": "the solved rows' head"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "49358186ddd9613353f33c90067e33f2b5fc97c10c2482d1167a8d78cfc86246"
     },
-    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/map5s.bin"
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/map5s.bin"
    },
    "how": "the solved rows"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "11c5547af3b9e58af9194ce46f20555c36e044225ae3969a51289dbade2432ed"
     },
-    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/map5s.mjs"
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/map5s.mjs"
    },
    "how": "the program that forms and lays them"
   },
@@ -66,7 +66,7 @@
      "alg": "sha-256",
      "value": "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59"
     },
-    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/kernel_s5s.wasm"
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/kernel_s5s.wasm"
    },
    "how": "the module that ran"
   },

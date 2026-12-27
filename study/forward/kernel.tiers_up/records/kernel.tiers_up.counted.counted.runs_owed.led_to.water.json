@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.counted.counted.runs_owed.led_to.water",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.counted.runs_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.counted.water"
+ },
+ "because": "The question asked how much lighter the water is and how much sooner it boils, and the heard pass reads it."
+}

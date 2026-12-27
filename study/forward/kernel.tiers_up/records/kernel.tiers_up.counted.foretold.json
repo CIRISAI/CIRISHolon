@@ -1,0 +1,101 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.counted.foretold",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T18:29:57+00:00",
+ "says": "Of five numbers of the kernel's own water in counts that were foretold before any run, one came out as foretold and four did not. Missed are the liquid's density at 300 K, the heat of boiling at 300 K, the melting temperature and the liquid's heat.",
+ "about": {
+  "what": "model",
+  "name": "five numbers of the counted sheet that were foretold before any run"
+ },
+ "when": "The density falls by 2.00% where 0.8 to 1.3% was said, the heat of boiling by 8.12 kJ/mol where 5 to 6 was, the melting by 31.4 K where 15 to 30 was, and the liquid's heat by 0.0375 kJ/mol/K where 0.02 to 0.03 was. The trial behind the density stood on a stiffer liquid. The melting stands a third of its error past its range. The two heats were said with the spectrum held, and the liquid's springs soften with heat. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3138c04f1b0769dd7759c3a8e991c9f21a63f777a55cccb7a286158a7c1e2060"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/COUNTED_RESULTS.md"
+   },
+   "how": "the record of the tests' readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5e57d87449f07bca9bb79f06a7bc77c85c6e1350e9d57a36833c4165ebe1afd3"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/count5v.mjs"
+   },
+   "how": "the program that forms the two functions and runs the tests"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a6e86f76801e9c387e2b4d856e752ae1729117ebab1511d2fc26103ccd419986"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/hear5v.mjs"
+   },
+   "how": "the ear of a run"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "614b307f6b3ec115e1a802df333a5f5234977c2932bc971d40fd218cdcb51ed1"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/briefs/COUNTED.md"
+   },
+   "how": "the numbers as they were foretold"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.counted.water"
+   }
+  }
+ ],
+ "wrong_if": "The brief of an earlier commit holds other numbers than these.",
+ "numbers": [
+  {
+   "name": "free energy added to the liquid at 300 K",
+   "value": "2.985",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "liquid's density at 300 K",
+   "value": "2.00",
+   "unit": "% less"
+  },
+  {
+   "name": "heat of boiling at 300 K",
+   "value": "8.12",
+   "unit": "kJ/mol less"
+  },
+  {
+   "name": "melting temperature",
+   "value": "31.4",
+   "unit": "K lower"
+  },
+  {
+   "name": "liquid's heat",
+   "value": "0.0375",
+   "unit": "kJ/mol a K less"
+  }
+ ],
+ "native": {
+  "id": "COUNTED.md, FD1 to FD5",
+  "label": "what was foretold"
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.fine.melting",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T18:29:57+00:00",
+ "says": "The ice of the kernel's seventh law melts at 284 ± 4 K, and real ice at 273. A molecule takes 7.08 ± 0.20 kJ/mol to melt, and in real ice 6.0.",
+ "about": {
+  "what": "model",
+  "name": "where ice of the kernel's own water melts, under the seventh law"
+ },
+ "when": "Each molecule is rigid and of the solve's own shape, and the nuclei are classical. The number is taken from two readings. Fronts between ice and liquid at five temperatures give 282 ± 5 K, and none of them grows by over three of its errors, so the bar on the growing side is missed. The free energies of ice and liquid give 287 ± 6 K and were read on trial, outside the tree. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a024548ef532b53abbf33f48fdbc3139b4a91712f0349898c1db72f3aa99c9e7"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/row/melt.json"
+   },
+   "how": "the number taken and how"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "649b8cbb12a1fed98676df274004c8aaff2a3b9f8b634cd23e6940da557a3972"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/row/R6_260.json"
+   },
+   "how": "the front at 260 K"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f66ae662ffcd9a3c79598a83f580353ee581ae2cc9144375e79e37d783a659a4"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/row/R6_275.json"
+   },
+   "how": "the front at 275 K"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9069f7f9bbfb1214a00716abb3d6dd13707469dae745960c255cccbf05b5d1e8"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/row/R6_290.json"
+   },
+   "how": "the front at 290 K"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7156f9d34723ec91a875848c374385648e7f4e4584bf7c67ef1b09bbf53b8d49"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/row/R6_305.json"
+   },
+   "how": "the front at 305 K"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bd2dd10e291108834daeb96dbf294b939f677a604aa3032366264627a40d3d63"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/row/R6_320.json"
+   },
+   "how": "the front at 320 K"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7ebd239969271e9146d30b140989442bf4335491bf328d0bf4f16d3afc6cd03d"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/S5S_RESULTS.md"
+   },
+   "how": "the record of the tier"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/kernel_s5s.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.fit"
+   }
+  }
+ ],
+ "wrong_if": "Longer fronts, or the free energies read in the tree, cross over 12 K from it.",
+ "numbers": [
+  {
+   "name": "the melting temperature",
+   "value": "284",
+   "unit": "K"
+  },
+  {
+   "name": "its error",
+   "value": "4",
+   "unit": "K"
+  },
+  {
+   "name": "by the fronts",
+   "value": "282",
+   "unit": "K"
+  },
+  {
+   "name": "by the free energies",
+   "value": "287",
+   "unit": "K"
+  },
+  {
+   "name": "the heat of melting",
+   "value": "7.08",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "its error, the heat",
+   "value": "0.20",
+   "unit": "kJ/mol a molecule"
+  }
+ ],
+ "native": {
+  "id": "RUNS.md, R6 to R9",
+  "label": "the melting"
+ }
+}

@@ -1387,7 +1387,10 @@ function fine(mod) {
   const log = (f) => file("run", kernel(`s5s_runs/walks/${f}.txt`), `the walk ${f}`);
   const BASIS = "Each molecule is rigid and of the solve's own shape, and the nuclei are classical.";
   const plainOf = (x) => x.replace(/,/g, "");
-  const row = (what) => pick(told, new RegExp(`\\| ${what} \\| (\\d+) of ([\\d,]+) molecules, (\\d+) ps \\| (\\d\\.\\d+) ± (\\d\\.\\d+) \\| (-\\d+\\.\\d+) ± (\\d\\.\\d+) \\|[^|]*\\| (\\d\\.\\d+)(?:; (-\\d+\\.\\d+))? \\|`), whose);
+  const row = (what) => { const v = pick(told, new RegExp(`\\| ${what} \\| ([\\d.]+)(?: to \\d+)? \\| (\\d+) of ([\\d,]+) molecules, (\\d+) ps \\| (\\d\\.\\d+) ± (\\d\\.\\d+) \\| (-\\d+\\.\\d+) ± (\\d\\.\\d+) \\|[^|]*\\| (\\d\\.\\d+)(?:; (-\\d+\\.\\d+))? \\|`), whose); return [...v.slice(1), v[0]]; };
+  // the row, the fronts and the sides of the ice that nothing pushes, S5S_RESULTS.md's second table and what follows it
+  const line = (re) => pick(told, re, whose), own7 = (f, how) => file("run", kernel(`s5s_runs/row/${f}`), how);
+  const PLACES = (r) => `A bath holds the motion half a step off the places. The places are drawn at ${r[9]} K, and real water is told there.`;
 
   const lean = path.join(ROOT, "lean/CIRISHolon/Own.lean");
   if (fs.existsSync(lean)) statement("fine.own", { found: since(lean, TODAY), kind: "proof",
@@ -1433,11 +1436,11 @@ function fine(mod) {
     native: { id: "FINE.md, S5", label: "the walk's own" },
     use: { f12: ["premise", "How near the law of the cube's water stands to its solves, where the water goes."] } });
 
-  const w = row("liquid at 300 K"), REAL = 0.997;
+  const w = row("liquid, 300 K"), REAL = w[7];
   statement("fine.liquid", { found, about: "the liquid of the kernel's own water at 300 K, under the seventh law",
-    says: `At 300 K the liquid of the kernel's seventh law is ${(100 * (w[3] / REAL - 1)).toFixed(1)}% denser than real water: ${w[3]} ± ${w[4]} g/cm³ beside ${REAL}. The law before it ` +
-      "stood 3.5% over.",
-    when: `${BASIS} ${word(w[0])} walks of ${w[2]} ps stand behind it, each a slab of ${w[1]} molecules with two free sides, past their first 20 ps. They stand in a bath, and the whole field is looked at every second step of 5 fs. A molecule is bound by ` +
+    says: `In a bath at 300 K the liquid of the kernel's seventh law is ${(100 * (w[3] / REAL - 1)).toFixed(1)}% denser than real water: ${w[3]} ± ${w[4]} g/cm³ beside ${REAL}. The law before it ` +
+      "stood 3.4% over.",
+    when: `${BASIS} ${word(w[0])} walks of ${w[2]} ps stand behind it, each a slab of ${w[1]} molecules with two free sides, past their first 20 ps. The whole field is looked at every second step of 5 fs. ${PLACES(w)} A molecule is bound by ` +
       `${bare(w[5])} kJ/mol. Real water's numbers are from published tables, with its nuclei's motion in them. By a published rigid water made for it that motion takes 1.0 to ` +
       "1.5% off the density.",
     grounds: [...Array.from({ length: Number(w[0]) }, (_, i) => log(`w300_${i + 1}`)), res, ...run, own("rests_on", "fine.fit"), own("control", "whole.known", "the same slab and clocks on a published water")],
@@ -1447,25 +1450,36 @@ function fine(mod) {
     native: { id: "FINE.md, FS2", label: "the slab" },
     use: { f12: ["premise", "The liquid that the cube's next sheet is laid from, and how far it stands from real water."] } });
 
-  const hot = [["260", row("liquid at 260 K")], ["350", row("liquid at 350 K")], ["400", row("liquid at 400 K")]];
+  const half = row("the same at half the step");
+  statement("fine.step", { found, about: "the liquid of the kernel's own water at half the step",
+    says: `At half the step the liquid of the kernel's seventh law stands at the same density: ${half[3]} ± ${half[4]} g/cm³ beside ${w[3]} ± ${w[4]}.`,
+    when: `${BASIS} ${word(half[0]).replace(/^./, (c) => c.toUpperCase())} walks of ${half[1]} molecules and ${half[2]} ps at 2.5 fs, with the whole field at every step, stand beside ${word(w[0])} at 5 fs. ` +
+      `The baths read 300 K in both, and the places are drawn at ${half[9]} K and at ${w[9]} K.`,
+    grounds: [...Array.from({ length: Number(half[0]) }, (_, i) => log(`x300_${i + 9}`)), res, ...run, own("rests_on", "fine.liquid", "the walks at 5 fs")],
+    wrong_if: "walk5s.mjs, run again on these bytes at 2.5 fs from other starts, reads another density by three of these errors.",
+    numbers: [num("density at half the step", half[3], "g/cm³", half[0]), num("its error", half[4], "g/cm³"), num("energy at half the step", half[5], "kJ/mol a molecule", half[0])],
+    native: { id: "FINE.md, B14", label: "the step" },
+    use: { f12: ["background", "The step of the walk does not make the density that the cube's sheet is laid from."] } });
+
+  const hot = [["260", row("liquid, 260 K")], ["350", row("liquid, 350 K")], ["400", row("liquid, 400 K")]];
   statement("fine.warmer", { found, about: "the liquid of the kernel's own water from 260 to 400 K, under the seventh law",
-    says: `The liquid of the kernel's seventh law reads ${hot.map(([k, r]) => `${r[3]} g/cm³ at ${k} K`).join(", ").replace(/, ([^,]*)$/, " and $1")}. Real water has ` +
+    says: `The liquid of the kernel's seventh law reads ${hot.map(([k, r]) => `${r[3]} g/cm³ in a bath at ${k} K`).join(", ").replace(/, ([^,]*)$/, " and $1")}. Real water has ` +
       `${hot.map(([, r]) => r[7]).join(", ").replace(/, ([^,]*)$/, " and $1")}.`,
     when: `${BASIS} Each is the mean of ${word(hot[0][1][0])} slabs of ${hot[0][1][1]} molecules past their first 20 ps, of ${hot[0][1][2]} ps at 260 K and ${hot[1][1][2]} ps at the others. ` +
-      `The errors are ${hot.map(([, r]) => r[4]).join(", ").replace(/, ([^,]*)$/, " and $1")}.`,
+      `The errors are ${hot.map(([, r]) => r[4]).join(", ").replace(/, ([^,]*)$/, " and $1")}. The places are drawn at ${hot.map(([, r]) => r[9]).join(", ").replace(/, ([^,]*)$/, " and $1")} K, and real water is told there.`,
     grounds: [...["w260", "w350", "w400"].flatMap((g, i) => Array.from({ length: Number(hot[i][1][0]) }, (_, k) => log(`${g}_${k + 1}`))), res, ...run, own("rests_on", "fine.fit")],
     wrong_if: "walk5s.mjs, run again on these bytes from other starts, reads one of them past three of its errors.",
     numbers: hot.flatMap(([k, r]) => [num(`density at ${k} K`, r[3], "g/cm³", r[0]), num(`its error at ${k} K`, r[4], "g/cm³"), num(`real water at ${k} K`, r[7], "g/cm³")]),
     native: { id: "FINE.md, FS3", label: "the other temperatures" },
     use: { f12: ["premise", "How the cube's liquid swells as it warms, from its own molecules."] } });
 
-  const ice = row("ice at 240 K"), rest = pick(told, /\| ice at rest \| [^|]* \| (\d\.\d+) \| (-\d+\.\d+) \|[^|]*\| (\d\.\d+); (-\d+\.\d+) \|/, whose);
+  const ice = row("ice, 240 K"), rest = pick(told, /\| ice at rest \| 0 \| [^|]* \| (\d\.\d+) \| (-\d+\.\d+) \|[^|]*\| (\d\.\d+); (-\d+\.\d+) \|/, whose);
   statement("fine.ice", { found, about: "ice of the kernel's own water at 240 K and at rest, under the seventh law",
-    says: `The ice of the kernel's seventh law stands at 240 K at ${ice[3]} g/cm³, where real ice has ${ice[7]}. At rest it has ${rest[0]}, and real ice ${rest[2]}. It is lighter than ` +
+    says: `In a bath at 240 K the ice of the kernel's seventh law stands at ${ice[3]} g/cm³, where real ice has ${ice[7]}. At rest it has ${rest[0]}, and real ice ${rest[2]}. It is lighter than ` +
       "the law's own liquid at both.",
     when: `${BASIS} ${word(ice[0]).replace(/^./, (c) => c.toUpperCase())} columns of ${ice[1]} molecules with two free ends stand ${ice[2]} ps at 240 K, each at a width of its own. A column twice as tall takes off what the free ends pull, and the ice is told at the width where nothing ` +
       `pushes on its sides. It is bound by ${bare(ice[5])} kJ/mol a molecule. The ice at rest is the inside of ` +
-      `a column at five sides, at 1 K, bound by ${bare(rest[1])}. No melting point is read.`,
+      `a column at five sides, at 1 K, bound by ${bare(rest[1])}.`,
     grounds: [...["i240w219_1", "i240w221_1", "i240w223_1", "i240w221t_1"].map(log), file("run", kernel("s5s_runs/out/cold.txt"), "the sides of the ice at rest"), res, ...run, own("rests_on", "fine.fit"),
       own("mentions", "whole.ice", "the ice of the law before it")],
     wrong_if: "walk5s.mjs --ice, run again on these bytes, melts at 240 K within 50 ps, or grow5s.mjs --cold reads another least.",
@@ -1473,6 +1487,40 @@ function fine(mod) {
       num("density at rest", rest[0], "g/cm³"), num("energy at rest", rest[1], "kJ/mol a molecule"), num("real ice at rest", rest[2], "g/cm³"), num("real ice's energy at rest", rest[3], "kJ/mol a molecule")],
     native: { id: "FINE.md, FS4 and FS5", label: "the ice" },
     use: { f12: ["premise", "The cube's ice floats on its own liquid, as real ice does."] } });
+
+  const [side, sideE, dense, denseE, K, KE, TK, realRho, realK, K60] = line(/pushing on its sides: ([\d.]+) ± ([\d.]+) Å, ([\d.]+) ± ([\d.]+) g\/cm³ and ([\d.]+) ± ([\d.]+) GPa at (\d+) K, where real ice has ([\d.]+) g\/cm³ and ([\d.]+) GPa\. At 60 K law 7's has ([\d.]+)/);
+  statement("fine.warm_ice", { found, about: "how stiff ice of the kernel's own water is near its melting",
+    says: `Near its melting the ice of the kernel's seventh law is as stiff as real ice: ${K} ± ${KE} GPa at ${TK} K beside ${realK}. At 60 K it has ${K60}.`,
+    when: `${BASIS} Ten columns of 600 and of 1,200 molecules stand 50 ps in a bath at 240 K, at five sides in two heights, and what the free ends pull is taken off at each side. With nothing pushing on its sides the ice ` +
+      `has ${dense} ± ${denseE} g/cm³ and real ice ${realRho}. Real ice's numbers are the published equation's of 2006 (IAPWS).`,
+    grounds: [own7("R1w.json", "the ten columns read together"), file("run", kernel("row5s.mjs"), "the program that walks and reads them"), res, wasm, own("rests_on", "fine.fit"), own("mentions", "fine.ice")],
+    wrong_if: "row5s.mjs R1w, run again on these bytes from other starts, reads another stiffness by three of these errors.",
+    numbers: [num("stiffness", K, "GPa"), num("its error", KE, "GPa"), num("real ice's stiffness", realK, "GPa"), num("density with nothing pushing", dense, "g/cm³"), num("its error, the density", denseE, "g/cm³")],
+    native: { id: "FINE.md, B14", label: "R1w" },
+    use: { f12: ["premise", "How far the cube's ice gives way where a pressure or the nuclei's motion pushes it."] } });
+
+  const [Tm, TmE, realTm] = line(/Ice melts at (\d+) ± (\d+) K, and real ice at (\d+)\./), [front, frontE] = line(/The fronts give (\d+) ± (\d+) K/), [free, freeE] = line(/The free energies give (\d+) ± (\d+) K on trial/);
+  const [ell, ellE] = line(/\| R9 the heat of melting \| ([\d.]+) ± ([\d.]+) kJ\/mol \|/);
+  statement("fine.melting", { found, about: "where ice of the kernel's own water melts, under the seventh law",
+    says: `The ice of the kernel's seventh law melts at ${Tm} ± ${TmE} K, and real ice at ${realTm}. A molecule takes ${ell} ± ${ellE} kJ/mol to melt, and in real ice 6.0.`,
+    when: `${BASIS} The number is taken from two readings. Fronts between ice and liquid at five temperatures give ${front} ± ${frontE} K, and none of them grows by over three of its errors, so the bar on the growing side is missed. ` +
+      `The free energies of ice and liquid give ${free} ± ${freeE} K and were read on trial, outside the tree.`,
+    grounds: [own7("melt.json", "the number taken and how"), ...[260, 275, 290, 305, 320].map((T) => own7(`R6_${T}.json`, `the front at ${T} K`)), res, wasm, own("rests_on", "fine.fit")],
+    wrong_if: "Longer fronts, or the free energies read in the tree, cross over 12 K from it.",
+    numbers: [num("the melting temperature", Tm, "K"), num("its error", TmE, "K"), num("by the fronts", front, "K"), num("by the free energies", free, "K"), num("the heat of melting", ell, "kJ/mol a molecule"), num("its error, the heat", ellE, "kJ/mol a molecule")],
+    native: { id: "RUNS.md, R6 to R9", label: "the melting" },
+    use: { f12: ["premise", "The place where the cube's own ice and water balance."] } });
+
+  const [cs, csE] = line(/\| R2 ice's heat, 160 to 220 K \| ([\d.]+) ± ([\d.]+) kJ\/mol\/K/), [cl, clE] = line(/\| R3 the liquid's heat at 300 K \| ([\d.]+) ± ([\d.]+) kJ\/mol\/K/);
+  const [aL, aLE, kL, kLE] = line(/\| R4 heat spreads in the liquid at 309 K \| ([\d.]+) ± ([\d.]+) Å²\/ps, ([\d.]+) ± ([\d.]+) W\/m\/K/), [aS, aSE, kS, kSE] = line(/\| R5 heat spreads in ice at 192 K \| ([\d.]+) ± ([\d.]+) Å²\/ps, ([\d.]+) ± ([\d.]+) W\/m\/K/);
+  statement("fine.heats", { found, about: "how the kernel's own ice and water hold heat and carry it, under the seventh law",
+    says: `A molecule of the kernel's own water takes ${cl} ± ${clE} kJ/mol to warm by a degree at 300 K and one of its ice ${cs} ± ${csE}. The liquid carries heat at ${kL} ± ${kLE} W/m/K and the ice at ${kS} ± ${kSE}.`,
+    when: `${BASIS} Real water takes 0.075, and real ice 0.0270 over the same span, 160 to 220 K. The liquid's conduction misses two of its bars: its error is 13% where 10% was set, and its two halves stand 11% apart. Real water carries 0.61.`,
+    grounds: [own7("row.json", "the row and its bars"), file("run", kernel("row5s.mjs"), "the program that runs and reads"), res, wasm, own("rests_on", "fine.fit"), own("control", "row.program", "the older law's row, read by the same parts")],
+    wrong_if: "row5s.mjs's units, run again on these bytes from other starts, read one of them past three of its errors.",
+    numbers: [num("the liquid's heat", cl, "kJ/mol a molecule a K"), num("the ice's heat", cs, "kJ/mol a molecule a K"), num("the liquid's conduction", kL, "W/m/K"), num("its error, the liquid's", kLE, "W/m/K"), num("the ice's conduction", kS, "W/m/K"), num("its error, the ice's", kSE, "W/m/K")],
+    native: { id: "RUNS.md, R2 to R5", label: "the heats" },
+    use: { f12: ["premise", "What the cube's flow is handed in place of six typed numbers."] } });
 
   const [lo, hi, from, to] = pick(told, /Steam's second virial coefficient by the same pair is ([\d.]+) to ([\d.]+)% weaker than real steam's from (\d+) to (\d+) K/, whose);
   const at = (k) => { const col = ["400", "450", "500", "600", "700", "800"].indexOf(k), cells = (h) => pick(told, new RegExp(`\\| ${h} \\| ([^\\n]*?) \\|(?= \\|)`), whose)[0].split(" | "); return [cells("law 7, cm³/mol")[col].split(" ± ")[0], cells("real steam")[col]]; };
@@ -3265,16 +3313,43 @@ function sheet(mod) {
   statement("sheet.runs_owed", { found, kind: "question", about: "the cube's sheet and its flow's numbers from the kernel's own water",
     says: "Where do the kernel's own ice, water and steam stand with each other, and what do they conduct and hold, by its " +
       "own walk?",
-    when: "The runs are due under the law that joins the wider space of the electrons with the third water, and none is " +
-      "made. The page's cube stands on published water until they are.",
+    when: "It was asked when the chain stood and no run of it was made. The page's cube stands on published water.",
     grounds: [own("rests_on", "sheet.known", "the program on a known water"), own("rests_on", "sheet.flow", "the flow on a laid sheet"),
       own("mentions", "grown.bench_owed", "the row of the same molecules"), file("source", kernel("briefs/SHEET.md"), "the runs by name")]
       .filter(Boolean),
     wrong_if: "A record holds the sheet of the kernel's own water with its errors.",
-    decided_by: "press5v.mjs's fourteen units under the joined law after its row, sheet5v's file from them, and sheetgate5v.mjs on it.",
+    decided_by: "press5v.mjs's units under a law of the kernel's own after its row, sheet5v's file from them, and sheetgate5v.mjs on it.",
     native: { id: "SHEET.md, W1 to W4", label: "the runs" },
     use: { f12: ["limit", "Until the runs are made the page's cube has published water under it."] } });
   link("sheet.known", "led_to", "sheet.runs_owed", "The program gives a known water back, and the kernel's own is next.");
+
+  // the pass under law 7: S5V_RESULTS.md's own words of it
+  const pass = (f, how) => file("run", kernel(`s5s_runs/press/${f}`), how), law7 = [pass("readings.json", "the readings joined"), pass("sheet5v.json", "the function and the water's own numbers"),
+    file("run", kernel("press5v.mjs"), "the program that walks and joins them"), res, own("rests_on", "fine.fit", "the law"), own("rests_on", "sheet.known", "the program on a known water")];
+  const [rho, rhoE, real] = pick(text, /Law 7's water is a liquid at 300 K and one atmosphere, ([\d.]+) ± ([\d.]+) g\/cm³, and real water has ([\d.]+)\./, whose);
+  const [boil, boilE, realB] = pick(text, /It boils at ([\d.]+) ± ([\d.]+) K, real water at ([\d.]+)\./, whose);
+  const [readings, over, left7] = pick(text, /Of (\d+) readings (\d+) stand over 3 errors from it, and a reading left out is missed by ([\d.]+) of its errors/, whose);
+  statement("sheet.water", { found, about: "the sheet of the kernel's own water, its nuclei classical, under the seventh law",
+    says: `On the sheet laid from its own walk the kernel's water is a liquid at 300 K and one atmosphere, with ${rho} ± ${rhoE} g/cm³, and it boils at ${boil} ± ${boilE} K. Real water has ${real} and boils at ${realB}.`,
+    when: `The law is formed from the kernel's own solves, and no number of real water is read. The molecules are rigid and the nuclei are classical. One function of 80 numbers goes through ${readings} readings of walks from 100 to 750 K. ` +
+      `${word(over).replace(/^./, (c) => c.toUpperCase())} of them stand over three errors from it, and a reading left out is missed by ${left7} of its errors. Between steam and the liquid the function is held by a rule that was made after the readings were seen.`,
+    grounds: [...law7, own("rests_on", "fine.melting", "where its ice is tied")],
+    wrong_if: "Boxes walked again on these bytes at one atmosphere, or a second function through the same readings, put the liquid's density off by over three of its errors.",
+    numbers: [num("density at 300 K", rho, "g/cm³"), num("its error", rhoE, "g/cm³"), num("real water's density", real, "g/cm³"), num("the boiling temperature", boil, "K"), num("its error, the boiling", boilE, "K"), num("real water's boiling temperature", realB, "K")],
+    native: { id: "S5V_RESULTS.md, the sheet of the kernel's own water", label: "the classical sheet" },
+    use: { f12: ["premise", "A cube of water can stand on the kernel's own molecules from the hadron up."] } });
+
+  const [tc, tcE, pc, pcE, rc, rcE, rt, rp, rr] = pick(text, /The critical point\*\* stands at ([\d.]+) ± ([\d.]+) K, ([\d.]+) ± ([\d.]+) MPa and ([\d.]+) ± ([\d.]+) g\/cm³\. Real water has ([\d.]+), ([\d.]+) and ([\d.]+)\./, whose);
+  statement("sheet.critical", { found, about: "the critical point of the kernel's own water, under the seventh law",
+    says: `The liquid and the steam of the kernel's own water become one at ${tc} ± ${tcE} K and ${pc} ± ${pcE} MPa. In real water they do at ${rt} K and ${rp} MPa.`,
+    when: "It is the place of the function that goes through the walks, and no walk stands on it: at 694 K no box lies between 0.226 and 0.397 g/cm³. The nuclei are classical. It is the least known number of the sheet.",
+    grounds: [...law7], wrong_if: "Boxes walked between 0.23 and 0.39 g/cm³ and 640 to 700 K move it by over three of its errors.",
+    numbers: [num("the critical temperature", tc, "K"), num("its error", tcE, "K"), num("real water's", rt, "K"), num("the critical pressure", pc, "MPa"), num("its error, the pressure", pcE, "MPa"), num("real water's pressure", rp, "MPa"),
+      num("the critical density", rc, "g/cm³"), num("its error, the density", rcE, "g/cm³"), num("real water's density there", rr, "g/cm³")],
+    native: { id: "S5V_RESULTS.md, the critical point", label: "the critical point" },
+    use: { f12: ["limit", "The hot end of the cube's own water is its least sure part."] } });
+  link("sheet.runs_owed", "led_to", "sheet.water", "The question asked where the kernel's own ice, water and steam stand with each other, and the pass under the seventh law reads it.", "sheet");
+  link("fine.liquid", "led_to", "sheet.water", "The law whose slabs were read at five baths is read at every place a sheet needs.", "sheet");
 }
 
 // ================================================================ the cube's sheet in counts: hear5v.mjs and count5v.mjs
@@ -3310,15 +3385,15 @@ function countedSheet(program) {
     native: { id: "COUNTED.md, D0", label: "the ear" },
     use: { f12: ["premise", "The sheet of the cube and what the nuclei's motion adds to it come from one and the same walk."] } });
 
-  const [push, energy] = pick(text, /the pushes within ([\d.]+)e-10 MPa, the energies within [\d.]+e-12 kJ\/mol; ten sets with 0\.3% of scatter and a wild row: [\d.]+ MPa and ([\d.]+) kJ\/mol/, whose);
-  const [rough] = pick(text, /ten sets with 0\.3% of scatter and a wild row: ([\d.]+) MPa/, whose), [fine] = pick(text, /the energies within ([\d.]+)e-12 kJ\/mol/, whose);
-  const [meet, under] = pick(text, /within ([\d.]+)e-12 K of the functions' crossing, ([\d.]+) K under the classical front/, whose);
+  const [push, fine, rough, energy] = pick(text, /the pushes within ([\d.]+e-\d+) MPa, the energies within ([\d.]+e-\d+) kJ\/mol; ten sets with 0\.3% of scatter and a wild row: ([\d.]+) MPa and ([\d.]+) kJ\/mol/, whose);
+  const [meet, under] = pick(text, /within ([\d.]+e-\d+) K of the functions' crossing, ([\d.]+) K under the classical front/, whose);
+  const [chill, springs] = pick(text, /a liquid of springs at (\d+) K, a fifth under its rows, within ([\d.]+)%/, whose);
   statement("counted.known", { found, about: "the program that moves the cube's sheet by the nuclei's motion, on an answer that is known",
-    says: `From rows whose answer is declared the program gives the added push back within ${plain(Number(push) * 1e-10)} MPa and the ` +
-      `added energy within ${plain(Number(fine) * 1e-12)} kJ/mol. It finds the place where ice and liquid balance ${under} K under the ` +
-      `classical one, where the declared functions cross, within ${plain(Number(meet) * 1e-12)} K.`,
+    says: `From rows whose answer is declared the program gives the added push back within ${plain(Number(push))} MPa and the ` +
+      `added energy within ${plain(Number(fine))} kJ/mol. It finds the place where ice and liquid balance ${under} K under the ` +
+      `classical one, where the declared functions cross, within ${plain(Number(meet))} K.`,
     when: `With a scatter of 0.3% and one wild row, ten sets come back within ${rough} MPa and ${energy} kJ/mol, root mean square. The ` +
-      "rows are drawn from functions of the program's own form, so the test holds the arithmetic and not the form.",
+      `rows are drawn from functions of the program's own form. A liquid of other springs is held within ${springs}% at ${chill} K, a fifth under its coldest row.`,
     grounds: [...run, own("control", "counted.plants")],
     wrong_if: "node count5v.mjs test, run again, reads one of D1 to D4 past its bar.",
     numbers: [num("the push given back, with the scatter", rough, "MPa rms"), num("the energy given back, with the scatter", energy, "kJ/mol rms"),
@@ -3326,11 +3401,70 @@ function countedSheet(program) {
     native: { id: "COUNTED.md, D1 to D3", label: "the functions" },
     use: { f12: ["premise", "The density, the boiling and the melting of the cube's water move together by one function, and by its slopes."] } });
 
+  // the pass under law 7, moved by its own count: COUNTED_RESULTS.md's table and its two rows of what was foretold
+  const pass = (f, how) => file("run", kernel(`s5s_runs/press/${f}`), how), moved = [pass("counted/readings_counted.json", "the readings moved by the count"), pass("counted/sheet5v.json", "the function and the counted water's numbers"), ...run,
+    own("rests_on", "sheet.water", "the classical sheet"), own("rests_on", "counted.known", "the program on a known answer"), own("rests_on", "motion.counts", "the count itself")];
+  const cells3 = (what) => { const v = pick(text, new RegExp(`\\| ${what} \\| ([\\d.,]+)(?: ± ([\\d.]+))? \\| ([\\d.,]+)(?: ± ([\\d.]+))? \\| ([\\d.,]+) \\|`), whose); return v.map((x) => x?.replace(/,/g, "")); };
+  const d3 = cells3("at 300 K"), b3 = cells3("it boils at one atmosphere, K"), m3 = cells3("ice melts, K"), i3 = cells3("ice where it melts, g/cm³"), h3 = cells3("its heat of boiling at 300 K, kJ/mol");
+  const [iceCount, icePath, icePathE] = pick(text, /At 240 K the count takes ([\d.]+)% off the density of its ice where nothing pushes\. Published path integrals of that model take ([\d.]+) ± ([\d.]+)% off/, whose);
+  const TOO = `The count takes too much: on the ice of a published rigid water it takes ${iceCount}% off the density where published path integrals take ${icePath} ± ${icePathE}%. The structure's own answer to it is left out.`;
+  statement("counted.water", { found, about: "the sheet of the kernel's own water with its nuclei's motion held in counts",
+    says: `With the motion of its nuclei held in counts the kernel's own water has ${d3[2]} ± ${d3[3]} g/cm³ at 300 K and one atmosphere and boils at ${b3[2]} ± ${b3[3]} K. With classical nuclei it has ${d3[0]} and boils at ${b3[0]}, and real water has ${d3[4]} and boils at ${b3[4]}.`,
+    when: `The law is formed from the kernel's own solves, and no number of real water is read. The molecules are rigid. ${TOO} So the column is neither a match with real water nor a miss.`,
+    grounds: [...moved, own("mentions", "counted.heard", "the ear")],
+    wrong_if: "count5v.mjs readings, run again on the pass, or a second function through its heard rows, moves the density by over three of its errors.",
+    numbers: [num("density at 300 K, counted", d3[2], "g/cm³"), num("its error", d3[3], "g/cm³"), num("the same, classical", d3[0], "g/cm³"), num("real water's density", d3[4], "g/cm³"), num("the boiling temperature, counted", b3[2], "K"), num("the same, classical", b3[0], "K"),
+      num("real water's boiling temperature", b3[4], "K"), num("the heat of boiling at 300 K, counted", h3[2], "kJ/mol"), num("the same, classical", h3[0], "kJ/mol"), num("real water's heat of boiling", h3[4], "kJ/mol")],
+    native: { id: "COUNTED.md, FD1 to FD3", label: "the counted sheet" },
+    use: { f12: ["premise", "The cube's own water with the largest thing left out of its walk put back by a first reckoning."] } });
+
+  const [share, gap] = pick(text, /With the control's share of that push, 2\.8 of 3\.7, it stands at ([\d.]+), ([\d.]+)% under real ice, and that much is open/, whose);
+  statement("counted.ice", { found, about: "ice of the kernel's own water with its nuclei's motion held in counts",
+    says: `In counts the ice of the kernel's own water melts at ${m3[2]} ± ${m3[3]} K with ${i3[2]} ± ${i3[3]} g/cm³. With classical nuclei it melts at ${m3[0]} ± ${m3[1]} K with ${i3[0]}, and real ice at ${m3[4]} K with ${i3[4]}.`,
+    when: `The counted ice is too light. ${TOO} With that share of the push the ice would stand at ${share}, ${gap}% under real ice, and what makes that is open.`,
+    grounds: [...moved, own("rests_on", "fine.warm_ice", "how stiff the ice is"), own("rests_on", "fine.melting", "the classical melting")],
+    wrong_if: "A ring of copies walked on the same law reads as light an ice.",
+    numbers: [num("the melting temperature, counted", m3[2], "K"), num("its error", m3[3], "K"), num("the same, classical", m3[0], "K"), num("real ice's", m3[4], "K"), num("density where it melts, counted", i3[2], "g/cm³"), num("its error, the density", i3[3], "g/cm³"), num("the same density, classical", i3[0], "g/cm³"), num("real ice's density", i3[4], "g/cm³")],
+    native: { id: "COUNTED.md, FD4", label: "the counted ice" },
+    use: { f12: ["limit", "The cube's ice in counts floats too high until the structure's own answer is read."] } });
+
+  const g3 = cells3("ice's expansion, 99 to 265 K, 1e-4 a K");
+  statement("counted.ice_growth", { found, about: "how much ice of the kernel's own water grows with heat",
+    says: `The ice of the kernel's own water grows more with heat than real ice, with its nuclei classical and with their motion in counts: by ${g3[0]} and ${g3[2]} parts in 10,000 a degree from 99 to 265 K, where real ice grows by ${g3[4]}.`,
+    when: `The law is formed from the kernel's own solves, and no number of real water is read. The number is of the volume, and each is a mean over the span. ${TOO} Real ice's is the published equation's of 2006 (IAPWS). What makes the ice grow by more is open.`,
+    grounds: [...moved, pass("W4.json", "the cells' rise at three temperatures"), pass("W4_warm.json", "the same at two more"), own("rests_on", "fine.fit", "the law")],
+    wrong_if: "press5v.mjs W4, run again on these bytes from other starts, reads a growth within three of these errors of real ice's.",
+    numbers: [num("growth a degree, classical", g3[0], "1e-4 a K"), num("its error", g3[1], "1e-4 a K"), num("the same, counted", g3[2], "1e-4 a K"), num("its error, the counted", g3[3], "1e-4 a K"), num("real ice's", g3[4], "1e-4 a K")],
+    native: { id: "SHEET.md, W4", label: "ice's growth" },
+    use: { f12: ["limit", "The cube's own ice is too light by more the warmer it is."] } });
+
+  const fd = (n) => pick(text, new RegExp(`\\| FD${n} [^|]*\\| ([^|]*?) \\| [^|]*\\| ([\\d.]+) ± ([\\d.]+)([^|]*) \\|`), whose), F = [1, 2, 3, 4, 5].map(fd), miss = [1, 2, 3, 4, 5].filter((n) => /: \*\*missed\*\*/.test(F[n - 1][3])), hit = [1, 2, 3, 4, 5].filter((n) => !miss.includes(n));
+  const WHAT = ["the free energy added to the liquid at 300 K", "the liquid's density at 300 K", "the heat of boiling at 300 K", "the melting temperature", "the liquid's heat"];
+  statement("counted.foretold", { found, about: "five numbers of the counted sheet that were foretold before any run",
+    says: `Of five numbers of the kernel's own water in counts that were foretold before any run, ${word(hit.length)} came out as foretold and ${word(miss.length)} did not. Missed are ${list(miss.map((n) => WHAT[n - 1]))}.`,
+    when: `The density falls by ${F[1][1]}% where ${F[1][0].replace(" less", "")} was said, the heat of boiling by ${F[2][1]} kJ/mol where ${F[2][0].replace(" less", "")} was, the melting by ${F[3][1]} K where ${F[3][0].replace(" K lower", "")} was, and the liquid's heat by ${F[4][1]} kJ/mol/K where ${F[4][0].replace(" less", "")} was. ` +
+      "The trial behind the density stood on a stiffer liquid. The melting stands a third of its error past its range. The two heats were said with the spectrum held, and the liquid's springs soften with heat.",
+    grounds: [...run, file("source", kernel("briefs/COUNTED.md"), "the numbers as they were foretold"), own("rests_on", "counted.water")],
+    wrong_if: "The brief of an earlier commit holds other numbers than these.",
+    numbers: F.map((f, k) => num(WHAT[k].replace(/^the /, ""), f[1], ["kJ/mol", "% less", "kJ/mol less", "K lower", "kJ/mol a K less"][k])),
+    native: { id: "COUNTED.md, FD1 to FD5", label: "what was foretold" },
+    use: { f12: ["background", "How well the size of the nuclei's part could be said before the walks were heard."] } });
+
+  statement("counted.ring_owed", { found, kind: "question", about: "the kernel's own water when its structure gives way to its nuclei's motion",
+    says: "How dense is the kernel's own water, and how dense its ice, when the structure of each gives way to the motion of its nuclei?",
+    when: "The count is of springs at the classical walk's own spectrum. Copies of every nucleus joined in a ring read what it leaves out. On trial such a ring reads the ice of a published water as light as published path integrals do, and none is in the kernel.",
+    grounds: [own("rests_on", "counted.water", "the counted sheet"), own("rests_on", "counted.ice", "the counted ice"), file("source", kernel(whose), "the count on a published water")],
+    wrong_if: "A record holds the density of the kernel's own water by a ring of copies, with its error.",
+    decided_by: "Walks of law 7's liquid at 300 K and of its ice at 240 K with four and with eight joined copies of every nucleus, by a pass of the kernel's own.",
+    native: { id: "COUNTED_RESULTS.md, its limits", label: "the ring" },
+    use: { f12: ["limit", "The largest thing still open between the kernel's own water and real water."] } });
+  link("counted.water", "led_to", "counted.ring_owed", "The count is known to take too much, and the ring reads by how much.", "counted");
+  link("counted.ice_growth", "led_to", "counted.ring_owed", "Part of the growth is the nuclei's, and the ring reads that part on the ice itself.", "counted");
+
   statement("counted.runs_owed", { found, kind: "question", about: "the cube's own water with its nuclei's motion held in counts",
     says: "How much lighter is the kernel's water, and how much sooner does it boil and melt, once the motion of its nuclei is held " +
       "in counts at every place its sheet is laid from?",
-    when: "The runs are due under law 7, in which every molecule answers, near and far. The two short trials that ran the line from " +
-      "end to end are no reading of water. The structure's own answer to the count is not in it.",
+    when: "It was asked when the program stood and no full pass was heard. The structure's own answer to the count is not in it.",
     grounds: [own("rests_on", "counted.known", "the program on a known answer"), own("rests_on", "counted.heard", "the ear"),
       own("mentions", "sheet.runs_owed", "the same runs, for the classical sheet"), file("source", kernel("briefs/COUNTED.md"), "the runs by name")],
     wrong_if: "A record holds the counted sheet of the kernel's own water with its errors.",
@@ -3338,6 +3472,8 @@ function countedSheet(program) {
     native: { id: "COUNTED.md, FD1 to FD5", label: "the runs" },
     use: { f12: ["limit", "Until the runs are made the cube's own water is classical in its nuclei."] } });
   link("counted.known", "led_to", "counted.runs_owed", "The program gives a declared answer back, and the kernel's own water is next.");
+  link("counted.runs_owed", "led_to", "counted.water", "The question asked how much lighter the water is and how much sooner it boils, and the heard pass reads it.", "counted");
+  link("counted.runs_owed", "led_to", "counted.ice", "The question asked how much sooner the ice melts, and the heard pass reads it.", "counted");
 }
 
 // ---- the cells' own clock and size (S5h): what a cube of water costs once its slow parts wait and a like direction is held once

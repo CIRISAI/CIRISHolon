@@ -37,7 +37,8 @@ unless its row says otherwise.
   warnings of unused names in earlier files and none in `spread5g.rs`.
 - `pin5g` writes `pins5g.json`: 63,433 bytes, 277 records of 6 scripts, sha256
   `4a9f245d573e6c5710edcf15d2becb160a39afc96e519d76d0cd642f7a3c9564`. Its `refuse` meets the codes
-  0, 1, 2, 3, 4, 5, 6 and 8. The file is the building line's to commit and is left out of this branch.
+  0, 1, 2, 3, 4, 5, 6 and 8. The tier's `pins5g.json` is the building line's to commit. This machine's copy is kept
+  as `a/setup/pins5g_machine12.json`, for a comparison by bytes.
 - The test `kernel5g_ref` passes 6 of 6: (a) the pins are the referee's by bits; (b) 6,180 words by whole numbers,
   and of 360,000 draws the four counts stand -3.00, -1.53, -0.13 and +1.32 errors off; (c) the two series within
   1.7e-16 of the host's to 1 rad; (d) a spring's width within 5.9e-13 of its closed form, the quantum from 0.001
@@ -214,4 +215,4 @@ Every ratio stands under the brief's 2.2. The classical walk here reads the two 
 ## Not done
 - Real water is not set beside these numbers by this line.
 - No second seed of the ice is walked: A3's and A5's errors are of blocks of 10 ps of one walk a side.
-- `pins5g.json` as this machine's referee writes it is not committed: it is the building line's file.
+- The tier's `engine/kernel/pins5g.json` is not written by this branch: it is the building line's file.

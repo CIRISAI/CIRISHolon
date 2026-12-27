@@ -1,1 +1,3 @@
 W4: 13c20000 is the book's page, record 7 the law's; T0 610 K, scale 1
+W4 100.0 K: the cells inside 7.8010 ± 0.0006 Å apart at 100.3 K
+W4 100.0 K: the count adds 9.867 ± 0.008 kJ/mol to the free energy, 17.041 ± 0.016 at first order, 14.317 ± 0.014 to the energy with the spectrum held, -0.03597 ± 0.00008 kJ/mol/K to its heat; 8 parts, 360 molecules named, 40.00 ps

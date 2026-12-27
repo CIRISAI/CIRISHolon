@@ -28,3 +28,7 @@
 14:38:02 R6:320 begins, process 26521
 14:39:19 R3:5:0 is read
 14:39:19 W4 begins, process 26681
+14:42:35 R3:5:1 is read
+14:42:35 R4 begins, process 27178
+14:46:24 W2:570 is read
+14:46:24 R5 begins, process 27654

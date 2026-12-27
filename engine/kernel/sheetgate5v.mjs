@@ -295,7 +295,7 @@ function V5(name, dir, say) {
   // `more` K for each Pa over it
   const under = (V, two, t, more = 0) => { const v = [...V.T.keys()].filter((c) => V.ST[c] !== 0 && Math.abs((V.PT[c] / MEDIUM) - 1) < 0.02 && two(c, V)); return [v.length, Math.max(0, ...v.map((c) => Math.abs(V.T[c] - t - (more * (V.PT[c] - MEDIUM)))))]; };
   const rise = 1 / (balance(own.fluid, boils + 0.5).p - balance(own.fluid, boils - 0.5).p);
-  let mixed = 0, off = 0, back = 0;
+  let mixed = 0, off = 0, back = 0, nb = 0, xb = 0;
   const f = scene(mod, dir, own, { size: 1, faces: '111110', T: tm + 15, Tf: cold, heat: 2e10, most: 600,
     end: (o) => { const [n, x] = under(o.V, (c, V) => V.XI[c] > 0.01 && V.XI[c] < 0.99, melts); mixed += n; off = Math.max(off, x); back = Math.max(back, o.before - o.ice); return o.ice > 0.9999; } });
   if (!(f.ice > 0.9999)) bad(`after ${f.time.toFixed(0)} s only ${pct(f.ice)} of the pool is ice`);
@@ -303,7 +303,8 @@ function V5(name, dir, say) {
   if (!(back <= 1e-6)) bad(`the ice fell by ${sci(back)} between two records`);
   if (!(f.tLow > cold - 1)) bad(`the ice stands at ${f.tLow} K, its faces at ${cold} K`);
   const steam = (o) => o.steam > 0.01, hotly = { faces: '000010', T: Math.round(boils - 23), Tf: hot, end: steam };
-  const b = scene(mod, dir, own, { size: 1, heat: 2e10, most: 2000, ...hotly }), [nb, xb] = under(b.V, (c, V) => V.XV[c] > 0.01 && V.XV[c] < 1.0, boils, rise);
+  const b = scene(mod, dir, own, { size: 1, heat: 2e10, most: 2000, ...hotly,
+    end: (o) => { const [n, x] = under(o.V, (c, V) => V.XV[c] > 0.01 && V.XV[c] < 1.0, boils, rise); nb += n; xb = Math.max(xb, x); return steam(o); } });
   if (!(b.steam > 0.01) || !nb || !(xb <= 0.2)) bad(`after ${b.time.toFixed(0)} s ${pct(b.steam)} is steam, ${nb} composites of it with liquid under 3 MPa, the farthest ${xb.toFixed(2)} K from the functions' ${boils} K`);
   const s = scene(mod, dir, own, { size: 0.02, heat: 4e8, most: 60, ...hotly }), low = s.layers[0];
   if (!(low.steam > 0.03) || !(low.T < hot)) bad(`in the small box the floor's layer is ${pct(low.steam)} steam at ${low.T} K`);

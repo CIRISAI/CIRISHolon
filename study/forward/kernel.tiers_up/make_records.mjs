@@ -3333,7 +3333,7 @@ function countedSheet(program) {
     grounds: [own("rests_on", "counted.known", "the program on a known answer"), own("rests_on", "counted.heard", "the ear"),
       own("mentions", "sheet.runs_owed", "the same runs, for the classical sheet"), file("source", kernel("briefs/COUNTED.md"), "the runs by name")],
     wrong_if: "A record holds the counted sheet of the kernel's own water with its errors.",
-    decided_by: "count5v.mjs readings and count5v.mjs read on the units heard under law 6, with sheet5v's sheet from the counted readings.",
+    decided_by: "count5v.mjs readings and count5v.mjs read on the units heard under law 7, with sheet5v's sheet from the counted readings.",
     native: { id: "COUNTED.md, FD1 to FD5", label: "the runs" },
     use: { f12: ["limit", "Until the runs are made the cube's own water is classical in its nuclei."] } });
   link("counted.known", "led_to", "counted.runs_owed", "The program gives a declared answer back, and the kernel's own water is next.");

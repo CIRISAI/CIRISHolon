@@ -80,8 +80,10 @@ const FAULT = flag('--fault', null), fault = (name) => FAULT === name;
 PLANT.name = FAULT;
 const R = 0.0083144626, NA = 0.602214076, RHO0 = 0.30, SEED = 27, DRAWS = 20;   // R is the walk's own
 export const RIDGES = [0, 1e-4, 3e-4, 1e-3, 3e-3, 1e-2, 2e-2, 3e-2, 5e-2, 1e-1];
-export const TERMS = [1, 2, 3].flatMap((i) => [1, 2, 3].map((j) => [i, j, 0]));
-const POWERS = [1, 2, 3], WARM = 0.4;
+// δ^i τ^j, and where c is 1 times e^(−δ)
+export const TERMS = [...[1, 2, 3].flatMap((i) => [1, 2, 3].map((j) => [i, j, 0])), ...[1, 2, 3].map((i) => [i, 4, 0]), ...[1, 2].flatMap((i) => [2, 4, 6].map((j) => [i, j, 1]))];
+const term = ([i, j, c], de, ta) => (de ** i) * (ta ** j) * (c ? Math.exp(-de) : 1.0);
+const POWERS = [1, 2, 3], WARM = 0.4, THIN = 0.2, STEAM = 0.1, NEAR = 0.25;   // g/cm³; the part of a coefficient's count that the first order leaves open; of ln ρ
 const mean = (v) => v.reduce((a, b) => a + b, 0.0) / v.length;
 const fx = (x, k = 3) => (Number.isFinite(x) ? x.toFixed(k) : 'none');
 
@@ -126,12 +128,13 @@ const walks = (rows, t) => {
 };
 const moved = (a, e, c, t, to) => a + (((a - e) * (to - t)) / t) - ((c * ((to - t) ** 2)) / (2.0 * t));
 export function rowsOf(heard, cool = null) {
-  const many = heard.filter((q) => (q.parts?.length ?? 0) > 1), one = many.length
-    ? Math.sqrt(many.reduce((s, q) => s + q.parts.reduce((z, p) => z + (((p.a / q.a[0]) - 1.0) ** 2), 0.0), 0.0) / many.reduce((s, q) => s + q.parts.length - 1, 0)) : 0.03;
+  const many = heard.filter((q) => (q.parts?.length ?? 0) > 1), like = (q) => { const s = many.filter((p) => p.of === q.of && (!q.rho || Math.abs(Math.log(p.rho[0] / q.rho[0])) < NEAR)); return s.length > 2 ? s : many; };
+  const one = (q) => { const s = like(q); return s.length ? Math.sqrt(s.reduce((z, w) => z + w.parts.reduce((y, p) => y + (((p.a / w.a[0]) - 1.0) ** 2), 0.0), 0.0) / s.reduce((z, w) => z + w.parts.length - 1, 0)) : 0.03; };
   return heard.map((q) => {
-    const T = walks(cool, q.t), k = T / q.t, n = q.parts?.length ?? 4, its = q.a[1] ?? 0.0, own = n < 4 ? Math.max(its, (one * Math.abs(q.a[0])) / Math.sqrt(n)) : its;
-    const err = q.rho ? Math.hypot(own, (q.a[0] * (q.rho[1] ?? 0.0)) / q.rho[0]) : own;
-    return { of: q.of, unit: q.unit, T, rho: q.rho?.[0], v: q.v, a: moved(q.a[0], q.e[0], q.c[0], q.t, T), err, first: (q.first[0] * q.t) / T, first_err: err,
+    const T = walks(cool, q.t), k = T / q.t, n = q.parts?.length ?? 4, its = q.a[1] ?? 0.0, own = n < 4 ? Math.max(its, (one(q) * Math.abs(q.a[0])) / Math.sqrt(n)) : its;
+    // `wide` is the doubt of the density itself; functionsOf turns it into one of a
+    const wide = q.rho ? (q.rho[1] ?? 0.0) / q.rho[0] : 0.0, err = Math.hypot(own, q.a[0] * wide);
+    return { of: q.of, unit: q.unit, T, rho: q.rho?.[0], v: q.v, a: moved(q.a[0], q.e[0], q.c[0], q.t, T), own, wide, err, first: (q.first[0] * q.t) / T, first_err: err,
       also: (q.also ?? []).map((p) => ({ T: p.T * k, a: moved(p.a[0], p.e[0], 0.0, p.T, p.T * k), e: p.e[0] })), e: q.e[0], c: q.c[0] };
   });
 }
@@ -155,8 +158,8 @@ export function heardOf(dirs) {
 // ---- the two functions (rules 2 and 4) ----------------------------------------------------------------------------
 export function fluidFit(rows, T0, ridge = null, key = 'a') {
   const over = (q) => R * q.T * ((fault('error_root') ? Math.sqrt(q.err) : q.err) || 1.0), rt = (q) => (fault('rt_for_one') ? 1.0 : R * q.T) / (R * q.T);
-  const A = rows.map((q) => TERMS.map(([i, j]) => (((q.rho / RHO0) ** i) * ((T0 / q.T) ** j) * R * q.T * R * q.T) / over(q)));
-  const f = through(A, rows.map((q) => (q[key] * R * q.T * rt(q)) / over(q)), ridge);
+  const A = rows.map((q) => (q.of === 'steam' ? TERMS.map(([i, j]) => (i === 1 ? ((T0 / q.T) ** j) / q.err : 0.0)) : TERMS.map((c) => (term(c, q.rho / RHO0, T0 / q.T) * R * q.T * R * q.T) / over(q))));
+  const f = through(A, rows.map((q) => (q.of === 'steam' ? q.a / q.err : (q[key] * R * q.T * rt(q)) / over(q))), ridge);
   return { d: f.x, ridge: f.ridge, left: f.left, miss: f.miss };
 }
 // three numbers through (x, y): y at x = 0, its slope there, and the bend where there are four places or more
@@ -194,9 +197,11 @@ const push = (F, rho, T) => ((1000.0 * rho * R * T) / F.M) * at(F, rho, T).z, en
 // ΔP and ΔE by d's own slopes
 export function gains(d, T0, M, rho, T) {
   const de = rho / RHO0, ta = T0 / T, RT = fault('rt_for_one') ? 1.0 : R * T, swap = fault('slopes_exchanged'); let p = 0.0, e = 0.0, b = 0.0;
-  TERMS.forEach(([i, j], k) => { const x = d[k] * (de ** i) * (ta ** j); p += (swap ? j : i) * x; e += (swap ? i : j) * x; if (i === 1) b += d[k] * (ta ** j); });
+  TERMS.forEach(([i, j, c], k) => { const x = d[k] * term([i, j, c], de, ta), y = i - (c * de); p += (swap ? j : y) * x; e += (swap ? y : j) * x; if (i === 1) b += d[k] * (ta ** j); });
   return { p: ((1000.0 * rho * RT) / M) * p, e: (fault('energy_sign') ? -1.0 : 1.0) * RT * e, b: (b * M) / RHO0 };
 }
+// how the count's free energy moves with ln ρ, kJ/mol
+const slopeOf = (d, T0, rho, T) => { const de = rho / RHO0; return R * T * TERMS.reduce((s, [i, j, c], k) => s + ((i - (c * de)) * d[k] * term([i, j, c], de, T0 / T)), 0.0); };
 // the liquid's density at a push, from a density near it; null where the isotherm turns on the way
 export function dense(F, T, p, from) {
   let x = Math.log(from);
@@ -256,8 +261,12 @@ export function front(F, G, I, C, T, from) {
 
 // ---- the readings moved -------------------------------------------------------------------------------------------
 // the functions of one set of rows; `was` names the ridges of the heard rows for a draw of them
+// where steam's own coefficients stand with their count they hold the thin end, and a heard row under THIN is left out;
+// the doubt of a row's density is one of a by the function's own slope, formed once with a's own
 export function functionsOf(rows, T0, vStar, was = null, ridge = null) {
-  const fluid = fluidFit(rows.filter((q) => q.of === 'fluid'), T0, was?.fluid.ridge ?? ridge), ice = iceFit(rows.filter((q) => q.of === 'ice'), T0, vStar, was?.ice.ridge ?? null);
+  const steam = rows.filter((q) => q.of === 'steam'), wet = rows.filter((q) => q.of === 'fluid' && (!steam.length || q.rho >= THIN)), all = [...wet, ...steam];
+  if (!was) { const d = fluidFit(all, T0, ridge).d; for (const q of wet) q.err = Math.hypot(q.own, slopeOf(d, T0, q.rho, q.T) * q.wide); }
+  const fluid = fluidFit(all, T0, was?.fluid.ridge ?? ridge), ice = iceFit(rows.filter((q) => q.of === 'ice'), T0, vStar, was?.ice.ridge ?? null);
   return { fluid, ice };
 }
 // every field that moves, by its place in the file, and the words of what does not stand
@@ -292,7 +301,9 @@ const pick = (o, path) => path.split('.').reduce((x, k) => x?.[k], o);
 function lay(o, path, x) { const ks = path.split('.'), last = ks.pop(); ks.reduce((q, k) => q[k], o)[last] = x; }
 // the counted readings from the classical ones, the classical sheet5v.json and the heard rows
 export function countedReadings(r, own, heard, about = {}, ridge = null, at = null) {
-  const F = fluidOf(own), I = iceOf(own, F.M), rows = rowsOf(heard, r.cool), vStar = at ?? r.mass / (NA * r.R1.rho[0]);
+  // a second virial coefficient with its count, less the classical one, is Δa/RT over δ at the thin end
+  const steam = (r.B ?? []).filter((q) => q.counted && q.T >= 500.0).map((q) => { const x = q.counted[0] - q.B[0]; return { of: 'steam', T: q.T, a: (x * RHO0) / r.mass, err: (Math.hypot(STEAM * x, q.counted[1]) * RHO0) / r.mass, e: 0.0, also: [] }; });
+  const F = fluidOf(own), I = iceOf(own, F.M), rows = [...rowsOf(heard, r.cool), ...steam], vStar = at ?? r.mass / (NA * r.R1.rho[0]);
   if (F.T0 !== r.T0 || Math.abs(F.M / r.mass - 1.0) > 1e-6 || Math.abs((I.v * r.R1.rho[0]) / r.mass - 1.0) > 1e-6 || (r.R7 && Math.abs(I.tm - r.R7[0]) > 1e-6)) throw new Error('the classical sheet5v.json is not laid from these readings');
   const f = functionsOf(rows, r.T0, vStar, null, ridge), { out, gone } = moves(r, F, I, f), normal = draws(SEED), spread = new Map([...out.keys()].map((k) => [k, []])), sets = [], lost = [];
   for (let k = 0; k < DRAWS; k++) {
@@ -312,7 +323,7 @@ export function countedReadings(r, own, heard, about = {}, ridge = null, at = nu
   for (const at of [...gone].reverse()) { const [k, i] = at.split('.'); if (i) c[k].splice(Number(i), 1); else c[k] = null; }
   if (c.R7 && c.R7[0] < r.R7[0] && c.region?.Tmin) c.region.Tmin = Math.min(c.region.Tmin, 5 * Math.floor((c.region.Tmin * c.R7[0]) / r.R7[0] / 5));
   c.law = `${r.law}, in counts`;
-  c.count = { ...about, rows: rows.length, fluid: { terms: TERMS.map(([i, j]) => [i, j]), ...f.fluid }, ice: f.ice, draws: { made: DRAWS, stood: sets.length, seed: SEED, lost: [...new Set(lost)] }, gone, moved: moved_ };
+  c.count = { ...about, rows: rows.length, fluid: { terms: TERMS, ...f.fluid }, ice: f.ice, draws: { made: DRAWS, stood: sets.length, seed: SEED, lost: [...new Set(lost)] }, gone, moved: moved_ };
   return c;
 }
 
@@ -330,7 +341,7 @@ function readings() {
   const off = h.rest ? (h.rest * NA * r.R1.rho[0]) / r.mass - 1.0 : 0.0;
   if (trial(h.scale)) console.log(trial(h.scale));
   if (Math.abs(off) > 0.005) console.log(`the heard ice rests at ${fx(100.0 * off, 1)}% more volume than the readings' own: strains are taken from its own rest`);
-  console.log(`${q.rows} heard rows; the fluid's nine numbers miss them by ${fx(q.fluid.miss, 2)} errors and the rows left out by ${fx(q.fluid.left, 2)}, the ridge ${q.fluid.ridge}; ice's by ${fx(q.ice.miss, 2)} over ${q.ice.warm} warm rows; ${q.draws.stood} of ${q.draws.made} draws stood`);
+  console.log(`${q.rows} heard rows; the fluid's ${TERMS.length} numbers miss them by ${fx(q.fluid.miss, 2)} errors and the rows left out by ${fx(q.fluid.left, 2)}, the ridge ${q.fluid.ridge}; ice's by ${fx(q.ice.miss, 2)} over ${q.ice.warm} warm rows; ${q.draws.stood} of ${q.draws.made} draws stood`);
   const what = { W1: 'a push at a density, MPa', R3: 'the liquid, g/cm³ and kJ/mol', W2: 'steam over a slab, MPa and g/cm³', R1: 'ice at rest, g/cm³', R2: "ice's energy, kJ/mol", W4: "ice's cells, Å", R7: 'the front, K', R7_below: "the front's bound, K", ice_over: "ice's free energy less the liquid's, kJ/mol", B: 'second virial, cm³/mol' };
   let last = null;
   for (const [at, m] of Object.entries(q.moved)) {
@@ -382,7 +393,7 @@ function read() {
   for (const k of names) console.log(`${k.padEnd(57)}${(a.numbers[k] ?? b.numbers[k]).unit.padEnd(8)}${pm(a.numbers[k]).padEnd(26)}${pm(b.numbers[k]).padEnd(26)}${five(real(k))}`);
   // the first measurements, from the functions
   const G = c.count.fluid, F = fluidOf(b), T = 300.0, rho = b.numbers[`liquid at ${T} K and 1 atm: density`]?.value ?? lineAt(F, T, [...c.R3].sort((x, y) => Math.abs(x.T - T) - Math.abs(y.T - T))[0].rho[0])?.rho;
-  if (rho) console.log(`FD1: at ${T} K and ${fx(rho, 4)} g/cm³ the count adds ${fx(R * T * TERMS.reduce((s, [i, j], k) => s + (G.d[k] * ((rho / RHO0) ** i) * ((c.T0 / T) ** j)), 0.0))} kJ/mol to the liquid's free energy`);
+  if (rho) console.log(`FD1: at ${T} K and ${fx(rho, 4)} g/cm³ the count adds ${fx(R * T * TERMS.reduce((s, q, k) => s + (G.d[k] * term(q, rho / RHO0, c.T0 / T)), 0.0))} kJ/mol to the liquid's free energy`);
 }
 
 // ---- the tests ----------------------------------------------------------------------------------------------------
@@ -391,6 +402,7 @@ function read() {
 const T0 = 310.0, MASS = 18.0, KNOWN = { T0, M: MASS, terms: Array.from({ length: 20 }, (_, k) => [(k >> 2) + 1, k & 3, 0]),
   n: [0.830, 0.365, -2.275, -1.474, -0.356, 0.001, 0.746, 1.041, 0.060, -0.171, -0.217, -0.119, 0.074, 0.036, -0.020, -0.035, -0.022, 0.009, 0.008, 0.007] };
 const D = [0.27, 0.405, 0.225, -0.075, -0.1125, -0.0625, 0.0084, 0.0126, 0.007].map((x) => 0.22 * x);
+const DUE = TERMS.map((_, k) => D[k] ?? 0.0);
 // the test's own arithmetic: Δa/RT, and its slopes by central steps on the logarithms, in Richardson's two sizes
 const own = (d, rho, T) => { let s = 0.0; for (let i = 1; i <= 3; i++) for (let j = 1; j <= 3; j++) s += d[(3 * (i - 1)) + j - 1] * Math.pow(rho / 0.3, i) * Math.pow(T0 / T, j); return s; };
 const steep = (f) => { const D1 = (h) => (f(Math.exp(h)) - f(Math.exp(-h))) / (2.0 * h), a = [0.04, 0.02, 0.01].map(D1), b = [(4 * a[1] - a[0]) / 3, (4 * a[2] - a[1]) / 3]; return ((16 * b[1]) - b[0]) / 15; };
@@ -455,7 +467,7 @@ function D0walk(red) {
       if (r.status !== 0) throw new Error(`the walk: ${(r.stderr + r.stdout).split('\n').find((l) => l.includes('Error')) ?? r.status}`);
       return JSON.parse(fs.readFileSync(join(dir, name, 'W1_1.00.json'), 'utf8'));
     };
-    fs.writeFileSync(places, JSON.stringify({ t0: 310, places: { '1.00': [1, 21.0, 9.0, [300]] }, slabs: [], wait: [0.5, 0.5, 0.5], read: 6 }));
+    fs.writeFileSync(places, JSON.stringify({ t0: 310, places: { '1.00': [1, 21.3, 9.0, [300]] }, slabs: [], wait: [0.5, 0.5, 0.5], read: 6 }));
     const a = run('unheard'), b = run('heard', '--count'), { counted: rows, ...rest_ } = b;
     for (const k of new Set([...Object.keys(a), ...Object.keys(rest_)])) if (!['calls', 'ops_fnv'].includes(k) && JSON.stringify(a[k]) !== JSON.stringify(rest_[k])) red.push(`${k} of the heard walk is not the unheard one's`);
     if (rows?.length !== 1) red.push('the heard unit holds no row');
@@ -470,14 +482,14 @@ function D1(red) {
   const seen = (c) => ({ p: c.W1.map((q, k) => q.p[0] - r.W1[k].p[0] - ownP(D, q.rho[0], q.T)), e: c.W1.map((q, k) => q.e[0] - r.W1[k].e[0] - ownE(D, q.rho[0], q.T)),
     held: c.R3.map((q) => push(KNOWN, q.rho[0], q.T) + ownP(D, q.rho[0], q.T) - 1.0), eR: c.R3.map((q) => q.e[0] - energy(KNOWN, q.rho[0], q.T) - ownE(D, q.rho[0], q.T)),
     line: c.W2.map((q) => { const l = push(KNOWN, q.rhoL[0], q.T) + ownP(D, q.rhoL[0], q.T); return l - q.p[0]; }) });
-  const exact = countedReadings(r, sheet, heardRows(D, 0.0)), x = seen(exact), d = most(exact.count.fluid.d.map((v, k) => v - D[k]));
+  const exact = countedReadings(r, sheet, heardRows(D, 0.0)), x = seen(exact), d = most(exact.count.fluid.d.map((v, k) => v - DUE[k]));
   if (exact.count.gone.length) bad(`from exact rows ${exact.count.gone.join(', ')} has no liquid`);
   if (!(d <= 1e-9)) bad(`from exact rows d is ${d.toExponential(1)} off (bar 1e-9)`);
   if (!(most([...x.p, ...x.held, ...x.line]) <= 1e-6 && most([...x.e, ...x.eR]) <= 1e-9)) bad(`from exact rows a push is ${most([...x.p, ...x.held, ...x.line]).toExponential(1)} MPa off and an energy ${most([...x.e, ...x.eR]).toExponential(1)} kJ/mol (bars 1e-6 and 1e-9)`);
   if (exact.W1.some((q, k) => q.rho[0] !== r.W1[k].rho[0] || q.T !== r.W1[k].T) || exact.R1.K[0] !== r.R1.K[0]) bad('a field that is held is moved');
   // each row over its error: the misses, over the errors squared, stand square to every term
   const w = rowsOf(heardRows(D, 0.003, draws(3))).filter((q) => q.of === 'fluid').map((q, k) => ({ ...q, err: q.err * (1 + (k % 5)) })), f0 = fluidFit(w, T0, 0).d;
-  const row = w.map((q) => { const s = q.err / (R * q.T), t = TERMS.map(([i, j]) => (Math.pow(q.rho / 0.3, i) * Math.pow(T0 / q.T, j)) / s); return { t, miss: (q.a / (R * q.T * s)) - t.reduce((z, x, k) => z + (x * f0[k]), 0.0) }; });
+  const row = w.map((q) => { const s = q.err / (R * q.T), t = TERMS.map(([i, j, c]) => (Math.pow(q.rho / 0.3, i) * Math.pow(T0 / q.T, j) * (c ? Math.exp(-q.rho / 0.3) : 1.0)) / s); return { t, miss: (q.a / (R * q.T * s)) - t.reduce((z, x, k) => z + (x * f0[k]), 0.0) }; });
   const square = most(TERMS.map((_, k) => row.reduce((s, q) => s + (q.t[k] * q.miss), 0.0) / Math.sqrt(row.reduce((s, q) => s + (q.t[k] ** 2), 0.0) * row.reduce((s, q) => s + (q.miss ** 2), 0.0))));
   if (!(square <= 1e-9)) bad(`the misses over their errors lean ${square.toExponential(1)} on a term (bar 1e-9)`);
   // with a scatter of 0.3% a row, ten sets; and one wild row in each, whose own error says so
@@ -514,7 +526,7 @@ function D3(red) {
   const v = (I.v * (1.0 + (I.b * (T - 60.0)))), ice = I.e + (I.c * (T - tm)) - (T * (I.s + (I.c * Math.log(T / tm)))) + ((v * p) / 1000.0) - ((v * p * p) / (2e6 * I.K));
   const s = [0.05, 0.02, 0.0].map((x) => -x), S = s.reduce((z, x, k) => z + (x * ((T0 / T) ** (k + 1))), 0.0), vStar = MASS / (NA * ICE0.rho), L = Math.log(v / (vStar * NA));
   const due = f(l, T).g - ice + (((R * T * S) ** 2) / (2.0 * I.K * v)), P = [0.3, 0.2], C = { p: [(due / (R * T) - (S * L) - (P[0] * ((T0 / T) ** 2)) - (P[1] * ((T0 / T) ** 3))) / (T0 / T), ...P], s, vStar, T0 };
-  const got = front(KNOWN, counted(KNOWN, D), I, C, tm, r.R3.at(-1).rho[0]), back = front(KNOWN, KNOWN, I, { ...C, p: [0, 0, 0], s: [0, 0, 0] }, tm, 0.8);
+  const got = front(KNOWN, counted(KNOWN, DUE), I, C, tm, r.R3.at(-1).rho[0]), back = front(KNOWN, KNOWN, I, { ...C, p: [0, 0, 0], s: [0, 0, 0] }, tm, 0.8);
   if (!(Math.abs(got - T) <= 1e-6)) red.push(`the counted front stands at ${fx(got, 6)} K, and the functions meet at ${T} K`);
   if (!(Math.abs(back - tm) <= 1e-6) || !(Math.abs(apart(KNOWN, I, tm, 0.8)) < 1e-9)) red.push(`with no count the front stands at ${fx(back, 6)} K, and at ${tm} K classically`);
   return `the counted front is found within ${Math.abs(got - T).toExponential(1)} K of the functions' crossing, ${fx(tm - T, 1)} K under the classical one, and with no count within ${Math.abs(back - tm).toExponential(1)} K of that`;
@@ -522,7 +534,7 @@ function D3(red) {
 // the heard pairs of dense boxes whose temperatures lie within 3%: the first order's fall between them, and the
 // function's
 export function pushes(heard, T0_, cool = null) {
-  const rows = rowsOf(heard, cool).filter((q) => q.of === 'fluid'), f = fluidFit(rows, T0_, null, 'first'), fn = (q, T = q.T) => R * T * TERMS.reduce((s, [i, j], k) => s + (f.d[k] * ((q.rho / RHO0) ** i) * ((T0_ / T) ** j)), 0.0), out = [];
+  const rows = rowsOf(heard, cool).filter((q) => q.of === 'fluid'), f = fluidFit(rows, T0_, null, 'first'), fn = (q, T = q.T) => R * T * TERMS.reduce((s, x, k) => s + (f.d[k] * term(x, q.rho / RHO0, T0_ / T)), 0.0), out = [];
   const box = rows.filter((q) => q.rho > 0.5 && (q.unit ?? 'W1').startsWith('W1'));
   box.forEach((a, k) => box.slice(k + 1).forEach((b) => {
     if (Math.abs((a.T / b.T) - 1.0) > 0.03 || Math.abs(a.rho - b.rho) < 0.04) return;

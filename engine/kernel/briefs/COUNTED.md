@@ -25,6 +25,8 @@ number "on trial" was read in scratch on law 6's draft, and the build reads none
 | the count of a walk's motions, its free energy, energy and heat | 0.033 of a step | `S5N_RESULTS.md` |
 | its first order is exact for any force: the mean square push over the mass | 2.078 and 2.124 kJ/mol | N4 there |
 | the fluid's function, `a/RT = ln ρ − 3 ln T + Σ n_ij δ^i τ^j` | 24 places, 20 numbers | `SHEET.md`, B6 |
+| nine numbers over gas and liquid at once, on 57 heard rows of a law's draft | 3.0 of the rows' errors missed | on trial |
+| 18 numbers on the same rows, the gas held by its second virial coefficient | 0.5 missed | on trial |
 | the arms' half counts, which a law with them holds already | in each pair and third | `ARMS.md` |
 
 **On trial**, law 6's draft with the arms, 600 molecules at 300 K, 16 ps a row, the first order alone:
@@ -45,11 +47,14 @@ columns of `RUNS.md` are heard at every step of 5 fs.
 
 1. **The count is read where the sheet is read.** A free energy's slope with density at 24 places is the push, and no
    call for a counted pressure is needed.
-2. **The function has the fluid's own form**, `Δa/RT = Σ d_ij δ^i τ^j`, `i` = 1 to 3, `j` = 1 to 3. A molecule alone
-   has none, for the free turning's own part comes off. The counted fluid is then a function of `SHEET.md`'s form.
+2. **The function has the fluid's own form**, `Δa/RT = Σ d·δ^i·τ^j`, `i` = 1 to 3 and `j` = 1 to 4, with six terms
+   more that carry `e^(−δ)`, `i` = 1, 2 and `j` = 2, 4, 6. A molecule alone has none, for the free turning's own part
+   comes off. The counted fluid is then a function of `SHEET.md`'s form.
 3. **The readings move, not the fit.** One dome, the line, the tie and the doubts are then found on the counted water.
 4. **A box's walls are left out.** The molecules named stand 6 Å and more from a wall, and are named again every 5 ps.
-5. **Passed over**: the ring of copies, eight passes a step; a pressure by the spectrum of a strained walk.
+5. **The gas is held by steam's second virial coefficient.** In a thin gas the heard free energy is a small rest of
+   two large numbers. The coefficient with its count, less the classical one, is the same rest read straight.
+6. **Passed over**: the ring of copies, eight passes a step; a pressure by the spectrum of a strained walk.
 
 ## 4. Build, precisely
 
@@ -66,7 +71,11 @@ columns of `RUNS.md` are heard at every step of 5 fs.
   not heard.
 - **B3, the functions**, `count5v.mjs`. The fluid's `d` is least squares over the places' `a/RT`, each over its error,
   the boxes', the slabs' middles and the row's liquid together, with a ridge, none or the least of nine from 1e-4 to
-  1e-1, that leaves the least left out. A row's doubt of its density counts as one of `a`, `a·dρ/ρ`. Ice's is `a/RT =
+  1e-1, that leaves the least left out. Where the readings hold steam's coefficients with their count, `counted`
+  beside `B`, a coefficient's gain `ΔB` at 500 K and hotter is one row: `Σ d·τ^j` over the terms of `i` = 1 is
+  `ΔB·0.3/M`, its error a tenth of it. The heard rows under 0.2 g/cm³ are then left out. A row of fewer than four
+  parts takes the scatter of the parts of the rows within a quarter of its `ln ρ`. A row's doubt of its density counts
+  as one of `a` by the function's own slope with `ln ρ`, formed once with `a·dρ/ρ` in its place. Ice's is `a/RT =
   Σ_j (p_j + s_j·ln(v/v*))·τ^j`, `j` = 1 to 3. The `s_j` come from R1's strained sides, by their slopes with `ln v` at
   the three temperatures. The `p_j` come from R2, W4 and R1 where they stand over 0.4 of the hottest one's
   temperature: three powers of `τ` hold a spring's count no further. `v*` is the volume at which the heard R1 rests.
@@ -114,5 +123,5 @@ error's root; the free turning's part left in.
 ## 7. Tasks
 
 1. `build_s5n.sh`'s argument, `--count` in the two run programs, D0. 2. `count5v.mjs`, D1 to D4, the faults. 3. The
-   runs under law 6, FD1 to FD5. 4. The counted sheet, the cube on it, the ledger's column by hand. 5. The results,
+   runs under law 7, FD1 to FD5. 4. The counted sheet, the cube on it, the ledger's column by hand. 5. The results,
    the statements.

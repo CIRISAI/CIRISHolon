@@ -6,7 +6,7 @@
   "status": "measured",
   "standing": "rung",
   "carrier": {
-    "state": "the window's rigid waters, their motions named and heard every 5 fs beside the book of the push; a row a place of the free energy, the energy and the heat that the counts add; nine numbers for the fluid and six for ice",
+    "state": "the window's rigid waters, their motions named and heard every 5 fs beside the book of the push; a row a place of the free energy, the energy and the heat that the counts add; eighteen numbers for the fluid and six for ice",
     "unit_log10_m": -10
   },
   "step": {
@@ -73,7 +73,7 @@
           "budget": {
             "quantity": "the digests of the state and of the bench and the words of the book after 1,600 steps of 120 molecules, heard, against the same walk's, not heard",
             "agrees_with": "the walk of the same places and the same law that no call of the count interrupts",
-            "over": "one box of 120 molecules over 1,600 steps and one column of ice over 3,200"
+            "over": "one box of 120 molecules over 1,600 steps under law 5 and under law 7, and one column of ice over 3,200 under law 5"
           },
           "reads": [
             "walk"
@@ -169,7 +169,7 @@
           "budget": {
             "quantity": "the digests of the state and of the bench and the words of the book after 1,600 steps of 120 molecules, heard, against the same walk's, not heard",
             "agrees_with": "the walk of the same places and the same law that no call of the count interrupts",
-            "over": "one box of 120 molecules over 1,600 steps and one column of ice over 3,200"
+            "over": "one box of 120 molecules over 1,600 steps under law 5 and under law 7, and one column of ice over 3,200 under law 5"
           },
           "reads": [
             "walk"
@@ -232,7 +232,7 @@
       }
     }
   ],
-  "regime": "S5n's count on S5v's book under a law that is handed, law 5 in the tests; rigid water; one molecule's own motions, taken every 5 fs in parts of 5 ps, by the first order and the whole counts of S5n; one function of nine numbers for the fluid over density and temperature and one of six for ice; the structure's own answer to the count left out; binary64, one operation at a time; the tests of 2026-12-26 on x86-64 Linux.",
+  "regime": "S5n's count on S5v's book under a law that is handed, laws 5 and 7 in the tests; rigid water; one molecule's own motions, taken every 5 fs in parts of 5 ps, by the first order and the whole counts of S5n; one function of eighteen numbers for the fluid over density and temperature, held at the thin end by steam's second virial coefficient, and one of six for ice; the structure's own answer to the count left out; binary64, one operation at a time; the tests of 2026-12-27 on x86-64 Linux.",
   "certificates": [
     {
       "kind": "bound",
@@ -251,9 +251,9 @@
           "path": "engine/kernel/COUNTED_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "601a5df2d2afb55353580026e90f54995afbb1b66c0c7a597388fe15f95dd5e3"
+            "value": "411777e7dc7edbd13cdc95d76986ad679d40e33b6469d5a006d84f272d8b14a5"
           },
-          "quote": "120 molecules under law 5, 1,600 steps: the state `0xdb7024e2eb11fff8`, the bench `0x4109b22856ab37bf` and the book are the unheard walk's"
+          "quote": "under law 5 the state `0xdb7024e2eb11fff8` and the bench `0x4109b22856ab37bf`, under law 7 `0xf4c880b003de1c7f` and `0xbd9d2020acea1e5a`; they and the book are the unheard walk's"
         },
         {
           "gate": "the kernel, the sheet in counts: build_s5n.sh's default is kernel_s5n.wasm, count5v.mjs D0 to D4 with no walk, 9 of 9 faults caught"
@@ -268,7 +268,7 @@
         "reader": "declared_function"
       },
       "bound": {
-        "value": 0.27,
+        "value": 0.83,
         "unit": "absolute"
       },
       "basis": "realised",
@@ -277,9 +277,9 @@
           "path": "engine/kernel/COUNTED_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "601a5df2d2afb55353580026e90f54995afbb1b66c0c7a597388fe15f95dd5e3"
+            "value": "411777e7dc7edbd13cdc95d76986ad679d40e33b6469d5a006d84f272d8b14a5"
           },
-          "quote": "ten sets with 0.3% of scatter and a wild row: 0.27 MPa and 0.006 kJ/mol, root mean square (bars 2 and 0.05)"
+          "quote": "ten sets with 0.3% of scatter and a wild row: 0.83 MPa and 0.029 kJ/mol, root mean square (bars 2 and 0.05)"
         },
         {
           "gate": "the kernel, the sheet in counts: build_s5n.sh's default is kernel_s5n.wasm, count5v.mjs D0 to D4 with no walk, 9 of 9 faults caught"
@@ -303,7 +303,7 @@
           "path": "engine/kernel/COUNTED_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "601a5df2d2afb55353580026e90f54995afbb1b66c0c7a597388fe15f95dd5e3"
+            "value": "411777e7dc7edbd13cdc95d76986ad679d40e33b6469d5a006d84f272d8b14a5"
           },
           "quote": "`p_q` is `γ·ΔE/v` within 4.5e-9 (bar 1e-6); ice's energy is its free energy's slope within 3.2e-12 kJ/mol"
         },
@@ -329,7 +329,7 @@
           "path": "engine/kernel/COUNTED_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "601a5df2d2afb55353580026e90f54995afbb1b66c0c7a597388fe15f95dd5e3"
+            "value": "411777e7dc7edbd13cdc95d76986ad679d40e33b6469d5a006d84f272d8b14a5"
           },
           "quote": "within 6.6e-12 K of the functions' crossing, 18.3 K under the classical front (bar 1e-6 K)"
         },
@@ -349,7 +349,7 @@
           "path": "engine/kernel/COUNTED_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "601a5df2d2afb55353580026e90f54995afbb1b66c0c7a597388fe15f95dd5e3"
+            "value": "411777e7dc7edbd13cdc95d76986ad679d40e33b6469d5a006d84f272d8b14a5"
           },
           "quote": "| the faults | `node count5v.mjs faults`: 9 of 9 caught |"
         }
@@ -377,10 +377,10 @@
   "not_claimed": [
     "Any number of water. The one trial of the line walked a tenth of each span with a stand-in front.",
     "The liquid's own answer to the count: how its structure gives way is read by a ring of copies and not here.",
-    "The counted sheet's gate on a law's water: on the trial one line of it, steam beside liquid, is red, and the classical sheet of the same trial is red there too."
+    "The counted sheet's gate on a law's water at full length. On a short pass with a stand-in front it is green."
   ],
   "owed": [
-    "FD1 to FD5 under law 6: the free energy added, the density, the heat of boiling, the melting point and the liquid's heat.",
+    "FD1 to FD5 under law 7: the free energy added, the density, the heat of boiling, the melting point and the liquid's heat.",
     "D4 on heard rows of full length, and D5, the gate of the counted sheet."
   ]
 }

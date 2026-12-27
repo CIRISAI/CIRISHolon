@@ -43,7 +43,8 @@ test of the referee, `kernel5f_ref`, is 7 of 7. `node gate5v.mjs` holds V1 and V
 - In the cube's box five faces at 230 K turn the pool to ice, all of it at 127 s. Where ice and liquid stand together
   under the medium they stand within 0.01 K of the functions' 250.15 K.
 - In the same box a floor at 300 K makes the pool boil at its top at 448 s, within 0.01 K of the line, 287.67 K at
-  3 MPa. Its floor does not boil: it stands under 9.8 MPa, over the critical 6.2.
+  3 MPa. Its floor does not boil: it stands under 9.8 MPa, over the critical 6.2. Steam beside liquid is looked for at
+  every record, as ice beside liquid is.
 - In a box a fiftieth as large the floor's layer boils, 13% of it steam at 2.3 s.
 - At each of 205 records no read is off the sheet, no amount is refused, and the five ledgers are 0.
 - Heat conducts at `f_heat`'s 2.0e10, and at 4.0e8 in the small box, so the seconds are the scene's and not water's.

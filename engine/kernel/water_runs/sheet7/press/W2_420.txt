@@ -1,1 +1,4 @@
 W2:420: 13c20000 is the book's page, record 7 the law's; T0 610 K, scale 0.25
+W2:420 420.0 K: the walls 0.380 ± 0.141, the molecules 0.971 ± 0.897 MPa over an arm of 88.05 Å; 0.9378 g/cm³ in the middle; 420.3 K
+W2:420 420.0 K: the count adds 1.813 ± 0.005 kJ/mol to the free energy, 2.067 ± 0.006 at first order, 3.452 ± 0.009 to the energy with the spectrum held, -0.00669 ± 0.00002 kJ/mol/K to its heat; 6 parts, 283 molecules named, 30.00 ps
+W2:420: 600 molecules, 8400 steps, 28.29 ms of processor a step, 424 K at the end

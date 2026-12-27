@@ -2,3 +2,9 @@ R3:10:0 500 K: -20.0909 ± 0.8859 kJ/mol a molecule at 488.0 K; 0.741 g/cm³ ins
 R3:10:0 500 K: the count adds 1.279 ± 0.080 kJ/mol to the free energy, 1.454 ± 0.089 at first order, 2.478 ± 0.149 to the energy with the spectrum held, -0.00436 ± 0.00031 kJ/mol/K to its heat; 2 parts, 720 molecules named, 8.00 ps
 R3:10:0 440 K: -25.1837 ± 0.6058 kJ/mol a molecule at 447.9 K; 0.933 g/cm³ inside; 1 past the ends
 R3:10:0 440 K: the count adds 1.616 ± 0.065 kJ/mol to the free energy, 1.836 ± 0.075 at first order, 3.097 ± 0.117 to the energy with the spectrum held, -0.00576 ± 0.00030 kJ/mol/K to its heat; 2 parts, 720 molecules named, 8.00 ps
+R3:10:0 380 K: -30.5451 ± 0.4002 kJ/mol a molecule at 386.4 K; 0.971 g/cm³ inside; 0 past the ends
+R3:10:0 380 K: the count adds 2.128 ± 0.061 kJ/mol to the free energy, 2.441 ± 0.073 at first order, 4.011 ± 0.106 to the energy with the spectrum held, -0.00819 ± 0.00030 kJ/mol/K to its heat; 2 parts, 720 molecules named, 8.00 ps
+R3:10:0 320 K: -36.1565 ± 0.3154 kJ/mol a molecule at 325.8 K; 1.008 g/cm³ inside; 0 past the ends
+R3:10:0 320 K: the count adds 2.879 ± 0.046 kJ/mol to the free energy, 3.372 ± 0.059 at first order, 5.303 ± 0.076 to the energy with the spectrum held, -0.01182 ± 0.00024 kJ/mol/K to its heat; 2 parts, 720 molecules named, 8.00 ps
+R3:10:0 280 K: -40.5223 ± 0.0410 kJ/mol a molecule at 280.5 K; 1.017 g/cm³ inside; 0 past the ends
+R3:10:0 280 K: the count adds 3.660 ± 0.017 kJ/mol to the free energy, 4.403 ± 0.017 at first order, 6.585 ± 0.031 to the energy with the spectrum held, -0.01553 ± 0.00008 kJ/mol/K to its heat; 2 parts, 720 molecules named, 10.00 ps

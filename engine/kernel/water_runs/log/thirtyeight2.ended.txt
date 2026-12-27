@@ -2,3 +2,6 @@ exit 0: node water_runs/step/k/walk5s.mjs x300_15 300 75 8.25 --tau 2.5 --wasm w
 exit 0: node water_runs/step/k/walk5s.mjs x300_16 300 75 8.60 --tau 2.5 --wasm water_runs/step/k/count7.wasm --out water_runs/step/out
 exit 0: node water_runs/step/k/walk5s.mjs x300_13 300 75 7.55 --tau 2.5 --wasm water_runs/step/k/count7.wasm --out water_runs/step/out
 exit 0: node water_runs/step/k/walk5s.mjs x300_14 300 75 7.90 --tau 2.5 --wasm water_runs/step/k/count7.wasm --out water_runs/step/out
+exit 0: nice -n 19 node run4l.mjs thirds 1/3 --places water_runs/triples_m.json --runs water_runs/triples_m
+exit 0: nice -n 19 node run4l.mjs thirds 2/3 --places water_runs/triples_m.json --runs water_runs/triples_m
+exit 0: nice -n 19 node run4l.mjs thirds 3/3 --places water_runs/triples_m.json --runs water_runs/triples_m

@@ -45,8 +45,8 @@ use super::*;
 
 /// The atomic mass constant in electron masses, CODATA 2018; the masses by the count, 1 and 16 (`NUCLEUS.md`).
 pub const U: f64 = 1822.888486209;
-/// S4g's limits: S4w's, and the squares' bar at `2^-27` hartree.
-pub const S4G: Limits = Limits { least: f64::from_bits(0x3e40_0000_0000_0000), columns: 4096, ..S4W };
+/// S4g's limits are S4w's.
+pub const S4G: Limits = S4W;
 
 pub struct Lag4 {
     pub k: Lim4,
@@ -82,7 +82,7 @@ impl Lag4 {
         Lag4 {
             k: Lim4::within(limits),
             h: 0.0078125,
-            kind: [U, 16.0 * U],
+            kind: [0.0; 2],
             one: [0.0; NUCLEI],
             nuclei: 0,
             zf: [0; NUCLEI],
@@ -107,7 +107,7 @@ impl Lag4 {
         self.h = f64::from_bits(((1023 - k) as u64) << 52);
     }
 
-    /// `g_kind`: the mass of every hydrogen, `z = 1`, or of every oxygen, any other `z`.
+    /// `g_kind`: the mass of every hydrogen, `z = 1`, or of every oxygen, any other `z`; not over 0, the count's.
     pub fn mass(&mut self, z: i32, m: f64) {
         self.kind[if z == 1 { 0 } else { 1 }] = m;
     }
@@ -299,7 +299,7 @@ impl Lag4 {
         }
         let ret = self.k.solves(&[[1 & with, 1 & with], [2 & with, 2 & with], [4 & with, 4 & with]], 0, false);
         if ret == 1 {
-            self.solves += (with.count_ones()) as i32;
+            self.solves += with.count_ones() as i32;
         }
         ret
     }
@@ -415,7 +415,14 @@ impl Lag4 {
     pub fn weigh(&self) -> f64 {
         let mut sum = 0.0;
         for m in 0..self.nuclei {
-            let mass = if self.one[m] > 0.0 { self.one[m] } else { self.kind[if self.zf[m] == 1 { 0 } else { 1 }] };
+            let kind = if self.zf[m] == 1 { 0 } else { 1 };
+            let mut mass = if kind == 0 { U } else { 16.0 * U };
+            if self.kind[kind] > 0.0 {
+                mass = self.kind[kind];
+            }
+            if self.one[m] > 0.0 {
+                mass = self.one[m];
+            }
             let p = self.part[m];
             sum = sum + (((p[0] + p[1]) + p[2]) / (2.0 * mass));
         }
@@ -428,6 +435,43 @@ impl Lag4 {
         dot(&self.k.dp, &self.k.one[w..2 * w])
     }
 
+    /// `g_stage`: FNV-1a 64 over the overlap of the two places, the kept orbitals, the square after the
+    /// determinant's steps, or `part`; the FNV's own start for any other `k`.
+    pub fn stage(&self, k: usize) -> u64 {
+        let mut all = vec![];
+        if k == 3 {
+            for m in 0..NUCLEI {
+                all.extend(self.part[m]);
+            }
+        }
+        let list: &[f64] = match k {
+            0 => &self.s,
+            1 => &self.kept,
+            2 => &self.m,
+            _ => &all,
+        };
+        let mut h = 0xcbf2_9ce4_8422_2325u64;
+        if k > 3 {
+            return h;
+        }
+        for v in list {
+            for b in v.to_le_bytes() {
+                h = (h ^ (b as u64)).wrapping_mul(0x100_0000_01b3);
+            }
+        }
+        h
+    }
+
+    /// `g_over`: the overlap of function `i` at the kept places with function `j` where the nuclei stand, of the
+    /// last `g_meet`; 0 past the functions.
+    pub fn over(&self, i: usize, j: usize) -> f64 {
+        let n = self.k.n;
+        if (i >= n) || (j >= n) || (self.s.len() != (n * n)) {
+            return 0.0;
+        }
+        self.s[(n * i) + j]
+    }
+
     /// The overlap of two functions as stage 2 holds it, for the tests.
     pub fn stage_overlap(&self, i: usize, j: usize) -> f64 {
         self.k.one[place(i, j)]
@@ -438,4 +482,186 @@ impl Default for Lag4 {
     fn default() -> Self {
         Self::new()
     }
+}
+
+// ------------------------------------------------------------------ the scripts and what the pins' writer writes
+
+/// One call of a script.
+#[derive(Clone, Copy, Debug)]
+pub enum Call {
+    Basis(i32),
+    Init,
+    Atom(At),
+    Lone,
+    Step(i32),
+    Kind(i32, f64),
+    One(i32, f64),
+    Keep,
+    Meet,
+    Lag(i32, i32),
+    Body(i32, i32),
+}
+
+/// The scripts of the brief's B6.
+pub fn scripts() -> Vec<(&'static str, Vec<Call>)> {
+    use self::Call::*;
+    let o = [0.0; 3];
+    let atoms = |list: Vec<At>| list.into_iter().map(Atom).collect::<Vec<Call>>();
+    let mut h2 = vec![Basis(1), Init];
+    h2.extend(atoms(hydrogen(0, [0.1, -0.2, 0.3])));
+    h2.extend([Step(6), Body(1, 1), Step(7), Body(1, 1), Step(8), Body(1, 1), Lone, Lag(1, 1)]);
+    let mut one = vec![Basis(0), Init];
+    one.extend(atoms(water(0, o)));
+    one.extend([Lag(1, 1), One(1, 2.0 * U), Kind(1, 2.0 * U), Kind(8, 18.0 * U), Kind(1, 0.0), One(1, 0.0)]);
+    one.extend([Kind(8, 0.0), Basis(1), Init]);
+    one.extend(atoms(water(0, o)));
+    one.extend([Step(7), Lag(1, 1), Step(8), Lag(1, 1), Body(1, 1)]);
+    let mut meet = vec![Basis(2), Init];
+    meet.extend(atoms(water(0, o)));
+    meet.extend([Lone, Keep, Meet, Init]);
+    let mut moved = water(0, o);
+    moved[1].3[0] += 0.03125;
+    moved[0].3[2] -= 0.015625;
+    meet.extend(atoms(moved));
+    meet.extend([Lone, Meet]);
+    // two hydrogen pairs far apart, the longer one first and then second: the filled orbitals change places
+    let two = |a: f64, b: f64| {
+        vec![(0, 1, 1, o), (0, 1, 1, [0.0, 0.0, a]), (0, 1, 1, [8.0, 0.0, 0.0]), (0, 1, 1, [8.0, 0.0, b])]
+    };
+    let mut exchange = vec![Basis(0), Init];
+    exchange.extend(atoms(two(1.4, 1.8)));
+    exchange.extend([Lone, Keep, Init]);
+    exchange.extend(atoms(two(1.8, 1.4)));
+    exchange.extend([Lone, Meet]);
+    let mut sides = vec![Basis(0), Init];
+    sides.extend(atoms(water(0, o)));
+    sides.extend(atoms(hydrogen(1, [0.0, 0.0, -5.9])));
+    sides.extend([Lag(3, 3), Lag(3, 1), Lag(3, 2), Body(3, 3), Lag(2, 2)]);
+    let mut far = vec![Basis(0), Init];
+    far.extend(atoms(water(0, o)));
+    far.extend(atoms(hydrogen(1, [0.0, 0.0, 200.0])));
+    far.extend([Lag(1, 1), Lag(2, 2), Lag(3, 3)]);
+    let mut three = vec![Basis(0), Init];
+    three.extend(atoms(three_pairs()));
+    three.extend([Lag(7, 7), Lag(7, 3), Lag(7, 4), Lag(5, 1)]);
+    let mut refuse = vec![Init, Lag(1, 1), Meet, Basis(0), Init];
+    refuse.extend(atoms(hydrogen(0, o)));
+    refuse.extend([Lone, Keep, Lag(2, 2), Body(4, 4), Init]);
+    refuse.extend(atoms(water(0, o)));
+    refuse.extend([Lone, Meet, Init, Atom((0, 1, 1, o)), Lag(1, 1), Body(1, 1), Step(99), Step(3)]);
+    vec![
+        ("h2", h2),
+        ("water", one),
+        ("meet", meet),
+        ("exchange", exchange),
+        ("sides", sides),
+        ("far", far),
+        ("three", three),
+        ("refuse", refuse),
+    ]
+}
+
+/// One call run: what the export returns, 0 where it returns nothing.
+pub fn run(g: &mut Lag4, c: Call) -> i32 {
+    match c {
+        Call::Basis(b) => {
+            g.k.space(b);
+            0
+        }
+        Call::Init => {
+            g.k.init();
+            0
+        }
+        Call::Atom((s, z, a, r)) => g.k.atom(3, s, z, a, r[0], r[1], r[2]),
+        Call::Lone => g.k.solve_one(),
+        Call::Step(k) => {
+            g.step(k);
+            0
+        }
+        Call::Kind(z, m) => {
+            g.mass(z, m);
+            0
+        }
+        Call::One(m, mass) => {
+            g.mass_one(m, mass);
+            0
+        }
+        Call::Keep => {
+            g.keep();
+            0
+        }
+        Call::Meet => {
+            let code = g.meet();
+            if code != 0 {
+                g.k.refuse(code, 0)
+            } else {
+                1
+            }
+        }
+        Call::Lag(w, o) => g.lag(w, o),
+        Call::Body(w, o) => g.whole_body(w, o),
+    }
+}
+
+fn hex(v: f64) -> String {
+    format!("\"0x{:016x}\"", v.to_bits())
+}
+
+/// The record after a call that returned `ret`; `engine/kernel/PINS4G_SHAPE.md` names its fields.
+pub fn record(g: &Lag4, c: Call, ret: i32) -> String {
+    let h = &g.k.head;
+    let solved = matches!(c, Call::Lone | Call::Lag(..) | Call::Body(..)) && (ret == 1);
+    let whole = [ret, h.atoms, h.electrons, h.functions, h.solves, h.refusals, h.why, g.nuclei as i32, g.solves];
+    let mut out: Vec<String> = whole.iter().map(|v| v.to_string()).collect();
+    out.extend([h.energy[0], g.h, g.det, g.weigh(), g.body[0], g.body[1], g.body[2]].map(hex));
+    out.push(hex(if solved { g.kinetic() } else { 0.0 }));
+    out.push(format!("\"0x{:016x}\"", g.k.stage(4)));
+    out.extend((0..4).map(|i| format!("\"0x{:016x}\"", g.stage(i))));
+    format!("[{}]", out.join(","))
+}
+
+/// A call as `pins4g.json` gives it: the export, then its arguments, a whole number as it is and an f64 by its bits.
+fn call_json(c: Call) -> String {
+    match c {
+        Call::Basis(b) => format!("[\"b_basis\",{b}]"),
+        Call::Init => "[\"t_init\"]".to_string(),
+        Call::Atom((s, z, a, r)) => format!("[\"t_atom\",{s},{z},{a},{}]", r.map(hex).join(",")),
+        Call::Lone => "[\"e_solve\"]".to_string(),
+        Call::Step(k) => format!("[\"g_step\",{k}]"),
+        Call::Kind(z, m) => format!("[\"g_kind\",{z},{}]", hex(m)),
+        Call::One(m, mass) => format!("[\"g_one\",{m},{}]", hex(mass)),
+        Call::Keep => "[\"g_keep\"]".to_string(),
+        Call::Meet => "[\"g_meet\"]".to_string(),
+        Call::Lag(w, o) => format!("[\"g_lag\",{w},{o}]"),
+        Call::Body(w, o) => format!("[\"g_body\",{w},{o}]"),
+    }
+}
+
+/// A script's records, one after every call.
+pub fn records(calls: &[Call]) -> String {
+    let mut g = Lag4::new();
+    let list: Vec<String> = calls
+        .iter()
+        .map(|&c| {
+            let ret = run(&mut g, c);
+            record(&g, c, ret)
+        })
+        .collect();
+    list.join(",\n")
+}
+
+/// `engine/kernel/pins4g.json`: every script's calls and its records.
+pub fn pins_json() -> String {
+    let all = scripts();
+    let mut out = String::from("{\n\"calls\":{\n");
+    for (i, (name, calls)) in all.iter().enumerate() {
+        let list: Vec<String> = calls.iter().map(|&c| call_json(c)).collect();
+        out.push_str(&format!("\"{name}\":[\n{}\n]{}\n", list.join(",\n"), if (i + 1) < all.len() { "," } else { "" }));
+    }
+    out.push_str("},\n\"records\":{\n");
+    for (i, (name, calls)) in all.iter().enumerate() {
+        out.push_str(&format!("\"{name}\":[\n{}\n]{}\n", records(calls), if (i + 1) < all.len() { "," } else { "" }));
+    }
+    out.push_str("}\n}\n");
+    out
 }

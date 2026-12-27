@@ -12,7 +12,7 @@ Issue #551 names it as one piece of what the liquid lacks. This file is edited i
   all, so a pair's own part and a third's own part form by differences.
 - **It weighs the slopes by the nuclei's masses**, so hydrogen and deuterium read one solve.
 - **Exports.** `g_step`, `g_kind`, `g_one`, `g_keep`, `g_meet`, `g_lag`, `g_body`; the readings `g_part`,
-  `g_whole`, `g_energy`, `g_det`, `g_nuclei`, `g_solves`, `g_over`, `g_kinetic`, `g_stage`.
+  `g_whole`, `g_energy`, `g_det`, `g_nuclei`, `g_solves`, `g_size`, `g_over`, `g_kinetic`, `g_stage`.
 - **The demo.** `node run4g.mjs show`: a lone water's lag, and a bonded pair's own part, for H and for D.
 - **Not in it.** The lag past the mean field, a g shell, an odd electron, the lag's push on a nucleus.
 
@@ -60,7 +60,7 @@ aug-cc-pVDZ and 8.5 s in aug-cc-pVTZ, and a pair's 108 in 32 s in aug-cc-pVDZ.
 - **B2. The head**, `$G4G`: the step's `k` i32 @0, 0 for 7; nuclei @4; the last call's solves @8; the kept
   functions @12, filled orbitals @16, nuclei @20; `det` f64 @24; the kinds' masses 2 f64 @32, not over 0 for the
   count's; `body` 3 f64 @48; each nucleus's function charge 30 i32 @96; `one` 30 f64 @256; `part` 90 f64 @512; the
-  kept places 90 f64 @1280. No `init` clears it.
+  kept places 90 f64 @1280; the bytes of stages 0 to 2, 3 i32 @72. No `init` clears it.
 - **B3. The calls.** `g_step(k)`: the step is `2^-k` bohr, `k` from 3 to 12, any other 7. `g_kind(z, M)`: the mass
   of every hydrogen, `z = 1`, or oxygen, in electron masses. `g_one(m, M)`: the mass of nucleus `m` of a solve;
   not over 0, its kind's. `g_keep()`: the places and the filled orbitals of the solve in hand. `g_meet() → i32`: 1
@@ -74,7 +74,8 @@ aug-cc-pVDZ and 8.5 s in aug-cc-pVTZ, and a pair's 108 in 32 s in aug-cc-pVDZ.
 - **B6. The referee.** `lim4/lag4.rs`, `Lag4`, on `Lim4` within S4w's limits; `examples/pin4g.rs`, `pins4g.json`
   (`PINS4G_SHAPE.md`); `tests/kernel4g_ref.rs`. The scripts: `h2`, hydrogen's pair moved alone and whole at three
   steps; `water`, in STO-3G and in aug-cc-pVDZ, with a mass changed; `meet`, a water of aug-cc-pVTZ at two places;
-  `sides`, a water and a hydrogen pair, each part in the functions of both; `three`, three hydrogen pairs; `refuse`.
+  `exchange`, two hydrogen pairs whose filled orbitals change places; `sides`, a water and a hydrogen pair, each
+  part in the functions of both; `far`, the pair 200 bohr off; `three`, three hydrogen pairs; `refuse`.
 - **B7. The runs**, `run4g.mjs`, a slice of a list a process, a line a solve in `s4g_runs/`: the lone water; the
   pairs; the triples; the fit; the hearing on kept places.
 
@@ -84,18 +85,18 @@ aug-cc-pVDZ and 8.5 s in aug-cc-pVTZ, and a pair's 108 in 32 s in aug-cc-pVDZ.
 |---|---|
 | G0 the referee | `cargo test --release -p holon-kernel-ref --test kernel4g_ref`: the overlap of a place with itself is stage 2's within `2^-40`; the older pins are what they were; the pins are what it computes |
 | G1 bits, refusals, regime | the module equals its pins at every record; codes 5 and 15; no imports; no relaxed instruction; S4w's digests stand |
-| G2 one place | a water of aug-cc-pVTZ kept and met where it stands: every overlap is stage 2's within `2^-40`, and `det` is 1 within `2^-40` |
+| G2 one place | a water of aug-cc-pVTZ kept and met where it stands: every overlap is stage 2's within `2^-40`, and `det` is 1 within `2^-40`; two orbitals that change places give a `det` under 0 |
 | G3 the exact answer | H2 moved whole at the steps `2^-6`, `2^-7`, `2^-8`, carried to no step twice over: the three axes sum to twice the kinetic energy within `2^-20` of it |
 | G4 the step | a water's lag in aug-cc-pVDZ at `2^-8` is its lag at `2^-7` within 0.5% |
 | G5 the masses | the gate's own sum of `part` over twice the masses is `g_energy` by bits; a nucleus of twice the mass halves its own term by bits |
 | G6 moved and turned | a water moved whole keeps its lag within `2^-20` of it; turned whole, within the step's own error, the difference of G4 |
 | G7 the sides | each part of `sides` in STO-3G: a hydrogen pair 200 bohr off adds nothing to a water's lag within `2^-20` of it |
 
-**Planted faults**, one edit each of `97g_lag4.wat`: `pa`'s sign; the first power's count; a term's power from
-another axis; a coefficient of the wrong Gaussian; the root left out of `cc`; the pairs past 48 kept; the kept
-orbitals taken from the solve in hand; a frozen orbital left out; the pivot's first row; an exchange that keeps its
-sign; `det` for its square; `h²` for `2h²`; the second place at `x0 + h`; a place not put back; a kind's mass for
-another's; `g_one` not read; a page less.
+**Planted faults**, `plants4g.mjs`, one edit each: `pa`'s sign; the first power's count; a term's power from
+another axis; a coefficient of the wrong Gaussian; the root left out of `cc`; the end at 24; the kept orbitals taken
+from the solve in hand; the frozen orbitals left out; the pivot's first row; an exchange that keeps its sign; `det`
+for its square; `h²` for `2h²`; the second place at `x0 + h`; a place not put back; a kind's mass for another's;
+`g_one` not read; a side's start left out; a page less.
 
 ## 6. First measurements
 

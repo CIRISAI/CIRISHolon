@@ -8,3 +8,33 @@ q_liq300_p8_a|node ring.mjs q_liq300_p8_a 8 300 50 --law q --settle 10 --seed 1
 q_liq300_p8_b|node ring.mjs q_liq300_p8_b 8 300 50 --law q --settle 10 --seed 2
 q_liq300_p4_a|node ring.mjs q_liq300_p4_a 4 300 50 --law q --settle 10 --seed 1
 q_liq300_p1_a|node ring.mjs q_liq300_p1_a 1 300 50 --law q --settle 10 --seed 1
+# task 1, two more sides of the published ice for the density where nothing pushes
+q_ice240_s2208_spt|node spread_l.mjs q_ice240_s2208_spt sp 240 20 --ice 22.08 --tune 3
+q_ice240_s2216_spt|node spread_l.mjs q_ice240_s2216_spt sp 240 20 --ice 22.16 --tune 3
+# task 3: law 7 by the spread walk (widths heard at 3 ps) beside its classical twin; the liquid 10 ps of settling then 60 ps, ice 5 then 30
+l7_liq300_sp_1|node spread_liquid.mjs l7_liq300_sp_1 sp 300 60 --law 7 --settle 10 --tune 3 --seed 1
+l7_liq300_cl_1|node spread_liquid.mjs l7_liq300_cl_1 cl 300 60 --law 7 --settle 10 --tune 3 --seed 1
+l7_liq300_sp_2|node spread_liquid.mjs l7_liq300_sp_2 sp 300 60 --law 7 --settle 10 --tune 3 --seed 2
+l7_liq300_cl_2|node spread_liquid.mjs l7_liq300_cl_2 cl 300 60 --law 7 --settle 10 --tune 3 --seed 2
+l7_liq300_sp_3|node spread_liquid.mjs l7_liq300_sp_3 sp 300 60 --law 7 --settle 10 --tune 3 --seed 3
+l7_liq300_cl_3|node spread_liquid.mjs l7_liq300_cl_3 cl 300 60 --law 7 --settle 10 --tune 3 --seed 3
+l7_liq300_sp_4|node spread_liquid.mjs l7_liq300_sp_4 sp 300 60 --law 7 --settle 10 --tune 3 --seed 4
+l7_liq300_cl_4|node spread_liquid.mjs l7_liq300_cl_4 cl 300 60 --law 7 --settle 10 --tune 3 --seed 4
+l7_ice240_s2215_sp|node spread_l.mjs l7_ice240_s2215_sp sp 240 30 --law 7 --ice 22.15 --tune 3
+l7_ice240_s2215_cl|node spread_l.mjs l7_ice240_s2215_cl cl 240 30 --law 7 --ice 22.15 --tune 3
+l7_ice240_s2230_sp|node spread_l.mjs l7_ice240_s2230_sp sp 240 30 --law 7 --ice 22.30 --tune 3
+l7_ice240_s2230_cl|node spread_l.mjs l7_ice240_s2230_cl cl 240 30 --law 7 --ice 22.30 --tune 3
+l7_ice240_s2245_sp|node spread_l.mjs l7_ice240_s2245_sp sp 240 30 --law 7 --ice 22.45 --tune 3
+l7_ice240_s2245_cl|node spread_l.mjs l7_ice240_s2245_cl cl 240 30 --law 7 --ice 22.45 --tune 3
+l7_liq260_sp_1|node spread_liquid.mjs l7_liq260_sp_1 sp 260 60 --law 7 --settle 10 --tune 3 --seed 1
+l7_liq260_cl_1|node spread_liquid.mjs l7_liq260_cl_1 cl 260 60 --law 7 --settle 10 --tune 3 --seed 1
+l7_liq280_sp_1|node spread_liquid.mjs l7_liq280_sp_1 sp 280 60 --law 7 --settle 10 --tune 3 --seed 1
+l7_liq280_cl_1|node spread_liquid.mjs l7_liq280_cl_1 cl 280 60 --law 7 --settle 10 --tune 3 --seed 1
+l7_liq350_sp_1|node spread_liquid.mjs l7_liq350_sp_1 sp 350 60 --law 7 --settle 10 --tune 3 --seed 1
+l7_liq350_cl_1|node spread_liquid.mjs l7_liq350_cl_1 cl 350 60 --law 7 --settle 10 --tune 3 --seed 1
+l7_ice200_s2215_sp|node spread_l.mjs l7_ice200_s2215_sp sp 200 30 --law 7 --ice 22.15 --tune 3
+l7_ice200_s2215_cl|node spread_l.mjs l7_ice200_s2215_cl cl 200 30 --law 7 --ice 22.15 --tune 3
+l7_ice200_s2230_sp|node spread_l.mjs l7_ice200_s2230_sp sp 200 30 --law 7 --ice 22.30 --tune 3
+l7_ice200_s2230_cl|node spread_l.mjs l7_ice200_s2230_cl cl 200 30 --law 7 --ice 22.30 --tune 3
+l7_ice200_s2245_sp|node spread_l.mjs l7_ice200_s2245_sp sp 200 30 --law 7 --ice 22.45 --tune 3
+l7_ice200_s2245_cl|node spread_l.mjs l7_ice200_s2245_cl cl 200 30 --law 7 --ice 22.45 --tune 3

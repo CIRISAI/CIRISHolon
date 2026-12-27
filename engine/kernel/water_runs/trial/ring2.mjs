@@ -13,7 +13,7 @@ const uni = () => (next() + (next() >>> 11) * 4294967296 + 0.5) / 90071992547409
 const mod = new WebAssembly.Module(readFileSync(`${S0}tmp/fine7w/count7.wasm`)), map = law === 'q' ? SU.readMaps(`${S0}tmp/quantum/tip4pq.json`) : null, make = () => (law === 'q' ? U.start(mod, 6, 0, map) : G.start(mod, 7)), m = make(), Q = law === 'q' ? U : G;
 const nz = Math.round(count / 120), [side, up] = ice ? [ice, G.rise(ice)] : G.MELT; Q.column(m, nz, side, up); const n = m.X.m_n();
 const HB = 0.0635078, KB = 0.0083144626, ACC = 100.0, F5 = 0x1EC4000, len = 72 * n, MO = 15.9994, MH = 1.008, M = MO + 2 * MH;
-if (law !== 'q') throw new Error('the published water alone'); const TH = Number(flag('--turn', 1));
+if (law !== 'q' && law !== '7') throw new Error('law q or 7'); const TH = Number(flag('--turn', 1));
 const f64 = (at) => new Float64Array(m.u8.buffer, at, 9 * n);
 // a rest made by the kernel's own walk: hot, then the bath's temperature
 if (!ice) { Q.bathed(m, 500, hot, G.HOT); Q.bathed(m, Math.max(T, 300), 1.0, G.HOT); } Q.bathed(m, T, ice ? 2.0 : 1.0, G.HOT); m.X.m_set_bath(0, T, 0.05);

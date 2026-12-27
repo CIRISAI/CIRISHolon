@@ -19,9 +19,13 @@ the count at 1 g/cm3. An error is the spread of the frames' own means over the r
 | `whole6.mjs` | the level whole of a molecule among all neighbours under 14 bohr, beside the words as built |
 | `pair6.mjs` | the bonded pair let down law 7 to rest, and its colours |
 | `rest6.mjs` | every row's word of the arms with the rest energy alone (task 3) |
+| `states6.mjs` | how many of the lone water's states an answer to a summed pull needs |
 | `runs/` | the kept frames, every molecule's line, the logs, the variant of law 7 of task 3 |
 
-## The checks, each with its bar written before the run
+## The checks of tasks 1 and 2
+
+A bar here stands with its reading. None was written in the tree before its run, and none was moved.
+
 
 | check | bar | reading | |
 |---|---|---|---|
@@ -31,7 +35,7 @@ the count at 1 g/cm3. An error is the spread of the frames' own means over the r
 | the pairs' push against S4r's record, -98 +- 4 MPa | inside two errors | -97.8 +- 3.0 | pass |
 | the pair pulls alone, past second order, against the lead's -0.0042 +- 0.0002 | inside two errors | -0.0040 +- 0.0008 | pass |
 | the lone water's colours on 60, 120 and 343 states | agree within 0.5 cm^-1 | within 0.1 | pass |
-| the own pull's form, left out by the folds, of the size | under a quarter in each of the two nearest shells | 0.12, 0.17 of the arms' slopes; 0.41, 0.41 of the angle's slope | miss on the angle |
+| the own pull's form, left out by the folds, of the size | under a quarter in each of the two nearest shells | 0.12, 0.17 of the arms' slopes; 0.41, 0.61 of the angle's slope | miss on the angle |
 | the own word of my form against S4r's built form, liquid | inside 0.1 | -1.270 against -1.338 | pass |
 
 The planted fault of these readings: `whole6.mjs` formed with the first reading of a colour (the overlap with the
@@ -108,9 +112,34 @@ pair's word.
 
 The difference in the liquid, -0.071 +- 0.019 kJ/mol a molecule, is over the note's 0.05. Task 5 stands.
 
-One thing stands open beside it. The own word of `own6`'s form pushes 19 MPa more than S4r's built form in the
-liquid and 58 MPa more in ice. S4r's form is formed on twins' slopes and `own6`'s is not. The level whole needs the
-own pull as slopes and curves, which S4r's form does not hold, so the tier forms it anew on twins.
+## Task 3. Ice's offset
+
+`rest6.mjs` forms every row's word of the arms with the rest energy alone. The rest energy of a water under a pull
+is the least of the kernel's own lone-molecule surface with the pull, S4d's 343 places joined by the one polynomial
+of degree six a coordinate through them, less the lone water's own least. The zero-point part of an answer is S4r's
+answer on ten states less that. A pair's word loses the zero-point part of its two answers. A triple's loses that of
+each water's answer to both others with the own pull of `own6.mjs`, less that of its answers to each alone. The
+head's charge and bendings stay law 7's. `map5s.mjs --arms` and `--lay` form the variant of law 7 on a copy of the
+rows and of the text, and `build_s5s.sh` builds `runs/rest/kernel_rest.wasm`. Law 7's files keep their bytes.
+
+In the liquid's draws the pairs' words, -1.31 kJ/mol a molecule, are their zero-point part within 0.02: the rest
+energy alone holds -0.005 to -0.023 of them. Of the triples' words of the fifth liquid's twins, -1.265, the
+zero-point part is -1.142.
+
+| ice | law 7 | the rest energy alone | the zero-point part takes off |
+|---|---|---|---|
+| at rest, 1 K: the least energy, kJ/mol | -63.09 | -58.93 | 4.16 |
+| at rest: its side, angstrom; its density, g/cm3 | 21.85; 0.970 | 22.11; 0.937 | 3.4% of the volume |
+| 240 K with free ends: side; density | 22.11; 0.9346 +- 0.0004 | 22.31; 0.9060 +- 0.0003 | 3.06 +- 0.05% |
+| 240 K inside: side; density | 22.26; 0.9275 +- 0.0009 | 22.55; 0.8962 +- 0.0007 | 3.37 +- 0.12% |
+
+How each was got: at rest by `grow5s.mjs --cold`, columns of 2 and of 5 cells at five sides, 6 ps in a bath at 1 K;
+at 240 K by `walk5s.mjs`, 600 molecules, 50 ps, at the sides 22.3, 22.6 and 22.9 angstrom, read past 20 ps where
+nothing pushes on the sides, and one walk of 1,200 molecules at 22.3 for the free ends, as law 7's own reading
+(`s5s_runs/walks/i240w*`). Law 7's column is its own record.
+
+**The arms' zero-point part takes 3.4% off ice's volume, at rest and at 240 K.** The leading machine foretold 6 +-
+1.5% if the arms are held rightly and near 3.5% if the offset sits there. The reading is the second.
 
 ## Task 4. The measured band positions: the bars, written before the look
 
@@ -123,3 +152,58 @@ missed else, of either sign.
 | the bonded pair's bonded stretch | 3546.1 |
 | the liquid's uncoupled OH stretch at 300 K | 3469.2 +- 6.4 |
 | ice's uncoupled OH stretch at 240 K | 3365.9 +- 4.2 |
+
+## Task 4. The look, made once, after the bars above were pushed
+
+Three web searches; arxiv.org and nist.gov are not reachable, and every measured number here is read in a search's
+summary and is said to be so.
+
+| band | walked | measured, as the summaries have it | |
+|---|---|---|---|
+| the bonded pair's bonded stretch | 3546.1 | 3601, and 3597.4 in helium droplets | missed, 55 under |
+| the liquid's uncoupled OH stretch, 300 K | 3469.2 +- 6.4 | 3415 to 3425, HOD in D2O | missed, 44 to 54 over |
+| ice's uncoupled OH stretch, 240 K | 3365.9 +- 4.2 | 3279 at 123 K, HOD in ice Ih, rising with temperature | missed, 87 over the 123 K band |
+
+The pair's band has a second assignment in the summaries, 3537 and 3549 cm^-1 for the bonded stretch with 3601 the
+taking water's; against that one the walked 3546.1 is met. The field's accepted one is 3601. No measured ice band
+at 240 K came back; the summaries give no slope, and no slope of a size that a band has between 123 K and 240 K
+brings 3279 within 25 of 3365.9.
+
+The walked colours are of one water in its neighbours' pull held still, on S4r's forms. In the liquid and in ice
+they stand too high: the arms give back too little. In the pair the bonded arm gives back too much.
+
+Sources: [the water dimer's bonded stretch](https://www.researchgate.net/publication/6553416_Hydrogen_Bonded_OH-Stretching_Vibration_in_the_Water_Dimer),
+[the dimer in jets](https://pmc.ncbi.nlm.nih.gov/articles/PMC9157493/),
+[a table of OH bands](https://pubs.rsc.org/en/content/articlepdf/2018/cp/c8cp06281a),
+[HOD in ice Ih at 123 K](https://arxiv.org/pdf/2502.15557).
+
+## Task 5. The tier S4m
+
+Brief 33, `engine/kernel/briefs/SUMMED.md`; results, `engine/kernel/S4M_RESULTS.md`. The referee is
+`water5/sum4.rs`, the kernel `src_s4m/9s_summed4.wat` in `kernel_s4m.wasm`, a fork of S4r whose records hold by
+bits. It forms a triple's own pull as slopes and curves, answers the summed pull of all neighbours on twenty
+states, and reads what S4r's words miss of a molecule. The gate is 7 of 7 and the planted faults 12 of 12; the
+referee's own checks 4 of 4; the module is its pins by bits.
+
+| what the words miss, kJ/mol a molecule | the liquid, 300 K | ice, 240 K |
+|---|---|---|
+| on trial, `whole6.mjs`: the host's own pull, 343 states | -0.071 +- 0.019 | -0.201 +- 0.016 |
+| the tier: the module's own pull, twenty states | -0.036 +- 0.021 | -0.198 +- 0.015 |
+| the own pull's form's doubt, ten forms each a tenth short | 0.047 | 0.058 |
+| the tier's push at 1 g/cm3, places that stand still, MPa | -13.5 +- 5.3 | -64.9 +- 4.4 |
+
+The trial's reading crossed the note's 0.05 in the liquid, and the tier was built on it. The tier's own reading in
+the liquid is under 0.05 and under its form's doubt. In ice the words miss 0.2 kJ/mol a molecule by both.
+
+## What is not done, and why
+
+- **Places walked at two densities.** Every slope in ln density here is at places that stand still. A second walk
+  of each phase at another density was not made.
+- **The own pull on twins.** Both forms of the own pull stand on the 482 triples with nineteen places. Its doubt is
+  the largest of every number of tasks 2 and 5. More such triples need S4b's, S4l's and S4c's solves, which this
+  line did not run.
+- **Task 3 with the head.** The variant keeps law 7's charge and bendings. The head with the rest shape's own was
+  not formed.
+- **Arms moved together.** A colour here is one water's. Two waters' arms that ring together are in none.
+- **`CAMPAIGNS.md`, the register and the CI block** for S4m are the research lead's to word. None is changed.
+- **A pull request.** None is opened.

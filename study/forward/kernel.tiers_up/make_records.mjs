@@ -1050,6 +1050,26 @@ function deep(mod) {
     native: { id: "DEEP.md, FW4", label: "the far third" },
     use: { f12: ["premise", "Why the cube's law lays the far pull's own third on triples solved by second order."] } });
 
+  const [spread, adds, addsDoubt, pushes, pushesDoubt] = pick(told, new RegExp("(\\d+) of the triples stand at two spreads, so they give the push of a molecule of " +
+    "the liquid as well as its energy\\. CCSD\\(T\\) adds ([\\d.]+) ± ([\\d.]+) kJ/mol and (\\d+) ± (\\d+) MPa to second order\\."), whose);
+  const [lawAdds, lawAddsDoubt, lawPushes, lawPushesDoubt, off, offDoubt, offPush, offPushDoubt] = pick(told, new RegExp("as the law holds it, gives ([\\d.]+) ± " +
+    "([\\d.]+) and (\\d+) ± (\\d+)\\. The first less the second is (-[\\d.]+) ± ([\\d.]+) kJ/mol and (-\\d+) ± (\\d+) MPa"), whose);
+  statement("deep.push", { found, about: "the push of what CCSD(T) adds to three waters of the kernel's liquid",
+    says: `The sixth law's far third is somewhat too strong. Past second order CCSD(T) takes ${adds} ± ${addsDoubt} kJ/mol off the bond of a molecule ` +
+      `of the kernel's liquid and pushes outward by ${pushes} ± ${pushesDoubt} MPa. The law's far third takes ${lawAdds} ± ${lawAddsDoubt} and pushes by ` +
+      `${lawPushes} ± ${lawPushesDoubt}.`,
+    when: `${PARTS} The space is aug-cc-pVDZ, declared. ${spread} triples with a middle side under 4.6 Å are drawn from a walk at 300 K as a molecule ` +
+      `meets them, each at two spreads. The far third is damped by 2.3 a bohr, as the law holds it. The one less the other is ${bare(off)} ± ${offDoubt} ` +
+      `kJ/mol and ${bare(offPush)} ± ${offPushDoubt} MPa, toward a denser liquid.`,
+    grounds: [res, host, lines("deep", "the triples and their seven parts"), file("run", kernel("s4w_runs/twins_deep.json"), "what each stands for"), amps, held,
+      own("rests_on", "deep.far", "the far third on the same triples")],
+    wrong_if: "run4w.mjs read, run again on more triples at two spreads, reads the law's far third too weak past its own error.",
+    numbers: [num("CCSD(T) past second order, a molecule", adds, "kJ/mol", spread), num("its error", addsDoubt, "kJ/mol"), num("its push", pushes, "MPa", spread),
+      num("its error", pushesDoubt, "MPa"), num("the law's far third, a molecule", lawAdds, "kJ/mol", spread), num("its push", lawPushes, "MPa", spread),
+      num("the one less the other", off, "kJ/mol", spread), num("its push", offPush, "MPa", spread)],
+    native: { id: "DEEP.md, FW4", label: "the push of the far third" },
+    use: { f12: ["limit", "The cube's law holds its far third at a strength that its next edition lowers."] } });
+
   const [twins] = pick(told, /(\d+) triples are drawn from a walk at 300 K as a molecule meets them, each at two spreads/, whose);
   const [energy, doubt, push, pushDoubt] = pick(told, new RegExp("The limit moves a molecule by (-[\\d.]+) ± ([\\d.]+) kJ/mol and " +
     "its push by (-\\d+) ± (\\d+) MPa"), whose);
@@ -1080,7 +1100,8 @@ function deep(mod) {
     native: { id: "DEEP.md, FW1 and FW2", label: "cost" },
     use: { f12: ["background", "What a triple past the law's own costs."] } });
   link("limit.third", "led_to", "deep.third", "The same way of solving, in a wider space and past second order.", "deep");
-  link("deep.far", "supports", "whole.far_third", "The kernel's own triples hold the third that the theorem gives, at its strength.", "deep");
+  link("deep.far", "supports", "whole.far_third", "The kernel's own triples hold the third that the theorem gives.", "deep");
+  link("deep.push", "qualifies", "whole.far_third", "At two spreads of the triples its strength in the law reads somewhat too large.", "deep");
 }
 
 // ---- ice at rest under a law: a molecule's energy inside it, ten cells less five over the 600 between, at the side of
@@ -1144,6 +1165,20 @@ function natural(mod) {
       num("too much at the farthest", far, "kJ/mol"), num("its oxygens apart, the farthest", farAt, "Å")],
     native: { id: "NATURAL.md, FN3", label: "the shift" },
     use: { f12: ["limit", "The law of the cube's water holds its pairs without this shift until its next edition."] } });
+
+  const [others, kept, whole] = pick(told, /Each pair is read with the three formed on the other (\d+), and ([\d.]+) rms are left of ([\d.]+)\./, whose);
+  const [ruleBar] = pick(told, /\| FN4 [^|]*\| [\d.]+ kJ\/mol \| ([\d.]+) \|/, whose), read = `${+others + 1}`;
+  statement("natural.rule", { found, about: "the shift that the wider space brings to the pairs that are not solved again",
+    says: `Three numbers of a pair's older solves carry the shift to the pairs that are not solved again. Over ${read} pairs of the kernel's liquid, ` +
+      `each read with the three formed on the others, they leave ${kept} kJ/mol rms of ${whole}.`,
+    when: `${HOW} The three stand on what each water borrows in aug-cc-pVTZ, on what the correlation gains from aug-cc-pVDZ, and on what CCSD(T) ` +
+      `adds there. The bar was ${ruleBar}. The brief's own word for the shift, read from eight pairs, was missed at every distance.`,
+    grounds: [res, host, file("run", kernel("s4n_runs/pairs_deep.jsonl"), "the pairs, each solved both ways"),
+      file("run", kernel("s4n_runs/held_deep.json"), "the older solves of the same pairs"), wasm, held, own("rests_on", "natural.shift", "the shift")],
+    wrong_if: "run4n.mjs rule, run again on more pairs of the liquid, leaves more than the bar.",
+    numbers: [num("left by the three numbers, rms", kept, "kJ/mol", read), num("the shift, rms", whole, "kJ/mol", read), num("its bar", ruleBar, "kJ/mol")],
+    native: { id: "NATURAL.md, FN4", label: "the shift's rule" },
+    use: { f12: ["premise", "How the pairs of the cube's law take what a higher method adds in the wider space."] } });
 
   const [bar, keeps, all, less, more] = pick(told, new RegExp("Over (2\\^-\\d+) of an electron stand (\\d+ to \\d+) of the (\\d+) empty orbitals, and the step on them alone is " +
     "([\\d.]+) to ([\\d.]+) kJ/mol off"), whose);
@@ -2402,6 +2437,21 @@ function limit(mod) {
     decided_by: "One water solved at many shapes in both spaces, its least place at the limit, and the solved pairs and thirds read at that shape.",
     native: { id: "LIMIT.md, section 6", label: "what is not claimed" },
     use: { f12: ["limit", "Until it is answered the cube's next law holds its thirds with arms that are too long."] } });
+  const [bonds, deep, deepest, others, deepOther, deepestOther] = pick(told, new RegExp("aug-cc-pV5Z, (\\d+) hydrogen bonds hold ([\\d.]+) kJ/mol less than the rule gives " +
+    "them in the mean, ([\\d.]+) at the most, and (\\d+) pairs with no hydrogen bond ([\\d.]+), ([\\d.]+) at the most"), whose);
+  statement("limit.next_owed", { found, kind: "question", about: "the rule that takes a pair of waters to its space's limit, beside the next space",
+    says: `How much too hard does the rule bind a pair of waters? On trial, solves in aug-cc-pVQZ and aug-cc-pV5Z leave ${bonds} hydrogen bonds ${deep} ` +
+      `kJ/mol less bound than the rule in the mean, and ${others} other pairs ${deepOther}.`,
+    when: `The trial is second order by a published program, outside the tree. The rule is ${deepest} kJ/mol too deep at the most in a hydrogen bond and ` +
+      `${deepestOther} outside one. The rule's 3/4 was read beside aug-cc-pVTZ and aug-cc-pVQZ alone.`,
+    grounds: [res, own("rests_on", "limit.bond", "the bond by the rule"), own("rests_on", "limit.rows", "the pairs that the rule carried")],
+    wrong_if: "A record holds the kernel's own solves of these pairs in aug-cc-pVQZ, and the rule beside them.",
+    decided_by: "The kernel's own solves of the law's pairs in aug-cc-pVQZ, held to a referee by bits, beside the rule's word for each.",
+    numbers: [num("too deep in a hydrogen bond, mean", deep, "kJ/mol", bonds), num("the same, at the most", deepest, "kJ/mol"),
+      num("too deep outside one, mean", deepOther, "kJ/mol", others), num("the same, at the most, outside one", deepestOther, "kJ/mol")],
+    native: { id: "S4L_RESULTS.md", label: "what is not claimed" },
+    use: { f12: ["limit", "Until it is answered the cube's law binds its waters too hard, and its liquid is too dense for it."] } });
+  link("limit.next_owed", "qualifies", "limit.rows", "The shifts hold the rule, and on trial the next space puts it too deep.", "limit");
   link("wide.limit_owed", "led_to", "limit.bond", "The question asked how far a pair stands from its space's limit, and the two ways meet there.", "limit");
   link("wide.three", "led_to", "limit.third", "The same three waters, with nothing borrowed.", "limit");
   link("limit.bond", "led_to", "limit.rows", "The same solve on every near pair of the law's map.", "limit");

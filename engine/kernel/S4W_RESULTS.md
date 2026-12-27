@@ -26,8 +26,14 @@ it by CCSD(T) in the narrower space. A ring of three waters, their oxygens 2.91 
 One module holds the electrons' repulsion as squares and the other whole, and by second order they meet on the ring
 within 1e-4 kJ/mol. Of the 0.213 past second order CCSD gives 0.210 and the triples' part 0.003.
 
-**On 78 triples of the walked liquid the far pull's third takes what CCSD(T) adds from 0.0638 kJ/mol rms to 0.0274.**
-Its `C9 = ¾·ᾱ·C6'` has the strength 1 there and no damping. Formed on the 78, the strength is 0.911 and leaves 0.0268.
+**On 274 triples of the walked liquid the far pull's third takes what CCSD(T) adds from 0.0622 kJ/mol rms to 0.0272.**
+Its `C9 = ¾·ᾱ·C6'` has the strength 1 there and no damping. Formed on the 274, the strength is 0.853 and leaves
+0.0254.
+
+**The sixth law's far third is somewhat too strong.** 100 of the triples stand at two spreads, so they give the push
+of a molecule of the liquid as well as its energy. CCSD(T) adds 0.09 ± 0.14 kJ/mol and 35 ± 19 MPa to second order.
+The far third, damped by 2.3 a bohr as the law holds it, gives 0.31 ± 0.11 and 51 ± 18. The first less the second is
+−0.22 ± 0.08 kJ/mol and −16 ± 10 MPa, toward a denser liquid.
 
 **No thinning of the liquid is read from the wider space.** 160 triples are drawn from a walk at 300 K as a molecule
 meets them, each at two spreads 3% apart. The limit moves a molecule by −0.25 ± 0.19 kJ/mol and its push by −36 ± 27
@@ -45,8 +51,8 @@ MPa. That is toward a denser liquid, at 1.3 times its error.
 | W1 refusals, regime | 16 refused calls, each with its code; no imports, no relaxed SIMD, 64 and 98 regions apart, a memory that does not grow |
 | W2 two ways | the ring 6.3e-5 apart by the field and 7.9e-5 by second order, three H2 1.3e-5 and 1.7e-6, bar 1e-3; the words of `w_third` in aug-cc-pVDZ are those of `l_third` by bits |
 | W3 known answers | three waters 200 bohr apart hold 8.5e-8 wide and 2.5e-8 deep; a kept three in another order is 6.5e-5 off wide and 1.3e-9 deep; bar 1e-3 |
-| W4 the runs | 78 deep lines and 323 wide are their module's; one of each kind solved again to its bits |
-| W5 handed up | the far third leaves 0.0268 rms of 78 triples, bar 0.05 |
+| W4 the runs | 278 deep lines and 323 wide are their module's; one of each kind solved again to its bits |
+| W5 handed up | the far third leaves 0.0254 rms of 274 triples, bar 0.05 |
 
 ## First measurements
 
@@ -55,12 +61,12 @@ MPa. That is toward a denser liquid, at 1.3 times its error.
 | FW1 `w_third` of the ring, the median of three processes | 60 s | 90 s | 49 s, 49 to 50 |
 | FW2 `w_solve` of it by CCSD(T), the same | 256 s | 360 s | 223 s, 217 to 225 |
 | FW3 the shift, rms, under 3.3 Å and past 4.6 Å | 0.05; under 0.005 | 0.1; 0.01 | 0.0545 over 153 triples; 0.0046 over 102 |
-| FW4 CCSD(T) past second order: the strength; what the far third leaves, rms | 0.87; 0.03 | none; 0.05 | 78 triples of 100: 0.911; 0.0268 |
+| FW4 CCSD(T) past second order: the strength; what the far third leaves, rms | 0.87; 0.03 | none; 0.05 | 274 triples: 0.853; 0.0254 |
 
 Times are a processor's, on 4 processors under other work at a load of 9 to 11. `node run4w.mjs read` prints the last
-two rows and what the shift moves in the liquid, by `s4w_runs/twins.json`. By shell of the middle side, to 3.0, 3.3,
-3.8, 4.6, 5.6 Å and past, the shift moves a molecule by −0.04, −0.03, −0.01, −0.13, −0.08 and +0.05 kJ/mol. 80 of the
-240 twins and 22 of the 100 triples are owed.
+two rows and what the shift and CCSD(T) move in the liquid, by `twins.json` and `twins_deep.json` of `s4w_runs/`. By
+shell of the middle side, to 3.0, 3.3, 3.8, 4.6, 5.6 Å and past, the shift moves a molecule by −0.04, −0.03, −0.01,
+−0.13, −0.08 and +0.05 kJ/mol. 80 of the 240 twins are owed, and 22 triples of the first draw by CCSD(T).
 
 ## The planted faults
 
@@ -84,9 +90,9 @@ modules and the fragments. `scripts4w.mjs` is what the three hosts share, and `s
 
 ## What this tier owes upward
 
-- **The runs**: 80 more twins in the wider space, the last 22 triples by CCSD(T), and 100 twins by CCSD(T), which read
-  the push of what stands past second order.
-- **To the law's map**, the shift of a triple. **To the law's head**, the strength and the damping of the far third.
+- **The runs**: 80 more twins in the wider space, and the last 22 triples of the first draw by CCSD(T).
+- **To the law's map**, the shift of a triple. **To the law's head**, the strength and the damping of the far third:
+  the law's next edition takes them.
 - **The costs** by five processes on a quiet machine.
 
 ## What is not claimed

@@ -263,7 +263,7 @@
           "path": "engine/kernel/S4L_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "235b41369a36ec1964813abf427ce583e5dafee13e20f9994e3c2446dc42f162"
+            "value": "f7b59f4d6c5fe1e031db3bb0a44511148b1497b64832098cd7580d978d6cf86c"
           },
           "quote": "the module is its pins, 89 fields a record; 85 refused calls, each with its code"
         },
@@ -289,7 +289,7 @@
           "path": "engine/kernel/S4L_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "235b41369a36ec1964813abf427ce583e5dafee13e20f9994e3c2446dc42f162"
+            "value": "f7b59f4d6c5fe1e031db3bb0a44511148b1497b64832098cd7580d978d6cf86c"
           },
           "quote": "the rule is 0.107 rms off their middle, 0.253 at the most, bar 0.30"
         },
@@ -315,7 +315,7 @@
           "path": "engine/kernel/S4L_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "235b41369a36ec1964813abf427ce583e5dafee13e20f9994e3c2446dc42f162"
+            "value": "f7b59f4d6c5fe1e031db3bb0a44511148b1497b64832098cd7580d978d6cf86c"
           },
           "quote": "the bond turned 0.0046 off itself, bar 0.03; its sides exchanged 3.7e-10 in aug-cc-pVDZ, bar 1e-4"
         },
@@ -341,7 +341,7 @@
           "path": "engine/kernel/S4L_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "235b41369a36ec1964813abf427ce583e5dafee13e20f9994e3c2446dc42f162"
+            "value": "f7b59f4d6c5fe1e031db3bb0a44511148b1497b64832098cd7580d978d6cf86c"
           },
           "quote": "three waters 200 bohr apart hold 4.3e-8; a bent ring in another order is 2.1e-9 off"
         },
@@ -361,7 +361,7 @@
           "path": "engine/kernel/S4L_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "235b41369a36ec1964813abf427ce583e5dafee13e20f9994e3c2446dc42f162"
+            "value": "f7b59f4d6c5fe1e031db3bb0a44511148b1497b64832098cd7580d978d6cf86c"
           },
           "quote": "`node plants4l.mjs`, 13 of 13 planted faults caught."
         }
@@ -417,7 +417,7 @@
     "Any constant of liquid water or of ice."
   ],
   "owed": [
-    "The law of the step formed from the shifted pairs and thirds.",
+    "The rule put right by the next space: on trial it binds a pair 0.10 to 0.19 kJ/mol too hard in the mean.",
     "The molecule's own shape in the wider space."
   ]
 }

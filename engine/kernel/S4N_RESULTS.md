@@ -31,6 +31,27 @@ kJ/mol:
 The law's map holds the first column. The shift is the step less it: under 2.9 Å a pair is bound harder, past 3 Å less
 hard. `LIMIT.md`, choice 4, took the first column on the word of two pairs, and the shift is what that choice cost.
 
+**156 more pairs of the liquid carry the shift to every distance, and three numbers hold it to 0.025 kJ/mol.** Over
+the 168 the two ways stand 0.058 apart at the most. `node run4n.mjs read` gives the middle columns, with `--held` and
+the two held files, and `node run4n.mjs rule --held s4n_runs/held_deep.json` the last, in kJ/mol:
+
+| oxygens, Å | pairs | the step | the shift | its error | left by the three numbers, of the 156 |
+|---|---|---|---|---|---|
+| under 2.6 | 12 | +0.226 | **−0.185** | 0.016 | −0.010 ± 0.013 |
+| 2.6 to 2.75 | 22 | +0.051 | **−0.094** | 0.012 | +0.011 ± 0.007 |
+| 2.75 to 2.9 | 22 | −0.215 | **−0.032** | 0.006 | +0.011 ± 0.006 |
+| 2.9 to 3.1 | 22 | −0.456 | **−0.001** | 0.005 | −0.006 ± 0.005 |
+| 3.1 to 3.35 | 18 | −0.345 | **+0.019** | 0.008 | −0.013 ± 0.006 |
+| 3.35 to 3.7 | 22 | −0.263 | **+0.012** | 0.005 | −0.015 ± 0.005 |
+| 3.7 to 4.2 | 22 | −0.169 | **+0.032** | 0.008 | +0.004 ± 0.004 |
+| 4.2 to 4.8 | 16 | −0.047 | **+0.014** | 0.007 | 0.000 ± 0.003 |
+| 4.8 to 5.6 | 8 | −0.030 | **+0.011** | 0.004 | +0.001 ± 0.003 |
+| 5.6 to 7.4 | 4 | −0.007 | **+0.002** | 0.001 | −0.001 ± 0.001 |
+
+The three numbers stand on solves that the map's pairs already have. They are −0.112 of what each water borrows in
+aug-cc-pVTZ, 0.141 of what the correlation gains from aug-cc-pVDZ, and −0.084 of the step there as solved. Each pair
+is read with the three formed on the other 155, and 0.0251 rms are left of 0.0724.
+
 **A cut on the orbitals takes as much as the wider space brings.** Over 2^-17 of an electron stand 128 to 129 of the
 174 empty orbitals, and the step on them alone is 0.030 to 0.102 kJ/mol off. `d_bar` lays such a bar, for readings;
 `node run4n.mjs cut` prints them:
@@ -56,8 +77,8 @@ in the narrower space alone says nothing of the wider one.
 | N1 refusals, regime | 7 refused calls, each with its code; no imports, no relaxed SIMD, 119 regions apart, a memory that does not grow |
 | N2 two ways | the bond 1.7e-3 at the most, its triples 1.5e-4; two H2 1.1e-3 at the most; bar 2e-3 a part |
 | N3 known answers | two waters 200 bohr apart hold a step of 7.1e-7; their sides exchanged 7.0e-4 off, bar 1e-3, and a way 1.4e-3, bar 2e-3; turned 3.5e-4 off, bar 5e-3 |
-| N4 the gap | half of what the two ways stand apart: 0.0141 at the most from 2.7 Å, bar 0.02; 0.0233 under it, bar 0.04 |
-| N5 the runs | 18 lines are their module's; two pairs solved again to their bits |
+| N4 the gap | half of what the two ways stand apart: 0.0166 at the most in 144 pairs from 2.7 Å, bar 0.02; 0.0290 in 24 under it, bar 0.04 |
+| N5 the runs | 174 lines are their module's; two pairs solved again to their bits |
 
 ## First measurements
 
@@ -65,12 +86,14 @@ in the narrower space alone says nothing of the wider one.
 |---|---|---|---|
 | FN1 a pair by `d_pair`, the median of five processes | 350 s | 500 s | 331 s, 315 to 335 |
 | FN2 the bond at 2.80 Å | −0.239 kJ/mol | 0.01 | −0.239 |
-| FN3 the shift, by shell | −0.08 to 2.75 Å, −0.05 to 2.9, +0.01 to 3.1, +0.04 to 3.4, +0.05 to 3.7, +0.07 to 4.2 | twice its error | −0.104, −0.051, +0.004, +0.037, one pair, +0.047: in the bars |
-| FN4 a function for the shift, each pair left out | 0.02 kJ/mol | 0.04 | the runs stand at 12 pairs; not read |
-| FN5 half the two ways' gap | 0.03 at the most | 0.05 | 0.023 at the most |
+| FN3 the shift, by shell | −0.08 to 2.75 Å, −0.05 to 2.9, +0.01 to 3.1, +0.04 to 3.4, +0.05 to 3.7, +0.07 to 4.2 | twice its error | −0.126, −0.032, −0.001, +0.018, +0.011, +0.032: **missed** at each |
+| FN4 a function for the shift, each pair left out | 0.02 kJ/mol | 0.04 | 0.025 rms over 156 pairs |
+| FN5 half the two ways' gap | 0.03 at the most | 0.05 | 0.029 at the most |
 
 FN2 and FN3 were foretold from eight pairs that a published program had solved on trial. The kernel's own eight are
-within 0.002 of them. Times are a processor's, on 4 processors under other work at a load of 4 to 5.
+within 0.002 of them. **Eight pairs were too few to foretell FN3**: over 168 the shift is deeper than foretold under
+2.75 Å and less than half as large from 3.1 to 4.2. Times are a processor's, on 4 processors under other work at a load
+of 4 to 5.
 
 ## The planted faults
 
@@ -91,12 +114,13 @@ brief's bar is the step's, and a way now has N2's, 2e-3.
 ## The files
 
 `97n_natural4.wat` of `src_s4n/` is new, and `nat4.rs` is its referee. `pin4n.rs` writes `pins4n.json`
-(`PINS4N_SHAPE.md`), and `pins4n.sha256` lists the pins, the modules and the fragments. `s4n_runs/` holds the lines.
+(`PINS4N_SHAPE.md`), and `pins4n.sha256` lists the pins, the modules and the fragments. `s4n_runs/` holds the lines:
+`pairs_1of1.jsonl` the first 12, `pairs_deep.jsonl` the 156, and `held.json` and `held_deep.json` the map's words.
 
 ## What this tier owes upward
 
-- **The shift on 156 more pairs** of the walked liquid, whose solves run, and FN4 on them.
-- **To the law's map**, the shift of every row, beside its limit's: the law's next edition takes it.
+- **To the law's map**, the shift of every row by the three numbers, beside its limit's: the law's next edition
+  takes it. From 3.1 to 3.7 Å the three numbers leave 0.014 of it.
 - **The costs** by five processes on a quiet machine, and a test that meets code 13.
 
 ## What is not claimed

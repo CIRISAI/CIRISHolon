@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "kernel.deep_pair",
   "name": "a pair of waters by CCSD(T) in the wider space, on every empty orbital, in the kernel",
-  "plain": "What CCSD(T) adds to second order for a pair of waters is the step. The kernel held it in a space of 41 functions a molecule, where each water borrows the other's functions and the two ways of counting stand up to 0.36 kJ/mol apart. S4n solves the pair in 92 functions a molecule, both ways, on every one of its 174 empty orbitals, and the two ways meet within 0.05. The law's pairs are off by 0.06 kJ/mol rms for want of it. A cut on the orbitals that hold little is kept as a call for readings alone, for it takes away as much as the wider space brings.",
+  "plain": "What CCSD(T) adds to second order for a pair of waters is the step. The kernel held it in a space of 41 functions a molecule, where each water borrows the other's functions and the two ways of counting stand up to 0.36 kJ/mol apart. S4n solves the pair in 92 functions a molecule, both ways, on every one of its 174 empty orbitals, and the two ways meet within 0.05. The law's word is 0.07 kJ/mol rms off for want of it over 156 pairs of the walked liquid, and three numbers of their older solves hold that shift to 0.025. A cut on the orbitals that hold little is kept as a call for readings alone, for it takes away as much as the wider space brings.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -259,7 +259,7 @@
           "path": "engine/kernel/S4N_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "4d7d69cb35ce915a97c71124fe932b3dcc326dcf64ac078d4f593199bb84ed82"
+            "value": "c269c0b060c96851b1a800f89966b787d497334f78673a3f3eeee4341d9fb73e"
           },
           "quote": "the module is its pins, 114 fields a record"
         },
@@ -285,7 +285,7 @@
           "path": "engine/kernel/S4N_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "4d7d69cb35ce915a97c71124fe932b3dcc326dcf64ac078d4f593199bb84ed82"
+            "value": "c269c0b060c96851b1a800f89966b787d497334f78673a3f3eeee4341d9fb73e"
           },
           "quote": "the bond 1.7e-3 at the most, its triples 1.5e-4"
         },
@@ -311,7 +311,7 @@
           "path": "engine/kernel/S4N_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "4d7d69cb35ce915a97c71124fe932b3dcc326dcf64ac078d4f593199bb84ed82"
+            "value": "c269c0b060c96851b1a800f89966b787d497334f78673a3f3eeee4341d9fb73e"
           },
           "quote": "two waters 200 bohr apart hold a step of 7.1e-7"
         },
@@ -328,7 +328,7 @@
         "reader": "gap"
       },
       "bound": {
-        "value": 0.0141,
+        "value": 0.0166,
         "unit": "absolute"
       },
       "basis": "realised",
@@ -337,9 +337,9 @@
           "path": "engine/kernel/S4N_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "4d7d69cb35ce915a97c71124fe932b3dcc326dcf64ac078d4f593199bb84ed82"
+            "value": "c269c0b060c96851b1a800f89966b787d497334f78673a3f3eeee4341d9fb73e"
           },
-          "quote": "0.0141 at the most from 2.7 Å, bar 0.02"
+          "quote": "0.0166 at the most in 144 pairs from 2.7 Å, bar 0.02"
         },
         {
           "gate": "the kernel, S4n: the committed kernel_s4n.wasm meets the referee's pins (pins4n.sha256; S4n 8 gates, the solves of two waters and the cost a quiet-machine run)"
@@ -357,7 +357,7 @@
           "path": "engine/kernel/S4N_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "4d7d69cb35ce915a97c71124fe932b3dcc326dcf64ac078d4f593199bb84ed82"
+            "value": "c269c0b060c96851b1a800f89966b787d497334f78673a3f3eeee4341d9fb73e"
           },
           "quote": "**Every planted fault is caught**: 12 of 12, the text without a fault green."
         }
@@ -381,6 +381,14 @@
         "quote": "The map's word binds by 0.128 kJ/mol too little at 2.60 Å and by 0.096 too much at 3.93 Å, 0.059 rms over the 12."
       }
     },
+    "shift_left_by_three_numbers": {
+      "value": 0.0251,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4N_RESULTS.md",
+        "quote": "156 more pairs of the liquid carry the shift to every distance, and three numbers hold it to 0.025 kJ/mol."
+      }
+    },
     "two_ways_apart_at_the_most": {
       "value": 0.047,
       "unit": "kJ/mol",
@@ -397,7 +405,6 @@
     "Any constant of liquid water or of ice."
   ],
   "owed": [
-    "The shift on 156 more pairs of the walked liquid, and a function that carries it to the rest of the map.",
     "The shift in the map of the law of the step."
   ]
 }

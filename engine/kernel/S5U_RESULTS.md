@@ -33,18 +33,19 @@ the whole bending, the richer near third. What is left:
 
 | what is not in law 6 | its size at 300 K, % of the density |
 |---|---|
+| the pairs' limit put right: `LIMIT.md`'s rule binds them too hard (`DELTAS.md`, W11) | −2.4 ± 0.2 on trial |
 | what the arms answer at the liquid's own close pairs | −0.4 and +0.5 on trial, by the form it takes |
 | what the arms answer among three | −2.3 ± 2.5 on 168 fresh twins of triples |
 | the nuclei's own motion, by the count (`COUNTED.md`) | −0.8 to −1.3 |
 | four waters past the law's own answer, ten clusters of the liquid | −0.2 |
 | the triples in a wider space (`DEEP.md`) | +1.2 ± 0.6 on 141 fresh twins of triples |
 
-**The first two are the least tested, and they are the next edition of the map.** A pair's word of the arms comes from
-S4d's function, formed on 120 pairs of law 5's walk. 52 fresh pairs of the liquid are solved with their arms moved,
-and the 25 of them under 3.2 Å miss it by 0.54 kJ/mol rms, of 0.62 asked (`s5u_runs/arms_fresh.json`). A close bent
-pair at 2.84 Å answers −0.67, and its word is −1.83. Formed anew on those pairs too, in two forms, the words move the
-liquid of trial walks of 75 ps from 1.029 to 1.025 and to 1.034 g/cm³, each ± 0.003. A triple's word is one share of
-its third, and 336 fresh triples miss it by 0.14 kJ/mol rms, of 0.36.
+**What the arms answer is the least tested. With the pairs' limit it is the next edition of the map.** A pair's word
+of the arms comes from S4d's function, formed on 120 pairs of law 5's walk. 52 fresh pairs of the liquid are solved
+with their arms moved, and the 25 of them under 3.2 Å miss it by 0.54 kJ/mol rms, of 0.62 asked
+(`s5u_runs/arms_fresh.json`). A close bent pair at 2.84 Å answers −0.67, and its word is −1.83. Formed anew on those
+pairs too, in two forms, the words move the liquid of trial walks of 75 ps from 1.029 to 1.025 and to 1.034 g/cm³,
+each ± 0.003. A triple's word is one share of its third, and 336 fresh triples miss it by 0.14 kJ/mol rms, of 0.36.
 
 ## The tests
 

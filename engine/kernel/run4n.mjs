@@ -5,6 +5,8 @@
 //        node run4n.mjs held --places FILE --out FILE
 //                                                 the step in aug-cc-pVDZ of every place, a line [hartree as solved,
 //                                                 hartree in the pair's functions, x 18]: a file for --held
+//        node run4n.mjs rule --held FILE          FN4: the shift by three numbers of a pair's older solves, each pair
+//                                                 left out of its own reading
 //        node run4n.mjs rows --out FILE           the step of each place that stands, a line [hartree, x 18], for a
 //                                                 word of its own: map5u.mjs --add takes the number of a line for
 //                                                 the pair's whole energy
@@ -17,7 +19,10 @@
 //                    ...]; bohr, O H H a water. i is a place's number, its row's where the file names none. `read`
 //                    and `rows` take the places of this file alone where it is named
 //   --held FILE      {"pairs": [[hartree, ..., x 18], ...]}: a row's first number is the step in aug-cc-pVDZ that the
-//                    map holds for its place. The shift is the step here less that one
+//                    map holds for its place. The shift is the step here less that one. Several files stand with a
+//                    comma between them. `rule` takes the rows that hold S4l's correlation after it, as
+//                    s4n_runs/held_deep.json does: in aug-cc-pVTZ as solved and in the pair's functions, and in
+//                    aug-cc-pVDZ in the pair's functions
 //   --bar k          `pairs` and `held` keep the orbitals that hold more than 2^-k of an electron, not every one
 //   --runs DIR       the folder of the lines, s4n_runs beside this file where none is named
 //   --kernel FILE    another build of the module
@@ -81,10 +86,10 @@ const row = (name, ...v) => console.log(`${name.padEnd(20)}${v.map((w) => `${w}`
 const ENDS = [2.6, 2.75, 2.9, 3.1, 3.35, 3.7, 4.2, 4.8, 5.6, 7.4];
 const SHELLS = [...ENDS, Infinity].map((to, k) => ({ from: k ? ENDS[k - 1] : 0, to,
   name: k === 0 ? `under ${to}` : to === Infinity ? `past ${ENDS[k - 1]}` : `${ENDS[k - 1]} to ${to}` }));
+const heldRows = (run) => run.held.flatMap((f) => JSON.parse(readFileSync(f, 'utf8')).pairs);
 function read(run) {
   const { all, got } = standing(run);
-  const held = run.held && new Map(JSON.parse(readFileSync(run.held, 'utf8')).pairs
-    .map((r) => [key(r.slice(-18)), r[0]]));
+  const held = run.held && new Map(heldRows(run).map((r) => [key(r.slice(-18)), r[0]]));
   const P = got.map((l) => {
     const { step, ways } = named(l.said), narrower = held?.get(key(l.x));
     return { R: oxygens(l.x), step, half: (ways.solved - ways.both) / 2,
@@ -120,6 +125,45 @@ function read(run) {
     console.log(`FN3: from ${from} to ${to} angstrom the shift of ${s.length} pairs is ${m.toFixed(4)}, foretold `
       + `${due.toFixed(2)}, bar ${bar.toFixed(4)}: ${Math.abs(m - due) <= bar ? 'in' : 'PAST'} it`);
   }
+}
+
+// ---- FN4: the shift as three numbers of the pair's older solves, by least squares, each pair left out in its turn
+function rule(run) {
+  if (!run.held) stop('`rule` asks for --held, a file whose rows hold S4l\'s correlation');
+  const by = new Map(heldRows(run).filter((r) => r.length === 22).map((r) => [key(r.slice(-18)), r.slice(0, 4)]));
+  const P = standing(run).got.filter((l) => by.has(key(l.x))).map((l) => {
+    const [held, solvedT, bothT, bothD] = by.get(key(l.x));
+    return { R: oxygens(l.x), y: KJ * (named(l.said).step - held),
+      a: [solvedT - bothT, bothT - bothD, held].map((v) => KJ * v) };
+  });
+  if (P.length < 4) stop(`${P.length} pairs stand with S4l's numbers: too few`);
+  // the inverse of the three columns' squares, by Cramer's rule
+  const N = [0, 1, 2].map((i) => [0, 1, 2].map((j) => P.reduce((s, p) => s + p.a[i] * p.a[j], 0)));
+  const minor = (i, j) => {
+    const [a, b] = [0, 1, 2].filter((k) => k !== i), [c, d] = [0, 1, 2].filter((k) => k !== j);
+    return (N[a][c] * N[b][d] - N[a][d] * N[b][c]) * ((i + j) % 2 ? -1 : 1);
+  };
+  const det = [0, 1, 2].reduce((s, j) => s + N[0][j] * minor(0, j), 0);
+  const inv = [0, 1, 2].map((i) => [0, 1, 2].map((j) => minor(j, i) / det));
+  const g = [0, 1, 2].map((i) => P.reduce((s, p) => s + p.a[i] * p.y, 0));
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], c = inv.map((r) => dot(r, g));
+  for (const p of P) p.left = (p.y - dot(p.a, c)) / (1 - dot(p.a, inv.map((r) => dot(r, p.a))));
+  console.log(`S4n: the shift of ${P.length} pairs is ${c[0].toFixed(3)} of what each water borrows in aug-cc-pVTZ, `
+    + `${c[1].toFixed(3)} of what\nthe correlation gains from aug-cc-pVDZ and ${c[2].toFixed(3)} of the step there; `
+    + 'kJ/mol');
+  row('the oxygens,', 'pairs', 'shift,', 'shift,', 'left out,', 'left out,', 'its');
+  row('  angstrom', '', 'mean', 'rms', 'mean', 'rms', 'error');
+  const told = (name, v) => {
+    if (!v.length) return;
+    const y = v.map((p) => p.y), left = v.map((p) => p.left), m = mean(left);
+    const error = Math.sqrt(left.reduce((q, x) => q + (x - m) ** 2, 0) / Math.max(1, v.length - 1) / v.length);
+    row(name, v.length, ...[mean(y), rms(y), m, rms(left), error].map((x) => x.toFixed(4)));
+  };
+  for (const { from, to, name } of SHELLS) told(`  ${name}`, P.filter((p) => p.R >= from && p.R < to));
+  told('  all', P);
+  const all = rms(P.map((p) => p.left));
+  console.log(`FN4: ${all.toFixed(4)} kJ/mol rms are left, foretold 0.02, bar 0.04: `
+    + `${all <= 0.04 ? 'in' : 'PAST'} it`);
 }
 
 // ---- the step in the narrow space, whose word as solved is what the law's map holds
@@ -186,17 +230,19 @@ function show(run) {
 function main(args) {
   const option = (name, other) => { const k = args.indexOf(name); return k < 0 ? other : args.splice(k, 2)[1]; };
   const path = (v) => v && resolve(v);
-  const run = { places: path(option('--places', null)), held: path(option('--held', null)),
+  const run = { places: path(option('--places', null)),
+    held: option('--held', null)?.split(',').map((f) => resolve(f)),
     out: path(option('--out', null)), dir: resolve(option('--runs', RUNS)),
     kernel: resolve(option('--kernel', KERNEL)), most: +option('--most', Infinity), bar: +option('--bar', 0) };
   const [verb, share = '1/1'] = args, part = share.match(/^(\d+)\/(\d+)$/)?.slice(1).map(Number) ?? [];
   if (!existsSync(run.kernel)) stop(`${run.kernel} is absent: --kernel names the module`);
   if (verb === 'read') return read(run);
+  if (verb === 'rule') return rule(run);
   if (verb === 'rows') return rows(run);
   if (verb === 'held') return narrower(run);
   if (verb === 'cut') return cut(run);
   if (verb === 'show') return show(run);
-  if (verb !== 'pairs') stop('one of pairs, read, held, rows, cut, show');
+  if (verb !== 'pairs') stop('one of pairs, read, held, rule, rows, cut, show');
   if (!(part[0] >= 1 && part[0] <= part[1])) stop(`"${share}" is no slice a/b`);
   if (!run.places) stop('--places names the file of the pairs');
   return slice(part, run);

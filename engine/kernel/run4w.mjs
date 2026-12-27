@@ -2,7 +2,8 @@
 // usage: node run4w.mjs wide a/b --places FILE   w_third of every place: by second order in aug-cc-pVDZ and in
 //                                                aug-cc-pVTZ, and the limit
 //        node run4w.mjs deep a/b --places FILE   w_solve of every place in aug-cc-pVDZ, to CCSD(T)
-//        node run4w.mjs read                     FW3, the shift by shell, and FW4, the far pull's third
+//        node run4w.mjs read                     FW3, the shift by shell, and FW4, the far pull's third, and what
+//                                                both move in the liquid, by twins.json and twins_deep.json
 //        node run4w.mjs show                     the demo: one ring of three by both, part by part, some 6 minutes
 //   a/b is slice a of b, from 1; a slice is one process, and 1/1 stands where none is named.
 //   --places FILE    {"thirds": [[..., x 27], ...]}, a row's last 27 numbers its place, or [{i, c}, ...] or [{i, at},
@@ -27,8 +28,8 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { C9, KERNELS, KJ, METHODS, RING, RUNS, SOLVES, bits, digest, formed, kept, lines, load, mean, middle, named,
-  placesOf, rms, used } from './scripts4w.mjs';
+import { C9, KERNELS, KJ, METHODS, RING, RUNS, SOLVES, bits, digest, far, formed, kept, lines, load, mean, middle,
+  named, placesOf, rms, used } from './scripts4w.mjs';
 
 const stop = (why) => { console.log(`S4w runs: ${why}`); process.exit(1); };
 const kj = (v, d = 5) => (KJ * v).toFixed(d);
@@ -65,20 +66,25 @@ function slice(part, [one, of], run) {
 const row = (name, ...v) => console.log(`${name.padEnd(30)}${v.map((w) => `${w}`.padStart(13)).join('')}`);
 const shells = (ends) => [...ends, Infinity].map((to, k) => ({ from: k ? ends[k - 1] : 0, to,
   name: k === 0 ? `under ${to} angstrom` : to === Infinity ? `past ${ends[k - 1]}` : `${ends[k - 1]} to ${to}` }));
-// what a reading of the thirds moves in a molecule of the liquid that twins.json is drawn from: its energy, and by
+// what a reading of the thirds moves in a molecule of the liquid that the twins are drawn from: its energy, and by
 // the two spreads its push. A shell's error is its own scatter. Two draws can meet one place, and each keeps its line
-function moves(dir) {
-  const file = join(dir, 'twins.json');
+const SHIFT = [['the shift', (p) => p.shift], ["the field's", (p) => p.wide.field - p.narrow.field],
+  ["the rest's", (p) => p.limit - p.wide.field - p.narrow.correlation]];
+// the far pull's third stands here as the sixth law holds it, damped by 2.3 a bohr
+const PAST = [['past second order', (p) => p.said[3] - p.said[1]], ["the far pull's third", (p) => far(p.c, 2.3)],
+  ['the one less the other', (p) => p.said[3] - p.said[1] - far(p.c, 2.3)]];
+function moves(dir, part, twinsOf, readings) {
+  const file = join(dir, twinsOf);
   if (!existsSync(file)) return;
   const { ends, spread, push, drawn, twins } = JSON.parse(readFileSync(file, 'utf8'));
-  const module = digest(KERNELS.wide).slice(0, 16), list = lines(dir, 'wide');
-  const by = new Map(list.filter((l) => l.why === 0 && l.module === module).map((l) => [l.i, named(l.said)]));
+  const module = digest(KERNELS[part]).slice(0, 16), list = lines(dir, part);
+  const by = new Map(list.filter((l) => l.why === 0 && l.module === module)
+    .map((l) => [l.i, part === 'wide' ? named(l.said) : l]));
   const stand = twins.filter(([i]) => by.has(i) && by.has(i + 1));
   if (stand.length < 2 * drawn.length) return;
   console.log(`  ${stand.length} of ${twins.length} stand at two spreads; as a molecule of the liquid meets them:`);
   row('', 'kJ/mol', 'its error', 'push, MPa', 'its error');
-  for (const [name, f] of [['the shift', (p) => p.shift], ["the field's", (p) => p.wide.field - p.narrow.field],
-    ["the rest's", (p) => p.limit - p.wide.field - p.narrow.correlation]]) {
+  for (const [name, f] of readings) {
     const shell = drawn.map((n, s) => {
       const v = stand.filter((t) => t[1] === s).map(([i, , c]) => {
         const [near, far] = [by.get(i), by.get(i + 1)].map((p) => KJ * f(p));
@@ -92,9 +98,10 @@ function moves(dir) {
     const [e, p] = [0, 1].map((k) => ({ m: shell.reduce((s, x) => s + x[k].m, 0),
       d: Math.sqrt(shell.reduce((s, x) => s + x[k].e, 0)) }));
     row(name, e.m.toFixed(3), e.d.toFixed(3), p.m.toFixed(1), p.d.toFixed(1));
-    if (name === 'the shift') {
+    if (name === readings.at(part === 'wide' ? 0 : -1)[0]) {
       const [each, pushes] = [[0, 3], [1, 1]].map(([k, d]) => shell.map((x) => x[k].m.toFixed(d)).join(', '));
-      console.log(`    by shell, to ${ends.join(', ')} angstrom and past: ${each} kJ/mol; ${pushes} MPa`);
+      const past = ends.length < drawn.length ? ' and past' : '';
+      console.log(`    by shell, to ${ends.join(', ')} angstrom${past}: ${each} kJ/mol; ${pushes} MPa`);
     }
   }
 }
@@ -127,7 +134,7 @@ function read(run) {
       console.log(`  ${name} ${r.toFixed(4)} rms, foretold ${due}, bar ${2 * due}: ${verdict} it`);
     }
   }
-  moves(run.dir);
+  moves(run.dir, 'wide', 'twins.json', SHIFT);
   console.log(`\nFW4: CCSD(T) less second order of ${deep.length} triples in aug-cc-pVDZ, kJ/mol, on the far pull's `
     + `third, C9 = ${C9.toFixed(1)} hartree bohr^9`);
   if (!deep.length) return;
@@ -147,6 +154,7 @@ function read(run) {
       console.log(`  ${kj(left, 4)} rms left, foretold 0.03, bar 0.05: ${KJ * left <= 0.05 ? 'in' : 'PAST'} it`);
     }
   }
+  moves(run.dir, 'deep', 'twins_deep.json', PAST);
 }
 
 // ---- the demo

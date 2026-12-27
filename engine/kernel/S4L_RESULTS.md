@@ -40,8 +40,8 @@ third 3.8.
 
 ## The tests
 
-`PATH` holds `wasm-tools`. `node gate4l.mjs`, 7 of 7, pins at 250 records of 9 scripts. L0 is `cargo test --release -p
-holon-kernel-ref --test kernel4l_ref`, 5 of 5.
+`PATH` holds `wasm-tools`. `node gate4l.mjs`, 7 of 7, pins at 250 records of 9 scripts. L0 is
+`cargo test --release -p holon-kernel-ref --test kernel4l_ref`, 5 of 5.
 
 | test | reading, kJ/mol where no unit stands |
 |---|---|
@@ -86,3 +86,7 @@ page more is red in the regime alone.
 The liquid at 300 K and the ice at rest on this law are not walked here. The rule's 3/4 is declared, read outside the
 tree on 18 pairs against the next space, and over 30 kJ/mol it lies up to 0.9 low. CCSD(T)'s own limit is not taken,
 0.3 kJ/mol at a bond on trial. A third is second order, and what CCSD adds past it is left out, up to 0.25.
+
+**The rule puts a pair too deep.** On trial in aug-cc-pVQZ and aug-cc-pV5Z, 8 hydrogen bonds hold 0.19 kJ/mol less
+than the rule gives them in the mean, 0.42 at the most, and 13 pairs with no hydrogen bond 0.10, 0.27 at the most. The
+bond of the first table holds −20.86 there. The next space's tier puts the rule right (`DELTAS.md`, W11).

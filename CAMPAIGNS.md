@@ -1767,10 +1767,14 @@ The kernel solves the electrons of one molecule exactly in the declared basis ST
 (S4p, `engine/kernel/S4P_RESULTS.md`). The law stands on those solves: six columns (S5l,
 `engine/kernel/S5L_RESULTS.md`); the seventh, an electron's crossing, with every number of the law formed by the
 kernel's own fit (S5x, `engine/kernel/S5X_RESULTS.md`); and the law grown on the pairs that its own walk visits (S5y,
-`engine/kernel/S5Y_RESULTS.md`), within 0.27 kJ/mol of the exact answer at 60 pairs of a new walk, solved after it. No
-constant of ice or of the liquid is read on the kernel's own law: the program and its gate are built
-(`engine/kernel/briefs/ROW.md`), and its runs are under way on `claude/water-bench-row`, on the research lead's word
-of 2026-12-26.
+`engine/kernel/S5Y_RESULTS.md`), within 0.27 kJ/mol of the exact answer at 60 pairs of a new walk, solved after it.
+The kernel solves three waters at once and reads what the third adds to their pairs (S4t), and its step holds it (S5z).
+It counts the nuclei's motion on its own walk (S5n) and lays the cube's sheet from a walk of its own water (S5v). It
+solves molecules, pairs and triples in wider spaces, to a declared limit and by CCSD(T) (S4b, S4l, S4d, S4w, S4n), and
+its sixth law walks on those solves with the whole liquid answering (S5u). `engine/kernel/DELTAS.md` lists each
+difference of that water from real water, with the wire that closes it. No constant of the bench is read on the grown
+law: the program and its gate are built (`engine/kernel/briefs/ROW.md`), and its runs are under way on
+`claude/water-bench-row`, on the research lead's word of 2026-12-26.
 Item 5, the allocator's price (`engine/kernel/briefs/PRICE.md`): the
 referee, its pins, the kernel by hand (S5q, `engine/kernel/kernel_s5q.wasm`) and the gate are built, and the kernel
 equals the referee by bits at 552 call records; its planted faults, its cost programs, its first measurement and its

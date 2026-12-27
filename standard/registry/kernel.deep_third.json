@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "kernel.deep_third",
   "name": "three waters at the limit of their electrons' space, and past second order, in the kernel",
-  "plain": "Three waters hold energy past their pairs. S4w solves the three, each two and each one in the functions of the three, so that nothing is borrowed. One module does it by second order in two spaces, of 41 and of 92 functions a molecule, and a declared rule carries it to the limit. The other, kernel_s4c.wasm, does it by CCSD(T) in the narrower space. A ring holds 6.42 kJ/mol by second order, 6.38 at the limit and 6.21 by CCSD(T). What CCSD(T) adds is the far pull's own third, to 0.027 kJ/mol over 78 triples of the walked liquid.",
+  "plain": "Three waters hold energy past their pairs. S4w solves the three, each two and each one in the functions of the three, so that nothing is borrowed. One module does it by second order in two spaces, of 41 and of 92 functions a molecule, and a declared rule carries it to the limit. The other, kernel_s4c.wasm, does it by CCSD(T) in the narrower space. A ring holds 6.42 kJ/mol by second order, 6.38 at the limit and 6.21 by CCSD(T). What CCSD(T) adds is the far pull's own third, to 0.025 kJ/mol over 274 triples of the walked liquid.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -42,7 +42,11 @@
     },
     {
       "path": "engine/kernel/S4W_RESULTS.md",
-      "quote": "On 78 triples of the walked liquid the far pull's third takes what CCSD(T) adds from 0.0638 kJ/mol rms to 0.0274."
+      "quote": "On 274 triples of the walked liquid the far pull's third takes what CCSD(T) adds from 0.0622 kJ/mol rms to 0.0272."
+    },
+    {
+      "path": "engine/kernel/S4W_RESULTS.md",
+      "quote": "The first less the second is −0.22 ± 0.08 kJ/mol and −16 ± 10 MPa, toward a denser liquid."
     },
     {
       "path": "engine/kernel/S4W_RESULTS.md",
@@ -50,7 +54,7 @@
     },
     {
       "path": "engine/kernel/S4W_RESULTS.md",
-      "quote": "80 of the 240 twins and 22 of the 100 triples are owed."
+      "quote": "80 of the 240 twins are owed, and 22 triples of the first draw by CCSD(T)."
     }
   ],
   "views": [
@@ -155,7 +159,7 @@
             "quote": "the far third at the strength and the damping read leaves the kept triples under 0.05 kJ/mol rms"
           },
           "budget": {
-            "quantity": "CCSD(T) less second order of a triple, less the far pull's third at the strength formed on them, in kJ/mol: the root mean square over 78 triples of a walked liquid",
+            "quantity": "CCSD(T) less second order of a triple, less the far pull's third at the strength formed on them, in kJ/mol: the root mean square over 274 triples of a walked liquid",
             "bound": 0.05,
             "unit": "absolute"
           },
@@ -227,7 +231,7 @@
             "quote": "the far third at the strength and the damping read leaves the kept triples under 0.05 kJ/mol rms"
           },
           "budget": {
-            "quantity": "CCSD(T) less second order of a triple, less the far pull's third at the strength formed on them, in kJ/mol: the root mean square over 78 triples of a walked liquid",
+            "quantity": "CCSD(T) less second order of a triple, less the far pull's third at the strength formed on them, in kJ/mol: the root mean square over 274 triples of a walked liquid",
             "bound": 0.05,
             "unit": "absolute"
           },
@@ -263,7 +267,7 @@
           "path": "engine/kernel/S4W_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "cbda89929d431105a6e376fdd26a4eb4e496778ca7f4cd5eeae1437a9091198a"
+            "value": "ce873cf345894d6f617d46477669992318c38287a7bb58c0584ceb19fc12611f"
           },
           "quote": "each module is its pins, 89 fields a record wide and 79 deep"
         },
@@ -289,7 +293,7 @@
           "path": "engine/kernel/S4W_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "cbda89929d431105a6e376fdd26a4eb4e496778ca7f4cd5eeae1437a9091198a"
+            "value": "ce873cf345894d6f617d46477669992318c38287a7bb58c0584ceb19fc12611f"
           },
           "quote": "the ring 6.3e-5 apart by the field and 7.9e-5 by second order"
         },
@@ -315,7 +319,7 @@
           "path": "engine/kernel/S4W_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "cbda89929d431105a6e376fdd26a4eb4e496778ca7f4cd5eeae1437a9091198a"
+            "value": "ce873cf345894d6f617d46477669992318c38287a7bb58c0584ceb19fc12611f"
           },
           "quote": "three waters 200 bohr apart hold 8.5e-8 wide and 2.5e-8 deep; a kept three in another order is 6.5e-5 off wide and 1.3e-9 deep"
         },
@@ -332,7 +336,7 @@
         "reader": "far_third"
       },
       "bound": {
-        "value": 0.0268,
+        "value": 0.0254,
         "unit": "absolute"
       },
       "basis": "realised",
@@ -341,9 +345,9 @@
           "path": "engine/kernel/S4W_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "cbda89929d431105a6e376fdd26a4eb4e496778ca7f4cd5eeae1437a9091198a"
+            "value": "ce873cf345894d6f617d46477669992318c38287a7bb58c0584ceb19fc12611f"
           },
-          "quote": "the far third leaves 0.0268 rms of 78 triples, bar 0.05"
+          "quote": "the far third leaves 0.0254 rms of 274 triples, bar 0.05"
         },
         {
           "gate": "the kernel, S4w: the committed kernel_s4w.wasm and kernel_s4c.wasm meet the referee's pins (pins4w.sha256; S4w 8 gates, the solves of three waters and the cost a quiet-machine run)"
@@ -361,7 +365,7 @@
           "path": "engine/kernel/S4W_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "cbda89929d431105a6e376fdd26a4eb4e496778ca7f4cd5eeae1437a9091198a"
+            "value": "ce873cf345894d6f617d46477669992318c38287a7bb58c0584ceb19fc12611f"
           },
           "quote": "**Every planted fault is caught**: 14 of 14, the two texts without a fault green."
         }
@@ -402,8 +406,7 @@
     "Any constant of liquid water or of ice."
   ],
   "owed": [
-    "80 more twins in the wider space and the last 22 triples by CCSD(T).",
-    "The push of what stands past second order, from triples at two spreads.",
-    "The shift of a triple in the map of the law of the step."
+    "80 more twins in the wider space and the last 22 triples of the first draw by CCSD(T).",
+    "The shift of a triple, and the far third's strength, in the map and the head of the law of the step."
   ]
 }

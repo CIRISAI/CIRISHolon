@@ -1,0 +1,17 @@
+600 waters, law 7, 240 K, side 22.2, 5 fs x 1; the pick was 5.00 fs; the density by its cells
+   2.5 ps  0.9372 g/cm3  -52.919 kJ/mol  241.1 K  places at 235.8 K  push -59 MPa  other 0.9802 kJ/mol 102.0 MPa
+   5.0 ps  0.9319 g/cm3  -53.176 kJ/mol  240.5 K  places at 235.1 K  push -69 MPa  other 0.9733 kJ/mol 100.7 MPa  count 5.204
+   7.5 ps  0.9297 g/cm3  -53.311 kJ/mol  240.6 K  places at 235.0 K  push -49 MPa  other 0.9829 kJ/mol 101.4 MPa  count 5.204
+  10.0 ps  0.9326 g/cm3  -53.397 kJ/mol  240.1 K  places at 234.4 K  push -73 MPa  other 0.9817 kJ/mol 101.6 MPa  count 5.138
+  12.5 ps  0.9316 g/cm3  -53.456 kJ/mol  240.1 K  places at 234.3 K  push -39 MPa  other 0.9864 kJ/mol 101.8 MPa  count 5.138
+  15.0 ps  0.9299 g/cm3  -53.426 kJ/mol  239.6 K  places at 234.0 K  push -26 MPa  other 0.9803 kJ/mol 100.7 MPa  count 5.160
+  17.5 ps  0.9325 g/cm3  -53.478 kJ/mol  239.2 K  places at 233.7 K  push -52 MPa  other 0.9832 kJ/mol 102.5 MPa  count 5.160
+  20.0 ps  0.9307 g/cm3  -53.564 kJ/mol  240.6 K  places at 235.0 K  push -50 MPa  other 0.9851 kJ/mol 101.5 MPa  count 5.129
+  22.5 ps  0.9299 g/cm3  -53.521 kJ/mol  240.3 K  places at 234.8 K  push -65 MPa  other 0.9833 kJ/mol 101.7 MPa  count 5.129
+  25.0 ps  0.9325 g/cm3  -53.535 kJ/mol  240.3 K  places at 234.7 K  push -31 MPa  other 0.9898 kJ/mol 103.2 MPa  count 5.163
+  27.5 ps  0.9308 g/cm3  -53.587 kJ/mol  240.1 K  places at 234.4 K  push -48 MPa  other 0.9820 kJ/mol 101.4 MPa  count 5.163
+  30.0 ps  0.9282 g/cm3  -53.598 kJ/mol  240.0 K  places at 234.3 K  push -69 MPa  other 0.9815 kJ/mol 101.2 MPa  count 5.124
+  32.5 ps  0.9305 g/cm3  -53.633 kJ/mol  240.4 K  places at 234.5 K  push -34 MPa  other 0.9881 kJ/mol 102.1 MPa  count 5.124
+  35.0 ps  0.9310 g/cm3  -53.637 kJ/mol  240.1 K  places at 234.5 K  push -25 MPa  other 0.9869 kJ/mol 101.7 MPa  count 5.141
+  37.5 ps  0.9284 g/cm3  -53.643 kJ/mol  240.6 K  places at 234.9 K  push -50 MPa  other 0.9858 kJ/mol 101.5 MPa  count 5.141
+  40.0 ps  0.9300 g/cm3  -53.656 kJ/mol  239.6 K  places at 234.0 K  push -36 MPa  other 0.9904 kJ/mol 102.4 MPa  count 5.153

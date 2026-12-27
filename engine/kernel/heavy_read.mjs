@@ -160,6 +160,122 @@ if (L300 && THIN && THICK) {
     + `pressures stand at ${Math.exp(all / (R * 300)).toFixed(3)}`);
   table.depth = { points: pts, end, off, together: all, ratio: Math.exp(all / (R * 300)) };
 }
+// ---- ice at 0 K: the lattice at rest and half a quantum in each rigid mode ----------------------------------------
+// Columns of 5 cells at 30 K at six sides, the rise free. The lattice at rest is the walk's energy less 3 kT of its
+// places. The half quanta are the count's shares of the middle three fifths, each frequency put right. Columns of
+// 3 and 10 cells at 22.3 A give the energy's line to no faces, and every side takes that step. A parabola in the
+// volume through the sides gives where the sum is least.
+const NA = 0.602214076, CM = 83.593472;
+const cold = (name, iso) => {
+  const f = join(DIR, `${name}_${iso}.json`), txt = join(DIR, `${name}_${iso}.txt`);
+  if (!existsSync(f) || !readFileSync(txt, 'utf8').trimEnd().endsWith('ended')) return null;
+  const w = JSON.parse(readFileSync(f, 'utf8')), rows = w.rows.filter((r) => r[0] > 10.0);
+  const col = (k) => mean(rows.map((r) => r[k])), act = w.words.action;
+  const half = w.shares.map((sh) => sh.reduce((a, x, j) => a + (x * 0.5 * act * (2 / TAU)
+    * Math.sin((Math.PI * j) / 2048)), 0));
+  return { v: 18.015 / (NA * col(1)), rest: col(2) - (3 * R * col(4)), travel: half[0],
+    turns: half[1] + half[2] + half[3] };
+};
+// the least of a parabola through points [x, y]: where, how deep, and its bend
+const least = (pts) => {
+  const n = pts.length, x0 = mean(pts.map((p) => p[0])), S = (k) => pts.reduce((a, p) => a + ((p[0] - x0) ** k), 0);
+  const T = (k) => pts.reduce((a, p) => a + (p[1] * ((p[0] - x0) ** k)), 0);
+  // the normal equations of y = a + b x + c x^2
+  const A = [[n, S(1), S(2)], [S(1), S(2), S(3)], [S(2), S(3), S(4)]], y = [T(0), T(1), T(2)];
+  const det = (m) => (m[0][0] * ((m[1][1] * m[2][2]) - (m[1][2] * m[2][1]))) - (m[0][1] * ((m[1][0] * m[2][2])
+    - (m[1][2] * m[2][0]))) + (m[0][2] * ((m[1][0] * m[2][1]) - (m[1][1] * m[2][0])));
+  const put = (k) => A.map((r, i) => r.map((v, j) => (j === k ? y[i] : v))), d = det(A);
+  const [a, b, c] = [0, 1, 2].map((k) => det(put(k)) / d), at = -b / (2 * c);
+  const off = Math.sqrt(pts.reduce((s2, p) => s2 + ((p[1] - (a + (b * (p[0] - x0)) + (c * ((p[0] - x0) ** 2)))) ** 2),
+    0) / n);
+  return { v: x0 + at, e: a - ((b * b) / (4 * c)), bend: c, off };
+};
+const SIDES = [217, 219, 221, 223, 225, 227], zero = {};
+for (const iso of ['h', 'd']) {
+  const at = SIDES.map((s2) => cold(`z${s2}_1`, iso)).filter(Boolean);
+  const [thin, mid, thick] = ['z223s_1', 'z223_1', 'z223b_1'].map((nm) => cold(nm, iso));
+  if (at.length < 4 || !thin || !mid || !thick) continue;
+  // the energy against one over the cells, 3, 5 and 10: the line's end less the 5 cells' own
+  const pts = [[1 / 3, thin.rest], [1 / 5, mid.rest], [1 / 10, thick.rest]], mx = mean(pts.map((p) => p[0]));
+  const my = mean(pts.map((p) => p[1]));
+  const slope = pts.reduce((a, [x, y]) => a + ((x - mx) * (y - my)), 0) / pts.reduce((a, [x]) => a + ((x - mx) ** 2), 0);
+  const faces = (my - (slope * mx)) - mid.rest;
+  const rest = least(at.map((p) => [p.v, p.rest + faces]));
+  const all = least(at.map((p) => [p.v, p.rest + faces + p.travel + p.turns]));
+  const near = at.reduce((a, p) => (Math.abs(p.v - all.v) < Math.abs(a.v - all.v) ? p : a));
+  zero[iso] = { rest, all, faces, travel: near.travel, turns: near.turns, sides: at,
+    depth: pts.map(([x, y]) => [Math.round(1 / x), y]) };
+  say(`${iso === 'h' ? 'light' : 'heavy'} ice at 0 K: the lattice at rest ${rest.e.toFixed(2)} kJ/mol at `
+    + `${rest.v.toFixed(2)} A3 a molecule; with half a quantum in each rigid mode ${all.e.toFixed(2)} kJ/mol at `
+    + `${all.v.toFixed(2)} A3; the half quanta near there: travel ${near.travel.toFixed(2)}, the turnings `
+    + `${near.turns.toFixed(2)} kJ/mol; the faces' step ${faces.toFixed(2)} kJ/mol (3, 5, 10 cells: `
+    + `${pts.map((p) => p[1].toFixed(2)).join(', ')}); the parabolas within ${rest.off.toFixed(3)} and `
+    + `${all.off.toFixed(3)} kJ/mol of the ${at.length} sides`);
+}
+if (zero.h && zero.d) {
+  const { h, d } = zero;
+  say(`ice at 0 K, heavy less light: the energy ${(d.all.e - h.all.e).toFixed(2)} kJ/mol a molecule (the lattice at `
+    + `rest ${(d.rest.e - h.rest.e).toFixed(2)}, travel ${(d.travel - h.travel).toFixed(2)}, the turnings `
+    + `${(d.turns - h.turns).toFixed(2)}); the volume ${(d.all.v - h.all.v).toFixed(2)} A3 a molecule, `
+    + `${(100 * ((d.all.v / h.all.v) - 1)).toFixed(2)}% (the lattice at rest ${(d.rest.v - h.rest.v).toFixed(2)} A3)`);
+  table.zero = zero;
+}
+
+// ---- the lone pair's depth ----------------------------------------------------------------------------------------
+const pairOf = (nm) => { const f = join(here, 'water_runs', 'heavy', 'pair', `${nm}.json`);
+  return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null; };
+const pair = {};
+for (const w of ['light', 'heavy']) {
+  const [a, b] = [pairOf(`${w}_a`), pairOf(`${w}_b`)];
+  if (!a || !b || !('depth' in a) || !('depth' in b)) continue;
+  // the step's part falls with the step: the line through the two steps to none
+  const none = (2 * b.depth) - a.depth, err = Math.hypot(2 * b.err, a.err);
+  pair[w] = { well: a.well.well * CM, bond: a.well.bond, springs: (a.well.well - a.well.half) * CM, a: [a.depth, a.err],
+    b: [b.depth, b.err], none: [none, err] };
+  say(`the lone ${w} pair: the well ${pair[w].well.toFixed(1)} cm-1 at ${a.well.bond.toFixed(3)} A; less its springs' `
+    + `half quanta ${pair[w].springs.toFixed(1)}; the depth with all its motion ${a.depth.toFixed(1)} ± `
+    + `${a.err.toFixed(1)} at ${a.run.step} ps a step and ${b.depth.toFixed(1)} ± ${b.err.toFixed(1)} at ${b.run.step}; `
+    + `at no step ${none.toFixed(1)} ± ${err.toFixed(1)} cm-1`);
+}
+if (pair.light && pair.heavy) {
+  const d = pair.heavy.none[0] - pair.light.none[0], e = Math.hypot(pair.heavy.none[1], pair.light.none[1]);
+  say(`the lone pair, heavy less light: ${d.toFixed(1)} ± ${e.toFixed(1)} cm-1 (the wells `
+    + `${(pair.heavy.well - pair.light.well).toFixed(1)}, the arms' words alone)`);
+  table.pair = { ...pair, difference: [d, e] };
+}
+
+// ---- the electrons' lag behind the nuclei -------------------------------------------------------------------------
+// On trial on the leading machine, for light water: -0.063 kJ/mol a bonded pair at 2.83 A, -0.086 at 2.58 A, some
+// -0.12 kJ/mol a molecule of the liquid. It falls as one over the mass: the heavy water holds half, and heavy less
+// light is half of the light water's, turned. Ice holds two bonded pairs a molecule at its own distance.
+const lagAt = (r) => -0.063 + (((r - 2.83) / (2.58 - 2.83)) * (-0.086 + 0.063)), LAG_LIQUID = -0.12;
+const bondOf = (v) => Math.cbrt((3 * Math.sqrt(3) * v) / 8);   // ice's oxygens apart, by its volume a molecule
+{
+  const liq = -0.5 * LAG_LIQUID, iceV = zero.h ? zero.h.all.v : 32.0, ice = -0.5 * 2 * lagAt(bondOf(iceV));
+  say(`the electrons' lag, heavy less light, kJ/mol a molecule: the liquid ${liq.toFixed(3)}; ice `
+    + `${ice.toFixed(3)}, two bonded pairs at ${bondOf(iceV).toFixed(3)} A`);
+  table.lag = { liquid: liq, ice };
+  if (L300) {
+    const dd = mean(L300.all);
+    say(`  the liquid beside steam at 300 K: ${dd.toFixed(3)} without it and ${(dd + liq).toFixed(3)} with it; the `
+      + `steams' pressures ${Math.exp(dd / (R * 300)).toFixed(3)} and ${Math.exp((dd + liq) / (R * 300)).toFixed(3)}`);
+  }
+  if (table.depth) say(`  the same on the line to no faces: ${table.depth.together.toFixed(3)} and `
+    + `${(table.depth.together + liq).toFixed(3)}; the pressures ${table.depth.ratio.toFixed(3)} and `
+    + `${Math.exp((table.depth.together + liq) / (R * 300)).toFixed(3)}`);
+  if (table.boiling) say(`  boiling: ${table.boiling.shift.toFixed(2)} K without it and `
+    + `${(table.boiling.shift - ((liq * BOILS) / HEAT_B)).toFixed(2)} K with it`);
+  if (table.melting) say(`  melting: ${table.melting.shift.toFixed(1)} K without it and `
+    + `${(table.melting.shift + (((liq - ice) * MELTS) / HEAT_M)).toFixed(1)} K with it`);
+  if (zero.h && zero.d) say(`  ice at 0 K: light ${zero.h.all.e.toFixed(2)} and ${(zero.h.all.e - (2 * ice)).toFixed(2)}, `
+    + `heavy ${zero.d.all.e.toFixed(2)} and ${(zero.d.all.e - ice).toFixed(2)} kJ/mol`);
+  for (const w of ['light', 'heavy']) {
+    if (!pair[w]) continue;
+    const lag = lagAt(pair[w].bond) * (w === 'heavy' ? 0.5 : 1) * CM;
+    say(`  the lone ${w} pair: ${pair[w].none[0].toFixed(1)} cm-1 without it and ${(pair[w].none[0] - lag).toFixed(1)} `
+      + `with it, ${(-lag).toFixed(1)} cm-1 at the well's ${pair[w].bond.toFixed(3)} A`);
+  }
+}
 const vf = join(here, 'water_runs', 'heavy', 'virial.json');
 if (existsSync(vf)) table.virial = JSON.parse(readFileSync(vf, 'utf8'));
 if (flag('--to')) writeFileSync(resolve(flag('--to')), `${JSON.stringify(table, null, 1)}\n`);

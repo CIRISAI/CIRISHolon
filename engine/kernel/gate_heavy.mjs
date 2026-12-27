@@ -9,6 +9,7 @@
 //   H4 the masses         the walk's row, the count's words and the virial's moments are the gate's own
 //   H5 known levels       springs and Morse's curve at twice the mass, by the closed forms
 //   H6 the pushes         the count's first order is the gate's own from the walk's forces, light and heavy
+//   H7 the pair's walk    a pair of a hundred times the masses stands at its well less its springs' half quanta
 // --quick leaves out H1 and the chain's part of H2, some 60 s.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -22,12 +23,13 @@ import * as S4 from './scripts4d.mjs';
 import * as R4 from './scripts4r.mjs';
 import { XK, loneOf, recount, bits } from './heavy.mjs';
 import { waterOf } from './heavy_virial.mjs';
+import { wellOf, depthOf } from './heavy_pair.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url)), args = process.argv.slice(2);
 const flag = (name, or) => (args.includes(name) ? args[args.indexOf(name) + 1] : or);
 const FORKS = resolve(flag('--forks', here)), QUICK = args.includes('--quick'), B = join(here, 'build', 'gate_heavy');
 const NAMES = { H0: 'earlier bytes', H1: 'the light chain', H2: 'bits', H3: 'the forks\' text', H4: 'the masses',
-  H5: 'known levels', H6: 'the pushes' };
+  H5: 'known levels', H6: 'the pushes', H7: 'the pair\'s walk' };
 const fails = {}, reads = {};
 const want = (g, ok, msg) => { if (!ok && !(g in fails)) fails[g] = msg; return ok; };
 const read = (g, msg) => { (reads[g] ??= []).push(msg); };
@@ -291,6 +293,20 @@ await test('H6', () => {
       + `the host's recount within ${sci(far)} kT`);
   }
   read('H6', said.join('. '));
+});
+
+// ---- H7: the pair's walk in imaginary time, at a hundred times the masses ------------------------------------------
+// There the pair's six springs hold it: its depth is the well less their half quanta, and what the springs' own
+// bending adds falls as one over the mass, to 1.1 cm-1 of the light pair's 113. The bar is 3 cm-1 and 3 errors.
+await test('H7', () => {
+  const w = waterOf(join(here, 'kernel_s5s.wasm'), 1.0, 100.0), well = wellOf(w), CM = 83.593472;
+  const d = depthOf(w, { walkers: 500, ps: 30, step: 0.002, seed: 5, from: well.at,
+    still: process.env.HEAVY_PLANT === 'still' });
+  const known = (well.well - well.half) * CM, off = d.depth - known;
+  want('H7', Math.abs(off) <= 3.0 + (3 * d.err), `the pair of a hundred times the masses stands ${d.depth.toFixed(1)} `
+    + `± ${d.err.toFixed(1)} cm-1 deep and its well less its half quanta is ${known.toFixed(1)}`);
+  read('H7', `the well ${(well.well * CM).toFixed(1)} cm-1, less the six half quanta ${known.toFixed(1)}; the walk `
+    + `reads ${d.depth.toFixed(1)} ± ${d.err.toFixed(1)}, ${off.toFixed(1)} off (bar 3 and 3 errors)`);
 });
 
 // ---- the lines ----------------------------------------------------------------------------------------------------

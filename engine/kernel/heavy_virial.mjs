@@ -28,9 +28,9 @@ const dot = (a, b) => (a[0] * b[0]) + (a[1] * b[1]) + (a[2] * b[2]);
 const cross = (a, b) => [0, 1, 2].map((k) => (a[(k + 1) % 3] * b[(k + 2) % 3]) - (a[(k + 2) % 3] * b[(k + 1) % 3]));
 
 // a water of a law: its module, its shape, its masses, and what it reads of a list of pairs
-export function waterOf(file, light) {
+export function waterOf(file, light, times = 1.0) {
   const m = G.opened(new WebAssembly.Module(readFileSync(file))), { head } = S.lawOf(m), { E, L: A } = G.unitsOf(m);
-  const MASS = [16.0, light, light], WHOLE = MASS[0] + (2 * MASS[1]), NM = A / 10;
+  const MASS = [16.0 * times, light * times, light * times], WHOLE = MASS[0] + (2 * MASS[1]), NM = A / 10;
   const [out, up] = [head.arm * head.sin, head.arm * head.cos];
   // a water by its oxygen, bohr, and a turn of four: O, H1, H2
   const water = (at, [a, b, c, d]) => {
@@ -87,7 +87,7 @@ export function waterOf(file, light) {
   const mu2 = ((2 * head.q * (up - head.seat)) ** 2) * E * (A ** 3), pull = head.c6 * E * (A ** 6);
   // past the last shell: the dipoles' mean, mu^4/(3 (kT)^2 r^6), and the pull's, C6/(kT r^6)
   const last = (T) => ((((mu2 / (GAS * T)) ** 2) / 3) + (pull / (GAS * T))) / (3 * (SHELLS.at(-1)[1] ** 3));
-  return { m, A, MASS, WHOLE, INERTIA, water, energies, stiffness, last };
+  return { m, A, NM, MASS, WHOLE, INERTIA, water, energies, stiffness, last, body };
 }
 
 // the rows of two waters on one list of pairs

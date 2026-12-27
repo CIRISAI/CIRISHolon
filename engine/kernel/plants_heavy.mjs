@@ -31,6 +31,7 @@ const PLANTS = [
   ['the heavy pulls hold the light water\'s record', light('src_s4r_heavy', 'src_s4r', '9n_pulls4.wat')],
   ['the host\'s recount takes travel three times', null, 'travel_thrice'],
   ['the virial\'s heavy water turns with the light water\'s masses', null, 'virial_light'],
+  ['the pair\'s walk leaves the turnings out', null, 'still'],
 ];
 let caught = 0;
 for (const [name, lay, env] of PLANTS) {

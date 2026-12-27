@@ -1,0 +1,2 @@
+S4n pairs 3/3: 17 of 17 to solve
+pair 411: 3.51 angstrom, the step -0.0522 kJ/mol, -0.0502 as solved and -0.0541 in the pair's functions; 174 orbitals; 406.9 s

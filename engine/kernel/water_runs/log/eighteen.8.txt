@@ -96,3 +96,4 @@
 101857: the third 1.24425 1.28999 -0.04574, wider 1.23345 1.30416 -0.07071, the shift -0.02953 kJ/mol; 1556 of 2399 columns; 55.4 s
 100087: the third 2.47554 2.24150 0.23404, wider 2.58050 2.31661 0.26389, the shift 0.12735 kJ/mol; 1527 of 2440 columns; 50.2 s
 102011: the third 0.92827 0.92838 -0.00011, wider 0.93598 0.94789 -0.01191, the shift -0.00114 kJ/mol; 1563 of 2368 columns; 54.2 s
+102729: the third -1.96119 -1.92785 -0.03334, wider -1.98721 -1.96131 -0.02591, the shift -0.02044 kJ/mol; 1534 of 2409 columns; 52.8 s

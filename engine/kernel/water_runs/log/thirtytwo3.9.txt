@@ -11,3 +11,5 @@ far 9 of 13: 9.525 angstrom, -0.376 at the limit, -0.004 from LIMIT.md's, -0.377
 far 10 of 13: 9.525 angstrom, -0.028 at the limit, 0.000 from LIMIT.md's, -0.028 by the cubes as solved kJ/mol; 61.0 s
 far 11 of 13: 9.525 angstrom, -0.220 at the limit, -0.002 from LIMIT.md's, -0.219 by the cubes as solved kJ/mol; 65.8 s
 far 12 of 13: 9.525 angstrom, -0.381 at the limit, -0.004 from LIMIT.md's, -0.381 by the cubes as solved kJ/mol; 68.7 s
+far 13 of 13: 9.525 angstrom, -0.041 at the limit, -0.001 from LIMIT.md's, -0.041 by the cubes as solved kJ/mol; 62.7 s
+S4h far 3/3: 13 solved, 0 refused

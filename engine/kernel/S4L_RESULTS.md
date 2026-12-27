@@ -89,7 +89,8 @@ tree on 18 pairs against the next space, and over 30 kJ/mol it lies up to 0.9 lo
 
 **The rule puts a pair too deep.** On trial in aug-cc-pVQZ and aug-cc-pV5Z, 8 hydrogen bonds hold 0.19 kJ/mol less
 than the rule gives them in the mean, 0.42 at the most, and 13 pairs with no hydrogen bond 0.10, 0.27 at the most. The
-bond of the first table holds −20.86 there. The next space's tier puts the rule right (`DELTAS.md`, W11).
+bond of the first table holds −20.86 there. S4h solves 600 pairs of the liquid in the next space and puts the rule
+right (`S4H_RESULTS.md`).
 
 **One factor is 1 where 3 is right.** It stands in the motion between two f shells of two nuclei, in the referee and
 in the text alike, so the bits agree. The next space's build found it. 19 pairs of the map are solved again with the

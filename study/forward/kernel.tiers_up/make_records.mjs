@@ -13,7 +13,7 @@
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
-//                   wide, limit, arms, joined, whole, deep, natural, motion, sheet, counted, cells, row,
+//                   wide, limit, arms, joined, whole, deep, natural, next, motion, sheet, counted, cells, row,
 //                   pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
@@ -58,6 +58,7 @@ const TIER = {
   whole: { make: whole, module: "kernel_s5u.wasm", tag: "5u", results: "S5U_RESULTS.md" },
   deep: { make: deep, module: "kernel_s4w.wasm", beside: "kernel_s4c.wasm", tag: "4w", results: "S4W_RESULTS.md" },
   natural: { make: natural, module: "kernel_s4n.wasm", tag: "4n", results: "S4N_RESULTS.md" },
+  next: { make: nextSpace, module: "kernel_s4h.wasm", tag: "4h", results: "S4H_RESULTS.md" },
   motion: { make: motion, module: "kernel_s5n.wasm", tag: "5n", results: "S5N_RESULTS.md" },
   sheet: { make: sheet, module: "kernel_s5v.wasm", tag: "5v", results: "S5V_RESULTS.md" },
   counted: { make: countedSheet, trial: "count5v.mjs", results: "COUNTED_RESULTS.md" },
@@ -1203,6 +1204,93 @@ function natural(mod) {
     use: { f12: ["background", "What a pair of the cube's law costs past second order in the wider space."] } });
   link("limit.two_ways", "led_to", "natural.two_ways", "The theorem says that the two ways meet, and a higher method shows it.", "natural");
   link("natural.shift", "qualifies", "limit.rows", "Those limits keep the narrower space's word for what CCSD(T) adds.", "natural");
+}
+
+// ================================================================ a pair in the next space, and its limit with nothing declared: kernel_s4h.wasm
+// The numbers are S4H_RESULTS.md's, which run4h.mjs and gate4h.mjs print.
+function nextSpace(mod) {
+  const whose = TIER.next.results, told = results("next").replaceAll("−", "-"), found = since(kernel(whose), TODAY);
+  checks("next", found);
+  const res = file("run", kernel(whose), "the record of the solves"), wasm = file("run", mod, "the module that solved them");
+  const host = file("run", kernel("run4h.mjs"), "the program that prints them"), held = own("control", "next.bits");
+  const liquid = file("run", kernel("s4h_runs/pairs_liquid.jsonl"), "the pairs, each solved both ways in both spaces"),
+    twins = file("run", kernel("s4h_runs/twins.json"), "how many such pairs a molecule has");
+  const HOW = "The solves are by second order, each oxygen's inner pair held, in aug-cc-pVTZ and aug-cc-pVQZ, 92 and 172 functions a water, " +
+    "both declared. The nuclei stand still.";
+  const bare = (x) => x.replace("-", "");
+
+  const [limit, older] = pick(told, /The bond of `S4L_RESULTS\.md` stands at (-[\d.]+) at its limit, for (-[\d.]+)\./, whose);
+  const [apart, wide, wideBoth] = pick(told, /a bond, its oxygens ([\d.]+) Å apart .*?\| aug-cc-pVQZ, 172 \| (-[\d.]+) \| (-[\d.]+) \|/, whose);
+  statement("next.bond", { found, about: "one hydrogen bond between two waters, in the next space and at its limit",
+    says: `Two waters whose oxygens stand ${apart} Å apart along a bond hold ${bare(limit)} kJ/mol at the limit of their electrons' space. The rule of the ` +
+      `two narrower spaces had put the bond at ${bare(older)}.`,
+    when: `${HOW} In the wider of the two the bond has ${bare(wide)} as solved and ${bare(wideBoth)} in the pair's own functions. The limit is that space's ` +
+      "mean field and the correlation of both spaces carried on by the cube rule, in the pair's own functions, and no number of it is declared.",
+    grounds: [res, host, file("run", kernel("s4h_runs/pairs_1of1.jsonl"), "the bond's twelve numbers"), wasm, held,
+      own("rests_on", "limit.two_ways", "the two ways of counting have one limit")],
+    wrong_if: "run4h.mjs show, run again on these bytes, or a solve in a still wider space, reads another limit of the bond.",
+    numbers: [num("the bond at its limit", limit, "kJ/mol"), num("by the older rule", older, "kJ/mol"), num("next space, as solved", wide, "kJ/mol"),
+      num("next space, in the pair's functions", wideBoth, "kJ/mol"), num("the oxygens apart", apart, "Å")],
+    native: { id: "NEXT.md, FH2", label: "one bond" },
+    use: { f12: ["premise", "The bond that the cube's water is held by, in a space where nothing of its limit is declared."] } });
+
+  const [pairs, whole] = pick(told, /(\d+) pairs of the walked liquid, (\d+) pairs at two spreads of it, stand over/, whose);
+  const [shift, off, push, pushOff] = pick(told, /A molecule of that liquid is bound ([\d.]+) ± ([\d.]+) kJ\/mol less hard, and the same places push outward by (\d+) ± (\d+) MPa more\./, whose);
+  const [rowsIn, rowsAll] = pick(told, /\| FH3 [^|]*\|[^|]*\|[^|]*\| (\d+) of (\d+) rows in; \*\*missed\*\*/, whose);
+  statement("next.shift", { found, about: "the pairs of the cube's liquid at the limit of the next space, beside the rule of the cube's law",
+    says: `The rule that took the pairs of the cube's law to their limit binds them too hard. In the next space a molecule of the kernel's own liquid is ` +
+      `bound ${shift} ± ${off} kJ/mol less, and the same places push outward by ${push} ± ${pushOff} MPa more.`,
+    when: `${HOW} ${pairs} pairs are solved: ${whole} drawn from walks of the liquid at 300 K, each at two spreads of it. Each is weighed by how many such ` +
+      `pairs a molecule has. By distance and by kind the shift was foretold from a published program's solves, and ${rowsIn} of ${rowsAll} rows lie within ` +
+      "their bar.",
+    grounds: [res, host, liquid, twins, wasm, held, own("rests_on", "next.bond", "the same limit at one bond")],
+    wrong_if: "run4h.mjs rule, run again on other pairs of the liquid, reads a shift of another size, or of the other sign.",
+    numbers: [num("less bound, a molecule", shift, "kJ/mol", pairs), num("its error", off, "kJ/mol"), num("the push outward", push, "MPa", pairs),
+      num("its error, the push", pushOff, "MPa"), num("rows within their bar", rowsIn, "rows"), num("rows foretold", rowsAll, "rows")],
+    native: { id: "NEXT.md, FH3", label: "the shift" },
+    use: { f12: ["premise", "The largest piece of what makes the cube's liquid too dense, read in the kernel."] } });
+
+  const [left, energy, energyOff, rest, restOff] = pick(told, new RegExp("They leave ([\\d.]+) kJ/mol rms, and over the liquid ([\\d.]+) ± ([\\d.]+) kJ/mol a molecule " +
+    "and ([\\d.]+) ± ([\\d.]+) MPa\\."), whose);
+  const [low, high] = pick(told, /From 3\.1 to 3\.7 Å they leave a pair ([\d.]+) to ([\d.]+) too deep\./, whose);
+  statement("next.rule", { found, about: "the limit of the pairs that the next space has not solved",
+    says: `Seven numbers carry the limit of the next space to a pair that only the two narrower spaces have solved. Over ${pairs} pairs of the liquid they leave ` +
+      `${left} kJ/mol rms, and nothing past the noise of the liquid's energy or of its push.`,
+    when: `${HOW} Each pair is read with the seven formed on the other nine tenths, and a pair's two spreads stay together. Over the liquid ${energy} ± ` +
+      `${energyOff} kJ/mol a molecule and ${rest} ± ${restOff} MPa are left. From 3.1 to 3.7 Å they leave a pair ${low} to ${high} kJ/mol too deep.`,
+    grounds: [res, host, file("run", kernel("s4h_runs/rule.json"), "the seven numbers"), liquid, twins, wasm, held,
+      own("rests_on", "next.shift", "the shift that they carry")],
+    wrong_if: "run4h.mjs rule, run again on other pairs of the liquid, leaves twice this.",
+    numbers: [num("left by the seven numbers, rms", left, "kJ/mol", pairs), num("left a molecule", energy, "kJ/mol", pairs), num("its error", energyOff, "kJ/mol"),
+      num("left of the push", rest, "MPa", pairs), num("its error, the push", restOff, "MPa")],
+    native: { id: "NEXT.md, section 3", label: "choice 5" },
+    use: { f12: ["premise", "How every pair of the cube's next law takes the next space's limit."] } });
+
+  const [arm, angle, solves] = pick(told, /A lone water rests at ([\d.]+) Å and ([\d.]+)° by the same limit\*\*, second order, from (\d+) solves/, whose);
+  const [olderArm, olderAngle] = pick(told, /by `LIMIT\.md`'s rule at ([\d.]+) Å and ([\d.]+)°/, whose);
+  statement("next.water", { found, about: "where one water rests at the limit of the next space",
+    says: `One water alone rests with arms of ${arm} Å at ${angle}° in the limit of the next space. The rule of the narrower spaces had put it at ${olderArm} Å ` +
+      `and ${olderAngle}°.`,
+    when: `${HOW} The water is solved at 13 shapes in each of three spaces, ${solves} solves, and a smooth function through them gives its least place.`,
+    grounds: [res, host, file("run", kernel("s4h_runs/water_1of1.jsonl"), "the solves of the lone water"), wasm, held],
+    wrong_if: "run4h.mjs read, run again on these solves, or a solve in a still wider space, puts the water elsewhere.",
+    numbers: [num("arm", arm, "Å"), num("angle", angle, "deg"), num("arm by the older rule", olderArm, "Å"), num("angle by the older rule", olderAngle, "deg")],
+    native: { id: "NEXT.md, FH5", label: "the lone water" },
+    use: { f12: ["premise", "The shape of the molecule that the cube's next law stands on."] } });
+
+  const [barS, seconds] = pick(told, /\| FH1 [^|]*\| 240 s \| (\d+) s \| (\d+) s,/, whose);
+  statement("next.time", { found, what: "instrument", about: `${TIER.next.module}, a pair of waters by second order in 344 functions`,
+    says: `The kernel solves a pair of waters by second order in 344 functions, both ways and in both spaces, in ${seconds} s of one processor.`,
+    when: `The time is the median of ${pairs} pairs, in seconds of processor, on machines under other work. The bar was ${barS}.`,
+    grounds: [res, liquid, wasm, held],
+    wrong_if: "The same solve on such a machine and these bytes, with no other work running, reads a longer time.",
+    numbers: [num("a pair, median", seconds, "s", pairs), num("its bar", barS, "s")],
+    native: { id: "NEXT.md, FH1", label: "cost" },
+    use: { f12: ["background", "What a pair of the cube's law costs in the next space."] } });
+  link("next.bond", "corrects", "limit.bond", "The rule held a declared number, and the next space's solves put the bond a tenth of a kJ/mol shallower.", "next");
+  link("next.shift", "corrects", "limit.rows", "The shifts of the law's map stand on that rule, and it binds the liquid's pairs too hard.", "next");
+  link("limit.next_owed", "led_to", "next.shift", "The question asked how much too hard the rule binds a pair, and the kernel's own solves answer it.", "next");
+  link("limit.shape_owed", "led_to", "next.water", "The question asked where the limit puts the arms, and the next space moves them once more.", "next");
 }
 
 // ================================================================ the seventh column and the fit: kernel_s5x.wasm

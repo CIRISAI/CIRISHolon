@@ -779,6 +779,19 @@ cargo run -q --release -p holon-kernel-ref --example pin4n 2>/dev/null >/dev/nul
   && ok "the kernel, S4n: the committed kernel_s4n.wasm meets the referee's pins (pins4n.sha256; S4n 8 gates, the solves of two waters and the cost a quiet-machine run)" \
   || no "the kernel, S4n: the committed kernel_s4n.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4n; cd kernel; sha256sum -c pins4n.sha256; node gate4n.mjs)"
 
+# S4h (2026-12-27, build mode; kernel/briefs/NEXT.md): a pair of waters by second order in aug-cc-pVQZ beside
+# aug-cc-pVTZ, both ways, by squares, with g shells on the oxygens, and its limit in the pair's own functions with no
+# number declared (kernel_s4h.wasm). A build, with no stake (kernel/S4H_RESULTS.md;
+# standard/registry/kernel.next_space.json). The referee's H0 is in the holon-kernel-ref tests above. pin4h writes
+# pins4h.json again; pins4h.sha256 holds it, the fragments and the module, 145,612 bytes, which kernel/build_s4h.sh
+# builds. gate4h.mjs reads nine tests. --small leaves out the times and every solve of two waters.
+cargo run -q --release -p holon-kernel-ref --example pin4h 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins4h.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate4h.mjs --small 2>/dev/null | grep -Eq '^S4h kernel gates: 9/9 \([0-9]+ records\)$'); } \
+  && ok "the kernel, S4h: the committed kernel_s4h.wasm meets the referee's pins (pins4h.sha256; S4h 9 gates, the solves of two waters and the cost a quiet-machine run)" \
+  || no "the kernel, S4h: the committed kernel_s4h.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4h; cd kernel; sha256sum -c pins4h.sha256; node gate4h.mjs)"
+
 # S4d (2026-12-26, build mode; kernel/briefs/ARMS.md): one water's two arms and its bend held in their lowest count,
 # what that count loses to one neighbour and to two, and the answers of 120 pairs as one function of the two places. A
 # build, with no stake (kernel/S4D_RESULTS.md; standard/registry/kernel.arms_answer.json). The referee's V0 is in the

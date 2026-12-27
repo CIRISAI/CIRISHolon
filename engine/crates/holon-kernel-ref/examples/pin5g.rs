@@ -149,6 +149,10 @@ pub fn script(name: &str) -> Vec<Step> {
             v.extend((0..4).map(|q| width(7, q)));
             v.push(side(-1, 1.002));
             reads(&mut v, (5..14).chain(23..28));
+            // the classical walk reads its own springs at the gap's steps
+            v.extend([one("g_mode", 2), one("k_steps", 11)]);
+            v.extend((0..4).map(|q| width(7, q)));
+            reads(&mut v, 0..5);
         }
         "spring" => {
             let (nz, side_of, rise, _) = BOX;

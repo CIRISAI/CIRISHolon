@@ -6,8 +6,8 @@
 //        node walk5g.mjs read [--from ps] [--out DIR]
 //   NAME is a group and a number, s300_1; its lines go to DIR/NAME.txt, s5g_runs/walks. A slab of --count molecules,
 //   600, stands HOT ps at 500 K and 1 ps at KELVIN as the classical walk has it; --ice lays the crystal at --side,
-//   21.9 A, and warms it over a fifth of HOT. Then the spread begins and the walk goes PS at KELVIN, every look whole,
-//   the step --tau, 5 fs. HOT and --seed set the walks of a group apart.
+//   21.9 A, and warms it over a fifth of HOT. Then the spread begins and the walk goes PS at KELVIN, every look
+//   whole, the step --tau, 5 fs. HOT and --seed set the walks of a group apart.
 //   --mode spread walks under the two sides' mean. --mode classical walks as it stood and reads the two sides at the
 //   gap's steps. Both stand in the four baths, each steered over --hold ps, 1.
 //   --widths own keeps each molecule's own four widths, from its own springs over --keep steps, 200; four numbers
@@ -130,15 +130,16 @@ function walk(name, kelvin, ps, hot) {
     appendFileSync(file, `${(q * every).toFixed(1).padStart(6)} ps  ${rho.toFixed(4)} g/cm3  ${e.toFixed(3)} kJ/mol  `
       + `${t.toFixed(1)} K  places at ${own.toFixed(1)} K  heats ${heats.map((x) => x.toFixed(1)).join(' ')} K  `
       + `gap ${apart.toFixed(4)} kJ/mol  widths ${wide.map((x) => x.toFixed(4)).join(' ')}  springs `
-      + `${adds.toFixed(4)} kJ/mol  ${push.length ? `push ${mean(push).toFixed(0)} MPa  ` : ''}${cpu().toFixed(0)} s\n`);
+      + `${adds.toFixed(4)} kJ/mol  ${push.length ? `push ${mean(push).toFixed(0)} MPa  ` : ''}`
+      + `${cpu().toFixed(0)} s\n`);
   }
   appendFileSync(file, 'ended\n');
 }
 
 // ---- what a group of walks reads ----------------------------------------------------------------------------------
 const LINE = new RegExp('^\\s*(\\d+\\.\\d) ps {2}(\\S+) g/cm3 {2}(\\S+) kJ/mol {2}(\\S+) K {2}places at (\\S+) K {2}'
-  + 'heats (\\S+) (\\S+) (\\S+) (\\S+) K {2}gap (\\S+) kJ/mol {2}widths (\\S+) (\\S+) (\\S+) (\\S+) {2}springs (\\S+) '
-  + 'kJ/mol(?: {2}push (-?\\d+) MPa)?');
+  + 'heats (\\S+) (\\S+) (\\S+) (\\S+) K {2}gap (\\S+) kJ/mol {2}widths (\\S+) (\\S+) (\\S+) (\\S+) {2}'
+  + 'springs (\\S+) kJ/mol(?: {2}push (-?\\d+) MPa)?');
 const HEAD = /^(\d+) waters, (.*?) on \S+, (spread|classical), ([\d.]+) K, side ([\d.]+), ([\d.]+) fs/;
 // the groups of a folder past `from` ps: { n, law, mode, kelvin, side, walks, blocks, ps } by name. A line is its
 // time, density, potential, temperature, the places' own, four heats, the gap, four widths, the springs and the push
@@ -146,9 +147,11 @@ export function groupsOf(dir, from) {
   const groups = new Map();
   for (const f of existsSync(dir) ? readdirSync(dir).filter((x) => /_\d+\.txt$/.test(x)).sort() : []) {
     const text = readFileSync(join(dir, f), 'utf8'), name = f.replace(/_\d+\.txt$/, '');
-    if (!text.includes('ended')) { groups.set(`${f} `, null); continue; }
     const lines = text.split('\n').map((l) => LINE.exec(l)).filter(Boolean).map((l) => l.slice(1).map(Number));
-    const past = lines.filter(([ps]) => ps > from), per = Math.max(1, Math.round(10 / (lines[1][0] - lines[0][0])));
+    const past = lines.filter(([ps]) => ps > from);
+    // a walk that has not ended, or that holds no line past `from`, is told by its file's name and no group
+    if (!text.includes('ended') || past.length < 2) { groups.set(`${f} `, null); continue; }
+    const per = Math.max(1, Math.round(10 / (lines[1][0] - lines[0][0])));
     const blocks = Array.from({ length: Math.floor(past.length / per) },
       (_, i) => past.slice(per * i, per * (i + 1)));
     const [, n, law, mode, kelvin, side] = HEAD.exec(text);
@@ -176,7 +179,7 @@ export function atRest(all) {
 function read(from) {
   const groups = groupsOf(out, from), say = (v, k) => `${v[0].toFixed(k)} ± ${v[1].toFixed(k)}`, ices = new Map();
   for (const [name, g] of groups) {
-    if (!g) { console.log(`${name}has not ended and is left out`); continue; }
+    if (!g) { console.log(`${name}has not ended or holds no line past ${from} ps, and is left out`); continue; }
     const heats = [5, 6, 7, 8].map((c) => told(g, c)[0].toFixed(2)).join(' ');
     const push = Number.isFinite(g.walks[0][0][15]) ? told(g, 15) : null;
     console.log(`${name}: ${g.n} molecules of ${g.law}, ${g.mode}, ${g.kelvin} K, ${g.walks.length} walks of ${g.ps} `
@@ -203,9 +206,9 @@ function read(from) {
     const [a, b, k] = [told(g, 9), told(other, 9), told(g, 14)];
     const f = [(0.5 * (a[0] + b[0])) + k[0], Math.hypot(0.5 * a[1], 0.5 * b[1], k[1])];
     console.log(`${name} beside ${name.replace(/^s/, 'c')}: the spread adds ${say(f, 3)} kJ/mol a molecule to the `
-      + `free energy: V_s - V ${say(b, 3)} on the classical walk and ${say(a, 3)} on the spread walk, the springs' own `
-      + `counts ${say(k, 3)}; the density ${(100 * ((told(g, 1)[0] / told(other, 1)[0]) - 1)).toFixed(2)}% from the `
-      + 'classical walk\'s');
+      + `free energy: V_s - V ${say(b, 3)} on the classical walk and ${say(a, 3)} on the spread walk, the springs' `
+      + `own counts ${say(k, 3)}; the density ${(100 * ((told(g, 1)[0] / told(other, 1)[0]) - 1)).toFixed(2)}% `
+      + 'from the classical walk\'s');
   }
 }
 const me = fileURLToPath(import.meta.url);

@@ -1,0 +1,2 @@
+R5 26 ps: in 42.96, out -30.78, not kept -5.638 ± 0.454 kJ/mol a ps; I 36.872 ± 4.253; slope -0.7229 ± 0.0299 K/Å at 193.8 K
+R5: 8000 steps of 5 fs, 59.60 ms of processor a step

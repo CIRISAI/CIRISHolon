@@ -1,0 +1,12 @@
+node water_runs/deep/deep.mjs water_runs/deep/owed_f.json water_runs/deep/runs_f 1/4
+node water_runs/deep/deep.mjs water_runs/deep/owed_f.json water_runs/deep/runs_f 2/4
+node water_runs/deep/deep.mjs water_runs/deep/owed_f.json water_runs/deep/runs_f 3/4
+node water_runs/deep/deep.mjs water_runs/deep/owed_f.json water_runs/deep/runs_f 4/4
+node water_runs/wide/runw.mjs water_runs/wide/wide_m.json water_runs/wide/runs_m 1/4
+node water_runs/wide/runw.mjs water_runs/wide/wide_m.json water_runs/wide/runs_m 2/4
+node water_runs/wide/runw.mjs water_runs/wide/wide_m.json water_runs/wide/runs_m 3/4
+node water_runs/wide/runw.mjs water_runs/wide/wide_m.json water_runs/wide/runs_m 4/4
+node water_runs/next/run4h.mjs pairs 5/8 --places water_runs/next/u_rest.json --runs water_runs/next/runs_u
+node water_runs/next/run4h.mjs pairs 6/8 --places water_runs/next/u_rest.json --runs water_runs/next/runs_u
+node water_runs/next/run4h.mjs pairs 7/8 --places water_runs/next/u_rest.json --runs water_runs/next/runs_u
+node water_runs/next/run4h.mjs pairs 8/8 --places water_runs/next/u_rest.json --runs water_runs/next/runs_u

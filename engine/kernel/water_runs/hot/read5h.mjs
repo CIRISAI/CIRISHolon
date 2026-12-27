@@ -3,6 +3,7 @@
 //   node read5h.mjs slabs [--runs DIR]     each slab of slab5h.mjs: both densities, the steam's push, the thickness
 //   node read5h.mjs water                  the universal law's reader on real water's own densities (IAPWS-95)
 //   node read5h.mjs law [--runs DIR]       law 7's critical point by that reader, from the slabs of 5 cells
+//   node read5h.mjs vapour [--w3 DIR]      the vapour's conduction from the columns of press5v.mjs's W3 (task 5)
 //
 // The profile's reader: the first 200 ps of a walk's read are left out, for near the critical point the steam fills
 // slower than the walk's wait. Over a part of 50 ps the oxygens' heights in bins of 1 angstrom are met by
@@ -172,6 +173,17 @@ export const ofLaw = (S) => S.filter((s) => s.cells === 5 && s.none === 0);
 // the slabs as the law's rows, kg/m3 and MPa; the places' temperature is the named one
 export const rowsOf = (slabs) => slabs.map((s) => ({ T: s.T, rhoL: [1000 * s.rhoL.mean, 1000 * s.rhoL.err], rhoV: [1000 * s.rhoV.mean, 1000 * s.rhoV.err], p: [s.walls.mean, s.walls.err] }));
 
+// ---- the vapour's conduction (task 5) --------------------------------------------------------------------------------
+// dir holds a folder a column, each with press5v.mjs's W3.json. A column's own number and error are press5v.mjs's.
+// The columns' mean by their errors' squares; its error is the larger of that mean's own and of the columns' scatter.
+export function vapourOf(dir) {
+  const cols = fs.readdirSync(dir).filter((f) => fs.existsSync(join(dir, f, 'W3.json'))).sort().map((f) => ({ name: f, ...JSON.parse(fs.readFileSync(join(dir, f, 'W3.json'), 'utf8')).conduct }));
+  if (!cols.length) return { cols };
+  const w = cols.map((c) => 1.0 / (c.err * c.err)), W = w.reduce((a, b) => a + b, 0.0), kappa = cols.reduce((a, c, i) => a + (w[i] * c.kappa), 0.0) / W;
+  const own = Math.sqrt(1.0 / W), scatter = cols.length > 1 ? sem(cols.map((c) => c.kappa)) : NaN;
+  return { cols, kappa, own, scatter, err: Math.max(own, Number.isFinite(scatter) ? scatter : 0.0), t: mean(cols.map((c) => c.t)), ps: cols.reduce((a, c) => a + c.ps, 0.0),
+    unkept: Math.max(...cols.map((c) => Math.abs(c.unkept) / c.I)) };
+}
 const fx = (x, k = 3) => (Number.isFinite(x) ? x.toFixed(k) : 'none'), pm = (q, k = 3) => `${fx(q.mean, k)} ± ${fx(q.err, k)}`;
 export const told = (c, unit = 'kg/m³') => `Tc ${fx(c.Tc, 1)} ± ${fx(c.Tc_err, 1)} K, ${fx(c.rhoc, 1)} ± ${fx(c.rhoc_err, 1)} ${unit}${c.pc ? `, ${fx(c.pc, 2)} ± ${fx(c.pc_err, 2)} MPa` : ''}; chi2 a degree ${fx(c.chi2_gap, 2)}, ${fx(c.chi2_diameter, 2)}${c.pc ? `, ${fx(c.chi2_p, 2)}` : ''}`;
 
@@ -198,5 +210,9 @@ if (process.argv[1] && resolve(process.argv[1]) === me) {
       for (const r of rows) console.log(`real water at ${r.T} K: ${fx(r.rhoL[0], 2)} and ${fx(r.rhoV[0], 2)} kg/m³, ${fx(r.p[0], 3)} MPa`);
       console.log(`real water from ${temps.join(', ')} K by the exponent ${BETA}: ${told(critical(rows))}; its own ${TC} K, ${RHOC} kg/m³, 22.064 MPa`);
     }
-  } else { console.log('read5h: slabs | water | law'); process.exit(1); }
+  } else if (what === 'vapour') {
+    const v = vapourOf(resolve(flag('--w3', join(HERE, 'w3'))));
+    for (const c of v.cols) console.log(`column ${c.name}: ${fx(c.kappa, 4)} ± ${fx(c.err, 4)} W/m/K at ${fx(c.t, 1)} K over ${fx(c.ps, 0)} ps; ${fx(c.I, 2)} ± ${fx(c.I_err, 2)} kJ/mol a ps crosses, ${fx(Math.abs(c.unkept) / c.I, 3)} of it is not kept; ${fx(c.slope, 3)} ± ${fx(c.slope_err, 3)} K/Å`);
+    if (v.cols.length) console.log(`the vapour conducts ${fx(v.kappa, 4)} ± ${fx(v.err, 4)} W/m/K at ${fx(v.t, 1)} K, ${fx((100 * v.err) / v.kappa, 1)}% (bar 10%), over ${fx(v.ps, 0)} ps of ${v.cols.length} columns; by the columns' own errors ± ${fx(v.own, 4)}, by their scatter ± ${fx(v.scatter, 4)}`);
+  } else { console.log('read5h: slabs | water | law | vapour'); process.exit(1); }
 }

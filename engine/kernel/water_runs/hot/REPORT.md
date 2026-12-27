@@ -34,9 +34,10 @@ faults of the slabs' reading and wait for the slabs.
 - H7, twice the molecules at 625 K: both densities and the push within 3 combined errors of the slab of 5 cells.
 - H8, task 4, the hold: the held function's critical temperature stands within 3 K of the slabs', or within one
   error of the slabs' where that error is over 3 K. Its critical pressure and density stand within 2 of the slabs'
-  errors. The planted fault leaves the flat isotherm out.
+  errors. A planted fault leaves the critical point out of the hold.
 - Task 5, W3: the error of the vapour's conduction under 10% of it, the bar of main. Four columns are walked for
-  1,000 ps each, mixed for 15, 16, 17 and 18 ps, where main's one column was read for 400 ps.
+  2,500 ps each, mixed for 15, 16, 17 and 18 ps, where main's one column was read for 400 ps. Foretold from main's
+  31% over 400 ps: 6% over 10,000 ps.
 
 ## The hold, as it is built
 

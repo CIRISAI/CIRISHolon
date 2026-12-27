@@ -39,6 +39,7 @@ const PLANTS = [
   ['half', 'the second half read as the first', "rhoV: [col('rhoV', fits.slice(0, half)), col('rhoV', fits.slice(half))]", "rhoV: [col('rhoV', fits.slice(0, half)), col('rhoL', fits.slice(half))]"],
   ['single', 'a mean\'s error from single parts alone', '...[3, 6].filter((k) => v.length >= 4 * k)', '...[].filter((k) => v.length >= 4 * k)'],
   ['wander', 'a slab\'s bins moved the wrong way', 'A[i - c + bins] += b.z[i]; C[i - c + bins]++;', 'A[i + c + bins] += b.z[i]; C[i + c + bins]++;'],
+  ['columns', 'the vapour\'s error from one column\'s share', 'const own = Math.sqrt(1.0 / W), scatter', 'const own = Math.sqrt(1.0 / W) / 100.0, scatter_ = 0, scatter'],
   ['critical', 'the hold without the critical point', 'out.critical = {', 'out.critical_ = {', 'hold'],
   ['apart', 'the slabs left out of the fit', "rhoL: [s.rhoL.mean, s.rhoL.err], join: true }", "rhoL: [s.rhoL.mean, s.rhoL.err], join: false }", 'hold'],
   ['litre', 'the critical density in kg/m³', 'rho: [c.rhoc / 1000.0, c.rhoc_err / 1000.0]', 'rho: [c.rhoc, c.rhoc_err]', 'hold'],

@@ -11,6 +11,7 @@
 // H6 the walked slabs: the kernel's own bins against the oxygens', the two gauges, the two halves of each read
 // H7 the slab of twice the molecules against the slab of 5 cells at its temperature
 // H8 the sheet's function, held by hold5h.mjs and laid by the builder, against the slabs' critical point
+// H9 the vapour's conduction from four columns of press5v.mjs's W3: its error under a tenth of it
 // H5 also: the error of a mean of parts that hold their neighbours' share is no less than 0.6 of the true one.
 // Bars: H1 1e-9 and 0.1%; H2 3 K; H3 1e-9 and a ratio of 0.7 to 1.4; H4 1e-7 and 3 of the scatter's own errors;
 // H5 1e-12; H6 2% for the bins, for they are counted by two sites, and 3 errors for the rest; H7 3 errors.
@@ -173,6 +174,16 @@ if (WALKED) {
     want(hot.length === 2 * S.length, `${hot.length} readings of the hot slabs stand beside the function`);
     want(far <= 3.0, `a hot slab stands ${far.toFixed(1)} errors from the function's line`);
     return `without a critical reading the builder gives main's sheet5v.json by bytes; the held function's critical point ${n('critical temperature').toFixed(1)} K, ${n('critical pressure').toFixed(2)} MPa, ${(1000 * n('critical density')).toFixed(0)} kg/m³; the slabs' ${c.Tc.toFixed(1)} ± ${c.Tc_err.toFixed(1)} K, ${c.pc.toFixed(2)} ± ${c.pc_err.toFixed(2)} MPa, ${c.rhoc.toFixed(0)} ± ${c.rhoc_err.toFixed(0)} kg/m³: ${dT.toFixed(1)} K apart (bar ${barT.toFixed(1)}), ${dp.toFixed(1)} and ${dr.toFixed(1)} errors (bars 2); at the slabs' point the isotherm's slope ${slope.toExponential(1)} (bar ${bs.toExponential(1)}) and curve ${curve.toExponential(1)} (bar ${bc.toExponential(1)}); the hot slabs within ${far.toFixed(1)} errors of its line (bar 3)`;
+  });
+}
+// H9 the vapour's conduction (task 5): main's bar, the error under a tenth; the two heats within a tenth of the flow
+if (WALKED) {
+  test('H9 the vapour conducts', (want) => {
+    const v = R.vapourOf(resolve(flag('--w3', join(HERE, 'w3'))));
+    want(v.cols.length >= 4, `${v.cols.length} columns stand`);
+    want(v.err <= 0.1 * v.kappa, `its error ${((100 * v.err) / v.kappa).toFixed(1)}% of it`);
+    want(v.unkept <= 0.1, `${v.unkept.toFixed(3)} of a column's flow is not kept`);
+    return `${v.kappa.toFixed(4)} ± ${v.err.toFixed(4)} W/m/K at ${v.t.toFixed(1)} K, ${((100 * v.err) / v.kappa).toFixed(1)}% (bar 10%), over ${v.ps.toFixed(0)} ps of ${v.cols.length} columns; ${v.unkept.toFixed(3)} of the flow not kept at the most (bar 0.1)`;
   });
 }
 console.log(`hot gate: ${green}/${tests}${WALKED ? '' : ', the walked slabs not read'}`);

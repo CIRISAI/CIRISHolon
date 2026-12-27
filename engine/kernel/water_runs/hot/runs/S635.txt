@@ -1,1 +1,9 @@
 S635: law {"k":7,"rows":35922,"hash":"0x7f9d1a3a6df4f7e3"}, 600 molecules, side 21.8593 Å, 118.771 Å between the walls, the bath at 641.51 K for places at 635 K; 119 bins of 0.9981 Å
+S635: 19200 steps of melting and waiting, 635.9 K
+S635 10 ps: 0.5365 g/cm³ in the middle 8 bins, 642.6 K
+S635 20 ps: 0.6037 g/cm³ in the middle 8 bins, 641.3 K
+S635 30 ps: 0.5520 g/cm³ in the middle 8 bins, 641.9 K
+S635 40 ps: 0.5367 g/cm³ in the middle 8 bins, 642.0 K
+S635 50 ps: 0.5354 g/cm³ in the middle 8 bins, 642.6 K
+S635 60 ps: 0.6372 g/cm³ in the middle 8 bins, 640.1 K
+S635 70 ps: 0.4719 g/cm³ in the middle 8 bins, 639.6 K

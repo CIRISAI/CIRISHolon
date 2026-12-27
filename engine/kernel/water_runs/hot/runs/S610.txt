@@ -1,1 +1,7 @@
 S610: law {"k":7,"rows":35922,"hash":"0x7f9d1a3a6df4f7e3"}, 600 molecules, side 21.8593 Å, 118.771 Å between the walls, the bath at 616.59 K for places at 610 K; 119 bins of 0.9981 Å
+S610: 19200 steps of melting and waiting, 619.5 K
+S610 10 ps: 0.6564 g/cm³ in the middle 8 bins, 615.7 K
+S610 20 ps: 0.6728 g/cm³ in the middle 8 bins, 617.9 K
+S610 30 ps: 0.7071 g/cm³ in the middle 8 bins, 616.5 K
+S610 40 ps: 0.6647 g/cm³ in the middle 8 bins, 614.8 K
+S610 50 ps: 0.6000 g/cm³ in the middle 8 bins, 616.6 K

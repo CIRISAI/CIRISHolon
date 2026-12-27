@@ -27,6 +27,27 @@ written. The module is law 7's with the book and the count, built by `build_s5n.
 The planted exponent 0.5 turns H2 red. Ten of the 13 faults are caught with no slab read. The other three are
 faults of the slabs' reading and wait for the slabs.
 
+## Bars written before the reads
+
+- Task 3, foretold on the leading machine: law 7's classical critical temperature lies between 640 and 660 K. Over
+  665 K counts against the walk.
+- H7, twice the molecules at 625 K: both densities and the push within 3 combined errors of the slab of 5 cells.
+- H8, task 4, the hold: the held function's critical temperature stands within 3 K of the slabs', or within one
+  error of the slabs' where that error is over 3 K. Its critical pressure and density stand within 2 of the slabs'
+  errors. The planted fault leaves the flat isotherm out.
+- Task 5, W3: the error of the vapour's conduction under 10% of it, the bar of main. Four columns are walked for
+  1,000 ps each, mixed for 15, 16, 17 and 18 ps, where main's one column was read for 400 ps.
+
+## The hold, as it is built
+
+`hold5h.mjs readings` adds three things to main's classical readings, and the builder and its fit stand byte for
+byte. `T0` is the slabs' critical temperature. The four hot slabs join the fit. Three boxes at the critical
+temperature, at 0.9, 1 and 1.1 of the critical density, are each pushed with the critical pressure.
+
+The builder gives main's `sheet5v.json` back byte for byte from `s5s_runs/press/readings.json`. `press5v.mjs
+readings` forms those readings again from the tree's own units, every key the same but `B`, steam's pairs, which
+`virial5s.mjs` adds.
+
 ## Not done
 
-Tasks 1 and 3 wait for the walks. Tasks 4 and 5 are not begun.
+Tasks 1 and 3 wait for the walks. Task 4 waits for task 3. Task 5's columns are queued behind the slabs.

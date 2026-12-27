@@ -1,1 +1,7 @@
 S625: law {"k":7,"rows":35922,"hash":"0x7f9d1a3a6df4f7e3"}, 600 molecules, side 21.8593 Å, 118.771 Å between the walls, the bath at 631.55 K for places at 625 K; 119 bins of 0.9981 Å
+S625: 19200 steps of melting and waiting, 640.3 K
+S625 10 ps: 0.6451 g/cm³ in the middle 8 bins, 634.5 K
+S625 20 ps: 0.5983 g/cm³ in the middle 8 bins, 630.8 K
+S625 30 ps: 0.4609 g/cm³ in the middle 8 bins, 631.6 K
+S625 40 ps: 0.5733 g/cm³ in the middle 8 bins, 631.2 K
+S625 50 ps: 0.6261 g/cm³ in the middle 8 bins, 635.3 K

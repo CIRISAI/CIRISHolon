@@ -1,0 +1,2 @@
+q8_223_dense|node /tmp/claude-0/s/584917408965/scratchpad/wt/b_ring/engine/kernel/ring5i.mjs q8_223_dense --law q --map /tmp/claude-0/s/584917408965/scratchpad/tmp/quantum/tip4pq.json --copies 8 --kelvin 240 --ps 30 --side 22.3 --rise 1.0 --seed 3
+q8_220_light|node /tmp/claude-0/s/584917408965/scratchpad/wt/b_ring/engine/kernel/ring5i.mjs q8_220_light --law q --map /tmp/claude-0/s/584917408965/scratchpad/tmp/quantum/tip4pq.json --copies 8 --kelvin 240 --ps 30 --side 22.0 --rise 1.05 --seed 4

@@ -1,0 +1,1 @@
+q8_223_light: 600 molecules, law q, 8 copies at 240 K, 5 fs, 8 inner steps, bath 2 a ps, side 22.3 A, heights times 1.05, seed 2, hbar 0.0635077992885752 kJ/mol ps

@@ -1,0 +1,12 @@
+import { readFileSync } from 'node:fs';
+const K = process.argv[2];
+const S = await import(`${K}/scripts5c.mjs`), G = await import(`${K}/grow5y.mjs`), C = await import(`${K}/cross5x.mjs`);
+const wasm = `${K}/kernel_s5c.wasm`, mod = new WebAssembly.Module(readFileSync(wasm)), at = S.regions(wasm);
+const m = Object.assign(G.start(mod, 3), { at }), { X, d } = m;
+X.k_column(1, 29.5, 10.22, 30.0, C.ice(m)); X.m_set_bath(1, 300.0, 0.05);
+console.log(X.u_start(2, -1e3, 1e3), X.u_steps(1024), X.u_count(300.0));
+const parts = () => [X.m_state_digest(), X.k_digest(), S.fnv(m.u8, at.USUM5, S.REGIONS.USUM5), S.fnv(m.u8, at.UW5 + 8, 344), S.fnv(m.u8, at.UW5 + 360, 152), S.fnv(m.u8, at.UW5 + 120, 320)].map(String);
+const a = parts(); console.log(X.u_step(0.005), d.getFloat64(at.UW5 + 352, true)); const b = parts();
+console.log(a.map((x, i) => x === b[i]));
+const before = Buffer.from(m.u8.slice(at.UW5, at.UW5 + 512)); X.u_step(0.00125); const after = m.u8.slice(at.UW5, at.UW5 + 512);
+console.log([...before].map((x, i) => (x !== after[i] ? i : -1)).filter((i) => i >= 0));

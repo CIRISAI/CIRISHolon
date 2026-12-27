@@ -1,0 +1,198 @@
+# Line pieces: the small pieces heard on kept places (issue #551; tasks 1, 4, 5 of report electrons)
+
+State at 22:50 UTC: the gate is green; eighteen boxes stand (480 frames); the table is read. In the queue (three slots, sixteen jobs of all lines): the arms' words and the forming's doubt on the second batch of boxes, and 2,880 more waters for the arms answering all at once. Rows that wait for them say so.
+
+Every number here is on trial (computed outside the tree). This line has no worktree: nothing is added to the tree.
+No number is chosen against measured water, and none is compared with it. Everything is classical, places at 294.7 K.
+
+## The answer in short
+1. The places stand: 18 boxes of law 7 between walls at three densities, 480 kept frames. A reader hears any piece on them.
+2. The trial's errors were some five times too small (it took frames as apart and the density as exact). Its centres hold.
+3. W15's pairs raise law 7's density at one pressure by 0.31 ± 0.06 %. The places keep 0.19 of their push at still places.
+4. The rule of at least three shows in the density. A table of pairs for the arms keeps −37 ± 11 MPa. Two pair pulls
+   answered together take +27 ± 4 MPa back with only +0.017 kJ/mol. The answer to all pair pulls at once keeps −10 ± 14 MPa.
+   Past three, the pair pulls add −0.0045 kJ/mol and −0.6 ± 0.2 MPa. With the triples' own pulls, four waters and more add
+   −0.03 ± 0.02 kJ/mol; their push kept is not resolved (+46 ± 29 MPa on 720 waters), and first order does not hold them.
+5. The forming's own doubt of law 7 is ± 0.32 % of the density at one pressure; the triples carry ± 0.29 % of it.
+   The small pieces not in law 7 that are resolved sum to +0.47 ± 0.07 %: the same size as the forming's doubt.
+
+## What is built (all in this folder)
+| file | what it does |
+|---|---|
+| `box.mjs`, `chainA.sh`, `chainB.sh`, `chainC.sh` | law 7 (kernel_s5s.wasm, classical, bath 300 K, 5 fs, every look whole), 600 waters between walls, a frame every 0.5 ps |
+| `lib.mjs`, `read.mjs` | the reader: any piece as a line a frame; mean, slope in ln rho, push kept, density's move, push at still places, second order |
+| `hear_w15.mjs`, `say_w15.mjs`, `w15rule.py`, `say_rule.mjs` | W15's pairs by the rule from 156 pairs, with the rule's own doubt (each pair left out in turn) |
+| `hear_arms.mjs`, `arms_job.sh`, `sum_arms.mjs` | the arms' words of pairs (P1) and triples (W3, O), every pair pull at once (R3), the rest shape moved (D), by S4r's numbers |
+| `tworule.py` | two waters' arms at once: a rule of two numbers on the 140 solved pairs (70 twins) of the earlier trial |
+| `four_mid.py`, `nearslope0.mjs`, `four_read.mjs` | the arms answering every pair pull and own pull at once, by the earlier trial's forms (Python, trial only) |
+| `doubt.mjs`, `doubt_read.mjs` | law 7 formed 30 times without one fold of its rows (`doubt_records.bin`), each heard on every kept frame |
+| `hear_own.mjs`, `drift.mjs`, `halves.mjs`, `walls.mjs` | the boxes' own readings: the walls' push (its slope is the stiffness), law 7's energy, the drift, the walls' test |
+| `gate.mjs` | the gate, six tests, each with a planted fault |
+| `table.mjs`, `finish.sh`, `report.py` | the table and this report |
+
+## How a piece is heard (task 2)
+A small piece du adds dA(T, rho) = <du> over law 7's own places at that density (first order). The push it keeps is
+n d<du>/d ln rho (n = 56.17 MPa a kJ/mol at 1.0119 g/cm3). The density at one pressure moves by −dp/K, K = 2,330 ± 100 MPa
+(law 7's sheet, classical). The push at still places is −(n/3) d du/ds under a spread s of every oxygen's line (± 0.004).
+The middle half's density wanders by 1.1 % a frame and 0.3 to 0.5 % a box. So every box is a point with its own density X (the
+mean of ln rho of the layer of the middle 300 oxygens), and the fit is u = a + b (X − x0) + f dx over the frames, dx a frame's
+own offset. b is the slope kept; f is what a quick squeeze answers. Errors leave each box out in turn. A second fit with
+(X − x0)^2 says whether the line is straight. Second order is −n var(u of a frame)/2kT: where it is small beside the mean,
+first order is the piece and the sheet can carry it; where it is not, only a walk hears the piece.
+`node read.mjs FILE.jsonl` reads any file of lines {box, q, u: {piece: kJ/mol a molecule}, s: {piece: its slope in the spread}}.
+
+## Tests (the gate: `node gate.mjs` prints "gate pieces: ok (6 tests, each with its planted fault caught)")
+| test | bar (written before the run) | read | pass | planted fault, caught |
+|---|---|---|---|---|
+| G1 the reader finds a planted slope | within 3 of its errors of −0.2500 kJ/mol; 56.17 MPa a kJ/mol | −0.2321 ± 0.0162; 56.17 | pass | densities mirrored: slope +0.2759 |
+| G2 W15's pairs on the trial's own box | −0.2465 kJ/mol and −41.8 MPa within 0.0002 and 0.2 | −0.2465, −41.8 | pass | a pair whole to each water: −0.4930 |
+| G3 a sixth power's slope under the spread | −6.000 times the sum within 0.002 | within 9.0e-4 on 240 frames | pass | a spread of two axes: −4 |
+| G4 the arms' words on the trial's own frame | the trial's own line within 1e-9 kJ/mol | 2.2e-16 | pass | neighbours cut at 13 bohr: 7.7e-3 off |
+| G5 law 7 formed whole; a kept frame's energy | 0 bytes of the record apart; the walk's energy within 0.001 kJ/mol | 0 bytes; 6e-5 | pass | the densest set's walls: 1.527 off |
+| G6 the jackknife's doubt | equals the mean's standard error within 1e-12 | 3.103672 both | pass | the factor (g − 1)/g left out |
+| the walls do not reach the middle half (`walls.mjs`) | W15's pairs, the inner 150 less the outer 150 of the middle half: zero within 2 errors at 1.0119 g/cm3 and in its slope | −0.0010 ± 0.0016 kJ/mol (0.7); slope +0.008 ± 0.037 (0.2): +0.2 ± 1.0 MPa on the push kept | pass | the 150 at the walls for the outer 150: −0.036 kJ/mol, 16 errors |
+| the places do not drift (outside the gate) | a box's second half less its first within 2 errors, for the layer's ln rho | −0.59 ± 0.28 %: 2.1 errors | miss | |
+| the same for law 7's energy and the walls' push | within 2 errors | −0.021 ± 0.030 kJ/mol; +0.7 ± 2.5 MPa | pass | |
+| errors under half of the trial's (report electrons) | W15 ± 0.025 %, arms' pairs ± 0.15 %, triples ± 0.25 % | ± 0.06, ± 0.48, ± 0.77 % (on the first batch of boxes) | miss | |
+
+The drift's miss, read: the middle half thins by 0.6 % through the first 10 ps kept, in both batches (10 ps kept: −0.64 ± 0.37 %;
+20 ps kept: −0.49 ± 0.41 %). Every box is read at its own density, and a frame's offset has its own slope, so the thinning is
+in the fit. Read from the first halves and from the second halves apart, each piece's push kept agrees within 1.7 of its errors
+(W15: −8.8 ± 1.6 and −5.3 ± 1.3 MPa; `halves.mjs`).
+
+## The places (task 1)
+Eighteen boxes of 600 waters, 22.9 A wide, between walls (springs of 40 kJ/mol/A2 on a molecule's centre): six seeds at each
+of three wall distances (35.65, 32.91, 31.69 A). Seeds 0 to 3 keep 10 ps, seeds 4 and 5 keep 20 ps; 8 ps at 300 K go before.
+480 frames, a frame every 0.5 ps, 22 MB.
+| set | the middle half, g/cm3 | walls push, MPa | law 7's energy, kJ/mol | places at, K |
+|---|---|---|---|---|
+| zero | 1.0197 ± 0.0038 | 15.6 ± 1.6 | −45.547 | 294.8 |
+| mid | 1.0452 ± 0.0024 | 79.6 ± 1.9 | −45.625 | 294.6 |
+| hi | 1.0698 ± 0.0020 | 126.8 ± 2.3 | −45.638 | 294.7 |
+
+The walls' own stiffness, the slope of their push in ln rho over the boxes, is 2,175 ± 249 MPa, beside the sheet's 2,330 ± 100.
+
+## The table (task 5), at 1.0119 g/cm3, classical, places at 294.7 K
+Errors: the places' (boxes left out in turn), then the rule's own where a rule stands. "Share kept" is push kept over still.
+"Bend" is the curve's second number in its own errors. The last column is the answer to "the walk or only the sheet".
+| piece | in law 7 | energy, kJ/mol a molecule | push kept, MPa | density at one pressure, % | at still places, MPa | share kept | second order, kJ/mol | bend, errors | frames, boxes | enters |
+|---|---|---|---|---|---|---|---|---|---|---|
+| W15's pairs, the inner electrons and the light | no | −0.2398 ± 0.0012 ± 0.0019 | −7.1 ± 1.5 ± 0.3 | +0.31 ± 0.06 ± 0.01 | −38.1 ± 0.2 ± 0.3 | 0.19 | −0.0014 | -0.3 | 480, 18 | the sheet: first order holds; the walk when the pairs' lines carry it |
+|   of it the inner electrons | no | −0.3025 ± 0.0013 | −9.3 ± 1.6 | +0.40 ± 0.07 | −41.8 ± 0.2 | 0.22 | −0.0017 | -0.3 | 480, 18 |  |
+|   of it the light | no | +0.0669 ± 0.0001 | +2.0 ± 0.1 | −0.08 ± 0.01 | +2.8 ± 0.0 | 0.70 | −0.0000 | 0.1 | 480, 18 |  |
+| the arms' words of pairs | yes | −1.2969 ± 0.0079 | −36.7 ± 11.1 | +1.58 ± 0.48 | −94.0 ± 0.7 | 0.39 | −0.0383 | -0.5 | 240, 12 | in the walk |
+| the arms' words of triples | yes | −1.2618 ± 0.0153 | +12.9 ± 17.9 | −0.55 ± 0.77 | −202.0 ± 2.5 | -0.06 | −0.1408 | -1.4 | 240, 12 | in the walk |
+|   of them two pair pulls together | yes | +0.0174 ± 0.0031 | +27.2 ± 3.8 | −1.17 ± 0.17 | +14.7 ± 0.5 | 1.85 | −0.0219 | -1.0 | 240, 12 |  |
+|   of them the own part | yes | −1.2793 ± 0.0126 | −14.3 ± 14.7 | +0.61 ± 0.63 | −216.7 ± 2.1 | 0.07 | −0.0935 | -1.0 | 240, 12 |  |
+| the arms, the answer to every pair pull at once | but for R3 | −1.2839 ± 0.0104 | −10.2 ± 13.9 | +0.44 ± 0.60 | −79.7 ± 1.0 | 0.13 | −0.0722 | -0.9 | 240, 12 | the walk: one answer a water in the stead of two words |
+|   of it past two pulls together | no | −0.0045 ± 0.0001 | −0.6 ± 0.2 | +0.03 ± 0.01 | −0.4 ± 0.0 | 1.75 | −0.0000 | 1.8 | 240, 12 | neither needs it alone; it comes with the one answer |
+| the arms, the rest shape moved (pair pulls) | no | +0.0482 ± 0.0001 | +0.4 ± 0.1 | −0.02 ± 0.00 | −0.8 ± 0.0 | -0.46 | −0.0000 | -0.1 | 240, 12 | the sheet for the energy; the walk at the next forming of the words |
+| two waters' arms at once | no | −0.0283 ± 0.0001 ± 0.0038 | −3.6 ± 0.2 ± 0.4 | +0.15 ± 0.01 ± 0.02 | −6.3 ± 0.0 ± 0.8 | 0.57 | | | 480 | the sheet by the rule; the walk as a pair's word at the next forming |
+| the arms, every pair and own pull at once, past the words | no | −0.0338 ± 0.0229 | +46.1 ± 29.2 | −1.98 ± 1.26 | −15.5 ± 5.1 | -2.97 | −0.0123 | 1.5 | 36, 12 | the walk alone: first order does not hold it |
+| the forming's own doubt, a fold of pairs and of triples left out | | ± 0.0676 | ± 7.4 | ± 0.32 | | | | | 320, 14 | the sheet's own error; new triples lower it |
+|   a fold of the pairs alone | | ± 0.0466 | ± 2.3 | ± 0.10 | | | | | 320, 14 |  |
+|   a fold of the triples alone | | ± 0.0461 | ± 6.7 | ± 0.29 | | | | | 320, 14 |  |
+
+## What the readings say
+1. **The trial's errors were too small.** The trial took its frames as apart and its density as exact. A box's middle density
+   wanders by 0.3 to 0.5 %, so every box is one point. On 480 frames W15's pairs read +0.31 ± 0.06 % of the density, where the
+   trial said +0.24 ± 0.05 on 32 frames. The bar "errors under half of the trial's" is missed for every piece.
+   The centres agree with the trial's.
+2. **W15's pairs** (not in law 7): −0.240 ± 0.001 ± 0.002 kJ/mol; the push kept −7.1 ± 1.5 ± 0.3 MPa of −38.1 at still places
+   (share 0.19); the density +0.31 ± 0.06 ± 0.01 %. The inner electrons give +0.40 ± 0.07 %, the light −0.08 ± 0.01 %.
+   Second order is −0.0014 kJ/mol and the line is straight: first order is the piece, and the sheet can carry it.
+3. **The arms' words** (in law 7), for their size: pairs −1.297 kJ/mol, −37 ± 11 MPa kept of −94 still; triples −1.262 kJ/mol,
+   +13 ± 18 MPa kept of −202 still (240 frames of 12 boxes; the second batch is in the queue).
+4. **The rule of at least three, by the pair pulls.** A water's answer is no straight line in its pull, so no table of pairs
+   holds it. The table of pairs (P1) keeps −37 ± 11 MPa. Two pair pulls answered together (W3, three waters) hold only
+   +0.017 ± 0.003 kJ/mol and keep +27 ± 4 MPa: 1.2 ± 0.2 % of the density. The answer to every pair pull at once keeps −10 ± 14 MPa.
+   Past three (R3, not in law 7): −0.0045 ± 0.0001 kJ/mol; −0.6 ± 0.2 MPa kept; +0.03 ± 0.01 %.
+   One answer to the summed pair pulls is P1 + W3 + R3 by construction: the words of pairs and the triples' pair-pull part
+   are one answer a water, and R3 comes with it at no cost.
+5. **The rule of at least three, with the triples' own pulls** (the earlier trial's forms, formed on its 482 solved triples;
+   arm slopes left out 0.36 of 2.05, eighths by twin). On 720 waters of the kept places four waters and more
+   add −0.034 ± 0.023 kJ/mol a molecule at 1.0119 g/cm3 (the mean over the three sets is −0.005 ± 0.011; by set −0.024 ± 0.021,
+   −0.017 ± 0.018, +0.025 ± 0.015) and −15.5 ± 5.1 MPa at still places. The trial's 720 waters said −0.032 ± 0.010 and −11 ± 3.
+   The push kept reads +46 ± 29 MPa: not resolved. A water's own scatter is 0.30 kJ/mol, so second order (−0.012 kJ/mol) is as
+   large as the mean: first order does not hold this piece, and only a walk that answers the sum hears it.
+   2,880 more waters are in the queue.
+6. **Two waters' arms at once** (not in law 7): a rule of two numbers (0.02456 c4 − 0.02326 R4 kJ/mol a pair) on 70 solved
+   twins reads −0.028 ± 0.004 kJ/mol, −3.6 ± 0.2 ± 0.4 MPa kept of −6.3 ± 0.8 still, +0.15 ± 0.01 ± 0.02 %. The rule is rough:
+   it leaves half of the twins' rms out, and on its own draw it reads 0.014 ± 0.009 kJ/mol and 2.7 ± 1.0 MPa short of the
+   solved sum (−0.052 ± 0.016 kJ/mol, −6.0 ± 1.8 MPa at still places, 140 pairs).
+7. **The rest shape moved** (pair pulls; not in law 7): +0.0482 ± 0.0001 kJ/mol; +0.4 ± 0.1 MPa kept; −0.02 ± 0.00 %.
+8. **The forming's own doubt** (task 4): law 7 formed without one fold of its rows, ten times, each heard on 320 frames of 14 boxes.
+   The density at one pressure: ± 0.32 % (jackknife); the triples ± 0.29 %, the pairs ± 0.10 %. The energy:
+   ± 0.068 kJ/mol a molecule. The push kept: ± 0.10USH MPa. The trial's bar was ± 0.2 % for new twins to be worth their
+   cost: the triples are over it. The places' own noise in a fold's reading is ± 0.3 MPa: the doubt is the forming's.
+   First order holds for every fold: second order is −0.0002 to −0.0004 kJ/mol beside changes of up to 0.04 kJ/mol, and each
+   line is straight (bends within 0.8 of their errors). The folds are heard on the whole box, the walls' layers with it.
+9. **Together.** The pieces not in law 7 that first order resolves move the density at one pressure by
+   +0.31 (W15) +0.15 (two waters' arms) +0.03 (R3) −0.02 (the rest shape) = +0.47 ± 0.07 %.
+
+## Each number, how it was got
+| number | value | how |
+|---|---|---|
+| a set's density | 1.0197, 1.0452, 1.0698 g/cm3 | the middle 300 oxygens' layer, mean over frames and boxes; error over 6 boxes |
+| the walls' stiffness | 2,175 ± 249 MPa | `read.mjs heard/own.jsonl`: slope of the walls' push in ln rho, 18 boxes, boxes left out in turn |
+| n | 56.17 MPa a kJ/mol | 1.0119 g/cm3 over 18.01528 g/mol |
+| K | 2,330 ± 100 MPa | law 7's sheet (classical, 300 K); its error is not carried into the moves' errors |
+| W15's pairs | −0.2398 ± 0.0012 ± 0.0019 kJ/mol; −7.11 ± 1.46 ± 0.35 MPa | `hear_w15.mjs`, `say_rule.mjs w15rule.json`; 480 frames; the rule's doubt by 156 pairs left out in turn |
+| the arms' words | the table | `hear_arms.mjs` (S4r's record: r_pull, r_answer, r_third), all 600 waters a frame; spreads on the first batch |
+| two waters' arms | −0.0283 ± 0.0001 ± 0.0038 kJ/mol | `tworule.py` on the trial's 70 solved twins; `say_rule.mjs tworule.json`; 480 frames |
+| four waters and more | the table | `four_mid.py`: 20 waters of the middle half a frame; `four_read.mjs`; `read.mjs heard/four.jsonl` |
+| the forming's doubt | ± 0.32 % | `doubt.mjs`: fold = a unit's index mod 10 (a twin stays whole); `doubt_read.mjs`; sqrt(9/10 sum of squares) |
+| cost, the arms' words | 2.70 s of a processor a frame with two spreads | median of five processes (2.62 2.67 2.70 2.70 2.73) |
+| cost, W15's pairs | 1.33 s for 16 frames | median of five processes (1.31 1.31 1.33 1.33 1.36) |
+| cost, the forming's doubt | 8 s a forming; 0.04 s a frame a law | one run each |
+| cost, the arms all at once | 2.9 s a water with three spreads, 1.0 s without | `four_A.log`, `four_B.log` |
+
+## What is not done, and why
+1. **The triples' own pull is not formed in the kernel.** This line has no worktree. The arms answering all at once are heard
+   with the earlier trial's forms in Python. S4r forms the pair pull and the own word; the own pull's slopes stand only on
+   the 482 solved triples (rows4r.bin, part `own`).
+2. **The push kept by four waters and more is not resolved**, and first order does not hold that piece (item 5 above).
+3. **Four waters past the law's answer** (ten clusters): its numbers are not at hand. Looked for under the scratch by file name
+   and by text; only the summary (−0.02 ± 0.02 kJ/mol, −7 ± 3 MPa) stands, in DELTAS.md, S5S_RESULTS.md and the issue's text.
+4. **The rest shape moved in the triples' own word** (+0.044 kJ/mol in the trial) is read by row programs, not on places.
+   The pair pulls' part keeps +0.4 ± 0.1 MPa.
+5. **The bar "errors under half of the trial's"** is missed: the trial's errors were understated.
+6. **The drift's bar** is missed by a hair (2.1 errors for 2).
+7. **In the queue when this was written**: the arms' words on the six boxes of the second batch, the forming's doubt on
+   its last four boxes, and 2,880 more waters for the arms all at once. A background waiter for the doubt's log was stopped
+   by the harness at its time limit; the doubt's own job waits in the queue.
+
+## Ship note
+- Files added or changed in a worktree: none. This line has no worktree; all of it stands in this folder.
+- The gate's own words: `gate pieces: ok (6 tests, each with its planted fault caught)`.
+- What the register should say (on trial; text in the tree's style):
+
+  > Law 7's small pieces are heard on law 7's own kept places: 18 boxes of 600 waters between walls, 480 frames,
+  > classical, places at 294.7 K, read at 1.0119 g/cm³. Every box is one point with its own density. The push a piece
+  > keeps is the slope of its mean energy in the logarithm of the density. W15's pairs hold −0.240 ± 0.002 kJ/mol a
+  > molecule. They push −38.1 ± 0.4 MPa at still places. The places keep −7.1 ± 1.5 MPa of it. The density at one
+  > pressure rises by 0.31 ± 0.06 %. The arms' words of pairs keep −37 ± 11 MPa. Two pair pulls answered together
+  > keep +27 ± 4 MPa. The answer to every pair pull at once keeps −10 ± 14 MPa.
+  > Law 7 formed ten times, each without one fold of its rows, moves the density at one pressure by ± 0.32 %.
+  > The triples carry ± 0.29 % of it and the pairs ± 0.10 %.
+
+- What the statements should say:
+
+  > A small piece of the law moves the liquid's density at one pressure by the push it keeps over the stiffness.
+  > The push kept is the slope of the piece's mean energy on the law's own places in the logarithm of the density.
+  > The push at still places is no measure of it: the places keep 0.19 of W15's pairs' push at still places.
+  > The arms' answer is no straight line in the pull. A table of pairs keeps −37 ± 11 MPa at 1.0119 g/cm³ and 294.7 K.
+  > The answer to every pair pull at once keeps −10 ± 14 MPa. A water answers the sum of at least three.
+
+## For the lead
+1. **W15's pairs**: +0.31 ± 0.06 % in density at one pressure, by first order. The sheet can carry it now. The walk carries it
+   when the pairs' lines of the map hold it (line w15's solves).
+2. **New triples**: the forming's doubt (± 0.32 %) is the triples' (± 0.29 %). It is as large as every resolved small piece
+   together (+0.47 ± 0.07 %). More twins of triples lower it; more pairs do little (± 0.10 %).
+3. **One answer a water** (a proposal; not built). The words of pairs and the triples' pair-pull words are one thing: a water's
+   answer to the sum of its pair pulls (P1 + W3 + R3 by construction; R3 = −0.0045 kJ/mol). The same sum takes the triples'
+   own pulls, and then holds every order from three up. In the kernel: S4r gathers a water's pair pulls (r_pull), adds the
+   own pulls, and answers once (r_answer). What the kernel lacks is the own pull as a formed function. The DRY form is the
+   pair pull's own columns on the sum of a water's gathers, as law 7's near third is F C F on the sum of gathers, with its
+   cross numbers formed on the 482 solved triples' eighteen moves. The trial's form leaves 0.36 of 2.05 of the arm's slope.
+4. **The trial's kept pushes** in issue #551 carry errors some five times too small. This table's errors replace them.

@@ -1,0 +1,805 @@
+/-
+lean/Audit/AxiomAudit.lean — the load-bearing verification gate for this lake.
+
+Run as `lake env lean Audit/AxiomAudit.lean` from `lean/`. This file's
+ELABORATION is the gate: anything that fails below is a build error, not a
+warning. Ported from CIRISOntology/Audit/AxiomAudit.lean, with one change made
+on purpose and stated here.
+
+WHY THIS FILE RATHER THAN A GREP. Three weaker gates are commonly used and each
+is defeatable: a textual search for the admitted-gap keyword flags prose that
+merely MENTIONS it and misses gaps introduced by a tactic rather than by the
+literal keyword; `lake build --wfail` relies on Lean's own warning, which
+`#guard_msgs` swallows; and neither sees a gap inherited transitively from an
+imported declaration. Asking the proof assistant what a theorem actually depends
+on is the check that cannot be talked around — check the artifact, not the text
+describing the artifact.
+
+THE CHANGE FROM THE PREDECESSOR. CIRISOntology pins theorems BY NAME, one
+`assert_no_sorry` line each. A name list has a defect this lake would feel
+immediately: a new theorem is clean until someone forgets to add its line, and
+nothing says so. `assert_namespace_clean` instead SWEEPS — every declaration in
+the `CIRISHolon` namespace, whether or not anyone remembered it — and prints the
+count it checked, so the coverage is visible rather than assumed. The named pins
+below are kept anyway, for the load-bearing claims: they are what a reader greps
+for, and they fail with a specific name instead of a count.
+-/
+import CIRISHolon
+
+open Lean Elab Command
+
+/-- Fail if `n` transitively depends on the admitted-gap axiom. Mathlib ships
+    the same eight lines as `assert_no_sorry`; inlined here so the gate has no
+    dependency that could be relaxed elsewhere. -/
+elab "assert_no_sorry " n:ident : command => do
+  let name ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo n
+  let axs ← liftCoreM <| collectAxioms name
+  if axs.contains ``sorryAx then
+    throwError "AUDIT FAILURE: {n} transitively depends on sorryAx"
+
+/-- Fail if `n` depends on any axiom outside the standard three. Catches
+    `Lean.ofReduceBool` / `native_decide` creep, which a sorry-only check
+    cannot see. -/
+elab "assert_standard_axioms " n:ident : command => do
+  let name ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo n
+  let axs ← liftCoreM <| collectAxioms name
+  for a in axs do
+    unless a == ``propext || a == ``Classical.choice || a == ``Quot.sound do
+      throwError "AUDIT FAILURE: {n} depends on non-standard axiom {a}"
+
+/-- Sweep an entire namespace: no declaration under `root` may carry an admitted
+    gap or a non-standard axiom. Reports the number of declarations actually
+    checked, because a gate whose coverage is invisible drifts behind the thing
+    it gates. -/
+elab "assert_namespace_clean " root:ident : command => do
+  let env ← getEnv
+  let rootName := root.getId
+  let mut checked := 0
+  for (n, _) in env.constants.toList do
+    unless rootName.isPrefixOf n do continue
+    -- Internal names (`_cstage1`/`_cstage2` compiler stages, `_elambda_*`
+    -- lambda-liftings, `_proof_*` extracted subproofs) are skipped. This is a
+    -- SCOPE statement, not a relaxation: the compiler's output has no logical
+    -- content, and an extracted subproof carrying a gap puts `sorryAx` into its
+    -- PARENT's closure, which this sweep checks under the parent's own name.
+    if n.isInternal then continue
+    let axs ← liftCoreM <| collectAxioms n
+    if axs.contains ``sorryAx then
+      throwError "AUDIT FAILURE: {n} transitively depends on sorryAx"
+    for a in axs do
+      unless a == ``propext || a == ``Classical.choice || a == ``Quot.sound do
+        throwError "AUDIT FAILURE: {n} depends on non-standard axiom {a}"
+    checked := checked + 1
+  logInfo m!"AUDIT: {checked} declarations under {rootName} are sorry-free and \
+use only propext / Classical.choice / Quot.sound"
+
+/-- The constants a declaration's statement and proof term use, walked transitively.
+    The walk descends only into constants of the `CIRISHolon` namespace: a Mathlib
+    lemma is a leaf. Returns whether `forbidden` was met and how many `CIRISHolon`
+    constants were walked. `collectAxioms` cannot answer this: it reports axioms,
+    not which theorems a proof stands on. -/
+partial def Audit.walkUses (env : Environment) (forbidden : Name) :
+    List Name → NameSet → Nat → Bool × Nat
+  | [], _, walked => (false, walked)
+  | n :: rest, seen, walked =>
+    if n == forbidden then (true, walked)
+    else if seen.contains n then Audit.walkUses env forbidden rest seen walked
+    else if !(`CIRISHolon).isPrefixOf n then Audit.walkUses env forbidden rest seen walked
+    else
+      let seen := seen.insert n
+      match env.find? n with
+      | none => Audit.walkUses env forbidden rest seen (walked + 1)
+      | some ci =>
+        let val := match ci with
+          | .thmInfo v => v.value.getUsedConstants
+          | .defnInfo v => v.value.getUsedConstants
+          | .opaqueInfo v => v.value.getUsedConstants
+          | _ => #[]
+        Audit.walkUses env forbidden ((ci.type.getUsedConstants ++ val).toList ++ rest) seen
+          (walked + 1)
+
+/-- Fail if the proof of `n` reaches `forbidden` through any chain of `CIRISHolon`
+    declarations. Reports the number of declarations walked, so a walk that looked at
+    nothing is visible. (B16a CONE-WITHIN, gate G4b.) -/
+elab "assert_not_uses " n:ident f:ident : command => do
+  let name ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo n
+  let forb ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo f
+  let (found, walked) := Audit.walkUses (← getEnv) forb [name] {} 0
+  if found then
+    throwError "AUDIT FAILURE: {name} reaches {forb} through its proof"
+  logInfo m!"AUDIT: {name} does not reach {forb} ({walked} CIRISHolon declarations walked)"
+
+section Gate
+
+-- (0) THE SWEEP. Everything in the lake, named or not.
+assert_namespace_clean CIRISHolon
+
+-- (1) The object contract — the vertical axis (`Object.lean`).
+assert_no_sorry CIRISHolon.Object.closed_iff_fiber_invariant
+assert_no_sorry CIRISHolon.Object.nonfactoring_iff_not_closed
+assert_no_sorry CIRISHolon.Object.rent_closed_form
+assert_no_sorry CIRISHolon.Object.Ginf_at_Wstar
+assert_no_sorry CIRISHolon.Object.diag_view_closed_of_classical
+assert_no_sorry CIRISHolon.Object.diag_not_closed_under_coherence
+assert_standard_axioms CIRISHolon.Object.diag_not_closed_under_coherence
+
+-- (2) The collision theorem — no memoryless map, not merely a worse one.
+assert_no_sorry CIRISHolon.Closure.collision_refutes_memoryless
+assert_no_sorry CIRISHolon.Closure.minimax_error_at_least_half
+
+-- (3) The carrier tower — the horizontal axis (`Carrier.lean`, WB-8.1).
+--     The fiber, the certificate, the composition, and the price.
+assert_no_sorry CIRISHolon.Carrier.eval_total
+assert_no_sorry CIRISHolon.Transport.picture_total
+assert_no_sorry CIRISHolon.Transport.refl_comp
+assert_no_sorry CIRISHolon.Transport.comp_refl
+assert_no_sorry CIRISHolon.Transport.comp_assoc
+assert_no_sorry CIRISHolon.Transport.closed_transports
+assert_no_sorry CIRISHolon.Tower.climb_square
+assert_no_sorry CIRISHolon.Tower.climb_total
+assert_no_sorry CIRISHolon.select_admissible
+assert_no_sorry CIRISHolon.select_min
+assert_no_sorry CIRISHolon.select_eq_none_iff
+assert_no_sorry CIRISHolon.cheap_but_over_budget_not_selected
+assert_standard_axioms CIRISHolon.Tower.climb_total
+assert_standard_axioms CIRISHolon.Transport.comp_assoc
+
+-- The drive (CIRISHolon.Drive)
+assert_no_sorry CIRISHolon.Drive.shift_perm
+assert_no_sorry CIRISHolon.Drive.front_le_reach
+assert_no_sorry CIRISHolon.Drive.onsite_front_zero
+assert_no_sorry CIRISHolon.Drive.front_attained
+assert_no_sorry CIRISHolon.Drive.whole_hop_front
+assert_no_sorry CIRISHolon.Drive.undriven_extra_doubled
+assert_no_sorry CIRISHolon.Drive.front_in_sixths
+assert_no_sorry CIRISHolon.Drive.naive_slab_not_injective
+assert_no_sorry CIRISHolon.Drive.naive_slab_not_surjective
+assert_no_sorry CIRISHolon.Drive.slab_perm
+assert_no_sorry CIRISHolon.Drive.slab_front_inside
+assert_no_sorry CIRISHolon.Drive.slab_front_twice
+assert_no_sorry CIRISHolon.Drive.net_flux_const
+assert_no_sorry CIRISHolon.Drive.shift_flux_zero
+assert_no_sorry CIRISHolon.Drive.slab_sector_flux_outside
+assert_no_sorry CIRISHolon.Drive.slab_sector_flux_inside
+assert_no_sorry CIRISHolon.Drive.slab_flux_zero
+assert_no_sorry CIRISHolon.Drive.two_tick_slab
+assert_no_sorry CIRISHolon.Drive.bulk_translation_invariant
+assert_no_sorry CIRISHolon.Drive.wall_breaks_translation
+assert_no_sorry CIRISHolon.Drive.m_tick_slab_perm
+assert_no_sorry CIRISHolon.Drive.m_tick_slab_bulk
+assert_no_sorry CIRISHolon.Drive.reverse_slab_undoes
+assert_standard_axioms CIRISHolon.Drive.slab_perm
+assert_standard_axioms CIRISHolon.Drive.net_flux_const
+assert_standard_axioms CIRISHolon.Drive.slab_flux_zero
+assert_standard_axioms CIRISHolon.Drive.two_tick_slab
+assert_standard_axioms CIRISHolon.Drive.reverse_slab_undoes
+assert_standard_axioms CIRISHolon.Drive.bulk_translation_invariant
+assert_no_sorry CIRISHolon.StraightLine.step1_one_cell_per_frame
+assert_no_sorry CIRISHolon.StraightLine.step2_three_frames_one_beat
+assert_no_sorry CIRISHolon.StraightLine.step3_thirds
+assert_no_sorry CIRISHolon.StraightLine.step4_frame_read_backward
+assert_no_sorry CIRISHolon.StraightLine.step5_no_change_no_matter
+assert_no_sorry CIRISHolon.StraightLine.step6_sixteen
+assert_no_sorry CIRISHolon.StraightLine.step7_returns
+assert_no_sorry CIRISHolon.StraightLine.step8_speeds
+assert_no_sorry CIRISHolon.StraightLine.step9_charge_between_reads
+assert_no_sorry CIRISHolon.StraightLine.step10_speed_limit_is_a_setting
+assert_no_sorry CIRISHolon.StraightLine.step11_cell_and_two_portions
+assert_no_sorry CIRISHolon.StraightLine.step12_cuts_one_walk
+assert_no_sorry CIRISHolon.StraightLine.step12_five_is_least
+assert_no_sorry CIRISHolon.StraightLine.straight_line
+assert_standard_axioms CIRISHolon.StraightLine.straight_line
+
+-- The tower: the reader's spine, seven floors, and the speed bound of the mirror-order walk.
+assert_no_sorry CIRISHolon.OffsetWalk.speed_bound
+assert_no_sorry CIRISHolon.OffsetWalk.speed_eq_one_iff
+assert_standard_axioms CIRISHolon.OffsetWalk.speed_bound
+assert_no_sorry CIRISHolon.Tower.top_speed_exactly_when
+assert_no_sorry CIRISHolon.Tower.tower
+assert_standard_axioms CIRISHolon.Tower.tower
+assert_no_sorry CIRISHolon.HeldPatterns.held_patterns_thirds
+assert_standard_axioms CIRISHolon.HeldPatterns.held_patterns_thirds
+assert_no_sorry CIRISHolon.Periods.periods_32
+assert_standard_axioms CIRISHolon.Periods.periods_32
+
+-- M1 rows with no Lean statement before 2026-12-19 (DISC-01 to DISC-04-weight), the one rule, chain links 13 and 14.
+assert_no_sorry CIRISHolon.ThirdsWeight.plus_z_minus_two_z
+assert_standard_axioms CIRISHolon.ThirdsWeight.plus_z_minus_two_z
+assert_no_sorry CIRISHolon.BeatTrace.beat_half_trace
+assert_standard_axioms CIRISHolon.BeatTrace.beat_half_trace
+assert_no_sorry CIRISHolon.BeatTrace.symmetry_iff_even
+assert_standard_axioms CIRISHolon.BeatTrace.symmetry_iff_even
+assert_no_sorry CIRISHolon.BeatTrace.symmetries_24
+assert_standard_axioms CIRISHolon.BeatTrace.symmetries_24
+assert_no_sorry CIRISHolon.OffsetRigidity.inner_offset_rigidity
+assert_standard_axioms CIRISHolon.OffsetRigidity.inner_offset_rigidity
+assert_no_sorry CIRISHolon.OffsetRigidity.innerFrame_re
+assert_standard_axioms CIRISHolon.OffsetRigidity.innerFrame_re
+assert_no_sorry CIRISHolon.OffsetRigidity.outerFrame_conj
+assert_standard_axioms CIRISHolon.OffsetRigidity.outerFrame_conj
+assert_no_sorry CIRISHolon.OffsetRigidity.outer_offset_conjugate
+assert_standard_axioms CIRISHolon.OffsetRigidity.outer_offset_conjugate
+assert_no_sorry CIRISHolon.PeriodsAllL.divisor_occurs
+assert_standard_axioms CIRISHolon.PeriodsAllL.divisor_occurs
+assert_no_sorry CIRISHolon.PeriodsAllL.three_six_occur
+assert_standard_axioms CIRISHolon.PeriodsAllL.three_six_occur
+assert_no_sorry CIRISHolon.PeriodsAllL.period_set_32
+assert_standard_axioms CIRISHolon.PeriodsAllL.period_set_32
+assert_no_sorry CIRISHolon.PeriodsAllL.table_32
+assert_standard_axioms CIRISHolon.PeriodsAllL.table_32
+assert_no_sorry CIRISHolon.frame_oneRule
+assert_standard_axioms CIRISHolon.frame_oneRule
+assert_no_sorry CIRISHolon.walkFrame_oneRule
+assert_standard_axioms CIRISHolon.walkFrame_oneRule
+assert_no_sorry CIRISHolon.step1_iff_oneRule
+assert_standard_axioms CIRISHolon.step1_iff_oneRule
+assert_no_sorry CIRISHolon.BeatNodes.node_value
+assert_standard_axioms CIRISHolon.BeatNodes.node_value
+assert_no_sorry CIRISHolon.BeatNodes.nodes_36
+assert_standard_axioms CIRISHolon.BeatNodes.nodes_36
+assert_no_sorry CIRISHolon.BeatNodes.nodes_are_nodes
+assert_standard_axioms CIRISHolon.BeatNodes.nodes_are_nodes
+assert_no_sorry CIRISHolon.BeatNodes.count_36_is_nodes
+assert_standard_axioms CIRISHolon.BeatNodes.count_36_is_nodes
+assert_no_sorry CIRISHolon.GaugeCandidates.candidates_exactly
+assert_standard_axioms CIRISHolon.GaugeCandidates.candidates_exactly
+assert_no_sorry CIRISHolon.GaugeCandidates.link_14_candidates
+assert_standard_axioms CIRISHolon.GaugeCandidates.link_14_candidates
+assert_no_sorry CIRISHolon.HandTwoRowsPremised.hand_two_rows_of_measured
+assert_standard_axioms CIRISHolon.HandTwoRowsPremised.hand_two_rows_of_measured
+assert_no_sorry CIRISHolon.HandTwoRowsPremised.hand_two_rows_recovered
+assert_standard_axioms CIRISHolon.HandTwoRowsPremised.hand_two_rows_recovered
+assert_no_sorry CIRISHolon.ChainPremised.read_of_measured
+assert_standard_axioms CIRISHolon.ChainPremised.read_of_measured
+assert_no_sorry CIRISHolon.ChainPremised.ruled_of_premises
+assert_standard_axioms CIRISHolon.ChainPremised.ruled_of_premises
+assert_no_sorry CIRISHolon.ChainPremised.short_chain_read_of_measured
+assert_standard_axioms CIRISHolon.ChainPremised.short_chain_read_of_measured
+assert_no_sorry CIRISHolon.ChainPremised.short_chain_read_recovered
+assert_standard_axioms CIRISHolon.ChainPremised.short_chain_read_recovered
+assert_no_sorry CIRISHolon.ChainPremised.short_chain_of_measured
+assert_standard_axioms CIRISHolon.ChainPremised.short_chain_of_measured
+assert_no_sorry CIRISHolon.ChainPremised.short_chain_of_2_recovered
+assert_standard_axioms CIRISHolon.ChainPremised.short_chain_of_2_recovered
+assert_no_sorry CIRISHolon.ChainPremised.short_chain_recovered
+assert_standard_axioms CIRISHolon.ChainPremised.short_chain_recovered
+assert_no_sorry CIRISHolon.BeatNodesComplete.pair_re
+assert_standard_axioms CIRISHolon.BeatNodesComplete.pair_re
+assert_no_sorry CIRISHolon.BeatNodesComplete.node_eqs
+assert_standard_axioms CIRISHolon.BeatNodesComplete.node_eqs
+assert_no_sorry CIRISHolon.BeatNodesComplete.csys_plus
+assert_standard_axioms CIRISHolon.BeatNodesComplete.csys_plus
+assert_no_sorry CIRISHolon.BeatNodesComplete.csys_minus
+assert_standard_axioms CIRISHolon.BeatNodesComplete.csys_minus
+assert_no_sorry CIRISHolon.BeatNodesComplete.nodes_complete
+assert_standard_axioms CIRISHolon.BeatNodesComplete.nodes_complete
+assert_no_sorry CIRISHolon.BeatNodesComplete.nodes_iff
+assert_standard_axioms CIRISHolon.BeatNodesComplete.nodes_iff
+assert_no_sorry CIRISHolon.PeriodsExclusion.conj_root
+assert_standard_axioms CIRISHolon.PeriodsExclusion.conj_root
+assert_no_sorry CIRISHolon.PeriodsExclusion.galois
+assert_standard_axioms CIRISHolon.PeriodsExclusion.galois
+assert_no_sorry CIRISHolon.PeriodsExclusion.exclusion_two_pow
+assert_standard_axioms CIRISHolon.PeriodsExclusion.exclusion_two_pow
+assert_no_sorry CIRISHolon.PeriodsExclusion.period_set_two_pow
+assert_standard_axioms CIRISHolon.PeriodsExclusion.period_set_two_pow
+assert_no_sorry CIRISHolon.Antiparticle.cpt_readUnitary_iff
+assert_no_sorry CIRISHolon.Antiparticle.dilatedRead_bloch
+assert_no_sorry CIRISHolon.Antiparticle.antiparticle_frame_dilated
+assert_no_sorry CIRISHolon.Antiparticle.antiparticle_frame_channel
+assert_standard_axioms CIRISHolon.Antiparticle.antiparticle_frame_channel
+
+-- A5 (A5_OMITTED_BOUND_STAKE.md): the Schur step, the count majorant, the depth product's monotonicity, the release over r, the ordering against the first trial.
+assert_no_sorry CIRISHolon.A5OmittedBound.row_col_norm
+assert_standard_axioms CIRISHolon.A5OmittedBound.row_col_norm
+assert_no_sorry CIRISHolon.A5OmittedBound.dominate
+assert_standard_axioms CIRISHolon.A5OmittedBound.dominate
+assert_no_sorry CIRISHolon.A5OmittedBound.product_mono
+assert_standard_axioms CIRISHolon.A5OmittedBound.product_mono
+assert_no_sorry CIRISHolon.A5OmittedBound.return_bound_mono
+assert_standard_axioms CIRISHolon.A5OmittedBound.return_bound_mono
+assert_no_sorry CIRISHolon.A5OmittedBound.nine_from_one
+assert_standard_axioms CIRISHolon.A5OmittedBound.nine_from_one
+assert_no_sorry CIRISHolon.A5OmittedBound.first_trial_le
+assert_standard_axioms CIRISHolon.A5OmittedBound.first_trial_le
+assert_no_sorry CIRISHolon.OrderBlind.N_L12
+assert_standard_axioms CIRISHolon.OrderBlind.N_L12
+
+-- B14a (B14A_SPECIES_STAKE.md, frozen at 19c80c22): the thirteen statements L1 to L13 of the species set S.
+assert_no_sorry CIRISHolon.Species.species_card
+assert_standard_axioms CIRISHolon.Species.species_card
+assert_no_sorry CIRISHolon.Species.Species.forall_iff
+assert_standard_axioms CIRISHolon.Species.Species.forall_iff
+assert_no_sorry CIRISHolon.Species.empty_cone_vacuous
+assert_standard_axioms CIRISHolon.Species.empty_cone_vacuous
+assert_no_sorry CIRISHolon.Species.species_cone_can_fail
+assert_standard_axioms CIRISHolon.Species.species_cone_can_fail
+assert_no_sorry CIRISHolon.Species.charged_alone_not_cone
+assert_standard_axioms CIRISHolon.Species.charged_alone_not_cone
+assert_no_sorry CIRISHolon.Species.species_cone_iff_cross
+assert_standard_axioms CIRISHolon.Species.species_cone_iff_cross
+assert_no_sorry CIRISHolon.Species.cone_restrict
+assert_standard_axioms CIRISHolon.Species.cone_restrict
+assert_no_sorry CIRISHolon.Species.cone_sum_iff
+assert_standard_axioms CIRISHolon.Species.cone_sum_iff
+assert_no_sorry CIRISHolon.Species.cross_sum_iff
+assert_standard_axioms CIRISHolon.Species.cross_sum_iff
+assert_no_sorry CIRISHolon.Species.finite_uniform
+assert_standard_axioms CIRISHolon.Species.finite_uniform
+assert_no_sorry CIRISHolon.Species.Copies.within_restrict
+assert_standard_axioms CIRISHolon.Species.Copies.within_restrict
+assert_no_sorry CIRISHolon.Species.Copies.within_sum_iff
+assert_standard_axioms CIRISHolon.Species.Copies.within_sum_iff
+assert_no_sorry CIRISHolon.Species.Copies.slow_member_eps
+assert_standard_axioms CIRISHolon.Species.Copies.slow_member_eps
+-- B14a PLUG (B14A_SPECIES_AMENDMENT_4.md item 1): the plug of S := Species into ConeQuant.
+assert_no_sorry CIRISHolon.Species.Plug.species_cone_within
+assert_standard_axioms CIRISHolon.Species.Plug.species_cone_within
+assert_no_sorry CIRISHolon.Species.Plug.species_cone_within_uniform
+assert_standard_axioms CIRISHolon.Species.Plug.species_cone_within_uniform
+
+-- A9a clause "word" (A9A_LOCAL_STATE_STAKE_2.md row 3): the multi-word rows as type sizes and sector ranks.
+assert_no_sorry CIRISHolon.LocalStateWords.card_words
+assert_standard_axioms CIRISHolon.LocalStateWords.card_words
+assert_no_sorry CIRISHolon.LocalStateWords.card_wordsNone
+assert_standard_axioms CIRISHolon.LocalStateWords.card_wordsNone
+assert_no_sorry CIRISHolon.LocalStateWords.table_words_typed
+assert_standard_axioms CIRISHolon.LocalStateWords.table_words_typed
+assert_no_sorry CIRISHolon.LocalStateWords.sector_rank_words2
+assert_standard_axioms CIRISHolon.LocalStateWords.sector_rank_words2
+assert_no_sorry CIRISHolon.LocalStateWords.sector_rank_words3
+assert_standard_axioms CIRISHolon.LocalStateWords.sector_rank_words3
+assert_no_sorry CIRISHolon.LocalStateWords.table_words_sector
+assert_standard_axioms CIRISHolon.LocalStateWords.table_words_sector
+assert_no_sorry CIRISHolon.LocalStateWords.table_words_sector_numbers
+assert_standard_axioms CIRISHolon.LocalStateWords.table_words_sector_numbers
+
+-- SO(10): the 2,592 per-state matches are the stabiliser of the charge levels, a product of symmetric groups.
+assert_no_sorry CIRISHolon.SO10Stabiliser.readQ6_eq_iff
+assert_standard_axioms CIRISHolon.SO10Stabiliser.readQ6_eq_iff
+assert_no_sorry CIRISHolon.SO10Stabiliser.level_sizes
+assert_standard_axioms CIRISHolon.SO10Stabiliser.level_sizes
+assert_no_sorry CIRISHolon.SO10Stabiliser.matches_iff_mem_levelStab
+assert_standard_axioms CIRISHolon.SO10Stabiliser.matches_iff_mem_levelStab
+assert_no_sorry CIRISHolon.SO10Stabiliser.matches_finset_eq
+assert_standard_axioms CIRISHolon.SO10Stabiliser.matches_finset_eq
+assert_no_sorry CIRISHolon.SO10Stabiliser.levelStabEquiv
+assert_standard_axioms CIRISHolon.SO10Stabiliser.levelStabEquiv
+assert_no_sorry CIRISHolon.SO10Stabiliser.card_levelStab
+assert_standard_axioms CIRISHolon.SO10Stabiliser.card_levelStab
+assert_no_sorry CIRISHolon.SO10Stabiliser.all_maps_per_state_2592
+assert_standard_axioms CIRISHolon.SO10Stabiliser.all_maps_per_state_2592
+
+-- P38 (PAID_THEOREMS.md, third round): the 36 one-place held patterns' shares take 27 distinct values.
+assert_no_sorry CIRISHolon.Paid7.qsqrt2_injective
+assert_standard_axioms CIRISHolon.Paid7.qsqrt2_injective
+assert_no_sorry CIRISHolon.Paid7.share_eq_qshare
+assert_standard_axioms CIRISHolon.Paid7.share_eq_qshare
+assert_no_sorry CIRISHolon.Paid7.heldPlace_heldAt
+assert_standard_axioms CIRISHolon.Paid7.heldPlace_heldAt
+assert_no_sorry CIRISHolon.Paid7.heldAt_eq_heldPlace
+assert_standard_axioms CIRISHolon.Paid7.heldAt_eq_heldPlace
+assert_no_sorry CIRISHolon.Paid7.onePlace_qshares_27
+assert_standard_axioms CIRISHolon.Paid7.onePlace_qshares_27
+assert_no_sorry CIRISHolon.Paid7.one_place_shares_27
+assert_standard_axioms CIRISHolon.Paid7.one_place_shares_27
+
+-- The cone theorem with residuals (CIRISHolon.ConeQuant; B16a CONE-WITHIN, gate G2): the 35
+-- declarations the stake lists, by name.
+assert_standard_axioms CIRISHolon.ConeQuant.cone_within
+assert_standard_axioms CIRISHolon.ConeQuant.within_zero_iff
+assert_standard_axioms CIRISHolon.ConeQuant.quad_eq_cyclicQuad
+assert_standard_axioms CIRISHolon.ConeQuant.cross_gives_cone_again
+assert_standard_axioms CIRISHolon.ConeQuant.within_gives_cross
+assert_standard_axioms CIRISHolon.ConeQuant.quad_within
+assert_standard_axioms CIRISHolon.ConeQuant.cross_from_parts
+assert_standard_axioms CIRISHolon.ConeQuant.cone_within_uniform
+assert_standard_axioms CIRISHolon.ConeQuant.cone_within_spread
+assert_standard_axioms CIRISHolon.ConeQuant.dr_term_sharp
+assert_standard_axioms CIRISHolon.ConeQuant.lone_cross_free
+assert_standard_axioms CIRISHolon.ConeQuant.pair_common_iff
+assert_standard_axioms CIRISHolon.ConeQuant.own_pair_cross_zero
+assert_standard_axioms CIRISHolon.ConeQuant.fixed_pair_constrains
+assert_standard_axioms CIRISHolon.ConeQuant.pair_within
+assert_standard_axioms CIRISHolon.ConeQuant.pair_within_free
+assert_standard_axioms CIRISHolon.ConeQuant.pair_least_eps_lower
+assert_standard_axioms CIRISHolon.ConeQuant.pair_least_eps_attained
+assert_standard_axioms CIRISHolon.ConeQuant.cross_pair_shift
+assert_standard_axioms CIRISHolon.ConeQuant.slow_member
+assert_standard_axioms CIRISHolon.ConeQuant.lone_pass_joint_fail
+assert_standard_axioms CIRISHolon.ConeQuant.need_cross
+assert_standard_axioms CIRISHolon.ConeQuant.need_axis
+assert_standard_axioms CIRISHolon.ConeQuant.need_symm
+assert_standard_axioms CIRISHolon.ConeQuant.need_cyc
+assert_standard_axioms CIRISHolon.ConeQuant.need_refl
+assert_standard_axioms CIRISHolon.ConeQuant.halved_bound_false
+assert_standard_axioms CIRISHolon.ConeQuant.tight_eps
+assert_standard_axioms CIRISHolon.ConeQuant.tight_da
+assert_standard_axioms CIRISHolon.ConeQuant.tight_dc
+assert_standard_axioms CIRISHolon.ConeQuant.tight_ds
+assert_standard_axioms CIRISHolon.ConeQuant.tight_dr
+assert_standard_axioms CIRISHolon.ConeQuant.tight_mix
+assert_standard_axioms CIRISHolon.ConeQuant.work_all_positive
+assert_standard_axioms CIRISHolon.ConeQuant.work_two_members
+
+-- Gate G4b: neither the zero case nor the main theorem stands on the exact theorem.
+assert_not_uses CIRISHolon.ConeQuant.cross_gives_cone_again CIRISHolon.ContactEndToEnd.cone_iff_cross
+assert_not_uses CIRISHolon.ConeQuant.cross_gives_cone_again CIRISHolon.ContactEndToEnd.contact_end_to_end
+assert_not_uses CIRISHolon.ConeQuant.cone_within CIRISHolon.ContactEndToEnd.cone_iff_cross
+assert_not_uses CIRISHolon.ConeQuant.cone_within CIRISHolon.ContactEndToEnd.contact_end_to_end
+
+-- F3a (G6) CONTACT-TURN (conformance/unify/F3A_G6_STAKE.md, G2 run 2): the 25 staked theorems, the 3 helpers,
+-- the 14 moved from the draft and the 11 G5 instances of `CIRISHolon.ContactTurn`, 53 pins.
+assert_standard_axioms CIRISHolon.ContactTurn.frame_walk_closed
+assert_standard_axioms CIRISHolon.ContactTurn.kick_c1
+assert_standard_axioms CIRISHolon.ContactTurn.kick_c2
+assert_standard_axioms CIRISHolon.ContactTurn.kick_c3
+assert_standard_axioms CIRISHolon.ContactTurn.frame_eq_one_iff
+assert_standard_axioms CIRISHolon.ContactTurn.constant_kick_iff
+assert_standard_axioms CIRISHolon.ContactTurn.affine_kick_iff
+assert_standard_axioms CIRISHolon.ContactTurn.local_contact_frame_turn_iff
+assert_standard_axioms CIRISHolon.ContactTurn.local_contact_frame_turn_spread_iff
+assert_standard_axioms CIRISHolon.ContactTurn.pairing_zmod
+assert_standard_axioms CIRISHolon.ContactTurn.pairing_exists
+assert_standard_axioms CIRISHolon.ContactTurn.meetGen_kernel_eq
+assert_standard_axioms CIRISHolon.ContactTurn.meetGen_one_to_one_iff
+assert_standard_axioms CIRISHolon.ContactTurn.meet_kernel_eq
+assert_standard_axioms CIRISHolon.ContactTurn.meet_one_to_one_iff
+assert_standard_axioms CIRISHolon.ContactTurn.meet_transfer_only_identity
+assert_standard_axioms CIRISHolon.ContactTurn.meet_frame_turn_iff
+assert_standard_axioms CIRISHolon.ContactTurn.lone_kernel_eq
+assert_standard_axioms CIRISHolon.ContactTurn.lone_frame_turn_iff
+assert_standard_axioms CIRISHolon.ContactTurn.frameZ_axis1_re
+assert_standard_axioms CIRISHolon.ContactTurn.frameZ_three_distinct
+assert_standard_axioms CIRISHolon.ContactTurn.frame_undriven_iff
+assert_standard_axioms CIRISHolon.ContactTurn.delocal_frame_turn_iff
+assert_standard_axioms CIRISHolon.ContactTurn.lone_reach_dichotomy
+assert_standard_axioms CIRISHolon.ContactTurn.meet_reach_dichotomy
+assert_standard_axioms CIRISHolon.ContactTurn.pointKick_hone
+assert_standard_axioms CIRISHolon.ContactTurn.pointKick_iff
+assert_standard_axioms CIRISHolon.ContactTurn.signKicks_kick_unique
+assert_standard_axioms CIRISHolon.ContactTurn.kick_turn_iff_same_frame
+assert_standard_axioms CIRISHolon.ContactTurn.kick_turn_of_congr_32
+assert_standard_axioms CIRISHolon.ContactTurn.kick_turn_iff_of_inj
+assert_standard_axioms CIRISHolon.ContactTurn.walk_jKj
+assert_standard_axioms CIRISHolon.ContactTurn.walk_turn2_32
+assert_standard_axioms CIRISHolon.ContactTurn.palindrome_flip
+assert_standard_axioms CIRISHolon.ContactTurn.walk_constant_kick_reverses
+assert_standard_axioms CIRISHolon.ContactTurn.walk_not_inj
+assert_standard_axioms CIRISHolon.ContactTurn.walk_kick_not_exactly_proportional
+assert_standard_axioms CIRISHolon.ContactTurn.circulant_kick_constant
+assert_standard_axioms CIRISHolon.ContactTurn.constant_kick_proportional_iff
+assert_standard_axioms CIRISHolon.ContactTurn.local_contact_turns_only_undriven
+assert_standard_axioms CIRISHolon.ContactTurn.meeting_contact_kick_iff
+assert_standard_axioms CIRISHolon.ContactTurn.partner_pays_the_kick
+assert_standard_axioms CIRISHolon.ContactTurn.g5_const
+assert_standard_axioms CIRISHolon.ContactTurn.g5_member_hone
+assert_standard_axioms CIRISHolon.ContactTurn.g5_member_turn
+assert_standard_axioms CIRISHolon.ContactTurn.g5_meet_undriven
+assert_standard_axioms CIRISHolon.ContactTurn.g5_meet_spreads
+assert_standard_axioms CIRISHolon.ContactTurn.g5_meet_swap_two
+assert_standard_axioms CIRISHolon.ContactTurn.g5_frame_undriven
+assert_standard_axioms CIRISHolon.ContactTurn.g5_member_spread_supp
+assert_standard_axioms CIRISHolon.ContactTurn.g5_lone_undriven
+assert_standard_axioms CIRISHolon.ContactTurn.g5_deloc_both
+assert_standard_axioms CIRISHolon.ContactTurn.g5_pairing_grid
+
+end Gate
+
+-- The paper's object (CLEAN_PAPER.md section 1, Definitions 1.1 to 1.12): one structure, its fields pinned to the
+-- existing definitions (CIRISHolon.WalkObject).
+assert_no_sorry CIRISHolon.WalkObject.the
+assert_standard_axioms CIRISHolon.WalkObject.the
+assert_no_sorry CIRISHolon.WalkObject.odd_eq
+assert_standard_axioms CIRISHolon.WalkObject.odd_eq
+assert_no_sorry CIRISHolon.WalkObject.step_eq
+assert_standard_axioms CIRISHolon.WalkObject.step_eq
+assert_no_sorry CIRISHolon.WalkObject.frame_eq
+assert_standard_axioms CIRISHolon.WalkObject.frame_eq
+assert_no_sorry CIRISHolon.WalkObject.beat_eq
+assert_standard_axioms CIRISHolon.WalkObject.beat_eq
+assert_no_sorry CIRISHolon.WalkObject.record_eq
+assert_standard_axioms CIRISHolon.WalkObject.record_eq
+assert_no_sorry CIRISHolon.WalkObject.turn_eq
+assert_standard_axioms CIRISHolon.WalkObject.turn_eq
+assert_no_sorry CIRISHolon.WalkObject.allowed_eq
+assert_standard_axioms CIRISHolon.WalkObject.allowed_eq
+assert_no_sorry CIRISHolon.WalkObject.stepCount_eq
+assert_standard_axioms CIRISHolon.WalkObject.stepCount_eq
+assert_no_sorry CIRISHolon.WalkObject.unique
+assert_standard_axioms CIRISHolon.WalkObject.unique
+assert_no_sorry CIRISHolon.WalkObject.fifteen_hops
+assert_standard_axioms CIRISHolon.WalkObject.fifteen_hops
+assert_no_sorry CIRISHolon.WalkObject.beat_turned
+assert_standard_axioms CIRISHolon.WalkObject.beat_turned
+assert_no_sorry CIRISHolon.WalkObject.steps_add
+assert_standard_axioms CIRISHolon.WalkObject.steps_add
+assert_no_sorry CIRISHolon.WalkObject.reads_stack
+assert_standard_axioms CIRISHolon.WalkObject.reads_stack
+assert_no_sorry CIRISHolon.WalkObject.sixteen
+assert_standard_axioms CIRISHolon.WalkObject.sixteen
+
+-- HAND-9's reader (HAND9_STAKE.md section 2; CLEAN_PAPER.md Definition 1.10): kept across the fifteen hops, pi/60 a hop
+-- (CIRISHolon.HandNineReader; definitions copied from EncounterDraft sections 1 and 2).
+assert_no_sorry CIRISHolon.HandNineReader.theHops_beat
+assert_standard_axioms CIRISHolon.HandNineReader.theHops_beat
+assert_no_sorry CIRISHolon.HandNineReader.colour_sq
+assert_standard_axioms CIRISHolon.HandNineReader.colour_sq
+assert_no_sorry CIRISHolon.HandNineReader.flip_sq
+assert_standard_axioms CIRISHolon.HandNineReader.flip_sq
+assert_no_sorry CIRISHolon.HandNineReader.read_eq
+assert_standard_axioms CIRISHolon.HandNineReader.read_eq
+assert_no_sorry CIRISHolon.HandNineReader.read_zero
+assert_standard_axioms CIRISHolon.HandNineReader.read_zero
+assert_no_sorry CIRISHolon.HandNineReader.read_add
+assert_standard_axioms CIRISHolon.HandNineReader.read_add
+assert_no_sorry CIRISHolon.HandNineReader.reads_pow
+assert_standard_axioms CIRISHolon.HandNineReader.reads_pow
+assert_no_sorry CIRISHolon.HandNineReader.reads_fifteen
+assert_standard_axioms CIRISHolon.HandNineReader.reads_fifteen
+assert_no_sorry CIRISHolon.HandNineReader.read_branch
+assert_standard_axioms CIRISHolon.HandNineReader.read_branch
+assert_no_sorry CIRISHolon.HandNineReader.kept_iter
+assert_standard_axioms CIRISHolon.HandNineReader.kept_iter
+assert_no_sorry CIRISHolon.HandNineReader.kept_fifteen
+assert_standard_axioms CIRISHolon.HandNineReader.kept_fifteen
+assert_no_sorry CIRISHolon.HandNineReader.overlapN_eq
+assert_standard_axioms CIRISHolon.HandNineReader.overlapN_eq
+assert_no_sorry CIRISHolon.HandNineReader.fresh_fifteen
+assert_standard_axioms CIRISHolon.HandNineReader.fresh_fifteen
+
+-- GAPS 4 (CLEAN_PAPER.md Definition 1.11): a word's step count is its read time; the record's j counts the frames
+-- after the read (CIRISHolon.ReadTime).
+assert_no_sorry CIRISHolon.ReadTime.stepCount_le
+assert_standard_axioms CIRISHolon.ReadTime.stepCount_le
+assert_no_sorry CIRISHolon.ReadTime.orbitShare_frames
+assert_standard_axioms CIRISHolon.ReadTime.orbitShare_frames
+assert_no_sorry CIRISHolon.ReadTime.readPlace_frames
+assert_standard_axioms CIRISHolon.ReadTime.readPlace_frames
+assert_no_sorry CIRISHolon.ReadTime.step_count_is_read_time
+assert_standard_axioms CIRISHolon.ReadTime.step_count_is_read_time
+assert_no_sorry CIRISHolon.ReadTime.record_j_after_read
+assert_standard_axioms CIRISHolon.ReadTime.record_j_after_read
+
+-- Identification 3.2's test, its mathematical part: the walk's exact local conserved current for its own step and
+-- every charge commuting with the spin rule (CIRISHolon.WalkCurrent).
+assert_no_sorry CIRISHolon.WalkCurrent.local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.local_law
+assert_no_sorry CIRISHolon.WalkCurrent.run_local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.run_local_law
+assert_no_sorry CIRISHolon.WalkCurrent.frame_local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.frame_local_law
+assert_no_sorry CIRISHolon.WalkCurrent.beat_local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.beat_local_law
+assert_no_sorry CIRISHolon.WalkCurrent.total_hop
+assert_standard_axioms CIRISHolon.WalkCurrent.total_hop
+assert_no_sorry CIRISHolon.WalkCurrent.total_run
+assert_standard_axioms CIRISHolon.WalkCurrent.total_run
+assert_no_sorry CIRISHolon.WalkCurrent.total_beat
+assert_standard_axioms CIRISHolon.WalkCurrent.total_beat
+assert_no_sorry CIRISHolon.WalkCurrent.normSq_local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.normSq_local_law
+assert_no_sorry CIRISHolon.WalkCurrent.normSq_beat_local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.normSq_beat_local_law
+assert_no_sorry CIRISHolon.WalkCurrent.normSq_total_beat
+assert_standard_axioms CIRISHolon.WalkCurrent.normSq_total_beat
+assert_no_sorry CIRISHolon.WalkCurrent.charge_local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.charge_local_law
+assert_no_sorry CIRISHolon.WalkCurrent.charge_beat_local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.charge_beat_local_law
+assert_no_sorry CIRISHolon.WalkCurrent.charge_total_beat
+assert_standard_axioms CIRISHolon.WalkCurrent.charge_total_beat
+assert_no_sorry CIRISHolon.WalkCurrent.keeps_charge
+assert_standard_axioms CIRISHolon.WalkCurrent.keeps_charge
+assert_no_sorry CIRISHolon.WalkCurrent.keeps_normSq
+assert_standard_axioms CIRISHolon.WalkCurrent.keeps_normSq
+assert_no_sorry CIRISHolon.WalkCurrent.matterRun_local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.matterRun_local_law
+assert_no_sorry CIRISHolon.WalkCurrent.antiRun_local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.antiRun_local_law
+assert_no_sorry CIRISHolon.WalkCurrent.matterRun_total
+assert_standard_axioms CIRISHolon.WalkCurrent.matterRun_total
+assert_no_sorry CIRISHolon.WalkCurrent.charge_matterRun_local_law
+assert_standard_axioms CIRISHolon.WalkCurrent.charge_matterRun_local_law
+assert_no_sorry CIRISHolon.WalkCurrent.orth_twoComp
+assert_standard_axioms CIRISHolon.WalkCurrent.orth_twoComp
+assert_no_sorry CIRISHolon.WalkCurrent.commutes_upCount
+assert_standard_axioms CIRISHolon.WalkCurrent.commutes_upCount
+
+-- The wires of the water cube (engine/kernel/DELTAS.md): the third, the space, the seat, the looks, the sheet, the count.
+assert_no_sorry CIRISHolon.Bodies.law_exact
+assert_standard_axioms CIRISHolon.Bodies.law_exact
+assert_no_sorry CIRISHolon.Bodies.three_miss
+assert_standard_axioms CIRISHolon.Bodies.three_miss
+assert_no_sorry CIRISHolon.Bodies.bend_two
+assert_standard_axioms CIRISHolon.Bodies.bend_two
+assert_no_sorry CIRISHolon.Bodies.bend_three
+assert_standard_axioms CIRISHolon.Bodies.bend_three
+assert_no_sorry CIRISHolon.Bodies.bend_sums
+assert_standard_axioms CIRISHolon.Bodies.bend_sums
+assert_no_sorry CIRISHolon.Third.always_a_third
+assert_standard_axioms CIRISHolon.Third.always_a_third
+assert_no_sorry CIRISHolon.Third.no_rule
+assert_standard_axioms CIRISHolon.Third.no_rule
+assert_no_sorry CIRISHolon.Third.no_rule_of_pairs
+assert_standard_axioms CIRISHolon.Third.no_rule_of_pairs
+assert_no_sorry CIRISHolon.KeptSpace.bond_split
+assert_standard_axioms CIRISHolon.KeptSpace.bond_split
+assert_no_sorry CIRISHolon.KeptSpace.bond_le
+assert_standard_axioms CIRISHolon.KeptSpace.bond_le
+assert_no_sorry CIRISHolon.KeptSpace.gain_le_debt
+assert_standard_axioms CIRISHolon.KeptSpace.gain_le_debt
+assert_no_sorry CIRISHolon.KeptSpace.lowest_reaches
+assert_standard_axioms CIRISHolon.KeptSpace.lowest_reaches
+assert_no_sorry CIRISHolon.Squares.rest_nonneg
+assert_standard_axioms CIRISHolon.Squares.rest_nonneg
+assert_no_sorry CIRISHolon.Squares.rest_push
+assert_standard_axioms CIRISHolon.Squares.rest_push
+assert_no_sorry CIRISHolon.Squares.rest_small
+assert_standard_axioms CIRISHolon.Squares.rest_small
+assert_no_sorry CIRISHolon.Seat.kept
+assert_standard_axioms CIRISHolon.Seat.kept
+assert_no_sorry CIRISHolon.Seat.turning_kept
+assert_standard_axioms CIRISHolon.Seat.turning_kept
+assert_no_sorry CIRISHolon.Seat.work_kept
+assert_standard_axioms CIRISHolon.Seat.work_kept
+assert_no_sorry CIRISHolon.FieldCloud.force_near
+assert_standard_axioms CIRISHolon.FieldCloud.force_near
+assert_no_sorry CIRISHolon.FieldCloud.force_nonneg
+assert_standard_axioms CIRISHolon.FieldCloud.force_nonneg
+assert_no_sorry CIRISHolon.FieldCloud.cloud_sum
+assert_standard_axioms CIRISHolon.FieldCloud.cloud_sum
+assert_no_sorry CIRISHolon.Looks.dropped
+assert_standard_axioms CIRISHolon.Looks.dropped
+assert_no_sorry CIRISHolon.Looks.no_rule_of_two
+assert_standard_axioms CIRISHolon.Looks.no_rule_of_two
+assert_no_sorry CIRISHolon.Looks.by_parts
+assert_standard_axioms CIRISHolon.Looks.by_parts
+assert_no_sorry CIRISHolon.Fast.slow_never_negative
+assert_standard_axioms CIRISHolon.Fast.slow_never_negative
+assert_no_sorry CIRISHolon.Fast.length_moves_less
+assert_standard_axioms CIRISHolon.Fast.length_moves_less
+assert_no_sorry CIRISHolon.Fast.floor
+assert_standard_axioms CIRISHolon.Fast.floor
+assert_no_sorry CIRISHolon.Fast.held
+assert_standard_axioms CIRISHolon.Fast.held
+assert_no_sorry CIRISHolon.FarThird.root_third
+assert_standard_axioms CIRISHolon.FarThird.root_third
+assert_no_sorry CIRISHolon.FarThird.pair_has_none
+assert_standard_axioms CIRISHolon.FarThird.pair_has_none
+assert_no_sorry CIRISHolon.FarThird.flat
+assert_standard_axioms CIRISHolon.FarThird.flat
+assert_no_sorry CIRISHolon.FarThird.walk_home
+assert_standard_axioms CIRISHolon.FarThird.walk_home
+assert_no_sorry CIRISHolon.FarThird.c9_of_c6
+assert_standard_axioms CIRISHolon.FarThird.c9_of_c6
+assert_no_sorry CIRISHolon.WholeWater.two
+assert_standard_axioms CIRISHolon.WholeWater.two
+assert_no_sorry CIRISHolon.WholeWater.three
+assert_standard_axioms CIRISHolon.WholeWater.three
+assert_no_sorry CIRISHolon.WholeWater.whole
+assert_standard_axioms CIRISHolon.WholeWater.whole
+assert_no_sorry CIRISHolon.WholeWater.blind
+assert_standard_axioms CIRISHolon.WholeWater.blind
+assert_no_sorry CIRISHolon.Sheet.no_push_on_itself
+assert_standard_axioms CIRISHolon.Sheet.no_push_on_itself
+assert_no_sorry CIRISHolon.Sheet.spline_slope
+assert_standard_axioms CIRISHolon.Sheet.spline_slope
+assert_no_sorry CIRISHolon.Sheet.slopes_own
+assert_standard_axioms CIRISHolon.Sheet.slopes_own
+assert_no_sorry CIRISHolon.Count.free_pos
+assert_standard_axioms CIRISHolon.Count.free_pos
+assert_no_sorry CIRISHolon.Count.free_le
+assert_standard_axioms CIRISHolon.Count.free_le
+assert_no_sorry CIRISHolon.Count.free_slope
+assert_standard_axioms CIRISHolon.Count.free_slope
+assert_no_sorry CIRISHolon.Count.energy_ge_half
+assert_standard_axioms CIRISHolon.Count.energy_ge_half
+assert_no_sorry CIRISHolon.Count.energy_ge_one
+assert_standard_axioms CIRISHolon.Count.energy_ge_one
+assert_no_sorry CIRISHolon.Count.heat_pos
+assert_standard_axioms CIRISHolon.Count.heat_pos
+assert_no_sorry CIRISHolon.Count.heat_lt_one
+assert_standard_axioms CIRISHolon.Count.heat_lt_one
+assert_no_sorry CIRISHolon.Count.spectrum_free
+assert_standard_axioms CIRISHolon.Count.spectrum_free
+assert_no_sorry CIRISHolon.Count.spectrum_heat
+assert_standard_axioms CIRISHolon.Count.spectrum_heat
+assert_no_sorry CIRISHolon.Own.third_eq
+assert_standard_axioms CIRISHolon.Own.third_eq
+assert_no_sorry CIRISHolon.Own.one
+assert_standard_axioms CIRISHolon.Own.one
+assert_no_sorry CIRISHolon.Own.two
+assert_standard_axioms CIRISHolon.Own.two
+assert_no_sorry CIRISHolon.Own.three
+assert_standard_axioms CIRISHolon.Own.three
+assert_no_sorry CIRISHolon.Own.own_eq
+assert_standard_axioms CIRISHolon.Own.own_eq
+assert_no_sorry CIRISHolon.Own.own_one
+assert_standard_axioms CIRISHolon.Own.own_one
+assert_no_sorry CIRISHolon.Own.own_third
+assert_standard_axioms CIRISHolon.Own.own_third
+
+/-! ### The gate, demonstrated FIRING
+
+A gate that has never failed has never gated — the same standard `tower.rs`'s
+`compile_fail` doctest and `Carrier.lean`'s `#guard_msgs` fiber refusal are held
+to. Below, a declaration carrying an admitted gap is planted UNDER the swept
+namespace and the gate is asked about it; the refusal is captured, so this file
+fails if the gate ever stops refusing.
+
+Placement is load-bearing: the plant is declared AFTER `assert_namespace_clean`
+above, so the sweep never sees it. Nothing here is imported by `CIRISHolon.lean`
+— `lake build` does not compile this file, only `lake env lean` does. -/
+
+namespace CIRISHolon.AuditSelfTest
+
+/-- warning: declaration uses 'sorry' -/
+#guard_msgs in
+theorem planted_gap : False := by sorry
+
+end CIRISHolon.AuditSelfTest
+
+/-- error: AUDIT FAILURE: CIRISHolon.AuditSelfTest.planted_gap transitively depends on sorryAx -/
+#guard_msgs in
+assert_no_sorry CIRISHolon.AuditSelfTest.planted_gap
+
+/-- error: AUDIT FAILURE: CIRISHolon.AuditSelfTest.planted_gap depends on non-standard axiom sorryAx -/
+#guard_msgs in
+assert_standard_axioms CIRISHolon.AuditSelfTest.planted_gap
+
+/-! B14a gate G1 plant (B14A_SPECIES_STAKE.md section 8): a non-standard axiom under the
+self-test namespace, after the sweep, and the audit asked about a theorem that uses it.
+This file fails if the audit ever stops refusing it by name. -/
+
+namespace CIRISHolon.AuditSelfTest
+
+axiom planted : False
+
+theorem species_card_planted : Fintype.card CIRISHolon.Species.Species = 2 := planted.elim
+
+end CIRISHolon.AuditSelfTest
+
+/-- error: AUDIT FAILURE: CIRISHolon.AuditSelfTest.species_card_planted depends on non-standard axiom CIRISHolon.AuditSelfTest.planted -/
+#guard_msgs in
+assert_standard_axioms CIRISHolon.AuditSelfTest.species_card_planted
+
+/-! ### The dependency walk, demonstrated FIRING (B16a CONE-WITHIN, gate G4b)
+
+A theorem with the binders of the zero case, proved by calling a helper that calls the
+exact theorem. The walk must find the exact theorem two steps down. Declared after the
+sweep, as `planted_gap` is. -/
+
+namespace CIRISHolon.AuditSelfTest
+
+open CIRISHolon.RelationalEndToEnd CIRISHolon.FinalThree Matrix
+
+theorem via_exact_helper {S : Type*} (D : S → Matrix (Fin 3) (Fin 3) ℝ)
+    (t x : S → ℝ) (ZE ZB : ℝ) (he : 0 < ZE) (hb : 0 < ZB)
+    (ht : ∀ s, 0 < t s) (axis : ∀ s, D s 0 0 = x s / t s)
+    (symm : ∀ s, (D s)ᵀ = D s)
+    (cyc : ∀ s i j, D s (i+1) (j+1) = D s i j)
+    (refl : ∀ s (k : Fin 3 → ℝ), cyclicQuad (D s 0 0) (D s 0 1) ![-k 0, k 1, k 2] =
+      cyclicQuad (D s 0 0) (D s 0 1) k)
+    (cross : ∀ s, x s * ZE = ZB * t s) :
+    EffectiveCone D (Real.sqrt (ZB / ZE)) :=
+  (CIRISHolon.ContactEndToEnd.cone_iff_cross D t x ZE ZB he hb ht axis symm cyc refl).2 cross
+
+theorem cross_gives_cone_again_via_exact {S : Type*} (D : S → Matrix (Fin 3) (Fin 3) ℝ)
+    (t x : S → ℝ) (ZE ZB : ℝ) (he : 0 < ZE) (hb : 0 < ZB)
+    (ht : ∀ s, 0 < t s) (axis : ∀ s, D s 0 0 = x s / t s)
+    (symm : ∀ s, (D s)ᵀ = D s)
+    (cyc : ∀ s i j, D s (i+1) (j+1) = D s i j)
+    (refl : ∀ s (k : Fin 3 → ℝ), cyclicQuad (D s 0 0) (D s 0 1) ![-k 0, k 1, k 2] =
+      cyclicQuad (D s 0 0) (D s 0 1) k)
+    (cross : ∀ s, x s * ZE = ZB * t s) :
+    EffectiveCone D (Real.sqrt (ZB / ZE)) :=
+  via_exact_helper D t x ZE ZB he hb ht axis symm cyc refl cross
+
+end CIRISHolon.AuditSelfTest
+
+/--
+error: AUDIT FAILURE: CIRISHolon.AuditSelfTest.cross_gives_cone_again_via_exact reaches CIRISHolon.ContactEndToEnd.cone_iff_cross through its proof
+-/
+#guard_msgs in
+assert_not_uses CIRISHolon.AuditSelfTest.cross_gives_cone_again_via_exact CIRISHolon.ContactEndToEnd.cone_iff_cross

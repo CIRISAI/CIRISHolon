@@ -394,6 +394,12 @@ impl Arms {
     }
 
     pub fn init(&mut self, x: f64, z: f64) -> i32 {
+        self.init_of(x, z, MH)
+    }
+
+    /// `v_init` for a water whose two light nuclei weigh `mh` each, in the electron's mass
+    /// (`briefs/HEAVY.md`, B1): `MH` is hydrogen's, and twice it deuterium's by the hadron's count.
+    pub fn init_of(&mut self, x: f64, z: f64, mh: f64) -> i32 {
         if !(finite(x) && finite(z) && x > 0.0) {
             return self.refuse(3);
         }
@@ -408,8 +414,8 @@ impl Arms {
         s[0] = r;
         s[1] = cos;
         s[2] = sin;
-        s[3] = (1.0 / MH) + (1.0 / MO);
-        s[4] = (2.0 / ((MH * r) * r)) + ((2.0 * (1.0 - cos)) / ((MO * r) * r));
+        s[3] = (1.0 / mh) + (1.0 / MO);
+        s[4] = (2.0 / ((mh * r) * r)) + ((2.0 * (1.0 - cos)) / ((MO * r) * r));
         self.h.stands[0] = 1;
         1
     }

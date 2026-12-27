@@ -2428,6 +2428,9 @@ pub struct Module {
     /// `$SNUM5` and `$SW5`.
     pub numbers: Vec<u8>,
     pub words: Vec<u8>,
+    /// What each of the two light nuclei weighs where record 7 declares it (`briefs/HEAVY.md`, B3): `None` leaves
+    /// record 1's hydrogens, and `Some(2.0)` is `src_s5s_heavy/9l_law7.wat`'s deuterium.
+    pub light: Option<f64>,
 }
 
 /// The digest of a record's numbers.
@@ -2445,7 +2448,7 @@ impl Module {
     pub fn new(u: whole5::Module, numbers: &[u8]) -> Module {
         let mut numbers = numbers.to_vec();
         numbers.resize(RECORD, 0);
-        Module { u, numbers, words: vec![0; 1024] }
+        Module { u, numbers, words: vec![0; 1024], light: None }
     }
 
     /// Law 7 stands.
@@ -2562,6 +2565,7 @@ impl Module {
 
     /// Record 7 (part 6), from record 1 and the head.
     fn record7(&mut self) {
+        let light = self.light;
         let head = |at: usize| get_f64(&self.numbers, at);
         let b = &mut self.u.m.laws.bank;
         b.resize(b.len().max(LBANK8_BYTES), 0);
@@ -2587,6 +2591,14 @@ impl Module {
         ];
         for (o, x) in words {
             put_f64(b, REC7 + o, x);
+        }
+        // the heavy fork: sites 1 and 2 name no nucleus, and their declared masses stand
+        if let Some(m) = light {
+            for site in [1, 2] {
+                put_i32(b, REC7 + 8 + (8 * site), 0);
+                put_i32(b, REC7 + 12 + (8 * site), 0);
+                put_f64(b, REC7 + 96 + (8 * site), m);
+            }
         }
     }
 

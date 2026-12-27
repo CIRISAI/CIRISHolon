@@ -424,7 +424,11 @@ fn export(s: &mut Module, h: &Hashes, t: &Step) -> Cell {
 
 /// A script of [`NAMES`] on a new instance of this tier's module.
 pub fn run(name: &str, l: &Laid, h: &Hashes) -> Run {
-    let mut s = l.module();
+    run_on(l.module(), name, l, h)
+}
+
+/// The same script on an instance that the caller made: the heavy fork's pins take it (`pin_heavy.rs`).
+pub fn run_on(mut s: Module, name: &str, l: &Laid, h: &Hashes) -> Run {
     let mut kept: Vec<(u32, Vec<u8>)> = Vec::new();
     let mut recs = Vec::new();
     for t in script(name, l) {

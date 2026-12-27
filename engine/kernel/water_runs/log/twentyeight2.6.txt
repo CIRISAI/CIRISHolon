@@ -7,3 +7,5 @@ thirds 5 of 2515: 5.951 angstrom, the third 0.1962, the field's 0.1906 kJ/mol; 3
 thirds 6 of 2515: 4.269 angstrom, the third -0.6619, the field's -0.6840 kJ/mol; 3.4 s
 thirds 7 of 2515: 2.845 angstrom, the third -0.9664, the field's -1.0462 kJ/mol; 3.7 s
 thirds 8 of 2515: 7.099 angstrom, the third 0.0537, the field's 0.0552 kJ/mol; 3.3 s
+thirds 9 of 2515: 4.011 angstrom, the third 0.2123, the field's 0.2263 kJ/mol; 3.5 s
+thirds 10 of 2515: 2.875 angstrom, the third -2.2686, the field's -2.1805 kJ/mol; 3.7 s

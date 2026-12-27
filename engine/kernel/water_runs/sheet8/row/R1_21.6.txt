@@ -1,0 +1,2 @@
+R1 side 21.6000 Å: -57.74420 ± 0.00076 kJ/mol a molecule at 60.0 K; the cells inside 7.8629 Å apart; four neighbours 0.955
+R1:21.6: 10000 steps of 5 fs, 54.76 ms of processor a step

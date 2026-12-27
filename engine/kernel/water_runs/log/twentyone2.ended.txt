@@ -2,3 +2,7 @@ exit 0: node water_runs/pairs2/lanes.mjs 2b
 exit 0: node water_runs/pairs2/lanes.mjs 2d
 exit 0: node water_runs/pairs2/lanes.mjs 2c
 exit 0: node water_runs/pairs2/lanes.mjs 2a
+exit 0: node run4l.mjs pairs 7/12 --places water_runs/pairs2/limit.json --runs water_runs/pairs2/limit
+exit 0: node run4l.mjs pairs 5/12 --places water_runs/pairs2/limit.json --runs water_runs/pairs2/limit
+exit 0: node run4l.mjs pairs 6/12 --places water_runs/pairs2/limit.json --runs water_runs/pairs2/limit
+exit 0: node run4l.mjs pairs 8/12 --places water_runs/pairs2/limit.json --runs water_runs/pairs2/limit

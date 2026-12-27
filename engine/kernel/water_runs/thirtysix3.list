@@ -1,0 +1,19 @@
+node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm t300_5 300 60 6.0 --count 1200
+node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm t300_6 300 60 6.5 --count 1200
+node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm w300_11 300 75 9.0 --frames 4
+node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm w300_12 300 75 9.5 --frames 4
+node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm w300_13 300 75 10.0
+node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm w300_14 300 75 10.5
+node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm w300_15 300 75 11.0
+node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm w300_16 300 75 11.5
+node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm w350_3 350 75 5.0
+node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm w350_4 350 75 5.5
+node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm w400_3 400 75 5.0
+node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm w400_4 400 75 5.5
+node water_runs/fine/walk.mjs water_runs/fine/k/law7.wasm i240_3 240 50 5.0 --ice
+node water_runs/fine/walk.mjs water_runs/fine/k/core7.wasm c300_7 300 75 7.0
+node water_runs/fine/walk.mjs water_runs/fine/k/core7.wasm c300_8 300 75 7.5
+node run4l.mjs thirds 1/4 --places water_runs/triples_m.json --runs water_runs/triples_m
+node run4l.mjs thirds 2/4 --places water_runs/triples_m.json --runs water_runs/triples_m
+node run4l.mjs thirds 3/4 --places water_runs/triples_m.json --runs water_runs/triples_m
+node run4l.mjs thirds 4/4 --places water_runs/triples_m.json --runs water_runs/triples_m

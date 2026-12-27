@@ -2,3 +2,4 @@ the list: 1110 solves to go, 0 stand
 the list: 1090 solves to go, 20 stand
 the list: 1082 solves to go, 28 stand
 the list: 2288 solves to go, 32 stand
+20 solves ended, 2265 to go

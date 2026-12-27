@@ -1,0 +1,13 @@
+CAUGHT curve_without_its_half: red M0,M1,M3
+CAUGHT rest_left_out_of_the_slope: red M0,M1,M3
+CAUGHT one_sweep: red M0,M1,M3
+CAUGHT turn_the_other_way: red M0,M1,M3
+CAUGHT highest_level: red M0,M1,M3
+CAUGHT column_without_its_second_product: red M0,M2,M3,M5
+CAUGHT neighbours_exchanged: red M0,M2,M3,M5
+CAUGHT difference_as_the_sum: red M0,M2,M3
+CAUGHT own_pull_not_joined: red M0,M3
+CAUGHT triple_without_a_single: red M0,M3
+CAUGHT far_water_kept: red M0,M3
+CAUGHT held_added: red M0,M3
+S4m plants: 12/12

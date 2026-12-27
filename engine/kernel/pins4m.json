@@ -1,0 +1,28 @@
+{
+  "tier": "S4m", "brief": "engine/kernel/briefs/SUMMED.md",
+  "record": "0xb3b738803346f98d",
+  "molecules": [
+    { "pairs": 50, "triples": 600, "answers": "0x1d3799a6a507427b", "level": "0xbee4e0475f685600",
+      "said": ["0xbf798755db7bf990", "0xbf8eb7874d9b6934", "0x3f37d1b08c07c67c", "0xbf697702b2720b7a", "0xbf991183cd73b4c2", "0x3f89283110e3cfbc", "0xbf4b2eb248aaabdb", "0xbf4adb312b2d0a83", "0x4084500000000000", "0xbe9a77a085e212fc", "0xbe98e128e53eb778", "0x3eb32912b7872633", "0xbe9e89157b88876c", "0xbea24a24ad6040f8", "0x3ea032f6e5e28ad6"] },
+    { "pairs": 52, "triples": 600, "answers": "0xf6d88212b266f6f0", "level": "0xbf0fcc274a725bf0",
+      "said": ["0xbf7f62962b5c787b", "0xbf821b44c4e6b2be", "0xbf794cfaedc3164e", "0xbf81df30591bd260", "0xbf83e604f025e89f", "0x3f89dbfab7f76d90", "0xbf4380ae56f8d473", "0xbf4183ebe251aeb4", "0x4084600000000000", "0x3eb02bdd034fd4c6", "0x3eaf79118aaf415d", "0x3eba57df46ffc63b", "0xbe32327ab4c6c0c0", "0x3ea09c9331684014", "0xbe90d6a61077baee"] }
+  ],
+  "columns": ["0x5c60d5c77e9a6ac2", "0x3451d980bd9bb180", "0x707ac0cb2e43c540", "0xa2d22b538676f5cb", "0x800e321547bb19f6", "0x1912df896d0482a8", "0x9e0d682f12b50969", "0xb8334c13c31c472b"],
+  "answers": ["0x0000000000000000", "0xbf506abb4fb77aa2", "0xbf01b421abf62572", "0xbf4a4d4fe610f933", "0x3f1ff0ef3a823d86", "0xbf5a6595d8d3c7a2"],
+  "numbers": ["0x0000000000000003", "0xbf738d3bcc30f900", "0x3f9410544c96a54e", "0x3fad4dcfefac95f6", "0x3f980719e70c5cc4", "0x3fc93766f0c83330", "0x3ef0b1059d39779c", "0x3f6747220ed8c9a8"],
+  "refused": [
+    ["no record: a_level", "0x0000000000000000", 1, 5],
+    ["no record: a_answer", "0x0000000000000000", 1, 5],
+    ["no record: a_pair", "0x0000000000000000", 1, 5],
+    ["no record: a_triple", "0x0000000000000000", 1, 5],
+    ["the head alone: a_pair", "0x3ecb51b0fa143361", 0, 0],
+    ["the head alone: a_triple", "0x0000000000000000", 1, 5],
+    ["a row past the room: a_pair", "0x0000000000000000", 1, 6],
+    ["a row past the room: a_triple", "0x0000000000000000", 1, 6],
+    ["a triple's row: a_pair", "0x0000000000000000", 1, 6],
+    ["a pair's row: a_triple", "0x0000000000000000", 1, 6],
+    ["a pair's row: a_columns", "0x0000000000000000", 1, 6],
+    ["past the list: a_said", "0x0000000000000000", 1, 6],
+    ["past the record: a_number", "0x0000000000000000", 1, 6]
+  ]
+}

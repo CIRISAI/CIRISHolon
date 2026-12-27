@@ -2,3 +2,21 @@
    2.5 ps  0.8993 g/cm3  -48.447 kJ/mol  241.1 K  places at 236.8 K  parts 0.593 -15.911 0.439 -49.904  push -107 MPa  91 s
    5.0 ps  0.9001 g/cm3  -48.715 kJ/mol  241.0 K  places at 236.4 K  parts 0.618 -16.052 0.443 -50.257  push -100 MPa  108 s
    7.5 ps  0.8972 g/cm3  -48.974 kJ/mol  239.9 K  places at 235.3 K  parts 0.619 -16.199 0.438 -50.607  push -104 MPa  124 s
+  10.0 ps  0.8924 g/cm3  -49.047 kJ/mol  240.1 K  places at 235.6 K  parts 0.621 -16.135 0.436 -50.572  push -115 MPa  140 s
+  12.5 ps  0.8929 g/cm3  -49.079 kJ/mol  240.1 K  places at 235.4 K  parts 0.618 -16.160 0.430 -50.597  push -110 MPa  157 s
+  15.0 ps  0.8943 g/cm3  -49.130 kJ/mol  239.6 K  places at 235.0 K  parts 0.606 -16.202 0.428 -50.725  push -110 MPa  179 s
+  17.5 ps  0.8958 g/cm3  -49.241 kJ/mol  239.9 K  places at 235.4 K  parts 0.609 -16.240 0.430 -50.861  push -101 MPa  194 s
+  20.0 ps  0.8957 g/cm3  -49.247 kJ/mol  239.9 K  places at 235.2 K  parts 0.634 -16.343 0.431 -50.965  push -100 MPa  210 s
+  22.5 ps  0.8941 g/cm3  -49.248 kJ/mol  240.1 K  places at 235.5 K  parts 0.619 -16.260 0.427 -50.855  push -122 MPa  226 s
+  25.0 ps  0.8932 g/cm3  -49.281 kJ/mol  239.7 K  places at 235.1 K  parts 0.623 -16.280 0.425 -50.868  push -122 MPa  242 s
+  27.5 ps  0.8919 g/cm3  -49.312 kJ/mol  239.7 K  places at 235.1 K  parts 0.605 -16.287 0.424 -50.914  push -115 MPa  257 s
+  30.0 ps  0.8952 g/cm3  -49.350 kJ/mol  240.5 K  places at 235.8 K  parts 0.606 -16.293 0.426 -50.991  push -118 MPa  273 s
+  32.5 ps  0.8948 g/cm3  -49.399 kJ/mol  240.0 K  places at 235.4 K  parts 0.611 -16.348 0.424 -51.086  push -120 MPa  289 s
+  35.0 ps  0.8940 g/cm3  -49.436 kJ/mol  239.7 K  places at 235.1 K  parts 0.604 -16.348 0.425 -51.136  push -151 MPa  304 s
+  37.5 ps  0.8915 g/cm3  -49.496 kJ/mol  240.3 K  places at 235.6 K  parts 0.600 -16.360 0.423 -51.170  push -118 MPa  320 s
+  40.0 ps  0.8924 g/cm3  -49.451 kJ/mol  240.2 K  places at 235.5 K  parts 0.597 -16.361 0.421 -51.168  push -97 MPa  337 s
+  42.5 ps  0.8951 g/cm3  -49.497 kJ/mol  240.5 K  places at 235.7 K  parts 0.610 -16.390 0.423 -51.230  push -104 MPa  353 s
+  45.0 ps  0.8946 g/cm3  -49.478 kJ/mol  239.5 K  places at 234.8 K  parts 0.592 -16.326 0.421 -51.173  push -128 MPa  368 s
+  47.5 ps  0.8929 g/cm3  -49.405 kJ/mol  239.4 K  places at 234.7 K  parts 0.618 -16.385 0.421 -51.155  push -120 MPa  384 s
+  50.0 ps  0.8930 g/cm3  -49.392 kJ/mol  239.8 K  places at 235.0 K  parts 0.602 -16.342 0.422 -51.125  push -98 MPa  402 s
+ended

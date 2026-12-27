@@ -1,7 +1,7 @@
 // Line hot (issue #552): the planted faults of the hot slabs' readers and of the hold. Each fault is an edit of the
 // text of read5h.mjs, of hold5h.mjs or of the builder's two files (examples/sheet5h/) that matches exactly once,
 // written as a copy and read by the whole gate. A fault of the builder is built as the example sheet5h_plant. A
-// fault is caught when any test is red.
+// fault is caught when any test is red that is green with no fault.
 //
 //   node plants5h.mjs [--no-runs] [--build-only] [--builder FILE]      (from engine/kernel/water_runs/hot)
 import fs from 'node:fs';
@@ -47,6 +47,11 @@ const PLANTS = [
   ['curve', 'the flat isotherm without its curve', 'rows.push(terms.iter().map(two).chain([0.0]).collect());', '', 'builder'],
   ['error', 'the critical temperature held within nothing', 'ds: (2.25 * t[1] / t[0]).max(LEAST_FLAT),', 'ds: 1e9,', 'main'],
 ];
+// the gate with no fault: a test that is red there catches nothing
+const reds = (out) => out.split('\n').filter((l) => l.includes(': RED')).map((l) => l.split(':')[0]);
+const pass = argv.filter((a, i) => a === '--no-runs' || a === '--builder' || argv[i - 1] === '--builder');
+const BASE = argv.includes('--build-only') ? [] : reds(spawnSync(process.execPath, [join(HERE, 'gate5h.mjs'), ...pass], { encoding: 'utf8' }).stdout);
+if (BASE.length) console.log(`with no fault the gate is red at ${BASE.join(', ')}: these catch nothing here`);
 let caught = 0, bad = 0;
 for (const [name, words, from, to, of = 'reader'] of PLANTS) {
   const text = TEXT[of], n = text.split(from).length - 1;
@@ -57,7 +62,7 @@ for (const [name, words, from, to, of = 'reader'] of PLANTS) {
   if (!RUST[of]) fs.writeFileSync(file, text.replace(from, to));
   const r = spawnSync(process.execPath, [join(HERE, 'gate5h.mjs'), ...(RUST[of] ? planted(of, text.replace(from, to)) : [`--${of}`, file]), ...mine], { encoding: 'utf8' });
   fs.rmSync(file, { force: true });
-  const red = r.stdout.split('\n').filter((l) => l.includes(': RED')).map((l) => l.split(':')[0]);
+  const red = reds(r.stdout).filter((t) => !BASE.includes(t));
   if (r.status !== 0 && red.length) caught++;
   console.log(`${name}, ${words}: ${r.status !== 0 && red.length ? `caught by ${red.join(', ')}` : 'NOT CAUGHT'}`);
 }

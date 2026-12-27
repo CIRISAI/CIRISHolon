@@ -7,7 +7,12 @@ kernel="$(cd "$here/../.." && pwd)"
 name="$1"
 cd "$kernel" || exit 1
 sha256sum kernel_s5g.wasm > "$here/b/logs/$name.sha256"
-nice -n 19 node walk5g.mjs "$@" --widths own --kind 1 --out "$here/b" > "$here/b/logs/$name.log" 2>&1
+if [ "${name#k}" != "$name" ]; then
+  # a name that begins with k is a walk of B5, heard by the count
+  nice -n 19 node "$here/b_count.mjs" "$@" --out "$here/b/count" > "$here/b/logs/$name.log" 2>&1
+else
+  nice -n 19 node walk5g.mjs "$@" --widths own --kind 1 --out "$here/b" > "$here/b/logs/$name.log" 2>&1
+fi
 code=$?
 (
   flock 9

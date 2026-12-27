@@ -2,6 +2,10 @@ s240w221_1 240 60 10 --ice --side 22.1
 s240w223_1 240 60 10 --ice --side 22.3
 c240w221_1 240 60 10 --ice --side 22.1 --mode classical
 c240w223_1 240 60 10 --ice --side 22.3 --mode classical
+k240w221c_1 240 40 10 --side 22.1 --mode classical
+k240w221s_1 240 40 10 --side 22.1 --mode spread
+k240w223c_1 240 40 10 --side 22.3 --mode classical
+k240w223s_1 240 40 10 --side 22.3 --mode spread
 s300L_1 300 120 10
 s300L_2 300 120 11
 s300L_3 300 120 12

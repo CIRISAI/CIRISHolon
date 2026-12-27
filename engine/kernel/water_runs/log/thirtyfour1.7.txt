@@ -25,3 +25,16 @@
 98: the third -0.04526 -0.04997 0.00471, wider -0.04602 -0.05009 0.00408, the shift -0.00123 kJ/mol; 1585 of 2411 columns; 47.7 s
 102: the third -0.19911 -0.19425 -0.00486, wider -0.19610 -0.19082 -0.00528, the shift 0.00270 kJ/mol; 1577 of 2410 columns; 48.0 s
 106: the third 0.73081 0.74157 -0.01076, wider 0.71256 0.73261 -0.02005, the shift -0.02521 kJ/mol; 1551 of 2422 columns; 46.0 s
+110: the third -0.30530 -0.30430 -0.00100, wider -0.30035 -0.30190 0.00155, the shift 0.00685 kJ/mol; 1562 of 2415 columns; 47.1 s
+114: the third 0.01017 0.01121 -0.00104, wider 0.01003 0.01117 -0.00114, the shift -0.00022 kJ/mol; 1585 of 2393 columns; 43.4 s
+118: the third -4.20513 -4.27414 0.06901, wider -4.24120 -4.30372 0.06252, the shift -0.04094 kJ/mol; 1540 of 2393 columns; 43.3 s
+122: the third 0.24846 0.27315 -0.02469, wider 0.22902 0.26398 -0.03496, the shift -0.02714 kJ/mol; 1567 of 2412 columns; 46.1 s
+126: the third -0.35936 -0.37387 0.01451, wider -0.35526 -0.37136 0.01610, the shift 0.00530 kJ/mol; 1572 of 2426 columns; 45.3 s
+130: the third -6.66867 -6.58294 -0.08573, wider -6.68622 -6.59862 -0.08761, the shift -0.01895 kJ/mol; 1549 of 2410 columns; 47.8 s
+134: the third -2.39508 -2.33223 -0.06286, wider -2.45165 -2.36644 -0.08521, the shift -0.07334 kJ/mol; 1557 of 2422 columns; 46.3 s
+138: the third 0.00586 0.00523 0.00063, wider 0.00616 0.00548 0.00068, the shift 0.00035 kJ/mol; 1577 of 2438 columns; 45.9 s
+142: the third -3.33021 -3.37051 0.04029, wider -3.36850 -3.42896 0.06046, the shift -0.02317 kJ/mol; 1533 of 2395 columns; 46.3 s
+146: the third 0.05175 0.05185 -0.00010, wider 0.05042 0.04756 0.00286, the shift 0.00089 kJ/mol; 1560 of 2397 columns; 46.2 s
+150: the third -0.24277 -0.20336 -0.03940, wider -0.21831 -0.19667 -0.02164, the shift 0.03778 kJ/mol; 1545 of 2411 columns; 45.8 s
+154: the third -0.00210 -0.00261 0.00051, wider -0.00195 -0.00236 0.00041, the shift 0.00007 kJ/mol; 1579 of 2395 columns; 45.5 s
+158: the third 0.03128 0.04623 -0.01495, wider 0.02802 0.04406 -0.01604, the shift -0.00408 kJ/mol; 1570 of 2423 columns; 51.2 s

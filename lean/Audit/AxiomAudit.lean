@@ -720,6 +720,50 @@ assert_standard_axioms CIRISHolon.Own.own_one
 assert_no_sorry CIRISHolon.Own.own_third
 assert_standard_axioms CIRISHolon.Own.own_third
 
+-- The kept spread: the road from the classical walk to the counted one and what the mean of its two ends misses
+-- (CIRISHolon.Mean); the spread walk's lay-offs, the Gaussian's means of powers, the word and the count of summed
+-- springs, and the ring's three (CIRISHolon.Spread). Their main theorems; the sweep above holds every name.
+assert_no_sorry CIRISHolon.Mean.free_slope
+assert_standard_axioms CIRISHolon.Mean.free_slope
+assert_no_sorry CIRISHolon.Mean.free_concave
+assert_standard_axioms CIRISHolon.Mean.free_concave
+assert_no_sorry CIRISHolon.Mean.columns_miss
+assert_standard_axioms CIRISHolon.Mean.columns_miss
+assert_no_sorry CIRISHolon.Mean.mean_miss
+assert_standard_axioms CIRISHolon.Mean.mean_miss
+assert_no_sorry CIRISHolon.Mean.middle_miss
+assert_standard_axioms CIRISHolon.Mean.middle_miss
+assert_no_sorry CIRISHolon.Mean.gathered_all
+assert_standard_axioms CIRISHolon.Mean.gathered_all
+assert_no_sorry CIRISHolon.Mean.step_rings
+assert_standard_axioms CIRISHolon.Mean.step_rings
+assert_no_sorry CIRISHolon.Spread.spring_push
+assert_standard_axioms CIRISHolon.Spread.spring_push
+assert_no_sorry CIRISHolon.Spread.counted_width
+assert_standard_axioms CIRISHolon.Spread.counted_width
+assert_no_sorry CIRISHolon.Spread.gauss_fourth
+assert_standard_axioms CIRISHolon.Spread.gauss_fourth
+assert_no_sorry CIRISHolon.Spread.two_values
+assert_standard_axioms CIRISHolon.Spread.two_values
+assert_no_sorry CIRISHolon.Spread.three_gauss
+assert_standard_axioms CIRISHolon.Spread.three_gauss
+assert_no_sorry CIRISHolon.Spread.three_law
+assert_standard_axioms CIRISHolon.Spread.three_law
+assert_no_sorry CIRISHolon.Spread.spring_three_push
+assert_standard_axioms CIRISHolon.Spread.spring_three_push
+assert_no_sorry CIRISHolon.Spread.word_sum_lt
+assert_standard_axioms CIRISHolon.Spread.word_sum_lt
+assert_no_sorry CIRISHolon.Spread.no_table
+assert_standard_axioms CIRISHolon.Spread.no_table
+assert_no_sorry CIRISHolon.Spread.count_add_lt
+assert_standard_axioms CIRISHolon.Spread.count_add_lt
+assert_no_sorry CIRISHolon.Spread.count_sum_lt
+assert_standard_axioms CIRISHolon.Spread.count_sum_lt
+assert_no_sorry CIRISHolon.Spread.count_no_table
+assert_standard_axioms CIRISHolon.Spread.count_no_table
+assert_no_sorry CIRISHolon.Spread.ring_three
+assert_standard_axioms CIRISHolon.Spread.ring_three
+
 /-! ### The gate, demonstrated FIRING
 
 A gate that has never failed has never gated — the same standard `tower.rs`'s

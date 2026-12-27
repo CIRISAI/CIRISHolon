@@ -203,3 +203,5 @@ import CIRISHolon.WholeWater
 import CIRISHolon.Own
 import CIRISHolon.Sheet
 import CIRISHolon.Count
+import CIRISHolon.Mean
+import CIRISHolon.Spread

@@ -1,0 +1,3 @@
+S4h pairs 12/12: 52 of 52 to solve
+pairs 1 of 52: 2.610 angstrom, -9.550 at the limit, 0.308 from LIMIT.md's, -10.292 by the cubes as solved kJ/mol; 70.4 s
+pairs 2 of 52: 2.646 angstrom, -12.279 at the limit, 0.319 from LIMIT.md's, -12.946 by the cubes as solved kJ/mol; 73.2 s

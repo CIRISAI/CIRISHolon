@@ -1,0 +1,10 @@
+S4l thirds 1/4: 2515 of 2977 to solve
+thirds 1 of 2515: 4.297 angstrom, the third -0.0500, the field's -0.0368 kJ/mol; 3.7 s
+thirds 2 of 2515: 5.959 angstrom, the third 0.0504, the field's 0.0477 kJ/mol; 3.3 s
+thirds 3 of 2515: 6.554 angstrom, the third -0.0101, the field's -0.0098 kJ/mol; 3.2 s
+thirds 4 of 2515: 5.312 angstrom, the third 0.2521, the field's 0.2630 kJ/mol; 3.5 s
+thirds 5 of 2515: 5.773 angstrom, the third 0.2389, the field's 0.2338 kJ/mol; 3.4 s
+thirds 6 of 2515: 4.143 angstrom, the third -0.8146, the field's -0.8413 kJ/mol; 3.5 s
+thirds 7 of 2515: 2.761 angstrom, the third -1.4365, the field's -1.5499 kJ/mol; 3.8 s
+thirds 8 of 2515: 6.888 angstrom, the third 0.0636, the field's 0.0659 kJ/mol; 3.3 s
+thirds 9 of 2515: 3.893 angstrom, the third 0.2729, the field's 0.2918 kJ/mol; 3.6 s

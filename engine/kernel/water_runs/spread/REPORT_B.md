@@ -4,7 +4,10 @@
 spread walk and 1.0091 ± 0.0009 g/cm3 under the classical walk, four slabs of 50 ps each. B1 stands. B4 stands: law 7's
 ice at 240 K rests at 0.9024 ± 0.0003 g/cm3 under the spread walk and 0.9349 ± 0.0003 g/cm3 under the classical
 walk. B5 stands: the own widths over the count's are 0.998 to
-1.013. The slabs again at 120 ps are walking; B7 follows in the queue (`b_queue2.txt`).
+1.013. **B2's and B4's spread densities are read under factor baths** and carry the baths' bias that the
+leading line found on the published ice (0.9252 g/cm3 at 5 fs, 0.9281 at 2.5 fs, 0.9310 by a line to a step of
+zero, on trial). B10 sizes that bias on law 7 and is walking: slab 1 and the ice's two sides at a step of 2.5 fs.
+The slabs again at 120 ps follow (`b_queue3.txt`). B7 and B9 wait for the third edition (`b_queue_b7.txt`).
 
 Two editions of `kernel_s5g.wasm` walk here. The first is sha256
 `5b2bbf2f6832b701cc588287ef78094376f7da54e5f7e879253d82b3d282eb5d`: B1, B2 (`s300_1` to `_4`) and B3 (`c300_1`
@@ -27,6 +30,8 @@ How an error is formed: for a group of four walks, the spread of the four walks'
 on this machine as it stands. The referee is not built here, as the note has it.
 
 ## B2, law 7's liquid under the spread walk at 300 K: the bar is met
+Read under factor baths at a step of 5 fs: the density carries the baths' bias, which B10 sizes.
+
 The brief's bar: the density's error at most 0.003 g/cm3. Foretold on trial: 0.996 ± 0.003 g/cm3.
 
 **The reading: 0.9982 ± 0.0007 g/cm3, the potential -39.756 ± 0.063 kJ/mol a molecule, four walks of 50 ps.** The
@@ -74,6 +79,9 @@ walk's density stands 1.08% under the classical walk's, 0.0109 ± 0.0011 g/cm3.
 - The cost, four walks at once: 10.4 s of processor a ps on c300_1; the spread walk's 17.2 s is 1.66 of it.
 
 ## B4, law 7's ice at 240 K: the bar is met
+The spread walks are read under factor baths at a step of 5 fs: their densities carry the baths' bias, which B10
+sizes.
+
 The brief's bar: the error of the density where nothing pushes at most 0.003 g/cm3; a third side where it is
 over. Foretold on trial: 0.902 ± 0.003 g/cm3 at 235 K; the classical ice 0.927 ± 0.001 g/cm3. One walk a side and
 a mode, 50 ps read, on the second edition. A walk's error is of its five blocks of 10 ps. The side where nothing
@@ -138,9 +146,15 @@ past 10 ps are read; an error is the spread of the six parts' ratios over the ro
   count's of the middle.
 - The root of the named molecules' mean square of the own widths gives the same ratios within 0.0001.
 
-## B7, B8
-Walking or queued on the second edition. Their rows come here as they end.
-Walking or queued on the second edition. Their rows come here as they end.
+## B10, the size of the baths' bias on law 7: walking
+The lead's task and bar, written before the walks: slab 1 of the liquid (the seed and hot start of `s300_1`) and
+the ice at 240 K at its two sides, the spread walk at a step of 2.5 fs, 60 ps, each beside its twin of 5 fs:
+density, potential, `V_s - V`, the four heats. A difference over two joint errors is the bias, and its size at
+5 fs is twice the difference. Lines: `b/half/`.
+
+## B7, B9
+They wait for the third edition of the module (noise in the baths, `g_noise`), as the lead rules. On it B2 and
+B4 are walked again with `--bath`, then B9, then B5 to B7.
 
 ## Files
 - `b_queue1.txt`, `b_queue2.txt`, `b_queue.sh`, `b_walk.sh`: the walks and their order; a walk's record is committed

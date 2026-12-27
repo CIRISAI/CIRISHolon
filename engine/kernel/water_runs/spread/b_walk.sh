@@ -5,11 +5,19 @@ set -u
 here="$(cd "$(dirname "$0")" && pwd)"
 kernel="$(cd "$here/../.." && pwd)"
 name="$1"
+# a line "hold NAME" keeps a place of the four until the walk NAME, begun by an earlier queue, has ended
+if [ "$name" = hold ]; then
+  while pgrep -f "node walk5g.mjs $2 " > /dev/null; do sleep 10; done
+  exit 0
+fi
 cd "$kernel" || exit 1
 sha256sum kernel_s5g.wasm > "$here/b/logs/$name.sha256"
 if [ "${name#k}" != "$name" ]; then
   # a name that begins with k is a walk of B5, heard by the count
   nice -n 19 node "$here/b_count.mjs" "$@" --out "$here/b/count" > "$here/b/logs/$name.log" 2>&1
+elif [ "${name%h_[0-9]*}" != "$name" ]; then
+  # a group whose name ends with h is a walk of B10, at half the step: its lines go to b/half
+  nice -n 19 node walk5g.mjs "$@" --widths own --kind 1 --out "$here/b/half" > "$here/b/logs/$name.log" 2>&1
 else
   nice -n 19 node walk5g.mjs "$@" --widths own --kind 1 --out "$here/b" > "$here/b/logs/$name.log" 2>&1
 fi

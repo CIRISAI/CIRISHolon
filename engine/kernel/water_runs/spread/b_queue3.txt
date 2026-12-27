@@ -1,0 +1,11 @@
+s300h_1 300 60 10 --tau 2.5
+s240w221h_1 240 60 10 --ice --side 22.1 --tau 2.5
+s240w223h_1 240 60 10 --ice --side 22.3 --tau 2.5
+hold s300L_1
+s300L_2 300 120 11
+s300L_3 300 120 12
+s300L_4 300 120 13
+c300L_1 300 120 10 --mode classical
+c300L_2 300 120 11 --mode classical
+c300L_3 300 120 12 --mode classical
+c300L_4 300 120 13 --mode classical

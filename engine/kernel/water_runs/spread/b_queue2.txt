@@ -14,19 +14,3 @@ c300L_1 300 120 10 --mode classical
 c300L_2 300 120 11 --mode classical
 c300L_3 300 120 12 --mode classical
 c300L_4 300 120 13 --mode classical
-s260_1 260 60 10
-s260_2 260 60 11
-s280_1 280 60 10
-s280_2 280 60 11
-s350_1 350 60 10
-s350_2 350 60 11
-s200w221_1 200 60 10 --ice --side 22.1
-s200w223_1 200 60 10 --ice --side 22.3
-c260_1 260 60 10 --mode classical
-c260_2 260 60 11 --mode classical
-c280_1 280 60 10 --mode classical
-c280_2 280 60 11 --mode classical
-c350_1 350 60 10 --mode classical
-c350_2 350 60 11 --mode classical
-c200w221_1 200 60 10 --ice --side 22.1 --mode classical
-c200w223_1 200 60 10 --ice --side 22.3 --mode classical

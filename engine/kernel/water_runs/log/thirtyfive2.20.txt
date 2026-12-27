@@ -1,0 +1,8 @@
+S4l thirds 3/4: 2690 of 2976 to solve
+thirds 1 of 2690: 5.911 angstrom, the third -0.0114, the field's -0.0081 kJ/mol; 3.6 s
+thirds 2 of 2690: 6.783 angstrom, the third 0.0336, the field's 0.0379 kJ/mol; 3.6 s
+thirds 3 of 2690: 6.998 angstrom, the third -0.0062, the field's -0.0062 kJ/mol; 3.6 s
+thirds 4 of 2690: 6.782 angstrom, the third 0.2415, the field's 0.2333 kJ/mol; 4.9 s
+thirds 5 of 2690: 5.154 angstrom, the third -0.5990, the field's -0.5931 kJ/mol; 4.9 s
+thirds 6 of 2690: 7.007 angstrom, the third 0.0022, the field's 0.0019 kJ/mol; 3.2 s
+thirds 7 of 2690: 3.591 angstrom, the third -0.9710, the field's -0.9432 kJ/mol; 3.8 s

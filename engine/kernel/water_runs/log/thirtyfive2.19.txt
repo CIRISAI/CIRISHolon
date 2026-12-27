@@ -1,0 +1,10 @@
+S4l thirds 2/4: 1985 of 2977 to solve
+thirds 1 of 1985: 3.985 angstrom, the third -0.9969, the field's -0.9845 kJ/mol; 3.9 s
+thirds 2 of 1985: 3.278 angstrom, the third -0.3453, the field's -0.2657 kJ/mol; 4.0 s
+thirds 3 of 1985: 4.253 angstrom, the third 0.0462, the field's 0.0542 kJ/mol; 3.5 s
+thirds 4 of 1985: 4.397 angstrom, the third 0.3309, the field's 0.3406 kJ/mol; 3.7 s
+thirds 5 of 1985: 7.046 angstrom, the third -0.0083, the field's -0.0095 kJ/mol; 3.3 s
+thirds 6 of 1985: 3.503 angstrom, the third -0.0443, the field's -0.0184 kJ/mol; 4.1 s
+thirds 7 of 1985: 3.029 angstrom, the third 1.6881, the field's 1.7985 kJ/mol; 3.8 s
+thirds 8 of 1985: 6.163 angstrom, the third 0.0089, the field's 0.0089 kJ/mol; 3.2 s
+thirds 9 of 1985: 4.974 angstrom, the third -0.2037, the field's -0.1953 kJ/mol; 3.6 s

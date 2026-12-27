@@ -1,0 +1,18 @@
+S4l thirds 1/4: 1788 of 2977 to solve
+thirds 1 of 1788: 7.008 angstrom, the third 0.0072, the field's 0.0071 kJ/mol; 3.3 s
+thirds 2 of 1788: 3.693 angstrom, the third -0.3418, the field's -0.3911 kJ/mol; 3.8 s
+thirds 3 of 1788: 3.755 angstrom, the third -0.4437, the field's -0.4260 kJ/mol; 3.8 s
+thirds 4 of 1788: 3.765 angstrom, the third -0.0177, the field's 0.0103 kJ/mol; 3.7 s
+thirds 5 of 1788: 4.418 angstrom, the third 0.0095, the field's 0.0090 kJ/mol; 3.5 s
+thirds 6 of 1788: 4.089 angstrom, the third -0.6689, the field's -0.7663 kJ/mol; 3.8 s
+thirds 7 of 1788: 6.156 angstrom, the third 0.0043, the field's 0.0058 kJ/mol; 3.5 s
+thirds 8 of 1788: 3.267 angstrom, the third -0.5974, the field's -0.6815 kJ/mol; 3.9 s
+thirds 9 of 1788: 2.834 angstrom, the third -5.9982, the field's -6.1517 kJ/mol; 3.9 s
+thirds 10 of 1788: 4.749 angstrom, the third -0.0111, the field's -0.0102 kJ/mol; 3.6 s
+thirds 11 of 1788: 6.316 angstrom, the third -0.1066, the field's -0.1088 kJ/mol; 3.5 s
+thirds 12 of 1788: 5.261 angstrom, the third -0.0247, the field's -0.0197 kJ/mol; 3.4 s
+thirds 13 of 1788: 6.707 angstrom, the third -0.1521, the field's -0.1543 kJ/mol; 3.5 s
+thirds 14 of 1788: 3.420 angstrom, the third -0.0411, the field's -0.0324 kJ/mol; 3.6 s
+thirds 15 of 1788: 2.837 angstrom, the third -3.5932, the field's -3.5849 kJ/mol; 3.9 s
+thirds 16 of 1788: 6.686 angstrom, the third -0.1264, the field's -0.1266 kJ/mol; 3.5 s
+thirds 17 of 1788: 2.765 angstrom, the third -4.7633, the field's -4.8316 kJ/mol; 3.8 s

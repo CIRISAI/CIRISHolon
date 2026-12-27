@@ -1,0 +1,12 @@
+600 waters, law 7, cl at 300 K, 5 fs, the turnings 1 times as heavy, bath 5 and 10 a ps, side 29.5; moments 0.6348 1.8032 1.1684; widths 0.0273 0.1457 0.0864 0.1074; the taps' 1.001
+   1.0 ps  0.9451 g/cm3  U -42.516 kJ/mol  heats 305.9 306.9 300.0 306.7 K  baths 300 300 300 300 K  push - MPa, by the spread force on the same places -  the spread adds -, first by the pushes -  6 s, 6 s on the clock
+   2.0 ps  0.9734 g/cm3  U -43.028 kJ/mol  heats 296.5 310.0 302.7 307.5 K  baths 300 300 300 300 K  push - MPa, by the spread force on the same places -  the spread adds -, first by the pushes -  12 s, 12 s on the clock
+   3.0 ps  0.9703 g/cm3  U -43.491 kJ/mol  heats 296.5 300.8 299.3 297.9 K  baths 300 300 300 300 K  push - MPa, by the spread force on the same places -  the spread adds -, first by the pushes -  18 s, 18 s on the clock
+   heard: the count 2.931, its energy 5.520, first 3.285 kJ/mol; widths now 0.0272 0.1353 0.0823 0.0998; 34 s
+   4.0 ps  0.9863 g/cm3  U -43.581 kJ/mol  heats 301.3 305.2 309.5 308.5 K  baths 300 300 300 300 K  push - MPa, by the spread force on the same places -  the spread adds -, first by the pushes -  40 s, 40 s on the clock
+   5.0 ps  0.9870 g/cm3  U -43.927 kJ/mol  heats 304.0 301.4 297.2 302.0 K  baths 300 300 300 300 K  push - MPa, by the spread force on the same places -  the spread adds -, first by the pushes -  46 s, 46 s on the clock
+   6.0 ps  0.9794 g/cm3  U -44.204 kJ/mol  heats 300.4 300.4 299.2 297.1 K  baths 300 300 300 300 K  push - MPa, by the spread force on the same places -  the spread adds -, first by the pushes -  51 s, 51 s on the clock
+   7.0 ps  0.9951 g/cm3  U -44.084 kJ/mol  heats 297.9 305.0 303.1 304.1 K  baths 300 300 300 300 K  push - MPa, by the spread force on the same places -  the spread adds -, first by the pushes -  56 s, 56 s on the clock
+   8.0 ps  0.9747 g/cm3  U -44.196 kJ/mol  heats 297.9 303.4 302.1 302.8 K  baths 300 300 300 300 K  push - MPa, by the spread force on the same places -  the spread adds -, first by the pushes -  62 s, 62 s on the clock
+   9.0 ps  0.9798 g/cm3  U -44.452 kJ/mol  heats 297.7 303.1 293.6 295.8 K  baths 300 300 300 300 K  push - MPa, by the spread force on the same places -  the spread adds -, first by the pushes -  67 s, 67 s on the clock
+  10.0 ps  0.9858 g/cm3  U -44.241 kJ/mol  heats 302.3 298.4 304.1 299.5 K  baths 300 300 300 300 K  push - MPa, by the spread force on the same places -  the spread adds -, first by the pushes -  72 s, 72 s on the clock

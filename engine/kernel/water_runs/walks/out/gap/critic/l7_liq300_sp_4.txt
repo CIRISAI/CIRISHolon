@@ -1,0 +1,5 @@
+600 waters, law 7, sp at 300 K, 5 fs, the turnings 1 times as heavy, bath 5 and 10 a ps, side 29.5; moments 0.6348 1.8032 1.1684; widths 0.0273 0.1457 0.0864 0.1074; the taps' 1.001
+   1.0 ps  0.9531 g/cm3  U -38.523 kJ/mol  heats 306.2 307.4 304.2 304.8 K  baths 294 293 296 295 K  push - MPa, by the plain force on the same places -  the spread adds -, first by the pushes -  10 s, 10 s on the clock
+   the pair's noise would heat the four kinds by 0.5 5.4 2.4 5.0 % of T at this bath
+   2.0 ps  0.9610 g/cm3  U -38.661 kJ/mol  heats 294.2 304.6 304.6 308.0 K  baths 300 288 291 287 K  push - MPa, by the plain force on the same places -  the spread adds -, first by the pushes -  23 s, 23 s on the clock
+   3.0 ps  0.9760 g/cm3  U -38.880 kJ/mol  heats 300.1 302.6 299.8 306.2 K  baths 300 285 291 281 K  push - MPa, by the plain force on the same places -  the spread adds -, first by the pushes -  36 s, 36 s on the clock

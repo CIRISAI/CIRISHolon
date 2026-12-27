@@ -1,14 +1,15 @@
 // Walks of law 7 beside each other, and what they read together (briefs/FINE.md, FS2 to FS4). A walk of 75 ps reads
 // the liquid's density within 0.3 to 0.4%, and sixteen of them within 0.1%.
-// usage: node walk5s.mjs NAME KELVIN PS HOT [--count n] [--ice] [--side A] [--every ps] [--steps n] [--wasm FILE]
-//          [--out DIR]
+// usage: node walk5s.mjs NAME KELVIN PS HOT [--count n] [--ice] [--side A] [--every ps] [--steps n] [--tau fs]
+//          [--wasm FILE] [--out DIR]
 //        node walk5s.mjs read [--from ps] [--out DIR]
 //   NAME is a group and a number, w300_1; its lines go to DIR/NAME.txt, s5s_runs/walks. A slab of --count molecules,
 //   600, stands HOT ps at 500 K and PS at KELVIN in a bath, on law 7's clock; --ice lays the crystal at --side, 21.9 A,
 //   and warms it over a fifth of HOT. HOT sets the walks of a group apart. --steps is the steps from one whole look to
-//   the next, 1; the liquid's logs that stand were walked at 2, the kernel's own pick. A line stands every --every ps,
-//   2.5: the density, the energy and its parts, the temperature, and for ice the push on its four sides. A liquid's
-//   density is that of the middle half of the slab's height, and an ice's is by the rise of its cells.
+//   the next, 1; the liquid's logs that stand were walked at 2, the kernel's own pick. --tau is a step in the stead of
+//   the clock's own. A line stands every --every ps, 2.5: the density, the energy and its parts, the temperature, and
+//   for ice the push on its four sides. A liquid's density is that of the middle half of the slab's height, and an
+//   ice's is by the rise of its cells.
 //   read pools a group's lines past --from ps, 20: its error is the spread of the walks' own means where four walks
 //   stand, and else of blocks of 10 ps. An ice is told at the side where nothing pushes on it, by a line through the
 //   sides that were walked. The free ends of a slab pull its sides in: a walk twice as tall reads how much.
@@ -50,6 +51,7 @@ function walk(name, kelvin, ps, hot) {
   if (ice) G.bathed(m, kelvin, 0.2 * hot, G.HOT);
   else { G.bathed(m, 500.0, hot); G.bathed(m, Math.min(kelvin, 350.0), 1.0, G.HOT); }
   G.picked(m).clock.m = Number(flag('--steps', 1));
+  if (argv.includes('--tau')) m.clock.tau = Number(flag('--tau')) / 1000;
   const { tau, m: steps, j } = m.clock, step = Math.max(tau * steps, 0.05), n = X.m_n(), { E } = G.unitsOf(m);
   const { head } = S.lawOf(m), cpu = () => { const q = process.cpuUsage(); return (q.user + q.system) / 1e6; };
   writeFileSync(file, `${n} waters, law 7 of ${basename(wasm)}, C6 ${head.c6.toFixed(2)}, C9 ${head.c9.toFixed(1)}, `

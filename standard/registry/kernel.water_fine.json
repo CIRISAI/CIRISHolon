@@ -315,7 +315,7 @@
           "path": "engine/kernel/S5S_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af"
+            "value": "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8"
           },
           "quote": "pins at 333 records of 6 scripts, equal by bits"
         },
@@ -341,7 +341,7 @@
           "path": "engine/kernel/S5S_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af"
+            "value": "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8"
           },
           "quote": "1,195 records of S5u and S5j under laws 3 to 6, equal by bits"
         },
@@ -367,7 +367,7 @@
           "path": "engine/kernel/S5S_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af"
+            "value": "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8"
           },
           "quote": "the pass is the forming's reading of 60 pairs within 5.0e-12 kJ/mol and of 40 triples within 6.3e-14; the bar 1e-9"
         },
@@ -393,7 +393,7 @@
           "path": "engine/kernel/S5S_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af"
+            "value": "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8"
           },
           "quote": "168 pair twins and 297 triple twins of the law's own walk, solved after it, miss each of eighteen shells by 0.67 to 1.41 of what the folds leave out; the bar 1.5"
         },
@@ -419,7 +419,7 @@
           "path": "engine/kernel/S5S_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af"
+            "value": "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8"
           },
           "quote": "| FS6 steam's second virial coefficient, 400 to 800 K | 1 to 3% weaker | 5% | 2.7 to 4.8% weaker: met"
         },
@@ -439,7 +439,7 @@
           "path": "engine/kernel/S5S_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af"
+            "value": "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8"
           },
           "quote": "**The planted faults**, `node plants5s.mjs`: 13 of 13 planted faults caught"
         }

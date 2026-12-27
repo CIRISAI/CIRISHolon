@@ -87,8 +87,8 @@ pairs then stand at 402, 284, 135, 58 and 25 kJ/mol at approaches of 0.6, 0.7, 0
 | S8 the rest | 22 calls refused by seven codes; 15 regions in their places; no import |
 
 The first 120 pair twins alone read 1.59 and 1.70 in two far shells, on 22 and 12 rows. 48 more were drawn there by
-another seed, and alone they read 0.84, 0.86 and 1.03 in the last three shells. The two misses were 0.006 kJ/mol, and
-the bar stands as it was set. The triples carry no solve in the wider space.
+another seed, and alone they read 1.09, 1.35 and 1.04 in the last three shells. The two misses were 0.006 kJ/mol, and
+the bar stands as it was set. Every pair carries its own solves of the next space, and the triples carry none.
 
 **The planted faults**, `node plants5s.mjs`: 13 of 13 planted faults caught. The last of them is the clock's: a
 whole look at every second step turns S6 red.

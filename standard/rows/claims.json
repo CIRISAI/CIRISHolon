@@ -3,6 +3,7 @@
  "realised": "For a realised certificate, bound is the consumer's budget, the bound the check tests, and realised is the exact value measured on the run cited, so the margin shows; for a floor the claim is that the realised value is at least the bound, for the other kinds at most. For a price, bound is the price. The budget is never a claim about the budget: it is the bound the check tests (the Constitution session, CC 2.6.1).",
  "names": {
   "01630de9f38096e27a5f8837db0dcc9302c8c6fe4e38579f46bf0e644d040f7f": "engine/kernel/kernel_s5h.wasm",
+  "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8": "engine/kernel/S5S_RESULTS.md",
   "0395a44718b541ad3421d59b3fb5953f7bac633c31afcf967bc0db65fc5704eb": "engine/kernel/S5X_RESULTS.md",
   "03acb46e95ad6cc8cd1a017521352ac09fa482d7d542b1e08e067e0fcbd5b6e0": "engine/kernel/kernel_s5w.wasm",
   "03e34bb347d318cd2760048b362c3b9cbad03c17392ac8eec241e9e2a5121929": "engine/kernel/kernel_s5k.wasm",
@@ -65,6 +66,7 @@
   "4b18dc1ac07197f426e738cf9da2a98f4237dc79ba0cfe71d42b5d2efad0a9e3": "standard/registry/qvm.rank_h7.json",
   "4c4fd04a668c70ed76e407f03079c1140c65f0a04efd9dd00b092ad32f47a4d4": "engine/crates/holon-closure/src/frame.rs",
   "4ceb73ba3ea257aabe5aba501ecc32a90ab4ce22a82e391e1e4f0712487cee07": "standard/registry/twin.wm_household.json",
+  "4e526f10079f9298ebeb3a2ce9877e0bd4a7c4883a3640d40c274d79b2eb97cd": "standard/registry/kernel.water_fine.json",
   "4e93ac2886b476d05152daccd8af4430db718025a204145b0453370ba3409601": "engine/kernel/kernel_s4p.wasm",
   "4f02d75b8cec14efb367447fdeb94a42fb77bd9cb3f13ca1a013540d93594f7c": "standard/registry/ladder.baryon.json",
   "4f1078da668e934a4fb6e5a874014f29a69241ee82fd3a95697dff961cd5adee": "standard/registry/kernel.electron_solve.json",
@@ -99,7 +101,6 @@
   "79f9cb0e32a920b299c55bd60ae3a63450bf6295040b01540feb17e4bac5e139": "engine/kernel/kernel_s4e.wasm",
   "79faea1d96143b85f8909d0c40ab69765144801c5f89a0a7fa779111dd14ee97": "engine/kernel/kernel_s4d.wasm",
   "7b765fc7315e8e8e1dbce864d7e8180d93596c8a56100aff512f1fd0696be38f": "engine/kernel/S5_RESULTS.md",
-  "7c871948b5e44eb95b5860fa95658e307d16f5304a01c4b84e626f3d89703ccf": "standard/registry/kernel.water_fine.json",
   "7db3422568d21cdf7c9eb27a4fee2e25fc9c997e85aea3fa9d6e9098bfec5efa": "standard/registry/tiers.continuum.json",
   "7fcda968e3b459120a7939d715a4e3b7c4c817e191d863d681507efed8aa168c": "engine/ci-gates.sh",
   "8120956996b8a10f73264d4bfd1582fd196b809b2c3149da4fafef06b150557d": "standard/registry/ladder.something_not_nothing.json",
@@ -159,7 +160,6 @@
   "d40e62ce2feac229bb1058456f1c4f3a9aedec57cbbf59e06efe708e2e3dfc09": "standard/registry/kernel.water_grown.json",
   "d6865cd837ed5dfbd4bc987595ee2dbf2fa0001458d371e71bb1e361a2960d82": "standard/registry/ladder.milky_way.json",
   "d8527cce676e0cee02e8bc7b1be967bb1905bf296a0a1a0905a7a7ec472c8b8d": "engine/kernel/S5R_RESULTS.md",
-  "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af": "engine/kernel/S5S_RESULTS.md",
   "dcc579b5360e0d29fbfc3310c84a1d02abe82b4d6ed780f5ec101ebcf2af3a4f": "standard/registry/kernel.deep_pair.json",
   "e03964ec34ac1705edc7776d9f5b918ec01b549f3bac514d5797c6adb7b060a5": "standard/registry/kernel.water_third.json",
   "e0bebd05f353afa5b3e6e09f10000b3e3f9f63db70091effceb5cc1d97eb5bd9": "standard/registry/kernel.sheet_counted.json",
@@ -2345,14 +2345,14 @@
    "cut": "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
    "kind": "bound",
    "score": 1000000,
-   "declaration": "7c871948b5e44eb95b5860fa95658e307d16f5304a01c4b84e626f3d89703ccf",
+   "declaration": "4e526f10079f9298ebeb3a2ce9877e0bd4a7c4883a3640d40c274d79b2eb97cd",
    "evidence_refs": [
-    "7c871948b5e44eb95b5860fa95658e307d16f5304a01c4b84e626f3d89703ccf",
+    "4e526f10079f9298ebeb3a2ce9877e0bd4a7c4883a3640d40c274d79b2eb97cd",
+    "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8",
     "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
     "31cc46bdf62a2402396dcbc4b7d8ed82a5505dc5a86d93eca2f8c1b3df25425a",
     "7fcda968e3b459120a7939d715a4e3b7c4c817e191d863d681507efed8aa168c",
     "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59",
-    "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af",
     "ef1d687fba02e7c04bbf0455044a58e7ca7f32b662c7a36dd40d44389384c8bc"
    ]
   },
@@ -2367,14 +2367,14 @@
    "cut": "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
    "kind": "bound",
    "score": 1000000,
-   "declaration": "7c871948b5e44eb95b5860fa95658e307d16f5304a01c4b84e626f3d89703ccf",
+   "declaration": "4e526f10079f9298ebeb3a2ce9877e0bd4a7c4883a3640d40c274d79b2eb97cd",
    "evidence_refs": [
-    "7c871948b5e44eb95b5860fa95658e307d16f5304a01c4b84e626f3d89703ccf",
+    "4e526f10079f9298ebeb3a2ce9877e0bd4a7c4883a3640d40c274d79b2eb97cd",
+    "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8",
     "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
     "31cc46bdf62a2402396dcbc4b7d8ed82a5505dc5a86d93eca2f8c1b3df25425a",
     "7fcda968e3b459120a7939d715a4e3b7c4c817e191d863d681507efed8aa168c",
     "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59",
-    "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af",
     "ef1d687fba02e7c04bbf0455044a58e7ca7f32b662c7a36dd40d44389384c8bc"
    ]
   },
@@ -2389,14 +2389,14 @@
    "cut": "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
    "kind": "bound",
    "score": 1000000,
-   "declaration": "7c871948b5e44eb95b5860fa95658e307d16f5304a01c4b84e626f3d89703ccf",
+   "declaration": "4e526f10079f9298ebeb3a2ce9877e0bd4a7c4883a3640d40c274d79b2eb97cd",
    "evidence_refs": [
-    "7c871948b5e44eb95b5860fa95658e307d16f5304a01c4b84e626f3d89703ccf",
+    "4e526f10079f9298ebeb3a2ce9877e0bd4a7c4883a3640d40c274d79b2eb97cd",
+    "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8",
     "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
     "31cc46bdf62a2402396dcbc4b7d8ed82a5505dc5a86d93eca2f8c1b3df25425a",
     "7fcda968e3b459120a7939d715a4e3b7c4c817e191d863d681507efed8aa168c",
     "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59",
-    "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af",
     "ef1d687fba02e7c04bbf0455044a58e7ca7f32b662c7a36dd40d44389384c8bc"
    ],
    "body": {
@@ -2423,14 +2423,14 @@
    "cut": "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
    "kind": "bound",
    "score": 1000000,
-   "declaration": "7c871948b5e44eb95b5860fa95658e307d16f5304a01c4b84e626f3d89703ccf",
+   "declaration": "4e526f10079f9298ebeb3a2ce9877e0bd4a7c4883a3640d40c274d79b2eb97cd",
    "evidence_refs": [
-    "7c871948b5e44eb95b5860fa95658e307d16f5304a01c4b84e626f3d89703ccf",
+    "4e526f10079f9298ebeb3a2ce9877e0bd4a7c4883a3640d40c274d79b2eb97cd",
+    "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8",
     "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
     "31cc46bdf62a2402396dcbc4b7d8ed82a5505dc5a86d93eca2f8c1b3df25425a",
     "7fcda968e3b459120a7939d715a4e3b7c4c817e191d863d681507efed8aa168c",
     "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59",
-    "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af",
     "ef1d687fba02e7c04bbf0455044a58e7ca7f32b662c7a36dd40d44389384c8bc"
    ],
    "body": {
@@ -2457,14 +2457,14 @@
    "cut": "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
    "kind": "bound",
    "score": 1000000,
-   "declaration": "7c871948b5e44eb95b5860fa95658e307d16f5304a01c4b84e626f3d89703ccf",
+   "declaration": "4e526f10079f9298ebeb3a2ce9877e0bd4a7c4883a3640d40c274d79b2eb97cd",
    "evidence_refs": [
-    "7c871948b5e44eb95b5860fa95658e307d16f5304a01c4b84e626f3d89703ccf",
+    "4e526f10079f9298ebeb3a2ce9877e0bd4a7c4883a3640d40c274d79b2eb97cd",
+    "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8",
     "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
     "31cc46bdf62a2402396dcbc4b7d8ed82a5505dc5a86d93eca2f8c1b3df25425a",
     "7fcda968e3b459120a7939d715a4e3b7c4c817e191d863d681507efed8aa168c",
     "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59",
-    "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af",
     "ef1d687fba02e7c04bbf0455044a58e7ca7f32b662c7a36dd40d44389384c8bc"
    ],
    "body": {

@@ -340,3 +340,14 @@ thirds 338 of 2520: 2.786 angstrom, the third -4.8768, the field's -4.9234 kJ/mo
 thirds 339 of 2520: 4.153 angstrom, the third -0.0024, the field's -0.0003 kJ/mol; 3.5 s
 thirds 340 of 2520: 4.239 angstrom, the third -0.0410, the field's -0.0441 kJ/mol; 3.2 s
 thirds 341 of 2520: 3.982 angstrom, the third 0.2682, the field's 0.2567 kJ/mol; 3.6 s
+thirds 342 of 2520: 5.113 angstrom, the third -0.3883, the field's -0.3772 kJ/mol; 3.5 s
+thirds 343 of 2520: 5.638 angstrom, the third -0.0167, the field's -0.0174 kJ/mol; 3.2 s
+thirds 344 of 2520: 5.289 angstrom, the third -0.1063, the field's -0.1166 kJ/mol; 3.9 s
+thirds 345 of 2520: 7.022 angstrom, the third 0.0010, the field's 0.0012 kJ/mol; 3.2 s
+thirds 346 of 2520: 2.758 angstrom, the third -4.2334, the field's -4.3557 kJ/mol; 3.8 s
+thirds 347 of 2520: 5.119 angstrom, the third -0.1520, the field's -0.1292 kJ/mol; 3.4 s
+thirds 348 of 2520: 6.413 angstrom, the third -0.0070, the field's -0.0070 kJ/mol; 2.6 s
+thirds 349 of 2520: 4.728 angstrom, the third -0.0418, the field's -0.0415 kJ/mol; 2.7 s
+thirds 350 of 2520: 5.159 angstrom, the third -0.0077, the field's -0.0107 kJ/mol; 2.7 s
+thirds 351 of 2520: 4.616 angstrom, the third -0.1182, the field's -0.1057 kJ/mol; 2.8 s
+thirds 352 of 2520: 3.331 angstrom, the third -1.7016, the field's -1.6969 kJ/mol; 3.0 s

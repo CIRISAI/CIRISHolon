@@ -309,3 +309,13 @@ thirds 307 of 2536: 4.831 angstrom, the third 0.0367, the field's 0.0262 kJ/mol;
 thirds 308 of 2536: 3.783 angstrom, the third -0.1336, the field's -0.1428 kJ/mol; 3.1 s
 thirds 309 of 2536: 7.011 angstrom, the third 0.0068, the field's 0.0056 kJ/mol; 3.2 s
 thirds 310 of 2536: 5.457 angstrom, the third 0.1137, the field's 0.1041 kJ/mol; 3.5 s
+thirds 311 of 2536: 4.632 angstrom, the third -0.0429, the field's -0.0410 kJ/mol; 3.4 s
+thirds 312 of 2536: 4.461 angstrom, the third -0.5248, the field's -0.5195 kJ/mol; 3.4 s
+thirds 313 of 2536: 2.981 angstrom, the third -1.5530, the field's -1.5897 kJ/mol; 3.7 s
+thirds 314 of 2536: 5.000 angstrom, the third 0.3295, the field's 0.3274 kJ/mol; 3.6 s
+thirds 315 of 2536: 2.983 angstrom, the third -2.5287, the field's -2.5339 kJ/mol; 3.7 s
+thirds 316 of 2536: 2.777 angstrom, the third 5.9669, the field's 6.2855 kJ/mol; 3.6 s
+thirds 317 of 2536: 3.527 angstrom, the third -0.5288, the field's -0.5323 kJ/mol; 3.5 s
+thirds 318 of 2536: 5.467 angstrom, the third -0.0110, the field's -0.0119 kJ/mol; 3.2 s
+thirds 319 of 2536: 4.404 angstrom, the third -0.0008, the field's -0.0033 kJ/mol; 3.6 s
+thirds 320 of 2536: 4.481 angstrom, the third -0.4087, the field's -0.4217 kJ/mol; 3.0 s

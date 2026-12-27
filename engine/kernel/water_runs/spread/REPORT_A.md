@@ -82,7 +82,7 @@ Where nothing pushes, by `read`'s line through the four sides:
 
 | T4's bar | coins | three values |
 |---|---|---|
-| 0.925±0.002 g/cm3 where nothing pushes | 0.9195±0.0002: missed, 0.0055 under | 0.9173±0.0002: missed, 0.0077 under |
+| 0.925±0.002 g/cm3 at rest | 0.9195±0.0002: missed, 0.0055 under | 0.9173±0.0002: missed, 0.0077 under |
 | -55.03 ± 0.05 kJ/mol at 22.0 A | -55.037 ± 0.004: met | -55.134 ± 0.009: missed, 0.104 under |
 
 - The coins' pushes at the four sides are +114, +69, +36 and -33 MPa: the slope is -450 MPa/A from 21.9 to
@@ -108,3 +108,27 @@ Both differences stand over three joint errors: news. Coins stand nearer the rin
 readings. The rings of eight copies take 2.87 ± 0.15% off the classical density; coins take 3.54 ± 0.03% and
 three values 3.77 ± 0.03%. The trial's energy at 22.0 A is -55.034 ± 0.029 kJ/mol; coins stand 0.003 from it
 and three values 0.100. The errors are of blocks of 10 ps of one walk a side, one seed.
+
+## A5. Each molecule's own widths, the ice at 240 K
+Two walks, `a/own/sq240w220_1` and `a/own/sq240w223_1`: coins, `--widths own` over 200 steps, 60 ps past 10 ps
+hot, seed 1001, read as A3's.
+
+| walk | side, A | density, g/cm3 | energy, kJ/mol | four heats, K | V_s - V, kJ/mol | push, MPa |
+|---|---|---|---|---|---|---|
+| own/sq240w220_1 | 22.0 | 0.9258±0.0003 | -55.007±0.024 | 240.01 240.11 239.90 239.97 | 3.953±0.004 | 75±8 |
+| own/sq240w223_1 | 22.3 | 0.9160±0.0003 | -54.891±0.009 | 239.99 240.00 240.03 239.99 | 3.918±0.003 | -49±4 |
+
+| kind | the trial's width | own, mean at 22.0 A | own, mean at 22.3 A | ratio |
+|---|---|---|---|---|
+| travel, A | 0.0301 | 0.0302 | 0.0302 | 1.003 |
+| turning about x, rad | 0.1443 | 0.1454 | 0.1455 | 1.008 |
+| turning about y, rad | 0.0881 | 0.0885 | 0.0886 | 1.005 |
+| turning about z, rad | 0.1077 | 0.1086 | 0.1087 | 1.009 |
+
+- The bar on the widths: each kind's mean within 0.2 of the trial's, as a ratio. The four ratios stand within
+  0.009 of 1. Met.
+- Where nothing pushes, by the line through the two sides: 22.181 ± 0.011 A, 0.9199 ± 0.0004 g/cm3,
+  -54.937 ± 0.014 kJ/mol; 3.50 ± 0.05% under the classical walk's density. T4's bar 0.925 ± 0.002 g/cm3 is
+  missed, 0.0051 under: the own widths read the density that the trial's four widths read (0.9195 ± 0.0002).
+- At 22.3 A the own widths' energy stands 0.098 kJ/mol under the given widths' (-54.891 ± 0.009 against
+  -54.793 ± 0.019), 4.7 joint errors. At 22.0 A the two agree (-55.007 ± 0.024 against -55.037 ± 0.004).

@@ -22,3 +22,5 @@ l7_ice240_s2230_cl
 l7_ice240_s2230_sp
 l7_ice240_s2245_cl
 l7_ice240_s2245_sp
+l7_liq260_cl_1
+l7_liq260_sp_1

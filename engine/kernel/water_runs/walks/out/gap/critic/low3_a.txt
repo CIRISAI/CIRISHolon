@@ -1,0 +1,6 @@
+step 0 of 5200: 2998 walkers, the level -68.310 kJ/mol, 0 s
+step 200 of 5200: 3034 walkers, the level -45.966 kJ/mol, 69 s
+step 400 of 5200: 3004 walkers, the level -45.213 kJ/mol, 129 s
+step 600 of 5200: 3004 walkers, the level -45.116 kJ/mol, 191 s
+step 800 of 5200: 2998 walkers, the level -45.250 kJ/mol, 258 s
+step 1000 of 5200: 2973 walkers, the level -44.977 kJ/mol, 324 s

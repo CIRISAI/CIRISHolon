@@ -20,3 +20,7 @@ step 3600 of 5200: 3025 walkers, the level -13.274 kJ/mol, 1028 s
 step 3800 of 5200: 2999 walkers, the level -13.265 kJ/mol, 1086 s
 step 4000 of 5200: 3002 walkers, the level -13.225 kJ/mol, 1146 s
 step 4200 of 5200: 2978 walkers, the level -13.333 kJ/mol, 1205 s
+step 4400 of 5200: 3044 walkers, the level -13.299 kJ/mol, 1266 s
+step 4600 of 5200: 2992 walkers, the level -13.242 kJ/mol, 1329 s
+step 4800 of 5200: 3006 walkers, the level -13.276 kJ/mol, 1390 s
+step 5000 of 5200: 3032 walkers, the level -13.262 kJ/mol, 1448 s

@@ -1,0 +1,11 @@
+600 waters, law 7, sp at 350 K, 5 fs, the turnings 1 times as heavy, bath 5 and 10 a ps, side 29.5; moments 0.6348 1.8032 1.1684; widths 0.0253 0.1349 0.0800 0.0994; the taps' 1.001
+   1.0 ps  0.9567 g/cm3  U -36.372 kJ/mol  heats 345.1 355.5 354.0 357.9 K  baths 355 344 346 342 K  push - MPa, by the plain force on the same places -  the spread adds -, first by the pushes -  12 s, 12 s on the clock
+   the pair's noise would heat the four kinds by 0.3 3.4 1.5 3.1 % of T at this bath
+   2.0 ps  0.9544 g/cm3  U -36.162 kJ/mol  heats 354.4 361.2 354.7 358.4 K  baths 351 333 341 334 K  push - MPa, by the plain force on the same places -  the spread adds -, first by the pushes -  24 s, 24 s on the clock
+   3.0 ps  0.9597 g/cm3  U -36.353 kJ/mol  heats 353.0 348.6 349.1 349.1 K  baths 348 335 342 335 K  push - MPa, by the plain force on the same places -  the spread adds -, first by the pushes -  36 s, 37 s on the clock
+   heard: the count 1.892, its energy 3.705, first 2.074 kJ/mol; widths now 0.0252 0.1291 0.0778 0.0953; 66 s
+   4.0 ps  0.9807 g/cm3  U -37.184 kJ/mol  heats 346.1 350.4 347.9 342.6 K  baths 351 334 344 342 K  push - MPa, by the plain force on the same places -  the spread adds -, first by the pushes -  77 s, 77 s on the clock
+   5.0 ps  0.9783 g/cm3  U -37.089 kJ/mol  heats 352.9 356.7 349.0 353.6 K  baths 349 328 345 338 K  push - MPa, by the plain force on the same places -  the spread adds -, first by the pushes -  88 s, 88 s on the clock
+   6.0 ps  0.9860 g/cm3  U -36.951 kJ/mol  heats 346.8 349.1 346.7 347.6 K  baths 352 329 349 341 K  push - MPa, by the plain force on the same places -  the spread adds -, first by the pushes -  99 s, 99 s on the clock
+   7.0 ps  0.9583 g/cm3  U -36.664 kJ/mol  heats 354.1 346.4 353.7 354.3 K  baths 348 332 345 336 K  push - MPa, by the plain force on the same places -  the spread adds -, first by the pushes -  110 s, 110 s on the clock
+   8.0 ps  0.9652 g/cm3  U -36.826 kJ/mol  heats 352.2 352.5 346.2 351.0 K  baths 345 330 349 336 K  push - MPa, by the plain force on the same places -  the spread adds -, first by the pushes -  122 s, 122 s on the clock

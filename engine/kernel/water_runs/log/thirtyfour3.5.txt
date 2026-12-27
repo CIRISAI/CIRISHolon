@@ -12,3 +12,16 @@
 44: the third 0.21353 0.21704 -0.00352, wider 0.21210 0.21644 -0.00433, the shift -0.00204 kJ/mol; 1556 of 2410 columns; 45.1 s
 48: the third -0.16865 -0.18639 0.01774, wider -0.16462 -0.18402 0.01940, the shift 0.00528 kJ/mol; 1576 of 2411 columns; 52.0 s
 52: the third 0.22424 0.20594 0.01830, wider 0.22482 0.20616 0.01866, the shift 0.00085 kJ/mol; 1566 of 2410 columns; 47.9 s
+56: the third -0.01217 -0.01455 0.00238, wider -0.01228 -0.01483 0.00255, the shift 0.00002 kJ/mol; 1579 of 2417 columns; 46.3 s
+60: the third 0.04881 0.05253 -0.00372, wider 0.04874 0.05250 -0.00376, the shift -0.00009 kJ/mol; 1582 of 2418 columns; 45.0 s
+64: the third -0.80050 -0.79319 -0.00730, wider -0.78874 -0.78826 -0.00048, the shift 0.01688 kJ/mol; 1562 of 2414 columns; 48.6 s
+68: the third 0.23455 0.22326 0.01129, wider 0.21740 0.21855 -0.00115, the shift -0.02648 kJ/mol; 1546 of 2411 columns; 49.6 s
+72: the third 0.02712 0.02685 0.00027, wider 0.02693 0.02680 0.00013, the shift -0.00029 kJ/mol; 1582 of 2441 columns; 45.5 s
+76: the third 0.01044 0.01048 -0.00004, wider 0.01063 0.01058 0.00005, the shift 0.00026 kJ/mol; 1577 of 2408 columns; 45.8 s
+80: the third 0.00522 0.00690 -0.00168, wider 0.00458 0.00637 -0.00179, the shift -0.00071 kJ/mol; 1586 of 2451 columns; 45.1 s
+84: the third 0.04218 0.04167 0.00051, wider 0.04422 0.04335 0.00087, the shift 0.00232 kJ/mol; 1576 of 2437 columns; 46.2 s
+88: the third 0.13701 0.14601 -0.00900, wider 0.13738 0.14568 -0.00830, the shift 0.00089 kJ/mol; 1573 of 2412 columns; 50.4 s
+92: the third -0.00488 0.00057 -0.00545, wider -0.00287 0.00122 -0.00408, the shift 0.00304 kJ/mol; 1588 of 2412 columns; 50.3 s
+96: the third 0.16828 0.16650 0.00178, wider 0.16702 0.16548 0.00153, the shift -0.00144 kJ/mol; 1572 of 2409 columns; 51.0 s
+100: the third -0.91240 -0.88754 -0.02486, wider -0.89685 -0.87051 -0.02634, the shift 0.01443 kJ/mol; 1558 of 2387 columns; 51.8 s
+104: the third 0.00008 0.00048 -0.00041, wider -0.00006 0.00036 -0.00041, the shift -0.00014 kJ/mol; 1578 of 2420 columns; 45.7 s

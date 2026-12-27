@@ -92,8 +92,8 @@ in the narrower space alone says nothing of the wider one.
 
 FN2 and FN3 were foretold from eight pairs that a published program had solved on trial. The kernel's own eight are
 within 0.002 of them. **Eight pairs were too few to foretell FN3**: over 168 the shift is deeper than foretold under
-2.75 Å and less than half as large from 3.1 to 4.2. Times are a processor's, on 4 processors under other work at a load
-of 4 to 5.
+2.75 Å and less than half as large from 3.1 to 4.2. Times are a processor's, on 4 processors under other work at a
+load of 4 to 5.
 
 ## The planted faults
 
@@ -119,10 +119,12 @@ brief's bar is the step's, and a way now has N2's, 2e-3.
 
 ## What this tier owes upward
 
-- **To the law's map**, the shift of every row by the three numbers, beside its limit's: the law's next edition
-  takes it. From 3.1 to 3.7 Å the three numbers leave 0.014 of it.
+- **To the law's map**, the shift of every row by the three numbers, beside its limit's: the law's next edition takes
+  it. From 3.1 to 3.7 Å the three numbers leave 0.014 of it.
 - **The costs** by five processes on a quiet machine, and a test that meets code 13.
 
 ## What is not claimed
 
-The step past aug-cc-pVTZ, quadruples and a third's step in the wider space. No liquid is walked here.
+The step past aug-cc-pVTZ, quadruples and a third's step in the wider space. No liquid is walked here. The module
+holds the factor of the motion between two f shells that `S4L_RESULTS.md` names, and the step's share of it is not
+sized.

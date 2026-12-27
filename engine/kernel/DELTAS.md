@@ -66,7 +66,7 @@ kJ/mol off the energy, and the walk does not hold it. The same programs walk a p
 0.004, and its published density is 0.997. So 3.5% is left to the law.
 
 **What closes it, on trial.** The pairs' limit is the largest piece. Put right by W11, it takes the slab from 1.023 ±
-0.002 to 0.998 ± 0.001 g/cm³. With every piece of W6 to W15 laid, ten walks read 1.010 ± 0.001 g/cm³ and −45.04 ± 0.02
+0.002 to 0.998 ± 0.001 g/cm³. With every piece of W6 to W15 laid, ten walks read 1.010 ± 0.001 g/cm³ and −45.05 ± 0.02
 kJ/mol. Two things are not counted in that. A slab this thin reads 0.3 to 0.6% under the bulk. The nuclei's motion
 takes 1.0 to 1.5% off, by a published model of water made to be walked with it. No piece moves toward measured water,
 and none of them walks in the kernel before the law's next edition.

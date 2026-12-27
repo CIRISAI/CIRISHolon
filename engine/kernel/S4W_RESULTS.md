@@ -98,4 +98,6 @@ modules and the fragments. `scripts4w.mjs` is what the three hosts share, and `s
 ## What is not claimed
 
 The third past CCSD(T), CCSD(T)'s limit and a triple's answer by its arms are not here. The rule's 3/4 is declared.
-The ring's two corrections are not added to one another. No constant of liquid water or ice is read.
+The ring's two corrections are not added to one another. No constant of liquid water or ice is read. The wide module
+holds the factor of the motion between two f shells that `S4L_RESULTS.md` names, and a third's share of it is not
+sized.

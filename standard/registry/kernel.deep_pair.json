@@ -259,7 +259,7 @@
           "path": "engine/kernel/S4N_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "c269c0b060c96851b1a800f89966b787d497334f78673a3f3eeee4341d9fb73e"
+            "value": "68d22cd80c1cb78dbe94260dcef4cfa967971dfe86e65f39387f7d3f779d031f"
           },
           "quote": "the module is its pins, 114 fields a record"
         },
@@ -285,7 +285,7 @@
           "path": "engine/kernel/S4N_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "c269c0b060c96851b1a800f89966b787d497334f78673a3f3eeee4341d9fb73e"
+            "value": "68d22cd80c1cb78dbe94260dcef4cfa967971dfe86e65f39387f7d3f779d031f"
           },
           "quote": "the bond 1.7e-3 at the most, its triples 1.5e-4"
         },
@@ -311,7 +311,7 @@
           "path": "engine/kernel/S4N_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "c269c0b060c96851b1a800f89966b787d497334f78673a3f3eeee4341d9fb73e"
+            "value": "68d22cd80c1cb78dbe94260dcef4cfa967971dfe86e65f39387f7d3f779d031f"
           },
           "quote": "two waters 200 bohr apart hold a step of 7.1e-7"
         },
@@ -337,7 +337,7 @@
           "path": "engine/kernel/S4N_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "c269c0b060c96851b1a800f89966b787d497334f78673a3f3eeee4341d9fb73e"
+            "value": "68d22cd80c1cb78dbe94260dcef4cfa967971dfe86e65f39387f7d3f779d031f"
           },
           "quote": "0.0166 at the most in 144 pairs from 2.7 Å, bar 0.02"
         },
@@ -357,7 +357,7 @@
           "path": "engine/kernel/S4N_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "c269c0b060c96851b1a800f89966b787d497334f78673a3f3eeee4341d9fb73e"
+            "value": "68d22cd80c1cb78dbe94260dcef4cfa967971dfe86e65f39387f7d3f779d031f"
           },
           "quote": "**Every planted fault is caught**: 12 of 12, the text without a fault green."
         }

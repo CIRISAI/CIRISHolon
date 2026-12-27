@@ -267,7 +267,7 @@
           "path": "engine/kernel/S4W_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "ce873cf345894d6f617d46477669992318c38287a7bb58c0584ceb19fc12611f"
+            "value": "51d1389c948a1146687a6be240534558ebe3f335b13355fb0b415013ea2977a8"
           },
           "quote": "each module is its pins, 89 fields a record wide and 79 deep"
         },
@@ -293,7 +293,7 @@
           "path": "engine/kernel/S4W_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "ce873cf345894d6f617d46477669992318c38287a7bb58c0584ceb19fc12611f"
+            "value": "51d1389c948a1146687a6be240534558ebe3f335b13355fb0b415013ea2977a8"
           },
           "quote": "the ring 6.3e-5 apart by the field and 7.9e-5 by second order"
         },
@@ -319,7 +319,7 @@
           "path": "engine/kernel/S4W_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "ce873cf345894d6f617d46477669992318c38287a7bb58c0584ceb19fc12611f"
+            "value": "51d1389c948a1146687a6be240534558ebe3f335b13355fb0b415013ea2977a8"
           },
           "quote": "three waters 200 bohr apart hold 8.5e-8 wide and 2.5e-8 deep; a kept three in another order is 6.5e-5 off wide and 1.3e-9 deep"
         },
@@ -345,7 +345,7 @@
           "path": "engine/kernel/S4W_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "ce873cf345894d6f617d46477669992318c38287a7bb58c0584ceb19fc12611f"
+            "value": "51d1389c948a1146687a6be240534558ebe3f335b13355fb0b415013ea2977a8"
           },
           "quote": "the far third leaves 0.0254 rms of 274 triples, bar 0.05"
         },
@@ -365,7 +365,7 @@
           "path": "engine/kernel/S4W_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "ce873cf345894d6f617d46477669992318c38287a7bb58c0584ceb19fc12611f"
+            "value": "51d1389c948a1146687a6be240534558ebe3f335b13355fb0b415013ea2977a8"
           },
           "quote": "**Every planted fault is caught**: 14 of 14, the two texts without a fault green."
         }

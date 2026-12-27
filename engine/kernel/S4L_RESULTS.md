@@ -90,3 +90,9 @@ tree on 18 pairs against the next space, and over 30 kJ/mol it lies up to 0.9 lo
 **The rule puts a pair too deep.** On trial in aug-cc-pVQZ and aug-cc-pV5Z, 8 hydrogen bonds hold 0.19 kJ/mol less
 than the rule gives them in the mean, 0.42 at the most, and 13 pairs with no hydrogen bond 0.10, 0.27 at the most. The
 bond of the first table holds −20.86 there. The next space's tier puts the rule right (`DELTAS.md`, W11).
+
+**One factor is 1 where 3 is right.** It stands in the motion between two f shells of two nuclei, in the referee and
+in the text alike, so the bits agree. The next space's build found it. 19 pairs of the map are solved again with the
+right factor. Their limit moves by 0.003 kJ/mol at the most from 2.6 to 3.0 Å and by under 0.0001 from 3.2 Å on. Under
+2.5 Å it moves by 0.016 at the most, at a pair that holds +77. The solves stand on this module's digest, so it keeps
+its bytes.

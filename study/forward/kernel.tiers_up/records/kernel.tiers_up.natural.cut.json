@@ -1,0 +1,104 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.natural.cut",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T04:28:44+00:00",
+ "says": "The empty orbitals of a pair that hold under 2^-17 of an electron carry 0.030 to 0.102 kJ/mol of what CCSD(T) adds, as much as the wider space was asked for. So the kernel keeps every one.",
+ "about": {
+  "what": "model",
+  "name": "the empty orbitals that hold little, in a pair of waters"
+ },
+ "when": "The pairs are drawn from walks of the kernel's own liquid. Each is solved by CCSD(T) and by second order, each oxygen's inner pair held, the nuclei at rest, in aug-cc-pVTZ, declared. By second order 128 to 129 of the 174 hold more. The count is over three pairs, at 2.73, 2.80 and 3.93 Å. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4d7d69cb35ce915a97c71124fe932b3dcc326dcf64ac078d4f593199bb84ed82"
+    },
+    "at": "CIRISAI/CIRISHolon ae393a2502e8f15dca4164826a0a18c63888821a engine/kernel/S4N_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b64b6ba5c0d76ab05c9180f18304ab353687dc07dfdcd248cae72ed627262ae0"
+    },
+    "at": "CIRISAI/CIRISHolon ae393a2502e8f15dca4164826a0a18c63888821a engine/kernel/run4n.mjs"
+   },
+   "how": "the program that prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cc2ddd4617f84ffc15e90116fc738819ef1520db2880fe0fbbb937e56f2e4be5"
+    },
+    "at": "CIRISAI/CIRISHolon ae393a2502e8f15dca4164826a0a18c63888821a engine/kernel/s4n_runs/pairs_bars.jsonl"
+   },
+   "how": "the same pairs over a bar"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3f7a2d1855d90b2a45004222b4a1d64e1a77da1a22b45c96290b6c09de0bb9fe"
+    },
+    "at": "CIRISAI/CIRISHolon ae393a2502e8f15dca4164826a0a18c63888821a engine/kernel/s4n_runs/pairs_1of1.jsonl"
+   },
+   "how": "the pairs and their parts"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "682cf5048c3d038b40d495c5368a0f8961ed5321e5d553fd6c631a8c84288d46"
+    },
+    "at": "CIRISAI/CIRISHolon ae393a2502e8f15dca4164826a0a18c63888821a engine/kernel/kernel_s4n.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.natural.bits"
+   }
+  }
+ ],
+ "wrong_if": "run4n.mjs cut, run again on these pairs and bytes, reads under a quarter of this.",
+ "numbers": [
+  {
+   "name": "taken by the cut, at the least",
+   "value": "0.030",
+   "unit": "kJ/mol",
+   "out_of": "3"
+  },
+  {
+   "name": "at the most",
+   "value": "0.102",
+   "unit": "kJ/mol",
+   "out_of": "3"
+  },
+  {
+   "name": "empty orbitals",
+   "value": "174",
+   "unit": "orbitals"
+  }
+ ],
+ "native": {
+  "id": "NATURAL.md, section 2",
+  "label": "the cut"
+ }
+}

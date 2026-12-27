@@ -1,0 +1,113 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.natural.shift",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T04:28:44+00:00",
+ "says": "The cube's law takes what CCSD(T) adds to a pair from the narrower space, and that word is 0.059 kJ/mol rms off the wider one. It binds a pair at 2.60 Å by 0.128 too little, and one at 3.93 Å by 0.096 too much.",
+ "about": {
+  "what": "model",
+  "name": "the pairs of the cube's law beside CCSD(T) in the wider space"
+ },
+ "when": "The pairs are drawn from walks of the kernel's own liquid. Each is solved by CCSD(T) and by second order, each oxygen's inner pair held, the nuclei at rest, in aug-cc-pVTZ, declared. The narrower space is aug-cc-pVDZ, each water in its own functions, as the law's map holds it. The count is over 12 pairs. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4d7d69cb35ce915a97c71124fe932b3dcc326dcf64ac078d4f593199bb84ed82"
+    },
+    "at": "CIRISAI/CIRISHolon ae393a2502e8f15dca4164826a0a18c63888821a engine/kernel/S4N_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b64b6ba5c0d76ab05c9180f18304ab353687dc07dfdcd248cae72ed627262ae0"
+    },
+    "at": "CIRISAI/CIRISHolon ae393a2502e8f15dca4164826a0a18c63888821a engine/kernel/run4n.mjs"
+   },
+   "how": "the program that prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3f7a2d1855d90b2a45004222b4a1d64e1a77da1a22b45c96290b6c09de0bb9fe"
+    },
+    "at": "CIRISAI/CIRISHolon ae393a2502e8f15dca4164826a0a18c63888821a engine/kernel/s4n_runs/pairs_1of1.jsonl"
+   },
+   "how": "the pairs and their parts"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "83db75407f377004e14a56d79d0ca4c7aaff136c93b081dc22b18bafdb941c69"
+    },
+    "at": "CIRISAI/CIRISHolon ae393a2502e8f15dca4164826a0a18c63888821a engine/kernel/s4n_runs/held.json"
+   },
+   "how": "the same pairs in the narrower space"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "682cf5048c3d038b40d495c5368a0f8961ed5321e5d553fd6c631a8c84288d46"
+    },
+    "at": "CIRISAI/CIRISHolon ae393a2502e8f15dca4164826a0a18c63888821a engine/kernel/kernel_s4n.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.natural.bits"
+   }
+  }
+ ],
+ "wrong_if": "run4n.mjs read, run again on more pairs of the liquid, reads twice this shift or a shift of the other sign near and far.",
+ "numbers": [
+  {
+   "name": "the shift, rms",
+   "value": "0.059",
+   "unit": "kJ/mol",
+   "out_of": "12"
+  },
+  {
+   "name": "too little at the nearest pair",
+   "value": "0.128",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "its oxygens apart",
+   "value": "2.60",
+   "unit": "Å"
+  },
+  {
+   "name": "too much at the farthest",
+   "value": "0.096",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "its oxygens apart, the farthest",
+   "value": "3.93",
+   "unit": "Å"
+  }
+ ],
+ "native": {
+  "id": "NATURAL.md, FN3",
+  "label": "the shift"
+ }
+}

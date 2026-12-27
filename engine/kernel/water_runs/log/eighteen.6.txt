@@ -10,3 +10,15 @@
 100090: the third -3.60473 -3.48117 -0.12356, wider -3.62845 -3.50742 -0.12104, the shift -0.02183 kJ/mol; 1545 of 2389 columns; 50.6 s
 102655: the third -3.09743 -3.20248 0.10505, wider -3.13952 -3.24247 0.10295, the shift -0.04367 kJ/mol; 1543 of 2390 columns; 52.1 s
 101555: the third -0.41008 -0.36863 -0.04145, wider -0.44476 -0.38952 -0.05524, the shift -0.04503 kJ/mol; 1560 of 2410 columns; 45.7 s
+101478: the third 0.21794 0.20174 0.01620, wider 0.21258 0.19838 0.01420, the shift -0.00687 kJ/mol; 1569 of 2449 columns; 49.7 s
+101832: the third -1.62639 -1.59087 -0.03552, wider -1.66176 -1.61848 -0.04328, the shift -0.04120 kJ/mol; 1555 of 2422 columns; 49.2 s
+101776: the third -2.43725 -2.43422 -0.00303, wider -2.48041 -2.44806 -0.03235, the shift -0.06514 kJ/mol; 1557 of 2379 columns; 51.1 s
+101059: the third -4.61967 -4.52769 -0.09197, wider -4.58819 -4.49181 -0.09638, the shift 0.02817 kJ/mol; 1547 of 2422 columns; 49.7 s
+101933: the third 0.35038 0.35162 -0.00124, wider 0.34924 0.35693 -0.00770, the shift -0.00599 kJ/mol; 1566 of 2401 columns; 47.2 s
+102732: the third -3.28619 -3.24008 -0.04612, wider -3.31483 -3.26474 -0.05009, the shift -0.03161 kJ/mol; 1545 of 2429 columns; 50.7 s
+101678: the third -2.05706 -1.95231 -0.10474, wider -2.07833 -1.97425 -0.10408, the shift -0.02077 kJ/mol; 1545 of 2372 columns; 51.2 s
+101260: the third -2.53014 -2.86298 0.33284, wider -2.54106 -2.91991 0.37886, the shift 0.02359 kJ/mol; 1529 of 2349 columns; 50.6 s
+100002: the third -3.26426 -3.19186 -0.07240, wider -3.32475 -3.25421 -0.07054, the shift -0.05909 kJ/mol; 1556 of 2394 columns; 54.4 s
+100511: the third 4.72524 5.06457 -0.33933, wider 4.68455 5.10250 -0.41796, the shift -0.09966 kJ/mol; 1546 of 2396 columns; 52.1 s
+103014: the third -1.67668 -1.67516 -0.00152, wider -1.69645 -1.68738 -0.00907, the shift -0.02544 kJ/mol; 1540 of 2415 columns; 51.0 s
+100443: the third -0.88279 -0.94028 0.05748, wider -0.84065 -0.94102 0.10037, the shift 0.07430 kJ/mol; 1538 of 2392 columns; 52.0 s

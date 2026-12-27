@@ -1,2 +1,4 @@
 3: -3.28807 -3.26670 -3.20944 -3.23520; CCSD past second order 0.05727, the triples past CCSD -0.02576 kJ/mol; 237.1 s
 7: -1.24127 -1.30862 -1.32243 -1.36329; CCSD past second order -0.01381, the triples past CCSD -0.04085 kJ/mol; 246.5 s
+11: -3.49479 -3.51682 -3.49076 -3.51979; CCSD past second order 0.02606, the triples past CCSD -0.02903 kJ/mol; 249.0 s
+15: -1.62876 -1.61185 -1.58344 -1.59262; CCSD past second order 0.02841, the triples past CCSD -0.00919 kJ/mol; 292.0 s

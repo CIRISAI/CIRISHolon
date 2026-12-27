@@ -68,8 +68,8 @@ trial at 290 K. The surface's tension needs a call of its own, two passes at a s
   the centre of mass by MOLTYPE5's masses; `F` is its sites' force along `z`, and `w` the wall's part, as the pass
   forms it. The sums gain `M·V²/100`, `Z·(F − w)`, `w` at the floor, `−w` at the ceiling, and `Z·w`. `v_reset`,
   `v_sum(i)`, `v_count` and `v_digest` clear and read them. With no molecule nothing is stepped and nothing booked.
-  The walls' pressure is `(s2 + s3)/(2·side²·count)`, the molecules' `(s0 + s1)/(side²·a·count)`, its arm `a =
-  −2·s4/(s2 + s3)`.
+  The walls' pressure is `(s2 + s3)/(2·side²·count)`, the molecules' `(s0 + s1)/(side²·a·count)`, its arm
+  `a = −2·s4/(s2 + s3)`.
 - **B3, the handing.** `f_law(kIce, kLiq, kVap, cIce, cLiq, cVap) → i32`, W/m/K and J/kg/K. Code 6 refuses it unless
   each is above 0.0 and under 1.0e6, and code 7 `f_begin` before it, after code 1, no sheet. A refused call leaves the
   six as they stood, and `f_begin` keeps them. No typed one is left; the guards' heat is `cLiq`. The conductivities
@@ -89,7 +89,8 @@ trial at 290 K. The surface's tension needs a call of its own, two passes at a s
 - **W2, the slabs**: `k_column(5, side*, rise*, 25.0)`, 10 ps at 330 K, 20 at 250, 265, 280 or 295 K, 200 read.
 - **W3, the vapour's `κ`**: `k_column(3, 60.0, 40.0, 20.0)`, 15 ps under the bath at 410 K, which boils the column,
   then R4's zones, 25 Å deep, at 500 and 320 K, 25 ps, 360 read.
-- **W4, ice's growth**: R1's column at `side*`, 100, 160 and 220 K, 10 ps and 20 read, the cells' spacing.
+- **W4, ice's growth**: R1's column at `side*`, 100, 160 and 220 K, 10 ps and 20 read, the cells' spacing. A law whose
+  ice melts far over 220 K names two places more, `ice.warm`: the unit `W4:warm`, read with these three.
 - **The join.** `press5v.mjs readings` takes these files, the row's `row.json` and its `R1.json`, and writes the one
   file of readings that the builder takes. It refuses where a unit or a number of the row is missing, or where the row
   was read under another law. `--join 250,265` names the slabs that join the fit.
@@ -100,15 +101,24 @@ trial at 290 K. The surface's tension needs a call of its own, two passes at a s
   one dome: from `T_m` to the critical point no density between the vapour and the liquid stands better than the two.
   The line is where two densities have one pressure and one Gibbs energy. A slab marked `join` adds its pressure at
   its liquid's density and the equal Gibbs energies. The builder draws the readings again within their errors 20
-  times, and the spread is each number's error.
-  A liquid that reaches from under its ice's melting to past twice that needs more: law 5's does. Then `fit_wide` tries
-  three wider forms, of 50, 55 and 80 terms `n_ijc δ^i τ^j exp(−δ^c)`, each with sixteen ridges and four smoothings
-  over the critical point, and takes the one that gives each reading best from all the others.
+  times, and the spread is each number's error. A liquid that reaches from under its ice's melting to past twice that
+  needs more: law 5's does. Then `fit_wide` tries three wider forms, of 50, 55 and 80 terms `n_ijc δ^i τ^j exp(−δ^c)`,
+  each with sixteen ridges and four smoothings over the critical point, and takes the one that gives each reading best
+  from all the others. No reading stands between steam and the liquid, and there a form of many numbers goes where its
+  two ends send it: on law 7's readings the best one's steam climbs to 776 MPa at 300 K before it falls. So the
+  smoothing's rows, the fourth difference of `p/(ρ_1 R T)` on steps of 0.2 of `δ` from 0.4 to 2.4, stand under the
+  critical point too, at eight temperatures by equal ratios from `T0` to the coldest reading's, each 0 within 1, the
+  push of a gas at `ρ_1`. The loop is bounded and its shape is free. A form is turned away where steam's branch ends
+  over the critical pressure, or where one of the sheet's own numbers cannot be formed. Where the readings hold what
+  the nuclei's counts add (`COUNTED.md`), those terms stand in the fluid with their own numbers, the form's are fitted
+  to what they leave of each reading, and the form that the readings name is tried first.
 - **B7, ice.** `g = e + c·(T − T_m) − T·(s + c·ln(T/T_m)) + v·(1 + b·(T − 60))·(p − p²/2K)`. R2's two warmest give `e`
   and `c`. R1 gives `v` and `K`, 0.909 g/cm³ at 60 K and 13.4 ± 0.9 GPa by its finished file. Its spacings fall by
   `r`, 0.95, of what its sides are strained by; its energies' curve `M` a volume then gives `K = 2M/(3(2 − r))`. W4
-  gives `b`, for at a held side the rise takes `1 + r` of the free growth. The tie gives `s`: at `T_m` ice has the
-  Gibbs energy of the fluid's line, so the triple point is `T_m` and the line's pressure there.
+  gives `b`, for at a held side the rise takes `1 + r` of the free growth. A crystal near its melting is softer than
+  one at 60 K. Where the row holds an ice walked at 240 K (`FINE.md`, `R1w`), its density with nothing pushing on its
+  sides sets the part of a free growth that the rises take, and `K` is the one read there. The tie gives `s`: at `T_m`
+  ice has the Gibbs energy of the fluid's line, so the triple point is `T_m` and the line's pressure there.
 - **B8, the sheet.** `sheet5v.rs`, an example of the referee, takes one JSON of readings, whose shape stands at its
   head, and writes `sheet5v.bin` in HSHEET05 and `sheet5v.json`, the water's own numbers and the flow's six in
   `f_law`'s order. `water5/fluid5v.rs` holds B6 to B8. It stands on the standard library alone and has its own `ln`,
@@ -121,14 +131,14 @@ trial at 290 K. The surface's tension needs a call of its own, two passes at a s
   of 1.09 from 1e-8 g/cm³, from 0.03 g/cm³ on steps of half the density's root (kg/m³), the liquid and the one fluid
   on steps of 0.0055 g/cm³, ice on 4 columns. Over 310 K of `T0` the steps of density shrink as its root. Between the
   readings lies the function. Between the nodes lies the reader's own element, and under the dome the lever's rule. A
-  sheet has 29,000 to 53,000 nodes of the 65,536 the memory holds; its elements' middles are within 0.12 K,
-  and within 0.17 K at twice the `T0`.
+  sheet has 29,000 to 53,000 nodes of the 65,536 the memory holds; its elements' middles are within 0.12 K, and within
+  0.17 K at twice the `T0`.
 - **The coldest row** is 200 K under law 3 and four fifths of `T_m` under another. It stands higher where steam on its
   line is thinner than 1e-7 kg/m³: the reader holds a place within 1e-14 of an element's width, and there it takes ice
   for steam with ice. A water whose liquid stands better than its ice under `T_m` is refused by name.
 - **Its gate** is `sheetgate5v.mjs`: V3, the join, and V4 on six waters, ice denser, lighter, and denser then lighter
   under pressure, a liquid with a place at one atmosphere, a water of twice the `T0`, and law 3's by its readings on
-  trial; V5 on the last; `--water DIR` holds a sheet of the walk to V4 and V5; `--plants` runs thirteen faults.
+  trial; V5 on the last; `--water DIR` holds a sheet of the walk to V4 and V5; `--plants` runs fifteen faults.
 
 ## 5. Done when
 
@@ -136,14 +146,15 @@ trial at 290 K. The surface's tension needs a call of its own, two passes at a s
 |---|---|
 | V0, V1 the referee, bits | the sum over molecules is the referee's own sum over pairs within 1e-10; the module equals the pins at every record; the law's scripts leave their own pins here, and with the six typed numbers handed the flow's leave S5f's |
 | V2 the book | over 400 steps with no bath the gate's own `Σ M Z V` moves by the step times the book's sums, within 1e-10 of what moved; every refusal; no imports; `v_steps` at most 1.02 of `k_steps`, the median of five processes |
-| V3 the builder | from the exact readings of a function of B6's form it gives that function's line back within 1%, and with the readings' scatter within 7% rms over 20 sets and the line; the join gives a known water's readings back within 1e-9 |
+| V3 the builder | from the exact readings of a function of B6's form it gives that function's line back within 1%, and with the readings' scatter within 7% rms over 20 sets and the line; the join gives a known water's readings back within 1e-9, and once more with an ice walked near its melting; a wider form, from places read as a law's whole pass reads them, gives the line back within 2% and holds under a gas's push at `ρ_1` between steam and the liquid |
 | V4 the sheet | `p_boot` returns the count of elements; `PHASES.md`'s P3 (b) and (c) on this file; each fluid node is the function's within 1e-12; a line's two Gibbs energies equal within 1e-9 `RT`; the elements' middles within 0.12 K, as the published sheet's are, the bar with `T0` over 310 K |
 | V5 the flow on it | in the cube's box, 5 composites a side, a pool of law 3's water at 265 K under 3 MPa turns all to ice from five faces 20 K under `T_m`, and over a floor at 300 K its top boils; in a box a fiftieth as large the floor's layer boils; composites that hold two phases stand within 0.2 K of the functions' lines; no read leaves the sheet; the five ledgers are 0 at every record |
 
 **Planted faults**, one edit each: the speeds left out; the oxygen's height for the centre of mass's; one wall
 dropped; the walls' part left in the second sum; the book not cleared; the sums before the step; `kIce` for `kLiq`;
-law 3 not laid; a box's density over its whole length; a node 1% off in pressure; a line's two Gibbs energies apart.
-`plants5v.mjs` holds the first nine and four more, `sheetgate5v.mjs --plants` the last two and eleven more.
+law 3 not laid; a box's density over its whole length; a node 1% off in pressure; a line's two Gibbs energies apart;
+the loop held by nothing; warm ice's growth and stiffness by the cold crystal's. `plants5v.mjs` holds the first nine
+and four more, `sheetgate5v.mjs --plants` the last four and eleven more.
 
 ## 6. First measurements
 
@@ -161,6 +172,7 @@ molecule, its classical atoms. No box's size is varied. 5 K in `T_m` are three t
 ## 7. Tasks
 
 1. The referee, the fragment, the fork, the gate with its faults. 2. The builder, the join, the sheet and the flow on
-it. These two are built, and `S5V_RESULTS.md` holds what their tests read. 3. W1 to W4 under the joined law, after the
-row's R1 to R7 under it. 4. The sheet from them, its numbers in `S5V_RESULTS.md`, the credits in `PRIOR_ART.md`, the
-statements. 5. The research lead's choice: which sheet the page's cube stands on, and under what medium.
+   it. These two are built, and `S5V_RESULTS.md` holds what their tests read. 3. W1 to W4 under the joined law, after
+   the row's R1 to R7 under it. 4. The sheet from them, its numbers in `S5V_RESULTS.md`, the credits in
+   `PRIOR_ART.md`, the statements. 5. The research lead's choice: which sheet the page's cube stands on, and under
+   what medium.

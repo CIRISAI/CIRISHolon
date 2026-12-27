@@ -1772,7 +1772,10 @@ The kernel solves three waters at once and reads what the third adds to their pa
 It counts the nuclei's motion on its own walk (S5n) and lays the cube's sheet from a walk of its own water (S5v). It
 solves molecules, pairs and triples in wider spaces, to their limit and by CCSD(T) (S4b, S4l, S4d, S4w, S4n, S4h), and
 forms what pulls a molecule's arms from such solves (S4r). Its seventh law walks on them with the whole liquid
-answering (S5u, S5s), and that liquid at 300 K, its nuclei classical, stands 1.0% over real water.
+answering (S5u, S5s), and a thin slab of that liquid at 300 K, its nuclei classical, stands 0.9% over real water. The
+cube's sheet is laid from it twice, classical and with the nuclei's motion counted: 1.012 and 0.992 g/cm³ at 300 K and
+one atmosphere, where real water has 0.997 (`engine/kernel/S5V_RESULTS.md`, `engine/kernel/COUNTED_RESULTS.md`). The
+count takes more than path integrals take of a published water, and a ring of copies is owed.
 `engine/kernel/DELTAS.md` lists each difference of that water from real water, with the wire that closes it. The six
 constants of the cube's clock are read on record 3's grown law (`engine/kernel/briefs/ROW.md`,
 `engine/kernel/ROW_RESULTS.md`), five with every bar held: its ice and its liquid balance at 244.0 ± 0.5 K, and its

@@ -255,9 +255,10 @@ its scenes are the four; its waves swing and do not overturn. Under the weight o
    electrons (`EXACT.md`; `engine/kernel/S4E_RESULTS.md`) and of two molecules at once (`PAIR.md`;
    `engine/kernel/S4P_RESULTS.md`); three molecules by coupled cluster (`THIRD.md`; `engine/kernel/S4T_RESULTS.md`);
    one, two and three in wider spaces (`WIDE.md`, `LIMIT.md`, `ARMS.md`, `DEEP.md`, `NATURAL.md`, `NEXT.md`); and what
-   pulls a molecule's arms (`PULLS.md`). What is left beside real water, and the wire that closes it, stands in
-   `engine/kernel/DELTAS.md`. The bench of item 6 under record 3 is `ROW.md`, and its six constants are read
-   (`engine/kernel/ROW_RESULTS.md`), five with every bar held.
+   pulls a molecule's arms (`PULLS.md`). Law 7 has its own row and the cube's own sheet, classical and in counts
+   (`engine/kernel/S5V_RESULTS.md`, `engine/kernel/COUNTED_RESULTS.md`). What is left beside real water, and the wire
+   that closes it, stands in `engine/kernel/DELTAS.md`. The bench of item 6 under record 3 is `ROW.md`, and its six
+   constants are read (`engine/kernel/ROW_RESULTS.md`), five with every bar held.
 
 **The page runs the kernel.** `docs/water-cube/` was published on the research lead's word of 2026-12-23 on a
 JavaScript prototype of items 1 and 2, ahead of the queue. Since item 3 the page's water is the kernel's: the flow's

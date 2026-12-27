@@ -180,8 +180,13 @@ E = ½ Σ_i [ F_iᵀ C F_i − Σ_j φ_ijᵀ (C − D) φ_ij ]
   `--slab`, `--cold`, `--wall`. `walk5s.mjs` walks one slab in a bath and pools the walks of a group. `virial5s.mjs`
   reads steam's second virial coefficient. `row5s.mjs` is `row5u.mjs` under law 7 with the same verbs, `fold DIR`
   among them, so that `press5v.mjs`, `build_s5n.sh` and the rest of `RUNS.md` take it by `--law`; `pass --only u,u`
-  runs the named units alone. Its boxes are `s5s_runs/press/places5s.json`. A box whose cells rise under 0.33 of its
-  side, where ice's rows touch, is laid at that, and its walls are let in to its height over 4 ps at 500 K.
+  runs the named units alone. Its boxes are `s5s_runs/press/places5s.json`. `R1w` is ice where it meets water: a
+  column of 5 cells and one of 10 at each of the sides 21.9, 22.2, 22.5, 22.8 and 23.1 Å, 10 ps at 100 K, 10 at 240 K
+  and 40 read. A block's push on the sides is `(2·R·T − dE/dln(side))/2v` a molecule, by the pass on two columns whose
+  sides are 0.2% off, `T` the places' own. The two heights' free ends hold as many molecules, so twice the taller
+  one's push less the other's is the inside's. The verb `R1w` puts the ten together: the side where nothing pushes,
+  the density and the stiffness there. A box whose cells rise under 0.33 of its side, where ice's rows touch, is laid
+  at that, and its walls are let in to its height over 4 ps at 500 K.
 
 ## 5. Done when
 | test | green iff |

@@ -145,6 +145,105 @@ async function lattice(unit) {
   console.log(text);
 }
 
+// ---- R1w:<side>[:cells] -------------------------------------------------------------------------------------------
+// Ice where it meets water. R1's crystal at 60 K stands almost at rest; on its way to its melting a law's ice grows
+// and softens, and its springs with it. Here the sides are held at WET.T, and the push on them stands in the place of
+// R1's energy: two thirds of the heat of the molecules' travel, less the slope of the energy by a spread of the two
+// sides with the heights held and each water carried whole, over twice the volume. A column of twice the cells at
+// each side reads how much the two free ends pull
+export const WET = { T: 240.0, sides: ['21.9', '22.2', '22.5', '22.8', '23.1'], ps: [10, 10, 40], every: 5,
+  spread: 0.002, also: [0.625, 1.125] };
+const WETS = [...WET.sides, ...WET.sides.map((s) => `${s}:10`)];
+const HEAVY = 18.015 * 1.66053907, MPA = 1660.53906717, GAS = 0.0083144626;   // u Å³, kJ/mol/Å³ in MPa, kJ/mol/K
+async function wet(name) {
+  const U = await import('./grow5u.mjs'), [width, nz = 5] = name.split(':').map(Number), unit = `R1w:${name}`;
+  const c = new Own(), t0 = cpu(), up = (width * Math.sqrt(3)) / 5.0, { X } = c, nb = readsOf(WET.ps[2]);
+  const beside = [-WET.spread, WET.spread].map((s) => {
+    const o = new Own();
+    o.lay(nz, width * (1.0 + s), up);
+    return [s, o.m];
+  });
+  c.lay(nz, width, up);
+  const stand = () => new Float64Array(c.m.u8.slice(F.R5, F.R5 + (72 * c.n)).buffer);
+  // the energy's slope by the logarithm of the two sides, a molecule's
+  const slope = () => {
+    const r = stand();
+    const [lo, hi] = beside.map(([s, m]) => {
+      const at = r.map((x, i) => (i % 3 === 2 ? x : x + (s * r[(9 * Math.floor(i / 9)) + (i % 3)])));
+      m.u8.set(new Uint8Array(at.buffer), F.R5);
+      return U.passAt(m).X.m_e_pot() / c.n;
+    });
+    return (hi - lo) / (2.0 * WET.spread);
+  };
+  // the heat of the places: a third of the way from the half steps' to the looks' own (RUNS.md, choice 7)
+  const drawn = () => (X.m_temp() * (2.0 + ((X.m_e_test() - X.m_e_pot()) / X.m_e_kin()))) / 3.0;
+  at(c, 100.0, WET.ps[0]); at(c, WET.T, WET.ps[1]); c.bath(1, WET.T); c.hear(nb, WET.also);
+  const blocks = Array.from({ length: nb }, () => {
+    const s = [0, 0, 0, 0], g = [], rounds = BLOCK / EVERY;
+    for (let r = 1; r <= rounds; r++) {
+      if (c.ear) c.ear.walk((n) => c.step(n), EVERY); else c.step(EVERY);
+      c.steps += EVERY;
+      [c.E() / c.n, X.m_temp(), drawn(), U.cellOf({ r: stand() }, nz)].forEach((x, i) => { s[i] += x / rounds; });
+      if (r % WET.every === 0) g.push(slope());
+    }
+    const [e, t, places, gap] = s, v = (width * width * gap) / 120.0;
+    return { e, t, places, gap, push: (((2.0 * GAS * places) - mean(g)) / (2.0 * v)) * MPA };
+  });
+  const of = (k) => [mean(blocks.map((b) => b[k])), err(blocks.map((b) => b[k]))];
+  const row = { side: width, cells: nz, t: of('t')[0], places: of('places')[0], e: of('e'), gap: of('gap'),
+    push: of('push'), blocks };
+  if (c.ear) {
+    row.counted = c.heard(`${unit} Å`, () => ({ of: 'ice', T: WET.T, side: width, rise: row.gap,
+      v: (width * width * row.gap[0]) / 120 }));
+  }
+  fs.mkdirSync(ROW, { recursive: true });
+  fs.writeFileSync(fileOf(ROW, unit), `${JSON.stringify({ unit, kernel_sha256: await shaOf(), law: c.law,
+    scale: SCALE, clock: CLOCK, own: c.own, row, ...c.seal() })}\n`);
+  const text = `${unit} Å, ${c.n} molecules at ${fx(row.t, 1)} K, their places at ${fx(row.places, 1)} K: they push `
+    + `the sides with ${fx(row.push[0], 0)} ± ${fx(row.push[1], 0)} MPa, the cells inside ${fx(row.gap[0], 4)} ± `
+    + `${fx(row.gap[1], 4)} Å apart\n${unit}: ${c.steps} steps of ${1000 * CLOCK.tau} fs, `
+    + `${fx((cpu() - t0) / c.steps, 2)} ms of processor a step`;
+  fs.writeFileSync(fileOf(ROW, unit).replace(/json$/, 'txt'), `${text}\n`);
+  console.log(text);
+}
+
+// R1w over the files of its sides, each in two heights: the side where nothing pushes, the crystal's density there
+// and its stiffness. Two sides wider by x lose M·x of their push and the volume grows by (2 - r)·x, r the cells' own
+// fall: an even solid's K is then 2M/(3(2 - r)). Each number's error is the root of the squares of what each
+// reading's error moves it by
+export function wetIce(rows, talls) {
+  const x = rows.map((q) => Math.log(q.side)), n = rows.length, all = [...rows, ...talls];
+  const read = [...all.map((q) => q.push), ...all.map((q) => q.gap)], w = all.map((q) => q.gap[1] ** -2);
+  const of = (v) => {
+    // the ends hold as many molecules in the two columns: twice the tall one's push less the short one's has none
+    const push = K.parabola(x, rows.map((_, i) => (2.0 * v[n + i]) - v[i])), wide = v.slice(2 * n);
+    const gap = K.parabola(x, rows.map((_, i) => Math.log(((w[i] * wide[i]) + (w[n + i] * wide[n + i]))
+      / (w[i] + w[n + i]))));
+    let at = mean(x);
+    for (let i = 0; i < 40; i++) at -= push.at(at) / push.slope(at);
+    return { side: Math.exp(at), rho: (120.0 * HEAVY) / Math.exp((2.0 * at) + gap.at(at)),
+      ends: 2.0 * mean(rows.map((_, i) => v[i] - v[n + i])),
+      K: (-2e-3 * push.slope(at)) / (3.0 * (2.0 + gap.slope(at))), rise: Math.exp(gap.at(at)) };
+  };
+  const own = of(read.map((q) => q[0]));
+  const moved = read.map((q, k) => of(read.map((w, i) => w[0] + (i === k ? w[1] : 0.0))));
+  return Object.fromEntries(Object.entries(own).map(([k, y]) => [k, [y, Math.hypot(...moved.map((m) => m[k] - y))]]));
+}
+async function wetLattice() {
+  for (const s of WETS) if (!fs.existsSync(fileOf(ROW, `R1w:${s}`))) await wet(s);
+  const all = WETS.map((s) => JSON.parse(fs.readFileSync(fileOf(ROW, `R1w:${s}`), 'utf8')));
+  const rows = all.map((q) => q.row), talls = rows.splice(WET.sides.length), { row, ...its } = all[0];
+  const ice = wetIce(rows, talls);
+  const told = ([y, dy], k) => `${fx(y, k)} ± ${fx(dy, k)}`, T = mean(rows.map((q) => q.places));
+  const text = `R1w at ${fx(T, 1)} K nothing pushes on the sides at ${told(ice.side, 3)} Å: the ice has `
+    + `${told(ice.rho, 4)} g/cm³ and ${told(ice.K, 2)} GPa; the free ends of ${120 * rows[0].cells} molecules push `
+    + `with ${told(ice.ends, 0)} MPa`;
+  fs.writeFileSync(fileOf(ROW, 'R1w'), `${JSON.stringify({ ...its, unit: 'R1w', T, ...ice, sides: rows, talls,
+    ...(COUNT ? { counted: [...rows, ...talls].map((q) => q.counted).filter(Boolean) } : {}) })}\n`);
+  fs.writeFileSync(fileOf(ROW, 'R1w').replace(/json$/, 'txt'), `${text}\n`);
+  console.log(text);
+}
+
 // ---- the row from the files ---------------------------------------------------------------------------------------
 async function read() {
   const get = (u) => {
@@ -260,8 +359,9 @@ async function pass() {
   const todo = [row('clock', false), ...SIDES.map((s) => row(`R1:${s.toFixed(1)}`, false)), row('R1', false),
     ...lays('R3').map((u) => row(u)), ...Object.keys(P.places).reverse().map((k) => walk(`W1:${k}`)),
     row('warm', false), ...P.slabs.map((t) => walk(`W2:${t}`, true)), ...lays('R2').map((u) => row(u)),
+    ...WETS.map((s) => row(`R1w:${s}`, false)), row('R1w', false),
     ...T_FRONT.map((t) => row(`R6:${t}`)), walk('W4', true), walk('W3'), row('R4'), row('R5')]
-    .filter((j) => !fs.existsSync(j.file) && (!ONLY || /^(clock|R1)/.test(j.u) || ONLY.has(j.u)));
+    .filter((j) => !fs.existsSync(j.file) && (!ONLY || /^(clock|R1)(:|$)/.test(j.u) || ONLY.has(j.u)));
   const busy = new Set(), log = (s) => console.log(`${new Date().toISOString().slice(11, 19)} ${s}`);
   const one = (j) => new Promise((ok) => {
     const p = spawn('nice', ['-n', flag('--nice', '5'), process.execPath, ...j.args], { detached: true,
@@ -275,9 +375,9 @@ async function pass() {
       ok();
     });
   });
-  const sides = (list) => list.some((u) => u.startsWith('R1:'));
+  const sides = (P, list) => list.some((u) => u.startsWith(`${P}:`));
   const ready = (j) => {
-    if (j.u === 'R1') return !sides([...busy]) && !sides(todo.map((q) => q.u));
+    if (j.u === 'R1' || j.u === 'R1w') return !sides(j.u, [...busy]) && !sides(j.u, todo.map((q) => q.u));
     return !busy.has('clock') && (!j.need || fs.existsSync(fileOf(ROW, 'R1')));
   };
   const worker = async () => {
@@ -309,16 +409,18 @@ if (isMe) {
   const VALUED = ['--out', '--scale', '--wasm', '--layings', '--fronts', '--press', '--places', '--nice',
     '--workers', '--only'];
   const named = argv.find((a, i) => !a.startsWith('--') && !VALUED.includes(argv[i - 1])) ?? '';
-  const VERBS = { list: () => UNITS.forEach(([u]) => console.log(u)), read, pass, test,
+  const VERBS = { list: () => [...UNITS.map(([u]) => u), 'R1w'].forEach((u) => console.log(u)), read, pass, test,
     fold: () => fold(resolve(argv[argv.indexOf('fold') + 1])),
     place: () => console.log(JSON.stringify(placeRead())) };
   if (VERBS[named]) await VERBS[named]();
   else if (named.startsWith('R1:')) await side(named.slice(3));
+  else if (named.startsWith('R1w:')) await wet(named.slice(4));
+  else if (named === 'R1w') await wetLattice();
   else {
     const run = UNITS.filter(([u]) => named && (u === named || u.startsWith(`${named}:`)));
     if (!run.length) {
-      console.log('usage: node row5s.mjs <clock | R1[:side] | R2[:5|:10[:k]] | R3[:5|:10[:k]] | warm | R4 | R5 | '
-        + 'R6[:T] | read | list | test | fold DIR | pass> [options]');
+      console.log('usage: node row5s.mjs <clock | R1[:side] | R1w[:side[:cells]] | R2[:5|:10[:k]] | R3[:5|:10[:k]] | '
+        + 'warm | R4 | R5 | R6[:T] | read | list | test | fold DIR | pass> [options]');
       process.exit(2);
     }
     for (const [u, f] of run) if (u === 'R1') await lattice(f); else if (u === 'clock') whole(f); else f();

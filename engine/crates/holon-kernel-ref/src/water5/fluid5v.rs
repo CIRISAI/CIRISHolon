@@ -21,6 +21,10 @@
 //! numbers hold. [`WIDE`] names the forms. [`fit_wide`] takes the form and the ridge by the error of each reading as
 //! the fit to all the others gives it, so the readings alone choose.
 //!
+//! **Terms with numbers of their own.** What the nuclei's counts add is a function of the same shape, and its numbers
+//! are known before the fit ([`Known`]). They stand in the fluid after the form's, and the form is fitted to what they
+//! leave of each reading.
+//!
 //! **The sheet.** A band between two rows holds a sequence of slots in the order of rising pressure: steam, the
 //! liquid, ice. A slot has the same number of columns on every row, so two bands meet node on node. A column past its
 //! slot's end on a row falls on the end's node, and a slot that closes on a row is one node there. Over the critical
@@ -190,6 +194,8 @@ pub fn terms(form: Form) -> Vec<Term> {
     }
     out
 }
+/// Terms that a fluid holds beside its form's, each with its number.
+pub type Known = [(Term, f64)];
 /// The most of `c`, and one more.
 const KINDS: usize = 3;
 
@@ -313,8 +319,10 @@ pub enum Reading {
 
 /// A reading as rows of the least squares: the weight of each term, and what is due, each over the reading's error. A
 /// density's error is the pressure that it moves by the stiffness of the function `now`, or of a gas.
-fn rows(readings: &[Reading], terms: &[Term], t0: f64, rg: f64, now: Option<&Fluid>) -> Vec<Vec<f64>> {
+/// What the `own` terms give stands on the side of what is due.
+fn rows(readings: &[Reading], form: &[Term], own: &Known, t0: f64, rg: f64, now: Option<&Fluid>) -> Vec<Vec<f64>> {
     let mut rows: Vec<Vec<f64>> = vec![];
+    let terms: Vec<Term> = form.iter().copied().chain(own.iter().map(|x| x.0)).collect();
     let near = |de: f64, c: usize| if c == 0 { 1.0 } else { exp(-pow(de, c)) };
     for q in readings {
         // `w` of the powers of `δ`, less `c δ^c` for the first, and of `τ`
@@ -357,20 +365,31 @@ fn rows(readings: &[Reading], terms: &[Term], t0: f64, rg: f64, now: Option<&Flu
             }
         }
     }
+    for r in rows.iter_mut().filter(|_| !own.is_empty()) {
+        let given: f64 = r[form.len()..terms.len()].iter().zip(own).map(|(w, x)| w * x.1).sum();
+        let due = r[terms.len()] - given;
+        r.truncate(form.len());
+        r.push(due);
+    }
     rows
+}
+/// The form with the numbers `n`, and the `own` terms after them.
+fn with_own(form: &[Term], n: Vec<f64>, own: &Known, t0: f64, rg: f64) -> Fluid {
+    let terms = form.iter().copied().chain(own.iter().map(|x| x.0)).collect();
+    Fluid { terms, n: n.into_iter().chain(own.iter().map(|x| x.1)).collect(), t0, rg }
 }
 
 /// The 20 numbers by least squares, each reading over its error. The fit is made four times, for the errors of the
 /// densities stand on the function's own stiffness, the first time on a gas's.
-pub fn fit(readings: &[Reading], t0: f64, rg: f64, ridge: f64) -> Res<Fluid> {
+pub fn fit(readings: &[Reading], own: &Known, t0: f64, rg: f64, ridge: f64) -> Res<Fluid> {
     let terms = terms(NARROW);
     let mut now: Option<Fluid> = None;
     for _ in 0..4 {
-        let rows = rows(readings, &terms, t0, rg, now.as_ref());
+        let rows = rows(readings, &terms, own, t0, rg, now.as_ref());
         if rows.len() < TERMS {
             return Err(format!("{} readings for the function's {TERMS} numbers", rows.len()));
         }
-        now = Some(Fluid { terms: terms.clone(), n: solve(rows, vec![], ridge).0, t0, rg });
+        now = Some(with_own(&terms, solve(rows, vec![], ridge).0, own, t0, rg));
     }
     Ok(now.unwrap())
 }
@@ -385,15 +404,15 @@ pub struct Judged {
     pub left_out: f64,
 }
 /// The error of the readings left out of a fit that stands.
-pub fn left_out(readings: &[Reading], f: &Fluid, ridge: f64) -> f64 {
-    solve(rows(readings, &f.terms, f.t0, f.rg, Some(f)), vec![], ridge).1
+pub fn left_out(readings: &[Reading], f: &Fluid, own: &Known, ridge: f64) -> f64 {
+    let form = &f.terms[..f.terms.len() - own.len()];
+    solve(rows(readings, form, own, f.t0, f.rg, Some(f)), vec![], ridge).1
 }
-/// How smooth a fluid is where it is one: rows that hold the fourth difference of `p/(ρ_1 R T)`, on steps of 0.2 of
-/// `δ`, to 0 within `by`. They stand from `δ` 0.4 to 2.4 and from `T0` to 1.25 of it. A loop that a reading's scatter
-/// makes over the critical point is a wave between the readings, and only these rows see it.
-fn smooth(terms: &[Term], by: f64) -> Vec<Vec<f64>> {
+/// How smooth a fluid is: rows that hold the fourth difference of `p/(ρ_1 R T)`, on steps of 0.2 of `δ`, to 0 within
+/// `by`. They stand from `δ` 0.4 to 2.4 at the temperatures `T0/τ`, `τ` in `at`.
+fn smooth(terms: &[Term], at: &[f64], by: f64) -> Vec<Vec<f64>> {
     let mut rows = vec![];
-    for ta in [1.0, 1.0 / 1.05, 1.0 / 1.12, 1.0 / 1.25] {
+    for &ta in at {
         for k in 0..11 {
             let mid = 0.4 + 0.2 * k as f64;
             let one = |&(i, j, c): &Term| {
@@ -409,24 +428,44 @@ fn smooth(terms: &[Term], by: f64) -> Vec<Vec<f64>> {
     }
     rows
 }
-/// The wider forms, each with three ridges a decade from 1e-7 to 1e-2, with no smoothness asked and with three, the
-/// least error of the readings left out first.
-pub fn fit_wide(readings: &[Reading], t0: f64, rg: f64) -> Vec<Judged> {
+/// Where a fluid is one, from `T0` to 1.25 of it: a loop that a reading's scatter makes over the critical point is a
+/// wave between the readings, and only these rows see it.
+const ONE: [f64; 4] = [1.0, 1.0 / 1.05, 1.0 / 1.12, 1.0 / 1.25];
+/// Under the critical point no reading stands between steam and the liquid, and a form of many numbers goes there where
+/// its two ends send it: steam's branch climbs past the critical pressure, or the liquid's falls without an end. The
+/// difference is held there too, within the push of a gas at `ρ_1`: that bounds the loop and leaves its shape free.
+const LOOP: f64 = 1.0;
+/// Eight temperatures by equal ratios from `T0` down to the coldest reading's, as `τ`.
+fn under(readings: &[Reading], t0: f64) -> Vec<f64> {
+    let of = |q: &Reading| match *q {
+        Reading::Pressure { t, .. } | Reading::Energy { t, .. } | Reading::Balance { t, .. } => t,
+        Reading::Virial { .. } => t0,
+    };
+    let down = ln(t0 / readings.iter().map(of).fold(t0, f64::min));
+    (1..=8).map(|k| exp(down * k as f64 / 8.0)).collect()
+}
+/// The wider forms, each with three ridges a decade from 1e-7 to 1e-2, with no smoothness asked over the critical point
+/// and with three, the loop held under it, the least error of the readings left out first.
+pub fn fit_wide(readings: &[Reading], own: &Known, t0: f64, rg: f64) -> Vec<Judged> {
     // the stiffness that turns a density's error into a pressure's is one function's for every form
     let first = terms(WIDE[0]);
     let mut now: Option<Fluid> = None;
     for _ in 0..4 {
-        let n = solve(rows(readings, &first, t0, rg, now.as_ref()), vec![], 1e-3).0;
-        now = Some(Fluid { terms: first.clone(), n, t0, rg });
+        let n = solve(rows(readings, &first, own, t0, rg, now.as_ref()), vec![], 1e-3).0;
+        now = Some(with_own(&first, n, own, t0, rg));
     }
     let mut out = vec![];
+    let cold = under(readings, t0);
     for terms in WIDE.map(terms) {
-        let rows = rows(readings, &terms, t0, rg, now.as_ref());
+        let rows = rows(readings, &terms, own, t0, rg, now.as_ref());
         for by in [0.0, 0.1, 0.03, 0.01] {
-            let more = if by > 0.0 { smooth(&terms, by) } else { vec![] };
+            let mut more = smooth(&terms, &cold, LOOP);
+            if by > 0.0 {
+                more.extend(smooth(&terms, &ONE, by));
+            }
             for ridge in (0..16).map(|k| 1e-7 * [1.0, 2.0, 5.0][k % 3] * pow(10.0, k / 3)) {
                 let (n, left_out) = solve(rows.clone(), more.clone(), ridge);
-                out.push(Judged { fluid: Fluid { terms: terms.clone(), n, t0, rg }, ridge, smooth: by, left_out });
+                out.push(Judged { fluid: with_own(&terms, n, own, t0, rg), ridge, smooth: by, left_out });
             }
         }
     }
@@ -675,12 +714,17 @@ impl Water {
         (0..50).try_for_each(|k| self.one_dome(self.ice.tm + (self.tc - self.ice.tm) * k as f64 / 50.0))
     }
     /// Whether a sheet between the two temperatures stands on the function: at 40 rows and at 24 densities of steam
-    /// and of the liquid a row, the pressure rises with the density, and the heat at constant volume is over 0.
+    /// and of the liquid a row, the pressure rises with the density, and the heat at constant volume is over 0. Under
+    /// the critical temperature steam's branch ends under the critical pressure.
     pub fn sound(&self, tmin: f64, tmax: f64) -> Res<()> {
         for k in 0..=40 {
             let t = tmin + (tmax - tmin) * k as f64 / 40.0;
             let (iso, a) = (self.fluid.at(t), self.dense_from(t)?);
             let s = if t >= self.tc { self.rc } else { self.steam(a, t)? };
+            let end = if t >= 0.95 * self.tc { 0.0 } else { iso.p(self.steam_end(t)?) };
+            if end > self.pc {
+                return Err(format!("at {t} K steam holds {end} Pa before it falls, over the critical {}", self.pc));
+            }
             let mut places: Vec<f64> = (0..24).map(|i| s * (0.001 + 0.999 * pow(i as f64 / 23.0, 2))).collect();
             for i in 0..24 {
                 let p = a + (self.pmax - a) * i as f64 / 23.0;

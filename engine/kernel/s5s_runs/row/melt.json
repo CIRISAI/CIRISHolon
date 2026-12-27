@@ -1,0 +1,11 @@
+{
+ "unit": "melt",
+ "scale": 1,
+ "T": 284,
+ "err": 4,
+ "how": "two ways: five fronts of 200 ps, whose ice melts at 300 K and at 315 K and holds at 285 K, 282 ± 5 K; and the free energies of ice, by its springs at rest and its walked energies, and of the liquid, by the sheet's own function, 287 ± 6 K, on trial",
+ "rows": [
+  { "T": 270, "d": -0.33, "err": 0.1 },
+  { "T": 300, "d": 0.41, "err": 0.1 }
+ ]
+}

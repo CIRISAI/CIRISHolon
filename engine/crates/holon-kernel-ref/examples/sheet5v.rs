@@ -25,6 +25,9 @@
 //!   "R7": [250, 5],                      K, where ice's front stands
 //!   "flow": {"kIce": [1.4, 0.2], "kLiq": [0.8, 0.1], "kVap": [0.043, 0.004],         W/m/K, R5's, R4's, W3's
 //!            "cIce": null, "cLiq": null, "cVap": null},                              J/kg/K; null is formed here
+//!   "count": {"fluid": {"terms": [[1, 1, 0], ...], "d": [0.1, ...]}},                what the nuclei's counts add to the
+//!                                                                                    fluid's a/RT; left out or read
+//!   "form": {"terms": 80, "ridge": 0.01, "smooth": 0.03},                            another sheet's; left out or read
 //!   "region": {"Tmin": 200, "Tmax": 500, "pmax": 60} }                               K, K, MPa; these if left out
 //! ```
 //!
@@ -35,6 +38,10 @@
 //! forms of `fluid5v::WIDE`: the form and the ridge whose error on the readings left out is the least, of those that
 //! leave the fluid one dome and one sound sheet. Where none does, the 20 stand if they can. `--wide` takes the wider
 //! forms with no trial of the 20.
+//!
+//! **Readings in counts** hold what the count adds, and name the form of the classical sheet. That sum stands in the
+//! fluid with its own numbers, the named form is tried first, and it is fitted to what the sum leaves of the readings.
+//! The two sheets then differ by the count, and not by what two fits make of the same scatter.
 //!
 //! An energy is a molecule's whole energy, its motion's with it, and 0 is molecules at rest far from each other.
 //!
@@ -166,6 +173,10 @@ struct Readings {
     melt: Pair,
     /// `kIce`, `kLiq`, `kVap`, `cIce`, `cLiq`, `cVap`.
     flow: [Option<Pair>; 6],
+    /// What the nuclei's counts add to the fluid's `a/RT`.
+    count: Vec<(Term, f64)>,
+    /// The wider form tried first: its terms, its ridge and its smoothness.
+    form: Option<(usize, f64, f64)>,
 }
 const FLOW: [&str; 6] = ["kIce", "kLiq", "kVap", "cIce", "cLiq", "cVap"];
 
@@ -217,6 +228,17 @@ impl Readings {
             rise: line(j.at("W4").at("rows").list(), "rise"),
             melt: j.at("R7").pair(),
             flow: FLOW.map(|k| j.at("flow").get(k).map(Json::pair)),
+            count: j.get("count").and_then(|c| c.get("fluid")).map_or(vec![], |f| {
+                let term = |t: &Json| {
+                    let l = t.list();
+                    (l[0].num() as usize, l[1].num() as usize, l[2].num() as usize)
+                };
+                f.at("terms").list().iter().map(term).zip(f.at("d").list().iter().map(Json::num)).collect()
+            }),
+            form: j
+                .get("form")
+                .map(|f| (f.at("terms").num() as usize, f.at("ridge").num(), f.at("smooth").num()))
+                .filter(|f| f.0 > TERMS),
         }
     }
     /// Every reading drawn again within its error.
@@ -271,13 +293,19 @@ struct Region {
     pmax: f64,
     wide: bool,
 }
-/// The two functions, the ridge and the smoothness asked, and the error of the readings left out.
-type Found = (Water, [f64; 2], f64);
+/// The two functions, the ridge and the smoothness asked, the error of the readings left out, and why the form that
+/// the readings name was turned away, empty where it stands or none is named.
+type Found = (Water, [f64; 2], f64, String);
 
+/// Whether a form is on trial: a panic there is a refusal, and says nothing.
+static TRIED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 /// What `f` gives, or a refusal where a function that is no water asks a logarithm or an exponential past its reach.
 fn refused<T>(f: impl FnOnce() -> Result<T, String>) -> Result<T, String> {
-    std::panic::catch_unwind(std::panic::AssertUnwindSafe(f))
-        .unwrap_or_else(|_| Err("the function leaves the reach of the logarithm".into()))
+    TRIED.store(true, std::sync::atomic::Ordering::Relaxed);
+    let out = std::panic::catch_unwind(std::panic::AssertUnwindSafe(f))
+        .unwrap_or_else(|_| Err("the function leaves the reach of the logarithm".into()));
+    TRIED.store(false, std::sync::atomic::Ordering::Relaxed);
+    out
 }
 /// B6 and B7: the two functions from the readings, ice tied at R7's temperature. kJ/mol to J/kg is `1e6 / mass`. A
 /// wider form is taken where `also` holds on its water.
@@ -328,15 +356,16 @@ fn water(r: &Readings, o: Region, also: &dyn Fn(&Water) -> Result<(), String>) -
     // a wider form is for a water whose liquid is read over a wide span
     let wide = read.len() > 2 && read[read.len() - 1].0 > SPAN * read[0].0;
     let (mut why, mut held) = (String::new(), None);
-    for ridge in if o.wide { &[] } else { &RIDGES[..] }.iter().copied() {
-        match fit(&q, r.t0, rg, ridge).and_then(|f| Water::new(f, ice, pmax)).and_then(|w| w.whole().map(|_| w)) {
+    for ridge in if o.wide || r.form.is_some() { &[] } else { &RIDGES[..] }.iter().copied() {
+        let one = fit(&q, &r.count, r.t0, rg, ridge).and_then(|f| Water::new(f, ice, pmax));
+        match one.and_then(|w| w.whole().map(|_| w)) {
             Ok(w) => {
-                let x = left_out(&q, &w.fluid, ridge);
+                let x = left_out(&q, &w.fluid, &r.count, ridge);
                 if x <= HELD || !wide {
-                    return Ok((w, [ridge, 0.0], x));
+                    return Ok((w, [ridge, 0.0], x, String::new()));
                 }
                 why = format!("the 20 numbers miss the readings left out by {x:.1} of their errors");
-                held = Some((w, [ridge, 0.0], x));
+                held = Some((w, [ridge, 0.0], x, String::new()));
                 break;
             }
             Err(e) => why = e,
@@ -345,7 +374,17 @@ fn water(r: &Readings, o: Region, also: &dyn Fn(&Water) -> Result<(), String>) -
     if !wide {
         return Err(why);
     }
-    for f in fit_wide(&q, r.t0, rg) {
+    let mut forms = fit_wide(&q, &r.count, r.t0, rg);
+    if let Some((n, ridge, smooth)) = r.form {
+        let all = n + r.count.len();
+        let other = |x: &Judged| x.fluid.n.len() != all || (x.ridge / ridge - 1.0).abs() > 1e-9 || x.smooth != smooth;
+        if forms.iter().all(other) {
+            return Err(format!("no wider form has {n} numbers, the ridge {ridge:?} and the smoothness {smooth:?}"));
+        }
+        forms.sort_by_key(other);
+    }
+    let mut turned = String::new();
+    for (k, f) in forms.into_iter().enumerate() {
         let w = refused(|| {
             let w = Water::beside(f.fluid, ice, pmax, read.clone())?;
             w.whole()?;
@@ -353,8 +392,13 @@ fn water(r: &Readings, o: Region, also: &dyn Fn(&Water) -> Result<(), String>) -
             also(&w).map(|_| w)
         });
         match w {
-            Ok(w) => return Ok((w, [f.ridge, f.smooth], f.left_out)),
-            Err(e) => why = format!("{why}; {e}"),
+            Ok(w) => return Ok((w, [f.ridge, f.smooth], f.left_out, turned)),
+            Err(e) => {
+                if k == 0 && r.form.is_some() {
+                    turned = e.clone();
+                }
+                why = format!("{why}; {e}")
+            }
         }
     }
     held.ok_or(why)
@@ -383,7 +427,7 @@ fn numbers(r: &Readings, w: &Water, tmin: f64) -> Result<Vec<(String, &'static s
     let mut out: Vec<(String, &'static str, f64)> = vec![];
     let mut put = |name: &str, unit: &'static str, x: f64| out.push((name.to_string(), unit, x));
     let (t, p) = (w.ice.tm, w.pt);
-    let (iso, wide) = (w.fluid.at(t), w.fluid.n.len() > TERMS);
+    let (iso, wide) = (w.fluid.at(t), w.fluid.n.len() - r.count.len() > TERMS);
     let (s, l, ice) = (w.steam(p, t)?, w.liquid(p, t)?, 1.0 / w.ice.volume(p, t));
     put("critical temperature", "K", w.tc);
     put("critical pressure", "MPa", w.pc / 1e6);
@@ -517,7 +561,7 @@ fn beside(r: &Readings, w: &Water) -> Vec<(String, f64, f64, f64, f64, f64)> {
 /// temperature.
 fn clapeyron(r: &Readings, w: &Water) -> Option<(f64, f64, f64)> {
     let q: Vec<(f64, Pair)> =
-        r.slabs.iter().filter(|x| x.t < w.tc).map(|x| (1.0 / x.t, [ln(x.p[0]), x.p[1] / x.p[0]])).collect();
+        r.slabs.iter().filter(|x| x.t < w.tc && x.p[0] > 0.0).map(|x| (1.0 / x.t, [ln(x.p[0]), x.p[1] / x.p[0]])).collect();
     if q.len() < 2 {
         return None;
     }
@@ -542,7 +586,7 @@ fn main() {
     // a candidate that `refused` turns away says nothing
     let said = std::panic::take_hook();
     std::panic::set_hook(Box::new(move |x| {
-        if x.location().is_some_and(|l| !l.file().ends_with("fluid5v.rs")) {
+        if !TRIED.load(std::sync::atomic::Ordering::Relaxed) {
             said(x)
         }
     }));
@@ -569,22 +613,27 @@ fn main() {
     let wide = args.iter().any(|a| a == "--wide");
     let near = Region { tmin: o.tmin, tmax: o.tmax, pmax, wide };
     let no_sheet = args.iter().any(|a| a == "--no-sheet");
-    // the sheet itself is the last trial of a wider form
+    // its own numbers and the sheet itself are the last trial of a wider form
     let laid = std::cell::RefCell::new(None);
     let also = |w: &Water| {
+        let tmin = w.coldest(o.tmin)?;
+        numbers(&r, w, tmin)?;
         if !no_sheet {
-            *laid.borrow_mut() = Some(lay(w, Laying { tmin: w.coldest(o.tmin)?, ..o.wider() })?);
+            *laid.borrow_mut() = Some(lay(w, Laying { tmin, ..o.wider() })?);
         }
         Ok(())
     };
-    let (w, [ridge, smooth], missed) = water(&r, near, &also).unwrap_or_else(|e| refuse(e));
+    let (w, [ridge, smooth], missed, turned) = water(&r, near, &also).unwrap_or_else(|e| refuse(e));
+    if !turned.is_empty() {
+        println!("the form that the readings name does not stand: {turned}");
+    }
     let o = Laying { tmin: w.coldest(o.tmin).unwrap_or_else(|e| refuse(e)), ..o };
     let own = numbers(&r, &w, o.tmin).unwrap_or_else(|e| refuse(e));
     // the draws
     let (mut d, mut all, mut lost) = (Draw(19), vec![], vec![]);
     for _ in 0..draws {
         let q = r.drawn(&mut d);
-        match water(&q, near, &|_| Ok(())).and_then(|w| numbers(&q, &w.0, o.tmin)) {
+        match water(&q, near, &|w| numbers(&q, w, o.tmin).map(|_| ())).and_then(|w| numbers(&q, &w.0, o.tmin)) {
             Ok(x) => all.push(x),
             Err(e) => lost.push(e),
         }
@@ -657,7 +706,7 @@ fn main() {
         }
         let _ = writeln!(s, "  {{\"what\": \"{what}\", \"T\": {t:?}, \"rho\": {rho:?}, \"read\": {x:?}, \"error\": {dx:?}, \"function\": {}, \"errors_apart\": {}}}{}", json(*f), json(z), if k + 1 < side.len() { "," } else { "" });
     }
-    println!("{} readings, {far} of them over 3 errors from the function, by {} numbers, the ridge {ridge:?} and the smoothness {smooth:?}; the readings left out are missed by {missed:.2} errors; {} of {draws} draws stood", side.len(), w.fluid.n.len(), all.len());
+    println!("{} readings, {far} of them over 3 errors from the function, by {} numbers{}, the ridge {ridge:?} and the smoothness {smooth:?}; the readings left out are missed by {missed:.2} errors; {} of {draws} draws stood", side.len(), w.fluid.n.len() - r.count.len(), if r.count.is_empty() { String::new() } else { format!(" and the count's {}", r.count.len()) }, all.len());
     s += "],\n";
     if let Some((t, c, f)) = clapeyron(&r, &w) {
         println!(

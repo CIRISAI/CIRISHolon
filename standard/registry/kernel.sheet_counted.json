@@ -2,11 +2,11 @@
   "spec": "ciris/hsl/0",
   "id": "kernel.sheet_counted",
   "name": "the cube's sheet with the nuclei's motion held in counts at every place it is laid from",
-  "plain": "The cube of water stands on a sheet of phases laid from a walk of the kernel's molecules, and in that walk the nuclei move as a classical body does. Real nuclei hold their motion in counts. S5n reads from a walk what the counts add. This chain hears it in the same steps from which the sheet is read, at every place, and puts it through one function of density and temperature for the fluid and one of volume and temperature for ice. The slopes of the two move the sheet's readings: its pressures, energies, volumes and the place where ice and liquid balance. The sheet is then laid as before. It is tested on answers that are known. No number of water is read by it yet in this record: the runs are due under the next law.",
+  "plain": "The cube of water stands on a sheet of phases laid from a walk of the kernel's molecules, and in that walk the nuclei move as a classical body does. Real nuclei hold their motion in counts. S5n reads from a walk what the counts add. This chain hears it in the same steps from which the sheet is read, at every place, and puts it through one function of density and temperature for the fluid and one of volume and temperature for ice. The slopes of the two move the sheet's readings: its pressures, energies, volumes and the place where ice and liquid balance. The sheet is then laid as before. It is tested on answers that are known. Under the kernel's seventh law every place of the sheet is heard, and the counted sheet is laid. A published rigid water shows that the count takes more than path integrals do, by about a third of it on ice, so the counted sheet is neither a match with real water nor a miss.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
-    "state": "the window's rigid waters, their motions named and heard every 5 fs beside the book of the push; a row a place of the free energy, the energy and the heat that the counts add; eighteen numbers for the fluid and six for ice",
+    "state": "the window's rigid waters, their motions named and heard every 5 fs beside the book of the push; a row a place of the free energy, the energy and the heat that the counts add; thirteen numbers for the fluid and six for ice",
     "unit_log10_m": -10
   },
   "step": {
@@ -25,6 +25,10 @@
     {
       "id": "kernel.water_joined",
       "relation": "context"
+    },
+    {
+      "id": "kernel.water_fine",
+      "relation": "context"
     }
   ],
   "source": [
@@ -34,7 +38,11 @@
     },
     {
       "path": "engine/kernel/COUNTED_RESULTS.md",
-      "quote": "One walk gives the classical reading and its count. The heard walk ends at the unheard one's bytes, and its book is the same."
+      "quote": "The heard walks are law 7's whole pass (`S5V_RESULTS.md`), in `s5s_runs/`."
+    },
+    {
+      "path": "engine/kernel/COUNTED_RESULTS.md",
+      "quote": "At 240 K the count takes 3.7% off the density of its ice where nothing pushes. Published path integrals of that model take 2.8 ± 0.4% off, and a ring of eight copies on trial 2.76 ± 0.15%."
     },
     {
       "path": "engine/kernel/COUNTED_RESULTS.md",
@@ -232,7 +240,7 @@
       }
     }
   ],
-  "regime": "S5n's count on S5v's book under a law that is handed, laws 5 and 7 in the tests; rigid water; one molecule's own motions, taken every 5 fs in parts of 5 ps, by the first order and the whole counts of S5n; one function of eighteen numbers for the fluid over density and temperature, held at the thin end by steam's second virial coefficient, and one of six for ice; the structure's own answer to the count left out; binary64, one operation at a time; the tests of 2026-12-27 on x86-64 Linux.",
+  "regime": "S5n's count on S5v's book under a law that is handed, laws 5 and 7 in the tests; rigid water; one molecule's own motions, taken every 5 fs in parts of 5 ps, by the first order and the whole counts of S5n; one function of thirteen numbers for the fluid over density and temperature, nine of them on springs' own counts, held at the thin end by steam's second virial coefficient, and one of six for ice, heard where it meets water; the structure's own answer to the count left out; binary64, one operation at a time; the tests of 2026-12-27 on x86-64 Linux.",
   "certificates": [
     {
       "kind": "bound",
@@ -251,12 +259,12 @@
           "path": "engine/kernel/COUNTED_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "411777e7dc7edbd13cdc95d76986ad679d40e33b6469d5a006d84f272d8b14a5"
+            "value": "3138c04f1b0769dd7759c3a8e991c9f21a63f777a55cccb7a286158a7c1e2060"
           },
-          "quote": "under law 5 the state `0xdb7024e2eb11fff8` and the bench `0x4109b22856ab37bf`, under law 7 `0xf4c880b003de1c7f` and `0xbd9d2020acea1e5a`; they and the book are the unheard walk's"
+          "quote": "under law 5 the state `0x6726e2bd7ada9450` and the bench `0x422b7c096df99670`, under law 7 `0xf4c880b003de1c7f` and `0xbd9d2020acea1e5a`; they and the book are the unheard walk's"
         },
         {
-          "gate": "the kernel, the sheet in counts: build_s5n.sh's default is kernel_s5n.wasm, count5v.mjs D0 to D4 with no walk, 9 of 9 faults caught"
+          "gate": "the kernel, the sheet in counts: build_s5n.sh's default is kernel_s5n.wasm, count5v.mjs D0 to D4 with no walk, 13 of 13 faults caught"
         }
       ]
     },
@@ -268,7 +276,7 @@
         "reader": "declared_function"
       },
       "bound": {
-        "value": 0.83,
+        "value": 0.31,
         "unit": "absolute"
       },
       "basis": "realised",
@@ -277,12 +285,12 @@
           "path": "engine/kernel/COUNTED_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "411777e7dc7edbd13cdc95d76986ad679d40e33b6469d5a006d84f272d8b14a5"
+            "value": "3138c04f1b0769dd7759c3a8e991c9f21a63f777a55cccb7a286158a7c1e2060"
           },
-          "quote": "ten sets with 0.3% of scatter and a wild row: 0.83 MPa and 0.029 kJ/mol, root mean square (bars 2 and 0.05)"
+          "quote": "ten sets with 0.3% of scatter and a wild row: 0.31 MPa and 0.005 kJ/mol, root mean square (bars 2 and 0.05)"
         },
         {
-          "gate": "the kernel, the sheet in counts: build_s5n.sh's default is kernel_s5n.wasm, count5v.mjs D0 to D4 with no walk, 9 of 9 faults caught"
+          "gate": "the kernel, the sheet in counts: build_s5n.sh's default is kernel_s5n.wasm, count5v.mjs D0 to D4 with no walk, 13 of 13 faults caught"
         }
       ]
     },
@@ -294,7 +302,7 @@
         "reader": "power_of_the_volume"
       },
       "bound": {
-        "value": 4.5e-9,
+        "value": 9.3e-9,
         "unit": "relative"
       },
       "basis": "realised",
@@ -303,12 +311,12 @@
           "path": "engine/kernel/COUNTED_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "411777e7dc7edbd13cdc95d76986ad679d40e33b6469d5a006d84f272d8b14a5"
+            "value": "3138c04f1b0769dd7759c3a8e991c9f21a63f777a55cccb7a286158a7c1e2060"
           },
-          "quote": "`p_q` is `γ·ΔE/v` within 4.5e-9 (bar 1e-6); ice's energy is its free energy's slope within 3.2e-12 kJ/mol"
+          "quote": "`p_q` is `γ·ΔE/v` within 9.3e-9 (bar 1e-6)"
         },
         {
-          "gate": "the kernel, the sheet in counts: build_s5n.sh's default is kernel_s5n.wasm, count5v.mjs D0 to D4 with no walk, 9 of 9 faults caught"
+          "gate": "the kernel, the sheet in counts: build_s5n.sh's default is kernel_s5n.wasm, count5v.mjs D0 to D4 with no walk, 13 of 13 faults caught"
         }
       ]
     },
@@ -320,7 +328,7 @@
         "reader": "known_crossing"
       },
       "bound": {
-        "value": 6.6e-12,
+        "value": 2.7e-12,
         "unit": "absolute"
       },
       "basis": "realised",
@@ -329,29 +337,29 @@
           "path": "engine/kernel/COUNTED_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "411777e7dc7edbd13cdc95d76986ad679d40e33b6469d5a006d84f272d8b14a5"
+            "value": "3138c04f1b0769dd7759c3a8e991c9f21a63f777a55cccb7a286158a7c1e2060"
           },
-          "quote": "within 6.6e-12 K of the functions' crossing, 18.3 K under the classical front (bar 1e-6 K)"
+          "quote": "within 2.7e-12 K of the functions' crossing, 18.3 K under the classical front (bar 1e-6 K)"
         },
         {
-          "gate": "the kernel, the sheet in counts: build_s5n.sh's default is kernel_s5n.wasm, count5v.mjs D0 to D4 with no walk, 9 of 9 faults caught"
+          "gate": "the kernel, the sheet in counts: build_s5n.sh's default is kernel_s5n.wasm, count5v.mjs D0 to D4 with no walk, 13 of 13 faults caught"
         }
       ]
     }
   ],
   "plants": [
     {
-      "what": "the faults switched on by count5v.mjs faults: eight in the functions, the readings and who is named, and the molecules named once; a fault is caught when a test that is green with no fault is red",
-      "planted": 9,
-      "caught": 9,
+      "what": "the faults switched on by count5v.mjs faults: in the functions, the readings, the zero of the density, the ice and who is named; a fault is caught when a test that is green with no fault is red",
+      "planted": 13,
+      "caught": 13,
       "evidence": [
         {
           "path": "engine/kernel/COUNTED_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "411777e7dc7edbd13cdc95d76986ad679d40e33b6469d5a006d84f272d8b14a5"
+            "value": "3138c04f1b0769dd7759c3a8e991c9f21a63f777a55cccb7a286158a7c1e2060"
           },
-          "quote": "| the faults | `node count5v.mjs faults`: 9 of 9 caught |"
+          "quote": "| the faults | `node count5v.mjs faults`: 13 of 13 caught |"
         }
       ]
     }
@@ -370,17 +378,65 @@
       "unit": "K",
       "source": {
         "path": "engine/kernel/COUNTED_RESULTS.md",
-        "quote": "within 6.6e-12 K of the functions' crossing, 18.3 K under the classical front (bar 1e-6 K)"
+        "quote": "within 2.7e-12 K of the functions' crossing, 18.3 K under the classical front (bar 1e-6 K)"
+      }
+    },
+    "own_liquid_density_at_300_k_in_counts": {
+      "value": 0.992,
+      "unit": "g/cm^3",
+      "source": {
+        "path": "engine/kernel/COUNTED_RESULTS.md",
+        "quote": "In counts the kernel's own water stands at 0.992 ± 0.001 g/cm³ at 300 K and one atmosphere, and real water at 0.997."
+      }
+    },
+    "own_water_boils_in_counts_at": {
+      "value": 365.8,
+      "unit": "K",
+      "source": {
+        "path": "engine/kernel/COUNTED_RESULTS.md",
+        "quote": "The counted water boils at 365.8 ± 0.6 K and the classical one at 383.9"
+      }
+    },
+    "own_ice_melts_in_counts_at": {
+      "value": 253,
+      "unit": "K",
+      "source": {
+        "path": "engine/kernel/COUNTED_RESULTS.md",
+        "quote": "| ice melts, K | 284 ± 4 | 253 ± 4 | 273.2 |"
+      }
+    },
+    "own_ice_where_it_melts_in_counts": {
+      "value": 0.886,
+      "unit": "g/cm^3",
+      "source": {
+        "path": "engine/kernel/COUNTED_RESULTS.md",
+        "quote": "| ice where it melts, g/cm³ | 0.919 ± 0.002 | 0.886 ± 0.004 | 0.917 |"
+      }
+    },
+    "heat_of_boiling_at_300_k_in_counts": {
+      "value": 41.03,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/COUNTED_RESULTS.md",
+        "quote": "| its heat of boiling at 300 K, kJ/mol | 49.15 ± 0.04 | 41.03 ± 0.04 | 43.91 |"
+      }
+    },
+    "heard_rows_missed_by": {
+      "value": 2.2,
+      "unit": "relative",
+      "source": {
+        "path": "engine/kernel/COUNTED_RESULTS.md",
+        "quote": "They miss the pass's 108 heard rows by 2.2 of their errors, and a row left out by 2.6."
       }
     }
   },
   "not_claimed": [
-    "Any number of water. The one trial of the line walked a tenth of each span with a stand-in front.",
-    "The liquid's own answer to the count: how its structure gives way is read by a ring of copies and not here.",
-    "The counted sheet's gate on a law's water at full length. On a short pass with a stand-in front it is green."
+    "A match with real water, or a miss. On a published rigid water's ice the count takes 3.7% off the density where published path integrals take 2.8 ± 0.4.",
+    "The water's own answer to the count: how its structure gives way is read by a ring of copies and not here.",
+    "The errors of the counted column. They are the draws' scatter, and the functions miss the heard rows by about twice the rows' own.",
+    "The gas's heat conduction and the flow's conductivities in counts: they are the classical ones."
   ],
   "owed": [
-    "FD1 to FD5 under law 7: the free energy added, the density, the heat of boiling, the melting point and the liquid's heat.",
-    "D4 on heard rows of full length, and D5, the gate of the counted sheet."
+    "A ring of copies of every nucleus in the kernel's own pass: the liquid at 300 K and the ice at 240 K under law 7."
   ]
 }

@@ -13,7 +13,7 @@
 //   W1:<density>   a filled box at 0.03, 0.10, 0.22, 0.38, 0.55, 0.70, 0.80 or 0.88 g/cm³, its temperatures in turn
 //   W2:<T>         a slab beside its vapour at 250, 265, 280 or 295 K
 //   W3             the vapour's conduction between two zones
-//   W4             ice's growth from 100 to 220 K
+//   W4             ice's growth from 100 to 220 K; W4:warm at the two places more that a law's own places name
 // options:
 //   --module FILE  the module; kernel_s5v.wasm
 //   --law FILE     the program whose class Own lays the law; row5y.mjs
@@ -60,7 +60,8 @@ const HEAD = 10.0, WAIT = ITS.wait ?? [15, 10, 20], READ = ITS.read ?? 40, COLD 
 export const SLABS = ITS.slabs ?? [250, 265, 280, 295], SLAB = ITS.slab ?? { head: 25.0, melt: [330, 10], wait: 20, read: 200 };
 const GAS = ITS.gas ?? { cells: 3, side: 60.0, rise: 40.0, head: 20.0, deep: 25.0, zones: [500, 320], tau: 0.2, mix: [410, 15], wait: 25, read: 360, more: 200, bins: 16 };
 const ICE = ITS.ice ?? { cells: 5, head: 40.0, at: [100, 160, 220], wait: 10, read: 20, share: 1.9 };
-export const UNITS = [...Object.keys(PLACES).map((r) => `W1:${r}`), ...SLABS.map((t) => `W2:${t}`), 'W3', 'W4'];
+// a law whose ice melts far over 220 K names two places more, `ice.warm`: a unit of its own, read with W4's three
+export const UNITS = [...Object.keys(PLACES).map((r) => `W1:${r}`), ...SLABS.map((t) => `W2:${t}`), 'W3', 'W4', ...(ICE.warm ? ['W4:warm'] : [])];
 // the bars of part 6: a place's pressure by its density, MPa or a part of it
 const barOf = (rho, p) => (ITS.bars ? ITS.bars.filter(([from]) => rho >= from).map(([, mpa, part]) => mpa ?? part * Math.abs(p)).at(-1) : rho < 0.05 ? 0.02 * Math.abs(p) : rho < 0.5 ? 1.0 : 2.0);
 
@@ -222,10 +223,10 @@ function spacing(c) {
   for (let q = 0; q < c.n; q++) z[Math.floor(q / 120)] += o[(3 * q) + 2] / 120.0;
   return (z[c.nz - 2] - z[1]) / (c.nz - 3);
 }
-function ice(c, put) {
-  const [side, rise] = star(), rows = [];
+function ice(c, put, which) {
+  const [side, rise] = star(), rows = [], name = which ? `W4:${which}` : 'W4';
   c.lay(ICE.cells, side, rise, ICE.head, true);
-  for (const at of ICE.at) {
+  for (const at of ICE[which ?? 'at']) {
     const T = warm(at); c.bath(1, T); c.wait(ICE.wait);
     c.hear(inColumn(c), ICE.read);
     const gap = [], t = [];
@@ -235,8 +236,8 @@ function ice(c, put) {
       gap.push(g); t.push(k);
     }
     rows.push({ T, t: mean(t), gap: mean(gap), gap_err: sem(parts(gap).map(mean)), blocks: gap });
-    say(`W4 ${fx(T, 1)} K: the cells inside ${fx(rows.at(-1).gap, 4)} ± ${fx(rows.at(-1).gap_err, 4)} Å apart at ${fx(rows.at(-1).t, 1)} K`);
-    c.heard(`W4 ${fx(T, 1)} K`, () => ({ of: 'ice', T, side, rise: [rows.at(-1).gap, rows.at(-1).gap_err], v: (side * side * rows.at(-1).gap) / 120 }));
+    say(`${name} ${fx(T, 1)} K: the cells inside ${fx(rows.at(-1).gap, 4)} ± ${fx(rows.at(-1).gap_err, 4)} Å apart at ${fx(rows.at(-1).t, 1)} K`);
+    c.heard(`${name} ${fx(T, 1)} K`, () => ({ of: 'ice', T, side, rise: [rows.at(-1).gap, rows.at(-1).gap_err], v: (side * side * rows.at(-1).gap) / 120 }));
     put({ side, mass: c.mass, rows });
   }
 }
@@ -288,19 +289,20 @@ function read() {
     console.log(`${j.unit} ${fx(r.t, 1)} K: ${both(r)}; ${fx(r.middle, 4)} g/cm³ in the slab's middle${j.own ? `; the steam pushes with ${fx(p.mean / by)} ± ${fx(p.err / by)} MPa where its clouds' own energy is taken out` : ''}`);
     console.log(`  ${bar(agree(r), `the two gauges ${fx(Math.abs(r.walls.mean - r.molecules.mean))} MPa apart, three errors ${fx(3.0 * Math.hypot(r.walls.err, r.molecules.err))}`)}; the function's line is the builder's bar`);
   }
-  const g = get('W3'), i = get('W4');
+  const g = get('W3'), i = get('W4'), its = ICE.warm ? get('W4:warm') : null;
   if (g) {
     keep(g); const q = g.conduct; out.conduct = q;
     console.log(`W3: the vapour conducts ${fx(q.kappa, 4)} ± ${fx(q.err, 4)} W/m/K at ${fx(q.t, 1)} K over ${fx(q.ps, 0)} ps`);
     console.log(`  ${bar(under(q.err, 0.1 * q.kappa), `its error ${fx((100.0 * q.err) / q.kappa, 1)}% of it, its bar 10%`)}; ${bar(Math.abs(q.unkept) <= 0.1 * q.I, `the two heats ${fx(Math.abs(q.unkept) / q.I, 3)} of the flow apart, its bar 0.1`)}`);
   }
-  if (i && i.rows.length === ICE.at.length) {
-    keep(i); const [a, , b] = i.rows, rise = (b.gap / a.gap) - 1.0, err = Math.hypot(a.gap_err / a.gap, b.gap_err / b.gap);
+  if (i && i.rows.length === ICE.at.length && (!ICE.warm || its?.rows.length === ICE.warm.length)) {
+    keep(i); if (its) keep(its);
+    const cells = [...i.rows, ...(its?.rows ?? [])], a = cells[0], b = cells.at(-1), rise = (b.gap / a.gap) - 1.0, err = Math.hypot(a.gap_err / a.gap, b.gap_err / b.gap);
     // at a held side the rise takes 1.9 of the free growth, which is a third of the volume's
     const all = (3.0 * rise) / ICE.share, slope = all / (b.t - a.t);
-    out.ice = { rows: i.rows.map(({ T, t, gap, gap_err }) => ({ T, t, gap, gap_err })), volume: all, volume_err: (3.0 * err) / ICE.share, slope };
+    out.ice = { rows: cells.map(({ T, t, gap, gap_err }) => ({ T, t, gap, gap_err })), volume: all, volume_err: (3.0 * err) / ICE.share, slope };
     console.log(`W4: from ${fx(a.t, 0)} to ${fx(b.t, 0)} K the cells' spacing grows ${fx(100.0 * rise)}%, ice's volume ${fx(100.0 * all)} ± ${fx(100.0 * out.ice.volume_err)}%, ${slope.toExponential(2)} a K`);
-    console.log(`  ${bar(i.rows.every((r) => under(r.gap_err, 0.003 * r.gap)), `the spacing's error ${fx(100.0 * Math.max(...i.rows.map((r) => r.gap_err / r.gap)))}%, its bar 0.3%`)}`);
+    console.log(`  ${bar(cells.every((r) => under(r.gap_err, 0.003 * r.gap)), `the spacing's error ${fx(100.0 * Math.max(...cells.map((r) => r.gap_err / r.gap)))}%, its bar 0.3%`)}`);
   }
   out.missing = missing;
   fs.mkdirSync(OUT, { recursive: true });
@@ -326,8 +328,14 @@ const walks = (rows, t) => {
   const k = rows.findIndex((q) => t <= q[0]), [a, b] = k < 0 ? [rows.at(-1), rows.at(-1)] : [rows[Math.max(0, k - 1)], rows[k]];
   return t * (a === b ? a[1] : a[1] + (((t - a[0]) / (b[0] - a[0])) * (b[1] - a[1])));
 };
-// press is read's own, row is the row program's row.json and r1 its R1.json; join names the slabs of the fit
-export function readingsOf(press, row, r1, join = []) {
+// a line through [t, [x, error]] by the errors' squares, as the builder draws it: its slope over its value at `at`
+const rising = (rows, at) => { const w = rows.map((q) => 1.0 / Math.max(q.rise[1] ** 2, 1e-18 * (q.rise[0] ** 2))), W = w.reduce((a, b) => a + b, 0.0), over_ = (f) => rows.reduce((a, q, i) => a + (w[i] * f(q)), 0.0) / W, t = over_((q) => q.T), y = over_((q) => q.rise[0]), k = over_((q) => (q.T - t) * (q.rise[0] - y)) / over_((q) => (q.T - t) ** 2); return k / (y + (k * (at - t))); };
+export const PLANT = { name: null };
+// press is read's own, row is the row program's row.json and r1 its R1.json; join names the slabs of the fit. `loose`
+// is ice at a second temperature with nothing pushing on its sides (the row program's R1w), T, rho and K: where it
+// stands, the part of a free growth that a held side's rise takes comes from the volume there, and not from the cold
+// crystal's stiffness; K is the one there, where ice meets water; and `soft` holds both for the count
+export function readingsOf(press, row, r1, join = [], loose = null) {
   const none = [...press.missing, ...['el', 'rho', 'es', 'alpha_l', 'alpha_s'].filter((k) => !row[k]).map((k) => `the row's ${k}`)];
   if (!row.T_m && !row.T_below) none.push("the row's T_m");
   if (none.length) throw new Error(`no readings without ${none.join(', ')}`);
@@ -344,6 +352,10 @@ export function readingsOf(press, row, r1, join = []) {
     // the cold end stands a fifth under ice's melting, 200 K under 250; the hot one with T0
     region: { Tmin: 5 * Math.round((0.8 * (row.T_m ? row.T_m.mean : 250.0)) / 5), Tmax: 10 * Math.round((500 * near) / 10), pmax: 60, ...ITS.region } };
   if (row.cool) out.cool = row.cool;
+  if (loose && PLANT.name !== 'cold_growth') {
+    out.W4.share = (3.0 * rising(out.W4.rows, out.R1.T) * (loose.T - out.R1.T)) / ((ice.rho / loose.rho[0]) - 1.0);
+    out.soft = [[out.R1.T, ice.K, ice.K_err], [loose.T, ...loose.K]]; out.R1.K = [...loose.K];
+  }
   if (row.own) out.own = row.own;   // kJ/mol: R2's and R3's energies hold it, W1's boxes do not
   // where no front of ice grows, R7 stands open and the coldest one that melts is its bound: the sheet's builder refuses it
   if (!row.T_m) out.R7_below = row.T_below;
@@ -356,8 +368,10 @@ export function readingsOf(press, row, r1, join = []) {
 }
 function readings() {
   const dir = resolve(flag('--row', join(HERE, 's5y_runs', 'row'))), get = (f) => { const p = join(dir, f); if (!fs.existsSync(p)) throw new Error(`${p} is not written: the law's row program writes it`); return JSON.parse(fs.readFileSync(p, 'utf8')); };
-  const out = readingsOf(read(), get('row.json'), get('R1.json'), flag('--join', '').split(',').filter(Boolean)), to = join(OUT, 'readings.json');
+  const loose = fs.existsSync(join(dir, 'R1w.json')) ? get('R1w.json') : null;
+  const out = readingsOf(read(), get('row.json'), get('R1.json'), flag('--join', '').split(',').filter(Boolean), loose), to = join(OUT, 'readings.json');
   fs.writeFileSync(to, `${JSON.stringify(out, null, 1)}\n`);
+  if (loose) console.log(`press5v: at ${fx(loose.T, 1)} K with nothing pushing on its sides ice has ${loose.rho.map((x) => fx(x, 4)).join(' ± ')} g/cm³ and ${loose.K.map((x) => fx(x, 1)).join(' ± ')} GPa; a held side's rise takes ${fx(out.W4.share, 3)} of a free growth`);
   if (!out.R7) console.log(`press5v: R7 stands open: the ice melts at ${out.R7_below.toFixed(0)} K and no front has grown`);
   console.log(`press5v: ${to}; the sheet: cargo run --release -p holon-kernel-ref --example sheet5v -- ${to}`);
 }

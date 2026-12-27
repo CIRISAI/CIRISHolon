@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "kernel.water_fine",
   "name": "the kernel's law of water in which a molecule sees each neighbour finer",
-  "plain": "S5s is the seventh law of the kernel's water. A molecule gathers 68 numbers of each neighbour where law 6 gathered 40, every pair's own square comes off what three waters add, and a pair has squares and a far pull of its own. The kernel forms the law itself on 7,837 pairs and 28,085 triples that it solved. The rows hold the pairs' next space, CCSD(T)'s step in the wider space, and the answer of the molecules' arms formed on the liquid's own pairs and triples. No number of real water is read. Its liquid at 300 K is 1.0% too dense, where law 6's was 3.5%, with the nuclei classical in both. Its ice stands at 240 K and is lighter than its liquid. By its pair steam's second virial coefficient is within 5% of real steam's from 400 to 800 K.",
+  "plain": "S5s is the seventh law of the kernel's water. A molecule gathers 68 numbers of each neighbour where law 6 gathered 40, every pair's own square comes off what three waters add, and a pair has squares and a far pull of its own. The kernel forms the law itself on 7,837 pairs and 28,085 triples that it solved. The rows hold the pairs' next space, CCSD(T)'s step in the wider space, and the answer of the molecules' arms formed on the liquid's own pairs and triples. No number of real water is read. Its liquid in a bath at 300 K is 0.9% too dense, where law 6's was 3.4%, with the nuclei classical in both. Its ice is lighter than its liquid and melts at 284 ± 4 K. By its pair steam's second virial coefficient is within 5% of real steam's from 400 to 800 K.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -315,7 +315,7 @@
           "path": "engine/kernel/S5S_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8"
+            "value": "7ebd239969271e9146d30b140989442bf4335491bf328d0bf4f16d3afc6cd03d"
           },
           "quote": "pins at 333 records of 6 scripts, equal by bits"
         },
@@ -341,7 +341,7 @@
           "path": "engine/kernel/S5S_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8"
+            "value": "7ebd239969271e9146d30b140989442bf4335491bf328d0bf4f16d3afc6cd03d"
           },
           "quote": "1,195 records of S5u and S5j under laws 3 to 6, equal by bits"
         },
@@ -367,7 +367,7 @@
           "path": "engine/kernel/S5S_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8"
+            "value": "7ebd239969271e9146d30b140989442bf4335491bf328d0bf4f16d3afc6cd03d"
           },
           "quote": "the pass is the forming's reading of 60 pairs within 5.0e-12 kJ/mol and of 40 triples within 6.3e-14; the bar 1e-9"
         },
@@ -393,7 +393,7 @@
           "path": "engine/kernel/S5S_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8"
+            "value": "7ebd239969271e9146d30b140989442bf4335491bf328d0bf4f16d3afc6cd03d"
           },
           "quote": "168 pair twins and 297 triple twins of the law's own walk, solved after it, miss each of eighteen shells by 0.67 to 1.41 of what the folds leave out; the bar 1.5"
         },
@@ -419,7 +419,7 @@
           "path": "engine/kernel/S5S_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8"
+            "value": "7ebd239969271e9146d30b140989442bf4335491bf328d0bf4f16d3afc6cd03d"
           },
           "quote": "| FS6 steam's second virial coefficient, 400 to 800 K | 1 to 3% weaker | 5% | 2.7 to 4.8% weaker: met"
         },
@@ -439,7 +439,7 @@
           "path": "engine/kernel/S5S_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "023317351f037cc99524272aead2641cefb30aa133932906ff92e9c0151715c8"
+            "value": "7ebd239969271e9146d30b140989442bf4335491bf328d0bf4f16d3afc6cd03d"
           },
           "quote": "**The planted faults**, `node plants5s.mjs`: 13 of 13 planted faults caught"
         }
@@ -452,7 +452,15 @@
       "unit": "g/cm^3",
       "source": {
         "path": "engine/kernel/S5S_RESULTS.md",
-        "quote": "| liquid at 300 K | 16 of 600 molecules, 75 ps | 1.007 ± 0.001 | −44.60 ± 0.02 | 1.015; −45.1 | 0.997; −41.5 |"
+        "quote": "| liquid, 300 K | 294.7 | 16 of 600 molecules, 75 ps | 1.007 ± 0.001 | −44.60 ± 0.02 | 1.015; −45.1 | 0.998; −41.5 |"
+      }
+    },
+    "the_same_at_half_the_step": {
+      "value": 1.007,
+      "unit": "g/cm^3",
+      "source": {
+        "path": "engine/kernel/S5S_RESULTS.md",
+        "quote": "| the same at half the step | 298.7 | 8 of 600 molecules, 75 ps | 1.007 ± 0.001 | −44.47 ± 0.02 | | 0.997; −41.5 |"
       }
     },
     "liquid_density_at_260_k": {
@@ -460,7 +468,7 @@
       "unit": "g/cm^3",
       "source": {
         "path": "engine/kernel/S5S_RESULTS.md",
-        "quote": "| liquid at 260 K | 4 of 600 molecules, 100 ps | 0.998 ± 0.004 | −47.76 ± 0.04 | 1.015 | 0.997 |"
+        "quote": "| liquid, 260 K | 255.2 | 4 of 600 molecules, 100 ps | 0.998 ± 0.004 | −47.76 ± 0.04 | 1.015 | 0.995 |"
       }
     },
     "liquid_density_at_350_k": {
@@ -468,7 +476,7 @@
       "unit": "g/cm^3",
       "source": {
         "path": "engine/kernel/S5S_RESULTS.md",
-        "quote": "| liquid at 350 K | 4 of 600 molecules, 75 ps | 0.992 ± 0.002 | −40.91 ± 0.01 | 0.990 | 0.974 |"
+        "quote": "| liquid, 350 K | 344.2 | 4 of 600 molecules, 75 ps | 0.992 ± 0.002 | −40.91 ± 0.01 | 0.990 | 0.977 |"
       }
     },
     "liquid_density_at_400_k": {
@@ -476,7 +484,7 @@
       "unit": "g/cm^3",
       "source": {
         "path": "engine/kernel/S5S_RESULTS.md",
-        "quote": "| liquid at 400 K | 4 of 600 molecules, 75 ps | 0.954 ± 0.001 | −37.33 ± 0.04 | 0.945 | 0.937 |"
+        "quote": "| liquid, 400 K | 393.8 | 4 of 600 molecules, 75 ps | 0.954 ± 0.001 | −37.33 ± 0.04 | 0.945 | 0.942 |"
       }
     },
     "ice_density_at_240_k": {
@@ -484,7 +492,7 @@
       "unit": "g/cm^3",
       "source": {
         "path": "engine/kernel/S5S_RESULTS.md",
-        "quote": "| ice at 240 K | 3 of 600 molecules, 50 ps | 0.927 ± 0.001 | −53.54 ± 0.02 | 0.935; −54 | 0.920; −49.1 |"
+        "quote": "| ice, 240 K | 235 to 238 | 3 of 600 molecules, 50 ps | 0.927 ± 0.001 | −53.54 ± 0.02 | 0.935; −54 | 0.922; −49.1 |"
       }
     },
     "ice_density_at_rest": {
@@ -492,7 +500,47 @@
       "unit": "g/cm^3",
       "source": {
         "path": "engine/kernel/S5S_RESULTS.md",
-        "quote": "| ice at rest | columns of 2 and 5 cells | 0.970 | −63.09 | lighter than the liquid | 0.934; −58.9 |"
+        "quote": "| ice at rest | 0 | columns of 2 and 5 cells | 0.970 | −63.09 | lighter than the liquid | 0.934; −58.9 |"
+      }
+    },
+    "ice_melts_at": {
+      "value": 284,
+      "unit": "K",
+      "source": {
+        "path": "engine/kernel/S5S_RESULTS.md",
+        "quote": "Ice melts at 284 ± 4 K, and real ice at 273."
+      }
+    },
+    "heat_of_melting": {
+      "value": 7.08,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5S_RESULTS.md",
+        "quote": "| R9 the heat of melting | 7.08 ± 0.20 kJ/mol | its error under 10%: met |"
+      }
+    },
+    "ice_stiffness_near_its_melting": {
+      "value": 9.4,
+      "unit": "GPa",
+      "source": {
+        "path": "engine/kernel/S5S_RESULTS.md",
+        "quote": "9.4 ± 0.7 GPa at 235 K, where real ice has 0.922 g/cm³ and 9.0 GPa."
+      }
+    },
+    "liquid_heat_at_300_k": {
+      "value": 0.10003,
+      "unit": "kJ/mol/K",
+      "source": {
+        "path": "engine/kernel/S5S_RESULTS.md",
+        "quote": "| R3 the liquid's heat at 300 K | 0.10003 ± 0.00141 kJ/mol/K |"
+      }
+    },
+    "ice_heat": {
+      "value": 0.05521,
+      "unit": "kJ/mol/K",
+      "source": {
+        "path": "engine/kernel/S5S_RESULTS.md",
+        "quote": "| R2 ice's heat, 160 to 220 K | 0.05521 ± 0.00027 kJ/mol/K |"
       }
     },
     "picosecond_of_1200_molecules": {
@@ -513,14 +561,14 @@
     }
   },
   "not_claimed": [
-    "Real water's liquid. The law's own at 300 K is 1.0% too dense, with its nuclei classical.",
-    "A melting point, a critical point or a sheet of the cube. The units of RUNS.md read them.",
+    "Real water's liquid. The law's own in a bath at 300 K is 0.9% too dense, with its nuclei classical.",
+    "A melting point surer than 4 K. No front grows by over three of its errors, and the free energies beside them were read on trial.",
     "The nuclei's own motion: every walk is classical, and by a published rigid water the motion takes 1.0 to 1.5% off the density.",
     "The inner electrons and the speed of light: on trial they make the liquid 0.6 ± 0.2% denser and bind a molecule 0.41 ± 0.03 kJ/mol harder.",
     "The triples of the fresh twins in the wider space: their solves are of the narrower one."
   ],
   "owed": [
-    "The row of RUNS.md under this law with the count of the nuclei's motion, the cube's sheet from it, and the ledger's column.",
+    "The liquid's conduction to a tenth, its two halves apart by under a tenth, and a front that grows by over three of its errors: three bars of the row are missed.",
     "The inner electrons of each oxygen and the speed of light in the pairs (DELTAS.md, W15).",
     "The rest of the drawn triples, for the triples' own doubt."
   ]

@@ -9,28 +9,31 @@ numbers in `9n_numbers5.wat`, digest `0x7f9d1a3a6df4f7e3`. Its file of rows, `ma
 
 ## The finding
 
-**Law 7's liquid at 300 K stands 1.0% over real water, where law 6's stood 3.5% over and law 5's 10%.** The
+**Law 7's liquid in a bath at 300 K stands 0.9% over real water, where law 6's stood 3.4% over and law 5's 10%.** The
 pairs' next space, CCSD(T)'s step, the arms' answer formed on the liquid's own pairs and triples, a finer near third
 and a finer pair are in it. No measured number of water is.
 
-| law 7 | the walks | g/cm³ | kJ/mol a molecule | foretold | real water |
-|---|---|---|---|---|---|
-| liquid at 260 K | 4 of 600 molecules, 100 ps | 0.998 ± 0.004 | −47.76 ± 0.04 | 1.015 | 0.997 |
-| liquid at 300 K | 16 of 600 molecules, 75 ps | 1.007 ± 0.001 | −44.60 ± 0.02 | 1.015; −45.1 | 0.997; −41.5 |
-| the same, a slab twice as thick | 6 of 1,200 molecules, 60 ps | 1.010 ± 0.001 | −45.64 ± 0.01 | | 0.997; −41.5 |
-| liquid at 350 K | 4 of 600 molecules, 75 ps | 0.992 ± 0.002 | −40.91 ± 0.01 | 0.990 | 0.974 |
-| liquid at 400 K | 4 of 600 molecules, 75 ps | 0.954 ± 0.001 | −37.33 ± 0.04 | 0.945 | 0.937 |
-| ice at 240 K | 3 of 600 molecules, 50 ps | 0.927 ± 0.001 | −53.54 ± 0.02 | 0.935; −54 | 0.920; −49.1 |
-| ice at rest | columns of 2 and 5 cells | 0.970 | −63.09 | lighter than the liquid | 0.934; −58.9 |
+| law 7, the bath | its places at, K | the walks | g/cm³ | kJ/mol a molecule | foretold | real water at the places' |
+|---|---|---|---|---|---|---|
+| liquid, 260 K | 255.2 | 4 of 600 molecules, 100 ps | 0.998 ± 0.004 | −47.76 ± 0.04 | 1.015 | 0.995 |
+| liquid, 300 K | 294.7 | 16 of 600 molecules, 75 ps | 1.007 ± 0.001 | −44.60 ± 0.02 | 1.015; −45.1 | 0.998; −41.5 |
+| the same at half the step | 298.7 | 8 of 600 molecules, 75 ps | 1.007 ± 0.001 | −44.47 ± 0.02 | | 0.997; −41.5 |
+| the same, a slab twice as thick | 294.7 | 6 of 1,200 molecules, 60 ps | 1.010 ± 0.001 | −45.64 ± 0.01 | | 0.998; −41.5 |
+| liquid, 350 K | 344.2 | 4 of 600 molecules, 75 ps | 0.992 ± 0.002 | −40.91 ± 0.01 | 0.990 | 0.977 |
+| liquid, 400 K | 393.8 | 4 of 600 molecules, 75 ps | 0.954 ± 0.001 | −37.33 ± 0.04 | 0.945 | 0.942 |
+| ice, 240 K | 235 to 238 | 3 of 600 molecules, 50 ps | 0.927 ± 0.001 | −53.54 ± 0.02 | 0.935; −54 | 0.922; −49.1 |
+| ice at rest | 0 | columns of 2 and 5 cells | 0.970 | −63.09 | lighter than the liquid | 0.934; −58.9 |
 
 `node walk5s.mjs read` pools the logs in `s5s_runs/walks`, each past its first 20 ps, on this module's bytes. The
-liquid's slabs stand in a bath at the kernel's own pick, a whole look at every second step of 5 fs. The ice is walked
-at sides of 21.9, 22.1 and 22.3 Å and is told where nothing pushes on them, 22.26 ± 0.02 Å. A column twice as tall
-takes off the pull of its free ends, −77 ± 9 MPa. With it the ice reads 0.935 ± 0.001 g/cm³.
+liquid's slabs stand in a bath at the kernel's own pick, a whole look at every second step of 5 fs. A bath holds the
+motion half a step off the places, and the places are drawn colder (`RUNS.md`, choice 7): real water is told at their
+temperature. Half the step takes that gap from 5.3 K to 1.3, and the density stands within 0.0000 ± 0.0014 g/cm³. The
+ice is walked at sides of 21.9, 22.1 and 22.3 Å and is told where nothing pushes on them, 22.26 ± 0.02 Å. A column
+twice as tall takes off the pull of its free ends, −77 ± 9 MPa. With it the ice reads 0.935 ± 0.001 g/cm³.
 
 **The nuclei are classical in every walk.** By a published rigid water made for it their motion takes 1.0 to 1.5% off
-the density (`COUNTED.md`). On trial the count (`COUNT.md`) of this law's own liquid gives back 5.9 kJ/mol a molecule
-of its energy at 300 K.
+the density. The count of this law's own walks takes 2.0% off at 300 K, and it takes more than path integrals do
+(`COUNTED_RESULTS.md`).
 
 **Steam's second virial coefficient by the same pair is 2.7 to 4.8% weaker than real steam's from 400 to 800 K**, the
 nuclei's motion counted to first order. The bar was 5% (`node virial5s.mjs`; real steam by IAPWS-95).
@@ -40,6 +43,35 @@ nuclei's motion counted to first order. The bar was 5% (`node virial5s.mjs`; rea
 | law 7, cm³/mol | −332.2 ± 1.6 | −226.5 ± 1.0 | −164.3 ± 0.8 | −97.2 ± 0.5 | −62.9 ± 0.4 | −42.7 ± 0.4 |
 | real steam | −348.8 | −234.7 | −169.6 | −100.1 | −64.7 | −43.8 |
 | weaker by, % | 4.8 | 3.5 | 3.1 | 2.8 | 2.7 | 2.7 |
+
+## The row and the melting
+
+The six numbers of the cube's clock and ice's own, by `row5s.mjs`, `s5s_runs/row`. Real water's are printed beside and
+enter none of it.
+
+| reading | law 7, classical nuclei | its bar | real water, 273 to 300 K |
+|---|---|---|---|
+| R1 ice at rest at 60 K, its side and its cells' rise | 21.8593 ± 0.0006 and 7.7542 ± 0.0117 Å | the least lies inside the sides tried: met | |
+| R2 ice's heat, 160 to 220 K | 0.05521 ± 0.00027 kJ/mol/K | its error under 5%: met | 0.0375; 0.0270 from 160 to 220 K |
+| R3 the liquid's heat at 300 K | 0.10003 ± 0.00141 kJ/mol/K | its error under 10%: met | 0.075 |
+| R4 heat spreads in the liquid at 309 K | 14.0 ± 1.8 Å²/ps, 0.78 ± 0.09 W/m/K | its error 13%, the bar 10%: **missed**; its halves 11% apart, the bar 10%: **missed** | 14; 0.61 |
+| R5 heat spreads in ice at 192 K | 53.9 ± 3.9 Å²/ps, 1.57 ± 0.14 W/m/K | its error under 10%: met | 115 |
+| R6 fronts between ice and liquid | 0.10 ± 0.06, 0.09 ± 0.04, −0.05 ± 0.05, −0.76 ± 0.04, −2.20 ± 0.08 molecules a ps at 260, 275, 290, 305 and 320 K | one grows by over 3 errors: **missed**; one melts: met | |
+| R9 the heat of melting | 7.08 ± 0.20 kJ/mol | its error under 10%: met | 6.0 |
+| R10 the clock's own ice on this row | 0.0556 composites from Neumann's | 0.5: met | |
+
+**Ice melts at 284 ± 4 K, and real ice at 273.** The number is taken from two readings. The fronts give 282 ± 5 K.
+Their melting side is sure and their growing side is not: at 260 and 275 K the ice gains 1.7 and 2.2 of its errors.
+The free energies give 287 ± 6 K on trial. Ice's is that of its springs at rest and of its walked energies, the
+liquid's that of the sheet's own function from steam up, and the two cross there.
+
+**Ice near its melting is as stiff as real ice.** Ten columns at 240 K, held at five sides in two heights (`FINE.md`,
+B14), read ice with nothing pushing on its sides: 22.22 ± 0.02 Å, 0.929 ± 0.001 g/cm³ and 9.4 ± 0.7 GPa at 235 K,
+where real ice has 0.922 g/cm³ and 9.0 GPa. At 60 K law 7's has 12.7 ± 0.5 GPa, and real ice 10.6. The five short
+columns alone read 7.1 ± 0.2 GPa at 235 K, for their free ends give way: twice the taller one's push less the shorter
+one's takes the ends off at each side.
+
+The sheet laid from this row and the boxes is `S5V_RESULTS.md`'s, and in counts `COUNTED_RESULTS.md`'s.
 
 ## What it is formed of
 
@@ -90,8 +122,8 @@ The first 120 pair twins alone read 1.59 and 1.70 in two far shells, on 22 and 1
 another seed, and alone they read 1.09, 1.35 and 1.04 in the last three shells. The two misses were 0.006 kJ/mol, and
 the bar stands as it was set. Every pair carries its own solves of the next space, and the triples carry none.
 
-**The planted faults**, `node plants5s.mjs`: 13 of 13 planted faults caught. The last of them is the clock's: a
-whole look at every second step turns S6 red.
+**The planted faults**, `node plants5s.mjs`: 13 of 13 planted faults caught. The last of them is the clock's: a whole
+look at every second step turns S6 red.
 
 ## The cost
 
@@ -139,7 +171,7 @@ processor and a near one 57.
 
 | what is not in law 7 | its size at 300 K |
 |---|---|
-| the nuclei's own motion, by the count (`COUNTED.md`) | −1.0 to −1.5% of the density |
+| the nuclei's own motion (`COUNTED_RESULTS.md`) | −1.0 to −1.5% of the density by path integrals of a published water, −2.0% by this law's own count |
 | the inner electrons and the speed of light (`DELTAS.md`, W15) | +0.6 ± 0.2% of the density and −0.41 ± 0.03 kJ/mol a molecule: eight walks on trial, by two numbers read from 156 pairs |
 | the arms' answer to three neighbours and more at once | −11 ± 3 MPa |
 | two waters' arms moved together | −7 ± 2 MPa in the pairs |
@@ -151,11 +183,9 @@ processor and a near one 57.
 
 ## Owed upward
 
-- The row of `RUNS.md` under this law with `--count`, the cube's sheet from it, and the ledger's column.
 - A pick that reads heat as well as noise, so that `o_pick` sets a whole look at each step by itself.
 - The rest of the drawn triples, for the triples' doubt.
 
 ## Not claimed
 
-A melting point, a critical point or a sheet of law 7: `RUNS.md`'s units read them. A liquid with the nuclei's motion
-in it. A match with real water.
+A walk with the nuclei's motion in it. A melting point surer than 4 K. A match with real water.

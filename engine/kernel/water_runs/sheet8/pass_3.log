@@ -10,3 +10,7 @@
 13:30:28 W1:0.65 begins, process 17567
 13:31:10 R1:21.3 is read
 13:31:10 W1:0.50 begins, process 17660
+13:38:21 R1:22.5 is read
+13:38:21 R1 begins, process 18643
+13:41:43 W1:0.50 is read
+13:41:43 W3 begins, process 19046

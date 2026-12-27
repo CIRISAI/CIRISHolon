@@ -263,7 +263,7 @@
           "path": "engine/kernel/S4L_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "ca86ae9d21b85594d88d25bad9817ce417b8af3e99a1380a07fbf8b1a4a35b5b"
+            "value": "c846fa7f89d59368f619026643a790457f85385cc30abc00588c0af0fb05e43c"
           },
           "quote": "the module is its pins, 89 fields a record; 85 refused calls, each with its code"
         },
@@ -289,7 +289,7 @@
           "path": "engine/kernel/S4L_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "ca86ae9d21b85594d88d25bad9817ce417b8af3e99a1380a07fbf8b1a4a35b5b"
+            "value": "c846fa7f89d59368f619026643a790457f85385cc30abc00588c0af0fb05e43c"
           },
           "quote": "the rule is 0.107 rms off their middle, 0.253 at the most, bar 0.30"
         },
@@ -315,7 +315,7 @@
           "path": "engine/kernel/S4L_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "ca86ae9d21b85594d88d25bad9817ce417b8af3e99a1380a07fbf8b1a4a35b5b"
+            "value": "c846fa7f89d59368f619026643a790457f85385cc30abc00588c0af0fb05e43c"
           },
           "quote": "the bond turned 0.0046 off itself, bar 0.03; its sides exchanged 3.7e-10 in aug-cc-pVDZ, bar 1e-4"
         },
@@ -341,7 +341,7 @@
           "path": "engine/kernel/S4L_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "ca86ae9d21b85594d88d25bad9817ce417b8af3e99a1380a07fbf8b1a4a35b5b"
+            "value": "c846fa7f89d59368f619026643a790457f85385cc30abc00588c0af0fb05e43c"
           },
           "quote": "three waters 200 bohr apart hold 4.3e-8; a bent ring in another order is 2.1e-9 off"
         },
@@ -361,7 +361,7 @@
           "path": "engine/kernel/S4L_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "ca86ae9d21b85594d88d25bad9817ce417b8af3e99a1380a07fbf8b1a4a35b5b"
+            "value": "c846fa7f89d59368f619026643a790457f85385cc30abc00588c0af0fb05e43c"
           },
           "quote": "`node plants4l.mjs`, 13 of 13 planted faults caught."
         }

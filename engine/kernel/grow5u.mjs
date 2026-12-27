@@ -8,7 +8,8 @@
 //   --slab   the demo: two slabs side by side, one under law 5 and one under law 6: --count molecules, 600, --hot ps
 //            at 500 K, 4, then --ps at --kelvin, 200 at 300; every --every ps, 10, the density of the middle half of
 //            the slab's height, the energy and its parts, the temperature, and the steam beside the liquid: its
-//            molecules and the push they give. --ice lays the ice's column in the melt's place, with no hot start
+//            molecules and the push they give. --ice lays the ice's column in the melt's place, with no hot start,
+//            and its density is by the rise of its cells
 //   --cold   the ice at rest: its columns brought to 1 K at five sides, the energy inside and the density at the least
 //   --wall   the least places of the law at an approach of 0.7 to 1.7 angstrom, --each of them an approach, 5, by a
 //            descent over the other five numbers of a pair
@@ -195,6 +196,13 @@ export function middle({ r, side }) {
   const at = (t) => z[Math.round(t * (n - 1))], tall = (at(0.95) - at(0.05)) / 0.9, mid = 0.5 * (at(0.95) + at(0.05));
   return (z.filter((x) => Math.abs(x - mid) < 0.25 * tall).length * HEAVY) / (0.5 * tall * side * side);
 }
+// A crystal's density, g/cm3, by the rise of a cell: from the oxygens' mean height in the first cell of 120 that no
+// end touches to that in the last. A window on heights cuts between a crystal's planes and reads it 1 to 3% too dense
+export function cellOf({ r }, nz) {
+  const cell = (j) => mean(Array.from({ length: 120 }, (_, i) => r[(9 * ((120 * j) + i)) + 2]));
+  return (cell(nz - 2) - cell(1)) / Math.max(1, nz - 3);
+}
+export const crystal = (f, nz) => (120 * HEAVY) / (f.side * f.side * cellOf(f, nz));
 // The molecules by the sets that oxygens under 3.5 angstrom join, the largest first: the liquid, and the steam
 export function sets({ r, side }) {
   const n = r.length / 9, of = new Int32Array(n).fill(-1), out = [], near = Array.from({ length: n }, () => []);
@@ -230,7 +238,7 @@ function slab(mod, map, { k, count, kelvin, ps, hot, every, ice }, tell) {
       const f = frameOf(m), parts = k === 6 ? ['near', 'bend', 'far', 'charges'].map((w) => S.word(m, w)) : [];
       const [big, ...free] = i % 4 ? [null] : sets(f), z = big?.map((a) => f.r[(9 * a) + 2]).sort((a, b) => a - b);
       const room = big ? side * side * (tall - (z.at(-1) - z[0])) : 0.0;
-      at.push({ rho: middle(f), e: (X.m_e_pot() / n) + held, temp: X.m_temp(), parts,
+      at.push({ rho: ice ? crystal(f, nz) : middle(f), e: (X.m_e_pot() / n) + held, temp: X.m_temp(), parts,
         steam: big && [free.reduce((s, x) => s + x.length, 0), (free.length / room) * KB * kelvin * MPA] });
     }
     const steam = at.map((x) => x.steam).filter(Boolean);
@@ -246,7 +254,8 @@ async function readSlab(run, say) {
   say(`two ${ice ? 'columns of ice' : 'slabs'} side by side: ${count} molecules, `
     + `${ice ? '' : `${hot} ps at 500 K, then `}${ps} ps at ${kelvin} K in a bath of `
     + `${TAU} ps; every ${every} ps the means over them, a line a law`);
-  say('  law     ps  middle half  energy       T  steam: molecules, MPa  s a ps  near third, bending, far third, '
+  say(`  law     ps  ${ice ? 'by the cells' : 'middle half '} energy       T  steam: molecules, MPa  s a ps  near `
+    + 'third, bending, far third, '
     + 'charges');
   say('                  g/cm3  kJ/mol       K                                kJ/mol a molecule');
   const one = (k) => new Promise((done, fail) => {
@@ -279,8 +288,7 @@ const STILL = 1.0, RESTED = 6.0, COLD = [21.7, 22.0, 22.3, 22.6, 22.9];
 function atRest(mod, map, nz, side) {
   const m = G.column(start(mod, 6, 0, map), nz, side, rise(side)), { X } = m, n = X.m_n();
   bathed(m, STILL, 1.0, HOT); bathed(m, STILL, RESTED - 1.0);
-  const f = frameOf(m), cell = (j) => mean(Array.from({ length: 120 }, (_, i) => f.r[(9 * ((120 * j) + i)) + 2]));
-  return { n, e: X.m_e_pot(), tall: (cell(nz - 2) - cell(1)) / Math.max(1, nz - 3) };
+  return { n, e: X.m_e_pot(), tall: cellOf(frameOf(m), nz) };
 }
 function readCold(run, say) {
   say(`the ice under law 6: columns of 2 and of 5 cells at ${COLD.length} sides, ${RESTED} ps in a bath at ${STILL} `

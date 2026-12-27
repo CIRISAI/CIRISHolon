@@ -908,6 +908,37 @@ cargo run -q --release -p holon-kernel-ref --example pin5u 2>/dev/null >/dev/nul
   && ok "the kernel, S5u: the committed kernel_s5u.wasm meets the referee's pins (pins5u.sha256; S5u 9 of 9 gates, the cost a quiet-machine run)" \
   || no "the kernel, S5u: the committed kernel_s5u.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5u; cd kernel; sha256sum -c pins5u.sha256; node gate5u.mjs --no-cost)"
 
+# S5s (2026-12-27, build mode; kernel/briefs/FINE.md): the fine law. Under law 7 a molecule gathers 68 numbers of each
+# neighbour, every pair's own square comes off the near third, a pair has squares and a far pull of its own, and the
+# kernel forms the law on the 7,837 pairs and 28,085 triples of map5s.bin, a room at a time. A build, with no stake
+# (kernel/S5S_RESULTS.md; standard/registry/kernel.water_fine.json). The referee's tests are in the holon-kernel-ref
+# tests above. pin5s writes pins5s.json again; pins5s.sha256 holds it, the rows, the fragments and the module,
+# kernel_s5s.wasm, which kernel/build_s5s.sh builds: 1,801,682 bytes, 5,058 pages. gate5s.mjs reads nine tests: the
+# records by bits, laws 3 to 6 on this module, the slope, the solves, the forming, the wall, fresh twins of its own
+# walk, that it stands, the reach, and the refusals. The cost is a quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example pin5s 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5s.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || { s_out=$(cd kernel && node gate5s.mjs --no-cost 2>/dev/null || true); \
+            grep -q '^S5s kernel gates: 9/9 (1957 records)' <<<"$s_out"; }; } \
+  && ok "the kernel, S5s: the committed kernel_s5s.wasm meets the referee's pins (pins5s.sha256; S5s 9 of 9 gates, the cost a quiet-machine run)" \
+  || no "the kernel, S5s: the committed kernel_s5s.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5s; cd kernel; sha256sum -c pins5s.sha256; node gate5s.mjs --no-cost)"
+
+# S4r (2026-12-27, build mode; kernel/briefs/PULLS.md): what pulls an arm. Three slopes and three curves of a water's
+# two arms and its angle, formed on the kernel's own solves as a function of where a neighbour stands, and the word of
+# what three waters do to an arm that no two of them do. A build, with no stake (kernel/S4R_RESULTS.md;
+# standard/registry/kernel.arms_pulls.json). The module is S5s's with two fragments forked and two new ones. The
+# referee's tests are in the holon-kernel-ref tests above. pin4r writes pins4r.json again; pins4r.sha256 holds it, the
+# rows, the fragments and the module, kernel_s4r.wasm, which kernel/build_s4r.sh builds: 1,889,267 bytes, 5,065 pages.
+# gate4r.mjs reads eight tests. The cost is a quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example pin4r 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins4r.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || { r_out=$(cd kernel && node gate4r.mjs --no-cost 2>/dev/null || true); \
+            grep -q '^S4r kernel gates: 8/8 (2129 records)' <<<"$r_out"; }; } \
+  && ok "the kernel, S4r: the committed kernel_s4r.wasm meets the referee's pins (pins4r.sha256; S4r 8 of 8 gates, the cost a quiet-machine run)" \
+  || no "the kernel, S4r: the committed kernel_s4r.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4r; cd kernel; sha256sum -c pins4r.sha256; node gate4r.mjs --no-cost)"
+
 # S5h (2026-12-26, build mode; kernel/briefs/CELLS.md): the cube's own clock and size of cell. The sound keeps its
 # tick; mass, energy and the push move once a beat, whose length is read from three looks at the cube against the
 # reader's acuity; a beat ends where the surface crosses a layer of composites; and a direction along which every

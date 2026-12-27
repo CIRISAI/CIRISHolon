@@ -97,3 +97,10 @@ in the text alike, so the bits agree. The next space's build found it. 19 pairs 
 right factor. Their limit moves by 0.003 kJ/mol at the most from 2.6 to 3.0 Å and by under 0.0001 from 3.2 Å on. Under
 2.5 Å it moves by 0.016 at the most, at a pair that holds +77. The solves stand on this module's digest, so it keeps
 its bytes.
+
+**The limit is sure for oxygens 1.9 Å apart and wider.** Nearer, the wider space's functions on the two waters come
+near to each other's span, and the mean field there can come back with no refusal and be no energy: −12,513 kJ/mol at
+1.50 Å, beside +671 in the narrower space. 15 of the 123 pairs over 40 kJ/mol that law 7's wall asked for are such
+ones (`S5S_RESULTS.md`), at 1.50 to 1.80 Å. Where a solve holds, the two spaces' fields stand within 15 kJ/mol of each
+other. So they do in the 16 rows of law 6's wall under 1.9 Å, whose words are −12 to −24. No pair of a liquid stands
+so near.

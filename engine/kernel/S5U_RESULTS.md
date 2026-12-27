@@ -15,12 +15,15 @@ that the liquid itself visits. No measured number of water is in it.
 | law 6 | the walk | g/cm³ | kJ/mol a molecule | real water |
 |---|---|---|---|---|
 | liquid at 300 K | 600 molecules, 200 ps | 1.032 ± 0.002 | −45.19 ± 0.02 | 0.997; −41.5 |
-| ice at 240 K | 600 molecules, 50 ps | 0.941 ± 0.001 | −53.56 ± 0.02 | 0.920; −49.1 |
+| ice at 240 K | 600 molecules, 50 ps | 0.928 ± 0.001 | −53.56 ± 0.02 | 0.920; −49.1 |
 | ice at rest | columns of 2 and 5 cells | 0.965 | −63.10 | 0.934; −58.9 |
 
+The ice stands at a side of 22.3 Å, and its density is by the rise of its cells. A window on its heights cuts between
+two planes and reads 0.941.
+
 **The energies hold what the arms answer and not the nuclei's motion.** A molecule in a neighbour's field lengthens
-and softens, and that binds each pair and each triple harder. The rigid molecules' own motion adds back 3.5 to 3.9
-kJ/mol a molecule of the liquid (`COUNT.md`), and no walk here has it.
+and softens, and that binds each pair and each triple harder. The rigid molecules' own motion adds back 5.9 kJ/mol a
+molecule of the liquid at 300 K, by the count (`COUNT.md`) of the next law's liquid on trial, and no walk here has it.
 
 **The walk is sound.** A published rigid water, TIP4P/2005, takes the place of every solve on the same places
 (`map5u.mjs --known`) and goes through the same fits, clocks and slab. It reads 0.996 ± 0.004 g/cm³ under law 6 at 300
@@ -88,7 +91,7 @@ by 1.6 times its own error, the bar 1.5. They joined, and the round after it is 
 | FU1 a ps of 1,200 molecules at the picked clocks, s | 4.5 to 6; law 5's is 3.55 | 7 | **missed**: 8.24 beside law 5's 3.75 |
 | FU2 the liquid at 300 K, 200 ps | 1.00 to 1.04, −39.5 to −42 | it stands | 1.032 ± 0.002 and −45.19 ± 0.02: the density inside, the energy 3.2 deeper |
 | FU3 at 260, 350, 400 K | 1.03, 0.985, 0.94 | ±0.015 | not read: they wait for the map's next edition |
-| FU4 ice at 240 K, 50 ps | 0.92 to 0.94, −45 to −47 | it stands | it stands: 0.941 ± 0.001 and −53.56 ± 0.02, the energy 6.6 deeper |
+| FU4 ice at 240 K, 50 ps | 0.92 to 0.94, −45 to −47 | it stands | it stands: 0.928 ± 0.001 and −53.56 ± 0.02, the energy 6.6 deeper |
 | FU5 ice at rest | −56 to −59 | lighter than the liquid | −63.10, 0.965 g/cm³ at a side of 21.87 Å: lighter, and 4.1 deeper |
 | FU6 steam over the liquid at 450 K | 0.5 to 1.5 MPa | a liquid beside it | not read: it waits for the map's next edition |
 | FU7 near thirds by CCSD(T) less second order and the far third | 0.03 rms | 0.05 | 0.027 on 72 triples: met |

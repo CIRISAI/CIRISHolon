@@ -3,11 +3,11 @@
 One engine runs the cube on four sheets of water's phases. One is laid from published water, and the page's cube
 stands on it. Three are laid from walks of the kernel's own molecules: law 3 holds pairs of waters alone
 (`S5Y_RESULTS.md`), law 4 holds what a third water adds as well (`S5Z_RESULTS.md`), and law 5 joins the wider space,
-the charges' reach and more solved places (`S5J_RESULTS.md`). A sixth law, in which the whole liquid answers, walks
-and has no sheet (`S5U_RESULTS.md`). The three sheets are trials and not certified builds; `cube_trials/deltas.json`
-and `cube_trials/deltas5.json` hold their numbers. Laws 3 and 4 ran on `kernel_s5f.wasm`, law 5 on `kernel_s5v.wasm`.
-On the beats of `kernel_s5h.wasm` law 5's cube stands within 0.5 K of that, in the mean of its water at each second of
-the six scenes (`node cube5.mjs --water DIR`).
+the charges' reach and more solved places (`S5J_RESULTS.md`). A sixth law, in which the whole liquid answers
+(`S5U_RESULTS.md`), and a seventh, the fine law (`S5S_RESULTS.md`), walk and have no sheet. The three sheets are
+trials and not certified builds; `cube_trials/deltas.json` and `cube_trials/deltas5.json` hold their numbers. Laws 3
+and 4 ran on `kernel_s5f.wasm`, law 5 on `kernel_s5v.wasm`. On the beats of `kernel_s5h.wasm` law 5's cube stands
+within 0.5 K of that, in the mean of its water at each second of the six scenes (`node cube5.mjs --water DIR`).
 
 A difference from real water is read as a wire that is missing. The wire is named, built, and the cube is run again.
 No number is moved toward measured water. A difference that stands when every wire is in counts against the walk, and
@@ -22,16 +22,16 @@ it is reported here.
 | W3 | the charges' reach | a charge pulls past the walk's edge, and the cloud round a molecule answers it | `FieldCloud.lean` | in the kernel: clouds near and 145 waves far hold a liquid within 0.3 MPa of the whole sum, S5u |
 | W4 | the nuclei's motion | heat held in counts and not as a classical body holds it | `Count.lean` | in the kernel, S5n, and its count moves the sheet (`COUNTED_RESULTS.md`); its runs wait for the wires above them |
 | W5 | four waters and more | what is left when pairs and thirds are taken out | `Bodies.lean`, `WholeWater.lean` | in the kernel, S5u: every molecule bends in the field of all the others. On trial ten clusters of the liquid leave −0.02 ± 0.02 kJ/mol a molecule |
-| W6 | the arms' answer | a molecule's arms lengthen where a neighbour pulls | `Fast.lean` | in the kernel: S5u walks what S4d's function of 120 pairs says. 25 close pairs of the liquid miss it by 0.54 kJ/mol of 0.62. On trial it is formed anew on 972 pairs and 482 triples: neighbours' pulls add, and a molecule answers by its ten lowest states. 417 fresh pairs then leave −0.008 ± 0.011 kJ/mol a molecule |
-| W7 | the space's own limit | what a space wider than 41 functions a molecule still adds | `KeptSpace.lean`, `Squares.lean` | in the kernel: S5u walks the limit of 3,239 pairs. **Its rule binds a pair too hard**, by 0.21 kJ/mol in a hydrogen bond of the liquid, and W11 puts it right. S4w carries a triple to its limit, and 160 fresh ones move the liquid's push by −36 ± 27 MPa, toward a denser liquid. The law does not hold it |
-| W8 | the third at a distance | the far pull's own third, and a nearer form of what close waters add | `FarThird.lean` | in the kernel, S5u: the far third at the strength that the pair's pull gives it. S4w solves 274 triples by CCSD(T), and it leaves 0.027 kJ/mol rms of the 0.062 that they hold past second order. In the liquid the law's is too strong by 0.22 ± 0.08 kJ/mol a molecule |
-| W9 | the wall | what two waters hold where they are pushed closer than a map's walk reached | none in the tree | in the kernel: S5u's map holds 188 places of the wall |
-| W10 | the molecule's own shape | an arm 0.0103 bohr shorter, at the limit of its space | none in the tree | in the kernel: S4d's lone water rests there, and the arms' answer carries it to the pairs and the thirds. On trial with W11, W13's step and W15 it rests at 0.9580 Å and 104.55°, real water at 0.9578 and 104.50 |
-| W11 | the pairs' next space | 172 functions a molecule for 92, and what they still add | `KeptSpace.lean` | solved in the kernel by S4h: on 600 pairs a molecule of the liquid is bound 0.88 ± 0.04 kJ/mol less hard than by W7's rule, and the same places push outward by 100 ± 4 MPa more. Seven numbers carry the shift to the pairs left. On trial the slab at 300 K falls from 1.023 ± 0.002 to 0.998 ± 0.001 g/cm³. The law's next edition takes it |
-| W12 | the pair's own form | a contact read to six powers, a far water's quadrupole and octupole | none in the tree | on trial: 287 numbers leave a fresh pair 0.09 kJ/mol rms, and the liquid's push 4 ± 5 MPa |
-| W13 | CCSD(T) in the wider space | what a higher method adds to a pair, with room for both waters | none in the tree | solved in the kernel by S4n: on 168 pairs the law's word is 0.07 kJ/mol rms off, and three numbers hold the shift to 0.025. The law's next edition takes it |
-| W14 | the near third's finer form | the field's slopes, a neighbour's finer moments, a second rate of contact | `Bodies.lean` | on trial: 748 numbers for 245 halve what a third misses, on 20,286 triples |
-| W15 | the inner electrons and the speed of light | each oxygen's inner pair joins the solve, and its electrons move fast enough to weigh more | none in the tree | owed. On trial on 107 pairs a molecule of the liquid is bound 0.26 kJ/mol harder, nearly all of it in hydrogen bonds |
+| W6 | the arms' answer | a molecule's arms lengthen where a neighbour pulls | `Fast.lean` | in the kernel: S4r forms what a neighbour pulls on an arm, and what three waters do to it that no two do, on 3,912 pairs and 4,640 triples, and S5s walks it. 300 fresh pairs miss it by 0.010 kJ/mol rms of 0.535, where law 6's function missed close pairs of the liquid by 0.54 of 0.62. The liquid holds −1.29 ± 0.05 kJ/mol a molecule of it in its pairs and −1.34 ± 0.12 in its triples |
+| W7 | the space's own limit | what a space wider than 41 functions a molecule still adds | `KeptSpace.lean`, `Squares.lean` | in the kernel: S5u walks the limit of 3,239 pairs. **Its rule binds a pair too hard**, by 0.21 kJ/mol in a hydrogen bond of the liquid, and W11 puts it right. S4w carries a triple to its limit, and S5s walks that shift, formed on 1,747 rows |
+| W8 | the third at a distance | the far pull's own third, and a nearer form of what close waters add | `FarThird.lean` | in the kernel, S5u: the far third at the strength that the pair's pull gives it. S4w solves 274 triples by CCSD(T), and it leaves 0.027 kJ/mol rms of the 0.062 that they hold past second order. In the liquid law 6's is too strong by 0.22 ± 0.08 kJ/mol a molecule. S5s reads its own strength from those triples, 319.5 ± 8.7 hartree bohr⁹ for 368.4 |
+| W9 | the wall | what two waters hold where they are pushed closer than a map's walk reached | none in the tree | in the kernel: S5u's map holds 188 places of the wall, and S5s's 461 of its own |
+| W10 | the molecule's own shape | an arm 0.0103 bohr shorter, at the limit of its space | none in the tree | in the kernel: S4d's lone water rests there, and the arms' answer carries it to the pairs and the thirds. With the next space it rests at 0.9586 Å and 104.43°, real water at 0.9578 and 104.50, and S5s's held water is that one |
+| W11 | the pairs' next space | 172 functions a molecule for 92, and what they still add | `KeptSpace.lean` | solved in the kernel by S4h: on 600 pairs a molecule of the liquid is bound 0.88 ± 0.04 kJ/mol less hard than by W7's rule, and the same places push outward by 100 ± 4 MPa more. Seven numbers carry the shift to the pairs left. On trial the slab at 300 K falls from 1.023 ± 0.002 to 0.998 ± 0.001 g/cm³. S5s walks it |
+| W12 | the pair's own form | a contact read to six powers, a far water's quadrupole and octupole | `Own.lean` | in the kernel, S5s: 287 numbers and 109 squares of the pair's own, formed on 7,837 pairs. The folds leave the liquid's push −0.2 ± 2.4 MPa |
+| W13 | CCSD(T) in the wider space | what a higher method adds to a pair, with room for both waters | none in the tree | solved in the kernel by S4n: on 168 pairs the law's word is 0.07 kJ/mol rms off, and three numbers hold the shift to 0.025. S5s walks it |
+| W14 | the near third's finer form | the field's slopes, a neighbour's finer moments, a second rate of contact | `Bodies.lean`, `Own.lean` | in the kernel, S5s: 748 numbers for 245, formed on 28,085 triples, leave 0.111 to 0.004 kJ/mol rms by distance, and 13 ± 9 MPa of the liquid's push |
+| W15 | the inner electrons and the speed of light | each oxygen's inner pair joins the solve, and its electrons move fast enough to weigh more | none in the tree | owed. On trial on 156 pairs a molecule of the liquid is bound 0.27 kJ/mol harder, nearly all of it in hydrogen bonds, and eight walks with it read the liquid 0.6 ± 0.2% denser |
 
 ## 2. The waters
 
@@ -61,21 +61,22 @@ The ice melts at 197 K or under, 76 K or more under real ice.
 
 **What the sixth law does**, in a slab of 600 molecules at 300 K and no push. With the whole field, the whole bending,
 the far pull's third, the space's limit in the pairs and what the arms answer, the liquid stands at 1.032 ± 0.002
-g/cm³ and −45.19 kJ/mol a molecule, beside 0.997 and −41.5 in real water. The nuclei's own motion takes 3.5 to 3.9
-kJ/mol off the energy, and the walk does not hold it. The same programs walk a published model of water to 0.996 ±
-0.004, and its published density is 0.997. So 3.5% is left to the law.
+g/cm³ and −45.19 kJ/mol a molecule, beside 0.997 and −41.5 in real water. The same programs walk a published model of
+water to 0.996 ± 0.004, and its published density is 0.997. So 3.5% is left to the law.
 
-**What closes it, on trial.** The pairs' limit is the largest piece. Put right by W11, it takes the slab from 1.023 ±
-0.002 to 0.998 ± 0.001 g/cm³. With every piece of W6 to W15 laid, sixteen walks of 75 ps read 1.011 ± 0.001 g/cm³ and
-−45.12 ± 0.01 kJ/mol. They look at every part of the force every 5 fs, the beat that the kernel's own clock picks for
-this law. The walks of W11's row look at W14's three-water part every 10 fs. At that beat the law gains 0.5 kJ/mol a
-molecule a ps when it walks free, and a bath takes it out. The density does not feel it: fourteen walks of the whole
-law at 10 fs read 1.010 ± 0.001. Two things are not counted in the numbers. A slab this thin reads 0.3 to 0.6% under
-the bulk. The nuclei's motion takes 1.0 to 1.5% off, by a published model of water made to be walked with it. No piece
-moves toward measured water, and none of them walks in the kernel before the law's next edition.
+**What the seventh law does**, in the same slab at the same clocks (`S5S_RESULTS.md`). It holds the pairs' limit put
+right, CCSD(T)'s step, the arms' answer formed on the liquid's own pairs and triples, and a finer sight of each
+neighbour. The liquid at 300 K stands at 1.007 ± 0.001 g/cm³ by 16 walks, 1.0% over real water, where the sixth law
+stood 3.5% over. It reads 0.998 at 260 K, 0.992 at 350 K and 0.954 at 400 K, and real water has 0.997, 0.974 and
+0.937. A molecule of it is bound by 44.60 kJ/mol at 300 K. Its ice stands at 240 K at 0.927 ± 0.001 g/cm³, and real
+ice has 0.920.
 
-**The same pair holds steam**, on trial. Its second virial coefficient, the nuclei's motion counted to first order, is
-within 3% of real steam's from 400 to 800 K.
+**What these numbers do not hold.** A slab twice as thick reads 1.010 ± 0.001 g/cm³. The nuclei's motion takes 1.0 to
+1.5% off the density, by a published model of water made to be walked with it. On trial it also takes 5.9 kJ/mol a
+molecule off the energy at 300 K, by the count (`COUNT.md`) of this law's own liquid. W15 is not in the law.
+
+**The same pair holds steam.** With the nuclei's motion counted to first order, its second virial coefficient is 2.7
+to 4.8% weaker than real steam's from 400 to 800 K.
 
 ## 3. The cube under the same buttons, 15 composites a side
 

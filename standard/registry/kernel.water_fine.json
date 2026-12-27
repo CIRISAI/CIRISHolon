@@ -1,0 +1,527 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.water_fine",
+  "name": "the kernel's law of water in which a molecule sees each neighbour finer",
+  "plain": "S5s is the seventh law of the kernel's water. A molecule gathers 68 numbers of each neighbour where law 6 gathered 40, every pair's own square comes off what three waters add, and a pair has squares and a far pull of its own. The kernel forms the law itself on 7,837 pairs and 28,085 triples that it solved. The rows hold the pairs' next space, CCSD(T)'s step in the wider space, and the answer of the molecules' arms formed on the liquid's own pairs and triples. No number of real water is read. Its liquid at 300 K is 1.0% too dense, where law 6's was 3.5%, with the nuclei classical in both. Its ice stands at 240 K and is lighter than its liquid. By its pair steam's second virial coefficient is within 5% of real steam's from 400 to 800 K.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the window's molecules of S5, up to 1,200 rigid waters of the wider solve's shape, the field at three sites of each, the 68 numbers that each gathers of its neighbours, and its answer; and the solved pairs and triples, handed over by rooms of 2,048 rows, each energy kept in its named parts",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5s.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_whole",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.next_space",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.deep_pair",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.deep_third",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.arms_pulls",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_looks",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5S_RESULTS.md",
+      "quote": "Its file of rows, `map5s.json` with `map5s.bin`, holds 7,837 pairs and 28,085 triples, each solved by the kernel."
+    },
+    {
+      "path": "engine/kernel/S5S_RESULTS.md",
+      "quote": "a finer near third and a finer pair are in it. No measured number of water is."
+    },
+    {
+      "path": "engine/kernel/S5S_RESULTS.md",
+      "quote": "| the pairs, 1,355 twins | 0.004 ± 0.007 | −0.2 ± 2.4 |"
+    },
+    {
+      "path": "engine/kernel/S5S_RESULTS.md",
+      "quote": "| the triples, 7,644 twins | 0.057 ± 0.043 | 13.4 ± 8.8 |"
+    },
+    {
+      "path": "engine/kernel/S5S_RESULTS.md",
+      "quote": "461 pairs that no liquid meets close it: the law's own least pairs, solved and formed again, and close pairs at random turns."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what a call returns, the digest of the formed numbers and of the state, the energies and the forces"
+    },
+    {
+      "id": "back",
+      "reads": "the calls of laws 3 to 6 on this module"
+    },
+    {
+      "id": "rows",
+      "reads": "the solved rows as the pass reads them and as the forming does"
+    },
+    {
+      "id": "unseen",
+      "reads": "pairs and triples that the law's own walk visits and that the numbers were not formed from"
+    },
+    {
+      "id": "steam",
+      "reads": "steam's second virial coefficient by this law's pair, with the nuclei's motion to first order"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/FINE.md",
+            "quote": "the module is its pins at every record"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the digests of the numbers and of the state, the energies and the forces, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5s.json, by holon-kernel-ref's examples/pin5s.rs)",
+            "over": "333 records of six scripts, and 429 answers of the forming"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "back/laws_before",
+      "readers": [
+        {
+          "id": "laws_before",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/FINE.md",
+            "quote": "laws 3 to 6 give S5u's records by bits"
+          },
+          "budget": {
+            "quantity": "the records of S5u's and S5j's scripts under laws 3 to 6 on this module, against their own pins",
+            "agrees_with": "the pins of the tiers before it (engine/kernel/pins5u.json and pins5j.json)",
+            "over": "1,195 records"
+          },
+          "reads": [
+            "back"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "rows/the_solves",
+      "readers": [
+        {
+          "id": "the_solves",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/FINE.md",
+            "quote": "with the field plain, the pass on two waters under 12 bohr is the forming's own reading of a pair, and on three its reading of the third, within 1e-9 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the pass's energy of 60 pairs and 40 triples less the forming's own, in kJ/mol: the largest",
+            "bound": 1e-9,
+            "unit": "absolute"
+          },
+          "reads": [
+            "rows"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "unseen/own_walk",
+      "readers": [
+        {
+          "id": "own_walk",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/FINE.md",
+            "quote": "twins of the law's own walk that no fold holds miss a shell by under 1.5 of what the folds leave out"
+          },
+          "budget": {
+            "quantity": "the law's reading of a solved pair or triple less the solve: the root mean square of a shell over what the folds leave out of that shell, the largest of eighteen shells",
+            "bound": 1.5,
+            "unit": "relative"
+          },
+          "reads": [
+            "unseen"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "steam/real_steam",
+      "readers": [
+        {
+          "id": "real_steam",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/FINE.md",
+            "quote": "FS6 steam's second virial coefficient at 400 to 800 K, the nuclei's motion to first order"
+          },
+          "budget": {
+            "quantity": "the law's second virial coefficient less real steam's by IAPWS-95, over real steam's, the largest of nine temperatures from 400 to 800 K",
+            "bound": 0.05,
+            "unit": "relative"
+          },
+          "reads": [
+            "steam"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/FINE.md",
+            "quote": "the module is its pins at every record"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the digests of the numbers and of the state, the energies and the forces, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5s.json, by holon-kernel-ref's examples/pin5s.rs)",
+            "over": "333 records of six scripts, and 429 answers of the forming"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "laws_before",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/FINE.md",
+            "quote": "laws 3 to 6 give S5u's records by bits"
+          },
+          "budget": {
+            "quantity": "the records of S5u's and S5j's scripts under laws 3 to 6 on this module, against their own pins",
+            "agrees_with": "the pins of the tiers before it (engine/kernel/pins5u.json and pins5j.json)",
+            "over": "1,195 records"
+          },
+          "reads": [
+            "back"
+          ]
+        },
+        {
+          "id": "the_solves",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/FINE.md",
+            "quote": "with the field plain, the pass on two waters under 12 bohr is the forming's own reading of a pair, and on three its reading of the third, within 1e-9 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the pass's energy of 60 pairs and 40 triples less the forming's own, in kJ/mol: the largest",
+            "bound": 1e-9,
+            "unit": "absolute"
+          },
+          "reads": [
+            "rows"
+          ]
+        },
+        {
+          "id": "own_walk",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/FINE.md",
+            "quote": "twins of the law's own walk that no fold holds miss a shell by under 1.5 of what the folds leave out"
+          },
+          "budget": {
+            "quantity": "the law's reading of a solved pair or triple less the solve: the root mean square of a shell over what the folds leave out of that shell, the largest of eighteen shells",
+            "bound": 1.5,
+            "unit": "relative"
+          },
+          "reads": [
+            "unseen"
+          ]
+        },
+        {
+          "id": "real_steam",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/FINE.md",
+            "quote": "FS6 steam's second virial coefficient at 400 to 800 K, the nuclei's motion to first order"
+          },
+          "budget": {
+            "quantity": "the law's second virial coefficient less real steam's by IAPWS-95, over real steam's, the largest of nine temperatures from 400 to 800 K",
+            "bound": 0.05,
+            "unit": "relative"
+          },
+          "reads": [
+            "steam"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5s on S5u's module: rigid waters of the solve's own shape under law 7, every look whole at each step of 5 fs, the step that o_pick sets; pairs by CCSD(T) in aug-cc-pVDZ with the next space's limit, the step in the wider space and what their arms answer; triples by second order in the three's functions with their shift in the wider space and what their arms answer; clouds of 14 and of 18 bohr and waves to 0.36 a bohr; the nuclei classical in every walk; binary64, one operation at a time; the runs of 2026-12-27 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5S_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af"
+          },
+          "quote": "pins at 333 records of 6 scripts, equal by bits"
+        },
+        {
+          "gate": "the kernel, S5s: the committed kernel_s5s.wasm meets the referee's pins (pins5s.sha256; S5s 9 of 9 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "back/laws_before",
+        "of": "reader",
+        "reader": "laws_before"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5S_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af"
+          },
+          "quote": "1,195 records of S5u and S5j under laws 3 to 6, equal by bits"
+        },
+        {
+          "gate": "the kernel, S5s: the committed kernel_s5s.wasm meets the referee's pins (pins5s.sha256; S5s 9 of 9 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "rows/the_solves",
+        "of": "reader",
+        "reader": "the_solves"
+      },
+      "bound": {
+        "value": 5e-12,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5S_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af"
+          },
+          "quote": "the pass is the forming's reading of 60 pairs within 5.0e-12 kJ/mol and of 40 triples within 6.3e-14; the bar 1e-9"
+        },
+        {
+          "gate": "the kernel, S5s: the committed kernel_s5s.wasm meets the referee's pins (pins5s.sha256; S5s 9 of 9 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "unseen/own_walk",
+        "of": "reader",
+        "reader": "own_walk"
+      },
+      "bound": {
+        "value": 1.41,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5S_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af"
+          },
+          "quote": "168 pair twins and 297 triple twins of the law's own walk, solved after it, miss each of eighteen shells by 0.67 to 1.41 of what the folds leave out; the bar 1.5"
+        },
+        {
+          "gate": "the kernel, S5s: the committed kernel_s5s.wasm meets the referee's pins (pins5s.sha256; S5s 9 of 9 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "steam/real_steam",
+        "of": "reader",
+        "reader": "real_steam"
+      },
+      "bound": {
+        "value": 0.048,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5S_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af"
+          },
+          "quote": "| FS6 steam's second virial coefficient, 400 to 800 K | 1 to 3% weaker | 5% | 2.7 to 4.8% weaker: met"
+        },
+        {
+          "gate": "the kernel, S5s: the committed kernel_s5s.wasm meets the referee's pins (pins5s.sha256; S5s 9 of 9 gates, the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants5s.mjs, one edit each, in the near third, the pair's own numbers, the forming, the far third and the clock; a fault is caught when a test that is green with no fault is red",
+      "planted": 13,
+      "caught": 13,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5S_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "dc07819a2d1f25e943297e64860ba720313dbdc490c49d0bf770f96b9d08f8af"
+          },
+          "quote": "**The planted faults**, `node plants5s.mjs`: 13 of 13 planted faults caught"
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "liquid_density_at_300_k": {
+      "value": 1.007,
+      "unit": "g/cm^3",
+      "source": {
+        "path": "engine/kernel/S5S_RESULTS.md",
+        "quote": "| liquid at 300 K | 16 of 600 molecules, 75 ps | 1.007 ± 0.001 | −44.60 ± 0.02 | 1.015; −45.1 | 0.997; −41.5 |"
+      }
+    },
+    "liquid_density_at_260_k": {
+      "value": 0.998,
+      "unit": "g/cm^3",
+      "source": {
+        "path": "engine/kernel/S5S_RESULTS.md",
+        "quote": "| liquid at 260 K | 4 of 600 molecules, 100 ps | 0.998 ± 0.004 | −47.76 ± 0.04 | 1.015 | 0.997 |"
+      }
+    },
+    "liquid_density_at_350_k": {
+      "value": 0.992,
+      "unit": "g/cm^3",
+      "source": {
+        "path": "engine/kernel/S5S_RESULTS.md",
+        "quote": "| liquid at 350 K | 4 of 600 molecules, 75 ps | 0.992 ± 0.002 | −40.91 ± 0.01 | 0.990 | 0.974 |"
+      }
+    },
+    "liquid_density_at_400_k": {
+      "value": 0.954,
+      "unit": "g/cm^3",
+      "source": {
+        "path": "engine/kernel/S5S_RESULTS.md",
+        "quote": "| liquid at 400 K | 4 of 600 molecules, 75 ps | 0.954 ± 0.001 | −37.33 ± 0.04 | 0.945 | 0.937 |"
+      }
+    },
+    "ice_density_at_240_k": {
+      "value": 0.927,
+      "unit": "g/cm^3",
+      "source": {
+        "path": "engine/kernel/S5S_RESULTS.md",
+        "quote": "| ice at 240 K | 3 of 600 molecules, 50 ps | 0.927 ± 0.001 | −53.54 ± 0.02 | 0.935; −54 | 0.920; −49.1 |"
+      }
+    },
+    "ice_density_at_rest": {
+      "value": 0.97,
+      "unit": "g/cm^3",
+      "source": {
+        "path": "engine/kernel/S5S_RESULTS.md",
+        "quote": "| ice at rest | columns of 2 and 5 cells | 0.970 | −63.09 | lighter than the liquid | 0.934; −58.9 |"
+      }
+    },
+    "picosecond_of_1200_molecules": {
+      "value": 18.5,
+      "unit": "s of a processor",
+      "source": {
+        "path": "engine/kernel/S5S_RESULTS.md",
+        "quote": "| 14; law 6's is 8.2 | 18 | 18.5 beside law 6's 10.9: **missed** |"
+      }
+    },
+    "walked_free_the_law_gains": {
+      "value": 0.4,
+      "unit": "J/mol a molecule a ps",
+      "source": {
+        "path": "engine/kernel/S5S_RESULTS.md",
+        "quote": "over 24 ps free on law 7's clock the energy goes 0.4 J/mol a molecule a ps, its noise 10.6; the bar 8"
+      }
+    }
+  },
+  "not_claimed": [
+    "Real water's liquid. The law's own at 300 K is 1.0% too dense, with its nuclei classical.",
+    "A melting point, a critical point or a sheet of the cube. The units of RUNS.md read them.",
+    "The nuclei's own motion: every walk is classical, and by a published rigid water the motion takes 1.0 to 1.5% off the density.",
+    "The inner electrons and the speed of light: on trial they make the liquid 0.6 ± 0.2% denser and bind a molecule 0.41 ± 0.03 kJ/mol harder.",
+    "The triples of the fresh twins in the wider space: their solves are of the narrower one."
+  ],
+  "owed": [
+    "The row of RUNS.md under this law with the count of the nuclei's motion, the cube's sheet from it, and the ledger's column.",
+    "The inner electrons of each oxygen and the speed of light in the pairs (DELTAS.md, W15).",
+    "The rest of the drawn triples, for the triples' own doubt."
+  ]
+}

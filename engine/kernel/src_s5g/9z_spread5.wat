@@ -604,11 +604,12 @@
 
 ;; $g_pass() -> f64: THE PASS UNDER THE SPREAD (B6; referee `Mirror::g_pass`). Mode 1: the places kept, the step's
 ;; draws, the law's pass on the plus side and on the minus side, the places back, at a k-th step that is a whole look
-;; the middle's pass for V, then $g_finish and the mean potential. Mode 2: at such a step the two sides for V_s, and
-;; the middle's pass last, whose pushes and potential stand. Result: the size that $m_step sums.
+;; the middle's pass for V, then $g_finish and the mean potential. Mode 2: at such a step the two sides for V_s,
+;; $g_finish for the own sums' reading, and the middle's pass last, whose pushes and potential stand.
+;; Result: the size that $m_step sums.
 ;; Reads n5, steps5, epot5, mode, every, the last steps. Writes $R5 and back, $F5, epot5, the gap's sums.
 ;; Must not break: the gap takes a reading once a step, and the own sums one; the middle's pass comes after both
-;; sides and before $F5 is written.
+;; sides and before $F5 is written; under mode 2 the middle's pass writes $F5 last.
 (func $g_pass (result f64)
   (local $n i32) (local $bytes i32) (local $step i64) (local $mode i32) (local $every i64) (local $whole i32)
   (local $look i32) (local $a f64) (local $b f64) (local $c f64) (local $ep f64) (local $em f64) (local $vs f64)
@@ -648,6 +649,10 @@
   (local.set $size (f64.mul (f64.const 0.5) (f64.add (local.get $a) (local.get $b))))
   (if (i32.or (local.get $look) (i32.eq (local.get $mode) (i32.const 2)))
     (then
+      (if (i32.eq (local.get $mode) (i32.const 2))
+        (then
+          (call $g_finish (i64.ne (local.get $step) (i64.load offset=48 (local.get $g))))  ;; the last sums' step
+          (i64.store offset=48 (local.get $g) (local.get $step))))
       (local.set $c (call $m_pass0))
       (call $g_bind (local.get $whole))
       (local.set $gap (f64.sub (local.get $vs) (f64.load offset=752 (global.get $HEAD0))))  ;; epot5

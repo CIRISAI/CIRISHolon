@@ -622,6 +622,11 @@ impl Mirror {
         let vs = 0.5 * (ep + em);
         let mut size = 0.5 * (a + b);
         if look || mode == 2 {
+            if mode == 2 {
+                let read = step != self.spread.long(LASTK);
+                self.g_finish(read);
+                self.spread.put_long(LASTK, step);
+            }
             let c = self.forces0();
             self.g_bind(whole);
             let gap = vs - self.epot5;

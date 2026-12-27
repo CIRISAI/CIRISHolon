@@ -1,0 +1,8 @@
+s300_1 300 60 10
+s300_2 300 60 11
+s300_3 300 60 12
+s300_4 300 60 13
+c300_1 300 60 10 --mode classical
+c300_2 300 60 11 --mode classical
+c300_3 300 60 12 --mode classical
+c300_4 300 60 13 --mode classical

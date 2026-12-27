@@ -6,6 +6,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 kernel="$(cd "$here/../.." && pwd)"
 name="$1"
 cd "$kernel" || exit 1
+sha256sum kernel_s5g.wasm > "$here/b/logs/$name.sha256"
 nice -n 19 node walk5g.mjs "$@" --widths own --kind 1 --out "$here/b" > "$here/b/logs/$name.log" 2>&1
 code=$?
 (

@@ -1,1 +1,4 @@
 600 waters, law 7 on kernel_s5g.wasm, spread, 240 K, side 22.3, 5.0 fs, coins, seed 1001, widths own over 200 steps, four baths held over 1 ps, the count heard at every step in parts of 1000 takes
+   5.0 ps  361 named  count 0.0302 0.1437 0.0883 0.1055  own 0.0302 0.1440 0.0881 0.1055  all 0.0302 0.1453 0.0888 0.1067  root of squares 0.0302 0.1440 0.0881 0.1055  235.1 K
+  10.0 ps  361 named  count 0.0302 0.1441 0.0884 0.1057  own 0.0302 0.1441 0.0882 0.1057  all 0.0302 0.1452 0.0888 0.1067  root of squares 0.0302 0.1441 0.0882 0.1057  234.5 K
+  15.0 ps  361 named  count 0.0302 0.1439 0.0884 0.1056  own 0.0302 0.1441 0.0882 0.1057  all 0.0302 0.1452 0.0888 0.1066  root of squares 0.0302 0.1442 0.0882 0.1057  242.7 K

@@ -1,0 +1,21 @@
+S4l thirds 2/4: 2028 of 2977 to solve
+thirds 1 of 2028: 5.013 angstrom, the third 0.1323, the field's 0.1150 kJ/mol; 3.7 s
+thirds 2 of 2028: 2.807 angstrom, the third -2.1164, the field's -1.9768 kJ/mol; 4.6 s
+thirds 3 of 2028: 6.855 angstrom, the third -0.0039, the field's -0.0041 kJ/mol; 4.5 s
+thirds 4 of 2028: 2.866 angstrom, the third -1.9700, the field's -1.9225 kJ/mol; 4.2 s
+thirds 5 of 2028: 5.184 angstrom, the third 0.2737, the field's 0.2598 kJ/mol; 5.2 s
+thirds 6 of 2028: 5.763 angstrom, the third 0.0312, the field's 0.0304 kJ/mol; 3.6 s
+thirds 7 of 2028: 4.250 angstrom, the third -0.0264, the field's -0.0240 kJ/mol; 4.8 s
+thirds 8 of 2028: 6.950 angstrom, the third -0.0423, the field's -0.0414 kJ/mol; 3.6 s
+thirds 9 of 2028: 6.775 angstrom, the third 0.0084, the field's 0.0085 kJ/mol; 3.3 s
+thirds 10 of 2028: 4.641 angstrom, the third -0.1668, the field's -0.1617 kJ/mol; 3.9 s
+thirds 11 of 2028: 2.804 angstrom, the third -3.4490, the field's -3.4052 kJ/mol; 4.2 s
+thirds 12 of 2028: 3.752 angstrom, the third -0.7236, the field's -0.7004 kJ/mol; 5.2 s
+thirds 13 of 2028: 6.921 angstrom, the third 0.1616, the field's 0.1566 kJ/mol; 4.8 s
+thirds 14 of 2028: 5.930 angstrom, the third -0.4059, the field's -0.4218 kJ/mol; 4.3 s
+thirds 15 of 2028: 6.945 angstrom, the third -0.0258, the field's -0.0257 kJ/mol; 3.5 s
+thirds 16 of 2028: 6.944 angstrom, the third 0.0031, the field's 0.0031 kJ/mol; 4.1 s
+thirds 17 of 2028: 4.923 angstrom, the third -0.3674, the field's -0.3629 kJ/mol; 5.5 s
+thirds 18 of 2028: 6.565 angstrom, the third 0.0415, the field's 0.0417 kJ/mol; 4.2 s
+thirds 19 of 2028: 4.350 angstrom, the third -1.0181, the field's -0.9893 kJ/mol; 4.0 s
+thirds 20 of 2028: 7.127 angstrom, the third -0.0740, the field's -0.0827 kJ/mol; 3.8 s

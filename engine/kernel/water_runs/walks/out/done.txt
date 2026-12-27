@@ -26,3 +26,9 @@ l7_liq260_cl_1
 l7_liq260_sp_1
 l7_liq280_cl_1
 l7_liq280_sp_1
+l7_ice200_s2215_sp
+l7_liq350_cl_1
+l7_liq350_sp_1
+l7_ice200_s2215_cl
+l7_ice200_s2230_cl
+l7_ice200_s2230_sp

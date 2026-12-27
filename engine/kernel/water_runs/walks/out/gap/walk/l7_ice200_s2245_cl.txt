@@ -1,0 +1,4 @@
+600 waters, law 7, cl at 200 K, 5 fs, the turnings 1 times as heavy, bath 5 and 10 a ps, side 22.45; moments 0.6348 1.8032 1.1684; widths 0.0335 0.1784 0.1059 0.1315; the taps' 1.003
+   1.0 ps  0.9212 g/cm3  U -54.445 kJ/mol  heats 198.2 203.8 204.5 203.5 K  baths 200 200 200 200 K  push - MPa, by the spread force on the same places -  the spread adds -, first by the pushes -  6 s, 6 s on the clock
+   2.0 ps  0.9251 g/cm3  U -54.637 kJ/mol  heats 200.0 198.0 198.2 197.6 K  baths 200 200 200 200 K  push - MPa, by the spread force on the same places -  the spread adds -, first by the pushes -  13 s, 13 s on the clock
+   3.0 ps  0.9193 g/cm3  U -54.698 kJ/mol  heats 196.5 198.2 204.0 200.7 K  baths 200 200 200 200 K  push - MPa, by the spread force on the same places -  the spread adds -, first by the pushes -  18 s, 18 s on the clock

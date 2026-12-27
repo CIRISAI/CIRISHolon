@@ -1,0 +1,4 @@
+ice at 40 K: 39.93 K between the looks, 37.96 K at them, 1.96 ± 0.04 apart; c 0.98360 ± 0.00032
+the liquid at 250 K: 254.22 K between the looks, 240.01 K at them, 14.21 ± 0.18 apart; c 0.98137 ± 0.00024
+the one fluid at 750 K: 750.55 K between the looks, 733.09 K at them, 17.46 ± 0.39 apart; c 0.99224 ± 0.00017
+warm: 2400 steps of 5 fs, 129.31 ms of processor a step

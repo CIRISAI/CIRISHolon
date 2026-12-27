@@ -14,3 +14,9 @@
 13:29:17 R1 begins, process 32509
 13:30:51 W1:0.22 is read
 13:30:51 W1:0.03 begins, process 32700
+13:34:33 W1:0.03 is read
+13:34:33 warm begins, process 869
+13:38:21 R1 is read
+13:38:21 R3:10:0 begins, process 1326
+13:40:52 warm is read
+13:40:52 W2:420 begins, process 1639

@@ -1,8 +1,9 @@
 # Line spread B (machine 13): the kernel's spread walk on law 7, the brief's part 6
 
 **Where it stands.** B2 and B3 stand: law 7's liquid in a bath of 300 K reads 0.9982 ± 0.0007 g/cm3 under the
-spread walk and 1.0091 ± 0.0009 g/cm3 under the classical walk, four slabs of 50 ps each. B1 stands. B4's four
-ice walks are walking; B5, the slabs again at 120 ps, and B7 follow in the queue (`b_queue2.txt`).
+spread walk and 1.0091 ± 0.0009 g/cm3 under the classical walk, four slabs of 50 ps each. B1 stands. B4 stands: law 7's
+ice at 240 K rests at 0.9024 ± 0.0003 g/cm3 under the spread walk and 0.9349 ± 0.0003 g/cm3 under the classical
+walk. B5's heard walks and the slabs again at 120 ps are walking; B7 follows in the queue (`b_queue2.txt`).
 
 Two editions of `kernel_s5g.wasm` walk here. The first is sha256
 `5b2bbf2f6832b701cc588287ef78094376f7da54e5f7e879253d82b3d282eb5d`: B1, B2 (`s300_1` to `_4`) and B3 (`c300_1`
@@ -71,7 +72,49 @@ walk's density stands 1.08% under the classical walk's, 0.0109 ± 0.0011 g/cm3.
   number. B6's liquid is read from `s300L` beside `c300L` on the second edition.
 - The cost, four walks at once: 10.4 s of processor a ps on c300_1; the spread walk's 17.2 s is 1.66 of it.
 
-## B4 to B8
+## B4, law 7's ice at 240 K: the bar is met
+The brief's bar: the error of the density where nothing pushes at most 0.003 g/cm3; a third side where it is
+over. Foretold on trial: 0.902 ± 0.003 g/cm3 at 235 K; the classical ice 0.927 ± 0.001 g/cm3. One walk a side and
+a mode, 50 ps read, on the second edition. A walk's error is of its five blocks of 10 ps. The side where nothing
+pushes is by the line through the two sides (`walk5g.mjs read`).
+
+**The reading, the spread walk: nothing pushes at a side of 22.316 ± 0.004 angstrom, 0.9024 ± 0.0003 g/cm3,
+-48.342 ± 0.019 kJ/mol a molecule.** The error is 0.0003 g/cm3: met, and no third side is walked. The reading
+stands 0.0004 g/cm3 over the foretold 0.902, inside its 0.003. The side at rest stands 0.016 angstrom past the
+widest side walked, where the push is 8 ± 3 MPa.
+
+**The classical walk: 22.100 ± 0.006 angstrom, 0.9349 ± 0.0003 g/cm3, -53.700 ± 0.028 kJ/mol a molecule.** The
+brief names 0.927 ± 0.001 g/cm3 by S5s's bath, with no bar: the reading stands 0.0079 g/cm3 over it. This is
+news for the lead: the four baths' classical ice is 0.85% denser than the number the brief carries. The spread
+walk's ice at rest stands 3.48% under the classical walk's, 0.0325 ± 0.0004 g/cm3.
+
+| walk | side, A | density, g/cm3 | potential, kJ/mol | push, MPa | heats: travel, x, y, z, K | V_s - V, kJ/mol |
+|---|---|---|---|---|---|---|
+| s240w221_1 | 22.1 | 0.9110 ± 0.0005 | -48.556 ± 0.033 | 110 ± 2 | 240.00 240.02 240.00 240.02 | 3.8359 ± 0.0060 |
+| s240w223_1 | 22.3 | 0.9030 ± 0.0004 | -48.358 ± 0.019 | 8 ± 3 | 239.99 240.04 239.97 240.02 | 3.7790 ± 0.0050 |
+| c240w221_1 | 22.1 | 0.9349 ± 0.0001 | -53.700 ± 0.040 | 0 ± 3 | 240.01 240.00 239.95 240.05 | 4.1128 ± 0.0046 |
+| c240w223_1 | 22.3 | 0.9255 ± 0.0003 | -53.427 ± 0.035 | -123 ± 6 | 240.01 240.00 239.94 240.05 | 4.0467 ± 0.0072 |
+
+- The mean own widths, travel in angstrom and the turnings about x, y, z in rad. The spread walk: 0.0302, 0.1450,
+  0.0887, 0.1065 at 22.1 A and 0.0302, 0.1452, 0.0888, 0.1066 at 22.3 A. The classical walk: 0.0302, 0.1438,
+  0.0882, 0.1056 at 22.1 A and 0.0302, 0.1440, 0.0884, 0.1058 at 22.3 A.
+- T5 (B8): each of the sixteen mean heats stands within 0.06 K of 240 K. Met.
+- The potential's slope over the 50 ps read is -0.0038 and -0.0016 kJ/mol a ps on the spread walks and -0.0052
+  and -0.0045 on the classical ones: the ice's potential falls by 0.1 to 0.3 kJ/mol over the 50 ps.
+
+## B6, the free energy that the spread adds, by the mean of the two ends
+As `walk5g.mjs read` gives it: half the sum of the two walks' `V_s - V`, and the springs' own counts on the
+spread walk. Its error is the root of the squares of the three parts' errors, each by blocks of 10 ps.
+
+| pair | V_s - V classical | V_s - V spread | springs' own counts | the spread adds, kJ/mol a molecule |
+|---|---|---|---|---|
+| ice, 240 K, side 22.1 A | 4.113 ± 0.005 | 3.836 ± 0.006 | 0.390 ± 0.001 | 4.364 ± 0.004 |
+| ice, 240 K, side 22.3 A | 4.047 ± 0.007 | 3.779 ± 0.005 | 0.380 ± 0.001 | 4.293 ± 0.004 |
+
+- By the line through the two sides, at the spread walk's side at rest (22.316 A) the spread adds 4.287 kJ/mol.
+- The liquid at 300 K waits for `s300L` beside `c300L` on the second edition.
+
+## B5, B7, B8
 Walking or queued on the second edition. Their rows come here as they end.
 
 ## Files

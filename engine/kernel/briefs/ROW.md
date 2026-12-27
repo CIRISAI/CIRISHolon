@@ -1,8 +1,8 @@
 # Brief 15: the cube's constants from the kernel's own water
 
-Build mode for the program; the runs are a campaign, on the research lead's word of 2026-12-26. It is the seventh step up
-from the hadron. `GROWN.md` gives the kernel a law of water fitted on pairs that it solved itself. `BENCH.md` gives it
-a bench that reads the six constants of the cube's clock from ice and liquid of its own molecules, and has read
+Build mode for the program; the runs are a campaign, on the research lead's word of 2026-12-26. It is the seventh step
+up from the hadron. `GROWN.md` gives the kernel a law of water fitted on pairs that it solved itself. `BENCH.md` gives
+it a bench that reads the six constants of the cube's clock from ice and liquid of its own molecules, and has read
 TIP3P's. This brief reads the kernel's own. This file is edited in place as the runs teach. `ROW_RESULTS.md` holds the
 readings.
 
@@ -58,8 +58,8 @@ molecules, 0.58 at 960 and 0.93 to 1.17 at 1,200, at 5.2, 7.5 and 10.2 ms a step
 and then the bench's calls alone. Its file names the module, the law's hash, the FNV-1a 64 of every call's text and
 the kernel's two digests at its end. A mean is over blocks of 800 steps. `rowgate5y.mjs` holds the tests of part 5.
 
-- **R1, the lattice.** Columns of 5 cells at sides 22.0 to 23.5 Å by 0.3, `rise = side·√3/5`: 40 ps at 100 K, 10 at
-  60 K, 20 read. `side*` is the lowest point of the parabola through the three lowest, and `rise*` the spacing of the
+- **R1, the lattice.** Columns of 5 cells at sides 22.0 to 23.5 Å by 0.3, `rise = side·√3/5`: 40 ps at 100 K, 10 at 60
+  K, 20 read. `side*` is the lowest point of the parabola through the three lowest, and `rise*` the spacing of the
   cells inside at `side*` over a further 6 ps.
 - **R2, `c_s`.** Columns of 5 and 10 cells, laying `k` = 0 to 3 at `side*·(1 + k·10⁻⁴)`: 40 ps at 100 K, then 40, 80,
   160 and 200 K, 10 ps and 20 read. A molecule inside has `(E_10 − E_5)/600`. The slope from 40 to 80 K checks the
@@ -108,5 +108,5 @@ over real water's. Each distance of the row from real water's is owed by one of 
 ## 7. Tasks
 
 1. `row5y.mjs`, `rowgate5y.mjs` and its four faults. 2. The research lead's word on the runs. 3. R1; R2; R3; R4 and
-R5; R6; `read`. 4. `ROW_RESULTS.md`, the register's statement, the Study statements. 5. The research lead's choice:
-which row the page shows.
+   R5; R6; `read`. 4. `ROW_RESULTS.md`, the register's statement, the Study statements. 5. The research lead's choice:
+   which row the page shows.

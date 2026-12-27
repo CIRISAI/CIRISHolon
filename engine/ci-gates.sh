@@ -707,6 +707,15 @@ cargo run -q --release -p holon-kernel-ref --example map5y -- --pairs kernel/map
   && ok "the kernel, S5y: the committed kernel_s5y.wasm meets the referee's pins (pins5y.sha256; S5y 7 gates, Y8 a quiet-machine run)" \
   || no "the kernel, S5y: the committed kernel_s5y.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example map5y -- --pairs kernel/map5y.json; cargo run --release -p holon-kernel-ref --example pin5y; cd kernel; sha256sum -c pins5y.sha256; node gate5y.mjs --no-cost)"
 
+# S5y row (2026-12-27; kernel/briefs/ROW.md): the six constants of the cube's clock, read from the kernel's own ice and
+# liquid by row5y.mjs on kernel_s5y.wasm (kernel/ROW_RESULTS.md; standard/registry/kernel.water_row.json). The 24 units'
+# files stand in kernel/s5y_runs/row/. rowgate5y.mjs reads the program: a unit run twice, the zones' heats, and a known
+# row given back.
+{ _ci_skipped || ! command -v node >/dev/null 2>&1 \
+     || (cd kernel && node rowgate5y.mjs 2>/dev/null | grep -q "^the row's program, row5y.mjs: 3/3$"); } \
+  && ok "the kernel, the bench's row on the grown law: rowgate5y.mjs reads the program that reads it (3 of 3 tests)" \
+  || no "the kernel, the bench's row on the grown law: rowgate5y.mjs reads the program that reads it (cd engine/kernel; node rowgate5y.mjs)"
+
 # S4t (2026-12-26, build mode; kernel/briefs/THIRD.md): three molecules at rest, the electrons of all three solved at
 # once, of each two and of each alone, by coupled cluster with single and double excitations in the declared basis
 # STO-3G; what the three hold that no pair of them holds, and how far one molecule bends to a field. A build, with no

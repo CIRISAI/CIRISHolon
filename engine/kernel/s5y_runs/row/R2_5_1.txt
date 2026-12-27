@@ -1,0 +1,5 @@
+R2:5:1 40 K: -37.5697 ± 0.0002 kJ/mol a molecule at 40.0 K; four neighbours 0.938
+R2:5:1 80 K: -35.5021 ± 0.0003 kJ/mol a molecule at 80.0 K; four neighbours 0.938
+R2:5:1 160 K: -31.1664 ± 0.0007 kJ/mol a molecule at 159.9 K; four neighbours 0.938
+R2:5:1 200 K: -28.8187 ± 0.0056 kJ/mol a molecule at 200.0 K; four neighbours 0.931
+R2:5:1: 64000 steps, 88.25 ms a step

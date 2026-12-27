@@ -1,0 +1,9 @@
+R1 side 22.0000 Å: -36.44998 ± 0.00044 kJ/mol a molecule at 60.0 K; the cells inside 7.9648 Å apart; four neighbours 0.938
+R1 side 22.3000 Å: -36.54224 ± 0.00026 kJ/mol a molecule at 60.0 K; the cells inside 7.9412 Å apart; four neighbours 0.938
+R1 side 22.6000 Å: -36.48367 ± 0.00032 kJ/mol a molecule at 60.0 K; the cells inside 7.8086 Å apart; four neighbours 0.938
+R1 side 22.9000 Å: -36.27924 ± 0.00028 kJ/mol a molecule at 60.0 K; the cells inside 7.7875 Å apart; four neighbours 0.938
+R1 side 23.2000 Å: -35.95435 ± 0.00037 kJ/mol a molecule at 60.0 K; the cells inside 7.6394 Å apart; four neighbours 0.938
+R1 side 23.5000 Å: -35.49635 ± 0.00019 kJ/mol a molecule at 60.0 K; the cells inside 7.4691 Å apart; four neighbours 0.938
+R1 side 22.3335 Å: -36.54291 ± 0.00046 kJ/mol a molecule at 60.0 K; the cells inside 7.9205 Å apart; four neighbours 0.938
+R1 side* 22.3335 ± 0.0005 Å, rise* 7.9205 ± 0.0228 Å, 1.0238 of side*·√3/5
+R1: 212800 steps, 4.58 ms a step

@@ -1,0 +1,2 @@
+R6:235: the energy moves by -2.627 ± 0.598 kJ/mol a ps at 235.1 K; four neighbours by layer 0.00 0.00 0.00 0.39 0.89 1.00 1.00 1.00 1.00 1.00 0.88 0.32 0.00 0.00 0.00 0.00 when the ends were melted, 0.53 0.64 0.88 0.95 1.00 1.00 1.00 1.00 0.95 0.98 0.97 0.97 0.97 0.97 0.70 0.55 at the end
+R6:235: 116000 steps, 73.75 ms a step

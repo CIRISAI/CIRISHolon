@@ -1,0 +1,3 @@
+R5 100 ps: in 21.03, out -18.02, not kept 0.008 ± 0.010 kJ/mol a ps; I 19.521 ± 2.286; slope -0.4771 ± 0.0198 K/Å at 199.7 K
+R5 200 ps: in 19.80, out -19.05, not kept 0.013 ± 0.003 kJ/mol a ps; I 19.429 ± 1.527; slope -0.4687 ± 0.0141 K/Å at 199.9 K
+R5: 120000 steps, 607.19 ms a step

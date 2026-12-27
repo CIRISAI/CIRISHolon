@@ -16,3 +16,4 @@ the list: 2288 solves to go, 32 stand
 240 solves ended, 2045 to go
 260 solves ended, 2025 to go
 280 solves ended, 2005 to go
+300 solves ended, 1985 to go

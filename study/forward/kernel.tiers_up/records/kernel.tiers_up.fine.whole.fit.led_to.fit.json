@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.fine.whole.fit.led_to.fit",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.whole.fit"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.fine.fit"
+ },
+ "because": "The same walk, with a finer sight of each neighbour and rows of the liquid's own."
+}

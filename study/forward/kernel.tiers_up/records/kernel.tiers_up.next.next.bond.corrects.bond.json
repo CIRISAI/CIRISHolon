@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.next.next.bond.corrects.bond",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.next.bond"
+ },
+ "relation": "corrects",
+ "to": {
+  "record": "kernel.tiers_up.limit.bond"
+ },
+ "because": "The rule held a declared number, and the next space's solves put the bond a tenth of a kJ/mol shallower."
+}

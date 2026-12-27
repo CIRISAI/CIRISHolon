@@ -1,0 +1,418 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.next_space",
+  "name": "a pair of waters in the next space, and the limit of a pair with nothing declared, in the kernel",
+  "plain": "A pair of waters was carried to the limit of its electrons' space from two spaces by a rule that held one declared number, and on trial that rule bound a pair too hard. S4h solves the pair by second order in the next space as well, 172 functions a molecule for 92, and takes the limit in the pair's own functions by the cubes of the two spaces, with no number declared. Over 600 pairs of the walked liquid a molecule is bound 0.88 kJ/mol less hard. Seven numbers, formed on whole twins, carry the shift to a pair that the next space has not solved, and leave nothing of it in the liquid's push. A lone water rests at 0.9580 angstrom and 104.37 degrees by the same limit.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "two sets of nuclei with their electrons, in up to 344 functions by squares, turned to 10 filled and up to 334 empty orbitals, with the energies of the pair and of each water in its own functions and in both, in two spaces",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s4h.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.limit_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.wide_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.electron_solve",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S4H_RESULTS.md",
+      "quote": "The kernel solves a pair of waters in the next space, and the rule that took the law's pairs to their limit binds them too hard."
+    },
+    {
+      "path": "engine/kernel/S4H_RESULTS.md",
+      "quote": "The field of that space and the correlation of the two spaces carried on by the cubes, both in the pair's functions, are the limit, and no number of it is declared."
+    },
+    {
+      "path": "engine/kernel/S4H_RESULTS.md",
+      "quote": "A molecule of that liquid is bound 0.88 ± 0.04 kJ/mol less hard, and the same places push outward by 100 ± 4 MPa more."
+    },
+    {
+      "path": "engine/kernel/S4H_RESULTS.md",
+      "quote": "Seven numbers carry the shift to a pair that the next space has not solved."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the counts, the squares, the levels of each solve and the twelve parts that stand after a call"
+    },
+    {
+      "id": "known",
+      "reads": "a lone water's field and its second order in the next space, beside a published program's"
+    },
+    {
+      "id": "apart",
+      "reads": "two waters 200 bohr apart, and a pair turned"
+    },
+    {
+      "id": "two_ways",
+      "reads": "a pair carried to its limit with each water in its own functions, and in the pair's"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/NEXT.md",
+            "quote": "the module equals `pins4h.json` at every record, and S4l's pins"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the energies of every solve, the columns and the parts of the limit, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4h.json, by holon-kernel-ref's examples/pin4h.rs)",
+            "over": "147 records of five scripts"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "known/published_program",
+      "readers": [
+        {
+          "id": "published_program",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/NEXT.md",
+            "quote": "a water's mean field in aug-cc-pVQZ is a published program's within 1e-5 hartree and its second order as well"
+          },
+          "budget": {
+            "quantity": "a lone water's mean field in the next space less a published program's, in hartree",
+            "bound": 0.00001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "known"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "apart/far_apart",
+      "readers": [
+        {
+          "id": "far_apart",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/NEXT.md",
+            "quote": "two waters 200 bohr apart have none within 2e-3"
+          },
+          "budget": {
+            "quantity": "the energy of two waters 200 bohr apart at their limit, in kJ/mol",
+            "bound": 0.002,
+            "unit": "absolute"
+          },
+          "reads": [
+            "apart"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "two_ways/gap",
+      "readers": [
+        {
+          "id": "gap",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/NEXT.md",
+            "quote": "on every pair the field as solved is the lower within 0.01"
+          },
+          "budget": {
+            "quantity": "how far the field as solved lies over the field in the pair's functions, in kJ/mol: the most over 602 pairs",
+            "bound": 0.01,
+            "unit": "absolute"
+          },
+          "reads": [
+            "two_ways"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/NEXT.md",
+            "quote": "the module equals `pins4h.json` at every record, and S4l's pins"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the energies of every solve, the columns and the parts of the limit, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4h.json, by holon-kernel-ref's examples/pin4h.rs)",
+            "over": "147 records of five scripts"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "published_program",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/NEXT.md",
+            "quote": "a water's mean field in aug-cc-pVQZ is a published program's within 1e-5 hartree and its second order as well"
+          },
+          "budget": {
+            "quantity": "a lone water's mean field in the next space less a published program's, in hartree",
+            "bound": 0.00001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "known"
+          ]
+        },
+        {
+          "id": "far_apart",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/NEXT.md",
+            "quote": "two waters 200 bohr apart have none within 2e-3"
+          },
+          "budget": {
+            "quantity": "the energy of two waters 200 bohr apart at their limit, in kJ/mol",
+            "bound": 0.002,
+            "unit": "absolute"
+          },
+          "reads": [
+            "apart"
+          ]
+        },
+        {
+          "id": "gap",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/NEXT.md",
+            "quote": "on every pair the field as solved is the lower within 0.01"
+          },
+          "budget": {
+            "quantity": "how far the field as solved lies over the field in the pair's functions, in kJ/mol: the most over 602 pairs",
+            "bound": 0.01,
+            "unit": "absolute"
+          },
+          "reads": [
+            "two_ways"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S4h on its own module: nuclei at rest; aug-cc-pVTZ and aug-cc-pVQZ, declared; the mean field and second order, each oxygen's inner pair held; two closed shells of 10 filled orbitals together at the most; binary64, one operation at a time; the runs of 2026-12-27 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4H_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8989dd96c7cd8fee377570cd5761fbb7336d9b6c4b392400e6dcad35bc7f0dbe"
+          },
+          "quote": "the module is its pins, 89 fields a record"
+        },
+        {
+          "gate": "the kernel, S4h: the committed kernel_s4h.wasm meets the referee's pins (pins4h.sha256; S4h 9 gates, the solves of two waters and the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "known/published_program",
+        "of": "reader",
+        "reader": "published_program"
+      },
+      "bound": {
+        "value": 0.0000025,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4H_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8989dd96c7cd8fee377570cd5761fbb7336d9b6c4b392400e6dcad35bc7f0dbe"
+          },
+          "quote": "a water's field in aug-cc-pVQZ is a published program's within 2.5e-6 hartree"
+        },
+        {
+          "gate": "the kernel, S4h: the committed kernel_s4h.wasm meets the referee's pins (pins4h.sha256; S4h 9 gates, the solves of two waters and the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "apart/far_apart",
+        "of": "reader",
+        "reader": "far_apart"
+      },
+      "bound": {
+        "value": 0.0003,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4H_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8989dd96c7cd8fee377570cd5761fbb7336d9b6c4b392400e6dcad35bc7f0dbe"
+          },
+          "quote": "two waters 200 bohr apart hold 3.0e-4 kJ/mol, a way 1.5e-3"
+        },
+        {
+          "gate": "the kernel, S4h: the committed kernel_s4h.wasm meets the referee's pins (pins4h.sha256; S4h 9 gates, the solves of two waters and the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "two_ways/gap",
+        "of": "reader",
+        "reader": "gap"
+      },
+      "bound": {
+        "value": 0.0055,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4H_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8989dd96c7cd8fee377570cd5761fbb7336d9b6c4b392400e6dcad35bc7f0dbe"
+          },
+          "quote": "on 602 pairs the field as solved is the lower within 0.0055 kJ/mol"
+        },
+        {
+          "gate": "the kernel, S4h: the committed kernel_s4h.wasm meets the referee's pins (pins4h.sha256; S4h 9 gates, the solves of two waters and the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants4h.mjs, one edit each; a fault is caught when a test that is green with no fault is red",
+      "planted": 11,
+      "caught": 11,
+      "evidence": [
+        {
+          "path": "engine/kernel/S4H_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8989dd96c7cd8fee377570cd5761fbb7336d9b6c4b392400e6dcad35bc7f0dbe"
+          },
+          "quote": "**Every planted fault is caught**: 11 of 11, the text without a fault green."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "bond_at_its_limit": {
+      "value": -20.858,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4H_RESULTS.md",
+        "quote": "| FH2 the bond at 2.92 Å at its limit | −20.857 kJ/mol | 0.02 | −20.858 |"
+      }
+    },
+    "shift_over_the_liquid": {
+      "value": 0.88,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4H_RESULTS.md",
+        "quote": "A molecule of that liquid is bound 0.88 ± 0.04 kJ/mol less hard"
+      }
+    },
+    "push_of_the_shift": {
+      "value": 100,
+      "unit": "MPa",
+      "source": {
+        "path": "engine/kernel/S4H_RESULTS.md",
+        "quote": "the same places push outward by 100 ± 4 MPa more."
+      }
+    },
+    "shift_left_by_seven_numbers": {
+      "value": 0.0103,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4H_RESULTS.md",
+        "quote": "They leave 0.0103 kJ/mol rms, and over the liquid 0.001 ± 0.007 kJ/mol a molecule and 0.0 ± 1.4 MPa."
+      }
+    },
+    "arm_of_a_lone_water": {
+      "value": 0.958,
+      "unit": "angstrom",
+      "source": {
+        "path": "engine/kernel/S4H_RESULTS.md",
+        "quote": "A lone water rests at 0.9580 Å and 104.37° by the same limit"
+      }
+    }
+  },
+  "not_claimed": [
+    "The limit past aug-cc-pVQZ.",
+    "CCSD(T) in the next space, and a third there.",
+    "Any constant of liquid water or of ice."
+  ],
+  "owed": [
+    "The limit of these pairs and the seven numbers in the map of the law of the step.",
+    "The limit of a pair with an arm or its angle moved, and the far pull from the pairs at 18 bohr."
+  ]
+}

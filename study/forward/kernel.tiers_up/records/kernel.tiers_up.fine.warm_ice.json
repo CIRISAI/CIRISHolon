@@ -1,0 +1,107 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.fine.warm_ice",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T18:29:57+00:00",
+ "says": "Near its melting the ice of the kernel's seventh law is as stiff as real ice: 9.4 ± 0.7 GPa at 235 K beside 9.0. At 60 K it has 12.7.",
+ "about": {
+  "what": "model",
+  "name": "how stiff ice of the kernel's own water is near its melting"
+ },
+ "when": "Each molecule is rigid and of the solve's own shape, and the nuclei are classical. Ten columns of 600 and of 1,200 molecules stand 50 ps in a bath at 240 K, at five sides in two heights, and what the free ends pull is taken off at each side. With nothing pushing on its sides the ice has 0.929 ± 0.001 g/cm³ and real ice 0.922. Real ice's numbers are the published equation's of 2006 (IAPWS). Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "eb175eeb57675732caa31ed2d5d45957f143d094b85f407dbafbcd6738ed7393"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/row/R1w.json"
+   },
+   "how": "the ten columns read together"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a06022c9ef630b92e042e7bcaad5706893f663c8db72d751fb50e03be60f00c0"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/row5s.mjs"
+   },
+   "how": "the program that walks and reads them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7ebd239969271e9146d30b140989442bf4335491bf328d0bf4f16d3afc6cd03d"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/S5S_RESULTS.md"
+   },
+   "how": "the record of the tier"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/kernel_s5s.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.fit"
+   }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.fine.ice"
+   }
+  }
+ ],
+ "wrong_if": "row5s.mjs R1w, run again on these bytes from other starts, reads another stiffness by three of these errors.",
+ "numbers": [
+  {
+   "name": "stiffness",
+   "value": "9.4",
+   "unit": "GPa"
+  },
+  {
+   "name": "its error",
+   "value": "0.7",
+   "unit": "GPa"
+  },
+  {
+   "name": "real ice's stiffness",
+   "value": "9.0",
+   "unit": "GPa"
+  },
+  {
+   "name": "density with nothing pushing",
+   "value": "0.929",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "its error, the density",
+   "value": "0.001",
+   "unit": "g/cm³"
+  }
+ ],
+ "native": {
+  "id": "FINE.md, B14",
+  "label": "R1w"
+ }
+}

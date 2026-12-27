@@ -1,0 +1,6 @@
+R3:5:2 270 K: -14.2859 ± 0.0388 kJ/mol a molecule at 270.0 K; 0.700 g/cm³ inside; 0 past the ends
+R3:5:2 260 K: -15.9628 ± 0.0265 kJ/mol a molecule at 260.0 K; 0.737 g/cm³ inside; 0 past the ends
+R3:5:2 250 K: -17.6201 ± 0.0414 kJ/mol a molecule at 250.0 K; 0.779 g/cm³ inside; 0 past the ends
+R3:5:2 240 K: -19.4066 ± 0.0158 kJ/mol a molecule at 240.0 K; 0.792 g/cm³ inside; 0 past the ends
+R3:5:2 230 K: -20.9476 ± 0.0347 kJ/mol a molecule at 230.0 K; 0.787 g/cm³ inside; 0 past the ends
+R3:5:2: 148000 steps, 64.83 ms a step

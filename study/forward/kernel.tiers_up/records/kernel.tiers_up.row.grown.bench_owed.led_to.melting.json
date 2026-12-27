@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.row.grown.bench_owed.led_to.melting",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.grown.bench_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.row.melting"
+ },
+ "because": "The question asked what the bench reads under the grown law, and the 24 runs read it."
+}

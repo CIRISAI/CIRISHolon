@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "question",
  "field": "nature",
- "found": "2026-12-27T06:17:53+00:00",
+ "found": "2026-12-27T14:19:57+00:00",
  "says": "How much too hard does the rule bind a pair of waters? On trial, solves in aug-cc-pVQZ and aug-cc-pV5Z leave 8 hydrogen bonds 0.19 kJ/mol less bound than the rule in the mean, and 13 other pairs 0.10.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "0ef3b8d4269cb69c4dc9085272a710010db022546e2887dbf8f52db0ce6e1f47"
+     "value": "c846fa7f89d59368f619026643a790457f85385cc30abc00588c0af0fb05e43c"
     },
-    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/S4L_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/S4L_RESULTS.md"
    },
    "how": "the record of the solves"
   },

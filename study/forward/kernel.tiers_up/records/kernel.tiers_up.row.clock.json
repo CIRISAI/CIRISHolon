@@ -1,0 +1,97 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.row.clock",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T17:35:23+00:00",
+ "says": "The cube's clock freezes water on the row that the kernel reads from its own molecules. Its ice stands within 0.07 composites of Neumann's at all 60 reads.",
+ "about": {
+  "what": "model",
+  "name": "the kernel's own water under its grown law, on the bench"
+ },
+ "when": "The clock is kernel_s5t.wasm's, 20 K under the row's melting temperature and 4 K over it. Neumann's is the known answer for one front in a half space. It says that the clock runs on this row, and nothing of real water. The law is the kernel's own, from pairs solved exactly in the minimal basis STO-3G, two molecules at a time. Each molecule is rigid and its atoms are classical. Nothing presses on the column, and the step is 2.5 fs. It is not real water's. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7ae2e4d9a4bcc6b0e340db46645f4cf033499738a816af040e4363ed72649e93"
+    },
+    "at": "CIRISAI/CIRISHolon a4798cdbd7a10c57a87bb8ab573f3c9e08dc60bc engine/kernel/s5y_runs/row/row.json"
+   },
+   "how": "the row and its bars, formed from the runs' files"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cc487c9c95df42d601270a67c529d87d6dc460ce5584b2f7b99833c7c14bd74c"
+    },
+    "at": "CIRISAI/CIRISHolon a4798cdbd7a10c57a87bb8ab573f3c9e08dc60bc engine/kernel/ROW_RESULTS.md"
+   },
+   "how": "the record of the runs"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e4e204279e1d54a83cfdd4d18fc7978b5b2385f78cf992ae2dd191e3d878d45e"
+    },
+    "at": "CIRISAI/CIRISHolon a4798cdbd7a10c57a87bb8ab573f3c9e08dc60bc engine/kernel/row5y.mjs"
+   },
+   "how": "the program that runs and reads"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "52e02ab25ddcf9a26536b50175aaf441c230ed102868d5b292888c6dd0545517"
+    },
+    "at": "CIRISAI/CIRISHolon a4798cdbd7a10c57a87bb8ab573f3c9e08dc60bc engine/kernel/kernel_s5y.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.grown.fit"
+   },
+   "how": "the law, from pairs the kernel solved"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f7b3a19ae08661b1181466e8385cc0e6ddc9426463573cb8a823ec0c82f55ebc"
+    },
+    "at": "CIRISAI/CIRISHolon a4798cdbd7a10c57a87bb8ab573f3c9e08dc60bc engine/kernel/kernel_s5t.wasm"
+   },
+   "how": "the clock"
+  }
+ ],
+ "wrong_if": "row5y.mjs read, run again on the same files, reads the clock's ice 0.5 composites or more from Neumann's.",
+ "numbers": [
+  {
+   "name": "the farthest from Neumann's",
+   "value": "0.068",
+   "unit": "composites"
+  },
+  {
+   "name": "reads",
+   "value": "60",
+   "unit": "reads"
+  }
+ ],
+ "native": {
+  "id": "ROW.md, R10"
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.row.melting",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T17:35:23+00:00",
+ "says": "The kernel's own water melts at 243.96 ± 0.49 K: there its front between ice and liquid stands still. Its two bars are held.",
+ "about": {
+  "what": "model",
+  "name": "the kernel's own water under its grown law, on the bench"
+ },
+ "when": "A column of 8 cells whose two ends are melted, one at each of 235, 245, 255, 265 and 275 K, read for 200 ps. The rate is the energy's slope over what a molecule takes to melt, and the number is the zero of a line through the five rates. Real water's is 273. The law is the kernel's own, from pairs solved exactly in the minimal basis STO-3G, two molecules at a time. Each molecule is rigid and its atoms are classical. Nothing presses on the column, and the step is 2.5 fs. It is not real water's. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7ae2e4d9a4bcc6b0e340db46645f4cf033499738a816af040e4363ed72649e93"
+    },
+    "at": "CIRISAI/CIRISHolon a4798cdbd7a10c57a87bb8ab573f3c9e08dc60bc engine/kernel/s5y_runs/row/row.json"
+   },
+   "how": "the row and its bars, formed from the runs' files"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cc487c9c95df42d601270a67c529d87d6dc460ce5584b2f7b99833c7c14bd74c"
+    },
+    "at": "CIRISAI/CIRISHolon a4798cdbd7a10c57a87bb8ab573f3c9e08dc60bc engine/kernel/ROW_RESULTS.md"
+   },
+   "how": "the record of the runs"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e4e204279e1d54a83cfdd4d18fc7978b5b2385f78cf992ae2dd191e3d878d45e"
+    },
+    "at": "CIRISAI/CIRISHolon a4798cdbd7a10c57a87bb8ab573f3c9e08dc60bc engine/kernel/row5y.mjs"
+   },
+   "how": "the program that runs and reads"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "52e02ab25ddcf9a26536b50175aaf441c230ed102868d5b292888c6dd0545517"
+    },
+    "at": "CIRISAI/CIRISHolon a4798cdbd7a10c57a87bb8ab573f3c9e08dc60bc engine/kernel/kernel_s5y.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.grown.fit"
+   },
+   "how": "the law, from pairs the kernel solved"
+  }
+ ],
+ "wrong_if": "Part R6 of row5y.mjs, run again on these bytes, reads another number, or more layings move it by over three of its errors.",
+ "numbers": [
+  {
+   "name": "melting temperature",
+   "value": "243.96",
+   "unit": "K"
+  },
+  {
+   "name": "its error",
+   "value": "0.49",
+   "unit": "K"
+  },
+  {
+   "name": "rate at 235 K",
+   "value": "-0.401",
+   "unit": "molecules a ps"
+  },
+  {
+   "name": "rate at 235 K, its error",
+   "value": "0.091",
+   "unit": "molecules a ps"
+  },
+  {
+   "name": "rate at 245 K",
+   "value": "0.059",
+   "unit": "molecules a ps"
+  },
+  {
+   "name": "rate at 245 K, its error",
+   "value": "0.056",
+   "unit": "molecules a ps"
+  },
+  {
+   "name": "rate at 255 K",
+   "value": "0.367",
+   "unit": "molecules a ps"
+  },
+  {
+   "name": "rate at 255 K, its error",
+   "value": "0.074",
+   "unit": "molecules a ps"
+  },
+  {
+   "name": "rate at 265 K",
+   "value": "1.636",
+   "unit": "molecules a ps"
+  },
+  {
+   "name": "rate at 265 K, its error",
+   "value": "0.085",
+   "unit": "molecules a ps"
+  },
+  {
+   "name": "rate at 275 K",
+   "value": "3.466",
+   "unit": "molecules a ps"
+  },
+  {
+   "name": "rate at 275 K, its error",
+   "value": "0.137",
+   "unit": "molecules a ps"
+  }
+ ],
+ "native": {
+  "id": "ROW.md, R6 and R7"
+ }
+}

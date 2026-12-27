@@ -1,0 +1,96 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.next.water",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T08:09:07+00:00",
+ "says": "One water alone rests with arms of 0.9580 Å at 104.37° in the limit of the next space. The rule of the narrower spaces had put it at 0.9599 Å and 103.99°.",
+ "about": {
+  "what": "model",
+  "name": "where one water rests at the limit of the next space"
+ },
+ "when": "The solves are by second order, each oxygen's inner pair held, in aug-cc-pVTZ and aug-cc-pVQZ, 92 and 172 functions a water, both declared. The nuclei stand still. The water is solved at 13 shapes in each of three spaces, 39 solves, and a smooth function through them gives its least place. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8989dd96c7cd8fee377570cd5761fbb7336d9b6c4b392400e6dcad35bc7f0dbe"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/S4H_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e103688352646801719d25781979daf4bd0e18f94fc81168185c28ea17b4543a"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/run4h.mjs"
+   },
+   "how": "the program that prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ebb38df06b3136fa3de01140e174206c0314f28571433941cf0cf71a22f49a44"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/s4h_runs/water_1of1.jsonl"
+   },
+   "how": "the solves of the lone water"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1668df6cf2fc7d8e5e220394ae469abb9e95d9f075306c9e95629dbee1818842"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/kernel_s4h.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.next.bits"
+   }
+  }
+ ],
+ "wrong_if": "run4h.mjs read, run again on these solves, or a solve in a still wider space, puts the water elsewhere.",
+ "numbers": [
+  {
+   "name": "arm",
+   "value": "0.9580",
+   "unit": "Å"
+  },
+  {
+   "name": "angle",
+   "value": "104.37",
+   "unit": "deg"
+  },
+  {
+   "name": "arm by the older rule",
+   "value": "0.9599",
+   "unit": "Å"
+  },
+  {
+   "name": "angle by the older rule",
+   "value": "103.99",
+   "unit": "deg"
+  }
+ ],
+ "native": {
+  "id": "NEXT.md, FH5",
+  "label": "the lone water"
+ }
+}

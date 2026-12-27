@@ -105,6 +105,14 @@ pub mod fit5u;
 // S5u (kernel/briefs/WHOLE.md, B4 to B8 and B11): law 6's pass but for its pairs' function and far pull. A child module,
 // as law 5's seat is.
 pub mod whole5;
+// S5s (kernel/briefs/FINE.md, B3 to B6 and B8): law 7's pass and its laying. A child module, as law 6's pass is.
+pub mod fine5;
+// S5s (kernel/briefs/FINE.md, B7 and B9 to B11): the forming of law 7's numbers from rows that a host streams. Its
+// state stands beside the Mirror. It reads none of the fields below.
+pub mod form5;
+// S4r (kernel/briefs/PULLS.md): what pulls an arm, the pull's columns, the water's answer, the words of the rows. It
+// reads none of the fields below.
+pub mod pull4;
 // S5o (kernel/briefs/LOOKS.md): the three parts of the force, each with a clock of its own, read from three looks at
 // its power. A child module, as the bench is.
 pub mod look5;
@@ -1234,6 +1242,8 @@ pub struct Mirror {
     pub joined: seat5::Joined,
     /// Law 6's form where it stands (`engine/kernel/briefs/WHOLE.md`); none under every earlier law.
     pub whole: whole5::Whole,
+    /// Law 7's words where it stands (`engine/kernel/briefs/FINE.md`); none under every earlier law.
+    pub fine: fine5::Fine,
     /// The looks, the weights of a pass and the beat (`engine/kernel/briefs/LOOKS.md`, B1). `m` and `split` are 0 in
     /// every earlier tier, and then the pass and the step are its own.
     pub look: look5::Look,
@@ -1475,6 +1485,7 @@ impl Mirror {
             sum: sum5::Sum::default(),
             joined: seat5::Joined::default(),
             whole: whole5::Whole::default(),
+            fine: fine5::Fine::default(),
             look: look5::Look::new(),
             inlist: vec![false; N_CAP * N_CAP],
             listed_at: vec![[0.0; 3]; N_CAP],
@@ -2761,7 +2772,11 @@ impl Mirror {
                 if let Some(y) = law.poly.as_deref().filter(|_| (ns_i, ns_j) == (3, 3)) {
                     let sites = |m: usize| [self.r5[3 * m], self.r5[3 * m + 1], self.r5[3 * m + 2]];
                     let sh = [shift[0], shift[1]];
-                    let (e, size) = poly5::y_term(y, &sites(i), &sites(j), sh, out, &mut fi, &mut fj);
+                    // law 7 (`fine5.rs`, 5): the finer function of the pair, in the same place
+                    let (e, size) = match self.fine.law.as_deref() {
+                        Some(f) => f.pair.term(y, [&sites(i), &sites(j)], sh, out, [&mut fi, &mut fj]),
+                        None => poly5::y_term(y, &sites(i), &sites(j), sh, out, &mut fi, &mut fj),
+                    };
                     if !out {
                         self.epot5 = self.epot5 + e;
                         asum_step = asum_step + size;
@@ -2918,9 +2933,10 @@ impl Mirror {
             self.epot5 = self.epot5 + e;
             asum_step = asum_step + size;
         }
-        // law 6 (`whole5.rs`, 11): the rest of its force
+        // law 6 (`whole5.rs`, 11) and law 7 (`fine5.rs`, 7): the rest of the force
         if self.whole.form.is_some() {
-            let (e, size) = self.whole_pass(weights.map_or(1.0, |w| w.wn), weights.map_or(1.0, |w| w.wf));
+            let (wn, wf) = (weights.map_or(1.0, |w| w.wn), weights.map_or(1.0, |w| w.wf));
+            let (e, size) = if self.fine.law.is_some() { self.fine_pass(wn, wf) } else { self.whole_pass(wn, wf) };
             self.epot5 = self.epot5 + e;
             asum_step = asum_step + size;
         }

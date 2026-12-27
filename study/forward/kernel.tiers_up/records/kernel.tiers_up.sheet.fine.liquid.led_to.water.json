@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.sheet.fine.liquid.led_to.water",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.fine.liquid"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.sheet.water"
+ },
+ "because": "The law whose slabs were read at five baths is read at every place a sheet needs."
+}

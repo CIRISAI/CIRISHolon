@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.fine.natural.shift.led_to.fit",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.natural.shift"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.fine.fit"
+ },
+ "because": "CCSD(T)'s step stands in the rows of the next law."
+}

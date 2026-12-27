@@ -1,0 +1,125 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pulls.own",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T14:19:57+00:00",
+ "says": "Three waters pull an arm as no two of them do. Where they stand close, what their arms answer past the three pairs' pulls is 0.547 kJ/mol rms a triple.",
+ "about": {
+  "what": "model",
+  "name": "what three waters do to an arm that no two of them do"
+ },
+ "when": "Each water answers by the lowest of ten states of its two arms and its angle, and the slow bodies stand still. The rows are the kernel's own solves. The word is formed on 2,242 twins of triples, each at two spreads of a walked liquid, by second order in the narrower space. 0.066 kJ/mol rms is left out of the closest, whose middle side is under 2.9 Å, and over the liquid 0.002 ± 0.003 kJ/mol a molecule. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e8d268ec04698298b0bd7b5b14351e255c4246d7a0c33c537bdf96b62f06b278"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/S4R_RESULTS.md"
+   },
+   "how": "the record of the forming"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "44866b1626eaacd27075eb4ee26c369ff20c390ba287543c62483b642285d284"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/run4r.mjs"
+   },
+   "how": "the program that forms and prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "46d1ce24d593f98c3eb11b89f5fded6e3c8593e853cd4e4a2174682da4231ecc"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s4r_runs/rows4r.json"
+   },
+   "how": "the rows it is formed of, with the digests of their solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "276b868fbdc43cbcbadd7b63207cedbb5ab2d657e4f2067794684b13a382c0ed"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/kernel_s4r.wasm"
+   },
+   "how": "the module that forms and answers"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.pulls.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.arms.third"
+   },
+   "how": "the solves of a triple with its arms moved"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.third.always"
+   },
+   "how": "why a third holds what no pair shows"
+  }
+ ],
+ "wrong_if": "run4r.mjs form, run again on these rows, or triples solved at nineteen places, give a word of another size.",
+ "numbers": [
+  {
+   "name": "the word of a close triple, rms",
+   "value": "0.547",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "left out of it, rms",
+   "value": "0.066",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "twins of triples",
+   "value": "2242",
+   "unit": "twins"
+  },
+  {
+   "name": "left of the liquid's energy",
+   "value": "-0.002",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "its error",
+   "value": "0.003",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "left of its push",
+   "value": "-0.7",
+   "unit": "MPa"
+  },
+  {
+   "name": "its error, the push",
+   "value": "0.7",
+   "unit": "MPa"
+  }
+ ],
+ "native": {
+  "id": "PULLS.md, FR2",
+  "label": "the own word"
+ }
+}

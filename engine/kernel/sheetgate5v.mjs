@@ -6,7 +6,10 @@
 // V3 the builder: readings are made here from a function of B6's form whose numbers are declared below. No water's
 //   measured number enters. The builder gives the function's line back, from the exact readings and from 20 sets of
 //   readings with their scatter.
-//   The join: from the runs' numbers of a known water press5v.mjs gives that water's readings back.
+//   The loop: a wider form, from readings that stand where a law's whole pass reads, gives the line back, and between
+//   steam and the liquid, where nothing is read, it holds no more than a gas's own push at 300 kg/m3.
+//   The join: from the runs' numbers of a known water press5v.mjs gives that water's readings back, and once more with
+//   an ice that was walked where it meets water.
 // V4 the sheet: six waters. The first three differ in their ice: denser than the liquid, lighter, and denser then
 //   lighter under pressure. The fourth's liquid has a place at one atmosphere, the fifth is one of twice the T0, the sixth is V5's. The
 //   kernels' own p_boot takes each file. The tests are this file's own arithmetic on the file's bytes and on the two
@@ -20,7 +23,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cube, G0 } from './scripts5f.mjs';
 import { shares, layers } from './scenes5f.mjs';
-import { readingsOf } from './press5v.mjs';
+import { readingsOf, PLANT } from './press5v.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url)), args = process.argv.slice(2), t0 = performance.now();
 const CRATE = join(here, '../crates/holon-kernel-ref'), PROGRAM = join(CRATE, 'examples/sheet5v.rs');
@@ -146,6 +149,31 @@ function V3(bin, say) {
   if (!(share > 0.5 && share < 2)) red.push(`the builder's error of the boiling pressure at 250 K is ${share.toFixed(2)} of the scatter of ${N} sets`);
   say(`V3 the builder: from the exact readings the pressure, the vapour, the liquid and the heat of the line from 230 to 290 K are within ${worst.map(sci).join(', ')} of the function's (bar 1.0e-2), the vapour's heat at constant pressure within ${sci(lost)}`);
   say(`   from ${N} sets with their scatter within ${most.map(pct).join(', ')} rms over the line (bar 7%), ${pct(far)} at the most at 290 K; the builder's own error of the pressure at 250 K, by its draws, is ${pct(error.error / error.value)}, the sets' ${pct(rms[0][2])}`);
+  return red;
+}
+
+// the declared numbers at twice the T0, read where a law's whole pass reads: thin places by g/cm3 and K, dense ones by K
+// and MPa
+const THINS = [[0.03, 745, 655, 575], [0.11, 745, 685, 635], [0.23, 745, 695, 665], [0.39, 745, 695, 665], [0.55, 745, 675]];
+const DENSE = [[695, 105], [613, 49], [573, 72], [528, 35], [523, 108], [449, 24], [434, 95], [394, 52], [370, 22], [355, 24], [355, 53],
+  [355, 121], [355, 180], [320, 7], [320, 24], [320, 82], [320, 122], [310, 27], [300, 64]];
+function wider(T0 = 620, Tm = 315) {
+  const { F, readings } = water('a wider water', { T0, Tm, iceRho: 0.80 }), mole = 1e6 / MASS;
+  const W1 = [...THINS.flatMap(([rho, ...Ts]) => Ts.map((T) => { const p = state(F, 1e3 * rho, T).p / 1e6; return { T, rho: [rho, 0], p: [p, 0.02 * p] }; })),
+    ...DENSE.map(([T, p]) => ({ T, rho: [dense(F, T, 1e6 * p) / 1e3, 0], p: [p, 1.5] }))];
+  const R3 = [300, 320, 345, 385, 435, 495].map((T) => { const r = dense(F, T, 1e6); return { T, rho: [r / 1e3, 3e-6 * r], e: [state(F, r, T).u / mole, 0.08] }; });
+  const W2 = [415, 475, 525, 565].map((T) => { const b = balance(F, T); return { T, p: [b.p / 1e6, 0.1], rhoL: [b.l / 1e3, 0.003] }; });
+  const B = [300, 350, 400, 450, 500, 550, 600, 650, 700, 750].map((T) => { const b = [0, 1, 2, 3].reduce((s, j) => s + (DECLARED[j] * ((T0 / T) ** j)), 0) * (MASS * 1e3 / 300); return { T, B: [b, 0.004 * Math.abs(b)] }; });
+  return { F, readings: { ...readings, W1, R3, W2, B, region: { Tmin: 290, Tmax: 750, pmax: 100 } } };
+}
+function loop(bin, say) {
+  const { F, readings } = wider(), red = [], own = build(bin, readings, '--draws', '0', '--no-sheet', '--wide').own;
+  const T = [325, 350, 400, 450, 500, 550], off = KINDS.map(([name, k, unit]) => Math.max(...T.map((t) => Math.abs(((own.numbers[`line at ${t} K: ${name}`].value ?? NaN) * unit / balance(F, t)[k]) - 1))));
+  if (!off.every((x) => x <= 0.02)) red.push(`the wider form's line is ${off.map(pct).join(', ')} off (bar 2%)`);
+  // the highest push between steam and the liquid, over a gas's own at 300 kg/m3
+  const most = [300, 325, 350, 400].map((t) => { const b = balance(F, t); let y = 0; for (let r = b.v; r < b.l; r++) y = Math.max(y, state(own.fluid, r, t).p); return y / (F.Rg * t * 300); }), y = Math.max(...most);
+  if (!(y <= 1)) red.push(`between steam and the liquid the wider form holds ${y.toPrecision(3)} of a gas's push at 300 kg/m3 (bar 1)`);
+  say(`V3 the loop: a form of ${own.fluid.n.length} numbers, from places read between 300 and 745 K, gives the line from ${T[0]} to ${T.at(-1)} K within ${off.map(pct).join(', ')} (bar 2%), and holds ${pct(y)} of a gas's push at 300 kg/m3 at the most between steam and the liquid`);
   return red;
 }
 
@@ -275,7 +303,7 @@ function scene(mod, dir, own, { size, faces, T, Tf, heat, most, end }) {
   took(X.f_pool(T, 0.5 * nz * dz), 'f_pool'); took(X.f_settle(300, 1000), 'f_settle'); took(X.f_heat(heat), 'f_heat');
   [...faces].forEach((on, s) => took(X.f_face(s, +on, Tf), 'f_face'));
   const F = (i) => new Float64Array(buf, A0 + (STRIDE * i), n), B = (a) => new Uint8Array(buf, a, n);
-  const V = { nx, ny, nz, dx, dz, M: new BigInt64Array(buf, A0, n), T: F(28), PT: F(24), XV: F(36), XI: F(37), ST: B(0x4990000), ICE: B(0x499F000) };
+  const V = { nx, ny, nz, dx, dz, M: new BigInt64Array(buf, A0, n), T: F(28), PT: F(25), XV: F(36), XI: F(37), ST: B(0x4990000), ICE: B(0x499F000) };   // F(24) is PT with the flow's shock term
   for (let records = 1, was = 0; ; records++) {
     took(X.f_ticks(50), 'f_ticks');
     const counts = [1, 2, 3, 4].map((i) => X.f_count(i)), open = [0, 1, 2, 3, 4].filter((i) => X.f_book(i, 0) !== 0n || X.f_book(i, 1) !== 0n);
@@ -295,7 +323,7 @@ function V5(name, dir, say) {
   // `more` K for each Pa over it
   const under = (V, two, t, more = 0) => { const v = [...V.T.keys()].filter((c) => V.ST[c] !== 0 && Math.abs((V.PT[c] / MEDIUM) - 1) < 0.02 && two(c, V)); return [v.length, Math.max(0, ...v.map((c) => Math.abs(V.T[c] - t - (more * (V.PT[c] - MEDIUM)))))]; };
   const rise = 1 / (balance(own.fluid, boils + 0.5).p - balance(own.fluid, boils - 0.5).p);
-  let mixed = 0, off = 0, back = 0;
+  let mixed = 0, off = 0, back = 0, nb = 0, xb = 0;
   const f = scene(mod, dir, own, { size: 1, faces: '111110', T: tm + 15, Tf: cold, heat: 2e10, most: 600,
     end: (o) => { const [n, x] = under(o.V, (c, V) => V.XI[c] > 0.01 && V.XI[c] < 0.99, melts); mixed += n; off = Math.max(off, x); back = Math.max(back, o.before - o.ice); return o.ice > 0.9999; } });
   if (!(f.ice > 0.9999)) bad(`after ${f.time.toFixed(0)} s only ${pct(f.ice)} of the pool is ice`);
@@ -303,7 +331,8 @@ function V5(name, dir, say) {
   if (!(back <= 1e-6)) bad(`the ice fell by ${sci(back)} between two records`);
   if (!(f.tLow > cold - 1)) bad(`the ice stands at ${f.tLow} K, its faces at ${cold} K`);
   const steam = (o) => o.steam > 0.01, hotly = { faces: '000010', T: Math.round(boils - 23), Tf: hot, end: steam };
-  const b = scene(mod, dir, own, { size: 1, heat: 2e10, most: 2000, ...hotly }), [nb, xb] = under(b.V, (c, V) => V.XV[c] > 0.01 && V.XV[c] < 1.0, boils, rise);
+  const b = scene(mod, dir, own, { size: 1, heat: 2e10, most: 2000, ...hotly,
+    end: (o) => { const [n, x] = under(o.V, (c, V) => V.XV[c] > 0.01 && V.XV[c] < 1.0, boils, rise); nb += n; xb = Math.max(xb, x); return steam(o); } });
   if (!(b.steam > 0.01) || !nb || !(xb <= 0.2)) bad(`after ${b.time.toFixed(0)} s ${pct(b.steam)} is steam, ${nb} composites of it with liquid under 3 MPa, the farthest ${xb.toFixed(2)} K from the functions' ${boils} K`);
   const s = scene(mod, dir, own, { size: 0.02, heat: 4e8, most: 60, ...hotly }), low = s.layers[0];
   if (!(low.steam > 0.03) || !(low.T < hot)) bad(`in the small box the floor's layer is ${pct(low.steam)} steam at ${low.T} K`);
@@ -318,8 +347,9 @@ function V5(name, dir, say) {
 
 // ---- the join -------------------------------------------------------------------------------------------------------
 // the runs' files made of known readings, R1's column among them by a solid's own law, and the readings that
-// press5v.mjs forms from them: every number within 1e-9
-function joined(say) {
+// press5v.mjs forms from them: every number within 1e-9. `loose` is an ice walked where it meets water: its growth and
+// its stiffness are due, whatever the cold crystal's are
+function joined(say, loose = null) {
   const { law: _, region, ...due } = law3(), WMK = 16.6054, near = (x) => ({ mean: x[0], err: x[1] }), law = { k: 3 }, side = 22.5, r = due.W4.share - 1, NA = 0.602214076;
   const cells = (120 * MASS) / (side * side * due.R1.rho[0] * NA), M = 1.5 * due.R1.K[0] * (2 - r), conduct = (x) => ({ kappa: x[0] / WMK, rel_err: x[1] / x[0] });
   const press = { t0: due.T0, mass: MASS, law, kernel_sha256: '0'.repeat(64), missing: [],
@@ -330,12 +360,18 @@ function joined(say) {
     alpha_l: conduct(due.flow.kLiq), alpha_s: conduct(due.flow.kIce) };
   const r1 = { law, side_star: side, side_star_err: 0, rise_star: cells, rise_star_err: cells * due.R1.rho[1] / due.R1.rho[0], n: 600, at_star: { t: due.R1.T },
     curve: (M / 1.660539) * 5 * cells, sides: [22, 22.3, 22.6, 22.9].map((s) => ({ side: s, gap: cells * ((s / side) ** -r), gap_err: 0.02 })) };
-  const got = readingsOf(press, row, r1, ['265']), red = [];
-  due.W2.forEach((q) => { q.join = q.T === 265; }); due.R1.K[1] = got.R1.K[1]; due.region = region;
+  const got = readingsOf(press, row, r1, ['265'], loose && { T: loose.T, rho: [due.R1.rho[0] / (1 + (loose.b * (loose.T - due.R1.T))), 0], K: loose.K }), red = [];
+  due.W2.forEach((q) => { q.join = q.T === 265; }); due.region = region;
+  if (loose) {
+    // the line of the three rises, equal in their steps and errors, over its value at R1's temperature
+    const [a, m, b] = due.W4.rows, s = (b.rise[0] - a.rise[0]) / (b.T - a.T), y = (a.rise[0] + m.rise[0] + b.rise[0]) / 3;
+    due.W4.share = (3 * s) / ((y + (s * (due.R1.T - m.T))) * loose.b); due.soft = [[due.R1.T, due.R1.K[0], got.soft?.[0][2]], [loose.T, ...loose.K]]; due.R1.K = [...loose.K];
+  } else due.R1.K[1] = got.R1.K[1];
   const see = (a, b, at) => { if (b !== null && typeof b === 'object') Object.keys(b).forEach((k) => see(a?.[k], b[k], `${at}.${k}`)); else if (typeof b === 'number' ? !(Math.abs(a - b) <= 1e-9 * Math.abs(b)) : a !== b) red.push(`the join: ${at} is ${a}, and ${b} is due`); };
   see(got, due, 'readings');
   if (!(got.R1.K[1] > 0 && got.R1.K[1] < 0.2 * got.R1.K[0])) red.push(`the join: the error of ice's stiffness is ${got.R1.K[1]} GPa`);
-  if (!red.length) say(`V3 the join: from the runs' numbers of law 3's water press5v.mjs gives its readings back within 1e-9, ice's stiffness ${got.R1.K.map((x) => x.toFixed(2)).join(' ± ')} GPa among them`);
+  if (!red.length && loose) say(`   and with an ice walked at ${loose.T} K, ${loose.K[0]} GPa stiff and ${loose.b} a kelvin its growth, both come back, and a held side's rise takes ${got.W4.share.toFixed(3)} of a free growth`);
+  else if (!red.length) say(`V3 the join: from the runs' numbers of law 3's water press5v.mjs gives its readings back within 1e-9, ice's stiffness ${got.R1.K.map((x) => x.toFixed(2)).join(' ± ')} GPa among them`);
   return red;
 }
 
@@ -343,7 +379,9 @@ function gate(bin, say) {
   const red = [];
   const test = (body) => { try { red.push(...body()); } catch (e) { red.push(e.message); } };
   test(() => joined(say));
+  test(() => joined(say, { T: 236, b: 2.1e-4, K: [8.4, 0.3] }));
   test(() => V3(bin, say));
+  test(() => loop(bin, say));
   for (const [name, o] of WATERS) test(() => V4(name, build(bin, water(name, o).readings, '--draws', '0').dir, say));
   test(() => {
     const name = 'law 3\'s water', readings = law3(), { dir, own } = build(bin, readings, '--draws', '0');
@@ -358,7 +396,8 @@ function gate(bin, say) {
   return red;
 }
 
-// ---- the planted faults: a name, the brief's words, the file, the text and the text in its place ------------------
+// ---- the planted faults: a name, the brief's words, the file, the text and the text in its place; press5v.mjs plants
+// its own by the name ----
 const Fl = 'fluid5v.rs', Pr = 'sheet5v.rs';
 const PLANTS = [
   ['node_off', 'a node 1% off in pressure', Fl, 'self.nodes.push([v, u, t, p]);', 'let p = if self.nodes.len() == 5000 { 1.01 * p } else { p };\n            self.nodes.push([v, u, t, p]);'],
@@ -373,6 +412,8 @@ const PLANTS = [
   ['coarse_rows', 'the rows four times as far apart', Fl, 'steps: [2.5, 1.25, 5.0]', 'steps: [10.0, 5.0, 20.0]'],
   ['ice_stiffness', 'ice\'s energy without its push', Fl, 'self.e + self.c * (t - self.tm) + vg - t', 'self.e + self.c * (t - self.tm) + 0.0 * vg - t'],
   ['six_in_another_order', '`kIce` for `kLiq` in the handing', Pr, 'const FLOW: [&str; 6] = ["kIce", "kLiq",', 'const FLOW: [&str; 6] = ["kLiq", "kIce",'],
+  ['loop_let_go', 'the loop between steam and the liquid held by nothing', Fl, 'smooth(&terms, &cold, LOOP)', 'smooth(&terms, &cold[..0], LOOP)'],
+  ['cold_growth', 'warm ice\'s growth and stiffness by the cold crystal\'s', 'press5v.mjs'],
   ['heat_at_constant_volume', 'the vapour\'s heat at constant volume handed to the flow', Pr, 'Some(v.cp)];', 'Some(v.cv)];'],
 ];
 const plantAt = args.indexOf('--plants');
@@ -385,6 +426,7 @@ if (plantAt >= 0) {
     let red;
     try {
       let left = edits.length / 2;
+      PLANT.name = file === 'press5v.mjs' ? name : null;
       const bin = compile(name, (f, s) => {
         if (f !== file) return s;
         for (let k = 0; k < edits.length; k += 2) if (s.split(edits[k]).length === 2) { s = s.replace(edits[k], () => edits[k + 1]); left--; }

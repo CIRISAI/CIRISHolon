@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.counted.counted.runs_owed.led_to.ice",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.counted.runs_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.counted.ice"
+ },
+ "because": "The question asked how much sooner the ice melts, and the heard pass reads it."
+}

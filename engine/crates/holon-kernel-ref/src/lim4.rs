@@ -23,7 +23,7 @@
 //! **The regions**, each a run of f64 from its first number. After a name stand its length in numbers, then its bytes
 //! at the limits, `n = 184`, `w = 17,112`, `o = 12`, `v = 179`, `nk = 1,536`.
 //!
-//! - `boys`, `KNOTS KNOT + 154`: 118,120.
+//! - `boys`, `19 KNOTS + 154`: 118,120.
 //! - `rows`, at the most `ROOM`: 3,360,000.
 //! - `one`, `9 w`: 1,232,064. `core`, `fock`, `dp` and `rest`, `w` each: 136,896. `kin`, `w` a side: 410,688. `push`,
 //!   `6 w`: 821,376. `ring`, `8 w`: 1,095,168.
@@ -37,11 +37,37 @@
 //! - `meet` holds 455 vectors of `R`, 4,116 of `x` and 2,401 of `acc`; `lay_pair` 720, 288, 392 and 4,116 numbers;
 //!   `lay_squares` two squares of 49 numbers a side.
 //!
+//! **The regions of S4h**, the same runs in bytes at its limits, `n = 344`, `w = 59,512`, `o = 12`, `v = 339`, `nk =
+//! 2,560`, 96 shells, 2,338 blocks.
+//!
+//! - `boys`, `23 KNOTS + 253` numbers: 143,520. `rows`, at the most its `room`: 16,000,000.
+//! - `one`: 4,284,864. `core`, `fock`, `dp` and `rest`: 476,096 each. `kin`, two sides: 952,192. `ring`: 3,808,768.
+//!   `push`: none, for no call of two sides solves the parts of a three in its own functions.
+//! - `vec`: 1,218,805,760. `f`, 81 rows of 2,560: 1,658,880. `b`: 83,558,400.
+//! - `orb`, `a`, `low`, `d`, `cross`, `pc`, `pm`, `ph` and `pq`: 946,688 each. `miss`: 7,573,504. `eps`: 2,752.
+//! - `root` and `x`: 88,064 each. `z`: 2,113,536.
+//! - Whole numbers: `sh`, `bl` and `pr` as above; `map`, `162` a block.
+//! - `meet` holds 969 vectors of `R`, 13,365 of `x` and 6,561 of `acc`; `lay_pair` 1,260, 420, 648 and 13,365
+//!   numbers; `lay_squares` two squares of 81 numbers a side.
+//!
 //! **The integrals** are S4b's to order 12. An f shell's norm is `(4a)(2 sqrt a)` where a d shell's is `4a`. A pair
 //! of shells has up to 49 functions, on 84 Hermite places where both are f. `add` and `rec` have 16 bits a number.
 //! The Boys table goes from `F_18` down, `F_18` by its series `1/37 + ...`. The places of order 1, 3 and 5, places 1
 //! to 3, 10 to 19 and 35 to 55, turn their sign in `meet`. `meet` leaves out the last sum of a first pair's function
 //! that the call does not want.
+//!
+//! **The integrals of S4h** are these to order 16, with a g shell. Its norm is `(4a)(4a)`. It has nine functions of
+//! up to six terms. A pair of shells has up to 81 functions on 165 places, and `add` has rows of 165. The Boys
+//! table goes from `F_22` down, `F_22` by `1/45 + ...`, each term the last by `2T / 47`, `2T / 49` and on. The
+//! places of order 7, 84 to 119, turn their sign as well. The six kinds of a g shell stand before S4l's fifteen. A
+//! kind's keys in `lay_rows` are 82, for two shells of nine Gaussians have 81 pairs; S4l's text has 65, and no pair
+//! of its spaces has over 64.
+//!
+//! **The motion**, `lay_axis`. `x^j` on the second shell gives `((2b (2j + 1)) / 2) E_j - ((4bb) / 2) E_(j+2) - s
+//! E_(j-2)`, where `s` is `j (j - 1) / 2`: 1 at 2, 3 at 3, 6 at 4. Within `S4H` it is that. The tiers whose highest
+//! order is 12 take 1 at 3 as well, as `97b_wide4.wat` does in their folders. That moves the motion between the f
+//! shells of two nuclei and nothing else. On one nucleus what is left out has the angle of a p function and meets
+//! no f.
 //!
 //! **The columns**, `lay_squares`. `rest[m]` is what is left of the pair of functions at the place `m` with itself,
 //! and `L[k]` the column `k`, a row of `vec`.
@@ -98,6 +124,7 @@
 //!
 //! - **0**, `boys`: `F_0` to `F_18` a knot, 769 knots 1/16 apart; then each shell's exponents and coefficients, the
 //!   six elements of `SPACES` one after another, a coefficient with its Gaussian's norm and its function's scale.
+//!   S4h's is `F_0` to `F_22` a knot, then eight elements.
 //! - **1**, `rows`, and **2**, `one`: as S4b has them.
 //! - **3**, `vec`: the `nk` columns, `w` numbers each.
 //! - **4**, `orb`, and **6**, `eps`, the levels that are not frozen: as S4b has them.
@@ -106,13 +133,22 @@
 //!
 //! **The codes.** S4b's 1 to 5, 7, 9, 11 and 12, and 14 past the columns' limit.
 //!
-//! **The limits** are a field of `Lim4`: `S4L` where none is named, and `S4W` for tier S4w (`kernel/briefs/DEEP.md`,
-//! Brief 28), whose text is `src_s4w/`. The sizes above are S4l's. No limit moves a bit of a solve that passes none.
+//! **The limits** are a field of `Lim4`, the highest order and the spaces with them: `S4L` where none is named, and
+//! `S4W` for tier S4w (`kernel/briefs/DEEP.md`, Brief 28), whose text is `src_s4w/`. The sizes above are S4l's but
+//! where S4h is named. No size moves a bit of a solve that passes none. The highest order does: the Boys table starts
+//! by it, and the motion above goes by it.
 //!
 //! **Past second order.** `S4N` is tier S4n's (`kernel/briefs/NATURAL.md`, Brief 29), `src_s4n/`. Its limits name the
 //! amplitudes' most orbitals, `b_reach` goes to 3, and `d_bar` lays a bar on an empty orbital's electrons, 0 where
 //! every one is kept. A solve past reach 1 runs `lay_second`, then `nat4.rs`, whose head tells the rest. Where no
 //! amplitudes are named the reach ends at 1.
+//!
+//! **The next space.** `S4H` is tier S4h's (`kernel/briefs/NEXT.md`, Brief 30), `src_s4h/`: two sides, aug-cc-pVQZ as
+//! the space 3, the order 16. `h_pair`, `next_pair` here, is `l_pair`'s two lists in the spaces 2 and 3 with another
+//! rule: with `c` the correlation and `f` the field, `T` and `Q` the two spaces, a way goes to `Q.f + (Q.c + ((27 /
+//! 37) (Q.c - T.c)))`, and the limit is the way in the pair's functions. A side past the limits' is refused by every
+//! call, 3, so `l_third` always is, 5. The rest, the columns, the mean field, second order, is S4l's operation by
+//! operation, and a solve starts as S4l's do.
 
 use crate::atom4::exp_k;
 use crate::closed3::Closed3;
@@ -152,6 +188,11 @@ pub struct Limits {
     pub cluster: [usize; 2],
     /// The bar of the squares, in hartree: `BAR` in every tier.
     pub least: f64,
+    /// The sides that a call may name.
+    pub sides: usize,
+    /// The highest order of the Hermite integrals, 12 with f shells and 16 with g shells; the spaces, by `b_basis`.
+    pub order: usize,
+    pub spaces: &'static [[&'static [Shell]; 2]],
 }
 pub const S4L: Limits = Limits {
     functions: FUNCTIONS,
@@ -164,6 +205,9 @@ pub const S4L: Limits = Limits {
     columns: COLUMNS,
     cluster: [0; 2],
     least: BAR,
+    sides: SIDES,
+    order: 12,
+    spaces: SPACES.split_at(3).0,
 };
 /// S4w's: three waters in aug-cc-pVTZ, 276 functions, of which one water's electrons leave 271 empty and one frozen.
 pub const S4W: Limits = Limits {
@@ -175,19 +219,46 @@ pub const S4W: Limits = Limits {
     blocks: 2193,
     room: 905_000,
     columns: 2048,
-    cluster: [0; 2],
-    least: BAR,
+    ..S4L
 };
 /// S4n's: S4l's, and coupled cluster on 8 filled orbitals and 180 empty ones, of which 184 functions leave 179.
 pub const S4N: Limits = Limits { cluster: [8, 180], ..S4L };
+/// S4h's: two waters in aug-cc-pVQZ, 344 functions and 94 shells, of which one water's electrons leave 339 empty and
+/// one frozen. 96 shells have 4,656 pairs, which take a block more for every two of the 21 kinds that end alone.
+pub const S4H: Limits = Limits {
+    functions: 344,
+    filled: 12,
+    empty: 339,
+    active: 343,
+    shells: 96,
+    blocks: 2338,
+    room: 2_000_000,
+    columns: 2560,
+    cluster: [0; 2],
+    least: BAR,
+    sides: 2,
+    order: 16,
+    spaces: &SPACES,
+};
 /// The most columns of the density's factor, and of the repulsion in one product.
 pub const RANK: usize = 32;
 pub const TURN: usize = 24;
-/// The most functions of a pair of shells: seven by seven, or STO-3G's and aug-cc's two s by two s.
-pub const WIDE: usize = 49;
-/// The numbers of a knot of the Boys table, and its end; past the same number a pair of Gaussians is left out, for
-/// `e^-48` is 1.4e-21.
-pub const KNOT: usize = 19;
+/// The most functions of a pair of shells, nine by nine; seven by seven, 49, where no shell is a g shell.
+pub const WIDE: usize = 81;
+/// The highest order in any tier; the most Hermite places of a pair of shells, and of two; the most numbers of a knot
+/// of the Boys table, which are `order + 7`.
+const TOP: usize = 16;
+const PAIRED: usize = 165;
+const FOUR: usize = 969;
+const KNOT: usize = TOP + 7;
+/// The most pairs of Gaussians of two shells, and one more: a kind's keys in `lay_rows`.
+const KEYS: usize = 82;
+/// The powers of the axis tables: `POW i + j` for `x^i` on the first shell and `x^j` on the second; an axis of them;
+/// the orders of a pair of powers, one more than the recursion reads.
+const POW: usize = 7;
+const LINE: usize = 5 * POW;
+const ORDERS: usize = 12;
+/// The Boys table's end; past the same number a pair of Gaussians is left out, for `e^-48` is 1.4e-21.
 const END: f64 = 48.0;
 /// pi, pi/4, 2/pi.
 const PI: f64 = f64::from_bits(0x4009_21fb_5444_2d18);
@@ -213,6 +284,20 @@ const F3: f64 = f64::from_bits(0x3fc4_3d13_6248_490f);
 const F4: f64 = f64::from_bits(0x3fe4_3d13_6248_490f);
 const F5: f64 = f64::from_bits(0x3fca_20bd_700c_2c3e);
 const F6: f64 = f64::from_bits(0x3fe3_988e_1409_212e);
+/// 1/sqrt 105 and 3/8, 3/4 and 3 times it, 3/sqrt 168 and 4/sqrt 168, 1/sqrt 336 and 6 times it, 1/sqrt 84 and 6
+/// times it, 1/sqrt 192 and 6 times it: what a g shell's functions hold beside `D1`, `F5` and `F6`.
+const G1: f64 = f64::from_bits(0x3fb8_fba8_a1bf_6f96);
+const G2: f64 = f64::from_bits(0x3fa2_bcbe_794f_93b1);
+const G3: f64 = f64::from_bits(0x3fb2_bcbe_794f_93b1);
+const G4: f64 = f64::from_bits(0x3fd2_bcbe_794f_93b1);
+const G5: f64 = f64::from_bits(0x3fcd_a051_7950_1504);
+const G6: f64 = f64::from_bits(0x3fd3_c036_50e0_0e03);
+const G7: f64 = f64::from_bits(0x3fab_ee90_56fb_9c39);
+const G8: f64 = f64::from_bits(0x3fd4_f2ec_413c_b52b);
+const G9: f64 = f64::from_bits(0x3fbb_ee90_56fb_9c39);
+const G10: f64 = f64::from_bits(0x3fe4_f2ec_413c_b52b);
+const G11: f64 = f64::from_bits(0x3fb2_79a7_4590_331c);
+const G12: f64 = f64::from_bits(0x3fdb_b67a_e858_4caa);
 /// 1.5 * 2^52: a number under 2^31 added to it stands rounded in the sum's low 32 bits.
 const NEAR: f64 = 6755399441055744.0;
 /// 2^-60, 2^-80, 2^-44, 2^-20.
@@ -226,13 +311,14 @@ pub const BAR: f64 = f64::from_bits(0x3ee0_0000_0000_0000);
 
 // ------------------------------------------------------------------ the declared spaces
 
-/// The shells of the three spaces, STO-3G, aug-cc-pVDZ and aug-cc-pVTZ, first hydrogen's and then oxygen's. A shell
-/// is 0 s, 1 p, 2 d or 3 f; its functions along the radius; its Gaussians; its numbers; the start's electrons.
+/// The shells of the four spaces, STO-3G, aug-cc-pVDZ, aug-cc-pVTZ and aug-cc-pVQZ, first hydrogen's and then
+/// oxygen's. A shell is 0 s, 1 p, 2 d, 3 f or 4 g; its functions along the radius; its Gaussians; its numbers; the
+/// start's electrons. S4l, S4w and S4n read the first three.
 ///
-/// The first two are S4b's, `wide4::SPACES`. aug-cc-pVTZ is of the same two papers: 4s3p2d for hydrogen and 5s4p3d2f
-/// for oxygen, the numbers as published. The published contractions end with exponents that also stand alone; those
-/// members are left out here, and the functions span the same space.
-pub const SPACES: [[&[Shell]; 2]; 3] = [
+/// The first two are S4b's, `wide4::SPACES`. aug-cc-pVTZ and aug-cc-pVQZ are of the same two papers: 4s3p2d and
+/// 5s4p3d2f for hydrogen, 5s4p3d2f and 6s5p4d3f2g for oxygen, the numbers as published. The published contractions
+/// end with exponents that also stand alone; those members are left out here, and the functions span the same space.
+pub const SPACES: [[&[Shell]; 2]; 4] = [
     [
         &[(0, 1, 3, &[3.42525091, 0.62391373, 0.16885540, 0.15432897, 0.53532814, 0.44463454], [1.0, 0.0])],
         &[
@@ -308,59 +394,136 @@ pub const SPACES: [[&[Shell]; 2]; 3] = [
             (3, 1, 1, &[0.5, 1.0], [0.0, 0.0]),
         ],
     ],
+    [
+        &[
+            (0, 1, 3, &[82.64, 12.41, 2.824, 0.002006, 0.015343, 0.075579], [1.0, 0.0]),
+            (0, 1, 1, &[0.7977, 1.0], [0.0, 0.0]),
+            (0, 1, 1, &[0.2581, 1.0], [0.0, 0.0]),
+            (0, 1, 1, &[0.08989, 1.0], [0.0, 0.0]),
+            (0, 1, 1, &[0.02363, 1.0], [0.0, 0.0]),
+            (1, 1, 1, &[2.292, 1.0], [0.0, 0.0]),
+            (1, 1, 1, &[0.838, 1.0], [0.0, 0.0]),
+            (1, 1, 1, &[0.292, 1.0], [0.0, 0.0]),
+            (1, 1, 1, &[0.0848, 1.0], [0.0, 0.0]),
+            (2, 1, 1, &[2.062, 1.0], [0.0, 0.0]),
+            (2, 1, 1, &[0.662, 1.0], [0.0, 0.0]),
+            (2, 1, 1, &[0.19, 1.0], [0.0, 0.0]),
+            (3, 1, 1, &[1.397, 1.0], [0.0, 0.0]),
+            (3, 1, 1, &[0.36, 1.0], [0.0, 0.0]),
+        ],
+        &[
+            (
+                0,
+                2,
+                9,
+                &[
+                    61420.0, 9199.0, 2091.0, 590.9, 192.3, 69.32, 26.97, 11.1, 4.682, // the exponents
+                    0.00009, 0.000698, 0.003664, 0.015218, 0.052423, 0.145921, 0.305258, 0.398508, 0.21698, // 1s
+                    -0.00002, -0.000159, -0.000829, -0.003508, -0.012156, -0.036261, -0.082992, -0.15209,
+                    -0.115331, // 2s
+                ],
+                [2.0, 2.0],
+            ),
+            (0, 1, 1, &[1.428, 1.0], [0.0, 0.0]),
+            (0, 1, 1, &[0.5547, 1.0], [0.0, 0.0]),
+            (0, 1, 1, &[0.2067, 1.0], [0.0, 0.0]),
+            (0, 1, 1, &[0.06959, 1.0], [0.0, 0.0]),
+            (1, 1, 3, &[63.42, 14.66, 4.459, 0.006044, 0.041799, 0.161143], [F43, 0.0]),
+            (1, 1, 1, &[1.531, 1.0], [0.0, 0.0]),
+            (1, 1, 1, &[0.5302, 1.0], [0.0, 0.0]),
+            (1, 1, 1, &[0.175, 1.0], [0.0, 0.0]),
+            (1, 1, 1, &[0.05348, 1.0], [0.0, 0.0]),
+            (2, 1, 1, &[3.775, 1.0], [0.0, 0.0]),
+            (2, 1, 1, &[1.3, 1.0], [0.0, 0.0]),
+            (2, 1, 1, &[0.444, 1.0], [0.0, 0.0]),
+            (2, 1, 1, &[0.154, 1.0], [0.0, 0.0]),
+            (3, 1, 1, &[2.666, 1.0], [0.0, 0.0]),
+            (3, 1, 1, &[0.859, 1.0], [0.0, 0.0]),
+            (3, 1, 1, &[0.324, 1.0], [0.0, 0.0]),
+            (4, 1, 1, &[1.846, 1.0], [0.0, 0.0]),
+            (4, 1, 1, &[0.714, 1.0], [0.0, 0.0]),
+        ],
+    ],
 ];
 
 // ------------------------------------------------------------------ the fixed tables
 
-/// The Hermite places up to order 0 to 12: `(L + 1)(L + 2)(L + 3) / 6`.
-pub const PLACES: [usize; 13] = [1, 4, 10, 20, 35, 56, 84, 120, 165, 220, 286, 364, 455];
+/// The Hermite places up to order 0 to 16: `(L + 1)(L + 2)(L + 3) / 6`.
+pub const PLACES: [usize; 17] = [1, 4, 10, 20, 35, 56, 84, 120, 165, 220, 286, 364, 455, 560, 680, 816, 969];
 
-/// The sixteen components of an s, a p, a d and an f shell: s; x, y, z; z^2, xz, yz, x^2 - y^2, xy; and f's z^3,
-/// xz^2, yz^2, z(x^2 - y^2), xyz, x(x^2 - 3y^2), y(3x^2 - y^2). A component is up to three terms, a power of x, of y
-/// and of z and a factor. Where a shell's components start, and how many it has.
-pub const TERMS: [usize; 16] = [1, 1, 1, 1, 3, 1, 1, 2, 1, 3, 3, 3, 2, 1, 2, 2];
-pub const POWER: [[usize; 9]; 16] = [
-    [0, 0, 0, 0, 0, 0, 0, 0, 0],
-    [1, 0, 0, 0, 0, 0, 0, 0, 0],
-    [0, 1, 0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 1, 0, 0, 0, 0, 0, 0],
-    [2, 0, 0, 0, 2, 0, 0, 0, 2],
-    [1, 0, 1, 0, 0, 0, 0, 0, 0],
-    [0, 1, 1, 0, 0, 0, 0, 0, 0],
-    [2, 0, 0, 0, 2, 0, 0, 0, 0],
-    [1, 1, 0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 3, 2, 0, 1, 0, 2, 1],
-    [1, 0, 2, 3, 0, 0, 1, 2, 0],
-    [0, 1, 2, 2, 1, 0, 0, 3, 0],
-    [2, 0, 1, 0, 2, 1, 0, 0, 0],
-    [1, 1, 1, 0, 0, 0, 0, 0, 0],
-    [3, 0, 0, 1, 2, 0, 0, 0, 0],
-    [2, 1, 0, 0, 3, 0, 0, 0, 0],
+/// The 25 components of an s, a p, a d, an f and a g shell: s; x, y, z; z^2, xz, yz, x^2 - y^2, xy; f's z^3, xz^2,
+/// yz^2, z(x^2 - y^2), xyz, x(x^2 - 3y^2), y(3x^2 - y^2); and g's z^4, xz^3, yz^3, z^2(x^2 - y^2), xyz^2, xz(x^2 -
+/// 3y^2), yz(3x^2 - y^2), x^4 - 6x^2y^2 + y^4, xy(x^2 - y^2). A component is up to six terms, a power of x, of y and
+/// of z and a factor. Where a shell's components start, and how many it has. The first sixteen have three terms at
+/// the most.
+pub const TERMS: [usize; 25] = [1, 1, 1, 1, 3, 1, 1, 2, 1, 3, 3, 3, 2, 1, 2, 2, 6, 3, 3, 4, 3, 2, 2, 3, 2];
+pub const POWER: [[usize; 18]; 25] = [
+    [0; 18],
+    [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [2, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 3, 2, 0, 1, 0, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [1, 0, 2, 3, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 1, 2, 2, 1, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [2, 0, 1, 0, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [3, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [2, 1, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 4, 2, 0, 2, 0, 2, 2, 4, 0, 0, 2, 2, 0, 0, 4, 0],
+    [1, 0, 3, 3, 0, 1, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 1, 3, 2, 1, 1, 0, 3, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [2, 0, 2, 0, 2, 2, 4, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0],
+    [1, 1, 2, 3, 1, 0, 1, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [3, 0, 1, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [2, 1, 1, 0, 3, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [4, 0, 0, 2, 2, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [3, 1, 0, 1, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 ];
-pub const FACTOR: [[f64; 3]; 16] = [
-    [1.0, 0.0, 0.0],
-    [1.0, 0.0, 0.0],
-    [1.0, 0.0, 0.0],
-    [1.0, 0.0, 0.0],
-    [-D1, -D1, D2],
-    [1.0, 0.0, 0.0],
-    [1.0, 0.0, 0.0],
-    [0.5, -0.5, 0.0],
-    [1.0, 0.0, 0.0],
-    [F1, -F2, -F2],
-    [F4, -F3, -F3],
-    [F4, -F3, -F3],
-    [0.5, -0.5, 0.0],
-    [1.0, 0.0, 0.0],
-    [F5, -F6, 0.0],
-    [F6, -F5, 0.0],
+pub const FACTOR: [[f64; 6]; 25] = [
+    [1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    [1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    [1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    [1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    [-D1, -D1, D2, 0.0, 0.0, 0.0],
+    [1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    [1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    [0.5, -0.5, 0.0, 0.0, 0.0, 0.0],
+    [1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    [F1, -F2, -F2, 0.0, 0.0, 0.0],
+    [F4, -F3, -F3, 0.0, 0.0, 0.0],
+    [F4, -F3, -F3, 0.0, 0.0, 0.0],
+    [0.5, -0.5, 0.0, 0.0, 0.0, 0.0],
+    [1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    [F5, -F6, 0.0, 0.0, 0.0, 0.0],
+    [F6, -F5, 0.0, 0.0, 0.0, 0.0],
+    [G1, -G4, -G4, G2, G3, G2],
+    [G6, -G5, -G5, 0.0, 0.0, 0.0],
+    [G6, -G5, -G5, 0.0, 0.0, 0.0],
+    [G8, -G8, -G7, G7, 0.0, 0.0],
+    [G10, -G9, -G9, 0.0, 0.0, 0.0],
+    [F5, -F6, 0.0, 0.0, 0.0, 0.0],
+    [F6, -F5, 0.0, 0.0, 0.0, 0.0],
+    [G11, -G12, G11, 0.0, 0.0, 0.0],
+    [D1, -D1, 0.0, 0.0, 0.0, 0.0],
 ];
-pub const FROM: [usize; 4] = [0, 1, 4, 9];
-pub const MANY: [usize; 4] = [1, 3, 5, 7];
+pub const FROM: [usize; 5] = [0, 1, 4, 9, 16];
+pub const MANY: [usize; 5] = [1, 3, 5, 7, 9];
 
-/// The fifteen kinds of a pair of shells, in the order in which the pairs stand: the first shell's order and the
-/// second's, then the functions along the radius of each.
-pub const KINDS: [[usize; 4]; 15] = [
+/// The 21 kinds of a pair of shells, in the order in which the pairs stand: the first shell's order and the
+/// second's, then the functions along the radius of each. The first six have a g shell; a tier whose highest order
+/// is 12 has the fifteen after them.
+pub const KINDS: [[usize; 4]; 21] = [
+    [4, 4, 1, 1],
+    [4, 3, 1, 1],
+    [4, 2, 1, 1],
+    [4, 1, 1, 1],
+    [4, 0, 1, 2],
+    [4, 0, 1, 1],
     [3, 3, 1, 1],
     [3, 2, 1, 1],
     [3, 1, 1, 1],
@@ -378,19 +541,25 @@ pub const KINDS: [[usize; 4]; 15] = [
     [0, 0, 1, 1],
 ];
 
-/// What the index tables hold, laid out as `98b_table4l.wat` has them.
+/// What the index tables hold, laid out as `98b_table4l.wat` and `98b_table4h.wat` have them.
 pub struct Tables {
-    /// The powers `(t, u, v)` of the 455 Hermite places: the lower order first, in it the higher `t`, then `u`.
-    pub herm: [[u8; 3]; 455],
-    /// `add[84 u + t]`: the place of the sum of the powers at places `u` and `t`, both under 84.
-    pub add: [u16; 7056],
+    /// The kinds of the tier, the last fifteen of `KINDS` or all of them.
+    pub kinds: &'static [[usize; 4]],
+    /// The Hermite places of a pair of shells at the most, 84 where the highest order of two pairs is 12 and 165
+    /// where it is 16.
+    pub places: usize,
+    /// The powers `(t, u, v)` of the 455 or 969 Hermite places: the lower order first, in it the higher `t`, then
+    /// `u`.
+    pub herm: Vec<[u8; 3]>,
+    /// `add[places u + t]`: the place of the sum of the powers at places `u` and `t`, both under `places`.
+    pub add: Vec<u16>,
     /// A place's step: the place one lower along an axis, the place two lower, the axis, and the factor of the
     /// second. The axis is the first along which the power is 1, else the first along which it is not 0. Where the
     /// power is 1 the second place and the factor are 0.
-    pub rec: [[u16; 4]; 455],
+    pub rec: Vec<[u16; 4]>,
     /// A kind's sizes: its order, its Hermite places, its functions, its coefficients, where its lists start in
     /// `count` and in `at`.
-    pub kind: [[usize; 6]; 15],
+    pub kind: Vec<[usize; 6]>,
     /// A function of a kind after another: how many coefficients it has. Then the Hermite place of each.
     pub count: Vec<u8>,
     pub at: Vec<u8>,
@@ -403,30 +572,35 @@ fn hermite_place(t: usize, u: usize, v: usize) -> usize {
     ((((n * (n + 1)) * (n + 2)) / 6) + ((w * (w + 1)) / 2)) + v
 }
 
-pub fn tables() -> Tables {
+/// The tables of a tier by the highest order of its Hermite integrals, four times its highest shell's.
+pub fn tables(order: usize) -> Tables {
+    let (places, all) = (PLACES[order / 2], PLACES[order]);
+    let kinds = &KINDS[KINDS.iter().take_while(|k| k[0] > (order / 4)).count()..];
     let mut t = Tables {
-        herm: [[0; 3]; 455],
-        add: [0; 7056],
-        rec: [[0; 4]; 455],
-        kind: [[0; 6]; 15],
+        kinds,
+        places,
+        herm: vec![[0; 3]; all],
+        add: vec![0; places * places],
+        rec: vec![[0; 4]; all],
+        kind: vec![],
         count: vec![],
         at: vec![],
     };
-    for n in 0..13usize {
+    for n in 0..=order {
         for w in 0..=n {
             for v in 0..=w {
                 t.herm[hermite_place(n - w, w - v, v)] = [(n - w) as u8, (w - v) as u8, v as u8];
             }
         }
     }
-    for u in 0..84 {
-        for k in 0..84 {
+    for u in 0..places {
+        for k in 0..places {
             let (a, b) = (t.herm[u], t.herm[k]);
-            t.add[(84 * u) + k] =
+            t.add[(places * u) + k] =
                 hermite_place((a[0] + b[0]) as usize, (a[1] + b[1]) as usize, (a[2] + b[2]) as usize) as u16;
         }
     }
-    for k in 1..455 {
+    for k in 1..all {
         let h = t.herm[k];
         let mut d = 0;
         while (d < 3) && (h[d] != 1) {
@@ -448,8 +622,7 @@ pub fn tables() -> Tables {
             t.rec[k][1] = hermite_place(p[0], p[1], p[2]) as u16;
         }
     }
-    for k in 0..15 {
-        let [la, lb, ca, cb] = KINDS[k];
+    for &[la, lb, ca, cb] in kinds {
         let l = la + lb;
         let (first, start) = (t.count.len(), t.at.len());
         for _ in 0..ca * cb {
@@ -479,7 +652,7 @@ pub fn tables() -> Tables {
                 }
             }
         }
-        t.kind[k] = [l, PLACES[l], t.count.len() - first, t.at.len() - start, first, start];
+        t.kind.push([l, PLACES[l], t.count.len() - first, t.at.len() - start, first, start]);
     }
     t
 }
@@ -552,17 +725,17 @@ fn take(l: &[f64], nk: usize, w: usize, (f, wide): (&[f64], usize), pick: &[usiz
 
 /// `F_0` to `F_m` where both lanes stand under 48: seven terms of Taylor's series from the nearest knot, each order.
 #[inline(always)]
-fn near(tab: &[f64], m: usize, t: V2, f: &mut [V2; 13]) {
+fn near((tab, knot): (&[f64], usize), m: usize, t: V2, f: &mut [V2; TOP + 1]) {
     let u = (t * V2::both(16.0)) + V2::both(NEAR);
-    let r0 = KNOT * (u.lo().to_bits() as u32 as usize);
-    let r1 = KNOT * (u.hi().to_bits() as u32 as usize);
+    let r0 = knot * (u.lo().to_bits() as u32 as usize);
+    let r1 = knot * (u.hi().to_bits() as u32 as usize);
     let d = ((u - V2::both(NEAR)) * V2::both(0.0625)) - t;
     let d2 = d * V2::both(0.5);
     let d3 = d * V2::both(I3);
     let d4 = d * V2::both(0.25);
     let d5 = d * V2::both(I5);
     let d6 = d * V2::both(I6);
-    let (a, b) = (&tab[r0..r0 + KNOT], &tab[r1..r1 + KNOT]);
+    let (a, b) = (&tab[r0..r0 + knot], &tab[r1..r1 + knot]);
     let mut c = [V2::both(0.0); KNOT];
     for k in 0..m + 7 {
         c[k] = V2::two(a[k], b[k]);
@@ -579,7 +752,7 @@ fn near(tab: &[f64], m: usize, t: V2, f: &mut [V2; 13]) {
 
 /// `F_0` to `F_m` where both lanes stand at 48 or over: `F_(k+1) = (2 k + 1) F_k / (2 T)`.
 #[inline(always)]
-fn far(m: usize, t: V2, f: &mut [V2; 13]) {
+fn far(m: usize, t: V2, f: &mut [V2; TOP + 1]) {
     let i = V2::both(1.0) / t;
     let h = V2::both(0.5) * i;
     f[0] = (V2::both(PI_4) * i).sqrt();
@@ -590,14 +763,14 @@ fn far(m: usize, t: V2, f: &mut [V2; 13]) {
 
 /// The Boys function at two arguments, each lane by its own branch.
 #[inline(always)]
-fn boys(tab: &[f64], m: usize, t: V2, f: &mut [V2; 13]) {
+fn boys(tab: (&[f64], usize), m: usize, t: V2, f: &mut [V2; TOP + 1]) {
     let (a, b) = (t.lo(), t.hi());
     if (a < END) && (b < END) {
         near(tab, m, t, f);
     } else if (a >= END) && (b >= END) {
         far(m, t, f);
     } else {
-        let mut g = [V2::both(0.0); 13];
+        let mut g = [V2::both(0.0); TOP + 1];
         near(tab, m, V2::two(if a < END { a } else { 0.0 }, if b < END { b } else { 0.0 }), f);
         far(m, V2::two(if a < END { END } else { a }, if b < END { END } else { b }), &mut g);
         for k in 0..=m {
@@ -610,8 +783,16 @@ fn boys(tab: &[f64], m: usize, t: V2, f: &mut [V2; 13]) {
 /// powers of `-2 al` in it stands in `r` after the turn `k`, up to order `m - k`. A turn goes from the last place to
 /// the first, so what it reads is the turn before's.
 #[inline(always)]
-fn hermite(tab: &[f64], rec: &[[u16; 4]; 455], m: usize, al: V2, d: &[V2; 3], th: V2, r: &mut [V2; 455]) {
-    let mut f = [V2::both(0.0); 13];
+fn hermite(
+    tab: (&[f64], usize),
+    rec: &[[u16; 4]],
+    m: usize,
+    al: V2,
+    d: &[V2; 3],
+    th: V2,
+    r: &mut [V2; FOUR],
+) {
+    let mut f = [V2::both(0.0); TOP + 1];
     boys(tab, m, al * (((d[0] * d[0]) + (d[1] * d[1])) + (d[2] * d[2])), &mut f);
     let w = al * V2::both(-2.0);
     let mut s = th;
@@ -662,7 +843,7 @@ pub struct Head {
     pub charge: f64,
     pub response: [f64; 7],
     pub alpha: [f64; 3],
-    /// What `l_pair` or `l_third` ended in, and the last solve's columns, kept and looked at.
+    /// What `l_pair`, `h_pair` or `l_third` ended in, and the last solve's columns, kept and looked at.
     pub part: [f64; 12],
     pub squares: [i32; 2],
     /// What `d_pair` ended in; the last solve's kept orbitals, the electrons left out, second order in the kept ones.
@@ -694,13 +875,13 @@ pub struct Lim4 {
     pub reach: u32,
     pub bar: f64,
     pub field: [f64; 6],
-    /// The index tables, `98b_table4l.wat`.
+    /// The index tables, `98b_table4l.wat`, or `98b_table4h.wat` where the highest order is 16.
     pub tab: Tables,
-    /// Stage 0: the Boys table, then the numbers of the three spaces, each coefficient with its Gaussian's norm and
+    /// Stage 0: the Boys table, then the numbers of the spaces, each coefficient with its Gaussian's norm and
     /// its function's scale in it. The shells of a space's element: the first and how many; a shell's order,
     /// functions along the radius, Gaussians, first number, and the electrons its functions take at the start.
     pub boys: Vec<f64>,
-    of: [[[usize; 2]; 2]; 3],
+    of: Vec<[[usize; 2]; 2]>,
     kept: Vec<[usize; 4]>,
     given: Vec<[f64; 2]>,
     /// The nuclei by side: charge, and three coordinates each.
@@ -796,6 +977,8 @@ fn clear(v: &mut Vec<f64>, n: usize) {
 const PAIR: [[usize; 2]; 5] = [[1, 1], [2, 2], [3, 3], [3, 1], [3, 2]];
 /// 8/19: `2^3 / (3^3 - 2^3)`, the cube rule's share of the last step between the two spaces.
 const CUBE: f64 = 8.0 / 19.0;
+/// 27/37: `3^3 / (4^3 - 3^3)`, the same share between aug-cc-pVTZ and aug-cc-pVQZ.
+const NEXT: f64 = 27.0 / 37.0;
 
 /// What the three add to their pairs, of the numbers `e` of A, B, C, AB, AC, BC and ABC.
 fn third(e: impl Fn(usize) -> f64) -> f64 {
@@ -816,9 +999,9 @@ impl Lim4 {
             reach: 1,
             bar: 0.0,
             field: [0.0; 6],
-            tab: tables(),
+            tab: tables(limits.order),
             boys: vec![],
-            of: [[[0; 2]; 2]; 3],
+            of: vec![],
             kept: vec![],
             given: vec![],
             count: [0; SIDES],
@@ -840,7 +1023,7 @@ impl Lim4 {
             blocks: 0,
             bl: vec![[0; 3]; limits.blocks],
             pr: vec![[NONE; 2]; limits.blocks],
-            map: vec![NONE; 98 * limits.blocks],
+            map: vec![NONE; (2 * WIDE) * limits.blocks],
             rows: vec![],
             one: vec![],
             vec: vec![0.0; limits.columns * row(limits.functions)],
@@ -861,7 +1044,7 @@ impl Lim4 {
             fock: vec![],
             ring: vec![],
             miss: vec![],
-            push: vec![0.0; 6 * row(limits.functions)],
+            push: vec![0.0; if limits.sides > 2 { 6 * row(limits.functions) } else { 0 }],
             root: vec![],
             x: vec![0.0; RANK * limits.functions],
             z: vec![0.0; (TURN * RANK) * limits.functions],
@@ -894,9 +1077,10 @@ impl Lim4 {
         self.len[0] = self.boys.len();
     }
 
-    /// `b_basis`: 0 is STO-3G, 2 aug-cc-pVTZ, any other number aug-cc-pVDZ; then `init`.
+    /// `b_basis`: 0 is STO-3G, 2 aug-cc-pVTZ, 3 aug-cc-pVQZ where the limits have it, any other number aug-cc-pVDZ;
+    /// then `init`.
     pub fn space(&mut self, k: i32) {
-        self.basis = if (k == 0) || (k == 2) { k as usize } else { 1 };
+        self.basis = if (k >= 0) && ((k as usize) < self.limits.spaces.len()) { k as usize } else { 1 };
         self.init();
     }
 
@@ -912,24 +1096,25 @@ impl Lim4 {
         self.bar = if k <= 0 { 0.0 } else { f64::from_bits(((1023 - k.min(60)) as u64) << 52) };
     }
 
-    /// The Boys table: `F_18` by its series, then down.
+    /// The Boys table: the highest, `F_18` or `F_22`, by its series, then down.
     fn lay_boys(&mut self) {
-        clear(&mut self.boys, KNOTS * KNOT);
+        let top = self.limits.order + 6;
+        clear(&mut self.boys, KNOTS * (top + 1));
         for k in 0..KNOTS {
             let t = (k as f64) * 0.0625;
             let e = exp_k(-t);
             let t2 = t + t;
-            let mut term = 1.0 / 37.0;
+            let mut term = 1.0 / (((2 * top) + 1) as f64);
             let mut sum = term;
-            let mut d = 39.0;
+            let mut d = ((2 * top) + 3) as f64;
             while term > (sum * M60) {
                 term = term * (t2 / d);
                 sum = sum + term;
                 d = d + 2.0;
             }
-            let o = KNOT * k;
-            self.boys[o + 18] = e * sum;
-            let mut m = 18;
+            let o = (top + 1) * k;
+            self.boys[o + top] = e * sum;
+            let mut m = top;
             while m > 0 {
                 self.boys[(o + m) - 1] = ((t2 * self.boys[o + m]) + e) / (((2 * m) - 1) as f64);
                 m -= 1;
@@ -937,16 +1122,18 @@ impl Lim4 {
         }
     }
 
-    /// The three spaces after the Boys table: a shell's exponents, then its coefficients. A coefficient takes its
+    /// The spaces after the Boys table: a shell's exponents, then its coefficients. A coefficient takes its
     /// Gaussian's norm, `(2a/pi)^(3/4)` times `(4a)^(l/2)`, and then its function's scale to unit overlap with
     /// itself.
     fn lay_spaces(&mut self) {
         self.kept.clear();
         self.given.clear();
-        for s in 0..3 {
+        self.of.clear();
+        for space in self.limits.spaces {
+            let first = self.kept.len();
+            self.of.push([[first, space[0].len()], [first + space[0].len(), space[1].len()]]);
             for z in 0..2 {
-                self.of[s][z] = [self.kept.len(), SPACES[s][z].len()];
-                for &(l, nc, np, x, given) in SPACES[s][z] {
+                for &(l, nc, np, x, given) in space[z] {
                     let o = self.boys.len();
                     self.kept.push([l, nc, np, o]);
                     self.given.push(given);
@@ -965,6 +1152,8 @@ impl Lim4 {
                                 d = d * (4.0 * a);
                             } else if l == 3 {
                                 d = d * ((4.0 * a) * (2.0 * a.sqrt()));
+                            } else if l == 4 {
+                                d = d * ((4.0 * a) * (4.0 * a));
                             }
                             self.boys.push(d);
                         }
@@ -1011,13 +1200,13 @@ impl Lim4 {
     }
 
     /// `e_atom` on side 0, `p_atom` on sides 0 and 1, `t_atom` on 0 to 2: `sides` is how many the call knows. The
-    /// index of the nucleus on its side, or -1.
+    /// index of the nucleus on its side, or -1. No call names a side past the limits'.
     pub fn atom(&mut self, sides: i32, side: i32, z: i32, a: i32, x: f64, y: f64, w: f64) -> i32 {
         let charge = Self::words(z, a);
         if charge < 0 {
             return self.refuse(-charge, -1);
         }
-        if (side < 0) || (side >= sides) || (self.count[side as usize] == SIDE) {
+        if (side < 0) || (side >= sides.min(self.limits.sides as i32)) || (self.count[side as usize] == SIDE) {
             return self.refuse(3, -1);
         }
         if ((x - x) != 0.0) || ((y - y) != 0.0) || ((w - w) != 0.0) {
@@ -1114,7 +1303,7 @@ impl Lim4 {
         let over = (lj > li) || ((lj == li) && (cj > ci));
         let want = if over { [lj, li, cj, ci] } else { [li, lj, ci, cj] };
         let mut k = 0;
-        while KINDS[k] != want {
+        while self.tab.kinds[k] != want {
             k += 1;
         }
         if over {
@@ -1153,17 +1342,17 @@ impl Lim4 {
     /// neighbours of a kind are a block, and the last of an odd kind stands alone in one. Then stage 1 and the
     /// overlap, the kinetic energy and the six moments of stage 2.
     fn lay_rows(&mut self) {
-        // a key a pair, 65 a kind: how many pairs have it, then where each goes
-        let mut many = [0usize; 975];
+        // a key a pair, `KEYS` a kind: how many pairs have it, then where each goes
+        let mut many = [0usize; KEYS * KINDS.len()];
         for i in 0..self.shells {
             for j in 0..=i {
                 let (kind, a, b) = self.kind(i, j);
-                many[((65 * kind) + 64) - self.near_pairs(a, b)] += 1;
+                many[((KEYS * kind) + (KEYS - 1)) - self.near_pairs(a, b)] += 1;
             }
         }
         let mut next = 0;
-        for k in 0..975 {
-            if (k % 65) == 0 {
+        for k in 0..many.len() {
+            if (k % KEYS) == 0 {
                 next = (next + 1) & !1;
             }
             let c = many[k];
@@ -1178,7 +1367,7 @@ impl Lim4 {
             for j in 0..=i {
                 let (kind, a, b) = self.kind(i, j);
                 let nr = self.near_pairs(a, b);
-                let key = ((65 * kind) + 64) - nr;
+                let key = ((KEYS * kind) + (KEYS - 1)) - nr;
                 let p = many[key];
                 many[key] += 1;
                 self.pr[p / 2][p & 1] = (self.limits.shells * a) + b;
@@ -1210,7 +1399,7 @@ impl Lim4 {
         let wide = 2 * (4 + ne);
         if self.pr[block][lane] == NONE {
             for f in 0..nfun {
-                self.map[((98 * block) + (2 * f)) + lane] = NONE;
+                self.map[(((2 * WIDE) * block) + (2 * f)) + lane] = NONE;
             }
             for r in 0..nr {
                 self.rows[(base + (r * wide)) + lane] = 1.0;
@@ -1225,7 +1414,7 @@ impl Lim4 {
             // a function: its two shells' functions along the radius, then their components
             let (q, c) = (f / (wa * wb), f % (wa * wb));
             let (i, j) = ((fa + ((q / ncb) * wa)) + (c / wb), (fb + ((q % ncb) * wb)) + (c % wb));
-            self.map[((98 * block) + (2 * f)) + lane] = place(i, j);
+            self.map[(((2 * WIDE) * block) + (2 * f)) + lane] = place(i, j);
         }
         let (ra, rb) = (
             [self.r[3 * ca], self.r[(3 * ca) + 1], self.r[(3 * ca) + 2]],
@@ -1233,13 +1422,14 @@ impl Lim4 {
         );
         let ab = [ra[0] - rb[0], ra[1] - rb[1], ra[2] - rb[2]];
         let r2 = self.apart(a, b);
-        // e[240 d + 60 i + 10 j + t]: the Hermite numbers of x^i on the first and x^j on the second along the axis d
-        let mut e = [0.0f64; 720];
-        // 72 a kind, 24 an axis, 6 i + j: the overlap, the kinetic energy, the first moment, the second
-        let mut u = [0.0f64; 288];
-        // 49 a kind: the overlap, the kinetic energy, the six moments
-        let mut sum = [0.0f64; 392];
-        let mut geo = [0.0f64; 4116];
+        // e[ORDERS (LINE d + POW i + j) + t]: the Hermite numbers of x^i on the first and x^j on the second along the
+        // axis d
+        let mut e = [0.0f64; ORDERS * (3 * LINE)];
+        // 3 LINE a kind, LINE an axis, POW i + j: the overlap, the kinetic energy, the first moment, the second
+        let mut u = [0.0f64; 4 * (3 * LINE)];
+        // WIDE a kind: the overlap, the kinetic energy, the six moments
+        let mut sum = [0.0f64; 8 * WIDE];
+        let mut geo = [0.0f64; WIDE * PAIRED];
         let mut r = 0;
         for i in 0..na {
             for j in 0..(if a == b { i + 1 } else { nb }) {
@@ -1274,26 +1464,27 @@ impl Lim4 {
                         for ta in 0..TERMS[ma] {
                             for tb in 0..TERMS[mb] {
                                 let c = FACTOR[ma][ta] * FACTOR[mb][tb];
-                                let x = (6 * POWER[ma][3 * ta]) + POWER[mb][3 * tb];
-                                let y = (6 * POWER[ma][(3 * ta) + 1]) + POWER[mb][(3 * tb) + 1];
-                                let z = (6 * POWER[ma][(3 * ta) + 2]) + POWER[mb][(3 * tb) + 2];
+                                let x = (POW * POWER[ma][3 * ta]) + POWER[mb][3 * tb];
+                                let y = LINE + ((POW * POWER[ma][(3 * ta) + 1]) + POWER[mb][(3 * tb) + 1]);
+                                let z = (2 * LINE) + ((POW * POWER[ma][(3 * ta) + 2]) + POWER[mb][(3 * tb) + 2]);
                                 for k in n0..n0 + (self.tab.count[gc + f0] as usize) {
                                     let q = self.tab.herm[self.tab.at[ga + k] as usize];
-                                    let ex = e[(10 * x) + (q[0] as usize)];
-                                    let ey = e[(240 + (10 * y)) + (q[1] as usize)];
-                                    let ez = e[(480 + (10 * z)) + (q[2] as usize)];
+                                    let ex = e[(ORDERS * x) + (q[0] as usize)];
+                                    let ey = e[(ORDERS * y) + (q[1] as usize)];
+                                    let ez = e[(ORDERS * z) + (q[2] as usize)];
                                     geo[k] = geo[k] + (c * ((ex * ey) * ez));
                                 }
-                                let (sx, sy, sz) = (u[x], u[24 + y], u[48 + z]);
+                                let u = |k: usize, p: usize| u[(k * (3 * LINE)) + p];
+                                let (sx, sy, sz) = (u(0, x), u(0, y), u(0, z));
                                 let (yz, xz, xy) = (sy * sz, sx * sz, sx * sy);
                                 s[0] = s[0] + (c * (sx * yz));
-                                s[1] = s[1] + (c * (((u[72 + x] * yz) + (u[96 + y] * xz)) + (u[120 + z] * xy)));
-                                s[2] = s[2] + (c * (u[144 + x] * yz));
-                                s[3] = s[3] + (c * (u[168 + y] * xz));
-                                s[4] = s[4] + (c * (u[192 + z] * xy));
-                                s[5] = s[5] + (c * (u[216 + x] * yz));
-                                s[6] = s[6] + (c * (u[240 + y] * xz));
-                                s[7] = s[7] + (c * (u[264 + z] * xy));
+                                s[1] = s[1] + (c * (((u(1, x) * yz) + (u(1, y) * xz)) + (u(1, z) * xy)));
+                                s[2] = s[2] + (c * (u(2, x) * yz));
+                                s[3] = s[3] + (c * (u(2, y) * xz));
+                                s[4] = s[4] + (c * (u(2, z) * xy));
+                                s[5] = s[5] + (c * (u(3, x) * yz));
+                                s[6] = s[6] + (c * (u(3, y) * xz));
+                                s[7] = s[7] + (c * (u(3, z) * xy));
                             }
                         }
                         // the factors along the radius; two Gaussians of one shell stand for both of their orders
@@ -1315,7 +1506,7 @@ impl Lim4 {
                                 let f = (q * (wa * wb)) + f0;
                                 let c = c * s0;
                                 for k in 0..8 {
-                                    sum[(49 * k) + f] = sum[(49 * k) + f] + (c * s[k]);
+                                    sum[(WIDE * k) + f] = sum[(WIDE * k) + f] + (c * s[k]);
                                 }
                             }
                         }
@@ -1331,23 +1522,23 @@ impl Lim4 {
             r += 1;
         }
         for f in 0..nfun {
-            let m = self.map[((98 * block) + (2 * f)) + lane];
+            let m = self.map[(((2 * WIDE) * block) + (2 * f)) + lane];
             for k in 0..8 {
                 // the third matrix is the attraction's
                 let o = if k < 2 { k } else { k + 1 };
-                self.one[(o * self.w) + m] = sum[(49 * k) + f];
+                self.one[(o * self.w) + m] = sum[(WIDE * k) + f];
             }
         }
     }
 
     /// One axis of a pair of Gaussians: `e` by the two steps `E(i + 1, j; t) = h E(t - 1) + pa E(t) + (t + 1) E(t +
-    /// 1)` and the same in `j` with `pb`, to `la` and `lb + 2`; then the overlap, the kinetic energy and the two
-    /// moments.
+    /// 1)` and the same in `j` with `pb`, to `la` and `lb + 2`; then the overlap, the kinetic energy, whose third
+    /// power the head tells of, and the two moments.
     #[allow(clippy::too_many_arguments)]
     fn lay_axis(
         &self,
-        e: &mut [f64; 720],
-        u: &mut [f64; 288],
+        e: &mut [f64; ORDERS * (3 * LINE)],
+        u: &mut [f64; 4 * (3 * LINE)],
         d: usize,
         la: usize,
         lb: usize,
@@ -1357,15 +1548,15 @@ impl Lim4 {
         eb: f64,
         h: f64,
     ) {
-        let o = 240 * d;
-        e[o] = 1.0;
+        let of = |i: usize, j: usize| ORDERS * ((LINE * d) + ((POW * i) + j));
+        e[of(0, 0)] = 1.0;
         for i in 0..=la {
             for j in 0..=lb + 2 {
                 if (i + j) == 0 {
                     continue;
                 }
-                let (from, s) = if j == 0 { (o + (60 * (i - 1)), pa) } else { ((o + (60 * i)) + (10 * (j - 1)), pb) };
-                let to = (o + (60 * i)) + (10 * j);
+                let (from, s) = if j == 0 { (of(i - 1, 0), pa) } else { (of(i, j - 1), pb) };
+                let to = of(i, j);
                 e[to] = (s * e[from]) + e[from + 1];
                 for t in 1..=i + j {
                     e[to + t] =
@@ -1375,33 +1566,41 @@ impl Lim4 {
         }
         for i in 0..=la {
             for j in 0..=lb {
-                let k = (o + (60 * i)) + (10 * j);
-                let q = ((24 * d) + (6 * i)) + j;
+                let k = of(i, j);
+                let q = k / ORDERS;
                 let b2 = eb + eb;
                 let mut t = ((b2 * (((2 * j) + 1) as f64)) * 0.5) * e[k];
-                t = t - (((b2 * b2) * 0.5) * e[k + 20]);
+                t = t - (((b2 * b2) * 0.5) * e[of(i, j + 2)]);
                 if j > 1 {
-                    t = t - e[k - 20];
+                    // j (j - 1) / 2; the tiers without g shells have 1 at 3 as well, and their bits stand
+                    let share = if self.limits.order > 12 { (j * (j - 1)) / 2 } else { 1 };
+                    t = t - ((share as f64) * e[of(i, j - 2)]);
                 }
                 u[q] = e[k];
-                u[72 + q] = t;
-                u[144 + q] = e[k + 1] + (c * e[k]);
-                u[216 + q] = (2.0 * e[k + 2]) + (((2.0 * c) * e[k + 1]) + (((c * c) + h) * e[k]));
+                u[(3 * LINE) + q] = t;
+                u[(6 * LINE) + q] = e[k + 1] + (c * e[k]);
+                u[(9 * LINE) + q] = (2.0 * e[k + 2]) + (((2.0 * c) * e[k + 1]) + (((c * c) + h) * e[k]));
             }
         }
     }
 
     // ---------------------------------------------------------------- the integrals
 
+    /// The Boys table and the numbers of a knot.
+    #[inline(always)]
+    fn knots(&self) -> (&[f64], usize) {
+        (&self.boys, self.limits.order + 7)
+    }
+
     /// The attraction to the nuclei that have their charge, stage 2's third matrix; and the one-electron numbers with
     /// the field in them, an electron's charge -1: `T + V + F r + (G / 2) r^2`.
     fn lay_pull(&mut self) {
-        let mut r = [V2::both(0.0); 455];
+        let mut r = [V2::both(0.0); FOUR];
         for b in 0..self.blocks {
             let [kind, nr, base] = self.bl[b];
             let [l, _, nfun, ne, gc, ga] = self.tab.kind[kind];
             let wide = 2 * (4 + ne);
-            let mut x = [V2::both(0.0); 49];
+            let mut x = [V2::both(0.0); WIDE];
             for c in 0..self.nuclei {
                 if self.zs[c] == 0 {
                     continue;
@@ -1411,7 +1610,7 @@ impl Lim4 {
                 for q in 0..nr {
                     let row = &self.rows[base + (q * wide)..base + ((q + 1) * wide)];
                     let d = [V2::at(row, 2) - at[0], V2::at(row, 4) - at[1], V2::at(row, 6) - at[2]];
-                    hermite(&self.boys, &self.tab.rec, l, V2::at(row, 0), &d, th, &mut r);
+                    hermite(self.knots(), &self.tab.rec, l, V2::at(row, 0), &d, th, &mut r);
                     let mut k = 0;
                     for f in 0..nfun {
                         for _ in 0..self.tab.count[gc + f] {
@@ -1423,7 +1622,7 @@ impl Lim4 {
             }
             for f in 0..nfun {
                 for lane in 0..2 {
-                    let m = self.map[((98 * b) + (2 * f)) + lane];
+                    let m = self.map[(((2 * WIDE) * b) + (2 * f)) + lane];
                     if m != NONE {
                         self.one[(2 * self.w) + m] = if lane == 0 { x[f].lo() } else { x[f].hi() };
                     }
@@ -1452,6 +1651,7 @@ impl Lim4 {
     fn lay_squares(&mut self) -> i32 {
         let (w, wide) = (self.w, self.limits.columns);
         let mut acc = [V2::both(0.0); WIDE * WIDE];
+        let mut x = vec![V2::both(0.0); PAIRED * WIDE];
         self.columns = 0;
         self.looked = 0;
         clear(&mut self.rest, w);
@@ -1461,11 +1661,12 @@ impl Lim4 {
                 if self.pr[bi][lane] == NONE {
                     continue;
                 }
-                self.meet(bi, lane, bi, &[true; WIDE], &mut acc);
+                self.meet(bi, lane, bi, &[true; WIDE], &mut x, &mut acc);
                 // two functions that change places have one place; the first one stands
                 for f in (0..nf).rev() {
                     let v = acc[(f * nf) + f];
-                    self.rest[self.map[((98 * bi) + (2 * f)) + lane]] = if lane == 0 { v.lo() } else { v.hi() };
+                    let m = self.map[(((2 * WIDE) * bi) + (2 * f)) + lane];
+                    self.rest[m] = if lane == 0 { v.lo() } else { v.hi() };
                 }
             }
         }
@@ -1478,7 +1679,7 @@ impl Lim4 {
                         continue;
                     }
                     for f in 0..self.tab.kind[self.bl[b][0]][2] {
-                        let v = self.rest[self.map[((98 * b) + (2 * f)) + l]];
+                        let v = self.rest[self.map[(((2 * WIDE) * b) + (2 * f)) + l]];
                         if v > best {
                             (best, bi, lane) = (v, b, l);
                         }
@@ -1495,7 +1696,7 @@ impl Lim4 {
             let nf = self.tab.kind[self.bl[bi][0]][2];
             let (mut of, mut at, mut want, mut nc) = ([0usize; WIDE], [0usize; WIDE], [false; WIDE], 0);
             for f in 0..nf {
-                let m = self.map[((98 * bi) + (2 * f)) + lane];
+                let m = self.map[(((2 * WIDE) * bi) + (2 * f)) + lane];
                 if (self.rest[m] > low) && !at[..nc].contains(&m) {
                     (of[nc], at[nc], want[f]) = (f, m, true);
                     nc += 1;
@@ -1509,7 +1710,7 @@ impl Lim4 {
                 }
             }
             // what is left of the members with each other, and the order in which it is taken off
-            self.meet(bi, lane, bi, &want, &mut acc);
+            self.meet(bi, lane, bi, &want, &mut x, &mut acc);
             let mut g = [[0.0f64; WIDE]; WIDE];
             for c in 0..nc {
                 for e in 0..nc {
@@ -1564,14 +1765,14 @@ impl Lim4 {
                 want[of[pick[p]]] = true;
             }
             for bj in 0..self.blocks {
-                self.meet(bi, lane, bj, &want, &mut acc);
+                self.meet(bi, lane, bj, &want, &mut x, &mut acc);
                 let nfj = self.tab.kind[self.bl[bj][0]][2];
                 for p in 0..np {
                     let y = &mut self.vec[(nk + p) * w..((nk + p) + 1) * w];
                     for g in 0..nfj {
                         let v = acc[(of[pick[p]] * nfj) + g];
-                        y[self.map[(98 * bj) + (2 * g)]] = v.lo();
-                        let m = self.map[((98 * bj) + (2 * g)) + 1];
+                        y[self.map[((2 * WIDE) * bj) + (2 * g)]] = v.lo();
+                        let m = self.map[(((2 * WIDE) * bj) + (2 * g)) + 1];
                         if m != NONE {
                             y[m] = v.hi();
                         }
@@ -1611,26 +1812,46 @@ impl Lim4 {
     pub fn in_full(&self) -> Vec<f64> {
         let w = self.w;
         let mut out = vec![0.0; w * w];
+        self.each_four(&vec![true; w], |i, j, v| out[(i * w) + j] = v);
+        out
+    }
+
+    /// The repulsion between the pairs of functions whose places `kept` holds: each two places and their number.
+    pub fn each_four(&self, kept: &[bool], mut put: impl FnMut(usize, usize, f64)) {
         let mut acc = [V2::both(0.0); WIDE * WIDE];
+        let mut x = vec![V2::both(0.0); PAIRED * WIDE];
+        let place = |b: usize, f: usize, lane: usize| self.map[(((2 * WIDE) * b) + (2 * f)) + lane];
+        let many = |b: usize| self.tab.kind[self.bl[b][0]][2];
+        let holds = |b: usize, lane: usize| (0..many(b)).any(|f| kept[place(b, f, lane)]);
         for bi in 0..self.blocks {
-            let nfi = self.tab.kind[self.bl[bi][0]][2];
-            for lane in (0..2).filter(|&l| self.pr[bi][l] != NONE) {
-                for bj in 0..self.blocks {
-                    let nfj = self.tab.kind[self.bl[bj][0]][2];
-                    self.meet(bi, lane, bj, &[true; WIDE], &mut acc);
-                    for (f, g) in (0..nfi * nfj).map(|x| (x / nfj, x % nfj)) {
-                        let r = w * self.map[((98 * bi) + (2 * f)) + lane];
-                        let v = acc[(f * nfj) + g];
-                        out[r + self.map[(98 * bj) + (2 * g)]] = v.lo();
-                        let m = self.map[((98 * bj) + (2 * g)) + 1];
-                        if m != NONE {
-                            out[r + m] = v.hi();
+            for lane in (0..2).filter(|&l| (self.pr[bi][l] != NONE) && holds(bi, l)) {
+                for bj in (0..self.blocks).filter(|&b| (0..2).any(|l| (self.pr[b][l] != NONE) && holds(b, l))) {
+                    let nfj = many(bj);
+                    self.meet(bi, lane, bj, &[true; WIDE], &mut x, &mut acc);
+                    for (f, g) in (0..many(bi) * nfj).map(|x| (x / nfj, x % nfj)) {
+                        let (i, v) = (place(bi, f, lane), acc[(f * nfj) + g]);
+                        for (l, v) in [v.lo(), v.hi()].into_iter().enumerate() {
+                            let j = place(bj, g, l);
+                            if (j != NONE) && kept[i] && kept[j] {
+                                put(i, j, v);
+                            }
                         }
                     }
                 }
             }
         }
-        out
+    }
+
+    /// The shells, the rows and the one-electron numbers of all the nuclei, without a solve; a refusal's code, or 0.
+    /// H0 reads them; the kernel has no such call.
+    pub fn lay_numbers(&mut self) -> i32 {
+        let here = (0..SIDES).filter(|&s| self.count[s] > 0).map(|s| 1 << s).sum();
+        let code = self.lay_shells(here, here);
+        if code == 0 {
+            self.lay_rows();
+            self.lay_pull();
+        }
+        code
     }
 
     /// One pair of shells, a lane of the block `bi`, against the two of the block `bj`, one a lane. For each row of
@@ -1638,7 +1859,16 @@ impl Lim4 {
     /// and the second's functions; then that by the first's coefficients, the odd orders with their sign turned, for
     /// the first's functions that `want` holds.
     #[inline(never)]
-    fn meet(&self, bi: usize, lane: usize, bj: usize, want: &[bool; WIDE], acc: &mut [V2; WIDE * WIDE]) {
+    #[allow(clippy::too_many_arguments)]
+    fn meet(
+        &self,
+        bi: usize,
+        lane: usize,
+        bj: usize,
+        want: &[bool; WIDE],
+        x: &mut [V2],
+        acc: &mut [V2; WIDE * WIDE],
+    ) {
         let ([ki, nri, basei], [kj, nrj, basej]) = (self.bl[bi], self.bl[bj]);
         let ([li, nt, nfi, nei, gci, gai], [lj, _, nfj, nej, gcj, gaj]) = (self.tab.kind[ki], self.tab.kind[kj]);
         let (widei, widej) = (2 * (4 + nei), 2 * (4 + nej));
@@ -1648,8 +1878,8 @@ impl Lim4 {
         }
         let (counti, countj) = (&self.tab.count[gci..gci + nfi], &self.tab.count[gcj..gcj + nfj]);
         let (ati, atj) = (&self.tab.at[gai..gai + nei], &self.tab.at[gaj..gaj + nej]);
-        let mut r = [V2::both(0.0); 455];
-        let mut x = [V2::both(0.0); 4116];
+        let mut r = [V2::both(0.0); FOUR];
+        let places = self.tab.places;
         for a in 0..nri {
             let bra = &self.rows[(basei + (a * widei)) + lane..];
             let p = V2::both(bra[0]);
@@ -1661,14 +1891,14 @@ impl Lim4 {
                 let q = V2::at(row, 0);
                 let s = V2::both(1.0) / (p + q);
                 let d = [V2::at(row, 2) - at[0], V2::at(row, 4) - at[1], V2::at(row, 6) - at[2]];
-                hermite(&self.boys, &self.tab.rec, m, (p * q) * s, &d, s.sqrt(), &mut r);
+                hermite(self.knots(), &self.tab.rec, m, (p * q) * s, &d, s.sqrt(), &mut r);
                 for t in 0..nt {
                     let mut k = 0;
                     for g in 0..nfj {
                         let mut v = x[(t * nfj) + g];
                         for _ in 0..countj[g] {
-                            v = v
-                                + (V2::at(row, 8 + (2 * k)) * r[self.tab.add[(84 * (atj[k] as usize)) + t] as usize]);
+                            let to = self.tab.add[(places * (atj[k] as usize)) + t] as usize;
+                            v = v + (V2::at(row, 8 + (2 * k)) * r[to]);
                             k += 1;
                         }
                         x[(t * nfj) + g] = v;
@@ -1683,8 +1913,11 @@ impl Lim4 {
                 }
                 for _ in 0..counti[f] {
                     let t = ati[k] as usize;
-                    // the places of order 1, of order 3 and of order 5
-                    let odd = ((t > 0) && (t < 4)) || ((t > 9) && (t < 20)) || ((t > 34) && (t < 56));
+                    // the places of order 1, of order 3, of order 5 and of order 7
+                    let odd = ((t > 0) && (t < 4))
+                        || ((t > 9) && (t < 20))
+                        || ((t > 34) && (t < 56))
+                        || ((t > 83) && (t < 120));
                     let c = bra[8 + (2 * k)];
                     let c = V2::both(if odd { -c } else { c });
                     for g in 0..nfj {
@@ -2351,22 +2584,7 @@ impl Lim4 {
         if (self.count[0] == 0) || (self.count[1] == 0) {
             return self.refuse(5, 0);
         }
-        let stood = self.basis;
-        // a row a space: the field and the correlation as solved, then in the pair's functions
-        let mut p = [[0.0f64; 4]; 2];
-        for s in 0..2 {
-            self.basis = s + 1;
-            if self.solves(&PAIR, 1, false) == 0 {
-                self.basis = stood;
-                return 0;
-            }
-            let e = self.head.level;
-            let f = |j: usize| e[j][0];
-            let c = |j: usize| e[j][1] - e[j][0];
-            p[s] = [(f(2) - f(0)) - f(1), (c(2) - c(0)) - c(1), (f(2) - f(3)) - f(4), (c(2) - c(3)) - c(4)];
-        }
-        self.basis = stood;
-        let [d, t] = p;
+        let Some([d, t]) = self.two_spaces(1) else { return 0 };
         let part = &mut self.head.part;
         part[1] = ((t[0] + t[2]) * 0.5) + (t[3] + (0.75 * (t[3] - d[3])));
         part[0] = part[1] - (d[0] + d[1]);
@@ -2377,6 +2595,49 @@ impl Lim4 {
         for k in 0..4 {
             part[4 + k] = d[k];
             part[8 + k] = t[k];
+        }
+        1
+    }
+
+    /// `p_solve(4)` by second order in the space `first` and then in the next. A row a space: the field and the
+    /// correlation as solved, then in the pair's functions; none where a solve is refused. The space stands again at
+    /// the end.
+    fn two_spaces(&mut self, first: usize) -> Option<[[f64; 4]; 2]> {
+        let stood = self.basis;
+        let mut p = [[0.0f64; 4]; 2];
+        for s in 0..2 {
+            self.basis = first + s;
+            if self.solves(&PAIR, 1, false) == 0 {
+                self.basis = stood;
+                return None;
+            }
+            let e = self.head.level;
+            let f = |j: usize| e[j][0];
+            let c = |j: usize| e[j][1] - e[j][0];
+            p[s] = [(f(2) - f(0)) - f(1), (c(2) - c(0)) - c(1), (f(2) - f(3)) - f(4), (c(2) - c(3)) - c(4)];
+        }
+        self.basis = stood;
+        Some(p)
+    }
+
+    /// `h_pair`, tier S4h's: `p_solve(4)` by second order in aug-cc-pVTZ and then in aug-cc-pVQZ, whatever the space
+    /// and the reach stand at. Each way goes to its limit on the wider space's field, its correlation by the cubes of
+    /// the two spaces, and the limit is the one in the pair's functions.
+    pub fn next_pair(&mut self) -> i32 {
+        if (self.count[0] == 0) || (self.count[1] == 0) {
+            return self.refuse(5, 0);
+        }
+        let Some([t, q]) = self.two_spaces(2) else { return 0 };
+        let part = &mut self.head.part;
+        for k in 0..2 {
+            let (f, c) = (2 * k, (2 * k) + 1);
+            part[2 + k] = q[f] + (q[c] + (NEXT * (q[c] - t[c])));
+        }
+        part[1] = part[3];
+        part[0] = part[1] - (t[0] + t[1]);
+        for k in 0..4 {
+            part[4 + k] = t[k];
+            part[8 + k] = q[k];
         }
         1
     }
@@ -2721,7 +2982,7 @@ fn mix(gram: &[f64; RING * RING], at: usize, held: usize) -> [f64; RING] {
     c
 }
 
-// ------------------------------------------------------------------ the scripts and what `pin4l.rs` writes
+// ------------------------------------------------------------------ the scripts and what the pins' writers write
 
 /// One call of a script: a tier's letter with its `init`, a nucleus with its side, a solve with its depth.
 #[derive(Clone, Copy, Debug)]
@@ -2737,6 +2998,7 @@ pub enum Call {
     Third,
     Wide,
     Deep,
+    Next,
     Bend,
     Bent([i32; 4], [f64; 2]),
 }
@@ -3049,6 +3311,111 @@ pub fn scripts_n() -> Vec<(&'static str, Vec<Call>)> {
     out
 }
 
+/// The scripts of `kernel/briefs/NEXT.md`, B5, on S4h's limits.
+pub fn scripts_h() -> Vec<(&'static str, Vec<Call>)> {
+    use Call::*;
+    let near = |m: &[At]| -> Vec<Call> { m.iter().map(|&n| Atom('p', n)).collect() };
+    let two = &three_pairs()[..4];
+    let mut out = Vec::new();
+    // two of hydrogen's pairs in general position as they are, moved, turned
+    let mut c = Vec::new();
+    for k in 0..3 {
+        let to = |r: [f64; 3]| match k {
+            1 => [r[0] + 1.25, r[1] - 0.5, r[2] + 3.0],
+            2 => crate::exact4::turned(r),
+            _ => r,
+        };
+        c.push(Init('p'));
+        c.extend(two.iter().map(|&(s, z, a, r)| Atom('p', (s, z, a, to(r)))));
+        c.push(Next);
+    }
+    out.push(("next", c));
+    // one water by the mean field in the three narrower spaces, and to second order in the fourth
+    let mut c = Vec::new();
+    for basis in 0..4 {
+        c.extend([Basis(basis), Reach(i32::from(basis == 3))]);
+        lay(&mut c, 'e', &water(0, [0.0; 3]), 0);
+    }
+    out.push(("water", c));
+    // an oxygen and a hydrogen's pair, all out of line: every kind of a pair of shells; then two oxygens, so that two
+    // g shells and two f shells stand on two places
+    let mut c = vec![Basis(3), Reach(0)];
+    lay(&mut c, 'e', &[(0, 8, 16, [0.0; 3]), (0, 1, 1, [1.1, -1.4, 0.6]), (0, 1, 1, [-0.8, 0.5, 1.7])], 0);
+    lay(&mut c, 'e', &[(0, 8, 16, [0.0; 3]), (0, 8, 16, [1.3, -1.1, 1.6])], 0);
+    out.push(("kinds", c));
+    // STO-3G at reach 0 stands before `h_pair` and after it: `p_solve` reads them; then S4l's calls
+    let mut c = vec![Basis(0), Reach(0)];
+    c.extend(near(two));
+    c.extend([Next, Solve('p', 4), Pair, Reach(1), Solve('t', 0), Bend]);
+    c.extend([Field([0.01, -0.02, 0.03, 0.004, -0.005, 0.006]), Solve('p', 3)]);
+    lay(&mut c, 'p', &bond(), 4);
+    c.extend([Init('e'), Bent([8, 16, 1, 1], [1.5, 1.0])]);
+    out.push(("after", c));
+    let h = |s: i32, x: f64, y: f64, w: f64| Atom('p', (s, 1, 1, [x, y, w]));
+    let at = |s: i32, z: i32, a: i32, w: f64| Atom('p', (s, z, a, [0.0, 0.0, w]));
+    let mut c = vec![
+        // no nucleus, 5; one side, 5; no third side for the three, 5
+        Init('p'),
+        Next,
+        Solve('e', 0),
+        h(0, 0.0, 0.0, 0.0),
+        h(0, 0.0, 0.0, 1.4),
+        Next,
+        h(1, 3.0, 0.0, 0.0),
+        // an odd electron, 11
+        Next,
+        h(1, 3.0, 0.0, 1.4),
+        Third,
+        // words, 1; no row in the spaces, 2; no such side for any call, 3; a place that is no number, an endless one,
+        // one 1/128 of a bohr from a nucleus, 4
+        at(0, 2, 1, 4.0),
+        at(0, 0, 1, 4.0),
+        at(1, 9, 19, 4.0),
+        h(2, 0.0, 0.0, 4.0),
+        h(-1, 0.0, 0.0, 4.0),
+        Atom('t', (2, 1, 1, [0.0, 0.0, 4.0])),
+        h(0, f64::NAN, 0.0, 4.0),
+        h(1, 0.0, f64::INFINITY, 4.0),
+        h(0, 3.0078125, 0.0, 0.0),
+        // the shape: 1, 2, 4, then 9 in STO-3G
+        Basis(0),
+        Bent([2, 1, 1, 1], [1.5, 1.0]),
+        Bent([8, 16, 0, 1], [1.5, 1.0]),
+        Bent([8, 16, 1, 1], [0.0, 1.5]),
+        Bent([8, 16, 1, 1], [0.5, 0.5]),
+        // the reach's ends, and the spaces'
+        Reach(-1),
+        Reach(9),
+        Basis(4),
+        h(0, 0.0, 0.0, 0.0),
+        h(0, 0.0, 0.0, 1.4),
+        Solve('e', 0),
+        Basis(-1),
+        // two of hydrogen's pairs across each other in 1/64 of a bohr, 7
+        h(0, 0.0078125, 0.0, 0.0),
+        h(0, -0.0078125, 0.0, 0.0),
+        h(1, 0.0, 0.0078125, 0.0),
+        h(1, 0.0, -0.0078125, 0.0),
+        Next,
+        // a field without an end leaves no mean field, 12
+        Init('p'),
+    ];
+    c.extend(near(two));
+    c.extend([Field([0.0, 0.0, f64::INFINITY, 0.0, 0.0, 0.0]), Next]);
+    // ten oxygens fill a side, an eleventh is refused, 3
+    c.push(Init('p'));
+    c.extend((0..11).map(|i| at(0, 8, 16, 3.0 * f64::from(i))));
+    c.push(Solve('e', 0));
+    // four pairs have 368 functions in aug-cc-pVQZ: `h_pair` is refused in its second space, 11
+    c.push(Init('p'));
+    for i in 0..4 {
+        c.extend(near(&hydrogen(i / 2, [5.0 * f64::from(i), 0.0, 0.0])));
+    }
+    c.push(Next);
+    out.push(("refuse", c));
+    out
+}
+
 /// Run one call; one that returns nothing has 0 in its record.
 pub fn run(k: &mut Lim4, c: Call) -> i32 {
     match c {
@@ -3081,6 +3448,7 @@ pub fn run(k: &mut Lim4, c: Call) -> i32 {
         Call::Third => k.limit_third(),
         Call::Wide => k.wide_third(),
         Call::Deep => k.deep_pair(),
+        Call::Next => k.next_pair(),
         Call::Bend => k.bend(),
         Call::Bent(n, x) => k.bent(n[0], n[1], n[2], n[3], x[0], x[1]),
     }
@@ -3141,6 +3509,7 @@ fn call_json(c: Call) -> String {
         Call::Third => "[\"l_third\"]".to_string(),
         Call::Wide => "[\"w_third\"]".to_string(),
         Call::Deep => "[\"d_pair\"]".to_string(),
+        Call::Next => "[\"h_pair\"]".to_string(),
         Call::Bend => "[\"t_bend\"]".to_string(),
         Call::Bent(n, x) => format!("[\"e_bent\",{},{},{},{},{},{}]", n[0], n[1], n[2], n[3], hex(x[0]), hex(x[1])),
     }
@@ -3195,7 +3564,8 @@ pub fn pins_of(all: &[(&'static str, Vec<Call>)], records: &[String]) -> String 
 /// `KINDS`, four bytes a kind; `TERMS`, `POWER` and `Tables::herm`, bytes; `rec`, four u16 a place, and `add`, u16;
 /// `count` and `at`, bytes.
 pub const TABLE_AT: usize = 0x700_2000;
-pub const PARTS: [(&str, usize); 14] = [
+pub type Parts = [(&'static str, usize); 14];
+pub const PARTS: Parts = [
     ("the declared numbers", 0),
     ("the start's electrons", 0x4D0),
     ("FACTOR", 0x740),
@@ -3211,17 +3581,42 @@ pub const PARTS: [(&str, usize); 14] = [
     ("count", 0x5870),
     ("at", 0x5940),
 ];
+/// The same parts of S4h's table, `98b_table4h.wat`, which starts at `TABLE_AT` as well: 253 declared numbers, 72
+/// shells, 25 components of six terms, so that `FACTOR` has six f64 and `POWER` eighteen bytes a component, 21 kinds
+/// and 969 places, `add` 165 rows of 165.
+pub const PARTS_H: Parts = [
+    ("the declared numbers", 0),
+    ("the start's electrons", 0x7F0),
+    ("FACTOR", 0xC70),
+    ("the shells", 0x1120),
+    ("the elements' shells", 0x15A0),
+    ("kind", 0x15E0),
+    ("KINDS", 0x17E0),
+    ("TERMS", 0x1840),
+    ("POWER", 0x1860),
+    ("herm", 0x1A30),
+    ("rec", 0x2590),
+    ("add", 0x43E0),
+    ("count", 0x118A0),
+    ("at", 0x11A70),
+];
 
-/// The table's bytes; what is between the parts is 0. No part reaches the next.
+/// The table's bytes, S4l's; what is between the parts is 0. No part reaches the next.
 pub fn table_bytes() -> Vec<u8> {
-    let t = tables();
+    bytes_of(&S4L, &PARTS)
+}
+
+/// The bytes of a tier's table. A tier without g shells has the components of the first sixteen, three terms each.
+pub fn bytes_of(limits: &Limits, places: &Parts) -> Vec<u8> {
+    let t = tables(limits.order);
+    let (components, terms) = if limits.order > 12 { (25, 6) } else { (16, 3) };
     let mut parts: Vec<Vec<u8>> = vec![vec![]; 14];
     let word = |v: usize| (v as u32).to_le_bytes();
     let (mut number, mut shell) = (0usize, 0usize);
-    for s in 0..3 {
-        for z in 0..2 {
-            parts[4].extend([word(shell), word(SPACES[s][z].len())].concat());
-            for &(l, nc, np, x, given) in SPACES[s][z] {
+    for space in limits.spaces {
+        for shells in space {
+            parts[4].extend([word(shell), word(shells.len())].concat());
+            for &(l, nc, np, x, given) in *shells {
                 parts[3].extend([word(l), word(nc), word(np), word(number)].concat());
                 parts[1].extend(given.map(f64::to_le_bytes).concat());
                 for v in x {
@@ -3232,25 +3627,29 @@ pub fn table_bytes() -> Vec<u8> {
             }
         }
     }
-    for c in 0..16 {
-        parts[2].extend(FACTOR[c].map(f64::to_le_bytes).concat());
+    for c in 0..components {
+        for v in &FACTOR[c][..terms] {
+            parts[2].extend(v.to_le_bytes());
+        }
         parts[7].push(TERMS[c] as u8);
-        parts[8].extend(POWER[c].map(|v| v as u8));
+        parts[8].extend(POWER[c][..3 * terms].iter().map(|&v| v as u8));
     }
-    for k in 0..15 {
-        parts[5].extend(t.kind[k].map(word).concat());
-        parts[6].extend(KINDS[k].map(|v| v as u8));
+    for (kind, k) in t.kind.iter().zip(t.kinds) {
+        parts[5].extend(kind.map(word).concat());
+        parts[6].extend(k.map(|v| v as u8));
     }
-    for k in 0..455 {
-        parts[9].extend(t.herm[k]);
-        parts[10].extend(t.rec[k].map(u16::to_le_bytes).concat());
+    for (herm, rec) in t.herm.iter().zip(&t.rec) {
+        parts[9].extend(herm);
+        parts[10].extend(rec.map(u16::to_le_bytes).concat());
     }
-    parts[11].extend(t.add.map(u16::to_le_bytes).concat());
+    for v in &t.add {
+        parts[11].extend(v.to_le_bytes());
+    }
     parts[12].extend(&t.count);
     parts[13].extend(&t.at);
     let mut b = Vec::new();
-    for ((_, at), part) in PARTS.iter().zip(&parts) {
-        assert!(b.len() <= *at);
+    for ((name, at), part) in places.iter().zip(&parts) {
+        assert!(b.len() <= *at, "{name} stands before 0x{:X}", b.len());
         b.resize(*at, 0);
         b.extend(part);
     }
@@ -3259,12 +3658,26 @@ pub fn table_bytes() -> Vec<u8> {
 
 /// `engine/kernel/src_s4l/98b_table4l.wat`.
 pub fn table_wat() -> String {
-    let mut out = String::from(
+    wat_of(
         ";; generated by holon-kernel-ref examples/pin4l.rs: STO-3G, aug-cc-pVDZ and aug-cc-pVTZ for hydrogen and \
          oxygen as published, and the index tables of lim4.rs, laid out as its TABLE_AT says\n",
-    );
+        &table_bytes(),
+    )
+}
+
+/// `engine/kernel/src_s4h/98b_table4h.wat`.
+pub fn table_wat_h() -> String {
+    wat_of(
+        ";; generated by holon-kernel-ref examples/pin4h.rs: STO-3G, aug-cc-pVDZ, aug-cc-pVTZ and aug-cc-pVQZ for \
+         hydrogen and oxygen as published, and the index tables of lim4.rs, laid out as its PARTS_H says\n",
+        &bytes_of(&S4H, &PARTS_H),
+    )
+}
+
+fn wat_of(head: &str, bytes: &[u8]) -> String {
+    let mut out = String::from(head);
     out.push_str(&format!("(data (i32.const 0x{TABLE_AT:X}) \""));
-    for v in table_bytes() {
+    for v in bytes {
         out.push_str(&format!("\\{v:02x}"));
     }
     out.push_str("\")\n");

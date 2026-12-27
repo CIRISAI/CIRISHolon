@@ -1,0 +1,121 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.sheet.water",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T18:29:57+00:00",
+ "says": "On the sheet laid from its own walk the kernel's water is a liquid at 300 K and one atmosphere, with 1.012 ± 0.001 g/cm³, and it boils at 383.9 ± 0.7 K. Real water has 0.997 and boils at 373.1.",
+ "about": {
+  "what": "model",
+  "name": "the sheet of the kernel's own water, its nuclei classical, under the seventh law"
+ },
+ "when": "The law is formed from the kernel's own solves, and no number of real water is read. The molecules are rigid and the nuclei are classical. One function of 80 numbers goes through 67 readings of walks from 100 to 750 K. Three of them stand over three errors from it, and a reading left out is missed by 2.1 of its errors. Between steam and the liquid the function is held by a rule that was made after the readings were seen. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f8cabbe89d3e3e2aaec797ce98787de2130988cc700f1345356664b1ae15283f"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/press/readings.json"
+   },
+   "how": "the readings joined"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "138de627380ee6b565ffe85cefada062bcb0d4c9dcfb67633ea6fd0206d488da"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/press/sheet5v.json"
+   },
+   "how": "the function and the water's own numbers"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "22e7dbaf9e8116f4b66366015fedad2722e43473931fa211be28b8b1896c8282"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/press5v.mjs"
+   },
+   "how": "the program that walks and joins them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a809c0c4bafed922bb9df36bcfb84842b5c34d7f1c11c39269b47cf6e120bc07"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/S5V_RESULTS.md"
+   },
+   "how": "the record of the gates' readings"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.fit"
+   },
+   "how": "the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.sheet.known"
+   },
+   "how": "the program on a known water"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.melting"
+   },
+   "how": "where its ice is tied"
+  }
+ ],
+ "wrong_if": "Boxes walked again on these bytes at one atmosphere, or a second function through the same readings, put the liquid's density off by over three of its errors.",
+ "numbers": [
+  {
+   "name": "density at 300 K",
+   "value": "1.012",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "its error",
+   "value": "0.001",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water's density",
+   "value": "0.997",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the boiling temperature",
+   "value": "383.9",
+   "unit": "K"
+  },
+  {
+   "name": "its error, the boiling",
+   "value": "0.7",
+   "unit": "K"
+  },
+  {
+   "name": "real water's boiling temperature",
+   "value": "373.1",
+   "unit": "K"
+  }
+ ],
+ "native": {
+  "id": "S5V_RESULTS.md, the sheet of the kernel's own water",
+  "label": "the classical sheet"
+ }
+}

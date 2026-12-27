@@ -705,6 +705,20 @@ assert_no_sorry CIRISHolon.Count.spectrum_free
 assert_standard_axioms CIRISHolon.Count.spectrum_free
 assert_no_sorry CIRISHolon.Count.spectrum_heat
 assert_standard_axioms CIRISHolon.Count.spectrum_heat
+assert_no_sorry CIRISHolon.Own.third_eq
+assert_standard_axioms CIRISHolon.Own.third_eq
+assert_no_sorry CIRISHolon.Own.one
+assert_standard_axioms CIRISHolon.Own.one
+assert_no_sorry CIRISHolon.Own.two
+assert_standard_axioms CIRISHolon.Own.two
+assert_no_sorry CIRISHolon.Own.three
+assert_standard_axioms CIRISHolon.Own.three
+assert_no_sorry CIRISHolon.Own.own_eq
+assert_standard_axioms CIRISHolon.Own.own_eq
+assert_no_sorry CIRISHolon.Own.own_one
+assert_standard_axioms CIRISHolon.Own.own_one
+assert_no_sorry CIRISHolon.Own.own_third
+assert_standard_axioms CIRISHolon.Own.own_third
 
 /-! ### The gate, demonstrated FIRING
 

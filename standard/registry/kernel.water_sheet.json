@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "kernel.water_sheet",
   "name": "the cube's sheet and its flow's six numbers, laid from a walk of the kernel's own water",
-  "plain": "S5v is the chain that goes from a law of water to the cube's own sheet of phases. One call steps the walk and keeps a book of the push along the column, five sums, from which two gauges read one pressure: what the walls feel, and what the molecules carry and hand on. A program of the referee puts one function of 20 numbers through the pressures, energies and densities read, finds where its liquid and its vapour balance, ties ice to it at the melting temperature read, and lays the three as the file that the reader of phases takes with no change. One call hands the flow three conductivities and three heats, which its text no longer types. The chain is held to waters whose answer is known. No number of the page's cube is moved by it: the runs under the joined law are due.",
+  "plain": "S5v is the chain that goes from a law of water to the cube's own sheet of phases. One call steps the walk and keeps a book of the push along the column, five sums, from which two gauges read one pressure: what the walls feel, and what the molecules carry and hand on. A program of the referee puts one function of 20 numbers through the pressures, energies and densities read, finds where its liquid and its vapour balance, ties ice to it at the melting temperature read, and lays the three as the file that the reader of phases takes with no change. One call hands the flow three conductivities and three heats, which its text no longer types. The chain is held to waters whose answer is known. Under the kernel's seventh law it is walked whole, and the cube's own sheet is laid from it: the kernel's own water, its nuclei classical, is a liquid at 300 K and one atmosphere. No number of the page's cube is moved by it.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -29,6 +29,10 @@
     {
       "id": "kernel.water_flow",
       "relation": "context"
+    },
+    {
+      "id": "kernel.water_fine",
+      "relation": "context"
     }
   ],
   "source": [
@@ -46,7 +50,7 @@
     },
     {
       "path": "engine/kernel/S5V_RESULTS.md",
-      "quote": "**No number of the cube is handed up by it until the runs stand.** W1 to W4 are not run. The page's cube stands on published water and on six typed numbers as before."
+      "quote": "**The runs stand under law 7, and the kernel's own water has its sheet.** The page's cube stands on published water and on six typed numbers as before."
     }
   ],
   "views": [
@@ -284,7 +288,7 @@
       }
     }
   ],
-  "regime": "S5v on S5y's module: rigid water at a step of 2.5 fs under a law that is handed, law 3 in the tests; pressures of a column open along one axis between two walls; one function of 20 numbers of a declared form over ice Ih, the liquid, the vapour and the one fluid from 200 to 500 K and up to 60 MPa; the flow at 5 composites a side in its tests, its heat conducted 2.0e10 times faster than water's; the slip of the flow declared; atoms classical; binary64, one operation at a time; the runs of 2026-12-26 on x86-64 Linux.",
+  "regime": "S5v on S5y's module: rigid water at a step of 2.5 fs under a law that is handed, law 3 in the tests; pressures of a column open along one axis between two walls; one function of 20 numbers of a declared form over ice Ih, the liquid, the vapour and the one fluid from 200 to 500 K and up to 60 MPa, and of 80 under law 7 at a step of 5 fs from 100 to 750 K; the flow at 5 composites a side in its tests, its heat conducted 2.0e10 times faster than water's; the slip of the flow declared; atoms classical; binary64, one operation at a time; the runs of 2026-12-26 and 2026-12-27 on x86-64 Linux.",
   "certificates": [
     {
       "kind": "bound",
@@ -303,7 +307,7 @@
           "path": "engine/kernel/S5V_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "68ce8c6019d1e1f69e4cf3ce9175b4ce217bdfd58f7a5f40c163b8b909695b2f"
+            "value": "a809c0c4bafed922bb9df36bcfb84842b5c34d7f1c11c39269b47cf6e120bc07"
           },
           "quote": "equal to the referee's pins at 165 records of nine scripts, 116 of the walk and 49 of the flow on six numbers that no text types, and at 50 calls of the handing"
         },
@@ -329,7 +333,7 @@
           "path": "engine/kernel/S5V_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "68ce8c6019d1e1f69e4cf3ce9175b4ce217bdfd58f7a5f40c163b8b909695b2f"
+            "value": "a809c0c4bafed922bb9df36bcfb84842b5c34d7f1c11c39269b47cf6e120bc07"
           },
           "quote": "over 400 steps the sum of `M Z V` moves by the book's sums, but for 1.1e-11 of what moved in the gas and 1.3e-12 in the box (bar 1e-10)"
         },
@@ -355,7 +359,7 @@
           "path": "engine/kernel/S5V_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "68ce8c6019d1e1f69e4cf3ce9175b4ce217bdfd58f7a5f40c163b8b909695b2f"
+            "value": "a809c0c4bafed922bb9df36bcfb84842b5c34d7f1c11c39269b47cf6e120bc07"
           },
           "quote": "from exact readings of a declared water its boiling pressure comes back within 0.30%, vapour 0.41%, liquid 0.044%, heat of boiling 0.17% (bar 1%)"
         },
@@ -381,7 +385,7 @@
           "path": "engine/kernel/S5V_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "68ce8c6019d1e1f69e4cf3ce9175b4ce217bdfd58f7a5f40c163b8b909695b2f"
+            "value": "a809c0c4bafed922bb9df36bcfb84842b5c34d7f1c11c39269b47cf6e120bc07"
           },
           "quote": "fluid nodes within 8.1e-16 of the function, ties within 3.4e-14 `RT`, middles within 0.112 K, and 0.164 K at twice the `T0`"
         },
@@ -407,7 +411,7 @@
           "path": "engine/kernel/S5V_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "68ce8c6019d1e1f69e4cf3ce9175b4ce217bdfd58f7a5f40c163b8b909695b2f"
+            "value": "a809c0c4bafed922bb9df36bcfb84842b5c34d7f1c11c39269b47cf6e120bc07"
           },
           "quote": "Where ice and liquid stand together under the medium they stand within 0.01 K of the functions' 250.15 K."
         },
@@ -427,29 +431,61 @@
           "path": "engine/kernel/S5V_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "68ce8c6019d1e1f69e4cf3ce9175b4ce217bdfd58f7a5f40c163b8b909695b2f"
+            "value": "a809c0c4bafed922bb9df36bcfb84842b5c34d7f1c11c39269b47cf6e120bc07"
           },
           "quote": "`node plants5v.mjs`, 13 of 13 caught: six in the book, five in the handing, law 3 not laid and a box's density over its whole length."
         }
       ]
     },
     {
-      "what": "the faults planted by sheetgate5v.mjs --plants at the sheet and its builder; four of them are caught by the builder, which refuses to lay the water",
-      "planted": 13,
-      "caught": 13,
+      "what": "the faults planted by sheetgate5v.mjs --plants at the sheet and its builder; some are caught by the builder, which refuses to lay the water",
+      "planted": 15,
+      "caught": 15,
       "evidence": [
         {
           "path": "engine/kernel/S5V_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "68ce8c6019d1e1f69e4cf3ce9175b4ce217bdfd58f7a5f40c163b8b909695b2f"
+            "value": "a809c0c4bafed922bb9df36bcfb84842b5c34d7f1c11c39269b47cf6e120bc07"
           },
-          "quote": "`node sheetgate5v.mjs --plants`, 13 of 13, at the sheet and its builder."
+          "quote": "`node sheetgate5v.mjs --plants`, 15 of 15, at the sheet and its builder."
         }
       ]
     }
   ],
   "parameters": {
+    "own_liquid_density_at_300_k": {
+      "value": 1.012,
+      "unit": "g/cm^3",
+      "source": {
+        "path": "engine/kernel/S5V_RESULTS.md",
+        "quote": "Law 7's water is a liquid at 300 K and one atmosphere, 1.012 ± 0.001 g/cm³, and real water has 0.997."
+      }
+    },
+    "own_water_boils_at": {
+      "value": 383.9,
+      "unit": "K",
+      "source": {
+        "path": "engine/kernel/S5V_RESULTS.md",
+        "quote": "It boils at 383.9 ± 0.7 K, real water at 373.1."
+      }
+    },
+    "own_critical_temperature": {
+      "value": 691,
+      "unit": "K",
+      "source": {
+        "path": "engine/kernel/S5V_RESULTS.md",
+        "quote": "The critical point** stands at 691 ± 14 K, 30.3 ± 3.4 MPa and 0.279 ± 0.019 g/cm³."
+      }
+    },
+    "a_reading_left_out_is_missed_by": {
+      "value": 2.1,
+      "unit": "relative",
+      "source": {
+        "path": "engine/kernel/S5V_RESULTS.md",
+        "quote": "Of 67 readings 3 stand over 3 errors from it, and a reading left out is missed by 2.1 of its errors"
+      }
+    },
     "the_book_over_the_step": {
       "value": 1.007,
       "unit": "relative",
@@ -468,12 +504,14 @@
     }
   },
   "not_claimed": [
-    "Any number of real water. The readings of law 3 that the tests lay are short walks on trial, and no run of the brief is made.",
+    "A match with real water. The nuclei are classical in every walk, and what their motion adds is the counted sheet's (kernel.sheet_counted).",
+    "The loop between steam and the liquid. No place lies inside the dome, and the rule that holds it was made after the readings were seen.",
     "That the function between the readings is the water's own. Its form is declared, and its line near the critical point is the least known.",
     "The dense ices. The sheet ends at 60 MPa, and the scenes of ice II to VII stay on the published one."
   ],
   "owed": [
-    "W1 to W4 under the joined law, after the row of the same law, and the sheet from them.",
+    "The vapour's conduction to a tenth: its error is 31%, and the bar is missed.",
+    "Boxes between 0.23 and 0.39 g/cm3 near 694 K, where the critical point stands.",
     "The flow's slip, 0.35, which stays declared: it scales with the flow's cell and not with a molecule.",
     "The pressure of the row's liquid between walls that no gauge read, taken at 1 MPa."
   ]

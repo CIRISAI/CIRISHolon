@@ -1,0 +1,177 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.fine.step",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T18:29:57+00:00",
+ "says": "At half the step the liquid of the kernel's seventh law stands at the same density: 1.007 ± 0.001 g/cm³ beside 1.007 ± 0.001.",
+ "about": {
+  "what": "model",
+  "name": "the liquid of the kernel's own water at half the step"
+ },
+ "when": "Each molecule is rigid and of the solve's own shape, and the nuclei are classical. Eight walks of 600 molecules and 75 ps at 2.5 fs, with the whole field at every step, stand beside 16 at 5 fs. The baths read 300 K in both, and the places are drawn at 298.7 K and at 294.7 K. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "92c5999aee2f2831cfc78ef76a99429bfecab432e2f44a2921d42f2523d6c945"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/x300_9.txt"
+   },
+   "how": "the walk x300_9"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "010eced3c6b88461cedffaed9983eb51a1f45f4b08acd4e8ef6582104175f1dd"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/x300_10.txt"
+   },
+   "how": "the walk x300_10"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4de34ccefc16850dc423746e5be8ae113200997e149e768cec8064bb20d072d2"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/x300_11.txt"
+   },
+   "how": "the walk x300_11"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f0041e8232683590032e22a2a7b678d17712836959f20172533c7a3843d2a6c0"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/x300_12.txt"
+   },
+   "how": "the walk x300_12"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "84e59899bf9c6045d9f654a2503e33ed9385f9cd6bdfb7e19722f36299f4b0de"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/x300_13.txt"
+   },
+   "how": "the walk x300_13"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1db4232249d5fde2c93fbd3e03cab13f251b9f75596715ec580f3f4978e9469c"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/x300_14.txt"
+   },
+   "how": "the walk x300_14"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "82e0ed446279424783a0074fbff9a7984853b92fa2f0fb38c1f99cb0e069af4e"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/x300_15.txt"
+   },
+   "how": "the walk x300_15"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "29f07187b140ae9a4a8aed4bbac62d9277d9f8523568f37e162509f28626c340"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/x300_16.txt"
+   },
+   "how": "the walk x300_16"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7ebd239969271e9146d30b140989442bf4335491bf328d0bf4f16d3afc6cd03d"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/S5S_RESULTS.md"
+   },
+   "how": "the record of the tier"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "125dc9ee097f04c1f6a0195a73c938bfba03deaac60db07243a1d8df08e76f41"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/walk5s.mjs"
+   },
+   "how": "the program that walks and pools them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/kernel_s5s.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.fine.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.liquid"
+   },
+   "how": "the walks at 5 fs"
+  }
+ ],
+ "wrong_if": "walk5s.mjs, run again on these bytes at 2.5 fs from other starts, reads another density by three of these errors.",
+ "numbers": [
+  {
+   "name": "density at half the step",
+   "value": "1.007",
+   "unit": "g/cm³",
+   "out_of": "8"
+  },
+  {
+   "name": "its error",
+   "value": "0.001",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "energy at half the step",
+   "value": "-44.47",
+   "unit": "kJ/mol a molecule",
+   "out_of": "8"
+  }
+ ],
+ "native": {
+  "id": "FINE.md, B14",
+  "label": "the step"
+ }
+}

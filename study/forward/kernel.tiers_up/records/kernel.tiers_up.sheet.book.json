@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-26T05:42:17+00:00",
+ "found": "2026-12-27T18:29:57+00:00",
  "says": "The kernel keeps a book of the push along the column as its water walks, and two gauges read one pressure from it: what the walls feel and what the molecules carry. The book misses 0.000000000011 of what moved in a gas and 0.0000000000013 in a dense box.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "68ce8c6019d1e1f69e4cf3ce9175b4ce217bdfd58f7a5f40c163b8b909695b2f"
+     "value": "a809c0c4bafed922bb9df36bcfb84842b5c34d7f1c11c39269b47cf6e120bc07"
     },
-    "at": "CIRISAI/CIRISHolon e75bbbca7c747e2998b0ce956405d89800409a83 engine/kernel/S5V_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/S5V_RESULTS.md"
    },
    "how": "the record of the gates' readings"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "e45f653fe0b78eef0d2f4a51e76068509740f49645c3c098f12dbf34dd761f6f"
     },
-    "at": "CIRISAI/CIRISHolon e75bbbca7c747e2998b0ce956405d89800409a83 engine/kernel/kernel_s5v.wasm"
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/kernel_s5v.wasm"
    },
    "how": "the module that was read"
   },

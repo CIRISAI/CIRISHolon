@@ -1,0 +1,19 @@
+real: 31227 nodes, 2118808 bytes, 200 to 800 K; the six 2.2, 0.6, 0.03, 2100, 4186, 1900
+counted: 39529 nodes, 2684244 bytes, 200 to 750 K; the six 1.571, 0.7777, 0.03158, 2050, 3341, 1856
+    atm   melts, K       steam beside a dense phase, K     g/cm³ at 300 K
+   0.01   273.2  252.6   280.4 liquid  272.3 liquid   0.0000 steam  0.0000 steam
+    0.1   273.2  252.6   319.3 liquid  311.5 liquid   0.9965 liquid  0.9915 liquid
+      1   273.2  252.5   373.1 liquid  365.9 liquid   0.9966 liquid  0.9916 liquid
+      5   273.1  252.5   425.5 liquid  418.7 liquid   0.9967 liquid  0.9918 liquid
+     10   273.1  252.5   453.7 liquid  447.1 liquid   0.9970 liquid  0.9921 liquid
+     20   273.0  252.4   486.2 liquid  480.1 liquid   0.9974 liquid  0.9927 liquid
+     50   272.8  252.1   538.0 liquid  532.5 liquid   0.9988 liquid  0.9945 liquid
+    100   272.4  251.6   585.1 liquid  580.2 liquid   1.0010 liquid  0.9974 liquid
+    200   271.6  250.5   640.0 liquid  639.1 liquid   1.0054 liquid  1.0030 liquid
+    400   269.9  248.3       - -           - -        1.0140 liquid  1.0139 liquid
+    600   268.1  245.8       - -           - -        1.0222 liquid  1.0243 liquid
+   1000   264.1      -       - -           - -        1.0377 liquid  - -
+   1500   258.4      -       - -           - -        1.0555 liquid  - -
+cost still, 27 a side, six turns of 2 s from 2 s: ticks a second 17.0 ± 0.0 and 15.5 ± 0.0; ns a composite a tick 291 ± 13 and 374 ± 18; s of processor a second 0.097 ± 0.004 and 0.114 ± 0.006; the second over the first 1.17 ± 0.06, a tick's 1.29 ± 0.06
+cost boil, 27 a side, six turns of 2 s from 20 s: ticks a second 14.6 ± 1.0 and 19.7 ± 5.7; ns a composite a tick 1 ± 0 and 1 ± 0; s of processor a second 0.000 ± 0.000 and 0.000 ± 0.000; the second over the first 1.28 ± 0.33, a tick's 0.95 ± 0.03
+cost oneatm, 27 a side, six turns of 2 s from 40 s: ticks a second 13.8 ± 0.8 and 12.7 ± 1.0; ns a composite a tick 336 ± 5 and 326 ± 3; s of processor a second 0.092 ± 0.006 and 0.081 ± 0.007; the second over the first 0.89 ± 0.08, a tick's 0.97 ± 0.02

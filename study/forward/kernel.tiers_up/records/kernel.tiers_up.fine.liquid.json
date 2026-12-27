@@ -1,0 +1,286 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.fine.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T18:29:57+00:00",
+ "says": "In a bath at 300 K the liquid of the kernel's seventh law is 0.9% denser than real water: 1.007 ± 0.001 g/cm³ beside 0.998. The law before it stood 3.4% over.",
+ "about": {
+  "what": "model",
+  "name": "the liquid of the kernel's own water at 300 K, under the seventh law"
+ },
+ "when": "Each molecule is rigid and of the solve's own shape, and the nuclei are classical. 16 walks of 75 ps stand behind it, each a slab of 600 molecules with two free sides, past their first 20 ps. The whole field is looked at every second step of 5 fs. A bath holds the motion half a step off the places. The places are drawn at 294.7 K, and real water is told there. A molecule is bound by 44.60 kJ/mol. Real water's numbers are from published tables, with its nuclei's motion in them. By a published rigid water made for it that motion takes 1.0 to 1.5% off the density. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "af9f7ef0e813a09933752d624aa03adaeaaa022ae187a91fd9bd8d2978e7e008"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/w300_1.txt"
+   },
+   "how": "the walk w300_1"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "19ba6503a4632ac72583b1f2fc6ac732a9cb89eeda6685e09a7fe68799e532bb"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/w300_2.txt"
+   },
+   "how": "the walk w300_2"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "75cf26c6859fa0be90fab14ac7fd46ef8f5deffc110a3880eafc26d4236d9704"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/w300_3.txt"
+   },
+   "how": "the walk w300_3"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e0762ad7a8408b2badbeec14a20abdc46d21be7f5acafbd2d22d25d485d7b067"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/w300_4.txt"
+   },
+   "how": "the walk w300_4"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "46354996caf2ac0cb6f04433c49385c56140e506adeddd3fb52b1ecc71236f58"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/w300_5.txt"
+   },
+   "how": "the walk w300_5"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5e3ba6884c62673d3f750d5b3a296f2ee33a0d3595dd85b879c0426634b91a38"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/w300_6.txt"
+   },
+   "how": "the walk w300_6"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ef22f2aa6301422b037166c5a450614c3d78394c5736f9490dd77d0c11fb41a2"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/w300_7.txt"
+   },
+   "how": "the walk w300_7"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "85de82928eb00bcd4947e18299b96390e544bd85a1cc18a8adafe53eaa4ce2cc"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/w300_8.txt"
+   },
+   "how": "the walk w300_8"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4cc3e1382b4bf1a5cfad427335f5bfb70e80bcdb842bcece956f35b38626bdbd"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/w300_9.txt"
+   },
+   "how": "the walk w300_9"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "539dda2ea1a1724c1738b870dad3f095594e39ae2dcc8b0cbfee2d83c9e9eaeb"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/w300_10.txt"
+   },
+   "how": "the walk w300_10"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "23f9da83c6a05e8d18650e7d14d7552083df1474692b3c2e2a4b90f6747d12e2"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/w300_11.txt"
+   },
+   "how": "the walk w300_11"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e9cc68ba683c389184dbeafe31c89e78d832fc70b7c168dcdcc34a9dcaaf855e"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/w300_12.txt"
+   },
+   "how": "the walk w300_12"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "353bc97021177cd8cd7cb1f61fd3bc1938b4a51b6f8f595701618743473d89ad"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/w300_13.txt"
+   },
+   "how": "the walk w300_13"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cdd238f091657fc1772c2be1fcfe1c2aa2a66dde1845289821ef470d53e7135f"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/w300_14.txt"
+   },
+   "how": "the walk w300_14"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "55d655ecbe9bf1e7e3cbd777cf5a51e8a941cc9c9e19ad5d54c9ad39b883e17d"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/w300_15.txt"
+   },
+   "how": "the walk w300_15"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1eb5d9470ae7e8e9a4d028829c1fe8f14f34f0c2e3a471868f3ca79e12836973"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/walks/w300_16.txt"
+   },
+   "how": "the walk w300_16"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7ebd239969271e9146d30b140989442bf4335491bf328d0bf4f16d3afc6cd03d"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/S5S_RESULTS.md"
+   },
+   "how": "the record of the tier"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "125dc9ee097f04c1f6a0195a73c938bfba03deaac60db07243a1d8df08e76f41"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/walk5s.mjs"
+   },
+   "how": "the program that walks and pools them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/kernel_s5s.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.fine.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.fit"
+   }
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.whole.known"
+   },
+   "how": "the same slab and clocks on a published water"
+  }
+ ],
+ "wrong_if": "walk5s.mjs, run again on these bytes from other starts, reads another density by three of these errors.",
+ "numbers": [
+  {
+   "name": "density",
+   "value": "1.007",
+   "unit": "g/cm³",
+   "out_of": "16"
+  },
+  {
+   "name": "its error",
+   "value": "0.001",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water's density",
+   "value": "0.998",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "energy",
+   "value": "-44.60",
+   "unit": "kJ/mol a molecule",
+   "out_of": "16"
+  },
+  {
+   "name": "its error, the energy",
+   "value": "0.02",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "real water's energy",
+   "value": "-41.5",
+   "unit": "kJ/mol a molecule"
+  }
+ ],
+ "native": {
+  "id": "FINE.md, FS2",
+  "label": "the slab"
+ }
+}

@@ -1,0 +1,349 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.water_row",
+  "name": "the six constants of the cube's clock, read from the kernel's own ice and liquid",
+  "plain": "The cube's clock freezes water by six constants: how fast heat spreads in ice and in the liquid, the heat of melting, the heats of the two and the temperature where they balance. The bench reads all six from the kernel's own water, whose law stands on pairs that the kernel solved. Ice and liquid balance at 244 K, 29 K under real water, and the front between them moves both ways. Five of the six stand with every bar held. The liquid's spreading of heat misses two of its three bars and stands as read. The clock then runs on the row and keeps its front on Neumann's root.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the window's molecules of S5, 600 to 1,200 rigid waters under law 3, laid as a column of ice with two free ends or melted between two walls; the bench's zones and bins; and the row of six numbers with their errors",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5y.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_grown",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_bench",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_clock",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/ROW_RESULTS.md",
+      "quote": "**The six constants of the cube's clock are read from the kernel's own ice and liquid, five with every bar held.**"
+    },
+    {
+      "path": "engine/kernel/ROW_RESULTS.md",
+      "quote": "Ice whose two ends were melted grows at 235 K by 0.40 ± 0.09 molecules a ps and melts at 265 K by 1.64 ± 0.08."
+    },
+    {
+      "path": "engine/kernel/ROW_RESULTS.md",
+      "quote": "liquid's 6.3 ± 2.1 Å²/ps misses two of its three bars after 400 ps and stands as read."
+    }
+  ],
+  "views": [
+    {
+      "id": "known",
+      "reads": "the row that the reader forms from files made of a known row"
+    },
+    {
+      "id": "cold",
+      "reads": "the slope of the energy of a molecule inside the ice from 40 to 80 K"
+    },
+    {
+      "id": "front",
+      "reads": "the clock's ice on the row, 20 K under the melting and 4 K over it"
+    }
+  ],
+  "reads": [
+    {
+      "id": "known/known_row",
+      "readers": [
+        {
+          "id": "known_row",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/ROW.md",
+            "quote": "from files made of a known row the reader gives that row and its errors back; every bar of part 6 is formed; `read` run twice prints one text"
+          },
+          "budget": {
+            "quantity": "the row and its errors that `row5y.mjs read` forms, against the row that the files were made of",
+            "agrees_with": "the known row of the gate (engine/kernel/rowgate5y.mjs, Q3)",
+            "over": "six numbers and their errors, and every bar"
+          },
+          "reads": [
+            "known"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "cold/six_motions",
+      "readers": [
+        {
+          "id": "six_motions",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/ROW.md",
+            "quote": "the check within 4% of `6·K_B`; its error under 5%"
+          },
+          "budget": {
+            "quantity": "the heat of a rigid classical molecule in the cold ice, over 6 K_B less 1",
+            "bound": 0.04,
+            "unit": "relative"
+          },
+          "reads": [
+            "cold"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "front/neumann",
+      "readers": [
+        {
+          "id": "neumann",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/ROW.md",
+            "quote": "the ice within 0.5 composites at every read"
+          },
+          "budget": {
+            "quantity": "the clock's ice less Neumann's root for the row, in composites: the largest over 60 reads",
+            "bound": 0.5,
+            "unit": "absolute"
+          },
+          "reads": [
+            "front"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "known_row",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/ROW.md",
+            "quote": "from files made of a known row the reader gives that row and its errors back; every bar of part 6 is formed; `read` run twice prints one text"
+          },
+          "budget": {
+            "quantity": "the row and its errors that `row5y.mjs read` forms, against the row that the files were made of",
+            "agrees_with": "the known row of the gate (engine/kernel/rowgate5y.mjs, Q3)",
+            "over": "six numbers and their errors, and every bar"
+          },
+          "reads": [
+            "known"
+          ]
+        },
+        {
+          "id": "six_motions",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/ROW.md",
+            "quote": "the check within 4% of `6·K_B`; its error under 5%"
+          },
+          "budget": {
+            "quantity": "the heat of a rigid classical molecule in the cold ice, over 6 K_B less 1",
+            "bound": 0.04,
+            "unit": "relative"
+          },
+          "reads": [
+            "cold"
+          ]
+        },
+        {
+          "id": "neumann",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/ROW.md",
+            "quote": "the ice within 0.5 composites at every read"
+          },
+          "budget": {
+            "quantity": "the clock's ice less Neumann's root for the row, in composites: the largest over 60 reads",
+            "bound": 0.5,
+            "unit": "absolute"
+          },
+          "reads": [
+            "front"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "law 3 on S5y's module: rigid waters of the minimal basis's own shape, two bodies at a time, classical atoms, a step of 2.5 fs; columns of 5 and 10 cells with two free ends at no pressure, ice from 40 to 220 K, the liquid from 230 to 270 K, fronts from 235 to 275 K; one column a temperature for the fronts and the flows, four layings for the energies",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "known/known_row",
+        "of": "reader",
+        "reader": "known_row"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/ROW_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "cc487c9c95df42d601270a67c529d87d6dc460ce5584b2f7b99833c7c14bd74c"
+          },
+          "quote": "`node rowgate5y.mjs`, 3 of 3. `node rowgate5y.mjs --plants`, 4 of 4."
+        },
+        {
+          "gate": "the kernel, the bench's row on the grown law: rowgate5y.mjs reads the program that reads it (3 of 3 tests)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "cold/six_motions",
+        "of": "reader",
+        "reader": "six_motions"
+      },
+      "bound": {
+        "value": 0.034,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/ROW_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "cc487c9c95df42d601270a67c529d87d6dc460ce5584b2f7b99833c7c14bd74c"
+          },
+          "quote": "0.0572 ± 0.0001; 0.0516 from 40 to 80 K, 1.034 of `6·K_B`"
+        },
+        {
+          "gate": "the kernel, the bench's row on the grown law: rowgate5y.mjs reads the program that reads it (3 of 3 tests)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "front/neumann",
+        "of": "reader",
+        "reader": "neumann"
+      },
+      "bound": {
+        "value": 0.068,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/ROW_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "cc487c9c95df42d601270a67c529d87d6dc460ce5584b2f7b99833c7c14bd74c"
+          },
+          "quote": "| R10 the clock | Neumann's root | 0.068 composites at the most over 60 reads | held |"
+        },
+        {
+          "gate": "the kernel, the bench's row on the grown law: rowgate5y.mjs reads the program that reads it (3 of 3 tests)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by rowgate5y.mjs --plants, one edit each: law 3 not laid, the zones reset at every step, the two energies exchanged, a laying read twice; a fault is caught when a test that is green with no fault is red",
+      "planted": 4,
+      "caught": 4,
+      "evidence": [
+        {
+          "path": "engine/kernel/ROW_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "cc487c9c95df42d601270a67c529d87d6dc460ce5584b2f7b99833c7c14bd74c"
+          },
+          "quote": "`node rowgate5y.mjs`, 3 of 3. `node rowgate5y.mjs --plants`, 4 of 4."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "melting_temperature": {
+      "value": 243.96,
+      "unit": "K",
+      "source": {
+        "path": "engine/kernel/ROW_RESULTS.md",
+        "quote": "| R7 `T_m`, K | 245 to 260 | 244.0 ± 0.5 | held; 1 K under the foretold | 273 | not read |"
+      }
+    },
+    "heat_of_melting": {
+      "value": 7.622,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/ROW_RESULTS.md",
+        "quote": "| R9 `ℓ`, kJ/mol | 6 to 9 | 7.62 ± 0.13 | held, 1.7% | 6 | not read |"
+      }
+    },
+    "heat_of_ice": {
+      "value": 0.0572,
+      "unit": "kJ/mol/K",
+      "source": {
+        "path": "engine/kernel/ROW_RESULTS.md",
+        "quote": "0.0572 ± 0.0001; 0.0516 from 40 to 80 K, 1.034 of `6·K_B`"
+      }
+    },
+    "heat_of_the_liquid": {
+      "value": 0.1692,
+      "unit": "kJ/mol/K",
+      "source": {
+        "path": "engine/kernel/ROW_RESULTS.md",
+        "quote": "| R3 `c_l`, kJ/mol/K, 230 to 270 K | 0.10 to 0.17 | 0.1692 ± 0.0043 |"
+      }
+    },
+    "ice_spreads_heat": {
+      "value": 48.4,
+      "unit": "angstrom^2/ps",
+      "source": {
+        "path": "engine/kernel/ROW_RESULTS.md",
+        "quote": "| R5 `α_s`, Å²/ps, at 199.9 K | 25 to 60 | 48.4 ± 4.1 |"
+      }
+    },
+    "liquid_spreads_heat": {
+      "value": 6.3,
+      "unit": "angstrom^2/ps",
+      "source": {
+        "path": "engine/kernel/ROW_RESULTS.md",
+        "quote": "| R4 `α_l`, Å²/ps, at 251.5 K | 8 to 20 | 6.3 ± 2.1 |"
+      }
+    }
+  },
+  "not_claimed": [
+    "Real water's row. The law adds two bodies at a time in the minimal basis, its molecules are rigid and its atoms classical.",
+    "The brief's bars on the liquid's spreading of heat: its two halves are apart by more than a tenth, and its error is a third of it.",
+    "The spread between columns in the error of the melting temperature: one column is walked at each temperature.",
+    "The bulk ice's spreading of heat: the number is the column's own path's, a lower bound."
+  ],
+  "owed": [
+    "More columns for the liquid's spreading of heat, until its error is under a tenth.",
+    "The research lead's choice of the row that the page shows."
+  ]
+}

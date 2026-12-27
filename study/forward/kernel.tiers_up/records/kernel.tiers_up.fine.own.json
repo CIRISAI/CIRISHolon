@@ -1,0 +1,35 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.fine.own",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-27T14:19:57+00:00",
+ "says": "A form that takes every partner's own square off the square of the whole gathering is zero for one partner, and for more it is the sum over their pairs. A pair can then have squares of its own, and three waters less their pairs do not feel them.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/Own.lean third_eq, one, two, three, own_eq, own_one, own_third"
+ },
+ "when": "What a molecule gathers of a partner is a vector of any real space, and the form is any symmetric one on it. The partners are finite in number. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7e6bccf36c46f65b837a5aa2d1b08366bebc976175c7f7dd7cb400d89caec9ff"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 lean/CIRISHolon/Own.lean"
+   },
+   "how": "the seven theorems, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "own_eq",
+  "label": "CIRISHolon.Own"
+ }
+}

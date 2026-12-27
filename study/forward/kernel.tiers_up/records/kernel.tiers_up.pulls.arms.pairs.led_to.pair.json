@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.pulls.arms.pairs.led_to.pair",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.arms.pairs"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.pulls.pair"
+ },
+ "because": "The same answer, formed by the pull itself on every solved pair in the place of 14 numbers on 120."
+}

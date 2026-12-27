@@ -1,0 +1,7 @@
+the ice under law 7: columns of 2 and of 5 cells at 5 sides, 6 ps in a bath at 1 K; the energy inside is the difference of the two over their 360 molecules, and no free end is in it
+  side 21.3: -62.80 kJ/mol a molecule, a cell 7.953 angstrom tall, 0.995 g/cm3
+  side 21.6: -63.03 kJ/mol a molecule, a cell 7.852 angstrom tall, 0.980 g/cm3
+  side 21.9: -63.09 kJ/mol a molecule, a cell 7.723 angstrom tall, 0.969 g/cm3
+  side 22.2: -62.98 kJ/mol a molecule, a cell 7.545 angstrom tall, 0.965 g/cm3
+  side 22.5: -62.75 kJ/mol a molecule, a cell 7.442 angstrom tall, 0.953 g/cm3
+  the least is -63.09 kJ/mol a molecule at the side 21.85 angstrom, 0.970 g/cm3

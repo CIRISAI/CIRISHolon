@@ -247,16 +247,18 @@ its scenes are the four; its waves swing and do not overturn. Under the weight o
    its charge and six of its seven columns, reprinted column by column on the engine's 65 dimers. Record 2 adds the
    seventh, charge transfer (`CROSSING.md`). Record 3 is the law grown on the pairs that its own walk visits
    (`GROWN.md`). The kernel's own fit forms the numbers of both. Built: `engine/kernel/S5L_RESULTS.md`,
-   `engine/kernel/S5X_RESULTS.md` and `engine/kernel/S5Y_RESULTS.md`. Laws 4 to 6 stand on modules of their own: they
+   `engine/kernel/S5X_RESULTS.md` and `engine/kernel/S5Y_RESULTS.md`. Laws 4 to 7 stand on modules of their own: they
    add what a third water holds (`THIRD.md`; `engine/kernel/S5Z_RESULTS.md`), the wider space (`JOINED.md`;
-   `engine/kernel/S5J_RESULTS.md`) and the whole liquid's answer (`WHOLE.md`; `engine/kernel/S5U_RESULTS.md`). Built
-   below them: the nucleus as a count of the hadron's closed sets (`NUCLEUS.md`; `engine/kernel/S3C_RESULTS.md`), and
-   the exact solve of one molecule's electrons (`EXACT.md`; `engine/kernel/S4E_RESULTS.md`) and of two molecules at
-   once (`PAIR.md`; `engine/kernel/S4P_RESULTS.md`); three molecules by coupled cluster (`THIRD.md`;
-   `engine/kernel/S4T_RESULTS.md`); and one, two and three in wider spaces (`WIDE.md`, `LIMIT.md`, `ARMS.md`,
-   `DEEP.md`, `NATURAL.md`). What is left beside real water, and the wire that closes it, stands in
-   `engine/kernel/DELTAS.md`. The bench of item 6 under record 3 is `ROW.md`: its program and its gate are built, and
-   its runs are under way on the research lead's word of 2026-12-26.
+   `engine/kernel/S5J_RESULTS.md`), the whole liquid's answer (`WHOLE.md`; `engine/kernel/S5U_RESULTS.md`) and a finer
+   sight of each neighbour (`FINE.md`; `engine/kernel/S5S_RESULTS.md`). Built below them: the nucleus as a count of
+   the hadron's closed sets (`NUCLEUS.md`; `engine/kernel/S3C_RESULTS.md`), and the exact solve of one molecule's
+   electrons (`EXACT.md`; `engine/kernel/S4E_RESULTS.md`) and of two molecules at once (`PAIR.md`;
+   `engine/kernel/S4P_RESULTS.md`); three molecules by coupled cluster (`THIRD.md`; `engine/kernel/S4T_RESULTS.md`);
+   one, two and three in wider spaces (`WIDE.md`, `LIMIT.md`, `ARMS.md`, `DEEP.md`, `NATURAL.md`, `NEXT.md`); and what
+   pulls a molecule's arms (`PULLS.md`). Law 7 has its own row and the cube's own sheet, classical and in counts
+   (`engine/kernel/S5V_RESULTS.md`, `engine/kernel/COUNTED_RESULTS.md`). What is left beside real water, and the wire
+   that closes it, stands in `engine/kernel/DELTAS.md`. The bench of item 6 under record 3 is `ROW.md`, and its six
+   constants are read (`engine/kernel/ROW_RESULTS.md`), five with every bar held.
 
 **The page runs the kernel.** `docs/water-cube/` was published on the research lead's word of 2026-12-23 on a
 JavaScript prototype of items 1 and 2, ahead of the queue. Since item 3 the page's water is the kernel's: the flow's

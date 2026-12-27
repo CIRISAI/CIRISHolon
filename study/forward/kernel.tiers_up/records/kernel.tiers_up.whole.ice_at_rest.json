@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-27T05:59:03+00:00",
+ "found": "2026-12-27T14:19:57+00:00",
  "says": "At rest the ice of the kernel's sixth law has 0.965 g/cm³, and real ice 0.934. It is bound by 63.10 kJ/mol a molecule, and real ice by 58.9.",
  "about": {
   "what": "model",
@@ -22,7 +22,7 @@
      "alg": "sha-256",
      "value": "8af55745c9ba3ddd358aebf40aeff1b3b1d77820466bdf5b48b902c3ff7ed912"
     },
-    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/s5u_runs/out/cold.txt"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/s5u_runs/out/cold.txt"
    },
    "how": "the sides"
   },
@@ -31,9 +31,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "809a7c66b40bf0485b80f80c3cde3bec3602ab02235b01d70c5bd7a92a873318"
+     "value": "1f4ac6388dda49e3900ba4beea67be739f0d947a0ac1bcc14f791c5be73b22fb"
     },
-    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/S5U_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/S5U_RESULTS.md"
    },
    "how": "the record of the tier"
   },
@@ -42,9 +42,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "a9cc4354ec9bad1e942fabb10525c97e79c2c4c5da027d71df27ea62ad54a015"
+     "value": "e9cbfd9f4cfc5bea701d95898de09fbe05f75c41287252c4376adbfbf3015da5"
     },
-    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/grow5u.mjs"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/grow5u.mjs"
    },
    "how": "the program that ran it"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "79950139b21c4c1eb0d79cc9692df44ad2665f3504026668899993f773f35807"
     },
-    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/kernel_s5u.wasm"
+    "at": "CIRISAI/CIRISHolon d629663c3714765b61c03a5a9237a225c5cdb4c7 engine/kernel/kernel_s5u.wasm"
    },
    "how": "the module that ran"
   },

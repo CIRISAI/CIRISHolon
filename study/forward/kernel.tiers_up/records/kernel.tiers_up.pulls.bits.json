@@ -1,0 +1,77 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pulls.bits",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T14:19:57+00:00",
+ "says": "kernel_s4r.wasm equals its Rust referee by bits at 1,367 call records of 7 scripts. The gate of kernel_s4r.wasm reads 8 of 8 tests green.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s4r.wasm against its Rust referee"
+ },
+ "when": "The module is hand-written WebAssembly text and the referee is Rust, and they share no code. The comparison covers the calls of the scripts and no other call. It is a comparison of bits and not a proof. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e8d268ec04698298b0bd7b5b14351e255c4246d7a0c33c537bdf96b62f06b278"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/S4R_RESULTS.md"
+   },
+   "how": "the record of the gate's reading and of the planted faults"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "276b868fbdc43cbcbadd7b63207cedbb5ab2d657e4f2067794684b13a382c0ed"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/kernel_s4r.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f1bed0ff44153aee3e740a14abc929ab91e85e4b39a2c313a24127241e0f17ee"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/pins4r.json"
+   },
+   "how": "what the referee computes at every record"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.pulls.plants"
+   }
+  }
+ ],
+ "wrong_if": "engine/kernel/gate4r.mjs, run again on these bytes, reads another count of green tests.",
+ "numbers": [
+  {
+   "name": "call records equal by bits",
+   "value": "1367",
+   "unit": "records",
+   "out_of": "1367"
+  },
+  {
+   "name": "tests green",
+   "value": "8",
+   "unit": "tests",
+   "out_of": "8"
+  }
+ ],
+ "native": {
+  "id": "gate4r.mjs",
+  "label": "bits"
+ }
+}

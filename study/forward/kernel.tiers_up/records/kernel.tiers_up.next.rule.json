@@ -1,0 +1,133 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.next.rule",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T08:09:07+00:00",
+ "says": "Seven numbers carry the limit of the next space to a pair that only the two narrower spaces have solved. Over 600 pairs of the liquid they leave 0.0103 kJ/mol rms, and nothing past the noise of the liquid's energy or of its push.",
+ "about": {
+  "what": "model",
+  "name": "the limit of the pairs that the next space has not solved"
+ },
+ "when": "The solves are by second order, each oxygen's inner pair held, in aug-cc-pVTZ and aug-cc-pVQZ, 92 and 172 functions a water, both declared. The nuclei stand still. Each pair is read with the seven formed on the other nine tenths, and a pair's two spreads stay together. Over the liquid 0.001 ± 0.007 kJ/mol a molecule and 0.0 ± 1.4 MPa are left. From 3.1 to 3.7 Å they leave a pair 0.012 to 0.018 kJ/mol too deep. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8989dd96c7cd8fee377570cd5761fbb7336d9b6c4b392400e6dcad35bc7f0dbe"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/S4H_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e103688352646801719d25781979daf4bd0e18f94fc81168185c28ea17b4543a"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/run4h.mjs"
+   },
+   "how": "the program that prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "eb32eec41a2e44910b3eb66be1026324764ec57f38ba2404846384e35a1e4169"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/s4h_runs/rule.json"
+   },
+   "how": "the seven numbers"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1e81a0a1a29222540c40dfbe34c44fde38d06053bb380d8e926eb7df2279012d"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/s4h_runs/pairs_liquid.jsonl"
+   },
+   "how": "the pairs, each solved both ways in both spaces"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ff19a9dd1ba3bbca23ff6d764d12a0203392f9effe2897686dee3653671b884f"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/s4h_runs/twins.json"
+   },
+   "how": "how many such pairs a molecule has"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1668df6cf2fc7d8e5e220394ae469abb9e95d9f075306c9e95629dbee1818842"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/kernel_s4h.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.next.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.next.shift"
+   },
+   "how": "the shift that they carry"
+  }
+ ],
+ "wrong_if": "run4h.mjs rule, run again on other pairs of the liquid, leaves twice this.",
+ "numbers": [
+  {
+   "name": "left by the seven numbers, rms",
+   "value": "0.0103",
+   "unit": "kJ/mol",
+   "out_of": "600"
+  },
+  {
+   "name": "left a molecule",
+   "value": "0.001",
+   "unit": "kJ/mol",
+   "out_of": "600"
+  },
+  {
+   "name": "its error",
+   "value": "0.007",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "left of the push",
+   "value": "0.0",
+   "unit": "MPa",
+   "out_of": "600"
+  },
+  {
+   "name": "its error, the push",
+   "value": "1.4",
+   "unit": "MPa"
+  }
+ ],
+ "native": {
+  "id": "NEXT.md, section 3",
+  "label": "choice 5"
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.fine.steam",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T18:29:57+00:00",
+ "says": "By the kernel's seventh law two waters of steam pull each other 2.7 to 4.8% less than in real steam, from 400 to 800 K. No number of steam is in the law.",
+ "about": {
+  "what": "model",
+  "name": "steam of the kernel's own water, by the seventh law's pair"
+ },
+ "when": "The reading is the second virial coefficient, over a million pairs at every distance and turn, with the nuclei's motion counted to first order. Real steam's is the published equation's of 1995 (IAPWS). The bar set before the run was 5%. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "245736b7c0c504119d4b4fa3803f842535f08047356f8619cf5dcc1d0012f991"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/out/steam.txt"
+   },
+   "how": "the reading at eleven temperatures"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "374f9ebeaffd41f76f579813998d8ebed5e7f25c0e0844428fcf711fd2796ec0"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/virial5s.mjs"
+   },
+   "how": "the program that reads it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7ebd239969271e9146d30b140989442bf4335491bf328d0bf4f16d3afc6cd03d"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/S5S_RESULTS.md"
+   },
+   "how": "the record of the tier"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59"
+    },
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/kernel_s5s.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.fine.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.fit"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.motion.counts"
+   },
+   "how": "the count of the nuclei's motion"
+  }
+ ],
+ "wrong_if": "virial5s.mjs, run again on these bytes with another seed, or a full count of the motion, stands over 5% off.",
+ "numbers": [
+  {
+   "name": "least weaker by",
+   "value": "2.7",
+   "unit": "%"
+  },
+  {
+   "name": "most weaker by",
+   "value": "4.8",
+   "unit": "%"
+  },
+  {
+   "name": "the law at 400 K",
+   "value": "-332.2",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "real steam at 400 K",
+   "value": "-348.8",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "the law at 600 K",
+   "value": "-97.2",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "real steam at 600 K",
+   "value": "-100.1",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "the law at 800 K",
+   "value": "-42.7",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "real steam at 800 K",
+   "value": "-43.8",
+   "unit": "cm³/mol"
+  }
+ ],
+ "native": {
+  "id": "FINE.md, FS6",
+  "label": "steam"
+ }
+}

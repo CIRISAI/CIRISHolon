@@ -1,0 +1,108 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.next.bond",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T08:09:07+00:00",
+ "says": "Two waters whose oxygens stand 2.92 Å apart along a bond hold 20.86 kJ/mol at the limit of their electrons' space. The rule of the two narrower spaces had put the bond at 20.96.",
+ "about": {
+  "what": "model",
+  "name": "one hydrogen bond between two waters, in the next space and at its limit"
+ },
+ "when": "The solves are by second order, each oxygen's inner pair held, in aug-cc-pVTZ and aug-cc-pVQZ, 92 and 172 functions a water, both declared. The nuclei stand still. In the wider of the two the bond has 21.43 as solved and 20.46 in the pair's own functions. The limit is that space's mean field and the correlation of both spaces carried on by the cube rule, in the pair's own functions, and no number of it is declared. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8989dd96c7cd8fee377570cd5761fbb7336d9b6c4b392400e6dcad35bc7f0dbe"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/S4H_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e103688352646801719d25781979daf4bd0e18f94fc81168185c28ea17b4543a"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/run4h.mjs"
+   },
+   "how": "the program that prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "96d9944648f2e13f2b2a4e8a5c74a04635d7f7bfe7ecde67ed1c1bdca6d1c592"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/s4h_runs/pairs_1of1.jsonl"
+   },
+   "how": "the bond's twelve numbers"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1668df6cf2fc7d8e5e220394ae469abb9e95d9f075306c9e95629dbee1818842"
+    },
+    "at": "CIRISAI/CIRISHolon 1c5615a75b4fa6ac2d85a1153860e9e15691bdfb engine/kernel/kernel_s4h.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.next.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.limit.two_ways"
+   },
+   "how": "the two ways of counting have one limit"
+  }
+ ],
+ "wrong_if": "run4h.mjs show, run again on these bytes, or a solve in a still wider space, reads another limit of the bond.",
+ "numbers": [
+  {
+   "name": "the bond at its limit",
+   "value": "-20.86",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "by the older rule",
+   "value": "-20.96",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "next space, as solved",
+   "value": "-21.43",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "next space, in the pair's functions",
+   "value": "-20.46",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the oxygens apart",
+   "value": "2.92",
+   "unit": "Å"
+  }
+ ],
+ "native": {
+  "id": "NEXT.md, FH2",
+  "label": "one bond"
+ }
+}

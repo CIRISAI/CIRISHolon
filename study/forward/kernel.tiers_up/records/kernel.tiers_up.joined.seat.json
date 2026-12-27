@@ -22,7 +22,7 @@
      "alg": "sha-256",
      "value": "437ce3526a149da288fb31dd0a0d703c4d982d8dc17ec466d69c10722fc22931"
     },
-    "at": "CIRISAI/CIRISHolon 4643c8e5b673d62758a6ae44636f3648855ed1bb lean/CIRISHolon/Seat.lean"
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 lean/CIRISHolon/Seat.lean"
    },
    "how": "with no sorry; the axioms are propext, Classical.choice and Quot.sound"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "297ab44b286d0bc2ae6795cb489baa46268e4ebe1553b897a8802f10e494e7ff"
     },
-    "at": "CIRISAI/CIRISHolon 4643c8e5b673d62758a6ae44636f3648855ed1bb engine/kernel/S5J_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/S5J_RESULTS.md"
    },
    "how": "the force as the energy's slope in the module"
   }

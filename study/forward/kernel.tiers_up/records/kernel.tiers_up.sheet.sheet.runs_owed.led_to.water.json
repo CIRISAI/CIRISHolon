@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.sheet.sheet.runs_owed.led_to.water",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.sheet.runs_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.sheet.water"
+ },
+ "because": "The question asked where the kernel's own ice, water and steam stand with each other, and the pass under the seventh law reads it."
+}

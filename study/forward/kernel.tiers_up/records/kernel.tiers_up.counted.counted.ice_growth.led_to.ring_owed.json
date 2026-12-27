@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.counted.counted.ice_growth.led_to.ring_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.counted.ice_growth"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.counted.ring_owed"
+ },
+ "because": "Part of the growth is the nuclei's, and the ring reads that part on the ice itself."
+}

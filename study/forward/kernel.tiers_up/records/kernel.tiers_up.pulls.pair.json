@@ -1,0 +1,112 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pulls.pair",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T14:19:57+00:00",
+ "says": "The kernel forms what a neighbour does to a water's arms from its own solves. On 300 pairs of a walked liquid that it never took, the answer of the arms is missed by 0.010 kJ/mol rms, where the answer itself is 0.535.",
+ "about": {
+  "what": "model",
+  "name": "how a neighbour pulls on a water's two arms and on its angle"
+ },
+ "when": "Each water answers by the lowest of ten states of its two arms and its angle, and the slow bodies stand still. The rows are the kernel's own solves. The pull is three slopes and three curves a neighbour, a function of where the two waters stand. By tenths of its rows that no forming read, the answer is missed by 0.028 of 0.484 kJ/mol. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e8d268ec04698298b0bd7b5b14351e255c4246d7a0c33c537bdf96b62f06b278"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/S4R_RESULTS.md"
+   },
+   "how": "the record of the forming"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "44866b1626eaacd27075eb4ee26c369ff20c390ba287543c62483b642285d284"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/run4r.mjs"
+   },
+   "how": "the program that forms and prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "46d1ce24d593f98c3eb11b89f5fded6e3c8593e853cd4e4a2174682da4231ecc"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/s4r_runs/rows4r.json"
+   },
+   "how": "the rows it is formed of, with the digests of their solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "276b868fbdc43cbcbadd7b63207cedbb5ab2d657e4f2067794684b13a382c0ed"
+    },
+    "at": "CIRISAI/CIRISHolon a22f27fc3dcf9893b0fdcf0974d676dbbe71dbd9 engine/kernel/kernel_s4r.wasm"
+   },
+   "how": "the module that forms and answers"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.pulls.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.arms.bond"
+   },
+   "how": "the ten states and the solves of a pair at thirteen places"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.next.shift"
+   },
+   "how": "the next space's part of the pull"
+  }
+ ],
+ "wrong_if": "gate4r.mjs, run again on these bytes, or fresh pairs solved at thirteen places, miss by three times this.",
+ "numbers": [
+  {
+   "name": "missed on fresh pairs, rms",
+   "value": "0.010",
+   "unit": "kJ/mol",
+   "out_of": "300"
+  },
+  {
+   "name": "the answer on them, rms",
+   "value": "0.535",
+   "unit": "kJ/mol",
+   "out_of": "300"
+  },
+  {
+   "name": "left out by the folds, rms",
+   "value": "0.028",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the answer of the rows, rms",
+   "value": "0.484",
+   "unit": "kJ/mol"
+  }
+ ],
+ "native": {
+  "id": "PULLS.md, FR1",
+  "label": "a pair's answer"
+ }
+}

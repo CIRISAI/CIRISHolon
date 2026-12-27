@@ -1,0 +1,500 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.arms_pulls",
+  "name": "what a neighbour does to a water's two arms and its angle, in the kernel",
+  "plain": "The arms of a water and its angle answer the waters around it. S4d solved that answer for a pair and for a triple, and the law took it by short rules formed on few of them. S4r forms the pull itself, three slopes and three curves a neighbour, as a function of where the two waters stand, and lets the water answer all its neighbours at once by S4d's ten states. What three waters do to an arm that no two of them do has a function of its own, formed on 2,242 twins of triples. The rows are the kernel's own solves. On 300 pairs of a walked liquid that no forming takes the answer is missed by 2% of its size.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the places of two waters or of three, the 68 numbers that a water gathers of each neighbour, the three slopes and three curves of its arms and angle that they give, and the ten states in which it answers",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s4r.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.arms_answer",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.next_space",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.wide_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.limit_solve",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S4R_RESULTS.md",
+      "quote": "Six numbers a neighbour, three slopes and three curves of the two arms and the angle, stand on the places of the two waters."
+    },
+    {
+      "path": "engine/kernel/S4R_RESULTS.md",
+      "quote": "A pair's answer is 0.484 kJ/mol rms, and the folds that never read a pair leave 0.028 of it out."
+    },
+    {
+      "path": "engine/kernel/S4R_RESULTS.md",
+      "quote": "Three waters pull an arm as no two of them do."
+    },
+    {
+      "path": "engine/kernel/S4R_RESULTS.md",
+      "quote": "It is formed on 2,242 twins of triples."
+    },
+    {
+      "path": "engine/kernel/S4R_RESULTS.md",
+      "quote": "The own pull stands in aug-cc-pVDZ."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what a gather, an answer, a word and a forming return, and the digest of the formed numbers"
+    },
+    {
+      "id": "states",
+      "reads": "the answers of S4d's 120 pairs, by this module's ten states"
+    },
+    {
+      "id": "fresh",
+      "reads": "pairs of a walked liquid and twins of triples that no fold holds"
+    },
+    {
+      "id": "alone",
+      "reads": "the word of a pair and of a triple with a water 60 bohr off"
+    },
+    {
+      "id": "two_solves",
+      "reads": "the own word of a triple from two solves, beside the one from nineteen"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PULLS.md",
+            "quote": "the module is its pins at every record; S5s's records hold by bits"
+          },
+          "budget": {
+            "quantity": "what the module gathers of a neighbour, its answers, its words, its formed numbers and its refusals, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4r.json, by holon-kernel-ref's examples/pin4r.rs)",
+            "over": "1,367 records of seven scripts, and S5s's 333 records and 429 answers of its forming"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "states/older_answers",
+      "readers": [
+        {
+          "id": "older_answers",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PULLS.md",
+            "quote": "the answers to S4d's 120 pairs, from their own solves, are S4d's within 1e-9 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the answer of S4d's 120 pairs with the rest shape where S4d has it, less S4d's own, in kJ/mol: the largest",
+            "bound": 1e-9,
+            "unit": "absolute"
+          },
+          "reads": [
+            "states"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "fresh/own_folds",
+      "readers": [
+        {
+          "id": "own_folds",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PULLS.md",
+            "quote": "pairs and twins of triples that no fold holds miss a shell by under 1.5 of what the folds leave out"
+          },
+          "budget": {
+            "quantity": "the rms miss of a shell of rows that no fold holds over what the folds leave out of that shell, the largest of eleven shells of pairs and seven of triples",
+            "bound": 1.5,
+            "unit": "relative"
+          },
+          "reads": [
+            "fresh"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "alone/far_apart",
+      "readers": [
+        {
+          "id": "far_apart",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PULLS.md",
+            "quote": "a triple whose third water is 60 bohr off has a word under 1e-3 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the word of a triple with one water 60 bohr off, past the pair's, in kJ/mol: the largest",
+            "bound": 0.001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "alone"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "two_solves/nineteen",
+      "readers": [
+        {
+          "id": "nineteen",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PULLS.md",
+            "quote": "the two solves' word misses the whole one by under 0.03 kJ/mol in the nearest shell"
+          },
+          "budget": {
+            "quantity": "the own word of a triple from two solves less the one from nineteen, rms over the nearest shell of 120 triples, in kJ/mol",
+            "bound": 0.03,
+            "unit": "absolute"
+          },
+          "reads": [
+            "two_solves"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PULLS.md",
+            "quote": "the module is its pins at every record; S5s's records hold by bits"
+          },
+          "budget": {
+            "quantity": "what the module gathers of a neighbour, its answers, its words, its formed numbers and its refusals, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4r.json, by holon-kernel-ref's examples/pin4r.rs)",
+            "over": "1,367 records of seven scripts, and S5s's 333 records and 429 answers of its forming"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "older_answers",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PULLS.md",
+            "quote": "the answers to S4d's 120 pairs, from their own solves, are S4d's within 1e-9 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the answer of S4d's 120 pairs with the rest shape where S4d has it, less S4d's own, in kJ/mol: the largest",
+            "bound": 1e-9,
+            "unit": "absolute"
+          },
+          "reads": [
+            "states"
+          ]
+        },
+        {
+          "id": "own_folds",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PULLS.md",
+            "quote": "pairs and twins of triples that no fold holds miss a shell by under 1.5 of what the folds leave out"
+          },
+          "budget": {
+            "quantity": "the rms miss of a shell of rows that no fold holds over what the folds leave out of that shell, the largest of eleven shells of pairs and seven of triples",
+            "bound": 1.5,
+            "unit": "relative"
+          },
+          "reads": [
+            "fresh"
+          ]
+        },
+        {
+          "id": "far_apart",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PULLS.md",
+            "quote": "a triple whose third water is 60 bohr off has a word under 1e-3 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the word of a triple with one water 60 bohr off, past the pair's, in kJ/mol: the largest",
+            "bound": 0.001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "alone"
+          ]
+        },
+        {
+          "id": "nineteen",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PULLS.md",
+            "quote": "the two solves' word misses the whole one by under 0.03 kJ/mol in the nearest shell"
+          },
+          "budget": {
+            "quantity": "the own word of a triple from two solves less the one from nineteen, rms over the nearest shell of 120 triples, in kJ/mol",
+            "bound": 0.03,
+            "unit": "absolute"
+          },
+          "reads": [
+            "two_solves"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S4r on S5s's module: rigid waters of the solve's own shape, the lone water's rest moved by the next space's; the answer the lowest of ten states of two arms and an angle; pairs by second order and CCSD(T) in aug-cc-pVDZ with the next space's part, triples by second order in aug-cc-pVDZ with CCSD(T)'s share as one number; binary64, one operation at a time; the runs of 2026-12-27 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4R_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "e8d268ec04698298b0bd7b5b14351e255c4246d7a0c33c537bdf96b62f06b278"
+          },
+          "quote": "with pins at 1,367 records of 7 scripts"
+        },
+        {
+          "gate": "the kernel, S4r: the committed kernel_s4r.wasm meets the referee's pins (pins4r.sha256; S4r 8 of 8 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "states/older_answers",
+        "of": "reader",
+        "reader": "older_answers"
+      },
+      "bound": {
+        "value": 6.4e-14,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4R_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "e8d268ec04698298b0bd7b5b14351e255c4246d7a0c33c537bdf96b62f06b278"
+          },
+          "quote": "S4d's 120 pairs within 6.4e-14 kJ/mol"
+        },
+        {
+          "gate": "the kernel, S4r: the committed kernel_s4r.wasm meets the referee's pins (pins4r.sha256; S4r 8 of 8 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "fresh/own_folds",
+        "of": "reader",
+        "reader": "own_folds"
+      },
+      "bound": {
+        "value": 1.3,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4R_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "e8d268ec04698298b0bd7b5b14351e255c4246d7a0c33c537bdf96b62f06b278"
+          },
+          "quote": "300 pairs miss by 0.34 to 1.28 of what the folds leave out, 200 twins of triples by 0.68 to 1.30; bar 1.5"
+        },
+        {
+          "gate": "the kernel, S4r: the committed kernel_s4r.wasm meets the referee's pins (pins4r.sha256; S4r 8 of 8 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "alone/far_apart",
+        "of": "reader",
+        "reader": "far_apart"
+      },
+      "bound": {
+        "value": 0.00024,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4R_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "e8d268ec04698298b0bd7b5b14351e255c4246d7a0c33c537bdf96b62f06b278"
+          },
+          "quote": "60 bohr off, a pair's word is under 8.1e-5 kJ/mol and a triple's under 2.4e-4; bar 1e-3"
+        },
+        {
+          "gate": "the kernel, S4r: the committed kernel_s4r.wasm meets the referee's pins (pins4r.sha256; S4r 8 of 8 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "two_solves/nineteen",
+        "of": "reader",
+        "reader": "nineteen"
+      },
+      "bound": {
+        "value": 0.0206,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4R_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "e8d268ec04698298b0bd7b5b14351e255c4246d7a0c33c537bdf96b62f06b278"
+          },
+          "quote": "0.0206 kJ/mol rms in the nearest shell of 0.613, 0.0195 in the next; bar 0.03"
+        },
+        {
+          "gate": "the kernel, S4r: the committed kernel_s4r.wasm meets the referee's pins (pins4r.sha256; S4r 8 of 8 gates, the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants4r.mjs, one edit each, in the answer, the columns, the targets, the words, the solves and the rows; a fault is caught when a test that is green with no fault is red",
+      "planted": 12,
+      "caught": 12,
+      "evidence": [
+        {
+          "path": "engine/kernel/S4R_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "e8d268ec04698298b0bd7b5b14351e255c4246d7a0c33c537bdf96b62f06b278"
+          },
+          "quote": "`node plants4r.mjs`, 12 of 12 planted faults caught, the text without a fault green."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "pair_answer_left_out": {
+      "value": 0.0283,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4R_RESULTS.md",
+        "quote": "0.0283 of 0.484 by the folds; 0.0101 of 0.535 on fresh pairs: met"
+      }
+    },
+    "pair_answer_missed_on_fresh_pairs": {
+      "value": 0.0101,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4R_RESULTS.md",
+        "quote": "0.0283 of 0.484 by the folds; 0.0101 of 0.535 on fresh pairs: met"
+      }
+    },
+    "liquid_energy_of_the_pairs_words": {
+      "value": -1.29,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S4R_RESULTS.md",
+        "quote": "| the pairs' words, 1,355 twins of three draws | −1.290 ± 0.052 | −98 ± 4 |"
+      }
+    },
+    "liquid_energy_of_the_triples_words": {
+      "value": -1.339,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S4R_RESULTS.md",
+        "quote": "| the triples' words, 7,644 twins of six draws | −1.339 ± 0.115 | −220 ± 16 |"
+      }
+    },
+    "liquid_push_of_the_triples_words": {
+      "value": -220,
+      "unit": "MPa",
+      "source": {
+        "path": "engine/kernel/S4R_RESULTS.md",
+        "quote": "| the triples' words, 7,644 twins of six draws | −1.339 ± 0.115 | −220 ± 16 |"
+      }
+    },
+    "held_charge": {
+      "value": 0.5799,
+      "unit": "e",
+      "source": {
+        "path": "engine/kernel/S4R_RESULTS.md",
+        "quote": "0.57990 e where the rigid one has 0.58358"
+      }
+    }
+  },
+  "not_claimed": [
+    "Arms that walk: the liquid's waters stay rigid, and the answer stands in the law's energy.",
+    "What a water answers to three and more neighbours at once past their pairs and triples.",
+    "The own pull of three waters in a space past aug-cc-pVDZ."
+  ],
+  "owed": [
+    "The own pull of a triple in the wider space.",
+    "The arms of a water answered inside the walk, all its neighbours at once."
+  ]
+}

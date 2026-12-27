@@ -6,3 +6,9 @@ pairs 4 of 20: 3.010 angstrom, -14.683 at the limit, 0.216 from LIMIT.md's, -15.
 pairs 5 of 20: 3.107 angstrom, -15.824 at the limit, 0.201 from LIMIT.md's, -16.087 by the cubes as solved kJ/mol; 83.6 s
 pairs 6 of 20: 2.855 angstrom, -6.317 at the limit, 0.301 from LIMIT.md's, -6.749 by the cubes as solved kJ/mol; 72.4 s
 pairs 7 of 20: 2.598 angstrom, -6.597 at the limit, 0.457 from LIMIT.md's, -7.444 by the cubes as solved kJ/mol; 78.7 s
+pairs 8 of 20: 4.364 angstrom, -4.244 at the limit, 0.010 from LIMIT.md's, -4.298 by the cubes as solved kJ/mol; 70.8 s
+pairs 9 of 20: 3.604 angstrom, -1.503 at the limit, 0.061 from LIMIT.md's, -1.604 by the cubes as solved kJ/mol; 68.6 s
+pairs 10 of 20: 2.503 angstrom, 1.731 at the limit, 0.488 from LIMIT.md's, 0.779 by the cubes as solved kJ/mol; 70.7 s
+pairs 11 of 20: 3.183 angstrom, -15.148 at the limit, 0.098 from LIMIT.md's, -15.355 by the cubes as solved kJ/mol; 83.9 s
+pairs 12 of 20: 2.958 angstrom, -17.538 at the limit, 0.093 from LIMIT.md's, -17.860 by the cubes as solved kJ/mol; 96.4 s
+pairs 13 of 20: 3.193 angstrom, -3.061 at the limit, 0.117 from LIMIT.md's, -3.195 by the cubes as solved kJ/mol; 84.4 s

@@ -3211,6 +3211,70 @@ async function motion(mod) {
     wrong_if: "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
     native: { id: "free_le", label: "CIRISHolon.Count" },
     use: { f12: ["premise", "The count can move the cube's water one way alone: more energy, more push, less heat taken up."] } });
+  const meanLean = path.join(ROOT, "lean/CIRISHolon/Mean.lean"), spreadLean = path.join(ROOT, "lean/CIRISHolon/Spread.lean");
+  const LEAN_PROVED = "with no sorry; the axioms are propext, Classical.choice and Quot.sound";
+  const LEAN_REFUSED = "The Lean compiler refuses the file, or #print axioms names one past the standard three.";
+  if (fs.existsSync(meanLean)) {
+    statement("motion.mean", { found: since(meanLean, TODAY), kind: "proof",
+      about: "lean/CIRISHolon/Mean.lean free_slope, free_concave, le_start, end_le, columns_miss, mean_miss, middle_miss, fourth_mean",
+      says: "Along the road from the classical walk to the counted one the free energy's slope is the mean of what the count adds, " +
+        "and the free energy bends down. The start of the road reads too much and the end too little. The mean of the two ends " +
+        "misses by no more than β²·w³/48, and one look at the middle by no more than β²·w³/96. The mean of the classical and the " +
+        "counted column misses by at least what the end reads past half of the start's reading.",
+      when: "The places are a finite set weighed by exp(−β(V + l·D)). The three bounds with w hold where D lies within a width w at " +
+        "every place. The theorem says nothing of the D that a liquid's walk reads.",
+      grounds: [file("proof", meanLean, "free_slope, free_concave, le_start, end_le, mean_miss_ends, columns_miss, start_miss, " +
+        `mean_miss, middle_miss, fourth_mean, gathered and gathered_all, ${LEAN_PROVED}`)],
+      wrong_if: LEAN_REFUSED,
+      native: { id: "mean_miss", label: "CIRISHolon.Mean" },
+      use: { f12: ["premise", "The cube's classical and counted waters stand on either side of real water, and this is what a mean of " +
+        "the count's two ends holds and what a mean of the two columns does not."] } });
+    link("motion.bounds", "led_to", "motion.mean", "The bounds hold the count at one end of the road, and the mean is of its two ends.");
+  }
+  if (fs.existsSync(spreadLean)) {
+    statement("motion.spread_spring", { found: since(spreadLean, TODAY), kind: "proof",
+      about: "lean/CIRISHolon/Spread.lean spring_sides, spring_push, springs_sides, springs_push, laid_width, counted_width",
+      says: "The mean of a spring's two sides, laid off by s, is the spring raised by k s²/2 at every place, and the mean of the two " +
+        "pushes is the push at the walker's own place. The spread walk moves a spring's walker as the classical walk does. Laid off " +
+        "by the count's own width the walker has the counted spring's width.",
+      when: "The law is a spring, or any number of springs that answer one another. The theorem says nothing of a well that is no " +
+        "spring.",
+      grounds: [file("proof", spreadLean, `spring_sides, spring_push, springs_sides, springs_push, laid_width and counted_width, ${LEAN_PROVED}`)],
+      wrong_if: LEAN_REFUSED,
+      native: { id: "spring_push", label: "CIRISHolon.Spread" },
+      use: { f12: ["premise", "A molecule of the cube's water that keeps its spread through the walk holds a spring's count exactly."] } });
+    statement("motion.three_values", { found: since(spreadLean, TODAY), kind: "proof",
+      about: "lean/CIRISHolon/Spread.lean gauss_fourth, gauss_sixth, coin_gauss, coin_fourth, two_values, three_gauss, three_sixth",
+      says: "A coin's two lay-offs hold a Gaussian's means through the third power. Their mean of the fourth power is s⁴ where the " +
+        "Gaussian's is 3 s⁴, and no draw of two values holds the Gaussian's means through the fourth power. Three values, −√3 s, 0 " +
+        "and √3 s with the weights 1/6, 2/3 and 1/6, hold them through the fifth power. Their mean of the sixth power is 9 s⁶ where " +
+        "the Gaussian's is 15 s⁶.",
+      when: "The Gaussian is Mathlib's gaussianReal of mean 0 and variance s². The law is a sum of powers of the lay-off, through the " +
+        "third for a coin and through the fifth for three values.",
+      grounds: [file("proof", spreadLean, "gauss_step, gauss_fourth, gauss_sixth, coin_gauss, coin_fourth, coin_short, two_fourth, " +
+        `two_values, three_gauss, three_sixth, coin_law and three_law, ${LEAN_PROVED}`)],
+      wrong_if: LEAN_REFUSED,
+      native: { id: "two_values", label: "CIRISHolon.Spread" },
+      use: { f12: ["limit", "A draw of two sides reads a well's fourth power at a third of the Gaussian's reading, and three values " +
+        "read it whole."] } });
+    statement("motion.three_waters", { found: since(spreadLean, TODAY), kind: "proof",
+      about: "lean/CIRISHolon/Spread.lean word_add_lt, word_equal, word_sum_lt, no_table, count_add_lt, count_sum_lt, count_no_table, free_stiff",
+      says: "The zero-point word of summed springs is less than the sum of the words, and n equal springs hold √n words. At every " +
+        "frequency and temperature the count's free energy of summed springs is less than the sum of the free energies. No table of " +
+        "one number a neighbour holds either for a molecule with two neighbours. For a stiff turning the count's free energy is the " +
+        "zero-point word in kT less ln 2h, and a part that dies as h grows.",
+      when: "Each neighbour gives one motion a spring over 0 and the springs sum as numbers. The theorem says nothing of six motions " +
+        "whose springs sum as matrices.",
+      grounds: [file("proof", spreadLean, "root_add_lt, word_add_lt, word_sum_lt, word_equal, word_four, no_table, wider_lt_free, " +
+        `ratio_falls, count_add_lt, count_sum_lt, count_no_table and free_stiff, ${LEAN_PROVED}`)],
+      wrong_if: LEAN_REFUSED,
+      native: { id: "count_sum_lt", label: "CIRISHolon.Spread" },
+      use: { f12: ["premise", "What the count adds to a molecule of the cube's water is read on its summed springs among three waters " +
+        "or more, and no table of pairs holds it."] } });
+    if (fs.existsSync(meanLean)) link("motion.mean", "led_to", "motion.spread_spring",
+      "The mean of the road's two ends is kept in the walk as the mean of two sides.");
+    link("motion.three_values", "qualifies", "motion.spread_spring", "Two sides are exact for a spring and short at a well's fourth power.");
+  }
   const [one] = pick(text, /every read stands within ([\d.]+)% of its closed form/, "S5N_RESULTS.md");
   const [waters, free, said] = pick(text, /([\d,]+) waters that never meet read −([\d.]+) kJ\/mol a molecule, and the exact number is −([\d.]+)/,
     "S5N_RESULTS.md");

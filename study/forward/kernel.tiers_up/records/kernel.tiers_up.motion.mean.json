@@ -1,0 +1,35 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.motion.mean",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-27T22:27:49+00:00",
+ "says": "Along the road from the classical walk to the counted one the free energy's slope is the mean of what the count adds, and the free energy bends down. The start of the road reads too much and the end too little. The mean of the two ends misses by no more than β²·w³/48, and one look at the middle by no more than β²·w³/96. The mean of the classical and the counted column misses by at least what the end reads past half of the start's reading.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/Mean.lean free_slope, free_concave, le_start, end_le, columns_miss, mean_miss, middle_miss, fourth_mean"
+ },
+ "when": "The places are a finite set weighed by exp(−β(V + l·D)). The three bounds with w hold where D lies within a width w at every place. The theorem says nothing of the D that a liquid's walk reads. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1b900afd2759b01d5dabe0309d37f4a70cb47275753261c5ba492669ae064008"
+    },
+    "at": "CIRISAI/CIRISHolon a67b889ed4ca3314a2c28ed1acaa91399f2a96d8 lean/CIRISHolon/Mean.lean"
+   },
+   "how": "free_slope, free_concave, le_start, end_le, mean_miss_ends, columns_miss, start_miss, mean_miss, middle_miss, fourth_mean, gathered and gathered_all, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "mean_miss",
+  "label": "CIRISHolon.Mean"
+ }
+}

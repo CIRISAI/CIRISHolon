@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.motion.mean.led_to.spread_spring",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.motion.mean"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.motion.spread_spring"
+ },
+ "because": "The mean of the road's two ends is kept in the walk as the mean of two sides."
+}

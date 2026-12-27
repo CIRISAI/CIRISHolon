@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.motion.bounds.led_to.mean",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.motion.bounds"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.motion.mean"
+ },
+ "because": "The bounds hold the count at one end of the road, and the mean is of its two ends."
+}

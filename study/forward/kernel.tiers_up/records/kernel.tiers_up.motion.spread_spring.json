@@ -1,0 +1,35 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.motion.spread_spring",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-27T22:27:49+00:00",
+ "says": "The mean of a spring's two sides, laid off by s, is the spring raised by k s²/2 at every place, and the mean of the two pushes is the push at the walker's own place. The spread walk moves a spring's walker as the classical walk does. Laid off by the count's own width the walker has the counted spring's width.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/Spread.lean spring_sides, spring_push, springs_sides, springs_push, laid_width, counted_width"
+ },
+ "when": "The law is a spring, or any number of springs that answer one another. The theorem says nothing of a well that is no spring. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d72f37797ed9331908c00b794c17319030acc7e872e53367bf4a0bc45a7beb63"
+    },
+    "at": "CIRISAI/CIRISHolon a67b889ed4ca3314a2c28ed1acaa91399f2a96d8 lean/CIRISHolon/Spread.lean"
+   },
+   "how": "spring_sides, spring_push, springs_sides, springs_push, laid_width and counted_width, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "spring_push",
+  "label": "CIRISHolon.Spread"
+ }
+}

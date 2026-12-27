@@ -108,11 +108,17 @@
 //!
 //! **The limits** are a field of `Lim4`: `S4L` where none is named, and `S4W` for tier S4w (`kernel/briefs/DEEP.md`,
 //! Brief 28), whose text is `src_s4w/`. The sizes above are S4l's. No limit moves a bit of a solve that passes none.
+//!
+//! **Past second order.** `S4N` is tier S4n's (`kernel/briefs/NATURAL.md`, Brief 29), `src_s4n/`. Its limits name the
+//! amplitudes' most orbitals, `b_reach` goes to 3, and `d_bar` lays a bar on an empty orbital's electrons, 0 where
+//! every one is kept. A solve past reach 1 runs `lay_second`, then `nat4.rs`, whose head tells the rest. Where no
+//! amplitudes are named the reach ends at 1.
 
 use crate::atom4::exp_k;
 use crate::closed3::Closed3;
 use crate::exact4::lanes::V2;
 use crate::exact4::{CLOSE, PIVOT};
+use crate::nat4::{Nat, Seam};
 use crate::wide4::{panel, place, product, row, Shell};
 pub use crate::wide4::{
     bond, clock, hydrogen, ring, three_pairs, water, At, KNOTS, NONE, NUCLEI, RING, SIDE, SIDES, STEPS,
@@ -142,6 +148,10 @@ pub struct Limits {
     pub blocks: usize,
     pub room: usize,
     pub columns: usize,
+    /// The amplitudes' most filled orbitals and most empty ones, 0 where the tier has none.
+    pub cluster: [usize; 2],
+    /// The bar of the squares, in hartree: `BAR` in every tier.
+    pub least: f64,
 }
 pub const S4L: Limits = Limits {
     functions: FUNCTIONS,
@@ -152,6 +162,8 @@ pub const S4L: Limits = Limits {
     blocks: BLOCKS,
     room: ROOM,
     columns: COLUMNS,
+    cluster: [0; 2],
+    least: BAR,
 };
 /// S4w's: three waters in aug-cc-pVTZ, 276 functions, of which one water's electrons leave 271 empty and one frozen.
 pub const S4W: Limits = Limits {
@@ -163,7 +175,11 @@ pub const S4W: Limits = Limits {
     blocks: 2193,
     room: 905_000,
     columns: 2048,
+    cluster: [0; 2],
+    least: BAR,
 };
+/// S4n's: S4l's, and coupled cluster on 8 filled orbitals and 180 empty ones, of which 184 functions leave 179.
+pub const S4N: Limits = Limits { cluster: [8, 180], ..S4L };
 /// The most columns of the density's factor, and of the repulsion in one product.
 pub const RANK: usize = 32;
 pub const TURN: usize = 24;
@@ -631,7 +647,7 @@ pub struct Head {
     pub solves: i32,
     pub refusals: i32,
     pub why: i32,
-    /// The last solve's steps of the mean field and 0, then the last call's.
+    /// The last solve's steps of the mean field and the amplitudes' cycles, then the last call's.
     pub steps: [i32; 2],
     pub sums: [i32; 2],
     pub level: [[f64; 4]; 7],
@@ -649,6 +665,9 @@ pub struct Head {
     /// What `l_pair` or `l_third` ended in, and the last solve's columns, kept and looked at.
     pub part: [f64; 12],
     pub squares: [i32; 2],
+    /// What `d_pair` ended in; the last solve's kept orbitals, the electrons left out, second order in the kept ones.
+    pub step: [f64; 12],
+    pub kept: [f64; 3],
 }
 
 /// What one solve leaves beside its energies.
@@ -662,15 +681,18 @@ struct Left {
     dipole: [f64; 3],
     trace: f64,
     squares: [i32; 2],
+    kept: [f64; 3],
 }
 
 pub struct Lim4 {
     pub head: Head,
     /// What bounds a solve, and what the arrays hold.
     pub limits: Limits,
-    /// `b_basis`, `b_reach`, `b_field`: the space, how far a solve goes, the field `F` and its slopes `G`.
+    /// `b_basis`, `b_reach`, `d_bar`, `b_field`: the space, how far a solve goes, the electrons over which an empty
+    /// orbital is kept past second order, 0 where every one is, the field `F` and its slopes `G`.
     pub basis: usize,
     pub reach: u32,
+    pub bar: f64,
     pub field: [f64; 6],
     /// The index tables, `98b_table4l.wat`.
     pub tab: Tables,
@@ -748,8 +770,14 @@ pub struct Lim4 {
     /// Each side's functions, and its density alone as a triangle.
     alone: [usize; SIDES],
     kin: [Vec<f64>; SIDES],
+    /// Past second order: the kept orbitals, the turned integrals, the amplitudes; and `Left::kept` of each solve of
+    /// the last call.
+    pub nat: Nat,
+    pub each: [[f64; 3]; 7],
     /// Seconds of the rows, the squares, the mean field and second order, for the measurements.
     pub time: [f64; 4],
+    /// Seconds of what is past second order.
+    pub past: f64,
 }
 
 impl Default for Lim4 {
@@ -786,6 +814,7 @@ impl Lim4 {
             limits,
             basis: 1,
             reach: 1,
+            bar: 0.0,
             field: [0.0; 6],
             tab: tables(),
             boys: vec![],
@@ -843,19 +872,23 @@ impl Lim4 {
             a: vec![],
             alone: [0; SIDES],
             kin: [vec![], vec![], vec![]],
+            nat: Nat::within(limits.cluster),
+            each: [[0.0; 3]; 7],
             time: [0.0; 4],
+            past: 0.0,
         };
         k.init();
         k
     }
 
-    /// `e_init`, `p_init`, `t_init`: no nuclei, no field, every reading 0, stage 0 laid. The space and the reach
-    /// stand.
+    /// `e_init`, `p_init`, `t_init`: no nuclei, no field, every reading 0, stage 0 laid. The space, the reach and the
+    /// bar stand.
     pub fn init(&mut self) {
         self.head = Head::default();
         self.field = [0.0; 6];
         self.count = [0; SIDES];
         self.len = [0; 8];
+        self.nat.clear();
         self.lay_boys();
         self.lay_spaces();
         self.len[0] = self.boys.len();
@@ -867,9 +900,16 @@ impl Lim4 {
         self.init();
     }
 
-    /// `b_reach`: 0 the mean field alone, 1 second order; under 0 it is 0, past 1 it is 1.
+    /// `b_reach`: 0 the mean field alone, 1 second order; under 0 it is 0, past 1 it is 1. With amplitudes 2 is CCSD
+    /// and 3 CCSD(T), and past 3 it is 3.
     pub fn far(&mut self, k: i32) {
-        self.reach = k.clamp(0, 1) as u32;
+        self.reach = k.clamp(0, if self.limits.cluster[1] > 0 { 3 } else { 1 }) as u32;
+    }
+
+    /// `d_bar`: 0 keeps every empty orbital; `k` from 1 to 60 those that hold more than `2^-k` of an electron. Under 0
+    /// it is 0, past 60 it is 60.
+    pub fn over(&mut self, k: i32) {
+        self.bar = if k <= 0 { 0.0 } else { f64::from_bits(((1023 - k.min(60)) as u64) << 52) };
     }
 
     /// The Boys table: `F_18` by its series, then down.
@@ -1445,12 +1485,12 @@ impl Lim4 {
                     }
                 }
             }
-            if !(best > BAR) {
+            if !(best > self.limits.least) {
                 self.len[3] = self.columns * w;
                 return 0;
             }
             let part = best * 0.01;
-            let low = if BAR > part { BAR } else { part };
+            let low = if self.limits.least > part { self.limits.least } else { part };
             // the members over it, each place once
             let nf = self.tab.kind[self.bl[bi][0]][2];
             let (mut of, mut at, mut want, mut nc) = ([0usize; WIDE], [0usize; WIDE], [false; WIDE], 0);
@@ -2096,6 +2136,7 @@ impl Lim4 {
         for k in 1..8 {
             self.len[k] = 0;
         }
+        self.nat.clear();
         let code = self.lay_shells(with, on);
         if code != 0 {
             return code;
@@ -2147,6 +2188,33 @@ impl Lim4 {
             left.level[1] = left.level[0] + self.lay_second();
             self.time[3] += clock() - start;
         }
+        if reach > 1 {
+            let start = clock();
+            let seam = Seam {
+                n: self.n,
+                nf: self.nf,
+                o: self.o,
+                v: self.v,
+                nk: self.columns,
+                w: self.w,
+                vec: &self.vec,
+                orb: &self.orb,
+                eps: &self.eps,
+                b: &self.b,
+            };
+            let alone = (with & (with - 1)) == 0;
+            let got = self.nat.solve(&seam, self.bar, self.limits.cluster[1], reach, alone);
+            self.past += clock() - start;
+            left.steps[1] = got.cycles;
+            if got.code != 0 {
+                return got.code;
+            }
+            left.kept = [self.nat.kept as f64, self.nat.lost, got.e2];
+            left.level[2] = left.level[1] + (got.ecc - got.e2);
+            if reach > 2 {
+                left.level[3] = left.level[2] + got.et;
+            }
+        }
         0
     }
 
@@ -2160,6 +2228,7 @@ impl Lim4 {
         h.dipole = left.dipole;
         h.trace = left.trace;
         h.squares = left.squares;
+        h.kept = left.kept;
     }
 
     /// The solves of a call, one after another, each its sides with functions and with electrons. A set of sides that
@@ -2169,6 +2238,7 @@ impl Lim4 {
         let mut level = [[0.0f64; 4]; 7];
         let mut energy = [0.0f64; 7];
         let mut sums = [0i32; 2];
+        let mut each = [[0.0f64; 3]; 7];
         let mut left = Left::default();
         let mut here = 0;
         self.laid = 0;
@@ -2183,6 +2253,9 @@ impl Lim4 {
                 let code = self.lay_shells(with & here, on & here);
                 if code != 0 {
                     return self.refuse(code, 0);
+                }
+                if (reach > 1) && (self.o > self.limits.cluster[0]) {
+                    return self.refuse(11, 0);
                 }
             }
         }
@@ -2199,6 +2272,7 @@ impl Lim4 {
             if same != NONE {
                 level[j] = level[same];
                 energy[j] = energy[same];
+                each[j] = each[same];
                 continue;
             }
             let code = self.whole(with & here, on & here, reach, if parts { j } else { NONE }, &mut left);
@@ -2207,7 +2281,9 @@ impl Lim4 {
             }
             level[j] = left.level;
             energy[j] = left.level[reach as usize];
+            each[j] = left.kept;
             sums[0] += left.steps[0];
+            sums[1] += left.steps[1];
             self.head.solves += 1;
             for s in 0..SIDES {
                 if (with & here) == (1 << s) {
@@ -2227,6 +2303,7 @@ impl Lim4 {
         self.head.level = level;
         self.head.energy = energy;
         self.head.sums = sums;
+        self.each = each;
         1
     }
 
@@ -2301,6 +2378,43 @@ impl Lim4 {
             part[4 + k] = d[k];
             part[8 + k] = t[k];
         }
+        1
+    }
+
+    /// `d_pair`, tier S4n's: `p_solve(4)` by CCSD(T) in aug-cc-pVTZ, whatever the space and the reach stand at, and
+    /// what it adds to second order, both ways. The space stands again at the end.
+    pub fn deep_pair(&mut self) -> i32 {
+        if (self.count[0] == 0) || (self.count[1] == 0) {
+            return self.refuse(5, 0);
+        }
+        let stood = self.basis;
+        self.basis = 2;
+        let ret = self.solves(&PAIR, 3, false);
+        self.basis = stood;
+        if ret == 0 {
+            return 0;
+        }
+        let (e, d) = (self.head.level, self.each);
+        // the pair less its sides as solved, and less its sides in the functions of both
+        let two = |f: &dyn Fn(usize) -> f64| [(f(2) - f(0)) - f(1), (f(2) - f(3)) - f(4)];
+        let s = two(&|j| e[j][3] - e[j][1]);
+        let c = two(&|j| e[j][2] - e[j][1]);
+        let whole = two(&|j| e[j][1] - e[j][0]);
+        let inside = two(&|j| d[j][2]);
+        self.head.step = [
+            (s[0] + s[1]) * 0.5,
+            s[0],
+            s[1],
+            c[0],
+            c[1],
+            d[2][0],
+            d[2][1],
+            whole[0],
+            whole[1],
+            inside[0],
+            inside[1],
+            0.0,
+        ];
         1
     }
 
@@ -2513,10 +2627,18 @@ impl Lim4 {
         &a[..self.len[k]]
     }
 
-    /// `b_stage`: the FNV-1a 64 of a stage's bytes.
+    /// `b_stage`: the FNV-1a 64 of a stage's bytes. Stages 8 to 11 are the amplitudes', 12 to 17 `nat4.rs`'s.
     pub fn stage(&self, k: usize) -> u64 {
+        if (k > 7) && (k < 12) && self.nat.amped {
+            return self.nat.work.stage(k - 8);
+        }
+        let numbers = match k {
+            0..=7 => self.numbers(k),
+            8..=11 => &[],
+            _ => self.nat.numbers(k),
+        };
         let mut h = 0xcbf2_9ce4_8422_2325u64;
-        for v in self.numbers(k) {
+        for v in numbers {
             for b in v.to_le_bytes() {
                 h = (h ^ (b as u64)).wrapping_mul(0x100_0000_01b3);
             }
@@ -2527,7 +2649,7 @@ impl Lim4 {
 
 /// A row of pairs of functions laid as a square by panels.
 #[inline(never)]
-fn spread(line: &[f64], n: usize, n4: usize, m: &mut [f64]) {
+pub(crate) fn spread(line: &[f64], n: usize, n4: usize, m: &mut [f64]) {
     for i in 0..n {
         let o = row(i);
         for j in 0..=i {
@@ -2606,6 +2728,7 @@ fn mix(gram: &[f64; RING * RING], at: usize, held: usize) -> [f64; RING] {
 pub enum Call {
     Basis(i32),
     Reach(i32),
+    Bar(i32),
     Field([f64; 6]),
     Init(char),
     Atom(char, At),
@@ -2613,6 +2736,7 @@ pub enum Call {
     Pair,
     Third,
     Wide,
+    Deep,
     Bend,
     Bent([i32; 4], [f64; 2]),
 }
@@ -2832,6 +2956,99 @@ pub fn scripts_w() -> Vec<(&'static str, Vec<Call>)> {
     out
 }
 
+/// The scripts of `kernel/briefs/NATURAL.md`, B6, on S4n's limits.
+pub fn scripts_n() -> Vec<(&'static str, Vec<Call>)> {
+    use Call::*;
+    let near = |m: &[At]| -> Vec<Call> { m.iter().map(|&n| Atom('p', n)).collect() };
+    let two = &three_pairs()[..4];
+    let moved = |k: usize| -> Vec<At> {
+        let to = |r: [f64; 3]| match k {
+            1 => [r[0] + 1.25, r[1] - 0.5, r[2] + 3.0],
+            2 => crate::exact4::turned(r),
+            _ => r,
+        };
+        two.iter().map(|&(s, z, a, r)| (s, z, a, to(r))).collect()
+    };
+    let mut out = Vec::new();
+    // two of hydrogen's pairs in general position as they are, moved, turned
+    let mut c = Vec::new();
+    for k in 0..3 {
+        c.push(Init('p'));
+        c.extend(near(&moved(k)));
+        c.push(Deep);
+    }
+    out.push(("deep", c));
+    // the same two in aug-cc-pVDZ at every reach past the field, then `d_pair` from there and the space again
+    let mut c = vec![Basis(1)];
+    c.extend(near(two));
+    for reach in 1..4 {
+        c.extend([Reach(reach), Solve('p', 4)]);
+    }
+    c.extend([Reach(2), Deep, Solve('p', 3)]);
+    out.push(("pair", c));
+    // the same two over a bar on an orbital's electrons, which an init keeps; none holds half of one; then no bar
+    let mut c = vec![Basis(1), Reach(3), Bar(17)];
+    c.extend(near(two));
+    c.extend([Solve('p', 4), Bar(9), Init('p')]);
+    c.extend(near(two));
+    c.extend([Solve('p', 4), Deep, Bar(1), Solve('p', 4), Bar(0), Solve('p', 4)]);
+    out.push(("bar", c));
+    // one water in aug-cc-pVDZ
+    let mut c = vec![Basis(1)];
+    c.extend(water(0, [0.0; 3]).into_iter().map(|n| Atom('e', n)));
+    for reach in 2..4 {
+        c.extend([Reach(reach), Solve('e', 0)]);
+    }
+    out.push(("water", c));
+    // STO-3G: a water with hydrogen's pair, 6 filled; two waters freeze nothing there, 10 filled: 11 past reach 1
+    let mut c = vec![Basis(0)];
+    c.extend(near(&water(0, [0.0; 3])));
+    c.extend(near(&hydrogen(1, [0.0, 0.0, -5.9])));
+    for reach in 2..4 {
+        c.extend([Reach(reach), Solve('p', 4)]);
+    }
+    c.push(Init('p'));
+    c.extend(near(&bond()));
+    c.extend([Solve('p', 4), Reach(1), Solve('p', 4)]);
+    out.push(("small", c));
+    // S4l's own two calls
+    let mut c = vec![Init('t')];
+    c.extend(three_pairs().into_iter().map(|n| Atom('t', n)));
+    c.extend([Pair, Third]);
+    out.push(("older", c));
+    // no nucleus, 5; one side, 5; an odd electron, 11; the reach's ends and the bar's; an endless field, 12
+    let mut c = vec![Init('p'), Deep];
+    c.extend(near(&two[..2]));
+    c.push(Deep);
+    c.extend(near(&two[2..3]));
+    c.push(Deep);
+    c.extend(near(&two[3..]));
+    c.extend([Basis(0)]);
+    c.extend(near(two));
+    c.extend([Reach(-1), Solve('p', 3), Reach(9), Solve('p', 3)]);
+    c.extend([Bar(2000), Solve('p', 3), Bar(-7), Solve('p', 3)]);
+    c.extend([Field([0.0, 0.0, f64::INFINITY, 0.0, 0.0, 0.0]), Deep]);
+    // two pairs across each other in 1/64 of a bohr, 7
+    c.push(Init('p'));
+    let r = [[0.0078125, 0.0], [-0.0078125, 0.0], [0.0, 0.0078125], [0.0, -0.0078125]];
+    c.extend((0..4).map(|i| Atom('p', ((i / 2) as i32, 1, 1, [r[i][0], r[i][1], 0.0]))));
+    c.push(Deep);
+    // nine of hydrogen's pairs have 9 filled in STO-3G, past the amplitudes' 8: 11 at reach 3; at reach 1 they stand
+    c.push(Init('p'));
+    for i in 0..9 {
+        c.extend(near(&hydrogen(i / 5, [5.0 * f64::from(i), 0.0, 0.0])));
+    }
+    c.extend([Solve('p', 3), Reach(1), Solve('p', 3)]);
+    // five pairs have 230 functions in aug-cc-pVTZ, 11
+    c.push(Init('p'));
+    for i in 0..5 {
+        c.extend(near(&hydrogen(i / 3, [5.0 * f64::from(i), 0.0, 0.0])));
+    }
+    c.push(Deep);
+    out.push(("refuse", c));
+    out
+}
+
 /// Run one call; one that returns nothing has 0 in its record.
 pub fn run(k: &mut Lim4, c: Call) -> i32 {
     match c {
@@ -2841,6 +3058,10 @@ pub fn run(k: &mut Lim4, c: Call) -> i32 {
         }
         Call::Reach(r) => {
             k.far(r);
+            0
+        }
+        Call::Bar(b) => {
+            k.over(b);
             0
         }
         Call::Field(f) => {
@@ -2859,6 +3080,7 @@ pub fn run(k: &mut Lim4, c: Call) -> i32 {
         Call::Pair => k.limit_pair(),
         Call::Third => k.limit_third(),
         Call::Wide => k.wide_third(),
+        Call::Deep => k.deep_pair(),
         Call::Bend => k.bend(),
         Call::Bent(n, x) => k.bent(n[0], n[1], n[2], n[3], x[0], x[1]),
     }
@@ -2868,7 +3090,8 @@ fn hex(v: f64) -> String {
     format!("\"0x{:016x}\"", v.to_bits())
 }
 
-/// The record after a call that returned `ret`; `engine/kernel/PINS4L_SHAPE.md` names its fields.
+/// The record after a call that returned `ret`; `engine/kernel/PINS4L_SHAPE.md` names its fields, and where the tier
+/// has amplitudes `PINS4N_SHAPE.md` those after them.
 pub fn record(k: &Lim4, ret: i32) -> String {
     let h = &k.head;
     let whole = [
@@ -2893,6 +3116,11 @@ pub fn record(k: &Lim4, ret: i32) -> String {
     out.extend(h.part.map(hex));
     out.extend(h.squares.map(|v| v.to_string()));
     out.extend((0..8).map(|i| format!("\"0x{:016x}\"", k.stage(i))));
+    if k.limits.cluster[1] > 0 {
+        out.extend(h.kept.map(hex));
+        out.extend(h.step.map(hex));
+        out.extend((8..18).map(|i| format!("\"0x{:016x}\"", k.stage(i))));
+    }
     format!("[{}]", out.join(","))
 }
 
@@ -2902,6 +3130,7 @@ fn call_json(c: Call) -> String {
     match c {
         Call::Basis(b) => format!("[\"b_basis\",{b}]"),
         Call::Reach(r) => format!("[\"b_reach\",{r}]"),
+        Call::Bar(b) => format!("[\"d_bar\",{b}]"),
         Call::Field(f) => format!("[\"b_field\",{}]", f.map(hex).join(",")),
         Call::Init(t) => format!("[\"{t}_init\"]"),
         Call::Atom('e', (_, z, a, r)) => format!("[\"e_atom\",{z},{a},{}]", three(r)),
@@ -2911,6 +3140,7 @@ fn call_json(c: Call) -> String {
         Call::Pair => "[\"l_pair\"]".to_string(),
         Call::Third => "[\"l_third\"]".to_string(),
         Call::Wide => "[\"w_third\"]".to_string(),
+        Call::Deep => "[\"d_pair\"]".to_string(),
         Call::Bend => "[\"t_bend\"]".to_string(),
         Call::Bent(n, x) => format!("[\"e_bent\",{},{},{},{},{},{}]", n[0], n[1], n[2], n[3], hex(x[0]), hex(x[1])),
     }

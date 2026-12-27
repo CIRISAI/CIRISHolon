@@ -1,0 +1,403 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.deep_pair",
+  "name": "a pair of waters by CCSD(T) in the wider space, on every empty orbital, in the kernel",
+  "plain": "What CCSD(T) adds to second order for a pair of waters is the step. The kernel held it in a space of 41 functions a molecule, where each water borrows the other's functions and the two ways of counting stand up to 0.36 kJ/mol apart. S4n solves the pair in 92 functions a molecule, both ways, on every one of its 174 empty orbitals, and the two ways meet within 0.05. The law's pairs are off by 0.06 kJ/mol rms for want of it. A cut on the orbitals that hold little is kept as a call for readings alone, for it takes away as much as the wider space brings.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "two sets of nuclei with their electrons, in up to 184 functions by squares, turned to 8 filled and up to 180 empty orbitals, with four energies of the pair and of each water in its own functions and in both",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s4n.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.limit_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.wide_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.pair_solve",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S4N_RESULTS.md",
+      "quote": "The kernel solves a pair of waters by CCSD(T) in aug-cc-pVTZ on every one of its 174 empty orbitals, and the two ways of counting what it adds then meet."
+    },
+    {
+      "path": "engine/kernel/S4N_RESULTS.md",
+      "quote": "Over 12 pairs of the walked liquid the two ways stand 0.047 kJ/mol apart at the most in aug-cc-pVTZ, and 0.064 to 0.363 in aug-cc-pVDZ."
+    },
+    {
+      "path": "engine/kernel/S4N_RESULTS.md",
+      "quote": "The shift is the step less it: under 2.9 Å a pair is bound harder, past 3 Å less hard."
+    },
+    {
+      "path": "engine/kernel/S4N_RESULTS.md",
+      "quote": "A cut on the orbitals takes as much as the wider space brings."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the counts, the kept orbitals, the four levels of each solve and the step that stand after a call"
+    },
+    {
+      "id": "two_modules",
+      "reads": "one bond by the squares and by the whole integrals, in one space"
+    },
+    {
+      "id": "apart",
+      "reads": "two waters 200 bohr apart, exchanged and turned"
+    },
+    {
+      "id": "two_ways",
+      "reads": "a pair's step with each water in its own functions, and in the pair's"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/NATURAL.md",
+            "quote": "the module equals `pins4n.json` at every record, and S4l's pins wherever no reach is past 1"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the energies of every solve, the columns, the kept orbitals and the step, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4n.json, by holon-kernel-ref's examples/pin4n.rs)",
+            "over": "152 records of seven scripts"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "two_modules/other_module",
+      "readers": [
+        {
+          "id": "other_module",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/NATURAL.md",
+            "quote": "in aug-cc-pVDZ the squares give S4b's CCSD(T) of a pair within 2e-3 kJ/mol in each part"
+          },
+          "budget": {
+            "quantity": "the field, second order, CCSD and the triples of one bond in aug-cc-pVDZ, by one module less by the other, in kJ/mol",
+            "bound": 0.002,
+            "unit": "absolute"
+          },
+          "reads": [
+            "two_modules"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "apart/far_apart",
+      "readers": [
+        {
+          "id": "far_apart",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/NATURAL.md",
+            "quote": "two waters 200 bohr apart have no step within 1e-3 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the step of two waters 200 bohr apart, in kJ/mol",
+            "bound": 0.001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "apart"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "two_ways/gap",
+      "readers": [
+        {
+          "id": "gap",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/NATURAL.md",
+            "quote": "half the two ways' gap of every kept pair is under 0.02 kJ/mol from 2.7 Å and under 0.04 nearer"
+          },
+          "budget": {
+            "quantity": "half of what the two ways of counting a pair's step stand apart, in kJ/mol: the most over the kept pairs from 2.7 Å",
+            "bound": 0.02,
+            "unit": "absolute"
+          },
+          "reads": [
+            "two_ways"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/NATURAL.md",
+            "quote": "the module equals `pins4n.json` at every record, and S4l's pins wherever no reach is past 1"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the energies of every solve, the columns, the kept orbitals and the step, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4n.json, by holon-kernel-ref's examples/pin4n.rs)",
+            "over": "152 records of seven scripts"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "other_module",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/NATURAL.md",
+            "quote": "in aug-cc-pVDZ the squares give S4b's CCSD(T) of a pair within 2e-3 kJ/mol in each part"
+          },
+          "budget": {
+            "quantity": "the field, second order, CCSD and the triples of one bond in aug-cc-pVDZ, by one module less by the other, in kJ/mol",
+            "bound": 0.002,
+            "unit": "absolute"
+          },
+          "reads": [
+            "two_modules"
+          ]
+        },
+        {
+          "id": "far_apart",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/NATURAL.md",
+            "quote": "two waters 200 bohr apart have no step within 1e-3 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the step of two waters 200 bohr apart, in kJ/mol",
+            "bound": 0.001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "apart"
+          ]
+        },
+        {
+          "id": "gap",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/NATURAL.md",
+            "quote": "half the two ways' gap of every kept pair is under 0.02 kJ/mol from 2.7 Å and under 0.04 nearer"
+          },
+          "budget": {
+            "quantity": "half of what the two ways of counting a pair's step stand apart, in kJ/mol: the most over the kept pairs from 2.7 Å",
+            "bound": 0.02,
+            "unit": "absolute"
+          },
+          "reads": [
+            "two_ways"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S4n on its own module: nuclei at rest; aug-cc-pVTZ, declared; CCSD(T) and second order, each oxygen's inner pair held; two closed shells of 8 filled orbitals together at the most; binary64, one operation at a time; the runs of 2026-12-27 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4N_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4d7d69cb35ce915a97c71124fe932b3dcc326dcf64ac078d4f593199bb84ed82"
+          },
+          "quote": "the module is its pins, 114 fields a record"
+        },
+        {
+          "gate": "the kernel, S4n: the committed kernel_s4n.wasm meets the referee's pins (pins4n.sha256; S4n 8 gates, the solves of two waters and the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "two_modules/other_module",
+        "of": "reader",
+        "reader": "other_module"
+      },
+      "bound": {
+        "value": 0.0017,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4N_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4d7d69cb35ce915a97c71124fe932b3dcc326dcf64ac078d4f593199bb84ed82"
+          },
+          "quote": "the bond 1.7e-3 at the most, its triples 1.5e-4"
+        },
+        {
+          "gate": "the kernel, S4n: the committed kernel_s4n.wasm meets the referee's pins (pins4n.sha256; S4n 8 gates, the solves of two waters and the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "apart/far_apart",
+        "of": "reader",
+        "reader": "far_apart"
+      },
+      "bound": {
+        "value": 7.1e-7,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4N_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4d7d69cb35ce915a97c71124fe932b3dcc326dcf64ac078d4f593199bb84ed82"
+          },
+          "quote": "two waters 200 bohr apart hold a step of 7.1e-7"
+        },
+        {
+          "gate": "the kernel, S4n: the committed kernel_s4n.wasm meets the referee's pins (pins4n.sha256; S4n 8 gates, the solves of two waters and the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "two_ways/gap",
+        "of": "reader",
+        "reader": "gap"
+      },
+      "bound": {
+        "value": 0.0141,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4N_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4d7d69cb35ce915a97c71124fe932b3dcc326dcf64ac078d4f593199bb84ed82"
+          },
+          "quote": "0.0141 at the most from 2.7 Å, bar 0.02"
+        },
+        {
+          "gate": "the kernel, S4n: the committed kernel_s4n.wasm meets the referee's pins (pins4n.sha256; S4n 8 gates, the solves of two waters and the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants4n.mjs, one edit each; a fault is caught when a test that is green with no fault is red",
+      "planted": 12,
+      "caught": 12,
+      "evidence": [
+        {
+          "path": "engine/kernel/S4N_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4d7d69cb35ce915a97c71124fe932b3dcc326dcf64ac078d4f593199bb84ed82"
+          },
+          "quote": "**Every planted fault is caught**: 12 of 12, the text without a fault green."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "step_of_a_bond": {
+      "value": -0.239,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4N_RESULTS.md",
+        "quote": "| 2.80 | −0.199 | +0.152 | −0.238 | −0.241 | **−0.239** | −0.040 |"
+      }
+    },
+    "shift_of_the_law_s_pairs_rms": {
+      "value": 0.059,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4N_RESULTS.md",
+        "quote": "The map's word binds by 0.128 kJ/mol too little at 2.60 Å and by 0.096 too much at 3.93 Å, 0.059 rms over the 12."
+      }
+    },
+    "two_ways_apart_at_the_most": {
+      "value": 0.047,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4N_RESULTS.md",
+        "quote": "the two ways stand 0.047 kJ/mol apart at the most in aug-cc-pVTZ, and 0.064 to 0.363 in aug-cc-pVDZ"
+      }
+    }
+  },
+  "not_claimed": [
+    "The step past aug-cc-pVTZ, and what stands past CCSD(T).",
+    "A third's step in the wider space.",
+    "The step of a pair whose arms are moved.",
+    "Any constant of liquid water or of ice."
+  ],
+  "owed": [
+    "The shift on 156 more pairs of the walked liquid, and a function that carries it to the rest of the map.",
+    "The shift in the map of the law of the step."
+  ]
+}

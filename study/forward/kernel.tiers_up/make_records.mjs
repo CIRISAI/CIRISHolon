@@ -13,8 +13,8 @@
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
-//                   wide, limit, arms, joined, whole, deep, motion, sheet, counted, cells, row, pair_trial and
-//                   crossing_trial
+//                   wide, limit, arms, joined, whole, deep, natural, motion, sheet, counted, cells, row,
+//                   pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -57,6 +57,7 @@ const TIER = {
   joined: { make: joined, module: "kernel_s5j.wasm", tag: "5j", results: "S5J_RESULTS.md" },
   whole: { make: whole, module: "kernel_s5u.wasm", tag: "5u", results: "S5U_RESULTS.md" },
   deep: { make: deep, module: "kernel_s4w.wasm", beside: "kernel_s4c.wasm", tag: "4w", results: "S4W_RESULTS.md" },
+  natural: { make: natural, module: "kernel_s4n.wasm", tag: "4n", results: "S4N_RESULTS.md" },
   motion: { make: motion, module: "kernel_s5n.wasm", tag: "5n", results: "S5N_RESULTS.md" },
   sheet: { make: sheet, module: "kernel_s5v.wasm", tag: "5v", results: "S5V_RESULTS.md" },
   counted: { make: countedSheet, trial: "count5v.mjs", results: "COUNTED_RESULTS.md" },
@@ -1104,6 +1105,70 @@ function iceAtRest(start, hash) {
 }
 // a molecule's mass as the step reads it, u
 const massOf = (m) => [0, 1, 2].reduce((s, k) => s + m.d.getFloat64(0x1E8F900 + 32 + 8 * k, true), 0);
+
+// ================================================================ a pair by CCSD(T) in the wider space, on every empty orbital: kernel_s4n.wasm
+// The numbers are S4N_RESULTS.md's, which run4n.mjs and gate4n.mjs print.
+function natural(mod) {
+  const whose = TIER.natural.results, told = results("natural").replaceAll("−", "-"), found = since(kernel(whose), TODAY);
+  checks("natural", found);
+  const res = file("run", kernel(whose), "the record of the solves"), wasm = file("run", mod, "the module that solved them");
+  const host = file("run", kernel("run4n.mjs"), "the program that prints them"), held = own("control", "natural.bits");
+  const lines = file("run", kernel("s4n_runs/pairs_1of1.jsonl"), "the pairs and their parts"), least = file("run", kernel("s4n_runs/held.json"),
+    "the same pairs in the narrower space");
+  const HOW = "The pairs are drawn from walks of the kernel's own liquid. Each is solved by CCSD(T) and by second order, each oxygen's inner " +
+    "pair held, the nuclei at rest, in aug-cc-pVTZ, declared.";
+
+  const [pairs, wideGap, narrowLow, narrowGap] = pick(told, new RegExp("Over (\\d+) pairs of the walked liquid the two ways stand ([\\d.]+) kJ/mol apart at the " +
+    "most in aug-cc-pVTZ, and ([\\d.]+) to ([\\d.]+) in aug-cc-pVDZ"), whose);
+  statement("natural.two_ways", { found, about: "what CCSD(T) adds to second order for a pair of waters, counted two ways",
+    says: `In the wider space the two ways of counting what CCSD(T) adds to a pair of waters come within ${wideGap} kJ/mol of each other. In the ` +
+      `narrower space they stand ${narrowLow} to ${narrowGap} apart.`,
+    when: `${HOW} One way takes each water in its own functions, the other in the pair's. The count is over ${pairs} pairs, and every one of ` +
+      "a pair's 174 empty orbitals is kept.",
+    grounds: [res, host, lines, least, wasm, held, own("rests_on", "limit.two_ways", "the two ways have one limit")],
+    wrong_if: "run4n.mjs read, run again on more pairs of the liquid, reads a wider gap in the wider space than in the narrower.",
+    numbers: [num("the two ways apart at the most, wider space", wideGap, "kJ/mol", pairs), num("at the least, narrower space", narrowLow, "kJ/mol", pairs),
+      num("at the most, narrower space", narrowGap, "kJ/mol", pairs)],
+    native: { id: "NATURAL.md, N4", label: "the gap" },
+    use: { f12: ["premise", "What a higher method adds to the cube's pairs, known to a few hundredths of a kJ/mol."] } });
+
+  const [near, nearAt, far, farAt, rms] = pick(told, new RegExp("The map's word binds by ([\\d.]+) kJ/mol too little at ([\\d.]+) Å and by ([\\d.]+) too much at " +
+    "([\\d.]+) Å, ([\\d.]+) rms over the \\d+"), whose);
+  statement("natural.shift", { found, about: "the pairs of the cube's law beside CCSD(T) in the wider space",
+    says: `The cube's law takes what CCSD(T) adds to a pair from the narrower space, and that word is ${rms} kJ/mol rms off the wider one. It binds ` +
+      `a pair at ${nearAt} Å by ${near} too little, and one at ${farAt} Å by ${far} too much.`,
+    when: `${HOW} The narrower space is aug-cc-pVDZ, each water in its own functions, as the law's map holds it. The count is over ${pairs} pairs.`,
+    grounds: [res, host, lines, least, wasm, held],
+    wrong_if: "run4n.mjs read, run again on more pairs of the liquid, reads twice this shift or a shift of the other sign near and far.",
+    numbers: [num("the shift, rms", rms, "kJ/mol", pairs), num("too little at the nearest pair", near, "kJ/mol"), num("its oxygens apart", nearAt, "Å"),
+      num("too much at the farthest", far, "kJ/mol"), num("its oxygens apart, the farthest", farAt, "Å")],
+    native: { id: "NATURAL.md, FN3", label: "the shift" },
+    use: { f12: ["limit", "The law of the cube's water holds its pairs without this shift until its next edition."] } });
+
+  const [bar, keeps, all, less, more] = pick(told, new RegExp("Over (2\\^-\\d+) of an electron stand (\\d+ to \\d+) of the (\\d+) empty orbitals, and the step on them alone is " +
+    "([\\d.]+) to ([\\d.]+) kJ/mol off"), whose);
+  statement("natural.cut", { found, about: "the empty orbitals that hold little, in a pair of waters",
+    says: `The empty orbitals of a pair that hold under ${bar} of an electron carry ${less} to ${more} kJ/mol of what CCSD(T) adds, as much as the ` +
+      "wider space was asked for. So the kernel keeps every one.",
+    when: `${HOW} By second order ${keeps} of the ${all} hold more. The count is over three pairs, at 2.73, 2.80 and 3.93 Å.`,
+    grounds: [res, host, file("run", kernel("s4n_runs/pairs_bars.jsonl"), "the same pairs over a bar"), lines, wasm, held],
+    wrong_if: "run4n.mjs cut, run again on these pairs and bytes, reads under a quarter of this.",
+    numbers: [num("taken by the cut, at the least", less, "kJ/mol", 3), num("at the most", more, "kJ/mol", 3), num("empty orbitals", all, "orbitals")],
+    native: { id: "NATURAL.md, section 2", label: "the cut" },
+    use: { f12: ["background", "Why a pair of the cube's water is solved on every orbital, at four times the time."] } });
+
+  const [barS, seconds] = pick(told, /\| FN1 [^|]*\| 350 s \| (\d+) s \| (\d+) s,/, whose);
+  statement("natural.time", { found, what: "instrument", about: `${TIER.natural.module}, a pair of waters by CCSD(T) in 184 functions`,
+    says: `The kernel solves a pair of waters by CCSD(T) in 184 functions, both ways, in ${seconds} s of one processor.`,
+    when: `The time is the median of five processes, in seconds of processor, on one machine under other work. The bar was ${barS}.`,
+    grounds: [res, wasm, held],
+    wrong_if: "The same solve on this machine and these bytes, with no other work running, reads a longer time.",
+    numbers: [num("a pair, median", seconds, "s"), num("its bar", barS, "s")],
+    native: { id: "NATURAL.md, FN1", label: "cost" },
+    use: { f12: ["background", "What a pair of the cube's law costs past second order in the wider space."] } });
+  link("limit.two_ways", "led_to", "natural.two_ways", "The theorem says that the two ways meet, and a higher method shows it.", "natural");
+  link("natural.shift", "qualifies", "limit.rows", "Those limits keep the narrower space's word for what CCSD(T) adds.", "natural");
+}
 
 // ================================================================ the seventh column and the fit: kernel_s5x.wasm
 async function crossing(mod) {

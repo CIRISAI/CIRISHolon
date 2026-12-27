@@ -444,21 +444,32 @@ fn one(
 /// A side of a product where it stands: its first number, the step from a row (or a column) of `C` to the next, the
 /// step from a term of the summed letter to the next.
 #[derive(Clone, Copy)]
-struct At<'a> {
+pub(crate) struct At<'a> {
     of: &'a [f64],
     from: usize,
     line: usize,
     term: usize,
 }
 
-fn at(of: &[f64], from: usize, line: usize, term: usize) -> At<'_> {
+pub(crate) fn at(of: &[f64], from: usize, line: usize, term: usize) -> At<'_> {
     At { of, from, line, term }
 }
 
 /// `C += s A B`: `na` rows, `nb` columns, `n` terms. The rows of `C` stand `cr` apart from `c0`, and a row's numbers
 /// side by side. Terms go by `RUN`, columns by `COLS`, rows by `ROWS`, each packed in fours with 0 past the end.
 #[inline(never)]
-fn prod(s: f64, a: At, b: At, na: usize, nb: usize, n: usize, c: &mut [f64], c0: usize, cr: usize, pack: &mut Pack) {
+pub(crate) fn prod(
+    s: f64,
+    a: At,
+    b: At,
+    na: usize,
+    nb: usize,
+    n: usize,
+    c: &mut [f64],
+    c0: usize,
+    cr: usize,
+    pack: &mut Pack,
+) {
     let mut e0 = 0;
     while e0 < n {
         let k = if (n - e0) < RUN { n - e0 } else { RUN };

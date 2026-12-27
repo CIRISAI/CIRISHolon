@@ -27,6 +27,10 @@ it is reported here.
 | W8 | the third at a distance | the far pull's own third, and a nearer form of what close waters add | `FarThird.lean` | in the kernel, S5u: the far third at the strength that the pair's pull gives it. S4w solves 78 triples by CCSD(T), and it leaves 0.027 kJ/mol rms of the 0.064 that they hold past second order |
 | W9 | the wall | what two waters hold where they are pushed closer than a map's walk reached | none in the tree | in the kernel: S5u's map holds 188 places of the wall |
 | W10 | the molecule's own shape | an arm 0.0103 bohr shorter, at the limit of its space | none in the tree | in the kernel: S4d's lone water rests there, and the arms' answer carries it to the pairs and the thirds |
+| W11 | the pairs' next space | 172 functions a molecule for 92, and what they still add | `KeptSpace.lean` | owed. On trial 63 pairs move by 0.11 kJ/mol rms, by the kind of contact and not by distance alone |
+| W12 | the pair's own form | a contact read to six powers, a far water's quadrupole and octupole | none in the tree | on trial: 287 numbers leave a fresh pair 0.09 kJ/mol rms, and the liquid's push 4 ± 5 MPa |
+| W13 | CCSD(T) in the wider space | what a higher method adds to a pair, with room for both waters | none in the tree | solved in the kernel by S4n: on 12 pairs the law's word is 0.059 kJ/mol rms off. The law's next edition takes it |
+| W14 | the near third's finer form | the field's slopes, a neighbour's finer moments, a second rate of contact | `Bodies.lean` | on trial: 748 numbers for 245 halve what a third misses, on 10,676 triples |
 
 ## 2. The waters
 

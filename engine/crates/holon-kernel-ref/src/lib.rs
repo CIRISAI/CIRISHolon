@@ -82,6 +82,9 @@ pub mod arms4;
 // S4l (kernel/briefs/LIMIT.md): the limit of a pair and the third in the three's functions, by squares.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod lim4;
+// S4n (kernel/briefs/NATURAL.md): the empty orbitals that second order fills, and the square of integrals over them.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod nat4;
 // S4t (kernel/briefs/THIRD.md): three molecules solved together, on S4e's integrals.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod triple4;

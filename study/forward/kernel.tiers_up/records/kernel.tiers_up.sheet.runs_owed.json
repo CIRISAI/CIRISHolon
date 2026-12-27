@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "question",
  "field": "nature",
- "found": "2026-12-26T05:42:17+00:00",
+ "found": "2026-12-27T14:35:13+00:00",
  "says": "Where do the kernel's own ice, water and steam stand with each other, and what do they conduct and hold, by its own walk?",
  "about": {
   "what": "model",
@@ -41,9 +41,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "6ed41fc080fe030e5bf2b5851df0ede1ddd8353f0721b8db4505964aede2d550"
+     "value": "ee25270b9ec2753912072eeca82db7a8875b558110bf000d90b7f9f751d76f4d"
     },
-    "at": "CIRISAI/CIRISHolon e75bbbca7c747e2998b0ce956405d89800409a83 engine/kernel/briefs/SHEET.md"
+    "at": "CIRISAI/CIRISHolon fbcb24808f5d3f0f862eab5f9ae3f490dc65c533 engine/kernel/briefs/SHEET.md"
    },
    "how": "the runs by name"
   }

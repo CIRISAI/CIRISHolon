@@ -3294,14 +3294,15 @@ function countedSheet(program) {
     numbers: [num("faults caught", caught, "faults", planted)], native: { id: "count5v.mjs faults" },
     use: { f8: ["test", "F8 asks for planted faults behind each equality; these are the counted sheet's."] } });
 
-  const [n, steps, side, more] = pick(text, /\| D0 the walk \| (\d+) molecules under law 5, ([\d,]+) steps: .*? are the unheard walk's; so are R1's side of ([\d.]+) Å over ([\d,]+) steps/, whose);
+  const [n, steps, side, more] = pick(text, /\| D0 the walk \| (\d+) molecules, ([\d,]+) steps: under law 5 .*?, under law 7 .*? are the unheard walk's; so are law 5's R1 at ([\d.]+) Å over ([\d,]+) steps/, whose);
   const [least, most, low, high] = pick(text, /cost ([\d.]+) to ([\d.]+) ms of processor a step of ([\d.]+) to ([\d.]+) ms/, whose);
   statement("counted.heard", { found, about: "the walks from which the cube's sheet is laid, heard while they are made",
     says: "What the nuclei's motion adds is heard in the same steps from which the cube's sheet is read, and the hearing " +
       `moves nothing: ${n} waters end ${steps} steps on the bytes of the walk that nobody hears, and so does a column of ice ` +
       `after ${more}.`,
-    when: "Rigid waters under law 5, one box between two walls and one column of ice of " + `${side} Å a side. It is a ` +
-      "comparison of bits over those two walks and not a proof. The count is of a walk's own motions, one molecule at a time.",
+    when: "Rigid waters in one box between two walls, under law 5 and under law 7, and one column of ice under law 5, " +
+      `${side} Å a side. It is a comparison of bits over those three walks and not a proof. The count is of a walk's own ` +
+      "motions, one molecule at a time.",
     grounds: [...run, own("control", "counted.plants"), own("mentions", "motion.counts", "the count itself")],
     wrong_if: "node count5v.mjs test --module, run again, ends the heard walk on other bytes than the unheard one's.",
     numbers: [num("steps heard, the box", steps.replace(",", ""), "steps"), num("steps heard, the ice", more.replace(",", ""), "steps"),
@@ -3328,8 +3329,8 @@ function countedSheet(program) {
   statement("counted.runs_owed", { found, kind: "question", about: "the cube's own water with its nuclei's motion held in counts",
     says: "How much lighter is the kernel's water, and how much sooner does it boil and melt, once the motion of its nuclei is held " +
       "in counts at every place its sheet is laid from?",
-    when: "The runs are due under the law that every molecule answers in, near and far. The short trial that ran the line from end to " +
-      "end is no reading of water. The structure's own answer to the count is not in it.",
+    when: "The runs are due under law 7, in which every molecule answers, near and far. The two short trials that ran the line from " +
+      "end to end are no reading of water. The structure's own answer to the count is not in it.",
     grounds: [own("rests_on", "counted.known", "the program on a known answer"), own("rests_on", "counted.heard", "the ear"),
       own("mentions", "sheet.runs_owed", "the same runs, for the classical sheet"), file("source", kernel("briefs/COUNTED.md"), "the runs by name")],
     wrong_if: "A record holds the counted sheet of the kernel's own water with its errors.",

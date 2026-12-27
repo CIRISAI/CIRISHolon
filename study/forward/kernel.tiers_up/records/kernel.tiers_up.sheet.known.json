@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-26T05:42:17+00:00",
+ "found": "2026-12-27T14:35:13+00:00",
  "says": "From the exact readings of a declared water the program gives its boiling line back: the pressure within 0.30%, the vapour within 0.41%, the liquid within 0.044% and the heat of boiling within 0.17%.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "68ce8c6019d1e1f69e4cf3ce9175b4ce217bdfd58f7a5f40c163b8b909695b2f"
+     "value": "a2bcc0f4aef0c366f49b1eb398ef4ccdc6e84e734f393af81290d293e90e3da5"
     },
-    "at": "CIRISAI/CIRISHolon e75bbbca7c747e2998b0ce956405d89800409a83 engine/kernel/S5V_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon fbcb24808f5d3f0f862eab5f9ae3f490dc65c533 engine/kernel/S5V_RESULTS.md"
    },
    "how": "the record of the gates' readings"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "e45f653fe0b78eef0d2f4a51e76068509740f49645c3c098f12dbf34dd761f6f"
     },
-    "at": "CIRISAI/CIRISHolon e75bbbca7c747e2998b0ce956405d89800409a83 engine/kernel/kernel_s5v.wasm"
+    "at": "CIRISAI/CIRISHolon fbcb24808f5d3f0f862eab5f9ae3f490dc65c533 engine/kernel/kernel_s5v.wasm"
    },
    "how": "the module that was read"
   },

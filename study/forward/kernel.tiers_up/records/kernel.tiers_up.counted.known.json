@@ -6,13 +6,13 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-26T16:47:33+00:00",
- "says": "From rows whose answer is declared the program gives the added push back within 0.00000000056 MPa and the added energy within 0.0000000000086 kJ/mol. It finds the place where ice and liquid balance 18.3 K under the classical one, where the declared functions cross, within 0.0000000000066 K.",
+ "found": "2026-12-27T14:35:13+00:00",
+ "says": "From rows whose answer is declared the program gives the added push back within 0.00000000056 MPa and the added energy within 0.0000000000085 kJ/mol. It finds the place where ice and liquid balance 18.3 K under the classical one, where the declared functions cross, within 0.0000000000066 K.",
  "about": {
   "what": "model",
   "name": "the program that moves the cube's sheet by the nuclei's motion, on an answer that is known"
  },
- "when": "With a scatter of 0.3% and one wild row, ten sets come back within 0.27 MPa and 0.006 kJ/mol, root mean square. The rows are drawn from functions of the program's own form, so the test holds the arithmetic and not the form. Unreviewed: no review of this statement is on record.",
+ "when": "With a scatter of 0.3% and one wild row, ten sets come back within 0.83 MPa and 0.029 kJ/mol, root mean square. The rows are drawn from functions of the program's own form, so the test holds the arithmetic and not the form. Unreviewed: no review of this statement is on record.",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "601a5df2d2afb55353580026e90f54995afbb1b66c0c7a597388fe15f95dd5e3"
+     "value": "411777e7dc7edbd13cdc95d76986ad679d40e33b6469d5a006d84f272d8b14a5"
     },
-    "at": "CIRISAI/CIRISHolon 16f3970530ab38edc4dc520c0b94f3136667a97c engine/kernel/COUNTED_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon fbcb24808f5d3f0f862eab5f9ae3f490dc65c533 engine/kernel/COUNTED_RESULTS.md"
    },
    "how": "the record of the tests' readings"
   },
@@ -31,9 +31,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "5e4b5da22d661c94d8ab48c68b14aaae45ca2663b2ef61db9bfae32b531a68dd"
+     "value": "bac912f96cdf8b3889ce4489a16a20cfd02e474538c172af82a2cb1103e2093b"
     },
-    "at": "CIRISAI/CIRISHolon 16f3970530ab38edc4dc520c0b94f3136667a97c engine/kernel/count5v.mjs"
+    "at": "CIRISAI/CIRISHolon fbcb24808f5d3f0f862eab5f9ae3f490dc65c533 engine/kernel/count5v.mjs"
    },
    "how": "the program that forms the two functions and runs the tests"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "a6e86f76801e9c387e2b4d856e752ae1729117ebab1511d2fc26103ccd419986"
     },
-    "at": "CIRISAI/CIRISHolon 16f3970530ab38edc4dc520c0b94f3136667a97c engine/kernel/hear5v.mjs"
+    "at": "CIRISAI/CIRISHolon fbcb24808f5d3f0f862eab5f9ae3f490dc65c533 engine/kernel/hear5v.mjs"
    },
    "how": "the ear of a run"
   },
@@ -59,12 +59,12 @@
  "numbers": [
   {
    "name": "the push given back, with the scatter",
-   "value": "0.27",
+   "value": "0.83",
    "unit": "MPa rms"
   },
   {
    "name": "the energy given back, with the scatter",
-   "value": "0.006",
+   "value": "0.029",
    "unit": "kJ/mol rms"
   },
   {

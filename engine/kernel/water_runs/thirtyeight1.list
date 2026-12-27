@@ -1,0 +1,11 @@
+node water_runs/step/k/walk5s.mjs x300_1 300 75 3.35 --tau 2.5 --wasm water_runs/step/k/count7.wasm --out water_runs/step/out
+node water_runs/step/k/walk5s.mjs x300_2 300 75 3.70 --tau 2.5 --wasm water_runs/step/k/count7.wasm --out water_runs/step/out
+node water_runs/step/k/walk5s.mjs x300_3 300 75 4.05 --tau 2.5 --wasm water_runs/step/k/count7.wasm --out water_runs/step/out
+node water_runs/step/k/walk5s.mjs x300_4 300 75 4.40 --tau 2.5 --wasm water_runs/step/k/count7.wasm --out water_runs/step/out
+node water_runs/step/k/walk5s.mjs x300_5 300 75 4.75 --tau 2.5 --wasm water_runs/step/k/count7.wasm --out water_runs/step/out
+node water_runs/step/k/walk5s.mjs x300_6 300 75 5.10 --tau 2.5 --wasm water_runs/step/k/count7.wasm --out water_runs/step/out
+node water_runs/step/k/walk5s.mjs x300_7 300 75 5.45 --tau 2.5 --wasm water_runs/step/k/count7.wasm --out water_runs/step/out
+node water_runs/step/k/walk5s.mjs x300_8 300 75 5.80 --tau 2.5 --wasm water_runs/step/k/count7.wasm --out water_runs/step/out
+nice -n 19 node run4l.mjs thirds 1/3 --places water_runs/triples_m.json --runs water_runs/triples_m
+nice -n 19 node run4l.mjs thirds 2/3 --places water_runs/triples_m.json --runs water_runs/triples_m
+nice -n 19 node run4l.mjs thirds 3/3 --places water_runs/triples_m.json --runs water_runs/triples_m

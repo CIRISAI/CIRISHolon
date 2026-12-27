@@ -38,6 +38,15 @@
 //! S5y (`engine/kernel/briefs/GROWN.md`, B5) is here at the same two places: the pass takes the row of kind 7 where
 //! kind 6 stands under law 2, and `table_refused` reads its rules. The rest of it is the child modules [`poly5`] and
 //! [`fit5y`].
+//!
+//! S5z (`engine/kernel/briefs/THIRD.md`, B7) is here at three places: the pass keeps the pairs the third water's term
+//! reads and runs the term after the walls, `table_refused` reads the rules of its row, and the ledger's row takes
+//! what the In and the Out pairs change of it. The rest of it is the child modules [`sum5`] and [`fit5z`].
+//!
+//! S5o (`engine/kernel/briefs/LOOKS.md`, B2 to B4) is here at four places: the pass weighs a pair by its oxygens'
+//! distance and the third water whole where `split` is 1, the step takes its pass from its place in the beat and
+//! reads the level of the look it leaves, a frame's steps are counted, and a scene or a frame laid ends the beat. The
+//! rest of it is the child module [`look5`].
 
 use crate::nucleus3::fnv_bytes;
 use holon_chem::scalar::{Dd, Scalar};
@@ -49,6 +58,9 @@ pub mod phase;
 // S5f (kernel/briefs/FLOW.md): mass, energy and momentum moved between composites as whole numbers, each
 // composite's state read through `phase`. It reads none of the fields below.
 pub mod flow;
+// S5h (kernel/briefs/CELLS.md, B2 to B8): the beat on that flow, its looks and its fold. It reads none of the fields
+// below.
+pub mod beat5;
 // S5k (kernel/briefs/BENCH.md): the bench on the window's molecules. A child module, so that it reads and writes
 // the fields below as `k_*` reads and writes the kernel's memory. No function of the step is changed by it.
 pub mod bench;
@@ -69,6 +81,33 @@ pub mod fit5y;
 // S5y (kernel/briefs/GROWN.md): the contact's function, a term on a pair of molecules, its row and its calls. A child
 // module, as the crossing is.
 pub mod poly5;
+// S5n (kernel/briefs/COUNT.md): the walk's own motions heard and counted. A child module, as the bench is. It writes
+// none of the fields below but its own.
+pub mod count5;
+// S5v (kernel/briefs/SHEET.md, B2): the book of the push along z after each of the bench's steps. A child module, as
+// the bench is.
+pub mod press;
+// S5v (kernel/briefs/SHEET.md, B6 to B8): the water of the cube's sheet and its laying. It reads none of the fields
+// below.
+pub mod fluid5v;
+// S5z (kernel/briefs/THIRD.md, B6): the fit of the third water's term from the map of solved triples. It reads none
+// of the fields below.
+pub mod fit5z;
+// S5z (kernel/briefs/THIRD.md): what a third water adds, a term on the sums a molecule gathers, its row and its calls.
+// A child module, as the contact's function is.
+pub mod sum5;
+// S5j (kernel/briefs/JOINED.md): law 5's head, the negative charge's seat, the field's cloud, the far pull and its
+// sheets. A child module, as the third water's term is.
+pub mod seat5;
+// S5u (kernel/briefs/WHOLE.md, B2, B3, B9 and B10): the fits of law 6 from both maps, its record, its laying and the
+// doubt of a walked liquid's energy and push. Its state stands beside the Mirror, whose fields it reads and writes.
+pub mod fit5u;
+// S5u (kernel/briefs/WHOLE.md, B4 to B8 and B11): law 6's pass but for its pairs' function and far pull. A child module,
+// as law 5's seat is.
+pub mod whole5;
+// S5o (kernel/briefs/LOOKS.md): the three parts of the force, each with a clock of its own, read from three looks at
+// its power. A child module, as the bench is.
+pub mod look5;
 // S5w (Amendment 26): the window on the folded cube. A child module, so that it reads and writes the fields
 // below as `$m_walk_*` reads and writes the kernel's memory.
 mod walk;
@@ -1062,6 +1101,10 @@ struct Law {
     cross: Option<Box<cross::Served>>,
     /// Kind 7: its row and its numbers (GROWN.md, B5).
     poly: Option<Box<poly5::Served>>,
+    /// Kind 8: its row and its table (THIRD.md, B7).
+    third: Option<Box<sum5::Served>>,
+    /// Law 5's: kind 1's lines, the seat's weight and the far pull (JOINED.md, B4 to B6).
+    joined: seat5::Pass,
 }
 
 /// SPEC_S5 sections 2 to 7 in Rust.
@@ -1179,6 +1222,21 @@ pub struct Mirror {
     /// The words of the contact's function, its table, its fit's constants and work, and the map of solved pairs
     /// (`engine/kernel/briefs/GROWN.md`, B2).
     pub poly: poly5::Poly,
+    /// The count's words, sums, cosines, shares and kept readings (`engine/kernel/briefs/COUNT.md`, B2).
+    pub count: count5::Count,
+    /// The book of the push along `z` (`engine/kernel/briefs/SHEET.md`, B2). No step reads it.
+    pub press: press::Press,
+    /// The words of the third water's term, its row, its table, its fit's constants and work, the map of solved
+    /// triples and the run's regions (`engine/kernel/briefs/THIRD.md`, B1).
+    pub sum: sum5::Sum,
+    /// Law 5's words, its two rows, the sheets' table and grid (`engine/kernel/briefs/JOINED.md`, B2 to B6). All are
+    /// empty in every earlier tier, and then the pass is its own.
+    pub joined: seat5::Joined,
+    /// Law 6's form where it stands (`engine/kernel/briefs/WHOLE.md`); none under every earlier law.
+    pub whole: whole5::Whole,
+    /// The looks, the weights of a pass and the beat (`engine/kernel/briefs/LOOKS.md`, B1). `m` and `split` are 0 in
+    /// every earlier tier, and then the pass and the step are its own.
+    pub look: look5::Look,
 }
 
 /// The referee's readings of Amendment 21 item 8.
@@ -1412,6 +1470,12 @@ impl Mirror {
             laws: law::Laws::new(),
             cross: cross::Cross::new(),
             poly: poly5::Poly::default(),
+            count: count5::Count::default(),
+            press: press::Press::default(),
+            sum: sum5::Sum::default(),
+            joined: seat5::Joined::default(),
+            whole: whole5::Whole::default(),
+            look: look5::Look::new(),
             inlist: vec![false; N_CAP * N_CAP],
             listed_at: vec![[0.0; 3]; N_CAP],
             report: Report::default(),
@@ -1541,7 +1605,8 @@ impl Mirror {
 
     /// `m_init`'s table refusal: not exactly one row of each kind 1 to 4, COULOMB_SF's `p1` and LJ_SF's `p2`
     /// differing, a row of kind 5 that fails a rule of LAW.md's B5 item 2, a row of kind 6 that fails one of
-    /// CROSSING.md's, or a row of kind 7 that fails one of GROWN.md's. A row of another kind is ignored.
+    /// CROSSING.md's, a row of kind 7 or 8 that fails one of GROWN.md's or THIRD.md's, or one of law 5's that fails
+    /// JOINED.md's. A row of another kind is ignored.
     fn table_refused(&self) -> bool {
         let rows: Vec<TermRow> = (0..8).map(|i| self.term_row(i)).collect();
         for kind in [COULOMB_SF, LJ_SF, WALL, BATH] {
@@ -1552,7 +1617,11 @@ impl Mirror {
         self.row_of(COULOMB_SF).p[1] != self.row_of(LJ_SF).p[2]
             || self.seam_rows_bad()
             || self.cross_rows_bad()
-            || self.poly_rows_bad()
+            || match self.whole.form {
+                // law 6 has rules of its own for the rows of kinds 7 to 10 (`whole5.rs`)
+                Some(_) => self.whole_rows_bad(),
+                None => self.sum_rows_bad() || self.joined_rows_bad(),
+            }
     }
 
     /// A row applies to a site pair iff `{ta, tb}` is `{sa, sb}` unordered, or both are -1.
@@ -1590,6 +1659,8 @@ impl Mirror {
             seam: self.seam_slots(),
             cross: self.crossing(),
             poly: self.grown(),
+            third: self.third(),
+            joined: self.joins(),
         }
     }
 
@@ -1648,6 +1719,8 @@ impl Mirror {
         self.mesh = MeshRead::new();
         // walk5 @932 goes with the header; `$WALK5`, `$GEN5` and the bank are not S5 regions and stay
         self.walk.boot();
+        // S5o: a new scene has no beat, and the law's own step
+        self.clears_look();
         // every S5 region but the tables (CONST5, SCENE0, SCENE1, MOLTYPE5)
         for s in 0..3 * N_CAP {
             self.r5[s] = [0.0; 3];
@@ -1885,6 +1958,7 @@ impl Mirror {
 
     /// `m_set_frame(cx, cy, cz, half)`: the box; `framed5 <- 1`; `mode5 <- 1`; `bath_on5 <- 0`.
     pub fn m_set_frame(&mut self, cx: f64, cy: f64, cz: f64, half: f64) {
+        self.frames_look();
         self.fc = [cx, cy, cz];
         self.fhalf = half;
         self.framed5 = 1;
@@ -1906,6 +1980,7 @@ impl Mirror {
 
     /// `m_use_alloc()`: `framed5 <- 1`; `mode5 <- 2`; `bath_on5 <- 0`.
     pub fn m_use_alloc(&mut self) {
+        self.frames_look();
         self.framed5 = 1;
         self.mode5 = 2;
         self.bath_on5 = 0;
@@ -2454,7 +2529,6 @@ impl Mirror {
         for s in 0..3 * N_CAP {
             self.f5[s] = [0.0; 3];
         }
-        self.epot5 = 0.0;
         let (mut pe_in, mut pe_out, mut nio) = (0.0f64, 0.0f64, 0i32);
         let mut asum_step = 0.0f64;
         for d in self.deg5.iter_mut() {
@@ -2507,6 +2581,26 @@ impl Mirror {
         let rc2 = rc * rc;
         let l = self.side5;
         let r_mol2 = r_mol * r_mol;
+        // kind 8 (THIRD.md, B7): the pairs its run reads, kept in the pass's order
+        let mut kept = std::mem::take(&mut self.sum.work);
+        let third_cut2 = match law.third.as_deref() {
+            Some(t) => {
+                kept.open(n);
+                t.p[5] * t.p[5]
+            }
+            None => 0.0,
+        };
+        // S5o: the weights of the three parts where the pass is split; none and S5z's lines where it is not
+        let weights = self.weights();
+        let has_third = weights.map_or(true, |w| w.w3 != 0.0);
+        let stands = self.epot5;
+        self.epot5 = 0.0;
+        // law 5 (`seat5.rs`, 7): every molecule's seat (Å), where its row stands
+        let mut held_at = vec![[0.0f64; 3]; 0];
+        if let Some(w) = law.joined.w {
+            let of = |m: usize| [self.r5[3 * m], self.r5[3 * m + 1], self.r5[3 * m + 2]];
+            held_at = (0..n).map(|m| seat5::seat(&of(m), w)).collect();
+        }
         for i in 0..n {
             for j in i + 1..n {
                 let o = sub(self.r5[3 * i], self.r5[3 * j]);
@@ -2558,11 +2652,31 @@ impl Mirror {
                     }
                 }
                 let (ns_i, ns_j) = (self.nsites(i), self.nsites(j));
+                // a pair whose oxygens stand inside the cut; without the row the cut is 0
+                if has_third && dot(oo, oo) < third_cut2 && (ns_i, ns_j) == (3, 3) {
+                    let p1 = law.third.as_deref().map_or(0.0, |t| t.p[1]);
+                    let moved = match kind {
+                        PairKind::In => 4,
+                        PairKind::Out => 8,
+                        _ => 0,
+                    };
+                    kept.keep(i, j, [shift[0] * p1, shift[1] * p1], moved);
+                }
+                // S5o: the pair's weight; at 0 it is not made. Its sizes are summed from 0.0 and weighed after it
+                let share = weights.map(|w| w.of(dot(oo, oo)));
+                if share.is_some_and(|s| s.w == 0.0) {
+                    continue;
+                }
+                let held = asum_step;
+                if share.is_some() {
+                    asum_step = 0.0;
+                }
                 let mut u = 0.0f64;
                 let mut fi = [[0.0f64; 3]; 3];
                 let mut fj = [[0.0f64; 3]; 3];
                 let mut near2 = f64::INFINITY; // the probe's: the pair's smallest site-site distance, squared
                 let (mut a_pair, mut g_pair) = (0.0f64, 0.0f64); // item 6's `a` and `G`
+                let seated = law.joined.w.filter(|_| (ns_i, ns_j) == (3, 3));
                 for a in 0..ns_i {
                     for b in 0..ns_j {
                         let ra = self.r5[3 * i + a];
@@ -2579,7 +2693,9 @@ impl Mirror {
                         let inv = 1.0 / rs;
                         let r = r2 * inv;
                         let (mut e, mut k) = (0.0f64, 0.0f64);
-                        if law.coul[a][b] {
+                        if law.coul[a][b] && law.joined.field.cloud && !(seated.is_some() && (a == 0 || b == 0)) {
+                            (e, k) = law.joined.field.at(law.qq[a][b], r2);
+                        } else if law.coul[a][b] && !(seated.is_some() && (a == 0 || b == 0)) {
                             let qq = law.qq[a][b];
                             e = qq * ((inv - (1.0 / rc)) + ((r - rc) / rc2));
                             k = (qq * inv) * ((inv * inv) - (1.0 / rc2));
@@ -2616,6 +2732,19 @@ impl Mirror {
                         }
                     }
                 }
+                // law 5: the seats' five site pairs (`seat5.rs`, 7)
+                if let Some(w) = seated.filter(|_| law.coul[0][0]) {
+                    let sites = |m: usize| [self.r5[3 * m], self.r5[3 * m + 1], self.r5[3 * m + 2]];
+                    let (ri, rj, sh) = (sites(i), sites(j), [shift[0], shift[1]]);
+                    let (si, sj) = (&held_at[i], &held_at[j]);
+                    let f = &law.joined.field;
+                    let (e, size) = seat5::seats(f, w, &law.qq, (&ri, si), (&rj, sj), sh, out, &mut fi, &mut fj);
+                    if !out {
+                        self.epot5 = self.epot5 + e;
+                        asum_step = asum_step + size;
+                    }
+                    u = u + e;
+                }
                 // kind 6 (CROSSING.md, B5 item 1): the pair's crossing, after its site pairs and before its energy is
                 // booked, on two molecules of three sites
                 if let Some(x) = law.cross.as_deref().filter(|_| (ns_i, ns_j) == (3, 3)) {
@@ -2638,6 +2767,23 @@ impl Mirror {
                         asum_step = asum_step + size;
                     }
                     u = u + e;
+                }
+                // kind 9 (`seat5.rs`, 8): the far pull between the oxygens
+                if let Some(p) = law.joined.pull.filter(|p| dot(oo, oo) < p.cut2 && (ns_i, ns_j) == (3, 3)) {
+                    let (e, k) = p.at(dot(oo, oo));
+                    if !out {
+                        self.epot5 = self.epot5 + e;
+                        for c in 0..3 {
+                            fi[0][c] = fi[0][c] + (k * oo[c]);
+                            fj[0][c] = fj[0][c] - (k * oo[c]);
+                        }
+                        asum_step = asum_step + (((k * oo[0]).abs() + (k * oo[1]).abs()) + (k * oo[2]).abs());
+                    }
+                    u = u + e;
+                }
+                if let Some(s) = share {
+                    let slope = s.weigh(u, oo, &mut fi, &mut fj);
+                    asum_step = (held + (s.w * asum_step)) + slope;
                 }
                 match kind {
                     PairKind::Out => {
@@ -2754,6 +2900,7 @@ impl Mirror {
             } else {
                 0.0
             };
+            let push = weights.map_or(push, |w| push * w.wn);
             if push != 0.0 {
                 pushed = true;
                 for k in 0..ns {
@@ -2763,6 +2910,47 @@ impl Mirror {
         }
         if pushed {
             self.report.wall_passes += 1;
+        }
+        // law 5's sheets (`seat5.rs`, 9), a part of the far pairs' force
+        let wf = weights.map(|w| w.wf);
+        if law.joined.pull.is_some() && self.scene5 == bench::SCENE_COLUMN && wf != Some(0.0) {
+            let (e, size) = self.sheets(wf);
+            self.epot5 = self.epot5 + e;
+            asum_step = asum_step + size;
+        }
+        // law 6 (`whole5.rs`, 11): the rest of its force
+        if self.whole.form.is_some() {
+            let (e, size) = self.whole_pass(weights.map_or(1.0, |w| w.wn), weights.map_or(1.0, |w| w.wf));
+            self.epot5 = self.epot5 + e;
+            asum_step = asum_step + size;
+        }
+        // kind 8: the term over the pairs kept; what the In and the Out pairs change of it is the ledger's
+        let mut third_moved = None;
+        if let Some(t) = law.third.as_deref().filter(|_| has_third) {
+            // S5o: the term's own forces on cleared sites, `0 - (g unit)`, so that a weight takes them alone. The
+            // bits are those of `F5 - ((g unit) w3)`, for no word of F5 is -0
+            let before = weights.map(|w| (w.w3, std::mem::replace(&mut self.f5, vec![[0.0; 3]; 3 * N_CAP])));
+            let r = self.third_run(t, &mut kept);
+            self.epot5 = self.epot5 + r.e;
+            let mut size = r.size;
+            if let Some((w3, f)) = before {
+                let own = std::mem::replace(&mut self.f5, f);
+                for s in 0..3 * n {
+                    for c in 0..3 {
+                        self.f5[s][c] = self.f5[s][c] + (own[s][c] * w3);
+                    }
+                }
+                size = r.size * w3;
+            }
+            asum_step = asum_step + size;
+            third_moved = Some(r.moved);
+        }
+        self.sum.work = kept;
+        // S5o: a pass that leaves a part out leaves the potential as it stood
+        // (law 6 has no third part: its near and its far one are the whole)
+        let six = self.whole.form.is_some();
+        if weights.is_some_and(|w| !(w.whole() || (six && w.wn != 0.0 && w.wf != 0.0))) {
+            self.epot5 = stands;
         }
         if track && self.rule5 >= 2 {
             for m in 0..n {
@@ -2774,9 +2962,13 @@ impl Mirror {
             self.mesh.reach_passes += 1;
         }
         if framed {
-            self.work5 = self.work5 + (pe_in - pe_out);
+            let moved = match third_moved {
+                Some(x) => (pe_in - pe_out) + x,
+                None => pe_in - pe_out,
+            };
+            self.work5 = self.work5 + moved;
             if nio > 0 {
-                self.post(3, pe_in - pe_out, nio as f64);
+                self.post(3, moved, nio as f64);
                 if track {
                     self.rr.b_3 = self.rr.b_3 + (((64 + nio) as f64) * row_a);
                 }
@@ -2872,6 +3064,8 @@ impl Mirror {
         let n = self.n5;
         // rules 1 and 2 under a frame (Amendment 18 item 2): the hand-over is in step 4
         let ruled = self.framed5 != 0 && self.rule5 != 0;
+        // S5o: whether this step leaves a common look
+        let common = self.leaves_look();
         // 1.
         if self.framed5 != 0 && !ruled {
             self.refresh();
@@ -2983,10 +3177,11 @@ impl Mirror {
                 self.rr.b_k = self.rr.b_k + ((4096.0 * (kpre + self.ekin5)) + (2.0 * self.epot5.abs()));
             }
         }
-        let asum_step = self.forces();
+        let asum_step = self.beat_pass();
         self.asum5 = self.asum5 + (dt * asum_step);
         self.ekin5 = self.ekin();
         self.ekmean5 = self.ekmean();
+        self.reads_level(common);
         self.etest5 = self.epot5 + self.ekmean5;
         self.elf5 = self.epot5 + (0.5 * (self.kb5 + self.ekin5));
         self.bsum5 = self.bsum5 + (bsum_step / dt);
@@ -3110,7 +3305,7 @@ impl Mirror {
             return 0;
         }
         for _ in 0..nf {
-            for _ in 0..FSUB5 {
+            for _ in 0..self.frame_steps() {
                 self.step(self.dt5);
             }
             self.close();

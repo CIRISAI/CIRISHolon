@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "kernel.tiers_up.use.f12.joined.seat",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "kernel.tiers_up.joined.seat"
+ },
+ "task": "CIRISHolon GANTT.md F12: reconcile the scorecard, campaigns and evidence (CAMPAIGNS.md item 28 and the milestone of the water cube)",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "Why the kernel can seat a charge off the atoms and keep its step."
+}

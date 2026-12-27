@@ -1,0 +1,15 @@
+the module with no fault has J5 red, and no fault is caught by them
+CAUGHT seat_on_the_other_side: red J0
+CAUGHT w_for_2w: red J0
+CAUGHT push_left_on_the_seat: red J0
+CAUGHT walls_at_the_seat: red J0,J4
+CAUGHT oxygens_field_in_a_fit: red J0,J4
+CAUGHT the_8_left_in_the_fit: red J0,J4
+CAUGHT one_text_left_shifted: red J0
+CAUGHT 5_25_made_5: red J0
+CAUGHT own_without_its_pairs: red J0
+CAUGHT far_pulls_sign: red J0
+CAUGHT sheets_own_molecule_left_out: red J0
+CAUGHT sheet_at_the_near_clock: red J0
+caught by one test alone: J0 9
+S5j plants: 12/12

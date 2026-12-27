@@ -1,0 +1,109 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.whole.ice",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T05:59:03+00:00",
+ "says": "At 240 K the ice of the kernel's sixth law stands through 50 ps, at 0.941 g/cm³. Real ice has 0.92. The ice of the law before it melted there.",
+ "about": {
+  "what": "model",
+  "name": "ice of the kernel's own water at 240 K, under the sixth law"
+ },
+ "when": "Each molecule is rigid and of the solve's own shape, and the nuclei are classical. The column has 600 molecules and two free ends, and it is one walk. It is bound by 53.56 kJ/mol a molecule. No melting point is read. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "04e19e9a44ec8d65e0fdd2cc34d68abc0ecff0399f33cecdd70a521f398a0620"
+    },
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/s5u_runs/out/ice240.txt"
+   },
+   "how": "the column"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "809a7c66b40bf0485b80f80c3cde3bec3602ab02235b01d70c5bd7a92a873318"
+    },
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/S5U_RESULTS.md"
+   },
+   "how": "the record of the tier"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a9cc4354ec9bad1e942fabb10525c97e79c2c4c5da027d71df27ea62ad54a015"
+    },
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/grow5u.mjs"
+   },
+   "how": "the program that ran it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "79950139b21c4c1eb0d79cc9692df44ad2665f3504026668899993f773f35807"
+    },
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/kernel_s5u.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.whole.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.whole.fit"
+   }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.joined.ice_melts"
+   },
+   "how": "the ice of the law before it"
+  }
+ ],
+ "wrong_if": "grow5u.mjs --slab --ice, run again on these bytes, melts at 240 K within 50 ps.",
+ "numbers": [
+  {
+   "name": "density",
+   "value": "0.941",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "its error",
+   "value": "0.001",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real ice's density",
+   "value": "0.920",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "energy",
+   "value": "-53.56",
+   "unit": "kJ/mol a molecule"
+  }
+ ],
+ "native": {
+  "id": "WHOLE.md, FU4",
+  "label": "the ice at 240 K"
+ }
+}

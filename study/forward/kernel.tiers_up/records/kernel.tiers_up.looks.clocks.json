@@ -1,0 +1,109 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.looks.clocks",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T07:51:51+00:00",
+ "says": "The kernel reads from its own walk how long each part of its water's force can wait. With the third water in the law the far pairs push every 10 fs, and the near pairs and the third water every 3.33 fs.",
+ "about": {
+  "what": "model",
+  "name": "how long each part of the force between the kernel's waters can wait"
+ },
+ "when": "600 molecules near 300 K, 1,600 looks at 1.25 fs. The near pairs stand within 4.5 to 5.5 Å. A part's third look says what a longer step loses, and a clock is the longest that keeps it under two bars, a sixth and a sixteenth of kT over the root of the molecules' number. The bars were read on walks. Under pairs alone the clocks are 10 and 5 fs. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "74f8adea1c7ae8e26de634f4306f84c048ee43cc818348dc1269bc506edb25fc"
+    },
+    "at": "CIRISAI/CIRISHolon 0ae7dacbdd33ab509dc9ad7884493bff54de2fe7 engine/kernel/looks5o.json"
+   },
+   "how": "the third looks and the clocks, a line a law"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2613cb415f2b250a563a8d98a4b460c36f7dbfd1461dab21b956c2b028d3192f"
+    },
+    "at": "CIRISAI/CIRISHolon 0ae7dacbdd33ab509dc9ad7884493bff54de2fe7 engine/kernel/look5o.mjs"
+   },
+   "how": "the program that reads them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c68db594e86017a7f1c28b80ad112b447efff5f838d179adb4088b6bd3c9e023"
+    },
+    "at": "CIRISAI/CIRISHolon 0ae7dacbdd33ab509dc9ad7884493bff54de2fe7 engine/kernel/kernel_s5o.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.looks.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.looks.third"
+   },
+   "how": "what three looks say"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.trio.fit"
+   },
+   "how": "the law that walks"
+  }
+ ],
+ "wrong_if": "look5o.mjs, run again on these bytes, sets other clocks, or a walk at these heats by more than the gate's bar.",
+ "numbers": [
+  {
+   "name": "the far pairs' clock",
+   "value": "10",
+   "unit": "fs"
+  },
+  {
+   "name": "the near pairs' and the third's",
+   "value": "3.33",
+   "unit": "fs"
+  },
+  {
+   "name": "the near pairs' third look at 5 fs",
+   "value": "20.72",
+   "unit": "J/mol a molecule"
+  },
+  {
+   "name": "the far pairs' at 5 fs",
+   "value": "0.4604",
+   "unit": "J/mol a molecule"
+  },
+  {
+   "name": "the third water's at 5 fs",
+   "value": "14.19",
+   "unit": "J/mol a molecule"
+  },
+  {
+   "name": "kT over the root of the number",
+   "value": "104.6",
+   "unit": "J/mol a molecule"
+  }
+ ],
+ "native": {
+  "id": "LOOKS.md, B5 and B6",
+  "label": "the looks and the pick"
+ }
+}

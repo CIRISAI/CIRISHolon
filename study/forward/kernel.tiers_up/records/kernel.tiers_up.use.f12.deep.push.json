@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "kernel.tiers_up.use.f12.deep.push",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "kernel.tiers_up.deep.push"
+ },
+ "task": "CIRISHolon GANTT.md F12: reconcile the scorecard, campaigns and evidence (CAMPAIGNS.md item 28 and the milestone of the water cube)",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "limit",
+ "why": "The cube's law holds its far third at a strength that its next edition lowers."
+}

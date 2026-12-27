@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.whole.whole.ice.qualifies.ice_melts",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.whole.ice"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.joined.ice_melts"
+ },
+ "because": "The same lattice at the same temperature stands under the next law."
+}

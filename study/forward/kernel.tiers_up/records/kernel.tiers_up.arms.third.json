@@ -1,0 +1,120 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.arms.third",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T17:19:53+00:00",
+ "says": "Three waters hold what no pair of them shows, and their arms add 0.155 of it again.",
+ "about": {
+  "what": "model",
+  "name": "what the arms of three waters answer past their pairs"
+ },
+ "when": "It is a mean share over 60 triples of the joined law's own walk, solved by second order with nothing borrowed. 0.12 kJ/mol is left of 0.46, root mean square, so one triple can stand off the share by that. Four of them are solved by coupled cluster too, which keeps 0.86 of second order's answer. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cfd008ed86692f4ddd3e1596e6b310418f07944fab25bc19cf4f5eb9b40d3bf7"
+    },
+    "at": "CIRISAI/CIRISHolon 45d3919e960160b8239205119e0aa432edfb928a engine/kernel/S4D_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "174b40dca48d72e410b39384050efd6adf3b03bb5d96a714c888e38c0640602d"
+    },
+    "at": "CIRISAI/CIRISHolon 45d3919e960160b8239205119e0aa432edfb928a engine/kernel/run4d.mjs"
+   },
+   "how": "the program that solves and prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5d54c180f8e7e16903f2417f6f477de6d64accf73d2fbf58a45efe758b464c0b"
+    },
+    "at": "CIRISAI/CIRISHolon 45d3919e960160b8239205119e0aa432edfb928a engine/kernel/arms4d.json"
+   },
+   "how": "the function, the shares and the held water, formed from the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "79faea1d96143b85f8909d0c40ab69765144801c5f89a0a7fa779111dd14ee97"
+    },
+    "at": "CIRISAI/CIRISHolon 45d3919e960160b8239205119e0aa432edfb928a engine/kernel/kernel_s4d.wasm"
+   },
+   "how": "the module that finds the counts"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.arms.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.third.always"
+   },
+   "how": "no reading of the pairs gives it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.limit.third"
+   },
+   "how": "the solve with nothing borrowed"
+  }
+ ],
+ "wrong_if": "run4d.mjs form, run again on these solves and bytes, reads another share.",
+ "numbers": [
+  {
+   "name": "the arms' share of a third",
+   "value": "0.155",
+   "unit": "1"
+  },
+  {
+   "name": "the same by second order",
+   "value": "0.180",
+   "unit": "1"
+  },
+  {
+   "name": "left",
+   "value": "0.12",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the answers themselves",
+   "value": "0.46",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "coupled cluster's part of second order's",
+   "value": "0.86",
+   "unit": "1"
+  },
+  {
+   "name": "triples",
+   "value": "60",
+   "unit": "triples"
+  }
+ ],
+ "native": {
+  "id": "ARMS.md, FV4",
+  "label": "the third's share"
+ }
+}

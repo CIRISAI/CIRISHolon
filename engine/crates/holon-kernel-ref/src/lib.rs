@@ -46,12 +46,48 @@ pub mod water5x;
 // S5y's scripts on the function of a hydrogen's contact, water5::poly5 (kernel/briefs/GROWN.md, B8).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod water5y;
+// S5n's scripts on the count of the walk's own motions, water5::count5 (kernel/briefs/COUNT.md, B9).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod water5n;
+// S5v's scripts on the book of the push and on the flow's six numbers, water5::press and water5::flow
+// (kernel/briefs/SHEET.md, B4).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod water5v;
+// S5h's scripts on the beat of the flow, water5::beat5 (kernel/briefs/CELLS.md, B9).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod water5h;
+// S5z's scripts on what a third water adds, water5::sum5 (kernel/briefs/THIRD.md, B8).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod water5z;
+// S5o's scripts on the looks and the clocks they pick, water5::look5 (kernel/briefs/LOOKS.md, B8).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod water5o;
+// S5j's scripts on law 5, water5::seat5 (kernel/briefs/JOINED.md, B9).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod water5j;
 /// The exact solve of a molecule's electrons (`kernel/briefs/EXACT.md`); it uses atom4's exponential, so the same cfg.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod exact4;
 // S4p (kernel/briefs/PAIR.md): two molecules solved together, on S4e's integrals.
 #[cfg(not(target_arch = "wasm32"))]
 pub mod pair4;
+/// One, two and three molecules in a wide space by coupled cluster (`kernel/briefs/WIDE.md`): the calls, the
+/// integrals, the mean field and the turn in `wide4`, the amplitudes and the triples in `amps4`.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod wide4;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod amps4;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod arms4;
+// S4l (kernel/briefs/LIMIT.md): the limit of a pair and the third in the three's functions, by squares.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod lim4;
+// S4n (kernel/briefs/NATURAL.md): the empty orbitals that second order fills, and the square of integrals over them.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod nat4;
+// S4t (kernel/briefs/THIRD.md): three molecules solved together, on S4e's integrals.
+#[cfg(not(target_arch = "wasm32"))]
+pub mod triple4;
 // BARRINGTON-4 and -5 amendment 1: the twins' transcendentals (uses atom4 and loop1).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod bk_trig;

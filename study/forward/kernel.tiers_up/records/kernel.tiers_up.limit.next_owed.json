@@ -1,0 +1,74 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.limit.next_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-27T06:17:53+00:00",
+ "says": "How much too hard does the rule bind a pair of waters? On trial, solves in aug-cc-pVQZ and aug-cc-pV5Z leave 8 hydrogen bonds 0.19 kJ/mol less bound than the rule in the mean, and 13 other pairs 0.10.",
+ "about": {
+  "what": "model",
+  "name": "the rule that takes a pair of waters to its space's limit, beside the next space"
+ },
+ "when": "The trial is second order by a published program, outside the tree. The rule is 0.42 kJ/mol too deep at the most in a hydrogen bond and 0.27 outside one. The rule's 3/4 was read beside aug-cc-pVTZ and aug-cc-pVQZ alone. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0ef3b8d4269cb69c4dc9085272a710010db022546e2887dbf8f52db0ce6e1f47"
+    },
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/S4L_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.limit.bond"
+   },
+   "how": "the bond by the rule"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.limit.rows"
+   },
+   "how": "the pairs that the rule carried"
+  }
+ ],
+ "wrong_if": "A record holds the kernel's own solves of these pairs in aug-cc-pVQZ, and the rule beside them.",
+ "decided_by": "The kernel's own solves of the law's pairs in aug-cc-pVQZ, held to a referee by bits, beside the rule's word for each.",
+ "numbers": [
+  {
+   "name": "too deep in a hydrogen bond, mean",
+   "value": "0.19",
+   "unit": "kJ/mol",
+   "out_of": "8"
+  },
+  {
+   "name": "the same, at the most",
+   "value": "0.42",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "too deep outside one, mean",
+   "value": "0.10",
+   "unit": "kJ/mol",
+   "out_of": "13"
+  },
+  {
+   "name": "the same, at the most, outside one",
+   "value": "0.27",
+   "unit": "kJ/mol"
+  }
+ ],
+ "native": {
+  "id": "S4L_RESULTS.md",
+  "label": "what is not claimed"
+ }
+}

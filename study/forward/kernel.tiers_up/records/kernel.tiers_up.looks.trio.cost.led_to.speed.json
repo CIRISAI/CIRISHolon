@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.looks.trio.cost.led_to.speed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.trio.cost"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.looks.speed"
+ },
+ "because": "The third made a step dearer, and clocks read part by part take more than that back."
+}

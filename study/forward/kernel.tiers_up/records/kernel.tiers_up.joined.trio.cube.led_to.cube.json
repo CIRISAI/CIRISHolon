@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.joined.trio.cube.led_to.cube",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.trio.cube"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.joined.cube"
+ },
+ "because": "The first cube on the third's law named the wider space as its next wire, and this cube stands on it."
+}

@@ -1,0 +1,26 @@
+the head: 0.583582 e a hydrogen, the arm 1.8264 bohr, 103.94 degrees, the seat 0.4988 bohr up, the bending 9.960, 8.664, 9.099 cubic bohr, C6 57.46 hartree bohr^6, the cut 10 bohr
+both fits: 511 ms for the first calls, 520 ms for the median of five more
+  1073 pairs: rate 0.5 a bohr, ridge 0.000001; the error 0.212 kJ/mol at them, 0.289 on each left out
+  the 769 bound pairs left out: 0.254 kJ/mol; by where the pairs come from, kJ/mol: left out by its weight, at the pairs
+      65 the engine's record            0.432   0.834
+      80 visited under earlier laws     0.274   0.613
+     160 most doubt                     0.471   0.737
+      30 before a fall                  0.233   0.230
+      13 the law's lowest               0.185   0.155
+     120 visited by the law             0.296   0.255
+     145 seeded, 8 to 15 bohr           0.092   0.089
+      40 seeded, at 18 bohr             0.005   0.005
+     420 visited by law 5               0.229   0.205
+  642 triples: rate 1.1 a bohr, ridge 0.0001; the error 0.184 kJ/mol at them, 0.226 on each left out
+  by where the triples come from, kJ/mol: the thirds, left out, the largest left out
+       1 law 3's liquid at 280 K        2.189   0.042   0.042
+       1 law 4's walk at 300 K          6.441   0.641   0.641
+      12 walk g1                        1.747   0.258   0.723
+      69 law 4                          2.246   0.242   0.726
+      61 w_I240                         2.460   0.200   0.631
+     151 w_L300c                        1.491   0.225   1.055
+      47 w_L260                         1.517   0.183   0.574
+      23 w_I0                           2.723   0.155   0.368
+      35 w_L400                         1.540   0.324   1.460
+      42 w_L350                         1.170   0.209   0.612
+     200 law 5's walk                   1.788   0.221   0.847

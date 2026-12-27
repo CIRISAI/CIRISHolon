@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.trio.third.waters.led_to.fit",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.third.waters"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.trio.fit"
+ },
+ "because": "Three waters solved at once give what a third adds, and one call makes it a law of the step."
+}

@@ -1,0 +1,412 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.deep_third",
+  "name": "three waters at the limit of their electrons' space, and past second order, in the kernel",
+  "plain": "Three waters hold energy past their pairs. S4w solves the three, each two and each one in the functions of the three, so that nothing is borrowed. One module does it by second order in two spaces, of 41 and of 92 functions a molecule, and a declared rule carries it to the limit. The other, kernel_s4c.wasm, does it by CCSD(T) in the narrower space. A ring holds 6.42 kJ/mol by second order, 6.38 at the limit and 6.21 by CCSD(T). What CCSD(T) adds is the far pull's own third, to 0.025 kJ/mol over 274 triples of the walked liquid.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "three sets of nuclei with their electrons, in up to 276 functions by squares and 123 by whole integrals, with the energy of each of the seven parts in the functions of the three",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s4w.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.limit_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.wide_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.third_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.pair_solve",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S4W_RESULTS.md",
+      "quote": "The kernel solves the three, each two and each one in the functions of the three, so nothing is borrowed."
+    },
+    {
+      "path": "engine/kernel/S4W_RESULTS.md",
+      "quote": "On 274 triples of the walked liquid the far pull's third takes what CCSD(T) adds from 0.0622 kJ/mol rms to 0.0272."
+    },
+    {
+      "path": "engine/kernel/S4W_RESULTS.md",
+      "quote": "The first less the second is −0.22 ± 0.08 kJ/mol and −16 ± 10 MPa, toward a denser liquid."
+    },
+    {
+      "path": "engine/kernel/S4W_RESULTS.md",
+      "quote": "The limit moves a molecule by −0.25 ± 0.19 kJ/mol and its push by −36 ± 27 MPa. That is toward a denser liquid, at 1.3 times its error."
+    },
+    {
+      "path": "engine/kernel/S4W_RESULTS.md",
+      "quote": "80 of the 240 twins are owed, and 22 triples of the first draw by CCSD(T)."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the counts, the columns, the energies of the seven parts, the shift and the limit that stand after a call"
+    },
+    {
+      "id": "two_ways",
+      "reads": "one ring of three waters by the squares and by the whole integrals, in one space and by one method"
+    },
+    {
+      "id": "apart",
+      "reads": "three waters 200 bohr apart, and three waters in another order"
+    },
+    {
+      "id": "far",
+      "reads": "what CCSD(T) adds to a triple past second order, less the far pull's own third"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/DEEP.md",
+            "quote": "each module equals `pins4w.json` at every record;"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the energies of every part, the columns, the shift and the limit, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4w.json, by holon-kernel-ref's examples/pin4w.rs)",
+            "over": "119 records of six scripts"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "two_ways/other_module",
+      "readers": [
+        {
+          "id": "other_module",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/DEEP.md",
+            "quote": "in aug-cc-pVDZ the squares and the whole integrals give the field's third and second order's within 1e-3 kJ/mol"
+          },
+          "budget": {
+            "quantity": "a ring's third by second order in aug-cc-pVDZ, by one module less by the other, in kJ/mol",
+            "bound": 0.001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "two_ways"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "apart/far_apart",
+      "readers": [
+        {
+          "id": "far_apart",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/DEEP.md",
+            "quote": "three waters 200 bohr apart hold none within 1e-3 kJ/mol; the waters in another order give the third within 1e-3"
+          },
+          "budget": {
+            "quantity": "what three waters 200 bohr apart hold past their pairs, in kJ/mol",
+            "bound": 0.001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "apart"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "far/far_third",
+      "readers": [
+        {
+          "id": "far_third",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/DEEP.md",
+            "quote": "the far third at the strength and the damping read leaves the kept triples under 0.05 kJ/mol rms"
+          },
+          "budget": {
+            "quantity": "CCSD(T) less second order of a triple, less the far pull's third at the strength formed on them, in kJ/mol: the root mean square over 274 triples of a walked liquid",
+            "bound": 0.05,
+            "unit": "absolute"
+          },
+          "reads": [
+            "far"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/DEEP.md",
+            "quote": "each module equals `pins4w.json` at every record;"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the energies of every part, the columns, the shift and the limit, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4w.json, by holon-kernel-ref's examples/pin4w.rs)",
+            "over": "119 records of six scripts"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "other_module",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/DEEP.md",
+            "quote": "in aug-cc-pVDZ the squares and the whole integrals give the field's third and second order's within 1e-3 kJ/mol"
+          },
+          "budget": {
+            "quantity": "a ring's third by second order in aug-cc-pVDZ, by one module less by the other, in kJ/mol",
+            "bound": 0.001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "two_ways"
+          ]
+        },
+        {
+          "id": "far_apart",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/DEEP.md",
+            "quote": "three waters 200 bohr apart hold none within 1e-3 kJ/mol; the waters in another order give the third within 1e-3"
+          },
+          "budget": {
+            "quantity": "what three waters 200 bohr apart hold past their pairs, in kJ/mol",
+            "bound": 0.001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "apart"
+          ]
+        },
+        {
+          "id": "far_third",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/DEEP.md",
+            "quote": "the far third at the strength and the damping read leaves the kept triples under 0.05 kJ/mol rms"
+          },
+          "budget": {
+            "quantity": "CCSD(T) less second order of a triple, less the far pull's third at the strength formed on them, in kJ/mol: the root mean square over 274 triples of a walked liquid",
+            "bound": 0.05,
+            "unit": "absolute"
+          },
+          "reads": [
+            "far"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S4w on its own two modules: nuclei at rest; aug-cc-pVDZ and aug-cc-pVTZ, declared; second order in both and CCSD(T) in the narrower, each oxygen's inner pair held; closed shells of three molecules; the rule's 3/4 declared; binary64, one operation at a time; the runs of 2026-12-26 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4W_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "51d1389c948a1146687a6be240534558ebe3f335b13355fb0b415013ea2977a8"
+          },
+          "quote": "each module is its pins, 89 fields a record wide and 79 deep"
+        },
+        {
+          "gate": "the kernel, S4w: the committed kernel_s4w.wasm and kernel_s4c.wasm meet the referee's pins (pins4w.sha256; S4w 8 gates, the solves of three waters and the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "two_ways/other_module",
+        "of": "reader",
+        "reader": "other_module"
+      },
+      "bound": {
+        "value": 0.000079,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4W_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "51d1389c948a1146687a6be240534558ebe3f335b13355fb0b415013ea2977a8"
+          },
+          "quote": "the ring 6.3e-5 apart by the field and 7.9e-5 by second order"
+        },
+        {
+          "gate": "the kernel, S4w: the committed kernel_s4w.wasm and kernel_s4c.wasm meet the referee's pins (pins4w.sha256; S4w 8 gates, the solves of three waters and the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "apart/far_apart",
+        "of": "reader",
+        "reader": "far_apart"
+      },
+      "bound": {
+        "value": 8.5e-8,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4W_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "51d1389c948a1146687a6be240534558ebe3f335b13355fb0b415013ea2977a8"
+          },
+          "quote": "three waters 200 bohr apart hold 8.5e-8 wide and 2.5e-8 deep; a kept three in another order is 6.5e-5 off wide and 1.3e-9 deep"
+        },
+        {
+          "gate": "the kernel, S4w: the committed kernel_s4w.wasm and kernel_s4c.wasm meet the referee's pins (pins4w.sha256; S4w 8 gates, the solves of three waters and the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "far/far_third",
+        "of": "reader",
+        "reader": "far_third"
+      },
+      "bound": {
+        "value": 0.0254,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4W_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "51d1389c948a1146687a6be240534558ebe3f335b13355fb0b415013ea2977a8"
+          },
+          "quote": "the far third leaves 0.0254 rms of 274 triples, bar 0.05"
+        },
+        {
+          "gate": "the kernel, S4w: the committed kernel_s4w.wasm and kernel_s4c.wasm meet the referee's pins (pins4w.sha256; S4w 8 gates, the solves of three waters and the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants4w.mjs, one edit each; a fault is caught when a test that is green with no fault is red",
+      "planted": 14,
+      "caught": 14,
+      "evidence": [
+        {
+          "path": "engine/kernel/S4W_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "51d1389c948a1146687a6be240534558ebe3f335b13355fb0b415013ea2977a8"
+          },
+          "quote": "**Every planted fault is caught**: 14 of 14, the two texts without a fault green."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "third_of_a_ring_by_second_order": {
+      "value": -6.422,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4W_RESULTS.md",
+        "quote": "| squares, aug-cc-pVDZ, 123 functions | −6.398 | −0.024 | −6.422 |"
+      }
+    },
+    "third_of_a_ring_at_the_limit": {
+      "value": -6.376,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4W_RESULTS.md",
+        "quote": "| **the limit, by the rule** | −6.454 | +0.077 | **−6.376** |"
+      }
+    },
+    "third_of_a_ring_past_second_order": {
+      "value": -6.209,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4W_RESULTS.md",
+        "quote": "| **the same by CCSD(T)** | −6.398 | +0.189 | **−6.209** |"
+      }
+    }
+  },
+  "not_claimed": [
+    "The third past CCSD(T), and CCSD(T)'s own limit.",
+    "A triple's answer by its arms.",
+    "The two corrections of the ring added to one another.",
+    "The rule's 3/4 as a theorem. It is declared.",
+    "Any constant of liquid water or of ice."
+  ],
+  "owed": [
+    "80 more twins in the wider space and the last 22 triples of the first draw by CCSD(T).",
+    "The shift of a triple, and the far third's strength, in the map and the head of the law of the step."
+  ]
+}

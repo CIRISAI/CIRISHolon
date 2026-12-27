@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.limit.wide.three.led_to.third",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.wide.three"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.limit.third"
+ },
+ "because": "The same three waters, with nothing borrowed."
+}

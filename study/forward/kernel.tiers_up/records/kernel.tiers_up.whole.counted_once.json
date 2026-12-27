@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.whole.counted_once",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-26T21:47:27+00:00",
+ "says": "A law may take its pairs from solves and let the whole liquid answer at once, and count nothing twice. Two molecules then read their solve, whatever the answer is, and any set reads its pairs and the answer's own parts of three and more.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/WholeWater.lean two, three, whole, blind"
+ },
+ "when": "The answer is any number of a finite set that is nothing on one molecule, and the law of a set is its pairs' solves less their own answers and then the set's answer. The theorem says nothing of how good an answer is. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c93edba6d6ef7e57edc5065e3c3544358d82d7db88187de1c926cd95bb82ff22"
+    },
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 lean/CIRISHolon/WholeWater.lean"
+   },
+   "how": "two, three, whole and blind, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f6905715461a0aee089c3580f99285463c603895753a49d1d6fc778108e54450"
+    },
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/gate5u.mjs"
+   },
+   "how": "the pass read beside the solves in the module"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "whole",
+  "label": "CIRISHolon.WholeWater"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.wide.third.waters.led_to.three",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.third.waters"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.wide.three"
+ },
+ "because": "Three waters were solved in the minimal space, and now in a wider one."
+}

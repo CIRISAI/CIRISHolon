@@ -1,0 +1,16 @@
+the head: 0.581596 e a hydrogen, the arm 1.8264 bohr, 103.94 degrees, the seat 0.4988 bohr up, the bending 10.372, 8.742, 10.028 cubic bohr, C6 60.88, of it 50.57 no bending of the charges', C9 368, the small cloud 3.8 bohr, the damping 2.3
+u_fit takes 716 ms of processor over 3358 pairs and 3040 triples
+  the pairs, by the oxygens' distance: how many, the law's miss at them, kJ/mol rms, the bound ones
+    to 2.75:  658, 0.370
+    to 3.10:  638, 0.240
+    to 3.60:  529, 0.182
+    to 4.50:  558, 0.133
+    to 6.00:  622, 0.097
+    to 7.40:  256, 0.027
+  the triples, by the middle side: how many, their thirds, the law's miss, kJ/mol rms
+    to 2.90:  469, 4.100, 0.185
+    to 3.20:  681, 2.338, 0.135
+    to 3.60:  655, 0.946, 0.097
+    to 4.00:  470, 0.535, 0.054
+    to 4.60:  457, 0.421, 0.041
+    to 5.60:  252, 0.191, 0.017

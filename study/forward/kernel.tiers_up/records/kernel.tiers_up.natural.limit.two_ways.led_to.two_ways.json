@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.natural.limit.two_ways.led_to.two_ways",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.limit.two_ways"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.natural.two_ways"
+ },
+ "because": "The theorem says that the two ways meet, and a higher method shows it."
+}

@@ -1,0 +1,50 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.limit.shape_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-27T06:17:53+00:00",
+ "says": "How far do the arms of one water stand from where the limit of the space puts them, and what do its pairs and thirds lose by it?",
+ "about": {
+  "what": "model",
+  "name": "one water's own shape at the limit of its electrons' space"
+ },
+ "when": "Every pair and every third is solved with the arm that the narrower space gives one water, and a wider space gives a shorter one. The limit of a pair is taken at that arm. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.wide.water"
+   },
+   "how": "the arm of the narrower space, beside the measured one"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.limit.bond"
+   },
+   "how": "the limit, at that arm"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e9cfdabbdf2297cd03dc35a3c9078e730a07826674e4dd56effb17db0c13cadb"
+    },
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/briefs/LIMIT.md"
+   },
+   "how": "what the tier does not claim, with its size at one bond"
+  }
+ ],
+ "wrong_if": "A record holds one water's arm at the limit of its space, and what it takes from the pairs and the thirds.",
+ "decided_by": "One water solved at many shapes in both spaces, its least place at the limit, and the solved pairs and thirds read at that shape.",
+ "native": {
+  "id": "LIMIT.md, section 6",
+  "label": "what is not claimed"
+ }
+}

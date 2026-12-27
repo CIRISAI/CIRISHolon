@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.joined.trio.row_owed.led_to.fit",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.trio.row_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.joined.fit"
+ },
+ "because": "The question of a wider space is answered in part: the law stands on it."
+}

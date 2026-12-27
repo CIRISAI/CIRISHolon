@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.deep.deep.push.qualifies.far_third",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.deep.push"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.whole.far_third"
+ },
+ "because": "At two spreads of the triples its strength in the law reads somewhat too large."
+}

@@ -1,0 +1,107 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.limit.rows",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T06:17:53+00:00",
+ "says": "At the limit of the space the 285 bound pairs of the joined law's map hold 0.55 kJ/mol less than as solved, in the mean. Before the runs 0.58 was foretold.",
+ "about": {
+  "what": "model",
+  "name": "the pairs of the joined law's map at the limit of their space"
+ },
+ "when": "The solves are by second order, each oxygen's inner pair held, in aug-cc-pVDZ and aug-cc-pVTZ, 41 and 92 functions a water, both declared. The nuclei stand still. All 863 pairs of the map whose oxygens stand under 14 bohr apart are solved both ways in both spaces. A pair is bound at 6 kJ/mol and more. Half the gap between the two ways, carried on by the cube rule, is 0.70 kJ/mol rms and 1.13 at the most, past the bar of 1.1 set before the runs, so one pair's limit is known to about that. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0ef3b8d4269cb69c4dc9085272a710010db022546e2887dbf8f52db0ce6e1f47"
+    },
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/S4L_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d750d0261e962ef58dce497e38675d1925e8fad65c079d33d21f21e1061fb7be"
+    },
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/limit4l.json"
+   },
+   "how": "the shift of every pair and third"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6e5dc9ce60a3b4459069b7ac3d60e19aba9c22e7f25a9d3b415330a7a209e936"
+    },
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/kernel_s4l.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.limit.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.joined.fit"
+   },
+   "how": "the map whose pairs these are"
+  }
+ ],
+ "wrong_if": "run4l.mjs, run again on these pairs and bytes, reads another mean shift.",
+ "numbers": [
+  {
+   "name": "mean shift of a bound pair",
+   "value": "0.55",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "foretold",
+   "value": "0.58",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "bound pairs",
+   "value": "285",
+   "unit": "pairs"
+  },
+  {
+   "name": "pairs solved",
+   "value": "863",
+   "unit": "pairs"
+  },
+  {
+   "name": "half the two ways' gap, rms",
+   "value": "0.70",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the same, at the most",
+   "value": "1.13",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "its bar",
+   "value": "1.1",
+   "unit": "kJ/mol"
+  }
+ ],
+ "native": {
+  "id": "LIMIT.md, FL3",
+  "label": "the map's shifts"
+ }
+}

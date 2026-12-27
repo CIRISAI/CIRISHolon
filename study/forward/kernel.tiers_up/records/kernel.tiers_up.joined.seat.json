@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.joined.seat",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-26T15:37:04+00:00",
+ "says": "A push on a point that a rigid molecule carries is the same as three pushes on its atoms. When the weights add to one, the three have the sum, the turning and the work of the one.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/Seat.lean"
+ },
+ "when": "The theorem is about a point at fixed weights of the three atoms. It says nothing of where the charge of a real molecule sits. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "437ce3526a149da288fb31dd0a0d703c4d982d8dc17ec466d69c10722fc22931"
+    },
+    "at": "CIRISAI/CIRISHolon 4643c8e5b673d62758a6ae44636f3648855ed1bb lean/CIRISHolon/Seat.lean"
+   },
+   "how": "with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "297ab44b286d0bc2ae6795cb489baa46268e4ebe1553b897a8802f10e494e7ff"
+    },
+    "at": "CIRISAI/CIRISHolon 4643c8e5b673d62758a6ae44636f3648855ed1bb engine/kernel/S5J_RESULTS.md"
+   },
+   "how": "the force as the energy's slope in the module"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file.",
+ "native": {
+  "id": "Seat.lean",
+  "label": "CIRISHolon.Seat"
+ }
+}

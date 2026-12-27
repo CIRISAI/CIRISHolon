@@ -1,0 +1,119 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.looks.level",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T07:51:51+00:00",
+ "says": "Left free for 20 ps at the clocks that it read, the kernel's water with the third in its law gains 6.22 J/mol a molecule a picosecond. The gate's bar is 8.",
+ "about": {
+  "what": "model",
+  "name": "the kernel's own water walked at the clocks that it reads"
+ },
+ "when": "600 molecules at 300 K after a warming under a bath. A bath takes the gain out. The energy is read with its potential and its motion at one look, and its noise is 9.9 J/mol a molecule. Under pairs alone the gain is 0.28. In a bath, twelve forks of one walk put the liquid's potential at the clocks -0.03 ± 0.02 kJ/mol a molecule off its own at 2.5 fs, over 2 ps each. Three pairs of walks of 40 ps, while the slab still gathers, read -0.31 ± 0.17, which settles nothing. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3f834f40bb1c77dfc8de7d2c1545d97f82ee4965690ccddcb735366eef7f8813"
+    },
+    "at": "CIRISAI/CIRISHolon 0ae7dacbdd33ab509dc9ad7884493bff54de2fe7 engine/kernel/S5O_RESULTS.md"
+   },
+   "how": "the record of the walks and of the times"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "74f8adea1c7ae8e26de634f4306f84c048ee43cc818348dc1269bc506edb25fc"
+    },
+    "at": "CIRISAI/CIRISHolon 0ae7dacbdd33ab509dc9ad7884493bff54de2fe7 engine/kernel/looks5o.json"
+   },
+   "how": "the third looks and the clocks, a line a law"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2613cb415f2b250a563a8d98a4b460c36f7dbfd1461dab21b956c2b028d3192f"
+    },
+    "at": "CIRISAI/CIRISHolon 0ae7dacbdd33ab509dc9ad7884493bff54de2fe7 engine/kernel/look5o.mjs"
+   },
+   "how": "the program that reads them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c68db594e86017a7f1c28b80ad112b447efff5f838d179adb4088b6bd3c9e023"
+    },
+    "at": "CIRISAI/CIRISHolon 0ae7dacbdd33ab509dc9ad7884493bff54de2fe7 engine/kernel/kernel_s5o.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.looks.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.looks.clocks"
+   }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.trio.step"
+   },
+   "how": "the same law at 2.5 fs, on the older reading of its energy"
+  }
+ ],
+ "wrong_if": "look5o.mjs --law 4 --ps 20, run again on these bytes, reads a gain over the bar.",
+ "numbers": [
+  {
+   "name": "the gain with the third",
+   "value": "6.22",
+   "unit": "J/mol a molecule a ps"
+  },
+  {
+   "name": "the gain, pairs alone",
+   "value": "0.28",
+   "unit": "J/mol a molecule a ps"
+  },
+  {
+   "name": "the noise with the third",
+   "value": "9.9",
+   "unit": "J/mol a molecule"
+  },
+  {
+   "name": "the bar",
+   "value": "8",
+   "unit": "J/mol a molecule a ps"
+  },
+  {
+   "name": "the liquid's potential off its own at 2.5 fs, by forks",
+   "value": "-0.03",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the same by three pairs of walks",
+   "value": "-0.31",
+   "unit": "kJ/mol a molecule"
+  }
+ ],
+ "native": {
+  "id": "LOOKS.md, O5 and FO4",
+  "label": "it stands level"
+ }
+}

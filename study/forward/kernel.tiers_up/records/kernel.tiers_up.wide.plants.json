@@ -1,0 +1,53 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.wide.plants",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T08:27:00+00:00",
+ "says": "The gate of kernel_s4b.wasm catches 28 of the 28 faults planted in the module.",
+ "about": {
+  "what": "instrument",
+  "name": "the planted faults of kernel_s4b.wasm"
+ },
+ "when": "Each fault is one edit built into a copy of the module, and it is caught when a test of the gate reads red. The count speaks of the listed faults and of no other. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3aa4f7c9faf33987958661644de8c922540100cd5b4873181eab3db0489c6004"
+    },
+    "at": "CIRISAI/CIRISHolon 0c7c7b771f73eb4ab51e5c75097073b881ab1733 engine/kernel/S4B_RESULTS.md"
+   },
+   "how": "the record of the gate's reading and of the planted faults"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "321653d3aa75d3be51faaaa2a4925ccab7810cdc66c9fa96cb69d217a31162b9"
+    },
+    "at": "CIRISAI/CIRISHolon 0c7c7b771f73eb4ab51e5c75097073b881ab1733 engine/kernel/kernel_s4b.wasm"
+   },
+   "how": "the module that was read"
+  }
+ ],
+ "wrong_if": "engine/kernel/plants4b.mjs, run again, leaves one of the caught faults green.",
+ "numbers": [
+  {
+   "name": "faults caught",
+   "value": "28",
+   "unit": "faults",
+   "out_of": "28"
+  }
+ ],
+ "native": {
+  "id": "plants4b.mjs"
+ }
+}

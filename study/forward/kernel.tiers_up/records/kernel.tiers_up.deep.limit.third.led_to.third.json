@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.deep.limit.third.led_to.third",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.limit.third"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.deep.third"
+ },
+ "because": "The same way of solving, in a wider space and past second order."
+}

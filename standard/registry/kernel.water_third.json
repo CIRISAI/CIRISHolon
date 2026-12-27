@@ -1,0 +1,408 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.water_third",
+  "name": "the kernel's law of water with what a third water adds to its pairs",
+  "plain": "S5z puts the third water in the step. No sum over pairs holds what a third molecule changes between two others, so the kernel solves three waters at once, takes the pairs away, and one call forms 57 numbers from the 540 triples left. In a step each molecule gathers 18 numbers from its neighbours, and the term is a quadratic form of their sums less each neighbour's own part: the sum over every triple at the cost of pairs. Under pairs alone a slab of the kernel's water thins at 300 K; with the third it stays together, and its ice stands at 240 K. The law reads triples of its own walk within a twentieth of what they carry, which is over the brief's bar, and the gate says so.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the window's molecules of S5, up to 1,200 rigid waters; a map of up to 1,024 triples of waters with what the third adds to each; the 18 sums of each molecule",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5z.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_grown",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.third_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.pair_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.nucleus_count",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5Z_RESULTS.md",
+      "quote": "is the grown law's module with a fork of its water text, two hand-written fragments, the term `src_s5z/9s_sum5.wat` and its fit `src_s5z/9t_fit5z.wat`, and the map of the triples"
+    },
+    {
+      "path": "engine/kernel/S5Z_RESULTS.md",
+      "quote": "The rate is 1.3 a bohr, the ridge 1e-5: 57 numbers from 540 triples."
+    },
+    {
+      "path": "engine/kernel/S5Z_RESULTS.md",
+      "quote": "At rest its least is −72.82 kJ/mol a molecule, foretold −51 to −53, at a side of 20.37 Å and 1.210 g/cm³."
+    },
+    {
+      "path": "engine/kernel/S5Z_RESULTS.md",
+      "quote": "**The first map alone makes a law with a hole.** Its 360 triples come from law 3's walks, which visit few close triples."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what a call returns, the digests of the law, of the fit's steps and of the state, the energies, the term on a laid triple and its forces"
+    },
+    {
+      "id": "fit",
+      "reads": "the energy that the term gives each triple of the map, by the numbers one call forms"
+    },
+    {
+      "id": "unseen",
+      "reads": "what a third water adds to a triple that the numbers were not formed from"
+    },
+    {
+      "id": "sum",
+      "reads": "the third water's energy in a pass over many waters, against the plain sum over every triple of them"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/THIRD.md",
+            "quote": "each module equals its pins at every record; S5y's gate is green on the second but for its regime"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the digests of the law's tables and of the fit's steps, the energies, the term on a laid triple, its coordinates and its forces, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5z.json, by holon-kernel-ref's examples/pin5z.rs)",
+            "over": "every record of five scripts: 2,480 records, and every byte the fit writes"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "fit/reflections",
+      "readers": [
+        {
+          "id": "reflections",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/THIRD.md",
+            "quote": "the spin-orbital equations give the energies, and a QR the fit, within 1e-9 hartree"
+          },
+          "budget": {
+            "quantity": "a triple's energy under the 57 numbers less the same by a factorisation that shares no step with the fit, in hartree: the largest over the map's 540 triples",
+            "bound": 1e-9,
+            "unit": "absolute"
+          },
+          "reads": [
+            "fit"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "unseen/left_out",
+      "readers": [
+        {
+          "id": "left_out",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/S5Z_RESULTS.md",
+            "quote": "the numbers of the first 300 triples read the first map's last 60 within 0.348 kJ/mol, bar 0.61"
+          },
+          "budget": {
+            "quantity": "the term's energy of a triple less the solved third, over kT at 293 K, 2.436 kJ/mol: the root mean square over the 60 triples of ice, by the numbers formed on the 300 of the liquid",
+            "bound": 0.25,
+            "unit": "relative"
+          },
+          "reads": [
+            "unseen"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "sum/every_triple",
+      "readers": [
+        {
+          "id": "every_triple",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/THIRD.md",
+            "quote": "over 120 waters the term is the gate's own sum over every triple, moved pairs too; the force its slope"
+          },
+          "budget": {
+            "quantity": "the third water's energy of a pass over 120 waters less the gate's plain sum over every triple of them, a molecule, in kJ/mol",
+            "bound": 1e-7,
+            "unit": "absolute"
+          },
+          "reads": [
+            "sum"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/THIRD.md",
+            "quote": "each module equals its pins at every record; S5y's gate is green on the second but for its regime"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the digests of the law's tables and of the fit's steps, the energies, the term on a laid triple, its coordinates and its forces, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5z.json, by holon-kernel-ref's examples/pin5z.rs)",
+            "over": "every record of five scripts: 2,480 records, and every byte the fit writes"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "reflections",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/THIRD.md",
+            "quote": "the spin-orbital equations give the energies, and a QR the fit, within 1e-9 hartree"
+          },
+          "budget": {
+            "quantity": "a triple's energy under the 57 numbers less the same by a factorisation that shares no step with the fit, in hartree: the largest over the map's 540 triples",
+            "bound": 1e-9,
+            "unit": "absolute"
+          },
+          "reads": [
+            "fit"
+          ]
+        },
+        {
+          "id": "left_out",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/S5Z_RESULTS.md",
+            "quote": "the numbers of the first 300 triples read the first map's last 60 within 0.348 kJ/mol, bar 0.61"
+          },
+          "budget": {
+            "quantity": "the term's energy of a triple less the solved third, over kT at 293 K, 2.436 kJ/mol: the root mean square over the 60 triples of ice, by the numbers formed on the 300 of the liquid",
+            "bound": 0.25,
+            "unit": "relative"
+          },
+          "reads": [
+            "unseen"
+          ]
+        },
+        {
+          "id": "every_triple",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/THIRD.md",
+            "quote": "over 120 waters the term is the gate's own sum over every triple, moved pairs too; the force its slope"
+          },
+          "budget": {
+            "quantity": "the third water's energy of a pass over 120 waters less the gate's plain sum over every triple of them, a molecule, in kJ/mol",
+            "bound": 1e-7,
+            "unit": "absolute"
+          },
+          "reads": [
+            "sum"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5z on S5y's module: rigid waters at a step of 2.5 fs under law 4, pairs and thirds from the kernel's own solves in a space of 7 functions a molecule; a contact's part off from 6 to 8 bohr, the field that bends a molecule off from 12 to 14; the map of 540 triples; no fourth body; atoms classical; binary64, one operation at a time; the runs of 2026-12-26 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5Z_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9e487565aaba1f60b16c13a20c8163faffa9813a4f3ea6fdf4e69f768b0b9687"
+          },
+          "quote": "equal to the referee's pins at 2,480 records of five scripts, and at every byte the fit writes"
+        },
+        {
+          "gate": "the kernel, S5z: the committed kernel_s5z.wasm meets the referee's pins (pins5z.sha256; S5z 6 of 7 gates, Z7 red as reported, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "fit/reflections",
+        "of": "reader",
+        "reader": "reflections"
+      },
+      "bound": {
+        "value": 4.8e-15,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5Z_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9e487565aaba1f60b16c13a20c8163faffa9813a4f3ea6fdf4e69f768b0b9687"
+          },
+          "quote": "the 540 fitted values are a QR's within 4.8e-15 hartree"
+        },
+        {
+          "gate": "the kernel, S5z: the committed kernel_s5z.wasm meets the referee's pins (pins5z.sha256; S5z 6 of 7 gates, Z7 red as reported, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "unseen/left_out",
+        "of": "reader",
+        "reader": "left_out"
+      },
+      "bound": {
+        "value": 0.143,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5Z_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9e487565aaba1f60b16c13a20c8163faffa9813a4f3ea6fdf4e69f768b0b9687"
+          },
+          "quote": "the numbers of the first 300 triples read the first map's last 60 within 0.348 kJ/mol, bar 0.61"
+        },
+        {
+          "gate": "the kernel, S5z: the committed kernel_s5z.wasm meets the referee's pins (pins5z.sha256; S5z 6 of 7 gates, Z7 red as reported, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "sum/every_triple",
+        "of": "reader",
+        "reader": "every_triple"
+      },
+      "bound": {
+        "value": 5.7e-15,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5Z_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9e487565aaba1f60b16c13a20c8163faffa9813a4f3ea6fdf4e69f768b0b9687"
+          },
+          "quote": "over 120 waters the pass is the sum over every triple within 5.7e-15 kJ/mol a molecule, and 45 forces are its slope within 7.8e-10 kJ/mol an Å"
+        },
+        {
+          "gate": "the kernel, S5z: the committed kernel_s5z.wasm meets the referee's pins (pins5z.sha256; S5z 6 of 7 gates, Z7 red as reported, the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants5z.mjs: 12 in the fit, 13 in the term, 9 in the law's row and the fork and 2 in the files; a fault is caught when a test that is green with no fault is red",
+      "planted": 36,
+      "caught": 36,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5Z_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9e487565aaba1f60b16c13a20c8163faffa9813a4f3ea6fdf4e69f768b0b9687"
+          },
+          "quote": "`node plants5z.mjs`, 36 of 36 caught, each by a test that is green with no fault: 12 in the fit, 13 in the term, 9 in the law's row and the fork and 2 in the files."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "miss_on_the_triples_of_its_own_walk": {
+      "value": 0.636,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5Z_RESULTS.md",
+        "quote": "| Z7 the walk's triples | **red**: 60 triples that no fit holds, `walk5z.json`, within 0.636 kJ/mol; the bar is 0.61 |"
+      }
+    },
+    "those_triples_themselves": {
+      "value": 11.69,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5Z_RESULTS.md",
+        "quote": "The last 60 thirds are 11.69 kJ/mol rms, so the miss is a twentieth of them; its mean is +0.03 and its largest 1.86."
+      }
+    },
+    "ice_at_rest": {
+      "value": -72.82,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S5Z_RESULTS.md",
+        "quote": "At rest its least is −72.82 kJ/mol a molecule, foretold −51 to −53, at a side of 20.37 Å and 1.210 g/cm³."
+      }
+    }
+  },
+  "not_claimed": [
+    "Anything of real water. The solves stand in a minimal declared space, the molecule is rigid and no fourth water is in the law.",
+    "The brief's bar on the triples of the law's own walk, 0.61 kJ/mol: the law misses 60 of them by 0.636, and that test of the gate is red.",
+    "The brief's bar on the drift at 2.5 fs, what law 0's own walks read: under law 4 the energy climbs by 5.8e-4 ± 1.2e-4 kJ/mol a molecule a picosecond, 10.7 times that bar, in walks let go while the slab still gathers.",
+    "Any constant of ice, of the liquid or of its steam."
+  ],
+  "owed": [
+    "The thirds and the pairs of a wider space, from which the same calls make the law (Brief 18).",
+    "What a fourth water adds, and the reach of the charges past 14 bohr.",
+    "The row of the cube's clock under a law that holds the third (briefs/ROW.md)."
+  ]
+}

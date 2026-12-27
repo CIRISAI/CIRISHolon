@@ -1,0 +1,57 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.counted.runs_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-26T16:47:33+00:00",
+ "says": "How much lighter is the kernel's water, and how much sooner does it boil and melt, once the motion of its nuclei is held in counts at every place its sheet is laid from?",
+ "about": {
+  "what": "model",
+  "name": "the cube's own water with its nuclei's motion held in counts"
+ },
+ "when": "The runs are due under the law that every molecule answers in, near and far. The short trial that ran the line from end to end is no reading of water. The structure's own answer to the count is not in it. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.counted.known"
+   },
+   "how": "the program on a known answer"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.counted.heard"
+   },
+   "how": "the ear"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.sheet.runs_owed"
+   },
+   "how": "the same runs, for the classical sheet"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "57a240509886750a359eae392a0d924190b5884eadc252fb69770faca0390d75"
+    },
+    "at": "CIRISAI/CIRISHolon 16f3970530ab38edc4dc520c0b94f3136667a97c engine/kernel/briefs/COUNTED.md"
+   },
+   "how": "the runs by name"
+  }
+ ],
+ "wrong_if": "A record holds the counted sheet of the kernel's own water with its errors.",
+ "decided_by": "count5v.mjs readings and count5v.mjs read on the units heard under law 6, with sheet5v's sheet from the counted readings.",
+ "native": {
+  "id": "COUNTED.md, FD1 to FD5",
+  "label": "the runs"
+ }
+}

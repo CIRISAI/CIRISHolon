@@ -1,0 +1,4 @@
+the first map: 300 triples of law 3's liquid at 280 K and 60 of its ice at 200 K, seed 11
+  360 triples solved by kernel_s4t.wasm, sha-256 212b6a62e32fee25, coupled cluster with singles and doubles, in 35.0 s by 2 processes, 0.182 s a triple in the median
+  the fit now: 360 triples of 3.505 kJ/mol rms; rate 1.3 a bohr, ridge 0.000001; the error 0.181 kJ/mol at the triples, 0.254 on each left out
+  the map is in map5z.json, for examples/map5z.rs

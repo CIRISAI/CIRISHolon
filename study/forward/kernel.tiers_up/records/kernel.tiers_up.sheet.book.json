@@ -1,0 +1,69 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.sheet.book",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T05:42:17+00:00",
+ "says": "The kernel keeps a book of the push along the column as its water walks, and two gauges read one pressure from it: what the walls feel and what the molecules carry. The book misses 0.000000000011 of what moved in a gas and 0.0000000000013 in a dense box.",
+ "about": {
+  "what": "model",
+  "name": "the pressure of a walked water, read in the kernel by two gauges"
+ },
+ "when": "Rigid waters between two walls along one axis, 400 steps of 2.5 fs under law 3 with no bath. The sums are over molecules: no force crosses an edge along the open axis. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "68ce8c6019d1e1f69e4cf3ce9175b4ce217bdfd58f7a5f40c163b8b909695b2f"
+    },
+    "at": "CIRISAI/CIRISHolon e75bbbca7c747e2998b0ce956405d89800409a83 engine/kernel/S5V_RESULTS.md"
+   },
+   "how": "the record of the gates' readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e45f653fe0b78eef0d2f4a51e76068509740f49645c3c098f12dbf34dd761f6f"
+    },
+    "at": "CIRISAI/CIRISHolon e75bbbca7c747e2998b0ce956405d89800409a83 engine/kernel/kernel_s5v.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.sheet.bits"
+   }
+  }
+ ],
+ "wrong_if": "gate5v.mjs, run again on these bytes, reads more than 0.0000000001 of what moved out of the book.",
+ "numbers": [
+  {
+   "name": "what moved and is not in the book, a gas",
+   "value": "0.000000000011",
+   "unit": "of what moved"
+  },
+  {
+   "name": "the same, a dense box",
+   "value": "0.0000000000013",
+   "unit": "of what moved"
+  },
+  {
+   "name": "the steps with the book over the steps without",
+   "value": "1.007",
+   "unit": "of the steps' time"
+  }
+ ],
+ "native": {
+  "id": "SHEET.md, B2",
+  "label": "the book"
+ }
+}

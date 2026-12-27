@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.wide.exact.basis_owed.led_to.water",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.exact.basis_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.wide.water"
+ },
+ "because": "The question asked for the molecule without the declared basis, and a wider one closes most of the difference."
+}

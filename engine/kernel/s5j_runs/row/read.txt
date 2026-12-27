@@ -1,0 +1,31 @@
+row5j read: kernel_row5j.wasm sha256 345213dd63174b2941d31af9c1af7122eb813f3ff0b65c6f293f12c81c36e5da, scale 0.25
+R1 held: the lowest point lies inside the sides tried. side* 22.0686 ± 0.0728 Å, rise* 7.7967 ± 0.0011 Å
+R2 held: the slope from 40 to 80 K within 6% of 6·K_B. 0.05199 ± 0.00447 kJ/mol/K
+R2 MISSED: the error of c_s under 5% of it. c_s 0.05858 ± 0.00568 kJ/mol/K from 160 to 220 K
+R3 held: the error of c_l under 10% of it. c_l 0.08329 ± 0.00391 kJ/mol/K at 300 K
+R4 held: the column keeps the zones' heats within a tenth of the flow. in 23.56, out -45.32, not kept -1.278 ± 0.364 kJ/mol a ps over 26 ps
+R4 MISSED: the two halves agree within a tenth. 32.176 and 36.699 kJ/mol a ps
+R4 MISSED: the error of α_l under a tenth of it. α_l 21.79 ± 4.55 Å²/ps, 1.122 ± 0.230 W/m/K at 310.5 K
+R5 held: the column keeps the zones' heats within a tenth of the flow. in 47.27, out -18.58, not kept -0.201 ± 0.181 kJ/mol a ps over 26 ps
+R5 MISSED: the two halves agree within a tenth. 26.160 and 39.682 kJ/mol a ps
+R5 MISSED: the error of α_s under a tenth of it. α_s 56.16 ± 10.27 Å²/ps, 1.684 ± 0.261 W/m/K at 184.1 K
+R6 MISSED: the ice grows at one temperature or more and melts at a higher one, each over three of its errors. 140 K: -0.52 ± 0.24 molecules a ps, -13.5 ± 2.3 kJ/mol a ps; 160 K: -0.82 ± 0.30 molecules a ps, -15.5 ± 2.2 kJ/mol a ps; 180 K: 0.48 ± 0.29 molecules a ps, -16.0 ± 2.2 kJ/mol a ps; 200 K: -1.11 ± 0.16 molecules a ps, -10.6 ± 3.1 kJ/mol a ps; 230 K: -11.15 ± 1.03 molecules a ps, 9.9 ± 3.6 kJ/mol a ps
+free MISSED: the free energies of ice and liquid cross. 200 K: 0.88 ± 0.57 kJ/mol; 220 K: 1.05 ± 0.64 kJ/mol; 250 K: 1.42 ± 0.74 kJ/mol; 280 K: 1.89 ± 0.85 kJ/mol
+liquid 500 K: -25.202 ± 0.978 kJ/mol, 0.966 ± 0.023 g/cm³
+liquid 440 K: -29.092 ± 0.445 kJ/mol, 1.011 ± 0.003 g/cm³
+liquid 380 K: -33.841 ± 0.427 kJ/mol, 1.072 ± 0.001 g/cm³
+liquid 320 K: -38.343 ± 0.445 kJ/mol, 1.116 ± 0.007 g/cm³
+liquid 280 K: -41.953 ± 0.056 kJ/mol, 1.150 ± 0.004 g/cm³
+liquid 250 K: -44.643 ± 0.108 kJ/mol, 1.179 ± 0.005 g/cm³
+ice 40 K: -58.332 ± 0.133 kJ/mol
+ice 80 K: -56.412 ± 0.098 kJ/mol
+ice 160 K: -52.196 ± 0.232 kJ/mol
+ice 220 K: -48.728 ± 0.243 kJ/mol
+the row         the kernel's own          real water's
+α_s, Å²/ps      56.1604 ± 10.2704         115
+α_l, Å²/ps      21.7932 ± 4.5494          14
+ℓ, kJ/mol       not read                  6
+c_s, kJ/mol/K   0.0586 ± 0.0057           0.0375
+c_l, kJ/mol/K   0.0833 ± 0.0039           0.075
+T_m, K          not read                  273
+R10 not run: the row is not whole

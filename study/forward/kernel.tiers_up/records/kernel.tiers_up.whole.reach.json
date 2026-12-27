@@ -1,0 +1,87 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.whole.reach",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T05:59:03+00:00",
+ "says": "The kernel's near clouds and its few waves hold the push of the charges within 0.29 MPa of their whole sum across a liquid, and within 1.87 across an ice. The bar was 3. The law before it stood 28.9 off.",
+ "about": {
+  "what": "model",
+  "name": "the reach of the charges under the sixth law"
+ },
+ "when": "Four frames of 600 molecules each. The whole sum is the gate's own arithmetic, with waves up to 0.62 a bohr. The kernel keeps those under 0.36. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "809a7c66b40bf0485b80f80c3cde3bec3602ab02235b01d70c5bd7a92a873318"
+    },
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/S5U_RESULTS.md"
+   },
+   "how": "the record of the tier"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f6905715461a0aee089c3580f99285463c603895753a49d1d6fc778108e54450"
+    },
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/gate5u.mjs"
+   },
+   "how": "the whole sum"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "79950139b21c4c1eb0d79cc9692df44ad2665f3504026668899993f773f35807"
+    },
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/kernel_s5u.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.whole.plants"
+   }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.joined.reach"
+   },
+   "how": "the same reading under the law before it"
+  }
+ ],
+ "wrong_if": "gate5u.mjs, run again on these bytes, reads the push past the bar.",
+ "numbers": [
+  {
+   "name": "the push off the whole sum, liquid",
+   "value": "0.29",
+   "unit": "MPa"
+  },
+  {
+   "name": "the push off the whole sum, ice",
+   "value": "1.87",
+   "unit": "MPa"
+  },
+  {
+   "name": "the bar",
+   "value": "3",
+   "unit": "MPa"
+  }
+ ],
+ "native": {
+  "id": "WHOLE.md, U3",
+  "label": "the reach"
+ }
+}

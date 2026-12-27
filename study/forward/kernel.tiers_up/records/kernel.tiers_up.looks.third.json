@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.looks.third",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-26T07:51:51+00:00",
+ "says": "A step twice as long loses exactly what the middle one of three looks adds: half a step times the first look, less twice the middle one, and the last. No rule from the two outer looks gives it, and each part of a force has its own.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/Looks.lean dropped, no_rule_of_two, by_parts"
+ },
+ "when": "The step takes the straight line between two looks for what lies between them. The theorem does not say how large the third look is, nor at which step a walk begins to heat. Those are read on the walk. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a4da4ee22821cd8874a5bcb75ba7b7d632e8359b16f023728e48809014bd5f73"
+    },
+    "at": "CIRISAI/CIRISHolon 0ae7dacbdd33ab509dc9ad7884493bff54de2fe7 lean/CIRISHolon/Looks.lean"
+   },
+   "how": "dropped, two_are_blind, no_rule_of_two, by_parts and beat_turns_back, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.third.always"
+   },
+   "how": "the same count, of three bodies"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "found.a9a.local_state_2.mend1.proof.third_parity"
+   },
+   "how": "the third in CIRISOntology, on three coins"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "dropped",
+  "label": "CIRISHolon.Looks"
+ }
+}

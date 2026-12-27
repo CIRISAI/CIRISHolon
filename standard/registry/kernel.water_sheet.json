@@ -1,0 +1,480 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.water_sheet",
+  "name": "the cube's sheet and its flow's six numbers, laid from a walk of the kernel's own water",
+  "plain": "S5v is the chain that goes from a law of water to the cube's own sheet of phases. One call steps the walk and keeps a book of the push along the column, five sums, from which two gauges read one pressure: what the walls feel, and what the molecules carry and hand on. A program of the referee puts one function of 20 numbers through the pressures, energies and densities read, finds where its liquid and its vapour balance, ties ice to it at the melting temperature read, and lays the three as the file that the reader of phases takes with no change. One call hands the flow three conductivities and three heats, which its text no longer types. The chain is held to waters whose answer is known. No number of the page's cube is moved by it: the runs under the joined law are due.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the window's molecules of S5, up to 1,200 rigid waters; the book of the push, a count and five sums; the flow's box, up to 27 composites a side, and its six numbers; a sheet of up to 65,536 nodes in volume, energy, temperature and pressure",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5v.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_grown",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_bench",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_phases",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_flow",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5V_RESULTS.md",
+      "quote": "`v_steps` steps the walk and keeps five sums, from which two gauges read one pressure."
+    },
+    {
+      "path": "engine/kernel/S5V_RESULTS.md",
+      "quote": "**`sheet5v`**, an example of the referee, puts one function of 20 numbers through the readings, ties ice to it, and writes `sheet5v.bin` and the water's own numbers, each with its error."
+    },
+    {
+      "path": "engine/kernel/S5V_RESULTS.md",
+      "quote": "**`f_law`** hands the flow three conductivities and three heats. `f_begin` lays no box before it."
+    },
+    {
+      "path": "engine/kernel/S5V_RESULTS.md",
+      "quote": "**No number of the cube is handed up by it until the runs stand.** W1 to W4 are not run. The page's cube stands on published water and on six typed numbers as before."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what a call returns, the digest of the book's words, the flow's state under six numbers that no text types, and the codes of the handing"
+    },
+    {
+      "id": "book",
+      "reads": "the sum of a molecule's mass, height and speed along the column, moved by the step, against the book's sums"
+    },
+    {
+      "id": "known_water",
+      "reads": "the boiling line that the builder reads back from the readings of a water whose answer is declared"
+    },
+    {
+      "id": "laid",
+      "reads": "the temperature that the kernel's reader gives at the middle of every element of a laid sheet, against the function the sheet was laid from"
+    },
+    {
+      "id": "two_phases",
+      "reads": "the temperature of a composite of the flow that holds ice and liquid together, or liquid and vapour, against the function's own line"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SHEET.md",
+            "quote": "the module equals the pins at every record; the law's scripts leave their own pins here"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the book's five sums and count, the flow's amounts, energies and momenta and the digests, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5v.json, by holon-kernel-ref's examples/pin5v.rs)",
+            "over": "every record: 116 of the walk, 49 of the flow and 50 calls of the handing"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "book/step_theorem",
+      "readers": [
+        {
+          "id": "step_theorem",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SHEET.md",
+            "quote": "over 400 steps with no bath the gate's own `Σ M Z V` moves by the step times the book's sums, within 1e-10 of what moved"
+          },
+          "budget": {
+            "quantity": "the change of the sum of M Z V over 400 steps less the step times the book's sums, over what moved: the larger of a gas and a box",
+            "bound": 1e-10,
+            "unit": "relative"
+          },
+          "reads": [
+            "book"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "known_water/builder",
+      "readers": [
+        {
+          "id": "builder",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SHEET.md",
+            "quote": "from the exact readings of a function of B6's form it gives that function's line back within 1%"
+          },
+          "budget": {
+            "quantity": "a number of the boiling line read back less the declared water's, over the latter: the largest of the boiling pressure, the vapour's and the liquid's density and the heat of boiling",
+            "bound": 0.01,
+            "unit": "relative"
+          },
+          "reads": [
+            "known_water"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "laid/phase_reader",
+      "readers": [
+        {
+          "id": "phase_reader",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SHEET.md",
+            "quote": "the elements' middles within 0.12 K, as the published sheet's are, the bar with `T0` over 310 K"
+          },
+          "budget": {
+            "quantity": "the reader's temperature at an element's middle less the function's there, in kelvin: the largest over every element of the waters laid at a T0 of 310 K",
+            "bound": 0.12,
+            "unit": "absolute"
+          },
+          "reads": [
+            "laid"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "two_phases/flow_on_the_line",
+      "readers": [
+        {
+          "id": "flow_on_the_line",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SHEET.md",
+            "quote": "composites that hold two phases stand within 0.2 K of the functions' lines"
+          },
+          "budget": {
+            "quantity": "a composite's temperature less the function's line at its pressure, in kelvin: the largest over the composites that hold ice and liquid",
+            "bound": 0.2,
+            "unit": "absolute"
+          },
+          "reads": [
+            "two_phases"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SHEET.md",
+            "quote": "the module equals the pins at every record; the law's scripts leave their own pins here"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the book's five sums and count, the flow's amounts, energies and momenta and the digests, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5v.json, by holon-kernel-ref's examples/pin5v.rs)",
+            "over": "every record: 116 of the walk, 49 of the flow and 50 calls of the handing"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "step_theorem",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SHEET.md",
+            "quote": "over 400 steps with no bath the gate's own `Σ M Z V` moves by the step times the book's sums, within 1e-10 of what moved"
+          },
+          "budget": {
+            "quantity": "the change of the sum of M Z V over 400 steps less the step times the book's sums, over what moved: the larger of a gas and a box",
+            "bound": 1e-10,
+            "unit": "relative"
+          },
+          "reads": [
+            "book"
+          ]
+        },
+        {
+          "id": "builder",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SHEET.md",
+            "quote": "from the exact readings of a function of B6's form it gives that function's line back within 1%"
+          },
+          "budget": {
+            "quantity": "a number of the boiling line read back less the declared water's, over the latter: the largest of the boiling pressure, the vapour's and the liquid's density and the heat of boiling",
+            "bound": 0.01,
+            "unit": "relative"
+          },
+          "reads": [
+            "known_water"
+          ]
+        },
+        {
+          "id": "phase_reader",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SHEET.md",
+            "quote": "the elements' middles within 0.12 K, as the published sheet's are, the bar with `T0` over 310 K"
+          },
+          "budget": {
+            "quantity": "the reader's temperature at an element's middle less the function's there, in kelvin: the largest over every element of the waters laid at a T0 of 310 K",
+            "bound": 0.12,
+            "unit": "absolute"
+          },
+          "reads": [
+            "laid"
+          ]
+        },
+        {
+          "id": "flow_on_the_line",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SHEET.md",
+            "quote": "composites that hold two phases stand within 0.2 K of the functions' lines"
+          },
+          "budget": {
+            "quantity": "a composite's temperature less the function's line at its pressure, in kelvin: the largest over the composites that hold ice and liquid",
+            "bound": 0.2,
+            "unit": "absolute"
+          },
+          "reads": [
+            "two_phases"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5v on S5y's module: rigid water at a step of 2.5 fs under a law that is handed, law 3 in the tests; pressures of a column open along one axis between two walls; one function of 20 numbers of a declared form over ice Ih, the liquid, the vapour and the one fluid from 200 to 500 K and up to 60 MPa; the flow at 5 composites a side in its tests, its heat conducted 2.0e10 times faster than water's; the slip of the flow declared; atoms classical; binary64, one operation at a time; the runs of 2026-12-26 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5V_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "68ce8c6019d1e1f69e4cf3ce9175b4ce217bdfd58f7a5f40c163b8b909695b2f"
+          },
+          "quote": "equal to the referee's pins at 165 records of nine scripts, 116 of the walk and 49 of the flow on six numbers that no text types, and at 50 calls of the handing"
+        },
+        {
+          "gate": "the kernel, S5v: the committed kernel_s5v.wasm meets the referee's pins (pins5v.sha256; S5v 2 kernel gates and the sheet's 3, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "book/step_theorem",
+        "of": "reader",
+        "reader": "step_theorem"
+      },
+      "bound": {
+        "value": 1.1e-11,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5V_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "68ce8c6019d1e1f69e4cf3ce9175b4ce217bdfd58f7a5f40c163b8b909695b2f"
+          },
+          "quote": "over 400 steps the sum of `M Z V` moves by the book's sums, but for 1.1e-11 of what moved in the gas and 1.3e-12 in the box (bar 1e-10)"
+        },
+        {
+          "gate": "the kernel, S5v: the committed kernel_s5v.wasm meets the referee's pins (pins5v.sha256; S5v 2 kernel gates and the sheet's 3, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "known_water/builder",
+        "of": "reader",
+        "reader": "builder"
+      },
+      "bound": {
+        "value": 0.0041,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5V_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "68ce8c6019d1e1f69e4cf3ce9175b4ce217bdfd58f7a5f40c163b8b909695b2f"
+          },
+          "quote": "from exact readings of a declared water its boiling pressure comes back within 0.30%, vapour 0.41%, liquid 0.044%, heat of boiling 0.17% (bar 1%)"
+        },
+        {
+          "gate": "the kernel, S5v: the committed kernel_s5v.wasm meets the referee's pins (pins5v.sha256; S5v 2 kernel gates and the sheet's 3, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "laid/phase_reader",
+        "of": "reader",
+        "reader": "phase_reader"
+      },
+      "bound": {
+        "value": 0.112,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5V_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "68ce8c6019d1e1f69e4cf3ce9175b4ce217bdfd58f7a5f40c163b8b909695b2f"
+          },
+          "quote": "fluid nodes within 8.1e-16 of the function, ties within 3.4e-14 `RT`, middles within 0.112 K, and 0.164 K at twice the `T0`"
+        },
+        {
+          "gate": "the kernel, S5v: the committed kernel_s5v.wasm meets the referee's pins (pins5v.sha256; S5v 2 kernel gates and the sheet's 3, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "two_phases/flow_on_the_line",
+        "of": "reader",
+        "reader": "flow_on_the_line"
+      },
+      "bound": {
+        "value": 0.01,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5V_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "68ce8c6019d1e1f69e4cf3ce9175b4ce217bdfd58f7a5f40c163b8b909695b2f"
+          },
+          "quote": "Where ice and liquid stand together under the medium they stand within 0.01 K of the functions' 250.15 K."
+        },
+        {
+          "gate": "the kernel, S5v: the committed kernel_s5v.wasm meets the referee's pins (pins5v.sha256; S5v 2 kernel gates and the sheet's 3, the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants5v.mjs: six in the book, five in the handing, law 3 not laid and a box's density over its whole length; a fault is caught when any test is red",
+      "planted": 13,
+      "caught": 13,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5V_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "68ce8c6019d1e1f69e4cf3ce9175b4ce217bdfd58f7a5f40c163b8b909695b2f"
+          },
+          "quote": "`node plants5v.mjs`, 13 of 13 caught: six in the book, five in the handing, law 3 not laid and a box's density over its whole length."
+        }
+      ]
+    },
+    {
+      "what": "the faults planted by sheetgate5v.mjs --plants at the sheet and its builder; four of them are caught by the builder, which refuses to lay the water",
+      "planted": 13,
+      "caught": 13,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5V_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "68ce8c6019d1e1f69e4cf3ce9175b4ce217bdfd58f7a5f40c163b8b909695b2f"
+          },
+          "quote": "`node sheetgate5v.mjs --plants`, 13 of 13, at the sheet and its builder."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "the_book_over_the_step": {
+      "value": 1.007,
+      "unit": "relative",
+      "source": {
+        "path": "engine/kernel/S5V_RESULTS.md",
+        "quote": "`v_steps` takes 1.007 of `k_steps` (bar 1.02), the median of five processes, 0.994 to 1.009, at 600 molecules and 5.2 ms a step."
+      }
+    },
+    "the_same_form_on_published_water_boils_at": {
+      "value": 371.4,
+      "unit": "K",
+      "source": {
+        "path": "engine/kernel/S5V_RESULTS.md",
+        "quote": "the critical point is 664 ± 7 K, and the liquid boils at 371.4 ± 2.3 K at one atmosphere."
+      }
+    }
+  },
+  "not_claimed": [
+    "Any number of real water. The readings of law 3 that the tests lay are short walks on trial, and no run of the brief is made.",
+    "That the function between the readings is the water's own. Its form is declared, and its line near the critical point is the least known.",
+    "The dense ices. The sheet ends at 60 MPa, and the scenes of ice II to VII stay on the published one."
+  ],
+  "owed": [
+    "W1 to W4 under the joined law, after the row of the same law, and the sheet from them.",
+    "The flow's slip, 0.35, which stays declared: it scales with the flow's cell and not with a molecule.",
+    "The pressure of the row's liquid between walls that no gauge read, taken at 1 MPa."
+  ]
+}

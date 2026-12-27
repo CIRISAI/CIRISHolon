@@ -1,0 +1,64 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.third.time",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26",
+ "says": "The kernel solves three waters, their three pairs and each alone in 0.064 s on one thread.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s4t.wasm, three waters"
+ },
+ "when": "One process on one machine on 2026-12-26: Intel(R) Xeon(R) Processor @ 2.10GHz, 4 processors shared with other work, linux x64, Node v22.24.0. The time is the median of 9 solves of the ring, all seven energies each time. It is this machine's on that day and holds for no other. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cd07a3f882d8956a5dd46788396e175dfcbbfd668cd7a521b15181254e8cf9c6"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/third_time.json"
+   },
+   "how": "the timing"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "212b6a62e32fee256536f3d227c24a5fb00d861082aeeb483c4ad244467b17ca"
+    },
+    "at": "CIRISAI/CIRISHolon 286fcea284df537f131f737887c79a5e31e930cd engine/kernel/kernel_s4t.wasm"
+   },
+   "how": "the module that was timed"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.third.bits"
+   }
+  }
+ ],
+ "wrong_if": "The same solves on this machine and these bytes, with no other work running, read a median over the highest here.",
+ "numbers": [
+  {
+   "name": "three waters, median",
+   "value": "0.064",
+   "unit": "s"
+  },
+  {
+   "name": "three waters, highest",
+   "value": "0.076",
+   "unit": "s"
+  }
+ ],
+ "native": {
+  "id": "FT1",
+  "label": "cost"
+ }
+}

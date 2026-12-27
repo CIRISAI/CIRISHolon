@@ -1,0 +1,128 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.whole.fit",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T05:59:03+00:00",
+ "says": "One call of the kernel forms its law of water from 3,358 pairs and 3,040 triples that it solved. Every molecule of a liquid bends once, in the field of all the others, and the charges and the far pull have no end. The law says its own doubt: 0.135 kJ/mol a molecule of the liquid.",
+ "about": {
+  "what": "model",
+  "name": "the kernel's sixth law of water, formed from its own solves"
+ },
+ "when": "Each molecule is rigid and of the solve's own shape, and the nuclei are classical. The pairs are by CCSD(T) with their space's limit. The triples are by second order, and the far pull's own third stands for what CCSD(T) adds to them. Both hold what the molecules' arms answer, from an older function. The doubt is what the triples leave open in the near third, and 21.5 MPa of push goes with it. The kinds of number and their cuts are declared, and no measured number of water is read. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "809a7c66b40bf0485b80f80c3cde3bec3602ab02235b01d70c5bd7a92a873318"
+    },
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/S5U_RESULTS.md"
+   },
+   "how": "the record of the tier"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "25b751c69e04137ba3da08460b9b9474cfae4418e3e6a1620e88974deea09ee0"
+    },
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/map5u.json"
+   },
+   "how": "the solved pairs and triples"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4e1a739289d0c00c84c6e00c80fa3af2fce251cbeeae0b8a5ac90ac8495ea893"
+    },
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/s5u_runs/out/fit.txt"
+   },
+   "how": "the fits' lines"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a9cc4354ec9bad1e942fabb10525c97e79c2c4c5da027d71df27ea62ad54a015"
+    },
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/grow5u.mjs"
+   },
+   "how": "the program that ran it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "79950139b21c4c1eb0d79cc9692df44ad2665f3504026668899993f773f35807"
+    },
+    "at": "CIRISAI/CIRISHolon 61cc7244e60d586b7a9e43187ca761ddb5744997 engine/kernel/kernel_s5u.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.whole.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.joined.fit"
+   },
+   "how": "the law before it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.limit.rows"
+   },
+   "how": "the space's limit of the pairs"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.arms.pairs"
+   },
+   "how": "what the arms answer"
+  }
+ ],
+ "wrong_if": "u_fit, run again on these bytes, or a second arithmetic on the same rows, reads another doubt.",
+ "numbers": [
+  {
+   "name": "pairs",
+   "value": "3358",
+   "unit": "pairs"
+  },
+  {
+   "name": "triples",
+   "value": "3040",
+   "unit": "triples"
+  },
+  {
+   "name": "the doubt of the energy",
+   "value": "0.135",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the doubt of the push",
+   "value": "21.5",
+   "unit": "MPa"
+  }
+ ],
+ "native": {
+  "id": "WHOLE.md, B3 to B9",
+  "label": "the law and its fits"
+ }
+}

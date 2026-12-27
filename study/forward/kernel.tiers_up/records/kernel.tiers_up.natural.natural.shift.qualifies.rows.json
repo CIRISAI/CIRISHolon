@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.natural.natural.shift.qualifies.rows",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.natural.shift"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.limit.rows"
+ },
+ "because": "Those limits keep the narrower space's word for what CCSD(T) adds."
+}

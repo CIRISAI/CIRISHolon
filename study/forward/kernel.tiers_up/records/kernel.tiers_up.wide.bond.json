@@ -1,0 +1,92 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.wide.bond",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T08:27:00+00:00",
+ "says": "Two waters whose oxygens stand 2.9 Å apart along a bond hold 18.04 kJ/mol in the kernel's wider space. Of it 3.64 come from standing in each other's functions, where the minimal space had 17.39.",
+ "about": {
+  "what": "model",
+  "name": "one hydrogen bond between two waters in the wider space"
+ },
+ "when": "The space is aug-cc-pVDZ, declared, 41 functions a water. The energies are coupled cluster's with single and double excitations and the triples by perturbation, oxygen's inner pair held, and the nuclei stand still. What two waters gain alone in each other's functions is an error of the space. With it taken off the bond holds 14.40. In the minimal space the exact energy is -14.39, less than its own gain. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3aa4f7c9faf33987958661644de8c922540100cd5b4873181eab3db0489c6004"
+    },
+    "at": "CIRISAI/CIRISHolon 0c7c7b771f73eb4ab51e5c75097073b881ab1733 engine/kernel/S4B_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9d8db0afbb6165b705606088015b84fd4b5a605e2c323cca405b78e5ddeae9a6"
+    },
+    "at": "CIRISAI/CIRISHolon 0c7c7b771f73eb4ab51e5c75097073b881ab1733 engine/kernel/wide4b.mjs"
+   },
+   "how": "the program that prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "321653d3aa75d3be51faaaa2a4925ccab7810cdc66c9fa96cb69d217a31162b9"
+    },
+    "at": "CIRISAI/CIRISHolon 0c7c7b771f73eb4ab51e5c75097073b881ab1733 engine/kernel/kernel_s4b.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.wide.bits"
+   }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.pair.bond"
+   },
+   "how": "the same bond, exact in the minimal space"
+  }
+ ],
+ "wrong_if": "wide4b.mjs, run again on these bytes, reads another bond or another gain.",
+ "numbers": [
+  {
+   "name": "the bond",
+   "value": "-18.04",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the gain in each other's functions",
+   "value": "3.64",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the bond less the gain",
+   "value": "-14.40",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the gain in the minimal space",
+   "value": "17.39",
+   "unit": "kJ/mol"
+  }
+ ],
+ "native": {
+  "id": "WIDE.md, FB4",
+  "label": "one bond"
+ }
+}

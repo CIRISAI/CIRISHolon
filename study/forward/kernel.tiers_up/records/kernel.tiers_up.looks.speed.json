@@ -1,0 +1,101 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.looks.speed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T07:51:51+00:00",
+ "says": "At the clocks that the kernel reads, a picosecond of 1,200 molecules with the third water in their law takes 3.66 s of one processor, 0.60 of what it takes at 2.5 fs.",
+ "about": {
+  "what": "instrument",
+  "name": "a picosecond of the kernel's own water at the clocks that it reads"
+ },
+ "when": "Medians of five processes on one machine, in seconds of processor. At 2.5 fs it is 6.25 s. Under pairs alone the same picosecond goes from 4.36 s to 1.74 s. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3f834f40bb1c77dfc8de7d2c1545d97f82ee4965690ccddcb735366eef7f8813"
+    },
+    "at": "CIRISAI/CIRISHolon 0ae7dacbdd33ab509dc9ad7884493bff54de2fe7 engine/kernel/S5O_RESULTS.md"
+   },
+   "how": "the record of the walks and of the times"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7acb421ac0f2003548d6e7b7c185c292969801466e73a8ef69b176449858e560"
+    },
+    "at": "CIRISAI/CIRISHolon 0ae7dacbdd33ab509dc9ad7884493bff54de2fe7 engine/kernel/step_time5o.mjs"
+   },
+   "how": "what times them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c68db594e86017a7f1c28b80ad112b447efff5f838d179adb4088b6bd3c9e023"
+    },
+    "at": "CIRISAI/CIRISHolon 0ae7dacbdd33ab509dc9ad7884493bff54de2fe7 engine/kernel/kernel_s5o.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.looks.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.looks.clocks"
+   }
+  }
+ ],
+ "wrong_if": "step_time5o.mjs, run again on this machine with no other work running, reads a larger share.",
+ "numbers": [
+  {
+   "name": "a picosecond at the clocks read",
+   "value": "3.66",
+   "unit": "s"
+  },
+  {
+   "name": "at 2.5 fs",
+   "value": "6.25",
+   "unit": "s"
+  },
+  {
+   "name": "the share",
+   "value": "0.60",
+   "unit": "of 1"
+  },
+  {
+   "name": "pairs alone, at the clocks read",
+   "value": "1.74",
+   "unit": "s"
+  },
+  {
+   "name": "pairs alone, at 2.5 fs",
+   "value": "4.36",
+   "unit": "s"
+  },
+  {
+   "name": "the share, pairs alone",
+   "value": "0.40",
+   "unit": "of 1"
+  }
+ ],
+ "native": {
+  "id": "LOOKS.md, FO1",
+  "label": "cost"
+ }
+}

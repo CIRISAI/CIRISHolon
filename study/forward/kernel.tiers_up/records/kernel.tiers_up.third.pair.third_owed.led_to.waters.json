@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.third.pair.third_owed.led_to.waters",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.pair.third_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.third.waters"
+ },
+ "because": "The question asked how much a third water changes what two hold, and the kernel now solves three."
+}

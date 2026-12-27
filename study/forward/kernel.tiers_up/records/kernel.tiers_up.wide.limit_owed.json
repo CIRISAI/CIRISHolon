@@ -1,0 +1,50 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.wide.limit_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-26T08:27:00+00:00",
+ "says": "How far does a pair of waters in this space stand from the same pair at the limit of all spaces?",
+ "about": {
+  "what": "model",
+  "name": "two waters at the limit of their electrons' space"
+ },
+ "when": "At one hydrogen bond the two still gain 3.64 kJ/mol from each other's functions, the arm is 0.97% long and the bending a few parts in a hundred short. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.wide.bond"
+   },
+   "how": "the gain that is left"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.wide.water"
+   },
+   "how": "the molecule's own debt"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2a390b4ab163f54db8a4618f150cbac5d1cf430cef09f28a8e72dd03ddabb03d"
+    },
+    "at": "CIRISAI/CIRISHolon 0c7c7b771f73eb4ab51e5c75097073b881ab1733 engine/kernel/briefs/WIDE.md"
+   },
+   "how": "what the tier does not claim"
+  }
+ ],
+ "wrong_if": "A record holds the kernel's pairs with their distance from the limit of spaces.",
+ "decided_by": "The same pairs solved in still wider spaces, or by a rule that carries this one to its limit, the difference given a pair.",
+ "native": {
+  "id": "S4B_RESULTS.md, What this tier owes upward",
+  "label": "the space's own limit"
+ }
+}

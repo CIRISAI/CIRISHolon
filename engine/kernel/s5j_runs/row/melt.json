@@ -1,0 +1,29 @@
+{
+ "unit": "melt",
+ "T": null,
+ "err": null,
+ "how": "ice by its springs at rest and its walks; the liquid from its slabs' steam and its energies between",
+ "u0": -60.512209652279125,
+ "rows": [
+  {
+   "T": 200,
+   "d": 0.882,
+   "err": 0.575
+  },
+  {
+   "T": 220,
+   "d": 1.053,
+   "err": 0.638
+  },
+  {
+   "T": 250,
+   "d": 1.421,
+   "err": 0.74
+  },
+  {
+   "T": 280,
+   "d": 1.893,
+   "err": 0.849
+  }
+ ]
+}

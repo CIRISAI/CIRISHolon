@@ -1,0 +1,359 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.third_solve",
+  "name": "three molecules' electrons, solved together in the kernel",
+  "plain": "S4t takes three molecules at rest and solves the electrons of all three at once, of each two and of each alone: seven energies. From the three it takes every pair away and gives every one back. What is left belongs to the three together, and no reading of the pairs holds it. Among three neighbours of ice it is a fifth of what the pairs hold. The basis is declared, and the method is coupled cluster with single and double excitations, for an exact solve of three waters is past any machine here. One water in a field gives the bending that holds a far third.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "three sets of nuclei with their electrons, up to 21 orbitals, with the seven energies of each alone, each two and the three, and one molecule's bending",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s4t.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.pair_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.electron_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.nucleus_count",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S4T_RESULTS.md",
+      "quote": "**The kernel solves three waters at once.** It takes the nuclei of three molecules and finds seven energies"
+    },
+    {
+      "path": "engine/kernel/S4T_RESULTS.md",
+      "quote": "What is left is the third's, and no sum of pairs holds it."
+    },
+    {
+      "path": "engine/kernel/S4T_RESULTS.md",
+      "quote": "In ice the third is a fifth of what the pairs hold, in the row a ninth. A law of pairs has none of it."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the counts, the energies, the third, the bending and the digests that stand after a call"
+    },
+    {
+      "id": "third",
+      "reads": "the energy of three molecules less their three pairs and plus the three alone"
+    },
+    {
+      "id": "bending",
+      "reads": "how far one molecule bends to a field along each axis, and its dipole"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/THIRD.md",
+            "quote": "each module equals its pins at every record"
+          },
+          "budget": {
+            "quantity": "a call's return, the counts, the seven energies by the mean field and by the amplitudes, the third, the bending, the residual, the two refusal words and thirteen digests of whole stages, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4t.json, by holon-kernel-ref's examples/pin4t.rs)",
+            "over": "every record of six scripts: 154 records of 40 fields"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "third/exact",
+      "readers": [
+        {
+          "id": "exact",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/THIRD.md",
+            "quote": "three H2, two HF and H2: `kernel_s4p`'s within 0.02 kJ/mol; HF's rows: the record's, 0.1"
+          },
+          "budget": {
+            "quantity": "the third of three molecules less the exact third of the same three in the same basis, kJ/mol, the largest size over three H2, two HF with H2 and four rows of HF",
+            "bound": 0.1,
+            "unit": "absolute"
+          },
+          "reads": [
+            "third"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "third/bending",
+      "readers": [
+        {
+          "id": "bending",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/THIRD.md",
+            "quote": "at 16 bohr the bending gives the third in a fifth; turned or moved, the same in 1e-9 hartree"
+          },
+          "budget": {
+            "quantity": "the third of three waters 16 bohr from one to the next, against the one that a water's bending and dipole give, as a share of it",
+            "bound": 0.2,
+            "unit": "relative"
+          },
+          "reads": [
+            "third",
+            "bending"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/THIRD.md",
+            "quote": "each module equals its pins at every record"
+          },
+          "budget": {
+            "quantity": "a call's return, the counts, the seven energies by the mean field and by the amplitudes, the third, the bending, the residual, the two refusal words and thirteen digests of whole stages, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4t.json, by holon-kernel-ref's examples/pin4t.rs)",
+            "over": "every record of six scripts: 154 records of 40 fields"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "exact",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/THIRD.md",
+            "quote": "three H2, two HF and H2: `kernel_s4p`'s within 0.02 kJ/mol; HF's rows: the record's, 0.1"
+          },
+          "budget": {
+            "quantity": "the third of three molecules less the exact third of the same three in the same basis, kJ/mol, the largest size over three H2, two HF with H2 and four rows of HF",
+            "bound": 0.1,
+            "unit": "absolute"
+          },
+          "reads": [
+            "third"
+          ]
+        },
+        {
+          "id": "bending",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/THIRD.md",
+            "quote": "at 16 bohr the bending gives the third in a fifth; turned or moved, the same in 1e-9 hartree"
+          },
+          "budget": {
+            "quantity": "the third of three waters 16 bohr from one to the next, against the one that a water's bending and dipole give, as a share of it",
+            "bound": 0.2,
+            "unit": "relative"
+          },
+          "reads": [
+            "third",
+            "bending"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S4t on its own module, in the basis STO-3G, whose numbers are declared; three molecules at rest, every electron of each paired; 21 orbitals and 9 nuclei or fewer; coupled cluster with single and double excitations, every electron in it; the brief's scripts, its three places of three waters and four rows of HF; the runs of 2026-12-26 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4T_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "6d59c85bcf7ba3c2846f3a1fb05b0d5ff9564bae79cf1d3af2223bdca0d1babe"
+          },
+          "quote": "equal to the referee's pins at 154 records of six scripts, 40 fields a record, 13 of them digests of whole stages"
+        },
+        {
+          "gate": "the kernel, S4t: the committed kernel_s4t.wasm meets the referee's pins (pins4t.sha256; S4t 4 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "third/exact",
+        "of": "reader",
+        "reader": "exact"
+      },
+      "bound": {
+        "value": 0.078,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4T_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "6d59c85bcf7ba3c2846f3a1fb05b0d5ff9564bae79cf1d3af2223bdca0d1babe"
+          },
+          "quote": "| HF in a row, 2.6 Å from one to the next | −7.220 | +0.078 | `SEAM_RESULTS.md` |"
+        },
+        {
+          "gate": "the kernel, S4t: the committed kernel_s4t.wasm meets the referee's pins (pins4t.sha256; S4t 4 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "third/bending",
+        "of": "reader",
+        "reader": "bending"
+      },
+      "bound": {
+        "value": 0.014,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4T_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "6d59c85bcf7ba3c2846f3a1fb05b0d5ff9564bae79cf1d3af2223bdca0d1babe"
+          },
+          "quote": "−3.034e-7 hartree, and −3.077e-7 from one water's bending and dipole, 1.4% apart, bar a fifth"
+        },
+        {
+          "gate": "the kernel, S4t: the committed kernel_s4t.wasm meets the referee's pins (pins4t.sha256; S4t 4 gates, the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants4t.mjs, each one edit of the module's text; a fault is caught when any test is red",
+      "planted": 15,
+      "caught": 15,
+      "evidence": [
+        {
+          "path": "engine/kernel/S4T_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "6d59c85bcf7ba3c2846f3a1fb05b0d5ff9564bae79cf1d3af2223bdca0d1babe"
+          },
+          "quote": "`node plants4t.mjs`, 15 of 15 caught: one edit of the text each, built, and put to `gate4t.mjs --small`."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "records_equal_to_the_referee": {
+      "value": 154,
+      "unit": "records",
+      "source": {
+        "path": "engine/kernel/S4T_RESULTS.md",
+        "quote": "equal to the referee's pins at 154 records of six scripts, 40 fields a record, 13 of them digests of whole stages"
+      }
+    },
+    "the_third_of_three_waters_of_ice": {
+      "value": -6.409,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4T_RESULTS.md",
+        "quote": "| as ice holds them | −32.519 | −6.409 | −6.272 | −38.928 |"
+      }
+    },
+    "the_pairs_of_three_waters_of_ice": {
+      "value": -32.519,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4T_RESULTS.md",
+        "quote": "| as ice holds them | −32.519 | −6.409 | −6.272 | −38.928 |"
+      }
+    },
+    "the_third_of_a_ring": {
+      "value": -7.834,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4T_RESULTS.md",
+        "quote": "| in a ring | +47.611 | −7.834 | −8.146 | +39.778 |"
+      }
+    },
+    "the_third_of_a_row": {
+      "value": -3.419,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4T_RESULTS.md",
+        "quote": "| in a row | −30.015 | −3.419 | −3.703 | −33.434 |"
+      }
+    },
+    "three_waters_solved": {
+      "value": 0.052,
+      "unit": "s",
+      "source": {
+        "path": "engine/kernel/S4T_RESULTS.md",
+        "quote": "The seven energies take 0.052 s of one thread, and the referee, native, 0.068 s."
+      }
+    },
+    "one_waters_bending": {
+      "value": 0.417,
+      "unit": "cubic angstrom",
+      "source": {
+        "path": "engine/kernel/S4T_RESULTS.md",
+        "quote": "One water bends by 0.417 Å³ here, the mean of its three axes, and by 1.45 as measured: 0.29 of it."
+      }
+    }
+  },
+  "not_claimed": [
+    "An energy outside the declared basis, or an exact one of three waters: the method is coupled cluster with single and double excitations.",
+    "A map of thirds. Three places of three waters are read here, and the law of the step takes its own.",
+    "Four molecules at once, a molecule with an unpaired electron, more than 21 orbitals, or nuclei that move while the electrons are solved.",
+    "A property of liquid water."
+  ],
+  "owed": [
+    "A basis in which a water bends as far as a real one: here it bends by 0.29 of it, and a far third is made of that bending.",
+    "What four molecules hold that no three of them hold."
+  ]
+}

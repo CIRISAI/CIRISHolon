@@ -1,0 +1,70 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.sheet.flow",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T05:42:17+00:00",
+ "says": "The kernel's reader of phases takes the laid sheet with no change, and the flow freezes and boils on it. Where ice and liquid stand together they stand within 0.01 K of the function's 250.15 K.",
+ "about": {
+  "what": "model",
+  "name": "the kernel's flow on a sheet laid from the walk's own readings"
+ },
+ "when": "Six waters were laid, and an element's middle stands within 0.112 K of its function, 0.164 K for a water of twice the temperatures. The flow ran on law 3's sheet from short walks on trial, 5 composites a side, with six numbers handed that no text types. At each of 205 records no read left the sheet and the five ledgers were 0. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "68ce8c6019d1e1f69e4cf3ce9175b4ce217bdfd58f7a5f40c163b8b909695b2f"
+    },
+    "at": "CIRISAI/CIRISHolon e75bbbca7c747e2998b0ce956405d89800409a83 engine/kernel/S5V_RESULTS.md"
+   },
+   "how": "the record of the gates' readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e45f653fe0b78eef0d2f4a51e76068509740f49645c3c098f12dbf34dd761f6f"
+    },
+    "at": "CIRISAI/CIRISHolon e75bbbca7c747e2998b0ce956405d89800409a83 engine/kernel/kernel_s5v.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.sheet.bits"
+   }
+  }
+ ],
+ "wrong_if": "sheetgate5v.mjs, run again on these bytes, reads a middle, a place of two phases or a ledger past its bar.",
+ "numbers": [
+  {
+   "name": "an element's middle off its function",
+   "value": "0.112",
+   "unit": "K"
+  },
+  {
+   "name": "ice with liquid off the function's line",
+   "value": "0.01",
+   "unit": "K"
+  },
+  {
+   "name": "records with every ledger at 0",
+   "value": "205",
+   "unit": "records",
+   "out_of": "205"
+  }
+ ],
+ "native": {
+  "id": "SHEET.md, V4 and V5",
+  "label": "the sheet and the flow on it"
+ }
+}

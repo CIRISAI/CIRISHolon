@@ -1,0 +1,386 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.sheet_counted",
+  "name": "the cube's sheet with the nuclei's motion held in counts at every place it is laid from",
+  "plain": "The cube of water stands on a sheet of phases laid from a walk of the kernel's molecules, and in that walk the nuclei move as a classical body does. Real nuclei hold their motion in counts. S5n reads from a walk what the counts add. This chain hears it in the same steps from which the sheet is read, at every place, and puts it through one function of density and temperature for the fluid and one of volume and temperature for ice. The slopes of the two move the sheet's readings: its pressures, energies, volumes and the place where ice and liquid balance. The sheet is then laid as before. It is tested on answers that are known. No number of water is read by it yet in this record: the runs are due under the next law.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the window's rigid waters, their motions named and heard every 5 fs beside the book of the push; a row a place of the free energy, the energy and the heat that the counts add; nine numbers for the fluid and six for ice",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5n.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.motion_count",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_sheet",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_joined",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/COUNTED_RESULTS.md",
+      "quote": "`hear5v.mjs` hears a walk while a program of the sheet or the row makes it. `count5v.mjs` forms the two functions and moves the readings."
+    },
+    {
+      "path": "engine/kernel/COUNTED_RESULTS.md",
+      "quote": "One walk gives the classical reading and its count. The heard walk ends at the unheard one's bytes, and its book is the same."
+    },
+    {
+      "path": "engine/kernel/COUNTED_RESULTS.md",
+      "quote": "No kernel text is written and no module is shipped. `build_s5n.sh` lays the count past the last page of a law and its book."
+    }
+  ],
+  "views": [
+    {
+      "id": "walk",
+      "reads": "the state, the bench and the book of a walk after its last step, heard and not heard"
+    },
+    {
+      "id": "push",
+      "reads": "the pressures that the counted function gives at a place, beside the declared one's"
+    },
+    {
+      "id": "spring",
+      "reads": "ice's push outward for rows of one frequency that goes as a power of the volume"
+    },
+    {
+      "id": "front",
+      "reads": "the temperature at which the counted ice and the counted liquid have one Gibbs energy"
+    }
+  ],
+  "reads": [
+    {
+      "id": "walk/unheard_walk",
+      "readers": [
+        {
+          "id": "unheard_walk",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/COUNTED.md",
+            "quote": "a unit heard ends at the bytes of the unit unheard, and its book is the same"
+          },
+          "budget": {
+            "quantity": "the digests of the state and of the bench and the words of the book after 1,600 steps of 120 molecules, heard, against the same walk's, not heard",
+            "agrees_with": "the walk of the same places and the same law that no call of the count interrupts",
+            "over": "one box of 120 molecules over 1,600 steps and one column of ice over 3,200"
+          },
+          "reads": [
+            "walk"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "push/declared_function",
+      "readers": [
+        {
+          "id": "declared_function",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/COUNTED.md",
+            "quote": "give it back: its pressures within 2 MPa, its energies within 0.05 kJ/mol; exact rows within 1e-9"
+          },
+          "budget": {
+            "quantity": "the pushes given back from rows with 0.3% of scatter and one wild row less the declared function's, in MPa, root mean square over ten sets",
+            "bound": 2,
+            "unit": "absolute"
+          },
+          "reads": [
+            "push"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "spring/power_of_the_volume",
+      "readers": [
+        {
+          "id": "power_of_the_volume",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/COUNTED.md",
+            "quote": "rows of one frequency that goes as `v^(−γ)` give `p_q = γ·ΔE/v` within 1e-6"
+          },
+          "budget": {
+            "quantity": "the push outward less the energy times the power over the volume, over the latter",
+            "bound": 0.000001,
+            "unit": "relative"
+          },
+          "reads": [
+            "spring"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "front/known_crossing",
+      "readers": [
+        {
+          "id": "known_crossing",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/COUNTED.md",
+            "quote": "on two functions with a known crossing the front's place is found within 1e-6 K"
+          },
+          "budget": {
+            "quantity": "the front's temperature less the declared functions' crossing, in kelvin",
+            "bound": 0.000001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "front"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "unheard_walk",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/COUNTED.md",
+            "quote": "a unit heard ends at the bytes of the unit unheard, and its book is the same"
+          },
+          "budget": {
+            "quantity": "the digests of the state and of the bench and the words of the book after 1,600 steps of 120 molecules, heard, against the same walk's, not heard",
+            "agrees_with": "the walk of the same places and the same law that no call of the count interrupts",
+            "over": "one box of 120 molecules over 1,600 steps and one column of ice over 3,200"
+          },
+          "reads": [
+            "walk"
+          ]
+        },
+        {
+          "id": "declared_function",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/COUNTED.md",
+            "quote": "give it back: its pressures within 2 MPa, its energies within 0.05 kJ/mol; exact rows within 1e-9"
+          },
+          "budget": {
+            "quantity": "the pushes given back from rows with 0.3% of scatter and one wild row less the declared function's, in MPa, root mean square over ten sets",
+            "bound": 2,
+            "unit": "absolute"
+          },
+          "reads": [
+            "push"
+          ]
+        },
+        {
+          "id": "power_of_the_volume",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/COUNTED.md",
+            "quote": "rows of one frequency that goes as `v^(−γ)` give `p_q = γ·ΔE/v` within 1e-6"
+          },
+          "budget": {
+            "quantity": "the push outward less the energy times the power over the volume, over the latter",
+            "bound": 0.000001,
+            "unit": "relative"
+          },
+          "reads": [
+            "spring"
+          ]
+        },
+        {
+          "id": "known_crossing",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/COUNTED.md",
+            "quote": "on two functions with a known crossing the front's place is found within 1e-6 K"
+          },
+          "budget": {
+            "quantity": "the front's temperature less the declared functions' crossing, in kelvin",
+            "bound": 0.000001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "front"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5n's count on S5v's book under a law that is handed, law 5 in the tests; rigid water; one molecule's own motions, taken every 5 fs in parts of 5 ps, by the first order and the whole counts of S5n; one function of nine numbers for the fluid over density and temperature and one of six for ice; the structure's own answer to the count left out; binary64, one operation at a time; the tests of 2026-12-26 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "walk/unheard_walk",
+        "of": "reader",
+        "reader": "unheard_walk"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/COUNTED_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "601a5df2d2afb55353580026e90f54995afbb1b66c0c7a597388fe15f95dd5e3"
+          },
+          "quote": "120 molecules under law 5, 1,600 steps: the state `0xdb7024e2eb11fff8`, the bench `0x4109b22856ab37bf` and the book are the unheard walk's"
+        },
+        {
+          "gate": "the kernel, the sheet in counts: build_s5n.sh's default is kernel_s5n.wasm, count5v.mjs D0 to D4 with no walk, 9 of 9 faults caught"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "push/declared_function",
+        "of": "reader",
+        "reader": "declared_function"
+      },
+      "bound": {
+        "value": 0.27,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/COUNTED_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "601a5df2d2afb55353580026e90f54995afbb1b66c0c7a597388fe15f95dd5e3"
+          },
+          "quote": "ten sets with 0.3% of scatter and a wild row: 0.27 MPa and 0.006 kJ/mol, root mean square (bars 2 and 0.05)"
+        },
+        {
+          "gate": "the kernel, the sheet in counts: build_s5n.sh's default is kernel_s5n.wasm, count5v.mjs D0 to D4 with no walk, 9 of 9 faults caught"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "spring/power_of_the_volume",
+        "of": "reader",
+        "reader": "power_of_the_volume"
+      },
+      "bound": {
+        "value": 4.5e-9,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/COUNTED_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "601a5df2d2afb55353580026e90f54995afbb1b66c0c7a597388fe15f95dd5e3"
+          },
+          "quote": "`p_q` is `γ·ΔE/v` within 4.5e-9 (bar 1e-6); ice's energy is its free energy's slope within 3.2e-12 kJ/mol"
+        },
+        {
+          "gate": "the kernel, the sheet in counts: build_s5n.sh's default is kernel_s5n.wasm, count5v.mjs D0 to D4 with no walk, 9 of 9 faults caught"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "front/known_crossing",
+        "of": "reader",
+        "reader": "known_crossing"
+      },
+      "bound": {
+        "value": 6.6e-12,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/COUNTED_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "601a5df2d2afb55353580026e90f54995afbb1b66c0c7a597388fe15f95dd5e3"
+          },
+          "quote": "within 6.6e-12 K of the functions' crossing, 18.3 K under the classical front (bar 1e-6 K)"
+        },
+        {
+          "gate": "the kernel, the sheet in counts: build_s5n.sh's default is kernel_s5n.wasm, count5v.mjs D0 to D4 with no walk, 9 of 9 faults caught"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults switched on by count5v.mjs faults: eight in the functions, the readings and who is named, and the molecules named once; a fault is caught when a test that is green with no fault is red",
+      "planted": 9,
+      "caught": 9,
+      "evidence": [
+        {
+          "path": "engine/kernel/COUNTED_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "601a5df2d2afb55353580026e90f54995afbb1b66c0c7a597388fe15f95dd5e3"
+          },
+          "quote": "| the faults | `node count5v.mjs faults`: 9 of 9 caught |"
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "hearing_a_step_at_the_most": {
+      "value": 0.6,
+      "unit": "ms",
+      "source": {
+        "path": "engine/kernel/COUNTED_RESULTS.md",
+        "quote": "The takes and the counts cost 0.4 to 0.6 ms of processor a step of 9.7 to 9.9 ms, at 600 molecules under law 5."
+      }
+    },
+    "known_front_under_the_classical": {
+      "value": 18.3,
+      "unit": "K",
+      "source": {
+        "path": "engine/kernel/COUNTED_RESULTS.md",
+        "quote": "within 6.6e-12 K of the functions' crossing, 18.3 K under the classical front (bar 1e-6 K)"
+      }
+    }
+  },
+  "not_claimed": [
+    "Any number of water. The one trial of the line walked a tenth of each span with a stand-in front.",
+    "The liquid's own answer to the count: how its structure gives way is read by a ring of copies and not here.",
+    "The counted sheet's gate on a law's water: on the trial one line of it, steam beside liquid, is red, and the classical sheet of the same trial is red there too."
+  ],
+  "owed": [
+    "FD1 to FD5 under law 6: the free energy added, the density, the heat of boiling, the melting point and the liquid's heat.",
+    "D4 on heard rows of full length, and D5, the gate of the counted sheet."
+  ]
+}

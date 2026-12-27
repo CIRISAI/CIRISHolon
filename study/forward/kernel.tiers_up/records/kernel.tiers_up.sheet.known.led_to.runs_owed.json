@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.sheet.known.led_to.runs_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.sheet.known"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.sheet.runs_owed"
+ },
+ "because": "The program gives a known water back, and the kernel's own is next."
+}

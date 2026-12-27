@@ -63,6 +63,8 @@
 //! | 5 | `y_fit` | `x_fit` has not run, so there are no walls |
 //! | 6 | a reading | it is out of its range, or no fit stands |
 //! | 7 | `y_law` | a mask for law 3 past eight bits |
+//!
+//! Law 5's module reads the pairs, their head and the cut in the wide form, and has code 8 (`seat5.rs`, 14).
 
 use super::cross::{cross, floored, Sites, CROSS_ROW, OO_REACH, REC2};
 use super::fit5y::{self, Work};
@@ -490,10 +492,11 @@ impl Mirror {
         if self.cross.fitted == 0 {
             return self.yrefuse(5);
         }
-        if n < fit5y::LEAST as i32 || n > fit5y::ROWS as i32 {
+        let o = self.poly.work.o;
+        if n < fit5y::LEAST as i32 || n > o.rows as i32 {
             return self.yrefuse(3);
         }
-        let map = &self.poly.map[..fit5y::HEAD + fit5y::ROW * n as usize];
+        let map = &self.poly.map[..o.form.head + o.form.row * n as usize];
         if fnv_bytes(map) != fnv {
             return self.yrefuse(2);
         }
@@ -518,6 +521,9 @@ impl Mirror {
         put_f64(bank, REC3 + 224, 0.0);
         put_f64(bank, REC3 + 256, 0.0);
         put_i32(bank, 0, 4);
+        // law 5's module keeps the head this fit stands on
+        let head = self.joined.head.len();
+        self.joined.head.copy_from_slice(&self.poly.map[..head]);
         0
     }
 
@@ -529,6 +535,9 @@ impl Mirror {
         }
         if off & !255 != 0 {
             return self.yrefuse(7);
+        }
+        if self.head_is_wide() {
+            return self.yrefuse(8);
         }
         if self.l_law(3, off & 127, fnv) != 0 {
             return -1;
@@ -552,6 +561,15 @@ impl Mirror {
         0
     }
 
+    /// The function's cut (bohr): choice 4's, and in law 5's module the head's the last fit stood on.
+    fn poly_cut(&self) -> f64 {
+        if self.joined.here() {
+            super::seat5::Head::read(&self.joined.head).cut
+        } else {
+            CUT
+        }
+    }
+
     /// A reading's range: `i` under `most` with a fit that stands. Else code 6.
     fn y_in(&mut self, i: i32, most: i32) -> bool {
         let good = self.poly.fitted != 0 && (i as u32) < most as u32;
@@ -562,26 +580,30 @@ impl Mirror {
     }
 
     /// `y_pair(i) -> f64`: the term's energy of the map's row `i` (hartree), read in bohr with no shift and no force.
-    /// Any of the region's 1,024 rows is read, so the host lays a pair past the fit's and reads it.
+    /// Any of the region's rows is read, so the host lays a pair past the fit's and reads it.
     pub fn y_pair(&mut self, i: i32) -> f64 {
-        if !self.y_in(i, fit5y::ROWS as i32) {
+        if !self.y_in(i, self.poly.work.o.rows as i32) {
             return 0.0;
         }
-        let (ri, rj) = fit5y::sites(&fit5y::row(&self.poly.map, i as usize));
-        let p = [1.0, 1.0, get_f64(&self.poly.tab, 8), 0.0, CUT - BAND, CUT];
+        let (ri, rj) = fit5y::sites(&self.poly.work.o.at(&self.poly.map, i as usize));
+        let cut = self.poly_cut();
+        let p = [1.0, 1.0, get_f64(&self.poly.tab, 8), 0.0, cut - BAND, cut];
         let s = Served::new(&self.poly.tab, p, self.laws.exp);
         let (mut fi, mut fj) = ([[0.0; 3]; 3], [[0.0; 3]; 3]);
         y_read(&s, &ri, &rj, [0.0, 0.0], true, &mut fi, &mut fj).0
     }
 
     /// `y_doubt(i) -> f64`: `|L⁻¹z|²` of the map's row `i` under the last fit, `z` its scaled monomials times its own
-    /// weight. A row whose energy is not known holds 0.0 there, and its weight is 1. Any of the 1,024 rows is read.
+    /// weight. A row whose energy is not known holds 0.0 there, and its weight is 1. Any of the region's rows is
+    /// read.
     pub fn y_doubt(&mut self, i: i32) -> f64 {
-        if !self.y_in(i, fit5y::ROWS as i32) {
+        if !self.y_in(i, self.poly.work.o.rows as i32) {
             return 0.0;
         }
         let rate = get_f64(&self.poly.tab, 8);
-        self.poly.work.doubt(&fit5y::row(&self.poly.map, i as usize), rate)
+        let row = self.poly.work.o.at(&self.poly.map, i as usize);
+        let cut = self.poly_cut();
+        self.poly.work.doubt(&row, rate, cut)
     }
 
     /// `y_left(i) -> f64`: the weighted error (hartree) the last fit makes on its pair `i` left out of it.
@@ -589,7 +611,7 @@ impl Mirror {
         if !self.y_in(i, self.poly.n) {
             return 0.0;
         }
-        self.poly.work.w[fit5y::FK + i as usize]
+        self.poly.work.w[self.poly.work.o.fk + i as usize]
     }
 
     /// `y_number(j) -> f64`: number `j` of the 136 (hartree), in the order of this file's head.

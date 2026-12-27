@@ -1,0 +1,90 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.third.exact",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T03:41:34+00:00",
+ "says": "On four rows of three hydrogen fluorides the kernel's third stands within 0.078 kJ/mol of the exact one on record, which is -7.22 kJ/mol in the nearest row.",
+ "about": {
+  "what": "model",
+  "name": "the third of four rows of hydrogen fluoride, beside the exact one"
+ },
+ "when": "The basis is STO-3G, declared. The energies are coupled cluster's with single and double excitations, every electron in them, and the nuclei stand still. The rows stand 2.6, 2.8, 3.0 and 3.5 Å from one to the next. The exact thirds are the engine's record, every arrangement of the electrons in the same basis. Three waters are past an exact solve. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5e746788999605b3b03d41e166f2e839113716b009fc5279a91544c9eb7bb03a"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/third_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "212b6a62e32fee256536f3d227c24a5fb00d861082aeeb483c4ad244467b17ca"
+    },
+    "at": "CIRISAI/CIRISHolon 286fcea284df537f131f737887c79a5e31e930cd engine/kernel/kernel_s4t.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.third.bits"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c69e83dd01ffe5e7807e6da530aab44ce261e5a3231af285a10d069810c37ecd"
+    },
+    "at": "CIRISAI/CIRISHolon 286fcea284df537f131f737887c79a5e31e930cd conformance/water_observatory/SEAM_RESULTS.md"
+   },
+   "how": "the engine's exact solve of the rows"
+  }
+ ],
+ "wrong_if": "The four rows, solved again on these bytes, read a third further from the record than here.",
+ "numbers": [
+  {
+   "name": "largest miss",
+   "value": "0.078",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "miss at 2.6 Å",
+   "value": "0.078",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "miss at 2.8 Å",
+   "value": "0.037",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "miss at 3.0 Å",
+   "value": "0.018",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "miss at 3.5 Å",
+   "value": "0.004",
+   "unit": "kJ/mol"
+  }
+ ],
+ "native": {
+  "id": "THIRD.md, T2",
+  "label": "the exact third"
+ }
+}

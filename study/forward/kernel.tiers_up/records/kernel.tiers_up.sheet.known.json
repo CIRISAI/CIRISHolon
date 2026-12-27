@@ -1,0 +1,79 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.sheet.known",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T05:42:17+00:00",
+ "says": "From the exact readings of a declared water the program gives its boiling line back: the pressure within 0.30%, the vapour within 0.41%, the liquid within 0.044% and the heat of boiling within 0.17%.",
+ "about": {
+  "what": "model",
+  "name": "the program that lays the cube's sheet, on a water whose answer is known"
+ },
+ "when": "With the scatter of the runs put on the readings, 20 sets come back within 5.2, 6.1, 2.4 and 1.7% rms from 230 to 290 K. The declared water is of the program's own form, one function of 20 numbers, so the test holds the arithmetic and the readings asked for, and not the form. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "68ce8c6019d1e1f69e4cf3ce9175b4ce217bdfd58f7a5f40c163b8b909695b2f"
+    },
+    "at": "CIRISAI/CIRISHolon e75bbbca7c747e2998b0ce956405d89800409a83 engine/kernel/S5V_RESULTS.md"
+   },
+   "how": "the record of the gates' readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e45f653fe0b78eef0d2f4a51e76068509740f49645c3c098f12dbf34dd761f6f"
+    },
+    "at": "CIRISAI/CIRISHolon e75bbbca7c747e2998b0ce956405d89800409a83 engine/kernel/kernel_s5v.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.sheet.bits"
+   }
+  }
+ ],
+ "wrong_if": "sheetgate5v.mjs, run again, reads one of these past its bar of 1% or, with the scatter, 7%.",
+ "numbers": [
+  {
+   "name": "the boiling pressure, from exact readings",
+   "value": "0.30",
+   "unit": "%"
+  },
+  {
+   "name": "the vapour's density",
+   "value": "0.41",
+   "unit": "%"
+  },
+  {
+   "name": "the liquid's density",
+   "value": "0.044",
+   "unit": "%"
+  },
+  {
+   "name": "the heat of boiling",
+   "value": "0.17",
+   "unit": "%"
+  },
+  {
+   "name": "the boiling pressure, with the runs' scatter",
+   "value": "5.2",
+   "unit": "% rms"
+  }
+ ],
+ "native": {
+  "id": "SHEET.md, V3",
+  "label": "the builder"
+ }
+}

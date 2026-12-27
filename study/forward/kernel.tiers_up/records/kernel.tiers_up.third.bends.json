@@ -1,0 +1,76 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.third.bends",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-26T03:41:34+00:00",
+ "says": "A water bends to a field by 0.805 Å³ across its arms, 0.0066 out of its plane and 0.439 along its bisector. Far waters hold their third by this bending.",
+ "about": {
+  "what": "model",
+  "name": "one water in a field, solved in the kernel"
+ },
+ "when": "The basis is STO-3G, declared. The energies are coupled cluster's with single and double excitations, every electron in them, and the nuclei stand still. The field is 1/128 of an atomic unit, each way along each axis. The basis holds a part of a real water's bending, and a wider one is owed. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5e746788999605b3b03d41e166f2e839113716b009fc5279a91544c9eb7bb03a"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/third_read.json"
+   },
+   "how": "make_records.mjs's reading of the module's exports"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "212b6a62e32fee256536f3d227c24a5fb00d861082aeeb483c4ad244467b17ca"
+    },
+    "at": "CIRISAI/CIRISHolon 286fcea284df537f131f737887c79a5e31e930cd engine/kernel/kernel_s4t.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.third.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.exact.electrons"
+   },
+   "how": "one water's own electrons"
+  }
+ ],
+ "wrong_if": "t_bend on these bytes reads another bending.",
+ "numbers": [
+  {
+   "name": "across the arms",
+   "value": "5.4351",
+   "unit": "cubic bohr"
+  },
+  {
+   "name": "out of the plane",
+   "value": "0.0443",
+   "unit": "cubic bohr"
+  },
+  {
+   "name": "along the bisector",
+   "value": "2.9622",
+   "unit": "cubic bohr"
+  }
+ ],
+ "native": {
+  "id": "THIRD.md, FT2",
+  "label": "one water's bending"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.limit.limit.bond.led_to.rows",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.limit.bond"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.limit.rows"
+ },
+ "because": "The same solve on every near pair of the law's map."
+}

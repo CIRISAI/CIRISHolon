@@ -1,0 +1,575 @@
+{
+ "what": "The third cube, on law 5, beside the cubes on law 3 and law 4 and on published water. A trial: the first pass of the walks, a quarter of each span, one laying. Published numbers enter no program that makes the rest.",
+ "sheet": {
+  "from": "the first pass, 46 readings, 50 numbers, 9 readings over 3 errors from the function",
+  "nodes": 44645,
+  "bytes": 3032564,
+  "region_K": [
+   196,
+   750
+  ],
+  "draws": "19 of 20 stand",
+  "law_module_sha256": "345213dd63174b2941d31af9c1af7122eb813f3ff0b65c6f293f12c81c36e5da",
+  "ice_tie": "the ice is tied at 197.4 K, the bound that the fronts give and not a melting point that they read",
+  "gate": "red. V4: nodes, ties and outline hold; the ice at 3 and 18.5 MPa melts under the sheet’s cold end, 195 K, and one element at 196.7 K is not read as its own phases. V5: the freeze asks for faces at 177 K, off the sheet, and stops; run alone, the boiling half holds its line, its guards and its ledgers and misses one count, 0 composites of steam with liquid at 3 MPa",
+  "with_virials": {
+   "note": "the same readings with law 5’s second virials joined; 6 of 20 draws stand",
+   "boils_K": 395.0980999104476,
+   "critical_K": 707.1567884637658
+  }
+ },
+ "properties": [
+  {
+   "what": "form at 300 K and 1 atm",
+   "law3": "steam",
+   "law4": "ice, 6.5 kJ/mol under the liquid",
+   "real": "liquid",
+   "law5": "liquid",
+   "error": "ice stands 1.9 ± 0.8 kJ/mol over it at 280 K, by free energies",
+   "owed_to": "no difference is left",
+   "wires": ""
+  },
+  {
+   "what": "liquid boils at 1 atm",
+   "law3": "none: no liquid at 1 atm",
+   "law4": "345.5 K",
+   "real": "373.1 K",
+   "law5": "400 ± 3 K",
+   "error": "395 K with the virials in; 402 ± 11 K from the slabs’ steam and the walks’ energies",
+   "owed_to": "the liquid binds too hard: W7, the space’s own limit, takes 4.9 kJ/mol off it on trial, and W4, the nuclei’s counted motion, 9.0; W6, the arms, give back 3.2",
+   "wires": "W7, W4, W6"
+  },
+  {
+   "what": "steam pressure over the liquid, 300 K",
+   "law3": "8.6 MPa",
+   "law4": "4.9 kPa",
+   "real": "3.54 kPa",
+   "law5": "0.85 ± 0.04 kPa",
+   "error": "1.02 kPa with the virials in; no steam is walked under 445 K",
+   "owed_to": "the same as the boiling point",
+   "wires": "W7, W4, W6"
+  },
+  {
+   "what": "density of the liquid, 300 K and 1 atm",
+   "law3": "no liquid",
+   "law4": "1,131 kg/m³",
+   "real": "996.6 kg/m³",
+   "law5": "1,136 ± 2 kg/m³",
+   "error": "1,131 ± 6 between two readings, with no function",
+   "owed_to": "W7, the space’s own limit: on trial it takes 0.07 g/cm³ off a slab of this law, half of the miss. More solved pairs take 0.03. The rest has no wire with a size",
+   "wires": "W7, more places, open"
+  },
+  {
+   "what": "the liquid turns at its densest",
+   "law3": "not read",
+   "law4": "not read",
+   "real": "277 K",
+   "law5": "not down to 247 K: 1.150 ± 0.004 at 276 K, 1.179 ± 0.005 at 247 K, g/cm³",
+   "error": "two walks",
+   "owed_to": "the same as the density; no walk on trial has the turn",
+   "wires": "open"
+  },
+  {
+   "what": "energy of the ice at rest",
+   "law3": "−40.8 kJ/mol",
+   "law4": "−75.8 kJ/mol",
+   "real": "−58.9 kJ/mol",
+   "law5": "−60.5 kJ/mol",
+   "error": "by the springs’ walk, the clouds’ own energy counted",
+   "owed_to": "W7, the space’s own limit, +3.3 on trial, and W6, the arms, −3.9: the two nearly cancel. The 1.6 left is in the third’s fit, more solved places and W5, four waters and more",
+   "wires": "W7, W6, W5"
+  },
+  {
+   "what": "density of the ice",
+   "law3": "879 kg/m³ at 250 K",
+   "law4": "1,203 kg/m³ at 300 K",
+   "real": "934 at rest; 917 kg/m³ at 273 K",
+   "law5": "945 ± 6 kg/m³ at 60 K; 914 ± 7 kg/m³ at 197 K",
+   "error": "the 197 K number is carried by the cell’s growth, 3.1% from 98 to 216 K, twice real ice’s",
+   "owed_to": "under two errors at 60 K. The growth is owed to classical nuclei, W4",
+   "wires": "W4"
+  },
+  {
+   "what": "ice melts at 1 atm",
+   "law3": "250 K, taken and not read",
+   "law4": "513.5 K at 50 MPa; none at 1 atm",
+   "real": "273.15 K",
+   "law5": "at 197 K or under: a bound",
+   "error": "loses 1.1 ± 0.2 molecules a ps at 197 K; no front grows past 3 errors at 140 to 180 K",
+   "owed_to": "open. W4, the nuclei’s counted motion, moves it down by 26 K and W6, the arms, up by 14 to 18. W7, the space’s own limit, is the one that favours ice: on trial it lifts the liquid by 4.9 kJ/mol and the ice by 3.3. How far that moves the melting point is not read. A second place to look: the map’s hole at doubly bonded pairs",
+   "wires": "W7, open"
+  },
+  {
+   "what": "triple point",
+   "law3": "250 K, 0.70 MPa",
+   "law4": "none",
+   "real": "273.16 K, 0.000612 MPa",
+   "law5": "197 K or under; 1.4e-8 MPa at 197 K",
+   "error": "by the bound",
+   "owed_to": "the same as the melting point",
+   "wires": "W7, open"
+  },
+  {
+   "what": "critical temperature",
+   "law3": "306 K",
+   "law4": "502 K",
+   "real": "647.1 K",
+   "law5": "705 ± 8 K",
+   "error": "707 K with the virials in; the walk’s own lines close between 656 and 698 K",
+   "owed_to": "the same as the boiling point",
+   "wires": "W7, W4, W6"
+  },
+  {
+   "what": "critical pressure",
+   "law3": "10.8 MPa",
+   "law4": "35 MPa",
+   "real": "22.06 MPa",
+   "law5": "28.2 ± 2.6 MPa",
+   "error": "29.2 MPa with the virials in",
+   "owed_to": "the same as the boiling point",
+   "wires": "W7, W4, W6"
+  },
+  {
+   "what": "critical density",
+   "law3": "357 kg/m³",
+   "law4": "353 kg/m³",
+   "real": "322 kg/m³",
+   "law5": "308 ± 35 kg/m³",
+   "error": "339 kg/m³ with the virials in",
+   "owed_to": "inside its error",
+   "wires": ""
+  },
+  {
+   "what": "heat of boiling, 300 K",
+   "law3": "23.6 kJ/mol at 250 K",
+   "law4": "57.6 kJ/mol",
+   "real": "43.9 kJ/mol",
+   "law5": "49.9 ± 0.1 kJ/mol",
+   "error": "49.8 kJ/mol with the virials in",
+   "owed_to": "W4, the nuclei’s counted motion, −9.0; W7, the space’s own limit, −4.9; W6, the arms, +3.2. The three trials added give 39; W5, four waters and more, is the next size past them",
+   "wires": "W4, W7, W6, W5"
+  },
+  {
+   "what": "heat of boiling at 1 atm, at its own boiling point",
+   "law3": "no liquid",
+   "law4": "not laid out",
+   "real": "40.7 kJ/mol",
+   "law5": "45.0 ± 0.3 kJ/mol",
+   "error": "44.4 kJ/mol with the virials in; the slabs alone give 19.5 at 526 K where the function gives 37.8",
+   "owed_to": "the same",
+   "wires": "W4, W7, W6"
+  },
+  {
+   "what": "heat of melting",
+   "law3": "9.1 kJ/mol",
+   "law4": "32.5 kJ/mol at 100 MPa",
+   "real": "6.01 kJ/mol at 1 atm",
+   "law5": "1.0 ± 0.5 kJ/mol at 197 K",
+   "error": "at the bound; about 3.1 at 276 K by the two energies",
+   "owed_to": "the ice and the liquid stand too close: open, with the melting point",
+   "wires": "open"
+  },
+  {
+   "what": "heat capacity of the liquid",
+   "law3": "10,700 J/kg/K at 250 K",
+   "law4": "4,060 J/kg/K, 300 to 400 K, by walks",
+   "real": "4,181 J/kg/K",
+   "law5": "4,553 ± 84 J/kg/K, 247 to 492 K, by walks",
+   "error": "the sheet itself gives 4,833 ± 148 at 300 K",
+   "owed_to": "W4, the nuclei’s counted motion: on trial it takes a fifth to a third off a classical liquid’s",
+   "wires": "W4"
+  },
+  {
+   "what": "heat capacity of the ice",
+   "law3": "2,986 J/kg/K",
+   "law4": "3,132 J/kg/K",
+   "real": "2,097 J/kg/K",
+   "law5": "3,255 ± 243 J/kg/K, 155 to 214 K",
+   "error": "",
+   "owed_to": "W4, the nuclei’s counted motion: on trial it takes 40 to 48% off a classical ice’s",
+   "wires": "W4"
+  },
+  {
+   "what": "sound in the liquid, 300 K and 600 atm",
+   "law3": "879 m/s",
+   "law4": "1,950 m/s",
+   "real": "1,603 m/s",
+   "law5": "2,079 ± 158 m/s",
+   "error": "2,365 m/s with the virials in; at 1 atm 1,949 ± 168 m/s beside 1,501",
+   "owed_to": "the liquid is too dense and binds too hard: W7. No trial reads it",
+   "wires": "W7"
+  },
+  {
+   "what": "stiffness of the liquid, 300 K and 1 atm",
+   "law3": "not read",
+   "law4": "not read",
+   "real": "2.24 GPa",
+   "law5": "3.9 ± 0.7 GPa",
+   "error": "5.2 GPa with the virials in",
+   "owed_to": "as sound",
+   "wires": "W7"
+  },
+  {
+   "what": "stiffness of the ice",
+   "law3": "not laid out",
+   "law4": "34.3 GPa at rest",
+   "real": "about 11 GPa",
+   "law5": "12.2 ± 0.1 GPa at 60 K",
+   "error": "",
+   "owed_to": "a tenth over; W4 widens the ice. No trial reads it",
+   "wires": "W4"
+  },
+  {
+   "what": "conductivities: ice, liquid, steam",
+   "law3": "stand-ins",
+   "law4": "stand-ins",
+   "real": "2.2 at 273 K, 0.61, 0.03 W/m/K",
+   "law5": "1.7 ± 0.3 at 184 K, 1.1 ± 0.2 at 310 K, 0.10 ± 0.04 at 640 K, W/m/K",
+   "error": "the first that are read from walks; bars of a tenth, missed",
+   "owed_to": "the liquid’s stands over real’s by two errors: classical nuclei carry more heat, W4. No trial reads it",
+   "wires": "W4"
+  }
+ ],
+ "scenes": {
+  "oneatm": {
+   "buttons": "1 atm, 300 K, open lid, 180 s",
+   "law3": "boils from 10 s; 0.5% is left",
+   "law4": "100% left, all liquid, 300.0 K",
+   "law5": "100% left, all liquid, 300.0 K",
+   "real": "100% left, all liquid, 300.0 K",
+   "last": {
+    "real": {
+     "left": 1.0000000000000018,
+     "ice": 0,
+     "liquid": 1,
+     "steam": 0,
+     "from_K": 299.9999999999985,
+     "to_K": 300.00093235643374,
+     "most_steam": 2.8497881597288936e-09,
+     "first_steam_s": 16.000344959260737,
+     "off": 0,
+     "guards": 0,
+     "ledger": 0,
+     "depth": 1049.081079206618,
+     "stopped": null,
+     "t": 180.0077300988075
+    },
+    "law5": {
+     "left": 0.999999999999983,
+     "ice": 0,
+     "liquid": 1,
+     "steam": 0,
+     "from_K": 299.99999999999096,
+     "to_K": 300.00007961394107,
+     "most_steam": 0,
+     "first_steam_s": null,
+     "off": 0,
+     "guards": 0,
+     "ledger": 0,
+     "depth": 1033.930902079262,
+     "stopped": null,
+     "t": 180.00942697146124
+    }
+   }
+  },
+  "lid": {
+   "buttons": "1 atm, 300 K, page’s lid, 180 s",
+   "law3": "never stops boiling; 11.6% steam, 288.8 K",
+   "law4": "all liquid",
+   "law5": "all liquid, 300.0 K",
+   "real": "all liquid, 300.0 K",
+   "last": {
+    "real": {
+     "left": 1.0000000000000018,
+     "ice": 0,
+     "liquid": 1,
+     "steam": 0,
+     "from_K": 299.9999999999985,
+     "to_K": 300.00093235643374,
+     "most_steam": 2.8497881597288936e-09,
+     "first_steam_s": 16.000344959260737,
+     "off": 0,
+     "guards": 0,
+     "ledger": 0,
+     "depth": 1049.081079206618,
+     "stopped": null,
+     "t": 180.0077300988075
+    },
+    "law5": {
+     "left": 0.999999999999983,
+     "ice": 0,
+     "liquid": 1,
+     "steam": 0,
+     "from_K": 299.99999999999096,
+     "to_K": 300.00007961394107,
+     "most_steam": 0,
+     "first_steam_s": null,
+     "off": 0,
+     "guards": 0,
+     "ledger": 0,
+     "depth": 1033.930902079262,
+     "stopped": null,
+     "t": 180.00942697146124
+    }
+   }
+  },
+  "freeze": {
+   "buttons": "freeze: 20 atm, cold top, 120 s",
+   "law3": "65% ice",
+   "law4": "0% ice, by the sheet; 283.0 to 253.1 K",
+   "law5": "0% ice; 283.0 to 232.2 K",
+   "real": "100% ice; 283.0 to 228.2 K",
+   "last": {
+    "real": {
+     "left": 0.9999999999721659,
+     "ice": 1,
+     "liquid": 0,
+     "steam": 0,
+     "from_K": 283.0067626102819,
+     "to_K": 228.2395316391193,
+     "most_steam": 0,
+     "first_steam_s": null,
+     "off": 0,
+     "guards": 0,
+     "ledger": 0,
+     "depth": 1125.4918699436848,
+     "stopped": null,
+     "t": 120.0010287634905
+    },
+    "law5": {
+     "left": 0.9999999999999768,
+     "ice": 0,
+     "liquid": 1,
+     "steam": 0,
+     "from_K": 283.0067626102883,
+     "to_K": 232.16394066374397,
+     "most_steam": 0,
+     "first_steam_s": null,
+     "off": 0,
+     "guards": 0,
+     "ledger": 0,
+     "depth": 993.14334221935,
+     "stopped": null,
+     "t": 120.00403338134826
+    }
+   }
+  },
+  "boil": {
+   "buttons": "boil: 20 atm, floor at 560 K, 120 s",
+   "law3": "steam from 2 s, 9.8% on average",
+   "law4": "steam from 20 s, 3.0% at most; 283.0 to 424.3 K",
+   "law5": "under 0.01% steam; 283.0 to 478.9 K",
+   "real": "no steam; 283.0 to 449.9 K",
+   "last": {
+    "real": {
+     "left": 1.0000000000000084,
+     "ice": 0,
+     "liquid": 1,
+     "steam": 0,
+     "from_K": 283.0067626102819,
+     "to_K": 449.8913169415773,
+     "most_steam": 0,
+     "first_steam_s": null,
+     "off": 0,
+     "guards": 0,
+     "ledger": 0,
+     "depth": 1157.9433641797016,
+     "stopped": null,
+     "t": 120.00000448625337
+    },
+    "law5": {
+     "left": 0.9999999999999732,
+     "ice": 0,
+     "liquid": 1,
+     "steam": 0,
+     "from_K": 283.0067626102883,
+     "to_K": 478.9273134426772,
+     "most_steam": 1.6149206569570258e-06,
+     "first_steam_s": 2.007011022738164,
+     "off": 0,
+     "guards": 0,
+     "ledger": 0,
+     "depth": 1245.1792924441147,
+     "stopped": null,
+     "t": 120.01279258982817
+    }
+   }
+  },
+  "still": {
+   "buttons": "still: 600 atm, 300 K, 60 s",
+   "law3": "rests",
+   "law4": "rests",
+   "law5": "rests, 300.0 K",
+   "real": "rests, 300.0 K",
+   "last": {
+    "real": {
+     "left": 1,
+     "ice": 0,
+     "liquid": 1,
+     "steam": 0,
+     "from_K": 299.9999999999985,
+     "to_K": 299.9999999999985,
+     "most_steam": 0,
+     "first_steam_s": null,
+     "off": 0,
+     "guards": 0,
+     "ledger": 0,
+     "depth": 1017.3084338922861,
+     "stopped": null,
+     "t": 60.008578170238884
+    },
+    "law5": {
+     "left": 1.0000000000000009,
+     "ice": 0,
+     "liquid": 1,
+     "steam": 0,
+     "from_K": 299.99999999999096,
+     "to_K": 299.9999999999906,
+     "most_steam": 0,
+     "first_steam_s": null,
+     "off": 0,
+     "guards": 0,
+     "ledger": 0,
+     "depth": 1017.3084338922861,
+     "stopped": null,
+     "t": 60.00031184758383
+    }
+   }
+  },
+  "wave": {
+   "buttons": "wave: 600 atm, 300 K, 300 s",
+   "law3": "swings in 45.49 ± 0.06 s",
+   "law4": "swings in 45.48 ± 0.06 s",
+   "law5": "swings in 45.48 ± 0.06 s",
+   "real": "swings in 45.48 ± 0.06 s",
+   "last": {
+    "real": {
+     "left": 1.0000000000000069,
+     "ice": 0,
+     "liquid": 1,
+     "steam": 0,
+     "from_K": 299.9999999999985,
+     "to_K": 300.000371350837,
+     "most_steam": 0,
+     "first_steam_s": null,
+     "off": 0,
+     "guards": 0,
+     "ledger": 0,
+     "depth": 1017.3208766970055,
+     "stopped": null,
+     "t": 300.0097592307404
+    },
+    "law5": {
+     "left": 0.9999999999999827,
+     "ice": 0,
+     "liquid": 1,
+     "steam": 0,
+     "from_K": 299.99999999999096,
+     "to_K": 300.00037417389166,
+     "most_steam": 0,
+     "first_steam_s": null,
+     "off": 0,
+     "guards": 0,
+     "ledger": 0,
+     "depth": 1017.3214752232444,
+     "stopped": null,
+     "t": 300.0024006870101
+    }
+   }
+  }
+ },
+ "cost27": [
+  {
+   "scene": "still",
+   "law3_over_real": "0.60 ± 0.12",
+   "law4_over_real": "1.35 ± 0.12",
+   "law5_over_real": "1.33 ± 0.03",
+   "a_tick_alone": "1.03 ± 0.02",
+   "ticks_a_second": {
+    "real": "133.0 ± 0.0",
+    "law5": "170.7 ± 0.0"
+   },
+   "processor_s_a_s": {
+    "real": "0.51 ± 0.02",
+    "law5": "0.68 ± 0.02"
+   }
+  },
+  {
+   "scene": "boil",
+   "law3_over_real": "1.29 ± 0.28",
+   "law4_over_real": "1.59 ± 0.31",
+   "law5_over_real": "1.33 ± 0.12",
+   "a_tick_alone": "1.01 ± 0.02",
+   "ticks_a_second": {
+    "real": "112.8 ± 7.8",
+    "law5": "148.2 ± 5.2"
+   },
+   "processor_s_a_s": {
+    "real": "0.47 ± 0.03",
+    "law5": "0.62 ± 0.03"
+   }
+  },
+  {
+   "scene": "oneatm",
+   "law3_over_real": "1.66 ± 0.25",
+   "law4_over_real": "1.24 ± 0.08",
+   "law5_over_real": "1.34 ± 0.08",
+   "a_tick_alone": "1.03 ± 0.01",
+   "ticks_a_second": {
+    "real": "108.3 ± 6.0",
+    "law5": "141.0 ± 0.6"
+   },
+   "processor_s_a_s": {
+    "real": "0.53 ± 0.03",
+    "law5": "0.71 ± 0.01"
+   }
+  }
+ ],
+ "beats27": {
+  "what": "the two cubes at 27 composites a side on the beats of kernel_s5h.wasm: seconds of one processor a second of water, six turns of 2 s, the mean and its scatter",
+  "scenes": [
+   {
+    "scene": "still",
+    "from_s": 2,
+    "real": [
+     0.08753,
+     0.00097
+    ],
+    "law5": [
+     0.1421,
+     0.0016
+    ]
+   },
+   {
+    "scene": "boil",
+    "from_s": 20,
+    "real": [
+     0.0001734,
+     3.5e-05
+    ],
+    "law5": [
+     0.0003575,
+     0.00019
+    ]
+   },
+   {
+    "scene": "oneatm",
+    "from_s": 40,
+    "real": [
+     0.09416,
+     0.01
+    ],
+    "law5": [
+     0.121,
+     0.0057
+    ]
+   }
+  ]
+ },
+ "beats_beside_ticks": {
+  "what": "six scenes at 15 composites a side, the beats' cube beside the ticks': the most that the mean temperature of the water is apart at any second, K",
+  "most_K": 0.44,
+  "scene": "freeze, published water",
+  "law5_most_K": 0.26
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.joined.wide.exact.led_to.fit",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.wide.exact"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.joined.fit"
+ },
+ "because": "Waters solved in the wider space give the pairs and the thirds that two calls make a law of the step."
+}

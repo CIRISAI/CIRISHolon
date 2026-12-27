@@ -1,0 +1,5 @@
+a step of 1,200 molecules under law 5 21.2 ms, 1.29 of law 4's 16.3 ms, 0.0 ms of it the far pull's; the third water over 28458 pairs, 8237 with a contact; y_fit 68 ms, z_fit 10 ms; the medians of five processes
+o_pick under law 4, 1,200 molecules at 300 K: 10.0 fs in 2 steps, the third water looked at 2 times
+o_pick under law 5, 1,200 molecules at 300 K: 10.0 fs in 2 steps, the third water looked at 2 times
+a picosecond of 1,200 molecules, seconds of processor, the medians of five processes: clocks of one, law 4 6.55, law 5 8.31, 1.27 of it; at o_pick's, law 4 2.78, law 5 3.55, 1.28 of it
+

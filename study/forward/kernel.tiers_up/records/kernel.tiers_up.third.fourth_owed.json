@@ -1,0 +1,50 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.third.fourth_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-26T03:41:34+00:00",
+ "says": "How much do four waters hold together that no three of them hold? The kernel solves three molecules at once and no more.",
+ "about": {
+  "what": "model",
+  "name": "four waters at once"
+ },
+ "when": "Asked in the declared basis. No energies of ones, pairs and threes settle it, by the theorem of the third. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.third.waters"
+   },
+   "how": "what three hold"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.third.always"
+   },
+   "how": "the count has no last"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "431ff3a472bc23928f4d243ae6607987867612e9e9dcd52f39693ec664e3433c"
+    },
+    "at": "CIRISAI/CIRISHolon 286fcea284df537f131f737887c79a5e31e930cd engine/kernel/briefs/THIRD.md"
+   },
+   "how": "what the third leaves out"
+  }
+ ],
+ "wrong_if": "A record holds the kernel's energy of four waters less those of their threes, pairs and ones.",
+ "decided_by": "The kernel's energy of four waters less their threes and pairs and ones, at places a walk of the liquid visits.",
+ "native": {
+  "id": "THIRD.md, section 6",
+  "label": "what is not claimed"
+ }
+}

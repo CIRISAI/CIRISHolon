@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.looks.looks.third.led_to.clocks",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.looks.third"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.looks.clocks"
+ },
+ "because": "The theorem says what to read, and the walk is read for it."
+}

@@ -1,0 +1,88 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.deep.bits",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T06:17:53+00:00",
+ "says": "kernel_s4w.wasm and kernel_s4c.wasm equal their Rust referee by bits at 119 call records of 6 scripts. The gate of kernel_s4w.wasm and kernel_s4c.wasm reads 8 of 8 tests green.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s4w.wasm and kernel_s4c.wasm against their Rust referee"
+ },
+ "when": "The modules are hand-written WebAssembly text and the referee is Rust, and they share no code. The comparison covers the calls of the scripts and no other call. It is a comparison of bits and not a proof. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "51d1389c948a1146687a6be240534558ebe3f335b13355fb0b415013ea2977a8"
+    },
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/S4W_RESULTS.md"
+   },
+   "how": "the record of the gate's reading and of the planted faults"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "828ac96200e38f11fdbf506757b48f4b0749467a7940d44742fea95ea8084c2d"
+    },
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/kernel_s4w.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ca9ebba448c3ec7a3c2863ee89f724aaa3254d2a87eb537149ada06a67cc83c5"
+    },
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/kernel_s4c.wasm"
+   },
+   "how": "the module beside it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "930e6b2a68cb3ea991378473ae9c6f168a08f6ff3f6ffd182a33e1c8a555f7f9"
+    },
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/pins4w.json"
+   },
+   "how": "what the referee computes at every record"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.deep.plants"
+   }
+  }
+ ],
+ "wrong_if": "engine/kernel/gate4w.mjs, run again on these bytes, reads another count of green tests.",
+ "numbers": [
+  {
+   "name": "call records equal by bits",
+   "value": "119",
+   "unit": "records",
+   "out_of": "119"
+  },
+  {
+   "name": "tests green",
+   "value": "8",
+   "unit": "tests",
+   "out_of": "8"
+  }
+ ],
+ "native": {
+  "id": "gate4w.mjs",
+  "label": "bits"
+ }
+}

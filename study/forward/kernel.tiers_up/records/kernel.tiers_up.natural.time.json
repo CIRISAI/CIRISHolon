@@ -1,0 +1,64 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.natural.time",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T06:17:53+00:00",
+ "says": "The kernel solves a pair of waters by CCSD(T) in 184 functions, both ways, in 331 s of one processor.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s4n.wasm, a pair of waters by CCSD(T) in 184 functions"
+ },
+ "when": "The time is the median of five processes, in seconds of processor, on one machine under other work. The bar was 500. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "68d22cd80c1cb78dbe94260dcef4cfa967971dfe86e65f39387f7d3f779d031f"
+    },
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/S4N_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "682cf5048c3d038b40d495c5368a0f8961ed5321e5d553fd6c631a8c84288d46"
+    },
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/kernel_s4n.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.natural.bits"
+   }
+  }
+ ],
+ "wrong_if": "The same solve on this machine and these bytes, with no other work running, reads a longer time.",
+ "numbers": [
+  {
+   "name": "a pair, median",
+   "value": "331",
+   "unit": "s"
+  },
+  {
+   "name": "its bar",
+   "value": "500",
+   "unit": "s"
+  }
+ ],
+ "native": {
+  "id": "NATURAL.md, FN1",
+  "label": "cost"
+ }
+}

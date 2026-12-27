@@ -1,0 +1,111 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.natural.rule",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-27T06:17:53+00:00",
+ "says": "Three numbers of a pair's older solves carry the shift to the pairs that are not solved again. Over 156 pairs of the kernel's liquid, each read with the three formed on the others, they leave 0.0251 kJ/mol rms of 0.0724.",
+ "about": {
+  "what": "model",
+  "name": "the shift that the wider space brings to the pairs that are not solved again"
+ },
+ "when": "The pairs are drawn from walks of the kernel's own liquid. Each is solved by CCSD(T) and by second order, each oxygen's inner pair held, the nuclei at rest, in aug-cc-pVTZ, declared. The three stand on what each water borrows in aug-cc-pVTZ, on what the correlation gains from aug-cc-pVDZ, and on what CCSD(T) adds there. The bar was 0.04. The brief's own word for the shift, read from eight pairs, was missed at every distance. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "68d22cd80c1cb78dbe94260dcef4cfa967971dfe86e65f39387f7d3f779d031f"
+    },
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/S4N_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0af1d4a9b4abcba15549ce597f18db9c0dbcb19a4348150c4d052fa44ffaa9f0"
+    },
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/run4n.mjs"
+   },
+   "how": "the program that prints them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a6f17995492a00ec9b0043f4214a26a9f4f40c3a5a1d595977b93e95aebe8a15"
+    },
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/s4n_runs/pairs_deep.jsonl"
+   },
+   "how": "the pairs, each solved both ways"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0ee914e5692019660922158d58b7aa1b40f16a6efa9cb257934615ad9f88becb"
+    },
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/s4n_runs/held_deep.json"
+   },
+   "how": "the older solves of the same pairs"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "682cf5048c3d038b40d495c5368a0f8961ed5321e5d553fd6c631a8c84288d46"
+    },
+    "at": "CIRISAI/CIRISHolon 17fe468c6984ddb726434f364c4255209333f0cb engine/kernel/kernel_s4n.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.natural.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.natural.shift"
+   },
+   "how": "the shift"
+  }
+ ],
+ "wrong_if": "run4n.mjs rule, run again on more pairs of the liquid, leaves more than the bar.",
+ "numbers": [
+  {
+   "name": "left by the three numbers, rms",
+   "value": "0.0251",
+   "unit": "kJ/mol",
+   "out_of": "156"
+  },
+  {
+   "name": "the shift, rms",
+   "value": "0.0724",
+   "unit": "kJ/mol",
+   "out_of": "156"
+  },
+  {
+   "name": "its bar",
+   "value": "0.04",
+   "unit": "kJ/mol"
+  }
+ ],
+ "native": {
+  "id": "NATURAL.md, FN4",
+  "label": "the shift's rule"
+ }
+}

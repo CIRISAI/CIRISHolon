@@ -1,0 +1,12 @@
+the liquid at 300 K, 2 seeds, past 20 ps, kJ/mol a molecule:
+  the count beside the lone molecule, frequencies put right: light 2.921 ± 0.001, heavy 1.559 ± 0.001
+  the same as read at 5 fs: light 3.039 ± 0.001, heavy 1.590 ± 0.001; with the step's 0.95: light 2.887, heavy 1.510
+  heavy less light, frequencies put right: travel -0.038 ± 0.000, the turnings -1.352 ± 0.002, the free turning's part taken off 0.029 ± 0.000; the count -1.361 ± 0.002
+  heavy less light, the count as read -1.449 ± 0.002; with the step's 0.95 -1.377; with 0.88 of it, the step's and the far end's, -1.275
+  the arms' words: 0.699 ± 0.001 (from the light walk 0.715 ± 0.000, from the heavy walk 0.684 ± 0.002)
+  together and the steams' pressures, heavy over light: as read -0.750 and 0.740; with 0.95 -0.678 and 0.762; frequencies put right -0.662 ± 0.003 and 0.767 ± 0.001; with 0.88 -0.576 and 0.794
+  the density: light 1.0122 ± 0.0031, heavy 1.0007 ± 0.0033 in the light water's g/cm3 (18.015 u a molecule); heavy less light -1.13 ± 0.03% in molecules a volume; the heavy law's push on the slab's sides less the light law's 76 ± 0 MPa at the light walk's places and 71 ± 0 MPa at the heavy walk's
+the liquid at 350 K: no pair of walks has ended
+the liquid at 260 K: no pair of walks has ended
+ice at 240 K: no pair of walks has ended
+the density at 300 K: the arms' words move it -1.13 ± 0.03% in molecules a volume; the heavy count's first order is 0.499 ± 0.000 of the light one's, and the light count takes 2% off the density, so by that scale the heavy count takes 1.00% off and gives back 1.00%

@@ -1,0 +1,22 @@
+600 waters, law 7, 300 K, side 29.5, 5 fs x 1; the pick was 5.00 fs
+   2.5 ps  0.9989 g/cm3  -42.865 kJ/mol  301.6 K  places at 296.7 K  other 0.6747 kJ/mol 69.2 MPa
+   5.0 ps  1.0065 g/cm3  -43.733 kJ/mol  300.2 K  places at 295.2 K  other 0.7011 kJ/mol 73.6 MPa  count 2.934
+   7.5 ps  1.0179 g/cm3  -43.840 kJ/mol  300.3 K  places at 295.4 K  other 0.6967 kJ/mol 74.3 MPa  count 2.934
+  10.0 ps  1.0146 g/cm3  -44.424 kJ/mol  300.4 K  places at 295.3 K  other 0.7095 kJ/mol 75.6 MPa  count 2.982
+  12.5 ps  0.9968 g/cm3  -44.435 kJ/mol  299.6 K  places at 294.5 K  other 0.7056 kJ/mol 73.5 MPa  count 2.982
+  15.0 ps  0.9947 g/cm3  -44.242 kJ/mol  299.1 K  places at 294.0 K  other 0.7054 kJ/mol 73.8 MPa  count 3.036
+  17.5 ps  0.9855 g/cm3  -44.532 kJ/mol  300.2 K  places at 295.2 K  other 0.7167 kJ/mol 74.4 MPa  count 3.036
+  20.0 ps  0.9947 g/cm3  -44.520 kJ/mol  299.9 K  places at 294.7 K  other 0.7168 kJ/mol 75.2 MPa  count 3.059
+  22.5 ps  1.0144 g/cm3  -44.473 kJ/mol  299.6 K  places at 294.4 K  other 0.7127 kJ/mol 77.1 MPa  count 3.059
+  25.0 ps  1.0073 g/cm3  -44.555 kJ/mol  300.2 K  places at 295.1 K  other 0.7159 kJ/mol 75.5 MPa  count 3.055
+  27.5 ps  0.9891 g/cm3  -44.523 kJ/mol  300.7 K  places at 295.6 K  other 0.7121 kJ/mol 73.7 MPa  count 3.055
+  30.0 ps  0.9895 g/cm3  -44.560 kJ/mol  299.4 K  places at 294.3 K  other 0.7159 kJ/mol 74.7 MPa  count 3.087
+  32.5 ps  1.0192 g/cm3  -44.627 kJ/mol  299.3 K  places at 294.1 K  other 0.7155 kJ/mol 76.5 MPa  count 3.087
+  35.0 ps  1.0191 g/cm3  -44.615 kJ/mol  301.0 K  places at 295.8 K  other 0.7164 kJ/mol 76.2 MPa  count 3.047
+  37.5 ps  0.9981 g/cm3  -44.551 kJ/mol  299.9 K  places at 294.8 K  other 0.7173 kJ/mol 75.2 MPa  count 3.047
+  40.0 ps  0.9901 g/cm3  -44.543 kJ/mol  300.0 K  places at 294.9 K  other 0.7084 kJ/mol 74.1 MPa  count 3.036
+  42.5 ps  1.0055 g/cm3  -44.556 kJ/mol  300.5 K  places at 295.3 K  other 0.7089 kJ/mol 75.1 MPa  count 3.036
+  45.0 ps  1.0130 g/cm3  -44.712 kJ/mol  300.8 K  places at 295.5 K  other 0.7182 kJ/mol 76.7 MPa  count 3.019
+  47.5 ps  1.0024 g/cm3  -44.696 kJ/mol  299.3 K  places at 294.1 K  other 0.7144 kJ/mol 75.4 MPa  count 3.019
+  50.0 ps  0.9962 g/cm3  -44.512 kJ/mol  299.2 K  places at 294.2 K  other 0.7112 kJ/mol 74.5 MPa  count 3.014
+  52.5 ps  1.0120 g/cm3  -44.372 kJ/mol  299.6 K  places at 294.4 K  other 0.7006 kJ/mol 73.3 MPa  count 3.014

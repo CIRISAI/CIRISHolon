@@ -1,0 +1,165 @@
+// Heavy water's table of differences from the walks and the virial (briefs/HEAVY.md, part 4):
+// `node heavy_read.mjs [--walks DIR] [--to FILE]`. It reads what heavy.mjs walk and heavy_virial.mjs wrote and
+// forms each difference, heavy less light, on the same seeds, with travel, the turnings and the arms' words apart.
+// It holds no measured property of heavy water. The light water's own numbers are COUNTED_RESULTS.md's:
+// it boils at 365.8 K with a heat of 38.70 kJ/mol there, and its ice melts at 253 K with a heat of 5.58 kJ/mol.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url)), args = process.argv.slice(2);
+const flag = (name, or) => (args.includes(name) ? args[args.indexOf(name) + 1] : or);
+const DIR = resolve(flag('--walks', join(here, 'water_runs', 'heavy', 'walks')));
+const R = 0.0083144626, PAST = 20.0, FACTOR = 0.95, STANDS = 0.88, TAU = 0.005;
+const BOILS = 365.8, HEAT_B = 38.70, MELTS = 253.0, HEAT_M = 5.58, THINS = 2.00;
+const mean = (v) => v.reduce((a, x) => a + x, 0) / v.length;
+const err = (v) => (v.length < 2 ? NaN : Math.sqrt(v.reduce((a, x) => a + ((x - mean(v)) ** 2), 0) / (v.length
+  * (v.length - 1))));
+const pm = (v, d = 3) => `${mean(v).toFixed(d)} ± ${err(v).toFixed(d)}`;
+const free = (h) => (h < 1e-9 ? 0.0 : h + Math.log(-Math.expm1(-2 * h) / (2 * h)));
+// the count of the mean shares again at a temperature, with the step's frequencies put right, kJ/mol by motion
+const again = (w, T) => w.shares.map((s) => R * T * s.reduce((a, x, j) => a + (x * free((w.words.action
+  * (2 / TAU) * Math.sin((Math.PI * j) / 2048)) / (2 * R * T))), 0));
+// a walk's means past 20 ps
+function read(name, iso) {
+  const f = join(DIR, `${name}_${iso}.json`), txt = join(DIR, `${name}_${iso}.txt`);
+  if (!existsSync(f) || !readFileSync(txt, 'utf8').trimEnd().endsWith('ended')) return null;
+  const w = JSON.parse(readFileSync(f, 'utf8')), parts = w.parts.filter((_, k) => 5.0 * k >= PAST);
+  const rows = w.rows.filter((r) => r[0] > PAST), other = w.other.filter((_, k) => 0.5 * k >= PAST);
+  const col = (k) => mean(rows.map((r) => r[k])), a = (key, k) => mean(parts.map((p) => p[key][k]));
+  const off = a('a', 4) - (a('a', 0) + a('a', 1) + a('a', 2) + a('a', 3));   // the free turning's part, taken off
+  return { w, rho: col(1), e: col(2), own: col(4), push: w.ice ? col(5) : null, t: mean(parts.map((p) => p.t)),
+    read: [a('a', 0), a('a', 1) + a('a', 2) + a('a', 3), off],
+    right: [a('right', 0), a('right', 1) + a('right', 2) + a('right', 3), off],
+    first: [a('first', 0), a('first', 1) + a('first', 2) + a('first', 3)],
+    other: mean(other.map((x) => x[0])), otherPush: mean(other.map((x) => x[1])) };
+}
+// a set of walks at one bath: the differences on each seed
+function set(stem, seeds) {
+  const pairs = seeds.map((s) => [read(`${stem}_${s}`, 'h'), read(`${stem}_${s}`, 'd')]).filter(([h, d]) => h && d);
+  if (!pairs.length) return null;
+  const each = (f) => pairs.map(([h, d]) => f(h, d));
+  const out = { seeds: pairs.length, pairs,
+    travel: each((h, d) => d.right[0] - h.right[0]), turns: each((h, d) => d.right[1] - h.right[1]),
+    off: each((h, d) => d.right[2] - h.right[2]),
+    asRead: each((h, d) => (d.read[0] + d.read[1] + d.read[2]) - (h.read[0] + h.read[1] + h.read[2])),
+    light: each((h) => h.right[0] + h.right[1] + h.right[2]),
+    heavy: each((h, d) => d.right[0] + d.right[1] + d.right[2]),
+    lightRead: each((h) => h.read[0] + h.read[1] + h.read[2]),
+    heavyRead: each((h, d) => d.read[0] + d.read[1] + d.read[2]),
+    armsUp: each((h) => h.other), armsDown: each((h, d) => -d.other),
+    arms: each((h, d) => 0.5 * (h.other - d.other)),
+    rho: each((h, d) => 100.0 * ((d.rho / h.rho) - 1.0)), rhoH: each((h) => h.rho), rhoD: each((h, d) => d.rho),
+    pushUp: each((h) => h.otherPush), pushDown: each((h, d) => -d.otherPush),
+    energy: each((h, d) => d.e - h.e) };
+  out.count = out.travel.map((x, i) => x + out.turns[i] + out.off[i]);
+  out.all = out.count.map((x, i) => x + out.arms[i]);
+  return out;
+}
+const lines = [], say = (l) => { lines.push(l); console.log(l); };
+const L300 = set('l300', [1, 2, 3, 4]), L350 = set('l350', [1, 2, 3]), L260 = set('l260', [1, 2, 3]);
+const ICE = set('i240', [1, 2]);
+const table = {};
+const show = (name, s, T) => {
+  if (!s) return say(`${name}: no pair of walks has ended`);
+  say(`${name}, ${s.seeds} seeds, past ${PAST} ps, kJ/mol a molecule:`);
+  say(`  the count beside the lone molecule, frequencies put right: light ${pm(s.light)}, heavy ${pm(s.heavy)}`);
+  const arms = mean(s.arms), ratio = (x) => Math.exp((x + arms) / (R * T)).toFixed(3);
+  const read = mean(s.asRead), right = mean(s.count);
+  say(`  the same as read at 5 fs: light ${pm(s.lightRead)}, heavy ${pm(s.heavyRead)}; with the step's ${FACTOR}: `
+    + `light ${(mean(s.lightRead) * FACTOR).toFixed(3)}, heavy ${(mean(s.heavyRead) * FACTOR).toFixed(3)}`);
+  say(`  heavy less light, frequencies put right: travel ${pm(s.travel)}, the turnings ${pm(s.turns)}, the free `
+    + `turning's part taken off ${pm(s.off)}; the count ${pm(s.count)}`);
+  say(`  heavy less light, the count as read ${pm(s.asRead)}; with the step's ${FACTOR} `
+    + `${(read * FACTOR).toFixed(3)}; `
+    + `with ${STANDS} of it, the step's and the far end's, ${(read * STANDS).toFixed(3)}`);
+  say(`  the arms' words: ${pm(s.arms)} (from the light walk ${pm(s.armsUp)}, from the heavy walk `
+    + `${pm(s.armsDown)})`);
+  say(`  together and the steams' pressures, heavy over light: as read ${(read + arms).toFixed(3)} and `
+    + `${ratio(read)}; `
+    + `with ${FACTOR} ${((read * FACTOR) + arms).toFixed(3)} and ${ratio(read * FACTOR)}; frequencies put right `
+    + `${pm(s.all)} and ${ratio(right)} ± ${(Math.exp(mean(s.all) / (R * T)) * (err(s.all) / (R * T))).toFixed(3)}; `
+    + `with ${STANDS} ${((read * STANDS) + arms).toFixed(3)} and ${ratio(read * STANDS)}`);
+  say(`  the density: light ${pm(s.rhoH, 4)}, heavy ${pm(s.rhoD, 4)} in the light water's g/cm3 (18.015 u a `
+    + 'molecule); '
+    + `heavy less light ${pm(s.rho, 2)}% in molecules a volume; the heavy law's push on the slab's `
+    + `sides less the light law's ${pm(s.pushUp, 0)} MPa at the light walk's places and ${pm(s.pushDown, 0)} MPa `
+    + 'at the heavy walk\'s');
+  table[name] = Object.fromEntries(Object.entries(s).filter(([k]) => k !== 'pairs').map(([k, v]) => [k,
+    Array.isArray(v) ? { mean: mean(v), err: err(v), each: v } : v]));
+};
+show('the liquid at 300 K', L300, 300); show('the liquid at 350 K', L350, 350);
+show('the liquid at 260 K', L260, 260);
+show('ice at 240 K', ICE, 240);
+
+// the parts of a difference along a line through two baths, at a temperature
+const KEYS = ['travel', 'turns', 'off', 'arms'], NAMES = { travel: 'travel', turns: 'the turnings',
+  off: 'the free turning\'s part', arms: 'the arms\' words' };
+const lineAt = (a, Ta, b, Tb, T) => Object.fromEntries(KEYS.map((k) => {
+  const [ma, mb] = [mean(a[k]), mean(b[k])], u = (T - Ta) / (Tb - Ta);
+  return [k, [ma + (u * (mb - ma)), Math.hypot((1 - u) * err(a[k]), u * err(b[k]))]];
+}));
+const whole = (p, keys = KEYS) => [keys.reduce((s, k) => s + p[k][0], 0), Math.hypot(...keys.map((k) => p[k][1]))];
+if (L300 && L350) {
+  const p = lineAt(L300, 300, L350, 350, BOILS), [all, e] = whole(p), k = -BOILS / HEAT_B;
+  say(`boiling at one atmosphere: the light water boils at ${BOILS} K with ${HEAT_B} kJ/mol; along the line through `
+    + `300 K and 350 K the difference there is ${all.toFixed(3)} ± ${e.toFixed(3)} kJ/mol, so the heavy water boils `
+    + `${(k * all).toFixed(2)} ± ${Math.abs(k * e).toFixed(2)} K from the light: `
+    + `${KEYS.map((key) => `${NAMES[key]} ${(k * p[key][0]).toFixed(2)}`).join(', ')}`);
+  table.boiling = { at: BOILS, heat: HEAT_B, difference: all, err: e, shift: k * all, shiftErr: Math.abs(k * e),
+    parts: Object.fromEntries(KEYS.map((key) => [key, k * p[key][0]])) };
+}
+if (L300 && L260 && ICE) {
+  // the liquid along the line through 260 K and 300 K; ice's count again at 253 K on its spectrum of 240 K, its
+  // arms' words as at 240 K. The free turning's part is the same in both and leaves the difference.
+  const liq = lineAt(L260, 260, L300, 300, MELTS);
+  const iceAt = ICE.pairs.map(([h, d]) => { const [x, y] = [again(h.w, MELTS), again(d.w, MELTS)];
+    return [y[0] - x[0], (y[1] + y[2] + y[3]) - (x[1] + x[2] + x[3])]; });
+  const ice = { travel: [mean(iceAt.map((x) => x[0])), err(iceAt.map((x) => x[0]))],
+    turns: [mean(iceAt.map((x) => x[1])), err(iceAt.map((x) => x[1]))], arms: [mean(ICE.arms), err(ICE.arms)] };
+  const three = ['travel', 'turns', 'arms'], k = MELTS / HEAT_M;
+  const d = Object.fromEntries(three.map((key) => [key, [liq[key][0] - ice[key][0], Math.hypot(liq[key][1],
+    ice[key][1])]]));
+  const [all, e] = whole(d, three);
+  say(`melting: the light ice melts at ${MELTS} K with ${HEAT_M} kJ/mol; there the liquid's difference less ice's is `
+    + `${all.toFixed(3)} ± ${e.toFixed(3)} kJ/mol, so the heavy ice melts ${(k * all).toFixed(1)} ± `
+    + `${(k * e).toFixed(1)} K from the light: ${three.map((key) => `${NAMES[key]} ${(k * d[key][0]).toFixed(1)} ± `
+      + `${(k * d[key][1]).toFixed(1)}`).join(', ')}`);
+  say(`  ice at ${MELTS} K, heavy less light, kJ/mol: ${three.map((key) => `${NAMES[key]} `
+    + `${ice[key][0].toFixed(3)} ± `
+    + `${ice[key][1].toFixed(3)}`).join(', ')}; the liquid there: ${three.map((key) => `${NAMES[key]} `
+    + `${liq[key][0].toFixed(3)} ± ${liq[key][1].toFixed(3)}`).join(', ')}`);
+  table.melting = { at: MELTS, heat: HEAT_M, difference: all, err: e, shift: k * all, shiftErr: k * e,
+    liquid: liq, ice,
+    parts: Object.fromEntries(three.map((key) => [key, [k * d[key][0], k * d[key][1]]])) };
+}
+if (L300) {
+  // the count's own push on the density is not walked for the heavy water: the light water's count takes 2.00% off,
+  // and the scale below is that share times the heavy count's first order over the light one's
+  const first = L300.pairs.map(([h, d]) => (d.first[0] + d.first[1]) / (h.first[0] + h.first[1]));
+  say(`the density at 300 K: the arms' words move it ${pm(L300.rho, 2)}% in molecules a volume; the heavy count's `
+    + `first order is ${pm(first)} of the `
+    + `light one's, and the light count takes ${THINS}% off the density, so by that scale the heavy count takes `
+    + `${(THINS * mean(first)).toFixed(2)}% off and gives back ${(THINS * (1 - mean(first))).toFixed(2)}%`);
+  table.density = { arms: [mean(L300.rho), err(L300.rho)], firstRatio: [mean(first), err(first)],
+    countByScale: THINS * (1 - mean(first)) };
+}
+// the arms' words are read over the whole slab, its two faces with it. Slabs of 3, 5 and 10 cells of 120 waters
+// give the words against one over the cells, and the line's end at no faces is the liquid's own.
+const THIN = set('l300s', [1]), THICK = set('l300b', [1]);
+if (L300 && THIN && THICK) {
+  const pts = [[1 / 3, mean(THIN.arms)], [1 / 5, mean(L300.arms)], [1 / 10, mean(THICK.arms)]];
+  const [mx, my] = [mean(pts.map((p) => p[0])), mean(pts.map((p) => p[1]))];
+  const slope = pts.reduce((a, [x, y]) => a + ((x - mx) * (y - my)), 0)
+    / pts.reduce((a, [x]) => a + ((x - mx) ** 2), 0);
+  const end = my - (slope * mx), off = Math.max(...pts.map(([x, y]) => Math.abs(y - (end + (slope * x)))));
+  const all = mean(L300.count) + end;
+  say(`the arms' words by the slab's depth at 300 K, kJ/mol: ${pts.map(([x, y]) => `${Math.round(1 / x)} cells `
+    + `${y.toFixed(3)}`).join(', ')}; the line's end at no faces ${end.toFixed(3)}, the three within `
+    + `${off.toFixed(3)} of the line; with it the liquid's difference is ${all.toFixed(3)} kJ/mol and the steams' `
+    + `pressures stand at ${Math.exp(all / (R * 300)).toFixed(3)}`);
+  table.depth = { points: pts, end, off, together: all, ratio: Math.exp(all / (R * 300)) };
+}
+const vf = join(here, 'water_runs', 'heavy', 'virial.json');
+if (existsSync(vf)) table.virial = JSON.parse(readFileSync(vf, 'utf8'));
+if (flag('--to')) writeFileSync(resolve(flag('--to')), `${JSON.stringify(table, null, 1)}\n`);

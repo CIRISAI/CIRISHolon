@@ -117,5 +117,32 @@ the pull by the lone water's own yielding. The zero-point part is the kept answe
   the energy without the zero-point part is read at that rest; what a water's arms answer to three and more
   neighbours past their pairs and triples is in neither column (`PULLS.md`, "Not in it").
 
+**Against the best solved energies, looked up after commit a22329e9.** The solved numbers are read in a web search's
+summary, not in the paper: Miliordos and Xantheas (2015), CCSD(T) at the basis limit, -4.99, -15.77, -27.39 and
+-35.9 +- 0.3 kcal/mol for two to five waters, and -46.2, -45.9, -45.4 and -44.3, each +- 0.3, for the six's prism,
+cage, book and ring. They hold no zero-point motion, so law 7 without the arms' zero-point part stands beside them.
+
+| waters, form | solved, kJ/mol | law 7 without the arms' zero-point part | law 7 less solved | a water | a bond |
+|---|---|---|---|---|---|
+| 2 | -20.88 | -21.018 | -0.14 | -0.07 | -0.14 |
+| 3, ring | -65.98 | -67.427 | -1.45 | -0.48 | -0.48 |
+| 4, ring | -114.60 | -117.114 | -2.51 | -0.63 | -0.63 |
+| 5, ring | -150.2 +- 1.3 | -152.920 | -2.7 +- 1.3 | -0.54 | -0.54 |
+| 6, prism | -193.3 +- 1.3 | -197.759 | -4.5 +- 1.3 | -0.74 | -0.50 |
+| 6, cage | -192.0 +- 1.3 | -197.024 | -5.0 +- 1.3 | -0.83 | -0.62 |
+| 6, book | -189.9 +- 1.3 | -193.687 | -3.7 +- 1.3 | -0.62 | -0.53 |
+| 6, ring | -185.4 +- 1.3 | -188.400 | -3.1 +- 1.3 | -0.51 | -0.51 |
+
+- **Law 7 has the pair and starts to miss at three waters.** The pair stands 0.14 kJ/mol under the solved one, 0.7 %.
+  From three waters on law 7 binds 0.5 to 0.6 kJ/mol a bond deeper than the solved clusters, 2.0 to 2.7 % of the
+  whole, and the miss a bond does not grow from three waters to six: -0.48, -0.63, -0.54, and -0.50 to -0.62 in the
+  six's four forms.
+- So the miss enters with the third water and is one of the crowd: the pair's own row does not hold it. Its sign is
+  deeper, where the liquid's free energy and ice ask law 7 for more binding (`COMMON.md`, 5), so the lone
+  clusters do not show the electrons' missing pieces that the liquid shows; they show law 7's third at the short
+  bonds of a lone ring (2.7 to 2.8 A between oxygens), places that the liquid's and the ice's rows hold few of.
+- The order of the six's forms is the solved one, prism, cage, book, ring. Law 7 parts the prism and the ring by
+  9.4 kJ/mol where the solved ones are parted by 7.9 +- 1.8.
+
 ## Not done at this writing
 Tasks 2 to 5 and the rest of task 6: their walks are in the list or wait for it.

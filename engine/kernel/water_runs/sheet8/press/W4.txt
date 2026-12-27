@@ -3,3 +3,6 @@ W4 100.0 K: the cells inside 7.8010 ± 0.0006 Å apart at 100.3 K
 W4 100.0 K: the count adds 9.867 ± 0.008 kJ/mol to the free energy, 17.041 ± 0.016 at first order, 14.317 ± 0.014 to the energy with the spectrum held, -0.03597 ± 0.00008 kJ/mol/K to its heat; 8 parts, 360 molecules named, 40.00 ps
 W4 160.0 K: the cells inside 7.8584 ± 0.0003 Å apart at 159.9 K
 W4 160.0 K: the count adds 7.418 ± 0.008 kJ/mol to the free energy, 10.153 ± 0.014 at first order, 11.935 ± 0.011 to the energy with the spectrum held, -0.02968 ± 0.00001 kJ/mol/K to its heat; 8 parts, 360 molecules named, 40.00 ps
+W4 220.0 K: the cells inside 7.9246 ± 0.0025 Å apart at 220.3 K
+W4 220.0 K: the count adds 5.700 ± 0.007 kJ/mol to the free energy, 6.966 ± 0.010 at first order, 9.834 ± 0.011 to the energy with the spectrum held, -0.02398 ± 0.00001 kJ/mol/K to its heat; 8 parts, 360 molecules named, 40.00 ps
+W4: 600 molecules, 30000 steps, 39.30 ms of processor a step, 223 K at the end

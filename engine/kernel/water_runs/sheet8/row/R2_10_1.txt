@@ -1,0 +1,2 @@
+R2:10:1 40 K: -59.9643 ± 0.0013 kJ/mol a molecule at 40.1 K; four neighbours 0.991
+R2:10:1 40 K: the count adds 13.904 ± 0.008 kJ/mol to the free energy, 44.766 ± 0.017 at first order, 17.225 ± 0.010 to the energy with the spectrum held, -0.04455 ± 0.00002 kJ/mol/K to its heat; 2 parts, 720 molecules named, 10.00 ps

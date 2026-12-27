@@ -1,0 +1,8 @@
+W1:0.22: 13c20000 is the book's page, record 7 the law's; T0 610 K, scale 0.25
+W1:0.22 750.0 K: the walls 45.171 ± 5.978, the molecules 41.630 ± 2.071 MPa over an arm of 105.08 Å; 0.2413 ± 0.0151 g/cm³ in the middle half; 748.2 K
+W1:0.22 750.0 K: the count adds 0.216 ± 0.004 kJ/mol to the free energy, 0.295 ± 0.004 at first order, 0.474 ± 0.007 to the energy with the spectrum held, -0.00064 ± 0.00001 kJ/mol/K to its heat; 2 parts, 559 molecules named, 8.00 ps
+W1:0.22 700.0 K: the walls 27.159 ± 2.942, the molecules 29.935 ± 1.022 MPa over an arm of 105.04 Å; 0.2539 ± 0.0097 g/cm³ in the middle half; 701.8 K
+W1:0.22 700.0 K: the count adds 0.269 ± 0.003 kJ/mol to the free energy, 0.352 ± 0.004 at first order, 0.575 ± 0.006 to the energy with the spectrum held, -0.00080 ± 0.00001 kJ/mol/K to its heat; 2 parts, 541 molecules named, 8.00 ps
+W1:0.22 670.0 K: the walls 26.102 ± 2.930, the molecules 26.438 ± 1.226 MPa over an arm of 104.97 Å; 0.2378 ± 0.0087 g/cm³ in the middle half; 669.5 K
+W1:0.22 670.0 K: the count adds 0.315 ± 0.005 kJ/mol to the free energy, 0.402 ± 0.005 at first order, 0.662 ± 0.009 to the energy with the spectrum held, -0.00095 ± 0.00002 kJ/mol/K to its heat; 2 parts, 571 molecules named, 8.00 ps
+W1:0.22: 600 molecules, 6800 steps, 11.03 ms of processor a step, 670 K at the end

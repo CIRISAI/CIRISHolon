@@ -3,7 +3,8 @@
 **Where it stands.** B2 and B3 stand: law 7's liquid in a bath of 300 K reads 0.9982 ± 0.0007 g/cm3 under the
 spread walk and 1.0091 ± 0.0009 g/cm3 under the classical walk, four slabs of 50 ps each. B1 stands. B4 stands: law 7's
 ice at 240 K rests at 0.9024 ± 0.0003 g/cm3 under the spread walk and 0.9349 ± 0.0003 g/cm3 under the classical
-walk. B5's heard walks and the slabs again at 120 ps are walking; B7 follows in the queue (`b_queue2.txt`).
+walk. B5 stands: the own widths over the count's are 0.998 to
+1.013. The slabs again at 120 ps are walking; B7 follows in the queue (`b_queue2.txt`).
 
 Two editions of `kernel_s5g.wasm` walk here. The first is sha256
 `5b2bbf2f6832b701cc588287ef78094376f7da54e5f7e879253d82b3d282eb5d`: B1, B2 (`s300_1` to `_4`) and B3 (`c300_1`
@@ -114,7 +115,31 @@ spread walk. Its error is the root of the squares of the three parts' errors, ea
 - By the line through the two sides, at the spread walk's side at rest (22.316 A) the spread adds 4.287 kJ/mol.
 - The liquid at 300 K waits for `s300L` beside `c300L` on the second edition.
 
-## B5, B7, B8
+## B5, the molecules' own widths over the count's on the same walk: the bar is met
+The brief's bar: the own widths' mean a kind over the count's within 0.2 of 1. The host is `b_count.mjs`: B4's
+ice walked again for 40 ps past a warming of 2 ps, the count (S5n's, in the module) hearing every step in parts of
+5 ps, 1,000 takes. The count names the molecules of the middle three fifths of the slab's height, 362 or so, and
+the own widths are those molecules' means. The count's width is the root of `u_read(4, k)` at 240 K. Six parts
+past 10 ps are read; an error is the spread of the six parts' ratios over the root of six. Lines: `b/count/`.
+
+| walk | mode | side, A | travel | about x | about y | about z |
+|---|---|---|---|---|---|---|
+| k240w221c_1 | classical | 22.1 | 0.9995 ± 0.0001 | 1.0113 ± 0.0002 | 1.0067 ± 0.0002 | 1.0125 ± 0.0002 |
+| k240w223c_1 | classical | 22.3 | 0.9996 ± 0.0001 | 1.0106 ± 0.0001 | 1.0062 ± 0.0001 | 1.0121 ± 0.0001 |
+| k240w221s_1 | spread | 22.1 | 0.9999 ± 0.0001 | 1.0016 ± 0.0001 | 0.9983 ± 0.0001 | 1.0009 ± 0.0001 |
+| k240w223s_1 | spread | 22.3 | 0.9999 ± 0.0000 | 1.0013 ± 0.0001 | 0.9983 ± 0.0001 | 1.0008 ± 0.0002 |
+
+**Every ratio stands within 0.013 of 1: met, fifteen times inside the bar's 0.2.**
+- On the classical walk, which the count is made for, the own widths of the turnings stand 0.6 to 1.3% over the
+  count's and travel's 0.05% under. On the spread walk the two agree within 0.2%.
+- The count's widths on the classical walk at 22.1 A: 0.0302 angstrom; 0.1412, 0.0871, 0.1034 rad. On the spread
+  walk: 0.0302 angstrom; 0.1438, 0.0883, 0.1055 rad.
+- Over all 600 molecules, the slab's two faces with them, the own widths' means stand 0.05 to 2.2% over the
+  count's of the middle.
+- The root of the named molecules' mean square of the own widths gives the same ratios within 0.0001.
+
+## B7, B8
+Walking or queued on the second edition. Their rows come here as they end.
 Walking or queued on the second edition. Their rows come here as they end.
 
 ## Files

@@ -67,13 +67,135 @@ async function lone(run) {
   copyFileSync(join(here, 's4r_runs', 'rows4r.bin'), join(run.out, 'rows4r.bin'));
 }
 
-const VERBS = { lone };
+// ---- a walk, heard -------------------------------------------------------------------------------------------------
+// usage: node heavy.mjs walk NAME KELVIN PS HOT [--heavy] [--ice] [--side A] [--count n] [--out DIR]
+//   One slab of law 7, or of its heavy fork with --heavy, on build/kernel_count_{light,heavy}.wasm: HOT ps at 500 K,
+//   1 ps on the way, then PS in a bath at KELVIN on a step of 5 fs with a whole look at each, as walk5s.mjs walks
+//   (briefs/FINE.md). --ice lays the crystal at --side, 22.2 A, and warms it over a fifth of HOT. The light and the
+//   heavy walk of one NAME have one recipe and one HOT. The lines go to DIR/NAME_{h,d}.txt and the readings to
+//   DIR/NAME_{h,d}.json, water_runs/heavy/walks:
+//     rows    every 2.5 ps: the density as light water's g/cm3 (a count of molecules: 18.015 u each), the energy,
+//             the bath's temperature and the places' own, and for ice the push on its sides
+//     parts   every 5 ps the count of S5n hears the inner three fifths of the molecules and counts at the walk's own
+//             temperature: for travel, the three turnings and the whole, the free energy, the energy with the
+//             spectrum held and the first order, kJ/mol; and the free energy with each frequency W put back to the
+//             spring's own w = (2/t) sin(W t/2) of a leapfrog of step t (`right`)
+//     shares  the mean share of the heat at each of 1,025 frequencies, for travel and the three turnings
+//     other   every 0.5 ps the other law's energy of the same places less this law's, kJ/mol a molecule, and the
+//             same difference of the push on the sides, MPa: what the arms' words at the other mass change
+const R = 0.0083144626, MPA = 1660.53906717, U18 = 18.015 * 1.66053907, SPREAD = 0.002, TAKES = 1000;
+const mean = (v) => v.reduce((a, x) => a + x, 0) / v.length;
+// a spring's count over its classical free energy, in kT, at half its quantum over kT
+const free = (h) => (h < 1e-9 ? 0.0 : h + Math.log(-Math.expm1(-2 * h) / (2 * h)));
+// the count of a motion's shares again: as heard, and with the step's frequencies put right
+export function recount(X, motion, T, tau) {
+  const act = X.u_action();
+  let heard = 0.0, right = 0.0;
+  for (let j = 1; j <= 1024; j++) {
+    const s = X.u_power(j, motion), W = (Math.PI * j) / (1024 * tau), w = (2 / tau) * Math.sin(0.5 * W * tau);
+    heard += s * free((act * W) / (2 * R * T)); right += s * free((act * w) / (2 * R * T));
+  }
+  return [heard, right];
+}
+async function walk(run, [name, kelvin, ps, hot]) {
+  const [G, S] = await Promise.all(['grow5s', 'scripts5s'].map((n) => import(`./${n}.mjs`)));
+  const iso = run.heavy ? 'd' : 'h', dir = run.out === HEAVY ? join(HEAVY, 'walks') : run.out;
+  const file = join(dir, `${name}_${iso}.txt`), tau = 0.005, every = 2.5;
+  mkdirSync(dir, { recursive: true });
+  const say = (l, first) => { (first ? writeFileSync : (f, t) => writeFileSync(f, t, { flag: 'a' }))(file, `${l}\n`); };
+  const mods = ['light', 'heavy'].map((w) => new WebAssembly.Module(readFileSync(run.wasm?.[w]
+    ?? join(here, 'build', `kernel_count_${w}.wasm`))));
+  const mod = mods[run.heavy ? 1 : 0], m = G.start(mod, 7), { X } = m;
+  const cells = Math.round(run.count / 120), [side, up] = run.ice ? [run.side, G.rise(run.side)] : G.MELT;
+  G.column(m, cells, side, up);
+  if (run.ice) G.bathed(m, kelvin, 0.2 * hot, G.HOT);
+  else { G.bathed(m, 500.0, hot); G.bathed(m, Math.min(kelvin, 350.0), 1.0, G.HOT); }
+  const picked = G.picked(m).clock;
+  m.clock = { ...picked, tau, m: 1, j: 1, beat: tau };
+  G.clocked(m, m.clock);
+  X.m_set_bath(1, kelvin, G.TAU); X.k_hold(1);
+  const n = X.m_n(), { E } = G.unitsOf(m);
+  const drawn = () => (X.m_temp() * (2.0 + ((X.m_e_test() - X.m_e_pot()) / X.m_e_kin()))) / 3.0;
+  // the twins: both laws on the scene, and both again at the two spreads of the sides
+  const twins = new Map(), twin = (w, s) => {
+    const key = `${w} ${s}`;
+    if (!twins.has(key)) twins.set(key, G.column(G.start(mods[w], 7), cells, side * (1 + s), up));
+    return twins.get(key);
+  };
+  const energyBy = (w, s, r) => {
+    const t = twin(w, s), at = s === 0 ? r : r.map((x, i) => (i % 3 === 2 ? x : x + (s * r[(9 * Math.floor(i / 9))
+      + (i % 3)])));
+    t.u8.set(new Uint8Array(at.buffer, at.byteOffset, at.byteLength), S.R5);
+    return G.passAt(t).X.m_e_pot() / n;
+  };
+  const places = () => new Float64Array(m.u8.slice(S.R5, S.R5 + (72 * n)).buffer);
+  const pushOf = (w, r, rho) => (((2 * R * kelvin) - ((energyBy(w, SPREAD, r)
+    - energyBy(w, -SPREAD, r)) / (2 * SPREAD))) / (2 * (U18 / rho))) * MPA;
+  say(`${n} waters, law 7${run.heavy ? ', the heavy fork' : ''}, ${kelvin} K, side ${side}, ${1000 * tau} fs x 1; `
+    + `the pick was ${(1000 * picked.tau).toFixed(2)} fs${run.ice ? '; the density by its cells' : ''}`, true);
+  const out = { name, iso, kelvin, ps, hot, n, side, ice: run.ice, tau, masses: null, rows: [], parts: [],
+    other: [], shares: null };
+  const sums = upTo(4, () => new Float64Array(1025));
+  let since = 0, on = false, tsum = 0.0, named = 0;
+  const who = () => {
+    const f = G.frameOf(m), z = Array.from({ length: n }, (_, q) => f.r[(9 * q) + 2]).sort((a, b) => a - b);
+    const cut = (part) => { const k = Math.round(part * n); return 0.5 * (z[k - 1] + z[k]); };
+    return [cut(0.2), cut(0.8)];
+  };
+  const need = (r, what) => { if (r < 0) throw new Error(`${what} refused, code ${X.u_why()}`); return r; };
+  const steps = Math.round(every / tau), me = run.heavy ? 1 : 0;
+  for (let q = 1; q <= Math.round(ps / every); q++) {
+    const at = [], push = [];
+    for (let i = 1; i <= steps; i++) {
+      if (!on) { named = need(X.u_start(1, ...who()), 'u_start'); on = true; since = 0; tsum = 0.0; }
+      if (X.k_steps(1) !== 0) throw new Error('k_steps refused');
+      need(X.u_take(), 'u_take'); tsum += X.m_temp(); since++;
+      if (i % 10 === 0) {
+        const f = G.frameOf(m), rho = run.ice ? G.crystal(f, cells) : G.middle(f);
+        at.push([rho, X.m_e_pot() / n, X.m_temp(), drawn()]);
+        if (i % 100 === 0) {
+          const r = places(), e = [0, 1].map((w) => energyBy(w, 0, r)), p = [0, 1].map((w) => pushOf(w, r, rho));
+          out.other.push([e[1 - me] - e[me], p[1 - me] - p[me]]);
+          if (run.ice) push.push(p[me]);
+        }
+      }
+      if (since === TAKES) {
+        const T = tsum / since, kT = R * T;
+        need(X.u_count(T), 'u_count');
+        const part = { t: T, named, a: [], e: [], first: [], right: [] };
+        for (let k = 0; k < 5; k++) {
+          part.a.push(X.u_read(0, k) * kT); part.e.push(X.u_read(1, k) * kT); part.first.push(X.u_read(3, k) * kT);
+        }
+        for (let k = 0; k < 4; k++) {
+          const [heard, right] = recount(X, k, T, tau);
+          part.heard = [...(part.heard ?? []), heard * kT]; part.right.push(right * kT);
+          for (let j = 0; j <= 1024; j++) sums[k][j] += X.u_power(j, k);
+        }
+        out.parts.push(part); on = false;
+      }
+    }
+    const [rho, e, t, own] = at[0].map((_, c) => mean(at.map((x) => x[c])));
+    out.rows.push([q * every, rho, e, t, own, ...(push.length ? [mean(push)] : [])]);
+    say(`${(q * every).toFixed(1).padStart(6)} ps  ${rho.toFixed(4)} g/cm3  ${e.toFixed(3)} kJ/mol  ${t.toFixed(1)} K  `
+      + `places at ${own.toFixed(1)} K${push.length ? `  push ${mean(push).toFixed(0)} MPa` : ''}  other `
+      + `${mean(out.other.slice(-5).map((x) => x[0])).toFixed(4)} kJ/mol ${mean(out.other.slice(-5).map((x) => x[1]))
+        .toFixed(1)} MPa${out.parts.length ? `  count ${out.parts.at(-1).a[4].toFixed(3)}` : ''}`);
+    out.shares = sums.map((v) => Array.from(v, (x) => +(x / Math.max(1, out.parts.length)).toExponential(5)));
+    out.words = { action: X.u_action(), wave1: X.u_wave(1) };
+    writeFileSync(join(dir, `${name}_${iso}.json`), `${JSON.stringify(out)}\n`);
+  }
+  say('ended');
+}
+
+const VERBS = { lone, walk };
 async function main(args) {
   const after = (name, or) => { const k = args.indexOf(name); return k < 0 ? or : args.splice(k, 2)[1]; };
   const path = (name, or) => { const p = after(name, or); return p && resolve(p); };
+  const flag = (name) => { const k = args.indexOf(name); return k >= 0 && args.splice(k, 1).length > 0; };
   const run = { mass: Number(after('--mass', 2)), wasm: path('--wasm'), runs: path('--runs'),
-    out: path('--out', HEAVY) };
+    out: path('--out', HEAVY), heavy: flag('--heavy'), ice: flag('--ice'), side: Number(after('--side', 22.2)),
+    count: Number(after('--count', 600)) };
   if (!(args[0] in VERBS)) { console.log(`usage: node heavy.mjs <${Object.keys(VERBS).join(' | ')}>`); process.exit(2); }
-  await VERBS[args[0]](run);
+  await VERBS[args[0]](run, [args[1], ...args.slice(2).map(Number)]);
 }
 if (process.argv[1] === me) main(process.argv.slice(2)).catch((e) => { console.log(`heavy: ${e.message ?? e}`); process.exit(1); });

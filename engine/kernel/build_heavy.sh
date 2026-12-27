@@ -11,7 +11,9 @@
 #                                    src_s5s_heavy/9l_law7.wat, whose record 7 holds two deuterons.
 #   6. build/kernel_count_{light,heavy}.wasm   law 7 and its heavy fork, each with the book and the count past it
 #                                    (build_s5n.sh on build_s5v.sh, COUNTED.md B1).
-# usage: build_heavy.sh [--light DIR]
+# usage: build_heavy.sh [--light DIR | --again DIR S4D.wasm]
+#   --again DIR S4D.wasm  the heavy chain, steps 2 to 5, into DIR from that module, with nothing written to the tree:
+#                the two formed records are then the committed ones by bytes (gate_heavy.mjs, H2)
 #   --light DIR  the same chain at hydrogen's mass into DIR, steps 2 to 5 on the tree's own modules: its two formed
 #                records are then the tree's by bytes, and the gate reads that (gate_heavy.mjs, H1).
 # PATH holds wasm-tools.
@@ -43,6 +45,10 @@ chain() {  # chain OUT S4D_WASM MASS RUNS: steps 2 to 5 into OUT, which then hol
 }
 if [ "${1:-}" = "--light" ]; then
   chain "$(realpath -m -- "${2:?--light takes a folder}")" "$HERE/kernel_s4d.wasm" 1 "$HERE/s4d_runs"
+  exit 0
+fi
+if [ "${1:-}" = "--again" ]; then  # the heavy chain into a folder, from a module of S4d's that the caller built
+  chain "$(realpath -m -- "${2:?--again takes a folder}")" "$(realpath -- "${3:?and a module}")" 2 "$RUNS/s4d"
   exit 0
 fi
 bash build_s4d.sh "$B/kernel_s4d_heavy.wasm" src_s4d_heavy | tail -1

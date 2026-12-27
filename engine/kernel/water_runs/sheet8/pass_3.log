@@ -1,0 +1,12 @@
+13:22:03 R1:21.3 begins, process 16476
+13:22:03 R1:21.6 begins, process 16477
+13:22:03 R1:21.9 begins, process 16484
+13:22:03 R1:22.2 begins, process 16489
+13:30:15 R1:22.2 is read
+13:30:15 R1:22.5 begins, process 17529
+13:30:26 R1:21.6 is read
+13:30:26 W1:0.96 begins, process 17560
+13:30:28 R1:21.9 is read
+13:30:28 W1:0.65 begins, process 17567
+13:31:10 R1:21.3 is read
+13:31:10 W1:0.50 begins, process 17660

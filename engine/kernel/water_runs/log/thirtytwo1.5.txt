@@ -30,3 +30,12 @@ pairs 28 of 52: 2.689 angstrom, 0.817 at the limit, 0.211 from LIMIT.md's, 0.444
 pairs 29 of 52: 2.779 angstrom, -0.993 at the limit, 0.251 from LIMIT.md's, -1.332 by the cubes as solved kJ/mol; 67.4 s
 pairs 30 of 52: 2.664 angstrom, -17.038 at the limit, 0.224 from LIMIT.md's, -17.756 by the cubes as solved kJ/mol; 66.2 s
 pairs 31 of 52: 2.767 angstrom, -10.301 at the limit, 0.140 from LIMIT.md's, -10.795 by the cubes as solved kJ/mol; 69.0 s
+pairs 32 of 52: 2.955 angstrom, -5.507 at the limit, 0.201 from LIMIT.md's, -5.662 by the cubes as solved kJ/mol; 67.2 s
+pairs 33 of 52: 2.588 angstrom, 10.969 at the limit, 0.384 from LIMIT.md's, 10.381 by the cubes as solved kJ/mol; 62.9 s
+pairs 34 of 52: 3.121 angstrom, -12.339 at the limit, 0.181 from LIMIT.md's, -12.614 by the cubes as solved kJ/mol; 66.2 s
+pairs 35 of 52: 2.840 angstrom, -6.825 at the limit, 0.374 from LIMIT.md's, -7.396 by the cubes as solved kJ/mol; 68.1 s
+pairs 36 of 52: 2.666 angstrom, -18.284 at the limit, 0.088 from LIMIT.md's, -19.341 by the cubes as solved kJ/mol; 59.1 s
+pairs 37 of 52: 2.671 angstrom, -9.185 at the limit, 0.284 from LIMIT.md's, -9.723 by the cubes as solved kJ/mol; 69.8 s
+pairs 38 of 52: 2.831 angstrom, -13.967 at the limit, 0.038 from LIMIT.md's, -14.382 by the cubes as solved kJ/mol; 67.7 s
+pairs 39 of 52: 2.803 angstrom, -2.752 at the limit, 0.231 from LIMIT.md's, -3.139 by the cubes as solved kJ/mol; 64.7 s
+pairs 40 of 52: 3.116 angstrom, -2.235 at the limit, 0.238 from LIMIT.md's, -2.408 by the cubes as solved kJ/mol; 68.4 s

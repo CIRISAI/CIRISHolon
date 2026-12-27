@@ -160,6 +160,14 @@ The law's three-water part holds 13 to 24% of a turning's spring. Its answer amo
 pairs and the triples, which the kernel solves, carry the turning's spring of a water among its four neighbours.
 The law's own slopes of the five waters lie 14% apart about x, 17% about y and 18% about z, lowest to highest.
 
+### The first water against its solves, the pairs' step not in
+
+One water of five stands at 250 solves, with the pairs' limit, the triples and the arms' words; its pairs' step is
+in the list. The law's slope over the solved one: 0.973 about x, 0.943 about y, 0.977 about z; for a travel 1.011
+along x, 1.037 along y, 1.026 along z. The law's turning springs of this water are 2 to 6% under the solved ones,
+not over. The solved triples hold 14.3, 36.0 and 25.1 of a turning's 132.5, 282.5 and 247.4 kJ/mol a radian squared,
+and the law's three-water part 17.6, 63.3 and 39.4. I6, I7 and I8 are read when the five waters stand with the step.
+
 ## The turning's spring: its bars, written before its solves
 
 The leading session's task of 27 December (`briefs/ICE.md`, part 8). Five waters of ice at rest are turned about

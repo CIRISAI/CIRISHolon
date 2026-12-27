@@ -17,3 +17,10 @@
   40.0 ps  0.9300 g/cm3  -53.656 kJ/mol  239.6 K  places at 234.0 K  push -36 MPa  other 0.9904 kJ/mol 102.4 MPa  count 5.153
   42.5 ps  0.9312 g/cm3  -53.716 kJ/mol  240.1 K  places at 234.5 K  push -54 MPa  other 0.9901 kJ/mol 102.8 MPa  count 5.153
   45.0 ps  0.9299 g/cm3  -53.762 kJ/mol  241.0 K  places at 235.2 K  push -73 MPa  other 0.9846 kJ/mol 101.9 MPa  count 5.143
+  47.5 ps  0.9313 g/cm3  -53.724 kJ/mol  240.2 K  places at 234.6 K  push -40 MPa  other 0.9898 kJ/mol 102.8 MPa  count 5.143
+  50.0 ps  0.9308 g/cm3  -53.730 kJ/mol  239.8 K  places at 234.2 K  push -56 MPa  other 0.9888 kJ/mol 102.6 MPa  count 5.122
+  52.5 ps  0.9293 g/cm3  -53.679 kJ/mol  240.2 K  places at 234.7 K  push -56 MPa  other 0.9843 kJ/mol 101.8 MPa  count 5.122
+  55.0 ps  0.9303 g/cm3  -53.668 kJ/mol  239.4 K  places at 234.0 K  push -72 MPa  other 0.9899 kJ/mol 102.8 MPa  count 5.140
+  57.5 ps  0.9297 g/cm3  -53.707 kJ/mol  240.4 K  places at 234.8 K  push -67 MPa  other 0.9881 kJ/mol 101.9 MPa  count 5.140
+  60.0 ps  0.9311 g/cm3  -53.698 kJ/mol  240.2 K  places at 234.5 K  push -88 MPa  other 0.9876 kJ/mol 102.4 MPa  count 5.146
+ended

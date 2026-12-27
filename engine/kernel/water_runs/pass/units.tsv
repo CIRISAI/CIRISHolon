@@ -1,0 +1,5 @@
+unit	molecules	steps	calls	ops_fnv	state_digest	k_digest	the file against the tree's by bytes	seconds
+R1:21.9	600	10000	7152	0x160c13d7bc15df33	0x7e94f501e39e3e4d	0x6e16ca3085caf30b	equal	463
+R1:21.3	600	10000	7152	0x8f4522a083e4b56d	0x3084c9238bfaed9d	0x36f364f27bfbd9a5	equal	486
+R1:22.2	600	10000	7152	0xf7ab4fe64927d23e	0xccc505ab865773de	0xc379c842fe38ed6b	equal	488
+R1:21.6	600	10000	7152	0x4984b128ad5bc520	0x7424bca437281d9b	0x30cf967954ee5264	equal	545

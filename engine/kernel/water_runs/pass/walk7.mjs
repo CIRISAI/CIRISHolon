@@ -46,7 +46,7 @@ function ended(j, secs) {
   const same = MORE ? 'none' : fs.existsSync(old) ? (Buffer.compare(mine, fs.readFileSync(old)) === 0 ? 'equal' : 'DIFFERS')
     : 'absent';
   if (!fs.existsSync(TSV)) fs.writeFileSync(TSV, 'unit\tmolecules\tsteps\tcalls\tops_fnv\tstate_digest\tk_digest\t'
-    + "the file against the tree's by bytes\tseconds of processor\n");
+    + "the file against the tree's by bytes\tseconds\n");
   fs.appendFileSync(TSV, `${j.u}\t${q.n}\t${q.steps}\t${q.calls}\t${q.ops_fnv}\t${q.state_digest}\t${q.k_digest}\t${same}\t`
     + `${secs.toFixed(0)}\n`);
   fs.mkdirSync(SPECTRA, { recursive: true });

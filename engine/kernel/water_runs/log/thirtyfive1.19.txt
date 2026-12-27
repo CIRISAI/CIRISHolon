@@ -1,0 +1,7 @@
+S4l thirds 2/4: 1925 of 2977 to solve
+thirds 1 of 1925: 7.409 angstrom, the third 0.0002, the field's 0.0002 kJ/mol; 3.2 s
+thirds 2 of 1925: 3.248 angstrom, the third -0.1213, the field's -0.1474 kJ/mol; 3.7 s
+thirds 3 of 1925: 3.441 angstrom, the third 0.2435, the field's 0.2511 kJ/mol; 3.2 s
+thirds 4 of 1925: 4.377 angstrom, the third 0.7129, the field's 0.7075 kJ/mol; 3.0 s
+thirds 5 of 1925: 4.755 angstrom, the third 0.1629, the field's 0.1670 kJ/mol; 3.4 s
+thirds 6 of 1925: 5.110 angstrom, the third 0.0118, the field's 0.0100 kJ/mol; 3.3 s

@@ -1,0 +1,11 @@
+S4l thirds 1/4: 1645 of 2977 to solve
+thirds 1 of 1645: 3.085 angstrom, the third -0.5232, the field's -0.5904 kJ/mol; 3.7 s
+thirds 2 of 1645: 5.057 angstrom, the third -0.0295, the field's -0.0290 kJ/mol; 3.3 s
+thirds 3 of 1645: 5.215 angstrom, the third 0.0001, the field's 0.0038 kJ/mol; 3.4 s
+thirds 4 of 1645: 6.450 angstrom, the third -0.0329, the field's -0.0323 kJ/mol; 3.3 s
+thirds 5 of 1645: 2.623 angstrom, the third -7.0234, the field's -7.2579 kJ/mol; 3.9 s
+thirds 6 of 1645: 6.955 angstrom, the third -0.0400, the field's -0.0321 kJ/mol; 3.2 s
+thirds 7 of 1645: 3.740 angstrom, the third 0.2360, the field's 0.2702 kJ/mol; 3.6 s
+thirds 8 of 1645: 7.015 angstrom, the third -0.0056, the field's -0.0050 kJ/mol; 3.2 s
+thirds 9 of 1645: 6.393 angstrom, the third -0.1527, the field's -0.1534 kJ/mol; 2.9 s
+thirds 10 of 1645: 6.795 angstrom, the third -0.0280, the field's -0.0281 kJ/mol; 3.2 s

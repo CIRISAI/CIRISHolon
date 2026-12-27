@@ -1,0 +1,3 @@
+S4l thirds 4/4: 2753 of 2976 to solve
+thirds 1 of 2753: 6.475 angstrom, the third 0.0086, the field's 0.0095 kJ/mol; 3.4 s
+thirds 2 of 2753: 6.967 angstrom, the third 0.0044, the field's 0.0043 kJ/mol; 3.1 s

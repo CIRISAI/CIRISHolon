@@ -1,0 +1,6 @@
+S4h pairs 1/8: 180 of 180 to solve
+pairs 1 of 180: 2.729 angstrom, -11.966 at the limit, 0.402 from LIMIT.md's, -12.631 by the cubes as solved kJ/mol; 86.6 s
+pairs 2 of 180: 2.602 angstrom, -6.533 at the limit, 0.499 from LIMIT.md's, -7.447 by the cubes as solved kJ/mol; 82.6 s
+pairs 3 of 180: 2.826 angstrom, -16.462 at the limit, 0.107 from LIMIT.md's, -16.919 by the cubes as solved kJ/mol; 72.6 s
+pairs 4 of 180: 2.810 angstrom, -19.369 at the limit, 0.153 from LIMIT.md's, -19.855 by the cubes as solved kJ/mol; 76.0 s
+pairs 5 of 180: 2.960 angstrom, 11.680 at the limit, 0.540 from LIMIT.md's, 11.329 by the cubes as solved kJ/mol; 81.2 s

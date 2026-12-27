@@ -590,3 +590,8 @@ thirds 588 of 2686: 2.884 angstrom, the third -3.5104, the field's -3.4514 kJ/mo
 thirds 589 of 2686: 5.640 angstrom, the third -0.5404, the field's -0.5540 kJ/mol; 5.7 s
 thirds 590 of 2686: 3.625 angstrom, the third -0.6955, the field's -0.7118 kJ/mol; 5.6 s
 thirds 591 of 2686: 3.006 angstrom, the third -2.8437, the field's -2.8518 kJ/mol; 4.8 s
+thirds 592 of 2686: 7.408 angstrom, the third 0.0053, the field's 0.0042 kJ/mol; 3.9 s
+thirds 593 of 2686: 6.065 angstrom, the third -0.0252, the field's -0.0270 kJ/mol; 6.2 s
+thirds 594 of 2686: 2.940 angstrom, the third -3.0358, the field's -3.1027 kJ/mol; 5.0 s
+thirds 595 of 2686: 3.921 angstrom, the third -1.1186, the field's -1.1401 kJ/mol; 3.3 s
+thirds 596 of 2686: 4.395 angstrom, the third 0.3382, the field's 0.3412 kJ/mol; 4.0 s

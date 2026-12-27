@@ -5,3 +5,5 @@ pair 137: 3.25 angstrom, the step -0.4532 kJ/mol, -0.4505 as solved and -0.4560 
 pair 342: 4.54 angstrom, the step -0.0870 kJ/mol, -0.0858 as solved and -0.0882 in the pair's functions; 174 orbitals; 337.5 s
 pair 18: 4.20 angstrom, the step -0.0371 kJ/mol, -0.0350 as solved and -0.0391 in the pair's functions; 174 orbitals; 348.4 s
 pair 122: 2.72 angstrom, the step 0.1251 kJ/mol, 0.1360 as solved and 0.1141 in the pair's functions; 174 orbitals; 366.0 s
+pair 85: 2.96 angstrom, the step -1.1675 kJ/mol, -1.1580 as solved and -1.1770 in the pair's functions; 174 orbitals; 360.0 s
+pair 22: 3.54 angstrom, the step -0.1581 kJ/mol, -0.1592 as solved and -0.1570 in the pair's functions; 174 orbitals; 400.2 s

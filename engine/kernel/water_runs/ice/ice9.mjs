@@ -180,7 +180,7 @@ export function candidates(frame, ice) {
   }
   return out;
 }
-function draw() {
+export function drawn() {
   const { head } = json(join(K, 'map5s.json')), u = draws(SEED), places = [], meets = {}, told = [];
   for (const [src, counts] of Object.entries(DRAWN)) {
     const file = json(join(DIR, 'frames', src + '.json')), ice = file.walk.ice;
@@ -200,10 +200,14 @@ function draw() {
       told.push(src + ' ' + kind + ' ' + n + ' of ' + pool.length);
     }
   }
-  writeFileSync(join(DIR, 'places.json'), JSON.stringify({ what: 'places of law 7\'s ice and liquid for fresh solves '
+  return { told, file: { what: 'places of law 7\'s ice and liquid for fresh solves '
     + '(briefs/ICE.md): bohr, O H H a water, the centre first; strain -1, 0, 1 is -2%, 0, +2% in volume; meets is '
     + 'what a middle molecule of a source meets of each kind, and volume its angstrom^3 a molecule', seed: SEED,
-  head, meets, places }) + '\n');
+  head, meets, places } };
+}
+function draw() {
+  const { told, file } = drawn(), { meets, places } = file;
+  writeFileSync(join(DIR, 'places.json'), JSON.stringify(file) + '\n');
   say('drawn, seed ' + SEED + ': ' + told.join('; '));
   for (const [src, m] of Object.entries(meets)) say('  a molecule of ' + src + ' meets '
     + Object.entries(m).map(([w, x]) => w + ' ' + (x === null ? 'none' : x.toFixed(3))).join(', '));
@@ -220,18 +224,30 @@ export function linesOf(file = LINES()) {
   return readFileSync(file, 'utf8').split('\n').flatMap((l) => { try { return l ? [JSON.parse(l)] : []; } catch {
     return []; } });
 }
-const pair = (p) => p.kind === 'bond' || p.kind === 'second', ice = (p) => p.src !== 'l300';
-// the list in its order (briefs/ICE.md, B4): ice unstrained, ice strained, the liquid, the strained second
-// neighbours' step, and the unstrained triples of ice past second order
+const pair = (p) => p.kind === 'bond' || p.kind === 'second';
+// The list in its order (briefs/ICE.md, B4), by rounds, so that what stands at any time is whole places: round k
+// takes bond k and second neighbour k of each source and, at every third round, a triple of each class. A bond of
+// ice has its limit and its step at three volumes, a second neighbour its limit at three and its step at one, a
+// triple its third at three. After the rounds come the strained second neighbours' steps and ice's triples past
+// second order
 export function listOf(places) {
-  const jobs = [], add = (tier, pick) => places.filter(pick).forEach((p) => jobs.push({ id: p.id, tier }));
-  add('h', (p) => pair(p) && ice(p) && !p.strain); add('w', (p) => !pair(p) && ice(p) && !p.strain);
-  add('n', (p) => p.kind === 'bond' && ice(p) && !p.strain); add('n', (p) => p.kind === 'second' && ice(p) && !p.strain);
-  add('h', (p) => pair(p) && ice(p) && p.strain); add('w', (p) => !pair(p) && ice(p) && p.strain);
-  add('n', (p) => p.kind === 'bond' && ice(p) && p.strain);
-  add('h', (p) => pair(p) && !ice(p)); add('w', (p) => !pair(p) && !ice(p)); add('n', (p) => pair(p) && !ice(p));
-  add('n', (p) => p.kind === 'second' && ice(p) && p.strain);
-  add('c', (p) => !pair(p) && ice(p) && !p.strain);
+  const jobs = [], at = new Map(places.map((p) => [p.id, p]));
+  const add = (tier, src, kind, k, strains) => strains.forEach((s) => {
+    const id = src + '.' + kind + '.' + k + ':' + s;
+    if (at.has(id)) jobs.push({ id, tier });
+  });
+  for (let k = 0; k < 30; k++) {
+    for (const src of ['rest', 'i240']) {
+      add('h', src, 'bond', k, ['0', 'm', 'p']); add('n', src, 'bond', k, ['0', 'm', 'p']);
+      add('h', src, 'second', k, ['0', 'm', 'p']); add('n', src, 'second', k, ['0']);
+      if (k % 3 === 0) for (const c of CLASSES) add('w', src, c, k / 3, ['0', 'm', 'p']);
+    }
+    add('h', 'l300', 'bond', k, ['0']); add('n', 'l300', 'bond', k, ['0']);
+    add('h', 'l300', 'second', k, ['0']); add('n', 'l300', 'second', k, ['0']);
+    if (k % 3 === 0) for (const c of CLASSES) add('w', 'l300', c, k / 3, ['0']);
+  }
+  for (let k = 0; k < 30; k++) for (const src of ['rest', 'i240']) add('n', src, 'second', k, ['m', 'p']);
+  for (let k = 0; k < 10; k++) for (const src of ['rest', 'i240']) for (const c of CLASSES) add('c', src, c, k, ['0']);
   return jobs;
 }
 async function one(id, tier) {
@@ -442,7 +458,89 @@ async function map() {
   }
 }
 
-const VERBS = { frames: () => frames(argv[1]), draw, solve, one: () => one(argv[1], argv[2]), read, map };
+// ---- the map's rows against ice's own shapes ----------------------------------------------------------------------
+// A bond's shape, angstrom and degrees: the oxygens' distance, the giver's turn (its giving arm off the oxygens'
+// line) and the taker's (its bisector off the line to the giver). A triple's: its two bonds' shapes and the angle of
+// the two neighbours at the centre. null where the waters of a place are not so joined
+const ang = (u, v) => (180.0 / Math.PI) * Math.acos(Math.max(-1, Math.min(1, dot(u, v) / Math.hypot(...u)
+  / Math.hypot(...v))));
+export function bondShape(x, a, b) {
+  const at = (w, k) => [0, 1, 2].map((c) => BOHR * x[(9 * w) + (3 * k) + c]);
+  const far = (p, q) => Math.hypot(...less(p, q)), R = far(at(a, 0), at(b, 0));
+  if (R >= OO) return null;
+  for (const [g, t] of [[a, b], [b, a]]) {
+    const arm = [1, 2].map((k) => at(g, k)).sort((p, q) => far(p, at(t, 0)) - far(q, at(t, 0)))[0];
+    if (far(arm, at(t, 0)) >= OH) continue;
+    const line = less(at(t, 0), at(g, 0)), z = at(t, 1).map((v, c) => (v + at(t, 2)[c]) - (2.0 * at(t, 0)[c]));
+    return { giver: g, v: [R, ang(less(arm, at(g, 0)), line), ang(z, line.map((v) => -v))] };
+  }
+  return null;
+}
+export function tripleShape(x, centre) {
+  const [a, b] = [0, 1, 2].filter((w) => w !== centre), one = bondShape(x, centre, a), two = bondShape(x, centre, b);
+  if (!one || !two) return null;
+  const O = (w) => [0, 1, 2].map((c) => x[(9 * w) + c]);
+  return { kind: ['none', 'one', 'both'][Number(one.giver === centre) + Number(two.giver === centre)],
+    bonds: [one.v, two.v], angle: ang(less(O(a), O(centre)), less(O(b), O(centre))) };
+}
+async function census() {
+  const M = await import(join(K, 'map5s.mjs')), file = M.readRows(join(K, 'map5s.json')), { head } = file;
+  // ice's own ranges, from the 1st to the 99th hundredth of every candidate of the rest and of the walk at 240 K
+  const span = (v) => { const u = v.slice().sort((p, q) => p - q); return [u[Math.floor(0.01 * (u.length - 1))],
+    u[Math.ceil(0.99 * (u.length - 1))]]; };
+  const bonds = [], angles = [];
+  for (const src of ['rest', 'i240']) for (const f of json(join(DIR, 'frames', src + '.json')).frames) {
+    const c = candidates(f, true);
+    for (const list of c.bond) bonds.push(bondShape(placeOf(head, f, list), 0, 1).v);
+    for (const k of CLASSES) for (const list of c[k]) angles.push(tripleShape(placeOf(head, f, list), 0).angle);
+  }
+  const range = [0, 1, 2].map((k) => span(bonds.map((v) => v[k]))), wide = span(angles);
+  const inIce = (v) => v.every((x, k) => x >= range[k][0] && x <= range[k][1]);
+  say('ice\'s own bonds, ' + bonds.length + ' of the rest and the walk at 240 K, from their 1st to their 99th '
+    + 'hundredth: the oxygens ' + range[0].map((x) => x.toFixed(3)).join(' to ') + ' angstrom apart, the giver\'s arm '
+    + range[1].map((x) => x.toFixed(1)).join(' to ') + ' degrees off the line, the taker\'s bisector '
+    + range[2].map((x) => x.toFixed(1)).join(' to ') + '; the two neighbours at a centre '
+    + wide.map((x) => x.toFixed(1)).join(' to ') + ' degrees apart');
+  say('the map\'s rows against them: a row alone, and a twin\'s two rows');
+  for (const which of M.KINDS) {
+    const draws = M.drawsOf(file, which), tally = draws.map(() => ({ rows: 0, joined: 0, ice: 0, twinIce: 0 }));
+    for (let i = 0; i < file.counts[which]; i++) {
+      const p = M.rowOf(file, which, i), t = tally[p.draw];
+      t.rows++;
+      if (which === 'pairs') {
+        const b = bondShape(p.c, 0, 1);
+        if (!b) continue;
+        t.joined++;
+        if (inIce(b.v)) { t.ice++; if (p.flag) t.twinIce++; }
+      } else {
+        const shapes = [0, 1, 2].map((c) => tripleShape(p.c, c)).filter(Boolean);
+        if (!shapes.length) continue;
+        t.joined++;
+        if (shapes.some((q) => q.bonds.every(inIce) && q.angle >= wide[0] && q.angle <= wide[1])) {
+          t.ice++; if (p.flag) t.twinIce++;
+        }
+      }
+    }
+    say(which + ': draw'.padEnd(64) + ' rows  ' + (which === 'pairs' ? 'bonds' : 'a water with two bonded') + '  in ice\'s '
+      + 'ranges  of them twins\' rows');
+    draws.forEach((d, k) => say('  ' + d.name.padEnd(66).slice(0, 66) + String(tally[k].rows).padStart(6)
+      + String(tally[k].joined).padStart(8) + String(tally[k].ice).padStart(8) + String(tally[k].twinIce).padStart(8)));
+    const all = (w) => sum(tally.map((t) => t[w]));
+    say('  in all'.padEnd(68) + String(all('rows')).padStart(6) + String(all('joined')).padStart(8)
+      + String(all('ice')).padStart(8) + String(all('twinIce')).padStart(8));
+  }
+  // the drawn places of this build, read the same way
+  const { places } = json(join(DIR, 'places.json'));
+  for (const src of ['rest', 'i240', 'l300']) {
+    const flat = places.filter((p) => p.src === src && !p.strain), two = flat.filter((p) => p.kind === 'bond');
+    const three = flat.filter((p) => CLASSES.includes(p.kind));
+    say('  this build\'s places of ' + src + ': ' + two.filter((p) => inIce(bondShape(p.x, 0, 1).v)).length + ' of '
+      + two.length + ' bonds and ' + three.filter((p) => { const q = tripleShape(p.x, 0); return q.bonds.every(inIce)
+      && q.angle >= wide[0] && q.angle <= wide[1]; }).length + ' of ' + three.length + ' triples stand in ice\'s ranges');
+  }
+}
+
+const VERBS = { frames: () => frames(argv[1]), draw, solve, one: () => one(argv[1], argv[2]), read, map, census };
 if (process.argv[1] === me) {
   need(VERBS[argv[0]], `one of ${Object.keys(VERBS).join(', ')}`);
   Promise.resolve(VERBS[argv[0]]()).catch((e) => { console.log(`ice9: ${e.message ?? e}`); process.exit(1); });

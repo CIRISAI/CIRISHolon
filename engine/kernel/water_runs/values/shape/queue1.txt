@@ -1,0 +1,20 @@
+# the classical walks: the liquid at 300 K, the ice at 240 K at its side at rest, the ice across temperature,
+# and the two classical readings of the ice at 240 K
+shape liquid c300_1 300 60 10 --mode classical --kind 1 --widths own --seed 1001
+shape liquid c300_2 300 60 11 --mode classical --kind 1 --widths own --seed 1002
+shape liquid c300_3 300 60 12 --mode classical --kind 1 --widths own --seed 1003
+shape liquid c300_4 300 60 13 --mode classical --kind 1 --widths own --seed 1004
+shape ice240 c240w2210_1 240 60 10 --ice --side 22.100 --mode classical --kind 1 --widths own --seed 1001
+shape ice240 c240w2210_2 240 60 11 --ice --side 22.100 --mode classical --kind 1 --widths own --seed 1002
+shape ice240 c240w2210_3 240 60 12 --ice --side 22.100 --mode classical --kind 1 --widths own --seed 1003
+shape ice240 c240w2210_4 240 60 13 --ice --side 22.100 --mode classical --kind 1 --widths own --seed 1004
+walk5s place i240w221_1 240 60 10 --ice --side 22.1 --tau 5
+walk5s place i240w223_1 240 60 10 --ice --side 22.3 --tau 5
+walk5s place i240w221t_1 240 60 10 --ice --side 22.1 --tau 5 --count 1200
+walk5g placeg c240w221t_1 240 60 10 --ice --side 22.1 --mode classical --kind 1 --widths own --count 1200
+walk5g iceT c200w221_1 200 60 10 --ice --side 22.1 --mode classical --kind 1 --widths own
+walk5g iceT c200w223_1 200 60 10 --ice --side 22.3 --mode classical --kind 1 --widths own
+walk5g iceT c220w221_1 220 60 10 --ice --side 22.1 --mode classical --kind 1 --widths own
+walk5g iceT c220w223_1 220 60 10 --ice --side 22.3 --mode classical --kind 1 --widths own
+walk5g iceT c260w221_1 260 60 10 --ice --side 22.1 --mode classical --kind 1 --widths own
+walk5g iceT c260w223_1 260 60 10 --ice --side 22.3 --mode classical --kind 1 --widths own

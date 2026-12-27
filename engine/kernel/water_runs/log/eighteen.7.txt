@@ -44,3 +44,14 @@
 102726: the third -2.81123 -2.79178 -0.01945, wider -2.83754 -2.81809 -0.01945, the shift -0.02630 kJ/mol; 1534 of 2438 columns; 51.5 s
 100325: the third -0.30631 -0.25561 -0.05070, wider -0.29872 -0.25134 -0.04738, the shift 0.01008 kJ/mol; 1547 of 2434 columns; 52.7 s
 100115: the third -2.18660 -2.21855 0.03195, wider -2.18537 -2.22264 0.03727, the shift 0.00522 kJ/mol; 1544 of 2397 columns; 56.9 s
+101103: the third -4.94316 -4.99419 0.05104, wider -4.94733 -5.01279 0.06546, the shift 0.00664 kJ/mol; 1539 of 2411 columns; 51.7 s
+100161: the third 2.32584 2.05372 0.27212, wider 2.42079 2.13132 0.28947, the shift 0.10795 kJ/mol; 1552 of 2396 columns; 55.1 s
+101031: the third -2.24657 -2.12439 -0.12218, wider -2.27593 -2.16295 -0.11298, the shift -0.02246 kJ/mol; 1551 of 2362 columns; 60.9 s
+102596: the third 0.09494 -0.11530 0.21023, wider 0.14121 -0.13293 0.27415, the shift 0.09421 kJ/mol; 1546 of 2385 columns; 66.7 s
+101299: the third -0.38926 -0.38134 -0.00791, wider -0.38245 -0.37118 -0.01127, the shift 0.00428 kJ/mol; 1558 of 2375 columns; 53.2 s
+101150: the third 3.00907 3.29533 -0.28626, wider 2.99243 3.32033 -0.32790, the shift -0.04787 kJ/mol; 1560 of 2423 columns; 50.8 s
+100847: the third -1.73339 -1.78521 0.05181, wider -1.78575 -1.81106 0.02531, the shift -0.07223 kJ/mol; 1545 of 2442 columns; 52.8 s
+101120: the third 2.86997 2.99349 -0.12351, wider 2.92112 3.03555 -0.11443, the shift 0.05796 kJ/mol; 1544 of 2400 columns; 50.2 s
+100725: the third 4.83578 4.49476 0.34101, wider 4.95653 4.60884 0.34769, the shift 0.12576 kJ/mol; 1527 of 2405 columns; 57.4 s
+101366: the third -2.48278 -2.56499 0.08221, wider -2.51095 -2.60650 0.09555, the shift -0.01815 kJ/mol; 1551 of 2374 columns; 58.1 s
+100652: the third -2.88508 -2.96606 0.08098, wider -2.88858 -3.00117 0.11259, the shift 0.02022 kJ/mol; 1532 of 2390 columns; 63.9 s

@@ -1,0 +1,4 @@
+exit 0: node water_runs/arms2/arms1.mjs 6/12 --places water_runs/arms2/places_u.json --runs water_runs/arms1
+exit 0: node water_runs/arms2/arms1.mjs 11/12 --places water_runs/arms2/places_u.json --runs water_runs/arms1
+exit 0: node water_runs/arms2/arms1.mjs 5/12 --places water_runs/arms2/places_u.json --runs water_runs/arms1
+exit 0: node water_runs/arms2/arms1.mjs 12/12 --places water_runs/arms2/places_u.json --runs water_runs/arms1

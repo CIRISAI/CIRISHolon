@@ -1,0 +1,4 @@
+exit 0: node water_runs/next/run4h.mjs pairs 2/12 --places water_runs/next/pairs_h.json --runs water_runs/next/runs
+exit 0: node water_runs/next/run4h.mjs pairs 4/12 --places water_runs/next/pairs_h.json --runs water_runs/next/runs
+exit 0: node water_runs/next/run4h.mjs pairs 1/12 --places water_runs/next/pairs_h.json --runs water_runs/next/runs
+exit 0: node water_runs/next/run4h.mjs pairs 3/12 --places water_runs/next/pairs_h.json --runs water_runs/next/runs

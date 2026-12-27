@@ -173,7 +173,7 @@
         <p class="note" id="m-num"></p>
         <p class="note" id="m-clock"></p>
         <p class="note">Every atom is a ball, drawn smaller than the atom is so that you can see between them. The colours are labels: red for oxygen, white for hydrogen, blue for nitrogen, green for argon. A grey line joins the atoms of one molecule. A thin blue line is a hydrogen bond: a hydrogen of one water molecule pointing at the oxygen of another. The box has no walls: a molecule that leaves one side comes in at the other. Drag to turn the box. In a crystal, the button <b>Along the rows</b> turns the view to look straight down the crystal's rows.</p>
-        <p class="note">The water molecules are a model named TIP4P/2005, and the air's are a model by Martin-Calvo and co-workers. Each molecule is stiff and moves by Newton's law, with a thermostat that keeps the cell's temperature. Runs of this engine checked each kind before the page showed it. Ordinary ice, ice VI and ice VII kept every oxygen on its crystal site. Liquid water stayed in one piece. Steam and air stayed gases: no clump ever held half the molecules.</p>
+        <p class="note">The water molecules are a model named TIP4P/2005, and the air's are a model by Martin-Calvo and co-workers. Each molecule is stiff and moves by Newton's law, with a thermostat that keeps the cell's temperature. Runs of this engine checked each kind before the page showed it. Ordinary ice, ice VI and ice VII kept every oxygen on its crystal site. Liquid water stayed in one piece. Steam and air stayed gases: no clump ever held half the molecules. Supercritical water was started both from the liquid and from a gas, and both came to the same pressure.</p>
         <p class="note">In hot ice VII the model's molecules turn in place. The oxygens keep the crystal, and the hydrogens do not keep their bonds. In runs of 40 picoseconds, 0 of 864 hydrogens left their bond at 300 K, 81 did at 330 K and 750 did at 440 K, the heat of the Ice VII scene. An experiment in 2025 saw real ice VII do the same between 450 K and 600 K. To see the hydrogens hold, set the faces of that cube to 300 K, wait for the ice to cool, and zoom in again. The page shows no molecules for a state no run checked, and says so when it stops.</p>
       </div>
       <p class="note">How the zoom works. Three engines hand the picture on, and it never cuts. Down to 58 m it is the cube's own engine, drawn closer. Below 58 m it is the kernel's heat clock: 27 cells across the view, and bigger cells farther away, out to the cube's faces. Each step in, the page asks the kernel to place that mesh one level finer: 19 times on the way to water or ice, down to 17 nm. On the way to steam or air it stops sooner, because a box of gas molecules is wider. Every new cell takes the value of the cell it lies in, and the kernel's count of energy stays exact. Each level down, one second on your screen shows 9 times less time. The last step is the molecules, with every atom in them. The thin lines on the glass are the engines' cells.</p>
@@ -295,7 +295,7 @@
   <script type="module">
     /*MODULES*/
     import { createCubeDrawer, createMoleculeDrawer } from "./cube-draw.js";
-    import { molVerdict, startOf, boxWidth, iceName, createMolecules } from "./cube-molecules.js";
+    import { molVerdict, startOf, boxWidth, iceName, isFluid, createMolecules } from "./cube-molecules.js";
     import { startEngine, KERNEL, GRIDS } from "./cube-engine.js";
     import { SCENES, FRESH_ABOVE, stepDone } from "./cube-scenes.js";
     import * as Z from "./cube-zoom.js";
@@ -972,8 +972,8 @@
       showSpeed();
       if (!zoomedIn()) return;
       const cellsOn = !!m && lam >= Z.K_MESH, molOn = mol.ready && lam >= kM && !!H.info && !!H.read, f = m ? m.f : 0, law = m ? m.law : Z.WATER;
-      const kindName = (kind, src) => kind === "ice" ? iceName(src.kind) : kind === "water" ? "liquid water" : kind === "steam" ? "steam" : "air";
-      const what = mol.src ? kindName(mol.kind, mol.src) : "";
+      const kindName = (kind, src) => kind === "ice" ? iceName(src.kind) : isFluid(kind, src.T) ? "supercritical water" : kind === "water" ? "liquid water" : kind === "steam" ? "steam" : "air";
+      const what = mol.src ? kindName(mol.kind, mol.src) : "", fluid = !!mol.src && isFluid(mol.kind, mol.src.T), fluidAt = !!zoom.src && isFluid(zoom.part, zoom.src.T);
       $("z-size").textContent = `${wide} wide`; rulerDot.style.left = rulerAt(wm[0]) + "%";
       const shown = cellsOn && zoom.rate > 0 ? zoom.rate * Z.tickSeconds(f, law) : 0, ps = molOn ? H.read.rate : 0;
       $("z-eng").textContent = molOn && fade[3] > 0.5 ? `${H.info.molecules} molecules of ${what} · every atom`
@@ -987,7 +987,7 @@
       // the ice's edge in the clock's view: inside it, or on one of its faces (a line of the mesh), where no finer view reaches across
       const atEdge = zoom.part === "ice" && !!fo && fo.edge, beside = atEdge && !!m && lam >= Z.K_MESH && zoom.edge !== "in" && zoom.edge !== null;
       const faceName = zoom.edge === -3 ? "the bottom face" : zoom.edge === 3 ? "the top face" : "a side face", which = fo && fo.up ? "upper" : "lower";
-      const place = zoom.part === "ice" ? (atEdge ? (beside ? `the ice next to its ${which} edge` : `the ${which} edge of the ice`) : "the ice") : zoom.part === "steam" ? "the steam" : zoom.part === "air" ? "the air over the water" : "the liquid water";
+      const place = zoom.part === "ice" ? (atEdge ? (beside ? `the ice next to its ${which} edge` : `the ${which} edge of the ice`) : "the ice") : fluidAt ? "the supercritical water" : zoom.part === "steam" ? "the steam" : zoom.part === "air" ? "the air over the water" : "the liquid water";
       $("z-left").textContent = zoom.held ? "The cube, as you left it" : "The cube";
       $("z-head").textContent = molOn ? "molecules" : cellsOn ? "the kernel's heat clock" : "the cube's own engine, drawn closer";
       const part = `The picture shows a part of the cube ${wide} wide and ${Z.lengthText(wm[1])} tall, around ${place}` + (spot ? ` (${spot})` : "") + ".";
@@ -1017,10 +1017,12 @@
         const boxText = Math.max(...info.box) - Math.min(...info.box) < 0.02 * info.box[0] ? `${nm(info.box[0])} nm wide` : `${nm(info.box[0])} by ${nm(info.box[1])} by ${nm(info.box[2])} nm`;
         const cellText = `the heat clock's ${zoom.fMin === Z.F_MIN ? "finest " : ""}cell at the middle of the view. That cell is ${Z.lengthText(Z.edge(zoom.fMin))} wide and at ${s.T.toFixed(1)} K (${celsius(s.T)})`;
         $("phase-badge").textContent = `MOLECULES OF ${what.toUpperCase()}` + (state.paused ? " · PAUSED" : ps > 0 ? ` · ${ps.toFixed(ps < 1 ? 2 : 1)} ps A SECOND` : "");
-        $("ui-info-open").style.setProperty("--tone", kind === "ice" ? "#e2f7ff" : kind === "water" ? "#8ee0ff" : "#f1f5f8");
+        $("ui-info-open").style.setProperty("--tone", kind === "ice" ? "#e2f7ff" : fluid ? "#d5b4ff" : kind === "water" ? "#8ee0ff" : "#f1f5f8");
         if (kind === "air") {
           const [nw, nn, no, na] = info.counts;
           $("m-what").textContent = `${N} molecules of air in a box ${boxText}: ${nn} nitrogen, ${no} oxygen, ${na} argon and ${nw} water. Every atom is drawn: blue nitrogen, red oxygen, green argon, white hydrogen. The cube's engine keeps the air as a pressure and nothing more (${atmText(s.p / ATM)} atm). The rest is this page's rule: dry air's usual mix, as much water vapour as air holds after it has stood over water at ${s.T.toFixed(1)} K (${celsius(s.T)}), and as many molecules in each bit of room as an ideal gas has. That temperature is the one the heat clock's cell at the middle of the view holds: a place with no water is given the temperature of the water under it.`;
+        } else if (fluid) {
+          $("m-what").textContent = `${N} molecules of supercritical water in a box ${boxText}. Every atom is drawn: ${N} red oxygens and ${2 * N} white hydrogens. They stand for the fluid in ${cellText}. Over 647 K and 218 atm water and steam are one fluid: it has no surface and does not boil. The cube's cell around it (${spot}) is under ${atmText(s.p / ATM)} atm, and its fluid weighs ${s.rho >= 10 ? num(s.rho) : s.rho.toPrecision(2)} kg/m³. The molecules are run at that temperature and that weight.`;
         } else if (kind === "steam") {
           $("m-what").textContent = `${N} molecules of steam in a box ${boxText}. Every atom is drawn: red oxygen and white hydrogen. They stand for the steam in ${cellText}. The cube's cell around it (${spot}) is under ${atmText(s.p / ATM)} atm, ${(100 * (s.vapour || 0)).toFixed(0)}% of its room is steam, and that steam weighs ${s.rho >= 10 ? s.rho.toFixed(0) : s.rho.toPrecision(2)} kg/m³. The molecules are run at that temperature and that weight.`;
         } else {
@@ -1032,6 +1034,8 @@
           const lost = r.turned > 0.05 * 2 * N;
           $("m-num").textContent = `The crystal, checked over the last ${r.ps.toFixed(1)} ps${r.whole ? "" : " (so far)"}: ${N - r.left} of ${N} oxygens are on their crystal sites, and ${2 * N - r.turned} of ${2 * N} hydrogens point at the same neighbour as at the start. Hydrogen bonds each molecule has now: ${r.hbonds.toFixed(2)} (4 in a perfect crystal).`
             + (lost ? ` In this model the molecules of ${what} keep their places and turn around when the ice is this hot: the oxygens hold the crystal, and the hydrogens do not hold their bonds.` : "") + tail;
+        } else if (fluid) {
+          $("m-num").textContent = `Hydrogen bonds each molecule has now: ${r.hbonds.toFixed(2)} (4 in ice). The largest piece holds ${(100 * r.largest).toFixed(0)}% of the molecules, and ${(100 * r.alone).toFixed(0)}% fly alone. Pieces join and part all the time.` + tail;
         } else if (kind === "water") {
           $("m-num").textContent = `Hydrogen bonds each molecule has now: ${r.hbonds.toFixed(2)} (4 in ice). ` + (r.largest > 0.995 ? `All ${N} molecules hang together in one piece.` : `The largest piece holds ${(100 * r.largest).toFixed(0)}% of the molecules.`) + tail;
         } else {

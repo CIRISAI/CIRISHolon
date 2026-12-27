@@ -157,3 +157,4 @@ thirds 155 of 2614: 2.931 angstrom, the third -1.4087, the field's -1.3787 kJ/mo
 thirds 156 of 2614: 7.105 angstrom, the third -0.0735, the field's -0.0776 kJ/mol; 3.2 s
 thirds 157 of 2614: 3.855 angstrom, the third -0.1289, the field's -0.1214 kJ/mol; 3.3 s
 thirds 158 of 2614: 3.068 angstrom, the third -2.6054, the field's -2.8059 kJ/mol; 3.9 s
+thirds 159 of 2614: 6.442 angstrom, the third 0.0342, the field's 0.0344 kJ/mol; 3.6 s

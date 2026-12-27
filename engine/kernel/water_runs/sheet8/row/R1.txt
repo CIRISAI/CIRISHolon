@@ -1,0 +1,5 @@
+R1 side 21.3000 Å stands in its own file
+R1 side 21.6000 Å stands in its own file
+R1 side 21.9000 Å stands in its own file
+R1 side 22.2000 Å stands in its own file
+R1 side 22.5000 Å stands in its own file

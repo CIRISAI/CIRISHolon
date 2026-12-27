@@ -78,7 +78,7 @@
     },
     {
       "path": "conformance/water_observatory/cube_port/README.md",
-      "quote": "Molecules are shown for ordinary ice, ice VI and ice VII, for liquid water, for steam and for the air over the water, each inside the temperatures and weights its runs checked."
+      "quote": "Molecules are shown for ordinary ice, ice VI and ice VII, for liquid water, for steam, for the one fluid that water and steam are over the critical point, and for the air over the water, each inside the temperatures and weights its runs checked."
     }
   ],
   "views": [

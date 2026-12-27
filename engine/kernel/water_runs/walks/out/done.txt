@@ -17,3 +17,6 @@ l7_liq300_sp_3
 l7_liq300_sp_4
 l7_liq300_cl_4
 l7_ice240_s2215_sp
+l7_ice240_s2215_cl
+l7_ice240_s2230_cl
+l7_ice240_s2230_sp

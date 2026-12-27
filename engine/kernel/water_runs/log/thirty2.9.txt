@@ -321,3 +321,12 @@ thirds 319 of 2503: 3.937 angstrom, the third -0.0091, the field's 0.0063 kJ/mol
 thirds 320 of 2503: 5.606 angstrom, the third -0.0012, the field's -0.0040 kJ/mol; 3.4 s
 thirds 321 of 2503: 5.688 angstrom, the third -0.2600, the field's -0.2510 kJ/mol; 3.5 s
 thirds 322 of 2503: 3.808 angstrom, the third -1.2525, the field's -1.2388 kJ/mol; 3.6 s
+thirds 323 of 2503: 3.213 angstrom, the third -0.7268, the field's -0.8573 kJ/mol; 3.8 s
+thirds 324 of 2503: 6.171 angstrom, the third 0.0533, the field's 0.0494 kJ/mol; 3.4 s
+thirds 325 of 2503: 2.758 angstrom, the third 3.0611, the field's 2.8303 kJ/mol; 3.7 s
+thirds 326 of 2503: 3.772 angstrom, the third -1.0988, the field's -1.0874 kJ/mol; 3.7 s
+thirds 327 of 2503: 5.046 angstrom, the third -0.1710, the field's -0.1690 kJ/mol; 3.5 s
+thirds 328 of 2503: 4.101 angstrom, the third -0.1402, the field's -0.1256 kJ/mol; 3.5 s
+thirds 329 of 2503: 3.234 angstrom, the third -0.3818, the field's -0.3810 kJ/mol; 3.6 s
+thirds 330 of 2503: 6.536 angstrom, the third -0.0016, the field's -0.0020 kJ/mol; 3.2 s
+thirds 331 of 2503: 4.490 angstrom, the third -0.0332, the field's -0.0384 kJ/mol; 3.4 s

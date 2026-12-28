@@ -54,9 +54,10 @@ each in its own spring, 240 K, a step of 1 fs, 5 ps unread and 40 ps read.
 | N3 the shares | every unit in one share; by 12 the longest share no longer than the longest unit | 59 units, 105 minutes | met |
 | N4 a law heard | the walk's own potential within 1e-9 kJ/mol, law 7 heard of itself 0 | equal, 0 | met |
 | N5 the melting | by hand within 1e-6 K, from planted ends | 277.4397 K | met |
+| N6 the settling | five planted boxes told rightly; the steps before a spread; the records that stand | 5 of 5; 80 of 80; as asked | met |
 
-The lines were run in parts on this edition, each green, E0 to S7 before `row5e.mjs` took its folder and `L`. One whole
-run in a single call is owed; it is made when this machine is free of its share, for S8 reads a clock.
+One whole run in a single call on a quiet machine is green, 12 minutes: S6's full box reads 82.8 ± 8.5 and 88.6 ± 8.3 MPa
+there, and S8 73.1 against 39.4 ms, 1.86. The table's readings of those two lines are of an earlier run in parts.
 
 ## 3. The planted faults
 
@@ -78,14 +79,17 @@ run in a single call is owed; it is made when this machine is free of its share,
 | the host's spring in the place of the walk's own | `kept5e.mjs` | S3 |
 | one width for all in a slab is taken | `row5e.mjs` | H1 |
 | the mode left off in a unit | `row5e.mjs` | S5 |
-
 | a law is heard on one side only | `row5e.mjs` | N4 |
 | the last numbers of the record are not laid | `law5e.mjs` | N1 |
 | a record of another law is taken | `pass5e.mjs` | N2 |
 | a share loses its short units | `pass5e.mjs` | N3 |
 | the two ends of a law are added with one sign | `melt5e.mjs` | N5 |
+| the walls and the molecules are not compared | `settled5e.mjs` | N6 |
+| a box that fills is taken | `settled5e.mjs` | N6 |
+| the liquid does not settle first | `row5e.mjs` | N6 |
+| a record of the first bath stands | `pass5e.mjs` | N6 |
 
-All 19 are caught. `N1` itself tries one byte left as law 7's in three ways, and each is felt. The classical `B` handed
+All 23 are caught. `N1` itself tries one byte left as law 7's in three ways, and each is felt. The classical `B` handed
 with a spread pass cannot be handed any more: the readings take `B` from the folder's own unit.
 
 ## 4. The pass of another law
@@ -115,10 +119,8 @@ replaced and what stays.
 minutes each by the sum. `root7`'s eight units are 164 minutes more.
 
 **The rehearsal**, on law 9 at 3% of the spans. The shortest units have a floor of some picoseconds, so it takes more
-than 3% of the time. 55 of its 59 units are read. From them come
-the readings, the sheet, and a pool of the cube that freezes and boils on it. The four units `L:<phase>:<T>:7` are
-owed, and with them the melting by the free energies, which N5 reads on planted ends; the trial's sheet stands on a
-stand-in of 270 K. They are walked on this machine after its share of `final/`.
+than 3% of the time. All its 59 units are read, and `finish.sh` runs on them whole: the readings, the melting by the
+free energies, the sheet, and a pool of the cube that freezes and boils on it.
 
 What fell in it, and is mended:
 
@@ -181,3 +183,5 @@ the second order of a width, and the curvature needs no round. This is a choice 
     `pass/` stays for the gate, whose tests of the host lay law 7's columns by it.
 12. S4's unit line sets the record's word `walk` aside beside the calls. A record names its walk since part 8, `zero` or
     `classical`, and the line fell on that word alone: every number of the two files is the same.
+13. The liquid's boxes, slabs and columns settle first with no spread, and their travel is drawn at 1 a ps, the thin
+    boxes' at 0.1. The brief's part 9 says why, with the first pass's readings.

@@ -62,8 +62,8 @@ is cut. Ten machines of four processors end as soon as sixteen.
 ## The tests
 
 `node gate5e.mjs`, from `engine/kernel`; `PATH` holds `wasm-tools`. The referee's own test is
-`cargo test --release -p holon-kernel-ref --test kernel5e_ref`, 4 of 4. Every line below is met. The lines were run in
-parts. **One whole run in a single call on a quiet machine is owed.**
+`cargo test --release -p holon-kernel-ref --test kernel5e_ref`, 4 of 4. Every line below is met, in one
+whole run in a single call on a quiet machine, 12 minutes.
 
 | test | bar | reading |
 |---|---|---|
@@ -75,10 +75,10 @@ parts. **One whole run in a single call on a quiet machine is owed.**
 | S4 zero | widths of zero are the classical walk by bits | equal, on the fork and the pass's module, and a unit |
 | S4g the fork | S5g's bits over 40 steps | equal |
 | S5 the thin end | `K` under 1% of `kT` at 0.03 g/cm³ and 750 K | 0.00435 kT |
-| S6 the book | the fork's bits; two gauges within three joint errors | equal; 112.8 ± 8.8 and 112.3 ± 5.2 MPa |
+| S6 the book | the fork's bits; two gauges within three joint errors | equal; 82.8 ± 8.5 and 88.6 ± 8.3 MPa |
 | S7 the widths | within 0.01 of 1 on the springs' scene | 1.00000 |
 | H1 a refusal | a slab under one width for all is refused | refused |
-| S8 the cost | at most 2.2 of a step of S5s | 75.5 against 38.6 ms, 1.96 |
+| S8 the cost | at most 2.2 of a step of S5s | 73.1 against 39.4 ms, 1.86 |
 | N1 the record | another law's record: its digest, and 40 steps by bits | equal; 13,654 bytes move |
 | N2 a refusal | another law, edition or scale | refused, each |
 | N3 the shares | every unit in one share | 59 units, by 1 to 13 machines |
@@ -86,13 +86,15 @@ parts. **One whole run in a single call on a quiet machine is owed.**
 | N5 the melting | by hand within 1e-6 K from planted ends | 277.4397 K |
 | N6 the settling | five planted boxes told rightly; the steps before a spread; the records that stand | 5 of 5; 80 of 80; as asked |
 
-S6's box is one walk at the older rate of the bath; what the build learned of that rate stands below.
+S6's box is 4 ps at a travel's rate of 10 a ps. An earlier run of the line read 112.8 ± 8.8 and 112.3 ± 5.2 MPa there.
+So the two gauges agree in each run, and the runs part by more than their errors. What that rate does stands below.
 
 **The bars on the pass itself** (·): S7 on every row within 0.05; each kind's heat within 1 K; the thinnest box on its
 own second virial within three joint errors; the errors of the slopes, the melting and the conductivities.
 
 **Did the liquid stand still** (·): `final/out/settled.txt`. Read so far, 15 of 16 rows of the boxes from 0.03 to 0.65
-g/cm³. The miss is 0.22 g/cm³ at 700 K: the outer half's share of the molecules moves from 0.415 to 0.494 between the
+g/cm³ and the four slabs. The miss is 0.22 g/cm³ at 700 K: the outer half's share of the molecules moves from 0.415
+to 0.494 between the
 reading's halves, 3.5 joint errors. Its walls and molecules read 33.0 ± 1.4 and 32.0 ± 1.1 MPa.
 
 ## The planted faults
@@ -136,7 +138,7 @@ the spans had errors too wide to show it. The liquid's 25 units are walked again
 | travel's rate, a ps | what it does |
 |---|---|
 | 10 | a thin box fills for over 100 ps, by hand; in a dense one the walls and the molecules part by a noise of 27 MPa a block |
-| 1 | the box at 0.65 g/cm³ stands still; those at 0.10 and 0.22 still creep |
+| 1 | the box at 0.65 g/cm³ and the four slabs stand still; those at 0.10 and 0.22 still creep |
 | 0.1 | 0.10 g/cm³ at 690 K reads 21.1 ± 0.6 and 21.0 ± 0.2 MPa, where 1 a ps read 15.9 ± 2.7 and 21.4 ± 0.2 |
 
 A box's own sound rings and averages out where the rate is under twice its frequency, `4 pi c / L`. That bound is 0.12

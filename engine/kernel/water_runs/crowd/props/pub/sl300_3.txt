@@ -1,0 +1,3 @@
+1200 waters, law 6 of map5g.json on kernel_s5g.wasm, spread, 300 K, side 29.5, 5.0 fs, coins, seed 7503, widths own over 200 steps, four baths held over 1 ps, the baths' noise 10 and 40 a ps, the gap every 20 steps
+   2.5 ps  0.9064 g/cm3  -46.742 kJ/mol  301.1 K  places at 291.3 K  heats 300.6 302.5 300.1 302.0 K  gap 2.6661 kJ/mol  widths 0.0272 0.1375 0.0829 0.1024  springs 0.1603 kJ/mol  277 s
+   5.0 ps  0.9251 g/cm3  -47.324 kJ/mol  300.1 K  places at 290.1 K  heats 298.9 300.3 299.7 300.5 K  gap 2.6950 kJ/mol  widths 0.0272 0.1374 0.0829 0.1023  springs 0.1637 kJ/mol  338 s

@@ -9,3 +9,15 @@
    8.0 ps  0.9059 g/cm3  U -48.620  K 9.007 kJ/mol  speeds 236.4 K  the H's spread 0.0838 A, the centre's 0.02989  push - MPa  371 s
    9.0 ps  0.9029 g/cm3  U -48.821  K 9.066 kJ/mol  speeds 236.5 K  the H's spread 0.0837 A, the centre's 0.03003  push - MPa  417 s
   10.0 ps  0.9008 g/cm3  U -48.716  K 8.938 kJ/mol  speeds 237.4 K  the H's spread 0.0838 A, the centre's 0.02994  push - MPa  464 s
+  11.0 ps  0.9002 g/cm3  U -48.420  K 8.856 kJ/mol  speeds 240.1 K  the H's spread 0.0842 A, the centre's 0.03010  push -57.5 MPa  513 s
+  12.0 ps  0.9006 g/cm3  U -48.433  K 9.029 kJ/mol  speeds 236.8 K  the H's spread 0.0842 A, the centre's 0.02992  push -56.1 MPa  563 s
+  13.0 ps  0.8993 g/cm3  U -48.570  K 9.297 kJ/mol  speeds 237.6 K  the H's spread 0.0834 A, the centre's 0.02974  push -52.4 MPa  612 s
+  14.0 ps  0.8975 g/cm3  U -48.512  K 9.083 kJ/mol  speeds 236.7 K  the H's spread 0.0835 A, the centre's 0.03003  push -79.1 MPa  659 s
+  15.0 ps  0.8994 g/cm3  U -48.683  K 9.504 kJ/mol  speeds 235.5 K  the H's spread 0.0838 A, the centre's 0.02965  push -80.7 MPa  710 s
+  16.0 ps  0.9046 g/cm3  U -48.465  K 9.190 kJ/mol  speeds 236.0 K  the H's spread 0.0838 A, the centre's 0.02977  push -50.8 MPa  769 s
+  17.0 ps  0.9038 g/cm3  U -48.516  K 9.329 kJ/mol  speeds 236.7 K  the H's spread 0.0835 A, the centre's 0.02982  push -33.8 MPa  820 s
+  18.0 ps  0.9044 g/cm3  U -48.423  K 8.992 kJ/mol  speeds 238.7 K  the H's spread 0.0841 A, the centre's 0.02987  push -47.3 MPa  870 s
+  19.0 ps  0.8967 g/cm3  U -48.403  K 8.970 kJ/mol  speeds 237.3 K  the H's spread 0.0843 A, the centre's 0.02967  push -65.4 MPa  922 s
+  20.0 ps  0.9054 g/cm3  U -48.409  K 8.971 kJ/mol  speeds 237.9 K  the H's spread 0.0837 A, the centre's 0.02996  push -54.3 MPa  972 s
+  21.0 ps  0.9000 g/cm3  U -48.556  K 9.421 kJ/mol  speeds 235.8 K  the H's spread 0.0829 A, the centre's 0.02970  push -82.4 MPa  1024 s
+  22.0 ps  0.9004 g/cm3  U -48.780  K 9.126 kJ/mol  speeds 237.0 K  the H's spread 0.0833 A, the centre's 0.02995  push -93.7 MPa  1078 s

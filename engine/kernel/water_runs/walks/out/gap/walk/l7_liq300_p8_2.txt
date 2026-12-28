@@ -36,3 +36,15 @@
   35.0 ps  0.9695 g/cm3  U -40.156  K 8.643 kJ/mol  speeds 300.0 K  the H's spread 0.0800 A, the centre's 0.02715  push -111.2 MPa  1858 s
   36.0 ps  0.9849 g/cm3  U -40.163  K 9.573 kJ/mol  speeds 294.9 K  the H's spread 0.0793 A, the centre's 0.02694  push -61.6 MPa  1910 s
   37.0 ps  1.0015 g/cm3  U -40.089  K 9.392 kJ/mol  speeds 295.5 K  the H's spread 0.0796 A, the centre's 0.02700  push -26.9 MPa  1959 s
+  38.0 ps  1.0169 g/cm3  U -40.132  K 8.983 kJ/mol  speeds 297.7 K  the H's spread 0.0795 A, the centre's 0.02715  push -69.2 MPa  2010 s
+  39.0 ps  0.9978 g/cm3  U -40.083  K 9.501 kJ/mol  speeds 294.9 K  the H's spread 0.0792 A, the centre's 0.02710  push -109.6 MPa  2057 s
+  40.0 ps  0.9879 g/cm3  U -40.104  K 9.274 kJ/mol  speeds 296.8 K  the H's spread 0.0792 A, the centre's 0.02707  push -69.5 MPa  2109 s
+  41.0 ps  0.9915 g/cm3  U -39.888  K 9.100 kJ/mol  speeds 297.8 K  the H's spread 0.0791 A, the centre's 0.02704  push -101.6 MPa  2157 s
+  42.0 ps  1.0003 g/cm3  U -39.742  K 9.243 kJ/mol  speeds 296.3 K  the H's spread 0.0796 A, the centre's 0.02693  push -57.5 MPa  2207 s
+  43.0 ps  1.0073 g/cm3  U -39.545  K 9.133 kJ/mol  speeds 298.2 K  the H's spread 0.0793 A, the centre's 0.02700  push -13.7 MPa  2255 s
+  44.0 ps  0.9999 g/cm3  U -39.986  K 9.055 kJ/mol  speeds 297.2 K  the H's spread 0.0792 A, the centre's 0.02697  push -66.6 MPa  2313 s
+  45.0 ps  0.9960 g/cm3  U -40.194  K 9.123 kJ/mol  speeds 296.3 K  the H's spread 0.0790 A, the centre's 0.02706  push -10.1 MPa  2366 s
+  46.0 ps  1.0019 g/cm3  U -40.082  K 9.122 kJ/mol  speeds 296.7 K  the H's spread 0.0792 A, the centre's 0.02711  push -58.8 MPa  2422 s
+  47.0 ps  0.9974 g/cm3  U -40.145  K 9.466 kJ/mol  speeds 295.8 K  the H's spread 0.0790 A, the centre's 0.02710  push -45.3 MPa  2472 s
+  48.0 ps  1.0020 g/cm3  U -40.046  K 9.287 kJ/mol  speeds 295.7 K  the H's spread 0.0788 A, the centre's 0.02714  push -68.7 MPa  2526 s
+  49.0 ps  0.9999 g/cm3  U -39.782  K 9.218 kJ/mol  speeds 296.5 K  the H's spread 0.0795 A, the centre's 0.02695  push -94.0 MPa  2584 s

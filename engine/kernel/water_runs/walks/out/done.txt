@@ -36,3 +36,9 @@ l7_ice200_s2245_cl
 l7_ice200_s2245_sp
 l7_ice240_s2230_p8
 l7_ice240_s2215_p8
+q_liq300_p8_3
+q_liq300_p8_4
+q_liq300_p8_5
+q_liq300_p8_6
+q_liq300_p4_2
+q_liq300_p4_3

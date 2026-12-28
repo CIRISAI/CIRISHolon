@@ -1,5 +1,5 @@
 // docs/water-cube/smoke-waters.mjs: the check of the page's two waters, real water and the kernel's own.
-//   node docs/water-cube/smoke-waters.mjs [--page FILE]
+//   node docs/water-cube/smoke-waters.mjs [--page FILE] [--only W7 | --without W7]
 // smoke.mjs runs it. It stops with exit code 1 when a line fails. FILE is the page where it is not index.html.
 //   W1. The files of the two waters are here, and the page imports them.
 //   W2. kernel_s5h.wasm is engine/kernel/kernel_s5h.wasm, byte for byte, with the size and digest that beat-side.js
@@ -24,15 +24,29 @@
 //          where the scene says it freezes, and none where it says it stays liquid.
 //       d. with the own water's top face at its slider's cold end, under its cold guard, the guard acts, no cell is
 //          more than 0.5 K colder than the guard holds, and no read leaves the sheet.
+//   W7. The own water's molecules under the kernel's own law (cube-own.js):
+//       a. kernel_s5g.wasm is engine/kernel/kernel_s5g.wasm, byte for byte, with the size and digest that cube-own.js
+//          names; own-law.bin holds the digest that it names, and goes with the sheet that waters.js was read from;
+//          own_runs.txt, the runs behind the states the page shows, was made under that law, and every state held;
+//       b. two states run here, the liquid at 300 K and steam at 500 K: the box's heat and weight are the cell's, and
+//          with the bath off its energy keeps itself (the bars of own_runs.mjs);
+//       c. a state the module's box cannot hold falls to the model, and the page says why in its own words.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 const HERE = new URL('./', import.meta.url), ROOT = new URL('../../', import.meta.url), at = process.argv.indexOf('--page');
+const part = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; }, asks7 = part('--without') !== 'W7', only7 = part('--only') === 'W7';
 let bad = 0;
 const line = (ok, text) => { console.log(`${ok ? 'ok  ' : 'FAIL'}  ${text}`); if (!ok) bad++; };
 const read = (f) => fs.readFileSync(new URL(f, HERE)), sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
+if (!only7) await waters();
+if (asks7) await molecules();
+console.log(bad ? `smoke-waters: ${bad} FAILED` : 'smoke-waters: all ok');
+process.exit(bad ? 1 : 0);
+
+async function waters() {
 // W1
 const files = ['beat-engine.js', 'beat-side.js', 'own-scenes.js', 'waters.js', 'kernel_s5h.wasm', 'sheet5v.bin', 'sheet5.bin', 'cube-scenes.js', 'walk-engine.js', 'kernel_s5f.wasm'];
 const missing = files.filter((f) => !fs.existsSync(new URL(f, HERE)));
@@ -69,16 +83,24 @@ const sheets = { real: read(WATERS.real.sheet.file), own: read(WATERS.own.sheet.
   const empty = ['whose-own', 'sheet-own'].filter((id) => !page.includes(`<span id="${id}"></span>`)), buttons = ['real', 'own'].filter((k) => !new RegExp(`<button[^>]*data-water="${k}"`).test(page));
   const fills = ['whose-own', 'sheet-own'].filter((id) => !page.includes(`$("${id}").textContent = `));
   line(empty.length === 0 && fills.length === 0, `W4 the page's words on the own water are written from waters.js, and their two places are empty in the file` + (empty.length || fills.length ? ` (not so: ${[...empty, ...fills].join(', ')})` : ''));
-  const named = (page.match(/TIP4P\/2005, a published model of real water/g) || []).length;
-  line(named >= 2 && page.includes('if (waterOn === "own" && kind !== "air") $("m-what").textContent += '), `W4 where the own water's zoom ends in molecules, the page says that they are TIP4P/2005, a published model of real water, and not the kernel's own`);
+  const says4 = page.includes('else if (waterOn === "own" && kind !== "air") $("m-what").textContent += ` These molecules are TIP4P/2005, a published model of real water') && page.includes("They are not the kernel's own water. ${mol.why || \"\"}`;"), own4 = page.includes("if (own) $(\"m-what\").textContent += ` These molecules are the kernel's own water. The kernel moves them");
+  line(says4 && own4, `W4 where the own water's zoom ends in molecules, the page says whose they are: the kernel's own water moved by the kernel, or TIP4P/2005, a published model of real water, with the reason`);
   // the molecules of the one fluid over real water's critical point are not shown for the own water
-  const MOL = await import(new URL('cube-molecules.js', HERE)), i0 = page.indexOf('const molSays = '), i1 = page.indexOf('\n    };', i0);
-  let says = null; try { says = new Function('waterOn', 'isFluid', 'WATERS', 'molVerdict', page.slice(i0, i1 + 7) + ' return molSays;'); } catch (e) { says = null; }
+  const MOL = await import(new URL('cube-molecules.js', HERE)), OWN = await import(new URL('cube-own.js', HERE)), i0 = page.indexOf('const molSays = '), i1 = page.indexOf('\n    };', i0);
+  let says = null; try { says = new Function('waterOn', 'isFluid', 'WATERS', 'molVerdict', 'ownRange', page.slice(i0, i1 + 7) + ' return molSays;'); } catch (e) { says = null; }
   const hot = { T: MOL.RANGES.fluid.tLo + 10, rho: 500 }, cool = { T: 300, rho: 997 }, uses = page.split('molVerdict(').length - 1;
-  const v = says && i0 > 0 ? [says('own', MOL.isFluid, WATERS, MOL.molVerdict)('water', { water: hot }), says('real', MOL.isFluid, WATERS, MOL.molVerdict)('water', { water: hot }), says('own', MOL.isFluid, WATERS, MOL.molVerdict)('water', { water: cool })] : null;
+  const v = says && i0 > 0 ? ['own', 'real', 'own'].map((w, i) => says(w, MOL.isFluid, WATERS, MOL.molVerdict, OWN.ownRange)('water', { water: i < 2 ? hot : cool })) : null;
   line(!!v && !v[0].ok && v[1].ok && v[2].ok && uses === 1 && /\d K/.test(v[0].why || ''), `W4 the page shows no molecules of the one fluid for the own water: at ${hot.T} K it refuses the own water and shows real water, at 300 K it shows both, and the page asks the model's verdict in that one place`
     + ` (the own water's slider ends at ${WATERS.own.thi} K; the model's fluid begins at ${MOL.RANGES.fluid.tLo} K)`);
   line(buttons.length === 0, `W4 the page has the switch's two buttons, real water and the kernel's own` + (buttons.length ? ` (missing: ${buttons.join(', ')})` : ''));
+}
+
+{
+  const OS = await import(new URL('own-scenes.js', HERE)), rows = OS.sideBySide(WATERS), n = (t) => Number(t.replace(/[^\d.−+-]/g, '').replace('−', '-')), R = { ...WATERS.real.side, tc: WATERS.real.crit[0] }, O = { ...WATERS.own.side, tc: WATERS.own.crit[0] };
+  const want = [['Ice weighs', 'ice', 1], ['Water weighs', 'liquid', 1], ['Ice melts', 'melt', 0], ['Water boils', 'boil', 0], ['Water and steam', 'tc', 0]], wrong = [];
+  for (const [name, k, part] of want) { const r = rows.find((q) => q.name.startsWith(name)); if (!r) { if (R[k] && O[k]) wrong.push(name); continue; } const a = Number(r.real.split(' ')[0].replace(',', '')), b = Number(r.own.split(' ')[0].replace(',', '')), d = r.off === 'the same' ? 0 : n(r.off.replace('kg/m³', '')); if (Math.abs(a - R[k]) > 0.51 || Math.abs(b - O[k]) > 0.51 || Math.abs(d - (part ? 100 * (O[k] / R[k] - 1) : b - a)) > 0.06) wrong.push(`${name}: ${r.real}, ${r.own}, ${r.off}`); }
+  const T = R.melt - 273.1525, V = R.boil - 373.1243;
+  line(rows.length >= 6 && wrong.length === 0 && Math.abs(T) < 0.01 && Math.abs(V) < 0.01 && rows.every((r) => !/NaN|undefined/.test(JSON.stringify(r))) && page.includes('for (const r of sideBySide(WATERS))') && page.includes('+ missWords(WATERS)') && page.includes('<tbody id="side-rows"></tbody>'), `W4 the side by side has ${rows.length} rows, each from waters.js, and what each is off by is the own water's less real water's (${rows.map((r) => `${r.name} ${r.real}, ${r.own}, ${r.off}`).join('; ')})` + (wrong.length ? `; wrong: ${wrong.join('; ')}` : ''));
 }
 
 // W5
@@ -142,6 +164,26 @@ try {
     line(s.counts.guards > 0 && s.s.tMin >= W.guards[1] - 0.5 && s.counts.off === 0 && s.ledgers.every((q) => q === 0), `W6d the own water's top at ${W.tlo} K for 400 s, under the cold guard's ${W.guards[1]} K: the guard acts ${s.counts.guards} times, the coldest cell is at ${s.s.tMin.toFixed(2)} K, ${s.counts.off} reads leave the sheet`);
   }
 } catch (e) { line(false, `W6 the engine stopped: ${String(e.message).split('\n')[0]}`); }
+}
 
-console.log(bad ? `smoke-waters: ${bad} FAILED` : 'smoke-waters: all ok');
-process.exit(bad ? 1 : 0);
+async function molecules() {
+  const O = await import(new URL('cube-own.js', HERE)), MOL = await import(new URL('cube-molecules.js', HERE)), W = (await import(new URL('waters.js', HERE))).default, RUN = await import(new URL('engine/kernel/water_runs/page/own_runs.mjs', ROOT));
+  const page = at > 0 ? fs.readFileSync(process.argv[at + 1], 'utf8') : read('index.html').toString('utf8');
+  // a
+  const kernel = read(O.OWN_KERNEL.file), law = read(O.LAW.file), says = '0x' + law.readBigUInt64LE(law.length - 8).toString(16).padStart(16, '0'), log = fs.readFileSync(new URL('engine/kernel/water_runs/page/own_runs.txt', ROOT), 'utf8');
+  line(Buffer.compare(kernel, fs.readFileSync(new URL('engine/kernel/' + O.OWN_KERNEL.file, ROOT))) === 0 && kernel.length === O.OWN_KERNEL.size && sha(kernel) === O.OWN_KERNEL.sha256, `W7a ${O.OWN_KERNEL.file} is engine/kernel/${O.OWN_KERNEL.file} (${kernel.length} bytes, sha256 ${sha(kernel)}), and cube-own.js names that digest`);
+  line(law.length === O.LAW.size && says === O.LAW.digest && O.LAW.of === W.own.law, `W7a ${O.LAW.file} holds the law ${says}, which cube-own.js names, and it goes with the sheet of waters.js (${W.own.law})` + (O.LAW.of === W.own.law ? '' : `; cube-own.js says ${O.LAW.of}`));
+  const lines = log.split('\n').filter((l) => /^(ok {2}|MISS)/.test(l)), lost = RUN.RUNS.filter(([n]) => !lines.some((l) => l.startsWith(`ok    ${n}: `)));
+  line(log.includes(says) && lost.length === 0 && lines.length === RUN.RUNS.length, `W7a own_runs.txt: ${lines.length} states run under that law, and each held` + (lost.length ? ` (not ${lost.map(([n]) => n).join(', ')})` : ''));
+  // b
+  try {
+    const K = RUN.engine(law);
+    for (const name of ['water 300', 'steam 500']) { const r = RUN.run(K, name, RUN.RUNS.find(([n]) => n === name)[1], 1, 0.75); line(r.miss.length === 0, `W7b ${r.text.slice(6)}`); }
+  } catch (e) { line(false, `W7b the kernel's box stopped: ${String(e.message).split('\n')[0]}`); }
+  // c
+  const i0 = page.indexOf('const molSays = '), i1 = page.indexOf('\n    };', i0), of = new Function('waterOn', 'isFluid', 'WATERS', 'molVerdict', 'ownRange', page.slice(i0, i1 + 7) + ' return molSays;');
+  const own = of('own', MOL.isFluid, W, MOL.molVerdict, O.ownRange), real = of('real', MOL.isFluid, W, MOL.molVerdict, O.ownRange), thin = { T: 370, rho: 0.6 }, cell = { T: 300, rho: 992, kind: 1 }, a = own('steam', { steam: thin }), b = own('water', { water: cell }), c = real('water', { water: { ...cell, rho: 997 } });
+  line(a.ok && a.own === false && /6\.5 nm.*13\.1 kg/.test(a.why || '') && b.ok && b.own === true && c.ok && !c.own && !!O.plan({ phase: 'steam', T: 370, rho: 0.6 }).why, `W7c steam of 0.6 kg/m3 is too thin for the module's box and falls to the model (the page says: ${a.why}); the own liquid at 300 K is the kernel's; real water's is the model's`);
+  const out = []; for (const [part, R] of Object.entries(O.OWN_RANGES)) for (const T of [R.tLo, R.tHi]) for (const rho of [R.rhoLo, R.rhoHi]) { const p = O.plan(MOL.startOf(part, { T, rho, kind: part === 'ice' ? 2 : 1 })); if (p.why || Math.max(p.side, part === 'steam' ? p.tall : 0) > O.LMOST) out.push(`${part} ${T} K ${rho}`); }
+  line(out.length === 0, `W7c every corner of the states the page shows is a box the module takes` + (out.length ? ` (not ${out.join(', ')})` : ''));
+}

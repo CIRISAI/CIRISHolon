@@ -153,6 +153,9 @@
     #cmp thead .drawn { color: #fff; border-radius: 7px 7px 0 0; }
     .whose { font-size: 12px; line-height: 1.45; color: #b9cedb; margin: 8px 0 0; }
     #whose-here .whose { margin: 0 0 12px; }
+    #side { margin: 8px 0 0; font-size: 12px; color: #b9cedb; } #side summary { cursor: pointer; padding: 4px 0; color: #dcefff; }
+    #side table { width: 100%; border-collapse: collapse; margin: 4px 0; } #side th, #side td { text-align: left; font-weight: 400; padding: 4px 6px 4px 0; border-top: 1px solid rgba(160, 200, 230, 0.16); vertical-align: top; }
+    #side td { color: #e6f3fc; white-space: nowrap; } #whose-here #side { margin: 0 0 12px; }
     body.own .of-real, body:not(.own) .of-own { display: none !important; }
     #cmp-side { display: none; }
     #cmp-fold { margin: 8px 0 0; border: 1px solid var(--line); border-radius: 9px; padding: 0 9px; }
@@ -184,10 +187,18 @@
       </table>
     </div>
     <div id="whose">
-      <p class="whose of-own">Whose water this is. Every number of its law is solved by the kernel from the electrons of
-        one, two and three molecules. No measured number of water is in it. <span id="whose-own"></span></p>
-      <p class="whose of-real">Whose water this is. Real water's phases are read from a table of measured numbers. The
+      <p class="whose of-own"><b>Whose water this is.</b> Nobody measured this water. The kernel worked it out. It solved
+        how the electrons of one, two and three water molecules pull them together and push them apart. From that it
+        made one law, and it moved boxes of molecules by that law to learn what the water does at each heat and
+        pressure. The cube runs on the table of those answers. From outside come the laws of electrons and the
+        constants of nature. The zoom borrows a published model for air and for thin steam. No measured number of
+        water is in it. <span id="whose-own"></span></p>
+      <p class="whose of-real"><b>Whose water this is.</b> Real water's phases are read from a table of measured numbers. The
         kernel moves it by the same rules as its own.</p>
+      <details id="side"><summary>Side by side, under 1 atm</summary>
+        <table><thead><tr><th></th><th>Real</th><th>The kernel's</th><th>Off by</th></tr></thead><tbody id="side-rows"></tbody></table>
+        <p class="note">Both columns are read by the kernel from the two tables that the cubes run on. Real water's table was made from measured numbers.</p>
+      </details>
     </div>
   </section>
   <button class="ui-open" id="ui-info-open" title="What the cube is doing now. Tap for the numbers."><span class="dot"></span><span id="phase-badge">STARTING</span></button>
@@ -200,7 +211,7 @@
       <div id="z-ruler"></div>
     </div>
     <div class="z-btns">
-      <button id="b-dive" title="Flies in from the whole cube down to the molecules, with no cut. The cube's engine draws it first, then the kernel's heat clock on a mesh that goes finer at every step, then a model of molecules.">⤓ Zoom in</button>
+      <button id="b-dive" title="Flies in from the whole cube down to the molecules, with no cut. The cube's engine draws it first, then the kernel's heat clock on a mesh that goes finer at every step, then the molecules.">⤓ Zoom in</button>
       <button id="b-rise" title="Flies back out to the whole cube">⤒ Back out</button>
       <button id="b-rows" title="Turns the view to look straight down the crystal's rows, through a long lens, so that atoms in a row stand one behind the other. Tap again for the corner view.">▦ Along the rows</button>
     </div>
@@ -220,10 +231,10 @@
         <p class="note">Every atom is a ball, drawn smaller than the atom is so that you can see between them. The
           colours are labels: red for oxygen, white for hydrogen, blue for nitrogen, green for argon. A grey line
           joins the atoms of one molecule. A thin blue line is a hydrogen bond: a hydrogen of one water molecule
-          pointing at the oxygen of another. The box has no walls: a molecule that leaves one side comes in at the
-          other. Drag to turn the box. In a crystal, the button <b>Along the rows</b> turns the view to look straight
+          pointing at the oxygen of another. A molecule that leaves one side of the box comes in at the other. Drag to turn the box. In a crystal, the button <b>Along the rows</b> turns the view to look straight
           down the crystal's rows.</p>
-        <p class="note">The water molecules are a model named TIP4P/2005, and the air's are a model by Martin-Calvo and co-workers. Each molecule is stiff and moves by Newton's law, with a thermostat that keeps the cell's temperature. Runs of this engine checked each kind before the page showed it. Ordinary ice, ice VI and ice VII kept every oxygen on its crystal site. Liquid water stayed in one piece. Steam and air stayed gases: no clump ever held half the molecules. Supercritical water was started both from the liquid and from a gas, and both came to the same pressure.</p>
+        <p class="note of-own">The kernel's own water is moved here by the kernel itself: 360 molecules of ice or water, and 120 to 360 of steam. Its module runs beside this page on your device. It adds up the push and pull between every two and every three molecules that stand near each other, and every law in it was solved from the electrons. Where its box cannot hold a state, a published model stands in, and the page says so. Its box is at most 6.5 nanometres wide, so steam thinner than 13.1 kg/m³ is one of those states. Steam at 1 atm is that thin.</p>
+        <p class="note"><span class="of-own">The model: </span>The water molecules are a model named TIP4P/2005, and the air's are a model by Martin-Calvo and co-workers. Each molecule is stiff and moves by Newton's law, with a thermostat that keeps the cell's temperature. Runs of this engine checked each kind before the page showed it. Ordinary ice, ice VI and ice VII kept every oxygen on its crystal site. Liquid water stayed in one piece. Steam and air stayed gases: no clump ever held half the molecules. Supercritical water was started both from the liquid and from a gas, and both came to the same pressure.</p>
         <p class="note">In hot ice VII the model's molecules turn in place. The oxygens keep the crystal, and the hydrogens do not keep their bonds. In runs of 40 picoseconds, 0 of 864 hydrogens left their bond at 300 K, 81 did at 330 K and 750 did at 440 K, the heat of the Ice VII scene. An experiment in 2025 saw real ice VII do the same between 450 K and 600 K. To see the hydrogens hold, set the faces of that cube to 300 K, wait for the ice to cool, and zoom in again. The page shows no molecules for a state no run checked, and says so when it stops.</p>
       </div>
       <p class="note">How the zoom works. Three engines hand the picture on, and it never cuts. Down to 58 m it is the
@@ -245,8 +256,11 @@
         the view before it, so the edge can sit at a side of the picture. At small sizes the edge looks still, because
         the clock's time there runs so slowly. The zoom goes past 58 m only where a run has checked the molecules at
         its end. The cube's engine keeps the air as a pressure and nothing more, so what is in the air's box is this
-        page's own rule. The molecules are models of water and of air that run in JavaScript on this page. They are
-        not the kernel's own, and they claim no certified result.</p>
+        page's own rule. <span class="of-own">The kernel's
+        own water is moved by the kernel's module. The model that stands in for it, and the air, are run in JavaScript
+        on this page and claim no certified result.</span><span class="of-real">The molecules are models of water and of
+        air that run in JavaScript on this page. They are not the kernel's own, and they claim no certified
+        result.</span></p>
       <h2 id="z-left">The cube, as you left it</h2>
     </div>
     <div class="kv">
@@ -277,10 +291,9 @@
       ruler: each is 158 m across. Colours are labels: a held face is blue when it is cold and red when it is hot.
       Ordinary ice is drawn white<span class="of-real">, the ices heavier than water blue, and ice VII, the heaviest,
       amber, so that you can tell them apart</span>. The real crystals are clear.</p>
-    <p class="note of-own">The zoom goes down through the kernel's own water as far as the kernel's cells go. The
-      molecules at its end are not the kernel's own water. They are TIP4P/2005, a published model of real water, run
-      in JavaScript at the weight and the temperature of the kernel's cell. The kernel's own law moves molecules too,
-      at about three quarters of this model's speed. It is not built into this page.</p>
+    <p class="note of-own">The zoom goes down through the kernel's own water to its molecules, and the kernel moves
+      those too. They stand at the weight and the temperature of the kernel's cell. Steam too thin for the kernel's
+      box, and the air, are published models, and the page says so where it shows them.</p>
     <p class="note">Zoom in and the picture goes from the whole cube down to molecules with no cut. Each step
       in shows 3 times the detail and slows the water's time 9 times: from 20 billion times faster than real time for
       the whole cube to about a trillion times slower among the molecules.</p>
@@ -378,7 +391,7 @@
           <button data-part="steam">Steam</button>
           <button data-part="air">Air</button>
         </div>
-        <p id="mol-only-real" class="of-own" style="font-size: 12px; color: #b9cedb; margin: 2px 0 6px; line-height: 1.4">The molecules at the zoom's end are a published model of real water, not the kernel's own.</p>
+        <p id="mol-only-real" class="of-own" style="font-size: 12px; color: #b9cedb; margin: 2px 0 6px; line-height: 1.4">The molecules at the zoom's end are the kernel's own water, moved by the kernel on your device. The air's are a published model.</p>
         <p id="mol-say">Tap Ice, Water, Steam or Air, or zoom in, to fly from the whole cube down to the molecules. The picture never cuts, and time slows at every step.</p>
         <div class="ctrl zoom-only" title="In the zoom it speeds the heat clock up or slows it down. Among the molecules it is picoseconds a second. The engine gives what this device can.">
           <label for="sl-speed">Zoom's time</label>
@@ -405,8 +418,9 @@
     /*MODULES*/
     import { createCubeDrawer, createMoleculeDrawer } from "./cube-draw.js";
     import { molVerdict, startOf, boxWidth, iceName, isFluid, createMolecules } from "./cube-molecules.js";
+    import { OwnRunner, OWN_KERNEL, LAW, OWN_LIQUID, OWN_DT, ownRange, ownBox } from "./cube-own.js";
     import { startEngine, KERNEL, GRIDS } from "./beat-side.js";
-    import { scenesOf, GOES_ON, stepDone } from "./own-scenes.js";
+    import { scenesOf, GOES_ON, stepDone, sideBySide, missWords } from "./own-scenes.js";
     import WATERS from "./waters.js";
     import * as Z from "./cube-zoom.js";
     /*END MODULES*/
@@ -453,11 +467,14 @@
     let waterOn = query.get("water") === "real" ? "real" : "own";
     // the molecules' verdict. The model's runs of the one fluid are of real water, which is one fluid over 647 K. The
     // kernel's own water is liquid and steam up to its own critical point, so none of it is shown as that fluid.
+    // Its ice, liquid and steam are moved by the kernel where the kernel's module holds them (own: true). Elsewhere the
+    // model stands in, and `why` says so (cube-own.js, ownRange).
     const molSays = (part, parts) => {
-      const p = parts && parts[part];
+      const p = parts && parts[part], r = waterOn === "own" && p && part !== "air" ? ownRange(part, p) : null;
+      if (r && r.ok) return { ok: true, own: true };
       if (waterOn === "own" && p && isFluid(part, p.T)) return { ok: false, title: "No molecules are shown for this water",
         why: `The molecule model was checked this hot for real water, which is one fluid over 647 K. The kernel's own water is liquid and steam up to ${WATERS.own.crit[0].toFixed(0)} K. The page shows no molecules for it at ${p.T.toFixed(1)} K.` };
-      return molVerdict(part, parts);
+      const v = molVerdict(part, parts, waterOn === "own"); return r && v.ok ? { ok: true, own: false, why: r.why } : v;
     };
     body.classList.toggle("own", waterOn === "own");
     const errors = { own: null, real: null }, seen = { own: false, real: false }, walks = {};
@@ -483,8 +500,9 @@
     // the words on the kernel's own water, from its entry of waters.json: nothing of it is typed here
     {
       const W = WATERS.own, law = (W.law || "").match(/law (\d+)/), pm = (x, e, u) => `${Math.round(x)} ${u}, give or take ${e >= 1 ? Math.round(e) : e.toPrecision(1)}`;
-      $("whose-own").textContent = (law ? `It is the kernel's law ${law[1]}` + (/in counts/.test(W.law) ? ", with the quantum motion of its nuclei counted and added. " : ", with nuclei that move by Newton's law. ") : "")
-        + (W.melt !== undefined ? `Under 1 atm it weighs ${pm(W.rho300[0], W.rho300[1], "kg/m³")}, at 300 K; it boils at ${pm(W.boil, W.errors.boil, "K")}; and its ice melts at ${pm(W.melt, W.errors.melt, "K")}. The table has real water's numbers beside these.` : `Its ice melts at ${W.tlo} K or lower.`);
+      $("whose-own").textContent = (law ? `It is the kernel's law ${law[1]}` + (/in counts/.test(W.law) ? ", and the small quantum trembling of its atoms is counted in. " : ", and its atoms move by Newton's law. ") : "")
+        + missWords(WATERS) + (W.melt !== undefined ? ` The kernel gives its boiling point as ${pm(W.boil, W.errors.boil, "K")}, and its melting point as ${pm(W.melt, W.errors.melt, "K")}.` : ` Its ice melts at ${W.tlo} K or lower.`);
+      for (const r of sideBySide(WATERS)) { const tr = document.createElement("tr"), th = document.createElement("th"); th.scope = "row"; th.textContent = r.name; tr.append(th); for (const k of ["real", "own", "off"]) { const td = document.createElement("td"); td.textContent = r[k]; tr.append(td); } $("side-rows").append(tr); }
       $("sheet-own").textContent = `It ends at ${W.sheet.span[0]} K, ${W.sheet.span[1]} K and ${Math.round(W.sheet.span[2] / ATM)} atm.`;
     }
     // The cube's own numbers come with each of the engine's pictures. Before the first picture: the start state.
@@ -868,8 +886,19 @@
     const STICK_A = 0.17, HBOND_A = 0.06, HBOND_FAR = 2.7;
     const mol = { host: null, src: null, d: null, kind: "water", ready: false, failed: null, L: 0, box: null, n: 0,
       looks: new Float32Array(4 * 4096), sticks: new Float32Array(6 * 4096), ns: 0, bonds: new Float32Array(6 * 4096), nb: 0, seen: -1 };
-    mol.host = createMolecules({ source: textOf("atoms-src"),
+    mol.model = createMolecules({ source: textOf("atoms-src"),
       liquid: () => bytesOf("liquid-gz", "water300.bin") });
+    // the kernel's own water at the zoom's end: the kernel moves it (cube-own.js)
+    mol.own = createMolecules({ source: textOf("own-src"), own: { file: "./cube-own.js", Runner: OwnRunner }, liquid: async () => {
+      const [bytes, law, liquid] = await Promise.all([bytesOf("molecules-gz", OWN_KERNEL.file), bytesOf("own-law-gz", LAW.file), bytesOf("own-liquid-gz", OWN_LIQUID)]);
+      if (bytes.byteLength !== OWN_KERNEL.size || law.byteLength !== LAW.size) throw new Error("the kernel's module or its law here is not the repository's: its size differs");
+      if (window.crypto && crypto.subtle) {
+        const h = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))).map((x) => x.toString(16).padStart(2, "0")).join("");
+        if (h !== OWN_KERNEL.sha256) throw new Error("the kernel's module here is not the repository's: its digest differs");
+      }
+      return { module: await WebAssembly.compile(bytes), law, liquid };
+    } });
+    mol.host = mol.model;
     window.__mol = mol;
     let molDrawer = null;
     try { molDrawer = createMoleculeDrawer(gl); } catch (e) { fail("The molecules' picture did not start: " + e.message); throw e; }
@@ -918,7 +947,7 @@
     const cubeStands = () => { const u = walk.num; return !!(u && u.parts !== undefined && (u.paused || performance.now() - zoom.heldAt > 2000)); };
     function dropMol() {
       if (mol.src || mol.ready) mol.host.stop();
-      mol.src = null; mol.d = null; mol.ready = false; mol.failed = null; mol.seen = -1;
+      mol.src = null; mol.d = null; mol.ready = false; mol.failed = null; mol.seen = -1; mol.why = null; mol.ownOff = null;
     }
     // back under K_HOLD: the clock's mesh and the molecules are dropped, and the cube goes on from where it stood
     function release() {
@@ -966,7 +995,7 @@
           zoom.cells = cells; zoom.parts = parts; zoom.focus = f; zoom.a = f.address; zoom.src = src;
           if (!v.ok) { zoom.verdict = v; zoom.stage = "refused"; return; }
           // the molecules' box here says where their gate is, and with it how fine the clock goes on this dive
-          zoom.boxA = boxWidth(startOf(part, src)); zoom.kMol = Z.molGate(zoom.boxA); zoom.fMin = Z.fMinFor(zoom.kMol);
+          zoom.boxA = widthOf(startOf(part, src)); zoom.kMol = Z.molGate(zoom.boxA); zoom.fMin = Z.fMinFor(zoom.kMol);
           const law = Z.lawFor(cells, f.cell[2]);
           zoom.stage = "clock";
           loadClock().then((X) => {
@@ -989,6 +1018,8 @@
     // cell is all ice, water where it is all liquid, and the dive's own part where it holds the ice's edge, at that
     // cell's temperature and the density the cube's cell gives that phase. On a dive to steam or air: that gas, at
     // that cell's temperature.
+    // the widest box a start can have: the kernel's, or the model's, which stands in where the kernel's does not start
+    const widthOf = (d) => Math.max(boxWidth(d), ...(waterOn === "own" && d.phase !== "air" && ownBox(d) || [0]));
     function startMol() {
       const m = zoom.mesh, fc = m.focusCell, cells = zoom.cells, parts = zoom.parts, s0 = zoom.src, gas = zoom.part === "steam" || zoom.part === "air";
       const kind = Z.molKind(zoom.part, m.ice[fc]), ci = (s0.cell[2] * s0.n + s0.cell[1]) * s0.n + s0.cell[0];
@@ -1000,15 +1031,18 @@
       }
       const v = gas || src.rho > 0 ? molSays(kind, { [kind]: src }) : { ok: false, title: "No molecules are shown here", why: "The cube's cell gives no weight for this " + (kind === "ice" ? "ice" : "water") + "." };
       if (!v.ok) { mol.failed = v; return; }
-      const d = startOf(kind, src);
-      mol.src = src; mol.d = d; mol.kind = kind; mol.ready = false; mol.seen = -1; mol.L = boxWidth(d); mol.box = null; mol.n = 0;
+      const d = startOf(kind, src), own = !!v.own && !mol.ownOff; mol.host.stop(); mol.host = own ? mol.own : mol.model;
+      mol.why = own || waterOn !== "own" || kind === "air" ? null : mol.ownOff || v.why;
+      mol.src = src; mol.d = d; mol.kind = kind; mol.ready = false; mol.seen = -1; mol.L = own ? Math.max(...ownBox(d)) : boxWidth(d); mol.box = null; mol.n = 0;
       mol.host.start(d).then((info) => {
         if (mol.src !== src) return;
         mol.n = info.atoms; mol.box = info.box; mol.L = Math.max(...info.box);
         for (let i = 0; i < info.atoms; i++) mol.looks.set(ATOM_LOOK[info.el[i]], 4 * i);
         molDrawer.setLooks(mol.looks, info.atoms);
-      }, (e) => { if (mol.src === src) { mol.src = null; mol.failed = { ok: false, title: "The molecules did not start", why: String((e && e.message) || e) }; } });
+      }, (e) => { if (mol.src !== src) return; mol.src = null; if (own) { ownStops(e); return; } mol.failed = { ok: false, title: "The molecules did not start", why: String((e && e.message) || e) }; });
     }
+    // the kernel's molecules did not start, or stopped: the model stands in at the next picture, and the page says why
+    function ownStops(e) { mol.ownOff = "The kernel stopped here: " + String((e && e.message) || e).replace(/\.$/, "") + "."; mol.src = null; mol.ready = false; }
     // the lines of the molecules' picture, from where the atoms are now: each molecule's own bonds, and the hydrogen
     // bonds the engine found last (a line is drawn while its hydrogen is still within HBOND_FAR angstroms of the
     // oxygen)
@@ -1079,7 +1113,8 @@
       if (mol.src) {
         H.setRate(state.speed, state.paused || (mol.ready && zoom.lam < kM));       // they wait while the picture is not at them
         H.tick(dtClock);
-        if (H.error && !mol.failed) { const why = H.error; dropMol(); mol.failed = { ok: false, title: "The molecules stopped", why }; }
+        if (H.error && !mol.failed && H === mol.own) { const e = H.error; H.stop(); ownStops(e); }
+        else if (H.error && !mol.failed) { const why = H.error; dropMol(); mol.failed = { ok: false, title: "The molecules stopped", why }; }
         else if (H.info && H.read && H.pos && mol.box) {
           if (!mol.ready && H.read.settle <= 0) mol.ready = true;
           if (mol.ready && H.frames !== mol.seen) { mol.seen = H.frames; readMol(); }
@@ -1089,7 +1124,7 @@
       // a card says why the zoom waits or stops
       let ct = null; const st = zoom.stage;
       if (st === "refused" && zoom.verdict && !zoom.focus) ct = [zoom.verdict.title, zoom.verdict.why];
-      else if (st === "refused" && zoom.verdict && want > Z.K_MESH - 0.02) ct = ["The zoom stops at 58 m here", "Closer in, the kernel's heat clock and then a model of molecules draw the picture. The page goes on only where a run has checked that model. " + zoom.verdict.title + ". " + zoom.verdict.why];
+      else if (st === "refused" && zoom.verdict && want > Z.K_MESH - 0.02) ct = ["The zoom stops at 58 m here", "Closer in, the kernel's heat clock and then molecules draw the picture. The page goes on only where a run has checked the molecules. " + zoom.verdict.title + ". " + zoom.verdict.why];
       else if (st === "failed" && want > Z.K_MESH - 0.02) ct = ["The kernel's heat clock did not start", zoom.err || ""];
       else if (mol.failed && want > kM - 0.02) ct = [mol.failed.title, mol.failed.why];
       else if (st === "mesh" && !mol.ready && zoom.lam >= kM - 1e-6 && want > kM) { const r = H.read, info = H.info;
@@ -1187,7 +1222,7 @@
       const what = mol.src ? kindName(mol.kind, mol.src) : "", fluid = !!mol.src && isFluid(mol.kind, mol.src.T), fluidAt = !!zoom.src && isFluid(zoom.part, zoom.src.T);
       $("z-size").textContent = `${wide} wide`; rulerDot.style.left = rulerAt(wm[0]) + "%";
       const shown = cellsOn && zoom.rate > 0 ? zoom.rate * Z.tickSeconds(f, law) : 0, ps = molOn ? H.read.rate : 0;
-      $("z-eng").textContent = molOn && fade[3] > 0.5 ? `${H.info.molecules} molecules of ${what} · every atom`
+      $("z-eng").textContent = molOn && fade[3] > 0.5 ? `${H.info.molecules} molecules of ${what} · moved by ${H.info.own ? "the kernel" : "a model"}`
         : cellsOn ? `The kernel's heat clock · level ${f} · cells ${Z.lengthText(Z.edge(f))} wide`
         : `The cube's own engine · cells ${c.dx ? c.dx.toFixed(0) : "—"} m wide`;
       $("z-time").textContent = molOn ? (state.paused ? "Paused" : ps > 0 ? `One second shows ${ps.toFixed(ps < 1 ? 2 : 1)} picoseconds` : "One second shows under a picosecond")
@@ -1241,7 +1276,10 @@
           $("m-what").textContent = `${N} molecules of ${what} in a box ${boxText}. Every atom is drawn: ${N} red oxygens and ${2 * N} white hydrogens. They stand for the ${kind === "ice" ? "ice" : "water"} in ${cellText}`
             + (s.share > 0.001 && s.share < 0.999 ? `, and ${(100 * s.share).toFixed(0)}% of it is ice` : "") + `. The cube's cell around it (${spot}) is under ${atmText(s.p / ATM)} atm, and its ${kind === "ice" ? "ice" : "water"} weighs ${num(s.rho)} kg/m³. The molecules are run at that temperature and that weight.`;
         }
-        if (waterOn === "own" && kind !== "air") $("m-what").textContent += " These molecules are TIP4P/2005, a published model of real water. They are not the kernel's own water: they are run at its cell's weight and temperature.";
+        const own = !!info.own;
+        if (own) $("m-what").textContent += ` These molecules are the kernel's own water. The kernel moves them, with its module ${OWN_KERNEL.file} and the law its water was made from. What leaves one of the four sides comes in at the other. One soft wall stands under the box and one over it.`
+          + (kind === "steam" ? "" : ` ${r.settle > 0 || !(r.rho > 0) ? "" : `The ${kind === "ice" ? "ice" : "middle of the water"} in the box weighs ${num(r.rho)} kg/m³, and the cell's weighs ${num(s.rho)}. `}The kernel's table of its water was made with every atom spread out a little, as real atoms are. Here each atom stands at one place, which is half the work, and that packs the water a little tighter.`);
+        else if (waterOn === "own" && kind !== "air") $("m-what").textContent += ` These molecules are TIP4P/2005, a published model of real water, at the weight and the temperature of the kernel's cell. They are not the kernel's own water. ${mol.why || ""}`;
         const tail = ` Their own temperature now: ${r.T.toFixed(0)} K (so few molecules swing some kelvins around the cell's). Time shown so far: ${r.time.toFixed(r.time < 10 ? 2 : 1)} ps.`;
         if (kind === "ice") {
           const lost = r.turned > 0.05 * 2 * N;
@@ -1257,7 +1295,7 @@
         }
         if (ps > 0) {
           const slow = 1e12 / ps, years = slow / 3.156e7, asked = state.speed;
-          $("m-clock").textContent = `One second on your screen is ${ps.toFixed(2)} picoseconds here` + (Math.abs(ps - asked) > 0.15 * asked ? ` (asked ${asked.toFixed(2)}; this device gives ${ps.toFixed(2)})` : "") + `. Time runs ${bigCount(slow)} times slower than real time. At this pace one second of the cube would take ${Number(years.toPrecision(2)).toLocaleString("en-US")} years to watch. The model of water is TIP4P/2005` + (kind === "air" ? ", and the air's is the one of Martin-Calvo and co-workers" : "") + `: each molecule is stiff, and they move by Newton's law in steps of 2 femtoseconds.`;
+          $("m-clock").textContent = `One second on your screen is ${ps.toFixed(2)} picoseconds here` + (Math.abs(ps - asked) > 0.15 * asked ? ` (asked ${asked.toFixed(2)}; this device gives ${ps.toFixed(2)})` : "") + `. Time runs ${bigCount(slow)} times slower than real time. At this pace one second of the cube would take ${Number(years.toPrecision(2)).toLocaleString("en-US")} years to watch. ` + (own ? `The kernel gives this pace on your device, and a faster device gives a faster one. Each molecule is stiff, and they move by Newton's law in steps of ${1000 * OWN_DT} femtoseconds.` : `The model of water is TIP4P/2005` + (kind === "air" ? ", and the air's is the one of Martin-Calvo and co-workers" : "") + `: each molecule is stiff, and they move by Newton's law in steps of 2 femtoseconds.`);
         } else $("m-clock").textContent = state.paused ? "Paused." : "";
       } else if (cellsOn) {
         $("phase-badge").textContent = `KERNEL HEAT CLOCK · ${wide} WIDE` + (state.paused ? " · PAUSED" : "");

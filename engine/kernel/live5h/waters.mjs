@@ -20,6 +20,10 @@
 //            kernel's own takes 10. On law 5's sheet, with a step from 300 to 440 K on all six faces under 500 atm,
 //            86,964 reads left the sheet in 30 s. At 10 and at 20 K a second none did, up to 640 K and 690 atm;
 //   heats    ice's and the liquid's conductivity and heat, for the zoom's row;
+//   side     the page's side by side, at one atmosphere, read from the water's sheet by the kernel's own reader (the
+//            module's p_ calls), both waters by the same calls: ice where it melts and the liquid at 300 K, kg/m³; where
+//            ice melts and the liquid boils, K; the heat that boils it away, J/kg; and the liquid's heat at 300 K,
+//            J/kg/K, over 10 K. What a sheet does not hold is left out;
 // and the kernel's own water has besides:
 //   law      the law's name, as the builder wrote it;
 //   melt, boil, triple  where ice melts and the liquid boils at one atmosphere, K, and the triple point [K, Pa]; the
@@ -42,6 +46,16 @@ function spanOf(b) {
   for (let i = 0; i < n; i++) { const T = b.readDoubleLE(32 + (32 * i)); lo = Math.min(lo, T); hi = Math.max(hi, T); p = Math.max(p, b.readDoubleLE(40 + (32 * i))); }
   return [lo, hi, p];
 }
+// the page's side by side, read from a sheet's bytes by the kernel
+const reader = new WebAssembly.Module(readFileSync(join(SITE, 'kernel_s5h.wasm')));
+function sideOf(b) {
+  const X = new WebAssembly.Instance(reader, {}).exports, p = 101325, out = {}; new Uint8Array(X.memory.buffer).set(b, X.p_base()); if (X.p_boot(b.length) <= 0) throw new Error('the kernel refuses the sheet');
+  const h = (k) => X.p_out(11 + k) + p * X.p_out(8 + k);
+  if (X.p_lens(p, 1) >= 0) { const k = X.p_phase(0) === 1 ? 1 : 0; out.melt = X.p_out(0); out.ice = 1 / X.p_out(8 + k); }
+  if (X.p_lens(p, 0) >= 0) { out.boil = X.p_out(0); out.away = Math.abs(h(0) - h(1)); }
+  if (X.p_tp(300, p) >= 0 && X.p_phase(0) === 1) { out.liquid = 1 / X.p_out(2); const a = X.p_tp(305, p) >= 0 ? X.p_tph() : NaN, c = X.p_tp(295, p) >= 0 ? X.p_tph() : NaN; if (a > c) out.warm = (a - c) / 10; }
+  return out;
+}
 // real water, from the site's page as it stands
 function realOf(dir) {
   const text = readFileSync(join(dir, 'walk-engine.js'), 'utf8'), b = readFileSync(join(dir, 'sheet5.bin')), [lo, hi, top] = spanOf(b);
@@ -49,7 +63,7 @@ function realOf(dir) {
   const [hot, cold] = read(/GUARD_HOT = ([\d.e]+), GUARD_COLD = ([\d.e]+);/), [atms] = read(/PTOP = ([\d.e]+) \* ATM/), [atm] = read(/ATM = (\d+)/);
   if (hot !== hi - 20 || cold !== lo + 8) throw new Error(`real water: the page's guards ${hot}, ${cold} K are not the span's`);
   return { name: 'real water', six: TYPED, guards: [hot, cold], tlo: lo + 5, thi: hi - 110, ptop: Math.min(atms * atm, top - 3e7), faceRate: null,
-    crit: read(/T_CRIT = ([\d.]+), P_CRIT = ([\d.e]+);/), heats: read(/K_ICE = ([\d.]+), K_LIQ = ([\d.]+), C_ICE = ([\d.]+), C_LIQ = ([\d.]+);/),
+    crit: read(/T_CRIT = ([\d.]+), P_CRIT = ([\d.e]+);/), heats: read(/K_ICE = ([\d.]+), K_LIQ = ([\d.]+), C_ICE = ([\d.]+), C_LIQ = ([\d.]+);/), side: sideOf(b),
     sheet: { file: 'sheet5.bin', bytes: b.length, sha256: sha(b), span: [lo, hi, top] } };
 }
 // the kernel's own water: every number from the builder's sheet5v.json (its text) and from the sheet's own nodes
@@ -62,7 +76,7 @@ function ownOf(text, b, ptopPage) {
   if (pc.unit !== 'MPa' || pt.unit !== 'MPa' || r3.unit !== 'g/cm3' || six.length !== 6) throw new Error('sheet5v.json is of another shape');
   return { name: "the kernel's own water", law: j.law, six, guards: [hi - 20, lo + (near ? 1 : 8)], tlo: lo + (near ? 0 : 5), thi: hi - 110, ptop: Math.min(ptopPage, top - 3e7), faceRate: FACE_RATE,
     crit: [tc.value, 1e6 * pc.value], melt: tm.value, boil: tb.value, triple: [tt.value, 1e6 * pt.value], rho300: [1000 * r3.value, 1000 * r3.error],
-    errors: { crit: [tc.error, 1e6 * pc.error], melt: tm.error, boil: tb.error }, heats: [six[0], six[1], six[3], six[4]],
+    errors: { crit: [tc.error, 1e6 * pc.error], melt: tm.error, boil: tb.error }, heats: [six[0], six[1], six[3], six[4]], side: sideOf(b),
     sheet: { file: 'sheet5v.bin', bytes: b.length, sha256: sha(b), span: [lo, hi, top] } };
 }
 // both waters, and the text of waters.js. site: the page's folder; json: the text of the own water's sheet5v.json;

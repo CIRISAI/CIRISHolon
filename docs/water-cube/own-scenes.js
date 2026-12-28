@@ -58,3 +58,30 @@ export function ownScenes(W, R, real = SCENES) {
   return out;
 }
 export const scenesOf = (waters) => ({ real: SCENES, own: ownScenes(waters.own, waters.real) });
+
+// The two waters side by side: each row is { name, real, own, off }, the three as the page writes them. Every number is
+// of waters.js, and `off` is the own water's less real water's: a share of real water's, or for a temperature the
+// kelvins between the two as they are shown. A row stands only where
+// both waters have its number.
+const num = (x) => x.toLocaleString("en-US"), signed = (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + num(Math.abs(x));
+export function sideBySide(waters) {
+  const { real, own } = waters, S = (w) => ({ ...w.side, tc: w.crit[0], pc: w.crit[1] / ATM }), R = S(real), O = S(own), rows = [];
+  const row = (name, key, unit, digits = 0, by = 1, part = false) => {
+    if (!(R[key] > 0) || !(O[key] > 0)) return; const at = (x) => Number((x / by).toFixed(digits)), r = at(R[key]), o = at(O[key]), d = Number((o - r).toFixed(digits));
+    rows.push({ name, real: `${num(r)} ${unit}`, own: `${num(o)} ${unit}`, off: d === 0 ? "the same" : part ? `${signed(Number((100 * (O[key] / R[key] - 1)).toFixed(1)))}%` : `${signed(d)} ${unit}` });
+  };
+  row("Ice weighs, where it melts", "ice", "kg/m³", 0, 1, true); row("Water weighs, at 300 K", "liquid", "kg/m³", 0, 1, true);
+  row("Ice melts at", "melt", "K"); row("Water boils at", "boil", "K");
+  row("Water and steam are one above", "tc", "K"); row("and above", "pc", "atm", 0, 1, true);
+  row("Heat that boils 1 kg away", "away", "kJ", 0, 1000, true); row("Heat that warms 1 kg by 1 K", "warm", "kJ", 2, 1000, true);
+  return rows;
+}
+// where the own water misses real water, in words
+export function missWords(waters) {
+  const R = waters.real.side, O = waters.own.side, out = [], off = (a, b) => Math.round(a) - Math.round(b), pc = (a, b) => 100 * (a / b - 1);
+  if (O.melt && R.melt) { const d = off(O.melt, R.melt); out.push(d ? `its ice melts ${Math.abs(d)} K too ${d < 0 ? "cold" : "hot"}` : "its ice melts where real ice does"); }
+  if (O.boil && R.boil) { const d = off(O.boil, R.boil); out.push(d ? `it boils ${Math.abs(d)} K too ${d < 0 ? "cold" : "hot"}` : "it boils where real water does"); }
+  if (O.ice && R.ice) out.push(`its ice is ${Math.abs(pc(O.ice, R.ice)).toFixed(1)}% too ${O.ice < R.ice ? "light" : "heavy"}`);
+  if (O.liquid && R.liquid) out.push(`its liquid is ${Math.abs(pc(O.liquid, R.liquid)).toFixed(1)}% too ${O.liquid < R.liquid ? "light" : "heavy"}`);
+  return out.length ? `It is not real water. Under 1 atm ${out.length > 1 ? out.slice(0, -1).join(", ") + ", and " + out[out.length - 1] : out[0]}.` : "";
+}

@@ -1,7 +1,8 @@
 // A dive from the whole cube to the molecules, for each water, at a phone's size and wide.
 //   node dive.cjs URL DIR [--only own,real] [--part water] [--scene sc] [--sizes phone,wide]
 // With --scene the scene's button is pressed first, at the page's fastest pace, and the dive begins when the scene's
-// water is one fluid and its coldest cell is at 652 K or hotter (the scene sc); the pictures then carry the scene's name.
+// water is one fluid and its coldest cell is at 652 K or hotter (the scene sc), or when the cube holds the part asked
+// for (every other scene); the pictures then carry the scene's name.
 // URL is the page on a server (serve.mjs). For each water and each size it opens the page on that water, presses the
 // part's button (Water where none is named), and waits until the molecules stand and have run, or until the page
 // says why it shows none. DIR gets dive_<size>_<water>_mid.png, in the kernel's heat clock, and
@@ -27,18 +28,19 @@ const SIZES = { phone: { width: 390, height: 844 }, wide: { width: 1280, height:
     await p.waitForFunction((k) => window.__walks && window.__walks[k].num && window.__walks[k].num.time > 2, water, { polling: 200 });
     if (scene) {
       await p.click('[data-pace="max"]'); await p.click(`[data-scene="${scene}"]`);
-      await p.waitForFunction((k) => { const n = window.__walks[k].num; return (n.supercrit && n.tMin >= 652) || n.time > 60000; }, water, { polling: 500, timeout: 900000 });
+      if (scene === 'sc') await p.waitForFunction((k) => { const n = window.__walks[k].num; return (n.supercrit && n.tMin >= 652) || n.time > 60000; }, water, { polling: 500, timeout: 900000 });
+      else await p.waitForFunction(([k, q]) => { const n = window.__walks[k].num; return (n.time > 20 && n.parts && n.parts[q]) || n.time > 60000; }, [water, part], { polling: 300, timeout: 300000 });
       await p.click('[data-pace="1"]');
     }
     await p.click(`[data-part="${part}"]`);
-    const see = () => p.evaluate(() => ({ lam: window.__zoom.lam, stage: window.__zoom.stage, dive: window.__zoom.dive, ready: window.__mol.ready, failed: window.__mol.failed, n: window.__mol.n, card: document.getElementById('mol-card').textContent }));
+    const see = () => p.evaluate(() => ({ lam: window.__zoom.lam, stage: window.__zoom.stage, dive: window.__zoom.dive, ready: window.__mol.ready, own: !!(window.__mol.host.info && window.__mol.host.info.own), failed: window.__mol.failed, n: window.__mol.n, card: document.getElementById('mol-card').textContent }));
     let s, mid = false; const end = Date.now() + 170000;
     do { await p.waitForTimeout(300); s = await see(); if (!mid && s.lam > 6) { mid = true; await shot(`dive_${size}_${water}${tag}_mid.png`); } } while (Date.now() < end && !(s.ready && s.n > 0) && s.stage !== 'refused' && s.stage !== 'failed' && !s.failed);
-    if (s.ready) await p.waitForTimeout(4000);
+    if (s.ready) await p.waitForTimeout(s.own ? 12000 : 4000);
     await shot(`dive_${size}_${water}${tag}.png`);
     const words = await p.evaluate(() => ['z-size', 'z-eng', 'z-what', 'm-what', 'm-num', 'm-clock', 'mol-card', 'mol-say'].map((id) => { const e = document.getElementById(id); return e && e.textContent.trim() ? `${id}: ${e.textContent.trim().replace(/\s+/g, ' ')}` : null; }).filter(Boolean).join('\n      '));
     const led = await p.evaluate((k) => window.__walks[k].num.ledgers.join(' '), water);
-    const ends = s.ready && s.n > 0 ? `in ${s.n} atoms' worth of molecules` : s.stage === 'refused' ? "in the page's own refusal" : `nowhere (stage ${s.stage}${s.failed ? ', ' + s.failed : ''})`;
+    const ends = s.ready && s.n > 0 ? `in ${s.n} atoms' worth of molecules, moved by ${s.own ? "the kernel's module" : 'the page\'s model'}` : s.stage === 'refused' ? "in the page's own refusal" : `nowhere (stage ${s.stage}${s.failed ? ', ' + s.failed : ''})`;
     say((s.ready && s.n > 0) || s.stage === 'refused', `${size}, ${water === 'own' ? "the kernel's own water" : 'real water'}: the dive into the ${part}${scene ? ' of the scene ' + scene : ''} ends ${ends}, at level ${s.lam.toFixed(2)}`);
     console.log('      ' + words);
     say(led === '0 0 0 0 0' && !bad.length, `${size}, ${water}: the cube's ledgers ${led}; ${bad.length} errors`, bad.slice(0, 3).join(' ; '));

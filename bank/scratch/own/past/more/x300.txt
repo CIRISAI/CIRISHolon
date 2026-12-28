@@ -1,0 +1,1 @@
+fin300.json 20 frames; first law -41.240 second -41.196 difference 0.0438 +- 0.0009 kJ/mol a molecule; density 1.0017 ; the first order moves it by -0.0080 (a quarter left out: -0.0076 -0.0063 -0.0067 -0.0112)

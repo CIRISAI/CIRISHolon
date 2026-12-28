@@ -1,0 +1,26 @@
+s=open('crowd17.py').read()
+def put(old,new):
+    global s
+    assert s.count(old)==1,(s.count(old),old[:60]); s=s.replace(old,new)
+put("# usage: crowd17.py LIST.json OUT.jsonl K N [threads]","# usage: crowd2.py LIST.json OUT.jsonl K N [threads]")
+put("    run([tuple(range(n)),tuple(range(1,n))],base,'whole',1.5e-5); E={s:v[0]*KJ for s,v in done.items()};",'''    run([tuple(range(n)),tuple(range(1,n))],base,'whole',1.5e-5); aux=q
+    def second(s):          # RI second order of one set, all empty orbitals of the whole crowd's functions
+        F=X.T@(hof(s)+done[s][1])@X; w_,u=np.linalg.eigh(F); no=5*len(s); nc=len(s); Co=X@u[:,nc:no]; Cv=X@u[:,no:]; eo=w_[nc:no]; ev=w_[no:]; o=Co.shape[1]; v=Cv.shape[1]; Bq=np.empty((o,v,aux)); b=max(8,min(200,int(8e8/8/(m*m))))
+        for p in range(0,aux,b):
+            y=lib.unpack_tril(L[p:p+b]); z=np.einsum('pmn,ni->ipm',y,Co,optimize=True); Bq[:,:,p:p+len(y)]=np.einsum('ipm,ma->iap',z,Cv,optimize=True)
+        e=0.0; dv=ev[:,None]+ev[None]
+        for i in range(o):
+            for j in range(i+1):
+                g=Bq[i]@Bq[j].T; e+=(1.0 if i==j else 2.0)*np.sum(g*(2.0*g-g.T)/(eo[i]+eo[j]-dv))
+        return e
+    e2nd={}
+    for s in done: e2nd[s]=second(s)*KJ
+    say('second order',round(time.time()-t0),'s'); E={s:v[0]*KJ for s,v in done.items()};''')
+a=s.index(" e2={s:E[s]-E[s[:1]]-E[s[1:]] for s in two};"); b=s.index("\nif __name__=='__main__':"); s=s[:a]+'''
+    all_,rest=tuple(range(n)),tuple(range(1,n))
+    def account(E):
+        e2={s:E[s]-E[s[:1]]-E[s[1:]] for s in two}; e3={s:E[s]-sum(E[(i,)] for i in s)-sum(e2[t] for t in itertools.combinations(s,2)) for s in three}
+        return dict(past=E[all_]-E[rest]-E[(0,)]-sum(e2[(0,j)] for j in range(1,n))-sum(e3[(0,)+t] for t in itertools.combinations(range(1,n),2)),pairs=[round(e2[(0,j)],5) for j in range(1,n)],triples=round(sum(e3[(0,)+t] for t in itertools.combinations(range(1,n),2)),5),whole=round(E[all_]-sum(E[(i,)] for i in range(n)),5),rest=round(E[rest]-sum(E[(i,)] for i in rest),5),twos=round(sum(e2.values()),5))
+    a,b=account(E),account(e2nd); b['past']=round(b['past'],5); return dict(**a,second=b,s=round(time.time()-t0,1))'''+s[b:]
+put("past triples',o['past'],","past triples',o['past'],'second order adds',o['second']['past'],")
+open('crowd2.py','w').write(s)

@@ -1,0 +1,8 @@
+liq300q: 6 slabs of 600; shipped: -40.145 kJ/mol, slope 5.28, its bending -11.012
+  three less it: -0.0325 +- 0.0012 | 0.1509 +- 0.0062 | -0.1015 +- 0.0018   (energy | slope | the bending's part)
+ice240q: 6 slabs of 600; shipped: -49.210 kJ/mol, slope 5.46, its bending -15.653
+  three less it: -0.0603 +- 0.0012 | 0.3040 +- 0.0061 | -0.1677 +- 0.0018   (energy | slope | the bending's part)
+
+real	0m10.298s
+user	0m5.178s
+sys	0m0.265s

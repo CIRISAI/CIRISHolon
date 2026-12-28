@@ -1,0 +1,5 @@
+# a ring of eight copies at 300 K, the loose waters laid back
+ring r300_1 300 60 101 --clean
+ring r300_2 300 60 102 --clean
+ring r300_3 300 60 103 --clean
+ring r300_4 300 60 104 --clean

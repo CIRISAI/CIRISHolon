@@ -1,0 +1,12 @@
+// two laws on the same whole slabs, at ln V -0.045 and +0.045, and what first-order weighing says of the density: node cross12.mjs FRAMES.json A.wasm B.wasm [EACH 1]
+import { readFileSync } from 'node:fs';
+const T = '/tmp/claude-0/s/584917408965/scratchpad/tmp/', K = T + 'walks/k/engine/kernel/', G = await import(K + 'grow5s.mjs'), S5 = await import(K + 'scripts5k.mjs'), S = await import(K + 'scripts5s.mjs');
+const [file, a, b, each = '1'] = process.argv.slice(2), d = JSON.parse(readFileSync(file)), n = d.n, nz = n / 120, mo = 15.9949146196, mh = 1.00782503223;
+const side = d.side, rise = d.ice ? G.rise(side) : G.MELT[1];
+const opened = [a, b].map((f) => { const m = G.start(new WebAssembly.Module(readFileSync(f)), 7); G.column(m, nz, d.ice ? side : G.MELT[0], rise); return m; });
+const pot = (m, r) => { new Float64Array(m.u8.buffer, S5.R5, 9 * n).set(r); G.passAt(m); return m.X.m_e_pot(); };
+const out = [];
+d.frames.forEach((f, q) => { if (q % Number(each)) return; const two = [-0.015, 0, 0.015].map((ln) => { const s = Math.exp(ln), r = new Array(9 * n); for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) { const mid = ((mo * f.r[(9 * i) + c]) + (mh * (f.r[(9 * i) + 3 + c] + f.r[(9 * i) + 6 + c]))) / (mo + (2 * mh)); for (let k = 0; k < 3; k++) r[(9 * i) + (3 * k) + c] = f.r[(9 * i) + (3 * k) + c] + ((s - 1) * mid); } return ln === 0 ? opened.map((m) => pot(m, r) / n) : null; }); out.push({ rho: G.middle({ side, r: f.r }), u: two[1] }); });
+const mean = (v) => v.reduce((s, x) => s + x, 0) / v.length, D = out.map((o) => o.u[1] - o.u[0]), R = out.map((o) => o.rho), md = mean(D), mr = mean(R), kT = 8.314462618e-3 * d.kelvin;
+const cov = mean(D.map((x, i) => (x - md) * (R[i] - mr))) * n / kT, halves = [0, 1, 2, 3].map((h) => { const i = D.map((_, k) => k).filter((k) => Math.floor((4 * k) / D.length) !== h), a1 = mean(i.map((k) => D[k])), r1 = mean(i.map((k) => R[k])); return mean(i.map((k) => (D[k] - a1) * (R[k] - r1))) * n / kT; });
+console.log(file.split('/').pop(), out.length, 'frames; first law', mean(out.map((o) => o.u[0])).toFixed(3), 'second', mean(out.map((o) => o.u[1])).toFixed(3), 'difference', md.toFixed(4), '+-', (Math.sqrt(mean(D.map((x) => (x - md) ** 2)) / D.length)).toFixed(4), 'kJ/mol a molecule; density', mr.toFixed(4), '; the first order moves it by', (-cov).toFixed(4), '(a quarter left out:', halves.map((x) => (-x).toFixed(4)).join(' ') + ')');

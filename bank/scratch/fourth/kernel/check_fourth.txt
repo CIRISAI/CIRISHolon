@@ -1,0 +1,14 @@
+no term: the potential by bits, the pushes by bits
+the terms add 0.82759 kJ/mol a molecule
+with them a push or a moment stands 4.8e-7 of the largest (47) from the slope; the terms' own push is up to 2.3
+2 waters met, the rest apart: the terms by the pass 0.000000000 kJ/mol, by a sum over distinct threes of partners here 0.000000000
+3 waters met, the rest apart: the terms by the pass 0.000000000 kJ/mol, by a sum over distinct threes of partners here 0.000000000
+4 waters met, the rest apart: the terms by the pass -222.346383667 kJ/mol, by a sum over distinct threes of partners here -222.346353408
+600 waters with no waves: the terms by the pass 8275.932448130 kJ/mol a molecule, by the double 8275.930538864
+no term: the potential by bits, the pushes by bits
+the terms add 0.84433 kJ/mol a molecule
+with them a push or a moment stands 4.8e-7 of the largest (47) from the slope; the terms' own push is up to 2.3
+2 waters met, the rest apart: the terms by the pass 0.000000000 kJ/mol, by a sum over distinct threes of partners here 0.000000000
+3 waters met, the rest apart: the terms by the pass -0.059673127 kJ/mol, by a sum over distinct threes of partners here 0.000000000
+4 waters met, the rest apart: the terms by the pass -249.257419164 kJ/mol, by a sum over distinct threes of partners here -248.570630331
+600 waters with no waves: the terms by the pass 8439.083030867 kJ/mol a molecule, by the double 8439.081117180

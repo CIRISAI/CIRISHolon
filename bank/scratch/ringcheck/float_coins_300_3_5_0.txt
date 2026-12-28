@@ -1,0 +1,1 @@
+coins 300 K 3 ps hot, 600 waters: after 500 K 2 | at the start 1

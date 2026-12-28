@@ -1,0 +1,1 @@
+600 waters, law 7 on kernel_s5a.wasm, spread, 300 K, side 29.5, 5.0 fs, coins, seed 7401, widths own over 20 steps, four baths held over 1 ps, the baths' noise 10 and 40 a ps, the gap every 20 steps

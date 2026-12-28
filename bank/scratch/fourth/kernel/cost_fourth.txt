@@ -1,0 +1,15 @@
+{"terms":0,"least":35.96,"ratio":1,"err":0,"least_ratio":1}
+{"terms":8,"least":35.92,"ratio":0.9844,"err":0.045,"least_ratio":0.999}
+{"terms":32,"least":37.54,"ratio":1.0178,"err":0.051,"least_ratio":1.044}
+{"terms":100,"least":39.42,"ratio":1.1073,"err":0.0765,"least_ratio":1.0963}
+Mon Dec 28 21:07:23 UTC 2026
+{"terms":0,"least":35.91,"ratio":1,"err":0,"least_ratio":1}
+{"terms":8,"least":36.3,"ratio":1.02,"err":0.1047,"least_ratio":1.011}
+{"terms":32,"least":37.15,"ratio":1.0413,"err":0.0791,"least_ratio":1.0347}
+{"terms":100,"least":39.94,"ratio":1.2162,"err":0.1175,"least_ratio":1.1123}
+Mon Dec 28 21:07:44 UTC 2026
+{"terms":0,"least":37.03,"ratio":1,"err":0,"least_ratio":1}
+{"terms":8,"least":36.95,"ratio":0.9132,"err":0.0477,"least_ratio":0.9978}
+{"terms":32,"least":37.45,"ratio":0.9092,"err":0.0768,"least_ratio":1.0114}
+{"terms":100,"least":40.96,"ratio":1.044,"err":0.0571,"least_ratio":1.1061}
+Mon Dec 28 21:08:06 UTC 2026

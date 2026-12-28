@@ -1,0 +1,2 @@
+import best,fld,knobs as KN,json; from knobs import *
+d=json.load(open(HERE+'final.json')); P=FO['P'][:200,0]; a=forms.fourth(P,lambda p:best.energy(p,FOUR)); M,c=KN.full(d['seven']); b=groups(P,M,None,2)@c; print('best.py against field.c: %.1e of %.3f'%(abs(a-b).max(),abs(a).max())); q=forms.past(CR['P17'][3,0],lambda p:best.energy(p,FOUR)); print('a 17: %.6f %.6f'%(q,(groups(CR['P17'][3:4,0],M,None,2)@c)[0]))

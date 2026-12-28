@@ -1,0 +1,11 @@
+end3: the forming 8.6 s of processor (thirds 6.2, wide 1.6, deep 0.0, pairs 0.8), digest 0xdd6818bf4ad06433, C9 237.7
+  thirds: ridge 1e-5, the folds leave 0.1273 0.0889 0.0567 0.0304 0.0188 0.0103 0.0052; of the liquid 0.013 +- 0.045 kJ/mol, 7.9 +- 10.9 MPa
+  pairs: ridge 1e-10, the folds leave 0.1400 0.0686 0.0410 0.0408 0.0325 0.0250 0.0121 0.0054 0.0039 0.0023 0.0037 0.0042; of the liquid 0.004 +- 0.006 kJ/mol, -0.1 +- 2.3 MPa
+  the forming's rounds past the second against the double's on 62 pairs and 62 triples: apart 6.2e-2 | 2.0e-2 kJ/mol at most, their size 0.148 | 0.048
+liq300q: 6 slabs of 600; shipped: -40.145 kJ/mol, slope 5.28, its bending -11.012
+  eight less it: -0.0584 +- 0.0015 | 0.3117 +- 0.0089 | -0.1446 +- 0.0024   (energy | slope | the bending's part)
+  end3 less it: -0.0462 +- 0.0016 | 0.2143 +- 0.0088 | -0.1442 +- 0.0026   (energy | slope | the bending's part)
+ice240q: 6 slabs of 600; shipped: -49.210 kJ/mol, slope 5.46, its bending -15.653
+  eight less it: -0.0971 +- 0.0017 | 0.5415 +- 0.0097 | -0.2319 +- 0.0025   (energy | slope | the bending's part)
+  end3 less it: -0.0856 +- 0.0017 | 0.4316 +- 0.0087 | -0.2381 +- 0.0026   (energy | slope | the bending's part)
+Mon Dec 28 21:16:21 UTC 2026

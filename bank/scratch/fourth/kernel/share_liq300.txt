@@ -1,0 +1,92 @@
+liq300q, 600 waters, frames 0,8,16,24, 40 passes each: 89.2 +- 7.0 ms of the kernel's text a pass (wall, by the samples)
+   68.66 +- 0.17 %  u_run
+    0.09 +- 0.03 %  u_sites under u_run
+   12.19 +- 0.15 %  u_fields under u_run
+    4.94 +- 0.47 %  u_feel under u_fields
+    1.70 +- 0.19 %  u_seats under u_run
+    0.95 +- 0.08 %  u_touch under u_run
+    1.97 +- 0.05 %  u_waves under u_run
+   33.07 +- 0.24 %  u_answer under u_run
+    0.15 +- 0.10 %  u_bend under u_answer
+    2.98 +- 0.22 %  u_tensor under u_answer
+    1.64 +- 0.20 %  u_dipoles under u_answer
+    0.03 +- 0.01 %  u_waters under u_answer
+   28.26 +- 0.48 %  s_answer under u_answer
+    8.17 +- 0.10 %  u_back under u_run
+    5.10 +- 0.16 %  u_shove under u_run
+    4.61 +- 0.24 %  u_push under u_run
+    8.08 +- 0.30 %  u_far under u_run
+    0.06 +- 0.03 %  u_spread under u_run
+    6.65 +- 0.18 %  s_gather under s_answer
+    1.35 +- 0.13 %  s_whole under s_answer
+   18.40 +- 0.26 %  s_return under s_answer
+    1.66 +- 0.10 %  s_partners under s_answer
+    9.77 +- 0.38 %  y_contact
+    0.67 +- 0.11 %  u_sum_dipoles under u_dipoles
+    0.71 +- 0.08 %  u_waved under u_dipoles
+    1.11 +- 0.06 %  u_sum_dipoles under u_push
+    0.78 +- 0.11 %  u_waved under u_push
+    0.75 +- 0.14 %  u_waved under u_waves
+    0.48 +- 0.05 %  u_sum_charges
+    0.56 +- 0.11 %  u_arms
+own time:
+   11.68 +- 0.22 %  m_pass0
+    9.77 +- 0.38 %  y_contact
+    8.08 +- 0.30 %  u_far
+    6.69 +- 0.10 %  s_square
+    6.10 +- 0.15 %  s_unfield
+    5.10 +- 0.16 %  u_shove
+    4.95 +- 0.46 %  u_feel
+    4.48 +- 0.31 %  s_sources
+    3.22 +- 0.14 %  s_turn
+    3.03 +- 0.16 %  s_return
+    2.97 +- 0.22 %  u_tensor
+    2.81 +- 0.23 %  s_field
+    2.34 +- 0.14 %  u_pressed
+    2.23 +- 0.27 %  s_uncontacts
+    2.23 +- 0.24 %  u_waved
+    1.78 +- 0.15 %  u_sum_dipoles
+    1.70 +- 0.19 %  u_seats
+    1.66 +- 0.10 %  s_partners
+    1.45 +- 0.20 %  u_fields
+    1.38 +- 0.10 %  u_exp2
+    1.22 +- 0.15 %  s_square_field
+    1.22 +- 0.26 %  u_sift
+    1.18 +- 0.17 %  u_place
+    1.12 +- 0.12 %  s_contact
+    1.08 +- 0.22 %  s_gather
+    0.99 +- 0.11 %  u_join
+    0.95 +- 0.06 %  u_shift
+    0.55 +- 0.12 %  u_pack
+    0.51 +- 0.01 %  u_still
+    0.51 +- 0.10 %  u_phase
+    0.50 +- 0.07 %  s_mates
+    0.49 +- 0.11 %  s_whole
+    0.49 +- 0.10 %  s_give
+    0.48 +- 0.05 %  u_sum_charges
+    0.48 +- 0.01 %  s_turned
+    0.41 +- 0.09 %  y_read
+    0.38 +- 0.04 %  s_contacts
+    0.37 +- 0.05 %  u_back
+    0.37 +- 0.10 %  j_far
+    0.32 +- 0.05 %  u_run
+    0.26 +- 0.07 %  u_powers
+    0.23 +- 0.04 %  u_hush
+    0.23 +- 0.04 %  u_touch
+    0.20 +- 0.03 %  u_deal
+    0.19 +- 0.05 %  u_turned
+    0.18 +- 0.03 %  u_zero
+    0.17 +- 0.04 %  s_answer
+    0.16 +- 0.03 %  u_arms
+    0.15 +- 0.10 %  u_bend
+    0.11 +- 0.09 %  u_waves
+    0.11 +- 0.04 %  y_term
+    0.07 +- 0.03 %  m_forces
+    0.06 +- 0.04 %  x_frame
+    0.06 +- 0.04 %  j_sheets
+    0.06 +- 0.04 %  u_lift
+    0.05 +- 0.03 %  u_sites
+    0.04 +- 0.04 %  u_rows
+    0.04 +- 0.02 %  u_dipoles
+    0.04 +- 0.04 %  u_pull
+    0.03 +- 0.03 %  u_cross

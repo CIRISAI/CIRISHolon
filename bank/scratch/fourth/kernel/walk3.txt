@@ -1,0 +1,11 @@
+walk3.wasm: rounds in its words after the boot and the law's call 3, weights 1, 1, 1, 1
+  the way back, 5 fs in 1: 4.6e-11 angstrom off, 2.43 at the turn (bar 1e-6)
+  the way back, 10 fs in 4: 1.0e-9 angstrom off, 3.77 at the turn (bar 1e-6)
+  the way back, 5 fs in 2: 1.2e-10 angstrom off, 2.43 at the turn (bar 1e-6)
+  a spread walk of 120 waters, 4.0 ps: heats 299.5, 301.2, 298.5, 300.4 K in a bath of 300 K, 9.01 ms a step, the potential at its end -32.36 kJ/mol a molecule
+kernel_s5a.wasm: rounds in its words after the boot and the law's call 0, weights 0
+  the way back, 5 fs in 1: 6.1e-11 angstrom off, 2.67 at the turn (bar 1e-6)
+  the way back, 10 fs in 4: 1.3e-9 angstrom off, 3.96 at the turn (bar 1e-6)
+  the way back, 5 fs in 2: 5.4e-11 angstrom off, 2.67 at the turn (bar 1e-6)
+  a spread walk of 120 waters, 4.0 ps: heats 299.5, 299.6, 300.0, 300.0 K in a bath of 300 K, 7.54 ms a step, the potential at its end -31.96 kJ/mol a molecule
+Mon Dec 28 21:09:20 UTC 2026

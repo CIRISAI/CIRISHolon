@@ -1,0 +1,2 @@
+liq300q: the seats' pairs of the pass 28586, contacts' pairs 5235, waves 414; pairs of oxygens under bohr 6: 1068, 8: 2584, 10: 5235, 18: 28544
+ice240q: the seats' pairs of the pass 30407, contacts' pairs 5849, waves 218; pairs of oxygens under bohr 6: 1145, 8: 1716, 10: 5849, 18: 30465

@@ -1,0 +1,11 @@
+import sys; from scan1 import *
+def z(tag,d): f=lambda p:gen(WT,d); r=FT.rest(f,[]); print('%-60s cost %.0f\n      %s'%(tag,r@r,FT.short(f,[])),flush=True)
+L=dict(chg='4',aL=0.224,aT=0.075,share=True)
+z('lone water alone: charges, spread, bare pulls',{**L,'tO':0,'tH':0})
+z(' + its cubic answer',{**L,'tO':0,'tH':0,'b':1})
+z(' + its quartic answer',{**L,'tO':0,'tH':0,'b':1,'g':1})
+z(' + cubic, pulls softened 2.5 bohr (cube)',{**L,'tO':2.5,'tH':2.5,'b':1})
+z(' + cubic, pulls softened 3.0 bohr (cube)',{**L,'tO':3.0,'tH':3.0,'b':1})
+z(' + cubic, clouds 0.6 bohr (exp)',{**L,'kt':'exp','tO':0.6,'tH':0.6,'b':1})
+z(' + cubic, clouds 0.8 bohr (exp)',{**L,'kt':'exp','tO':0.8,'tH':0.8,'b':1})
+z(' + cubic, charges and pulls exp clouds 0.5 bohr',{**L,'kt':'exp','tO':0.5,'tH':0.5,'cO':.5,'cH':.5,'b':1})

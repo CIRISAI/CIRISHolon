@@ -1,0 +1,11 @@
+from scan5 import *
+P0=dict(tO=(3.09,.3,7),tH=(3.92,.3,7),AO=(1.59,-30,60),AH=(.31,-20,30),rho=(.789,.3,1.6)); CO=dict(cO=(.7,.05,1.5)); CHH=dict(cH=(.5,.05,1.5))
+joint('A2 (the clouds\' own contact)',L,{**P0,'A2':(-.4,-9,9)})
+joint('A2 on O-H contacts alone',{**L,'A2OO':0,'A2HH':0},{**P0,'A2':(-.4,-30,30)})
+joint('A2 + O charge softened',L,{**P0,**CO,'A2':(-.4,-9,9)})
+joint('A2 + both charges softened',L,{**P0,**CO,**CHH,'A2':(-.4,-9,9)})
+joint('push on H from H apart',L,{**P0,'fAHH':(0.,-9,9)})
+joint('push on H from H apart + A2',L,{**P0,'fAHH':(0.,-9,9),'A2':(-.4,-9,9)})
+joint('push on H clouds apart + A2 + O charge softened',L,{**P0,**CO,'fAH':(.7,-9,9),'A2':(-.4,-9,9)})
+joint('T gauss + A2',{**L,'kt':'gauss'},{**P0,'tO':(2.2,.2,5),'tH':(3.3,.2,5),'A2':(-.4,-9,9)})
+joint('T exp + A2',{**L,'kt':'exp'},{**P0,'tO':(.7,.1,3),'tH':(1.5,.1,3),'A2':(-.4,-9,9)})

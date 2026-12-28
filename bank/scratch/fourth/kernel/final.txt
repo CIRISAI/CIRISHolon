@@ -1,0 +1,46 @@
+lines: rounds 358
+size_bytes=1826217
+imports=0
+sha256=4288e9cedec84129ec6dbeecf496a3b82ec878612a8e238f2dace68e1c9064d1
+== rounds
+K = 0: the potential by bits, the pushes by bits
+K = 2 at weights of 1: the potential apart by 0.0e+0 of -24204.618 kJ/mol, the pushes by 5.7e-14 of 243
+weights none, the shipped two rounds: the bending -11.06868 kJ/mol a molecule (two rounds -11.06868); a push or a moment stands 2.6e-7 of the largest (48) from the slope
+weights 1,1,1,1: the bending -11.16899 kJ/mol a molecule (two rounds -11.06868); a push or a moment stands 2.5e-7 of the largest (49) from the slope
+weights 1,1,1,1,1: the bending -11.20306 kJ/mol a molecule (two rounds -11.06868); a push or a moment stands 2.5e-7 of the largest (49) from the slope
+weights 1,1,1,1,1,1,1: the bending -11.21160 kJ/mol a molecule (two rounds -11.06868); a push or a moment stands 2.5e-7 of the largest (49) from the slope
+weights 1,0.9,0.7,0.4: the bending -10.78576 kJ/mol a molecule (two rounds -11.06868); a push or a moment stands 2.6e-7 of the largest (48) from the slope
+2 rounds with no waves: the pass -2.417187802929 hartree, the double -2.417187802929, apart 5.8e-15
+3 rounds with no waves: the pass -2.437467421876 hartree, the double -2.437467421876, apart 1.3e-15
+6 rounds with no waves: the pass -2.445732633257 hartree, the double -2.445732633257, apart 8.9e-16
+== the forming, no word laid
+again: the forming 8.7 s of processor (thirds 6.3, wide 1.6, deep 0.0, pairs 0.8), digest 0xaa5b41eeeec36cc5, C9 237.7
+== the near fourth
+no term: the potential by bits, the pushes by bits
+the terms add 0.84433 kJ/mol a molecule
+with them a push or a moment stands 4.8e-7 of the largest (47) from the slope; the terms' own push is up to 2.3
+2 waters met, the rest apart: the terms by the pass 0.000000000 kJ/mol, by a sum over distinct threes of partners here 0.000000000
+3 waters met, the rest apart: the terms by the pass -0.059673127 kJ/mol, by a sum over distinct threes of partners here 0.000000000
+4 waters met, the rest apart: the terms by the pass -249.257419164 kJ/mol, by a sum over distinct threes of partners here -248.570630331
+600 waters with no waves: the terms by the pass 8439.083030867 kJ/mol a molecule, by the double 8439.081117180
+== the bending by contacts
+no number: K = 0 by bits the shipped module; K = 2 apart by 0.0e+0 and 5.7e-14
+2 rounds, 2 numbers, no waves: the pass -2.270104585 hartree, the double -2.270104589, apart 4.0e-9; the change 0.147083; bendings in the mean 9.599 8.519 9.522
+  a push or a moment stands 4.6e-7 of the largest (47) from the slope; the change's own push is up to 1.5
+3 rounds, 3 numbers, no waves: the pass -2.286721057 hartree, the double -2.286721061, apart 3.4e-9; the change 0.150746; bendings in the mean 9.609 8.519 9.522
+  a push or a moment stands 4.6e-7 of the largest (47) from the slope; the change's own push is up to 1.7
+== a module that holds its words
+three K 3 weights [1, 1, 1, 1] rd 0 128
+size_bytes=1826354
+imports=0
+sha256=fda2ac66f5369e4486d660c4a56b955f02139fd2f5914c25b26f18b903c14340
+walk3.wasm: rounds in its words after the boot and the law's call 3, weights 1, 1, 1, 1
+  the way back, 5 fs in 1: 4.6e-11 angstrom off, 2.43 at the turn (bar 1e-6)
+  the way back, 10 fs in 4: 1.0e-9 angstrom off, 3.77 at the turn (bar 1e-6)
+  the way back, 5 fs in 2: 1.2e-10 angstrom off, 2.43 at the turn (bar 1e-6)
+  a spread walk of 120 waters, 2.0 ps: heats 301.9, 302.9, 296.8, 298.5 K in a bath of 300 K, 8.42 ms a step, the potential at its end -32.66 kJ/mol a molecule
+== the cost of the bending by contacts, its gathering made twice
+{"least":[36.11,39.77],"least_ratio":1.1012,"median_ratio":1.102}
+{"least":[35.89,38.9],"least_ratio":1.084,"median_ratio":1.0753}
+{"least":[38.42,40.24],"least_ratio":1.0474,"median_ratio":1.107}
+Mon Dec 28 21:23:16 UTC 2026

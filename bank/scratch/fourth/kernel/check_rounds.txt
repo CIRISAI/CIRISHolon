@@ -1,0 +1,7 @@
+K = 0: the potential by bits, the pushes by bits
+K = 2 at weights of 1: the potential apart by 0.0e+0 of -24204.618 kJ/mol, the pushes by 5.7e-14 of 243
+weights none, the shipped two rounds: the bending -11.06868 kJ/mol a molecule (two rounds -11.06868); a push or a moment stands 2.6e-7 of the largest (48) from the slope
+weights 1,1,1,1: the bending -11.16899 kJ/mol a molecule (two rounds -11.06868); a push or a moment stands 2.5e-7 of the largest (49) from the slope
+weights 1,1,1,1,1: the bending -11.20306 kJ/mol a molecule (two rounds -11.06868); a push or a moment stands 2.5e-7 of the largest (49) from the slope
+weights 1,1,1,1,1,1,1: the bending -11.21160 kJ/mol a molecule (two rounds -11.06868); a push or a moment stands 2.5e-7 of the largest (49) from the slope
+weights 1,0.9,0.7,0.4: the bending -10.78576 kJ/mol a molecule (two rounds -11.06868); a push or a moment stands 2.6e-7 of the largest (48) from the slope

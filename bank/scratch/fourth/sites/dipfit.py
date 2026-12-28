@@ -1,0 +1,10 @@
+# the forms formed on the dipoles of pairs and threes alone (103 pairs, 51 threes solved here): which push, which softening, which spread do they ask for
+import sys,time,numpy as np; import pairread as PR; from pairread import *; import knobs as KN; from scipy.optimize import least_squares
+s2=np.sqrt(0.0015**2+(0.03*np.linalg.norm(D2,axis=1))**2); s3=np.sqrt(0.0007**2+(0.1*np.linalg.norm(D3,axis=1))**2)
+def rd(D,three=True): d2,d3=beyond(*KN.full(D)); return np.concatenate([((D2-d2)/s2[:,None]).ravel()]+([((D3-d3)/s3[:,None]).ravel()] if three else []))
+def go(tag,fixed,free):
+    n=list(free); o=least_squares(lambda p:np.nan_to_num(rd({**fixed,**dict(zip(n,p))}),nan=30.),[free[k][0] for k in n],bounds=([free[k][1] for k in n],[free[k][2] for k in n]),x_scale=[max(abs(free[k][0]),.1) for k in n],max_nfev=40); D={**fixed,**dict(zip(n,o.x.tolist()))}; r=o.fun; H=np.linalg.pinv(o.jac.T@o.jac)*(r@r)/(len(r)-len(n)); print('%-34s cost %.0f (pairs %.0f, threes %.0f)'%(tag,r@r,(r[:3*len(D2)]**2).sum(),(r[3*len(D2):]**2).sum()),' '.join('%s %.3f+-%.3f'%(k,v,e) for k,v,e in zip(n,o.x,np.sqrt(np.diag(H))))); PR.tell('      ',*KN.full(D)); return D
+if __name__=='__main__':
+    print(len(D2),'pairs',len(D3),'threes'); L=dict(chg='4',aL=0.224,aT=0.075,share=True,b=1,rho=.73); T=dict(tO=(2.96,.3,7),tH=(3.99,.3,7)); PU=dict(AO=(1.87,-30,60),AH=(.46,-20,30),rho=(.73,.3,1.6)); W=dict(aL=(.24,.02,.6),aT=(.12,.0,.31))
+    r=rd({**L,**{k:v[0] for k,v in {**T,**PU}.items()}}); print('the form of the energies: cost %.0f'%(r@r))
+    go('no push',L,T); go('no push, spread free',L,{**T,**W}); go('push',L,{**T,**PU}); go('push, no cubic',{**L,'b':0},{**T,**PU}); go('push, spread free',L,{**T,**PU,**W}); go('push on the oxygen cloud alone',{**L,'fAH':0},{**T,**PU}); go('push, four amplitudes',L,{**T,**PU,'fAHO':(1,-9,9),'fAHH':(1,-9,9)}); go('push, four amplitudes, spread',L,{**T,**PU,**W,'fAHO':(1,-9,9),'fAHH':(1,-9,9)}); go('push, charges softened, spread',L,{**T,**PU,**W,'cO':(.4,.05,1.5),'cH':(.4,.05,1.5)}); go('three charges, push, spread',{**L,'chg':'3'},{**T,**PU,**W,'ds':(0,-.4,.4)})

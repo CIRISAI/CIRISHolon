@@ -74,53 +74,53 @@
   },
   "whole17_c0.jsonl": {
    "branch": "claude/water-runs-23",
-   "commit": "7efef06ed15d51e08518b1323469f74aad8de21e",
-   "sha256": "4169638c489dc90dedfdeb666f3ef974deb4a6444577cd5fb2d9b2fa784466fe",
-   "lines": 13
+   "commit": "ba3d0a9906816b39c496409bea4bbf8f03acaebc",
+   "sha256": "91456e84fa432d17536041b0c5deebc08e905bbdfa39975c3c4b0ecedad0e293",
+   "lines": 22
   }
  },
  "phases": {
   "ice240": {
-   "solved_crowds": 14,
+   "solved_crowds": 19,
    "listed_crowds": 120,
    "law_two_rounds_over_all": [
     -0.5915,
     2.4287
    ],
    "solved_mean": [
-    -0.8828,
-    2.8914
+    -0.858,
+    2.8227
    ],
    "solved_less_two_rounds": {
     "energy": [
-     0.3078,
-     0.1472
+     0.3093,
+     0.1294
     ],
     "slope": [
-     -1.663,
-     0.61
+     -1.647,
+     0.535
     ]
    },
    "by_the_line": {
     "what": "the solved crowds on a line of the two rounds and of the three atoms' answer, carried to every listed crowd, less the two rounds there; the error by leaving one crowd out",
     "energy": [
-     0.2659,
+     0.2593,
      0.0582
     ],
     "slope": [
-     -1.354,
-     0.286
+     -1.298,
+     0.256
     ]
    },
    "a_molecule": {
     "what": "a quarter of the slope, as a set of four is counted by each of its four waters",
     "slope": [
-     -0.3385,
-     0.0716
+     -0.3246,
+     0.064
     ],
     "density_percent": [
-     -0.192,
-     0.041
+     -0.184,
+     0.036
     ],
     "over": 176
    }
@@ -1643,6 +1643,27 @@
    ]
   },
   {
+   "i": 219,
+   "phase": "ice240",
+   "file": "whole17_c0.jsonl",
+   "past": [
+    -3.68439,
+    -3.02027
+   ],
+   "two_rounds": [
+    -4.67294,
+    -3.78111
+   ],
+   "end": [
+    -5.57041,
+    -4.42306
+   ],
+   "three_atoms": [
+    -4.35566,
+    -3.59791
+   ]
+  },
+  {
    "i": 220,
    "phase": "liq300",
    "file": "whole17_b1.jsonl",
@@ -1661,6 +1682,27 @@
    "three_atoms": [
     -0.06006,
     -0.07747
+   ]
+  },
+  {
+   "i": 221,
+   "phase": "ice240",
+   "file": "whole17_c0.jsonl",
+   "past": [
+    0.49502,
+    0.43102
+   ],
+   "two_rounds": [
+    0.78588,
+    0.67642
+   ],
+   "end": [
+    0.61291,
+    0.55633
+   ],
+   "three_atoms": [
+    0.81881,
+    0.66038
    ]
   },
   {
@@ -1685,6 +1727,27 @@
    ]
   },
   {
+   "i": 223,
+   "phase": "ice240",
+   "file": "whole17_c0.jsonl",
+   "past": [
+    -0.59411,
+    -0.48636
+   ],
+   "two_rounds": [
+    0.00351,
+    0.00191
+   ],
+   "end": [
+    -0.25316,
+    -0.18127
+   ],
+   "three_atoms": [
+    -1.29111,
+    -1.06016
+   ]
+  },
+  {
    "i": 224,
    "phase": "liq300",
    "file": "whole17_b3.jsonl",
@@ -1706,6 +1769,27 @@
    ]
   },
   {
+   "i": 225,
+   "phase": "ice240",
+   "file": "whole17_c0.jsonl",
+   "past": [
+    1.28186,
+    1.05268
+   ],
+   "two_rounds": [
+    0.53499,
+    0.45879
+   ],
+   "end": [
+    0.4524,
+    0.4014
+   ],
+   "three_atoms": [
+    1.05424,
+    0.84899
+   ]
+  },
+  {
    "i": 226,
    "phase": "liq300",
    "file": "whole17_b2.jsonl",
@@ -1724,6 +1808,27 @@
    "three_atoms": [
     0.9658,
     0.79408
+   ]
+  },
+  {
+   "i": 227,
+   "phase": "ice240",
+   "file": "whole17_c0.jsonl",
+   "past": [
+    -1.83651,
+    -1.52605
+   ],
+   "two_rounds": [
+    -2.79681,
+    -2.23192
+   ],
+   "end": [
+    -3.37356,
+    -2.64233
+   ],
+   "three_atoms": [
+    -2.50631,
+    -2.07486
    ]
   },
   {

@@ -1,0 +1,30 @@
+liq300q: eight rounds -11.2013 kJ/mol a molecule; a molecule's push, root of the mean square a component, 24.00 kJ/mol an angstrom
+  1 rounds of weight 1 less the end: 0.6412 kJ/mol; pushes apart 1.697
+  2 rounds of weight 1 less the end: 0.1461 kJ/mol; pushes apart 0.556
+  3 rounds of weight 1 less the end: 0.0434 kJ/mol; pushes apart 0.186
+  4 rounds of weight 1 less the end: 0.0094 kJ/mol; pushes apart 0.059
+  6 rounds of weight 1 less the end: 0.0006 kJ/mol; pushes apart 0.006
+  2 rounds, the last weighed 1.2: 0.0470 kJ/mol; pushes apart 0.344
+  2 rounds, the last weighed 1.4: -0.0520 kJ/mol; pushes apart 0.190
+  2 rounds, the last weighed 1.5: -0.1015 kJ/mol; pushes apart 0.189
+  2 rounds, the last weighed 1.6: -0.1510 kJ/mol; pushes apart 0.249
+  2 rounds, the last weighed 1.8: -0.2500 kJ/mol; pushes apart 0.442
+  3 rounds, the last weighed 1.3: 0.0126 kJ/mol; pushes apart 0.088
+  3 rounds, the last weighed 1.4: 0.0023 kJ/mol; pushes apart 0.066
+  3 rounds, the last weighed 1.5: -0.0080 kJ/mol; pushes apart 0.063
+  3 rounds, the last weighed 1.6: -0.0182 kJ/mol; pushes apart 0.079
+ice240q: eight rounds -15.9348 kJ/mol a molecule; a molecule's push, root of the mean square a component, 26.72 kJ/mol an angstrom
+  1 rounds of weight 1 less the end: 0.9619 kJ/mol; pushes apart 1.938
+  2 rounds of weight 1 less the end: 0.2331 kJ/mol; pushes apart 0.677
+  3 rounds of weight 1 less the end: 0.0645 kJ/mol; pushes apart 0.232
+  4 rounds of weight 1 less the end: 0.0153 kJ/mol; pushes apart 0.076
+  6 rounds of weight 1 less the end: 0.0010 kJ/mol; pushes apart 0.007
+  2 rounds, the last weighed 1.2: 0.0873 kJ/mol; pushes apart 0.438
+  2 rounds, the last weighed 1.4: -0.0584 kJ/mol; pushes apart 0.239
+  2 rounds, the last weighed 1.5: -0.1313 kJ/mol; pushes apart 0.198
+  2 rounds, the last weighed 1.6: -0.2042 kJ/mol; pushes apart 0.231
+  2 rounds, the last weighed 1.8: -0.3499 kJ/mol; pushes apart 0.425
+  3 rounds, the last weighed 1.3: 0.0139 kJ/mol; pushes apart 0.109
+  3 rounds, the last weighed 1.4: -0.0029 kJ/mol; pushes apart 0.079
+  3 rounds, the last weighed 1.5: -0.0198 kJ/mol; pushes apart 0.067
+  3 rounds, the last weighed 1.6: -0.0367 kJ/mol; pushes apart 0.083

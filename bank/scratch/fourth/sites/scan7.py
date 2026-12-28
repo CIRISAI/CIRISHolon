@@ -1,0 +1,11 @@
+from scan5 import *
+P0=dict(tO=(3.09,.3,7),tH=(3.92,.3,7),AO=(1.59,-30,60),AH=(.31,-20,30),rho=(.789,.3,1.6)); CO=dict(cO=(.7,.05,1.5)); CHH=dict(cH=(.5,.05,1.5))
+see('standing three atoms at one strength',dict(chg='3',ds=-.158,aL=4.073,aT=1.448,tO=2.854,tH=3.856))
+joint('push',L,P0)
+joint('push, no cubic',{**L,'b':0},P0)
+joint('push + A2',L,{**P0,'A2':(-.4,-9,9)})
+joint('push + O charge softened',L,{**P0,**CO})
+joint('push on H from H apart',L,{**P0,'fAHH':(0.,-9,9)})
+joint('push + spread',L,{**P0,**W})
+joint('push + A2 + O charge softened',L,{**P0,**CO,'A2':(-.4,-9,9)})
+joint('push + A2 + push on H from H apart',L,{**P0,'fAHH':(0.,-9,9),'A2':(-.4,-9,9)})

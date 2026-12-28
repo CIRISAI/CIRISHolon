@@ -1,0 +1,8 @@
+dipoles' radius 5.5 bohr, 2 rounds, no waves: the pass -2.394117483413 hartree, the double -2.394117483413, apart 4.0e-15; the radius moves it by 0.1010 kJ/mol a molecule
+  a push or a moment stands 2.6e-7 of the largest from the slope; the forming against the double on 62 pairs | 62 triples: apart 1.1e-14 | 2.8e-15 kJ/mol, their size 0.814 | 0.107
+dipoles' radius 5.5 bohr, 3 rounds, no waves: the pass -2.411600299620 hartree, the double -2.411600299620, apart 0.0e+0; the radius moves it by 0.1132 kJ/mol a molecule
+  a push or a moment stands 2.5e-7 of the largest from the slope; the forming against the double on 62 pairs | 62 triples: apart 4.6e-15 | 2.3e-15 kJ/mol, their size 0.952 | 0.123
+dipoles' radius 7 bohr, 2 rounds, no waves: the pass -2.171377548823 hartree, the double -2.171377548823, apart 4.4e-16; the radius moves it by 1.0756 kJ/mol a molecule
+  a push or a moment stands 2.6e-7 of the largest from the slope; the forming against the double on 62 pairs | 62 triples: apart 2.5e-14 | 4.6e-15 kJ/mol, their size 1.551 | 0.628
+dipoles' radius 3 bohr, 2 rounds, no waves: the pass -2.417187802929 hartree, the double -2.417187802929, apart 5.8e-15; the radius moves it by 0.0000 kJ/mol a molecule
+  a push or a moment stands 2.6e-7 of the largest from the slope; the forming against the double on 62 pairs | 62 triples: apart 0.0e+0 | 0.0e+0 kJ/mol, their size 0.000 | 0.000

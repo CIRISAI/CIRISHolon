@@ -1,0 +1,8 @@
+Ice at 100 K and at 50 K under the final law: two lists
+
+ten_R.txt and ten_S.txt walk ice at 100 K and at 50 K, thin slabs of 600
+waters and thick ones of 1,200, two sides each and two walks a side, for the
+density and the energy with no faces near 0 K.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

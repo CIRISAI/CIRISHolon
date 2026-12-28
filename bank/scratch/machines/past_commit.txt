@@ -1,6 +1,6 @@
-Fresh triples of the final law's liquid at 260 K, four lists
+The merge's checks can be shared by several machines
 
-6,400 draws from the 72 frames of claude/water-runs-40, two volumes a draw.
+SHARE=a/b takes every b-th test program and block of the kernel's part.
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

@@ -45,6 +45,7 @@ const PLANTS = [
   ['the engine lays the own water with no guards', () => edit(`${D}/beat-engine.js`, "this.call('f_guard', GUARD_HOT, GUARD_COLD);", "this.call('f_guard', 1e4, 0);")],
   ["the side by side has the difference the wrong way round", () => edit(`${D}/own-scenes.js`, 'O[key] / R[key] - 1', 'R[key] / O[key] - 1')],
   ["a real number of the side by side is typed", () => edit(`${D}/own-scenes.js`, 'R = S(real), O', 'R = { ...S(real), ice: 920 }, O')],
+  ["a law of a digest alone is called law 0", () => edit(`${D}/own-scenes.js`, '(\\d+)\\b/.exec', '(\\d+)/.exec')],
   // the own water's molecules (W7)
   ["one byte of the molecules' kernel is changed", () => flip(`${D}/kernel_s5g.wasm`), 7],
   ["one byte of the molecules' law is changed", () => flip(`${D}/own-law.bin`), 7],

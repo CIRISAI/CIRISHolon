@@ -76,6 +76,12 @@ export function sideBySide(waters) {
   row("Heat that boils 1 kg away", "away", "kJ", 0, 1000, true); row("Heat that warms 1 kg by 1 K", "warm", "kJ", 2, 1000, true);
   return rows;
 }
+// which of the kernel's laws the sheet was walked with. A law without a number has its digest alone (0x…), and is not
+// given one here
+export function lawWords(W) {
+  const n = /\blaw (\d+)\b/.exec(W.law || ""), spread = /in counts|spread walk/.test(W.law || "");
+  return n ? `It is the kernel's law ${n[1]}, and ${spread ? "the small quantum trembling of its atoms is counted in" : "its atoms move by Newton's law"}. ` : spread ? "The small quantum trembling of its atoms is counted in. " : "";
+}
 // where the own water misses real water, in words
 export function missWords(waters) {
   const R = waters.real.side, O = waters.own.side, out = [], off = (a, b) => Math.round(a) - Math.round(b), pc = (a, b) => 100 * (a / b - 1);

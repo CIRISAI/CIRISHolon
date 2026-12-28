@@ -28,9 +28,9 @@ import { Runner, CrystalWatch, KB, ACC, NA, rng, gas, serve } from "./cube-atoms
 export const OWN_KERNEL = { file: "kernel_s5g.wasm", size: 1819241, sha256: "315221ec2f2fcb800d3206a2c657de9526f83b40f086327a21bd24ed559ecc2b" };
 // the law's record, its digest, and the sheet it goes with in that sheet's own words (waters.js, own.law). lay.sh
 // --law writes this line.
-export const LAW = { file: "own-law.bin", size: 25376, at: 0xAF60000, digest: "0x7f9d1a3a6df4f7e3", of: "law 7 of the module 05f5b9df2ec3, in counts" };
+export const LAW = { file: "own-law.bin", size: 25376, at: 0xAF60000, digest: "0xaa5b41eeeec36cc5", of: "the law 0xaa5b41eeeec36cc5 on the module 78f55aabf1a8, the spread walk" };
 // what the sheet weighs, [K, kg/m3] (waters.js, own.states, whose words are in live5h/waters.mjs). set_law.mjs writes it.
-export const SHEET = {"ice":[[205,892.7],[230,889.2],[252.3,886]],"heavy":899.4,"water":[[250,987.8],[300,991.6],[414,914],[450,879.4],[473,854.7],[523,790.9],[565,716.4]],"pressed":[[260,1044.6],[300,1028.9],[450,918]],"dense":141.4};
+export const SHEET = {"ice":[[205,919.7],[230,917.3],[268.4,913.6]],"heavy":927.6,"water":[[266,1015],[300,1008.3],[414,930.5],[450,897.3],[473,873.8],[523,814.1],[565,746]],"pressed":[[270,1046.8],[300,1037.1],[450,933]],"dense":97.6};
 export const OWN_LIQUID = "own-liquid.bin";
 export const OWN_DT = 0.005, LMOST = 65, SIDE_WATER = 21.0, OWN_SETTLE = { ice: 200, water: 400, steam: 400 };
 const K_R = 0x1E90000, K_V = 0x1EAA000, K_TYPE = 0x1E8F900, K_ICE = 0x49B2000, K_FLOOR = 656, K_CEIL = 664;

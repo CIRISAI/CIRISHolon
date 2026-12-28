@@ -424,7 +424,7 @@
     import { molVerdict, startOf, boxWidth, iceName, isFluid, createMolecules, AIR_SOLVED, airSays } from "./cube-molecules.js";
     import { OwnRunner, OWN_KERNEL, LAW, OWN_LIQUID, OWN_DT, ownRange, ownBox } from "./cube-own.js";
     import { startEngine, KERNEL, GRIDS } from "./beat-side.js";
-    import { scenesOf, GOES_ON, stepDone, sideBySide, missWords } from "./own-scenes.js";
+    import { scenesOf, GOES_ON, stepDone, sideBySide, missWords, lawWords } from "./own-scenes.js";
     import WATERS from "./waters.js";
     import * as Z from "./cube-zoom.js";
     /*END MODULES*/
@@ -503,8 +503,8 @@
     const ATM = 101325;
     // the words on the kernel's own water, from its entry of waters.json: nothing of it is typed here
     {
-      const W = WATERS.own, law = (W.law || "").match(/law (\d+)/), pm = (x, e, u) => `${Math.round(x)} ${u}, give or take ${e >= 1 ? Math.round(e) : e.toPrecision(1)}`;
-      $("whose-own").textContent = (law ? `It is the kernel's law ${law[1]}` + (/in counts/.test(W.law) ? ", and the small quantum trembling of its atoms is counted in. " : ", and its atoms move by Newton's law. ") : "")
+      const W = WATERS.own, pm = (x, e, u) => `${Math.round(x)} ${u}, give or take ${e >= 1 ? Math.round(e) : e.toPrecision(1)}`;
+      $("whose-own").textContent = lawWords(W)
         + missWords(WATERS) + (W.melt !== undefined ? ` The kernel gives its boiling point as ${pm(W.boil, W.errors.boil, "K")}, and its melting point as ${pm(W.melt, W.errors.melt, "K")}.` : ` Its ice melts at ${W.tlo} K or lower.`);
       for (const r of sideBySide(WATERS)) { const tr = document.createElement("tr"), th = document.createElement("th"); th.scope = "row"; th.textContent = r.name; tr.append(th); for (const k of ["real", "own", "off"]) { const td = document.createElement("td"); td.textContent = r[k]; tr.append(td); } $("side-rows").append(tr); }
       $("sheet-own").textContent = `It ends at ${W.sheet.span[0]} K, ${W.sheet.span[1]} K and ${Math.round(W.sheet.span[2] / ATM)} atm.`;

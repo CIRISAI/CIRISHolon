@@ -235,8 +235,7 @@ They do not hold the 2%.**
   1.25 if it sits here, and 1.00 ± 0.05 clears it. The five waters clear it each by itself: the furthest is 0.972.
 - **I6's miss is the waters' own.** One water of five is 12.4% stiffer about z than their mean. The law's slopes of
   the same five spread the same way, and its ratio on that water is 0.997. So five waters do not give one spring of
-  ice
-  to 10% about z, and the ratio of I7, taken a water at a time, does not feel it.
+  ice to 10% about z, and the ratio of I7, taken a water at a time, does not feel it.
 - The law's travels are 1 to 2% too stiff. Without the pairs' step they read 1.02 to 1.03.
 
 ## What is not done

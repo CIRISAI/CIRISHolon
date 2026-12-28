@@ -46,3 +46,5 @@
  112.5 ps  1.0250 g/cm3  -43.347 kJ/mol  279.7 K  places at 270.7 K  heats 280.4 279.8 278.5 279.5 K  gap 2.7508 kJ/mol  widths 0.0281 0.1401 0.0851 0.1034  springs 0.1795 kJ/mol  sides -33.42 MPa  thick 40.207 A  pull 67.11 mN/m  at twice the strain 65.83 mN/m  other 0.0501 kJ/mol  5122 s
  115.0 ps  1.0289 g/cm3  -43.128 kJ/mol  279.4 K  places at 270.5 K  heats 279.1 279.8 280.5 281.2 K  gap 2.7309 kJ/mol  widths 0.0281 0.1401 0.0851 0.1034  springs 0.1790 kJ/mol  sides -52.47 MPa  thick 40.121 A  pull 105.14 mN/m  at twice the strain 103.71 mN/m  other 0.0501 kJ/mol  5223 s
  117.5 ps  1.0244 g/cm3  -43.144 kJ/mol  278.6 K  places at 269.7 K  heats 279.3 280.4 279.9 279.0 K  gap 2.7336 kJ/mol  widths 0.0281 0.1400 0.0851 0.1034  springs 0.1803 kJ/mol  sides -58.26 MPa  thick 40.213 A  pull 117.23 mN/m  at twice the strain 115.80 mN/m  other 0.0495 kJ/mol  5328 s
+ 120.0 ps  1.0205 g/cm3  -43.277 kJ/mol  280.9 K  places at 271.9 K  heats 281.9 279.6 281.1 280.3 K  gap 2.7602 kJ/mol  widths 0.0281 0.1401 0.0851 0.1034  springs 0.1803 kJ/mol  sides -43.79 MPa  thick 40.450 A  pull 88.63 mN/m  at twice the strain 87.18 mN/m  other 0.0498 kJ/mol  5450 s
+ended

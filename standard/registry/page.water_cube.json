@@ -287,7 +287,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e7edc176e391f843944800bec8f9b3fe6036b99751672b7bb11526b837353661"
+            "value": "25003831374231db8d6d3a698aa263379eaf8d060ca90c053e1588155859940a"
           },
           "quote": "A fresh pool at 9 and at 15 composites a side has the digest the referee pins after `settle`: `c3bb12042e16032c` and `6767ca095f7bdb43`."
         },
@@ -295,7 +295,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e7edc176e391f843944800bec8f9b3fe6036b99751672b7bb11526b837353661"
+            "value": "25003831374231db8d6d3a698aa263379eaf8d060ca90c053e1588155859940a"
           },
           "quote": "Twelve states, each equal to its pin, with pictures going out on the way."
         },
@@ -321,7 +321,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e7edc176e391f843944800bec8f9b3fe6036b99751672b7bb11526b837353661"
+            "value": "25003831374231db8d6d3a698aa263379eaf8d060ca90c053e1588155859940a"
           },
           "quote": "**The five ledgers read 0 at the end of every run of the check**"
         },
@@ -329,7 +329,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e7edc176e391f843944800bec8f9b3fe6036b99751672b7bb11526b837353661"
+            "value": "25003831374231db8d6d3a698aa263379eaf8d060ca90c053e1588155859940a"
           },
           "quote": "In each, no amount was refused, no mass read under 0 and no read left the sheet."
         },
@@ -355,7 +355,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e7edc176e391f843944800bec8f9b3fe6036b99751672b7bb11526b837353661"
+            "value": "25003831374231db8d6d3a698aa263379eaf8d060ca90c053e1588155859940a"
           },
           "quote": "Through the page's messages with pictures going out, a scene takes 0.074 to 0.211 of the water's time over 150 s and 0.106 to 0.274 in its worst 10 s."
         }
@@ -364,7 +364,7 @@
   ],
   "plants": [
     {
-      "what": "the faults planted by t_smoke_plants.mjs in a copy of the page and its sources: 22 in the kernel under the page (the module's bytes and its digest, the engine's calls, the pool, the settle, the guards, the push, heat's clock, the tick, the faces, the mass's words, the medium's rate, the scenes' steps, the stop, the reader's modes) and 63 in the page, the picture, the molecules, the one fluid over the critical point, their runs and the zoom; the run of all is on the page with the first of the final law's two sheets; a fault is caught when the check fails on the line the fault belongs to",
+      "what": "the faults planted by t_smoke_plants.mjs in a copy of the page and its sources: 22 in the kernel under the page (the module's bytes and its digest, the engine's calls, the pool, the settle, the guards, the push, heat's clock, the tick, the faces, the mass's words, the medium's rate, the scenes' steps, the stop, the reader's modes) and 63 in the page, the picture, the molecules, the one fluid over the critical point, their runs and the zoom; the run of all 85 is on the page with law 7's sheet, and 12 of them were run on the page as it stands and caught; a fault is caught when the check fails on the line the fault belongs to",
       "planted": 85,
       "caught": 85,
       "evidence": [
@@ -372,9 +372,9 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e7edc176e391f843944800bec8f9b3fe6036b99751672b7bb11526b837353661"
+            "value": "25003831374231db8d6d3a698aa263379eaf8d060ca90c053e1588155859940a"
           },
-          "quote": "| `t_smoke_plants.mjs`, the older faults on the page, the picture, the model and the zoom | 85 planted faults, all caught, on the page with the first sheet |"
+          "quote": "| `t_smoke_plants.mjs`, the older faults on the page, the picture, the model and the zoom | 85 planted faults, all caught on the page with law 7's sheet (`water_runs/page/shots/cube_port_plants.txt`); 12 of them run on the page as it stands, all 12 caught (`water_runs/page/shots/cube_port_plants_second_sheet.txt`) |"
         }
       ]
     },
@@ -387,7 +387,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e7edc176e391f843944800bec8f9b3fe6036b99751672b7bb11526b837353661"
+            "value": "25003831374231db8d6d3a698aa263379eaf8d060ca90c053e1588155859940a"
           },
           "quote": "| `node engine/kernel/live5h/plants.mjs` | 42 planted faults, all caught |"
         }

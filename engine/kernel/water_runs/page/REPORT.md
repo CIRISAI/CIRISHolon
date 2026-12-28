@@ -377,7 +377,8 @@ page shows no one fluid for this water. The nearest to a bar is the thin liquid 
 2. Then the row, the sentence under the table, two checks and two faults were laid, and `lay.sh` was run without `--law`, all
    its steps but the walks, without a stop: exit 0, no red. `smoke.mjs` 119 lines, `check.mjs` green, `plants.mjs` 42 of
    42, Chromium from a server and as one file, 12 dives. It covers the page as it stands, on run 1's walks.
-3. `t_smoke_plants.mjs`: 85 of 85, on the page with the first sheet.
+3. `t_smoke_plants.mjs`: 85 of 85 on the page with law 7's sheet (`shots/cube_port_plants.txt`). On the page as it stands
+   12 of the 85 were run, and all 12 are caught (`shots/cube_port_plants_second_sheet.txt`).
 
 **Pictures kept**, JPEG, `shots/`: `whole_phone`, `whole_wide`, `words_phone`, `boil_phone`, `desk_own_boil`, `dive_phone_own`,
 `dive_wide_own`, `dive_wide_own_freeze`, `dive_wide_own_boil`, `dive_phone_own_air`.

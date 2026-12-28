@@ -38,7 +38,7 @@ Surface tension is not on the page: neither sheet holds it.
 |---|---|
 | `node docs/water-cube/smoke.mjs`, with `smoke-waters.mjs` in it | 119 lines, all hold |
 | `node engine/kernel/live5h/plants.mjs` | 42 planted faults, all caught |
-| `t_smoke_plants.mjs`, the older faults on the page, the picture, the model and the zoom | 85 planted faults, all caught, on the page with the first sheet |
+| `t_smoke_plants.mjs`, the older faults on the page, the picture, the model and the zoom | 85 planted faults, all caught on the page with law 7's sheet (`water_runs/page/shots/cube_port_plants.txt`); 12 of them run on the page as it stands, all 12 caught (`water_runs/page/shots/cube_port_plants_second_sheet.txt`) |
 | `bash engine/kernel/water_runs/page/lay.sh`, the page in Chromium in it | exit 0; which run covers what: `water_runs/page/REPORT.md`, section 12 |
 
 ## The finding

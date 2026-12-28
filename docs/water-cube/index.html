@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <title>CIRISHolon · Water Cube</title>
+  <title>CIRISHolon · Water Cube, two waters</title>
   <style>
     :root {
       --bg: #0b1319;
@@ -63,7 +63,7 @@
     /* ---- the readout ---- */
     #hud-top { top: 54px; max-height: min(74vh, 640px, calc(100vh - var(--dock-h, 0px) - 72px)); width: min(600px, calc(100vw - 16px)); left: auto; right: 8px; transform: none; padding: 13px 15px 12px; font-size: 12.5px; line-height: 1.5; font-variant-numeric: tabular-nums; }
     #hud-top .head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
-    #hud-top .head b { font-size: 15px; letter-spacing: 0.01em; }
+    #hud-top .head b { white-space: nowrap; font-size: 15px; letter-spacing: 0.01em; }
     #hud-top .head span { color: var(--muted); }
     #hud-top a { color: var(--accent); text-decoration: none; font-weight: 600; }
     .kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin-bottom: 10px; }
@@ -107,7 +107,7 @@
     /* on a wide screen the open readout stands beside the cube, not over it */
     @media (min-width: 900px) {
       #hud-top { width: 404px; }
-      body:not(.no-info) canvas { width: calc(100% - 420px); }
+      body:not(.no-info) canvas { width: calc(100% - 788px); }
     }
 
     /* ---- the zoom: a strip that says how wide the picture is and how slowly its time runs ---- */
@@ -133,18 +133,78 @@
     #mol-seg button.none { color: #7f97a8; }
     #mol-say { font-size: 12px; color: #b9cedb; margin: 2px 0 6px; line-height: 1.4; }
     #mol-card { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); width: min(430px, calc(100vw - 36px)); padding: 14px 16px; border-radius: 14px; background: var(--glass); border: 1px solid var(--line); font-size: 13.5px; line-height: 1.5; color: #d6e6f0; z-index: 2; display: none; text-align: center; pointer-events: none; }
+    /* on a phone the card that says why the zoom stops has the room to itself */
+    @media (max-width: 760px) { body.refused #mol-card { top: 52px; transform: translate(-50%, 0); font-size: 12.5px; } body.refused #z-card { display: none; } }
     #mol-card b { display: block; margin-bottom: 4px; color: var(--ink); }
     body:not(.mol) .mol-only { display: none; }
+
+    /* ---- the two waters ---- */
+    #top-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 0 22px; margin-bottom: 5px; align-items: start; }
+    #top-row .seg button { font-weight: 700; min-height: 36px; }
+    #water-seg button.on { background: rgba(78, 195, 247, 0.38); }
+    #v-pace { font-size: 12px; color: #b9cedb; margin: 0 0 6px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+    #cmp { font-size: 12.5px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+    #cmp table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    #cmp th, #cmp td { text-align: left; padding: 3px 6px 3px 0; vertical-align: top; overflow-wrap: anywhere; }
+    #cmp thead th { font-weight: 700; color: var(--muted); padding-left: 6px; }
+    #cmp tbody th { font-weight: 500; color: var(--muted); }
+    #cmp tbody th, #cmp td { border-top: 1px solid rgba(145, 208, 250, 0.10); }
+    #cmp td { padding-left: 6px; font-weight: 600; }
+    #cmp thead th:first-child { width: 86px; }
+    #cmp .drawn { background: rgba(78, 195, 247, 0.12); }
+    #cmp thead .drawn { color: #fff; border-radius: 7px 7px 0 0; }
+    .whose { font-size: 12px; line-height: 1.45; color: #b9cedb; margin: 8px 0 0; }
+    #whose-here .whose { margin: 0 0 12px; }
+    #side { margin: 8px 0 0; font-size: 12px; color: #b9cedb; } #side summary { cursor: pointer; padding: 4px 0; color: #dcefff; }
+    #side table { width: 100%; border-collapse: collapse; margin: 4px 0; } #side th, #side td { text-align: left; font-weight: 400; padding: 4px 6px 4px 0; border-top: 1px solid rgba(160, 200, 230, 0.16); vertical-align: top; }
+    #side td { color: #e6f3fc; white-space: nowrap; } #whose-here #side { margin: 0 0 12px; }
+    body.own .of-real, body:not(.own) .of-own { display: none !important; }
+    #cmp-side { display: none; }
+    #cmp-fold { margin: 8px 0 0; border: 1px solid var(--line); border-radius: 9px; padding: 0 9px; }
+    #cmp-fold summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--muted); padding: 6px 0; }
+    #cmp-fold[open] { padding-bottom: 5px; }
+    /* on a wide screen the table stands beside the cube, always in sight */
+    @media (min-width: 900px) {
+      #cmp-side { display: block; left: 8px; top: 8px; transform: none; width: 352px; padding: 12px 13px; max-height: calc(100vh - var(--dock-h, 0px) - 76px); }
+      #cmp-fold { display: none; }
+      /* in the zoom the size card stands under the table, so the table's paragraph gives it its room */
+      body.zoomed #whose { display: none; }
+      canvas { margin-left: 368px; width: calc(100% - 368px); -webkit-mask-image: linear-gradient(to right, transparent, #000 90px); mask-image: linear-gradient(to right, transparent, #000 90px); }
+    }
 
     #loading { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 10px 16px; border-radius: 12px; background: var(--glass); border: 1px solid var(--line); font-size: 13px; color: var(--muted); z-index: 2; pointer-events: none; }
     #err { position: fixed; inset: 0; display: none; place-items: center; padding: 24px; text-align: center; background: var(--bg); color: #ff9c9c; z-index: 9; }
   </style>
 </head>
-<body class="no-info no-dock">
+<body class="no-info own">
   <canvas id="c"></canvas>
   <div id="err"></div>
-  <div id="loading">Loading the table of water's phases…</div>
+  <div id="loading">Unpacking the two waters…</div>
   <div id="mol-card"></div>
+  <section class="panel" id="cmp-side" aria-label="Real water beside the kernel's own">
+    <div id="cmp">
+      <table>
+        <thead><tr><th></th><th data-of="real">Real water</th><th data-of="own">The kernel's own</th></tr></thead>
+        <tbody id="cmp-rows"></tbody>
+      </table>
+    </div>
+    <div id="whose">
+      <p class="whose of-own"><b>Whose water this is.</b> Nobody measured this water. The kernel worked it out. It solved
+        how the electrons of one, two and three water molecules pull them together and push them apart. From that it
+        made one law, and it moved boxes of molecules by that law to learn what the water does at each heat and
+        pressure. The cube runs on the table of those answers. From outside come the laws of electrons and the
+        constants of nature. <span id="air-borrow"></span> In the
+        zoom each molecule follows Newton's law alone, while the table's numbers come from
+        walks that spread each molecule out, as nature does. No measured number of
+        water is in it. <span id="whose-own"></span></p>
+      <p class="whose of-real"><b>Whose water this is.</b> Real water's phases are read from a table of measured numbers. The
+        kernel moves it by the same rules as its own.</p>
+      <details id="side"><summary>Side by side, under 1 atm</summary>
+        <table><thead><tr><th></th><th>Real</th><th>The kernel's</th><th>Off by</th></tr></thead><tbody id="side-rows"></tbody></table>
+        <p class="note">Both columns are read by the kernel from the two tables that the cubes run on. Real water's table was made from measured numbers. Two tables made with the same law of the kernel gave its water 1,008 and 1,012 kg/m³ at 300 K, so that weight is good to about 4 kg/m³.</p>
+      </details>
+    </div>
+  </section>
   <button class="ui-open" id="ui-info-open" title="What the cube is doing now. Tap for the numbers."><span class="dot"></span><span id="phase-badge">STARTING</span></button>
   <button class="ui-open" id="ui-dock-open" title="Show the controls">☰ Controls</button>
   <div id="zoom-strip">
@@ -155,7 +215,7 @@
       <div id="z-ruler"></div>
     </div>
     <div class="z-btns">
-      <button id="b-dive" title="Flies in from the whole cube down to the molecules, with no cut. The cube's engine draws it first, then the kernel's heat clock on a mesh that goes finer at every step, then a model of molecules.">⤓ Zoom in</button>
+      <button id="b-dive" title="Flies in from the whole cube down to the molecules, with no cut. The cube's engine draws it first, then the kernel's heat clock on a mesh that goes finer at every step, then the molecules.">⤓ Zoom in</button>
       <button id="b-rise" title="Flies back out to the whole cube">⤒ Back out</button>
       <button id="b-rows" title="Turns the view to look straight down the crystal's rows, through a long lens, so that atoms in a row stand one behind the other. Tap again for the corner view.">▦ Along the rows</button>
     </div>
@@ -172,12 +232,39 @@
         <p class="note" id="m-what">Getting the molecules…</p>
         <p class="note" id="m-num"></p>
         <p class="note" id="m-clock"></p>
-        <p class="note">Every atom is a ball, drawn smaller than the atom is so that you can see between them. The colours are labels: red for oxygen, white for hydrogen, blue for nitrogen, green for argon. A grey line joins the atoms of one molecule. A thin blue line is a hydrogen bond: a hydrogen of one water molecule pointing at the oxygen of another. The box has no walls: a molecule that leaves one side comes in at the other. Drag to turn the box. In a crystal, the button <b>Along the rows</b> turns the view to look straight down the crystal's rows.</p>
-        <p class="note">The water molecules are a model named TIP4P/2005, and the air's are a model by Martin-Calvo and co-workers. Each molecule is stiff and moves by Newton's law, with a thermostat that keeps the cell's temperature. Runs of this engine checked each kind before the page showed it. Ordinary ice, ice VI and ice VII kept every oxygen on its crystal site. Liquid water stayed in one piece. Steam and air stayed gases: no clump ever held half the molecules. Supercritical water was started both from the liquid and from a gas, and both came to the same pressure.</p>
+        <p class="note">Every atom is a ball, drawn smaller than the atom is so that you can see between them. The
+          colours are labels: red for oxygen, white for hydrogen, blue for nitrogen, green for argon. A grey line
+          joins the atoms of one molecule. A thin blue line is a hydrogen bond: a hydrogen of one water molecule
+          pointing at the oxygen of another. A molecule that leaves one side of the box comes in at the other. Drag to turn the box. In a crystal, the button <b>Along the rows</b> turns the view to look straight
+          down the crystal's rows.</p>
+        <p class="note of-own">The kernel's own water is moved here by the kernel itself: 360 molecules of ice or water, and 120 to 360 of steam. Its module runs beside this page on your device. It adds up the push and pull between every two and every three molecules that stand near each other, and every law in it was solved from the electrons. Where its box cannot hold a state, a published model stands in, and the page says so. Its box is at most 6.5 nanometres wide, so steam thinner than 13.1 kg/m³ is one of those states. Steam at 1 atm is that thin.</p>
+        <p class="note"><span class="of-own">The model: </span>The water molecules are a model named TIP4P/2005. <span id="air-whose"></span> Each molecule is stiff and moves by Newton's law, with a thermostat that keeps the cell's temperature. Runs of this engine checked each kind before the page showed it. Ordinary ice, ice VI and ice VII kept every oxygen on its crystal site. Liquid water stayed in one piece. Steam and air stayed gases: no clump ever held half the molecules. Supercritical water was started both from the liquid and from a gas, and both came to the same pressure.</p>
         <p class="note">In hot ice VII the model's molecules turn in place. The oxygens keep the crystal, and the hydrogens do not keep their bonds. In runs of 40 picoseconds, 0 of 864 hydrogens left their bond at 300 K, 81 did at 330 K and 750 did at 440 K, the heat of the Ice VII scene. An experiment in 2025 saw real ice VII do the same between 450 K and 600 K. To see the hydrogens hold, set the faces of that cube to 300 K, wait for the ice to cool, and zoom in again. The page shows no molecules for a state no run checked, and says so when it stops.</p>
       </div>
-      <p class="note">How the zoom works. Three engines hand the picture on, and it never cuts. Down to 58 m it is the cube's own engine, drawn closer. Below 58 m it is the kernel's heat clock: 27 cells across the view, and bigger cells farther away, out to the cube's faces. Each step in, the page asks the kernel to place that mesh one level finer: 19 times on the way to water or ice, down to 17 nm. On the way to steam or air it stops sooner, because a box of gas molecules is wider. Every new cell takes the value of the cell it lies in, and the kernel's count of energy stays exact. Each level down, one second on your screen shows 9 times less time. The last step is the molecules, with every atom in them. The thin lines on the glass are the engines' cells.</p>
-      <p class="note">What the zoom leaves out. Closer than 175 m the cube's clock stands still, and it goes on when you zoom back out. The heat clock knows heat and one kind of ice, and nothing else: no flow, no steam, no air and no pressure. In heavy ice the page gives it that ice's own numbers for heat, read from the cube's sheet of water's phases. In steam and in air it is told water at the place's temperature, and its cells with no water are drawn empty. The clock is told the cube's heat and ice once, at 58 m, by this page's own rule. Far from the place you zoom to, the kernel keeps the cube in bigger cells. A cell that is partly frozen and lies between solid ice and liquid water holds the ice's edge. The page puts its ice against the solid ice, and the energy stays the same to the last unit. Slush is left spread out. Each finer view is one of the 27 parts of the view before it, so the edge can sit at a side of the picture. At small sizes the edge looks still, because the clock's time there runs so slowly. The zoom goes past 58 m only where a run has checked the molecules at its end. The cube's engine keeps the air as a pressure and nothing more, so what is in the air's box is this page's own rule. The molecules are models of water and of air that run in JavaScript on this page. They are not the kernel's own, and they claim no certified result.</p>
+      <p class="note">How the zoom works. Three engines hand the picture on, and it never cuts. Down to 58 m it is the
+        cube's own engine, drawn closer. Below 58 m it is the kernel's heat clock: 27 cells across the view, and
+        bigger cells farther away, out to the cube's faces. Each step in, the page asks the kernel to place that mesh
+        one level finer: 19 times on the way to water or ice, down to 17 nm. On the way to steam or air it stops
+        sooner, because a box of gas molecules is wider. Every new cell takes the value of the cell it lies in, and
+        the kernel's count of energy stays exact. Each level down, one second on your screen shows 9 times less time.
+        The last step is the molecules, with every atom in them. The thin lines on the glass are the engines'
+        cells.</p>
+      <p class="note">What the zoom leaves out. Closer than 175 m the cube's clock stands still, and it goes on when
+        you zoom back out. The heat clock knows heat and one kind of ice, and nothing else: no flow, no steam, no air
+        and no pressure. In heavy ice the page gives it that ice's own numbers for heat, read from the cube's sheet of
+        water's phases. In steam and in air it is told water at the place's temperature, and its cells with no water
+        are drawn empty. The clock is told the cube's heat and ice once, at 58 m, by this page's own rule. Far from
+        the place you zoom to, the kernel keeps the cube in bigger cells. A cell that is partly frozen and lies
+        between solid ice and liquid water holds the ice's edge. The page puts its ice against the solid ice, and the
+        energy stays the same to the last unit. Slush is left spread out. Each finer view is one of the 27 parts of
+        the view before it, so the edge can sit at a side of the picture. At small sizes the edge looks still, because
+        the clock's time there runs so slowly. The zoom goes past 58 m only where a run has checked the molecules at
+        its end. The cube's engine keeps the air as a pressure and nothing more, so what is in the air's box is this
+        page's own rule. <span class="of-own">The kernel's
+        own water is moved by the kernel's module. The model that stands in for it, and the air, are run in JavaScript
+        on this page and claim no certified result.</span><span class="of-real">The molecules are models of water and of
+        air that run in JavaScript on this page. They are not the kernel's own, and they claim no certified
+        result.</span></p>
       <h2 id="z-left">The cube, as you left it</h2>
     </div>
     <div class="kv">
@@ -194,14 +281,50 @@
     <p class="note" id="s-cert">starting…</p>
     <p class="note" id="s-run"><b id="s-fps">60</b> pictures a second</p>
     <h2>What this is</h2>
-    <p class="note">A box 1.58 km wide and 2.10 km tall, half full of water. The engine cuts it into cells and moves water, heat and push between them. Each cell looks up its state (steam, water or one of six kinds of ice) in a table of real water's measured numbers. Heat is run 20 billion times faster than the waves, so that a kilometre of ice forms while you watch.</p>
-    <p class="note">The picture adds no effects of its own. The water, the ice and the steam are drawn where the engine holds them, and nothing moves unless the engine moves it. Water that holds steam is drawn whiter, by how much steam it holds. The glass, the ground and the lamps are a stage for the cube. The tiles on the floor are a ruler: each is 158 m across. Colours are labels: a held face is blue when it is cold and red when it is hot. Ordinary ice is drawn white, the ices heavier than water blue, and ice VII, the heaviest, amber, so that you can tell them apart. The real crystals are clear.</p>
-    <p class="note">Zoom in and the picture goes from the whole cube down to molecules with no cut. Each step in shows 3 times the detail and slows the water's time 9 times: from 20 billion times faster than real time for the whole cube to about a trillion times slower among the molecules.</p>
-    <p class="note">The water is moved by the kernel's flow module (kernel_s5f.wasm). It keeps each cell's mass, energy and push as whole numbers, and its five running sums close to the last unit. The flow is a model the project declares, not a result of the walk, and the page claims no certified result. The middle of the zoom runs the kernel's clock module, and what that clock is told comes from the cube's cells, by this page's own rule. <a href="../">← CIRISHolon</a></p>
+    <p class="note">Two cubes of water run side by side under the same buttons: real water, and the kernel's own. The
+      switch says which one is drawn, and the other keeps running. Each is a box 1.58 km wide and 2.10 km tall, half
+      full of water. The engine cuts it into cells and moves water, heat and push between them. <span
+      class="of-real">Each cell looks up its state (steam, water or one of six kinds of ice) in a table of real
+      water's measured numbers.</span><span class="of-own">Each cell looks up its state (steam, water or ice) in a
+      table of the kernel's own water. That table is laid from walks of the kernel's law of pairs and thirds, and no
+      measured number of water is in it. <span id="sheet-own"></span></span> Heat is run 20 billion times
+      faster than the waves, so that a kilometre of ice forms while you watch.</p>
+    <p class="note">The picture adds no effects of its own. The water, the ice and the steam are drawn where the
+      engine holds them, and nothing moves unless the engine moves it. Water that holds steam is drawn whiter, by how
+      much steam it holds. The glass, the ground and the lamps are a stage for the cube. The tiles on the floor are a
+      ruler: each is 158 m across. Colours are labels: a held face is blue when it is cold and red when it is hot.
+      Ordinary ice is drawn white<span class="of-real">, the ices heavier than water blue, and ice VII, the heaviest,
+      amber, so that you can tell them apart</span>. The real crystals are clear.</p>
+    <p class="note of-own">The zoom goes down through the kernel's own water to its molecules, and the kernel moves
+      those too. They stand at the weight and the temperature of the kernel's cell. Steam too thin for the kernel's
+      box is a published model, and the page says so where it shows it. <span id="air-long"></span></p>
+    <p class="note">Zoom in and the picture goes from the whole cube down to molecules with no cut. Each step
+      in shows 3 times the detail and slows the water's time 9 times: from 20 billion times faster than real time for
+      the whole cube to about a trillion times slower among the molecules.</p>
+    <p class="note">The water is moved by the kernel's flow module (kernel_s5h.wasm). It keeps each cell's mass,
+      energy and push as whole numbers, and its five running sums close to the last unit. The sound keeps its small
+      step, and the slow parts take steps of up to 8 of those. A direction in which the box is alike is held once. The
+      flow is a model the project declares, not a result of the walk, and the page claims no certified result.<span> The middle of the zoom runs the kernel's clock module, and what that clock is told comes from
+      the cube's cells, by this page's own rule.</span></p>
     <div class="row"><span class="grow"></span><button id="ui-info-close" title="Hide the readout">✕ Hide</button></div>
   </section>
 
   <section class="panel" id="hud-dock">
+    <div id="top-row">
+      <div class="seg" id="water-seg" title="Which water is drawn. Both run under the same buttons.">
+        <button data-water="real">Real water</button>
+        <button data-water="own">The kernel's own water</button>
+      </div>
+      <div>
+        <div class="seg" id="pace-seg" title="How many seconds of the cube pass in one second of yours. The engine gives what this device can." style="margin-bottom: 3px">
+          <button data-pace="1">1×</button>
+          <button data-pace="5">5×</button>
+          <button data-pace="20">20×</button>
+          <button data-pace="max" style="flex-grow: 2.6">As fast as it goes</button>
+        </div>
+        <p id="v-pace">Pace: times real time</p>
+      </div>
+    </div>
     <div class="scenes" id="scenes">
       <button data-scene="water">💧 Water</button>
       <button data-scene="freeze">❄ Freeze</button>
@@ -211,7 +334,9 @@
       <button data-scene="ice7">💎 Ice VII</button>
       <button data-scene="sc">⚡ Supercritical</button>
     </div>
-    <p id="scene-say">The pool starts with one small push, so its surface is moving. Pick a scene, or set the heat and the pressure yourself. Drag the cube to look around.</p>
+    <details id="cmp-fold" open><summary>Side by side, now</summary><div id="cmp-here"></div></details>
+    <p id="scene-say">Both pools start with one small push, so their surfaces are moving. Pick a scene, or set the heat and the pressure yourself. Drag the cube to look around.</p>
+    <div id="whose-here"></div>
     <div class="groups">
       <div id="g-heat">
         <h2>Heat <small>comes in and goes out through the cube's faces</small></h2>
@@ -224,7 +349,7 @@
         </div>
         <div class="ctrl">
           <label for="sl-temp" id="l-temp">Faces at</label>
-          <input id="sl-temp" type="range" min="210" max="690" step="1" value="300" />
+          <input id="sl-temp" type="range" min="196" max="640" step="1" value="300" />
           <span class="val" id="v-temp">300 K · 27 °C</span>
         </div>
         <p id="faces-say"></p>
@@ -233,7 +358,7 @@
         <h2>Air and gravity</h2>
         <div class="ctrl" title="How hard the air over the water presses. The engine moves toward the slider at a fifth of a power of ten each second.">
           <label for="sl-press">Pressure</label>
-          <input id="sl-press" type="range" min="-3" max="4.78" step="0.02" value="0" />
+          <input id="sl-press" type="range" min="-3" max="2.84" step="0.02" value="0" />
           <span class="val" id="v-press">1.00 atm</span>
         </div>
         <div class="ctrl">
@@ -270,9 +395,10 @@
           <button data-part="steam">Steam</button>
           <button data-part="air">Air</button>
         </div>
+        <p id="mol-only-real" class="of-own" style="font-size: 12px; color: #b9cedb; margin: 2px 0 6px; line-height: 1.4">The molecules at the zoom's end are the kernel's own water, moved by the kernel on your device. <span id="air-short"></span></p>
         <p id="mol-say">Tap Ice, Water, Steam or Air, or zoom in, to fly from the whole cube down to the molecules. The picture never cuts, and time slows at every step.</p>
-        <div class="ctrl" title="How many seconds of the cube pass in one second of yours. In the zoom it speeds the heat clock up or slows it down. Among the molecules it is picoseconds a second. The engine gives what this device can.">
-          <label for="sl-speed">Time</label>
+        <div class="ctrl zoom-only" title="In the zoom it speeds the heat clock up or slows it down. Among the molecules it is picoseconds a second. The engine gives what this device can.">
+          <label for="sl-speed">Zoom's time</label>
           <input id="sl-speed" type="range" min="0.05" max="10" step="0.05" value="1" />
           <span class="val" id="v-speed">1.00×</span>
         </div>
@@ -295,19 +421,24 @@
   <script type="module">
     /*MODULES*/
     import { createCubeDrawer, createMoleculeDrawer } from "./cube-draw.js";
-    import { molVerdict, startOf, boxWidth, iceName, isFluid, createMolecules } from "./cube-molecules.js";
-    import { startEngine, KERNEL, GRIDS } from "./cube-engine.js";
-    import { SCENES, FRESH_ABOVE, stepDone } from "./cube-scenes.js";
+    import { molVerdict, startOf, boxWidth, iceName, isFluid, createMolecules, AIR_SOLVED, airSays } from "./cube-molecules.js";
+    import { OwnRunner, OWN_KERNEL, LAW, OWN_LIQUID, OWN_DT, ownRange, ownBox } from "./cube-own.js";
+    import { startEngine, KERNEL, GRIDS } from "./beat-side.js";
+    import { scenesOf, GOES_ON, stepDone, sideBySide, missWords, lawWords } from "./own-scenes.js";
+    import WATERS from "./waters.js";
     import * as Z from "./cube-zoom.js";
     /*END MODULES*/
+    const SCENES_OF = scenesOf(WATERS);
 
     const $ = (id) => document.getElementById(id);
     const canvas = $("c"), body = document.body;
     const fail = (msg) => { $("loading").style.display = "none"; $("err").style.display = "grid"; $("err").textContent = msg; };
     const query = new URLSearchParams(location.search);
 
-    // ---- the two panels: closed when the page opens (?ui=1 opens both) ----
-    if (query.get("ui") === "1") body.classList.remove("no-info", "no-dock");
+    // ---- the two panels: the page opens with the controls open and the readout closed (?ui=1 opens both,
+    // ?ui=0 none) ----
+    if (query.get("ui") === "1") body.classList.remove("no-info");
+    if (query.get("ui") === "0") body.classList.add("no-dock");
     $("ui-info-open").addEventListener("click", () => body.classList.toggle("no-info"));
     $("ui-info-close").addEventListener("click", () => body.classList.add("no-info"));
     $("ui-dock-open").addEventListener("click", () => body.classList.remove("no-dock"));
@@ -324,41 +455,74 @@
     let drawer;
     try { drawer = createCubeDrawer(gl); } catch (e) { fail("The cube's picture did not start: " + e.message); throw e; }
 
-    // ---- the sheet of water's phases, then the engine ----
-    const cells = GRIDS.includes(Number(query.get("cells"))) ? Number(query.get("cells")) : 15;
-    const inlineEngine = $("walk-engine-src"), inlineSheet = $("walk-sheet-b64");
-    let sheet;
+    // ---- the page's parts. The page as one file carries each inside itself, gzip in base64 (engine/kernel/live5h/
+    // build_live.mjs). The page on a server asks for the file beside it. ----
+    const textOf = (id) => { const el = $(id); return el ? el.textContent : null; };
+    async function bytesOf(id, file) {
+      if (!$(id)) { const r = await fetch(new URL("./" + file, import.meta.url)); if (!r.ok) throw new Error(file + ": answer " + r.status); return r.arrayBuffer(); }
+      if (typeof DecompressionStream === "undefined") { fail("This browser cannot open the page's packed tables: it has no DecompressionStream. The page opens in Chrome 80, Safari 16.4, Firefox 113 and newer ones."); throw new Error("no DecompressionStream"); }
+      const s = atob($(id).textContent.trim()), b = new Uint8Array(s.length);
+      for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+      return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+    }
+
+    // ---- the two waters: two engines under the same buttons, one of them drawn ----
+    const KINDS = ["own", "real"], cells = GRIDS.includes(Number(query.get("cells"))) ? Number(query.get("cells")) : 15;
+    let waterOn = query.get("water") === "real" ? "real" : "own";
+    // the molecules' verdict. The model's runs of the one fluid are of real water, which is one fluid over 647 K. The
+    // kernel's own water is liquid and steam up to its own critical point, so none of it is shown as that fluid.
+    // Its ice, liquid and steam are moved by the kernel where the kernel's module holds them (own: true). Elsewhere the
+    // model stands in, and `why` says so (cube-own.js, ownRange).
+    const molSays = (part, parts) => {
+      const p = parts && parts[part], r = waterOn === "own" && p && part !== "air" ? ownRange(part, p) : null;
+      if (r && r.ok) return { ok: true, own: true };
+      if (waterOn === "own" && p && isFluid(part, p.T)) return { ok: false, title: "No molecules are shown for this water",
+        why: `The molecule model was checked this hot for real water, which is one fluid over 647 K. The kernel's own water is liquid and steam up to ${WATERS.own.crit[0].toFixed(0)} K. The page shows no molecules for it at ${p.T.toFixed(1)} K.` };
+      const v = molVerdict(part, parts, waterOn === "own"); return r && v.ok ? { ok: true, own: false, why: r.why } : v;
+    };
+    body.classList.toggle("own", waterOn === "own");
+    const errors = { own: null, real: null }, seen = { own: false, real: false }, walks = {};
     try {
-      if (inlineSheet) { const s = atob(inlineSheet.textContent.trim()), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); sheet = b.buffer; }
-      else { const r = await fetch(new URL("./sheet5.bin", import.meta.url)); if (!r.ok) throw new Error("answer " + r.status); sheet = await r.arrayBuffer(); }
-    } catch (e) { fail("The table of water's phases did not load (" + e.message + ")."); throw e; }
-    // the kernel's flow module: the water is its. The engine starts it and hands it the table.
-    const inlineFlow = $("flow-wasm-b64");
-    let kernel;
-    try {
-      if (inlineFlow) { const s = atob(inlineFlow.textContent.trim()), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); kernel = b.buffer; }
-      else { const r = await fetch(new URL("./" + KERNEL.file, import.meta.url)); if (!r.ok) throw new Error("answer " + r.status); kernel = await r.arrayBuffer(); }
-      if (kernel.byteLength !== KERNEL.size) throw new Error("it is " + kernel.byteLength + " bytes here, and the repository's is " + KERNEL.size);
-    } catch (e) { fail("The water's engine did not load (" + e.message + ")."); throw e; }
-    let engineError = null, engineSeen = false;
-    const walk = startEngine({
-      sheet, kernel, n: cells, source: inlineEngine ? inlineEngine.textContent : undefined,
-      onFrame: (a, b) => { drawer.upload(a, b); engineSeen = true; $("loading").style.display = "none"; },
-      // before the first picture an error means the engine did not start: this page has no other engine to fall back on
-      onError: (m) => { engineError = m; console.error(m); if (!engineSeen) fail("The water's engine did not start. " + String(m).split("\n")[0]); },
-    });
-    window.__walk = walk;
+      const [kernel, own, real, source] = await Promise.all([bytesOf("kernel-gz", KERNEL.file), bytesOf("sheet-own-gz", WATERS.own.sheet.file), bytesOf("sheet-real-gz", WATERS.real.sheet.file),
+        textOf("engine-src") ?? fetch(new URL("./beat-engine.js", import.meta.url)).then((r) => { if (!r.ok) throw new Error("beat-engine.js: answer " + r.status); return r.text(); })]), sheets = { own, real };
+      // the parts are the ones this page's numbers were read from
+      if (kernel.byteLength !== KERNEL.size) throw new Error("the kernel module here is " + kernel.byteLength + " bytes, and the repository's is " + KERNEL.size);
+      for (const k of KINDS) if (sheets[k].byteLength !== WATERS[k].sheet.bytes) throw new Error("the sheet of " + WATERS[k].name + " here is " + sheets[k].byteLength + " bytes, and its numbers were read from one of " + WATERS[k].sheet.bytes);
+      for (const k of KINDS) walks[k] = startEngine({
+        water: WATERS[k], sheet: sheets[k], kernel, n: cells, source,
+        onFrame: (a, b) => { if (k === waterOn) { drawer.upload(a, b); $("loading").style.display = "none"; } seen[k] = true; },
+        // before the first picture an error means the engine did not start: this page has no other engine to fall
+        // back on
+        onError: (m) => { errors[k] = m; console.error(WATERS[k].name + ": " + m); if (k === waterOn && !seen[k]) fail("The water's engine did not start. " + String(m).split("\n")[0]); },
+      });
+    } catch (e) { fail("The page's parts did not open (" + e.message + ")."); throw e; }
+    let walk = walks[waterOn];
+    window.__walks = walks;
     $("sel-grid").value = String(cells);
 
     const ATM = 101325;
+    // the words on the kernel's own water, from its entry of waters.json: nothing of it is typed here
+    {
+      const W = WATERS.own, pm = (x, e, u) => `${Math.round(x)} ${u}, give or take ${e >= 1 ? Math.round(e) : e.toPrecision(1)}`;
+      $("whose-own").textContent = lawWords(W)
+        + missWords(WATERS) + (W.melt !== undefined ? ` The kernel gives its boiling point as ${pm(W.boil, W.errors.boil, "K")}, and its melting point as ${pm(W.melt, W.errors.melt, "K")}.` : ` Its ice melts at ${W.tlo} K or lower.`);
+      for (const r of sideBySide(WATERS)) { const tr = document.createElement("tr"), th = document.createElement("th"); th.scope = "row"; th.textContent = r.name; tr.append(th); for (const k of ["real", "own", "off"]) { const td = document.createElement("td"); td.textContent = r[k]; tr.append(td); } $("side-rows").append(tr); }
+      $("sheet-own").textContent = `It ends at ${W.sheet.span[0]} K, ${W.sheet.span[1]} K and ${Math.round(W.sheet.span[2] / ATM)} atm.`;
+    }
     // The cube's own numbers come with each of the engine's pictures. Before the first picture: the start state.
     const START = { time: 0, n: cells, p: ATM, pSet: ATM, tMean: 300, tMin: 300, tMax: 300, mass: 0, left: 1, ice: 0, vapour: 0, rhoIce: 0, iceKind: 0, steamVol: 0, liquid: 1,
-      tBoil: 373.13, tMelt: 273.15, rate: 0, asked: 0, gap: 0, ledgers: [0, 0, 0, 0, 0], off: 0, isoFail: 0, bad: 0, neg: 0, pools: 0, guards: 0, guardHeat: 0, supercrit: false, dx: 0, dz: 0, failed: false, bubbles: 0, lidRate: 0, faces: null, heatRate: 0, parts: null };
+      tBoil: NaN, tMelt: NaN, boilSet: NaN, meltSet: NaN, rhoLiq: 0, rhoVap: 0, rate: 0, asked: 0, gap: 0, ledgers: [0, 0, 0, 0, 0], off: 0, isoFail: 0, bad: 0, neg: 0, pools: 0, guards: 0, guardHeat: 0, supercrit: false, dx: 0, dz: 0, failed: false, bubbles: 0, lidRate: 0, faces: null, heatRate: 0, parts: null };
     const cubeNow = () => walk.num || START;
 
     const CORNER = { yaw: 0.72, pitch: 0.44 }, ROWS = { yaw: 0, pitch: Math.PI / 2, lens: 6 };   // the page's view, and the view straight down a crystal's rows
-    const state = { yaw: CORNER.yaw, pitch: CORNER.pitch, lens: 1, zoom: 0.2, molPart: null, paused: false, tempK: 300, pressAtm: 1, speed: 1, gravG: 1, tiltX: 0, tiltY: 0, faces: "all", shake: false,
-      scene: null, step: 0, lastMs: performance.now(), fps: 60 };
+    let readMs = 0;   // when the words were last written
+    const state = { yaw: CORNER.yaw, pitch: CORNER.pitch, lens: 1, zoom: 0.2, molPart: null, paused: false, speed: 1, pace: 5, gravG: 1, tiltX: 0, tiltY: 0, shake: false,
+      scene: null, step: { own: 0, real: 0 }, lastMs: performance.now(), fps: 60 };
+
+    // The heat and the air of each cube. A hand on a slider sets both, each inside its own water's limits. A scene
+    // sets each by that cube's own step (live-scenes.js).
+    const heat = { own: { tempK: 300, pressAtm: 1, faces: "all" }, real: { tempK: 300, pressAtm: 1, faces: "all" } }, now = () => heat[waterOn];
+    const HOT = (k) => WATERS[k].thi, COLD = (k) => WATERS[k].tlo, TOP_ATM = (k) => WATERS[k].ptop / ATM, both = (f) => { for (const k of KINDS) f(k, heat[k], walks[k]); };
 
     // ---- the camera: view-projection and its inverse for the raymarcher ----
     const vp = new Float32Array(16), invVP = new Float32Array(16), camPos = [0, 0, 10];
@@ -384,9 +548,11 @@
       out[14]=(a31*b01-a30*b03-a32*b00)*det; out[15]=(a20*b03-a21*b01+a22*b00)*det;
       return true;
     }
-    // the camera looks at (cx, cy, cz) from dist away; the cube is turned about its own middle (cx, cy, pz) by the two tilts
-    // lens: 1 for the page's own view; a larger number is a longer lens from that many times farther off, which shows
-    // the same part of the picture with its near and far sides almost the same size (the view along a crystal's rows)
+    // the camera looks at (cx, cy, cz) from dist away; the cube is turned about its own middle (cx, cy, pz) by the
+    // two tilts
+    // lens: 1 for the page's own view; a larger number is a longer lens from that many times farther off,
+    // which shows the same part of the picture with its near and far sides almost the same size (the view along a
+    // crystal's rows)
     function buildVP(yaw, pitch, dist, cx, cy, cz, aspect, tiltXRad, tiltYRad, pz, lens = 1) {
       dist *= lens;
       const cp = Math.cos(pitch), sp = Math.sin(pitch);
@@ -419,13 +585,14 @@
     // The zoom slider has two parts. Its first fifth moves the camera: from far off to where the cube fills the
     // view. The rest is the zoom itself, one number lam (cube-zoom.js): the picture shows a part of the cube 3^lam
     // times smaller than the cube, around the place the zoom goes to. The camera then stays where it is, and the box
-    // on the screen holds that smaller part. On a tall screen the camera stands farther back, so the box's width fits.
-    const Z_WIN = 0.2, ZOOM_HOME = Z_WIN, DIST_FAR = 34, DIST_HOME = 22.2;
+    // on the screen holds that smaller part. On a tall screen the camera stands farther back, so the box's width
+    // fits.
+    const Z_WIN = 0.2, ZOOM_HOME = Z_WIN, DIST_FAR = 34, DIST_HOME = 24.4;
     const lamOf = (z) => (z <= Z_WIN ? 0 : (z - Z_WIN) / (1 - Z_WIN) * Z.LAM_TOP);
     const zOf = (lam) => Z_WIN + Math.max(0, Math.min(Z.LAM_TOP, lam)) / Z.LAM_TOP * (1 - Z_WIN);
     const camDist = (W, H) => DIST_FAR * Math.pow(DIST_HOME / DIST_FAR, Math.min(state.zoom, Z_WIN) / Z_WIN) * Math.max(1, 1.1 * H / W);
 
-    // ---- the pointer: one finger or the mouse turns the view (or shakes the cube); two fingers or the wheel zoom ----
+    // ---- the pointer: one finger or the mouse turns the view (or shakes the cube); two fingers or the wheel zoom
     const KM_PER_UNIT = 0.15786;   // the cube's 1.5786 km across is 10 units of the picture
     // the slider's place; the picture follows it in the frame loop (zoomStep), never faster than it can show
     function setZoom(z, byHand = true) {
@@ -450,7 +617,7 @@
       }
       if (f.shaking && !zoom.held) {
         const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
-        walk.shove((dx * -sy + dy * -cy) * 0.84, (dx * cy + dy * -sy) * 0.84, -dy * 0.25);
+        both((k, h, w) => w.shove((dx * -sy + dy * -cy) * 0.84, (dx * cy + dy * -sy) * 0.84, -dy * 0.25));
       } else {
         state.yaw -= dx * 0.006;
         state.pitch = Math.max(-1.35, Math.min(1.45, state.pitch + dy * 0.006));
@@ -488,61 +655,94 @@
       none: () => `No face lets heat through. The water keeps the heat it has.`,
     };
     function showHeat() {
-      const t = state.tempK, col = css(plateColour(t)), label = `${t % 1 ? t.toFixed(2) : t} K · ${celsius(t)}`;
+      const t = now().tempK, faces = now().faces, col = css(plateColour(t)), label = `${t % 1 ? t.toFixed(2) : t} K · ${celsius(t)}`;
       $("sl-temp").value = t; $("v-temp").textContent = label;
-      body.style.setProperty("--plate", state.faces === "none" ? "#8fb0c7" : col);
-      $("l-temp").textContent = state.faces === "all" ? "Faces at" : state.faces === "top" ? "Top at" : state.faces === "floor" ? "Floor at" : state.faces === "wall" ? "Wall at" : "Faces at";
-      $("sl-temp").disabled = state.faces === "none";
-      $("faces-say").textContent = FACES_SAY[state.faces](label.replace(" · ", " (") + ")");
-      for (const b of $("faces-seg").children) b.classList.toggle("on", b.dataset.faces === state.faces);
+      body.style.setProperty("--plate", faces === "none" ? "#8fb0c7" : col);
+      $("l-temp").textContent = faces === "all" ? "Faces at" : faces === "top" ? "Top at" : faces === "floor" ? "Floor at" : faces === "wall" ? "Wall at" : "Faces at";
+      $("sl-temp").disabled = faces === "none";
+      $("faces-say").textContent = FACES_SAY[faces](label.replace(" · ", " (") + ")")
+        + (faces !== "none" && WATERS[waterOn].faceRate ? ` In this water a face moves to its temperature by ${WATERS[waterOn].faceRate} K in each second of the cube.` : "");
+      for (const b of $("faces-seg").children) b.classList.toggle("on", b.dataset.faces === faces);
     }
-    const setTemp = (t) => { state.tempK = Math.max(210, Math.min(690, t)); showHeat(); };   // inside the engine's guards at 208 K and 780 K
-    const setFaces = (f) => { state.faces = f; showHeat(); };
-    const setPress = (p) => {
-      state.pressAtm = Math.max(0.001, Math.min(60000, p));   // the sheet's reach: a thousandth of an atmosphere to 60,000
-      $("sl-press").value = Math.log10(state.pressAtm);
-      $("v-press").textContent = `${atmText(state.pressAtm)} atm`;
-    };
+    // the sliders' ends are the drawn water's: its sheet's, less what its guards take (waters.json)
+    function showEnds() {
+      const s = $("sl-temp"), p = $("sl-press"); s.min = COLD(waterOn); s.max = HOT(waterOn);
+      p.max = (Math.floor(50 * Math.log10(TOP_ATM(waterOn))) / 50).toFixed(2);
+    }
+    const setTemp = (t, ks = KINDS) => { for (const k of ks) heat[k].tempK = Math.max(COLD(k), Math.min(HOT(k), t)); showHeat(); };
+    const setFaces = (f, ks = KINDS) => { for (const k of ks) heat[k].faces = f; showHeat(); };
+    const showPress = () => { const p = now().pressAtm; $("sl-press").value = Math.log10(p); $("v-press").textContent = `${atmText(p)} atm`; };
+    const setPress = (p, ks = KINDS) => { for (const k of ks) heat[k].pressAtm = Math.max(0.001, Math.min(TOP_ATM(k), p)); showPress(); };
+    // a hand on the heat or the air ends the scene, and both cubes take what the drawn one has
+    const takeOver = () => { const h = { ...now() }; clearScene(); setFaces(h.faces); setPress(h.pressAtm); setTemp(h.tempK); };
     const setGrav = (g) => { state.gravG = g; $("sl-grav").value = g; $("v-grav").textContent = `${g.toFixed(2)} G`; };
     const setTilt = (x, y) => { state.tiltX = x; state.tiltY = y; $("sl-tx").value = x; $("v-tx").textContent = `${x}°`; $("sl-ty").value = y; $("v-ty").textContent = `${y}°`; };
     // the cube's time is in seconds of the cube a second; the molecules' is in picoseconds a second
     const showSpeed = () => { $("v-speed").textContent = zoom.lam >= zoom.kMol ? `${state.speed.toFixed(2)} ps/s` : `${state.speed.toFixed(2)}×`; };
     const setSpeed = (s) => { state.speed = s; $("sl-speed").value = s; showSpeed(); };
     const clearScene = () => { state.scene = null; for (const b of $("scenes").children) b.classList.remove("on"); };
-    $("sl-temp").addEventListener("input", (e) => { setTemp(Number(e.target.value)); clearScene(); });
-    $("sl-press").addEventListener("input", (e) => { setPress(Math.pow(10, Number(e.target.value))); clearScene(); });
+    $("sl-temp").addEventListener("input", (e) => { const v = Number(e.target.value); takeOver(); setTemp(v); });
+    $("sl-press").addEventListener("input", (e) => { const v = Number(e.target.value); takeOver(); setPress(Math.pow(10, v)); });
     $("sl-grav").addEventListener("input", (e) => setGrav(Number(e.target.value)));
     $("sl-tx").addEventListener("input", (e) => setTilt(Number(e.target.value), state.tiltY));
     $("sl-ty").addEventListener("input", (e) => setTilt(state.tiltX, Number(e.target.value)));
     $("sl-speed").addEventListener("input", (e) => setSpeed(Number(e.target.value)));
     $("sl-zoom").addEventListener("input", (e) => setZoom(Number(e.target.value)));
-    $("faces-seg").addEventListener("click", (e) => { const f = e.target.dataset.faces; if (f) { setFaces(f); clearScene(); } });
+    $("faces-seg").addEventListener("click", (e) => { const f = e.target.dataset.faces; if (f) { takeOver(); setFaces(f); } });
 
-    // A scene is a list of steps of the page's own controls (cube-scenes.js). A step sets which faces are held, their
-    // temperature and, where it has one, the air's pressure. Up to FRESH_ABOVE cells a side the cube walks there from
-    // the state it is in; over that a scene starts from a fresh pool. A step with an end waits until the cube's own
-    // numbers meet it (stepDone), then the next step's controls are set. Moving a control by hand ends the scene.
-    function applyStep(name, i) {
-      const st = SCENES[name].steps[i]; state.scene = name; state.step = i;
-      if (st.p !== undefined) setPress(st.p);
-      state.faces = st.faces; setTemp(st.T);
-      $("scene-say").textContent = (i === 0 && walk.grid > FRESH_ABOVE ? `At ${walk.grid} cells a side each scene starts from a fresh pool. ` : "") + st.say;
+    // ---- the pace: so many seconds of the water a second of yours, or as fast as it goes ----
+    function setPace(x) {
+      state.pace = x; both((k, h, w) => w.pace(x));
+      for (const b of $("pace-seg").children) b.classList.toggle("on", b.dataset.pace === String(x));
+    }
+    $("pace-seg").addEventListener("click", (e) => { const x = e.target.dataset.pace; if (x) setPace(x === "max" ? "max" : Number(x)); });
+
+    // A scene is a list of steps of the page's own controls. A step sets which faces are held, their temperature and,
+    // where it has one, the air's pressure. Each cube plays its own water's list from its own numbers: a step with an
+    // end waits until that cube meets it (stepDone), then the next step's controls are set. Moving a control by hand
+    // ends the scene.
+    let words = "";
+    const say = (text) => { words = text; showWords(); };
+    const showWords = () => { $("scene-say").textContent = state.scene ? SCENES_OF[waterOn][state.scene].steps[state.step[waterOn]].say : words; };
+    function applyStep(k, name, i) {
+      const st = SCENES_OF[k][name].steps[i]; state.scene = name; state.step[k] = i;
+      if (st.p !== undefined) setPress(st.p, [k]);
+      heat[k].faces = st.faces; setTemp(st.T, [k]);
+      showWords();
     }
     function playScene(name) {
-      if (!SCENES[name]) return;
+      if (!SCENES_OF.real[name]) return;
       if (lamOf(state.zoom) > 0 || zoom.lam > 0) { zoom.after = null; zoom.dive = -1; }   // a scene is the cube's: the view flies back out to it
-      if (walk.grid > FRESH_ABOVE) freshPool(0);
-      applyStep(name, 0);
+      if (name !== GOES_ON) freshPool(0);
+      for (const k of KINDS) applyStep(k, name, 0);
       for (const b of $("scenes").children) b.classList.toggle("on", b.dataset.scene === name);
     }
-    // with each picture's numbers: the scene's next step, when this one's end is met
-    function sceneStep(c) {
+    // with each picture's numbers: a cube's next step, when its step's end is met
+    function sceneStep(k) {
       if (!state.scene) return;
-      const steps = SCENES[state.scene].steps;
-      if (state.step + 1 < steps.length && stepDone(steps[state.step], c)) applyStep(state.scene, state.step + 1);
+      const steps = SCENES_OF[k][state.scene].steps, i = state.step[k];
+      if (i + 1 < steps.length && stepDone(steps[i], walks[k].num)) applyStep(k, state.scene, i + 1);
     }
+
+    // ---- the switch: which water is drawn. The other keeps running, so the turn is at once ----
+    function drawWater(k) {
+      if (k === waterOn) return;
+      if (zoomedIn() || zoom.stage !== "none") zoomReset();
+      waterOn = k; walk = walks[k]; body.classList.toggle("own", k === "own");
+      setZoom(Math.min(state.zoom, Z_WIN));
+      both((q, h, w) => w.drawn(q === k));
+      if (walk.last) { drawer.upload(walk.last[0], walk.last[1]); $("loading").style.display = "none"; }
+      showWater(); readMs = -1e9;
+    }
+    function showWater() {
+      for (const b of $("water-seg").children) b.classList.toggle("on", b.dataset.water === waterOn);
+      for (const e of document.querySelectorAll("#cmp [data-of]")) e.classList.toggle("drawn", e.dataset.of === waterOn);
+      showEnds(); showHeat(); showPress(); showWords();
+    }
+    $("water-seg").addEventListener("click", (e) => { const k = e.target.dataset.water; if (k) drawWater(k); });
+
     $("scenes").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) playScene(b.dataset.scene); });
-    $("b-slosh").addEventListener("click", () => walk.shove(24, 16, 6));
+    $("b-slosh").addEventListener("click", () => both((k, h, w) => w.shove(24, 16, 6)));
     $("b-mode").addEventListener("click", () => {
       state.shake = !state.shake;
       $("b-mode").textContent = state.shake ? "✋ Drag shakes: on" : "✋ Drag shakes: off";
@@ -555,15 +755,14 @@
     });
     // a fresh pool at 300 K under 1 atm with every control of the water at its start (the view and the speed stay)
     function freshPool(n) {
-      setTilt(0, 0); setGrav(1); setPress(1); state.faces = "all"; setTemp(300);
-      engineError = null;
-      if (n) walk.setGrid(n, 300); else walk.reset(300);
+      setTilt(0, 0); setGrav(1); setPress(1); setFaces("all"); setTemp(300);
+      both((k, h, w) => { errors[k] = null; if (n) w.setGrid(n, 300); else w.reset(300); });
     }
     function startAgain(n) {
       zoomReset(); setZoom(ZOOM_HOME);   // the cube starts again, so the zoom's own engines are dropped
       setSpeed(1); freshPool(n);
-      clearScene(); $("scene-say").textContent = "A fresh pool at 300 K (27 °C) under 1 atm, given one small push so that its surface moves. Pick a scene, or set the heat and the pressure yourself.";
-      walk.shove(8, 5, 0);
+      clearScene(); say("Two fresh pools at 300 K (27 °C) under 1 atm, each given one small push so that its surface moves. Pick a scene, or set the heat and the pressure yourself.");
+      both((k, h, w) => w.shove(8, 5, 0));
     }
     $("b-reset").addEventListener("click", () => startAgain(0));
     $("sel-grid").addEventListener("change", (e) => startAgain(parseInt(e.target.value, 10) || 15));
@@ -585,9 +784,10 @@
     function readout(c) {
       const livePNow = c.p / ATM, icePct = c.ice * 100, steamPct = c.vapour * 100, steamVolPct = c.steamVol * 100, liquidPct = c.liquid * 100;
       const sinks = c.rhoIce > 1010, iceName = ICE_NAMES[c.iceKind] || "ICE", noG = state.gravG < 0.05;
-      // what the cube holds enough of to see: ice (a fifth of a percent of the mass is a floe), steam above the water, bubbles in it
+      // what the cube holds enough of to see: ice (a fifth of a percent of the mass is a floe), steam above the
+      // water, bubbles in it
       const hasIce = icePct > 0.2, hasSteam = steamVolPct > 0.5, hasLiquid = liquidPct > 1, boiling = c.bubbles > 0.002 || c.lidRate > 1e-5;
-      const stopped = c.failed || engineError;
+      const stopped = c.failed || errors[waterOn], W = WATERS[waterOn], h = now(), own = waterOn === "own";
       const text = stopped ? "ENGINE STOPPED · START AGAIN"
         : c.mass <= 0 ? "STARTING"
         : c.supercrit ? "SUPERCRITICAL FLUID"
@@ -600,15 +800,15 @@
         : noG ? "WATER, NO GRAVITY"
         : "WATER";
       const tone = stopped ? "#ffb0b0" : c.supercrit ? "#d5b4ff" : (sinks && hasIce) ? "#ffd580" : (hasSteam && boiling) ? "#ffb296" : hasIce ? "#e2f7ff" : "#8ee0ff";
-      $("phase-badge").textContent = text; $("ui-info-open").style.setProperty("--tone", tone);
-      $("ui-info-open").title = engineError || "What the cube is doing now. Tap for the numbers.";
+      $("phase-badge").textContent = (own ? "THE KERNEL'S · " : "REAL · ") + text; $("ui-info-open").style.setProperty("--tone", tone);
+      $("ui-info-open").title = errors[waterOn] || "What the cube is doing now. Tap for the numbers.";
       if (c.mass <= 0) return;
       $("s-scale").textContent = `${(c.n * c.dx / 1000).toFixed(2)} × ${(c.n * c.dx / 1000).toFixed(2)} × ${(c.n * c.dz / 1000).toFixed(2)} km · ${Math.round(c.mass / 1e9).toLocaleString("en-US")} Mt of water`;
       $("s-temp").textContent = `${c.tMean.toFixed(1)} K (${celsius(c.tMean)}) on average · ${c.tMin.toFixed(0)} K to ${c.tMax.toFixed(0)} K`;
-      $("s-press").textContent = `${atmText(livePNow)} atm` + (Math.abs(Math.log10(livePNow / state.pressAtm)) > 0.01 ? ` → ${atmText(state.pressAtm)}` : "");
+      $("s-press").textContent = `${atmText(livePNow)} atm` + (Math.abs(Math.log10(livePNow / h.pressAtm)) > 0.01 ? ` → ${atmText(h.pressAtm)}` : "");
       const lines = [];
       if (c.tBoil === c.tBoil) lines.push(`boils at ${Math.round(c.tBoil)} K`);
-      if (c.tMelt === c.tMelt) lines.push(`freezes at ${Math.round(c.tMelt)} K`);
+      if (c.tMelt === c.tMelt) lines.push(own ? `its ice melts at ${Math.round(c.tMelt)} K${W.melt === undefined ? " or lower" : ""}` : `freezes at ${Math.round(c.tMelt)} K`);
       $("s-tboil").textContent = lines.length ? `· at the surface water ${lines.join(", ")}` : "· above the critical pressure: no boiling";
       $("s-metric").textContent = `ice ${icePct.toFixed(icePct < 10 ? 1 : 0)}% · steam ${steamPct.toFixed(steamPct < 1 ? 2 : 1)}% of the mass` + (hasIce ? ` · the ice ${Math.round(c.rhoIce).toLocaleString("en-US")} kg/m³` : "");
       if (c.faces) for (const r of rows) {
@@ -620,12 +820,43 @@
         r.heat.textContent = joules(f.since);
       }
       const led = c.ledgers || [0, 0, 0, 0, 0], closed = led.every((x) => x === 0);
-      $("s-cert").textContent = `${c.n}³ cells of ${c.dx.toFixed(0)} × ${c.dx.toFixed(0)} × ${c.dz.toFixed(0)} m, moved by the kernel's flow module. The kernel keeps five running sums: the mass, the energy and the push along each of three ways. `
+      $("s-cert").textContent = `${c.n}³ cells of ${c.dx.toFixed(0)} × ${c.dx.toFixed(0)} × ${c.dz.toFixed(0)} m, moved by the kernel's flow module, ${c.ticksBeat ? c.ticksBeat.toFixed(1) : "1"} of the sound's steps to a step of the rest. ${c.fold ? "The box is alike along " + ["", "x", "y", "x and y"][c.fold] + ", so the kernel holds one slice of it. " : ""}The kernel keeps five running sums: the mass, the energy and the push along each of three ways. `
         + (closed ? "All five add up to the last unit." : `They are off by ${led.join(", ")} of the kernel's units.`) + ` ${(c.left * 100).toFixed(1)}% of the water is kept.`
         + (c.off > 0 ? ` ${c.off.toLocaleString("en-US")} times a cell's numbers fell outside the table of water, and the kernel left that cell as it was for the tick.` : " No cell has left the table of water.")
-        + (c.guards > 0 ? ` The table ends at 200 K and 800 K, so a cell that passes 208 K or 780 K is held there: ${c.guards.toLocaleString("en-US")} times so far, ${joules(c.guardHeat)}. That heat is counted apart from the faces.` : "");
-      $("s-run").innerHTML = `Running at <b>${c.rate.toFixed(c.rate < 10 ? 1 : 0)}×</b> real time` + (state.speed !== 1 ? ` (asked ${state.speed.toFixed(2)}×)` : "") + ` · <b id="s-fps">${Math.round(state.fps)}</b> pictures a second · ${walk.onPage ? "no worker here: the engine shares the page's thread" : "the engine runs in a worker"} · heat runs ${c.heatRate > 0 ? (c.heatRate / 1e9).toFixed(0) + " billion times" : "0 times"} faster than the waves`;
+        + (c.guards > 0 ? ` The table ends at ${W.sheet.span[0]} K and ${W.sheet.span[1]} K, so a cell that passes ${W.guards[1]} K or ${W.guards[0]} K is held there: ${c.guards.toLocaleString("en-US")} times so far, ${joules(c.guardHeat)}. That heat is counted apart from the faces.` : "");
+      $("s-run").innerHTML = `Running at <b>${c.rate.toFixed(c.rate < 10 ? 1 : 0)}×</b> real time` + (state.pace === "max" ? "" : ` (asked ${state.pace}×)`) + ` · <b id="s-fps">${Math.round(state.fps)}</b> pictures a second · ${walk.onPage ? "no worker here: the engine shares the page's thread" : "the engine runs in a worker"} · heat runs ${c.heatRate > 0 ? (c.heatRate / 1e9).toFixed(0) + " billion times" : "0 times"} faster than the waves`;
     }
+
+    // ---- the two waters side by side, and the pace they reach ----
+    const paceText = (x) => !(x > 0) ? "0" : x < 0.95 ? x.toFixed(2) : x < 9.95 ? x.toFixed(1) : Math.round(x).toLocaleString("en-US");
+    const pct = (x) => (100 * x > 99.95 || 100 * x < 0.05 ? (100 * x).toFixed(0) : 100 * x < 10 || 100 * x > 99 ? (100 * x).toFixed(1) : (100 * x).toFixed(0)) + "%";
+    const weight = (x) => `${x >= 10 ? Math.round(x).toLocaleString("en-US") : x.toPrecision(2)} kg/m³`;
+    const clockText = (s) => s < 600 ? `${s.toFixed(0)} s` : s < 36000 ? `${(s / 60).toFixed(0)} min` : `${(s / 3600).toFixed(0)} h`;
+    const CMP = [
+      ["Temperature", (c) => c.tMax - c.tMin < 1 ? `${c.tMean.toFixed(0)} K` : `${c.tMean.toFixed(0)} K (${c.tMin.toFixed(0)}–${c.tMax.toFixed(0)})`],
+      ["It is", (c) => c.supercrit ? "one fluid" : [["liquid", c.liquid], ["ice", c.ice], ["steam", c.vapour]].filter((x) => x[1] >= 0.0005).sort((a, b) => b[1] - a[1]).map(([n, x]) => `${n} ${pct(x)}`).join(", ") || "none left"],
+      // of the form that most of its mass is in
+      ["Density", (c) => { const [n, x] = [["liquid", c.liquid, c.rhoLiq], ["ice", c.ice, c.rhoIce], ["steam", c.vapour, c.rhoVap]].sort((a, b) => b[1] - a[1]).map((q) => [q[0], q[2]])[0]; return x > 0 ? `${weight(x)}${c.liquid < 0.9995 && !c.supercrit ? ", " + n : ""}` : "–"; }],
+      ["Boils at", (c) => c.boilSet === c.boilSet ? `${Math.round(c.boilSet)} K` : "does not boil"],
+      ["Melts at", (c, k) => c.meltSet === c.meltSet ? `${Math.round(c.meltSet)} K${k === "own" && WATERS.own.melt === undefined ? " or lower" : ""}` : k === "own" ? `under ${WATERS.own.tlo} K` : "–"],
+      ["Its clock", (c) => `${clockText(c.time)}, at ${paceText(c.rate)}×`],
+    ];
+    const cmpCells = CMP.map(([name]) => {
+      const tr = document.createElement("tr"), th = document.createElement("th"); th.scope = "row"; th.textContent = name; tr.append(th);
+      const td = {}; for (const k of ["real", "own"]) { td[k] = document.createElement("td"); td[k].dataset.of = k; td[k].textContent = "…"; tr.append(td[k]); }
+      $("cmp-rows").append(tr); return td;
+    });
+    function showBoth() {
+      for (const k of KINDS) {
+        const c = walks[k].num;
+        CMP.forEach(([, f], i) => { const s = c && c.mass > 0 ? (c.failed || errors[k] ? (i ? "" : "stopped: start again") : f(c, k)) : "…"; if (cmpCells[i][k].textContent !== s) cmpCells[i][k].textContent = s; });
+      }
+      const r = cubeNow().rate, asked = state.pace, short = asked !== "max" && walk.num && cubeNow().time > 3 * asked && r < 0.9 * asked;
+      $("v-pace").textContent = zoom.held || state.paused ? "The clocks stand still" : `Reached now: ${paceText(r)} times real time` + (short ? ", all this device gives" : "");
+    }
+    // the table's place: beside the cube on a wide screen, under the picture on a narrow one, where it folds
+    const wide = window.matchMedia("(min-width: 900px)"), placeCmp = () => { (wide.matches ? $("cmp-side") : $("cmp-here")).append($("cmp")); (wide.matches ? $("cmp-side") : $("whose-here")).append($("whose")); };
+    wide.addEventListener("change", placeCmp); placeCmp();
 
     // ---- the zoom ----
     // One number, zoom.lam, says how far in the picture is: it shows a part of the cube 3^lam times smaller than the
@@ -655,28 +886,38 @@
     // them: the colours are labels (red oxygen, white hydrogen, blue nitrogen, green argon). A grey line joins the
     // atoms of one molecule. A thin blue line is a hydrogen bond the engine found: a hydrogen pointing at the oxygen
     // of another molecule within 30 degrees, the two oxygens closer than 3.5 angstroms.
-    const bytesOf = (id) => { const el = $(id); if (!el) return null; const t = atob(el.textContent.trim()), b = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) b[i] = t.charCodeAt(i); return b.buffer; };
     const ATOM_LOOK = [[0.85, 0.10, 0.07, 0.62], [0.90, 0.92, 0.95, 0.38], [0.16, 0.34, 0.98, 0.62], [0.25, 0.85, 0.50, 0.80]];   // oxygen, hydrogen, nitrogen, argon: colour, radius in angstroms
     const STICK_A = 0.17, HBOND_A = 0.06, HBOND_FAR = 2.7;
-    const textOf = (id) => { const el = $(id); return el ? el.textContent : null; };
     const mol = { host: null, src: null, d: null, kind: "water", ready: false, failed: null, L: 0, box: null, n: 0,
       looks: new Float32Array(4 * 4096), sticks: new Float32Array(6 * 4096), ns: 0, bonds: new Float32Array(6 * 4096), nb: 0, seen: -1 };
-    mol.host = createMolecules({ source: textOf("atoms-src"),
-      liquid: async () => { const b = bytesOf("liquid-b64"); if (b) return b; const r = await fetch(new URL("./water300.bin", import.meta.url)); if (!r.ok) throw new Error("the saved liquid did not load (answer " + r.status + ")"); return r.arrayBuffer(); } });
+    mol.model = createMolecules({ source: textOf("atoms-src"),
+      liquid: () => bytesOf("liquid-gz", "water300.bin") });
+    // the kernel's own water at the zoom's end: the kernel moves it (cube-own.js)
+    mol.own = createMolecules({ source: textOf("own-src"), own: { file: "./cube-own.js", Runner: OwnRunner }, liquid: async () => {
+      const [bytes, law, liquid] = await Promise.all([bytesOf("molecules-gz", OWN_KERNEL.file), bytesOf("own-law-gz", LAW.file), bytesOf("own-liquid-gz", OWN_LIQUID)]);
+      if (bytes.byteLength !== OWN_KERNEL.size || law.byteLength !== LAW.size) throw new Error("the kernel's module or its law here is not the repository's: its size differs");
+      if (window.crypto && crypto.subtle) {
+        const h = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))).map((x) => x.toString(16).padStart(2, "0")).join("");
+        if (h !== OWN_KERNEL.sha256) throw new Error("the kernel's module here is not the repository's: its digest differs");
+      }
+      return { module: await WebAssembly.compile(bytes), law, liquid };
+    } });
+    mol.host = mol.model;
     window.__mol = mol;
+    for (const id of ["air-whose", "air-long"]) $(id).textContent = airSays;
+    $("air-short").textContent = AIR_SOLVED ? "The air's law was solved from the electrons in an outside program and is on trial." : "The air's are a published model."; $("air-borrow").textContent = AIR_SOLVED ? "The zoom borrows an outside program's solves for air, and a published model for thin steam." : "The zoom borrows a published model for air and for thin steam.";
     let molDrawer = null;
     try { molDrawer = createMoleculeDrawer(gl); } catch (e) { fail("The molecules' picture did not start: " + e.message); throw e; }
     const molView = new Float32Array(16);
     const card = (title, text) => {
-      const el = $("mol-card"); if (!title) { el.style.display = "none"; return; }
+      const el = $("mol-card"); document.body.classList.toggle("refused", !!title && zoom.stage === "refused"); if (!title) { el.style.display = "none"; return; }
       el.textContent = ""; const b = document.createElement("b"); b.textContent = title; el.appendChild(b); el.appendChild(document.createTextNode(text)); el.style.display = "block";
     };
     // The kernel's clock: the module the repository's gates check. Its size is checked here, and where the browser
     // can hash, its digest too.
     function loadClock() {
       if (!zoom.clockLoading) zoom.clockLoading = (async () => {
-        let bytes = bytesOf("clock-wasm-b64");
-        if (!bytes) { const r = await fetch(new URL("./" + Z.KERNEL.file, import.meta.url)); if (!r.ok) throw new Error("the kernel's clock did not load (answer " + r.status + ")"); bytes = await r.arrayBuffer(); }
+        const bytes = await bytesOf("clock-gz", Z.KERNEL.file);
         if (bytes.byteLength !== Z.KERNEL.size) throw new Error("the kernel module here is " + bytes.byteLength + " bytes, and the repository's is " + Z.KERNEL.size);
         if (window.crypto && crypto.subtle) {
           const h = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))).map((x) => x.toString(16).padStart(2, "0")).join("");
@@ -690,7 +931,7 @@
     function pickPart(c) {
       if (state.molPart) return state.molPart;
       const order = c.ice > 0.5 ? ["ice", "water", "steam", "air"] : ["water", "ice", "steam", "air"];
-      for (const part of order) if (molVerdict(part, c.parts).ok) return part;
+      for (const part of order) if (molSays(part, c.parts).ok) return part;
       return order[0];
     }
     const zoomedIn = () => zoom.lam > 0 || lamOf(state.zoom) > 0;
@@ -699,7 +940,7 @@
       for (const b of $("mol-seg").children) {
         const part = b.dataset.part;
         b.classList.toggle("on", part === "cube" ? !zoomed : zoomed && zoom.part === part);
-        if (part !== "cube") b.classList.toggle("none", !molVerdict(part, c.parts).ok);
+        if (part !== "cube") b.classList.toggle("none", !molSays(part, c.parts).ok);
       }
       $("mol-say").textContent = !zoomed ? "Tap Ice, Water, Steam or Air, or zoom in, to fly from the whole cube down to the molecules. The picture never cuts, and time slows at every step."
         : zoom.held ? "You are zoomed in, and the cube's clock stands still. Tap Whole cube, or zoom out, to go back."
@@ -707,15 +948,17 @@
     }
     // The cube stands once its clock has stopped: at the first picture the engine sends after the stop (or, if none
     // comes within two seconds, at the last one it sent).
+    const holdClocks = () => { const on = state.paused || zoom.held || document.hidden; both((k, h, w) => w.hold(on)); };
+    document.addEventListener("visibilitychange", holdClocks);   // a page out of sight runs nothing
     const cubeStands = () => { const u = walk.num; return !!(u && u.parts !== undefined && (u.paused || performance.now() - zoom.heldAt > 2000)); };
     function dropMol() {
       if (mol.src || mol.ready) mol.host.stop();
-      mol.src = null; mol.d = null; mol.ready = false; mol.failed = null; mol.seen = -1;
+      mol.src = null; mol.d = null; mol.ready = false; mol.failed = null; mol.seen = -1; mol.why = null; mol.ownOff = null;
     }
     // back under K_HOLD: the clock's mesh and the molecules are dropped, and the cube goes on from where it stood
     function release() {
       zoom.token++; dropMol(); zoom.mesh = null; zoom.edge = null; zoom.verdict = null; zoom.err = null; zoom.led = null; zoom.rate = 0; zoom.owed = 0; zoom.src = null;
-      if (zoom.held) { walk.hold(false); zoom.held = false; }
+      zoom.held = false;   // the frame lets both clocks go again
     }
     function zoomReset() {
       release(); zoom.stage = "none"; zoom.focus = null; zoom.cells = null; zoom.parts = null; zoom.part = null; zoom.a = null; zoom.lam = 0; zoom.dive = 0; zoom.after = null;
@@ -736,7 +979,7 @@
         if (!(want > 0) || !c.parts) return;
         const part = pickPart(c); zoom.part = part;
         if (!c.parts[part]) {                                  // no ice, or no liquid water, in the cube now
-          zoom.verdict = molVerdict(part, c.parts); zoom.stage = "refused"; zoom.until = performance.now() + 5000; zoom.dive = 0; setZoom(ZOOM_HOME, false); return;
+          zoom.verdict = molSays(part, c.parts); zoom.stage = "refused"; zoom.until = performance.now() + 5000; zoom.dive = 0; setZoom(ZOOM_HOME, false); return;
         }
         zoom.stage = "focus"; const token = ++zoom.token, parts = c.parts;
         walk.cells().then((cells) => {
@@ -747,18 +990,18 @@
         return;
       }
       if (st === "refused" && !zoom.focus && performance.now() > zoom.until) { zoomReset(); return; }
-      if (st === "fly" && Math.max(want, zoom.lam) >= K_HOLD) { walk.hold(true); zoom.held = true; zoom.heldAt = performance.now(); zoom.stage = "holding"; return; }
+      if (st === "fly" && Math.max(want, zoom.lam) >= K_HOLD) { zoom.held = true; holdClocks(); zoom.heldAt = performance.now(); zoom.stage = "holding"; return; }
       if (st === "holding" && cubeStands()) {
         zoom.stage = "cells"; const token = ++zoom.token, part = zoom.part;
         walk.cells().then((cells) => {
           if (token !== zoom.token) return;
           const parts = cubeNow().parts || zoom.parts, f = parts[part] ? Z.pickFocus(cells, part, parts) : null;
-          if (!f) { zoom.verdict = molVerdict(part, parts); zoom.stage = "refused"; return; }
-          const src = sourceOf(cells, f, parts), v = molVerdict(part, { [part]: src });
+          if (!f) { zoom.verdict = molSays(part, parts); zoom.stage = "refused"; return; }
+          const src = sourceOf(cells, f, parts), v = molSays(part, { [part]: src });
           zoom.cells = cells; zoom.parts = parts; zoom.focus = f; zoom.a = f.address; zoom.src = src;
           if (!v.ok) { zoom.verdict = v; zoom.stage = "refused"; return; }
           // the molecules' box here says where their gate is, and with it how fine the clock goes on this dive
-          zoom.boxA = boxWidth(startOf(part, src)); zoom.kMol = Z.molGate(zoom.boxA); zoom.fMin = Z.fMinFor(zoom.kMol);
+          zoom.boxA = widthOf(startOf(part, src)); zoom.kMol = Z.molGate(zoom.boxA); zoom.fMin = Z.fMinFor(zoom.kMol);
           const law = Z.lawFor(cells, f.cell[2]);
           zoom.stage = "clock";
           loadClock().then((X) => {
@@ -781,6 +1024,8 @@
     // cell is all ice, water where it is all liquid, and the dive's own part where it holds the ice's edge, at that
     // cell's temperature and the density the cube's cell gives that phase. On a dive to steam or air: that gas, at
     // that cell's temperature.
+    // the widest box a start can have: the kernel's, or the model's, which stands in where the kernel's does not start
+    const widthOf = (d) => Math.max(boxWidth(d), ...(waterOn === "own" && d.phase !== "air" && ownBox(d) || [0]));
     function startMol() {
       const m = zoom.mesh, fc = m.focusCell, cells = zoom.cells, parts = zoom.parts, s0 = zoom.src, gas = zoom.part === "steam" || zoom.part === "air";
       const kind = Z.molKind(zoom.part, m.ice[fc]), ci = (s0.cell[2] * s0.n + s0.cell[1]) * s0.n + s0.cell[0];
@@ -790,19 +1035,23 @@
         let rho = kind === "ice" ? cells.RI[ci] : cells.RL[ci]; if (!(rho > 0) && parts[kind]) rho = parts[kind].rho;
         src = { T: m.temp[fc], rho, kind: kind === "ice" ? (cells.ICE[ci] > 1 ? cells.ICE[ci] : cells.iceZ[s0.cell[2]] || 2) : 1, p: s0.p, cell: s0.cell, n: s0.n, share: m.ice[fc] };
       }
-      const v = gas || src.rho > 0 ? molVerdict(kind, { [kind]: src }) : { ok: false, title: "No molecules are shown here", why: "The cube's cell gives no weight for this " + (kind === "ice" ? "ice" : "water") + "." };
+      const v = gas || src.rho > 0 ? molSays(kind, { [kind]: src }) : { ok: false, title: "No molecules are shown here", why: "The cube's cell gives no weight for this " + (kind === "ice" ? "ice" : "water") + "." };
       if (!v.ok) { mol.failed = v; return; }
-      const d = startOf(kind, src);
-      mol.src = src; mol.d = d; mol.kind = kind; mol.ready = false; mol.seen = -1; mol.L = boxWidth(d); mol.box = null; mol.n = 0;
+      const d = startOf(kind, src), own = !!v.own && !mol.ownOff; mol.host.stop(); mol.host = own ? mol.own : mol.model;
+      mol.why = own || waterOn !== "own" || kind === "air" ? null : mol.ownOff || v.why;
+      mol.src = src; mol.d = d; mol.kind = kind; mol.ready = false; mol.seen = -1; mol.L = own ? Math.max(...ownBox(d)) : boxWidth(d); mol.box = null; mol.n = 0;
       mol.host.start(d).then((info) => {
         if (mol.src !== src) return;
         mol.n = info.atoms; mol.box = info.box; mol.L = Math.max(...info.box);
         for (let i = 0; i < info.atoms; i++) mol.looks.set(ATOM_LOOK[info.el[i]], 4 * i);
         molDrawer.setLooks(mol.looks, info.atoms);
-      }, (e) => { if (mol.src === src) { mol.src = null; mol.failed = { ok: false, title: "The molecules did not start", why: String((e && e.message) || e) }; } });
+      }, (e) => { if (mol.src !== src) return; mol.src = null; if (own) { ownStops(e); return; } mol.failed = { ok: false, title: "The molecules did not start", why: String((e && e.message) || e) }; });
     }
+    // the kernel's molecules did not start, or stopped: the model stands in at the next picture, and the page says why
+    function ownStops(e) { mol.ownOff = "The kernel stopped here: " + String((e && e.message) || e).replace(/\.$/, "") + "."; mol.src = null; mol.ready = false; }
     // the lines of the molecules' picture, from where the atoms are now: each molecule's own bonds, and the hydrogen
-    // bonds the engine found last (a line is drawn while its hydrogen is still within HBOND_FAR angstroms of the oxygen)
+    // bonds the engine found last (a line is drawn while its hydrogen is still within HBOND_FAR angstroms of the
+    // oxygen)
     function readMol() {
       const h = mol.host, P = h.pos, info = h.info; if (!P || !info) return;
       const S = info.sticks, A = mol.sticks; let n = 0;
@@ -817,7 +1066,8 @@
       mol.nb = m;
     }
 
-    // one frame of the zoom: the page's own flight, the stages and gates, the clock's mesh and its ticks, the molecules
+    // one frame of the zoom: the page's own flight, the stages and gates, the clock's mesh and its ticks, the
+    // molecules
     function zoomStep(dt, dtClock, c) {
       let want = lamOf(state.zoom);
       // the page's own flight moves the slider: in at DIVE_IN steps a second, waiting at a gate; out at DIVE_OUT
@@ -869,7 +1119,8 @@
       if (mol.src) {
         H.setRate(state.speed, state.paused || (mol.ready && zoom.lam < kM));       // they wait while the picture is not at them
         H.tick(dtClock);
-        if (H.error && !mol.failed) { const why = H.error; dropMol(); mol.failed = { ok: false, title: "The molecules stopped", why }; }
+        if (H.error && !mol.failed && H === mol.own) { const e = H.error; H.stop(); ownStops(e); }
+        else if (H.error && !mol.failed) { const why = H.error; dropMol(); mol.failed = { ok: false, title: "The molecules stopped", why }; }
         else if (H.info && H.read && H.pos && mol.box) {
           if (!mol.ready && H.read.settle <= 0) mol.ready = true;
           if (mol.ready && H.frames !== mol.seen) { mol.seen = H.frames; readMol(); }
@@ -879,7 +1130,7 @@
       // a card says why the zoom waits or stops
       let ct = null; const st = zoom.stage;
       if (st === "refused" && zoom.verdict && !zoom.focus) ct = [zoom.verdict.title, zoom.verdict.why];
-      else if (st === "refused" && zoom.verdict && want > Z.K_MESH - 0.02) ct = ["The zoom stops at 58 m here", "Closer in, the kernel's heat clock and then a model of molecules draw the picture. The page goes on only where a run has checked that model. " + zoom.verdict.title + ". " + zoom.verdict.why];
+      else if (st === "refused" && zoom.verdict && want > Z.K_MESH - 0.02) ct = ["The zoom stops at 58 m here", "Closer in, the kernel's heat clock and then molecules draw the picture. The page goes on only where a run has checked the molecules. " + zoom.verdict.title + ". " + zoom.verdict.why];
       else if (st === "failed" && want > Z.K_MESH - 0.02) ct = ["The kernel's heat clock did not start", zoom.err || ""];
       else if (mol.failed && want > kM - 0.02) ct = [mol.failed.title, mol.failed.why];
       else if (st === "mesh" && !mol.ready && zoom.lam >= kM - 1e-6 && want > kM) { const r = H.read, info = H.info;
@@ -921,8 +1172,8 @@
         const wc = Z.windowInCells(a, w, m.f), t = lam - Math.floor(lam);
         voxLo = wc.lo.map((x) => x - 0.5); voxSize = wc.size; gridLo = wc.lo; gridSize = wc.size;
         // A wall of this level only comes in over the first part of a step and stays faint. A wall that is also one
-        // of the level above grows stronger through the step. When the mesh is placed one level finer each wall is one
-        // level higher than it was, and is drawn as it was a moment before: the lines do not jump.
+        // of the level above grows stronger through the step. When the mesh is placed one level finer each wall is
+        // one level higher than it was, and is drawn as it was a moment before: the lines do not jump.
         gridLook = [smooth(Z.K_MESH, Z.K_MESH + 0.3, lam), lam < kM ? 0.4 * smooth(0, 0.3, t) : 0.4, lam < kM ? 0.4 + 0.6 * t : 1, 1];
       } else {
         voxLo = inCube.lo.map((x) => x * 63); voxSize = inCube.size.map((x) => x * 63);
@@ -931,9 +1182,9 @@
       // the held faces as the engine has them (before its first picture: as the controls ask), on the sides of the
       // window that are the cube's own
       for (let s = 0; s < 6; s++) {
-        const f = c.faces ? c.faces[s] : { kind: HELD[state.faces][s], T: state.tempK }, col = plateColour(f.T || state.tempK);
+        const f = c.faces ? c.faces[s] : { kind: HELD[now().faces][s], T: now().tempK }, col = plateColour(f.T || now().tempK);
         plates[4 * s] = col[0]; plates[4 * s + 1] = col[1]; plates[4 * s + 2] = col[2];
-        plates[4 * s + 3] = f.kind === 1 && sides[s] ? 0.10 + 0.52 * Math.min(1, Math.abs((f.T || state.tempK) - 300) / 60) : 0;   // strong when far from room temperature, faint when mild
+        plates[4 * s + 3] = f.kind === 1 && sides[s] ? 0.10 + 0.52 * Math.min(1, Math.abs((f.T || now().tempK) - 300) / 60) : 0;   // strong when far from room temperature, faint when mild
       }
       fade[3] = molOn ? smooth(kM, kM + 0.7, lam) : 0;
       drawer.render(W, H, invVP, camPos, { rhoIce: (!cellsOn || m.law !== Z.WATER) && c.rhoIce > 0 ? c.rhoIce / 1000 : 0.917, supercrit: !cellsOn && c.supercrit, plates, cells: cellsOn,
@@ -957,7 +1208,8 @@
     }
 
     // ---- the zoom's words ----
-    // the strip's ruler: from the cube's width at the left to a nanometre at the right, a tenfold step every equal width
+    // the strip's ruler: from the cube's width at the left to a nanometre at the right, a tenfold step every equal
+    // width
     const RULER = [[1000, "1 km"], [1, "1 m"], [1e-3, "1 mm"], [1e-6, "1 µm"], [1e-9, "1 nm"]];
     const rulerAt = (m) => 4 + 92 * Math.max(0, Math.min(1, Math.log10(Z.CUBE_W / m) / Math.log10(Z.CUBE_W / 1e-9)));
     for (const [m, label] of RULER) { const i = document.createElement("i"), t = document.createElement("span"); i.style.left = t.style.left = rulerAt(m) + "%"; t.textContent = label; $("z-ruler").append(i, t); }
@@ -976,15 +1228,16 @@
       const what = mol.src ? kindName(mol.kind, mol.src) : "", fluid = !!mol.src && isFluid(mol.kind, mol.src.T), fluidAt = !!zoom.src && isFluid(zoom.part, zoom.src.T);
       $("z-size").textContent = `${wide} wide`; rulerDot.style.left = rulerAt(wm[0]) + "%";
       const shown = cellsOn && zoom.rate > 0 ? zoom.rate * Z.tickSeconds(f, law) : 0, ps = molOn ? H.read.rate : 0;
-      $("z-eng").textContent = molOn && fade[3] > 0.5 ? `${H.info.molecules} molecules of ${what} · every atom`
+      $("z-eng").textContent = molOn && fade[3] > 0.5 ? `${H.info.molecules} molecules of ${what} · moved by ${H.info.own ? "the kernel" : mol.kind === "air" && AIR_SOLVED ? "a law on trial" : "a model"}`
         : cellsOn ? `The kernel's heat clock · level ${f} · cells ${Z.lengthText(Z.edge(f))} wide`
         : `The cube's own engine · cells ${c.dx ? c.dx.toFixed(0) : "—"} m wide`;
       $("z-time").textContent = molOn ? (state.paused ? "Paused" : ps > 0 ? `One second shows ${ps.toFixed(ps < 1 ? 2 : 1)} picoseconds` : "One second shows under a picosecond")
         : cellsOn ? (state.paused ? "Paused" : shown > 0 ? `One second shows ${Z.timeText(shown)}` : `One second shows ${Z.timeText(Z.secondsASecond(f, law) * state.speed)}`)
-        : zoom.held ? "The cube's clock stands still" : "The cube is running: heat 20 billion times faster than real";
+        : zoom.held ? "The cube's clock stands still" : "The cubes are running: heat 20 billion times faster than real";
       // the readout
       const fo = zoom.focus, spot = fo ? `column ${fo.cell[0] + 1}, row ${fo.cell[1] + 1}, layer ${fo.cell[2] + 1} of ${c.n} from the floor` : "";
-      // the ice's edge in the clock's view: inside it, or on one of its faces (a line of the mesh), where no finer view reaches across
+      // the ice's edge in the clock's view: inside it, or on one of its faces (a line of the mesh), where no finer
+      // view reaches across
       const atEdge = zoom.part === "ice" && !!fo && fo.edge, beside = atEdge && !!m && lam >= Z.K_MESH && zoom.edge !== "in" && zoom.edge !== null;
       const faceName = zoom.edge === -3 ? "the bottom face" : zoom.edge === 3 ? "the top face" : "a side face", which = fo && fo.up ? "upper" : "lower";
       const place = zoom.part === "ice" ? (atEdge ? (beside ? `the ice next to its ${which} edge` : `the ${which} edge of the ice`) : "the ice") : fluidAt ? "the supercritical water" : zoom.part === "steam" ? "the steam" : zoom.part === "air" ? "the air over the water" : "the liquid water";
@@ -1016,11 +1269,11 @@
         const s = mol.src, r = H.read, info = H.info, N = info.molecules, kind = mol.kind, nm = (x) => (x / 10).toFixed(x >= 100 ? 1 : 2), num = (x) => Math.round(x).toLocaleString("en-US");
         const boxText = Math.max(...info.box) - Math.min(...info.box) < 0.02 * info.box[0] ? `${nm(info.box[0])} nm wide` : `${nm(info.box[0])} by ${nm(info.box[1])} by ${nm(info.box[2])} nm`;
         const cellText = `the heat clock's ${zoom.fMin === Z.F_MIN ? "finest " : ""}cell at the middle of the view. That cell is ${Z.lengthText(Z.edge(zoom.fMin))} wide and at ${s.T.toFixed(1)} K (${celsius(s.T)})`;
-        $("phase-badge").textContent = `MOLECULES OF ${what.toUpperCase()}` + (state.paused ? " · PAUSED" : ps > 0 ? ` · ${ps.toFixed(ps < 1 ? 2 : 1)} ps A SECOND` : "");
+        $("phase-badge").textContent = `MOLECULES OF ${what.toUpperCase()}` + (state.paused ? " · PAUSED" : ps > 0 ? ` · ${ps.toFixed(ps < 1 ? 2 : 1)} ${what.length > 13 && innerWidth < 520 ? "ps/s" : "ps A SECOND"}` : "");
         $("ui-info-open").style.setProperty("--tone", kind === "ice" ? "#e2f7ff" : fluid ? "#d5b4ff" : kind === "water" ? "#8ee0ff" : "#f1f5f8");
         if (kind === "air") {
           const [nw, nn, no, na] = info.counts;
-          $("m-what").textContent = `${N} molecules of air in a box ${boxText}: ${nn} nitrogen, ${no} oxygen, ${na} argon and ${nw} water. Every atom is drawn: blue nitrogen, red oxygen, green argon, white hydrogen. The cube's engine keeps the air as a pressure and nothing more (${atmText(s.p / ATM)} atm). The rest is this page's rule: dry air's usual mix, as much water vapour as air holds after it has stood over water at ${s.T.toFixed(1)} K (${celsius(s.T)}), and as many molecules in each bit of room as an ideal gas has. That temperature is the one the heat clock's cell at the middle of the view holds: a place with no water is given the temperature of the water under it.`;
+          $("m-what").textContent = `${N} molecules of air in a box ${boxText}: ${nn} nitrogen, ${no} oxygen, ${na} argon and ${nw} water. Every atom is drawn: blue nitrogen, red oxygen, green argon, white hydrogen. The cube's engine keeps the air as a pressure and nothing more (${atmText(s.p / ATM)} atm). The rest is this page's rule: dry air's usual mix, as much water vapour as air holds after it has stood over water at ${s.T.toFixed(1)} K (${celsius(s.T)}), and as many molecules in each bit of room as an ideal gas has. That temperature is the one the heat clock's cell at the middle of the view holds: a place with no water is given the temperature of the water under it. ${airSays}`;
         } else if (fluid) {
           $("m-what").textContent = `${N} molecules of supercritical water in a box ${boxText}. Every atom is drawn: ${N} red oxygens and ${2 * N} white hydrogens. They stand for the fluid in ${cellText}. Over 647 K and 218 atm water and steam are one fluid: it has no surface and does not boil. The cube's cell around it (${spot}) is under ${atmText(s.p / ATM)} atm, and its fluid weighs ${s.rho >= 10 ? num(s.rho) : s.rho.toPrecision(2)} kg/m³. The molecules are run at that temperature and that weight.`;
         } else if (kind === "steam") {
@@ -1029,6 +1282,10 @@
           $("m-what").textContent = `${N} molecules of ${what} in a box ${boxText}. Every atom is drawn: ${N} red oxygens and ${2 * N} white hydrogens. They stand for the ${kind === "ice" ? "ice" : "water"} in ${cellText}`
             + (s.share > 0.001 && s.share < 0.999 ? `, and ${(100 * s.share).toFixed(0)}% of it is ice` : "") + `. The cube's cell around it (${spot}) is under ${atmText(s.p / ATM)} atm, and its ${kind === "ice" ? "ice" : "water"} weighs ${num(s.rho)} kg/m³. The molecules are run at that temperature and that weight.`;
         }
+        const own = !!info.own;
+        if (own) $("m-what").textContent += ` These molecules are the kernel's own water. The kernel moves them, with its module ${OWN_KERNEL.file} and the law its water was made from. What leaves one of the four sides comes in at the other. One soft wall stands under the box and one over it.`
+          + (kind === "steam" ? "" : ` ${r.settle > 0 || !(r.rho > 0) ? "" : `The ${kind === "ice" ? "ice" : "middle of the water"} in the box weighs ${num(r.rho)} kg/m³, and the cell's weighs ${num(s.rho)}. `}The kernel's table of its water was made with every atom spread out a little, as real atoms are. Here each atom stands at one place, which is half the work, and that packs the water a little tighter.`);
+        else if (waterOn === "own" && kind !== "air") $("m-what").textContent += ` These molecules are TIP4P/2005, a published model of real water, at the weight and the temperature of the kernel's cell. They are not the kernel's own water. ${mol.why || ""}`;
         const tail = ` Their own temperature now: ${r.T.toFixed(0)} K (so few molecules swing some kelvins around the cell's). Time shown so far: ${r.time.toFixed(r.time < 10 ? 2 : 1)} ps.`;
         if (kind === "ice") {
           const lost = r.turned > 0.05 * 2 * N;
@@ -1044,7 +1301,7 @@
         }
         if (ps > 0) {
           const slow = 1e12 / ps, years = slow / 3.156e7, asked = state.speed;
-          $("m-clock").textContent = `One second on your screen is ${ps.toFixed(2)} picoseconds here` + (Math.abs(ps - asked) > 0.15 * asked ? ` (asked ${asked.toFixed(2)}; this device gives ${ps.toFixed(2)})` : "") + `. Time runs ${bigCount(slow)} times slower than real time. At this pace one second of the cube would take ${Number(years.toPrecision(2)).toLocaleString("en-US")} years to watch. The model of water is TIP4P/2005` + (kind === "air" ? ", and the air's is the one of Martin-Calvo and co-workers" : "") + `: each molecule is stiff, and they move by Newton's law in steps of 2 femtoseconds.`;
+          $("m-clock").textContent = `One second on your screen is ${ps.toFixed(2)} picoseconds here` + (Math.abs(ps - asked) > 0.15 * asked ? ` (asked ${asked.toFixed(2)}; this device gives ${ps.toFixed(2)})` : "") + `. Time runs ${bigCount(slow)} times slower than real time. At this pace one second of the cube would take ${Number(years.toPrecision(2)).toLocaleString("en-US")} years to watch. ` + (own ? `The kernel gives this pace on your device, and a faster device gives a faster one. Each molecule is stiff, and they move by Newton's law in steps of ${1000 * OWN_DT} femtoseconds.` : `The model of water is TIP4P/2005` + (kind === "air" ? AIR_SOLVED ? ", and the air's law was solved from the electrons" : ", and the air's is the one of Martin-Calvo and co-workers" : "") + `: each molecule is stiff, and they move by Newton's law in steps of 2 femtoseconds.`);
         } else $("m-clock").textContent = state.paused ? "Paused." : "";
       } else if (cellsOn) {
         $("phase-badge").textContent = `KERNEL HEAT CLOCK · ${wide} WIDE` + (state.paused ? " · PAUSED" : "");
@@ -1053,36 +1310,39 @@
     }
 
     // ---- one picture ----
-    let readMs = 0;
-    function frame(now) {
-      const dt = Math.min(0.05, Math.max(0.001, (now - state.lastMs) / 1000));
-      // the zoom flies by the wall clock too (a fifth of a second a picture at most), so that a slow device flies as far in a second
-      const dtFly = Math.min(0.2, Math.max(0.001, (now - state.lastMs) / 1000));
-      // the engine is asked for the clock's own time, also when pictures come slowly (a second at most, after a hidden tab)
-      const dtClock = Math.min(1.0, Math.max(0.001, (now - state.lastMs) / 1000));
-      state.lastMs = now; state.fps = 0.9 * state.fps + 0.1 / dt;
+    function frame(at) {
+      const dt = Math.min(0.05, Math.max(0.001, (at - state.lastMs) / 1000));
+      // the zoom flies by the wall clock too (a fifth of a second a picture at most), so that a slow device flies as
+      // far in a second
+      const dtFly = Math.min(0.2, Math.max(0.001, (at - state.lastMs) / 1000));
+      // the zoom's clock is asked for the clock's own time, also when pictures come slowly (a second at most)
+      const dtClock = Math.min(1.0, Math.max(0.001, (at - state.lastMs) / 1000));
+      state.lastMs = at; state.fps = 0.9 * state.fps + 0.1 / dt;
       const c = cubeNow();
-      walk.set({ tempK: state.tempK, pressAtm: state.pressAtm, gravG: state.gravG, tiltXDeg: state.tiltX, tiltYDeg: state.tiltY, faces: state.faces });
+      both((k, h, w) => w.set({ tempK: h.tempK, pressAtm: h.pressAtm, gravG: state.gravG, tiltXDeg: state.tiltX, tiltYDeg: state.tiltY, faces: h.faces }));
       zoomStep(dtFly, dtClock, c);
-      // closer than 175 m the cube's clock stands still: at the zoom's pace a second of the cube would take years
-      if (!state.paused && !zoom.held) walk.add(dtClock * state.speed);
+      // closer than 175 m the cubes' clocks stand still: at the zoom's pace a second of the cube would take years
+      holdClocks();
       // a scene's next step, read from numbers that are of the pool the page last asked for
-      if (walk.current && c.mass > 0) sceneStep(c);
+      both((k, h, w) => { if (w.current && w.num.mass > 0) sceneStep(k); });
 
       const W = Math.max(1, (canvas.clientWidth * DPR) | 0), H = Math.max(1, (canvas.clientHeight * DPR) | 0);
       if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
-      // along the rows the picture's square top faces the eye, and it is brought as near as lets it fill the narrower side of the screen
+      // along the rows the picture's square top faces the eye, and it is brought as near as lets it fill the narrower
+      // side of the screen
       const dist = state.lens > 1 ? 6.2 / (Math.tan(21 * Math.PI / 180) * Math.min(1, W / H)) : camDist(W, H);
       buildVP(state.yaw, state.pitch, dist, 0, 0, 4.6, W / H, state.tiltX * Math.PI / 180, state.tiltY * Math.PI / 180, 5.0, state.lens);
       invertMat4(vp, invVP);
       const w = drawPicture(W, H, c);
-      if (now - readMs > 110) { readMs = now; readout(c); zoomReadout(c, w); showMolSeg(c); }
+      if (at - readMs > 110) { readMs = at; readout(c); zoomReadout(c, w); showMolSeg(c); showBoth(); }
       requestAnimationFrame(frame);
     }
 
-    setZoom(state.zoom, false); setPress(1); setGrav(1); setTilt(0, 0); setSpeed(1); showHeat();
-    walk.shove(8, 5, 0);   // the cube starts with a small push, so the first view has a moving surface (the page says so)
-    if (SCENES[query.get("scene")]) playScene(query.get("scene"));
+    say($("scene-say").textContent.trim());
+    setZoom(state.zoom, false); showWater(); setGrav(1); setTilt(0, 0); setSpeed(1);
+    setPace(["1", "5", "20"].includes(query.get("pace")) ? Number(query.get("pace")) : query.get("pace") === "max" ? "max" : 5);
+    both((k, h, w) => { w.drawn(k === waterOn); w.shove(8, 5, 0); });   // both start with a small push, so the first view has a moving surface (the page says so)
+    if (SCENES_OF.real[query.get("scene")]) playScene(query.get("scene"));
     requestAnimationFrame(frame);
   </script>
 </body>

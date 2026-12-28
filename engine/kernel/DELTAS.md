@@ -1,15 +1,15 @@
 # The cube on the kernel's own water beside real water: each difference, and the wire that closes it
 
-One engine runs the cube on seven sheets of water's phases. One is laid from published water, and the page's cube
-stands on it. Six are laid from walks of the kernel's own molecules. The final law (`S5A_RESULTS.md`) has one, read
-from walks with the nuclei's width in them (`S5E_RESULTS.md`), `water_runs/sheet/final`. Law 7, the fine law
-(`S5S_RESULTS.md`), has two: its classical walk's (`S5V_RESULTS.md`), and the same with the nuclei's motion counted
-(`COUNTED_RESULTS.md`). Both are its whole pass, `s5s_runs/`. All three are green in the sheet's gate. Three older
-ones are trials. Law 3 holds pairs of waters alone (`S5Y_RESULTS.md`), law 4 holds what a third water adds as well
-(`S5Z_RESULTS.md`), and law 5 joins the wider space, the charges' reach and more solved places (`S5J_RESULTS.md`);
-`cube_trials/deltas.json` and `cube_trials/deltas5.json` hold their numbers. A sixth law, in which the whole liquid
-answers (`S5U_RESULTS.md`), has no sheet. Laws 3 and 4 ran on `kernel_s5f.wasm`, law 5 on `kernel_s5v.wasm`, law 7 on
-`kernel_s5h.wasm`. The final law's sheet has run in the sheet's gate alone.
+One engine runs the cube on seven sheets of water's phases. One is laid from published water, and the page's real
+water stands on it. Six are laid from walks of the kernel's own molecules. The final law (`S5A_RESULTS.md`) has one,
+read from walks with the nuclei's width in them (`S5E_RESULTS.md`), `water_runs/sheet/final`, and the page's second
+cube stands on that (`PAGE_RESULTS.md`). Law 7, the fine law (`S5S_RESULTS.md`), has two: its classical walk's
+(`S5V_RESULTS.md`), and the same with the nuclei's motion counted (`COUNTED_RESULTS.md`). Both are its whole pass,
+`s5s_runs/`. All three are green in the sheet's gate. Three older ones are trials. Law 3 holds pairs of waters alone
+(`S5Y_RESULTS.md`), law 4 holds what a third water adds as well (`S5Z_RESULTS.md`), and law 5 joins the wider space,
+the charges' reach and more solved places (`S5J_RESULTS.md`); `cube_trials/deltas.json` and `cube_trials/deltas5.json`
+hold their numbers. A sixth law, in which the whole liquid answers (`S5U_RESULTS.md`), has no sheet. Laws 3 and 4 ran
+on `kernel_s5f.wasm`, law 5 on `kernel_s5v.wasm`, law 7 and the final law on `kernel_s5h.wasm`.
 
 A difference from real water is read as a wire that is missing. The wire is named, built, and the cube is run again.
 No number is moved toward measured water. A difference that stands when every wire is in counts against the walk, and

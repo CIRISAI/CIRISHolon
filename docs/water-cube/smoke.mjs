@@ -84,6 +84,10 @@
 //      e. the stop: when the kernel counts an amount it refused, the engine says so and the cube's time stands
 //         until a fresh pool; a read that left the sheet stops nothing and is shown (K9);
 //      f. the boiling and the melting temperature the engine reports are the kernel's reader's, to the bit (K10).
+//  10. The two waters of the page (smoke-waters.mjs, run from here; its lines W1 to W6 are described there): the page
+//      runs both waters on the kernel's beats (beat-engine.js, kernel_s5h.wasm) with the numbers of waters.js.
+// Items 3, 4, 6 and 9 read the engine on single ticks (walk-engine.js, cube-engine.js, kernel_s5f.wasm). The page
+// does not load it. It stays here byte for byte as what the engine on beats is read against (W6a).
 // 4a is the plant of 4b: an engine that held a face the page did not ask for would freeze in 4a too.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -102,7 +106,7 @@ const asked = [...new Set([...page.matchAll(/\$\("([^"]+)"\)/g)].map((m) => m[1]
 const optional = new Set(['walk-engine-src', 'walk-sheet-b64', 'flow-wasm-b64', 'atoms-src', 'liquid-b64', 'clock-wasm-b64']);   // only in the one-file preview
 const absent = asked.filter((id) => !optional.has(id) && !page.includes(`id="${id}"`));
 line(absent.length === 0, `every element the page's script asks for is in the page (${asked.length} ids)` + (absent.length ? `; not found: ${absent.join(', ')}` : ''));
-for (const f of ['./cube-draw.js', './cube-engine.js', './cube-scenes.js', './cube-molecules.js', './cube-zoom.js']) line(page.includes(`from "${f}"`), `the page imports ${f}`);
+for (const f of ['./cube-draw.js', './beat-side.js', './own-scenes.js', './waters.js', './cube-molecules.js', './cube-zoom.js']) line(page.includes(`from "${f}"`), `the page imports ${f}`);
 
 // 2
 const sheet = read('sheet5.bin'), kernelSheet = new URL('engine/kernel/sheet5.bin', ROOT);
@@ -566,6 +570,15 @@ const liquidBytes = read('water300.bin');
       }
     }
   }
+}
+
+// 10
+{
+  const { spawnSync } = await import('node:child_process');
+  const r = spawnSync(process.execPath, [new URL('smoke-waters.mjs', HERE).pathname], { encoding: 'utf8', timeout: 600000 });
+  process.stdout.write(r.stdout || '');
+  const lines = (r.stdout || '').split('\n').filter((x) => /^(ok|FAIL|RED)/.test(x)), okN = lines.filter((x) => x.startsWith('ok')).length;
+  line(r.status === 0 && okN > 0 && okN === lines.length, `the two waters of the page: smoke-waters.mjs holds on ${okN} of ${lines.length} lines`);
 }
 
 console.log(bad ? `water cube page: ${bad} line(s) failed` : 'water cube page: all lines hold');

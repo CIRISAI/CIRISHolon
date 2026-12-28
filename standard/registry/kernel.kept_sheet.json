@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "kernel.kept_sheet",
   "name": "the kept sheet: the cube's water read from walks in which each molecule keeps its nuclei's width",
-  "plain": "S5e reads a whole sheet of water's phases from the spread walk. Every box, slab, column and front walks with the nuclei's width in it, and nothing is added afterwards. The walk keeps 17 words more than S5g's. From them come the whole energy, the free energy, and the test that each width stands at its own spring. A law is a record of 25,376 bytes, and three commands make its sheet. Under the final law the water stands at 1.012 ± 0.001 g/cm³ at 300 K and one atmosphere, boils at 374.3 ± 0.7 K, and its ice melts at 269 ± 4 K. One fluid stands above 649 ± 9 K and 20.2 ± 2.1 MPa. The largest miss at one atmosphere is the expansion: at 300 K it is 4.4 ± 0.2 in 1e-4 a K where real water has 2.7. The liquid is too dense, most in the cold. Its density is good to some 0.004 g/cm³, by two readings of the dense boxes. One row of 47 of the liquid did not stand still, and the results name it. No page of the tree reads the sheet.",
+  "plain": "S5e reads a whole sheet of water's phases from the spread walk. Every box, slab, column and front walks with the nuclei's width in it, and nothing is added afterwards. The walk keeps 17 words more than S5g's. From them come the whole energy, the free energy, and the test that each width stands at its own spring. A law is a record of 25,376 bytes, and three commands make its sheet. Under the final law the water stands at 1.012 ± 0.001 g/cm³ at 300 K and one atmosphere, boils at 374.3 ± 0.7 K, and its ice melts at 269 ± 4 K. One fluid stands above 649 ± 9 K and 20.2 ± 2.1 MPa. The largest miss at one atmosphere is the expansion: at 300 K it is 4.4 ± 0.2 in 1e-4 a K where real water has 2.7. The liquid is too dense, most in the cold. Its density is good to some 0.004 g/cm³, by two readings of the dense boxes. One row of 47 of the liquid did not stand still, and the results name it. The water cube page runs on the sheet (`page.water_cube`).",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -62,7 +62,7 @@
     },
     {
       "path": "engine/kernel/S5E_RESULTS.md",
-      "quote": "**No page of this tree reads the sheet.** The page here runs on real water's values, `sheet5.bin`, and no number of it moves by this build."
+      "quote": "**The page of this tree runs on the sheet.** `docs/water-cube/` shows this water beside real water, each on its own table, `sheet5v.bin` and `sheet5.bin` (`PAGE_RESULTS.md`, \"The page now\")."
     }
   ],
   "views": [
@@ -451,7 +451,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "b0f6e57da95d195e413843e5b4edd6d46a04019eede8bdf599ac512536157457"
+            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
           },
           "quote": "| E0 bits | the referee's pins | 632 records of 8 scripts |"
         },
@@ -477,7 +477,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "b0f6e57da95d195e413843e5b4edd6d46a04019eede8bdf599ac512536157457"
+            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
           },
           "quote": "| S1 a spring's energy | within 1% of the closed form | 0.030% at most |"
         }
@@ -500,7 +500,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "b0f6e57da95d195e413843e5b4edd6d46a04019eede8bdf599ac512536157457"
+            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
           },
           "quote": "| S2 a spring's free energy | within 1% of the closed form | under 0.001% |"
         }
@@ -523,7 +523,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "b0f6e57da95d195e413843e5b4edd6d46a04019eede8bdf599ac512536157457"
+            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
           },
           "quote": "| S3 one function | the energy within 1% of the free energy's slope | 0.024% |"
         }
@@ -546,7 +546,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "b0f6e57da95d195e413843e5b4edd6d46a04019eede8bdf599ac512536157457"
+            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
           },
           "quote": "| S4 zero | widths of zero are the classical walk by bits | equal, on the fork and the pass's module, and a unit |"
         }
@@ -569,7 +569,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "b0f6e57da95d195e413843e5b4edd6d46a04019eede8bdf599ac512536157457"
+            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
           },
           "quote": "| S4g the fork | S5g's bits over 40 steps | equal |"
         },
@@ -595,7 +595,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "b0f6e57da95d195e413843e5b4edd6d46a04019eede8bdf599ac512536157457"
+            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
           },
           "quote": "| N1 the record | another law's record: its digest, and 40 steps by bits | equal; 13,654 bytes move |"
         },
@@ -621,7 +621,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "b0f6e57da95d195e413843e5b4edd6d46a04019eede8bdf599ac512536157457"
+            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
           },
           "quote": "| S6 the book | the fork's bits; two gauges within three joint errors | equal; 82.8 ± 8.5 and 88.6 ± 8.3 MPa |"
         }
@@ -638,7 +638,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "b0f6e57da95d195e413843e5b4edd6d46a04019eede8bdf599ac512536157457"
+            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
           },
           "quote": "`node plants5e.mjs`: 25 of 25 caught, in two processes side by side."
         }

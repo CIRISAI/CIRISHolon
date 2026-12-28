@@ -22,6 +22,7 @@
 // are in the cube port's README, conformance/water_observatory/cube_port/pages_wip/). Where it does not, the page
 // shows none and says why. docs/water-cube/smoke.mjs runs molVerdict, startOf and the engine as the page does.
 import { Runner, boxFor, ICE_OF, N_GAS, airCounts } from "./cube-atoms.js";
+import AIR from "./air-law.js";
 
 export const ICE_IH = 2, ATM = 101325;
 const ICE_SAY = { 2: "ordinary ice", 3: "ice V", 4: "ice VI", 5: "ice VII", 6: "ice II", 7: "ice III" };
@@ -47,6 +48,9 @@ export const RANGES = {
     note: "A run of this model's ice VII at 1,513 kg/m³ and 300 K lost its crystal: 72 of 432 oxygens left their sites in 40 picoseconds. So the page shows the molecules of ice VII only from 1,590 kg/m³ up, where its runs held." },
   water: { tLo: 250, tHi: 620, rhoHi: 1300, line: [[250, 990], [300, 990], [373.15, 950], [450, 880], [500, 820], [585, 680], [620, 580]] },
   steam: { tLo: 208, tHi: 640, line: [[208, 1e-5], [273.16, 0.0055], [373.15, 0.65], [450, 5.2], [500, 14], [585, 58], [600, 76], [620, 112], [640, 58]] },
+  // the same line for the kernel's own steam, which is heavier than real steam at one heat: 5% over its weight beside
+  // its own liquid (waters.js, own.states; set_law.mjs writes it; the runs: engine/kernel/water_runs/page/model_steam.txt)
+  ownSteam: { line: [[250,0.00103],[275,0.00605],[300,0.0266],[325,0.0928],[350,0.264],[375,0.639],[400,1.37],[425,2.64],[450,4.71],[475,7.9],[500,12.6],[506,13.8]] },
   air: { tLo: 208, tHi: 640, pLo: 0.001, pHi: 100 },
   fluid: { tLo: 650, tHi: 690, rhoLo: 1, rhoHi: 1300, split: 322 },
 };
@@ -59,15 +63,16 @@ const along = (line, t, log = false) => {
     return log ? Math.exp(Math.log(y0) + Math.log(y1 / y0) * (1 / a - 1 / t) / (1 / a - 1 / b)) : y0 + (y1 - y0) * (t - a) / (b - a); }
   return line[line.length - 1][1];
 };
-export const waterLeast = (T) => along(RANGES.water.line, T), steamMost = (T) => along(RANGES.steam.line, T, true);
+const OWN_END = RANGES.ownSteam.line[RANGES.ownSteam.line.length - 1][0];
+export const waterLeast = (T) => along(RANGES.water.line, T), steamMost = (T, own = false) => Math.max(along(RANGES.steam.line, T, true), own && T <= OWN_END ? along(RANGES.ownSteam.line, T, true) : 0);
 const thousands = (x) => Math.round(x).toLocaleString("en-US");
 const weight = (x) => (x >= 100 ? thousands(x) : x >= 1 ? x.toFixed(1) : x.toPrecision(2));
 const no = (title, why) => ({ ok: false, title, why });
 
 // Whether molecules are shown for a part of the cube ("ice", "water", "steam" or "air"), given the engine's parts
 // (each: T in kelvin, p in pascals, rho in kg/m3, kind: the sheet's number of the phase), and the reason where they
-// are not: { ok } or { ok: false, title, why }.
-export function molVerdict(part, parts) {
+// are not: { ok } or { ok: false, title, why }. own: the parts are the kernel's own water's.
+export function molVerdict(part, parts, own = false) {
   const p = parts && parts[part];
   if (p && isFluid(part, p.T)) {
     const R = RANGES.fluid;
@@ -93,7 +98,7 @@ export function molVerdict(part, parts) {
   }
   if (part === "steam") {
     if (!p) return no("No steam in the cube now", "Press Boil, then tap Steam again when steam has formed.");
-    const R = RANGES.steam, hi = steamMost(p.T);
+    const R = RANGES.steam, hi = steamMost(p.T, own);
     if (!(p.T >= R.tLo && p.T <= R.tHi && p.rho > 0 && p.rho <= hi)) return no("No molecules are shown for this steam",
       `The molecule model was checked for steam from ${R.tLo} K to ${R.tHi} K. At this temperature it was checked up to ${weight(hi)} kg/m³. This cell's steam is at ${p.T.toFixed(1)} K and weighs ${weight(p.rho)} kg/m³. That is outside what was checked, so the page does not show it.`);
     return { ok: true };
@@ -115,16 +120,22 @@ export function startOf(part, src, seed = 1) {
   if (isFluid(part, src.T)) return { phase: src.rho >= RANGES.fluid.split ? "water" : "steam", T: src.T, rho: src.rho, seed };
   if (part === "water") return { phase: "water", T: src.T, rho: src.rho, seed };
   if (part === "steam") return { phase: "steam", T: src.T, rho: src.rho, seed };
-  return { phase: "air", T: src.T, p: src.p, xw: Math.max(0, Math.min(1, src.xw || 0)), seed };
+  return { phase: "air", T: src.T, p: src.p, xw: Math.max(0, Math.min(1, src.xw || 0)), seed, air: AIR };
 }
 // the widest side of the box a start will have, in angstroms (the zoom's last window is that wide)
 export const boxWidth = (d) => Math.max(...boxFor(d));
 export { boxFor, airCounts, N_GAS };
+// whether the air's molecules move by the law solved from the electrons (air-law.js), and what the page says of the air
+export const AIR_SOLVED = !!AIR;
+export const airSays = AIR ? "The air is nitrogen, oxygen and argon. How two of them push each other was solved from their electrons, by the kernel's method, in an outside program, pyscf. These numbers are on trial, and no part of the kernel solves them yet. They leave out what water vapour does to air: water among the air still goes by a published model of Martin-Calvo and co-workers."
+  : "The air's molecules are a published model by Martin-Calvo and co-workers.";
 
 // The molecules' host. The engine runs in a worker of its own (the module cube-atoms.js, which runs itself there);
 // where a browser gives the page no such worker, the same Runner runs on the page's thread in short turns (tick).
 //   opts.source   the engine's module as text, where the page carries it inside itself (the one-file preview)
 //   opts.liquid   () => a promise of the bytes of water300.bin
+//   opts.own      the kernel's own water in the model's place (cube-own.js): { file: its module beside this one, Runner:
+//                 its runner }. opts.liquid then gives what every start of that runner takes: its module, law, liquid
 // It gives back
 //   start(d)      begins the start d (startOf); a promise that is kept when the molecules stand ready to be stepped
 //   setRate(ps, paused)   the picoseconds a second the page asks for; the device gives what it can
@@ -150,8 +161,9 @@ export function createMolecules(opts = {}) {
   const makeWorker = () => {
     const w = opts.source != null
       ? new Worker(URL.createObjectURL(new Blob([opts.source], { type: "text/javascript" })), { type: "module" })
-      : new Worker(new URL("./cube-atoms.js", import.meta.url), { type: "module" });
+      : new Worker(new URL(opts.own ? opts.own.file : "./cube-atoms.js", import.meta.url), { type: "module" });
     w.onmessage = (ev) => onMessage(ev.data);
+    w.onmessageerror = () => { if (w === worker) fallBack("the browser does not hand the module to a worker"); };
     w.onerror = (e) => { if (w !== worker) return; fallBack(String((e && e.message) || "the worker did not start")); };
     return w;
   };
@@ -163,7 +175,7 @@ export function createMolecules(opts = {}) {
     if (pending) { const d = pending.d; getLiquid().then((bytes) => beginOnPage(d, bytes)); }
   }
   function beginOnPage(d, bytes) {
-    try { R = new Runner(); M.info = R.start(d, bytes); lastRead = 0; settle(true, M.info); }
+    try { R = opts.own ? new opts.own.Runner() : new Runner(); M.info = R.start(d, bytes); lastRead = 0; settle(true, M.info); }
     catch (e) { M.error = String((e && e.message) || e); R = null; settle(false, e); }
   }
   M.start = (d) => {
@@ -175,7 +187,7 @@ export function createMolecules(opts = {}) {
       if (!onPage && !tried) { tried = true; try { worker = makeWorker(); } catch (e) { fallBack(String((e && e.message) || e)); return; } }
       if (onPage) { beginOnPage(d, bytes); return; }
       worker.postMessage({ t: "rate", ps: rate.ps, paused: rate.paused });
-      worker.postMessage({ t: "start", id: mine, d, liquid: d.phase === "water" ? bytes : null });
+      worker.postMessage({ t: "start", id: mine, d, liquid: opts.own || d.phase === "water" ? bytes : null });
       // a worker that never answers: the engine comes to the page's thread
       setTimeout(() => { if (mine === id && !M.info && !M.error && !onPage) fallBack("no answer in 6 s"); }, 6000);
     }, (e) => { if (mine === id) { M.error = String((e && e.message) || e); settle(false, e); } });

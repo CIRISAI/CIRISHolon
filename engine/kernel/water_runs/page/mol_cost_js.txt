@@ -1,0 +1,1 @@
+360 molecules of the page's model in JavaScript, a step of 2.00 fs: 2.23 s of processor a picosecond, the median of five processes (2.24, 2.42, 2.23, 2.23, 2.23)

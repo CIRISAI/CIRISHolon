@@ -1777,8 +1777,17 @@ fi
 # or to air stops at the level its wider box of molecules asks for. The check asks its engine in one message
 # for exactly the seconds left to each moment, so a run ends at the engine's first tick at or past it and
 # reads the same cells at every run.
+# The page shows two waters, real water and the kernel's own, both on kernel/kernel_s5h.wasm. smoke-waters.mjs, which
+# smoke.mjs runs, reads that module and both sheets against their sources, forms waters.js again, reads the beats
+# against the single ticks, and reads the page's words and its side by side against waters.js. It walks the own water's
+# molecules on the page's copy of kernel/kernel_s5g.wasm: a box of the liquid and one of steam hold the cell's heat and
+# weight, and keep their energy with the bath off; every state the page shows is one that was run
+# (kernel/water_runs/page/own_runs.txt); and steam too thin for the module's box falls to the model with the page's
+# words. The air's pairs, solved from the electrons in an outside program and on trial, give the 72 places and the second
+# virials that came with them, and a box of air keeps its energy (kernel/water_runs/page/air.mjs). The planted faults
+# are kernel/live5h/plants.mjs and air.mjs --plants, run by hand.
 #
-#     DEMONSTRATED FAILING CASES (t_smoke_plants.mjs beside the engine's sources; 79 in all): an element
+#     DEMONSTRATED FAILING CASES (t_smoke_plants.mjs beside the engine's sources; 85 in all): an element
 #     taken out of the page, one changed byte of the page's sheet, a clock put back into the drawer, a time
 #     handed to it, the most-liquid cell named for the ice, a cell with water in it named for the air, no
 #     cell named for steam, and every ice called ordinary ice each fail the check on their own line. So do
@@ -1812,7 +1821,10 @@ fi
 #     the clock's units, an engine that hands ordinary ice's row at every pressure, a steam dive as fine as
 #     a dive into water, the air given its own empty cell's temperature, a dive to the ice ending in water
 #     where under half of the edge's own cell is ice, and a page that picks those molecules by a rule of its
-#     own.
+#     own. So do the six plants of the one fluid over the critical point: molecules shown however hot it is, a
+#     start at half its weight, a start from a gas however heavy it is, a range past the weights that were run,
+#     a parting weight of the two starts that no run stood at, and a run from the gas that ends at another
+#     pressure than the one from the liquid.
 if command -v node >/dev/null 2>&1; then
   node ../docs/water-cube/smoke.mjs >/dev/null 2>&1 \
     && ok "water cube page: its water is the kernel's flow module byte for byte and meets the referee's pins through the page's messages with the five ledgers at 0, its engine, its sheet and its copy of the kernel's clock are their sources', heat passes only through a held face, the picture has no clock, the zoom keeps the kernel's ledger and the ice's edge at every level, and its molecules start from the engine's cell inside what their runs checked" \

@@ -19,6 +19,11 @@ const FILES = ['docs/water-cube/index.html', 'docs/water-cube/cube-draw.js', 'do
   `${ENG}/cube_k.mjs`, `${ENG}/cube_fields.mjs`,
   `${ENG}/atoms/check_runs.mjs`, `${ENG}/atoms/runs.list`, `${ENG}/atoms/runs_long.list`,
   ...fs.readdirSync(path.join(ROOT, ENG, 'atoms/runs')).filter((f) => f.endsWith('.txt')).map((f) => `${ENG}/atoms/runs/${f}`)];
+// the two waters' files, which the check's item 10 (smoke-waters.mjs) reads
+for (const f of [...fs.readdirSync(path.join(ROOT, 'docs/water-cube')).map((x) => `docs/water-cube/${x}`),
+  'engine/kernel/kernel_s5g.wasm', 'engine/kernel/water_runs/page/own_runs.mjs', 'engine/kernel/water_runs/page/own_runs.txt', 'engine/kernel/water_runs/page/air.mjs',
+  ...fs.readdirSync(path.join(ROOT, 'engine/kernel')).filter((x) => x.endsWith('.mjs')).map((x) => `engine/kernel/${x}`),
+  'engine/kernel/kernel_s5h.wasm', 'engine/kernel/pins5h.sha256', 'engine/kernel/live5h/waters.mjs', 'engine/kernel/live5h/own/sheet5v.json', 'engine/kernel/live5h/own/widen.json']) if (!FILES.includes(f) && (!f.endsWith('widen.json') || fs.existsSync(path.join(ROOT, f)))) FILES.push(f);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cube-smoke-'));
 const fresh = () => { for (const f of FILES) { const to = path.join(tmp, f); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), to); } };
 const run = () => { const r = spawnSync(process.execPath, [path.join(tmp, 'docs/water-cube/smoke.mjs')], { encoding: 'utf8' }); return { code: r.status, fails: r.stdout.split('\n').filter((l) => l.startsWith('FAIL')) }; };
@@ -99,7 +104,7 @@ const PLANTS = [
     () => { edit(`${ENG}/page/walk_worker_tail.js`, 'F.M[ci] * F.XI[ci], F.ICE[ci]);', 'F.M[ci] * F.XI[ci], 2);'); rebuild(); }],
   // ---- the molecules ----
   ['the page takes a name cube-molecules.js does not have', /every name the page takes from cube-molecules\.js is there/,
-    () => edit('docs/water-cube/index.html', 'import { molVerdict, startOf, boxWidth, iceName, isFluid, createMolecules }', 'import { molVerdict, startOf, boxWide, iceName, isFluid, createMolecules }')],
+    () => edit('docs/water-cube/index.html', 'import { molVerdict, startOf, boxWidth, iceName,', 'import { molVerdict, startOf, boxWide, iceName,')],
   ['the water model\'s oxygen is a tenth of an angstrom wider', /the molecule engine's numbers are the published models'/,
     () => edit('docs/water-cube/cube-atoms.js', "{ name: 'water O', sig: 3.1589,", "{ name: 'water O', sig: 3.2589,")],
   ['the engine steps 4 fs at a time', /the molecule engine's numbers are the published models'/,
@@ -114,7 +119,7 @@ const PLANTS = [
   ['the steam is started at a thousandth of its density', /steam, from the cell over the held floor/,
     () => edit('docs/water-cube/cube-molecules.js', 'if (part === "steam") return { phase: "steam", T: src.T, rho: src.rho, seed };', 'if (part === "steam") return { phase: "steam", T: src.T, rho: src.rho / 1000, seed };')],
   ['the air is started with no water vapour in it', /air, from the cell over the water/,
-    () => edit('docs/water-cube/cube-molecules.js', 'xw: Math.max(0, Math.min(1, src.xw || 0)), seed };', 'xw: 0, seed };')],
+    () => edit('docs/water-cube/cube-molecules.js', 'xw: Math.max(0, Math.min(1, src.xw || 0)), seed,', 'xw: 0, seed,')],
   ['the air\'s box is sized by the pressure in bar for pascals', /air, from the cell over the water/,
     () => edit('docs/water-cube/cube-atoms.js', 'Math.cbrt(N * KB * T * BAR / (p / 1e5))', 'Math.cbrt(N * KB * T * BAR / (p / 1e4))')],
   // the held distances are no longer put back after a move

@@ -1861,7 +1861,7 @@ The cube's whole sheet is read from such walks by tier S5e (`engine/kernel/brief
 some 0.004 by two readings, boils at 374.3 ± 0.7 K and melts at 269 ± 4 K, and one fluid stands above 649 ± 9 K and
 20.2 ± 2.1 MPa. Its largest miss there is the expansion, 4.4 ± 0.2 in 1e-4 a K at 300 K beside 2.7, and the liquid is
 too dense, most in the cold. 46 of 47 rows of the liquid stood still. The gate reads 22 of 22 lines, and 25 of 25
-planted faults are caught. No page of this tree reads the sheet.
+planted faults are caught. The page `docs/water-cube/` runs on it.
 Under law 7 the kernel foretells how heavy water differs from ordinary water (`engine/kernel/HEAVY_RESULTS.md`). The
 hydrogen's mass is turned to the deuteron's, 2 by the hadron's count, and no measured number of heavy water enters a
 program. Two lone molecules hold each other 1240.7 ± 1.0 cm⁻¹ deep, where 1244 ± 10 is measured. Heavy steam at 300 K
@@ -1879,9 +1879,24 @@ referee, its pins, the kernel by hand (S5q, `engine/kernel/kernel_s5q.wasm`) and
 equals the referee by bits at 552 call records; its planted faults, its cost programs, its first measurement and its
 results are not made, and no CI gate reads it. Item 4, the totals and the draw (`engine/kernel/briefs/DRAW.md`): the
 referee's code is begun and banked as a patch that compiles and has never run
-(`engine/kernel/s5h_runs/begun/`); nothing else of it is built. The page
-`docs/water-cube/`, published on the same word on a JavaScript prototype made ahead of both builds, runs S5f's module since the build of its brief (`engine/kernel/briefs/PAGE.md`, `engine/kernel/PAGE_RESULTS.md`; `BUILD_MODE.md` §10): `docs/water-cube/kernel_s5f.wasm` is the kernel's module byte for byte on S5p's sheet, and the page's controls reach the water through that module's calls alone. Through the page's messages a fresh pool at 9 and at 15 composites a side and two scenes at ten times give the referee's pinned digests; the five ledgers read 0 at the end of every run of the page's check; 79 of 79 planted faults are caught on their own lines; and at the page's first side, 15, every scene runs in 0.074 to 0.211 of the water's time with pictures going out. Heat passes through the cube's six
-faces alone. The flow is a declared model, and the page claims no result of the walk. Its picture draws what the engine holds, and its zoom runs from the cube to the molecules with no cut: the cube's engine drawn closer, then the clock's module (`kernel_s5t.wasm`) begun from the cube's cells by the page's own rule and placed one level finer at each step, then molecules with every atom in them (`docs/water-cube/cube-atoms.js`: ordinary ice, ices VI and VII, water, steam and air, each where a run of that engine kept the phase) started from the clock's finest cell. The register carries the tiers as
+(`engine/kernel/s5h_runs/begun/`); nothing else of it is built.
+`docs/water-cube/` runs two waters side by side, real water on its published table and the kernel's own on the sheet
+its walks gave (the final law, record `aa5b41eeeec36cc5`), both on `kernel_s5h.wasm` by the cells' own beats. Its
+engine is read against the engine on single ticks, which stays beside the page and meets the referee's pins
+(`engine/kernel/PAGE_RESULTS.md`, "The page now"). Heat passes through the cube's six faces alone. The flow is a
+declared model and no result of a walk; the walks gave the own water's table. The picture draws what the engine holds,
+and the zoom runs from the cube to the molecules with no cut: the cube's engine drawn closer, then the clock's module
+(`kernel_s5t.wasm`) begun from the cube's cells by the page's own rule and placed one level finer at each step, then
+molecules with every atom in them, started from the clock's finest cell, each phase where a run kept it
+(`docs/water-cube/cube-atoms.js`). Under the own water the zoom ends in molecules that the kernel moves:
+`kernel_s5g.wasm`, byte for byte, under the sheet's own law, at classical places. Steam under 13.1 kg/m³, real water's
+molecules and water among the air are published models, named where they are shown. Nitrogen, oxygen and argon push
+each other by a law solved from the electrons by the kernel's method in an outside program, pyscf: on trial, and no
+tier of the kernel. The page prints what the own water misses: under 1 atm its ice melts at 269 K against 273 and its
+liquid boils at 374 K against 373, and near 300 K its liquid swells by 62% too much as it warms. A new sheet with its
+law is one command, `bash engine/kernel/water_runs/page/lay.sh READINGS.json --law RECORD.bin`. The statement is
+`page.water_cube`, measured, its three certificates on the engine on single ticks. Owed: the air's pairs solved by the
+kernel itself. The register carries the tiers as
 statements `holonc` checks (`standard/registry/`): S5a as `kernel.water`, S5r as `kernel.water_rule` and S5m as
 `kernel.water_ground`, each naming its module and each certificate citing its record by digest and, where a CI
 gate reads it, the gate by its line; S5r's stake as `kernel.stake_s5r`, scored at (f); and S5m's as
@@ -2009,12 +2024,12 @@ long-wave viscosity is campaign 27's; the finest clock is the molecular step.
   own step of 2.5 fs at 0.78 to 0.97 ms, `3.1e11` to `3.9e11` times slower than the water they show, and nothing
   sets them from their composite: that hand-down is a later brief's. The page `docs/water-cube/` runs the
   clock's module in the middle of its zoom, begun from the cube's cells by the page's own rule, and hands the
-  temperature and phase of the clock's finest cell to a box of 360 to 512 molecules with every atom in it
-  (`docs/water-cube/cube-atoms.js`), in JavaScript; no kernel module does that hand-down.
+  temperature and phase of the clock's finest cell to a box of 120 to 512 molecules with every atom in it
+  (`docs/water-cube/cube-atoms.js`, `cube-own.js`), in JavaScript; no kernel module does that hand-down.
   On the research lead's word of 2026-12-23 the
   cube is ready for its page when it shows waves that crest, steam that forms, the triple point's dynamics and the
   dense ices. The clock carries none of the four: each needs mass, momentum and pressure on the mesh. The flow
-  carries the three (S5f, `engine/kernel/S5F_RESULTS.md`), and the page runs it
+  carries the three (S5f, `engine/kernel/S5F_RESULTS.md`), and the page runs it by the cells' own beats
   (`engine/kernel/PAGE_RESULTS.md`): steam forms over a hot floor, three phases stand together at the triple point
   and ices VI and VII form under the medium's pressure. Its waves swing and do not overturn
   (`BUILD_MODE.md`, the queue).

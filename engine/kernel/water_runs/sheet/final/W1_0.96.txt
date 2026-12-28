@@ -1,7 +1,5 @@
 W1:0.96: 14b40000 is the book's page, record 7 the law's; T0 610 K, scale 1
-W1:0.96 440.0 K: the walls 106.940 ± 6.406, the molecules 125.006 ± 5.288 MPa: a bar is missed, 40 ps more
-W1:0.96 440.0 K: the walls 110.670 ± 3.857, the molecules 124.657 ± 2.422 MPa over an arm of 72.03 Å; 0.9706 ± 0.0013 g/cm³ in the middle half; 440.3 K
-W1:0.96 400.0 K: the walls 65.515 ± 7.923, the molecules 67.246 ± 10.150 MPa: a bar is missed, 40 ps more
-W1:0.96 400.0 K: the walls 69.438 ± 4.680, the molecules 71.741 ± 4.982 MPa over an arm of 72.00 Å; 0.9780 ± 0.0023 g/cm³ in the middle half; 400.4 K
-W1:0.96 365.0 K: the walls 37.865 ± 2.335, the molecules 29.835 ± 7.540 MPa over an arm of 71.95 Å; 0.9850 ± 0.0007 g/cm³ in the middle half; 365.2 K
-W1:0.96: 1200 molecules, 37200 steps, 161.80 ms of processor a step, 366 K at the end
+W1:0.96 440.0 K: the walls 123.354 ± 6.442, the molecules 119.495 ± 2.190 MPa over an arm of 72.05 Å; 0.9653 ± 0.0030 g/cm³ in the middle half; 440.2 K
+W1:0.96 400.0 K: the walls 68.778 ± 5.369, the molecules 67.409 ± 4.222 MPa over an arm of 71.96 Å; 0.9739 ± 0.0012 g/cm³ in the middle half; 400.3 K
+W1:0.96 365.0 K: the walls 33.841 ± 1.719, the molecules 34.708 ± 1.893 MPa over an arm of 71.90 Å; 0.9852 ± 0.0019 g/cm³ in the middle half; 365.2 K
+W1:0.96: 1200 molecules, 29200 steps, 154.55 ms of processor a step, 367 K at the end

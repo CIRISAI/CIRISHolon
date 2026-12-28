@@ -145,6 +145,19 @@ two heats. Two texts of `9z_spread5.wat` change. The module is sha256
   the leading session keeps.
 - `briefs/SPREAD.md` holds choice 5, B8', the calls, the noise's tests and faults, and part 8's lines 9 to 11.
 
+## The mend in the tree (a commit of its own, on top of the record above)
+
+- The referee and `9z_spread5.wat` hold the mend: a noisy kind's heat is `m <v (v + v') / 2>` a degree. The module
+  is sha256 `a29303dca3890320859f57f627a683eb2bb73e21ec525fe2d05829174346f68e`, 1,819,023 bytes, the scratch
+  module's bytes. A walk's first line that names `kernel_s5g_mend.wasm` is a walk on these bytes.
+- N0: the second edition's 288 records hold by bits on it. N1: the script `noise`, 85 records written again, is
+  the referee's on the module by bits. `pins5g.sha256` holds the digests.
+- N2 under the mend, no steer: the heats 292.97, 299.49, 292.54, 300.52 K, the bar 1.5 K of 300 K: **missed**. The
+  heat is now the places', and with no steer travel's places stand at `(1 + e) / 2` of the bath, 0.976. The fourth
+  moments are as above, met.
+- N4's own walk under the mend: 300.09, 299.77, 299.95, 299.76 K, the bar 1 K: met.
+- The walks of B8' as written stand in `s5g_runs/written/`. `s5g_runs/walks` holds the mend's at 5 fs.
+
 ## Not done yet
 
 - N3's two sides at 5 fs with three values, as written and under the mend: the walks are under way.

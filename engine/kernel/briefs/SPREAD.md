@@ -135,9 +135,15 @@ to 11 the turnings: bit 32 stands in no side's key, so no bath's draw is a side'
 finds it. Where the bench holds the drift, travel's draws lose their mean over the molecules, axis by axis: the sum
 from 0.0 over the molecules ascending, over `n`. Then for each molecule `V' = (e V) + (a ξ)` on each axis and
 `ω_k' = (e ω_k) + (a_k ξ_k)`, and a site's velocity gains `(V' − V) + Σ (ω_k' − ω_k)(e_k × d_a)`. The kind's heat is
-half the sum of its heat before the step and its heat after it, the second formed on `Σ|V'|²` and `Σ ω_k'²`. That
-heat is what `g_read` gives and what the steer takes. `g_start` sets both rates to 0.0. The draws stand in a region
-of their own, six a molecule, and `g_digest` takes them where a rate is over 0.0.
+half the sum of its heat before the step and of the same form on `Σ V·V'` and `Σ ω_k ω_k'`: `m⟨v (v + v')/2⟩` a
+degree. That heat is what `g_read` gives and what the steer takes. `g_start` sets both rates to 0.0. The draws stand
+in a region of their own, six a molecule, and `g_digest` takes them where a rate is over 0.0.
+
+Why that heat. The bath stands after the drift, and the kick that follows is whole. For a spring of frequency `ω`
+that order gives, at any step and rate: the half-step heat before the bath `V = T_k/(1 − s)`,
+`s = (ω dt)²/(2 (1 + e))`; the places' heat `m ω²⟨x²⟩ = V (1 + e)/2`; and so the places' heat is `m⟨v (v + v')/2⟩`.
+A steer on the mean of the heats before and after leaves the places cold by about `(1 − e)/2`: 2.4% for travel and
+9% for the turnings at 5 fs and rates of 10 and 40 a ps. At a rate of 0.0 the form is B8's heat.
 
 **B9. The sides for the push.** `g_side(σ, sx)` writes the sites of side σ, or of the middle at 0, each molecule
 moved whole by `(sx − 1)` times its middle's centre along x and y.
@@ -234,3 +240,7 @@ Each line is a change of this text made while the kernel was built, with its rea
    1` are the next molecule's sides: under three values a bath's draw on one molecule is its neighbour's lay.
 11. **Five faults are planted for the noise**, fourteen in all. The fault of N3 edits no text: the gate reads the
    control's walks with rates of zero.
+12. **A noisy kind's heat is `m⟨v (v + v')/2⟩`** (B8'), where `BATHS.md` writes the mean of the heats before and
+   after. Under the mean the control reads −55.436 ± 0.011 kJ/mol at 22.0 Å, 0.41 under N3's bar, and 120 free waters
+   in springs have places at 0.909 of the bath at 40 a ps. Under this heat the springs' places read 0.998 to 1.002
+   of the bath, and the control −55.072 ± 0.016 kJ/mol. `water_runs/baths/REPORT.md` holds both.

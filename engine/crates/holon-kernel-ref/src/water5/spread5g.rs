@@ -12,6 +12,7 @@
 //! the way back          dN = sum d x f,  alpha = sum e_k (e_k.dN) / I_k,  a site takes f + m (alpha x arm)
 //! a spring's width      (kT / k) (f coth f - 1),  f = hbar omega / 2kT;  hbar^2 / (12 m kT) where k is not over 0
 //! a bath with noise     v' = e v + sqrt((1 - e^2) kB T ACCEL / m) xi,  e = exp(-rate dt),  xi one of three values
+//! its heat              m <v (v + v') / 2> a degree: for a spring the heat of its places, at any step and rate
 //! ```
 
 use super::law::{Record, LBANK_HEAD, LREC_BYTES};
@@ -732,8 +733,8 @@ impl Mirror {
     /// A kind's bath stands at the step's bath plus the kind's shift. A kind whose rate of noise is 0.0 has its
     /// factor, and its shift gains `(dt / hold) (T - heat)` from the heat that the factor is formed on. A kind whose
     /// rate is over 0.0 has `v' = e v + a xi`: `e = exp(-rate dt)`, `a = sqrt((1 - e^2) kB T_k ACCEL / m)` with
-    /// `T_k` at 0.0 where it is under 0.0; its heat is the mean of the heats before the step and after it, and its
-    /// shift gains from that.
+    /// `T_k` at 0.0 where it is under 0.0. Its heat is `m <v (v + v') / 2>` a degree, the velocity before the step
+    /// times the mean of before and after, which for a spring is the heat of its places; its shift gains from that.
     pub(super) fn g_bath(&mut self, dt: f64) -> bool {
         if self.spread.i(BATHS) == 0 || self.bath_on5 == 0 || !self.g_started() {
             return false;
@@ -796,7 +797,7 @@ impl Mirror {
                     to[c] = (keep[0] * v[c]) + (amp[0] * self.spread.noise[6 * m + c]);
                     dv[c] = to[c] - v[c];
                 }
-                after[0] = after[0] + dot(to, to);
+                after[0] = after[0] + dot(v, to);
             } else {
                 for c in 0..3 {
                     dv[c] = (lam[0] - 1.0) * v[c];
@@ -806,7 +807,7 @@ impl Mirror {
                 if rate[1 + k] > 0.0 {
                     let to = (keep[1 + k] * om[k]) + (amp[1 + k] * self.spread.noise[6 * m + 3 + k]);
                     dom[k] = to - om[k];
-                    after[1 + k] = after[1 + k] + (to * to);
+                    after[1 + k] = after[1 + k] + (to * om[k]);
                 } else {
                     dom[k] = (lam[1 + k] - 1.0) * om[k];
                 }

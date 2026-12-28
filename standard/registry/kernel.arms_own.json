@@ -343,7 +343,7 @@
           "path": "engine/kernel/S4F_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "c879fb9d8ff92f8dec451b3cfa6de24aa0e1268b1d07bcdca4f998468b0913f3"
+            "value": "516a332bf245ccd03b11e424306a52c119c9325d8a4ab636c9f119cd01c31cca"
           },
           "quote": "22 rows are the referee's by bits; Q0 green with the older records"
         },
@@ -369,7 +369,7 @@
           "path": "engine/kernel/S4F_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "c879fb9d8ff92f8dec451b3cfa6de24aa0e1268b1d07bcdca4f998468b0913f3"
+            "value": "516a332bf245ccd03b11e424306a52c119c9325d8a4ab636c9f119cd01c31cca"
           },
           "quote": "200 triples: the parts are 1.2e-13 of their largest off the gate's own lines at the most"
         },
@@ -395,7 +395,7 @@
           "path": "engine/kernel/S4F_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "c879fb9d8ff92f8dec451b3cfa6de24aa0e1268b1d07bcdca4f998468b0913f3"
+            "value": "516a332bf245ccd03b11e424306a52c119c9325d8a4ab636c9f119cd01c31cca"
           },
           "quote": "the own pull with its neighbours exchanged moves by 2.6e-16"
         },
@@ -421,7 +421,7 @@
           "path": "engine/kernel/S4F_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "c879fb9d8ff92f8dec451b3cfa6de24aa0e1268b1d07bcdca4f998468b0913f3"
+            "value": "516a332bf245ccd03b11e424306a52c119c9325d8a4ab636c9f119cd01c31cca"
           },
           "quote": "5,310 rows: 1.2e-8 off the trial's at the most"
         },
@@ -447,7 +447,7 @@
           "path": "engine/kernel/S4F_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "c879fb9d8ff92f8dec451b3cfa6de24aa0e1268b1d07bcdca4f998468b0913f3"
+            "value": "516a332bf245ccd03b11e424306a52c119c9325d8a4ab636c9f119cd01c31cca"
           },
           "quote": "0.0577 kJ/mol rms is left of the 48 places and 0.0004 of a phase's mean; F at either end moves a mean by 0.0178"
         },
@@ -473,7 +473,7 @@
           "path": "engine/kernel/S4F_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "c879fb9d8ff92f8dec451b3cfa6de24aa0e1268b1d07bcdca4f998468b0913f3"
+            "value": "516a332bf245ccd03b11e424306a52c119c9325d8a4ab636c9f119cd01c31cca"
           },
           "quote": "2,300 rows of 24 waters: 1.5e-12 kJ/mol off the line on their molecules"
         },
@@ -493,7 +493,7 @@
           "path": "engine/kernel/S4F_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "c879fb9d8ff92f8dec451b3cfa6de24aa0e1268b1d07bcdca4f998468b0913f3"
+            "value": "516a332bf245ccd03b11e424306a52c119c9325d8a4ab636c9f119cd01c31cca"
           },
           "quote": "**Planted faults**, `node plants4f.mjs`: 12 of 12 caught."
         }

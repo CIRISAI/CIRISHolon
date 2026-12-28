@@ -54,6 +54,13 @@ the mean over the 16 slabs:
 
 One line for both phases lays the two levels 0.066 kJ/mol a molecule apart from where they stand.
 
+**The lists' line is not a law's.** It reads single waters inside a slab, and a law of waters is nothing where the
+waters stand apart, so the law's line has no constant. The law's tier forms it through the law's own map. By plain
+least squares on the kernel's own words of these 32 slabs, at 0.024 kJ/mol a molecule and 0.15 of slope a slab, the
+three numbers are 0.9092 ± 0.0139 of the pairs' words, 1.2445 ± 0.0541 of the triples' of two pulls and 1.4023 ±
+0.0119 of their own. That line leaves 0.005 kJ/mol a molecule and 0.06 of slope in ice, −0.007 and −0.06 in the
+liquid. The module's record holds the lists' line.
+
 **The moved rest**, S4i's −0.00145 bohr an arm and +0.00087 of the angle, raises the level. With S4r's rest in the
 same module the line is the trial's to every digit printed, −0.2556, 0.5000, 1.5132, 1.5711. On 768 reads of the slabs
 the moved rest adds 0.091 ± 0.001 kJ/mol a molecule in ice and 0.067 ± 0.001 in the liquid.

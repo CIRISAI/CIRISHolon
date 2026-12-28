@@ -52,6 +52,9 @@ no row, by a mean square of 0.39, and took the ten's place all together by a rul
 | its pressure, MPa | 17.7 ± 3.6 | 20.2 ± 2.1 |
 | its density, g/cm³ | 0.180 ± 0.073 | 0.241 ± 0.045 |
 
+The densities at 280 and 300 K moved by 0.004 to 0.005 g/cm³, some three of the errors that the builder states. They
+are good to about 0.004.
+
 `widen.json`, beside the sheet, holds the factor by which the errors of the liquid's numbers are widened, the root of
 that mean square and never under 1. It is 1 here.
 
@@ -123,9 +126,9 @@ conduction of ice and of the liquid. **Missed**, and told as misses:
   classical motion has 0.0499.
 - The conduction of steam has an error of 22% where 10% is asked.
 - 41 of 56 rows hold each kind's heat within 1 K of the bath's. The other 15 are boxes, off in the travel alone, by
-  5.1 K at the most, at 700 K. A bath of 0.1 a ps holds
-  the travel's heat loosely: over the boxes' 37 rows it is off by a mean square of 0.92 of its own errors, so none
-  of it is a drift. The places hold the bath's heat at any rate.
+  5.1 K at the most, at 700 K. A bath of 0.1 a ps holds the travel's heat loosely. Over the boxes'
+  37 rows it is off by a mean square of 0.92 of its own errors, so none of it is a drift. The places hold the bath's
+  heat at any rate.
 
 **Did the liquid stand still**: `final/out/settled.txt`, 46 of 47 rows. The four slabs and the columns at all six
 temperatures do. Tall and short columns agree within 0.011 g/cm³ where 0.02 is allowed. **The one miss** is 0.22 g/cm³

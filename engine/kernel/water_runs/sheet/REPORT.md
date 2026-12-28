@@ -187,5 +187,7 @@ the second order of a width, and the curvature needs no round. This is a choice 
     `pass/` stays for the gate, whose tests of the host lay law 7's columns by it.
 12. S4's unit line sets the record's word `walk` aside beside the calls. A record names its walk since part 8, `zero` or
     `classical`, and the line fell on that word alone: every number of the two files is the same.
-13. The liquid's boxes, slabs and columns settle first with no spread, and their travel is drawn at 1 a ps, the thin
-    boxes' at 0.1. The brief's part 9 says why, with the first pass's readings.
+13. The liquid's boxes, slabs and columns settle first with no spread, and their travel is drawn at 0.1 a ps in
+    a box and at 1 in a slab or a column. The brief's part 9 says why, with the readings at 10 and at 1.
+14. The pass on the final law is whole, 59 of 59 units, and its second sheet stands in `final/out`. What it says, its bars
+    and its misses are in `S5E_RESULTS.md`.

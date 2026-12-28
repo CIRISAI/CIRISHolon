@@ -1,6 +1,6 @@
 # Laying tier S5e on the working branch
 
-DRAFT, beside `engine/kernel/S5E_RESULTS.md`. From `claude/water-runs-53`. The places marked `·` wait for the sheet.
+DRAFT, beside `engine/kernel/S5E_RESULTS.md`. From `claude/water-runs-53`.
 
 ## 1. The files
 
@@ -22,8 +22,9 @@ Paths from `engine/`. Sizes are of the files as committed.
 | `kernel/water_runs/sheet/rehearsal/` | 365,533 | the gate's N1, N2 and N4 read its record of law 9 |
 | `kernel/water_runs/sheet/root7/` | 200,706 | law 7's free energies, once for every law |
 | `kernel/water_runs/sheet/final/` | 2,478,167 | the pass's 59 records: **over 1 MB**, no file of it |
-| `kernel/water_runs/sheet/final/out/sheet5v.bin` | 2,828,756 | **over 1 MB**; the page takes it |
-| `kernel/water_runs/sheet/final/out/sheet5v.json`, `readings.json` | 33,693 and 9,943 | |
+| `kernel/water_runs/sheet/final/out/sheet5v.bin` | 2,742,544 | **over 1 MB**; the page takes it |
+| `kernel/water_runs/sheet/final/out/sheet5v.json`, `readings.json`, `widen.json` | 34,532, 9,944 and 3,882 | |
+| `kernel/water_runs/sheet/dense/` | 389,967 | the first ten dense boxes, at 1 a ps, for the record; the gate does not read it |
 
 `final/kernel.wasm` is on no branch: `node law5e.mjs stand water_runs/sheet/final` lays it from `final/law.bin`, and its
 sha256 is `law.json`'s. No file of an earlier tier changes but `spread5g.rs`.
@@ -58,12 +59,13 @@ cargo run -q --release -p holon-kernel-ref --example pin5e 2>/dev/null >/dev/nul
 - **name** the page's water, read from walks in which each molecule keeps its nuclei's width
 - **plain** S5e walks the boxes, slabs, columns and fronts of the page's water with the nuclei's width in the walk. The
   spread walk keeps 17 words more, and from them come the whole energy, the free energy and the width's own springs. A
-  law is a record of 25,376 bytes, and three commands make its sheet. ·
+  law is a record of 25,376 bytes, and three commands make its sheet. This law's water
+  stands at 1.012 ± 0.001 g/cm³ at 300 K, boils at 374.3 ± 0.7 K and freezes at 269 ± 4 K at one atmosphere.
 - **status** measured; **standing** rung
 - **carrier** up to 1,200 rigid waters, 72 bytes a molecule, each with its own four widths and the walk's kept sums
 - **step** computed, `engine/kernel/kernel_s5e.wasm`
 - **below** `kernel.water_fine`, `kernel.motion_count`, `kernel.spread_walk`, `tiers.chemistry`, each as context
-- **source** `S5E_RESULTS.md`, its finding ·
+- **source** `S5E_RESULTS.md`, its finding: "Walked with the nuclei's width in it, this law's water stands at"
 - **views and their readers**: `state` against the referee's pins, 632 records; `spring` against the closed form, 0.030%
   under a bar of 1%; `older_walk`, S5g's bits over 40 steps; `book`, the fork's bits under the walls' book
 

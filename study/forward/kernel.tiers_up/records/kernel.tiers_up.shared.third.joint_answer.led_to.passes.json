@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.shared.third.joint_answer.led_to.passes",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.third.joint_answer"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.shared.passes"
+ },
+ "because": "The theorem leaves it to solves how much the answers of waters add to each other's pull, and the solves of 48 places say it."
+}

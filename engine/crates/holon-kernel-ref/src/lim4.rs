@@ -149,6 +149,18 @@
 //! 37) (Q.c - T.c)))`, and the limit is the way in the pair's functions. A side past the limits' is refused by every
 //! call, 3, so `l_third` always is, 5. The rest, the columns, the mean field, second order, is S4l's operation by
 //! operation, and a solve starts as S4l's do.
+//!
+//! **The inner electrons and the light.** `S4I` is tier S4i's (`kernel/briefs/INNER.md`, Brief 36), `src_s4i/`: two
+//! sides, the order 16, 154 functions. Space 2 is aug-cc-pwCVTZ on oxygen with aug-cc-pVDZ on hydrogen, and space 3
+//! aug-cc-pwCVDZ with the same. No orbital is frozen. `lay_second` gives two sums of one solve: the whole one, and
+//! the outer one, whose pairs `(i, j <= i)` have `j` past the oxygens that have their charge. `one` holds eleven
+//! triangles. The tenth is the momentum's fourth power, `sum_d Q_d S_e S_f + 8 sum_{d<e} K_d K_e S_f`, with `Q` the
+//! fourth derivative along an axis, `K` the motion and `S` the overlap. The eleventh is `sum_A Z_A phi(A) phi(A)^T`
+//! over the nuclei that have their charge, by `lay_touch`. `light(s)` lays `s ((MASS P) + (CONTACT C))` into the core
+//! of every solve until the next init. A solve's levels are the field, the field with the outer sum, the field with
+//! the whole sum, and the light's mean on its density. `inner_pair`, `i_pair`, is `p_solve(4)`'s five solves in
+//! space 2 at no share, then the pair and each side in the pair's functions at the shares `+1/4` and `-1/4` on the
+//! columns that stand: eleven solves. A pair of powers has 14 orders, a row of powers 9, an axis 45.
 
 use crate::atom4::exp_k;
 use crate::closed3::Closed3;
@@ -193,6 +205,8 @@ pub struct Limits {
     /// The highest order of the Hermite integrals, 12 with f shells and 16 with g shells; the spaces, by `b_basis`.
     pub order: usize,
     pub spaces: &'static [[&'static [Shell]; 2]],
+    /// Whether the tier holds the light's integrals and freezes no orbital: `S4I` alone.
+    pub light: bool,
 }
 pub const S4L: Limits = Limits {
     functions: FUNCTIONS,
@@ -208,6 +222,7 @@ pub const S4L: Limits = Limits {
     sides: SIDES,
     order: 12,
     spaces: SPACES.split_at(3).0,
+    light: false,
 };
 /// S4w's: three waters in aug-cc-pVTZ, 276 functions, of which one water's electrons leave 271 empty and one frozen.
 pub const S4W: Limits = Limits {
@@ -239,6 +254,27 @@ pub const S4H: Limits = Limits {
     sides: 2,
     order: 16,
     spaces: &SPACES,
+    light: false,
+};
+/// S4i's: two waters in aug-cc-pwCVTZ on oxygen and aug-cc-pVDZ on hydrogen, 154 functions and 56 shells, of which
+/// one water's electrons leave 149 empty. No orbital is frozen. 58 shells have 1,711 pairs, which take a block more
+/// for every two of the 21 kinds that end alone. Two oxygens and four hydrogens on one spot have 185,816 numbers of
+/// stage 1, the most of any nuclei within these limits.
+pub const S4I: Limits = Limits {
+    functions: 154,
+    filled: 10,
+    empty: 149,
+    active: 154,
+    shells: 58,
+    blocks: 866,
+    room: 200_000,
+    columns: 1280,
+    cluster: [0; 2],
+    least: BAR,
+    sides: 2,
+    order: 16,
+    spaces: &SPACES_I,
+    light: true,
 };
 /// The most columns of the density's factor, and of the repulsion in one product.
 pub const RANK: usize = 32;
@@ -254,10 +290,12 @@ const KNOT: usize = TOP + 7;
 /// The most pairs of Gaussians of two shells, and one more: a kind's keys in `lay_rows`.
 const KEYS: usize = 82;
 /// The powers of the axis tables: `POW i + j` for `x^i` on the first shell and `x^j` on the second; an axis of them;
-/// the orders of a pair of powers, one more than the recursion reads.
-const POW: usize = 7;
+/// the orders of a pair of powers, one more than the recursion reads. The second's powers go four past its shell's
+/// where the momentum's fourth power is formed, so a row of them has nine and a pair of powers fourteen orders. The
+/// tiers that stop two past their shell's use the front of each, and no bit of theirs moves by it.
+const POW: usize = 9;
 const LINE: usize = 5 * POW;
-const ORDERS: usize = 12;
+const ORDERS: usize = 14;
 /// The Boys table's end; past the same number a pair of Gaussians is left out, for `e^-48` is 1.4e-21.
 const END: f64 = 48.0;
 /// pi, pi/4, 2/pi.
@@ -308,6 +346,11 @@ const M20: f64 = f64::from_bits(0x3eb0_0000_0000_0000);
 /// 2^-46 and 2^-17: where the density's factor ends, and the bar of the squares, in hartree.
 const M46: f64 = f64::from_bits(0x3d10_0000_0000_0000);
 pub const BAR: f64 = f64::from_bits(0x3ee0_0000_0000_0000);
+/// The fine-structure number, 7.2973525693e-3; what the momentum's fourth power takes of it, `-(a a) / 8`, the mass
+/// that grows with the speed; and what the cloud at a nucleus takes for each unit of its charge, `(pi (a a)) / 2`.
+pub const ALPHA: f64 = f64::from_bits(0x3f7d_e3d4_2a1e_d29d);
+pub const MASS: f64 = -((ALPHA * ALPHA) * 0.125);
+pub const CONTACT: f64 = (PI * (ALPHA * ALPHA)) * 0.5;
 
 // ------------------------------------------------------------------ the declared spaces
 
@@ -442,6 +485,73 @@ pub const SPACES: [[&[Shell]; 2]; 4] = [
             (3, 1, 1, &[0.324, 1.0], [0.0, 0.0]),
             (4, 1, 1, &[1.846, 1.0], [0.0, 0.0]),
             (4, 1, 1, &[0.714, 1.0], [0.0, 0.0]),
+        ],
+    ],
+];
+
+/// S4i's four spaces: STO-3G; aug-cc-pVDZ; aug-cc-pwCVTZ on oxygen with aug-cc-pVDZ on hydrogen; aug-cc-pwCVDZ on
+/// oxygen with the same. The first two are `SPACES`' own. Oxygen's third is aug-cc-pVTZ as `SPACES` has it, then the
+/// tight shells of cc-pwCVTZ as published, two s, two p and a d; its fourth is aug-cc-pVDZ, then those of cc-pwCVDZ,
+/// an s and a p.
+pub const SPACES_I: [[&[Shell]; 2]; 4] = [
+    SPACES[0],
+    SPACES[1],
+    [
+        SPACES[1][0],
+        &[
+            (
+                0,
+                2,
+                8,
+                &[
+                    15330.0, 2299.0, 522.4, 147.3, 47.55, 16.76, 6.207, 0.6882, // the exponents
+                    0.000508, 0.003929, 0.020243, 0.079181, 0.230687, 0.433118, 0.35026, -0.008154, // 1s
+                    -0.000115, -0.000895, -0.004636, -0.018724, -0.058463, -0.136463, -0.17574, 0.603418, // 2s
+                ],
+                [2.0, 2.0],
+            ),
+            (0, 1, 1, &[1.752, 1.0], [0.0, 0.0]),
+            (0, 1, 1, &[0.2384, 1.0], [0.0, 0.0]),
+            (0, 1, 1, &[0.07376, 1.0], [0.0, 0.0]),
+            (1, 1, 3, &[34.46, 7.749, 2.28, 0.015928, 0.09974, 0.310492], [F43, 0.0]),
+            (1, 1, 1, &[0.7156, 1.0], [0.0, 0.0]),
+            (1, 1, 1, &[0.214, 1.0], [0.0, 0.0]),
+            (1, 1, 1, &[0.05974, 1.0], [0.0, 0.0]),
+            (2, 1, 1, &[2.314, 1.0], [0.0, 0.0]),
+            (2, 1, 1, &[0.645, 1.0], [0.0, 0.0]),
+            (2, 1, 1, &[0.214, 1.0], [0.0, 0.0]),
+            (3, 1, 1, &[1.428, 1.0], [0.0, 0.0]),
+            (3, 1, 1, &[0.5, 1.0], [0.0, 0.0]),
+            (0, 1, 1, &[15.381, 1.0], [0.0, 0.0]),
+            (0, 1, 1, &[6.245, 1.0], [0.0, 0.0]),
+            (1, 1, 1, &[38.484, 1.0], [0.0, 0.0]),
+            (1, 1, 1, &[10.216, 1.0], [0.0, 0.0]),
+            (2, 1, 1, &[10.238, 1.0], [0.0, 0.0]),
+        ],
+    ],
+    [
+        SPACES[1][0],
+        &[
+            (
+                0,
+                2,
+                8,
+                &[
+                    11720.0, 1759.0, 400.8, 113.7, 37.03, 13.27, 5.025, 1.013, // the exponents
+                    0.00071, 0.00547, 0.027837, 0.1048, 0.283062, 0.448719, 0.270952, 0.015458, // 1s
+                    -0.00016, -0.001263, -0.006267, -0.025716, -0.070924, -0.165411, -0.116955, 0.557368, // 2s
+                ],
+                [2.0, 2.0],
+            ),
+            (0, 1, 1, &[0.3023, 1.0], [0.0, 0.0]),
+            (0, 1, 1, &[0.07896, 1.0], [0.0, 0.0]),
+            (1, 1, 3, &[17.7, 3.854, 1.046, 0.043018, 0.228913, 0.508728], [F43, 0.0]),
+            (1, 1, 1, &[0.2753, 1.0], [0.0, 0.0]),
+            (1, 1, 1, &[0.06856, 1.0], [0.0, 0.0]),
+            (2, 1, 1, &[1.185, 1.0], [0.0, 0.0]),
+            (2, 1, 1, &[0.332, 1.0], [0.0, 0.0]),
+            (0, 1, 1, &[5.459, 1.0], [0.0, 0.0]),
+            (1, 1, 1, &[13.32, 1.0], [0.0, 0.0]),
         ],
     ],
 ];
@@ -849,6 +959,8 @@ pub struct Head {
     /// What `d_pair` ended in; the last solve's kept orbitals, the electrons left out, second order in the kept ones.
     pub step: [f64; 12],
     pub kept: [f64; 3],
+    /// `e_light`: the last solve's mean of the mass on its density and of the contact, at a whole share.
+    pub light: [f64; 2],
 }
 
 /// What one solve leaves beside its energies.
@@ -863,6 +975,7 @@ struct Left {
     trace: f64,
     squares: [i32; 2],
     kept: [f64; 3],
+    light: [f64; 2],
 }
 
 pub struct Lim4 {
@@ -875,6 +988,8 @@ pub struct Lim4 {
     pub reach: u32,
     pub bar: f64,
     pub field: [f64; 6],
+    /// `b_light`: the share of the light's matrix in the one-electron numbers, 0 after an `init`.
+    pub light: f64,
     /// The index tables, `98b_table4l.wat`, or `98b_table4h.wat` where the highest order is 16.
     pub tab: Tables,
     /// Stage 0: the Boys table, then the numbers of the spaces, each coefficient with its Gaussian's norm and
@@ -906,6 +1021,11 @@ pub struct Lim4 {
     pub nf: usize,
     pub o: usize,
     pub v: usize,
+    /// The inner orbitals, the lowest of the filled, which second order's outer sum leaves out: one an oxygen that
+    /// has its charge past STO-3G, where the tier freezes nothing, and else none.
+    pub inner: usize,
+    // each function at the nucleus in hand
+    touch: Vec<f64>,
     // the blocks of two pairs of shells: the kind, the rows, the first number; the two pairs; their functions' places
     blocks: usize,
     bl: Vec<[usize; 3]>,
@@ -999,6 +1119,7 @@ impl Lim4 {
             reach: 1,
             bar: 0.0,
             field: [0.0; 6],
+            light: 0.0,
             tab: tables(limits.order),
             boys: vec![],
             of: vec![],
@@ -1020,6 +1141,8 @@ impl Lim4 {
             nf: 0,
             o: 0,
             v: 0,
+            inner: 0,
+            touch: vec![0.0; limits.functions],
             blocks: 0,
             bl: vec![[0; 3]; limits.blocks],
             pr: vec![[NONE; 2]; limits.blocks],
@@ -1069,6 +1192,7 @@ impl Lim4 {
     pub fn init(&mut self) {
         self.head = Head::default();
         self.field = [0.0; 6];
+        self.light = 0.0;
         self.count = [0; SIDES];
         self.len = [0; 8];
         self.nat.clear();
@@ -1279,7 +1403,8 @@ impl Lim4 {
         self.st = (n + 1) & !1;
         self.n4 = (n + 3) & !3;
         self.w = row(n);
-        self.nf = if self.basis > 0 { heavy } else { 0 };
+        let heavy = if self.basis > 0 { heavy } else { 0 };
+        (self.nf, self.inner) = if self.limits.light { (0, heavy) } else { (heavy, 0) };
         let full = (e / 2) - self.nf.min(e / 2);
         let most = &self.limits;
         if ((e & 1) == 1)
@@ -1338,6 +1463,16 @@ impl Lim4 {
         k
     }
 
+    /// The triangles of stage 2: the overlap, the kinetic energy, the attraction and the six moments; in a tier of
+    /// the light the momentum's fourth power and the contact after them.
+    fn triangles(&self) -> usize {
+        if self.limits.light {
+            11
+        } else {
+            9
+        }
+    }
+
     /// The blocks: the pairs of shells by kind, in a kind by falling count of rows, then as `(i, j <= i)` run; two
     /// neighbours of a kind are a block, and the last of an odd kind stands alone in one. Then stage 1 and the
     /// overlap, the kinetic energy and the six moments of stage 2.
@@ -1382,7 +1517,8 @@ impl Lim4 {
             base += self.bl[b][1] * (2 * (4 + self.tab.kind[self.bl[b][0]][3]));
         }
         clear(&mut self.rows, base);
-        clear(&mut self.one, 9 * self.w);
+        let many = self.triangles() * self.w;
+        clear(&mut self.one, many);
         for b in 0..self.blocks {
             for lane in 0..2 {
                 self.lay_pair(b, lane);
@@ -1425,10 +1561,12 @@ impl Lim4 {
         // e[ORDERS (LINE d + POW i + j) + t]: the Hermite numbers of x^i on the first and x^j on the second along the
         // axis d
         let mut e = [0.0f64; ORDERS * (3 * LINE)];
-        // 3 LINE a kind, LINE an axis, POW i + j: the overlap, the kinetic energy, the first moment, the second
-        let mut u = [0.0f64; 4 * (3 * LINE)];
-        // WIDE a kind: the overlap, the kinetic energy, the six moments
-        let mut sum = [0.0f64; 8 * WIDE];
+        // 3 LINE a kind, LINE an axis, POW i + j: the overlap, the kinetic energy, the first moment, the second, and
+        // in a tier of the light the fourth derivative
+        let mut u = [0.0f64; 5 * (3 * LINE)];
+        // WIDE a kind: the overlap, the kinetic energy, the six moments, the momentum's fourth power
+        let mut sum = [0.0f64; 9 * WIDE];
+        let light = self.limits.light;
         let mut geo = [0.0f64; WIDE * PAIRED];
         let mut r = 0;
         for i in 0..na {
@@ -1457,7 +1595,7 @@ impl Lim4 {
                 let mut f0 = 0;
                 for ma in FROM[la]..FROM[la] + wa {
                     for mb in FROM[lb]..FROM[lb] + wb {
-                        let mut s = [0.0f64; 8];
+                        let mut s = [0.0f64; 9];
                         for k in n0..n0 + (self.tab.count[gc + f0] as usize) {
                             geo[k] = 0.0;
                         }
@@ -1485,6 +1623,13 @@ impl Lim4 {
                                 s[5] = s[5] + (c * (u(3, x) * yz));
                                 s[6] = s[6] + (c * (u(3, y) * xz));
                                 s[7] = s[7] + (c * (u(3, z) * xy));
+                                if light {
+                                    // the fourth derivative along each axis, and the motions of two axes eight times
+                                    let (kx, ky, kz) = (u(1, x), u(1, y), u(1, z));
+                                    let own = ((u(4, x) * yz) + (u(4, y) * xz)) + (u(4, z) * xy);
+                                    let two = ((kx * ky) * sz) + (((kx * kz) * sy) + ((ky * kz) * sx));
+                                    s[8] = s[8] + (c * (own + (8.0 * two)));
+                                }
                             }
                         }
                         // the factors along the radius; two Gaussians of one shell stand for both of their orders
@@ -1505,7 +1650,7 @@ impl Lim4 {
                                 }
                                 let f = (q * (wa * wb)) + f0;
                                 let c = c * s0;
-                                for k in 0..8 {
+                                for k in 0..if light { 9 } else { 8 } {
                                     sum[(WIDE * k) + f] = sum[(WIDE * k) + f] + (c * s[k]);
                                 }
                             }
@@ -1528,17 +1673,23 @@ impl Lim4 {
                 let o = if k < 2 { k } else { k + 1 };
                 self.one[(o * self.w) + m] = sum[(WIDE * k) + f];
             }
+            if light {
+                self.one[(9 * self.w) + m] = sum[(WIDE * 8) + f];
+            }
         }
     }
 
     /// One axis of a pair of Gaussians: `e` by the two steps `E(i + 1, j; t) = h E(t - 1) + pa E(t) + (t + 1) E(t +
     /// 1)` and the same in `j` with `pb`, to `la` and `lb + 2`; then the overlap, the kinetic energy, whose third
-    /// power the head tells of, and the two moments.
+    /// power the head tells of, and the two moments. A tier of the light goes to `lb + 4` and forms the fourth
+    /// derivative of `x^j exp(-b x^2)` on the second shell: with `B = 2b`, `((3 BB) (2jj + 2j + 1)) E_j - (((BB) B)
+    /// (4j + 6)) E_(j+2) + ((BB)(BB)) E_(j+4) - (B (2j (j - 1)(2j - 1))) E_(j-2) + (j (j - 1)(j - 2)(j - 3))
+    /// E_(j-4)`, a term after another in that order, the last two from `j = 2` and `j = 4` on.
     #[allow(clippy::too_many_arguments)]
     fn lay_axis(
         &self,
         e: &mut [f64; ORDERS * (3 * LINE)],
-        u: &mut [f64; 4 * (3 * LINE)],
+        u: &mut [f64; 5 * (3 * LINE)],
         d: usize,
         la: usize,
         lb: usize,
@@ -1550,8 +1701,9 @@ impl Lim4 {
     ) {
         let of = |i: usize, j: usize| ORDERS * ((LINE * d) + ((POW * i) + j));
         e[of(0, 0)] = 1.0;
+        let light = self.limits.light;
         for i in 0..=la {
-            for j in 0..=lb + 2 {
+            for j in 0..=lb + if light { 4 } else { 2 } {
                 if (i + j) == 0 {
                     continue;
                 }
@@ -1580,6 +1732,19 @@ impl Lim4 {
                 u[(3 * LINE) + q] = t;
                 u[(6 * LINE) + q] = e[k + 1] + (c * e[k]);
                 u[(9 * LINE) + q] = (2.0 * e[k + 2]) + (((2.0 * c) * e[k + 1]) + (((c * c) + h) * e[k]));
+                if light {
+                    let b4 = b2 * b2;
+                    let mut f = ((3.0 * b4) * ((((2 * j) * j) + ((2 * j) + 1)) as f64)) * e[k];
+                    f = f - (((b4 * b2) * (((4 * j) + 6) as f64)) * e[of(i, j + 2)]);
+                    f = f + ((b4 * b4) * e[of(i, j + 4)]);
+                    if j > 1 {
+                        f = f - ((b2 * ((((2 * j) * (j - 1)) * ((2 * j) - 1)) as f64)) * e[of(i, j - 2)]);
+                    }
+                    if j > 3 {
+                        f = f + (((((j * (j - 1)) * (j - 2)) * (j - 3)) as f64) * e[of(i, j - 4)]);
+                    }
+                    u[(12 * LINE) + q] = f;
+                }
             }
         }
     }
@@ -1592,8 +1757,46 @@ impl Lim4 {
         (&self.boys, self.limits.order + 7)
     }
 
+    /// Each function at the nucleus `c`: a shell's sum of its Gaussians there, a coefficient times `e^(-a r^2)` from
+    /// 0 on, times the component's sum of its terms, a factor times the powers of the three distances, each power by
+    /// its multiplications from 1.
+    fn lay_touch(&mut self, c: usize) {
+        for s in 0..self.shells {
+            let [m, k, first] = self.sh[s];
+            let [l, nc, np, x] = self.kept[k];
+            let d = [
+                self.r[3 * c] - self.r[3 * m],
+                self.r[(3 * c) + 1] - self.r[(3 * m) + 1],
+                self.r[(3 * c) + 2] - self.r[(3 * m) + 2],
+            ];
+            let r2 = ((d[0] * d[0]) + (d[1] * d[1])) + (d[2] * d[2]);
+            for q in 0..nc {
+                let mut radial = 0.0;
+                for i in 0..np {
+                    radial = radial + (self.boys[(x + (np * (q + 1))) + i] * exp_k(-(self.boys[x + i] * r2)));
+                }
+                for f in 0..MANY[l] {
+                    let ma = FROM[l] + f;
+                    let mut sum = 0.0;
+                    for t in 0..TERMS[ma] {
+                        let mut p = [1.0f64; 3];
+                        for a in 0..3 {
+                            for _ in 0..POWER[ma][(3 * t) + a] {
+                                p[a] = p[a] * d[a];
+                            }
+                        }
+                        sum = sum + (FACTOR[ma][t] * ((p[0] * p[1]) * p[2]));
+                    }
+                    self.touch[(first + (q * MANY[l])) + f] = radial * sum;
+                }
+            }
+        }
+    }
+
     /// The attraction to the nuclei that have their charge, stage 2's third matrix; and the one-electron numbers with
-    /// the field in them, an electron's charge -1: `T + V + F r + (G / 2) r^2`.
+    /// the field in them, an electron's charge -1: `T + V + F r + (G / 2) r^2`. In a tier of the light the contact
+    /// stands as the eleventh matrix, `sum of Z phi(A) phi(A)^T` over the nuclei that have their charge, rising, and
+    /// the one-electron numbers gain the share times `(MASS P) + (CONTACT C)`.
     fn lay_pull(&mut self) {
         let mut r = [V2::both(0.0); FOUR];
         for b in 0..self.blocks {
@@ -1629,7 +1832,25 @@ impl Lim4 {
                 }
             }
         }
-        self.len[2] = 9 * self.w;
+        let light = self.limits.light;
+        if light {
+            let (n, w) = (self.n, self.w);
+            for c in 0..self.nuclei {
+                if self.zs[c] == 0 {
+                    continue;
+                }
+                self.lay_touch(c);
+                let z = self.zs[c] as f64;
+                for i in 0..n {
+                    let zi = z * self.touch[i];
+                    for j in 0..=i {
+                        let m = ((10 * w) + row(i)) + j;
+                        self.one[m] = self.one[m] + (zi * self.touch[j]);
+                    }
+                }
+            }
+        }
+        self.len[2] = self.triangles() * self.w;
         clear(&mut self.core, self.w);
         for m in 0..self.w {
             let one = |k: usize| self.one[(k * self.w) + m];
@@ -1639,6 +1860,9 @@ impl Lim4 {
             }
             for k in 0..3 {
                 s = s + ((0.5 * self.field[3 + k]) * one(6 + k));
+            }
+            if light {
+                s = s + (self.light * ((MASS * one(9)) + (CONTACT * one(10))));
             }
             self.core[m] = s;
         }
@@ -2282,6 +2506,11 @@ impl Lim4 {
             e = e + (self.dp[m] * (self.core[m] + self.fock[m]));
         }
         left.level[0] = 0.5 * e;
+        if self.limits.light {
+            let (mass, contact) = (dot(&self.dp, &self.one[9 * w..10 * w]), dot(&self.dp, &self.one[10 * w..]));
+            left.light = [MASS * mass, CONTACT * contact];
+            left.level[3] = left.light[0] + left.light[1];
+        }
         left.trace = dot(&self.dp, &self.one[..w]);
         for k in 0..3 {
             left.dipole[k] = -dot(&self.dp, &self.one[(3 + k) * w..(4 + k) * w]);
@@ -2312,8 +2541,10 @@ impl Lim4 {
     // ---------------------------------------------------------------- second order
 
     /// Stage 7 and second order's energy. Each column turns its first function to the filled orbitals and its second
-    /// to the empty: `b(i; k, a)`. The products over the columns are `(ia|jb)`.
-    fn lay_second(&mut self) -> f64 {
+    /// to the empty: `b(i; k, a)`. The products over the columns are `(ia|jb)`. Two sums come of it: the outer, of
+    /// the pairs `(i, j <= i)` whose `j` is past the inner orbitals, and the whole. They are one number where no
+    /// orbital is an inner one.
+    fn lay_second(&mut self) -> [f64; 2] {
         let (n, st, n4, w, o, v) = (self.n, self.st, self.n4, self.w, self.o, self.v);
         let (nk, nk4, o4, v4) = (self.columns, (self.columns + 3) & !3, (o + 3) & !3, (v + 3) & !3);
         self.root.iter_mut().for_each(|x| *x = 0.0);
@@ -2339,7 +2570,7 @@ impl Lim4 {
             }
         }
         self.len[7] = o * size;
-        let mut sum = 0.0;
+        let (mut outer, mut sum) = (0.0, 0.0);
         for i in 0..o {
             for j in 0..=i {
                 let (x, y) = (&self.b[i * size..(i + 1) * size], &self.b[j * size..(j + 1) * size]);
@@ -2353,10 +2584,14 @@ impl Lim4 {
                         s = s + ((p * ((2.0 * p) - q)) / ((e - self.eps[o + a]) - self.eps[o + c]));
                     }
                 }
-                sum = sum + (if i == j { s } else { s + s });
+                let s = if i == j { s } else { s + s };
+                sum = sum + s;
+                if j >= self.inner {
+                    outer = outer + s;
+                }
             }
         }
-        sum
+        [outer, sum]
     }
 
     // ---------------------------------------------------------------- one solve
@@ -2418,7 +2653,11 @@ impl Lim4 {
         left.level[0] = left.level[0] + rep;
         if reach > 0 {
             let start = clock();
-            left.level[1] = left.level[0] + self.lay_second();
+            let [outer, sum] = self.lay_second();
+            left.level[1] = left.level[0] + outer;
+            if self.limits.light {
+                left.level[2] = left.level[0] + sum;
+            }
             self.time[3] += clock() - start;
         }
         if reach > 1 {
@@ -2462,19 +2701,26 @@ impl Lim4 {
         h.trace = left.trace;
         h.squares = left.squares;
         h.kept = left.kept;
+        h.light = left.light;
     }
 
     /// The solves of a call, one after another, each its sides with functions and with electrons. A set of sides that
     /// hold nuclei and were solved before, or none, takes that solve's numbers. `parts` holds for the seven parts of
     /// a three in its own functions. A refused call writes no reading.
     fn solves(&mut self, list: &[[usize; 2]], reach: u32, parts: bool) -> i32 {
+        self.laid = 0;
+        self.solves_on(list, reach, parts)
+    }
+
+    /// The same, the columns of the solves before standing where they are of the same sides' functions: `i_pair`'s
+    /// later shares, between which no nucleus and no space moves.
+    fn solves_on(&mut self, list: &[[usize; 2]], reach: u32, parts: bool) -> i32 {
         let mut level = [[0.0f64; 4]; 7];
         let mut energy = [0.0f64; 7];
         let mut sums = [0i32; 2];
         let mut each = [[0.0f64; 3]; 7];
         let mut left = Left::default();
         let mut here = 0;
-        self.laid = 0;
         for s in 0..SIDES {
             if self.count[s] > 0 {
                 here = here | (1 << s);
@@ -2546,6 +2792,59 @@ impl Lim4 {
     /// `init`.
     pub fn lay_field(&mut self, field: [f64; 6]) {
         self.field = field;
+    }
+
+    /// `b_light`: the share of the light's matrix in every solve, until the next `init`.
+    pub fn lay_light(&mut self, share: f64) {
+        self.light = share;
+    }
+
+    /// `i_pair`, tier S4i's: `p_solve(4)` by second order in its third space at the share 0, then the pair and each
+    /// side in the pair's functions at the shares 1/4 and -1/4 on the same columns, whatever the space, the reach and
+    /// the share stand at; the space and the share stand again at the end. Each part is the pair less its two sides
+    /// in the pair's functions: 5 the field, 6 the outer sum, 7 the whole sum, 4 the light's mean on the field's
+    /// density, all at the share 0; 1 the whole sum less the outer; 3 the field's slope in the share, twice what the
+    /// two shares differ by; 2 the same of the field with the whole sum; 0 the sum of 1 and 2.
+    pub fn inner_pair(&mut self) -> i32 {
+        if (self.count[0] == 0) || (self.count[1] == 0) {
+            return self.refuse(5, 0);
+        }
+        let (basis, share) = (self.basis, self.light);
+        self.basis = 2;
+        let mut part = [0.0f64; 12];
+        let mut p = [[0.0f64; 2]; 3];
+        for s in 0..3 {
+            self.light = [0.0, 0.25, -0.25][s];
+            let ret = if s == 0 {
+                self.solves(&PAIR, 1, false)
+            } else {
+                self.solves_on(&[[3, 3], [3, 1], [3, 2]], 1, false)
+            };
+            if ret == 0 {
+                self.basis = basis;
+                self.light = share;
+                return 0;
+            }
+            let e = self.head.level;
+            let (ab, a, b) = if s == 0 { (2, 3, 4) } else { (0, 1, 2) };
+            p[s] = [(e[ab][0] - e[a][0]) - e[b][0], (e[ab][2] - e[a][2]) - e[b][2]];
+            if s == 0 {
+                let o = |j: usize| e[j][1] - e[j][0];
+                let w = |j: usize| e[j][2] - e[j][0];
+                part[4] = (e[2][3] - e[3][3]) - e[4][3];
+                part[5] = p[0][0];
+                part[6] = (o(2) - o(3)) - o(4);
+                part[7] = (w(2) - w(3)) - w(4);
+                part[1] = part[7] - part[6];
+            }
+        }
+        part[3] = (p[1][0] - p[2][0]) * 2.0;
+        part[2] = (p[1][1] - p[2][1]) * 2.0;
+        part[0] = part[1] + part[2];
+        self.basis = basis;
+        self.light = share;
+        self.head.part = part;
+        1
     }
 
     /// `e_solve`: the nuclei of side 0.
@@ -2991,6 +3290,7 @@ pub enum Call {
     Reach(i32),
     Bar(i32),
     Field([f64; 6]),
+    Light(f64),
     Init(char),
     Atom(char, At),
     Solve(char, i32),
@@ -2999,6 +3299,7 @@ pub enum Call {
     Wide,
     Deep,
     Next,
+    Inner,
     Bend,
     Bent([i32; 4], [f64; 2]),
 }
@@ -3416,6 +3717,122 @@ pub fn scripts_h() -> Vec<(&'static str, Vec<Call>)> {
     out
 }
 
+/// The scripts of `INNER.md`'s B5, S4i's.
+pub fn scripts_i() -> Vec<(&'static str, Vec<Call>)> {
+    use Call::*;
+    let on = |tier: char, m: &[At]| -> Vec<Call> { m.iter().map(|&n| Atom(tier, n)).collect() };
+    let mut out = Vec::new();
+    // one water in the third space to second order at the three shares, then at a moved shape, one arm longer and
+    // out of the plane; in the fourth space; by the mean field in the two narrower
+    let mut c = vec![Basis(2), Reach(1)];
+    for share in [0.0, 0.25, -0.25] {
+        c.push(Init('e'));
+        c.extend(on('e', &water(0, [0.0; 3])));
+        c.extend([Light(share), Solve('e', 0)]);
+    }
+    lay(&mut c, 'e', &[(0, 8, 16, [0.3, -0.2, 0.1]), (0, 1, 1, [1.9, 0.1, 1.2]), (0, 1, 1, [-1.1, 0.3, 1.25])], 0);
+    c.push(Basis(3));
+    lay(&mut c, 'e', &water(0, [0.0; 3]), 0);
+    for basis in 0..2 {
+        c.extend([Basis(basis), Reach(0)]);
+        lay(&mut c, 'e', &water(0, [0.0; 3]), 0);
+    }
+    out.push(("water", c));
+    // the bond in the fourth space with a quarter of the light: each water beside the other without its charge
+    let mut c = vec![Basis(3), Reach(1), Init('p')];
+    c.extend(on('p', &bond()));
+    c.extend([Light(0.25), Solve('p', 4)]);
+    out.push(("beside", c));
+    // a water and a hydrogen's pair out of every plane of it, by `i_pair`: as they are, moved, turned
+    let mut two = water(0, [0.0; 3]);
+    two.extend([(1, 1, 1, [0.4, 3.9, 0.9]), (1, 1, 1, [1.1, 4.6, 1.9])]);
+    let mut c = Vec::new();
+    for k in 0..3 {
+        let to = |r: [f64; 3]| match k {
+            1 => [r[0] + 1.25, r[1] - 0.5, r[2] + 3.0],
+            2 => crate::exact4::turned(r),
+            _ => r,
+        };
+        c.push(Init('p'));
+        c.extend(two.iter().map(|&(s, z, a, r)| Atom('p', (s, z, a, to(r)))));
+        c.push(Inner);
+    }
+    out.push(("pair", c));
+    // the bond by `i_pair`; STO-3G, the mean field alone and half of the light stand before it and after it:
+    // `p_solve` reads them; then S4l's calls with that half
+    let mut c = vec![Basis(0), Reach(0), Init('p')];
+    c.extend(on('p', &bond()));
+    c.extend([Light(0.5), Inner, Solve('p', 4), Reach(1), Solve('t', 0), Bend]);
+    c.extend([Field([0.01, -0.02, 0.03, 0.004, -0.005, 0.006]), Solve('p', 3)]);
+    c.extend([Init('e'), Bent([8, 16, 1, 1], [1.5, 1.0])]);
+    out.push(("bond", c));
+    let h = |s: i32, x: f64, y: f64, w: f64| Atom('p', (s, 1, 1, [x, y, w]));
+    let at = |s: i32, z: i32, a: i32, w: f64| Atom('p', (s, z, a, [0.0, 0.0, w]));
+    let pairs = &three_pairs()[..4];
+    let mut c = vec![
+        // no nucleus, 5; one side, 5
+        Init('p'),
+        Inner,
+        Solve('e', 0),
+        h(0, 0.0, 0.0, 0.0),
+        h(0, 0.0, 0.0, 1.4),
+        Inner,
+        h(1, 3.0, 0.0, 0.0),
+        // an odd electron, 11
+        Inner,
+        h(1, 3.0, 0.0, 1.4),
+        // words, 1; no row in the spaces, 2; no such side for any call, 3; a place that is no number, an endless one,
+        // one 1/128 of a bohr from a nucleus, 4
+        at(0, 2, 1, 4.0),
+        at(0, 0, 1, 4.0),
+        at(1, 9, 19, 4.0),
+        h(2, 0.0, 0.0, 4.0),
+        h(-1, 0.0, 0.0, 4.0),
+        Atom('t', (2, 1, 1, [0.0, 0.0, 4.0])),
+        h(0, f64::NAN, 0.0, 4.0),
+        h(1, 0.0, f64::INFINITY, 4.0),
+        h(0, 3.0078125, 0.0, 0.0),
+        // the shape: 1, 2, 4, then 9 in STO-3G
+        Basis(0),
+        Bent([2, 1, 1, 1], [1.5, 1.0]),
+        Bent([8, 16, 0, 1], [1.5, 1.0]),
+        Bent([8, 16, 1, 1], [0.0, 1.5]),
+        Bent([8, 16, 1, 1], [0.5, 0.5]),
+        // the reach's ends, and the spaces'
+        Reach(-1),
+        Reach(9),
+        Basis(4),
+        h(0, 0.0, 0.0, 0.0),
+        h(0, 0.0, 0.0, 1.4),
+        Solve('e', 0),
+        Basis(-1),
+        // two of hydrogen's pairs across each other in 1/64 of a bohr, 7
+        h(0, 0.0078125, 0.0, 0.0),
+        h(0, -0.0078125, 0.0, 0.0),
+        h(1, 0.0, 0.0078125, 0.0),
+        h(1, 0.0, -0.0078125, 0.0),
+        Inner,
+        // a field without an end leaves no mean field, 12; a share that is no number as well
+        Init('p'),
+    ];
+    c.extend(on('p', pairs));
+    c.extend([Field([0.0, 0.0, f64::INFINITY, 0.0, 0.0, 0.0]), Inner, Init('p')]);
+    c.extend(on('p', pairs));
+    c.extend([Light(f64::NAN), Solve('p', 3)]);
+    // ten oxygens fill a side, an eleventh is refused, 3; their forty filled orbitals pass the limit, 11
+    c.push(Init('p'));
+    c.extend((0..11).map(|i| at(0, 8, 16, 3.0 * f64::from(i))));
+    c.push(Solve('e', 0));
+    // a water beside two has 231 functions in the third space: `i_pair` is refused before its first solve, 11
+    c.push(Init('p'));
+    for i in 0..3 {
+        c.extend(on('p', &water(i32::from(i > 0), [0.0, 6.0 * f64::from(i), 0.0])));
+    }
+    c.push(Inner);
+    out.push(("refuse", c));
+    out
+}
+
 /// Run one call; one that returns nothing has 0 in its record.
 pub fn run(k: &mut Lim4, c: Call) -> i32 {
     match c {
@@ -3435,6 +3852,10 @@ pub fn run(k: &mut Lim4, c: Call) -> i32 {
             k.lay_field(f);
             0
         }
+        Call::Light(s) => {
+            k.lay_light(s);
+            0
+        }
         Call::Init(_) => {
             k.init();
             0
@@ -3449,6 +3870,7 @@ pub fn run(k: &mut Lim4, c: Call) -> i32 {
         Call::Wide => k.wide_third(),
         Call::Deep => k.deep_pair(),
         Call::Next => k.next_pair(),
+        Call::Inner => k.inner_pair(),
         Call::Bend => k.bend(),
         Call::Bent(n, x) => k.bent(n[0], n[1], n[2], n[3], x[0], x[1]),
     }
@@ -3489,6 +3911,9 @@ pub fn record(k: &Lim4, ret: i32) -> String {
         out.extend(h.step.map(hex));
         out.extend((8..18).map(|i| format!("\"0x{:016x}\"", k.stage(i))));
     }
+    if k.limits.light {
+        out.extend(h.light.map(hex));
+    }
     format!("[{}]", out.join(","))
 }
 
@@ -3500,6 +3925,7 @@ fn call_json(c: Call) -> String {
         Call::Reach(r) => format!("[\"b_reach\",{r}]"),
         Call::Bar(b) => format!("[\"d_bar\",{b}]"),
         Call::Field(f) => format!("[\"b_field\",{}]", f.map(hex).join(",")),
+        Call::Light(s) => format!("[\"b_light\",{}]", hex(s)),
         Call::Init(t) => format!("[\"{t}_init\"]"),
         Call::Atom('e', (_, z, a, r)) => format!("[\"e_atom\",{z},{a},{}]", three(r)),
         Call::Atom(t, (s, z, a, r)) => format!("[\"{t}_atom\",{s},{z},{a},{}]", three(r)),
@@ -3510,6 +3936,7 @@ fn call_json(c: Call) -> String {
         Call::Wide => "[\"w_third\"]".to_string(),
         Call::Deep => "[\"d_pair\"]".to_string(),
         Call::Next => "[\"h_pair\"]".to_string(),
+        Call::Inner => "[\"i_pair\"]".to_string(),
         Call::Bend => "[\"t_bend\"]".to_string(),
         Call::Bent(n, x) => format!("[\"e_bent\",{},{},{},{},{},{}]", n[0], n[1], n[2], n[3], hex(x[0]), hex(x[1])),
     }
@@ -3674,6 +4101,17 @@ pub fn table_wat_h() -> String {
     )
 }
 
+/// `engine/kernel/src_s4i/98b_table4i.wat`: S4i's four spaces in the layout of `PARTS_H`, whose index tables it
+/// shares with S4h: 216 declared numbers and 55 shells stand in the room of S4h's 253 and 72.
+pub fn table_wat_i() -> String {
+    wat_of(
+        ";; generated by holon-kernel-ref examples/pin4i.rs: STO-3G and aug-cc-pVDZ for hydrogen and oxygen, \
+         aug-cc-pwCVTZ and aug-cc-pwCVDZ for oxygen with aug-cc-pVDZ for hydrogen, as published, and the index \
+         tables of lim4.rs, laid out as its PARTS_H says\n",
+        &bytes_of(&S4I, &PARTS_H),
+    )
+}
+
 fn wat_of(head: &str, bytes: &[u8]) -> String {
     let mut out = String::from(head);
     out.push_str(&format!("(data (i32.const 0x{TABLE_AT:X}) \""));
@@ -3683,3 +4121,6 @@ fn wat_of(head: &str, bytes: &[u8]) -> String {
     out.push_str("\")\n");
     out
 }
+
+/// Tier S4g, the electrons' lag behind the nuclei (`kernel/briefs/LAG.md`, Brief 37): `src/lim4/lag4.rs`.
+pub mod lag4;

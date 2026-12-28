@@ -1,0 +1,11 @@
+Q0 bits: PASS: 6 states, 48 places by the record's spread and by a laid one, the line and its record, a molecule of 127 calls and 22 rows by both forms are the pins'; S4m's M0 is green on this module
+Q1 the state: PASS: 200 pulls: a growth misses the slope of A20 by 1.7e-11 bohr at the most, bar 1e-7; a mean square by 5.1e-13, bar 1e-7; 0 answers are not S4m's by bits
+Q2 shared once: PASS: 200 drawn sets of 2 to 6 linear arms: the levels less half of what two share miss the joint energy by 8.7e-19 at the most, bar 1e-12; equal arms by the ratio miss it by 8.7e-19, bar 1e-12; 0 are refused
+Q3 the passes: PASS: 48 places, by the record's spread and by a laid one: e is 0.101 at the most, bar 0.2; the ratio stands within 5.8e-3 kJ/mol of the pull stretched by hand, bar 0.01; the module's added pull, first pass, spread and turning miss this file's own by 1.0e-14, 9.3e-15, 9.1e-15, 1.8e-14 kJ/mol, bar 1e-9
+Q4 the solves: PASS: 3792 units stand and 0 are refused; ice at 240 K: the other cut moves the mean by -0.0018 kJ/mol, bar 0.02; the first pass is -0.2438, -0.0008 from the trial's, bar 0.015, and its slope 1.147, -0.023 from it, bar 0.15; the liquid at 300 K: the other cut moves the mean by -0.0006 kJ/mol, bar 0.02; the first pass is -0.1446, 0.0014 from the trial's, bar 0.015, and its slope 0.599, -0.021 from it, bar 0.15
+Q5 the line: PASS: what the 48 places have past the line is 0.0519 kJ/mol rms, bar 0.06, and -0.0001 in the mean of ice at 240 K and 0.0001 in the mean of the liquid at 300 K, bar 0.02; F at 3.61 and 3.23 moves a phase's mean by 0.0175 at the most, bar 0.02; this file's own least squares miss the numbers' lines by 8.0e-15 kJ/mol, bar 1e-8
+Q6 the words: PASS: a body of 24 waters, 2300 rows, 80 of them pairs past 14 bohr, which keep S4r's word: the others' sum, -50.2990 kJ/mol, misses the line on its molecules by 9.4e-13 kJ/mol, bar 1e-9; the line on a molecule less its constant misses this file's by 5.7e-16, bar 1e-9; of 1522 rows by the numbers 0, 1, 1, 1, 0 are not S4r's words by bits
+Q7 the rest: PASS: 23 calls answer as the pins have them, refused or not; no import; 5069 pages, the least and the most
+FQ5 a unit's processor time by the number of its neighbours: 12.8 s of 1, 768 units; 36.3 s of 2, 2976 units
+a place's shared answer and turning: 0.97 ms of a processor, the median of five
+S4s kernel gates: 8/8

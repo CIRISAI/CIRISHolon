@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.trial.trial.misses.qualifies.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.trial.misses"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.trial.liquid"
+ },
+ "because": "The law whose liquid stands near real water's density holds it too weakly at the same temperatures."
+}

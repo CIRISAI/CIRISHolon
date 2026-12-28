@@ -1780,8 +1780,48 @@ On law 7's own places a water answers all of its neighbours at once (S4m, `engin
 of its pairs and its triples, which S4r forms, miss −0.036 ± 0.021 kJ/mol a molecule of that answer in the liquid at
 300 K, under the 0.047 that the own pull's form leaves in doubt. In ice at 240 K they miss −0.198 ± 0.015, where the
 doubt is 0.058. The places stand still in both readings, and no term of law 7 takes what is missed.
-`engine/kernel/DELTAS.md` lists each difference of that water from real water, with the wire that closes it. The six
-constants of the cube's clock are read on record 3's grown law (`engine/kernel/briefs/ROW.md`,
+The neighbours' own arms grow too, and the kernel lets all of them answer together and counts what two share once
+(S4s, `engine/kernel/S4S_RESULTS.md`), built from its brief with no stake (`engine/kernel/briefs/SHARED.md`). The
+shared answer is −0.261 ± 0.016 kJ/mol a molecule of ice at 240 K and −0.155 ± 0.024 of the liquid at 300 K, and the
+pull of a molecule's own turning adds −0.281 ± 0.009 and −0.183 ± 0.017. The neighbours' own quiver adds −0.036 ±
+0.002 and −0.024 ± 0.004. One line for both phases lays them and the level on the words of pairs and triples, and
+leaves 0.061 kJ/mol a molecule between the two phases' levels. No walk takes these words, and law 7's rows hold S4r's.
+The tier's first edition stands on the branch `claude/water-runs-46`.
+The kernel solves a pair of waters with all twenty electrons, and with light's first order in the same solve (S4i,
+`engine/kernel/S4I_RESULTS.md`), built from its brief with no stake (`engine/kernel/briefs/INNER.md`). The inner
+electrons and the light together hold −0.100 kJ/mol in a hydrogen bond at 2.92 Å, and −0.259 ± 0.009 a molecule of the
+walked liquid by 600 solved pairs. Two numbers carry the word to the pairs left, and on trial they read −0.2432 ±
+0.0008 on law 7's kept places at 300 K. A lone water's rest moves by −0.0008 Å and +0.05°. No walk of this commit
+takes the word. It is for the next law's pairs.
+Law 7 with a trial's words of the arms is walked beside law 7 and real water (`engine/kernel/TRIAL_WALKS_RESULTS.md`).
+S4s's own line takes the trial's place in the next law, and no walk stands on it. The trial's liquid stands within
+about 0.6% of real water's density from 260 to 340 K. Its ice at 240 K, with no faces, reads 0.9068 ± 0.0006 g/cm³,
+law 7's 0.8959 ± 0.0005 and real ice 0.9213. Ice and liquid are bound some 4% too weakly, the heat capacity is 6 to
+12% low, and the faces of hot water pull too weakly. No module of the tree holds the trial's record, and the file
+names the commits that hold the logs.
+The kernel reads the electrons' lag behind the moving nuclei from the mean field at two places a step apart (S4g,
+`engine/kernel/S4G_RESULTS.md`), built from its brief with no stake (`engine/kernel/briefs/LAG.md`). A lone water of
+the liquid's shape costs 7.0874 kJ/mol by it. On law 7's walked places it binds the liquid by 0.119 ± 0.005 kJ/mol a
+molecule in a bath at 300 K and ice by 0.147 ± 0.004 at 240 K, and deuterium halves it. No term of law 7 takes it.
+The line's trials and its report stand on the branch `claude/water-runs-11`.
+The kernel walks one copy of each water with its nuclei's spread kept (S5g, `engine/kernel/S5G_RESULTS.md`), built
+from its brief with no stake (`engine/kernel/briefs/SPREAD.md`). Each step lays each water to both sides of its place
+and moves it under the mean of the two pushes, and the baths draw their noise in the middle of the move. A published
+ice at 240 K reads 0.9264 ± 0.0005 g/cm³ where nothing pushes, against 0.925 ± 0.002, and at a side of 22.0 Å steps of
+5 and 2.5 fs agree. Its energy misses its bar, −54.991 ± 0.017 kJ/mol a molecule against −54.90 ± 0.05. The bar is
+not moved, and the tier ships with that test red, 13 of 14. Its cost stands at its bar's edge, met in one whole run
+and missed in the other. No number of law 7, of its sheet or of the page moves by this build. The line's trials and
+its older editions stand on the branch `claude/water-runs-32`.
+Under law 7 the kernel foretells how heavy water differs from ordinary water (`engine/kernel/HEAVY_RESULTS.md`). The
+hydrogen's mass is turned to the deuteron's, 2 by the hadron's count, and no measured number of heavy water enters a
+program. Two lone molecules hold each other 1240.7 ± 1.0 cm⁻¹ deep, where 1244 ± 10 is measured. Heavy steam at 300 K
+stands at 0.784 of ordinary steam's pressure, where 0.866 is measured. Heavy water boils 3.05 K higher and melts 6.7 K
+higher, where 1.4 and 3.82 K are measured. The predictions are not blind. The rule of issue #550 refutes the nuclei's
+part under 0.78. Three of the six readings of the walk stand there, and the ruling is open and the research lead's.
+The next test is the same turn of the mass in the spread walk. No module of this work is in the tree. Its report and
+its tables stand on the branch `claude/water-runs-5`.
+`engine/kernel/DELTAS.md` lists each difference of law 7's water from real water, with the wire that closes it. The
+six constants of the cube's clock are read on record 3's grown law (`engine/kernel/briefs/ROW.md`,
 `engine/kernel/ROW_RESULTS.md`), five with every bar held: its ice and its liquid balance at 244.0 ± 0.5 K, and its
 heat of melting is 7.62 ± 0.13 kJ/mol.
 Item 5, the allocator's price (`engine/kernel/briefs/PRICE.md`): the

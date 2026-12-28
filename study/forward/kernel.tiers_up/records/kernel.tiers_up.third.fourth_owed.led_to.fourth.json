@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.third.fourth_owed.led_to.fourth",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.third.fourth_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.third.fourth"
+ },
+ "because": "The question asked what four waters hold past three. The theorem says how that is added once, whatever its size, and leaves the size to a solve."
+}

@@ -1,0 +1,207 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.shared.line",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T08:53:46+00:00",
+ "says": "One line for ice and the liquid lays the whole answer of a water's arms on the words of its pairs and its triples: −0.2483 kJ/mol a water, 0.5395 of the pairs' words, 1.6222 of the triples' words of two pulls and 1.5394 of the triples' own. It leaves 0.061 kJ/mol a water between the two phases' levels.",
+ "about": {
+  "what": "model",
+  "name": "one line of the arms' answer on the words of pairs and triples, for the kernel's ice and its liquid"
+ },
+ "when": "The line is the sum of four: the answer to the arms at rest, the shared answer, the turning and the neighbours' quiver. The first stands on 608 molecules of frames of law 7's spread walk, 320 of ice at 240 K and 288 of the liquid at 300 K, each at three volumes, and the line leaves 0.186 kJ/mol rms of those 1,824 rows. At the molecules' own volume it leaves 0.029 ± 0.011 in ice and −0.032 ± 0.011 in the liquid. No bar reads that, and no cause of it is read. On frames of the classical walk a line formed there leaves 0.080 between the two. The other three stand on 48 places, and the line leaves 0.0519 kJ/mol rms of their sum. The line was read once on the classical walk's frames before these. No walk takes these words: law 7's rows hold the arms' answers to one and to two neighbours. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8f755ee82e194d44bbbf958d32a8b1ebe7da7aad75a883cbbdf1a0079c3470a6"
+    },
+    "at": "CIRISAI/CIRISHolon 5e0df8cd2468a2c04eaf039c8d71bfa741c084c2 engine/kernel/S4S_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3f01430517b89022aff9e6d46859fbfb2262dcf62284a0aec39db23161e801c6"
+    },
+    "at": "CIRISAI/CIRISHolon 5e0df8cd2468a2c04eaf039c8d71bfa741c084c2 engine/kernel/run4s.mjs"
+   },
+   "how": "the program that solves the places and tells the means"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d6833d3fddb57e19b9f3033f632c5d974041c0866df7fcc8b32a56310a591431"
+    },
+    "at": "CIRISAI/CIRISHolon 5e0df8cd2468a2c04eaf039c8d71bfa741c084c2 engine/kernel/s4s_runs/script4s.bin"
+   },
+   "how": "the places' states and every solved unit, as the module takes them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "539f71da54f3cf67bb0122e38dce6b2db6f95038ad50a60e326fecc1ff08177d"
+    },
+    "at": "CIRISAI/CIRISHolon 5e0df8cd2468a2c04eaf039c8d71bfa741c084c2 engine/kernel/kernel_s4s.wasm"
+   },
+   "how": "the module that answers"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b2446e87559085eed7edfcaceff3d583bc6635c176a2eb33de9f4d8e435a95ae"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/s4s_read.json"
+   },
+   "how": "this maker's own reading of the module on the kept solves"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.shared.bits"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f2f0cdf7dda63466e53cc3c3870da0c823219aef110612f0f853c76ff70052af"
+    },
+    "at": "CIRISAI/CIRISHolon 5e0df8cd2468a2c04eaf039c8d71bfa741c084c2 engine/kernel/s4s_runs/levelq_1of4.jsonl"
+   },
+   "how": "a line a molecule and volume, from one quarter of the spread walk's frames"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6a568998d27a48701ed21555888bbf211681ec355e87b77cd90dc18c4e8957cc"
+    },
+    "at": "CIRISAI/CIRISHolon 5e0df8cd2468a2c04eaf039c8d71bfa741c084c2 engine/kernel/s4s_runs/levelq_2of4.jsonl"
+   },
+   "how": "a line a molecule and volume, from one quarter of the spread walk's frames"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "78a6a48dfb1ae7a99a8edd968105cfe5dec615dbc83bbf1f5b6045b016fc62e8"
+    },
+    "at": "CIRISAI/CIRISHolon 5e0df8cd2468a2c04eaf039c8d71bfa741c084c2 engine/kernel/s4s_runs/levelq_3of4.jsonl"
+   },
+   "how": "a line a molecule and volume, from one quarter of the spread walk's frames"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e4178a799cf5c4085b450c0252765f4ab17bc9296662ca7bb3d5f9101aa83f95"
+    },
+    "at": "CIRISAI/CIRISHolon 5e0df8cd2468a2c04eaf039c8d71bfa741c084c2 engine/kernel/s4s_runs/levelq_4of4.jsonl"
+   },
+   "how": "a line a molecule and volume, from one quarter of the spread walk's frames"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.third.carried"
+   },
+   "how": "why a line on every water's words is the same line on the pairs and the triples"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.shared.answer"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.shared.turning"
+   }
+  }
+ ],
+ "wrong_if": "run4s.mjs line, run again on the kept files and these bytes, forms other numbers, or it leaves another mean of either phase.",
+ "numbers": [
+  {
+   "name": "the constant",
+   "value": "-0.2483",
+   "unit": "kJ/mol a water"
+  },
+  {
+   "name": "of the pairs' words",
+   "value": "0.5395",
+   "unit": "ratio"
+  },
+  {
+   "name": "of the triples' words of two pulls",
+   "value": "1.6222",
+   "unit": "ratio"
+  },
+  {
+   "name": "of the triples' own words",
+   "value": "1.5394",
+   "unit": "ratio"
+  },
+  {
+   "name": "left between the two phases' levels",
+   "value": "0.061",
+   "unit": "kJ/mol a water"
+  },
+  {
+   "name": "left of the level, ice",
+   "value": "0.029",
+   "unit": "kJ/mol a water"
+  },
+  {
+   "name": "its error, ice",
+   "value": "0.011",
+   "unit": "kJ/mol a water"
+  },
+  {
+   "name": "left of the level, the liquid",
+   "value": "-0.032",
+   "unit": "kJ/mol a water"
+  },
+  {
+   "name": "its error, the liquid",
+   "value": "0.011",
+   "unit": "kJ/mol a water"
+  },
+  {
+   "name": "left of the level's rows, rms",
+   "value": "0.186",
+   "unit": "kJ/mol a water",
+   "out_of": "1824"
+  },
+  {
+   "name": "left of the other three at the places, rms",
+   "value": "0.0519",
+   "unit": "kJ/mol a water",
+   "out_of": "48"
+  }
+ ],
+ "native": {
+  "id": "SHARED.md, FQ3",
+  "label": "the line"
+ }
+}

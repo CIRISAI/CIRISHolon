@@ -1,21 +1,24 @@
 // The Study statements of the kernel's tiers up from the hadron, one group a tier: the nucleus, the bench, the exact
 // solve of a molecule's electrons, the pair of molecules, the molecule's law, its seventh column with the fit of its
-// numbers, the law grown from the pairs that its own walk visits, three molecules solved at once, what the third adds
-// in the law of the step, a clock for each part of the force, one, two and three waters in a wider space and at that
-// space's limit, what their arms give back to a neighbour, the law that joins that space, the law in which the whole
-// liquid answers, three waters at their own space's limit and past second order, what pulls a water's arm, what a
-// water answers to all of its neighbours at once, the law that sees a neighbour finer, the nuclei's motion held in
-// counts, the chain that lays the cube's sheet from a walk, that sheet in counts, and the row of the cube's clock read
-// from the walk of its molecules. Two groups more hold the trials
-// a tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only. Each number is read from a module's exports, from a pinned
-// results file or from a run's or a trial's log, and none is typed here.
+// numbers, the law grown from the pairs that its own walk visits, three molecules solved at once, what the third
+// adds in the law of the step, a clock for each part of the force, one, two and three waters in a wider space and at
+// that space's limit, what their arms give back to a neighbour, the law that joins that space, the law in which the
+// whole liquid answers, three waters at their own space's limit and past second order, what pulls a water's arm,
+// what a water answers to all of its neighbours at once and what it adds when their arms answer too, a pair's inner
+// electrons and light's first order, the electrons' lag behind the moving nuclei, the law that sees a neighbour
+// finer, the nuclei's motion held in counts, the walk that keeps each molecule's spread, the chain that lays the
+// cube's sheet from a walk, that sheet in counts, heavy water beside ordinary water, a trial law's walks beside real
+// water, and the row of the cube's clock read from the walk of its molecules. Two groups more hold the trials a
+// tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only.
+// Each number is read from a module's exports, from a pinned results file or from a run's or a trial's log, and none
+// is typed here.
 //
 // usage: node study/forward/kernel.tiers_up/make_records.mjs [options]
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
-//                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, fine, motion, sheet,
-//                   counted, cells, row, pair_trial and crossing_trial
+//                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, shared, inner, lag, fine,
+//                   motion, spread, sheet, counted, heavy, trial, cells, row, pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -62,10 +65,16 @@ const TIER = {
   next: { make: nextSpace, module: "kernel_s4h.wasm", tag: "4h", results: "S4H_RESULTS.md" },
   pulls: { make: pulls, module: "kernel_s4r.wasm", tag: "4r", results: "S4R_RESULTS.md" },
   summed: { make: summed, module: "kernel_s4m.wasm", tag: "4m", results: "S4M_RESULTS.md" },
+  shared: { make: shared, module: "kernel_s4s.wasm", tag: "4s", results: "S4S_RESULTS.md" },
+  inner: { make: inner, module: "kernel_s4i.wasm", tag: "4i", results: "S4I_RESULTS.md" },
+  lag: { make: lag, module: "kernel_s4g.wasm", tag: "4g", results: "S4G_RESULTS.md" },
   fine: { make: fine, module: "kernel_s5s.wasm", tag: "5s", results: "S5S_RESULTS.md" },
   motion: { make: motion, module: "kernel_s5n.wasm", tag: "5n", results: "S5N_RESULTS.md" },
+  spread: { make: spread, module: "kernel_s5g.wasm", tag: "5g", results: "S5G_RESULTS.md" },
   sheet: { make: sheet, module: "kernel_s5v.wasm", tag: "5v", results: "S5V_RESULTS.md" },
   counted: { make: countedSheet, trial: "count5v.mjs", results: "COUNTED_RESULTS.md" },
+  heavy: { make: heavy, trial: "HEAVY_RESULTS.md", results: "HEAVY_RESULTS.md" },
+  trial: { make: trial, trial: "TRIAL_WALKS_RESULTS.md", results: "TRIAL_WALKS_RESULTS.md" },
   cells: { make: cells, module: "kernel_s5h.wasm", tag: "5h", results: "S5H_RESULTS.md" },
   row: { make: row, trial: "s5y_runs/row", results: "ROW_RESULTS.md" },
   pair_trial: { make: pairTrial, trial: "s4p_runs/trial" },
@@ -186,7 +195,8 @@ const COUNT = { gates: /`node gate\w+\.mjs[^`]*`[^.|]*?(\d+) of (\d+)/,
   plants: /(?:`node plants\w+\.mjs[^`]*`[^.|]*?|planted fault is caught\*\*: )(\d+) of (\d+)/i };
 const results = (g) => (fs.existsSync(kernel(TIER[g].results)) ? flat(kernel(TIER[g].results)) : "");
 const counted = (g, what) => OPT[what][g] ?? COUNT[what].exec(results(g))?.slice(1);
-function checks(g, found) {
+// (note: a flag that the gate is read with, and a sentence more on the gate and one on its faults)
+function checks(g, found, note = {}) {
   const T = TIER[g], res = kernel(T.results), text = results(g), mod = kernel(T.module);
   const gate = counted(g, "gates"), caught = counted(g, "plants"), two = T.beside;
   const names = two ? `${T.module} and ${two}` : T.module, module = two ? "modules" : "module";
@@ -201,7 +211,7 @@ function checks(g, found) {
     statement(`${g}.plants`, { found, what: "instrument", about: `the planted faults of ${names}`,
       says: `The gate of ${names} catches ${caught[0]} of the ${caught[1]} faults planted in the ${module}.`,
       when: "Each fault is one edit built into a copy of the module, and it is caught when a test of the gate " +
-        "reads red. The count speaks of the listed faults and of no other.",
+        "reads red. The count speaks of the listed faults and of no other." + (note.plants ?? ""),
       grounds: run.filter(Boolean), wrong_if: `engine/kernel/plants${T.tag}.mjs, run again, leaves one of the caught faults green.`,
       numbers: [num("faults caught", caught[0], "faults", caught[1])], native: { id: `plants${T.tag}.mjs` },
       use: { f8: ["test", "F8 asks for planted faults behind each equality; these are this tier's."] } });
@@ -213,10 +223,12 @@ function checks(g, found) {
     says: (bits ? `${names} ${two ? "equal their" : "equals its"} Rust referee by bits ${where}. ` : "") +
       `The gate of ${names} reads ${gate[0]} of ${gate[1]} tests green.`,
     when: `The ${module} ${two ? "are" : "is"} hand-written WebAssembly text and the referee is Rust, and they share no code. The ` +
-      "comparison covers the calls of the scripts and no other call. It is a comparison of bits and not a proof.",
+      "comparison covers the calls of the scripts and no other call. It is a comparison of bits and not a proof." +
+      (note.gate ?? ""),
     grounds: [...run, fs.existsSync(pins) && file("run", pins, "what the referee computes at every record"),
       own("control", `${g}.plants`)].filter(Boolean),
-    wrong_if: `engine/kernel/gate${T.tag}.mjs, run again on these bytes, reads another count of green tests.`,
+    wrong_if: `engine/kernel/gate${T.tag}.mjs${note.flag ?? ""}, run again on these bytes, reads another count of ` +
+      "green tests.",
     numbers: [bits && num("call records equal by bits", records_equal, "records", records_equal),
       num("tests green", gate[0], "tests", gate[1])].filter(Boolean),
     native: { id: `gate${T.tag}.mjs`, label: "bits" },
@@ -1456,6 +1468,493 @@ function summed(mod) {
     "at once gains more than those words hold.", "summed");
 }
 
+// ================================================================== the arms' shared answer: kernel_s4s.wasm
+// The numbers are S4S_RESULTS.md's, which run4s.mjs tells of the kept solves. The module answers its 48 places again
+// here, and a number that the results print otherwise stops the group.
+async function shared(mod) {
+  const whose = TIER.shared.results, told = results("shared").replaceAll("−", "-"), found = since(kernel(whose), TODAY);
+  const brief = flat(kernel("briefs/SHARED.md")).replaceAll("−", "-"), ICE = "ice240", LIQUID = "liq300", bare = (x) => x.replace("-", "");
+  checks("shared", found);
+
+  // a row of the finding's table, ice and the liquid, and the slope that stands under it
+  const PAIR = "\\**(-?[\\d.]+) ± ([\\d.]+)\\** \\| \\**(-?[\\d.]+) ± ([\\d.]+)\\** \\|";
+  const row = (what) => pick(told, new RegExp(`\\| \\**${what}\\** \\| ${PAIR}`), whose);
+  const slope = (what) => pick(told, new RegExp(`\\| \\**${what}\\** \\| [^|]* \\| [^|]* \\| \\| its slope \\| ${PAIR}`), whose);
+  const END = "the shared answer at its end", TURNING = "what the turning adds", QUIVER = "what the neighbours' own spread adds";
+  const end = row(END), first = row("the shared answer, first pass"), turning = row(TURNING), quiver = row(QUIVER), level = row("the level in the summed pull");
+  const endSlope = slope(END), turningSlope = slope(TURNING);
+  const [n, , nLiquid] = pick(told, /\| molecules, places \| (\d+), (\d+) \| (\d+), \d+ \|/, whose), [units] = pick(told, /\| ([\d,]+) units stand;/, whose);
+  const line = pick(told, /\| \*\*the line\*\* \| \*\*(-[\d.]+)\*\* \| \*\*([\d.]+)\*\* \| \*\*([\d.]+)\*\* \| \*\*([\d.]+)\*\* \|/, whose);
+  const [most, byHand] = pick(told, /e ([\d.]+) at the most; the ratio ([\d.]+e-\d+) kJ\/mol off the pull stretched by hand/, whose);
+  const [left, ends] = pick(told, /([\d.]+) kJ\/mol rms is left of the 48 places and [\d.]+ of a phase's mean; F at either end moves a mean by ([\d.]+) \|/, whose);
+  const [leftRows, rows] = pick(told, /no bar reads it: ([\d.]+) kJ\/mol rms of its ([\d,]+) rows/, whose);
+  const [molecules, ofIce, ofLiquid] = pick(told, /The level's list is (\d+) molecules of the spread walk's own frames, (\d+) of ice and (\d+) of the liquid, each at three volumes/, whose);
+  const off = pick(told, /\| the spread walk's frames \| the same \| (-?[\d.]+) ± ([\d.]+), \S+ ± [\d.]+ \| (-?[\d.]+) ± ([\d.]+), \S+ ± [\d.]+ \|/, whose);
+  const [apart, apartClassic] = pick(told, /so lays the two levels ([\d.]+) kJ\/mol apart from where they stand, and ([\d.]+) on the classical frames\./, whose);
+  const [trial, trialMiss] = pick(told, /\| FQ2 the turning's \| (-[\d.]+), [^|]*\|[^|]*: ice misses the trial's by ([\d.]+) \|/, whose);
+  const [pullIce, pullLiquid, pull] = pick(brief, /On trial ([\d.]+) kJ\/mol a bohr in ice at 240 K and ([\d.]+) in the liquid at 300 K; the record holds one number, their middle, ([\d.]+),/, "SHARED.md");
+  const [near] = pick(brief, /\*\*Two neighbours count where one of them is under ([\d.]+) bohr\.\*\*/, "SHARED.md"), [space] = pick(brief, /second order in (aug-cc-pVDZ);/, "SHARED.md");
+
+  // the 48 places answered again, and the level's rows beside its own line
+  const V = await import(pathToFileURL(kernel("scripts4s.mjs")).href), H = await import(pathToFileURL(kernel("run4s.mjs")).href);
+  const reading = standing("s4s_read.json", false, { module: TIER.shared.module, module_sha256: sha(mod), script_sha256: sha(V.SCRIPT), results_sha256: sha(kernel(whose)) }, () => {
+    const where = V.placesOf(), got = H.lined(V.opened(mod), V.readScript()), N = got.line, to = (x) => Number(x.toFixed(6));
+    const phase = (f) => { const g = V.phases(where, got.places.map((p) => V.KJ * f(p))); return Object.fromEntries(V.FRAMES.map((k) => [k, { mean: to(g[k].mean), error: to(g[k].error), slope: to(g[k].slope), slope_error: to(g[k].slopeError) }])); };
+    const seen = new Set(), list = V.levelsOf(V.RUNS, true).filter((l) => l.at < 0 && !seen.has(V.keyOf(l)) && seen.add(V.keyOf(l)));
+    const miss = (l) => V.KJ * (l.level - N[4] - l.words.reduce((s, w, k) => s + N[5 + k] * w, 0));
+    const own = (k) => { const at = new Map(); for (const l of list) if (l.name === k && l.ln === 0) at.set(l.frame, [...(at.get(l.frame) ?? []), miss(l)]);
+      const all = [...at.values()]; return { mean: to(V.mean(all.flat())), error: to(V.sem(all.map(V.mean))), molecules: all.flat().length, frames: all.length }; };
+    const each = (f) => Object.fromEntries(V.FRAMES.map((k) => [k, f(k)])), shares = (k) => got.places.filter((_, i) => where[i].name === k).map((p) => p.e);
+    return { unit: "kJ/mol a water, where none is named", places: where.length, frames: each((k) => new Set(where.filter((p) => p.name === k).map((p) => p.frame)).size),
+      phases: { how: "the mean of a molecule's two volumes, its error over the molecules, and the slope in the logarithm of the volume", level: phase((p) => p.level), first_pass: phase((p) => p.G * (1 - p.e)), end: phase((p) => p.G), turning: phase((p) => p.turn), neighbours_quiver: phase((p) => p.still) },
+      share_of_two_growths: { how: "the sum of a molecule's two growths with the added pull over the sum before it, less 1; the end is the first pass over 1 less this", least: each((k) => to(Math.min(...shares(k)))), most: each((k) => to(Math.max(...shares(k)))) },
+      line: { constant: to(V.KJ * N[0]), pairs: to(N[1]), triples_of_two_pulls: to(N[2]), triples_own: to(N[3]) },
+      left_by_the_line: { of_the_places_rms: to(V.rms(got.places.map((p) => V.KJ * (p.G + p.turn + p.still - [8, 12, 16].reduce((s, o) => s + N[o] + p.words.reduce((t, w, k) => t + N[o + 1 + k] * w, 0), 0))))),
+        of_the_levels_rows_rms: to(V.rms(list.map(miss))), rows: list.length, at_the_molecules_own_volume: { how: "the mean over the molecules and its error over the frames", ...each(own) } } };
+  });
+  const E = read(reading), P = E.phases, L = E.left_by_the_line, atOwn = L.at_the_molecules_own_volume;
+  const agree = (what, value, printed) => { const digits = printed.split(".")[1]?.length ?? 0; if (value.toFixed(digits) !== printed) throw new Error(`${whose} has ${printed} for ${what}, and the module reads ${value}`); };
+  // the quiver's slopes are left out: the results round them twice, 0.1347 by 0.135 to 0.14, and no statement takes them
+  for (const [what, by, printed, slopes] of [["the level", P.level, level], ["the first pass", P.first_pass, first], ["the end", P.end, end, endSlope], ["the turning", P.turning, turning, turningSlope], ["the quiver", P.neighbours_quiver, quiver]]) {
+    [ICE, LIQUID].forEach((k, i) => { agree(`${what}, ${k}`, by[k].mean, printed[2 * i]); agree(`the error of ${what}, ${k}`, by[k].error, printed[2 * i + 1]);
+      if (slopes) { agree(`the slope of ${what}, ${k}`, by[k].slope, slopes[2 * i]); agree(`the slope's error of ${what}, ${k}`, by[k].slope_error, slopes[2 * i + 1]); } });
+  }
+  Object.values(E.line).forEach((v, k) => agree(`number ${k} of the line`, v, line[k]));
+  agree("the largest share", Math.max(...Object.values(E.share_of_two_growths.most)), most);
+  agree("what the line leaves of the places", L.of_the_places_rms, left); agree("what it leaves of the level's rows", L.of_the_levels_rows_rms, leftRows);
+  [ICE, LIQUID].forEach((k, i) => { agree(`the level's miss, ${k}`, atOwn[k].mean, off[2 * i]); agree(`its error, ${k}`, atOwn[k].error, off[2 * i + 1]); });
+  if (big(L.rows) !== rows || n !== nLiquid || E.frames[ICE] !== Number(n) || E.frames[LIQUID] !== Number(n)) throw new Error(`${whose} has other counts of rows, molecules or frames than the kept files`);
+  const within = Math.ceil(100 * Math.max(...[ICE, LIQUID].map((k) => 1 - P.first_pass[k].mean / P.end[k].mean)));
+
+  const run = [file("run", kernel(whose), "the record of the readings"), file("run", kernel("run4s.mjs"), "the program that solves the places and tells the means"),
+    file("run", V.SCRIPT, "the places' states and every solved unit, as the module takes them"), file("run", mod, "the module that answers"),
+    file("run", reading, "this maker's own reading of the module on the kept solves"), own("control", "shared.bits")];
+  const solvers = [file("run", kernel("kernel_s4b.wasm"), "the module that solved the molecule and its pairs"), file("run", kernel("kernel_s4l.wasm"), "the module that solved the triples")];
+  const WRONG = "run4s.mjs tell, run again on the kept solves, tells another mean, or run4s.mjs solve, run again on the places, writes other energies.";
+  const PLACES = `The mean is over ${n} molecules of ${n} kept frames of law 7's classical walk in each phase, each at two volumes, and an error is that of the mean.`;
+
+  statement("shared.answer", { found, about: "what the arms of a water and of its neighbours add when all of them answer each other, in the kernel's ice and liquid",
+    says: `In the kernel's own ice at 240 K a water gains ${bare(end[0])} ± ${end[1]} kJ/mol more where its neighbours' arms grow too and all of them answer together. In its liquid at 300 K ` +
+      `a water gains ${bare(end[2])} ± ${end[3]} more. What two waters share is counted once.`,
+    when: `The sixteen nearest pull a molecule's two arms, and their pull is solved by second order in ${space} with their own arms at rest and as long as they stand, by pairs and by triples ` +
+      `with one of the two neighbours under ${near} bohr, ${units} units in all. The molecule answers by the lowest of twenty states of its two arms and its angle, and the slow bodies stand still. ` +
+      `The gain is past its answer to the arms at rest. ${PLACES} The energy's slope in the logarithm of the volume is ${endSlope[0]} ± ${endSlope[1]} kJ/mol in ice and ${endSlope[2]} ± ` +
+      `${endSlope[3]} in the liquid. The quiver of the neighbours' arms about those lengths adds ${bare(quiver[0])} ± ${quiver[1]} and ${bare(quiver[2])} ± ${quiver[3]} more and is a number of its own. ` +
+      "What four waters add to the pull past their triples is not solved.",
+    grounds: [...run, ...solvers, own("rests_on", "pulls.pair", "what a neighbour at rest pulls"), own("rests_on", "pulls.own", "what two neighbours at rest pull past that"),
+      own("rests_on", "third.fourth", "SharedBit.levels_once, why half of what two waters share comes off each level")],
+    wrong_if: WRONG,
+    numbers: [num("the shared answer, ice", end[0], "kJ/mol a water"), num("its error, ice", end[1], "kJ/mol a water"), num("the shared answer, the liquid", end[2], "kJ/mol a water"),
+      num("its error, the liquid", end[3], "kJ/mol a water"), num("its slope in the logarithm of the volume, ice", endSlope[0], "kJ/mol a water"), num("the slope's error, ice", endSlope[1], "kJ/mol a water"),
+      num("its slope in the logarithm of the volume, the liquid", endSlope[2], "kJ/mol a water"), num("the slope's error, the liquid", endSlope[3], "kJ/mol a water"),
+      num("the neighbours' quiver, ice", quiver[0], "kJ/mol a water"), num("the quiver's error, ice", quiver[1], "kJ/mol a water"), num("the neighbours' quiver, the liquid", quiver[2], "kJ/mol a water"),
+      num("the quiver's error, the liquid", quiver[3], "kJ/mol a water"), num("the answer to the arms at rest, ice", level[0], "kJ/mol a water"), num("the answer to the arms at rest, the liquid", level[2], "kJ/mol a water"),
+      num("molecules a phase", n, "molecules")],
+    native: { id: "SHARED.md, FQ1", label: "the shared answer" },
+    use: { f12: ["premise", "What the arms of a crowd add to the cube's water past the answer of one molecule at a time."] } });
+
+  statement("shared.turning", { found, about: "what the outward pull of a water's own turning adds to its answer, in the kernel's ice and liquid",
+    says: `A water that turns pulls its own arms outward. In the crowd that adds ${bare(turning[0])} ± ${turning[1]} kJ/mol to what a water gains in the kernel's ice at 240 K, and ${bare(turning[2])} ± ` +
+      `${turning[3]} to what it gains in the liquid at 300 K.`,
+    when: `It is what the pull adds beside the neighbours' pull, past what a lone water answers to it. The pull is one outward slope of ${pull} kJ/mol a bohr on each arm in both phases. It lies between ` +
+      `${pullIce} in ice and ${pullLiquid} in the liquid, which a trial read of the heat of turning in law 7's spread walk. Either of the two in its place moves a phase's mean by ${ends} kJ/mol at the most. ` +
+      `${PLACES} The energy's slope in the logarithm of the volume is ${turningSlope[0]} ± ${turningSlope[1]} kJ/mol in ice and ${turningSlope[2]} ± ${turningSlope[3]} in the liquid. ` +
+      `A trial before the build had ${trial.replace("-", "−")} kJ/mol in ice, and the reading misses it by ${trialMiss}.`,
+    grounds: [...run, file("source", kernel("briefs/SHARED.md"), "B6, the pull of the turning and where its number is from"), own("rests_on", "shared.answer", "the pull in which the turning is answered"),
+      own("mentions", "spread.walk", "the walk whose turning a trial read")],
+    wrong_if: WRONG,
+    numbers: [num("what the turning adds, ice", turning[0], "kJ/mol a water"), num("its error, ice", turning[1], "kJ/mol a water"), num("what the turning adds, the liquid", turning[2], "kJ/mol a water"),
+      num("its error, the liquid", turning[3], "kJ/mol a water"), num("the outward pull on an arm", pull, "kJ/mol a bohr"), num("a phase's mean moved by the pull of either phase, the most", ends, "kJ/mol a water"),
+      num("the trial's, ice", trial, "kJ/mol a water"), num("the reading off the trial's, ice", trialMiss, "kJ/mol a water")],
+    native: { id: "SHARED.md, FQ2", label: "the turning" },
+    use: { f12: ["premise", "What a turning molecule's own pull adds to the arms' answer in the cube's water."] } });
+
+  const worst = [ICE, LIQUID].map((k) => E.share_of_two_growths.most[k]), hand = plain(Number(byHand));
+  statement("shared.passes", { found, about: "how soon the passes of the arms' shared answer close, and that the answer is one",
+    says: `The first pass of the arms' shared answer stands within ${within}% of its end in both phases, ${first[0].replace("-", "−")} beside ${end[0].replace("-", "−")} kJ/mol a water of ice and ${first[2].replace("-", "−")} beside ` +
+      `${end[2].replace("-", "−")} of the liquid. At ${E.places} places the added pull lengthens an arm's growth by at most ${most} of itself. Where that share is under 1, springs that pull on each other have exactly one joint answer.`,
+    when: `The means are over ${n} molecules of ice at 240 K and ${n} of the liquid at 300 K, each at two volumes. The end is the first pass over 1 less the share, so a place misses its end by its own share, ` +
+      `at most ${worst[0].toFixed(3)} in ice and ${worst[1].toFixed(3)} in the liquid. The theorem holds for linear springs, and it asks for the most that neighbours' answers of size 1 add to a pull. The share is read with the neighbours' ` +
+      `arms as long as they stand, and a water of twenty states is no linear spring. The end by the share stands within ${hand} kJ/mol a water of the pull stretched by hand to its end.`,
+    grounds: [...run, file("run", kernel("gate4s.mjs"), "test Q3, the pull stretched by hand"), own("rests_on", "third.joint_answer", "one joint answer where the share is under 1, and passes that close on it"),
+      own("rests_on", "shared.answer", "the answer that the passes go to")],
+    wrong_if: "gate4s.mjs, run again on these bytes, reads Q3 red, or a molecule of another frame lengthens its growth by the whole of itself.",
+    numbers: [num("the first pass, ice", first[0], "kJ/mol a water"), num("the end, ice", end[0], "kJ/mol a water"), num("the first pass, the liquid", first[2], "kJ/mol a water"), num("the end, the liquid", end[2], "kJ/mol a water"),
+      num("the largest share", most, "of a growth"), num("places", E.places, "places"), num("the end off the pull stretched by hand, the most", hand, "kJ/mol a water")],
+    native: { id: "SHARED.md, Q3", label: "the passes" },
+    use: { f12: ["premise", "Why one pass and its share carry the arms' answer in the cube's water to its end."] } });
+
+  statement("shared.line", { found, about: "one line of the arms' answer on the words of pairs and triples, for the kernel's ice and its liquid",
+    says: `One line for ice and the liquid lays the whole answer of a water's arms on the words of its pairs and its triples: ${line[0].replace("-", "−")} kJ/mol a water, ${line[1]} of the pairs' words, ${line[2]} of the ` +
+      `triples' words of two pulls and ${line[3]} of the triples' own. It leaves ${apart} kJ/mol a water between the two phases' levels.`,
+    when: `The line is the sum of four: the answer to the arms at rest, the shared answer, the turning and the neighbours' quiver. The first stands on ${molecules} molecules of frames of law 7's spread walk, ${ofIce} of ice at 240 K and ` +
+      `${ofLiquid} of the liquid at 300 K, each at three volumes, and the line leaves ${leftRows} kJ/mol rms of those ${rows} rows. At the molecules' own volume it leaves ${off[0]} ± ${off[1]} in ice and ${off[2].replace("-", "−")} ± ${off[3]} in the liquid. ` +
+      `No bar reads that, and no cause of it is read. On frames of the classical walk a line formed there leaves ${apartClassic} between the two. The other three stand on ${E.places} places, and the line leaves ${left} kJ/mol rms of their sum. ` +
+      "The line was read once on the classical walk's frames before these. No walk takes these words: law 7's rows hold the arms' answers to one and to two neighbours.",
+    grounds: [...run, ...[1, 2, 3, 4].map((k) => file("run", kernel(`s4s_runs/levelq_${k}of4.jsonl`), "a line a molecule and volume, from one quarter of the spread walk's frames")),
+      own("rests_on", "third.carried", "why a line on every water's words is the same line on the pairs and the triples"), own("rests_on", "shared.answer"), own("rests_on", "shared.turning")],
+    wrong_if: "run4s.mjs line, run again on the kept files and these bytes, forms other numbers, or it leaves another mean of either phase.",
+    numbers: [num("the constant", line[0], "kJ/mol a water"), num("of the pairs' words", line[1], "ratio"), num("of the triples' words of two pulls", line[2], "ratio"), num("of the triples' own words", line[3], "ratio"),
+      num("left between the two phases' levels", apart, "kJ/mol a water"), num("left of the level, ice", off[0], "kJ/mol a water"), num("its error, ice", off[1], "kJ/mol a water"), num("left of the level, the liquid", off[2], "kJ/mol a water"),
+      num("its error, the liquid", off[3], "kJ/mol a water"), num("left of the level's rows, rms", leftRows, "kJ/mol a water", rows.replace(/,/g, "")), num("left of the other three at the places, rms", left, "kJ/mol a water", E.places)],
+    native: { id: "SHARED.md, FQ3", label: "the line" },
+    use: { f12: ["limit", "The arms' words that a law of the cube's water takes from this tier, and what one line for ice and the liquid leaves."] } });
+
+  link("summed.ice", "led_to", "shared.answer", "In that reading of ice the neighbours' own arms stand at rest, and here they stand as long as the crowd makes them.", "shared");
+  link("summed.liquid", "led_to", "shared.answer", "In that reading of the liquid the neighbours' own arms stand at rest, and here they stand as long as the crowd makes them.", "shared");
+  link("third.joint_answer", "led_to", "shared.passes", "The theorem leaves it to solves how much the answers of waters add to each other's pull, and the solves of 48 places say it.", "shared");
+  link("third.carried", "led_to", "shared.line", "The theorem leaves it to solves whether ice and the liquid lie on one line, and the solves lay them on one and tell what it leaves.", "shared");
+  link("shared.line", "qualifies", "fine.fit", "Law 7's rows hold the arms' answers to one and to two neighbours at rest, and the line says what the whole crowd's answer is in the same words.", "shared");
+}
+
+// ============================================================ the inner electrons and the light: kernel_s4i.wasm
+// The numbers are S4I_RESULTS.md's, which run4i.mjs tells of the kept solves. The module solves the bond again here,
+// the kept lines are summed again, and a number that the results print otherwise stops the group.
+async function inner(mod) {
+  const whose = TIER.inner.results, told = results("inner").replaceAll("−", "-"), found = since(kernel(whose), TODAY);
+  checks("inner", found);
+  const N = "([\\d.]+)", M = "(-[\\d.]+)", words = (...parts) => new RegExp(parts.join(""));
+  const bare = (x) => x.replace("-", ""), minus = (x) => x.replace("-", "−");
+
+  const [functions] = pick(told, /on oxygen and aug-cc-pVDZ on hydrogen a water has (\d+) functions\./, whose);
+  const [apart, field, outer, innermost, light, both, onField] = pick(told, words(`The bond at ${N} Å, .*? `,
+    `\\| ${M} \\| ${M} \\| \\*\\*${M}\\*\\* \\| \\*\\*\\+${N}\\*\\* \\| \\*\\*${M}\\*\\* \\| `,
+    `The light on the field alone is \\+${N},`), whose);
+  const [pairs, whole] = pick(told, /On (\d+) pairs of the walked liquid, (\d+) pairs at two spreads of it,/, whose);
+  const [held, heldOff, push, pushOff] = pick(told, words(`A molecule of that liquid holds ${M} ± ${N} kJ/mol of the `,
+    `word, and the same places push by ${M} ± ${N} MPa\\.`), whose);
+  const [edge, near] = pick(told, words(`The pairs whose oxygens stand under ${N} Å hold ${M} kJ/mol of the word\\.`), whose);
+  const [due, bar] = pick(told, /\| FI5 [^|]*\| (-[\d.]+); [^|]*\| ([\d.]+); [^|]*\|/, whose);
+  const [past, foretold] = pick(told, /(\w+) of the (\w+) rows that the brief foretells are past twice their error\./, whose);
+  const [contact, oxygens, left, bonded, of, rest, restOff] = pick(told, words(`a pair's word is ${M} times the sum of `,
+    `.*? and ${M} times .*? They leave ${N} kJ/mol rms of the (\\d+) bonded pairs' ${N}, .*? Over the liquid they leave `,
+    `${M} ± ${N} kJ/mol a molecule\\.`), whose);
+  const [density, kept, keptOff] = pick(told, words(`\\| the word by the two numbers on law 7's kept places, at ${N}, `,
+    `[^|]* g/cm³ \\| ${M} ± ${N}, `), whose);
+  const [arm, angle] = pick(told, words(`A lone water's rest moves by ${M} Å and \\+${N}° with both`), whose);
+  const [mean] = pick(told, /\| the light's slope of the field less its mean: a lone water (\S+) hartree,/, whose);
+  const alpha = String(Number(pick(told, /The spaces are declared, and so is the fine-structure number, ([\d.]+e-\d+)\./, whose)[0]));
+
+  // the bond solved again, the kept lines summed again
+  const V = await import(pathToFileURL(kernel("scripts4i.mjs")).href), H = await import(pathToFileURL(kernel("run4i.mjs")).href);
+  const { BONDED } = await import(pathToFileURL(kernel("scripts4h.mjs")).href);
+  const LINES = kernel("s4i_runs/pairs_liquid.jsonl"), MANY = kernel("s4i_runs/twins.json"), RULE = kernel("s4i_runs/rule.json");
+  const [kelvin, reach] = pick(read(MANY).what, /a walked liquid at (\d+) K .* in all to ([\d.]+) angstrom/, "twins.json");
+  const reading = standing("s4i_read.json", false, { module: TIER.inner.module, module_sha256: sha(mod), lines_sha256: sha(LINES),
+    twins_sha256: sha(MANY), rule_sha256: sha(RULE), results_sha256: sha(kernel(whose)) }, () => {
+    const to = (x) => Number(x.toFixed(6)), kj = (v) => to(V.KJ * v), one = V.innerOf(V.load(mod), V.sidesOf(V.BOND));
+    if (one.why) throw new Error(`the bond is refused, code ${one.why}`);
+    const p = V.named(one.said), W = read(MANY).weights, by = read(RULE).numbers;
+    const P = V.lines(V.RUNS, "pairs").filter((l) => l.file === path.basename(LINES)).map((l) => ({ x: l.x, ...V.named(l.said) }));
+    const two = (f, t) => (f(P[2 * t]) + f(P[2 * t + 1])) / 2, within = (t) => two((l) => V.oxygens(l.x), t) < Number(edge);
+    const sum = (part, some = () => true) => kj(W.reduce((s, w, t) => s + (some(t) ? w * two((l) => l[part], t) : 0), 0));
+    const close = P.filter((l) => V.bonded(l.x)), rests = H.rests({ dir: V.RUNS, kernel: mod }, false).moves;
+    return { unit: "kJ/mol, where none is named",
+      bond: { how: "solved again by i_pair on the module, the pair less its two waters in the pair's functions",
+        oxygens_angstrom: to(V.oxygens(V.BOND)), columns: one.columns[0], field: kj(p.field), outer_electrons: kj(p.outer),
+        inner_electrons: kj(p.inner), light: kj(p.light), light_on_the_field: kj(p.slope), light_mean_on_the_field: kj(p.mean), word: kj(p.word) },
+      a_molecule_of_the_liquid: { how: "the mean of a pair's two spreads times how many such pairs a molecule has, summed over the kept lines",
+        lines: P.length, pairs: W.length, inner_electrons: sum("inner"), light: sum("light"), word: sum("word"), word_of_the_near_pairs: sum("word", within) },
+      two_numbers: { how: "rule.json's two on the bonded pairs that they were formed on, with no tenth left out", a_contact: by[0], the_oxygens: by[1],
+        bonded: close.length, word_rms: to(V.rms(close.map((l) => V.KJ * l.word))), left_rms: to(V.rms(close.map((l) => V.KJ * l.word - V.wordBy(by, l.x)))) },
+      lone_water: { how: "the moves of its rest from the kept solves, angstrom and degrees", inner_electrons: rests.inner.map(to), light: rests.light.map(to),
+        both: rests.both.map(to) } };
+  });
+  const E = read(reading), B = E.bond, L = E.a_molecule_of_the_liquid, T = E.two_numbers;
+  const agree = (what, value, printed) => {
+    if (value.toFixed(printed.split(".")[1]?.length ?? 0) !== printed) throw new Error(`${whose} has ${printed} for ${what}, and the reading is ${value}`);
+  };
+  for (const [what, value, printed] of [["the bond's length", B.oxygens_angstrom, apart], ["the bond's field", B.field, field],
+    ["its outer electrons", B.outer_electrons, outer], ["its inner electrons", B.inner_electrons, innermost], ["its light", B.light, light],
+    ["its light on the field", B.light_on_the_field, onField], ["its word", B.word, both], ["the liquid's word", L.word, held],
+    ["the near pairs' word", L.word_of_the_near_pairs, near], ["the lines", L.lines, pairs], ["the pairs", L.pairs, whole],
+    ["a contact's number", T.a_contact, contact], ["the oxygens' number", T.the_oxygens, oxygens], ["the bonded pairs", T.bonded, bonded],
+    ["the bonded pairs' word", T.word_rms, of], ["the arm's move", E.lone_water.both[0], arm], ["the angle's move", E.lone_water.both[1], angle]]) agree(what, value, printed);
+
+  const res = file("run", kernel(whose), "the record of the solves"), wasm = file("run", mod, "the module that solved them");
+  const host = file("run", kernel("run4i.mjs"), "the program that solves the pairs and tells them"), control = own("control", "inner.bits");
+  const seen = file("run", reading, "this maker's own solve of the bond and its sums of the kept lines");
+  const liquid = file("run", LINES, "the pairs, each with its eight parts"), many = file("run", MANY, "how many such pairs a molecule has");
+  const HOW = "The solves are by second order with every electron's pairs, in aug-cc-pwCVTZ on oxygen and aug-cc-pVDZ on hydrogen, " +
+    `${functions} functions a water, declared. The nuclei stand still, and a part is the pair less its two waters in the pair's functions.`;
+
+  const lean = path.join(ROOT, "lean/CIRISHolon/FirstOrder.lean");
+  if (fs.existsSync(lean)) statement("inner.slope_is_mean", { found: since(lean, TODAY), kind: "proof",
+    about: "lean/CIRISHolon/FirstOrder.lean least_le_line, slope_ahead_le_mean, mean_le_slope_behind, centred_slope_near_mean, deriv_eq_mean",
+    says: "Let a share of a second quantity join an energy, and take the least over a set of states. Where that least has a slope at no share, " +
+      "the slope is the quantity's own value at a state where the least stands. The slope read by a share each way misses that value by at most half the bend.",
+    when: "The states are any set, the least at no share is reached at one of them, and with a share the energies have a floor. The bend is twice the " +
+      "least at no share, less the two least values by a share each way, over the share. The slope ahead is at most the value and the slope behind at least it. " +
+      "The theorem asks for a least, and a mean field takes one. A sum of second order is none, and its slope in light's share stands on the solves alone. " +
+      `The theorem does not say how large light's part is. The kernel's gate reads light's slope of a lone water's field ${plain(Number(mean))} hartree off its mean.`,
+    grounds: [file("proof", lean, "least_le_line, slope_ahead_le_mean, mean_le_slope_behind, least_bends_down, centred_slope_near_mean and deriv_eq_mean, " +
+      "with no sorry; the axioms are propext, Classical.choice and Quot.sound"), own("mentions", "inner.bits", "the gate, whose test I4 holds light's slope to its mean")],
+    wrong_if: "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+    native: { id: "deriv_eq_mean", label: "CIRISHolon.FirstOrder" },
+    use: { f12: ["premise", "Why light's first order on the cube's water is one number read two ways: the slope of a mean field in light's share, and " +
+      "light's mean on that field's own state."] } });
+
+  statement("inner.bond", { found, about: "what the inner electrons and light's speed add to one hydrogen bond between two waters",
+    says: `In a hydrogen bond whose oxygens stand ${apart} Å apart the waters' inner electrons bind by ${bare(innermost)} kJ/mol, and light's speed takes ` +
+      `${light} of it back. The two together hold ${minus(both)} kJ/mol, and the kernel's seventh law has neither.`,
+    when: `${HOW} The inner electrons' part is the sum over every filled orbital less the sum with each oxygen's inner orbital left out. Light's part is its ` +
+      "first order: the slope of the energy in a share of one matrix, a mass that grows with an electron's speed and the cloud at a nucleus. The matrix takes " +
+      `the fine-structure number as declared, ${alpha}. On the mean field alone it is +${onField}. The field itself holds ${minus(field)} and the outer electrons' second order ${minus(outer)}.`,
+    grounds: [res, host, file("run", kernel("s4i_runs/pairs_1of1.jsonl"), "the bond's eight parts"), wasm, seen, control,
+      own("mentions", "inner.slope_is_mean", "why light's slope of the field is its mean on the field's state")],
+    wrong_if: "run4i.mjs show, run again on these bytes, or another program's solve of the same bond in the same space, reads another part.",
+    numbers: [num("the two together", both, "kJ/mol"), num("the inner electrons", innermost, "kJ/mol"), num("light's first order", light, "kJ/mol"),
+      num("light's first order on the mean field alone", onField, "kJ/mol"), num("the mean field", field, "kJ/mol"),
+      num("the outer electrons' second order", outer, "kJ/mol"), num("the oxygens apart", apart, "Å"), num("functions a water", functions, "functions")],
+    native: { id: "INNER.md, FI2", label: "one bond" },
+    use: { f12: ["premise", "What a bond of the cube's water gains where every electron is solved and light has its speed."] } });
+
+  const kept3 = (x) => x.toFixed(3);
+  statement("inner.liquid", { found, about: "what the inner electrons and light's speed hold a molecule of the kernel's liquid by",
+    says: `The inner electrons and light's speed together bind a molecule of the kernel's walked liquid ${bare(held)} ± ${heldOff} kJ/mol harder. Pairs whose ` +
+      `oxygens stand under ${edge} Å hold ${bare(near)} of it.`,
+    when: `${HOW} Light is taken to first order, with the fine-structure number declared. ${pairs} pairs are solved: ${whole} drawn from walks of the liquid at ${kelvin} K, each at two spreads of it. Each is ` +
+      `weighed by how many such pairs a molecule has, to ${reach} Å between the oxygens. The inner electrons hold ${minus(kept3(L.inner_electrons))} and light +${kept3(L.light)}. ` +
+      `The same places pull the liquid together by ${bare(push)} ± ${pushOff} MPa while they stand still, and what a liquid that answers keeps of it is read on trial alone. ` +
+      `Before the runs ${minus(due)} was foretold, with a bar of ${bar}. By the oxygens' distance ${past.toLowerCase()} of ${foretold} foretold rows are past twice their error.`,
+    grounds: [res, host, liquid, many, wasm, seen, control, own("rests_on", "inner.bond", "the same two parts at one bond")],
+    wrong_if: "run4i.mjs read, run again on other pairs of the liquid, reads a word of another size, or of the other sign.",
+    numbers: [num("the two together, a molecule", held, "kJ/mol", pairs), num("its error", heldOff, "kJ/mol"), num("the inner electrons, a molecule", kept3(L.inner_electrons), "kJ/mol", pairs),
+      num("light's first order, a molecule", kept3(L.light), "kJ/mol", pairs), num(`of the pairs under ${edge} Å`, near, "kJ/mol"), num("the push outward", push, "MPa", pairs),
+      num("its error, the push", pushOff, "MPa"), num("foretold", due, "kJ/mol"), num("its bar", bar, "kJ/mol")],
+    native: { id: "INNER.md, FI5", label: "the liquid" },
+    use: { f12: ["limit", "What the seventh law of the cube's water leaves out of a molecule's bond: its solves hold the inner electrons still and have none of light's first order."] } });
+
+  statement("inner.rule", { found, about: "the word of the inner electrons and of light's speed for the pairs that are not solved",
+    says: `Two numbers carry the word of the inner electrons and of light's speed to a pair of waters that is not solved. Of the ${bonded} bonded pairs among ${pairs} they leave ` +
+      `${left} kJ/mol rms of ${of}, and of the liquid ${minus(rest)} ± ${restOff} kJ/mol a molecule.`,
+    when: `${HOW} Light is taken to first order, with the fine-structure number declared. The first number, ${minus(contact)} kJ/mol, stands before the sum of exp(−${V.RATE}(r − ${V.CONTACT})) over the four ways from an oxygen to a ` +
+      `hydrogen of the other water, r long. The second, ${minus(oxygens)}, stands before exp(−${V.RATE}(R − ${V.OXYGENS})), R from oxygen to oxygen. Both lengths are in Å, and the form is ` +
+      `declared. Each pair is read with the two formed on the other nine tenths, and a pair's two spreads stay together. A pair is bonded where one of the four is under ${BONDED} Å. ` +
+      `On trial the two read ${minus(kept)} ± ${keptOff} kJ/mol a molecule on the kept places of law 7's walk at ${density} g/cm³. No law of the kernel holds them, and no walk takes them.`,
+    grounds: [res, host, file("run", RULE, "the two numbers"), liquid, many, wasm, seen, control, own("rests_on", "inner.liquid", "the word that they carry")],
+    wrong_if: "run4i.mjs rule, run again on other pairs of the liquid, leaves twice this.",
+    numbers: [num("a contact's number", contact, "kJ/mol"), num("the oxygens' number", oxygens, "kJ/mol"), num("left of the bonded pairs, rms", left, "kJ/mol", bonded),
+      num("the bonded pairs' word, rms", of, "kJ/mol", bonded), num("left a molecule", rest, "kJ/mol", pairs), num("its error", restOff, "kJ/mol"),
+      num("on law 7's kept places, a molecule, on trial", kept, "kJ/mol"), num("its error, on trial", keptOff, "kJ/mol")],
+    native: { id: "INNER.md, section 3", label: "choice 5" },
+    use: { f12: ["premise", "What carries the inner electrons and light's speed to every pair that a law of the cube's water is formed on."] } });
+
+  link("next.shift", "led_to", "inner.liquid", "The next space's solves hold each oxygen's inner electrons still, and the same 600 pairs are solved here with every electron.", "inner");
+  link("inner.bond", "qualifies", "next.bond", "That limit holds each oxygen's inner electrons still and has none of light's first order, and these are the two parts that it leaves out.", "inner");
+  link("inner.liquid", "qualifies", "fine.fit", "The solves behind the seventh law's pairs hold each oxygen's inner electrons still and have none of light's first order, and this is what a molecule of the liquid lacks by it.", "inner");
+}
+
+// ============================================================ the electrons' lag behind the nuclei: kernel_s4g.wasm
+// The numbers are S4G_RESULTS.md's, which run4g.mjs, hear4g.mjs and gate4g.mjs print from the lines and frames in
+// s4g_runs.
+function lag(mod) {
+  const whose = TIER.lag.results, told = results("lag").replaceAll("−", "-"), found = since(kernel(whose), TODAY);
+  checks("lag", found);
+  const res = file("run", kernel(whose), "the record of the solves and of the hearing");
+  const wasm = file("run", mod, "the module that solved them"), control = own("control", "lag.bits");
+  const gate = file("run", kernel("gate4g.mjs"), "the gate that reads it");
+  const host = file("run", kernel("run4g.mjs"), "the program that solves and fits the pairs and the triples");
+  const kept = (name, how) => file("run", kernel(`s4g_runs/${name}`), how);
+  const pairs = kept("pairs_1.jsonl", "a line a pair, with each nucleus's squares");
+  const form = kept("form.json", "the form of a pair's part, with what its folds leave out");
+  const bare = (x) => x.replace("-", ""), words = (...parts) => new RegExp(parts.join(""));
+  const N = "([\\d.]+)", M = "(-[\\d.]+)", E = `${M} ± ${N}`;
+  const HOW = "Each nucleus is moved 2^-7 bohr to each side along each axis, and the mean field is solved at both " +
+    "places in aug-cc-pVDZ, 41 functions a water, declared. The nuclei weigh what their words count, 1, 2 and " +
+    "16 u. No lag past the mean field is in it.";
+
+  const [sum, twice, off] = pick(told, /\| (\d\.\d+) against (\d\.\d+), ([\d.]+e-\d+) of it \|/, whose);
+  statement("lag.known", { found, what: "instrument",
+    about: "the kernel's solve of the electrons' lag, on an exact answer",
+    says: "Moved whole, a pair of hydrogen nuclei has the lag that its electrons' kinetic energy gives. Its three " +
+      `axes sum to ${sum} in atomic units, and twice the kinetic energy is ${twice}.`,
+    when: "The mean field in aug-cc-pVDZ, declared. Two electrons in one orbital have no cross term, so the " +
+      "slopes' squares sum to twice their kinetic energy. The steps 2^-6, 2^-7 and 2^-8 bohr are carried to no " +
+      "step, and the bar is 2^-20 of the answer.",
+    grounds: [res, gate, wasm, control],
+    wrong_if: "gate4g.mjs, run again on these bytes, reads a sum further off than its bar.",
+    numbers: [num("the three axes", sum, "atomic units"), num("twice the kinetic energy", twice, "atomic units"),
+      num("their difference, as the results tell it", plain(Number(off)), "of the answer")],
+    native: { id: "LAG.md, G3", label: "the exact answer" },
+    use: { f12: ["premise", "What shows that the overlap of two places gives the square of the electrons' " +
+      "slope."] } });
+
+  const [gates, lone, gatesHeavy, heavy] = pick(told, words(`A lone water costs ${N} kJ/mol at the gate's shape `,
+    `and ${N} at the liquid's, and ${N} and ${N} with deuterium\\.`), whose);
+  const [arm, angle] = pick(told, words(`has the liquid's shape, arms of ${N} Å at ${N}°`), whose);
+  const [gatesArm, gatesAngle] = pick(told, words(`has S4e's shape, arms of ${N} Å at ${N}°`), whose);
+  const [half] = pick(told, words(`\\| G4 the step \\| halved, it moves a water's lag by under ${N}% `,
+    `\\| ${N}% \\|`), whose).slice(1);
+  const [trial] = pick(told, words(`\\| FG1 the lone water, aug-cc-pVDZ \\| ${N} kJ/mol, the trial's \\|`), whose);
+  statement("lag.lone", { found,
+    about: "what the electrons of one water cost by their lag behind its moving nuclei",
+    says: `The electrons of one water lag behind its moving nuclei, and that costs ${lone} kJ/mol. With deuterium ` +
+      `in the place of hydrogen it costs ${heavy}.`,
+    when: `${HOW} The water has the liquid's shape, arms of ${arm} Å at ${angle}°. With arms of ${gatesArm} Å at ` +
+      `${gatesAngle}° it costs ${gates}, and halving the step moves that by ${half}%. An outside program on trial ` +
+      `read ${trial}, with the measured masses, a step of 0.01 bohr and a shape that is not on record.`,
+    grounds: [res, host, gate, wasm, control, own("rests_on", "lag.known", "the same solve on an exact answer"),
+      own("rests_on", "nucleus.mass", "the masses are the count's")],
+    wrong_if: "run4g.mjs show, run again on these bytes, reads another cost, or another program's mean field of " +
+      "the same water in the same space reads one off by over 1%.",
+    numbers: [num("the lone water", lone, "kJ/mol"), num("with deuterium", heavy, "kJ/mol"),
+      num("at the gate's shape", gates, "kJ/mol"),
+      num("at the gate's shape, with deuterium", gatesHeavy, "kJ/mol"),
+      num("the step halved moves it by", half, "%"), num("the trial's", trial, "kJ/mol")],
+    native: { id: "LAG.md, FG1", label: "the lone water" },
+    use: { f12: ["premise", "The lag that a molecule of the cube's water has alone, which its pairs change."] } });
+
+  const [count, low, high] = pick(told, words(`(\\d+) pairs of S4h's liquid list, the oxygens ${N} to ${N} Å apart`),
+    whose);
+  const row = (what) => pick(told, words(`\\| ${what} \\| ${M} \\| ${M} \\|`), whose);
+  const mean = row(`the mean of the ${count}, aug-cc-pVDZ`), wide = row(`the mean of the ${count}, aug-cc-pVTZ`);
+  const near = row(`at ${low} Å, the nearest`);
+  const [loose, part] = pick(told, words(`\\| at ${N} Å, with no bond between the two \\| ${M} \\|`), whose);
+  statement("lag.pair", { found, about: "what a second water near by takes off the electrons' lag",
+    says: `Two waters near each other cost less by their electrons' lag than two alone. Over ${count} pairs of the ` +
+      `kernel's liquid, their oxygens ${low} to ${high} Å apart, that binds a pair by ${bare(mean[0])} kJ/mol in ` +
+      `the mean, and by ${bare(mean[1])} with deuterium.`,
+    when: `${HOW} Each water is solved in the pair's functions. In aug-cc-pVTZ, 92 functions a water, the mean is ` +
+      `${bare(wide[0])}. The turnings move a pair's part more than the distance does: it is ${bare(near[0])} at ` +
+      `${low} Å, and ${bare(part)} at ${loose} Å where no bond stands between the two.`,
+    grounds: [res, host, pairs, kept("pairs_2.jsonl", "the same pairs in the wider space"),
+      file("source", kernel("s4h_runs/pairs_liquid.jsonl"), "the places of the pairs"), wasm, control,
+      own("rests_on", "lag.lone", "the same solve of one water")],
+    wrong_if: "run4g.mjs read, run again on the kept lines, reads another mean, or the same pairs in a still wider " +
+      "space move it by a tenth.",
+    numbers: [num("the pair's part, mean", mean[0], "kJ/mol", count),
+      num("with deuterium, mean", mean[1], "kJ/mol", count),
+      num("in the wider space, mean", wide[0], "kJ/mol", count), num("the nearest pair", near[0], "kJ/mol"),
+      num("its oxygens apart", low, "Å"), num("a pair with no bond", part, "kJ/mol"),
+      num("its oxygens apart, no bond", loose, "Å")],
+    native: { id: "LAG.md, FG3", label: "the pair's part" },
+    use: { f12: ["premise", "The lag that the nearness of the cube's waters changes, which a law of clamped nuclei " +
+      "leaves out."] } });
+
+  const [most, nine] = pick(told, words("\\*\\*Pairs hold the lag within 10%: the three's own part is ",
+    `${N}% of the pairs' sum at the most, and under ${N}% on nine of the ten\\.\\*\\*`), whose);
+  const [size] = pick(told, words(`\\| the most of the ten \\| ${N} \\|`), whose);
+  statement("lag.three", { found, about: "what three waters add to the electrons' lag of their pairs",
+    says: `Pairs hold the electrons' lag of three waters. What the three add is ${most}% of their pairs' sum at ` +
+      `the most over ten triples, and under ${nine}% on nine of the ten.`,
+    when: `${HOW} Four of the triples are rings and six are bonded chains, and each part is solved in the three's ` +
+      `functions. The most that the three add is ${size} kJ/mol.`,
+    grounds: [res, host, kept("triples_1.jsonl", "a line a triple, with each part's squares"),
+      file("source", kernel("s4w_runs/wide_1of1.jsonl"), "the places of the triples"), wasm, control,
+      own("rests_on", "lag.pair", "the pairs' part")],
+    wrong_if: "run4g.mjs read, run again on the kept lines, reads another share, or other bonded triples solved " +
+      "the same way hold a tenth of their pairs' sum.",
+    numbers: [num("what three add, the most", most, "% of the pairs' sum"),
+      num("on nine of the ten, under", nine, "% of the pairs' sum"), num("the most in energy", size, "kJ/mol")],
+    native: { id: "LAG.md, FG4", label: "three waters" },
+    use: { f12: ["premise", "Why a term of pairs is enough for the lag of the cube's water."] } });
+
+  const [formed, from, to] = pick(told, words(`from (\\d+) pairs of the same list, ${N} to ${N} Å, aug-cc-pVDZ\\.`),
+    whose);
+  const [rule] = pick(told, words(`Their three strengths stand as 4 to -2 to 1 within ${N}%, which is an oxygen of `,
+    "-2 beside two hydrogens of \\+1"), whose);
+  const [oo, oh, hh, folds, size2] = pick(told, words("\\| the hydrogens' squares \\|[^|]*\\|[^|]*\\| ",
+    `${N}, ${M}, ${N} \\| ${N} of ${N} \\|`), whose);
+  statement("lag.form", { found, about: "how the electrons' lag of two waters falls with the distance",
+    says: "Far apart, the lag of two waters comes out as that of charges, an oxygen of −2 beside two hydrogens of " +
+      `+1, within ${rule}%. Nothing in the forming asks for that.`,
+    when: `${HOW} The form is a sum over the nine pairs of sites, a falling term and a far term for each kind. It ` +
+      `is formed on ${formed} pairs of the kernel's liquid, their oxygens ${from} to ${to} Å apart. Ten folds ` +
+      `leave ${folds} kJ/mol rms of ${size2}.`,
+    grounds: [res, host, form, pairs, wasm, control,
+      own("rests_on", "lag.pair", "the same solves on the nearest pairs")],
+    wrong_if: "run4g.mjs fit, run again on the kept lines, forms other strengths, or pairs solved past this reach " +
+      "fall in another way.",
+    numbers: [num("far strength, oxygen with oxygen", oo, "kJ/mol Å"),
+      num("oxygen with hydrogen", oh, "kJ/mol Å"), num("hydrogen with hydrogen", hh, "kJ/mol Å"),
+      num("off the charges' rule, the most", rule, "%"), num("left by the folds, rms", folds, "kJ/mol", formed),
+      num("the hydrogens' squares, rms", size2, "kJ/mol", formed)],
+    native: { id: "LAG.md, B7", label: "the fit" },
+    use: { f12: ["premise", "How the lag of solved pairs is carried to every pair of the cube's water."] } });
+
+  const [liquidRho, ...liquid] = pick(told, words(`\\| the liquid, a bath of 300 K, ${N} g/cm³ where nothing pushes `,
+    `\\| ${E} \\| ${E} \\|`), whose);
+  const [iceRho, ...ice] = pick(told, words(`\\| ice, a bath of 240 K, ${N} g/cm³ \\| ${E} \\| ${E} \\|`), whose);
+  const [over] = pick(told, words(`\\| ice over the liquid \\| ${N} \\|`), whose);
+  const [reach] = pick(told, words(`gives a molecule half of each of its pairs' parts under ${N} Å`), whose);
+  const [ps] = pick(told, /keeps a frame a ps of (\d+) ps, after \d+ ps at the bath/, whose);
+  const [waters] = pick(told, /own filled box of ([\d,]+) waters/, whose);
+  const [column] = pick(told, /Ice is a column of (\d+) with free ends at three sides/, whose);
+  const listen = file("run", kernel("hear4g.mjs"), "the program that hears the form on the kept frames");
+  const walk = [file("run", kernel("walk4g.mjs"), "the program that walked them"),
+    file("run", kernel("kernel_s5s.wasm"), "the law that walked them")];
+  const said = kept("heard.json", "what was heard, walk by walk");
+  const book = (name) => kept(`walk_${name}.json`, "a walk's frames, with their densities");
+  const places = (name) => kept(`walk_${name}.f32`, "the places in its frames");
+  const stands = [own("rests_on", "lag.form", "the form that is heard"),
+    own("rests_on", "lag.three", "why pairs are enough"),
+    own("rests_on", "fine.fit", "the law of the walked places")];
+  const HEARD = `${HOW} A molecule takes half of the part of each of its pairs under ${reach} Å, by the form of ` +
+    `${formed} solved pairs.`;
+  const LAW = "the seventh law, whose electrons are solved with the nuclei standing still";
+  const TELLS = "The error is the form's doubt. What three waters add to their pairs is left out.";
+  const HEARS = "hear4g.mjs, run again on the kept frames, reads another number, or frames of another walk of the " +
+    "same law read one off by three of these errors.";
+  const numbersOf = (v) => [num("the lag a molecule", v[0], "kJ/mol a molecule"),
+    num("its error", v[1], "kJ/mol a molecule"), num("with deuterium", v[2], "kJ/mol a molecule"),
+    num("its error, deuterium", v[3], "kJ/mol a molecule")];
+  statement("lag.liquid", { found, about: "the electrons' lag in the kernel's own liquid at 300 K",
+    says: `In the kernel's own liquid in a bath at 300 K the electrons' lag binds a molecule by ${bare(liquid[0])} ` +
+      `± ${liquid[1]} kJ/mol. With deuterium in the place of hydrogen it binds it by ${bare(liquid[2])} ± ` +
+      `${liquid[3]}.`,
+    when: `${HEARD} The places are ${ps} frames of ${waters} waters at ${liquidRho} g/cm³, walked by ${LAW}. ` +
+      TELLS,
+    grounds: [res, listen, said, form, book("liquid_0.88"), places("liquid_0.88"), ...walk, wasm, control, ...stands],
+    wrong_if: HEARS,
+    numbers: [...numbersOf(liquid), num("density of the places", liquidRho, "g/cm³")],
+    native: { id: "LAG.md, FG5", label: "the liquid" },
+    use: { f12: ["premise", "A part of the bond of the cube's liquid that its law of clamped nuclei leaves " +
+      "out."] } });
+  statement("lag.ice", { found, about: "the electrons' lag in the kernel's own ice at 240 K",
+    says: `In the kernel's own ice in a bath at 240 K the electrons' lag binds a molecule by ${bare(ice[0])} ± ` +
+      `${ice[1]} kJ/mol, ${over} times what it does in the liquid at 300 K. With deuterium it binds it by ` +
+      `${bare(ice[2])} ± ${ice[3]}.`,
+    when: `${HEARD} The places are ${ps} frames of a column of ${column} waters with free ends, at ${iceRho} ` +
+      `g/cm³, walked by ${LAW}. ${TELLS}`,
+    grounds: [res, listen, said, form, book("ice_21.9"), places("ice_21.9"), ...walk, wasm, control, ...stands,
+      own("rests_on", "lag.liquid", "the liquid's number")],
+    wrong_if: HEARS,
+    numbers: [...numbersOf(ice), num("ice over the liquid", over, "ratio"),
+      num("density of the places", iceRho, "g/cm³")],
+    native: { id: "LAG.md, FG6", label: "ice" },
+    use: { f12: ["premise", "A part of the bond of the cube's ice that its law of clamped nuclei leaves out."] } });
+
+  const push = pick(told, words(`\\| the liquid's push, MPa, toward a denser liquid \\| ${E} \\| ${E} \\|`), whose);
+  const [icePush, icePushOff] = pick(told, words(`\\| ice's push, MPa \\| ${E} \\|`), whose);
+  const [middle] = pick(told, words("and the push is the density in molecules times it, -[\\d.]+ ± [\\d.]+ MPa at ",
+    `${N} g/cm³`), whose);
+  const boxes = [...told.matchAll(/\| (?:the liquid, )?the box of ([\d.]+)[^|]*\| ([\d.]+) \|/g)];
+  if (boxes.length !== 5) throw new Error(`${whose} tells ${boxes.length} boxes of the liquid, not five`);
+  const dense = boxes.map((m) => m[2]).sort((a, b) => a - b);
+  statement("lag.push", { found, about: "how the electrons' lag pushes the kernel's own liquid at 300 K",
+    says: `The electrons' lag pulls the kernel's own liquid together by ${bare(push[0])} ± ${push[1]} MPa in a ` +
+      `bath at 300 K, and by ${bare(push[2])} ± ${push[3]} MPa with deuterium.`,
+    when: `${HEARD} The push is the slope of the lag in the logarithm of the density, a line through five walks ` +
+      `from ${dense[0]} to ${dense[4]} g/cm³, times the density in molecules at ${middle}. The walks hold no lag, ` +
+      "so no density that it moves is read. Three widths of ice read " +
+      `${icePush.replace("-", "−")} ± ${icePushOff} MPa.`,
+    grounds: [res, listen, said, form, ...boxes.map((m) => book(`liquid_${m[1]}`)), ...walk, wasm, control,
+      own("rests_on", "lag.liquid", "the lag at one of the densities"), own("rests_on", "lag.form")],
+    wrong_if: "hear4g.mjs, run again on the kept frames, reads another push, or walks at other densities read one " +
+      "off by three of these errors.",
+    numbers: [num("the push", push[0], "MPa"), num("its error", push[1], "MPa"),
+      num("with deuterium", push[2], "MPa"), num("its error, deuterium", push[3], "MPa"),
+      num("the density it is read at", middle, "g/cm³"), num("ice's push", icePush, "MPa"),
+      num("its error, ice", icePushOff, "MPa")],
+    native: { id: "LAG.md, FG5", label: "the push" },
+    use: { f12: ["background", "Which way the lag moves the density of the cube's liquid."] } });
+  link("lag.liquid", "qualifies", "fine.liquid", "Law 7's electrons are solved with the nuclei standing still, and " +
+    "the lag that it leaves out binds its liquid harder.", "lag");
+  link("lag.ice", "qualifies", "fine.ice", "Law 7 leaves the electrons' lag out of its ice as well, and the lag " +
+    "binds ice harder than the liquid.", "lag");
+}
+
 // ================================================================ the fine law: kernel_s5s.wasm
 // The readings are S5S_RESULTS.md's; the walks are s5s_runs/walks' logs, which walk5s.mjs pools.
 function fine(mod) {
@@ -2160,6 +2659,96 @@ function third(mod) {
     wrong_if: "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
     native: { id: "always_a_third", label: "CIRISHolon.Third" },
     use: { f12: ["premise", "Why no law of pairs of the cube's water closes on real water, whatever its numbers."] } });
+  const bit = path.join(ROOT, "lean/CIRISHolon/SharedBit.lean"), three = path.join(ROOT, "lean/CIRISHolon/SharedThree.lean");
+  const PROVED = "with no sorry; the axioms are propext, Classical.choice and Quot.sound";
+  const REFUSED = "The Lean compiler refuses the file, or #print axioms names one past the standard three.";
+  if (fs.existsSync(bit) && fs.existsSync(three)) {
+    statement("third.counted_once", { found: since(bit, TODAY), kind: "proof",
+      about: "lean/CIRISHolon/SharedBit.lean blind, remainder_shared, pairs_count, triples_count, no_order_short",
+      says: "A bit that more than n places hold together is counted right by no sum over sets of up to n of them. Where " +
+        "a cut leaves k places on one side and l on the other, the pairs count the one bit k·l times, and the pairs and " +
+        "the triples together k·l·(4 − k − l)/2 times: right at three places, nothing at four, and of the wrong sign " +
+        "past four.",
+      when: "The places are named. A cut counts 1 where it parts a set and 0 where it does not, and a count is a sum " +
+        "over cuts with any weights. What a set holds beyond all its smaller sets is then its own count, with the sign " +
+        "of its size. The wrong sign is proved where the cut has places on both sides, and the sum over sets of up to n " +
+        "where it parts one place from the rest. The theorem does not say how much of an energy is shared: that is a solve.",
+      grounds: [file("proof", bit, `blind, remainder_shared, pairs_count, triples_count, past_four and no_order_short, ${PROVED}`),
+        own("rests_on", "third.always", "the smaller sets leave the whole open")],
+      wrong_if: REFUSED,
+      native: { id: "no_order_short", label: "CIRISHolon.SharedBit" },
+      use: { f12: ["premise", "Why what many waters of the cube share is counted once, on all of them, and not by pairs, " +
+        "triples and larger sets."] } });
+    statement("third.shared_bit", { found: since(three, TODAY), kind: "proof",
+      about: "lean/CIRISHolon/SharedThree.lean even_mixture, odd_mixture, sign_at_one, allowed_iff, walk_is_fourth",
+      says: "What three occupants of a cell of the walk hold beyond their pairs is one shared bit: the two states of the " +
+        "paper's theorem on three occupants differ by one sign, at any one of the three. A word of the walk is allowed " +
+        "exactly where its five signs hold one bit together, so its two beat signs are the parity of its three step signs.",
+      when: "The states are the ones that LocalState.lean builds: the even and the odd mixture for the read on the spin " +
+        "and on the walk at one place, and the two states of one label for the read on the walk at every place. The bit " +
+        "is seen as a parity after the change (1, 1; 1, −1) at each place. The theorem names these states and says " +
+        "nothing of how a walk comes to them, nor of water.",
+      grounds: [file("proof", three, `even_mixture, odd_mixture, one_label, sign_at_one, allowed_iff and walk_is_fourth, ${PROVED}`),
+        own("rests_on", "third.counted_once", "the parity that the change makes of a shared bit"),
+        cite("rests_on", "paper.clean.thm.2_30", "the two states of three occupants"),
+        cite("rests_on", "paper.clean.def.1_13", "the one parity of a word")],
+      wrong_if: REFUSED,
+      native: { id: "walk_is_fourth", label: "CIRISHolon.SharedThree" },
+      use: { f12: ["background", "The walk's own case of what the cube's waters share past their pairs and triples."] } });
+    statement("third.fourth", { found: since(bit, TODAY), kind: "proof",
+      about: "lean/CIRISHolon/SharedBit.lean whole_of_fourth, fourth_lent, lent_once, joint, levels_once",
+      says: "A whole of any number of bodies is its pairs, its triples and one word of its own, the fourth. Where the pairs " +
+        "and the triples are solved, the fourth of another answer that is known on the whole can stand in, and what is " +
+        "then missed is the difference of the two fourths and nothing else that the answer has wrong.",
+      when: "The fourth is an energy less its law of up to three bodies: what every larger set holds, at once. Three bodies " +
+        "and fewer have none. It is added once by forming the pairs and the triples on what the answer leaves of the " +
+        "energy, and adding the answer of the whole one time. Where every body answers as a spring and the answers pull on " +
+        "each other, one joint answer gives the whole with no sum over sets, and the answers' own levels added up hold " +
+        "twice what two of them share. The theorem does not say how large a fourth is, nor how good a lent one is.",
+      grounds: [file("proof", bit, `whole_of_fourth, fourth_eq, fourth_none, fourth_lent, lent_once, joint and levels_once, ${PROVED}`),
+        own("rests_on", "third.counted_once", "why larger and larger sets do not close it")],
+      wrong_if: REFUSED,
+      native: { id: "fourth_lent", label: "CIRISHolon.SharedBit" },
+      use: { f12: ["premise", "How the law of the cube's water takes what its waters hold past three at a time: by one " +
+        "answer of all of them, added once."] } });
+  }
+  const joint = path.join(ROOT, "lean/CIRISHolon/JointArms.lean");
+  if (fs.existsSync(joint)) {
+    statement("third.joint_answer", { found: since(joint, TODAY), kind: "proof",
+      about: "lean/CIRISHolon/JointArms.lean one_answer, passes_close, rest_close, binds_more, binds_more_rest",
+      says: "Where answers of size 1 of all the bodies together add to a pull at most c times its own spring, with c under " +
+        "1, there is exactly one joint answer, in which every spring times its answer is the whole pull. From any start " +
+        "the n-th pass stands within cⁿ·D/(1 − c) of it, and no answers have a lower energy.",
+      when: "Every answer stands on a linear spring and adds to the pull on the others. A pass takes every answer anew from " +
+        "the answers before it, and D is the most that the first pass changes an answer by. An answer beside others at " +
+        "rest misses the joint one by at most c/(1 − c) times the largest such answer. The lowest energy is proved where " +
+        "two answers add alike to each other's pull. The theorem does not say how large c is between waters, nor that ice " +
+        "and the liquid lie on one line: that is for solves to say, and no theorem.",
+      grounds: [file("proof", joint, `one_answer, passes_close, rest_close, binds_more and binds_more_rest, ${PROVED}`),
+        own("rests_on", "third.fourth", "SharedBit.joint, which gives the joint answer's energy"),
+        own("rests_on", "third.counted_once", "why one answer of all the bodies stands in the place of a sum over sets")],
+      wrong_if: REFUSED,
+      native: { id: "one_answer", label: "CIRISHolon.JointArms" },
+      use: { f12: ["premise", "How the waters of the cube answer each other all at once: by one joint answer that passes " +
+        "reach, with no sum over sets."] } });
+    statement("third.carried", { found: since(joint, TODAY), kind: "proof",
+      about: "lean/CIRISHolon/JointArms.lean carried, carried_misses",
+      says: "A line on every body's words is the same line on the pairs and the triples: each set's word is counted once, " +
+        "and there is no new sum. What the law of pairs and triples misses of the whole is the sum of the bodies' own " +
+        "misses, no more and no less.",
+      when: "A body's words are its own parts of the words of the pairs and the triples it stands in. The whole is the sum " +
+        "of the bodies' own joint parts, and a body's miss is its part less its line. Where no body's miss is larger than " +
+        "r, the law misses the whole by at most r a body. The sums hold for any words, and the joint answer they are made " +
+        "for is the one of linear springs. The theorem does not say that ice and the liquid lie on one line: that is for " +
+        "solves to say, and no theorem.",
+      grounds: [file("proof", joint, `carried and carried_misses, ${PROVED}`),
+        own("rests_on", "third.fourth", "what a law of pairs and triples leaves to one answer of the whole"),
+        own("mentions", "third.joint_answer", "the answer whose parts the line stands for")],
+      wrong_if: REFUSED,
+      native: { id: "carried", label: "CIRISHolon.JointArms" },
+      use: { f12: ["premise", "What it takes for the cube's law of pairs and triples to hold the joint answer of its " +
+        "waters: one line on the words it already has."] } });
+  }
   statement("third.waters", { found, about: "three waters, solved at once in the kernel",
     says: `The kernel solves three waters at once. Among three neighbours of ice the three pairs add to ${sum(ice)} ` +
       `kJ/mol, and the three together add ${kj(ice.third_hartree)} more that is in none of the pairs.`,
@@ -2222,6 +2811,8 @@ function third(mod) {
     native: { id: "THIRD.md, section 6", label: "what is not claimed" },
     use: { f12: ["limit", "The cube's water has its molecules act three at a time, and this is what that leaves " +
       "out."] } });
+  if (fs.existsSync(bit)) link("third.fourth_owed", "led_to", "third.fourth", "The question asked what four waters hold past " +
+    "three. The theorem says how that is added once, whatever its size, and leaves the size to a solve.");
   link("third.waters", "led_to", "third.fourth_owed", "Three are solved, and a liquid has more.");
 
   const clock = standing("third_time.json", OPT.time, { module_sha256: sha(mod) }, () => {
@@ -3354,6 +3945,27 @@ async function motion(mod) {
       "The mean of the road's two ends is kept in the walk as the mean of two sides.");
     link("motion.three_values", "qualifies", "motion.spread_spring", "Two sides are exact for a spring and short at a well's fourth power.");
   }
+  const bathLean = path.join(ROOT, "lean/CIRISHolon/Bath.lean");
+  if (fs.existsSync(bathLean)) {
+    statement("motion.bath_middle", { found: since(bathLean, TODAY), kind: "proof",
+      about: "lean/CIRISHolon/Bath.lean mid_keeps, mid_place, end_place, end_place_iff",
+      says: "One spring walked by the kernel's step with the bath's draw in the middle of the move has its places " +
+        "at the step at V/w² exactly, at every step and every rate of the bath. With the draw at the step's end " +
+        "the places stand at (1 + e)²/(2(1 + e) − (w t)²) of that, which is 1 only where 1 − e² = (w t)².",
+      when: "The spring has the frequency w and the mass 1, t is the step and V is the bath's kT over the mass. " +
+        "The bath's draw takes the velocity to e times itself and adds a draw of its own, and a rate of the bath " +
+        "is a value of e. The places are the mean of x² among the three moments that a whole step keeps. The first " +
+        "result holds where w is not 0, and the second where t and V are not 0 too and e is not 1. The theorem " +
+        "says nothing of a well that is no spring, nor of how a walk comes to the moments that its step keeps.",
+      grounds: [file("proof", bathLean, `mid_keeps, mid_place, end_place and end_place_iff, ${LEAN_PROVED}`)],
+      wrong_if: LEAN_REFUSED,
+      native: { id: "mid_place", label: "CIRISHolon.Bath" },
+      use: { f12: ["premise", "With the bath's draw in the middle of the move the places of a spring in the cube's " +
+        "water hold the bath's temperature at the step, whatever the step and the bath's rate."] } });
+    if (fs.existsSync(spreadLean)) link("motion.bath_middle", "qualifies", "motion.spread_spring",
+      "The lay-off starts from the classical walker's width, and a walk in steps holds that width at the step " +
+      "where the bath's draw is in the middle of the move.");
+  }
   const [one] = pick(text, /every read stands within ([\d.]+)% of its closed form/, "S5N_RESULTS.md");
   const [waters, free, said] = pick(text, /([\d,]+) waters that never meet read −([\d.]+) kJ\/mol a molecule, and the exact number is −([\d.]+)/,
     "S5N_RESULTS.md");
@@ -3398,6 +4010,172 @@ async function motion(mod) {
     native: { id: "COUNT.md, FN2 to FN5", label: "tasks" },
     use: { f12: ["limit", "Until the runs are made the cube's water has its atoms classical in every number."] } });
   link("motion.known", "led_to", "motion.cube_owed", "The count gives the known answers, and the cube's numbers are next.");
+}
+
+// ================================================================ the spread walk: kernel_s5g.wasm
+// The readings are S5G_RESULTS.md's. Its walks one by one are the report's (water_runs/baths4/REPORT.md), and what
+// was asked of them is the brief's (SPREAD.md, part 5).
+function spread(mod) {
+  const whose = TIER.spread.results, found = since(kernel(whose), TODAY);
+  const brief = kernel("briefs/SPREAD.md"), report = kernel("water_runs/baths4/REPORT.md");
+  const plus = (text) => text.replaceAll("−", "-"), minus = (x) => x.replace("-", "−");
+  const told = plus(results("spread")), asked = plus(flat(brief)), walked = plus(flat(report));
+  const words = (...parts) => new RegExp(parts.join("")), N = "([\\d.]+)", E = "(-?[\\d.]+) ± ([\\d.]+)";
+
+  const [first, of] = pick(told, /The first whole run read (\d+) of (\d+), with T6 red too\./, whose);
+  checks("spread", found, {
+    flag: " --no-cost",
+    gate: " The red test is N3, by the energy of a published ice. Read with --no-cost the gate counts its two " +
+      "costs, T6 and N5, with the green tests and reads neither. Read whole, a first run gave " +
+      `${first} of ${of}, with T6 red too, and a second gave the count that stands here.`,
+    plants: " Two of the list stand outside the module's text: the spring's draw at the step's end in the gate's " +
+      "own map, and N3's walks at rates of zero. N3 is red with no fault planted, and that last fault is caught " +
+      "by the other reading that is red in it. No fault of the list turns T3, T6 or N5 red.",
+  });
+  const control = own("control", "spread.bits"), wasm = file("run", mod, "the module that walked");
+  const res = file("run", kernel(whose), "the record of the gate's readings");
+  const gate = file("run", kernel("gate5g.mjs"), "the gate that reads it");
+  const log = (f, how) => file("run", kernel(`s5g_runs/${f}.txt`), how);
+  const seeds = [1, 2, 3, 4].map((s) => log(`walks/sq240w220_${s}`, `the walk at 5 fs, seed ${s} of four`));
+  const steps = [log("n3_half/sq240w220_1", "the walk at 2.5 fs"),
+    log("n3_double/sq240w220_1", "the walk at 5 fs with the baths' rates doubled")];
+  const ice = [file("run", kernel("walk5g.mjs"), "the program that walked the ice and pools the kept logs"),
+    file("run", report, "the walks one by one"),
+    file("source", kernel("map5g.json"), "the published water, laid as pairs for the kernel's law")];
+
+  const [slope] = pick(told, /the pushes are the slope of the spread potential within ([\d.]+e-\d+) \|/, whose);
+  const [closed] = pick(told, /the potential and the gap within ([\d.]+e-\d+) of their closed forms/, whose);
+  const [shared, low, high] = pick(told, words("On law 7's ice at (\\d+) K that is ", N, " to ", N, "% of the ",
+    "density, on trial"), whose);
+  statement("spread.walk", { found, about: "a walk of the kernel's water that keeps the spread of its nuclei",
+    says: "The kernel walks each rigid water by the mean of the law's pushes at two places, to both sides of its " +
+      "own by a width times a draw. With widths of zero the walk is the seventh law's by bits. In a spring it " +
+      `holds the counted place and energy within ${closed} of their closed forms.`,
+    when: "A side is a shift along the box's axes and a turn about the molecule's own. Travel and the three " +
+      "turnings have a bath each, and a bath's noise is drawn in the middle of the move. The widths are handed " +
+      "over, or they are each molecule's own by the springs that its two sides show. The pushes are the slope of " +
+      `the spread potential within ${slope} of the largest. Coins are the default draw. Each molecule draws its ` +
+      "own spread, so a motion that neighbours share is counted by each of them. On the seventh law's ice at " +
+      `${shared} K that is ${low} to ${high}% of the density, on trial. No number of the seventh law, of the ` +
+      "cube's sheet or of the page is moved.",
+    grounds: [res, gate, wasm, control, file("source", brief, "the walk step by step, and the tests' bars"),
+      file("run", kernel("kernel_s5s.wasm"), "the walk that it equals at widths of zero"),
+      own("rests_on", "motion.spread_spring", "the mean of two sides holds a spring's count"),
+      own("rests_on", "motion.bath_middle", "a draw in the middle of the move holds a spring's places"),
+      own("rests_on", "fine.fit", "the law that is asked twice")],
+    wrong_if: "gate5g.mjs, run again on these bytes, reads T1 or T2 red.",
+    numbers: [num("the pushes off the slope, the most", plain(Number(slope)), "of the largest push"),
+      num("a spring off its closed forms, the most", plain(Number(closed)), "of the closed form")],
+    native: { id: "SPREAD.md, T1 and T2", label: "the spread" },
+    use: { f12: ["premise", "The cube's water has its nuclei classical in every walk, and this is the walk that " +
+      "gives them their width."] } });
+
+  const row = `\\| ${N} fs, (\\d+) and (\\d+) a ps, seeds? [\\d to]+ \\| ${N} \\| ${E} \\| ${E} \\| ` +
+    "[+-]\\d+ ± \\d+ \\|";
+  const rows = [...walked.matchAll(new RegExp(row, "g"))].map((m) => m.slice(1)).map(
+    ([fs, slow, quick, side, rho, rhoOff, e, eOff]) => ({ fs, slow, quick, side, rho, rhoOff, e, eOff }));
+  if (rows.length !== 4) throw new Error(`REPORT.md tells ${rows.length} of N3's walks, not four`);
+  const walk = own("rests_on", "spread.walk", "the walk that is held to it");
+  const [whole, wider, finer, faster] = rows, { side } = whole;
+  const [waters, kelvin, rest, restOff, bar, barOff] = pick(told, words("(\\d+) molecules of the published water ",
+    `of \`map5g\\.json\` at (\\d+) K read ${E} g/cm³ where nothing pushes, against a bar of ${E}\\. At`), whose);
+  const [joint] = pick(told, words(`At a side of ${side} Å the walks at ${whole.fs} fs, at ${finer.fs} fs, and at `,
+    `${faster.fs} fs with the rates doubled agree within ${N} joint errors in the density and in the energy`), whose);
+  const [ps, from] = pick(asked, words(`\\| N3 the control \\| sides of ${side} and ${wider.side} Å, (\\d+) ps past `,
+    "\\d+ ps hot, read from (\\d+) ps:"), "SPREAD.md");
+  const WATER = "The water is TIP4PQ/2005, a published rigid water, laid as pairs for the kernel's law by the " +
+    `tree's own arithmetic. ${waters} molecules are walked by coins with the trial's four widths, ${ps} ps a walk, ` +
+    `read past the first ${from}, and the baths' rates are ${whole.slow} and ${whole.quick} a ps.`;
+  const AGAIN = "walk5g.mjs read, run again on the kept logs, reads another number, or further walks of the same " +
+    "ice on these bytes read one off by three of these errors.";
+  statement("spread.ice", { found, about: `a published rigid water's ice at ${kelvin} K on the spread walk`,
+    says: `The spread walk holds a published rigid water's ice at ${kelvin} K at ${rest} ± ${restOff} g/cm³ where ` +
+      `nothing pushes. The bar stated before the walk was ${bar} ± ${barOff}, and the density meets it. The walks ` +
+      `at ${whole.fs} and at ${finer.fs} fs agree.`,
+    when: `${WATER} Sides of ${side} and ${wider.side} Å give the place where nothing pushes. At ${side} Å the ` +
+      `density is ${whole.rho} ± ${whole.rhoOff} g/cm³ at ${whole.fs} fs, ${finer.rho} ± ${finer.rhoOff} at ` +
+      `${finer.fs} fs, and ${faster.rho} ± ${faster.rhoOff} at ${faster.fs} fs with the baths' rates doubled. The ` +
+      `three agree within ${joint} joint errors in the density and in the energy. The bar is the trial's own ` +
+      "reading of this water by its own host, and no measured value.",
+    grounds: [res, ...ice, ...seeds, log("walks/sq240w223_1", "the walk at the wider side"), ...steps, gate, wasm,
+      control, walk],
+    wrong_if: AGAIN,
+    numbers: [num("density where nothing pushes", rest, "g/cm³"), num("its error", restOff, "g/cm³"),
+      num("the bar", bar, "g/cm³"), num("the bar's width", barOff, "g/cm³"),
+      num(`density at ${side} Å, ${whole.fs} fs`, whole.rho, "g/cm³"),
+      num(`density at ${side} Å, ${finer.fs} fs`, finer.rho, "g/cm³"),
+      num(`density at ${side} Å, the rates doubled`, faster.rho, "g/cm³"),
+      num("the three apart, the most", joint, "joint errors")],
+    native: { id: "SPREAD.md, N3", label: "the control's density" },
+    use: { f12: ["premise", "What holds the spread walk to a water whose reading stands outside the kernel, " +
+      "before the cube's own water is walked on it."] } });
+
+  const [energy, energyOff, asks, asksOff] = pick(told, words(`The energy at ${side} Å and ${whole.fs} fs reads `,
+    `${E} kJ/mol a molecule, against ${E}\\. The bar is not moved`), whose);
+  if (energy !== whole.e || energyOff !== whole.eOff) throw new Error(`${whose} and REPORT.md tell two energies`);
+  const [host, hostOff] = pick(told, words("Four walks of that host, made after the miss, read ", E), whose);
+  const [older, olderOff] = pick(told, words(`T4 keeps its older bar, ${E} kJ/mol, beside N3's`), whose);
+  const trial = [11, 12, 13, 14].map((s) =>
+    file("run", kernel(`water_runs/baths4/trial/tr_${s}.txt`), `the walk of the trial's own host, seed ${s}`));
+  statement("spread.energy", { found, about: `the energy of the published ice at ${kelvin} K on the spread walk`,
+    says: `On the spread walk the published ice at ${kelvin} K and a side of ${side} Å has ${minus(energy)} ± ` +
+      `${energyOff} kJ/mol a molecule. The bar stated before the walk was ${minus(asks)} ± ${asksOff}, and the ` +
+      "energy misses it.",
+    when: `${WATER} The number is four walks' at ${whole.fs} fs. The bar is not moved, and the gate's test N3 is ` +
+      "red by this number. The bar's centre was one walk of the trial's own host. Four walks of that host, made " +
+      `after the miss, read ${minus(host)} ± ${hostOff}. An older bar of the gate, ${minus(older)} ± ${olderOff}, ` +
+      `stands beside this one, and the same four walks meet it. At ${finer.fs} fs the energy is ` +
+      `${minus(finer.e)} ± ${finer.eOff}, and with the baths' rates doubled ${minus(faster.e)} ± ${faster.eOff}.`,
+    grounds: [res, ...ice, ...seeds, ...steps, ...trial, gate, wasm, control, walk],
+    wrong_if: AGAIN,
+    numbers: [num("the energy", energy, "kJ/mol a molecule"), num("its error", energyOff, "kJ/mol a molecule"),
+      num("the bar that it misses", asks, "kJ/mol a molecule"),
+      num("the bar's width", asksOff, "kJ/mol a molecule"),
+      num("the trial's host after the miss", host, "kJ/mol a molecule"),
+      num("its error, the trial's host", hostOff, "kJ/mol a molecule"),
+      num("the older bar", older, "kJ/mol a molecule"),
+      num("the older bar's width", olderOff, "kJ/mol a molecule")],
+    native: { id: "SPREAD.md, N3", label: "the control's energy" },
+    use: { f12: ["limit", "The control's energy is outside its bar, and a bond of the cube's water read on this " +
+      "walk carries that miss."] } });
+
+  const heats = pick(told, words(`\\| N2 the noise's heats \\| ${N}, ${N}, ${N} and ${N} K, each within ${N} K, `,
+    `no steer; the bar is ${N} K of (\\d+) K \\|`), whose), [heatOff, heatBar, bath] = heats.splice(4);
+  const [few, slow, quick, long, past] = pick(asked, words("\\| N2 the noise's heats \\| (\\d+) waters of law 7 at ",
+    "\\d+ K, widths of zero, rates of (\\d+) and (\\d+), no steer, four seeds of (\\d+) ps past (\\d+) ps \\|"),
+    "SPREAD.md");
+  const [overX, overZ, offX, offZ] = pick(told, words(`the turnings about x and z read ${N} and ${N} K over `,
+    `\\d+ K, ${N} and ${N} of their errors`), whose);
+  const [hot, scatter] = pick(told, words(`The first reading was ${N} K on one turning, a miss, where the test's `,
+    `own error is ${N} K`), whose);
+  const [iceHeat] = pick(told, words(`each of seven walks within ${N} K of ${kelvin} K`), whose);
+  statement("spread.heats", { found, about: "the heats of travel and of the turnings in the spread walk's four baths",
+    says: `In a bath at ${bath} K the noise of the four baths holds travel at ${heats[0]} K and the three turnings ` +
+      `at ${heats[1]}, ${heats[2]} and ${heats[3]} K. Each is within the bar of ${heatBar} K.`,
+    when: `${few} waters of the seventh law with widths of zero and no steer, at a step of ${whole.fs} fs and ` +
+      `rates of ${slow} a ps for travel and ${quick} for the turnings, four seeds of ${long} ps past ${past}. A ` +
+      `heat's error is at most ${heatOff} K. The turnings about x and z stand ${overX} and ${overZ} K over the ` +
+      `bath, ${offX} and ${offZ} of their errors. A first reading, one short walk, had ${hot} K on one turning ` +
+      `and missed the bar, with an error of ${scatter} K of its own. The walks were made longer after it, and the ` +
+      "bar was not moved. On the published ice, with the spread and the steer, each of seven walks holds its four " +
+      `heats within ${iceHeat} K of ${kelvin} K.`,
+    grounds: [res, file("run", kernel("heats5g.mjs"), "the program that walks the four seeds"), gate, wasm,
+      file("run", report, "the first reading beside the longer one"), control,
+      own("rests_on", "motion.bath_middle", "why the noise is drawn in the middle of the move")],
+    wrong_if: "gate5g.mjs, run again on these bytes, reads N2 or N4 red.",
+    numbers: [num("travel", heats[0], "K"), num("the turning about x", heats[1], "K"),
+      num("the turning about y", heats[2], "K"), num("the turning about z", heats[3], "K"),
+      num("a heat's error, the most", heatOff, "K"), num("the bar", heatBar, "K"),
+      num("the published ice's heats off its bath, the most", iceHeat, "K")],
+    native: { id: "SPREAD.md, N2 and N4", label: "the heats" },
+    use: { f12: ["premise", "The walk holds the heat of the bath that it is given, which a number of the cube's " +
+      "water read on it needs."] } });
+  link("motion.spread_spring", "led_to", "spread.walk", "The mean of two sides holds a spring's count, and the " +
+    "kernel walks every molecule by it.", "spread");
+  link("motion.bath_middle", "led_to", "spread.heats", "A spring's places hold the bath's heat where the draw " +
+    "stands in the middle of the move, and the baths' noise is drawn there.", "spread");
+  link("spread.energy", "qualifies", "spread.ice", "The walks whose density meets its bar miss the bar of their " +
+    "energy.", "spread");
 }
 
 // ================================================================ the cube's own sheet from a walk: kernel_s5v.wasm
@@ -3617,6 +4395,327 @@ function countedSheet(program) {
   link("counted.known", "led_to", "counted.runs_owed", "The program gives a declared answer back, and the kernel's own water is next.");
   link("counted.runs_owed", "led_to", "counted.water", "The question asked how much lighter the water is and how much sooner it boils, and the heard pass reads it.", "counted");
   link("counted.runs_owed", "led_to", "counted.ice", "The question asked how much sooner the ice melts, and the heard pass reads it.", "counted");
+}
+
+// ---- heavy water beside ordinary water (HEAVY_RESULTS.md): what law 7 foretold on a branch with the hydrogen's mass
+// turned to the deuteron's, read from its sealed table at its own commit, and the measured numbers with their pages
+function heavy(res) {
+  const whose = TIER.heavy.results, text = results("heavy"), found = since(res, TODAY), dir = "engine/kernel/water_runs/heavy";
+  const [branch, commit] = pick(text, /on the branch `([\w/-]+)`\. They stand there at commit `([0-9a-f]{40})`/, whose);
+  const reading = standing("heavy_read.json", false, { commit, results_sha256: sha(res) }, () => {
+    const show = (f) => git("show", `${commit}:${dir}/${f}`), T = JSON.parse(show("table.json")), words = show("table.txt").toString().replace(/\s+/g, " ");
+    const digest = (f) => createHash("sha256").update(show(f)).digest("hex"), ascii = text.replaceAll("−", "-"), from_words = (re) => pick(words, re, "table.txt").map(Number);
+    // the measured numbers: the finding's table, and the page or the equation that each is read in
+    const lines = fs.readFileSync(res, "utf8").split("\n"), from = [];
+    for (let i = lines.indexOf("| number | read in |") + 2; lines[i]?.startsWith("|"); i++) from.push(lines[i].split("|").slice(1, 3).map((x) => x.trim()));
+    const measured = (row, re, page) => { const [cell] = pick(ascii, new RegExp(`\\| ${row}[^|]*\\| [^|]* \\| ([^|]*) \\|`), whose), read_in = from.find(([n]) => page.test(n));
+      if (!read_in) throw new Error(`${whose} names no page for ${page}`);
+      const [value, error] = pick(cell, re, whose); return { value: Number(value), ...(error && { error: Number(error) }), read_in: read_in[1] }; };
+    const sealed = (at, v) => (Array.isArray(v) ? { value: v[0], error: v[1], at: `table.json, ${at}` } : { value: v, at: `table.json, ${at}` });
+    const steam = T.virial.find((v) => v.T === 423), parts = [steam.arms, steam.travel, steam.turnings], a = /^\+?(-?[\d.]+)/;
+    const [asRead, asReadRatio, step, stepRatio, right, , rightRatio, , share88, share88Ratio] = from_words(/the liquid at 300 K,.*?together and the steams' pressures, heavy over light: as read (\S+) and ([\d.]+); with 0\.95 (\S+) and ([\d.]+); frequencies put right (\S+) ± ([\d.]+) and ([\d.]+) ± ([\d.]+); with 0\.88 (\S+) and ([\d.]+)/);
+    const [open, openLag, openRatio, openLagRatio] = from_words(/the same on the line to no faces: (\S+) and (\S+); the pressures ([\d.]+) and ([\d.]+)/), [boilsLag, meltsLag] = from_words(/at no faces: boiling ([\d.]+) K and melting ([\d.]+) K with it/);
+    const ice = (w) => ({ turning_point: w.all.v, bend: w.all.bend, sums: w.sides.map((p) => ({ volume: p.v, sum: p.rest + p.travel + p.turns })) });
+    const [equations, library] = pick(text, /The reference equations are the two fluids' published ones, (.+?), as (CoolProp \d+\.\d+\.\d+) holds them/, whose), [how] = pick(text, /(The issue is read itself\. The other pages are read in search summaries alone, and none is opened\.)/, whose);
+    return { branch, files: Object.fromEntries(["REPORT.md", "table.txt", "table.json"].map((f) => [`${dir}/${f}`, digest(f)])),
+      measured_ones: { how, the_reference_equations: `${equations}, as ${library} holds them` },
+      rows: [
+        { name: "the depth of two lone molecules of heavy water", unit: "cm⁻¹", kernel: sealed("pair.heavy.none", T.pair.heavy.none), measured: measured("the depth of a lone pair", /\((\d+) ± (\d+) and/, /^the depth of the heavy pair/) },
+        { name: "the depth of two lone molecules of ordinary water", unit: "cm⁻¹", kernel: sealed("pair.light.none", T.pair.light.none), measured: measured("the depth of a lone pair", /and (\d+) ± (\d+)\)/, /^the depth of the light pair/) },
+        { name: "steam's pressure at 300 K, heavy over light", unit: "of ordinary steam's", kernel: sealed("depth.ratio", T.depth.ratio), with_the_lag: openLagRatio, measured: measured("steam's pressure at 300 K", a, /^steam at 300 K/) },
+        { name: "the liquid's free energy beside steam at 300 K, heavy less light", unit: "kJ/mol a molecule", kernel: sealed("depth.together", T.depth.together), with_the_lag: openLag, measured: measured("the liquid's free energy", a, /^steam at 300 K/) },
+        { name: "boiling at one atmosphere, heavy less light", unit: "K", kernel: sealed("faces.boiling", T.faces.boiling), with_the_lag: boilsLag, measured: measured("boiling at one atmosphere", a, /^heavy water boils/) },
+        { name: "melting, heavy less light", unit: "K", kernel: sealed("faces.melting", T.faces.melting), with_the_lag: meltsLag, measured: measured("melting, K", a, /^heavy ice melts/) },
+        { name: "steam's second virial coefficient at 423 K, heavy less light", unit: "cm³/mol", kernel: sealed("virial at 423 K, arms, travel and turnings", [parts.reduce((s, p) => s + p[0], 0), Math.hypot(...parts.map((p) => p[1]))]), measured: measured("steam's second virial", a, /^the second virial/) },
+        { name: "molecules in a volume of the liquid at 300 K, heavy less light, by the arms alone", unit: "%", kernel: sealed("density.arms", T.density.arms), measured: measured("the liquid at 300 K", a, /^the liquid at 300 K/) }],
+      steam_read_six_ways: [["the count as read, the slab's words", asRead, asReadRatio], ["the step's 0.95, the slab's words", step, stepRatio], ["the frequencies put right, the slab's words", right, rightRatio], ["0.88 of the count, the slab's words", share88, share88Ratio], ["the frequencies put right, no faces", open, openRatio], ["the same with the electrons' lag", openLag, openLagRatio]]
+        .map(([way, kj_mol, ratio]) => ({ way, kj_mol, ratio, at: "table.txt" })),
+      ice_at_0_k: { unit: "Å³ and kJ/mol a molecule", at: "table.json, zero.h and zero.d, before the step for the faces", light: ice(T.zero.h), heavy: ice(T.zero.d) } };
+  });
+  const E = read(reading), [heavyPair, lightPair, steam, energy, boils, melts, virial, liquid] = E.rows, six = E.steam_read_six_ways;
+  // a number in words, as the results have it
+  const said = (s) => { const t = String(s).replaceAll("-", "−"); if (!text.includes(t)) throw new Error(`${whose} does not hold ${t}`); return t; };
+  const both = (r, d) => said(`${r.kernel.value.toFixed(d)} ± ${r.kernel.error.toFixed(d)}`), its = (r) => said(r.measured.error ? `${r.measured.value} ± ${r.measured.error}` : r.measured.value);
+  if (!(E.ice_at_0_k.light.bend < 0 && E.ice_at_0_k.heavy.bend < 0)) throw new Error("a parabola of ice at 0 K opens upward, and the results say that both open downward");
+  const far = [energy, boils, melts].map((r) => r.kernel.value / r.measured.value).sort((x, y) => x - y), edge = Number(pick(text, /or under ([\d.]+), refutes/, whose)[0]), ranked = [...six].sort((x, y) => x.ratio - y.ratio), under = ranked.filter((w) => w.ratio < edge), over = ranked.filter((w) => w.ratio >= edge);
+  const run = [file("run", res, "the table beside the measured numbers"), file("run", reading, "the sealed table's numbers, and where each number comes from"),
+    { role: "mentions", ref: { place: { repo: REPO, commit, path: `${dir}/REPORT.md`, at: "section 'The sealed table'" } }, how: "the report of the walks, on its branch" }, own("rests_on", "fine.fit", "the law"), own("rests_on", "nucleus.mass", "the deuteron's mass, by its count")];
+  const [green, tests, caught, faults] = pick(text, /`node gate_heavy\.mjs` reads (\d+) of (\d+) tests green and `node plants_heavy\.mjs` catches (\d+) of (\d+) planted faults\. Neither is run again here/, whose), [trial] = pick(text, /The leading session's trial of it stood at ([\d.]+ ± [\d.]+) cm⁻¹/, whose);
+  const SAME = `It is one law with the hydrogen's mass turned to the deuteron's, 2 by the hadron's count, and no measured number of heavy water enters a program. The numbers stand at commit ${commit.slice(0, 12)} of the branch ${branch}, and no module of it is in the tree. Its gate reads ${green} of ${tests} tests green there and catches ${caught} of ${faults} planted faults, and neither is run again here.`;
+  statement("heavy.pair", { found, about: "how deep two lone molecules of heavy water hold each other, under the kernel's seventh law",
+    says: `Under the kernel's seventh law two lone molecules of heavy water hold each other ${both(heavyPair, 1)} cm⁻¹ deep, where ${its(heavyPair)} is measured. Two of ordinary water hold ${both(lightPair, 1)}, where ${its(lightPair)} is measured.`,
+    when: `The molecules are rigid and walk with all their motion, and the depth is on the line through two steps to no step. ${SAME} The number is not blind: a trial of the heavy pair stood at ${trial}, beside the measured depth, before this one was committed. The measured depths are read in search summaries of the pages that the results name.`,
+    grounds: run, wrong_if: "heavy_pair.mjs of that commit, run again with other draws, reads a depth over three of its errors away, or the page named for it gives another measured depth.",
+    numbers: [num("two of heavy water", heavyPair.kernel.value.toFixed(1), "cm⁻¹"), num("its error", heavyPair.kernel.error.toFixed(1), "cm⁻¹"), num("the same, measured", heavyPair.measured.value, "cm⁻¹"), num("the measured one's error", heavyPair.measured.error, "cm⁻¹"),
+      num("two of ordinary water", lightPair.kernel.value.toFixed(1), "cm⁻¹"), num("its error, ordinary water", lightPair.kernel.error.toFixed(1), "cm⁻¹"), num("the same, measured, ordinary water", lightPair.measured.value, "cm⁻¹"), num("the measured one's error, ordinary water", lightPair.measured.error, "cm⁻¹")],
+    native: { id: "HEAVY_RESULTS.md, the finding", label: "the lone pair" },
+    use: { f12: ["test", "The cube's law with the nuclei's mass alone turned, beside a measured number of two molecules."] } });
+  statement("heavy.bulk", { found, about: "how far heavy water's steam, boiling and melting stand from ordinary water's, under the kernel's seventh law",
+    says: `Under the kernel's seventh law heavy steam at 300 K stands at ${said(steam.kernel.value.toFixed(3))} of ordinary steam's pressure, and heavy water boils ${said(boils.kernel.value.toFixed(2))} K and melts ${said(melts.kernel.value.toFixed(1))} K higher than ordinary water. Measured are ${its(steam)}, ${its(boils)} K and ${its(melts)} K. Each shift goes the measured way and ${far[0].toFixed(1)} to ${far.at(-1).toFixed(1)} times as far.`,
+    when: `The walks are classical, with the nuclei's motion counted on their springs, and the three are taken to no faces. Steam's shift is the liquid's free energy beside it, ${said(energy.kernel.value.toFixed(3))} kJ/mol a molecule against ${its(energy)}. The ways to read the walks give steam ${said(ranked[0].ratio.toFixed(3))} to ${said(ranked.at(-1).ratio.toFixed(3))}. ` +
+      `Steam's second virial coefficient at 423 K moves by ${both(virial, 2)} cm³/mol, and by ${its(virial)} in the two fluids' reference equations. The liquid's molecules in a volume move by ${both(liquid, 2)}% by the arms alone, and by ${its(liquid)}% in those equations. Ice's volume at 0 K has no reading: the sealed table's is the turning point of a parabola that opens downward. ${SAME} The predictions are not blind, for issue #550 states measured numbers beside its rule. Steam's measured ones are the issue's, and those equations give them again. Boiling's and melting's are read in search summaries.`,
+    grounds: [...run, own("rests_on", "counted.water", "ordinary water's own boiling and melting"), own("rests_on", "motion.counts", "the count itself"), own("mentions", "lag.liquid", "the lag, in the kernel since")],
+    wrong_if: "heavy_read.mjs of that commit, run again on its walks, forms another of the three numbers, or a page named in the results gives another measured one.",
+    numbers: [[steam, 3], [energy, 3], [boils, 2], [melts, 1], [virial, 2], [liquid, 2]].flatMap(([r, d]) => [num(r.name, r.kernel.value.toFixed(d), r.unit), num(`${r.name}, measured`, r.measured.value, r.unit)]),
+    native: { id: "HEAVY_RESULTS.md, the finding", label: "steam, boiling and melting" },
+    use: { f12: ["limit", "How far the nuclei's part of the cube's water stands off, read where the electrons' law drops out of the difference."] } });
+  const ways = (a) => list(a.map((w) => said(w.ratio.toFixed(3))));
+  statement("heavy.ruling", { found, kind: "question", about: "the nuclei's part of the kernel's water, by the steam of heavy water",
+    says: "Does heavy water's steam refute the nuclei's part of the kernel's water, by the rule that issue #550 set before the table?",
+    when: `The rule: a steam ratio of 1.0 or more, or under ${edge}, refutes the nuclei's part. The walks at 300 K are read in ${word(six.length)} ways. ${word(under.length).replace(/^./, (c) => c.toUpperCase())} stand under the edge, ${ways(under)}, and ${word(over.length)} over it, ${ways(over)}. The ruling is the research lead's and is open.`,
+    grounds: [own("rests_on", "heavy.bulk", "the steam it turns on"), file("source", res, "the rule's words and the readings"), file("run", reading, "the readings from the sealed table")],
+    wrong_if: "A ruling of the research lead on this table is on record.",
+    decided_by: "The research lead's ruling. The next test is the same turn of the mass in the spread walk under the final law, with no number to turn, and it is no longer blind.",
+    native: { id: "HEAVY_RESULTS.md, the rule, and the ruling", label: "the ruling" },
+    use: { f12: ["limit", "Until it is ruled, this table neither refutes the nuclei's part of the cube's water nor keeps it."] } });
+  link("counted.water", "led_to", "heavy.bulk", "Heavy water's boiling and melting move about the counted sheet's own numbers of ordinary water.", "heavy");
+  link("heavy.bulk", "led_to", "heavy.ruling", "Steam's row stands just over the rule's lower edge, and the ways to read the walk lie on both sides of it.");
+}
+
+// ---- the trial law's walks (TRIAL_WALKS_RESULTS.md): law 7 with a trial's words of the arms on S5g's spread walk,
+// beside law 7 and real water. The numbers are the results'. The logs are read again at the commits that the results
+// name, and a number that they give otherwise stops the group.
+async function trial(res) {
+  const whose = TIER.trial.results, text = results("trial"), found = since(res, TODAY);
+  const LOGS = "engine/kernel/water_runs/crowd", RT = (kelvin) => 8.31446261815324e-3 * kelvin, MOLE = 0.01801528;
+  const runs = new Map([...text.matchAll(/\| `(claude\/water-runs-(\d+))` \| `([0-9a-f]{40})` \|/g)]
+    .map(([, branch, n, commit]) => [n, { branch, commit }]));
+  if (runs.size !== 6) throw new Error(`${whose} names ${runs.size} commits of walks, not six`);
+
+  // the table by the names of its rows: real water's cell, law 7's and the trial's
+  const table = new Map(fs.readFileSync(res, "utf8").split("\n").filter((l) => l.startsWith("| "))
+    .map((l) => l.split("|").slice(1, 5).map((x) => x.trim())).map(([name, ...cells]) => [name, cells]));
+  const cell = (name, k) => {
+    const [value, error] = pick(table.get(name)?.[k] ?? "", /^([\d.,]+)(?: ± ([\d.]+))?(?: \(\d+ walks\))?$/,
+      `the row "${name}" of ${whose}`);
+    return { value, error, said: error ? `${value} ± ${error}` : value };
+  };
+  const row = (name) => ({ get real() { return cell(name, 0); }, get seven() { return cell(name, 1); }, get trial() { return cell(name, 2); } });
+  const liquid = (kelvin) => row(`the liquid at ${kelvin} K${kelvin === 300 ? ", a slab of 600" : ""}`);
+  const thick = row("the liquid at 300 K, a slab of 1,200"), pull = (kelvin) => row(`the pull of a face at ${kelvin} K, mN/m`);
+  const ice = row("ice at 240 K, no faces"), iceOf = (n, kelvin = 240) => row(`ice at ${kelvin} K, a slab of ${n}`);
+  const leaving = (kelvin) => row(`the heat of leaving the liquid at ${kelvin} K, no faces, kJ/mol`);
+  const HOLDS = "the liquid's heat capacity, 300 to 360 K, no faces, J/(kg K)", holds = row(HOLDS);
+
+  // the logs again: a slab's law, molecules, kelvin, the ps left out of its density and of its pull, and its walks by
+  // their run, folder and name. The pull of two sets of walks is their mean by their errors.
+  const SLABS = [["trial", 600, 260, 40, 40, "38 props/trial/s260"], ["trial", 600, 280, 20, 20, "32 props/trial/s280"],
+    ["trial", 600, 300, 10, 10, "32 props/trial/s300", "38 props/trial/s300", "40 crowd1/s300"],
+    ["trial", 600, 320, 20, 10, "40 props/trial/s320"], ["trial", 600, 340, 10, 10, "40 props/trial/s340"],
+    ["trial", 600, 360, 10, 10, "40 props/trial/s360"],
+    ["trial", 1200, 300, 40, null, "36 thick/trial/s300", "40 thick/trial/s300"],
+    ["trial", 1200, 360, 40, null, "40 thick/trial/s360"],
+    ["seven", 600, 300, 10, 10, "35 props/seven/s300", "32 law7/s300"], ["seven", 600, 360, 10, 10, "35 props/seven/s360"],
+    ["seven", 1200, 300, 40, null, "35 thick/seven/s300"]];
+  const ICES = [["trial", 600, 200, "41 props/trial/i200"], ["trial", 600, 240, "41 props/trial/i240"],
+    ["trial", 600, 260, "41 props/trial/i260"], ["trial", 1200, 240, "36 thick/trial/i240"],
+    ["seven", 600, 240, "41 props/seven/i240"], ["seven", 600, 260, "41 props/seven/i260"],
+    ["seven", 1200, 240, "35 thick/seven/i240"]];
+  const commits = [...runs.values()].map((r) => r.commit).join(" "), MODULE = { trial: "crowd1.wasm", seven: TIER.spread.module };
+  const of = (all, law, molecules, kelvin) => all.find((s) => s.law === law && s.molecules === molecules && s.kelvin === kelvin);
+  const W = await import(pathToFileURL(kernel("walk5g.mjs")).href);
+  const reading = standing("trial_read.json", false, { commits, results_sha256: sha(res) }, () => {
+    const mean = (v) => v.reduce((s, x) => s + x, 0) / v.length, to = (x, d = 6) => Number(x.toFixed(d));
+    const sem = (v) => Math.sqrt(v.reduce((s, x) => s + ((x - mean(v)) ** 2), 0) / (v.length * (v.length - 1)));
+    const names = new Map([...runs].map(([n, { commit }]) => [n,
+      git("ls-tree", "-r", "--name-only", commit, "--", LOGS).toString().split("\n")]));
+    const shown = (n, f) => git("show", `${runs.get(n).commit}:${f}`);
+    const digests = new Set([...runs.keys()].map((n) => createHash("sha256").update(shown(n, `${LOGS}/${MODULE.trial}`)).digest("hex")));
+    if (digests.size !== 1) throw new Error(`the six commits hold ${digests.size} modules named ${MODULE.trial}`);
+    const logs = (law, set) => {
+      const [n, start] = set.split(" "), re = new RegExp(`^${LOGS}/${start}(?:w\\d+)?_\\d+\\.txt$`);
+      return names.get(n).filter((f) => re.test(f)).map((f) => {
+        const words = shown(n, f).toString();
+        if (!words.slice(0, words.indexOf("\n")).includes(` on ${MODULE[law]}, spread, `)) {
+          throw new Error(`${f} is no spread walk on ${MODULE[law]}`);
+        }
+        return { name: path.basename(f).replace(/_\d+\.txt$/, ""), log: `${n} ${f.slice(LOGS.length + 1)}`, words };
+      });
+    };
+    // the groups of some walks past `from` ps by the walk's own reader, laid in a folder under names of their own
+    const heard = (walks, from) => {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), "trial-walks-"));
+      try {
+        walks.forEach((w, k) => fs.writeFileSync(path.join(dir, `${w.name}_${k + 1}.txt`), w.words));
+        const groups = [...W.groupsOf(dir, from).values()];
+        if (!groups.length || groups.some((g) => !g)) throw new Error(`a walk of ${walks[0]?.log} has not ended`);
+        return groups;
+      } finally { fs.rmSync(dir, { recursive: true }); }
+    };
+    // the pull of a face: a set's mean over its walks past `from` ps, and two sets by their errors
+    const pulled = (sets, from) => {
+      const each = sets.map((walks) => walks.map(({ words }) => words.split("\n")
+        .map((l) => /^\s*([\d.]+) ps .* {2}pull (\S+) mN\/m/.exec(l)).filter((m) => m && Number(m[1]) > from)
+        .map((m) => Number(m[2])))).filter((walks) => walks.every((w) => w.length))
+        .map((walks) => walks.map(mean)).map((v) => ({ v: mean(v), e: sem(v), walks: v.length }));
+      if (!each.length) return null;
+      const weight = each.reduce((s, x) => s + (1 / (x.e ** 2)), 0);
+      return { mn_m: to(each.reduce((s, x) => s + (x.v / (x.e ** 2)), 0) / weight, 3), error: to(weight ** -0.5, 3),
+        sets: each.length, walks: each.reduce((s, x) => s + x.walks, 0), past_ps: from };
+    };
+    const slabs = SLABS.map(([law, molecules, kelvin, from, pullFrom, ...sets]) => {
+      const walks = sets.map((s) => logs(law, s)), all = walks.flat();
+      const [g, more] = heard(all, from), late = heard(all, 40)[0];
+      if (more || g.n !== molecules || g.kelvin !== kelvin || g.mode !== "spread") {
+        throw new Error(`${sets.join(", ")} is not one slab of ${molecules} molecules at ${kelvin} K on the spread walk`);
+      }
+      const [rho, e] = W.told(g, 1), held = late.walks.map((w) => mean(w.map((l) => l[2] + l[9])));
+      const face = pullFrom === null ? null : pulled(walks, pullFrom);
+      return { law, molecules, kelvin, walks: g.walks.length, past_ps: from, g_cm3: to(rho), error: to(e),
+        potential_and_gap: { kj_mol: to(mean(held)), error: to(sem(held)), past_ps: 40 },
+        ...(face && { pull: face }), logs: all.map((w) => w.log) };
+    });
+    const ices = ICES.map(([law, molecules, kelvin, set]) => {
+      const all = logs(law, set), sides = heard(all, 10), rest = W.atRest(sides);
+      if (sides.length !== 2 || sides.some((g) => g.n !== molecules || g.kelvin !== kelvin || g.mode !== "spread")) {
+        throw new Error(`${set} is not ${molecules} molecules of ice at ${kelvin} K at two sides on the spread walk`);
+      }
+      return { law, molecules, kelvin, walks: all.length, past_ps: 10, sides: sides.map((g) => g.side),
+        g_cm3: to(rest.rho[0]), error: to(rest.rho[1]), logs: all.map((w) => w.log) };
+    });
+    // no faces: twice the thick slab less the thin one
+    const bare = (all, law, kelvin, f) => {
+      const [a, b] = [1200, 600].map((n) => f(of(all, law, n, kelvin)));
+      return [(2 * a[0]) - b[0], Math.hypot(2 * a[1], b[1])];
+    };
+    const [constant] = pick(text, /and −([\d.]+) kJ\/mol a molecule that acts on no place/, whose).map(Number);
+    const leaves = (law, kelvin) => {
+      const [v, e] = bare(slabs, law, kelvin, (s) => [s.potential_and_gap.kj_mol, s.potential_and_gap.error]);
+      return { law, kelvin, kj_mol: to(RT(kelvin) - v + (law === "trial" ? constant : 0), 3), error: to(e, 3) };
+    };
+    const heats = [leaves("trial", 300), leaves("trial", 360), leaves("seven", 300)], [cool, hot] = heats;
+    const holding = (warm) => to((((4 * RT(1)) - ((warm.kj_mol - cool.kj_mol) / 60)) * 1000) / MOLE, 0);
+    // the slab of 1,200 at 360 K is not settled when it ends: the same heat by three tens of its picoseconds
+    const [late] = heard(logs("trial", "40 thick/trial/s360"), 30), thin = of(slabs, "trial", 600, 360).potential_and_gap;
+    const tens = [30, 40, 50].map((a) => {
+      const v = late.walks.map((w) => mean(w.filter(([ps]) => ps > a && ps <= a + 10).map((l) => l[2] + l[9])));
+      return { ps: [a, a + 10], kj_mol: to(RT(360) + constant - ((2 * mean(v)) - thin.kj_mol), 3), error: to(Math.hypot(2 * sem(v), thin.error), 3) };
+    });
+    return { how: "walk5g.mjs's groupsOf, told and atRest on the logs at the commits; a log is its run and its path " +
+        `under ${LOGS}`, runs: Object.fromEntries([...runs].map(([n, r]) => [n, r.branch])),
+      modules: { trial: MODULE.trial, trial_sha256: [...digests][0], seven: MODULE.seven }, slabs, ices,
+      no_faces: { how: "twice the slab of 1,200 molecules less the slab of 600",
+        ice_240: ["trial", "seven"].map((law) => [law, bare(ices, law, 240, (s) => [s.g_cm3, s.error])])
+          .map(([law, [v, e]]) => ({ law, g_cm3: to(v), error: to(e) })),
+        leaving: { how: "RT less the potential and the gap past 40 ps, and the trial's constant", heats },
+        leaving_at_360_k_by_tens_of_ps: { how: "the same with the slab of 1,200 molecules in these ps alone", law: "trial", tens },
+        heat_capacity: { how: "4 R less the slope of the heat of leaving from 300 to 360 K", law: "trial",
+          j_kg_k: holding(hot), error: to((Math.hypot(hot.error, cool.error) * 1000) / 60 / MOLE, 0),
+          by_the_hot_slabs_last_ten_ps: holding(tens.at(-1)) } } };
+  });
+  const E = read(reading), bareNumber = (x) => Number(x.replace(/,/g, ""));
+  // what the results print of a slab, and of the hot slab's drift, is what the logs give, digit by digit. What else is
+  // taken to no faces the results form of printed numbers, and it is inside its error
+  const agree = (what, value, printed) => {
+    if (value.toFixed(printed.split(".")[1]?.length ?? 0) !== printed) throw new Error(`${whose} has ${printed} for ${what}, and the logs give ${value}`);
+  };
+  const agrees = (what, [value, error], c) => { agree(what, value, c.value); agree(`the error of ${what}`, error, c.error); };
+  const inside = (what, value, c) => {
+    if (!(Math.abs(value - bareNumber(c.value)) <= Number(c.error))) throw new Error(`${whose} has ${c.said} for ${what}, and the logs give ${value}`);
+  };
+  for (const s of E.slabs) {
+    const what = `the slab of ${s.molecules} at ${s.kelvin} K, ${s.law}`, its = s.molecules === 600 ? liquid(s.kelvin) : s.kelvin === 300 ? thick : null;
+    if (its) agrees(what, [s.g_cm3, s.error], its[s.law]);
+    if (s.pull) agrees(`the pull of ${what}`, [s.pull.mn_m, s.pull.error], pull(s.kelvin)[s.law]);
+  }
+  for (const s of E.ices) agrees(`the ice of ${s.molecules} at ${s.kelvin} K, ${s.law}`, [s.g_cm3, s.error], iceOf(big(s.molecules), s.kelvin)[s.law]);
+  for (const s of E.no_faces.ice_240) inside(`the ice with no faces, ${s.law}`, s.g_cm3, ice[s.law]);
+  for (const h of E.no_faces.leaving.heats) inside(`the heat of leaving at ${h.kelvin} K, ${h.law}`, h.kj_mol, leaving(h.kelvin)[h.law]);
+  inside("the heat capacity", E.no_faces.heat_capacity.j_kg_k, holds.trial);
+  const TENS = E.no_faces.leaving_at_360_k_by_tens_of_ps.tens, drift = pick(text, new RegExp("By that slab's 30 to 40, 40 to 50 and 50 to 60 ps the heat of leaving is ([\\d.]+) ± ([\\d.]+), ([\\d.]+) ± ([\\d.]+) and " +
+    "([\\d.]+) ± ([\\d.]+) kJ/mol\\. On the last 10 ps alone the heat capacity is ([\\d,]+) J/\\(kg K\\), beside the table's ([\\d,]+ ± \\d+)\\. The table's errors of the two leave this drift out\\."), whose);
+  TENS.forEach((s, k) => agrees(`the heat of leaving at 360 K from ${s.ps.join(" to ")} ps`, [s.kj_mol, s.error], { value: drift[2 * k], error: drift[(2 * k) + 1] }));
+  const [, , , , , , lateHolds, tableHolds] = drift;
+  if (big(E.no_faces.heat_capacity.by_the_hot_slabs_last_ten_ps) !== lateHolds || tableHolds !== holds.trial.said) throw new Error(`${whose} has ${lateHolds} beside ${tableHolds} for the heat capacity on the last 10 ps, and the logs give another`);
+
+  // the words of the finding, and the shares that the table gives for them
+  const [pairs, two, own3, constant] = pick(text, /It takes ([\d.]+) of the pairs' words, ([\d.]+) of the triples' words of two pulls and ([\d.]+) of the triples' own, and −([\d.]+) kJ\/mol a molecule that acts on no place/, whose);
+  const share = (c, real) => 100 * Math.abs((bareNumber(c.value) / bareNumber(real.value)) - 1), WALKED = [260, 280, 300, 320, 340];
+  const [within, least, most] = pick(text, /\*\*The trial's liquid stands within about ([\d.]+)% of real water's density from (\d+) to (\d+) K\.\*\*/, whose);
+  const [hotOff] = pick(text, /At 360 K it is ([\d.]+)% too light/, whose), [iceOff] = pick(text, /\*\*Its ice at 240 K is ([\d.]+)% too light\.\*\*/, whose);
+  const [gap] = pick(text, /less than half of its gap of ([\d.]+)%/, whose), [thin] = pick(text, /from a thin slab alone is too high by some ([\d.]+)%/, whose);
+  const [weak] = pick(text, /Ice and liquid are bound some (\d+)% too weakly/, whose);
+  const [latticeOff, denseOff, denseError] = pick(text, /in ice the two laws' push agrees within ([\d.]+)% of the volume, and in the liquid law 7 would stand ([\d.]+) ± ([\d.]+)% less dense/, whose);
+  const [drawn, drawnError, leave, leaveError] = pick(text, /In the liquid the arms' own quantum motion draws the molecules together by ([\d.]+) ± ([\d.]+)% on the same frames, and with the law's push the two leave ([\d.]+) ± ([\d.]+)%/, whose);
+  const [lowLeast, lowMost] = pick(text, /the liquid's heat capacity is (\d+) to (\d+)% low/, whose);
+  const [holdsLow, holdsHigh] = pick(table.get(HOLDS)[0], /^([\d,]+) to ([\d,]+)$/, `the row "${HOLDS}" of ${whose}`);
+  if (Number(least) !== WALKED[0] || Number(most) !== WALKED.at(-1) || !WALKED.every((k) => Number(share(liquid(k).trial, liquid(k).real).toFixed(1)) <= Number(within))) {
+    throw new Error(`${whose} says ${within}% from ${least} to ${most} K, and a row of its table stands further off`);
+  }
+  for (const [what, printed, value] of [["the liquid at 360 K", hotOff, share(liquid(360).trial, liquid(360).real)], ["the trial's ice", iceOff, share(ice.trial, ice.real)],
+    ["law 7's ice", gap, share(ice.seven, ice.real)], ["a thin slab of ice", thin, share(iceOf(600).trial, ice.trial)]]) agree(`${what}, in %`, value, printed);
+  agree("what the liquid's two parts leave", denseOff - drawn, leave); agree("the error of what they leave", Math.hypot(denseError, drawnError), leaveError);
+  agree("the least that the heat capacity is low by", share(holds.trial, { value: holdsLow }), lowLeast); agree("the most", share({ value: lateHolds }, { value: holdsHigh }), lowMost);
+  if (!(share(ice.trial, ice.seven) < Number(gap) / 2)) throw new Error(`${whose} says that the trial closes less than half of the gap, and its table does not`);
+
+  // where the logs of some slabs stand: a place a commit, with the walks' folders and names
+  const logsOf = (sets) => [...runs].map(([n, r]) => [n, r, sets.filter((s) => s.startsWith(`${n} `)).map((s) => s.split(" ")[1])]).filter(([, , at]) => at.length)
+    .map(([, r, at]) => ({ role: "mentions", ref: { place: { repo: REPO, commit: r.commit, path: LOGS, at: [...new Set(at)].join(", ") } }, how: `the walks' logs, on the branch ${r.branch}` }));
+  const run = [file("run", res, "the table beside law 7 and real water"), file("run", reading, "this maker's own reading of the logs at their commits"),
+    file("run", kernel("walk5g.mjs"), "the walk's program, and its reader of the logs")];
+  const stands = [own("control", "spread.bits", "the module of law 7's walks, held to its referee"), own("rests_on", "spread.walk", "the walk"), own("rests_on", "fine.fit", "law 7, whose words of the arms the trial changes"),
+    own("mentions", "shared.line", "the line that takes the trial's place in the next law")];
+  const slabsOf = (f) => SLABS.filter(f).flatMap((s) => s.slice(5)), icesOf = ICES.map((s) => s[3]);
+  const LAW = `Of law 7's words of the arms the law takes ${pairs} of the pairs', ${two} of the triples' of two pulls and ${own3} of the triples' own, with −${constant} kJ/mol a molecule that acts on no place. ` +
+    "A program on trial read them. S4s's own line differs from these and takes their place in the next law.";
+  const WALK = "The walks are the spread walk's, by coins at a step of 5 fs, of rigid molecules in slabs with two free faces. No module of this tree holds the trial's record, and the logs stand on the branches of the runs.";
+  const AGAIN = "walk5g.mjs's own reader, run again on the logs at the named commits, gives another density of a slab, or ", bareOf = E.no_faces;
+  const UNHELD = "No commit named here holds that reading.";
+  const REFERENCE = "Real water's numbers are of its reference equations at 1 atm.";
+  const each = (a, f) => list(a.map(f)), OTHERS = WALKED.filter((k) => k !== 300), PULLS = [260, 280, 300, 320, 360];
+
+  statement("trial.liquid", { found, about: "the density of the liquid of law 7 with a trial's words of the arms, beside law 7's and real water's",
+    says: `Law 7 with a trial's words of the arms holds its liquid within about ${within}% of real water's density from ${least} to ${most} K. At 300 K it reads ${liquid(300).trial.said} g/cm³, ` +
+      `where law 7 reads ${liquid(300).seven.said} and real water has ${liquid(300).real.said}.`,
+    when: `${LAW} ${WALK} A slab has 600 molecules. Four walks stand behind a temperature, twelve behind 300 K, and eight behind law 7's number. ${REFERENCE} The trial's slabs read ` +
+      `${each(OTHERS, (k) => liquid(k).trial.said)} g/cm³ at ${each(OTHERS, String)} K, where real water has ${each(OTHERS, (k) => liquid(k).real.said)}. A slab of 1,200 at 300 K reads ${thick.trial.said}, and law 7's reads ` +
+      `${thick.seven.said}. At 360 K the trial's liquid is ${hotOff}% too light, ${liquid(360).trial.said} beside ${liquid(360).real.said}. Beside frames of a published law of many bodies, the results tell, ` +
+      `law 7 with its arms as classical points stands ${denseOff} ± ${denseError}% less dense, and the arms' own quantum motion draws it together by ${drawn} ± ${drawnError}%. The two leave ${leave} ± ${leaveError}%. That settles neither ` +
+      `that two errors cancel in this density nor that they do not. ${UNHELD}`,
+    grounds: [...run, ...logsOf(slabsOf(([law, n, kelvin]) => kelvin !== 360 || (law === "trial" && n === 600))), ...stands],
+    wrong_if: `${AGAIN}further walks of this law read one off by three of these errors.`,
+    numbers: [...WALKED.flatMap((k) => [num(`the trial's liquid at ${k} K`, liquid(k).trial.value, "g/cm³"), num(`its error at ${k} K`, liquid(k).trial.error, "g/cm³"), num(`real water at ${k} K`, liquid(k).real.value, "g/cm³")]),
+      num("law 7's liquid at 300 K", liquid(300).seven.value, "g/cm³"), num("the error of law 7's", liquid(300).seven.error, "g/cm³")],
+    native: { id: "TRIAL_WALKS_RESULTS.md, the table", label: "the trial's liquid" },
+    use: { f12: ["test", "The density of the cube's own liquid at five temperatures, with new words of the arms and with its nuclei's spread, beside real water's."] } });
+
+  statement("trial.ice", { found, about: "the density of the ice of law 7 with a trial's words of the arms at 240 K, beside law 7's and real ice's, and what a slab's faces do to it",
+    says: `Law 7 with a trial's words of the arms holds its ice at 240 K at ${ice.trial.said} g/cm³ where nothing pushes on it and with no faces, ${iceOff}% lighter than real ice's ${ice.real.said}. Law 7's own ice reads ` +
+      `${ice.seven.said} there, so the trial closes less than half of a gap of ${gap}%. The free faces of a slab press its ice: 600 waters read ${iceOf(600).trial.said}.`,
+    when: `${LAW} ${WALK} The ice is walked at two sides of its box, two walks each, and read where nothing pushes on them, with its errors over blocks of 10 ps. A slab of 1,200 waters reads ${iceOf("1,200").trial.said} g/cm³, and ` +
+      `no faces is twice the thick slab less the thin one. Read again from the logs that gives ${bareOf.ice_240[0].g_cm3.toFixed(4)} for the trial's ice and ${bareOf.ice_240[1].g_cm3.toFixed(4)} for law 7's, each inside its error here. Law 7's two slabs read ${iceOf(600).seven.said} and ${iceOf("1,200").seven.said}. At 200 and at 260 K thin slabs alone are walked, and their rows hold the faces' press. Real ice is ` +
+      `of the equation of Feistel and Wagner, 2006. The results tell that the gap is not in the law at rest: beside frames of a published law of many bodies the two laws' push on ice agrees within ${latticeOff}% of the volume. ${UNHELD}`,
+    grounds: [...run, ...logsOf(icesOf), ...stands],
+    wrong_if: `${AGAIN}a slab thicker than these stands off the line through the two by three of its errors.`,
+    numbers: [["the trial's ice, no faces", ice.trial], ["law 7's ice, no faces", ice.seven], ["the trial's ice, 1,200 waters", iceOf("1,200").trial], ["the trial's ice, 600 waters", iceOf(600).trial],
+      ["law 7's ice, 1,200 waters", iceOf("1,200").seven], ["law 7's ice, 600 waters", iceOf(600).seven]].flatMap(([name, c]) => [num(name, c.value, "g/cm³"), num(`the error of ${name}`, c.error, "g/cm³")])
+      .concat(num("real ice at 240 K", ice.real.value, "g/cm³")),
+    native: { id: "TRIAL_WALKS_RESULTS.md, the table", label: "the trial's ice" },
+    use: { f12: ["limit", "How far the cube's own ice stands off with its nuclei's spread held, and how much of that a thin slab hides."] } });
+
+  statement("trial.misses", { found, about: "what the liquid of law 7 with a trial's words of the arms does not match in real water: its binding, its heat capacity and the pull of its faces",
+    says: `Law 7 with a trial's words of the arms holds its liquid too weakly. A molecule leaves it at 300 K for ${leaving(300).trial.said} kJ/mol, and real water for ${leaving(300).real.said}. From 300 to 360 K its heat ` +
+      `capacity is ${lowLeast} to ${lowMost}% low: ${holds.trial.said} J/(kg K), and ${lateHolds} on the hot slab's last 10 ps alone, where real water has ${holdsLow} to ${holdsHigh}. At 340 K its face pulls by ${pull(340).trial.said} mN/m, where real water's pulls by ${pull(340).real.said}.`,
+    when: `${LAW} ${WALK} ${REFERENCE} The heats are taken to no faces, twice a slab of 1,200 molecules less one of 600, and the trial's constant stands in the heats of leaving. At 360 K a molecule leaves for ${leaving(360).trial.said} kJ/mol, ` +
+      `beside ${leaving(360).real.said}. The slab of 1,200 at 360 K still grows denser when its 60 ps end, and that heat and the heat capacity stand on it. ` +
+      `By its ${each(TENS, (s) => s.ps.join(" to "))} ps the heat of leaving is ${each(TENS, (_, k) => `${drift[2 * k]} ± ${drift[(2 * k) + 1]}`)} kJ/mol, and the errors told of that heat and of the heat capacity leave this drift out. Read again from the logs past 40 ps the two heats are ${bareOf.leaving.heats[0].kj_mol.toFixed(2)} and ${bareOf.leaving.heats[1].kj_mol.toFixed(2)} kJ/mol and the heat capacity is ${big(bareOf.heat_capacity.j_kg_k)} J/(kg K), each inside its error here. A molecule leaves law 7's liquid at 300 K for ${leaving(300).seven.said}. At ` +
+      `${each(PULLS, String)} K the trial's faces pull by ${each(PULLS, (k) => pull(k).trial.said)} mN/m, and real water's by ${each(PULLS, (k) => pull(k).real.said)}. The results tell the ice as bound some ${weak}% too weakly too, and no ` +
+      "row of theirs holds that number. The flows, the densest point near 4 °C, the critical point and the melting place are not walked under this law.",
+    grounds: [...run, ...logsOf(SLABS.flatMap((s) => s.slice(5))), ...stands],
+    wrong_if: "The logs at the named commits, read again past the same picoseconds, give a number off by more than its error here, or longer walks of this law read its binding, its heat capacity and its faces' pull as real water has them.",
+    numbers: [["the heat of leaving at 300 K", leaving(300), "kJ/mol"], ["the heat of leaving at 360 K", leaving(360), "kJ/mol"], ...[340, ...PULLS].sort((a, b) => a - b).map((k) => [`the pull of a face at ${k} K`, pull(k), "mN/m"])]
+      .flatMap(([name, r, unit]) => [num(name, r.trial.value, unit), num(`the error of ${name}`, r.trial.error, unit), num(`${name}, real water`, r.real.value, unit)])
+      .concat([num("the heat capacity from 300 to 360 K", bareNumber(holds.trial.value), "J/(kg K)"), num("the error of the heat capacity", holds.trial.error, "J/(kg K)"),
+        num("the heat capacity on the hot slab's last 10 ps", bareNumber(lateHolds), "J/(kg K)"), ...TENS.map((s, k) => num(`the heat of leaving at 360 K by the slab's ${s.ps.join(" to ")} ps`, drift[2 * k], "kJ/mol")),
+        num("the heat capacity, real water, the least", bareNumber(holdsLow), "J/(kg K)"), num("the heat capacity, real water, the most", bareNumber(holdsHigh), "J/(kg K)")]),
+    native: { id: "TRIAL_WALKS_RESULTS.md, the finding", label: "the binding, the heat and the faces" },
+    use: { f12: ["limit", "What the next law of the cube's water has to win past its density: the binding, the heat capacity and the pull of hot water's faces."] } });
+
+  link("fine.liquid", "led_to", "trial.liquid", "Law 7's liquid is walked there with classical nuclei at one temperature, and here with their spread at two. With other words of the arms it is walked at six.", "trial");
+  link("fine.ice", "led_to", "trial.ice", "Law 7's ice is walked there with classical nuclei, and here with their spread and with other words of the arms.", "trial");
+  link("counted.ring_owed", "led_to", "trial.liquid", "The question asks how dense law 7's liquid is when its structure gives way to its nuclei's motion. The spread walk reads it by another way than the ring.", "trial");
+  link("counted.ring_owed", "led_to", "trial.ice", "The question asks how dense law 7's ice is when its structure gives way to its nuclei's motion. The spread walk reads it by another way than the ring.", "trial");
+  link("trial.misses", "qualifies", "trial.liquid", "The law whose liquid stands near real water's density holds it too weakly at the same temperatures.", "trial");
 }
 
 // ---- the cells' own clock and size (S5h): what a cube of water costs once its slow parts wait and a like direction is held once

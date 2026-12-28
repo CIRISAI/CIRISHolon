@@ -1,0 +1,54 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.heavy.ruling",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-28T06:22:55+00:00",
+ "says": "Does heavy water's steam refute the nuclei's part of the kernel's water, by the rule that issue #550 set before the table?",
+ "about": {
+  "what": "model",
+  "name": "the nuclei's part of the kernel's water, by the steam of heavy water"
+ },
+ "when": "The rule: a steam ratio of 1.0 or more, or under 0.78, refutes the nuclei's part. The walks at 300 K are read in six ways. Three stand under the edge, 0.741, 0.763 and 0.767, and three over it, 0.784, 0.794 and 0.803. The ruling is the research lead's and is open. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.heavy.bulk"
+   },
+   "how": "the steam it turns on"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b3210a637b4b11161dbc76cb018ffc2b4ea4a21b8650e7c005baa8c2d4c5210d"
+    },
+    "at": "CIRISAI/CIRISHolon 0cca6912f342dd7b23cf3aa4be9d661113bffda5 engine/kernel/HEAVY_RESULTS.md"
+   },
+   "how": "the rule's words and the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c451a151931a426d7b97856e2e5bcfbe6783cf4282e0cf212781fe75850df4a4"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/heavy_read.json"
+   },
+   "how": "the readings from the sealed table"
+  }
+ ],
+ "wrong_if": "A ruling of the research lead on this table is on record.",
+ "decided_by": "The research lead's ruling. The next test is the same turn of the mass in the spread walk under the final law, with no number to turn, and it is no longer blind.",
+ "native": {
+  "id": "HEAVY_RESULTS.md, the rule, and the ruling",
+  "label": "the ruling"
+ }
+}

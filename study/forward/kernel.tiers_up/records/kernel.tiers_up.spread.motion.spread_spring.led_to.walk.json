@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.spread.motion.spread_spring.led_to.walk",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.motion.spread_spring"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.spread.walk"
+ },
+ "because": "The mean of two sides holds a spring's count, and the kernel walks every molecule by it."
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.lag.lag.ice.qualifies.ice",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.lag.ice"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.fine.ice"
+ },
+ "because": "Law 7 leaves the electrons' lag out of its ice as well, and the lag binds ice harder than the liquid."
+}

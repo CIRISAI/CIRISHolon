@@ -1,0 +1,155 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.heavy.bulk",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T06:22:55+00:00",
+ "says": "Under the kernel's seventh law heavy steam at 300 K stands at 0.784 of ordinary steam's pressure, and heavy water boils 3.05 K and melts 6.7 K higher than ordinary water. Measured are 0.866, 1.4 K and 3.82 K. Each shift goes the measured way and 1.7 to 2.2 times as far.",
+ "about": {
+  "what": "model",
+  "name": "how far heavy water's steam, boiling and melting stand from ordinary water's, under the kernel's seventh law"
+ },
+ "when": "The walks are classical, with the nuclei's motion counted on their springs, and the three are taken to no faces. Steam's shift is the liquid's free energy beside it, −0.608 kJ/mol a molecule against −0.358. The ways to read the walks give steam 0.741 to 0.803. Steam's second virial coefficient at 423 K moves by −11.92 ± 0.08 cm³/mol, and by −5.1 in the two fluids' reference equations. The liquid's molecules in a volume move by −0.89 ± 0.15% by the arms alone, and by −0.34% in those equations. Ice's volume at 0 K has no reading: the sealed table's is the turning point of a parabola that opens downward. It is one law with the hydrogen's mass turned to the deuteron's, 2 by the hadron's count, and no measured number of heavy water enters a program. The numbers stand at commit 37f79ebe30cc of the branch claude/water-runs-5, and no module of it is in the tree. Its gate reads 8 of 8 tests green there and catches 10 of 10 planted faults, and neither is run again here. The predictions are not blind, for issue #550 states measured numbers beside its rule. Steam's measured ones are the issue's, and those equations give them again. Boiling's and melting's are read in search summaries. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b3210a637b4b11161dbc76cb018ffc2b4ea4a21b8650e7c005baa8c2d4c5210d"
+    },
+    "at": "CIRISAI/CIRISHolon 0cca6912f342dd7b23cf3aa4be9d661113bffda5 engine/kernel/HEAVY_RESULTS.md"
+   },
+   "how": "the table beside the measured numbers"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c451a151931a426d7b97856e2e5bcfbe6783cf4282e0cf212781fe75850df4a4"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/heavy_read.json"
+   },
+   "how": "the sealed table's numbers, and where each number comes from"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "37f79ebe30cccce4b342b72a27f125a9fb43543e",
+     "path": "engine/kernel/water_runs/heavy/REPORT.md",
+     "at": "section 'The sealed table'"
+    }
+   },
+   "how": "the report of the walks, on its branch"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.fit"
+   },
+   "how": "the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.nucleus.mass"
+   },
+   "how": "the deuteron's mass, by its count"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.counted.water"
+   },
+   "how": "ordinary water's own boiling and melting"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.motion.counts"
+   },
+   "how": "the count itself"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.lag.liquid"
+   },
+   "how": "the lag, in the kernel since"
+  }
+ ],
+ "wrong_if": "heavy_read.mjs of that commit, run again on its walks, forms another of the three numbers, or a page named in the results gives another measured one.",
+ "numbers": [
+  {
+   "name": "steam's pressure at 300 K, heavy over light",
+   "value": "0.784",
+   "unit": "of ordinary steam's"
+  },
+  {
+   "name": "steam's pressure at 300 K, heavy over light, measured",
+   "value": "0.866",
+   "unit": "of ordinary steam's"
+  },
+  {
+   "name": "the liquid's free energy beside steam at 300 K, heavy less light",
+   "value": "-0.608",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the liquid's free energy beside steam at 300 K, heavy less light, measured",
+   "value": "-0.358",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "boiling at one atmosphere, heavy less light",
+   "value": "3.05",
+   "unit": "K"
+  },
+  {
+   "name": "boiling at one atmosphere, heavy less light, measured",
+   "value": "1.4",
+   "unit": "K"
+  },
+  {
+   "name": "melting, heavy less light",
+   "value": "6.7",
+   "unit": "K"
+  },
+  {
+   "name": "melting, heavy less light, measured",
+   "value": "3.82",
+   "unit": "K"
+  },
+  {
+   "name": "steam's second virial coefficient at 423 K, heavy less light",
+   "value": "-11.92",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "steam's second virial coefficient at 423 K, heavy less light, measured",
+   "value": "-5.1",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "molecules in a volume of the liquid at 300 K, heavy less light, by the arms alone",
+   "value": "-0.89",
+   "unit": "%"
+  },
+  {
+   "name": "molecules in a volume of the liquid at 300 K, heavy less light, by the arms alone, measured",
+   "value": "-0.34",
+   "unit": "%"
+  }
+ ],
+ "native": {
+  "id": "HEAVY_RESULTS.md, the finding",
+  "label": "steam, boiling and melting"
+ }
+}

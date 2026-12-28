@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.motion.bath_middle.qualifies.spread_spring",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.motion.bath_middle"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.motion.spread_spring"
+ },
+ "because": "The lay-off starts from the classical walker's width, and a walk in steps holds that width at the step where the bath's draw is in the middle of the move."
+}

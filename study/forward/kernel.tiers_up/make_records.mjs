@@ -2371,6 +2371,59 @@ function third(mod) {
     wrong_if: "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
     native: { id: "always_a_third", label: "CIRISHolon.Third" },
     use: { f12: ["premise", "Why no law of pairs of the cube's water closes on real water, whatever its numbers."] } });
+  const bit = path.join(ROOT, "lean/CIRISHolon/SharedBit.lean"), three = path.join(ROOT, "lean/CIRISHolon/SharedThree.lean");
+  const PROVED = "with no sorry; the axioms are propext, Classical.choice and Quot.sound";
+  const REFUSED = "The Lean compiler refuses the file, or #print axioms names one past the standard three.";
+  if (fs.existsSync(bit) && fs.existsSync(three)) {
+    statement("third.counted_once", { found: since(bit, TODAY), kind: "proof",
+      about: "lean/CIRISHolon/SharedBit.lean blind, remainder_shared, pairs_count, triples_count, no_order_short",
+      says: "A bit that more than n places hold together is counted right by no sum over sets of up to n of them. Where " +
+        "a cut leaves k places on one side and l on the other, the pairs count the one bit k·l times, and the pairs and " +
+        "the triples together k·l·(4 − k − l)/2 times: right at three places, nothing at four, and of the wrong sign " +
+        "past four.",
+      when: "The places are named. A cut counts 1 where it parts a set and 0 where it does not, and a count is a sum " +
+        "over cuts with any weights. What a set holds beyond all its smaller sets is then its own count, with the sign " +
+        "of its size. The wrong sign is proved where the cut has places on both sides, and the sum over sets of up to n " +
+        "where it parts one place from the rest. The theorem does not say how much of an energy is shared: that is a solve.",
+      grounds: [file("proof", bit, `blind, remainder_shared, pairs_count, triples_count, past_four and no_order_short, ${PROVED}`),
+        own("rests_on", "third.always", "the smaller sets leave the whole open")],
+      wrong_if: REFUSED,
+      native: { id: "no_order_short", label: "CIRISHolon.SharedBit" },
+      use: { f12: ["premise", "Why what many waters of the cube share is counted once, on all of them, and not by pairs, " +
+        "triples and larger sets."] } });
+    statement("third.shared_bit", { found: since(three, TODAY), kind: "proof",
+      about: "lean/CIRISHolon/SharedThree.lean even_mixture, odd_mixture, sign_at_one, allowed_iff, walk_is_fourth",
+      says: "What three occupants of a cell of the walk hold beyond their pairs is one shared bit: the two states of the " +
+        "paper's theorem on three occupants differ by one sign, at any one of the three. A word of the walk is allowed " +
+        "exactly where its five signs hold one bit together, so its two beat signs are the parity of its three step signs.",
+      when: "The states are the ones that LocalState.lean builds: the even and the odd mixture for the read on the spin " +
+        "and on the walk at one place, and the two states of one label for the read on the walk at every place. The bit " +
+        "is seen as a parity after the change (1, 1; 1, −1) at each place. The theorem names these states and says " +
+        "nothing of how a walk comes to them, nor of water.",
+      grounds: [file("proof", three, `even_mixture, odd_mixture, one_label, sign_at_one, allowed_iff and walk_is_fourth, ${PROVED}`),
+        own("rests_on", "third.counted_once", "the parity that the change makes of a shared bit"),
+        cite("rests_on", "paper.clean.thm.2_30", "the two states of three occupants"),
+        cite("rests_on", "paper.clean.def.1_13", "the one parity of a word")],
+      wrong_if: REFUSED,
+      native: { id: "walk_is_fourth", label: "CIRISHolon.SharedThree" },
+      use: { f12: ["background", "The walk's own case of what the cube's waters share past their pairs and triples."] } });
+    statement("third.fourth", { found: since(bit, TODAY), kind: "proof",
+      about: "lean/CIRISHolon/SharedBit.lean whole_of_fourth, fourth_lent, lent_once, joint, levels_once",
+      says: "A whole of any number of bodies is its pairs, its triples and one word of its own, the fourth. Where the pairs " +
+        "and the triples are solved, the fourth of another answer that is known on the whole can stand in, and what is " +
+        "then missed is the difference of the two fourths and nothing else that the answer has wrong.",
+      when: "The fourth is an energy less its law of up to three bodies: what every larger set holds, at once. Three bodies " +
+        "and fewer have none. It is added once by forming the pairs and the triples on what the answer leaves of the " +
+        "energy, and adding the answer of the whole one time. Where every body answers as a spring and the answers pull on " +
+        "each other, one joint answer gives the whole with no sum over sets, and the answers' own levels added up hold " +
+        "twice what two of them share. The theorem does not say how large a fourth is, nor how good a lent one is.",
+      grounds: [file("proof", bit, `whole_of_fourth, fourth_eq, fourth_none, fourth_lent, lent_once, joint and levels_once, ${PROVED}`),
+        own("rests_on", "third.counted_once", "why larger and larger sets do not close it")],
+      wrong_if: REFUSED,
+      native: { id: "fourth_lent", label: "CIRISHolon.SharedBit" },
+      use: { f12: ["premise", "How the law of the cube's water takes what its waters hold past three at a time: by one " +
+        "answer of all of them, added once."] } });
+  }
   statement("third.waters", { found, about: "three waters, solved at once in the kernel",
     says: `The kernel solves three waters at once. Among three neighbours of ice the three pairs add to ${sum(ice)} ` +
       `kJ/mol, and the three together add ${kj(ice.third_hartree)} more that is in none of the pairs.`,
@@ -2433,6 +2486,8 @@ function third(mod) {
     native: { id: "THIRD.md, section 6", label: "what is not claimed" },
     use: { f12: ["limit", "The cube's water has its molecules act three at a time, and this is what that leaves " +
       "out."] } });
+  if (fs.existsSync(bit)) link("third.fourth_owed", "led_to", "third.fourth", "The question asked what four waters hold past " +
+    "three. The theorem says how that is added once, whatever its size, and leaves the size to a solve.");
   link("third.waters", "led_to", "third.fourth_owed", "Three are solved, and a liquid has more.");
 
   const clock = standing("third_time.json", OPT.time, { module_sha256: sha(mod) }, () => {

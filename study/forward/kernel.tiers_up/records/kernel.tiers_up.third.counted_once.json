@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.third.counted_once",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-28T03:37:19+00:00",
+ "says": "A bit that more than n places hold together is counted right by no sum over sets of up to n of them. Where a cut leaves k places on one side and l on the other, the pairs count the one bit k·l times, and the pairs and the triples together k·l·(4 − k − l)/2 times: right at three places, nothing at four, and of the wrong sign past four.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/SharedBit.lean blind, remainder_shared, pairs_count, triples_count, no_order_short"
+ },
+ "when": "The places are named. A cut counts 1 where it parts a set and 0 where it does not, and a count is a sum over cuts with any weights. What a set holds beyond all its smaller sets is then its own count, with the sign of its size. The wrong sign is proved where the cut has places on both sides, and the sum over sets of up to n where it parts one place from the rest. The theorem does not say how much of an energy is shared: that is a solve. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0727159e8c309ba34144643460dd1d2047d0c136567fdaa51b9044cfc0150205"
+    },
+    "at": "CIRISAI/CIRISHolon c278389d6e1669aced91af066a5f45e4d3351dbb lean/CIRISHolon/SharedBit.lean"
+   },
+   "how": "blind, remainder_shared, pairs_count, triples_count, past_four and no_order_short, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.third.always"
+   },
+   "how": "the smaller sets leave the whole open"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "no_order_short",
+  "label": "CIRISHolon.SharedBit"
+ }
+}

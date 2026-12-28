@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.third.shared_bit",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-28T03:37:19+00:00",
+ "says": "What three occupants of a cell of the walk hold beyond their pairs is one shared bit: the two states of the paper's theorem on three occupants differ by one sign, at any one of the three. A word of the walk is allowed exactly where its five signs hold one bit together, so its two beat signs are the parity of its three step signs.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/SharedThree.lean even_mixture, odd_mixture, sign_at_one, allowed_iff, walk_is_fourth"
+ },
+ "when": "The states are the ones that LocalState.lean builds: the even and the odd mixture for the read on the spin and on the walk at one place, and the two states of one label for the read on the walk at every place. The bit is seen as a parity after the change (1, 1; 1, −1) at each place. The theorem names these states and says nothing of how a walk comes to them, nor of water. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "56fb46966c038febde84315fa4439d126d926f8458eb0f98fa6a881b2b524280"
+    },
+    "at": "CIRISAI/CIRISHolon c278389d6e1669aced91af066a5f45e4d3351dbb lean/CIRISHolon/SharedThree.lean"
+   },
+   "how": "even_mixture, odd_mixture, one_label, sign_at_one, allowed_iff and walk_is_fourth, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.third.counted_once"
+   },
+   "how": "the parity that the change makes of a shared bit"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_30"
+   },
+   "how": "the two states of three occupants"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_13"
+   },
+   "how": "the one parity of a word"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "walk_is_fourth",
+  "label": "CIRISHolon.SharedThree"
+ }
+}

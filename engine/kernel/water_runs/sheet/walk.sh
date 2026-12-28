@@ -30,7 +30,7 @@ one() {
   # the number kept is the walk's own, not this shell's: the line is one command, and bash hands its place to it
   bash -c "$line" > "$file.log" 2>&1 & echo "$!" > "$file.lock/pid"
   if wait "$!"; then date -u +%FT%TZ > "$file.done"; echo "$(date -u +%H:%M:%S) $unit is read"
-  else echo "$(date -u +%H:%M:%S) $unit ended with $?: $(tail -n 2 "$file.log" | tr '\n' ' ')"; fi
+  else local code=$?; echo "$(date -u +%H:%M:%S) $unit ended with $code: $(tail -n 2 "$file.log" | tr '\n' ' ')"; fi
   rm -f "$file.lock/pid"; rmdir "$file.lock"
 }
 export -f one fileof; export PASS

@@ -16,15 +16,18 @@ exports `g_` as S5g's, issues 547 and 553. The design is `water_runs/notes/SHEET
 - **It walks the pass.** Every unit of law 7's classical pass at 200 K or over is walked under the spread at the
   classical row's own place, with each molecule's own widths at the walk's own temperature and four baths.
 - **It makes one sheet.** The readings keep the builder's shape, and `sheet5v` runs on them with no change.
-- **The demo.** `node gate5e.mjs`, then `node row5e.mjs list` and `water_runs/sheet/pass.list`.
+- **It takes another law.** A law is one record of numbers. `begin.sh FOLDER LAW EDITION`, the shares of `walk.sh` and
+  `finish.sh FOLDER` make that law's sheet (part 8).
+- **The demo.** `node gate5e.mjs`, then part 8's three commands.
 - **Not in it.** No change of `sheet5v.rs` or `fluid5v.rs`. No flow number under draws and baths: the three
-  conductivities are the classical pass's. No unit colder than 200 K. No ring of copies. No heat of ice that is a
+  conductivities are walks of the law with no spread. No unit colder than 200 K. No ring of copies. No heat of ice that is a
   line in `T`.
 
 ## 2. Basis and justification
 | what the build stands on | number | where |
 |---|---|---|
-| the spread walk's module, second edition | `kernel_s5g.wasm`, sha256 `78735eee2dfeab9b…`, 1,817,465 bytes | `SPREADK2.md` |
+| the spread walk's module, fourth edition, its baths drawn in the middle of a move, 10 and 40 a ps | `kernel_s5g.wasm`, sha256 `315221ec2f2fcb80…`, 1,819,241 bytes | `pins5e.sha256` |
+| a spring's places hold the bath's heat at any step and rate | proved | `Bath.lean`, `mid_keeps`, `mid_place` |
 | this machine's build of `src_s5g/` gives those bytes | the same sha256 | `build_s5g.sh`, wasm-tools 1.264.0 |
 | law 7's liquid in a bath of 300 K under the spread, on trial | 0.9982 ± 0.0007 g/cm³; `V_s − V` 2.283 ± 0.006 kJ/mol | machine 13 |
 | a step of the spread walk, 600 molecules, on trial | 17.2 s of a processor a ps, four walks at once | machine 13 |
@@ -61,24 +64,30 @@ The lead's choices on the design's eight open points stand in `water_runs/notes/
 3. **The hosts are a law's program.** `row5e.mjs` stands on `row5s.mjs` as that stands on `row5u.mjs`, and
    `press5v.mjs` takes it by `--law`. The files of the classical pass are not edited.
 4. **`E()` adds `K` of the steps since it was last asked.** A block's mean of it is the block's `K`.
-5. **The walk's own temperature is read in the unit.** The places' own temperature over the bath's is read at every
-   look since the bath was set, and `g_own` follows it block by block. Before 25 looks it is law 7's classical one
-   (`s5s_runs/row/row.json`, `cool`).
+5. **The walk's own temperature is its bath's.** The fourth edition draws in the middle of a move, and there the places
+   hold the bath's heat (`Bath.lean`). `g_own` takes the bath's temperature, a row stands at it, and an energy loses
+   `3k(t − T)` a molecule, what the looks' heat of the travel stands over the bath's. Up to the third edition the
+   places stood apart from the bath, and the unit read by how much from law 7's classical numbers on. The leapfrog's
+   reading is kept in a block as `leap` and enters nothing.
 6. **The baths are the trial's**: S5s's over 0.05 ps, the four held over 1 ps, `keep` 200 steps, coins, a step of
    5 fs, every look whole.
-7. **The columns of ice are laid at law 7's classical side and rise** (`s5s_runs/row/R1.json`), as every classical
-   row is. `R1` handed to the builder is the warm ice's, `R1w` at 240 K under the spread.
+7. **The columns of ice are laid where nothing pushes on them** at 240 K under the spread and the folder's own law, the
+   side that `row5e.mjs lay` finds (part 8). They stood at law 7's classical side at 60 K, 21.859 Å, where its ice at
+   240 K pushes with 150 MPa. `R1` handed to the builder is the warm ice's, `R1w` at 240 K under the spread, its five
+   sides about that side.
 8. **`R2` stands at 200, 220, 240 and 260 K**; the builder reads the two warmest. `W4` stands at 200, 220 and 240 K,
    and warm at 250 and 265 K.
 9. **The fronts stand at the classical five**: 260, 275, 290, 305 and 320 K.
 10. **The free energies are read at 250 and 270 K**: 600 molecules of ice and of the liquid, a spread walk with a
     third look at every 20th step and a classical twin in mode 2 beside each.
 11. **The melting.** By the fronts, `row5j.mjs`'s `R7`. By the free energies, the zero of
-    `ℓ (T − T_c)/T_c + D(T)`, with `T_c` and `ℓ` the classical 284 K and 7.08 kJ/mol and `D` what the spread adds
-    to ice less what it adds to the liquid, a line through 250 and 270 K. The sheet takes the fronts' where their
+    `ℓ (T − T_c)/T_c − w + D(T) + X(T)`, with `T_c` and `ℓ` law 7's classical 284 K and 7.08 kJ/mol, `D` what the
+    spread adds under law 7 to ice less what it adds to the liquid, `X` the same of the folder's law over law 7, and
+    `w` the ice let go to its own side (part 8); lines through 250 and 270 K. The sheet takes the fronts' where their
     bar is met, else the free energies' where theirs is, and says which.
-12. **`B`** is drawn pair by pair as `virial5s.mjs` draws it. At each place both molecules' widths are found from the
-    two sides' pushes by `g_wide`, three rounds from the free width over eight draws, and the weight is choice 2.7's.
+12. **`B`** is drawn pair by pair as `virial5s.mjs` draws it, a million pairs for the classical coefficient and 120,000
+    for the spread's move on it, under the folder's own law. A molecule's springs are the pair's own curvatures at its
+    place, the widths `g_wide`'s of them, and the weight is part 2's 7 over eight draws.
 13. **Refusals of the host**: a slab or a front with one width for all; a unit whose count of spread passes is not
     its steps, or whose mode is not the one asked.
 14. **A column that has taken no step walks 4 ps as it stood** under its first bath of 200 K or over, and the spread
@@ -117,7 +126,7 @@ the rates of the noise.
 walk's own temperature is `√a_q`.
 **B8. A unit's start**, in its list of calls, after the column is laid and its clock set: `g_start(1, seed)`,
 `g_own(1, T', 200)`, `g_baths(1, 1.0)`, `g_every(k)`, `g_mode(1)`; `m_set_bath(on, T, 0.05)` at every bath. The seed
-is the unit's name's FNV-1a 32. With `--spread zero`: `g_widths(0, 0, 0, 0)`, `g_baths(0, 0)`, the classical bath.
+is the unit's name's FNV-1a 32. After `g_baths`, `g_noise(0, 10, 40)`. With `--spread zero`: `g_widths(0, 0, 0, 0)`, `g_baths(0, 0)`, the classical bath.
 **B9. The referee** is `spread5g.rs` with `sums` set; `pin5e` writes `pins5e.json`: S5g's six scripts with the new
 readings read, and `sums`.
 
@@ -139,11 +148,19 @@ springs' scene is T2's of `SPREAD.md`: 120 waters free of each other, each in it
 | S7 the widths stand still | on every row of the pass, kind by kind, `k_q` over the spring of the mean width is 1 within 0.05; in the gate on the springs' scene, within 0.01 |
 | S8 the cost | a step of the pass's module under the spread with no third look, 600 molecules, at most 2.2 of `kernel_s5s.wasm`'s, the median of five processes each |
 
+| N1 the record | another law's record laid by `law5e.mjs`: the module says its digest, and 40 steps of 240 waters under the spread are the law's own module's by bits |
+| N2 a refusal | a unit of another law, edition or scale than its folder's is refused, and so is its record |
+| N3 the shares | by 1 to 13 machines every unit falls in one share; by 12 the longest share is no longer than the longest unit |
+| N4 a law heard | the two sides' places give back the walk's own potential within 1e-9 kJ/mol; law 7 heard of itself adds 0 |
+| N5 the melting | from planted ends, the melting by hand within 1e-6 K |
+
 **Planted faults**, each an edit of one match. In the kernel's text: the new sums made to forget; the new sums under
 `g_own` alone; one side only; the moment not sent back; the push with the spread stretched; the count gained at
 every molecule. In `kept5e.mjs` and `row5e.mjs`: `K` left out; `K` whole, its half left out; `Φ` left out; the half
 of `k a` left out of `Φ`; the term of `M_q` left out; the host's spring in the place of the walk's own; one width for
-all in a slab, which the host refuses; the mode left off in a unit, which the host refuses; the classical `B` handed
+all in a slab, which the host refuses; the mode left off in a unit, which the host refuses; a law heard on one side only; the record's last
+numbers not laid; another law's record taken; a share that loses units; a law's two ends added with one sign; the
+classical `B` handed
 with a spread pass, which S5 on the pass catches.
 
 ## 6. First measurements
@@ -168,3 +185,54 @@ Real water is not set beside these by this line.
 5. `water_runs/sheet/pass.list`, then the walks.
 6. `virial5e.mjs`, `melt5e.mjs`, `readings5e.mjs`, `sheet5v`, `sheetgate5v.mjs`, the cube's files.
 7. `water_runs/sheet/REPORT.md`, kept current.
+
+## 8. Another law's numbers
+A law of this tier is one record of 25,376 bytes on one page of the module; its last eight are its digest. Everything
+else of the pass is the kernel's and the hosts'. So a law's sheet is three commands, from `engine/kernel`:
+
+```
+bash water_runs/sheet/begin.sh FOLDER LAW EDITION          one machine, once: the folder, the ice's side, the list
+bash water_runs/sheet/walk.sh AT_ONCE SHARE OF FOLDER      every machine its share, from 0
+bash water_runs/sheet/finish.sh FOLDER                     one machine, when every record stands: the page's files
+```
+
+**The record.** `law5e.mjs lay` reads the record of a module's memory, or a file of it, finds the one place of the
+pass's module that holds its own, writes the new one, and asks the new module for its digest and to lay the law by it.
+The folder keeps `law.bin`, the record, and `law.json`: the digest, the edition, the module's sha256 and the scale.
+The module itself is laid of them on each machine. A unit whose module says another digest is refused before its first
+step, and its record by the readings.
+
+**What stood on law 7's own classical pass, and how it stands now.**
+
+| the number | where it was read | under another law |
+|---|---|---|
+| the walk's own temperature over the bath's | `s5s_runs/row/row.json`, `pass/warm.json` | not needed under the spread: the places stand at the bath's (choice 5). For the walks with no spread the unit `warm` reads it |
+| the ice's side and rise, 21.859 and 7.754 Å | `pass/R1.json` | read anew by `lay` before the list: three columns of 600 at 240 K under the spread, the push's zero, within 0.03 Å; more sides where it lies outside |
+| the five sides of `R1w` | `row5s.mjs` | about the side that `lay` found, by 0.3 Å |
+| the clock, 5 fs and every look whole | `pass/clock.json` | stays, in `water_runs/sheet/clock.json`: it is the spread tier's own step, and S1 to S7 stand on it |
+| the melting, 284 ± 4 K, the heat, 7.08 kJ/mol, and the ice's push at five sides (`s5s_runs/row`, for `w`) | `melt5e.mjs` | stay: law 7 is where the path starts. The units `F` under law 7 and `L` lead from there to the law |
+| the free energy's units `F` | the pass | law 7's, once for every law: `water_runs/sheet/root7` |
+| the classical second virial of a million pairs | `s5s_runs/press/readings.json` | drawn anew under the law, in the unit `B` |
+| the three conductivities | the same | walked anew with no spread, the units `R4`, `R5` and `W3` |
+| the boxes, the slabs, the temperatures, T0, the bars | `places5e.json` | stay: they are places and no readings. `sheet5e.mjs` tells the ones that the law's own critical point or melting leaves out of place |
+| the melting where no bar is met | `readings5e.mjs`, the classical 284 K | gone: no sheet is formed, and it is said |
+
+**The melting under another law.** With `V_n` the law's and `V_7` law 7's potential on the two sides, what the law adds
+to a phase's free energy is half the sum of the mean of `V_n − V_7` on law 7's walk and on the law's own, at the same
+places, under the spread. The unit `L:<phase>:<T>:7` walks under law 7 and hears the law at every 20th step, and
+`:n` walks under the law and hears law 7: ice and the liquid at 250 and 270 K, eight units. The free energy stands
+still in the widths and in the ice's side, so each walk keeps its own of both, and the count's part does not enter. The
+classical 284 K was read with the ice at 21.859 Å; let go to its own 22.217 Å it is 0.036 kJ/mol lower, 1.5 K of
+melting, and `w` holds that. Half the sum of two ends is exact where the move is small to the third order; the fronts
+`R6` stand as the other way.
+
+**The list.** `pass.list` holds 59 units, the longest first, each with its minutes: the steps of law 7's classical
+pass by 91 ms a step of 600 molecules under the spread, 45 without, 95.5 where a law is heard. 51.4 processor hours.
+`walk.sh` deals the lines by their minutes to `OF` machines of four processors; by 12 the shares take 95 to 105
+minutes. The tall columns of the liquid, 176 minutes, are walked in two parts of three temperatures, each with its own
+melt. Not split, and why: `R4`, 105 minutes at most, which stops by its own bar and is one flow of heat; the fronts
+`R6`, 100 minutes, whose reading is the slope of one growth. A unit writes its record at its end. One that is stopped
+has no `.done` and begins again; the lock of a dead process is taken over.
+
+**A rehearsal** is a folder at another scale: `begin.sh rehearsal LAW EDITION 0.03`. Every file of it says so, and
+where a span of a block or two gives no error a stand-in takes the place and is told.

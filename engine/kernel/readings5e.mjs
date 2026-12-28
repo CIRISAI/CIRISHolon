@@ -206,6 +206,24 @@ say(`the heats: ${rows.length - hot.length} of ${rows.length} rows hold every ki
 fs.writeFileSync(join(OUT, 'rows.json'), `${JSON.stringify(rows)}\n`);
 fs.writeFileSync(join(OUT, 'rows.txt'), `${out.join('\n')}\n`);
 if (missing.length) { console.log(`readings5e: no readings yet, none of ${missing.join(' ')}`); process.exit(2); }
-fs.writeFileSync(join(OUT, 'readings.json'), `${JSON.stringify(readings, null, 1)}\n`);
+// every value and every error is a number, or there are no readings. A trial's spans hold a block or two, which give no
+// error, and a conductivity of the wrong sign: there a stand-in of its own takes the place, and is told
+const gone = [];
+const sound = (v, at) => {
+  if (Array.isArray(v) && v.length === 2 && v.every((x) => typeof x === 'number')) {
+    const flow_ = at.startsWith('flow.');
+    if (Number.isFinite(v[0]) && Number.isFinite(v[1]) && !(flow_ && v[0] <= 0)) return v;
+    gone.push(at);
+    return flow_ && !(v[0] > 0) ? [1.0, 0.5] : [v[0], 0.05 * Math.abs(v[0])];
+  }
+  if (Array.isArray(v)) return v.map((x, i) => sound(x, `${at}${i}.`));
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sound(x, `${at}${k}.`)]));
+  if (typeof v === 'number' && !Number.isFinite(v)) throw new Error(`no number stands at ${at}`);
+  return v;
+};
+const whole = sound(readings, '');
+if (gone.length && !TRIAL) { console.log(`readings5e: no readings, no number stands at ${gone.join(' ')}`); process.exit(2); }
+if (gone.length) console.log(`readings5e: the trial's spans give no error or no value at ${gone.length} places, and a stand-in stands there: ${gone.slice(0, 6).join(' ')} ...`);
+fs.writeFileSync(join(OUT, 'readings.json'), `${JSON.stringify(whole, null, 1)}\n`);
 console.log(`readings5e: ${join(OUT, 'readings.json')}; the sheet: cargo run --release -p holon-kernel-ref --example `
   + `sheet5v -- ${join(OUT, 'readings.json')} --out ${OUT}`);

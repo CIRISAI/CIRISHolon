@@ -94,7 +94,7 @@ and answers. W4 is red in both.
 | W3 the heats | one walk of 20 ps each in a bath of 300 K: 299.96, 299.95, 299.80 and 299.77 K under the noise and its steer, 299.92, 300.06, 299.70 and 299.94 at rates of zero; the bar 1 K |
 | W4 the walk's cost | **red**: 1.056 and 1.065 of `kernel_s5g.wasm`'s in the two runs; the bar 1.05 |
 
-**What W4 says.** One reading is the median of five processes, and the stopwatch scatters wider than the bar. After the
+**What W4 says.** A reading is the median of five processes, and the stopwatch scatters wider than the bar. After the
 two runs eight readings of each kind were taken in turn on the same machine. `kernel_s5g.wasm` beside a copy of itself
 reads 0.995 ± 0.021, from 0.867 to 1.082. This law beside it reads 1.030 ± 0.016, from 0.952 to 1.102. The two modules
 have the same instructions, but a walk under another law stands at other places and can ask for a little more work. So

@@ -1,0 +1,167 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.fields.fresh",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T12:16:46+00:00",
+ "says": "Through a water's level the kernel's form of three waters' own pull misses 0.001 ± 0.037 kJ/mol a molecule of its ice at 240 K and −0.026 ± 0.041 of its liquid at 300 K, by 644 fresh draws. Neither is past its error.",
+ "about": {
+  "what": "model",
+  "name": "what the kernel's form of three waters' own pull misses through a water's level, in ice and in the liquid"
+ },
+ "when": "A draw is one triple of a slab of law 7's spread walk, solved by second order in aug-cc-pVDZ at two volumes, 322 draws a phase. Its value is what numbers formed without it miss of the pull on each of its three waters, times the level's slopes at that water, over the chance of the draw. An error is the scatter of the draws. In the logarithm of the volume the miss rises by 0.10 ± 0.18 kJ/mol a molecule in ice and by 0.22 ± 0.18 in the liquid. The older tier's numbers miss −0.31 ± 0.08 and −0.16 ± 0.10 on trial. The draws tell nothing that is smaller than their errors, and nothing of what second order leaves out. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "84352d7925962eb26a4501fd7c66ab85b736033c853431ae56e1d262d8a6cd28"
+    },
+    "at": "CIRISAI/CIRISHolon 300ff53905a8bc772d761f6efe8ab8abf0f46a2e engine/kernel/S4F_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d37ac9d42beeff063b957cb60d46a4c58c5cd04088764129344f40fcf9b593f6"
+    },
+    "at": "CIRISAI/CIRISHolon 300ff53905a8bc772d761f6efe8ab8abf0f46a2e engine/kernel/run4f.mjs"
+   },
+   "how": "the program that forms the pull and tells the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "fd87a4612d97f6b95b619f04b475f60c4d7f1ac0a9dab9b74d55a34f7898ad20"
+    },
+    "at": "CIRISAI/CIRISHolon 300ff53905a8bc772d761f6efe8ab8abf0f46a2e engine/kernel/s4f_runs/folds_1of1.json"
+   },
+   "how": "what ten folds leave of every triple"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a4f97acf72c8899e2b41ea1129ee298c40099c4cb7f3fa0c9747efb7bf7bd466"
+    },
+    "at": "CIRISAI/CIRISHolon 300ff53905a8bc772d761f6efe8ab8abf0f46a2e engine/kernel/water_runs/own/trial46/draws.json"
+   },
+   "how": "each draw's chance, and the level's slopes at its waters"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8d98c5b9b0375920b73827349fa7d84111781870a7f372ce10e5bf907c780cd7"
+    },
+    "at": "CIRISAI/CIRISHolon 300ff53905a8bc772d761f6efe8ab8abf0f46a2e engine/kernel/kernel_s4f.wasm"
+   },
+   "how": "the module that solves the field and sums the pulls"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f14a14a028bdcc5425b93a9dc2485ae687e1ae9b439315d5094e1dd2234b34f2"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/s4f_read.json"
+   },
+   "how": "this maker's own reading of the module and of the kept files"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.fields.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fields.folds"
+   },
+   "how": "the form that is read, and its folds"
+  }
+ ],
+ "wrong_if": "run4f.mjs folds, run again on the kept triples and chances, tells another mean, or other draws of the same slabs are missed by more than twice their error.",
+ "numbers": [
+  {
+   "name": "missed, ice",
+   "value": "0.001",
+   "unit": "kJ/mol a molecule",
+   "out_of": "322"
+  },
+  {
+   "name": "its error, ice",
+   "value": "0.037",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "missed, the liquid",
+   "value": "-0.026",
+   "unit": "kJ/mol a molecule",
+   "out_of": "322"
+  },
+  {
+   "name": "its error, the liquid",
+   "value": "0.041",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "its slope in the logarithm of the volume, ice",
+   "value": "0.10",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the slope's error, ice",
+   "value": "0.18",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "its slope in the logarithm of the volume, the liquid",
+   "value": "0.22",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the slope's error, the liquid",
+   "value": "0.18",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "missed by the older numbers on trial, ice",
+   "value": "-0.31",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "its error, on trial, ice",
+   "value": "0.08",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "missed by the older numbers on trial, the liquid",
+   "value": "-0.16",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "its error, on trial, the liquid",
+   "value": "0.10",
+   "unit": "kJ/mol a molecule"
+  }
+ ],
+ "native": {
+  "id": "OWN.md, N6",
+  "label": "the level"
+ }
+}

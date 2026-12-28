@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.fields.fields.fresh.qualifies.ice",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.fields.fresh"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.summed.ice"
+ },
+ "because": "That answer sums an own pull of triples that is formed on 482 of them. By 644 fresh draws of the spread walk that form misses −0.31 ± 0.08 kJ/mol a molecule of ice on trial, beside the doubt of 0.058 that the reading tells."
+}

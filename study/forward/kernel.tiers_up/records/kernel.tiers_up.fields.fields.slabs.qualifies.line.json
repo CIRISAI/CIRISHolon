@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.fields.fields.slabs.qualifies.line",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.fields.slabs"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.shared.line"
+ },
+ "because": "The lists of that line are read again on the new own pull and the moved rest. Over every water of the slabs the line of the new lists leaves 0.030 ± 0.001 kJ/mol a molecule in ice and −0.036 ± 0.002 in the liquid."
+}

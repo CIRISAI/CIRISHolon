@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.fields.pulls.own.led_to.folds",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.pulls.own"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.fields.folds"
+ },
+ "because": "That tier holds the own pull of three waters in finished words, and here it is a pull, with the field's own answer in it."
+}

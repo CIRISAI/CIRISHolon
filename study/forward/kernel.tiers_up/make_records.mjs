@@ -4,21 +4,21 @@
 // adds in the law of the step, a clock for each part of the force, one, two and three waters in a wider space and at
 // that space's limit, what their arms give back to a neighbour, the law that joins that space, the law in which the
 // whole liquid answers, three waters at their own space's limit and past second order, what pulls a water's arm,
-// what a water answers to all of its neighbours at once and what it adds when their arms answer too, a pair's inner
-// electrons and light's first order, the electrons' lag behind the moving nuclei, the law that sees a neighbour
-// finer, the nuclei's motion held in counts, the walk that keeps each molecule's spread, the chain that lays the
-// cube's sheet from a walk, that sheet in counts, heavy water beside ordinary water, a trial law's walks beside real
-// water, and the row of the cube's clock read from the walk of its molecules. Two groups more hold the trials a
-// tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only.
-// Each number is read from a module's exports, from a pinned results file or from a run's or a trial's log, and none
-// is typed here.
+// what a water answers to all of its neighbours at once and what it adds when their arms answer too, what two
+// neighbours pull together on the field's own answer, a pair's inner electrons and light's first order, the
+// electrons' lag behind the moving nuclei, the law that sees a neighbour finer, the nuclei's motion held in counts,
+// the walk that keeps each molecule's spread, the chain that lays the cube's sheet from a walk, that sheet in
+// counts, heavy water beside ordinary water, a trial law's walks beside real water, and the row of the cube's clock
+// read from the walk of its molecules. Two groups more hold the trials a tier's brief stands on: one pair of
+// molecules solved from end to end, and the fit of the law's numbers. Code only. Each number is read from a module's
+// exports, from a pinned results file or from a run's or a trial's log, and none is typed here.
 //
 // usage: node study/forward/kernel.tiers_up/make_records.mjs [options]
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
-//                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, shared, inner, lag, fine,
-//                   motion, spread, sheet, counted, heavy, trial, cells, row, pair_trial and crossing_trial
+//                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, shared, fields, inner, lag,
+//                   fine, motion, spread, sheet, counted, heavy, trial, cells, row, pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -66,6 +66,7 @@ const TIER = {
   pulls: { make: pulls, module: "kernel_s4r.wasm", tag: "4r", results: "S4R_RESULTS.md" },
   summed: { make: summed, module: "kernel_s4m.wasm", tag: "4m", results: "S4M_RESULTS.md" },
   shared: { make: shared, module: "kernel_s4s.wasm", tag: "4s", results: "S4S_RESULTS.md" },
+  fields: { make: fields, module: "kernel_s4f.wasm", tag: "4f", results: "S4F_RESULTS.md" },
   inner: { make: inner, module: "kernel_s4i.wasm", tag: "4i", results: "S4I_RESULTS.md" },
   lag: { make: lag, module: "kernel_s4g.wasm", tag: "4g", results: "S4G_RESULTS.md" },
   fine: { make: fine, module: "kernel_s5s.wasm", tag: "5s", results: "S5S_RESULTS.md" },
@@ -195,7 +196,8 @@ const COUNT = { gates: /`node gate\w+\.mjs[^`]*`[^.|]*?(\d+) of (\d+)/,
   plants: /(?:`node plants\w+\.mjs[^`]*`[^.|]*?|planted fault is caught\*\*: )(\d+) of (\d+)/i };
 const results = (g) => (fs.existsSync(kernel(TIER[g].results)) ? flat(kernel(TIER[g].results)) : "");
 const counted = (g, what) => OPT[what][g] ?? COUNT[what].exec(results(g))?.slice(1);
-// (note: a flag that the gate is read with, and a sentence more on the gate and one on its faults)
+// (note: a flag that the gate is read with, a sentence more on the gate and one on its faults, and what the module
+// equals its referee on where the results count no call records)
 function checks(g, found, note = {}) {
   const T = TIER[g], res = kernel(T.results), text = results(g), mod = kernel(T.module);
   const gate = counted(g, "gates"), caught = counted(g, "plants"), two = T.beside;
@@ -220,7 +222,7 @@ function checks(g, found, note = {}) {
   const states = more ? ` and at the ${more[1]} last states` : "";
   const where = bits && `at ${bits[1]} call records of ${bits[2]} scripts${states}`;
   statement(`${g}.bits`, { found, what: "instrument", about: `${names} against ${two ? "their" : "its"} Rust referee`,
-    says: (bits ? `${names} ${two ? "equal their" : "equals its"} Rust referee by bits ${where}. ` : "") +
+    says: (bits || note.equal ? `${names} ${two ? "equal their" : "equals its"} Rust referee by bits ${where || note.equal}. ` : "") +
       `The gate of ${names} reads ${gate[0]} of ${gate[1]} tests green.`,
     when: `The ${module} ${two ? "are" : "is"} hand-written WebAssembly text and the referee is Rust, and they share no code. The ` +
       "comparison covers the calls of the scripts and no other call. It is a comparison of bits and not a proof." +
@@ -1605,6 +1607,128 @@ async function shared(mod) {
   link("third.joint_answer", "led_to", "shared.passes", "The theorem leaves it to solves how much the answers of waters add to each other's pull, and the solves of 48 places say it.", "shared");
   link("third.carried", "led_to", "shared.line", "The theorem leaves it to solves whether ice and the liquid lie on one line, and the solves lay them on one and tell what it leaves.", "shared");
   link("shared.line", "qualifies", "fine.fit", "Law 7's rows hold the arms' answers to one and to two neighbours at rest, and the line says what the whole crowd's answer is in the same words.", "shared");
+}
+
+// ================================================= the triples' own pull on the field's own answer: kernel_s4f.wasm
+// The numbers are S4F_RESULTS.md's, which run4f.mjs tells of the kept solves and sums. The folds, the fresh draws, the
+// far triples, the slabs and the two counts of states are read again here, and a number that the results print
+// otherwise stops the group. The moved rest's part and the trial's numbers are the results' own.
+async function fields(mod) {
+  const whose = TIER.fields.results, told = results("fields").replaceAll("−", "-"), found = since(kernel(whose), TODAY);
+  const brief = flat(kernel("briefs/OWN.md")).replaceAll("−", "-"), ICE = "ice240", LIQUID = "liq300", minus = (x) => x.replace("-", "−"), decimal = (x) => String(Number(x));
+  const [held, at48, calls, words22] = pick(told, /the four records, (\d+) triples' parts and own pulls, (\d+) places twice, the line, a molecule's (\d+) calls and (\d+) rows are the referee's by bits;/, whose);
+  checks("fields", found, { equal: `on ${held} triples, ${at48} places, a molecule's ${calls} calls and ${words22} rows of words` });
+
+  const A = "(-?[\\d.]+) ± ([\\d.]+)", PAIR = `\\**${A}\\** \\| \\**${A}\\** \\|`;
+  const shells = pick(told, /\| \| to ([\d.]+) Å \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \| ([\d.]+) \| past \|/, whose);
+  const row = (what) => pick(told, new RegExp(`\\| \\**${what}\\** \\|${" \\**([\\d.]+)\\** \\|".repeat(7)}`), whose), form = row("this form"), older = row("S4m's numbers, on trial");
+  const [triples] = pick(told, /the numbers are formed again on ([\d,]+) solved triples\./, whose), [kept, places] = pick(brief, /[\d,]+ triples, (\d+) of `rows4r\.bin` and ([\d,]+) of `water_runs\/own\/runs\/`,/, "OWN.md");
+  const [eighty] = pick(brief, /159 constants; (\d+) numbers; the digest,/, "OWN.md"), count = (x) => x.replace(/,/g, "");
+  const [draws, ...missed] = pick(told, new RegExp(`misses nothing that (\\d+) fresh draws can tell\\*\\*: ${A} kJ/mol a molecule of ice at 240 K and ${A} of the liquid at 300 K, with slopes in ln V of ${A} and ${A}\\. On trial S4m's numbers miss ${A} and ${A}\\.`), whose);
+  const [mean, slope, before] = [missed.slice(0, 4), missed.slice(4, 8), missed.slice(8, 12)];
+  const [far, partsMiss, olderMiss] = pick(told, /\| (\d+) triples: ([\d.]+e-\d+) kJ\/mol a bohr rms is missed, and ([\d.]+e-\d+) by S4m's numbers \|/, whose);
+  const [side, whole] = pick(told, /solved triples with every side over (\d+) bohr the four parts by themselves miss the arms' pull by [\d.]+e-\d+ kJ\/mol a bohr rms of ([\d.]+e-\d+),/, whose);
+  const [waters, slabs, reads] = pick(told, /every one of the (\d+) waters of (\d+) slabs a phase, at two volumes: ([\d,]+) reads,/, whose);
+  const level = pick(told, new RegExp(`\\| \\*\\*the level\\*\\* \\| ${PAIR}`), whose), rise = pick(told, new RegExp(`\\| \\*\\*the level\\*\\* \\| [^|]* \\| [^|]* \\| \\| its slope \\| ${PAIR}`), whose);
+  const left = pick(told, new RegExp(`\\| what the lists' line leaves \\| ${PAIR}`), whose), [some, ...rest] = pick(told, new RegExp(`On (\\d+) reads of the slabs the moved rest adds ${A} kJ/mol a molecule in ice and ${A} in the liquid\\.`), whose);
+  const [shorter, wider] = pick(told, /S4i's -([\d.]+) bohr an arm and \+([\d.]+) of the angle, raises the level\./, whose);
+  const onTrial = ["FN3", "FN4"].flatMap((k) => pick(told, new RegExp(`\\| ${k} [^|]*\\| ${A}; [^|]*\\|`), whose));
+  const above = ["ice at 240 K", "the liquid at 300 K"].map((k) => pick(told, new RegExp(`\\| ${k} \\| ([\\d.]+) \\| ([\\d.]+) \\| ([\\d.]+) \\| (-[\\d.]+) \\|`), whose));
+  const [lengths] = pick(brief, /at ln\(side\) -([\d.]+) and \+[\d.]+, every water carried whole/, "OWN.md");
+
+  // the module and the kept lines read again
+  const [R, W, V, F, H] = await Promise.all(["scripts4r.mjs", "scripts4m.mjs", "scripts4s.mjs", "scripts4f.mjs", "run4f.mjs"].map((f) => import(pathToFileURL(kernel(f)).href)));
+  const FOLDS = kernel("s4f_runs/folds_1of1.json"), SUMS = kernel("s4f_runs/slabs4f.json"), LIST = kernel("s4f_runs/levelq_1of1.jsonl");
+  const reading = standing("s4f_read.json", false, { module: TIER.fields.module, module_sha256: sha(mod), folds_sha256: sha(FOLDS), draws_sha256: sha(H.CHANCES), slabs_sha256: sha(SUMS), list_sha256: sha(LIST), results_sha256: sha(kernel(whose)) }, () => {
+    const to = (x) => Number(x.toFixed(6)), m = F.opened(mod), all = F.triplesOf(), rows = F.rowsOf(m, all), folds = H.foldsRead(rows), fresh = H.levelMiss(rows, folds), by = H.readBy(m);
+    // the field's parts alone, S4m's columns at 0, and S4m's own numbers, on the triples whose every side is long
+    const alone = F.opened(mod), old = F.opened(mod, { summed: W.readRecord() }), step = R.readRows().json.water.step, miss = [[], [], []];
+    alone.u8.fill(0, W.MNUM4 + (8 * W.OWN), W.MNUM4 + W.DIGEST); old.d.setInt32(F.NNUM4, 1, true);
+    const long = all.filter((r) => [[0, 1], [0, 2], [1, 2]].every(([a, b]) => R.oxygens(r.x, a, b) > Number(side)));
+    for (const r of long) for (let w = 0; w < 3; w++) { const x = W.first(r.x, w), s = R.pullOf(step, r.third[w]), arms = [0, 1];
+      [alone, old].forEach((X, k) => { R.layRows(X, [{ x }]); const v = F.pullOf(X, 0); miss[k].push(...arms.map((a) => F.KJ * (v[a] - s[a]))); }); miss[2].push(...arms.map((a) => F.KJ * s[a])); }
+    const sums = H.sumsOf(by), T = F.upTo(20, (k) => m.X.t_number(1 + k)), phase = (f) => Object.fromEntries(Object.entries(H.phasesOf(sums, f)).map(([k, p]) => [k, { slabs: p.slabs, mean: to(p.mean), error: to(p.error), slope: to(p.slope), slope_error: to(p.slopeError) }]));
+    const { list } = H.lists(by), ten = (k) => V.SPREADS.map((ln) => to(F.KJ * F.mean(list.filter((l) => l.name === k && l.ln === ln).map((l) => m.X.r_answer(...l.sum) - m.X.t_state(...l.sum)))));
+    return { unit: "kJ/mol a molecule, where none is named; an arm's pull in kJ/mol a bohr, rms",
+      folds: { how: "what numbers formed without a triple's fold leave of the arms' pull, by the triple's middle side", triples: all.length, rows: rows.length, left: folds.arms.map(to) },
+      fresh_draws: { how: "what those numbers miss of the fresh triples through the level, by the draws' chances", ...Object.fromEntries(Object.entries(fresh).map(([k, p]) => [k, { draws: p.draws, mean: to(p.mean), error: to(p.error), slope: to(p.slope), slope_error: to(p.slopeError) }])) },
+      far_triples: { how: `the triples whose every side is over ${side} bohr, both arms of each water`, triples: long.length, whole_pull: R.rms(miss[2]).toExponential(3), missed_by_the_parts_alone: R.rms(miss[0]).toExponential(3), missed_by_s4ms_numbers: R.rms(miss[1]).toExponential(3) },
+      slabs: { how: "the kept sums of every water of the slabs, the mean of two volumes and the slope in the logarithm of the volume, each error over the slabs", sums: sums.length, level: phase((r) => r.level),
+        left_by_the_lists_line: phase((r) => H.wantedOf(T, r) - ((F.KJ * T[0]) + (T[1] * r.pairs) + (T[2] * r.both) + (T[3] * r.own))) },
+      ten_states_less_twenty: { how: "on the summed pulls of the level's list, at three logarithms of the lengths' factor", at: V.SPREADS, molecules: list.length / V.SPREADS.length, [ICE]: ten(ICE), [LIQUID]: ten(LIQUID) } };
+  });
+  const E = read(reading), D = E.fresh_draws, X = E.far_triples, S = E.slabs;
+  const agree = (what, value, printed) => { if ((/e/.test(printed) ? Number(value).toExponential(printed.split("e")[0].split(".")[1].length) : value.toFixed(printed.split(".")[1]?.length ?? 0)) !== printed) throw new Error(`${whose} has ${printed} for ${what}, and the reading is ${value}`); };
+  form.forEach((v, k) => agree(`the folds' shell ${k}`, E.folds.left[k], v));
+  [ICE, LIQUID].forEach((k, i) => { const v = (o, printed, what) => [["mean", 0], ["error", 1]].forEach(([p, q]) => agree(`the ${p} of ${what}, ${k}`, o[k][p], printed[(2 * i) + q])), s = (o, printed, what) => [["slope", 0], ["slope_error", 1]].forEach(([p, q]) => agree(`the ${p} of ${what}, ${k}`, o[k][p], printed[(2 * i) + q]));
+    v(D, mean, "the fresh draws' miss"); s(D, slope, "the fresh draws' miss"); v(S.level, level, "the slabs' level"); s(S.level, rise, "the slabs' level"); v(S.left_by_the_lists_line, left, "what the line leaves");
+    above[i].slice(0, 3).forEach((p, q) => agree(`ten states less twenty, ${k}`, E.ten_states_less_twenty[k][q], p)); });
+  agree("the far triples' pull", X.whole_pull, whole); agree("what the parts miss of it", X.missed_by_the_parts_alone, partsMiss); agree("what S4m's numbers miss of it", X.missed_by_s4ms_numbers, olderMiss);
+  if (big(E.folds.triples) !== triples || String(X.triples) !== far || String(D[ICE].draws + D[LIQUID].draws) !== draws || big(S.sums * Number(waters)) !== reads || [ICE, LIQUID].some((k) => String(S.level[k].slabs) !== slabs)) throw new Error(`${whose} has other counts of triples, draws or reads than the kept files`);
+
+  const res = file("run", kernel(whose), "the record of the readings"), wasm = file("run", mod, "the module that solves the field and sums the pulls"), host = file("run", kernel("run4f.mjs"), "the program that forms the pull and tells the readings");
+  const seen = file("run", reading, "this maker's own reading of the module and of the kept files"), control = own("control", "fields.bits"), sevens = file("run", FOLDS, "what ten folds leave of every triple");
+  const SOLVED = "solved by second order in aug-cc-pVDZ", WALK = "law 7's spread walk";
+
+  statement("fields.folds", { found, about: "what two neighbours pull on a water's arms past what each pulls alone, formed on the field's own answer",
+    says: `The kernel solves what the field alone makes three bent waters answer, and it forms on that answer what two neighbours pull on a water's arms past each alone. Of triples that are left out of the forming ` +
+      `it misses ${form[0]} kJ/mol a bohr rms where the three stand closest and ${form[6]} where they stand farthest.`,
+    when: `${triples} triples of waters are ${SOLVED}, each as it stands and at six moves of every water's arms and angle, and the slow bodies stand still. ${kept} are an older tier's, and ${places} are ${draws} fresh draws of ${WALK} at two volumes each, ` +
+      `in ice at 240 K and in the liquid at 300 K. Four parts of the field's answer stand beside older columns that gather each neighbour. Each of ten folds leaves a tenth of the draws out, a draw's volumes together. The closest triples have their middle ` +
+      `side under ${shells[0]} Å and the farthest over ${shells[5]} Å. The older tier's numbers miss ${older[0]} and ${older[6]} on trial.`,
+    grounds: [res, host, sevens, wasm, seen, control, file("source", kernel("briefs/OWN.md"), "B3 to B7, the field's answer, the four parts and the forming"), own("mentions", "pulls.own", "the same pull as an older tier holds it, in finished words")],
+    wrong_if: "run4f.mjs folds, run again on the kept triples, tells other numbers, or other draws of the same walk are missed by twice as much.",
+    numbers: [...form.map((v, k) => num(`missed, the middle side ${k < 6 ? `to ${shells[k]}` : `over ${shells[5]}`} Å`, v, "kJ/mol a bohr")), num(`missed by the older numbers on trial, to ${shells[0]} Å`, older[0], "kJ/mol a bohr"),
+      num(`missed by the older numbers on trial, over ${shells[5]} Å`, older[6], "kJ/mol a bohr"), num("solved triples", count(triples), "triples"), num("fresh draws", draws, "draws")],
+    native: { id: "OWN.md, N5", label: "the folds" },
+    use: { f12: ["premise", "What two neighbours together pull on the arms of the cube's water, as the kernel forms it."] } });
+
+  statement("fields.fresh", { found, about: "what the kernel's form of three waters' own pull misses through a water's level, in ice and in the liquid",
+    says: `Through a water's level the kernel's form of three waters' own pull misses ${minus(mean[0])} ± ${mean[1]} kJ/mol a molecule of its ice at 240 K and ${minus(mean[2])} ± ${mean[3]} of its liquid at 300 K, by ${draws} fresh draws. Neither is past its error.`,
+    when: `A draw is one triple of a slab of ${WALK}, ${SOLVED} at two volumes, ${Number(draws) / 2} draws a phase. Its value is what numbers formed without it miss of the pull on each of its three waters, times the level's slopes at that water, over the ` +
+      `chance of the draw. An error is the scatter of the draws. In the logarithm of the volume the miss rises by ${slope[0]} ± ${slope[1]} kJ/mol a molecule in ice and by ${slope[2]} ± ${slope[3]} in the liquid. The older tier's numbers miss ` +
+      `${minus(before[0])} ± ${before[1]} and ${minus(before[2])} ± ${before[3]} on trial. The draws tell nothing that is smaller than their errors, and nothing of what second order leaves out.`,
+    grounds: [res, host, sevens, file("run", H.CHANCES, "each draw's chance, and the level's slopes at its waters"), wasm, seen, control, own("rests_on", "fields.folds", "the form that is read, and its folds")],
+    wrong_if: "run4f.mjs folds, run again on the kept triples and chances, tells another mean, or other draws of the same slabs are missed by more than twice their error.",
+    numbers: [num("missed, ice", mean[0], "kJ/mol a molecule", Number(draws) / 2), num("its error, ice", mean[1], "kJ/mol a molecule"), num("missed, the liquid", mean[2], "kJ/mol a molecule", Number(draws) / 2), num("its error, the liquid", mean[3], "kJ/mol a molecule"),
+      num("its slope in the logarithm of the volume, ice", slope[0], "kJ/mol a molecule"), num("the slope's error, ice", slope[1], "kJ/mol a molecule"), num("its slope in the logarithm of the volume, the liquid", slope[2], "kJ/mol a molecule"),
+      num("the slope's error, the liquid", slope[3], "kJ/mol a molecule"), num("missed by the older numbers on trial, ice", before[0], "kJ/mol a molecule"), num("its error, on trial, ice", before[1], "kJ/mol a molecule"),
+      num("missed by the older numbers on trial, the liquid", before[2], "kJ/mol a molecule"), num("its error, on trial, the liquid", before[3], "kJ/mol a molecule")],
+    native: { id: "OWN.md, N6", label: "the level" },
+    use: { f12: ["test", "Whether the pull of two neighbours together is right where the cube's water adds it up over all of a molecule's triples."] } });
+
+  statement("fields.far", { found, about: "what two far waters pull on a third one's arms past what each pulls alone",
+    says: `Where three waters all stand over ${side} bohr apart, what two of them pull on the third one's arms past each alone is the field's. On ${far} solved triples it is ${decimal(whole)} kJ/mol a bohr rms, and the kernel's answer of the field misses ${decimal(partsMiss)} of it.`,
+    when: `The triples are ${SOLVED}, and the rms is over both arms of every water. The field is that of law 7's charges and of three bent seats solved to their end. The pulled water's charges and its seat's bending at seven shapes come from solves of a lone water in a field. ` +
+      `The field's four parts stand by themselves here, with the older columns at 0. Their ${eighty} numbers are formed on all ${triples} triples, these ${far} among them. The older tier's numbers miss ${decimal(olderMiss)} of the same pull.`,
+    grounds: [res, file("run", kernel("gate4f.mjs"), "test N3, the far triples"), wasm, seen, control, own("rests_on", "fields.folds", "the field's four parts and their numbers"), own("mentions", "third.joint_answer", "why bodies that pull on each other have one joint answer")],
+    wrong_if: "gate4f.mjs, run again on these bytes, reads N3 red, or solves of other triples as far apart part from the field by more than the older numbers do.",
+    numbers: [num("missed by the field's answer, rms", decimal(partsMiss), "kJ/mol a bohr", far), num("the pull, rms", decimal(whole), "kJ/mol a bohr", far), num("missed by the older numbers, rms", decimal(olderMiss), "kJ/mol a bohr", far), num("every side over", side, "bohr")],
+    native: { id: "OWN.md, N3", label: "far" },
+    use: { f12: ["premise", "Why the many far triples of the cube's water need the field's own answer, and what it leaves of them."] } });
+
+  statement("fields.slabs", { found, about: "what the arms of a water answer to all of its neighbours, over every water of whole slabs of the kernel's ice and its liquid",
+    says: `Over every water of ${slabs} slabs a phase the arms' answer to all neighbours holds ${minus(level[0])} ± ${level[1]} kJ/mol a molecule in the kernel's ice at 240 K and ${minus(level[2])} ± ${level[3]} in its liquid at 300 K. In the logarithm of the volume it rises by ${rise[0]} ± ${rise[1]} and ${rise[2]} ± ${rise[3]}.`,
+    when: `The slabs are frames of ${WALK}, ${waters} waters each, read at lengths times e^−${lengths} and e^+${lengths}, ${reads} reads in all, and an error is that of the mean over the slabs. A water answers the sum of its neighbours' pulls and its triples' own by the lowest of twenty states, and the neighbours' arms stand at rest. ` +
+      `The lone water rests where the inner electrons and light move it, an arm ${shorter} bohr shorter and the angle ${wider} wider. On ${some} reads that adds ${rest[0]} ± ${rest[1]} to ice's level and ${rest[2]} ± ${rest[3]} to the liquid's. A trial before the build had ${minus(onTrial[0])} ± ${onTrial[1]} and ${minus(onTrial[2])} ± ${onTrial[3]}. It had no move of the rest, and it answered on ten states, ` +
+      `which stand above twenty by ${above[0][1]} in ice and ${above[1][1]} in the liquid on ${E.ten_states_less_twenty.molecules} molecules. No walk takes this answer.`,
+    grounds: [res, host, file("run", SUMS, "a line a slab, the level and the words with their slopes"), ...[1, 2, 3, 4].map((k) => file("run", kernel(`s4f_runs/slabs_${k}of4.jsonl`), "every water's level and words, a quarter of the reads")), file("run", LIST, "the summed pulls that ten states and twenty answer"),
+      wasm, seen, control, own("rests_on", "fields.fresh", "the triples' own pull that the level sums"), own("rests_on", "pulls.pair", "what one neighbour pulls"), file("source", kernel("S4I_RESULTS.md"), "how the inner electrons and light move the lone water's rest"), own("mentions", "spread.walk", "the walk whose frames are read")],
+    wrong_if: "run4f.mjs sums, run again on the kept lines, tells another level, or run4f.mjs slabs, run again on the kept frames and these bytes, writes other lines.",
+    numbers: [num("the level, ice", level[0], "kJ/mol a molecule"), num("its error, ice", level[1], "kJ/mol a molecule"), num("the level, the liquid", level[2], "kJ/mol a molecule"), num("its error, the liquid", level[3], "kJ/mol a molecule"),
+      num("its slope in the logarithm of the volume, ice", rise[0], "kJ/mol a molecule"), num("the slope's error, ice", rise[1], "kJ/mol a molecule"), num("its slope in the logarithm of the volume, the liquid", rise[2], "kJ/mol a molecule"), num("the slope's error, the liquid", rise[3], "kJ/mol a molecule"),
+      num("what the moved rest adds, ice", rest[0], "kJ/mol a molecule"), num("its error, the moved rest, ice", rest[1], "kJ/mol a molecule"), num("what the moved rest adds, the liquid", rest[2], "kJ/mol a molecule"), num("its error, the moved rest, the liquid", rest[3], "kJ/mol a molecule"),
+      num("the trial's, ice", onTrial[0], "kJ/mol a molecule"), num("the trial's, the liquid", onTrial[2], "kJ/mol a molecule"), num("ten states above twenty, ice", above[0][1], "kJ/mol a molecule"), num("ten states above twenty, the liquid", above[1][1], "kJ/mol a molecule"),
+      num("slabs a phase", slabs, "slabs"), num("reads", count(reads), "waters")],
+    native: { id: "OWN.md, FN3 and FN4", label: "whole slabs" },
+    use: { f12: ["premise", "What the arms of a crowd hold of the cube's water, summed as a law of pairs and triples meets it."] } });
+
+  const doubt = pick(results("summed"), /\| the form's own doubt of that \| ([\d.]+) \| ([\d.]+) \|/, TIER.summed.results), [solved] = pick(results("summed"), /The own pull stands on (\d+) triples\./, TIER.summed.results);
+  const OLD = `That answer sums an own pull of triples that is formed on ${solved} of them. By ${draws} fresh draws of the spread walk`;
+  link("pulls.own", "led_to", "fields.folds", "That tier holds the own pull of three waters in finished words, and here it is a pull, with the field's own answer in it.", "fields");
+  link("fields.fresh", "qualifies", "summed.ice", `${OLD} that form misses ${minus(before[0])} ± ${before[1]} kJ/mol a molecule of ice on trial, beside the doubt of ${doubt[1]} that the reading tells.`, "fields");
+  link("fields.fresh", "qualifies", "summed.liquid", `${OLD} that form misses ${minus(before[2])} ± ${before[3]} kJ/mol a molecule of the liquid on trial, beside the doubt of ${doubt[0]} that the reading tells.`, "fields");
+  link("fields.slabs", "qualifies", "shared.line", `The lists of that line are read again on the new own pull and the moved rest. Over every water of the slabs the line of the new lists leaves ${minus(left[0])} ± ${left[1]} kJ/mol a molecule in ice and ${minus(left[2])} ± ${left[3]} in the liquid.`, "fields");
 }
 
 // ============================================================ the inner electrons and the light: kernel_s4i.wasm

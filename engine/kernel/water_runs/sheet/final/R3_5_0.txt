@@ -1,0 +1,7 @@
+R3:5:0 500 K: -17.1378 ± 0.1871 kJ/mol a molecule at 500.0 K; 0.842 g/cm³ inside; 0 past the ends
+R3:5:0 440 K: -21.7607 ± 0.0502 kJ/mol a molecule at 439.6 K; 0.911 g/cm³ inside; 2 past the ends
+R3:5:0 380 K: -26.3324 ± 0.0433 kJ/mol a molecule at 379.8 K; 0.956 g/cm³ inside; 0 past the ends
+R3:5:0 320 K: -30.8686 ± 0.0614 kJ/mol a molecule at 319.8 K; 0.995 g/cm³ inside; 0 past the ends
+R3:5:0 280 K: -33.8293 ± 0.0807 kJ/mol a molecule at 279.6 K; 1.011 g/cm³ inside; 0 past the ends
+R3:5:0 250 K: -35.9291 ± 0.0933 kJ/mol a molecule at 249.6 K; 1.034 g/cm³ inside; 0 past the ends
+R3:5:0: 58800 steps of 5 fs, 74.27 ms of processor a step

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.heavy.counted.water.led_to.bulk",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.counted.water"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.heavy.bulk"
+ },
+ "because": "Heavy water's boiling and melting move about the counted sheet's own numbers of ordinary water."
+}

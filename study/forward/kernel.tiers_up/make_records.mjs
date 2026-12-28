@@ -6,8 +6,8 @@
 // liquid answers, three waters at their own space's limit and past second order, what pulls a water's arm, what a
 // water answers to all of its neighbours at once, the electrons' lag behind the moving nuclei, the law that sees a
 // neighbour finer, the nuclei's motion held in counts, the walk that keeps each molecule's spread, the chain that
-// lays the cube's sheet from a walk, that sheet in counts, and the row of the cube's clock read from the walk of its
-// molecules. Two groups more hold the trials
+// lays the cube's sheet from a walk, that sheet in counts, heavy water beside ordinary water, and the row of the
+// cube's clock read from the walk of its molecules. Two groups more hold the trials
 // a tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only. Each number is read from a module's exports, from a pinned
 // results file or from a run's or a trial's log, and none is typed here.
 //
@@ -16,7 +16,7 @@
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
 //                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, lag, fine, motion,
-//                   spread, sheet, counted, cells, row, pair_trial and crossing_trial
+//                   spread, sheet, counted, heavy, cells, row, pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -69,6 +69,7 @@ const TIER = {
   spread: { make: spread, module: "kernel_s5g.wasm", tag: "5g", results: "S5G_RESULTS.md" },
   sheet: { make: sheet, module: "kernel_s5v.wasm", tag: "5v", results: "S5V_RESULTS.md" },
   counted: { make: countedSheet, trial: "count5v.mjs", results: "COUNTED_RESULTS.md" },
+  heavy: { make: heavy, trial: "HEAVY_RESULTS.md", results: "HEAVY_RESULTS.md" },
   cells: { make: cells, module: "kernel_s5h.wasm", tag: "5h", results: "S5H_RESULTS.md" },
   row: { make: row, trial: "s5y_runs/row", results: "ROW_RESULTS.md" },
   pair_trial: { make: pairTrial, trial: "s4p_runs/trial" },
@@ -4112,6 +4113,81 @@ function countedSheet(program) {
   link("counted.known", "led_to", "counted.runs_owed", "The program gives a declared answer back, and the kernel's own water is next.");
   link("counted.runs_owed", "led_to", "counted.water", "The question asked how much lighter the water is and how much sooner it boils, and the heard pass reads it.", "counted");
   link("counted.runs_owed", "led_to", "counted.ice", "The question asked how much sooner the ice melts, and the heard pass reads it.", "counted");
+}
+
+// ---- heavy water beside ordinary water (HEAVY_RESULTS.md): what law 7 foretold on a branch with the hydrogen's mass
+// turned to the deuteron's, read from its sealed table at its own commit, and the measured numbers with their pages
+function heavy(res) {
+  const whose = TIER.heavy.results, text = results("heavy"), found = since(res, TODAY), dir = "engine/kernel/water_runs/heavy";
+  const [branch, commit] = pick(text, /on the branch `([\w/-]+)`\. They stand there at commit `([0-9a-f]{40})`/, whose);
+  const reading = standing("heavy_read.json", false, { commit, results_sha256: sha(res) }, () => {
+    const show = (f) => git("show", `${commit}:${dir}/${f}`), T = JSON.parse(show("table.json")), words = show("table.txt").toString().replace(/\s+/g, " ");
+    const digest = (f) => createHash("sha256").update(show(f)).digest("hex"), ascii = text.replaceAll("−", "-"), from_words = (re) => pick(words, re, "table.txt").map(Number);
+    // the measured numbers: the finding's table, and the page or the equation that each is read in
+    const lines = fs.readFileSync(res, "utf8").split("\n"), from = [];
+    for (let i = lines.indexOf("| number | read in |") + 2; lines[i]?.startsWith("|"); i++) from.push(lines[i].split("|").slice(1, 3).map((x) => x.trim()));
+    const measured = (row, re, page) => { const [cell] = pick(ascii, new RegExp(`\\| ${row}[^|]*\\| [^|]* \\| ([^|]*) \\|`), whose), read_in = from.find(([n]) => page.test(n));
+      if (!read_in) throw new Error(`${whose} names no page for ${page}`);
+      const [value, error] = pick(cell, re, whose); return { value: Number(value), ...(error && { error: Number(error) }), read_in: read_in[1] }; };
+    const sealed = (at, v) => (Array.isArray(v) ? { value: v[0], error: v[1], at: `table.json, ${at}` } : { value: v, at: `table.json, ${at}` });
+    const steam = T.virial.find((v) => v.T === 423), parts = [steam.arms, steam.travel, steam.turnings], a = /^\+?(-?[\d.]+)/;
+    const [asRead, asReadRatio, step, stepRatio, right, , rightRatio, , share88, share88Ratio] = from_words(/the liquid at 300 K,.*?together and the steams' pressures, heavy over light: as read (\S+) and ([\d.]+); with 0\.95 (\S+) and ([\d.]+); frequencies put right (\S+) ± ([\d.]+) and ([\d.]+) ± ([\d.]+); with 0\.88 (\S+) and ([\d.]+)/);
+    const [open, openLag, openRatio, openLagRatio] = from_words(/the same on the line to no faces: (\S+) and (\S+); the pressures ([\d.]+) and ([\d.]+)/), [boilsLag, meltsLag] = from_words(/at no faces: boiling ([\d.]+) K and melting ([\d.]+) K with it/);
+    const ice = (w) => ({ turning_point: w.all.v, bend: w.all.bend, sums: w.sides.map((p) => ({ volume: p.v, sum: p.rest + p.travel + p.turns })) });
+    const [equations, library] = pick(text, /The reference equations are the two fluids' published ones, (.+?), as (CoolProp \d+\.\d+\.\d+) holds them/, whose), [how] = pick(text, /(The issue is read itself\. The other pages are read in search summaries alone, and none is opened\.)/, whose);
+    return { branch, files: Object.fromEntries(["REPORT.md", "table.txt", "table.json"].map((f) => [`${dir}/${f}`, digest(f)])),
+      measured_ones: { how, the_reference_equations: `${equations}, as ${library} holds them` },
+      rows: [
+        { name: "the depth of two lone molecules of heavy water", unit: "cm⁻¹", kernel: sealed("pair.heavy.none", T.pair.heavy.none), measured: measured("the depth of a lone pair", /\((\d+) ± (\d+) and/, /^the depth of the heavy pair/) },
+        { name: "the depth of two lone molecules of ordinary water", unit: "cm⁻¹", kernel: sealed("pair.light.none", T.pair.light.none), measured: measured("the depth of a lone pair", /and (\d+) ± (\d+)\)/, /^the depth of the light pair/) },
+        { name: "steam's pressure at 300 K, heavy over light", unit: "of ordinary steam's", kernel: sealed("depth.ratio", T.depth.ratio), with_the_lag: openLagRatio, measured: measured("steam's pressure at 300 K", a, /^steam at 300 K/) },
+        { name: "the liquid's free energy beside steam at 300 K, heavy less light", unit: "kJ/mol a molecule", kernel: sealed("depth.together", T.depth.together), with_the_lag: openLag, measured: measured("the liquid's free energy", a, /^steam at 300 K/) },
+        { name: "boiling at one atmosphere, heavy less light", unit: "K", kernel: sealed("faces.boiling", T.faces.boiling), with_the_lag: boilsLag, measured: measured("boiling at one atmosphere", a, /^heavy water boils/) },
+        { name: "melting, heavy less light", unit: "K", kernel: sealed("faces.melting", T.faces.melting), with_the_lag: meltsLag, measured: measured("melting, K", a, /^heavy ice melts/) },
+        { name: "steam's second virial coefficient at 423 K, heavy less light", unit: "cm³/mol", kernel: sealed("virial at 423 K, arms, travel and turnings", [parts.reduce((s, p) => s + p[0], 0), Math.hypot(...parts.map((p) => p[1]))]), measured: measured("steam's second virial", a, /^the second virial/) },
+        { name: "molecules in a volume of the liquid at 300 K, heavy less light, by the arms alone", unit: "%", kernel: sealed("density.arms", T.density.arms), measured: measured("the liquid at 300 K", a, /^the liquid at 300 K/) }],
+      steam_read_six_ways: [["the count as read, the slab's words", asRead, asReadRatio], ["the step's 0.95, the slab's words", step, stepRatio], ["the frequencies put right, the slab's words", right, rightRatio], ["0.88 of the count, the slab's words", share88, share88Ratio], ["the frequencies put right, no faces", open, openRatio], ["the same with the electrons' lag", openLag, openLagRatio]]
+        .map(([way, kj_mol, ratio]) => ({ way, kj_mol, ratio, at: "table.txt" })),
+      ice_at_0_k: { unit: "Å³ and kJ/mol a molecule", at: "table.json, zero.h and zero.d, before the step for the faces", light: ice(T.zero.h), heavy: ice(T.zero.d) } };
+  });
+  const E = read(reading), [heavyPair, lightPair, steam, energy, boils, melts, virial, liquid] = E.rows, six = E.steam_read_six_ways;
+  // a number in words, as the results have it
+  const said = (s) => { const t = String(s).replaceAll("-", "−"); if (!text.includes(t)) throw new Error(`${whose} does not hold ${t}`); return t; };
+  const both = (r, d) => said(`${r.kernel.value.toFixed(d)} ± ${r.kernel.error.toFixed(d)}`), its = (r) => said(r.measured.error ? `${r.measured.value} ± ${r.measured.error}` : r.measured.value);
+  if (!(E.ice_at_0_k.light.bend < 0 && E.ice_at_0_k.heavy.bend < 0)) throw new Error("a parabola of ice at 0 K opens upward, and the results say that both open downward");
+  const far = [energy, boils, melts].map((r) => r.kernel.value / r.measured.value).sort((x, y) => x - y), edge = Number(pick(text, /or under ([\d.]+), refutes/, whose)[0]), ranked = [...six].sort((x, y) => x.ratio - y.ratio), under = ranked.filter((w) => w.ratio < edge), over = ranked.filter((w) => w.ratio >= edge);
+  const run = [file("run", res, "the table beside the measured numbers"), file("run", reading, "the sealed table's numbers, and where each number comes from"),
+    { role: "mentions", ref: { place: { repo: REPO, commit, path: `${dir}/REPORT.md`, at: "section 'The sealed table'" } }, how: "the report of the walks, on its branch" }, own("rests_on", "fine.fit", "the law"), own("rests_on", "nucleus.mass", "the deuteron's mass, by its count")];
+  const [green, tests, caught, faults] = pick(text, /`node gate_heavy\.mjs` reads (\d+) of (\d+) tests green and `node plants_heavy\.mjs` catches (\d+) of (\d+) planted faults\. Neither is run again here/, whose), [trial] = pick(text, /The leading session's trial of it stood at ([\d.]+ ± [\d.]+) cm⁻¹/, whose);
+  const SAME = `It is one law with the hydrogen's mass turned to the deuteron's, 2 by the hadron's count, and no measured number of heavy water enters a program. The numbers stand at commit ${commit.slice(0, 12)} of the branch ${branch}, and no module of it is in the tree. Its gate reads ${green} of ${tests} tests green there and catches ${caught} of ${faults} planted faults, and neither is run again here.`;
+  statement("heavy.pair", { found, about: "how deep two lone molecules of heavy water hold each other, under the kernel's seventh law",
+    says: `Under the kernel's seventh law two lone molecules of heavy water hold each other ${both(heavyPair, 1)} cm⁻¹ deep, where ${its(heavyPair)} is measured. Two of ordinary water hold ${both(lightPair, 1)}, where ${its(lightPair)} is measured.`,
+    when: `The molecules are rigid and walk with all their motion, and the depth is on the line through two steps to no step. ${SAME} The number is not blind: a trial of the heavy pair stood at ${trial}, beside the measured depth, before this one was committed. The measured depths are read in search summaries of the pages that the results name.`,
+    grounds: run, wrong_if: "heavy_pair.mjs of that commit, run again with other draws, reads a depth over three of its errors away, or the page named for it gives another measured depth.",
+    numbers: [num("two of heavy water", heavyPair.kernel.value.toFixed(1), "cm⁻¹"), num("its error", heavyPair.kernel.error.toFixed(1), "cm⁻¹"), num("the same, measured", heavyPair.measured.value, "cm⁻¹"), num("the measured one's error", heavyPair.measured.error, "cm⁻¹"),
+      num("two of ordinary water", lightPair.kernel.value.toFixed(1), "cm⁻¹"), num("its error, ordinary water", lightPair.kernel.error.toFixed(1), "cm⁻¹"), num("the same, measured, ordinary water", lightPair.measured.value, "cm⁻¹"), num("the measured one's error, ordinary water", lightPair.measured.error, "cm⁻¹")],
+    native: { id: "HEAVY_RESULTS.md, the finding", label: "the lone pair" },
+    use: { f12: ["test", "The cube's law with the nuclei's mass alone turned, beside a measured number of two molecules."] } });
+  statement("heavy.bulk", { found, about: "how far heavy water's steam, boiling and melting stand from ordinary water's, under the kernel's seventh law",
+    says: `Under the kernel's seventh law heavy steam at 300 K stands at ${said(steam.kernel.value.toFixed(3))} of ordinary steam's pressure, and heavy water boils ${said(boils.kernel.value.toFixed(2))} K and melts ${said(melts.kernel.value.toFixed(1))} K higher than ordinary water. Measured are ${its(steam)}, ${its(boils)} K and ${its(melts)} K. Each shift goes the measured way and ${far[0].toFixed(1)} to ${far.at(-1).toFixed(1)} times as far.`,
+    when: `The walks are classical, with the nuclei's motion counted on their springs, and the three are taken to no faces. Steam's shift is the liquid's free energy beside it, ${said(energy.kernel.value.toFixed(3))} kJ/mol a molecule against ${its(energy)}. The ways to read the walks give steam ${said(ranked[0].ratio.toFixed(3))} to ${said(ranked.at(-1).ratio.toFixed(3))}. ` +
+      `Steam's second virial coefficient at 423 K moves by ${both(virial, 2)} cm³/mol, and by ${its(virial)} in the two fluids' reference equations. The liquid's molecules in a volume move by ${both(liquid, 2)}% by the arms alone, and by ${its(liquid)}% in those equations. Ice's volume at 0 K has no reading: the sealed table's is the turning point of a parabola that opens downward. ${SAME} The predictions are not blind, for issue #550 states measured numbers beside its rule. Steam's measured ones are the issue's, and those equations give them again. Boiling's and melting's are read in search summaries.`,
+    grounds: [...run, own("rests_on", "counted.water", "ordinary water's own boiling and melting"), own("rests_on", "motion.counts", "the count itself"), own("mentions", "lag.liquid", "the lag, in the kernel since")],
+    wrong_if: "heavy_read.mjs of that commit, run again on its walks, forms another of the three numbers, or a page named in the results gives another measured one.",
+    numbers: [[steam, 3], [energy, 3], [boils, 2], [melts, 1], [virial, 2], [liquid, 2]].flatMap(([r, d]) => [num(r.name, r.kernel.value.toFixed(d), r.unit), num(`${r.name}, measured`, r.measured.value, r.unit)]),
+    native: { id: "HEAVY_RESULTS.md, the finding", label: "steam, boiling and melting" },
+    use: { f12: ["limit", "How far the nuclei's part of the cube's water stands off, read where the electrons' law drops out of the difference."] } });
+  const ways = (a) => list(a.map((w) => said(w.ratio.toFixed(3))));
+  statement("heavy.ruling", { found, kind: "question", about: "the nuclei's part of the kernel's water, by the steam of heavy water",
+    says: "Does heavy water's steam refute the nuclei's part of the kernel's water, by the rule that issue #550 set before the table?",
+    when: `The rule: a steam ratio of 1.0 or more, or under ${edge}, refutes the nuclei's part. The walks at 300 K are read in ${word(six.length)} ways. ${word(under.length).replace(/^./, (c) => c.toUpperCase())} stand under the edge, ${ways(under)}, and ${word(over.length)} over it, ${ways(over)}. The ruling is the research lead's and is open.`,
+    grounds: [own("rests_on", "heavy.bulk", "the steam it turns on"), file("source", res, "the rule's words and the readings"), file("run", reading, "the readings from the sealed table")],
+    wrong_if: "A ruling of the research lead on this table is on record.",
+    decided_by: "The research lead's ruling. The next test is the same turn of the mass in the spread walk under the final law, with no number to turn, and it is no longer blind.",
+    native: { id: "HEAVY_RESULTS.md, the rule, and the ruling", label: "the ruling" },
+    use: { f12: ["limit", "Until it is ruled, this table neither refutes the nuclei's part of the cube's water nor keeps it."] } });
+  link("counted.water", "led_to", "heavy.bulk", "Heavy water's boiling and melting move about the counted sheet's own numbers of ordinary water.", "heavy");
+  link("heavy.bulk", "led_to", "heavy.ruling", "Steam's row stands just over the rule's lower edge, and the ways to read the walk lie on both sides of it.");
 }
 
 // ---- the cells' own clock and size (S5h): what a cube of water costs once its slow parts wait and a like direction is held once

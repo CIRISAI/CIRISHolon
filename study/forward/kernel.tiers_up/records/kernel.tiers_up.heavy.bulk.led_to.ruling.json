@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.heavy.bulk.led_to.ruling",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.heavy.bulk"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.heavy.ruling"
+ },
+ "because": "Steam's row stands just over the rule's lower edge, and the ways to read the walk lie on both sides of it."
+}

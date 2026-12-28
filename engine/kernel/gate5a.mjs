@@ -679,16 +679,32 @@ await test('L12', async () => {
       !== ((f(i, 'third') + f(i, 'arms')) + f(i, 'past')) / KJ;
   }
   want('L12', off === 0, `${off} triples do not hold the word, or not in their line`);
-  // C9 is law 7's at the word's strength, by the deep rows' own places and no other row's
-  const seven7 = S.lawOf(G.opened(law7)).c9, its9 = law.c9 / (word.c9 * seven7), held = new Map(word.deep);
+  // C9 is the line through the deep rows' far thirds, here by this file's own bare pull. The word's far thirds fade
+  // from 12.1 to 14 bohr as the law's do, and the kernel's line has no fade (s_ninth), so the few rows with a longer
+  // side hold it a little under the strength times law 7's
+  const { damp, seat, arm, cos } = file.head, bare = (r) => {
+    const s = sum([1, 1, 2, 6, 24, 120, 720].map((q, m) => ((damp * r) ** m) / q));
+    return (1.0 - (Math.exp(-damp * r) * s)) / (r ** 3);
+  };
+  const at = (c, a) => [0, 1, 2].map((k) => c[(9 * a) + k] + ((seat / (2.0 * arm * cos)) * ((c[(9 * a) + 3 + k]
+    + c[(9 * a) + 6 + k]) - (2.0 * c[(9 * a) + k]))));
+  const lineBy = word.deep.reduce(([up, down], [i, x]) => {
+    const { c } = M.rowOf(file, 'thirds', i), v = [0, 1, 2].map((a) => at(c, a));
+    const [a, b, d] = [[0, 1], [0, 2], [1, 2]].map(([p, q]) => Math.hypot(...v[p].map((y, k) => y - v[q][k])));
+    const turn = (((a * a) + (b * b) - (d * d)) * ((a * a) + (d * d) - (b * b)) * ((b * b) + (d * d) - (a * a)))
+      / (8.0 * a * a * b * b * d * d), F = KJ * bare(a) * bare(b) * bare(d) * (1.0 + (3.0 * turn));
+    return [up + (F * x), down + (F * F)];
+  }, [0.0, 0.0]);
+  const own9 = lineBy[0] / lineBy[1], its9 = law.c9 / own9, seven7 = S.lawOf(G.opened(law7)).c9;
+  const held = new Map(word.deep);
   for (let i = 0; i < n; i++) {
     off += held.has(i) !== !Number.isNaN(f(i, 'deep')) || !Object.is(f(i, 'far'), Math.fround(held.get(i)));
   }
   want('L12', off === 0, `${off} rows hold another far third than the word's`);
-  want('L12', Math.abs(its9 - 1.0) <= 1e-6, `C9 is ${law.c9.toFixed(3)}, and the word asks for ${(word.c9
-    * seven7).toFixed(3)} hartree bohr^9`);
-  told.push(`C9 is ${law.c9.toFixed(3)} hartree bohr^9, ${word.c9.toFixed(4)} of law 7's within ${sci(Math.abs(its9
-    - 1.0))}`);
+  want('L12', Math.abs(its9 - 1.0) <= 1e-6, `C9 is ${law.c9.toFixed(3)}, and the word's far thirds ask for ${own9.toFixed(3)} `
+    + 'hartree bohr^9');
+  told.push(`C9 is ${law.c9.toFixed(3)} hartree bohr^9, this file's own line within ${sci(Math.abs(its9 - 1.0))}, and `
+    + `the strength times law 7's is ${(word.c9 * seven7).toFixed(3)}`);
   M.passed(file, { rows: bindingOf(file), by: 'none', thirds: Array(n).fill(0.0) });
   linesOf().forEach((x, i) => { off += x !== (f(i, 'third') + f(i, 'arms')) / KJ; });
   want('L12', off === 0, `with zeros laid ${off} lines are not the ones without the word`);

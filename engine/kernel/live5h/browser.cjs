@@ -60,8 +60,9 @@ const SIZES = { phone: { width: 390, height: 844 }, desk: { width: 1280, height:
     await p.click('[data-pace="1"]'); console.log('      ' + await words(p));
     if (name === 'phone') await shot(p, 'phone_real.png');
     await p.evaluate(() => { document.querySelector('[data-water=own]').click(); const s = document.getElementById('sl-temp'); s.value = s.min; s.dispatchEvent(new Event('input')); }); await p.click('[data-pace="20"]');
+    // a water that is all ice already can make no more: there the ice must stay, through the same 40 s
     const ice0 = FREEZES ? n.own.ice : 0.005; n = await until(p, (q) => q.own.ice > ice0 + 0.005, 40000);
-    say(n.own.ice > ice0 && n.own.off === 0, `${name}: the top at the slider's coldest, ${OWN.tlo} K, at ${n.own.time.toFixed(0)} s: the kernel's own ${(100 * n.own.ice).toFixed(1)}% ice, ${n.own.off} reads off its sheet`);
+    say((ice0 > 0.995 ? n.own.ice > 0.995 : n.own.ice > ice0) && n.own.off === 0, `${name}: the top at the slider's coldest, ${OWN.tlo} K, at ${n.own.time.toFixed(0)} s: the kernel's own ${(100 * n.own.ice).toFixed(1)}% ice, ${n.own.off} reads off its sheet`);
     const pools = n.own.pools; await p.click('[data-scene=boil]');
     n = await until(p, (q) => q.own.pools > pools && q.own.time > 125 && q.real.time > 125, 60000);
     say(n.real.vapour > 0.001 && n.own.vapour > 0.0005, `${name}: boil, at ${n.own.time.toFixed(0)} s: steam ${(100 * n.real.vapour).toFixed(2)}% of real water, ${(100 * n.own.vapour).toFixed(2)}% of the kernel's own`);

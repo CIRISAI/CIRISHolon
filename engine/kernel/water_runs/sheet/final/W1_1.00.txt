@@ -1,1 +1,2 @@
 W1:1.00: 14b40000 is the book's page, record 7 the law's; T0 610 K, scale 1
+W1:1.00 350.0 K: the walls 64.856 ± 5.338, the molecules 74.798 ± 9.888 MPa: a bar is missed, 40 ps more

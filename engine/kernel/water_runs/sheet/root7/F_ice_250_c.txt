@@ -1,0 +1,2 @@
+F:ice:250:c: 600 molecules of ice at 250.0 K on the classical walk: V_s - V 3.9561 ± 0.0058 kJ/mol a molecule, the count's own part 0.3888 ± 0.0005; four neighbours 0.939
+F:ice:250:c: 16000 steps of 5 fs, 38.52 ms of processor a step

@@ -1782,10 +1782,10 @@ of its pairs and its triples, which S4r forms, miss −0.036 ± 0.021 kJ/mol a m
 doubt is 0.058. The places stand still in both readings, and no term of law 7 takes what is missed.
 The neighbours' own arms grow too, and S4s lets all of them answer together and counts what two share once
 (`engine/kernel/S4S_RESULTS.md`), built from its brief with no stake (`engine/kernel/briefs/SHARED.md`). The shared
-answer is −0.256 ± 0.016 kJ/mol a molecule of ice at 240 K and −0.151 ± 0.023 of the liquid at 300 K, and the pull of a
-molecule's own turning adds −0.277 ± 0.009 and −0.180 ± 0.017. One line lays them and the level on the words of pairs
-and triples, and no walk takes these words. The two numbers of the neighbours' quiver are owed from solves at eight
-places. The work stands on the branch `claude/water-runs-46`.
+answer is −0.261 ± 0.016 kJ/mol a molecule of ice at 240 K and −0.155 ± 0.024 of the liquid at 300 K, and the pull of
+a molecule's own turning adds −0.281 ± 0.009 and −0.183 ± 0.017. The neighbours' own quiver adds −0.036 ± 0.002 and
+−0.024 ± 0.004. One line lays them and the level on the words of pairs and triples, and no walk takes these words. The
+work stands on the branch `claude/water-runs-46`.
 The kernel reads the electrons' lag behind the moving nuclei from the mean field at two places a step apart (S4g,
 `engine/kernel/S4G_RESULTS.md`), built from its brief with no stake (`engine/kernel/briefs/LAG.md`). A lone water of
 the liquid's shape costs 7.0874 kJ/mol by it. On law 7's walked places it binds the liquid by 0.119 ± 0.005 kJ/mol a

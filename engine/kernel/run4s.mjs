@@ -273,8 +273,8 @@ async function quiver() {
     const s2 = slopes(sums[0]), s3 = give(sums[1][1]) / give(sums[1][0]), to = d / V.SPREAD.v;
     read.push([s2 * to, s3 * to]);
     console.log(`place ${p}, ${places[p].name}, d ${d.toFixed(4)} bohr: of the pairs' slopes ${f3(s2)}, of their `
-      + `curves ${f3(curves(sums[0]))}; of the triples' slopes ${f3(slopes(sums[1]))}, curves ${f3(curves(sums[1]))}, `
-      + `both ${f3(s3)}; r2 ${f3(s2 * to)}, r3 ${f3(s3 * to)}`);
+      + `curves ${f3(curves(sums[0]))}; of the triples' slopes ${f3(slopes(sums[1]))}, curves `
+      + `${f3(curves(sums[1]))}, both ${f3(s3)}; r2 ${f3(s2 * to)}, r3 ${f3(s3 * to)}`);
   }
   ['r2', 'r3'].forEach((n, k) => { const v = read.map((x) => x[k]); if (v.length > 1) console.log(`${n} = `
     + `${R.mean(v).toFixed(4)} ± ${V.sem(v).toFixed(4)} a bohr, ${v.length} places`); });

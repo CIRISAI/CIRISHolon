@@ -14,9 +14,9 @@ export const TNUM4 = 0x13CC0000, TWRK4 = 0x13CC1000, RECORD = 208, DIGEST = 200,
 export const FRAMES = ['ice240', 'liq300'], PHASE = { ice240: 'ice at 240 K', liq300: 'the liquid at 300 K' };
 export const SPREADS = [-0.015, 0.0, 0.015];     // the logarithm of the lengths' factor, a third of the volume's
 export const TURN = 3.40;                        // kJ/mol a bohr, B6's one number
-// the neighbours' own spread (B3): the pairs' number and the triples', 1 / bohr, 0 until the eight places' solves are
-// read, and an arm's mean square about its mean, bohr squared
-export const SPREAD = { r2: 0.0, r3: 0.0, v: 0.131 * 0.131 };
+// the neighbours' own spread (B3): the pairs' number and the triples', 1 / bohr, the means of six places,
+// `run4s.mjs spread`, and an arm's mean square about its mean, bohr squared
+export const SPREAD = { r2: 0.3301, r3: 0.6389, v: 0.131 * 0.131 };
 export const ENDS = { ice240: 3.61, liq300: 3.23 };   // on trial, of each phase's own walk
 export const BOHR = 0.529177210903, NEAR = 14.0;
 

@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "kernel.arms_shared",
   "name": "what a water and its neighbours add when all of their arms answer each other, counted once, in the kernel",
-  "plain": "A water's arms grow when its neighbours pull them, and a longer arm pulls harder. S4m lets a water answer all of its neighbours at once with their own arms at rest. S4s solves how the sixteen nearest pull it with their arms as long as they stand, at 24 molecules of law 7's kept frames, each at two volumes, by 3,792 units of second order. The water answers that too, and half of what two waters would both count comes off. The shared answer is −0.256 ± 0.016 kJ/mol a molecule of ice at 240 K and −0.151 ± 0.023 of the liquid at 300 K. The pull of a molecule's own turning adds −0.277 ± 0.009 and −0.180 ± 0.017. One line of a constant and three numbers lays the level, the shared answer and the turning on the words of pairs and triples. It leaves 0.0473 kJ/mol rms of the last two at the 48 places. The quiver of the neighbours' arms has its own term, whose two numbers are 0 in this record. No walk takes these words.",
+  "plain": "A water's arms grow when its neighbours pull them, and a longer arm pulls harder. S4m lets a water answer all of its neighbours at once with their own arms at rest. S4s solves how the sixteen nearest pull it with their arms as long as they stand, at 24 molecules of law 7's kept frames, each at two volumes, by 3,792 units of second order. The water answers that too, and half of what two waters would both count comes off. The shared answer is −0.261 ± 0.016 kJ/mol a molecule of ice at 240 K and −0.155 ± 0.024 of the liquid at 300 K. The pull of a molecule's own turning adds −0.281 ± 0.009 and −0.183 ± 0.017. The quiver of the neighbours' arms adds −0.036 ± 0.002 and −0.024 ± 0.004. One line of a constant and three numbers lays the level and the three on the words of pairs and triples. It leaves 0.0519 kJ/mol rms of the three at the 48 places. No walk takes these words.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -34,11 +34,11 @@
     },
     {
       "path": "engine/kernel/S4S_RESULTS.md",
-      "quote": "The spread's two numbers are 0 in this record."
+      "quote": "One number serves both phases."
     },
     {
       "path": "engine/kernel/S4S_RESULTS.md",
-      "quote": "The level's own line leaves 0.187 kJ/mol rms of its 1,248 rows, +0.040 in the mean of ice and −0.037 in the mean of the liquid."
+      "quote": "One line for both phases so lays the two levels 0.061 kJ/mol apart from where they stand, and 0.080 on the classical frames."
     },
     {
       "path": "engine/kernel/S4S_RESULTS.md",
@@ -368,7 +368,7 @@
       }
     }
   ],
-  "regime": "S4s on kernel_s4s.wasm, S4m's module with the memory's map forked and two fragments more: law 7's kept frames, ice at 240 K and the liquid at 300 K, 12 molecules of each at lengths scaled by e^−0.015 and e^+0.015; second order in aug-cc-pVDZ; the sixteen nearest, and two of them where one is under 6.8 bohr; the neighbours' arms as long as the formed pull holds them; the answer is the lowest of twenty of the lone water's states after ten sweeps of turns; the turning's slope 3.40 kJ/mol a bohr; the spread's two numbers 0; the level's list 1,248 molecules at three volumes; binary64, one operation at a time; the gate's run of 2026-12-28 on x86-64 Linux.",
+  "regime": "S4s on kernel_s4s.wasm, S4m's module with the memory's map forked and two fragments more: law 7's kept frames, ice at 240 K and the liquid at 300 K, 12 molecules of each at lengths scaled by e^−0.015 and e^+0.015; second order in aug-cc-pVDZ; the sixteen nearest, and two of them where one is under 6.8 bohr; the neighbours' arms as long as the formed pull holds them; the answer is the lowest of twenty of the lone water's states after ten sweeps of turns; the turning's slope 3.40 kJ/mol a bohr; the spread's two numbers 0.3301 and 0.6389 a bohr, the means of six places; the level's list 608 molecules of the spread walk's frames under law 7, each at three volumes; binary64, one operation at a time; the gate's run of 2026-12-28 on x86-64 Linux.",
   "certificates": [
     {
       "kind": "bound",
@@ -387,7 +387,7 @@
           "path": "engine/kernel/S4S_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "fe58df7c926986a21b55198824a581012ebb96bd2c3a4d93c0347700e66ad697"
+            "value": "63198add8d502b02885908d9a40815bc7f1080093559ffa43f8fbafc745843c1"
           },
           "quote": "six states, 48 places by the record's spread and by a laid one, the line, the record, a molecule's 127 calls and 22 rows are the referee's by bits; M0 green"
         },
@@ -413,7 +413,7 @@
           "path": "engine/kernel/S4S_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "fe58df7c926986a21b55198824a581012ebb96bd2c3a4d93c0347700e66ad697"
+            "value": "63198add8d502b02885908d9a40815bc7f1080093559ffa43f8fbafc745843c1"
           },
           "quote": "200 pulls: a growth 1.7e-11 off the slope of the answer; no answer off S4m's bits"
         },
@@ -439,7 +439,7 @@
           "path": "engine/kernel/S4S_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "fe58df7c926986a21b55198824a581012ebb96bd2c3a4d93c0347700e66ad697"
+            "value": "63198add8d502b02885908d9a40815bc7f1080093559ffa43f8fbafc745843c1"
           },
           "quote": "200 drawn sets of linear arms: the joint energy 8.7e-19 off; equal arms by the ratio 8.7e-19 off"
         },
@@ -465,7 +465,7 @@
           "path": "engine/kernel/S4S_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "fe58df7c926986a21b55198824a581012ebb96bd2c3a4d93c0347700e66ad697"
+            "value": "63198add8d502b02885908d9a40815bc7f1080093559ffa43f8fbafc745843c1"
           },
           "quote": "e 0.101 at the most; the ratio 5.8e-3 kJ/mol off the pull stretched by hand"
         },
@@ -482,7 +482,7 @@
         "reader": "other_cut"
       },
       "bound": {
-        "value": 0.0017,
+        "value": 0.0018,
         "unit": "absolute"
       },
       "basis": "realised",
@@ -491,9 +491,9 @@
           "path": "engine/kernel/S4S_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "fe58df7c926986a21b55198824a581012ebb96bd2c3a4d93c0347700e66ad697"
+            "value": "63198add8d502b02885908d9a40815bc7f1080093559ffa43f8fbafc745843c1"
           },
-          "quote": "3,792 units stand; the other cut moves a mean by 0.0017 kJ/mol; the first pass 0.0045 off the trial's and its slope 0.054"
+          "quote": "3,792 units stand; the other cut moves a mean by 0.0018 kJ/mol; the first pass 0.0014 off the trial's and its slope 0.023"
         },
         {
           "gate": "the kernel, S4s: the committed kernel_s4s.wasm meets the referee's pins (pins4s.sha256; S4s 8 of 8 gates, the cost a quiet-machine run)"
@@ -508,7 +508,7 @@
         "reader": "places_left"
       },
       "bound": {
-        "value": 0.0473,
+        "value": 0.0519,
         "unit": "absolute"
       },
       "basis": "realised",
@@ -517,9 +517,9 @@
           "path": "engine/kernel/S4S_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "fe58df7c926986a21b55198824a581012ebb96bd2c3a4d93c0347700e66ad697"
+            "value": "63198add8d502b02885908d9a40815bc7f1080093559ffa43f8fbafc745843c1"
           },
-          "quote": "0.0473 kJ/mol rms is left of the 48 places and 0.0029 of a phase's mean; F at either end moves a mean by 0.0173"
+          "quote": "0.0519 kJ/mol rms is left of the 48 places and 0.0001 of a phase's mean; F at either end moves a mean by 0.0175"
         },
         {
           "gate": "the kernel, S4s: the committed kernel_s4s.wasm meets the referee's pins (pins4s.sha256; S4s 8 of 8 gates, the cost a quiet-machine run)"
@@ -534,7 +534,7 @@
         "reader": "own_molecules"
       },
       "bound": {
-        "value": 1.1e-12,
+        "value": 9.4e-13,
         "unit": "absolute"
       },
       "basis": "realised",
@@ -543,9 +543,9 @@
           "path": "engine/kernel/S4S_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "fe58df7c926986a21b55198824a581012ebb96bd2c3a4d93c0347700e66ad697"
+            "value": "63198add8d502b02885908d9a40815bc7f1080093559ffa43f8fbafc745843c1"
           },
-          "quote": "2,300 rows of 24 waters: 1.1e-12 kJ/mol off the line on their molecules; 1,522 rows by 0, 1, 1, 1 are S4r's words by bits"
+          "quote": "2,300 rows of 24 waters: 9.4e-13 kJ/mol off the line on their molecules; 1,522 rows by 0, 1, 1, 1 are S4r's words by bits"
         },
         {
           "gate": "the kernel, S4s: the committed kernel_s4s.wasm meets the referee's pins (pins4s.sha256; S4s 8 of 8 gates, the cost a quiet-machine run)"
@@ -563,7 +563,7 @@
           "path": "engine/kernel/S4S_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "fe58df7c926986a21b55198824a581012ebb96bd2c3a4d93c0347700e66ad697"
+            "value": "63198add8d502b02885908d9a40815bc7f1080093559ffa43f8fbafc745843c1"
           },
           "quote": "**Planted faults**, `node plants4s.mjs`: 13 of 13 caught."
         }
@@ -572,79 +572,78 @@
   ],
   "parameters": {
     "ice_shared_answer": {
-      "value": -0.256,
+      "value": -0.261,
       "unit": "kJ/mol a molecule",
       "source": {
         "path": "engine/kernel/S4S_RESULTS.md",
-        "quote": "| **the shared answer at its end** | **−0.256 ± 0.016** | **−0.151 ± 0.023** |"
+        "quote": "| **the shared answer at its end** | **−0.261 ± 0.016** | **−0.155 ± 0.024** |"
       }
     },
     "liquid_shared_answer": {
-      "value": -0.151,
+      "value": -0.155,
       "unit": "kJ/mol a molecule",
       "source": {
         "path": "engine/kernel/S4S_RESULTS.md",
-        "quote": "| **the shared answer at its end** | **−0.256 ± 0.016** | **−0.151 ± 0.023** |"
+        "quote": "| **the shared answer at its end** | **−0.261 ± 0.016** | **−0.155 ± 0.024** |"
       }
     },
     "ice_turning": {
-      "value": -0.277,
+      "value": -0.281,
       "unit": "kJ/mol a molecule",
       "source": {
         "path": "engine/kernel/S4S_RESULTS.md",
-        "quote": "| **what the turning adds** | **−0.277 ± 0.009** | **−0.180 ± 0.017** |"
+        "quote": "| **what the turning adds** | **−0.281 ± 0.009** | **−0.183 ± 0.017** |"
       }
     },
     "liquid_turning": {
-      "value": -0.18,
+      "value": -0.183,
       "unit": "kJ/mol a molecule",
       "source": {
         "path": "engine/kernel/S4S_RESULTS.md",
-        "quote": "| **what the turning adds** | **−0.277 ± 0.009** | **−0.180 ± 0.017** |"
+        "quote": "| **what the turning adds** | **−0.281 ± 0.009** | **−0.183 ± 0.017** |"
       }
     },
     "line_constant": {
-      "value": -0.1787,
+      "value": -0.2483,
       "unit": "kJ/mol a molecule",
       "source": {
         "path": "engine/kernel/S4S_RESULTS.md",
-        "quote": "| **the line** | **−0.1787** | **0.5631** | **1.6209** | **1.5578** |"
+        "quote": "| **the line** | **−0.2483** | **0.5395** | **1.6222** | **1.5394** |"
       }
     },
     "line_pairs": {
-      "value": 0.5631,
+      "value": 0.5395,
       "unit": "relative",
       "source": {
         "path": "engine/kernel/S4S_RESULTS.md",
-        "quote": "| **the line** | **−0.1787** | **0.5631** | **1.6209** | **1.5578** |"
+        "quote": "| **the line** | **−0.2483** | **0.5395** | **1.6222** | **1.5394** |"
       }
     },
     "line_triples_of_two_pulls": {
-      "value": 1.6209,
+      "value": 1.6222,
       "unit": "relative",
       "source": {
         "path": "engine/kernel/S4S_RESULTS.md",
-        "quote": "| **the line** | **−0.1787** | **0.5631** | **1.6209** | **1.5578** |"
+        "quote": "| **the line** | **−0.2483** | **0.5395** | **1.6222** | **1.5394** |"
       }
     },
     "line_triples_own": {
-      "value": 1.5578,
+      "value": 1.5394,
       "unit": "relative",
       "source": {
         "path": "engine/kernel/S4S_RESULTS.md",
-        "quote": "| **the line** | **−0.1787** | **0.5631** | **1.6209** | **1.5578** |"
+        "quote": "| **the line** | **−0.2483** | **0.5395** | **1.6222** | **1.5394** |"
       }
     }
   },
   "not_claimed": [
     "A term of law 7: its rows hold S4r's words, and no walk takes these.",
-    "The neighbours' spread: its two numbers are 0 in this record.",
+    "A number of the neighbours' spread for each phase: r2 reads 0.43 and 0.45 a bohr at the two places of ice and 0.21 to 0.35 at the four of the liquid, and the record holds the mean of the six.",
     "What four waters add to the added pull past their triples, and arms that walk.",
-    "The level of either phase from one line: the level's own line leaves +0.040 kJ/mol a molecule in the mean of ice and −0.037 in the liquid's.",
+    "The level of either phase from one line: at their own volume the level's own line leaves 0.029 kJ/mol a molecule in the mean of ice and −0.032 in the liquid's.",
     "A planted fault in the hosts' own lines: every fault is in the module's text."
   ],
   "owed": [
-    "The neighbours' spread: its two numbers, from the solves of eight places.",
     "A walk of law 7 with these words, ice at 240 K and the liquid at 300 K."
   ]
 }

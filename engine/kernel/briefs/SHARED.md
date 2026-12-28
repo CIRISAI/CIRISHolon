@@ -149,10 +149,10 @@ two words exchanged; the added pull at rest not taken off; the half of the sprea
 ## 6. First measurements
 | number | on trial | as the build reads it |
 |---|---|---|
-| FQ1 the shared answer at its end, ice and the liquid; slopes in ln V | −0.26, −0.15; 1.32, 0.71 | −0.256 ± 0.016, −0.151 ± 0.023; 1.25, 0.65 |
-| FQ2 the turning's | −0.240, −0.173; 0.42, 0.24 | −0.277 ± 0.009, −0.180 ± 0.017; 0.50, 0.24; ice misses by 0.037 |
-| FQ3 the line: 1, pairs, triples of two pulls, own | −0.21, 0.572, 1.538, 1.515 | −0.179, 0.563, 1.621, 1.558, the spread at 0 |
-| FQ4 the rms change of the arms' word, pairs and triples of law 7's file | none | 0.179 and 0.182 kJ/mol rms |
+| FQ1 the shared answer at its end, ice and the liquid; slopes in ln V | −0.26, −0.15; 1.32, 0.71 | −0.261 ± 0.016, −0.155 ± 0.024; 1.28, 0.67 |
+| FQ2 the turning's | −0.240, −0.173; 0.42, 0.24 | −0.281 ± 0.009, −0.183 ± 0.017; 0.52, 0.25; ice misses by 0.041 |
+| FQ3 the line: 1, pairs, triples of two pulls, own | −0.21, 0.572, 1.538, 1.515 | −0.248, 0.540, 1.622, 1.539 |
+| FQ4 the rms change of the arms' word, pairs and triples of law 7's file | none | 0.189 and 0.178 kJ/mol rms |
 | FQ5 a unit of one and of two neighbours, s of a processor | 12.5, 37 | 12.8, 36.3 |
 
 A missed row of part 6 is told as a miss, and no bar of part 5 moves after it is read.

@@ -1,0 +1,4 @@
+W4:warm: 14b40000 is the book's page, record 7 the law's; T0 610 K, scale 1
+W4:warm 250.0 K: the cells inside 7.8971 ± 0.0138 Å apart at 249.5 K
+W4:warm 265.0 K: the cells inside 7.8965 ± 0.0046 Å apart at 264.4 K
+W4:warm: 600 molecules, 20800 steps, 68.46 ms of processor a step, 275 K at the end

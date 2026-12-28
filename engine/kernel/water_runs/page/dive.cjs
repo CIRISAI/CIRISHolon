@@ -13,7 +13,7 @@
 const path = require('path'), { chromium } = require('playwright');
 const [, , url, dir] = process.argv, opt = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
 if (!url || !dir) { console.log('usage: node dive.cjs URL DIR [--only own,real] [--part water]'); process.exit(2); }
-const only = opt('--only', 'own,real').split(','), part = opt('--part', 'water'), scene = opt('--scene', ''), sizes = opt('--sizes', 'phone,wide').split(','), tag = scene ? `_${scene}` : '';
+const only = opt('--only', 'own,real').split(','), part = opt('--part', 'water'), scene = opt('--scene', ''), sizes = opt('--sizes', 'phone,wide').split(','), tag = scene ? `_${scene}` : part !== 'water' ? `_${part}` : '';
 let red = 0; const say = (ok, ...a) => { if (!ok) red++; console.log(ok ? 'green' : 'RED  ', ...a); };
 const hold = () => { window.__draw = false; const p = WebGL2RenderingContext.prototype, d = p.drawArrays; p.drawArrays = function (...a) { if (window.__draw) d.apply(this, a); }; };
 const SIZES = { phone: { width: 390, height: 844 }, wide: { width: 1280, height: 900 } };

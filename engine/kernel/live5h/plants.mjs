@@ -56,6 +56,7 @@ const PLANTS = [
   ["steam too thin for the module's box is called the kernel's", () => edit(`${D}/index.html`, 'if (r && r.ok) return { ok: true, own: true };', 'if (r) return { ok: true, own: true };'), 7],
   ["a number of the air's law is changed", () => edit(`${D}/air-law.js`, '"damping":2.2', '"damping":2.25'), 7],
   ["the page does not hand the air's molecules their law", () => edit(`${D}/cube-molecules.js`, 'air: AIR }', 'air: null }'), 7],
+  ["the boxes are laid by another sheet's weight of the liquid", () => { const p = path.join(tmp, D, 'cube-own.js'), s = fs.readFileSync(p, 'utf8'); fs.writeFileSync(p, s.replace(/("water":\[\[\d+,)[\d.]+/, '$1985.5')); }, 7],
   ["the box's energy takes the motion half a step late", () => edit(`${D}/cube-own.js`, 'return this.K.X.o_level();', 'return this.K.X.m_energy();'), 7],
   ["the page does not say whose the air is", () => edit(`${D}/index.html`, 'under it. ${airSays}`;', 'under it.`;'), 7],
   ["the page shows states wider than the module's box", () => edit(`${D}/cube-own.js`, 'rhoLo: 13.1, rhoHi: 100', 'rhoLo: 8, rhoHi: 100'), 7],

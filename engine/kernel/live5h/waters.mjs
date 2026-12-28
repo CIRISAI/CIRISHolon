@@ -56,6 +56,22 @@ function sideOf(b) {
   if (X.p_tp(300, p) >= 0 && X.p_phase(0) === 1) { out.liquid = 1 / X.p_out(2); const a = X.p_tp(305, p) >= 0 ? X.p_tph() : NaN, c = X.p_tp(295, p) >= 0 ? X.p_tph() : NaN; if (a > c) out.warm = (a - c) / 10; }
   return out;
 }
+// the own water's weights, kg/m³, that its molecules in the zoom are laid by (docs/water-cube/cube-own.js, SHEET, and
+// cube-molecules.js, RANGES.ownSteam, both written by water_runs/page/set_law.mjs):
+//   ice      [K, weight] at 1 atm, at 205 and 230 K and where it melts;  heavy: at 205 K under the page's most air
+//   water    beside its steam (at 1 atm where it does not boil), and pressed, under the page's most air
+//   steam    beside its liquid, up to the lightest that the kernel's box holds (13.1), and 5% over it: what the model is run at
+function statesOf(b, ptop, tc) {
+  const X = new WebAssembly.Instance(reader, {}).exports, atm = 101325; new Uint8Array(X.memory.buffer).set(b, X.p_base()); X.p_boot(b.length);
+  const at = (T, p, phase) => { if (X.p_tp(T, p) < 0 || X.p_phase(0) !== phase) throw new Error(`the sheet has no ${phase === 2 ? 'ice' : 'liquid'} at ${T} K and ${p} Pa`); return Number((1 / X.p_out(2)).toFixed(1)); };
+  X.p_lens(atm, 1); const melt = X.p_out(0); X.p_lens(atm, 0); const boil = X.p_out(0);
+  const beside = (T) => { let a = Math.log(700), c = Math.log(2e7); for (let i = 0; i < 60; i++) { const m = (a + c) / 2; if (X.p_lens(Math.exp(m), 0) < 0) throw new Error(`no line at ${Math.exp(m)} Pa`); if (X.p_out(0) < T) a = m; else c = m; } X.p_lens(Math.exp(c), 0); return [Math.exp(c), 1 / Math.max(X.p_out(8), X.p_out(9))]; };
+  const cold = Math.round(melt - 2.5), water = [[cold, at(melt + 1, atm, 1)]]; for (const T of [300, 414, 450, 473, 523, 565]) { if (T > tc - 40) throw new Error(`the liquid at ${T} K stands too near the critical point`); water.push([T, at(T, T > boil ? 1.02 * beside(T)[0] : atm, 1)]); }
+  const steam = [], low = Math.ceil((melt + 25) / 25) * 25; let T = low; for (; ; T += 25) { const r = beside(T)[1]; if (r > 13.1) break; steam.push([T, r]); }
+  let lo = T - 25, hi = T; while (hi - lo > 0.5) { const m = (lo + hi) / 2; if (beside(m)[1] > 13.1) hi = m; else lo = m; } steam.push([Math.ceil(hi), 13.1]);
+  { const [[Ta, a], [Tb, c]] = steam, q = Math.log(c / a) / (1 / Ta - 1 / Tb); for (let t = low - 25; t >= 250; t -= 25) steam.unshift([t, a * Math.exp(q * (1 / Ta - 1 / t))]); }
+  return { ice: [[205, at(205, atm, 2)], [230, at(230, atm, 2)], [Number((melt - 0.2).toFixed(1)), at(melt - 0.2, atm, 2)]], heavy: at(205, ptop, 2), water, pressed: [260, 300, 450].map((t) => [t, at(Math.max(t, melt + 1), ptop, 1)]), steam: steam.map(([t, r]) => [t, Number((1.05 * r).toPrecision(3))]) };
+}
 // real water, from the site's page as it stands
 function realOf(dir) {
   const text = readFileSync(join(dir, 'walk-engine.js'), 'utf8'), b = readFileSync(join(dir, 'sheet5.bin')), [lo, hi, top] = spanOf(b);
@@ -76,7 +92,7 @@ function ownOf(text, b, ptopPage) {
   if (pc.unit !== 'MPa' || pt.unit !== 'MPa' || r3.unit !== 'g/cm3' || six.length !== 6) throw new Error('sheet5v.json is of another shape');
   return { name: "the kernel's own water", law: j.law, six, guards: [hi - 20, lo + (near ? 1 : 8)], tlo: lo + (near ? 0 : 5), thi: hi - 110, ptop: Math.min(ptopPage, top - 3e7), faceRate: FACE_RATE,
     crit: [tc.value, 1e6 * pc.value], melt: tm.value, boil: tb.value, triple: [tt.value, 1e6 * pt.value], rho300: [1000 * r3.value, 1000 * r3.error],
-    errors: { crit: [tc.error, 1e6 * pc.error], melt: tm.error, boil: tb.error }, heats: [six[0], six[1], six[3], six[4]], side: sideOf(b),
+    errors: { crit: [tc.error, 1e6 * pc.error], melt: tm.error, boil: tb.error }, heats: [six[0], six[1], six[3], six[4]], side: sideOf(b), states: statesOf(b, Math.min(ptopPage, top - 3e7), tc.value),
     sheet: { file: 'sheet5v.bin', bytes: b.length, sha256: sha(b), span: [lo, hi, top] } };
 }
 // both waters, and the text of waters.js. site: the page's folder; json: the text of the own water's sheet5v.json;

@@ -1226,7 +1226,7 @@
       const what = mol.src ? kindName(mol.kind, mol.src) : "", fluid = !!mol.src && isFluid(mol.kind, mol.src.T), fluidAt = !!zoom.src && isFluid(zoom.part, zoom.src.T);
       $("z-size").textContent = `${wide} wide`; rulerDot.style.left = rulerAt(wm[0]) + "%";
       const shown = cellsOn && zoom.rate > 0 ? zoom.rate * Z.tickSeconds(f, law) : 0, ps = molOn ? H.read.rate : 0;
-      $("z-eng").textContent = molOn && fade[3] > 0.5 ? `${H.info.molecules} molecules of ${what} · moved by ${H.info.own ? "the kernel" : "a model"}`
+      $("z-eng").textContent = molOn && fade[3] > 0.5 ? `${H.info.molecules} molecules of ${what} · moved by ${H.info.own ? "the kernel" : mol.kind === "air" && AIR_SOLVED ? "a law on trial" : "a model"}`
         : cellsOn ? `The kernel's heat clock · level ${f} · cells ${Z.lengthText(Z.edge(f))} wide`
         : `The cube's own engine · cells ${c.dx ? c.dx.toFixed(0) : "—"} m wide`;
       $("z-time").textContent = molOn ? (state.paused ? "Paused" : ps > 0 ? `One second shows ${ps.toFixed(ps < 1 ? 2 : 1)} picoseconds` : "One second shows under a picosecond")

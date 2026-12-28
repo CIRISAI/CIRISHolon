@@ -286,13 +286,25 @@ run, and it stays a gas (`model_steam.mjs`, `model_steam.txt`).
 `waters.js`. "Side by side, under 1 atm" has 8 rows, both columns read by the kernel's reader from the two sheets
 (`live5h/waters.mjs`, `side`). Surface tension is out: neither sheet holds it.
 
-## 9. A place for the air's law (task 3): built, waits for the numbers
+## 9. The air by a law solved from the electrons (task 3): built, green
 
-`node air.mjs --lay DIR` takes the six pairs' files and `virials.json`, runs the two tests and writes `air-law.js`. Until
-then the page names the published model. `node air.mjs --try` runs both tests on made-up numbers: the energy of dry air
-at 100 atm moves by 0.10 J/mol a molecule in 2 ps (bar 2), a push is the energy's slope within 1.6e-8 kJ/mol/angstrom,
-the second virial of a single push is the plain integral's, and four planted faults are caught. **These stand to be
-replaced by the exact text of the function:** the damping, the order of the five sites, the unit of the charge terms.
+`air_laws.json` of the leading session (sha256 8f9862a7...feb41) is laid by `node air.mjs --lay FILE` into
+`docs/water-cube/air-law.js`. Two molecules of the air push each other by its sums, cut as whole molecules by the distance
+of their middles: full to 12 angstrom, let go smoothly to 15. The push is the slope of the same tables as the energy. Two
+middles start at least 4.2 angstrom apart, and the engine stops where two atoms come nearer than 2.
+
+| read (`air.mjs`; W8 of `smoke-waters.mjs`) | bar | reading |
+|---|---|---|
+| the 72 places sent, by the page's function | 1e-9 kJ/mol | 3.6e-12 |
+| the same by the engine's tables | 1e-5 | 4.2e-8 |
+| second virials of the six pairs, classical, at three heats | 0.05 cm³/mol | at most 0.005 |
+| dry air, 100 atm, 300 K, bath off, 2 ps: the energy | 2 J/mol a molecule | 0.054 |
+| a push against the energy's slope | 1e-5 kJ/mol/angstrom | 2.1e-7 |
+| 10 states, 208 to 640 K, 0.001 to 100 atm (`air_runs.txt`) | a gas; heat within 2% | all; within 0.4% |
+
+Six planted faults, all caught (`node air.mjs --plants`), and two more in `plants.mjs`. The page says: solved by the
+kernel's method in an outside program, pyscf; on trial; no part of the kernel solves them yet; what water vapour does to
+air is not in them, and water among the air stays the published model.
 
 ## 10. The faults planted, and the run of the whole
 
@@ -314,6 +326,6 @@ replaced by the exact text of the function:** the damping, the order of the five
 
 ## Not done
 
-- **The final law's sheet**, and **the air's law**: both wait for their files.
+- **The final law's sheet** waits for its files.
 - **The older planted faults are not in `lay.sh`.** They take an hour of processor; a new sheet changes no file they read.
 - Nothing is on the site, and nothing is on `main`.

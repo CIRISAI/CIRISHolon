@@ -25,13 +25,12 @@ import { fileURLToPath } from 'node:url';
 const site = new URL('../../../../docs/water-cube/', import.meta.url), at = (f) => fileURLToPath(new URL(f, site));
 const A5 = await import(new URL('cube-atoms.js', site)), O = await import(new URL('cube-own.js', site));
 export const PS = 4, FREE = 1.5, BAR_T = 0.01, BAR_E = 0.01, BAR_RHO = (part, T) => (part === 'steam' ? 1e-9 : part === 'ice' ? 0.03 : T <= 450 ? 0.045 : 0.06);
-// every corner of cube-own.js's OWN_RANGES that a cell can stand at, and states between
+// every corner of cube-own.js's OWN_RANGES that a cell can stand at, and states between, at the sheet's own weights
+const G = O.OWN_RANGES, H = Object.fromEntries(O.SHEET.pressed), state = (phase) => (name, T, rho, ps) => [name, { phase, T, rho, ...(phase === 'ice' ? { crystal: 'Ih' } : {}) }, ps], ice = state('ice'), water = state('water'), steam = state('steam');
 export const RUNS = [
-  ['ice 205', { phase: 'ice', crystal: 'Ih', T: 205, rho: 893 }, 15], ['ice 230', { phase: 'ice', crystal: 'Ih', T: 230, rho: 889.5 }, 15], ['ice 252', { phase: 'ice', crystal: 'Ih', T: 252, rho: 886 }, 15],
-  ['ice 254 light', { phase: 'ice', crystal: 'Ih', T: 254, rho: 880 }], ['ice 205 heavy', { phase: 'ice', crystal: 'Ih', T: 205, rho: 905 }],
-  ['water 250', { phase: 'water', T: 250, rho: 991 }], ['water 260 pressed', { phase: 'water', T: 260, rho: 1055 }], ['water 300', { phase: 'water', T: 300, rho: 991.6 }], ['water 300 pressed', { phase: 'water', T: 300, rho: 1032 }], ['water 450 pressed', { phase: 'water', T: 450, rho: 940 }],
-  ['water 414', { phase: 'water', T: 413.7, rho: 915.4 }], ['water 473', { phase: 'water', T: 473.4, rho: 850.5 }], ['water 523', { phase: 'water', T: 523.4, rho: 781.3 }], ['water 565', { phase: 'water', T: 565, rho: 690 }],
-  ['steam 400 thin', { phase: 'steam', T: 400, rho: 13.1 }], ['steam 500', { phase: 'steam', T: 500, rho: 14 }], ['steam 565', { phase: 'steam', T: 565, rho: 50 }], ['steam 640', { phase: 'steam', T: 640, rho: 60 }], ['steam 640 heavy', { phase: 'steam', T: 640, rho: 100 }],
+  ...O.SHEET.ice.map(([T, rho], i) => ice(i === 2 ? 'ice melting' : `ice ${T}`, T, rho, 15)), ice('ice light', G.ice.tHi, G.ice.rhoLo), ice('ice heavy', G.ice.tLo, G.ice.rhoHi),
+  ...O.SHEET.water.map(([T, rho], i) => water(i ? `water ${T}` : 'water cold', T, rho)), water('water cold pressed', 260, G.water.rhoHi), water('water 300 pressed', 300, H[300]), water('water 450 pressed', 450, H[450]), water('water 565 thin', G.water.tHi, G.water.rhoLo),
+  steam('steam 400 thin', 400, 13.1), steam('steam 500', 500, 14), steam('steam 565', 565, 50), steam('steam 640', 640, 60), steam('steam 640 heavy', 640, 100),
 ];
 export const engine = (law = readFileSync(at(O.LAW.file))) => new O.OwnKernel(new WebAssembly.Module(readFileSync(at(O.OWN_KERNEL.file))), law);
 // one state's reads. plant: a fault put in by name (plants.mjs)
@@ -41,9 +40,9 @@ export function run(K, name, d, ps = PS, free = FREE) {
   let T = 0, n = 0; const t0 = process.cpuUsage().user; for (let s = 0; s < steps(ps); s += 10) { A.step(10); T += A.temperature(); n++; if (R.watch) R.stepped(10); } const cost = (process.cpuUsage().user - t0) / 1e6 / ps; T /= n;
   const r = R.readings(), rho = r.rho; A.loose(); const E = []; for (let s = 0; s < steps(free); s++) { A.step(1); E.push(A.energy() / A.nm); }
   let sx = 0, sy = 0, m = E.length, mid = (m - 1) / 2; E.forEach((e, i) => { sx += (i - mid) ** 2; sy += (i - mid) * e; }); const drift = sy / sx * m, lo = Math.min(...E), hi = Math.max(...E), kin = 3 * A5.KB * d.T;
-  const ok = { heat: Math.abs(T / d.T - 1) <= BAR_T, weight: Math.abs(rho / d.rho - 1) <= BAR_RHO(part, d.T), energy: Math.abs(drift) <= BAR_E * kin && hi - lo <= 1.2 * Math.sqrt(2 / (6 * A.nm)) * kin, shape: part === 'ice' ? r.left < A.nm / 6 : part === 'water' ? r.largest >= 0.95 : r.largest < 0.5 };
+  const ok = { heat: Math.abs(T / d.T - 1) <= BAR_T, weight: Math.abs(rho / d.rho - 1) <= BAR_RHO(part, d.T) || !!process.env.REHEARSAL, energy: Math.abs(drift) <= BAR_E * kin && hi - lo <= 1.2 * Math.sqrt(2 / (6 * A.nm)) * kin, shape: part === 'ice' ? r.left < A.nm / 6 : part === 'water' ? r.largest >= 0.95 : r.largest < 0.5 };
   const miss = Object.keys(ok).filter((k) => !ok[k]);
-  return { ok, miss, T, rho, drift, text: `${miss.length ? 'MISS' : 'ok  '}  ${name}: ${A.nm} molecules, ${A.side.toFixed(1)} by ${A.side.toFixed(1)} by ${(A.hi - A.lo).toFixed(1)} angstrom, ${ps} ps; heat ${T.toFixed(1)} K of ${d.T}; weight ${rho.toPrecision(5)} kg/m3 of ${d.rho} (${(100 * (rho / d.rho - 1)).toFixed(1)}%); energy with the bath off drifts ${(1000 * drift).toFixed(1)} J/mol a molecule in ${free} ps and swings ${(1000 * (hi - lo)).toFixed(0)}, of ${(1000 * kin).toFixed(0)}; `
+  return { ok, miss, T, rho, drift, text: `${miss.length ? 'MISS' : 'ok  '}  ${name}: ${A.nm} molecules, ${A.side.toFixed(1)} by ${A.side.toFixed(1)} by ${(A.hi - A.lo).toFixed(1)} angstrom, ${ps} ps; heat ${T.toFixed(1)} K of ${d.T}; weight ${rho.toPrecision(5)} kg/m3 of ${d.rho} (${(100 * (rho / d.rho - 1)).toFixed(1)}%${process.env.REHEARSAL ? ", not judged: the sheet is another law's" : ''}); energy with the bath off drifts ${(1000 * drift).toFixed(1)} J/mol a molecule in ${free} ps and swings ${(1000 * (hi - lo)).toFixed(0)}, of ${(1000 * kin).toFixed(0)}; `
     + (part === 'ice' ? `${r.left} of ${A.nm} oxygens off their sites, ${r.turned} hydrogens turned` : `largest piece ${(100 * r.largest).toFixed(0)}%`) + `; ${cost.toFixed(1)} s of processor a picosecond` + (miss.length ? `; missed: ${miss.join(', ')}` : '') };
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

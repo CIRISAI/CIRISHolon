@@ -8,7 +8,8 @@
 #   1. the builder: sheet5v.bin and sheet5v.json, into engine/kernel/live5h/own/ (the .bin is not kept in the tree);
 #   2. waters.mjs: docs/water-cube/waters.js and docs/water-cube/sheet5v.bin, from them;
 #      With --law, the law's record goes to the zoom's molecules too (set_law.mjs), a liquid is walked under it
-#      (make_own_liquid.mjs), and every state the page shows is run (own_runs.mjs, four side by side). RECORD.bin is
+#      (make_own_liquid.mjs), and every state the page shows is run (own_runs.mjs, and
+#      model_steam.mjs for the steam that the model stands in for), at the weights of the new sheet. RECORD.bin is
 #      the 25,376 bytes that the sheet's walks were made with. A sheet of another law without --law is red in step 3.
 #      --rehearsal lays a law beside a sheet that is not its own, to try the way; a real run never carries it;
 #   3. docs/water-cube/smoke.mjs, which runs smoke-waters.mjs;
@@ -36,8 +37,10 @@ echo "== 2. waters.js"
 if [ -n "$law" ]; then
   echo "== 2b. the zoom's molecules under the law's record"
   node "$here/set_law.mjs" "$law" $rehearsal; node "$here/make_own_liquid.mjs"
-  runs="$(mktemp -d)"; node -e 'import(process.argv[2]).then((m) => m.RUNS.forEach((r, i) => console.log(i + " " + r[0])))' list "$here/own_runs.mjs" | xargs -P 4 -I{} sh -c 'l="{}"; node "$0" --only "${l#* }" > "$1/${l%% *}.txt"' "$here/own_runs.mjs" "$runs" || true
-  node "$here/own_runs.mjs" --join "$runs"/*.txt
+  # each program lists its states, and four are walked side by side
+  states() { runs="$(mktemp -d)"; node -e 'import(process.argv[2]).then((m) => m[process.argv[3]].forEach((r, i) => console.log(String(i).padStart(2, "0") + " " + (Array.isArray(r) ? r[0] : r))))' list "$here/$1" "$2" | xargs -P 4 -I{} sh -c 'l="{}"; node "$0" --only "${l#* }" > "$1/${l%% *}.txt"' "$here/$1" "$runs" || true; node "$here/$1" --join "$runs"/*.txt; }
+  states own_runs.mjs RUNS
+  states model_steam.mjs HEATS
 fi
 echo "== 3. the smoke test"
 node "$site/smoke.mjs" > "$here/shots/smoke.txt" || { grep -v '^ok' "$here/shots/smoke.txt"; exit 1; }; tail -1 "$here/shots/smoke.txt"
@@ -58,5 +61,7 @@ if [ "$browser" = 1 ]; then
   node "$here/dive.cjs" "http://127.0.0.1:$port/" "$here/shots" --scene sc --only real | tee "$here/shots/dive_sc.txt" | grep -v '^      '
   node "$here/dive.cjs" "http://127.0.0.1:$port/" "$here/shots" --scene freeze --part ice --only own | tee "$here/shots/dive_ice.txt" | grep -v '^      '
   node "$here/dive.cjs" "http://127.0.0.1:$port/" "$here/shots" --scene boil --part steam --only own | tee "$here/shots/dive_steam.txt" | grep -v '^      '
+  node "$here/dive.cjs" "http://127.0.0.1:$port/" "$here/shots" --part air --only own | tee "$here/shots/dive_air.txt" | grep -v '^      '
+  node "$here/whole.cjs" "http://127.0.0.1:$port/" "$here/shots"
 fi
 echo "== laid: $(node -e 'import("'"$site"'/waters.js").then((m) => console.log(m.default.own.law, m.default.own.sheet.sha256))')"

@@ -49,8 +49,8 @@ export const RANGES = {
   water: { tLo: 250, tHi: 620, rhoHi: 1300, line: [[250, 990], [300, 990], [373.15, 950], [450, 880], [500, 820], [585, 680], [620, 580]] },
   steam: { tLo: 208, tHi: 640, line: [[208, 1e-5], [273.16, 0.0055], [373.15, 0.65], [450, 5.2], [500, 14], [585, 58], [600, 76], [620, 112], [640, 58]] },
   // the same line for the kernel's own steam, which is heavier than real steam at one heat: 5% over its weight beside
-  // its own liquid (engine/kernel/live5h/own/sheet5v.json; the runs: engine/kernel/water_runs/page/model_steam.txt)
-  ownSteam: { line: [[250, 0.00176], [275, 0.0101], [300, 0.042], [325, 0.137], [350, 0.37], [375, 0.86], [400, 1.78], [425, 3.35], [450, 5.88], [475, 9.72], [492, 13.2], [500, 14]] },
+  // its own liquid (waters.js, own.states; set_law.mjs writes it; the runs: engine/kernel/water_runs/page/model_steam.txt)
+  ownSteam: { line: [[250,0.00195],[275,0.0104],[300,0.042],[325,0.137],[350,0.37],[375,0.858],[400,1.78],[425,3.35],[450,5.87],[475,9.72],[495,13.8]] },
   air: { tLo: 208, tHi: 640, pLo: 0.001, pHi: 100 },
   fluid: { tLo: 650, tHi: 690, rhoLo: 1, rhoHi: 1300, split: 322 },
 };
@@ -63,7 +63,8 @@ const along = (line, t, log = false) => {
     return log ? Math.exp(Math.log(y0) + Math.log(y1 / y0) * (1 / a - 1 / t) / (1 / a - 1 / b)) : y0 + (y1 - y0) * (t - a) / (b - a); }
   return line[line.length - 1][1];
 };
-export const waterLeast = (T) => along(RANGES.water.line, T), steamMost = (T, own = false) => Math.max(along(RANGES.steam.line, T, true), own && T <= 500 ? along(RANGES.ownSteam.line, T, true) : 0);
+const OWN_END = RANGES.ownSteam.line[RANGES.ownSteam.line.length - 1][0];
+export const waterLeast = (T) => along(RANGES.water.line, T), steamMost = (T, own = false) => Math.max(along(RANGES.steam.line, T, true), own && T <= OWN_END ? along(RANGES.ownSteam.line, T, true) : 0);
 const thousands = (x) => Math.round(x).toLocaleString("en-US");
 const weight = (x) => (x >= 100 ? thousands(x) : x >= 1 ? x.toFixed(1) : x.toPrecision(2));
 const no = (title, why) => ({ ok: false, title, why });

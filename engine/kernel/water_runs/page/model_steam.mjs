@@ -7,7 +7,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const A5 = await import(new URL('../../../../docs/water-cube/cube-atoms.js', import.meta.url)), M = await import(new URL('../../../../docs/water-cube/cube-molecules.js', import.meta.url));
-const a = process.argv.slice(2), PS = 40;
+const a = process.argv.slice(2), PS = 40, line = M.RANGES.ownSteam.line;
+export const HEATS = [250, 300, 350, 366, 400, 450, 475, line[line.length - 1][0] - 3];
 if (a[0] === '--only') {
   const T = Number(a[1]), rho = M.steamMost(T, true), { A, settle } = A5.begin({ phase: 'steam', T, rho, seed: 1 }); A.step(settle); let most = 0, alone = 0, n = 0;
   for (let t = 0; t < PS / A.dt; t += 50) { A.step(50); A.centre(); const g = A5.groups(A, 3.5); most = Math.max(most, g.largest); alone += g.alone; n++; }

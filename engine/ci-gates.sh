@@ -1714,7 +1714,9 @@ fi
 # molecules on the page's copy of kernel/kernel_s5g.wasm: a box of the liquid and one of steam hold the cell's heat and
 # weight, and keep their energy with the bath off; every state the page shows is one that was run
 # (kernel/water_runs/page/own_runs.txt); and steam too thin for the module's box falls to the model with the page's
-# words. Its planted faults are kernel/live5h/plants.mjs, run by hand.
+# words. The air's pairs, solved from the electrons in an outside program and on trial, give the 72 places and the second
+# virials that came with them, and a box of air keeps its energy (kernel/water_runs/page/air.mjs). The planted faults
+# are kernel/live5h/plants.mjs and air.mjs --plants, run by hand.
 #
 #     DEMONSTRATED FAILING CASES (t_smoke_plants.mjs beside the engine's sources; 79 in all): an element
 #     taken out of the page, one changed byte of the page's sheet, a clock put back into the drawer, a time

@@ -1,0 +1,40 @@
+exit 0, s3c, 1 s   PASS  the kernel, S3c: the committed kernel_s3c.wasm meets the referee's pins (pins3c.sha256; S3c 8 gates)
+exit 0, s4d, 12 s   PASS  the kernel, S4d: the committed kernel_s4d.wasm meets the referee's pins (pins4d.sha256; S4d 7 gates, the solves of the pairs and triples kept in s4d_runs)
+exit 0, s4e, 6 s   PASS  the kernel, S4e: the committed kernel_s4e.wasm meets the referee's pins (pins4e.sha256; S4e 8 gates, X9 a quiet-machine run)
+exit 0, s4b, 54 s   PASS  the kernel, S4b: the committed kernel_s4b.wasm meets the referee's pins (pins4b.sha256; S4b 7 gates, the whole of the exact pairs and the cost a quiet-machine run
+exit 0, s4f, 14 s   PASS  the kernel, S4f: the committed kernel_s4f.wasm meets the referee's pins (pins4f.sha256; S4f 10 of 10 gates)
+exit 0, s4g, 8 s   PASS  the kernel, S4g: the committed kernel_s4g.wasm meets the referee's pins (pins4g.sha256; S4g 5 gates, the cost a quiet-machine run)
+exit 0, s4i, 62 s   PASS  the kernel, S4i: the committed kernel_s4i.wasm meets the referee's pins (pins4i.sha256; S4i 8 of 8 gates, the gate's own solves of two waters and the cost a quiet
+exit 0, s4m, 17 s   PASS  the kernel, S4m: the committed kernel_s4m.wasm meets the referee's pins (pins4m.sha256; S4m 7 of 7 gates, the cost a quiet-machine run)
+exit 0, s4h, 143 s   PASS  the kernel, S4h: the committed kernel_s4h.wasm meets the referee's pins (pins4h.sha256; S4h 9 gates, the solves of two waters and the cost a quiet-machine run)
+exit 0, s4l, 103 s   PASS  the kernel, S4l: the committed kernel_s4l.wasm meets the referee's pins (pins4l.sha256; S4l 7 gates, the 24 pairs of the map and the cost a quiet-machine run)
+exit 0, s4p, 27 s   PASS  the kernel, S4p: the committed kernel_s4p.wasm meets the referee's pins (pins4p.sha256; S4p 8 gates, P9 a quiet-machine run)
+exit 0, s4s, 10 s   PASS  the kernel, S4s: the committed kernel_s4s.wasm meets the referee's pins (pins4s.sha256; S4s 8 of 8 gates, the cost a quiet-machine run)
+exit 0, s4t, 5 s   PASS  the kernel, S4t: the committed kernel_s4t.wasm meets the referee's pins (pins4t.sha256; S4t 4 gates, the cost a quiet-machine run)
+exit 0, s4n, 105 s   PASS  the kernel, S4n: the committed kernel_s4n.wasm meets the referee's pins (pins4n.sha256; S4n 8 gates, the solves of two waters and the cost a quiet-machine run)
+exit 0, s4r, 84 s   PASS  the kernel, S4r: the committed kernel_s4r.wasm meets the referee's pins (pins4r.sha256; S4r 8 of 8 gates, the cost a quiet-machine run)
+exit 0, s4w, 81 s   PASS  the kernel, S4w: the committed kernel_s4w.wasm and kernel_s4c.wasm meet the referee's pins (pins4w.sha256; S4w 8 gates, the solves of three waters and the cost a 
+exit 0, s5a, 79 s   PASS  the kernel, S5a, S5b and S5r: the committed kernel_s5.wasm meets the referee's pins (S5a 8 gates, S5b 6 gates, S5r 6 gates; S5_RESULTS.md, S5B_RESULTS.md, S5R_RES
+exit 0, s5c, 7 s   PASS  the kernel, S5c: the committed kernel_s5c.wasm meets the referee's pins (pins5c.sha256; S5c 4 of 4 gates with no walk, G1 and G2 walked by hand, the cost a quiet-
+exit 0, s5h, 35 s   PASS  the kernel, S5h: the committed kernel_s5h.wasm meets the referee's pins (pins5h.sha256; S5h 7 gates, the cost a quiet-machine run and red in four of its nine scen
+exit 0, s5a_2, 214 s   PASS  the kernel, S5a, the final law: the committed kernel_s5a.wasm is the spread walk's text on its rows' record (pins5a.sha256; gate5a.mjs 15 of 15 without the costs 
+exit 0, s5j, 32 s   PASS  the kernel, S5j: the committed kernel_s5j.wasm meets the referee's pins (pins5j.sha256; S5j 4 of 5 gates, J5 red as reported, the cost a quiet-machine run)
+exit 0, s5f, 248 s   PASS  the kernel, S5f: the committed kernel_s5f.wasm meets the referee's pins (pins5f.sha256; S5f 13 tests, F14 a quiet-machine run)
+exit 0, s5i, 157 s   PASS  the kernel, S5i: the committed kernel_s5i.wasm meets the referee's pins (pins5i.sha256; S5i 5 of 5 gates, the cost a quiet-machine run)
+exit 0, s5k, 107 s   PASS  the kernel, S5k: the committed kernel_s5k.wasm meets the referee's pins (pins5k.sha256; S5k 9 tests, K9 a quiet-machine run)
+exit 0, s5n, 28 s   PASS  the kernel, S5n: the committed kernel_s5n.wasm meets the referee's pins (pins5n.sha256; S5n 6 gates, the cost a quiet-machine run)
+exit 0, s5l, 107 s   PASS  the kernel, S5l: the committed kernel_s5l.wasm meets the referee's pins (pins5l.sha256; S5l 8 gates, L9 a quiet-machine run)
+exit 0, s5o, 41 s   PASS  the kernel, S5o: the committed kernel_s5o.wasm meets the referee's pins (pins5o.sha256; S5o 7 gates, the cost a quiet-machine run)
+exit 0, s5p, 101 s   PASS  the kernel, S5p: the committed kernel_s5p.wasm meets the referee's pins (pins5p.sha256; S5p 7 tests, P8 a quiet-machine run)
+exit 0, s5t, 75 s   PASS  the kernel, S5t: the committed kernel_s5t.wasm meets the referee's pins (pins5t.sha256; S5t 7 tests, C8 a quiet-machine run)
+exit 0, s5v, 127 s   PASS  the kernel, S5v: the committed kernel_s5v.wasm meets the referee's pins (pins5v.sha256; S5v 2 kernel gates and the sheet's 3, the cost a quiet-machine run)
+exit 0, s5x, 9 s   PASS  the kernel, S5x: the committed kernel_s5x.wasm meets the referee's pins (pins5x.sha256; S5x 8 gates, T9 a quiet-machine run)
+exit 0, s5y, 18 s   PASS  the kernel, S5y: the committed kernel_s5y.wasm meets the referee's pins (pins5y.sha256; S5y 7 gates, Y8 a quiet-machine run)
+exit 0, s5u, 176 s   PASS  the kernel, S5u: the committed kernel_s5u.wasm meets the referee's pins (pins5u.sha256; S5u 9 of 9 gates, the cost a quiet-machine run)
+exit 0, s5z, 16 s   PASS  the kernel, S5z: the committed kernel_s5z.wasm meets the referee's pins (pins5z.sha256; S5z 6 of 7 gates, Z7 red as reported, the cost a quiet-machine run)
+exit 0, thesheetincounts, 31 s   PASS  the kernel, the sheet in counts: build_s5n.sh's default is kernel_s5n.wasm, count5v.mjs D0 to D4 with no walk, 13 of 13 faults caught
+exit 0, s5g, 675 s   PASS  the kernel, S5g: the committed kernel_s5g.wasm meets the referee's pins (pins5g.sha256; S5g 13 of 14 gates, N3 red by its energy as reported, the costs T6 and N5 
+exit 0, s5s, 358 s   PASS  the kernel, S5s: the committed kernel_s5s.wasm meets the referee's pins (pins5s.sha256; S5s 9 of 9 gates, the cost a quiet-machine run)
+exit 0, s5y_2, 184 s   PASS  the kernel, the bench's row on the grown law: rowgate5y.mjs reads the program that reads it (3 of 3 tests)
+exit 0, s5w, 173 s   PASS  the kernel, S5w: the committed kernel_s5w.wasm meets the referee's pins (pins5w.sha256; S5w 8 gates, W10 a quiet-machine run)
+exit 0, s5m, 582 s   PASS  the kernel, S5m: the committed kernel_s5.wasm and kernel_s5m.wasm meet the referee's pins (pins5m.sha256; S5m 7 gates, L2 the gate above, L10 a quiet-machine run)

@@ -1,0 +1,7 @@
+built in 218 s
+40 blocks: s5a s5m s5w s5t s5p s5f s5k s3c s4e s4p s5l s5x s5y s5y_2 s4t s4b s4l s4w s4n s4h s4d s5n s5v s5z s5o s5j s5u s5s s4r s4m s4s s4f s4i s5h thesheetincounts s4g s5g s5i s5c s5a_2
+gates in blocks 40, in the rest 86
+the referee crate: 50 test programs good, 0 not; the kernel's blocks: 40 good, 0 not
+end_smoke: exit 0, end_smoke: 101 checks pass, 0 fail
+claims_audit: self-test exit 0, exit 0, claims audit: ADMITTED (0 failures)
+holonc with the ladder: exit 0, 24 rungs; registry: 121 declarations; 106 hold, 15 pending, 0 fail; the engine's 24 rungs checked against it vectors: 167 files; 88 of 88 reasons expected; 15 with more than one fault; 0 failure(s) row vectors: 12 files; 0 failure(s) 

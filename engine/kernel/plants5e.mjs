@@ -47,9 +47,13 @@ const PLANTS = [
   ['pass', 'a record of another law is taken', 'if (digest !== undefined && digest !== folder.digest)', 'if (digest === null)', 'N2'],
   ['pass', 'a share loses its short units', 'b.sum += w; b.at.push(i);', 'b.sum += w; if (w > 20) b.at.push(i);', 'N3'],
   ['melt', 'the two ends of a law are added with one sign', '0.5 * (x7.apart[0] - xn.apart[0])', '0.5 * (x7.apart[0] + xn.apart[0])', 'N5'],
+  ['settled', 'the walls and the molecules are not compared', 'Math.abs(push) <= JOINT && ', '', 'N6'],
+  ['settled', 'a box that fills is taken', ' && Math.abs(fill) <= JOINT', '', 'N6'],
+  ['row', 'the liquid does not settle first', 'own && SETTLE > 0 ? SETTLE * SCALE', 'own && SETTLE < 0 ? SETTLE * SCALE', 'N6'],
+  ['pass', 'a record of the first bath stands', ' && j.kept.noise[0] === GENTLE', '', 'N6'],
 ];
 const FILES = { kernel: join(here, 'src_s5e', '9z_spread5.wat'), kept: join(here, 'kept5e.mjs'),
-  row: join(here, 'row5e.mjs'), law: join(here, 'law5e.mjs'), pass: join(here, 'pass5e.mjs'), melt: join(here, 'melt5e.mjs') };
+  row: join(here, 'row5e.mjs'), law: join(here, 'law5e.mjs'), pass: join(here, 'pass5e.mjs'), melt: join(here, 'melt5e.mjs'), settled: join(here, 'settled5e.mjs') };
 let missed = 0;
 for (const [where, name, from, to, tests] of PLANTS) {
   if (only.length && !only.includes(name)) continue;

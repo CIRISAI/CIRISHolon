@@ -98,7 +98,7 @@ if (first?.sides_at) WET.sides.splice(0, WET.sides.length, ...first.sides_at);
 // together crawls, and is read before it stands. So the liquid's boxes, slabs and columns first stand on the law's walk
 // with no spread, which drags on nothing, and the spread begins there. A span in ps by the unit's kind; a slab settles
 // at its own temperature, after its melting. --settle PS names another span, 0 none
-const SETTLE = Number(flag('--settle', P5.FLOWS.test(UNIT) ? P5.SETTLES[UNIT.slice(0, 2)] : 0));
+const SETTLE = Number(flag('--settle', P5.settleOf(UNIT)));
 const HELD = NOISE.every((x) => x > 0) && MODE !== 'zero';
 const fnv32 = (s) => { let h = 0x811c9dc5; for (const c of Buffer.from(s, 'utf8')) h = Math.imul(h ^ c, 0x01000193) >>> 0; return h; };
 

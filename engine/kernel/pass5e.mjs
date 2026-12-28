@@ -29,10 +29,12 @@ export function mayWalk(folder, { unit, digest, edition, scale }) {
 }
 
 // ---- the settling -------------------------------------------------------------------------------------------------
-// The units of the liquid in which something has to flow (briefs/KEPT.md, part 9): the boxes up to 0.88 g/cm3, the
-// slabs and the columns. They settle first on the law's walk with no spread, SETTLES ps by their kind, and their bath
+// The units of the liquid in which something has to flow, or whose pressure the baths' draws make noisy (briefs/KEPT.md,
+// part 9): the boxes, the slabs and the columns. They settle first on the law's walk with no spread, settleOf ps, a box
+// from 0.96 g/cm3 up half as long as a thin one, and their bath
 // draws at 1 a ps for travel, where the others' draws at 10. A record of one that was made otherwise does not stand
-export const SETTLES = { W1: 40.0, W2: 60.0, R3: 20.0 }, FLOWS = /^(W1:0\.[0-8]|W2:|R3:)/, GENTLE = 1;
+export const SETTLES = { W1: 40.0, W2: 60.0, R3: 20.0 }, FLOWS = /^(W1:|W2:|R3:)/, GENTLE = 1;
+export const settleOf = (unit) => (/^W1:(0\.9|1\.)/.test(unit) ? 0.5 : 1.0) * (FLOWS.test(unit) ? SETTLES[unit.slice(0, 2)] : 0);
 export const bathOf = (unit, noise) => (FLOWS.test(unit) ? [GENTLE, noise[1]] : noise);
 export const settled = (j) => !FLOWS.test(j.unit) || j.scale !== 1 || (j.kept?.settle > 0 && j.kept.noise[0] === GENTLE);
 
@@ -63,7 +65,7 @@ function walked(unit) {
 }
 // the liquid's tall columns stand in two parts of three temperatures, each with a melt of its own: R3:10:<k>:a and :b
 const settling = (unit) => { const kind = unit.slice(0, 2), n = { W1: BOXES[unit.split(':')[1]]?.[0], W2: 600, R3: 120 * unit.split(':')[1] }[kind];
-  return FLOWS.test(unit) ? Math.round((SETTLES[kind] * 200 * n * 45) / (600 * 60000)) : 0; };
+  return FLOWS.test(unit) ? Math.round((settleOf(unit) * 200 * n * 45) / (600 * 60000)) : 0; };
 export const HALVES = { a: [500, 440, 380], b: [320, 280, 250] };
 // every unit of a law, the longest first
 export function unitsOf(P, wets, digest, frees) {

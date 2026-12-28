@@ -2,7 +2,7 @@
 // classical end, the thin end, the book under the spread, the host's refusals and the cost.
 // usage: node gate5e.mjs [--kernel FILE] [--pass FILE] [--row5e FILE] [--only E0,S1,...] [--no-cost]
 //   --kernel  the fork's module, kernel_s5e.wasm          --pass   the pass's module, water_runs/sheet/kernel_row5e.wasm
-//   --law5e, --pass5e, --melt5e   those files, or a planted copy
+//   --law5e, --pass5e, --melt5e, --settled5e   those files, or a planted copy
 //   --row5e   the law's program, row5e.mjs; the arithmetic is kept5e.mjs, or the file that KEPT5E names
 // A line a test: PASS or FAIL, the test, its bar and its reading. The exit code is 1 where a line fails.
 // The springs' scene is T2's of SPREAD.md: 120 waters free of each other, each in its own spring, 240 K, a step of
@@ -264,6 +264,25 @@ async function hears(R) {
   say(off < 1e-9 && self === 0 && Math.abs(its) > 1e-3, 'N4 a law heard', `600 waters of ice at 250 K under the spread: the potential of the two sides' places is the walk's own within ${off.toExponential(1)} `
     + `kJ/mol a molecule; law 7 heard of itself adds ${self}, and the other law ${its.toFixed(4)}`);
 }
+// The settling (part 9). The test on planted boxes whose answers are known: one that stands, one whose walls tell 3
+// joint errors less, one that fills by a tenth of its molecules. A short column says that the steps before the spread
+// are the settling's; its record stands with the gentle bath and not with the first pass's
+async function settling() {
+  const Q = await import(pathToFileURL(resolve(flag('--settled5e', join(here, 'settled5e.mjs')))).href), P5 = await import(pathToFileURL(PASSES).href);
+  const box = (walls, move) => ({ walls: { mean: walls, err: 0.6 }, molecules: { mean: 60.0, err: 0.8 }, blocks: Array.from({ length: 24 }, (_, i) => {
+    const o = 250 + (i >= 12 ? move : 0) + (i % 2 ? 4 : -4); return { n: [o / 2, 500 - o, 500 - o, o / 2].map((x, q) => (q % 3 ? x / 2 : x)) }; }) });
+  const by = [[60.0, 0, true], [57.0, 0, false], [63.0, 0, false], [60.0, 50, false], [60.0, -50, false]].map(([w, m, ok]) => Q.still(box(w, m)).ok === ok);
+  // the program as a unit R3:5:0 has it, a column of 600 and one block of the spread after its first bath
+  const scale = 0.02, tau = 0.005, code = `const R = await import(${JSON.stringify(pathToFileURL(ROW5E).href)}); const c = new R.Own(); c.lay(5, 22.2, 7.83); c.bath(1, 300.0); c.run(1);
+    console.log('SEAL ' + JSON.stringify({ unit: 'R3:5:0', steps: c.steps, kept: c.seal().kept })); process.exit(0);`;
+  const g = node(['--input-type=module', '-e', code, '--', join(here, 'gate5e.mjs'), 'R3:5:0', '--row', join(SHEET, 'pass'), '--wasm', PASS, '--bath', '1,40', '--scale', String(scale)]), told = /^SEAL (.*)$/m.exec(g.text);
+  if (!told) { say(false, 'N6 the settling', `the short column fell: ${g.text.slice(-400)}`); return; }
+  const j = JSON.parse(told[1]), before = j.steps - j.kept.steps, want = (P5.SETTLES.R3 * scale) / tau;
+  const whole = { ...j, scale: 1 }, old = { ...whole, kept: { ...j.kept, noise: [10, 40] } }, unsettled = { ...whole, kept: { ...j.kept, settle: 0 } };
+  const taken = [P5.settled(whole), P5.settled(old), P5.settled(unsettled)];
+  say(by.every(Boolean) && Math.abs(before - want) <= 4 && taken.join() === 'true,false,false', 'N6 the settling', `of five planted boxes the test tells ${by.filter(Boolean).length} rightly; `
+    + `a column walks ${before} steps of the law with no spread before it, ${want} asked; its record ${taken[0] ? 'stands' : 'IS REFUSED'}, one with the first pass's bath ${taken[1] ? 'STANDS' : 'is refused'}, one that did not settle ${taken[2] ? 'STANDS' : 'is refused'}`);
+}
 async function melted() {
   const M5 = await import(pathToFileURL(resolve(flag('--melt5e', join(here, 'melt5e.mjs')))).href), P5 = await import('./pass5e.mjs'), at = join(scratch, 'melt'), root = join(scratch, 'root'), err = 0.01;
   for (const d of [at, root]) fs.mkdirSync(d, { recursive: true });
@@ -301,6 +320,7 @@ if (wanted('N2')) await folders();
 if (wanted('N3')) await shares();
 if (wanted('N4')) { try { await hears(await program()); } catch (e) { say(false, 'N4', e.message); } }
 if (wanted('N5')) await melted();
+if (wanted('N6')) await settling();
 if (wanted('S8') && !argv.includes('--no-cost')) cost();
 fs.rmSync(scratch, { recursive: true, force: true });
 console.log(bad ? `gate5e: ${bad} lines fail` : 'gate5e: green');

@@ -251,16 +251,31 @@ travel, and the waits were the classical pass's, which drags on nothing. At 0.35
 3.5 MPa and the molecules 60.0 ± 1.5, and the outer half of the box still filled. The tall columns of the liquid stood
 0.03 to 0.07 g/cm3 under the short ones. The rehearsal's errors were too wide to show it.
 
-- **Which units.** Something has to flow in the boxes up to 0.88 g/cm3, the slabs and the liquid's columns:
-  `pass5e.mjs`, `FLOWS`. The denser boxes, the ice, the fronts and the free energies stand as they are.
-- **The settling.** The unit first stands on the folder's law with no spread: 40 ps for a box, 20 for a column, 60 for a
+- **Which units.** The boxes, the slabs and the liquid's columns: `pass5e.mjs`, `FLOWS`. The ice, the fronts and the free
+  energies stand as they are.
+- **Why the dense boxes too.** They do not have to fill, but the baths' draws push on the walls and on the molecules
+  apart. In a classical walk what one block's two gauges differ by, the next gives back (correlation -0.7), and 30 blocks
+  agree within 1 MPa. Under draws of 10 a ps the difference is a noise of some 27 MPa a block that nothing gives back:
+  5 to 8 MPa on a reading, more than its error says. W1:1.071 at 300 K read 122.3 ± 2.1 by the walls and 145.3 ± 2.7 by
+  the molecules. The noise goes as the root of the rate.
+- **The settling.** The unit first stands on the folder's law with no spread: 40 ps for a box, 20 for one from 0.96 g/cm3 up, 20 for a column, 60 for a
   slab at its own temperature after its melting. The spread begins there. A closed box that begins even stays even.
 - **The bath.** These units' travel is drawn at 1 a ps; the turnings' stay at 40. The places hold the bath's heat at any
-  rate (`Bath.lean`). Ice at 1 a ps keeps its energy: at 200 K -42.492 ± 0.050 against -42.514 ± 0.011 kJ/mol.
+  rate (`Bath.lean`). Ice at 1 a ps keeps its energy: at 200 K -42.492 ± 0.050 against -42.514 ± 0.011 kJ/mol, and at
+  220, 240 and 260 K it stands 0.2, 1.2 and 2.0 joint errors lower.
 - **The test**, `settled5e.mjs`, written before the walks: at each temperature the walls and the molecules stand within
   2.5 joint errors, and the outer half's share of the molecules is the same in the reading's two halves within 2.5
   joint errors. Law 7's classical pass meets it in 39 of 41 rows, the first pass in 13 of 19.
+- **The columns** have no walls to compare. At each temperature the tall ones' density inside is the short ones' within
+  0.02 g/cm3. `finish.sh` runs the whole test and prints its misses; the drift of the units L is told beside them.
 - **The refusal.** A record of these units made otherwise does not stand: `walk.sh` walks it again and the readings
   refuse it.
+- **The gate's line** is N6, with four planted faults: the test on five planted boxes, the steps a short column walks
+  before its spread, and which records stand.
 - **The first box walked so**, 0.35 g/cm3 at 750 K: the walls 56.6 ± 2.0 and the molecules 57.9 ± 1.1 MPa.
-- **The list** is `again.list`, 18 units: `walk.sh AT_ONCE SHARE OF FOLDER again.list`.
+- **The lists.** A new folder's `pass.list` has every unit in its new way. The folder `final` was half read when this
+  was found: `again.list` has its 18 units that flow and `again2.list` its 7 dense boxes
+  (`walk.sh AT_ONCE SHARE OF FOLDER LIST`).
+- **The length of a pass.** 54 processor hours; the longest unit has 109 minutes. The fronts R6 (100 minutes) and the ice's
+  conduction R4 (105) are one walk each and are not cut, so cutting the others would save 4 minutes. Ten machines of four
+  end as soon as sixteen.

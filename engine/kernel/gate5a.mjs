@@ -23,7 +23,7 @@
 //   L11 fresh triples   1,288 thirds that no row holds, beside what the folds leave
 //   W1 the slope        the pushes and the moments of the spread walk are its potential's slope
 //   W2 the way back     forty beats turn back
-//   W3 the heats        the four baths' heats under the noise and the steer
+//   W3 the heats        the four baths' heats, under the noise with its steer and at rates of zero
 //   W4 the cost         a step beside kernel_s5g.wasm's
 // The module's record, law 7's hosts and the kernel's own readings are used as they stand. The sums, the digests and
 // the 32-bit numbers that a test is held to are formed here. A test runs in a guard: a stop is that test's red, and
@@ -682,18 +682,23 @@ await test('W2', () => {
 });
 
 // ---- W3: the heats ------------------------------------------------------------------------------------------------
+// under the noise a bath is held by its steer, and at rates of zero by its factor: a walk of each
 await test('W3', () => {
-  const m = liquid(200), { X } = m, steps = (ps) => V.need(X.k_steps(Math.round(ps / 0.005)) === 0, 'k_steps', m);
-  V.spread(m, { kind: 1, seed: 5, widths: 'own', kelvin: 300.0, keep: 200, hold: 0.25, every: 20, mode: 1,
-    bath: C.RATES });
-  steps(2.0);
-  const from = V.marks(m);
-  steps(20.0);
-  const heats = V.heats(m, from), told = heats.map((h) => h.toFixed(2)).join(', ');
-  want('W3', heats.every((h) => Math.abs(h - 300.0) <= 1.0), `the four heats are ${told} K in a bath of 300 K`);
-  read('W3', `120 waters at 300 K, their own widths, the noise at ${C.RATES.join(' and ')} a ps, a hold of `
-    + '0.25 ps, 20 ps '
-    + `past 2: the heats of travel and of the three turnings are ${told} K, the bar 1 K`);
+  const told = [];
+  for (const [what, bath] of [[`the noise at ${C.RATES.join(' and ')} a ps and the steer`, C.RATES], ['no noise',
+    [0, 0]]]) {
+    const m = liquid(200), { X } = m, steps = (ps) => V.need(X.k_steps(Math.round(ps / 0.005)) === 0, 'k_steps', m);
+    V.spread(m, { kind: 1, seed: 5, widths: 'own', kelvin: 300.0, keep: 200, hold: 0.25, every: 20, mode: 1, bath });
+    steps(2.0);
+    const from = V.marks(m);
+    steps(20.0);
+    const heats = V.heats(m, from), say = heats.map((h) => h.toFixed(2)).join(', ');
+    want('W3', heats.every((h) => Math.abs(h - 300.0) <= 1.0), `under ${what} the four heats are ${say} K in a bath `
+      + 'of 300 K');
+    told.push(`under ${what} ${say}`);
+  }
+  read('W3', `120 waters at 300 K, their own widths, a hold of 0.25 ps, one walk each of 20 ps past 2: the heats of `
+    + `travel and of the three turnings, K, ${told.join('; ')}; the bar 1 K`);
 });
 
 // ---- W4: the walk's cost ------------------------------------------------------------------------------------------

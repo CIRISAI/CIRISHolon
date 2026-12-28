@@ -150,9 +150,9 @@ takes its numbers. No measured value of water enters any of it.
 12. **A slab is heard whole.** Every water is carried from the origin by its centre at ln(side) −0.005 and +0.005, all
     three lengths by one factor, and the pass is the module's own on 600 waters. The energy is the mean of the two and
     the slope their difference over 0.03, a unit of ln V.
-13. **The line is the least of** Σ (energy's miss/0.024)² + (slope's miss/0.15)² + Σ ((c − c0)/w)², c0 the lists' line,
-    w 0.1 kJ/mol for the constant and 0.3 c0 for each number: the trial's, in one solve of 4 by 4. The constant stands
-    in no word.
+13. **The line is the least of** Σ (energy's miss/0.024)² + (slope's miss/0.15)² + Σ ((c − c0)/w)², c0 the lists'
+    line, w 0.1 kJ/mol for the constant and 0.3 c0 for each number: the trial's, in one solve of 4 by 4. The constant
+    stands in no word.
 14. **The walk's tests are S5g's own on the new record.** S5g's pins are law 7's numbers' and hold on the module that
     L0 stages with them, which is `kernel_s5g.wasm` by bits.
 15. **`k` stays 7.** The calls take the law by its number and the record's seal.
@@ -183,7 +183,7 @@ L1, L2, L5, L6, L7 and L8 stand as in part 5. L0 is read against `kernel_s5g.was
 | L11 fresh triples | the thirds of law 8's rows alone miss the 1,288 fresh ones by under 1.5 of what the folds leave, a shell | the triples past 3.6 Å left out of the forming |
 | W1 the slope | the push and the moment on three molecules are the slope of the spread potential within 1e-5 of the largest, both kinds of draw | the moment not sent back |
 | W2 the way back | 120 waters turn back within 1e-6 Å over 40 beats, three clocks, the spread off | a velocity turned back a thousandth short |
-| W3 the heats | 120 waters at 300 K, their own widths, the noise at 10 and 40 a ps and the steer, 20 ps past 2: each of the four mean heats within 1 K | one bath for all |
+| W3 the heats | 120 waters at 300 K, their own widths, 20 ps past 2, under the noise at 10 and 40 a ps with the steer, and at rates of zero: each of the four mean heats within 1 K | one bath for all; the turnings steered as travel is |
 | W4 the cost | a step is at most 1.05 of `kernel_s5g.wasm`'s, 600 molecules, the median of five processes | none: a cost |
 
 **The error of L9** is the scatter of the 16 slabs over the root of 16.

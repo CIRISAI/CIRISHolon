@@ -1,0 +1,630 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.water_final",
+  "name": "the final law's tier: six words a pair on the spread walk, in the kernel",
+  "plain": "A pair of waters in law 7's rows holds one line of four words. This tier holds six, each laid alone by its own file: the solve, its limit, its step, the arms' answer, the inner electrons with the light, and the electrons' lag. The rows are formed into 25,376 bytes of numbers, and those bytes alone part this module from the spread walk's. The line of the arms' three words is held on 32 whole slabs of ice and liquid, on their energy and its slope in the volume. The numbers that lie in the module are a trial's: the arms' words are laid again when the solve that takes every neighbour's answer sends them.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "7,837 pairs and 28,085 triples of rigid waters with their words, the record of 3,172 numbers that the kernel forms of them, and up to 1,200 rigid waters walked on it with their widths, draws and four baths",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5a.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.spread_walk",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_fine",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.arms_shared",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.inner_light",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.lag",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5A_RESULTS.md",
+      "quote": "The spread walk runs on a law whose rows hold six words apart"
+    },
+    {
+      "path": "engine/kernel/S5A_RESULTS.md",
+      "quote": "The module parts from it in the record's 25,376 bytes alone."
+    },
+    {
+      "path": "engine/kernel/S5A_RESULTS.md",
+      "quote": "The words, the line and the record are laid again when it sends them"
+    },
+    {
+      "path": "engine/kernel/S5A_RESULTS.md",
+      "quote": "The line is the least of the misses over their errors and of its own move from the lists' line"
+    }
+  ],
+  "views": [
+    {
+      "id": "text",
+      "reads": "the module that the build writes when law 7's fragment of numbers is staged in the place of this law's"
+    },
+    {
+      "id": "words",
+      "reads": "every pair's word of the inner electrons and of the lag in map5a.json"
+    },
+    {
+      "id": "slabs",
+      "reads": "the law less the law with no word of the arms, on 32 slabs of 600 waters: the energy and its slope in ln V"
+    },
+    {
+      "id": "fresh",
+      "reads": "1,288 triples of the spread walk's slabs, solved after the rows and held by none of them"
+    },
+    {
+      "id": "slope",
+      "reads": "the push and the moment on three molecules, beside the spread potential where each is moved and turned a little"
+    },
+    {
+      "id": "back",
+      "reads": "the places of 120 waters after 40 beats out and 40 back, the spread off"
+    },
+    {
+      "id": "heats",
+      "reads": "the heats of travel and of the three turnings of 120 waters in a bath of 300 K, each at its own widths, under the noise with its steer and at rates of zero"
+    }
+  ],
+  "reads": [
+    {
+      "id": "text/older_module",
+      "readers": [
+        {
+          "id": "older_module",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/EIGHT.md",
+            "quote": "staged with law 7's numbers the build writes `kernel_s5g.wasm` byte for byte"
+          },
+          "budget": {
+            "quantity": "the module built with law 7's numbers, against the spread walk's module",
+            "agrees_with": "engine/kernel/kernel_s5g.wasm",
+            "over": "1,819,241 bytes"
+          },
+          "reads": [
+            "text"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "words/own_numbers",
+      "readers": [
+        {
+          "id": "own_numbers",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/EIGHT.md",
+            "quote": "each row's `inner` and `lag` in `map5a.json` is the gate's own number by bits"
+          },
+          "budget": {
+            "quantity": "a pair's two words as 32-bit numbers, against the gate's own arithmetic on S4i's solves and rule and on S4g's form",
+            "agrees_with": "engine/kernel/s4i_runs and engine/kernel/s4g_runs/form.json, read by gate5a.mjs",
+            "over": "7,837 pairs"
+          },
+          "reads": [
+            "words"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "slabs/asked",
+      "readers": [
+        {
+          "id": "asked",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/EIGHT.md",
+            "quote": "the law's energy and slope on the 16 slabs of each phase stand within twice their error of what the slabs ask for"
+          },
+          "budget": {
+            "quantity": "what the law leaves of the slabs' ask over its error by the scatter of 16 slabs, less one constant: the largest of the energies and the slopes of the two phases",
+            "bound": 2,
+            "unit": "absolute"
+          },
+          "reads": [
+            "slabs"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "fresh/folds",
+      "readers": [
+        {
+          "id": "folds",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/EIGHT.md",
+            "quote": "the thirds of law 8's rows alone miss the 1,288 fresh ones by under 1.5 of what the folds leave, a shell"
+          },
+          "budget": {
+            "quantity": "the rms miss of a shell's fresh triples over what ten folds leave out of the rows' own: the largest of seven shells",
+            "bound": 1.5,
+            "unit": "absolute"
+          },
+          "reads": [
+            "fresh"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "slope/spread_potential",
+      "readers": [
+        {
+          "id": "spread_potential",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/EIGHT.md",
+            "quote": "the push and the moment on three molecules are the slope of the spread potential within 1e-5 of the largest, both kinds of draw"
+          },
+          "budget": {
+            "quantity": "a molecule's push and moment, less minus the slope of the spread potential, as a part of the largest: the larger miss of the two kinds of draw",
+            "bound": 0.00001,
+            "unit": "relative"
+          },
+          "reads": [
+            "slope"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "back/turned",
+      "readers": [
+        {
+          "id": "turned",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/EIGHT.md",
+            "quote": "120 waters turn back within 1e-6 Å over 40 beats, three clocks, the spread off"
+          },
+          "budget": {
+            "quantity": "a site's place after the way back less its place at the start, in angstrom: the most over the sites and three clocks",
+            "bound": 0.000001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "back"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "heats/steered_bath",
+      "readers": [
+        {
+          "id": "steered_bath",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/EIGHT.md",
+            "quote": "each of the four mean heats within 1 K"
+          },
+          "budget": {
+            "quantity": "a kind's mean heat less the bath's 300 K, in K: the largest of the eight",
+            "bound": 1,
+            "unit": "absolute"
+          },
+          "reads": [
+            "heats"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "older_module",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/EIGHT.md",
+            "quote": "staged with law 7's numbers the build writes `kernel_s5g.wasm` byte for byte"
+          },
+          "budget": {
+            "quantity": "the module built with law 7's numbers, against the spread walk's module",
+            "agrees_with": "engine/kernel/kernel_s5g.wasm",
+            "over": "1,819,241 bytes"
+          },
+          "reads": [
+            "text"
+          ]
+        },
+        {
+          "id": "own_numbers",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/EIGHT.md",
+            "quote": "each row's `inner` and `lag` in `map5a.json` is the gate's own number by bits"
+          },
+          "budget": {
+            "quantity": "a pair's two words as 32-bit numbers, against the gate's own arithmetic on S4i's solves and rule and on S4g's form",
+            "agrees_with": "engine/kernel/s4i_runs and engine/kernel/s4g_runs/form.json, read by gate5a.mjs",
+            "over": "7,837 pairs"
+          },
+          "reads": [
+            "words"
+          ]
+        },
+        {
+          "id": "asked",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/EIGHT.md",
+            "quote": "the law's energy and slope on the 16 slabs of each phase stand within twice their error of what the slabs ask for"
+          },
+          "budget": {
+            "quantity": "what the law leaves of the slabs' ask over its error by the scatter of 16 slabs, less one constant: the largest of the energies and the slopes of the two phases",
+            "bound": 2,
+            "unit": "absolute"
+          },
+          "reads": [
+            "slabs"
+          ]
+        },
+        {
+          "id": "folds",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/EIGHT.md",
+            "quote": "the thirds of law 8's rows alone miss the 1,288 fresh ones by under 1.5 of what the folds leave, a shell"
+          },
+          "budget": {
+            "quantity": "the rms miss of a shell's fresh triples over what ten folds leave out of the rows' own: the largest of seven shells",
+            "bound": 1.5,
+            "unit": "absolute"
+          },
+          "reads": [
+            "fresh"
+          ]
+        },
+        {
+          "id": "spread_potential",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/EIGHT.md",
+            "quote": "the push and the moment on three molecules are the slope of the spread potential within 1e-5 of the largest, both kinds of draw"
+          },
+          "budget": {
+            "quantity": "a molecule's push and moment, less minus the slope of the spread potential, as a part of the largest: the larger miss of the two kinds of draw",
+            "bound": 0.00001,
+            "unit": "relative"
+          },
+          "reads": [
+            "slope"
+          ]
+        },
+        {
+          "id": "turned",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/EIGHT.md",
+            "quote": "120 waters turn back within 1e-6 Å over 40 beats, three clocks, the spread off"
+          },
+          "budget": {
+            "quantity": "a site's place after the way back less its place at the start, in angstrom: the most over the sites and three clocks",
+            "bound": 0.000001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "back"
+          ]
+        },
+        {
+          "id": "steered_bath",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/EIGHT.md",
+            "quote": "each of the four mean heats within 1 K"
+          },
+          "budget": {
+            "quantity": "a kind's mean heat less the bath's 300 K, in K: the largest of the eight",
+            "bound": 1,
+            "unit": "absolute"
+          },
+          "reads": [
+            "heats"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5a of the final law on kernel_s5a.wasm, S5g's text with this law's numbers: rows of law 7, rigid waters of one shape at the declared masses of ordinary hydrogen and oxygen; the arms' words of the trial of 28 December 2026 by the line 0.7074, 1.2837, 1.5001; the slabs are 16 frames of ice at 240 K and 16 of the liquid at 300 K, 600 waters each, places standing still, all three lengths at -0.005 and +0.005 in the logarithm; the walks are of 120 waters at 300 K at a step of 5 fs; binary64, one operation at a time; the runs of 2026-12-28 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "text/older_module",
+        "of": "reader",
+        "reader": "older_module"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "ebdd0706c45f30e22747b3d23d6b220c9d121d1b58549c4ff5b6086c5b39991e"
+          },
+          "quote": "with law 7's numbers `kernel_s5g.wasm` by bytes"
+        },
+        {
+          "gate": "the kernel, the final law's tier: the committed kernel_s5a.wasm is the spread walk's text on its rows' record (pins5a.sha256; gate5a.mjs 16 of 16, the costs L8 and W4 quiet-machine runs)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "words/own_numbers",
+        "of": "reader",
+        "reader": "own_numbers"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "ebdd0706c45f30e22747b3d23d6b220c9d121d1b58549c4ff5b6086c5b39991e"
+          },
+          "quote": "every row's inner and lag is the gate's own 32-bit number"
+        },
+        {
+          "gate": "the kernel, the final law's tier: the committed kernel_s5a.wasm is the spread walk's text on its rows' record (pins5a.sha256; gate5a.mjs 16 of 16, the costs L8 and W4 quiet-machine runs)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "slabs/asked",
+        "of": "reader",
+        "reader": "asked"
+      },
+      "bound": {
+        "value": 1.8,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "ebdd0706c45f30e22747b3d23d6b220c9d121d1b58549c4ff5b6086c5b39991e"
+          },
+          "quote": "The ice's energy stands at 1.8 of its error, near the bar."
+        },
+        {
+          "gate": "the kernel, the final law's tier: the committed kernel_s5a.wasm is the spread walk's text on its rows' record (pins5a.sha256; gate5a.mjs 16 of 16, the costs L8 and W4 quiet-machine runs)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "fresh/folds",
+        "of": "reader",
+        "reader": "folds"
+      },
+      "bound": {
+        "value": 1.19,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "ebdd0706c45f30e22747b3d23d6b220c9d121d1b58549c4ff5b6086c5b39991e"
+          },
+          "quote": "are missed by 0.82 to 1.19 of what the folds leave out, shell by shell"
+        },
+        {
+          "gate": "the kernel, the final law's tier: the committed kernel_s5a.wasm is the spread walk's text on its rows' record (pins5a.sha256; gate5a.mjs 16 of 16, the costs L8 and W4 quiet-machine runs)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "slope/spread_potential",
+        "of": "reader",
+        "reader": "spread_potential"
+      },
+      "bound": {
+        "value": 3.3e-8,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "ebdd0706c45f30e22747b3d23d6b220c9d121d1b58549c4ff5b6086c5b39991e"
+          },
+          "quote": "the push and the moment on three molecules are the spread potential's slope within 3.3e-8 of the largest"
+        },
+        {
+          "gate": "the kernel, the final law's tier: the committed kernel_s5a.wasm is the spread walk's text on its rows' record (pins5a.sha256; gate5a.mjs 16 of 16, the costs L8 and W4 quiet-machine runs)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "back/turned",
+        "of": "reader",
+        "reader": "turned"
+      },
+      "bound": {
+        "value": 3.1e-10,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "ebdd0706c45f30e22747b3d23d6b220c9d121d1b58549c4ff5b6086c5b39991e"
+          },
+          "quote": "120 waters turn back within 3.1e-10 Å over 40 beats, three clocks"
+        },
+        {
+          "gate": "the kernel, the final law's tier: the committed kernel_s5a.wasm is the spread walk's text on its rows' record (pins5a.sha256; gate5a.mjs 16 of 16, the costs L8 and W4 quiet-machine runs)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "heats/steered_bath",
+        "of": "reader",
+        "reader": "steered_bath"
+      },
+      "bound": {
+        "value": 0.33,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "ebdd0706c45f30e22747b3d23d6b220c9d121d1b58549c4ff5b6086c5b39991e"
+          },
+          "quote": "300.05, 299.94, 299.83 and 299.72 K under the noise and its steer, 300.17, 300.12, 299.94 and 299.67 at rates of zero"
+        },
+        {
+          "gate": "the kernel, the final law's tier: the committed kernel_s5a.wasm is the spread walk's text on its rows' record (pins5a.sha256; gate5a.mjs 16 of 16, the costs L8 and W4 quiet-machine runs)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants5a.mjs, one a run: edits of the rows' host, of the words' host, of the numbers and of the spread's fragment, and a flag of the gate; a fault is caught when a test is red that is green without it, and for the eleven that the brief's second part names, when the test named is red",
+      "planted": 21,
+      "caught": 21,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "ebdd0706c45f30e22747b3d23d6b220c9d121d1b58549c4ff5b6086c5b39991e"
+          },
+          "quote": "**Every planted fault is caught**: 21 of 21 caught, and the tier with no fault is green."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "line_of_the_pairs_word": {
+      "value": 0.7074,
+      "unit": "1",
+      "source": {
+        "path": "engine/kernel/S5A_RESULTS.md",
+        "quote": "0.7074 of the pairs' word, 1.2837 of the triples' of two pulls and 1.5001 of their own"
+      }
+    },
+    "line_of_the_triples_word_of_two_pulls": {
+      "value": 1.2837,
+      "unit": "1",
+      "source": {
+        "path": "engine/kernel/S5A_RESULTS.md",
+        "quote": "0.7074 of the pairs' word, 1.2837 of the triples' of two pulls and 1.5001 of their own"
+      }
+    },
+    "line_of_the_triples_own_word": {
+      "value": 1.5001,
+      "unit": "1",
+      "source": {
+        "path": "engine/kernel/S5A_RESULTS.md",
+        "quote": "0.7074 of the pairs' word, 1.2837 of the triples' of two pulls and 1.5001 of their own"
+      }
+    },
+    "line_heard_here_of_two_pulls": {
+      "value": 1.3594,
+      "unit": "1",
+      "source": {
+        "path": "engine/kernel/S5A_RESULTS.md",
+        "quote": "0.7400, 1.3594, 1.4998; the second stands 0.076 off"
+      }
+    }
+  },
+  "not_claimed": [
+    "The final law. The record is a trial's, and the words of the arms are laid again when tier S4f sends them.",
+    "The bar on the line heard here, 0.05 a number: the second number stands 0.076 off, and no run says whether the cut of the words or the hearing does it.",
+    "A density, an energy or a pressure of a walk under this record.",
+    "A row of ice: the rows are law 7's, drawn from the liquid, steam and the wall.",
+    "The line's constant in any energy. It moves no push."
+  ],
+  "owed": [
+    "The arms' words of tier S4f, the slabs' sums by them, and the record laid again.",
+    "The ice and the liquid walked on that record."
+  ]
+}

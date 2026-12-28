@@ -1,6 +1,6 @@
-// The planted faults of the final law's tier (briefs/EIGHT.md, parts 5 and 8), twenty: the text, 1; the old file, 2;
-// a word alone, 2; the words' rows, 2; the mass, 1; a draw by name, 3; the words' hosts, 2; the line, 1;
-// the slabs, 1; the wall, 1; the fresh triples, 1; the walk, 3.
+// The planted faults of the final law's tier (briefs/EIGHT.md, parts 5 and 8), twenty-one: the text, 1; the old file,
+// 2; a word alone, 2; the words' rows, 2; the mass, 1; a draw by name, 3; the words' hosts, 2; the line, 1;
+// the slabs, 1; the wall, 1; the fresh triples, 1; the walk, 4.
 // A fault is an edit of the map's host, of the words' host, of the fragment of numbers that L0 stages, or of the
 // spread's fragment, and one is a flag of the gate's own. Each text of an edit has one match. The edited host is
 // written beside its own under a name of its own, the edited fragment is built into a module, and gate5a.mjs is run
@@ -23,6 +23,8 @@ const LINE = '? ((((p.solve + p.limit) + p.step) + p.arms) + p.inner) + p.lag : 
 const DEEP = '    if (stream === \'deep\' && p.deep === null) continue;';
 const ZERO = '  (call $m_zero (i32.add (local.get $out) (i32.const 72)) (i32.const 48))';
 const FACTOR = (at) => `(f64.sub (f64.load offset=${at} (global.get $g_LAM)) (f64.const 1.0))`;
+const SHIFT = '(local.set $shift (f64.load offset=336 (i32.add (local.get $g) '
+  + '(i32.shl (local.get $q) (i32.const 3)))))';
 const PLANTS = [
   // the text: the last digit of the record's first number of C
   ['one_numbers_last_digit', 'one number\'s last digit', NUMBERS, '\\a2\\b8\\f8\\90\\4e\\09\\2a\\3f\\d1\\e2',
@@ -75,12 +77,14 @@ const PLANTS = [
   ['no_moment', 'the moment not sent back', SPREAD, ZERO,
     `${ZERO}\n  (call $m_zero (global.get $g_AL) (i32.const 24))`],
   ['one_bath', 'one bath for all', SPREAD, FACTOR(8), FACTOR(0), FACTOR(16), FACTOR(0), FACTOR(24), FACTOR(0)],
+  ['one_steer', 'the turnings steered as travel is', SPREAD, SHIFT,
+    '(local.set $shift (f64.load offset=336 (local.get $g)))'],
   ['turned_back_short', 'a velocity turned back a thousandth short', FLAG, 'short'],
 ];
 // the test that the brief names for a fault of part 8
 const NAMED = { one_numbers_last_digit: 'L0', lag_past_its_solves: 'L3', oxygens_mass_at_one: 'L3',
   slope_by_the_energys_weight: 'L4', strained_along_two: 'L9', wall_left_out: 'L10', far_triples_left_out: 'L11',
-  no_moment: 'W1', turned_back_short: 'W2', one_bath: 'W3' };
+  no_moment: 'W1', turned_back_short: 'W2', one_bath: 'W3', one_steer: 'W3' };
 const run = (cmd, args) => new Promise((done) => {
   execFile(cmd, args, { encoding: 'utf8', cwd: here, timeout: 900000, maxBuffer: 1 << 26 }, (err, out, e2) => {
     done({ code: err ? (err.code ?? 'stopped') : 0, out, e2 });

@@ -4,7 +4,8 @@
 import { groupsOf, told, atRest } from '../../../walk5g.mjs';
 
 const argv = process.argv.slice(2), num = (f, or) => (argv.includes(f) ? Number(argv[argv.indexOf(f) + 1]) : or);
-const from = num('--from', 10), until = num('--until', Infinity), say = (v, k) => `${v[0].toFixed(k)} ± ${v[1].toFixed(k)}`;
+const from = num('--from', 10), until = num('--until', Infinity);
+const say = (v, k) => `${v[0].toFixed(k)} ± ${v[1].toFixed(k)}`;
 const mean = (v) => v.reduce((s, x) => s + x, 0) / v.length;
 const sem = (v) => Math.sqrt(v.reduce((s, x) => s + ((x - mean(v)) ** 2), 0) / (v.length * (v.length - 1)));
 function slopeOf(w, c) {
@@ -14,8 +15,9 @@ function slopeOf(w, c) {
   const left = w.reduce((s, l) => s + ((l[c] - y0 - (b * (l[0] - x0))) ** 2), 0);
   return [b, Math.sqrt(left / ((w.length - 2) * sxx))];
 }
-console.log('| walks | read, ps | density, g/cm3 | its halves | potential, kJ/mol | its slope, kJ/mol a ps | at rest | '
-  + 'V_s - V, kJ/mol | heats: travel, x, y, z, K | places at, K | own widths: A; rad x, y, z | push, MPa |');
+console.log('| walks | read, ps | density, g/cm3 | its halves | potential, kJ/mol | its slope, kJ/mol a ps | '
+  + 'at rest | V_s - V, kJ/mol | heats: travel, x, y, z, K | places at, K | own widths: A; rad x, y, z | '
+  + 'push, MPa |');
 console.log('|---|---|---|---|---|---|---|---|---|---|---|---|');
 const ices = new Map();
 for (const [name, g0] of groupsOf(argv[0], from)) {
@@ -32,8 +34,10 @@ for (const [name, g0] of groupsOf(argv[0], from)) {
   const rest = Math.abs(apart) <= 2 * joint && Math.abs(slope[0]) <= 2 * slope[1];
   const push = Number.isFinite(g.walks[0][0][15]) ? say(told(g, 15), 0) : '';
   console.log(`| ${name}, ${g.walks.length} of ${g.n} | ${from} to ${to} | ${say(told(g, 1), 4)} | `
-    + `${half.map((h) => say(h, 4)).join(', ')} | ${say(told(g, 2), 3)} | ${say(slope, 4)} | ${rest ? 'yes' : 'no'} | `
-    + `${say(told(g, 9), 4)} | ${[5, 6, 7, 8].map((c) => told(g, c)[0].toFixed(2)).join(' ')} | ${say(told(g, 4), 2)} | `
+    + `${half.map((h) => say(h, 4)).join(', ')} | ${say(told(g, 2), 3)} | ${say(slope, 4)} | `
+    + `${rest ? 'yes' : 'no'} | `
+    + `${say(told(g, 9), 4)} | ${[5, 6, 7, 8].map((c) => told(g, c)[0].toFixed(2)).join(' ')} | `
+    + `${say(told(g, 4), 2)} | `
     + `${[10, 11, 12, 13].map((c) => told(g, c)[0].toFixed(4)).join(' ')} | ${push} |`);
   if (push) {
     const key = `${g.mode}, ${g.kelvin} K${/L$/.test(name) ? ', long' : ''}`;

@@ -23,7 +23,8 @@ const unit = () => {
   }
 };
 // a water at an oxygen's place: two hydrogens 0.96 angstrom off along two drawn directions
-const water = (o) => [o, ...[0, 1].map(() => { const u = unit(); return o.map((x, c) => x + (0.96 * u[c])); })].flat();
+const arm = (o) => { const u = unit(); return o.map((x, c) => x + (0.96 * u[c])); };
+const water = (o) => [o, arm(o), arm(o)].flat();
 const SIDE = 29.5, TALL = 51.0;
 function gas(frames) {
   return Array.from({ length: frames }, () => {

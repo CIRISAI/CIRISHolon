@@ -6,7 +6,8 @@
 //          --out DIR
 //   The lines go to DIR/NAME.txt, and `node walk5g.mjs read --out DIR` pools them. The counts go to DIR/NAME.g.json.
 //   A frame is kept every --frame ps, 0.25, past --from ps, 10. --windows names parts of the walk in its stead, each
-//   from a ps to b ps, and the counts of a part go to DIR/NAME.ga-b.json: one walk tells its first part and its last. Under --mode classical a frame holds the molecules'
+//   from a ps to b ps, and the counts of a part go to DIR/NAME.ga-b.json: one walk tells its first part and its
+//   last. Under --mode classical a frame holds the molecules'
 //   own places. Under --mode spread it holds the two sides' places as the walk lays them at the step that stands,
 //   g_side(1, 1) and g_side(-1, 1), and the middles' places beside them.
 //   A count of a kind a to b at a distance r: over the frames, each site a of a molecule whose oxygen stands in the

@@ -25,7 +25,8 @@ export function turnOf(g, bin, k, half) {
   const t = [0, 1, 2].map((p) => pts.reduce((a, [x, y]) => a + (y * (x ** p)), 0));
   // the normal equations of c0 + c1 x + c2 x^2
   const det = (m) => (m[0][0] * ((m[1][1] * m[2][2]) - (m[1][2] * m[2][1])))
-    - (m[0][1] * ((m[1][0] * m[2][2]) - (m[1][2] * m[2][0]))) + (m[0][2] * ((m[1][0] * m[2][1]) - (m[1][1] * m[2][0])));
+    - (m[0][1] * ((m[1][0] * m[2][2]) - (m[1][2] * m[2][0])))
+    + (m[0][2] * ((m[1][0] * m[2][1]) - (m[1][1] * m[2][0])));
   const A = [[s[0], s[1], s[2]], [s[1], s[2], s[3]], [s[2], s[3], s[4]]], d = det(A);
   const c = [0, 1, 2].map((j) => det(A.map((row, i) => row.map((x, q) => (q === j ? t[i] : x)))) / d);
   const x = Math.abs(c[2]) > 1e-12 ? -c[1] / (2 * c[2]) : 0.0;
@@ -70,7 +71,8 @@ export function rowsOf(walks) {
     const pooled = walks[0].sets[set][kind].g.map((_, i) => mean(walks.map((w) => w.sets[set][kind].g[i])));
     const low = shapeOf(pooled, bin).low[0];
     rows.push({ set, kind, low, pooled,
-      peak: [0, 1].map((c) => of(each.map((e) => e.peak[c]))), lowAt: [0, 1].map((c) => of(each.map((e) => e.low[c]))),
+      peak: [0, 1].map((c) => of(each.map((e) => e.peak[c]))),
+      lowAt: [0, 1].map((c) => of(each.map((e) => e.low[c]))),
       second: [0, 1].map((c) => of(each.map((e) => e.second[c]))),
       near: of(walks.map((w) => within(w.sets[set][kind].n, bin, low))),
       far: of(walks.map((w) => mean(w.sets[set][kind].g.slice(-25)))),
@@ -81,23 +83,29 @@ export function rowsOf(walks) {
 function main(argv) {
   const dir = argv[0], table = argv.includes('--table') ? argv[argv.indexOf('--table') + 1] : null;
   const say = (v, k) => `${v[0].toFixed(k)} ± ${v[1].toFixed(k)}`, lines = [], md = argv.includes('--md');
-  if (md) console.log('| walks | places | count | first peak, A | its height | first low, A | its depth | neighbours inside the low | second peak, A | its height |\n|---|---|---|---|---|---|---|---|---|---|');
+  if (md) console.log('| walks | places | count | first peak, A | its height | first low, A | its depth | '
+    + 'neighbours inside the low | second peak, A | its height |\n|---|---|---|---|---|---|---|---|---|---|');
   for (const [name, walks] of groupsOf(dir)) {
     const w = walks[0], rows = rowsOf(walks);
     if (md) {
-      for (const r of rows) console.log(`| ${name}, ${walks.length} | ${r.set} | ${r.kind} | ${say(r.peak[0], 3)} | ${say(r.peak[1], 3)} | `
-        + `${say(r.lowAt[0], 3)} | ${say(r.lowAt[1], 3)} | ${say(r.near, 3)} inside ${r.low.toFixed(3)} A | ${say(r.second[0], 3)} | `
+      for (const r of rows) console.log(`| ${name}, ${walks.length} | ${r.set} | ${r.kind} | ${say(r.peak[0], 3)} | `
+        + `${say(r.peak[1], 3)} | ${say(r.lowAt[0], 3)} | ${say(r.lowAt[1], 3)} | ${say(r.near, 3)} inside `
+        + `${r.low.toFixed(3)} A | ${say(r.second[0], 3)} | `
         + `${say(r.second[1], 3)} |`);
       for (const r of rows) lines.push([name, r.set, r.kind, ...r.pooled.map((x) => x.toFixed(4))].join('\t'));
       continue;
     }
-    console.log(`${name}: ${walks.length} walks, ${w.mode}, ${w.kelvin} K${w.ice ? `, ice at a side of ${w.side}` : ''}`
-      + `, ${w.kind === 1 ? 'coins' : 'three values'}, a frame every ${w.frame} ps past ${w.from} ps${w.to ? ` to ${w.to} ps` : ''}`);
+    console.log(`${name}: ${walks.length} walks, ${w.mode}, ${w.kelvin} K`
+      + `${w.ice ? `, ice at a side of ${w.side}` : ''}`
+      + `, ${w.kind === 1 ? 'coins' : 'three values'}, a frame every ${w.frame} ps past ${w.from} ps`
+      + `${w.to ? ` to ${w.to} ps` : ''}`);
     for (const r of rows) {
-      if (r.kind === 'OO') console.log(`  ${r.set}: ${r.frames} frames a walk, divided by ${say(r.density, 4)} g/cm3 in `
+      if (r.kind === 'OO') console.log(`  ${r.set}: ${r.frames} frames a walk, divided by ${say(r.density, 4)} `
+        + 'g/cm3 in '
         + 'the middle third');
       console.log(`    ${r.kind}  first peak ${say(r.peak[0], 3)} A, ${say(r.peak[1], 3)}; first low `
-        + `${say(r.lowAt[0], 3)} A, ${say(r.lowAt[1], 3)}; ${say(r.near, 3)} neighbours inside ${r.low.toFixed(3)} A; `
+        + `${say(r.lowAt[0], 3)} A, ${say(r.lowAt[1], 3)}; ${say(r.near, 3)} neighbours inside `
+        + `${r.low.toFixed(3)} A; `
         + `second peak ${say(r.second[0], 3)} A, ${say(r.second[1], 3)}; ${say(r.far, 3)} from 5.5 to 6 A`);
       lines.push([name, r.set, r.kind, ...r.pooled.map((x) => x.toFixed(4))].join('\t'));
     }

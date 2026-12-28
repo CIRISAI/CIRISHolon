@@ -1,0 +1,13 @@
+exit 0, s4d, 9 s   PASS  the kernel, S4d: the committed kernel_s4d.wasm meets the referee's pins (pins4d.sha256; S4d 7 gates, the solves of the pairs and triples kept in s4d_runs)
+exit 0, s4g, 8 s   PASS  the kernel, S4g: the committed kernel_s4g.wasm meets the referee's pins (pins4g.sha256; S4g 5 gates, the cost a quiet-machine run)
+exit 0, s4t, 4 s   PASS  the kernel, S4t: the committed kernel_s4t.wasm meets the referee's pins (pins4t.sha256; S4t 4 gates, the cost a quiet-machine run)
+exit 0, s4p, 24 s   PASS  the kernel, S4p: the committed kernel_s4p.wasm meets the referee's pins (pins4p.sha256; S4p 8 gates, P9 a quiet-machine run)
+exit 0, s4l, 86 s   PASS  the kernel, S4l: the committed kernel_s4l.wasm meets the referee's pins (pins4l.sha256; S4l 7 gates, the 24 pairs of the map and the cost a quiet-machine run)
+exit 0, s5a_2, 186 s   PASS  the kernel, S5a, the final law: the committed kernel_s5a.wasm is the spread walk's text on its rows' record (pins5a.sha256; gate5a.mjs 15 of 15 without the costs 
+exit 0, s5i, 135 s   PASS  the kernel, S5i: the committed kernel_s5i.wasm meets the referee's pins (pins5i.sha256; S5i 5 of 5 gates, the cost a quiet-machine run)
+exit 0, s5f, 220 s   PASS  the kernel, S5f: the committed kernel_s5f.wasm meets the referee's pins (pins5f.sha256; S5f 13 tests, F14 a quiet-machine run)
+exit 0, s5l, 102 s   PASS  the kernel, S5l: the committed kernel_s5l.wasm meets the referee's pins (pins5l.sha256; S5l 8 gates, L9 a quiet-machine run)
+exit 0, s5y, 14 s   PASS  the kernel, S5y: the committed kernel_s5y.wasm meets the referee's pins (pins5y.sha256; S5y 7 gates, Y8 a quiet-machine run)
+exit 0, s5p, 92 s   PASS  the kernel, S5p: the committed kernel_s5p.wasm meets the referee's pins (pins5p.sha256; S5p 7 tests, P8 a quiet-machine run)
+exit 0, thesheetincounts, 24 s   PASS  the kernel, the sheet in counts: build_s5n.sh's default is kernel_s5n.wasm, count5v.mjs D0 to D4 with no walk, 13 of 13 faults caught
+exit 0, s5u, 160 s   PASS  the kernel, S5u: the committed kernel_s5u.wasm meets the referee's pins (pins5u.sha256; S5u 9 of 9 gates, the cost a quiet-machine run)

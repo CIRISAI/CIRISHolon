@@ -245,7 +245,7 @@ impl Shared {
     fn three(f: &mut Form, s: &Sum, r: &Pulls, m: &[f64], far: bool) -> (f64, f64) {
         let p = r.around(m, 3)[0].clone();
         let (p1, p2) = (six(&p[0]), six(&p[1]));
-        let o = s.own(&sum4::columns(&sum4::gathered(&r.lines, m)));
+        let o = s.own_of(&sum4::gathered(&r.lines, m), m);
         let q: [f64; 6] = std::array::from_fn(|k| if far { p1[k] + o[k] } else { (p1[k] + p2[k]) + o[k] });
         let aq = Shared::ten(f, r, &q);
         let a1 = Shared::ten(f, r, &p1);

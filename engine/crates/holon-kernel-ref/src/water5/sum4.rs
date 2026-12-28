@@ -58,6 +58,7 @@
 
 use super::fit5u::{self, Lines};
 use super::form5::{self, gather, Form, Gather, AT, LEN, ROOM};
+use super::own4::Field;
 use super::pull4::{Pull, Pulls};
 use super::*;
 
@@ -72,7 +73,7 @@ pub const OWN: usize = 2_424;
 pub const AT_FNV: usize = OWN + (4 * EVEN) + (2 * ODD);
 pub const RECORD: usize = 8 * (AT_FNV + 1);
 /// The bits of S4r's kinds that a pull needs.
-const FORMS: i32 = 0x3F_FFF0;
+pub(super) const FORMS: i32 = 0x3F_FFF0;
 
 fn word(rec: &[u8], k: usize) -> f64 {
     get_f64(rec, 8 * k)
@@ -173,6 +174,8 @@ pub fn lowest(h: &mut [[f64; STATES]; STATES]) -> f64 {
 /// A record and a molecule's sums.
 pub struct Sum {
     pub rec: Vec<u8>,
+    /// S4f's field (`own4.rs`), which joins the own pull; none on S4m's module and S4s's.
+    pub field: Option<Field>,
     s: [f64; 6],
     acc: f64,
     count: i32,
@@ -190,9 +193,9 @@ fn pull(v: &[f64; 6]) -> Pull {
 impl Sum {
     pub fn new(rec: &[u8]) -> Sum {
         assert_eq!(rec.len(), RECORD, "a record of the summed pull");
-        Sum { rec: rec.to_vec(), s: [0.0; 6], acc: 0.0, count: 0, last: 0.0, said: [0.0; 6] }
+        Sum { rec: rec.to_vec(), field: None, s: [0.0; 6], acc: 0.0, count: 0, last: 0.0, said: [0.0; 6] }
     }
-    fn stands(&self, bits: i32) -> bool {
+    pub(super) fn stands(&self, bits: i32) -> bool {
         get_i32(&self.rec, 0) & bits == bits
     }
 
@@ -236,8 +239,17 @@ impl Sum {
         [y[0] + y[4], y[0] - y[4], y[1], y[2] + y[5], y[2] - y[5], y[3]]
     }
 
+    /// The own pull of a triple: the columns' of its gatherings, and the field's where it stands.
+    pub fn own_of(&self, g: &[Gather; 6], m: &[f64]) -> [f64; 6] {
+        let o = self.own(&columns(g));
+        match &self.field {
+            Some(f) => f.joins(o, m),
+            None => o,
+        }
+    }
+
     /// A row of the room that has `many` waters, or none.
-    fn row(f: &Form, i: i32, many: usize) -> Option<Vec<f64>> {
+    pub(super) fn row(f: &Form, i: i32, many: usize) -> Option<Vec<f64>> {
         if !(0..ROOM as i32).contains(&i) {
             return None;
         }
@@ -296,7 +308,7 @@ impl Sum {
         let r = Pulls::read(&f.pulls);
         let p = r.around(&m, 3)[0].clone();
         let (p1, p2) = (six(&p[0]), six(&p[1]));
-        let o = self.own(&columns(&gathered(&r.lines, &m)));
+        let o = self.own_of(&gathered(&r.lines, &m), &m);
         let q: [f64; 6] = std::array::from_fn(|k| if far != 0 { p1[k] + o[k] } else { (p1[k] + p2[k]) + o[k] });
         let aq = Sum::ten(f, &r, &pull(&q));
         let a1 = Sum::ten(f, &r, &p[0]);

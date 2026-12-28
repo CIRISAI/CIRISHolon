@@ -8,3 +8,5 @@
   17.5 ps  0.9396 g/cm3  -53.734 kJ/mol  240.6 K  places at 234.9 K  push 101 MPa  beside -0.0085 kJ/mol, 1.26 on the sides  209 s
   20.0 ps  0.9410 g/cm3  -53.742 kJ/mol  240.1 K  places at 234.4 K  push 94 MPa  beside -0.0086 kJ/mol, 1.16 on the sides  227 s
   22.5 ps  0.9373 g/cm3  -53.745 kJ/mol  239.9 K  places at 234.1 K  push 75 MPa  beside -0.0087 kJ/mol, 1.11 on the sides  247 s
+  25.0 ps  0.9401 g/cm3  -53.781 kJ/mol  240.6 K  places at 234.8 K  push 88 MPa  beside -0.0089 kJ/mol, 1.13 on the sides  266 s
+  27.5 ps  0.9396 g/cm3  -53.794 kJ/mol  239.4 K  places at 233.8 K  push 76 MPa  beside -0.0088 kJ/mol, 1.10 on the sides  285 s

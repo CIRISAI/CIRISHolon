@@ -51,7 +51,7 @@ const PLANTS = [
   ["the law's record goes with another sheet than the page's", () => edit(`${D}/cube-own.js`, 'of: "', 'of: "another '), 7],
   ['a state that the page shows was not run', () => { const p = path.join(tmp, K, 'water_runs/page/own_runs.txt'); fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/^ok.*water 523.*\n/m, '')); }, 7],
   ["the box's bath is marked 5% over the cell's heat", () => edit(`${D}/cube-own.js`, 'X.m_set_bath(1, this.T * this.said, BATH_TAU)', 'X.m_set_bath(1, 1.05 * this.T * this.said, BATH_TAU)'), 7],
-  ["the walls stand 6 angstroms too close", () => edit(`${D}/cube-own.js`, 'tall: room / (side * side) + gapOf(d.T, d.rho)', 'tall: room / (side * side) + gapOf(d.T, d.rho) - 6'), 7],
+  ["the walls stand 6 angstroms too close", () => edit(`${D}/cube-own.js`, 'tall: room / (side * side) + gapOf(d.T, d.rho)', 'tall: room / (side * side) + gapOf(d.T, d.rho) - 6'), 7, 'weight'],
   ["the box takes in heat while its bath is off", () => edit(`${D}/cube-own.js`, 'this.K.X.m_set_bath(0, this.T, BATH_TAU);', 'this.K.X.m_set_bath(1, 1.3 * this.T, 1);'), 7],
   ["steam too thin for the module's box is called the kernel's", () => edit(`${D}/index.html`, 'if (r && r.ok) return { ok: true, own: true };', 'if (r) return { ok: true, own: true };'), 7],
   ["a number of the air's law is changed", () => edit(`${D}/air-law.js`, '"damping":2.2', '"damping":2.25'), 7],
@@ -65,8 +65,9 @@ let bad = 0;
 const line = (ok, text) => { console.log(`${ok ? 'ok  ' : 'FAIL'}  ${text}`); if (!ok) bad++; };
 fresh(); { const r = run(); line(r.code === 0 && r.fails.length === 0, `clean copy: the check passes${r.code ? ` (${r.err})` : ''}`); }
 let caught = 0, n = 0;
-for (const [name, plant, w] of PLANTS) {
+for (const [name, plant, w, by] of PLANTS) {
   if (pick && !(pick === 'W7' ? w === 7 : pick === 'rest' ? w !== 7 : name.includes(pick))) continue;
+  if (by === 'weight' && process.env.REHEARSAL) { console.log(`--    ${name}: not planted: the weight catches it, and a rehearsal beside another law's sheet does not judge the weight`); continue; }
   fresh(); plant(); const r = run([w === 7 ? '--only' : '--without', 'W7']); n++; if (r.code !== 0) caught++;
   line(r.code !== 0, `${name}: ${r.code !== 0 ? `caught${r.fails.length ? ` (${[...new Set(r.fails)].join(', ')})` : ' (the check stopped)'}` : 'NOT CAUGHT'}`);
 }

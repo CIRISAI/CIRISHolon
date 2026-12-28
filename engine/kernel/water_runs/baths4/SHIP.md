@@ -19,17 +19,23 @@ The results are `engine/kernel/S5G_RESULTS.md`. The walks one by one are `REPORT
 
 `s5g_runs/mend/` holds edition 3b's walks. No gate reads them.
 
-## What is red, for the shipping session's word
+## What is red or open, for the shipping session's word
 
 1. **N3's energy.** -54.991 ± 0.017 kJ/mol a molecule against -54.90 ± 0.05. The bar is not moved. The trial's own
    host, four seeds, reads -54.977 ± 0.028.
-2. **T6, the cost.** @T6@
+2. **T6, the cost.** 2.28 and 2.13 of a step of S5s in two whole runs, and 2.16 to 2.18 alone, against 2.2. It is
+   at the bar's edge on this machine, so a run reads it red or green.
 3. **T4 holds the control to its older bar**, -55.03 ± 0.05 kJ/mol, and passes on the walks that N3 misses. The two
    bars are 0.13 kJ/mol apart, and one of them is to go.
+4. **T3, T6 and N5 have no planted fault that turns them red.** Every other test has one.
+
+N2 is met, and two of its turnings stand over the bath: 0.8 and 1.2 K of 300 K, 2.6 and 4.7 of their errors.
 
 ## The checks, from `engine/`
 
-The CI's form takes no cost. @CI@
+The CI's form takes no cost. It reads 13 of 14 at 373 records with N3 red, so a CI line greps
+`S5g kernel gates: 13/14 (373 records)` and is to say that N3 is the red one. N2 walks 280 ps
+in it, four processes at once, and the gate takes 250 s on four cores.
 
 ```
 cargo run -q --release -p holon-kernel-ref --example pin5g >/dev/null

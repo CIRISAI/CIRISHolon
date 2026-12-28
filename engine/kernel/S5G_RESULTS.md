@@ -28,7 +28,9 @@ rates at zero the step is the second edition's by bits.
 ## The tests
 
 `PATH` holds `wasm-tools`. The referee's own test is
-`cargo test --release -p holon-kernel-ref --test kernel5g_ref`, 6 of 6. `node gate5g.mjs --second FILE` reads @GATE@.
+`cargo test --release -p holon-kernel-ref --test kernel5g_ref`, 6 of 6. `node gate5g.mjs --second FILE`
+reads 13 of 14 at 373 records in its second whole run on a quiet machine, with N3 red. The first whole run read 12 of
+14, with T6 red too.
 
 | test | reading |
 |---|---|
@@ -38,20 +40,43 @@ rates at zero the step is the second edition's by bits.
 | T3 the wells | by the sums, three values stand nearer the exact states than coins |
 | T4 a published ice | the pairs within 1.3e-13 hartree of the formula; its walks meet T4's own bars |
 | T5 the heats | 120 waters of law 7 within 0.39 K of a bath of 300 K; the bar is 1 K |
-| T6 the cost | @T6@ |
+| T6 the cost | 2.13 and 2.28 of a step of S5s in the two whole runs; the bar is 2.2: met in one, missed in the other |
 | N0 the second edition | its 288 records of six scripts by bits, the rates at zero |
 | N1 the noise by bits | 85 records; 2,160 of the baths' draws are their keys' in whole numbers |
 | N2 the noise's heats | 299.85, 300.83, 300.04 and 301.22 K, each within 0.33 K, no steer; the bar is 1.5 K of 300 K |
 | N3 the control | two density bars and the agreement met; the energy missed |
 | N4 the control's heats | the gate's walk within 0.18 K of 300 K, seven walks within 0.10 K of 240 K |
-| N5 the noise's cost | 1.071 of a step of the second edition; the bar is 1.10 |
+| N5 the noise's cost | 1.071 and 1.065 of a step of the second edition; the bar is 1.10 |
 | N6 the noise's spring | at the bath's heat within 2.3e-15 at nine points of step and rate |
 
 `water_runs/baths4/REPORT.md` holds N3's walks one by one.
 
 ## The planted faults
 
-@PL@
+`node plants5g.mjs` reads the gate on each fault, without the costs. All sixteen are caught.
+
+| fault | what is planted | red |
+|---|---|---|
+| `one_side` | one side only | T0, T1, T2, T5, N0, N1 |
+| `no_moment` | the moment not sent back | T0, T1, N0, N1 |
+| `turn_changed` | two axes' widths changed over | T0, T4, N0, N1 |
+| `free_width` | the free width for all | T0, T2, N0 |
+| `classical_unread` | the classical walk's own springs not read | T0, T2, N0 |
+| `one_bath` | one bath for all | T0, T5, N0, N1 |
+| `key_twice` | a draw's key used twice | T0, N0, N1 |
+| `spread_stretched` | the push with the spread stretched | T0, T4, N0 |
+| `gap_every_pass` | the gap read at every pass | T0, T1, N0, N1 |
+| `zero_draws` | a rate of zero that still draws | T0, T2, T5, N0, N1 |
+| `turn_keys` | the turnings' draws keyed as travel's | T0, N1, N2 |
+| `factor_kept` | the factor kept beside the noise | T0, N1, N2, N4 |
+| `draw_at_end` | the baths after the whole move | T0, N1, N2 |
+| `spring_at_end` | the spring's draw at the step's end | N6 |
+| `rates_zero` | N3's walks at rates of zero | N3 |
+| `steer_turned` | a steer with its sign turned | T0, N1, N4 |
+
+N3 is red on the module with no fault, so `rates_zero` is caught by N3's words: the reading that is red is
+another. Three tests have no fault that turns them red: T3, which reads the wells by sums and asks nothing of the
+module's step, and the two costs, T6 and N5.
 
 ## What the build changed after a run
 

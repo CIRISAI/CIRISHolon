@@ -20,6 +20,7 @@ with 4 cores, Node 22, wasm-tools 1.264.0.
 
 | test | bar | reading | |
 |---|---|---|---|
+| T6 | at most 2.2 of a step of S5s | 2.28 in the first whole run, 2.13 in the second | **at the bar's edge** |
 | N0 | by bits, every record | the second edition's 288 records of six scripts by bits | met |
 | N1 | by bits | 85 records of the script `noise` by bits at the module's first run; 2,160 baths' draws are their keys' | met |
 | N2 heats | each within 1.5 K of 300 K | 299.85 ± 0.33, 300.83 ± 0.32, 300.04 ± 0.32, 301.22 ± 0.26 K, four seeds of 70 ps | met |
@@ -29,7 +30,7 @@ with 4 cores, Node 22, wasm-tools 1.264.0.
 | N3 energy at 22.0 A, 5 fs | -54.90 ± 0.05 kJ/mol | -54.991 ± 0.017 | **missed** |
 | N3 the three agree at 22.0 A | two joint errors, pair by pair | at most 1.3 in the density and 1.2 in the energy | met |
 | N4 | each heat within 1 K of the bath | the gate's walk 299.85 to 300.18 K; seven walks within 0.10 K of 240 K | met |
-| N5 | at most 1.10 | 1.071 of the second edition's module, 69.0 against 64.4 ms | met |
+| N5 | at most 1.10 | 1.071 and 1.065 of the second edition's module in two runs | met |
 | N6 | 1 within 1e-9 | 1 within 2.3e-15 at the nine points; the draw at the step's end reads the note's table | met |
 
 **N2 is walked longer than its first text.** One seed of 20 ps read 300.54, 303.03, 300.18 and 301.37 K, a miss. A
@@ -56,8 +57,8 @@ hot, read from 10 ps. Four seeds have their error by the walks, and one seed by 
 - Seeds 1002 to 1004 were walked after seed 1001 was read. Seed 1001 alone misses the energy's bar by more.
 - The energy holds still under the step and the rates: -54.991, -54.990 and -54.965 kJ/mol. Edition 3 read -55.436,
   -55.318 and -55.812 there.
-- The level stands 0.091 kJ/mol under the bar's centre, which is one walk of the trial's host over 6 to 35 ps. The next
-  part reads that centre again.
+- The level stands 0.091 kJ/mol under the bar's centre, which is one walk of the trial's host over 6 to 35 ps. The
+  next part reads that centre again.
 - T4 of the gate holds the same walks to its older bar, -55.03 ± 0.05 kJ/mol, and meets it. `BATHS2.md` states N3's
   bar again and says nothing of T4's. Which of the two the control is held to is the leading session's.
 
@@ -79,8 +80,8 @@ true moments, 5 and 10 a ps, its own Gaussian noise, 60 ps past 10. `count7.wasm
 
 - The two walks agree in all three within one joint error. They share the law's pass and the slab's start. The step's
   text, the turning, the noise's kind and the rates are each host's own.
-- A walk of the host scatters by 0.056 kJ/mol, so the bar's centre of -54.896 was one walk's luck. The miss of N3's bar
-  stays in the table as it was read, and the bar is not moved.
+- A walk of the host scatters by 0.056 kJ/mol, so the bar's centre of -54.896 was one walk's luck. The miss of N3's
+  bar stays in the table as it was read, and the bar is not moved.
 
 ## Choices made in the build, each for the leading session to overrule
 
@@ -93,4 +94,37 @@ true moments, 5 and 10 a ps, its own Gaussian noise, 60 ps past 10. `count7.wasm
 
 ## The planted faults
 
-The sixteen faults are being read by the whole gate, three groups at once.
+Each is read by the whole gate without the costs. All sixteen are caught.
+
+| fault | what is planted | red |
+|---|---|---|
+| `one_side` | one side only | T0, T1, T2, T5, N0, N1 |
+| `no_moment` | the moment not sent back | T0, T1, N0, N1 |
+| `turn_changed` | two axes' widths changed over | T0, T4, N0, N1 |
+| `free_width` | the free width for all | T0, T2, N0 |
+| `classical_unread` | the classical walk's own springs not read | T0, T2, N0 |
+| `one_bath` | one bath for all | T0, T5, N0, N1 |
+| `key_twice` | a draw's key used twice | T0, N0, N1 |
+| `spread_stretched` | the push with the spread stretched | T0, T4, N0 |
+| `gap_every_pass` | the gap read at every pass | T0, T1, N0, N1 |
+| `zero_draws` | a rate of zero that still draws | T0, T2, T5, N0, N1 |
+| `turn_keys` | the turnings' draws keyed as travel's | T0, N1, N2 |
+| `factor_kept` | the factor kept beside the noise | T0, N1, N2, N4 |
+| `draw_at_end` | the baths after the whole move | T0, N1, N2 |
+| `spring_at_end` | the spring's draw at the step's end | N6 |
+| `rates_zero` | N3's walks at rates of zero | N3 |
+| `steer_turned` | a steer with its sign turned | T0, N1, N4 |
+
+N3 is red on the module with no fault, so `rates_zero` is caught by N3's words: the reading that is red is
+another. Three tests have no fault that turns them red: T3, which reads the wells by sums and asks nothing of the
+module's step, and the two costs, T6 and N5.
+
+## The gate whole
+
+`node gate5g.mjs --second FILE` ran twice on a quiet machine, 355 and 351 s. The first run reads 12 of 14, with N3 and
+T6 red. The second reads 13 of 14, with N3 red. The two runs agree in every word but the costs.
+
+T6 read alone gives 2.18, 2.16 and 2.17 between the two runs. On this machine the second edition reads 2.00 and
+edition 3b 2.06. The bar of 2.2 is not moved. The excess over the second edition is not traced to a line.
+
+The ship note is `SHIP.md` beside this file, and the results file is `engine/kernel/S5G_RESULTS.md`.

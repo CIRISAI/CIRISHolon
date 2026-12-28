@@ -1,56 +1,62 @@
-# Line sheet, machine 14: the kept sheet (tier S5e)
+# Line sheet: the kept sheet (tier S5e), on machine 14 and then 53
 
-Brief 38 is `engine/kernel/briefs/KEPT.md`. This file is kept current while the pass walks. Every number below is
-the kernel's own water under law 7; real water is not set beside any of them here.
+Brief 38 is `engine/kernel/briefs/KEPT.md`; its part 8 says how another law's sheet is made. Every number below is the
+kernel's own; real water is not set beside any of them here. Machine 14's branch, `claude/water-runs-14`, ended with
+the interim edition of the baths. Its folder `pass3b/`, its list and its module stand there and are not on this branch.
 
 ## 1. What is built
 
 | piece | file | state |
 |---|---|---|
-| the brief, with its bars | `briefs/KEPT.md` | written before the build, amended in place (part 6 below) |
-| the referee | `crates/holon-kernel-ref/src/water5/spread5g.rs`, `Spread::sums` | S5g's bits with the flag clear |
-| the pins | `examples/pin5e.rs`, `kernel/pins5e.json`, `pins5e.sha256` | 529 records of 7 scripts |
+| the brief, with its bars | `briefs/KEPT.md` | the bars as written; part 6 below names what moved |
+| the referee | `crates/holon-kernel-ref/src/water5/spread5g.rs`, `Spread::sums` | the fourth edition's bits with the flag clear |
+| the pins | `examples/pin5e.rs`, `kernel/pins5e.json`, `pins5e.sha256` | 632 records of 8 scripts |
 | the referee's tests | `tests/kernel5e_ref.rs` | 4 of 4 pass |
-| the kernel's fork | `kernel/src_s5e/`, `build_s5e.sh`, `kernel_s5e.wasm` | equal to the pins by bits |
+| the kernel's fork | `kernel/src_s5e/`, `build_s5e.sh`, `kernel_s5e.wasm`, sha256 `7d245370…` | equal to the pins by bits; its parent is `kernel_s5g.wasm`, `315221ec…` |
 | the host's arithmetic | `kernel/kept5e.mjs` | K, the springs, the widths, the count's own part, the host's term |
 | the law's program | `kernel/row5e.mjs`, on `row5s.mjs`, taken by `press5v.mjs --law` | the classical files are not edited |
-| the pass's module | `water_runs/sheet/kernel_row5e.wasm` | the book laid over the fork, 5,301 pages |
-| the gate, the faults, the cost | `gate5e.mjs`, `plants5e.mjs`, `step_time5e.mjs` | green; the faults in part 3 |
-| the pair's second virial | `virial5e.mjs`, `water_runs/sheet/B.json` | part 5 |
-| the pass | `water_runs/sheet/pass.list`, `walk.sh`, `places5e.json`, `pass/` | the rehearsal on edition 3b walks, part 4 |
+| the pass's module | `water_runs/sheet/kernel_row5e.wasm`, sha256 `c2087c10…` | the book laid over the fork, 5,301 pages |
+| another law's record | `law5e.mjs` | lays it, says it, tests it |
+| a law's folder, its refusals, its shares | `pass5e.mjs`, `water_runs/sheet/begin.sh`, `walk.sh`, `finish.sh` | rehearsed, part 4 |
+| the melting, the second virial, the readings, the sheet's places | `melt5e.mjs`, `virial5e.mjs`, `readings5e.mjs`, `sheet5e.mjs` | read a law's folder alone |
+| the gate, the faults, the cost | `gate5e.mjs`, `plants5e.mjs`, `step_time5e.mjs` | parts 2 and 3 |
 
 The fork keeps 17 words: four sums a kind (travel, and the turnings about the molecule's own x, y, z) and the count
 of their passes. `g_read(30)` to `g_read(46)` give them. No place, velocity or push moves by them.
 
 The energy of a row is `3NkT + <V_s> + K`, with `K = (1/2) sum over the kinds of <w dV_s/dw>`, a pass's mean of the
 first row of sums. The referee's test (d) reads the identity `w dV_s/dw = w^2 num` on the walk of 120 waters of law
-7 by a stretch of the widths: 258.063584 against 258.063584 kJ/mol, 4.5e-10 apart. The turnings hold it as the
-travel does, so the design's open point 7 is closed.
+7 by a stretch of the widths: 258.063584 against 258.063584 kJ/mol, 4.5e-10 apart.
 
 ## 2. The gate: each test, its bar, its reading
 
-`node gate5e.mjs`, from `engine/kernel`. The springs' scene is 120 waters free of each other, each in its own
-spring, 240 K, a step of 1 fs, 5 ps unread and 40 ps read.
+`node gate5e.mjs`, from `engine/kernel`, on the fourth edition. The springs' scene is 120 waters free of each other,
+each in its own spring, 240 K, a step of 1 fs, 5 ps unread and 40 ps read.
 
 | test | bar | reading | |
 |---|---|---|---|
-| E0 bits | every script's records are `pins5e.json`'s | 529 records of 7 scripts | met |
-| E0 digests | `src_s5g/`, `kernel_s5g.wasm`, `kernel_s5s.wasm` keep their bytes | 10 files | met |
-| S1 the spring's energy | within 1% of `3kT f coth f + (3/2)kT` at `hbar omega/kT` of 1, 3, 5 | 4.7474 of 4.7459, 6.4730 of 6.4716, 9.1032 of 9.1018 kT, by a given width and by the own; 0.030% at most | met |
-| S2 the spring's free energy | within 1% of `3kT ln(sinh f/f)` | 0.1240, 1.0510, 2.6514 kT, each on its closed form; under 0.001% | met |
-| S3 one function | energy with the term of `M` within 1% of the slope of `F/T` in `1/T` | 6.6133 against 6.6117 kT; 0.024% | met |
+| E0 bits | every script's records are `pins5e.json`'s | 632 records of 8 scripts | met |
+| E0 digests | the parent's and the classical tier's files keep their bytes | equal | met |
+| S1 the spring's energy | within 1% of the closed form at `hbar omega/kT` of 1, 3, 5 | 0.030% at most, by a given width and by the own | met |
+| S2 the spring's free energy | within 1% of `3kT ln(sinh f/f)` | under 0.001% | met |
+| S3 one function | energy with the term of `M` within 1% of the slope of `F/T` in `1/T` | 6.6133 against 6.6117 kT, 0.024% | met |
 | S4 zero | widths of zero: `kernel_s5s.wasm`'s bits over 40 steps of 120 waters | equal on the fork and on the pass's module | met |
-| S4 a unit | `--spread zero` writes the file of `--spread off` but for its calls | `W1:0.50` at a twentieth of its spans, equal | met |
-| S4g the fork | `kernel_s5g.wasm`'s bits over 40 steps, widths given and own | equal, both | met |
-| S5 the thin end | `K` a molecule under 1% of `kT` at 0.03 g/cm3 and 750 K | 0.00433 kT; 1,200 passes over 1,200 steps | met |
+| S4 a unit | `--spread zero` writes the file of `--spread off` but for its calls | equal | met |
+| S4g the fork | `kernel_s5g.wasm`'s bits over 40 steps | equal by a given width, the own, and with the baths' draws | met |
+| S5 the thin end | `K` a molecule under 1% of `kT` at 0.03 g/cm3 and 750 K | 0.00458 kT; 1,200 passes over 1,200 steps | met |
 | S6 the book, bits | the walk under the book is the fork's by bits | equal, 240 molecules, 160 steps | met |
-| S6 the book, a full box | the two gauges within three joint errors, 600 molecules at 1.00 g/cm3, 350 K | walls 99.9 ± 11.6, molecules 92.7 ± 15.4 MPa | met |
+| S6 the book, a full box | the two gauges within three joint errors, 600 molecules at 1.00 g/cm3, 350 K | walls 112.8 ± 8.8, molecules 112.3 ± 5.2 MPa | met |
 | S7 the widths stand still | the spring over the spring of the mean width within 0.01 of 1 | 1.00000 at the three | met |
 | H1 a refusal | a slab under one width for all is refused | refused | met |
-| S8 the cost | a spread step at most 2.2 of `kernel_s5s.wasm`'s, 600 molecules, median of five | 91.2 against 44.7 ms: 2.04 | met |
+| S8 the cost | a spread step at most 2.2 of `kernel_s5s.wasm`'s, 600 molecules, median of five | 75.5 against 38.6 ms: 1.96 | met |
+| N1 the record | another law's record in the pass's module: its digest, and 40 steps of 240 waters by bits | law 9's, digest `b7e9f229253e99f1`; equal; 13,654 bytes move | met |
+| N2 a refusal | a unit or a record of another law, edition or scale | refused, each | met |
+| N3 the shares | every unit in one share; by 12 the longest share no longer than the longest unit | 59 units, 105 minutes | met |
+| N4 a law heard | the walk's own potential within 1e-9 kJ/mol, law 7 heard of itself 0 | equal, 0 | met |
+| N5 the melting | by hand within 1e-6 K, from planted ends | 277.4397 K | met |
 
-The gate ran whole once, in two calls (E0, S1, S2, S3, S7, S4g, S5, H1; then S4, S6, S8). The second whole run is
-owed and is made when a core is free of the pass.
+The lines were run in parts on this edition, each green, E0 to S7 before `row5e.mjs` took its folder and `L`. One whole
+run in a single call is owed; it is made when this machine is free of its share, for S8 reads a clock.
 
 ## 3. The planted faults
 
@@ -73,76 +79,67 @@ owed and is made when a core is free of the pass.
 | one width for all in a slab is taken | `row5e.mjs` | H1 |
 | the mode left off in a unit | `row5e.mjs` | S5 |
 
-All 14 are caught. The classical `B` handed with a spread pass is a fault of the readings; it is planted when the readings stand.
+| a law is heard on one side only | `row5e.mjs` | N4 |
+| the last numbers of the record are not laid | `law5e.mjs` | N1 |
+| a record of another law is taken | `pass5e.mjs` | N2 |
+| a share loses its short units | `pass5e.mjs` | N3 |
+| the two ends of a law are added with one sign | `melt5e.mjs` | N5 |
 
-## 4. The pass
+All 19 are caught. `N1` itself tries one byte left as law 7's in three ways, and each is felt. The classical `B` handed
+with a spread pass cannot be handed any more: the readings take `B` from the folder's own unit.
 
-`water_runs/sheet/pass.list` holds 52 units, a command a line, from `engine/kernel`. A record is
-`water_runs/sheet/pass/<unit>.json` with `<unit>.txt`; `<unit>.done` says that a unit of `press5v.mjs` holds its last
-reading. The folder is flat, and not a folder a unit as the task's note has it: `press5v.mjs` and the row's units
-read `clock.json` and `R1.json` beside their own files. `bash water_runs/sheet/walk.sh AT_ONCE SHARE OF` walks a
-share.
+## 4. The pass of another law
 
-The units, in the list's order: `R3` (4, the liquid from 500 to 250 K), `W1` at 0.96 to 1.071 g/cm3 (7, the places
-of 260 to 440 K), `R1w` (10, ice at 240 K at five sides and two heights), `R2` (4, ice at 200, 220, 240, 260 K),
-`W4` and `W4:warm` (ice's rise at 200, 220, 240, 250, 265 K), `F` (8, the free energies' two ends at 250 and 270
-K), `R6` (5 fronts at 260 to 320 K), `W1` at 0.03 to 0.88 g/cm3 (8), `W2` (4 slabs at 420 to 570 K).
+Three commands, from `engine/kernel`; the brief's part 8 says each choice, and what of law 7's classical pass was
+replaced and what stays.
 
-A unit's file gains `kept`: the seed, the passes and the steps, and for every bath a block of 2 ps each: the
-places' own temperature, the temperature of the own widths, `K` a molecule, each kind's mean spring and mean square
-of width, the four heats, the count's own part and S7's ratio.
+| command | where | what it writes |
+|---|---|---|
+| `bash water_runs/sheet/begin.sh FOLDER LAW EDITION` | one machine, once | the record, its digest, the ice's side at 240 K, `pass.list` |
+| `bash water_runs/sheet/walk.sh AT_ONCE SHARE OF FOLDER` | every machine its share, from 0 | a unit's `.json`, `.txt` and `.done`; those are what a machine commits |
+| `bash water_runs/sheet/finish.sh FOLDER` | one machine, at the end | `FOLDER/out`: `readings.json`, `sheet5v.json`, `sheet5v.bin`, `gate.txt` |
 
-**The rehearsal walks, on the interim edition 3b.** The leading session's words of 27 and 28 December: the spread
-walk's baths change. Edition 3b (machine 15, commit 97254e56, `kernel_s5g.wasm` sha256 a29303dc...) draws the baths'
-noise at the step's end, at 10 a ps for travel and 40 a ps for the turnings. The fourth edition moves the draw to the
-middle of the move. The whole pass is walked on 3b as a rehearsal and a first sheet, into `pass3b/`; it is walked
-again on the fourth edition into `pass/`, and the two sheets are then told row by row.
+`walk.sh` needs Node alone. `finish.sh` needs cargo for the builder. The page takes the folder:
+`bash engine/kernel/water_runs/page/lay.sh engine/kernel/water_runs/sheet/FOLDER/out`.
 
-- Four units began at 23:48 on 27 December on the second edition's baths, before the hold reached this machine at
-  00:06. They are stopped and their lines are taken out; no record of them stands.
-- 3b is merged whole. The fork's 17 kept words moved past the page's 512 bytes, to bytes 512 to 647, and `g_read`
-  gives them at 30 to 46; 28 and 29 are the rates of the noise. `g_digest` eats them after the page's 63 words.
-- The referee's test `kernel5e_ref`: 4 of 4. `pins5e.json`: 632 records of 8 scripts, `pin5g`'s seven and `sums`.
-- `kernel_s5e.wasm` sha256 5081b027.... The rehearsal's module is `kernel_row5e_3b.wasm`, sha256 86683002....
-- The gate on 3b, whole, in one run: green. E0 632 records; S1, S2, S3, S7 as in part 2, to the digit; S4 and S4g by
-  bits, S4g also with baths of 10 and 40 a ps; S5 0.00409 kT; S6 the walls 71.5 ± 5.4 and the molecules 88.3 ± 7.1
-  MPa; H1 refused; S8 90.6 against 45.9 ms, 1.97. Part 2's table is the second edition's run.
-- Every line of `pass3b.list` carries `--bath 10,40 --edition 3b-a29303dc`. A unit calls `g_noise` after `g_baths`
-  and writes `kept.noise` and `kept.edition`. A module without the call refuses the unit.
-- Seen on a trial of ice at 3% of its spans on 3b: the places' own temperature, the host's reading between the half
-  steps and the looks, stands 2.3 to 3.2% over the bath's (206, 225, 246, 267 K at baths of 200 to 260 K). On the
-  second edition it stood 2.2% under. The four heats stand on the bath. The own widths follow that reading. The
-  rehearsal's rows carry it.
+**The folders.**
 
-**How another machine walks a share.** A line of the list is one whole unit. From `engine/kernel` on this branch,
-with Node alone: `bash water_runs/sheet/walk.sh 4 SHARE 6 pass3b` walks the lines of `pass3b.list` whose number, from
-0, leaves SHARE over 6, four at once, and passes over a unit whose record stands. It needs `kernel_row5e_3b.wasm`,
-`places5e.json` and `pass3b/`'s `clock.json`, `R1.json` and `warm.json`, all on the branch. A unit's record goes
-to `water_runs/sheet/pass3b/<unit>.json` with `<unit>.txt` and, for a unit of `press5v.mjs`, `<unit>.done`; those
-are what a machine commits. `R1w` (the ten columns read together), `melt5e.mjs` and `readings5e.mjs` run on this
-machine once every record stands in one folder. This machine walks share 0, since 00:37 UTC on 28 December;
-machines 26 to 30 take shares 1 to 5 at the leading session's word.
+| folder | the law | what it is |
+|---|---|---|
+| `final/` | `kernel_s5a.wasm`, digest `aa5b41eeeec36cc5` | the pass, whole spans, edition `4-315221ec`; its ice at 240 K stands with no push at 22.252 ± 0.018 Å. It walks in 8 shares |
+| `root7/` | law 7, digest `7f9d1a3a6df4f7e3` | the 8 free-energy units `F`, whole spans, once for every law; its ice at 22.402 ± 0.025 Å |
+| `rehearsal/` | law 9, digest `b7e9f229253e99f1` | 3% of the spans; its numbers are no readings |
+| `pass/` | law 7 | the clock and the classical ice's side, for the gate |
 
-**A unit's cost.** A step of the spread walk costs 91 ms of one processor for 600 molecules (S8), 2.04 of the
-classical step. On the second edition `R3:5:0` read its first temperature, 500 K, within 16 minutes of its start, beside two
-others. No whole unit of the pass is timed. By the spans of the classical pass at 2.04 times its cost the 52 units
-take 60 processor hours.
+**The cost.** 59 units, 3,086 processor minutes by the list, the longest 105. Eight machines of four processors take 96
+minutes each by the sum. `root7`'s eight units are 164 minutes more.
 
-Short trials of each kind of unit, at 3% of the spans, on this machine:
+**The rehearsal**, on law 9 at 3% of the spans. The shortest units have a floor of some picoseconds, so it takes more
+than 3% of the time. 55 of its 59 units are read. From them come
+the readings, the sheet, and a pool of the cube that freezes and boils on it. The four units `L:<phase>:<T>:7` are
+owed, and with them the melting by the free energies, which N5 reads on planted ends; the trial's sheet stands on a
+stand-in of 270 K. They are walked on this machine after its share of `final/`.
 
-| trial | K a molecule, kJ/mol | springs, kJ/mol/A^2 and /rad^2 | widths' squares, A^2 and rad^2 | S7's ratio | heats, K |
-|---|---|---|---|---|---|
-| ice, 200 K (`R2`) | 4.37 | 283 120 241 232 | 0.00110 0.0233 0.0089 0.0125 | 1.002 1.009 1.007 1.012 | 200.0 200.2 199.1 199.7 |
-| ice, 240 K (`R2`) | 3.78 | 273 115 231 222 | 0.00093 0.0213 0.0080 0.0115 | 1.001 1.007 1.005 1.007 | 240.3 240.4 238.5 240.4 |
-| ice, 260 K (`R2`) | 3.53 | 268 113 226 218 | 0.00086 0.0203 0.0076 0.0110 | 0.998 1.006 1.004 1.008 | 260.1 260.9 259.1 260.2 |
-| fluid, 0.50 g/cm3, 680 K (`W1`) | 0.42 | 77 35 53 51 | 0.00033 0.0093 0.0033 0.0051 | 0.992 0.994 0.999 0.993 | 680 677 677 684 |
+What fell in it, and is mended:
 
-These are trials of 6 ps and no reading of the pass.
+1. The units `L:<phase>:<T>:7` lie at the ice's side of `root7`, which was not laid yet. `begin.sh` asks for it first.
+2. The sheet began at 225 K. The page's freezing scene holds its cold top at 213 K. The sheet begins at 200 K.
+3. The page asks for the liquid's density at 300 K. The builder writes it in the wider form of the fluid alone.
+   `finish.sh` asks for that form where it was not taken, and ends where it does not stand.
+4. Three blocks give no error, and the builder takes none that is missing. A trial's stand-ins are told in its text.
+5. `walk.sh` told every unit that fell with a code of 0 and without its reason. It gives both.
+
+A unit was killed in its walk (`R6:260`): `walk.sh` said so, went on, and the unit was begun again and read.
+
+**The page on the rehearsal's water** (`lay.sh` of `claude/water-runs-8`, in a tree of its own, nothing pushed there): the
+files are taken, the engine's check is green, 21 of 21 planted faults are caught. Two lines are red, and both are that rough
+water's: the ice VI scene's first step reads off the sheet 1,296 times where the page allows 1,000, and the browser's check
+of the coldest top asks the ice to grow where the water is all ice already.
 
 ## 5. The second virial, own widths
 
-`node virial5e.mjs --to water_runs/sheet/B.json`: 120,773 pairs. The spread's move on these pairs is added to the classical
-pass's `B` of a million pairs. The bar, written in the brief: the error at most 2% from 400 K on. It is met: 0.8% at
+This is law 7, read on machine 14: 120,773 pairs. The spread's move on these pairs is added to a
+classical `B` of a million pairs. Under another law both are drawn anew, the unit `B`. The bar, written in the brief: the error at most 2% from 400 K on. It is met: 0.8% at
 most, at 750 K. The sheet takes the own-width column up to 750 K.
 
 | T, K | classical | own widths | free widths | the first order |
@@ -173,13 +170,12 @@ the second order of a width, and the curvature needs no round. This is a choice 
 3. S4's third part, the builder's bytes on the classical readings, is read with the sheet and not in the gate.
 4. E0's line on `pin5g`'s records is the referee's test `kernel5e_ref` (b), and the gate reads the files' digests.
 5. `B`'s springs are the pair's curvatures (part 5).
-6. The second whole run of the gate is made, on edition 3b (part 4).
-7. Every unit takes `--bath` and `--edition`, the leading session's word after the brief (part 4).
+6. The gate's second whole run was made on the interim edition, its third on the fourth (part 2).
+7. Every unit takes `--bath` and `--edition`, the leading session's word after the brief.
 8. The kept words stand at bytes 512 to 647 and at `g_read` 30 to 46, where the brief had 368 to 503 and 28 to 44:
-   edition 3b holds the rates of the noise there. The brief's B2, B4 and B5 are edited in place.
-
-## 7. Where the sheet's files stand
-
-Not formed yet. They will stand in `water_runs/sheet/out/`: `readings.json`, `sheet5v.bin`, `sheet5v.json`, and the
-cube's files as `cube5.mjs` takes them. Machine 8 (`claude/water-runs-8`) holds the page and takes them from this
-branch, `claude/water-runs-14`.
+   the page holds the rates of the noise there. The brief's B2, B4 and B5 are edited in place.
+9. The walk's own temperature is its bath's (choice 5), and the ice stands at its own side under the spread and not at
+   law 7's classical one (choice 7). Both come with the fourth edition and with part 8.
+10. The melting by the free energies has two terms more, the law's and the ice's side (choice 11).
+11. Gone from the branch: machine 14's interim pass, the old list `pass.list`, and `B.json`, which was law 7's.
+    `pass/` stays for the gate, whose tests of the host lay law 7's columns by it.

@@ -4,6 +4,10 @@ Build mode. Tier S5a. Law 8 is law 7's next edition (`water_runs/notes/LAW8.md`)
 are in work. Its map's host and its text wait on none of them, so they are built here and gated on law 7's numbers by
 bits. The words then change data alone. This file is edited in place as the build learns.
 
+Parts 1 to 7 are the first edition: the rows, their host, and the text on law 7's numbers. **Part 8 is the second
+edition**: the module walks the spread walk (S5g) on this tier's record, the words have their hosts, and the line of
+the arms' words is held on whole slabs. Where part 8 says other, part 8 stands.
+
 ## 1. What it does
 - **A pair's row holds six words**: `solve`, `limit`, `step`, `arms`, `inner`, `lag`, in 60 bytes. A triple's row
   stands as it is, 80 bytes.
@@ -110,3 +114,94 @@ takes its numbers. No measured value of water enters any of it.
 1. This brief. 2. `map5a.mjs`. 3. `src_s5a/`, `build_s5a.sh`, `kernel_s5a.wasm`, `map5a.json`, `map5a.bin`, the pins.
 4. `gate5a.mjs` and `plants5a.mjs`; the gate twice; the faults. 5. The first forming with ice's rows, F2 to F4.
 6. `water_runs/eight/REPORT.md`. 7. The forming again when the ice line's list is whole.
+
+## 8. The second edition: the final law's tier
+
+### 8.1 What it does
+- **`kernel_s5a.wasm` is S5g's walk on S5a's record.** One module walks with the spread kept, holds the four baths,
+  counts and forms. No instruction changes from `kernel_s5g.wasm`; 25,376 bytes of data do.
+- **`words5a.mjs` lays the words on S5a's binding**: `--inner` by S4i's own host, `--lag` by S4g's committed form, and
+  `--hold` the line of the arms' three words on the sums of whole slabs.
+- **The law's record is a trial's until machine 46 sends S4f's words.** The gate, the hosts and the text wait on
+  nothing; the numbers are laid last.
+- **The demo**: `node words5a.mjs --hold FILE --parts FILE`, which says the line and what the formed law leaves.
+
+### 8.2 Basis
+| what it stands on | number | place |
+|---|---|---|
+| the spread walk's module | 1,819,241 bytes, sha256 `315221ec…` | `kernel_s5g.wasm`, `pins5g.sha256` |
+| law 7's pins on that module | 333 records and 429 answers of the forming, by bits | read here |
+| the forming of law 7's rows on it | digest `0x7f9d1a3a6df4f7e3` | read here |
+| S4i's rule and its 600 solved pairs | −0.08300, −0.000832 | `s4i_runs/rule.json`, `S4I_RESULTS.md` |
+| S4g's form, squares by masses of 1 and 16 u | 213 pairs | `s4g_runs/form.json`, `S4G_RESULTS.md` |
+| the trial of the leading session | digest `0xb7e9f229253e99f1`, module `6b7449b9…` | `water_runs/own/trial31/LAW9.md` |
+| that trial's three words formed here by its own host | the same digest and module, by bits | read here |
+| fresh triples of the spread walk's slabs | 1,288 places, 24,472 solves, none refused | `water_runs/own/`, seven branches |
+| the slabs | 32 frames of 600 waters a phase | `s4s_runs/frames_ice240q.json`, `frames_liq300q.json` |
+
+### 8.3 Choices
+9. **The pair's wall has no lag.** `lag` is 0.0 where `solve + limit + step` is over 25 kJ/mol, or the oxygens stand
+   past 7.5 Å: S4g's form is solved from 2.4 to 7.5 Å, and laid further it bends the law's far pull.
+10. **A pair keeps law 7's word of the arms** where S4s's host keeps it. The kept rows are named in the file of the
+    parts, and the word is read of `map5s.json`, never of a file that has new words in it.
+11. **The three words are laid apart.** A file of parts is `{ rows, by, head, kept, pairs, both, own }`, kJ/mol a row:
+    `pairs` of the pairs' rows, `both` and `own` of the triples'. The arms' word of a pair is `a·pairs`, of a triple
+    `b·both + c·own`. S4f sends this file and the slabs' `wanted`.
+12. **A slab is heard whole.** Every water is carried from the origin by its centre at ln(side) −0.005 and +0.005, all
+    three lengths by one factor, and the pass is the module's own on 600 waters. The energy is the mean of the two and
+    the slope their difference over 0.03, a unit of ln V.
+13. **The line is the least of** Σ (energy's miss/0.024)² + (slope's miss/0.15)² + Σ ((c − c0)/w)², w 0.1 kJ/mol for the
+    constant and 0.3 for each number: the trial's, in one solve of 4 by 4. The constant stands in no word.
+14. **The walk's tests are S5g's own on the new record.** S5g's pins are law 7's numbers' and hold on the module that L0
+    stages with them, which is `kernel_s5g.wasm` by bits.
+15. **`k` stays 7.** The calls take the law by its number and the record's seal.
+
+### 8.4 Build
+- **B11, the text.** `build_s5a.sh [out] [dir]` stages `src_s5g/`'s fragments with `dir`'s over them, `src_s5a/` where
+  none is named, and calls `build_s5g.sh`. It takes the place of B9.
+- **B12, `--inner OUT`** calls `run4i.mjs rows` on `map5s.json`, holds every row's body of it to `map5a.json`'s, and
+  writes the words under S5a's binding.
+- **B13, `--lag OUT`**: two numbers a pair, `[H, 16 O]`, H and O the form's sums at the pair, 0 and 0 by choice 9.
+- **B14, `--hold SLABS [--parts PARTS] [--out WORDS]`.** Without `--parts` it reads the three words' sums of SLABS. With
+  it: the law with no word, and each word laid alone, are formed and heard on the slabs of SLABS; a word's sum is
+  the difference. Then the line, the words by it, the law formed with them and heard: what it leaves a phase, energy
+  and slope, less the constant that is the mean of both phases' energies.
+- **B15, the fresh rows**: `s5a_runs/fresh.json`, the 1,288 thirds at rest, kJ/mol, with their 27 coordinates, bohr.
+- **B16, the pins**: `pins5a.sha256` holds the module, the rows, the fragment, the fresh rows and the files of words.
+
+### 8.5 Done when
+L1, L2, L5, L6, L7 and L8 stand as in part 5. L0 is read against `kernel_s5g.wasm`. These join:
+
+| test | green iff | planted fault |
+|---|---|---|
+| L0 the text | staged with law 7's numbers the build writes `kernel_s5g.wasm` byte for byte; law 7's pins hold on that module; the committed module is `src_s5a/`'s, and parts from `kernel_s5g.wasm` in the record's bytes alone | one number's last digit |
+| L3 the words' hosts | each row's `inner` and `lag` in `map5a.json` is the gate's own number by bits; the rows with no lag are choice 9's; the kept rows have law 7's word | the lag past 7.5 Å; the oxygens' mass left at 1 |
+| L4 the line | the host's line is the gate's own solve within 1e-9, and on the trial's sums it is 0.7074, 1.2837, 1.5001 within 1e-4; the arms' words are the line's by bits | the slope's weight for the energy's |
+| L9 the slabs | the law's energy and slope on the 16 slabs of each phase stand within twice their error of what the slabs ask for | a slab strained along two lengths alone |
+| L10 the wall | FINE.md's S4: the least of a descent at 0.7, 0.9, 1.1, 1.25 Å is over 40, 40, 30, 10 kJ/mol | the wall's rows left out of the forming |
+| L11 fresh triples | the thirds of law 8's rows alone miss the 1,288 fresh ones by under 1.5 of what the folds leave, a shell | the triples past 3.6 Å left out of the forming |
+| W1 the slope | the push and the moment on three molecules are the slope of the spread potential within 1e-5 of the largest, both kinds of draw | the moment not sent back |
+| W2 the way back | 120 waters turn back within 1e-6 Å over 40 beats, three clocks, the spread off | a velocity turned back a thousandth short |
+| W3 the heats | 120 waters at 300 K, their own widths, the noise at 10 and 40 a ps and the steer, 20 ps past 2: each of the four mean heats within 1 K | one bath for all |
+| W4 the cost | a step is at most 1.05 of `kernel_s5g.wasm`'s, 600 molecules, the median of five processes | none: a cost |
+
+**The error of L9** is the scatter of the 16 slabs over the root of 16.
+
+### 8.6 First measurements
+What was seen before these bars were written: the trial's own table of L9 in `LAW9.md`, its shells of L11, the same
+shells read here (0.93, 0.95, 0.83, 0.96, 0.84, 1.23, 0.98 of the folds'), and the trial's words heard here on the
+slabs, within 5% of the trial's sums. W1 to W4, L10 and the kept rows were not read on the new record.
+
+| number | before its run | its bar | if it is missed |
+|---|---|---|---|
+| F5 the line heard and solved by this host on the trial's parts, against the trial's | 0.71, 1.28, 1.50 | 0.05 each | the two hearings are held side by side |
+| F6 the seconds of one `--hold` | 60 s of a processor | 180 | reported as read |
+| F7 law 8's record on S4f's words | | L9, L10, L11 | reported as read, and the leading session rules |
+
+**Not claimed.** Law 8 of the final words, until they are laid. A walk's density or energy under it: the leading
+session reads those walks. No measured value of water enters any of it.
+
+### 8.7 Tasks
+8. This part. 9. `build_s5a.sh` on S5g. 10. `words5a.mjs`. 11. The trial's words laid; the module and the pins.
+12. The gate and the faults, twice green. 13. S4f's words and sums; the last laying. 14. `S5A_RESULTS.md`, the register's
+statement, the CI block, `DELTAS.md`, `CAMPAIGNS.md`.

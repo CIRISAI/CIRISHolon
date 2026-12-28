@@ -74,6 +74,7 @@ export function sideBySide(waters) {
   row("Ice melts at", "melt", "K"); row("Water boils at", "boil", "K");
   row("Water and steam are one above", "tc", "K"); row("and above", "pc", "atm", 0, 1, true);
   row("Heat that boils 1 kg away", "away", "kJ", 0, 1000, true); row("Heat that warms 1 kg by 1 K", "warm", "kJ", 2, 1000, true);
+  row("Swells, for 1 K of warming at 300 K", "swell", "in 10,000", 1, 1, true);
   return rows;
 }
 // which of the kernel's laws the sheet was walked with. A law without a number has its digest alone (0x…), and is not

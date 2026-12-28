@@ -45,6 +45,8 @@ const PLANTS = [
   ['the freeze scene says the own water stays liquid', () => edit(`${D}/own-scenes.js`, 'freezes = melts && cold < W.melt;', 'freezes = false;')],
   ['the engine lays the own water with no guards', () => edit(`${D}/beat-engine.js`, "this.call('f_guard', GUARD_HOT, GUARD_COLD);", "this.call('f_guard', 1e4, 0);")],
   ["the side by side has the difference the wrong way round", () => edit(`${D}/own-scenes.js`, 'O[key] / R[key] - 1', 'R[key] / O[key] - 1')],
+  ["the swelling is shown for half a kelvin", () => edit(`${D}/own-scenes.js`, '"swell", "in 10,000", 1, 1, true', '"swell", "in 10,000", 1, 2, true')],
+  ["the weight at 300 K is said to be good to 1", () => edit(`${D}/index.html`, 'good to about 4 kg/m³', 'good to about 1 kg/m³')],
   ["a real number of the side by side is typed", () => edit(`${D}/own-scenes.js`, 'R = S(real), O', 'R = { ...S(real), ice: 920 }, O')],
   ["a law of a digest alone is called law 0", () => edit(`${D}/own-scenes.js`, '(\\d+)\\b/.exec', '(\\d+)/.exec')],
   ["the errors are printed without their factor", () => { fs.writeFileSync(path.join(tmp, K, 'live5h/own/widen.json'), JSON.stringify({ widen: 1.5, of: ['the liquid boils at 1 atm'], why: 'a plant' })); }],

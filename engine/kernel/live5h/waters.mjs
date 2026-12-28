@@ -54,7 +54,7 @@ function sideOf(b) {
   const h = (k) => X.p_out(11 + k) + p * X.p_out(8 + k);
   if (X.p_lens(p, 1) >= 0) { const k = X.p_phase(0) === 1 ? 1 : 0; out.melt = X.p_out(0); out.ice = 1 / X.p_out(8 + k); }
   if (X.p_lens(p, 0) >= 0) { out.boil = X.p_out(0); out.away = Math.abs(h(0) - h(1)); }
-  if (X.p_tp(300, p) >= 0 && X.p_phase(0) === 1) { out.liquid = 1 / X.p_out(2); const a = X.p_tp(305, p) >= 0 ? X.p_tph() : NaN, c = X.p_tp(295, p) >= 0 ? X.p_tph() : NaN; if (a > c) out.warm = (a - c) / 10; }
+  if (X.p_tp(300, p) >= 0 && X.p_phase(0) === 1) { out.liquid = 1 / X.p_out(2); const a = X.p_tp(305, p) >= 0 ? X.p_tph() : NaN, c = X.p_tp(295, p) >= 0 ? X.p_tph() : NaN; if (a > c) out.warm = (a - c) / 10; const v = (T) => (X.p_tp(T, p) >= 0 && X.p_phase(0) === 1 ? X.p_out(2) : NaN), s = 1e4 * out.liquid * (v(305) - v(295)) / 10; if (Number.isFinite(s)) out.swell = s; }
   return out;
 }
 // the own water's weights, kg/m³, that its molecules in the zoom are laid by (docs/water-cube/cube-own.js, SHEET, and

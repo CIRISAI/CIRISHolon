@@ -279,7 +279,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9d49d742089a530c5ddbf88cbbf1f870a16705667e52d20fc44e5fee60555a2a"
+            "value": "e7edc176e391f843944800bec8f9b3fe6036b99751672b7bb11526b837353661"
           },
           "quote": "A fresh pool at 9 and at 15 composites a side has the digest the referee pins after `settle`: `c3bb12042e16032c` and `6767ca095f7bdb43`."
         },
@@ -287,7 +287,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9d49d742089a530c5ddbf88cbbf1f870a16705667e52d20fc44e5fee60555a2a"
+            "value": "e7edc176e391f843944800bec8f9b3fe6036b99751672b7bb11526b837353661"
           },
           "quote": "Twelve states, each equal to its pin, with pictures going out on the way."
         },
@@ -313,7 +313,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9d49d742089a530c5ddbf88cbbf1f870a16705667e52d20fc44e5fee60555a2a"
+            "value": "e7edc176e391f843944800bec8f9b3fe6036b99751672b7bb11526b837353661"
           },
           "quote": "**The five ledgers read 0 at the end of every run of the check**"
         },
@@ -321,7 +321,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9d49d742089a530c5ddbf88cbbf1f870a16705667e52d20fc44e5fee60555a2a"
+            "value": "e7edc176e391f843944800bec8f9b3fe6036b99751672b7bb11526b837353661"
           },
           "quote": "In each, no amount was refused, no mass read under 0 and no read left the sheet."
         },
@@ -347,7 +347,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9d49d742089a530c5ddbf88cbbf1f870a16705667e52d20fc44e5fee60555a2a"
+            "value": "e7edc176e391f843944800bec8f9b3fe6036b99751672b7bb11526b837353661"
           },
           "quote": "Through the page's messages with pictures going out, a scene takes 0.074 to 0.211 of the water's time over 150 s and 0.106 to 0.274 in its worst 10 s."
         }
@@ -364,7 +364,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9d49d742089a530c5ddbf88cbbf1f870a16705667e52d20fc44e5fee60555a2a"
+            "value": "e7edc176e391f843944800bec8f9b3fe6036b99751672b7bb11526b837353661"
           },
           "quote": "**Every planted fault is caught**: 79 of 79, each on the line it belongs to, in one run of all on the final files."
         }
@@ -442,8 +442,8 @@
     "That the flow is the model's, or that anything on the page is a result of the walk. The flow is a declared model on published methods and a table of measured water (`kernel.water_flow`); the model's own constants are a later brief's.",
     "That the zoom is the kernel's scene. A second kernel module runs on the page, the clock's, in the middle of the zoom. What it is told there comes from the cube's cells by the page's own rule, and after each hand-down the page deals a partly frozen cell's energy again among its new cells, so nothing the zoom shows is the clock's certified scene.",
     "That real water's table is the kernel's. It is published values, read through two packages. The own water's table is the kernel's walks under its final law.",
-    "That the own water is real water. Under 1 atm its ice melts 20 K and its liquid boils 7 K under real water's, and the page prints each miss beside the real number.",
-    "That the own water's molecules in the zoom are the sheet's walk. The sheet's walks spread each molecule about its place for the quantum motion of its atoms; the page's box is walked at classical places, 1 to 3% heavier in the liquid, and is a few nanometres wide.",
+    "That the own water is real water. Under 1 atm its ice melts 4.6 K under real water's and its liquid boils 1.1 K over it, and near 300 K its liquid swells by 62% too much as it warms. The page prints each miss beside the real number.",
+    "That the own water's molecules in the zoom are the sheet's walk. The sheet's walks spread each molecule about its place for the quantum motion of its atoms; the page's box is walked at classical places, 0.7 to 4.5% heavier in the liquid beside its steam, and is a few nanometres wide.",
     "That the molecules are the cell's. They are 120 to 512 rigid molecules, of the own water's law or of published models, started at the temperature of the clock's finest cell at the focus, in that cell's phase (the dive's own part where the cell holds the ice's edge), and at the density of that part in the cube's cell. The air's box is sized by the cell's pressure, and its shares of nitrogen, oxygen and argon are the page's own rule: the kernel keeps the air only as a pressure. The kernel sets no molecule from a composite (`kernel.water_clock`).",
     "That the air's law is a tier of the kernel. Its pairs are solved by the kernel's method in an outside program, pyscf, and are on trial. What water vapour does to air is not in it: water among the air goes by a published model.",
     "That the molecule model is real water. In the runs its steam presses 9% to 16% less than real steam of the same weight from 450 K to 640 K, and its ice VII keeps every oxygen on its site at 440 K, where the page's Ice VII scene stands, while 750 of its 864 hydrogens turn to another neighbour.",

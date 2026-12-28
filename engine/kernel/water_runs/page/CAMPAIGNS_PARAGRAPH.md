@@ -10,6 +10,7 @@ Under the own water the zoom ends in molecules that the kernel moves: `kernel_s5
 own law, at classical places. Steam under 13.1 kg/m³, real water's molecules and water among the air are published models,
 named where they are shown. Nitrogen, oxygen and argon push each other by a law solved from the electrons by the
 kernel's method in an outside program, pyscf: on trial, and no tier of the kernel. The page prints what the own water misses: under 1 atm its ice melts at
-269 K against 273 and its liquid boils at 375 K against 373. A new sheet with its law is one command,
+269 K against 273 and its liquid boils at 374 K against 373, and near 300 K its liquid swells by 62% too
+much as it warms. A new sheet with its law is one command,
 `bash engine/kernel/water_runs/page/lay.sh READINGS.json --law RECORD.bin`. The statement is `page.water_cube`, measured,
 its three certificates on the engine on single ticks. Owed: the air's pairs solved by the kernel itself.

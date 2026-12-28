@@ -1,4 +1,4 @@
-# the pictures kept: the twelve that REPORT.md names. The checks write the others here too
+# the pictures kept: the ten that REPORT.md names. The checks write the others here too
 builder.log
 *.png
 *.jpg
@@ -9,8 +9,6 @@ builder.log
 !desk_own_boil.jpg
 !dive_phone_own.jpg
 !dive_wide_own.jpg
-!dive_wide_own_mid.jpg
 !dive_wide_own_freeze.jpg
 !dive_wide_own_boil.jpg
 !dive_phone_own_air.jpg
-!dive_wide_real.jpg

@@ -144,7 +144,7 @@ Law 7 is too slow for the page's pace by 3.00 times at 360 molecules. The page's
 this machine by 2.23 times, and in Chromium here it shows 0.34 picoseconds a second where 1.00 is asked; the page
 already says that number to the visitor. Law 7 costs 1.35 times the model. So, by the note, the model in JavaScript
 stays and is named on the page. Molecules under law 7 at 0.74 of the model's speed are a build of their own, with a
-brief; that is the research lead's to order.
+brief. Section 7 is that build.
 
 ## 4. The page in `docs/water-cube/` (task 3): built, green
 
@@ -293,12 +293,12 @@ the size panel; they have the room to themselves now, and `dive.cjs` is red when
 ## 8. The page's words (task 4)
 
 "Whose water this is" says what was computed, from what, what comes from outside, and each miss, its numbers from
-`waters.js`. "Side by side, under 1 atm" has 8 rows, both columns read by the kernel's reader from the two sheets
+`waters.js`. "Side by side, under 1 atm" has 9 rows, both columns read by the kernel's reader from the two sheets
 (`live5h/waters.mjs`, `side`). Surface tension is out: neither sheet holds it.
 
 ## 9. The air by a law solved from the electrons (task 3): built, green
 
-`air_laws.json` of the leading session (sha256 8f9862a7...feb41) is laid by `node air.mjs --lay FILE` into
+`air_laws.json`, the air's six pairs (sha256 8f9862a7...feb41) is laid by `node air.mjs --lay FILE` into
 `docs/water-cube/air-law.js`. Two molecules of the air push each other by its sums, cut as whole molecules by the distance
 of their middles: full to 12 angstrom, let go smoothly to 15. The push is the slope of the same tables as the energy. Two
 middles start at least 4.2 angstrom apart, and the engine stops where two atoms come nearer than 2.
@@ -349,7 +349,40 @@ then red on the page as one file, "lawWords is not defined": `build_live.mjs` li
 `own-scenes.js`. It reads them from the page's import now. The one file, the 12 dives and the pictures were run after
 that: all green. So every step is green on the final files, in three runs and not in one.
 
-## For the research lead
+## 12. The final law's second sheet: what the page runs on
+
+The sheet is machine 53's (claude/water-runs-53, a36fc36f6, `water_runs/sheet/final/out`), of the same law record as section
+11's. Ten dense boxes were walked again with a gentler bath. The errors printed are the sheet's own: `widen.json` holds 1.
+
+| read | bar | reading |
+|---|---|---|
+| states of the zoom, 22, all walked again (`own_runs.txt`) | all | all held |
+| heat against the cell's | 1% | within 0.4% |
+| weight, ice | 3% | 0.9 to 1.8% heavy |
+| weight, liquid to 450 K; over it | 4.5%; 6% | -1.5 to 2.9%; 2.6 to 4.5% |
+| energy with the bath off, 1.5 ps: drift; swing | 1% of 3kT; a fifth of the motion's | -6 to 8 J/mol a molecule; 24 to 117 J/mol |
+| oxygens off their sites, 15 ps | under a sixth | 0 to 4 of 360 |
+| the liquid's largest piece, to 450 K; over it | 95%; 90% | 99%; 95% |
+
+The one point is 649 K and 20.2 MPa. The heaviest steam read is 121 kg/m³ at 640 K, a gas, and the slider ends at 640 K, so the
+page shows no one fluid for this water. The nearest to a bar is the thin liquid at 565 K: 4.5% of 6%.
+
+**The page's words.** The table has one row more, the swelling near 300 K: the kernel reads it from both sheets, over 295 to
+305 K. Under the table stands how good the weight at 300 K is. Each has a check and a planted fault.
+
+**The runs.**
+
+1. `lay.sh` with `--law`, the whole of it without a stop: exit 0, no red. It covers the sheet, the law, the 22 states and the
+   page's words before the swelling's row.
+2. Then the row, the sentence under the table, two checks and two faults were laid, and `lay.sh` was run without `--law`, all
+   its steps but the walks, without a stop: exit 0, no red. `smoke.mjs` 119 lines, `check.mjs` green, `plants.mjs` 42 of
+   42, Chromium from a server and as one file, 12 dives. It covers the page as it stands, on run 1's walks.
+3. `t_smoke_plants.mjs`: 85 of 85, on the page with the first sheet.
+
+**Pictures kept**, JPEG, `shots/`: `whole_phone`, `whole_wide`, `words_phone`, `boil_phone`, `desk_own_boil`, `dive_phone_own`,
+`dive_wide_own`, `dive_wide_own_mid`, `dive_wide_own_freeze`, `dive_wide_own_boil`, `dive_phone_own_air`, `dive_wide_real`.
+
+## Shown before anything goes on the site
 
 - The page opens on the kernel's own water.
 - **The final sheet:** `bash engine/kernel/water_runs/page/lay.sh READINGS.json --law RECORD.bin`. Without the law's record a
@@ -364,6 +397,6 @@ that: all green. So every step is green on the final files, in three runs and no
 
 ## Not done
 
-- **A second sheet of the final law** may come; it is laid by the same command.
+- **The swelling.** The own water swells by 62% too much near 300 K. The task: find which term of the law sets it, on the walk.
 - **The older planted faults are not in `lay.sh`.** They take an hour of processor; a new sheet changes no file they read.
 - Nothing is on the site, and nothing is on `main`.

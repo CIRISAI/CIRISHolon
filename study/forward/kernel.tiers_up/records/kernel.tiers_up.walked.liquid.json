@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-28T18:59:54+00:00",
+ "found": "2026-12-28T21:15:58+00:00",
  "says": "Under its final law the kernel's liquid is too dense, most in the cold. In slabs of 1,200 waters it stands 0.6 ± 0.1% over real water's density at 360 K, 1.0 ± 0.2% over it at 300 K and 2.2 ± 0.1% over it at 260 K.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "5e203fdfd412212d450b6b71b314da27e4f1b5ab5975e871162cac5000f37757"
+     "value": "23c26ce35f6a49d334300bee3c39035a8f4afc810820eb041ce94309f1c83ab6"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/FINAL_WALKS_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae engine/kernel/FINAL_WALKS_RESULTS.md"
    },
    "how": "the table beside law 7, a trial's law and real water"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "ef4b57b05baebabe137a3658e6d3cf923a714ec4165d51caccea679c7e39cf8f"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 study/forward/kernel.tiers_up/evidence/final_walks_read.json"
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae study/forward/kernel.tiers_up/evidence/final_walks_read.json"
    },
    "how": "the 68 walks one by one, each under its log's digest"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/kernel_s5a.wasm"
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae engine/kernel/kernel_s5a.wasm"
    },
    "how": "the module that holds the law"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "cb35cb7fd869a83b0e06840abbadb0807440c1b87517d9e1c086033378055eab"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/walk5g.mjs"
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae engine/kernel/walk5g.mjs"
    },
    "how": "the walk's program, whose walk and lines the runs' own takes"
   },
@@ -66,7 +66,7 @@
      "alg": "sha-256",
      "value": "10e71823069edbed46a648f21ad0acc7b884ba6d4fb053f4069ebb3edee692ce"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 study/forward/kernel.tiers_up/evidence/final_control_read.json"
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae study/forward/kernel.tiers_up/evidence/final_control_read.json"
    },
    "how": "the spread walk beside a ring of eight copies, on another water"
   },

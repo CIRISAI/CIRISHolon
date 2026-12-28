@@ -6,13 +6,13 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-28T18:59:54+00:00",
+ "found": "2026-12-28T21:15:58+00:00",
  "says": "Under its final law the kernel's waters hold each other nearly as hard as real ones. A molecule leaves the liquid at 300 K for 43.38 ± 0.07 kJ/mol, 1.2% under real water's 43.91. From 280 to 360 K the liquid's heat capacity is 3,970 ± 70 J/(kg K), 5% under real water's 4,187.",
  "about": {
   "what": "model",
   "name": "what a molecule takes to leave the kernel's liquid under its final law, and that liquid's heat capacity, beside real water's"
  },
- "when": "The law is S5a's, by its record aa5b41eeeec36cc5, and no number of real water enters it or a walk. The walks are the spread walk's, by coins at a step of 5 fs, of rigid molecules in slabs with two free faces. An error is that of the mean over the walks. The logs stand on the branches of the runs, and no gate of this tree reads them. Real water's numbers are of its reference equations at 1 atm. No faces is twice the slab of 1,200 waters less the slab of 600. A heat of leaving is RT less the potential and the gap a molecule. The gap is what the mean of a molecule's two sides holds over its middle, and it stands for the motion that the widths hold. The law has no constant that acts on no place, so nothing is added. At 280 K a molecule leaves for 44.04 ± 0.04 kJ/mol, 1.6% low, and at 360 K for 41.00 ± 0.09, 0.7% low. At 300 K it leaves law 7's liquid for 41.81 ± 0.05 and the trial's for 41.97 ± 0.06. The heat capacity is the slope of the potential and the gap from 280 to 360 K, with 3R for the molecules' moving and turning and 0.25 J/(mol K) laid for the heat of their own bend. The kernel's lone bend asks for 0.34, 5 J/(kg K) more, inside the error told. The errors are the potential's alone. Unreviewed: no review of this statement is on record.",
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5, and no number of real water enters it or a walk. The walks are the spread walk's, by coins at a step of 5 fs, of rigid molecules in slabs with two free faces. An error is that of the mean over the walks. The logs stand on the branches of the runs, and no gate of this tree reads them. Real water's numbers are of its reference equations at 1 atm. No faces is twice the slab of 1,200 waters less the slab of 600. A heat of leaving is RT less the potential and the gap a molecule. The gap is what the mean of a molecule's two sides holds over its middle, and it stands for the motion that the widths hold. The law has no constant that acts on no place, so nothing is added. At 280 K a molecule leaves for 44.04 ± 0.04 kJ/mol, 1.6% low, and at 360 K for 41.00 ± 0.09, 0.7% low. At 300 K it leaves law 7's liquid for 41.81 ± 0.05 and the trial's for 41.97 ± 0.06. The heat capacity is the slope of the potential and the gap from 280 to 360 K, with 3R for the molecules' moving and turning and 0.25 J/(mol K) laid for the heat of their own bend. The kernel's lone bend asks for 0.34, 5 J/(kg K) more, inside the error told. The errors are the potential's alone. Each slab of the liquid begins at 500 K, and some of its waters leave it there and stand outside for most of the walk: 4 to 12 of 600 in the four thin walks at 300 K, the only ones counted. They lift a slab's potential: past 40 ps four more thin walks at 300 K, with every loose water laid back after the hot start, stand 0.52 ± 0.07 kJ/mol deeper. A number with no faces moves by the difference between a thin and a thick slab's counts alone, and each water of it is worth 0.07 kJ/mol in a heat of leaving and some 50 J/(kg K) in the heat capacity. Unreviewed: no review of this statement is on record.",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "5e203fdfd412212d450b6b71b314da27e4f1b5ab5975e871162cac5000f37757"
+     "value": "23c26ce35f6a49d334300bee3c39035a8f4afc810820eb041ce94309f1c83ab6"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/FINAL_WALKS_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae engine/kernel/FINAL_WALKS_RESULTS.md"
    },
    "how": "the table beside law 7, a trial's law and real water"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "ef4b57b05baebabe137a3658e6d3cf923a714ec4165d51caccea679c7e39cf8f"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 study/forward/kernel.tiers_up/evidence/final_walks_read.json"
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae study/forward/kernel.tiers_up/evidence/final_walks_read.json"
    },
    "how": "the 68 walks one by one, each under its log's digest"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/kernel_s5a.wasm"
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae engine/kernel/kernel_s5a.wasm"
    },
    "how": "the module that holds the law"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "cb35cb7fd869a83b0e06840abbadb0807440c1b87517d9e1c086033378055eab"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/walk5g.mjs"
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae engine/kernel/walk5g.mjs"
    },
    "how": "the walk's program, whose walk and lines the runs' own takes"
   },
@@ -138,7 +138,7 @@
      "alg": "sha-256",
      "value": "5d54c180f8e7e16903f2417f6f477de6d64accf73d2fbf58a45efe758b464c0b"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/arms4d.json"
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae engine/kernel/arms4d.json"
    },
    "how": "the lone molecule's own bend"
   },
@@ -178,7 +178,7 @@
    "how": "the trial's binding and heat capacity"
   }
  ],
- "wrong_if": "The logs at the named commits, read again past the same picoseconds, give a number off by more than its error here, or slabs of a third thickness carry the heats to other ones by three of these errors.",
+ "wrong_if": "The logs at the named commits, read again past the same picoseconds, give a number off by more than its error here, or slabs of a third thickness, or slabs with no loose water, carry the heats to other ones by three of these errors.",
  "numbers": [
   {
    "name": "the heat of leaving at 280 K",

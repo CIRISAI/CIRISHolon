@@ -5,8 +5,9 @@
 // space's limit, what their arms give back to a neighbour, the law that joins that space, the law in which the whole
 // liquid answers, three waters at their own space's limit and past second order, what pulls a water's arm, what a
 // water answers to all of its neighbours at once, the electrons' lag behind the moving nuclei, the law that sees a
-// neighbour finer, the nuclei's motion held in counts, the chain that lays the cube's sheet from a walk, that sheet
-// in counts, and the row of the cube's clock read from the walk of its molecules. Two groups more hold the trials
+// neighbour finer, the nuclei's motion held in counts, the walk that keeps each molecule's spread, the chain that
+// lays the cube's sheet from a walk, that sheet in counts, and the row of the cube's clock read from the walk of its
+// molecules. Two groups more hold the trials
 // a tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only. Each number is read from a module's exports, from a pinned
 // results file or from a run's or a trial's log, and none is typed here.
 //
@@ -14,8 +15,8 @@
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
-//                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, lag, fine, motion, sheet,
-//                   counted, cells, row, pair_trial and crossing_trial
+//                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, lag, fine, motion,
+//                   spread, sheet, counted, cells, row, pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -65,6 +66,7 @@ const TIER = {
   lag: { make: lag, module: "kernel_s4g.wasm", tag: "4g", results: "S4G_RESULTS.md" },
   fine: { make: fine, module: "kernel_s5s.wasm", tag: "5s", results: "S5S_RESULTS.md" },
   motion: { make: motion, module: "kernel_s5n.wasm", tag: "5n", results: "S5N_RESULTS.md" },
+  spread: { make: spread, module: "kernel_s5g.wasm", tag: "5g", results: "S5G_RESULTS.md" },
   sheet: { make: sheet, module: "kernel_s5v.wasm", tag: "5v", results: "S5V_RESULTS.md" },
   counted: { make: countedSheet, trial: "count5v.mjs", results: "COUNTED_RESULTS.md" },
   cells: { make: cells, module: "kernel_s5h.wasm", tag: "5h", results: "S5H_RESULTS.md" },
@@ -187,7 +189,8 @@ const COUNT = { gates: /`node gate\w+\.mjs[^`]*`[^.|]*?(\d+) of (\d+)/,
   plants: /(?:`node plants\w+\.mjs[^`]*`[^.|]*?|planted fault is caught\*\*: )(\d+) of (\d+)/i };
 const results = (g) => (fs.existsSync(kernel(TIER[g].results)) ? flat(kernel(TIER[g].results)) : "");
 const counted = (g, what) => OPT[what][g] ?? COUNT[what].exec(results(g))?.slice(1);
-function checks(g, found) {
+// (note: a flag that the gate is read with, and a sentence more on the gate and one on its faults)
+function checks(g, found, note = {}) {
   const T = TIER[g], res = kernel(T.results), text = results(g), mod = kernel(T.module);
   const gate = counted(g, "gates"), caught = counted(g, "plants"), two = T.beside;
   const names = two ? `${T.module} and ${two}` : T.module, module = two ? "modules" : "module";
@@ -202,7 +205,7 @@ function checks(g, found) {
     statement(`${g}.plants`, { found, what: "instrument", about: `the planted faults of ${names}`,
       says: `The gate of ${names} catches ${caught[0]} of the ${caught[1]} faults planted in the ${module}.`,
       when: "Each fault is one edit built into a copy of the module, and it is caught when a test of the gate " +
-        "reads red. The count speaks of the listed faults and of no other.",
+        "reads red. The count speaks of the listed faults and of no other." + (note.plants ?? ""),
       grounds: run.filter(Boolean), wrong_if: `engine/kernel/plants${T.tag}.mjs, run again, leaves one of the caught faults green.`,
       numbers: [num("faults caught", caught[0], "faults", caught[1])], native: { id: `plants${T.tag}.mjs` },
       use: { f8: ["test", "F8 asks for planted faults behind each equality; these are this tier's."] } });
@@ -214,10 +217,12 @@ function checks(g, found) {
     says: (bits ? `${names} ${two ? "equal their" : "equals its"} Rust referee by bits ${where}. ` : "") +
       `The gate of ${names} reads ${gate[0]} of ${gate[1]} tests green.`,
     when: `The ${module} ${two ? "are" : "is"} hand-written WebAssembly text and the referee is Rust, and they share no code. The ` +
-      "comparison covers the calls of the scripts and no other call. It is a comparison of bits and not a proof.",
+      "comparison covers the calls of the scripts and no other call. It is a comparison of bits and not a proof." +
+      (note.gate ?? ""),
     grounds: [...run, fs.existsSync(pins) && file("run", pins, "what the referee computes at every record"),
       own("control", `${g}.plants`)].filter(Boolean),
-    wrong_if: `engine/kernel/gate${T.tag}.mjs, run again on these bytes, reads another count of green tests.`,
+    wrong_if: `engine/kernel/gate${T.tag}.mjs${note.flag ?? ""}, run again on these bytes, reads another count of ` +
+      "green tests.",
     numbers: [bits && num("call records equal by bits", records_equal, "records", records_equal),
       num("tests green", gate[0], "tests", gate[1])].filter(Boolean),
     native: { id: `gate${T.tag}.mjs`, label: "bits" },
@@ -3685,6 +3690,172 @@ async function motion(mod) {
     native: { id: "COUNT.md, FN2 to FN5", label: "tasks" },
     use: { f12: ["limit", "Until the runs are made the cube's water has its atoms classical in every number."] } });
   link("motion.known", "led_to", "motion.cube_owed", "The count gives the known answers, and the cube's numbers are next.");
+}
+
+// ================================================================ the spread walk: kernel_s5g.wasm
+// The readings are S5G_RESULTS.md's. Its walks one by one are the report's (water_runs/baths4/REPORT.md), and what
+// was asked of them is the brief's (SPREAD.md, part 5).
+function spread(mod) {
+  const whose = TIER.spread.results, found = since(kernel(whose), TODAY);
+  const brief = kernel("briefs/SPREAD.md"), report = kernel("water_runs/baths4/REPORT.md");
+  const plus = (text) => text.replaceAll("−", "-"), minus = (x) => x.replace("-", "−");
+  const told = plus(results("spread")), asked = plus(flat(brief)), walked = plus(flat(report));
+  const words = (...parts) => new RegExp(parts.join("")), N = "([\\d.]+)", E = "(-?[\\d.]+) ± ([\\d.]+)";
+
+  const [first, of] = pick(told, /The first whole run read (\d+) of (\d+), with T6 red too\./, whose);
+  checks("spread", found, {
+    flag: " --no-cost",
+    gate: " The red test is N3, by the energy of a published ice. Read with --no-cost the gate counts its two " +
+      "costs, T6 and N5, with the green tests and reads neither. Read whole, a first run gave " +
+      `${first} of ${of}, with T6 red too, and a second gave the count that stands here.`,
+    plants: " Two of the list stand outside the module's text: the spring's draw at the step's end in the gate's " +
+      "own map, and N3's walks at rates of zero. N3 is red with no fault planted, and that last fault is caught " +
+      "by the other reading that is red in it. No fault of the list turns T3, T6 or N5 red.",
+  });
+  const control = own("control", "spread.bits"), wasm = file("run", mod, "the module that walked");
+  const res = file("run", kernel(whose), "the record of the gate's readings");
+  const gate = file("run", kernel("gate5g.mjs"), "the gate that reads it");
+  const log = (f, how) => file("run", kernel(`s5g_runs/${f}.txt`), how);
+  const seeds = [1, 2, 3, 4].map((s) => log(`walks/sq240w220_${s}`, `the walk at 5 fs, seed ${s} of four`));
+  const steps = [log("n3_half/sq240w220_1", "the walk at 2.5 fs"),
+    log("n3_double/sq240w220_1", "the walk at 5 fs with the baths' rates doubled")];
+  const ice = [file("run", kernel("walk5g.mjs"), "the program that walked the ice and pools the kept logs"),
+    file("run", report, "the walks one by one"),
+    file("source", kernel("map5g.json"), "the published water, laid as pairs for the kernel's law")];
+
+  const [slope] = pick(told, /the pushes are the slope of the spread potential within ([\d.]+e-\d+) \|/, whose);
+  const [closed] = pick(told, /the potential and the gap within ([\d.]+e-\d+) of their closed forms/, whose);
+  const [shared, low, high] = pick(told, words("On law 7's ice at (\\d+) K that is ", N, " to ", N, "% of the ",
+    "density, on trial"), whose);
+  statement("spread.walk", { found, about: "a walk of the kernel's water that keeps the spread of its nuclei",
+    says: "The kernel walks each rigid water by the mean of the law's pushes at two places, to both sides of its " +
+      "own by a width times a draw. With widths of zero the walk is the seventh law's by bits. In a spring it " +
+      `holds the counted place and energy within ${closed} of their closed forms.`,
+    when: "A side is a shift along the box's axes and a turn about the molecule's own. Travel and the three " +
+      "turnings have a bath each, and a bath's noise is drawn in the middle of the move. The widths are handed " +
+      "over, or they are each molecule's own by the springs that its two sides show. The pushes are the slope of " +
+      `the spread potential within ${slope} of the largest. Coins are the default draw. Each molecule draws its ` +
+      "own spread, so a motion that neighbours share is counted by each of them. On the seventh law's ice at " +
+      `${shared} K that is ${low} to ${high}% of the density, on trial. No number of the seventh law, of the ` +
+      "cube's sheet or of the page is moved.",
+    grounds: [res, gate, wasm, control, file("source", brief, "the walk step by step, and the tests' bars"),
+      file("run", kernel("kernel_s5s.wasm"), "the walk that it equals at widths of zero"),
+      own("rests_on", "motion.spread_spring", "the mean of two sides holds a spring's count"),
+      own("rests_on", "motion.bath_middle", "a draw in the middle of the move holds a spring's places"),
+      own("rests_on", "fine.fit", "the law that is asked twice")],
+    wrong_if: "gate5g.mjs, run again on these bytes, reads T1 or T2 red.",
+    numbers: [num("the pushes off the slope, the most", plain(Number(slope)), "of the largest push"),
+      num("a spring off its closed forms, the most", plain(Number(closed)), "of the closed form")],
+    native: { id: "SPREAD.md, T1 and T2", label: "the spread" },
+    use: { f12: ["premise", "The cube's water has its nuclei classical in every walk, and this is the walk that " +
+      "gives them their width."] } });
+
+  const row = `\\| ${N} fs, (\\d+) and (\\d+) a ps, seeds? [\\d to]+ \\| ${N} \\| ${E} \\| ${E} \\| ` +
+    "[+-]\\d+ ± \\d+ \\|";
+  const rows = [...walked.matchAll(new RegExp(row, "g"))].map((m) => m.slice(1)).map(
+    ([fs, slow, quick, side, rho, rhoOff, e, eOff]) => ({ fs, slow, quick, side, rho, rhoOff, e, eOff }));
+  if (rows.length !== 4) throw new Error(`REPORT.md tells ${rows.length} of N3's walks, not four`);
+  const walk = own("rests_on", "spread.walk", "the walk that is held to it");
+  const [whole, wider, finer, faster] = rows, { side } = whole;
+  const [waters, kelvin, rest, restOff, bar, barOff] = pick(told, words("(\\d+) molecules of the published water ",
+    `of \`map5g\\.json\` at (\\d+) K read ${E} g/cm³ where nothing pushes, against a bar of ${E}\\. At`), whose);
+  const [joint] = pick(told, words(`At a side of ${side} Å the walks at ${whole.fs} fs, at ${finer.fs} fs, and at `,
+    `${faster.fs} fs with the rates doubled agree within ${N} joint errors in the density and in the energy`), whose);
+  const [ps, from] = pick(asked, words(`\\| N3 the control \\| sides of ${side} and ${wider.side} Å, (\\d+) ps past `,
+    "\\d+ ps hot, read from (\\d+) ps:"), "SPREAD.md");
+  const WATER = "The water is TIP4PQ/2005, a published rigid water, laid as pairs for the kernel's law by the " +
+    `tree's own arithmetic. ${waters} molecules are walked by coins with the trial's four widths, ${ps} ps a walk, ` +
+    `read past the first ${from}, and the baths' rates are ${whole.slow} and ${whole.quick} a ps.`;
+  const AGAIN = "walk5g.mjs read, run again on the kept logs, reads another number, or further walks of the same " +
+    "ice on these bytes read one off by three of these errors.";
+  statement("spread.ice", { found, about: `a published rigid water's ice at ${kelvin} K on the spread walk`,
+    says: `The spread walk holds a published rigid water's ice at ${kelvin} K at ${rest} ± ${restOff} g/cm³ where ` +
+      `nothing pushes. The bar stated before the walk was ${bar} ± ${barOff}, and the density meets it. The walks ` +
+      `at ${whole.fs} and at ${finer.fs} fs agree.`,
+    when: `${WATER} Sides of ${side} and ${wider.side} Å give the place where nothing pushes. At ${side} Å the ` +
+      `density is ${whole.rho} ± ${whole.rhoOff} g/cm³ at ${whole.fs} fs, ${finer.rho} ± ${finer.rhoOff} at ` +
+      `${finer.fs} fs, and ${faster.rho} ± ${faster.rhoOff} at ${faster.fs} fs with the baths' rates doubled. The ` +
+      `three agree within ${joint} joint errors in the density and in the energy. The bar is the trial's own ` +
+      "reading of this water by its own host, and no measured value.",
+    grounds: [res, ...ice, ...seeds, log("walks/sq240w223_1", "the walk at the wider side"), ...steps, gate, wasm,
+      control, walk],
+    wrong_if: AGAIN,
+    numbers: [num("density where nothing pushes", rest, "g/cm³"), num("its error", restOff, "g/cm³"),
+      num("the bar", bar, "g/cm³"), num("the bar's width", barOff, "g/cm³"),
+      num(`density at ${side} Å, ${whole.fs} fs`, whole.rho, "g/cm³"),
+      num(`density at ${side} Å, ${finer.fs} fs`, finer.rho, "g/cm³"),
+      num(`density at ${side} Å, the rates doubled`, faster.rho, "g/cm³"),
+      num("the three apart, the most", joint, "joint errors")],
+    native: { id: "SPREAD.md, N3", label: "the control's density" },
+    use: { f12: ["premise", "What holds the spread walk to a water whose reading stands outside the kernel, " +
+      "before the cube's own water is walked on it."] } });
+
+  const [energy, energyOff, asks, asksOff] = pick(told, words(`The energy at ${side} Å and ${whole.fs} fs reads `,
+    `${E} kJ/mol a molecule, against ${E}\\. The bar is not moved`), whose);
+  if (energy !== whole.e || energyOff !== whole.eOff) throw new Error(`${whose} and REPORT.md tell two energies`);
+  const [host, hostOff] = pick(told, words("Four walks of that host, made after the miss, read ", E), whose);
+  const [older, olderOff] = pick(told, words(`T4 keeps its older bar, ${E} kJ/mol, beside N3's`), whose);
+  const trial = [11, 12, 13, 14].map((s) =>
+    file("run", kernel(`water_runs/baths4/trial/tr_${s}.txt`), `the walk of the trial's own host, seed ${s}`));
+  statement("spread.energy", { found, about: `the energy of the published ice at ${kelvin} K on the spread walk`,
+    says: `On the spread walk the published ice at ${kelvin} K and a side of ${side} Å has ${minus(energy)} ± ` +
+      `${energyOff} kJ/mol a molecule. The bar stated before the walk was ${minus(asks)} ± ${asksOff}, and the ` +
+      "energy misses it.",
+    when: `${WATER} The number is four walks' at ${whole.fs} fs. The bar is not moved, and the gate's test N3 is ` +
+      "red by this number. The bar's centre was one walk of the trial's own host. Four walks of that host, made " +
+      `after the miss, read ${minus(host)} ± ${hostOff}. An older bar of the gate, ${minus(older)} ± ${olderOff}, ` +
+      `stands beside this one, and the same four walks meet it. At ${finer.fs} fs the energy is ` +
+      `${minus(finer.e)} ± ${finer.eOff}, and with the baths' rates doubled ${minus(faster.e)} ± ${faster.eOff}.`,
+    grounds: [res, ...ice, ...seeds, ...steps, ...trial, gate, wasm, control, walk],
+    wrong_if: AGAIN,
+    numbers: [num("the energy", energy, "kJ/mol a molecule"), num("its error", energyOff, "kJ/mol a molecule"),
+      num("the bar that it misses", asks, "kJ/mol a molecule"),
+      num("the bar's width", asksOff, "kJ/mol a molecule"),
+      num("the trial's host after the miss", host, "kJ/mol a molecule"),
+      num("its error, the trial's host", hostOff, "kJ/mol a molecule"),
+      num("the older bar", older, "kJ/mol a molecule"),
+      num("the older bar's width", olderOff, "kJ/mol a molecule")],
+    native: { id: "SPREAD.md, N3", label: "the control's energy" },
+    use: { f12: ["limit", "The control's energy is outside its bar, and a bond of the cube's water read on this " +
+      "walk carries that miss."] } });
+
+  const heats = pick(told, words(`\\| N2 the noise's heats \\| ${N}, ${N}, ${N} and ${N} K, each within ${N} K, `,
+    `no steer; the bar is ${N} K of (\\d+) K \\|`), whose), [heatOff, heatBar, bath] = heats.splice(4);
+  const [few, slow, quick, long, past] = pick(asked, words("\\| N2 the noise's heats \\| (\\d+) waters of law 7 at ",
+    "\\d+ K, widths of zero, rates of (\\d+) and (\\d+), no steer, four seeds of (\\d+) ps past (\\d+) ps \\|"),
+    "SPREAD.md");
+  const [overX, overZ, offX, offZ] = pick(told, words(`the turnings about x and z read ${N} and ${N} K over `,
+    `\\d+ K, ${N} and ${N} of their errors`), whose);
+  const [hot, scatter] = pick(told, words(`The first reading was ${N} K on one turning, a miss, where the test's `,
+    `own error is ${N} K`), whose);
+  const [iceHeat] = pick(told, words(`each of seven walks within ${N} K of ${kelvin} K`), whose);
+  statement("spread.heats", { found, about: "the heats of travel and of the turnings in the spread walk's four baths",
+    says: `In a bath at ${bath} K the noise of the four baths holds travel at ${heats[0]} K and the three turnings ` +
+      `at ${heats[1]}, ${heats[2]} and ${heats[3]} K. Each is within the bar of ${heatBar} K.`,
+    when: `${few} waters of the seventh law with widths of zero and no steer, at a step of ${whole.fs} fs and ` +
+      `rates of ${slow} a ps for travel and ${quick} for the turnings, four seeds of ${long} ps past ${past}. A ` +
+      `heat's error is at most ${heatOff} K. The turnings about x and z stand ${overX} and ${overZ} K over the ` +
+      `bath, ${offX} and ${offZ} of their errors. A first reading, one short walk, had ${hot} K on one turning ` +
+      `and missed the bar, with an error of ${scatter} K of its own. The walks were made longer after it, and the ` +
+      "bar was not moved. On the published ice, with the spread and the steer, each of seven walks holds its four " +
+      `heats within ${iceHeat} K of ${kelvin} K.`,
+    grounds: [res, file("run", kernel("heats5g.mjs"), "the program that walks the four seeds"), gate, wasm,
+      file("run", report, "the first reading beside the longer one"), control,
+      own("rests_on", "motion.bath_middle", "why the noise is drawn in the middle of the move")],
+    wrong_if: "gate5g.mjs, run again on these bytes, reads N2 or N4 red.",
+    numbers: [num("travel", heats[0], "K"), num("the turning about x", heats[1], "K"),
+      num("the turning about y", heats[2], "K"), num("the turning about z", heats[3], "K"),
+      num("a heat's error, the most", heatOff, "K"), num("the bar", heatBar, "K"),
+      num("the published ice's heats off its bath, the most", iceHeat, "K")],
+    native: { id: "SPREAD.md, N2 and N4", label: "the heats" },
+    use: { f12: ["premise", "The walk holds the heat of the bath that it is given, which a number of the cube's " +
+      "water read on it needs."] } });
+  link("motion.spread_spring", "led_to", "spread.walk", "The mean of two sides holds a spring's count, and the " +
+    "kernel walks every molecule by it.", "spread");
+  link("motion.bath_middle", "led_to", "spread.heats", "A spring's places hold the bath's heat where the draw " +
+    "stands in the middle of the move, and the baths' noise is drawn there.", "spread");
+  link("spread.energy", "qualifies", "spread.ice", "The walks whose density meets its bar miss the bar of their " +
+    "energy.", "spread");
 }
 
 // ================================================================ the cube's own sheet from a walk: kernel_s5v.wasm

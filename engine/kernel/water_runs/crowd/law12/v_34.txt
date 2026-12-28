@@ -1,0 +1,13 @@
+# ice under the trial law, thin slabs of 600 waters: the sides, temperatures and seeds of the final law's twelve (props/lists/ten_L.txt)
+i240w2220_1 240 60 11 --ice --side 22.20 --seed 7445 --from 10
+i240w2220_2 240 60 12 --ice --side 22.20 --seed 7446 --from 10
+i240w2235_1 240 60 11 --ice --side 22.35 --seed 7447 --from 10
+i240w2235_2 240 60 12 --ice --side 22.35 --seed 7448 --from 10
+i200w2212_1 200 60 11 --ice --side 22.12 --seed 7449 --from 10
+i200w2212_2 200 60 12 --ice --side 22.12 --seed 7450 --from 10
+i200w2230_1 200 60 11 --ice --side 22.30 --seed 7451 --from 10
+i200w2230_2 200 60 12 --ice --side 22.30 --seed 7452 --from 10
+i260w2220_1 260 60 11 --ice --side 22.20 --seed 7453 --from 10
+i260w2220_2 260 60 12 --ice --side 22.20 --seed 7454 --from 10
+i260w2240_1 260 60 11 --ice --side 22.40 --seed 7455 --from 10
+i260w2240_2 260 60 12 --ice --side 22.40 --seed 7456 --from 10

@@ -94,7 +94,9 @@ for (const key of Object.keys(P.places)) {
     const k = keptOf(j, r.T, r.blocks.length), p = quieter(r);
     const e = (r.e.mean / j.n) - (3.0 * KB * (r.t - k.t)), bar = P.bars.filter(([from]) => Number(key) >= from)
       .map(([, mpa, part]) => mpa ?? part * Math.abs(p.mean)).at(-1);
-    W1.push({ T: k.t, rho: [r.rho.mean, r.rho.err], p: [p.mean, p.err], e: [e, r.e.err / j.n] });
+    // a box's energy is over all its molecules, and those at the walls lack neighbours: at 300 K it stands 0.5 kJ/mol over
+    // the columns', whose ends fall out. It goes into the record and not to the builder, as in law 7's classical pass
+    W1.push({ T: k.t, rho: [r.rho.mean, r.rho.err], p: [p.mean, p.err] });
     note(j.unit, 'W1', r.T, k, { rho: [r.rho.mean, r.rho.err], p: [p.mean, p.err], e: [e, r.e.err / j.n],
       bar: `the push's error ${fx(p.err)} MPa, its bar ${fx(bar)}: ${p.err <= bar ? 'met' : 'MISSED'}` });
   }

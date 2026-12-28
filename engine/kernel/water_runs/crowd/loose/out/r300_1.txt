@@ -6,3 +6,10 @@ r300_1: 600 molecules, law 7, 8 copies at 300 K, 5 fs, 8 inner steps, bath 1 a p
    5 ps  1.0049 g/cm3  U -41.992  K 9.686 (springs 10.354) kJ/mol  speeds 295.6 K  push -34.3 MPa  365 s  the H's spread 0.1347 A  loose 0
    6 ps  0.9999 g/cm3  U -41.663  K 9.683 (springs 9.952) kJ/mol  speeds 297.5 K  push -86.2 MPa  432 s  the H's spread 0.1360 A  loose 0
    7 ps  1.0042 g/cm3  U -41.485  K 9.674 (springs 9.565) kJ/mol  speeds 299.5 K  push -109.9 MPa  499 s  the H's spread 0.1367 A  loose 0
+   8 ps  1.0071 g/cm3  U -41.708  K 9.715 (springs 9.600) kJ/mol  speeds 299.0 K  push -10.9 MPa  570 s  the H's spread 0.1362 A  loose 0
+   9 ps  1.0259 g/cm3  U -41.773  K 9.694 (springs 9.605) kJ/mol  speeds 299.5 K  push -38.0 MPa  675 s  the H's spread 0.1365 A  loose 0
+  10 ps  1.0075 g/cm3  U -41.534  K 9.644 (springs 10.004) kJ/mol  speeds 297.5 K  push -49.9 MPa  754 s  the H's spread 0.1359 A  loose 0
+  11 ps  0.9972 g/cm3  U -41.197  K 9.645 (springs 9.728) kJ/mol  speeds 299.7 K  push -65.3 MPa  829 s  the H's spread 0.1367 A  loose 0
+  12 ps  0.9968 g/cm3  U -41.261  K 9.660 (springs 9.826) kJ/mol  speeds 298.7 K  push -32.4 MPa  909 s  the H's spread 0.1372 A  loose 0
+  13 ps  1.0009 g/cm3  U -41.464  K 9.701 (springs 9.530) kJ/mol  speeds 299.0 K  push -68.9 MPa  986 s  the H's spread 0.1381 A  loose 0
+  14 ps  1.0015 g/cm3  U -41.293  K 9.720 (springs 9.328) kJ/mol  speeds 300.9 K  push -36.4 MPa  1052 s  the H's spread 0.1385 A  loose 0

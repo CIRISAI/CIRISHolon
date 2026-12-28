@@ -13,9 +13,10 @@
 // PARTS is { rows, by, head: { q, bend }, kept, pairs, both, own }, kJ/mol a row: `pairs` of the pairs' rows, `both`,
 // a triple's of two pulls, and `own`, its own pull's, of the triples'. `kept` are the numbers of the pairs that keep
 // law 7's word of the arms. The arms' word is a x pairs of a pair, and b x both + c x own of a triple.
-// SLABS is { error: [energy, slope], lists_line: [constant, a, b, c], slabs: [{ phase, frame, wanted, pairs, both,
-// own }] }: a phase is a file s4s_runs/frames_<phase>.json, a frame its number there. Each word and `wanted` is
-// [kJ/mol a molecule, its slope in ln V], and `wanted` is what the arms' words have to give there past the constant.
+// SLABS is { slabs: [{ phase, frame, wanted, pairs, both, own }] }: a phase is a file s4s_runs/frames_<phase>.json, a
+// frame its number there. Each word and `wanted` is
+// [kJ/mol a molecule, its slope in ln V], and `wanted` is what the arms' words have to give there. The line has no
+// constant: a law of waters is nothing where the waters stand apart, from steam to ice.
 import { fork, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -126,7 +127,12 @@ export function heardOn(mod, record, { side, n }, r) {
 }
 // the numbers formed of the rows with these words of the arms, null for none but the kept
 export function recordBy(mod, file, arms) {
+  // the line is the arms' alone, so no word of another file stands in the rows that it is heard on
+  const none = { rows: M.boundOf(file), by: 'none' }, zeros = (n, x) => Array(n).fill(x);
   M.armed(file, arms);
+  M.innered(file, { ...none, pairs: zeros(file.counts.pairs, 0.0) });
+  M.lagged(file, { ...none, pairs: zeros(file.counts.pairs, [0.0, 0.0]) });
+  M.passed(file, { ...none, thirds: zeros(file.counts.thirds, 0.0) });
   const m = S.fresh(mod);
   m.X.m_boot(); m.X.k_reset();
   M.formed(m, file);
@@ -134,38 +140,32 @@ export function recordBy(mod, file, arms) {
 }
 
 // ---- the line -----------------------------------------------------------------------------------------------------
-// The least of the misses over their errors and of the line's moves from the lists' line over what each may move, 0.1
-// kJ/mol of the constant and 0.3 of each number (choice 13)
-export const WIDE = [0.1, 0.3], WORDS = ['pairs', 'both', 'own'];
-export function lineOf({ error, lists_line: from, slabs }) {
-  const A = upTo(4, () => new Float64Array(5)), rows = [];
-  for (const s of slabs) for (const q of [0, 1]) rows.push([[q ? 0.0 : 1.0, ...WORDS.map((w) => s[w][q])],
-    s.wanted[q], error[q]]);
-  from.forEach((x, k) => rows.push([upTo(4, (j) => +(j === k)), x, k ? WIDE[1] * x : WIDE[0]]));
-  for (const [x, y, e] of rows) for (let i = 0; i < 4; i++) {
-    for (let j = 0; j < 4; j++) A[i][j] += (x[i] * x[j]) / (e * e);
-    A[i][4] += (x[i] * y) / (e * e);
+// Plain least squares of the misses over SIZE, what a slab's energy and its slope are known to (choice 13): three
+// numbers, their errors by those sizes, and what they leave. `free` joins a constant a molecule as a fourth
+export const SIZE = [0.024, 0.15], WORDS = ['pairs', 'both', 'own'];
+export function lineOf({ slabs }, free = false) {
+  const rows = slabs.flatMap((s) => [0, 1].map((q) => [[...WORDS.map((w) => s[w][q]), ...(free ? [1 - q] : [])],
+    s.wanted[q], SIZE[q]])), n = rows[0][0].length;
+  // the squares beside the identity, turned to the identity beside their inverse
+  const A = upTo(n, (i) => upTo(n + 1 + n, (j) => (j < n ? sum(rows.map(([x, , e]) => (x[i] * x[j]) / (e * e)))
+    : j === n ? sum(rows.map(([x, y, e]) => (x[i] * y) / (e * e))) : +(j - n - 1 === i))));
+  for (let c = 0; c < n; c++) {                          // the pivots of a sum of squares are over nothing
+    const p = A[c][c];
+    A[c] = A[c].map((x) => x / p);
+    A.forEach((r, k) => { if (k !== c) A[k] = r.map((x, j) => x - (r[c] * A[c][j])); });
   }
-  for (let c = 0; c < 4; c++) {                          // the pivots of a sum of squares are over nothing
-    for (let r = 0; r < 4; r++) if (r !== c) {
-      const f = A[r][c] / A[c][c];
-      for (let k = c; k < 5; k++) A[r][k] -= f * A[c][k];
-    }
-  }
-  const line = A.map((r, c) => r[4] / r[c]), left = (l) => sum(rows.map(([x, y, e]) => ((sum(x.map((v, k) => v
-    * l[k])) - y) / e) ** 2));
-  return { line, chi: left(line), lists: left(from), numbers: 2 * slabs.length };
+  const line = A.map((r) => r[n]), errors = A.map((r, k) => Math.sqrt(r[n + 1 + k]));
+  return { line, errors, chi: sum(rows.map(([x, y, e]) => ((sum(x.map((v, k) => v * line[k])) - y) / e) ** 2)),
+    numbers: rows.length };
 }
-// what a law's sums leave of what the slabs ask for, a phase: the constant is the mean of the phases' energies
+// what a law's sums leave of what the slabs ask for, a phase
 export function leftBy(slabs, heard) {
   const phases = [...new Set(slabs.map((s) => s.phase))], off = slabs.map((s, i) => s.wanted.map((x, q) =>
     heard[i][q] - x));
   const of = (p, q) => off.filter((_, i) => slabs[i].phase === p).map((x) => x[q]);
-  const constant = mean(phases.map((p) => mean(of(p, 0))));
-  const read = (v, less) => { const at = mean(v); return [at - less, Math.sqrt(sum(v.map((x) => (x - at) ** 2))
-    / (v.length * (v.length - 1)))]; };
-  return { constant: -constant, phases: Object.fromEntries(phases.map((p) => [p, { energy: read(of(p, 0), constant),
-    slope: read(of(p, 1), 0.0) }])) };
+  const read = (v) => { const at = mean(v); return [at, Math.sqrt(sum(v.map((x) => (x - at) ** 2)) / (v.length
+    * (v.length - 1)))]; };
+  return Object.fromEntries(phases.map((p) => [p, { energy: read(of(p, 0)), slope: read(of(p, 1)) }]));
 }
 
 // ---- several laws side by side, each in a process -----------------------------------------------------------------
@@ -197,13 +197,13 @@ export async function heardAll(laws, { wasm, from, slabs, shares = 4 }) {
 // line
 export async function held(slabsFile, parts, { wasm, from, shares }) {
   const at = json(slabsFile), file = M.readRows(from);
-  if (!parts) return { ...lineOf(at), slabs: at.slabs };
+  if (!parts) return { ...lineOf(at), free: lineOf(at, true), slabs: at.slabs };
   const opts = { wasm, from, slabs: at.slabs, shares }, laws = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]].map((l) =>
     armsBy(file, parts, l));
   const [none, ...alone] = await heardAll(laws, opts), less = (a, i) => a[i].map((x, q) => x - none[i][q]);
   const slabs = at.slabs.map((s, i) => ({ ...s, ...Object.fromEntries(WORDS.map((w, k) => [w,
     less(alone[k], i)])) }));
-  const got = lineOf({ ...at, slabs }), arms = armsBy(file, parts, got.line.slice(1));
+  const got = { ...lineOf({ slabs }), free: lineOf({ slabs }, true) }, arms = armsBy(file, parts, got.line);
   const [law] = await heardAll([arms], opts);
   return { ...got, slabs, arms, leaves: leftBy(slabs, law.map((_, i) => less(law, i))) };
 }
@@ -232,19 +232,16 @@ async function main(args) {
     need(existsSync(file), `${file} is absent`);
     const got = await held(file, partsFile ? json(partsFile) : null, { wasm, from, shares: +after('--shares', 4) });
     say(`${basename(file)}: ${got.slabs.length} slabs, their words ${partsFile ? 'heard here' : 'by the file'}`);
-    say(`the line: the constant ${f(got.line[0])} kJ/mol a molecule, `
-      + `${got.line.slice(1).map((x) => f(x)).join(', ')} `
-      + 'of the pairs\' words, the triples\' of two pulls and their own');
-    say(`it leaves ${f(got.chi, 0)} of ${got.numbers} numbers, and the lists' line ${f(got.lists, 0)}`);
-    if (got.leaves) {
-      say(`the formed law's constant is ${f(got.leaves.constant)} kJ/mol a molecule`);
-      for (const [p, { energy, slope }] of Object.entries(got.leaves.phases)) say(`  ${p}: the formed law less what `
-        + `the slabs ask for, ${pm(energy)} kJ/mol a molecule, its slope in ln V ${pm(slope, 3)}`);
-    }
+    say(`the line: ${got.line.map((x, k) => pm([x, got.errors[k]])).join(', ')} of the pairs' words, the triples' of `
+      + 'two pulls and their own');
+    say(`it leaves ${f(got.chi, 1)} of ${got.numbers} numbers; a constant left free comes to `
+      + `${pm([got.free.line[3], got.free.errors[3]], 3)} kJ/mol a molecule`);
+    for (const [p, { energy, slope }] of Object.entries(got.leaves ?? {})) say(`  ${p}: the formed law less what the `
+      + `slabs ask for, ${pm(energy)} kJ/mol a molecule, its slope in ln V ${pm(slope, 3)}`);
     if (out) { need(got.arms, '--out asks for --parts'); lay(out, got.arms); }
-    const { line, chi, lists, numbers, leaves } = got;
-    if (after('--told')) writeFileSync(after('--told'), `${JSON.stringify({ line, chi, lists, numbers, leaves,
-      slabs: got.slabs.map(({ phase, frame, ...s }) => ({ phase, frame, ...s })) })}\n`);
+    const { line, errors, chi, free, numbers, leaves } = got;
+    if (after('--told')) writeFileSync(after('--told'), `${JSON.stringify({ by: basename(file), line, errors,
+      chi, free: free.line, numbers, leaves, slabs: got.slabs })}\n`);
     say(`${((performance.now() - t0) / 1000).toFixed(0)} s`);
   } else throw new Error('one of --inner, --lag, --hold and --by is asked');
 }

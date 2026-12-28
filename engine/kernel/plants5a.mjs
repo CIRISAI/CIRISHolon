@@ -1,6 +1,6 @@
-// The planted faults of the final law's tier (briefs/EIGHT.md, parts 5 and 8), twenty-one: the text, 1; the old file,
-// 2; a word alone, 2; the words' rows, 2; the mass, 1; a draw by name, 3; the words' hosts, 2; the line, 1;
-// the slabs, 1; the wall, 1; the fresh triples, 1; the walk, 4.
+// The planted faults of the final law's tier (briefs/EIGHT.md, parts 5 and 8), twenty-four: the text, 1; the old
+// file, 2; a word alone, 2; the words' rows, 2; the mass, 1; a draw by name, 3; the words' hosts, 2; the line, 1;
+// the slabs, 1; past second order, 3; the wall, 1; the fresh triples, 1; the walk, 4.
 // A fault is an edit of the map's host, of the words' host, of the fragment of numbers that L0 stages, or of the
 // spread's fragment, and one is a flag of the gate's own. Each text of an edit has one match. The edited host is
 // written beside its own under a name of its own, the edited fragment is built into a module, and gate5a.mjs is run
@@ -17,9 +17,10 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const HOST = 'map5a.mjs', WORDS = 'words5a.mjs', SPREAD = join('src_s5g', '9z_spread5.wat'), FLAG = 'the gate';
+const HOST = 'map5a.mjs', WORDS = 'words5a.mjs', PAST = 'past5a.mjs', FLAG = 'the gate';
+const SPREAD = join('src_s5g', '9z_spread5.wat');
 const NUMBERS = join('src_s5s', '9n_numbers5.wat');
-const LINE = '? ((((p.solve + p.limit) + p.step) + p.arms) + p.inner) + p.lag : p.third + p.arms;';
+const LINE = '? ((((p.solve + p.limit) + p.step) + p.arms) + p.inner) + p.lag : (p.third + p.arms) + p.past;';
 const DEEP = '    if (stream === \'deep\' && p.deep === null) continue;';
 const ZERO = '  (call $m_zero (i32.add (local.get $out) (i32.const 72)) (i32.const 48))';
 const FACTOR = (at) => `(f64.sub (f64.load offset=${at} (global.get $g_LAM)) (f64.const 1.0))`;
@@ -61,12 +62,20 @@ const PLANTS = [
   ['lag_past_its_solves', 'the lag past 7.5 angstrom', WORDS, 'REACH = 7.5;', 'REACH = 75.0;'],
   ['oxygens_mass_at_one', 'the oxygens\' mass left at 1', WORDS, 'O: 16.0 }', 'O: 1.0 }'],
   // the line
-  ['slope_by_the_energys_weight', 'the slope\'s weight for the energy\'s', WORDS, 's.wanted[q], error[q]]',
-    's.wanted[q], error[1]]'],
+  ['slope_by_the_energys_weight', 'the slope\'s weight for the energy\'s', WORDS,
+    's.wanted[q], SIZE[q]]', 's.wanted[q], SIZE[1]]'],
   // the slabs: the third length of a slab stands
   ['strained_along_two', 'a slab strained along two lengths alone', WORDS,
     'for (let i = 0; i < r.length; i += 9) for (let k = 0; k < 3; k++) {',
     'for (let i = 0; i < r.length; i += 9) for (let k = 0; k < 2; k++) {'],
+  // past second order
+  ['past_out_of_the_line', 'the word past second order left out of the line', HOST, LINE,
+    LINE.replace('(p.third + p.arms) + p.past', 'p.third + p.arms')],
+  ['past_on_other_rows', 'the word past second order laid on the rows of another map', HOST,
+    'export function passed(file, { rows, by, thirds }) {\n  bounden(file, rows);',
+    'export function passed(file, { rows, by, thirds }) {'],
+  ['a_half_counted_once', 'a column\'s two halves counted once', PAST, '(u[k][m] * v[k][n]) + (u[k][n] * v[k][m])',
+    'u[k][m] * v[k][n]'],
   // the law formed: rows left out
   ['wall_left_out', 'the wall\'s rows left out of the forming', HOST, DEEP, `${DEEP}
     if (which === 'pairs' && p.solve + p.limit + p.step > 25.0) continue;`],
@@ -83,7 +92,8 @@ const PLANTS = [
 ];
 // the test that the brief names for a fault of part 8
 const NAMED = { one_numbers_last_digit: 'L0', lag_past_its_solves: 'L3', oxygens_mass_at_one: 'L3',
-  slope_by_the_energys_weight: 'L4', strained_along_two: 'L9', wall_left_out: 'L10', far_triples_left_out: 'L11',
+  slope_by_the_energys_weight: 'L4', strained_along_two: 'L9', past_out_of_the_line: 'L12', past_on_other_rows: 'L5',
+  a_half_counted_once: 'L12', wall_left_out: 'L10', far_triples_left_out: 'L11',
   no_moment: 'W1', turned_back_short: 'W2', one_bath: 'W3', one_steer: 'W3' };
 const run = (cmd, args) => new Promise((done) => {
   execFile(cmd, args, { encoding: 'utf8', cwd: here, timeout: 900000, maxBuffer: 1 << 26 }, (err, out, e2) => {
@@ -107,10 +117,11 @@ async function plant([name, , file, ...edits]) {
   const { s, no } = edited(file, edits);
   if (no) return { name, say: `NO EDIT ${name}: ${no}` };
   // the edited file under its own name: a host beside map5a.mjs, for its imports are of this folder
-  const mark = `plant5a_${name}_${process.pid}`, dir = join(here, 'build', mark), hosts = [HOST, WORDS];
+  const mark = `plant5a_${name}_${process.pid}`, dir = join(here, 'build', mark), hosts = [HOST, WORDS, PAST];
   const own = hosts.includes(file) ? join(here, `${mark}.mjs`) : join(dir, file === SPREAD ? '9z_spread5.wat'
     : 'numbers.wat'), wasm = join(dir, `${mark}.wasm`);
-  const asked = { [HOST]: ['--host', own], [WORDS]: ['--words', own], [NUMBERS]: ['--numbers', own],
+  const asked = { [HOST]: ['--host', own], [WORDS]: ['--words', own], [PAST]: ['--past', own],
+    [NUMBERS]: ['--numbers', own],
     [SPREAD]: [wasm], [FLAG]: ['--fault', edits[0]] }[file] ?? [];
   if (s) { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(own, s); }
   if (file === SPREAD) {

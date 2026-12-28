@@ -1,7 +1,8 @@
 // The rows of law 8 (briefs/EIGHT.md): map5a.bin, the solved pairs and triples as rigid bodies and their words, and
 // map5a.json, the molecule's head, its masses, the draws and the digests. A fork of map5s.mjs: a pair's row has six
-// words, a file of words is bound to the rows' bodies, and a draw says what its twins' logarithm is read of.
-// usage: node map5a.mjs --start map5s.json      a first file: law 7's rows, `inner` and `lag` at 0.0
+// words and a triple's five, a file of words is bound to the rows' bodies, and a draw says what its twins'
+// logarithm is read of.
+// usage: node map5a.mjs --start map5s.json      a first file: law 7's rows, `inner`, `lag`, `past` at 0.0
 //        node map5a.mjs --add FILE [--add FILE]...   solved rows join, a draw a file
 //        node map5a.mjs --form                  the forming on kernel_s5a.wasm, and what it reads
 //        node map5a.mjs --lay                   the same, src_s5a/9n_numbers5.wat and the head's C6 and C9
@@ -10,7 +11,8 @@
 //        node map5a.mjs --arms FILE             every row's word of the arms, and the head's charge and bendings
 //        node map5a.mjs --inner FILE            every pair's word of the inner electrons
 //        node map5a.mjs --lag FILE [--mass H,O] every pair's lag, of its two parts and the head's masses, u
-//   --arms, --inner and --lag are laid in any order, together or apart, and laid again
+//        node map5a.mjs --past FILE             every triple's word past second order less C9's third
+//   --arms, --inner, --lag and --past are laid in any order, together or apart, and laid again
 //   --file map5a.json   the rows' file, beside this one where none is named; the .bin stands beside the .json
 //   --out FILE          where a call writes, the rows' file itself where none is named
 //   --wasm FILE         the module, kernel_s5a.wasm; --wat DIR  the text's folder, src_s5a. Into a folder named
@@ -26,7 +28,7 @@
 //           two energies is a molecule's energy of it. 0 where the row is no part of a draw
 //   solve   of a pair, what S4b solves less the two waters alone; limit, what the space's limit adds; step, CCSD(T)'s
 //           step in the wider space; arms, what the arms answer. A part that is not solved is 0. A pair's `inner`
-//           and `lag` join at 0.0, and their files lay them
+//           and `lag` join at 0.0, and their files lay them, as a triple's `past` does
 //   third   of a triple, its third by second order in the three's own functions; arms, what the arms answer; wide,
 //           the wider space's shift of it, null for none; deep, what stands past second order, null for none
 //   x       O, H, H of each water. A water is the head's rigid one within 2e-6 bohr, or the row is refused
@@ -39,8 +41,8 @@
 //
 // map5a.bin is little-endian, the pairs first and then the triples. A row is, in 32-bit floats, for each water past
 // the first its oxygen's place and its turning (w, x, y, z), w >= 0, in the first water's frame; its words, six of a
-// pair and four of a triple; what a molecule meets; and one u32, four times the draw's number in its kind and the
-// flag. A pair is 60 bytes and a triple 80. The first water's frame has its oxygen at 0, x from its second hydrogen
+// pair and five of a triple; what a molecule meets; and one u32, four times the draw's number in its kind and the
+// flag. A pair is 60 bytes and a triple 84. The first water's frame has its oxygen at 0, x from its second hydrogen
 // to its first, z to the middle of the two and y = z cross x. A place is read back by add, mul and div alone, so its
 // bits are one on every machine.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -51,10 +53,10 @@ import { fileURLToPath } from 'node:url';
 const me = fileURLToPath(import.meta.url), here = dirname(me);
 export const KJ = 2625.499639479163, KINDS = ['pairs', 'thirds'], DRAWS = 32, ROOM = 2048, ROW_BYTES = 256;
 export const WORDS = { pairs: ['solve', 'limit', 'step', 'arms', 'inner', 'lag'], thirds: ['third', 'arms', 'wide',
-  'deep'] };
-export const WATERS = { pairs: 2, thirds: 3 }, BYTES = { pairs: 60, thirds: 80 }, OPEN = new Set(['wide', 'deep']);
+  'deep', 'past'] };
+export const WATERS = { pairs: 2, thirds: 3 }, BYTES = { pairs: 60, thirds: 84 }, OPEN = new Set(['wide', 'deep']);
 const LINE = 6, OFF = 2e-6;   // the words of an --add line before its coordinates; bohr
-const BODY = { pairs: 28, thirds: 56 }, RULED = { pairs: [0.0, 0.0], thirds: [] };   // the words that files lay
+const BODY = { pairs: 28, thirds: 56 }, RULED = { pairs: [0.0, 0.0], thirds: [0.0] };   // the words that files lay
 export const MASS = { H: 1.00782503223, O: 15.9949146196 }, OF = ['centers', 'oxygens'];   // u, declared
 const need = (ok, what) => { if (!ok) throw new Error(what); };
 const sha = (b) => createHash('sha256').update(b).digest('hex');
@@ -185,7 +187,8 @@ const WHAT = 'the rows that law 8 is formed of (briefs/EIGHT.md), which map5a.bi
   + 'many twins it drew, the logarithm of its two spreads, how many of its rows stand and the SHA-256 of its lines '
   + 'as they were handed in. `bound` is the SHA-256 of the rows without their words, which a file of words '
   + 'names. '
-  + '`words` says who read the inner word and the lag. `left` is what the forming\'s folds leave out, kJ/mol a shell';
+  + '`words` says who read the inner word, the lag and a triple\'s word past second order, and `digests` is the '
+  + 'SHA-256 of each file\'s numbers. `left` is what the forming\'s folds leave out, kJ/mol a shell';
 export const empty = (head, source, by) => ({ head: { ...head, mass: { ...(head.mass ?? MASS) } },
   rows: { pairs: new Uint8Array(0), thirds: new Uint8Array(0) }, counts: { pairs: 0, thirds: 0 },
   json: { what: WHAT, solved_by: by, source, draws: [], words: {} } });
@@ -203,13 +206,16 @@ export function boundOf(file) {
 }
 export function writeRows(to, file) {
   const b = joined(KINDS.map((w) => file.rows[w])), { solved_by, source, draws, left } = file.json;
-  const words = Object.fromEntries(['inner', 'lag'].map((w) => [w, file.json.words?.[w] ?? null]));
+  const words = Object.fromEntries(['inner', 'lag', 'past'].map((w) => [w, file.json.words?.[w] ?? null]));
+  const digests = Object.fromEntries(Object.keys(LAYS).map((w) => [w.slice(2), file.json.digests?.[w.slice(2)]
+    ?? null]));
   writeFileSync(binOf(to), b);
   writeFileSync(to, `${JSON.stringify({ what: WHAT, solved_by, source, head: file.head, counts: file.counts, draws,
-    bytes: b.length, sha256: sha(b), bound: boundOf(file), words, left }, null, 1)}\n`);
+    bytes: b.length, sha256: sha(b), bound: boundOf(file), words, digests, left }, null, 1)}\n`);
 }
 // Law 7's rows as a file of this form (B3): a row's bytes as they stand, a pair's with 0.0 for `inner` and `lag`
-// after its four words. The draws, the head, the source and what the folds left out are law 7's
+// after its four words, a triple's with 0.0 for `past` after its four. The draws, the head, the source and what the
+// folds left out are law 7's
 export async function started(from) {
   const old = await import('./map5s.mjs'), was = old.readRows(from), { json } = was, n = was.counts.pairs;
   need(was.rows.pairs.length === 52 * n, `${basename(from)} is no file of law 7's rows`);
@@ -219,14 +225,21 @@ export async function started(from) {
     pairs.set(row.subarray(0, 44), at);       // the body and four words; 8 bytes of 0.0 stand after them
     pairs.set(row.subarray(44), at + 52);     // what a molecule meets, the draw and the flag
   }
-  Object.assign(file, { rows: { pairs, thirds: was.rows.thirds.slice() }, counts: { ...was.counts } });
+  const old3 = was.rows.thirds, m = was.counts.thirds, thirds = new Uint8Array(BYTES.thirds * m);
+  need(old3.length === 80 * m, `${basename(from)} is no file of law 7's triples`);
+  for (let i = 0; i < m; i++) {
+    const row = old3.subarray(80 * i, 80 * (i + 1)), at = BYTES.thirds * i;
+    thirds.set(row.subarray(0, 72), at);
+    thirds.set(row.subarray(72), at + 76);
+  }
+  Object.assign(file, { rows: { pairs, thirds }, counts: { ...was.counts } });
   Object.assign(file.json, { draws: json.draws.map((d) => ({ ...d })), left: json.left });
   return file;
 }
 
 // what a kind's rows are solved to, kJ/mol: a pair's line, and a triple's third with the wider space's shift
 export const lineOf = (which, p) => (which === 'pairs' ? ((((p.solve + p.limit) + p.step) + p.arms) + p.inner) + p.lag
-  : (p.third + p.arms) + (p.wide ?? 0.0));
+  : ((p.third + p.arms) + p.past) + (p.wide ?? 0.0));
 // the bodies of a kind's rows as texts, for the question whether a row stands in a file
 export const bodiesOf = (file, which) => new Set(Array.from({ length: file.counts[which] }, (_, i) => (
   Buffer.from(file.rows[which].subarray(BYTES[which] * i, (BYTES[which] * i) + BODY[which]))
@@ -266,7 +279,7 @@ export function roomsOf(file, stream, some = null) {
       const o = ROW_BYTES * q, { ln, share } = shares[p.draw], twin = p.flag && stream !== 'deep';
       p.c.forEach((x, k) => d.setFloat64(o + (8 * k), x, true));
       const line = stream === 'deep' ? p.deep : which === 'pairs'
-        ? ((((p.solve + p.limit) + p.step) + p.arms) + p.inner) + p.lag : p.third + p.arms;
+        ? ((((p.solve + p.limit) + p.step) + p.arms) + p.inner) + p.lag : (p.third + p.arms) + p.past;
       const wide = which === 'thirds' && p.wide !== null;
       d.setFloat64(o + 216, line / KJ, true); d.setFloat64(o + 224, wide ? p.wide / KJ : 0.0, true);
       d.setFloat64(o + 232, p.flag ? p.meets * share : p.meets, true);
@@ -412,12 +425,13 @@ function middleOf(head, { c }, w) {
 
 // ---- the words that files lay -------------------------------------------------------------------------------------
 // A file of words is bound to the rows that it was made for by their binding (boundOf), which no word moves. So the
-// three files are laid in any order, and laid again. A file of other rows is refused before a byte is written.
+// four files are laid in any order, and laid again. A file of other rows is refused before a byte is written.
 //   --arms   { "rows": the binding, "by": what read them, "head": { "q": e, "bend": [x, y, z] bohr^3 },
 //              "pairs": [kJ/mol a row], "thirds": [kJ/mol a row] }, the rows in the file's order (briefs/PULLS.md)
 //   --inner  { "rows", "by", "pairs": [kJ/mol a row] }
 //   --lag    { "rows", "by", "pairs": [[h, o] a row] }, kJ/mol times u: the hydrogens' sum and the oxygens' sum of
 //              <dPsi/dX|dPsi/dX>/2 of a pair less its two waters. The head's masses make the word of them
+//   --past   { "rows", "by", "thirds": [kJ/mol a row] }: what stands past second order less C9's third (past5a.mjs)
 function bounden(file, rows) {
   const its = boundOf(file);
   need(rows === its, `the words are of the rows ${String(rows).slice(0, 16)}, and the file's are `
@@ -432,6 +446,10 @@ function worded(file, which, word, v) {
   const b = file.rows[which] = file.rows[which].slice(), d = new DataView(b.buffer);
   v.forEach((x, i) => d.setFloat32((BYTES[which] * i) + k, x, true));
 }
+// the SHA-256 of a file's numbers stands in the head under its verb
+const digested = (file, verb, v) => {
+  file.json.digests = { ...file.json.digests, [verb]: sha(JSON.stringify(v)) };
+};
 export function armed(file, { rows, by, head, pairs, thirds }) {
   bounden(file, rows);
   need([head?.q, ...(head?.bend ?? [])].filter((x) => x > 0.0 && x < Infinity).length === 4,
@@ -441,12 +459,14 @@ export function armed(file, { rows, by, head, pairs, thirds }) {
   worded(file, 'pairs', 'arms', pairs);
   worded(file, 'thirds', 'arms', thirds);
   Object.assign(file.head, { q: head.q, bend: [...head.bend] });
+  digested(file, 'arms', [head.q, head.bend, pairs, thirds]);
   if (by) file.json.solved_by = `${file.json.solved_by.split('; the arms by ')[0]}; the arms by ${by}`;
 }
 export function innered(file, { rows, by, pairs }) {
   bounden(file, rows);
   worded(file, 'pairs', 'inner', pairs);
   file.json.words = { ...file.json.words, inner: by ?? null };
+  digested(file, 'inner', pairs);
 }
 // a pair's lag of its two parts, kJ/mol: each part over its nucleus's mass, the hydrogens' first
 export const lagOf = (mass, [h, o]) => Math.fround((h / mass.H) + (o / mass.O));
@@ -458,8 +478,15 @@ export function lagged(file, { rows, by, pairs }) {
     'a pair\'s lag is two numbers, the hydrogens\' sum and the oxygens\'');
   worded(file, 'pairs', 'lag', pairs.map((p) => lagOf(mass, p)));
   file.json.words = { ...file.json.words, lag: by ?? null };
+  digested(file, 'lag', pairs);
 }
-const LAYS = { '--arms': armed, '--inner': innered, '--lag': lagged };
+export function passed(file, { rows, by, thirds }) {
+  bounden(file, rows);
+  worded(file, 'thirds', 'past', thirds);
+  file.json.words = { ...file.json.words, past: by ?? null };
+  digested(file, 'past', thirds);
+}
+const LAYS = { '--arms': armed, '--inner': innered, '--lag': lagged, '--past': passed };
 
 // ---- the text -----------------------------------------------------------------------------------------------------
 // The record as the data segment that the module's text takes. Its lines are law 7's (scripts5s.mjs); its two lines
@@ -523,7 +550,7 @@ async function main(args) {
     return;
   }
   need(args.includes('--form') || args.includes('--lay'),
-    'one of --start, --add, --arms, --inner, --lag, --form, --lay, --bound and --check is asked');
+    'one of --start, --add, --arms, --inner, --lag, --past, --form, --lay, --bound and --check is asked');
   const S = await import('./scripts5s.mjs'), wasm = resolve(after('--wasm', join(here, 'kernel_s5a.wasm')));
   need(existsSync(wasm), `${wasm} is absent: build_s5a.sh builds it`);
   const m = S.fresh(new WebAssembly.Module(readFileSync(wasm))), file = readRows(own);

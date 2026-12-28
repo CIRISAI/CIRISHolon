@@ -1,6 +1,6 @@
 {
- "what": "the rows that law 8 is formed of (briefs/EIGHT.md), which map5a.bin holds: solved pairs and triples of one rigid water. The head is in bohr, e and hartree, and its masses in u. A draw is its name, its kind, how many twins it drew, the logarithm of its two spreads, how many of its rows stand and the SHA-256 of its lines as they were handed in. `bound` is the SHA-256 of the rows without their words, which a file of words names. `words` says who read the inner word and the lag. `left` is what the forming's folds leave out, kJ/mol a shell",
- "solved_by": "the pairs by kernel_s4b.wasm, sha-256 321653d3aa75d3be, CCSD(T) in aug-cc-pVDZ; their limit by kernel_s4h.wasm, sha-256 1668df6cf2fc7d8e, or by its rule on the lines of kernel_s4l.wasm, sha-256 6e5dc9ce60a3b445; their step by kernel_s4n.wasm, sha-256 682cf5048c3d038b, or by its rule; the thirds by kernel_s4l.wasm; their wider space by kernel_s4w.wasm, sha-256 828ac96200e38f11; what stands past second order by kernel_s4c.wasm, sha-256 ca9ebba448c3ec7a; the arms by the trial of 28 December, words9br.json cut apart by its line and the module of S4s; the line 0.7074, 1.2837, 1.5001",
+ "what": "the rows that law 8 is formed of (briefs/EIGHT.md), which map5a.bin holds: solved pairs and triples of one rigid water. The head is in bohr, e and hartree, and its masses in u. A draw is its name, its kind, how many twins it drew, the logarithm of its two spreads, how many of its rows stand and the SHA-256 of its lines as they were handed in. `bound` is the SHA-256 of the rows without their words, which a file of words names. `words` says who read the inner word, the lag and a triple's word past second order, and `digests` is the SHA-256 of each file's numbers. `left` is what the forming's folds leave out, kJ/mol a shell",
+ "solved_by": "the pairs by kernel_s4b.wasm, sha-256 321653d3aa75d3be, CCSD(T) in aug-cc-pVDZ; their limit by kernel_s4h.wasm, sha-256 1668df6cf2fc7d8e, or by its rule on the lines of kernel_s4l.wasm, sha-256 6e5dc9ce60a3b445; their step by kernel_s4n.wasm, sha-256 682cf5048c3d038b, or by its rule; the thirds by kernel_s4l.wasm; their wider space by kernel_s4w.wasm, sha-256 828ac96200e38f11; what stands past second order by kernel_s4c.wasm, sha-256 ca9ebba448c3ec7a; the arms by kernel_s4f.wasm on the records 7bb6e0da cef2dfdf 1b86c18a; the line 0.8621, 1.3256, 1.4992",
  "source": 1,
  "head": {
   "q": 0.579895239448743,
@@ -13,7 +13,7 @@
   "sin": 0.78766998466527,
   "cos": 0.6160973910490234,
   "seat": 0.4988419285376877,
-  "c6": 57.76795320899535,
+  "c6": 57.65259484450884,
   "cut": 12,
   "rs": 3.8,
   "damp": 2.8,
@@ -157,19 +157,26 @@
    "sha256": "aa9e51bb0ff8119212e086bd7e85e1fe7a965260fee7e5ad75e8d5e0d0374340"
   }
  ],
- "bytes": 2717020,
- "sha256": "6b7263d1667ec0c7847a7f16da0d6cc22dbcbfc518c5f283eb747fad4d9b6eac",
+ "bytes": 2829360,
+ "sha256": "8e743bd741214cda47874aa22196b279cd8262f8276b5b94e7b53d7b0f21d451",
  "bound": "c775b913ed76a7cdf84fa38497f062287e02c5ff997e605fa02e91b19394129b",
  "words": {
   "inner": "kernel_s4i.wasm 083ad9b9f4f8cd79",
-  "lag": "S4g's form, module 05517e7d56c52c63"
+  "lag": "S4g's form, module 05517e7d56c52c63",
+  "past": "past5a.mjs: 559 solves past second order less C9's third, on the near third's 748 numbers, held by 30 and 1"
+ },
+ "digests": {
+  "arms": "5be9767455ae667b8cdf82e69f4523681a2204e9cce14bca18ee0b1849b64008",
+  "inner": "764974e48f20a7291adca6752fec05abcb5c1f1ba8a74bfcf1492971434861ca",
+  "lag": "59c8a07938786923e5d3abc94845f5490672a16d6555781cf841e5fc2bfed385",
+  "past": "d1c4892496079ab6090eb538192e6c7d537acec753be45ee550c16ece76c35c8"
  },
  "left": {
   "thirds": {
    "rows": 28085,
    "twins": 7644,
    "ridge": 0.00001,
-   "mu": 23.11213827423733,
+   "mu": 23.05886740527227,
    "count": [
     5240,
     4163,
@@ -180,13 +187,13 @@
     4369
    ],
    "shells": [
-    0.1264030742341989,
-    0.08842884847956815,
-    0.05641296281502129,
-    0.030441708235059452,
-    0.01888785488001575,
-    0.01056014155960247,
-    0.005250678682235331
+    0.12710030444498208,
+    0.08889753331061707,
+    0.05670470150669019,
+    0.030586357256701394,
+    0.018977543994404406,
+    0.010602526253957634,
+    0.005291327432997835
    ]
   },
   "wide": {
@@ -217,7 +224,7 @@
    "rows": 7837,
    "twins": 1355,
    "ridge": 1e-10,
-   "mu": 22.522551664906846,
+   "mu": 22.57497674118425,
    "count": [
     634,
     926,
@@ -233,18 +240,18 @@
     113
    ],
    "shells": [
-    0.13146176365957074,
-    0.06246311800494879,
-    0.03864712766595748,
-    0.0387724517146399,
-    0.03125630547496428,
-    0.02445861885507292,
-    0.011913516245386674,
-    0.005427728014515022,
-    0.00387507546766965,
-    0.002447761131350815,
-    0.003950714345169923,
-    0.00422525342987068
+    0.1400934858096582,
+    0.06867515912479707,
+    0.04103175643704243,
+    0.040749617010559555,
+    0.03248715033616852,
+    0.025012206813727893,
+    0.012069314223950023,
+    0.005414841321544254,
+    0.0038865114064485515,
+    0.002337468272160044,
+    0.003693934058335552,
+    0.00418875287300902
    ]
   }
  }

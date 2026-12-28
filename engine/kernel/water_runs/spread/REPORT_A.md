@@ -2,6 +2,9 @@
 
 **A3 and A4 stand** (27 December 2026), under factor baths. A1 to A9 stand: every walk has ended and is read below.
 
+- **A6 on edition 3b (baths with noise):** the liquid at 300 K, coins, four slabs, reads 0.9902 ± 0.0023 g/cm3
+  and -47.272 ± 0.056 kJ/mol: both miss their bars, by 0.0028 g/cm3 under and 0.018 kJ/mol over the edges. Three
+  values, two slabs: 0.9950 ± 0.0039 met, -47.263 ± 0.050 missed by 0.027. The two kinds agree in the liquid.
 - **A11, the seeds' scatter, edition 3b (baths with noise):** over four seeds the control ice reads
   0.9307 ± 0.0004 g/cm3, -55.049 ± 0.022 kJ/mol and +67 ± 4 MPa at 22.0 A; 0.9208 ± 0.0004, -54.816 ± 0.039 and
   -68 ± 6 MPa at 22.3 A; 0.9258 ± 0.0004 g/cm3 where nothing pushes. The seeds scatter by 0.0008 g/cm3, 0.043 and
@@ -335,6 +338,38 @@ The scatter is the standard deviation of the four seeds' means, and the mean's e
   T4's bar 0.925 ± 0.002 holds it, and the trial reads 0.92513 ± 0.00055.
 - The energy at 22.0 A over four seeds, -55.049 ± 0.022 kJ/mol, stands inside T4's bar -55.03 ± 0.05.
 - The largest distance of a kind's mean heat from the bath on the six walks is 0.13 K.
+
+## A6 and A4 on the liquid, edition 3b (baths with noise)
+The published liquid at 300 K on `a29303dc…`, the baths' noise 10 and 40 a ps, own widths over 200 steps, slabs
+of 600 molecules, 40 ps past hot starts of 10, 11, 12 and 13 ps, each read over its last 30 ps: `a/liquid3b`
+(coins, four slabs) and `a/liquid3b_three` (three values, two slabs). The four slabs' error is the spread of the
+walks' means; the two slabs' is of blocks of 10 ps.
+
+| group | density, g/cm3 | energy, kJ/mol | four heats, K | V_s - V, kJ/mol |
+|---|---|---|---|---|
+| coins, four slabs | 0.9902 ± 0.0023 | -47.272 ± 0.056 | 300.04 300.01 300.00 300.13 | 2.713 ± 0.003 |
+| three values, two slabs | 0.9950 ± 0.0039 | -47.263 ± 0.050 | 299.98 300.04 300.01 299.97 | 2.699 ± 0.003 |
+
+Each walk's own means, density in g/cm3 and energy in kJ/mol:
+- coins, slabs 1 to 4: 0.9857, -47.149; 0.9881, -47.216; 0.9963, -47.323; 0.9908, -47.401.
+- three values, slabs 1 and 2: 0.9919, -47.261; 0.9982, -47.265.
+
+| the bar, as written | coins, four slabs | three values, two slabs |
+|---|---|---|
+| 0.997 ± 0.004 g/cm3 | 0.9902 ± 0.0023: missed, 0.0028 under the bar's edge | 0.9950 ± 0.0039: met |
+| -47.35 ± 0.06 kJ/mol | -47.272 ± 0.056: missed, 0.018 over the bar's edge | -47.263 ± 0.050: missed, 0.027 over |
+
+- The coins' density stands 0.0068 g/cm3 under the bar's middle, 3.0 of its own errors. Its energy stands 0.078
+  kJ/mol over the middle, 1.4 of its own errors.
+- Beside the first edition's factor baths (A6: 0.9960 ± 0.0034 g/cm3, -47.262 ± 0.064 kJ/mol), the noise moves
+  the coins' density by -0.0058 ± 0.0041 g/cm3 and the energy by -0.010 ± 0.085 kJ/mol.
+- A4 on the liquid: coins less three values is -0.0048 ± 0.0045 g/cm3 and -0.009 ± 0.075 kJ/mol, 1.1 and 0.1
+  joint errors. The two kinds agree.
+- The mean own widths are 0.0272 A and 0.1374, 0.0829, 0.1022 rad, the first edition's within 0.0001.
+- The largest distance of a kind's mean heat from the bath is 0.34 K, on `liquid3b/sl300_4`'s turning about z.
+- The free energy that the spread adds, with the second edition's classical slabs (`V_s - V` 2.975 ± 0.006) and
+  the springs' own counts 0.163: 3.007 ± 0.004 kJ/mol a molecule.
+- The cost with four walks at once is 8.5 s a ps, as under factor baths.
 
 ## Not done
 - Real water is not set beside these numbers by this line.

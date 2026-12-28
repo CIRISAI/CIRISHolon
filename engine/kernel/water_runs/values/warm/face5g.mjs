@@ -1,7 +1,8 @@
 // The liquid's face: a copy of walk5g.mjs's walk that forms the push on the slab's sides for the liquid too, at every
 // look of 0.05 ps, and tells the pull of a face beside it (notes/VALUES.md, warm, part 2). No file of the tier is
 // changed: this host imports the tier's modules.
-// usage: node face5g.mjs NAME KELVIN PS HOT [walk5g.mjs's flags] [--strain e]      (from engine/kernel)
+// usage: node face5g.mjs NAME KELVIN PS HOT [walk5g.mjs's flags, edition 3b] [--strain e] [--also a,b]
+//   (from engine/kernel)
 //   The push P on the sides, MPa, is pushOf's, from twins strained by --strain, 0.002, either way. The slab's own
 //   thickness t is its molecules times a molecule's volume at the slab's inner density, over its area. The pull of a
 //   face is -P t / 2, and 1 MPa angstrom is 0.1 mN/m. A line tells the means of the three over its looks.
@@ -65,6 +66,8 @@ function walk(name, kelvin, ps, hot) {
   const widths = given === 'own' ? 'own' : given.split(',').map(Number), keep = Number(flag('--keep', 200));
   const hold = Number(flag('--hold', 1)), gap = Number(flag('--gap', 20));
   const seed = Number(flag('--seed', 1000 + Number(/_(\d+)$/.exec(name)?.[1] ?? 0)));
+  const bath = flag('--bath', mode === 'spread' ? '10,40' : '0,0').split(',').map(Number);
+  S.need(bath.length === 2 && bath.every((x) => x >= 0 && x <= 1000), `--bath ${bath}`);
   S.need(['spread', 'classical'].includes(mode), `--mode ${mode}`);
   G.column(m, cells, side, up);
   const bathed = (t, time, { tau: step, m: beat, j }) => {
@@ -77,7 +80,7 @@ function walk(name, kelvin, ps, hot) {
   else { bathed(500.0, hot, G.HOT); bathed(Math.min(kelvin, 350.0), 1.0, G.HOT); }
   S.need(X.o_beat(tau, 1, 1) === 0, 'o_beat', m);
   X.m_set_bath(1, kelvin, G.TAU); X.k_hold(1);
-  S.spread(m, { kind, seed, widths, kelvin, keep, hold, every: gap, mode: mode === 'spread' ? 1 : 2 });
+  S.spread(m, { kind, seed, widths, kelvin, keep, hold, every: gap, mode: mode === 'spread' ? 1 : 2, bath });
   const n = X.m_n(), chunk = Math.max(1, Math.round(0.05 / tau)), step = chunk * tau, base = X.g_base();
   const drawn = () => (X.m_temp() * (2.0 + ((X.m_e_test() - X.m_e_pot()) / X.m_e_kin()))) / 3.0;
   const cpu = () => { const q = process.cpuUsage(); return (q.user + q.system) / 1e6; };
@@ -100,8 +103,9 @@ function walk(name, kelvin, ps, hot) {
   const law = map ? `law 6 of ${basename(mapFile)}` : 'law 7';
   writeFileSync(file, `${n} waters, ${law} on ${basename(wasm)}, ${mode}, ${kelvin} K, side ${side}, `
     + `${(1000 * tau).toFixed(1)} fs, ${kind === 1 ? 'coins' : 'three values'}, seed ${seed}, widths `
-    + `${widths === 'own' ? `own over ${keep} steps` : widths.join(' ')}, four baths held over ${hold} ps, the gap `
-    + `every ${gap} steps${ice ? ', the density by its cells' : ''}\n`);
+    + `${widths === 'own' ? `own over ${keep} steps` : widths.join(' ')}, four baths held over ${hold} ps, the `
+    + `baths' noise ${bath[0]} and ${bath[1]} a ps, the gap every ${gap} steps`
+    + `${ice ? ', the density by its cells' : ''}\n`);
   for (let q = 1; q <= Math.round(ps / every); q++) {
     const at = [], push = [], others = [], from = S.marks(m);
     const [looks, sum] = [X.g_read(S.READ.looks), X.g_read(S.READ.gap)];

@@ -45,7 +45,7 @@ const PLANTS = [
   ['litre', 'the critical density in kg/m³', 'rho: [c.rhoc / 1000.0, c.rhoc_err / 1000.0]', 'rho: [c.rhoc, c.rhoc_err]', 'hold'],
   ['gas', 'the flat isotherm without the gas\'s own slope', '.chain([-1.0 / ds]).collect());', '.chain([0.0]).collect());', 'builder'],
   ['curve', 'the flat isotherm without its curve', 'rows.push(terms.iter().map(two).chain([0.0]).collect());', '', 'builder'],
-  ['error', 'the critical temperature held within nothing', 'ds: (2.25 * t[1] / t[0]).max(LEAST_FLAT),', 'ds: 1e9,', 'main'],
+  ['loose', 'the critical temperature held within nothing', 'ds: (2.25 * t[1] / t[0]).max(LEAST_FLAT),', 'ds: 1e9,', 'main'],
 ];
 // the gate with no fault: a test that is red there catches nothing
 const reds = (out) => out.split('\n').filter((l) => l.includes(': RED')).map((l) => l.split(':')[0]);

@@ -144,7 +144,8 @@ if (WALKED) {
 // bytes; Tc within 3 K, or one of the slabs' errors where that is more; the pressure and the density within 2 of the
 // slabs' errors; by the gate's own sum of the function's terms, the isotherm at the slabs' point has a slope under
 // 3 times (9/4) dTc/Tc of RT and a curve under 3 times (27/8) dρc/ρc of RT/ρc, a van der Waals fluid's at those
-// errors; the hot slabs' liquids and pushes within 3 errors of the function's line.
+// errors; the hot slabs' liquids and pushes within 3 errors of the function's line; the same point said a thousand
+// times surer is the function's own critical point within 0.5 K and 1% of its density.
 if (WALKED) {
   test('H8 the hold', (want) => {
     const KERNEL = resolve(HERE, '..', '..'), tmp = fs.mkdtempSync(join(os.tmpdir(), 'hot5h_'));
@@ -158,7 +159,13 @@ if (WALKED) {
     want(r.W2.filter((q) => q.join).length === S.length && r.T0 === c.Tc, `${r.W2.filter((q) => q.join).length} slabs join, T0 ${r.T0}`);
     fs.writeFileSync(join(tmp, 'readings.json'), JSON.stringify(r));
     const w = JSON.parse(lay(join(tmp, 'readings.json'))), n = (k) => w.numbers[k].value;
+    // the same point said a thousand times surer: the function's own critical point is it, and its curve there is 0
+    const sure = { ...r, critical: { T: [c.Tc, 1e-3 * c.Tc_err], rho: [c.rhoc / 1000.0, 1e-6 * c.rhoc_err], p: [c.pc, 1e-3 * c.pc_err] } };
+    fs.writeFileSync(join(tmp, 'sure.json'), JSON.stringify(sure));
+    const ws = JSON.parse(lay(join(tmp, 'sure.json'))), ns = (k) => ws.numbers[k].value;
     fs.rmSync(tmp, { recursive: true });
+    const sT = Math.abs(ns('critical temperature') - c.Tc), sr = Math.abs(((1000 * ns('critical density')) / c.rhoc) - 1.0);
+    want(sT <= 0.5 && sr <= 0.01, `a sure point: the function's critical point ${ns('critical temperature').toFixed(2)} K and ${(1000 * ns('critical density')).toFixed(1)} kg/m³, the point ${c.Tc.toFixed(2)} K and ${c.rhoc.toFixed(1)}`);
     const dT = Math.abs(n('critical temperature') - c.Tc), barT = Math.max(3.0, c.Tc_err);
     const dp = Math.abs(n('critical pressure') - c.pc) / c.pc_err, dr = Math.abs((1000 * n('critical density')) - c.rhoc) / c.rhoc_err;
     want(dT <= barT, `the function's critical temperature ${n('critical temperature').toFixed(1)} K, the slabs' ${c.Tc.toFixed(1)} ± ${c.Tc_err.toFixed(1)} K`);
@@ -173,14 +180,14 @@ if (WALKED) {
     const hot = w.readings.filter((q) => q.what.startsWith('W2') && S.some((x) => x.T === q.T)), far = Math.max(...hot.map((q) => Math.abs(q.errors_apart)));
     want(hot.length === 2 * S.length, `${hot.length} readings of the hot slabs stand beside the function`);
     want(far <= 3.0, `a hot slab stands ${far.toFixed(1)} errors from the function's line`);
-    return `without a critical reading the builder gives main's sheet5v.json by bytes; the held function's critical point ${n('critical temperature').toFixed(1)} K, ${n('critical pressure').toFixed(2)} MPa, ${(1000 * n('critical density')).toFixed(0)} kg/m³; the slabs' ${c.Tc.toFixed(1)} ± ${c.Tc_err.toFixed(1)} K, ${c.pc.toFixed(2)} ± ${c.pc_err.toFixed(2)} MPa, ${c.rhoc.toFixed(0)} ± ${c.rhoc_err.toFixed(0)} kg/m³: ${dT.toFixed(1)} K apart (bar ${barT.toFixed(1)}), ${dp.toFixed(1)} and ${dr.toFixed(1)} errors (bars 2); at the slabs' point the isotherm's slope ${slope.toExponential(1)} (bar ${bs.toExponential(1)}) and curve ${curve.toExponential(1)} (bar ${bc.toExponential(1)}); the hot slabs within ${far.toFixed(1)} errors of its line (bar 3)`;
+    return `without a critical reading the builder gives main's sheet5v.json by bytes; the held function's critical point ${n('critical temperature').toFixed(1)} K, ${n('critical pressure').toFixed(2)} MPa, ${(1000 * n('critical density')).toFixed(0)} kg/m³; the slabs' ${c.Tc.toFixed(1)} ± ${c.Tc_err.toFixed(1)} K, ${c.pc.toFixed(2)} ± ${c.pc_err.toFixed(2)} MPa, ${c.rhoc.toFixed(0)} ± ${c.rhoc_err.toFixed(0)} kg/m³: ${dT.toFixed(1)} K apart (bar ${barT.toFixed(1)}), ${dp.toFixed(1)} and ${dr.toFixed(1)} errors (bars 2); at the slabs' point the isotherm's slope ${slope.toExponential(1)} (bar ${bs.toExponential(1)}) and curve ${curve.toExponential(1)} (bar ${bc.toExponential(1)}); the hot slabs within ${far.toFixed(1)} errors of its line (bar 3); the same point said a thousand times surer is the function's own within ${sT.toFixed(2)} K and ${(100 * sr).toFixed(2)}% of its density (bars 0.5 K and 1%)`;
   });
 }
 // H9 the vapour's conduction (task 5): main's bar, the error under a tenth; the two heats within a tenth of the flow
 if (WALKED) {
   test('H9 the vapour conducts', (want) => {
     const v = R.vapourOf(resolve(flag('--w3', join(HERE, 'w3'))));
-    want(v.cols.length >= 4, `${v.cols.length} columns stand`);
+    if (v.cols.length < 4) throw new Error(`${v.cols.length} columns stand`);
     want(v.err <= 0.1 * v.kappa, `its error ${((100 * v.err) / v.kappa).toFixed(1)}% of it`);
     want(v.unkept <= 0.1, `${v.unkept.toFixed(3)} of a column's flow is not kept`);
     return `${v.kappa.toFixed(4)} ± ${v.err.toFixed(4)} W/m/K at ${v.t.toFixed(1)} K, ${((100 * v.err) / v.kappa).toFixed(1)}% (bar 10%), over ${v.ps.toFixed(0)} ps of ${v.cols.length} columns; ${v.unkept.toFixed(3)} of the flow not kept at the most (bar 0.1)`;

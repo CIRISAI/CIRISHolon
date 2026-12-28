@@ -162,11 +162,15 @@ export function slabOf(J) {
     walls: { ...over(push.map((g) => g.walls)), mean: all.walls }, molecules: { ...over(push.map((g) => g.molecules)), mean: all.molecules }, arm: all.arm,
     kernel_mid: gram(ks, blocks.length * BLOCK, side, kl, mass), oxygen_mid: gram(os, blocks.length * takes, side, ol, mass), height };
 }
-// every slab of a folder: S<T>[x<cells>][<letter>].json, the walks of one slab read together
+// every slab of a folder: S<T>[x<cells>][<letter>].json
 export function runsOf(dir) {
   const by = new Map();
   for (const f of fs.readdirSync(dir).filter((x) => /^S\d+(x\d+)?[a-z]?\.json$/.test(x)).sort()) { const k = f.replace(/[a-z]?\.json$/, ''); by.set(k, [...(by.get(k) ?? []), JSON.parse(fs.readFileSync(join(dir, f), 'utf8'))]); }
-  return [...by.values()].map(slabOf).sort((a, b) => (a.cells - b.cells) || (a.T - b.T));
+  // a walk is fixed by its calls, and a read moves no molecule: a second walk of a slab with another wait is the
+  // first walk again, read from another step on, and the longest read of it stands alone. A walk with another
+  // melting is another walk, and is read with it
+  const walks = (J) => [...new Set(J.map((q) => q.melt))].sort((x, y) => x - y).map((m) => J.filter((q) => q.melt === m).sort((x, y) => y.blocks.length - x.blocks.length)[0]);
+  return [...by.values()].map((J) => slabOf(walks(J))).sort((a, b) => (a.cells - b.cells) || (a.T - b.T));
 }
 // the slabs that the law reads: of 5 cells, every part a slab
 export const ofLaw = (S) => S.filter((s) => s.cells === 5 && s.none === 0);

@@ -11,7 +11,9 @@
 //   --head H       the room over and under the ice, angstrom; 8 a cell
 //   --melt PS  --wait PS  --read PS     16, 80 and 300 ps
 //   --out DIR      runs/
-//   --tag X        a letter after the unit's name: a second walk of a slab, with another wait, is read with the first
+//   --tag X        a letter after the unit's name. A second walk of a slab with another wait is the first walk again,
+//                  read from another step on: read5h.mjs takes the longest read of it. With another melting it is
+//                  another walk, and read5h.mjs reads the two together
 //   --steps N      the most steps, for a trial: it stops there
 // No number of this file is read from water.
 import fs from 'node:fs';

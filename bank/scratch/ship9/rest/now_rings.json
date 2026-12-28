@@ -1,0 +1,367 @@
+{
+ "what": "The final law's liquid at 300 K in slabs of 600 waters with two free faces, side 29.5 angstrom, in empty space: the nuclei's motion by a ring of eight copies and by the spread walk with coins",
+ "units": {
+  "density": "g/cm3, the middle half of the slab",
+  "energy": "kJ/mol a molecule: the mean potential of the ring's copies, the spread potential of the spread walk",
+  "error": "of the mean over the walks"
+ },
+ "law": {
+  "module": "kernel_s5a.wasm",
+  "sha256": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+ },
+ "ring": {
+  "host": "ring5w.mjs: ring5i.mjs with its line 194 opened on the module above; the log's head says \"law 7\", the slot",
+  "copies": 8,
+  "bath": "1 a ps",
+  "read_past_ps": 40.0,
+  "density": [
+   1.00533,
+   0.00126,
+   4
+  ],
+  "energy": [
+   -41.40147,
+   0.05619,
+   4
+  ],
+  "kinetic": [
+   9.6573,
+   0.0071,
+   4
+  ],
+  "rows": [
+   {
+    "walk": "finl_1",
+    "seed": 31,
+    "branch": "claude/water-runs-37",
+    "commit": "aa7e60f94de9f7f917899e0f61acd192389c74d2",
+    "sha256": "be70bd78a3c936b8702fda1af83bd9e98ee8d581ac1af3fe677a46d161abde13",
+    "ps": 80.0,
+    "by_twenties": [
+     0.98249,
+     1.00863,
+     1.00572,
+     1.00345
+    ],
+    "density": 1.00459,
+    "energy": -41.3785,
+    "kinetic": 9.6607
+   },
+   {
+    "walk": "finl_2",
+    "seed": 32,
+    "branch": "claude/water-runs-37",
+    "commit": "aa7e60f94de9f7f917899e0f61acd192389c74d2",
+    "sha256": "3175b74edcea852d77b6dd952bb4347b030314886ca4b20c30d247a86b1421a4",
+    "ps": 78.0,
+    "by_twenties": [
+     0.99062,
+     1.01207,
+     1.01726
+    ],
+    "density": 1.0085,
+    "energy": -41.3969,
+    "kinetic": 9.6556
+   },
+   {
+    "walk": "finl_3",
+    "seed": 33,
+    "branch": "claude/water-runs-37",
+    "commit": "aa7e60f94de9f7f917899e0f61acd192389c74d2",
+    "sha256": "83d9a4b84b609a11a9f812e2661fe4a5fac38b710506a7dd18c06d6c2a6bb963",
+    "ps": 79.0,
+    "by_twenties": [
+     0.98655,
+     1.01207,
+     1.00108
+    ],
+    "density": 1.00579,
+    "energy": -41.2793,
+    "kinetic": 9.6393
+   },
+   {
+    "walk": "finl_4",
+    "seed": 34,
+    "branch": "claude/water-runs-37",
+    "commit": "aa7e60f94de9f7f917899e0f61acd192389c74d2",
+    "sha256": "b8ed39d86cdcf62407aed43dbae2e82e387862e7e4093b1aa47062f0708b7bc3",
+    "ps": 79.0,
+    "by_twenties": [
+     0.99848,
+     0.99833,
+     1.00504
+    ],
+    "density": 1.00245,
+    "energy": -41.5512,
+    "kinetic": 9.6736
+   },
+   {
+    "walk": "finl_5",
+    "seed": 35,
+    "branch": "claude/water-runs-34",
+    "commit": "da852e51642562ba55b2b54830d414553d93d15b",
+    "sha256": "72e7274852b3b929d0ac7f5205bcaf154ac9888c402426f162b6d008f2daacd8",
+    "ps": 26.0,
+    "by_twenties": [
+     1.00391
+    ]
+   },
+   {
+    "walk": "finl_6",
+    "seed": 36,
+    "branch": "claude/water-runs-34",
+    "commit": "da852e51642562ba55b2b54830d414553d93d15b",
+    "sha256": "6f81228904f1ca92b7b794b6d9a16dcc9c21366eac215e0983f7b863c60fa26c",
+    "ps": 25.0,
+    "by_twenties": [
+     0.99268
+    ]
+   },
+   {
+    "walk": "finl_7",
+    "seed": 37,
+    "branch": "claude/water-runs-34",
+    "commit": "da852e51642562ba55b2b54830d414553d93d15b",
+    "sha256": "9071775f232de0a7fc71fc5036c9d9a0d8f767fbba4487b7318a99123bedc805",
+    "ps": 26.0,
+    "by_twenties": [
+     0.99795
+    ]
+   },
+   {
+    "walk": "finl_8",
+    "seed": 38,
+    "branch": "claude/water-runs-34",
+    "commit": "da852e51642562ba55b2b54830d414553d93d15b",
+    "sha256": "414ad3297fc5b286a07fbcc424d6cefd798c5ec573d6f940ca7440d1b12187af",
+    "ps": 26.0,
+    "by_twenties": [
+     1.00014
+    ]
+   },
+   {
+    "walk": "finl_9",
+    "seed": 39,
+    "branch": "claude/water-runs-38",
+    "commit": "4ce50873ca5fe7eea5f20c8efe74765d915dd779",
+    "sha256": "61a55779703314cbea8f35def8c9ce081f5c2bc788f8ea0337948c2250489572",
+    "ps": 17.0,
+    "by_twenties": []
+   },
+   {
+    "walk": "finl_10",
+    "seed": 40,
+    "branch": "claude/water-runs-38",
+    "commit": "4ce50873ca5fe7eea5f20c8efe74765d915dd779",
+    "sha256": "332b07514875cc3f1c85be1fbcf26047d1afcc7fb068b68cd8e71ecdf02a0996",
+    "ps": 18.0,
+    "by_twenties": []
+   },
+   {
+    "walk": "finl_11",
+    "seed": 41,
+    "branch": "claude/water-runs-38",
+    "commit": "4ce50873ca5fe7eea5f20c8efe74765d915dd779",
+    "sha256": "5382ed0b204ee33d2f51f9c5c1916a43c4b85827b5bbd08a0e57b43297c85a42",
+    "ps": 18.0,
+    "by_twenties": []
+   },
+   {
+    "walk": "finl_12",
+    "seed": 42,
+    "branch": "claude/water-runs-38",
+    "commit": "4ce50873ca5fe7eea5f20c8efe74765d915dd779",
+    "sha256": "6888ddbbd30f6e1e4c34fcfd6ee5cdd573828c6ac86c382a30d44538eafc6e60",
+    "ps": 17.0,
+    "by_twenties": []
+   },
+   {
+    "walk": "finl_13",
+    "seed": 43,
+    "branch": "claude/water-runs-33",
+    "commit": "d57fdd857cb43cf7248bcd408bc1ff11cbb2ed15",
+    "sha256": "f6fea6a8e2762ba8ffdf416f5f55da6b0333264819ce9f137e1175249afa4401",
+    "ps": 22.0,
+    "by_twenties": [
+     0.98798
+    ]
+   },
+   {
+    "walk": "finl_14",
+    "seed": 44,
+    "branch": "claude/water-runs-33",
+    "commit": "d57fdd857cb43cf7248bcd408bc1ff11cbb2ed15",
+    "sha256": "3e22d92b6eb43500591ec4e8e0d5eac1db8fa9b8d6516c7172019615cb308692",
+    "ps": 23.0,
+    "by_twenties": [
+     1.00705
+    ]
+   },
+   {
+    "walk": "finl_15",
+    "seed": 45,
+    "branch": "claude/water-runs-33",
+    "commit": "d57fdd857cb43cf7248bcd408bc1ff11cbb2ed15",
+    "sha256": "854eb4f245120a6d737636461605cb5f9616c8660bd8184bbc3af94d19c9aaef",
+    "ps": 22.0,
+    "by_twenties": [
+     0.98611
+    ]
+   }
+  ]
+ },
+ "coins": {
+  "host": "props5g.mjs",
+  "read_past_ps": 20.0,
+  "density": [
+   1.00565,
+   0.00105,
+   8
+  ],
+  "energy": [
+   -40.73073,
+   0.03418,
+   8
+  ],
+  "rows": [
+   {
+    "walk": "s300_1",
+    "seed": 7457,
+    "branch": "claude/water-runs-52",
+    "commit": "deaaf762b175c276d568b0166bbeb9960af5b3f1",
+    "sha256": "12f9e286c0be7f93e36a97913864896fc0029384004de33d4f7769075c5c264c",
+    "ps": 100.0,
+    "by_twenties": [
+     0.98579,
+     0.99233,
+     1.0071,
+     1.00939,
+     1.00874
+    ],
+    "density": 1.00439,
+    "energy": -40.5693
+   },
+   {
+    "walk": "s300_2",
+    "seed": 7458,
+    "branch": "claude/water-runs-52",
+    "commit": "deaaf762b175c276d568b0166bbeb9960af5b3f1",
+    "sha256": "f655e61668690c5f97133e34ffc44cde15fada58aee9d269fd97bba908594ce7",
+    "ps": 100.0,
+    "by_twenties": [
+     0.97237,
+     1.01328,
+     1.00904,
+     1.00374,
+     1.00986
+    ],
+    "density": 1.00898,
+    "energy": -40.7553
+   },
+   {
+    "walk": "s300_3",
+    "seed": 7459,
+    "branch": "claude/water-runs-52",
+    "commit": "deaaf762b175c276d568b0166bbeb9960af5b3f1",
+    "sha256": "31230af284b082964150a93687b8178d204d092471091d3c36bbb22797c58663",
+    "ps": 100.0,
+    "by_twenties": [
+     0.99006,
+     1.01999,
+     1.00565,
+     1.00679,
+     0.99699
+    ],
+    "density": 1.00735,
+    "energy": -40.8217
+   },
+   {
+    "walk": "s300_4",
+    "seed": 7460,
+    "branch": "claude/water-runs-52",
+    "commit": "deaaf762b175c276d568b0166bbeb9960af5b3f1",
+    "sha256": "70aeafbc52224e073ab5f4edfce7086193ea55a3df4a048dd9140e8322da142a",
+    "ps": 100.0,
+    "by_twenties": [
+     0.99562,
+     1.01539,
+     1.00569,
+     1.00528,
+     0.9822
+    ],
+    "density": 1.00214,
+    "energy": -40.7684
+   },
+   {
+    "walk": "s300_5",
+    "seed": 7601,
+    "branch": "claude/water-runs-36",
+    "commit": "fa0557ae8c6896548be3ce8d9586d83f4ef87e8a",
+    "sha256": "bbe4c5206d5432cc439de030a4119fffb1e92f627420ed7f26e5485279a4f28a",
+    "ps": 77.5,
+    "by_twenties": [
+     1.00114,
+     1.01006,
+     1.01146
+    ],
+    "density": 1.00887,
+    "energy": -40.8482
+   },
+   {
+    "walk": "s300_6",
+    "seed": 7602,
+    "branch": "claude/water-runs-36",
+    "commit": "fa0557ae8c6896548be3ce8d9586d83f4ef87e8a",
+    "sha256": "0bcf11a04917e09ea417372b2209f6fc39574b9b3e287dfa04a4c9b79e78f21e",
+    "ps": 77.5,
+    "by_twenties": [
+     0.99594,
+     0.99995,
+     1.00341
+    ],
+    "density": 1.00378,
+    "energy": -40.707
+   },
+   {
+    "walk": "s300_7",
+    "seed": 7603,
+    "branch": "claude/water-runs-36",
+    "commit": "fa0557ae8c6896548be3ce8d9586d83f4ef87e8a",
+    "sha256": "1164ff4ac6e9dd4ee985c724f1defe26e34fb4efec0a4c17885570b49b86adcc",
+    "ps": 75.0,
+    "by_twenties": [
+     0.99374,
+     1.00448,
+     0.99656
+    ],
+    "density": 1.0018,
+    "energy": -40.7622
+   },
+   {
+    "walk": "s300_8",
+    "seed": 7604,
+    "branch": "claude/water-runs-36",
+    "commit": "fa0557ae8c6896548be3ce8d9586d83f4ef87e8a",
+    "sha256": "29307362fa45589db15c827ca7fd616d5e09c60c1a629b33224455b50b7e90d7",
+    "ps": 75.0,
+    "by_twenties": [
+     0.99533,
+     1.0124,
+     1.0036
+    ],
+    "density": 1.00788,
+    "energy": -40.6137
+   }
+  ]
+ },
+ "ring_less_coins": {
+  "density": [
+   -0.00032,
+   0.00164
+  ],
+  "energy": [
+   -0.6707,
+   0.0658
+  ]
+ }
+}

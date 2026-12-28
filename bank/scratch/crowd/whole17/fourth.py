@@ -33,3 +33,9 @@ if __name__=='__main__':
             for j in ((3,),):
                 c,o=held(Y-M[:,:,3],F[:,:,None]); tell('two rounds, law + crowding %s %.1f x %.4f'%(kind,al,c[0]),Y-M[:,:,3],o)
                 c,o=held(Y,np.concatenate([M[:,:,[3,5]],F[:,:,None]],2)); tell('   with both forms %s and it x %.4f'%(np.round(c[:2],2),c[2]),Y,o)
+if __name__=='__main__' and len(sys.argv)>1:
+    print('one number c of the crowding, by the crowds left out in turn: c +- error, chi2 of the means'); 
+    for kind,al in (('OO',1.6),('OO',2.0),('OO',2.6),('OO',3.2),('OH',1.6),('OH',2.0)):
+        F=feature(ok,kind,al); 
+        for nm_,y in (('law, two rounds',Y-M[:,:,3]),('0.42 two rounds + 0.35 three atoms',Y-0.42*M[:,:,3]-0.35*M[:,:,5])):
+            f=lambda k:float((F[k]*y[k]).sum()/(F[k]**2).sum()); a=np.arange(len(ok)); c=f(a); g=np.array([f(np.delete(a,t)) for t in a]); er=((len(a)-1)/len(a)*((g-g.mean())**2).sum())**.5; ci,cl=f(np.where(ph)[0]),f(np.where(~ph)[0]); m=e(F); print('%s %.1f on %-36s c %.4f +- %.4f (ice alone %.4f, liquid alone %.4f); it holds in ice %.3f | %.2f, liquid %.3f | %.2f kJ/mol'%(kind,al,nm_,c,er,ci,cl,c*m[0][ph].mean(),c*m[1][ph].mean(),c*m[0][~ph].mean(),c*m[1][~ph].mean()))

@@ -1,0 +1,1 @@
+O2 O2 with every arrangement of the spins, weights 5/9, 3/9, 1/9 of the squares: 300 K: viscosity square 40.0800 +- 0.1177 A2 (over pi 12.7579), diffusion square 34.8356 +- 0.1007 (over pi 11.0885), viscosity 20.502 +- 0.060 uPa s

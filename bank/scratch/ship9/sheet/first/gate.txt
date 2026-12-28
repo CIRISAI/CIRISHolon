@@ -1,0 +1,8 @@
+V4 the water given: 41660 nodes, 41545 elements; both readers take it and answer at 83090 middles; one closed outline of 733 sides; fluid nodes within 1.0e-15, ice's 4.1e-16; 336 ties within 1.8e-14 RT; 41273 middles within 0.125 K
+   three phases at 268.5737307667588 K and 0.0004 MPa, critical at 640.61 K; the melting line leaves by the top at 257.76 K
+V5 the water given: the six handed, 1.547, 0.7896, 0.04152, 2191, 3923, 1853; a pool at 283.5737307667588 K under 3 MPa, 5 composites a side
+   the cube's box, five faces at 248.57373076675879 K: all ice at 85 s, 3250 ticks, from 248.9 to 262.2 K; its ice fell between no two records; ice and liquid under 3 MPa stood within 0.01 K of the functions' 268.29 K
+   the cube's box, its floor at 525 K: 1.02% steam at 279 s, at the top, within 0.02 K of the functions' line, 512.60 K at 3 MPa; the floor's water, 522.9 K, stands under 10.2 MPa, the critical point at 17.7
+   a box a fiftieth as large, its floor at 525 K: the floor's layer boils, 4.77% of it steam at 3.4 s and 515.2 K under 3.14 MPa
+   in all three no read off the sheet, no guard, no amount refused and five ledgers at 0, at each of 205 records of 50 ticks
+green: V4 and V5, 7 s

@@ -1,0 +1,2 @@
+fice240_3: 600 molecules, law 7, 8 copies at 240 K, 5 fs, 8 inner steps, bath 1 a ps, side 22.35 A, heights times 1, seed 63, hbar 0.0635077992885752 kJ/mol ps
+   1 ps  0.9349 g/cm3  U -51.594  K 8.495 (springs 22.374) kJ/mol  speeds 177.8 K  push -92.9 MPa  68 s  the H's spread 0.1190 A

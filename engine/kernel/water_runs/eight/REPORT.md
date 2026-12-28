@@ -9,7 +9,7 @@ takes a number from here. The forming is on trial.
 |---|---|
 | S5a: the map's host of six words, law 8's text on law 7's numbers | built; the gate 7 of 7 on two runs, its planted faults 11 of 11 |
 | the law's miss at ice's places, one table | read on 848 lines of the list and 24 solved here |
-| the first forming with ice's rows | F1 to F3 read; F4 walks |
+| the first forming with ice's rows | F1 to F4 read; F2 misses its bar |
 | the turning's spring, I6 to I8 | two of five waters |
 | the forming again at half more of the list, and at the whole | waits for the list |
 
@@ -66,7 +66,7 @@ place at rest, or a row alone. All it prints stands in `trial1.txt`, its record 
 | of it the pairs | | | 0.955 ± 0.012 on 13 rows |
 | of it the triples | | | 0.907 ± 0.016 on 94 rows |
 | F3 the liquid's fresh twins, pairs and triples | 1.0 | at most 1.1 | 0.993 on 334 rows and 0.990 on 594: met |
-| F4 ice at 240 K where nothing pushes on it | none | none | walks |
+| F4 ice at 240 K where nothing pushes on it | none | none | −0.0006 ± 0.0004 g/cm³ and −0.071 ± 0.022 kJ/mol a molecule by the walks; the table below |
 
 - **Ice's rows weigh little here.** 82 pairs and 323 triples join 7,837 and 28,085. Law 7's miss on ice's held-out
   rows is 0.034 kJ/mol a pair and 0.053 a triple, and what the folds leave of the whole map in the bonds' and near
@@ -105,6 +105,26 @@ map's host weighs a kind's sum by that count over the kind's twins that stand. `
 pairs and 18 of triples has its pairs' sum weighed 3.6 times over. `form.mjs` lays each kind with its own count. A map
 that takes the files by `--add` as they are does not.
 
+**F4, law 7 and the formed law side by side.** `bash walks.sh trial1`, then `node f4.mjs trial1`: 600 molecules,
+free ends, a bath at 240 K, a step of 5 fs, every look whole, sides of 22.0 and 22.2 Å, two seeds a side, 50 ps with
+10 left out. The places stand at 234.4 K. An error is by blocks of 10 ps, and half the two seeds' distance stands
+beside it.
+
+| ice at 240 K, nothing pushes on its sides | side, Å | density, g/cm3 | energy, kJ/mol a molecule |
+|---|---|---|---|
+| law 7 | 22.099 ± 0.004 (seeds 0.011) | 0.9350 ± 0.0002 (seeds 0.0005) | -53.659 ± 0.012 (seeds 0.026) |
+| the formed law | 22.112 ± 0.006 (seeds 0.003) | 0.9344 ± 0.0003 (seeds 0.0001) | -53.730 ± 0.018 (seeds 0.000) |
+| the formed law less law 7 | 0.014 ± 0.007 | -0.0006 ± 0.0004 | -0.071 ± 0.022 |
+
+- **The formed law's ice is law 7's ice.** Both laws read on one walk's places, over eight walks, differ by
+  −0.0085 ± 0.0001 kJ/mol a molecule in energy and 1.05 ± 0.06 MPa in the push on the sides. By law 7's stiffness
+  at 235 K, 9.4 GPa, 1 MPa is 0.01% of the density.
+- The walks' own difference in energy, −0.071 ± 0.022, is eight times the difference on one walk's places. It is the
+  walks' slow drift, which blocks of 10 ps do not see, and no reading of the laws: two seeds of law 7 stand 0.05
+  apart by themselves.
+- These are numbers of the slab with its free ends, as machine 21 reads them, 0.9349 ± 0.0003 g/cm³ at 22.10 Å. The
+  ice inside is 0.927 to 0.931 g/cm³ (`S5S_RESULTS.md`, machine 21's report).
+
 ## The turning's spring: I6, I7 and I8
 
 `node ../ice/spring.mjs read`, on the two waters of five whose turnings are solved whole, the pairs' step at the rest
@@ -122,4 +142,4 @@ The pairs' step takes 3 to 8 kJ/mol a radian squared off the solved springs, 2 t
 
 ## What is not done
 
-F4; the travels' step; the formings on the longer list.
+The travels' step; the formings on the longer list.

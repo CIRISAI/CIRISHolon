@@ -10,3 +10,13 @@
   22.5 ps  0.9373 g/cm3  -53.745 kJ/mol  239.9 K  places at 234.1 K  push 75 MPa  beside -0.0087 kJ/mol, 1.11 on the sides  247 s
   25.0 ps  0.9401 g/cm3  -53.781 kJ/mol  240.6 K  places at 234.8 K  push 88 MPa  beside -0.0089 kJ/mol, 1.13 on the sides  266 s
   27.5 ps  0.9396 g/cm3  -53.794 kJ/mol  239.4 K  places at 233.8 K  push 76 MPa  beside -0.0088 kJ/mol, 1.10 on the sides  285 s
+  30.0 ps  0.9379 g/cm3  -53.793 kJ/mol  239.7 K  places at 234.0 K  push 100 MPa  beside -0.0086 kJ/mol, 1.25 on the sides  305 s
+  32.5 ps  0.9405 g/cm3  -53.731 kJ/mol  239.8 K  places at 234.1 K  push 113 MPa  beside -0.0084 kJ/mol, 1.40 on the sides  327 s
+  35.0 ps  0.9410 g/cm3  -53.772 kJ/mol  240.2 K  places at 234.5 K  push 109 MPa  beside -0.0084 kJ/mol, 1.20 on the sides  350 s
+  37.5 ps  0.9388 g/cm3  -53.725 kJ/mol  240.8 K  places at 235.0 K  push 74 MPa  beside -0.0088 kJ/mol, 1.01 on the sides  372 s
+  40.0 ps  0.9405 g/cm3  -53.762 kJ/mol  241.1 K  places at 235.4 K  push 83 MPa  beside -0.0088 kJ/mol, 1.12 on the sides  394 s
+  42.5 ps  0.9402 g/cm3  -53.730 kJ/mol  239.9 K  places at 234.2 K  push 66 MPa  beside -0.0087 kJ/mol, 1.15 on the sides  417 s
+  45.0 ps  0.9392 g/cm3  -53.680 kJ/mol  239.5 K  places at 233.8 K  push 49 MPa  beside -0.0087 kJ/mol, 1.16 on the sides  439 s
+  47.5 ps  0.9385 g/cm3  -53.734 kJ/mol  240.5 K  places at 234.8 K  push 69 MPa  beside -0.0083 kJ/mol, 1.09 on the sides  461 s
+  50.0 ps  0.9393 g/cm3  -53.771 kJ/mol  239.9 K  places at 234.1 K  push 50 MPa  beside -0.0084 kJ/mol, 1.08 on the sides  483 s
+ended

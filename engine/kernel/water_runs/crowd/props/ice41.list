@@ -1,0 +1,12 @@
+trial i240w2235_1 240 60 10 --ice --side 22.35 --seed 1001 --from 10
+trial i240w2235_2 240 60 11 --ice --side 22.35 --seed 1002 --from 10
+trial i240w2220_3 240 60 12 --ice --side 22.20 --seed 1003 --from 10
+trial i240w2220_4 240 60 13 --ice --side 22.20 --seed 1004 --from 10
+trial i260w2240_1 260 60 10 --ice --side 22.40 --seed 1001 --from 10
+trial i260w2240_2 260 60 11 --ice --side 22.40 --seed 1002 --from 10
+trial i260w2220_1 260 60 12 --ice --side 22.20 --seed 1003 --from 10
+trial i260w2220_2 260 60 13 --ice --side 22.20 --seed 1004 --from 10
+trial i200w2230_1 200 60 10 --ice --side 22.30 --seed 1001 --from 10
+trial i200w2230_2 200 60 11 --ice --side 22.30 --seed 1002 --from 10
+trial i200w2212_1 200 60 12 --ice --side 22.12 --seed 1003 --from 10
+trial i200w2212_2 200 60 13 --ice --side 22.12 --seed 1004 --from 10

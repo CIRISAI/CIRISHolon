@@ -62,15 +62,18 @@ export function linesOf(places, meets, src) {
   const [miss, err, kinds] = all('miss', 'err'), [push, pushErr, kindsPush] = all('push', 'pushErr');
   return { lines, total: { miss, err, kinds, push, pushErr, kindsPush } };
 }
-const pm = (x, e, d) => (Number.isFinite(x) ? `${x.toFixed(d)} ± ${Number.isFinite(e) ? e.toFixed(d) : 'one'}` : 'none');
+const pm = (x, e, d) => (!Number.isFinite(x) ? 'none' : `${x.toFixed(d)} ± `
+  + `${Number.isFinite(e) ? e.toFixed(d) : 'one'}`);
 export function told(places, meets, say = console.log) {
-  say('| source | kind | a molecule meets | places | the miss, kJ/mol a molecule | strained places | its push, MPa |');
+  say('| source | kind | a molecule meets | places | the miss, kJ/mol a molecule | strained places '
+    + '| its push, MPa |');
   say('|---|---|---|---|---|---|---|');
   for (const [src, name] of SOURCES) {
     const { lines, total: t } = linesOf(places, meets, src);
-    for (const l of lines) say(`| ${name} | ${l.name} | ${l.meets.toFixed(2)} | ${l.n} | ${pm(l.miss, l.err, 3)} | ${l.m} `
-      + `| ${pm(l.push, l.pushErr, 0)} |`);
-    say(`| **${name}** | **the sum**, ${t.kinds} kinds, ${t.kindsPush} in the push | | | ${pm(t.miss, t.err, 3)} | | `
+    for (const l of lines) say(`| ${name} | ${l.name} | ${l.meets.toFixed(2)} | ${l.n} | ${pm(l.miss, l.err, 3)} `
+      + `| ${l.m} | ${pm(l.push, l.pushErr, 0)} |`);
+    say(`| **${name}** | **the sum**, ${t.kinds} kinds, ${t.kindsPush} in the push | | | `
+      + `${pm(t.miss, t.err, 3)} | | `
       + `${t.kindsPush ? pm(t.push, t.pushErr, 0) : 'none'} |`);
   }
 }

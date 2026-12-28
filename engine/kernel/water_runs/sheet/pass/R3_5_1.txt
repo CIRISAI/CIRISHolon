@@ -1,1 +1,0 @@
-R3:5:1 500 K: -16.0323 ± 0.0625 kJ/mol a molecule at 502.4 K; 0.815 g/cm³ inside; 0 past the ends

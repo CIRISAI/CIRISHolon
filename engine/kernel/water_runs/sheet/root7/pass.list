@@ -1,0 +1,8 @@
+nice -n 19 node row5e.mjs F:ice:250:s --out water_runs/sheet/root7 --wasm water_runs/sheet/root7/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 27 min
+nice -n 19 node row5e.mjs F:ice:250:c --out water_runs/sheet/root7 --wasm water_runs/sheet/root7/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 14 min
+nice -n 19 node row5e.mjs F:liq:250:s --out water_runs/sheet/root7 --wasm water_runs/sheet/root7/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 27 min
+nice -n 19 node row5e.mjs F:liq:250:c --out water_runs/sheet/root7 --wasm water_runs/sheet/root7/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 14 min
+nice -n 19 node row5e.mjs F:ice:270:s --out water_runs/sheet/root7 --wasm water_runs/sheet/root7/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 27 min
+nice -n 19 node row5e.mjs F:ice:270:c --out water_runs/sheet/root7 --wasm water_runs/sheet/root7/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 14 min
+nice -n 19 node row5e.mjs F:liq:270:s --out water_runs/sheet/root7 --wasm water_runs/sheet/root7/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 27 min
+nice -n 19 node row5e.mjs F:liq:270:c --out water_runs/sheet/root7 --wasm water_runs/sheet/root7/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 14 min

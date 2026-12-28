@@ -1,0 +1,5 @@
+light: 73 pass, 111 skip, 0 fail
+end_smoke: exit 0, end_smoke: 101 checks pass, 0 fail
+claims_audit: self-test exit 0, exit 0, claims audit: ADMITTED (0 failures)
+holonc with the ladder: exit 0, 24 rungs; registry: 122 declarations; 107 hold, 15 pending, 0 fail; the engine's 24 rungs checked against it vectors: 167 files; 88 of 88 reasons expected; 15 with more than one fault; 0 failure(s) row vectors: 12 files; 0 failure(s) 
+ended after 5 min on 920f1149fb886300305f8b6a590e68a0f049e4ae; files changed in the tree: 0

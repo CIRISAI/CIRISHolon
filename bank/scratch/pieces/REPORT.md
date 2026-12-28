@@ -255,3 +255,50 @@ Errors: the places' (boxes left out in turn), then the rule's own where a rule s
    move, before any walk of it. `node form_rule.mjs OUT.bin RULE.json` forms the map with a rule's word in its pairs' rows.
    `chainR.sh RECORD.bin NAME zero` walks a record between law 7's walls, six boxes through the queue, and
    `node walk_read.mjs NAME SLOPE ERR` reads its walls' push beside law 7's boxes and beside the reader's forecast.
+
+## Read after the report: the queue's last job of this line ended at 02:19 UTC
+The job heard 1,440 more waters (the inner 150 of the two end sets) for the arms all at once, the arms' words on the six
+boxes of the second batch, and the forming's doubt on its last four boxes. The lines below are the programs' own prints:
+no one has read them against the text above. The text above stands as it was written. A row here is on more places.
+
+| piece | in law 7 | energy, kJ/mol a molecule | push kept, MPa | density at one pressure, % | at still places, MPa | share kept | second order, kJ/mol | bend, errors | frames, boxes | enters |
+|---|---|---|---|---|---|---|---|---|---|---|
+| W15's pairs, the inner electrons and the light | no | −0.2398 ± 0.0012 ± 0.0019 | −7.1 ± 1.5 ± 0.3 | +0.31 ± 0.06 ± 0.01 | −38.1 ± 0.2 ± 0.3 | 0.19 | −0.0014 | -0.3 | 480, 18 | the walk by a new forming (the record stands); the sheet holds it too |
+|   of it the inner electrons | no | −0.3025 ± 0.0013 | −9.3 ± 1.6 | +0.40 ± 0.07 | −41.8 ± 0.2 | 0.22 | −0.0017 | -0.3 | 480, 18 |  |
+|   of it the light | no | +0.0669 ± 0.0001 | +2.0 ± 0.1 | −0.08 ± 0.01 | +2.8 ± 0.0 | 0.70 | −0.0000 | 0.1 | 480, 18 |  |
+| the arms' words of pairs | yes | −1.2971 ± 0.0045 | −39.1 ± 5.8 | +1.68 ± 0.26 | −94.0 ± 0.7 | 0.42 | −0.0356 | -0.2 | 480, 18 | in the walk |
+| the arms' words of triples | yes | −1.2498 ± 0.0124 | −10.1 ± 15.2 | +0.43 ± 0.65 | −202.0 ± 2.5 | 0.05 | −0.1335 | -0.8 | 480, 18 | in the walk |
+|   of them two pair pulls together | yes | +0.0190 ± 0.0021 | +24.2 ± 2.7 | −1.04 ± 0.13 | +14.7 ± 0.5 | 1.65 | −0.0224 | -2.5 | 480, 18 |  |
+|   of them the own part | yes | −1.2689 ± 0.0109 | −34.3 ± 13.1 | +1.47 ± 0.57 | −216.7 ± 2.1 | 0.16 | −0.0888 | -0.5 | 480, 18 |  |
+| the arms, the answer to every pair pull at once | but for R3 | −1.2825 ± 0.0060 | −15.4 ± 7.9 | +0.66 ± 0.34 | −79.7 ± 1.0 | 0.19 | −0.0635 | -0.6 | 480, 18 | the walk: one answer a water in the stead of two words |
+|   of it past two pulls together | no | −0.0045 ± 0.0001 | −0.5 ± 0.1 | +0.02 ± 0.01 | −0.4 ± 0.0 | 1.50 | −0.0000 | 2.2 | 480, 18 | neither needs it alone; it comes with the one answer |
+| the arms, the rest shape moved (pair pulls) | no | +0.0481 ± 0.0001 | +0.4 ± 0.1 | −0.02 ± 0.00 | −0.8 ± 0.0 | -0.54 | −0.0000 | 0.1 | 480, 18 | the sheet for the energy; the walk at the next forming of the words |
+| two waters' arms at once | no | −0.0283 ± 0.0001 ± 0.0038 | −3.6 ± 0.2 ± 0.4 | +0.15 ± 0.01 ± 0.02 | −6.3 ± 0.0 ± 0.8 | 0.57 | −0.0001 | 0.1 | 480, 18 | the walk by a new forming (the record stands); the rule is rough |
+| law 7's map formed with W15's rule in its pairs' rows (the whole box) | a new record | −0.2308 ± 0.0008 | −7.1 ± 1.0 | +0.30 ± 0.04 | n/a | n/a | −0.0014 | 0.1 | 480, 18 | record_w15.bin, ready to walk |
+|   the same with the rule of two waters' arms beside it | a new record | −0.2578 ± 0.0010 | −10.0 ± 1.2 | +0.43 ± 0.05 | n/a | n/a | −0.0017 | 0.0 | 480, 18 | record_w15_two.bin, ready to walk |
+| the arms, every pair and own pull at once, past the words | no | −0.0232 ± 0.0148 | +32.2 ± 20.3 | −1.38 ± 0.87 | −15.5 ± 5.1 | -2.08 | −0.0148 | 0.7 | 108, 16 | the walk alone: first order does not hold it |
+| the forming's own doubt, a fold of pairs and of triples left out | | ± 0.0675 | ± 7.3 | ± 0.31 | | | | | 480, 18 | the sheet's own error; new triples lower it |
+|   a fold of the pairs alone | | ± 0.0466 | ± 2.4 | ± 0.10 | | | | | 480, 18 |  |
+|   a fold of the triples alone | | ± 0.0460 | ± 6.7 | ± 0.29 | | | | | 480, 18 |  |
+
+The arms all at once, the reader's own lines (four_read.mjs A B Ci0 ):
+
+    2160 waters; four waters and more: -0.0057 ± 0.0063 kJ/mol a molecule (a water's own scatter 0.295); at still places -2.9 ± 3.1 MPa at 1.0119 g/cm3 on 720 of them (waters taken as apart)
+      zero: the inner 150 -0.0245 ± 0.0101 (849 waters), the outer 150 0.0048 ± 0.0286 (111); inner less outer -0.0293 ± 0.0303 kJ/mol
+      mid: the inner 150 -0.0214 ± 0.0266 (120 waters), the outer 150 -0.0115 ± 0.0273 (120); inner less outer -0.0099 ± 0.0381 kJ/mol
+      hi: the inner 150 0.0112 ± 0.0100 (830 waters), the outer 150 0.0202 ± 0.0287 (130); inner less outer -0.0091 ± 0.0303 kJ/mol
+      all sets: inner less outer -0.0128 ± 0.0177 kJ/mol (1799 and 361 waters)
+
+The forming's doubt, the reader's own lines (doubt_read.mjs):
+
+    a fold of the pairs and of the triples left out, ten times, heard on 480 frames of 18 boxes (the whole box a molecule):
+      the energy at 1.0119 g/cm3: doubt ± 0.0675 kJ/mol a molecule (a fold's mean change -0.0004; the places give each ± 0.0002)
+      the push kept: doubt ± 7.33 MPa (mean change 0.23; the places give each ± 0.28); the density at one pressure: doubt ± 0.314 % (mean change -0.010)
+    a fold of the pairs alone left out, ten times, heard on 480 frames of 18 boxes (the whole box a molecule):
+      the energy at 1.0119 g/cm3: doubt ± 0.0466 kJ/mol a molecule (a fold's mean change 0.0006; the places give each ± 0.0001)
+      the push kept: doubt ± 2.38 MPa (mean change -0.08; the places give each ± 0.10); the density at one pressure: doubt ± 0.102 % (mean change 0.003)
+    a fold of the triples alone left out, ten times, heard on 480 frames of 18 boxes (the whole box a molecule):
+      the energy at 1.0119 g/cm3: doubt ± 0.0460 kJ/mol a molecule (a fold's mean change -0.0010; the places give each ± 0.0002)
+      the push kept: doubt ± 6.66 MPa (mean change 0.31; the places give each ± 0.24); the density at one pressure: doubt ± 0.286 % (mean change -0.013)
+
+The gate after it: gate pieces: ok (9 tests, each with its planted fault caught)

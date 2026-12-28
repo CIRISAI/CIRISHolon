@@ -1,7 +1,0 @@
-s4_223|node /tmp/claude-0/s/584917408965/scratchpad/wt/b_ring/engine/kernel/ring5i.mjs s4_223 --law 7 --copies 4 --kelvin 240 --ps 30 --side 22.3 --rise 1.0 --seed 12 --gamma 0.5
-c7_liq|node /tmp/claude-0/s/584917408965/scratchpad/wt/b_ring/engine/kernel/ring5i.mjs c7_liq --classical --law 7 --kelvin 300 --ps 40 --liquid
-s4_liq|node /tmp/claude-0/s/584917408965/scratchpad/wt/b_ring/engine/kernel/ring5i.mjs s4_liq --law 7 --copies 4 --kelvin 300 --ps 40 --liquid --seed 13 --gamma 0.5
-cq_220|node /tmp/claude-0/s/584917408965/scratchpad/wt/b_ring/engine/kernel/ring5i.mjs cq_220 --classical --law q --map /tmp/claude-0/s/584917408965/scratchpad/tmp/quantum/tip4pq.json --kelvin 240 --ps 30 --side 22.0
-cq_223|node /tmp/claude-0/s/584917408965/scratchpad/wt/b_ring/engine/kernel/ring5i.mjs cq_223 --classical --law q --map /tmp/claude-0/s/584917408965/scratchpad/tmp/quantum/tip4pq.json --kelvin 240 --ps 30 --side 22.3
-q4_220|node /tmp/claude-0/s/584917408965/scratchpad/wt/b_ring/engine/kernel/ring5i.mjs q4_220 --law q --map /tmp/claude-0/s/584917408965/scratchpad/tmp/quantum/tip4pq.json --copies 4 --kelvin 240 --ps 30 --side 22.0 --rise 1.0 --seed 21 --gamma 0.5
-q4_223|node /tmp/claude-0/s/584917408965/scratchpad/wt/b_ring/engine/kernel/ring5i.mjs q4_223 --law q --map /tmp/claude-0/s/584917408965/scratchpad/tmp/quantum/tip4pq.json --copies 4 --kelvin 240 --ps 30 --side 22.3 --rise 1.0 --seed 22 --gamma 0.5

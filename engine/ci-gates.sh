@@ -1082,6 +1082,22 @@ cargo run -q --release -p holon-kernel-ref --example pin5g 2>/dev/null >/dev/nul
   && ok "the kernel, S5g: the committed kernel_s5g.wasm meets the referee's pins (pins5g.sha256; S5g 13 of 14 gates, N3 red by its energy as reported, the costs T6 and N5 quiet-machine runs)" \
   || no "the kernel, S5g: the committed kernel_s5g.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5g; cd kernel; sha256sum -c pins5g.sha256; node gate5g.mjs --no-cost; N3 alone is red, by its energy at -54.991)"
 
+# S5i (2026-12-28, build mode; kernel/briefs/RING.md): the ring of copies. P copies of a column of rigid waters walk as
+# one ring, each nucleus tied to itself in the next copy, and each copy stands in an instance of a law's own module. A
+# build, with no stake (kernel/S5I_RESULTS.md; standard/registry/kernel.ring_copies.json): it changes no law's module
+# and no number of law 7, of its sheet or of the page. The referee's own tests are in the holon-kernel-ref tests above.
+# pin5i writes pins5i.json again; pins5i.sha256 holds it, the two texts of kernel/src_s5i and the module,
+# kernel_s5i.wasm, which kernel/build_s5i.sh builds: 12,068 bytes, 72 pages. gate5i.mjs reads six tests, I0 to I5. I3
+# reads the kept walks of a published ice in kernel/s5i_runs and walks none of them again. I4, the cost, is a
+# quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example pin5i 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5i.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || { r_out=$(cd kernel && node gate5i.mjs --no-cost 2>/dev/null || true); \
+            grep -q '^S5i kernel gates: 5/5 (181 records)$' <<<"$r_out"; }; } \
+  && ok "the kernel, S5i: the committed kernel_s5i.wasm meets the referee's pins (pins5i.sha256; S5i 5 of 5 gates, the cost a quiet-machine run)" \
+  || no "the kernel, S5i: the committed kernel_s5i.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5i; cd kernel; sha256sum -c pins5i.sha256; node gate5i.mjs --no-cost)"
+
 # The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
 # by digest; standard/registry/kernel.stake_s5r.json, kernel.stake_s5m.json and kernel.stake_s5w.json name these). A kernel stake is the
 # last section of SCAFFOLD.md at its freeze commit, and an amendment the last section of kernel/SPEC_S5.md at its

@@ -1,0 +1,757 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.ring_copies",
+  "name": "the ring of copies, which walks the nuclei's motion with the structure's own answer in it",
+  "plain": "S5i walks several copies of one column of rigid waters as a ring. Each nucleus is tied to itself in the next copy by a spring that its mass, the heat and Planck's constant fix, and each copy walks under the law's whole force in an instance of the law's own module. The mean over the copies is the quantum mean for so many copies, and the count's share for that many carries it to the whole. Eight copies of a published rigid water's ice at 240 K, read whole, stand at 0.9253 ± 0.0009 g/cm³ where nothing pushes. The spread walk, which keeps one copy and its width and shares no code of how the nuclei get it, has 0.9264 ± 0.0005: the two agree within their errors. Four copies read whole stand 0.0041 ± 0.0010 under the spread walk there. Law 7 is walked by four copies alone. Its ice at 240 K reads 0.9028 ± 0.0006, where the spread walk has 0.9046 ± 0.0004 in a slab of the same size, and its liquid at 300 K has an error of 0.9% and settles nothing. Four of six numbers foretold are missed. The tier changes no law's module and no number of law 7, of its sheet or of the page.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the ring of up to 16 copies of up to 1,200 rigid waters: each copy's places, velocities and forces, 72 bytes a molecule, the copies' potentials, the generator's four words, and the count's parts for so many copies",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5i.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_fine",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.motion_count",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.spread_walk",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5I_RESULTS.md",
+      "quote": "**Two ways of giving the nuclei their width agree on the volume of a published ice within their errors.**"
+    },
+    {
+      "path": "engine/kernel/S5I_RESULTS.md",
+      "quote": "The two share the law's pass, the column that a walk begins on and the reading of a density. No code of how the nuclei get their width is common to both."
+    },
+    {
+      "path": "engine/kernel/S5I_RESULTS.md",
+      "quote": "The ring of eight read whole stands 0.0011 ± 0.0010 g/cm³ under the spread walk, 0.12 ± 0.11% of the density."
+    },
+    {
+      "path": "engine/kernel/S5I_RESULTS.md",
+      "quote": "**A ring of four read whole does not agree.** It stands 0.0041 ± 0.0010 g/cm³ under the spread walk, four joint errors, and 0.0030 ± 0.0013 under the ring of eight."
+    },
+    {
+      "path": "engine/kernel/S5I_RESULTS.md",
+      "quote": "**Law 7's ice is walked by four copies alone, and there the two ways do not agree within their errors.**"
+    },
+    {
+      "path": "engine/kernel/S5I_RESULTS.md",
+      "quote": "No measured value of water stands beside these rows, and none of them is a bar for the law."
+    },
+    {
+      "path": "engine/kernel/S5I_RESULTS.md",
+      "quote": "No number of law 7, of its sheet or of the page moves by this build."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what each of 181 calls gives: a count, a refusal's code, a digest of the state, a reading or a word of the ring's places, velocities, forces and potentials"
+    },
+    {
+      "id": "one_copy",
+      "reads": "one copy of 120 molecules of law 7 without springs and bath over 20 steps: its places, velocities, forces and potential"
+    },
+    {
+      "id": "free",
+      "reads": "three copies of 1,200 free molecules at 240 K: the springs' energy over the copies"
+    },
+    {
+      "id": "held",
+      "reads": "600 free molecules held at their seats at 300 K, at two strengths with four and with eight copies: the kinetic energy read by the middle of the ring"
+    },
+    {
+      "id": "spring",
+      "reads": "a known spring at 300 K, at three strengths with 4, 8 and 16 copies: the energy of the centre, as read for so many copies"
+    },
+    {
+      "id": "carried",
+      "reads": "the same nine walks: the energy of the centre carried to all copies by the count's share"
+    },
+    {
+      "id": "ice",
+      "reads": "a published rigid water's ice of 600 molecules at 240 K by eight copies, at sides of 22.0 and 22.3 angstrom, two walks each: its density where nothing pushes"
+    },
+    {
+      "id": "few",
+      "reads": "what the ring gives when 2, 1, 0, −1 and 17 copies are asked for, and 3, 4 and 16"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/RING.md",
+            "quote": "the module is its pins at every call;"
+          },
+          "budget": {
+            "quantity": "what a call gives, a number, a code, a digest or a word of the state, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5i.json, by holon-kernel-ref's examples/pin5i.rs)",
+            "over": "181 calls of one script: refusals, rings of four, of three and of sixteen copies, one copy alone, and the count's parts"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "one_copy/older_walk",
+      "readers": [
+        {
+          "id": "older_walk",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/RING.md",
+            "quote": "one copy of 120 molecules of law 7 without springs and bath is `k_steps` at each of 20 steps by bits: places, velocities, forces, potential"
+          },
+          "budget": {
+            "quantity": "the places, the velocities, the forces and the potential of one copy, against S5s's own steps from the same beginning",
+            "agrees_with": "engine/kernel/kernel_s5s.wasm, the module whose own steps walk law 7 classically",
+            "over": "120 molecules of law 7 at each of 20 steps"
+          },
+          "reads": [
+            "one_copy"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "free/closed_form",
+      "readers": [
+        {
+          "id": "closed_form",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/RING.md",
+            "quote": "3 copies of 1,200 free molecules at 240 K: the springs' energy over the copies within 1% of `6kT + ħ²·A₁/24`"
+          },
+          "budget": {
+            "quantity": "the springs' energy a molecule, less its closed form, as a part of it",
+            "bound": 0.01,
+            "unit": "relative"
+          },
+          "reads": [
+            "free"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "held/six_motions",
+      "readers": [
+        {
+          "id": "six_motions",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/RING.md",
+            "quote": "the kinetic energy by the middle within 1% of six motions' closed form for `P` copies"
+          },
+          "budget": {
+            "quantity": "the kinetic energy a molecule by the middle of the ring, less six motions' closed form for as many copies, as a part of it: the largest of four walks",
+            "bound": 0.01,
+            "unit": "relative"
+          },
+          "reads": [
+            "held"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "spring/copies_form",
+      "readers": [
+        {
+          "id": "copies_form",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/RING.md",
+            "quote": "the centre's energy within 1% of the closed form for `P` copies"
+          },
+          "budget": {
+            "quantity": "the energy of the centre in a known spring, less the closed form for as many copies, as a part of it: the largest of nine walks",
+            "bound": 0.01,
+            "unit": "relative"
+          },
+          "reads": [
+            "spring"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "carried/exact_form",
+      "readers": [
+        {
+          "id": "exact_form",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/RING.md",
+            "quote": "carried to all copies by the count's share within 1% of the exact"
+          },
+          "budget": {
+            "quantity": "the same energy carried to all copies by the count's share, less the exact energy of the spring, as a part of it: the largest of nine walks",
+            "bound": 0.01,
+            "unit": "relative"
+          },
+          "reads": [
+            "carried"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "ice/foretold",
+      "readers": [
+        {
+          "id": "foretold",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/RING.md",
+            "quote": "the density where nothing pushes and the two pushes stand within 2 joint errors of 0.9268 ± 0.0010 g/cm³, +60 ± 8 and −78 ± 8 MPa"
+          },
+          "budget": {
+            "quantity": "the density where nothing pushes by eight copies as walked, less the 0.9268 g/cm³ foretold from the classical walk and the spread walk on trial, in g/cm³; two joint errors of 0.0009 and 0.0010 are the bound",
+            "bound": 0.0027,
+            "unit": "absolute"
+          },
+          "reads": [
+            "ice"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "few/refusals",
+      "readers": [
+        {
+          "id": "refusals",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/RING.md",
+            "quote": "`i_open` refuses 2, 1, 0, −1 and 17 copies, nothing walks or reads after a refusal, and 3, 4 and 16 open"
+          },
+          "budget": {
+            "quantity": "whether a ring opens, the code of its refusal, and what a step and a reading give after it",
+            "agrees_with": "the brief's list: a ring has at least three copies and at most sixteen",
+            "over": "eight numbers of copies"
+          },
+          "reads": [
+            "few"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/RING.md",
+            "quote": "the module is its pins at every call;"
+          },
+          "budget": {
+            "quantity": "what a call gives, a number, a code, a digest or a word of the state, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5i.json, by holon-kernel-ref's examples/pin5i.rs)",
+            "over": "181 calls of one script: refusals, rings of four, of three and of sixteen copies, one copy alone, and the count's parts"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "older_walk",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/RING.md",
+            "quote": "one copy of 120 molecules of law 7 without springs and bath is `k_steps` at each of 20 steps by bits: places, velocities, forces, potential"
+          },
+          "budget": {
+            "quantity": "the places, the velocities, the forces and the potential of one copy, against S5s's own steps from the same beginning",
+            "agrees_with": "engine/kernel/kernel_s5s.wasm, the module whose own steps walk law 7 classically",
+            "over": "120 molecules of law 7 at each of 20 steps"
+          },
+          "reads": [
+            "one_copy"
+          ]
+        },
+        {
+          "id": "closed_form",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/RING.md",
+            "quote": "3 copies of 1,200 free molecules at 240 K: the springs' energy over the copies within 1% of `6kT + ħ²·A₁/24`"
+          },
+          "budget": {
+            "quantity": "the springs' energy a molecule, less its closed form, as a part of it",
+            "bound": 0.01,
+            "unit": "relative"
+          },
+          "reads": [
+            "free"
+          ]
+        },
+        {
+          "id": "six_motions",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/RING.md",
+            "quote": "the kinetic energy by the middle within 1% of six motions' closed form for `P` copies"
+          },
+          "budget": {
+            "quantity": "the kinetic energy a molecule by the middle of the ring, less six motions' closed form for as many copies, as a part of it: the largest of four walks",
+            "bound": 0.01,
+            "unit": "relative"
+          },
+          "reads": [
+            "held"
+          ]
+        },
+        {
+          "id": "copies_form",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/RING.md",
+            "quote": "the centre's energy within 1% of the closed form for `P` copies"
+          },
+          "budget": {
+            "quantity": "the energy of the centre in a known spring, less the closed form for as many copies, as a part of it: the largest of nine walks",
+            "bound": 0.01,
+            "unit": "relative"
+          },
+          "reads": [
+            "spring"
+          ]
+        },
+        {
+          "id": "exact_form",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/RING.md",
+            "quote": "carried to all copies by the count's share within 1% of the exact"
+          },
+          "budget": {
+            "quantity": "the same energy carried to all copies by the count's share, less the exact energy of the spring, as a part of it: the largest of nine walks",
+            "bound": 0.01,
+            "unit": "relative"
+          },
+          "reads": [
+            "carried"
+          ]
+        },
+        {
+          "id": "foretold",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/RING.md",
+            "quote": "the density where nothing pushes and the two pushes stand within 2 joint errors of 0.9268 ± 0.0010 g/cm³, +60 ± 8 and −78 ± 8 MPa"
+          },
+          "budget": {
+            "quantity": "the density where nothing pushes by eight copies as walked, less the 0.9268 g/cm³ foretold from the classical walk and the spread walk on trial, in g/cm³; two joint errors of 0.0009 and 0.0010 are the bound",
+            "bound": 0.0027,
+            "unit": "absolute"
+          },
+          "reads": [
+            "ice"
+          ]
+        },
+        {
+          "id": "refusals",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/RING.md",
+            "quote": "`i_open` refuses 2, 1, 0, −1 and 17 copies, nothing walks or reads after a refusal, and 3, 4 and 16 open"
+          },
+          "budget": {
+            "quantity": "whether a ring opens, the code of its refusal, and what a step and a reading give after it",
+            "agrees_with": "the brief's list: a ring has at least three copies and at most sixteen",
+            "over": "eight numbers of copies"
+          },
+          "reads": [
+            "few"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5i on kernel_s5i.wasm, two hand-written fragments that hold no law: 3 to 16 copies of up to 1,200 rigid waters, each copy walked at as many times its own mass as there are copies, a pass of the law each 5 fs, the springs' own step an eighth of that, and one stroke of the bath a step. The host ring5i.mjs lays each copy in an instance of kernel_s5s.wasm, for law 7 and for a published rigid water, TIP4PQ/2005, by the tree's own arithmetic (map5g.json). The walks are of 600 molecules in slabs with two free faces: the published ice at 240 K by eight and by four copies and law 7's ice at 240 K by four, 30 ps each, and law 7's liquid at 300 K by four, 40 ps, read over the last two thirds with errors by five blocks; binary64, one operation at a time; the runs of 2026-12-27 and 2026-12-28 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5I_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "2cc2eca740ce66a8de4b251981e4842334286285273892dd7c5dd9a3d72b5a27"
+          },
+          "quote": "181 calls are the referee's; one copy of 120 molecules of law 7 without springs and bath is `k_steps` at each of 20 steps: places, velocities, forces, potential"
+        },
+        {
+          "gate": "the kernel, S5i: the committed kernel_s5i.wasm meets the referee's pins (pins5i.sha256; S5i 5 of 5 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "one_copy/older_walk",
+        "of": "reader",
+        "reader": "older_walk"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5I_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "2cc2eca740ce66a8de4b251981e4842334286285273892dd7c5dd9a3d72b5a27"
+          },
+          "quote": "one copy of 120 molecules of law 7 without springs and bath is `k_steps` at each of 20 steps: places, velocities, forces, potential"
+        },
+        {
+          "gate": "the kernel, S5i: the committed kernel_s5i.wasm meets the referee's pins (pins5i.sha256; S5i 5 of 5 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "free/closed_form",
+        "of": "reader",
+        "reader": "closed_form"
+      },
+      "bound": {
+        "value": 0.0021,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5I_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "2cc2eca740ce66a8de4b251981e4842334286285273892dd7c5dd9a3d72b5a27"
+          },
+          "quote": "the springs hold 12.049 ± 0.019 kJ/mol beside the closed form's 12.023, 0.21% over it; the centres' spread is 0.15% under its closed form"
+        },
+        {
+          "gate": "the kernel, S5i: the committed kernel_s5i.wasm meets the referee's pins (pins5i.sha256; S5i 5 of 5 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "held/six_motions",
+        "of": "reader",
+        "reader": "six_motions"
+      },
+      "bound": {
+        "value": 0.005,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5I_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "2cc2eca740ce66a8de4b251981e4842334286285273892dd7c5dd9a3d72b5a27"
+          },
+          "quote": "the kinetic energy by the middle is −0.50% off six motions' closed form at the worst"
+        },
+        {
+          "gate": "the kernel, S5i: the committed kernel_s5i.wasm meets the referee's pins (pins5i.sha256; S5i 5 of 5 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "spring/copies_form",
+        "of": "reader",
+        "reader": "copies_form"
+      },
+      "bound": {
+        "value": 0.0034,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5I_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "2cc2eca740ce66a8de4b251981e4842334286285273892dd7c5dd9a3d72b5a27"
+          },
+          "quote": "the centre's energy is 0.34% off the closed form for `P` copies at the worst, and carried to all copies 0.38% off the exact"
+        },
+        {
+          "gate": "the kernel, S5i: the committed kernel_s5i.wasm meets the referee's pins (pins5i.sha256; S5i 5 of 5 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "carried/exact_form",
+        "of": "reader",
+        "reader": "exact_form"
+      },
+      "bound": {
+        "value": 0.0038,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5I_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "2cc2eca740ce66a8de4b251981e4842334286285273892dd7c5dd9a3d72b5a27"
+          },
+          "quote": "the centre's energy is 0.34% off the closed form for `P` copies at the worst, and carried to all copies 0.38% off the exact"
+        },
+        {
+          "gate": "the kernel, S5i: the committed kernel_s5i.wasm meets the referee's pins (pins5i.sha256; S5i 5 of 5 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "ice/foretold",
+        "of": "reader",
+        "reader": "foretold"
+      },
+      "bound": {
+        "value": 0.0005,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5I_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "2cc2eca740ce66a8de4b251981e4842334286285273892dd7c5dd9a3d72b5a27"
+          },
+          "quote": "eight copies: 0.9273 ± 0.0009 g/cm³ where nothing pushes, +72.1 ± 7.9 MPa at 22.0 Å and −73.0 ± 10.3 at 22.3 Å; no two beginnings and no two halves part"
+        },
+        {
+          "gate": "the kernel, S5i: the committed kernel_s5i.wasm meets the referee's pins (pins5i.sha256; S5i 5 of 5 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "few/refusals",
+        "of": "reader",
+        "reader": "refusals"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5I_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "2cc2eca740ce66a8de4b251981e4842334286285273892dd7c5dd9a3d72b5a27"
+          },
+          "quote": "2, 1, 0, −1 and 17 copies are refused with code 1, and nothing walks or reads after; 3, 4 and 16 open"
+        },
+        {
+          "gate": "the kernel, S5i: the committed kernel_s5i.wasm meets the referee's pins (pins5i.sha256; S5i 5 of 5 gates, the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants5i.mjs: six are edits of texts of one match in src_s5i, and three are edits of a copy of the rows of the published ice, each planted in each of the four walks in turn; a fault is caught when the test that the brief names for it is red; the cost, I4, has no fault that turns it red, and neither the reading of a ring beside its classical walk nor the classical walk's own lines have a planted fault",
+      "planted": 9,
+      "caught": 9,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5I_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "2cc2eca740ce66a8de4b251981e4842334286285273892dd7c5dd9a3d72b5a27"
+          },
+          "quote": "**Planted faults**, `node plants5i.mjs`: 9 of 9 caught."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "ice_eight_copies_read_whole": {
+      "value": 0.9253,
+      "unit": "g/cm³",
+      "source": {
+        "path": "engine/kernel/S5I_RESULTS.md",
+        "quote": "| **eight copies, read whole** | 0.9311 ± 0.0010 | +80.2 ± 8.4 | 0.9208 ± 0.0013 | −67.2 ± 11.0 | **0.9253 ± 0.0009** |"
+      }
+    },
+    "ice_eight_copies_as_walked": {
+      "value": 0.9273,
+      "unit": "g/cm³",
+      "source": {
+        "path": "engine/kernel/S5I_RESULTS.md",
+        "quote": "| eight copies | 0.9325 ± 0.0009 | +72.1 ± 7.9 | 0.9222 ± 0.0012 | −73.0 ± 10.3 | 0.9273 ± 0.0009 |"
+      }
+    },
+    "ice_four_copies_read_whole": {
+      "value": 0.9223,
+      "unit": "g/cm³",
+      "source": {
+        "path": "engine/kernel/S5I_RESULTS.md",
+        "quote": "| four copies, read whole | 0.9289 ± 0.0009 | +102.2 ± 2.3 | 0.9216 ± 0.0015 | −37.6 ± 6.9 | 0.9223 ± 0.0009 |"
+      }
+    },
+    "ice_on_the_spread_walk": {
+      "value": 0.9264,
+      "unit": "g/cm³",
+      "source": {
+        "path": "engine/kernel/S5I_RESULTS.md",
+        "quote": "| **the spread walk** | 0.9311 ± 0.0004 | +63 ± 5 | 0.9210 ± 0.0004 | −71 ± 9 | **0.9264 ± 0.0005** |"
+      }
+    },
+    "ice_on_the_classical_walk": {
+      "value": 0.9561,
+      "unit": "g/cm³",
+      "source": {
+        "path": "engine/kernel/S5I_RESULTS.md",
+        "quote": "| the classical walk | 0.9520 ± 0.0004 | −43.3 ± 1.7 | 0.9413 ± 0.0001 | −155.0 ± 9.3 | 0.9561 ± 0.0007 |"
+      }
+    },
+    "law_7_ice_four_copies_read_whole": {
+      "value": 0.9028,
+      "unit": "g/cm³",
+      "source": {
+        "path": "engine/kernel/S5I_RESULTS.md",
+        "quote": "| **four copies, read whole** | 0.9130 ± 0.0010 | +126.3 ± 9.8 | 0.9038 ± 0.0006 | +11.3 ± 2.1 | **0.9028 ± 0.0006** |"
+      }
+    },
+    "law_7_ice_on_the_spread_walk": {
+      "value": 0.9046,
+      "unit": "g/cm³",
+      "source": {
+        "path": "engine/kernel/S5I_RESULTS.md",
+        "quote": "| **the spread walk**, `TRIAL_WALKS_RESULTS.md`, a slab of 600 | | | | | **0.9046 ± 0.0004** |"
+      }
+    },
+    "law_7_liquid_four_copies_read_whole": {
+      "value": 0.9894,
+      "unit": "g/cm³",
+      "source": {
+        "path": "engine/kernel/S5I_RESULTS.md",
+        "quote": "600 molecules of law 7 at 300 K read 1.0126 ± 0.0033 g/cm³ in the classical walk, 0.9931 ± 0.0077 with four copies and 0.9894 ± 0.0092 read whole."
+      }
+    },
+    "a_step_of_four_copies": {
+      "value": 152.1,
+      "unit": "ms of a processor",
+      "source": {
+        "path": "engine/kernel/S5I_RESULTS.md",
+        "quote": "a step of four copies of 600 molecules of law 7 takes 152.1 ms of a processor and four passes 142.9 ms, the medians of five processes"
+      }
+    },
+    "four_passes": {
+      "value": 142.9,
+      "unit": "ms of a processor",
+      "source": {
+        "path": "engine/kernel/S5I_RESULTS.md",
+        "quote": "a step of four copies of 600 molecules of law 7 takes 152.1 ms of a processor and four passes 142.9 ms, the medians of five processes"
+      }
+    }
+  },
+  "not_claimed": [
+    "Anything of real water. No measured value of water stands beside these rows, and none of them is a bar for the law.",
+    "That four copies read whole are the whole. On the published ice they stand 0.0041 ± 0.0010 g/cm³ under the spread walk and 0.0030 ± 0.0013 under eight copies, and they hang on the order of two steps, 0.9223 or 0.9236. Law 7 is walked by four copies alone.",
+    "Agreement of the two ways on law 7's ice. Four copies read whole stand 0.0018 ± 0.0007 g/cm³ under the spread walk's slab of the same 600 molecules, 2.5 joint errors.",
+    "The density of law 7's liquid at 300 K. Its error is 0.9% of the density, and the spread walk stands inside it.",
+    "Four of the six numbers foretold: what the motion takes off law 7's ice, what it takes off the liquid, the energy that it adds to the liquid, and what a free molecule's springs hold past the classical part (FI2, FI3, FI4 and FI6).",
+    "The classical walk of the published ice where nothing pushes. It stands at 0.9561 ± 0.0007 g/cm³ here and at 0.9522 ± 0.0005 on trial, and the cause is not read. How much the nuclei's motion takes off that ice hangs on it.",
+    "That the share of so many copies carries a density exactly. It is a share of the count's energy, and it carries the density where the frequencies move alike with the volume. The free energy's move between two sides gives it again within its error, and with four copies that check is loose.",
+    "That the copies' speeds hold the bath's heat in ice. They read 236.8 to 239.3 K over the last two thirds in a bath of 240 K, and the cause is not read.",
+    "An ice without faces. Every walk is a slab of 600 molecules with two free faces."
+  ],
+  "owed": [
+    "Law 7's ice and its liquid by eight copies.",
+    "Other temperatures than 240 K for ice and 300 K for the liquid, and the place of melting with the nuclei's motion walked.",
+    "A walk of the liquid that is long enough for its density."
+  ]
+}

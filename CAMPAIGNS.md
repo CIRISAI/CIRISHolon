@@ -1775,7 +1775,7 @@ forms what pulls a molecule's arms from such solves (S4r). Its seventh law walks
 answering (S5u, S5s), and a thin slab of that liquid at 300 K, its nuclei classical, stands 0.9% over real water. The
 cube's sheet is laid from it twice, classical and with the nuclei's motion counted: 1.012 and 0.992 g/cm³ at 300 K and
 one atmosphere, where real water has 0.997 (`engine/kernel/S5V_RESULTS.md`, `engine/kernel/COUNTED_RESULTS.md`). The
-count takes more than path integrals take of a published water, and a ring of copies is owed.
+count takes more than path integrals take of a published water.
 On law 7's own places a water answers all of its neighbours at once (S4m, `engine/kernel/S4M_RESULTS.md`). The words
 of its pairs and its triples, which S4r forms, miss −0.036 ± 0.021 kJ/mol a molecule of that answer in the liquid at
 300 K, under the 0.047 that the own pull's form leaves in doubt. In ice at 240 K they miss −0.198 ± 0.015, where the
@@ -1818,6 +1818,15 @@ ice at 240 K reads 0.9264 ± 0.0005 g/cm³ where nothing pushes, against 0.925 �
 not moved, and the tier ships with that test red, 13 of 14. Its cost stands at its bar's edge, met in one whole run
 and missed in the other. No number of law 7, of its sheet or of the page moves by this build. The line's trials and
 its older editions stand on the branch `claude/water-runs-32`.
+A ring of copies walks the nuclei's motion with the structure's own answer in it (S5i,
+`engine/kernel/S5I_RESULTS.md`), built from its brief with no stake (`engine/kernel/briefs/RING.md`). Each nucleus is
+tied to itself in the next copy, and each copy walks under the law's whole force. Eight copies of the published ice
+at 240 K, read whole, stand at 0.9253 ± 0.0009 g/cm³ where nothing pushes, and the spread walk at 0.9264 ± 0.0005.
+The two share no code of how the nuclei get their width, and they agree within their errors. Four copies read whole
+stand 0.0041 ± 0.0010 under the spread walk there. Law 7 is walked by four copies alone: its ice at 240 K reads 0.9028
+± 0.0006 beside the spread walk's 0.9046 ± 0.0004, each in a slab of 600, and its liquid at 300 K has an error of 0.9%
+and settles nothing. Four of six numbers foretold are missed. No number of law 7, of its sheet or of the page moves by
+this build.
 Under law 7 the kernel foretells how heavy water differs from ordinary water (`engine/kernel/HEAVY_RESULTS.md`). The
 hydrogen's mass is turned to the deuteron's, 2 by the hadron's count, and no measured number of heavy water enters a
 program. Two lone molecules hold each other 1240.7 ± 1.0 cm⁻¹ deep, where 1244 ± 10 is measured. Heavy steam at 300 K

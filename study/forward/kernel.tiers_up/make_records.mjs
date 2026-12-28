@@ -4444,6 +4444,13 @@ async function trial(res) {
       return { law, kelvin, kj_mol: to(RT(kelvin) - v + (law === "trial" ? constant : 0), 3), error: to(e, 3) };
     };
     const heats = [leaves("trial", 300), leaves("trial", 360), leaves("seven", 300)], [cool, hot] = heats;
+    const holding = (warm) => to((((4 * RT(1)) - ((warm.kj_mol - cool.kj_mol) / 60)) * 1000) / MOLE, 0);
+    // the slab of 1,200 at 360 K is not settled when it ends: the same heat by three tens of its picoseconds
+    const [late] = heard(logs("trial", "40 thick/trial/s360"), 30), thin = of(slabs, "trial", 600, 360).potential_and_gap;
+    const tens = [30, 40, 50].map((a) => {
+      const v = late.walks.map((w) => mean(w.filter(([ps]) => ps > a && ps <= a + 10).map((l) => l[2] + l[9])));
+      return { ps: [a, a + 10], kj_mol: to(RT(360) + constant - ((2 * mean(v)) - thin.kj_mol), 3), error: to(Math.hypot(2 * sem(v), thin.error), 3) };
+    });
     return { how: "walk5g.mjs's groupsOf, told and atRest on the logs at the commits; a log is its run and its path " +
         `under ${LOGS}`, runs: Object.fromEntries([...runs].map(([n, r]) => [n, r.branch])),
       modules: { trial: MODULE.trial, trial_sha256: [...digests][0], seven: MODULE.seven }, slabs, ices,
@@ -4451,13 +4458,14 @@ async function trial(res) {
         ice_240: ["trial", "seven"].map((law) => [law, bare(ices, law, 240, (s) => [s.g_cm3, s.error])])
           .map(([law, [v, e]]) => ({ law, g_cm3: to(v), error: to(e) })),
         leaving: { how: "RT less the potential and the gap past 40 ps, and the trial's constant", heats },
+        leaving_at_360_k_by_tens_of_ps: { how: "the same with the slab of 1,200 molecules in these ps alone", law: "trial", tens },
         heat_capacity: { how: "4 R less the slope of the heat of leaving from 300 to 360 K", law: "trial",
-          j_kg_k: to((((4 * RT(1)) - ((hot.kj_mol - cool.kj_mol) / 60)) * 1000) / MOLE, 0),
-          error: to((Math.hypot(hot.error, cool.error) * 1000) / 60 / MOLE, 0) } } };
+          j_kg_k: holding(hot), error: to((Math.hypot(hot.error, cool.error) * 1000) / 60 / MOLE, 0),
+          by_the_hot_slabs_last_ten_ps: holding(tens.at(-1)) } } };
   });
   const E = read(reading), bareNumber = (x) => Number(x.replace(/,/g, ""));
-  // what the results print of a slab is what its logs give, digit by digit. What is taken to no faces, and the pull of
-  // two sets of walks, the results form of printed numbers, and it is inside its error
+  // what the results print of a slab, and of the hot slab's drift, is what the logs give, digit by digit. What else is
+  // taken to no faces the results form of printed numbers, and it is inside its error
   const agree = (what, value, printed) => {
     if (value.toFixed(printed.split(".")[1]?.length ?? 0) !== printed) throw new Error(`${whose} has ${printed} for ${what}, and the logs give ${value}`);
   };
@@ -4468,13 +4476,17 @@ async function trial(res) {
   for (const s of E.slabs) {
     const what = `the slab of ${s.molecules} at ${s.kelvin} K, ${s.law}`, its = s.molecules === 600 ? liquid(s.kelvin) : s.kelvin === 300 ? thick : null;
     if (its) agrees(what, [s.g_cm3, s.error], its[s.law]);
-    if (s.pull?.sets > 1) inside(`the pull of ${what}`, s.pull.mn_m, pull(s.kelvin)[s.law]);
-    else if (s.pull) agrees(`the pull of ${what}`, [s.pull.mn_m, s.pull.error], pull(s.kelvin)[s.law]);
+    if (s.pull) agrees(`the pull of ${what}`, [s.pull.mn_m, s.pull.error], pull(s.kelvin)[s.law]);
   }
   for (const s of E.ices) agrees(`the ice of ${s.molecules} at ${s.kelvin} K, ${s.law}`, [s.g_cm3, s.error], iceOf(big(s.molecules), s.kelvin)[s.law]);
   for (const s of E.no_faces.ice_240) inside(`the ice with no faces, ${s.law}`, s.g_cm3, ice[s.law]);
   for (const h of E.no_faces.leaving.heats) inside(`the heat of leaving at ${h.kelvin} K, ${h.law}`, h.kj_mol, leaving(h.kelvin)[h.law]);
   inside("the heat capacity", E.no_faces.heat_capacity.j_kg_k, holds.trial);
+  const TENS = E.no_faces.leaving_at_360_k_by_tens_of_ps.tens, drift = pick(text, new RegExp("By that slab's 30 to 40, 40 to 50 and 50 to 60 ps the heat of leaving is ([\\d.]+) ± ([\\d.]+), ([\\d.]+) ± ([\\d.]+) and " +
+    "([\\d.]+) ± ([\\d.]+) kJ/mol\\. On the last 10 ps alone the heat capacity is ([\\d,]+) J/\\(kg K\\), beside the table's ([\\d,]+ ± \\d+)\\. The table's errors of the two leave this drift out\\."), whose);
+  TENS.forEach((s, k) => agrees(`the heat of leaving at 360 K from ${s.ps.join(" to ")} ps`, [s.kj_mol, s.error], { value: drift[2 * k], error: drift[(2 * k) + 1] }));
+  const [, , , , , , lateHolds, tableHolds] = drift;
+  if (big(E.no_faces.heat_capacity.by_the_hot_slabs_last_ten_ps) !== lateHolds || tableHolds !== holds.trial.said) throw new Error(`${whose} has ${lateHolds} beside ${tableHolds} for the heat capacity on the last 10 ps, and the logs give another`);
 
   // the words of the finding, and the shares that the table gives for them
   const [pairs, two, own3, constant] = pick(text, /It takes ([\d.]+) of the pairs' words, ([\d.]+) of the triples' words of two pulls and ([\d.]+) of the triples' own, and −([\d.]+) kJ\/mol a molecule that acts on no place/, whose);
@@ -4485,6 +4497,7 @@ async function trial(res) {
   const [weak] = pick(text, /Ice and liquid are bound some (\d+)% too weakly/, whose);
   const [latticeOff, denseOff, denseError] = pick(text, /in ice the two laws' push agrees within ([\d.]+)% of the volume, and in the liquid law 7 would stand ([\d.]+) ± ([\d.]+)% less dense/, whose);
   const [drawn, drawnError, leave, leaveError] = pick(text, /In the liquid the arms' own quantum motion draws the molecules together by ([\d.]+) ± ([\d.]+)% on the same frames, and with the law's push the two leave ([\d.]+) ± ([\d.]+)%/, whose);
+  const [lowLeast, lowMost] = pick(text, /the liquid's heat capacity is (\d+) to (\d+)% low/, whose);
   const [holdsLow, holdsHigh] = pick(table.get(HOLDS)[0], /^([\d,]+) to ([\d,]+)$/, `the row "${HOLDS}" of ${whose}`);
   if (Number(least) !== WALKED[0] || Number(most) !== WALKED.at(-1) || !WALKED.every((k) => Number(share(liquid(k).trial, liquid(k).real).toFixed(1)) <= Number(within))) {
     throw new Error(`${whose} says ${within}% from ${least} to ${most} K, and a row of its table stands further off`);
@@ -4492,6 +4505,7 @@ async function trial(res) {
   for (const [what, printed, value] of [["the liquid at 360 K", hotOff, share(liquid(360).trial, liquid(360).real)], ["the trial's ice", iceOff, share(ice.trial, ice.real)],
     ["law 7's ice", gap, share(ice.seven, ice.real)], ["a thin slab of ice", thin, share(iceOf(600).trial, ice.trial)]]) agree(`${what}, in %`, value, printed);
   agree("what the liquid's two parts leave", denseOff - drawn, leave); agree("the error of what they leave", Math.hypot(denseError, drawnError), leaveError);
+  agree("the least that the heat capacity is low by", share(holds.trial, { value: holdsLow }), lowLeast); agree("the most", share({ value: lateHolds }, { value: holdsHigh }), lowMost);
   if (!(share(ice.trial, ice.seven) < Number(gap) / 2)) throw new Error(`${whose} says that the trial closes less than half of the gap, and its table does not`);
 
   // where the logs of some slabs stand: a place a commit, with the walks' folders and names
@@ -4540,19 +4554,21 @@ async function trial(res) {
     use: { f12: ["limit", "How far the cube's own ice stands off with its nuclei's spread held, and how much of that a thin slab hides."] } });
 
   statement("trial.misses", { found, about: "what the liquid of law 7 with a trial's words of the arms does not match in real water: its binding, its heat capacity and the pull of its faces",
-    says: `Law 7 with a trial's words of the arms holds its liquid too weakly. A molecule leaves it at 300 K for ${leaving(300).trial.said} kJ/mol, and real water for ${leaving(300).real.said}. From 300 to 360 K it takes ` +
-      `${holds.trial.said} J/(kg K), where real water takes ${holdsLow} to ${holdsHigh}. At 340 K its face pulls by ${pull(340).trial.said} mN/m, where real water's pulls by ${pull(340).real.said}.`,
+    says: `Law 7 with a trial's words of the arms holds its liquid too weakly. A molecule leaves it at 300 K for ${leaving(300).trial.said} kJ/mol, and real water for ${leaving(300).real.said}. From 300 to 360 K its heat ` +
+      `capacity is ${lowLeast} to ${lowMost}% low: ${holds.trial.said} J/(kg K), and ${lateHolds} on the hot slab's last 10 ps alone, where real water has ${holdsLow} to ${holdsHigh}. At 340 K its face pulls by ${pull(340).trial.said} mN/m, where real water's pulls by ${pull(340).real.said}.`,
     when: `${LAW} ${WALK} ${REFERENCE} The heats are taken to no faces, twice a slab of 1,200 molecules less one of 600, and the trial's constant stands in the heats of leaving. At 360 K a molecule leaves for ${leaving(360).trial.said} kJ/mol, ` +
-      `beside ${leaving(360).real.said}. The slab of 1,200 at 360 K still grows denser when its 60 ps end, and that heat and the heat capacity stand on it. Read again from the logs past 40 ps the two heats are ${bareOf.leaving.heats[0].kj_mol.toFixed(2)} and ${bareOf.leaving.heats[1].kj_mol.toFixed(2)} kJ/mol and the heat capacity is ${big(bareOf.heat_capacity.j_kg_k)} J/(kg K), each inside its error here. A molecule leaves law 7's liquid at 300 K for ${leaving(300).seven.said}. At ` +
+      `beside ${leaving(360).real.said}. The slab of 1,200 at 360 K still grows denser when its 60 ps end, and that heat and the heat capacity stand on it. ` +
+      `By its ${each(TENS, (s) => s.ps.join(" to "))} ps the heat of leaving is ${each(TENS, (_, k) => `${drift[2 * k]} ± ${drift[(2 * k) + 1]}`)} kJ/mol, and the errors told of that heat and of the heat capacity leave this drift out. Read again from the logs past 40 ps the two heats are ${bareOf.leaving.heats[0].kj_mol.toFixed(2)} and ${bareOf.leaving.heats[1].kj_mol.toFixed(2)} kJ/mol and the heat capacity is ${big(bareOf.heat_capacity.j_kg_k)} J/(kg K), each inside its error here. A molecule leaves law 7's liquid at 300 K for ${leaving(300).seven.said}. At ` +
       `${each(PULLS, String)} K the trial's faces pull by ${each(PULLS, (k) => pull(k).trial.said)} mN/m, and real water's by ${each(PULLS, (k) => pull(k).real.said)}. The results tell the ice as bound some ${weak}% too weakly too, and no ` +
       "row of theirs holds that number. The flows, the densest point near 4 °C, the critical point and the melting place are not walked under this law.",
     grounds: [...run, ...logsOf(SLABS.flatMap((s) => s.slice(5))), ...stands],
-    wrong_if: "The logs at the named commits, read again, give a number off by more than its error here, or further walks of this law read one off by three of these errors.",
+    wrong_if: "The logs at the named commits, read again past the same picoseconds, give a number off by more than its error here, or longer walks of this law read its binding, its heat capacity and its faces' pull as real water has them.",
     numbers: [["the heat of leaving at 300 K", leaving(300), "kJ/mol"], ["the heat of leaving at 360 K", leaving(360), "kJ/mol"], ...[340, ...PULLS].sort((a, b) => a - b).map((k) => [`the pull of a face at ${k} K`, pull(k), "mN/m"])]
       .flatMap(([name, r, unit]) => [num(name, r.trial.value, unit), num(`the error of ${name}`, r.trial.error, unit), num(`${name}, real water`, r.real.value, unit)])
       .concat([num("the heat capacity from 300 to 360 K", bareNumber(holds.trial.value), "J/(kg K)"), num("the error of the heat capacity", holds.trial.error, "J/(kg K)"),
+        num("the heat capacity on the hot slab's last 10 ps", bareNumber(lateHolds), "J/(kg K)"), ...TENS.map((s, k) => num(`the heat of leaving at 360 K by the slab's ${s.ps.join(" to ")} ps`, drift[2 * k], "kJ/mol")),
         num("the heat capacity, real water, the least", bareNumber(holdsLow), "J/(kg K)"), num("the heat capacity, real water, the most", bareNumber(holdsHigh), "J/(kg K)")]),
-    native: { id: "TRIAL_WALKS_RESULTS.md, what is missed", label: "the binding, the heat and the faces" },
+    native: { id: "TRIAL_WALKS_RESULTS.md, the finding", label: "the binding, the heat and the faces" },
     use: { f12: ["limit", "What the next law of the cube's water has to win past its density: the binding, the heat capacity and the pull of hot water's faces."] } });
 
   link("fine.liquid", "led_to", "trial.liquid", "Law 7's liquid is walked there with classical nuclei at one temperature, and here with their spread at two. With other words of the arms it is walked at six.", "trial");

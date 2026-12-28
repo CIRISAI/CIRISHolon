@@ -1,0 +1,9 @@
+B N2-N2 -5.49; B N2-O2 -10.22; B N2-Ar -10.13; B O2-O2 -11.45; B O2-Ar -14.84; B Ar-Ar -14.65;
+dry air at 300.00 K: B -7.40 cm3/mol, Z 0.99970, density 1.1768 kg/m3, heat 1006.1 J/(kg K), sound 347.39 m/s
+  viscosity N2-N2 17.16 uPa s (squares 14.261 12.983), 39 s
+  viscosity N2-O2 18.47 uPa s (squares 13.686 12.457), 41 s
+  viscosity N2-Ar 19.56 uPa s (squares 13.569 12.359), 41 s
+  viscosity O2-O2 19.75 uPa s (squares 13.247 12.043), 43 s
+  viscosity O2-Ar 21.06 uPa s (squares 13.086 11.897), 43 s
+  viscosity Ar-Ar 22.51 uPa s (squares 12.985 11.805), 43 s
+viscosity of dry air 17.77 uPa s 43 s

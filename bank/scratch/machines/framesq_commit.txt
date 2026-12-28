@@ -1,0 +1,8 @@
+Water runs: kept frames of the spread walk, ice at 240 K and the liquid at 300 K
+
+Law 7 under kernel_s5g.wasm: two walks a phase, 600 waters, eight draws a walk,
+both sides of every draw. The level's line of tier S4s is formed on them
+(briefs/SHARED.md, B7).
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

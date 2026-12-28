@@ -1,0 +1,9 @@
+Water runs: the places of the pairs of air's molecules
+
+Nitrogen, oxygen and argon beside each other and beside a water, 1,454 places drawn
+evenly over the turns and over the gap between the two. The two bonds' lengths are
+the solves' own mean lengths. No measured value of a gas is in a list.
+No module of the tree takes a number from here.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

@@ -1,0 +1,12 @@
+ten s270_1 270 120 10 --seed 7271 --from 30
+ten s270_2 270 120 11 --seed 7272 --from 30
+ten s270_3 270 120 12 --seed 7273 --from 30
+ten s270_4 270 120 13 --seed 7274 --from 30
+ten s270_5 270 120 14 --seed 7275 --from 30
+ten s270_6 270 120 15 --seed 7276 --from 30
+ten s270_7 270 120 16 --seed 7277 --from 30
+ten s270_8 270 120 17 --seed 7278 --from 30
+ten s320_1 320 80 10 --seed 7131 --from 10
+ten s320_2 320 80 11 --seed 7132 --from 10
+ten s320_3 320 80 12 --seed 7133 --from 10
+ten s320_4 320 80 13 --seed 7134 --from 10

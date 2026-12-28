@@ -1,0 +1,8 @@
+bank: the local build lines' work as it stands
+
+A snapshot of what the local lines have written and not shipped: each
+line's files under bank/<line>/ at their own paths, their reports and
+hosts under bank/scratch/. Nothing here is gated. It is never merged.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

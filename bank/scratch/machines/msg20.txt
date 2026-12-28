@@ -1,0 +1,10 @@
+water runs: 9,610 triples of the liquid's own walk, by second order
+
+The three-water part of the water's law is formed on solved triples, and
+the noise that is left in it comes from the nearest ones. This list solves
+9,610 triples of a walked liquid at 300 K, most of them near, in the three
+waters' own functions. The triples in the wider space stop where they
+stand.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

@@ -1,0 +1,9 @@
+1222 rows; left out rms {'laid': np.float64(0.0074), 'columns': np.float64(0.0088)}
+ice nothing laid: left on 153 fresh draws -0.221 +- 0.070 | +0.34 +- 0.16
+  laid     the form by all draws -0.073 +- 0.026 | +0.19 +- 0.07 ; left on 153 draws -0.112 +- 0.036 | +0.04 +- 0.09 ; whole -0.185 +- 0.044 | +0.24 +- 0.12
+  columns  the form by all draws -0.078 +- 0.023 | +0.11 +- 0.07 ; left on 153 draws -0.112 +- 0.043 | +0.13 +- 0.11 ; whole -0.190 +- 0.049 | +0.24 +- 0.13
+  laid less columns, paired +0.005 +- 0.011 | +0.09 +- 0.04
+liq nothing laid: left on 305 fresh draws -0.122 +- 0.057 | +0.06 +- 0.13
+  laid     the form by all draws -0.025 +- 0.017 | +0.03 +- 0.05 ; left on 305 draws -0.085 +- 0.033 | +0.02 +- 0.08 ; whole -0.109 +- 0.037 | +0.05 +- 0.09
+  columns  the form by all draws -0.021 +- 0.015 | -0.01 +- 0.05 ; left on 305 draws -0.106 +- 0.036 | +0.13 +- 0.08 ; whole -0.127 +- 0.039 | +0.12 +- 0.10
+  laid less columns, paired -0.004 +- 0.009 | +0.04 +- 0.03

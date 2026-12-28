@@ -1,0 +1,8 @@
+ten s300_1 300 100 10 --seed 7101 --from 10
+ten s300_2 300 100 11 --seed 7102 --from 10
+ten s300_3 300 100 12 --seed 7103 --from 10
+ten s300_4 300 100 13 --seed 7104 --from 10
+ten s280_1 280 100 10 --seed 7121 --from 20
+ten s280_2 280 100 11 --seed 7122 --from 20
+ten s280_3 280 100 12 --seed 7123 --from 20
+ten s280_4 280 100 13 --seed 7124 --from 20

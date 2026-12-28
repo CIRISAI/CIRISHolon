@@ -1,0 +1,39 @@
+Study: six statements of the inner electrons and the light
+
+inner.bond: in a hydrogen bond whose oxygens stand 2.92 Å apart the
+waters' inner electrons bind by 0.145 kJ/mol, and light's speed takes
+0.046 of it back. The kernel's seventh law has neither.
+
+inner.liquid: the two together bind a molecule of the kernel's walked
+liquid 0.259 ± 0.009 kJ/mol harder, by 600 solved pairs. Pairs whose
+oxygens stand under 3.30 Å hold 0.236 of it. Three of seven rows
+foretold by distance are past twice their error, and the statement says
+so.
+
+inner.rule: two numbers, one of a pair's four contacts and one of its
+oxygens, carry that to a pair that is not solved. They leave 0.0102
+kJ/mol rms of the bonded pairs' 0.1448, and −0.009 ± 0.004 kJ/mol a
+molecule of the liquid. On trial they read −0.2432 ± 0.0008 on law 7's
+kept places. No law holds them, and no walk takes them.
+
+inner.slope_is_mean, a proof on FirstOrder.lean: where a least value has
+a slope in a share of a second quantity, the slope at no share is the
+quantity's own value where the least stands. The theorem asks for a
+least, so it speaks of the mean field and not of second order's sum, and
+the statement says so.
+
+The two that every tier has say that the gate reads 8 of 8 and catches
+15 of 15 planted faults.
+
+evidence/s4i_read.json holds the bond solved again on the module and the
+sums of the kept lines formed again. The maker of the statements stops
+the group where a number that a statement takes is printed otherwise in
+the results. next.shift, the same 600 pairs in the next space, leads to
+inner.liquid. inner.bond qualifies next.bond, whose limit holds the
+inner electrons still. inner.liquid qualifies fine.fit, the forming of
+law 7. A lone water's moved rest has no statement of its own here.
+
+The store's checker reads 672 records: 381 hold, 291 pending, 0 fail.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

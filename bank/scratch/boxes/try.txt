@@ -1,0 +1,5 @@
+600 waters between walls, side 24, floor 0.750 and ceiling 32.250 A, 0.9893 g/cm3 over all, 300 K, map /tmp/claude-0/s/584917408965/scratchpad/tmp/law7/w11.json
+   1.0 ps  -42.801 kJ/mol  322.2 K  middle 1.0519 g/cm3  42 s
+   2.0 ps  -45.991 kJ/mol  299.8 K  middle 1.0420 g/cm3  50 s
+   3.0 ps  -46.270 kJ/mol  302.7 K  middle 1.0387 g/cm3  56 s
+ended

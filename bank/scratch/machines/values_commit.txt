@@ -1,0 +1,16 @@
+Water runs: the start of the lines of other values (machines 16 to 21)
+
+The note VALUES.md: the liquid's density in baths of 260 to 360 K, the
+liquid's face at 300 K, where the molecules sit in the liquid and in
+ice, and law 7's ice from 200 to 260 K, each under the classical walk
+and under the spread walk. The leading session sets real water beside
+the rows; no line does.
+
+The note BATHS2.md: the baths' draw sits in the middle of the move. One
+spring's places are drawn at the bath's temperature there at every step
+and every rate, and 7% cold to 13% hot with the draw at the step's end
+at 40 a ps and 5 fs. On the published ice the third edition of commit
+ae7cf096 reads the potential 0.5 kJ/mol under the trial host's.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

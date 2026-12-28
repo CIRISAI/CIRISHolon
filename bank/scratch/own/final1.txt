@@ -1,0 +1,10 @@
+<string>:19: RuntimeWarning: divide by zero encountered in divide
+arms slope sum own0 0.83 own1 -0.57 own2 0.42 own3 -1.16 first0 0.90 first1 -0.09 first2 0.55 first3 0.08 rest0 1.50 rest1 0.20 rest2 0.34 rest3 0.01 near0 0.22 near1 0.13 near2 -0.56 near3 -0.06 13 s
+angle slope own0 -0.02 own1 0.97 own2 0.09 own3 -0.48 first0 -1.74 first1 0.90 first2 0.37 first3 -0.13 rest0 -0.48 rest1 1.26 rest2 0.12 rest3 -0.01 near0 0.73 near1 -0.25 near2 -0.16 near3 0.08 15 s
+arms curve sum own0 0.24 own1 0.43 own2 0.41 own3 1.47 first0 1.48 first1 0.09 first2 0.84 first3 -0.10 rest0 1.99 rest1 0.61 rest2 2.49 rest3 -0.23 near0 0.96 near1 0.06 near2 -0.96 near3 0.02 17 s
+angle curve own0 0.09 own1 -0.07 own2 0.04 own3 -0.15 first0 -3.25 first1 -0.36 first2 0.37 first3 0.31 rest0 -2.28 rest1 -2.12 rest2 0.42 rest3 1.40 near0 0.91 near1 -0.12 near2 0.10 near3 0.07 20 s
+arms slope diff own4 0.38 own5 0.30 first4 0.94 first5 -0.26 rest4 1.94 rest5 0.26 near4 0.03 near5 0.07 23 s
+arms curve diff own4 0.36 own5 0.28 first4 1.04 first5 1.12 rest4 0.18 rest5 2.37 near4 0.56 near5 -0.88 25 s
+on the rows themselves: arms 0.162 0.109 0.051 0.037 0.024 0.013 0.005 | angle 0.123 0.077 0.038 0.022 0.017 0.011 0.005
+   on the rows themselves     ice    304 draws: 0.010 +- 0.033, slope -0.00 +- 0.16
+   on the rows themselves     liquid 304 draws: -0.005 +- 0.026, slope 0.11 +- 0.12

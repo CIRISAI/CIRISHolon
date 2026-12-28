@@ -1,0 +1,8 @@
+ten s340_1 340 80 10 --seed 7141 --from 10
+ten s340_2 340 80 11 --seed 7142 --from 10
+ten s340_3 340 80 12 --seed 7143 --from 10
+ten s340_4 340 80 13 --seed 7144 --from 10
+ten s360_1 360 80 10 --seed 7161 --from 10
+ten s360_2 360 80 11 --seed 7162 --from 10
+ten s360_3 360 80 12 --seed 7163 --from 10
+ten s360_4 360 80 13 --seed 7164 --from 10

@@ -1,0 +1,4 @@
+ten t280_1 280 120 10 --count 1200 --seed 7409 --from 45
+ten t280_2 280 120 11 --count 1200 --seed 7410 --from 45
+ten t280_3 280 120 12 --count 1200 --seed 7411 --from 45
+ten t280_4 280 120 13 --count 1200 --seed 7412 --from 45

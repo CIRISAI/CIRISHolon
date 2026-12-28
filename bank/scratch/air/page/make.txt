@@ -1,0 +1,8 @@
+N2 N2 classical [-11.67  -5.76   5.39] with the nuclei [-11.35  -5.49   5.58]
+N2 O2 classical [-16.51 -10.48   0.9 ] with the nuclei [-16.2  -10.22   1.08]
+O2 O2 classical [-17.62 -11.7   -0.57] with the nuclei [-17.32 -11.45  -0.4 ]
+N2 Ar classical [-16.24 -10.32   0.87] with the nuclei [-16.01 -10.13   1.  ]
+O2 Ar classical [-21.15 -15.02  -3.45] with the nuclei [-20.93 -14.84  -3.33]
+Ar Ar classical [-20.8  -14.77  -3.4 ] with the nuclei [-20.65 -14.65  -3.32]
+dry air [[-13.62  -7.67   3.56]
+ [-13.3   -7.4    3.74]]

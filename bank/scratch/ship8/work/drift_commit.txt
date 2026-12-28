@@ -1,0 +1,21 @@
+Trial walks: the hot slab's drift told with its size
+
+The trial's slab of 1,200 molecules at 360 K is not settled when its 60
+ps end, and the heat of leaving at 360 K and the heat capacity stand on
+it. engine/kernel/TRIAL_WALKS_RESULTS.md gives the drift its size now.
+By that slab's 30 to 40, 40 to 50 and 50 to 60 ps the heat of leaving is
+39.14 ± 0.31, 39.53 ± 0.14 and 39.97 ± 0.10 kJ/mol. On the last 10 ps
+alone the heat capacity is 3,702 J/(kg K), beside the table's 3,931 ±
+110. The table's errors leave this drift out, and the heat capacity is
+told as 6 to 12% low, there and in CAMPAIGNS.md.
+
+Three numbers of the table move by one in their last digit. Real water's
+face pulls by 74.7 mN/m at 280 K and real ice at 200 K has 0.9261 g/cm³,
+by the equations that the file names. The trial's face at 300 K pulls by
+70.9 ± 1.5 mN/m, as the logs give it.
+
+The frames of the published many-body model, of ice and of the liquid
+alike, are of one repository, and the file names that one alone.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

@@ -1,0 +1,8 @@
+node water_runs/arms/run4d.mjs pairs 1/12 --runs water_runs/arms/runs
+node water_runs/arms/run4d.mjs pairs 2/12 --runs water_runs/arms/runs
+node water_runs/arms/run4d.mjs pairs 3/12 --runs water_runs/arms/runs
+node water_runs/arms/run4d.mjs pairs 4/12 --runs water_runs/arms/runs
+node water_runs/arms/run4d.mjs thirds 1/12 --runs water_runs/arms/runs
+node water_runs/arms/run4d.mjs thirds 2/12 --runs water_runs/arms/runs
+node water_runs/arms/run4d.mjs thirds 3/12 --runs water_runs/arms/runs
+node water_runs/arms/run4d.mjs thirds 4/12 --runs water_runs/arms/runs

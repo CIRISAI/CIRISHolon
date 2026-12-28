@@ -1,0 +1,12 @@
+1125 fresh triples whole
+<string>:19: RuntimeWarning: divide by zero encountered in divide
+taught less exact on the solved places, own    arms sum 0.000 0.000 0.000 0.000 0.000 0.000 0.000 | angle 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+taught less exact on the solved places, first  arms sum 0.047 0.027 0.019 0.015 0.007 0.004 0.001 | angle 0.176 0.132 0.099 0.055 0.037 0.018 0.012
+taught less exact on the solved places, rest   arms sum 0.020 0.012 0.007 0.005 0.003 0.003 0.001 | angle 0.067 0.039 0.025 0.017 0.009 0.006 0.002
+taught less exact on the solved places, near   arms sum 0.088 0.045 0.032 0.017 0.010 0.006 0.002 | angle 0.797 0.471 0.260 0.183 0.107 0.056 0.018
+exact own+first+rest         left on the fresh: arms 0.239 0.167 0.097 0.076 0.037 0.020 0.008 | angle 0.285 0.193 0.186 0.094 0.052 0.032 0.009   119 s
+      left out                ice    277 draws: 0.006 +- 0.049, slope 0.12 +- 0.23
+      left out                liquid 280 draws: -0.020 +- 0.048, slope 0.24 +- 0.21
+taught own+first+rest        left on the fresh: arms 0.360 0.264 0.178 0.115 0.080 0.047 0.016 | angle 0.339 0.212 0.177 0.101 0.064 0.036 0.013   187 s
+      left out                ice    277 draws: -0.041 +- 0.052, slope -0.05 +- 0.22
+      left out                liquid 280 draws: -0.127 +- 0.072, slope 0.30 +- 0.28

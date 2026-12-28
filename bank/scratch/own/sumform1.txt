@@ -1,0 +1,9 @@
+   S4m missed                 ice    173 draws: -0.308 +- 0.076, slope 1.03 +- 0.31
+   S4m missed                 liquid 177 draws: -0.164 +- 0.103, slope 0.52 +- 0.37
+   formed anew, left out      ice    173 draws: -0.222 +- 0.078, slope 0.58 +- 0.31
+   formed anew, left out      liquid 177 draws: -0.130 +- 0.086, slope 0.38 +- 0.30
+28 s
+   ice mean: left over formed 0.020 +- 0.008
+   ice slope: left over formed -0.037 +- 0.009
+   liquid mean: left over formed -0.006 +- 0.015
+   liquid slope: left over formed -0.038 +- 0.015

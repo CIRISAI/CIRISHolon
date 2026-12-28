@@ -1,0 +1,9 @@
+S4s: the brief of the arms' shared answer, its solves' host and its places
+
+What a molecule's neighbours add to the pull on its arms when their own arms stand
+longer: solved by the kernel at 48 places of kept frames, answered once, and laid on the
+words of the pairs and the triples. The host of the solves stands here. The module, its
+referee and its gate are built from the brief.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

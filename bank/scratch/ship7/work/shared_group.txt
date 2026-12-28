@@ -1,0 +1,138 @@
+// ================================================================== the arms' shared answer: kernel_s4s.wasm
+// The numbers are S4S_RESULTS.md's, which run4s.mjs tells of the kept solves. The module answers its 48 places again
+// here, and a number that the results print otherwise stops the group.
+async function shared(mod) {
+  const whose = TIER.shared.results, told = results("shared").replaceAll("−", "-"), found = since(kernel(whose), TODAY);
+  const brief = flat(kernel("briefs/SHARED.md")).replaceAll("−", "-"), ICE = "ice240", LIQUID = "liq300", bare = (x) => x.replace("-", "");
+  checks("shared", found);
+
+  // a row of the finding's table, ice and the liquid, and the slope that stands under it
+  const PAIR = "\\**(-?[\\d.]+) ± ([\\d.]+)\\** \\| \\**(-?[\\d.]+) ± ([\\d.]+)\\** \\|";
+  const row = (what) => pick(told, new RegExp(`\\| \\**${what}\\** \\| ${PAIR}`), whose);
+  const slope = (what) => pick(told, new RegExp(`\\| \\**${what}\\** \\| [^|]* \\| [^|]* \\| \\| its slope \\| ${PAIR}`), whose);
+  const END = "the shared answer at its end", TURNING = "what the turning adds", QUIVER = "what the neighbours' own spread adds";
+  const end = row(END), first = row("the shared answer, first pass"), turning = row(TURNING), quiver = row(QUIVER), level = row("the level in the summed pull");
+  const endSlope = slope(END), turningSlope = slope(TURNING), quiverSlope = slope(QUIVER);
+  const [n, , nLiquid] = pick(told, /\| molecules, places \| (\d+), (\d+) \| (\d+), \d+ \|/, whose), [units] = pick(told, /\| ([\d,]+) units stand;/, whose);
+  const line = pick(told, /\| \*\*the line\*\* \| \*\*(-[\d.]+)\*\* \| \*\*([\d.]+)\*\* \| \*\*([\d.]+)\*\* \| \*\*([\d.]+)\*\* \|/, whose);
+  const [most, byHand] = pick(told, /e ([\d.]+) at the most; the ratio ([\d.]+e-\d+) kJ\/mol off the pull stretched by hand/, whose);
+  const [left, ends] = pick(told, /([\d.]+) kJ\/mol rms is left of the 48 places and [\d.]+ of a phase's mean; F at either end moves a mean by ([\d.]+) \|/, whose);
+  const [leftRows, rows] = pick(told, /no bar reads it: ([\d.]+) kJ\/mol rms of its ([\d,]+) rows/, whose);
+  const [molecules, ofIce, ofLiquid] = pick(told, /The level's list is (\d+) molecules of the spread walk's own frames, (\d+) of ice and (\d+) of the liquid, each at three volumes/, whose);
+  const off = pick(told, /\| the spread walk's frames \| the same \| (-?[\d.]+) ± ([\d.]+), \S+ ± [\d.]+ \| (-?[\d.]+) ± ([\d.]+), \S+ ± [\d.]+ \|/, whose);
+  const [apart, apartClassic] = pick(told, /so lays the two levels ([\d.]+) kJ\/mol apart from where they stand, and ([\d.]+) on the classical frames\./, whose);
+  const [trial, trialMiss] = pick(told, /\| FQ2 the turning's \| (-[\d.]+), [^|]*\|[^|]*: ice misses the trial's by ([\d.]+) \|/, whose);
+  const [pullIce, pullLiquid, pull] = pick(brief, /On trial ([\d.]+) kJ\/mol a bohr in ice at 240 K and ([\d.]+) in the liquid at 300 K; the record holds one number, their middle, ([\d.]+),/, "SHARED.md");
+  const [near] = pick(brief, /\*\*Two neighbours count where one of them is under ([\d.]+) bohr\.\*\*/, "SHARED.md"), [space] = pick(brief, /second order in (aug-cc-pVDZ);/, "SHARED.md");
+
+  // the 48 places answered again, and the level's rows beside its own line
+  const V = await import(pathToFileURL(kernel("scripts4s.mjs")).href), H = await import(pathToFileURL(kernel("run4s.mjs")).href);
+  const reading = standing("s4s_read.json", false, { module: TIER.shared.module, module_sha256: sha(mod), script_sha256: sha(V.SCRIPT), results_sha256: sha(kernel(whose)) }, () => {
+    const where = V.placesOf(), got = H.lined(V.opened(mod), V.readScript()), N = got.line, to = (x) => Number(x.toFixed(6));
+    const phase = (f) => { const g = V.phases(where, got.places.map((p) => V.KJ * f(p))); return Object.fromEntries(V.FRAMES.map((k) => [k, { mean: to(g[k].mean), error: to(g[k].error), slope: to(g[k].slope), slope_error: to(g[k].slopeError) }])); };
+    const seen = new Set(), list = V.levelsOf(V.RUNS, true).filter((l) => l.at < 0 && !seen.has(V.keyOf(l)) && seen.add(V.keyOf(l)));
+    const miss = (l) => V.KJ * (l.level - N[4] - l.words.reduce((s, w, k) => s + N[5 + k] * w, 0));
+    const own = (k) => { const at = new Map(); for (const l of list) if (l.name === k && l.ln === 0) at.set(l.frame, [...(at.get(l.frame) ?? []), miss(l)]);
+      const all = [...at.values()]; return { mean: to(V.mean(all.flat())), error: to(V.sem(all.map(V.mean))), molecules: all.flat().length, frames: all.length }; };
+    const each = (f) => Object.fromEntries(V.FRAMES.map((k) => [k, f(k)])), shares = (k) => got.places.filter((_, i) => where[i].name === k).map((p) => p.e);
+    return { unit: "kJ/mol a water, where none is named", places: where.length, frames: each((k) => new Set(where.filter((p) => p.name === k).map((p) => p.frame)).size),
+      phases: { how: "the mean of a molecule's two volumes, its error over the molecules, and the slope in the logarithm of the volume", level: phase((p) => p.level), first_pass: phase((p) => p.G * (1 - p.e)), end: phase((p) => p.G), turning: phase((p) => p.turn), neighbours_quiver: phase((p) => p.still) },
+      share_of_two_growths: { how: "the sum of a molecule's two growths with the added pull over the sum before it, less 1; the end is the first pass over 1 less this", least: each((k) => to(Math.min(...shares(k)))), most: each((k) => to(Math.max(...shares(k)))) },
+      line: { constant: to(V.KJ * N[0]), pairs: to(N[1]), triples_of_two_pulls: to(N[2]), triples_own: to(N[3]) },
+      left_by_the_line: { of_the_places_rms: to(V.rms(got.places.map((p) => V.KJ * (p.G + p.turn + p.still - [8, 12, 16].reduce((s, o) => s + N[o] + p.words.reduce((t, w, k) => t + N[o + 1 + k] * w, 0), 0))))),
+        of_the_levels_rows_rms: to(V.rms(list.map(miss))), rows: list.length, at_the_molecules_own_volume: { how: "the mean over the molecules and its error over the frames", ...each(own) } } };
+  });
+  const E = read(reading), P = E.phases, L = E.left_by_the_line, atOwn = L.at_the_molecules_own_volume;
+  const agree = (what, value, printed) => { const digits = printed.split(".")[1]?.length ?? 0; if (value.toFixed(digits) !== printed) throw new Error(`${whose} has ${printed} for ${what}, and the module reads ${value}`); };
+  for (const [what, by, printed, slopes] of [["the level", P.level, level], ["the first pass", P.first_pass, first], ["the end", P.end, end, endSlope], ["the turning", P.turning, turning, turningSlope], ["the quiver", P.neighbours_quiver, quiver, quiverSlope]]) {
+    [ICE, LIQUID].forEach((k, i) => { agree(`${what}, ${k}`, by[k].mean, printed[2 * i]); agree(`the error of ${what}, ${k}`, by[k].error, printed[2 * i + 1]);
+      if (slopes) { agree(`the slope of ${what}, ${k}`, by[k].slope, slopes[2 * i]); agree(`the slope's error of ${what}, ${k}`, by[k].slope_error, slopes[2 * i + 1]); } });
+  }
+  Object.values(E.line).forEach((v, k) => agree(`number ${k} of the line`, v, line[k]));
+  agree("the largest share", Math.max(...Object.values(E.share_of_two_growths.most)), most);
+  agree("what the line leaves of the places", L.of_the_places_rms, left); agree("what it leaves of the level's rows", L.of_the_levels_rows_rms, leftRows);
+  [ICE, LIQUID].forEach((k, i) => { agree(`the level's miss, ${k}`, atOwn[k].mean, off[2 * i]); agree(`its error, ${k}`, atOwn[k].error, off[2 * i + 1]); });
+  if (big(L.rows) !== rows || n !== nLiquid || E.frames[ICE] !== Number(n) || E.frames[LIQUID] !== Number(n)) throw new Error(`${whose} has other counts of rows, molecules or frames than the kept files`);
+  const within = Math.ceil(100 * Math.max(...[ICE, LIQUID].map((k) => 1 - P.first_pass[k].mean / P.end[k].mean)));
+
+  const run = [file("run", kernel(whose), "the record of the readings"), file("run", kernel("run4s.mjs"), "the program that solves the places and tells the means"),
+    file("run", V.SCRIPT, "the places' states and every solved unit, as the module takes them"), file("run", mod, "the module that answers"),
+    file("run", reading, "this maker's own reading of the module on the kept solves"), own("control", "shared.bits")];
+  const solvers = [file("run", kernel("kernel_s4b.wasm"), "the module that solved the molecule and its pairs"), file("run", kernel("kernel_s4l.wasm"), "the module that solved the triples")];
+  const WRONG = "run4s.mjs tell, run again on the kept solves, tells another mean, or run4s.mjs solve, run again on the places, writes other energies.";
+  const PLACES = `The mean is over ${n} molecules of ${n} kept frames of law 7's classical walk in each phase, each at two volumes, and an error is that of the mean.`;
+
+  statement("shared.answer", { found, about: "what the arms of a water and of its neighbours add when all of them answer each other, in the kernel's ice and liquid",
+    says: `In the kernel's own ice at 240 K a water gains ${bare(end[0])} ± ${end[1]} kJ/mol more where its neighbours' arms grow too and all of them answer together. In its liquid at 300 K ` +
+      `a water gains ${bare(end[2])} ± ${end[3]} more. What two waters share is counted once.`,
+    when: `The sixteen nearest pull a molecule's two arms, and their pull is solved by second order in ${space} with their own arms at rest and as long as they stand, by pairs and by triples ` +
+      `with one of the two neighbours under ${near} bohr, ${units} units in all. The molecule answers by the lowest of twenty states of its two arms and its angle, and the slow bodies stand still. ` +
+      `The gain is past its answer to the arms at rest. ${PLACES} The energy's slope in the logarithm of the volume is ${endSlope[0]} ± ${endSlope[1]} kJ/mol in ice and ${endSlope[2]} ± ` +
+      `${endSlope[3]} in the liquid. The quiver of the neighbours' arms about those lengths adds ${bare(quiver[0])} ± ${quiver[1]} and ${bare(quiver[2])} ± ${quiver[3]} more and is a number of its own. ` +
+      "What four waters add to the pull past their triples is not solved.",
+    grounds: [...run, ...solvers, own("rests_on", "pulls.pair", "what a neighbour at rest pulls"), own("rests_on", "pulls.own", "what two neighbours at rest pull past that"),
+      own("rests_on", "third.fourth", "SharedBit.levels_once, why half of what two waters share comes off each level")],
+    wrong_if: WRONG,
+    numbers: [num("the shared answer, ice", end[0], "kJ/mol a water"), num("its error, ice", end[1], "kJ/mol a water"), num("the shared answer, the liquid", end[2], "kJ/mol a water"),
+      num("its error, the liquid", end[3], "kJ/mol a water"), num("its slope in the logarithm of the volume, ice", endSlope[0], "kJ/mol a water"), num("the slope's error, ice", endSlope[1], "kJ/mol a water"),
+      num("its slope in the logarithm of the volume, the liquid", endSlope[2], "kJ/mol a water"), num("the slope's error, the liquid", endSlope[3], "kJ/mol a water"),
+      num("the neighbours' quiver, ice", quiver[0], "kJ/mol a water"), num("the quiver's error, ice", quiver[1], "kJ/mol a water"), num("the neighbours' quiver, the liquid", quiver[2], "kJ/mol a water"),
+      num("the quiver's error, the liquid", quiver[3], "kJ/mol a water"), num("the answer to the arms at rest, ice", level[0], "kJ/mol a water"), num("the answer to the arms at rest, the liquid", level[2], "kJ/mol a water"),
+      num("molecules a phase", n, "molecules")],
+    native: { id: "SHARED.md, FQ1", label: "the shared answer" },
+    use: { f12: ["premise", "What the arms of a crowd add to the cube's water past the answer of one molecule at a time."] } });
+
+  statement("shared.turning", { found, about: "what the outward pull of a water's own turning adds to its answer, in the kernel's ice and liquid",
+    says: `A water that turns pulls its own arms outward. In the crowd that adds ${bare(turning[0])} ± ${turning[1]} kJ/mol to what a water gains in the kernel's ice at 240 K, and ${bare(turning[2])} ± ` +
+      `${turning[3]} to what it gains in the liquid at 300 K.`,
+    when: `It is what the pull adds beside the neighbours' pull, past what a lone water answers to it. The pull is one outward slope of ${pull} kJ/mol a bohr on each arm in both phases. It is the middle of ` +
+      `${pullIce} in ice and ${pullLiquid} in the liquid, which a trial read of the heat of turning in law 7's spread walk. Either of the two in its place moves a phase's mean by ${ends} kJ/mol at the most. ` +
+      `${PLACES} The energy's slope in the logarithm of the volume is ${turningSlope[0]} ± ${turningSlope[1]} kJ/mol in ice and ${turningSlope[2]} ± ${turningSlope[3]} in the liquid. ` +
+      `A trial before the build had ${trial.replace("-", "−")} kJ/mol in ice, and the reading misses it by ${trialMiss}.`,
+    grounds: [...run, file("source", kernel("briefs/SHARED.md"), "B6, the pull of the turning and where its number is from"), own("rests_on", "shared.answer", "the pull in which the turning is answered"),
+      own("mentions", "spread.walk", "the walk whose turning a trial read")],
+    wrong_if: WRONG,
+    numbers: [num("what the turning adds, ice", turning[0], "kJ/mol a water"), num("its error, ice", turning[1], "kJ/mol a water"), num("what the turning adds, the liquid", turning[2], "kJ/mol a water"),
+      num("its error, the liquid", turning[3], "kJ/mol a water"), num("the outward pull on an arm", pull, "kJ/mol a bohr"), num("a phase's mean moved by the pull of either phase, the most", ends, "kJ/mol a water"),
+      num("the trial's, ice", trial, "kJ/mol a water"), num("the reading off the trial's, ice", trialMiss, "kJ/mol a water")],
+    native: { id: "SHARED.md, FQ2", label: "the turning" },
+    use: { f12: ["premise", "What a turning molecule's own pull adds to the arms' answer in the cube's water."] } });
+
+  const worst = [ICE, LIQUID].map((k) => E.share_of_two_growths.most[k]), hand = plain(Number(byHand));
+  statement("shared.passes", { found, about: "how soon the passes of the arms' shared answer close, and that the answer is one",
+    says: `The first pass of the arms' shared answer stands within ${within}% of its end in both phases, ${first[0].replace("-", "−")} beside ${end[0].replace("-", "−")} kJ/mol a water of ice and ${first[2].replace("-", "−")} beside ` +
+      `${end[2].replace("-", "−")} of the liquid. At ${E.places} places the added pull lengthens an arm's growth by at most ${most} of itself. Where that share is under 1, springs that pull on each other have exactly one joint answer.`,
+    when: `The means are over ${n} molecules of ice at 240 K and ${n} of the liquid at 300 K, each at two volumes. The end is the first pass over 1 less the share, so a place misses its end by its own share, ` +
+      `at most ${worst[0].toFixed(3)} in ice and ${worst[1].toFixed(3)} in the liquid. The theorem holds for linear springs, and it asks for the most that neighbours' answers of size 1 add to a pull. The share is read with the neighbours' ` +
+      `arms as long as they stand, and a water of twenty states is no linear spring. The end by the share stands within ${hand} kJ/mol a water of the pull stretched by hand to its end.`,
+    grounds: [...run, file("run", kernel("gate4s.mjs"), "test Q3, the pull stretched by hand"), own("rests_on", "third.joint_answer", "one joint answer where the share is under 1, and passes that close on it"),
+      own("rests_on", "shared.answer", "the answer that the passes go to")],
+    wrong_if: "gate4s.mjs, run again on these bytes, reads Q3 red, or a molecule of another frame lengthens its growth by the whole of itself.",
+    numbers: [num("the first pass, ice", first[0], "kJ/mol a water"), num("the end, ice", end[0], "kJ/mol a water"), num("the first pass, the liquid", first[2], "kJ/mol a water"), num("the end, the liquid", end[2], "kJ/mol a water"),
+      num("the largest share", most, "of a growth", ), num("places", E.places, "places"), num("the end off the pull stretched by hand, the most", hand, "kJ/mol a water")],
+    native: { id: "SHARED.md, Q3", label: "the passes" },
+    use: { f12: ["premise", "Why one pass and its share carry the arms' answer in the cube's water to its end."] } });
+
+  statement("shared.line", { found, about: "one line of the arms' answer on the words of pairs and triples, for the kernel's ice and its liquid",
+    says: `One line for ice and the liquid lays the whole answer of a water's arms on the words of its pairs and its triples: ${line[0].replace("-", "−")} kJ/mol a water, ${line[1]} of the pairs' words, ${line[2]} of the ` +
+      `triples' words of two pulls and ${line[3]} of the triples' own. It leaves ${apart} kJ/mol a water between the two phases' levels.`,
+    when: `The line is the sum of four: the answer to the arms at rest, the shared answer, the turning and the neighbours' quiver. The first stands on ${molecules} molecules of frames of law 7's spread walk, ${ofIce} of ice at 240 K and ` +
+      `${ofLiquid} of the liquid at 300 K, each at three volumes, and the line leaves ${leftRows} kJ/mol rms of those ${rows} rows. At the molecules' own volume it leaves ${off[0]} ± ${off[1]} in ice and ${off[2].replace("-", "−")} ± ${off[3]} in the liquid. ` +
+      `No bar reads that, and no cause of it is read. On frames of the classical walk a line leaves ${apartClassic} between the two. The other three stand on ${E.places} places, and the line leaves ${left} kJ/mol rms of their sum. ` +
+      "The line was read once on the classical walk's frames before these. No walk takes these words: law 7's rows hold the arms' answers to one and to two neighbours.",
+    grounds: [...run, ...[1, 2, 3, 4].map((k) => file("run", kernel(`s4s_runs/levelq_${k}of4.jsonl`), "a line a molecule and volume, from one quarter of the spread walk's frames")),
+      own("rests_on", "third.carried", "why a line on every water's words is the same line on the pairs and the triples"), own("rests_on", "shared.answer"), own("rests_on", "shared.turning")],
+    wrong_if: "run4s.mjs line, run again on the kept files and these bytes, forms other numbers, or it leaves another mean of either phase.",
+    numbers: [num("the constant", line[0], "kJ/mol a water"), num("of the pairs' words", line[1], "ratio"), num("of the triples' words of two pulls", line[2], "ratio"), num("of the triples' own words", line[3], "ratio"),
+      num("left between the two phases' levels", apart, "kJ/mol a water"), num("left of the level, ice", off[0], "kJ/mol a water"), num("its error, ice", off[1], "kJ/mol a water"), num("left of the level, the liquid", off[2], "kJ/mol a water"),
+      num("its error, the liquid", off[3], "kJ/mol a water"), num("left of the level's rows, rms", leftRows, "kJ/mol a water", rows.replace(/,/g, "")), num("left of the other three at the places, rms", left, "kJ/mol a water", E.places)],
+    native: { id: "SHARED.md, FQ3", label: "the line" },
+    use: { f12: ["limit", "The arms' words that a law of the cube's water takes from this tier, and what one line for ice and the liquid leaves."] } });
+
+  link("summed.ice", "led_to", "shared.answer", "In that reading of ice the neighbours' own arms stand at rest, and here they stand as long as the crowd makes them.", "shared");
+  link("summed.liquid", "led_to", "shared.answer", "In that reading of the liquid the neighbours' own arms stand at rest, and here they stand as long as the crowd makes them.", "shared");
+  link("third.joint_answer", "led_to", "shared.passes", "The theorem leaves it to solves how much the answers of waters add to each other's pull, and the solves of 48 places say it.", "shared");
+  link("third.carried", "led_to", "shared.line", "The theorem leaves it to solves whether ice and the liquid lie on one line, and the solves lay them on one and tell what it leaves.", "shared");
+  link("shared.line", "qualifies", "fine.fit", "Law 7's rows hold the arms' answers to one and to two neighbours at rest, and the line says what the whole crowd's answer is in the same words.", "shared");
+}
+

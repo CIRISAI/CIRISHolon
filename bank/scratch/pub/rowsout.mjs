@@ -1,0 +1,4 @@
+import { writeFileSync } from 'node:fs';
+const K = '/tmp/claude-0/s/584917408965/scratchpad/tmp/l8/engine/kernel/'; const M = await import(K + 'map5a.mjs'); const file = M.readRows(K + 'map5a.json'), out = {};
+for (const w of ['pairs', 'thirds']) { const c = [], v = []; for (let i = 0; i < file.counts[w]; i++) { const p = M.rowOf(file, w, i); c.push(...p.c); v.push(...(w === 'pairs' ? [p.solve, p.limit, p.step, p.arms, p.meets, p.draw, p.flag] : [p.third, p.arms, p.wide ?? NaN, p.deep ?? NaN, p.meets, p.draw, p.flag])); }
+  const T = '/tmp/claude-0/s/584917408965/scratchpad/tmp/pub/'; writeFileSync(`${T}rows_${w}_c.f64`, new Uint8Array(Float64Array.from(c).buffer)); writeFileSync(`${T}rows_${w}_v.f64`, new Uint8Array(Float64Array.from(v).buffer)); console.log(w, file.counts[w], file.json.draws.filter((d) => d.kind === w).map((d) => `${d.name}: rows ${d.rows ?? d.n ?? ''} twins ${d.twins} ln ${d.ln} of ${d.of}`).join('; ')); }

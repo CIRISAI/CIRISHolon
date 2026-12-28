@@ -1,0 +1,12 @@
+water runs: the fine law's liquid at half the step
+
+Sixteen walks of law 7's liquid at 300 K, 600 molecules and 75 ps each,
+at a step of 2.5 fs with every look whole. The sixteen that stand were
+walked at 5 fs, and the two groups together say what the step itself
+does to the density. They begin when a machine's part of the sheet's
+pass has ended. The rest of the older walk's triples come after them.
+
+turn.sh stops a list's own program before its solves.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

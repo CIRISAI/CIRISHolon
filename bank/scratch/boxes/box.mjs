@@ -1,0 +1,16 @@
+// law 6's water between two walls at a fixed height, its frames kept: node box.mjs name map.json kelvin ps side height [count] [hot ps] [--every 1]
+import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
+const S0 = '/tmp/claude-0/s/584917408965/scratchpad/', K = process.env.KDIR ?? `${S0}wt/whole/engine/kernel/`, G = await import(`${K}grow5u.mjs`), S = await import(`${K}scripts5u.mjs`), Z = await import(`${K}grow5z.mjs`), C = await import(`${K}scripts5k.mjs`), Q = await import(`${K}cross5x.mjs`);
+const [, , name, mapf, kelvin, ps, side_, tall_, count = '600', hot = '4'] = process.argv, opt = (f, o) => (process.argv.includes(f) ? process.argv[process.argv.indexOf(f) + 1] : o), side = Number(side_), tall = Number(tall_), nz = Math.round(Number(count) / 120), HEAD = 2.0, out = `${S0}tmp/boxes/${name}`;
+const mod = new WebAssembly.Module(readFileSync(opt('--wasm', `${K}kernel_s5u.wasm`))), m = G.start(mod, 6, 0, S.readMaps(mapf)), { X } = m, cpu = () => { const q = process.cpuUsage(); return (q.user + q.system) / 1e6; }, mean = (v) => v.reduce((a, b) => a + b, 0) / v.length;
+const RISE = 6.6, ok = X.k_column(nz, side, RISE, 10.0, Q.ice(m)); if (ok !== 1) throw new Error(`k_column refused, code ${X.k_why()}`);
+const n = X.m_n(), t0 = cpu(), T = Number(kelvin), every = Number(opt('--every', 1)), BEAT = { ...G.CLOCK }; X.k_hold(0); G.clocked(m, G.HOT); G.bathed(m, 60.0, 0.5, G.HOT); X.k_hold(0);
+// the walls close on the slab while it is hot
+const mid0 = (nz * RISE) / 2, wall = (h) => { m.d.setFloat64(C.H.floor5, mid0 - h / 2, true); m.d.setFloat64(C.H.ceil5, mid0 + h / 2, true); }, open = Math.max(tall, nz * RISE + 6.0), S_ = Math.round(Number(hot) / 0.05); wall(open);
+for (let i = 1; i <= S_; i++) { G.bathed(m, 500.0, 0.05, G.HOT); X.k_hold(0); const u = Math.min(1, i / (0.7 * S_)); wall(open + (tall - open) * u); } wall(tall);
+const floor = m.d.getFloat64(C.H.floor5, true), ceil = m.d.getFloat64(C.H.ceil5, true); writeFileSync(`${out}.txt`, `${n} waters between walls, side ${side}, floor ${floor.toFixed(3)} and ceiling ${ceil.toFixed(3)} A, ${(n * 18.01528 * 1.66053907 / (side * side * (ceil - floor))).toFixed(4)} g/cm3 over all, ${T} K, map ${mapf}\n`);
+const frames = []; for (let q = 1; q <= Math.round(Number(ps) / every); q++) { const at = []; for (let i = 0; i < Math.round(every / 0.05); i++) { G.bathed(m, T, 0.05, BEAT); X.k_hold(0); at.push([X.m_e_pot() / n, X.m_temp()]); }
+  const f = G.frameOf(m); frames.push({ n, side: f.side, floor, ceil, ps: q * every, r: Array.from(f.r, (x) => Number(x.toFixed(4))) }); const mid = (() => { let k = 0; const lo = floor + (ceil - floor) / 4, hi = ceil - (ceil - floor) / 4; for (let i = 0; i < n; i++) { const z = f.r[(9 * i) + 2]; if (z > lo && z < hi) k++; } return k * 18.01528 * 1.66053907 / (side * side * (hi - lo)); })();
+  appendFileSync(`${out}.txt`, `${(q * every).toFixed(1).padStart(6)} ps  ${mean(at.map((x) => x[0])).toFixed(3)} kJ/mol  ${mean(at.map((x) => x[1])).toFixed(1)} K  middle ${mid.toFixed(4)} g/cm3  ${(cpu() - t0).toFixed(0)} s\n`);
+  if (q % 10 === 0) writeFileSync(`${out}.json`, JSON.stringify(frames)); }
+writeFileSync(`${out}.json`, JSON.stringify(frames)); appendFileSync(`${out}.txt`, 'ended\n');

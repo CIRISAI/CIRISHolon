@@ -1,0 +1,8 @@
+water runs: the arms of the liquid's own pairs
+
+360 pairs of the law's map, chosen for what they tell of a molecule in
+the liquid, solved by CCSD(T) with their arms moved. This machine takes
+four of twelve slices and then goes on with its older list.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

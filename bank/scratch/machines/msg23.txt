@@ -1,0 +1,10 @@
+water runs: 17,859 twins of three waters, two spreads each
+
+Each triple of a walked liquid is laid at two spreads, 1.5 percent in and
+out, and solved by second order in the three waters' own functions. The
+shapes are drawn by how large a slope the law leaves of them, so the
+liquid's push is read with the least noise a solve. The list goes before
+the 156 pairs, which are taken up again after it.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

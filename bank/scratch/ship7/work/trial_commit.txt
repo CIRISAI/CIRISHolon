@@ -1,0 +1,41 @@
+The trial law's walks beside law 7 and real water
+
+The trial is law 7 with other words of the arms: 0.5747 of the pairs'
+words, 1.5876 of the triples' of two pulls, 1.4266 of the triples' own,
+and −0.1425 kJ/mol a molecule that acts on no place. A program on trial
+read that line before S4s stood in the kernel. S4s's own line differs
+from it and takes its place in the next law, and no walk stands on it.
+The walks are S5g's, made on cloud machines, and
+engine/kernel/TRIAL_WALKS_RESULTS.md holds what they read.
+
+The trial's liquid stands within about 0.6% of real water's density from
+260 to 340 K, and at 360 K it is 1.1% too light. Its ice at 240 K, with
+no faces, reads 0.9068 ± 0.0006 g/cm³, law 7's 0.8959 ± 0.0005 and real
+ice 0.9213. The free faces press a slab of 600 waters of ice, so a thin
+slab alone reads some 0.9% too high.
+
+What is missed. Ice and liquid are bound some 4% too weakly, the
+liquid's heat capacity is some 6% low, and the faces of hot water pull
+too weakly, 51.9 ± 2.7 mN/m at 340 K beside 65.1.
+
+The numbers are the leading session's, read from the logs on the
+branches of the runs, and the file names the six commits. In this tree
+each walked density, pull and oxygens' distance is read again from those
+logs and stands as told. What is formed of other numbers comes back
+inside its error: ice with no faces within 0.0002 g/cm³, the trial's
+pull at 300 K within 0.1 mN/m, the heats of leaving within 0.03 kJ/mol
+and the heat capacity within 30 J/(kg K). The reading beside MB-pol's
+published frames is not made again here, and no commit named in the file
+holds it.
+
+What is not done. The flows, the densest point near 4 °C, the critical
+point and the melting place are not walked under the trial law. The
+trial's thick slab at 360 K still grows denser when its walk ends, and
+the heat of leaving at 360 K and the heat capacity stand on it. No
+module of the tree holds the trial's record, and no gate reads these
+walks.
+
+CAMPAIGNS.md has a paragraph of it after S4s's.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

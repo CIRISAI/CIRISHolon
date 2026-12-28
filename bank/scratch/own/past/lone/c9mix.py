@@ -1,0 +1,1 @@
+exec(open('/tmp/claude-0/s/584917408965/scratchpad/tmp/own/past/lone/c9.py').read().replace("for b in sys.argv[1:]:","for b in ({'O':'aug-cc-pvtz','H':'cc-pvtz'},{'O':'aug-cc-pvtz','H':'aug-cc-pvdz'},{'O':'aug-cc-pvtz','H':'cc-pvdz'}):").replace("%(b,mol","%(str(list(b.values())),mol"))

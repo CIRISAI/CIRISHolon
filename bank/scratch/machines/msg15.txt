@@ -1,0 +1,9 @@
+water runs: twins past second order first, then the law's own triples
+
+The order of the solves changes. 100 twins of three waters by CCSD(T)
+in the three's functions come first. The 2,732 triples of the law's map
+in a wider space come next, the nearest first, and then the twins with
+their arms moved.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

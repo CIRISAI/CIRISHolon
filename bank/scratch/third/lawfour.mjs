@@ -1,0 +1,6 @@
+// the law's own fourth (its field's answer) of the drawn fours at the two volumes: node lawfour.mjs LIST.json OUT.json
+import { readFileSync, writeFileSync } from 'node:fs';
+const K7 = '/tmp/claude-0/s/584917408965/scratchpad/tmp/walks/k/engine/kernel/', S = await import(K7 + 'scripts5s.mjs'), G = await import(K7 + 'grow5s.mjs'), KJ = 2625.499639479163, B0 = 0.529177210903, law = S.lawOf(G.start(new WebAssembly.Module(readFileSync(K7 + 'kernel_s5g.wasm')), 7));
+const sets = [1, 2, 3, 4].flatMap((n) => { const out = []; for (let m = 1; m < 16; m++) { const q = [0, 1, 2, 3].filter((k) => (m >> k) & 1); if (q.length === n) out.push([((4 - n) % 2) ? -1 : 1, q]); } return out; }).filter(([, q]) => q.length > 1);
+const L = JSON.parse(readFileSync(process.argv[2])), out = L.map((r) => [-0.03, 0.03].map((ln) => { const w = r.P.map((a) => a.map((v, k) => v.map((x, c) => (a[0][c] * Math.exp(ln / 3)) + (x - a[0][c])))); return KJ * sets.reduce((s, [sg, q]) => s + (sg * S.answerOf(law, q.flatMap((k) => w[k].flat())).bend), 0); }));
+writeFileSync(process.argv[3], JSON.stringify(L.map((r, k) => [r.i, ...out[k]]))); console.log(L.length, out[0], L[0].x8, L[0].P[0][1].map((v, c) => v - L[0].P[0][0][c]));

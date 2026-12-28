@@ -1,0 +1,6 @@
+// the kernel's own solves of given triples, the second-order third in two spaces with its limit (w) and what stands past second order (c): node threes.mjs LIST.json OUT.jsonl w|c a/b
+import { readFileSync, appendFileSync, existsSync } from 'node:fs';
+const KR = '/tmp/claude-0/s/584917408965/scratchpad/tmp/gap/iceread/engine/kernel/', [list, to, tier, share] = process.argv.slice(2), [a, b] = share.split('/').map(Number), H = await import(KR + 'scripts4h.mjs'), W = await import(KR + 'scripts4w.mjs'), KJ = 2625.499639479163;
+const L = JSON.parse(readFileSync(list)), done = new Set(existsSync(to) ? readFileSync(to, 'utf8').split('\n').filter(Boolean).map((l) => { const d = JSON.parse(l); return `${d.id} ${d.tier}`; }) : []);
+let X = null; for (const [q, p] of L.entries()) { if (q % b !== a - 1 || done.has(`${p.id} ${tier}`)) continue; X ??= H.load(KR + (tier === 'w' ? 'kernel_s4w.wasm' : 'kernel_s4c.wasm')); const t0 = process.cpuUsage(), got = tier === 'w' ? W.wide(X, p.x) : W.deep(X, p.x), t = process.cpuUsage(t0);
+  appendFileSync(to, `${JSON.stringify({ id: p.id, tier, why: got.why, said: got.why ? null : Array.from(got.said, (v) => v * KJ), seconds: +((t.user + t.system) / 1e6).toFixed(1) })}\n`); }

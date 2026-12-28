@@ -1,0 +1,21 @@
+Study: the trial's misses with the hot slab's drift
+
+trial.misses tells the heat capacity of the trial's liquid as 6 to 12%
+low: 3,931 ± 110 J/(kg K), and 3,702 on the last 10 ps alone of the slab
+of 1,200 molecules at 360 K, where real water has 4,181 to 4,202. That
+slab is not settled when it ends. By its 30 to 40, 40 to 50 and 50 to 60
+ps the heat of leaving is 39.14 ± 0.31, 39.53 ± 0.14 and 39.97 ± 0.10
+kJ/mol, and the statement says that the errors told leave this drift
+out. Real water's pull at 280 K is 74.7 mN/m there, and the trial's at
+300 K is 70.9 ± 1.5.
+
+evidence/trial_read.json holds the drift, read again from the logs at
+their commit. The maker stops the group where a density, a pull or a
+number of the drift is printed otherwise in TRIAL_WALKS_RESULTS.md.
+trial.liquid and trial.ice name the commit that holds that file as it
+now stands, and their words are as before.
+
+The store's checker reads 657 records: 372 hold, 285 pending, 0 fail.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

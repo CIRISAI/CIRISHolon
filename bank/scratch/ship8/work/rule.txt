@@ -1,0 +1,18 @@
+S4i rule: 600 pairs, kJ/mol. A pair's word is -0.08300 times the sum over its four contacts of exp(-3 (r - 2)),
+an oxygen to a hydrogen of the other water, and -0.00083 exp(-3 (R - 3)), R the oxygens, angstrom
+the oxygens, angstrom                     pairs   word, mean   left, mean    its error    left, rms    word, rms
+  under 2.6                                  11      -0.2776       0.0112       0.0024       0.0132       0.2800
+  2.6 to 2.75                                36      -0.1702       0.0034       0.0023       0.0140       0.1740
+  2.75 to 2.9                                39      -0.1129       0.0036       0.0012       0.0085       0.1146
+  2.9 to 3.1                                 31      -0.0716      -0.0014       0.0013       0.0064       0.0743
+  3.1 to 3.3                                 27      -0.0348      -0.0056       0.0011       0.0071       0.0378
+  3.3 to 3.7                                 23      -0.0081      -0.0009       0.0015       0.0052       0.0106
+  3.7 to 4.2                                 48      -0.0031      -0.0010       0.0008       0.0044       0.0054
+  4.2 to 4.8                                 64      -0.0020      -0.0015       0.0004       0.0032       0.0036
+  4.8 to 6.4                                220      -0.0006      -0.0005       0.0002       0.0018       0.0018
+  past 6.4                                  101       0.0001       0.0001       0.0001       0.0009       0.0009
+  all                                       600      -0.0289      -0.0001       0.0003       0.0054       0.0668
+  the bonded ones                           127      -0.1285       0.0023       0.0012       0.0102       0.1448
+over the liquid the word is -0.259 +- 0.009 kJ/mol a molecule and -40.2 +- 1.2 MPa at places that stand still
+over the liquid what the rule leaves is -0.009 +- 0.004 kJ/mol a molecule and 0.8 +- 0.4 MPa at places that stand still
+FI4: of the bonded pairs the function leaves 0.0102 of 0.1448 kJ/mol rms out, foretold 0.006 of 0.111, bar 0.012: in it

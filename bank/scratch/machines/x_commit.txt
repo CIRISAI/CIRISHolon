@@ -1,0 +1,8 @@
+Water runs: the start of the neighbours' longer arms (machine 39)
+
+One water of ice with an arm or the angle moved, the arms of its sixteen
+neighbours 0.05 bohr longer, at three volumes.
+No module of the tree takes a number from here.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

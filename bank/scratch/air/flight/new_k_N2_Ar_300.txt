@@ -1,0 +1,1 @@
+k_N2_Ar.txt 300 K: 240000 flights, viscosity square 41.8806 +- 0.0857 A2 (over pi 13.3310), diffusion square 36.8220 +- 0.0712 (over pi 11.7208), viscosity 19.905 +- 0.041 uPa s, energy kept to 1.2e-08 kT in the mean, 5e-07 at worst, 0 lost

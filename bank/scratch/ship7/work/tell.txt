@@ -1,0 +1,33 @@
+3792 of 3792 units stand, 0 are refused
+  a unit of 1: 12.8 s of a processor, 768 units
+  a unit of 2: 36.3 s of a processor, 2976 units
+48 places are whole; kJ/mol a molecule, and the slope in ln V
+  the level in the summed pull       ice240: -4.008 ± 0.222, slope 10.239 ± 0.677; liq300: -2.539 ± 0.270, slope 5.486 ± 0.828
+  the shared answer, first pass      ice240: -0.244 ± 0.015, slope 1.147 ± 0.077; liq300: -0.145 ± 0.022, slope 0.599 ± 0.095
+  the shared answer at its end       ice240: -0.261 ± 0.016, slope 1.283 ± 0.089; liq300: -0.155 ± 0.024, slope 0.672 ± 0.110
+    by each body's own functions     ice240: -0.263 ± 0.016, slope 1.285 ± 0.086; liq300: -0.155 ± 0.023, slope 0.664 ± 0.106
+  the neighbours' spread             ice240: -0.036 ± 0.002, slope 0.135 ± 0.010; liq300: -0.024 ± 0.004, slope 0.085 ± 0.015
+  the turning                        ice240: -0.281 ± 0.009, slope 0.515 ± 0.027; liq300: -0.183 ± 0.017, slope 0.252 ± 0.041
+  e                                  ice240: 0.064 ± 0.002, slope -0.198 ± 0.008; liq300: 0.055 ± 0.005, slope -0.174 ± 0.020
+  an arm alone, bohr                 ice240: 0.056 ± 0.001, slope -0.059 ± 0.003; liq300: 0.043 ± 0.002, slope -0.026 ± 0.005
+  an arm shared, bohr                ice240: 0.060 ± 0.001, slope -0.075 ± 0.004; liq300: 0.045 ± 0.002, slope -0.037 ± 0.006
+  the added slope, an arm            ice240: -3.343 ± 0.127, slope 12.352 ± 0.511; liq300: -2.409 ± 0.286, slope 8.396 ± 1.025
+  the added curve, an arm            ice240: -4.161 ± 0.184, slope 16.125 ± 0.769; liq300: -2.972 ± 0.437, slope 10.901 ± 1.586
+    the slope by pairs               ice240: -1.577 ± 0.058, slope 4.822 ± 0.185; liq300: -1.337 ± 0.132, slope 3.920 ± 0.432
+    the slope by triples             ice240: -1.765 ± 0.115, slope 7.531 ± 0.490; liq300: -1.071 ± 0.170, slope 4.476 ± 0.652
+ice at 240 K, 320 molecules at their own volume
+  the level                                    -3.091 ± 0.041
+  the pairs' words                             -1.362 ± 0.017
+  the triples' of two pulls                    -0.103 ± 0.017
+  the triples' own                             -1.566 ± 0.019
+  a third of S4r's own form                    -1.584 ± 0.015
+the liquid at 300 K, 288 molecules at their own volume
+  the level                                    -1.912 ± 0.053
+  the pairs' words                             -1.120 ± 0.022
+  the triples' of two pulls                    0.107 ± 0.019
+  the triples' own                             -0.949 ± 0.026
+  a third of S4r's own form                    -1.058 ± 0.018
+
+real	0m0.791s
+user	0m0.549s
+sys	0m0.048s

@@ -1,0 +1,11 @@
+water runs: the note for machines 12 and 13 and the spread walk's files
+
+The spread walk in the kernel (S5g) as its building line has it at
+22:15 UTC on 27 December 2026: the module, its sources, the referee
+with its test and pins' example, the brief and the walk hosts. Two
+lines walk its long walks: the published water as the control, and
+law 7's first measurements. The tier's gate, planted faults and pins
+are the building line's and are not in this commit.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

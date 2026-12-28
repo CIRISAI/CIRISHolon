@@ -1,0 +1,8 @@
+#!/bin/bash
+# the final law's walks, the direct pairs, the wide air and the wider check: one short line each
+S=/tmp/claude-0/s/584917408965/scratchpad; R=/home/user/cirisai/cirisholon; G="git -C $R -c gc.auto=0 -c maintenance.auto=false"; W=$S/tmp/walks/ten; mkdir -p $W $S/tmp/pub/gotdirect $S/tmp/air/got
+sp=""; for n in 32 33 34 35 36 38 40 41 43 46 47 48 50 51 52; do sp="$sp claude/water-runs-$n:refs/remotes/origin/water-runs-$n"; done; $G fetch -q origin $sp 2>/dev/null
+for n in 32 33 34 35 36 38 41 46 47 48 50 51 52; do for f in $($G ls-tree --name-only origin/water-runs-$n engine/kernel/water_runs/crowd/props/ten/ 2>/dev/null); do $G show origin/water-runs-$n:$f > $W/$(basename $f); done; done
+for n in 33 35 36; do for f in $($G ls-tree --name-only origin/water-runs-$n engine/kernel/water_runs/direct/ 2>/dev/null | grep "\(direct\|rest\)_.*jsonl"); do $G show origin/water-runs-$n:$f > $S/tmp/pub/gotdirect/$(basename $f); done; done
+for n in 40 43; do for f in $($G ls-tree --name-only origin/water-runs-$n engine/kernel/water_runs/air/ 2>/dev/null | grep "wide"); do $G show origin/water-runs-$n:$f > $S/tmp/air/got/${n}_$(basename $f); done; done
+echo "$(date -u +%H:%M) walks with lines $(ls $W/*.txt 2>/dev/null | wc -l) of 68, ended $(grep -l '^ended' $W/*.txt 2>/dev/null | wc -l); direct pairs $(cat $S/tmp/pub/gotdirect/direct_*.jsonl 2>/dev/null | wc -l) and at rest $(cat $S/tmp/pub/gotdirect/rest_*.jsonl 2>/dev/null | wc -l) of 96; wide air mid $(cat $S/tmp/air/got/*wide_mid*.jsonl 2>/dev/null | wc -l) plain $(cat $S/tmp/air/got/4[03]_wide*.jsonl 2>/dev/null | grep -c plain)"

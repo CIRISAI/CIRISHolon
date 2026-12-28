@@ -1,0 +1,2 @@
+N2 N2  320 places, weight 0.978, left 0.0075 folds 0.0080; the ends move the well by -0.0170; least -1.301 kJ/mol at 4.05 A, of the mean -0.889 at 4.15 A; B at 273, 300, 373 K [-12.55, -6.56, 4.74] | real (-10.3, -4.55, 6.28); 18 s
+N2 Ar   90 places, weight 0.95, left 0.0015 folds 0.0018; the ends move the well by -0.0214; least -1.200 kJ/mol at 3.73 A, of the mean -1.028 at 3.95 A; B at 273, 300, 373 K [-16.01, -10.13, 1.0] | real None; 0 s

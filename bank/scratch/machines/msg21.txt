@@ -1,0 +1,9 @@
+water runs: 3,000 pairs of the liquid's own walk, by CCSD(T) and at the limit
+
+2,000 single pairs and 500 pairs at two spreads each, drawn from walked
+liquids at 300 K by the oxygens' distance. Each is solved by CCSD(T) in
+aug-cc-pVDZ and then by second order in the two spaces that its limit is
+read from. The list follows the triples.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

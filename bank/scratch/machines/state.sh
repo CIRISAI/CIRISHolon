@@ -1,0 +1,7 @@
+#!/bin/bash
+# one line of where the cloud solves and walks stand: the fresh triples' files into S/tmp/own/runs, the walks' logs into S/tmp/walks/eight
+S=/tmp/claude-0/s/584917408965/scratchpad; cd /home/user/cirisai/cirisholon || exit 1; G="git -c gc.auto=0 -c maintenance.auto=false"
+for n in 46 41 35 36 31 33 34; do timeout 60 $G fetch -q origin claude/water-runs-$n:refs/remotes/origin/water-runs-$n >/dev/null 2>&1; for f in $($G ls-tree --name-only origin/water-runs-$n engine/kernel/water_runs/own/runs/ 2>/dev/null | grep -E "jsonl$"); do $G show origin/water-runs-$n:$f > $S/tmp/own/runs/$(basename $f).new 2>/dev/null && mv $S/tmp/own/runs/$(basename $f).new $S/tmp/own/runs/$(basename $f); done; done
+for n in 47 48 32 38; do timeout 60 $G fetch -q origin claude/water-runs-$n:refs/remotes/origin/water-runs-$n >/dev/null 2>&1; for f in $($G ls-tree --name-only origin/water-runs-$n engine/kernel/water_runs/crowd/props/eight/ 2>/dev/null); do $G show origin/water-runs-$n:$f > $S/tmp/walks/eight/$(basename $f).new 2>/dev/null && mv $S/tmp/walks/eight/$(basename $f).new $S/tmp/walks/eight/$(basename $f); done; done
+own=$(cat $S/tmp/own/runs/*.jsonl 2>/dev/null | wc -l); w=$(for f in $S/tmp/walks/eight/*.txt; do [ -f "$f" ] && echo "$(basename $f .txt):$(tail -n 1 $f | awk '{print ($2=="ps")?$1:0}')"; done | tr '\n' ' ')
+echo "$(date -u +%H:%M) own $own of 24472 lines ($((own/19)) of 1288); walks (ps) $w"

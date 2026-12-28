@@ -1,0 +1,9 @@
+Water runs: the start of line eight (machine 31)
+
+The task of the line that builds law 8's rows and its text on law 7's
+numbers, by bits, and reads what ice's own rows do to the law
+(engine/kernel/water_runs/notes/EIGHT.md), with the outline of law 8
+beside it (LAW8.md). Nothing of the tree changes.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

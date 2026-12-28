@@ -1,0 +1,9 @@
+water runs: what the arms of the liquid's own pairs answer, all of them
+
+The words of the arms are weakest for pairs that share no hydrogen
+bond, and those pairs carry the density. After the walks the rest of
+the 3,000 pairs of the walked liquid are solved with every arm and
+angle moved, and the triples go on after them.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

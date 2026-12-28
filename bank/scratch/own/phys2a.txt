@@ -1,0 +1,15 @@
+full     alone: left on the fresh: arms 1.679 0.956 0.455 0.252 0.208 0.117 0.048 | angle 0.712 0.455 0.307 0.170 0.108 0.071 0.027   15 s
+      left out                ice    173 draws: -0.021 +- 0.298, slope 0.72 +- 1.05
+      left out                liquid 177 draws: 0.001 +- 0.253, slope -0.06 +- 0.83
+parts    alone: left on the fresh: arms 1.434 0.865 0.389 0.190 0.121 0.082 0.030 | angle 0.635 0.385 0.255 0.135 0.076 0.052 0.018   29 s
+      left out                ice    173 draws: 0.455 +- 0.212, slope -1.33 +- 0.87
+      left out                liquid 177 draws: 0.500 +- 0.172, slope -1.88 +- 0.74
+near     alone: left on the fresh: arms 1.445 0.882 0.398 0.188 0.122 0.081 0.029 | angle 0.599 0.363 0.252 0.141 0.075 0.051 0.018   43 s
+      left out                ice    173 draws: 0.449 +- 0.221, slope -1.23 +- 0.91
+      left out                liquid 177 draws: 0.523 +- 0.178, slope -1.98 +- 0.78
+nearall  alone: left on the fresh: arms 1.366 0.861 0.379 0.189 0.120 0.084 0.030 | angle 0.571 0.352 0.260 0.138 0.075 0.053 0.017   59 s
+      left out                ice    173 draws: 0.549 +- 0.265, slope -0.46 +- 1.18
+      left out                liquid 177 draws: 0.534 +- 0.199, slope -1.68 +- 0.86
+far      alone: left on the fresh: arms 1.378 0.863 0.381 0.190 0.120 0.079 0.031 | angle 0.571 0.347 0.262 0.138 0.075 0.052 0.017   75 s
+      left out                ice    173 draws: 0.490 +- 0.293, slope -0.41 +- 1.17
+      left out                liquid 177 draws: 0.515 +- 0.194, slope -1.70 +- 0.80

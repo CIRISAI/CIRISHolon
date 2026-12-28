@@ -1,0 +1,1 @@
+O2 O2  120 places, weight 1.031, left 0.0073 folds 0.0118; the ends move the well by -0.0246; least -1.588 kJ/mol at 3.35 A, of the mean -1.008 at 3.92 A; B at 273, 300, 373 K [-16.89, -11.07, -0.1] | real (-21.74, -15.47, -3.65); 13 s

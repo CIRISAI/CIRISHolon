@@ -1,0 +1,10 @@
+water runs: 156 pairs by CCSD(T) in the wider space, and 3,207 triples
+
+The pairs are drawn from walked liquids by the oxygens' distance, and each
+is solved both ways by kernel_s4n.wasm on every empty orbital. A solve
+takes 3.3 GB, so three run side by side. The fourth place solves triples
+of liquids walked at 260 and 400 K, by second order in the three waters'
+own functions. The list follows the 3,000 pairs.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

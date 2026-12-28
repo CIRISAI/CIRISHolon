@@ -1,0 +1,36 @@
+Study: six statements of the arms' shared answer
+
+shared.answer: where the neighbours' arms grow too and all of them
+answer together, a water of the kernel's ice at 240 K gains 0.261 ±
+0.016 kJ/mol more, and a water of its liquid at 300 K gains 0.155 ±
+0.024 more. What two waters share is counted once.
+
+shared.turning: a water that turns pulls its own arms outward, and in
+the crowd that adds 0.281 ± 0.009 kJ/mol in ice and 0.183 ± 0.017 in the
+liquid. The ice misses a trial's −0.240 by 0.041.
+
+shared.passes: the first pass stands within 7% of the end in both
+phases. At 48 places the added pull lengthens an arm's growth by at most
+0.101 of itself, and by third.joint_answer springs with a share under 1
+have one joint answer. A water of twenty states is no linear spring, and
+the statement says so.
+
+shared.line: one line for ice and the liquid lays the whole answer on
+the words of pairs and triples, −0.2483 kJ/mol a water, 0.5395, 1.6222
+and 1.5394. It leaves 0.061 kJ/mol a water between the two phases'
+levels, and no cause of that is read. No walk takes these words.
+
+The two that every tier has say that the gate reads 8 of 8 and catches
+13 of 13 planted faults.
+
+evidence/s4s_read.json holds the module's own reading of the 48 places
+and of the level's 1,824 rows. The maker of the statements stops the
+group where a number that a statement takes is printed otherwise in the
+results. S4m's two readings lead to shared.answer, and the two theorems
+of the joint answer lead to shared.passes and shared.line. shared.line
+qualifies fine.fit, the forming of law 7.
+
+The store's checker reads 646 records: 364 hold, 282 pending, 0 fail.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

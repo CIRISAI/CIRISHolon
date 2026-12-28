@@ -1,0 +1,13 @@
+// what the step past second order does to the pull on a bonded arm and on both bends in the wider space: node widestep.mjs a/b OUT.jsonl [pairs]
+import { readFileSync, appendFileSync, existsSync } from 'node:fs'; import { join } from 'node:path';
+const KR = process.env.KR, R = await import(join(KR, 'scripts4r.mjs')), N = await import(join(KR, 'scripts4n.mjs')), D = await import(join(KR, 'scripts4d.mjs')), L = await import(join(KR, 'scripts4l.mjs'));
+const [share, OUT, most = '4'] = process.argv.slice(2), [a, b] = share.split('/').map(Number), B0 = 0.529177210903;
+const rows = R.readRows(), key = (x) => x.map((v) => v.toFixed(3)).join(), by = new Map(); rows.pulls.forEach((r) => { const k = key(r.x); if (!by.has(k)) by.set(k, { x: r.x }); by.get(k)[r.part] = r.e; });
+const { arm, sin, cos } = rows.json.head, A = [arm * sin, arm * cos], step = rows.json.water.step, len = (x, i, j) => Math.hypot(x[3 * i] - x[3 * j], x[3 * i + 1] - x[3 * j + 1], x[3 * i + 2] - x[3 * j + 2]) * B0;
+const full = [...by.values()].filter((r) => r[0] && r[1] && r[2]).map((r) => { let who = null; for (const w of [0, 1]) for (const h of [0, 1]) { const d = len(r.x, 3 * w + 1 + h, 3 * (1 - w)); if (d < 2.3 && (!who || d < who.d)) who = { w, h, d }; } return { ...r, R: len(r.x, 0, 3), who }; }).filter((r) => r.who && r.R > 2.65 && r.R < 3.15).sort((p, q) => p.R - q.R);
+const picked = full.filter((_, k) => k % Math.max(1, Math.floor(full.length / +most)) === 0).slice(0, +most); if (a === 1) console.log(full.length, 'bonded places with all three parts,', picked.length, 'taken', picked.map((r) => r.R.toFixed(3)).join(' '));
+const has = new Set(existsSync(OUT) ? readFileSync(OUT, 'utf8').split('\n').filter(Boolean).map((l) => { const r = JSON.parse(l); return `${r.p} ${r.w} ${r.c} ${r.s}`; }) : []), jobs = [];
+picked.forEach((r, p) => { for (const [w, c] of [[r.who.w, r.who.h], [r.who.w, 2], [1 - r.who.w, 2]]) for (const s of [-1, 1]) jobs.push({ p, w, c, s, r }); });
+const X = L.load(N.KERNEL);
+for (const [k, { p, w, c, s, r }] of jobs.entries()) { if (k % b !== a - 1 || has.has(`${p} ${w} ${c} ${s}`)) continue; const t = Date.now(), body = D.waters(r.x).map((o, q) => D.moved(o, A, q === w ? [0, 1, 2].map((j) => (j === c ? s * step[c === 2 ? 1 : 0] : 0)) : [0, 0, 0]));
+  const v = N.solved(X, body.flat(2)); appendFileSync(OUT, `${JSON.stringify({ p, R: r.R, w, c, s, why: v.why, said: v.why ? null : v.said.map((x) => x * R.KJ), narrow: r[1][w].slice(2 * c, 2 * c + 2), second: r[0][w].slice(2 * c, 2 * c + 2), limit: r[2][w].slice(2 * c, 2 * c + 2), seconds: (Date.now() - t) / 1000 })}\n`); console.log(p, r.R.toFixed(3), w, c, s, v.why, ((Date.now() - t) / 1000).toFixed(0), 's'); }

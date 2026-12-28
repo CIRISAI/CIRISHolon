@@ -1,0 +1,14 @@
+<string>:19: RuntimeWarning: divide by zero encountered in divide
+with the field, weight 0, ridge x1: left on the fresh: arms 0.353 0.253 0.191 0.135 0.083 0.051 0.020 | angle 0.295 0.237 0.152 0.128 0.048 0.039 0.014
+      left out                ice    173 draws: -0.222 +- 0.078, slope 0.58 +- 0.31
+      left out                liquid 177 draws: -0.130 +- 0.086, slope 0.38 +- 0.30
+with the field, weight 100, ridge x1: left on the fresh: arms 0.230 0.162 0.101 0.082 0.042 0.022 0.009 | angle 0.267 0.200 0.120 0.114 0.050 0.032 0.009
+      left out                ice    173 draws: -0.026 +- 0.091, slope 0.18 +- 0.41
+      left out                liquid 177 draws: -0.066 +- 0.060, slope 0.34 +- 0.24
+with the field, weight 3000, ridge x1: left on the fresh: arms 0.230 0.162 0.101 0.082 0.042 0.022 0.009 | angle 0.268 0.200 0.120 0.114 0.050 0.032 0.010
+      left out                ice    173 draws: -0.025 +- 0.091, slope 0.17 +- 0.41
+      left out                liquid 177 draws: -0.065 +- 0.061, slope 0.33 +- 0.25
+with the field, weight 100000, ridge x1: left on the fresh: arms 0.230 0.162 0.101 0.082 0.042 0.022 0.009 | angle 0.268 0.200 0.120 0.114 0.050 0.032 0.010
+      left out                ice    173 draws: -0.025 +- 0.091, slope 0.17 +- 0.41
+      left out                liquid 177 draws: -0.065 +- 0.061, slope 0.33 +- 0.25
+111 s

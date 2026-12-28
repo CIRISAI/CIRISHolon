@@ -1,0 +1,28 @@
+S4i: 601 of 601 pairs by i_pair, second order in aug-cc-pwCVTZ on oxygen with aug-cc-pVDZ on hydrogen, every part in the pair's functions, kJ/mol
+FI1: a pair takes 8.7 s of a processor, the median of 601 lines, 7.7 to 13.8, foretold 9, bar 18: in it
+FI2: the bond at 2.92 angstrom: the inner electrons -0.1454, the light on the field 0.0523, the word -0.0997, foretold -0.145, 0.052, -0.1, bar 0.003 each: in, in, in
+     its field -14.9844, its outer sum -4.4822, the light with the whole sum 0.0457, the light's mean on the field's density 0.0523
+the oxygens, angstrom                     pairs   word, mean    its error     foretold                     inner        light
+  under 2.6                                  11      -0.2776       0.0102       -0.255         PAST      -0.3085       0.0309
+  2.6 to 2.75                                36      -0.1702       0.0065       -0.177           in      -0.1980       0.0279
+  2.75 to 2.9                                39      -0.1129       0.0032       -0.121         PAST      -0.1407       0.0278
+  2.9 to 3.1                                 31      -0.0716       0.0038       -0.073           in      -0.0933       0.0217
+  3.1 to 3.3                                 27      -0.0348       0.0039       -0.028           in      -0.0603       0.0255
+  3.3 to 3.7                                 23      -0.0081       0.0021       -0.014         PAST      -0.0066      -0.0015
+  3.7 to 4.2                                 48      -0.0031       0.0008       -0.003           in      -0.0044       0.0013
+  4.2 to 4.8                                 64      -0.0020       0.0005                                -0.0049       0.0029
+  4.8 to 6.4                                220      -0.0006       0.0002                                -0.0015       0.0009
+  past 6.4                                  101       0.0001       0.0001                                 0.0005      -0.0004
+FI3: a row is the mean word of its pairs, the bar twice its error, a twin counted once
+FI5: a molecule of the liquid holds -0.259 +- 0.009 kJ/mol of the word, foretold -0.24, bar 0.02: in it; its push at places that stand still is -40.2 +- 1.2 MPa
+S4i water: 39 of 39 solves stand, second order, aug-cc-pwCVTZ on oxygen with aug-cc-pVDZ on hydrogen
+a lone water rests, by                   arm, A   angle, deg      hartree  off its fit
+  the outer sum                         0.96736      104.067   -76.324225       1.8e-7
+  the whole sum                         0.96653      104.183   -76.375615       1.8e-7
+  the whole sum and the light           0.96659      104.117   -76.427588       1.8e-7
+  the same, the light by its mean       0.96657      104.117   -76.427187       1.8e-7
+the moves of its rest                    arm, A   angle, deg    arm, bohr   angle, rad
+  the inner electrons                  -0.00083        0.117    -0.001565     0.002034
+  the light                             0.00006       -0.067     0.000112    -0.001164
+  both                                 -0.00077        0.050    -0.001452     0.000870
+FI6: the two moves together are -0.0008 angstrom and 0.05 degrees, foretold -0.0008 and +0.05, bars 0.0001 and 0.01: in them

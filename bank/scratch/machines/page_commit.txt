@@ -1,0 +1,9 @@
+water runs: the page line's note and the live cube's sources
+
+The note gives machine 8 its task: the site's water cube on the kernel's
+own water. The live cube's sources (two waters side by side on the cells'
+own clock) come from the leading machine as they stand, for that line to
+build on.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

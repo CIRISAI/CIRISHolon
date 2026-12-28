@@ -1,0 +1,8 @@
+Runs: notes and trial files for two tiers, the own pull on the field's answer and the law that carries it
+
+own/trial46: the four parts of the field's answer of three waters, the form of the own pull on 1,770 solved triples and
+what a kernel tier of it has to do. own/trial31: the words of the final law on trial, the slabs' sums that hold the
+line of the arms' words, and what the law's tier has to do.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

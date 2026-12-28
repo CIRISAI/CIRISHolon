@@ -1,0 +1,9 @@
+water runs: 36 triples with moved arms by CCSD(T)
+
+The three waters' own pull on their arms is read by second order. 36
+near triples, each with every arm moved both ways, are solved by
+CCSD(T) too, and say what second order misses of it. They stand first
+in the list.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

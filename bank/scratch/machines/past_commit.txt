@@ -1,0 +1,6 @@
+The same 96 pairs with each water at its rest shape
+
+Oxygen, bisector and plane kept; pubdirect.mjs solves them too, so that what the bent arms and angles add stands alone.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

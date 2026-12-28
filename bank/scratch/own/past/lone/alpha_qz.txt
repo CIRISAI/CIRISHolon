@@ -1,0 +1,5 @@
+field         dipole 0.7859, answer 9.356 7.888 8.607 (mean 8.617)
+second order  dipole 0.7361, answer 10.118 9.454 9.755 (mean 9.776)
+CCSD          dipole 0.7406, answer 9.894 8.966 9.386 (mean 9.415)
+CCSD(T)       dipole 0.7315, answer 10.055 9.228 9.598 (mean 9.627)
+dipole squared times the answer, CCSD(T) over second order 0.9727; the answer alone 0.9848, the dipole alone 0.9938

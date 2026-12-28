@@ -1,0 +1,7 @@
+Research lead to machine NN: the walks under the final law start now. Your list is ten_XX.txt (HOW).
+If a share of the three waters past second order still runs on your machine, stop it: all 956 places stand.
+ git fetch origin claude/water-runs-props && git checkout FETCH_HEAD -- engine/kernel/water_runs/crowd/law10.wasm engine/kernel/water_runs/crowd/law10far.wasm engine/kernel/water_runs/crowd/props
+ (no merge) sha256: law10.wasm 28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192, law10far.wasm cb94d02966e3c37220979a8554fdbc5f217cc9e749bd23cd3f228f041c018f7d. If one differs, stop and tell me.
+From engine/kernel, in the background: nohup bash water_runs/crowd/props/run10.sh water_runs/crowd/props/lists/ten_XX.txt > /tmp/ten.log 2>&1 &
+It walks four at once and writes water_runs/crowd/props/ten/NAME.*. Every quarter of an hour commit that folder on your own branch and push it. A walk that dies: tell me its last lines, and start it again alone with the same seed.
+When all of the list has ended, send me the printed lines of the three readers, from engine/kernel: node walk5g.mjs read --from P --out water_runs/crowd/props/ten ; node water_runs/crowd/props/props_read.mjs water_runs/crowd/props/ten --from P ; node water_runs/values/shape/shape_read.mjs water_runs/crowd/props/ten (P is the list's own --from). Set no measured value of water beside a row, and look none up.

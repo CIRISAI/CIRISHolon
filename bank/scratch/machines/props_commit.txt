@@ -1,0 +1,8 @@
+Water runs: one host that reads every value of a slab from one walk
+
+Density, potential, the three counts of neighbours, the pull of a face and what
+another law's module holds at the same places, for the trial law and for law 7.
+No module of the tree takes a number from here.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

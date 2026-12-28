@@ -1,0 +1,7 @@
+#!/bin/bash
+# one line of where the walks of the corrected law stand, and how many of air's wider solves are in: the walks' logs into S/tmp/walks/nine, the solves into S/tmp/air/got
+S=/tmp/claude-0/s/584917408965/scratchpad; cd /home/user/cirisai/cirisholon || exit 1; G="git -c gc.auto=0 -c maintenance.auto=false"
+for n in 48 41 35 36 33 34 32 38 47; do timeout 60 $G fetch -q origin claude/water-runs-$n:refs/remotes/origin/water-runs-$n >/dev/null 2>&1; for f in $($G ls-tree --name-only origin/water-runs-$n engine/kernel/water_runs/crowd/props/nine/ 2>/dev/null); do $G show origin/water-runs-$n:$f > $S/tmp/walks/nine/$(basename $f).new 2>/dev/null && mv $S/tmp/walks/nine/$(basename $f).new $S/tmp/walks/nine/$(basename $f); done; done
+for n in 40 42 43; do timeout 60 $G fetch -q origin claude/water-runs-$n:refs/remotes/origin/water-runs-$n >/dev/null 2>&1; for f in $($G ls-tree --name-only origin/water-runs-$n engine/kernel/water_runs/air/ 2>/dev/null | grep -E "wide.*jsonl$"); do $G show origin/water-runs-$n:$f > $S/tmp/air/got/${n}_$(basename $f).new 2>/dev/null && mv $S/tmp/air/got/${n}_$(basename $f).new $S/tmp/air/got/${n}_$(basename $f); done; done
+w=$(for f in $S/tmp/walks/nine/*.txt; do [ -f "$f" ] && echo "$(basename $f .txt):$(tail -n 1 $f | awk '{print ($2=="ps")?$1:($1=="ended"?"done":0)}')"; done | tr '\n' ' ')
+echo "$(date -u +%H:%M) wide solves $(cat $S/tmp/air/got/4[023]_wide*.jsonl 2>/dev/null | wc -l); law9 (ps) ${w:-none yet}"

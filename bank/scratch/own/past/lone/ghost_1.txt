@@ -1,0 +1,4 @@
+3000:m sides 4.88 4.95 8.57 cc-pvdz/cc-pvdz C9 225.4 still 8.267 (21 s) cc-pvtz/cc-pvdz C9 238.2 still 8.443 (104 s) ratios 1.0571
+2118:m sides 2.83 3.75 6.17 cc-pvdz/cc-pvdz C9 234.2 still 8.417 (34 s) cc-pvtz/cc-pvdz C9 242.6 still 8.530 (89 s) ratios 1.0357
+2311:m sides 2.68 3.19 3.80 cc-pvdz/cc-pvdz C9 235.5 still 8.437 (22 s) cc-pvtz/cc-pvdz C9 242.9 still 8.537 (102 s) ratios 1.0316
+2009:m sides 2.65 2.96 5.34 cc-pvdz/cc-pvdz C9 236.6 still 8.456 (19 s) cc-pvtz/cc-pvdz C9 243.4 still 8.546 (93 s) ratios 1.0287

@@ -1,0 +1,2 @@
+exec(open('/tmp/claude-0/s/584917408965/scratchpad/tmp/own/past/versus.py').read().split("\nif __name__")[0])
+k=np.where(frm!='close')[0]; w=1/size[sh[k]]; B=A[k]*w[:,None]; b=cho_solve(cho_factor(B.T@B+30*(G+np.diag(np.diag(G)))),B.T@(y[k]*w)); v=AM@b; h=json.load(open(D+'host/past.json')); t=np.array(h['thirds']); print(len(k),h['solves'],'the word by the host against numpy: rms %.2e of %.4f, worst %.2e'%(((t-v)**2).mean()**.5,(t**2).mean()**.5,np.abs(t-v).max()))

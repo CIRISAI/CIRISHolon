@@ -1,0 +1,32 @@
+Study: three statements of the trial law's walks
+
+trial.liquid: law 7 with a trial's words of the arms holds its liquid
+within about 0.6% of real water's density from 260 to 340 K. At 300 K it
+reads 0.9912 ± 0.0020 g/cm³, where law 7 reads 0.9984 ± 0.0017 and real
+water has 0.9966. The statement says that a part of this density
+cancels, by the results' reading beside a published law of many bodies.
+
+trial.ice: its ice at 240 K, with no faces, reads 0.9068 ± 0.0006 g/cm³
+and is 1.6% too light. Law 7's reads 0.8959 ± 0.0005, so the trial
+closes less than half of a gap of 2.8%. The free faces of a slab press
+its ice, and 600 waters read 0.9148 ± 0.0004.
+
+trial.misses: a molecule leaves its liquid at 300 K for 41.97 ± 0.06
+kJ/mol, and real water for 43.91. From 300 to 360 K the liquid takes
+3,931 ± 110 J/(kg K), where real water takes 4,181 to 4,202. At 340 K
+its face pulls by 51.9 ± 2.7 mN/m, where real water's pulls by 65.1.
+
+evidence/trial_read.json holds this maker's own reading of the logs at
+the six commits that TRIAL_WALKS_RESULTS.md names, by walk5g.mjs's own
+reader. The group stops where a slab's density or pull is printed
+otherwise in the results, or where a number formed of others stands
+outside its error. The oxygens' distances are in no statement, and
+neither are the ice's numbers at 200 and 260 K. Law 7's classical liquid
+and ice lead to these statements, and so does counted.ring_owed, the
+question of how dense law 7's water is when its structure gives way to
+its nuclei's motion. The question stays open: no ring is walked.
+
+The store's checker reads 657 records: 372 hold, 285 pending, 0 fail.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

@@ -1,0 +1,20 @@
+Study: the trial's liquid with its two parts and their errors
+
+trial.liquid no longer says that a part of its density cancels. Beside
+frames of a published law of many bodies, law 7 with its arms as
+classical points stands 2.4 ± 1.0% less dense, and the arms' own quantum
+motion draws the liquid together by 1.1 ± 0.8%. The two leave 1.3 ±
+1.3%. The statement says that this settles neither that two errors
+cancel in the density nor that they do not. The liquid's density, its
+errors and the statement's links stand as before.
+
+The maker takes these numbers from TRIAL_WALKS_RESULTS.md, and it stops
+the group where the two parts do not give what the file says they leave.
+The three statements of the group name the commit that holds the file as
+it now stands. evidence/trial_read.json is made again beside it, and
+every number in it is as before.
+
+The store's checker reads 657 records: 372 hold, 285 pending, 0 fail.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

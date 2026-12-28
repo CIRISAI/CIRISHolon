@@ -1,0 +1,13 @@
+water runs: the spread walk's files, second edition, with its note
+
+Seven files of the spread walk as the building line has them now, for
+machines 12 and 13. Under the classical mode a look at the gap forms
+the walk's own sums, so a classical twin holds its own widths. The
+spread walk's lines are equal in every digit printed on both editions
+of the module; a classical twin's density, potential and heats too.
+The twin's gap under its own widths is walked again where it is read.
+
+The tier is not shipped and its gate is not read.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

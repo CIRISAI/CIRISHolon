@@ -1,0 +1,57 @@
+S4i: the inner electrons and the light, solved in the kernel
+
+The solves behind law 7's pairs hold each oxygen's two inner electrons
+still in second order, and no electron in them weighs more for its
+speed. S4i solves both on a pair of waters
+(engine/kernel/kernel_s4i.wasm, 147,348 bytes, by hand from S4h's texts
+and src_s4i/). It works by second order with all twenty electrons, in
+aug-cc-pwCVTZ on oxygen and aug-cc-pVDZ on hydrogen, every part in the
+pair's functions. One solve gives two sums, and their difference is the
+inner electrons' part. Light's first order joins the solve by a share of
+its matrix, and the slope of the energy in the share is its part. The
+spaces and the fine-structure number are declared.
+
+It reads, in kJ/mol:
+  the bond at 2.92 Å, the inner electrons      −0.145
+  the same bond, the light                     +0.046
+  a molecule of the walked liquid, both        −0.259 ± 0.009
+  left by two numbers of the bonded pairs      0.0102 rms of 0.1448
+
+The liquid's number stands on 600 solved pairs, 300 at two spreads of
+it. The two numbers carry the word to every other pair. A lone water's
+rest moves by −0.0008 Å and +0.05° with both.
+
+The gate reads 8 of 8, 169 records by bits among them, and 15 of 15
+planted faults are caught. The referee's tests read 4 of 4. In this tree
+the module is built again by bits, and its pins are written again byte
+for byte. So are those of S4l, S4w, S4n, S4h and S4g, which share
+lim4.rs, and their referees' tests pass. Of the 600 pairs the gate
+solves three again to their bits, and the others are not solved again
+here.
+
+Two first measurements miss their bars, and neither bar moved. By the
+oxygens' distance three of seven rows are past twice their error: under
+2.60 Å the pairs are bound 0.023 kJ/mol harder than foretold, from 2.75
+to 2.90 Å 0.008 less hard and from 3.30 to 3.70 Å 0.006 less hard. What
+the moved rest does to the arms' words reads +0.047 kJ/mol a molecule as
+the brief has it, against +0.09 with a bar of 0.03, and +0.100 with
+S4r's forming run again. One bar of the gate, 1e-10 hartree on a slope
+made by hand, was set after its reading.
+
+FirstOrder.lean proves that where a least value has a slope in a share
+of a second quantity, that slope at no share is the quantity's mean
+where the least stands. The gate holds the light's slope to its mean by
+it. The file compiles, and its eleven names stand on the three standard
+axioms. The whole library is not built here.
+
+What is not done. No law holds the word, and no walk of this commit
+takes it: it is for the next law's pairs. What the word and the moved
+rest do to the liquid's density is read on trial alone, on law 7's kept
+places, +0.10 ± 0.06%. The inner electrons past second order, the light
+past its first order and a triple's word are not solved.
+
+The register's entry kernel.inner_light, the CI block, row W15 of
+DELTAS.md and the campaign's state in CAMPAIGNS.md.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

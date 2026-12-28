@@ -1,0 +1,6 @@
+import { readFileSync } from 'node:fs';
+const K = '/tmp/claude-0/s/584917408965/scratchpad/wt/tip/engine/kernel/'; const L = await import(K + 'scripts4l.mjs'), D = await import(K + 'scripts4d.mjs');
+const P = JSON.parse(readFileSync('/tmp/claude-0/s/584917408965/scratchpad/tmp/s4s/time.json')), split = (x) => Array.from({ length: x.length / 9 }, (_, k) => [0, 1, 2].map((a) => x.slice(9 * k + 3 * a, 9 * k + 3 * a + 3)));
+const which = process.argv[2]; console.log(Object.keys(L).join(' ')); console.log(L.solved.toString().slice(0, 400)); console.log(L.load.toString().slice(0, 300));
+if (which === 'pair') { const X = await L.load(K + 'kernel_s4b.wasm'); X.b_basis(1); X.b_reach(1); for (let n = 0; n < 2; n++) { const t = process.cpuUsage().user; const r = D.solved(X, 'p', split(P.pairs[0])); console.log(JSON.stringify(r).slice(0, 300), (process.cpuUsage().user - t) / 1e6, 's'); } }
+if (which === 'third') { const X = await L.load(K + 'kernel_s4l.wasm'); const t = process.cpuUsage().user; const r = L.solved(X, 'third', split(P.thirds[0]).flat(2)); console.log(JSON.stringify(r).slice(0, 300), Array.from({ length: 7 }, (_, j) => X.b_level(j, 1)).join(' '), (process.cpuUsage().user - t) / 1e6, 's'); }

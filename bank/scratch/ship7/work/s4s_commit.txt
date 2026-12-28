@@ -1,0 +1,51 @@
+S4s: the arms' shared answer, solved in the kernel
+
+S4m lets one water's two arms answer the pull of all its neighbours at
+once, and every neighbour's own arms stand at rest while it does. In a
+crowd they do not. Each arm grows in its neighbours' pull, and a longer
+arm pulls harder. S4s solves by second order how the sixteen nearest
+pull a molecule's two arms with their own arms at rest and as long as
+they stand, by pairs and by triples, at 24 molecules of law 7's kept
+frames, each at two volumes (engine/kernel/kernel_s4s.wasm, 2,032,990
+bytes, by hand from S4m's fragments and src_s4s/). The water answers
+what the longer arms add too, half of what two waters would both count
+comes off, and the passes are carried to their end.
+
+Ice at 240 K and the liquid at 300 K read, in kJ/mol a molecule, with
+the error of the mean over 12 molecules:
+  the shared answer at its end         −0.261 ± 0.016, −0.155 ± 0.024
+  what the molecule's turning adds     −0.281 ± 0.009, −0.183 ± 0.017
+  what the neighbours' quiver adds     −0.036 ± 0.002, −0.024 ± 0.004
+One line for both phases lays the three and the level in the summed pull
+on the words of pairs and triples: −0.2483 kJ/mol a molecule, 0.5395 of
+the pairs' words, 1.6222 of the triples' words of two pulls and 1.5394
+of the triples' own.
+
+The gate reads 8 of 8, S4m's own bits on this module among them, and 13
+of 13 planted faults are caught. The referee's tests read 6 of 6. No bar
+moved. In this tree the module is built again by bits, its pins and
+S4m's are written again byte for byte, and the means, the line and law
+7's words are read again from the kept lines. The 3,792 solves are not
+solved again here, and the cost is not read here, for other work runs on
+this machine.
+
+The level's line stands on frames of the spread walk. It was read once
+on the classical walk's before that, and the brief and the results tell
+both. One first measurement misses the trial's: the turning adds −0.281
+in ice, where the trial had −0.240.
+
+What is not done. The one line leaves 0.061 kJ/mol a molecule between
+the two phases' levels, and no cause of it is read. No walk takes these
+words at this commit, and law 7's rows hold S4r's. What four waters add
+to the added pull past their triples is not solved.
+
+The results, the brief and the pins' shape differ from the line's text
+in words alone. The results now say what the errors of the level's
+second table are over, the frames for a mean and the molecules for a
+slope. The brief says that the tier is built. No number changes.
+
+The register's entry kernel.arms_shared, the CI block, row W6 of
+DELTAS.md and the campaign's state in CAMPAIGNS.md.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

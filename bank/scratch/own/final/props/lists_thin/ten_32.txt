@@ -1,0 +1,8 @@
+ten s260_1 260 120 10 --seed 7261 --from 40
+ten s260_2 260 120 11 --seed 7262 --from 40
+ten s260_3 260 120 12 --seed 7263 --from 40
+ten s260_4 260 120 13 --seed 7264 --from 40
+ten s260_5 260 120 14 --seed 7265 --from 40
+ten s260_6 260 120 15 --seed 7266 --from 40
+ten s260_7 260 120 16 --seed 7267 --from 40
+ten s260_8 260 120 17 --seed 7268 --from 40

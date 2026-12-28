@@ -1,0 +1,83 @@
+
+  // the words of the finding, and the shares that the table gives for them
+  const [pairs, two, own3, constant] = pick(text, /It takes ([\d.]+) of the pairs' words, ([\d.]+) of the triples' words of two pulls and ([\d.]+) of the triples' own, and −([\d.]+) kJ\/mol a molecule that acts on no place/, whose);
+  const share = (c, real) => 100 * Math.abs((bareNumber(c.value) / bareNumber(real.value)) - 1), WALKED = [260, 280, 300, 320, 340];
+  const [within, least, most] = pick(text, /\*\*The trial's liquid stands within about ([\d.]+)% of real water's density from (\d+) to (\d+) K\.\*\*/, whose);
+  const [hotOff] = pick(text, /At 360 K it is ([\d.]+)% too light/, whose), [iceOff] = pick(text, /\*\*Its ice at 240 K is ([\d.]+)% too light\.\*\*/, whose);
+  const [gap] = pick(text, /less than half of its gap of ([\d.]+)%/, whose), [thin] = pick(text, /from a thin slab alone is too high by some ([\d.]+)%/, whose);
+  const [weak] = pick(text, /Ice and liquid are bound some (\d+)% too weakly/, whose);
+  const [latticeOff, denseOff, denseError] = pick(text, /in ice the two laws' push agrees within ([\d.]+)% of the volume, and in the liquid law 7 would stand ([\d.]+) ± ([\d.]+)% less dense/, whose);
+  const [holdsLow, holdsHigh] = pick(table.get(HOLDS)[0], /^([\d,]+) to ([\d,]+)$/, `the row "${HOLDS}" of ${whose}`);
+  if (Number(least) !== WALKED[0] || Number(most) !== WALKED.at(-1) || !WALKED.every((k) => share(liquid(k).trial, liquid(k).real).toFixed(1) <= within)) {
+    throw new Error(`${whose} says ${within}% from ${least} to ${most} K, and a row of its table stands further off`);
+  }
+  for (const [what, printed, value] of [["the liquid at 360 K", hotOff, share(liquid(360).trial, liquid(360).real)], ["the trial's ice", iceOff, share(ice.trial, ice.real)],
+    ["law 7's ice", gap, share(ice.seven, ice.real)], ["a thin slab of ice", thin, share(iceOf(600).trial, ice.trial)]]) agree(`${what}, in %`, value, printed);
+  if (!(share(ice.trial, ice.seven) < Number(gap) / 2)) throw new Error(`${whose} says that the trial closes less than half of the gap, and its table does not`);
+
+  // where the logs of some slabs stand: a place a commit, with the walks' folders and names
+  const logsOf = (sets) => [...runs].map(([n, r]) => [n, r, sets.filter((s) => s.startsWith(`${n} `)).map((s) => s.split(" ")[1])]).filter(([, , at]) => at.length)
+    .map(([, r, at]) => ({ role: "mentions", ref: { place: { repo: REPO, commit: r.commit, path: LOGS, at: [...new Set(at)].join(", ") } }, how: `the walks' logs, on the branch ${r.branch}` }));
+  const run = [file("run", res, "the table beside law 7 and real water"), file("run", reading, "this maker's own reading of the logs at their commits"),
+    file("run", kernel("walk5g.mjs"), "the walk's program, and its reader of the logs")];
+  const stands = [own("control", "spread.bits", "the module of law 7's walks beside its referee"), own("rests_on", "spread.walk", "the walk"), own("rests_on", "fine.fit", "law 7, whose words of the arms the trial changes"),
+    own("mentions", "shared.line", "the line that takes the trial's place in the next law")];
+  const slabsOf = (f) => SLABS.filter(f).flatMap((s) => s.slice(5)), icesOf = ICES.map((s) => s[3]);
+  const LAW = `The law takes ${pairs} of law 7's words of the pairs' arms, ${two} of the triples' words of two pulls, ${own3} of the triples' own and −${constant} kJ/mol a molecule, as a program on trial read them. ` +
+    "S4s's own line differs from these and takes their place in the next law.";
+  const WALK = "The walks are the spread walk's, by coins at a step of 5 fs, of rigid molecules in slabs with two free faces. No module of this tree holds the trial's record, and the logs stand on the branches of the runs.";
+  const AGAIN = "walk5g.mjs's own reader, run again on the logs at the named commits, gives another number, or further walks of this law read one off by three of these errors.";
+  const UNHELD = "No commit named here holds that reading.";
+  const REFERENCE = "Real water's numbers are of its reference equations at 1 atm.";
+  const each = (a, f) => list(a.map(f)), OTHERS = WALKED.filter((k) => k !== 300), PULLS = [260, 280, 300, 320, 360];
+
+  statement("trial.liquid", { found, about: "the density of the liquid of law 7 with a trial's words of the arms, beside law 7's and real water's",
+    says: `Law 7 with a trial's words of the arms holds its liquid within about ${within}% of real water's density from ${least} to ${most} K. At 300 K it reads ${liquid(300).trial.said} g/cm³, ` +
+      `where law 7 reads ${liquid(300).seven.said} and real water has ${liquid(300).real.said}.`,
+    when: `${LAW} ${WALK} A slab has 600 molecules, and four walks stand behind a temperature, twelve at 300 K and eight of law 7. ${REFERENCE} The trial's slabs read ` +
+      `${each(OTHERS, (k) => liquid(k).trial.said)} g/cm³ at ${each(OTHERS, String)} K, where real water has ${each(OTHERS, (k) => liquid(k).real.said)}. A slab of 1,200 at 300 K reads ${thick.trial.said}, and law 7's reads ` +
+      `${thick.seven.said}. At 360 K the trial's liquid is ${hotOff}% too light, ${liquid(360).trial.said} beside ${liquid(360).real.said}. The results tell that a part of this density cancels: beside frames of a published law of many ` +
+      `bodies, law 7 with its arms as classical points stands ${denseOff} ± ${denseError}% less dense. ${UNHELD}`,
+    grounds: [...run, ...logsOf(slabsOf(([law, , kelvin]) => law === "trial" ? kelvin !== 360 || true : true)), ...stands],
+    wrong_if: AGAIN,
+    numbers: [...WALKED.flatMap((k) => [num(`the trial's liquid at ${k} K`, liquid(k).trial.value, "g/cm³"), num(`its error at ${k} K`, liquid(k).trial.error, "g/cm³"), num(`real water at ${k} K`, liquid(k).real.value, "g/cm³")]),
+      num("law 7's liquid at 300 K", liquid(300).seven.value, "g/cm³"), num("the error of law 7's", liquid(300).seven.error, "g/cm³")],
+    native: { id: "TRIAL_WALKS_RESULTS.md, the table", label: "the trial's liquid" },
+    use: { f12: ["test", "The density of the cube's own liquid at five temperatures, with new words of the arms and with its nuclei's spread, beside real water's."] } });
+
+  statement("trial.ice", { found, about: "the density of the ice of law 7 with a trial's words of the arms at 240 K, beside law 7's and real ice's, and what a slab's faces do to it",
+    says: `Law 7 with a trial's words of the arms holds its ice at 240 K at ${ice.trial.said} g/cm³ where nothing pushes on it and no face stands, ${iceOff}% lighter than real ice's ${ice.real.said}. Law 7's own ice reads ` +
+      `${ice.seven.said} there, so the trial closes less than half of a gap of ${gap}%. The free faces of a slab press its ice: 600 waters read ${iceOf(600).trial.said}.`,
+    when: `${LAW} ${WALK} The ice is walked at two sides of its box, two walks each, and read where nothing pushes on them, with its errors over blocks of 10 ps. A slab of 1,200 waters reads ${iceOf("1,200").trial.said} g/cm³, and ` +
+      `no faces is twice the thick slab less the thin one. Law 7's two slabs read ${iceOf(600).seven.said} and ${iceOf("1,200").seven.said}. At 200 and at 260 K thin slabs alone are walked, and their rows hold the faces' press. Real ice is ` +
+      `of the equation of Feistel and Wagner, 2006. The results tell that the gap is not in the law at rest: beside frames of a published law of many bodies the two laws' push on ice agrees within ${latticeOff}% of the volume. ${UNHELD}`,
+    grounds: [...run, ...logsOf(icesOf), ...stands],
+    wrong_if: AGAIN,
+    numbers: [["the trial's ice, no faces", ice.trial], ["law 7's ice, no faces", ice.seven], ["the trial's ice, 1,200 waters", iceOf("1,200").trial], ["the trial's ice, 600 waters", iceOf(600).trial],
+      ["law 7's ice, 1,200 waters", iceOf("1,200").seven], ["law 7's ice, 600 waters", iceOf(600).seven]].flatMap(([name, c]) => [num(name, c.value, "g/cm³"), num(`the error of ${name}`, c.error, "g/cm³")])
+      .concat(num("real ice at 240 K", ice.real.value, "g/cm³")),
+    native: { id: "TRIAL_WALKS_RESULTS.md, the table", label: "the trial's ice" },
+    use: { f12: ["limit", "How far the cube's own ice stands off with its nuclei's spread held, and how much of that a thin slab hides."] } });
+
+  statement("trial.misses", { found, about: "what the liquid of law 7 with a trial's words of the arms does not match in real water: its binding, its heat capacity and the pull of its faces",
+    says: `Law 7 with a trial's words of the arms holds its liquid too weakly. A molecule leaves it at 300 K for ${leaving(300).trial.said} kJ/mol, where real water asks ${leaving(300).real.said}. From 300 to 360 K it takes ` +
+      `${holds.trial.said} J/(kg K), where real water takes ${holdsLow} to ${holdsHigh}. At 340 K its face pulls by ${pull(340).trial.said} mN/m, where real water's pulls by ${pull(340).real.said}.`,
+    when: `${LAW} ${WALK} ${REFERENCE} The heats are taken to no faces, twice a slab of 1,200 molecules less one of 600, and the trial's constant stands in the heats of leaving. At 360 K a molecule leaves for ${leaving(360).trial.said} kJ/mol, ` +
+      `beside ${leaving(360).real.said}. The slab of 1,200 at 360 K still grows denser when its 60 ps end, and that heat and the heat capacity stand on it. Law 7's liquid asks ${leaving(300).seven.said} kJ/mol at 300 K. At ` +
+      `${each(PULLS, String)} K the trial's faces pull by ${each(PULLS, (k) => pull(k).trial.said)} mN/m, and real water's by ${each(PULLS, (k) => pull(k).real.said)}. The results tell the ice as bound some ${weak}% too weakly too, and no ` +
+      "row of theirs holds that number. The flows, the densest point near 4 °C, the critical point and the melting place are not walked under this law.",
+    grounds: [...run, ...logsOf(slabsOf(() => true)), ...stands],
+    wrong_if: AGAIN,
+    numbers: [["the heat of leaving at 300 K", leaving(300), "kJ/mol"], ["the heat of leaving at 360 K", leaving(360), "kJ/mol"], ...[340, ...PULLS].sort((a, b) => a - b).map((k) => [`the pull of a face at ${k} K`, pull(k), "mN/m"])]
+      .flatMap(([name, r, unit]) => [num(name, r.trial.value, unit), num(`the error of ${name}`, r.trial.error, unit), num(`${name}, real water`, r.real.value, unit)])
+      .concat([num("the heat capacity from 300 to 360 K", bareNumber(holds.trial.value), "J/(kg K)"), num("the error of the heat capacity", holds.trial.error, "J/(kg K)"),
+        num("the heat capacity, real water, the least", bareNumber(holdsLow), "J/(kg K)"), num("the heat capacity, real water, the most", bareNumber(holdsHigh), "J/(kg K)")]),
+    native: { id: "TRIAL_WALKS_RESULTS.md, what is missed", label: "the binding, the heat and the faces" },
+    use: { f12: ["limit", "What the next law of the cube's water has to win past its density: the binding, the heat capacity and the pull of hot water's faces."] } });
+
+  link("fine.liquid", "led_to", "trial.liquid", "Law 7's liquid is walked there with classical nuclei at one temperature, and here with their spread at two and with other words of the arms at six.", "trial");
+  link("fine.ice", "led_to", "trial.ice", "Law 7's ice is walked there with classical nuclei, and here with their spread and with other words of the arms.", "trial");
+  link("counted.ring_owed", "led_to", "trial.ice", "The question asks how dense law 7's ice is when its structure gives way to its nuclei's motion. The spread walk reads it, and no ring.", "trial");
+  link("trial.misses", "qualifies", "trial.liquid", "The law whose liquid stands near real water's density holds it too weakly at the same temperatures.", "trial");
+}
+

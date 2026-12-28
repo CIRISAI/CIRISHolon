@@ -1,0 +1,13 @@
+the constant, and the numbers of the pairs' words, the triples' of two pulls, their own
+  the line           -0.2483 kJ/mol, 0.5395, 1.6222, 1.5394
+  the level          -0.0936 kJ/mol, 0.7124, 1.5110, 1.2126
+  the shared answer  -0.0338 kJ/mol, -0.0927, 0.0612, 0.1783
+  the turning        -0.1122 kJ/mol, -0.0654, 0.0427, 0.1238
+  the spread         -0.0087 kJ/mol, -0.0148, 0.0074, 0.0246
+left by the line at the 48 places
+  the shared answer                  0.0335 kJ/mol rms; the means ice240 0.0060, liq300 -0.0060
+  the turning                        0.0255 kJ/mol rms; the means ice240 -0.0080, liq300 0.0080
+  the two, with the spread           0.0519 kJ/mol rms; the means ice240 -0.0001, liq300 0.0001
+  all with the level                 0.2263 kJ/mol rms; the means ice240 -0.0467, liq300 -0.0107
+  of the level's own list, 1824 rows: 0.1863 kJ/mol rms; the means ice240 0.0281, liq300 -0.0312
+  of the classical walk's, on which it does not stand, 1248 rows: 0.1920 kJ/mol rms; the means ice240 -0.0078, liq300 -0.0468

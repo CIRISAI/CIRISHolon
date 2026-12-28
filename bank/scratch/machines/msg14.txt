@@ -1,0 +1,9 @@
+water runs: twins of three waters past second order, and the arms
+
+The next list of solves by the kernel's own modules. Twins of three
+waters with their arms moved, by second order in the three's functions;
+100 twins by CCSD(T) in the three's functions; and what the arms of 36
+close pairs answer on the way to the limit of the pair's space.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

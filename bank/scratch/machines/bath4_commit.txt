@@ -1,0 +1,9 @@
+Water runs: the start of line bath four (machine 32)
+
+The spread walk's kept baths, the fourth edition: the draw stands in
+the middle of the move. The line starts at the interim edition 3b of
+claude/water-runs-15 and takes the note BATHS2.md for its task. No
+file of the tier changes here.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

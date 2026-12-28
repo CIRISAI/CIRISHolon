@@ -1,0 +1,8 @@
+least place of the lone water past the rest arm, bohr and rad [-0.0169 -0.0169  0.0134] classical mean [-0.0132 -0.0132  0.0152] spread [0.0423 0.0423 0.0771]
+100 frames, sd ln V 0.0157, bulk stiffness kT/(V var) 2.19 GPa
+classical arms, free energy    mean -0.3991 a molecule; slope in ln V -0.261 +- 0.323; first-order shift of ln V 0.0067 +- 0.0082; sd of the box 12.89
+quantum arms, level            mean -2.4167 a molecule; slope in ln V 0.156 +- 0.422; first-order shift of ln V -0.0040 +- 0.0108; sd of the box 19.64
+quantum less classical         mean -2.0176 a molecule; slope in ln V 0.416 +- 0.309; first-order shift of ln V -0.0106 +- 0.0079; sd of the box 11.84
+linear, at the places          mean -1.5324 a molecule; slope in ln V -1.310 +- 1.091; first-order shift of ln V 0.0334 +- 0.0278; sd of the box 46.32
+curves, at the places          mean 0.0295 a molecule; slope in ln V 0.130 +- 0.055; first-order shift of ln V -0.0033 +- 0.0014; sd of the box 3.00
+mean pull [-27.   -27.02  -9.54 -32.54 -32.6   28.5 ]

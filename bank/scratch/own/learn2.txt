@@ -1,0 +1,13 @@
+  arms slope sum   ridge 0.01   size 2.533 1.499 0.687 0.371 0.272 0.186 0.087 | left out 0.174 0.132 0.085 0.064 0.031 0.016 0.006
+  angle slope      ridge 0.01   size 1.260 0.857 0.534 0.353 0.252 0.144 0.069 | left out 0.371 0.307 0.195 0.125 0.070 0.042 0.020
+  arms curve sum   ridge 0.03   size 4.427 2.611 1.173 0.628 0.452 0.305 0.139 | left out 0.380 0.282 0.180 0.114 0.066 0.033 0.015
+  angle curve      ridge 0.1    size 1.835 1.027 0.525 0.267 0.180 0.124 0.051 | left out 0.398 0.280 0.183 0.107 0.062 0.036 0.020
+  arms slope diff  ridge 0.03   size 2.488 1.478 0.709 0.370 0.262 0.174 0.080 | left out 0.350 0.277 0.160 0.152 0.091 0.043 0.022
+  arms curve diff  ridge 0.001  size 4.153 2.481 1.169 0.633 0.445 0.299 0.137 | left out 0.569 0.403 0.274 0.215 0.108 0.043 0.019
+S4m                    arms 0.445 0.279 0.231 0.132 0.130 0.065 0.031 | angle 0.452 0.367 0.338 0.213 0.117 0.049 0.018
+   ice    113 draws: missed -0.401 +- 0.103 kJ/mol a molecule, slope 1.35 +- 0.40
+   liquid 116 draws: missed -0.163 +- 0.135 kJ/mol a molecule, slope 0.46 +- 0.45
+formed anew, left out  arms 0.380 0.257 0.185 0.149 0.098 0.049 0.023 | angle 0.344 0.278 0.213 0.144 0.053 0.049 0.018
+   ice    113 draws: missed -0.274 +- 0.101 kJ/mol a molecule, slope 0.69 +- 0.36
+   liquid 116 draws: missed -0.064 +- 0.120 kJ/mol a molecule, slope 0.05 +- 0.40
+30 s, 2859 rows

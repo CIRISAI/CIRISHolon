@@ -1,0 +1,7 @@
+Water runs: the start of the fours at second order (machines 42 and 43)
+
+The places of 840 bonded fours of ice and of the liquid, to be solved at three
+volumes. No module of the tree takes a number from here.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

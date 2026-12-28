@@ -31,7 +31,7 @@ sha256 is `law.json`'s. No file of an earlier tier changes but `spread5g.rs`.
 
 ## 2. The CI block, a draft
 
-The gate's whole run is 12 minutes on a quiet machine, so the block chooses its lines by `--only`: 1 min 48 s.
+The gate's whole run is 13 minutes on a quiet machine, so the block chooses its lines by `--only`: 1 min 48 s.
 
 ```
 # S5e (2026-12-28, build mode; kernel/briefs/KEPT.md): the kept sheet. The spread walk's fourth edition keeps 17 words

@@ -58,8 +58,8 @@ each in its own spring, 240 K, a step of 1 fs, 5 ps unread and 40 ps read.
 | N7 the energies | no box hands its energy to the builder; the columns do at six temperatures | 0 of 37; 6 of 6 | met |
 | N8 the errors | the factor by hand from planted pushes, never under 1 | 2.24 and 1 | met |
 
-One whole run in a single call on a quiet machine is green, 12 minutes: S6's full box reads 82.8 ± 8.5 and 88.6 ± 8.3 MPa
-there, and S8 73.1 against 39.4 ms, 1.86. The table's readings of those two lines are of an earlier run in parts.
+One whole run in a single call on a quiet machine is green, 13 minutes: S6's full box reads 82.8 ± 8.5 and 88.6 ± 8.3 MPa
+there, and S8 86.3 against 43.5 ms, 1.98. The table's readings of those two lines are of an earlier run in parts.
 
 ## 3. The planted faults
 

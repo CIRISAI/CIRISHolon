@@ -88,7 +88,7 @@ is cut. Ten machines of four processors end as soon as sixteen.
 
 `node gate5e.mjs`, from `engine/kernel`; `PATH` holds `wasm-tools`. The referee's own test is `cargo test --release -p
 holon-kernel-ref --test kernel5e_ref`, 4 of 4. Every line below is met, in one whole run in a single call on a quiet
-machine, 12 minutes.
+machine, 13 minutes.
 
 | test | bar | reading |
 |---|---|---|
@@ -103,7 +103,7 @@ machine, 12 minutes.
 | S6 the book | the fork's bits; two gauges within three joint errors | equal; 82.8 ± 8.5 and 88.6 ± 8.3 MPa |
 | S7 the widths | within 0.01 of 1 on the springs' scene | 1.00000 |
 | H1 a refusal | a slab under one width for all is refused | refused |
-| S8 the cost | at most 2.2 of a step of S5s | 73.1 against 39.4 ms, 1.86 |
+| S8 the cost | at most 2.2 of a step of S5s | 86.3 against 43.5 ms, 1.98 |
 | N1 the record | another law's record: its digest, and 40 steps by bits | equal; 13,654 bytes move |
 | N2 a refusal | another law, edition or scale | refused, each |
 | N3 the shares | every unit in one share | 59 units, by 1 to 13 machines |
@@ -113,7 +113,7 @@ machine, 12 minutes.
 | N7 the energies | no box hands its energy to the builder; the columns do at six temperatures | 0 of 37; 6 of 6 |
 | N8 the errors | the factor by hand from planted pushes, never under 1 | 2.24 and 1 |
 
-N7 and N8 came after that run and are green by themselves. S6's box is 4 ps at a travel's rate of 10 a ps. An earlier
+S6's box is 4 ps at a travel's rate of 10 a ps. An earlier
 run of the line read 112.8 ± 8.8 and 112.3 ± 5.2 MPa there. So the two gauges agree in each run, and the runs part by
 more than their errors. What that rate does stands below.
 

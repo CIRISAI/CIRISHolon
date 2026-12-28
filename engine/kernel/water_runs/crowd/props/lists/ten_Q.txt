@@ -1,0 +1,4 @@
+ten t240_5 240 400 10 --count 1200 --seed 7525 --from 200
+ten t240_6 240 400 11 --count 1200 --seed 7526 --from 200
+ten t240_7 240 400 12 --count 1200 --seed 7527 --from 200
+ten t240_8 240 400 13 --count 1200 --seed 7528 --from 200

@@ -1,0 +1,4 @@
+nine t300_1 300 110 10 --count 1200 --seed 6201 --from 40
+nine t300_2 300 110 11 --count 1200 --seed 6202 --from 40
+nine t300_3 300 110 12 --count 1200 --seed 6203 --from 40
+nine t300_4 300 110 13 --count 1200 --seed 6204 --from 40

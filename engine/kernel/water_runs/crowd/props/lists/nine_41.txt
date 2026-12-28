@@ -1,0 +1,12 @@
+nine i240w2220_1 240 60 10 --ice --side 22.20 --seed 6011 --from 10
+nine i240w2220_2 240 60 11 --ice --side 22.20 --seed 6012 --from 10
+nine i240w2235_1 240 60 12 --ice --side 22.35 --seed 6013 --from 10
+nine i240w2235_2 240 60 13 --ice --side 22.35 --seed 6014 --from 10
+nine i200w2212_1 200 60 10 --ice --side 22.12 --seed 6021 --from 10
+nine i200w2212_2 200 60 11 --ice --side 22.12 --seed 6022 --from 10
+nine i200w2230_1 200 60 12 --ice --side 22.30 --seed 6023 --from 10
+nine i200w2230_2 200 60 13 --ice --side 22.30 --seed 6024 --from 10
+nine i260w2220_1 260 60 10 --ice --side 22.20 --seed 6031 --from 10
+nine i260w2220_2 260 60 11 --ice --side 22.20 --seed 6032 --from 10
+nine i260w2240_1 260 60 12 --ice --side 22.40 --seed 6033 --from 10
+nine i260w2240_2 260 60 13 --ice --side 22.40 --seed 6034 --from 10

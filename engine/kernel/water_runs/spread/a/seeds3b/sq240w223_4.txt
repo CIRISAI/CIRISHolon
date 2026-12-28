@@ -1,0 +1,6 @@
+600 waters, law 6 of map5g.json on kernel_s5g.wasm, spread, 240 K, side 22.3, 5.0 fs, coins, seed 1004, widths 0.000908 0.02083 0.00776 0.01161, four baths held over 1 ps, the baths' noise 10 and 40 a ps, the gap every 20 steps, the density by its cells
+   2.5 ps  0.9240 g/cm3  -54.546 kJ/mol  250.3 K  places at 246.6 K  heats 238.4 249.1 241.3 244.6 K  gap 3.8640 kJ/mol  widths 0.0301 0.1443 0.0881 0.1077  springs 0.4533 kJ/mol  push 3 MPa  36 s
+   5.0 ps  0.9196 g/cm3  -54.672 kJ/mol  248.7 K  places at 245.1 K  heats 239.7 239.8 239.7 239.9 K  gap 3.8237 kJ/mol  widths 0.0301 0.1443 0.0881 0.1077  springs 0.4533 kJ/mol  push -46 MPa  57 s
+   7.5 ps  0.9203 g/cm3  -54.761 kJ/mol  249.8 K  places at 246.1 K  heats 240.6 241.9 239.9 239.6 K  gap 3.8552 kJ/mol  widths 0.0301 0.1443 0.0881 0.1077  springs 0.4533 kJ/mol  push -54 MPa  75 s
+  10.0 ps  0.9239 g/cm3  -54.849 kJ/mol  249.3 K  places at 245.2 K  heats 240.3 238.5 240.9 239.7 K  gap 3.8675 kJ/mol  widths 0.0301 0.1443 0.0881 0.1077  springs 0.4533 kJ/mol  push -31 MPa  96 s
+  12.5 ps  0.9190 g/cm3  -54.838 kJ/mol  249.4 K  places at 245.6 K  heats 240.1 240.3 238.5 240.9 K  gap 3.8660 kJ/mol  widths 0.0301 0.1443 0.0881 0.1077  springs 0.4533 kJ/mol  push -52 MPa  114 s

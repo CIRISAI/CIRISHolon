@@ -184,7 +184,7 @@ const readings = { law: `the law ${FOLDER.digest} on the module ${(sha ?? '').sl
   R2: (R.es ?? []).map((q) => ({ T: q.t, e: [q.mean, q.err] })).filter(under),
   W4: { share, rows: W4rows.filter(under) }, R7: [melt[0], melt[1]],
   flow, flow_from: 'the units R5, R4 and W3 of this pass: walks of this law with no spread',
-  region: { Tmin: 225, Tmax: 750, pmax: 100, ...P.region }, melting_by: melt[2], edition: FOLDER.edition, digest: FOLDER.digest };
+  region: { Tmin: 200, Tmax: 750, pmax: 100, ...P.region }, melting_by: melt[2], edition: FOLDER.edition, digest: FOLDER.digest };
 if (free.T !== null) readings.ice_over = free.rows.map((r) => ({ T: r.t, d: r.d, err: r.err }));
 fs.mkdirSync(OUT, { recursive: true });
 if (!R.el) missing.push('R3'); if (!R.es) missing.push('R2');
@@ -210,11 +210,11 @@ if (missing.length) { console.log(`readings5e: no readings yet, none of ${missin
 // error, and a conductivity of the wrong sign: there a stand-in of its own takes the place, and is told
 const gone = [];
 const sound = (v, at) => {
-  if (Array.isArray(v) && v.length === 2 && v.every((x) => typeof x === 'number')) {
+  if (Array.isArray(v) && v.length === 2 && v.every((x) => x === null || typeof x === 'number') && v.some((x) => x !== null)) {
     const flow_ = at.startsWith('flow.');
-    if (Number.isFinite(v[0]) && Number.isFinite(v[1]) && !(flow_ && v[0] <= 0)) return v;
+    if (Number.isFinite(v[0]) && v[1] > 0 && Number.isFinite(v[1]) && !(flow_ && v[0] <= 0)) return v;
     gone.push(at);
-    return flow_ && !(v[0] > 0) ? [1.0, 0.5] : [v[0], 0.05 * Math.abs(v[0])];
+    return flow_ && !(v[0] > 0) ? [1.0, 0.5] : [v[0], 0.02 * Math.abs(v[0])];
   }
   if (Array.isArray(v)) return v.map((x, i) => sound(x, `${at}${i}.`));
   if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sound(x, `${at}${k}.`)]));
@@ -222,8 +222,13 @@ const sound = (v, at) => {
   return v;
 };
 const whole = sound(readings, '');
+// a trial's block of 2 ps scatters by some 30 MPa, 0.5 kJ/mol and 3% of a density, and three blocks do not say so:
+// its errors are held to these at the least, or no function passes by its places
+if (TRIAL) for (const q of [...whole.W1, ...whole.W2, ...whole.R3]) for (const [k, least] of [['p', 30.0], ['e', 0.5], ['rho', 0.03], ['rhoL', 0.03]]) {
+  if (q[k]) q[k][1] = Math.max(q[k][1], k.startsWith('rho') ? least * q[k][0] : least);
+}
 if (gone.length && !TRIAL) { console.log(`readings5e: no readings, no number stands at ${gone.join(' ')}`); process.exit(2); }
-if (gone.length) console.log(`readings5e: the trial's spans give no error or no value at ${gone.length} places, and a stand-in stands there: ${gone.slice(0, 6).join(' ')} ...`);
+if (gone.length) console.log(`readings5e: the trial's spans give no error or no value at ${gone.length} places, and a stand-in stands there; no error stands under 30 MPa, 0.5 kJ/mol, 3% of a density`);
 fs.writeFileSync(join(OUT, 'readings.json'), `${JSON.stringify(whole, null, 1)}\n`);
 console.log(`readings5e: ${join(OUT, 'readings.json')}; the sheet: cargo run --release -p holon-kernel-ref --example `
   + `sheet5v -- ${join(OUT, 'readings.json')} --out ${OUT}`);

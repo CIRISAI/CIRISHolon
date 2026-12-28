@@ -7,17 +7,27 @@
 //   a box whose density lies, at its temperature, between the sheet's own steam and liquid by more than a tenth of
 //   the way on both sides: it may have stood in two phases;
 //   the ice's temperatures at or over the sheet's melting, which the readings leave out, and fewer than two under it.
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { Water } from './cube5.mjs';
-import { SHEET } from './pass5e.mjs';
+import { SHEET, folderOf } from './pass5e.mjs';
 
 const dir = resolve(process.argv[2] ?? join(SHEET, 'pass')), out = join(dir, 'out'), fx = (x, k = 1) => (Number.isFinite(x) ? x.toFixed(k) : 'none');
-const own = JSON.parse(readFileSync(join(out, 'sheet5v.json'), 'utf8')), P = JSON.parse(readFileSync(join(SHEET, 'places5e.json'), 'utf8'));
+const told = [], own = JSON.parse(readFileSync(join(out, 'sheet5v.json'), 'utf8')), P = JSON.parse(readFileSync(join(SHEET, 'places5e.json'), 'utf8'));
+// the page asks for the liquid's density at 300 K, which the builder gives where the fluid takes its wider form. A real
+// pass without it ends here, and finish.sh asks the builder for that form. A trial's loose readings hold no wider form:
+// there the number is read off the sheet, with the error of the liquid at the triple point, and it is told
+const AT300 = 'liquid at 300 K and 1 atm: density';
+if (!Number.isFinite(own.numbers[AT300]?.value)) {
+  if ((folderOf(dir)?.scale ?? 1) === 1) { console.log(`sheet5e: the sheet has no ${AT300}`); process.exit(3); }
+  own.numbers[AT300] = { value: Water.of('own', out).at(300.0, 101325.0).rho / 1000, error: own.numbers['liquid at the triple point'].error, unit: 'g/cm3', draws: 0 };
+  writeFileSync(join(out, 'sheet5v.json'), `${JSON.stringify(own, null, 1)}\n`);
+  told.push(`a trial's fluid is the narrow form: its ${AT300}, ${fx(own.numbers[AT300].value, 4)} g/cm3, is read off the sheet`);
+}
 // the second virial handed is the own widths' of the unit B: the classical one, handed with a spread pass, ends this host
 const R = JSON.parse(readFileSync(join(out, 'readings.json'), 'utf8')), drawn = JSON.parse(readFileSync(join(dir, 'B.json'), 'utf8')).rows;
 for (const q of R.B) if (q.B[0] !== drawn.find((r) => r.T === q.T)?.B[0]) { console.log(`sheet5e: the second virial at ${q.T} K is not the own widths' of the unit B`); process.exit(1); }
-const num = (k) => own.numbers[k]?.value, told = [];
+const num = (k) => own.numbers[k]?.value;
 for (const k of ['ice melts at 1 atm', 'the liquid boils at 1 atm', 'critical temperature', 'critical pressure', 'critical density', 'heat of melting']) {
   const q = own.numbers[k];
   if (q) console.log(`${k}: ${fx(q.value, 3)} ± ${fx(q.error, 3)} ${q.unit}`);

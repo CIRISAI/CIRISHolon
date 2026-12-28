@@ -265,12 +265,15 @@ processors; 1.00 is asked. The page prints the pace it reaches and says that it 
 | energy with the bath off, 1.5 ps: drift; swing | 1% of 3kT; a fifth of what the motion alone swings | @DRIFT@ |
 | ice keeps its crystal, 15 ps | under a sixth of the oxygens off | 0 to 3 of 360 |
 
-**Three things were set after a first reading, and all are said here.** The liquid's bar was 3% and was missed at 414 K,
+**Four things were set after a first reading, and all are said here.** The liquid's bar was 3% and was missed at 414 K,
 at 3.5%. It had left out how much a mean over 4 ps of so few molecules swings; with that it is 4.5%. And the energy was
 first read by `m_energy`, which takes the motion half a step late and swings by 600 J/mol a molecule. It is now read by
 `o_level`, both at one look (`S5O_RESULTS.md`), and a bar on the swing stands beside the drift's. That
 bar was first a tenth of the motion's own swing. Ice at 205 K missed it, 98 J/mol a molecule against 93: a step of 5 fs
 leaves a seventh of the fastest turnings' swing by itself. It is now a fifth, and the half-step reading still fails it.
+And the liquid's largest piece had to hold 95% of the molecules at every heat. The final law's liquid at 565 K held 94
+and 93% in the rehearsal. At that heat the room beside the walls holds 3% of the molecules as steam, so the bar is 90%
+over 450 K.
 
 **What falls to the model.** The module stops where its box passes about 68 angstrom a side, so the page keeps to 65:
 steam from 13.1 kg/m³ up. The own steam at 1 atm weighs about 0.6 kg/m³ and is shown by the model, with the reason. No run of

@@ -279,6 +279,9 @@ travel, and the waits were the classical pass's, which drags on nothing. At 0.35
   take the pass's ten boxes' place all together, where fewer of their rows miss the test and their push's mean square is
   the lower; else the pass's ten stay, all of them. A row is never replaced alone. The first sheet is formed of the pass
   as it stands, its misses told.
+- **What the rule gave.** Over the same 23 rows the ten at 1 a ps miss in 3 and the push's mean square is 1.91; the ten
+  at 0.1 miss in none, 0.39. They took the place, every box is drawn at 0.1 (`SLOW`), and the second sheet is formed of
+  them. The first ten are kept in `dense/at1`. The slabs and the columns stay at 1.
 - **The columns** have no walls to compare. At each temperature the tall ones' density inside is the short ones' within
   0.02 g/cm3. `finish.sh` runs the whole test and prints its misses; the drift of the units L is told beside them.
 - **A box's energy.** It is over all the box's molecules, and those at the two walls lack neighbours: at 300 K it stands

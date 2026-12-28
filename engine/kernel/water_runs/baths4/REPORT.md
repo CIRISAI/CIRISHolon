@@ -56,11 +56,31 @@ hot, read from 10 ps. Four seeds have their error by the walks, and one seed by 
 - Seeds 1002 to 1004 were walked after seed 1001 was read. Seed 1001 alone misses the energy's bar by more.
 - The energy holds still under the step and the rates: -54.991, -54.990 and -54.965 kJ/mol. Edition 3 read -55.436,
   -55.318 and -55.812 there.
-- The level stands 0.091 kJ/mol under the bar's centre, the trial host's -54.896 ± 0.018, which is one walk over 6 to
-  35 ps. These four seeds read -54.984 over 5 to 35 ps, so the window is not the cause. The cause is not known. More
-  seeds of the trial's host read whether its one walk stands high.
+- The level stands 0.091 kJ/mol under the bar's centre, which is one walk of the trial's host over 6 to 35 ps. The next
+  part reads that centre again.
 - T4 of the gate holds the same walks to its older bar, -55.03 ± 0.05 kJ/mol, and meets it. `BATHS2.md` states N3's
   bar again and says nothing of T4's. Which of the two the control is held to is the leading session's.
+
+### The bar's centre, read again by the trial's host
+
+By the leading session's word after the miss: four walks of `trial/spread_ice.mjs`, seeds 11 to 14, side 22.0 A, 5 fs,
+true moments, 5 and 10 a ps, its own Gaussian noise, 60 ps past 10. `count7.wasm` is built as `WALKS.md` says, sha256
+`05f5b9df…`. The logs are in `trial/` beside this file.
+
+| walk | density, g/cm3 | energy, kJ/mol | push, MPa |
+|---|---|---|---|
+| the trial's host, seed 11 | 0.9306 | -55.039 | +70 |
+| seed 12 | 0.9312 | -54.989 | +81 |
+| seed 13 | 0.9305 | -54.974 | +55 |
+| seed 14 | 0.9306 | -54.905 | +53 |
+| **the trial's host, four seeds** | 0.9307 ± 0.0002 | -54.977 ± 0.028 | +65 ± 7 |
+| **the fourth edition, four seeds** | 0.9311 ± 0.0004 | -54.991 ± 0.017 | +63 ± 5 |
+| apart, in joint errors | 0.8 | 0.4 | 0.3 |
+
+- The two walks agree in all three within one joint error. They share the law's pass and the slab's start. The step's
+  text, the turning, the noise's kind and the rates are each host's own.
+- A walk of the host scatters by 0.056 kJ/mol, so the bar's centre of -54.896 was one walk's luck. The miss of N3's bar
+  stays in the table as it was read, and the bar is not moved.
 
 ## Choices made in the build, each for the leading session to overrule
 

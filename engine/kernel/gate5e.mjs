@@ -143,7 +143,7 @@ function fork() {
   say(same.every(Boolean), 'S4g the fork', `with widths given, with the molecules' own, and with baths that draw noise, 40 steps: the places, the `
     + `pushes and the energies are kernel_s5g.wasm's by bits (${same.join(', ')})`);
 }
-// a unit under --spread zero writes the file of the unit with no spread, but for its calls
+// a unit under --spread zero writes the file of the unit with no spread, but for its calls and the walk's name
 const unit = (name, out, extra) => new Promise((ok) => {
   const p = spawn(process.execPath, [join(here, 'press5v.mjs'), name, '--module', PASS, '--law', ROW5E, '--row',
     join(SHEET, 'pass'), '--places', PLACES, '--out', out, ...extra], { stdio: ['ignore', 'pipe', 'pipe'] });
@@ -156,12 +156,12 @@ async function zeroUnit() {
     '--spread', w])));
   const strip = (r) => {
     if (r.code !== 0) return `ended with ${r.code}: ${r.text.slice(-200)}`;
-    const { calls, ops_fnv, kept, ...rest } = JSON.parse(fs.readFileSync(r.file, 'utf8'));
+    const { calls, ops_fnv, kept, walk, ...rest } = JSON.parse(fs.readFileSync(r.file, 'utf8'));
     return JSON.stringify(rest);
   };
   const [a, b] = [strip(z), strip(o)];
   say(a === b && !a.startsWith('ended'), 'S4 a unit', `W1:0.50 at a twentieth of its spans under --spread zero writes `
-    + `the file of --spread off but for its calls, ${a.length} bytes${a === b ? '' : `: ${a.slice(0, 200)}`}`);
+    + `the file of --spread off but for its calls and the walk's name, ${a.length} bytes${a === b ? '' : `: ${a.slice(0, 200)}`}`);
 }
 
 // ---- S5, S6 and the refusals: the law's program -------------------------------------------------------------------

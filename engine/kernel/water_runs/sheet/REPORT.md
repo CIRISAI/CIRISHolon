@@ -41,9 +41,9 @@ each in its own spring, 240 K, a step of 1 fs, 5 ps unread and 40 ps read.
 | S2 the spring's free energy | within 1% of `3kT ln(sinh f/f)` | under 0.001% | met |
 | S3 one function | energy with the term of `M` within 1% of the slope of `F/T` in `1/T` | 6.6133 against 6.6117 kT, 0.024% | met |
 | S4 zero | widths of zero: `kernel_s5s.wasm`'s bits over 40 steps of 120 waters | equal on the fork and on the pass's module | met |
-| S4 a unit | `--spread zero` writes the file of `--spread off` but for its calls | equal | met |
+| S4 a unit | `--spread zero` writes the file of `--spread off` but for its calls and the walk's name | equal | met |
 | S4g the fork | `kernel_s5g.wasm`'s bits over 40 steps | equal by a given width, the own, and with the baths' draws | met |
-| S5 the thin end | `K` a molecule under 1% of `kT` at 0.03 g/cm3 and 750 K | 0.00458 kT; 1,200 passes over 1,200 steps | met |
+| S5 the thin end | `K` a molecule under 1% of `kT` at 0.03 g/cm3 and 750 K | 0.00435 kT; 1,200 passes over 1,200 steps | met |
 | S6 the book, bits | the walk under the book is the fork's by bits | equal, 240 molecules, 160 steps | met |
 | S6 the book, a full box | the two gauges within three joint errors, 600 molecules at 1.00 g/cm3, 350 K | walls 112.8 ± 8.8, molecules 112.3 ± 5.2 MPa | met |
 | S7 the widths stand still | the spring over the spring of the mean width within 0.01 of 1 | 1.00000 at the three | met |
@@ -179,3 +179,5 @@ the second order of a width, and the curvature needs no round. This is a choice 
 10. The melting by the free energies has two terms more, the law's and the ice's side (choice 11).
 11. Gone from the branch: machine 14's interim pass, the old list `pass.list`, and `B.json`, which was law 7's.
     `pass/` stays for the gate, whose tests of the host lay law 7's columns by it.
+12. S4's unit line sets the record's word `walk` aside beside the calls. A record names its walk since part 8, `zero` or
+    `classical`, and the line fell on that word alone: every number of the two files is the same.

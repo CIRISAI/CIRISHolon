@@ -1,0 +1,4 @@
+nine t360_1 360 100 20 --count 1200 --seed 6361 --from 40
+nine t360_2 360 100 21 --count 1200 --seed 6362 --from 40
+nine t360_3 360 100 22 --count 1200 --seed 6363 --from 40
+nine t360_4 360 100 23 --count 1200 --seed 6364 --from 40

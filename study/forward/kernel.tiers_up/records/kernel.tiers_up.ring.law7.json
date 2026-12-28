@@ -1,0 +1,198 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.ring.law7",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T13:02:26+00:00",
+ "says": "A ring of four copies, read whole, holds law 7's ice at 240 K at 0.9028 ± 0.0006 g/cm³ where nothing pushes, and the spread walk holds a slab of the same size at 0.9046 ± 0.0004. The two do not agree within their errors.",
+ "about": {
+  "what": "model",
+  "name": "law 7's ice and its liquid on a ring of four copies, beside the spread walk"
+ },
+ "when": "600 molecules in a slab with two free faces stand at sides of 22.1 and 22.3 Å, one walk a side. The faces press such a slab in both walks. The walks take 5 fs a step and 30 ps each, and they are read over their last two thirds. The two stand 0.0018 ± 0.0007 g/cm³ apart, 2.5 joint errors. Read whole is the classical walk and the ring's move from it over the share that four copies hold, 0.774 by the count. On a published water's ice four copies read whole stand 0.0030 ± 0.0013 under eight, more than the two ways stand apart here. No eight copies of law 7 are walked. The classical walk stands at 0.9356 ± 0.0003. The liquid at 300 K, one walk of 40 ps, reads 0.9894 ± 0.0092 g/cm³ whole, beside the spread walk's 0.9984 ± 0.0017. Its error is 0.9% of the density, and it settles nothing. No measured value of water stands beside these numbers, and no number of law 7's sheet moves. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2cc2eca740ce66a8de4b251981e4842334286285273892dd7c5dd9a3d72b5a27"
+    },
+    "at": "CIRISAI/CIRISHolon 04487ef5f55029273c003d0bba4f53753dd140c6 engine/kernel/S5I_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2484db1e3c0be0fb1f06fc9e0b7a901cecb6f3bda6d78532a6b83522196fe6a5"
+    },
+    "at": "CIRISAI/CIRISHolon 04487ef5f55029273c003d0bba4f53753dd140c6 engine/kernel/s5i_runs/rows.jsonl"
+   },
+   "how": "a row a walk, each ps of it, its seed and the digests of its modules"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9b10a0ede8baacb5aa886ad20849d2787d3145ec967ff4701b69ccea885b9072"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/s5i_read.json"
+   },
+   "how": "this maker's own reading of the kept rows"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f4004fd5fb3eada74e72d9a7a33bf025e97e4a35cb010435b6a762eacf2e42a3"
+    },
+    "at": "CIRISAI/CIRISHolon 04487ef5f55029273c003d0bba4f53753dd140c6 engine/kernel/ring5i.mjs"
+   },
+   "how": "the program that walks the rings and sets each beside its classical walk"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0c81e634359d37790e02655beadc710de71d739a48a8d684003a723a67ae4abe"
+    },
+    "at": "CIRISAI/CIRISHolon 04487ef5f55029273c003d0bba4f53753dd140c6 engine/kernel/kernel_s5i.wasm"
+   },
+   "how": "the ring's own arithmetic, which holds no law"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59"
+    },
+    "at": "CIRISAI/CIRISHolon 04487ef5f55029273c003d0bba4f53753dd140c6 engine/kernel/kernel_s5s.wasm"
+   },
+   "how": "the law's module, an instance a copy"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.ring.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.ring.spring"
+   },
+   "how": "the ring held to closed forms"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.ring.ice"
+   },
+   "how": "how far four copies stand from eight"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.trial.ice"
+   },
+   "how": "law 7's ice on the spread walk"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.trial.liquid"
+   },
+   "how": "law 7's liquid on the spread walk"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.fit"
+   },
+   "how": "the law that is walked"
+  }
+ ],
+ "wrong_if": "ring5i.mjs read, run again on the kept rows, tells another number, or further walks of the same places on these bytes read one off by three of these errors.",
+ "numbers": [
+  {
+   "name": "ice, four copies read whole",
+   "value": "0.9028",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "its error, ice, four copies",
+   "value": "0.0006",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice, the spread walk",
+   "value": "0.9046",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "its error, ice, the spread walk",
+   "value": "0.0004",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice, the spread walk less four copies",
+   "value": "0.0018",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the error of that",
+   "value": "0.0007",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice, four copies as walked",
+   "value": "0.9102",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice, the classical walk",
+   "value": "0.9356",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid, four copies read whole",
+   "value": "0.9894",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "its error, the liquid, four copies",
+   "value": "0.0092",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid, the spread walk",
+   "value": "0.9984",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "its error, the liquid, the spread walk",
+   "value": "0.0017",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "what four copies hold of the count's energy, ice",
+   "value": "0.774",
+   "unit": "of it"
+  }
+ ],
+ "native": {
+  "id": "RING.md, FI2 and FI3",
+  "label": "law 7"
+ }
+}

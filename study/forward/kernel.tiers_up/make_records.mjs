@@ -7,18 +7,20 @@
 // what a water answers to all of its neighbours at once and what it adds when their arms answer too, what two
 // neighbours pull together on the field's own answer, a pair's inner electrons and light's first order, the
 // electrons' lag behind the moving nuclei, the law that sees a neighbour finer, the nuclei's motion held in counts,
-// the walk that keeps each molecule's spread, the chain that lays the cube's sheet from a walk, that sheet in
-// counts, heavy water beside ordinary water, a trial law's walks beside real water, and the row of the cube's clock
-// read from the walk of its molecules. Two groups more hold the trials a tier's brief stands on: one pair of
-// molecules solved from end to end, and the fit of the law's numbers. Code only. Each number is read from a module's
-// exports, from a pinned results file or from a run's or a trial's log, and none is typed here.
+// the walk that keeps each molecule's spread, the ring of copies that referees that motion, the chain that lays the
+// cube's sheet from a walk, that sheet in counts, heavy water beside ordinary water, a trial law's walks beside real
+// water, and the row of the cube's clock read from the walk of its molecules. Two groups more hold the trials a
+// tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only.
+// Each number is read from a module's exports, from a pinned results file or from a run's or a trial's log, and none
+// is typed here.
 //
 // usage: node study/forward/kernel.tiers_up/make_records.mjs [options]
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
 //                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, shared, fields, inner, lag,
-//                   fine, motion, spread, sheet, counted, heavy, trial, cells, row, pair_trial and crossing_trial
+//                   fine, motion, spread, ring, sheet, counted, heavy, trial, cells, row, pair_trial and
+//                   crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -72,6 +74,7 @@ const TIER = {
   fine: { make: fine, module: "kernel_s5s.wasm", tag: "5s", results: "S5S_RESULTS.md" },
   motion: { make: motion, module: "kernel_s5n.wasm", tag: "5n", results: "S5N_RESULTS.md" },
   spread: { make: spread, module: "kernel_s5g.wasm", tag: "5g", results: "S5G_RESULTS.md" },
+  ring: { make: ring, module: "kernel_s5i.wasm", tag: "5i", results: "S5I_RESULTS.md" },
   sheet: { make: sheet, module: "kernel_s5v.wasm", tag: "5v", results: "S5V_RESULTS.md" },
   counted: { make: countedSheet, trial: "count5v.mjs", results: "COUNTED_RESULTS.md" },
   heavy: { make: heavy, trial: "HEAVY_RESULTS.md", results: "HEAVY_RESULTS.md" },
@@ -4300,6 +4303,195 @@ function spread(mod) {
     "stands in the middle of the move, and the baths' noise is drawn there.", "spread");
   link("spread.energy", "qualifies", "spread.ice", "The walks whose density meets its bar miss the bar of their " +
     "energy.", "spread");
+}
+
+// ================================================================ the ring of copies: kernel_s5i.wasm
+// The numbers are S5I_RESULTS.md's. The kept rows of the walks are read again here by the ring's own host, and a
+// number that the results print otherwise stops the group. The gate's readings are the results' own.
+async function ring(mod) {
+  const whose = TIER.ring.results, told = results("ring"), found = since(kernel(whose), TODAY);
+  const bare = (x) => x.replace("−", "-").replace("+", ""), words = (...parts) => new RegExp(parts.join(""));
+  const N = "([\\d.]+)", E = `${N} ± ${N}`, D = "([+−][\\d.]+) ± ([\\d.]+)";
+  const [calls] = pick(told, /(\d+) calls are the referee's;/, whose);
+  checks("ring", found, { equal: `at ${calls} calls`,
+    gate: " The test of the published ice reads the kept rows of its walks and walks none of them again. The gate " +
+      "was read whole, the cost with it, beside two other programs on four processors.",
+    plants: " Six of the list are in the module's text. Three stand outside it, in a copy of the rows of the " +
+      "published ice, each in each of the four walks in turn. The cost has no fault that turns it red." });
+
+  // the two tables and the liquid, as the results print them
+  const [ices, sevens] = told.split("**Law 7's ice is walked by four copies alone"), [, liquids] = told.split("**The liquid ");
+  const row = (text, name) => {
+    const x = pick(text ?? "", words(`\\| \\**${name}\\** \\| ${E} \\| ${D} \\| ${E} \\| ${D} \\| \\**${E}\\** \\|`), whose);
+    return { near: x.slice(0, 2), nearPush: x.slice(2, 4), far: x.slice(4, 6), farPush: x.slice(6, 8), rest: x.slice(8) };
+  };
+  const P = { classical: row(ices, "the classical walk"), four: row(ices, "four copies"), eight: row(ices, "eight copies"),
+    fourWhole: row(ices, "four copies, read whole"), eightWhole: row(ices, "eight copies, read whole"),
+    spread: row(ices, "the spread walk") };
+  const Q = { classical: row(sevens, "the classical walk"), four: row(sevens, "four copies"),
+    fourWhole: row(sevens, "four copies, read whole"),
+    spread: pick(sevens ?? "", words("\\| \\*\\*the spread walk\\*\\*, `TRIAL_WALKS_RESULTS\\.md`, a slab of 600 ",
+      `(?:\\| ){5}\\*\\*${E}\\*\\* \\|`), whose) };
+  const L = pick(liquids ?? "", words(`600 molecules of law 7 at 300 K read ${E} g/cm³ in the classical walk, ${E} with `,
+    `four copies and ${E} read whole\\. The spread walk has ${E} by (\\w+) walks of a slab of 600 `), whose);
+  const [wide] = pick(told, words(`It stands inside the ring's error, which is ${N}% of the density\\.`), whose);
+  const near = pick(told, words(`The ring of eight read whole stands ${E} g/cm³ under the spread walk, ${E}% of the `,
+    "density\\."), whose);
+  const four = pick(told, words(`It stands ${E} g/cm³ under the spread walk, (\\w+) joint errors, and ${E} under the `,
+    "ring of eight\\."), whose);
+  const seven = pick(told, words(`The ring read whole stands ${E} g/cm³ under the spread walk, ${E}% of the density and `,
+    `${N} joint errors\\.`), whose);
+  const shares = pick(told, words(`reads that share on the classical walk: ${N} for eight copies and ${N} for four\\.`), whose);
+  const [shareOfSeven] = pick(told, words(`and ${E} beside ${N} for law 7's ice\\.`), whose).slice(2);
+  const older = pick(told, words(`where the brief's part 2 has ${E}\\. The cause is not read\\. With the trial's number `,
+    `eight copies read whole stand at ${N} and four at ${N}\\.`), whose);
+  const [walks, cold, warm] = pick(told, /holds (\d+) walks of 600 molecules at 5 fs, (\d+) ps each of ice and (\d+) of the liquid\./, whose);
+
+  // the kept rows read again, and the other two results' own numbers
+  const ROWS = kernel("s5i_runs/rows.jsonl"), HOST = kernel("ring5i.mjs"), LAW = kernel(TIER.fine.module);
+  const RI = await import(pathToFileURL(HOST).href);
+  const reading = standing("s5i_read.json", false, { module: TIER.ring.module, module_sha256: sha(mod),
+    rows_sha256: sha(ROWS), host_sha256: sha(HOST), results_sha256: sha(kernel(whose)) }, () => {
+    const to = ([x, dx]) => [Number(x.toFixed(6)), Number(dx.toFixed(6))];
+    const rows = fs.readFileSync(ROWS, "utf8").trim().split("\n").map((l) => JSON.parse(l));
+    if (rows.some((r) => !r.classical && (r.ring !== sha(mod) || r.module !== sha(LAW)))) {
+      throw new Error("a kept row of the ring was walked by another module");
+    }
+    return { unit: "a value and its error; densities in g/cm³ and pushes in MPa", rows: rows.length,
+      picoseconds: rows.reduce((s, r) => s + r.ps, 0),
+      groups: RI.beside(rows).map((g) => ({ law: g.law === "q" ? "the published water" : "law 7",
+        phase: g.liquid ? "liquid" : "ice", kelvin: g.T, copies: g.P,
+        sides: g.sides.map((s) => ({ side: s.side, walks: s.walks, share: to(s.share), classical: to(s.classical.rho),
+          classical_push: to(s.classical.push), walked: to(s.rho), walked_push: to(s.push), whole: to(s.wholeRho),
+          whole_push: to(s.wholePush) })),
+        ...(g.rest && { nothing_pushes: { share: to(g.share), classical: to(g.classicalRest), walked: to(g.rest),
+          whole: to(g.wholeRest), sides_whole_first: to(g.wholeSides) } }) })) };
+  });
+  const seen = read(reading), of = (law, phase, copies) => {
+    const g = seen.groups.find((x) => x.law === law && x.phase === phase && x.copies === copies);
+    if (!g) throw new Error(`the kept rows hold no ${phase} of ${law} by ${copies} copies`);
+    return g;
+  };
+  const agree = (what, got, printed) => printed.slice(0, got.length).forEach((x, k) => {
+    const p = bare(x);
+    if (got[k].toFixed(p.split(".")[1]?.length ?? 0) !== p) throw new Error(`${whose} has ${x} for ${what}, and the reading is ${got[k]}`);
+  });
+  const table = (g, sets) => sets.forEach(([key, r]) => {
+    agree(`${key} at ${g.sides[0].side} Å`, g.sides[0][key], r.near); agree(`${key} at ${g.sides[1].side} Å`, g.sides[1][key], r.far);
+    agree(`the push, ${key}, at ${g.sides[0].side} Å`, g.sides[0][`${key}_push`], r.nearPush);
+    agree(`the push, ${key}, at ${g.sides[1].side} Å`, g.sides[1][`${key}_push`], r.farPush);
+    agree(`${key} where nothing pushes`, g.nothing_pushes[key], r.rest);
+  });
+  const PUB = "the published water", [ice8, ice4] = [8, 4].map((k) => of(PUB, "ice", k)), ice7 = of("law 7", "ice", 4);
+  const [slab] = of("law 7", "liquid", 4).sides;
+  table(ice8, [["classical", P.classical], ["walked", P.eight], ["whole", P.eightWhole]]);
+  table(ice4, [["walked", P.four], ["whole", P.fourWhole]]);
+  table(ice7, [["classical", Q.classical], ["walked", Q.four], ["whole", Q.fourWhole]]);
+  ["classical", "walked", "whole"].forEach((k, i) => agree(`${k}, the liquid`, slab[k], L.slice(2 * i, (2 * i) + 2)));
+  [[ice8, shares[0]], [ice4, shares[1]], [ice7, shareOfSeven]].forEach(([g, s]) => agree("the copies' share", g.nothing_pushes.share, [s]));
+  if (String(seen.rows) !== walks) throw new Error(`${whose} tells ${walks} walks, and ${seen.rows} are kept`);
+  const same = (what, a, b) => { if (String(a) !== String(b)) throw new Error(`${whose} has ${a} for ${what}, and its own file ${b}`); };
+  same("the spread walk's ice", P.spread.rest, pick(results("spread"), words(`published water of \`map5g\\.json\` at 240 K read ${E} `,
+    "g/cm³ where nothing pushes"), TIER.spread.results));
+  same("the spread walk on law 7's ice", Q.spread, pick(results("trial"), words(`\\| ice at 240 K, a slab of 600 \\| \\| ${E} \\|`), TIER.trial.results));
+  same("the spread walk on law 7's liquid", L.slice(6, 8), pick(results("trial"), words(`\\| the liquid at 300 K, a slab of 600 \\| ${N} \\| ${E} `), TIER.trial.results).slice(1));
+  const apart = ([a, da], [b, db]) => [Number(a) - Number(b), Math.hypot(da, db)];
+  agree("the spread walk less eight copies", apart(P.spread.rest, P.eightWhole.rest), near);
+  agree("the spread walk less four copies", apart(P.spread.rest, P.fourWhole.rest), four);
+  agree("eight copies less four", apart(P.eightWhole.rest, P.fourWhole.rest), four.slice(3));
+  agree("the spread walk less four copies, law 7", apart(Q.spread, Q.fourWhole.rest), seven);
+
+  const res = file("run", kernel(whose), "the record of the readings"), wasm = file("run", mod, "the ring's own arithmetic, which holds no law");
+  const gate = file("run", kernel("gate5i.mjs"), "the gate that reads it"), control = own("control", "ring.bits");
+  const kept = file("run", ROWS, "a row a walk, each ps of it, its seed and the digests of its modules");
+  const host = file("run", HOST, "the program that walks the rings and sets each beside its classical walk");
+  const law = file("run", LAW, "the law's module, an instance a copy"), again = file("run", reading, "this maker's own reading of the kept rows");
+  const source = (how) => file("source", kernel("briefs/RING.md"), how);
+  const AGAIN = "ring5i.mjs read, run again on the kept rows, tells another number, or further walks of the same places on these " +
+    "bytes read one off by three of these errors.";
+
+  const free = pick(told, words("\\| I1 a free molecule \\| [^|]* \\| ([\\d,]+) free molecules, (\\d+) copies at (\\d+) K: the springs hold ",
+    `${E} kJ/mol beside the closed form's ${N}, ${N}% over it; the centres' spread is ${N}% under its closed form`), whose);
+  const [middle] = pick(told, words(`the kinetic energy by the middle is −${N}% off six motions' closed form at the worst`), whose);
+  const known = pick(told, words("\\| I2 a known spring \\| [^|]* \\| (\\w+) walks at (\\d+) K, `ħΩ/kT` of 1, 3 and 5 with 4, 8 and 16 copies: ",
+    `the centre's energy is ${N}% off the closed form for \`P\` copies at the worst, and carried to all copies ${N}% off the exact`), whose);
+  statement("ring.spring", { found, about: "a ring of copies of a rigid water, held to closed forms",
+    says: `A ring of copies holds a known spring's quantum energy. For its own number of copies it stands ${known[2]}% off the ` +
+      `closed form at the worst, and carried to all copies ${known[3]}% off the exact energy. The springs of a free water's ring ` +
+      `hold their closed form within ${free[6]}%.`,
+    when: `Each nucleus is tied to itself in the next copy by a spring that its mass, the heat and Planck's constant fix. The known ` +
+      `spring is walked ${known[0]} times at ${known[1]} K and a step of 5 fs, its quantum 1, 3 and 5 times the heat, with 4, 8 and 16 ` +
+      `copies. It holds each nucleus of the water to its seat, and the energy is that of the water's middle. The count's share for so many ` +
+      `copies carries it to all. ` +
+      `The free water is ${free[0]} molecules in ${free[1]} copies at ${free[2]} K, ${free[3]} ± ${free[4]} kJ/mol a molecule in its springs ` +
+      `against ${free[5]}. The kinetic energy of a held water, read by the middle of the ring, stands ${middle}% off at the worst. The bar ` +
+      "on each is 1%. The free water's closed form is of first order in the square of Planck's constant.",
+    grounds: [res, gate, wasm, control, source("the ring step by step, the closed forms and the bars"),
+      own("rests_on", "motion.counts", "the count whose share for so many copies carries a ring to all")],
+    wrong_if: "gate5i.mjs, run again on these bytes, reads I1 or I2 red.",
+    numbers: [num("a known spring for its own copies, the most off", known[2], "% of the closed form"),
+      num("carried to all copies, the most off", known[3], "% of the exact energy"),
+      num("a free water's springs", free[3], "kJ/mol a molecule"), num("their error", free[4], "kJ/mol a molecule"),
+      num("their closed form", free[5], "kJ/mol a molecule"), num("the free water's springs off it", free[6], "% of the closed form"),
+      num("a held water's kinetic energy, the most off", middle, "% of the closed form"), num("the bar", 1, "% of the closed form")],
+    native: { id: "RING.md, I1 and I2", label: "the springs" },
+    use: { f12: ["premise", "What holds a ring of copies to a known answer before it referees the nuclei's motion in the cube's water."] } });
+
+  const SLAB = "600 molecules in a slab with two free faces", COLUMN = `The walks take 5 fs a step and ${cold} ps each, and they are read ` +
+    "over their last two thirds.", pm = ([v, dv]) => `${v} ± ${dv}`;
+  statement("ring.ice", { found, about: "a published rigid water's ice at 240 K on a ring of eight copies, beside the spread walk",
+    says: `Two ways of giving the nuclei their width agree on a published rigid water's ice at 240 K within their errors. Where nothing ` +
+      `pushes a ring of eight copies, read whole, holds it at ${pm(P.eightWhole.rest)} g/cm³, and the spread walk at ${pm(P.spread.rest)}.`,
+    when: `The water is TIP4PQ/2005, a published rigid water, laid as pairs for the kernel's law by the tree's own arithmetic, ${SLAB} at ` +
+      `sides of 22.0 and 22.3 Å. ${COLUMN} Two walks stand at each side. The two ways share the law's pass, the column a walk begins on and ` +
+      "the reading of a density, and no code of how the nuclei get their width. Read whole is the classical walk and the ring's move from it " +
+      `over the share of the move that so many copies hold, by the count ${shares[0]} for eight. As walked the eight stand at ` +
+      `${pm(P.eight.rest)}. Four copies read whole stand at ${pm(P.fourWhole.rest)}, ${four[2]} joint errors under the spread walk. The classical ` +
+      `walk stands at ${pm(P.classical.rest)}, where an older trial has ${pm(older)}, and the cause is not read. With the trial's number the ` +
+      `eight read whole stand at ${older[2]}. No measured value of water stands beside these numbers.`,
+    grounds: [res, kept, again, host, wasm, law, file("source", kernel("map5g.json"), "the published water, laid as pairs for the kernel's law"),
+      control, own("rests_on", "ring.spring", "the ring held to closed forms"), own("rests_on", "spread.ice", "the same ice on the spread walk")],
+    wrong_if: AGAIN,
+    numbers: [num("eight copies, read whole", P.eightWhole.rest[0], "g/cm³"), num("their error, read whole", P.eightWhole.rest[1], "g/cm³"),
+      num("the spread walk", P.spread.rest[0], "g/cm³"), num("its error, the spread walk", P.spread.rest[1], "g/cm³"),
+      num("the spread walk less eight copies", near[0], "g/cm³"), num("the error of that", near[1], "g/cm³"),
+      num("eight copies, as walked", P.eight.rest[0], "g/cm³"), num("their error, as walked", P.eight.rest[1], "g/cm³"),
+      num("four copies, read whole", P.fourWhole.rest[0], "g/cm³"), num("the error of four, read whole", P.fourWhole.rest[1], "g/cm³"),
+      num("the classical walk", P.classical.rest[0], "g/cm³"), num("the error of the classical walk", P.classical.rest[1], "g/cm³"),
+      num("the classical walk on trial", older[0], "g/cm³"), num("what eight copies hold of the count's energy", shares[0], "of it")],
+    native: { id: "RING.md, I3 and FI1", label: "the published ice" },
+    use: { f12: ["test", "Whether the two ways in which the cube's water can hold its nuclei's width agree, on a water that both have walked."] } });
+
+  statement("ring.law7", { found, about: "law 7's ice and its liquid on a ring of four copies, beside the spread walk",
+    says: `A ring of four copies, read whole, holds law 7's ice at 240 K at ${pm(Q.fourWhole.rest)} g/cm³ where nothing pushes, and the spread ` +
+      `walk holds a slab of the same size at ${pm(Q.spread)}. The two do not agree within their errors.`,
+    when: `${SLAB[0].toUpperCase()}${SLAB.slice(1)} stand at sides of 22.1 and 22.3 Å, one walk a side. The faces press such a slab in both walks. ` +
+      `${COLUMN} The two stand ${pm(seven)} g/cm³ apart, ${seven[4]} joint errors. Read whole is the classical walk and the ring's ` +
+      `move from it over the share that four copies hold, ${shareOfSeven} by the count. On a published water's ice four copies read whole stand ${pm(four.slice(3))} under eight, more than the two ways stand apart here. ` +
+      `No eight copies of law 7 are walked. The classical walk stands at ${pm(Q.classical.rest)}. The liquid at 300 K, one walk of ${warm} ps, reads ` +
+      `${pm(L.slice(4, 6))} g/cm³ whole, beside the spread walk's ${pm(L.slice(6, 8))}. Its error is ${wide}% of the density, and it settles nothing. ` +
+      "No measured value of water stands beside these numbers, and no number of law 7's sheet moves.",
+    grounds: [res, kept, again, host, wasm, law, control, own("rests_on", "ring.spring", "the ring held to closed forms"),
+      own("rests_on", "ring.ice", "how far four copies stand from eight"), own("rests_on", "trial.ice", "law 7's ice on the spread walk"),
+      own("rests_on", "trial.liquid", "law 7's liquid on the spread walk"), own("rests_on", "fine.fit", "the law that is walked")],
+    wrong_if: AGAIN,
+    numbers: [num("ice, four copies read whole", Q.fourWhole.rest[0], "g/cm³"), num("its error, ice, four copies", Q.fourWhole.rest[1], "g/cm³"),
+      num("ice, the spread walk", Q.spread[0], "g/cm³"), num("its error, ice, the spread walk", Q.spread[1], "g/cm³"),
+      num("ice, the spread walk less four copies", seven[0], "g/cm³"), num("the error of that", seven[1], "g/cm³"),
+      num("ice, four copies as walked", Q.four.rest[0], "g/cm³"), num("ice, the classical walk", Q.classical.rest[0], "g/cm³"),
+      num("the liquid, four copies read whole", L[4], "g/cm³"), num("its error, the liquid, four copies", L[5], "g/cm³"),
+      num("the liquid, the spread walk", L[6], "g/cm³"), num("its error, the liquid, the spread walk", L[7], "g/cm³"),
+      num("what four copies hold of the count's energy, ice", shareOfSeven, "of it")],
+    native: { id: "RING.md, FI2 and FI3", label: "law 7" },
+    use: { f12: ["limit", `What the nuclei's motion takes off the cube's water hangs on the way it is held, by ${seven[2]}% in ice so far, and in the ` +
+      "liquid the ring does not tell."] } });
+
+  link("ring.ice", "supports", "spread.ice", "A ring of eight copies, which shares no code with the spread walk of how the nuclei get their " +
+    "width, reads the same ice within the errors of the two.", "ring");
+  link("ring.law7", "qualifies", "trial.ice", `A ring of four copies read whole holds law 7's slab of 600 waters ${pm(seven)} g/cm³ lighter than ` +
+    "the spread walk does.", "ring");
+  link("counted.ring_owed", "led_to", "ring.law7", "The question asks how dense law 7's ice and its liquid are by a ring of copies. Four copies read " +
+    "both here, the liquid too loosely to tell, and the eight that it asks for too are not walked.", "ring");
 }
 
 // ================================================================ the cube's own sheet from a walk: kernel_s5v.wasm

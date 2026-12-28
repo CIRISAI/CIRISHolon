@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.ring.ring.law7.qualifies.ice",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.ring.law7"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.trial.ice"
+ },
+ "because": "A ring of four copies read whole holds law 7's slab of 600 waters 0.0018 ± 0.0007 g/cm³ lighter than the spread walk does."
+}

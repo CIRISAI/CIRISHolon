@@ -1,0 +1,123 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.ring.spring",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T13:02:26+00:00",
+ "says": "A ring of copies holds a known spring's quantum energy. For its own number of copies it stands 0.34% off the closed form at the worst, and carried to all copies 0.38% off the exact energy. The springs of a free water's ring hold their closed form within 0.21%.",
+ "about": {
+  "what": "model",
+  "name": "a ring of copies of a rigid water, held to closed forms"
+ },
+ "when": "Each nucleus is tied to itself in the next copy by a spring that its mass, the heat and Planck's constant fix. The known spring is walked nine times at 300 K and a step of 5 fs, its quantum 1, 3 and 5 times the heat, with 4, 8 and 16 copies. It holds each nucleus of the water to its seat, and the energy is that of the water's middle. The count's share for so many copies carries it to all. The free water is 1,200 molecules in 3 copies at 240 K, 12.049 ± 0.019 kJ/mol a molecule in its springs against 12.023. The kinetic energy of a held water, read by the middle of the ring, stands 0.50% off at the worst. The bar on each is 1%. The free water's closed form is of first order in the square of Planck's constant. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2cc2eca740ce66a8de4b251981e4842334286285273892dd7c5dd9a3d72b5a27"
+    },
+    "at": "CIRISAI/CIRISHolon 04487ef5f55029273c003d0bba4f53753dd140c6 engine/kernel/S5I_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f4bcb11bacc2786d5c975be44eeafd96e1607d8a0c96185b3a6550205a12c440"
+    },
+    "at": "CIRISAI/CIRISHolon 04487ef5f55029273c003d0bba4f53753dd140c6 engine/kernel/gate5i.mjs"
+   },
+   "how": "the gate that reads it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0c81e634359d37790e02655beadc710de71d739a48a8d684003a723a67ae4abe"
+    },
+    "at": "CIRISAI/CIRISHolon 04487ef5f55029273c003d0bba4f53753dd140c6 engine/kernel/kernel_s5i.wasm"
+   },
+   "how": "the ring's own arithmetic, which holds no law"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.ring.bits"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2c550f0bb434f386cb6862aaa1a8b31345fcaec450ef6a81ed9baa15ab95f0c4"
+    },
+    "at": "CIRISAI/CIRISHolon 04487ef5f55029273c003d0bba4f53753dd140c6 engine/kernel/briefs/RING.md"
+   },
+   "how": "the ring step by step, the closed forms and the bars"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.motion.counts"
+   },
+   "how": "the count whose share for so many copies carries a ring to all"
+  }
+ ],
+ "wrong_if": "gate5i.mjs, run again on these bytes, reads I1 or I2 red.",
+ "numbers": [
+  {
+   "name": "a known spring for its own copies, the most off",
+   "value": "0.34",
+   "unit": "% of the closed form"
+  },
+  {
+   "name": "carried to all copies, the most off",
+   "value": "0.38",
+   "unit": "% of the exact energy"
+  },
+  {
+   "name": "a free water's springs",
+   "value": "12.049",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "their error",
+   "value": "0.019",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "their closed form",
+   "value": "12.023",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the free water's springs off it",
+   "value": "0.21",
+   "unit": "% of the closed form"
+  },
+  {
+   "name": "a held water's kinetic energy, the most off",
+   "value": "0.50",
+   "unit": "% of the closed form"
+  },
+  {
+   "name": "the bar",
+   "value": "1",
+   "unit": "% of the closed form"
+  }
+ ],
+ "native": {
+  "id": "RING.md, I1 and I2",
+  "label": "the springs"
+ }
+}

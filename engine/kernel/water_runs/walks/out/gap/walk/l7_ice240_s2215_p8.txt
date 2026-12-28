@@ -15,3 +15,15 @@
   14.0 ps  0.9100 g/cm3  U -48.647  K 9.052 kJ/mol  speeds 237.2 K  the H's spread 0.0840 A, the centre's 0.03000  push 55.2 MPa  696 s
   15.0 ps  0.9123 g/cm3  U -48.951  K 9.600 kJ/mol  speeds 234.8 K  the H's spread 0.0832 A, the centre's 0.02964  push 81.0 MPa  745 s
   16.0 ps  0.9170 g/cm3  U -48.761  K 9.225 kJ/mol  speeds 236.5 K  the H's spread 0.0831 A, the centre's 0.02983  push 92.5 MPa  795 s
+  17.0 ps  0.9165 g/cm3  U -48.705  K 9.134 kJ/mol  speeds 237.6 K  the H's spread 0.0837 A, the centre's 0.02984  push 105.4 MPa  853 s
+  18.0 ps  0.9159 g/cm3  U -48.608  K 8.997 kJ/mol  speeds 239.0 K  the H's spread 0.0842 A, the centre's 0.02995  push 77.1 MPa  902 s
+  19.0 ps  0.9105 g/cm3  U -48.568  K 9.096 kJ/mol  speeds 237.1 K  the H's spread 0.0839 A, the centre's 0.02968  push 69.4 MPa  950 s
+  20.0 ps  0.9174 g/cm3  U -48.685  K 8.968 kJ/mol  speeds 238.0 K  the H's spread 0.0837 A, the centre's 0.02995  push 54.6 MPa  1001 s
+  21.0 ps  0.9124 g/cm3  U -48.859  K 9.406 kJ/mol  speeds 235.9 K  the H's spread 0.0827 A, the centre's 0.02963  push 15.2 MPa  1056 s
+  22.0 ps  0.9114 g/cm3  U -49.159  K 9.237 kJ/mol  speeds 237.0 K  the H's spread 0.0833 A, the centre's 0.02988  push 46.8 MPa  1113 s
+  23.0 ps  0.9200 g/cm3  U -48.940  K 8.951 kJ/mol  speeds 236.6 K  the H's spread 0.0836 A, the centre's 0.03012  push 95.2 MPa  1176 s
+  24.0 ps  0.9160 g/cm3  U -48.755  K 9.276 kJ/mol  speeds 237.0 K  the H's spread 0.0840 A, the centre's 0.02975  push 74.0 MPa  1227 s
+  25.0 ps  0.9175 g/cm3  U -48.627  K 9.249 kJ/mol  speeds 237.2 K  the H's spread 0.0841 A, the centre's 0.02984  push 123.8 MPa  1283 s
+  26.0 ps  0.9240 g/cm3  U -48.571  K 9.397 kJ/mol  speeds 238.4 K  the H's spread 0.0841 A, the centre's 0.02978  push 97.0 MPa  1331 s
+  27.0 ps  0.9289 g/cm3  U -48.804  K 9.168 kJ/mol  speeds 236.5 K  the H's spread 0.0833 A, the centre's 0.03008  push 133.8 MPa  1381 s
+  28.0 ps  0.9251 g/cm3  U -48.851  K 9.187 kJ/mol  speeds 237.6 K  the H's spread 0.0838 A, the centre's 0.02984  push 131.5 MPa  1435 s

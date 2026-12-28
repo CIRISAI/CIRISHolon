@@ -32,12 +32,13 @@ it is reported here.
 | W13 | CCSD(T) in the wider space | what a higher method adds to a pair, with room for both waters | none in the tree | solved in the kernel by S4n: on 168 pairs the law's word is 0.07 kJ/mol rms off, and three numbers hold the shift to 0.025. S5s walks it |
 | W14 | the near third's finer form | the field's slopes, a neighbour's finer moments, a second rate of contact | `Bodies.lean`, `Own.lean` | in the kernel, S5s: 748 numbers for 245, formed on 28,085 triples, leave 0.111 to 0.004 kJ/mol rms by distance, and 13 ± 9 MPa of the liquid's push |
 | W15 | the inner electrons and the speed of light | each oxygen's inner pair joins the solve, and its electrons move fast enough to weigh more | none in the tree | owed. On trial on 156 pairs a molecule of the liquid is bound 0.27 kJ/mol harder, nearly all of it in hydrogen bonds, and eight walks with it read the liquid 0.6 ± 0.2% denser |
+| W16 | the electrons' lag behind the nuclei | a moving nucleus drags its electrons, and two waters near each other cost less than two alone | none in the tree | solved in the kernel by S4g: the mean field at two places a step apart, on 213 pairs and ten triples. A lone water of the liquid's shape costs 7.0874 kJ/mol. On law 7's places the pairs' part binds a molecule of the liquid by 0.119 ± 0.005 kJ/mol in a bath at 300 K and of ice by 0.147 ± 0.004 at 240 K, and by 0.058 ± 0.002 and 0.071 ± 0.002 with deuterium. It pulls the liquid together by 2.9 ± 0.2 MPa. What three waters add to their pairs is 3.2% of the pairs' sum at the most. No term of law 7 takes it |
 
 ## 2. The waters
 
 | reading, at one atmosphere | law 7, classical | law 7, in counts | real water | what is left to it |
 |---|---|---|---|---|
-| the liquid at 300 K, g/cm³ | 1.012 ± 0.001 | 0.992 ± 0.001 | 0.997 | W4's ring, W15 |
+| the liquid at 300 K, g/cm³ | 1.012 ± 0.001 | 0.992 ± 0.001 | 0.997 | W4's ring, W15, W16 |
 | at 350 K | 0.9888 ± 0.0005 | 0.9645 ± 0.0009 | 0.9737 | the same |
 | the liquid boils | 383.9 ± 0.7 K | 365.8 ± 0.6 K | 373.1 K | the same |
 | its heat of boiling at 300 K, kJ/mol | 49.15 ± 0.04 | 41.03 ± 0.04 | 43.91 | the same |
@@ -98,7 +99,7 @@ sixth law stood 3.4% over. In baths at 260, 350 and 400 K it reads 0.998, 0.992 
 240 K stands at 0.927 ± 0.001 g/cm³, and real ice has 0.922 there.
 
 **What these numbers do not hold.** A slab twice as thick reads 1.010 ± 0.001 g/cm³. The nuclei's motion takes 1.0 to
-1.5% off the density, by a published model of water made to be walked with it. W15 is not in the law.
+1.5% off the density, by a published model of water made to be walked with it. W15 and W16 are not in the law.
 
 **The same pair holds steam.** With the nuclei's motion counted to first order, its second virial coefficient is 2.7
 to 4.8% weaker than real steam's from 400 to 800 K.

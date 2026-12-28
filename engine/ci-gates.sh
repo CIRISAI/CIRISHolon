@@ -993,6 +993,21 @@ cargo run -q --release -p holon-kernel-ref --example pin5h 2>/dev/null >/dev/nul
   && ok "the kernel, the sheet in counts: build_s5n.sh's default is kernel_s5n.wasm, count5v.mjs D0 to D4 with no walk, 13 of 13 faults caught" \
   || no "the kernel, the sheet in counts (cd engine/kernel; bash build_s5n.sh /tmp/s5n.wasm; cmp /tmp/s5n.wasm kernel_s5n.wasm; node count5v.mjs test; node count5v.mjs faults)"
 
+# S4g (2026-12-28, build mode; kernel/briefs/LAG.md): the electrons' lag behind the moving nuclei, by the mean
+# field's filled orbitals at two places a step apart. A build, with no stake (kernel/S4G_RESULTS.md;
+# standard/registry/kernel.lag.json). The module is S4w's fragments with the memory's map forked and one new fragment.
+# The referee's G0 is in the holon-kernel-ref tests above. pin4g writes pins4g.json again; pins4g.sha256 holds it, the
+# fragments and the module, kernel_s4g.wasm, which kernel/build_s4g.sh builds: 87,585 bytes, 12,710 pages. gate4g.mjs
+# reads G1 to G7 in five lines: the records by bits with the codes and the regime, a place met with itself, hydrogen's
+# pair moved whole against its electrons' kinetic energy, the step halved with the masses and a water moved and
+# turned, and a pair far off. The cost is a quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example pin4g 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins4g.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate4g.mjs --no-cost 2>/dev/null | grep -q '^S4g kernel gates: 5/5 (120 records), the cost not read$'); } \
+  && ok "the kernel, S4g: the committed kernel_s4g.wasm meets the referee's pins (pins4g.sha256; S4g 5 gates, the cost a quiet-machine run)" \
+  || no "the kernel, S4g: the committed kernel_s4g.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4g; cd kernel; sha256sum -c pins4g.sha256; node gate4g.mjs --no-cost)"
+
 # The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
 # by digest; standard/registry/kernel.stake_s5r.json, kernel.stake_s5m.json and kernel.stake_s5w.json name these). A kernel stake is the
 # last section of SCAFFOLD.md at its freeze commit, and an amendment the last section of kernel/SPEC_S5.md at its

@@ -1780,6 +1780,11 @@ On law 7's own places a water answers all of its neighbours at once (S4m, `engin
 of its pairs and its triples, which S4r forms, miss −0.036 ± 0.021 kJ/mol a molecule of that answer in the liquid at
 300 K, under the 0.047 that the own pull's form leaves in doubt. In ice at 240 K they miss −0.198 ± 0.015, where the
 doubt is 0.058. The places stand still in both readings, and no term of law 7 takes what is missed.
+The kernel reads the electrons' lag behind the moving nuclei from the mean field at two places a step apart (S4g,
+`engine/kernel/S4G_RESULTS.md`), built from its brief with no stake (`engine/kernel/briefs/LAG.md`). A lone water of
+the liquid's shape costs 7.0874 kJ/mol by it. On law 7's walked places it binds the liquid by 0.119 ± 0.005 kJ/mol a
+molecule in a bath at 300 K and ice by 0.147 ± 0.004 at 240 K, and deuterium halves it. No term of law 7 takes it.
+The line's trials and its report stand on the branch `claude/water-runs-11`.
 `engine/kernel/DELTAS.md` lists each difference of that water from real water, with the wire that closes it. The six
 constants of the cube's clock are read on record 3's grown law (`engine/kernel/briefs/ROW.md`,
 `engine/kernel/ROW_RESULTS.md`), five with every bar held: its ice and its liquid balance at 244.0 ± 0.5 K, and its

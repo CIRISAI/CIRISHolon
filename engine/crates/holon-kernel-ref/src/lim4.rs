@@ -3683,3 +3683,6 @@ fn wat_of(head: &str, bytes: &[u8]) -> String {
     out.push_str("\")\n");
     out
 }
+
+/// Tier S4g, the electrons' lag behind the nuclei (`kernel/briefs/LAG.md`, Brief 37): `src/lim4/lag4.rs`.
+pub mod lag4;

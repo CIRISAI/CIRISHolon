@@ -21,7 +21,10 @@ const AT300 = 'liquid at 300 K and 1 atm: density';
 if (!Number.isFinite(own.numbers[AT300]?.value)) {
   if ((folderOf(dir)?.scale ?? 1) === 1) { console.log(`sheet5e: the sheet has no ${AT300}`); process.exit(3); }
   own.numbers[AT300] = { value: Water.of('own', out).at(300.0, 101325.0).rho / 1000, error: own.numbers['liquid at the triple point'].error, unit: 'g/cm3', draws: 0 };
-  writeFileSync(join(out, 'sheet5v.json'), `${JSON.stringify(own, null, 1)}\n`);
+  // the builder's text is kept as it stands but for this entry, put before the others
+  const file = join(out, 'sheet5v.json'), text = readFileSync(file, 'utf8'), head = /"numbers":\s*\{/;
+  if (!head.test(text)) throw new Error(`${file} has no numbers`);
+  writeFileSync(file, text.replace(head, (m) => `${m}\n"${AT300}": ${JSON.stringify(own.numbers[AT300])},`));
   told.push(`a trial's fluid is the narrow form: its ${AT300}, ${fx(own.numbers[AT300].value, 4)} g/cm3, is read off the sheet`);
 }
 // the second virial handed is the own widths' of the unit B: the classical one, handed with a spread pass, ends this host

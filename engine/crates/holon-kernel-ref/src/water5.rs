@@ -119,6 +119,9 @@ pub mod sum4;
 // S4s (kernel/briefs/SHARED.md): the arms' shared answer, the state in a pull, the added pull, the turning's pull and the
 // line on the words of pairs and triples. It reads the form, the pulls and the sums and none of the fields below.
 pub mod shared4;
+// S4f (kernel/briefs/OWN.md): the field's own answer of three waters in four parts, beside the own pull's columns. It
+// reads the form, the pulls and the sums and none of the fields below.
+pub mod own4;
 // S5o (kernel/briefs/LOOKS.md): the three parts of the force, each with a clock of its own, read from three looks at
 // its power. A child module, as the bench is.
 pub mod look5;

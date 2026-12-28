@@ -980,6 +980,22 @@ cargo run -q --release -p holon-kernel-ref --example pin4s 2>/dev/null >/dev/nul
   && ok "the kernel, S4s: the committed kernel_s4s.wasm meets the referee's pins (pins4s.sha256; S4s 8 of 8 gates, the cost a quiet-machine run)" \
   || no "the kernel, S4s: the committed kernel_s4s.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4s; cd kernel; sha256sum -c pins4s.sha256; node gate4s.mjs --no-cost)"
 
+# S4f (2026-12-28, build mode; kernel/briefs/OWN.md): the triples' own pull on the field's own answer. The kernel solves
+# what the field alone makes three bent waters answer, four parts of six numbers, and S4m's own pull is formed again on
+# 1,770 solved triples with those parts beside its columns. S4s's lists, their line and the words of law 7's rows stand
+# on it, and the level is summed over every water of 32 slabs. A build, with no stake (kernel/S4F_RESULTS.md;
+# standard/registry/kernel.arms_own.json). The module is S4s's with the memory's map forked, one new fragment and four
+# records. The referee's tests are in the holon-kernel-ref tests above. pin4f writes pins4f.json again; pins4f.sha256
+# holds it, the fragments, the records, the gate's scripts and the module, kernel_s4f.wasm, which kernel/build_s4f.sh
+# builds: 2,039,689 bytes, 5,070 pages. gate4f.mjs reads ten tests, S4s's own bits on this module's text among them.
+cargo run -q --release -p holon-kernel-ref --example pin4f 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins4f.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || { f_out=$(cd kernel && node gate4f.mjs 2>/dev/null || true); \
+            grep -q '^S4f kernel gates: 10/10$' <<<"$f_out"; }; } \
+  && ok "the kernel, S4f: the committed kernel_s4f.wasm meets the referee's pins (pins4f.sha256; S4f 10 of 10 gates)" \
+  || no "the kernel, S4f: the committed kernel_s4f.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4f; cd kernel; sha256sum -c pins4f.sha256; node gate4f.mjs)"
+
 # S4i (2026-12-28, build mode; kernel/briefs/INNER.md): the inner electrons and the light. A pair of waters is solved
 # by second order with all twenty electrons, in aug-cc-pwCVTZ on oxygen and aug-cc-pVDZ on hydrogen: one solve gives
 # two sums, and light's first order joins it by a share of its matrix. A build, with no stake (kernel/S4I_RESULTS.md;

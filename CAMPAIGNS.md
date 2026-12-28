@@ -1787,6 +1787,12 @@ pull of a molecule's own turning adds −0.281 ± 0.009 and −0.183 ± 0.017. T
 0.002 and −0.024 ± 0.004. One line for both phases lays them and the level on the words of pairs and triples, and
 leaves 0.061 kJ/mol a molecule between the two phases' levels. No walk takes these words, and law 7's rows hold S4r's.
 The tier's first edition stands on the branch `claude/water-runs-46`.
+The triples' own pull stands on the field's own answer (S4f, `engine/kernel/S4F_RESULTS.md`), built from its brief
+with no stake (`engine/kernel/briefs/OWN.md`). Four parts of what the field makes three bent waters answer join S4m's
+columns, formed on 1,770 solved triples. By 644 fresh draws the form misses 0.001 ± 0.037 kJ/mol a molecule of ice at
+240 K and −0.026 ± 0.041 of the liquid at 300 K. Over every water of 32 slabs the level is −2.835 ± 0.010 and −1.851 ±
+0.011, and one line leaves 0.030 and −0.036 of it. The words of law 7's rows on it stand in `s4f_runs/words4f.json`
+for the next law's tier, and no walk takes them. The tier's first edition stands on the branch `claude/water-runs-46`.
 The kernel solves a pair of waters with all twenty electrons, and with light's first order in the same solve (S4i,
 `engine/kernel/S4I_RESULTS.md`), built from its brief with no stake (`engine/kernel/briefs/INNER.md`). The inner
 electrons and the light together hold −0.100 kJ/mol in a hydrogen bond at 2.92 Å, and −0.259 ± 0.009 a molecule of the

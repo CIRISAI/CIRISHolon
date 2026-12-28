@@ -13,10 +13,12 @@
 //! for each; how many rows the level's list has, a number and three words each; how many pairs and triples of a
 //! molecule, 18 words and 28, the last the far mark; how many rows of words, 27 coordinates and the solve each.
 //!
-//! `tests/kernel4s_ref.rs` takes this file as a module.
+//! `tests/kernel4s_ref.rs` takes this file as a module, and so does `pin4f.rs`, whose tier makes the same calls on
+//! records and a script of its own.
 
 use holon_kernel_ref::nucleus3::fnv_bytes;
 use holon_kernel_ref::water5::form5::{Form, KJ, ROW};
+use holon_kernel_ref::water5::own4::Field;
 use holon_kernel_ref::water5::pull4;
 use holon_kernel_ref::water5::shared4::{Shared, RECORD, SAID};
 use holon_kernel_ref::water5::sum4::{self, Sum};
@@ -50,6 +52,8 @@ pub struct Place {
 pub struct Laid {
     pub pulls: Vec<u8>,
     pub record: Vec<u8>,
+    /// The record of the field's own answer, which S4f's module holds and this one does not.
+    pub field: Option<Vec<u8>>,
     pub six: Vec<[f64; 6]>,
     pub spread: [f64; 3],
     pub places: Vec<Place>,
@@ -59,7 +63,7 @@ pub struct Laid {
     pub rows: Vec<(Vec<f64>, f64)>,
 }
 
-fn floats(file: &str) -> Vec<f64> {
+pub fn floats(file: &str) -> Vec<f64> {
     let b = std::fs::read(format!("{KERNEL}/{file}")).unwrap_or_else(|_| panic!("{file} is absent"));
     b.chunks_exact(8).map(|c| f64::from_le_bytes(c.try_into().unwrap())).collect()
 }
@@ -70,10 +74,13 @@ impl Laid {
         let pulls = parse_map_wat(&text);
         assert_eq!(pulls.len(), pull4::RECORD, "the record of the pulls");
         let record = std::fs::read(format!("{KERNEL}/s4m_runs/record4m.bin")).expect("record4m.bin");
+        Laid::of(pulls, record, None, "s4s_runs/script4s.bin")
+    }
+    pub fn of(pulls: Vec<u8>, record: Vec<u8>, field: Option<Vec<u8>>, script: &str) -> Laid {
         assert_eq!(record.len(), sum4::RECORD, "the record of the summed pull");
         let old = floats("s4m_runs/script4m.bin");
         let six = old[old.len() - 36..].chunks(6).map(|c| c.try_into().unwrap()).collect();
-        let w = floats("s4s_runs/script4s.bin");
+        let w = floats(script);
         let mut at = 0;
         let mut take = |n: usize| {
             at += n;
@@ -113,14 +120,16 @@ impl Laid {
                 (v[..27].to_vec(), v[27])
             })
             .collect();
-        assert_eq!(at, w.len(), "script4s.bin has a tail");
-        Laid { pulls, record, six, spread, places, level, pairs, triples, rows }
+        assert_eq!(at, w.len(), "{script} has a tail");
+        Laid { pulls, record, field, six, spread, places, level, pairs, triples, rows }
     }
     /// A form with the pulls' record, the summed pull, and the shared answer on a record.
     pub fn fresh(&self, record: &[u8]) -> (Form, Sum, Shared) {
         let mut f = Form::new([0.0; 6]);
         f.pulls = self.pulls.clone();
-        (f, Sum::new(&self.record), Shared::new(record))
+        let mut s = Sum::new(&self.record);
+        s.field = self.field.as_ref().map(|b| Field::new(b));
+        (f, s, Shared::new(record))
     }
 }
 

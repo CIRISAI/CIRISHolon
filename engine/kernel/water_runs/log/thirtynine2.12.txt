@@ -178,3 +178,5 @@ pairs 176 of 180: 2.937 angstrom, -14.808 at the limit, 0.311 from LIMIT.md's, -
 pairs 177 of 180: 3.571 angstrom, 6.702 at the limit, 0.278 from LIMIT.md's, 6.506 by the cubes as solved kJ/mol; 67.9 s
 pairs 178 of 180: 2.650 angstrom, -11.167 at the limit, 0.122 from LIMIT.md's, -11.865 by the cubes as solved kJ/mol; 69.5 s
 pairs 179 of 180: 3.050 angstrom, -5.277 at the limit, 0.531 from LIMIT.md's, -5.717 by the cubes as solved kJ/mol; 68.3 s
+pairs 180 of 180: 2.707 angstrom, -13.307 at the limit, 0.135 from LIMIT.md's, -13.794 by the cubes as solved kJ/mol; 69.2 s
+S4h pairs 4/8: 180 solved, 0 refused

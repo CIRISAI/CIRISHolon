@@ -24247,6 +24247,11 @@
 {"from":"kernel.tiers_up.third.bits","to":"sha-256:56b4bc4f1c4e26d259372e1700e51b43933b886f45f1a5581e5a3ff23c4e6cc1","kind":"run","role":"what the referee computes at every record","source":"kernel.tiers_up.third.bits"}
 {"from":"kernel.tiers_up.third.bits","to":"sha-256:6d59c85bcf7ba3c2846f3a1fb05b0d5ff9564bae79cf1d3af2223bdca0d1babe","kind":"run","role":"the record of the gate's reading and of the planted faults","source":"kernel.tiers_up.third.bits"}
 {"from":"kernel.tiers_up.third.bits","to":"task:F8","kind":"use","role":"premise","source":"kernel.tiers_up.use.f8.third.bits"}
+{"from":"kernel.tiers_up.third.carried","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.third.carried"}
+{"from":"kernel.tiers_up.third.carried","to":"kernel.tiers_up.third.joint_answer","kind":"mentions","role":"record","source":"kernel.tiers_up.third.carried"}
+{"from":"kernel.tiers_up.third.carried","to":"sha-256:85530784d50911c1548512f01ea7b6649c4fb7c2b4f9ff43990515daa5283671","kind":"proof","role":"carried and carried_misses, with no sorry; the axioms are propext, ...","source":"kernel.tiers_up.third.carried"}
+{"from":"kernel.tiers_up.third.carried","to":"kernel.tiers_up.third.fourth","kind":"rests_on","role":"record","source":"kernel.tiers_up.third.carried"}
+{"from":"kernel.tiers_up.third.carried","to":"task:F12","kind":"use","role":"premise","source":"kernel.tiers_up.use.f12.third.carried"}
 {"from":"kernel.tiers_up.third.counted_once","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.third.counted_once"}
 {"from":"kernel.tiers_up.third.counted_once","to":"sha-256:0727159e8c309ba34144643460dd1d2047d0c136567fdaa51b9044cfc0150205","kind":"proof","role":"blind, remainder_shared, pairs_count, triples_count, past_four and ...","source":"kernel.tiers_up.third.counted_once"}
 {"from":"kernel.tiers_up.third.counted_once","to":"kernel.tiers_up.third.always","kind":"rests_on","role":"record","source":"kernel.tiers_up.third.counted_once"}
@@ -24268,6 +24273,11 @@
 {"from":"kernel.tiers_up.third.fourth_owed","to":"sha-256:431ff3a472bc23928f4d243ae6607987867612e9e9dcd52f39693ec664e3433c","kind":"source","role":"what the third leaves out","source":"kernel.tiers_up.third.fourth_owed"}
 {"from":"kernel.tiers_up.third.fourth_owed","to":"task:F12","kind":"use","role":"limit","source":"kernel.tiers_up.use.f12.third.fourth_owed"}
 {"from":"kernel.tiers_up.third.fourth_owed.led_to.fourth","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.third.fourth_owed.led_to.fourth"}
+{"from":"kernel.tiers_up.third.joint_answer","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.third.joint_answer"}
+{"from":"kernel.tiers_up.third.joint_answer","to":"sha-256:85530784d50911c1548512f01ea7b6649c4fb7c2b4f9ff43990515daa5283671","kind":"proof","role":"one_answer, passes_close, rest_close, binds_more and binds_more_rest, with no ...","source":"kernel.tiers_up.third.joint_answer"}
+{"from":"kernel.tiers_up.third.joint_answer","to":"kernel.tiers_up.third.counted_once","kind":"rests_on","role":"record","source":"kernel.tiers_up.third.joint_answer"}
+{"from":"kernel.tiers_up.third.joint_answer","to":"kernel.tiers_up.third.fourth","kind":"rests_on","role":"record","source":"kernel.tiers_up.third.joint_answer"}
+{"from":"kernel.tiers_up.third.joint_answer","to":"task:F12","kind":"use","role":"premise","source":"kernel.tiers_up.use.f12.third.joint_answer"}
 {"from":"kernel.tiers_up.third.pair.third_owed.led_to.waters","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.third.pair.third_owed.led_to.waters"}
 {"from":"kernel.tiers_up.third.plants","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.third.plants"}
 {"from":"kernel.tiers_up.third.plants","to":"sha-256:212b6a62e32fee256536f3d227c24a5fb00d861082aeeb483c4ad244467b17ca","kind":"run","role":"the module that was read","source":"kernel.tiers_up.third.plants"}
@@ -24561,10 +24571,12 @@
 {"from":"kernel.tiers_up.use.f12.summed.push","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.summed.push"}
 {"from":"kernel.tiers_up.use.f12.third.always","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.third.always"}
 {"from":"kernel.tiers_up.use.f12.third.bends","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.third.bends"}
+{"from":"kernel.tiers_up.use.f12.third.carried","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.third.carried"}
 {"from":"kernel.tiers_up.use.f12.third.counted_once","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.third.counted_once"}
 {"from":"kernel.tiers_up.use.f12.third.exact","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.third.exact"}
 {"from":"kernel.tiers_up.use.f12.third.fourth","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.third.fourth"}
 {"from":"kernel.tiers_up.use.f12.third.fourth_owed","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.third.fourth_owed"}
+{"from":"kernel.tiers_up.use.f12.third.joint_answer","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.third.joint_answer"}
 {"from":"kernel.tiers_up.use.f12.third.shared_bit","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.third.shared_bit"}
 {"from":"kernel.tiers_up.use.f12.third.time","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.third.time"}
 {"from":"kernel.tiers_up.use.f12.third.waters","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.third.waters"}
@@ -30162,6 +30174,7 @@
 {"from":"sha-256:851ac8ae81771e21ff5e400fe17151bdfde06e05303383e5ab9c2e703951c2ad","to":"path:conformance/omega/dl2_wash1_runs/READ1.txt","kind":"file","role":"named at e386291c3766","source":"holon/files.jsonl"}
 {"from":"sha-256:85340cb7efd638e32d27bb36cb0d14d280b2e049f4267ce446c2dabed4164ec2","to":"path:conformance/unify/PRICE_FORM1_AMEND3.md","kind":"file","role":"named at 0cf508a3ead7","source":"holon/files.jsonl"}
 {"from":"sha-256:854417954f041d2976e34ae8e903493480ae66d0fa5e6eace7d031da04000fdd","to":"path:conformance/gravity/CLOSURE4_PREREG.md","kind":"file","role":"named at f9a9afdc9963","source":"holon/files.jsonl"}
+{"from":"sha-256:85530784d50911c1548512f01ea7b6649c4fb7c2b4f9ff43990515daa5283671","to":"path:lean/CIRISHolon/JointArms.lean","kind":"file","role":"named at b3f7327a417c","source":"kernel.tiers_up.third.carried"}
 {"from":"sha-256:8580049042e6516fc6e3c4123d7ca656dc1ad75d938a86cbee3c171eefc2c474","to":"path:conformance/unify/NU_PASS2_STAKE.md","kind":"file","role":"named at e7f5ab8bd869","source":"holon/files.jsonl"}
 {"from":"sha-256:85aa41ae61be70d58eb996f84981b9fd236bafeebd0c587060fbbbd3b9bcadd3","to":"path:conformance/unify/RCA_PAIR_RETURN1_CHECK.md","kind":"file","role":"named at 8655509249aa","source":"holon-documents/files.jsonl"}
 {"from":"sha-256:85b053c1ec59f6747684689667a4e87e49dc5f76aa86b30b0158f47b65e374e1","to":"path:conformance/unify/half1_runs/READ_raw.txt","kind":"file","role":"named at 989e97fe7413","source":"holon/files.jsonl"}

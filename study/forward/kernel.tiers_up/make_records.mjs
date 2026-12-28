@@ -2429,6 +2429,43 @@ function third(mod) {
       use: { f12: ["premise", "How the law of the cube's water takes what its waters hold past three at a time: by one " +
         "answer of all of them, added once."] } });
   }
+  const joint = path.join(ROOT, "lean/CIRISHolon/JointArms.lean");
+  if (fs.existsSync(joint)) {
+    statement("third.joint_answer", { found: since(joint, TODAY), kind: "proof",
+      about: "lean/CIRISHolon/JointArms.lean one_answer, passes_close, rest_close, binds_more, binds_more_rest",
+      says: "Where answers of size 1 of all the bodies together add to a pull at most c times its own spring, with c under " +
+        "1, there is exactly one joint answer, in which every spring times its answer is the whole pull. From any start " +
+        "the n-th pass stands within cⁿ·D/(1 − c) of it, and no answers have a lower energy.",
+      when: "Every answer stands on a linear spring and adds to the pull on the others. A pass takes every answer anew from " +
+        "the answers before it, and D is the most that the first pass changes an answer by. An answer beside others at " +
+        "rest misses the joint one by at most c/(1 − c) times the largest such answer. The lowest energy is proved where " +
+        "two answers add alike to each other's pull. The theorem does not say how large c is between waters, nor that ice " +
+        "and the liquid lie on one line: that is for solves to say, and no theorem.",
+      grounds: [file("proof", joint, `one_answer, passes_close, rest_close, binds_more and binds_more_rest, ${PROVED}`),
+        own("rests_on", "third.fourth", "SharedBit.joint, which gives the joint answer's energy"),
+        own("rests_on", "third.counted_once", "why one answer of all the bodies stands in the place of a sum over sets")],
+      wrong_if: REFUSED,
+      native: { id: "one_answer", label: "CIRISHolon.JointArms" },
+      use: { f12: ["premise", "How the waters of the cube answer each other all at once: by one joint answer that passes " +
+        "reach, with no sum over sets."] } });
+    statement("third.carried", { found: since(joint, TODAY), kind: "proof",
+      about: "lean/CIRISHolon/JointArms.lean carried, carried_misses",
+      says: "A line on every body's words is the same line on the pairs and the triples: each set's word is counted once, " +
+        "and there is no new sum. What the law of pairs and triples misses of the whole is the sum of the bodies' own " +
+        "misses, no more and no less.",
+      when: "A body's words are its own parts of the words of the pairs and the triples it stands in. The whole is the sum " +
+        "of the bodies' own joint parts, and a body's miss is its part less its line. Where no body's miss is larger than " +
+        "r, the law misses the whole by at most r a body. The sums hold for any words, and the joint answer they are made " +
+        "for is the one of linear springs. The theorem does not say that ice and the liquid lie on one line: that is for " +
+        "solves to say, and no theorem.",
+      grounds: [file("proof", joint, `carried and carried_misses, ${PROVED}`),
+        own("rests_on", "third.fourth", "what a law of pairs and triples leaves to one answer of the whole"),
+        own("mentions", "third.joint_answer", "the answer whose parts the line stands for")],
+      wrong_if: REFUSED,
+      native: { id: "carried", label: "CIRISHolon.JointArms" },
+      use: { f12: ["premise", "What it takes for the cube's law of pairs and triples to hold the joint answer of its " +
+        "waters: one line on the words it already has."] } });
+  }
   statement("third.waters", { found, about: "three waters, solved at once in the kernel",
     says: `The kernel solves three waters at once. Among three neighbours of ice the three pairs add to ${sum(ice)} ` +
       `kJ/mol, and the three together add ${kj(ice.third_hartree)} more that is in none of the pairs.`,

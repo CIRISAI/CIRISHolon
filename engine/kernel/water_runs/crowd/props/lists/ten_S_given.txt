@@ -1,4 +1,5 @@
 # Ice walked by given widths: four squares, angstrom^2 and rad^2, from the springs of ice at 120 K (springs_120K.txt)
+# The squares at 22.34 are carried on along the line of the two sides walked before it
 ten i050w2202_1 50 60 11 --ice --side 22.02 --seed 7537 --from 10 --widths 0.0029552,0.0320624,0.0129302,0.0170247
 ten i050w2202_2 50 60 12 --ice --side 22.02 --seed 7538 --from 10 --widths 0.0029552,0.0320624,0.0129302,0.0170247
 ten i050w2218_1 50 60 11 --ice --side 22.18 --seed 7539 --from 10 --widths 0.0029720,0.0321613,0.0129739,0.0171052
@@ -7,7 +8,9 @@ ten g120w2204_1 120 60 11 --ice --side 22.04 --seed 7529 --from 10 --widths 0.00
 ten g120w2204_2 120 60 12 --ice --side 22.04 --seed 7530 --from 10 --widths 0.0016892,0.0274898,0.0107588,0.0146605
 ten g120w2220_1 120 60 11 --ice --side 22.20 --seed 7531 --from 10 --widths 0.0016924,0.0275584,0.0107857,0.0147156
 ten g120w2220_2 120 60 12 --ice --side 22.20 --seed 7532 --from 10 --widths 0.0016924,0.0275584,0.0107857,0.0147156
-ten j050w2202_1 50 80 11 --ice --side 22.02 --count 1200 --seed 7541 --from 20 --widths 0.0029552,0.0320624,0.0129302,0.0170247
-ten j050w2202_2 50 80 12 --ice --side 22.02 --count 1200 --seed 7542 --from 20 --widths 0.0029552,0.0320624,0.0129302,0.0170247
+ten i050w2234_1 50 60 11 --ice --side 22.34 --seed 7545 --from 10 --widths 0.0029888,0.0322602,0.0130176,0.0171857
+ten i050w2234_2 50 60 12 --ice --side 22.34 --seed 7546 --from 10 --widths 0.0029888,0.0322602,0.0130176,0.0171857
 ten j050w2218_1 50 80 11 --ice --side 22.18 --count 1200 --seed 7543 --from 20 --widths 0.0029720,0.0321613,0.0129739,0.0171052
 ten j050w2218_2 50 80 12 --ice --side 22.18 --count 1200 --seed 7544 --from 20 --widths 0.0029720,0.0321613,0.0129739,0.0171052
+ten j050w2234_1 50 80 11 --ice --side 22.34 --count 1200 --seed 7541 --from 20 --widths 0.0029888,0.0322602,0.0130176,0.0171857
+ten j050w2234_2 50 80 12 --ice --side 22.34 --count 1200 --seed 7542 --from 20 --widths 0.0029888,0.0322602,0.0130176,0.0171857

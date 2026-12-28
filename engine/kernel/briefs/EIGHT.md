@@ -150,10 +150,10 @@ takes its numbers. No measured value of water enters any of it.
 12. **A slab is heard whole.** Every water is carried from the origin by its centre at ln(side) −0.005 and +0.005, all
     three lengths by one factor, and the pass is the module's own on 600 waters. The energy is the mean of the two and
     the slope their difference over 0.03, a unit of ln V.
-13. **The line is the least of** Σ (energy's miss/0.024)² + (slope's miss/0.15)² + Σ ((c − c0)/w)², w 0.1 kJ/mol for the
-    constant and 0.3 for each number: the trial's, in one solve of 4 by 4. The constant stands in no word.
-14. **The walk's tests are S5g's own on the new record.** S5g's pins are law 7's numbers' and hold on the module that L0
-    stages with them, which is `kernel_s5g.wasm` by bits.
+13. **The line is the least of** Σ (energy's miss/0.024)² + (slope's miss/0.15)² + Σ ((c − c0)/w)², w 0.1 kJ/mol for
+    the constant and 0.3 for each number: the trial's, in one solve of 4 by 4. The constant stands in no word.
+14. **The walk's tests are S5g's own on the new record.** S5g's pins are law 7's numbers' and hold on the module that
+    L0 stages with them, which is `kernel_s5g.wasm` by bits.
 15. **`k` stays 7.** The calls take the law by its number and the record's seal.
 
 ### 8.4 Build
@@ -162,8 +162,8 @@ takes its numbers. No measured value of water enters any of it.
 - **B12, `--inner OUT`** calls `run4i.mjs rows` on `map5s.json`, holds every row's body of it to `map5a.json`'s, and
   writes the words under S5a's binding.
 - **B13, `--lag OUT`**: two numbers a pair, `[H, 16 O]`, H and O the form's sums at the pair, 0 and 0 by choice 9.
-- **B14, `--hold SLABS [--parts PARTS] [--out WORDS]`.** Without `--parts` it reads the three words' sums of SLABS. With
-  it: the law with no word, and each word laid alone, are formed and heard on the slabs of SLABS; a word's sum is
+- **B14, `--hold SLABS [--parts PARTS] [--out WORDS]`.** Without `--parts` it reads the three words' sums of SLABS.
+  With it: the law with no word, and each word laid alone, are formed and heard on the slabs of SLABS; a word's sum is
   the difference. Then the line, the words by it, the law formed with them and heard: what it leaves a phase, energy
   and slope, less the constant that is the mean of both phases' energies.
 - **B15, the fresh rows**: `s5a_runs/fresh.json`, the 1,288 thirds at rest, kJ/mol, with their 27 coordinates, bohr.
@@ -203,5 +203,5 @@ session reads those walks. No measured value of water enters any of it.
 
 ### 8.7 Tasks
 8. This part. 9. `build_s5a.sh` on S5g. 10. `words5a.mjs`. 11. The trial's words laid; the module and the pins.
-12. The gate and the faults, twice green. 13. S4f's words and sums; the last laying. 14. `S5A_RESULTS.md`, the register's
-statement, the CI block, `DELTAS.md`, `CAMPAIGNS.md`.
+12. The gate and the faults, twice green. 13. S4f's words and sums; the last laying. 14. `S5A_RESULTS.md`, the
+register's statement, the CI block, `DELTAS.md`, `CAMPAIGNS.md`.

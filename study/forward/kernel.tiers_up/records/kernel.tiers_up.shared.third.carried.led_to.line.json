@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.shared.third.carried.led_to.line",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.third.carried"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.shared.line"
+ },
+ "because": "The theorem leaves it to solves whether ice and the liquid lie on one line, and the solves lay them on one and tell what it leaves."
+}

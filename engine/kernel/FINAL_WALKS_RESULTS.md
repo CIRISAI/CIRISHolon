@@ -157,8 +157,8 @@ The 24 walks one by one, each under its log's digest, stand in
 
 ## What is not done
 
-- The melting place, the boiling place, the critical point and the flows belong to the cube's sheet and are not in
-  this file.
+- The melting place, the boiling place and the critical point are not in this file. They stand in the cube's sheet of
+  this law, `S5E_RESULTS.md`. Its conductivities are classical walks, so no flow is read under the spread.
 - The liquid is walked here no colder than 260 K, and its densest place is open.
 - Rings of eight copies on the final law's own liquid at 300 K, twelve walks. The walk's own error is read on another
   water alone.

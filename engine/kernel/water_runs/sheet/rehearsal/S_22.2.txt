@@ -1,0 +1,2 @@
+S:22.2 Å, 600 molecules at 239.7 K, their places at 240.0 K: they push the sides with 68 ± 22 MPa, the cells inside 7.9033 ± 0.0327 Å apart
+S:22.2: 2000 steps of 5 fs, 79.21 ms of processor a step

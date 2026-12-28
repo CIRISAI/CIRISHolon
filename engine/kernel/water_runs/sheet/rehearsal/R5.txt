@@ -1,0 +1,2 @@
+R5 4 ps: in 20.96, out -115.19, not kept -22.967 ± NaN kJ/mol a ps; I 68.074 ± 6.302; slope -0.2604 ± 0.1572 K/Å at 161.2 K
+R5: 2000 steps of 5 fs, 92.09 ms of processor a step

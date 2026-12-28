@@ -1,0 +1,2 @@
+F:liq:270:s: 600 molecules of the liquid at 270.0 K on the spread walk: V_s - V 2.7199 ± 0.0027 kJ/mol a molecule, the count's own part 0.1758 ± 0.0005; four neighbours 0.441
+F:liq:270:s: 18000 steps of 5 fs, 72.80 ms of processor a step

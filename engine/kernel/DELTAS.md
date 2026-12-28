@@ -1,13 +1,15 @@
 # The cube on the kernel's own water beside real water: each difference, and the wire that closes it
 
-One engine runs the cube on six sheets of water's phases. One is laid from published water, and the page's cube stands
-on it. Five are laid from walks of the kernel's own molecules. Law 7, the fine law (`S5S_RESULTS.md`), has two: its
-classical walk's (`S5V_RESULTS.md`), and the same with the nuclei's motion counted (`COUNTED_RESULTS.md`). Both are
-its whole pass, `s5s_runs/`, and green in the sheet's gate. Three older ones are trials. Law 3 holds pairs of waters
-alone (`S5Y_RESULTS.md`), law 4 holds what a third water adds as well (`S5Z_RESULTS.md`), and law 5 joins the wider
-space, the charges' reach and more solved places (`S5J_RESULTS.md`); `cube_trials/deltas.json` and
-`cube_trials/deltas5.json` hold their numbers. A sixth law, in which the whole liquid answers (`S5U_RESULTS.md`), has
-no sheet. Laws 3 and 4 ran on `kernel_s5f.wasm`, law 5 on `kernel_s5v.wasm`, law 7 on `kernel_s5h.wasm`.
+One engine runs the cube on seven sheets of water's phases. One is laid from published water, and the page's cube
+stands on it. Six are laid from walks of the kernel's own molecules. The final law (`S5A_RESULTS.md`) has one, read
+from walks with the nuclei's width in them (`S5E_RESULTS.md`), `water_runs/sheet/final`. Law 7, the fine law
+(`S5S_RESULTS.md`), has two: its classical walk's (`S5V_RESULTS.md`), and the same with the nuclei's motion counted
+(`COUNTED_RESULTS.md`). Both are its whole pass, `s5s_runs/`. All three are green in the sheet's gate. Three older
+ones are trials. Law 3 holds pairs of waters alone (`S5Y_RESULTS.md`), law 4 holds what a third water adds as well
+(`S5Z_RESULTS.md`), and law 5 joins the wider space, the charges' reach and more solved places (`S5J_RESULTS.md`);
+`cube_trials/deltas.json` and `cube_trials/deltas5.json` hold their numbers. A sixth law, in which the whole liquid
+answers (`S5U_RESULTS.md`), has no sheet. Laws 3 and 4 ran on `kernel_s5f.wasm`, law 5 on `kernel_s5v.wasm`, law 7 on
+`kernel_s5h.wasm`. The final law's sheet has run in the sheet's gate alone.
 
 A difference from real water is read as a wire that is missing. The wire is named, built, and the cube is run again.
 No number is moved toward measured water. A difference that stands when every wire is in counts against the walk, and
@@ -20,7 +22,7 @@ it is reported here.
 | W1 | the third water | what a third molecule adds to three pairs, which no pair shows | `Third.lean`, `Bodies.lean` | in the kernel: solved by S4t, walked by S5z and S5j |
 | W2 | the wider space | room for a molecule's electrons to lean toward a neighbour, 41 functions a molecule for 7 | `KeptSpace.lean` | in the kernel: solved by S4b, walked by S5j |
 | W3 | the charges' reach | a charge pulls past the walk's edge, and the cloud round a molecule answers it | `FieldCloud.lean` | in the kernel: clouds near and 145 waves far hold a liquid within 0.3 MPa of the whole sum, S5u |
-| W4 | the nuclei's motion | heat held in counts and not as a classical body holds it | `Count.lean`, `Mean.lean`, `Spread.lean`, `Bath.lean` | in the kernel, S5n, and its count moves law 7's sheet (`COUNTED_RESULTS.md`): the liquid at 300 K by −2.0% and the boiling point by −18 K. It takes more than path integrals take of a published water. At the pass's step of 5 fs it also stands 5% over the count with the step right, which S5c reads (`S5C_RESULTS.md`). With its rows restated, on trial, the count moves the liquid at 300 K by −1.7% and the boiling point by −17 K. S5g moves the spread into the walk, each water laid to both sides of its place at every step (`S5G_RESULTS.md`). A published ice at 240 K reads 0.9264 ± 0.0005 g/cm³ by it where nothing pushes, inside its bar, and at a side of 22.0 Å −54.991 ± 0.017 kJ/mol a molecule, past its bar of −54.90 ± 0.05. S5i walks a ring of copies with the structure's own answer in it (`S5I_RESULTS.md`), and eight copies read whole hold the same ice at 0.9253 ± 0.0009. Four copies hold law 7's ice at 240 K at 0.9028 ± 0.0006, where the spread walk has 0.9046 ± 0.0004 (`TRIAL_WALKS_RESULTS.md`), each in a slab of 600. The ring's error on the liquid at 300 K is 0.9%, and it settles nothing. No number of law 7's sheet moves by either walk. **Owed**: law 7's ring by eight copies, at other temperatures, and the place of melting by it |
+| W4 | the nuclei's motion | heat held in counts and not as a classical body holds it | `Count.lean`, `Mean.lean`, `Spread.lean`, `Bath.lean` | in the kernel, S5n, and its count moves law 7's sheet (`COUNTED_RESULTS.md`): the liquid at 300 K by −2.0% and the boiling point by −18 K. It takes more than path integrals take of a published water. At the pass's step of 5 fs it also stands 5% over the count with the step right, which S5c reads (`S5C_RESULTS.md`). With its rows restated, on trial, the count moves the liquid at 300 K by −1.7% and the boiling point by −17 K. S5g moves the spread into the walk, each water laid to both sides of its place at every step (`S5G_RESULTS.md`). A published ice at 240 K reads 0.9264 ± 0.0005 g/cm³ by it where nothing pushes, inside its bar, and at a side of 22.0 Å −54.991 ± 0.017 kJ/mol a molecule, past its bar of −54.90 ± 0.05. S5i walks a ring of copies with the structure's own answer in it (`S5I_RESULTS.md`), and eight copies read whole hold the same ice at 0.9253 ± 0.0009. Four copies hold law 7's ice at 240 K at 0.9028 ± 0.0006, where the spread walk has 0.9046 ± 0.0004 (`TRIAL_WALKS_RESULTS.md`), each in a slab of 600. The ring's error on the liquid at 300 K is 0.9%, and it settles nothing. No number of law 7's sheet moves by either walk. S5e reads a whole sheet from the spread walk, under the final law (`S5E_RESULTS.md`): the liquid at 300 K at 1.012 ± 0.001 g/cm³, boiling at 374.3 ± 0.7 K, the ice melting at 269 ± 4 K. **Owed**: law 7's ring by eight copies, at other temperatures, and the place of melting by it |
 | W5 | four waters and more | what is left when pairs and thirds are taken out | `Bodies.lean`, `WholeWater.lean` | in the kernel, S5u: every molecule bends in the field of all the others. On trial ten clusters of the liquid leave −0.02 ± 0.02 kJ/mol a molecule |
 | W6 | the arms' answer | a molecule's arms lengthen where a neighbour pulls | `Fast.lean`, `SharedBit.lean`, `JointArms.lean` | in the kernel: S4r forms what a neighbour pulls on an arm, and what three waters do to it that no two do, on 3,912 pairs and 4,640 triples, and S5s walks it. 300 fresh pairs miss it by 0.010 kJ/mol rms of 0.535, where law 6's function missed close pairs of the liquid by 0.54 of 0.62. The liquid holds −1.29 ± 0.05 kJ/mol a molecule of it in its pairs and −1.34 ± 0.12 in its triples. S4m lets a water answer all of its neighbours at once, on twenty states: S4r's pairs and triples miss −0.036 ± 0.021 kJ/mol a molecule of that answer in law 7's liquid at 300 K, under the 0.047 that the own pull's form leaves in doubt, and −0.198 ± 0.015 in its ice at 240 K, where the doubt is 0.058. The places stand still in both readings, and no term of law 7 takes what is missed. S4s lets the neighbours' own arms answer too and counts once what two share. That is −0.261 ± 0.016 kJ/mol a molecule of ice at 240 K and −0.155 ± 0.024 of the liquid at 300 K. The pull of a molecule's own turning adds −0.281 ± 0.009 and −0.183 ± 0.017, and the neighbours' own quiver −0.036 ± 0.002 and −0.024 ± 0.004. S4f lays the triples' own pull on what the field alone makes three bent waters answer, solved in the kernel, and forms it again on 1,770 solved triples. By 644 fresh draws it misses 0.001 ± 0.037 kJ/mol a molecule of ice at 240 K and −0.026 ± 0.041 of the liquid at 300 K, where S4m's form misses −0.31 ± 0.08 and −0.16 ± 0.10 on trial. Over every water of 32 slabs the level is −2.835 ± 0.010 and −1.851 ± 0.011. The final law's tier lays S4f's words by three numbers held on those slabs, with no constant (S5a, `S5A_RESULTS.md`). On that law's walks ice at 240 K stands 0.7% under real ice, and the liquid at 300 K 1.0 ± 0.2% over real water's density (`FINAL_WALKS_RESULTS.md`) |
 | W7 | the space's own limit | what a space wider than 41 functions a molecule still adds | `KeptSpace.lean`, `Squares.lean` | in the kernel: S5u walks the limit of 3,239 pairs. **Its rule binds a pair too hard**, by 0.21 kJ/mol in a hydrogen bond of the liquid, and W11 puts it right. S4w carries a triple to its limit, and S5s walks that shift, formed on 1,747 rows |
@@ -38,23 +40,29 @@ it is reported here.
 
 | reading, at one atmosphere | law 7, classical | law 7, in counts | the final law, spread | real water | what is left to law 7 |
 |---|---|---|---|---|---|
-| the liquid at 300 K, g/cm³ | 1.012 ± 0.001 | 0.992 ± 0.001 | 1.007 ± 0.002 | 0.997 | W4's ring, W15, W16 |
-| at 350 K | 0.9888 ± 0.0005 | 0.9645 ± 0.0009 | – | 0.9737 | the same |
-| the liquid boils | 383.9 ± 0.7 K | 365.8 ± 0.6 K | – | 373.1 K | the same |
-| its heat of boiling at 300 K, kJ/mol | 49.15 ± 0.04 | 41.03 ± 0.04 | 43.38 ± 0.07 | 43.91 | the same |
-| steam over it at 300 K, kPa | 1.67 ± 0.04 | 5.53 ± 0.12 | – | 3.54 | the same |
-| its heat at 300 K, J/kg/K | 5,567 ± 51 | 3,486 ± 53 | 3,970 ± 70, 280 to 360 K | 4,181 | W4's ring |
-| its stiffness at 300 K, GPa | 2.33 ± 0.10 | 1.69 ± 0.09 | – | 2.22 | W4's ring |
-| ice melts | 284 ± 4 K | 253 ± 4 K | – | 273.2 K | W4's ring; the fronts' growing side |
-| the heat of melting, kJ/mol | 7.14 ± 0.21 | 5.58 ± 0.18 | – | 6.01 | W4's ring |
+| the liquid at 300 K, g/cm³ | 1.012 ± 0.001 | 0.992 ± 0.001 | 1.012 ± 0.001 | 0.997 | W4's ring, W15, W16 |
+| at 350 K | 0.9888 ± 0.0005 | 0.9645 ± 0.0009 | 0.9826 ± 0.0012 | 0.9737 | the same |
+| the liquid boils | 383.9 ± 0.7 K | 365.8 ± 0.6 K | 374.3 ± 0.7 K | 373.1 K | the same |
+| its heat of boiling at 300 K, kJ/mol | 49.15 ± 0.04 | 41.03 ± 0.04 | 43.35 ± 0.04 | 43.91 | the same |
+| steam over it at 300 K, kPa | 1.67 ± 0.04 | 5.53 ± 0.12 | 3.51 ± 0.09 | 3.54 | the same |
+| its heat at 300 K, J/kg/K | 5,567 ± 51 | 3,486 ± 53 | 3,837 ± 64 | 4,181 | W4's ring |
+| its expansion at 300 K, 1e-4 a K | 2.6 ± 0.3 | 3.7 ± 0.2 | 4.4 ± 0.2 | 2.7 | W4's ring |
+| its stiffness at 300 K, GPa | 2.33 ± 0.10 | 1.69 ± 0.09 | 2.26 ± 0.20 | 2.22 | W4's ring |
+| ice melts | 284 ± 4 K | 253 ± 4 K | 269 ± 4 K | 273.2 K | W4's ring; the fronts' growing side |
+| the heat of melting, kJ/mol | 7.14 ± 0.21 | 5.58 ± 0.18 | 5.65 ± 0.17 | 6.01 | W4's ring |
 | ice's expansion, 99 to 265 K, 1e-4 a K | 2.38 ± 0.02 | 1.62 ± 0.07 | – | 0.99 | the count's reading of ice (#548): 1.11 ± 0.03 on trial |
+| ice's expansion, 200 to 265 K, 1e-4 a K | – | – | 1.05 ± 0.19 | 1.37 | – |
 | ice's heat, 157 to 216 K, J/kg/K | 3,068 ± 14 | 2,050 ± 72 | – | 1,476 | the count's reading of ice (#548): 1,316 to 1,490 on trial |
-| ice where it melts, g/cm³ | 0.919 ± 0.002 | 0.886 ± 0.004 | 0.9149 ± 0.0008 at 240 K | 0.917 | W4's ring, and past it 2.7% on trial: W6 for a part, the rest open |
-| the critical point | 691 ± 14 K, 30.3 ± 3.4 MPa | 680 ± 13 K, 30.1 ± 3.1 MPa | – | 647.1 K, 22.06 MPa | open: the places near it are few |
+| ice's heat, 240 to 260 K, J/kg/K | – | – | 2,191 ± 194 | 1,927 | – |
+| ice where it melts, g/cm³ | 0.919 ± 0.002 | 0.886 ± 0.004 | 0.914 ± 0.001 | 0.917 | W4's ring, and past it 2.7% on trial: W6 for a part, the rest open |
+| the critical point | 691 ± 14 K, 30.3 ± 3.4 MPa | 680 ± 13 K, 30.1 ± 3.1 MPa | 649 ± 9 K, 20.2 ± 2.1 MPa | 647.1 K, 22.06 MPa | open: the places near it are few |
 
-The final law's column is its spread walk in slabs with free faces (`FINAL_WALKS_RESULTS.md`): the liquid's density in
-slabs of 1,200 waters, and the heats and the ice with no faces. Real ice at 240 K has 0.921 g/cm³. A dash is a reading
-that is not made.
+The final law's column is its kept sheet (`S5E_RESULTS.md`). Two readings of its dense boxes part, so its liquid's
+density is good to some 0.004 g/cm³. Its walks in slabs with free faces stand beside it (`FINAL_WALKS_RESULTS.md`): at
+300 K 1.0070 ± 0.0022 g/cm³ in slabs of 1,200 waters and a heat of leaving the liquid of 43.38 ± 0.07 kJ/mol, a heat
+of 3,970 ± 70 J/kg/K from 280 to 360 K, and ice at 240 K at 0.9149 ± 0.0008 g/cm³ with no faces, where real ice has
+0.921. Ice's expansion and its heat are read over other temperatures in that sheet than in law 7's, so each has two
+rows. A dash is a reading that is not made.
 
 **Real water stands between law 7's two in every row but three.** The critical point, ice's expansion and ice's heat
 stand over real water's in both. The classical walk leaves out the nuclei's motion, and the count takes more of it
@@ -67,6 +75,11 @@ on trial, law 7's ice stands under real ice by 2.5% at 10 to 100 K and by 2.7% a
 a trial law has them, close 1.2% of it (`TRIAL_WALKS_RESULTS.md`). The final law's words close 2.1% of it at 240 K,
 and no wire is named for the 0.7% that they leave. Law 7's ice at rest has −63.1 kJ/mol a molecule, with what its
 arms' own zero-point motion gives up in the crystal, and real ice −58.9 with no zero-point motion.
+
+**The final law's sheet stands nearer to real water than law 7's classical one in every row that both have but
+three**: the liquid's density at 300 K, where the two are equal, its expansion there, and ice where it melts. The two
+sheets differ in the law and in the nuclei's motion. The expansion stands 7.7 errors over real water's. That is one
+miss with the liquid's density, too high most in the cold, and no wire is named for it.
 
 **The older sheets.**
 
@@ -157,7 +170,8 @@ alone the joined law's cube costs 0.62 to 0.71 s a second (`cube_trials/deltas5.
 
 - **Law 7's melting point is taken from two readings**, 284 ± 4 K. The fronts grow at no temperature by over 3 of
   their errors, and the free energies were read on trial.
-- **The critical point is the function's own place.** At 694 K no box stands between 0.226 and 0.397 g/cm³.
+- **The critical point is the function's own place.** At 694 K no box stands between 0.226 and 0.397 g/cm³. In the
+  final law's sheet no box from 0.11 to 0.65 g/cm³ is walked under 670 K, and its critical point stands at 649 K.
 - **The joined law's numbers stand on a first pass**, a quarter of each span and one laying. Its melting point is a
   bound and its sheet's ice is tied there, 197.4 K. That sheet is red in `sheetgate5v.mjs`: ice at 3 and at 18.5 MPa
   melts under its cold end, one element at 196.7 K is not read as its own phases, and the gate's freeze asks for faces

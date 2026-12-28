@@ -1,0 +1,59 @@
+nice -n 19 node row5e.mjs R3:10:0:b --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 1,40 --edition 4-315221ec --scale 1 # 109 min
+nice -n 19 node row5e.mjs R3:10:1:b --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 1,40 --edition 4-315221ec --scale 1 # 109 min
+nice -n 19 node row5e.mjs R4 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --spread off --edition 4-315221ec --scale 1 # 105 min
+nice -n 19 node press5v.mjs W1:1.00 --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --bath 0.1,40 --edition 4-315221ec --scale 1 # 105 min
+nice -n 19 node press5v.mjs W1:0.98 --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --bath 0.1,40 --edition 4-315221ec --scale 1 # 101 min
+nice -n 19 node press5v.mjs W1:0.981 --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --bath 0.1,40 --edition 4-315221ec --scale 1 # 101 min
+nice -n 19 node press5v.mjs W1:1.07 --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --bath 0.1,40 --edition 4-315221ec --scale 1 # 101 min
+nice -n 19 node press5v.mjs W1:1.071 --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --bath 0.1,40 --edition 4-315221ec --scale 1 # 101 min
+nice -n 19 node row5e.mjs R6:260 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 100 min
+nice -n 19 node row5e.mjs R6:275 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 100 min
+nice -n 19 node row5e.mjs R6:290 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 100 min
+nice -n 19 node row5e.mjs R6:305 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 100 min
+nice -n 19 node row5e.mjs R6:320 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 100 min
+nice -n 19 node row5e.mjs R3:5:0 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 1,40 --edition 4-315221ec --scale 1 # 91 min
+nice -n 19 node row5e.mjs R3:5:1 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 1,40 --edition 4-315221ec --scale 1 # 91 min
+nice -n 19 node press5v.mjs W1:1.04 --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --bath 0.1,40 --edition 4-315221ec --scale 1 # 87 min
+nice -n 19 node row5e.mjs R3:10:0:a --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 1,40 --edition 4-315221ec --scale 1 # 85 min
+nice -n 19 node row5e.mjs R3:10:1:a --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 1,40 --edition 4-315221ec --scale 1 # 85 min
+nice -n 19 node press5v.mjs W1:0.96 --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --bath 0.1,40 --edition 4-315221ec --scale 1 # 82 min
+nice -n 19 node press5v.mjs W1:0.88 --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --bath 0.1,40 --edition 4-315221ec --scale 1 # 65 min
+nice -n 19 node press5v.mjs W2:420 --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --bath 1,40 --edition 4-315221ec --scale 1 # 59 min
+nice -n 19 node press5v.mjs W2:480 --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --bath 1,40 --edition 4-315221ec --scale 1 # 59 min
+nice -n 19 node press5v.mjs W2:530 --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --bath 1,40 --edition 4-315221ec --scale 1 # 59 min
+nice -n 19 node press5v.mjs W2:570 --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --bath 1,40 --edition 4-315221ec --scale 1 # 59 min
+nice -n 19 node press5v.mjs W1:0.78 --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --bath 0.1,40 --edition 4-315221ec --scale 1 # 53 min
+nice -n 19 node row5e.mjs R2:10:0 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 51 min
+nice -n 19 node row5e.mjs R2:10:1 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 51 min
+nice -n 19 node press5v.mjs W4 --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --bath 10,40 --edition 4-315221ec --scale 1 # 46 min
+nice -n 19 node row5e.mjs R5 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --spread off --edition 4-315221ec --scale 1 # 45 min
+nice -n 19 node press5v.mjs W1:0.22 --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --bath 0.1,40 --edition 4-315221ec --scale 1 # 44 min
+nice -n 19 node press5v.mjs W1:0.35 --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --bath 0.1,40 --edition 4-315221ec --scale 1 # 44 min
+nice -n 19 node row5e.mjs R1w:21.7:10 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 40 min
+nice -n 19 node row5e.mjs R1w:22.0:10 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 40 min
+nice -n 19 node row5e.mjs R1w:22.3:10 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 40 min
+nice -n 19 node row5e.mjs R1w:22.6:10 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 40 min
+nice -n 19 node row5e.mjs R1w:22.9:10 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 40 min
+nice -n 19 node press5v.mjs W1:0.50 --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --bath 0.1,40 --edition 4-315221ec --scale 1 # 33 min
+nice -n 19 node press5v.mjs W1:0.65 --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --bath 0.1,40 --edition 4-315221ec --scale 1 # 33 min
+nice -n 19 node press5v.mjs W4:warm --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --bath 10,40 --edition 4-315221ec --scale 1 # 30 min
+nice -n 19 node row5e.mjs L:ice:250:7 --out water_runs/sheet/final --wasm water_runs/sheet/kernel_row5e.wasm --other water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 29 min
+nice -n 19 node row5e.mjs L:ice:250:n --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --other water_runs/sheet/kernel_row5e.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 29 min
+nice -n 19 node row5e.mjs L:ice:270:7 --out water_runs/sheet/final --wasm water_runs/sheet/kernel_row5e.wasm --other water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 29 min
+nice -n 19 node row5e.mjs L:ice:270:n --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --other water_runs/sheet/kernel_row5e.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 29 min
+nice -n 19 node row5e.mjs L:liq:250:7 --out water_runs/sheet/final --wasm water_runs/sheet/kernel_row5e.wasm --other water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 29 min
+nice -n 19 node row5e.mjs L:liq:250:n --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --other water_runs/sheet/kernel_row5e.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 29 min
+nice -n 19 node row5e.mjs L:liq:270:7 --out water_runs/sheet/final --wasm water_runs/sheet/kernel_row5e.wasm --other water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 29 min
+nice -n 19 node row5e.mjs L:liq:270:n --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --other water_runs/sheet/kernel_row5e.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 29 min
+nice -n 19 node press5v.mjs W1:0.10 --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --bath 0.1,40 --edition 4-315221ec --scale 1 # 27 min
+nice -n 19 node press5v.mjs W3 --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --spread off --edition 4-315221ec --scale 1 # 26 min
+nice -n 19 node row5e.mjs R2:5:0 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 25 min
+nice -n 19 node row5e.mjs R2:5:1 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 25 min
+nice -n 19 node row5e.mjs R1w:21.7 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 20 min
+nice -n 19 node row5e.mjs R1w:22.0 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 20 min
+nice -n 19 node row5e.mjs R1w:22.3 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 20 min
+nice -n 19 node row5e.mjs R1w:22.6 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 20 min
+nice -n 19 node row5e.mjs R1w:22.9 --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --bath 10,40 --edition 4-315221ec --scale 1 # 20 min
+nice -n 19 node press5v.mjs W1:0.03 --module water_runs/sheet/final/kernel.wasm --law row5e.mjs --row water_runs/sheet/final --places water_runs/sheet/places5e.json --out water_runs/sheet/final --bath 0.1,40 --edition 4-315221ec --scale 1 # 17 min
+nice -n 19 node virial5e.mjs B --module water_runs/sheet/final/kernel.wasm --out water_runs/sheet/final --edition 4-315221ec --scale 1 # 8 min
+nice -n 19 node row5e.mjs warm --out water_runs/sheet/final --wasm water_runs/sheet/final/kernel.wasm --spread off --edition 4-315221ec --scale 1 # 2 min

@@ -1133,6 +1133,24 @@ cargo build -q --release -p holon-kernel-ref --example pin5s 2>/dev/null \
   && ok "the kernel, S5a, the final law: the committed kernel_s5a.wasm is the spread walk's text on its rows' record (pins5a.sha256; gate5a.mjs 15 of 15 without the costs L8 and W4, which are quiet-machine runs, W4 red in two whole runs of three as reported)" \
   || no "the kernel, S5a, the final law: the committed kernel_s5a.wasm is the spread walk's text on its rows' record (cd engine; cargo build --release -p holon-kernel-ref --example pin5s; cd kernel; sha256sum -c pins5a.sha256; node gate5a.mjs --no-cost)"
 
+# S5e (2026-12-28, build mode; kernel/briefs/KEPT.md): the kept sheet. The spread walk's fourth edition keeps 17 words
+# more, from which the host forms the whole energy, the free energy and the widths' own springs, and a sheet of the
+# cube's water is read from such walks alone. A build, with no stake (kernel/S5E_RESULTS.md;
+# standard/registry/kernel.kept_sheet.json). S5g's module, sources and pins stand byte for byte, and with the
+# referee's flag clear its file is S5g's by bits. The referee's own test, kernel5e_ref, is in the holon-kernel-ref
+# tests above. pin5e writes pins5e.json again; pins5e.sha256 holds it, the three texts of kernel/src_s5e and the
+# modules. gate5e.mjs reads nineteen tests in 22 lines. The twelve lines here leave out the springs' walks, the
+# classical and the thin end, the book and S8, the cost, which is a quiet-machine run. The pass is 54 processor hours
+# on many machines and is not walked here: its records stand in kernel/water_runs/sheet/final, and
+# kernel/settled5e.mjs reads whether the liquid stood still in them.
+cargo run -q --release -p holon-kernel-ref --example pin5e 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5e.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || { e_out=$(cd kernel && node gate5e.mjs --only E0,S4g,H1,N1,N2,N3,N4,N5,N6,N7,N8 --no-cost 2>/dev/null || true); \
+            [ "$(grep -c '^PASS ' <<<"$e_out")" -eq 12 ] && grep -q '^gate5e: green$' <<<"$e_out"; }; } \
+  && ok "the kernel, S5e: the committed kernel_s5e.wasm meets the referee's pins (pins5e.sha256; gate5e.mjs 12 of 12 lines, without the springs' walks, the classical and the thin end, the book and the cost)" \
+  || no "the kernel, S5e: the committed kernel_s5e.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5e; cd kernel; sha256sum -c pins5e.sha256; node gate5e.mjs --no-cost)"
+
 # The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
 # by digest; standard/registry/kernel.stake_s5r.json, kernel.stake_s5m.json and kernel.stake_s5w.json name these). A kernel stake is the
 # last section of SCAFFOLD.md at its freeze commit, and an amendment the last section of kernel/SPEC_S5.md at its

@@ -1,0 +1,2 @@
+L:liq:250:7: 600 molecules of the liquid in a bath of 250 K under law 7: the other law less the walk's own -0.6727 ± 0.0018 kJ/mol a molecule; four neighbours 0.450
+L:liq:250:7: 18000 steps of 5 fs, 79.10 ms of processor a step

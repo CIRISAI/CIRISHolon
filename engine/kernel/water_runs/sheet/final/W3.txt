@@ -1,0 +1,4 @@
+W3: 14b40000 is the book's page, record 7 the law's; T0 610 K, scale 1
+W3 200 ps: 0.0411 ± 0.0137 W/m/K at 630.3 K; 4.04 ± 1.19 kJ/mol a ps crosses, -0.09 is not kept; -0.807 ± 0.125 K/Å; the walls 4.394 ± 0.141, the molecules 4.418 ± 0.071 MPa
+W3 400 ps: 0.0411 ± 0.0091 W/m/K at 633.6 K; 4.01 ± 0.80 kJ/mol a ps crosses, 0.33 is not kept; -0.800 ± 0.076 K/Å; the walls 4.507 ± 0.097, the molecules 4.518 ± 0.052 MPa
+W3: 240 molecules, 87200 steps, 6.06 ms of processor a step, 647 K at the end

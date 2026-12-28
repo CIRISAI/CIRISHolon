@@ -1,0 +1,4 @@
+R4 100 ps: in 12.67, out -10.84, not kept -0.161 ± 0.047 kJ/mol a ps; I 11.756 ± 1.592; slope -0.5629 ± 0.0226 K/Å at 320.2 K
+R4 200 ps: in 12.65, out -12.48, not kept -0.240 ± 0.032 kJ/mol a ps; I 12.561 ± 1.340; slope -0.5813 ± 0.0155 K/Å at 320.0 K
+R4 300 ps: in 14.10, out -13.53, not kept -0.391 ± 0.036 kJ/mol a ps; I 13.813 ± 1.208; slope -0.5978 ± 0.0131 K/Å at 319.9 K
+R4: 70000 steps of 5 fs, 111.97 ms of processor a step

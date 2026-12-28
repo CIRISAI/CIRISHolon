@@ -1856,6 +1856,12 @@ K, 1.0 ± 0.2% at 300 K and 1.9 ± 0.2% at 280 K, and no densest place shows dow
 reads 0.9149 ± 0.0008 g/cm³, 0.7% too light, where law 7's is 2.8% and the trial's 1.6%. The heat of leaving the
 liquid is 1.2% low at 300 K, and its heat capacity 5%. The nearest oxygens stand at 2.810 Å beside 2.80 ± 0.01. No
 gate of the tree reads these walks.
+The cube's whole sheet is read from such walks by tier S5e (`engine/kernel/briefs/KEPT.md`,
+`engine/kernel/S5E_RESULTS.md`). At one atmosphere this law's water stands at 1.012 ± 0.001 g/cm³ at 300 K, good to
+some 0.004 by two readings, boils at 374.3 ± 0.7 K and melts at 269 ± 4 K, and one fluid stands above 649 ± 9 K and
+20.2 ± 2.1 MPa. Its largest miss there is the expansion, 4.4 ± 0.2 in 1e-4 a K at 300 K beside 2.7, and the liquid is
+too dense, most in the cold. 46 of 47 rows of the liquid stood still. The gate reads 22 of 22 lines, and 25 of 25
+planted faults are caught. No page of this tree reads the sheet.
 Under law 7 the kernel foretells how heavy water differs from ordinary water (`engine/kernel/HEAVY_RESULTS.md`). The
 hydrogen's mass is turned to the deuteron's, 2 by the hadron's count, and no measured number of heavy water enters a
 program. Two lone molecules hold each other 1240.7 ± 1.0 cm⁻¹ deep, where 1244 ± 10 is measured. Heavy steam at 300 K

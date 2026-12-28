@@ -1,0 +1,2 @@
+600 waters, law 7 on law12.wasm, spread, 240 K, side 22.35, 5.0 fs, coins, seed 7448, widths own over 200 steps, four baths held over 1 ps, the baths' noise 10 and 40 a ps, the gap every 20 steps, the density by its cells, beside law10.wasm
+   2.5 ps  0.9467 g/cm3  -49.734 kJ/mol  241.0 K  places at 232.1 K  heats 240.9 242.3 240.6 242.4 K  gap 4.0683 kJ/mol  widths 0.0302 0.1441 0.0881 0.1058  springs 0.4341 kJ/mol  push 115 MPa  other -0.0133 kJ/mol  83 s

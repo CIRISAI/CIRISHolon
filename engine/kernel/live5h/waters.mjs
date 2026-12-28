@@ -29,8 +29,9 @@
 //   melt, boil, triple  where ice melts and the liquid boils at one atmosphere, K, and the triple point [K, Pa]; the
 //            scenes' steps and words are made from them (docs/water-cube/own-scenes.js);
 //   rho300   the liquid's density at 300 K and one atmosphere and its error, kg/m³;
-//   errors   of crit [K, Pa] and of melt and boil, K.
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+//   errors   of crit [K, Pa] and of melt and boil, K. Where widen.json stands beside the sheet, { widen, of, why }, the
+//            errors of the numbers it names are the sheet's times its factor.
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -85,8 +86,12 @@ function realOf(dir) {
     sheet: { file: 'sheet5.bin', bytes: b.length, sha256: sha(b), span: [lo, hi, top] } };
 }
 // the kernel's own water: every number from the builder's sheet5v.json (its text) and from the sheet's own nodes
-function ownOf(text, b, ptopPage) {
-  const j = JSON.parse(text), [lo, hi, top] = spanOf(b);
+function ownOf(text, b, ptopPage, wide) {
+  const j = JSON.parse(text), [lo, hi, top] = spanOf(b), w = wide ? JSON.parse(wide) : null;
+  if (w) {
+    if (!(w.widen >= 1) || !Array.isArray(w.of)) throw new Error('widen.json is of another shape');
+    for (const k of w.of) { if (!j.numbers[k]) throw new Error(`widen.json names ${k}, which sheet5v.json has not`); j.numbers[k].error *= w.widen; }
+  }
   const num = (k) => { const x = j.numbers[k]; if (!x || x.value === null) throw new Error(`sheet5v.json has no ${k}`); return x; };
   if (b.length !== j.sheet.bytes) throw new Error(`sheet5v.bin has ${b.length} bytes, and sheet5v.json says ${j.sheet.bytes}`);
   const tc = num('critical temperature'), pc = num('critical pressure'), tm = num('ice melts at 1 atm'), tb = num('the liquid boils at 1 atm'), tt = num('triple temperature'), pt = num('triple pressure');
@@ -99,14 +104,15 @@ function ownOf(text, b, ptopPage) {
 }
 // both waters, and the text of waters.js. site: the page's folder; json: the text of the own water's sheet5v.json;
 // bin: the bytes of its sheet
-export function watersOf(site, json, bin) { const real = realOf(site); return { real, own: ownOf(json, bin, real.ptop) }; }
+// wide: the text of its widen.json, where there is one
+export function watersOf(site, json, bin, wide = null) { const real = realOf(site); return { real, own: ownOf(json, bin, real.ptop, wide) }; }
 export const textOf = (waters) => '// docs/water-cube/waters.js: the two waters of the page. engine/kernel/live5h/waters.mjs writes this file from the\n'
   + `// sheets, and it is not edited by hand.\nexport default ${JSON.stringify(waters, null, 1)};\n`;
 
 if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
   const at = process.argv.indexOf('--own'), own = at > 0 ? process.argv[at + 1] : null;
   if (!own) { console.log('usage: node waters.mjs --own DIR'); process.exit(2); }
-  const json = readFileSync(join(own, 'sheet5v.json'), 'utf8'), bin = readFileSync(join(own, 'sheet5v.bin')), waters = watersOf(SITE, json, bin);
+  const json = readFileSync(join(own, 'sheet5v.json'), 'utf8'), bin = readFileSync(join(own, 'sheet5v.bin')), wide = existsSync(join(own, 'widen.json')) ? readFileSync(join(own, 'widen.json'), 'utf8') : null, waters = watersOf(SITE, json, bin, wide);
   writeFileSync(join(SITE, 'waters.js'), textOf(waters)); writeFileSync(join(SITE, 'sheet5v.bin'), bin);
   mkdirSync(dirname(KEPT), { recursive: true }); if (resolve(own, 'sheet5v.json') !== KEPT) copyFileSync(join(own, 'sheet5v.json'), KEPT);
   for (const k of Object.keys(waters)) console.log(`${k}: ${JSON.stringify(waters[k])}`);

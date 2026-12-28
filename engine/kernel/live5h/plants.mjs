@@ -14,7 +14,8 @@ const K = 'engine/kernel', D = 'docs/water-cube', tmp = fs.mkdtempSync(path.join
 const FILES = [...fs.readdirSync(path.join(ROOT, D)).map((f) => `${D}/${f}`), ...fs.readdirSync(path.join(ROOT, K)).filter((f) => f.endsWith('.mjs')).map((f) => `${K}/${f}`),
   `${K}/kernel_s5h.wasm`, `${K}/pins5h.sha256`, `${K}/sheet5.bin`, `${K}/live5h/waters.mjs`, `${K}/live5h/own/sheet5v.json`,
   `${K}/kernel_s5g.wasm`, `${K}/water_runs/page/own_runs.mjs`, `${K}/water_runs/page/own_runs.txt`, `${K}/water_runs/page/air.mjs`];
-const fresh = () => { for (const f of FILES) { const to = path.join(tmp, f); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), to); } if (PAGE) fs.copyFileSync(PAGE, path.join(tmp, D, 'index.html')); };
+const WIDE = `${K}/live5h/own/widen.json`; if (fs.existsSync(path.join(ROOT, WIDE))) FILES.push(WIDE);
+const fresh = () => { fs.rmSync(path.join(tmp, WIDE), { force: true }); for (const f of FILES) { const to = path.join(tmp, f); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), to); } if (PAGE) fs.copyFileSync(PAGE, path.join(tmp, D, 'index.html')); };
 // part: the check's W7 (the own water's molecules) alone, or all the rest
 const run = (part = []) => { const r = spawnSync(process.execPath, [path.join(tmp, D, 'smoke-waters.mjs'), ...part], { encoding: 'utf8', timeout: 240000 }); if (r.status === null) throw new Error('the check did not end: a fault under which it gives no verdict'); return { code: r.status, fails: r.stdout.split('\n').filter((l) => l.startsWith('FAIL')).map((l) => l.slice(6, 8)), err: r.stderr.trim().split('\n').pop() }; };
 const edit = (f, from, to) => { const p = path.join(tmp, f), s = fs.readFileSync(p, 'utf8'), n = s.split(from).length - 1; if (n !== 1) throw new Error(`the fault's text stands ${n} times in ${f}: ${from}`); fs.writeFileSync(p, s.replace(from, () => to)); };
@@ -46,6 +47,7 @@ const PLANTS = [
   ["the side by side has the difference the wrong way round", () => edit(`${D}/own-scenes.js`, 'O[key] / R[key] - 1', 'R[key] / O[key] - 1')],
   ["a real number of the side by side is typed", () => edit(`${D}/own-scenes.js`, 'R = S(real), O', 'R = { ...S(real), ice: 920 }, O')],
   ["a law of a digest alone is called law 0", () => edit(`${D}/own-scenes.js`, '(\\d+)\\b/.exec', '(\\d+)/.exec')],
+  ["the errors are printed without their factor", () => { fs.writeFileSync(path.join(tmp, K, 'live5h/own/widen.json'), JSON.stringify({ widen: 1.5, of: ['the liquid boils at 1 atm'], why: 'a plant' })); }],
   // the own water's molecules (W7)
   ["one byte of the molecules' kernel is changed", () => flip(`${D}/kernel_s5g.wasm`), 7],
   ["one byte of the molecules' law is changed", () => flip(`${D}/own-law.bin`), 7],

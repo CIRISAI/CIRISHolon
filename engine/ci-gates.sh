@@ -980,6 +980,22 @@ cargo run -q --release -p holon-kernel-ref --example pin4s 2>/dev/null >/dev/nul
   && ok "the kernel, S4s: the committed kernel_s4s.wasm meets the referee's pins (pins4s.sha256; S4s 8 of 8 gates, the cost a quiet-machine run)" \
   || no "the kernel, S4s: the committed kernel_s4s.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4s; cd kernel; sha256sum -c pins4s.sha256; node gate4s.mjs --no-cost)"
 
+# S4i (2026-12-28, build mode; kernel/briefs/INNER.md): the inner electrons and the light. A pair of waters is solved
+# by second order with all twenty electrons, in aug-cc-pwCVTZ on oxygen and aug-cc-pVDZ on hydrogen: one solve gives
+# two sums, and light's first order joins it by a share of its matrix. A build, with no stake (kernel/S4I_RESULTS.md;
+# standard/registry/kernel.inner_light.json). The module is S4h's with the memory's map forked, two texts edited and
+# one new fragment. The referee's tests are in the holon-kernel-ref tests above. pin4i writes pins4i.json again;
+# pins4i.sha256 holds it, the fragments and the module, kernel_s4i.wasm, which kernel/build_s4i.sh builds: 147,348
+# bytes, 4,368 pages. gate4i.mjs reads eight tests. --small leaves out the times and, past the pins, every solve of
+# two waters.
+cargo run -q --release -p holon-kernel-ref --example pin4i 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins4i.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || { i_out=$(cd kernel && node gate4i.mjs --small 2>/dev/null || true); \
+            grep -q '^S4i kernel gates: 8/8 (169 records)$' <<<"$i_out"; }; } \
+  && ok "the kernel, S4i: the committed kernel_s4i.wasm meets the referee's pins (pins4i.sha256; S4i 8 of 8 gates, the gate's own solves of two waters and the cost a quiet-machine run)" \
+  || no "the kernel, S4i: the committed kernel_s4i.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4i; cd kernel; sha256sum -c pins4i.sha256; node gate4i.mjs --small)"
+
 # S5h (2026-12-26, build mode; kernel/briefs/CELLS.md): the cube's own clock and size of cell. The sound keeps its
 # tick; mass, energy and the push move once a beat, whose length is read from three looks at the cube against the
 # reader's acuity; a beat ends where the surface crosses a layer of composites; and a direction along which every

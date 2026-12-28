@@ -1787,6 +1787,12 @@ pull of a molecule's own turning adds −0.281 ± 0.009 and −0.183 ± 0.017. T
 0.002 and −0.024 ± 0.004. One line for both phases lays them and the level on the words of pairs and triples, and
 leaves 0.061 kJ/mol a molecule between the two phases' levels. No walk takes these words, and law 7's rows hold S4r's.
 The tier's first edition stands on the branch `claude/water-runs-46`.
+The kernel solves a pair of waters with all twenty electrons, and with light's first order in the same solve (S4i,
+`engine/kernel/S4I_RESULTS.md`), built from its brief with no stake (`engine/kernel/briefs/INNER.md`). The inner
+electrons and the light together hold −0.100 kJ/mol in a hydrogen bond at 2.92 Å, and −0.259 ± 0.009 a molecule of the
+walked liquid by 600 solved pairs. Two numbers carry the word to the pairs left, and on trial they read −0.2432 ±
+0.0008 on law 7's kept places at 300 K. A lone water's rest moves by −0.0008 Å and +0.05°. No walk of this commit
+takes the word. It is for the next law's pairs.
 Law 7 with a trial's words of the arms is walked beside law 7 and real water (`engine/kernel/TRIAL_WALKS_RESULTS.md`).
 S4s's own line takes the trial's place in the next law, and no walk stands on it. The trial's liquid stands within
 about 0.6% of real water's density from 260 to 340 K. Its ice at 240 K, with no faces, reads 0.9068 ± 0.0006 g/cm³,

@@ -150,8 +150,9 @@ takes its numbers. No measured value of water enters any of it.
 12. **A slab is heard whole.** Every water is carried from the origin by its centre at ln(side) −0.005 and +0.005, all
     three lengths by one factor, and the pass is the module's own on 600 waters. The energy is the mean of the two and
     the slope their difference over 0.03, a unit of ln V.
-13. **The line is the least of** Σ (energy's miss/0.024)² + (slope's miss/0.15)² + Σ ((c − c0)/w)², w 0.1 kJ/mol for
-    the constant and 0.3 for each number: the trial's, in one solve of 4 by 4. The constant stands in no word.
+13. **The line is the least of** Σ (energy's miss/0.024)² + (slope's miss/0.15)² + Σ ((c − c0)/w)², c0 the lists' line,
+    w 0.1 kJ/mol for the constant and 0.3 c0 for each number: the trial's, in one solve of 4 by 4. The constant stands
+    in no word.
 14. **The walk's tests are S5g's own on the new record.** S5g's pins are law 7's numbers' and hold on the module that
     L0 stages with them, which is `kernel_s5g.wasm` by bits.
 15. **`k` stays 7.** The calls take the law by its number and the record's seal.

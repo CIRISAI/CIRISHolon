@@ -1,0 +1,143 @@
+  SKIP  core builds native (not touched by this PR)
+  SKIP  core builds native (alloc) (not touched by this PR)
+  SKIP  core builds --target wasm32-unknown-unknown (not touched by this PR)
+  SKIP  core builds --target wasm32-unknown-unknown (alloc) (not touched by this PR)
+  SKIP  core builds --target wasm32-wasip1 (not touched by this PR)
+  SKIP  core builds --target wasm32-wasip1 (alloc) (not touched by this PR)
+  SKIP  core deps are {}, expected {libm} (not touched by this PR)
+  SKIP  default build pulls no engine (not touched by this PR)
+  SKIP  web feature -> wasm32-unknown-unknown (not touched by this PR)
+  SKIP  grammar tests (not touched by this PR)
+  SKIP  web decode-filter tests (not touched by this PR)
+  SKIP  native feature builds (not touched by this PR)
+  SKIP  holon ball/material fracture tests (not touched by this PR)
+  SKIP  holon ball game -> wasm32-unknown-unknown (not touched by this PR)
+  SKIP  holon sandbox certifier/ledger/solver gates (not touched by this PR)
+  SKIP  holon sandbox -> wasm32-unknown-unknown (not touched by this PR)
+  SKIP  ciris-sim-core alloc build compiles in fracture::/impact:: (feature flag regression?) (not touched by this PR)
+  SKIP  ciris-sim-core test suite (alloc) passes (not touched by this PR)
+  PASS  holon sandbox committed wasm matches its source
+  PASS  misfit registry: unique ids, no ghost citations
+  PASS  no session-keyed scratch paths in committed instruments
+  PASS  machine-keyed instrument paths do not increase (39 against pin 43)
+  PASS  gravity instruments import and fast campaigns fresh-run green
+  SKIP  holon-zx default (no-dep passthrough) builds and tests (not touched by this PR)
+  SKIP  holon-swarm reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-swarm determinism/mutation tests (not touched by this PR)
+  SKIP  holon-swarm swarm_bench builds (not touched by this PR)
+  SKIP  holon object: tier conformance, ledger ring, conditioning, recursion (not touched by this PR)
+  SKIP  holon stabfid reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon stabfid: exact witness certification, plants rejected, |S_n| identity (not touched by this PR)
+  SKIP  holon-qasm tier conformance + mutation detection (not touched by this PR)
+  SKIP  holon-mesh reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-mesh mutation/bit-identity tests (not touched by this PR)
+  SKIP  holon-mesh mesh_bench builds (not touched by this PR)
+  SKIP  holon-lattice reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-lattice conservation/closure/plant tests (not touched by this PR)
+  SKIP  holon-lattice LG campaign gates (quick arm) all pass (not touched by this PR)
+  SKIP  holon-tables reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-tables merge-law digest: fold invariance, conviction, no false positives (not touched by this PR)
+  SKIP  holon-tables G1 gate builds (run is a campaign run, not a CI gate) (not touched by this PR)
+  SKIP  holon-tables leased path: real worker probe, books balance, table unchanged (not touched by this PR)
+  SKIP  holon-tables live reaper: zero false reaps against real generation (not touched by this PR)
+  SKIP  holon-resource reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-resource: all nine RESOURCE_DESIGN plants (D2,D4,D5,D7,D8,D9,D10,D12,D3b) (not touched by this PR)
+  SKIP  holon-lens reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-lens census/classifier gates pass (plants included) (not touched by this PR)
+  SKIP  holon-baryo: the instrument suite passes (staked reproduction tests are ignored by design) (not touched by this PR)
+  SKIP  holon-unify reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-unify: couplings run to the epoch, one generation conserves the count, the proton clears the bound (not touched by this PR)
+  SKIP  holon-closure reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-closure: merge/part inverse, the rent clause, the edge, the winding (not touched by this PR)
+  SKIP  holon-closure front ends: the gate from a file (3 plants), the edit ledger (7 plants), a trace that must add up (4 plants) (not touched by this PR)
+  PASS  the kernel: the committed kernel.wasm meets the referee's pins (S0 9 gates, S1 9 gates, S2 8 gates, S3 7 gates, S4 8 gates, S1R 6 gates, S1P 6 gates with its coarse law owed, L1 bits and regime; its speed gate is a quiet-machine run; the draw buffer's pins are the referee's, and its 17 gates are its own kernel's until the tier is joined)
+  PASS  the kernel's stakes: each frozen file of kernel/stakes is its freeze commit's text byte for byte (kernel/stakes/check.sh)
+  SKIP  holon-scene reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-scene: the section law, zoom, the edge law, the floor, the verdict, the sums checker (not touched by this PR)
+  SKIP  holon-scene builds for wasm32-unknown-unknown (not touched by this PR)
+  PASS  the toy's wall holds: docs/play cites no record and no record cites it
+  SKIP  holon-runtime reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-runtime: project/reconstruct inverse, torque by finite difference, the free rotor, the rigid clock (not touched by this PR)
+  SKIP  holon-campaign reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-campaign: gate/plant/price/stake/record gates pass, example builds (not touched by this PR)
+  SKIP  holon-md reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-md threaded/serial bit-identity gates pass (not touched by this PR)
+  SKIP  holon-device reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-device: the device class round-trips, and an unknown tag is refused (not touched by this PR)
+  SKIP  holon-draw reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-draw: a pick names one instance, detail coarsens a tagged mark and never removes it, a modal layer takes every pick, a stale tile not drawn, a far origin keeps its precision (not touched by this PR)
+  PASS  INTERFACE.md section 9 matches the CSD/5 registry: 24 primitives, 60 slots, slot before key
+  SKIP  holon-draw-atoms reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-draw-atoms: the hydrogen scenes load and draw one picked sphere per atom; a held atom follows the pointer (not touched by this PR)
+  SKIP  holon-draw-ladder reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-draw-ladder: rungs tile the range, a pixel spans the same metres on every window, the hadron chain solves and steps (not touched by this PR)
+  SKIP  holon declarations: the registry compiles, agrees with the engine's ladder, every refusal has a vector, HOLONS.md is fresh (not touched by this PR)
+  PASS  every non-exempt prereg passes the prereg audit (saw 198)
+  PASS  prereg cross-references resolve to a tracked file
+  PASS  every non-exempt crate has a stated invocation in ci-gates.sh
+  SKIP  h3ere2-eval builds and its unit tests pass (not touched by this PR)
+  SKIP  holon-draw + holon-draw-atoms gates pass (zero Bevy) (not touched by this PR)
+  SKIP  holon-chem referee/FCI/pair/E1 gates pass (not touched by this PR)
+  SKIP  holon-render ledger/amendment/cluster gates pass (not touched by this PR)
+  SKIP  q8-mps C2 TDVP gates pass (exactness, order, 4 planted defects fire) (not touched by this PR)
+  SKIP  holon-draw-atoms compiles cleanly for wasm32 (replaces retired Bevy shell) (not touched by this PR)
+  PASS  browser artifact runs (wasm ABI, shipped tables, provenance refusals)
+  PASS  workbench artifact runs (ledgered hand, fired fences, bit-identical replay)
+  PASS  end pages: every declaration digest, number and link on them resolves
+  PASS  water cube page: its water is the kernel's flow module byte for byte and meets the referee's pins through the page's messages with the five ledgers at 0, its engine, its sheet and its copy of the kernel's clock are their sources', heat passes only through a held face, the picture has no clock, the zoom keeps the kernel's ledger and the ice's edge at every level, and its molecules start from the engine's cell inside what their runs checked
+  PASS  archive 2026-12-02: every file is byte for byte as it was moved
+  PASS  archive 2026-12-03: every file is byte for byte as it was moved
+  PASS  archive 2026-12-03b: every file is byte for byte as it was moved
+  PASS  archive 2026-12-04: every file is byte for byte as it was moved
+  PASS  archive 2026-12-04b: every file is byte for byte as it was moved
+  PASS  archive 2026-12-04c: every file is byte for byte as it was moved
+  PASS  archive 2026-12-04d: every file is byte for byte as it was moved
+  PASS  archive 2026-12-04e: every file is byte for byte as it was moved
+  PASS  archive 2026-12-04f: every file is byte for byte as it was moved
+  PASS  archive 2026-12-04g: every file is byte for byte as it was moved
+  PASS  archive 2026-12-04h: every file is byte for byte as it was moved
+  PASS  archive 2026-12-06: every file is byte for byte as it was moved
+  PASS  archive 2026-12-07-paper-drafts: every file is byte for byte as it was moved
+  PASS  archive 2026-12-07: every file is byte for byte as it was moved
+  PASS  archive 2026-12-08: every file is byte for byte as it was moved
+  PASS  archive 2026-12-09: every file is byte for byte as it was moved
+  PASS  archive 2026-12-09b: every file is byte for byte as it was moved
+  PASS  archive 2026-12-09c: every file is byte for byte as it was moved
+  PASS  archive 2026-12-09d: every file is byte for byte as it was moved
+  PASS  archive 2026-12-11: every file is byte for byte as it was moved
+  PASS  archive 2026-12-12: every file is byte for byte as it was moved
+  PASS  archive 2026-12-12b: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13b: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13c: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13d: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13e: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13f: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13g: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13h: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13i: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13j: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13k: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13l: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14a: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14b: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14c: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14d: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14e: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14f: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14g: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14h: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14i: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14j: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14k: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14l: every file is byte for byte as it was moved
+  PASS  archive 2026-12-15a: every file is byte for byte as it was moved
+  PASS  archive 2026-12-15b: every file is byte for byte as it was moved
+  PASS  archive 2026-12-15c: every file is byte for byte as it was moved
+  PASS  archive 2026-12-15d: every file is byte for byte as it was moved
+  PASS  archive 2026-12-15e: every file is byte for byte as it was moved
+  PASS  archive 2026-12-15f: every file is byte for byte as it was moved
+  PASS  archive 2026-12-15g: every file is byte for byte as it was moved
+  PASS  archive 2026-12-15h: every file is byte for byte as it was moved
+  PASS  archive 2026-12-16: every file is byte for byte as it was moved
+  PASS  archive 2026-12-18: every file is byte for byte as it was moved

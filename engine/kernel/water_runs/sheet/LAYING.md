@@ -21,9 +21,9 @@ Paths from `engine/`. Sizes are of the files as committed.
 | `kernel/water_runs/sheet/pass/` | 22,578 | the gate's own columns |
 | `kernel/water_runs/sheet/rehearsal/` | 365,533 | the gate's N1, N2 and N4 read its record of law 9 |
 | `kernel/water_runs/sheet/root7/` | 200,706 | law 7's free energies, once for every law |
-| `kernel/water_runs/sheet/final/` | 2478167 | the pass's 59 records: **over 1 MB**, no file of it |
-| `kernel/water_runs/sheet/final/out/sheet5v.bin` | 9943 | **over 1 MB**; the page takes it |
-| `kernel/water_runs/sheet/final/out/sheet5v.json`, `readings.json` | 2828756 and 33693 | |
+| `kernel/water_runs/sheet/final/` | 2,478,167 | the pass's 59 records: **over 1 MB**, no file of it |
+| `kernel/water_runs/sheet/final/out/sheet5v.bin` | 2,828,756 | **over 1 MB**; the page takes it |
+| `kernel/water_runs/sheet/final/out/sheet5v.json`, `readings.json` | 33,693 and 9,943 | |
 
 `final/kernel.wasm` is on no branch: `node law5e.mjs stand water_runs/sheet/final` lays it from `final/law.bin`, and its
 sha256 is `law.json`'s. No file of an earlier tier changes but `spread5g.rs`.

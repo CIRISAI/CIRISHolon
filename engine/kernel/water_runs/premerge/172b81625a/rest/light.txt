@@ -1,0 +1,195 @@
+  SKIP  core builds native (not touched by this PR)
+  SKIP  core builds native (alloc) (not touched by this PR)
+  SKIP  core builds --target wasm32-unknown-unknown (not touched by this PR)
+  SKIP  core builds --target wasm32-unknown-unknown (alloc) (not touched by this PR)
+  SKIP  core builds --target wasm32-wasip1 (not touched by this PR)
+  SKIP  core builds --target wasm32-wasip1 (alloc) (not touched by this PR)
+  SKIP  core deps are {}, expected {libm} (not touched by this PR)
+  SKIP  default build pulls no engine (not touched by this PR)
+  SKIP  web feature -> wasm32-unknown-unknown (not touched by this PR)
+  SKIP  grammar tests (not touched by this PR)
+  SKIP  web decode-filter tests (not touched by this PR)
+  SKIP  native feature builds (not touched by this PR)
+  SKIP  holon ball/material fracture tests (not touched by this PR)
+  SKIP  holon ball game -> wasm32-unknown-unknown (not touched by this PR)
+  SKIP  holon sandbox certifier/ledger/solver gates (not touched by this PR)
+  SKIP  holon sandbox -> wasm32-unknown-unknown (not touched by this PR)
+  SKIP  ciris-sim-core alloc build compiles in fracture::/impact:: (feature flag regression?) (not touched by this PR)
+  SKIP  ciris-sim-core test suite (alloc) passes (not touched by this PR)
+  PASS  holon sandbox committed wasm matches its source
+  PASS  misfit registry: unique ids, no ghost citations
+  PASS  no session-keyed scratch paths in committed instruments
+  PASS  machine-keyed instrument paths do not increase (39 against pin 43)
+  PASS  gravity instruments import and fast campaigns fresh-run green
+  SKIP  holon-zx default (no-dep passthrough) builds and tests (not touched by this PR)
+  SKIP  holon-swarm reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-swarm determinism/mutation tests (not touched by this PR)
+  SKIP  holon-swarm swarm_bench builds (not touched by this PR)
+  SKIP  holon object: tier conformance, ledger ring, conditioning, recursion (not touched by this PR)
+  SKIP  holon stabfid reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon stabfid: exact witness certification, plants rejected, |S_n| identity (not touched by this PR)
+  SKIP  holon-qasm tier conformance + mutation detection (not touched by this PR)
+  SKIP  holon-mesh reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-mesh mutation/bit-identity tests (not touched by this PR)
+  SKIP  holon-mesh mesh_bench builds (not touched by this PR)
+  SKIP  holon-lattice reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-lattice conservation/closure/plant tests (not touched by this PR)
+  SKIP  holon-lattice LG campaign gates (quick arm) all pass (not touched by this PR)
+  SKIP  holon-tables reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-tables merge-law digest: fold invariance, conviction, no false positives (not touched by this PR)
+  SKIP  holon-tables G1 gate builds (run is a campaign run, not a CI gate) (not touched by this PR)
+  SKIP  holon-tables leased path: real worker probe, books balance, table unchanged (not touched by this PR)
+  SKIP  holon-tables live reaper: zero false reaps against real generation (not touched by this PR)
+  SKIP  holon-resource reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-resource: all nine RESOURCE_DESIGN plants (D2,D4,D5,D7,D8,D9,D10,D12,D3b) (not touched by this PR)
+  SKIP  holon-lens reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-lens census/classifier gates pass (plants included) (not touched by this PR)
+  SKIP  holon-baryo: the instrument suite passes (staked reproduction tests are ignored by design) (not touched by this PR)
+  SKIP  holon-unify reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-unify: couplings run to the epoch, one generation conserves the count, the proton clears the bound (not touched by this PR)
+  SKIP  holon-closure reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-closure: merge/part inverse, the rent clause, the edge, the winding (not touched by this PR)
+  SKIP  holon-closure front ends: the gate from a file (3 plants), the edit ledger (7 plants), a trace that must add up (4 plants) (not touched by this PR)
+  SKIP  the kernel: the committed kernel.wasm meets the referee's pins (S0 9 gates, S1 9 gates, S2 8 gates, S3 7 gates, S4 8 gates, S1R 6 gates, S1P 6 gates with its coarse law owed, L1 bits and regime; its speed gate is a quiet-machine run; the draw buffer's pins are the referee's, and its 17 gates are its own kernel's until the tier is joined) (not touched by this PR)
+  SKIP  the kernel, S5a, S5b and S5r: the committed kernel_s5.wasm meets the referee's pins (S5a 8 gates, S5b 6 gates, S5r 6 gates; S5_RESULTS.md, S5B_RESULTS.md, S5R_RESULTS.md) (not touched by this PR)
+  SKIP  the kernel, S5m: the committed kernel_s5.wasm and kernel_s5m.wasm meet the referee's pins (pins5m.sha256; S5m 7 gates, L2 the gate above, L10 a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S5w: the committed kernel_s5w.wasm meets the referee's pins (pins5w.sha256; S5w 8 gates, W10 a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S5t: the committed kernel_s5t.wasm meets the referee's pins (pins5t.sha256; S5t 7 tests, C8 a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S5p: the committed kernel_s5p.wasm meets the referee's pins (pins5p.sha256; S5p 7 tests, P8 a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S5f: the committed kernel_s5f.wasm meets the referee's pins (pins5f.sha256; S5f 13 tests, F14 a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S5k: the committed kernel_s5k.wasm meets the referee's pins (pins5k.sha256; S5k 9 tests, K9 a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S3c: the committed kernel_s3c.wasm meets the referee's pins (pins3c.sha256; S3c 8 gates) (not touched by this PR)
+  SKIP  the kernel, S4e: the committed kernel_s4e.wasm meets the referee's pins (pins4e.sha256; S4e 8 gates, X9 a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S4p: the committed kernel_s4p.wasm meets the referee's pins (pins4p.sha256; S4p 8 gates, P9 a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S5l: the committed kernel_s5l.wasm meets the referee's pins (pins5l.sha256; S5l 8 gates, L9 a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S5x: the committed kernel_s5x.wasm meets the referee's pins (pins5x.sha256; S5x 8 gates, T9 a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S5y: the committed kernel_s5y.wasm meets the referee's pins (pins5y.sha256; S5y 7 gates, Y8 a quiet-machine run) (not touched by this PR)
+  PASS  the kernel, the bench's row on the grown law: rowgate5y.mjs reads the program that reads it (3 of 3 tests)
+  SKIP  the kernel, S4t: the committed kernel_s4t.wasm meets the referee's pins (pins4t.sha256; S4t 4 gates, the cost a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S4b: the committed kernel_s4b.wasm meets the referee's pins (pins4b.sha256; S4b 7 gates, the whole of the exact pairs and the cost a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S4l: the committed kernel_s4l.wasm meets the referee's pins (pins4l.sha256; S4l 7 gates, the 24 pairs of the map and the cost a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S4w: the committed kernel_s4w.wasm and kernel_s4c.wasm meet the referee's pins (pins4w.sha256; S4w 8 gates, the solves of three waters and the cost a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S4n: the committed kernel_s4n.wasm meets the referee's pins (pins4n.sha256; S4n 8 gates, the solves of two waters and the cost a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S4h: the committed kernel_s4h.wasm meets the referee's pins (pins4h.sha256; S4h 9 gates, the solves of two waters and the cost a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S4d: the committed kernel_s4d.wasm meets the referee's pins (pins4d.sha256; S4d 7 gates, the solves of the pairs and triples kept in s4d_runs) (not touched by this PR)
+  SKIP  the kernel, S5n: the committed kernel_s5n.wasm meets the referee's pins (pins5n.sha256; S5n 6 gates, the cost a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S5v: the committed kernel_s5v.wasm meets the referee's pins (pins5v.sha256; S5v 2 kernel gates and the sheet's 3, the cost a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S5z: the committed kernel_s5z.wasm meets the referee's pins (pins5z.sha256; S5z 6 of 7 gates, Z7 red as reported, the cost a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S5o: the committed kernel_s5o.wasm meets the referee's pins (pins5o.sha256; S5o 7 gates, the cost a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S5j: the committed kernel_s5j.wasm meets the referee's pins (pins5j.sha256; S5j 4 of 5 gates, J5 red as reported, the cost a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S5u: the committed kernel_s5u.wasm meets the referee's pins (pins5u.sha256; S5u 9 of 9 gates, the cost a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S5s: the committed kernel_s5s.wasm meets the referee's pins (pins5s.sha256; S5s 9 of 9 gates, the cost a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S4r: the committed kernel_s4r.wasm meets the referee's pins (pins4r.sha256; S4r 8 of 8 gates, the cost a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S4m: the committed kernel_s4m.wasm meets the referee's pins (pins4m.sha256; S4m 7 of 7 gates, the cost a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S4s: the committed kernel_s4s.wasm meets the referee's pins (pins4s.sha256; S4s 8 of 8 gates, the cost a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S4f: the committed kernel_s4f.wasm meets the referee's pins (pins4f.sha256; S4f 10 of 10 gates) (not touched by this PR)
+  SKIP  the kernel, S4i: the committed kernel_s4i.wasm meets the referee's pins (pins4i.sha256; S4i 8 of 8 gates, the gate's own solves of two waters and the cost a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S5h: the committed kernel_s5h.wasm meets the referee's pins (pins5h.sha256; S5h 7 gates, the cost a quiet-machine run and red in four of its nine scenes) (not touched by this PR)
+  PASS  the kernel, the sheet in counts: build_s5n.sh's default is kernel_s5n.wasm, count5v.mjs D0 to D4 with no walk, 13 of 13 faults caught
+  SKIP  the kernel, S4g: the committed kernel_s4g.wasm meets the referee's pins (pins4g.sha256; S4g 5 gates, the cost a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S5g: the committed kernel_s5g.wasm meets the referee's pins (pins5g.sha256; S5g 13 of 14 gates, N3 red by its energy as reported, the costs T6 and N5 quiet-machine runs) (not touched by this PR)
+  SKIP  the kernel, S5i: the committed kernel_s5i.wasm meets the referee's pins (pins5i.sha256; S5i 5 of 5 gates, the cost a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S5c: the committed kernel_s5c.wasm meets the referee's pins (pins5c.sha256; S5c 4 of 4 gates with no walk, G1 and G2 walked by hand, the cost a quiet-machine run) (not touched by this PR)
+  SKIP  the kernel, S5a, the final law: the committed kernel_s5a.wasm is the spread walk's text on its rows' record (pins5a.sha256; gate5a.mjs 15 of 15 without the costs L8 and W4, which are quiet-machine runs, W4 red in two whole runs of three as reported) (not touched by this PR)
+  SKIP  the kernel, S5e: the committed kernel_s5e.wasm meets the referee's pins (pins5e.sha256; gate5e.mjs 12 of 12 lines, without the springs' walks, the classical and the thin end, the book and the cost) (not touched by this PR)
+  FAIL  the kernel's stakes: each frozen file of kernel/stakes is its freeze commit's text byte for byte (cd engine/kernel/stakes; bash check.sh; a shallow clone needs git fetch --unshallow)
+  SKIP  holon-scene reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-scene: the section law, zoom, the edge law, the floor, the verdict, the sums checker (not touched by this PR)
+  SKIP  holon-scene builds for wasm32-unknown-unknown (not touched by this PR)
+  PASS  the toy's wall holds: docs/play cites no record and no record cites it
+  SKIP  holon-runtime reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-runtime: project/reconstruct inverse, torque by finite difference, the free rotor, the rigid clock (not touched by this PR)
+  SKIP  holon-campaign reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-campaign: gate/plant/price/stake/record gates pass, example builds (not touched by this PR)
+  SKIP  holon-md reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-md threaded/serial bit-identity gates pass (not touched by this PR)
+  SKIP  holon-device reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-device: the device class round-trips, and an unknown tag is refused (not touched by this PR)
+  SKIP  holon-draw reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-draw: a pick names one instance, detail coarsens a tagged mark and never removes it, a modal layer takes every pick, a stale tile not drawn, a far origin keeps its precision (not touched by this PR)
+  PASS  INTERFACE.md section 9 matches the CSD/5 registry: 24 primitives, 60 slots, slot before key
+  SKIP  holon-draw-atoms reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-draw-atoms: the hydrogen scenes load and draw one picked sphere per atom; a held atom follows the pointer (not touched by this PR)
+  SKIP  holon-draw-ladder reaches 0 tests (gate 9's disease: passing without covering anything) (not touched by this PR)
+  SKIP  holon-draw-ladder: rungs tile the range, a pixel spans the same metres on every window, the hadron chain solves and steps (not touched by this PR)
+  SKIP  holon declarations: the registry compiles, agrees with the engine's ladder, every refusal has a vector, HOLONS.md is fresh (not touched by this PR)
+  PASS  every non-exempt prereg passes the prereg audit (saw 198)
+  PASS  prereg cross-references resolve to a tracked file
+  PASS  every non-exempt crate has a stated invocation in ci-gates.sh
+  SKIP  h3ere2-eval builds and its unit tests pass (not touched by this PR)
+  SKIP  holon-draw + holon-draw-atoms gates pass (zero Bevy) (not touched by this PR)
+  SKIP  holon-chem referee/FCI/pair/E1 gates pass (not touched by this PR)
+  SKIP  holon-render ledger/amendment/cluster gates pass (not touched by this PR)
+  SKIP  q8-mps C2 TDVP gates pass (exactness, order, 4 planted defects fire) (not touched by this PR)
+  SKIP  holon-draw-atoms compiles cleanly for wasm32 (replaces retired Bevy shell) (not touched by this PR)
+  PASS  browser artifact runs (wasm ABI, shipped tables, provenance refusals)
+  PASS  workbench artifact runs (ledgered hand, fired fences, bit-identical replay)
+    sources (70): FRAME.md, PREDICTIONS.md, README.md, OBJECT.md, STEELMAN.md, STANCE.md, conformance/sources/SOURCES1.md, formal/tla/README.md, conformance/omega/DBETA1_RESULTS.md, conformance/omega/FIRST_HEAT2_STAKE.md, conformance/omega/RIPPLES1_STAKE.md, conformance/omega/RIPPLES1_AMEND1.md, conformance/omega/RIPPLES2_STAKE.md, conformance/omega/NODES_READ1_RESULTS.md, conformance/omega/COLOUR1_RESULTS.md, conformance/omega/DIAL2_RESULTS.md, conformance/omega/BEAT_CYCLE1_RESULTS.md, conformance/sources/SOURCES2.md, conformance/unify/ONE_CONTENT1_RESULTS.md, conformance/ARITH1_RESULTS.md, archive/2026-12-02/OBJECT.md, archive/2026-12-02/CAMPAIGNS.md, archive/2026-12-02/STANCE.md, conformance/omega/CELL_WIDTH1_RESULTS.md, conformance/omega/FRAME_CHECKS1_RESULTS.md, conformance/omega/FRAME_WORDS1_RESULTS.md, conformance/omega/FRAME_DERIVE1_RESULTS.md, conformance/omega/FRAME_SIXTEEN1_RESULTS.md, conformance/omega/FRAME_THIRDS1_RESULTS.md, conformance/omega/FRAME_SUMMARY.txt, conformance/omega/FRAME_JOIN1_RESULTS.md, conformance/baryo/overshoot1/CONST_TAU_WALK.md, conformance/unify/RUNNING1_RESULTS.md, conformance/unify/CHARGES1_RESULTS.md, conformance/unify/ORDER_LIMIT1_RESULTS.md, conformance/unify/LINKS1_STAKE.md, conformance/unify/CELL1_RESULTS.md, conformance/unify/TRIPLET_C1_RESULTS.md, conformance/unify/RCHARGES1_RESULTS.md, conformance/unify/SPLIT1_RESULTS.md, conformance/unify/CELL1_STAKE.md, conformance/rank/STABFID6B_PREREG.md, conformance/crystal/VACUUM_GAP1_RESULTS.md, standard/registry/cosmos.frame.json, standard/registry/cosmos.frame_walk.json, standard/registry/cosmos.frame_join.json, conformance/unify/LORENTZ1_RESULTS.md, PRIOR_ART.md, conformance/unify/GROUP1_RESULTS.md, conformance/unify/GENERATIONS1_RESULTS.md, conformance/unify/LINKS1_RESULTS.md, conformance/unify/MASSES1_RESULTS.md, conformance/unify/SPECTRUM1_RESULTS.md, conformance/unify/TRIPLET1_RESULTS.md, conformance/rank/STABFID45_RESULTS.md, engine/kernel/S0_RESULTS.md, engine/kernel/S1_RESULTS.md, engine/kernel/S2_RESULTS.md, engine/kernel/S3_RESULTS.md, engine/kernel/S4_RESULTS.md, CAMPAIGNS.md, conformance/omega/FRAME_JOIN1_STAKE.md, engine/crates/holon-closure/src/frame.rs, conformance/unify/LORENTZ2_RESULTS.md, conformance/unify/LORENTZ3C_ROUTE_R.md, conformance/BENCHMARKS.md, conformance/rank/WITNESS_EQUIVALENCE.md, papers/one_walk/one_walk.tex, conformance/omega/NU_GAPS1_STAKE.md, conformance/sources/SOURCES3.md
+    (a) plain: 93 numbers checked, 69 distinct, 0 not found in a source
+    (a) sci: 1075 numbers checked, 469 distinct, 0 not found in a source
+    FAIL  (a) sci: commit 733c35c1 is in a source or the repository
+    (b) plain: 0 GitHub links (0 distinct), all paths exist: true
+    FAIL  (b) sci: links pinned to a commit outside this history, or to a path it does not hold: https://github.com/CIRISAI/CIRISHolon/blob/fbbae90b/conformance/omega/NU_GAPS1_STAKE.md
+    (b) sci: 187 GitHub links (115 distinct), all paths exist: true
+    (c) 16 cards on the plain page, 16 rows on the scientists page
+    (d) plain page: 147 sentences, longest 15 words ("The first sum says each proton breaks apart, but only after a very long time."), digits outside number lines 0
+    (e) both pages: two foot buttons each, targets resolve
+    end_smoke: 99 checks pass, 2 fail
+  FAIL  end pages: every declaration digest, number and link on them resolves
+  PASS  water cube page: its water is the kernel's flow module byte for byte and meets the referee's pins through the page's messages with the five ledgers at 0, its engine, its sheet and its copy of the kernel's clock are their sources', heat passes only through a held face, the picture has no clock, the zoom keeps the kernel's ledger and the ice's edge at every level, and its molecules start from the engine's cell inside what their runs checked
+  PASS  archive 2026-12-02: every file is byte for byte as it was moved
+  PASS  archive 2026-12-03: every file is byte for byte as it was moved
+  PASS  archive 2026-12-03b: every file is byte for byte as it was moved
+  PASS  archive 2026-12-04: every file is byte for byte as it was moved
+  PASS  archive 2026-12-04b: every file is byte for byte as it was moved
+  PASS  archive 2026-12-04c: every file is byte for byte as it was moved
+  PASS  archive 2026-12-04d: every file is byte for byte as it was moved
+  PASS  archive 2026-12-04e: every file is byte for byte as it was moved
+  PASS  archive 2026-12-04f: every file is byte for byte as it was moved
+  PASS  archive 2026-12-04g: every file is byte for byte as it was moved
+  PASS  archive 2026-12-04h: every file is byte for byte as it was moved
+  PASS  archive 2026-12-06: every file is byte for byte as it was moved
+  PASS  archive 2026-12-07-paper-drafts: every file is byte for byte as it was moved
+  PASS  archive 2026-12-07: every file is byte for byte as it was moved
+  PASS  archive 2026-12-08: every file is byte for byte as it was moved
+  PASS  archive 2026-12-09: every file is byte for byte as it was moved
+  PASS  archive 2026-12-09b: every file is byte for byte as it was moved
+  PASS  archive 2026-12-09c: every file is byte for byte as it was moved
+  PASS  archive 2026-12-09d: every file is byte for byte as it was moved
+  PASS  archive 2026-12-11: every file is byte for byte as it was moved
+  PASS  archive 2026-12-12: every file is byte for byte as it was moved
+  PASS  archive 2026-12-12b: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13b: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13c: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13d: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13e: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13f: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13g: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13h: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13i: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13j: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13k: every file is byte for byte as it was moved
+  PASS  archive 2026-12-13l: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14a: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14b: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14c: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14d: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14e: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14f: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14g: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14h: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14i: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14j: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14k: every file is byte for byte as it was moved
+  PASS  archive 2026-12-14l: every file is byte for byte as it was moved
+  PASS  archive 2026-12-15a: every file is byte for byte as it was moved
+  PASS  archive 2026-12-15b: every file is byte for byte as it was moved
+  PASS  archive 2026-12-15c: every file is byte for byte as it was moved
+  PASS  archive 2026-12-15d: every file is byte for byte as it was moved
+  PASS  archive 2026-12-15e: every file is byte for byte as it was moved
+  PASS  archive 2026-12-15f: every file is byte for byte as it was moved
+  PASS  archive 2026-12-15g: every file is byte for byte as it was moved
+  PASS  archive 2026-12-15h: every file is byte for byte as it was moved
+  PASS  archive 2026-12-16: every file is byte for byte as it was moved
+  PASS  archive 2026-12-18: every file is byte for byte as it was moved

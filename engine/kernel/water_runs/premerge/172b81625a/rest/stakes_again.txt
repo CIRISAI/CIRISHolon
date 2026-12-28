@@ -1,0 +1,23 @@
+Mon Dec 28 21:05:40 UTC 2026
+light: 71 pass, 111 skip, 2 fail
+  FAIL  the kernel's stakes: each frozen file of kernel/stakes is its freeze commit's text byte for byte (cd engine/kernel/stakes; bash check.sh; a shallow clone needs git fetch --unshallow)
+  FAIL  end pages: every declaration digest, number and link on them resolves
+equal   S5R_STAKE.md 60ee71941e13d048de9a3a7a7914c49f3ac623bc2e2888a0ec7d2a28875105b8 = engine/SCAFFOLD.md at e6ab5ebf from '### 15.6 S5r'
+equal   S5R_AMENDMENT_18.md ff3409467b78875b4bbbf17a06f7745d4313c307176c003b2ba58f8324bbaeec = engine/kernel/SPEC_S5.md at e6ab5ebf from '## Amendment 18,'
+equal   S5R_AMENDMENT_19.md c1333cf3f65d879a3e2692da9bc8064d4644fc7c6a45329df09bdf904dd1e88b = engine/kernel/SPEC_S5.md at 7026300b from '## Amendment 19,'
+equal   S5R_AMENDMENT_20.md c9d7d50cb8ea5afdfe367341745133f2c7d556dc748f916a1fd68bd7ea8baa65 = engine/kernel/SPEC_S5.md at 6e2a38c1 from '## Amendment 20,'
+equal   S5M_STAKE.md 61c99817cda29c0f2ec7fa5d6b0dad7c94aaa76317e4e9f9cdbee68d75a39bc0 = engine/SCAFFOLD.md at 91540dad from '### 15.7 S5m'
+equal   S5M_AMENDMENT_21.md 7d2e7d2fa817a92a64ad09570ef3139a3f8c45745e84a1795219e940565d06f2 = engine/kernel/SPEC_S5.md at 91540dad from '## Amendment 21,'
+equal   S5M_AMENDMENT_22.md 82d2acd50f2bef76825bbb7b4d07935cabd5e7c1c69e32c7375a60e60e6ee8f1 = engine/kernel/SPEC_S5.md at 80b2cc11 from '## Amendment 22,'
+equal   S5M_AMENDMENT_23.md c6d306ba78dba23426f7f5c7d8ae3059cbbae6c133c36a4e5149d00f6facb746 = engine/kernel/SPEC_S5.md at 984c055a from '## Amendment 23,'
+equal   S5M_AMENDMENT_24.md bb7623fe1051eff9ad393591b5ea6df11b72f568cd910cd1e821c37d6a18e90a = engine/kernel/SPEC_S5.md at 92dbe505 from '## Amendment 24,'
+equal   S5M_AMENDMENT_25.md 054ab62268a878cf128e505763e1c089d0ca674616ccc8ace039367d21810699 = engine/kernel/SPEC_S5.md at 8a695b3b from '## Amendment 25,'
+equal   S5W_STAKE.md 694b67b0382bbb4bdc2b94b40d9bfa58770a569f4c4d52ccbdf3976bfd64190d = engine/SCAFFOLD.md at c1935283 from '### 15.8 S5w'
+equal   S5W_AMENDMENT_26.md 757ad201eb36818a84c40698f81b99dd1459696df39e9f263ae7a98fb9935a25 = engine/kernel/SPEC_S5.md at c1935283 from '## Amendment 26,'
+equal   S5W_AMENDMENT_27.md 58c96bc7aabddb5cac62840349018d3de3017258a46c78b57067fe538d114e3d = engine/kernel/SPEC_S5.md at c3ced278 from '## Amendment 27,'
+equal   S5W_AMENDMENT_28.md f1598e05f1b29995185910f23dc54907665099c3ba525c60e86f2e5c2322f854 = engine/kernel/SPEC_S5.md at 9b85614f from '## Amendment 28,'
+equal   S5W_AMENDMENT_29.md 0ca83f6a920c1550cbd72ae099245015634173df18f1994b144805575d087174 = engine/kernel/SPEC_S5.md at 094e11ab from '## Amendment 29,'
+stakes: 15 of 15 frozen files equal their commits' text
+exit 0
+
+[exited with code 0]

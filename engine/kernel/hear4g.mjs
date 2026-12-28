@@ -36,8 +36,9 @@ const pairOf = (r, a, b, side, f) => {
 };
 // one frame: kJ/mol a molecule over the heard ones, [the oxygens' squares, the hydrogens'] a shell
 const frame = (r, side, ice) => {
-  const n = r.length / 9, order = Array.from({ length: n }, (_, i) => i).sort((a, b) => r[(9 * a) + 2] - r[(9 * b) + 2]);
-  const [lo, hi] = ice ? [0.2, 0.8] : [0.25, 0.75], heard = new Set(order.slice(Math.round(lo * n), Math.round(hi * n)));
+  const n = r.length / 9, [lo, hi] = ice ? [0.2, 0.8] : [0.25, 0.75];
+  const order = Array.from({ length: n }, (_, i) => i).sort((a, b) => r[(9 * a) + 2] - r[(9 * b) + 2]);
+  const heard = new Set(order.slice(Math.round(lo * n), Math.round(hi * n)));
   const sums = SHELLS.map(() => [0.0, 0.0]), near = FIT.map(() => 0);
   for (const a of heard) {
     for (let b = 0; b < n; b++) {
@@ -58,23 +59,28 @@ const walks = readdirSync(out).filter((f) => /^walk_.*\.json$/.test(f)).sort().m
   const w = JSON.parse(readFileSync(join(out, f), 'utf8')), raw = readFileSync(join(out, f.replace(/json$/, 'f32')));
   const all = new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4), per = 9 * w.n;
   const got = w.frames.map((_, q) => frame(all.subarray(q * per, (q + 1) * per), w.side, w.kind === 'ice'));
-  // a molecule's lag past its own water's, for hydrogen's mass h: the oxygens' squares stay and the hydrogens' go as 1/h
-  const of = (h, shells = SHELLS.map((_, k) => k)) => got.map((g) => shells.reduce((s, k) => s + g.sums[k][0] + (g.sums[k][1] / h), 0));
-  const blocks = (v) => [0, 1, 2, 3].map((b) => mean(v.slice(Math.floor((b * v.length) / 4), Math.floor(((b + 1) * v.length) / 4))));
+  // a molecule's lag past its own water's, for hydrogen's mass h: the oxygens' squares stay and the hydrogens' go
+  // as 1/h
+  const of = (h, shells = SHELLS.map((_, k) => k)) => got.map((g) => shells.reduce((s, k) => s + g.sums[k][0]
+    + (g.sums[k][1] / h), 0));
+  const cut = (v, b) => Math.floor((b * v.length) / 4);
+  const blocks = (v) => [0, 1, 2, 3].map((b) => mean(v.slice(cut(v, b), cut(v, b + 1))));
   const told = (v) => [mean(v), v.length >= 8 ? sem(blocks(v)) : null];
   // the form's doubt: a shell's pairs a molecule, halved, times what the folds leave of the shell's mean (the mean
   // left and the rms over the root of its pairs, together), the shells together; for hydrogen, and half for deuterium
   const near = FIT.map((_, s) => mean(got.map((g) => g.near[s])));
   const doubt = Math.hypot(...FIT.map((s, q) => 0.5 * near[q] * Math.hypot(s.mean, s.rms / Math.sqrt(s.pairs))));
-  return { name: f.slice(5, -5), near, doubt, kind: w.kind, frames: w.frames.length, rho: told(w.frames.map((x) => x.rho)),
+  return { name: f.slice(5, -5), near, doubt, kind: w.kind, frames: w.frames.length,
+    rho: told(w.frames.map((x) => x.rho)),
     t: mean(w.frames.map((x) => x.t)), H: told(of(1)), D: told(of(2)),
     shells: SHELLS.map((s, k) => ({ under: s, H: mean(of(1, [k])), D: mean(of(2, [k])) })) };
 });
 const heard = { what: 'the electrons\' lag past the lone waters\', kJ/mol a molecule, on law 7\'s walked places; '
   + 'the form of form.json, the mean field, aug-cc-pVDZ', reach: REACH, walks, slopes: {} };
 for (const w of walks) {
-  console.log(`${w.name}: ${w.rho[0].toFixed(4)} g/cm3, ${w.t.toFixed(1)} K, ${w.frames} frames: H ${w.H[0].toFixed(4)} `
-    + `± ${(w.H[1] ?? NaN).toFixed(4)}, D ${w.D[0].toFixed(4)} ± ${(w.D[1] ?? NaN).toFixed(4)} kJ/mol a molecule, the form's doubt ${w.doubt.toFixed(4)}; by shells `
+  console.log(`${w.name}: ${w.rho[0].toFixed(4)} g/cm3, ${w.t.toFixed(1)} K, ${w.frames} frames: H `
+    + `${w.H[0].toFixed(4)} ± ${(w.H[1] ?? NaN).toFixed(4)}, D ${w.D[0].toFixed(4)} ± ${(w.D[1] ?? NaN).toFixed(4)} `
+    + `kJ/mol a molecule, the form's doubt ${w.doubt.toFixed(4)}; by shells `
     + `${w.shells.map((s) => `under ${s.under} A ${s.H.toFixed(4)}`).join(', ')}`);
 }
 for (const kind of ['liquid', 'ice']) {

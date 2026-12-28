@@ -80,7 +80,8 @@ if (what === 'pairs') {
   run(join(out, `pairs_${space}.jsonl`), set === 'all' ? all() : near(), space,
     [[3, 3], [3, 1], [3, 2], [1, 1], [2, 2]], 'pairs');
 } else if (what === 'triples') {
-  run(join(out, 'triples_1.jsonl'), triples(), 1, [[7, 7], [7, 3], [7, 5], [7, 6], [7, 1], [7, 2], [7, 4]], 'triples');
+  run(join(out, 'triples_1.jsonl'), triples(), 1, [[7, 7], [7, 3], [7, 5], [7, 6], [7, 1], [7, 2], [7, 4]],
+    'triples');
 } else if (what === 'read') {
   // kJ/mol: a place's lag by the count's masses, hydrogen's 1 or 2
   const KJ = 2625.4996394799, U = 1822.888486209;
@@ -100,7 +101,8 @@ if (what === 'pairs') {
   console.log('triple  sides, A   the three\'s own part, the pairs\' sum, their ratio: H; the same: D; kJ/mol');
   for (const t of lines(join(out, 'triples_1.jsonl'))) {
     const q = t.parts, say = [1, 2].map((h) => {
-      const L = (k) => lag(q[k], h), pairs = ((L('73') + L('75')) + L('76')) - (2.0 * ((L('71') + L('72')) + L('74')));
+      const L = (k) => lag(q[k], h);
+      const pairs = ((L('73') + L('75')) + L('76')) - (2.0 * ((L('71') + L('72')) + L('74')));
       const own = (L('77') - ((L('73') + L('75')) + L('76'))) + ((L('71') + L('72')) + L('74'));
       return `${own.toFixed(5)} ${pairs.toFixed(5)} ${(own / pairs).toFixed(3)}`;
     });
@@ -116,7 +118,8 @@ if (what === 'pairs') {
   // the rms over the shell's pairs.
   const KJ = 2625.4996394799, U = 1822.888486209, rows = lines(join(out, 'pairs_1.jsonl'));
   const part = (p, heavy) => KJ * ['33', '31', '32'].reduce((s, k, j) => s + ((j ? -1 : 1)
-    * p[k].reduce((t, x, m) => t + ((m % 3 === 0) === heavy ? x / (2.0 * U * (heavy ? 16.0 : 1.0)) : 0.0), 0.0)), 0.0);
+    * p[k].reduce((t, x, m) => t + ((m % 3 === 0) === heavy ? x / (2.0 * U * (heavy ? 16.0 : 1.0)) : 0.0),
+      0.0)), 0.0);
   const D = rows.map(({ x }) => {
     const d = [[], [], []];
     for (let i = 0; i < 3; i++) {
@@ -127,7 +130,8 @@ if (what === 'pairs') {
     }
     return d;
   });
-  const feats = (k) => D.map((d) => [...[0, 1, 2].map((q) => d[q].reduce((s, r) => s + Math.exp(-k[q] * (r - 2.0)), 0.0)),
+  const feats = (k) => D.map((d) => [
+    ...[0, 1, 2].map((q) => d[q].reduce((s, r) => s + Math.exp(-k[q] * (r - 2.0)), 0.0)),
     ...[0, 1, 2].map((q) => d[q].reduce((s, r) => s + (1.0 / r), 0.0))]);
   const solve = (A, b) => {   // by elimination with the greatest pivot
     const n = b.length, M = A.map((r, i) => [...r, b[i]]);
@@ -144,7 +148,8 @@ if (what === 'pairs') {
     return M.map((r, i) => r[n] / r[i]);
   };
   const all = rows.map((_, i) => i), SIX = [0, 1, 2, 3, 4, 5];
-  const least = (F, y, set) => solve(SIX.map((i) => SIX.map((j) => set.reduce((s, q) => s + (F[q][i] * F[q][j]), 0.0))),
+  const least = (F, y, set) => solve(
+    SIX.map((i) => SIX.map((j) => set.reduce((s, q) => s + (F[q][i] * F[q][j]), 0.0))),
     SIX.map((i) => set.reduce((s, q) => s + (F[q][i] * y[q]), 0.0)));
   const at = (F, a, i) => F[i].reduce((t, v, j) => t + (a[j] * v), 0.0);
   // what the folds leave of each pair
@@ -188,8 +193,8 @@ if (what === 'pairs') {
       + `${rms(y).toExponential(2)} kJ/mol; by shell, mean and rms: `
       + `${shells.map((s) => `${s.from}-${s.to} A ${s.mean.toFixed(5)} ${s.rms.toFixed(5)}`).join(', ')}`);
   }
-  writeFileSync(join(out, 'form.json'), `${JSON.stringify({ what: 'the pair\'s part of the electrons\' lag, kJ/mol: a sum '
-    + 'over the sites of two waters of strength exp(-rate (r - 2)) + far / r, r in A; kinds O-O, O-H, H-H; the '
+  writeFileSync(join(out, 'form.json'), `${JSON.stringify({ what: 'the pair\'s part of the electrons\' lag, kJ/mol: '
+    + 'a sum over the sites of two waters of strength exp(-rate (r - 2)) + far / r, r in A; kinds O-O, O-H, H-H; the '
     + 'oxygens\' squares by the mass 16 u and the hydrogens\' by 1 u (halved for deuterium); the mean field, '
     + 'aug-cc-pVDZ, each water in the pair\'s functions; shells: what ten folds leave, by the oxygens\' distance',
   module: digest, pairs: rows.length, ...form })}\n`);
@@ -198,6 +203,7 @@ if (what === 'pairs') {
   console.log(`all: ${all().length} pairs`);
   console.log(`triples: ${triples().map((t) => `${t.i}:${t.r.map((v) => v.toFixed(2)).join('/')}`).join(' ')}`);
 } else {
-  console.log('usage: node run4g.mjs pairs --space 1|2 [--set near|all] [--of k/n] | triples [--of k/n] | list | read | fit');
+  console.log('usage: node run4g.mjs pairs --space 1|2 [--set near|all] [--of k/n] | triples [--of k/n] | list '
+    + '| read | fit');
   process.exit(2);
 }

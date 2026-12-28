@@ -4,20 +4,21 @@
 // adds in the law of the step, a clock for each part of the force, one, two and three waters in a wider space and at
 // that space's limit, what their arms give back to a neighbour, the law that joins that space, the law in which the
 // whole liquid answers, three waters at their own space's limit and past second order, what pulls a water's arm,
-// what a water answers to all of its neighbours at once and what it adds when their arms answer too, the electrons'
-// lag behind the moving nuclei, the law that sees a neighbour finer, the nuclei's motion held in counts, the walk
-// that keeps each molecule's spread, the chain that lays the cube's sheet from a walk, that sheet in counts, heavy
-// water beside ordinary water, a trial law's walks beside real water, and the row of the cube's clock read from the
-// walk of its molecules. Two groups more hold the trials a tier's brief stands on: one pair of molecules solved from
-// end to end, and the fit of the law's numbers. Code only. Each number is read from a module's exports, from a
-// pinned results file or from a run's or a trial's log, and none is typed here.
+// what a water answers to all of its neighbours at once and what it adds when their arms answer too, a pair's inner
+// electrons and light's first order, the electrons' lag behind the moving nuclei, the law that sees a neighbour
+// finer, the nuclei's motion held in counts, the walk that keeps each molecule's spread, the chain that lays the
+// cube's sheet from a walk, that sheet in counts, heavy water beside ordinary water, a trial law's walks beside real
+// water, and the row of the cube's clock read from the walk of its molecules. Two groups more hold the trials a
+// tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only.
+// Each number is read from a module's exports, from a pinned results file or from a run's or a trial's log, and none
+// is typed here.
 //
 // usage: node study/forward/kernel.tiers_up/make_records.mjs [options]
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
-//                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, shared, lag, fine, motion,
-//                   spread, sheet, counted, heavy, trial, cells, row, pair_trial and crossing_trial
+//                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, shared, inner, lag, fine,
+//                   motion, spread, sheet, counted, heavy, trial, cells, row, pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -65,6 +66,7 @@ const TIER = {
   pulls: { make: pulls, module: "kernel_s4r.wasm", tag: "4r", results: "S4R_RESULTS.md" },
   summed: { make: summed, module: "kernel_s4m.wasm", tag: "4m", results: "S4M_RESULTS.md" },
   shared: { make: shared, module: "kernel_s4s.wasm", tag: "4s", results: "S4S_RESULTS.md" },
+  inner: { make: inner, module: "kernel_s4i.wasm", tag: "4i", results: "S4I_RESULTS.md" },
   lag: { make: lag, module: "kernel_s4g.wasm", tag: "4g", results: "S4G_RESULTS.md" },
   fine: { make: fine, module: "kernel_s5s.wasm", tag: "5s", results: "S5S_RESULTS.md" },
   motion: { make: motion, module: "kernel_s5n.wasm", tag: "5n", results: "S5N_RESULTS.md" },
@@ -1603,6 +1605,144 @@ async function shared(mod) {
   link("third.joint_answer", "led_to", "shared.passes", "The theorem leaves it to solves how much the answers of waters add to each other's pull, and the solves of 48 places say it.", "shared");
   link("third.carried", "led_to", "shared.line", "The theorem leaves it to solves whether ice and the liquid lie on one line, and the solves lay them on one and tell what it leaves.", "shared");
   link("shared.line", "qualifies", "fine.fit", "Law 7's rows hold the arms' answers to one and to two neighbours at rest, and the line says what the whole crowd's answer is in the same words.", "shared");
+}
+
+// ============================================================ the inner electrons and the light: kernel_s4i.wasm
+// The numbers are S4I_RESULTS.md's, which run4i.mjs tells of the kept solves. The module solves the bond again here,
+// the kept lines are summed again, and a number that the results print otherwise stops the group.
+async function inner(mod) {
+  const whose = TIER.inner.results, told = results("inner").replaceAll("−", "-"), found = since(kernel(whose), TODAY);
+  checks("inner", found);
+  const N = "([\\d.]+)", M = "(-[\\d.]+)", words = (...parts) => new RegExp(parts.join(""));
+  const bare = (x) => x.replace("-", ""), minus = (x) => x.replace("-", "−");
+
+  const [functions] = pick(told, /on oxygen and aug-cc-pVDZ on hydrogen a water has (\d+) functions\./, whose);
+  const [apart, field, outer, innermost, light, both, onField] = pick(told, words(`The bond at ${N} Å, .*? `,
+    `\\| ${M} \\| ${M} \\| \\*\\*${M}\\*\\* \\| \\*\\*\\+${N}\\*\\* \\| \\*\\*${M}\\*\\* \\| `,
+    `The light on the field alone is \\+${N},`), whose);
+  const [pairs, whole] = pick(told, /On (\d+) pairs of the walked liquid, (\d+) pairs at two spreads of it,/, whose);
+  const [held, heldOff, push, pushOff] = pick(told, words(`A molecule of that liquid holds ${M} ± ${N} kJ/mol of the `,
+    `word, and the same places push by ${M} ± ${N} MPa\\.`), whose);
+  const [edge, near] = pick(told, words(`The pairs whose oxygens stand under ${N} Å hold ${M} kJ/mol of the word\\.`), whose);
+  const [due, bar] = pick(told, /\| FI5 [^|]*\| (-[\d.]+); [^|]*\| ([\d.]+); [^|]*\|/, whose);
+  const [past, foretold] = pick(told, /(\w+) of the (\w+) rows that the brief foretells are past twice their error\./, whose);
+  const [contact, oxygens, left, bonded, of, rest, restOff] = pick(told, words(`a pair's word is ${M} times the sum of `,
+    `.*? and ${M} times .*? They leave ${N} kJ/mol rms of the (\\d+) bonded pairs' ${N}, .*? Over the liquid they leave `,
+    `${M} ± ${N} kJ/mol a molecule\\.`), whose);
+  const [density, kept, keptOff] = pick(told, words(`\\| the word by the two numbers on law 7's kept places, at ${N}, `,
+    `[^|]* g/cm³ \\| ${M} ± ${N}, `), whose);
+  const [arm, angle] = pick(told, words(`A lone water's rest moves by ${M} Å and \\+${N}° with both`), whose);
+  const [mean] = pick(told, /\| the light's slope of the field less its mean: a lone water (\S+) hartree,/, whose);
+  const alpha = String(Number(pick(told, /The spaces are declared, and so is the fine-structure number, ([\d.]+e-\d+)\./, whose)[0]));
+
+  // the bond solved again, the kept lines summed again
+  const V = await import(pathToFileURL(kernel("scripts4i.mjs")).href), H = await import(pathToFileURL(kernel("run4i.mjs")).href);
+  const { BONDED } = await import(pathToFileURL(kernel("scripts4h.mjs")).href);
+  const LINES = kernel("s4i_runs/pairs_liquid.jsonl"), MANY = kernel("s4i_runs/twins.json"), RULE = kernel("s4i_runs/rule.json");
+  const [kelvin, reach] = pick(read(MANY).what, /a walked liquid at (\d+) K .* in all to ([\d.]+) angstrom/, "twins.json");
+  const reading = standing("s4i_read.json", false, { module: TIER.inner.module, module_sha256: sha(mod), lines_sha256: sha(LINES),
+    twins_sha256: sha(MANY), rule_sha256: sha(RULE), results_sha256: sha(kernel(whose)) }, () => {
+    const to = (x) => Number(x.toFixed(6)), kj = (v) => to(V.KJ * v), one = V.innerOf(V.load(mod), V.sidesOf(V.BOND));
+    if (one.why) throw new Error(`the bond is refused, code ${one.why}`);
+    const p = V.named(one.said), W = read(MANY).weights, by = read(RULE).numbers;
+    const P = V.lines(V.RUNS, "pairs").filter((l) => l.file === path.basename(LINES)).map((l) => ({ x: l.x, ...V.named(l.said) }));
+    const two = (f, t) => (f(P[2 * t]) + f(P[2 * t + 1])) / 2, within = (t) => two((l) => V.oxygens(l.x), t) < Number(edge);
+    const sum = (part, some = () => true) => kj(W.reduce((s, w, t) => s + (some(t) ? w * two((l) => l[part], t) : 0), 0));
+    const close = P.filter((l) => V.bonded(l.x)), rests = H.rests({ dir: V.RUNS, kernel: mod }, false).moves;
+    return { unit: "kJ/mol, where none is named",
+      bond: { how: "solved again by i_pair on the module, the pair less its two waters in the pair's functions",
+        oxygens_angstrom: to(V.oxygens(V.BOND)), columns: one.columns[0], field: kj(p.field), outer_electrons: kj(p.outer),
+        inner_electrons: kj(p.inner), light: kj(p.light), light_on_the_field: kj(p.slope), light_mean_on_the_field: kj(p.mean), word: kj(p.word) },
+      a_molecule_of_the_liquid: { how: "the mean of a pair's two spreads times how many such pairs a molecule has, summed over the kept lines",
+        lines: P.length, pairs: W.length, inner_electrons: sum("inner"), light: sum("light"), word: sum("word"), word_of_the_near_pairs: sum("word", within) },
+      two_numbers: { how: "rule.json's two on the bonded pairs that they were formed on, with no tenth left out", a_contact: by[0], the_oxygens: by[1],
+        bonded: close.length, word_rms: to(V.rms(close.map((l) => V.KJ * l.word))), left_rms: to(V.rms(close.map((l) => V.KJ * l.word - V.wordBy(by, l.x)))) },
+      lone_water: { how: "the moves of its rest from the kept solves, angstrom and degrees", inner_electrons: rests.inner.map(to), light: rests.light.map(to),
+        both: rests.both.map(to) } };
+  });
+  const E = read(reading), B = E.bond, L = E.a_molecule_of_the_liquid, T = E.two_numbers;
+  const agree = (what, value, printed) => {
+    if (value.toFixed(printed.split(".")[1]?.length ?? 0) !== printed) throw new Error(`${whose} has ${printed} for ${what}, and the reading is ${value}`);
+  };
+  for (const [what, value, printed] of [["the bond's length", B.oxygens_angstrom, apart], ["the bond's field", B.field, field],
+    ["its outer electrons", B.outer_electrons, outer], ["its inner electrons", B.inner_electrons, innermost], ["its light", B.light, light],
+    ["its light on the field", B.light_on_the_field, onField], ["its word", B.word, both], ["the liquid's word", L.word, held],
+    ["the near pairs' word", L.word_of_the_near_pairs, near], ["the lines", L.lines, pairs], ["the pairs", L.pairs, whole],
+    ["a contact's number", T.a_contact, contact], ["the oxygens' number", T.the_oxygens, oxygens], ["the bonded pairs", T.bonded, bonded],
+    ["the bonded pairs' word", T.word_rms, of], ["the arm's move", E.lone_water.both[0], arm], ["the angle's move", E.lone_water.both[1], angle]]) agree(what, value, printed);
+
+  const res = file("run", kernel(whose), "the record of the solves"), wasm = file("run", mod, "the module that solved them");
+  const host = file("run", kernel("run4i.mjs"), "the program that solves the pairs and tells them"), control = own("control", "inner.bits");
+  const seen = file("run", reading, "this maker's own solve of the bond and its sums of the kept lines");
+  const liquid = file("run", LINES, "the pairs, each with its eight parts"), many = file("run", MANY, "how many such pairs a molecule has");
+  const HOW = "The solves are by second order with every electron's pairs, in aug-cc-pwCVTZ on oxygen and aug-cc-pVDZ on hydrogen, " +
+    `${functions} functions a water, declared. The nuclei stand still, and a part is the pair less its two waters in the pair's functions.`;
+
+  const lean = path.join(ROOT, "lean/CIRISHolon/FirstOrder.lean");
+  if (fs.existsSync(lean)) statement("inner.slope_is_mean", { found: since(lean, TODAY), kind: "proof",
+    about: "lean/CIRISHolon/FirstOrder.lean least_le_line, slope_ahead_le_mean, mean_le_slope_behind, centred_slope_near_mean, deriv_eq_mean",
+    says: "Let a share of a second quantity join an energy, and take the least over a set of states. Where that least has a slope at no share, " +
+      "the slope is the quantity's own value at a state where the least stands. The slope read by a share each way misses that value by at most half the bend.",
+    when: "The states are any set, the least at no share is reached at one of them, and with a share the energies have a floor. The bend is twice the " +
+      "least at no share, less the two least values by a share each way, over the share. The slope ahead is at most the value and the slope behind at least it. " +
+      "The theorem asks for a least, and a mean field takes one. A sum of second order is none, and its slope in light's share stands on the solves alone. " +
+      `The theorem does not say how large light's part is. The kernel's gate reads light's slope of a lone water's field ${plain(Number(mean))} hartree off its mean.`,
+    grounds: [file("proof", lean, "least_le_line, slope_ahead_le_mean, mean_le_slope_behind, least_bends_down, centred_slope_near_mean and deriv_eq_mean, " +
+      "with no sorry; the axioms are propext, Classical.choice and Quot.sound"), own("mentions", "inner.bits", "the gate, whose test I4 holds light's slope to its mean")],
+    wrong_if: "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+    native: { id: "deriv_eq_mean", label: "CIRISHolon.FirstOrder" },
+    use: { f12: ["premise", "Why light's first order on the cube's water is one number read two ways: the slope of a mean field in light's share, and " +
+      "light's mean on that field's own state."] } });
+
+  statement("inner.bond", { found, about: "what the inner electrons and light's speed add to one hydrogen bond between two waters",
+    says: `In a hydrogen bond whose oxygens stand ${apart} Å apart the waters' inner electrons bind by ${bare(innermost)} kJ/mol, and light's speed takes ` +
+      `${light} of it back. The two together hold ${minus(both)} kJ/mol, and the kernel's seventh law has neither.`,
+    when: `${HOW} The inner electrons' part is the sum over every filled orbital less the sum with each oxygen's inner orbital left out. Light's part is its ` +
+      "first order: the slope of the energy in a share of one matrix, a mass that grows with an electron's speed and the cloud at a nucleus. The matrix takes " +
+      `the fine-structure number as declared, ${alpha}. On the mean field alone it is +${onField}. The field itself holds ${minus(field)} and the outer electrons' second order ${minus(outer)}.`,
+    grounds: [res, host, file("run", kernel("s4i_runs/pairs_1of1.jsonl"), "the bond's eight parts"), wasm, seen, control,
+      own("mentions", "inner.slope_is_mean", "why light's slope of the field is its mean on the field's state")],
+    wrong_if: "run4i.mjs show, run again on these bytes, or another program's solve of the same bond in the same space, reads another part.",
+    numbers: [num("the two together", both, "kJ/mol"), num("the inner electrons", innermost, "kJ/mol"), num("light's first order", light, "kJ/mol"),
+      num("light's first order on the mean field alone", onField, "kJ/mol"), num("the mean field", field, "kJ/mol"),
+      num("the outer electrons' second order", outer, "kJ/mol"), num("the oxygens apart", apart, "Å"), num("functions a water", functions, "functions")],
+    native: { id: "INNER.md, FI2", label: "one bond" },
+    use: { f12: ["premise", "What a bond of the cube's water gains where every electron is solved and light has its speed."] } });
+
+  const kept3 = (x) => x.toFixed(3);
+  statement("inner.liquid", { found, about: "what the inner electrons and light's speed hold a molecule of the kernel's liquid by",
+    says: `The inner electrons and light's speed together bind a molecule of the kernel's walked liquid ${bare(held)} ± ${heldOff} kJ/mol harder. Pairs whose ` +
+      `oxygens stand under ${edge} Å hold ${bare(near)} of it.`,
+    when: `${HOW} Light is taken to first order, with the fine-structure number declared. ${pairs} pairs are solved: ${whole} drawn from walks of the liquid at ${kelvin} K, each at two spreads of it. Each is ` +
+      `weighed by how many such pairs a molecule has, to ${reach} Å between the oxygens. The inner electrons hold ${minus(kept3(L.inner_electrons))} and light +${kept3(L.light)}. ` +
+      `The same places pull the liquid together by ${bare(push)} ± ${pushOff} MPa while they stand still, and what a liquid that answers keeps of it is read on trial alone. ` +
+      `Before the runs ${minus(due)} was foretold, with a bar of ${bar}. By the oxygens' distance ${past.toLowerCase()} of ${foretold} foretold rows are past twice their error.`,
+    grounds: [res, host, liquid, many, wasm, seen, control, own("rests_on", "inner.bond", "the same two parts at one bond")],
+    wrong_if: "run4i.mjs read, run again on other pairs of the liquid, reads a word of another size, or of the other sign.",
+    numbers: [num("the two together, a molecule", held, "kJ/mol", pairs), num("its error", heldOff, "kJ/mol"), num("the inner electrons, a molecule", kept3(L.inner_electrons), "kJ/mol", pairs),
+      num("light's first order, a molecule", kept3(L.light), "kJ/mol", pairs), num(`of the pairs under ${edge} Å`, near, "kJ/mol"), num("the push outward", push, "MPa", pairs),
+      num("its error, the push", pushOff, "MPa"), num("foretold", due, "kJ/mol"), num("its bar", bar, "kJ/mol")],
+    native: { id: "INNER.md, FI5", label: "the liquid" },
+    use: { f12: ["limit", "What the seventh law of the cube's water leaves out of a molecule's bond: its solves hold the inner electrons still and have none of light's first order."] } });
+
+  statement("inner.rule", { found, about: "the word of the inner electrons and of light's speed for the pairs that are not solved",
+    says: `Two numbers carry the word of the inner electrons and of light's speed to a pair of waters that is not solved. Of the ${bonded} bonded pairs among ${pairs} they leave ` +
+      `${left} kJ/mol rms of ${of}, and of the liquid ${minus(rest)} ± ${restOff} kJ/mol a molecule.`,
+    when: `${HOW} Light is taken to first order, with the fine-structure number declared. The first number, ${minus(contact)} kJ/mol, stands before the sum of exp(−${V.RATE}(r − ${V.CONTACT})) over the four ways from an oxygen to a ` +
+      `hydrogen of the other water, r long. The second, ${minus(oxygens)}, stands before exp(−${V.RATE}(R − ${V.OXYGENS})), R from oxygen to oxygen. Both lengths are in Å, and the form is ` +
+      `declared. Each pair is read with the two formed on the other nine tenths, and a pair's two spreads stay together. A pair is bonded where one of the four is under ${BONDED} Å. ` +
+      `On trial the two read ${minus(kept)} ± ${keptOff} kJ/mol a molecule on the kept places of law 7's walk at ${density} g/cm³. No law of the kernel holds them, and no walk takes them.`,
+    grounds: [res, host, file("run", RULE, "the two numbers"), liquid, many, wasm, seen, control, own("rests_on", "inner.liquid", "the word that they carry")],
+    wrong_if: "run4i.mjs rule, run again on other pairs of the liquid, leaves twice this.",
+    numbers: [num("a contact's number", contact, "kJ/mol"), num("the oxygens' number", oxygens, "kJ/mol"), num("left of the bonded pairs, rms", left, "kJ/mol", bonded),
+      num("the bonded pairs' word, rms", of, "kJ/mol", bonded), num("left a molecule", rest, "kJ/mol", pairs), num("its error", restOff, "kJ/mol"),
+      num("on law 7's kept places, a molecule, on trial", kept, "kJ/mol"), num("its error, on trial", keptOff, "kJ/mol")],
+    native: { id: "INNER.md, section 3", label: "choice 5" },
+    use: { f12: ["premise", "What carries the inner electrons and light's speed to every pair that a law of the cube's water is formed on."] } });
+
+  link("next.shift", "led_to", "inner.liquid", "The next space's solves hold each oxygen's inner electrons still, and the same 600 pairs are solved here with every electron.", "inner");
+  link("inner.bond", "qualifies", "next.bond", "That limit holds each oxygen's inner electrons still and has none of light's first order, and these are the two parts that it leaves out.", "inner");
+  link("inner.liquid", "qualifies", "fine.fit", "The solves behind the seventh law's pairs hold each oxygen's inner electrons still and have none of light's first order, and this is what a molecule of the liquid lacks by it.", "inner");
 }
 
 // ============================================================ the electrons' lag behind the nuclei: kernel_s4g.wasm

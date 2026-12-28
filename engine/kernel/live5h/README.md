@@ -12,7 +12,7 @@ real water and the kernel's own, and draws the one the switch names.
   `PICTURES=png`.
 - **The kernel's own water, in the page.** Its sliders' ends, its scenes' steps and every word on it are made from
   `docs/water-cube/waters.js`, which `waters.mjs` writes from the sheet's own folder. On the final law's sheet its
-  slider runs from 205 to 640 K and its air stops at 691 atm. A held face moves by 10 K in each second of the cube:
+  slider runs from 205 to 680 K and its air stops at 691 atm. A held face moves by 10 K in each second of the cube:
   `waters.mjs` says why.
 - **A new sheet** is one command: `bash ../water_runs/page/lay.sh READINGS.json` (`water_runs/page/REPORT.md`).
 
@@ -26,7 +26,7 @@ points and the sheets' SHA-256.
 - **Build:** `node waters.mjs --own DIR`. `DIR` is the folder `sheet5v` wrote (`sheet5v.json`, `sheet5v.bin`). It
   writes `docs/water-cube/waters.js` and `docs/water-cube/sheet5v.bin`, and keeps `own/sheet5v.json`.
 - **Check:** `node check.mjs`, 40 s of processor. `node ../../../docs/water-cube/smoke-waters.mjs`
-  is the page's smoke test, and `node plants.mjs` lays its 42 planted faults.
+  is the page's smoke test, and `node plants.mjs` lays its 45 planted faults.
 - **New messages:** `init` carries `water`, and takes `pace` and `whole`. `{ t: 'pace', x }` takes 1, 5, 20, `'max'`,
   or `null` for the page's own asks by `add`. `{ t: 'draw', every, slice }` sets the least milliseconds between
   pictures.

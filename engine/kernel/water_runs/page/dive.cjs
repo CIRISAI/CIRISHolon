@@ -1,12 +1,12 @@
 // A dive from the whole cube to the molecules, for each water, at a phone's size and wide.
 //   node dive.cjs URL DIR [--only own,real] [--part water] [--scene sc] [--sizes phone,wide]
 // With --scene the scene's button is pressed first, at the page's fastest pace, and the dive begins when the scene's
-// water is one fluid and its coldest cell is at 652 K or hotter (the scene sc), or when the cube holds the part asked
+// water is one fluid and its coldest cell is 10 K or more over the critical point (the scene sc), or when the cube holds the part asked
 // for (every other scene); the pictures then carry the scene's name.
 // URL is the page on a server (serve.mjs). For each water and each size it opens the page on that water, presses the
 // part's button (Water where none is named), and waits until the molecules stand and have run, or until the page
 // says why it shows none. DIR gets dive_<size>_<water>_mid.jpg, in the kernel's heat clock, and
-// dive_<size>_<water>.jpg at the end. It prints what the page says at the end, and is red where the page reports an
+// dive_<size>_<water>.jpg at the end; the scene sc gives sc_<size>_<water>.jpg, the whole cube, before its dive. It prints what the page says at the end, and is red where the page reports an
 // error, a kernel's ledger is not 0, or a dive ends neither in molecules nor in the page's own refusal.
 // The picture is drawn in software here and is slow, so the drawing is held while the dive runs and let go for a
 // picture.
@@ -29,9 +29,10 @@ const SIZES = { phone: { width: 390, height: 844 }, wide: { width: 1280, height:
     await p.waitForFunction((k) => window.__walks && window.__walks[k].num && window.__walks[k].num.time > 2, water, { polling: 200 });
     if (scene) {
       await p.click('[data-pace="max"]'); await p.click(`[data-scene="${scene}"]`);
-      if (scene === 'sc') await p.waitForFunction((k) => { const n = window.__walks[k].num; return (n.supercrit && n.tMin >= 652) || n.time > 60000; }, water, { polling: 500, timeout: 900000 });
+      if (scene === 'sc') await p.waitForFunction((k) => { const n = window.__walks[k].num; return (n.supercrit && n.tMin >= n.tCrit + 10) || n.time > 60000; }, water, { polling: 500, timeout: 900000 });
       else await p.waitForFunction(([k, q]) => { const n = window.__walks[k].num; return (n.time > 20 && n.parts && n.parts[q]) || n.time > 60000; }, [water, part], { polling: 300, timeout: 300000 });
       await p.click('[data-pace="1"]');
+      if (scene === 'sc') await shot(`sc_${size}_${water}`);
     }
     await p.click(`[data-part="${part}"]`);
     const see = () => p.evaluate(() => ({ lam: window.__zoom.lam, stage: window.__zoom.stage, dive: window.__zoom.dive, ready: window.__mol.ready, own: !!(window.__mol.host.info && window.__mol.host.info.own), failed: window.__mol.failed, n: window.__mol.n, card: document.getElementById('mol-card').textContent }));

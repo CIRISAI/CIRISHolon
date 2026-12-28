@@ -1,5 +1,5 @@
 ok    clean copy: the check passes
-ok    the page shows the one fluid's molecules for the own water: caught (W4)
+ok    the model's molecules stand in for the own water's one fluid: caught (W4)
 ok    the zoom's start asks the model's verdict past the own water's rule: caught (W4)
 ok    the page no longer imports waters.js: caught (W1)
 ok    one byte of the page's kernel is changed: caught (W2)
@@ -22,9 +22,12 @@ ok    the engine reports the melting 1 K higher than the sheet has it: caught (W
 ok    the freeze scene says the own water stays liquid: caught (W6)
 ok    the engine lays the own water with no guards: caught (W6)
 ok    the side by side has the difference the wrong way round: caught (W4)
+ok    the own water's slider ends under its critical point: caught (W5)
+ok    the one fluid's molecules are shown at weights that were not run: caught (W4)
+ok    the one fluid's cells are taken for lighter than they are: caught (W6)
 ok    the swelling is shown for half a kelvin: caught (W4)
 ok    the weight at 300 K is said to be good to 1: caught (W4)
 ok    a real number of the side by side is typed: caught (W4)
 ok    a law of a digest alone is called law 0: caught (W4)
 ok    the errors are printed without their factor: caught (W3)
-28 of 28 planted faults caught
+31 of 31 planted faults caught

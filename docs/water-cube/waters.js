@@ -65,7 +65,7 @@ export default {
    208
   ],
   "tlo": 205,
-  "thi": 640,
+  "thi": 680,
   "ptop": 70000000,
   "faceRate": 10,
   "crit": [
@@ -106,6 +106,13 @@ export default {
    "swell": 4.434769150636097
   },
   "states": {
+   "fluid": {
+    "tc": 649.2,
+    "tLo": 658,
+    "T": 667,
+    "tHi": 685,
+    "rho": 506
+   },
    "ice": [
     [
      205,

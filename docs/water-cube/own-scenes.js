@@ -51,7 +51,7 @@ export function ownScenes(W, R, real = SCENES) {
     ] },
     sc: { steps: [
       { faces: "all", T: 300, p: scP, until: "pressed", say: `Step 1 of 2. The air is pressed to ${atm(scP * ATM)} with every face held at 300 K (27 °C). Pressing first keeps the water from boiling hard at the walls.` },
-      { faces: "all", T: scT, p: scP, say: `Step 2 of 2. The kernel's own water is one fluid above ${K(tc)} and ${atm(pc)}` + (W.errors ? `, give or take ${K(W.errors.crit[0])} and ${atm(W.errors.crit[1])}` : "") + ". "
+      { faces: "all", T: scT, p: scP, say: `Step 2 of 2. The kernel's own water is one fluid above ${K(tc)} and ${atm(pc)}` + (W.errors ? `, give or take ${K(W.errors.crit[0])} and ${Math.round(W.errors.crit[1] / ATM)} atm` : "") + ". "
         + (one ? `Every face is held at ${KC(scT)} under ${atm(scP * ATM)}, and the surface fades away.` : `Its slider ends at ${K(W.thi)}, under that point, and there it is a liquid. Real water is one fluid above ${K(R.crit[0])} and ${atm(R.crit[1])}.`) },
     ] },
   };

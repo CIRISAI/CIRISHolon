@@ -14,6 +14,8 @@
 //   tlo, thi the temperature slider's ends: 5 K over the cold end and 110 K under the hot one. Where a water's ice
 //            melts less than 20 K over its sheet's cold end, the cold guard stands 1 K over the cold end and the
 //            slider goes down to the end itself: a skin of ice forms at the top, and no read leaves the sheet;
+//            The own water's hot end is 680 K, or 70 K under its sheet's where that is colder: past its critical
+//            point, so that the scene of the one fluid is played;
 //   ptop     the pressure slider's top, Pa: the page's own, or the sheet's top less 30 MPa, whichever is less. The
 //            water's own weight at three gravities is under that 30 MPa;
 //   faceRate how fast a held face moves to the slider, kelvins a second of the cube's time; null is at once. The
@@ -62,8 +64,11 @@ function sideOf(b) {
 //   ice      [K, weight] at 1 atm, at 205 and 230 K and where it melts;  heavy: at 205 K under the page's most air
 //   water    beside its steam (at 1 atm where it does not boil), and pressed, under the page's most air
 //   dense    steam beside its liquid at 640 K, or at 15 K under the critical point where that is colder: the heaviest that the kernel's box is asked for
+//   fluid    the one fluid of the scene Supercritical, where the slider reaches 5 K past the critical point: tc, K; from
+//            its error over tc to 5 K over the slider's end (a cell swings some kelvins past a face); T, the scene's heat
+//            (own-scenes.js); rho, half the liquid's weight at 300 K, for the pool that half fills the cube fills it all
 //   steam    beside its liquid, up to the lightest that the kernel's box holds (13.1), and 5% over it: what the model is run at
-function statesOf(b, ptop, tc, pc) {
+function statesOf(b, ptop, tc, pc, err, thi) {
   const X = new WebAssembly.Instance(reader, {}).exports, atm = 101325; new Uint8Array(X.memory.buffer).set(b, X.p_base()); X.p_boot(b.length);
   const at = (T, p, phase) => { if (X.p_tp(T, p) < 0 || X.p_phase(0) !== phase) throw new Error(`the sheet has no ${phase === 2 ? 'ice' : 'liquid'} at ${T} K and ${p} Pa`); return Number((1 / X.p_out(2)).toFixed(1)); };
   X.p_lens(atm, 1); const melt = X.p_out(0); X.p_lens(atm, 0); const boil = X.p_out(0);
@@ -73,7 +78,8 @@ function statesOf(b, ptop, tc, pc) {
   const steam = [], low = Math.ceil((melt + 25) / 25) * 25; let T = low; for (; ; T += 25) { const r = beside(T)[1]; if (r > 13.1) break; steam.push([T, r]); }
   let lo = T - 25, hi = T; while (hi - lo > 0.5) { const m = (lo + hi) / 2; if (beside(m)[1] > 13.1) hi = m; else lo = m; } steam.push([Math.ceil(hi), 13.1]);
   { const [[Ta, a], [Tb, c]] = steam, q = Math.log(c / a) / (1 / Ta - 1 / Tb); for (let t = low - 25; t >= 250; t -= 25) steam.unshift([t, a * Math.exp(q * (1 / Ta - 1 / t))]); }
-  return { ice: [[205, at(205, atm, 2)], [230, at(230, atm, 2)], [Number((melt - 0.2).toFixed(1)), at(melt - 0.2, atm, 2)]], heavy: at(205, ptop, 2), water, pressed: [260, 300, 450].map((t) => Math.max(t, Math.round(melt + 1))).map((t) => [t, at(t, ptop, 1)]), dense, steam: steam.map(([t, r]) => [t, Number((1.05 * r).toPrecision(3))]) };
+  const fluid = thi > tc + 5 && ptop > 1.1 * pc ? { tc: Number(tc.toFixed(1)), tLo: Math.ceil(tc + err), T: Math.min(thi, Math.round(tc + 18)), tHi: thi + 5, rho: Math.round(at(300, atm, 1) / 2) } : null;
+  return { ...(fluid ? { fluid } : {}), ice: [[205, at(205, atm, 2)], [230, at(230, atm, 2)], [Number((melt - 0.2).toFixed(1)), at(melt - 0.2, atm, 2)]], heavy: at(205, ptop, 2), water, pressed: [260, 300, 450].map((t) => Math.max(t, Math.round(melt + 1))).map((t) => [t, at(t, ptop, 1)]), dense, steam: steam.map(([t, r]) => [t, Number((1.05 * r).toPrecision(3))]) };
 }
 // real water, from the site's page as it stands
 function realOf(dir) {
@@ -95,11 +101,11 @@ function ownOf(text, b, ptopPage, wide) {
   const num = (k) => { const x = j.numbers[k]; if (!x || x.value === null) throw new Error(`sheet5v.json has no ${k}`); return x; };
   if (b.length !== j.sheet.bytes) throw new Error(`sheet5v.bin has ${b.length} bytes, and sheet5v.json says ${j.sheet.bytes}`);
   const tc = num('critical temperature'), pc = num('critical pressure'), tm = num('ice melts at 1 atm'), tb = num('the liquid boils at 1 atm'), tt = num('triple temperature'), pt = num('triple pressure');
-  const r3 = num('liquid at 300 K and 1 atm: density'), near = tm.value < lo + 20, six = j.flow;
+  const r3 = num('liquid at 300 K and 1 atm: density'), near = tm.value < lo + 20, six = j.flow, thi = Math.min(680, hi - 70);
   if (pc.unit !== 'MPa' || pt.unit !== 'MPa' || r3.unit !== 'g/cm3' || six.length !== 6) throw new Error('sheet5v.json is of another shape');
-  return { name: "the kernel's own water", law: j.law, six, guards: [hi - 20, lo + (near ? 1 : 8)], tlo: lo + (near ? 0 : 5), thi: hi - 110, ptop: Math.min(ptopPage, top - 3e7), faceRate: FACE_RATE,
+  return { name: "the kernel's own water", law: j.law, six, guards: [hi - 20, lo + (near ? 1 : 8)], tlo: lo + (near ? 0 : 5), thi, ptop: Math.min(ptopPage, top - 3e7), faceRate: FACE_RATE,
     crit: [tc.value, 1e6 * pc.value], melt: tm.value, boil: tb.value, triple: [tt.value, 1e6 * pt.value], rho300: [1000 * r3.value, 1000 * r3.error],
-    errors: { crit: [tc.error, 1e6 * pc.error], melt: tm.error, boil: tb.error }, heats: [six[0], six[1], six[3], six[4]], side: sideOf(b), states: statesOf(b, Math.min(ptopPage, top - 3e7), tc.value, 1e6 * pc.value),
+    errors: { crit: [tc.error, 1e6 * pc.error], melt: tm.error, boil: tb.error }, heats: [six[0], six[1], six[3], six[4]], side: sideOf(b), states: statesOf(b, Math.min(ptopPage, top - 3e7), tc.value, 1e6 * pc.value, tc.error, thi),
     sheet: { file: 'sheet5v.bin', bytes: b.length, sha256: sha(b), span: [lo, hi, top] } };
 }
 // both waters, and the text of waters.js. site: the page's folder; json: the text of the own water's sheet5v.json;

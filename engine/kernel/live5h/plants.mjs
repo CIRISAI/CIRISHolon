@@ -22,7 +22,7 @@ const edit = (f, from, to) => { const p = path.join(tmp, f), s = fs.readFileSync
 const flip = (f) => { const p = path.join(tmp, f), b = fs.readFileSync(p); b[b.length >> 1] ^= 1; fs.writeFileSync(p, b); };
 
 const PLANTS = [
-  ["the page shows the one fluid's molecules for the own water", () => edit(`${D}/index.html`, 'if (waterOn === "own" && p && isFluid(part, p.T)) return', 'if (false) return')],
+  ["the model's molecules stand in for the own water's one fluid", () => edit(`${D}/index.html`, 'if (waterOn === "own" && p && isFluid(part, p.T)) return', 'if (false) return')],
   ["the zoom's start asks the model's verdict past the own water's rule", () => edit(`${D}/index.html`, 'v = molSays(part, { [part]: src });', 'v = molVerdict(part, { [part]: src });')],
   ['the page no longer imports waters.js', () => edit(`${D}/index.html`, 'import WATERS from "./waters.js";', 'const WATERS = { real: {}, own: {} };')],
   ["one byte of the page's kernel is changed", () => flip(`${D}/kernel_s5h.wasm`)],
@@ -45,6 +45,9 @@ const PLANTS = [
   ['the freeze scene says the own water stays liquid', () => edit(`${D}/own-scenes.js`, 'freezes = melts && cold < W.melt;', 'freezes = false;')],
   ['the engine lays the own water with no guards', () => edit(`${D}/beat-engine.js`, "this.call('f_guard', GUARD_HOT, GUARD_COLD);", "this.call('f_guard', 1e4, 0);")],
   ["the side by side has the difference the wrong way round", () => edit(`${D}/own-scenes.js`, 'O[key] / R[key] - 1', 'R[key] / O[key] - 1')],
+  ["the own water's slider ends under its critical point", () => edit(`${D}/own-scenes.js`, 'one = W.thi > tc + 5', 'one = W.thi > tc + 50')],
+  ["the one fluid's molecules are shown at weights that were not run", () => edit(`${D}/cube-own.js`, 'rhoLo: Math.floor(0.88 * F.rho)', 'rhoLo: Math.floor(0.5 * F.rho)')],
+  ["the one fluid's cells are taken for lighter than they are", () => edit(`${D}/cube-own.js`, 'rhoHi: Math.ceil(1.32 * F.rho)', 'rhoHi: Math.ceil(1.05 * F.rho)')],
   ["the swelling is shown for half a kelvin", () => edit(`${D}/own-scenes.js`, '"swell", "in 10,000", 1, 1, true', '"swell", "in 10,000", 1, 2, true')],
   ["the weight at 300 K is said to be good to 1", () => edit(`${D}/index.html`, 'good to about 4 kg/m³', 'good to about 1 kg/m³')],
   ["a real number of the side by side is typed", () => edit(`${D}/own-scenes.js`, 'R = S(real), O', 'R = { ...S(real), ice: 920 }, O')],

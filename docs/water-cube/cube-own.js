@@ -13,6 +13,7 @@
 //   water   360 molecules begun from a saved liquid (own-liquid.bin, walked by this law; make_own_liquid.mjs). Beside
 //           a wall a liquid is thinner than inside, the more so the hotter it is. So the walls stand gapOf(T, rho) farther
 //           apart than the cell's weight asks for, and the weight is read in the middle half of the liquid;
+//   fluid   over the critical point the water's box, begun from the same liquid, with walls closer to it;
 //   steam   360, 240 or 120 molecules put by chance, as many as the module's box takes at that weight.
 // plan(d) says which box a start asks for, or why the kernel holds none: the module takes at most 2,048 waves of the
 // far charges, which is a cube of LMOST angstroms a side (71 stops it, and a tall thin box of that room too; molecules rise 2 past each soft wall, and at 68 that stops it), and its ice is ordinary ice alone. ownRange(part, src) says
@@ -30,7 +31,7 @@ export const OWN_KERNEL = { file: "kernel_s5g.wasm", size: 1819241, sha256: "315
 // --law writes this line.
 export const LAW = { file: "own-law.bin", size: 25376, at: 0xAF60000, digest: "0xaa5b41eeeec36cc5", of: "the law 0xaa5b41eeeec36cc5 on the module 78f55aabf1a8, the spread walk" };
 // what the sheet weighs, [K, kg/m3] (waters.js, own.states, whose words are in live5h/waters.mjs). set_law.mjs writes it.
-export const SHEET = {"ice":[[205,919.7],[230,917.3],[268.4,913.6]],"heavy":927.6,"water":[[266,1020.7],[300,1012],[414,932.2],[450,898],[473,873.3],[523,808.9],[565,735.9]],"pressed":[[270,1051.4],[300,1039.6],[450,935.6]],"dense":114.6};
+export const SHEET = {"fluid":{"tc":649.2,"tLo":658,"T":667,"tHi":685,"rho":506},"ice":[[205,919.7],[230,917.3],[268.4,913.6]],"heavy":927.6,"water":[[266,1020.7],[300,1012],[414,932.2],[450,898],[473,873.3],[523,808.9],[565,735.9]],"pressed":[[270,1051.4],[300,1039.6],[450,935.6]],"dense":114.6};
 export const OWN_LIQUID = "own-liquid.bin";
 export const OWN_DT = 0.005, LMOST = 65, SIDE_WATER = 21.0, OWN_SETTLE = { ice: 200, water: 400, steam: 400 };
 const K_R = 0x1E90000, K_V = 0x1EAA000, K_TYPE = 0x1E8F900, K_ICE = 0x49B2000, K_FLOOR = 656, K_CEIL = 664;
@@ -40,15 +41,22 @@ const RISE = Math.sqrt(3) / 5, BATH_TAU = 0.05;
 // What the two walls stand apart past a liquid's own height, angstrom (own_runs.mjs --gap reads such places). A hotter
 // liquid is thinner beside a wall. A liquid under pressure, heavier than the sheet's beside its steam, stands closer.
 const light = (T) => { const L = SHEET.water; let i = 1; while (i < L.length - 1 && T > L[i][0]) i++; const [a, u] = L[i - 1], [b, v] = L[i]; return u + (v - u) * (Math.max(T, a) - a) / (b - a); };
-export const gapOf = (T, rho) => Math.max(0.3, 1.5 + 0.034 * Math.max(0, T - 300) - 0.025 * Math.max(0, rho - light(T)));
+// The one fluid over the critical point leaves a wall too, the more so the lighter and the nearer that point it is: 36
+// walks of 16 ps at 658, 667 and 685 K read 10.2, 8.2 and 7.3 angstroms at 445, 506 and 445 kg/m3, and 4 at 668.
+const F = SHEET.fluid || null, isOne = (T) => !!F && T >= F.tc;
+export const gapOf = (T, rho) => isOne(T) ? Math.max(0.3, 9.2 - (rho - 445) / 40 - 0.08 * (T - 667)) : Math.max(0.3, 1.5 + 0.034 * Math.max(0, T - 300) - 0.025 * Math.max(0, rho - light(T)));
 // The states that were run: ordinary ice, the liquid and the steam, K and kg/m3. The corners lie a little outside what
 // the sheet weighs, for a cell holds its own weight and a mean of phases.
 const iceEnd = SHEET.ice[2], last = SHEET.water[SHEET.water.length - 1];
-export const OWN_RANGES = { ice: { tLo: 205, tHi: Math.round(iceEnd[0] + 1.7), rhoLo: Math.floor(iceEnd[1] - 6), rhoHi: Math.ceil(SHEET.heavy + 5) }, water: { tLo: SHEET.water[0][0], tHi: last[0], rhoLo: Math.floor(0.98 * last[1]), rhoHi: Math.ceil(SHEET.pressed[0][1] + 10) }, steam: { tLo: 400, tHi: 640, rhoLo: 13.1, rhoHi: Math.ceil(1.05 * SHEET.dense) } };
+export const OWN_RANGES = { ice: { tLo: 205, tHi: Math.round(iceEnd[0] + 1.7), rhoLo: Math.floor(iceEnd[1] - 6), rhoHi: Math.ceil(SHEET.heavy + 5) }, water: { tLo: SHEET.water[0][0], tHi: last[0], rhoLo: Math.floor(0.98 * last[1]), rhoHi: Math.ceil(SHEET.pressed[0][1] + 10) }, steam: { tLo: 400, tHi: 640, rhoLo: 13.1, rhoHi: Math.ceil(1.05 * SHEET.dense) },
+  // the one fluid: the scene's cells weigh 0.89 to 1.09 of their mean, and up to 1.29 under the page's most air
+  ...(F ? { fluid: { tLo: F.tLo, tHi: F.tHi, rhoLo: Math.floor(0.88 * F.rho), rhoHi: Math.ceil(1.32 * F.rho) } } : {}) };
 export function ownRange(part, p) {
   const R = OWN_RANGES[part]; if (!R) return { why: "The kernel's module holds molecules of water and nothing else." };
   if (part === "ice" && p.kind !== 2) return { why: "The kernel's module lays ordinary ice and no other crystal." };
   if (part === "steam" && p.rho < R.rhoLo) return { why: thin(p.rho) };
+  if (part !== "ice" && isOne(p.T)) { const Q = OWN_RANGES.fluid; if (p.T >= Q.tLo && p.T <= Q.tHi && p.rho >= Q.rhoLo && p.rho <= Q.rhoHi) return { ok: true };
+    return { why: `The kernel's own water is one fluid above ${F.tc.toFixed(0)} K. Its law was run for that fluid from ${Q.tLo} to ${Q.tHi} K, weighing ${Q.rhoLo} to ${Q.rhoHi} kg/m³. This cell is at ${p.T.toFixed(0)} K and weighs ${p.rho >= 10 ? p.rho.toFixed(0) : p.rho.toPrecision(2)} kg/m³.` }; }
   if (p.T >= R.tLo && p.T <= R.tHi && p.rho >= R.rhoLo && p.rho <= R.rhoHi) return { ok: true };
   const what = part === "ice" ? "ice" : part === "water" ? "liquid" : "steam";
   return { why: `The kernel's law was run for ${what} from ${R.tLo} to ${R.tHi} K, weighing ${R.rhoLo} to ${R.rhoHi} kg/m³. This cell's ${what} is at ${p.T.toFixed(0)} K and weighs ${p.rho >= 10 ? p.rho.toFixed(0) : p.rho.toPrecision(2)} kg/m³.` };

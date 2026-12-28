@@ -364,8 +364,8 @@ The sheet is machine 53's (claude/water-runs-53, a36fc36f6, `water_runs/sheet/fi
 | oxygens off their sites, 15 ps | under a sixth | 0 to 4 of 360 |
 | the liquid's largest piece, to 450 K; over it | 95%; 90% | 99%; 95% |
 
-The one point is 649 K and 20.2 MPa. The heaviest steam read is 121 kg/m³ at 640 K, a gas, and the slider ends at 640 K, so the
-page shows no one fluid for this water. The nearest to a bar is the thin liquid at 565 K: 4.5% of 6%.
+The one point is 649 K and 20.2 MPa. The heaviest steam read is 121 kg/m³ at 640 K, a gas. The one
+fluid came after this section (section 13). The nearest to a bar is the thin liquid at 565 K: 4.5% of 6%.
 
 **The page's words.** The table has one row more, the swelling near 300 K: the kernel reads it from both sheets, over 295 to
 305 K. Under the table stands how good the weight at 300 K is. Each has a check and a planted fault.
@@ -379,8 +379,45 @@ page shows no one fluid for this water. The nearest to a bar is the thin liquid 
    42, Chromium from a server and as one file, 12 dives. It covers the page as it stands, on run 1's walks.
 3. `t_smoke_plants.mjs`: 85 of 85, on the page with the first sheet.
 
-**Pictures kept**, JPEG, `shots/`: `whole_phone`, `whole_wide`, `words_phone`, `boil_phone`, `desk_own_boil`, `dive_phone_own`,
-`dive_wide_own`, `dive_wide_own_freeze`, `dive_wide_own_boil`, `dive_phone_own_air`.
+## 13. The one fluid: the scene Supercritical on the own water
+
+**The slider** of the own water ends at 680 K, or 70 K under its sheet's hot end where that is colder; the sheet ends at 750 K.
+`own-scenes.js` then plays the scene by its own rule: 236 atm first, then every face at 667 K. Real water stays at its 690 K.
+
+**The cube**, 15 a side, to 1,520 s: over 649 K in every cell from 120 s, 666.8 to 667.1 K at the end, 454 to 549 kg/m³ from the
+top to the floor; ledgers 0, refused 0, off the sheet 0, guards 0. With every face at 680 K under 1, 300 and 691 atm: ledgers 0,
+refused 0, off the sheet 0. Under 1 atm the hot guard at 730 K acted 4 times while thin steam stood beside the walls, and not at 640
+or 660 K; its heat is in the ledger.
+
+**The zoom's end** (`own_runs.txt`): the water's box of 360 molecules, with walls closer to it than to a hot liquid.
+
+| state | weight against the cell's (bar 6%) | middle layers, heaviest over lightest (bar 1.5) |
+|---|---|---|
+| 667 K, 506 kg/m³ | 1.1% | 1.22 |
+| 658 K, 445 kg/m³ | 1.2% | 1.38 |
+| 658 K, 668 kg/m³ | 0.3% | 1.08 |
+| 685 K, 445 kg/m³ | -1.8% | 1.27 |
+| 685 K, 668 kg/m³ | 1.3% | 1.05 |
+
+The weight is that of the box's middle half, as the liquid's is. Steam's bar, an exact weight, holds for a box that is full from
+wall to wall; here the fluid leaves the walls, and with the whole box at the cell's weight its middle stood 17% over it. How far
+apart the walls stand was read from 36 walks with other starts than the check's. The first reading stood on 8 walks, and one
+state then missed, 8.4% at 658 K and 445 kg/m³. Near its critical point this fluid is easily pressed: single walks swing by 5%.
+So it has 8 starts, as the cold liquid has. No bar moved. The box that must part (`own_runs.mjs --slab`), 565 K and 400 kg/m³,
+parts by 4.12 times. That bar, 1.5, is new. It was set after trial walks of such boxes
+had been seen and before the walks of the table. `--slab` is run by hand and is not a step of `lay.sh`.
+
+**Checks.** `smoke-waters.mjs` plays the scene and reads that every cell is one fluid, inside what the molecules were run for (W6e);
+that the scene goes over the critical point and says its errors (W5); that the model never stands in for this fluid (W4); and
+walks one
+of its boxes from one start for 1 ps (W7b): so short a walk is judged by its heat and energy, not by its weight or its layers. Three new planted faults and one mended: caught. The dive into the scene is in `lay.sh`.
+
+**The run.** `lay.sh` without `--law`, all its steps but the walks, without a stop: exit 0, no red. `smoke.mjs` 122 lines, `plants.mjs`
+45 of 45, 14 dives. The five new states were walked by themselves; the 22 before them stand from section 12, for nothing they read
+changed, and one of them, the liquid at 450 K, was walked again and gave the same line.
+
+**Pictures kept**, JPEG, `shots/`: `whole_phone`, `whole_wide`, `words_phone`, `boil_phone`, `dive_phone_own`, `dive_wide_own`,
+`dive_wide_own_boil`, `dive_phone_own_air`, `sc_wide_own`, `dive_wide_own_sc`.
 
 ## Shown before anything goes on the site
 

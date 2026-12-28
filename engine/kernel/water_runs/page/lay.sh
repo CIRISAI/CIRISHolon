@@ -67,7 +67,7 @@ if [ "$browser" = 1 ]; then
   (cd "$live" && nice -n 19 node browser.cjs "http://127.0.0.1:$port/" "$here/shots" | tee "$here/shots/browser_served.txt" | grep -v '^      ')
   mkdir -p "$out/file"; (cd "$live" && nice -n 19 node browser.cjs "$out/water-cube.html" "$out/file" --only frame,phone | tee "$here/shots/browser_file.txt" | grep -v '^      ')
   node "$here/dive.cjs" "http://127.0.0.1:$port/" "$here/shots" | tee "$here/shots/dive.txt" | grep -v '^      '
-  node "$here/dive.cjs" "http://127.0.0.1:$port/" "$here/shots" --scene sc --only real | tee "$here/shots/dive_sc.txt" | grep -v '^      '
+  node "$here/dive.cjs" "http://127.0.0.1:$port/" "$here/shots" --scene sc | tee "$here/shots/dive_sc.txt" | grep -v '^      '
   node "$here/dive.cjs" "http://127.0.0.1:$port/" "$here/shots" --scene freeze --part ice --only own | tee "$here/shots/dive_ice.txt" | grep -v '^      '
   node "$here/dive.cjs" "http://127.0.0.1:$port/" "$here/shots" --scene boil --part steam --only own | tee "$here/shots/dive_steam.txt" | grep -v '^      '
   node "$here/dive.cjs" "http://127.0.0.1:$port/" "$here/shots" --part air --only own | tee "$here/shots/dive_air.txt" | grep -v '^      '

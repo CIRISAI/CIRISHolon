@@ -8,7 +8,9 @@ This section is the page as it stands, built in build mode by the water programm
 
 **The page runs two waters side by side.** One is real water, on its table of published values (`sheet5.bin`). The other is the kernel's own water, on the sheet the kernel's walks gave (`sheet5v.bin`): here the final law, its record's digest aa5b41eeeec36cc5, walked spread; it is the second sheet of that law. Both run on `docs/water-cube/kernel_s5h.wasm`, which is `engine/kernel/kernel_s5h.wasm` byte for byte, by the cells' own beats (`beat-engine.js`). A switch chooses which is drawn. In 30 s of real water under a cold top the engine on beats ends within 0.118 K and 0.462 kg/m³ of the engine on single ticks, root mean square over the cells.
 
-**The own water's molecules are moved by the kernel.** Under the own water the zoom's ice, liquid and heavier steam are walked by `docs/water-cube/kernel_s5g.wasm`, byte for byte the kernel's, under the law the sheet was made with (`own-law.bin`, 25,376 bytes), at classical places, in steps of 5 fs. 22 states were walked before the page showed any (`water_runs/page/own_runs.txt`), and all held: the box's heat is the cell's within 1%, its weight within 3% for ice, 4.5% for the liquid to 450 K and 6% over that, and with its bath off the energy keeps itself. At classical places the liquid from 300 to 565 K is 0.7 to 4.5% heavier than its sheet, which is walked spread; the page prints both weights.
+**The own water's molecules are moved by the kernel.** Under the own water the zoom's ice, liquid, heavier steam and the one fluid of the scene Supercritical are walked by `docs/water-cube/kernel_s5g.wasm`, byte for byte the kernel's, under the law the sheet was made with (`own-law.bin`, 25,376 bytes), at classical places, in steps of 5 fs. 27 states were walked before the page showed any (`water_runs/page/own_runs.txt`), and all held: the box's heat is the cell's within 1%, its weight within 3% for ice, 4.5% for the liquid to 450 K and 6% over that, and with its bath off the energy keeps itself. At classical places the liquid from 300 to 565 K is 0.7 to 4.5% heavier than its sheet, which is walked spread; the page prints both weights.
+
+**The own water plays the scene Supercritical.** Its slider ends at 680 K, and its sheet at 750 K. The scene presses the air to 236 atm and holds every face at 667 K, over the critical point of 649 K, give or take 9, and 200 atm, give or take 21. The surface goes, and at 150 s every cell holds one fluid, 462 to 550 kg/m³, with the five ledgers 0, nothing refused and no read off the sheet. The zoom's end there is the kernel's too: five states were walked, from 658 to 685 K and from 445 to 668 kg/m³. Each stood within 1.9% of the cell's weight (bar 6%), and none parted into a slab with faces. A box made to part, at 565 K, did. The published model never stands in for this fluid; where the kernel's law was not run, the page shows no molecules and says why.
 
 **What the module's box cannot hold is the model's, and the page says so.** The box holds steam from 13.1 kg/m³ up. The own water's steam at 1 atm weighs about 0.6 kg/m³, so it is shown by TIP4P/2005, a published model of real water. Real water's molecules are that model too.
 
@@ -36,10 +38,10 @@ Surface tension is not on the page: neither sheet holds it.
 
 | check | reading |
 |---|---|
-| `node docs/water-cube/smoke.mjs`, with `smoke-waters.mjs` in it | 119 lines, all hold |
-| `node engine/kernel/live5h/plants.mjs` | 42 planted faults, all caught |
+| `node docs/water-cube/smoke.mjs`, with `smoke-waters.mjs` in it | 122 lines, all hold |
+| `node engine/kernel/live5h/plants.mjs` | 45 planted faults, all caught |
 | `t_smoke_plants.mjs`, the older faults on the page, the picture, the model and the zoom | 85 planted faults, all caught, on the page with the first sheet |
-| `bash engine/kernel/water_runs/page/lay.sh`, the page in Chromium in it | exit 0; which run covers what: `water_runs/page/REPORT.md`, section 12 |
+| `bash engine/kernel/water_runs/page/lay.sh`, the page in Chromium in it | exit 0; which run covers what: `water_runs/page/REPORT.md`, sections 12 and 13 |
 
 ## The finding
 

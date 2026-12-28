@@ -237,7 +237,7 @@
           joins the atoms of one molecule. A thin blue line is a hydrogen bond: a hydrogen of one water molecule
           pointing at the oxygen of another. A molecule that leaves one side of the box comes in at the other. Drag to turn the box. In a crystal, the button <b>Along the rows</b> turns the view to look straight
           down the crystal's rows.</p>
-        <p class="note of-own">The kernel's own water is moved here by the kernel itself: 360 molecules of ice or water, and 120 to 360 of steam. Its module runs beside this page on your device. It adds up the push and pull between every two and every three molecules that stand near each other, and every law in it was solved from the electrons. Where its box cannot hold a state, a published model stands in, and the page says so. Its box is at most 6.5 nanometres wide, so steam thinner than 13.1 kg/m³ is one of those states. Steam at 1 atm is that thin.</p>
+        <p class="note of-own">The kernel's own water is moved here by the kernel itself: 360 molecules of ice, of water or of the one fluid that water and steam become when hot and pressed, and 120 to 360 of steam. Its module runs beside this page on your device. It adds up the push and pull between every two and every three molecules that stand near each other, and every law in it was solved from the electrons. Where its box cannot hold a state, a published model stands in, and the page says so. Its box is at most 6.5 nanometres wide, so steam thinner than 13.1 kg/m³ is one of those states. Steam at 1 atm is that thin.</p>
         <p class="note"><span class="of-own">The model: </span>The water molecules are a model named TIP4P/2005. <span id="air-whose"></span> Each molecule is stiff and moves by Newton's law, with a thermostat that keeps the cell's temperature. Runs of this engine checked each kind before the page showed it. Ordinary ice, ice VI and ice VII kept every oxygen on its crystal site. Liquid water stayed in one piece. Steam and air stayed gases: no clump ever held half the molecules. Supercritical water was started both from the liquid and from a gas, and both came to the same pressure.</p>
         <p class="note">In hot ice VII the model's molecules turn in place. The oxygens keep the crystal, and the hydrogens do not keep their bonds. In runs of 40 picoseconds, 0 of 864 hydrogens left their bond at 300 K, 81 did at 330 K and 750 did at 440 K, the heat of the Ice VII scene. An experiment in 2025 saw real ice VII do the same between 450 K and 600 K. To see the hydrogens hold, set the faces of that cube to 300 K, wait for the ice to cool, and zoom in again. The page shows no molecules for a state no run checked, and says so when it stops.</p>
       </div>
@@ -470,14 +470,14 @@
     const KINDS = ["own", "real"], cells = GRIDS.includes(Number(query.get("cells"))) ? Number(query.get("cells")) : 15;
     let waterOn = query.get("water") === "real" ? "real" : "own";
     // the molecules' verdict. The model's runs of the one fluid are of real water, which is one fluid over 647 K. The
-    // kernel's own water is liquid and steam up to its own critical point, so none of it is shown as that fluid.
+    // kernel's own water has its own critical point. Over it the kernel's molecules are shown and never the model's.
     // Its ice, liquid and steam are moved by the kernel where the kernel's module holds them (own: true). Elsewhere the
     // model stands in, and `why` says so (cube-own.js, ownRange).
     const molSays = (part, parts) => {
       const p = parts && parts[part], r = waterOn === "own" && p && part !== "air" ? ownRange(part, p) : null;
       if (r && r.ok) return { ok: true, own: true };
       if (waterOn === "own" && p && isFluid(part, p.T)) return { ok: false, title: "No molecules are shown for this water",
-        why: `The molecule model was checked this hot for real water, which is one fluid over 647 K. The kernel's own water is liquid and steam up to ${WATERS.own.crit[0].toFixed(0)} K. The page shows no molecules for it at ${p.T.toFixed(1)} K.` };
+        why: `${r.why} The published model was checked this hot for real water alone, so the page shows none here.` };
       const v = molVerdict(part, parts, waterOn === "own"); return r && v.ok ? { ok: true, own: false, why: r.why } : v;
     };
     body.classList.toggle("own", waterOn === "own");
@@ -1275,7 +1275,7 @@
           const [nw, nn, no, na] = info.counts;
           $("m-what").textContent = `${N} molecules of air in a box ${boxText}: ${nn} nitrogen, ${no} oxygen, ${na} argon and ${nw} water. Every atom is drawn: blue nitrogen, red oxygen, green argon, white hydrogen. The cube's engine keeps the air as a pressure and nothing more (${atmText(s.p / ATM)} atm). The rest is this page's rule: dry air's usual mix, as much water vapour as air holds after it has stood over water at ${s.T.toFixed(1)} K (${celsius(s.T)}), and as many molecules in each bit of room as an ideal gas has. That temperature is the one the heat clock's cell at the middle of the view holds: a place with no water is given the temperature of the water under it. ${airSays}`;
         } else if (fluid) {
-          $("m-what").textContent = `${N} molecules of supercritical water in a box ${boxText}. Every atom is drawn: ${N} red oxygens and ${2 * N} white hydrogens. They stand for the fluid in ${cellText}. Over 647 K and 218 atm water and steam are one fluid: it has no surface and does not boil. The cube's cell around it (${spot}) is under ${atmText(s.p / ATM)} atm, and its fluid weighs ${s.rho >= 10 ? num(s.rho) : s.rho.toPrecision(2)} kg/m³. The molecules are run at that temperature and that weight.`;
+          $("m-what").textContent = `${N} molecules of supercritical water in a box ${boxText}. Every atom is drawn: ${N} red oxygens and ${2 * N} white hydrogens. They stand for the fluid in ${cellText}. Over ${WATERS[waterOn].crit[0].toFixed(0)} K and ${(WATERS[waterOn].crit[1] / ATM).toFixed(0)} atm ${waterOn === "own" ? "the kernel's own water and its steam" : "water and steam"} are one fluid: it has no surface and does not boil. The cube's cell around it (${spot}) is under ${atmText(s.p / ATM)} atm, and its fluid weighs ${s.rho >= 10 ? num(s.rho) : s.rho.toPrecision(2)} kg/m³. The molecules are run at that temperature and that weight.`;
         } else if (kind === "steam") {
           $("m-what").textContent = `${N} molecules of steam in a box ${boxText}. Every atom is drawn: red oxygen and white hydrogen. They stand for the steam in ${cellText}. The cube's cell around it (${spot}) is under ${atmText(s.p / ATM)} atm, ${(100 * (s.vapour || 0)).toFixed(0)}% of its room is steam, and that steam weighs ${s.rho >= 10 ? s.rho.toFixed(0) : s.rho.toPrecision(2)} kg/m³. The molecules are run at that temperature and that weight.`;
         } else {

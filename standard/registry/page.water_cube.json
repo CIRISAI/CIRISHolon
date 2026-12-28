@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "page.water_cube",
   "name": "the water cube page: two cubes of water moved by the kernel's modules as you watch, real water and the kernel's own, with a zoom that runs through the kernel's clock module to molecules with every atom in them",
-  "plain": "A box of water 1,578.6 m across and 2,104.8 m tall, half full, cut into 9, 15, 18 or 27 cells a side and computed as you watch, twice: once as real water and once as the kernel's own. A switch chooses which is drawn. Both are moved by one kernel module (docs/water-cube/kernel_s5h.wasm, which is engine/kernel/kernel_s5h.wasm byte for byte): each cell's mass and energy and each face's momentum are whole numbers, each cell reads its phase, temperature and pressure from its water's table, and five ledgers, of mass, of energy and of the three momenta, read 0. Real water's table holds published values, made from measured numbers (engine/kernel/sheet5.bin). The own water's holds what the kernel's walks gave under the law the kernel solved from the electrons (docs/water-cube/sheet5v.bin: the final law, its record's digest aa5b41eeeec36cc5), and the page prints side by side where the two differ. Heat enters and leaves only through the cube's six faces, each held at a temperature or closed, and a scene is a list of steps of the page's controls. The picture draws what the engine holds and adds no effect of its own. The zoom runs from the whole cube to the molecules with no cut: the cube's engine drawn closer down to 58 m; then the kernel's clock module (engine/kernel/kernel_s5t.wasm, byte for byte), begun from the cube's cells by the page's own rule and placed one level finer 19 times, fewer where the molecules' box is wider; then a box of rigid molecules with every atom in it. Under the own water the ice, the liquid and steam of 13.1 kg/m³ and more are walked by the kernel's module (docs/water-cube/kernel_s5g.wasm, byte for byte) under the own water's law, at classical places, 120 to 360 molecules. Thinner steam, all of real water's molecules and water among the air are published models (docs/water-cube/cube-atoms.js). Nitrogen, oxygen and argon push each other by sums solved from the electrons in an outside program, on trial (docs/water-cube/air-law.js). The page names each where it shows it. Each box is shown only inside the temperatures and weights at which a run kept the phase. The cube's clock is held while the zoom is closer than 175 m. The flow is a model the project declares, not a result of the walk; the zoom's hand-downs are the page's own rule, and nothing the zoom shows is certified.",
+  "plain": "A box of water 1,578.6 m across and 2,104.8 m tall, half full, cut into 9, 15, 18 or 27 cells a side and computed as you watch, twice: once as real water and once as the kernel's own. A switch chooses which is drawn. Both are moved by one kernel module (docs/water-cube/kernel_s5h.wasm, which is engine/kernel/kernel_s5h.wasm byte for byte): each cell's mass and energy and each face's momentum are whole numbers, each cell reads its phase, temperature and pressure from its water's table, and five ledgers, of mass, of energy and of the three momenta, read 0. Real water's table holds published values, made from measured numbers (engine/kernel/sheet5.bin). The own water's holds what the kernel's walks gave under the law the kernel solved from the electrons (docs/water-cube/sheet5v.bin: the final law, its record's digest aa5b41eeeec36cc5), and the page prints side by side where the two differ. Heat enters and leaves only through the cube's six faces, each held at a temperature or closed, and a scene is a list of steps of the page's controls. The picture draws what the engine holds and adds no effect of its own. The zoom runs from the whole cube to the molecules with no cut: the cube's engine drawn closer down to 58 m; then the kernel's clock module (engine/kernel/kernel_s5t.wasm, byte for byte), begun from the cube's cells by the page's own rule and placed one level finer 19 times, fewer where the molecules' box is wider; then a box of rigid molecules with every atom in it. Under the own water the ice, the liquid, steam of 13.1 kg/m³ and more and the one fluid over its critical point (658 to 685 K, 445 to 668 kg/m³) are walked by the kernel's module (docs/water-cube/kernel_s5g.wasm, byte for byte) under the own water's law, at classical places, 120 to 360 molecules. Thinner steam, all of real water's molecules and water among the air are published models (docs/water-cube/cube-atoms.js). Nitrogen, oxygen and argon push each other by sums solved from the electrons in an outside program, on trial (docs/water-cube/air-law.js). The page names each where it shows it. Each box is shown only inside the temperatures and weights at which a run kept the phase. The cube's clock is held while the zoom is closer than 175 m. The flow is a model the project declares, not a result of the walk; the zoom's hand-downs are the page's own rule, and nothing the zoom shows is certified.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -279,7 +279,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e7edc176e391f843944800bec8f9b3fe6036b99751672b7bb11526b837353661"
+            "value": "86771dc3eb00eafd0ea8240e0143f422d4a36f7c1566c88d127ff4150a5eb413"
           },
           "quote": "A fresh pool at 9 and at 15 composites a side has the digest the referee pins after `settle`: `c3bb12042e16032c` and `6767ca095f7bdb43`."
         },
@@ -287,7 +287,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e7edc176e391f843944800bec8f9b3fe6036b99751672b7bb11526b837353661"
+            "value": "86771dc3eb00eafd0ea8240e0143f422d4a36f7c1566c88d127ff4150a5eb413"
           },
           "quote": "Twelve states, each equal to its pin, with pictures going out on the way."
         },
@@ -313,7 +313,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e7edc176e391f843944800bec8f9b3fe6036b99751672b7bb11526b837353661"
+            "value": "86771dc3eb00eafd0ea8240e0143f422d4a36f7c1566c88d127ff4150a5eb413"
           },
           "quote": "**The five ledgers read 0 at the end of every run of the check**"
         },
@@ -321,7 +321,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e7edc176e391f843944800bec8f9b3fe6036b99751672b7bb11526b837353661"
+            "value": "86771dc3eb00eafd0ea8240e0143f422d4a36f7c1566c88d127ff4150a5eb413"
           },
           "quote": "In each, no amount was refused, no mass read under 0 and no read left the sheet."
         },
@@ -347,7 +347,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e7edc176e391f843944800bec8f9b3fe6036b99751672b7bb11526b837353661"
+            "value": "86771dc3eb00eafd0ea8240e0143f422d4a36f7c1566c88d127ff4150a5eb413"
           },
           "quote": "Through the page's messages with pictures going out, a scene takes 0.074 to 0.211 of the water's time over 150 s and 0.106 to 0.274 in its worst 10 s."
         }
@@ -364,7 +364,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e7edc176e391f843944800bec8f9b3fe6036b99751672b7bb11526b837353661"
+            "value": "86771dc3eb00eafd0ea8240e0143f422d4a36f7c1566c88d127ff4150a5eb413"
           },
           "quote": "**Every planted fault is caught**: 79 of 79, each on the line it belongs to, in one run of all on the final files."
         }

@@ -1,0 +1,5 @@
+end_smoke: exit 0, end_smoke: 101 checks pass, 0 fail
+claims_audit: self-test exit 0, exit 0, claims audit: ADMITTED (0 failures)
+holonc with the ladder: exit 0, 24 rungs; registry: 122 declarations; 107 hold, 15 pending, 0 fail; the engine's 24 rungs checked against it vectors: 167 files; 88 of 88 reasons expected; 15 with more than one fault; 0 failure(s) row vectors: 12 files; 0 failure(s) 
+holon-unify: exit 0, 319 pass, 0 fail in 22 programs
+ended after 7 min on 172b81625a67d4e018c3d9129ef67c56bbd7ac20; files changed in the tree: 0

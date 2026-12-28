@@ -1,0 +1,984 @@
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /root/premerge/tree/engine/vendor/trace_engine/Cargo.toml
+workspace: /root/premerge/tree/engine/Cargo.toml
+warning: unused variable: `r`
+   --> crates/holon-closure/src/drift2/line.rs:324:30
+    |
+324 |     pub fn build(kind: Kind, r: usize, n: usize, x0: usize, x1: usize, w: usize, hermitian: bool) -> Mask {
+    |                              ^ help: if this is intentional, prefix it with an underscore: `_r`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `ph` is never read
+   --> crates/holon-closure/src/drift2/line.rs:416:5
+    |
+397 | pub struct Line {
+    |            ---- field in this struct
+...
+416 |     ph: Vec<C>,
+    |     ^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `holon-closure` (lib) generated 2 warnings (run `cargo fix --lib -p holon-closure` to apply 1 suggestion)
+   Compiling holon-unify v0.1.0 (/root/premerge/tree/engine/crates/holon-unify)
+warning: unused variable: `pl`
+   --> crates/holon-unify/src/lorentz.rs:962:9
+    |
+962 |     let pl = add3(p, l);
+    |         ^^ help: if this is intentional, prefix it with an underscore: `_pl`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> crates/holon-unify/src/masses.rs:181:9
+    |
+181 |     let mut seg = |a: &mut f64, lm: &mut f64, from: f64, to: f64, nf: f64| {
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unreachable pattern
+   --> crates/holon-unify/src/boundary.rs:484:13
+    |
+484 |             Err(e) => Err(e),
+    |             ^^^^^^ no value can reach this
+    |
+note: multiple earlier patterns match some of the same values
+   --> crates/holon-unify/src/boundary.rs:484:13
+    |
+480 |             Err(Refuse::OutOfRange(_)) => Ok(1.0),
+    |             -------------------------- matches some of the same values
+...
+483 |             Err(Refuse::NotFinite(_)) => Ok(1.0),
+    |             ------------------------- matches some of the same values
+484 |             Err(e) => Err(e),
+    |             ^^^^^^ collectively making this unreachable
+    = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: `holon-unify` (lib test) generated 3 warnings (run `cargo fix --lib -p holon-unify --tests` to apply 2 suggestions)
+warning: `holon-unify` (lib) generated 3 warnings (3 duplicates)
+warning: constant `M_H_ALT` is never used
+  --> crates/holon-unify/examples/matching_scale.rs:15:7
+   |
+15 | const M_H_ALT: f64 = 1.3529e16;
+   |       ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `BAR` is never used
+  --> crates/holon-unify/examples/matching_scale.rs:19:7
+   |
+19 | const BAR: f64 = 0.01;
+   |       ^^^
+
+warning: constant `SW` is never used
+  --> crates/holon-unify/examples/matching_scale.rs:20:7
+   |
+20 | const SW: (f64, f64) = (0.23122, 0.00004);
+   |       ^^
+
+warning: constant `AS` is never used
+  --> crates/holon-unify/examples/matching_scale.rs:21:7
+   |
+21 | const AS: (f64, f64) = (0.1179, 0.0009);
+   |       ^^
+
+warning: constant `SCAN_HALF` is never used
+  --> crates/holon-unify/examples/matching_scale.rs:23:7
+   |
+23 | const SCAN_HALF: [&str; 4] = ["1.2795100000000008e2", "2.3196154277428394e-1", "1.1739215696134919e-1", "5.9969999023586040e-1"];
+   |       ^^^^^^^^^
+
+warning: constant `SCAN_SIGN` is never used
+  --> crates/holon-unify/examples/matching_scale.rs:24:7
+   |
+24 | const SCAN_SIGN: &str = "[0.9954860581756104, 0.9962368800920821, 1.0081025636123149]";
+   |       ^^^^^^^^^
+
+warning: constant `M_E` is never used
+  --> crates/holon-unify/examples/matching_scale.rs:25:7
+   |
+25 | const M_E: f64 = 796.62127327235203;
+   |       ^^^
+
+warning: constant `Y_E` is never used
+  --> crates/holon-unify/examples/matching_scale.rs:26:7
+   |
+26 | const Y_E: f64 = 5.9969999023586040e-1;
+   |       ^^^
+
+warning: enum `Plant` is never used
+  --> crates/holon-unify/examples/matching_scale.rs:29:6
+   |
+29 | enum Plant { None, Scan, Bound, Twin, Cons, Tachyon, Qfix, Tau, Iter, Eq9, Cut, Root }
+   |      ^^^^^
+
+warning: function `in_bar` is never used
+  --> crates/holon-unify/examples/matching_scale.rs:34:4
+   |
+34 | fn in_bar(v: f64, c: (f64, f64)) -> bool { (1.0 + BAR) * v >= c.0 - c.1 && (1.0 - BAR) * v <= c.0 + c.1 }
+   |    ^^^^^^
+
+warning: function `lhc_parts` is never used
+  --> crates/holon-unify/examples/matching_scale.rs:41:4
+   |
+41 | fn lhc_parts(sp: &Spectrum) -> (bool, bool, bool) {
+   |    ^^^^^^^^^
+
+warning: function `lhc_ok` is never used
+  --> crates/holon-unify/examples/matching_scale.rs:44:4
+   |
+44 | fn lhc_ok(sp: &Spectrum) -> bool { let p = lhc_parts(sp); p.0 && p.1 && p.2 }
+   |    ^^^^^^
+
+warning: function `eq9` is never used
+  --> crates/holon-unify/examples/matching_scale.rs:47:4
+   |
+47 | fn eq9(ms: f64, tb: f64, mt_pole: f64, a3mz: f64, x: f64, planted: bool) -> (f64, f64) {
+   |    ^^^
+
+warning: fields `m`, `y`, `t_susy`, `passes`, `closed`, and `tau_ok` are never read
+  --> crates/holon-unify/examples/matching_scale.rs:97:5
+   |
+96 | struct Ev {
+   |        -- fields in this struct
+97 |     m: f64, tb: f64, y: f64, sp: Spectrum, t_susy: f64, inv_em: f64, sw: f64, a_s: f64, mt_pole: f64,
+   |     ^                ^                     ^^^^^^
+98 |     passes: usize, closed: bool, tau_ok: bool,
+   |     ^^^^^^         ^^^^^^        ^^^^^^
+   |
+   = note: `Ev` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: variant `B` is never constructed
+   --> crates/holon-unify/examples/matching_scale.rs:102:18
+    |
+102 | enum Choice { A, B }
+    |      ------      ^
+    |      |
+    |      variant in this enum
+    |
+    = note: `Choice` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: function `gates` is never used
+   --> crates/holon-unify/examples/matching_scale.rs:181:4
+    |
+181 | fn gates(plant: Plant) -> bool {
+    |    ^^^^^
+
+warning: function `print_ev` is never used
+   --> crates/holon-unify/examples/matching_scale.rs:299:4
+    |
+299 | fn print_ev(tag: &str, e: &Ev) {
+    |    ^^^^^^^^
+
+warning: function `lines` is never used
+   --> crates/holon-unify/examples/matching_scale.rs:315:4
+    |
+315 | fn lines(tag: &str, e: &Ev) {
+    |    ^^^^^
+
+warning: function `read_case` is never used
+   --> crates/holon-unify/examples/matching_scale.rs:334:4
+    |
+334 | fn read_case(tag: &str, s: f64, sign: f64, m_h: f64, choice: Choice, print_grid: bool, staked: bool) {
+    |    ^^^^^^^^^
+
+warning: `holon-unify` (example "matching_scale") generated 19 warnings
+warning: value assigned to `d` is never read
+   --> crates/holon-unify/examples/cosmo_point1.rs:157:28
+    |
+157 |         let (mut b, mut c, mut d) = (x + 1.0 - a, 1e300, 0.0);
+    |                            ^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> crates/holon-unify/examples/cosmo_point1.rs:201:9
+    |
+201 |     let mut caught = |name: &str, text: String, fails: bool| {
+    |         ----^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `neg3` is never used
+   --> crates/holon-unify/examples/lorentz3d_formula.rs:659:4
+    |
+659 | fn neg3(a: [f64; 3]) -> [f64; 3] {
+    |    ^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `zone_pts` is never used
+   --> crates/holon-unify/examples/lorentz3d_formula.rs:705:4
+    |
+705 | fn zone_pts(n: usize, seed: u64) -> Vec<[f64; 3]> {
+    |    ^^^^^^^^
+
+warning: `holon-unify` (example "cosmo_point1") generated 2 warnings (run `cargo fix --example "cosmo_point1" -p holon-unify` to apply 1 suggestion)
+warning: `holon-unify` (example "lorentz3d_formula") generated 2 warnings
+warning: field `detail` is never read
+    --> crates/holon-unify/examples/three_families1.rs:2247:5
+     |
+2243 | struct GateR {
+     |        ----- field in this struct
+...
+2247 |     detail: String,
+     |     ^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `i_fn`
+ --> crates/holon-unify/examples/split_spectrum2.rs:9:46
+  |
+9 | use holon_unify::spectrum::{self, gut_state, i_fn, mu_squared, run_state, spectrum_at, Boundary, Fault, Opts, Soft, Spectrum, State};
+  |                                              ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `offsets_with`
+  --> crates/holon-unify/examples/split_spectrum2.rs:12:28
+   |
+12 | use holon_unify::triplet::{offsets_with, species_offsets, survivors};
+   |                            ^^^^^^^^^^^^
+
+warning: unused import: `E`
+  --> crates/holon-unify/examples/split_spectrum2.rs:14:24
+   |
+14 | use std::f64::consts::{E, PI, SQRT_2};
+   |                        ^
+
+warning: constant `M_H_ALT` is never used
+  --> crates/holon-unify/examples/split_spectrum2.rs:17:7
+   |
+17 | const M_H_ALT: f64 = 1.3529e16;
+   |       ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `SCAN_HALF` is never used
+  --> crates/holon-unify/examples/split_spectrum2.rs:25:7
+   |
+25 | const SCAN_HALF: [&str; 4] = ["1.2795100000000008e2", "2.3196154277428394e-1", "1.1739215696134919e-1", "5.9969999023586040e-1"];
+   |       ^^^^^^^^^
+
+warning: constant `SCAN_SIGN` is never used
+  --> crates/holon-unify/examples/split_spectrum2.rs:26:7
+   |
+26 | const SCAN_SIGN: &str = "[0.9954860581756104, 0.9962368800920821, 1.0081025636123149]";
+   |       ^^^^^^^^^
+
+warning: constant `M_E` is never used
+  --> crates/holon-unify/examples/split_spectrum2.rs:27:7
+   |
+27 | const M_E: f64 = 796.62127327235203;
+   |       ^^^
+
+warning: constant `Y_E` is never used
+  --> crates/holon-unify/examples/split_spectrum2.rs:28:7
+   |
+28 | const Y_E: f64 = 5.9969999023586040e-1;
+   |       ^^^
+
+warning: enum `Plant` is never used
+  --> crates/holon-unify/examples/split_spectrum2.rs:31:6
+   |
+31 | enum Plant { None, Scan, Bound, Twin, Cons, Tachyon, Qfix, Tau, Iter, Eq9, Cut, Root }
+   |      ^^^^^
+
+warning: function `lhc_ok` is never used
+  --> crates/holon-unify/examples/split_spectrum2.rs:46:4
+   |
+46 | fn lhc_ok(sp: &Spectrum) -> bool { let p = lhc_parts(sp); p.0 && p.1 && p.2 }
+   |    ^^^^^^
+
+warning: function `eq9` is never used
+  --> crates/holon-unify/examples/split_spectrum2.rs:49:4
+   |
+49 | fn eq9(ms: f64, tb: f64, mt_pole: f64, a3mz: f64, x: f64, planted: bool) -> (f64, f64) {
+   |    ^^^
+
+warning: fields `t_susy`, `passes`, `closed`, and `tau_ok` are never read
+   --> crates/holon-unify/examples/split_spectrum2.rs:99:44
+    |
+ 98 | struct Ev {
+    |        -- fields in this struct
+ 99 |     m: f64, tb: f64, y: f64, sp: Spectrum, t_susy: f64, inv_em: f64, sw: f64, a_s: f64, mt_pole: f64,
+    |                                            ^^^^^^
+100 |     passes: usize, closed: bool, tau_ok: bool,
+    |     ^^^^^^         ^^^^^^        ^^^^^^
+    |
+    = note: `Ev` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: variant `B` is never constructed
+   --> crates/holon-unify/examples/split_spectrum2.rs:104:18
+    |
+104 | enum Choice { A, B }
+    |      ------      ^
+    |      |
+    |      variant in this enum
+    |
+    = note: `Choice` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: `holon-unify` (example "split_spectrum2") generated 13 warnings (run `cargo fix --example "split_spectrum2" -p holon-unify` to apply 3 suggestions)
+warning: unused import: `w1a_world`
+ --> crates/holon-unify/examples/worlds_census1/gates.rs:6:83
+  |
+6 | use crate::stage0::{self, cut_f, w4a, w4b_places, weights_from_f, w5_list, w5_ok, w1a_world};
+  |                                                                                   ^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `k` is never read
+  --> crates/holon-unify/examples/worlds_census1/families.rs:35:9
+   |
+33 | pub struct Data {
+   |            ---- field in this struct
+34 |     pub w: HashMap<String, Rec>,
+35 |     pub k: HashMap<u8, Rec>,
+   |         ^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `faults_named` is never used
+  --> crates/holon-unify/examples/worlds_census1/faults.rs:92:8
+   |
+92 | pub fn faults_named(name: &str) -> Option<(Faults, &'static PlantRow)> {
+   |        ^^^^^^^^^^^^
+
+warning: fields `aq` and `subs` are never read
+  --> crates/holon-unify/examples/worlds_census1/stage0.rs:19:9
+   |
+15 | pub struct CutInfo {
+   |            ------- fields in this struct
+...
+19 |     pub aq: Vec<(usize, f64)>,
+   |         ^^
+20 |     /// the carrier's TIME-order list of the base (`SUBS` for P)
+21 |     pub subs: Vec<(usize, f64)>,
+   |         ^^^^
+
+warning: field `lev` is never read
+  --> crates/holon-unify/examples/worlds_census1/stage1.rs:13:9
+   |
+11 | pub struct Band {
+   |            ---- field in this struct
+12 |     pub name: String,
+13 |     pub lev: usize,
+   |         ^^^
+   |
+   = note: `Band` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: function `p_list` is never used
+   --> crates/holon-unify/examples/worlds_census1/util.rs:118:8
+    |
+118 | pub fn p_list() -> Vec<Sub> {
+    |        ^^^^^^
+
+warning: function `win_pv` is never used
+   --> crates/holon-unify/examples/worlds_census1/util.rs:177:8
+    |
+177 | pub fn win_pv() -> f64 {
+    |        ^^^^^^
+
+warning: `closure` is ambiguous
+   --> crates/holon-unify/examples/join_product1_ref.rs:122:11
+    |
+122 |     match closure(m, M_C, Y_H, 0.05, 1.5, 1e-12, pow) {
+    |           ^^^^^^^ ambiguous name
+    |
+    = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+    = note: for more information, see issue #114095 <https://github.com/rust-lang/rust/issues/114095>
+    = note: ambiguous because of multiple glob imports of a name in the same module
+note: `closure` could refer to the function imported here
+   --> crates/holon-unify/examples/join_product1_ref.rs:3:5
+    |
+  3 | use holon_unify::join_product1::*;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: consider adding an explicit import of `closure` to disambiguate
+note: `closure` could also refer to the function imported here
+   --> crates/holon-unify/examples/join_product1_ref.rs:5:5
+    |
+  5 | use holon_unify::masses::*;
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    = help: consider adding an explicit import of `closure` to disambiguate
+    = note: `#[warn(ambiguous_glob_imports)]` (part of `#[warn(future_incompatible)]`) on by default
+
+warning: `closure` is ambiguous
+   --> crates/holon-unify/examples/join_product1_ref.rs:142:11
+    |
+142 |     match closure(&m, M_C, Y_H, 0.05, 1.5, 1e-12, 2) {
+    |           ^^^^^^^ ambiguous name
+    |
+    = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+    = note: for more information, see issue #114095 <https://github.com/rust-lang/rust/issues/114095>
+    = note: ambiguous because of multiple glob imports of a name in the same module
+note: `closure` could refer to the function imported here
+   --> crates/holon-unify/examples/join_product1_ref.rs:3:5
+    |
+  3 | use holon_unify::join_product1::*;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: consider adding an explicit import of `closure` to disambiguate
+note: `closure` could also refer to the function imported here
+   --> crates/holon-unify/examples/join_product1_ref.rs:5:5
+    |
+  5 | use holon_unify::masses::*;
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    = help: consider adding an explicit import of `closure` to disambiguate
+
+warning: `closure` is ambiguous
+   --> crates/holon-unify/examples/join_product1_ref.rs:195:20
+    |
+195 |     if let Ok(y) = closure(|y: f64| F_HALF * rates(g1, g2, y, &r, wm, whc).g3 / C_REC, M_C, Y_H, 0.05, 1.5, 1e-12, 2) {
+    |                    ^^^^^^^ ambiguous name
+    |
+    = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+    = note: for more information, see issue #114095 <https://github.com/rust-lang/rust/issues/114095>
+    = note: ambiguous because of multiple glob imports of a name in the same module
+note: `closure` could refer to the function imported here
+   --> crates/holon-unify/examples/join_product1_ref.rs:3:5
+    |
+  3 | use holon_unify::join_product1::*;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: consider adding an explicit import of `closure` to disambiguate
+note: `closure` could also refer to the function imported here
+   --> crates/holon-unify/examples/join_product1_ref.rs:5:5
+    |
+  5 | use holon_unify::masses::*;
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    = help: consider adding an explicit import of `closure` to disambiguate
+
+warning: `holon-unify` (example "three_families1") generated 1 warning
+warning: unused variable: `pfe2`
+   --> crates/holon-unify/examples/join_rate2_ref.rs:126:9
+    |
+126 |     let pfe2 = plant == "P-FE2";
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_pfe2`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `fe58` is never used
+  --> crates/holon-unify/examples/join_rate2_ref.rs:22:4
+   |
+22 | fn fe58(g: f64) -> f64 {
+   |    ^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `holon-unify` (example "join_product1_ref") generated 3 warnings
+warning: `holon-unify` (example "join_rate2_ref") generated 2 warnings (run `cargo fix --example "join_rate2_ref" -p holon-unify` to apply 1 suggestion)
+warning: variable does not need to be mutable
+   --> crates/holon-unify/examples/hand5e_checks.rs:627:17
+    |
+627 |             let mut consider = |k: [f64; 3], best: &mut (f64, [f64; 3])| {
+    |                 ----^^^^^^^^
+    |                 |
+    |                 help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> crates/holon-unify/examples/hand5e_checks.rs:706:17
+    |
+706 |             let mut consider = |k: [f64; 3], best: &mut (f64, [f64; 3])| {
+    |                 ----^^^^^^^^
+    |                 |
+    |                 help: remove this `mut`
+
+warning: function `g6_with` is never used
+   --> crates/holon-unify/examples/hand5e_checks.rs:324:4
+    |
+324 | fn g6_with(pl: PlantE) -> (f64, f64, f64) {
+    |    ^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `holon-unify` (example "hand5e_checks") generated 3 warnings (run `cargo fix --example "hand5e_checks" -p holon-unify` to apply 2 suggestions)
+warning: `holon-unify` (example "worlds_census1") generated 7 warnings (run `cargo fix --example "worlds_census1" -p holon-unify` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 39.50s
+warning: the following packages contain code that will be rejected by a future version of Rust: holon-unify v0.1.0 (/root/premerge/tree/engine/crates/holon-unify)
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+     Running unittests src/lib.rs (/root/premerge/target/release/deps/holon_unify-029aa1af0cbf0e2c)
+
+running 40 tests
+test bandprice_dial::small_l::sigma_is_finite_down_to_what_radius ... ok
+test bandprice_dial::tests::local_constant_matches_its_pieces ... ok
+test bandprice_dial::tests::drive_at_zero_is_bitwise_the_list ... ok
+test bandprice_dial::tests::speed_is_the_sum_of_alpha ... ok
+test bandprice_dial::tests::two_lists_agree_when_equal ... ok
+test bandprice_dial::tests::pieces_sum_to_the_whole ... ok
+test bandprice_dial::tests::ward_quotient_vertex_is_exact_and_midpoint_is_not ... ok
+test bandprice_dial::tests::window_shape ... ok
+test kept9::tests::forms_agree_with_their_definitions ... ok
+test lorentz3::survey2_list_tests::b1_b2 ... ok
+test lorentz3::survey2_list_tests::d_family_matches_the_appendix ... ok
+test lorentz3::survey2_list_tests::e2_e4 ... ok
+test lorentz3::survey2_list_tests::first_frame_by_label_is_the_leftmost_block ... ok
+test lorentz3::survey2_list_tests::p_and_controls_exist_as_before ... ok
+test lorentz3::survey2_list_tests::pmirror ... ok
+test lorentz3::survey2_list_tests::pp_pprev_s ... ok
+test lorentz3::worlds_census_tests::counts_match_the_stake ... ok
+test lorentz3::worlds_census_tests::plants_in_the_constructor_change_what_they_name ... ok
+test lorentz3::worlds_census_tests::positions_and_reflection ... ok
+test lorentz3::worlds_census_tests::shift_invariant_counts_128_of_a_slice_and_catches_the_frame_zero_cut ... ok
+test bandprice_dial::tests::window_map_in_the_flat_part_is_arm_h ... ok
+test lorentz3::worlds_census_tests::the_four_banked_cuts_are_the_old_constructors ... ok
+test bandprice_dial::tests::map_holds_and_unit_weights_fail ... ok
+test lorentz3::worlds_census_tests::walk_quat_agrees_with_the_matrix ... ok
+test lorentz3::worlds_census_tests::word_bits_counts ... ok
+test lorentz3::worlds_census_tests::world_names_round_trip ... ok
+test price_form1::tests::banked_means_and_reading ... ok
+test price_form1::tests::error_terms ... ok
+test price_form1::tests::gcal_on_route_rs_test_values ... ok
+test price_form1::tests::m10_fast_elsewhere ... ok
+test price_form1::tests::m11_two_mode_fails_gmode ... ok
+test price_form1::tests::m7_geometric_to_32_9 ... ok
+test price_form1::tests::m8_slow_fp_not_pinned ... ok
+test price_form1::tests::m9_q_above_one_not_pinned ... ok
+test price_form1::tests::order_of_branches ... ok
+test price_form1::tests::stake_numbers_for_q_one_eighth ... ok
+test splitmix::tests::published_vector ... ok
+test bandprice_dial::tests::contact_ramp_equals_arm_h_in_the_flat_part_and_ward2_holds ... ok
+test lorentz3::worlds_census_tests::slots_and_labels_agree ... ok
+test lorentz3::worlds_census_tests::walk_is_the_conjugate_of_p_at_every_offset_and_kind ... ok
+
+test result: ok. 40 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/boundary.rs (/root/premerge/target/release/deps/boundary-fc96a24fb629bc5d)
+
+running 18 tests
+test c6_the_counts ... ok
+test hand_numbers_at_the_median_survivor ... ok
+test hand_numbers_at_the_other_representatives ... ok
+test p_parity_the_order_four_element_does_not_separate_the_triplets ... ok
+test p_parity_the_parities_come_from_p_prime_on_the_weights ... ok
+test hand_numbers_the_e_pi0_lifetimes_at_the_median ... ok
+test p_r_a_brane_mass_breaks_z4r_and_the_baryon_count_returns ... ok
+test p_reduce_a_tower_above_the_cutoff_is_the_plain_running ... ok
+test p_weights_k_and_l_weights ... ok
+test p_weights_the_level_coefficients_are_the_stake_table ... ok
+test p_weights_the_sharp_sum_and_its_zeta_envelope ... ok
+test p_zero_mode_the_triplet_with_a_zero_mode_needs_a_cutoff_above_the_planck_mass ... ok
+test the_kaluza_klein_table_and_the_horizon_wall ... ok
+test p_sign_every_level_flipped_has_no_root ... ok
+test the_verdict_functions_have_exactly_the_stake_branches ... ok
+test p_double_arm_a_threshold_beside_the_tower_collapses_it ... ok
+test the_median_survivor_has_a_root_that_is_a_meeting_of_the_three_couplings ... ok
+test p_complete_a_whole_so10_multiplet_per_level_leaves_no_differential_running ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 35.86s
+
+     Running tests/built.rs (/root/premerge/target/release/deps/built-4685d4a3de8a38fc)
+
+running 8 tests
+test a_generation_with_one_charge_moved_does_not ... ok
+test inverse_couplings_at_mz_are_the_measured_ones ... ok
+test running_is_additive_and_refuses_bad_scales ... ok
+test one_generation_conserves_the_count ... ok
+test proton_lifetime_at_the_join_epoch_clears_the_bound ... ok
+test standard_model_at_the_join_epoch ... ok
+test supersymmetric_crossings_bracket_the_epoch ... ok
+test with_superpartners_at_a_tev_the_three_come_within_half_a_unit ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cell.rs (/root/premerge/target/release/deps/cell-d0152149cbae8b0f)
+
+running 18 tests
+test ctm_series_limits ... ok
+test eight_cones_for_the_walk_and_the_naive_row ... ok
+test entropy_formula_limits ... ok
+test eigenvalues_of_a_dense_symmetric_match_trace_and_frobenius ... ok
+test hermitian_eigenvalues_pauli_y_chain ... ok
+test eigenvalues_of_a_toeplitz_tridiagonal ... ok
+test p2_dimer_chain_ln2_per_cut ... ok
+test p4_wrong_sign_breaks_the_time_symmetry ... ok
+test p5_naive_cut_symmetries ... ok
+test run_ctm ... ignored
+test run_p3_diagnostic ... ignored
+test run_piece ... ignored
+test species_rule_numbers ... ok
+test walk_is_two_pi_periodic_in_each_momentum ... ok
+test walk_scalar_part_is_the_product_of_cosines_exactly ... ok
+test p1_critical_chain_log_coefficient ... ok
+test p1b_naive_chain_massless_has_two_cones ... ok
+test p3_ctm_mapping_fails_against_the_correlation_matrix ... ok
+
+test result: ok. 15 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests/charges.rs (/root/premerge/target/release/deps/charges-54b361d2c0c34d75)
+
+running 19 tests
+test full_content_and_decomposability ... ok
+test moving_any_one_charge_breaks_the_count ... ok
+test chirality_rules ... ok
+test p3_a_bound_that_excludes_six_finds_nothing_at_fifteen ... ok
+test p2_dropping_su3_cubed_admits_a_generation_with_the_wrong_colour ... ok
+test r4_the_smallest_solution_charged_under_all_three_factors_is_one_generation ... ok
+test s1_reading_r1_has_smaller_colourless_solutions ... ok
+test s3_sixteen_is_the_generation_plus_a_neutral_singlet_and_charges_are_thirds ... ok
+test s3_the_generation_is_five_bar_plus_ten_of_su5 ... ok
+test su3_cubed_sees_the_sign_the_built_type_does_not ... ok
+test the_b_minus_l_family_is_anomaly_free_for_every_integer_step ... ok
+test the_built_four_sums_and_the_new_conditions_agree_on_one_generation ... ok
+test the_sixteen_state_solutions_of_arm_a_by_kind ... ok
+test the_smallest_full_content_set_has_fourteen_states_and_the_fifteen_state_sets_are_one_orbit ... ok
+test the_split_search_equals_a_naive_enumeration_on_a_small_alphabet ... ok
+test the_witten_condition_counts_doublets_with_their_colour ... ok
+test s2_with_a_right_handed_neutrino_the_sixteen_content_solutions_lie_in_one_plane ... ok
+test tables_for_the_results_file ... ok
+test p1_dropping_the_witten_condition_admits_the_lone_doublet ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 21.17s
+
+     Running tests/generations.rs (/root/premerge/target/release/deps/generations-ed3b7c7df5c5ff78)
+
+running 16 tests
+test anomaly_cancellation_does_not_force_three ... ok
+test n1_chirality_is_the_sign_of_cos_of_the_second_axis_for_every_order ... ok
+test kobayashi_maskawa_needs_three ... ok
+test n1_eight_weyl_nodes_four_of_each_chirality ... ok
+test n1_raw_det_sign_agrees_with_loop_md_on_the_eps_zero_corners ... ok
+test n1_there_are_no_nodes_off_the_corners ... ok
+test a_wrong_symmetry_is_refused ... ok
+test plant_the_cayley_step_has_8_nodes_all_at_eps_zero ... ok
+test plant_the_naive_fermion_has_8_doublers_in_3d_and_16_in_4d ... ok
+test rationals_are_exact_and_the_circle_points_are_unit ... ok
+test the_dispersion_cos_omega_is_c1c2c3_for_every_order ... ok
+test the_documented_shift_relations_hold ... ok
+test n2_the_orbit_counts_of_the_walk_of_the_record ... ok
+test the_walks_exact_group_is_signs_and_shifts_only_order_64 ... ok
+test n3_the_walk_has_no_family_of_size_three_and_the_symmetric_step_has_two_triples ... ok
+test plant_all_six_orders_of_the_split_walk_have_only_signs_and_shifts_exact ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+
+     Running tests/group.rs (/root/premerge/target/release/deps/group-3bb2ec5581f5c77e)
+
+running 24 tests
+test cartan_determinants_and_root_counts ... ok
+test chirality_classes ... ok
+test freudenthal_agrees_with_weyl_and_the_weight_systems_are_closed ... ok
+test adjoint_weight_system_is_the_roots_and_the_cartan ... ok
+test g2_su5_holds_a_generation_only_as_five_bar_plus_ten ... ok
+test g3_sin2_theta_w_is_three_eighths ... ok
+test groups_without_a_cubic_invariant_have_every_index_zero ... ok
+test e6_twentyseven_is_a_generation_plus_extras ... ok
+test g1_every_group_below_rank_four_is_excluded_by_rank ... ok
+test plant_nonzero_anomaly_is_rejected_by_the_anomaly_gate ... ok
+test g1_the_hits_are_so10_sixteen_and_e6_twentyseven_and_their_conjugates ... ok
+test plant_real_and_pseudoreal_are_rejected_by_the_chirality_gate ... ok
+test plant_the_adjoint_never_branches_to_a_generation_in_su5_and_so10 ... ok
+test slansky_e6_to_so10 ... ok
+test slansky_so10_to_su5 ... ok
+test smallest_group_is_so10 ... ok
+test so10_sixteen_is_one_generation_and_a_neutrino ... ok
+test slansky_su6_and_e7_chains ... ok
+test su5_five_bar_plus_ten_is_a_generation ... ok
+test su5_has_ten_regular_su3_su2_embeddings ... ok
+test weyl_dimensions_match_the_tables ... ok
+test su5_anomaly_indices ... ok
+test plant_the_e6_adjoint_holds_a_generation_by_content_and_is_rejected_by_chirality ... ok
+test plant_a_pseudoreal_representation_that_holds_a_generation_is_rejected_by_chirality has been running for over 60 seconds
+test plant_a_pseudoreal_representation_that_holds_a_generation_is_rejected_by_chirality ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 122.84s
+
+     Running tests/links.rs (/root/premerge/target/release/deps/links-ed02da0899305801)
+
+running 22 tests
+test jacobi_matches_a_two_by_two ... ok
+test dimensions_are_the_constrained_spaces ... ok
+test hamiltonian_is_symmetric_with_and_without_statics ... ok
+test nonrelativistic_estimate_is_the_stake_number ... ok
+test run_gap ... ignored
+test run_s1 ... ignored
+test run_s2 ... ignored
+test run_s2_grid ... ignored
+test run_s3 ... ignored
+test run_s3_fit ... ignored
+test su2_four_sites_casimir_values_are_j_of_j_plus_one ... ok
+test su2_two_sites_casimir_spectrum_is_singlets_and_one_triplet ... ok
+test su3_two_sites_casimir_spectrum_is_singlets_and_adjoints ... ok
+test low_states_are_singlets_and_independent_of_the_penalty ... ok
+test the_free_u1_spin_chain_matches_the_closed_form ... ok
+test the_plants_break_the_commutation ... ok
+test the_su_n_hamiltonian_commutes_with_the_total_casimir ... ok
+test the_u1_chain_matches_the_spin_reference ... ok
+test tridiagonal_solver_matches_a_known_matrix ... ok
+test a_static_pair_in_heavy_matter_has_the_casimir_string ... ok
+test the_abelianised_string_has_the_wrong_slope ... ok
+test lanczos_matches_dense_diagonalisation ... ok
+
+test result: ok. 16 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out; finished in 1.50s
+
+     Running tests/lorentz.rs (/root/premerge/target/release/deps/lorentz-07ea583a62708be4)
+
+running 21 tests
+test analyse_cayley ... ignored
+test analyse_runs ... ignored
+test analyse_scan ... ignored
+test plant_a_broken_gauge_vertex_fails_the_ward_identity ... ok
+test plant_the_band_limited_reading_and_a_dropped_insertion_fail_the_ward_identity ... ok
+test least_squares_fit_recovers_a_known_form ... ok
+test production_piece ... ignored
+test photon_walk_matches_the_half_angle_formula_and_the_stable_interval_is_one_to_two ... ok
+test plant_the_free_walk_gives_exactly_zero ... ok
+test the_cayley_step_is_unitary_with_eight_omega_zero_nodes_and_obeys_the_ward_identity_exactly ... ok
+test cubature_with_a_ball_reproduces_the_watson_integral_with_its_node_singularity ... ok
+test the_frame_is_antiperiodic_under_a_pi_shift_of_k3_and_so_is_every_polarisation_integrand ... ok
+test the_frame_is_unitary_and_cos_omega_is_the_product ... ok
+test the_frame_level_straight_line_vertex_differs_from_the_sub_step_vertex_by_a_transverse_term_of_first_order_in_q ... ok
+test the_pure_gauge_photon_part_obeys_the_ward_reduction_exactly ... ok
+test the_sub_step_vertex_obeys_the_ward_identity_at_small_transfer ... ok
+test the_vertices_obey_the_ward_identity_exactly_with_the_link_momentum ... ok
+test the_cone_and_the_log_cancellation_at_one_scale ... ok
+test the_cayley_polarisation_is_transverse_and_not_zero ... ok
+test self_energy_closing_inside_and_outside_agree_and_the_origin_is_scalar has been running for over 60 seconds
+test theorem_t1_the_filled_lower_band_has_no_static_response_to_phi_or_a ... ok
+test self_energy_closing_inside_and_outside_agree_and_the_origin_is_scalar ... ok
+
+test result: ok. 17 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 129.26s
+
+     Running tests/lorentz2.rs (/root/premerge/target/release/deps/lorentz2-a2ecc7ddf3ef62b5)
+
+running 20 tests
+test analyse_lorentz2 ... ignored
+test list_pieces ... ignored
+test plant_free_walk_gives_exactly_zero ... ok
+test plant_p8_before_frame_loop_with_the_after_frame_contact_fails_t2 ... ok
+test g3y_the_inside_and_outside_closings_agree_pointwise_and_the_wrong_pole_does_not ... ok
+test production_piece ... ignored
+test plants_p2_and_p3_scale_the_outputs_exactly ... ok
+test s1_free_chiral_multiplet_cayley ... ok
+test s1_free_chiral_multiplet_split ... ok
+test s2_the_photino_is_not_periodic_in_l_as_the_stake_states ... ok
+test s2_free_vector_multiplet ... ok
+test t2_the_node_does_not_move_cayley ... ok
+test t1_prime_premise_on_a_periodic_4x4x4_lattice_with_random_links_and_a0 ... ok
+test plant_p1_photino_with_the_electrons_dispersion_fails_s2 ... ok
+test t2_the_node_does_not_move_split ... ok
+test the_selectron_pair_omega_plus_omega_shifted_by_pi_e3_is_pi ... ok
+test the_split_frame_of_the_module_is_the_walk ... ok
+test the_loop_alone_has_the_scalar_part_z_over_two_sin_omega_and_the_contact_cancels_it ... ok
+test the_contact_integral_reproduces_the_scratch_value_0_140481 ... ok
+test a_y_at_mu_0_3_reproduces_the_scratch_estimates ... ok
+
+test result: ok. 17 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 2.54s
+
+     Running tests/lorentz3.rs (/root/premerge/target/release/deps/lorentz3-305d849d70e489e3)
+
+running 19 tests
+test t12_reversal_identity ... ok
+test t10_ward_frame_resolved ... ok
+test t11_closings_agree ... ok
+test t15_aliased_surface ... ok
+test t14_plants_change_the_integrand ... ok
+test t18_big_a_fast_frame_mu_0p2 ... ignored
+test t16_fast_integrand_matches_slow ... ok
+test t1_walk_matrix_is_frame ... ok
+test t13_reversal_covariance_printed ... ok
+test t2_vertices_match_lorentz ... ok
+test t4_ward_per_substep ... ok
+test t5_ward_per_axis ... ok
+test t6_screw ... ok
+test t7_beat_at_zero_and_speed ... ok
+test t8_plant_dropped_insertion ... ok
+test t9_loop_matches_lorentz_pointwise ... ok
+test t3_contact_is_second_derivative_and_even ... ok
+test t19_line_scan_frame_triple_beat ... ok
+test t17_parallel_cubature_matches_sequential ... ok
+
+test result: ok. 18 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.97s
+
+     Running tests/lorentz3_ref.rs (/root/premerge/target/release/deps/lorentz3_ref-cf21e0d82b659299)
+
+running 7 tests
+test r1_reference_equals_lorentz1_on_one_frame ... ok
+test r2_aliasing_identity_three_equal_frames ... ok
+test r3_triple_against_three_frames_at_p_zero ... ok
+test r7_inside_against_outside ... ok
+test r4_reference_against_the_fast_path ... ok
+test r5_fast_path_equals_reference ... ok
+test r6_imaginary_part_along_a_line ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/lorentz3d.rs (/root/premerge/target/release/deps/lorentz3d-0a2aa2a017474232)
+
+running 19 tests
+test free_walk_gives_exactly_zero ... ok
+test g3y_the_two_closings_agree_and_the_wrong_pole_does_not ... ok
+test gate1_shift_lemma_arm_p_arm_a_and_the_plants ... ok
+test gate2_cycle_summed_axes ... ok
+test gate6_the_origin_degree_minus_three_part ... ok
+test gate7_the_scan_ratio_is_at_least_0_1 ... ok
+test gate7_the_six_fold_points_are_not_singular ... ok
+test gy_r2_aliasing_tie_with_the_weight_z_to_the_minus_j ... ok
+test gy_r2_plants_fail ... ok
+test gate4_nb1_reproduces_lorentz2_sigma_y_pointwise ... ok
+test gy_s1_the_selectron_unfolds_the_beat_resolvent ... ok
+test gy_s2_the_photino_band_is_the_photons ... ok
+test gy_s3_the_free_vector_multiplet_arm_a ... ok
+test the_components_helper_of_lorentz2_is_the_half_trace_set ... ok
+test the_origin_constant_and_its_plants ... ok
+test plants_pp2_and_pp3_scale_the_outputs_exactly ... ok
+test the_wrap_relation_n_delta_minus_3_is_z_inverse_n_delta ... ok
+test gate3_node_condition_t2_and_the_plants_pp3_pp6 ... ok
+test g3y_the_closed_form_equals_the_time_domain_reference ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/masses.rs (/root/premerge/target/release/deps/masses-677ec3f5bf79f929)
+
+running 7 tests
+test p_eq_closed_forms_equal_the_explicit_contraction ... ok
+test p_lowtb_fails_at_low_tan_beta ... ok
+test p_sm_alone_fails_third_family_unification ... ok
+test p_y_yukawa_terms_move_alpha_s_by_the_running1_amount ... ok
+test p_close_top_down_reproduces_alpha_1_and_alpha_2 ... ok
+test p_qed_qcd_conversions ... ok
+test the_table ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.81s
+
+     Running tests/order_limit.rs (/root/premerge/target/release/deps/order_limit-15351eecc77e82ba)
+
+running 16 tests
+test plant_wrong_flavour_weight_leaves_c_max_unchanged_and_moves_kappa ... ok
+test plant_without_the_logarithm_fails_every_banked_value ... ok
+test route_f_the_fit_bands_are_computed_by_the_stake_rule ... ok
+test c_max_rises_with_k_without_a_plateau ... ok
+test the_closed_asymptotic_lambda_grows_like_a_third_of_ln_k_and_c_goes_to_one ... ok
+test the_early_constant_of_the_plateau_flux ... ok
+test p_drops_out_of_the_formula_and_the_banked_gap_shrinks ... ok
+test the_bound_improves_with_k_and_the_error_at_p_half_does_too ... ok
+test the_limit_is_one_for_every_p_and_is_not_three_eighths ... ok
+test the_quadrature_is_converged ... ok
+test the_formula_reproduces_the_banked_maxima_within_the_neglected_order ... ok
+test the_universal_curve_goes_to_one_as_the_logarithm_grows ... ok
+test the_unread_yield_matches_the_walk ... ok
+test the_reader_rate_at_the_maximum_is_reproduced ... ok
+test the_first_crossing_of_three_eighths_is_a_finite_k_and_c_goes_on_past_it ... ok
+test print_the_table_for_the_results_file ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.57s
+
+     Running tests/rcharges.rs (/root/premerge/target/release/deps/rcharges-b10b611c8d4cd867)
+
+running 9 tests
+test p_count_anomalies_from_the_fermion_content ... ok
+test p_residual_full_group_test_reports_a_false_count ... ok
+test p_anomaly_without_the_gaugino_arm_a_is_empty ... ok
+test p_texture_known_member_and_non_member ... ok
+test r1_arm_a_is_unique ... ok
+test r2_the_solution_forbids_the_decay_and_the_parity_breakers ... ok
+test r3_four_dimensions_cannot_hold_it ... ok
+test r4_nor_the_higgsino_mass ... ok
+test p_naive_term_list_agrees_with_the_congruences ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/running.rs (/root/premerge/target/release/deps/running-a76946154b9f6d5b)
+
+running 13 tests
+test mssm_coefficients_are_martin_vaughn ... ok
+test one_loop_mode_reproduces_the_built_one_loop_running ... ok
+test langacker_polonsky_table_5b ... ok
+test plant_halving_the_top_term_moves_alpha3_by_the_stated_amount ... ok
+test halving_the_step_does_not_move_the_answer ... ok
+test pdg_2024_alpha_s_prediction_from_exact_unification ... ok
+test plant_standard_model_alone_does_not_meet ... ok
+test plant_swapping_b1_and_b2_removes_the_meeting ... ok
+test the_five_outcomes_are_exclusive_and_edges_belong_to_the_band ... ok
+test standard_model_coefficients_are_machacek_vaughn ... ok
+test the_integrator_refuses_bad_scales_and_poles ... ok
+test running_is_additive_across_a_midpoint ... ok
+test run_report ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/spectrum.rs (/root/premerge/target/release/deps/spectrum-8bd743d2cd0d0ec7)
+
+running 11 tests
+test p_eig_jacobi_and_neutralino_matrix ... ok
+test p_ew_tree_level_mu_on_the_benchmark_numbers ... ok
+test p_fault_at_gluino_sign_is_caught_by_the_benchmark ... ok
+test p_mp_proton_formula_against_the_published_bound ... ok
+test p_i_threshold_function_limits_and_symmetry ... ok
+test p_fault_scalar_gaugino_sign_is_caught_by_y0 ... ok
+test p_y0_yukawas_off_restores_the_universal_sfermion_pattern ... ok
+test p_ratio_gaugino_masses_return_the_alpha_ratio ... ok
+test p_spa_benchmark_sps1a_prime_table_3_and_table_5 ... ok
+test p_yuk_reuse_matches_the_masses_module ... ok
+test delta_b_gluino_term_follows_the_sign_of_mu ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/split.rs (/root/premerge/target/release/deps/split-b692848193206119)
+
+running 6 tests
+test p_loop_both_regimes ... ok
+test p_decouple_lifetime_and_delta_b ... ok
+test p_triplet_lifetime_scales_as_mhc_squared ... ok
+test p_root_solved_rho2_returns_mu ... ok
+test p_solver_midpoint_fails_p_root ... ok
+test p_old_spectrum1_survivor ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 24.96s
+
+     Running tests/triplet.rs (/root/premerge/target/release/deps/triplet-18c64762e3478c2a)
+
+running 14 tests
+test p_dw_matrix_and_effective_mass ... ok
+test p_c_the_enumeration_recovers_the_standard_model ... ok
+test p_fault_flipped_triplet_sign_is_caught ... ok
+test p_k_species_sums_and_weights ... ok
+test p_k_two_loop_rule_returns_the_mssm ... ok
+test p_epi_thresholds_off_is_running1 ... ok
+test p_mp_lifetime_half ... ok
+test p_reduce_no_thresholds_is_the_engine ... ok
+test p_wrong_textures_restore_or_enhance_the_rate ... ok
+test tc2_sixteen_times_sixteen_has_the_ten_once ... ok
+test p_1loop_matches_murayama_pierce_eq3 ... ok
+test p_mp_gauge_half ... ok
+test the_species_offsets_move_m_hc_as_the_one_loop_shift ... ok
+test p_4_7e27_p_scale_on_the_survivors ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.02s
+
+     Running tests/weak.rs (/root/premerge/target/release/deps/weak-163b0ff4d8721b6a)
+
+running 18 tests
+test fermion_block_has_eigenvalues_pm_y0 ... ok
+test doublet_algebra_site ... ok
+test bare_mass_breaks_gauge_invariance ... ok
+test hamiltonian_symmetric_and_gauge_invariant ... ok
+test probe_photon_is_linear_and_z_saturates ... ok
+test run_p3 ... ignored
+test run_plants ... ignored
+test run_v1 ... ignored
+test run_v2 ... ignored
+test run_w1 ... ignored
+test run_w1a ... ignored
+test run_w1b ... ignored
+test run_w2 ... ignored
+test run_w3 ... ignored
+test sector_ground_energy_matches_unrestricted ... ok
+test harmonic_modes_free_chain ... ok
+test harmonic_gap_approaches_g_v_over_2 ... ok
+test exact_gap_tracks_harmonic_at_large_v ... ok
+
+test result: ok. 9 passed; 0 failed; 9 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests holon_unify
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

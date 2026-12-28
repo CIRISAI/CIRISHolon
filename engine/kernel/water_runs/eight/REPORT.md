@@ -18,7 +18,8 @@ takes a number from here. The forming is on trial.
 
 `node table.mjs`. The miss is the solve less law 7, times what a middle molecule meets of the kind. The push is the
 slope of that sum in ln V, from places at −2% and +2% in volume: what the solves add to law 7's push. A positive one
-presses the ice together. An error is the scatter over the places over the root of their count. 1379 lines stand, 24 of them solved here.
+presses the ice together. An error is the scatter over the places over the root of their count.
+1,379 lines stand, 24 of them solved here.
 
 | source | kind | a molecule meets | places | the miss, kJ/mol a molecule | strained places | its push, MPa |
 |---|---|---|---|---|---|---|
@@ -130,7 +131,7 @@ beside it.
 ## The second forming, at half more of the list
 
 `node form.mjs trial2`, on 1379 lines; all it prints stands in `trial2.txt`. 167 pairs and 524 triples join law 7's
-rows, and 213 rows are held out by the same rule.
+rows, and 190 rows are held out by the same rule.
 
 | number | its bar | the first forming | the second |
 |---|---|---|---|
@@ -149,7 +150,7 @@ gain grows with the rows, and the liquid does not pay for it.
 
 ## The turning's spring: I6, I7 and I8
 
-`node ../ice/spring.mjs read`, on three waters of five: their turnings are solved whole, with the pairs' step at the rest
+`node ../ice/spring.mjs read`, on three waters of five: their turnings are solved whole, the step at the rest
 and at ±20°.
 
 | number | its bar | x | y | z | standing |
@@ -158,7 +159,8 @@ and at ±20°.
 | I7 the law's turning spring over the solved | its error under 0.05 | 0.995 ± 0.002 | 0.980 ± 0.004 | 1.006 ± 0.002 | met |
 | I8 the same for a travel, the pairs' step not in | | 1.016 ± 0.004 | 1.031 ± 0.003 | 1.024 ± 0.003 | the step waits |
 
-**Law 7's spring of a turning in ice is the solved one within 2% on each axis.** The offset was foretold at 1.10 to 1.25
+**Law 7's spring of a turning in ice is the solved one within 2% on each axis.** The offset was foretold at 1.10 to
+1.25
 if it sits here, and 1.00 ± 0.05 clears it. Three waters clear it, each by itself.
 
 ## What is not done

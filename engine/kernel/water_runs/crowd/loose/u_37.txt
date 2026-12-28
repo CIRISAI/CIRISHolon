@@ -1,0 +1,5 @@
+# 360 K, the loose waters laid back
+coins k360_1 360 100 11 8181 --clean
+coins k360_2 360 100 12 8182 --clean
+coins k360_3 360 100 13 8183 --clean
+coins k360_4 360 100 14 8184 --clean

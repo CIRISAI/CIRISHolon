@@ -1787,6 +1787,12 @@ pull of a molecule's own turning adds −0.281 ± 0.009 and −0.183 ± 0.017. T
 0.002 and −0.024 ± 0.004. One line for both phases lays them and the level on the words of pairs and triples, and
 leaves 0.061 kJ/mol a molecule between the two phases' levels. No walk takes these words, and law 7's rows hold S4r's.
 The tier's first edition stands on the branch `claude/water-runs-46`.
+Law 7 with a trial's words of the arms is walked beside law 7 and real water (`engine/kernel/TRIAL_WALKS_RESULTS.md`).
+S4s's own line takes the trial's place in the next law, and no walk stands on it. The trial's liquid stands within
+about 0.6% of real water's density from 260 to 340 K. Its ice at 240 K, with no faces, reads 0.9068 ± 0.0006 g/cm³,
+law 7's 0.8959 ± 0.0005 and real ice 0.9213. Ice and liquid are bound some 4% too weakly, the heat capacity is some 6%
+low, and the faces of hot water pull too weakly. No module of the tree holds the trial's record, and the file names
+the commits that hold the logs.
 The kernel reads the electrons' lag behind the moving nuclei from the mean field at two places a step apart (S4g,
 `engine/kernel/S4G_RESULTS.md`), built from its brief with no stake (`engine/kernel/briefs/LAG.md`). A lone water of
 the liquid's shape costs 7.0874 kJ/mol by it. On law 7's walked places it binds the liquid by 0.119 ± 0.005 kJ/mol a

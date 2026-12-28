@@ -21,3 +21,13 @@
   20.0 ps  0.9054 g/cm3  U -48.409  K 8.971 kJ/mol  speeds 237.9 K  the H's spread 0.0837 A, the centre's 0.02996  push -54.3 MPa  972 s
   21.0 ps  0.9000 g/cm3  U -48.556  K 9.421 kJ/mol  speeds 235.8 K  the H's spread 0.0829 A, the centre's 0.02970  push -82.4 MPa  1024 s
   22.0 ps  0.9004 g/cm3  U -48.780  K 9.126 kJ/mol  speeds 237.0 K  the H's spread 0.0833 A, the centre's 0.02995  push -93.7 MPa  1078 s
+  23.0 ps  0.9077 g/cm3  U -48.759  K 9.013 kJ/mol  speeds 236.7 K  the H's spread 0.0835 A, the centre's 0.03011  push -38.9 MPa  1126 s
+  24.0 ps  0.9041 g/cm3  U -48.597  K 9.298 kJ/mol  speeds 236.5 K  the H's spread 0.0838 A, the centre's 0.02978  push -43.2 MPa  1178 s
+  25.0 ps  0.9050 g/cm3  U -48.382  K 9.120 kJ/mol  speeds 237.5 K  the H's spread 0.0842 A, the centre's 0.02992  push 8.8 MPa  1228 s
+  26.0 ps  0.9107 g/cm3  U -48.318  K 9.115 kJ/mol  speeds 238.8 K  the H's spread 0.0846 A, the centre's 0.02987  push -25.7 MPa  1277 s
+  27.0 ps  0.9148 g/cm3  U -48.684  K 9.256 kJ/mol  speeds 235.7 K  the H's spread 0.0832 A, the centre's 0.03006  push -8.7 MPa  1328 s
+  28.0 ps  0.9107 g/cm3  U -48.759  K 9.199 kJ/mol  speeds 237.1 K  the H's spread 0.0838 A, the centre's 0.02990  push -16.5 MPa  1375 s
+  29.0 ps  0.9047 g/cm3  U -48.522  K 8.761 kJ/mol  speeds 238.2 K  the H's spread 0.0838 A, the centre's 0.03005  push -79.8 MPa  1420 s
+  30.0 ps  0.8973 g/cm3  U -48.506  K 9.032 kJ/mol  speeds 235.7 K  the H's spread 0.0838 A, the centre's 0.02983  push -72.4 MPa  1466 s
+{"name":"l7_ice240_s2245_p8","law":"7","P":8,"T":240,"side":22.45,"count":600,"ps":30,"settle":10,"rho":[0.9033779385522431,0.0015542745459319175],"U":[-48.53484169827398,0.022450374851545114],"K":[9.128085585982092,0.034707429166920385],"push":[-51.500131951704056,8.274772250574559],"cpu":1485.033846}
+ended

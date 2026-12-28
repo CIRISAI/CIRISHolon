@@ -48,3 +48,16 @@
   47.0 ps  1.0099 g/cm3  U -40.112  K 9.097 kJ/mol  speeds 297.0 K  the H's spread 0.0796 A, the centre's 0.02716  push -23.0 MPa  2493 s
   48.0 ps  1.0161 g/cm3  U -40.125  K 9.634 kJ/mol  speeds 294.4 K  the H's spread 0.0787 A, the centre's 0.02690  push -104.8 MPa  2543 s
   49.0 ps  1.0046 g/cm3  U -40.048  K 9.696 kJ/mol  speeds 293.7 K  the H's spread 0.0791 A, the centre's 0.02696  push -86.4 MPa  2597 s
+  50.0 ps  0.9976 g/cm3  U -40.042  K 9.077 kJ/mol  speeds 297.0 K  the H's spread 0.0791 A, the centre's 0.02711  push -97.0 MPa  2650 s
+  51.0 ps  1.0061 g/cm3  U -40.091  K 9.473 kJ/mol  speeds 295.4 K  the H's spread 0.0790 A, the centre's 0.02686  push -42.7 MPa  2702 s
+  52.0 ps  1.0118 g/cm3  U -40.051  K 9.051 kJ/mol  speeds 296.9 K  the H's spread 0.0794 A, the centre's 0.02691  push -50.1 MPa  2756 s
+  53.0 ps  0.9925 g/cm3  U -39.933  K 9.393 kJ/mol  speeds 296.0 K  the H's spread 0.0791 A, the centre's 0.02686  push -58.8 MPa  2808 s
+  54.0 ps  0.9588 g/cm3  U -39.845  K 9.006 kJ/mol  speeds 297.1 K  the H's spread 0.0786 A, the centre's 0.02708  push -88.7 MPa  2857 s
+  55.0 ps  0.9595 g/cm3  U -40.040  K 9.335 kJ/mol  speeds 295.1 K  the H's spread 0.0790 A, the centre's 0.02693  push -78.0 MPa  2902 s
+  56.0 ps  0.9746 g/cm3  U -40.212  K 9.032 kJ/mol  speeds 297.6 K  the H's spread 0.0792 A, the centre's 0.02702  push 7.2 MPa  2951 s
+  57.0 ps  0.9700 g/cm3  U -40.031  K 8.886 kJ/mol  speeds 298.6 K  the H's spread 0.0798 A, the centre's 0.02697  push -27.3 MPa  2997 s
+  58.0 ps  0.9998 g/cm3  U -40.061  K 8.905 kJ/mol  speeds 298.2 K  the H's spread 0.0799 A, the centre's 0.02710  push -35.1 MPa  3045 s
+  59.0 ps  1.0011 g/cm3  U -40.126  K 9.485 kJ/mol  speeds 294.3 K  the H's spread 0.0791 A, the centre's 0.02678  push -84.5 MPa  3094 s
+  60.0 ps  0.9890 g/cm3  U -40.111  K 9.218 kJ/mol  speeds 296.2 K  the H's spread 0.0792 A, the centre's 0.02704  push -71.0 MPa  3137 s
+{"name":"l7_liq300_p8_1","law":"7","P":8,"T":300,"side":29.5,"count":600,"ps":60,"settle":20,"rho":[0.998978893900406,0.0052405220004512745],"U":[-40.08047921243677,0.09165745199755454],"K":[9.169129918946439,0.04495460023409175],"push":[-52.85236127644147,7.509841257510049],"cpu":3189.192576}
+ended

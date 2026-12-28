@@ -42,3 +42,6 @@ q_liq300_p8_5
 q_liq300_p8_6
 q_liq300_p4_2
 q_liq300_p4_3
+l7_ice240_s2245_p8
+l7_liq300_p8_1
+l7_liq300_p8_2

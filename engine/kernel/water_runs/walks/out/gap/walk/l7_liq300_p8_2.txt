@@ -48,3 +48,16 @@
   47.0 ps  0.9974 g/cm3  U -40.145  K 9.466 kJ/mol  speeds 295.8 K  the H's spread 0.0790 A, the centre's 0.02710  push -45.3 MPa  2472 s
   48.0 ps  1.0020 g/cm3  U -40.046  K 9.287 kJ/mol  speeds 295.7 K  the H's spread 0.0788 A, the centre's 0.02714  push -68.7 MPa  2526 s
   49.0 ps  0.9999 g/cm3  U -39.782  K 9.218 kJ/mol  speeds 296.5 K  the H's spread 0.0795 A, the centre's 0.02695  push -94.0 MPa  2584 s
+  50.0 ps  1.0057 g/cm3  U -39.807  K 9.440 kJ/mol  speeds 295.5 K  the H's spread 0.0792 A, the centre's 0.02686  push -85.9 MPa  2640 s
+  51.0 ps  0.9842 g/cm3  U -39.985  K 9.331 kJ/mol  speeds 295.6 K  the H's spread 0.0793 A, the centre's 0.02687  push -117.5 MPa  2690 s
+  52.0 ps  0.9822 g/cm3  U -39.840  K 9.197 kJ/mol  speeds 296.5 K  the H's spread 0.0793 A, the centre's 0.02695  push -52.2 MPa  2740 s
+  53.0 ps  1.0112 g/cm3  U -39.877  K 9.089 kJ/mol  speeds 297.1 K  the H's spread 0.0793 A, the centre's 0.02711  push -125.5 MPa  2789 s
+  54.0 ps  0.9996 g/cm3  U -39.719  K 9.087 kJ/mol  speeds 296.9 K  the H's spread 0.0793 A, the centre's 0.02721  push -81.1 MPa  2839 s
+  55.0 ps  1.0129 g/cm3  U -39.967  K 9.481 kJ/mol  speeds 296.0 K  the H's spread 0.0790 A, the centre's 0.02696  push -65.4 MPa  2892 s
+  56.0 ps  1.0011 g/cm3  U -40.108  K 9.362 kJ/mol  speeds 295.8 K  the H's spread 0.0792 A, the centre's 0.02707  push -148.9 MPa  2940 s
+  57.0 ps  1.0035 g/cm3  U -40.170  K 9.315 kJ/mol  speeds 295.6 K  the H's spread 0.0796 A, the centre's 0.02696  push -71.9 MPa  2992 s
+  58.0 ps  0.9934 g/cm3  U -40.213  K 9.541 kJ/mol  speeds 295.2 K  the H's spread 0.0789 A, the centre's 0.02674  push -73.6 MPa  3045 s
+  59.0 ps  1.0145 g/cm3  U -40.477  K 9.616 kJ/mol  speeds 293.9 K  the H's spread 0.0792 A, the centre's 0.02679  push -43.5 MPa  3097 s
+  60.0 ps  1.0279 g/cm3  U -40.503  K 9.338 kJ/mol  speeds 295.4 K  the H's spread 0.0791 A, the centre's 0.02687  push -46.2 MPa  3149 s
+{"name":"l7_liq300_p8_2","law":"7","P":8,"T":300,"side":29.5,"count":600,"ps":60,"settle":20,"rho":[0.9910455103997882,0.0075812775750183125],"U":[-40.080819590961994,0.049877823265317756],"K":[9.227122454452266,0.04821178802422279],"push":[-74.85826308555423,3.931255631882902],"cpu":3200.079175}
+ended

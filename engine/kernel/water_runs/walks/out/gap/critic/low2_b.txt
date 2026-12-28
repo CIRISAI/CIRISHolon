@@ -23,3 +23,16 @@ step 4200 of 10400: 2989 walkers, the level -13.209 kJ/mol, 997 s
 step 4400 of 10400: 3010 walkers, the level -13.451 kJ/mol, 1044 s
 step 4600 of 10400: 3024 walkers, the level -13.510 kJ/mol, 1094 s
 step 4800 of 10400: 3010 walkers, the level -13.185 kJ/mol, 1142 s
+step 5000 of 10400: 3001 walkers, the level -13.315 kJ/mol, 1192 s
+step 5200 of 10400: 3019 walkers, the level -13.556 kJ/mol, 1240 s
+step 5400 of 10400: 3004 walkers, the level -13.409 kJ/mol, 1290 s
+step 5600 of 10400: 3021 walkers, the level -13.513 kJ/mol, 1338 s
+step 5800 of 10400: 2993 walkers, the level -13.244 kJ/mol, 1383 s
+step 6000 of 10400: 3007 walkers, the level -13.328 kJ/mol, 1429 s
+step 6200 of 10400: 2990 walkers, the level -13.255 kJ/mol, 1474 s
+step 6400 of 10400: 3001 walkers, the level -13.399 kJ/mol, 1520 s
+step 6600 of 10400: 3017 walkers, the level -13.561 kJ/mol, 1565 s
+step 6800 of 10400: 3020 walkers, the level -13.517 kJ/mol, 1610 s
+step 7000 of 10400: 2998 walkers, the level -13.221 kJ/mol, 1654 s
+step 7200 of 10400: 3018 walkers, the level -13.402 kJ/mol, 1704 s
+step 7400 of 10400: 3005 walkers, the level -13.506 kJ/mol, 1752 s

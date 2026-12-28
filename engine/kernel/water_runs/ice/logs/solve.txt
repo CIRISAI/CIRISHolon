@@ -22,3 +22,5 @@ the list: 396 solves to go, 346 stand
 40 solves ended, 353 to go
 60 solves ended, 333 to go
 80 solves ended, 313 to go
+100 solves ended, 293 to go
+120 solves ended, 273 to go

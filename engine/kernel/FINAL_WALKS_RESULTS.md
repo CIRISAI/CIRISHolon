@@ -23,7 +23,8 @@ real ice has 0.9213. Law 7's reads 0.8959 ± 0.0005 and the trial law's 0.9068 �
 
 **Its waters hold each other nearly as hard as real ones.** The heat of leaving the liquid is 1.6% low at 280 K, 1.2%
 low at 300 K and 0.7% low at 360 K. Under the trial law it is 4.4% low at 300 K and 3.7% at 360 K. The liquid's heat
-capacity from 280 to 360 K is 5% low, 3,970 ± 70 J/(kg K) beside 4,187.
+capacity from 280 to 360 K is 5% low, 3,970 ± 70 J/(kg K) beside 4,187. Waters that left the slabs stand in both
+("Waters that leave the slab", under the table).
 
 **The liquid's oxygens stand where real water's stand.** At 300 K the nearest are at 2.810 Å beside 2.80 ± 0.01, and
 the second shell is at 4.503 ± 0.014 Å beside 4.5.
@@ -94,6 +95,21 @@ and it stands for the motion that the widths hold. The heat capacity is the slop
 3R for the molecules' moving and turning and 0.25 J/(mol K) for the heat of their own bend, which a walk of stiff
 molecules leaves out. The kernel's lone bend asks for 0.34, 5 J/(kg K) more, and the error of 70 holds both. The final
 law's line has no constant, so nothing is added to its heats of leaving.
+
+**Waters that leave the slab.** Every slab of the final law's liquid begins with 10 to 14 ps at 500 K, its two faces
+open to empty space. Waters leave it there, and the drag of the travel's bath holds them outside for most of the
+walk. A water is loose where no chain of oxygens within 4.2 Å of one another ties it to the slab. The four thin
+walks at 300 K, walked again with a count of them over 70 to 77.5 of their 100 ps, give the same numbers to the last
+printed digit. They begin with 12, 11, 10 and 12 of their 600 waters loose, and near 75 ps they hold 7, 10, 9 and 5.
+A loose water lacks the 43 kJ/mol that a water of the liquid holds. That is 0.07 kJ/mol for each molecule of a slab
+of 600, and half of that in one of 1,200. So the potentials of the liquid's slabs stand too high, in the four
+counted walks by 0.4 to 0.9 kJ/mol. The thick slabs begin the same way, and no count of theirs is read, nor of the
+thin ones at 280 and 360 K. A number with no faces moves only by the difference between a thin and a thick slab's
+counts. Each water of that difference is worth 0.07 kJ/mol in a heat of leaving and some 50 J/(kg K) in the heat
+capacity. The potentials under "The walk's own error" are of slabs that begin at 500 K too, with no count of their
+loose waters. One of 600 is worth 0.08 kJ/mol there, and the ring stands 0.197 ± 0.079 deeper. A density is read in
+the middle half of a slab, where no loose water stands. Ice has no such start. The counts are on
+`claude/water-runs-35` at `221cad1193a02c992c84c8e8390e37e6f761b4b2`, in `engine/kernel/water_runs/crowd/loose/out`.
 
 ## How thick a slab must be
 

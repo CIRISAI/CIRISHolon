@@ -1,0 +1,2 @@
+finl_15: 600 molecules, law 7, 8 copies at 300 K, 5 fs, 8 inner steps, bath 1 a ps, side 29.5 A, heights times 1, seed 45, hbar 0.0635077992885752 kJ/mol ps
+   1 ps  0.9873 g/cm3  U -42.211  K 9.091 (springs 24.622) kJ/mol  speeds 215.6 K  push -37.5 MPa  59 s  the H's spread 0.1144 A

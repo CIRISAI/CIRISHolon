@@ -13,3 +13,11 @@
   30.0 ps  0.9773 g/cm3  -39.672 kJ/mol  300.1 K  places at 299.1 K  heats 300.1 299.4 298.6 300.3 K  gap 2.2721 kJ/mol  widths 0.0272 0.1375 0.0833 0.1017  springs 0.1167 kJ/mol  1234 s
   32.5 ps  0.9933 g/cm3  -39.594 kJ/mol  299.9 K  places at 298.9 K  heats 300.1 300.6 301.1 298.0 K  gap 2.2888 kJ/mol  widths 0.0272 0.1376 0.0833 0.1016  springs 0.1172 kJ/mol  1331 s
   35.0 ps  1.0045 g/cm3  -39.768 kJ/mol  299.5 K  places at 298.4 K  heats 299.6 299.3 300.0 301.6 K  gap 2.2839 kJ/mol  widths 0.0272 0.1375 0.0833 0.1016  springs 0.1173 kJ/mol  1424 s
+  37.5 ps  1.0015 g/cm3  -39.791 kJ/mol  299.8 K  places at 298.8 K  heats 301.0 300.2 300.2 299.3 K  gap 2.2941 kJ/mol  widths 0.0272 0.1374 0.0833 0.1015  springs 0.1212 kJ/mol  1502 s
+  40.0 ps  0.9974 g/cm3  -40.061 kJ/mol  299.9 K  places at 298.9 K  heats 299.7 299.5 298.4 300.9 K  gap 2.3065 kJ/mol  widths 0.0272 0.1374 0.0833 0.1015  springs 0.1209 kJ/mol  1588 s
+  42.5 ps  0.9918 g/cm3  -39.742 kJ/mol  300.1 K  places at 299.0 K  heats 300.0 299.9 300.8 300.2 K  gap 2.2947 kJ/mol  widths 0.0272 0.1375 0.0832 0.1015  springs 0.1211 kJ/mol  1666 s
+  45.0 ps  0.9782 g/cm3  -39.634 kJ/mol  300.4 K  places at 299.3 K  heats 299.6 300.1 301.7 298.1 K  gap 2.2903 kJ/mol  widths 0.0272 0.1375 0.0833 0.1016  springs 0.1169 kJ/mol  1764 s
+  47.5 ps  1.0080 g/cm3  -39.754 kJ/mol  300.0 K  places at 299.0 K  heats 300.0 301.0 298.4 301.0 K  gap 2.2709 kJ/mol  widths 0.0272 0.1376 0.0833 0.1016  springs 0.1167 kJ/mol  1851 s
+  50.0 ps  1.0030 g/cm3  -39.692 kJ/mol  300.0 K  places at 299.0 K  heats 300.4 300.0 299.3 300.7 K  gap 2.2752 kJ/mol  widths 0.0272 0.1375 0.0833 0.1016  springs 0.1179 kJ/mol  1939 s
+  52.5 ps  1.0059 g/cm3  -39.736 kJ/mol  299.9 K  places at 298.9 K  heats 300.1 299.9 299.4 299.6 K  gap 2.2832 kJ/mol  widths 0.0272 0.1375 0.0833 0.1016  springs 0.1172 kJ/mol  2037 s
+  55.0 ps  0.9982 g/cm3  -39.547 kJ/mol  300.6 K  places at 299.6 K  heats 300.4 298.8 301.2 299.0 K  gap 2.2650 kJ/mol  widths 0.0272 0.1376 0.0834 0.1017  springs 0.1149 kJ/mol  2137 s

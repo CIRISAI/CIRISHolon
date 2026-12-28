@@ -1,0 +1,10 @@
+R 7.0
+aug-cc-pvdz 54 field -0.0000 second -0.0357 ccsd -0.0276 (t) -0.0029 step 0.0053 whole -0.0305  2 s
+aug-cc-pvdz+mb 83 field -0.0000 second -0.0381 ccsd -0.0302 (t) -0.0033 step 0.0046 whole -0.0335  13 s
+aug-cc-pvtz 100 field -0.0000 second -0.0399 ccsd -0.0302 (t) -0.0048 step 0.0049 whole -0.0350  31 s
+aug-cc-pvtz+mb 129 field 0.0000 second -0.0411 ccsd -0.0313 (t) -0.0051 step 0.0047 whole -0.0364  94 s
+R 9.0
+aug-cc-pvdz 54 field -0.0000 second -0.0077 ccsd -0.0059 (t) -0.0006 step 0.0012 whole -0.0065  2 s
+aug-cc-pvdz+mb 83 field -0.0000 second -0.0079 ccsd -0.0061 (t) -0.0006 step 0.0012 whole -0.0067  13 s
+aug-cc-pvtz 100 field -0.0000 second -0.0085 ccsd -0.0064 (t) -0.0010 step 0.0011 whole -0.0074  31 s
+aug-cc-pvtz+mb 129 field -0.0000 second -0.0086 ccsd -0.0064 (t) -0.0010 step 0.0011 whole -0.0075  91 s

@@ -1,0 +1,1 @@
+w_N2.txt 298.15 K: 32000 flights, diffusion square 35.4178 +- 0.3964 A2 (over pi 11.2738), at 1 atm 0.25634 +- 0.00287 cm2/s, energy kept to 6.4e-05 kT in the mean, 0.0029 at worst, 0 lost, deepest -4.69 kJ/mol

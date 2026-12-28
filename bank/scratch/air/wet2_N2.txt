@@ -1,0 +1,6 @@
+   OHL    37 numbers: held out under 2 kJ/mol 0.3491, left 0.2901, sites (0.15, 0.35, 0.5, 0.5), second 1.35, rates (1.6, 2.4, 3.4), lam 1e-04, weighed 20.65
+   OHLB   46 numbers: held out under 2 kJ/mol 0.1928, left 0.1334, sites (0.15, 0.35, 0.5, 0.5), second 1.35, rates (1.6, 2.4, 3.4), lam 1e-05, weighed 16.56
+   OHLZ   46 numbers: held out under 2 kJ/mol 0.1679, left 0.1447, sites (0.0, 0.6, 0.5, 0.8), second 1.60, rates (1.6, 2.4, 3.4), lam 1e-03, weighed 12.07
+   OHLBZ  55 numbers: held out under 2 kJ/mol 0.1032, left 0.0687, sites (0.0, 0.6, 0.5, -0.5), second 1.35, rates (1.6, 2.4, 3.4), lam 1e-06, weighed 11.41
+H2O N2: 300 places, least -3.987 kJ/mol, 55 numbers; sites (0.0, 0.6, 0.5, -0.5, 'OHLBZ'); second sites 1.35; rates (1.6, 2.4, 3.4); lam 1e-06 | under 2 kJ/mol (273): left 0.0687, held out 0.1032 | 2 to 10 (26): held out 0.564 | 23 s
+   held out by depth: -9.0 to -3.0: 5, +0.1008 rms 0.1968 ; -3.0 to -2.0: 22, -0.0100 rms 0.0714 ; -2.0 to -1.0: 54, +0.0012 rms 0.1055 ; -1.0 to -0.5: 47, +0.0042 rms 0.0486 ; -0.5 to -0.2: 41, +0.0009 rms 0.0383 ; -0.2 to 0.0: 51, +0.0201 rms 0.1090 ; 0.0 to 2.0: 53, -0.0388 rms 0.1521

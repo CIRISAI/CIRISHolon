@@ -1,0 +1,2 @@
+N2 aug-cc-pvtz 1.0996 A: mean answer, field 11.565 second 11.534 CCSD 11.652 CCSD(T) 11.779; along less across, CCSD(T) 4.650; 41 s
+N2 aug-cc-pvtz 1.1036 A: mean answer, field 11.618 second 11.573 CCSD 11.696 CCSD(T) 11.825; along less across, CCSD(T) 4.703; 41 s

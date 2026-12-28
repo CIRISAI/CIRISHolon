@@ -1,0 +1,1 @@
+N2 O2  239 places and 12 far, second sites 1.35, rates (1.8, 2.6, 3.6), lam 1e-07, left 0.0067 folds 0.0088; far left 0.41 of their widths; least -1.386 kJ/mol at 3.50 A, of the mean -0.957 at 4.03 A; r^6 of the mean at 7, 8, 9, 10.5, 12, 14 A: 83.4 79.2 76.7 74.4 73.1 72.0; B at 273, 300, 373 K [-16.23, -10.25, 1.05] | real None; 14 s

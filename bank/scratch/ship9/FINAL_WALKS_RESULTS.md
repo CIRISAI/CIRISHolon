@@ -84,7 +84,7 @@ These numbers are on trial. Each was read beside the law, and none is laid in it
 
 | what is left out | how it was read | ice's density | the liquid's density |
 |---|---|---|---|
-| the noise of the solved triples that the map is formed on | @@DRAWS@@ fresh draws of the liquid solved by the kernel | not read | @@NOISE@@ |
+| the noise of the solved triples that the map is formed on | 12,800 fresh draws of the liquid solved by the kernel | not read | 0.4 ± 0.2% lighter |
 | a wider space for the pair's pull on the arms | 12 slopes of four bonded pairs | 0.1% denser | 0.2% denser |
 | a water's own stretch and bend together | 34 waters of whole slabs | 0.02 ± 0.04% denser | 0.02 ± 0.13% lighter |
 | a wider space for the far pull of three | 20 triples; the walks heard a tenth more of it | none seen | 0.1% denser |

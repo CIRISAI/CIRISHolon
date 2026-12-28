@@ -1,0 +1,1 @@
+far2/k_O2_Ar.txt 300 K: 240000 flights, viscosity square 40.4342 +- 0.0970 A2 (over pi 12.8706), diffusion square 35.7454 +- 0.0973 (over pi 11.3781), viscosity 21.415 +- 0.051 uPa s, energy kept to 2.1e-08 kT in the mean, 5.2e-07 at worst, 0 lost

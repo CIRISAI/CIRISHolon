@@ -1,1 +1,2 @@
 W1:0.50: 14b40000 is the book's page, record 7 the law's; T0 610 K, scale 1
+W1:0.50 750.0 K: the walls 82.849 ± 0.926, the molecules 84.318 ± 1.309 MPa over an arm of 63.27 Å; 0.5234 ± 0.0073 g/cm³ in the middle half; 750.3 K

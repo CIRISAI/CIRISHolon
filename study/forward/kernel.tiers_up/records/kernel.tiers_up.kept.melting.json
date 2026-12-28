@@ -1,0 +1,194 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.kept.melting",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T18:59:54+00:00",
+ "says": "By the free energies the ice of the kernel's final law melts at 269 ± 4 K with its nuclei's width in the walk. Real ice melts at 273.2 K.",
+ "about": {
+  "what": "model",
+  "name": "where the ice of the kernel's final law melts, by the free energies of ice and liquid with the nuclei's width in the walks"
+ },
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5, and no measured number of water enters it, a walk or the sheet. Rigid molecules are walked by coins at a step of 5 fs, each laid to both sides of its place by its own width, and each draws its own spread. The root is law 7's classical melting at 284 ± 4 K, and its error is the one told. Ice and liquid are read at 250 and 270 K on both ends of each change. The spread adds more to the ice than to the liquid: 4.139 ± 0.005 beside 3.441 ± 0.005 kJ/mol a molecule at 250 K. Under it law 7's ice melts at 257.6 K. The final law lowers the ice more than the liquid, by 0.963 ± 0.002 beside 0.706 ± 0.002 there, and the melting stands at 268.6 K. That is 15.4 ± 0.2 K under the root. By the first halves of the readings alone it stands at 268.6 K and by the second at 268.5. Fronts of ice and water do not find the place: at 260 K the ice grows by 0.08 ± 0.03 molecules a ps, and three errors are asked. The heat of melting is 5.65 ± 0.17 kJ/mol, beside 6.01. Where it melts the ice stands at 0.914 ± 0.001 g/cm³. Law 7's ice melts at 253 ± 4 K with its nuclei's motion counted. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b0f6e57da95d195e413843e5b4edd6d46a04019eede8bdf599ac512536157457"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/S5E_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b30acae3196d3b0f5bb5002cbe91850fb974b62284a7d5bed9bfed6bcde947fb"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/water_runs/sheet/final/out/sheet5v.json"
+   },
+   "how": "the function and the water's numbers"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "430d7ead88ba36aaaa14c1749ba852816c8fbfdd60d14a249559205e5cea7c2c"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/water_runs/sheet/final/out/widen.json"
+   },
+   "how": "the errors' factor and the numbers that it widens"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a801db969fc425f6bc75fb39245e27915d47ce6a9557c826259fd18288096d26"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/s5e_read.json"
+   },
+   "how": "this maker's own reading of the sheet's records"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c2087c10bc3e395fcfd882763b09c3182b10c6243e323799f5d261b4c8b9b1ef"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/water_runs/sheet/kernel_row5e.wasm"
+   },
+   "how": "the module of the pass, the same text with the book of the walls over it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c90e31714579d8f522eab609b803efa6740b11d46ee9eee1beed1f20794a5860"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/water_runs/sheet/final/melt.json"
+   },
+   "how": "the free energies and their crossing"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b25dd0d53d4fe267d494c7f0872804c78214b0deef123c4f519060ecaf890331"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/melt5e.mjs"
+   },
+   "how": "the program that forms them"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "157ed5af878101159503101b2e02282ead7e50aac6ccb562b7bf799895f92546"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/briefs/KEPT.md"
+   },
+   "how": "choice 11 and part 8, the free energies"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk with the width"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.melting"
+   },
+   "how": "law 7's classical melting, the root"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.kept.energy"
+   },
+   "how": "the free energy that a spread adds"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.kept.bits"
+   },
+   "how": "the gate of the walk and of the programs that form the sheet"
+  }
+ ],
+ "wrong_if": "melt5e.mjs, run again on the kept records, finds another crossing, or fronts of this law's ice and water stand still at a temperature off this one by three of these errors.",
+ "numbers": [
+  {
+   "name": "the melting temperature",
+   "value": "269",
+   "unit": "K"
+  },
+  {
+   "name": "its error",
+   "value": "4",
+   "unit": "K"
+  },
+  {
+   "name": "real ice's",
+   "value": "273.2",
+   "unit": "K"
+  },
+  {
+   "name": "the move from law 7's classical melting",
+   "value": "-15.4",
+   "unit": "K"
+  },
+  {
+   "name": "the error of the move",
+   "value": "0.2",
+   "unit": "K"
+  },
+  {
+   "name": "law 7's ice under the spread",
+   "value": "257.6",
+   "unit": "K"
+  },
+  {
+   "name": "the heat of melting",
+   "value": "5.65",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "its error, the heat",
+   "value": "0.17",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "real ice's heat of melting",
+   "value": "6.01",
+   "unit": "kJ/mol"
+  }
+ ],
+ "native": {
+  "id": "KEPT.md, choice 11",
+  "label": "the melting by the free energies"
+ }
+}

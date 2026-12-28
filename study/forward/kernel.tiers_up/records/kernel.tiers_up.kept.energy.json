@@ -1,0 +1,122 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.kept.energy",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T18:59:54+00:00",
+ "says": "The kernel's spread walk gives a molecule's whole energy, with the motion that its width holds. In springs that energy stands within 0.030% of the closed form, and the free energy within 0.001%.",
+ "about": {
+  "what": "model",
+  "name": "the energy and the free energy that the kernel's spread walk gives with the motion that its widths hold, on springs, whose answer is known"
+ },
+ "when": "The motion's part is half the sum, over the travel and the three turnings, of a width times the slope of the spread potential in it. Words of the module carry the sums, and no place, velocity or push moves by them. The free energy that the spread adds is the mean of what the two sides hold over the middle on the classical walk and on the spread one, with the count's own part. The energy is the slope of that free energy within 0.024%. The scene is 120 waters free of each other, each in its own spring, at 240 K and a step of 1 fs, and the bars are 1%. In steam of 0.03 g/cm³ at 750 K, where the motion is nearly classical, its part is 0.00435 kT a molecule. A crowd of waters has no closed form to be held to. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b0f6e57da95d195e413843e5b4edd6d46a04019eede8bdf599ac512536157457"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/S5E_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "fd8fdc63198ce560ba0a4f2b4637912fef7bf188241f8a67df2ea707e5c6e29a"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/gate5e.mjs"
+   },
+   "how": "the gate that reads the tier"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7d24537050d45dbf8b93b9bd1a1e344610d3f84c9af41baf36639ae0323f0cb3"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/kernel_s5e.wasm"
+   },
+   "how": "the module that walks"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "887a7b45c3160fc10ea33f746b8a5647826441f207779f72b9e26841d0b89ca6"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/kept5e.mjs"
+   },
+   "how": "the arithmetic on the module's sums"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "157ed5af878101159503101b2e02282ead7e50aac6ccb562b7bf799895f92546"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/briefs/KEPT.md"
+   },
+   "how": "choices 1 to 6 and the tests S1 to S5"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.kept.bits"
+   },
+   "how": "the gate of the walk and of the programs that form the sheet"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.motion.spread_spring"
+   },
+   "how": "the mean of two sides holds a spring's count"
+  }
+ ],
+ "wrong_if": "gate5e.mjs, run again on these bytes, reads S1, S2 or S3 red.",
+ "numbers": [
+  {
+   "name": "a spring's energy off its closed form, the most",
+   "value": "0.030",
+   "unit": "%"
+  },
+  {
+   "name": "a spring's free energy off its closed form, under",
+   "value": "0.001",
+   "unit": "%"
+  },
+  {
+   "name": "the energy off the free energy's slope",
+   "value": "0.024",
+   "unit": "%"
+  },
+  {
+   "name": "the motion's part in thin steam",
+   "value": "0.00435",
+   "unit": "kT"
+  }
+ ],
+ "native": {
+  "id": "KEPT.md, S1 to S3",
+  "label": "the whole energy"
+ }
+}

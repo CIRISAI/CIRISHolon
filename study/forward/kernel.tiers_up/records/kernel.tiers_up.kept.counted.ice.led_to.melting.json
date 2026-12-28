@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.kept.counted.ice.led_to.melting",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.counted.ice"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.kept.melting"
+ },
+ "because": "The counted ice melts at 253 ± 4 K, moved by what a count says of a classical walk. Here both ends of the change are walked, and the final law adds its own part."
+}

@@ -1,0 +1,183 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.kept.critical",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T18:59:54+00:00",
+ "says": "Above 649 ± 9 K and 20.2 ± 2.1 MPa the water of the kernel's final law is one fluid. Real water's critical point is 647.1 K and 22.1 MPa.",
+ "about": {
+  "what": "model",
+  "name": "the critical point of the kernel's water under its final law, by the kept sheet, and its line of boiling in slabs"
+ },
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5, and no measured number of water enters it, a walk or the sheet. Rigid molecules are walked by coins at a step of 5 fs, each laid to both sides of its place by its own width, and each draws its own spread. One function of 80 numbers is laid on 67 readings of boxes, slabs and columns. 2 of them lie over 3 errors from it, and 46 of 47 rows of the liquid stood still. An error is the scatter of the function's own draws. The walls' and the molecules' pushes in 23 rows of the dense boxes part by a mean square of 0.39 of their own errors, so no error is widened. A first walk of those boxes, at another rate of the bath, parted by 1.91. The liquid's density moved with it at 280 and 300 K, and is good to some 0.004 g/cm³ there. Real water's numbers are of its reference equations, IAPWS-95. The place is the function's own, and hardly a reading stands near it: between 0.11 and 0.65 g/cm³ no box is walked under 670 K. Its density there, 0.241 ± 0.045 g/cm³ beside 0.322, is the least sure number of the sheet, 1.8 errors low, and the pressure is 0.8 errors low. The first sheet had 641 ± 14 K, and ten dense boxes far from the place, walked anew, moved it. Under it the liquid and its steam are walked in slabs at 420, 480, 530 and 570 K. By Clapeyron's rule on their pushes the heat of boiling at 493 K is 29.9 ± 2.6 kJ/mol, the function has 34.0, and real water 33.4. The pushes do not lie well on one line: its chi square is 7.9 with 2 degrees of freedom. Law 7's sheets have 691 ± 14 K with classical nuclei and 680 ± 13 with their motion counted. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b0f6e57da95d195e413843e5b4edd6d46a04019eede8bdf599ac512536157457"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/S5E_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b30acae3196d3b0f5bb5002cbe91850fb974b62284a7d5bed9bfed6bcde947fb"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/water_runs/sheet/final/out/sheet5v.json"
+   },
+   "how": "the function and the water's numbers"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "430d7ead88ba36aaaa14c1749ba852816c8fbfdd60d14a249559205e5cea7c2c"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/water_runs/sheet/final/out/widen.json"
+   },
+   "how": "the errors' factor and the numbers that it widens"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a801db969fc425f6bc75fb39245e27915d47ce6a9557c826259fd18288096d26"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/s5e_read.json"
+   },
+   "how": "this maker's own reading of the sheet's records"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c2087c10bc3e395fcfd882763b09c3182b10c6243e323799f5d261b4c8b9b1ef"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/water_runs/sheet/kernel_row5e.wasm"
+   },
+   "how": "the module of the pass, the same text with the book of the walls over it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cbfb4c54e6690710cb1e702d79e206887fb85fae9e049cb97abf32d7886eee81"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/water_runs/sheet/final/out/readings.json"
+   },
+   "how": "the boxes and the slabs"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk with the width"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.kept.bits"
+   },
+   "how": "the gate of the walk and of the programs that form the sheet"
+  }
+ ],
+ "wrong_if": "Slabs or boxes of this law walked between these densities near the place read two fluids above it, or one under it, by three of these errors.",
+ "numbers": [
+  {
+   "name": "the critical temperature",
+   "value": "649",
+   "unit": "K"
+  },
+  {
+   "name": "its error",
+   "value": "9",
+   "unit": "K"
+  },
+  {
+   "name": "the critical temperature on the first sheet",
+   "value": "641",
+   "unit": "K"
+  },
+  {
+   "name": "real water's",
+   "value": "647.1",
+   "unit": "K"
+  },
+  {
+   "name": "the critical pressure",
+   "value": "20.2",
+   "unit": "MPa"
+  },
+  {
+   "name": "its error, the pressure",
+   "value": "2.1",
+   "unit": "MPa"
+  },
+  {
+   "name": "real water's pressure",
+   "value": "22.1",
+   "unit": "MPa"
+  },
+  {
+   "name": "the critical density",
+   "value": "0.241",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "its error, the density",
+   "value": "0.045",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water's density there",
+   "value": "0.322",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the heat of boiling at 493 K, the slabs",
+   "value": "29.9",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "its error, the slabs",
+   "value": "2.6",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the heat of boiling at 493 K, the function",
+   "value": "34.0",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the heat of boiling at 493 K, real water",
+   "value": "33.4",
+   "unit": "kJ/mol"
+  }
+ ],
+ "native": {
+  "id": "S5E_RESULTS.md, the critical point",
+  "label": "one fluid"
+ }
+}

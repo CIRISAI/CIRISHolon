@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.kept.counted.water.led_to.water",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.counted.water"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.kept.water"
+ },
+ "because": "The counted sheet adds the nuclei's motion to a classical walk. This sheet walks with the width, under the final law, and takes its place beside real water."
+}

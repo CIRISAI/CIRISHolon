@@ -1,0 +1,159 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.kept.misses",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T18:59:54+00:00",
+ "says": "The liquid on the sheet of the kernel's final law expands too much with heat: at 300 K by 4.4 ± 0.2 parts in 10,000 a degree, and real water by 2.7. It is too dense, most in the cold: by 1.9% at 280 K, 1.5% at 300 K and 0.9% at 350 K.",
+ "about": {
+  "what": "model",
+  "name": "where the sheet of the kernel's final law parts from real water by more than its errors"
+ },
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5, and no measured number of water enters it, a walk or the sheet. Rigid molecules are walked by coins at a step of 5 fs, each laid to both sides of its place by its own width, and each draws its own spread. One function of 80 numbers is laid on 67 readings of boxes, slabs and columns. 2 of them lie over 3 errors from it, and 46 of 47 rows of the liquid stood still. An error is the scatter of the function's own draws. The walls' and the molecules' pushes in 23 rows of the dense boxes part by a mean square of 0.39 of their own errors, so no error is widened. A first walk of those boxes, at another rate of the bath, parted by 1.91. The liquid's density moved with it at 280 and 300 K, and is good to some 0.004 g/cm³ there. Real water's numbers are of its reference equations, IAPWS-95. The expansion is the sheet's largest miss at one atmosphere, 7.7 errors over and 62% too large. The density is one miss with it, and slabs of the same law have both. The function has 2.4 ± 0.3 at 280 K and −2.1 ± 1.6 at 260 K, 1.4 errors from none, so it settles no densest place. The liquid's heat capacity at 300 K is 3,837 ± 64 J/(kg K) beside 4,181, 8% low and 5.4 errors. Where it melts the ice stands at 0.9136 ± 0.0011 g/cm³ and real ice at the same 268.6 K at 0.9174, by the equation of Feistel and Wagner, 2006: 0.4% light, 3.4 errors. The liquid conducts 0.79 ± 0.07 W/m/K beside 0.64, 2.3 errors over, by a classical walk. Ice's heat from 240 to 260 K is 2,191 ± 194 J/(kg K) beside 1,927. The law's own remainders are told by size with its walks in slabs, and none is walked. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b0f6e57da95d195e413843e5b4edd6d46a04019eede8bdf599ac512536157457"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/S5E_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b30acae3196d3b0f5bb5002cbe91850fb974b62284a7d5bed9bfed6bcde947fb"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/water_runs/sheet/final/out/sheet5v.json"
+   },
+   "how": "the function and the water's numbers"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "430d7ead88ba36aaaa14c1749ba852816c8fbfdd60d14a249559205e5cea7c2c"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/water_runs/sheet/final/out/widen.json"
+   },
+   "how": "the errors' factor and the numbers that it widens"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a801db969fc425f6bc75fb39245e27915d47ce6a9557c826259fd18288096d26"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/s5e_read.json"
+   },
+   "how": "this maker's own reading of the sheet's records"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c2087c10bc3e395fcfd882763b09c3182b10c6243e323799f5d261b4c8b9b1ef"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/water_runs/sheet/kernel_row5e.wasm"
+   },
+   "how": "the module of the pass, the same text with the book of the walls over it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk with the width"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.kept.bits"
+   },
+   "how": "the gate of the walk and of the programs that form the sheet"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.walked.misses"
+   },
+   "how": "the same miss in slabs, and what the law leaves out by size"
+  }
+ ],
+ "wrong_if": "Further walks of this law read the expansion at 300 K, or the density at 280 K, at real water's within one of these errors.",
+ "numbers": [
+  {
+   "name": "the expansion at 300 K",
+   "value": "4.4",
+   "unit": "1e-4 a K"
+  },
+  {
+   "name": "its error",
+   "value": "0.2",
+   "unit": "1e-4 a K"
+  },
+  {
+   "name": "real water's expansion",
+   "value": "2.7",
+   "unit": "1e-4 a K"
+  },
+  {
+   "name": "too dense at 280 K",
+   "value": "1.9",
+   "unit": "%"
+  },
+  {
+   "name": "too dense at 300 K",
+   "value": "1.5",
+   "unit": "%"
+  },
+  {
+   "name": "too dense at 350 K",
+   "value": "0.9",
+   "unit": "%"
+  },
+  {
+   "name": "the heat capacity at 300 K",
+   "value": "3837",
+   "unit": "J/(kg K)"
+  },
+  {
+   "name": "its error, the heat capacity",
+   "value": "64",
+   "unit": "J/(kg K)"
+  },
+  {
+   "name": "real water's heat capacity",
+   "value": "4181",
+   "unit": "J/(kg K)"
+  },
+  {
+   "name": "the ice where it melts, too light by",
+   "value": "0.4",
+   "unit": "%"
+  }
+ ],
+ "native": {
+  "id": "S5E_RESULTS.md, what misses",
+  "label": "the expansion and the density"
+ }
+}

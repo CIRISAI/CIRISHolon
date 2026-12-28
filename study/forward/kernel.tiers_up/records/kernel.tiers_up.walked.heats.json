@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-28T17:27:18+00:00",
+ "found": "2026-12-28T18:59:54+00:00",
  "says": "Under its final law the kernel's waters hold each other nearly as hard as real ones. A molecule leaves the liquid at 300 K for 43.38 ± 0.07 kJ/mol, 1.2% under real water's 43.91. From 280 to 360 K the liquid's heat capacity is 3,970 ± 70 J/(kg K), 5% under real water's 4,187.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "fe81f45c35f350fe62165e503105138a3e51b53fe51abbafef84a5beddee4238"
+     "value": "5e203fdfd412212d450b6b71b314da27e4f1b5ab5975e871162cac5000f37757"
     },
-    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/FINAL_WALKS_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/FINAL_WALKS_RESULTS.md"
    },
    "how": "the table beside law 7, a trial's law and real water"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "ef4b57b05baebabe137a3658e6d3cf923a714ec4165d51caccea679c7e39cf8f"
     },
-    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 study/forward/kernel.tiers_up/evidence/final_walks_read.json"
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 study/forward/kernel.tiers_up/evidence/final_walks_read.json"
    },
    "how": "the 68 walks one by one, each under its log's digest"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
     },
-    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/kernel_s5a.wasm"
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/kernel_s5a.wasm"
    },
    "how": "the module that holds the law"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "cb35cb7fd869a83b0e06840abbadb0807440c1b87517d9e1c086033378055eab"
     },
-    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/walk5g.mjs"
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/walk5g.mjs"
    },
    "how": "the walk's program, whose walk and lines the runs' own takes"
   },
@@ -138,7 +138,7 @@
      "alg": "sha-256",
      "value": "5d54c180f8e7e16903f2417f6f477de6d64accf73d2fbf58a45efe758b464c0b"
     },
-    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/arms4d.json"
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/arms4d.json"
    },
    "how": "the lone molecule's own bend"
   },

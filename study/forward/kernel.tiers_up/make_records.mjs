@@ -10,17 +10,17 @@
 // the walk that keeps each molecule's spread, the ring of copies that referees that motion, the chain that lays the
 // cube's sheet from a walk, that sheet in counts, that count with the walk's step right, heavy water beside ordinary
 // water, a trial law's walks beside real water, the final law with each part of its answer apart, that law's walks
-// beside real water, and the row of the cube's clock read from the walk of its molecules. Two groups more hold the
-// trials a tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers.
-// Code only. Each number is read from a module's exports, from a pinned results file or from a run's or a trial's
-// log, and none is typed here.
+// beside real water, the cube's sheet read from walks with the nuclei's width in them, and the row of the cube's
+// clock read from the walk of its molecules. Two groups more hold the trials a tier's brief stands on: one pair of
+// molecules solved from end to end, and the fit of the law's numbers. Code only. Each number is read from a module's
+// exports, from a pinned results file or from a run's or a trial's log, and none is typed here.
 //
 // usage: node study/forward/kernel.tiers_up/make_records.mjs [options]
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
 //                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, shared, fields, inner, lag,
-//                   fine, motion, spread, ring, sheet, counted, step, heavy, trial, final, walked, cells, row,
+//                   fine, motion, spread, ring, sheet, counted, step, heavy, trial, final, walked, kept, cells, row,
 //                   pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
@@ -83,6 +83,7 @@ const TIER = {
   trial: { make: trial, trial: "TRIAL_WALKS_RESULTS.md", results: "TRIAL_WALKS_RESULTS.md" },
   final: { make: finalLaw, module: "kernel_s5a.wasm", tag: "5a", results: "S5A_RESULTS.md" },
   walked: { make: walked, trial: "FINAL_WALKS_RESULTS.md", results: "FINAL_WALKS_RESULTS.md" },
+  kept: { make: keptSheet, module: "kernel_s5e.wasm", tag: "5e", results: "S5E_RESULTS.md" },
   cells: { make: cells, module: "kernel_s5h.wasm", tag: "5h", results: "S5H_RESULTS.md" },
   row: { make: row, trial: "s5y_runs/row", results: "ROW_RESULTS.md" },
   pair_trial: { make: pairTrial, trial: "s4p_runs/trial" },
@@ -4198,8 +4199,8 @@ function spread(mod) {
     numbers: [num("the pushes off the slope, the most", plain(Number(slope)), "of the largest push"),
       num("a spring off its closed forms, the most", plain(Number(closed)), "of the closed form")],
     native: { id: "SPREAD.md, T1 and T2", label: "the spread" },
-    use: { f12: ["premise", "The cube's water has its nuclei classical in every walk, and this is the walk that " +
-      "gives them their width."] } });
+    use: { f12: ["premise", "The cube's water has its nuclei classical in every older walk, and this is the walk " +
+      "that gives them their width."] } });
 
   const row = `\\| ${N} fs, (\\d+) and (\\d+) a ps, seeds? [\\d to]+ \\| ${N} \\| ${E} \\| ${E} \\| ` +
     "[+-]\\d+ ± \\d+ \\|";
@@ -5537,6 +5538,187 @@ function walked(res) {
   link("trial.ice", "led_to", "walked.ice", "The trial's ice is read there where nothing pushes and with no faces, and the final law's takes its place here by the same rule.", "walked");
   link("trial.misses", "led_to", "walked.heats", `The trial's waters hold each other ${lows[3]}% too weakly at 300 K, with a constant in their law. The final law's have none and are ${lows[1]}% too weak.`, "walked");
   link("walked.misses", "qualifies", "walked.heats", "The waters that hold each other nearly as hard as real ones stand too close in the liquid.", "walked");
+}
+
+// ================================================================ the kept sheet: kernel_s5e.wasm, and the sheet in
+// water_runs/sheet/final. The numbers are S5E_RESULTS.md's, by the names of its tables' rows. What stands behind them is
+// formed here again from the sheet's own records and kept in evidence/s5e_read.json: the errors' factor from the two
+// pushes on every dense box, the melting from the free energies' blocks, the slabs' heat of boiling from their four
+// pushes, and the count of rows that stood still. A number that comes out otherwise stops the group.
+function keptSheet(mod) {
+  const whose = TIER.kept.results, text = results("kept"), res = kernel(whose), found = since(res, TODAY);
+  const at = (f) => kernel(`water_runs/sheet/final/${f}`), root = (f) => kernel(`water_runs/sheet/root7/${f}`), laid = read(at("out/sheet5v.json")), factor = read(at("out/widen.json")), readings = read(at("out/readings.json"));
+  const mean = (v) => v.reduce((s, x) => s + x, 0) / v.length, bare = (x) => x.replace(/,/g, "").replace("−", "-"), decimals = (x) => x.split(".")[1]?.length ?? 0;
+  const [digest, words17] = [pick(text, /The law is tier S5a's, digest `([0-9a-f]{16})`/, whose)[0], pick(text, /with (\d+) words that it keeps and gives/, whose)[0]];
+  if (!laid.law.includes(digest) || !readings.law.includes(digest)) throw new Error(`the sheet is laid from another law than ${whose} tells`);
+
+  // the tables by the names of their rows: real water's cell, law 7's classical, law 7's counted and this sheet's
+  const table = new Map(fs.readFileSync(res, "utf8").split("\n").filter((l) => l.startsWith("| ")).map((l) => l.split("|").slice(1, -1).map((x) => x.trim()))
+    .filter((c) => c.length === 5 && c[1] !== c[2]).map(([name, ...cells]) => [name, cells]));
+  const cell = (name, k) => { const [value, error] = pick(table.get(name)?.[k] ?? "", /^(−?[\d.,]+)(?: ± ([\d.]+))?$/, `the row "${name}" of ${whose}`); return { value, error, n: Number(bare(value)), said: error ? `${value} ± ${error}` : value }; };
+  const row = (name) => ({ get real() { return cell(name, 0); }, get classical() { return cell(name, 1); }, get counted() { return cell(name, 2); }, get kept() { return cell(name, 3); } });
+  const agree = (what, value, printed) => { if (value.toFixed(decimals(printed)) !== bare(printed)) throw new Error(`${whose} has ${printed} for ${what}, and the sheet's files give ${value}`); };
+  const agrees = (what, [value, error], c) => { agree(what, value, c.value); agree(`the error of ${what}`, error, c.error); };
+  const N = laid.numbers, held = (key, by = 1) => { if (!N[key]) throw new Error(`sheet5v.json has no "${key}"`); return [N[key].value * by, N[key].error * by * (factor.of.includes(key) ? factor.widen : 1)]; };
+  const LIQUID = (kelvin, what) => `liquid at ${kelvin} K and 1 atm: ${what}`;
+  const dense = [280, 300, 350].map((k) => row(k === 280 ? "the liquid at 280 K, g/cm³" : `at ${k} K`)), [, d300] = dense, boils = row("it boils, K"), heat = row("its heat of boiling there, kJ/mol"), heat300 = row("the same at 300 K"), steam = row("its steam at 300 K, kPa");
+  const holds = row("its heat at 300 K, J/kg/K"), grows = row("its expansion at 300 K, 1e-4 a K"), [Tc, pc, rc] = ["the critical point, K", "its pressure, MPa", "its density, g/cm³"].map(row), [melts, melting, ice] = ["ice melts, K", "the heat of melting, kJ/mol", "ice where it melts, g/cm³"].map(row), warm = row("ice's heat, 240 to 260 K, J/kg/K");
+  for (const [r, key, by] of [...dense.map((r, i) => [r, LIQUID([280, 300, 350][i], "density")]), [boils, "the liquid boils at 1 atm"], [heat, "heat of boiling at 1 atm"], [heat300, "line at 300 K: heat"], [steam, "line at 300 K: pressure", 1e3], [holds, LIQUID(300, "heat at constant pressure")], [grows, LIQUID(300, "expansion"), 1e4],
+    [Tc, "critical temperature"], [pc, "critical pressure"], [rc, "critical density"], [melts, "triple temperature"], [melting, "heat of melting"], [ice, "ice at the triple point"], [warm, "ice's heat"]]) agrees(key, held(key, by), r.kept);
+  // a share of real water's number is held to what the rounding of that number and of the share allows
+  const share = (what, [value], real, printed) => { const off = 100 * ((value / real.n) - 1), slack = ((50 * (10 ** -decimals(real.value))) / real.n) + (0.5 * (10 ** -decimals(printed)));
+    if (Math.abs(Math.abs(off) - Number(printed)) > slack * 1.001) throw new Error(`${whose} has ${printed}% for ${what}, and the sheet's files give ${off}`); return Math.sign(off); };
+
+  const [rowsDense, from, square] = pick(text, /In the (\d+) rows of the boxes from ([\d.]+) g\/cm³ up they part by a mean square of ([\d.]+) of their own errors/, whose);
+  const seen = standing("s5e_read.json", false, { module: TIER.kept.module, module_sha256: sha(mod), sheet_sha256: sha(at("out/sheet5v.json")), results_sha256: sha(res) }, () => {
+    const to = (x, d = 6) => Number(x.toFixed(d));
+    const pushes = (folder) => fs.readdirSync(folder).filter((f) => /^W1_[\d.]+\.json$/.test(f)).sort().map((f) => read(path.join(folder, f))).filter((j) => Number(j.unit.slice(3)) >= Number(from))
+      .flatMap((j) => j.rows.map((r) => ({ box: j.unit.slice(3), kelvin: r.T, walls_mpa: [r.walls.mean, r.walls.err].map((x) => to(x, 3)), molecules_mpa: [r.molecules.mean, r.molecules.err].map((x) => to(x, 3)), apart: to((r.walls.mean - r.molecules.mean) / Math.hypot(r.walls.err, r.molecules.err)) })));
+    const boxes = pushes(at(".")), older = pushes(kernel("water_runs/sheet/dense/at1")), square2 = (v) => mean(v.map((b) => b.apart ** 2)), mean_square = square2(boxes);
+    // the ice's free energy over the liquid's at two temperatures: what the spread adds under law 7 and what this law adds to law 7
+    const melt = read(at("melt.json")), { Tc: start, ell } = melt.classical, part = (v, h) => (h === undefined ? v : v.slice(...[[0, v.length >> 1], [v.length >> 1]][h])), over = (h) => {
+      const sums = [250, 270].map((t) => ["ice", "liq"].map((phase) => {
+        const [still, wide] = ["c", "s"].map((w) => part(read(root(`F_${phase}_${t}_${w}.json`)).kept.segments.at(-1).blocks, h)), [seven, its] = ["7", "n"].map((w) => mean(part(read(at(`L_${phase}_${t}_${w}.json`)).row.apart_blocks, h)));
+        return { spread: ((mean(still.map((b) => b.gap)) + mean(wide.map((b) => b.gap))) / 2) + mean(wide.map((b) => b.phi)), law: (seven - its) / 2 };
+      })), zero = (what) => { const [a, b] = sums.map(([i, l]) => what(i) - what(l)), slope = (b - a) / 20, k = ell / start; return (ell + melt.eased.w - a + (slope * 250)) / (k + slope); };
+      return { at_K: to(zero((x) => x.spread + x.law), 3), law7_at_K: to(zero((x) => x.spread), 3), ...(h === undefined && { ice_and_liquid_250_270: sums.map((s) => s.map((x) => ({ spread: to(x.spread, 4), law: to(x.law, 4) }))) }) };
+    }, whole = over(), halves = [over(0).at_K, over(1).at_K];
+    // Clapeyron's rule on a weighted line of the logarithm of the slabs' pushes in 1/T. The file's own heat has the function's densities in it
+    const slabs = readings.W2.filter((q) => q.T < N["critical temperature"].value).map((q) => ({ kelvin: q.T, x: 1 / q.T, y: Math.log(q.p[0]), e: q.p[1] / q.p[0], push_mpa: q.p.map((v) => to(v, 4)) })).sort((a, b) => a.kelvin - b.kelvin);
+    const w = slabs.map((s) => s.e ** -2), W = w.reduce((s, x) => s + x, 0), mx = slabs.reduce((s, q, i) => s + (w[i] * q.x), 0) / W, my = slabs.reduce((s, q, i) => s + (w[i] * q.y), 0) / W;
+    const sxx = slabs.reduce((s, q, i) => s + (w[i] * ((q.x - mx) ** 2)), 0), slope = slabs.reduce((s, q, i) => s + (w[i] * (q.x - mx) * (q.y - my)), 0) / sxx, rule = laid.heat_of_boiling_from_the_slabs;
+    const told = fs.readFileSync(at("out/settled.txt"), "utf8").split("\n"), stood = told.filter((l) => l.startsWith("still ")).length;
+    return { how: "this maker's own reading of the sheet's records: the two pushes of each dense box in their joint errors and their mean square, and that of the first ten at a bath of 1 a ps; where the ice's free energy meets the liquid's, by all blocks and by halves; the weighted line of the slabs' pushes; and a count of the rows told still",
+      law: digest, dense: { from_g_cm3: Number(from), rows: boxes, mean_square: to(mean_square), widen: to(Math.sqrt(Math.max(1, mean_square)), 2) }, dense_at_1_a_ps: { rows: older.length, mean_square: to(square2(older)) }, melting: { root_K: [start, melt.classical.err], ...whole, by_halves_K: halves },
+      slabs: { pushes: slabs.map(({ kelvin, push_mpa }) => ({ kelvin, push_mpa })), slope_K: to(slope, 3), slope_error_K: to(sxx ** -0.5, 3), chi_square: to(slabs.reduce((s, q, i) => s + (w[i] * ((q.y - my - (slope * (q.x - mx))) ** 2)), 0), 3), freedom: slabs.length - 2,
+        middle_K: to(slabs.length / slabs.reduce((s, q) => s + q.x, 0), 3), heat_kj_mol: to(rule.slabs, 4), heat_error_kj_mol: to((rule.slabs * (sxx ** -0.5)) / Math.abs(slope), 4), heat_by_the_function_kj_mol: to(rule.function, 4) },
+      rows: { still: stood, of: stood + told.filter((l) => l.startsWith("NOT STILL")).length } };
+  });
+  const E = read(seen); agree("the mean square of the two pushes", E.dense.mean_square, square);
+  const [square1] = pick(text, /At 1 a ps their two pushes parted by a mean square of ([\d.]+) of their own errors/, whose), [good, , first300, this300, slabs300] = pick(text, /The density is good to some ([\d.]+) g\/cm³, for the ± ([\d.]+) is the function's own error alone\. Three readings of it stand at 300 K: the first sheet, by another walk of its ten dense boxes, had ([\d.]+), this one has ([\d.]+), and the same law's walks in slabs read ([\d.]+ ± [\d.]+)\./, whose);
+  if (pick(text, /so the density is good to some ([\d.]+) g\/cm³/, whose)[0] !== good) throw new Error(`${whose} tells two numbers that its density is good to`);
+  agree("the first ten boxes' mean square", E.dense_at_1_a_ps.mean_square, square1);
+  if (String(E.dense.rows.length) !== rowsDense || E.dense.widen !== factor.widen || E.dense.rows.length !== factor.rows) throw new Error(`the errors' factor of ${whose} is not that of the dense boxes' records`);
+
+  const [still, rowsLiquid] = pick(text, /`final\/out\/settled\.txt`, (\d+) of (\d+) rows\./, whose), [past3, asked] = pick(text, /(\d+) of (\d+) lie over 3 errors from the function/, whose), [terms] = pick(text, /Here that is a function of (\d+) numbers/, whose);
+  if (laid.fluid.n.length !== Number(terms)) throw new Error(`${whose} tells a function of ${terms} numbers, and the sheet's has ${laid.fluid.n.length}`);
+  if (still !== String(E.rows.still) || rowsLiquid !== String(E.rows.of)) throw new Error(`${whose} tells ${still} of ${rowsLiquid} rows still, and its file ${E.rows.still} of ${E.rows.of}`);
+  const wider = factor.widen > 1 ? `Those of the liquid, of boiling and of the critical point are widened by ${factor.widen}, the root of the mean square by which the walls' and the molecules' pushes part in ${rowsDense} rows of the dense boxes.`
+    : `The walls' and the molecules' pushes in ${rowsDense} rows of the dense boxes part by a mean square of ${square} of their own errors, so no error is widened. A first walk of those boxes, at another rate of the bath, parted by ${square1}. The liquid's density moved with it at 280 and 300 K, and is good to some ${good} g/cm³ there.`;
+  const LAW = `The law is S5a's, by its record ${digest}, and no measured number of water enters it, a walk or the sheet.`, REFERENCE = "Real water's numbers are of its reference equations, IAPWS-95.";
+  const WALK = "Rigid molecules are walked by coins at a step of 5 fs, each laid to both sides of its place by its own width, and each draws its own spread.";
+  const SHEET = `One function of ${terms} numbers is laid on ${asked} readings of boxes, slabs and columns. ${past3} of them lie over 3 errors from it, and ${still} of ${rowsLiquid} rows of the liquid stood still. An error is the scatter of the function's own draws.`;
+  const wasm = file("run", mod, "the module that walks"), record5 = file("run", res, "the record of the readings"), gate = file("run", kernel("gate5e.mjs"), "the gate that reads the tier"), pages = file("run", kernel("water_runs/sheet/kernel_row5e.wasm"), "the module of the pass, the same text with the book of the walls over it");
+  const mine = file("run", seen, "this maker's own reading of the sheet's records"), brief = (how) => file("source", kernel("briefs/KEPT.md"), how);
+  const run = [record5, file("run", at("out/sheet5v.json"), "the function and the water's numbers"), file("run", at("out/widen.json"), "the errors' factor and the numbers that it widens"), mine, pages], law = [own("rests_on", "final.line", "the law"), own("rests_on", "spread.walk", "the walk with the width")];
+
+  const planted = counted("kept", "plants"), green = counted("kept", "gates"), list25 = [...fs.readFileSync(kernel("plants5e.mjs"), "utf8").matchAll(/^ {2}\['(\w+)', ['"]/gm)].map((m) => m[1]), inText = list25.filter((k) => k === "kernel").length;
+  if (String(list25.length) !== planted[1]) throw new Error(`plants5e.mjs lists ${list25.length} faults, and ${whose} tells ${planted[1]}`);
+  const [none] = pick(text, /([^.|]*) have no fault of their own in this list\./, whose);
+  statement("kept.plants", { found, what: "instrument", about: `the planted faults of ${TIER.kept.module} and of the programs that lay the kept sheet`,
+    says: `The gate of ${TIER.kept.module} catches ${planted[0]} of the ${planted[1]} faults planted in the tier.`,
+    when: `${word(inText).replace(/^./, (c) => c.toUpperCase())} of them are edits of the module's text, and ${list25.length - inText} are edits of the programs that walk a pass, share it, read it and form the sheet. Each is built into a copy and run on the tests named for it alone, and it is caught when one of them reads red. ${none.trim()} have no fault of their own in the list. The count speaks of the listed faults and of no other.`,
+    grounds: [record5, file("run", kernel("plants5e.mjs"), "the faults, one a run"), gate, wasm], wrong_if: "engine/kernel/plants5e.mjs, run again, leaves one of the caught faults green.",
+    numbers: [num("faults caught", planted[0], "faults", planted[1]), num("of them in the module's text", inText, "faults", planted[1])], native: { id: "plants5e.mjs" },
+    use: { f8: ["test", "F8 asks for planted faults behind each equality, and these are this tier's."] } });
+
+  const [equal, scripts] = pick(text, /\| E0 bits \| the referee's pins \| ([\d,]+) records of (\w+) scripts \|/, whose), [tests, once] = pick(text, /`node gate5e\.mjs` from `engine\/kernel`: \d+ of \d+ lines of (\w+) tests are met, (\d+) in one run/, whose);
+  const [bar, cost, again] = pick(text, /\| S8 the cost \| at most ([\d.]+) of a step of S5s \| [\d.]+ against [\d.]+ ms, ([\d.]+); read again, [\d.]+ against [\d.]+ ms, ([\d.]+) \|/, whose);
+  statement("kept.bits", { found, what: "instrument", about: `${TIER.kept.module} against its Rust referee, and the gate of the kept sheet's tier`,
+    says: `${TIER.kept.module} equals its Rust referee by bits at ${equal} records of ${scripts} scripts. The tier's gate has ${tests} tests, and ${green[0]} of their ${green[1]} lines are green.`,
+    when: `The module is the spread walk's fourth edition with ${words17} words that it keeps and gives. It is hand-written WebAssembly text, the referee is Rust, and they share no code. The comparison covers the calls of the scripts and no other call. It is a comparison of bits and not a proof. ` +
+      `${once} lines are of one run. The cost is read by itself, twice, on a quiet machine: ${cost} and ${again} of a step of the seventh law's module, and its bar is ${bar}. The sheet is walked on the same text with the book of the walls laid over it, and the gate holds the two to the same bits. ` +
+      "In CI the gate reads the bits and the programs that share a pass and form a sheet, and neither the springs' walks nor the cost.",
+    grounds: [record5, wasm, pages, gate, file("run", kernel("pins5e.json"), "what the referee computes at every record"), own("control", "kept.plants"), own("rests_on", "spread.bits", "the spread walk's module held to its referee")],
+    wrong_if: "engine/kernel/gate5e.mjs, run again on these bytes, reads another count of green lines.",
+    numbers: [num("records equal by bits", equal, "records", equal), num("lines green", green[0], "lines", green[1]), num("the cost of a step, first", cost, "of the seventh law's"), num("the cost of a step, again", again, "of the seventh law's"), num("its bar", bar, "of the seventh law's")],
+    native: { id: "gate5e.mjs", label: "E0, S4, S6 and S8" },
+    use: { f8: ["premise", "A second implementation in another language that shares no code, held to the kernel by bits, with planted faults: what F8 asks of a kernel tier. No M4 number passes through this tier, and a comparison is what F8 calls a check, not its proof."] } });
+
+  const control = own("control", "kept.bits", "the gate of the walk and of the programs that form the sheet");
+  const [s1] = pick(text, /\| S1 a spring's energy \| within 1% of the closed form \| ([\d.]+)% at most \|/, whose), [s2] = pick(text, /\| S2 a spring's free energy \| within 1% of the closed form \| under ([\d.]+)% \|/, whose), [s3] = pick(text, /\| S3 one function \| the energy within 1% of the free energy's slope \| ([\d.]+)% \|/, whose);
+  const [thinAt, thinK, thin] = pick(text, /\| S5 the thin end \| `K` under 1% of `kT` at ([\d.]+) g\/cm³ and (\d+) K \| ([\d.]+) kT \|/, whose), [waters, kelvin, fs1] = pick(flat(kernel("briefs/KEPT.md")), /The springs' scene is T2's of `SPREAD\.md`: (\d+) waters free of each other, each in its own spring, (\d+) K, a step of (\d+) fs\./, "KEPT.md");
+  statement("kept.energy", { found, about: "the energy and the free energy that the kernel's spread walk gives with the motion that its widths hold, on springs, whose answer is known",
+    says: `The kernel's spread walk gives a molecule's whole energy, with the motion that its width holds. In springs that energy stands within ${s1}% of the closed form, and the free energy within ${s2}%.`,
+    when: `The motion's part is half the sum, over the travel and the three turnings, of a width times the slope of the spread potential in it. Words of the module carry the sums, and no place, velocity or push moves by them. The free energy that the spread adds is the mean of what the two sides hold over the middle on the classical walk and on the spread one, with the count's own part. ` +
+      `The energy is the slope of that free energy within ${s3}%. The scene is ${waters} waters free of each other, each in its own spring, at ${kelvin} K and a step of ${fs1} fs, and the bars are 1%. In steam of ${thinAt} g/cm³ at ${thinK} K, where the motion is nearly classical, its part is ${thin} kT a molecule. A crowd of waters has no closed form to be held to.`,
+    grounds: [record5, gate, wasm, file("run", kernel("kept5e.mjs"), "the arithmetic on the module's sums"), brief("choices 1 to 6 and the tests S1 to S5"), control, own("rests_on", "spread.walk", "the walk"), own("rests_on", "motion.spread_spring", "the mean of two sides holds a spring's count")],
+    wrong_if: "gate5e.mjs, run again on these bytes, reads S1, S2 or S3 red.",
+    numbers: [num("a spring's energy off its closed form, the most", s1, "%"), num("a spring's free energy off its closed form, under", s2, "%"), num("the energy off the free energy's slope", s3, "%"), num("the motion's part in thin steam", thin, "kT")],
+    native: { id: "KEPT.md, S1 to S3", label: "the whole energy" },
+    use: { f12: ["premise", "The cube's sheet takes heats and a melting from this energy, so what the nuclei's width holds is in them."] } });
+
+  const [hot, hotOff, heatLow] = pick(text, /\*\*It boils ([\d.]+) ± ([\d.]+) K too hot\*\*, and its heat of boiling there is ([\d.]+)% low\./, whose); if (share("the heat of boiling", held("heat of boiling at 1 atm"), heat.real, heatLow) > 0 || boils.kept.n < boils.real.n) throw new Error("the sheet's boiling parts from real water's with another sign than its words");
+  if (hotOff !== boils.kept.error) throw new Error(`${whose} has two errors for the boiling place`);
+  const [slabD, slabDOff, sheetD, sheetDOff] = pick(text, /At 300 K they read ([\d.]+) ± ([\d.]+) g\/cm³, and the sheet's ([\d.]+) ± ([\d.]+) stands/, whose), [slabH, slabHOff] = pick(text, /Their heat of leaving the liquid at 300 K is ([\d.]+) ± ([\d.]+) kJ\/mol/, whose); agrees("the liquid at 300 K", held(LIQUID(300, "density")), { value: sheetD, error: sheetDOff }); if (this300 !== sheetD || slabs300 !== `${slabD} ± ${slabDOff}`) throw new Error(`${whose} tells two numbers for one density`);
+  statement("kept.water", { found, about: "the sheet of the cube's water under the kernel's final law, read from walks with the nuclei's width in them: the liquid at 300 K and its boiling",
+    says: `Walked with its nuclei's width, the water of the kernel's final law stands at ${d300.kept.said} g/cm³ at 300 K and one atmosphere, good to some ${good}, and boils at ${boils.kept.said} K. Real water stands at ${d300.real.said} and boils at ${boils.real.said}.`,
+    when: `${LAW} ${WALK} ${SHEET} ${wider} ${REFERENCE} Its heat of boiling is ${heat.kept.said} kJ/mol where it boils, beside ${heat.real.said}, and ${heat300.kept.said} at 300 K, beside ${heat300.real.said}. Its steam at 300 K pushes with ${steam.kept.said} kPa, beside ${steam.real.said}. ` +
+      `Law 7's sheet has ${d300.classical.value} g/cm³ and boils at ${boils.classical.value} K with classical nuclei, and ${d300.counted.value} and ${boils.counted.value} with their motion counted. This sheet has another law and another way of giving the nuclei their width, and nothing here parts the two. ` +
+      `Three readings of the density stand at 300 K. The first sheet, by another walk of its ten dense boxes, had ${first300} g/cm³, this one has ${this300}, and the same law's walks in slabs with free faces read ${slabs300}. Those slabs give a heat of leaving the liquid of ${slabH} ± ${slabHOff} kJ/mol. The spread walk's own error is read on another water alone. No page of the tree reads the sheet.`,
+    grounds: [...run, file("run", at("out/readings.json"), "the readings that the function is laid on"), file("run", at("out/settled.txt"), "which rows stood still"), ...law, control, own("mentions", "sheet.water", "law 7's classical sheet"), own("mentions", "counted.water", "law 7's counted sheet")],
+    wrong_if: "finish.sh, run again on the kept records, lays another sheet, or further walks of this law read the density off by three times what it is good to, or the boiling place by three of its errors.",
+    numbers: [num("the density at 300 K", d300.kept.value, "g/cm³"), num("its error, the function's own", d300.kept.error, "g/cm³"), num("the density is good to", good, "g/cm³"), num("the density on the first sheet", first300, "g/cm³"), num("the density in slabs of the same law", slabD, "g/cm³"), num("real water's density", d300.real.value, "g/cm³"), num("the boiling temperature", boils.kept.value, "K"), num("its error, the boiling", boils.kept.error, "K"), num("real water's boiling temperature", boils.real.value, "K"),
+      num("the heat of boiling there", heat.kept.value, "kJ/mol"), num("real water's heat of boiling there", heat.real.value, "kJ/mol"), num("the heat of boiling at 300 K", heat300.kept.value, "kJ/mol"), num("real water's heat of boiling at 300 K", heat300.real.value, "kJ/mol"), num("the steam's push at 300 K", steam.kept.value, "kPa"), num("real steam's push at 300 K", steam.real.value, "kPa")],
+    native: { id: "S5E_RESULTS.md, the finding", label: "the kept sheet" },
+    use: { f12: ["premise", "The cube's own water, by a law with each part of its answer apart and by a walk that holds its nuclei's motion from the start."] } });
+
+  const [rootK, rootOff] = pick(text, /law 7's classical melting at (\d+) ± (\d+) K is the root/, whose), [seven, stands, move, moveOff] = pick(text, /so law 7's ice melts at ([\d.]+) K under it\. This law lowers the ice more than the liquid, and the melting stands at ([\d.]+) K\. That is a move of −([\d.]+) ± ([\d.]+) K from the root/, whose);
+  const [half1, half2] = pick(text, /By the first halves alone the ice melts at ([\d.]+) K and by the second at ([\d.]+), beside/, whose), [front, frontBy, frontOff] = pick(text, /The fronts do not find the melting\. At (\d+) K the ice grows by ([\d.]+) ± ([\d.]+) molecules a ps, and three errors are asked\./, whose);
+  agree("the melting under law 7", E.melting.law7_at_K, seven); agree("the melting", E.melting.at_K, stands); agree("the move", E.melting.root_K[0] - E.melting.at_K, move); agree("the melting by the first halves", E.melting.by_halves_K[0], half1); agree("the melting by the second halves", E.melting.by_halves_K[1], half2);
+  if (String(E.melting.root_K[0]) !== rootK || String(E.melting.root_K[1]) !== rootOff || melts.kept.said !== `${E.melting.at_K.toFixed(0)} ± ${rootOff}`) throw new Error(`${whose} has another melting than its records`);
+  const adds = table.get("by the spread, under law 7"), lowers = table.get("by this law over law 7, under the spread"); E.melting.ice_and_liquid_250_270.forEach((s, i) => s.forEach((x, j) => { agree("what the spread adds", x.spread, adds[(2 * i) + j].split(" ")[0]); agree("what the law adds", x.law, lowers[(2 * i) + j].split(" ")[0]); }));
+  statement("kept.melting", { found, about: "where the ice of the kernel's final law melts, by the free energies of ice and liquid with the nuclei's width in the walks",
+    says: `By the free energies the ice of the kernel's final law melts at ${melts.kept.said} K with its nuclei's width in the walk. Real ice melts at ${melts.real.said} K.`,
+    when: `${LAW} ${WALK} The root is law 7's classical melting at ${rootK} ± ${rootOff} K, and its error is the one told. Ice and liquid are read at 250 and 270 K on both ends of each change. The spread adds more to the ice than to the liquid: ${adds[0]} beside ${adds[1]} kJ/mol a molecule at 250 K. Under it law 7's ice melts at ${seven} K. ` +
+      `The final law lowers the ice more than the liquid, by ${lowers[0].replace("−", "")} beside ${lowers[1].replace("−", "")} there, and the melting stands at ${stands} K. That is ${move} ± ${moveOff} K under the root. By the first halves of the readings alone it stands at ${half1} K and by the second at ${half2}. ` +
+      `Fronts of ice and water do not find the place: at ${front} K the ice grows by ${frontBy} ± ${frontOff} molecules a ps, and three errors are asked. The heat of melting is ${melting.kept.said} kJ/mol, beside ${melting.real.said}${factor.widen > 1 ? `, its error widened by ${factor.widen} as the liquid's are` : ""}. Where it melts the ice stands at ${ice.kept.said} g/cm³. Law 7's ice melts at ${melts.counted.said} K with its nuclei's motion counted.`,
+    grounds: [...run, file("run", at("melt.json"), "the free energies and their crossing"), file("run", kernel("melt5e.mjs"), "the program that forms them"), brief("choice 11 and part 8, the free energies"), ...law, own("rests_on", "fine.melting", "law 7's classical melting, the root"), own("rests_on", "kept.energy", "the free energy that a spread adds"), control],
+    wrong_if: "melt5e.mjs, run again on the kept records, finds another crossing, or fronts of this law's ice and water stand still at a temperature off this one by three of these errors.",
+    numbers: [num("the melting temperature", melts.kept.value, "K"), num("its error", melts.kept.error, "K"), num("real ice's", melts.real.value, "K"), num("the move from law 7's classical melting", `-${move}`, "K"), num("the error of the move", moveOff, "K"), num("law 7's ice under the spread", seven, "K"), num("the heat of melting", melting.kept.value, "kJ/mol"), num("its error, the heat", melting.kept.error, "kJ/mol"), num("real ice's heat of melting", melting.real.value, "kJ/mol")],
+    native: { id: "KEPT.md, choice 11", label: "the melting by the free energies" },
+    use: { f12: ["test", "Whether the cube's own ice melts where real ice does, by a way that needs no front."] } });
+
+  const [pcLow, , rcReal, rcLow, thinBox, denseBox, hotBox] = pick(text, /The pressure is ([\d.]+) errors low\. The density, ([\d.]+ ± [\d.]+) g\/cm³ beside ([\d.]+), is ([\d.]+) errors low, and it is the least sure number of the sheet: between ([\d.]+) and ([\d.]+) g\/cm³ no box is walked under (\d+) K\./, whose), [wasT] = pick(text, /The first sheet had ([\d.]+ ± [\d.]+) K, [\d.]+ ± [\d.]+ MPa and [\d.]+ ± [\d.]+ g\/cm³\. Ten dense boxes far from the place, walked anew, moved it, so it is still the function's place and no reading of it\./, whose);
+  const [lineK, bySlabs, bySlabsOff, byFunction, realThere] = pick(text, /\*\*The heat of boiling at (\d+) K is ([\d.]+) ± ([\d.]+) kJ\/mol by the slabs and ([\d.]+) by the function, and real water has ([\d.]+) there\.\*\*/, whose), [chi, freedom, over] = pick(text, /its chi square is ([\d.]+) with (\d+) degrees of freedom\. The function stands ([\d.]+) errors over\./, whose), L = E.slabs;
+  agree("the slabs' heat of boiling", L.heat_kj_mol, bySlabs); agree("its error", L.heat_error_kj_mol, bySlabsOff); agree("the function's heat of boiling", L.heat_by_the_function_kj_mol, byFunction); agree("the slabs' chi square", L.chi_square, chi); agree("where the slabs' rule holds", L.middle_K, lineK);
+  agree("the function over the slabs, in errors", (L.heat_by_the_function_kj_mol - L.heat_kj_mol) / L.heat_error_kj_mol, over); if (String(L.freedom) !== freedom) throw new Error(`${whose} tells another count of slabs`);
+  statement("kept.critical", { found, about: "the critical point of the kernel's water under its final law, by the kept sheet, and its line of boiling in slabs",
+    says: `Above ${Tc.kept.said} K and ${pc.kept.said} MPa the water of the kernel's final law is one fluid. Real water's critical point is ${Tc.real.said} K and ${pc.real.said} MPa.`,
+    when: `${LAW} ${WALK} ${SHEET} ${wider} ${REFERENCE} The place is the function's own, and hardly a reading stands near it: between ${thinBox} and ${denseBox} g/cm³ no box is walked under ${hotBox} K. Its density there, ${rc.kept.said} g/cm³ beside ${rcReal}, is the least sure number of the sheet, ${rcLow} errors low, and the pressure is ${pcLow} errors low. The first sheet had ${wasT} K, and ten dense boxes far from the place, walked anew, moved it. ` +
+      `Under it the liquid and its steam are walked in slabs at ${list(L.pushes.map((p) => String(p.kelvin)))} K. By Clapeyron's rule on their pushes the heat of boiling at ${lineK} K is ${bySlabs} ± ${bySlabsOff} kJ/mol, the function has ${byFunction}, and real water ${realThere}. The pushes do not lie well on one line: its chi square is ${chi} with ${freedom} degrees of freedom. ` +
+      `Law 7's sheets have ${Tc.classical.said} K with classical nuclei and ${Tc.counted.said} with their motion counted.`,
+    grounds: [...run, file("run", at("out/readings.json"), "the boxes and the slabs"), ...law, control],
+    wrong_if: "Slabs or boxes of this law walked between these densities near the place read two fluids above it, or one under it, by three of these errors.",
+    numbers: [num("the critical temperature", Tc.kept.value, "K"), num("its error", Tc.kept.error, "K"), num("the critical temperature on the first sheet", wasT.split(" ")[0], "K"), num("real water's", Tc.real.value, "K"), num("the critical pressure", pc.kept.value, "MPa"), num("its error, the pressure", pc.kept.error, "MPa"), num("real water's pressure", pc.real.value, "MPa"), num("the critical density", rc.kept.value, "g/cm³"), num("its error, the density", rc.kept.error, "g/cm³"), num("real water's density there", rcReal, "g/cm³"),
+      num(`the heat of boiling at ${lineK} K, the slabs`, bySlabs, "kJ/mol"), num("its error, the slabs", bySlabsOff, "kJ/mol"), num(`the heat of boiling at ${lineK} K, the function`, byFunction, "kJ/mol"), num(`the heat of boiling at ${lineK} K, real water`, realThere, "kJ/mol")],
+    native: { id: "S5E_RESULTS.md, the critical point", label: "one fluid" },
+    use: { f12: ["limit", "Where the cube's own water stops being two, and how few readings hold that place."] } });
+
+  const [o280, o300, o350] = pick(text, /\*\*The liquid is too dense, most in the cold\*\*: by ([\d.]+)% at 280 K, ([\d.]+)% at 300 K and ([\d.]+)% at 350 K\. That and the expansion are one miss\./, whose), [, , , growsOver, growsBy] = pick(text, /\*\*It expands too much with heat, the largest miss at one atmosphere\.\*\* Its expansion at 300 K is ([\d.]+) ± ([\d.]+) in 1e-4 a K beside ([\d.]+), ([\d.]+) errors over and (\d+)% too large\./, whose);
+  [o280, o300, o350].forEach((p, i) => { if (share("the liquid's density", held(LIQUID([280, 300, 350][i], "density")), dense[i].real, p) < 0) throw new Error("the sheet's liquid is lighter than real water where its words say denser"); }); if (!(Number(o280) > Number(o300) && Number(o300) > Number(o350))) throw new Error("the sheet's liquid is not most dense in the cold");
+  const [heatOff, heatErrors] = pick(text, /\*\*Its heat at 300 K is (\d+)% low\*\*, ([\d.]+) errors\./, whose); if (share("the heat capacity", held(LIQUID(300, "heat at constant pressure")), holds.real, heatOff) > 0) throw new Error("the sheet's heat capacity is over real water's");
+  const [iceThere, iceThereOff, iceK, iceReal, iceOff, iceErrors] = pick(text, /Where it melts the ice stands at ([\d.]+) ± ([\d.]+) g\/cm³, and real ice at the same ([\d.]+) K at ([\d.]+): it is ([\d.]+)% light, ([\d.]+) errors\./, whose); agrees("the ice where it melts", held("ice at the triple point"), { value: iceThere, error: iceThereOff });
+  const [g280, g260, gNone] = pick(text, /The function's expansion is (−?[\d.]+ ± [\d.]+) at 280 K and (−?[\d.]+ ± [\d.]+) at 260 K, ([\d.]+) errors from none, so a densest place is not settled here\./, whose), [conducts, conductsOff, conductsReal, conductsErrors] = pick(text, /\*\*The liquid conducts too well\*\*, ([\d.]+) ± ([\d.]+) W\/m\/K beside ([\d.]+), ([\d.]+) errors over\./, whose);
+  [[280, g280], [260, g260]].forEach(([k, said]) => { const [value, error] = said.split(" ± "); agrees(`the expansion at ${k} K`, held(LIQUID(k, "expansion"), 1e4), { value, error }); });
+  statement("kept.misses", { found, about: "where the sheet of the kernel's final law parts from real water by more than its errors",
+    says: `The liquid on the sheet of the kernel's final law expands too much with heat: at 300 K by ${grows.kept.said} parts in 10,000 a degree, and real water by ${grows.real.said}. It is too dense, most in the cold: by ${o280}% at 280 K, ${o300}% at 300 K and ${o350}% at 350 K.`,
+    when: `${LAW} ${WALK} ${SHEET} ${wider} ${REFERENCE} The expansion is the sheet's largest miss at one atmosphere, ${growsOver} errors over and ${growsBy}% too large. The density is one miss with it, and slabs of the same law have both. The function has ${g280} at 280 K and ${g260} at 260 K, ${gNone} errors from none, so it settles no densest place. ` +
+      `The liquid's heat capacity at 300 K is ${holds.kept.said} J/(kg K) beside ${holds.real.said}, ${heatOff}% low and ${heatErrors} errors. Where it melts the ice stands at ${iceThere} ± ${iceThereOff} g/cm³ and real ice at the same ${iceK} K at ${iceReal}, by the equation of Feistel and Wagner, 2006: ${iceOff}% light, ${iceErrors} errors. ` +
+      `The liquid conducts ${conducts} ± ${conductsOff} W/m/K beside ${conductsReal}, ${conductsErrors} errors over, by a classical walk. Ice's heat from 240 to 260 K is ${warm.kept.said} J/(kg K) beside ${warm.real.said}. The law's own remainders are told by size with its walks in slabs, and none is walked.`,
+    grounds: [...run, ...law, control, own("rests_on", "walked.misses", "the same miss in slabs, and what the law leaves out by size")],
+    wrong_if: "Further walks of this law read the expansion at 300 K, or the density at 280 K, at real water's within one of these errors.",
+    numbers: [num("the expansion at 300 K", grows.kept.value, "1e-4 a K"), num("its error", grows.kept.error, "1e-4 a K"), num("real water's expansion", grows.real.value, "1e-4 a K"), num("too dense at 280 K", o280, "%"), num("too dense at 300 K", o300, "%"), num("too dense at 350 K", o350, "%"),
+      num("the heat capacity at 300 K", bare(holds.kept.value), "J/(kg K)"), num("its error, the heat capacity", bare(holds.kept.error), "J/(kg K)"), num("real water's heat capacity", bare(holds.real.value), "J/(kg K)"), num("the ice where it melts, too light by", iceOff, "%")],
+    native: { id: "S5E_RESULTS.md, what misses", label: "the expansion and the density" },
+    use: { f12: ["limit", "What the cube's own water still gets wrong under its final law with its nuclei's motion in the walk."] } });
+
+  link("counted.water", "led_to", "kept.water", "The counted sheet adds the nuclei's motion to a classical walk. This sheet walks with the width, under the final law, and takes its place beside real water.", "kept");
+  link("counted.ice", "led_to", "kept.melting", `The counted ice melts at ${melts.counted.said} K, moved by what a count says of a classical walk. Here both ends of the change are walked, and the final law adds its own part.`, "kept");
+  link("spread.walk", "led_to", "kept.energy", `The spread walk gives its potential with the width. ${words17} words more give the motion that the widths hold.`, "kept");
+  link("final.line", "led_to", "kept.water", "The law whose rows hold each part of the answer apart is the law of every walk behind this sheet.", "kept");
+  link("kept.water", "supports", "walked.heats", `Columns of two heights, whose ends fall out, give the sheet ${heat300.kept.said} kJ/mol for the heat of boiling at 300 K, and the slabs give ${slabH} ± ${slabHOff} for leaving the liquid.`, "kept");
+  link("kept.misses", "supports", "walked.misses", "Boxes and columns of the same law read the liquid too dense too, most in the cold, and its heat capacity too low.", "kept");
 }
 
 // ---- the cells' own clock and size (S5h): what a cube of water costs once its slow parts wait and a like direction is held once

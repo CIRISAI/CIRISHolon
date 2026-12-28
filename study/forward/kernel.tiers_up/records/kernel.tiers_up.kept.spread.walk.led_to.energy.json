@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.kept.spread.walk.led_to.energy",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.spread.walk"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.kept.energy"
+ },
+ "because": "The spread walk gives its potential with the width. 17 words more give the motion that the widths hold."
+}

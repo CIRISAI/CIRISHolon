@@ -1,0 +1,213 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.kept.water",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T18:59:54+00:00",
+ "says": "Walked with its nuclei's width, the water of the kernel's final law stands at 1.012 ± 0.001 g/cm³ at 300 K and one atmosphere, good to some 0.004, and boils at 374.3 ± 0.7 K. Real water stands at 0.997 and boils at 373.1.",
+ "about": {
+  "what": "model",
+  "name": "the sheet of the cube's water under the kernel's final law, read from walks with the nuclei's width in them: the liquid at 300 K and its boiling"
+ },
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5, and no measured number of water enters it, a walk or the sheet. Rigid molecules are walked by coins at a step of 5 fs, each laid to both sides of its place by its own width, and each draws its own spread. One function of 80 numbers is laid on 67 readings of boxes, slabs and columns. 2 of them lie over 3 errors from it, and 46 of 47 rows of the liquid stood still. An error is the scatter of the function's own draws. The walls' and the molecules' pushes in 23 rows of the dense boxes part by a mean square of 0.39 of their own errors, so no error is widened. A first walk of those boxes, at another rate of the bath, parted by 1.91. The liquid's density moved with it at 280 and 300 K, and is good to some 0.004 g/cm³ there. Real water's numbers are of its reference equations, IAPWS-95. Its heat of boiling is 40.35 ± 0.06 kJ/mol where it boils, beside 40.65, and 43.35 ± 0.04 at 300 K, beside 43.91. Its steam at 300 K pushes with 3.51 ± 0.09 kPa, beside 3.54. Law 7's sheet has 1.012 g/cm³ and boils at 383.9 K with classical nuclei, and 0.992 and 365.8 with their motion counted. This sheet has another law and another way of giving the nuclei their width, and nothing here parts the two. Three readings of the density stand at 300 K. The first sheet, by another walk of its ten dense boxes, had 1.0083 g/cm³, this one has 1.0120, and the same law's walks in slabs with free faces read 1.0070 ± 0.0022. Those slabs give a heat of leaving the liquid of 43.38 ± 0.07 kJ/mol. The spread walk's own error is read on another water alone. No page of the tree reads the sheet. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b0f6e57da95d195e413843e5b4edd6d46a04019eede8bdf599ac512536157457"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/S5E_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b30acae3196d3b0f5bb5002cbe91850fb974b62284a7d5bed9bfed6bcde947fb"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/water_runs/sheet/final/out/sheet5v.json"
+   },
+   "how": "the function and the water's numbers"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "430d7ead88ba36aaaa14c1749ba852816c8fbfdd60d14a249559205e5cea7c2c"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/water_runs/sheet/final/out/widen.json"
+   },
+   "how": "the errors' factor and the numbers that it widens"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a801db969fc425f6bc75fb39245e27915d47ce6a9557c826259fd18288096d26"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/s5e_read.json"
+   },
+   "how": "this maker's own reading of the sheet's records"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c2087c10bc3e395fcfd882763b09c3182b10c6243e323799f5d261b4c8b9b1ef"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/water_runs/sheet/kernel_row5e.wasm"
+   },
+   "how": "the module of the pass, the same text with the book of the walls over it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cbfb4c54e6690710cb1e702d79e206887fb85fae9e049cb97abf32d7886eee81"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/water_runs/sheet/final/out/readings.json"
+   },
+   "how": "the readings that the function is laid on"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2cce26d11f89ccc7a35b833b60024d8c1c1177accb9b7383803967331ea07751"
+    },
+    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/water_runs/sheet/final/out/settled.txt"
+   },
+   "how": "which rows stood still"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk with the width"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.kept.bits"
+   },
+   "how": "the gate of the walk and of the programs that form the sheet"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.sheet.water"
+   },
+   "how": "law 7's classical sheet"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.counted.water"
+   },
+   "how": "law 7's counted sheet"
+  }
+ ],
+ "wrong_if": "finish.sh, run again on the kept records, lays another sheet, or further walks of this law read the density off by three times what it is good to, or the boiling place by three of its errors.",
+ "numbers": [
+  {
+   "name": "the density at 300 K",
+   "value": "1.012",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "its error, the function's own",
+   "value": "0.001",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the density is good to",
+   "value": "0.004",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the density on the first sheet",
+   "value": "1.0083",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the density in slabs of the same law",
+   "value": "1.0070",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water's density",
+   "value": "0.997",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the boiling temperature",
+   "value": "374.3",
+   "unit": "K"
+  },
+  {
+   "name": "its error, the boiling",
+   "value": "0.7",
+   "unit": "K"
+  },
+  {
+   "name": "real water's boiling temperature",
+   "value": "373.1",
+   "unit": "K"
+  },
+  {
+   "name": "the heat of boiling there",
+   "value": "40.35",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "real water's heat of boiling there",
+   "value": "40.65",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the heat of boiling at 300 K",
+   "value": "43.35",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "real water's heat of boiling at 300 K",
+   "value": "43.91",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the steam's push at 300 K",
+   "value": "3.51",
+   "unit": "kPa"
+  },
+  {
+   "name": "real steam's push at 300 K",
+   "value": "3.54",
+   "unit": "kPa"
+  }
+ ],
+ "native": {
+  "id": "S5E_RESULTS.md, the finding",
+  "label": "the kept sheet"
+ }
+}

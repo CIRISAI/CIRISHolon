@@ -4,3 +4,5 @@ the list: 135 solves to go, 1434 stand
 60 solves ended, 72 to go
 80 solves ended, 52 to go
 100 solves ended, 33 to go
+120 solves ended, 13 to go
+the list is done: 135 solves ended

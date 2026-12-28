@@ -1,0 +1,4 @@
+ten t250_5 250 300 10 --count 1200 --seed 7515 --from 150
+ten t250_6 250 300 11 --count 1200 --seed 7516 --from 150
+ten t250_7 250 300 12 --count 1200 --seed 7517 --from 150
+ten t250_8 250 300 13 --count 1200 --seed 7518 --from 150

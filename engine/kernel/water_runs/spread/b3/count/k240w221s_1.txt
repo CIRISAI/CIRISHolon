@@ -1,0 +1,16 @@
+600 waters, law 7 on kernel_s5g.wasm, spread, 240 K, side 22.1, 5.0 fs, coins, seed 1001, widths own over 200 steps, four baths held over 1 ps, noise 10 and 40 a ps, the count heard at every step in parts of 1000 takes
+   5.0 ps  361 named  count 0.0297 0.1403 0.0853 0.1029  own 0.0302 0.1438 0.0880 0.1054  all 0.0302 0.1452 0.0888 0.1066  root of squares 0.0302 0.1438 0.0880 0.1054  246.5 K
+  10.0 ps  361 named  count 0.0298 0.1405 0.0855 0.1032  own 0.0302 0.1441 0.0882 0.1056  all 0.0302 0.1452 0.0888 0.1067  root of squares 0.0302 0.1441 0.0882 0.1056  251.0 K
+  15.0 ps  361 named  count 0.0298 0.1404 0.0855 0.1031  own 0.0302 0.1440 0.0882 0.1056  all 0.0302 0.1451 0.0888 0.1066  root of squares 0.0302 0.1440 0.0882 0.1056  257.5 K
+  20.0 ps  361 named  count 0.0298 0.1405 0.0854 0.1031  own 0.0302 0.1441 0.0882 0.1056  all 0.0302 0.1451 0.0888 0.1066  root of squares 0.0302 0.1441 0.0882 0.1056  251.5 K
+  25.0 ps  361 named  count 0.0298 0.1404 0.0854 0.1032  own 0.0302 0.1440 0.0882 0.1056  all 0.0302 0.1451 0.0888 0.1066  root of squares 0.0302 0.1440 0.0882 0.1056  252.9 K
+  30.0 ps  361 named  count 0.0298 0.1404 0.0854 0.1032  own 0.0302 0.1440 0.0882 0.1056  all 0.0302 0.1451 0.0888 0.1066  root of squares 0.0302 0.1440 0.0882 0.1056  246.5 K
+  35.0 ps  361 named  count 0.0298 0.1403 0.0854 0.1032  own 0.0302 0.1440 0.0881 0.1055  all 0.0302 0.1451 0.0887 0.1065  root of squares 0.0302 0.1440 0.0881 0.1055  245.6 K
+  40.0 ps  361 named  count 0.0298 0.1404 0.0855 0.1032  own 0.0302 0.1440 0.0882 0.1056  all 0.0302 0.1451 0.0888 0.1066  root of squares 0.0302 0.1440 0.0882 0.1056  250.5 K
+over 6 parts past 10 ps, travel and the turnings about x, y, z:
+the count's widths: 0.0298 ± 0.0000, 0.1404 ± 0.0000, 0.0854 ± 0.0000, 0.1032 ± 0.0000
+the named molecules' mean own widths: 0.0302 ± 0.0000, 0.1440 ± 0.0000, 0.0882 ± 0.0000, 0.1056 ± 0.0000
+the mean own width over the count's: 1.0146 ± 0.0000, 1.0256 ± 0.0001, 1.0320 ± 0.0002, 1.0235 ± 0.0001
+the root of the mean square of the own widths over the count's: 1.0146 ± 0.0000, 1.0257 ± 0.0001, 1.0320 ± 0.0002, 1.0235 ± 0.0001
+all molecules' mean own width over the count's: 1.0156 ± 0.0000, 1.0332 ± 0.0001, 1.0388 ± 0.0002, 1.0331 ± 0.0001
+ended

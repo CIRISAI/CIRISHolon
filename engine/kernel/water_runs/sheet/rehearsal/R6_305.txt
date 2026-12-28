@@ -1,0 +1,2 @@
+R6:305: the molecules with four neighbours 530 when the ends were melted, 552 to 547 of 960, -2.500 ± NaN a ps; the energy moves by 78.921 ± NaN kJ/mol a ps at 305.2 K; four neighbours by layer 0.35 0.47 0.60 0.00 0.00 0.00 0.00 0.00 0.13 0.86 1.00 0.84 0.15 0.15 0.13 0.16 then, 0.55 0.47 0.31 0.00 0.00 0.00 0.00 0.00 0.00 0.30 0.86 0.97 0.63 0.27 0.38 0.39 at the end
+R6:305: 3200 steps of 5 fs, 102.45 ms of processor a step

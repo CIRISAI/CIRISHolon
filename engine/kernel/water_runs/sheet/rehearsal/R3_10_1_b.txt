@@ -1,0 +1,4 @@
+R3:10:1 320 K: -29.5170 ± 0.1146 kJ/mol a molecule at 318.9 K; 0.767 g/cm³ inside; 1 past the ends
+R3:10:1 280 K: -32.7243 ± 0.0905 kJ/mol a molecule at 280.0 K; 0.770 g/cm³ inside; 0 past the ends
+R3:10:1 250 K: -34.9297 ± 0.1062 kJ/mol a molecule at 249.2 K; 0.782 g/cm³ inside; 0 past the ends
+R3:10:1: 6000 steps of 5 fs, 195.37 ms of processor a step

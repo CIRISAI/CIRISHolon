@@ -68,8 +68,9 @@ read on the thirds by second order alone, formed with no word of the arms and no
 
 ## The walks
 
-This file holds no walk of ice or of the liquid under the record. The gate's own walks are read for their heats, their
-way back and their cost alone. The walks of ice and of the liquid are owed.
+Ice and the liquid walked under this record stand beside real water in `engine/kernel/FINAL_WALKS_RESULTS.md`, 68
+walks. No number of them is in this file. The gate's own walks are read for their heats, their way back and their cost
+alone.
 
 ## The tests
 
@@ -146,11 +147,12 @@ stands there too, `water_runs/own/trial31/LAW9.md`.
 - **Everything past three waters but the field's answer.** Four waters and more hold each other by the charges and by
   what they bend alone: one seat a water that bends, after two rounds.
 
-No size of the three stands in this file.
+No size of the three stands in this file. `FINAL_WALKS_RESULTS.md` tells what of them is read on trial.
 
 ## Not claimed
 
-- A density, an energy or a pressure of a walk under this law: no walk past 22 ps of 120 waters is made here.
+- A density, an energy or a pressure of a walk under this law. They stand in `FINAL_WALKS_RESULTS.md`, and no walk
+  past 22 ps of 120 waters is made here.
 - A row of ice: the pairs and the triples are law 7's rows, drawn from the liquid, steam and the wall.
 - That the 9,586 fresh triples judge the arms' word or the word past second order. They are second order's.
 

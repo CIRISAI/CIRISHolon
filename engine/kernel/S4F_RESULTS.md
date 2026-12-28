@@ -138,7 +138,8 @@ stand in `s4f_runs/slabs4f.json`.
 ## What is not done
 
 - One line for each phase, and a cause for the 0.066 kJ/mol that one line leaves between the two levels.
-- A walk of ice and of the liquid on the final law, whose rows hold these words. Law 7's rows hold S4r's.
+- What these words alone do to a walk. The final law's rows hold them with its other words, and its walks of ice and
+  of the liquid stand in `FINAL_WALKS_RESULTS.md`. Law 7's rows hold S4r's.
 - What stands past second order in a triple. S5a forms it apart, as a word of its own.
 - S4s's 3,792 solves of longer arms are taken as they stand, at S4m's lengths of the arms.
 - The hosts' own lines have no planted fault: every fault is in the module's text.

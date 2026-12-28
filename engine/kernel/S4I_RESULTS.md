@@ -163,5 +163,6 @@ bond, and `water_1of1.jsonl` the lone water.
 ## What is not claimed
 
 The inner part past this space and past second order, up to 4% of itself on trial. The light past its first order, and
-what the speeds of two electrons do to each other. A triple's word. The electrons' lag behind the nuclei. A walk of a
-law with the word in it: the density's reading is first order on places that law 7 walked.
+what the speeds of two electrons do to each other. A triple's word. The electrons' lag behind the nuclei. What the
+word alone does to a walk: the density's reading is first order on places that law 7 walked. The final law holds the
+word with its others, and its walks stand in `FINAL_WALKS_RESULTS.md`.

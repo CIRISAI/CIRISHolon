@@ -1848,8 +1848,14 @@ formed on, are missed by no more than 1.19 of what the folds leave out. One test
 whole runs of three miss its bar of 1.05, at 1.056 and 1.065, and the third reads 1.025. The stopwatch scatters by the
 bar's whole margin when a module is set beside itself, and by the means of readings in turn a step costs 3.0 ± 1.6%
 more on one machine and 1.6 ± 0.4% more on another. The bar is not moved. The other 16 tests are green, and 26 of 26
-planted faults are caught. The record's digest is `0xaa5b41eeeec36cc5`. No walk of ice or of the liquid on it is in
-the tree. **Owed**: those walks, and what a wider space adds to the far third.
+planted faults are caught. The record's digest is `0xaa5b41eeeec36cc5`. **Owed**: what a wider space adds to the far
+third.
+The final law's walks stand beside real water in `engine/kernel/FINAL_WALKS_RESULTS.md`: 68, made on cloud machines,
+with no number of real water in the law or a walk. In slabs of 1,200 waters the liquid is 0.6 ± 0.1% too dense at 360
+K, 1.0 ± 0.2% at 300 K and 1.9 ± 0.2% at 280 K, and no densest place shows down to 260 K. Ice at 240 K with no faces
+reads 0.9149 ± 0.0008 g/cm³, 0.7% too light, where law 7's is 2.8% and the trial's 1.6%. The heat of leaving the
+liquid is 1.2% low at 300 K, and its heat capacity 5%. The nearest oxygens stand at 2.810 Å beside 2.80 ± 0.01. No
+gate of the tree reads these walks.
 Under law 7 the kernel foretells how heavy water differs from ordinary water (`engine/kernel/HEAVY_RESULTS.md`). The
 hydrogen's mass is turned to the deuteron's, 2 by the hadron's count, and no measured number of heavy water enters a
 program. Two lone molecules hold each other 1240.7 ± 1.0 cm⁻¹ deep, where 1244 ± 10 is measured. Heavy steam at 300 K

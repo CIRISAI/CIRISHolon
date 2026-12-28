@@ -14,6 +14,10 @@ FOLDER="${1:?a folder}"; LAW="${2:?a law}"; EDITION="${3:?an edition}"; SCALE="$
 PASS="water_runs/sheet/$FOLDER"
 mkdir -p "$PASS"
 node law5e.mjs folder "$PASS" "$LAW" "$EDITION" "$SCALE"
+# law 7's folder of free energies stands first: the units L:<phase>:<T>:7 lie at its side, the melting reads its units F
+if [ "$FOLDER" != root7 ] && [ ! -e water_runs/sheet/root7/R1.json ]; then
+  echo "begin.sh: water_runs/sheet/root7 is not laid: FREES=1 bash water_runs/sheet/begin.sh root7 water_runs/sheet/kernel_row5e.wasm $EDITION"; exit 1
+fi
 [ -e "$PASS/clock.json" ] || cp water_runs/sheet/clock.json "$PASS/clock.json"
 [ -e "$PASS/R1.json" ] || nice -n 19 node row5e.mjs lay --out "$PASS" --scale "$SCALE"
 node row5e.mjs list --out "$PASS" --scale "$SCALE" ${FREES:+--frees} > "$PASS/pass.list.new"

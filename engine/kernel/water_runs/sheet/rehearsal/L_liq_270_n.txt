@@ -1,0 +1,2 @@
+L:liq:270:n: 600 molecules of the liquid in a bath of 270 K under the folder's law: the other law less the walk's own 0.6279 ± 0.0236 kJ/mol a molecule; four neighbours 0.889
+L:liq:270:n: 2000 steps of 5 fs, 76.55 ms of processor a step

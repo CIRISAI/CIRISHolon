@@ -151,3 +151,6 @@ the inner electrons hold; the molecule's own stretch in a pair; anything of argo
 5. **The law's wall** (B6): coming in along a line, `u` has no end from the first place where it is over 40 kJ/mol, the
    most that a place may have, or where it turns down again from over 10. **The mass** of an N2 is 28 u, the count of
    its words.
+6. **Five machines solved the places**: 134 on machine 55, the ten of part 2 first, and 50, 50, 49 and 49 on machines
+   39, 40, 41 and 45, four at a time on each. Every line stands in `s4a_runs/`. `run4a.mjs read` is new and says what
+   the lines hold. A6's test holds the far places to 1e-3 kJ/mol as well, a bar that the brief did not have.

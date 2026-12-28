@@ -1,0 +1,4 @@
+1200 waters, law 7 on law10.wasm, spread, 50 K, side 22.18, 5.0 fs, coins, seed 7543, widths 0.002972 0.0321613 0.0129739 0.0171052, four baths held over 1 ps, the baths' noise 10 and 40 a ps, the gap every 20 steps, the density by its cells, beside law10far.wasm
+   2.5 ps  0.9512 g/cm3  -53.268 kJ/mol  52.0 K  places at 50.0 K  heats 52.1 56.6 52.5 55.8 K  gap 8.4472 kJ/mol  widths 0.0545 0.1793 0.1139 0.1308  springs 3.6147 kJ/mol  push 261 MPa  other 0.0365 kJ/mol  135 s
+   5.0 ps  0.9368 g/cm3  -53.381 kJ/mol  48.7 K  places at 46.9 K  heats 50.0 50.6 50.2 50.3 K  gap 8.3138 kJ/mol  widths 0.0545 0.1793 0.1139 0.1308  springs 3.6147 kJ/mol  push 137 MPa  other 0.0353 kJ/mol  206 s
+   7.5 ps  0.9307 g/cm3  -53.402 kJ/mol  48.6 K  places at 46.8 K  heats 50.0 49.9 49.8 50.0 K  gap 8.2155 kJ/mol  widths 0.0545 0.1793 0.1139 0.1308  springs 3.6147 kJ/mol  push 83 MPa  other 0.0347 kJ/mol  274 s

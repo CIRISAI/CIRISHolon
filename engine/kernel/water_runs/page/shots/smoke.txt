@@ -27,7 +27,7 @@ ok    every face held at 305 K under 12,000 atm, 40 s: the engine names a cell o
 ok    under 12,000 atm: the kernel's five ledgers read 0, 0, 0, 0, 0, 100.00% of the water is kept, 0 reads left the sheet and 0 amounts were refused
 ok    the floor held at 640 K, 60 s: the engine names a cell of air over the water (a cell with no water in it; the water under it is at 363.5 K, and 70 of every 100 molecules of that air are water vapour)
 ok    at 80 s it names a cell of steam (389.0 K, 1.71 atm, 1.003 kg/m3, 100% of the cell's room)
-ok    the top face at 213 K, then from 120 s the floor at 640 K: the kernel's digest at 30, 60, 90, 120, 150, 180 and 210 s is the referee's pin of freeze9 at each (the last is 91a0ba36fabc8a17; 46 pictures went out on the way)
+ok    the top face at 213 K, then from 120 s the floor at 640 K: the kernel's digest at 30, 60, 90, 120, 150, 180 and 210 s is the referee's pin of freeze9 at each (the last is 91a0ba36fabc8a17; 42 pictures went out on the way)
 ok    the floor at 640 K: the kernel's digest at 90, 120 and 150 s is the referee's pin of boil9 at each (the last is c724cc586aae811c)
 ok    over a run that moves the pressure, the tilt, the gravity, the faces and the cube, with a fresh pool on the way, the engine made 3,759 calls that change the water; the same calls on a fresh module give the same digest (9101be50930bf895, and 9101be50930bf895): the engine changes the water by those calls alone
 ok    the triple point's scene by its steps: the top face made 15.7% of the water ice by 11 s (the step waits for 15%); 60 s after every face went to 273.16 K under 0.006 atm, 11.7% is ice (over half of what was made), and ice, water and steam are together in 97 cells, at 272.99 K to 274.18 K

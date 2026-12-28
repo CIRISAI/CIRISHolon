@@ -1,8 +1,8 @@
 // The rows of law 8 (briefs/EIGHT.md): map5a.bin, the solved pairs and triples as rigid bodies and their words, and
 // map5a.json, the molecule's head, its masses, the draws and the digests. A fork of map5s.mjs: a pair's row has six
-// words and a triple's five, a file of words is bound to the rows' bodies, and a draw says what its twins'
+// words and a triple's six, a file of words is bound to the rows' bodies, and a draw says what its twins'
 // logarithm is read of.
-// usage: node map5a.mjs --start map5s.json      a first file: law 7's rows, `inner`, `lag`, `past` at 0.0
+// usage: node map5a.mjs --start map5s.json      a first file: law 7's rows, `inner`, `lag`, `past` at 0.0, no `far`
 //        node map5a.mjs --add FILE [--add FILE]...   solved rows join, a draw a file
 //        node map5a.mjs --form                  the forming on kernel_s5a.wasm, and what it reads
 //        node map5a.mjs --lay                   the same, src_s5a/9n_numbers5.wat and the head's C6 and C9
@@ -11,7 +11,7 @@
 //        node map5a.mjs --arms FILE             every row's word of the arms, and the head's charge and bendings
 //        node map5a.mjs --inner FILE            every pair's word of the inner electrons
 //        node map5a.mjs --lag FILE [--mass H,O] every pair's lag, of its two parts and the head's masses, u
-//        node map5a.mjs --past FILE             every triple's word past second order less C9's third
+//        node map5a.mjs --past FILE             every triple's word past second order, and the deep rows' far
 //   --arms, --inner, --lag and --past are laid in any order, together or apart, and laid again
 //   --file map5a.json   the rows' file, beside this one where none is named; the .bin stands beside the .json
 //   --out FILE          where a call writes, the rows' file itself where none is named
@@ -28,7 +28,7 @@
 //           two energies is a molecule's energy of it. 0 where the row is no part of a draw
 //   solve   of a pair, what S4b solves less the two waters alone; limit, what the space's limit adds; step, CCSD(T)'s
 //           step in the wider space; arms, what the arms answer. A part that is not solved is 0. A pair's `inner`
-//           and `lag` join at 0.0, and their files lay them, as a triple's `past` does
+//           and `lag` join at 0.0, and their files lay them, as a triple's `past` and `far` are laid
 //   third   of a triple, its third by second order in the three's own functions; arms, what the arms answer; wide,
 //           the wider space's shift of it, null for none; deep, what stands past second order, null for none
 //   x       O, H, H of each water. A water is the head's rigid one within 2e-6 bohr, or the row is refused
@@ -41,8 +41,8 @@
 //
 // map5a.bin is little-endian, the pairs first and then the triples. A row is, in 32-bit floats, for each water past
 // the first its oxygen's place and its turning (w, x, y, z), w >= 0, in the first water's frame; its words, six of a
-// pair and five of a triple; what a molecule meets; and one u32, four times the draw's number in its kind and the
-// flag. A pair is 60 bytes and a triple 84. The first water's frame has its oxygen at 0, x from its second hydrogen
+// pair and six of a triple; what a molecule meets; and one u32, four times the draw's number in its kind and the
+// flag. A pair is 60 bytes and a triple 88. The first water's frame has its oxygen at 0, x from its second hydrogen
 // to its first, z to the middle of the two and y = z cross x. A place is read back by add, mul and div alone, so its
 // bits are one on every machine.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -53,10 +53,12 @@ import { fileURLToPath } from 'node:url';
 const me = fileURLToPath(import.meta.url), here = dirname(me);
 export const KJ = 2625.499639479163, KINDS = ['pairs', 'thirds'], DRAWS = 32, ROOM = 2048, ROW_BYTES = 256;
 export const WORDS = { pairs: ['solve', 'limit', 'step', 'arms', 'inner', 'lag'], thirds: ['third', 'arms', 'wide',
-  'deep', 'past'] };
-export const WATERS = { pairs: 2, thirds: 3 }, BYTES = { pairs: 60, thirds: 84 }, OPEN = new Set(['wide', 'deep']);
+  'deep', 'past', 'far'] };
+export const WATERS = { pairs: 2, thirds: 3 }, BYTES = { pairs: 60, thirds: 88 };
+const OPEN = new Set(['wide', 'deep', 'far']);
 const LINE = 6, OFF = 2e-6;   // the words of an --add line before its coordinates; bohr
-const BODY = { pairs: 28, thirds: 56 }, RULED = { pairs: [0.0, 0.0], thirds: [0.0] };   // the words that files lay
+const BODY = { pairs: 28, thirds: 56 };
+const RULED = { pairs: [0.0, 0.0], thirds: [0.0, null] };   // the words that files lay
 export const MASS = { H: 1.00782503223, O: 15.9949146196 }, OF = ['centers', 'oxygens'];   // u, declared
 const need = (ok, what) => { if (!ok) throw new Error(what); };
 const sha = (b) => createHash('sha256').update(b).digest('hex');
@@ -214,8 +216,8 @@ export function writeRows(to, file) {
     bytes: b.length, sha256: sha(b), bound: boundOf(file), words, digests, left }, null, 1)}\n`);
 }
 // Law 7's rows as a file of this form (B3): a row's bytes as they stand, a pair's with 0.0 for `inner` and `lag`
-// after its four words, a triple's with 0.0 for `past` after its four. The draws, the head, the source and what the
-// folds left out are law 7's
+// after its four words, a triple's with 0.0 for `past` and none for `far`. The draws, the head, the source and
+// what the folds left out are law 7's
 export async function started(from) {
   const old = await import('./map5s.mjs'), was = old.readRows(from), { json } = was, n = was.counts.pairs;
   need(was.rows.pairs.length === 52 * n, `${basename(from)} is no file of law 7's rows`);
@@ -230,7 +232,8 @@ export async function started(from) {
   for (let i = 0; i < m; i++) {
     const row = old3.subarray(80 * i, 80 * (i + 1)), at = BYTES.thirds * i;
     thirds.set(row.subarray(0, 72), at);
-    thirds.set(row.subarray(72), at + 76);
+    thirds.set(PURE, at + 76);
+    thirds.set(row.subarray(72), at + 80);
   }
   Object.assign(file, { rows: { pairs, thirds }, counts: { ...was.counts } });
   Object.assign(file.json, { draws: json.draws.map((d) => ({ ...d })), left: json.left });
@@ -264,7 +267,8 @@ export function sharesOf(file, which) {
 // The rooms of a stream as bytes (B9), each { n, bytes }: 2,048 rows at the most, and no twin over two of them. A row
 // is its coordinates, bohr, from @0; its line @216 and its second word @224, hartree; what a molecule meets @232; the
 // draw @240 and the flag @244, i32, 4 more where the second word stands; the logarithm of its draw's spreads @248.
-// `some` names the rows, all where it is absent
+// `some` names the rows, all where it is absent. The deep triples' line, which C9 is formed of, is the far third that
+// a file of --past gives them, and what is solved past second order where no file gave one
 export function roomsOf(file, stream, some = null) {
   const which = whichOf(stream), shares = sharesOf(file, which), rooms = [[]];
   for (const i of some ?? Array.from({ length: file.counts[which] }, (_, q) => q)) {
@@ -278,7 +282,7 @@ export function roomsOf(file, stream, some = null) {
     room.forEach((p, q) => {
       const o = ROW_BYTES * q, { ln, share } = shares[p.draw], twin = p.flag && stream !== 'deep';
       p.c.forEach((x, k) => d.setFloat64(o + (8 * k), x, true));
-      const line = stream === 'deep' ? p.deep : which === 'pairs'
+      const line = stream === 'deep' ? p.far ?? p.deep : which === 'pairs'
         ? ((((p.solve + p.limit) + p.step) + p.arms) + p.inner) + p.lag : (p.third + p.arms) + p.past;
       const wide = which === 'thirds' && p.wide !== null;
       d.setFloat64(o + 216, line / KJ, true); d.setFloat64(o + 224, wide ? p.wide / KJ : 0.0, true);
@@ -431,7 +435,9 @@ function middleOf(head, { c }, w) {
 //   --inner  { "rows", "by", "pairs": [kJ/mol a row] }
 //   --lag    { "rows", "by", "pairs": [[h, o] a row] }, kJ/mol times u: the hydrogens' sum and the oxygens' sum of
 //              <dPsi/dX|dPsi/dX>/2 of a pair less its two waters. The head's masses make the word of them
-//   --past   { "rows", "by", "thirds": [kJ/mol a row] }: what stands past second order less C9's third (past5a.mjs)
+//   --past   { "rows", "by", "thirds": [kJ/mol a row], "deep": [[row, kJ/mol], ...] }: what stands past second order
+//              less C9's third, and C9's third of every row that has a solve past second order (past5a.mjs). With no
+//              `deep` those rows give C9 by their solves
 function bounden(file, rows) {
   const its = boundOf(file);
   need(rows === its, `the words are of the rows ${String(rows).slice(0, 16)}, and the file's are `
@@ -480,11 +486,21 @@ export function lagged(file, { rows, by, pairs }) {
   file.json.words = { ...file.json.words, lag: by ?? null };
   digested(file, 'lag', pairs);
 }
-export function passed(file, { rows, by, thirds }) {
+export function passed(file, { rows, by, thirds, deep = null }) {
   bounden(file, rows);
+  const n = file.counts.thirds, far = Array(n).fill(null), k = BODY.thirds + (4 * WORDS.thirds.indexOf('far'));
+  for (const [i, x] of deep ?? []) {
+    need(i in far && far[i] === null && Number.isFinite(x), `the far third of triple ${i} is none, or twice there`);
+    far[i] = x;
+  }
+  const its = (i) => rowOf(file, 'thirds', i).deep !== null, off = deep ? far.findIndex((x, i) => (x !== null)
+    !== its(i)) : -1;
+  need(off < 0, `triple ${off} has a far third with no solve past second order, or the solve with no far third`);
   worded(file, 'thirds', 'past', thirds);
+  far.forEach((x, i) => file.rows.thirds.set(x === null ? PURE : new Uint8Array(Float32Array.of(x).buffer),
+    (BYTES.thirds * i) + k));
   file.json.words = { ...file.json.words, past: by ?? null };
-  digested(file, 'past', thirds);
+  digested(file, 'past', [thirds, deep]);
 }
 const LAYS = { '--arms': armed, '--inner': innered, '--lag': lagged, '--past': passed };
 

@@ -1,6 +1,6 @@
-// The planted faults of the final law's tier (briefs/EIGHT.md, parts 5 and 8), twenty-four: the text, 1; the old
+// The planted faults of the final law's tier (briefs/EIGHT.md, parts 5 and 8), twenty-six: the text, 1; the old
 // file, 2; a word alone, 2; the words' rows, 2; the mass, 1; a draw by name, 3; the words' hosts, 2; the line, 1;
-// the slabs, 1; past second order, 3; the wall, 1; the fresh triples, 1; the walk, 4.
+// the slabs, 1; past second order, 5; the wall, 1; the fresh triples, 1; the walk, 4.
 // A fault is an edit of the map's host, of the words' host, of the fragment of numbers that L0 stages, or of the
 // spread's fragment, and one is a flag of the gate's own. Each text of an edit has one match. The edited host is
 // written beside its own under a name of its own, the edited fragment is built into a module, and gate5a.mjs is run
@@ -72,8 +72,11 @@ const PLANTS = [
   ['past_out_of_the_line', 'the word past second order left out of the line', HOST, LINE,
     LINE.replace('(p.third + p.arms) + p.past', 'p.third + p.arms')],
   ['past_on_other_rows', 'the word past second order laid on the rows of another map', HOST,
-    'export function passed(file, { rows, by, thirds }) {\n  bounden(file, rows);',
-    'export function passed(file, { rows, by, thirds }) {'],
+    'export function passed(file, { rows, by, thirds, deep = null }) {\n  bounden(file, rows);',
+    'export function passed(file, { rows, by, thirds, deep = null }) {'],
+  ['c9_as_it_was', 'C9 left as it was', HOST, 'p.far ?? p.deep', 'p.deep'],
+  ['no_own_third', 'the field\'s own third left out of the word', PAST,
+    '(i + 1) * N), b, K + 1)', '(i + 1) * N), b, K)'],
   ['a_half_counted_once', 'a column\'s two halves counted once', PAST, '(u[k][m] * v[k][n]) + (u[k][n] * v[k][m])',
     'u[k][m] * v[k][n]'],
   // the law formed: rows left out
@@ -93,7 +96,8 @@ const PLANTS = [
 // the test that the brief names for a fault of part 8
 const NAMED = { one_numbers_last_digit: 'L0', lag_past_its_solves: 'L3', oxygens_mass_at_one: 'L3',
   slope_by_the_energys_weight: 'L4', strained_along_two: 'L9', past_out_of_the_line: 'L12', past_on_other_rows: 'L5',
-  a_half_counted_once: 'L12', wall_left_out: 'L10', far_triples_left_out: 'L11',
+  a_half_counted_once: 'L12', c9_as_it_was: 'L12', no_own_third: 'L12',
+  wall_left_out: 'L10', far_triples_left_out: 'L11',
   no_moment: 'W1', turned_back_short: 'W2', one_bath: 'W3', one_steer: 'W3' };
 const run = (cmd, args) => new Promise((done) => {
   execFile(cmd, args, { encoding: 'utf8', cwd: here, timeout: 900000, maxBuffer: 1 << 26 }, (err, out, e2) => {

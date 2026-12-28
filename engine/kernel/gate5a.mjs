@@ -91,11 +91,11 @@ const rows7 = () => {
 
 // ---- this file's own readings of a file of rows -------------------------------------------------------------------
 // a pair's row is 60 bytes: 28 of its body, six words, what a molecule meets, the draw and the flag; a triple's
-// 84: 56, five words and the same two
-const PAIR = 60, THIRD = 84, WORD = { solve: 28, limit: 32, step: 36, arms: 40, inner: 44, lag: 48 };
+// 88: 56, six words and the same two
+const PAIR = 60, THIRD = 88, WORD = { solve: 28, limit: 32, step: 36, arms: 40, inner: 44, lag: 48 };
 const pairWord = (file, i, w) => new DataView(file.rows.pairs.buffer, file.rows.pairs.byteOffset)
   .getFloat32((PAIR * i) + WORD[w], true);
-const THIRDS = { third: 56, arms: 60, wide: 64, deep: 68, past: 72 };
+const THIRDS = { third: 56, arms: 60, wide: 64, deep: 68, past: 72, far: 76 };
 const thirdWord = (file, i, w) => new DataView(file.rows.thirds.buffer, file.rows.thirds.byteOffset)
   .getFloat32((THIRD * i) + THIRDS[w], true);
 function bindingOf(file) {
@@ -119,7 +119,9 @@ function wordsFor(file, seed) {
   inner: { rows, by: 'the gate\'s inner', pairs: some(n.pairs, () => 0.2 * (draw.u() - 0.5)) },
   lag: { rows, by: 'the gate\'s lag', pairs: some(n.pairs, () => [0.3 * (draw.u() - 0.5), 0.5 * (draw.u()
     - 0.5)]) },
-  past: { rows, by: 'the gate\'s past', thirds: some(n.thirds, () => 0.05 * (draw.u() - 0.5)) } };
+  past: { rows, by: 'the gate\'s past', thirds: some(n.thirds, () => 0.05 * (draw.u() - 0.5)),
+    deep: some(n.thirds, (_, i) => i).filter((i) => !Number.isNaN(thirdWord(file, i, 'deep'))).map((i) => [i,
+      0.01 * draw.u()]) } };
 }
 const LAYS = { arms: 'armed', inner: 'innered', lag: 'lagged', past: 'passed' };
 const written = (file, name) => {
@@ -176,11 +178,11 @@ await test('L0', () => {
 // ---- L1: the old file ---------------------------------------------------------------------------------------------
 await test('L1', () => {
   const file = rows7(), old = M7.readRows(join(here, 'map5s.json'));
-  // a triple's 80 bytes stand, with 0.0 for `past` before what a molecule meets
+  // a triple's 80 bytes stand, with 0.0 for `past` and no `far` before what a molecule meets
   const triples = Array.from({ length: old.counts.thirds }, (_, i) => i).every((i) => same(file.rows.thirds.subarray(
     THIRD * i, (THIRD * i) + 72), old.rows.thirds.subarray(80 * i, (80 * i) + 72)) && Object.is(thirdWord(file, i,
-    'past'), 0) && same(file.rows.thirds.subarray((THIRD * i) + 76, THIRD * (i + 1)), old.rows.thirds.subarray(
-    (80 * i) + 72, 80 * (i + 1))));
+    'past'), 0) && Number.isNaN(thirdWord(file, i, 'far')) && same(file.rows.thirds.subarray(
+    (THIRD * i) + 80, THIRD * (i + 1)), old.rows.thirds.subarray((80 * i) + 72, 80 * (i + 1))));
   want('L1', file.counts.pairs === old.counts.pairs && file.rows.pairs.length === PAIR * old.counts.pairs
     && triples, 'the rows of --start are not law 7\'s in number or in the triples');
   // every room of every stream, and every pair's line by this file's own sum of law 7's four words
@@ -383,8 +385,8 @@ await test('L5', () => {
   const third = Object.values(THIRDS).map((o) => poke('thirds', (THIRD * 99) + o));
   want('L5', [...quiet, ...third].every(([a, b]) => a === mine && b === mine), 'a word moves the binding');
   const loud = [poke('pairs', PAIR * 77), poke('pairs', (PAIR * 77) + 27), poke('pairs', (PAIR * 77) + 52),
-    poke('pairs', (PAIR * 77) + 56), poke('thirds', THIRD * 99), poke('thirds', (THIRD * 99) + 76),
-    poke('thirds', (THIRD * 99) + 80)];
+    poke('pairs', (PAIR * 77) + 56), poke('thirds', THIRD * 99), poke('thirds', (THIRD * 99) + 80),
+    poke('thirds', (THIRD * 99) + 84)];
   want('L5', loud.every(([a, b]) => a !== mine && a === b), 'a place, a count of meets, a draw or a flag does not '
     + 'move the binding as this file\'s own digest moves');
   // a file of other rows, and one of another count, are refused and leave the rows as they stand
@@ -401,7 +403,8 @@ await test('L5', () => {
     no(k, { ...w[k], [which]: w[k][which].slice(1) });
   }
   no('arms', { ...w.arms, thirds: w.arms.thirds.slice(1) });
-  want('L5', refused === 10, `${refused} of 10 files of other rows or of another count are refused`);
+  no('past', { ...w.past, deep: w.past.deep.slice(1) });
+  want('L5', refused === 11, `${refused} of 11 files of other rows or of another count are refused`);
   // the four files in every order, and laid again, give one file
   const every = (v) => (v.length < 2 ? [v] : v.flatMap((x) => every(v.filter((y) => y !== x)).map((r) => [x, ...r])));
   const orders = every(Object.keys(LAYS)), outs = orders.map((order, k) => {
@@ -424,12 +427,12 @@ await test('L5', () => {
   const kept = [0, 1, 7836].every((i) => d(i, 'arms') === Math.fround(w.arms.pairs[i]) && d(i, 'inner')
     === Math.fround(w.inner.pairs[i]) && thirdWord(laid, i, 'past') === Math.fround(w.past.thirds[i]));
   const names = Object.entries({ arms: [w.arms.head.q, w.arms.head.bend, w.arms.pairs, w.arms.thirds],
-    inner: w.inner.pairs, lag: w.lag.pairs, past: w.past.thirds }).every(([k, v]) => laid.json.digests[k]
-    === sha(JSON.stringify(v)));
+    inner: w.inner.pairs, lag: w.lag.pairs, past: [w.past.thirds, w.past.deep] }).every(([k, v]) =>
+    laid.json.digests[k] === sha(JSON.stringify(v)));
   const who = ['inner', 'lag', 'past'].every((k) => laid.json.words[k] === `the gate's ${k}`);
   want('L5', kept && names && who && laid.head.q === 0.55, 'a laid word, the charge, a file\'s digest or the name of '
     + 'who read a word is not the file\'s');
-  read('L5', `the binding ${mine.slice(0, 16)} is this file's own digest; 11 words leave it and 7 places, counts, `
+  read('L5', `the binding ${mine.slice(0, 16)} is this file's own digest; 12 words leave it and 7 places, counts, `
     + `draws and flags move it; ${refused} files of other rows or counts refused; the four `
     + `files in ${orders.length} orders, `
     + 'laid again and laid by the host\'s calls, give one file by bits');
@@ -639,11 +642,15 @@ await test('L12', async () => {
   const P = await import(pathToFileURL(pastPath).href), file = M.readRows(join(here, 'map5a.json')), told = [];
   const n = file.counts.thirds, word = json(runs('past.json')), to = join(tmp, 'past.json');
   // the word again from the committed solves by the host's own call
-  done(run(process.execPath, [pastPath, to]), 'past5a.mjs');
+  done(run(process.execPath, [pastPath, to, '--wide', readFileSync(join(here, 'past_runs', 'wide'), 'utf8').trim()]),
+    'past5a.mjs');
   const again = json(to), far = Math.max(...again.thirds.map((x, i) => Math.abs(x - word.thirds[i])));
   want('L12', again.solves === word.solves && again.thirds.length === n && far <= 1e-9, `the word formed again from `
     + `${again.solves} solves stands ${sci(far)} kJ/mol from s5a_runs/past.json's of ${word.solves}`);
-  told.push(`the word formed again from ${again.solves} solves within ${sci(far)} kJ/mol`);
+  const deep = again.deep.every(([i, x], q) => i === word.deep[q][0] && Math.abs(x - word.deep[q][1]) <= 1e-9);
+  want('L12', deep && again.deep.length === word.deep.length, 'the deep rows\' far thirds formed again are others');
+  told.push(`the word and ${word.deep.length} far thirds formed again from ${again.solves} solves within ${sci(far)} `
+    + `kJ/mol, the field's own third at ${word.field.toFixed(4)} of law 7's`);
   // the columns under law 8's own C are law 8's near third of a triple less its pairs', where all are under 12 bohr
   const law = S.lawOf(formedLaw(file)), free = { ...law, D: law.D.map((d) => d.map(() => 0.0)) };
   let most = 0.0, size = 0.0, count = 0;
@@ -651,7 +658,7 @@ await test('L12', async () => {
     const c = Array.from(M.rowOf(file, 'thirds', i).c);
     if ([[0, 3], [0, 6], [3, 6]].some(([a, b]) => apartOf(c, a, b) >= 12.0 * BOHR)) continue;
     const mine = KJ * S.nearOf(free, c, { every: true });
-    const its = sum(Array.from(P.columns(law, c), (x, q) => {
+    const its = sum(Array.from(P.columns(law, c).subarray(0, S.PLACES.length), (x, q) => {
       const [k, a, b] = S.PLACES[q], m = Math.round(Math.sqrt(law.C[k].length));
       return x * law.C[k][(a * m) + b]; }));
     most = Math.max(most, Math.abs(mine - its)); size = Math.max(size, Math.abs(mine)); count++;
@@ -672,6 +679,16 @@ await test('L12', async () => {
       !== ((f(i, 'third') + f(i, 'arms')) + f(i, 'past')) / KJ;
   }
   want('L12', off === 0, `${off} triples do not hold the word, or not in their line`);
+  // C9 is law 7's at the word's strength, by the deep rows' own places and no other row's
+  const seven7 = S.lawOf(G.opened(law7)).c9, its9 = law.c9 / (word.c9 * seven7), held = new Map(word.deep);
+  for (let i = 0; i < n; i++) {
+    off += held.has(i) !== !Number.isNaN(f(i, 'deep')) || !Object.is(f(i, 'far'), Math.fround(held.get(i)));
+  }
+  want('L12', off === 0, `${off} rows hold another far third than the word's`);
+  want('L12', Math.abs(its9 - 1.0) <= 1e-6, `C9 is ${law.c9.toFixed(3)}, and the word asks for ${(word.c9
+    * seven7).toFixed(3)} hartree bohr^9`);
+  told.push(`C9 is ${law.c9.toFixed(3)} hartree bohr^9, ${word.c9.toFixed(4)} of law 7's within ${sci(Math.abs(its9
+    - 1.0))}`);
   M.passed(file, { rows: bindingOf(file), by: 'none', thirds: Array(n).fill(0.0) });
   linesOf().forEach((x, i) => { off += x !== (f(i, 'third') + f(i, 'arms')) / KJ; });
   want('L12', off === 0, `with zeros laid ${off} lines are not the ones without the word`);

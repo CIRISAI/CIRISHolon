@@ -182,8 +182,9 @@ export function laid(file, which, { name, twins = 0, ln = 0.0, of = OF[0] }, lin
 }
 const WHAT = 'the rows that law 8 is formed of (briefs/EIGHT.md), which map5a.bin holds: solved pairs and triples of '
   + 'one rigid water. The head is in bohr, e and hartree, and its masses in u. A draw is its name, its kind, how '
-  + 'many twins it drew, the logarithm of its two spreads, how many of its rows stand and the SHA-256 of its lines as '
-  + 'they were handed in. `bound` is the SHA-256 of the rows without their words, which a file of words names. '
+  + 'many twins it drew, the logarithm of its two spreads, how many of its rows stand and the SHA-256 of its lines '
+  + 'as they were handed in. `bound` is the SHA-256 of the rows without their words, which a file of words '
+  + 'names. '
   + '`words` says who read the inner word and the lag. `left` is what the forming\'s folds leave out, kJ/mol a shell';
 export const empty = (head, source, by) => ({ head: { ...head, mass: { ...(head.mass ?? MASS) } },
   rows: { pairs: new Uint8Array(0), thirds: new Uint8Array(0) }, counts: { pairs: 0, thirds: 0 },
@@ -371,7 +372,7 @@ export function wrongs(path) {
       }
       const back = packed(file.head, p.c);
       if (typeof back === 'string') out.push(`${where}: ${back}`);
-      else if (back.some((x, k) => Math.abs(x - p.body[k]) > OFF)) out.push(`${where} is not read back`);
+      else if (!readBack(back, p.body)) out.push(`${where} is not read back`);
       if (p.flag === 1) {
         const q = i + 1 < file.counts[which] ? rowOf(file, which, i + 1) : { flag: 0 };
         // the two spreads of a twin have one turning a water, and its centers go apart by the logarithm
@@ -390,6 +391,16 @@ export function wrongs(path) {
     });
   }
   return { bad: out, again };
+}
+// A body read back is the row's: each place within 2e-6 bohr, and each turning under one of its two signs. A water
+// turned by half a turn has w at 0, and its sign is rounding's: ice's neighbours stand so
+function readBack(back, body) {
+  for (let o = 0; o < body.length; o += 7) {
+    const off = (sign) => Math.max(...[0, 1, 2, 3, 4, 5, 6].map((k) => Math.abs((k < 3 ? back[o + k]
+      : sign * back[o + k]) - body[o + k])));
+    if (!(Math.min(off(1.0), off(-1.0)) <= OFF)) return false;
+  }
+  return true;
 }
 // the center of water w of a row less the first one's, bohr, by the declared masses of its three nuclei: a draw is
 // read as it was drawn, whatever masses the head names for the lag

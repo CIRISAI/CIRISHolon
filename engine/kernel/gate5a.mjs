@@ -1,0 +1,419 @@
+// The gate of law 8's rows and its text (briefs/EIGHT.md, part 5): L0, L1, L2, L5, L6, L7 and L8.
+// usage: node gate5a.mjs [kernel_s5a.wasm] [--no-cost] [--host map5a.mjs] [--numbers FILE]
+//   the module is the first argument that is no flag
+//   --no-cost leaves L8's time unread
+//   --host names the map's host, map5a.mjs beside this file; the planted faults hand in an edited copy
+//   --numbers names the fragment of law 7's numbers that L0 stages, src_s5s/9n_numbers5.wat
+//   L0 the text         staged with law 7's numbers the build writes kernel_s5s.wasm; law 7's pins hold on the module
+//   L1 the old file     law 7's rows in the new host: its rooms, its record and its fragment by bits
+//   L2 a word alone     one pair's inner, and one pair's lag, move one line by 0.1 kJ/mol and no other byte
+//   L5 the words' rows  the binding, a file of other rows refused, three files in six orders
+//   L6 the mass         every row's lag is this file's own 32-bit number at two masses of hydrogen
+//   L7 a draw by name   forty twins of ice's bonds join, are checked, laid twice and held in the forming
+//   L8 the cost         the forming of every row beside law 7's own
+// The module's record, law 7's hosts and the kernel's own readings are used as they stand. The sums, the digests and
+// the 32-bit numbers that a test is held to are formed here. A test runs in a guard: a stop is that test's red, and
+// the tests after it still run.
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import * as G from './grow5s.mjs';
+import * as G5 from './grow5y.mjs';
+import * as M7 from './map5s.mjs';
+import * as S from './scripts5s.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url)), args = process.argv.slice(2), t0 = performance.now();
+const take = (f) => { const i = args.indexOf(f); return i < 0 ? null : args.splice(i, 2)[1]; };
+const hostPath = resolve(take('--host') ?? join(here, 'map5a.mjs'));
+const numbers = resolve(take('--numbers') ?? join(here, 'src_s5s', '9n_numbers5.wat'));
+const COST = !args.includes('--no-cost');
+const wasmPath = resolve(args.find((a) => !a.startsWith('--')) ?? join(here, 'kernel_s5a.wasm'));
+const ALL = { L0: 'the text', L1: 'the old file', L2: 'a word alone', L5: 'the words\' rows', L6: 'the mass',
+  L7: 'a draw by name', L8: 'the cost' };
+const GATES = Object.keys(ALL).filter((g) => COST || g !== 'L8'), fails = {}, reads = {};
+const want = (g, ok, msg) => { if (!ok && !(g in fails)) fails[g] = msg; return ok; };
+const read = (g, msg) => { (reads[g] ??= []).push(msg); };
+const test = async (g, body) => {
+  if (!GATES.includes(g)) return;
+  try { await body(); } catch (e) { want(g, false, `stopped: ${e.message}`); }
+};
+const sha = (b) => createHash('sha256').update(b).digest('hex'), sci = (x) => x.toExponential(1);
+const sum = (v) => v.reduce((a, b) => a + b, 0.0);
+const same = (a, b) => a.length === b.length && Buffer.compare(Buffer.from(a.buffer, a.byteOffset, a.length),
+  Buffer.from(b.buffer, b.byteOffset, b.length)) === 0;
+for (const f of [wasmPath, hostPath, numbers]) {
+  if (!existsSync(f)) { console.log(`gate5a: ${f} is absent`); process.exit(1); }
+}
+const M = await import(pathToFileURL(hostPath).href), { KJ } = M7;
+const mod = new WebAssembly.Module(readFileSync(wasmPath));
+const law7 = new WebAssembly.Module(readFileSync(join(here, 'kernel_s5s.wasm')));
+const tmp = join(here, 'build', `gate5a_${process.pid}`);
+rmSync(tmp, { recursive: true, force: true });
+mkdirSync(join(tmp, 'src_s5s'), { recursive: true });
+const run = (cmd, a) => spawnSync(cmd, a, { cwd: here, encoding: 'utf8', maxBuffer: 1 << 26 });
+const host = (...a) => run(process.execPath, [hostPath, ...a]);
+const done = (r, what) => { if (r.status !== 0) throw new Error(`${what}: ${String(r.stdout || r.stderr).trim()
+  .split('\n').pop()}`); return r.stdout; };
+const bytes = (f) => new Uint8Array(readFileSync(f)), binOf = (f) => f.replace(/\.json$/, '.bin');
+const DIGEST7 = 0x7f9d1a3a6df4f7e3n, START = join(tmp, 'map.json');
+// law 7's rows in the new form, written once by the host's own call; each test reads them anew
+let started = null;
+const rows7 = () => {
+  started ??= done(host('--start', join(here, 'map5s.json'), '--out', START), '--start');
+  return M.readRows(START);
+};
+
+// ---- this file's own readings of a file of rows -------------------------------------------------------------------
+// a pair's row is 60 bytes: 28 of its body, six words, what a molecule meets, the draw and the flag; a triple's 80
+const PAIR = 60, THIRD = 80, WORD = { solve: 28, limit: 32, step: 36, arms: 40, inner: 44, lag: 48 };
+const pairWord = (file, i, w) => new DataView(file.rows.pairs.buffer, file.rows.pairs.byteOffset)
+  .getFloat32((PAIR * i) + WORD[w], true);
+function bindingOf(file) {
+  const h = createHash('sha256'), { pairs, thirds } = file.rows;
+  for (const [b, size, body] of [[pairs, PAIR, 28], [thirds, THIRD, 56]]) {
+    for (let at = 0; at < b.length; at += size) {
+      h.update(b.subarray(at, at + body));
+      h.update(b.subarray(at + size - 8, at + size));
+    }
+  }
+  return h.digest('hex');
+}
+const roomsBytes = (host5, file, stream) => host5.roomsOf(file, stream).map((r) => r.bytes);
+const lineAt = (rooms, i) => new DataView(rooms[Math.floor(i / 2048)].buffer).getFloat64((256 * (i % 2048)) + 216,
+  true) * KJ;
+// words drawn for a file's rows: the three files that the host lays
+function wordsFor(file, seed) {
+  const draw = G5.draws(seed), n = file.counts, rows = bindingOf(file), some = (k, f) => Array.from({ length: k }, f);
+  return { arms: { rows, by: 'the gate\'s arms', head: { q: 0.55, bend: [10.0, 9.0, 9.5] },
+    pairs: some(n.pairs, () => draw.u() - 0.5), thirds: some(n.thirds, () => 0.1 * (draw.u() - 0.5)) },
+  inner: { rows, by: 'the gate\'s inner', pairs: some(n.pairs, () => 0.2 * (draw.u() - 0.5)) },
+  lag: { rows, by: 'the gate\'s lag', pairs: some(n.pairs, () => [0.3 * (draw.u() - 0.5), 0.5 * (draw.u()
+    - 0.5)]) } };
+}
+const LAYS = { arms: 'armed', inner: 'innered', lag: 'lagged' };
+const written = (file, name) => {
+  const to = join(tmp, `${name}.json`);
+  M.writeRows(to, file);
+  return [readFileSync(to), readFileSync(binOf(to))];
+};
+
+// ---- L0: the text -------------------------------------------------------------------------------------------------
+let records = 0;
+await test('L0', () => {
+  const older = run('sha256sum', ['-c', '--quiet', 'pins5s.sha256']);
+  want('L0', older.status === 0, `pins5s.sha256 does not hold: ${String(older.stdout).trim().split('\n')[0]}`);
+  // a build stages under its module's name, so each gate's two modules have names of their own
+  const dir = join(tmp, 'numbers7'), out = join(tmp, `staged7_${process.pid}.wasm`), own = join(tmp,
+    `own_${process.pid}.wasm`);
+  mkdirSync(dir);
+  writeFileSync(join(dir, '9n_numbers5.wat'), readFileSync(numbers));
+  done(run('bash', ['build_s5a.sh', out, dir]), 'build_s5a.sh on law 7\'s numbers');
+  const built = bytes(out), was = bytes(join(here, 'kernel_s5s.wasm'));
+  want('L0', same(built, was), `staged with law 7's numbers the build writes ${sha(built).slice(0, 16)}, and `
+    + `kernel_s5s.wasm is ${sha(was).slice(0, 16)}`);
+  done(run('bash', ['build_s5a.sh', own]), 'build_s5a.sh');
+  want('L0', same(bytes(own), bytes(wasmPath)), `src_s5a/ builds ${sha(bytes(own)).slice(0, 16)}, and the module is `
+    + sha(bytes(wasmPath)).slice(0, 16));
+  const pinned = run('sha256sum', ['-c', '--quiet', 'pins5a.sha256']);
+  want('L0', pinned.status === 0, `pins5a.sha256 does not hold: ${String(pinned.stdout).trim().split('\n')[0]}`);
+  read('L0', `staged with law 7's numbers the build writes kernel_s5s.wasm's ${was.length} bytes; src_s5a/ builds `
+    + 'the module; pins5s.sha256 and pins5a.sha256 hold');
+});
+for (const nm of S.NAMES) await test('L0', () => {
+  const { recs } = S.run(mod, nm, S.pins.hashes), apart = S.apart(nm, recs);
+  want('L0', apart === null, apart);
+  records += recs.length;
+});
+await test('L0', () => {
+  const its = S.formings(mod);
+  want('L0', its.apart === null, its.apart);
+  read('L0', `law 7's pins hold on the module at ${records} records of ${S.NAMES.length} scripts and `
+    + `${its.count} answers of the forming`);
+  records += its.count;
+});
+
+// ---- L1: the old file ---------------------------------------------------------------------------------------------
+await test('L1', () => {
+  const file = rows7(), old = M7.readRows(join(here, 'map5s.json'));
+  want('L1', file.counts.pairs === old.counts.pairs && file.rows.pairs.length === PAIR * old.counts.pairs
+    && same(file.rows.thirds, old.rows.thirds), 'the rows of --start are not law 7\'s in number or in the triples');
+  // every room of every stream, and every pair's line by this file's own sum of law 7's four words
+  let rooms = 0, lines = 0;
+  for (const stream of Object.keys(M7.STREAM)) {
+    const a = roomsBytes(M, file, stream), b = roomsBytes(M7, old, stream);
+    const at = a.findIndex((x, i) => !b[i] || !same(x, b[i]));
+    want('L1', a.length === b.length && at < 0, `the ${stream}' room ${at} is not law 7's`);
+    rooms += a.length;
+  }
+  const pairs = roomsBytes(M, file, 'pairs'), was = new DataView(old.rows.pairs.buffer, old.rows.pairs.byteOffset);
+  for (let i = 0; i < old.counts.pairs; i++) {
+    const f = (k) => was.getFloat32((52 * i) + 28 + (4 * k), true), mine = (((f(0) + f(1)) + f(2)) + f(3)) / KJ;
+    const its = new DataView(pairs[Math.floor(i / 2048)].buffer).getFloat64((256 * (i % 2048)) + 216, true);
+    lines += Object.is(mine, its) || (mine === 0 && its === 0);
+    want('L1', pairWord(file, i, 'inner') === 0 && pairWord(file, i, 'lag') === 0, `pair ${i} has a word by rule`);
+  }
+  want('L1', lines === old.counts.pairs, `${old.counts.pairs - lines} pairs' lines are not law 7's four words' sum`);
+  // the forming and the laying by the host's own call, on law 7's module
+  const out = done(host('--lay', '--file', START, '--out', join(tmp, 'laid.json'), '--wasm', join(here,
+    'kernel_s5s.wasm'), '--wat', join(tmp, 'src_s5s')), '--lay');
+  const digest = /the digest (0x[0-9a-f]{16})/.exec(out)?.[1];
+  want('L1', digest !== undefined && BigInt(digest) === DIGEST7, `law 7's rows form the digest ${digest}, and law `
+    + `7's is 0x${DIGEST7.toString(16)}`);
+  want('L1', same(bytes(join(tmp, 'src_s5s', '9n_numbers5.wat')), bytes(join(here, 'src_s5s', '9n_numbers5.wat'))),
+    '--lay does not write src_s5s/9n_numbers5.wat byte for byte');
+  // the committed rows form the module's own record
+  const m = S.fresh(mod), own = M.readRows(join(here, 'map5a.json'));
+  m.X.m_boot(); m.X.k_reset();
+  const before = m.u8.slice(S.SNUM5, S.SNUM5 + S.RECORD_BYTES);
+  M.formed(m, own);
+  const at = m.u8.slice(S.SNUM5, S.SNUM5 + S.RECORD_BYTES).findIndex((x, i) => x !== before[i]);
+  want('L1', at < 0, `map5a.json forms another record than the module's, first apart at byte ${at}`);
+  want('L1', own.json.bound === bindingOf(own) && own.json.sha256 === sha(bytes(join(here, 'map5a.bin'))),
+    'map5a.json does not name its rows\' digest or their binding');
+  read('L1', `law 7's ${old.counts.pairs} pairs and ${old.counts.thirds} triples in the new host: ${rooms} rooms are `
+    + `law 7's by bits, every pair's line is its four words' sum, they form the digest ${digest}, and --lay writes `
+    + `src_s5s/9n_numbers5.wat byte for byte; map5a.json's ${own.counts.pairs} pairs and ${own.counts.thirds} `
+    + 'triples form the module\'s record by bits');
+});
+
+// ---- L2: a word alone ---------------------------------------------------------------------------------------------
+await test('L2', () => {
+  const told = [];
+  for (const [word, at] of [['inner', 1234], ['lag', 7836], ['inner', 0]]) {
+    const file = rows7(), n = file.counts.pairs, rows = bindingOf(file), { H } = file.head.mass;
+    const before = { pairs: roomsBytes(M, file, 'pairs'), thirds: roomsBytes(M, file, 'thirds'),
+      bin: file.rows.pairs.slice() };
+    const v = Array.from({ length: n }, (_, i) => (i === at ? 0.1 : 0.0));
+    if (word === 'inner') M.innered(file, { rows, by: 'L2', pairs: v });
+    else M.lagged(file, { rows, by: 'L2', pairs: v.map((x) => [x * H, 0.0]) });
+    const after = roomsBytes(M, file, 'pairs'), moved = lineAt(after, at) - lineAt(before.pairs, at);
+    want('L2', Math.abs(moved - 0.1) <= 1e-6, `pair ${at}'s ${word} at 0.1 kJ/mol moves its line by ${moved}`);
+    // no other byte of a room, and no other byte of the file
+    let off = 0;
+    after.forEach((room, r) => room.forEach((x, k) => {
+      const row = (2048 * r) + Math.floor(k / 256), mine = row === at && k % 256 >= 216 && k % 256 < 224;
+      off += !mine && x !== before.pairs[r][k];
+    }));
+    const thirds = roomsBytes(M, file, 'thirds').every((x, i) => same(x, before.thirds[i]));
+    let bin = 0;
+    file.rows.pairs.forEach((x, k) => {
+      const mine = Math.floor(k / PAIR) === at && k % PAIR >= WORD[word] && k % PAIR < WORD[word] + 4;
+      bin += !mine && x !== before.bin[k];
+    });
+    want('L2', off === 0 && thirds && bin === 0, `pair ${at}'s ${word} moves ${off} other bytes of the pairs' rooms `
+      + `and ${bin} of the file${thirds ? '' : ', and the triples\' rooms'}`);
+    want('L2', Math.abs(M.lineOf('pairs', M.rowOf(file, 'pairs', at)) - lineAt(after, at)) <= 1e-9,
+      `pair ${at}'s line by lineOf is not the room's`);
+    told.push(`${word} of pair ${at} by ${sci(Math.abs(moved - 0.1))}`);
+  }
+  read('L2', `a word at 0.1 kJ/mol moves its row's line by 0.1 within, kJ/mol: ${told.join(', ')}; no other byte of `
+    + 'a room or of the file moves');
+});
+
+// ---- L5: the words' rows ------------------------------------------------------------------------------------------
+await test('L5', () => {
+  const file = rows7(), mine = bindingOf(file), w = wordsFor(file, 51);
+  want('L5', M.boundOf(file) === mine, `the binding is ${M.boundOf(file).slice(0, 16)}, this file's ${mine.slice(0,
+    16)}`);
+  // a word moves it not; a place, what a molecule meets, a draw or a flag moves it
+  const poke = (which, at) => {
+    const f = rows7();
+    f.rows[which] = f.rows[which].slice();
+    f.rows[which][at] ^= 1;
+    return [M.boundOf(f), bindingOf(f)];
+  };
+  const quiet = Object.values(WORD).map((o) => poke('pairs', (PAIR * 77) + o)), third = [56, 60, 64, 68].map((o) =>
+    poke('thirds', (THIRD * 99) + o));
+  want('L5', [...quiet, ...third].every(([a, b]) => a === mine && b === mine), 'a word moves the binding');
+  const loud = [poke('pairs', PAIR * 77), poke('pairs', (PAIR * 77) + 27), poke('pairs', (PAIR * 77) + 52),
+    poke('pairs', (PAIR * 77) + 56), poke('thirds', THIRD * 99), poke('thirds', (THIRD * 99) + 72),
+    poke('thirds', (THIRD * 99) + 76)];
+  want('L5', loud.every(([a, b]) => a !== mine && a === b), 'a place, a count of meets, a draw or a flag does not '
+    + 'move the binding as this file\'s own digest moves');
+  // a file of other rows, and one of another count, are refused and leave the rows as they stand
+  let refused = 0;
+  const no = (name, body, other = rows7()) => {
+    if (name === 'meets') { other.rows.pairs = other.rows.pairs.slice(); other.rows.pairs[(PAIR * 5) + 52] ^= 1; }
+    const was = other.rows.pairs.slice();
+    try { M[LAYS[name === 'meets' ? 'inner' : name]](other, body); } catch { refused += same(other.rows.pairs, was); }
+  };
+  no('meets', w.inner);
+  for (const k of Object.keys(LAYS)) no(k, { ...w[k], rows: sha(joinedBin(file)) });
+  for (const k of Object.keys(LAYS)) no(k, { ...w[k], pairs: w[k].pairs.slice(1) });
+  no('arms', { ...w.arms, thirds: w.arms.thirds.slice(1) });
+  want('L5', refused === 8, `${refused} of 8 files of other rows or of another count are refused`);
+  // the three files in six orders, and laid again, give one file
+  const orders = [['arms', 'inner', 'lag'], ['arms', 'lag', 'inner'], ['inner', 'arms', 'lag'], ['inner', 'lag',
+    'arms'], ['lag', 'arms', 'inner'], ['lag', 'inner', 'arms']], outs = orders.map((order, k) => {
+    const f = rows7();
+    for (const name of order) M[LAYS[name]](f, w[name]);
+    want('L5', M.boundOf(f) === mine, 'a file of words moves the binding');
+    if (k === 0) for (const name of order) M[LAYS[name]](f, w[name]);
+    return written(f, `order${k}`);
+  });
+  const one = outs.every(([j, b]) => same(j, outs[0][0]) && same(b, outs[0][1]));
+  want('L5', one, 'the three files laid in another order give another file');
+  // the host's own calls, a file each and the third order
+  for (const name of Object.keys(LAYS)) writeFileSync(join(tmp, `${name}.words`), JSON.stringify(w[name]));
+  const to = join(tmp, 'called.json'), call = (name, from) => done(host(`--${name}`, join(tmp, `${name}.words`),
+    '--file', from, '--out', to), `--${name}`);
+  call('inner', START); call('arms', to); call('lag', to); call('arms', to);
+  want('L5', same(readFileSync(to), outs[0][0]) && same(readFileSync(binOf(to)), outs[0][1]),
+    'the host\'s calls give another file than its functions');
+  const laid = M.readRows(to), d = (i, word) => pairWord(laid, i, word);
+  const kept = [0, 1, 7836].every((i) => d(i, 'arms') === Math.fround(w.arms.pairs[i]) && d(i, 'inner')
+    === Math.fround(w.inner.pairs[i]));
+  want('L5', kept && laid.head.q === 0.55 && laid.json.words.inner === 'the gate\'s inner' && laid.json.words.lag
+    === 'the gate\'s lag', 'a laid word, the charge or the name of who read a word is not the file\'s');
+  read('L5', `the binding ${mine.slice(0, 16)} is this file's own digest; 10 words leave it and 7 places, counts, `
+    + `draws and flags move it; ${refused} files of other rows or counts refused; the three files in six orders, `
+    + 'laid again and laid by the host\'s calls, give one file by bits');
+});
+function joinedBin(file) {
+  const out = new Uint8Array(file.rows.pairs.length + file.rows.thirds.length);
+  out.set(file.rows.pairs); out.set(file.rows.thirds, file.rows.pairs.length);
+  return out;
+}
+
+// ---- L6: the mass -------------------------------------------------------------------------------------------------
+await test('L6', () => {
+  const H = 1.00782503223, O = 15.9949146196, w = wordsFor(rows7(), 61).lag, told = [];
+  let halved = 0, parts = 0;
+  for (const [name, mH] of [['declared', H], ['doubled', 2.0 * H]]) {
+    const file = rows7();
+    want('L6', file.head.mass.H === H && file.head.mass.O === O && file.json.head.mass.H === H,
+      `the head names the masses ${file.head.mass.H} and ${file.head.mass.O} u`);
+    file.head.mass = { H: mH, O };
+    M.lagged(file, w);
+    let off = 0;
+    w.pairs.forEach(([h, o], i) => {
+      const mine = Math.fround((h / mH) + (o / O));
+      off += !Object.is(mine, pairWord(file, i, 'lag'));
+      if (name === 'doubled') { halved += (h / mH) === (h / H) / 2.0; parts += (o / O) !== 0.0; }
+    });
+    want('L6', off === 0, `at hydrogen's ${name} mass ${off} rows' lag are not this file's own 32-bit number`);
+    told.push(`${w.pairs.length} at the ${name} mass`);
+    if (name === 'declared') continue;
+    // the host's own call with --mass
+    writeFileSync(join(tmp, 'lag.mass'), JSON.stringify(w));
+    const to = join(tmp, 'massed.json');
+    done(host('--lag', join(tmp, 'lag.mass'), '--mass', `${mH},${O}`, '--file', START, '--out', to), '--lag');
+    const called = M.readRows(to);
+    want('L6', same(called.rows.pairs, file.rows.pairs) && called.head.mass.H === mH && called.head.mass.O === O,
+      'the host\'s call with --mass gives other rows or another head than its function');
+  }
+  want('L6', halved === w.pairs.length && parts === w.pairs.length,
+    `${halved} of the hydrogens' parts halve by bits`);
+  read('L6', `every row's lag is this file's own 32-bit number by bits, ${told.join(' and ')}; hydrogen's mass `
+    + `doubled halves the hydrogens' part of ${halved} rows by bits, and the oxygens' part stands`);
+});
+
+// ---- L7: a draw by name -------------------------------------------------------------------------------------------
+// Forty bonds of an ice's column, each at -2% and +2% in volume: the oxygens scaled about the first water's, each
+// water rigid. A line is law 7's own reading and a planted miss, 0.3 kJ/mol a pair and 0.2 more at the wider spread
+const LN = Math.log(1.02 / 0.98) / 3.0, TWINS = 40, NAME = 'the gate\'s ice, at -2% and +2% in volume';
+function iceDraw(m) {
+  const col = G.column(G.opened(law7), 1, G.ICE_SIDE, G.rise(G.ICE_SIDE)), n = col.X.m_n(), { L: A } = G.unitsOf(col);
+  const r = Array.from(new Float64Array(col.u8.slice(S.R5, S.R5 + (72 * n)).buffer), (x) => x / A), bonds = [];
+  const far = (i, j) => Math.hypot(...[0, 1, 2].map((k) => r[(9 * i) + k] - r[(9 * j) + k]));
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (far(i, j) * A < 3.0) bonds.push([i, j]);
+  const step = Math.floor(bonds.length / TWINS), places = [];
+  for (let k = 0; k < TWINS; k++) {
+    const [i, j] = bonds[k * step], a = r.slice(9 * i, 9 * (i + 1)), b = r.slice(9 * j, 9 * (j + 1));
+    for (const v of [0.98, 1.02]) {
+      const s = Math.cbrt(v) - 1.0, by = [0, 1, 2].map((x) => s * (b[x] - a[x]));
+      places.push([...a, ...b.map((x, q) => x + by[q % 3])]);
+    }
+  }
+  const draw = G5.draws(71), e = G.pairsBy(m, places.map((c) => ({ c }))).map((x) => x * KJ);
+  const lines = places.map((c, q) => [1 + (q % 2), 2.0 / TWINS, (e[q] + 0.3) + (q % 2 ? 0.2 : 0.0)
+    + (0.02 * (draw.u() - 0.5)), 0.0, 0.0, 0.0, ...c]);
+  return { file: { draw: { name: NAME, twins: TWINS, ln: LN, of: 'oxygens' }, pairs: lines }, bonds: bonds.length };
+}
+await test('L7', () => {
+  const m7 = G.opened(law7), { file: draw, bonds } = iceDraw(m7), from = join(tmp, 'ice.add'), to = join(tmp,
+    'iced.json');
+  writeFileSync(from, JSON.stringify(draw));
+  const joined = done(host('--add', from, '--file', START, '--out', to), '--add');
+  want('L7', joined.includes(`${2 * TWINS} pairs join as "${NAME}"`), `--add says ${joined.trim().split('\n')[0]}`);
+  const first = [readFileSync(to), readFileSync(binOf(to))], check = host('--check', '--file', to);
+  want('L7', check.status === 0 && / whole; /.test(check.stdout),
+    `--check says ${check.stdout.trim().split('\n')[0]}`);
+  done(host('--add', from, '--file', to), '--add again');
+  want('L7', same(readFileSync(to), first[0]) && same(readFileSync(binOf(to)), first[1]),
+    'the draw laid twice gives another file');
+  const file = M.readRows(to), n7 = rows7().counts.pairs, entry = file.json.draws.at(-1);
+  want('L7', file.counts.pairs === n7 + (2 * TWINS) && entry.name === NAME && entry.of === 'oxygens' && entry.rows
+    === 2 * TWINS && same(file.rows.pairs.subarray(0, PAIR * n7), rows7().rows.pairs), 'the draw is not the last of '
+    + 'the file, or an older row moved');
+  // every twin's two rows side by side, by this file's own reading of the bytes
+  const last = (i) => new DataView(file.rows.pairs.buffer, file.rows.pairs.byteOffset).getUint32((PAIR * i) + 56,
+    true), k = file.json.draws.filter((d) => d.kind === 'pairs').length - 1;
+  let beside = 0;
+  for (let q = 0; q < TWINS; q++) {
+    beside += last(n7 + (2 * q)) === (4 * k) + 1 && last(n7 + (2 * q) + 1) === (4 * k) + 2;
+  }
+  want('L7', beside === TWINS, `${beside} of ${TWINS} twins have their two rows side by side`);
+  // the same twins with no word of what goes apart are refused by the check
+  const plain = join(tmp, 'plain.json'), centers = join(tmp, 'centers.add');
+  writeFileSync(centers, JSON.stringify({ ...draw, draw: { ...draw.draw, of: undefined } }));
+  done(host('--add', centers, '--file', START, '--out', plain), '--add with no word');
+  const refused = host('--check', '--file', plain);
+  want('L7', refused.status === 1 && /stand .* apart, and the draw says/.test(refused.stdout),
+    'the check takes twins of scaled oxygens as twins of scaled centers');
+  // formed, the law says the draw's energy and its push within the draw's own noise
+  const m = S.fresh(mod);
+  m.X.m_boot(); m.X.k_reset();
+  M.formed(m, file);
+  const sums = (inst) => {
+    const e = G.pairsBy(inst, draw.pairs.map((l) => ({ c: l.slice(6) }))).map((x) => x * KJ);
+    const d = draw.pairs.map((l, q) => l[2] - e[q]), c = 2.0 / TWINS, twins = Array.from({ length: TWINS }, (_, q) =>
+      [0.5 * c * (d[2 * q] + d[(2 * q) + 1]), ((-19.6 * c) / LN) * (d[(2 * q) + 1] - d[2 * q])]);
+    return [0, 1].map((w) => {
+      const p = twins.map((t) => t[w]), all = sum(p);
+      return { all, noise: Math.sqrt(sum(p.map((x) => x * x)) - ((all * all) / TWINS)) };
+    });
+  };
+  const [e7, p7] = sums(m7), [e8, p8] = sums(m);
+  want('L7', Math.abs(e8.all) <= e8.noise && Math.abs(p8.all) <= p8.noise, `formed, the law misses the draw's energy `
+    + `by ${e8.all} kJ/mol a molecule, its noise ${e8.noise}, and its push by ${p8.all} MPa, its noise ${p8.noise}`);
+  want('L7', Math.abs(e7.all) > 10.0 * e7.noise && Math.abs(p7.all) > 10.0 * p7.noise, 'law 7 says the planted miss '
+    + 'within its noise: the draw tests nothing');
+  read('L7', `${TWINS} twins of ${bonds} bonds of an ice join by --add, are whole by --check with "of": "oxygens" `
+    + `and refused without it, and laid twice give one file; law 7 misses the draw by ${e7.all.toFixed(3)} kJ/mol a `
+    + `molecule and ${p7.all.toFixed(0)} MPa, the planted miss; formed with it the law misses by `
+    + `${e8.all.toFixed(4)} kJ/mol, its noise ${e8.noise.toFixed(4)}, and ${p8.all.toFixed(1)} MPa, its noise `
+    + `${p8.noise.toFixed(1)}`);
+});
+
+// ---- L8: the cost -------------------------------------------------------------------------------------------------
+// five processes of each host in turn, each alone: the seconds of processor that the host's own last line tells
+let cost = 'not read (--no-cost)';
+await test('L8', () => {
+  const BAR = 1.2, median = (v) => [...v].sort((a, b) => a - b)[v.length >> 1], t = { a: [], s: [] };
+  const told = (r, what) => Number(/([0-9.]+) s of processor in all/.exec(done(r, what))[1]);
+  rows7();
+  for (let k = 0; k < 5; k++) {
+    t.s.push(told(run(process.execPath, ['map5s.mjs', '--form']), 'map5s.mjs --form'));
+    t.a.push(told(host('--form', '--file', START, '--wasm', wasmPath), '--form'));
+  }
+  const ratio = median(t.a) / median(t.s);
+  cost = `the forming of every row takes ${median(t.a).toFixed(1)} s of processor beside law 7's `
+    + `${median(t.s).toFixed(1)}, ${ratio.toFixed(2)} of it, the bar ${BAR}`;
+  want('L8', ratio <= BAR, cost);
+});
+
+// ---- the lines ----------------------------------------------------------------------------------------------------
+rmSync(tmp, { recursive: true, force: true });
+for (const g of GATES) {
+  const all = (reads[g] ?? []).join('; ');
+  if (g === 'L8') { console.log(`L8 ${ALL[g]}: ${g in fails ? 'FAIL' : 'PASS'} (see the cost)`); continue; }
+  console.log(`${g} ${ALL[g]}: ${g in fails ? `FAIL (${fails[g]}${all && `; read: ${all}`})` : `PASS (${all})`}`);
+}
+const green = GATES.filter((g) => !(g in fails)).length, seconds = ((performance.now() - t0) / 1000).toFixed(0);
+console.log(`the gate took ${seconds} s`);
+console.log(`S5a kernel gates: ${green}/${GATES.length} (${records} records)`);
+console.log(`cost: ${cost}`);
+process.exit(green === GATES.length ? 0 : 1);

@@ -13,7 +13,7 @@ const ROOT = fileURLToPath(new URL('../../../', import.meta.url)), args = proces
 const K = 'engine/kernel', D = 'docs/water-cube', tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'two-waters-'));
 const FILES = [...fs.readdirSync(path.join(ROOT, D)).map((f) => `${D}/${f}`), ...fs.readdirSync(path.join(ROOT, K)).filter((f) => f.endsWith('.mjs')).map((f) => `${K}/${f}`),
   `${K}/kernel_s5h.wasm`, `${K}/pins5h.sha256`, `${K}/sheet5.bin`, `${K}/live5h/waters.mjs`, `${K}/live5h/own/sheet5v.json`,
-  `${K}/kernel_s5g.wasm`, `${K}/water_runs/page/own_runs.mjs`, `${K}/water_runs/page/own_runs.txt`];
+  `${K}/kernel_s5g.wasm`, `${K}/water_runs/page/own_runs.mjs`, `${K}/water_runs/page/own_runs.txt`, `${K}/water_runs/page/air.mjs`];
 const fresh = () => { for (const f of FILES) { const to = path.join(tmp, f); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), to); } if (PAGE) fs.copyFileSync(PAGE, path.join(tmp, D, 'index.html')); };
 // part: the check's W7 (the own water's molecules) alone, or all the rest
 const run = (part = []) => { const r = spawnSync(process.execPath, [path.join(tmp, D, 'smoke-waters.mjs'), ...part], { encoding: 'utf8', timeout: 240000 }); if (r.status === null) throw new Error('the check did not end: a fault under which it gives no verdict'); return { code: r.status, fails: r.stdout.split('\n').filter((l) => l.startsWith('FAIL')).map((l) => l.slice(6, 8)), err: r.stderr.trim().split('\n').pop() }; };
@@ -54,6 +54,7 @@ const PLANTS = [
   ["the walls stand 6 angstroms too close", () => edit(`${D}/cube-own.js`, 'tall: room / (side * side) + gapOf(d.T, d.rho)', 'tall: room / (side * side) + gapOf(d.T, d.rho) - 6'), 7],
   ["the box takes in heat while its bath is off", () => edit(`${D}/cube-own.js`, 'this.K.X.m_set_bath(0, this.T, BATH_TAU);', 'this.K.X.m_set_bath(1, 1.3 * this.T, 1);'), 7],
   ["steam too thin for the module's box is called the kernel's", () => edit(`${D}/index.html`, 'if (r && r.ok) return { ok: true, own: true };', 'if (r) return { ok: true, own: true };'), 7],
+  ["the page does not say whose the air is", () => edit(`${D}/index.html`, 'under it. ${airSays}`;', 'under it.`;'), 7],
   ["the page shows states wider than the module's box", () => edit(`${D}/cube-own.js`, 'rhoLo: 13.1, rhoHi: 100', 'rhoLo: 8, rhoHi: 100'), 7],
 ];
 let bad = 0;

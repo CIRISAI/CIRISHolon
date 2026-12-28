@@ -22,6 +22,7 @@
 // are in the cube port's README, conformance/water_observatory/cube_port/pages_wip/). Where it does not, the page
 // shows none and says why. docs/water-cube/smoke.mjs runs molVerdict, startOf and the engine as the page does.
 import { Runner, boxFor, ICE_OF, N_GAS, airCounts } from "./cube-atoms.js";
+import AIR from "./air-law.js";
 
 export const ICE_IH = 2, ATM = 101325;
 const ICE_SAY = { 2: "ordinary ice", 3: "ice V", 4: "ice VI", 5: "ice VII", 6: "ice II", 7: "ice III" };
@@ -118,11 +119,15 @@ export function startOf(part, src, seed = 1) {
   if (isFluid(part, src.T)) return { phase: src.rho >= RANGES.fluid.split ? "water" : "steam", T: src.T, rho: src.rho, seed };
   if (part === "water") return { phase: "water", T: src.T, rho: src.rho, seed };
   if (part === "steam") return { phase: "steam", T: src.T, rho: src.rho, seed };
-  return { phase: "air", T: src.T, p: src.p, xw: Math.max(0, Math.min(1, src.xw || 0)), seed };
+  return { phase: "air", T: src.T, p: src.p, xw: Math.max(0, Math.min(1, src.xw || 0)), seed, air: AIR ? AIR.pairs : null };
 }
 // the widest side of the box a start will have, in angstroms (the zoom's last window is that wide)
 export const boxWidth = (d) => Math.max(...boxFor(d));
 export { boxFor, airCounts, N_GAS };
+// whether the air's molecules move by the law solved from the electrons (air-law.js), and what the page says of the air
+export const AIR_SOLVED = !!AIR;
+export const airSays = AIR ? "The air is nitrogen, oxygen and argon. How they push each other was solved from the electrons, by the kernel's method. An outside program did the solving. No tier of the kernel does it yet. Water and air together still go by a published model of Martin-Calvo and co-workers."
+  : "The air's molecules are a published model by Martin-Calvo and co-workers.";
 
 // The molecules' host. The engine runs in a worker of its own (the module cube-atoms.js, which runs itself there);
 // where a browser gives the page no such worker, the same Runner runs on the page's thread in short turns (tick).

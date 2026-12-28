@@ -31,6 +31,10 @@
 //       b. two states run here, the liquid at 300 K and steam at 500 K: the box's heat and weight are the cell's, and
 //          with the bath off its energy keeps itself (the bars of own_runs.mjs);
 //       c. a state the module's box cannot hold falls to the model, and the page says why in its own words.
+//   W8. The air's molecules (air-law.js). Where the page holds the law solved from the electrons: each pair's second
+//       virial by the page's own function is the one that was sent, and a box of air keeps its energy
+//       (engine/kernel/water_runs/page/air.mjs says how, and the bars). Where it holds none, the page says that the
+//       air is a published model.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -42,7 +46,7 @@ const read = (f) => fs.readFileSync(new URL(f, HERE)), sha = (b) => crypto.creat
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 if (!only7) await waters();
-if (asks7) await molecules();
+if (asks7) { await molecules(); await air(); }
 console.log(bad ? `smoke-waters: ${bad} FAILED` : 'smoke-waters: all ok');
 process.exit(bad ? 1 : 0);
 
@@ -164,6 +168,13 @@ try {
     line(s.counts.guards > 0 && s.s.tMin >= W.guards[1] - 0.5 && s.counts.off === 0 && s.ledgers.every((q) => q === 0), `W6d the own water's top at ${W.tlo} K for 400 s, under the cold guard's ${W.guards[1]} K: the guard acts ${s.counts.guards} times, the coldest cell is at ${s.s.tMin.toFixed(2)} K, ${s.counts.off} reads leave the sheet`);
   }
 } catch (e) { line(false, `W6 the engine stopped: ${String(e.message).split('\n')[0]}`); }
+}
+
+async function air() {
+  const law = (await import(new URL('air-law.js', HERE))).default, MOL = await import(new URL('cube-molecules.js', HERE)), page = at > 0 ? fs.readFileSync(process.argv[at + 1], 'utf8') : read('index.html').toString('utf8');
+  const d = MOL.startOf('air', { T: 300, p: 101325, xw: 0.03 }), told = ['air-whose', 'air-long', 'air-short', 'air-borrow'].filter((id) => !page.includes(`id="${id}"></span>`));
+  line(told.length === 0 && page.includes('under it. ${airSays}`;') && !!d.air === !!law && (law ? /solved from the electrons.*outside program.*No tier of the kernel/.test(MOL.airSays) : /published model/.test(MOL.airSays)), `W8 the page says whose the air is: ${MOL.airSays}`);
+  if (law) for (const [ok, t] of (await import(new URL('engine/kernel/water_runs/page/air.mjs', ROOT))).lines(law)) line(ok, `W8 ${t}`);
 }
 
 async function molecules() {

@@ -38,6 +38,7 @@ let ownText = theirs('cube-own.js');
 const asksOwn = ownText.match(/^import \{([^}]*)\} from "\.\/cube-atoms\.js";\n/m);
 if (!asksOwn) throw new Error("the own molecules' import was not found");
 ownText = once(ownText, asksOwn[0], `const { ${asksOwn[1].trim()} } = ATOMS;\n`);
+mol = once(mol, 'import AIR from "./air-law.js";\n', `const AIR = ${JSON.stringify((await import(pathToFileURL(join(site, 'air-law.js')).href)).default)};\n`);
 mol = once(once(mol, asks[0], `const { ${asks[1].trim()} } = ATOMS;\n`), 'new Worker(new URL(opts.own ? opts.own.file : "./cube-atoms.js", import.meta.url), { type: "module" })', 'null');
 const plays = once(once(theirs('own-scenes.js'), 'import { SCENES, stepDone } from "./cube-scenes.js";\n', ''), 'export { stepDone };\n', '');
 const html = readFileSync(PAGE, 'utf8');

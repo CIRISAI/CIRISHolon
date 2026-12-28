@@ -191,7 +191,7 @@
         how the electrons of one, two and three water molecules pull them together and push them apart. From that it
         made one law, and it moved boxes of molecules by that law to learn what the water does at each heat and
         pressure. The cube runs on the table of those answers. From outside come the laws of electrons and the
-        constants of nature. The zoom borrows a published model for air and for thin steam. No measured number of
+        constants of nature. The zoom borrows a published model for <span id="air-borrow"></span>. No measured number of
         water is in it. <span id="whose-own"></span></p>
       <p class="whose of-real"><b>Whose water this is.</b> Real water's phases are read from a table of measured numbers. The
         kernel moves it by the same rules as its own.</p>
@@ -234,7 +234,7 @@
           pointing at the oxygen of another. A molecule that leaves one side of the box comes in at the other. Drag to turn the box. In a crystal, the button <b>Along the rows</b> turns the view to look straight
           down the crystal's rows.</p>
         <p class="note of-own">The kernel's own water is moved here by the kernel itself: 360 molecules of ice or water, and 120 to 360 of steam. Its module runs beside this page on your device. It adds up the push and pull between every two and every three molecules that stand near each other, and every law in it was solved from the electrons. Where its box cannot hold a state, a published model stands in, and the page says so. Its box is at most 6.5 nanometres wide, so steam thinner than 13.1 kg/m³ is one of those states. Steam at 1 atm is that thin.</p>
-        <p class="note"><span class="of-own">The model: </span>The water molecules are a model named TIP4P/2005, and the air's are a model by Martin-Calvo and co-workers. Each molecule is stiff and moves by Newton's law, with a thermostat that keeps the cell's temperature. Runs of this engine checked each kind before the page showed it. Ordinary ice, ice VI and ice VII kept every oxygen on its crystal site. Liquid water stayed in one piece. Steam and air stayed gases: no clump ever held half the molecules. Supercritical water was started both from the liquid and from a gas, and both came to the same pressure.</p>
+        <p class="note"><span class="of-own">The model: </span>The water molecules are a model named TIP4P/2005. <span id="air-whose"></span> Each molecule is stiff and moves by Newton's law, with a thermostat that keeps the cell's temperature. Runs of this engine checked each kind before the page showed it. Ordinary ice, ice VI and ice VII kept every oxygen on its crystal site. Liquid water stayed in one piece. Steam and air stayed gases: no clump ever held half the molecules. Supercritical water was started both from the liquid and from a gas, and both came to the same pressure.</p>
         <p class="note">In hot ice VII the model's molecules turn in place. The oxygens keep the crystal, and the hydrogens do not keep their bonds. In runs of 40 picoseconds, 0 of 864 hydrogens left their bond at 300 K, 81 did at 330 K and 750 did at 440 K, the heat of the Ice VII scene. An experiment in 2025 saw real ice VII do the same between 450 K and 600 K. To see the hydrogens hold, set the faces of that cube to 300 K, wait for the ice to cool, and zoom in again. The page shows no molecules for a state no run checked, and says so when it stops.</p>
       </div>
       <p class="note">How the zoom works. Three engines hand the picture on, and it never cuts. Down to 58 m it is the
@@ -293,7 +293,7 @@
       amber, so that you can tell them apart</span>. The real crystals are clear.</p>
     <p class="note of-own">The zoom goes down through the kernel's own water to its molecules, and the kernel moves
       those too. They stand at the weight and the temperature of the kernel's cell. Steam too thin for the kernel's
-      box, and the air, are published models, and the page says so where it shows them.</p>
+      box is a published model, and the page says so where it shows it. <span id="air-long"></span></p>
     <p class="note">Zoom in and the picture goes from the whole cube down to molecules with no cut. Each step
       in shows 3 times the detail and slows the water's time 9 times: from 20 billion times faster than real time for
       the whole cube to about a trillion times slower among the molecules.</p>
@@ -391,7 +391,7 @@
           <button data-part="steam">Steam</button>
           <button data-part="air">Air</button>
         </div>
-        <p id="mol-only-real" class="of-own" style="font-size: 12px; color: #b9cedb; margin: 2px 0 6px; line-height: 1.4">The molecules at the zoom's end are the kernel's own water, moved by the kernel on your device. The air's are a published model.</p>
+        <p id="mol-only-real" class="of-own" style="font-size: 12px; color: #b9cedb; margin: 2px 0 6px; line-height: 1.4">The molecules at the zoom's end are the kernel's own water, moved by the kernel on your device. <span id="air-short"></span></p>
         <p id="mol-say">Tap Ice, Water, Steam or Air, or zoom in, to fly from the whole cube down to the molecules. The picture never cuts, and time slows at every step.</p>
         <div class="ctrl zoom-only" title="In the zoom it speeds the heat clock up or slows it down. Among the molecules it is picoseconds a second. The engine gives what this device can.">
           <label for="sl-speed">Zoom's time</label>
@@ -417,7 +417,7 @@
   <script type="module">
     /*MODULES*/
     import { createCubeDrawer, createMoleculeDrawer } from "./cube-draw.js";
-    import { molVerdict, startOf, boxWidth, iceName, isFluid, createMolecules } from "./cube-molecules.js";
+    import { molVerdict, startOf, boxWidth, iceName, isFluid, createMolecules, AIR_SOLVED, airSays } from "./cube-molecules.js";
     import { OwnRunner, OWN_KERNEL, LAW, OWN_LIQUID, OWN_DT, ownRange, ownBox } from "./cube-own.js";
     import { startEngine, KERNEL, GRIDS } from "./beat-side.js";
     import { scenesOf, GOES_ON, stepDone, sideBySide, missWords } from "./own-scenes.js";
@@ -900,6 +900,8 @@
     } });
     mol.host = mol.model;
     window.__mol = mol;
+    for (const id of ["air-whose", "air-long"]) $(id).textContent = airSays;
+    $("air-short").textContent = AIR_SOLVED ? "The air's law was solved from the electrons with an outside program." : "The air's are a published model."; $("air-borrow").textContent = AIR_SOLVED ? "thin steam, and for water among air" : "air and for thin steam";
     let molDrawer = null;
     try { molDrawer = createMoleculeDrawer(gl); } catch (e) { fail("The molecules' picture did not start: " + e.message); throw e; }
     const molView = new Float32Array(16);
@@ -1267,7 +1269,7 @@
         $("ui-info-open").style.setProperty("--tone", kind === "ice" ? "#e2f7ff" : fluid ? "#d5b4ff" : kind === "water" ? "#8ee0ff" : "#f1f5f8");
         if (kind === "air") {
           const [nw, nn, no, na] = info.counts;
-          $("m-what").textContent = `${N} molecules of air in a box ${boxText}: ${nn} nitrogen, ${no} oxygen, ${na} argon and ${nw} water. Every atom is drawn: blue nitrogen, red oxygen, green argon, white hydrogen. The cube's engine keeps the air as a pressure and nothing more (${atmText(s.p / ATM)} atm). The rest is this page's rule: dry air's usual mix, as much water vapour as air holds after it has stood over water at ${s.T.toFixed(1)} K (${celsius(s.T)}), and as many molecules in each bit of room as an ideal gas has. That temperature is the one the heat clock's cell at the middle of the view holds: a place with no water is given the temperature of the water under it.`;
+          $("m-what").textContent = `${N} molecules of air in a box ${boxText}: ${nn} nitrogen, ${no} oxygen, ${na} argon and ${nw} water. Every atom is drawn: blue nitrogen, red oxygen, green argon, white hydrogen. The cube's engine keeps the air as a pressure and nothing more (${atmText(s.p / ATM)} atm). The rest is this page's rule: dry air's usual mix, as much water vapour as air holds after it has stood over water at ${s.T.toFixed(1)} K (${celsius(s.T)}), and as many molecules in each bit of room as an ideal gas has. That temperature is the one the heat clock's cell at the middle of the view holds: a place with no water is given the temperature of the water under it. ${airSays}`;
         } else if (fluid) {
           $("m-what").textContent = `${N} molecules of supercritical water in a box ${boxText}. Every atom is drawn: ${N} red oxygens and ${2 * N} white hydrogens. They stand for the fluid in ${cellText}. Over 647 K and 218 atm water and steam are one fluid: it has no surface and does not boil. The cube's cell around it (${spot}) is under ${atmText(s.p / ATM)} atm, and its fluid weighs ${s.rho >= 10 ? num(s.rho) : s.rho.toPrecision(2)} kg/m³. The molecules are run at that temperature and that weight.`;
         } else if (kind === "steam") {
@@ -1295,7 +1297,7 @@
         }
         if (ps > 0) {
           const slow = 1e12 / ps, years = slow / 3.156e7, asked = state.speed;
-          $("m-clock").textContent = `One second on your screen is ${ps.toFixed(2)} picoseconds here` + (Math.abs(ps - asked) > 0.15 * asked ? ` (asked ${asked.toFixed(2)}; this device gives ${ps.toFixed(2)})` : "") + `. Time runs ${bigCount(slow)} times slower than real time. At this pace one second of the cube would take ${Number(years.toPrecision(2)).toLocaleString("en-US")} years to watch. ` + (own ? `The kernel gives this pace on your device, and a faster device gives a faster one. Each molecule is stiff, and they move by Newton's law in steps of ${1000 * OWN_DT} femtoseconds.` : `The model of water is TIP4P/2005` + (kind === "air" ? ", and the air's is the one of Martin-Calvo and co-workers" : "") + `: each molecule is stiff, and they move by Newton's law in steps of 2 femtoseconds.`);
+          $("m-clock").textContent = `One second on your screen is ${ps.toFixed(2)} picoseconds here` + (Math.abs(ps - asked) > 0.15 * asked ? ` (asked ${asked.toFixed(2)}; this device gives ${ps.toFixed(2)})` : "") + `. Time runs ${bigCount(slow)} times slower than real time. At this pace one second of the cube would take ${Number(years.toPrecision(2)).toLocaleString("en-US")} years to watch. ` + (own ? `The kernel gives this pace on your device, and a faster device gives a faster one. Each molecule is stiff, and they move by Newton's law in steps of ${1000 * OWN_DT} femtoseconds.` : `The model of water is TIP4P/2005` + (kind === "air" ? AIR_SOLVED ? ", and the air's law was solved from the electrons" : ", and the air's is the one of Martin-Calvo and co-workers" : "") + `: each molecule is stiff, and they move by Newton's law in steps of 2 femtoseconds.`);
         } else $("m-clock").textContent = state.paused ? "Paused." : "";
       } else if (cellsOn) {
         $("phase-badge").textContent = `KERNEL HEAT CLOCK · ${wide} WIDE` + (state.paused ? " · PAUSED" : "");

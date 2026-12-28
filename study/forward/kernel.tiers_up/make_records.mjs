@@ -10,18 +10,19 @@
 // the walk that keeps each molecule's spread, the ring of copies that referees that motion, the chain that lays the
 // cube's sheet from a walk, that sheet in counts, that count with the walk's step right, heavy water beside ordinary
 // water, a trial law's walks beside real water, the final law with each part of its answer apart, that law's walks
-// beside real water, the cube's sheet read from walks with the nuclei's width in them, and the row of the cube's
-// clock read from the walk of its molecules. Two groups more hold the trials a tier's brief stands on: one pair of
-// molecules solved from end to end, and the fit of the law's numbers. Code only. Each number is read from a module's
-// exports, from a pinned results file or from a run's or a trial's log, and none is typed here.
+// beside real water, the cube's sheet read from walks with the nuclei's width in them, the water cube page's two
+// waters, and the row of the cube's clock read from the walk of its molecules. Two groups more hold the trials a
+// tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only.
+// Each number is read from a module's exports, from a pinned results file or from a run's or a trial's log, and none
+// is typed here.
 //
 // usage: node study/forward/kernel.tiers_up/make_records.mjs [options]
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
 //                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, shared, fields, inner, lag,
-//                   fine, motion, spread, ring, sheet, counted, step, heavy, trial, final, walked, kept, cells, row,
-//                   pair_trial and crossing_trial
+//                   fine, motion, spread, ring, sheet, counted, step, heavy, trial, final, walked, kept, page, cells,
+//                   row, pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -84,6 +85,7 @@ const TIER = {
   final: { make: finalLaw, module: "kernel_s5a.wasm", tag: "5a", results: "S5A_RESULTS.md" },
   walked: { make: walked, trial: "FINAL_WALKS_RESULTS.md", results: "FINAL_WALKS_RESULTS.md" },
   kept: { make: keptSheet, module: "kernel_s5e.wasm", tag: "5e", results: "S5E_RESULTS.md" },
+  page: { make: pageNow, trial: "PAGE_RESULTS.md", results: "PAGE_RESULTS.md" },
   cells: { make: cells, module: "kernel_s5h.wasm", tag: "5h", results: "S5H_RESULTS.md" },
   row: { make: row, trial: "s5y_runs/row", results: "ROW_RESULTS.md" },
   pair_trial: { make: pairTrial, trial: "s4p_runs/trial" },
@@ -5655,7 +5657,7 @@ function keptSheet(mod) {
     says: `Walked with its nuclei's width, the water of the kernel's final law stands at ${d300.kept.said} g/cm³ at 300 K and one atmosphere, good to some ${good}, and boils at ${boils.kept.said} K. Real water stands at ${d300.real.said} and boils at ${boils.real.said}.`,
     when: `${LAW} ${WALK} ${SHEET} ${wider} ${REFERENCE} Its heat of boiling is ${heat.kept.said} kJ/mol where it boils, beside ${heat.real.said}, and ${heat300.kept.said} at 300 K, beside ${heat300.real.said}. Its steam at 300 K pushes with ${steam.kept.said} kPa, beside ${steam.real.said}. ` +
       `Law 7's sheet has ${d300.classical.value} g/cm³ and boils at ${boils.classical.value} K with classical nuclei, and ${d300.counted.value} and ${boils.counted.value} with their motion counted. This sheet has another law and another way of giving the nuclei their width, and nothing here parts the two. ` +
-      `Three readings of the density stand at 300 K. The first sheet, by another walk of its ten dense boxes, had ${first300} g/cm³, this one has ${this300}, and the same law's walks in slabs with free faces read ${slabs300}. Those slabs give a heat of leaving the liquid of ${slabH} ± ${slabHOff} kJ/mol. The spread walk's own error is read on another water alone. No page of the tree reads the sheet.`,
+      `Three readings of the density stand at 300 K. The first sheet, by another walk of its ten dense boxes, had ${first300} g/cm³, this one has ${this300}, and the same law's walks in slabs with free faces read ${slabs300}. Those slabs give a heat of leaving the liquid of ${slabH} ± ${slabHOff} kJ/mol. The spread walk's own error is read on another water alone. The water cube page runs on the sheet.`,
     grounds: [...run, file("run", at("out/readings.json"), "the readings that the function is laid on"), file("run", at("out/settled.txt"), "which rows stood still"), ...law, control, own("mentions", "sheet.water", "law 7's classical sheet"), own("mentions", "counted.water", "law 7's counted sheet")],
     wrong_if: "finish.sh, run again on the kept records, lays another sheet, or further walks of this law read the density off by three times what it is good to, or the boiling place by three of its errors.",
     numbers: [num("the density at 300 K", d300.kept.value, "g/cm³"), num("its error, the function's own", d300.kept.error, "g/cm³"), num("the density is good to", good, "g/cm³"), num("the density on the first sheet", first300, "g/cm³"), num("the density in slabs of the same law", slabD, "g/cm³"), num("real water's density", d300.real.value, "g/cm³"), num("the boiling temperature", boils.kept.value, "K"), num("its error, the boiling", boils.kept.error, "K"), num("real water's boiling temperature", boils.real.value, "K"),
@@ -5719,6 +5721,139 @@ function keptSheet(mod) {
   link("final.line", "led_to", "kept.water", "The law whose rows hold each part of the answer apart is the law of every walk behind this sheet.", "kept");
   link("kept.water", "supports", "walked.heats", `Columns of two heights, whose ends fall out, give the sheet ${heat300.kept.said} kJ/mol for the heat of boiling at 300 K, and the slabs give ${slabH} ± ${slabHOff} for leaving the liquid.`, "kept");
   link("kept.misses", "supports", "walked.misses", "Boxes and columns of the same law read the liquid too dense too, most in the cold, and its heat capacity too low.", "kept");
+}
+
+// ---- the water cube page's two waters: real water and the kernel's own, as a visitor meets them. No module of its own: the page runs
+// kernel_s5h.wasm and walks the own water's molecules on kernel_s5g.wasm, each held to its referee in its own tier. The numbers are read here from
+// the page's files and from the logs of its runs, and PAGE_RESULTS.md's are held to them.
+async function pageNow(res) {
+  const found = since(res, TODAY), whose = TIER.page.results, all = fs.readFileSync(res, "utf8"), from = all.indexOf("\n## The page now: two waters\n"), to = all.indexOf("\n## ", from + 5);
+  if (from < 0 || to < 0) throw new Error(`${whose} has no section on the page now`);
+  const lines = all.slice(from, to).split("\n"), text = all.slice(from, to).replace(/\s+/g, " ");
+  const site = (f) => path.join(ROOT, "docs/water-cube", f), runs = (f) => kernel(`water_runs/page/${f}`), sheetOf = (f) => kernel(`water_runs/sheet/final/${f}`), log = (f) => fs.readFileSync(runs(`shots/${f}`), "utf8").split("\n");
+  const same = (what, a, b) => { if (String(a) !== String(b)) throw new Error(`${what}: ${whose} tells ${a}, and the files ${b}`); };
+  const digits = (x, d) => Number(x.toFixed(d)), minus = (x) => String(x).replace("-", "−"), pull = (f) => import(pathToFileURL(f).href);
+
+  // the page's copies beside the tree's own files, by their digests
+  const COPIES = [["kernel_s5h.wasm", kernel("kernel_s5h.wasm")], ["kernel_s5g.wasm", kernel("kernel_s5g.wasm")], ["kernel_s5t.wasm", kernel("kernel_s5t.wasm")], ["kernel_s5f.wasm", kernel("kernel_s5f.wasm")],
+    ["sheet5.bin", kernel("sheet5.bin")], ["sheet5v.bin", sheetOf("out/sheet5v.bin")], ["own-law.bin", sheetOf("law.bin")]];
+  const copies = COPIES.map(([f, home]) => { const [a, b] = [sha(site(f)), sha(home)]; if (a !== b) throw new Error(`docs/water-cube/${f} is not ${path.relative(ROOT, home)}`); return { file: f, of: path.relative(ROOT, home), bytes: fs.statSync(home).size, sha256: a }; });
+
+  // the two columns: the numbers that the page's program read from the two sheets, and the table that is printed of them
+  const { real, own: mine } = (await pull(site("waters.js"))).default, R = real.side, O = mine.side, ATM = 101325, built = read(kernel("live5h/own/sheet5v.json")).numbers;
+  const CALLED = ["the ice where it melts", "the liquid at 300 K", "ice melts at", "the liquid boils at", "water and steam are one above", "and above a push of", "heat that boils 1 kg away", "heat that warms 1 kg by 1 K", "the swelling at 300 K"];
+  const ROWS = [["Ice weighs, where it melts", R.ice, O.ice, "kg/m³", 0, true], ["Water weighs, at 300 K", R.liquid, O.liquid, "kg/m³", 0, true], ["Ice melts at", R.melt, O.melt, "K", 0], ["Water boils at", R.boil, O.boil, "K", 0],
+    ["Water and steam are one above", real.crit[0], mine.crit[0], "K", 0], ["and above", real.crit[1] / ATM, mine.crit[1] / ATM, "atm", 0, true], ["Heat that boils 1 kg away", R.away / 1e3, O.away / 1e3, "kJ", 0, true], ["Heat that warms 1 kg by 1 K", R.warm / 1e3, O.warm / 1e3, "kJ", 2, true],
+    ["Swells, for 1 K of warming at 300 K", R.swell, O.swell, "in 10,000", 1, true]];
+  const table = ROWS.map(([name, r, o, unit, d, part]) => {
+    const show = (x) => x.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }), off = part ? digits(100 * ((o / r) - 1), 1) : Number(o.toFixed(d)) - Number(r.toFixed(d)), sign = off < 0 ? "−" : "+";
+    const row = `| ${name} | ${show(r)} ${unit} | ${show(o)} ${unit} | ${sign}${part ? Math.abs(off).toFixed(1) : Math.abs(off)}${part ? "%" : " K"} |`;
+    if (!lines.includes(row)) throw new Error(`${whose} has no row ${row}`);
+    return { name, unit, real: digits(r, d + 3), own: digits(o, d + 3), printed: [show(r), show(o)], off, off_in: part ? "%" : "K, of the printed numbers", percent: digits(100 * ((o / r) - 1), 2) };
+  }), row = (name) => table.find((t) => t.name === name), swell = row("Swells, for 1 K of warming at 300 K"), next = table.filter((t) => t !== swell).map((t) => Math.abs(t.percent)).sort((a, b) => b - a)[0];
+  // the builder's own numbers of the same sheet, for what the page's program reads of it
+  const beside = [["the boiling at 1 atm, K", O.boil, built["the liquid boils at 1 atm"].value], ["the melting at 1 atm, K", O.melt, built["ice melts at 1 atm"].value], ["the weight at 300 K, kg/m³", O.liquid, 1e3 * built["liquid at 300 K and 1 atm: density"].value],
+    ["the swelling at 300 K, 1 in 10,000 a K", O.swell, 1e4 * built["liquid at 300 K and 1 atm: expansion"].value]].map(([name, page, builder]) => ({ name, page: digits(page, 4), builder: digits(builder, 4) }));
+
+  // the states of the zoom's molecules under the kernel, one a line
+  const STATE = /^ok +(.+?): (\d+) molecules, .*?; heat ([\d.]+) K of ([\d.]+); weight ([\d.]+) kg\/m3 of ([\d.]+) \((-?[\d.]+)%.*?; energy with the bath off drifts (-?[\d.]+) J\/mol a molecule in ([\d.]+) ps and swings ([\d.]+), of ([\d.]+)/;
+  const walked = fs.readFileSync(runs("own_runs.txt"), "utf8").split("\n").filter((l) => l.startsWith("ok ")).map((l) => { const m = STATE.exec(l); if (!m) throw new Error(`own_runs.txt has another line: ${l.slice(0, 80)}`);
+    const [heat, of, weight, cell, told, drift, , swing] = m.slice(3).map(Number), off = 100 * ((weight / cell) - 1); if (Math.abs(off - told) > 0.06) throw new Error(`own_runs.txt tells ${told}% at ${m[1]}, and its weights ${off}%`);
+    return { state: m[1], molecules: Number(m[2]), kelvin: of, heat_off_percent: digits(100 * ((heat / of) - 1), 2), kg_m3: weight, of_kg_m3: cell, weight_off_percent: told, drift_j_mol: drift, swing_j_mol: swing }; });
+  const [law] = pick(fs.readFileSync(runs("own_runs.txt"), "utf8"), /under the kernel's law 0x([0-9a-f]{16}), a step of 5 femtoseconds/, "own_runs.txt"), [states] = pick(text, /(\d+) states were walked before the page showed any \(`water_runs\/page\/own_runs\.txt`\), and all held/, whose);
+  same("the zoom's states", states, walked.length); same("the law of the zoom", pick(text, /its record's digest ([0-9a-f]{16})/, whose)[0], law);
+  const ends = (v) => [Math.min(...v), Math.max(...v)], weights = (test) => ends(walked.filter(test).map((s) => s.weight_off_percent)), kind = (w) => (s) => s.state.startsWith(w);
+  const iceOff = weights(kind("ice")), cold = weights((s) => kind("water")(s) && s.kelvin <= 450), hot = weights((s) => kind("water")(s) && s.kelvin > 450), heatOff = Math.ceil(10 * Math.max(...walked.map((s) => Math.abs(s.heat_off_percent)))) / 10;
+  const [low, high, a0, a1] = pick(text, /the liquid from (\d+) to (\d+) K is ([\d.]+) to ([\d.]+)% heavier than its sheet/, whose), beside300 = weights((s) => kind("water")(s) && s.kelvin >= Number(low) && s.kelvin <= Number(high) && !s.state.includes("pressed"));
+  same("the liquid's weight over the sheet's", `${a0} ${a1}`, beside300.join(" ")); const [thin] = pick(text, /The box holds steam from ([\d.]+) kg\/m³ up/, whose); same("the thinnest steam", thin, Math.min(...walked.filter(kind("steam")).map((s) => s.kg_m3)));
+  const modelled = fs.readFileSync(runs("model_steam.txt"), "utf8").split("\n").filter((l) => l.startsWith("ok ")).length, [atOne] = pick(text, /The own water's steam at 1 atm weighs about ([\d.]+) kg\/m³/, whose);
+
+  // the air's law by the page's own function, read again: its places and its second virial coefficients
+  const airLaw = (await pull(site("air-law.js"))).default, sent = read(kernel("water_runs/air/air_laws.json")), air = await pull(runs("air.mjs"));
+  for (const k of ["half", "damping", "pairs", "tests", "virials"]) if (JSON.stringify(airLaw[k]) !== JSON.stringify(sent[k])) throw new Error(`the page's air law is not air_laws.json in ${k}`);
+  const pairs = Object.keys(airLaw.pairs), places = air.places(airLaw), virials = pairs.map((k) => { const v = airLaw.virials[k], got = air.virial(airLaw, k, v.kelvin); return { pair: k, kelvin: v.kelvin, page_cm3_mol: got.map((x) => digits(x, 4)), sent_cm3_mol: v.classical.map((x) => digits(x, 4)) }; });
+  const apart = Math.max(...virials.flatMap((v) => v.page_cm3_mol.map((x, i) => Math.abs(x - v.sent_cm3_mol[i])))), airStates = fs.readFileSync(runs("air_runs.txt"), "utf8").split("\n").filter((l) => l.startsWith("ok ")).length;
+  const [placesTold, within, virialTold, barTold] = pick(text, /The page's function gives the (\d+) places that came with the law within (\S+) kJ\/mol, and each of the six pairs' second virial coefficients, classical, within ([\d.]+) cm³\/mol of the number sent at 273\.15, 300 and 373\.15 K \(bar ([\d.]+)\)/, whose);
+  same("the places of the air's law", placesTold, airLaw.tests.length); if (places.off > Number(within) || apart > Number(virialTold) + 5e-4) throw new Error(`${whose} tells ${within} and ${virialTold} of the air's law, and it reads ${places.off} and ${apart}`);
+  const [tenAir, a208, a640, thinAir, thickAir] = pick(text, /(\w+) states, from (\d+) to (\d+) K and ([\d.]+) to (\d+) atm, were run and stayed a gas/, whose); same("the air's states", tenAir.toLowerCase(), word(airStates));
+
+  // the checks and their planted faults: the lists of the programs beside the logs of their runs
+  const faults = (f) => [...fs.readFileSync(f, "utf8").matchAll(/^ {2}\[(['"])/gm)].length, two = kernel("live5h/plants.mjs"), older = path.join(OBSERVATORY, "cube_port/pages_wip/docs/water-cube-engine/t_smoke_plants.mjs"), caught = (l, re) => l.filter((x) => re.test(x)).length;
+  const halves = ["plants.txt", "plants_w7.txt"].map((f) => pick(log(f).join("\n"), /(\d+) of (\d+) planted faults caught/, f).map(Number)), olderCaught = caught(log("cube_port_plants.txt"), /^ok .*: the check fails on its line/), olderMissed = caught(log("cube_port_plants.txt"), /^FAIL/);
+  const inTwo = faults(two), inOlder = faults(older), [toldTwo] = pick(text, /`node engine\/kernel\/live5h\/plants\.mjs` \| (\d+) planted faults, all caught/, whose);
+  same("the faults in the two waters", toldTwo, inTwo); same("their halves", inTwo, halves[0][1] + halves[1][1]); same("the older faults caught", inOlder, olderCaught); if (olderMissed || halves.some(([x, y]) => x !== y)) throw new Error("a planted fault is not caught");
+  // the older faults have two logs: all of them on an older page, whose script asks for fewer elements than the page's does now, and those run on the page as it stands
+  const asked = (f) => Number(pick(log(f).join("\n"), /every element the page's script asks for is in the page \((\d+)/, f)[0]), onThis = "cube_port_plants_second_sheet.txt", askedNow = new Set([...fs.readFileSync(site("index.html"), "utf8").matchAll(/\$\("([^"]+)"\)/g)].map((m) => m[1])).size;
+  if (asked("cube_port_plants.txt") >= askedNow || asked(onThis) !== askedNow) throw new Error("one of the two logs of the older faults is of another page than page.plants tells");
+  const older_ = [...fs.readFileSync(older, "utf8").matchAll(/^ {2}\[(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/gm)].map((m) => (m[1] ?? m[2]).replace(/\\(.)/g, "$1")), ranNow = log(onThis).map((l) => /^ok +(.*): the check fails on its line/.exec(l)?.[1]).filter(Boolean);
+  if (older_.length !== inOlder || new Set(ranNow).size !== ranNow.length || ranNow.some((n) => !older_.includes(n)) || caught(log(onThis), /^FAIL/)) throw new Error(`${onThis} is not a log of the older faults, each caught once`);
+  const [toldAll, toldNow] = pick(text, /`t_smoke_plants\.mjs`[^|]*\| (\d+) planted faults, all caught on the page with law 7's sheet \(`[^`]*cube_port_plants\.txt`\); (\d+) of them run on the page as it stands, all \2 caught/, whose); same("the older faults", toldAll, inOlder); same("the older faults on the page as it stands", toldNow, ranNow.length);
+  const smoke = log("smoke.txt").filter((l) => /^(ok|FAIL) /.test(l)), [lineCount] = pick(text, /`smoke-waters\.mjs` in it \| (\d+) lines, all hold/, whose); same("the check's lines", lineCount, smoke.filter((l) => l.startsWith("ok ")).length); same("the check's lines", lineCount, smoke.length);
+  const seen = evidence("page_read.json", { how: "this maker's own reading of the page: its copies beside the tree's files, the two columns that its program read from the two sheets beside the builder's numbers, the log of the zoom's states, the air's law by the page's own function, and the lists of the planted faults beside their logs",
+    copies, table, beside_the_builder: beside, slider_ends_at_K: mine.thi, one_fluid_above_K: digits(mine.crit[0], 1), law, states: walked, thin_steam_states_of_the_model: modelled, air: { places: airLaw.tests.length, places_within_kj_mol: Number(places.off.toExponential(1)), virials, states: airStates }, faults: { two_waters: inTwo, older: inOlder, older_run_on_the_page_as_it_stands: ranNow }, lines_of_the_check: smoke.length });
+
+  const record5 = file("run", res, "the record of the page as it stands"), mineRead = file("run", seen, "this maker's own reading of the page's files and logs"), wasmH = file("run", site("kernel_s5h.wasm"), "the page's copy of the flow's module"), wasmG = file("run", site("kernel_s5g.wasm"), "the page's copy of the module that walks molecules");
+  const numbers = file("run", site("waters.js"), "the numbers that the page's program read from the two sheets"), bothSheets = [file("run", site("sheet5.bin"), "real water's table"), file("run", site("sheet5v.bin"), "the own water's table, from the kernel's walks")];
+  statement("page.plants", { found, what: "instrument", about: "the planted faults of the water cube page's checks",
+    says: `The checks of the water cube page catch ${inTwo} of the ${inTwo} faults planted in its two waters. Of the ${inOlder} older faults, planted in the page, its picture, its zoom, its published models and its engine on single ticks, ${ranNow.length} were run on the page as it stands, and all ${ranNow.length} are caught.`,
+    when: `${halves[0][1]} of the ${inTwo} stand in the two waters' numbers, words, scenes, module and engine, and ${halves[1][1]} in the own water's molecules and the air's law. Each is laid into a copy of the page. One of the ${inTwo} is caught when a line of the check is red, and one of the ${inOlder} when the line that it belongs to is red. ` +
+      `All ${inOlder} were run on the page when its own water stood on the seventh law's sheet, and all ${inOlder} were caught. ${ranNow.length < inOlder ? `${inOlder - ranNow.length} of them have no run on record on the page as it stands. ` : ""}The count speaks of the listed faults and of no other. No fault is planted in the check that runs in a browser.`,
+    grounds: [record5, file("run", two, `the ${inTwo} faults`), file("run", older, `the ${inOlder} faults`), ...["plants.txt", "plants_w7.txt"].map((f) => file("run", runs(`shots/${f}`), "the log of a run")), file("run", runs(`shots/${onThis}`), "the log of the older faults run on the page as it stands"), file("run", runs("shots/cube_port_plants.txt"), `the log of all ${inOlder}, on the page with the seventh law's sheet`), file("run", site("smoke.mjs"), "the check"), mineRead],
+    wrong_if: "engine/kernel/live5h/plants.mjs or t_smoke_plants.mjs, run again, leaves one of the caught faults green.",
+    numbers: [num("faults caught in the two waters", inTwo, "faults", inTwo), num("older faults caught on the page as it stands, of those run", ranNow.length, "faults", ranNow.length), num("older faults caught on the page with the seventh law's sheet", inOlder, "faults", inOlder)], native: { id: "live5h/plants.mjs and t_smoke_plants.mjs" },
+    use: { f8: ["test", "F8 asks for planted faults behind each equality, and these are the page's."] } });
+
+  const control = own("control", "page.plants", "the checks of the page and their planted faults"), [kelvinOff, weightOff] = pick(text, /ends within ([\d.]+) K and ([\d.]+) kg\/m³ of the engine on single ticks, root mean square over the cells/, whose);
+  statement("page.two_waters", { found, what: "instrument", about: "the water cube page, docs/water-cube/, on the kernel's flow module",
+    says: "The water cube page moves two waters side by side, real water and the kernel's own, on one module of the kernel: kernel_s5h.wasm, byte for byte. Real water stands on its published table, and the own water on the sheet that the kernel's walks gave under the final law, both the tree's own files byte for byte.",
+    when: `The page's copies of the module and of both tables are compared with the tree's files by their digests. The page's engine moves the cells by their own beats, and it is not held to the referee's pins itself. Over 30 s of real water under a cold top, at 9 cells a side, it ends within ${kelvinOff} K and ${weightOff} kg/m³ of the engine on single ticks, root mean square over the cells, and that engine gives the pins. ` +
+      `The check of the page reads ${lineCount} lines, and all hold. The flow is a declared model. The page shows the own water nowhere as one fluid: its slider ends at ${mine.thi} K, and its liquid and its steam part up to ${Math.round(mine.crit[0])} K.`,
+    grounds: [record5, wasmH, ...bothSheets, file("run", site("beat-engine.js"), "the page's engine"), file("run", runs("shots/smoke.txt"), "the log of the check"), mineRead, control, own("rests_on", "cells.bits", "the module held to its referee by bits"), own("rests_on", "kept.water", "the sheet of the kernel's own water")],
+    wrong_if: "One of these files of the page parts from the tree's by a byte, or docs/water-cube/smoke.mjs, run again on them, reads a red line.",
+    numbers: [num("lines of the check that hold", lineCount, "lines", lineCount), num("the engine on beats off the engine on ticks, heat", kelvinOff, "K"), num("the engine on beats off the engine on ticks, weight", weightOff, "kg/m³"), num("the own water's slider ends at", mine.thi, "K"), num("the own water is one fluid above", Math.round(mine.crit[0]), "K")],
+    native: { id: "PAGE_RESULTS.md, The page now", label: "two waters" }, use: { f12: ["premise", "The milestone's cube is run here on the kernel's own water, beside real water, for a visitor to see."] } });
+
+  const [good, firstSheet, thisSheet] = pick(text, /Its weight at 300 K is good to about (\d+) kg\/m³: the first sheet of the same law gave ([\d,]*\d) and this one ([\d,]*\d)/, whose), [eMelt, eBoil, eCrit, eAtm] = pick(text, /melting (\d+) K, boiling ([\d.]+) K, the one fluid (\d+) K and (\d+) atm/, whose), cell = (name) => row(name).printed;
+  statement("page.table", { found, about: "nine numbers of the kernel's own water at one atmosphere as the water cube page prints them beside real water's",
+    says: `The water cube page prints nine numbers of the kernel's own water beside real water's. At one atmosphere its ice melts at ${cell("Ice melts at")[1]} K against ${cell("Ice melts at")[0]}, its liquid boils at ${cell("Water boils at")[1]} K against ${cell("Water boils at")[0]}, and near 300 K the liquid swells by ${swell.printed[1]} parts in 10,000 a kelvin against ${swell.printed[0]}, ${swell.off}% too much.`,
+    when: `Both columns are read by the kernel from the page's two tables, real water's published one and the one that the spread walk gave under the final law. No other row is off by more than ${digits(next, 1)}%. The swelling is read from 295 to 305 K. ` +
+      `The liquid's weight at 300 K, ${cell("Water weighs, at 300 K")[1]} kg/m³ against ${cell("Water weighs, at 300 K")[0]}, is good to about ${good} kg/m³, for two sheets of the same law gave ${firstSheet} and ${thisSheet}. The errors of the other rows are the builder's: ${eMelt} K for the melting, ${eBoil} K for the boiling, and ${eCrit} K and ${eAtm} atm for the point above which water and steam are one. ` +
+      "Neither table holds surface tension, and the page prints none.",
+    grounds: [record5, numbers, ...bothSheets, file("run", kernel("live5h/waters.mjs"), "the program that reads the sheets and writes the numbers"), mineRead, control, own("rests_on", "kept.water", "the sheet of the kernel's own water"), own("rests_on", "kept.critical", "the point above which it is one fluid"), own("rests_on", "kept.melting", "where its ice melts")],
+    wrong_if: "engine/kernel/live5h/waters.mjs, run again on the two sheets, writes another of these numbers.",
+    numbers: table.flatMap((t, i) => ["the kernel's own water", "real water"].map((who, k) => num(`${CALLED[i]}: ${who}`, t.printed[1 - k].replace(/,/g, ""), t.unit === "in 10,000" ? "parts in 10,000 a kelvin" : t.unit))),
+    native: { id: "PAGE_RESULTS.md, The page now", label: "the table" }, use: { f12: ["premise", "What the milestone's own water misses, as a visitor is told it. The swelling is the largest miss at one atmosphere."] } });
+
+  statement("page.molecules", { found, about: "the molecules at the end of the water cube page's zoom under the kernel's own water",
+    says: `At the end of the zoom into the kernel's own water the kernel moves the molecules. Its ice, its liquid and its steam of ${thin} kg/m³ and more are walked by kernel_s5g.wasm, byte for byte, under the law that the water's own table was walked with.`,
+    when: `The law is the final law's record, ${law}. ${Math.min(...walked.map((s) => s.molecules))} to ${Math.max(...walked.map((s) => s.molecules))} rigid molecules walk at a step of 5 fs, each at its classical place. The table was walked spread, so from ${low} to ${high} K the liquid stands ${a0} to ${a1}% over the table's weight, and the page prints both weights. ` +
+      `${states} states were walked before the page showed any, and all held. Their heat is the cell's within ${heatOff}%. Their weight is ${iceOff[0]} to ${iceOff[1]}% over the cell's in ice, and in the liquid ${minus(cold[0])} to ${cold[1]}% off it up to 450 K and ${hot[0]} to ${hot[1]}% above 450 K. The box is a few nanometres wide, and it is begun at the temperature of the clock's finest cell by the page's own rule. Nothing that the zoom shows is certified.`,
+    grounds: [record5, wasmG, file("run", site("own-law.bin"), "the law's record"), file("run", runs("own_runs.mjs"), "the program of the states and its bars"), file("run", runs("own_runs.txt"), "the log of the states"), mineRead, control, own("rests_on", "spread.bits", "the module held to its referee by bits"), own("rests_on", "final.line", "the law")],
+    wrong_if: "engine/kernel/water_runs/page/own_runs.mjs, run again on these files, finds a state that does not hold its heat, its weight or its energy.",
+    numbers: [num("states that held", states, "states", states), num("heat off the cell's, at most", heatOff, "%"), num("weight over the cell's in ice, at most", iceOff[1], "%"), num("weight over the cell's in the liquid, at most", hot[1], "%"), num("the thinnest steam that the module's box holds", thin, "kg/m³")],
+    native: { id: "own_runs.mjs", label: "the zoom's molecules" }, use: { f12: ["premise", "The zoom of the milestone's cube ends in the kernel's own walk under the law of the cube's table."] } });
+
+  statement("page.models", { found, what: "instrument", about: "which molecules of the water cube page are a published model's and not the kernel's",
+    says: `On the water cube page all of real water's molecules, the own water's steam under ${thin} kg/m³ and water among the air are published models. No module of the kernel moves them, and the page says so where it shows them.`,
+    when: `Rigid water is TIP4P/2005, a published model of real water. The box of the kernel's module is at most 6.5 nm a side, and it holds steam from ${thin} kg/m³ up. The own water's steam at one atmosphere weighs about ${atOne} kg/m³, so what is seen there is real water's model at the own water's heat and weight. ${word(modelled).replace(/^./, (c) => c.toUpperCase())} states of such steam were run in the model, and each stayed a gas. The page's words on the model are read by its check, with planted faults.`,
+    grounds: [record5, file("run", site("cube-atoms.js"), "the published models"), file("run", site("cube-molecules.js"), "which box is whose, and the page's words"), file("run", runs("model_steam.txt"), "the log of the thin steam"), mineRead, control],
+    wrong_if: "One of these boxes is moved by a module of the kernel, or the page shows one with no word that it is a model.",
+    numbers: [num("the thinnest steam that the module's box holds", thin, "kg/m³"), num("the own water's steam at one atmosphere, about", atOne, "kg/m³"), num("states of thin steam run in the model", modelled, "states", modelled)],
+    native: { id: "PAGE_RESULTS.md, The page now", label: "published models" }, use: { f12: ["limit", "Where the page's molecules are not the kernel's: thin steam, real water, and water among the air."] } });
+
+  statement("page.air", { found, what: "instrument", about: "the law by which nitrogen, oxygen and argon push each other on the water cube page",
+    says: "Nitrogen, oxygen and argon push each other on the water cube page by a law that is solved from their electrons in an outside program, pyscf. The law is on trial, and no tier of the kernel solves it.",
+    when: `The six pairs are solved by the kernel's method, second order with the step to CCSD(T). By the page's own function, read again here, the ${placesTold} places that came with the law come out within ${within} kJ/mol, and each pair's second virial coefficient within ${apart.toFixed(3)} cm³/mol of the number that came with it at 273.15, 300 and 373.15 K. ` +
+      `So the page holds the law, and how near the law is to real air is not read here. ${tenAir} states of air from ${a208} to ${a640} K and ${thinAir} to ${thickAir} atm were run, and each stayed a gas. What water vapour does to air is not in the law. The page tells a visitor that the numbers are on trial and whose they are.`,
+    grounds: [record5, file("run", kernel("water_runs/air/air_laws.json"), "the six pairs' sums as they came, with their places and virial coefficients"), file("run", site("air-law.js"), "the page's copy of them"), file("run", runs("air.mjs"), "the checks"), file("run", runs("air_runs.txt"), "the log of the air's states"), mineRead, control],
+    wrong_if: "engine/kernel/water_runs/page/air.mjs, run again, reads a place or a coefficient past its bar, or a module of the kernel on record holds these six pairs.",
+    numbers: [num("pairs", pairs.length, "pairs", pairs.length), num("places that came with the law", placesTold, "places"), num("the page's function off them, at most", plain(Number(within)), "kJ/mol"), num("a second virial coefficient off the one that came, at most", apart.toFixed(3), "cm³/mol"), num("states of air run", airStates, "states", airStates)],
+    native: { id: "air.mjs", label: "the air's law" }, use: { f12: ["limit", "The page's air waits for a tier of the kernel that solves these pairs."] } });
+
+  link("kept.water", "led_to", "page.table", "The sheet's numbers are what the page prints of the kernel's own water.", "page");
+  link("cells.clock", "led_to", "page.two_waters", "The cells' own beats let two cubes run side by side on a visitor's machine.", "page");
+  link("spread.walk", "led_to", "page.molecules", "The spread walk's module moves the molecules at the zoom's end, here at classical places.", "page");
+  link("page.models", "qualifies", "page.molecules", "Steam too thin for the module's box is a published model's.", "page");
 }
 
 // ---- the cells' own clock and size (S5h): what a cube of water costs once its slow parts wait and a like direction is held once

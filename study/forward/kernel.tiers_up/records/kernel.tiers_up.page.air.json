@@ -1,0 +1,126 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.page.air",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T20:43:51+00:00",
+ "says": "Nitrogen, oxygen and argon push each other on the water cube page by a law that is solved from their electrons in an outside program, pyscf. The law is on trial, and no tier of the kernel solves it.",
+ "about": {
+  "what": "instrument",
+  "name": "the law by which nitrogen, oxygen and argon push each other on the water cube page"
+ },
+ "when": "The six pairs are solved by the kernel's method, second order with the step to CCSD(T). By the page's own function, read again here, the 72 places that came with the law come out within 4e-12 kJ/mol, and each pair's second virial coefficient within 0.005 cm³/mol of the number that came with it at 273.15, 300 and 373.15 K. So the page holds the law, and how near the law is to real air is not read here. Ten states of air from 208 to 640 K and 0.001 to 100 atm were run, and each stayed a gas. What water vapour does to air is not in the law. The page tells a visitor that the numbers are on trial and whose they are. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "25003831374231db8d6d3a698aa263379eaf8d060ca90c053e1588155859940a"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 engine/kernel/PAGE_RESULTS.md"
+   },
+   "how": "the record of the page as it stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8f9862a7156f7102843c1862fb84164b56acc3a6e6bd07dab0d9a400c2bfeb41"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 engine/kernel/water_runs/air/air_laws.json"
+   },
+   "how": "the six pairs' sums as they came, with their places and virial coefficients"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d66251f7c9ee9aa601a6288cd0f6c6141d818f6db56b8b0741ac91e89a1a5b22"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 docs/water-cube/air-law.js"
+   },
+   "how": "the page's copy of them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1b26728aace6b54396ff0adbd2317ef1b9d665bd00c754bd67964d3af3ebafa2"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 engine/kernel/water_runs/page/air.mjs"
+   },
+   "how": "the checks"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3bda21f8912c703dd939510cb103e61efc70b9de0f4235c4a32a8c415035ce72"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 engine/kernel/water_runs/page/air_runs.txt"
+   },
+   "how": "the log of the air's states"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b85ee5e602c351cc1cf81f85046d0e6a3c895987ccc3d2e8dd5b0ad9468f309a"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/page_read.json"
+   },
+   "how": "this maker's own reading of the page's files and logs"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.page.plants"
+   },
+   "how": "the checks of the page and their planted faults"
+  }
+ ],
+ "wrong_if": "engine/kernel/water_runs/page/air.mjs, run again, reads a place or a coefficient past its bar, or a module of the kernel on record holds these six pairs.",
+ "numbers": [
+  {
+   "name": "pairs",
+   "value": "6",
+   "unit": "pairs",
+   "out_of": "6"
+  },
+  {
+   "name": "places that came with the law",
+   "value": "72",
+   "unit": "places"
+  },
+  {
+   "name": "the page's function off them, at most",
+   "value": "0.0000000000040",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "a second virial coefficient off the one that came, at most",
+   "value": "0.005",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "states of air run",
+   "value": "10",
+   "unit": "states",
+   "out_of": "10"
+  }
+ ],
+ "native": {
+  "id": "air.mjs",
+  "label": "the air's law"
+ }
+}

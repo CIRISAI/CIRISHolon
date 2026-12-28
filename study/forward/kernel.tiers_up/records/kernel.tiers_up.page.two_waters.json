@@ -1,0 +1,150 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.page.two_waters",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T20:43:51+00:00",
+ "says": "The water cube page moves two waters side by side, real water and the kernel's own, on one module of the kernel: kernel_s5h.wasm, byte for byte. Real water stands on its published table, and the own water on the sheet that the kernel's walks gave under the final law, both the tree's own files byte for byte.",
+ "about": {
+  "what": "instrument",
+  "name": "the water cube page, docs/water-cube/, on the kernel's flow module"
+ },
+ "when": "The page's copies of the module and of both tables are compared with the tree's files by their digests. The page's engine moves the cells by their own beats, and it is not held to the referee's pins itself. Over 30 s of real water under a cold top, at 9 cells a side, it ends within 0.118 K and 0.462 kg/m³ of the engine on single ticks, root mean square over the cells, and that engine gives the pins. The check of the page reads 119 lines, and all hold. The flow is a declared model. The page shows the own water nowhere as one fluid: its slider ends at 640 K, and its liquid and its steam part up to 649 K. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "25003831374231db8d6d3a698aa263379eaf8d060ca90c053e1588155859940a"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 engine/kernel/PAGE_RESULTS.md"
+   },
+   "how": "the record of the page as it stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "01630de9f38096e27a5f8837db0dcc9302c8c6fe4e38579f46bf0e644d040f7f"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 docs/water-cube/kernel_s5h.wasm"
+   },
+   "how": "the page's copy of the flow's module"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1a7edd5460cf21d9ff57e40ef3990810b6be1f8758502719f5936c89016d630d"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 docs/water-cube/sheet5.bin"
+   },
+   "how": "real water's table"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d050820eb70a1d3e2696dd126d3110502ba3ce84ca8f0aa0fd9bd883f641f2e5"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 docs/water-cube/sheet5v.bin"
+   },
+   "how": "the own water's table, from the kernel's walks"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f4fadfff4aba2c8dd6c69525cec5a5d3a67930ee6935667792836b8ee5177790"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 docs/water-cube/beat-engine.js"
+   },
+   "how": "the page's engine"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "64dec1aa55112bd2792486b68be627e07d45f4d763118f48f76f0aeedad19f9f"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 engine/kernel/water_runs/page/shots/smoke.txt"
+   },
+   "how": "the log of the check"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b85ee5e602c351cc1cf81f85046d0e6a3c895987ccc3d2e8dd5b0ad9468f309a"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/page_read.json"
+   },
+   "how": "this maker's own reading of the page's files and logs"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.page.plants"
+   },
+   "how": "the checks of the page and their planted faults"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.cells.bits"
+   },
+   "how": "the module held to its referee by bits"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.kept.water"
+   },
+   "how": "the sheet of the kernel's own water"
+  }
+ ],
+ "wrong_if": "One of these files of the page parts from the tree's by a byte, or docs/water-cube/smoke.mjs, run again on them, reads a red line.",
+ "numbers": [
+  {
+   "name": "lines of the check that hold",
+   "value": "119",
+   "unit": "lines",
+   "out_of": "119"
+  },
+  {
+   "name": "the engine on beats off the engine on ticks, heat",
+   "value": "0.118",
+   "unit": "K"
+  },
+  {
+   "name": "the engine on beats off the engine on ticks, weight",
+   "value": "0.462",
+   "unit": "kg/m³"
+  },
+  {
+   "name": "the own water's slider ends at",
+   "value": "640",
+   "unit": "K"
+  },
+  {
+   "name": "the own water is one fluid above",
+   "value": "649",
+   "unit": "K"
+  }
+ ],
+ "native": {
+  "id": "PAGE_RESULTS.md, The page now",
+  "label": "two waters"
+ }
+}

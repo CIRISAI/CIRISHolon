@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.page.cells.clock.led_to.two_waters",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.cells.clock"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.page.two_waters"
+ },
+ "because": "The cells' own beats let two cubes run side by side on a visitor's machine."
+}

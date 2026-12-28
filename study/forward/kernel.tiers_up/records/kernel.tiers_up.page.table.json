@@ -1,0 +1,210 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.page.table",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T20:43:51+00:00",
+ "says": "The water cube page prints nine numbers of the kernel's own water beside real water's. At one atmosphere its ice melts at 269 K against 273, its liquid boils at 374 K against 373, and near 300 K the liquid swells by 4.4 parts in 10,000 a kelvin against 2.7, 61.8% too much.",
+ "about": {
+  "what": "model",
+  "name": "nine numbers of the kernel's own water at one atmosphere as the water cube page prints them beside real water's"
+ },
+ "when": "Both columns are read by the kernel from the page's two tables, real water's published one and the one that the spread walk gave under the final law. No other row is off by more than 8.3%. The swelling is read from 295 to 305 K. The liquid's weight at 300 K, 1,012 kg/m³ against 997, is good to about 4 kg/m³, for two sheets of the same law gave 1,008 and 1,012. The errors of the other rows are the builder's: 4 K for the melting, 0.7 K for the boiling, and 9 K and 21 atm for the point above which water and steam are one. Neither table holds surface tension, and the page prints none. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "25003831374231db8d6d3a698aa263379eaf8d060ca90c053e1588155859940a"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 engine/kernel/PAGE_RESULTS.md"
+   },
+   "how": "the record of the page as it stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e556004bfe92d47d5a630c15dd4824b6e27357e819de60e7affb5a1196a9b906"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 docs/water-cube/waters.js"
+   },
+   "how": "the numbers that the page's program read from the two sheets"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1a7edd5460cf21d9ff57e40ef3990810b6be1f8758502719f5936c89016d630d"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 docs/water-cube/sheet5.bin"
+   },
+   "how": "real water's table"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d050820eb70a1d3e2696dd126d3110502ba3ce84ca8f0aa0fd9bd883f641f2e5"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 docs/water-cube/sheet5v.bin"
+   },
+   "how": "the own water's table, from the kernel's walks"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6c11b3b50f97a47c0bd724ead24d14586daa14a3893ecdb78c45be33a5d7d31b"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 engine/kernel/live5h/waters.mjs"
+   },
+   "how": "the program that reads the sheets and writes the numbers"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b85ee5e602c351cc1cf81f85046d0e6a3c895987ccc3d2e8dd5b0ad9468f309a"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/page_read.json"
+   },
+   "how": "this maker's own reading of the page's files and logs"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.page.plants"
+   },
+   "how": "the checks of the page and their planted faults"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.kept.water"
+   },
+   "how": "the sheet of the kernel's own water"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.kept.critical"
+   },
+   "how": "the point above which it is one fluid"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.kept.melting"
+   },
+   "how": "where its ice melts"
+  }
+ ],
+ "wrong_if": "engine/kernel/live5h/waters.mjs, run again on the two sheets, writes another of these numbers.",
+ "numbers": [
+  {
+   "name": "the ice where it melts: the kernel's own water",
+   "value": "914",
+   "unit": "kg/m³"
+  },
+  {
+   "name": "the ice where it melts: real water",
+   "value": "917",
+   "unit": "kg/m³"
+  },
+  {
+   "name": "the liquid at 300 K: the kernel's own water",
+   "value": "1012",
+   "unit": "kg/m³"
+  },
+  {
+   "name": "the liquid at 300 K: real water",
+   "value": "997",
+   "unit": "kg/m³"
+  },
+  {
+   "name": "ice melts at: the kernel's own water",
+   "value": "269",
+   "unit": "K"
+  },
+  {
+   "name": "ice melts at: real water",
+   "value": "273",
+   "unit": "K"
+  },
+  {
+   "name": "the liquid boils at: the kernel's own water",
+   "value": "374",
+   "unit": "K"
+  },
+  {
+   "name": "the liquid boils at: real water",
+   "value": "373",
+   "unit": "K"
+  },
+  {
+   "name": "water and steam are one above: the kernel's own water",
+   "value": "649",
+   "unit": "K"
+  },
+  {
+   "name": "water and steam are one above: real water",
+   "value": "647",
+   "unit": "K"
+  },
+  {
+   "name": "and above a push of: the kernel's own water",
+   "value": "200",
+   "unit": "atm"
+  },
+  {
+   "name": "and above a push of: real water",
+   "value": "218",
+   "unit": "atm"
+  },
+  {
+   "name": "heat that boils 1 kg away: the kernel's own water",
+   "value": "2241",
+   "unit": "kJ"
+  },
+  {
+   "name": "heat that boils 1 kg away: real water",
+   "value": "2256",
+   "unit": "kJ"
+  },
+  {
+   "name": "heat that warms 1 kg by 1 K: the kernel's own water",
+   "value": "3.84",
+   "unit": "kJ"
+  },
+  {
+   "name": "heat that warms 1 kg by 1 K: real water",
+   "value": "4.18",
+   "unit": "kJ"
+  },
+  {
+   "name": "the swelling at 300 K: the kernel's own water",
+   "value": "4.4",
+   "unit": "parts in 10,000 a kelvin"
+  },
+  {
+   "name": "the swelling at 300 K: real water",
+   "value": "2.7",
+   "unit": "parts in 10,000 a kelvin"
+  }
+ ],
+ "native": {
+  "id": "PAGE_RESULTS.md, The page now",
+  "label": "the table"
+ }
+}

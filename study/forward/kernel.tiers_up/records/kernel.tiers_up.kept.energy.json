@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-28T18:59:54+00:00",
+ "found": "2026-12-28T20:17:07+00:00",
  "says": "The kernel's spread walk gives a molecule's whole energy, with the motion that its width holds. In springs that energy stands within 0.030% of the closed form, and the free energy within 0.001%.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "b0f6e57da95d195e413843e5b4edd6d46a04019eede8bdf599ac512536157457"
+     "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/S5E_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/S5E_RESULTS.md"
    },
    "how": "the record of the readings"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "fd8fdc63198ce560ba0a4f2b4637912fef7bf188241f8a67df2ea707e5c6e29a"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/gate5e.mjs"
+    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/gate5e.mjs"
    },
    "how": "the gate that reads the tier"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "7d24537050d45dbf8b93b9bd1a1e344610d3f84c9af41baf36639ae0323f0cb3"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/kernel_s5e.wasm"
+    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/kernel_s5e.wasm"
    },
    "how": "the module that walks"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "887a7b45c3160fc10ea33f746b8a5647826441f207779f72b9e26841d0b89ca6"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/kept5e.mjs"
+    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/kept5e.mjs"
    },
    "how": "the arithmetic on the module's sums"
   },
@@ -66,7 +66,7 @@
      "alg": "sha-256",
      "value": "157ed5af878101159503101b2e02282ead7e50aac6ccb562b7bf799895f92546"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/briefs/KEPT.md"
+    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/briefs/KEPT.md"
    },
    "how": "choices 1 to 6 and the tests S1 to S5"
   },

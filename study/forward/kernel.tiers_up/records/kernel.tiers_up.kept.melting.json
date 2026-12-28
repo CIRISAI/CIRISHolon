@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-28T18:59:54+00:00",
+ "found": "2026-12-28T20:17:07+00:00",
  "says": "By the free energies the ice of the kernel's final law melts at 269 ± 4 K with its nuclei's width in the walk. Real ice melts at 273.2 K.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "b0f6e57da95d195e413843e5b4edd6d46a04019eede8bdf599ac512536157457"
+     "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/S5E_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/S5E_RESULTS.md"
    },
    "how": "the record of the readings"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "b30acae3196d3b0f5bb5002cbe91850fb974b62284a7d5bed9bfed6bcde947fb"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/water_runs/sheet/final/out/sheet5v.json"
+    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/water_runs/sheet/final/out/sheet5v.json"
    },
    "how": "the function and the water's numbers"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "430d7ead88ba36aaaa14c1749ba852816c8fbfdd60d14a249559205e5cea7c2c"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/water_runs/sheet/final/out/widen.json"
+    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/water_runs/sheet/final/out/widen.json"
    },
    "how": "the errors' factor and the numbers that it widens"
   },
@@ -53,7 +53,7 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "a801db969fc425f6bc75fb39245e27915d47ce6a9557c826259fd18288096d26"
+     "value": "1f9d901c358e579c352966b524ddd753b6f38513b0a8ebd6802e34d8667d5957"
     },
     "at": "study/forward/kernel.tiers_up/evidence/s5e_read.json"
    },
@@ -66,7 +66,7 @@
      "alg": "sha-256",
      "value": "c2087c10bc3e395fcfd882763b09c3182b10c6243e323799f5d261b4c8b9b1ef"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/water_runs/sheet/kernel_row5e.wasm"
+    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/water_runs/sheet/kernel_row5e.wasm"
    },
    "how": "the module of the pass, the same text with the book of the walls over it"
   },
@@ -77,7 +77,7 @@
      "alg": "sha-256",
      "value": "c90e31714579d8f522eab609b803efa6740b11d46ee9eee1beed1f20794a5860"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/water_runs/sheet/final/melt.json"
+    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/water_runs/sheet/final/melt.json"
    },
    "how": "the free energies and their crossing"
   },
@@ -88,7 +88,7 @@
      "alg": "sha-256",
      "value": "b25dd0d53d4fe267d494c7f0872804c78214b0deef123c4f519060ecaf890331"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/melt5e.mjs"
+    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/melt5e.mjs"
    },
    "how": "the program that forms them"
   },
@@ -99,7 +99,7 @@
      "alg": "sha-256",
      "value": "157ed5af878101159503101b2e02282ead7e50aac6ccb562b7bf799895f92546"
     },
-    "at": "CIRISAI/CIRISHolon 37a457af40e08648ca585bad8b55a88b2d458ee1 engine/kernel/briefs/KEPT.md"
+    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/briefs/KEPT.md"
    },
    "how": "choice 11 and part 8, the free energies"
   },

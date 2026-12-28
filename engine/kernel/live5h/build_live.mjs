@@ -49,10 +49,13 @@ const molNames = molAsk[1].split(',').map((x) => x.trim()).filter(Boolean);
 const ownAsk = html.match(/import \{([^}]*)\} from "\.\/cube-own\.js";/);
 if (!ownAsk) throw new Error("the page's import of cube-own.js was not found");
 const ownNames = ownAsk[1].split(',').map((x) => x.trim()).filter(Boolean);
+const playAsk = html.match(/import \{([^}]*)\} from "\.\/own-scenes\.js";/);
+if (!playAsk) throw new Error("the page's import of own-scenes.js was not found");
+const taken = playAsk[1].split(',').map((x) => x.trim()).filter((x) => x && x !== 'stepDone');   // stepDone comes with cube-scenes.js
 const modules = wrap('{ createCubeDrawer, createMoleculeDrawer }', theirs('cube-draw.js'), ['createCubeDrawer', 'createMoleculeDrawer'])
   + wrap('ATOMS', atoms, atomNames) + wrap(`{ ${molNames.join(', ')} }`, mol, molNames) + wrap(`{ ${ownNames.join(', ')} }`, ownText, ownNames)
   + wrap('{ startEngine, KERNEL, GRIDS }', side, ['startEngine', 'KERNEL', 'GRIDS']) + wrap('{ SCENES, stepDone }', theirs('cube-scenes.js'), ['SCENES', 'stepDone'])
-  + wrap('{ scenesOf, GOES_ON, sideBySide, missWords }', plays, ['scenesOf', 'GOES_ON', 'sideBySide', 'missWords']) + `    const WATERS = ${JSON.stringify(waters)};\n` + wrap('Z', theirs('cube-zoom.js'), await names(site, 'cube-zoom.js'));
+  + wrap(`{ ${taken.join(', ')} }`, plays, taken) + `    const WATERS = ${JSON.stringify(waters)};\n` + wrap('Z', theirs('cube-zoom.js'), await names(site, 'cube-zoom.js'));
 let page = html;
 const a = page.indexOf('    /*MODULES*/'), b = page.indexOf('    /*END MODULES*/');
 if (a < 0 || b < a) throw new Error("the page's imports were not found");

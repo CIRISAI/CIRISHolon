@@ -23,4 +23,6 @@ ok    the freeze scene says the own water stays liquid: caught (W6)
 ok    the engine lays the own water with no guards: caught (W6)
 ok    the side by side has the difference the wrong way round: caught (W4)
 ok    a real number of the side by side is typed: caught (W4)
-24 of 24 planted faults caught
+ok    a law of a digest alone is called law 0: caught (W4)
+ok    the errors are printed without their factor: caught (W3)
+26 of 26 planted faults caught

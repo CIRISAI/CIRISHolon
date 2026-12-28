@@ -35,7 +35,7 @@ Surface tension is not on the page: neither sheet holds it.
 |---|---|
 | `node docs/water-cube/smoke.mjs`, with `smoke-waters.mjs` in it | 115 lines, all hold |
 | `node engine/kernel/live5h/plants.mjs` | 38 planted faults, all caught |
-| `t_smoke_plants.mjs`, the older faults on the page, the picture, the model and the zoom | @OLD@ |
+| `t_smoke_plants.mjs`, the older faults on the page, the picture, the model and the zoom | 85 planted faults, all caught |
 | `bash engine/kernel/water_runs/page/lay.sh`, the page in Chromium in it | start to end, exit 0 |
 
 ## The finding

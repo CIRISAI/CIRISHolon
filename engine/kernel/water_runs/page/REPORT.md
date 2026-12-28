@@ -319,8 +319,10 @@ air is not in them, and water among the air stays the published model.
 
 ## 10. The faults planted, and the run of the whole
 
-`plants.mjs`: 38 of 38 caught. `t_smoke_plants.mjs`: @OLD@. `smoke.mjs`: 115 lines hold. `lay.sh` on law 7's readings with
-`--law`: start to end, exit 0.
+`plants.mjs`: 38 of 38 caught. `t_smoke_plants.mjs`: 85 of 85, each on its own line; two of them looked for text that
+this line had changed, were mended and run by themselves. `smoke.mjs`: 115 lines hold. `lay.sh` on law 7's readings with
+`--law`: start to end, exit 0. After it the steam's top and the refusal's card were changed, and all but the walks of ice
+and liquid was run once more: exit 0.
 
 ## For the research lead
 
